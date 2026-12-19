@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606598;
-	b=3okcgRJmgG9FpKWUSmWzpQLVvoLhaBorjQt8ZjPvI0TP2lKFkJ64+v9LgJ1tfHOK9n0G
-	 cGbZzE9El8RnzL1SiHSthFAQ+YcAaRJGY1iIZbCE7QJctgwblMPoEeN9r+HAvLBdpmap0
-	 azzxNoKpcnbApsyZWEGIw+iYmB+3YLiYPRQEWfj7s4fgT1ZtW/1LlcarPJPG9n+yqHpAQ
-	 JOV+kvTn202DqcERMSeGutCp7twRBLlRWhU8uTJhCajnZkW5xvIAVg8XySMRWHFCDkG2T
-	 6eptMYsNKxI+jOioFL189cBELhdaQA9yxzs4J4IWEUEL/EB3EyFHk8pu3iBvkOI99yw==
+	t=1797606601;
+	b=yIg1TUdWGHEjr8xiLdw8yJdA1OMlaB1wuL7GQemVVSQ6oYDSeLxvVdsDBr9lzIsihs/m
+	 Pbe7hJeN9dCaAnTFMUUrl8aNbYdSz0WIplVy8GiSbgv6wTqxOkkxSiMc6w7Si66+wOxkQ
+	 OrR+LzUxW8P6a/NV49j/SiWL83R4SThFCxXyp68BUCb+QJmdLd3SbMosZKhyIUNAPUpuE
+	 KF1spg/3LPJUPcmHduWRp9aP4SSfG2ljAmhq+jVrZ+gIsNFlvZWJEKHgyUa2mTgedZNrO
+	 vgURmiUH6oSnm/QULcg02ZHnEN2T0StDiI4yOmJg/xzhiSunQ0oDTv6Zdg8uR7T6v9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606601;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Tefsjw90gFUQIldjLpcy2NuGCSLXx0cBjMephGObsK4=;
-	b=wMOGrttMMhVvSqRx7gOCjl/C9IWA2+oRoeLEpYKlIb2tCpHkZ6toJrgjH/7yhpRlBRY0
-	 rqmF/v48+2/meuqhaK9WFWCfnAXByht5Mi8MKKCGgo/PHz1K5p5HG3rMZfv0Tycx/qSi1
-	 on0qeVlxItjaZxGBBhdWvaSUvXjULYkcKq0oXdW1HHHAkMRAhqYNOCqNu0iQ8ORZ/OH2M
-	 ogiSmXSjpMcrb9OBC2rxgTUq2NNIKNgl2TqoaXqFE0US+cVf6A3Wki8MJPHCrGHsKQMv4
-	 31pQADiy8idzObj3xWtZKsTVykUom9IWQR5x8ixD3UHnl12ijWZl/m93Tohp8V1TcBQ==
+	bh=FRJOBbz+3JldQiXMcMvHkfunB3fqFulUS2nL3/MLM9k=;
+	b=uUaBcu3jiK2XiO4tpf4nORX+BQyilVUQrJ7Pz++oyLDj3inxprKMRniItM98v7TwhK++
+	 5KB/6H5TqnrMRgwLg/P3Tiifv+CRLzT151r1JGZrjZQMEFri3tArskJYytkA8zM/CHHdo
+	 +0QLzs99aeq4Gj95Dal+5u9lOfegZDP3Xx0t7HkC5RUEAPoKGJryxxkS/FW9ENr2FNOtA
+	 0ayseERJ3TvGQ6BzDaAhVMDEQJg13PKL/Nf8pG66+aaHSU3vDE8hxQmRkbnLJTixZNjAu
+	 wRgn+PvX/AP3ZK33sx1jjrtrBt3u591znz05p26bvaQZC4dDGf5AXfXqmzNKVcVZMmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chelsio.com;
 	spf=pass smtp.mailfrom=chelsio.com;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from stargate.chelsio.com (unknown [12.32.117.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA24606A339;
-	Fri, 18 Dec 2026 15:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA24606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73D360A2619;
+	Fri, 18 Dec 2026 15:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A73D360A2619
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
 Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqG010982;
-	Fri, 18 Dec 2026 07:09:25 -0800
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqH010982;
+	Fri, 18 Dec 2026 07:09:31 -0800
 From: Potnuri Bharat Teja <bharat@chelsio.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
@@ -38,9 +38,9 @@ Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
         ayush.sawal@chelsio.com, willemdebruijn.kernel@gmail.com,
         horms@kernel.org, linux-kernel@vger.kernel.org, bharat@chelsio.com,
         harshitha.vr@chelsio.com
-Subject: [PATCH net-next v7 06/15] cxgb4: add T7 hardware management support
-Date: Fri, 18 Dec 2026 19:40:33 -0500
-Message-Id: <20261219004042.1464496-7-bharat@chelsio.com>
+Subject: [PATCH net-next v7 07/15] cxgb4: move PCI device management into cxgb4_pci.c and rework driver helpers
+Date: Fri, 18 Dec 2026 19:40:34 -0500
+Message-Id: <20261219004042.1464496-8-bharat@chelsio.com>
 X-Mailer: git-send-email 2.39.1
 In-Reply-To: <20261219004042.1464496-1-bharat@chelsio.com>
 References: <20261219004042.1464496-1-bharat@chelsio.com>
@@ -55,3276 +55,2062 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extend the cxgb4 hardware management layer to support T7 adapters.
+cxgb4_main.c holds all of the PCI bus glue - the device ID table,
+probe, remove, shutdown and the EEH handlers - next to the network
+driver.  Move the bus facing half into a new cxgb4_pci.c and split the
+probe into named steps: init_one() becomes cxgb4_pci_init_one() (bus
+side) and cxgb4_adap_probe() (driver side), and remove_one() and
+shutdown_one() are split the same way.  The adapter structure is
+allocated with devm_kzalloc().
 
-Add T7 handling to hardware resource and topology discovery.  The TP
-load balancer mode and the firmware supplied TP channel map are read
-into adapter_params.  The load balancer mode distributes the four TP
-channels across the active ports as four ports of one channel, two
-ports of two channels, or one port of four channels.
-t4_get_mps_bg_map() and t4_get_tp_ch_map() handle T7 by returning a
-single bit per port (1 << port), whatever the load balancer mode; the
-MPS buffer group map is normally supplied by firmware.
+As the pci_driver structure is no longer in cxgb4_main.c, a cxgb4
+netdevice is recognised by its netdev_ops instead of by the driver of
+its parent device.
 
-As the TP channel of a port is no longer always the same as its port
-number, pi->tx_chan is set from the TP channel map.  The FW_PORT_CMD
-reply handler, t4_update_port_info() and t4_get_link_params() identify
-the port by its logical port number (pi->lport); the other callers of
-port related firmware commands are converted by the later patches
-that add T7 support to them.  A FW_PORT_CMD reply for a port the
-driver does not know is dropped with a warning instead of being
-applied to the last port.  FW_PORT_TYPE_NONE is now the all-ones value
-of the 8-bit port type, so the all-ones value of the 5-bit port type
-reported with 16-bit port capabilities is mapped to it.
+Changes in behaviour:
 
-t4_get_chip_type() learns the T7 chip version.  Add the T7 flash
-layout; on T7, serial flash reads are issued with quad read disabled.
-The T7 PCIe memory window registers take a 64-bit window offset.
+  - Work is queued through cxgb4_work_queue(), which checks under a
+    spinlock that the workqueue still exists; adap->workq is cleared
+    under the same lock before the workqueue is destroyed.  Work
+    queued from interrupt context can no longer race with teardown.
+  - CXGB4_DEV_ENABLED is set right after pci_enable_device() and
+    cleared where the VF management PF disables the device again.
+  - The DCB firmware event paths look the netdevice up by logical port
+    (cxgb4_port_chan_to_netdev()) instead of through chan_map[], which
+    is indexed by TP channel; the two differ on T7.
+  - The HMA page size passed to firmware is the largest power of two,
+    up to 16MB, that divides the DMA address and length of every
+    mapped segment.  HMA is left unconfigured, with an error message,
+    if that needs more addresses than firmware supports.
+  - SGE doorbell addresses are computed once at probe.
+  - The write-combined Tx doorbell is used on T5 and T6 only; T7 rings
+    the plain BAR2 doorbell.  The descriptor write barrier is issued
+    only on the BAR2 path, as writel() orders the T4 doorbell.
+  - SGE_STAT_CFG is programmed at the end of adap_init0(), so it is
+    also restored after a firmware initiated chip reset or an EEH
+    reset.
+  - MSI-X is enabled after init_rss().
+  - free_some_resources() passes adapter->mbox to t4_fw_bye(); the
+    value is the same as adapter->pf.
+  - A bridge function matching the ID table is bound without an
+    adapter; probe, remove, shutdown, SR-IOV configuration and the EEH
+    callbacks return early for it.
+  - detach_ulds() tolerates an adapter that was never added to the
+    adapter list, and the MPS reference list is also initialised when
+    firmware is not usable.
 
-Add the T7 register ranges to t4_get_regs(), and T7 support to the CIM
-ingress and egress queue, CIM LA, SGE context, MPS trace filter, PM
-statistics and I2C accessors.  The I2C accessor gains a write path
-(t4_i2c_wr()).  The CIM LA size is set per chip: a T6 and T7 LA row
-is ten 32-bit words rather than eight, so their LA is read as 2560
-words.  On T6 only the first 2048 words used to be read.
-
-T7 implements multiple uP cores.  The number of enabled cores is read
-during device log initialisation and the per core device log
-parameters are kept in an array, so that the device log and the CIM
-queue accessors can address a specific core.  The CIM host access,
-queue configuration and IBQ/OBQ debug registers are shared by all
-cores, so the accessors in t4_hw.c are serialised by a new adapter
-mutex (cim_lock); the CUDBG code that reads the CIM queue
-configuration directly takes it in a later patch.  There is one
-control queue per port per core, so MAX_CTRL_QUEUES grows accordingly
-and sge_qinfo reports the control queues in use (cxgb4_num_ctrlq()).
+No other functional change is intended for T4/T5/T6.
 
 Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
 ---
- .../net/ethernet/chelsio/cxgb4/cudbg_lib.c    |    9 +-
- drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |   81 +-
- .../ethernet/chelsio/cxgb4/cxgb4_debugfs.c    |    8 +-
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |    1 +
- drivers/net/ethernet/chelsio/cxgb4/t4_hw.c    | 1970 ++++++++++++++---
- drivers/net/ethernet/chelsio/cxgb4/t4_hw.h    |    8 +-
- drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  |  112 +
- 7 files changed, 1890 insertions(+), 299 deletions(-)
+ drivers/net/ethernet/chelsio/cxgb4/Makefile   |   2 +-
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  19 +
+ .../net/ethernet/chelsio/cxgb4/cxgb4_dcb.c    |  19 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.h    |   7 +
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   | 664 ++++++++----------
+ .../net/ethernet/chelsio/cxgb4/cxgb4_pci.c    | 350 +++++++++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_pci.h    |  23 +
+ drivers/net/ethernet/chelsio/cxgb4/sge.c      |  84 ++-
+ 8 files changed, 761 insertions(+), 407 deletions(-)
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.h
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c
-index e3a3323dfefb..a1f472dcaea7 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.c
-@@ -198,7 +198,7 @@ u32 cudbg_get_entity_length(struct adapter *adap, u32 entity)
- 		}
- 		break;
- 	case CUDBG_DEV_LOG:
--		len = adap->params.devlog.size;
-+		len = adap->params.devlog[0].size;
- 		break;
- 	case CUDBG_CIM_LA:
- 		if (is_t6(adap->params.chip)) {
-@@ -847,7 +847,7 @@ int cudbg_collect_fw_devlog(struct cudbg_init *pdbg_init,
- 		return rc;
- 	}
- 
--	dparams = &padap->params.devlog;
-+	dparams = &padap->params.devlog[0];
- 	rc = cudbg_get_buff(pdbg_init, dbg_buff, dparams->size, &temp_buff);
- 	if (rc)
- 		return rc;
-@@ -986,7 +986,8 @@ static int cudbg_read_cim_ibq(struct cudbg_init *pdbg_init,
- 
- 	/* t4_read_cim_ibq will return no. of read words or error */
- 	no_of_read_words = t4_read_cim_ibq(padap, qid,
--					   (u32 *)temp_buff.data, qsize);
-+					   (u32 *)temp_buff.data,
-+					   qsize / sizeof(u32));
- 	/* no_of_read_words is less than or equal to 0 means error */
- 	if (no_of_read_words <= 0) {
- 		if (!no_of_read_words)
-@@ -3433,7 +3434,7 @@ int cudbg_collect_qdesc(struct cudbg_init *pdbg_init,
- 		QDESC_GET_FLQ(&s->ethrxq[i].fl, CUDBG_QTYPE_NIC_FLQ, out);
- 
- 	/* NIC CTRLQ */
--	for (i = 0; i < padap->params.nports; i++)
-+	for (i = 0; i < cxgb4_num_ctrlq(padap); i++)
- 		QDESC_GET_TXQ(&s->ctrlq[i].q, CUDBG_QTYPE_CTRLQ, out);
- 
- 	/* FW_EVTQ */
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/Makefile b/drivers/net/ethernet/chelsio/cxgb4/Makefile
+index a4b4d475abf8..08aef803a14a 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/Makefile
++++ b/drivers/net/ethernet/chelsio/cxgb4/Makefile
+@@ -9,7 +9,7 @@ cxgb4-objs := cxgb4_main.o l2t.o smt.o t4_hw.o sge.o clip_tbl.o cxgb4_ethtool.o
+ 	      cxgb4_uld.o srq.o sched.o cxgb4_filter.o cxgb4_tc_u32.o \
+ 	      cxgb4_ptp.o cxgb4_tc_flower.o cxgb4_cudbg.o cxgb4_mps.o \
+ 	      cudbg_common.o cudbg_lib.o cudbg_zlib.o cxgb4_tc_mqprio.o \
+-	      cxgb4_tc_matchall.o
++	      cxgb4_tc_matchall.o cxgb4_pci.o
+ cxgb4-$(CONFIG_CHELSIO_T4_DCB) +=  cxgb4_dcb.o
+ cxgb4-$(CONFIG_CHELSIO_T4_FCOE) +=  cxgb4_fcoe.o
+ cxgb4-$(CONFIG_DEBUG_FS) += cxgb4_debugfs.o
 diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-index eda3bb847826..319b7d89c95a 100644
+index 319b7d89c95a..3f95ff92fbb3 100644
 --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
 +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-@@ -56,6 +56,18 @@
- #include <linux/thermal.h>
- #include <asm/io.h>
- #include "t4_chip_type.h"
-+
-+struct adapter;
-+enum dev_state {
-+	DEV_STATE_UNINIT,
-+	DEV_STATE_INIT,
-+	DEV_STATE_ERR
-+};
-+
-+/* Max # of ATIDs.  The absolute HW max is 16K but we keep it lower.
-+ */
-+#define CXGB4_MAX_ATIDS 8192U
-+
+@@ -70,6 +70,8 @@ enum dev_state {
+ 
  #include "cxgb4_uld.h"
  #include "t4fw_api.h"
++#include "t4_values.h"
++#include "cxgb4_pci.h"
  
-@@ -92,6 +104,7 @@ enum {
- enum {
- 	T4_REGMAP_SIZE = (160 * 1024),
- 	T5_REGMAP_SIZE = (332 * 1024),
-+	T7_REGMAP_SIZE = (360 * 1024),
- };
+ #define CH_WARN(adap, fmt, ...) dev_warn(adap->pdev_dev, fmt, ## __VA_ARGS__)
+ extern struct list_head adapter_list;
+@@ -1187,6 +1189,7 @@ struct adapter {
+ 	void **tid_release_head;
+ 	spinlock_t tid_release_lock;
+ 	struct workqueue_struct *workq;
++	spinlock_t workq_lock;		/* protects workq against teardown */
+ 	struct work_struct tid_release_task;
+ 	struct work_struct db_full_task;
+ 	struct work_struct db_drop_task;
+@@ -1644,6 +1647,9 @@ extern char cxgb4_driver_name[];
+ void t4_os_portmod_changed(struct adapter *adap, int port_id);
+ void t4_os_link_changed(struct adapter *adap, int port_id, int link_stat);
  
- enum {
-@@ -121,12 +134,6 @@ enum dev_master {
- 	MASTER_MUST
- };
- 
--enum dev_state {
--	DEV_STATE_UNINIT,
--	DEV_STATE_INIT,
--	DEV_STATE_ERR
--};
--
- enum cc_pause {
- 	PAUSE_RX      = 1 << 0,
- 	PAUSE_TX      = 1 << 1,
-@@ -136,7 +143,8 @@ enum cc_pause {
- enum cc_fec {
- 	FEC_AUTO      = 1 << 0,	 /* IEEE 802.3 "automatic" */
- 	FEC_RS        = 1 << 1,  /* Reed-Solomon */
--	FEC_BASER_RS  = 1 << 2   /* BaseR/Reed-Solomon */
-+	FEC_BASER_RS  = 1 << 2,  /* BaseR/Reed-Solomon */
-+	FEC_FORCE     = 1 << 3	 /* Forcefully set FEC */
- };
- 
- enum {
-@@ -385,6 +393,10 @@ struct tp_params {
- 	int matchtype_shift;
- 	int frag_shift;
- 
-+	u8 lb_mode;                     /* Load Balancer Mode */
-+	u8 nports;                      /* # of ports activated by FW */
-+	u32 channel_map[NCHAN];         /* saved TP Channel Map from FW */
++void cxgb4_work_queue(struct adapter *adap, struct work_struct *work);
++void cxgb4_work_cancel(struct workqueue_struct *workq, struct work_struct *work);
++struct net_device *cxgb4_port_chan_to_netdev(struct adapter *adap, u8 chan);
+ void t4_free_sge_resources(struct adapter *adap);
+ irq_handler_t t4_intr_handler(struct adapter *adap);
+ netdev_tx_t t4_start_xmit(struct sk_buff *skb, struct net_device *dev);
+@@ -2074,6 +2080,19 @@ int t4_free_mac_filt(struct adapter *adap, unsigned int mbox,
+ 		     const u8 **addr, bool sleep_ok);
+ int t4_change_mac(struct adapter *adap, unsigned int mbox, unsigned int viid,
+ 		  int idx, const u8 *addr, bool persist, u8 *smt_idx);
++int cxgb4_is_primary_pf(struct adapter *adapter);
++int cxgb4_mbox_log_init(struct adapter *adap);
 +
- 	u64 hash_filter_mask;
- };
- 
-@@ -441,7 +453,7 @@ struct adapter_params {
- 	struct vpd_params vpd;
- 	struct pf_resources pfres;
- 	struct pci_params pci;
--	struct devlog_params devlog;
-+	struct devlog_params devlog[MAX_UP_CORES];
- 	enum pcie_memwin drv_memwin;
- 
- 	unsigned int cim_la_size;
-@@ -465,7 +477,7 @@ struct adapter_params {
- 	unsigned char portvec;
- 	enum chip_type chip;               /* chip code */
- 	struct arch_specific_params arch;  /* chip specific params */
--	unsigned char offload;
-+	unsigned int offload;
- 	unsigned char crypto;		/* HW capability for crypto */
- 	unsigned char ethofld;		/* QoS support */
- 
-@@ -489,6 +501,10 @@ struct adapter_params {
- 	u8 mps_bg_map[MAX_NPORTS];	/* MPS Buffer Group Map */
- 	bool write_w_imm_support;       /* FW supports WRITE_WITH_IMMEDIATE */
- 	bool write_cmpl_support;        /* FW supports WRITE_CMPL */
-+
-+	u8 num_up_cores;		/* # of enabled uP cores */
-+	u32 tid_qid_sel_mask;		/* TID based QID selection mask for uP cores */
-+	u8 tid_qid_sel_shift;		/* TID based QID selection shift for uP cores */
- };
- 
- /* State needed to monitor the forward progress of SGE Ingress DMA activities
-@@ -607,7 +623,7 @@ struct link_config {
- enum {
- 	MAX_ETH_QSETS = 32,           /* # of Ethernet Tx/Rx queue sets */
- 	MAX_OFLD_QSETS = 16,          /* # of offload Tx, iscsi Rx queue sets */
--	MAX_CTRL_QUEUES = NCHAN,      /* # of control Tx queues */
-+	MAX_CTRL_QUEUES = NCHAN * MAX_UP_CORES,      /* # of control Tx queues */
- };
- 
- enum {
-@@ -643,7 +659,6 @@ enum {
- #define PRIV_FLAGS_ADAP			0
- #define PRIV_FLAGS_PORT			PRIV_FLAG_PORT_TX_VM
- 
--struct adapter;
- struct sge_rspq;
- 
- #include "cxgb4_dcb.h"
-@@ -876,6 +891,7 @@ struct sge_eth_txq {                /* state for an SGE Ethernet Tx queue */
- 	unsigned long tx_cso;       /* # of Tx checksum offloads */
- 	unsigned long vlan_ins;     /* # of Tx VLAN insertions */
- 	unsigned long mapping_err;  /* # of I/O MMU packet mapping errors */
-+	u8 group_id;
- } ____cacheline_aligned_in_smp;
- 
- struct sge_uld_txq {               /* state for an SGE offload Tx queue */
-@@ -894,6 +910,7 @@ struct sge_ctrl_txq {               /* state for an SGE control Tx queue */
- 	struct sk_buff_head sendq;  /* list of backpressured packets */
- 	struct tasklet_struct qresume_tsk; /* restarts the queue */
- 	u8 full;                    /* the Tx ring is full */
-+	u8 tid_qid_group_id;
- } ____cacheline_aligned_in_smp;
- 
- struct sge_uld_rxq_info {
-@@ -964,6 +981,9 @@ struct sge_eohw_txq {
- };
- 
- struct sge {
-+	void __iomem *tx_db_addr; /* Tx doorbell */
-+	void __iomem *rx_db_addr; /* Rx doorbell */
-+
- 	struct sge_eth_txq ethtxq[MAX_ETH_QSETS];
- 	struct sge_eth_txq ptptxq;
- 	struct sge_ctrl_txq ctrlq[MAX_CTRL_QUEUES];
-@@ -1112,6 +1132,7 @@ struct adapter {
- 	const char *name;
- 	unsigned int mbox;
- 	unsigned int pf;
-+	u8 primary_pf;
- 	unsigned int flags;
- 	unsigned int adap_idx;
- 	enum chip_type chip;
-@@ -1148,8 +1169,10 @@ struct adapter {
- 	unsigned int rawf_start;
- 	unsigned int rawf_cnt;
- 	struct smt_data *smt;
-+
- 	struct cxgb4_uld_info *uld;
- 	void *uld_handle[CXGB4_ULD_MAX];
-+
- 	unsigned int num_uld;
- 	unsigned int num_ofld_uld;
- 	struct list_head list_node;
-@@ -1181,6 +1204,7 @@ struct adapter {
- 	struct mutex uld_mutex;
- 
- 	struct dentry *debugfs_root;
-+	struct dentry *debugfs_multicore[MAX_UP_CORES];
- 	bool use_bd;     /* Use SGE Back Door intfc for reading SGE Contexts */
- 	bool trace_rss;	/* 1 implies that different RSS flit per filter is
- 			 * used per filter else if 0 default RSS flit is
-@@ -1194,6 +1218,10 @@ struct adapter {
- 	spinlock_t ptp_lock;
- 	spinlock_t stats_lock;
- 	spinlock_t win0_lock ____cacheline_aligned_in_smp;
-+	/* serialises the CIM indirect access windows: host access, queue
-+	 * configuration and IBQ/OBQ debug reads
-+	 */
-+	struct mutex cim_lock;
- 
- 	/* TC u32 offload */
- 	struct cxgb4_tc_u32_table *tc_u32;
-@@ -1501,6 +1529,12 @@ static inline int is_ethofld(const struct adapter *adap)
- 	return adap->params.ethofld;
- }
- 
-+/* Number of control Tx queues in use: one per port per enabled uP core */
-+static inline unsigned int cxgb4_num_ctrlq(const struct adapter *adap)
-+{
-+	return adap->params.nports * adap->params.num_up_cores;
-+}
-+
- static inline u32 t4_read_reg(struct adapter *adap, u32 reg_addr)
++pci_ers_result_t cxgb4_pci_eeh_err_detected(struct pci_dev *pdev,
++					    pci_channel_state_t state);
++pci_ers_result_t cxgb4_pci_eeh_slot_reset(struct pci_dev *pdev);
++void cxgb4_pci_eeh_resume(struct pci_dev *pdev);
++void cxgb4_pci_eeh_reset_prepare(struct pci_dev *pdev);
++void cxgb4_pci_eeh_reset_done(struct pci_dev *pdev);
++int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs);
++int cxgb4_adap_probe(struct adapter *adapter);
++void cxgb4_adap_remove(struct adapter *adapter);
++void cxgb4_adap_shutdown(struct adapter *adapter);
+ int t4_set_addr_hash(struct adapter *adap, unsigned int mbox, unsigned int viid,
+ 		     bool ucast, u64 vec, bool sleep_ok);
+ int t4_enable_vi_params(struct adapter *adap, unsigned int mbox,
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.c
+index 7d5204834ee2..7c5437423696 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.c
+@@ -273,13 +273,24 @@ void cxgb4_dcb_state_fsm(struct net_device *dev,
+ void cxgb4_dcb_handle_fw_update(struct adapter *adap,
+ 				const struct fw_port_cmd *pcmd)
  {
- 	return readl(adap->regs + reg_addr);
-@@ -1887,6 +1921,7 @@ unsigned int qtimer_val(const struct adapter *adap,
- 			const struct sge_rspq *q);
- 
- int t4_init_devlog_params(struct adapter *adapter);
-+unsigned int t4_sge_get_qpp(struct adapter *adap, unsigned int qtype);
- int t4_init_sge_params(struct adapter *adapter);
- int t4_init_tp_params(struct adapter *adap, bool sleep_ok);
- int t4_filter_field_shift(const struct adapter *adap, int filter_sel);
-@@ -1915,24 +1950,41 @@ void t4_read_rss_vf_config(struct adapter *adapter, unsigned int index,
- u32 t4_read_rss_pf_map(struct adapter *adapter, bool sleep_ok);
- u32 t4_read_rss_pf_mask(struct adapter *adapter, bool sleep_ok);
- 
-+u8 t4_get_tp_port_chan(struct adapter *adap, u8 pidx);
- unsigned int t4_get_mps_bg_map(struct adapter *adapter, int pidx);
- unsigned int t4_get_tp_ch_map(struct adapter *adapter, int pidx);
- void t4_pmtx_get_stats(struct adapter *adap, u32 cnt[], u64 cycles[]);
- void t4_pmrx_get_stats(struct adapter *adap, u32 cnt[], u64 cycles[]);
-+void t4_pmrx_cache_get_stats(struct adapter *adap, u32 stats[]);
-+u8 t4_cim_num_ibq(struct adapter *adap);
-+u8 t4_cim_num_obq(struct adapter *adap);
-+void t4_read_cimq_cfg_core(struct adapter *adap, u8 coreid, u16 *base,
-+			   u16 *size, u16 *thres);
- int t4_read_cim_ibq(struct adapter *adap, unsigned int qid, u32 *data,
- 		    size_t n);
-+int t4_read_cim_obq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
-+			 size_t n);
- int t4_read_cim_obq(struct adapter *adap, unsigned int qid, u32 *data,
- 		    size_t n);
-+int t4_cim_read_core(struct adapter *adap, u8 group, u8 coreid,
-+		     unsigned int addr, unsigned int n, unsigned int *valp);
- int t4_cim_read(struct adapter *adap, unsigned int addr, unsigned int n,
- 		unsigned int *valp);
-+int t4_cim_write_core(struct adapter *adap, u8 group, u8 coreid,
-+		      unsigned int addr, unsigned int n,
-+		      const unsigned int *valp);
- int t4_cim_write(struct adapter *adap, unsigned int addr, unsigned int n,
- 		 const unsigned int *valp);
-+int t4_cim_read_la_core(struct adapter *adap, u8 coreid, u32 *la_buf,
-+			u32 *wrptr);
- int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr);
- void t4_cim_read_pif_la(struct adapter *adap, u32 *pif_req, u32 *pif_rsp,
- 			unsigned int *pif_req_wrptr,
- 			unsigned int *pif_rsp_wrptr);
- void t4_cim_read_ma_la(struct adapter *adap, u32 *ma_req, u32 *ma_rsp);
- void t4_read_cimq_cfg(struct adapter *adap, u16 *base, u16 *size, u16 *thres);
-+int t4_read_cim_ibq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
-+			 size_t n);
- const char *t4_get_port_type_description(enum fw_port_type port_type);
- void t4_get_port_stats(struct adapter *adap, int idx, struct port_stats *p);
- void t4_get_port_stats_offset(struct adapter *adap, int idx,
-@@ -2063,6 +2115,7 @@ int t4_set_trace_filter(struct adapter *adapter, const struct trace_params *tp,
- 			int filter_index, int enable);
- void t4_get_trace_filter(struct adapter *adapter, struct trace_params *tp,
- 			 int filter_index, int *enabled);
-+void t4_set_trace_rss_control(struct adapter *adap, u8 chan, u16 qid);
- int t4_fwaddrspace_write(struct adapter *adap, unsigned int mbox,
- 			 u32 addr, u32 val);
- void t4_read_pace_tbl(struct adapter *adap, unsigned int pace_vals[NTX_SCHED]);
-@@ -2095,9 +2148,15 @@ void t4_uld_mem_free(struct adapter *adap);
- int t4_uld_mem_alloc(struct adapter *adap);
- void t4_uld_clean_up(struct adapter *adap);
- void t4_register_netevent_notifier(void);
-+int t4_i2c_io(struct adapter *adap, unsigned int mbox, int port,
-+	      unsigned int devid, unsigned int offset,
-+	      unsigned int len, u8 *buf, bool write);
- int t4_i2c_rd(struct adapter *adap, unsigned int mbox, int port,
- 	      unsigned int devid, unsigned int offset,
- 	      unsigned int len, u8 *buf);
-+int t4_i2c_wr(struct adapter *adap, unsigned int mbox, int port,
-+	      unsigned int devid, unsigned int offset,
-+	      unsigned int len, u8 *buf);
- int t4_load_boot(struct adapter *adap, u8 *boot_data,
- 		 unsigned int boot_addr, unsigned int size);
- int t4_load_bootcfg(struct adapter *adap,
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
-index 7ffe818ee000..fce77152f69f 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
-@@ -1081,7 +1081,7 @@ static const struct seq_operations devlog_seq_ops = {
- static int devlog_open(struct inode *inode, struct file *file)
- {
- 	struct adapter *adap = inode->i_private;
--	struct devlog_params *dparams = &adap->params.devlog;
-+	struct devlog_params *dparams = &adap->params.devlog[0];
- 	struct devlog_info *dinfo;
- 	unsigned int index;
- 	u32 fseqno;
-@@ -2663,7 +2663,7 @@ static int sge_qinfo_show(struct seq_file *seq, void *v)
- 	struct sge *s = &adap->sge;
- 
- 	eth_entries = DIV_ROUND_UP(adap->sge.ethqsets, 4);
--	ctrl_entries = DIV_ROUND_UP(MAX_CTRL_QUEUES, 4);
-+	ctrl_entries = DIV_ROUND_UP(cxgb4_num_ctrlq(adap), 4);
- 
- 	if (r)
- 		seq_putc(seq, '\n');
-@@ -3104,7 +3104,7 @@ do { \
- 	if (r < ctrl_entries) {
- 		const struct sge_ctrl_txq *tx = &s->ctrlq[r * 4];
- 
--		n = min(4, adap->params.nports - 4 * r);
-+		n = min_t(int, 4, cxgb4_num_ctrlq(adap) - 4 * r);
- 
- 		S("QType:", "Control");
- 		T("TxQ ID:", q.cntxt_id);
-@@ -3203,7 +3203,7 @@ static int sge_queue_entries(struct adapter *adap)
- lld_only:
- 	return DIV_ROUND_UP(adap->sge.ethqsets, 4) + mirror_rxq_entries +
- 	       eohw_entries + eosw_entries + tot_uld_entries +
--	       DIV_ROUND_UP(MAX_CTRL_QUEUES, 4) + 1;
-+	       DIV_ROUND_UP(cxgb4_num_ctrlq(adap), 4) + 1;
- }
- 
- static void *sge_queue_start(struct seq_file *seq, loff_t *pos)
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index cc03973fe988..45913587d83a 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -6684,6 +6684,7 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	spin_lock_init(&adapter->stats_lock);
- 	spin_lock_init(&adapter->tid_release_lock);
- 	spin_lock_init(&adapter->win0_lock);
-+	mutex_init(&adapter->cim_lock);
- 
- 	INIT_WORK(&adapter->tid_release_task, process_tid_release_list);
- 	INIT_WORK(&adapter->db_full_task, process_db_full);
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c
-index acce2f37288b..0ba2da178bfa 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.c
-@@ -39,6 +39,7 @@
- #include "t4_values.h"
- #include "t4fw_api.h"
- #include "t4fw_version.h"
-+#include <linux/kernel.h>
- 
- /**
-  *	t4_wait_op_done_val - wait until an operation is completed
-@@ -504,11 +505,18 @@ static int t4_edc_err_read(struct adapter *adap, int idx)
- 
- unsigned int t4_pcie_mem_access_base_win_reg(struct adapter *adap, int win)
- {
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		return T7_PCIE_MEM_ACCESS_REG(T7_PCIE_MEM_ACCESS_BASE_WIN_A,
-+				win);
- 	return PCIE_MEM_ACCESS_REG(PCIE_MEM_ACCESS_BASE_WIN_A, win);
- }
- 
- unsigned int t4_pcie_mem_access_offset_reg(struct adapter *adap, int win)
- {
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		return T7_PCIE_MEM_ACCESS_REG(PCIE_MEM_ACCESS_OFFSET0_A,
-+				win);
+-	const union fw_port_dcb *fwdcb = &pcmd->u.dcb;
+ 	int port = FW_PORT_CMD_PORTID_G(be32_to_cpu(pcmd->op_to_portid));
+-	struct net_device *dev = adap->port[adap->chan_map[port]];
+-	struct port_info *pi = netdev_priv(dev);
+-	struct port_dcb_info *dcb = &pi->dcb;
++	const union fw_port_dcb *fwdcb = &pcmd->u.dcb;
+ 	int dcb_type = pcmd->u.dcb.pgid.type;
++	struct port_dcb_info *dcb;
+ 	int dcb_running_version;
++	struct net_device *dev;
++	struct port_info *pi;
 +
- 	return PCIE_MEM_ACCESS_REG(PCIE_MEM_ACCESS_OFFSET_A, win);
- }
- 
-@@ -517,6 +525,13 @@ void t4_pcie_mem_access_offset_write(struct adapter *adap, u64 off, int win,
- {
- 	u32 reg = t4_pcie_mem_access_offset_reg(adap, win);
- 
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		off >>= T7_MEMOFST_SHIFT_X;
-+		t4_write_reg64(adap, reg, off | pf);
-+		t4_read_reg64(adap, reg); /* Flush */
++	dev = cxgb4_port_chan_to_netdev(adap, port);
++	if (!dev) {
++		dev_warn(adap->pdev_dev,
++			 "Could not get netdevice for handling DCB FW update for port: %d\n",
++			 port);
 +		return;
 +	}
 +
- 	t4_write_reg(adap, reg, off | pf);
- 	t4_read_reg(adap, reg); /* Flush */
- }
-@@ -544,14 +559,20 @@ int t4_memory_rw_init(struct adapter *adap, int win, int mtype, u64 *mem_off,
- 	 * MEM_MC1  = 3 -- for chips with 2 memory controllers (e.g. T5)
- 	 * MEM_HMA  = 4
- 	 */
--	edc_size  = EDRAM0_SIZE_G(t4_read_reg(adap, MA_EDRAM0_BAR_A));
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		edc_size  = T7_EDRAM0_SIZE_G(t4_read_reg(adap, MA_EDRAM0_BAR_A));
-+	else
-+		edc_size  = EDRAM0_SIZE_G(t4_read_reg(adap, MA_EDRAM0_BAR_A));
-+
- 	if (mtype == MEM_HMA) {
- 		*mem_off = 2 * (edc_size * 1024 * 1024);
- 	} else if (mtype != MEM_MC1) {
- 		*mem_off = (mtype * (edc_size * 1024 * 1024));
- 	} else {
--		mc_size = EXT_MEM0_SIZE_G(t4_read_reg(adap,
--						      MA_EXT_MEMORY0_BAR_A));
-+		if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+			mc_size = T7_EXT_MEM0_SIZE_G(t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A));
-+		else
-+			mc_size = EXT_MEM0_SIZE_G(t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A));
- 		*mem_off = ((u64)(MEM_MC0 * edc_size + mc_size)) * 1024 * 1024;
- 	}
++	pi = netdev_priv(dev);
++	dcb = &pi->dcb;
  
-@@ -852,6 +873,8 @@ unsigned int t4_get_regs_len(struct adapter *adapter)
- 	case CHELSIO_T5:
- 	case CHELSIO_T6:
- 		return T5_REGMAP_SIZE;
-+	case CHELSIO_T7:
-+		return T7_REGMAP_SIZE;
- 	}
+ 	/* Handle Firmware DCB Control messages separately since they drive
+ 	 * our state machine.
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h
+index 1471cf0deb58..bc75a670b488 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.h
+@@ -61,7 +61,14 @@ struct seq_tab *seq_open_tab(struct file *f, unsigned int rows,
+ 			     unsigned int width, unsigned int have_header,
+ 			     int (*show)(struct seq_file *seq, void *v, int i));
  
- 	dev_err(adapter->pdev_dev,
-@@ -2653,6 +2676,648 @@ void t4_get_regs(struct adapter *adap, void *buf, size_t buf_size)
- 		0x51300, 0x51324,
- 	};
- 
-+	static const unsigned int t7_reg_ranges[] = {
-+		0x1008, 0x101c,
-+		0x1024, 0x10a8,
-+		0x10b4, 0x10f8,
-+		0x1100, 0x1114,
-+		0x111c, 0x112c,
-+		0x1138, 0x113c,
-+		0x1144, 0x115c,
-+		0x1180, 0x1184,
-+		0x1190, 0x1194,
-+		0x11a0, 0x11a4,
-+		0x11b0, 0x11d0,
-+		0x11fc, 0x1278,
-+		0x1280, 0x1368,
-+		0x1700, 0x172c,
-+		0x173c, 0x1760,
-+		0x1800, 0x18fc,
-+		0x3000, 0x3044,
-+		0x30a4, 0x30b0,
-+		0x30b8, 0x30d8,
-+		0x30e0, 0x30e8,
-+		0x3140, 0x357c,
-+		0x35a8, 0x35cc,
-+		0x35e0, 0x35ec,
-+		0x3600, 0x37fc,
-+		0x3804, 0x3818,
-+		0x3880, 0x388c,
-+		0x3900, 0x3904,
-+		0x3910, 0x3978,
-+		0x3980, 0x399c,
-+		0x4700, 0x4720,
-+		0x4728, 0x475c,
-+		0x480c, 0x4814,
-+		0x4890, 0x489c,
-+		0x48a4, 0x48ac,
-+		0x48b8, 0x48bc,
-+		0x4900, 0x4924,
-+		0x4ffc, 0x4ffc,
-+		0x5500, 0x5624,
-+		0x56c4, 0x56ec,
-+		0x56f4, 0x5720,
-+		0x5728, 0x575c,
-+		0x580c, 0x5814,
-+		0x5890, 0x589c,
-+		0x58a4, 0x58ac,
-+		0x58b8, 0x58bc,
-+		0x5940, 0x598c,
-+		0x59b0, 0x59c8,
-+		0x59d0, 0x59dc,
-+		0x59fc, 0x5a18,
-+		0x5a60, 0x5a6c,
-+		0x5a80, 0x5a8c,
-+		0x5a94, 0x5a9c,
-+		0x5b94, 0x5bec,
-+		0x5bf8, 0x5bfc,
-+		0x5c10, 0x5c40,
-+		0x5c4c, 0x5e48,
-+		0x5e50, 0x5e94,
-+		0x5ea0, 0x5eb0,
-+		0x5ec0, 0x5ec0,
-+		0x5ec8, 0x5ed0,
-+		0x5ee0, 0x5ee0,
-+		0x5ef0, 0x5ef0,
-+		0x5f00, 0x5f04,
-+		0x5f0c, 0x5f10,
-+		0x5f20, 0x5f78,
-+		0x5f84, 0x5f88,
-+		0x5f90, 0x5fd8,
-+		0x6000, 0x6020,
-+		0x6028, 0x6030,
-+		0x6044, 0x609c,
-+		0x60a8, 0x60ac,
-+		0x60b8, 0x60ec,
-+		0x6100, 0x6104,
-+		0x6118, 0x611c,
-+		0x6150, 0x6150,
-+		0x6180, 0x61b8,
-+		0x7700, 0x77a8,
-+		0x77b0, 0x7888,
-+		0x78cc, 0x7970,
-+		0x7b00, 0x7b00,
-+		0x7b08, 0x7b0c,
-+		0x7b24, 0x7b84,
-+		0x7b8c, 0x7c2c,
-+		0x7c34, 0x7c40,
-+		0x7c48, 0x7c68,
-+		0x7c70, 0x7c7c,
-+		0x7d00, 0x7ddc,
-+		0x7de4, 0x7e38,
-+		0x7e40, 0x7e44,
-+		0x7e4c, 0x7e74,
-+		0x7e80, 0x7ee0,
-+		0x7ee8, 0x7f0c,
-+		0x7f20, 0x7f5c,
-+		0x8dc0, 0x8de8,
-+		0x8df8, 0x8e04,
-+		0x8e10, 0x8e30,
-+		0x8e7c, 0x8ee8,
-+		0x8f88, 0x8f88,
-+		0x8f90, 0x8fb0,
-+		0x8fb8, 0x9058,
-+		0x9074, 0x90f8,
-+		0x9100, 0x912c,
-+		0x9138, 0x9188,
-+		0x9400, 0x9414,
-+		0x9430, 0x9440,
-+		0x9454, 0x9454,
-+		0x945c, 0x947c,
-+		0x9498, 0x94b8,
-+		0x9600, 0x9600,
-+		0x9608, 0x9638,
-+		0x9640, 0x9704,
-+		0x9710, 0x971c,
-+		0x9800, 0x9804,
-+		0x9854, 0x9854,
-+		0x9c00, 0x9c6c,
-+		0x9c80, 0x9cec,
-+		0x9d00, 0x9d6c,
-+		0x9d80, 0x9dec,
-+		0x9e00, 0x9e6c,
-+		0x9e80, 0x9eec,
-+		0x9f00, 0x9f6c,
-+		0x9f80, 0x9fec,
-+		0xa000, 0xa06c,
-+		0xa080, 0xa0ec,
-+		0xa100, 0xa16c,
-+		0xa180, 0xa1ec,
-+		0xa200, 0xa26c,
-+		0xa280, 0xa2ec,
-+		0xa300, 0xa36c,
-+		0xa380, 0xa458,
-+		0xa460, 0xa4f8,
-+		0xd000, 0xd03c,
-+		0xd100, 0xd134,
-+		0xd200, 0xd214,
-+		0xd220, 0xd234,
-+		0xd240, 0xd254,
-+		0xd260, 0xd274,
-+		0xd280, 0xd294,
-+		0xd2a0, 0xd2b4,
-+		0xd2c0, 0xd2d4,
-+		0xd2e0, 0xd2f4,
-+		0xd300, 0xd31c,
-+		0xdfc0, 0xdfe0,
-+		0xe000, 0xe00c,
-+		0xf000, 0xf008,
-+		0xf010, 0xf06c,
-+		0x11000, 0x11014,
-+		0x11048, 0x11120,
-+		0x11130, 0x11144,
-+		0x11174, 0x11178,
-+		0x11190, 0x111a0,
-+		0x111e4, 0x112f0,
-+		0x11300, 0x1133c,
-+		0x11408, 0x1146c,
-+		0x12000, 0x12004,
-+		0x12060, 0x122c4,
-+		0x19040, 0x1906c,
-+		0x19078, 0x19080,
-+		0x1908c, 0x190e8,
-+		0x190f0, 0x190f8,
-+		0x19100, 0x19110,
-+		0x19120, 0x19124,
-+		0x19150, 0x19194,
-+		0x1919c, 0x191a0,
-+		0x191ac, 0x191c8,
-+		0x191d0, 0x191e4,
-+		0x19250, 0x19250,
-+		0x19258, 0x19268,
-+		0x19278, 0x19278,
-+		0x19280, 0x192b0,
-+		0x192bc, 0x192f0,
-+		0x19300, 0x19308,
-+		0x19310, 0x19318,
-+		0x19320, 0x19328,
-+		0x19330, 0x19330,
-+		0x19348, 0x1934c,
-+		0x193f8, 0x19428,
-+		0x19430, 0x19444,
-+		0x1944c, 0x1946c,
-+		0x19474, 0x1947c,
-+		0x19488, 0x194cc,
-+		0x194f0, 0x194f8,
-+		0x19c00, 0x19c48,
-+		0x19c50, 0x19c80,
-+		0x19c94, 0x19c98,
-+		0x19ca0, 0x19cdc,
-+		0x19ce4, 0x19cf8,
-+		0x19d00, 0x19d30,
-+		0x19d50, 0x19d80,
-+		0x19d94, 0x19d98,
-+		0x19da0, 0x19de0,
-+		0x19df0, 0x19e10,
-+		0x19e50, 0x19e6c,
-+		0x19ea0, 0x19ebc,
-+		0x19ec4, 0x19ef4,
-+		0x19f04, 0x19f2c,
-+		0x19f34, 0x19f34,
-+		0x19f40, 0x19f50,
-+		0x19f90, 0x19fb4,
-+		0x19fbc, 0x19fbc,
-+		0x19fc4, 0x19fc8,
-+		0x19fd0, 0x19fe4,
-+		0x1a000, 0x1a004,
-+		0x1a010, 0x1a06c,
-+		0x1a0b0, 0x1a0e4,
-+		0x1a0ec, 0x1a108,
-+		0x1a114, 0x1a130,
-+		0x1a138, 0x1a1c4,
-+		0x1a1fc, 0x1a29c,
-+		0x1a2a8, 0x1a2b8,
-+		0x1a2c0, 0x1a388,
-+		0x1a398, 0x1a3ac,
-+		0x1e008, 0x1e00c,
-+		0x1e040, 0x1e044,
-+		0x1e04c, 0x1e04c,
-+		0x1e284, 0x1e290,
-+		0x1e2c0, 0x1e2c0,
-+		0x1e2e0, 0x1e2e4,
-+		0x1e300, 0x1e384,
-+		0x1e3c0, 0x1e3c8,
-+		0x1e408, 0x1e40c,
-+		0x1e440, 0x1e444,
-+		0x1e44c, 0x1e44c,
-+		0x1e684, 0x1e690,
-+		0x1e6c0, 0x1e6c0,
-+		0x1e6e0, 0x1e6e4,
-+		0x1e700, 0x1e784,
-+		0x1e7c0, 0x1e7c8,
-+		0x1e808, 0x1e80c,
-+		0x1e840, 0x1e844,
-+		0x1e84c, 0x1e84c,
-+		0x1ea84, 0x1ea90,
-+		0x1eac0, 0x1eac0,
-+		0x1eae0, 0x1eae4,
-+		0x1eb00, 0x1eb84,
-+		0x1ebc0, 0x1ebc8,
-+		0x1ec08, 0x1ec0c,
-+		0x1ec40, 0x1ec44,
-+		0x1ec4c, 0x1ec4c,
-+		0x1ee84, 0x1ee90,
-+		0x1eec0, 0x1eec0,
-+		0x1eee0, 0x1eee4,
-+		0x1ef00, 0x1ef84,
-+		0x1efc0, 0x1efc8,
-+		0x1f008, 0x1f00c,
-+		0x1f040, 0x1f044,
-+		0x1f04c, 0x1f04c,
-+		0x1f284, 0x1f290,
-+		0x1f2c0, 0x1f2c0,
-+		0x1f2e0, 0x1f2e4,
-+		0x1f300, 0x1f384,
-+		0x1f3c0, 0x1f3c8,
-+		0x1f408, 0x1f40c,
-+		0x1f440, 0x1f444,
-+		0x1f44c, 0x1f44c,
-+		0x1f684, 0x1f690,
-+		0x1f6c0, 0x1f6c0,
-+		0x1f6e0, 0x1f6e4,
-+		0x1f700, 0x1f784,
-+		0x1f7c0, 0x1f7c8,
-+		0x1f808, 0x1f80c,
-+		0x1f840, 0x1f844,
-+		0x1f84c, 0x1f84c,
-+		0x1fa84, 0x1fa90,
-+		0x1fac0, 0x1fac0,
-+		0x1fae0, 0x1fae4,
-+		0x1fb00, 0x1fb84,
-+		0x1fbc0, 0x1fbc8,
-+		0x1fc08, 0x1fc0c,
-+		0x1fc40, 0x1fc44,
-+		0x1fc4c, 0x1fc4c,
-+		0x1fe84, 0x1fe90,
-+		0x1fec0, 0x1fec0,
-+		0x1fee0, 0x1fee4,
-+		0x1ff00, 0x1ff84,
-+		0x1ffc0, 0x1ffc8,
-+		0x30000, 0x30038,
-+		0x30100, 0x3017c,
-+		0x30190, 0x301a0,
-+		0x301a8, 0x301b8,
-+		0x301c4, 0x301c8,
-+		0x301d0, 0x301e0,
-+		0x30200, 0x30344,
-+		0x30400, 0x304b4,
-+		0x304c0, 0x3052c,
-+		0x30540, 0x3065c,
-+		0x30800, 0x30848,
-+		0x30850, 0x308a8,
-+		0x308b8, 0x308c0,
-+		0x308cc, 0x308dc,
-+		0x30900, 0x30904,
-+		0x3090c, 0x30914,
-+		0x3091c, 0x30928,
-+		0x30930, 0x3093c,
-+		0x30944, 0x30948,
-+		0x30954, 0x30974,
-+		0x3097c, 0x30980,
-+		0x30a00, 0x30a20,
-+		0x30a38, 0x30a3c,
-+		0x30a50, 0x30a50,
-+		0x30a80, 0x30a80,
-+		0x30a88, 0x30aa8,
-+		0x30ab0, 0x30ab4,
-+		0x30ac8, 0x30ad4,
-+		0x30b28, 0x30b84,
-+		0x30b98, 0x30bb8,
-+		0x30c98, 0x30d14,
-+		0x31000, 0x31020,
-+		0x31038, 0x3103c,
-+		0x31050, 0x31050,
-+		0x31080, 0x31080,
-+		0x31088, 0x310a8,
-+		0x310b0, 0x310b4,
-+		0x310c8, 0x310d4,
-+		0x31128, 0x31184,
-+		0x31198, 0x311b8,
-+		0x32000, 0x32038,
-+		0x32100, 0x3217c,
-+		0x32190, 0x321a0,
-+		0x321a8, 0x321b8,
-+		0x321c4, 0x321c8,
-+		0x321d0, 0x321e0,
-+		0x32200, 0x32344,
-+		0x32400, 0x324b4,
-+		0x324c0, 0x3252c,
-+		0x32540, 0x3265c,
-+		0x32800, 0x32848,
-+		0x32850, 0x328a8,
-+		0x328b8, 0x328c0,
-+		0x328cc, 0x328dc,
-+		0x32900, 0x32904,
-+		0x3290c, 0x32914,
-+		0x3291c, 0x32928,
-+		0x32930, 0x3293c,
-+		0x32944, 0x32948,
-+		0x32954, 0x32974,
-+		0x3297c, 0x32980,
-+		0x32a00, 0x32a20,
-+		0x32a38, 0x32a3c,
-+		0x32a50, 0x32a50,
-+		0x32a80, 0x32a80,
-+		0x32a88, 0x32aa8,
-+		0x32ab0, 0x32ab4,
-+		0x32ac8, 0x32ad4,
-+		0x32b28, 0x32b84,
-+		0x32b98, 0x32bb8,
-+		0x32c98, 0x32d14,
-+		0x33000, 0x33020,
-+		0x33038, 0x3303c,
-+		0x33050, 0x33050,
-+		0x33080, 0x33080,
-+		0x33088, 0x330a8,
-+		0x330b0, 0x330b4,
-+		0x330c8, 0x330d4,
-+		0x33128, 0x33184,
-+		0x33198, 0x331b8,
-+		0x34000, 0x34038,
-+		0x34100, 0x3417c,
-+		0x34190, 0x341a0,
-+		0x341a8, 0x341b8,
-+		0x341c4, 0x341c8,
-+		0x341d0, 0x341e0,
-+		0x34200, 0x34344,
-+		0x34400, 0x344b4,
-+		0x344c0, 0x3452c,
-+		0x34540, 0x3465c,
-+		0x34800, 0x34848,
-+		0x34850, 0x348a8,
-+		0x348b8, 0x348c0,
-+		0x348cc, 0x348dc,
-+		0x34900, 0x34904,
-+		0x3490c, 0x34914,
-+		0x3491c, 0x34928,
-+		0x34930, 0x3493c,
-+		0x34944, 0x34948,
-+		0x34954, 0x34974,
-+		0x3497c, 0x34980,
-+		0x34a00, 0x34a20,
-+		0x34a38, 0x34a3c,
-+		0x34a50, 0x34a50,
-+		0x34a80, 0x34a80,
-+		0x34a88, 0x34aa8,
-+		0x34ab0, 0x34ab4,
-+		0x34ac8, 0x34ad4,
-+		0x34b28, 0x34b84,
-+		0x34b98, 0x34bb8,
-+		0x34c98, 0x34d14,
-+		0x35000, 0x35020,
-+		0x35038, 0x3503c,
-+		0x35050, 0x35050,
-+		0x35080, 0x35080,
-+		0x35088, 0x350a8,
-+		0x350b0, 0x350b4,
-+		0x350c8, 0x350d4,
-+		0x35128, 0x35184,
-+		0x35198, 0x351b8,
-+		0x36000, 0x36038,
-+		0x36100, 0x3617c,
-+		0x36190, 0x361a0,
-+		0x361a8, 0x361b8,
-+		0x361c4, 0x361c8,
-+		0x361d0, 0x361e0,
-+		0x36200, 0x36344,
-+		0x36400, 0x364b4,
-+		0x364c0, 0x3652c,
-+		0x36540, 0x3665c,
-+		0x36800, 0x36848,
-+		0x36850, 0x368a8,
-+		0x368b8, 0x368c0,
-+		0x368cc, 0x368dc,
-+		0x36900, 0x36904,
-+		0x3690c, 0x36914,
-+		0x3691c, 0x36928,
-+		0x36930, 0x3693c,
-+		0x36944, 0x36948,
-+		0x36954, 0x36974,
-+		0x3697c, 0x36980,
-+		0x36a00, 0x36a20,
-+		0x36a38, 0x36a3c,
-+		0x36a50, 0x36a50,
-+		0x36a80, 0x36a80,
-+		0x36a88, 0x36aa8,
-+		0x36ab0, 0x36ab4,
-+		0x36ac8, 0x36ad4,
-+		0x36b28, 0x36b84,
-+		0x36b98, 0x36bb8,
-+		0x36c98, 0x36d14,
-+		0x37000, 0x37020,
-+		0x37038, 0x3703c,
-+		0x37050, 0x37050,
-+		0x37080, 0x37080,
-+		0x37088, 0x370a8,
-+		0x370b0, 0x370b4,
-+		0x370c8, 0x370d4,
-+		0x37128, 0x37184,
-+		0x37198, 0x371b8,
-+		0x38000, 0x380b0,
-+		0x380b8, 0x38130,
-+		0x38140, 0x38140,
-+		0x38150, 0x38154,
-+		0x38160, 0x381c4,
-+		0x381d0, 0x38204,
-+		0x3820c, 0x38214,
-+		0x3821c, 0x3822c,
-+		0x38244, 0x38244,
-+		0x38254, 0x38274,
-+		0x3827c, 0x38280,
-+		0x38300, 0x38304,
-+		0x3830c, 0x38314,
-+		0x3831c, 0x3832c,
-+		0x38344, 0x38344,
-+		0x38354, 0x38374,
-+		0x3837c, 0x38380,
-+		0x38400, 0x38424,
-+		0x38438, 0x3843c,
-+		0x38480, 0x38480,
-+		0x384a8, 0x384a8,
-+		0x384b0, 0x384b4,
-+		0x384c8, 0x38514,
-+		0x38600, 0x3860c,
-+		0x3861c, 0x38624,
-+		0x38900, 0x38924,
-+		0x38938, 0x3893c,
-+		0x38980, 0x38980,
-+		0x389a8, 0x389a8,
-+		0x389b0, 0x389b4,
-+		0x389c8, 0x38a14,
-+		0x38b00, 0x38b0c,
-+		0x38b1c, 0x38b24,
-+		0x38e00, 0x38e00,
-+		0x38e18, 0x38e20,
-+		0x38e38, 0x38e40,
-+		0x38e58, 0x38e60,
-+		0x38e78, 0x38e80,
-+		0x38e98, 0x38ea0,
-+		0x38eb8, 0x38ec0,
-+		0x38ed8, 0x38ee0,
-+		0x38ef8, 0x38f08,
-+		0x38f10, 0x38f2c,
-+		0x38f80, 0x38ffc,
-+		0x39080, 0x39080,
-+		0x39088, 0x39090,
-+		0x39100, 0x39108,
-+		0x39120, 0x39128,
-+		0x39140, 0x39148,
-+		0x39160, 0x39168,
-+		0x39180, 0x39188,
-+		0x391a0, 0x391a8,
-+		0x391c0, 0x391c8,
-+		0x391e0, 0x391e8,
-+		0x39200, 0x39200,
-+		0x39208, 0x39240,
-+		0x39300, 0x39300,
-+		0x39308, 0x39340,
-+		0x39400, 0x39400,
-+		0x39408, 0x39440,
-+		0x39500, 0x39500,
-+		0x39508, 0x39540,
-+		0x39600, 0x39600,
-+		0x39608, 0x39640,
-+		0x39700, 0x39700,
-+		0x39708, 0x39740,
-+		0x39800, 0x39800,
-+		0x39808, 0x39840,
-+		0x39900, 0x39900,
-+		0x39908, 0x39940,
-+		0x39a00, 0x39a04,
-+		0x39a10, 0x39a14,
-+		0x39a1c, 0x39aa8,
-+		0x39b00, 0x39ecc,
-+		0x3a000, 0x3a004,
-+		0x3a050, 0x3a084,
-+		0x3a090, 0x3a09c,
-+		0x3a93c, 0x3a93c,
-+		0x3b93c, 0x3b93c,
-+		0x3c93c, 0x3c93c,
-+		0x3d93c, 0x3d93c,
-+		0x3e000, 0x3e020,
-+		0x3e03c, 0x3e05c,
-+		0x3e100, 0x3e120,
-+		0x3e13c, 0x3e15c,
-+		0x3e200, 0x3e220,
-+		0x3e23c, 0x3e25c,
-+		0x3e300, 0x3e320,
-+		0x3e33c, 0x3e35c,
-+		0x3f000, 0x3f034,
-+		0x3f100, 0x3f130,
-+		0x3f200, 0x3f218,
-+		0x44000, 0x44014,
-+		0x44020, 0x44028,
-+		0x44030, 0x44030,
-+		0x44100, 0x44114,
-+		0x44120, 0x44128,
-+		0x44130, 0x44130,
-+		0x44200, 0x44214,
-+		0x44220, 0x44228,
-+		0x44230, 0x44230,
-+		0x44300, 0x44314,
-+		0x44320, 0x44328,
-+		0x44330, 0x44330,
-+		0x44400, 0x44414,
-+		0x44420, 0x44428,
-+		0x44430, 0x44430,
-+		0x44500, 0x44514,
-+		0x44520, 0x44528,
-+		0x44530, 0x44530,
-+		0x44714, 0x44718,
-+		0x44730, 0x44730,
-+		0x447c0, 0x447c0,
-+		0x447f0, 0x447f0,
-+		0x447f8, 0x447fc,
-+		0x45000, 0x45014,
-+		0x45020, 0x45028,
-+		0x45030, 0x45030,
-+		0x45100, 0x45114,
-+		0x45120, 0x45128,
-+		0x45130, 0x45130,
-+		0x45200, 0x45214,
-+		0x45220, 0x45228,
-+		0x45230, 0x45230,
-+		0x45300, 0x45314,
-+		0x45320, 0x45328,
-+		0x45330, 0x45330,
-+		0x45400, 0x45414,
-+		0x45420, 0x45428,
-+		0x45430, 0x45430,
-+		0x45500, 0x45514,
-+		0x45520, 0x45528,
-+		0x45530, 0x45530,
-+		0x45714, 0x45718,
-+		0x45730, 0x45730,
-+		0x457c0, 0x457c0,
-+		0x457f0, 0x457f0,
-+		0x457f8, 0x457fc,
-+		0x46000, 0x46010,
-+		0x46020, 0x46034,
-+		0x46040, 0x46050,
-+		0x46060, 0x46088,
-+		0x47000, 0x4709c,
-+		0x470c0, 0x470d4,
-+		0x47100, 0x471a8,
-+		0x471b0, 0x471e8,
-+		0x47200, 0x47210,
-+		0x4721c, 0x47230,
-+		0x47238, 0x47238,
-+		0x47240, 0x472ac,
-+		0x472d0, 0x472f4,
-+		0x47300, 0x47310,
-+		0x47318, 0x47348,
-+		0x47350, 0x47354,
-+		0x47380, 0x47388,
-+		0x47390, 0x47394,
-+		0x47400, 0x47448,
-+		0x47450, 0x47458,
-+		0x47500, 0x4751c,
-+		0x47530, 0x4754c,
-+		0x47560, 0x4757c,
-+		0x47590, 0x475ac,
-+		0x47600, 0x47630,
-+		0x47640, 0x47644,
-+		0x47660, 0x4769c,
-+		0x47700, 0x47710,
-+		0x47740, 0x47750,
-+		0x4775c, 0x4779c,
-+		0x477b0, 0x477bc,
-+		0x477c4, 0x477c8,
-+		0x477d4, 0x477fc,
-+		0x48000, 0x48004,
-+		0x48018, 0x4801c,
-+		0x49304, 0x49320,
-+		0x4932c, 0x4932c,
-+		0x49334, 0x493f0,
-+		0x49400, 0x49410,
-+		0x49460, 0x494f4,
-+		0x50000, 0x50084,
-+		0x50090, 0x500cc,
-+		0x50300, 0x50384,
-+		0x50400, 0x50404,
-+		0x50800, 0x50884,
-+		0x50890, 0x508cc,
-+		0x50b00, 0x50b84,
-+		0x50c00, 0x50c04,
-+		0x51000, 0x51020,
-+		0x51028, 0x510c4,
-+		0x51104, 0x51108,
-+		0x51200, 0x51274,
-+		0x51300, 0x51324,
-+		0x51400, 0x51548,
-+		0x51550, 0x51554,
-+		0x5155c, 0x51584,
-+		0x5158c, 0x515c8,
-+		0x515f0, 0x515f4,
-+		0x58000, 0x58004,
-+		0x58018, 0x5801c,
-+		0x59304, 0x59320,
-+		0x5932c, 0x5932c,
-+		0x59334, 0x593f0,
-+		0x59400, 0x59410,
-+		0x59460, 0x594f4,
-+	};
-+
- 	u32 *buf_end = (u32 *)((char *)buf + buf_size);
- 	const unsigned int *reg_ranges;
- 	int reg_ranges_size, range;
-@@ -2677,6 +3342,11 @@ void t4_get_regs(struct adapter *adap, void *buf, size_t buf_size)
- 		reg_ranges_size = ARRAY_SIZE(t6_reg_ranges);
- 		break;
- 
-+	case CHELSIO_T7:
-+		reg_ranges = t7_reg_ranges;
-+		reg_ranges_size = ARRAY_SIZE(t7_reg_ranges);
-+		break;
-+
- 	default:
- 		dev_err(adap->pdev_dev,
- 			"Unsupported chip version %d\n", chip_version);
-@@ -2930,10 +3600,38 @@ static const struct t4_flash_loc_entry t4_flash_loc_arr[] = {
- 	[FLASH_LOC_END] = { 0, 64 }, /* Spans the entire Serial Flash*/
- };
- 
-+/* Flash Layout {start sector, # of sectors} for T7 adapters */
-+static const struct t4_flash_loc_entry t7_flash_loc_arr[] = {
-+	[FLASH_LOC_VPD] = { 0, 1 },
-+	[FLASH_LOC_FWBOOTSTRAP] = { 1, 1 },
-+	[FLASH_LOC_FW] = { 2, 29 },
-+	[FLASH_LOC_CFG] = { 31, 1 },
-+	[FLASH_LOC_EXP_ROM] = { 32, 15 },
-+	[FLASH_LOC_IBFT] = { 47, 1 },
-+	[FLASH_LOC_BOOTCFG] = { 48, 1 },
-+	[FLASH_LOC_ISCSI_CRASH] = { 62, 1 },
-+	[FLASH_LOC_FCOE_CRASH] = { 63, 1 },
-+	[FLASH_LOC_VPD_BACKUP] = { 64, 1 },
-+	[FLASH_LOC_FWBOOTSTRAP_BACKUP] = { 65, 1 },
-+	[FLASH_LOC_FW_BACKUP] = { 66, 29 },
-+	[FLASH_LOC_CFG_BACK] = { 95, 1 },
-+	[FLASH_LOC_CUDBG] = { 96, 48 },
-+	[FLASH_LOC_CHIP_DUMP] = { 144, 48 },
-+	[FLASH_LOC_BOOT_AREA] = { 32,
-+				  17 }, /* Spans complete UEFI/PXE Boot Area */
-+	[FLASH_LOC_MIN_SIZE] = { 0, 32 }, /* Spans minimum required sections */
-+	[FLASH_LOC_END] = { 0, 256 }, /* Spans the entire Serial Flash*/
-+};
-+
- static const struct t4_flash_loc_entry *
- t4_flash_location_entry_get(struct adapter *adap, enum t4_flash_loc loc)
- {
--	const struct t4_flash_loc_entry *arr = t4_flash_loc_arr;
-+	const struct t4_flash_loc_entry *arr;
-+
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		arr = t7_flash_loc_arr;
-+	else
-+		arr = t4_flash_loc_arr;
- 
- 	return arr[loc].nsecs ? &arr[loc] : NULL;
- }
-@@ -3039,8 +3737,15 @@ static int sf1_read(struct adapter *adapter, unsigned int byte_cnt, int cont,
- 		return -EINVAL;
- 	if (t4_read_reg(adapter, SF_OP_A) & SF_BUSY_F)
- 		return -EBUSY;
--	t4_write_reg(adapter, SF_OP_A, SF_LOCK_V(lock) |
--		     SF_CONT_V(cont) | BYTECNT_V(byte_cnt - 1));
-+	if (is_t7(adapter->params.chip))
-+		t4_write_reg(adapter, SF_OP_A, QUADREADDISABLE_F |
-+			     SF_LOCK_V(lock) | SF_CONT_V(cont) |
-+			     BYTECNT_V(byte_cnt - 1));
-+	else
-+		t4_write_reg(adapter, SF_OP_A,
-+			     SF_LOCK_V(lock) | SF_CONT_V(cont) |
-+			     BYTECNT_V(byte_cnt - 1));
-+
- 	ret = t4_wait_op_done(adapter, SF_OP_A, SF_BUSY_F, 0, SF_ATTEMPTS, 5);
- 	if (!ret)
- 		*valp = t4_read_reg(adapter, SF_DATA_A);
-@@ -3483,9 +4188,9 @@ void t4_dump_version_info(struct adapter *adapter)
-  */
- int t4_check_fw_version(struct adapter *adap)
- {
--	int i, ret, major, minor, micro;
--	int exp_major, exp_minor, exp_micro;
- 	unsigned int chip_version = CHELSIO_CHIP_VERSION(adap->params.chip);
-+	int exp_major, exp_minor, exp_micro;
-+	int i, ret, major, minor, micro;
- 
- 	ret = t4_get_fw_version(adap, &adap->params.fw_vers);
- 	/* Try multiple times before returning error */
-@@ -3515,6 +4220,11 @@ int t4_check_fw_version(struct adapter *adap)
- 		exp_minor = T6FW_MIN_VERSION_MINOR;
- 		exp_micro = T6FW_MIN_VERSION_MICRO;
- 		break;
-+	case CHELSIO_T7:
-+		exp_major = T7FW_MIN_VERSION_MAJOR;
-+		exp_minor = T7FW_MIN_VERSION_MINOR;
-+		exp_micro = T7FW_MIN_VERSION_MICRO;
-+		break;
- 	default:
- 		dev_err(adap->pdev_dev, "Unsupported chip type, %x\n",
- 			adap->chip);
-@@ -3735,7 +4445,8 @@ static bool t4_fw_matches_chip(const struct adapter *adap,
- 	 */
- 	if ((is_t4(adap->params.chip) && hdr->chip == FW_HDR_CHIP_T4) ||
- 	    (is_t5(adap->params.chip) && hdr->chip == FW_HDR_CHIP_T5) ||
--	    (is_t6(adap->params.chip) && hdr->chip == FW_HDR_CHIP_T6))
-+	    (is_t6(adap->params.chip) && hdr->chip == FW_HDR_CHIP_T6) ||
-+	    (is_t7(adap->params.chip) && hdr->chip == FW_HDR_CHIP_T7))
- 		return true;
- 
- 	dev_err(adap->pdev_dev,
-@@ -7783,6 +8494,17 @@ static bool ncsi_intr_handler(struct adapter *adap, int arg, bool verbose)
- 	return fatal;
- }
- 
-+static u32 t4_port_reg(struct adapter *adap, u8 port, u32 reg)
++#ifdef CONFIG_DEBUG_FS
+ int t4_setup_debugfs(struct adapter *adap);
++#else
++static inline int t4_setup_debugfs(struct adapter *adap)
 +{
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		return T7_PORT_REG(port, reg);
-+
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) > CHELSIO_T4)
-+		return T5_PORT_REG(port, reg);
-+
-+	return PORT_REG(port, reg);
++	return 0;
 +}
-+
- /*
-  * MAC interrupt handler.
-  */
-@@ -8772,12 +9494,57 @@ int t4_config_vi_rss(struct adapter *adapter, int mbox, unsigned int viid,
- 	return t4_wr_mbox(adapter, mbox, &c, sizeof(c), NULL);
- }
++#endif
+ void add_debugfs_files(struct adapter *adap,
+ 		       struct t4_debugfs_entry *files,
+ 		       unsigned int nfiles);
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+index 45913587d83a..e73674ef76bd 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+@@ -98,28 +98,6 @@ char cxgb4_driver_name[] = KBUILD_MODNAME;
+ 			 NETIF_MSG_TIMER | NETIF_MSG_IFDOWN | NETIF_MSG_IFUP |\
+ 			 NETIF_MSG_RX_ERR | NETIF_MSG_TX_ERR)
  
-+/**
-+ * t7_wait_sram_done - wait until an operation is completed
-+ * @adap: the adapter performing the operation
-+ * @reg: the register to check for completion
-+ * @result_reg: register that holds the result value
-+ * @attempts: number of check iterations
-+ * @delay: delay in usecs between iterations
-+ * @valp: where to store the value of the result register at completion time
-+ *
-+ * Waits until a specific bit in @reg is cleared, checking up to
-+ * @attempts times. Once the bit is cleared, reads from @result_reg
-+ * and stores the value in @valp if it is not NULL.
-+ *
-+ * Return: 0 if the operation completes successfully, -EAGAIN if it
-+ * times out.
-+ */
-+static int t7_wait_sram_done(struct adapter *adap, int reg, int result_reg,
-+			     int attempts, int delay, u32 *valp)
-+{
-+	while (1) {
-+		u32 val = t4_read_reg(adap, reg);
-+
-+		/* Check if SramStart (bit 19) is cleared */
-+		if (!(val & (1 << 19))) {
-+			if (valp)
-+				*valp = t4_read_reg(adap, result_reg);
-+			return 0;
-+		}
-+
-+		if (--attempts == 0)
-+			return -EAGAIN;
-+
-+		if (delay)
-+			udelay(delay);
-+	}
-+}
-+
- /* Read an RSS table row */
- static int rd_rss_row(struct adapter *adap, int row, u32 *val)
- {
--	t4_write_reg(adap, TP_RSS_LKP_TABLE_A, 0xfff00000 | row);
--	return t4_wait_op_done_val(adap, TP_RSS_LKP_TABLE_A, LKPTBLROWVLD_F, 1,
--				   5, 0, val);
-+	int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
-+
-+	if (chip_ver < CHELSIO_T7) {
-+		t4_write_reg(adap, TP_RSS_LKP_TABLE_A, 0xfff00000 | row);
-+		return t4_wait_op_done_val(adap, TP_RSS_LKP_TABLE_A,
-+				LKPTBLROWVLD_F, 1, 5, 0, val);
-+	} else {
-+		t4_write_reg(adap, TP_RSS_CONFIG_SRAM_A, 0xB0000 | row);
-+		return t7_wait_sram_done(adap, TP_RSS_CONFIG_SRAM_A,
-+				TP_RSS_LKP_TABLE_A, 5, 0, val);
-+	}
- }
- 
- /**
-@@ -9466,11 +10233,21 @@ void t4_get_chan_txrate(struct adapter *adap, u64 *nic_rate, u64 *ofld_rate)
- int t4_set_trace_filter(struct adapter *adap, const struct trace_params *tp,
- 			int idx, int enable)
- {
--	int i, ofst = idx * 4;
-+	int chip = CHELSIO_CHIP_VERSION(adap->params.chip);
-+	u32 match_ctl_a, match_ctl_b;
- 	u32 data_reg, mask_reg, cfg;
-+	int i, ofst = idx;
-+
-+	if (chip >= CHELSIO_T7) {
-+		match_ctl_a = T7_MPS_TRC_FILTER_MATCH_CTL_A_A + ofst * 4;
-+		match_ctl_b = T7_MPS_TRC_FILTER_MATCH_CTL_B_A + ofst * 4;
-+	} else {
-+		match_ctl_a = MPS_TRC_FILTER_MATCH_CTL_A_A + ofst * 4;
-+		match_ctl_b = MPS_TRC_FILTER_MATCH_CTL_B_A + ofst * 4;
-+	}
- 
- 	if (!enable) {
--		t4_write_reg(adap, MPS_TRC_FILTER_MATCH_CTL_A_A + ofst, 0);
-+		t4_write_reg(adap, match_ctl_a, 0);
- 		return 0;
- 	}
- 
-@@ -9497,20 +10274,20 @@ int t4_set_trace_filter(struct adapter *adap, const struct trace_params *tp,
- 		return -EINVAL;
- 
- 	/* stop the tracer we'll be changing */
--	t4_write_reg(adap, MPS_TRC_FILTER_MATCH_CTL_A_A + ofst, 0);
-+	t4_write_reg(adap, match_ctl_a, 0);
- 
--	idx *= (MPS_TRC_FILTER1_MATCH_A - MPS_TRC_FILTER0_MATCH_A);
--	data_reg = MPS_TRC_FILTER0_MATCH_A + idx;
--	mask_reg = MPS_TRC_FILTER0_DONT_CARE_A + idx;
-+	ofst *= (MPS_TRC_FILTER1_MATCH_A - MPS_TRC_FILTER0_MATCH_A);
-+	data_reg = MPS_TRC_FILTER0_MATCH_A + ofst;
-+	mask_reg = MPS_TRC_FILTER0_DONT_CARE_A + ofst;
- 
- 	for (i = 0; i < TRACE_LEN / 4; i++, data_reg += 4, mask_reg += 4) {
- 		t4_write_reg(adap, data_reg, tp->data[i]);
- 		t4_write_reg(adap, mask_reg, ~tp->mask[i]);
- 	}
--	t4_write_reg(adap, MPS_TRC_FILTER_MATCH_CTL_B_A + ofst,
-+	t4_write_reg(adap, match_ctl_b,
- 		     TFCAPTUREMAX_V(tp->snap_len) |
- 		     TFMINPKTSIZE_V(tp->min_len));
--	t4_write_reg(adap, MPS_TRC_FILTER_MATCH_CTL_A_A + ofst,
-+	t4_write_reg(adap, match_ctl_a,
- 		     TFOFFSET_V(tp->skip_ofst) | TFLENGTH_V(tp->skip_len) |
- 		     (is_t4(adap->params.chip) ?
- 		     TFPORT_V(tp->port) | TFEN_F | TFINVERTMATCH_V(tp->invert) :
-@@ -9532,12 +10309,21 @@ int t4_set_trace_filter(struct adapter *adap, const struct trace_params *tp,
- void t4_get_trace_filter(struct adapter *adap, struct trace_params *tp, int idx,
- 			 int *enabled)
- {
--	u32 ctla, ctlb;
--	int i, ofst = idx * 4;
-+	int chip = CHELSIO_CHIP_VERSION(adap->params.chip);
-+	u32 match_ctl_a, match_ctl_b, ctla, ctlb;
- 	u32 data_reg, mask_reg;
-+	int i, ofst = idx;
-+
-+	if (chip >= CHELSIO_T7) {
-+		match_ctl_a = T7_MPS_TRC_FILTER_MATCH_CTL_A_A + ofst * 4;
-+		match_ctl_b = T7_MPS_TRC_FILTER_MATCH_CTL_B_A + ofst * 4;
-+	} else {
-+		match_ctl_a = MPS_TRC_FILTER_MATCH_CTL_A_A + ofst * 4;
-+		match_ctl_b = MPS_TRC_FILTER_MATCH_CTL_B_A + ofst * 4;
-+	}
- 
--	ctla = t4_read_reg(adap, MPS_TRC_FILTER_MATCH_CTL_A_A + ofst);
--	ctlb = t4_read_reg(adap, MPS_TRC_FILTER_MATCH_CTL_B_A + ofst);
-+	ctla = t4_read_reg(adap, match_ctl_a);
-+	ctlb = t4_read_reg(adap, match_ctl_b);
- 
- 	if (is_t4(adap->params.chip)) {
- 		*enabled = !!(ctla & TFEN_F);
-@@ -9553,7 +10339,7 @@ void t4_get_trace_filter(struct adapter *adap, struct trace_params *tp, int idx,
- 	tp->skip_ofst = TFOFFSET_G(ctla);
- 	tp->skip_len = TFLENGTH_G(ctla);
- 
--	ofst = (MPS_TRC_FILTER1_MATCH_A - MPS_TRC_FILTER0_MATCH_A) * idx;
-+	ofst *= (MPS_TRC_FILTER1_MATCH_A - MPS_TRC_FILTER0_MATCH_A);
- 	data_reg = MPS_TRC_FILTER0_MATCH_A + ofst;
- 	mask_reg = MPS_TRC_FILTER0_DONT_CARE_A + ofst;
- 
-@@ -9563,6 +10349,37 @@ void t4_get_trace_filter(struct adapter *adap, struct trace_params *tp, int idx,
- 	}
- }
- 
-+/**
-+ *     t4_set_trace_rss_control - configure the trace rss control register
-+ *     @adap: the adapter
-+ *     @chan: the channel number for RSS control
-+ *     @qid: queue number
-+ *
-+ *     Configures the MPS tracing RSS control parameter for specified
-+ *     @chan channel and @qid queue number.
-+ */
-+void t4_set_trace_rss_control(struct adapter *adap, u8 chan, u16 qid)
-+{
-+	int chip = CHELSIO_CHIP_VERSION(adap->params.chip);
-+	u32 mps_trc_rss_control;
-+
-+	switch (chip) {
-+	case CHELSIO_T4:
-+		mps_trc_rss_control = MPS_TRC_RSS_CONTROL_A;
-+		break;
-+	case CHELSIO_T5:
-+	case CHELSIO_T6:
-+		mps_trc_rss_control = MPS_T5_TRC_RSS_CONTROL_A;
-+		break;
-+	default:
-+		mps_trc_rss_control = T7_MPS_T5_TRC_RSS_CONTROL_A;
-+		break;
-+	}
-+
-+	t4_write_reg(adap, mps_trc_rss_control,
-+		     RSSCONTROL_V(chan) | QUEUENUMBER_V(qid));
-+}
-+
- /**
-  *	t4_pmtx_get_stats - returns the HW stats from PMTX
-  *	@adap: the adapter
-@@ -9573,8 +10390,9 @@ void t4_get_trace_filter(struct adapter *adap, struct trace_params *tp, int idx,
-  */
- void t4_pmtx_get_stats(struct adapter *adap, u32 cnt[], u64 cycles[])
- {
--	int i;
-+	int chip = CHELSIO_CHIP_VERSION(adap->params.chip);
- 	u32 data[2];
-+	int i;
- 
- 	for (i = 0; i < adap->params.arch.pm_stats_cnt; i++) {
- 		t4_write_reg(adap, PM_TX_STAT_CONFIG_A, i + 1);
-@@ -9584,7 +10402,9 @@ void t4_pmtx_get_stats(struct adapter *adap, u32 cnt[], u64 cycles[])
- 		} else {
- 			t4_read_indirect(adap, PM_TX_DBG_CTRL_A,
- 					 PM_TX_DBG_DATA_A, data, 2,
--					 PM_TX_DBG_STAT_MSB_A);
-+					 chip >= CHELSIO_T7 ?
-+						 T7_PM_TX_DBG_STAT_MSB_A :
-+						 PM_TX_DBG_STAT_MSB_A);
- 			cycles[i] = (((u64)data[0] << 32) | data[1]);
- 		}
- 	}
-@@ -9618,8 +10438,27 @@ void t4_pmrx_get_stats(struct adapter *adap, u32 cnt[], u64 cycles[])
- }
- 
- /**
-- *	compute_mps_bg_map - compute the MPS Buffer Group Map for a Port
-- *	@adapter: the adapter
-+ * t4_pmrx_cache_get_stats - returns the HW PMRX cache stats
-+ * @adap: the adapter
-+ * @stats: where to store the statistics
-+ *
-+ * Returns performance statistics of PMRX cache.
-+ */
-+void t4_pmrx_cache_get_stats(struct adapter *adap, u32 stats[])
-+{
-+	u8 i, j;
-+
-+	for (i = 0, j = 0; i < T7_PM_RX_CACHE_NSTATS / 3; i++, j += 3) {
-+		t4_write_reg(adap, PM_RX_STAT_CONFIG_A, 0x100 + i);
-+		stats[j] = t4_read_reg(adap, PM_RX_STAT_COUNT_A);
-+		t4_read_indirect(adap, PM_RX_DBG_CTRL_A, PM_RX_DBG_DATA_A,
-+				 &stats[j + 1], 2, PM_RX_DBG_STAT_MSB_A);
-+	}
-+}
-+
-+/**
-+ *	compute_mps_bg_map - compute the MPS Buffer Group Map for a Port
-+ *	@adapter: the adapter
-  *	@pidx: the port index
-  *
-  *	Computes and returns a bitmap indicating which MPS buffer groups are
-@@ -9639,8 +10478,10 @@ static inline unsigned int compute_mps_bg_map(struct adapter *adapter,
- 	case CHELSIO_T5:
- 		switch (nports) {
- 		case 1: return 0xf;
--		case 2: return 3 << (2 * pidx);
--		case 4: return 1 << pidx;
-+		case 2:
-+			return 3 << (2 * pidx);
-+		case 4:
-+			return 1 << pidx;
- 		}
- 		break;
- 
-@@ -9649,6 +10490,14 @@ static inline unsigned int compute_mps_bg_map(struct adapter *adapter,
- 		case 2: return 1 << (2 * pidx);
- 		}
- 		break;
-+	case CHELSIO_T7:
-+		switch (nports) {
-+		case 1:
-+		case 2:
-+		case 4:
-+			return 1 << pidx;
-+		}
-+		break;
- 	}
- 
- 	dev_err(adapter->pdev_dev, "Need MPS Buffer Group Map for Chip %0x, Nports %d\n",
-@@ -9724,36 +10573,89 @@ unsigned int t4_get_mps_bg_map(struct adapter *adapter, int pidx)
- }
- 
- /**
-- *      t4_get_tp_e2c_map - return the E2C channel map associated with a port
-- *      @adapter: the adapter
-- *      @pidx: the port index
-+ * t4_get_tp_num_ports - Save the FW initialized # of active ports from registers.
-+ * @adap: the adapter
-+ *
-+ * Save the number of FW initialized active ports from hardware registers.
-+ * For <= T6, the number of active ports is same as available from MPS.
-+ * For > T6, the number of active ports is based on configured TP Load
-+ * Balancer Mode. This function must be called after FW is initialized
-+ * to ensure the TP Load Balancer Mode had been configured for > T6.
-  */
--static unsigned int t4_get_tp_e2c_map(struct adapter *adapter, int pidx)
-+static void t4_get_tp_num_ports(struct adapter *adap)
- {
--	unsigned int nports;
--	u32 param, val = 0;
--	int ret;
-+	u32 val = 0;
- 
--	nports = 1 << NUMPORTS_G(t4_read_reg(adapter, MPS_CMN_CTL_A));
--	if (pidx >= nports) {
--		CH_WARN(adapter, "TP E2C Channel Port Index %d >= Nports %d\n",
--			pidx, nports);
--		return 0;
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		t4_tp_pio_read(adap, &val, 1, TP_CHANNEL_MAP_A, false);
-+		adap->params.tp.lb_mode = T7_LB_MODE_G(val);
-+
-+		switch (adap->params.tp.lb_mode) {
-+		case 0:
-+			adap->params.tp.nports = 4;
-+			break;
-+		case 2:
-+			adap->params.tp.nports = 2;
-+			break;
-+		default:
-+			adap->params.tp.nports = 1;
-+			break;
-+		}
-+	} else {
-+		val = t4_read_reg(adap, MPS_CMN_CTL_A);
-+		adap->params.tp.lb_mode = 0;
-+		adap->params.tp.nports = 1 << NUMPORTS_G(val);
- 	}
-+}
- 
--	/* FW version >= 1.16.44.0 can determine E2C channel map using
--	 * FW_PARAMS_PARAM_DEV_TPCHMAP API.
--	 */
--	param = (FW_PARAMS_MNEM_V(FW_PARAMS_MNEM_DEV) |
--		 FW_PARAMS_PARAM_X_V(FW_PARAMS_PARAM_DEV_TPCHMAP));
--	ret = t4_query_params_ns(adapter, adapter->mbox, adapter->pf,
--				 0, 1, &param, &val);
-+/**
-+ * t4_get_tp_channel_map - fetch and save the configured TP Channel Map
-+ * @adap: the adapter
-+ *
-+ * Fetch and save the configured TP Channel Map.
-+ */
-+static void t4_get_tp_channel_map(struct adapter *adap)
-+{
-+	u32 param, val = 0;
-+	int ret;
-+	u8 i;
-+
-+	param = FW_PARAMS_MNEM_V(FW_PARAMS_MNEM_DEV) |
-+		FW_PARAMS_PARAM_X_V(FW_PARAMS_PARAM_DEV_TPCHMAP);
-+	ret = t4_query_params_ns(adap, adap->mbox, adap->pf, 0, 1, &param,
-+				 &val);
- 	if (!ret)
--		return (val >> (8 * pidx)) & 0xff;
-+		for (i = 0; i < NCHAN; i++)
-+			adap->params.tp.channel_map[i] = (val >> (8 * i)) &
-+							 0xff;
-+}
- 
--	return 0;
-+/**
-+ * t4_get_tp_port_chan - Get the associated TP channel for the port
-+ * @adap: the adapter
-+ * @pidx: the port ID for which to get the TP channel
-+ *
-+ * Get the associated TP channel for the port.
-+ *
-+ * Return: the TP channel of port @pidx.
-+ */
-+u8 t4_get_tp_port_chan(struct adapter *adap, u8 pidx)
-+{
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) <= CHELSIO_T6)
-+		return pidx;
-+
-+	return adap->params.tp.channel_map[pidx];
- }
- 
-+/**
-+ *      t4_get_tp_e2c_map - return the E2C channel map associated with a port
-+ *      @adapter: the adapter
-+ *      @pidx: the port index
-+ */
-+static unsigned int t4_get_tp_e2c_map(struct adapter *adapter, int pidx)
-+{
-+	return adapter->params.tp.channel_map[pidx];
-+}
- /**
-  *	t4_get_tp_ch_map - return TP ingress channels associated with a port
-  *	@adap: the adapter
-@@ -9766,13 +10668,7 @@ static unsigned int t4_get_tp_e2c_map(struct adapter *adapter, int pidx)
- unsigned int t4_get_tp_ch_map(struct adapter *adap, int pidx)
- {
- 	unsigned int chip_version = CHELSIO_CHIP_VERSION(adap->params.chip);
--	unsigned int nports = 1 << NUMPORTS_G(t4_read_reg(adap, MPS_CMN_CTL_A));
+-/* Macros needed to support the PCI Device ID Table ...
+- */
+-#define CH_PCI_DEVICE_ID_TABLE_DEFINE_BEGIN \
+-	static const struct pci_device_id cxgb4_pci_tbl[] = {
+-#define CXGB4_UNIFIED_PF 0x4
 -
--	if (pidx >= nports) {
--		dev_warn(adap->pdev_dev, "TP Port Index %d >= Nports %d\n",
--			 pidx, nports);
--		return 0;
+-#define CH_PCI_DEVICE_ID_FUNCTION CXGB4_UNIFIED_PF
+-
+-/* Include PCI Device IDs for both PF4 and PF0-3 so our PCI probe() routine is
+- * called for both.
+- */
+-#define CH_PCI_DEVICE_ID_FUNCTION2 0x0
+-
+-#define CH_PCI_ID_TABLE_ENTRY(devid) \
+-		{ PCI_VDEVICE(CHELSIO, (devid)), .driver_data = CXGB4_UNIFIED_PF }
+-
+-#define CH_PCI_DEVICE_ID_TABLE_DEFINE_END \
+-		{ } \
 -	}
-+	u8 nports = adap->params.tp.nports;
+-
+-#include "t4_pci_id_tbl.h"
+-
+ #define FW4_FNAME "cxgb4/t4fw.bin"
+ #define FW5_FNAME "cxgb4/t5fw.bin"
+ #define FW6_FNAME "cxgb4/t6fw.bin"
+@@ -134,7 +112,6 @@ char cxgb4_driver_name[] = KBUILD_MODNAME;
+ MODULE_DESCRIPTION(DRV_DESC);
+ MODULE_AUTHOR("Chelsio Communications");
+ MODULE_LICENSE("Dual BSD/GPL");
+-MODULE_DEVICE_TABLE(pci, cxgb4_pci_tbl);
+ MODULE_FIRMWARE(FW4_FNAME);
+ MODULE_FIRMWARE(FW5_FNAME);
+ MODULE_FIRMWARE(FW6_FNAME);
+@@ -179,6 +156,7 @@ MODULE_PARM_DESC(select_queue,
+ 		 "Select between kernel provided method of selecting or driver method of selecting TX queue. Default is kernel method.");
  
- 	switch (chip_version) {
- 	case CHELSIO_T4:
-@@ -9783,8 +10679,10 @@ unsigned int t4_get_tp_ch_map(struct adapter *adap, int pidx)
- 		 */
- 		switch (nports) {
- 		case 1: return 0xf;
--		case 2: return 3 << (2 * pidx);
--		case 4: return 1 << pidx;
-+		case 2:
-+			return 3 << (2 * pidx);
-+		case 4:
-+			return 1 << pidx;
- 		}
- 		break;
+ static struct dentry *cxgb4_debugfs_root;
++static const struct net_device_ops cxgb4_netdev_ops;
  
-@@ -9794,6 +10692,14 @@ unsigned int t4_get_tp_ch_map(struct adapter *adap, int pidx)
- 		case 2: return 1 << pidx;
- 		}
- 		break;
-+	case CHELSIO_T7:
-+		switch (nports) {
-+		case 1:
-+		case 2:
-+		case 4:
-+			return 1 << pidx;
-+		}
-+		break;
- 	}
- 
- 	dev_err(adap->pdev_dev, "Need TP Channel Map for Chip %0x, Nports %d\n",
-@@ -9807,37 +10713,78 @@ unsigned int t4_get_tp_ch_map(struct adapter *adap, int pidx)
-  */
- const char *t4_get_port_type_description(enum fw_port_type port_type)
- {
--	static const char *const port_type_description[] = {
--		"Fiber_XFI",
--		"Fiber_XAUI",
--		"BT_SGMII",
--		"BT_XFI",
--		"BT_XAUI",
--		"KX4",
--		"CX4",
--		"KX",
--		"KR",
--		"SFP",
--		"BP_AP",
--		"BP4_AP",
--		"QSFP_10G",
--		"QSA",
--		"QSFP",
--		"BP40_BA",
--		"KR4_100G",
--		"CR4_QSFP",
--		"CR_QSFP",
--		"CR2_QSFP",
--		"SFP28",
--		"KR_SFP28",
--		"KR_XLAUI"
--	};
-+	static const char *const port_type_description[] = { "Fiber_XFI",
-+							     "Fiber_XAUI",
-+							     "BT_SGMII",
-+							     "BT_XFI",
-+							     "BT_XAUI",
-+							     "KX4",
-+							     "CX4",
-+							     "KX",
-+							     "KR",
-+							     "SFP",
-+							     "BP_AP",
-+							     "BP4_AP",
-+							     "QSFP_10G",
-+							     "QSA",
-+							     "QSFP",
-+							     "BP40_BA",
-+							     "KR4_100G",
-+							     "CR4_QSFP",
-+							     "CR_QSFP",
-+							     "CR2_QSFP",
-+							     "SFP28",
-+							     "KR_SFP28",
-+							     "KR_XLAUI",
-+							     "BARE_LINK_50G",
-+							     "BARE_LINK_100G",
-+							     "BARE_LINK_200G",
-+							     "SFP56",
-+							     "QSFP56",
-+							     "QSFP56_4_50G",
-+							     "KR_50G",
-+							     "KR2_100G",
-+							     "KR4_200G",
-+							     "QSFP56_2_50G",
-+							     "OSFP",
-+							     "QSFPDD",
-+							     "OSFP_2_200G",
-+							     "QSFPDD_2_200G",
-+							     "KR8_400G",
-+							     "QSFP56_2_100G",
-+							     "QSFPDD_4_100G",
-+							     "KR2_50G" };
- 
- 	if (port_type < ARRAY_SIZE(port_type_description))
- 		return port_type_description[port_type];
- 	return "UNKNOWN";
+ LIST_HEAD(adapter_list);
+ DEFINE_MUTEX(uld_mutex);
+@@ -333,6 +311,53 @@ void t4_os_portmod_changed(struct adapter *adap, int port_id)
+ 	pi->link_cfg.redo_l1cfg = netif_running(dev);
  }
  
-+static u64 t4_get_port_stats_lb_mode(struct adapter *adap, int idx, u32 reg)
-+{
-+	u8 i, n, start;
-+	u64 s = 0;
-+
-+	start = t4_get_tp_port_chan(adap, idx);
-+
-+	switch (adap->params.tp.lb_mode) {
-+	case 0:
-+		n = 1;
-+		break;
-+	case 2:
-+		n = 2;
-+		break;
-+	default:
-+		n = 4;
-+		break;
-+	}
-+
-+	for (i = 0; i < n; i++)
-+		s += t4_read_reg64(adap, t4_port_reg(adap, start + i, reg));
-+
-+	return s;
-+}
-+
- /**
-  *      t4_get_port_stats_offset - collect port stats relative to a previous
-  *                                 snapshot
-@@ -9870,13 +10817,11 @@ void t4_get_port_stats_offset(struct adapter *adap, int idx,
-  */
- void t4_get_port_stats(struct adapter *adap, int idx, struct port_stats *p)
- {
--	u32 bgmap = t4_get_mps_bg_map(adap, idx);
- 	u32 stat_ctl = t4_read_reg(adap, MPS_STAT_CTL_A);
-+	u32 bgmap = t4_get_mps_bg_map(adap, idx);
- 
- #define GET_STAT(name) \
--	t4_read_reg64(adap, \
--	(is_t4(adap->params.chip) ? PORT_REG(idx, MPS_PORT_STAT_##name##_L) : \
--	T5_PORT_REG(idx, MPS_PORT_STAT_##name##_L)))
-+	t4_get_port_stats_lb_mode(adap, idx, MPS_PORT_STAT_##name##_L);
- #define GET_STAT_COM(name) t4_read_reg64(adap, MPS_STAT_##name##_L)
- 
- 	p->tx_octets           = GET_STAT(TX_PORT_BYTES);
-@@ -9970,10 +10915,7 @@ void t4_get_lb_stats(struct adapter *adap, int idx, struct lb_port_stats *p)
- 	u32 bgmap = t4_get_mps_bg_map(adap, idx);
- 
- #define GET_STAT(name) \
--	t4_read_reg64(adap, \
--	(is_t4(adap->params.chip) ? \
--	PORT_REG(idx, MPS_PORT_STAT_LB_PORT_##name##_L) : \
--	T5_PORT_REG(idx, MPS_PORT_STAT_LB_PORT_##name##_L)))
-+	t4_get_port_stats_lb_mode(adap, idx, MPS_PORT_STAT_LB_PORT_##name##_L);
- #define GET_STAT_COM(name) t4_read_reg64(adap, MPS_STAT_##name##_L)
- 
- 	p->octets           = GET_STAT(BYTES);
-@@ -10254,6 +11196,7 @@ void t4_sge_decode_idma_state(struct adapter *adapter, int state)
- 		break;
- 
- 	case CHELSIO_T6:
-+	case CHELSIO_T7:
- 		sge_idma_decode = (const char **)t6_decode;
- 		sge_idma_decode_nstates = ARRAY_SIZE(t6_decode);
- 		break;
-@@ -11573,18 +12516,23 @@ int t4_alloc_mac_filt(struct adapter *adap, unsigned int mbox,
-  *
-  *	Returns a negative error number or the number of filters freed.
-  */
--int t4_free_mac_filt(struct adapter *adap, unsigned int mbox,
--		     unsigned int viid, unsigned int naddr,
--		     const u8 **addr, bool sleep_ok)
-+int t4_free_mac_filt(struct adapter *adap, unsigned int mbox, unsigned int viid,
-+		     unsigned int naddr, const u8 **addr, bool sleep_ok)
- {
- 	int offset, ret = 0;
- 	struct fw_vi_mac_cmd c;
- 	unsigned int nfilters = 0;
--	unsigned int max_naddr = is_t4(adap->params.chip) ?
--				       NUM_MPS_CLS_SRAM_L_INSTANCES :
--				       NUM_MPS_T5_CLS_SRAM_L_INSTANCES;
-+	unsigned int max_naddr = 0;
- 	unsigned int rem = naddr;
- 
-+	if (is_t4(adap->params.chip))
-+		max_naddr = NUM_MPS_CLS_SRAM_L_INSTANCES;
-+	else if (is_t7(adap->params.chip))
-+		/* In T7 there 3 TCAM each of 512 size*/
-+		max_naddr = NUM_MPS_T5_CLS_SRAM_L_INSTANCES * 3;
-+	else
-+		max_naddr = NUM_MPS_T5_CLS_SRAM_L_INSTANCES;
-+
- 	if (naddr > max_naddr)
- 		return -EINVAL;
- 
-@@ -12200,7 +13148,7 @@ void t4_handle_get_port_info(struct port_info *pi, const __be64 *rpl)
- 			lc->link_down_rc = linkdnrc;
- 			dev_warn_ratelimited(adapter->pdev_dev,
- 					     "Port %d link down, reason: %s\n",
--					     pi->tx_chan,
-+					     pi->lport,
- 					     t4_link_down_rc_str(linkdnrc));
- 		}
- 		lc->link_ok = link_ok;
-@@ -12276,7 +13224,7 @@ int t4_update_port_info(struct port_info *pi)
- 	memset(&port_cmd, 0, sizeof(port_cmd));
- 	port_cmd.op_to_portid = cpu_to_be32(FW_CMD_OP_V(FW_PORT_CMD) |
- 					    FW_CMD_REQUEST_F | FW_CMD_READ_F |
--					    FW_PORT_CMD_PORTID_V(pi->tx_chan));
-+					    FW_PORT_CMD_PORTID_V(pi->lport));
- 	port_cmd.action_to_len16 = cpu_to_be32(
- 		FW_PORT_CMD_ACTION_V(fw_caps == FW_CAPS16
- 				     ? FW_PORT_ACTION_GET_PORT_INFO
-@@ -12314,7 +13262,7 @@ int t4_get_link_params(struct port_info *pi, unsigned int *link_okp,
- 	memset(&port_cmd, 0, sizeof(port_cmd));
- 	port_cmd.op_to_portid = cpu_to_be32(FW_CMD_OP_V(FW_PORT_CMD) |
- 					    FW_CMD_REQUEST_F | FW_CMD_READ_F |
--					    FW_PORT_CMD_PORTID_V(pi->tx_chan));
-+					    FW_PORT_CMD_PORTID_V(pi->lport));
- 	action = (fw_caps == FW_CAPS16
- 		  ? FW_PORT_ACTION_GET_PORT_INFO
- 		  : FW_PORT_ACTION_GET_PORT_INFO32);
-@@ -12375,14 +13323,23 @@ int t4_handle_fw_rpl(struct adapter *adap, const __be64 *rpl)
- 	if (opcode == FW_PORT_CMD &&
- 	    (action == FW_PORT_ACTION_GET_PORT_INFO ||
- 	     action == FW_PORT_ACTION_GET_PORT_INFO32)) {
--		int i;
--		int chan = FW_PORT_CMD_PORTID_G(be32_to_cpu(p->op_to_portid));
-+		int port = FW_PORT_CMD_PORTID_G(be32_to_cpu(p->op_to_portid));
- 		struct port_info *pi = NULL;
-+		int i;
- 
-+		/* Firmware identifies the port by its logical port number,
-+		 * which on T7 is not the same as the TP channel.
-+		 */
- 		for_each_port(adap, i) {
--			pi = adap2pinfo(adap, i);
--			if (pi->tx_chan == chan)
-+			if (adap2pinfo(adap, i)->lport == port) {
-+				pi = adap2pinfo(adap, i);
- 				break;
-+			}
-+		}
-+		if (!pi) {
-+			dev_warn(adap->pdev_dev,
-+				 "FW_PORT_CMD reply for unknown port %d\n", port);
-+			return -EINVAL;
- 		}
- 
- 		t4_handle_get_port_info(pi, rpl);
-@@ -12643,6 +13600,8 @@ enum chip_type t4_get_chip_type(struct adapter *adap, int ver)
- 		return CHELSIO_CHIP_CODE(CHELSIO_T5, pl_rev);
- 	case CHELSIO_T6:
- 		return CHELSIO_CHIP_CODE(CHELSIO_T6, pl_rev);
-+	case CHELSIO_T7:
-+		return CHELSIO_CHIP_CODE(CHELSIO_T7, pl_rev);
- 	default:
- 		break;
- 	}
-@@ -12687,6 +13646,7 @@ int t4_prep_adapter(struct adapter *adapter)
- 		 * MPS can have 4 priority per port.
- 		 */
- 		adapter->params.arch.cng_ch_bits_log = 2;
-+		adapter->params.cim_la_size = CIMLA_SIZE;
- 		break;
- 	case CHELSIO_T5:
- 		adapter->params.arch.sge_fl_db = DBPRIO_F | DBTYPE_F;
-@@ -12697,6 +13657,7 @@ int t4_prep_adapter(struct adapter *adapter)
- 		adapter->params.arch.pm_stats_cnt = PM_NSTATS;
- 		adapter->params.arch.vfcount = 128;
- 		adapter->params.arch.cng_ch_bits_log = 2;
-+		adapter->params.cim_la_size = CIMLA_SIZE;
- 		break;
- 	case CHELSIO_T6:
- 		adapter->params.arch.sge_fl_db = 0;
-@@ -12710,6 +13671,22 @@ int t4_prep_adapter(struct adapter *adapter)
- 		 * MPS can have 8 priority per port.
- 		 */
- 		adapter->params.arch.cng_ch_bits_log = 3;
-+		adapter->params.cim_la_size = CIMLA_SIZE_T6;
-+		break;
-+	case CHELSIO_T7:
-+		adapter->params.arch.sge_fl_db = 0;
-+		/* In T7 there 3 TCAM each of 512 size*/
-+		adapter->params.arch.mps_tcam_size = NUM_MPS_T5_CLS_SRAM_L_INSTANCES * 3;
-+		adapter->params.arch.mps_rplc_size = 256;
-+		adapter->params.arch.nchan = NCHAN;
-+		adapter->params.arch.pm_stats_cnt = T6_PM_NSTATS;
-+		adapter->params.arch.vfcount = 256;
-+		/*
-+		 * Congestion map will be for 4 channels so that
-+		 * MPS can have 4 priority per port.
-+		 */
-+		adapter->params.arch.cng_ch_bits_log = 2;
-+		adapter->params.cim_la_size = CIMLA_SIZE_T6;
- 		break;
- 	default:
- 		dev_err(adapter->pdev_dev, "Device %d is not supported\n",
-@@ -12717,7 +13694,6 @@ int t4_prep_adapter(struct adapter *adapter)
- 		return -EINVAL;
- 	}
- 
--	adapter->params.cim_la_size = CIMLA_SIZE;
- 	init_cong_ctrl(adapter->params.a_wnd, adapter->params.b_wnd);
- 
- 	/*
-@@ -12752,9 +13728,12 @@ int t4_shutdown_adapter(struct adapter *adapter)
- 	t4_intr_disable(adapter);
- 	t4_write_reg(adapter, DBG_GPIO_EN_A, 0);
- 	for_each_port(adapter, port) {
--		u32 a_port_cfg = is_t4(adapter->params.chip) ?
--				       PORT_REG(port, XGMAC_PORT_CFG_A) :
--				       T5_PORT_REG(port, MAC_PORT_CFG_A);
-+		u32 a_port_cfg;
-+
-+		if (CHELSIO_CHIP_VERSION(adapter->params.chip) > CHELSIO_T4)
-+			a_port_cfg = t4_port_reg(adapter, port, MAC_PORT_CFG_A);
-+		else
-+			a_port_cfg = PORT_REG(port, XGMAC_PORT_CFG_A);
- 
- 		t4_write_reg(adapter, a_port_cfg,
- 			     t4_read_reg(adapter, a_port_cfg)
-@@ -12864,10 +13843,10 @@ int t4_bar2_sge_qregs(struct adapter *adapter,
-  */
- int t4_init_devlog_params(struct adapter *adap)
- {
--	struct devlog_params *dparams = &adap->params.devlog;
--	u32 pf_dparams;
--	unsigned int devlog_meminfo;
-+	struct devlog_params *dparams = adap->params.devlog;
-+	u32 nentries128, size, start, pf_dparams;
- 	struct fw_devlog_cmd devlog_cmd;
-+	u8 i, memtype, ncount;
- 	int ret;
- 
- 	/* If we're dealing with newer firmware, the Device Log Parameters
-@@ -12877,16 +13856,13 @@ int t4_init_devlog_params(struct adapter *adap)
- 	pf_dparams =
- 		t4_read_reg(adap, PCIE_FW_REG(PCIE_FW_PF_A, PCIE_FW_PF_DEVLOG));
- 	if (pf_dparams) {
--		unsigned int nentries, nentries128;
--
--		dparams->memtype = PCIE_FW_PF_DEVLOG_MEMTYPE_G(pf_dparams);
--		dparams->start = PCIE_FW_PF_DEVLOG_ADDR16_G(pf_dparams) << 4;
--
-+		ncount = ((PCIE_FW_PF_DEVLOG_COUNT_MSB_G(pf_dparams) << 1) |
-+			   PCIE_FW_PF_DEVLOG_COUNT_LSB_G(pf_dparams));
-+		memtype = PCIE_FW_PF_DEVLOG_MEMTYPE_G(pf_dparams);
-+		start = PCIE_FW_PF_DEVLOG_ADDR16_G(pf_dparams) << 4;
- 		nentries128 = PCIE_FW_PF_DEVLOG_NENTRIES128_G(pf_dparams);
--		nentries = (nentries128 + 1) * 128;
--		dparams->size = nentries * sizeof(struct fw_devlog_e);
--
--		return 0;
-+		size = (nentries128 + 1) * 128 * sizeof(struct fw_devlog_e);
-+		goto out_copy;
- 	}
- 
- 	/* Otherwise, ask the firmware for its Device Log Parameters.
-@@ -12900,15 +13876,43 @@ int t4_init_devlog_params(struct adapter *adap)
- 	if (ret)
- 		return ret;
- 
--	devlog_meminfo =
--		be32_to_cpu(devlog_cmd.memtype_devlog_memaddr16_devlog);
--	dparams->memtype = FW_DEVLOG_CMD_MEMTYPE_DEVLOG_G(devlog_meminfo);
--	dparams->start = FW_DEVLOG_CMD_MEMADDR16_DEVLOG_G(devlog_meminfo) << 4;
--	dparams->size = be32_to_cpu(devlog_cmd.memsize_devlog);
-+	pf_dparams = be32_to_cpu(devlog_cmd.memtype_devlog_memaddr16_devlog);
-+	memtype = FW_DEVLOG_CMD_MEMTYPE_DEVLOG_G(pf_dparams);
-+	start = FW_DEVLOG_CMD_MEMADDR16_DEVLOG_G(pf_dparams) << 4;
-+	size = be32_to_cpu(devlog_cmd.memsize_devlog);
-+	ncount = 0;
-+
-+out_copy:
-+	adap->params.num_up_cores = 1 << ncount;
-+	for (i = 0; i < adap->params.num_up_cores; i++) {
-+		dparams[i].memtype = memtype;
-+		dparams[i].start = start;
-+		dparams[i].size = size / adap->params.num_up_cores;
-+		start += dparams[i].size;
-+	}
- 
- 	return 0;
- }
- 
-+/**
-+ * t4_sge_get_qpp - get the number of Egress or Ingress queues per page
-+ * @adap: the adapter
-+ * @qtype: Egress or Ingress queue map register to read
-+ *
-+ * Fetches the number of Egress or Ingress queues per page.
-+ *
-+ * Return: the queues per page field of @qtype for this PF.
++/* Queue @work on the adapter work queue, unless the work queue has been
++ * destroyed.  workq_lock makes the check and queue_work() one step, so
++ * cxgb4_workqueues_destroy() cannot free the work queue in between.
++ * Called from hard interrupt context too.
 + */
-+unsigned int t4_sge_get_qpp(struct adapter *adap, unsigned int qtype)
++void cxgb4_work_queue(struct adapter *adap, struct work_struct *work)
 +{
-+	unsigned int s_qpp, qpp;
++	unsigned long flags;
 +
-+	s_qpp = (QUEUESPERPAGEPF0_S +
-+		 (QUEUESPERPAGEPF1_S - QUEUESPERPAGEPF0_S) * adap->pf);
-+	qpp = t4_read_reg(adap, qtype);
-+	return ((qpp >> s_qpp) & QUEUESPERPAGEPF0_M);
++	spin_lock_irqsave(&adap->workq_lock, flags);
++	if (adap->workq)
++		queue_work(adap->workq, work);
++	spin_unlock_irqrestore(&adap->workq_lock, flags);
 +}
 +
- /**
-  *	t4_init_sge_params - initialize adap->params.sge
-  *	@adapter: the adapter
-@@ -12918,8 +13922,7 @@ int t4_init_devlog_params(struct adapter *adap)
- int t4_init_sge_params(struct adapter *adapter)
- {
- 	struct sge_params *sge_params = &adapter->params.sge;
--	u32 hps, qpp;
--	unsigned int s_hps, s_qpp;
-+	u32 hps, s_hps;
- 
- 	/* Extract the SGE Page Size for our PF.
- 	 */
-@@ -12930,13 +13933,10 @@ int t4_init_sge_params(struct adapter *adapter)
- 
- 	/* Extract the SGE Egress and Ingess Queues Per Page for our PF.
- 	 */
--	s_qpp = (QUEUESPERPAGEPF0_S +
--		(QUEUESPERPAGEPF1_S - QUEUESPERPAGEPF0_S) * adapter->pf);
--	qpp = t4_read_reg(adapter, SGE_EGRESS_QUEUES_PER_PAGE_PF_A);
--	sge_params->eq_qpp = ((qpp >> s_qpp) & QUEUESPERPAGEPF0_M);
--	qpp = t4_read_reg(adapter, SGE_INGRESS_QUEUES_PER_PAGE_PF_A);
--	sge_params->iq_qpp = ((qpp >> s_qpp) & QUEUESPERPAGEPF0_M);
--
-+	sge_params->eq_qpp =
-+		t4_sge_get_qpp(adapter, SGE_EGRESS_QUEUES_PER_PAGE_PF_A);
-+	sge_params->iq_qpp =
-+		t4_sge_get_qpp(adapter, SGE_INGRESS_QUEUES_PER_PAGE_PF_A);
- 	return 0;
- }
- 
-@@ -12952,7 +13952,6 @@ int t4_init_tp_params(struct adapter *adap, bool sleep_ok)
- 	u32 param, val, v;
- 	int chan, ret;
- 
--
- 	v = t4_read_reg(adap, TP_TIMER_RESOLUTION_A);
- 	adap->params.tp.tre = TIMERRESOLUTION_G(v);
- 	adap->params.tp.dack_re = DELAYEDACKRESOLUTION_G(v);
-@@ -12961,6 +13960,12 @@ int t4_init_tp_params(struct adapter *adap, bool sleep_ok)
- 	for (chan = 0; chan < NCHAN; chan++)
- 		adap->params.tp.tx_modq[chan] = chan;
- 
-+	/* Save the number of ports activated by FW */
-+	t4_get_tp_num_ports(adap);
-+
-+	/* Save the TP Channel Map from FW */
-+	t4_get_tp_channel_map(adap);
-+
- 	/* Cache the adapter's Compressed Filter Mode/Mask and global Ingress
- 	 * Configuration.
- 	 */
-@@ -13017,21 +14022,48 @@ int t4_init_tp_params(struct adapter *adap, bool sleep_ok)
- 	 * shift positions of several elements of the Compressed Filter Tuple
- 	 * for this adapter which we need frequently ...
- 	 */
--	adap->params.tp.fcoe_shift = t4_filter_field_shift(adap, FCOE_F);
--	adap->params.tp.port_shift = t4_filter_field_shift(adap, PORT_F);
--	adap->params.tp.vnic_shift = t4_filter_field_shift(adap, VNIC_ID_F);
--	adap->params.tp.vlan_shift = t4_filter_field_shift(adap, VLAN_F);
--	adap->params.tp.tos_shift = t4_filter_field_shift(adap, TOS_F);
--	adap->params.tp.protocol_shift = t4_filter_field_shift(adap,
--							       PROTOCOL_F);
--	adap->params.tp.ethertype_shift = t4_filter_field_shift(adap,
--								ETHERTYPE_F);
--	adap->params.tp.macmatch_shift = t4_filter_field_shift(adap,
--							       MACMATCH_F);
--	adap->params.tp.matchtype_shift = t4_filter_field_shift(adap,
--								MPSHITTYPE_F);
--	adap->params.tp.frag_shift = t4_filter_field_shift(adap,
--							   FRAGMENTATION_F);
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		adap->params.tp.fcoe_shift =
-+			t4_filter_field_shift(adap, T7_FCOE_F);
-+		adap->params.tp.port_shift =
-+			t4_filter_field_shift(adap, T7_PORT_F);
-+		adap->params.tp.vnic_shift =
-+			t4_filter_field_shift(adap, T7_VNIC_ID_F);
-+		adap->params.tp.vlan_shift =
-+			t4_filter_field_shift(adap, T7_VLAN_F);
-+		adap->params.tp.tos_shift =
-+			t4_filter_field_shift(adap, T7_TOS_F);
-+		adap->params.tp.protocol_shift =
-+			t4_filter_field_shift(adap, T7_PROTOCOL_F);
-+		adap->params.tp.ethertype_shift =
-+			t4_filter_field_shift(adap, T7_ETHERTYPE_F);
-+		adap->params.tp.macmatch_shift =
-+			t4_filter_field_shift(adap, T7_MACMATCH_F);
-+		adap->params.tp.matchtype_shift =
-+			t4_filter_field_shift(adap, T7_MPSHITTYPE_F);
-+		adap->params.tp.frag_shift =
-+			t4_filter_field_shift(adap, T7_FRAGMENTATION_F);
-+	} else {
-+		adap->params.tp.fcoe_shift =
-+			t4_filter_field_shift(adap, FCOE_F);
-+		adap->params.tp.port_shift =
-+			t4_filter_field_shift(adap, PORT_F);
-+		adap->params.tp.vnic_shift =
-+			t4_filter_field_shift(adap, VNIC_ID_F);
-+		adap->params.tp.vlan_shift =
-+			t4_filter_field_shift(adap, VLAN_F);
-+		adap->params.tp.tos_shift = t4_filter_field_shift(adap, TOS_F);
-+		adap->params.tp.protocol_shift =
-+			t4_filter_field_shift(adap, PROTOCOL_F);
-+		adap->params.tp.ethertype_shift =
-+			t4_filter_field_shift(adap, ETHERTYPE_F);
-+		adap->params.tp.macmatch_shift =
-+			t4_filter_field_shift(adap, MACMATCH_F);
-+		adap->params.tp.matchtype_shift =
-+			t4_filter_field_shift(adap, MPSHITTYPE_F);
-+		adap->params.tp.frag_shift =
-+			t4_filter_field_shift(adap, FRAGMENTATION_F);
-+	}
- 
- 	/* If TP_INGRESS_CONFIG.VNID == 0, then TP_VLAN_PRI_MAP.VNIC_ID
- 	 * represents the presence of an Outer VLAN instead of a VNIC ID.
-@@ -13053,7 +14085,7 @@ int t4_init_tp_params(struct adapter *adap, bool sleep_ok)
-  *
-  *      Return the shift position of a filter field within the Compressed
-  *      Filter Tuple.  The filter field is specified via its selection bit
-- *      within TP_VLAN_PRI_MAL (filter mode).  E.g. F_VLAN.
-+ *      within TP_VLAN_PRI_MAL (filter mode).  E.g. VLAN_F.
-  */
- int t4_filter_field_shift(const struct adapter *adap, int filter_sel)
- {
-@@ -13064,6 +14096,54 @@ int t4_filter_field_shift(const struct adapter *adap, int filter_sel)
- 	if ((filter_mode & filter_sel) == 0)
- 		return -1;
- 
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		for (sel = 1, field_shift = 0; sel < filter_sel; sel <<= 1) {
-+			switch (filter_mode & sel) {
-+			case IPSECIDX_F:
-+				field_shift += FT_IPSECIDX_W;
-+				break;
-+			case T7_FCOE_F:
-+				field_shift += FT_FCOE_W;
-+				break;
-+			case T7_PORT_F:
-+				field_shift += FT_PORT_W;
-+				break;
-+			case T7_VNIC_ID_F:
-+				field_shift += FT_VNIC_ID_W;
-+				break;
-+			case T7_VLAN_F:
-+				field_shift += FT_VLAN_W;
-+				break;
-+			case T7_TOS_F:
-+				field_shift += FT_TOS_W;
-+				break;
-+			case T7_PROTOCOL_F:
-+				field_shift += FT_PROTOCOL_W;
-+				break;
-+			case T7_ETHERTYPE_F:
-+				field_shift += FT_ETHERTYPE_W;
-+				break;
-+			case T7_MACMATCH_F:
-+				field_shift += FT_MACMATCH_W;
-+				break;
-+			case T7_MPSHITTYPE_F:
-+				field_shift += FT_MPSHITTYPE_W;
-+				break;
-+			case T7_FRAGMENTATION_F:
-+				field_shift += FT_FRAGMENTATION_W;
-+				break;
-+			case SYNONLY_F:
-+				field_shift += FT_SYNONLY_W;
-+				break;
-+			case TCPFLAGS_F:
-+				field_shift += FT_TCPFLAGS_W;
-+				break;
-+			}
-+		}
-+
-+		goto out;
-+	}
-+
- 	for (sel = 1, field_shift = 0; sel < filter_sel; sel <<= 1) {
- 		switch (filter_mode & sel) {
- 		case FCOE_F:
-@@ -13098,6 +14178,8 @@ int t4_filter_field_shift(const struct adapter *adap, int filter_sel)
- 			break;
- 		}
- 	}
-+
-+out:
- 	return field_shift;
- }
- 
-@@ -13209,7 +14291,7 @@ int t4_init_portinfo(struct port_info *pi, int mbox,
- 		return ret;
- 
- 	pi->viid = ret;
--	pi->tx_chan = port;
-+	pi->tx_chan = t4_get_tp_port_chan(pi->adapter, port);
- 	pi->lport = port;
- 	pi->rss_size = rss_size;
- 	pi->rx_cchan = t4_get_tp_e2c_map(pi->adapter, port);
-@@ -13255,6 +14337,103 @@ int t4_port_init(struct adapter *adap, int mbox, int pf, int vf)
- 	return 0;
- }
- 
-+u8 t4_cim_num_ibq(struct adapter *adap)
++void cxgb4_work_cancel(struct workqueue_struct *workq, struct work_struct *work)
 +{
-+	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
-+
-+	return chip_ver >= CHELSIO_T7 ? CIM_NUM_IBQ_T7 : CIM_NUM_IBQ;
++	cancel_work_sync(work);
 +}
 +
-+u8 t4_cim_num_obq(struct adapter *adap)
++static void cxgb4_workqueues_destroy(struct adapter *adap)
 +{
-+	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
++	struct workqueue_struct *workq;
++	unsigned long flags;
 +
-+	if (chip_ver >= CHELSIO_T7)
-+		return CIM_NUM_OBQ_T7;
-+
-+	if (chip_ver > CHELSIO_T4)
-+		return CIM_NUM_OBQ_T5;
-+
-+	return CIM_NUM_OBQ;
-+}
-+
-+static void t4_read_cimq_cfg_ibq_core(struct adapter *adap, u8 coreid, u32 qid,
-+				      u16 *base, u16 *size, u16 *thres)
-+{
-+	unsigned int v, m;
-+
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		v = T7_IBQSELECT_F | T7_QUENUMSELECT_V(qid) |
-+		    CORESELECT_V(coreid);
-+		/* value is in 512-byte units */
-+		m = 512;
-+	} else {
-+		v = IBQSELECT_F | QUENUMSELECT_V(qid);
-+		/* value is in 256-byte units */
-+		m = 256;
-+	}
-+
-+	t4_write_reg(adap, CIM_QUEUE_CONFIG_REF_A, v);
-+	v = t4_read_reg(adap, CIM_QUEUE_CONFIG_CTRL_A);
-+	if (base)
-+		*base = CIMQBASE_G(v) * m;
-+	if (size)
-+		*size = CIMQSIZE_G(v) * m;
-+	if (thres)
-+		*thres = QUEFULLTHRSH_G(v) * 8; /* 8-byte unit */
-+}
-+
-+static void t4_read_cimq_cfg_obq_core(struct adapter *adap, u8 coreid, u32 qid,
-+				      u16 *base, u16 *size)
-+{
-+	unsigned int v, m;
-+
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		v = T7_OBQSELECT_F | T7_QUENUMSELECT_V(qid) |
-+		    CORESELECT_V(coreid);
-+		/* value is in 512-byte units */
-+		m = 512;
-+	} else {
-+		v = OBQSELECT_F | QUENUMSELECT_V(qid);
-+		/* value is in 256-byte units */
-+		m = 256;
-+	}
-+
-+	t4_write_reg(adap, CIM_QUEUE_CONFIG_REF_A, v);
-+	v = t4_read_reg(adap, CIM_QUEUE_CONFIG_CTRL_A);
-+	if (base)
-+		*base = CIMQBASE_G(v) * m;
-+	if (size)
-+		*size = CIMQSIZE_G(v) * m;
-+}
-+
-+/**
-+ *     t4_read_cimq_cfg_core - read CIM queue configuration on specific core
-+ *     @adap: the adapter
-+ *     @coreid: the uP coreid
-+ *     @base: holds the queue base addresses in bytes
-+ *     @size: holds the queue sizes in bytes
-+ *     @thres: holds the queue full thresholds in bytes
-+ *
-+ *     Returns the current configuration of the CIM queues, starting with
-+ *     the IBQs, then the OBQs, on a specific @coreid.
-+ */
-+void t4_read_cimq_cfg_core(struct adapter *adap, u8 coreid, u16 *base,
-+			   u16 *size, u16 *thres)
-+{
-+	unsigned int cim_num_ibq = t4_cim_num_ibq(adap);
-+	unsigned int cim_num_obq = t4_cim_num_obq(adap);
-+	unsigned int i;
-+
-+	mutex_lock(&adap->cim_lock);
-+	for (i = 0; i < cim_num_ibq; i++, base++, size++, thres++)
-+		t4_read_cimq_cfg_ibq_core(adap, coreid, i, base, size, thres);
-+
-+	for (i = 0; i < cim_num_obq; i++, base++, size++)
-+		t4_read_cimq_cfg_obq_core(adap, coreid, i, base, size);
-+	mutex_unlock(&adap->cim_lock);
-+}
-+
- int t4_init_port_mirror(struct port_info *pi, u8 mbox, u8 port, u8 pf, u8 vf,
- 			u16 *mirror_viid)
- {
-@@ -13283,73 +14462,84 @@ int t4_init_port_mirror(struct port_info *pi, u8 mbox, u8 port, u8 pf, u8 vf,
-  */
- void t4_read_cimq_cfg(struct adapter *adap, u16 *base, u16 *size, u16 *thres)
- {
--	unsigned int i, v;
--	int cim_num_obq = is_t4(adap->params.chip) ?
--				CIM_NUM_OBQ : CIM_NUM_OBQ_T5;
-+	t4_read_cimq_cfg_core(adap, 0, base, size, thres);
-+}
- 
--	for (i = 0; i < CIM_NUM_IBQ; i++) {
--		t4_write_reg(adap, CIM_QUEUE_CONFIG_REF_A, IBQSELECT_F |
--			     QUENUMSELECT_V(i));
--		v = t4_read_reg(adap, CIM_QUEUE_CONFIG_CTRL_A);
--		/* value is in 256-byte units */
--		*base++ = CIMQBASE_G(v) * 256;
--		*size++ = CIMQSIZE_G(v) * 256;
--		*thres++ = QUEFULLTHRSH_G(v) * 8; /* 8-byte unit */
--	}
--	for (i = 0; i < cim_num_obq; i++) {
--		t4_write_reg(adap, CIM_QUEUE_CONFIG_REF_A, OBQSELECT_F |
--			     QUENUMSELECT_V(i));
--		v = t4_read_reg(adap, CIM_QUEUE_CONFIG_CTRL_A);
--		/* value is in 256-byte units */
--		*base++ = CIMQBASE_G(v) * 256;
--		*size++ = CIMQSIZE_G(v) * 256;
--	}
-+static int t4_read_cim_ibq_data_core(struct adapter *adap, u8 coreid, u32 addr,
-+				     u32 *data)
-+{
-+	int ret, attempts;
-+	unsigned int v;
-+
-+	/*
-+	 * It might take 3-10ms before the IBQ debug read access is allowed.
-+	 * Wait for 1 Sec with a delay of 1 usec.
++	/* Once workq is NULL under the lock, cxgb4_work_queue() can no
++	 * longer reach the work queue ...
 +	 */
-+	attempts = 1000000;
++	spin_lock_irqsave(&adap->workq_lock, flags);
++	workq = adap->workq;
++	adap->workq = NULL;
++	spin_unlock_irqrestore(&adap->workq_lock, flags);
 +
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		v = T7_IBQDBGADDR_V(addr) | IBQDBGCORE_V(coreid);
-+	else
-+		v = IBQDBGADDR_V(addr);
-+
-+	t4_write_reg(adap, CIM_IBQ_DBG_CFG_A, v | IBQDBGEN_F);
-+	ret = t4_wait_op_done(adap, CIM_IBQ_DBG_CFG_A, IBQDBGBUSY_F, 0,
-+			      attempts, 1);
-+	if (ret)
-+		return ret;
-+
-+	*data = t4_read_reg(adap, CIM_IBQ_DBG_DATA_A);
-+	return 0;
- }
- 
- /**
-- *	t4_read_cim_ibq - read the contents of a CIM inbound queue
-+ *	t4_read_cim_ibq_core - read the contents of a CIM inbound queue on
-+ *	specific core
-  *	@adap: the adapter
-+ *	@coreid: the uP coreid
-  *	@qid: the queue index
-  *	@data: where to store the queue contents
-  *	@n: capacity of @data in 32-bit words
-  *
-  *	Reads the contents of the selected CIM queue starting at address 0 up
-- *	to the capacity of @data.  @n must be a multiple of 4.  Returns < 0 on
-- *	error and the number of 32-bit words actually read on success.
-+ *	to the capacity of @data on a specific @coreid.  @n must be a multiple
-+ *	of 4.
-+ *
-+ *	Return: the number of 32-bit words actually read on success, a
-+ *	negative error code on failure.
-  */
--int t4_read_cim_ibq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
-+int t4_read_cim_ibq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
-+			 size_t n)
- {
--	int i, err, attempts;
--	unsigned int addr;
--	const unsigned int nwords = CIM_IBQ_SIZE * 4;
-+	unsigned int cim_num_ibq = t4_cim_num_ibq(adap);
-+	u16 i, addr, nwords;
-+	int ret;
- 
--	if (qid > 5 || (n & 3))
-+	if (qid > (cim_num_ibq - 1) || (n & 3))
- 		return -EINVAL;
- 
--	addr = qid * nwords;
-+	mutex_lock(&adap->cim_lock);
-+	t4_read_cimq_cfg_ibq_core(adap, coreid, qid, &addr, &nwords, NULL);
-+	addr >>= sizeof(u16);
-+	nwords >>= sizeof(u16);
- 	if (n > nwords)
- 		n = nwords;
- 
--	/* It might take 3-10ms before the IBQ debug read access is allowed.
--	 * Wait for 1 Sec with a delay of 1 usec.
--	 */
--	attempts = 1000000;
--
--	for (i = 0; i < n; i++, addr++) {
--		t4_write_reg(adap, CIM_IBQ_DBG_CFG_A, IBQDBGADDR_V(addr) |
--			     IBQDBGEN_F);
--		err = t4_wait_op_done(adap, CIM_IBQ_DBG_CFG_A, IBQDBGBUSY_F, 0,
--				      attempts, 1);
--		if (err)
--			return err;
--		*data++ = t4_read_reg(adap, CIM_IBQ_DBG_DATA_A);
-+	for (i = 0; i < n; i++, addr++, data++) {
-+		ret = t4_read_cim_ibq_data_core(adap, coreid, addr, data);
-+		if (ret < 0)
-+			goto out;
- 	}
-+
- 	t4_write_reg(adap, CIM_IBQ_DBG_CFG_A, 0);
--	return i;
-+	ret = i;
-+out:
-+	mutex_unlock(&adap->cim_lock);
-+	return ret;
- }
- 
--/**
-- *	t4_read_cim_obq - read the contents of a CIM outbound queue
-+/*
-+ *	t4_read_cim_ibq - read the contents of a CIM inbound queue
-  *	@adap: the adapter
-  *	@qid: the queue index
-  *	@data: where to store the queue contents
-@@ -13359,36 +14549,147 @@ int t4_read_cim_ibq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
-  *	to the capacity of @data.  @n must be a multiple of 4.  Returns < 0 on
-  *	error and the number of 32-bit words actually read on success.
-  */
--int t4_read_cim_obq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
-+int t4_read_cim_ibq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
-+{
-+	return t4_read_cim_ibq_core(adap, 0, qid, data, n);
++	/* ... and destroy_workqueue() runs any work already queued. */
++	if (workq)
++		destroy_workqueue(workq);
 +}
 +
-+static int t4_read_cim_obq_data_core(struct adapter *adap, u8 coreid, u32 addr,
-+				     u32 *data)
++static int cxgb4_workqueues_create(struct adapter *adap)
 +{
-+	unsigned int v;
-+	int ret;
++	adap->workq = create_singlethread_workqueue("cxgb4");
++	if (!adap->workq)
++		return -ENOMEM;
 +
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		v = T7_OBQDBGADDR_V(addr) | OBQDBGCORE_V(coreid);
-+	else
-+		v = OBQDBGADDR_V(addr);
-+
-+	t4_write_reg(adap, CIM_OBQ_DBG_CFG_A, v | OBQDBGEN_F);
-+	ret = t4_wait_op_done(adap, CIM_OBQ_DBG_CFG_A, OBQDBGBUSY_F, 0, 2, 1);
-+	if (ret)
-+		return ret;
-+
-+	*data = t4_read_reg(adap, CIM_OBQ_DBG_DATA_A);
 +	return 0;
 +}
 +
-+/**
-+ * t4_read_cim_obq_core - read the contents of a CIM outbound queue on
-+ * specific core
-+ * @adap: the adapter
-+ * @coreid: the uP coreid
-+ * @qid: the queue index
-+ * @data: where to store the queue contents
-+ * @n: capacity of @data in 32-bit words
-+ *
-+ * Reads the contents of the selected CIM queue starting at address 0 up
-+ * to the capacity of @data on specific @coreid.  @n must be a multiple
-+ * of 4.
-+ *
-+ * Return: the number of 32-bit words actually read on success, a
-+ * negative error code on failure.
-+ */
-+int t4_read_cim_obq_core(struct adapter *adap, u8 coreid, u32 qid, u32 *data,
-+			 size_t n)
+ int dbfifo_int_thresh = 10; /* 10 == 640 entry threshold */
+ module_param(dbfifo_int_thresh, int, 0644);
+ MODULE_PARM_DESC(dbfifo_int_thresh, "doorbell fifo interrupt threshold");
+@@ -534,9 +559,17 @@ static int link_start(struct net_device *dev)
+ static void dcb_rpl(struct adapter *adap, const struct fw_port_cmd *pcmd)
  {
--	int i, err;
--	unsigned int addr, v, nwords;
--	int cim_num_obq = is_t4(adap->params.chip) ?
--				CIM_NUM_OBQ : CIM_NUM_OBQ_T5;
-+	unsigned int cim_num_obq = t4_cim_num_obq(adap);
-+	u16 i, addr, nwords;
-+	int ret;
- 
- 	if ((qid > (cim_num_obq - 1)) || (n & 3))
- 		return -EINVAL;
- 
--	t4_write_reg(adap, CIM_QUEUE_CONFIG_REF_A, OBQSELECT_F |
--		     QUENUMSELECT_V(qid));
--	v = t4_read_reg(adap, CIM_QUEUE_CONFIG_CTRL_A);
--
--	addr = CIMQBASE_G(v) * 64;    /* muliple of 256 -> muliple of 4 */
--	nwords = CIMQSIZE_G(v) * 64;  /* same */
-+	mutex_lock(&adap->cim_lock);
-+	t4_read_cimq_cfg_obq_core(adap, coreid, qid, &addr, &nwords);
-+	addr >>= sizeof(u16);
-+	nwords >>= sizeof(u16);
- 	if (n > nwords)
- 		n = nwords;
--
--	for (i = 0; i < n; i++, addr++) {
--		t4_write_reg(adap, CIM_OBQ_DBG_CFG_A, OBQDBGADDR_V(addr) |
--			     OBQDBGEN_F);
--		err = t4_wait_op_done(adap, CIM_OBQ_DBG_CFG_A, OBQDBGBUSY_F, 0,
--				      2, 1);
--		if (err)
--			return err;
--		*data++ = t4_read_reg(adap, CIM_OBQ_DBG_DATA_A);
-+	for (i = 0; i < n; i++, addr++, data++) {
-+		ret = t4_read_cim_obq_data_core(adap, coreid, addr, data);
-+		if (ret < 0)
-+			goto out;
- 	}
+ 	int port = FW_PORT_CMD_PORTID_G(ntohl(pcmd->op_to_portid));
+-	struct net_device *dev = adap->port[adap->chan_map[port]];
+-	int old_dcb_enabled = cxgb4_dcb_enabled(dev);
+-	int new_dcb_enabled;
++	int old_dcb_enabled, new_dcb_enabled;
++	struct net_device *dev;
 +
- 	t4_write_reg(adap, CIM_OBQ_DBG_CFG_A, 0);
--	return i;
-+	ret = i;
-+out:
-+	mutex_unlock(&adap->cim_lock);
-+	return ret;
-+}
-+
-+/*
-+ * t4_read_cim_obq - read the contents of a CIM outbound queue
-+ * @adap: the adapter
-+ * @qid: the queue index
-+ * @data: where to store the queue contents
-+ * @n: capacity of @data in 32-bit words
-+ *
-+ * Reads the contents of the selected CIM queue starting at address 0 up
-+ * to the capacity of @data.  @n must be a multiple of 4.  Returns < 0 on
-+ * error and the number of 32-bit words actually read on success.
-+ */
-+int t4_read_cim_obq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
-+{
-+	return t4_read_cim_obq_core(adap, 0, qid, data, n);
-+}
-+
-+static int __t4_cim_read_core(struct adapter *adap, u8 group, u8 coreid,
-+			      unsigned int addr, unsigned int n,
-+			      unsigned int *valp)
-+{
-+	unsigned int hostbusy, v = 0;
-+	int ret = 0;
-+
-+	lockdep_assert_held(&adap->cim_lock);
-+
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		hostbusy = T7_HOSTBUSY_F;
-+		v = HOSTGRPSEL_V(group) | HOSTCORESEL_V(coreid);
-+	} else {
-+		hostbusy = HOSTBUSY_F;
++	dev = cxgb4_port_chan_to_netdev(adap, port);
++	if (!dev) {
++		dev_warn(adap->pdev_dev,
++			 "Could not get netdevice for handling dcb_rpl for port %d\n", port);
++		return;
 +	}
 +
-+	if (t4_read_reg(adap, CIM_HOST_ACC_CTRL_A) & hostbusy)
-+		return -EBUSY;
++	old_dcb_enabled = cxgb4_dcb_enabled(dev);
+ 
+ 	cxgb4_dcb_handle_fw_update(adap, pcmd);
+ 	new_dcb_enabled = cxgb4_dcb_enabled(dev);
+@@ -608,7 +641,14 @@ static int fwevtq_handler(struct sge_rspq *q, const __be64 *rsp,
+ 			struct net_device *dev;
+ 			int dcbxdis, state_input;
+ 
+-			dev = q->adap->port[q->adap->chan_map[port]];
++			dev = cxgb4_port_chan_to_netdev(q->adap, port);
++			if (!dev) {
++				dev_warn(q->adap->pdev_dev,
++					 "Could not get netdevice for handling DCB event for port %d\n",
++					 port);
++				goto out;
++			}
 +
-+	for (; !ret && n--; addr += 4) {
-+		t4_write_reg(adap, CIM_HOST_ACC_CTRL_A, addr | v);
-+		ret = t4_wait_op_done(adap, CIM_HOST_ACC_CTRL_A, hostbusy, 0, 5,
-+				      2);
-+		if (!ret)
-+			*valp++ = t4_read_reg(adap, CIM_HOST_ACC_DATA_A);
-+	}
-+
-+	return ret;
-+}
-+
-+/**
-+ * t4_cim_read_core - read a block from CIM internal address space
-+ * of a control register group on specific core.
-+ * @adap: the adapter
-+ * @group: the control register group to select for read
-+ * @coreid: the uP coreid
-+ * @addr: the start address within the CIM address space
-+ * @n: number of words to read
-+ * @valp: where to store the result
-+ *
-+ * Reads a block of 4-byte words from the CIM internal address space
-+ * of a control register @group on a specific @coreid.
-+ *
-+ * Return: 0 on success, -EBUSY if the CIM host access is busy, or
-+ * a negative error code if an access times out.
-+ */
-+int t4_cim_read_core(struct adapter *adap, u8 group, u8 coreid,
-+		     unsigned int addr, unsigned int n, unsigned int *valp)
-+{
-+	int ret;
-+
-+	mutex_lock(&adap->cim_lock);
-+	ret = __t4_cim_read_core(adap, group, coreid, addr, n, valp);
-+	mutex_unlock(&adap->cim_lock);
-+	return ret;
+ 			dcbxdis = (action == FW_PORT_ACTION_GET_PORT_INFO
+ 			  ? !!(pcmd->u.info.dcbxdis_pkd & FW_PORT_CMD_DCBXDIS_F)
+ 			  : !!(be32_to_cpu(pcmd->u.info32.lstatus32_to_cbllen32)
+@@ -959,7 +999,7 @@ void cxgb4_enable_rx(struct adapter *adap, struct sge_rspq *q)
+ 	/* 0-increment GTS to start the timer and enable interrupts */
+ 	t4_write_reg(adap, MYPF_REG(SGE_PF_GTS_A),
+ 		     SEINTARM_V(q->intr_params) |
+-		     INGRESSQID_V(q->cntxt_id));
++		     INGRESSQID_V(q->cntxt_id) | CIDXINC_V(0));
  }
  
- /**
-@@ -13403,18 +14704,37 @@ int t4_read_cim_obq(struct adapter *adap, unsigned int qid, u32 *data, size_t n)
- int t4_cim_read(struct adapter *adap, unsigned int addr, unsigned int n,
- 		unsigned int *valp)
- {
-+	return t4_cim_read_core(adap, 0, 0, addr, n, valp);
-+}
-+
-+static int __t4_cim_write_core(struct adapter *adap, u8 group, u8 coreid,
-+			       unsigned int addr, unsigned int n,
-+			       const unsigned int *valp)
-+{
-+	unsigned int hostbusy, v;
- 	int ret = 0;
- 
--	if (t4_read_reg(adap, CIM_HOST_ACC_CTRL_A) & HOSTBUSY_F)
-+	lockdep_assert_held(&adap->cim_lock);
-+
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+		hostbusy = T7_HOSTBUSY_F;
-+		v = T7_HOSTWRITE_F | HOSTGRPSEL_V(group) |
-+		    HOSTCORESEL_V(coreid);
-+	} else {
-+		hostbusy = HOSTBUSY_F;
-+		v = HOSTWRITE_F;
-+	}
-+
-+	if (t4_read_reg(adap, CIM_HOST_ACC_CTRL_A) & hostbusy)
- 		return -EBUSY;
- 
- 	for ( ; !ret && n--; addr += 4) {
--		t4_write_reg(adap, CIM_HOST_ACC_CTRL_A, addr);
--		ret = t4_wait_op_done(adap, CIM_HOST_ACC_CTRL_A, HOSTBUSY_F,
--				      0, 5, 2);
--		if (!ret)
--			*valp++ = t4_read_reg(adap, CIM_HOST_ACC_DATA_A);
-+		t4_write_reg(adap, CIM_HOST_ACC_DATA_A, *valp++);
-+		t4_write_reg(adap, CIM_HOST_ACC_CTRL_A, addr | v);
-+		ret = t4_wait_op_done(adap, CIM_HOST_ACC_CTRL_A, hostbusy, 0, 5,
-+				      2);
- 	}
-+
- 	return ret;
+ /*
+@@ -1286,17 +1326,6 @@ static int cxgb_set_features(struct net_device *dev, netdev_features_t features)
+ 	return err;
  }
  
-@@ -13430,52 +14750,58 @@ int t4_cim_read(struct adapter *adap, unsigned int addr, unsigned int n,
- int t4_cim_write(struct adapter *adap, unsigned int addr, unsigned int n,
- 		 const unsigned int *valp)
- {
--	int ret = 0;
+-static int setup_debugfs(struct adapter *adap)
+-{
+-	if (IS_ERR_OR_NULL(adap->debugfs_root))
+-		return -1;
 -
--	if (t4_read_reg(adap, CIM_HOST_ACC_CTRL_A) & HOSTBUSY_F)
--		return -EBUSY;
--
--	for ( ; !ret && n--; addr += 4) {
--		t4_write_reg(adap, CIM_HOST_ACC_DATA_A, *valp++);
--		t4_write_reg(adap, CIM_HOST_ACC_CTRL_A, addr | HOSTWRITE_F);
--		ret = t4_wait_op_done(adap, CIM_HOST_ACC_CTRL_A, HOSTBUSY_F,
--				      0, 5, 2);
--	}
--	return ret;
+-#ifdef CONFIG_DEBUG_FS
+-	t4_setup_debugfs(adap);
+-#endif
+-	return 0;
 -}
 -
--static int t4_cim_write1(struct adapter *adap, unsigned int addr,
--			 unsigned int val)
--{
--	return t4_cim_write(adap, addr, 1, &val);
-+	return t4_cim_write_core(adap, 0, 0, addr, n, valp);
+ static void cxgb4_port_mirror_free_rxq(struct adapter *adap,
+ 				       struct sge_eth_rxq *mirror_rxq)
+ {
+@@ -1752,7 +1781,7 @@ static void cxgb4_queue_tid_release(struct tid_info *t, unsigned int chan,
+ 	adap->tid_release_head = (void **)((uintptr_t)p | chan);
+ 	if (!adap->tid_release_task_busy) {
+ 		adap->tid_release_task_busy = true;
+-		queue_work(adap->workq, &adap->tid_release_task);
++		cxgb4_work_queue(adap, &adap->tid_release_task);
+ 	}
+ 	spin_unlock_bh(&adap->tid_release_lock);
  }
+@@ -2126,6 +2155,20 @@ unsigned int cxgb4_port_chan(const struct net_device *dev)
+ }
+ EXPORT_SYMBOL(cxgb4_port_chan);
  
- /**
-- *	t4_cim_read_la - read CIM LA capture buffer
-- *	@adap: the adapter
-- *	@la_buf: where to store the LA data
-- *	@wrptr: the HW write pointer within the capture buffer
-+ *      t4_cim_write_core - write a block into CIM internal address space
-+ *      of a control register group on specific core.
-+ *      @adap: the adapter
-+ *      @group: the control register group to select for write
-+ *      @coreid: the uP coreid
-+ *      @addr: the start address within the CIM address space
-+ *      @n: number of words to write
-+ *      @valp: set of values to write
-  *
-- *	Reads the contents of the CIM LA buffer with the most recent entry at
-- *	the end	of the returned data and with the entry at @wrptr first.
-- *	We try to leave the LA in the running state we find it in.
-+ *      Writes a block of 4-byte words into the CIM internal address space
-+ *      of a control register @group on a specific @coreid.
-+ *
-+ *      Return: 0 on success, -EBUSY if the CIM host access is busy, or
-+ *      a negative error code if an access times out.
-  */
--int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr)
-+int t4_cim_write_core(struct adapter *adap, u8 group, u8 coreid,
-+		      unsigned int addr, unsigned int n,
-+		      const unsigned int *valp)
++struct net_device *cxgb4_port_chan_to_netdev(struct adapter *adap, u8 chan)
 +{
-+	int ret;
++	struct port_info *pi;
++	u8 i;
 +
-+	mutex_lock(&adap->cim_lock);
-+	ret = __t4_cim_write_core(adap, group, coreid, addr, n, valp);
-+	mutex_unlock(&adap->cim_lock);
-+	return ret;
++	for_each_port(adap, i) {
++		pi = adap2pinfo(adap, i);
++		if (pi->lport == chan)
++			return adap->port[pi->port_id];
++	}
++
++	return NULL;
 +}
 +
-+static int __t4_cim_read_la_core(struct adapter *adap, u8 coreid,
-+				 u32 *la_buf, u32 *wrptr)
+ /**
+  *      cxgb4_port_e2cchan - get the HW c-channel of a port
+  *      @dev: the net device for the port
+@@ -2357,8 +2400,6 @@ int cxgb4_bar2_sge_qregs(struct net_device *dev,
+ }
+ EXPORT_SYMBOL(cxgb4_bar2_sge_qregs);
+ 
+-static struct pci_driver cxgb4_driver;
+-
+ static void check_neigh_update(struct neighbour *neigh)
  {
--	int i, ret;
- 	unsigned int cfg, val, idx;
-+	int i, ret;
+ 	const struct device *parent;
+@@ -2367,7 +2408,7 @@ static void check_neigh_update(struct neighbour *neigh)
+ 	if (is_vlan_dev(netdev))
+ 		netdev = vlan_dev_real_dev(netdev);
+ 	parent = netdev->dev.parent;
+-	if (parent && parent->driver == &cxgb4_driver.driver)
++	if (parent && netdev->netdev_ops == &cxgb4_netdev_ops)
+ 		t4_l2t_update(dev_get_drvdata(parent), neigh);
+ }
  
--	ret = t4_cim_read(adap, UP_UP_DBG_LA_CFG_A, 1, &cfg);
-+	lockdep_assert_held(&adap->cim_lock);
-+
-+	ret = __t4_cim_read_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1, &cfg);
- 	if (ret)
- 		return ret;
- 
--	if (cfg & UPDBGLAEN_F) {	/* LA is running, freeze it */
--		ret = t4_cim_write1(adap, UP_UP_DBG_LA_CFG_A, 0);
-+	if (cfg & UPDBGLAEN_F) { /* LA is running, freeze it */
-+		val = 0;
-+		ret = __t4_cim_write_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1,
-+					  &val);
- 		if (ret)
- 			return ret;
+@@ -2608,7 +2649,7 @@ void t4_db_full(struct adapter *adap)
+ 		notify_rdma_uld(adap, CXGB4_CONTROL_DB_FULL);
+ 		t4_set_reg_field(adap, SGE_INT_ENABLE3_A,
+ 				 DBFIFO_HP_INT_F | DBFIFO_LP_INT_F, 0);
+-		queue_work(adap->workq, &adap->db_full_task);
++		cxgb4_work_queue(adap, &adap->db_full_task);
  	}
+ }
  
--	ret = t4_cim_read(adap, UP_UP_DBG_LA_CFG_A, 1, &val);
-+	ret = __t4_cim_read_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1, &val);
- 	if (ret)
- 		goto restart;
+@@ -2618,7 +2659,7 @@ void t4_db_dropped(struct adapter *adap)
+ 		disable_dbs(adap);
+ 		notify_rdma_uld(adap, CXGB4_CONTROL_DB_FULL);
+ 	}
+-	queue_work(adap->workq, &adap->db_drop_task);
++	cxgb4_work_queue(adap, &adap->db_drop_task);
+ }
  
-@@ -13484,25 +14810,29 @@ int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr)
- 		*wrptr = idx;
+ void t4_register_netevent_notifier(void)
+@@ -2637,7 +2678,11 @@ static void detach_ulds(struct adapter *adap)
+ 		return;
  
- 	for (i = 0; i < adap->params.cim_la_size; i++) {
--		ret = t4_cim_write1(adap, UP_UP_DBG_LA_CFG_A,
--				    UPDBGLARDPTR_V(idx) | UPDBGLARDEN_F);
-+		val = UPDBGLARDPTR_V(idx) | UPDBGLARDEN_F;
-+		ret = __t4_cim_write_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1,
-+					  &val);
- 		if (ret)
- 			break;
--		ret = t4_cim_read(adap, UP_UP_DBG_LA_CFG_A, 1, &val);
-+		ret = __t4_cim_read_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1,
-+					 &val);
- 		if (ret)
- 			break;
- 		if (val & UPDBGLARDEN_F) {
- 			ret = -ETIMEDOUT;
- 			break;
+ 	mutex_lock(&uld_mutex);
+-	list_del(&adap->list_node);
++	if (list_empty(&adap->list_node)) {
++		mutex_unlock(&uld_mutex);
++		return;
++	}
++	list_del_init(&adap->list_node);
+ 
+ 	for (i = 0; i < CXGB4_ULD_MAX; i++)
+ 		if (adap->uld && adap->uld[i].handle)
+@@ -2669,7 +2714,6 @@ static int cxgb4_inet6addr_handler(struct notifier_block *this,
+ {
+ 	struct inet6_ifaddr *ifa = data;
+ 	struct net_device *event_dev = ifa->idev->dev;
+-	const struct device *parent = NULL;
+ #if IS_ENABLED(CONFIG_BONDING)
+ 	struct adapter *adap;
+ #endif
+@@ -2695,10 +2739,7 @@ static int cxgb4_inet6addr_handler(struct notifier_block *this,
+ 	}
+ #endif
+ 
+-	if (event_dev)
+-		parent = event_dev->dev.parent;
+-
+-	if (parent && parent->driver == &cxgb4_driver.driver) {
++	if (event_dev && event_dev->netdev_ops == &cxgb4_netdev_ops) {
+ 		switch (event) {
+ 		case NETDEV_UP:
+ 			cxgb4_clip_get(event_dev, (const u32 *)ifa, 1);
+@@ -2768,7 +2809,6 @@ static int cxgb_up(struct adapter *adap)
+ 			err = -ENOMEM;
+ 			goto irq_err;
  		}
--		ret = t4_cim_read(adap, UP_UP_DBG_LA_DATA_A, 1, &la_buf[i]);
-+		ret = __t4_cim_read_core(adap, 1, coreid, UP_UP_DBG_LA_DATA_A, 1,
-+					 &la_buf[i]);
- 		if (ret)
- 			break;
+-
+ 		err = request_irq(adap->msix_info[s->nd_msix_idx].vec,
+ 				  t4_nondata_intr, 0,
+ 				  adap->msix_info[s->nd_msix_idx].desc, adap);
+@@ -2779,10 +2819,13 @@ static int cxgb_up(struct adapter *adap)
+ 		if (err)
+ 			goto irq_err_free_nd_msix;
+ 	} else {
++		unsigned long flags = 0;
++
++		if (!cxgb4_pci_msix_enabled(adap) && !cxgb4_pci_msi_enabled(adap))
++			flags = IRQF_SHARED;
++
+ 		err = request_irq(adap->pdev->irq, t4_intr_handler(adap),
+-				  (adap->flags & CXGB4_USING_MSI) ? 0
+-								  : IRQF_SHARED,
+-				  adap->port[0]->name, adap);
++				  flags, adap->port[0]->name, adap);
+ 		if (err)
+ 			goto irq_err;
+ 	}
+@@ -2812,9 +2855,9 @@ static int cxgb_up(struct adapter *adap)
  
- 		/* Bits 0-3 of UpDbgLaRdPtr can be between 0000 to 1001 to
- 		 * identify the 32-bit portion of the full 312-bit data
+ static void cxgb_down(struct adapter *adapter)
+ {
+-	cancel_work_sync(&adapter->tid_release_task);
+-	cancel_work_sync(&adapter->db_full_task);
+-	cancel_work_sync(&adapter->db_drop_task);
++	cxgb4_work_cancel(adapter->workq, &adapter->tid_release_task);
++	cxgb4_work_cancel(adapter->workq, &adapter->db_full_task);
++	cxgb4_work_cancel(adapter->workq, &adapter->db_drop_task);
+ 	adapter->tid_release_task_busy = false;
+ 	adapter->tid_release_head = NULL;
+ 
+@@ -3856,13 +3899,13 @@ static const struct net_device_ops cxgb4_netdev_ops = {
+ 	.ndo_open             = cxgb_open,
+ 	.ndo_stop             = cxgb_close,
+ 	.ndo_start_xmit       = t4_start_xmit,
+-	.ndo_select_queue     =	cxgb_select_queue,
++	.ndo_select_queue     = cxgb_select_queue,
+ 	.ndo_get_stats64      = cxgb_get_stats,
+ 	.ndo_set_rx_mode      = cxgb_set_rxmode,
+ 	.ndo_set_mac_address  = cxgb_set_mac_addr,
+ 	.ndo_set_features     = cxgb_set_features,
+ 	.ndo_validate_addr    = eth_validate_addr,
+-	.ndo_eth_ioctl         = cxgb_ioctl,
++	.ndo_eth_ioctl        = cxgb_ioctl,
+ 	.ndo_change_mtu       = cxgb_change_mtu,
+ #ifdef CONFIG_NET_POLL_CONTROLLER
+ 	.ndo_poll_controller  = cxgb_netpoll,
+@@ -3937,35 +3980,7 @@ void t4_fatal_err(struct adapter *adap)
+ 		netif_carrier_off(dev);
+ 	}
+ 	dev_alert(adap->pdev_dev, "encountered fatal error, adapter stopped\n");
+-	queue_work(adap->workq, &adap->fatal_err_notify_task);
+-}
+-
+-static void setup_memwin(struct adapter *adap)
+-{
+-	u32 nic_win_base = t4_get_util_window(adap);
+-
+-	t4_setup_memwin(adap, nic_win_base, MEMWIN_NIC);
+-}
+-
+-static void setup_memwin_rdma(struct adapter *adap)
+-{
+-	if (adap->vres.ocq.size) {
+-		u32 start;
+-		unsigned int sz_kb;
+-
+-		start = t4_read_pcie_cfg4(adap, PCI_BASE_ADDRESS_2);
+-		start &= PCI_BASE_ADDRESS_MEM_MASK;
+-		start += OCQ_WIN_OFFSET(adap->pdev, &adap->vres);
+-		sz_kb = roundup_pow_of_two(adap->vres.ocq.size) >> 10;
+-		t4_write_reg(adap,
+-			     PCIE_MEM_ACCESS_REG(PCIE_MEM_ACCESS_BASE_WIN_A, 3),
+-			     start | BIR_V(1) | WINDOW_V(ilog2(sz_kb)));
+-		t4_write_reg(adap,
+-			     PCIE_MEM_ACCESS_REG(PCIE_MEM_ACCESS_OFFSET_A, 3),
+-			     adap->vres.ocq.start);
+-		t4_read_reg(adap,
+-			    PCIE_MEM_ACCESS_REG(PCIE_MEM_ACCESS_OFFSET_A, 3));
+-	}
++	cxgb4_work_queue(adap, &adap->fatal_err_notify_task);
+ }
+ 
+ /* HMA Definitions */
+@@ -3975,6 +3990,9 @@ static void setup_memwin_rdma(struct adapter *adap)
+ 
+ #define HMA_PAGE_SIZE		PAGE_SIZE
+ 
++/* HW supports max 16M page size */
++#define HMA_MAX_PAGE_SIZE      (16UL << 20)
++
+ #define HMA_MAX_NO_FW_ADDRESS	(16 << 10)  /* FW supports 16K addresses */
+ 
+ #define HMA_PAGE_ORDER					\
+@@ -4025,6 +4043,8 @@ static int adap_config_hma(struct adapter *adapter)
+ 	unsigned int i, j, k;
+ 	u32 param, hma_size;
+ 	unsigned int ncmds;
++	unsigned int nents;
++	u32 best_page_size;
+ 	size_t page_size;
+ 	u32 page_order;
+ 	int node, ret;
+@@ -4076,8 +4096,8 @@ static int adap_config_hma(struct adapter *adapter)
+ 	sgl = adapter->hma.sgt->sgl;
+ 	node = dev_to_node(adapter->pdev_dev);
+ 	for_each_sg(sgl, iter, sgt->orig_nents, i) {
+-		newpage = alloc_pages_node(node, __GFP_NOWARN | GFP_KERNEL |
+-					   __GFP_ZERO, page_order);
++		newpage = alloc_pages_node(node, __GFP_NOWARN | __GFP_ZERO |
++					   GFP_KERNEL, page_order);
+ 		if (!newpage) {
+ 			dev_err(adapter->pdev_dev,
+ 				"Not enough memory for HMA page allocation\n");
+@@ -4097,16 +4117,48 @@ static int adap_config_hma(struct adapter *adapter)
+ 	}
+ 	adapter->hma.flags |= HMA_DMA_MAPPED_FLAG;
+ 
+-	adapter->hma.phy_addr = kzalloc_objs(dma_addr_t, sgt->nents);
++	/* Firmware takes one page size for all of HMA.  Use the largest
++	 * power of two that divides every segment's DMA address and length,
++	 * so that each page handed to firmware is naturally aligned.  An
++	 * IOMMU may merge segments, giving a length larger than the
++	 * alignment of the address.
++	 */
++	best_page_size = HMA_MAX_PAGE_SIZE;
++	for_each_sg(sgl, iter, sgt->nents, i) {
++		u64 bits = sg_dma_address(iter) | sg_dma_len(iter);
++
++		best_page_size = min_t(u64, best_page_size, bits & -bits);
++	}
++
++	nents = 0;
++	for_each_sg(sgl, iter, sgt->nents, i)
++		nents += sg_dma_len(iter) / best_page_size;
++
++	/* Firmware takes the page size in units of 4KB and a limited
++	 * number of addresses.
++	 */
++	if (best_page_size < (1U << 12) || nents > HMA_MAX_NO_FW_ADDRESS) {
++		dev_err(adapter->pdev_dev,
++			"HMA needs %u addresses with %u byte pages, not supported\n",
++			nents, best_page_size);
++		ret = -EINVAL;
++		goto free_hma;
++	}
++
++	adapter->hma.phy_addr = kzalloc_objs(dma_addr_t, nents);
+ 	if (unlikely(!adapter->hma.phy_addr))
+ 		goto free_hma;
+ 
++	k = 0;
+ 	for_each_sg(sgl, iter, sgt->nents, i) {
+-		newpage = sg_page(iter);
+-		adapter->hma.phy_addr[i] = sg_dma_address(iter);
++		u32 npages = sg_dma_len(iter) / best_page_size;
++
++		for (j = 0; j < npages; j++)
++			adapter->hma.phy_addr[k++] =
++				sg_dma_address(iter) + (j * best_page_size);
+ 	}
+ 
+-	ncmds = DIV_ROUND_UP(sgt->nents, HMA_MAX_ADDR_IN_CMD);
++	ncmds = DIV_ROUND_UP(nents, HMA_MAX_ADDR_IN_CMD);
+ 	/* Pass on the addresses to firmware */
+ 	for (i = 0, k = 0; i < ncmds; i++, k += HMA_MAX_ADDR_IN_CMD) {
+ 		struct fw_hma_cmd hma_cmd;
+@@ -4121,7 +4173,7 @@ static int adap_config_hma(struct adapter *adapter)
+ 		 * addresses
  		 */
--		if (is_t6(adap->params.chip) && (idx & 0xf) >= 9)
-+		if ((CHELSIO_CHIP_VERSION(adap->params.chip) > CHELSIO_T5) &&
-+		    (idx & 0xf) >= 9)
- 			idx = (idx & 0xff0) + 0x10;
- 		else
- 			idx++;
-@@ -13511,11 +14841,55 @@ int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr)
- 	}
- restart:
- 	if (cfg & UPDBGLAEN_F) {
--		int r = t4_cim_write1(adap, UP_UP_DBG_LA_CFG_A,
--				      cfg & ~UPDBGLARDEN_F);
-+		int r;
-+
-+		val = cfg & ~UPDBGLARDEN_F;
-+		r = __t4_cim_write_core(adap, 1, coreid, UP_UP_DBG_LA_CFG_A, 1,
-+					&val);
- 		if (!ret)
- 			ret = r;
- 	}
-+
-+	return ret;
-+}
-+
-+/**
-+ *	t4_cim_read_la - read CIM LA capture buffer
-+ *	@adap: the adapter
-+ *	@la_buf: where to store the LA data
-+ *	@wrptr: the HW write pointer within the capture buffer
-+ *
-+ *	Reads the contents of the CIM LA buffer with the most recent entry at
-+ *	the end	of the returned data and with the entry at @wrptr first.
-+ *	We try to leave the LA in the running state we find it in.
-+ */
-+int t4_cim_read_la(struct adapter *adap, u32 *la_buf, unsigned int *wrptr)
-+{
-+	return t4_cim_read_la_core(adap, 0, la_buf, wrptr);
-+}
-+
-+/**
-+ *	t4_cim_read_la_core - read CIM LA capture buffer on specific core
-+ *	@adap: the adapter
-+ *	@coreid: uP coreid
-+ *	@la_buf: where to store the LA data
-+ *	@wrptr: the HW write pointer within the capture buffer
-+ *
-+ *	Reads the contents of the CIM LA buffer on a specific @coreid
-+ *	with the most recent entry at the end of the returned data
-+ *	and with the entry at @wrptr first. We try to leave the LA
-+ *	in the running state we find it in.
-+ *
-+ *	Return: 0 on success, a negative error code on failure.
-+ */
-+int t4_cim_read_la_core(struct adapter *adap, u8 coreid, u32 *la_buf,
-+			u32 *wrptr)
-+{
-+	int ret;
-+
-+	mutex_lock(&adap->cim_lock);
-+	ret = __t4_cim_read_la_core(adap, coreid, la_buf, wrptr);
-+	mutex_unlock(&adap->cim_lock);
- 	return ret;
- }
+ 		if (i == ncmds - 1) {
+-			naddr = sgt->nents % HMA_MAX_ADDR_IN_CMD;
++			naddr = nents % HMA_MAX_ADDR_IN_CMD;
+ 			naddr = naddr ? naddr : HMA_MAX_ADDR_IN_CMD;
+ 		}
+ 		memset(&hma_cmd, 0, sizeof(hma_cmd));
+@@ -4140,8 +4192,7 @@ static int adap_config_hma(struct adapter *adapter)
  
-@@ -13887,6 +15261,8 @@ int t4_sge_ctxt_rd(struct adapter *adap, unsigned int mbox, unsigned int cid,
- 		data[3] = be32_to_cpu(c.u.idctxt.ctxt_data3);
- 		data[4] = be32_to_cpu(c.u.idctxt.ctxt_data4);
- 		data[5] = be32_to_cpu(c.u.idctxt.ctxt_data5);
-+		if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+			data[6] = be32_to_cpu(c.u.idctxt.ctxt_data6);
- 	}
- 	return ret;
- }
-@@ -13905,13 +15281,21 @@ int t4_sge_ctxt_rd_bd(struct adapter *adap, unsigned int cid,
- 		      enum ctxt_type ctype, u32 *data)
- {
- 	int i, ret;
-+	u32 end;
+ 		/* Total Page size specified in units of 4K */
+ 		hma_cmd.addr_size_pkd =
+-			htonl(FW_HMA_CMD_ADDR_SIZE_V
+-				((page_size << page_order) >> 12));
++			htonl(FW_HMA_CMD_ADDR_SIZE_V(best_page_size >> 12));
  
- 	t4_write_reg(adap, SGE_CTXT_CMD_A, CTXTQID_V(cid) | CTXTTYPE_V(ctype));
- 	ret = t4_wait_op_done(adap, SGE_CTXT_CMD_A, BUSY_F, 0, 3, 1);
--	if (!ret)
--		for (i = SGE_CTXT_DATA0_A; i <= SGE_CTXT_DATA5_A; i += 4)
--			*data++ = t4_read_reg(adap, i);
--	return ret;
-+	if (ret)
-+		return ret;
-+
-+	end = CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7 ?
-+		      SGE_CTXT_DATA6_A :
-+		      SGE_CTXT_DATA5_A;
-+
-+	for (i = SGE_CTXT_DATA0_A; i <= end; i += 4)
-+		*data++ = t4_read_reg(adap, i);
-+
-+	return 0;
- }
- 
- int t4_sched_params(struct adapter *adapter, u8 type, u8 level, u8 mode,
-@@ -13946,7 +15330,7 @@ int t4_sched_params(struct adapter *adapter, u8 type, u8 level, u8 mode,
- }
- 
- /**
-- *	t4_i2c_rd - read I2C data from adapter
-+ *	t4_i2c_io - read/write I2C data from adapter
-  *	@adap: the adapter
-  *	@mbox: mailbox to use for the FW command
-  *	@port: Port number if per-port device; <0 if not
-@@ -13954,29 +15338,36 @@ int t4_sched_params(struct adapter *adapter, u8 type, u8 level, u8 mode,
-  *	@offset: byte offset into device I2C space
-  *	@len: byte length of I2C space data
-  *	@buf: buffer in which to return I2C data
-+ *	@write: if true, do a write; else do a read
-+ *
-+ *	Reads or writes the I2C data of the indicated device and location.
-  *
-- *	Reads the I2C data from the indicated device and location.
-+ *	Return: 0 on success, a negative error code on failure.
-  */
--int t4_i2c_rd(struct adapter *adap, unsigned int mbox, int port,
--	      unsigned int devid, unsigned int offset,
--	      unsigned int len, u8 *buf)
-+int t4_i2c_io(struct adapter *adap, unsigned int mbox, int port,
-+	      unsigned int devid, unsigned int offset, unsigned int len,
-+	      u8 *buf, bool write)
- {
- 	struct fw_ldst_cmd ldst_cmd, ldst_rpl;
- 	unsigned int i2c_max = sizeof(ldst_cmd.u.i2c.data);
- 	int ret = 0;
- 
--	if (len > I2C_PAGE_SIZE)
-+	if (len > I2C_PAGE_SIZE) {
-+		dev_err(adap->pdev_dev, "Incorrect page size len %d\n", len);
- 		return -EINVAL;
-+	}
- 
- 	/* Dont allow reads that spans multiple pages */
--	if (offset < I2C_PAGE_SIZE && offset + len > I2C_PAGE_SIZE)
-+	if (offset < I2C_PAGE_SIZE && offset + len > I2C_PAGE_SIZE) {
-+		dev_err(adap->pdev_dev, "Read across the page\n");
- 		return -EINVAL;
-+	}
- 
- 	memset(&ldst_cmd, 0, sizeof(ldst_cmd));
- 	ldst_cmd.op_to_addrspace =
- 		cpu_to_be32(FW_CMD_OP_V(FW_LDST_CMD) |
- 			    FW_CMD_REQUEST_F |
--			    FW_CMD_READ_F |
-+			    (write ? FW_CMD_WRITE_F : FW_CMD_READ_F) |
- 			    FW_LDST_CMD_ADDRSPACE_V(FW_LDST_ADDRSPC_I2C));
- 	ldst_cmd.cycles_to_len16 = cpu_to_be32(FW_LEN16(ldst_cmd));
- 	ldst_cmd.u.i2c.pid = (port < 0 ? 0xff : port);
-@@ -13988,12 +15379,17 @@ int t4_i2c_rd(struct adapter *adap, unsigned int mbox, int port,
- 		ldst_cmd.u.i2c.boffset = offset;
- 		ldst_cmd.u.i2c.blen = i2c_len;
- 
-+		if (write)
-+			memcpy(ldst_cmd.u.i2c.data, buf, i2c_len);
-+
- 		ret = t4_wr_mbox(adap, mbox, &ldst_cmd, sizeof(ldst_cmd),
--				 &ldst_rpl);
-+				 write ? NULL : &ldst_rpl);
- 		if (ret)
- 			break;
- 
--		memcpy(buf, ldst_rpl.u.i2c.data, i2c_len);
-+		if (!write)
-+			memcpy(buf, ldst_rpl.u.i2c.data, i2c_len);
-+
- 		offset += i2c_len;
- 		buf += i2c_len;
- 		len -= i2c_len;
-@@ -14002,6 +15398,22 @@ int t4_i2c_rd(struct adapter *adap, unsigned int mbox, int port,
- 	return ret;
- }
- 
-+int t4_i2c_rd(struct adapter *adap, unsigned int mbox,
-+	      int port, unsigned int devid,
-+	      unsigned int offset, unsigned int len,
-+	      u8 *buf)
-+{
-+	return t4_i2c_io(adap, mbox, port, devid, offset, len, buf, false);
-+}
-+
-+int t4_i2c_wr(struct adapter *adap, unsigned int mbox,
-+	      int port, unsigned int devid,
-+	      unsigned int offset, unsigned int len,
-+	      u8 *buf)
-+{
-+	return t4_i2c_io(adap, mbox, port, devid, offset, len, buf, true);
-+}
-+
- /**
-  *      t4_set_vlan_acl - Set a VLAN id for the specified VF
-  *      @adap: the adapter
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h
-index 9dd9cea9ebf3..13c56fedfc5c 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/t4_hw.h
-@@ -54,13 +54,18 @@ enum {
- 	MBOX_LEN        = 64,   /* mailbox size in bytes */
- 	TRACE_LEN       = 112,  /* length of trace data and mask */
- 	FILTER_OPT_LEN  = 36,   /* filter tuple width for optional components */
-+	T7_PM_RX_CACHE_NSTATS = 27, /* # of PM Rx Cache stats in T7 */
-+	MAX_UP_CORES    = 8,    /* Max # of uP cores that can be enabled */
+ 		/* Fill the 5 addresses */
+ 		for (j = 0; j < naddr; j++) {
+@@ -4285,7 +4336,7 @@ static int adap_init0_tweaks(struct adapter *adapter)
+ 	 * Process module parameters which affect early initialization.
+ 	 */
+ 	if (rx_dma_offset != 2 && rx_dma_offset != 0) {
+-		dev_err(&adapter->pdev->dev,
++		dev_err(adapter->pdev_dev,
+ 			"Ignoring illegal rx_dma_offset=%d, using 2\n",
+ 			rx_dma_offset);
+ 		rx_dma_offset = 2;
+@@ -4356,9 +4407,9 @@ static struct info_10gbt_phy_fw {
+ 	{ 0, NULL, NULL },
  };
  
- enum {
- 	CIM_NUM_IBQ    = 6,     /* # of CIM IBQs */
-+	CIM_NUM_IBQ_T7 = 16,    /* # of CIM IBQs for T7 */
- 	CIM_NUM_OBQ    = 6,     /* # of CIM OBQs */
- 	CIM_NUM_OBQ_T5 = 8,     /* # of CIM OBQs for T5 adapter */
--	CIMLA_SIZE     = 2048,  /* # of 32-bit words in CIM LA */
-+	CIM_NUM_OBQ_T7 = 16,    /* # of CIM OBQs for T7 adapter */
-+	CIMLA_SIZE     = (256 * 8),  /* 256 rows * ceil(235/32) 32-bit words */
-+	CIMLA_SIZE_T6  = (256 * 10), /* 256 rows * ceil(311/32) 32-bit words */
- 	CIM_PIFLA_SIZE = 64,    /* # of 192-bit words in CIM PIF LA */
- 	CIM_MALA_SIZE  = 64,    /* # of 160-bit words in CIM MA LA */
- 	CIM_IBQ_SIZE   = 128,   /* # of 128-bit words in a CIM IBQ */
-@@ -89,6 +94,7 @@ enum { MBOX_OWNER_NONE, MBOX_OWNER_FW, MBOX_OWNER_DRV };    /* mailbox owners */
- enum {
- 	SGE_MAX_WR_LEN = 512,     /* max WR size in bytes */
- 	SGE_CTXT_SIZE = 24,       /* size of SGE context */
-+	SGE_CTXT_SIZE_T7 = 28,    /* size of SGE context for T7 */
- 	SGE_NTIMERS = 6,          /* # of interrupt holdoff timer values */
- 	SGE_NCOUNTERS = 4,        /* # of interrupt packet counter values */
- 	SGE_NDBQTIMERS = 8,       /* # of Doorbell Queue Timer values */
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-index 8df6a50d5b95..129027037bec 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-@@ -66,6 +66,8 @@
- #define MC_BIST_STATUS_REG(reg_addr, idx) ((reg_addr) + (idx) * 4)
- #define EDC_BIST_STATUS_REG(reg_addr, idx) ((reg_addr) + (idx) * 4)
+-static struct info_10gbt_phy_fw *find_phy_info(int devid)
++static struct info_10gbt_phy_fw *find_phy_info(struct adapter *adap)
+ {
+-	int i;
++	int i, devid = adap->pdev->device;
  
-+#define T7_PCIE_MEM_ACCESS_REG(reg_addr, idx) ((reg_addr) + (idx) * 16)
-+
- #define PCIE_FW_REG(reg_addr, idx) ((reg_addr) + (idx) * 4)
+ 	for (i = 0; i < ARRAY_SIZE(phy_info_array); i++) {
+ 		if (phy_info_array[i].phy_fw_id == devid)
+@@ -4374,13 +4425,13 @@ static struct info_10gbt_phy_fw *find_phy_info(int devid)
+  */
+ static int adap_init0_phy(struct adapter *adap)
+ {
++	struct info_10gbt_phy_fw *phy_info;
+ 	const struct firmware *phyf;
+ 	int ret;
+-	struct info_10gbt_phy_fw *phy_info;
  
- #define NUM_LE_DB_DBGI_REQ_DATA_INSTANCES 17
-@@ -172,6 +174,7 @@
+ 	/* Use the device ID to determine which PHY file to flash.
+ 	 */
+-	phy_info = find_phy_info(adap->pdev->device);
++	phy_info = find_phy_info(adap);
+ 	if (!phy_info) {
+ 		dev_warn(adap->pdev_dev,
+ 			 "No PHY Firmware file found for this PHY\n");
+@@ -4775,14 +4826,10 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
+ 	if (ret < 0)
+ 		return ret;
  
- #define SGE_CTXT_DATA0_A 0x1200
- #define SGE_CTXT_DATA5_A 0x1214
-+#define SGE_CTXT_DATA6_A 0x1218
+-	/* Contact FW, advertising Master capability */
+-	ret = t4_fw_hello(adap, adap->mbox, adap->mbox,
+-			  is_kdump_kernel() ? MASTER_MUST : MASTER_MAY, &state);
+-	if (ret < 0) {
+-		dev_err(adap->pdev_dev, "could not connect to FW, error %d\n",
+-			ret);
++	ret = cxgb4_pci_fw_init(adap, &state);
++	if (ret < 0)
+ 		return ret;
+-	}
++
+ 	if (ret == adap->mbox)
+ 		adap->flags |= CXGB4_MASTER_PF;
  
- #define GLOBALENABLE_S    0
- #define GLOBALENABLE_V(x) ((x) << GLOBALENABLE_S)
-@@ -1715,6 +1718,9 @@
- #define TDUE_V(x) ((x) << TDUE_S)
- #define TDUE_F    TDUE_V(1U)
+@@ -5401,6 +5448,14 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
+ 	t4_init_sge_params(adap);
+ 	adap->flags |= CXGB4_FW_OK;
+ 	t4_init_tp_params(adap, true);
++
++	/* Configure SGE_STAT_CFG_A to read WC stats.  This must be done
++	 * after any FW-initiated chip reset above, which clears it.
++	 */
++	if (!is_t4(adap->params.chip))
++		t4_write_reg(adap, SGE_STAT_CFG_A, STATSOURCE_T5_V(7) |
++			     (is_t5(adap->params.chip) ? STATMODE_V(0) :
++			      T6_STATMODE_V(0)));
+ 	return 0;
  
-+#define PCIE_MEM_ACCESS_OFFSET0_A 0x3708
-+#define T7_PCIE_MEM_ACCESS_BASE_WIN_A 0x3700
-+
- /* SPARE2 register contains 32-bit value at offset 0x6 in Serial INIT
-  * Configuration flashed on EEPROM. This value corresponds to 32-bit
-  * Serial Configuration Version information.
-@@ -1801,6 +1807,10 @@
- #define EDRAM0_SIZE_M    0xfffU
- #define EDRAM0_SIZE_G(x) (((x) >> EDRAM0_SIZE_S) & EDRAM0_SIZE_M)
+ 	/*
+@@ -5424,8 +5479,8 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
  
-+#define T7_EDRAM0_SIZE_S    0
-+#define T7_EDRAM0_SIZE_M    0xffffU
-+#define T7_EDRAM0_SIZE_G(x) (((x) >> T7_EDRAM0_SIZE_S) & T7_EDRAM0_SIZE_M)
-+
- #define MA_EDRAM1_BAR_A 0x77c4
+ /* EEH callbacks */
  
- #define EDRAM1_BASE_S    16
-@@ -1841,6 +1851,10 @@
- #define EXT_MEM0_SIZE_M    0xfffU
- #define EXT_MEM0_SIZE_G(x) (((x) >> EXT_MEM0_SIZE_S) & EXT_MEM0_SIZE_M)
+-static pci_ers_result_t eeh_err_detected(struct pci_dev *pdev,
+-					 pci_channel_state_t state)
++pci_ers_result_t cxgb4_pci_eeh_err_detected(struct pci_dev *pdev,
++					    pci_channel_state_t state)
+ {
+ 	int i;
+ 	struct adapter *adap = pci_get_drvdata(pdev);
+@@ -5457,7 +5512,7 @@ out:	return state == pci_channel_io_perm_failure ?
+ 		PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_NEED_RESET;
+ }
  
-+#define T7_EXT_MEM0_SIZE_S    0
-+#define T7_EXT_MEM0_SIZE_M    0xffffU
-+#define T7_EXT_MEM0_SIZE_G(x) (((x) >> T7_EXT_MEM0_SIZE_S) & T7_EXT_MEM0_SIZE_M)
-+
- #define MA_TARGET_MEM_ENABLE_A 0x77d8
+-static pci_ers_result_t eeh_slot_reset(struct pci_dev *pdev)
++pci_ers_result_t cxgb4_pci_eeh_slot_reset(struct pci_dev *pdev)
+ {
+ 	int i, ret;
+ 	struct fw_caps_config_cmd c;
+@@ -5513,13 +5568,13 @@ static pci_ers_result_t eeh_slot_reset(struct pci_dev *pdev)
  
- #define EXT_MEM_ENABLE_S    2
-@@ -3190,6 +3204,50 @@
- #define TCPFLAGS_V(x) ((x) << TCPFLAGS_S)
- #define TCPFLAGS_F    TCPFLAGS_V(1U)
+ 	t4_load_mtus(adap, adap->params.mtus, adap->params.a_wnd,
+ 		     adap->params.b_wnd);
+-	setup_memwin(adap);
++	cxgb4_pci_setup_memwin(adap);
+ 	if (cxgb_up(adap))
+ 		return PCI_ERS_RESULT_DISCONNECT;
+ 	return PCI_ERS_RESULT_RECOVERED;
+ }
  
-+#define SYNONLY_S    12
-+#define SYNONLY_V(x) ((x) << SYNONLY_S)
-+#define SYNONLY_F    SYNONLY_V(1U)
-+
-+#define T7_FRAGMENTATION_S    10
-+#define T7_FRAGMENTATION_V(x) ((x) << T7_FRAGMENTATION_S)
-+#define T7_FRAGMENTATION_F    T7_FRAGMENTATION_V(1U)
-+
-+#define T7_MPSHITTYPE_S    9
-+#define T7_MPSHITTYPE_V(x) ((x) << T7_MPSHITTYPE_S)
-+#define T7_MPSHITTYPE_F    T7_MPSHITTYPE_V(1U)
-+
-+#define T7_MACMATCH_S    8
-+#define T7_MACMATCH_V(x) ((x) << T7_MACMATCH_S)
-+#define T7_MACMATCH_F    T7_MACMATCH_V(1U)
-+
-+#define T7_ETHERTYPE_S    7
-+#define T7_ETHERTYPE_V(x) ((x) << T7_ETHERTYPE_S)
-+#define T7_ETHERTYPE_F    T7_ETHERTYPE_V(1U)
-+
-+#define T7_PROTOCOL_S    6
-+#define T7_PROTOCOL_V(x) ((x) << T7_PROTOCOL_S)
-+#define T7_PROTOCOL_F    T7_PROTOCOL_V(1U)
-+
-+#define T7_TOS_S    5
-+#define T7_TOS_V(x) ((x) << T7_TOS_S)
-+#define T7_TOS_F    T7_TOS_V(1U)
-+
-+#define T7_VLAN_S    4
-+#define T7_VLAN_V(x) ((x) << T7_VLAN_S)
-+#define T7_VLAN_F    T7_VLAN_V(1U)
-+
-+#define T7_VNIC_ID_S    3
-+#define T7_VNIC_ID_V(x) ((x) << T7_VNIC_ID_S)
-+#define T7_VNIC_ID_F    T7_VNIC_ID_V(1U)
-+
-+#define T7_PORT_S    2
-+#define T7_PORT_V(x) ((x) << T7_PORT_S)
-+#define T7_PORT_F    T7_PORT_V(1U)
-+
-+#define T7_FCOE_S    1
-+#define T7_FCOE_V(x) ((x) << T7_FCOE_S)
-+#define T7_FCOE_F    T7_FCOE_V(1U)
-+
- #define IPSECIDX_S    0
- #define IPSECIDX_V(x) ((x) << IPSECIDX_S)
- #define IPSECIDX_F    IPSECIDX_V(1U)
-@@ -3231,6 +3289,11 @@
- #define TP_MIB_FCOE_BYTE_0_HI_A	0x50
- #define TP_MIB_OFD_VLN_DROP_0_A	0x58
- #define TP_MIB_USM_PKTS_A	0x5c
-+#define TP_CHANNEL_MAP_A 0x27
-+
-+#define T7_LB_MODE_S    30
-+#define T7_LB_MODE_M    0x3U
-+#define T7_LB_MODE_G(x) (((x) >> T7_LB_MODE_S) & T7_LB_MODE_M)
+-static void eeh_resume(struct pci_dev *pdev)
++void cxgb4_pci_eeh_resume(struct pci_dev *pdev)
+ {
+ 	int i;
+ 	struct adapter *adap = pci_get_drvdata(pdev);
+@@ -5541,12 +5596,13 @@ static void eeh_resume(struct pci_dev *pdev)
+ 	rtnl_unlock();
+ }
  
- #define TP_MIB_RQE_DFR_PKT_A	0x64
+-static void eeh_reset_prepare(struct pci_dev *pdev)
++void cxgb4_pci_eeh_reset_prepare(struct pci_dev *pdev)
+ {
+ 	struct adapter *adapter = pci_get_drvdata(pdev);
+ 	int i;
  
-@@ -4345,6 +4408,7 @@
- #define PM_TX_STAT_LSB_A 0x8ff0
- #define PM_TX_DBG_CTRL_A 0x8ff0
- #define PM_TX_DBG_DATA_A 0x8ff4
-+#define T7_PM_TX_DBG_STAT_MSB_A 0x10000
- #define PM_TX_DBG_STAT_MSB_A 0x1001a
+-	if (adapter->pf != 4)
++	/* Bridges are bound without an adapter */
++	if (!adapter || !cxgb4_is_primary_pf(adapter))
+ 		return;
  
- #define ZERO_C_CMD_ERROR_S    28
-@@ -4762,6 +4826,9 @@
+ 	adapter->flags &= ~CXGB4_FW_OK;
+@@ -5566,12 +5622,13 @@ static void eeh_reset_prepare(struct pci_dev *pdev)
+ 		cxgb_down(adapter);
+ }
  
- #define MPS_TRC_FILTER_MATCH_CTL_A_A 0x9810
- #define MPS_TRC_FILTER_MATCH_CTL_B_A 0x9820
-+#define T7_MPS_TRC_FILTER_MATCH_CTL_A_A 0xa460
-+#define T7_MPS_TRC_FILTER_MATCH_CTL_B_A 0xa480
-+#define T7_MPS_T5_TRC_RSS_CONTROL_A 0xa434
+-static void eeh_reset_done(struct pci_dev *pdev)
++void cxgb4_pci_eeh_reset_done(struct pci_dev *pdev)
+ {
+ 	struct adapter *adapter = pci_get_drvdata(pdev);
+ 	int err, i;
  
- #define TFMINPKTSIZE_S    16
- #define TFMINPKTSIZE_M    0x1ffU
-@@ -5124,6 +5191,7 @@
- #define T6_VFWRADDR_G(x) (((x) >> T6_VFWRADDR_S) & T6_VFWRADDR_M)
+-	if (adapter->pf != 4)
++	/* Bridges are bound without an adapter */
++	if (!adapter || !cxgb4_is_primary_pf(adapter))
+ 		return;
  
- #define TP_RSS_CONFIG_CNG_A 0x7e04
-+#define TP_RSS_CONFIG_SRAM_A 0x7e0c
- #define TP_RSS_SECRET_KEY0_A 0x40
- #define TP_RSS_PF0_CONFIG_A 0x30
- #define TP_RSS_PF_MAP_A 0x38
-@@ -6849,6 +6917,10 @@
- #define OP_V(x) ((x) << OP_S)
- #define OP_F    OP_V(1U)
+ 	err = t4_wait_dev_ready(adapter->regs);
+@@ -5581,7 +5638,7 @@ static void eeh_reset_done(struct pci_dev *pdev)
+ 		return;
+ 	}
  
-+#define QUADREADDISABLE_S    5
-+#define QUADREADDISABLE_V(x) ((x) << QUADREADDISABLE_S)
-+#define QUADREADDISABLE_F    QUADREADDISABLE_V(1U)
+-	setup_memwin(adapter);
++	cxgb4_pci_setup_memwin(adapter);
+ 
+ 	err = adap_init0(adapter, 1);
+ 	if (err) {
+@@ -5590,7 +5647,7 @@ static void eeh_reset_done(struct pci_dev *pdev)
+ 		return;
+ 	}
+ 
+-	setup_memwin_rdma(adapter);
++	cxgb4_pci_setup_memwin_rdma(adapter);
+ 
+ 	if (adapter->flags & CXGB4_FW_OK) {
+ 		err = t4_port_init(adapter, adapter->pf, adapter->pf, 0);
+@@ -5622,14 +5679,6 @@ static void eeh_reset_done(struct pci_dev *pdev)
+ 			cxgb_open(adapter->port[i]);
+ }
+ 
+-static const struct pci_error_handlers cxgb4_eeh = {
+-	.error_detected = eeh_err_detected,
+-	.slot_reset     = eeh_slot_reset,
+-	.resume         = eeh_resume,
+-	.reset_prepare  = eeh_reset_prepare,
+-	.reset_done     = eeh_reset_done,
+-};
+-
+ /* Return true if the Link Configuration supports "High Speeds" (those greater
+  * than 1Gb/s).
+  */
+@@ -5863,7 +5912,9 @@ static int alloc_msix_info(struct adapter *adap, u32 num_vec)
+ static void free_msix_info(struct adapter *adap)
+ {
+ 	bitmap_free(adap->msix_bmap.msix_bmap);
++	adap->msix_bmap.msix_bmap = NULL;
+ 	kfree(adap->msix_info);
++	adap->msix_info = NULL;
+ }
+ 
+ int cxgb4_get_msix_idx_from_bmap(struct adapter *adap)
+@@ -5978,6 +6029,9 @@ static int enable_msix(struct adapter *adap)
+ 		mirror_need = 0;
+ 	}
+ 
++	/* Both attempts above enable MSI-X, never plain MSI */
++	adap->flags |= CXGB4_USING_MSIX;
 +
- #define PL_PF_INT_CAUSE_A 0x3c0
- #define PL_PF_INT_ENABLE_A 0x3c4
+ 	num_vec = allocated;
+ 	if (num_vec < want) {
+ 		/* Distribute available vectors to the various queue groups.
+@@ -6084,7 +6138,7 @@ static int enable_msix(struct adapter *adap)
+ 	return 0;
  
-@@ -8257,13 +8329,33 @@
- #define HOSTWRITE_V(x)	((x) << HOSTWRITE_S)
- #define HOSTWRITE_F	HOSTWRITE_V(1U)
+ out_disable_msix:
+-	pci_disable_msix(adap->pdev);
++	disable_msi(adap);
  
-+#define T7_HOSTBUSY_S    31
-+#define T7_HOSTBUSY_V(x) ((x) << T7_HOSTBUSY_S)
-+#define T7_HOSTBUSY_F    T7_HOSTBUSY_V(1U)
-+
-+#define T7_HOSTWRITE_S    30
-+#define T7_HOSTWRITE_V(x) ((x) << T7_HOSTWRITE_S)
-+#define T7_HOSTWRITE_F    T7_HOSTWRITE_V(1U)
-+
-+#define HOSTGRPSEL_S    28
-+#define HOSTGRPSEL_V(x) ((x) << HOSTGRPSEL_S)
-+
-+#define HOSTCORESEL_S    24
-+#define HOSTCORESEL_V(x) ((x) << HOSTCORESEL_S)
-+
- #define CIM_IBQ_DBG_CFG_A 0x7b60
+ out_free:
+ 	kfree(entries);
+@@ -6121,8 +6175,8 @@ static void print_adapter_info(struct adapter *adapter)
+ 	/* Software/Hardware configuration */
+ 	dev_info(adapter->pdev_dev, "Configuration: %sNIC %s, %s capable\n",
+ 		 is_offload(adapter) ? "R" : "",
+-		 ((adapter->flags & CXGB4_USING_MSIX) ? "MSI-X" :
+-		  (adapter->flags & CXGB4_USING_MSI) ? "MSI" : ""),
++		 cxgb4_pci_msix_enabled(adapter) ? "MSI-X" :
++		 (cxgb4_pci_msi_enabled(adapter) ? "MSI" : ""),
+ 		 is_offload(adapter) ? "Offload" : "non-Offload");
+ }
  
-+#define IBQDBGCORE_S    28
-+#define IBQDBGCORE_V(x) ((x) << IBQDBGCORE_S)
-+
- #define IBQDBGADDR_S    16
- #define IBQDBGADDR_M    0xfffU
- #define IBQDBGADDR_V(x) ((x) << IBQDBGADDR_S)
- #define IBQDBGADDR_G(x) (((x) >> IBQDBGADDR_S) & IBQDBGADDR_M)
+@@ -6199,14 +6253,13 @@ static void free_some_resources(struct adapter *adapter)
+ 			free_netdev(adapter->port[i]);
+ 		}
+ 	if (adapter->flags & CXGB4_FW_OK)
+-		t4_fw_bye(adapter, adapter->pf);
++		t4_fw_bye(adapter, adapter->mbox);
+ }
  
-+#define T7_IBQDBGADDR_S    12
-+#define T7_IBQDBGADDR_V(x) ((x) << T7_IBQDBGADDR_S)
-+
- #define IBQDBGBUSY_S    1
- #define IBQDBGBUSY_V(x) ((x) << IBQDBGBUSY_S)
- #define IBQDBGBUSY_F    IBQDBGBUSY_V(1U)
-@@ -8274,6 +8366,12 @@
+ #define TSO_FLAGS (NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_TSO_ECN | \
+ 		   NETIF_F_GSO_UDP_L4)
+ #define VLAN_FEAT (NETIF_F_SG | NETIF_F_IP_CSUM | TSO_FLAGS | \
+ 		   NETIF_F_GRO | NETIF_F_IPV6_CSUM | NETIF_F_HIGHDMA)
+-#define SEGMENT_SIZE 128
  
- #define CIM_OBQ_DBG_CFG_A 0x7b64
+ #ifdef CONFIG_PCI_IOV
+ static void cxgb4_mgmt_setup(struct net_device *dev)
+@@ -6224,7 +6277,7 @@ static void cxgb4_mgmt_setup(struct net_device *dev)
+ 	dev->ethtool_ops = &cxgb4_mgmt_ethtool_ops;
+ }
  
-+#define OBQDBGCORE_S    28
-+#define OBQDBGCORE_V(x) ((x) << OBQDBGCORE_S)
-+
-+#define T7_OBQDBGADDR_S    12
-+#define T7_OBQDBGADDR_V(x) ((x) << T7_OBQDBGADDR_S)
-+
- #define OBQDBGADDR_S    16
- #define OBQDBGADDR_M    0xfffU
- #define OBQDBGADDR_V(x) ((x) << OBQDBGADDR_S)
-@@ -8339,6 +8437,20 @@
+-static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
++int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
+ {
+ 	struct adapter *adap = pci_get_drvdata(pdev);
+ 	int err = 0;
+@@ -6560,109 +6613,71 @@ static const struct xfrmdev_ops cxgb4_xfrmdev_ops = {
  
- #define CIM_QUEUE_CONFIG_REF_A 0x7b48
+ #endif /* CONFIG_CHELSIO_IPSEC_INLINE */
  
-+#define CORESELECT_S    6
-+#define CORESELECT_V(x) ((x) << CORESELECT_S)
+-static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
++static int cxgb4_primary_pf(struct adapter *adapter)
++{
++	return adapter->primary_pf;
++}
 +
-+#define T7_OBQSELECT_S    5
-+#define T7_OBQSELECT_V(x) ((x) << T7_OBQSELECT_S)
-+#define T7_OBQSELECT_F    T7_OBQSELECT_V(1U)
++int cxgb4_is_primary_pf(struct adapter *adapter)
++{
++	return adapter->pf == cxgb4_primary_pf(adapter);
++}
 +
-+#define T7_IBQSELECT_S    4
-+#define T7_IBQSELECT_V(x) ((x) << T7_IBQSELECT_S)
-+#define T7_IBQSELECT_F    T7_IBQSELECT_V(1U)
++int cxgb4_mbox_log_init(struct adapter *adap)
++{
++	adap->mbox_log =
++		kzalloc(sizeof(struct mbox_cmd_log) +
++			(sizeof(struct mbox_cmd) *
++			 T4_OS_LOG_MBOX_CMDS), GFP_KERNEL);
++	if (!adap->mbox_log)
++		return -ENOMEM;
 +
-+#define T7_QUENUMSELECT_S    0
-+#define T7_QUENUMSELECT_V(x) ((x) << T7_QUENUMSELECT_S)
++	spin_lock_init(&adap->mbox_lock);
++	INIT_LIST_HEAD(&adap->mlist.list);
++	adap->mbox_log->size = T4_OS_LOG_MBOX_CMDS;
++	return 0;
++}
 +
- #define CIM_QUEUE_CONFIG_CTRL_A 0x7b4c
++int cxgb4_adap_probe(struct adapter *adapter)
+ {
+ 	struct net_device *netdev;
+-	struct adapter *adapter;
+ 	static int adap_idx = 1;
+-	int s_qpp, qpp, num_seg;
+ 	struct port_info *pi;
+-	enum chip_type chip;
+-	void __iomem *regs;
+-	int func, chip_ver;
+-	u16 device_id;
++	int chip_ver;
+ 	int i, err;
+-	u32 whoami;
  
- #define CIMQSIZE_S    24
+-	err = pci_request_regions(pdev, KBUILD_MODNAME);
+-	if (err) {
+-		/* Just info, some other driver may have claimed the device. */
+-		dev_info(&pdev->dev, "cannot obtain PCI resources\n");
++	err = cxgb4_pci_resource_init(adapter);
++	if (err < 0)
+ 		return err;
+-	}
+ 
+-	err = pci_enable_device(pdev);
+-	if (err) {
+-		dev_err(&pdev->dev, "cannot enable PCI device\n");
+-		goto out_release_regions;
+-	}
+-
+-	regs = pci_ioremap_bar(pdev, 0);
+-	if (!regs) {
+-		dev_err(&pdev->dev, "cannot map device registers\n");
+-		err = -ENOMEM;
+-		goto out_disable_device;
+-	}
+-
+-	adapter = kzalloc_obj(*adapter);
+-	if (!adapter) {
+-		err = -ENOMEM;
+-		goto out_unmap_bar0;
+-	}
+-
+-	adapter->regs = regs;
+-	err = t4_wait_dev_ready(regs);
++	err = t4_wait_dev_ready(adapter->regs);
+ 	if (err < 0)
+-		goto out_free_adapter;
++		goto out_free_resources;
+ 
+-	/* We control everything through one PF */
+-	whoami = t4_read_reg(adapter, PL_WHOAMI_A);
+-	pci_read_config_word(pdev, PCI_DEVICE_ID, &device_id);
+-	chip = t4_get_chip_type(adapter, CHELSIO_PCI_ID_VER(device_id));
+-	if ((int)chip < 0) {
+-		dev_err(&pdev->dev, "Device %d is not supported\n", device_id);
+-		err = chip;
+-		goto out_free_adapter;
+-	}
+-	chip_ver = CHELSIO_CHIP_VERSION(chip);
+-	func = chip_ver <= CHELSIO_T5 ?
+-	       SOURCEPF_G(whoami) : T6_SOURCEPF_G(whoami);
+-
+-	adapter->pdev = pdev;
+-	adapter->pdev_dev = &pdev->dev;
+-	adapter->name = pci_name(pdev);
+-	adapter->mbox = func;
+-	adapter->pf = func;
+-	adapter->params.chip = chip;
+ 	adapter->adap_idx = adap_idx;
+-	adapter->msg_enable = DFLT_MSG_ENABLE;
+-	adapter->mbox_log = kzalloc(sizeof(*adapter->mbox_log) +
+-				    (sizeof(struct mbox_cmd) *
+-				     T4_OS_LOG_MBOX_CMDS),
+-				    GFP_KERNEL);
+-	if (!adapter->mbox_log) {
+-		err = -ENOMEM;
+-		goto out_free_adapter;
+-	}
+-	spin_lock_init(&adapter->mbox_lock);
+-	INIT_LIST_HEAD(&adapter->mlist.list);
+-	adapter->mbox_log->size = T4_OS_LOG_MBOX_CMDS;
+-	pci_set_drvdata(pdev, adapter);
++	err = cxgb4_pci_chip_init(adapter);
++	if (err < 0)
++		goto out_free_resources;
+ 
+-	if (func != ent->driver_data) {
+-		pci_disable_device(pdev);
+-		pci_save_state(pdev);        /* to restore SR-IOV later */
++	if (!cxgb4_is_primary_pf(adapter))
+ 		return 0;
+-	}
+ 
+-	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+-	if (err) {
+-		dev_err(&pdev->dev, "no usable DMA configuration\n");
+-		goto out_free_adapter;
+-	}
++	/*
++	 * Everything from here down is now the Primary Physical Function!
++	 */
++	chip_ver = CHELSIO_CHIP_VERSION(adapter->params.chip);
+ 
+-	pci_set_master(pdev);
+-	pci_save_state(pdev);
++	memset(adapter->chan_map, 0xff, sizeof(adapter->chan_map));
+ 	adap_idx++;
+-	adapter->workq = create_singlethread_workqueue("cxgb4");
+-	if (!adapter->workq) {
+-		err = -ENOMEM;
+-		goto out_free_adapter;
+-	}
++	/*
++	 * Default message set for the interfaces. This can be changed later
++	 * via "ethtool -s ethX msglvl N".
++	 */
++	adapter->msg_enable = DFLT_MSG_ENABLE;
+ 
+-	/* PCI device has been enabled */
+-	adapter->flags |= CXGB4_DEV_ENABLED;
+-	memset(adapter->chan_map, 0xff, sizeof(adapter->chan_map));
++	err = cxgb4_workqueues_create(adapter);
++	if (err < 0)
++		goto out_free_adapter;
+ 
+ 	/* If possible, we use PCIe Relaxed Ordering Attribute to deliver
+ 	 * Ingress Packet Data to Free List Buffers in order to allow for
+@@ -6678,13 +6693,14 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	 * PCIe configuration space to see if it's flagged with advice against
+ 	 * using Relaxed Ordering.
+ 	 */
+-	if (!pcie_relaxed_ordering_enabled(pdev))
++	if (!pcie_relaxed_ordering_enabled(adapter->pdev))
+ 		adapter->flags |= CXGB4_ROOT_NO_RELAXED_ORDERING;
+ 
+ 	spin_lock_init(&adapter->stats_lock);
+ 	spin_lock_init(&adapter->tid_release_lock);
+ 	spin_lock_init(&adapter->win0_lock);
+ 	mutex_init(&adapter->cim_lock);
++	INIT_LIST_HEAD(&adapter->list_node);
+ 
+ 	INIT_WORK(&adapter->tid_release_task, process_tid_release_list);
+ 	INIT_WORK(&adapter->db_full_task, process_db_full);
+@@ -6706,46 +6722,12 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		}
+ 	}
+ 
+-	if (!is_t4(adapter->params.chip)) {
+-		s_qpp = (QUEUESPERPAGEPF0_S +
+-			(QUEUESPERPAGEPF1_S - QUEUESPERPAGEPF0_S) *
+-			adapter->pf);
+-		qpp = 1 << QUEUESPERPAGEPF0_G(t4_read_reg(adapter,
+-		      SGE_EGRESS_QUEUES_PER_PAGE_PF_A) >> s_qpp);
+-		num_seg = PAGE_SIZE / SEGMENT_SIZE;
+-
+-		/* Each segment size is 128B. Write coalescing is enabled only
+-		 * when SGE_EGRESS_QUEUES_PER_PAGE_PF reg value for the
+-		 * queue is less no of segments that can be accommodated in
+-		 * a page size.
+-		 */
+-		if (qpp > num_seg) {
+-			dev_err(&pdev->dev,
+-				"Incorrect number of egress queues per page\n");
+-			err = -EINVAL;
+-			goto out_free_adapter;
+-		}
+-		adapter->bar2 = ioremap_wc(pci_resource_start(pdev, 2),
+-		pci_resource_len(pdev, 2));
+-		if (!adapter->bar2) {
+-			dev_err(&pdev->dev, "cannot map device bar2 region\n");
+-			err = -ENOMEM;
+-			goto out_free_adapter;
+-		}
+-	}
+-
+-	setup_memwin(adapter);
++	cxgb4_pci_setup_memwin(adapter);
+ 	err = adap_init0(adapter, 0);
+ 	if (err)
+-		goto out_unmap_bar;
++		goto out_free_adapter;
+ 
+-	setup_memwin_rdma(adapter);
+-
+-	/* configure SGE_STAT_CFG_A to read WC stats */
+-	if (!is_t4(adapter->params.chip))
+-		t4_write_reg(adapter, SGE_STAT_CFG_A, STATSOURCE_T5_V(7) |
+-			     (is_t5(adapter->params.chip) ? STATMODE_V(0) :
+-			      T6_STATMODE_V(0)));
++	cxgb4_pci_setup_memwin_rdma(adapter);
+ 
+ 	/* Initialize hash mac addr list */
+ 	INIT_LIST_HEAD(&adapter->mac_hlist);
+@@ -6758,20 +6740,20 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		 * know the actual # of EOTIDs supported.
+ 		 */
+ 		netdev = alloc_etherdev_mq(sizeof(struct port_info),
+-					   MAX_ETH_QSETS + MAX_ATIDS);
++					   MAX_ETH_QSETS + CXGB4_MAX_ATIDS);
+ 		if (!netdev) {
+ 			err = -ENOMEM;
+ 			goto out_free_dev;
+ 		}
+ 
+-		SET_NETDEV_DEV(netdev, &pdev->dev);
++		SET_NETDEV_DEV(netdev, adapter->pdev_dev);
+ 
+ 		adapter->port[i] = netdev;
+ 		pi = netdev_priv(netdev);
+ 		pi->adapter = adapter;
+ 		pi->xact_addr_filt = -1;
+ 		pi->port_id = i;
+-		netdev->irq = pdev->irq;
++		netdev->irq = adapter->pdev->irq;
+ 
+ 		netdev->hw_features = NETIF_F_SG | TSO_FLAGS |
+ 			NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM |
+@@ -6829,10 +6811,8 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	cxgb4_init_ethtool_dump(adapter);
+ 
+-	pci_set_drvdata(pdev, adapter);
+-
+ 	if (adapter->flags & CXGB4_FW_OK) {
+-		err = t4_port_init(adapter, func, func, 0);
++		err = t4_port_init(adapter, adapter->mbox, adapter->pf, 0);
+ 		if (err)
+ 			goto out_free_dev;
+ 	} else if (adapter->params.nports == 1) {
+@@ -6866,13 +6846,13 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	adapter->smt = t4_init_smt();
+ 	if (!adapter->smt) {
+ 		/* We tolerate a lack of SMT, giving up some functionality */
+-		dev_warn(&pdev->dev, "could not allocate SMT, continuing\n");
++		dev_warn(adapter->pdev_dev, "could not allocate SMT, continuing\n");
+ 	}
+ 
+ 	adapter->l2t = t4_init_l2t(adapter->l2t_start, adapter->l2t_end);
+ 	if (!adapter->l2t) {
+ 		/* We tolerate a lack of L2T, giving up some functionality */
+-		dev_warn(&pdev->dev, "could not allocate L2T, continuing\n");
++		dev_warn(adapter->pdev_dev, "could not allocate L2T, continuing\n");
+ 		adapter->params.offload = 0;
+ 	}
+ 
+@@ -6882,7 +6862,7 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		/* CLIP functionality is not present in hardware,
+ 		 * hence disable all offload features
+ 		 */
+-		dev_warn(&pdev->dev,
++		dev_warn(adapter->pdev_dev,
+ 			 "CLIP not enabled in hardware, continuing\n");
+ 		adapter->params.offload = 0;
+ 	} else {
+@@ -6892,7 +6872,7 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 			/* We tolerate a lack of clip_table, giving up
+ 			 * some functionality
+ 			 */
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not allocate Clip table, continuing\n");
+ 			adapter->params.offload = 0;
+ 		}
+@@ -6903,7 +6883,7 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		pi = adap2pinfo(adapter, i);
+ 		pi->sched_tbl = t4_init_sched(adapter->params.nsched_cls);
+ 		if (!pi->sched_tbl)
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not activate scheduling on port %d\n",
+ 				 i);
+ 	}
+@@ -6927,49 +6907,41 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	}
+ 
+ 	if (tid_init(&adapter->tids) < 0) {
+-		dev_warn(&pdev->dev, "could not allocate TID table, "
++		dev_warn(adapter->pdev_dev, "could not allocate TID table, "
+ 			 "continuing\n");
+ 		adapter->params.offload = 0;
+ 	} else {
+ 		adapter->tc_u32 = cxgb4_init_tc_u32(adapter);
+ 		if (!adapter->tc_u32)
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not offload tc u32, continuing\n");
+ 
+ 		if (cxgb4_init_tc_flower(adapter))
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not offload tc flower, continuing\n");
+ 
+ 		if (cxgb4_init_tc_mqprio(adapter))
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not offload tc mqprio, continuing\n");
+ 
+ 		if (cxgb4_init_tc_matchall(adapter))
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not offload tc matchall, continuing\n");
+ 		if (cxgb4_init_ethtool_filters(adapter))
+-			dev_warn(&pdev->dev,
++			dev_warn(adapter->pdev_dev,
+ 				 "could not initialize ethtool filters, continuing\n");
+ 	}
+ 
+-	/* See what interrupts we'll be using */
+-	if (msi > 1 && enable_msix(adapter) == 0)
+-		adapter->flags |= CXGB4_USING_MSIX;
+-	else if (msi > 0 && pci_enable_msi(pdev) == 0) {
+-		adapter->flags |= CXGB4_USING_MSI;
+-		if (msi > 1)
+-			free_msix_info(adapter);
+-	}
+-
+-	/* check for PCI Express bandwidth capabiltites */
+-	pcie_print_link_status(pdev);
+-
+-	cxgb4_init_mps_ref_entries(adapter);
+-
+ 	err = init_rss(adapter);
+ 	if (err)
+ 		goto out_free_dev;
+ 
++	/* See what interrupts we'll be using */
++	if (msi < 2 || enable_msix(adapter)) {
++		if (msi > 0 && !pci_enable_msi(adapter->pdev))
++			adapter->flags |= CXGB4_USING_MSI;
++	}
++
+ 	err = setup_non_data_intr(adapter);
+ 	if (err) {
+ 		dev_err(adapter->pdev_dev,
+@@ -6985,6 +6957,7 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	}
+ 
+ fw_attach_fail:
++	cxgb4_init_mps_ref_entries(adapter);
+ 	/*
+ 	 * The card is now ready to go.  If any errors occur during device
+ 	 * registration we do not fail the whole card but rather proceed only
+@@ -7002,26 +6975,25 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		err = register_netdev(adapter->port[i]);
+ 		if (err)
+ 			break;
++
+ 		adapter->chan_map[pi->tx_chan] = i;
+ 		print_port_info(adapter->port[i]);
+ 	}
+ 	if (i == 0) {
+-		dev_err(&pdev->dev, "could not register any net devices\n");
++		dev_err(adapter->pdev_dev, "could not register any net devices\n");
+ 		goto out_free_dev;
+ 	}
+ 	if (err) {
+-		dev_warn(&pdev->dev, "only %d net devices registered\n", i);
++		dev_warn(adapter->pdev_dev, "only %d net devices registered\n", i);
+ 		err = 0;
+ 	}
+ 
+ 	if (cxgb4_debugfs_root) {
+-		adapter->debugfs_root = debugfs_create_dir(pci_name(pdev),
+-							   cxgb4_debugfs_root);
+-		setup_debugfs(adapter);
+-	}
++		const char *dir_name = pci_name(adapter->pdev);
+ 
+-	/* PCIe EEH recovery on powerpc platforms needs fundamental reset */
+-	pdev->needs_freset = 1;
++		adapter->debugfs_root = debugfs_create_dir(dir_name, cxgb4_debugfs_root);
++		t4_setup_debugfs(adapter);
++	}
+ 
+ 	if (is_uld(adapter))
+ 		cxgb4_uld_enable(adapter);
+@@ -7036,40 +7008,27 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	print_adapter_info(adapter);
+ 	return 0;
+ 
+- out_free_dev:
++out_free_dev:
+ 	t4_free_sge_resources(adapter);
++	free_msix_info(adapter);
+ 	free_some_resources(adapter);
+-	if (adapter->flags & CXGB4_USING_MSIX)
+-		free_msix_info(adapter);
+ 	if (adapter->num_uld || adapter->num_ofld_uld)
+ 		t4_uld_mem_free(adapter);
+- out_unmap_bar:
+-	if (!is_t4(adapter->params.chip))
+-		iounmap(adapter->bar2);
+- out_free_adapter:
+-	if (adapter->workq)
+-		destroy_workqueue(adapter->workq);
+-
+-	kfree(adapter->mbox_log);
+-	kfree(adapter);
+- out_unmap_bar0:
+-	iounmap(regs);
+- out_disable_device:
+-	pci_disable_device(pdev);
+- out_release_regions:
+-	pci_release_regions(pdev);
++out_free_adapter:
++	cxgb4_workqueues_destroy(adapter);
++	cxgb4_pci_chip_free(adapter);
++
++out_free_resources:
++	cxgb4_pci_resource_free(adapter);
+ 	return err;
+ }
+ 
+-static void remove_one(struct pci_dev *pdev)
++void cxgb4_adap_remove(struct adapter *adapter)
+ {
+-	struct adapter *adapter = pci_get_drvdata(pdev);
+ 	struct hash_mac_addr *entry, *tmp;
+ 
+-	if (!adapter) {
+-		pci_release_regions(pdev);
++	if (!adapter)
+ 		return;
+-	}
+ 
+ 	/* If we allocated filters, free up state associated with any
+ 	 * valid filters ...
+@@ -7078,13 +7037,15 @@ static void remove_one(struct pci_dev *pdev)
+ 
+ 	adapter->flags |= CXGB4_SHUTTING_DOWN;
+ 
+-	if (adapter->pf == 4) {
++	if (cxgb4_is_primary_pf(adapter)) {
+ 		int i;
+ 
+-		/* Tear down per-adapter Work Queue first since it can contain
+-		 * references to our adapter data structure.
++		/* Tear down the per-adapter work queue first: its work calls
++		 * into the ULDs, so none of it may run after detach_ulds().
++		 * Interrupt handlers are still live here; cxgb4_work_queue()
++		 * drops their work once the work queue is gone.
+ 		 */
+-		destroy_workqueue(adapter->workq);
++		cxgb4_workqueues_destroy(adapter);
+ 
+ 		detach_ulds(adapter);
+ 
+@@ -7114,6 +7075,7 @@ static void remove_one(struct pci_dev *pdev)
+ 			free_msix_info(adapter);
+ 		if (adapter->num_uld || adapter->num_ofld_uld)
+ 			t4_uld_mem_free(adapter);
++
+ 		free_some_resources(adapter);
+ 		list_for_each_entry_safe(entry, tmp, &adapter->mac_hlist,
+ 					 list) {
+@@ -7124,23 +7086,16 @@ static void remove_one(struct pci_dev *pdev)
+ #if IS_ENABLED(CONFIG_IPV6)
+ 		t4_cleanup_clip_tbl(adapter);
+ #endif
+-		if (!is_t4(adapter->params.chip))
+-			iounmap(adapter->bar2);
+ 	}
+ #ifdef CONFIG_PCI_IOV
+ 	else {
+ 		cxgb4_iov_configure(adapter->pdev, 0);
+ 	}
+ #endif
+-	iounmap(adapter->regs);
+-	if ((adapter->flags & CXGB4_DEV_ENABLED)) {
+-		pci_disable_device(pdev);
+-		adapter->flags &= ~CXGB4_DEV_ENABLED;
+-	}
+-	pci_release_regions(pdev);
+-	kfree(adapter->mbox_log);
++	cxgb4_pci_chip_free(adapter);
++	cxgb4_pci_resource_free(adapter);
++	adapter->flags &= ~CXGB4_DEV_ENABLED;
+ 	synchronize_rcu();
+-	kfree(adapter);
+ }
+ 
+ /* "Shutdown" quiesces the device, stopping Ingress Packet and Interrupt
+@@ -7148,22 +7103,17 @@ static void remove_one(struct pci_dev *pdev)
+  * function where we do the minimal amount of work necessary to shutdown any
+  * further activity.
+  */
+-static void shutdown_one(struct pci_dev *pdev)
++void cxgb4_adap_shutdown(struct adapter *adapter)
+ {
+-	struct adapter *adapter = pci_get_drvdata(pdev);
+-
+-	/* As with remove_one() above (see extended comment), we only want do
+-	 * do cleanup on PCI Devices which went all the way through init_one()
+-	 * ...
++	/* As in cxgb4_adap_remove(), only clean up adapters that completed
++	 * cxgb4_adap_probe().
+ 	 */
+-	if (!adapter) {
+-		pci_release_regions(pdev);
++	if (!adapter)
+ 		return;
+-	}
+ 
+ 	adapter->flags |= CXGB4_SHUTTING_DOWN;
+ 
+-	if (adapter->pf == 4) {
++	if (cxgb4_is_primary_pf(adapter)) {
+ 		int i;
+ 
+ 		for_each_port(adapter, i)
+@@ -7188,33 +7138,21 @@ static void shutdown_one(struct pci_dev *pdev)
+ 	}
+ }
+ 
+-static struct pci_driver cxgb4_driver = {
+-	.name     = KBUILD_MODNAME,
+-	.id_table = cxgb4_pci_tbl,
+-	.probe    = init_one,
+-	.remove   = remove_one,
+-	.shutdown = shutdown_one,
+-#ifdef CONFIG_PCI_IOV
+-	.sriov_configure = cxgb4_iov_configure,
+-#endif
+-	.err_handler = &cxgb4_eeh,
+-};
+-
+ static int __init cxgb4_init_module(void)
+ {
+ 	int ret;
+ 
+ 	cxgb4_debugfs_root = debugfs_create_dir(KBUILD_MODNAME, NULL);
+ 
+-	ret = pci_register_driver(&cxgb4_driver);
++	ret = cxgb4_pci_driver_register();
+ 	if (ret < 0)
+-		goto err_pci;
++		goto out_err;
+ 
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	if (!inet6addr_registered) {
+ 		ret = register_inet6addr_notifier(&cxgb4_inet6addr_notifier);
+ 		if (ret)
+-			pci_unregister_driver(&cxgb4_driver);
++			cxgb4_pci_driver_unregister();
+ 		else
+ 			inet6addr_registered = true;
+ 	}
+@@ -7222,10 +7160,8 @@ static int __init cxgb4_init_module(void)
+ 
+ 	if (ret == 0)
+ 		return ret;
+-
+-err_pci:
++out_err:
+ 	debugfs_remove(cxgb4_debugfs_root);
+-
+ 	return ret;
+ }
+ 
+@@ -7237,7 +7173,7 @@ static void __exit cxgb4_cleanup_module(void)
+ 		inet6addr_registered = false;
+ 	}
+ #endif
+-	pci_unregister_driver(&cxgb4_driver);
++	cxgb4_pci_driver_unregister();
+ 	debugfs_remove(cxgb4_debugfs_root);  /* NULL ok */
+ }
+ 
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+new file mode 100644
+index 000000000000..d4268ae8f2c2
+--- /dev/null
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+@@ -0,0 +1,350 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * This file is part of the Chelsio T4/T5/T6/T7 Ethernet driver for Linux.
++ *
++ * Copyright (C) 2026 Chelsio Communications.  All rights reserved.
++ *
++ */
++
++#include <linux/crash_dump.h>
++
++#include "cxgb4.h"
++#include "t4_regs.h"
++
++#include "cxgb4_pci.h"
++
++#define SEGMENT_SIZE 128
++
++int cxgb4_pci_resource_init(struct adapter *adap)
++{
++	struct pci_dev *pdev = adap->pdev;
++	int ret;
++
++	ret = pci_request_regions(pdev, KBUILD_MODNAME);
++	if (ret) {
++		/* Just info, some other driver may have claimed the device. */
++		dev_info(adap->pdev_dev, "cannot obtain PCI resources\n");
++		return ret;
++	}
++
++	ret = pci_enable_device(pdev);
++	if (ret) {
++		dev_err(adap->pdev_dev, "cannot enable PCI device\n");
++		goto out_release_regions;
++	}
++	adap->flags |= CXGB4_DEV_ENABLED;
++
++	adap->regs = pci_ioremap_bar(pdev, 0);
++	if (!adap->regs) {
++		dev_err(adap->pdev_dev, "cannot map device registers\n");
++		ret = -ENOMEM;
++		goto out_disable_device;
++	}
++
++	adap->sge.tx_db_addr = adap->regs + MYPF_REG(SGE_PF_KDOORBELL_A);
++	adap->sge.rx_db_addr = adap->regs + MYPF_REG(SGE_PF_GTS_A);
++
++	adap->name = pci_name(pdev);
++	adap->primary_pf = CXGB4_UNIFIED_PF;
++	return 0;
++
++out_disable_device:
++	pci_disable_device(pdev);
++
++out_release_regions:
++	pci_release_regions(pdev);
++	return ret;
++}
++
++void cxgb4_pci_resource_free(struct adapter *adap)
++{
++	struct pci_dev *pdev = adap->pdev;
++
++	iounmap(adap->regs);
++	if ((adap->flags & CXGB4_DEV_ENABLED))
++		pci_disable_device(pdev);
++	pci_release_regions(pdev);
++}
++
++int cxgb4_pci_chip_init(struct adapter *adap)
++{
++	struct pci_dev *pdev = adap->pdev;
++	u16 device_id;
++	u32 whoami;
++	u8 func;
++	int ret;
++
++	/*
++	 * Note that we use the PL_WHOAMI register to figure out to which PF
++	 * we're actually attached rather than PCI_FUNC(pdev->devfn).  We do
++	 * this because we could be operating within a Virtual Machine where,
++	 * say, PF4 has been inserted via some form of "PCI Pass Through"
++	 * resulting in the VM PCI Device having a completely different PCI
++	 * Function Number, say, PF0.  However, there are many communications
++	 * with the firmware (and the hardware) where we need to use the
++	 * actual Physical Function Number and we can get this from the
++	 * PL_WHOAMI register ...
++	 */
++	whoami = t4_read_reg(adap, PL_WHOAMI_A);
++	pci_read_config_word(pdev, PCI_DEVICE_ID, &device_id);
++	ret = t4_get_chip_type(adap, CHELSIO_PCI_ID_VER(device_id));
++	if (ret < 0) {
++		dev_err(adap->pdev_dev, "Device %d is not supported\n",
++			device_id);
++		return ret;
++	}
++
++	adap->params.chip = ret;
++	func = CHELSIO_CHIP_VERSION(adap->params.chip) <= CHELSIO_T5 ?
++		       SOURCEPF_G(whoami) :
++		       T6_SOURCEPF_G(whoami);
++
++	adap->mbox = func;
++	adap->pf = func;
++
++	ret = cxgb4_mbox_log_init(adap);
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * If we're not the primary Physical Function, there's not much more
++	 * we need to do.
++	 */
++	if (!cxgb4_is_primary_pf(adap)) {
++		/* This is one of the other Physical Functions.  We won't be
++		 * doing any DMA, but we will be offering VF Management
++		 * services ...
++		 */
++		pci_disable_device(pdev);
++		adap->flags &= ~CXGB4_DEV_ENABLED;
++		pci_save_state(pdev); /* to restore SR-IOV later */
++		return 0;
++	}
++
++	ret = dma_set_mask_and_coherent(adap->pdev_dev, DMA_BIT_MASK(64));
++	if (ret) {
++		dev_err(adap->pdev_dev, "no usable DMA configuration\n");
++		goto out_free_mbox_log;
++	}
++
++	pci_set_master(pdev);
++	pci_save_state(pdev);
++
++	if (!is_t4(adap->params.chip)) {
++		unsigned int qpp, num_seg;
++
++		qpp = 1 << t4_sge_get_qpp(adap,
++					  SGE_EGRESS_QUEUES_PER_PAGE_PF_A);
++		num_seg = PAGE_SIZE / SEGMENT_SIZE;
++
++		/* Each segment size is 128B. Write coalescing is enabled only
++		 * when SGE_EGRESS_QUEUES_PER_PAGE_PF reg value for the
++		 * queue is less no of segments that can be accommodated in
++		 * a page size.
++		 */
++		if (qpp > num_seg) {
++			dev_err(adap->pdev_dev,
++				"Incorrect number of egress queues per page\n");
++			ret = -EINVAL;
++			goto out_free_mbox_log;
++		}
++
++		adap->bar2 = ioremap_wc(pci_resource_start(pdev, 2),
++					pci_resource_len(pdev, 2));
++		if (!adap->bar2) {
++			dev_err(adap->pdev_dev,
++				"cannot map device bar2 region\n");
++			ret = -ENOMEM;
++			goto out_free_mbox_log;
++		}
++	}
++
++	/* check for PCI Express bandwidth capabilities */
++	pcie_print_link_status(pdev);
++
++	/* PCIe EEH recovery on powerpc platforms needs fundamental reset */
++	pdev->needs_freset = 1;
++
++	return 0;
++
++out_free_mbox_log:
++	kfree(adap->mbox_log);
++	return ret;
++}
++
++void cxgb4_pci_chip_free(struct adapter *adap)
++{
++	if (!is_t4(adap->params.chip)) {
++		if (adap->bar2)
++			iounmap(adap->bar2);
++	}
++
++	kfree(adap->mbox_log);
++}
++
++void cxgb4_pci_setup_memwin(struct adapter *adap)
++{
++	u32 nic_win_base = t4_get_util_window(adap);
++
++	t4_setup_memwin(adap, nic_win_base, MEMWIN_NIC);
++}
++
++void cxgb4_pci_setup_memwin_rdma(struct adapter *adap)
++{
++	unsigned int sz_kb;
++	u32 start;
++
++	if (!adap->vres.ocq.size)
++		return;
++
++	start = t4_read_pcie_cfg4(adap, PCI_BASE_ADDRESS_2);
++	start &= PCI_BASE_ADDRESS_MEM_MASK;
++	start += OCQ_WIN_OFFSET(adap->pdev, &adap->vres);
++	sz_kb = roundup_pow_of_two(adap->vres.ocq.size) >> WINDOW_SHIFT_X;
++
++	/*
++	 * Set up RDMA memory window for accessing adapter memory
++	 * ranges.  (Read back MA register to ensure that changes
++	 * propagate before we attempt to use the new values.)
++	 */
++	t4_write_reg(adap, t4_pcie_mem_access_base_win_reg(adap, MEMWIN_RDMA),
++		     start | BIR_V(1) | WINDOW_V(ilog2(sz_kb)));
++	t4_pcie_mem_access_offset_write(adap, adap->vres.ocq.start, MEMWIN_RDMA,
++					0);
++}
++
++int cxgb4_pci_fw_init(struct adapter *adap, enum dev_state *state)
++{
++	int ret;
++
++	/* Contact FW, advertising Master capability */
++	ret = t4_fw_hello(adap, adap->mbox, adap->mbox,
++			  is_kdump_kernel() ? MASTER_MUST : MASTER_MAY, state);
++	if (ret < 0) {
++		dev_err(adap->pdev_dev, "could not connect to FW, error %d\n",
++			ret);
++		return ret;
++	}
++
++	return ret;
++}
++
++bool cxgb4_pci_msix_enabled(struct adapter *adap)
++{
++	if (!pci_dev_msi_enabled(adap->pdev))
++		return false;
++
++	return adap->pdev->msix_enabled;
++}
++
++bool cxgb4_pci_msi_enabled(struct adapter *adap)
++{
++	if (!pci_dev_msi_enabled(adap->pdev))
++		return false;
++
++	return adap->pdev->msi_enabled;
++}
++
++#ifdef CONFIG_PCI_IOV
++static int cxgb4_pci_sriov_configure(struct pci_dev *pdev, int num_vfs)
++{
++	if (pci_is_bridge(pdev))
++		return -EOPNOTSUPP;
++
++	return cxgb4_iov_configure(pdev, num_vfs);
++}
++#endif
++
++static int cxgb4_pci_init_one(struct pci_dev *pdev,
++			      const struct pci_device_id *ent)
++{
++	struct adapter *adap;
++	int ret;
++
++	if (pci_is_bridge(pdev))
++		return 0;
++
++	adap = devm_kzalloc(&pdev->dev, sizeof(struct adapter), GFP_KERNEL);
++	if (!adap)
++		return -ENOMEM;
++
++	/* t4_fatal_err() can queue work before, or without, the workqueue */
++	spin_lock_init(&adap->workq_lock);
++	pci_set_drvdata(pdev, adap);
++
++	adap->pdev = pdev;
++	adap->pdev_dev = &pdev->dev;
++
++	ret = cxgb4_adap_probe(adap);
++	if (ret < 0)
++		goto out_err;
++
++	return 0;
++
++out_err:
++	pci_set_drvdata(pdev, NULL);
++	return ret;
++}
++
++static void cxgb4_pci_remove_one(struct pci_dev *pdev)
++{
++	if (pci_is_bridge(pdev))
++		return;
++
++	cxgb4_adap_remove(pci_get_drvdata(pdev));
++	pci_set_drvdata(pdev, NULL);
++}
++
++static void cxgb4_pci_shutdown_one(struct pci_dev *pdev)
++{
++	if (pci_is_bridge(pdev))
++		return;
++
++	cxgb4_adap_shutdown(pci_get_drvdata(pdev));
++}
++
++#define CH_PCI_DEVICE_ID_TABLE_DEFINE_BEGIN \
++static const struct pci_device_id cxgb4_pci_tbl[] = {
++#define CH_PCI_DEVICE_ID_FUNCTION CXGB4_UNIFIED_PF
++#define CH_PCI_DEVICE_ID_FUNCTION2 0x0
++
++#define CH_PCI_ID_TABLE_ENTRY(devid) \
++	{ PCI_VDEVICE(CHELSIO, (devid)), CXGB4_UNIFIED_PF }
++
++#define CH_PCI_DEVICE_ID_TABLE_DEFINE_END \
++	{ 0, } \
++}
++
++#include "t4_pci_id_tbl.h"
++
++static const struct pci_error_handlers cxgb4_pci_eeh = {
++	.error_detected = cxgb4_pci_eeh_err_detected,
++	.slot_reset = cxgb4_pci_eeh_slot_reset,
++	.resume = cxgb4_pci_eeh_resume,
++	.reset_prepare = cxgb4_pci_eeh_reset_prepare,
++	.reset_done = cxgb4_pci_eeh_reset_done,
++};
++
++static struct pci_driver cxgb4_pci_driver = {
++	.name = KBUILD_MODNAME,
++	.id_table = cxgb4_pci_tbl,
++	.probe = cxgb4_pci_init_one,
++	.remove = cxgb4_pci_remove_one,
++	.shutdown = cxgb4_pci_shutdown_one,
++#ifdef CONFIG_PCI_IOV
++	.sriov_configure = cxgb4_pci_sriov_configure,
++#endif
++	.err_handler = &cxgb4_pci_eeh,
++};
++
++int cxgb4_pci_driver_register(void)
++{
++	return pci_register_driver(&cxgb4_pci_driver);
++}
++
++void cxgb4_pci_driver_unregister(void)
++{
++	pci_unregister_driver(&cxgb4_pci_driver);
++}
++
++MODULE_DEVICE_TABLE(pci, cxgb4_pci_tbl);
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.h
+new file mode 100644
+index 000000000000..78a814207f61
+--- /dev/null
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.h
+@@ -0,0 +1,23 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ *  Copyright (C) 2026 Chelsio Communications.  All rights reserved.
++ */
++
++#ifndef __CXGB4_PCI_H__
++#define __CXGB4_PCI_H__
++
++#define CXGB4_UNIFIED_PF 0x4
++
++int cxgb4_pci_resource_init(struct adapter *adap);
++void cxgb4_pci_resource_free(struct adapter *adap);
++int cxgb4_pci_chip_init(struct adapter *adap);
++void cxgb4_pci_chip_free(struct adapter *adap);
++void cxgb4_pci_setup_memwin(struct adapter *adap);
++void cxgb4_pci_setup_memwin_rdma(struct adapter *adap);
++int cxgb4_pci_fw_init(struct adapter *adap, enum dev_state *state);
++bool cxgb4_pci_msix_enabled(struct adapter *adap);
++bool cxgb4_pci_msi_enabled(struct adapter *adap);
++
++int cxgb4_pci_driver_register(void);
++void cxgb4_pci_driver_unregister(void);
++#endif /* __CXGB4_PCI_H__ */
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+index 4fe6c10d50e0..a88542259062 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+@@ -496,8 +496,7 @@ static inline void ring_fl_db(struct adapter *adap, struct sge_fl *q)
+ 		 * mechanism.
+ 		 */
+ 		if (unlikely(q->bar2_addr == NULL)) {
+-			t4_write_reg(adap, MYPF_REG(SGE_PF_KDOORBELL_A),
+-				     val | QID_V(q->cntxt_id));
++			writel(val | QID_V(q->cntxt_id), adap->sge.tx_db_addr);
+ 		} else {
+ 			writel(val | QID_V(q->bar2_qid),
+ 			       q->bar2_addr + SGE_UDB_KDOORBELL);
+@@ -1010,11 +1009,6 @@ static void cxgb_pio_copy(u64 __iomem *dst, u64 *src)
+  */
+ inline void cxgb4_ring_tx_db(struct adapter *adap, struct sge_txq *q, int n)
+ {
+-	/* Make sure that all writes to the TX Descriptors are committed
+-	 * before we tell the hardware about them.
+-	 */
+-	wmb();
+-
+ 	/* If we don't have access to the new User Doorbell (T5+), use the old
+ 	 * doorbell mechanism; otherwise use the new BAR2 mechanism.
+ 	 */
+@@ -1027,8 +1021,7 @@ inline void cxgb4_ring_tx_db(struct adapter *adap, struct sge_txq *q, int n)
+ 		 */
+ 		spin_lock_irqsave(&q->db_lock, flags);
+ 		if (!q->db_disabled)
+-			t4_write_reg(adap, MYPF_REG(SGE_PF_KDOORBELL_A),
+-				     QID_V(q->cntxt_id) | val);
++			writel(val | QID_V(q->cntxt_id), adap->sge.tx_db_addr);
+ 		else
+ 			q->db_pidx_inc += n;
+ 		q->db_pidx = q->pidx;
+@@ -1044,11 +1037,19 @@ inline void cxgb4_ring_tx_db(struct adapter *adap, struct sge_txq *q, int n)
+ 		 */
+ 		WARN_ON(val & DBPRIO_F);
+ 
++		/*
++		 * Make sure that all writes to the TX Descriptors are committed
++		 * before we tell the hardware about them.
++		 */
++		wmb();
++
+ 		/* If we're only writing a single TX Descriptor and we can use
+ 		 * Inferred QID registers, we can use the Write Combining
+-		 * Gather Buffer; otherwise we use the simple doorbell.
++		 * Gather Buffer; otherwise we use the simple doorbell.  T7
++		 * always uses the simple doorbell.
+ 		 */
+-		if (n == 1 && q->bar2_qid == 0) {
++		if (n == 1 && q->bar2_qid == 0 &&
++		    CHELSIO_CHIP_VERSION(adap->params.chip) < CHELSIO_T7) {
+ 			int index = (q->pidx
+ 				     ? (q->pidx - 1)
+ 				     : (q->size - 1));
+@@ -1510,6 +1511,7 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	pi = netdev_priv(dev);
+ 	adap = pi->adapter;
+ 	ssi = skb_shinfo(skb);
++
+ #if IS_ENABLED(CONFIG_CHELSIO_IPSEC_INLINE)
+ 	if (xfrm_offload(skb) && !ssi->gso_size)
+ 		return adap->uld[CXGB4_ULD_IPSEC].tx_handler(skb, dev);
+@@ -3662,17 +3664,17 @@ static int cxgb4_validate_lb_pkt(struct port_info *pi, const struct pkt_gl *si)
+ int t4_ethrx_handler(struct sge_rspq *q, const __be64 *rsp,
+ 		     const struct pkt_gl *si)
+ {
+-	bool csum_ok;
+-	struct sk_buff *skb;
+-	const struct cpl_rx_pkt *pkt;
+ 	struct sge_eth_rxq *rxq = container_of(q, struct sge_eth_rxq, rspq);
+ 	struct adapter *adapter = q->adap;
+ 	struct sge *s = &q->adap->sge;
+ 	int cpl_trace_pkt = is_t4(q->adap->params.chip) ?
+ 			    CPL_TRACE_PKT : CPL_TRACE_PKT_T5;
+ 	u16 err_vec, tnl_hdr_len = 0;
++	const struct cpl_rx_pkt *pkt;
++	struct sk_buff *skb;
+ 	struct port_info *pi;
+ 	int ret = 0;
++	bool csum_ok;
+ 
+ 	pi = netdev_priv(q->netdev);
+ 	/* If we're looking at TX Queue CIDX Update, handle that separately
+@@ -4011,8 +4013,8 @@ static int napi_rx_handler(struct napi_struct *napi, int budget)
+ 	 * doorbell mechanism; otherwise use the new BAR2 mechanism.
+ 	 */
+ 	if (unlikely(q->bar2_addr == NULL)) {
+-		t4_write_reg(q->adap, MYPF_REG(SGE_PF_GTS_A),
+-			     val | INGRESSQID_V((u32)q->cntxt_id));
++		writel(val | INGRESSQID_V((u32)q->cntxt_id),
++		       q->adap->sge.rx_db_addr);
+ 	} else {
+ 		writel(val | INGRESSQID_V(q->bar2_qid),
+ 		       q->bar2_addr + SGE_UDB_GTS);
+@@ -4346,6 +4348,9 @@ static void __iomem *bar2_address(struct adapter *adapter,
+ 	u64 bar2_qoffset;
+ 	int ret;
+ 
++	if (!adapter->bar2)
++		return NULL;
++
+ 	ret = t4_bar2_sge_qregs(adapter, qid, qtype, 0,
+ 				&bar2_qoffset, pbar2_qid);
+ 	if (ret)
+@@ -4418,8 +4423,10 @@ int t4_sge_alloc_rxq(struct adapter *adap, struct sge_rspq *iq, bool fwevtq,
+ 				      sizeof(struct rx_sw_desc), &fl->addr,
+ 				      &fl->sdesc, s->stat_len,
+ 				      dev_to_node(adap->pdev_dev));
+-		if (!fl->desc)
+-			goto fl_nomem;
++		if (!fl->desc) {
++			ret = -ENOMEM;
++			goto err;
++		}
+ 
+ 		flsz = fl->size / 8 + s->stat_len / sizeof(struct tx_desc);
+ 		c.iqns_to_fl0congen |= htonl(FW_IQ_CMD_FL0PACKEN_F |
+@@ -4532,8 +4539,6 @@ int t4_sge_alloc_rxq(struct adapter *adap, struct sge_rspq *iq, bool fwevtq,
+ 
+ 	return 0;
+ 
+-fl_nomem:
+-	ret = -ENOMEM;
+ err:
+ 	if (iq->desc) {
+ 		dma_free_coherent(adap->pdev_dev, iq->size * iq->iqe_len,
+@@ -4644,18 +4649,12 @@ int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
+ 				    FW_EQ_ETH_CMD_TIMERIX_V(txq->dbqtimerix));
+ 
+ 	ret = t4_wr_mbox(adap, adap->mbox, &c, sizeof(c), &c);
+-	if (ret) {
+-		kfree(txq->q.sdesc);
+-		txq->q.sdesc = NULL;
+-		dma_free_coherent(adap->pdev_dev,
+-				  nentries * sizeof(struct tx_desc),
+-				  txq->q.desc, txq->q.phys_addr);
+-		txq->q.desc = NULL;
+-		return ret;
+-	}
++	if (ret < 0)
++		goto out_free_txq;
+ 
+ 	txq->q.q_type = CXGB4_TXQ_ETH;
+ 	init_txq(adap, &txq->q, FW_EQ_ETH_CMD_EQID_G(ntohl(c.eqid_pkd)));
++
+ 	txq->txq = netdevq;
+ 	txq->tso = 0;
+ 	txq->uso = 0;
+@@ -4663,8 +4662,15 @@ int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
+ 	txq->vlan_ins = 0;
+ 	txq->mapping_err = 0;
+ 	txq->dbqt = dbqt;
+-
+ 	return 0;
++
++out_free_txq:
++	kfree(txq->q.sdesc);
++	txq->q.sdesc = NULL;
++	dma_free_coherent(adap->pdev_dev, nentries * sizeof(struct tx_desc),
++			  txq->q.desc, txq->q.phys_addr);
++	txq->q.desc = NULL;
++	return ret;
+ }
+ 
+ int t4_sge_alloc_ctrl_txq(struct adapter *adap, struct sge_ctrl_txq *txq,
+@@ -4708,21 +4714,23 @@ int t4_sge_alloc_ctrl_txq(struct adapter *adap, struct sge_ctrl_txq *txq,
+ 	c.eqaddr = cpu_to_be64(txq->q.phys_addr);
+ 
+ 	ret = t4_wr_mbox(adap, adap->mbox, &c, sizeof(c), &c);
+-	if (ret) {
+-		dma_free_coherent(adap->pdev_dev,
+-				  nentries * sizeof(struct tx_desc),
+-				  txq->q.desc, txq->q.phys_addr);
+-		txq->q.desc = NULL;
+-		return ret;
+-	}
++	if (ret < 0)
++		goto out_free_ctrlq;
+ 
+-	txq->q.q_type = CXGB4_TXQ_CTRL;
+ 	init_txq(adap, &txq->q, FW_EQ_CTRL_CMD_EQID_G(ntohl(c.cmpliqid_eqid)));
++
++	txq->q.q_type = CXGB4_TXQ_CTRL;
+ 	txq->adap = adap;
+ 	skb_queue_head_init(&txq->sendq);
+ 	tasklet_setup(&txq->qresume_tsk, restart_ctrlq);
+ 	txq->full = 0;
+ 	return 0;
++
++out_free_ctrlq:
++	dma_free_coherent(adap->pdev_dev, nentries * sizeof(struct tx_desc),
++			  txq->q.desc, txq->q.phys_addr);
++	txq->q.desc = NULL;
++	return ret;
+ }
+ 
+ int t4_sge_mod_ctrl_txq(struct adapter *adap, unsigned int eqid,
 -- 
 2.39.1
 
