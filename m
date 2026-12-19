@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665958;
-	b=rm5GrxD3rPnyobGIoSbnoRgNJ7dq//8OheLkiesIi3s9zxCIISrSuWt9lH4MCNXVJzzI
-	 T6DIm8HCsdTyicGTt/EsNen6kZL+lKKAzUv1bTbhBBiUELgJbv/ExbxdnuHpywGq4WZ2W
-	 dEZrjdMzdwhQkYF6kGGPrt5q0b/+x4CdHXkydBVlfj5ye/BjGYTRH0F+V4u0UxZ/8jZEi
-	 LW3HLGt5q7Ej62g5OHDXaR7OTGhEIwlO91rPWAZcmgSN5PbbrJTxKhbY8d5IQfKGd2W0o
-	 6W/m3LJrOgWqap8gPJ17saUEx/E7hSFcubxqTLJSxXON2OPwqDldh4uVWLpLcjdmYRA==
+	t=1797665954;
+	b=tub1j8gKSoZvVhOHXDEdlMtt8QOMQ3aml5T4aQDVOI9x5nN7U5M5Ek3UAFeflJMIj+ja
+	 GPwFNfiD/VU+0kwU4OkctlwdlRmBbZw2JiOOqdl25jkyc7vlKhkIAlqoxCUi7Kh/VohjU
+	 fwhYwmffCPIEyxaPnQ3bGqo4OQjk6TP1rBffb0DM7HxkijgZig3PeEAeOuWH8S2gAU/Dm
+	 oD1yxezw1zypYKvCnwWnqBt2J5E8+AjMq9C+rqZIiTsAvAYH7moLBcpWteSzV16ibZLGJ
+	 UyLUusy2dBIgymyRZeJt3d9gDUr3QdUQ+Nm3wk71A1YdeZ7FRvxuD4etroX27PrSTwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=o+Fm1YNn6OvAUuiC9ypb1qCFCQ6XjuINnnGnnXh33QA=;
-	b=33Q8s9ID2cgkOidcBuNkzUzbetR2WOaFkNQjOBOjvi1HemauSbCenQioMcsSl89EE3Dv
-	 0XoOpAVCxJHWV8GdfR01O5deQl02Yo2v/ZzXJdJRm8J5eG1iiHacc7an5b1cq4o3oRPd4
-	 /q6MvhXHm/cypRoj+OnWD9J/MjtCVh3f6nOCNnnoG6g6I9dwWbu9hWYwPiv8jgNg8Gtza
-	 flww5OHJXy0VpkWGW/ULNss0+VyrS+3ym3AnUVv6Nyc52BkNVxqvn0ffekdL/WmM+O4by
-	 BiNNhQtlasvbHpnveBHMQ2+iAD2QG9QzxToDDaWw+vIcOBXC0rftzqcOfOJpnC/f0Zg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
+	b=4zoMGMz2mUJ6rj9qyXk0oRurwhKyGu0r48rsFGNghd5fYQgcskkfebNp1vHfUygLyZMp
+	 924y8Ch1wzApyFP3Sx13SiM8Z4d/7AvYCsNgLr/6rHTdsCHh7eh9H0NakGL0ruZvTHbT5
+	 DZ34mMzzE64fRqZc1nRq+/sNDsQ7rQyaimDvHFBCWEfdbqEcjQebvdV8aHL5ikAS4aKhU
+	 StqRNLGTiQOy6mg+EiUmABH0y92RXzBkib2CIgVCWSUodD7WWSrfauseInlEkFoXtwVrj
+	 lMyHqKdkjNAmVB7O5CtrI6ldaPU3QqGOjbsOjfbjK3NVLLVdcAlwRL2PWjWSkgWwc0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hr6J+84Z;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS7yiQ6J;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4423606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:39:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4423606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF993606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF993606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hr6J+84Z
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f04e3bf46dso19201085ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:39:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS7yiQ6J
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f05bc71e01so15963105ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:39:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797665957; x=1798270757; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o+Fm1YNn6OvAUuiC9ypb1qCFCQ6XjuINnnGnnXh33QA=;
-        b=Hr6J+84ZOPGeYaylA4454AyiHXGOGhAe6PHFzPOIoXtWireeAYhbdVLPZ3Oh8vVFJJ
-         gHct8gInZYHvJcFJ5kRiDDcY4BOqRvavgr/i2N+uvaWZm+8C8L3Y1RKDRvSww8ZUvJja
-         BZlhQobgISUHuPPuVMTWyr9kylQv5ryXZMCk9b8QKqLCIAoyunRixkwSNoGCwVYpsOEy
-         eLlSL+/7penD+mLmzcjf2ZQGbNMs7YRixrycjOhyuatzO9Ia0F9cuJOUCHe+3rS23Ms4
-         +SW9rKzY44d8SVfY2+RYrmKjVdQHQQKZOEBlPpCJSXblLipLawHY3kUd56gTTzEQ1+OW
-         jrmg==
+        d=gmail.com; s=20260707; t=1797665953; x=1798270753; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
+        b=MS7yiQ6J3n/8y+q/4gwOcYXJ//p8K7kkJPupySe2W2t++q+quKbQOUezD3rHcgxGB9
+         7eRyjVorFBHQfu0ilxM/kkitV/YkOsi+/mEXS89x01l03+27CBQ1X3Vlr4XbAImwTovW
+         AC92oiTCubz/SG+ZoMHmKjQ9mg0HSP0TnqVHFs2XyWhVaw30kso+8uvTttktus4zwpZ/
+         EmwL0O9MgMBl25tFhrPa6NUcWaEx/gavvgLxkxGKxkpTnNZPW2/sVIdKTxgVTYB5WnzX
+         T9F5QVcK56giMZI806Qu9Rts+mI3sUyiXrWX51d2iPuSU2XN8PAnW1B1N7uVxzaPA2Lp
+         xvCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797665957; x=1798270757;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o+Fm1YNn6OvAUuiC9ypb1qCFCQ6XjuINnnGnnXh33QA=;
-        b=S1mWVHbwpRTKjksWtZDSzZ23kfSmoLebDQBmZb8s0zMp23Q9RqqU+N6cEY17bbUxGP
-         Jv9y6cE2SH0+ZMJrQAlnArkjtLA/Qt6jlZ53Kc9cKOxWEGzqMdhIrPJulKDrJRtrmjV5
-         PLmvO4Ae/rgr+VgO70n6eJ9bllFOFbhT9x27n6OwvcASol7FxW5EOnVteUWlF+fmzZsu
-         hJQ7Fy/JC1dzvna+1158cyKTD3XfRbQmSa0ywCx9F8a0+a1LfMrpk+x9xcmzF2n1Y1mb
-         KcBxgLbyOsM9Pl/DUYVeic5nViLs0/T07brEsQqfkBzZZf0HCXWN9iiNSqpp7QQwjgqi
-         rROA==
-X-Forwarded-Encrypted: i=1; AL+hErEXgCrD3UIuKPtYmpeyf95Ms5sejTYwn3P3O/YZQDXtKDOztLzGoneueEbDTF/NgqiQQp7DHF1mY80S+E8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIW2E6Eg4i5OjXJTH0xLZwb2QsFWucnm/V0hzOBCRyIkoHqADa
-	MFa0kloeQIdx5DMXL3jWVmLTPe10ObruZRT8Rzyp0OM2HnxJCO6gvX24
-X-Gm-Gg: AZFdTZdy5GCsoSWsjOKhGBlhqAAgkBafTrv2/5ByrHCpP12b3uoPXW9yYViSluxajyI
-	3WRDdwLOZMn++kCs4hiTAWOnWgUNN2BELUnPVnkW67ssTM/gh3LVI50IUeSqlaa6yLCtrwdqd5W
-	+Ou7snZ2+6cedtp+pxFCEr7+WtMfmkezoW8ZqY59jCt0BiOVfJ2QWm95awzBQGzkCbDc+7+O8fO
-	wKleZZZeTyrXXv3i/qaR0zPEq2z3pUp1PO5sLRCf3IGgihQplQs0dc7YYD0kjYF69BYTo+lVEkt
-	69zQwu3V29v44QwFFoSb7bmD3T667ldQX24oh5m+Qmmnt2fPWJ18q4BTUbJbug0UQUqQbiaxUDu
-	Feobpf5G72SiFX23CKLbTmg4JCdkeqoVWvJ23ud1KN4pQit6M1VjR5hbqjWTrNhmsykEctgH8Q8
-	KS108p0DsoREjQ4gMmI392KxpvzWpX+os0RaJ/dK1UBmktKrhW9pFOhpBrUOvMVrkkU0i0zELXo
-	XZ0Xr7tzrbgEPz+tpjoNqtV7ZvrUyHs81sEablv2uD06ZIUKTL3edVbAyqX4BIBB1IXre3RkM5b
-	HekeYEqTvYTYn28xDgJpZNPxCGmGfqRYIaT5aT0fSL6L1nE=
-X-Received: by 2002:a17:902:cf42:b0:2ed:3e3d:f0ea with SMTP id d9443c01a7336-2f58cfc7537mr8291585ad.20.1797665957032;
-        Fri, 18 Dec 2026 23:39:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797665953; x=1798270753;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
+        b=b9oAPm+OZ5UDofPS/5P6rcPNmwXkLNXvWS/YAoZWUaKtLf4ZDMIymIK1eU/24VwRBe
+         2JikRD6W87Fgp6pKvt9Sopn+LqVsVfV5UYA2ZKkX4ctMTF4ODFzgs5FV5vzXeObm15hT
+         NTP11nyqCfhuXZllubC2CNF3sv/jwYYvUNcGxUMtXykyGMLfn6DHn++72X1W/zkUSKVf
+         36p3veLT5SgzhBcNw8rpjbadbLaVAItJeo5etSlZCfLSG3c8thZ7Ij5e7gTLGBzUklWQ
+         GtT2AGeXDrfzqzc/OAPMcvuKLZat61oECWEAfJUZp1Pf0S9hK743eO+n+ZKi/Z9LkHgv
+         BS3g==
+X-Forwarded-Encrypted: i=1; AL+hErF/r0Xxum1R+qCW4WAgUMtiZDeHb2nAOE97yOQKXcF4r+r/NCixDyV8H0RR9bfVy0R8a2cT4TzQhMDibSc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8z7hwlZ2zxxU2MrEhSxTIahwUY2tbhSvAOselQTGZKisAASv6
+	inqRaiQ8CklJ51pTJ2ae8QSXRNVcQE/i6JxVKAccWw7upipqIlr92Zdc
+X-Gm-Gg: AZFdTZcRItL2Yv8kfA1OpvDrDPRjV+x3x19T9r5fda0+TtFubnxaUIdx3U31xNIu5gc
+	2SZJlXYx98QsVMFafQK7xPv/hVAxdvngZdJhBi0ibJHQbMEWB/87OL0MCOYPr+gjiTjjOuNssOL
+	vOGABa3OssZAja+h/NzjcN7l11v0YGlC4GHN2jz5EZKXPtNl4m/POYgS4UfpzQDPOytfwumYwpP
+	K1Q8BlCAtoqoncZTn9bO43icVSZgnfaCMzm189q0Smzdr6UurYnzYNqEbH/ajrhXxg6l1rP94PJ
+	6cU+EWwFP37JVDEqvEaBYskG+ddfk7dT1tGF4IF4gSlkha8MSwTQhCPH8Uwfa+B4Bl3M5fo8XN4
+	pMuQs4qqAqW4itlHDURdxskX+af4cD2RbdVZ4prvGtmidNhpBNAmjbJJBTm1OrH+cfaVB9hOLlr
+	0VPfGKH3hKA4WuYef4HDO5WqwMLKmq7B3jrsRfXOpS9DZz8iJesjhOfjsoad9f2QAfH4KDgZn63
+	j+LsyN3C3xx6X6/DAuWljfLMb4t4vbbpZ2GflRhe3wgP7or14ju5/EI2NX4tZrMskYbgc8LfXdd
+	J3F46Gxz+WlSve7z/2REbqlz3OOCe61UiUYOy4ovRN5o0Uk=
+X-Received: by 2002:a17:902:ecca:b0:2f5:96ef:d09 with SMTP id d9443c01a7336-2f596ef0e16mr4208685ad.4.1797665953254;
+        Fri, 18 Dec 2026 23:39:13 -0800 (PST)
 Received: from [127.0.1.1] ([121.125.115.175])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.13
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:39:16 -0800 (PST)
+        Fri, 18 Dec 2026 23:39:12 -0800 (PST)
 From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 19 Dec 2026 16:36:06 +0900
-Subject: [PATCH 1/7] drm/imagination: Sync and flush the MMU before
- releasing bind resources
+Subject: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
+Date: Sat, 19 Dec 2026 16:36:05 +0900
+Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,9 +93,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-1-fc2a400f9e83@gmail.com>
-References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
-In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOUzJmsC/zWMwQrCMBBEf6Xs2UWTQor+injIJlu7QmJJ2lAo/
+ XcTxdu8YebtkDkJZ7h1OyQukuUdK6hTB26y8ckovjLoizZKqyvOJWEJSBI9lh7nxDPSYMiPgzK
+ 98lCftRxl+1rvjx/nlV7slqZqC7KZkZKNbmqVTwGDZHf+B4y8LXAcHxpSP4WgAAAA
+X-Change-ID: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
 To: Alessio Belle <alessio.belle@imgtec.com>, 
  Luigi Santivetti <luigi.santivetti@imgtec.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -110,132 +110,93 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
 Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
- Gyeyoung Baek <gye976@gmail.com>
+ Gyeyoung Baek <gye976@gmail.com>, Jiwoo Kim <arpe1618@gmail.com>
 X-Mailer: b4 0.15.1
 
-pvr_mmu_op_context_destroy() syncs the page tables, and flushes the MMU
-for an unmap, before releasing its resources. As it is called at the
-end of pvr_vm_bind_op_fini(), this causes two problems:
+The current bind paths do not separate allocation, application and
+release; the three are mixed together. This causes the following
+problems:
 
-1. Sync outside the lock (page table UAF): the page tables are shared
-   by all threads using the same VM, so the sync must be done under
-   vm_ctx->lock. However, pvr_vm_map() drops the lock before fini().
-2. Flush after release (UAF by the GPU): if the pages are released
-   before the flush, the GPU can still reach them through its TLB.
-   However, fini() drops the GEM reference before calling destroy().
+- Bugs:
+  - pvr_vm_unmap_all() endless loop (hang): it allocates on a path that
+    cannot fail, so an allocation failure makes the unmap fail. The same
+    VA is then found again, and the loop never terminates.
+  - Three UAFs: a page table sync outside the lock, an MMU flush after
+    release, and a VA unlink before the flush. The GPU can reach freed
+    pages through its TLB.
+  - Others: a missing flush for maps that overwrite existing mappings,
+    and an unlocked GPUVA list update when a map fails.
+- No asynchronous VM_BIND: its upcoming run_job() is in the fence
+  signalling path, so it cannot allocate, release or take a dma_resv,
+  but the current apply stage is mixed with all of these.
 
-Call the sync and the flush right after exec, under the lock.
+This series moves allocation to the front and release to the end,
+leaving only the application itself in the apply stage:
+- create: does all the allocation up front.
+- apply: only updates the page tables, syncs them and flushes the MMU.
+- fini: only releases, after the flush.
 
-Calling fini() under the lock and moving destroy() to its start would
-be enough to fix both. However, the fence signalling path of the
-upcoming asynchronous VM_BIND cannot release resources and must only
-sync and flush, so split the two jobs of destroy().
+Patches 1-6 separate the mixed parts on each path, fixing the bugs
+above, and patch 7 routes every path through a single pvr_vm_bind()
+with these three stages.
 
-Fixes: ff5f643de0bf ("drm/imagination: Add GEM and VM related code")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-203589@kernel.org/
-Closes: https://lore.kernel.org/r/sashiko-outbox-203590@kernel.org/
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+- Patch 1 separates the sync and the flush from the release and moves
+  them under the lock. (two UAFs)
+- Patches 2-3 switch the GPUVM to immediate mode, so that map and unmap
+  no longer take a dma_resv. This also fixes the unlocked GPUVA list
+  update. They are taken unchanged from [2].
+- Patch 4 defers unlinking removed VAs until after the flush (UAF), and
+  flushes maps that overwrite existing mappings right away as well.
+- Patch 5 splits MMU op context init and fini from allocation.
+  (no functional change)
+- Patch 6 turns pvr_vm_unmap_all() into a single op that does not
+  allocate. (endless loop; supersedes [3])
+- Patch 7 routes every bind path through pvr_vm_bind().
+  The only userspace-visible change: VM_UNMAP returns -EINVAL instead
+  of -ENOENT for an invalid address or size.
+
+The VM_BIND ioctl, the asynchronous mode and sparse mappings will be
+sent separately on top.
+
+[1] https://lore.kernel.org/r/20261108-pvr-vm-bind-v2-0-730103d2cc9a@gmail.com
+[2] https://lore.kernel.org/r/20261011-pvr-gpuvm-immediate-v2-0-744ddc6644c3@gmail.com
+[3] https://lore.kernel.org/r/20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com
+
 ---
- drivers/gpu/drm/imagination/pvr_mmu.c | 17 ++++++-----------
- drivers/gpu/drm/imagination/pvr_mmu.h |  1 +
- drivers/gpu/drm/imagination/pvr_vm.c  | 11 +++++++++++
- 3 files changed, 18 insertions(+), 11 deletions(-)
+Changes since VM_BIND v2 [1]:
+- Drop the VM_BIND ioctl, async and sparse patches (v2 4-6/6); keep
+  only the preparatory patches.
+- New patches 1 and 4: fix the bugs Sashiko reported on v2.
+- New patches 5-6: fix the pvr_vm_unmap_all() endless loop (5 is
+  preparation); supersede [3].
+- Patch 7 (v2 3/6):
+  - Move the sync and the flush into the apply stage, under the lock.
+  - Route pvr_vm_unmap_all() through the same apply and fini too.
+  - Drop cond_resched() from the op creation loop.
+- Patches 2-3: rebased only; no logic changes; Reviewed-by tags kept.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_mmu.c b/drivers/gpu/drm/imagination/pvr_mmu.c
-index d1442515553b7..15d7ec27a9479 100644
---- a/drivers/gpu/drm/imagination/pvr_mmu.c
-+++ b/drivers/gpu/drm/imagination/pvr_mmu.c
-@@ -1998,7 +1998,7 @@ pvr_mmu_op_context_sync_partial(struct pvr_mmu_op_context *op_ctx,
-  * that subsequent calls to this function will be no-ops unless @op_ctx is
-  * otherwise updated.
-  */
--static void
-+void
- pvr_mmu_op_context_sync(struct pvr_mmu_op_context *op_ctx)
- {
- 	pvr_mmu_op_context_sync_manual(op_ctx, op_ctx->sync_level_required);
-@@ -2266,17 +2266,13 @@ pvr_page_destroy(struct pvr_mmu_op_context *op_ctx)
- /**
-  * pvr_mmu_op_context_destroy() - Destroy an MMU op context.
-  * @op_ctx: Target MMU op context.
-+ *
-+ * Only releases what the op context holds. It does not sync the page tables
-+ * or flush the MMU.
-  */
- void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx)
- {
--	const bool flush_caches =
--		op_ctx->sync_level_required != PVR_MMU_SYNC_LEVEL_NONE;
--
--	pvr_mmu_op_context_sync(op_ctx);
--
--	/* Unmaps should be flushed immediately. Map flushes can be deferred. */
--	if (flush_caches && !op_ctx->map.sgt)
--		pvr_mmu_flush_exec(op_ctx->mmu_ctx->pvr_dev, true);
-+	WARN_ON(op_ctx->sync_level_required != PVR_MMU_SYNC_LEVEL_NONE);
- 
- 	while (op_ctx->map.l0_prealloc_tables) {
- 		struct pvr_page_table_l0 *tmp = op_ctx->map.l0_prealloc_tables;
-@@ -2602,8 +2598,7 @@ int pvr_mmu_map(struct pvr_mmu_op_context *op_ctx, u64 size, u64 flags,
- 			break;
- 
- 		/*
--		 * Flag the L0 page table as requiring a flush when the MMU op
--		 * context is destroyed.
-+		 * Mark the L0 table for sync before releasing the context.
- 		 */
- 		pvr_mmu_op_context_require_sync(op_ctx, PVR_MMU_SYNC_LEVEL_0);
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_mmu.h b/drivers/gpu/drm/imagination/pvr_mmu.h
-index ddf175eb5f943..73475578515b8 100644
---- a/drivers/gpu/drm/imagination/pvr_mmu.h
-+++ b/drivers/gpu/drm/imagination/pvr_mmu.h
-@@ -97,6 +97,7 @@ void pvr_mmu_context_destroy(struct pvr_mmu_context *ctx);
- dma_addr_t pvr_mmu_get_root_table_dma_addr(struct pvr_mmu_context *ctx);
- 
- void pvr_mmu_op_context_destroy(struct pvr_mmu_op_context *op_ctx);
-+void pvr_mmu_op_context_sync(struct pvr_mmu_op_context *op_ctx);
- struct pvr_mmu_op_context *
- pvr_mmu_op_context_create(struct pvr_mmu_context *ctx,
- 			  struct sg_table *sgt, u64 device_addr, u64 sgt_offset, u64 size);
-diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
-index 7b9701466c1fd..7640867ed276a 100644
---- a/drivers/gpu/drm/imagination/pvr_vm.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm.c
-@@ -212,6 +212,15 @@ static int pvr_vm_bind_op_exec(struct pvr_vm_bind_op *bind_op)
- 	return -EINVAL;
- }
- 
-+static void pvr_vm_bind_op_sync(struct pvr_vm_bind_op *op)
-+{
-+	pvr_mmu_op_context_sync(op->mmu_op_ctx);
-+
-+	/* Unmaps should be flushed immediately. Map flushes can be deferred. */
-+	if (op->type == PVR_VM_BIND_TYPE_UNMAP)
-+		pvr_mmu_flush_exec(op->vm_ctx->pvr_dev, true);
-+}
-+
- static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
- {
- 	drm_gpuvm_bo_put(bind_op->gpuvm_bo);
-@@ -733,6 +742,7 @@ pvr_vm_map(struct pvr_vm_context *vm_ctx, struct pvr_gem_object *pvr_obj,
- 		goto err_cleanup;
- 
- 	err = pvr_vm_bind_op_exec(&bind_op);
-+	pvr_vm_bind_op_sync(&bind_op);
- 
- 	drm_gpuvm_exec_unlock(&vm_exec);
- 
-@@ -789,6 +799,7 @@ pvr_vm_unmap_obj_locked(struct pvr_vm_context *vm_ctx,
- 		goto err_cleanup;
- 
- 	err = pvr_vm_bind_op_exec(&bind_op);
-+	pvr_vm_bind_op_sync(&bind_op);
- 
- 	drm_gpuvm_exec_unlock(&vm_exec);
- 
+---
+Gyeyoung Baek (7):
+      drm/imagination: Sync and flush the MMU before releasing bind resources
+      drm/imagination: Switch the GPUVM to immediate mode
+      drm/imagination: Stop locking reservations around map and unmap
+      drm/imagination: Fix UAF of removed VAs before the MMU flush
+      drm/imagination: Split MMU op context init and fini from allocation
+      drm/imagination: Fix pvr_vm_unmap_all() hang on unmap failure
+      drm/imagination: Route map and unmap through pvr_vm_bind()
 
--- 
-2.43.0
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |   6 +-
+ drivers/gpu/drm/imagination/pvr_mmu.c      | 165 +++--------
+ drivers/gpu/drm/imagination/pvr_mmu.h      | 123 +++++++-
+ drivers/gpu/drm/imagination/pvr_vm.c       | 447 ++++++++++++++++-------------
+ drivers/gpu/drm/imagination/pvr_vm.h       |  46 ++-
+ 6 files changed, 455 insertions(+), 338 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
 
