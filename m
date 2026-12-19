@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797676313;
-	b=v48JXKjIGgu1ALc4t1gz71FOyW4I6vCBY4X5kggm2RJo6F+Bc4G/lRz/Se1gJ+lYgq9B
-	 GN25NT43oCOykhf1cFY1DVxQIS+5cVof9MSS1WRMHzK8gdajlyzlQOhejd+udyScXCkBj
-	 DNS9itBYN1dmHslIbMfvYPvM4sCVi/AcRpmNQBDuj0iP+Tc8+ZGRSYzpDJPsgoGe31pE2
-	 1nSQ2solHqWzcbMroBfu9qAqmgHmw+59/vW4ljBmZO+clvjjxfwuu1MxHwCZWmmbYmjZp
-	 5FY0rFX/gPkA5+eP7jJST0UGrnEHp0358xn1TonJ92zHFvFh3ddx4jheKwVVVCKyRng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797676313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CLXjBWww9PHcEWYukd+CHZsI3llIPgf6ow6VftQKm2Q=;
-	b=A9LCeYesLRGrTSDwPS45xpIwpkzuOTq+dyvzD0zgGJkw2KTWtXeo9eh615mc3pUQ9+uo
-	 vUrT7z7CBfP7qzrjkeWfRnD/FJ1y8GPQr0k7zAGHGKrkTM83b2sZvAKSZjcUVM6faQt3O
-	 jRqgWJ+yaqdi7OiI4zwryG3dfGNPjs5O68K/dM6NPHbT9tA2MfonEgEegnTQ2GlIddT3o
-	 24q1JttZGrRm6rOYp5yQHrYdARoCrXDHPxZK0O+yq8MqZ05QQCT1yPlgwUoO6AlRS9Xov
-	 tdvzVkuAdDzvrg0HepEeLNk6Ms46sfXzERdX0cd/TBUk9cNZo2T6Ok5x5I8TgYQ877A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjc7dd7g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797676354;
+	b=KXI+Eeh7ecjFVySnxim3tFpMjFry7TW3WfjcoRZd/hUgvPQkQsShJm54dGZpUVCAf0Ta
+	 dpAd1VzXjRHQNAmrHmG4wie6lxV79//fbBQ4Z8f1ch1UlpEYQDmdrNTcJJNXOYmQqsNSY
+	 UcoJeKzfrg8S8KLifV06jlB5KlY2EUn2vuf25esgDLkvsgO32TsA6A5l75eH/ytRxdyQj
+	 YXo8eUnTlVhcw2ly3jpQXK5HLLkvc9PUfySZP38QfPAf0am6PAN6pNoJMS4/cZ6TSZyZd
+	 9cEkqgppEoTOxaRl43HkeQHs1+yFdUAazap6HqURfKOx8GKnSeTTxFdAzRCSKOYjekA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676354;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=Im9r9HTvRvP/3qGsLEsTUAiJBgmLRqZCNybxlW4VkJM=;
+	b=zX2OU/gGtF4XojP6NsVPHUtWK8cTENXJl1vLdeTn7k7oPVLWvqgPiELt+Bh5tD8gip5C
+	 CM7JybzbPcklzvCaNWsscNIXzesY2FG1MxTfSA7wWtHxgEnmLpLDYiGQzLlNBNA5/gBKR
+	 tT5YiiJVpOcnmZtIJ0bWg3eeYI4H58E+5sYw4mB3OwiwGIJ+vmd2nujnaixjfOy0bq0dT
+	 KaHx0RBOgZsZVqy0TgD0/V7Ia4SKtjCrMa+zEoPWqXU7anNs3/4OlADWEmA+VIr774Cl6
+	 tlb8fH1BkPKMtDfA52aVsaulzAYG9f6AAPXaS0Gwbg69N951xCpZ3HYlutexyJ5av3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UKs2VhC/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4956606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4956606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3918606A32F;
+	Sat, 19 Dec 2026 10:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjc7dd7g
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so3166204a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:31:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797676311; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XDhwZ8XROJHfx/j8qD1Ws0eFyJVSEUIyNMalERt2kvsSIWY7IBwtuzKONflmD74i7Y
-         5hzVOCLrrIhcUBUBELQ60V/gyqg0vpceeQTxI23b7LEO+g5aFtPj2mFQzRTtCFvFkOAs
-         SuAExT8575XSChH8tEt3DB30LSp22KE0efWg9BO2dPv5lbLCAeqQG9eefikr/a7b32BH
-         RJHTRInWMY9DHxUDypU3hpHXDZYrLZcWwgOqWgGzbEFqh6AgFtC25M8OGE0iopoGgddS
-         EQyDrFdIrcnvJefLnxO/LwraY/mhtFhrnNerexf0hBXfPbyzs/K9em2q6N0K2rl3IcXx
-         MrEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CLXjBWww9PHcEWYukd+CHZsI3llIPgf6ow6VftQKm2Q=;
-        fh=qbaVAT6JmLj20VNpG8dM6iv/sb0m/aIXPrbNGrm9lYA=;
-        b=Gj8Yd6OnmzMHMopN1n0DcD7zzYefQEZXAcF3QlcPp1Ae60QzQjjKfukN6Ne7/9BFcq
-         HVmIB2zlVO55rqjnN8sHlTo1Xb/bl9ixUfFmrMquYHCCxuFEBqNn2F+E+foIGYaMNnsx
-         erWR0SXVcF374qIJB8F6xGSWnMeuMKXpSHynqQKE5IX2XK5Zmv63HI7bi/x3VJ4iQi+N
-         4mC5U3xKr41tFPYhrqhBW0YxQALRAWvzKrVWbEpElqq+uggZbWOk8deTjBtdykFcaM5J
-         7J/R0JsWF46E4XcHzQVXq0v+bq6IOH7T7OOeeT5/vyMnEDYWBbTHZA1BNTdVSkHwIpmp
-         DcbQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797676311; x=1798281111; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CLXjBWww9PHcEWYukd+CHZsI3llIPgf6ow6VftQKm2Q=;
-        b=xjc7dd7g1+JfC5HHO57b1l9IOYDXIKCLXJ9NfuuRiA8oFNfedWi5ATvfGHcUN4fvA1
-         mRJipkCInVwBiJSoflz6qb6D12kR2+fwvUh4OmELvN+R9LeCbCPDJ9Xb6mIedsPCRwuu
-         WhLWOBEJpp9AFPOjOPhLRQDvS5o/+xjkrmqgpRzj0+638hA10bkoGB4rUhyI007tvkxt
-         OlnaRpAt5xbxt5tvQMUSgd4Get4iGUwnOiFbxGj2HMOfUDvQMFIgSx0XxNG8q4p46I2F
-         9Fo4PVlr86nXoxjLude2IMPJIH7OvCxMk5R2xZsnXao5u684xuG1u9fhBf+rGnceTz/3
-         kTnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797676311; x=1798281111;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CLXjBWww9PHcEWYukd+CHZsI3llIPgf6ow6VftQKm2Q=;
-        b=wn2XrOMF+yJLsNFrgsYjyKg3b9GGD5usAwPduNhYEKU/PF/FjzRUZenK4W5mIlll6A
-         NVh4AMnxClGbNwZIDjuZO108vNyZH0t4N4hdQn4rpgnVzZcd8/1Ui1cGUMRcJN4uzuXk
-         jAbgw2RiMnqnNIVhPdmz/zc2lrNIXFnIc+N+kQ4aRoeO0NoY/byKDbqrMdGljyqlJ8sq
-         h5JttVptPPF867bUWZpMCZEw7ens4Lt0R5EBrwBk+6+tWeL2L35JLRWpkJos9E1wx/PL
-         hDrH0jhPsc6Sfvm1VJLorn3gq5twtw0Qu/msB3f2PJZQFvZWuMJtXFSa2mTYoqM8+W8N
-         IXzA==
-X-Forwarded-Encrypted: i=1; AL+hErFEuKHlGM9QStR8S9LHJZW7nmOvzoSA2Duo0YtGfEVxHUn4SpqUwKxTKSF8pO2vZvr8wssn+Bcst43mJ+w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFi9lhCpmYAmtGi/Oc9qo2dIPxJvjYLdKKPEWHL++6EDMZfcVh0
-	Fyp6kbsxJHKMKp2Y1Awh6aGg5mdWRU+CC8t3nkmuw7AhdOQRZAIpv1rpzEqykwAbw9lMhIfCn+o
-	BH2Y8xIvDIJgRx75GQ+v3UBV31ZbABaI=
-X-Gm-Gg: AZFdTZfly1+Dwf9aLRqhmBi0JKMH4UIa+4zT7LUZNL3ZDkRke6g1M2pjxwCczJxyUiC
-	anxsGakDVhQpppMhcYb6Q57SBMJd/46UiLsBDAi2FglGRkYxkug6rMcgQqwrg7bzTUHE2N0255o
-	uOODu6fNKZxShoIJN2t8y/KefKO1eoNtynJBnaT10V/WZmBfh5S4STeVYMFmuV4TcQscpKKVHV2
-	mbsRJCKfLEHa+tb0FMLy1Q+Uxj1nekdBPe8SoSvJwrXrBABGmzFxx3QyIW9WPTDZ0LjWnsKQs/8
-	ML9gPcoL1rU7LyVIFHofQj1oASKAGAjPhxN4VEC+TLkFKkshMb6oqrbWpv7Ylq4o8PdQRlBOsIH
-	xAjQOVLbEohsijOma4IdGafWnt+wz7qKe/+xGD0Mhh3CEd1FJbXBUPd1cOwWhS1jl9XeQd023uS
-	0g7BRM1kHgbaEyg2s=
-X-Received: by 2002:a05:6402:4143:b0:6b7:cb04:7370 with SMTP id
- 4fb4d7f45d1cf-6ce6459088bmr502189a12.12.1797676311035; Sat, 19 Dec 2026
- 02:31:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKs2VhC/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A951F000D9;
+	Sat, 19 Dec 2026 10:32:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797676354;
+	bh=Im9r9HTvRvP/3qGsLEsTUAiJBgmLRqZCNybxlW4VkJM=;
+	h=Date:From:To:Cc:Subject;
+	b=UKs2VhC/igO4lO+3IDJtn7Uf3ekNNGvd11qhYXNepZwG6VYPxs9gfQvHN5pIA8X2g
+	 ZqvEfOKprBGsl+AX7nFiiP1+KnXmApqKamIlE4SynSS6M7Sb2ZqJ9i3WMEM7St7Fj5
+	 S/4tSP18xvzpc0zhJMcSsuwhExXqd2viiMEc3EfWvvrc4BNWlY2r45N5MJ6wAGzNe5
+	 n3aALmn0CISv8k94Ucg2LiapFfyq10poSIa3G84KzGP4uMcDucr3AQBlenZMSYPW1q
+	 tKeqwJoy/rrl21u8gDLAcuQhA582TyxiNhoJH/Ckc0wyvpAg8qHHtgM3lLN8Ujhs1U
+	 83EDWAObTWb7w==
+Date: Sat, 19 Dec 2026 11:32:28 +0100
+From: Ingo Molnar <mingo@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>
+Subject: [GIT PULL] Performance events updates for v7.5
+Message-ID: <ayZdPLfnzsOB_tVM@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,67 +61,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-3-96b0ddbee4fc@bacik.io>
-In-Reply-To: <20261217-b4-ovl-fixes-v1-3-96b0ddbee4fc@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 19 Dec 2026 11:31:40 +0100
-X-Gm-Features: Aa3M54riyJa6ns9Q89oLmsO6GGxEc65RQPlZ1n25XIEpVGvnrsDfh5siJhzBf68
-Message-ID: <CAOQ4uxjtjnynGb_VjTOYb+U+eFmCcz40Trg88mJ+t7BfBWJyuw@mail.gmail.com>
-Subject: Re: [PATCH 3/5] ovl: don't check permission for readdir's own lookup
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, NeilBrown <neil@brown.name>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Thu, Dec 17, 2026 at 9:24=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> On an idmapped mount, a directory listing can fail with -EACCES.  In a
-> merged directory it can also leave out files.
->
-> ovl_cache_update() looks up some of the entries to get their inode number=
-.
-> It does that with the mounter's credentials, but lookup_one() checks the
-> search permission on the directory with the idmap of the reader's mount.
-> That idmap says nothing about what the mounter can look up.  So the looku=
-p
-> can fail although nothing is wrong.  In a merged directory the entry is
-> then hidden in the readdir cache, for everybody who has the directory ope=
-n.
->
-> Fix by using lookup_noperm().  The reader doesn't get the dentry, and if =
-it
-> isn't cached ovl_lookup() still checks the mounter on the layers.
->
-> Fixes: adedb6a00a1e ("ovl: allow idmapping overlay mounts")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
+Linus,
 
-Thanks for the patch!
+Please pull the latest perf/core Git tree from:
 
-I staged it, but please followup with a regression test, suggesting
-TEST_F(idmapped_overlay, readdir) in idmapped_mounts sefltest.
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git perf-core-2026-12-19
 
-Thanks,
-Amir.
+for you to fetch changes up to d3d51ef346fbc48a34b08a2e551a1fcb0bff7a52:
 
->  fs/overlayfs/readdir.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
-> index e15a3fcb256df..f7ad63c92582f 100644
-> --- a/fs/overlayfs/readdir.c
-> +++ b/fs/overlayfs/readdir.c
-> @@ -598,7 +598,7 @@ static int ovl_cache_update(const struct path *path, =
-struct ovl_cache_entry *p,
->                 }
->         }
->         /* This checks also for xwhiteouts */
-> -       this =3D lookup_one(mnt_idmap(path->mnt), &QSTR_LEN(p->name, p->l=
-en), dir);
-> +       this =3D lookup_noperm(&QSTR_LEN(p->name, p->len), dir);
->         if (IS_ERR_OR_NULL(this) || !this->d_inode) {
->                 /* Mark a stale entry */
->                 p->is_whiteout =3D true;
->
->
+Performance events updates:
+
+x86 PMU drivers:
+
+ - Improve and fix x86 LBR sampling support, most of them related
+   to BPF LBR snapshotting support. (Dapeng Mi)
+
+ - Improve and fix the Intel uncore PMU driver: several functional
+   bugs, counter clobbering and register truncation bugs across multiple
+   server platforms are fixed. (Zide Chen)
+
+ - Add Add Granite Rapids uncore CMS PMU support (Zide Chen)
+
+Core:
+
+ - Add PERF_EVENT_STATE_ON to fix filtered event enabled time,
+   and add filtered event enabled time tests to 'perf test event-times'
+   (Ian Rogers)
+
+ - Convert perf_mux_hrtimer_restart() to use guard (Peter Zijlstra)
+
+Misc fixes, updates and cleanups by Peter Zijlstra, Ingo Molnar,
+Sandipan Das, Shrikanth Hegde, Thorsten Blum and Usama Arif.
+
+ Thanks,
+
+	Ingo
+
+------------------>
+Dapeng Mi (23):
+      perf/x86: Disable LBR if x86_pmu.lbr_nr exceeds MAX_LBR_ENTRIES
+      perf/x86/intel: Validate LBR XSAVE state before updating LBR stack
+      perf/x86/intel: Limit branch snapshots to valid entries
+      perf/x86: Add lbr_enabled to track LBR state
+      perf/x86/amd: Avoid re-enabling PMU and LBR for BPF when disabled
+      perf/x86/intel: Add helper to enable PMU without LBR
+      perf/x86/intel: Avoid re-enabling PMU and LBR for BPF when disabled
+      perf/x86/intel: Keep LBR frozen throughout PMI handling
+      perf: Add counted-bounds tracking for perf_branch_stack
+      perf/x86/intel: Allow LBR read helpers to operate on explicit stacks
+      perf/x86/intel: Use a dedicated LBR stack for BPF snapshotting
+      perf/x86/intel: Always snapshot live hardware LBR state for BPF
+      perf/x86/intel: Account lbr_pebs_users for arch-PEBS events
+      perf/x86/intel: Set PERF_EV_CAP_SIBLING for pure branch counter events
+      perf/x86/intel: Account LBR user counts for pure branch counter events
+      perf/x86/intel: Refresh LBR stack for non-PEBS LBR events when needed
+      perf/x86/intel: Fix draining of un-overflowed PEBS buffer in PMI handler
+      perf/x86/intel: Drain PEBS buffer for branch events with PEBS LBR users
+      perf/x86/intel: Clear raw LBR counters in the LBR stack
+      perf/x86/intel: Refresh LBR stack for LBR counter events in PMI handler
+      perf/x86/intel: Pass LBR stack size into intel_pmu_store_lbr()
+      perf/core: Don't mutate shared branch stack depth
+      perf/x86/intel: Fix incorrect PERF_METRICS overflow bit clearing
+
+Ian Rogers (2):
+      perf/core: Add PERF_EVENT_STATE_ON to fix filtered event enabled time
+      perf test: Add filtered event enabled time tests to event-times
+
+Ingo Molnar (2):
+      perf/core: Standardize 'struct perf_sample_data' variable names as 'sample'
+      perf/core: Document __uninitialized uses for perf_sample_data as an optimization
+
+Peter Zijlstra (3):
+      perf/core: Remove superfluous argument from __perf_mux_hrtimer_init()
+      perf/core: Convert perf_mux_hrtimer_restart() to use guard
+      perf/x86: Mark perf_sample_data __uninitialized
+
+Sandipan Das (1):
+      perf/x86/amd/lbr: Limit branch snapshots to valid entries
+
+Shrikanth Hegde (1):
+      perf: Use cpumask_intersects where applicable
+
+Thorsten Blum (1):
+      perf/x86/intel/uncore: Use sysfs_emit() in uncore_event_show()
+
+Usama Arif (1):
+      perf/core: Don't zero perf_sample_data
+
+Zide Chen (14):
+      perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
+      perf/x86/intel/uncore: Fix PCU filter band mask calculation
+      perf/x86/intel/uncore: Fix ICX UPI and M3UPI box control offset
+      perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag
+      perf/x86/intel/uncore: Fix DMR MMIO counter control stride
+      perf/x86/intel/uncore: Drop spr_uncore_mmio_ops for generic MMIO
+      perf/x86/intel/uncore: Fix SPR/EMR/GNR/SRF IMC and HBM event formats
+      perf/x86/intel/uncore: Program upper dword in generic ops
+      perf/x86/intel/uncore: Drop spr_uncore_pci_ops for generic PCI
+      perf/x86/intel/uncore: Drop redundant SPR_UNCORE_PCI_COMMON_FORMAT()
+      perf/x86/intel/uncore: Fix SKX/SNR/ICX PCI extended umask truncation
+      perf/x86/intel/uncore: Program SNR PCIe3 upper filter before enable
+      perf/x86/intel/uncore: Consolidate SKX, SNR and ICX PCI uncore ops
+      perf/x86/intel/uncore: Fix DMR IMC threshold field
+
+
+ arch/powerpc/perf/core-book3s.c          |  47 +-
+ arch/x86/events/amd/brs.c                |   7 +-
+ arch/x86/events/amd/core.c               |  27 +-
+ arch/x86/events/amd/ibs.c                |   2 +-
+ arch/x86/events/amd/lbr.c                |  48 +-
+ arch/x86/events/core.c                   |  10 +-
+ arch/x86/events/intel/core.c             | 233 +++++++--
+ arch/x86/events/intel/ds.c               |  35 +-
+ arch/x86/events/intel/knc.c              |   2 +-
+ arch/x86/events/intel/lbr.c              | 169 +++---
+ arch/x86/events/intel/p4.c               |   2 +-
+ arch/x86/events/intel/uncore.c           |   3 +-
+ arch/x86/events/intel/uncore.h           |  51 +-
+ arch/x86/events/intel/uncore_discovery.c |  44 +-
+ arch/x86/events/intel/uncore_discovery.h |  10 +-
+ arch/x86/events/intel/uncore_snbep.c     | 304 +++++------
+ arch/x86/events/perf_event.h             |  52 +-
+ arch/x86/events/zhaoxin/core.c           |   2 +-
+ arch/x86/include/asm/perf_event.h        |   1 +
+ drivers/perf/arm_brbe.c                  |   5 +
+ include/linux/perf_event.h               |  78 ++-
+ kernel/events/core.c                     | 250 +++++----
+ kernel/trace/bpf_trace.c                 |   6 +-
+ tools/perf/tests/event-times.c           | 855 ++++++++++++++++++++++++++++++-
+ tools/perf/util/affinity.c               | 102 ++--
+ tools/perf/util/affinity.h               |   5 +-
+ 26 files changed, 1800 insertions(+), 550 deletions(-)
