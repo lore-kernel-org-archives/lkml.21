@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721936;
-	b=UrhwAwyC9HS+Q0sDyBmzV+AuZBfZx3fYX12dwGKpJxygOH+Snues3aZPMleU2dA4wWoy
-	 qLCIdykkMjkupQYBN4vqOkR1OoyPAohbW4Uen0Bm8dfwWxzmBwtSfU/vWzLG1gxDaX6jz
-	 Ux4pXHMN16chaA+3KClhqRA1bN6/U97/dpSV6rgYBgdP69wMLURDxNhPiX48NJriIDP6h
-	 Mlkcp6KzIPGqNIMSdlYrG4hD6TCeQMsThQoEjIUwgswLxaB6Z10KScwJBL0WINwf3TTS/
-	 4jvYmGzIjXVDypBRLB3Ei3tWKHu7+7USjgUHn0JjzXFy+g5cTmYP/5nTuL9U2zTZGdA==
+	t=1797722003;
+	b=CiS7X6jXYK3nl9DHISmmDW5EAaSEduikqCfrPNozChJEwl3RzYxF5ftIbePLtGLfMr8Y
+	 MAKLmpy5qsNS6ygfTS9Rnou3FCfVbuNat/55e2ZHSwLTne+GcME9i7M2YAyk23ccUf3bt
+	 Hq0/CioN1Rnhs76VEwdOLNMjQGJdeRkgixV4AP33rFg8fkLlAs85VFEMY5o5c+ii219Ot
+	 hWz8ZU99oqicfQ72hWt22SqSwNlrh54r/hRadBOtHhydEJFFVVyVSRkyk9gXhG3nVJD8e
+	 7wzu+azFZpIEPx2C/qovdtsc36uGnkNDcrLP+hj4avZueIjJ8dzp2ROA6qotXs9OZcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721936;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
-	b=XsuCeap1HjXMs9d+QLazn9sJa91i2+Ew1qdyXkFSpydocS/qmLKJToPq05X9ogpgX9Ji
-	 woLWncrrXGxp9I4bbwl+OKdTyJ3BP5gBX/wZTIjd/HnxKodV6F56hnz2Isevl9MFhZAhq
-	 oeBj/pYobEhQqzSPzdk0vD2QyhNiljl5PKoWrYWs6426JTjDq7nNNB6iCHCp12WORAoSy
-	 /era4gHBkuauQVwIS/B2m94wdc3h3xOXWP/0EJ8BBoIgSMHz3w0NmihUE/TTaCagh2WBi
-	 y5QDbyd14CTCBFOzx6erI21Q25QHoaX60N7ibsKFC5m6dFgzHuKiQWVtwysTvJ2B3Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722003;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=MqdCTlrJu4cd7BgQPozgrzUBnah6PwBRRIC40QvOFAY=;
+	b=AUQrGYRp+CGXU7Ae660GIBR0z3kK7g6KnMIp37TCm9Km4uxG/XZlLWyNytobO3ieoMaE
+	 o8yFunoKB6tXDBQditq9glnK0hD4qpDi6DZX2IulM1i0rRERVxnnhRkpEIk1qg+db+S2Z
+	 gh2DoXnRDNvkIz1ollQ1l8z08vXjH49CunZOARUt9y2yjb0jxnMGPkyXfzIEosUz+hUNP
+	 kAR8rXe5ZBCNDkYu4IEtyk3q6rjoSUxFNVKh0aPxLkGv98MGgMnoLQA3tChVihX4RcqaK
+	 6CrFGEnG6txuK/ziC54DlilJwBQCdpGKdkIqxDzJAIqcBODqYCmUBbZ2q6mAarnJ7hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=1wt.eu;
+	spf=pass smtp.mailfrom=1wt.eu;
+	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=U0DMomE3;
+	arc=none smtp.remote-ip=51.159.59.229
+Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41D3606A32F;
-	Sat, 19 Dec 2026 23:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A74A606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:13:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A74A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B131F000D9;
-	Sat, 19 Dec 2026 23:12:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721936;
-	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=cqyJ64lK2y8YlGtnvCLD9Ap+ovhP4VwB/ahNI97q137srR7+7yQz/sDUNHFJeDzLv
-	 n30PgVhtNwL0db6vpb9o/id4xmUHpZ5FABU43FM7cmxLjFA/lRVsv1L4tp7ydo3JbJ
-	 q1YvjIoG92Jq8wLoyBcsVXqydPxxpKDy/Qfg2FPbuUij+ayr5HMHNHG+XgVGVODsRq
-	 qwininMWm+NCRw++6ZrRJNXfF+ZGbPL9/1MpdfSnHN2AAEilMEuBMoLTQ0o1WnTLI5
-	 X0eFLkw/oRWZgrWTf9XLRXs3MP0Ju9SLBE3OglaAZANgopwVnx6DzAQcB1Yp2pryf0
-	 UYrgnYBohSwew==
-Date: Sat, 19 Dec 2026 15:12:15 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Cc: vjardin@free.fr, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Donald Hunter <donald.hunter@gmail.com>, Nicolas
- Dichtel <nicolas.dichtel@6wind.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?B?QXNiasO4cm4=?= Sloth =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn
- <willemb@google.com>
-Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Message-ID: <20261219151215.0591f141@kernel.org>
-In-Reply-To: <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
-References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
-	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=U0DMomE3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
+	t=1797722000; bh=MqdCTlrJu4cd7BgQPozgrzUBnah6PwBRRIC40QvOFAY=;
+	h=From:Message-ID:From;
+	b=U0DMomE313xA0IMpXxYgcpKc1cgOcnFH+j5wN+KRzGSnCyk4ATN4BUhZPaojFybeu
+	 qt4L7OA4pqpBfcyF7ivosnGv8gqNh1ejocojIEnmQdqDAL1bzkVuPTH3Ajy7l0G1dj
+	 0JE/fOGhYbtpEXMEtZ8NIklpgikuP3/UElyNg9u8=
+Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
+	by mta1.formilux.org (Postfix) with ESMTP id 78D55C06AB;
+	Sun, 20 Dec 2026 00:13:20 +0100 (CET)
+Date: Sun, 20 Dec 2026 00:13:20 +0100
+From: Willy Tarreau <w@1wt.eu>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] selftests/nolibc/test_malloc: always free array3
+Message-ID: <aycPkJCAJNgfbvPu@1wt.eu>
+References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
+ <20261219-nolibc-test-resource-leaks-v1-1-8152e297c9ab@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,91 +59,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261219-nolibc-test-resource-leaks-v1-1-8152e297c9ab@weissschuh.net>
 
-On Wed, 16 Dec 2026 10:00:31 +0100 Vincent Jardin via B4 Relay wrote:
-> From: Vincent Jardin <vjardin@free.fr>
+On Sat, Dec 19, 2026 at 11:28:02PM +0100, Thomas Weiﬂschuh wrote:
+> One error path missed freeing the array3 allocation.
 > 
-> LISP (RFC 9300) carries the packets sent to an endpoint identifier
-> (EID) over UDP, to a routing locator (RLOC) of the site of that EID.
-> An EID prefix and its RLOCs are a mapping, which the LISP control
-> plane (RFC 9301) provides.
+> Fix this.
 > 
-> The data plane of a LISP router (xTR) is a tunnel device. It sends
-> IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
-> 
-> A mapping is a route. The kernel takes the RLOC of a packet from its
-> tunnel metadata, which the lightweight tunnel encapsulation of the
-> route or of its nexthop provides:
->   "encap ip" for an IPv4 RLOC
->   "encap ip6" for an IPv6 one
-> whatever the family of the EID prefix.
-> 
-> Example:
->   ip link add lisp101 type lisp id 101 local 192.0.2.1
->   ip link set lisp101 master site up
->   ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
->   ip route add 10.2.0.0/24 vrf site nhid 1
->   ip -6 route add 2001:db8:2::/48 vrf site nhid 1
-> 
-> The kernel has no map-cache and it does not resolve anything: it holds
-> no state that the packets of a host create. The routes and the nexthops
-> come from a control plane, in user space, as those of any other routing
-> protocol. A packet without RLOC ends up dropped.
-
-It'd be great to get a review here from someone with routing know-how.
-Perhaps FRR people since you mentioned FRR in the cover letter?
-
-Is there interest in deploying LISP on Linux?
-
-> A remote site is a nexthop, shared by its EID prefixes.
-> 
-> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> Fixes: e70a7bb57559 ("selftests/nolibc: test the memory allocator")
+> Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
 > ---
->  MAINTAINERS                  |    6 +
->  drivers/net/Kconfig          |   19 +
->  drivers/net/Makefile         |    1 +
->  drivers/net/lisp.c           | 1141 ++++++++++++++++++++++++++++++++++++++++++
->  include/uapi/linux/if_link.h |   12 +
->  5 files changed, 1179 insertions(+)
+>  tools/testing/selftests/nolibc/nolibc-test.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 0675dbf094ac..2f3f48cacded 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -15505,6 +15505,12 @@ F:	Documentation/misc-devices/lis3lv02d.rst
->  F:	drivers/misc/lis3lv02d/
->  F:	drivers/platform/x86/hp/hp_accel.c
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index a924d53260fd..249a4e210cb7 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -1990,9 +1990,12 @@ int test_malloc(void)
+>  	free(array2);
 >  
-> +LISP DATA PLANE DRIVER
-> +M:	Vincent Jardin <vjardin@free.fr>
-> +L:	netdev@vger.kernel.org
-> +S:	Maintained
-> +F:	drivers/net/lisp.c
+>  	/* The contents must be contiguous now. */
+> -	for (idx = 0; idx < sz_array3; idx++)
+> -		if (array3[idx] != (int)idx)
+> +	for (idx = 0; idx < sz_array3; idx++) {
+> +		if (array3[idx] != (int)idx) {
+> +			free(array3);
+>  			return 6;
+> +		}
+> +	}
+>  
+>  	free(array3);
+>  	return 0;
 
-All the files you create are yours. At a glance you missed
-selftests and docs.
+Indeed. While leaks in a test program are no big deal, it's better to
+address them if they trip on reviews, and it also helps contributors
+figure whether they added the leak themselves or if it was already
+there.
 
-> +static int lisp_open(struct net_device *dev)
-> +{
-> +	struct lisp_dev *lisp = netdev_priv(dev);
-> +	struct lisp_sock *ls = NULL, *new = NULL;
-> +	struct lisp_sock *iter;
-> +	struct lisp_net *ln;
-> +	int ifindex;
-> +	int err;
-> +
-> +	ifindex = lisp_l3mdev(lisp);
-> +
-> +	if (!poll_state_synchronize_rcu(lisp->rcu_state))
-> +		synchronize_net();
-
-You(r LLM) seem to be using advance RCU APIs for no good reason.
-Please don't over-engineer (or explain why you needs this and no
-other tunnel does).
-
-> +	lisp->key.l3mdev = ifindex;
-> +
--- 
-pw-bot: cr
+Reviewed-by: Willy Tarreau <w@1wt.eu>
+ 
+thanks!
+willy
