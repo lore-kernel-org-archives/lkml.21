@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687784;
-	b=YiZQ6a4oxwCCT1TbtR94wSDLF8Cv0+vzrPhy6Vxxopjw2YrPcKcnkHkDmL2lmGgrIXss
-	 3PgWiOwpN+twQE1BvLXEYObDILL0xRmWWf0ZpMDcYQratW13fw+2QKH1hBeu8pmwL2G9A
-	 2WBUbc/gjYlLkeYQ08TeWg2twQVAJx5N4MbY0Yy2UQxH5HgtCA/a5+BCa2pLHZkVX27Ek
-	 JSiaijrtVB7RnNrejWa5cs6fi7puDTAJRp/diMa0x+2RyNQff1S2u/PloE8ZieA1d1/XX
-	 hplrhO+ZYydfMbVBDjAf+p1QNWO3ZErkfYdOMJzuh4IJu4S8a9LI5SiXXu7Xo9zSZTg==
+	t=1797687931;
+	b=MPi9EKvlmFsI3ksuadXQM8kwec+yO+sZ0Kkf3Y1KWVRgHsJtw+mOiNtCHZVvdmzyyTY9
+	 NXOSchcR7BPQUWg8T9ph1T0FzIgz1+b4oDbmvY8amw8p2UFNvWiq8zPO+uBXnWSwu5EgS
+	 2S5DVQuSC37+L45R0/TwKRb0EQhqrAaS3AgITzosIKI3h0MWNMBY0d0tGiTXnR8p5PPnb
+	 CB/ijHXypwIdKFhaDsU+B4aCmCzXINU5uM2hTC0qXYf52pOAqBh3sZamty4TXvB2u6aQD
+	 akPi+lLulAxVVwmQuDIxrUHvWqeaFnSnwTcd5iat8NblBVy3uwSuYActi41uW+JjBaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687784;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
-	b=K3kRM/g96T8hGRQ3+lirpxfIdnYo8UTfMmBdyUhmaAuUuMbc9RXyG4RMLVx2dkoDfEf8
-	 O2Xs4n6Aq7x2MMzdw7qhxW+brrOFdiOotVaR+mgMIxk6Q4oNq8j27WTKps2Pz2n0y9rqr
-	 JnHyH+gjmIRGDBYFDnkZBmkze90nxUHL0FZotjaGSkW6ldk1SmhWY8p9ENpzAkoXGCdxM
-	 PhSxXhm3SPV1K7k/P1CkZS3eYn3jdcfL9o56L1CqKmvJi7gQMJbezS4BJEYbzoetmYRFg
-	 CuSTUpGJySh6ta/52C/gzuGSalORIVvpmz07yDHHT2YARH8Kc5MNftJ8KKURabUcTtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687931;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=pOlgWv3lQm+4beQGcTPYG9qUg/oU4/Z6XhukvXyWsgE=;
+	b=xgLGLmraxcLNXdMqEamaxRXc+WA9g6CAWGKqwRWtjNgzxqfYr2lkSQGYXchXD+GUxjIU
+	 Kp6IvyatZv1uaT9V0241e5j0H54dxpdkTNxVg4pPIdTLfaqGdzi12lIsgHsm9jChiL1tP
+	 Ywfsi3BT1QD0rhZRqHsImH9Blb2YYwfftrOIIDT/6wE58xnYDOzK/k8bCOkYQ5utV4zL3
+	 0HPPfzitK1ESW9xBHAy50yMVNklc7mBX6P20zjtmKxv4G/B8xOURd9/bmC10Nrh+XLr2w
+	 83U4JQPSHXMG4KHElc1fxTQwgL5EpemHrdvuvASrJ2NAjK1sbdXFOCFxZX0a7p5/CdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vgpu.io;
-	spf=pass smtp.mailfrom=vgpu.io;
-	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV;
-	arc=none smtp.remote-ip=185.70.43.97
-Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jY17JpET;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7346E606A32F;
-	Sat, 19 Dec 2026 13:43:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7346E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45B7606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1797687780; x=1797946980;
-	bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=CrGsgZwVE+M85pFL0XBrnTr40e53DyedGvExg6Ukqw4fCFaWrwF+Y2IQYSMDKxraw
-	 U2Lp6oEmByGi+MdrOlTLGFdK4QX0Xz88w86FPbGyEMGF8TSMh25D2jCvDLsJH7lR01
-	 G9lo5xG+bQkKQxYpFIeBfHoJAkn0HLxoI+akCqqLQNQGdTdI+0OPkKt0oL+y0h4j/L
-	 mA9PGQJOcrmHZPKnzGn/yn5mVraEJlcrOTDXct7MvzC3i6bP/tYupGWWhngvhAO4po
-	 yrBKNOu3RF1+V8mx8BUrOljwJ2hemrFSAaAD+uSIc753h5BWJ0vqvHUtmkgn8SXlzi
-	 kMFnpTFpxlOAg==
-Date: Sat, 19 Dec 2026 13:42:57 +0000
-To: Danilo Krummrich <dakr@kernel.org>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
-In-Reply-To: <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io> <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 9a794764b020868426fa3957e33c8cc87922df13
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jY17JpET
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336E31F000DB;
+	Sat, 19 Dec 2026 13:45:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797687931;
+	bh=pOlgWv3lQm+4beQGcTPYG9qUg/oU4/Z6XhukvXyWsgE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=jY17JpETKX3oDT+3JtH3nreWpm8WEct5L5sGGtoLJEBLmYB0serXPPt9rcieDopm+
+	 rm4+zodtZTJlLfmkd3Y1Sek8VPbP+0xHamf3RFP8iPhO9oSSnMqzJs9oWbDHip5W+/
+	 5KFQYFPHEtc+zjJdAMRnLu0DPxPVdn/5qw+8AG0M3UmqVHEWaBfUTMOVHQo4xKWY/1
+	 aUadFSCeMz9eyuaqbL8ktNdxXKte6qgTaJjV5e1pwO6MAuQYaJtsRSjVrgyt5kIT1J
+	 PcJTrZjtx5QpOHGVcU39JuX1QdCmQeWQD7zUGl7djB0faSboLOwSwUI0G6KSqCHKlL
+	 1VVi5+F2DAufA==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6800E198003A;
+	Sat, 19 Dec 2026 08:45:29 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Sat, 19 Dec 2026 08:45:29 -0500
+X-ME-Sender: <xms:d4oma8fWzKRKx9WROhYnqRL-hDA1dIDlHZsQDTzKbKSa8C6CqsyimQ>
+    <xme:d4oma5AQMaGRHDuXWEnbZ-iInmP5uv6kCnjxiu_RtqApUlJYv3a5SCy2BcPFpsQPV
+    c8U2mFKhlJZoljadOfTerhqtYwrBOYpzMoAk5UX6Sjd1Fek-n9U5sEH>
+X-ME-Proxy-Cause: dmFkZTE5z4juxs2abyu/9LvxsVncXKWmrC+DTD2c1Ee00zW+kQERprM0tKL/rHDovpqxzc
+    p31i5q8/tOp8eBC+Pacg25NRqqkTV92n2tYQ/7hC32H4jzhV4oDuav+y/2mStpCg2S+DMA
+    KX2Xxhk0TmZdaeSpmCTlYzwzbCb8Z+FghZF0ZjQr/EOnTFeyy0NZ72P4JolaLtjzXaDtuE
+    ght6Ug2ajU/8ZkBaOs72cVJSnsNiTMIHmvN92BRv0OO6yyQKYsuXGxXB188AoL9AZkPUF5
+    sG8jtJHbpKRWmonzbb792FoefZW0LNAdKDI7vSLWwtW4L5neqFNia6NEULAkwTiTDcQ6kw
+    4NEYUYsaVKka7OisR2pP6H41EE4csJbRQpamx+rSeaHjkft9XcYZbMwUDPuvTb9aZ/G2q5
+    VfBSlZPzmB9HeLeotBEeBra3koZQpX0piY9U4/g7EeLni1xix+N/4XOA9jfdOY5fSNtegy
+    iWBarBsUdNLd2kAJ4cMT0XjcJzC/mVqTuadwIKzgEdlwwegam+++kj/XT1NtsU0iuiuAzv
+    liH3nzUdml6YqB9IAWXf312PjKkCBjJcRrJfD7qldKMwqoW7Sqs6ndVCCLBW2OtjrNw+Wz
+    8tWyskalmSXB/JxW1XceqYMzoMvrPhS2kvghiCw8Ll4GpGTKkpHA7e4ZDPSg
+X-ME-Proxy: <xmx:eYoma5zRh2WmRBef8xssXdF_tMpBhhuv67vVcNTFin2oKyXOVTGZlw>
+    <xmx:eYomazSF3zkPFSUHQrMVgXTs49Skf4Byqwns5OIdiZDSQ3P86lJbhQ>
+    <xmx:eYoma5_9BoJy90Y_znIw-oLTBfealMPw_UiDxq3l3oDz1aCBzkMwUw>
+    <xmx:eYoma5vUIjbKBnfwCYhliYEOYU5k0P70lsFF-REM2NaQtXaKfeMdNw>
+    <xmx:eYoma5MYf0OMHTPwwiUlxa8Oo8blyrkibg79CSfNODQoe44Nn8DUA6EZ>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 63077F80093; Sat, 19 Dec 2026 08:45:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,52 +77,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4"; charset=utf-8
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
-Content-Type: multipart/mixed;boundary=---------------------3944c88e6c464ec4596995f42be0cdae
-
------------------------3944c88e6c464ec4596995f42be0cdae
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
-
-On Sat Dec 19, 2026 at 1:26 PM CET, Danilo Krummrich wrote:
-> The Nova driver project provides the designated upstream solution for
-> the hardware and features described above.
-
-Hi Danilo,
-
-Nova's vGPU path (Zhi's vGPU manager and VFIO variant driver on
-nova-core) is SR-IOV based, so it only covers NVIDIA's vGPU-capable
-parts. vgsp targets the GPUs it does not: GeForce and other non-SR-IOV
-parts, running unmodified stock guest drivers.
-
-Is mediated sharing of non-SR-IOV GPUs planned for Nova? If so, please
-point me to it and I'll align with it rather than duplicate it.
-
-If the answer is that this should be built on nova-core, I'm open to
-discussing what that would take.
-
-Thanks,
-Arthur
------------------------3944c88e6c464ec4596995f42be0cdae--
-
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsmidMJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmdBwQ6H2CXb8pxvEwt2bodzbi1H2O0K2nuwkdH3
-r9Jk9xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAAAefAD/eFwNg7GVaFrC6eWq
-mtINTaSdRQHj0ueKNIEYghVrZ54A/1Q6LueRa2PiS+z+46036bNUWxIAQwN8
-XqgAM6d5B0kD
-=rrMw
------END PGP SIGNATURE-----
+X-ThreadId: A9X7cuwqiRqk
+Date: Sat, 19 Dec 2026 14:45:06 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: l1za0.sec@gmail.com, "Jeremy Kerr" <jk@ozlabs.org>
+Cc: "Anisse Astier" <anisse@astier.eu>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Yihe Zhang" <l1zao@zju.edu.cn>,
+ stable@vger.kernel.org
+Message-Id: <5ad3e3b0-e072-43ab-b2be-fea9d42ebee3@app.fastmail.com>
+In-Reply-To: <20261219082233.735061-1-l1za0.sec@gmail.com>
+References: <20261219082233.735061-1-l1za0.sec@gmail.com>
+Subject: Re: [PATCH] efivarfs: initialize statfs ratelimit flags once
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4--
 
+On Sat, 19 Dec 2026, at 09:22, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+>
+> Setting ratelimit flags after every rejected request clears the internal
+> initialization flag and replenishes the budget on the next call. Set the
+> message flag in the initializer to preserve the active rate window.
+>
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+
+Queued up in efi/next, thanks.
+
+> ---
+> diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
+> --- a/fs/efivarfs/super.c
+> +++ b/fs/efivarfs/super.c
+> @@ -96,12 +96,13 @@
+>  	storage_space = remaining_space = 0;
+>  	if (!sfi->mount_opts.nostatfs &&
+>  	    efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO)) {
+> -		static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
+> +		static struct ratelimit_state _rs =
+> +			RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
+> +						   RATELIMIT_MSG_ON_RELEASE);
+>  		static u64 storage, remaining;
+>  		static DEFINE_SPINLOCK(lock);
+> 
+>  		if (!__ratelimit(&_rs)) {
+> -			ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEASE);
+> 
+>  			spin_lock(&lock);
+>  			storage_space = storage;
+>
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> -- 
+> 2.43.0
