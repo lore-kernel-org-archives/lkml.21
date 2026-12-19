@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642531;
-	b=EourhBvB5JRy2GEqamuRywfZzDWbsqUp66rXTzfky6NUP60WFMkkIXhmJ3O658FrdHgE
-	 5ANmtM11zHm8HZ6VbQSjONdRfviRMjolFWcFSiAzmYeaTDGXloCFEPQ7oS10NYbV5/+lk
-	 a3Au0ACeivmWp41SOsmjHyAYRcTXccxX0VXA7csTQ/eywWOlKFiZc2Xkxt6We/LHcIuHN
-	 tj8mHuGfFQiOOIVoUhG9ETxxdBAj4cPIauGpPV/0CGviDQrcVUVVlsvkrFG90URr5+7MR
-	 z36ZreaZBbarFCgHr3uKelabHci1u4GQKSFhMxWihx6qZPqFf3/weUY3V9Gxc31HdLA==
+	t=1797642537;
+	b=nJOfi51skTb/MeuHyYPwUS7vMRhbO5InYINk61dyNESrKxvXaK8hdTQeM2/12ZWKy3gB
+	 ggxzRVQTXJnDJV6zUpeVTPVhGRz1WcxtA7+K+5HYuTb0QGRS11xYPYrQAG2vyKxOrVVq+
+	 e2La6OavEDXBtYLqs0aPwrvoWk4LPj+K7GZ8NiDqO1X53WHu6k4KxNtUnTYw7Lw3USpYX
+	 8dZF1lOQ6Ecyyi1mEgrkn1rBO5+muZ/sTPj2QMLW+T/MSAi5xtQs0A6WNXFc94WQk+vG7
+	 AqaDF9ZYUH+zaKfPeEo+NStPYU0zZ7p+WxxTGrqgjdgFwtHSURdR3b+lK1GuvoxZtkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642531;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4JD9v98CE9qUzvcfqO41+73TqkBj3AN4Qz6TsgjZLO0=;
-	b=wC7yrVhWUyZIZZCAqflllkrXXyyhkmeBdBliAODJmRQNqAL0zQhaeAaT/K5NcFmN7/E7
-	 JzqGzgkuqyR9kdrI/2jlaR4Lx0VLNOHFbuaFby9ujfS4vfsNJHfTWOVMKtTupiRnSGtIh
-	 jSCKtfm+KaxfNk2/dlzNh0/FPW1oE2OVHXNde3a3XsGA/v+RC+jQTII/hnKlHp2T1e/DR
-	 LR8vIpnG2wAzKss/lIvtHkK7WANL7NBczWVQ0qSBiQERZ/zjnezUThQ1Pgou9JjB1Ps9W
-	 3TemaDA9eVEWHtHnpiv2UdOdKrGNRpTMIf44Uq5f1Yk5BGL0SDqK+S0uzxO3TSvcbVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642537;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=T7yxiAX73xwIzSzc28FU50A+mCCITORXtMRtWo6J0qm+aUWAc4Ve5+hSuXSXGQPHslwD
+	 G3QKWeWKx+UGwj1yRPrcf8JTWC5Et4fGzUWdRBDNx2yt3KOye5KjJozseGtgOOT0yZ5bV
+	 ihZoeuHNBjxrqPTTnjUO6loWwN3+Qu2qiv/Wbz4ksw5O6cKOVU7+fNruEfc7XwQhP35uG
+	 iZMnCti3lMQeBoW6v3ge5ZTrOLh+QiiGQtjkQq5VnhJV9tczAXA/8WUBH1LWEQoi0S+Om
+	 X0DNpiRYNYwGBLOJJUJTxqMKCGVtoaOlzNyXmneFwprE1ywuOU1rQSegY9zfTztZekg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAKiojoq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8331D606A32D;
-	Sat, 19 Dec 2026 01:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8331D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xehED-000000002zU-3iTk;
-	Sat, 19 Dec 2026 01:08:48 +0000
-Date: Sat, 19 Dec 2026 01:08:44 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Rahul Tanwar <rtanwar@maxlinear.com>,
-	John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v4 6/7] x86/platform: Add MaxLinear Lightning Mountain SoC
- option
-Message-ID: <b5b911eff52f2f49cf8faf7d6f7331ee29e1c0fb.1797641956.git.daniel@makrotopia.org>
-References: <cover.1797641956.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3103606A333;
+	Sat, 19 Dec 2026 01:08:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAKiojoq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDDE1F000D9;
+	Sat, 19 Dec 2026 01:08:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797642536;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AAKiojoq+fbOVqNB9w0B/2/LF9GgezokVq9KcTFJoLDEk2R84MJHUQEYTsKwEv+rh
+	 xK5n8MJ+X7AWLSCqpntjDBcAxYe5HzfPg0ESPZ1T/xrHjKjvcHx+UrPHI4nrL+jJq4
+	 lDQIfi7nHYsb3IL1Qyd/eBuUVh3OgQ0z4VdOzDWTMJvqT4w/hbgDgi7HAyGktnuLFM
+	 qcJuruGUp7B3zp0quZPyar/+Gk1as4b0vM+YkDef8SOC2zRfgfqIYKItTaLSZZ2Gtt
+	 A8MtNro0KdKAIH9F2zul7D9I2POGkRupC6X4NfW78mV+PR9+WIM0DK/JgQE43sEwim
+	 7Jt+EgP/lU0MQ==
+From: netdev-bot+sinfo@kernel.org
+To: hexlabsecurity@proton.me
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>,
+ Willem de Bruijn <willemb@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+ Dust Li <dust.li@linux.alibaba.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Hidayath Khan <hidayath@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ netdev@vger.kernel.org, Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+ linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
+ Ursula Braun <ubraun@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+ Wen Gu <guwen@linux.alibaba.com>, Stefan Raspl <raspl@linux.ibm.com>
+Subject: 
+ Re: [PATCH net v2] net/smc: keep the read of the urgent byte inside the RMB
+Date: Sat, 19 Dec 2026 01:08:55 +0000
+Message-ID: <179764253502.382735.5884614039441093690@kernel.org>
+In-Reply-To: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
+References: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,71 +72,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797641956.git.daniel@makrotopia.org>
 
-The MaxLinear (formerly Intel) Lightning Mountain SoC family, with the
-MxL25641 as one member, is built around Atom Airmont cores and has no
-ACPI. Its U-Boot based boot loader hands a device tree to the kernel,
-from which the local APIC, the I/O APIC, the HPET and the CPUs are set
-up by the existing x86 device tree code.
+Hi!
 
-Add a platform option which selects device tree support, for the
-device trees of boards with these SoCs to depend on.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-v4: no changes
-v3:
- - help text names the AnyWAN products and their year of introduction,
-   the devices and distributions using them, and states that no other
-   x86 machine needs the option (Dave Hansen)
-v2: no changes
-v1: https://lore.kernel.org/all/82c44d45fed5c0172ecc31080823b8af4b3c12d6.1796234065.git.daniel@makrotopia.org/
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
- arch/x86/Kconfig | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-index 3159852fd6b3e..9f9e334a19c23 100644
---- a/arch/x86/Kconfig
-+++ b/arch/x86/Kconfig
-@@ -577,6 +577,7 @@ config X86_EXTENDED_PLATFORM
- 		RDC R-321x SoC
- 
- 	  64-bit platforms (CONFIG_64BIT=y):
-+		MaxLinear Lightning Mountain SoC
- 		Numascale NumaChip
- 		ScaleMP vSMP
- 		SGI Ultraviolet
-@@ -588,6 +589,27 @@ config X86_EXTENDED_PLATFORM
- 
- # This is an alphabetically sorted list of 64 bit extended platforms
- # Please maintain the alphabetic order if and when there are additions
-+config X86_MAXLINEAR_LGM
-+	bool "MaxLinear Lightning Mountain SoC"
-+	depends on X86_64
-+	depends on X86_IO_APIC
-+	depends on X86_EXTENDED_PLATFORM
-+	select OF
-+	select OF_EARLY_FLATTREE
-+	help
-+	  Select for the x86 based MaxLinear (formerly Intel) Lightning
-+	  Mountain SoC family, commercially introduced in 2022 as AnyWAN
-+	  URX850, URX851 and MxL25641 (URX641). These SoCs are found in
-+	  embedded devices such as broadband home gateways and routers,
-+	  which run distributions built with OpenWrt or Yocto, for example
-+	  prplOS and RDK-B. They have no ACPI; their boot loader describes
-+	  the hardware to the kernel with a device tree.
-+
-+	  Kernels for any other x86 machine, including those of general
-+	  purpose distributions, do not need this option.
-+
-+	  If unsure, say N.
-+
- config X86_NUMACHIP
- 	bool "Numascale NumaChip"
- 	depends on X86_64
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.56.1
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
