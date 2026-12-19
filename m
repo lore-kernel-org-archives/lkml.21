@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797652054;
-	b=ffMBY9p0ZG/C8eXQj6bLxGBUYLyYYq/S44nTyQO5W7LiSbA+rwt4VufPhzqUf05aYmuz
-	 9Uvxjl6jBECrVwOBGDVcORbzR4mBb8QZ5zcG/Zfkwt4SiwREB4kq/MDaxAV8Ai4nG/gVL
-	 ZI3TTP809eBoWFrzTZfSi5zVRozNf1A/42MZu+jINb7tzaVrCfmWnNyXVpRAdxZ0lZsRp
-	 pvD9UMUi+PJOmsEHoJuKFDQGc5majwXSIKc2utv3puuXVW46X9Lia3fNge6FKsG2ITg+j
-	 g30+Kfiqm/ReqMRJPkC6jNAxg9FpS4Zpr/hogM7yU/StvZ3m/w38r7iM6syj1/w6nVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652054;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+elY3ScmVBm7dmcy2WT+iZG3ptsMLSOz3BgjW2AU7W0=;
-	b=lLhaKQJY5Qn9QILPw+cL+9cpAQpWSx4UToxiSuaEz6/vn4/t36O602GS41R0JEb9mRAa
-	 Ph6rd/9W+EGwXM1QTXiNqnfymECUxu67EUPmrc8RMStoCGHOmjKFHooCYpWq5BjMPBUfk
-	 Kzl4YYWYzmndqDaagXE17OG8PUIlIR6O7iE1oqqyrGjLdfHnHZ2BV8/mbdb3sN+gLeY8z
-	 uHDWxNgwgRpy+z0EnI6M1cy+m/K2sps6/9Ue6cXjx0+FZSSpgYe94X79tfTp7j3/ig1Z8
-	 t2pbT4aLAMQmKvULs3cocu1SCZm/Ivl0KfWHL65GWk8Rw495wr+k1OHvjOmsogG9vuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WxyuvqSV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.5
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011005.outbound.protection.outlook.com [40.93.194.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797652079;
+	b=p5VsFZ4SsySPz7yKy+5Aox2goBqU+WKU2HkcK30ZWjLVsALw5edPL6LY7o766El1H8DG
+	 5+WhjSbMTg4PP/ez9pB4kBd5gpD1lF8j23houxzLqe3xwmkhMvmqIYLds8wxDSeH62kfF
+	 BG6b8iX0jg5nTY2H/P0GCsw0cMXk3v+B0wiArto3KM9EgJQqRtWq6lZwhQwP14iF6h4fF
+	 gQbcm2k6rdoSXU2JtTbhfJ+ULBgJYXsNn8mcw9CIWd7dYEi1C5+UuB5PRWTP6zU1c8bpg
+	 KXf15pSotfg7hKQ+d5qr0Ya2SXX/S1R8mKFkviHND6C7M5avt7TSbLBppEDBtFbFt7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797652079;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TH4znRQ94mBCrGbSkj09xkMMhFfekqRx1riB86vWZuk=;
+	b=XcF3VIbBZDgZBlJfUJP/MNKrpbQn55boquDDju04ILtomuHtbPhubBVsc6yQkVqM3Fat
+	 6SNVq3Y7fIKGIjwM84h9b6B6Cp+3v/4XYCY8oG0lCOE7MiQLTzaphSTRMk3693Vk54qLc
+	 XMFdJNrDubth8cVjzcgEGfzxdCEKCBdfYtJs5ThRbcfCePqM54R1OunT86DDxK8D8CBV4
+	 +dC7TPkJbztgcphRsAoUT4hBm/EchHuxUOttXhZ6K9W9qSkL9GIjfFSuuPGxSgyDkQ2tS
+	 W4cwyjSj217sRwd8/J3y77Uo1p1RkMbtNAUBfWBgmCt6+ucHtxRhsVqGw41CdU/pKFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=DX+iHgOA;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACFA606A32D;
-	Sat, 19 Dec 2026 03:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EACFA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF44F606A33C;
+	Sat, 19 Dec 2026 03:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF44F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WxyuvqSV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f/N2lE8jAbuk0SrXUv9KdvkfG9Ky2LcJ7InqAS07bxyuiotGwHF2BqkLA5rfopfpwzqqX789LAIxl9hSi434exFw4DP/XOdJKZUv+vOBfiPjS0WBDo9tnLbKXj7665StWVQwnFGACbQ2HQU/btdtv0agj7EIqGZiKzVG3XJilIR8H+y7tXw9asMYltkLOml032IhzwKjnMG6dnaH1Z0YmxRpUidnW1pCjJ5/TlyUU3u3Hym+Ye4RxxudmCgaKG0he/HAtTflyt423sl+6UdkcDZg25h0Zw0s+1NO9zA3snHgkExOjGVZIkLBwzDdouTn3jbmNvsQ4rEy5L3YK6e5eg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+elY3ScmVBm7dmcy2WT+iZG3ptsMLSOz3BgjW2AU7W0=;
- b=IdiloDGTi5jny/GmPTi8dV9+yBky9Un5277+o7UiQqxmmKPbx/PobWlKJVIiO5M6nwVxfLbCZd/iYZLyVh4n9x4KiSJSxc9dHF7kyg/YFKr10bFKLgLunbL54SNv1olYbKG+cW8ZatULkty0X3vjc5KMU42JWo0fYrQ0eoXk57kVw9KrUAawoCQzx9eTTLPPv4uD+l7SbH832oUd8dlmj5JvJfxvnUciQFhFoVfzJmFJE6/BuccpwJP6RWbuh1i93vzIfASyb6J0O+LP6Hkzs4+6nw9Em+Y4ClT+z1AFud89BvHPftyC1Oc5cLwzaDFCt4Hp8N807B5Kyv4YKBh8nA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+elY3ScmVBm7dmcy2WT+iZG3ptsMLSOz3BgjW2AU7W0=;
- b=WxyuvqSVLNFZLl3dP6sbVlVFj/8GboJwAbpBBbNmaJ40kv5URZreDSeLiTGIGH7hTnPwCcdBwIBSsQAhexEQ8gGzISuaEhAlnj5wApe37O7/oq833jla0Ga0PR7nhHBvYYvj5tIH0PaMR0iCf/1XOR//Bf1exHYLuLjcU4/h9P7XDqV9sfQkIjTxDpEq6gtXV4AR7QeCgrOu0poRui0fYWxSFA2l5RSTvuvg/lX3wXHM9lVYYX1P/uwFz4pTwmxlrJYHSNXYh1QEmyHvdOzd67kdaFo6E4EdpXOqJ1Fvk/Rydp5p45SMxn0qA8mClSgfgDyoINJQzcbHUo9scJI3CA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by DSVPR12MB502102.namprd12.prod.outlook.com (2603:10b6:8:3eb::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sat, 19 Dec
- 2026 03:47:30 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Sat, 19 Dec 2026
- 03:47:30 +0000
-Message-ID: <066ce2c8-8504-4549-8dcd-64cead144885@nvidia.com>
-Date: Fri, 18 Dec 2026 19:47:28 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/8] gpu: nova-core: gsp: cmdq: add a timeout to
- drain()
-To: Alexandre Courbot <acourbot@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
- <20261218-r000-followups-v2-1-208594460e07@nvidia.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261218-r000-followups-v2-1-208594460e07@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0214.namprd03.prod.outlook.com
- (2603:10b6:a03:39f::9) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=DX+iHgOA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797652075; x=1797911275;
+	bh=TH4znRQ94mBCrGbSkj09xkMMhFfekqRx1riB86vWZuk=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=DX+iHgOA2TBvjNY7+yfsmOZtktdJJrZFXes9F8wRLvf/6Y8xs+2Lu8H7WK0cnmRqp
+	 oWs7Ygxo3QKceXWkH1ol86VzT4rlKl/V5rIUp+8so5DMZdXE3vop03AZnIii1qIYsq
+	 bpKl+Vu48K4wcHNSR62jz6gyx4TRXIYfjvVTU5UAMpDt70ZHD2/apI10xrbx+WvuNF
+	 xy1E8zYcEFQg1V6+v2S5msukOXvzCcwbdv34h/Q1Dx74h2EnZGRsKMtUcaM5SyXKo7
+	 MD8C7tM4a2VYldBzYQ/DWoQbcVvsWa+v4c0l+3D4v+x0PFn/6KNuYFFIOp/KfoXpoM
+	 IlwpBFvW0Y+9g==
+Date: Sat, 19 Dec 2026 03:47:48 +0000
+To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] io_uring: fix bpf_link release deadlock and loop task_work wait
+Message-ID: <20261219034738.2729132-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: ec7961fc1b4601fdecbc53f820876988501eff5a
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,147 +61,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|DSVPR12MB502102:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d087162-1b72-4e44-d60d-08df5d82ce59
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|4143699003|11063799006|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261021135927099003|261026140227099003|22082099003|18002099003|261028144727099003|56012099006|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	4/bgOZJ0LYZRwlIPvenxbw+LpeERo1CqfFJAwMhfgOl9CksVbiiK/RUYj1+5SNl/onmOK3zVV80l4HoTcfdcEXwsC8sGr2mWKGsm4P2h5Qt705ZvKz4Pcr802+Aru0elAQ/mKFOMMK9BLgdHVSOwp8xc+F4rLmRhj8TNwMkTEZiIf0mgisovEcx0fRrFIrOUAAEwmvOcvHfJyyRWKn7mvSPsN3pDwh0HvXTSEuOZElKFijEDJstHw35PQETjbh7Teu5gG56yAzcAA39H45A8UjIbi1bg04pihE4AJUY0V9pcb0iZQUZqRhW4qk/0kt9yN0BZ8T8SzB0+qW7wb1dnWZbi0MdH2TUIRzDFClWFc8Xce5MxGbcRCQ5dxfoFCfmj1wYrmZyPMIWUckKAgoMwmMyFa4YpVdYSvA1ENyMyFJtOSouy+RW7aJpUoOR06LvLry/Q61hSyDxVvt1WyEe1hSciqaChBLJ3fAyVJnKm1zaqwTgEo3lk+UjBPlitKzq6WIxonAnVlhmzSjGvogI4vqKOBwQ5lDSsmrYAN3bHoJyXChaNphPlXyrDk0d0//GdKwEeZVwBo0B0CvaoAJX+dxtiza+l6UODBper8DuomK1LR6XLhnymi5KOkC+9eXaiXcLJvshlOxM1hqg44S5mDH3meCx/BoogPve+4u5JLdY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(4143699003)(11063799006)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261021135927099003)(261026140227099003)(22082099003)(18002099003)(261028144727099003)(56012099006)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UENmSUcwOVplWm9RZDJHVVBwZDB1OUZER2ExV0gwZlp3enBKVGZ3ekhGd3VG?=
- =?utf-8?B?MEs1SmpKelR2Ni9PVjhsd1FNRzExUXlOdHNJbVZHZGFCQU4vSjVteHM5ai9M?=
- =?utf-8?B?OXdpL1dtZjc0cnRqN1NZMGxhRUtyTEhIV3NtK3BTN2VqQ0VzeXU1ME9hUkNQ?=
- =?utf-8?B?UkJyK1lxeDlDbmxadTFENGhvMG1tczhLcTc0NlhoRzNpMm9paEtrd0xLNnl1?=
- =?utf-8?B?ZkxMTy9seVFjV1ptYk9hdEZtNnpSUm5PeHdlZThIREFMSTN2MGh5MzU5VHJL?=
- =?utf-8?B?K2pGWVJOb2QzSXBPS2t5Mi9SK216NEtvRFAycGxiYnVmaVlmVGJEUFZlMDRi?=
- =?utf-8?B?dXZNZlQvWEhQbUtlTmJUV1BENE5JbmNyNWJtR3JEQWdoZG1nWnlDVXpJZVJo?=
- =?utf-8?B?WjU1SjdOSURTcE9hb1RUUGs4NFMzR0pSK2g2YmJUeGw2VzRydW9OaDlqT0RB?=
- =?utf-8?B?bDNVMGN5TitES2NEVWpiMFo5VDVpU1RQMlBicExaNCtMYnUvM1hJWEczZ3dQ?=
- =?utf-8?B?a1hrMVRxSHdIVkZvenhBM05tRmF3N3hjNy9YamlycWdFUG9JS1lkTFJ2c3dk?=
- =?utf-8?B?bVJ1WmZybWhzSDF0clBINEdLekxlZ1dlNGl6TGg0WXFmbitLWTdUajh3RUpS?=
- =?utf-8?B?YnFBTFpyeXJCdjNEaERsTlZqUlJoUlJ0YUVaNFhMR2ZDS2ZqZlY4eSttUDB2?=
- =?utf-8?B?R1g3d1hZRjh0REROMk45eGl1bDBqVThLdEFOQzBQZHdCamZqTHBzaHpRUkxo?=
- =?utf-8?B?UnIveHBFdmJrc3J4WndJUTRFZXo3MDkvQXRlUkRLbmxhcnBXdnVmZWt4NW5n?=
- =?utf-8?B?N1h1a29pWm43ck9TVDRGY3UvbW5HZEhmK2VnajBPbDFYSEZwVDhQbUpZdEZC?=
- =?utf-8?B?U3dZdU1TNVBxVnUwaG1Gb1NjbkMydlh3MGNKdThpMkJGcjI2ZEtjQ0M4WVg1?=
- =?utf-8?B?VXNVU0sxa3dxMjhkY0dwODBHTFVuT1JpRUdSeTlHcDBYMGlxc0hxdE0wVmVz?=
- =?utf-8?B?QVJZZS9CeDBOYTZBVmFYeWE0VGFyRml2Mi9JMUJqaTRzTUFiQitIanV6dG9r?=
- =?utf-8?B?dUVubnV6YW8wTWlEcDZhQ0g1alR6K21ZTnArc25zOW5qdWhocVJYaUxSaGFj?=
- =?utf-8?B?WXMyNU12NWpnTXA4THBReGUvNnpYR0QxWHA5eDI2dHRhYnhqSE8zQlpaYXFW?=
- =?utf-8?B?bFB2MVE2QWgzUldYT2ltaDlMeFVidDJvTlNrelN6T3ZBVlpBZkRFR0RjWUZX?=
- =?utf-8?B?OGs4cG1oaEh4alpUQ1NwUkZvVFc1UUFsd2x1RjIwelZXdkFEYkE2Q1RUSEhO?=
- =?utf-8?B?U1I0ZWdaNFdFUDlJNnN0emlqVnp1azcxMzgvTWs2YUZQeERWVzE3SlB1UDhJ?=
- =?utf-8?B?M1crRE9xZHExdnRTVEFaYnd4bTVYRXhmcUo0YzUrTUdwbktMTTQ5SmdCeHVi?=
- =?utf-8?B?cy9HaVBhcHVzMDNjb0tOTnFSR2Q5ODBJdHpEVUI0VnNXWDIyRVZQbHdDSHhq?=
- =?utf-8?B?eU42SkRvbDNWU2hwMmhIcUhubi8yTGx4NHUvdlhuRkxtN25CQVI2Nlk3dmFk?=
- =?utf-8?B?R203QXZHMDBWU1ZQOHY5cmlkMHlHRkVKR1E0ZlZvRHRzRmZvTGtGbDQ3NnZW?=
- =?utf-8?B?cXRpc0NpKzFrQVltYmVPamRKbHVjdG9zNG5Od3BYSnFzZktiN3o0MXBEVHBK?=
- =?utf-8?B?cTBUL0FWaXUvYll3WVhEWDh3Q2ppSXI2a3BPdU9ZekQ1MUJOUWd6eGZsL0kw?=
- =?utf-8?B?R01Sc3pkMlNHZWNCVnFYRFhVejRyQnpIb3drcmcwRC9CTERWMm1CUzVzNmt1?=
- =?utf-8?B?ODNhUWhoZkpjdXFMSzlQWlVxWXZyUk5laTRDT09aTkp0bHJzem80SzcxM3Ay?=
- =?utf-8?B?ejFRR040UkxvWDJJK0VFcGhXLzFSc09SYUVVeEhtOCtWTE1uNDZQUHRrWWVY?=
- =?utf-8?B?d2Z3bVBmeDdhcHU3UDF1bU9BRzVzaHN5ZlQyYW5tMmZ1WnFBbWlLS0RZbkVS?=
- =?utf-8?B?Z3hzSHhhNyt4Q0JMbklHUHJNaXhsQ0IwRkRZdnFlWTJsTmx0VndnM2JWeVRv?=
- =?utf-8?B?LzllSG9wQ1pGTy9wQ1pZWGhmbTJWWnMxRENKSjJMdzZIbWFhdGFYNWxWZEsy?=
- =?utf-8?B?MzlTbjhqcGQ1TTVIVjU0Y3dkMHpFNU9NbU0wY01EeEl1SlZ6dnNKNHFOa3U2?=
- =?utf-8?B?aGxSZFBjdXJoaFdqOXRqN0NuUW90MXR4d2VIQkc2aXp5bXEzcjNBMXo1bTdB?=
- =?utf-8?B?bE0ydXdYSHpVZnBQMFVQc1B6bnJNSlJpN2dzZ21WZzRNS2FiZmpwKzBqQUcv?=
- =?utf-8?B?aHRheHdDMWhUTFFORkVVcmhFL3pYeUl4ZEcrKzZrUktsRjRBaGZTdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d087162-1b72-4e44-d60d-08df5d82ce59
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 03:47:30.0269
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RpMARbPwPJ+Zn+hqFNojQR/F96/3WkZt5smTSvtpelrgxmRnOkZmyP5TIsdPaScYydzMMwrxNveznJ8zNa1kqw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB502102
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/18/26 4:37 AM, Alexandre Courbot wrote:
-> CmdqInner::drain() currently loops until the message queue is empty with
-> no deadline. If malfunctioning GSP firmware continuously posts messages,
+Since commit aa001b5a2660 ("io_uring: put request files before posting
+the completions"), __io_submit_flush_completions() drops request files
+with __fput_sync() while holding ctx->uring_lock. io_uring files are
+still deferred, because releasing a ring takes its uring_lock.
 
-Let's remember that this is a pretty rare and disastrous failure mode.
+A BPF_LINK_TYPE_STRUCT_OPS link attached to a ring has the same
+problem: bpf_link_release() runs bpf_io_unreg() synchronously, and that
+takes io_bpf_ctrl_mutex and then uring_lock. Dropping the last
+reference to such a link under ctx->uring_lock self-deadlocks inside
+io_run_loop(), and across two rings it is an AB-BA lock inversion.
+(patches 2 and 3)
 
-> drain() never returns, hanging callers such as shutdown_gsp() or the GSP
-> event IRQ thread.
-> 
-> Bound drain() with a 1-second timeout and return ETIMEDOUT if messages
-> are still arriving past the deadline.
+Separately, io_loop_wait() sleeps in TASK_INTERRUPTIBLE without
+checking task_work_pending(current). TWA_RESUME work doesn't
+interrupt that sleep, so work the task queued for itself, such as the
+____fput() from IORING_OP_CLOSE or the bpf_link fput() that patch 3
+defers, doesn't run until something else wakes the loop. (patch 1)
 
-As such, I think we should go with a much larger timeout, and a
-different error message too (below).
+Patch 1 makes io_loop_wait() return early when task_work is pending.
+It goes first so that the fput() deferred by patch 3 runs promptly in
+loop mode.
 
-> 
-> Suggested-by: Eliot Courtney <ecourtney@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/cmdq.rs | 18 ++++++++++++++++--
->  1 file changed, 16 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-> index 8d2b29f0e2c0..83c842f00d51 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-> @@ -533,7 +533,8 @@ fn with_inner_locked<R>(&self, f: impl FnOnce(&mut CmdqInner<'_>) -> R) -> R {
->      ///
->      /// # Errors
->      ///
-> -    /// `EIO` if a message fails framing validation.
-> +    /// - `EIO` if a message fails framing validation.
-> +    /// - `ETIMEDOUT` if messages remain on the queue when the drain times out.
->      pub(crate) fn drain(&self) -> Result {
->          self.with_inner_locked(|inner| inner.drain())
->      }
-> @@ -553,6 +554,9 @@ impl CmdqInner<'_> {
->      /// Timeout for waiting for space on the command queue.
->      const ALLOCATE_TIMEOUT: Delta = Delta::from_secs(1);
->  
-> +    /// Timeout for draining pending messages from the message queue.
-> +    const DRAIN_TIMEOUT: Delta = Delta::from_secs(1);
-> +
->      /// Allocate enough space on the command queue to store `command`, initialize it with
->      /// [`CommandElement::write`], and send the command to the GSP.
->      ///
-> @@ -741,10 +745,20 @@ fn await_msg_with<R>(
->      ///
->      /// # Errors
->      ///
-> -    /// `EIO` if a message fails framing validation.
-> +    /// - `EIO` if a message fails framing validation.
-> +    /// - `ETIMEDOUT` if messages remain on the queue after [`Self::DRAIN_TIMEOUT`].
->      fn drain(&mut self) -> Result {
-> +        let start = Instant::<Monotonic>::now();
-> +
->          loop {
->              match self.consume_element(Delta::ZERO, |message| message.log(self.dev)) {
-> +                Ok(()) if start.elapsed() > Self::DRAIN_TIMEOUT => {
-> +                    if self.gsp_mem.gspq_readable_slots() == 0 {
-> +                        return Ok(());
-> +                    }
-> +                    dev_err!(self.dev, "GSP receive: drain timed out\n");
+Patch 2 adds is_bpf_link_file(), since bpf_link_fops and
+bpf_link_fops_poll are static to kernel/bpf/syscall.c. It only adds
+the helper and leaves the existing f_op checks in syscall.c alone, so
+that it doesn't conflict with b5d2dc08f2ba ("bpf: Don't speculate past
+fd type checks") in bpf-next [1]. io_uring only uses the result to
+pick fput() or __fput_sync(), never to gate access to
+file->private_data, so the helper needs no nospec barrier.
 
-This sounds rather innocent. Let's say a bit more, to the effect that,
-despite processing messages continuously for TIMEOUT seconds, there
-are still more incoming, so we are giving up and the driver and GPU
-are basically dead to us.
+Patch 3 adds bpf_link files to the existing exception for ring files
+in io_req_put_file(), when CONFIG_IO_URING_BPF_OPS is enabled.
 
-> +                    return Err(ETIMEDOUT);
-> +                }
->                  Ok(()) => (),
->                  // No more message pending on the queue, drain is complete.
->                  Err(ETIMEDOUT) => return Ok(()),
-> 
+The other way I can see is to only __fput_sync() regular files, which
+is all the ETXTBSY case in aa001b5a2660 needs. That would avoid
+patch 2, but it would also defer every other kind of file again, as
+in 7.3, so I kept the current scope. If you'd rather go that way, I
+can send that instead.
 
-thanks,
--- 
-John Hubbard
+I'd suggest taking the series through the io_uring tree, with an Ack
+from the BPF maintainers on patch 2. Patch 1 has Cc: stable: the loop
+came in 7.1 with 033af2b3eb19 ("io_uring: introduce callback driven
+main loop"). Patches 2 and 3 don't, because aa001b5a2660 is new in
+7.4-rc1; if they go into 7.5 instead, they need it for 7.4.y.
+
+Compile-tested with W=3D1 for both CONFIG_BPF_SYSCALL=3Dy
+(CONFIG_IO_URING_BPF_OPS=3Dy) and CONFIG_BPF_SYSCALL=3Dn, and verified in
+QEMU with CONFIG_PROVE_LOCKING enabled:
+- pipe close + read in loop_step completes cleanly instead of sleeping
+  in schedule().
+- The single-ring self-deadlock reproducer completes cleanly without
+  hanging in D-state (without the fix, holding io_bpf_ctrl_mutex also
+  wedged an unrelated ring teardown kworker in io_unregister_bpf_ops()
+  and another process releasing a bpf_link in bpf_io_unreg()).
+- The cross-ring lockdep and two-thread AB-BA reproducers pass 300/300
+  iterations without deadlock, with zero lockdep warnings in dmesg.
+- liburing bpf_nops and bpf_cp (O_DIRECT on ext4) pass with zero
+  lockdep warnings.
+
+AI coding assistants were used to write some of the reproducers (e.g.,
+for triggering the kernel thread hangs/deadlocks), review the code, and
+help organize and translate the commit messages and this cover letter.
+I wrote the core patches and the initial test that triggered the lockdep
+warning; all traced call paths and test results were reviewed and
+verified by hand.
+
+The patches are against io_uring-7.4 (639dff83d837), since patch 3
+fixes a v7.4-rc regression, and also apply to for-7.5/io_uring
+(7f8ecf0eea7b).
+
+[1] https://lore.kernel.org/r/20261217011654.2863127-1-alexei.starovoitov@g=
+mail.com
+
+Yun Wang (3):
+  io_uring/loop: check task_work_pending() before sleeping in
+    io_loop_wait()
+  bpf: Add is_bpf_link_file() helper
+  io_uring: defer fput for bpf_link files
+
+ include/linux/bpf.h  |  6 ++++++
+ io_uring/io_uring.c  |  9 +++++++--
+ io_uring/loop.c      |  5 +++--
+ kernel/bpf/syscall.c | 11 +++++++++++
+ 4 files changed, 27 insertions(+), 4 deletions(-)
+
+
+base-commit: 639dff83d8375d57a5cb0b1fd462101638433da3
+--=20
+2.56.1
+
 
