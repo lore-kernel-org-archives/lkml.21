@@ -1,65 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797678181;
-	b=e53AbV6RZI7tg0Zn+hthZp+LWyb2muJOgh7rEJWGfQf9fwfohmw9YdGa4vlp02PMFi07
-	 5X7H5LWmlRkBFGLtD/8H8bREjAs0qpySB05+Ib2ci4cFqp7q6/7cstptPRRhkghgdOsEL
-	 Ds6rYuAQ9dj3Jmmb9LTVCSPqO/gwOnYcubSoUpA5pga+iRlccVenPjiKfPWvYoziwSnhM
-	 i+DnKFBu2XVDj0i2W/g8ciD6X1rJ8q816wVY0QB3FyKZBbBm+yij8Rh7leCguok/iuCr8
-	 yz5w3mobtHgyDielNOes1ffSnfBiUSo0Gy+ji+4wdHrNBrqt5wR7J6cEoOuZYqC0C1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678181;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=/5BHkFBxJWR3BiyvMGKdR0WFg/+Gxc7ETVu3SvrfZxc=;
-	b=oNUoy0K+V8OcKZsQb45to7mthtwjITegLMutDsB8IsEwSIRmbjxo5kfX1HiC9iP2CraF
-	 YQQb8sg4lZU93nCDPWtWJsiJcZPJOqwtXgeOAqfavudmKhGSzt1qM35G0gcHGY9izU0Vg
-	 rFrmJDIsyMJHIACrfuj2WYOoHqcbvQ7lk2nPbbb8S4vlS+FKSfO4lzEu3eWd3/2wtNNkL
-	 EuTuRHa6x3GtlAl7b9fKng80mWVIa8boBbuI7j/Is9nD/yws+Z5pmfqNCbufbAbVVbkXg
-	 cNqr/7ScBHnv53Yg8iLuO5VDeIsWXxyOMrXuQuCqFdez0cx7BXMk7nEbHSqX3fHyQmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="cO5syI/Z";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797678336;
+	b=nzHDlEPqfIstGsrS0TApYTBXGytJFTDZ7bToNKIF2g0jZZECNAdCLnZpN4e0zcFGbyRg
+	 rADNfF8lipE/mLN2ooLI6ch06GYw9rrAmuWoHUWyi9wHdVqDucxRl+o2Kcm1be8wSd1FS
+	 qHlInZ4AKCwyomnKg3IgKu001/3B4T8mvGT4jBcDVa29OXGb4CvYcBi/RY25SvWQZv1MH
+	 pwzt30ciBBTZ4TDcHDHcftMtlkljO463IVQ/qV18J2zyrXgpOqe90ZhFsggtF6yZ1DNWw
+	 xby+GOswqtPa9DgTEmsOEw/qk6R+gr0gCzfl08RFEtmHkka5caxYuB6uiR4hV9pClAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678336;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1me+I9hSx8R0LFzzpWQ0bQ7wIaZRWHyEtMPUUylAmm0=;
+	b=rCr1f9BPIEfXzHX/zLZBbMj5TvHdcI1fCp8h2Htk+vX+pOIjr/Q2BIpc7RJr0LrBif7i
+	 PxzB8TW0Kh0G8BykoQ5undJjV+/bOBm32OtDpHFR4Jap1lAVq8C25GzuvbxfVRQ6ue89r
+	 CcQDA2e4q2DxH6m6R+CZdK8G/aoIWmZC6V6yzPoDG1mNBo0+8qvWAdr1o1B9//OM8sFPi
+	 oTdQVgUhSy9L49dALQza93jb2doO5VQ+Wb7A0xO9D1iD41q7QqZoeVZ1YZIdcdURGKcxZ
+	 U8wTSYZW54oS3rn7IF3zmfBLViXzY6CyWAGn8MSHwbZmEMS18WpSL+7jtGIA3m2K08w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M35s/aCv";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FAE606A331;
-	Sat, 19 Dec 2026 11:03:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FAE606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B32606A32F;
+	Sat, 19 Dec 2026 11:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cO5syI/Z
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=/5BHkFBxJWR3BiyvMGKdR0WFg/+Gxc7ETVu3SvrfZxc=; b=cO5syI/ZKN/ZqAlAZy0Lpiywlg
-	sm1qj6zhMvGVw68YWz0/cU3qpJiVTV6ZHuVplgqn1PhWIhFg6qRF83Lb99kObn4BFAeIt4JxyqqfG
-	bFECbeyRUeCAtaDmQVjtoV4Jah3FgLWFYvzouuKu8fJiVSIskyilDBUBkY3+PlpJtltQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xesDA-0063y5-3L; Sat, 19 Dec 2026 12:02:48 +0100
-Date: Sat, 19 Dec 2026 12:02:48 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 11/13] net: ftgmac100: Preserve pause frames on NC-SI
- fixed PHY
-Message-ID: <a4d6cf6c-5aea-46e9-9670-252529b6593e@lunn.ch>
-References: <20261218085656.3904602-1-william@wkennington.com>
- <20261218085656.3904602-12-william@wkennington.com>
- <8425e305-fbce-405f-98ee-9e3b1d1e3f76@lunn.ch>
- <20261219070145.2228505-1-william@wkennington.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M35s/aCv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797678335;
+	b=NSAy7oXq8XA6GRwd5FfdKACJBn23Uru/Jq4YwOZB4IwCM6J6vTTt1F0EAQ34DML0VmgD
+	 2lVEiRwDK85J2HkG0cdB5xsJqM7+wjM8wGfbeFm2yQCcfaxF2J34HUobePOUm7cJRhgua
+	 OXvcMaREBI1RbttwAf6sLbfjgHwX6Xb+4LoJJ+f6sM9rIDhiKTf64afXy6iVe16PYYATH
+	 Xd+Uc8fdEsdXyWFuMhWvg4stuk3fC+z3mst0Cm/Vsb05lmWqzdCE41Qc1LkBrcmbeFkr4
+	 /xsIrSInk3rTl8F8mqZCHR4BGY9gmhZd+LZxe8RKi58S96fMoKD7Z90Ih5m6vU1N4Ow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797678335;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1me+I9hSx8R0LFzzpWQ0bQ7wIaZRWHyEtMPUUylAmm0=;
+	b=FMx/kzIEJ7RFvC0pQeZl9SaDOGr2VTriykAjNgHRQWl/tEOT1ilIhk7gZk/QDJt8tt2I
+	 YDWKJRtcyrwgOGraVxzS+NrGjGk/Pa428d2O22bKqFU9PfJ2x3RCmJDyAN6tnQx1/0Z6r
+	 hVkSruJPa4uQ/X3kIlsUeYq8Z4YHJ2pRTzJ+W7O2X6Qof8ykqIzVCWv1wAhYDFCpO6ypS
+	 2FPfjxf8KG+qwyL5tOAjCABY1MKPygozG8mQ8XOYsILKVDdHoOXKri19n5RbSKET0fGSW
+	 XeyivIb7nOVtpEg+rA7gkBPvp4EJ6towp9tS3RX+Q1AoMWps/0R2SBA1xuN5dnLZu1A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 14BC51F000D9;
+	Sat, 19 Dec 2026 11:05:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797678335;
+	bh=1me+I9hSx8R0LFzzpWQ0bQ7wIaZRWHyEtMPUUylAmm0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=M35s/aCvle5S5TV5U40hSxVul4+0Wn/6JuLWN7bgMJiFpjVsySYVPD4xv+CxBjaN9
+	 yRW8rSSOaLlgJJbqIHBz9MnOsS5uPlTB4TZ+ii1OS2MlqQPWGKiH3anaQEcg6Esy9v
+	 UYV37AvfzOJdoIeD+kC+1qybyrR7ac4WjYokrUWxRBGOKhB9R8KqfyKiIiwxTUeekT
+	 vN65ZBTZsSnrh01PybxzoJQQjAOqCVRpcY5/DNb+SY6CaT0nwNTPZynALAmr4P+rCD
+	 oFs2OsbfIonCJ73h3/7OqSjHwJRG8Dlzxr41O4PYeF2j4fdtMBx/Mo023NxbJCqF/7
+	 o5/n2+EtziwSA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6773455832;
+	Sat, 19 Dec 2026 11:05:34 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Subject: [PATCH 0/2] pmdomain: amlogic: Add SC2 secure power controller
+ support
+Date: Sat, 19 Dec 2026 11:05:33 +0000
+Message-Id: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,26 +84,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219070145.2228505-1-william@wkennington.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP1kJmsC/y2NwQrCMBBEf6Xs2QWTiq3+inhINhu7QtOSrVIo/
+ XcT9fiGmTcbKGdhhWuzQea3qEypgDk0QINLD0YJhcEe7dlYc0Eli/MYptFJwr73FFqKXXQtlMm
+ cOcr61d3uP9aXfzIt1VEb3imjzy7RUKNq8ydMvC74v+hg3z8oWHRUlwAAAA==
+X-Change-ID: 20261219-sc2-pmdomain-88bcd3cf7fa3
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jianxin Pan <jianxin.pan@amlogic.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678335; l=1772;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=TY8HjwmjvUrfSQF6lymzo+mvF5p8aYzOW14JCAT+tEc=;
+ b=X/9OUeQesMPm/v5i2Du6wIRrMtolyayT1q+x0huvW0J9VwFF9zYEWwrBr3/nJ65EHsszCWhHg
+ yvM8n7nKLPVAfWPSEeMxKbCNF4XIOFUULd7Okj23s0MC2wPwoyYX1Rk
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
 
-On Sat, Dec 19, 2026 at 07:01:45AM +0000, William A. Kennington III wrote:
-> On Fri, Dec 18, 2026 at 02:20:33PM +0100, Andrew Lunn wrote:
-> > > +	phy_support_asym_pause(phydev);
-> >
-> > I cannot say i understand what is going on here, but it seems odd you
-> > set .pause = 1, .asym_pause = 0, But then say
-> > phy_support_asym_pause().  Does the fake negotiation used by
-> > fixed-link result in symmetric pause being passed to adjust link? Can
-> > async pause be configured by ethtool --pause?
-> 
-> Using phy_support_asym_pause() there was a mismatch with .pause = 1,
-> .asym_pause = 0. I switched it to phy_support_sym_pause(phydev) for v2.
+The Amlogic SC2 (S905X4) firmware controls 11 power domains. Add their
+IDs and the SC2 compatible, then register the domains with the existing
+Meson secure power controller driver. Keep the Ethernet domain on for
+wake-up, as in the Amlogic vendor kernel.
 
-Which i'm not sure is correct. You say in your reply the hardware can
-do asym pause. You might never get it via 'negotiation', but if it can
-be forced, then you should declare the MAC capability via
-phy_support_asym_pause().
+The binding header uses the firmware IDs from Amlogic's sc2-pd.h [1]
+and retains its copyright and (GPL-2.0+ OR MIT) license. This differs
+from the GPL-2.0-only alternative preferred by checkpatch.
 
-	Andrew
+The forthcoming SC2 device tree includes the header from patch 1.
+Could you make that patch available on an immutable branch for the
+Amlogic DTS maintainers if the trees need to merge it separately?
+
+Testing: Booted next-20261217 with the combined SC2 and thermal patches
+on a Jio JMSC200A (S905X4) into Debian 13. The secure power controller
+probed, USB gadget networking worked and Ethernet negotiated 100 Mb/s
+full duplex. I did not test suspend or Ethernet wake-up.
+
+[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/include/dt-bindings/power/sc2-pd.h
+
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+builds, hardware tests and drafting these notes.
+
+---
+Mayank Raut (2):
+      dt-bindings: power: amlogic,meson-sec-pwrc: Add SC2
+      pmdomain: amlogic: meson-secure-pwrc: Add SC2
+
+ .../bindings/power/amlogic,meson-sec-pwrc.yaml     |  1 +
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c       | 25 ++++++++++++++++++++++
+ include/dt-bindings/power/amlogic,sc2-pwrc.h       | 21 ++++++++++++++++++
+ 3 files changed, 47 insertions(+)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-sc2-pmdomain-88bcd3cf7fa3
+
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
+
+
