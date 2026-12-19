@@ -1,72 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646798;
-	b=r8k3OjId2MrHwFKWq4+Le81abCFzgk7Mrb9kc/g75azi+ZtbMVzD30sXDnw1o8pHIUCw
-	 05uWru6aloTmHcucTClW1L2LFYG2jn265BJ5n6B02YfG7qss3AH/mTF6NvyJbO0X9NTQe
-	 HevkTPA/ZsBG5hB4YYkiBVTid3V8/nysI47fEdoUNs83euNpHxruGlojL23uT+l1fTKdw
-	 5QK89yKukda10OXxmbUmHSLYbKVh4xiMFCzyKX6PmRLoVpSttIoX07uENfQi0ftliK0J4
-	 Y2W/tYjLFymrWLDQK0ay1r1D+yFODygMdpXAwTF+JbgT/dosMh+xzRvjkjGTdorrJ2g==
+	t=1797647198;
+	b=YWpiFKD30LvLxlXu+dZWIlgmih7FqVRzIyuk/dnkH49C6Omq3ReY30mEq9fg+wjvHG+0
+	 OvxGGMlJt/LygguxlS4c/74dUM9JnTjWvm8uI+R7a2Aah9UgxIXCb/SgjAcAIAoD6nX3/
+	 QYCFHbum7EaVRtO1sD9y7IOw3yci8whUn0ZzSvT8+gVgpVmjmvGBIt7rsqnZ0JjwDIgGY
+	 1SPvl7sBH1ecVG3kKw02Q3lAt068BWXBT6pgRRP87OK04DbHy6GEipTQS2mOM6r48iYBV
+	 kv5Dxd83RUBKcw+xAbW553laUhOFxmMoUGDpOD0P8f6tdTjXKi0Q3YeK4oTd7hdwjqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646798;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/98gbYf0xgWhGljhG1OzC1ObZGfMefDocOv3LwGOIsM=;
-	b=X6kqAtHerKIzv2KSWUVeCUshIqve2u+Vj6HyGjeQlR6MTSKOvENvXekZux0lq9hGdYiX
-	 MCZm6x5lnIb9CQ3/AjN8b5rh4kVLjnAiKK0YtUt4vfU1D6GhO1pXk+BfPMzoh4mx5gtXQ
-	 rdyojQAU1m7jQVZRD0GfXstdr8wr8XCQ1NoPZ2pDvy0finOyDsOI/U5QvhQ1zQMu3Ttyv
-	 xGGoze1vQjqdrJew5dVb4Pl5+oTKk5d47jUeHZcTOOXv+Zb9Xhz0pnUVGIolDQkGrw/BF
-	 R280iBo4wyqF0cRGw1ws9jAYO9mbipI7R3DI/U5eyW+e/Lwk7PhU2PWQTOhMB/4ipBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797647198;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=pM5Xtpmx3yHc2fYJ6sBNhNzL+Lo5FvX5dvXkUoWNLEk=;
+	b=kW1inuh7pLsWWEDmiGMyQP5ytc7ZWaQN7SzTHTnGImvlL+F66ErNijkicEOctOCh8/Ht
+	 PKZSbl+4/geSDUHYmQpTL+7aU574VfOXnvCviiet9IpbaqlK4fV3d3k/DI93iieGqWsYC
+	 Yz4kyc/StrSfoJ54EcyeRDCwe6bY/ljWRrS8ZbvoNnxKCOcvjJlGUpzlogJGdpPkC6Npw
+	 NJ/zimxrd33TxWMiWljCPbd12aXKx7GB8Kl7Rgm2pGI3u/+J8eSrYbmOPoaONNNx+NMPw
+	 w8MbhDO3uMuuw2YjHKwZ5S46zGMtPal8NbY9yxz+piWM8NDXuo9PhMH2BDUX61/0MbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=168.138.187.110
-Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBF8D606A338;
-	Sat, 19 Dec 2026 02:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF8D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=/98gbYf0xgWhGljhG1OzC1ObZGfMefDocOv3LwGOIsM=;
-	b=Oz/ZVbSVoEEEgFfuQgaBIIHY+EN6FligpVgHlDUePYNyXokuGywO89FRHDTwQ0
-	XFVlAnSiDMkvRFBrU8H1jQL26Hbn2Slgq3J+1zU5cMkHFmSC9Sn8o/hNiUw9q4qk
-	z65141xGJtChMIkrCwmtOYzZywhprKpmdxG1KfCRSOaAo=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2_wGv6SVriKkCAA--.11183S2;
-	Sat, 19 Dec 2026 10:19:28 +0800 (CST)
-From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-    "Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-    Jason Yan <yanaijie@huawei.com>,
-    linux-scsi@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH v2] scsi: libsas: Bound the host name copy in manufacturer
- information
-Message-ID: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
-Date: Sat, 19 Dec 2026 10:19:08 +0800
-X-CM-TRANSID:BrQMCkB2_wGv6SVriKkCAA--.11183S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ar4rJF4rJrWrtr1ruFyDWrg_yoW8AF13pF
-	Z3G3429a4UtrykCwsruw1xua45A3W8JFyjkayUCw1FvrWxXryqvryqkF40qF1Dta109Fyj
-	yF4ktryDu3W5A37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9q14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
-	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjfUOTmhUUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUMBWslSWE3uwAAsk
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhGEYCXm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3252606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:26:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhGEYCXm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2651F000D9;
+	Sat, 19 Dec 2026 02:26:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797647198;
+	bh=pM5Xtpmx3yHc2fYJ6sBNhNzL+Lo5FvX5dvXkUoWNLEk=;
+	h=Date:Cc:Subject:From:To:References:In-Reply-To;
+	b=mhGEYCXmN57d35QPO/36YWI7vyVqupiyqQ1rp2H92QlW4Jf7bkjYy3v38T8CtW+f3
+	 li9w5qJ983WPJprs0avbRxExnSBluNNWwKT0YRdrnSOlULwfcD2/JjXbAttSKyvJjn
+	 hiDee14c0mlcE0sA3q9aVo0ugHANBH3tcz6VAjMAkcDgdzheYHRDdvhGN42Fl2C5/M
+	 8HaxNX1C234MMkwAu//NetyRB0cHeer1v8LJNiPwJmsJ2v5TGC60rHnQtUaVnyxh93
+	 kEmouEhbgA0CVp2NhBT74BoF2FsRnMNuLoy/6k1kjYQqEkPMzn36ptNFbf5LQHVl2C
+	 zMZ3enfM5bk5Q==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,45 +48,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 21:26:35 -0500
+Message-Id: <DNOCQWWQ7BOG.3ARMF2DWRB411@kernel.org>
+Cc: <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, "Dave Hansen"
+ <daveh@kernel.org>
+Subject: Re: [PATCH] mailmap: map old mail addresses of active MM
+ contributors
+From: "Pasha Tatashin" <tatashin@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Alistair Popple"
+ <apopple@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrey
+ Ryabinin" <ryabinin.a.a@gmail.com>, "Anshuman Khandual"
+ <anshuman.khandual@arm.com>, "Balbir Singh" <balbirs@nvidia.com>, "Brendan
+ Jackman" <brendan.jackman@linux.dev>, "Breno Leitao" <leitao@debian.org>,
+ "Chengming Zhou" <chengming.zhou@linux.dev>, "Chris Mason"
+ <mason@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Christoph Lameter"
+ <cl@gentwo.org>, "Dave Hansen" <dave.hansen@linux.intel.com>, "Davidlohr
+ Bueso" <dave@stgolabs.net>, "Dennis Zhou" <dennis@kernel.org>, "Gregory
+ Price" <gourry@gourry.net>, "Harry Yoo" <harry@kernel.org>, "Hugh Dickins"
+ <hughd@google.com>, "Hui Zhu" <zhuhui@kylinos.cn>, "Ingo Molnar"
+ <mingo@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Josef Bacik"
+ <josef@toxicpanda.com>, "Kairui Song" <kasong@tencent.com>, "Luiz
+ Capitulino" <luiz.capitulino@linux.dev>, "Michal Hocko" <mhocko@suse.com>,
+ "Mike Rapoport" <rppt@kernel.org>, "Muhammad Usama Anjum"
+ <usama.anjum@arm.com>, "Oscar Salvador" <osalvador@suse.de>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Peter Zijlstra" <peterz@infradead.org>, "Rik
+ van Riel" <riel@surriel.com>, "Ritesh Harjani" <ritesh.list@gmail.com>,
+ "Usama Arif" <usama.arif@linux.dev>, "Wei Yang"
+ <richard.weiyang@gmail.com>, "Zi Yan" <ziy@nvidia.com>, "Pasha Tatashin"
+ <tatashin@kernel.org>
+X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
+References: <20261212-b4-mailmap_mm-v1-1-b055c6e0c1c3@kernel.org>
+In-Reply-To: <20261212-b4-mailmap_mm-v1-1-b055c6e0c1c3@kernel.org>
 
-The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-from the SCSI host template name. If the name is shorter than the
-vendor ID field, memcpy() can read past the end of the string, as
-reported by KASAN.
+On Sat Dec 12, 2026 at 12:47 PM EST, David Hildenbrand (Arm) wrote:
+> We are missing a bunch of old mail addresses from active MM
+> contributors. So people get "surprises" when just using "b4 prep
+> --auto-to-cc"/get_maintainer.pl to get the initial set of people to CC.
+>
+> This seems to be especially relevant when fixing decade old bugs ;)
+>
+> So let's try to improve things and add some more translations.
+>
+> While at it, fix up one of Harry's entries, which still maps to the old
+> Oracle address.
+>
+> Acked-by: Dave Hansen <daveh@kernel.org>
+> Acked-by: Balbir Singh <balbirs@nvidia.com>
+> Acked-by: Alistair Popple <apopple@nvidia.com>
+> Acked-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+> Acked-by: Usama Arif <usama.arif@linux.dev>
+> Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+> Reviewed-by: Hui Zhu <zhuhui@kylinos.cn>
+> Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+> Reviewed-by: Ritesh Harjani <ritesh.list@gmail.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Limit the copy to the smaller of the name length and the field width.
-The response buffer is allocated with kzalloc(), so any unused bytes
-remain zero.
-
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
----
-Changes in v2:
-- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
-  instead of memcpy_and_pad() since resp_data is already zeroed,
-  as suggested by John Garry.
-
-v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-
- drivers/scsi/libsas/sas_host_smp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb8535634c1558b53772423daaec75fe6ee247..a7c3f17980e0bed546a040ecba97cf5236ef4ed9 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -268,7 +268,7 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
- 		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		       min(strlen(shost->hostt->name), SAS_EXPANDER_VENDOR_ID_LEN));
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
--- 
-2.34.1
-
+Acked-by: Pasha Tatashin <tatashin@kernel.org>=20
