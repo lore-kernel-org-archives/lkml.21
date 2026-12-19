@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.112.246.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797691446;
-	b=XubUHUjNDHBvXzisG2bm4KPrEjlUfF78/t2DVuJ+1DGF41cbbPjdWcDraP5ypobTHdWB
-	 Wu4og8Q0cDMDzzVOroiInNsPlMhikOLGrHMhdRF2WsfXpvNUplV/1iiR+RWVXQuhEvI8x
-	 Xzogt4FLprBc1XjshSPxM9ngHPLHlcv3wRpEWBo52xtXtcT3z5pBiDOVEMnUDxGL7UoV0
-	 ygu+d6dU/ywSXD3hOEpigliyFzMnXhbB/DnM8jtOOV6Zxgznc0Uwxv2oUpNgtDnTLoUjN
-	 MhZuNvFhHwrzT6Qw7K/1D9xQGHjNaOkWbAN/9JF8ftXgQ9L81vFgfV5OOS0unvSAgMg==
+	b=4ukwQAmZfG+gGmrthNhrKvg8P+Rkk0L/1OQ5LB7m+2+Iun7Vr5MCm4voHDYQJ8+ZtwU2
+	 O7e3vtZbDRAYFPyE3TKiFjwzhQEOzkf93CMwddYknNB1GSQlWYp3vgyXNfbWxYAqCmRk6
+	 mqYKl/qYL31v81mTApb6Zd5jIJ+5fq50MAkWrbfQAYCyxQjY5sy+LAJwUix/h4YxDIpyW
+	 ZThULp7V6y05b0hs6hlp5F/R6EiWX1zNcnZY5R8vEbA0D7lDVrXOyMl7Rcl8V/sAfskJV
+	 vMul33JKrVCniQXF9wooG8e7njoLMMa6E0rHkGxZ+lUnJRrS8GMsQc5clFzwOouVbHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797691446;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=NUAkNSRDZRIk5k2MyZy4xeZjJjEZyp+ZrU5GawVPwWc=;
-	b=5gawO/3ngkNADh4LbvcnZ3am1MELFWFG16jbg20iFe0tS570vKQogdWYb0ycpXjhnjDq
-	 Ow+EX4Y0nS9EaAtrYxpSVxvZ33SDul5csFZbLVHLL5pHfasFQAlaM5z5ctFm/f2mMXWsi
-	 F0XbNnOJe8cV6vVec8xam/lJyD5uTDrPtu7wAjcJWDbTVF1YnYPf3nPPNXeolHih8SDVL
-	 tOoNLeUVX/hmEVpQ22pPHA2n1kcTdEZtkDZF5SbSdU1msQ26yB+A5je6Yx1s+u55qILe9
-	 QEpTidLMKxUBWjPRBznxp4hNqEKokg+U5xPAnDFOReNv7hfX71dh8v4aK/elE6Bwd8A==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lB1zVMgz6nOsOZgV1Ot1GRU4L7LnyxAikb1HvZpuG+Q=;
+	b=keO7pghhphiq4Gcy3eqeo50ecs8dIl82WWPruGE+mWTMknA+dNfrj7+0vTPrd56DeTBx
+	 RHUF+ZE2rDPQG1vTqB1oO7JHykKvsdR+nACvzTiV8j+F5dvJB89I1qv6d6VMd8FvM/jaq
+	 /r928Q0oHGITS0oDsx0RffYcrz/642LXhNYoQh0dxCQ4GdoHopQb+g/NVXIF5Z19Gv99Q
+	 dtzQxi+FOyamByxleJ+/UOmAQWxyPF57cDq85CndHbNhuDp3kNU3PtQgHLEhY0m/A1uga
+	 mivfgIkzKGRvQnmNAKCGM88ViDoVRhHWQKQHhD/Z5Fe95g7q/lVuixfhO/ngeOwQdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=i1VQII9Y;
-	arc=none smtp.remote-ip=50.112.246.219
-Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com [50.112.246.219])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1iYXBUo;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9397E606A32F;
-	Sat, 19 Dec 2026 14:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9397E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085A6606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 085A6606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=i1VQII9Y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1iYXBUo
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1400402f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:44:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797691445; x=1829227445;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=NUAkNSRDZRIk5k2MyZy4xeZjJjEZyp+ZrU5GawVPwWc=;
-  b=i1VQII9YIsepLfuTd/gigIj9VaaYLXeRqFav3Cd98wAU/ARiHMReAXba
-   RYjRXUzJKIdY6QHxVmqCGvFrjthVymWH6iPLeuDGLN54f56FdrcIjnlmI
-   CD1kSIx7Y4vCes2dikBY7qzqsQ8+WbCFzw3Ococ3aj8qqEwb3a4CwXc59
-   28DRzGqHf1ZKUseNtew39LPt3Ku+x4ivCetEQcKOR5XAjHDSrH9Qkq3pl
-   4EqtGzjHxjCOO7/+ZDF8kor+eG9wmFn+vu1LhPr15aC0BXZf7+fFfKOYf
-   cgNzf1E3mNAbTwT4JZEA+R0pw9OXOe1ncsNIdvuOQWs9U6svsxdOmx9rw
-   w==;
-X-CSE-ConnectionGUID: 9BX7PjkJRJ6NyhfBILIFkg==
-X-CSE-MsgGUID: POS5L7CPT3i8xIF+8Yu7hg==
-X-IronPort-AV: E=Sophos;i="6.29,115,1794873600"; 
-   d="scan'208";a="37258966"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 14:44:03 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:28219]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.51.75:2525] with esmtp (Farcaster)
- id 3f5b44f9-5fac-4c14-90f9-b075fc5f80dc; Sat, 19 Dec 2026 14:44:02 +0000 (UTC)
-X-Farcaster-Flow-ID: 3f5b44f9-5fac-4c14-90f9-b075fc5f80dc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 19 Dec 2026 14:44:02 +0000
-Received: from dev-dsk-tnealt-1e-a142019b.us-east-1.amazon.com (10.96.136.176)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 19 Dec 2026 14:44:01 +0000
-From: Todd Neal <tnealt@amazon.com>
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
-CC: <linux-unionfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v2] ovl: fix ACL changes on files from lower fs that can't write ACLs
-Date: Sat, 19 Dec 2026 14:43:55 +0000
-Message-ID: <20261219144355.3107633-1-tnealt@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216152119.638223-1-tnealt@amazon.com>
-References: <20261216152119.638223-1-tnealt@amazon.com>
+        d=gmail.com; s=20260707; t=1797691444; x=1798296244; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lB1zVMgz6nOsOZgV1Ot1GRU4L7LnyxAikb1HvZpuG+Q=;
+        b=T1iYXBUolnNoxXATtv22CDbwTEoI3mKLBBgdAFIq6b8nXx7epOHpQQxPwXrkutZ/41
+         435gfUDt1aDNNXazMma3rX/65l1Ahpz4u9iqjMlpqw2bGlem3r2c3X1CfETgM/THetzr
+         8WqQW2Y/Ux8aIt2XSXpX6Hejy25bfTPWQk0lwmUpRzQhysbkxiXzXUG4P+9Yw8nK42hP
+         jG3m+S77ieVpnFcVHf5ajFhPh2A+DYdsZbnntCqCTR+jVTshy9H7EcJWSMz65/5OR1uN
+         wLMsCuvdB7/kgAZ/WFK6QBqHFbpxpvL2qhc8n/LycVpZkFoxTa5ouPGQgvP1RlfrnxIa
+         4l2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797691444; x=1798296244;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lB1zVMgz6nOsOZgV1Ot1GRU4L7LnyxAikb1HvZpuG+Q=;
+        b=AtAB4MwiQ91GVVO6SzDa909t87bOpg9TRerW8wI8bCuySmsN8uTmfYaWPdQ92dJ0cn
+         cx7B8iAEywzCJJGj+EHt2fZjIdytDMpCgEnhccls90G2Qjpsu+1FkSIDcrVTdhdieICv
+         BcVeI2YkMTHBVOxyLycqXc7qa+ldGvGyxzWGKYNqwCVPA85bfomZ6vgpnW76L2k1NJHp
+         garhi4supaTbiQ6UcvzPAmSf8OPnuMLcJOWnRX3XWXlVdUBTcl7wvb6MPnLCka6+Huq9
+         ZAX4y+HcIY9Wr0K+IoiKmeLqNfZyq4J7HLTmjf5zADvKfLWGw3fhcGppYpnVYy+2WIKW
+         cgnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQzCaqzEWCwVDLW2Z9kiWNOOgoyBxmEvJ8v1CpehK0Wq3aMVoeOzfSxMNJNlSF071o7yolmWGDnkApmAc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFINNhk92CLJWbPSoGa0LzZpcg0xDG9glE9IczMhdIWNM26C3jI
+	qoVeXomP2mTlSE2I4ipmQDP9AVjNstksw0X4e8yqmPkcSf4whnlHU8ku
+X-Gm-Gg: AZFdTZeP1KkwqYB7Tt+7hDS1rNN+1QhU8rbGMbFk8yTN2CjDYOv7j00qddAPFNa10n/
+	GNMEeW4cmTi30WHeQoUQHbjR/8JBGBQimbTOHnTJsz5i4bguFxyRM3RV7ZM4d6Uab8TY56HlLiS
+	fRwYY1Y3n3Xiar8u7WP7uFkwKwVSveUZtVSV7KND9OLqk7DOXwBJyISiI3+G/juG2SdUMp9rqlf
+	G+4VrFVVKHsBca9eho8uWUq0iV9LdBiQGhDUL05Ld7I9YZdKEzmYBHA/bzjUkhe89fJhMepRKXr
+	0LeJmOUtxui4frseQ2+FzskDlINq0UHFzES2DSTUNqXiZ6DnR7eTRM4dpESK29ZBa+7Epyjx6Mo
+	2UX5UmmV5ONfkxbZfnQ25ADt3iBYnVg1JDB9nGdoPB0ON8XR2H/M6EgsLr3zgJcXZ8+BVr1nP2P
+	mPRLjFJb7bpCy18eyjxr/Zg5Q1x6aos3eH3jbj427dr7oCyF9vmLRVMiFX3DEuaa56ycZ2Rw+iL
+	DxIn7LBV+4Sry6Jg/8GtV3OGpuVcn6m6PpRcudVHGDPgw7psm7S6wRAbqc8FOwskfwV/CucUaVk
+	xNDy+69UZXiibRK2auZGvpNGk96AVBPRD+8BAc1Yp0lsJB8/AqIN06Temv6Rzzij8GSAhnoaMpD
+	FNecZYQlyX5sz7KWP+SinTbzV1WGdJj5wZwC/dAmSrxI1AScAL+vFLgMzkp6SZe4zn2yMXc0Iim
+	X7dBz523WFYcnDlgFaxFR+p6EPJ6ba2zvIOw==
+X-Received: by 2002:a05:600c:4e15:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdb257c95dmr31482915e9.35.1797691443876;
+        Sat, 19 Dec 2026 06:44:03 -0800 (PST)
+Received: from PC-Marco.lan ([151.59.115.190])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm43731715e9.12.2026.12.19.06.44.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 06:44:03 -0800 (PST)
+From: Marco Ziliani <rylos78@gmail.com>
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	Chris Simpson <chris@nilk.net>,
+	Tony Garcia <tony@loafecho.com>,
+	Simon Kruse <simon0x+git@proton.me>,
+	"D. Manresa" <dmanresa@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/4] media: i2c: ov5693: Keep the Bayer order when flipping at full resolution
+Date: Sat, 19 Dec 2026 15:44:00 +0100
+Message-ID: <20261219144400.71270-1-rylos78@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <f9140df7-0fba-4461-81da-205a79fa5aa7@oss.qualcomm.com>
+References: <f9140df7-0fba-4461-81da-205a79fa5aa7@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,91 +107,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-ovl_set_acl() returns -EOPNOTSUPP if the real inode has no
-->set_acl(), but ACL changes are made on the upper inode, after
-copying the file up if needed.  If the file has not been copied up,
-the real inode is the lower inode, so setting an ACL fails with
--EOPNOTSUPP when the lower fs is read-only, such as erofs or squashfs,
-even though copy-up would make it succeed.
+Hi Hans,
 
-Removing an ACL from a file that has not been copied up first reads
-the lower ACL, so that the file is not copied up for nothing.  If the
-file has no ACL, the removal fails with the error of that read,
--ENODATA, or -EOPNOTSUPP if the lower fs doesn't support ACLs.  It
-should succeed, as removing a missing ACL does without overlayfs and
-after copy-up.
+On Mon, 7 Dec 2026 at 21:02, Hans de Goede wrote:
+> The proper fix is to x-shift by 1 for h-flipping and
+> y-shift by one for y-flipping.
 
-Only check ->set_acl() on the upper inode, if there is one, and return
-success when there is no lower ACL to remove, so ACL changes behave as
-they do without overlayfs.
+I checked this on the Surface Pro 5, as the green-diagonal test I used
+before can't tell BGGR from RGGB. The front camera faced a screen
+filled with pure red, then pure blue. I captured raw 2592x1944 frames
+at the four flip settings and compared the means of the four 2x2
+sub-planes. The plane for the colour on screen was 6-8 times brighter
+than the opposite one.
 
-Fixes: d837a49bd57f ("ovl: fix POSIX ACL setting")
-Fixes: 1d88f183734c ("ovl: fix xattr get and set with selinux")
-Signed-off-by: Todd Neal <tnealt@amazon.com>
----
-v2:
-- Also fix removing an ACL from a file that has not been copied up when
-  it has no ACL: return success without copy-up, as the upper fs and
-  xfs, ext4, btrfs and tmpfs do, instead of -ENODATA, or -EOPNOTSUPP on
-  a lower fs without ACL support (squashfs, erofs -o noacl).  Pointed
-  out by Amir and Sashiko.
-- Retitled from "ovl: don't require ->set_acl() on the lower inode".
-- Added an fstests test, sent separately to fstests.
-v1: https://lore.kernel.org/linux-unionfs/20261216152119.638223-1-tnealt@amazon.com/
+                    unpatched              with the series
+  flip (h/v)     red at  blue at         red at  blue at
+  0/0            (1,1)   (0,0)  BGGR     (1,1)   (0,0)  BGGR
+  0/1            (1,0)   (0,1)  GBRG     (1,1)   (0,0)  BGGR
+  1/0            (1,0)   (0,1)  GBRG     (1,1)   (0,0)  BGGR
+  1/1            (1,1)   (0,0)  BGGR     (1,1)   (0,0)  BGGR
 
-This shows up with container image layers mounted as erofs lowers.
+(row, column), with the flip state read back from 0x3820/0x3821
+during each stream.
 
-Tested on v7.4-rc7+: setfacl -m/-d/-b/-k/-x and setxattr/removexattr
-of the ACL xattrs give the same results on plain xfs and on overlays
-with xfs, erofs, erofs -o noacl and squashfs lowers.  The new fstests
-test fails without this patch and passes with it.  xfstests -overlay
--g quick -g acl (fstests for-next, xfs base) shows no new failures.
+So on the ov5693 the vertical flip keeps the row phase: red stays on
+the second row, and only the column phase moves, the same as with the
+horizontal flip. That is why both flips together give BGGR again, and
+why the one-column shift is enough. I'll add this to the commit message
+in v4, as the current one claims BGGR from a test that couldn't tell it
+from RGGB.
 
-The fix and the changelog were written with an AI coding assistant
-(kiro-cli, claude-opus-5.5) and reviewed by me.
+The test was scripted with an AI coding assistant, which also drafted
+this reply; I ran it on my Surface Pro 5 and checked the results.
 
- fs/overlayfs/inode.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index b2cf151b1088..849b548f5e9c 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -517,6 +517,12 @@ static int ovl_set_or_remove_acl(struct dentry *dentry, struct inode *inode,
- 			real_acl = vfs_get_acl(mnt_idmap(realpath.mnt), realdentry, acl_name);
- 		if (IS_ERR(real_acl)) {
- 			err = PTR_ERR(real_acl);
-+			/*
-+			 * No ACL to remove: succeed, as the upper fs does, and
-+			 * don't copy up.
-+			 */
-+			if (err == -ENODATA || err == -EOPNOTSUPP)
-+				err = 0;
- 			goto out;
- 		}
- 		posix_acl_release(real_acl);
-@@ -554,11 +560,15 @@ int ovl_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	int err;
- 	struct inode *inode = d_inode(dentry);
- 	struct dentry *workdir = ovl_workdir(dentry);
--	struct inode *realinode = ovl_inode_real(inode);
-+	struct inode *upperinode = ovl_inode_upper(inode);
- 
- 	if (!IS_POSIXACL(d_inode(workdir)))
- 		return -EOPNOTSUPP;
--	if (!realinode->i_op->set_acl)
-+	/*
-+	 * ACL changes are applied to the upper inode, so a lower inode
-+	 * without ->set_acl() (e.g. erofs) must not fail the operation.
-+	 */
-+	if (upperinode && !upperinode->i_op->set_acl)
- 		return -EOPNOTSUPP;
- 	if (type == ACL_TYPE_DEFAULT && !S_ISDIR(inode->i_mode))
- 		return acl ? -EACCES : 0;
--- 
-2.50.1
-
+Regards,
+Marco
