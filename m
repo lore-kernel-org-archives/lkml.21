@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723700;
-	b=o4wJVZAgFgmZIdIHP58tPdGpviRyU/Z9vfkG5XJyCU/rTkjZrnk6zTWAdZuJvPUBbKZa
-	 5/+qIi6CUy/ZB0pqsLXoBrMQ1dNJA597hFmmhrMjNzfm94ffUv4aDwEFQgjX01r1PoiLN
-	 EyfkRJcQZH5dfIUb0Zs0rFt3De4O/a5gj6JrIl+5qn5SZ5brSxZZBEcitJPubaP75/CrH
-	 VO63gM5gn2+jWJ6LdZWAnTb5ElwaYs/DPkS9lfFKzxOf73IdVHTCsmZW/4HuVRmpHHfMS
-	 zhNgFGsCMYEMooz6MgUVZQmY3I8H7H7+/EzWkodog+MTxLhvwv3O/VbmCr1su3WS3YA==
+	t=1797723702;
+	b=dG8D0+FSJmnLgVzzwTMhZfqzMTWA94QG1jVE/o6IkI2P7QzjdFh/7CwgjeD/rjuagUst
+	 xps+8clFSkwT1Q6OAxtYUPGMxT3InxRG16OR8ti8aanFAuoD9mNEIdXWw2b7CtMR+71m1
+	 08ZiyIETCcONF1DJ4R9ZE7jGKEAFlzpuLjQMY6AH0zsiN0BzCH6nOWz/RZ0Od70hklsuF
+	 8MB4boUxbC285dDyGM/tajv7opZj6ii7zl78nhBN2KrQgiPEhSwtLX8Tuwmg1QvgCAgbt
+	 1fSprK2zKwTmiilElYnlBwIRkKDKk2qtErut1+12yb+WdZT4RZio4MKEw66KDj+XpKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797723702;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tROpZ3A/27u6reXHPEQJuJlutuYc13Gii5aP9Qi5rK4=;
-	b=HxlkwrbqM6tgNsGN+KdOMcb/tqVRql/ai8aA/JFQ7NA5ft+YaBCYCiKhmKSQOfn/Dbm5
-	 68hw1COyuXVYzuowCrfDxv5GF/gLquyX+8sGzSPwATxahUr5E+rRZW1XNnlUDndGKT0cb
-	 JvTZHVLRo4o1zdWl5kKPWmupFEAGDpvM25B+0as1TjZEiQnTNuVXOanyt6FERb/TMMTju
-	 efamER+aNJRhtjlS+f+T/8VOr8o04iMIGAAHckTUlXlb1QhcPARZlpah/HY+8RmaeGqO9
-	 Nh23T8jo7z5EFOY3gzs8AkNIFHnuC3sH0D5eZ11HL5IfsVNFyTOzCK7P2FE5d+XTcNQ==
+	bh=SzsEziwuNFN9z3yK0H3TPSVkWu7TuBVb3z9n/Ztu6+w=;
+	b=Btz9Qqlg7TjfqivrR6IA84Gx4QRT+AbgHx00cB+onaUXMA/PJRTSVIG+HrLBgAkB1UpC
+	 1ACKwY4cqw13ZpkDKbOs3busoGJrBdv14lHf1GVyi8aNgeUjb4rCE3AYjSiwudqyxUGyz
+	 nt20nysCOml4hHza/QNzebGwnyLeEoSrituEfezAXHIo5tWtLxILRYlGOreijZD+PHgLr
+	 Oov4jIRYjRI9o7XVdPnLC7nXrgZKc/0BZa/sIoL3E3Fw9EntCr/wdm+8D6PRejpcqnjgc
+	 gJv7/+yrLMGtsuPYsTLEWMx4v6FF1VkaiHOAdWJaG3VPnNtfYjtalnqVvMuecwtkZlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJwnlVjG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iubkUL2E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9987A606A32F;
-	Sat, 19 Dec 2026 23:41:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43041606A688;
+	Sat, 19 Dec 2026 23:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJwnlVjG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ADB51F000D9;
-	Sat, 19 Dec 2026 23:41:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iubkUL2E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDF21F000DB;
+	Sat, 19 Dec 2026 23:41:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797723700;
-	bh=tROpZ3A/27u6reXHPEQJuJlutuYc13Gii5aP9Qi5rK4=;
+	s=k20260515; t=1797723701;
+	bh=SzsEziwuNFN9z3yK0H3TPSVkWu7TuBVb3z9n/Ztu6+w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MJwnlVjGOnp923XsOnAleqWI+PtAkKKhMl8O6ENfqzqOQGHsv7kux+TWs0DJDccWf
-	 GRZJ+VyTb/VxrwcjYrb5MeRCaYZ90LD+UYBhO39uIOoekxxMn8Flr0PZWS1G9oWXxD
-	 SmNBPOaTyHp0Wpruf0ayQKNAv9+FwJW2TG9um8viIbHmSNp5k+XaxkSnvYXq11JPJj
-	 C5KNqoawhsrIb8TPaBQfr6ij4UJ86TkL6upuVVgmp4wsxU1BywwnTF8kUDWQhlhWto
-	 ozwIWR5z51l7y5KHH1wb0oiQKjipykdFra2b/LnPAqwYUn+ufrKZUQsh4BgCRt12Z4
-	 3EQwqj4D4rNlA==
-Subject: Re: [PATCH net-next V6 1/5] net/mlx5: nodnic: Introduce the
- mlx5_nodnic driver
+	b=iubkUL2EAQT6a/XwVV5H92KtOmld5ERC97FPRY9gkV0Q7R5zuopfY3Z18Ec3rTIp0
+	 yiNDdG3bYLIQSNm9FLqjmxlgudimSrCXuh/Ylzo9V0iw94DuMyvXCJed6XcM670FCc
+	 gZ9BEspZy5jtCwxPB81Fk0S0KqE4JZlpzlzcmqThMveD0SaNUNGuCQ0WvbsXGY48MD
+	 MMx6rBuDLClFzgKEkxZ7XhqjlCABWPWczkN62VwZs/AcDI/S/ZwA+5aIDwzuBIBNZE
+	 YKrz+r5amuL0calkb/TcPNBj3ho7S5PgY9mJtAzvwfFy/8/KMwq2iANKeexmY/h4kv
+	 W1xNja6A8cRww==
+Subject: Re: [PATCH net-next V6 2/5] net/mlx5: nodnic: Implement data path
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,10 +48,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  willemb@google.com, cjubran@nvidia.com, gal@nvidia.com,
  linux-kernel@vger.kernel.org, shshitrit@nvidia.com, horms@kernel.org,
  mbloch@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com
-Date: Sat, 19 Dec 2026 23:41:38 +0000
-Message-ID: <179772369895.3147.1216946824029104594@kernel.org>
-In-Reply-To: <20261218060445.2261979-2-tariqt@nvidia.com>
-References: <20261218060445.2261979-2-tariqt@nvidia.com>
+Date: Sat, 19 Dec 2026 23:41:40 +0000
+Message-ID: <179772370056.3147.14937591445637517559@kernel.org>
+In-Reply-To: <20261218060445.2261979-3-tariqt@nvidia.com>
+References: <20261218060445.2261979-3-tariqt@nvidia.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 8
+Critical: 0 · High: 0 · Medium: 3 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,582 +76,484 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] mlx5_nodnic_update_carrier()
-  (drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c, line 539) calls…
-- [Medium] After writing nic_interface, the driver waits only for the
-  iseg 'initializing' bit to read 0.
-- [Medium] net/mlx5: nodnic: pcie_flr() without pci_cfg_access_lock() or
-  FLR check
-- [Medium] net/mlx5: nodnic: bus mastering not cleared before pcie_flr()
-  in dev_init()
-- [Low] Several values reported by the device are used in shifts, DMA
-  sizing and ioremap() without range checks.
-- [Low] The progress warning in mlx5_nodnic_wait_fw_init() (main.c:229)
-  prints '(state=0x%x)' with fw_initializing.
-- [Low] nodnic_ifc.h (line 233) declares working_buffer_addr_l in
-  mlx5_ifc_nodnic_port_settings_bits as a plain 32-bit address (u8…
-- [Low] mlx5_nodnic_vsc_read() and mlx5_nodnic_vsc_write()
-  (nodnic_pci_vsc.c:248 and :277) quietly clear bits 30 and 31…
-- [Low] mlx5_nodnic_read_mac_address() (main.c:670) builds the MAC from
-  two raw VSC reads and stores it with u64_to_ether_addr().
-- [Low] mlx5_nodnic_pci_init() (main.c:105) runs
-  mutex_init(&dev->pci_status_mutex).
-- [Low] mlx5_nodnic_open_queues() (en_cfg.c:482) calls
-  mlx5_nodnic_vsc_context_acquire(), which takes pci_cfg_access_lock()…
-- [Low] net/mlx5: nodnic: 15 file-local helpers unnecessarily declared
-  non-static
+- [Medium] Error CQEs never trigger any queue recovery.
+- [Medium] The CQ arm doorbell sequence number starts from two values
+  that disagree.
+- [Medium] net/mlx5: nodnic: GFP_ATOMIC RX ring alloc in
+  mlx5_nodnic_rq_alloc_pages()
+- [Low] The commit message does not mention that this patch now turns the
+  NODNIC port on and off from ndo_open and ndo_stop.
+- [Low] net/mlx5: nodnic: missing bounds checks on VSC ring, CQ, and UAR
+  config
 
 --
 
-net/mlx5: nodnic: Introduce the mlx5_nodnic driver
+net/mlx5: nodnic: Implement data path
 
-This adds a new PCI driver, mlx5_nodnic, for DRAM-less NVIDIA Mellanox NIC
-functions. It implements probe and remove, which cover FLR, firmware
-readiness polling, interface negotiation and capability discovery through a
-VSC config-space gateway. It also adds ring setup, a link-event IRQ and
-ndo_open/ndo_stop.
+This patch adds the TX and RX data paths to the mlx5_nodnic driver. It
+adds WQE posting, page-pool backed RX buffers, a shared-CQ NAPI poll
+loop with CQ re-arming, and TX/RX checksum offload. It also wires up
+ndo_start_xmit and ndo_features_check and sets IFF_DISABLE_NETPOLL.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+> new file mode 100644
+> index 0000000000000..cbea731fbdd2c
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+> @@ -0,0 +1,269 @@
+
+[ ... ]
+
+> +static void mlx5_nodnic_handle_err_cqe(struct mlx5_nodnic_cq *cq,
+> +				       struct mlx5_cqe64 *cqe64,
+> +				       int napi_budget)
+> +{
+
+[ ... ]
+
+> +	if (opcode == OPCODE_CQ_SEND_ERR) {
+> +		struct mlx5_nodnic_sq *sq = &priv->sq;
+> +		u16 sq_pi = mlx5_nodnic_sq_get_pi(sq, wqe_counter);
+> +
+> +		mlx5_nodnic_complete_send_wqe(sq, &sq->wqe_info[sq_pi],
+> +					      napi_budget);
+> +	} else {
+> +		struct mlx5_nodnic_rq *rq = &priv->rq;
+> +		u16 ci = wqe_counter & (rq->ring.num_entries - 1);
+> +
+> +		mlx5_nodnic_release_rx_wqe(rq, ci);
+> +	}
+> +}
+
+[Severity: Medium]
+
+After an SQ or RQ error completion, is anything expected to recover the
+queue? mlx5_nodnic_handle_err_cqe() releases only the one slot named by
+wqe_counter. Nothing resets the SQ or RQ, cycles the port, or schedules
+recovery work. There is also no ndo_tx_timeout handler.
+
+mlx5_nodnic_napi_poll() then reposts every free RX slot unconditionally:
+
+    if (!mlx5_nodnic_rq_post_wqes(priv))
+        return budget;
+
+mlx5e treats LOCAL_QP_OP_ERR, LOCAL_LENGTH_ERR, LOCAL_PROT_ERR and
+WR_FLUSH_ERR as needing recovery (see cqe_syndrome_needs_recover() in
+core/en/health.h).
+
+Suppose the NODNIC hardware also leaves the work queue in an error state
+after one of these completions. Would each reposted RX buffer then come
+back as another flush error CQE? NAPI would keep cycling through
+release, repost and flush in softirq, with only rate-limited logs. On the
+TX side, every later transmit would be flushed silently. Only ifdown/ifup
+would recover.
+
+There might also be a remote trigger. mlx5_nodnic_rq_post_one() gives
+each RX WQE a fixed-size buffer:
+
+    wqe->byte_count = cpu_to_be32(MLX5_NODNIC_HW_MTU);
+
+As far as I can see, no MTU or maximum frame size is programmed into the
+port, and nodnic_ifc.h has no field for one. If the firmware default
+accepts frames larger than 1522 bytes, could a single oversized frame
+from a peer cause LOCAL_LENGTH_ERR on the RQ?
+
+This looks the same at the end of the series. Later patches only add
+stats calls to this path, and the health monitoring patch says recovery
+from fatal errors is not handled.
+
+[ ... ]
+
+> +void mlx5_nodnic_arm_cq(struct mlx5_nodnic_cq *cq)
+> +{
+> +	struct mlx5_nodnic_core_dev *dev =
+> +		container_of(cq, struct mlx5_nodnic_priv, cq)->core_dev;
+> +	__be32 doorbell[2];
+> +	u32 sn, ci, val;
+> +
+> +	sn = cq->arm_sn & 3;
+> +	ci = cq->cc & 0xffffff;
+> +	val = sn << 28 | MLX5_CQ_DB_REQ_NOT | ci;
+> +
+> +	/* arm_db is the second dword of the CQ doorbell record */
+> +	cq->dbr.db[1] = cpu_to_be32(val);
+
+[Severity: Medium]
+
+Do the initial arm sequence numbers agree? On every open,
+mlx5_nodnic_init_cq_dbr() seeds this same dword with cmd_sn 2:
+
+    #define MLX5_NODNIC_CQ_INIT_CMD_SN cpu_to_be32(2 << 28)
+    ...
+    dev->priv->cq.dbr.db[1] = MLX5_NODNIC_CQ_INIT_CMD_SN;
+
+This patch starts the software counter at 0 in mlx5_nodnic_open_cq():
+
+    cq->arm_sn = 0;
+
+The first arm after open comes from the napi_schedule() in
+mlx5_nodnic_activate_queues(). No interrupt has incremented arm_sn yet,
+so the arm is written with sn 0:
+
+ndo_open
+  mlx5_nodnic_activate_queues()
+    napi_schedule()
+      mlx5_nodnic_napi_poll()
+        napi_complete_done()
+        mlx5_nodnic_arm_cq()    <- sn = 0, DBR was seeded with sn = 2
+
+The mlx5 arm protocol uses cmd_sn to tell new arm requests from stale
+ones. The firmware might take its expected sn from the seeded value, or
+keep CQ sn state across close/open while arm_sn goes back to 0. Could
+this first arm be ignored in either case?
+
+If so, no data interrupt would arrive after the first NAPI completion.
+RX would stall, TX completions would never be reaped, and the TX queue
+would eventually stop.
+
+If the firmware accepts sn 0 as a new request because it differs from
+2, this is harmless. Could a comment explain why the seed is 2 while
+arm_sn starts at 0?
+
+[ ... ]
 
 > diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-> new file mode 100644
-> index 0000000000000..5aa954732cce1
-> --- /dev/null
+> index 5aa954732cce1..41d3730d0b843 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
 > +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
-> @@ -0,0 +1,839 @@
 
 [ ... ]
 
-> +static u32 mlx5_nodnic_calc_ring_size(struct mlx5_nodnic_core_dev *dev,
-> +				      int stride)
+> @@ -578,6 +648,152 @@ void mlx5_nodnic_refresh_carrier(struct mlx5_nodnic_priv *priv)
+
+[ ... ]
+
+> +/* If the port can't be disabled, stop the device from mastering the bus,
+> + * so it can't DMA into the buffers that are about to be freed.
+> + * Bus mastering is restored on the next open.
+> + */
+> +static void mlx5_nodnic_quiesce_port(struct mlx5_nodnic_core_dev *dev)
 > +{
-> +	u32 ring_size = MLX5_NODNIC_RING_ENTRIES * stride;
-> +	u32 max_supported = 1U << dev->log_max_ring_size;
-
-[Severity: Low]
-dev->log_max_ring_size comes straight from the 6-bit log_max_ring_size field
-read in mlx5_nodnic_read_ring_config(). Is this shift undefined if the device
-reports 32 or more?
-
-If it reports less than log2(stride), wouldn't ring->num_entries in
-mlx5_nodnic_init_ring() end up as 0?
-
-mlx5_nodnic_read_cq_ring_size() has a similar pattern:
-
-	log_cq_size = MLX5_GET(nodnic_q_addr_l, &cq_addr_l, log_size);
-	cq->num_entries = 1ULL << log_cq_size;
-	cq->log_num_entries = log_cq_size;
-
-cq->num_entries is a u32, so this truncates to 0 for log_cq_size >= 32, but
-log_num_entries keeps the full value. mlx5_nodnic_init_cq_ring() then sizes
-the CQ DMA buffer from the truncated count, while the device would still use
-2^log_cq_size entries.
-
-mlx5_nodnic_init_uar_map() has the same issue:
-
-	uar_page_size = 1U << dev->log_uar_page_size;
-
-	paddr = dev->bar_addr +
-		((phys_addr_t)dev->send_ring0_uar_index * uar_page_size);
-
-	base = ioremap(paddr, uar_page_size);
-
-log_uar_page_size is an 8-bit field, and send_ring0_uar_index is a raw 32-bit
-value. Neither is checked against pci_resource_len(pdev, 0). Later in the
-series, the TX doorbell in mlx5_nodnic_tx_notify_hw() and the CQ arm path
-write through this mapping.
-
-Could these device-reported values be range-checked when they are read?
-Firmware that follows its spec shouldn't report them, so this is mostly
-hardening. Even so, storing a 1ULL shift in a u32 looks inconsistent.
-
-> +
-> +	return min(ring_size, max_supported);
-> +}
-
-[ ... ]
-
-> +int mlx5_nodnic_init_working_buffer(struct mlx5_nodnic_core_dev *dev)
-> +{
-> +	struct mlx5_nodnic_ring *work_buf = &dev->priv->working_buffer;
-> +	u32 size = SZ_1K << dev->log_working_buffer_size;
-> +	int err;
-> +
-> +	err = mlx5_nodnic_alloc_ring(dev, work_buf, size);
-> +	if (err)
-> +		return err;
-> +
-> +	err = mlx5_nodnic_write_ring_addr(dev, work_buf->dma_handle,
-> +					  MLX5_NODNIC_PORT_WORK_BUF_ADDR_H,
-> +					  MLX5_NODNIC_PORT_WORK_BUF_ADDR_L);
-
-[Severity: Medium]
-Bus mastering isn't cleared before the FLR. mlx5_nodnic_pci_init()
-only calls pci_enable_device(), which leaves PCI_COMMAND_MASTER as it
-was. Pre-boot firmware might have left it enabled on this PF, and
-the commit message lists pre-boot as a target environment. A
-previous kernel via kexec/kdump might have too. In either case the
-function can keep issuing DMA while pcie_flr() waits for pending
-transactions.
-
-pci_save_state() also captures PCI_COMMAND with MASTER still set.
-pci_restore_state() then turns bus mastering back on right after the
-reset, before any rings or port state exist. That contradicts the
-comment in mlx5_nodnic_enable_port(), which defers pci_set_master()
-until the port configuration writes are done so the device can't
-resume DMA with stale state.
-
-The PCI core clears the command register in
-pci_dev_save_and_disable() before it resets a function. Should
-mlx5_nodnic_dev_init() call pci_clear_master() before
-pci_save_state()? Bus mastering would then be off across the reset
-and stay off after the restore until mlx5_nodnic_enable_port() sets
-it.
-
-[Severity: Medium]
-mlx5_nodnic_dev_init() runs pci_save_state(), pcie_flr() and
-pci_restore_state() with only the driver core device lock held.
-pcie_flr() doesn't take pci_cfg_access_lock(). The userspace
-config accessors, pci_user_read_config_*() and
-pci_user_write_config_*(), don't look at device_lock(). They only
-block when dev->block_cfg_access is set.
-
-That leaves two races. A concurrent lspci, setpci or udev access to
-the config space can land in the FLR window, where PCIe r4.0 sec
-6.6.2 allows the function to silently discard requests. It can also
-race with pci_restore_state() while it rewrites the BARs,
-PCI_COMMAND and the MSI-X state. Reads can return garbage, and a
-userspace write can be lost or can clobber what was just restored.
-
-pcie_flr() is also called directly. That skips the
-PCI_DEV_FLAGS_NO_FLR_RESET and PCI_EXP_DEVCAP_FLR checks that
-pcie_reset_flr() does. If a quirk ever marks this function as not
-FLR-safe, probe would still reset it.
-
-Could the save/reset/restore sequence be wrapped in
-pci_cfg_access_lock() and pci_cfg_access_unlock(), and use
-pcie_reset_flr(dev->pdev, false) for the reset itself? The core
-reset paths do this through pci_dev_lock(). The in-kernel config
-accessors that pcie_flr() and pci_restore_state() use don't wait on
-block_cfg_access, so they keep working while it is held.
-
-[Severity: Low]
-nodnic_ifc.h declares this register as a plain 32-bit address:
-
-mlx5_ifc_nodnic_port_settings_bits {
-	...
-	u8 working_buffer_addr_h[0x20];
-	u8 working_buffer_addr_l[0x20];
-	...
-}
-
-mlx5_nodnic_write_ring_addr() instead treats it as a nodnic_q_addr_l register.
-It reads the low dword back, puts address bits 31:12 into the 20-bit q_addr_l
-field and keeps whatever was already in the low 12 bits:
-
-	err = mlx5_nodnic_vsc_cfg_read_be32(dev->vsc_ctx, offset_l, &addr_l);
-	...
-	MLX5_SET(nodnic_q_addr_l, &addr_l, q_addr_l,
-		 lower_32_bits(dma_handle) >> 12);
-
-If the low 12 bits are address bits for the working buffer, could non-zero
-contents read back from them end up OR'd into the programmed DMA address?
-
-Which one is wrong here, the ifc definition or the reuse of this helper?
-
-[ ... ]
-
-> +static int mlx5_nodnic_open_queues(struct mlx5_nodnic_core_dev *dev)
-> +{
-> +	struct mlx5_nodnic_vsc_ctx *vsc_ctx = dev->vsc_ctx;
-> +	int err;
-> +
-> +	/* one doorbell record shared by both SQ and RQ */
-> +	err = mlx5_nodnic_alloc_dbr(dev, &dev->priv->dbr);
-> +	if (err)
-> +		return err;
-> +
-> +	err = mlx5_nodnic_vsc_context_acquire(vsc_ctx);
-> +	if (err)
-> +		goto err_free_dbr;
-> +
-> +	err = mlx5_nodnic_open_sq(dev);
-> +	if (err)
-> +		goto err_release_vsc;
-> +
-> +	err = mlx5_nodnic_open_rq(dev);
-> +	if (err)
-> +		goto err_close_sq;
-> +
-> +	err = mlx5_nodnic_open_cq(dev);
-> +	if (err)
-> +		goto err_close_rq;
-> +
-> +	err = mlx5_nodnic_init_working_buffer(dev);
-> +	if (err)
-> +		goto err_close_cq;
-> +
-> +	mlx5_nodnic_vsc_context_release(vsc_ctx);
-
-[Severity: Low]
-mlx5_nodnic_vsc_context_acquire() takes pci_cfg_access_lock() and the hardware
-VSC semaphore. Both stay held across every dma_alloc_coherent(GFP_KERNEL) call
-in mlx5_nodnic_open_sq(), mlx5_nodnic_open_rq(), mlx5_nodnic_open_cq() and
-mlx5_nodnic_init_working_buffer(). By the end of the series this section also
-covers kvcalloc(), netif_napi_add_config_locked() and request_irq().
-
-While block_cfg_access is set, userspace config-space accesses (lspci,
-setpci, sysfs config) wait in pci_wait_cfg(). Other users of the gateway
-also have to wait, such as the link-event IRQ thread through
-mlx5_nodnic_refresh_carrier_locked(), or FW tools that share the semaphore.
-They can give up with -EBUSY after VSC_MAX_RETRIES.
-
-Could the DMA buffers be allocated before the gateway is acquired, so that
-only the register I/O happens inside it?
-
-[ ... ]
-
-> +static void mlx5_nodnic_update_carrier(struct mlx5_nodnic_priv *priv,
-> +				       __be32 event)
-> +{
-> +	u32 port_state = MLX5_GET(nodnic_port_event, &event, port_state);
-> +	bool up = port_state == MLX5_NODNIC_PORT_STATE_ACTIVE;
-> +
-> +	/* Force re-notification if state is unchanged */
-> +	if (up == netif_carrier_ok(priv->netdev)) {
-> +		netif_carrier_event(priv->netdev);
-> +		return;
-> +	}
-
-[Severity: Medium]
-netif_carrier_event() is meant for the case where the device detected a
-carrier event but the state didn't change. Does that hold for every caller
-here?
-
-mlx5_nodnic_open_locked() reaches this function through
-mlx5_nodnic_refresh_carrier_locked() with no hardware event involved. Carrier
-is always off at that point, because mlx5_nodnic_create_netdev() and
-mlx5_nodnic_close_locked() both call netif_carrier_off(). So every ndo_open
-with the link down takes this branch:
-
-net/sched/sch_generic.c:netif_carrier_event() {
-	...
-	atomic_inc(&dev->carrier_up_count);
-	atomic_inc(&dev->carrier_down_count);
-	linkwatch_fire_event(dev);
-}
-
-Wouldn't that bump carrier_up_count and carrier_down_count and send a link
-notification for a flap that never happened?
-
-The same applies to event IRQs raised for other port_event causes, such as
-port_management_change or driver_reset_needed.
-
-[ ... ]
-
-> +void mlx5_nodnic_build_netdev(struct net_device *netdev)
-> +{
-> +	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
-> +	struct mlx5_nodnic_core_dev *core_dev;
-> +
-> +	core_dev = priv->core_dev;
-> +
-> +	SET_NETDEV_DEV(netdev, core_dev->device);
-> +
-> +	netdev->netdev_ops = &mlx5_nodnic_netdev_ops;
-> +	netdev->request_ops_lock = true;
-> +
-> +	eth_hw_addr_set(netdev, core_dev->mac_address);
-
-[Severity: Low]
-mlx5_nodnic_read_mac_address() builds dev->mac_address from two raw VSC reads
-with u64_to_ether_addr(). Here it is installed without an
-is_valid_ether_addr() check. mlx5_nodnic_netdev_ops has no .ndo_validate_addr
-either, so __dev_open() won't reject the address.
-
-If an unprovisioned function reports an all-zero, broadcast or multicast MAC,
-would the netdev come up and transmit with that source address?
-
-mlx5e falls back to eth_hw_addr_random() when the queried MAC is zero. Would
-something similar make sense here?
-
-> +}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-> new file mode 100644
-> index 0000000000000..b905deda56dcd
-> --- /dev/null
-> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
-> @@ -0,0 +1,867 @@
-
-[ ... ]
-
-> +static void mlx5_nodnic_pci_close(struct mlx5_nodnic_core_dev *dev)
-> +{
-> +	pci_free_irq_vectors(dev->pdev);
-> +	iounmap(dev->iseg);
-> +	release_bar(dev->pdev);
-> +	mlx5_nodnic_pci_disable_device(dev);
-> +	mlx5_nodnic_vsc_cleanup(dev->vsc_ctx);
-> +}
-> +
-> +static int
-> +mlx5_nodnic_pci_init(struct mlx5_nodnic_core_dev *dev, struct pci_dev *pdev)
-> +{
-> +	int err;
-> +
-> +	mutex_init(&dev->pci_status_mutex);
-
-[Severity: Low]
-This isn't a bug, but pci_status_mutex is never passed to mutex_destroy().
-Neither mlx5_nodnic_pci_close() nor the paths that kfree(dev) do it. Those
-paths are the probe error path and mlx5_nodnic_remove_one().
-
-priv->state_lock does get a matching mutex_destroy() in
-mlx5_nodnic_cleanup_priv(). Should pci_status_mutex be destroyed the same
-way?
-
-[ ... ]
-
-> +		if (time_after(jiffies, warn)) {
-> +			mlx5_nodnic_core_warn(dev,
-> +					      "FW still in %s state, %u ms remaining (state=0x%x)\n",
-> +					      init_state,
-> +					      jiffies_to_msecs(end - jiffies),
-> +					      fw_initializing);
-
-[Severity: Low]
-fw_initializing is the 1-bit initializing flag from
-mlx5_nodnic_get_fw_initializing(). This warning only fires while that flag is
-non-zero, so won't it always print state=0x1?
-
-Was the intent to report the 4-bit initializing_state field (or
-reset_state_machine) from the same mlx5_ifc_nodnic_iseg_initializing_word_bits
-word?
-
-[ ... ]
-
-> +static void mlx5_nodnic_dev_cleanup(struct mlx5_nodnic_core_dev *dev)
-> +{
-> +	int interface = MLX5_NODNIC_ISEG_NIC_INTERFACE_DISABLED;
 > +	int err;
 > +
 > +	err = mlx5_nodnic_vsc_context_acquire(dev->vsc_ctx);
-> +	if (err)
-> +		return;
+> +	if (!err) {
+> +		err = mlx5_nodnic_disable_port(dev);
+> +		mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
+> +	}
 > +
-> +	err = mlx5_nodnic_write_nic_interface(dev, interface);
+> +	if (err)
+> +		pci_clear_master(dev->pdev);
+> +}
+> +
+> +static int mlx5_nodnic_activate_queues(struct mlx5_nodnic_core_dev *dev)
+> +{
+
+[ ... ]
+
+> +	err = mlx5_nodnic_enable_port(dev);
 > +	mlx5_nodnic_vsc_context_release(dev->vsc_ctx);
 > +	if (err)
+> +		goto err_port;
+
+[Severity: Low]
+
+This isn't a bug, but should the commit message describe the port
+enable/disable changes? In the parent commit, mlx5_nodnic_enable_port()
+and mlx5_nodnic_disable_port() had no callers.
+
+With this patch:
+
+- ndo_open turns on data/event MSI-X, network_en, receive_filter_en,
+  dma_en and bus mastering through mlx5_nodnic_activate_queues().
+- mlx5_nodnic_disable_port() now returns int instead of void.
+- ndo_stop and the open error path call mlx5_nodnic_quiesce_port().
+  If the VSC acquire or the port disable fails, that function calls
+  pci_clear_master() on the PCI function.
+
+Clearing bus mastering also blocks the event interrupt until the next
+successful open. The changelog only covers the TX/RX/NAPI work.
+
+[ ... ]
+
+> @@ -432,14 +488,28 @@ int mlx5_nodnic_open_sq(struct mlx5_nodnic_core_dev *dev)
+>  
+>  	ring->lkey = dev->lkey;
+>  
+> +	sq->wqe_info = kvcalloc(ring->num_entries,
+> +				sizeof(struct mlx5_nodnic_tx_wqe_info),
+> +				GFP_KERNEL);
+> +	if (!sq->wqe_info) {
+> +		err = -ENOMEM;
+> +		goto err_free_ring;
+> +	}
+> +
+>  	return 0;
+> +
+> +err_free_ring:
+> +	mlx5_nodnic_free_ring(dev, ring);
+> +	return err;
+>  }
+>  
+>  static void mlx5_nodnic_close_sq(struct mlx5_nodnic_core_dev *dev)
+>  {
+>  	struct mlx5_nodnic_sq *sq = &dev->priv->sq;
+>  
+> +	mlx5_nodnic_sq_free_pending(sq);
+>  	mlx5_nodnic_free_ring(dev, &sq->ring);
+> +	kvfree(sq->wqe_info);
+>  }
+>  
+>  int mlx5_nodnic_open_rq(struct mlx5_nodnic_core_dev *dev)
+
+[Severity: Low]
+Should the ring, CQ and UAR geometry read over the VSC be sanity
+checked before the new data path starts indexing with it?
+
+dev->log_max_ring_size, log_cq_size, dev->log_uar_page_size and
+dev->send_ring0_uar_index come straight from VSC reads, and nothing
+range checks them. This patch adds several consumers that trust them:
+
+- mlx5_nodnic_calc_ring_size() computes 1U << dev->log_max_ring_size
+  from a 6-bit field, which is undefined for values of 32 and above.
+  For small values the ring size drops below the stride and
+  ring->num_entries becomes 0. kvcalloc() in mlx5_nodnic_open_sq()
+  and mlx5_nodnic_rq_alloc_pages() then returns ZERO_SIZE_PTR, and
+  the num_entries - 1 masks in mlx5_nodnic_sq_get_pi(),
+  mlx5_nodnic_rq_get_pi(), mlx5_nodnic_handle_recv_cqe() and
+  mlx5_nodnic_handle_err_cqe() turn into 0xffffffff. A wqe_counter
+  from the CQE would then index far past the end of wqe_info and
+  rq->pages.
+
+- For log_cq_size of 32 or more, mlx5_nodnic_read_cq_ring_size()
+  truncates cq->num_entries to 0, and the shift in
+  mlx5_nodnic_cq_get_sw_ownership_val() is undefined. On 32-bit
+  builds (the Kconfig doesn't depend on 64BIT), values from 26 to 31
+  overflow the size_t allocation size in mlx5_nodnic_init_cq_ring(),
+  while mlx5_nodnic_init_cqes_ownership() still writes op_own for all
+  cq->num_entries entries.
+
+- mlx5_nodnic_init_uar_map() maps 1U << dev->log_uar_page_size bytes
+  at page send_ring0_uar_index of BAR0. It doesn't check that the
+  page is at least MLX5_BF_OFFSET + 8 bytes or that the window fits
+  inside pci_resource_len(pdev, 0). mlx5_nodnic_tx_notify_hw() and
+  mlx5_nodnic_arm_cq() then do 64-bit MMIO writes at MLX5_BF_OFFSET
+  and MLX5_CQ_DOORBELL into that mapping.
+
+With conforming firmware none of this triggers, so this is a
+robustness issue rather than a security one. The more realistic case
+is a link drop in the middle of mlx5_nodnic_read_config(). Config
+reads then return 0xffffffff, and mlx5_nodnic_vsc_wait_on_flag() sees
+the flag bit set and succeeds. The driver would then store
+log_uar_page_size = 255 and send_ring0_uar_index = 0xffffffff for the
+next ndo_open.
+
+Would it make sense to reject log sizes outside the range the driver
+supports when reading the config, including rings smaller than one
+stride? Could the UAR window also be checked against the BAR length
+before ioremap()? This looks the same at the end of the series.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+> @@ -0,0 +1,169 @@
+> +// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
+> +// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+> +
+> +#include <linux/errno.h>
+> +#include <linux/if_vlan.h>
+> +#include <linux/kernel.h>
+> +#include <linux/netdevice.h>
+> +#include <linux/skbuff.h>
+> +#include <linux/types.h>
+> +
+> +#include "en.h"
+> +#include "nodnic.h"
+> +#include "rx.h"
+> +
+> +int mlx5_nodnic_rq_alloc_pages(struct mlx5_nodnic_rq *rq)
+> +{
+> +	int entries = rq->ring.num_entries;
+> +	struct page *page;
+> +
+> +	rq->pages = kvcalloc(rq->ring.num_entries, sizeof(*rq->pages),
+> +			     GFP_KERNEL);
+> +	if (!rq->pages)
+> +		return -ENOMEM;
+> +
+> +	for (int i = 0; i < entries; i++) {
+> +		page = page_pool_dev_alloc_pages(rq->page_pool);
+> +		if (unlikely(!page))
+> +			goto err_free_pages;
+> +
+> +		rq->pages[i] = page;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_free_pages:
+> +	mlx5_nodnic_rq_free_pages(rq);
+> +	return -ENOMEM;
+> +}
+> +
+> +void mlx5_nodnic_rq_free_pages(struct mlx5_nodnic_rq *rq)
+> +{
+> +	u32 i;
+> +
+> +	for (i = 0; i < rq->ring.num_entries; i++) {
+> +		if (!rq->pages[i])
+> +			continue;
+> +
+> +		page_pool_put_full_page(rq->page_pool,
+> +					rq->pages[i], false);
+> +	}
+> +
+> +	kvfree(rq->pages);
+> +}
+> +
+> +static void mlx5_nodnic_rq_push_db(struct mlx5_nodnic_priv *priv)
+> +{
+> +	struct mlx5_nodnic_rq *rq = &priv->rq;
+> +
+> +	/* ensure wqes are visible to device before updating dbr */
+> +	dma_wmb();
+> +
+> +	/* update local DB record */
+> +	priv->dbr.db[MLX5_NODNIC_RCV_DBR] = cpu_to_be32(rq->pc & 0xffff);
+> +}
+> +
+> +static u16 mlx5_nodnic_rq_get_pi(struct mlx5_nodnic_rq *rq)
+> +{
+> +	return rq->pc & (rq->ring.num_entries - 1);
+> +}
+> +
+> +static int mlx5_nodnic_rq_post_one(struct mlx5_nodnic_rq *rq)
+> +{
+> +	u16 pi = mlx5_nodnic_rq_get_pi(rq);
+> +	struct mlx5_nodnic_rx_wqe *wqe;
+> +
+> +	if (!rq->pages[pi]) {
+> +		rq->pages[pi] = page_pool_dev_alloc_pages(rq->page_pool);
+> +		if (unlikely(!rq->pages[pi]))
+> +			return -ENOMEM;
+> +	}
+> +
+> +	wqe = (struct mlx5_nodnic_rx_wqe *)
+> +	      ((u8 *)rq->ring.wq + pi * MLX5_NODNIC_RQ_STRIDE_BYTES);
+> +	wqe->byte_count = cpu_to_be32(MLX5_NODNIC_HW_MTU);
+> +	wqe->lkey = cpu_to_be32(rq->ring.lkey);
+> +	wqe->addr = cpu_to_be64(page_pool_get_dma_addr(rq->pages[pi]) +
+> +				MLX5_NODNIC_SKB_HEADROOM_BYTES);
+> +	rq->pc++;
+> +
+> +	return 0;
+> +}
+> +
+> +bool mlx5_nodnic_rq_post_wqes(struct mlx5_nodnic_priv *priv)
+> +{
+> +	struct mlx5_nodnic_rq *rq = &priv->rq;
+> +	u32 avail;
+> +	int i;
+> +
+> +	avail = rq->ring.num_entries - (u16)(rq->pc - rq->cc);
+> +	for (i = 0; i < avail; i++) {
+> +		if (mlx5_nodnic_rq_post_one(rq))
+> +			break;
+> +	}
+> +
+> +	if (i)
+> +		mlx5_nodnic_rq_push_db(priv);
+> +
+> +	return i == avail;
+> +}
+> +
+> +static void nodnic_handle_rx_csum(struct net_device *netdev,
+> +				  const struct mlx5_cqe64 *cqe,
+> +				  struct sk_buff *skb)
+> +{
+> +	skb->ip_summed = CHECKSUM_NONE;
+> +
+> +	if (unlikely(!(netdev->features & NETIF_F_RXCSUM)))
 > +		return;
 > +
-> +	mlx5_nodnic_wait_fw_init(dev, "teardown");
+> +	if (likely((cqe->hds_ip_ext & CQE_L3_OK) &&
+> +		   (cqe->hds_ip_ext & CQE_L4_OK)))
+> +		skb->ip_summed = CHECKSUM_UNNECESSARY;
+> +}
+> +
+> +void mlx5_nodnic_handle_recv_cqe(struct mlx5_nodnic_cq *cq,
+> +				 struct mlx5_cqe64 *cqe)
+> +{
+> +	struct mlx5_nodnic_priv *priv = container_of(cq,
+> +						     struct mlx5_nodnic_priv,
+> +						     cq);
+> +	u32 byte_count = be32_to_cpu(cqe->byte_cnt);
+> +	struct mlx5_nodnic_rq *rq = &priv->rq;
+> +	u16 wqe_counter, ci;
+> +	struct sk_buff *skb;
+> +	struct page *page;
+> +
+> +	wqe_counter = be16_to_cpu(cqe->wqe_counter);
+> +	ci = wqe_counter & (rq->ring.num_entries - 1);
+> +	page = rq->pages[ci];
+> +
+> +	page_pool_dma_sync_for_cpu(rq->page_pool, page, 0, byte_count);
+> +
+> +	skb = napi_build_skb(page_address(page), PAGE_SIZE);
+> +	if (unlikely(!skb))
+> +		goto err_recycle;
+> +
+> +	skb_mark_for_recycle(skb);
+> +	rq->pages[ci] = NULL;
+> +
+> +	skb_reserve(skb, MLX5_NODNIC_SKB_HEADROOM_BYTES);
+> +	skb_put(skb, byte_count);
+> +	skb->protocol = eth_type_trans(skb, priv->netdev);
+> +	nodnic_handle_rx_csum(priv->netdev, cqe, skb);
+> +
+> +	napi_gro_receive(&cq->napi, skb);
+> +	rq->cc++;
+> +
+> +	return;
+> +
+> +err_recycle:
+> +	mlx5_nodnic_release_rx_wqe(rq, ci);
+> +}
+> +
+> +void mlx5_nodnic_release_rx_wqe(struct mlx5_nodnic_rq *rq, u16 ci)
+> +{
+> +	page_pool_put_full_page(rq->page_pool, rq->pages[ci], true);
+> +	rq->pages[ci] = NULL;
+> +	rq->cc++;
 > +}
 
 [Severity: Medium]
-After the DISABLED write, mlx5_nodnic_wait_fw_init() returns on the first
-poll that reads initializing == 0. nic_interface is never read back to
-confirm that it actually became DISABLED.
+Is there a reason to fill the whole RX ring with GFP_ATOMIC here?
 
-Suppose firmware hasn't raised the initializing bit yet when the first poll
-runs. Would the wait return immediately? The remove path would then free the
-IRQ vectors, unmap and disable the PCI device while the interface change is
-still in progress.
+mlx5_nodnic_rq_alloc_pages() is only called from ndo_open, through
+mlx5_nodnic_open_locked() -> mlx5_nodnic_activate_queues() ->
+mlx5_nodnic_activate_rq(). It runs with state_lock held and before
+the port or NAPI is enabled. That is sleepable process context, and
+the rq->pages array just above is already allocated with GFP_KERNEL.
 
-For the equivalent teardown request, mlx5 core waits until mlx5_get_nic_state()
-reports MLX5_INITIAL_SEG_NIC_INTERFACE_DISABLED.
+page_pool_dev_alloc_pages() hardcodes GFP_ATOMIC | __GFP_NOWARN. Every
+page for the ring is therefore taken without direct reclaim and can
+dip into the atomic reserves. For a 1024 entry ring that is 4MB with
+4K pages, or 64MB on arm64 with 64K pages.
 
-mlx5_nodnic_dev_init() follows the same pattern after writing NO_DRAM_NIC:
+Under memory pressure, ndo_open can then fail with -ENOMEM where a
+GFP_KERNEL allocation would have succeeded after reclaim. The open
+also drains reserves that genuine atomic callers rely on.
 
-	err = mlx5_nodnic_wait_fw_init(dev, "post-MLX5_NODNIC setup");
-	...
-	err = mlx5_nodnic_read_config(dev);
+The failure path unwinds cleanly through mlx5_nodnic_rq_free_pages(),
+so nothing leaks. Could the initial fill use
+page_pool_alloc_pages(rq->page_pool, GFP_KERNEL) instead, like mlx4,
+mvneta and stmmac do? The refill in mlx5_nodnic_rq_post_one() runs
+from NAPI and should keep using page_pool_dev_alloc_pages().
 
-Could mlx5_nodnic_read_config() read no_dram_nic_offset and the capability
-registers before firmware has published them?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
-> new file mode 100644
-> index 0000000000000..2c608dd61260c
-> --- /dev/null
-> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
-> @@ -0,0 +1,341 @@
-
-[ ... ]
-
-> +static int mlx5_nodnic_vsc_read(struct mlx5_nodnic_vsc_ctx *ctx,
-> +				unsigned int address, u32 *data)
-> +{
-> +	int err;
-> +
-> +	/* Write the address with the flag and syndrome bits cleared */
-> +	address &= ~(MLX5_NODNIC_VSC_ADDR_FLAG | MLX5_NODNIC_VSC_ADDR_SYND);
-
-[Severity: Low]
-In mlx5 core, mlx5_vsc_gw_read() and mlx5_vsc_gw_write() return -EINVAL when
-the requested address has the flag or syndrome bits set. Here those bits are
-silently cleared instead, and mlx5_nodnic_vsc_write() does the same.
-
-Every *_cfg_* accessor passes ctx->offset + address. ctx->offset is the raw
-no_dram_nic_offset that mlx5_nodnic_vsc_read_offset() stores without
-validation.
-
-If that offset had bit 30 or 31 set, wouldn't every NODNIC config read and
-write go to an aliased register and still report success?
-
-Should these helpers reject such addresses the way the core gateway does?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-> --- /dev/null
-> +++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
-> @@ -0,0 +1,105 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB */
-> +// Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-> +
-> +#ifndef __MLX5_NODNIC_H__
-> +#define __MLX5_NODNIC_H__
-> +
-> +#include <linux/mlx5/device.h>
-> +#include <linux/pci.h>
-> +#include <linux/sched.h>
-> +
-> +struct mlx5_nodnic_priv;
-> +
-> +#define mlx5_nodnic_core_dbg(__dev, format, ...)		\
-> +	dev_dbg((__dev)->device, "%s:%d:(pid %d): " format,	\
-> +		 __func__, __LINE__, current->pid,		\
-> +		 ##__VA_ARGS__)
-> +
-> +#define mlx5_nodnic_core_err(__dev, format, ...)		\
-> +	dev_err((__dev)->device, "%s:%d:(pid %d): " format,	\
-> +		__func__, __LINE__, current->pid,		\
-> +	       ##__VA_ARGS__)
-> +
-> +#define mlx5_nodnic_core_warn(__dev, format, ...)		\
-> +	dev_warn((__dev)->device, "%s:%d:(pid %d): " format,	\
-> +		__func__, __LINE__, current->pid,		\
-> +		##__VA_ARGS__)
-> +
-> +enum {
-> +	MLX5_NODNIC_PORT_STATE_DOWN,
-> +	MLX5_NODNIC_PORT_STATE_INITIALIZE,
-> +	MLX5_NODNIC_PORT_STATE_ARMED,
-> +	MLX5_NODNIC_PORT_STATE_ACTIVE,
-> +};
-> +
-> +enum mlx5_nodnic_pci_status {
-> +	MLX5_NODNIC_PCI_STATUS_DISABLED,
-> +	MLX5_NODNIC_PCI_STATUS_ENABLED,
-> +};
-> +
-> +enum mlx5_nodnic_device_state {
-> +	NODNIC_DEVICE_STATE_UP = 1,
-> +	NODNIC_DEVICE_STATE_INTERNAL_ERROR,
-> +};
-> +
-> +enum mlx5_nodnic_msix {
-> +	MLX5_NODNIC_DATA_MSIX,
-> +	MLX5_NODNIC_EVENT_MSIX,
-> +	MLX5_NODNIC_NUM_MSIX,
-> +};
-> +
-> +struct mlx5_nodnic_vsc_ctx;
-> +
-> +struct mlx5_nodnic_core_dev {
-> +	struct mlx5_nodnic_priv		*priv;
-> +	struct device			*device;
-> +	struct pci_dev			*pdev;
-> +	bool				netdev_registered;
-> +
-> +	/* sync pci state */
-> +	struct mutex			pci_status_mutex;
-> +	enum mlx5_nodnic_pci_status	pci_status;
-> +
-> +	struct mlx5_init_seg __iomem	*iseg;
-> +	phys_addr_t			bar_addr;
-> +	struct mlx5_nodnic_vsc_ctx	*vsc_ctx;
-> +	void __iomem			*uar_base;
-> +
-> +	u8				log_working_buffer_size;
-> +	u8				log_max_ring_size;
-> +	u8				log_uar_page_size;
-> +	u32				send_ring0_uar_index;
-> +
-> +	u8				mac_address[6];
-> +	u32				lkey;
-> +
-> +	int				event_irqn;
-> +
-> +	enum mlx5_nodnic_device_state	state;
-> +};
-> +
-> +void mlx5_nodnic_start_health_poll(struct mlx5_nodnic_core_dev *dev);
-> +void mlx5_nodnic_stop_health_poll(struct mlx5_nodnic_core_dev *dev);
-> +
-> +/*
-> + * VSC-gated helpers: the caller must hold the VSC context across these calls.
-> + */
-> +int mlx5_nodnic_open_rq(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_open_sq(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_open_cq(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_init_working_buffer(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_enable_port(struct mlx5_nodnic_core_dev *dev);
-> +void mlx5_nodnic_disable_port(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_get_fw_initializing(struct mlx5_nodnic_core_dev *dev,
-> +				    u8 *initializing);
-> +int mlx5_nodnic_set_nic_interface(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_check_supported(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_write_nic_interface(struct mlx5_nodnic_core_dev *dev,
-> +				    int interface);
-> +int mlx5_nodnic_read_config(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_validate_port_link_type(struct mlx5_nodnic_core_dev *dev);
-> +int mlx5_nodnic_read_mac_address(struct mlx5_nodnic_core_dev *dev);
-> +
-> +/* end of VSC-gated helpers */
-> +
-> +#endif /* __MLX5_NODNIC_H__ */
-
-[Severity: Low]
-Most of the prototypes in this block, plus mlx5_nodnic_open() and
-mlx5_nodnic_close() in en.h, are for functions that are only used
-inside the .c file that defines them. As far as I can tell that
-stays true through the end of the series.
-
-These are only referenced from en_cfg.c:
-
-  mlx5_nodnic_open_rq()
-  mlx5_nodnic_open_sq()
-  mlx5_nodnic_open_cq()
-  mlx5_nodnic_init_working_buffer()
-  mlx5_nodnic_enable_port()
-  mlx5_nodnic_disable_port()
-
-The last two have no callers at all in this patch.
-
-These are only referenced from main.c:
-
-  mlx5_nodnic_get_fw_initializing()
-  mlx5_nodnic_set_nic_interface()
-  mlx5_nodnic_check_supported()
-  mlx5_nodnic_write_nic_interface()
-  mlx5_nodnic_read_config()
-  mlx5_nodnic_validate_port_link_type()
-  mlx5_nodnic_read_mac_address()
-
-mlx5_nodnic_open() and mlx5_nodnic_close() are only used by
-mlx5_nodnic_netdev_ops in en_cfg.c.
-
-Could these be made static and dropped from the headers? That keeps
-the module's global namespace small. The "VSC-gated helpers" note
-could then move next to the definitions it applies to.
-
-mlx5_nodnic_enable_port() and mlx5_nodnic_disable_port() would then
-warn as unused in this patch. Would it be better to introduce them
-in the patch that first calls them?
+This looks the same at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218060445.2261979-1-tariqt%40nvidia.com
