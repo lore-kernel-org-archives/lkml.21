@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797694712;
-	b=g/0Q6u4ldAOsQWQ4X4B8fIdm3utOSAQl9Ncjm76yt/4E5A7P8vYvD1dJXbG+DcbbxGd8
-	 MgOH9Razxlgo56TxoVR8rti8HsJDHmRBqpQOD5IIOfBAgFECdsg7AGLtf4y7y94drRpX0
-	 tKw53+rgjsRe5zDL31Ql6ZJ/K8zR80wTAKrsIiNppeOf1IVcvaSceWus9i5SejC9bIJBD
-	 dsiHJMdyYwrY5hizm8UJ31r7y/jwoHpK9fqnAM8Tm6bOozUwBx9zbMPYWLbzKBwLDMxMW
-	 3dSlhHbdiIqo7ebGcNYV9UorT7tSF3AjJz909Cm5dwuhk5UXNHBmKNOt2ni2oI2LVqw==
+	t=1797694718;
+	b=EMi+yqgTxAIT7jCfnPohJzZsaSryaerwIcDPEqGvZbcqH1W04y1kGrv2Y5xtUgOWS23E
+	 6kMUgHC1DrHYNisfeYvOVEHtfCEvpEWWP26gyEMm9GUimxA5XTN9NpyzCtzLF0Jfv/E2F
+	 rZqX54/YWI7Wa6YS0F7CCKSg4DPFD9l5mWRLswxomwkZ0Kss+sfSGBq/MWExcJkAFNtdx
+	 l/nqFFR/71ydaH+6y+5UAAvWQZZ9ffW4pJBJYcvghN3xidYtfeAzAp8hrZczyY+s9KRkU
+	 NnEKEKgLihyyIeE2duIjD4lTs/ouXbhC/oeYy0XLWE5/RgVtRdzvJW8Ahj17CP548eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797694712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xT5vwytJ8krIwHRSIpVcfQMlkgVBvbYbblDweJAi1o0=;
-	b=VsIzWUmIL0qhKBijesgCQ4+GzPgvxTyeDBXJR9I/koSBL7dhvnavRuzPHakBYcW6sOkE
-	 /ioGkPOgNHWOxjNfQXwWwXvkHE40Ji8kvo3SFWL/DEiGifIniejggreuo0AHC2wDUWaZv
-	 PeI+i2wvPZGWCG/tqI/X69Aa/ctnxmllTKzVGVESKUAo3itdiZHqNUA8Zu1n3TyUmi+xl
-	 SJSJwQolM+GLBLvaFUjvge3LKs270HMqvgnCbYu3u+0atxGl4quZyDmFRbCqSpmOQESDs
-	 addW2n0CRYVqnJjXAnqZx45VOXSuiJ9e8ACI5yRT00RDktqVmKYVj1UObCN0XUtYM0w==
+	bh=2s1dnkN5d1K5J58K8Xagsvl/jn7SpO0uYyAAZ34Gmx0=;
+	b=2EYX26M1x6FojKp5F5X8AAUL/zp7e5FVmmJVx+2zlycgCu/bWFapldsZjoCABPNMXiYD
+	 CgRSfmFUWZe+GgWCcljF46G01ydZsIRWODgltoRcWsYpQPrMLZCfZmFB2dRVtq6JNX7gQ
+	 A4pZbMp0K28ixlKKBTwmGBcOXTZjdzCF6r0+VKE6I7uSuQgMZ8jKAQ3wMuDyVwbhOHYAK
+	 bjiN/MosAA5FHomr0LqxCH905j2jrUugHUr2SO7Ss6SfotJ2TgBe2MA4mXHxMtgFfLiBq
+	 Ac7SNayEXm8Cn7i7wIHFWEVsW9u6F6i/rmfERvDlMATIysAz/1xGoyaET9mcedraGKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tle.id.au;
 	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=MTZPeZdS;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=PAeb8vly;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC89606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC89606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAED0606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAED0606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=MTZPeZdS
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b931543721so1785981a91.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:38:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=PAeb8vly
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b2f59de176so2091958b3a.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:38:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797694711; x=1798299511; darn=vger.kernel.org;
+        d=tle.id.au; s=google; t=1797694717; x=1798299517; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xT5vwytJ8krIwHRSIpVcfQMlkgVBvbYbblDweJAi1o0=;
-        b=MTZPeZdSl4he8LYmFkuul+srIfIde++X2wKoiHbubeuiCPbJ62WZVTvewk4cZvaNHX
-         /kM2aCS0uywoOmU/B8NOedi2Dug9TkjPtGwPfhh4EyzNPrKILDUWc4onMIgvYeyfBevK
-         HrWsgNDuuMkudK05oPBF475pR+56jJSekCV7CcoEK4fP66qcHKqBkUDelrRj3DdGIgg8
-         jHHenLVlT8on1KpQAQBNkwfFi4wZAFouU47+36mNpAVpz+QYshXvWn+HrKoAl8C7Uwg0
-         OTT4+PZ6ha52FerJBkYBFi0ABNpetpCIeFfiFmhpjk3aviqfo245ADWuQXHqi/efpUDk
-         usHQ==
+        bh=2s1dnkN5d1K5J58K8Xagsvl/jn7SpO0uYyAAZ34Gmx0=;
+        b=PAeb8vlyxKzkKSSW5ypwgHI3+CC9STKewnxcfk63hh67SXzAxAAOYPh607sIYoCE3o
+         ar8qXvW49o/kP/KZamYwlVrnM7NEKiIRpW4pARGAvfHTGp/R0Y5BnuttQssecyKLaPeC
+         TRoklOwwYxobfb6g3cohmHmPrJ0S//mC2t5YDuZswo31Wcp2mHX2/0KA31+XUjEbM/wt
+         g6/EY5M5A9v72PiTDmuznbWjmNS0A5tXft9HKYR1CZ8xJWrJqY50jkgmjfRVPVAqyaVa
+         OoJIclOPSCeE1lcbfF+BQ5GbBEHy/VBRQzNIU3ebTRudzCd8MSjFsK74pjHTNg69BCAi
+         rI1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797694711; x=1798299511;
+        d=1e100.net; s=20260707; t=1797694717; x=1798299517;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xT5vwytJ8krIwHRSIpVcfQMlkgVBvbYbblDweJAi1o0=;
-        b=RTOSOu03UWuU6AFETCKzJRtOhEbYE3ZLe3OI5y0ia9yooXOIrXk0gXADvScTjDkkgW
-         jPhgxViCG+WYJ2Dj7YUGEu/Ih2brTrb743SV0CBN9ohdilH2aZDNx0lqlvSpSzW4dwB/
-         1NoBO8qI/E7uRfTMTa5szpHAIQrt+0pfUH3Xo6bm/dlDq/kUT+lMfM5/Nk0FW+os8hd2
-         AjJqnAHxpniBK+CWhBnu66et217zqWN28pLrnZkIM5QH4JvJBrmNCTrlIy2zkPOjsPBm
-         RvzdCfVUV6smEDzPZKc5k70yQVHn3XbIFhKM8HMgKq8PT38ZifrYtPA4BDOYbeLGkzBb
-         Jaug==
-X-Forwarded-Encrypted: i=1; AL+hErFhSg0whSFsPe58vudVulW0/uUtywmDLSOyRAP9CyvgCriRgtdG//Pmg0xuJv5YcrB4otAJ+N0jKJJHPMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjpmWVa4q3fmHE7iPfn4HaDgfYZx7YQq8A9E7b8ZAPayZW6mde
-	9OpseIYZtgGGdh5ehWOasOUrvak3q63xdGdNY8Jkodb7+IEdfdF2nySWArOQaXdzOo4=
-X-Gm-Gg: AZFdTZeMdy0D6n4sN3tG1b7J2IWANK6efk/kRT6W/ubxsZJ06vxnyEF+7ED/mr6ETrf
-	JFutp6K9i9jwaHdWooFod/IFWb/ykRSdiGPfzYqp3buBzDze6bdr37Q4Z6TZ0CdM59GS1CRXq76
-	P+L9kUMbP315Q9HPkohlGDB6nKXRJPvOqwxivdKXBxt9eDjajr/RlTn54E5Yz+afCcPWMYcsuKH
-	Hq5RvKW28bKRI5LE3I/sLPpz3HS2WnyUiB0f6fbEWAim2+ZQRU5nytx3L/BhtJzZ07nx+f0tU22
-	o9CbcLsyln/VNpfnNdLCp8nYYPN+8XYhYW6ZPs52Nv93g8jg85NcVJlv1OKqrJn+YeHCJLdkrwo
-	1mC1ZdMyXRtK7D/ys72M0DL7ncujNvgKwnqZ+6Sj4weA+KE02mZaSXSZK1T0petyrEfHsiJpvle
-	pGKNe05f9TlL0k1LCJKiQgMoO1V9eBUkqi6bM06MmDTdfvCVTddUE81n9nY+FsX6ccdfFKrASb7
-	YmeR1xVThjqwYxguaio/MWmXjeen5XEz1QvbmT9JnEHgZtonAdzcup0B24eTHluytZJq8ImZfZ4
-	QP8g8Rt4tI/jkb/XUGNf5t7H9xld01i014talLCedbNEqnQFzmeHuTs2oleQHMM+O8NSHTzsJ1g
-	IyLTk+vxfftWYNdAugy8YKpopi71Db0HIyaPZgzLwcCrWs40Odfew86cJhAIrW/naksxbPAz4wl
-	ncrqHZUkOsCHaXsMY=
-X-Received: by 2002:a17:90b:4485:b0:3b4:fcba:8f7d with SMTP id 98e67ed59e1d1-3b9b3af6ceamr1641572a91.29.1797694711037;
-        Sat, 19 Dec 2026 07:38:31 -0800 (PST)
+        bh=2s1dnkN5d1K5J58K8Xagsvl/jn7SpO0uYyAAZ34Gmx0=;
+        b=tNbGGDyfnBI+2oeDedUPJ6HxmQGU5mVOPFWJ6AuVKL2ZPnYX/0do8D+m91KsLm5vxK
+         IjcGsn3S1gHoGYPYc6JlOyjw79hNk+P38xjJltRZQ0F7Ij5UKfFUMq6LzypPCBo/h/s7
+         tzRMcKAdnYYC3Hy1KBtEPv7EVRYy5S0aIVgsVHRqAaHF/F4gs0yvVrG/bTbss3iWvyx/
+         1QBoz6//EXDuso46oi4PZVdpUD1Hnt3qRb1qQdog+viKBoSJvtb2T/WExoABDZJsfR5A
+         48kX1u1KAg5vmg6gU3DJWL9Q3rP6j9Nk61uMJu28i0+LwBX8R8zyhahJQcqDOXPBcEOG
+         o37A==
+X-Forwarded-Encrypted: i=1; AL+hErEPN5E2MSHqr4N67aDr+TIWigsqKeWPuX3T7hjofO2pbGRlubPSjia4uD+QIzJMcG737b2EGRh4LZRPtko=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5khLdGHKJqK0MCGuRqXxpBSqBnPBWkhiIeCA7YwHDF+4gz/WX
+	kHMzCp2yx2u6QAfPQo4ZvI7MGBjb5pRix1cRvjnrGpIOo+s6uoVUeYm1gxpMuSZMWLQ=
+X-Gm-Gg: AZFdTZea6DhTuIY72xcH48znQ/B31ThblUathXizzqCpm/HsmOxXMGbXxN74bfXBmAl
+	fOpqyYE68h2uBChu+tZqyKJGjPpxJW1+M2ucYZgAjgRjb1NUc8RzinukI3sMQY1ArMBVpt+drRy
+	43ecXIHAMW472mlp5B975XbqKcKxBGI4UHFA7aVPrknDl0+0fzmGZXWPfdhfO3osF9xAt8RGKmp
+	XIJojWamNkBSajCWWZQYCQCcI6tf9GbyfDjS0pKu5takAY336Yz1Npe+8IePsc8gTca4SGbs39k
+	uBBza7yW11bEvpIEdKtQO0TByEfzdQytY1lMJfu6MbSHYnA2AosonSYEtaCr68G0Mm/3j6fZwFV
+	+Hcog2FbBVS7Xqd9pHU5Ytc0CcybizAhTcG63SwLjgttJiFmGvunZ02mStBYzsodQJneFXy0qNi
+	2w9vuKY+NdaA8zQSU0magt2vSIPRRlFYBGEUgulLhaS4MIkTGN7kFxaxBKjna/5ANIqHYqXJWfY
+	mwK8A6/kjo588YgqIlaAfgZuDQX1GDSUngpX6HZB2Bbj+QVlSO9O+Y3U0/RXSP42/a6DGrONBWL
+	e30Qu1vBMp2rvLRJhZHbllmwEYKbZ279rowKqeGznffDzoFPk+jbLL2UDBykSujzRRP9d7N2/ei
+	DSjffSJVNxEInZExJJYdQDEJ0Ij4YkDN9azdHoAavvRGzlXqkDG3x82+rWPoVTOgmNrxKfO+rqN
+	aztxcHM7AGjhrlG6ITB5RUpV12HYUW+utEPKlHxQ==
+X-Received: by 2002:a05:6a00:ac3:b0:8f2:2d2e:e969 with SMTP id d2e1a72fcca58-8f2460cdcf8mr1841259b3a.18.1797694717104;
+        Sat, 19 Dec 2026 07:38:37 -0800 (PST)
 Received: from MacBookPro.lan (2403-4800-34cf-9200-6d56-c0c9-4f18-45ac.sta.dodo.net.au. [2403:4800:34cf:9200:6d56:c0c9:4f18:45ac])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm1512881b3a.7.2026.12.19.07.38.26
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm1512881b3a.7.2026.12.19.07.38.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 07:38:30 -0800 (PST)
+        Sat, 19 Dec 2026 07:38:36 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: Dave Airlie <airlied@redhat.com>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
@@ -92,9 +92,9 @@ To: Dave Airlie <airlied@redhat.com>,
 Cc: dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 1/2] drm/ast: Do not use a slower mode-table entry than the display mode
-Date: Sun, 20 Dec 2026 02:38:14 +1100
-Message-ID: <20261219153815.78015-2-8@tle.id.au>
+Subject: [PATCH 2/2] drm/ast: Read EDID and hotplug state from IT66121 HDMI transmitter
+Date: Sun, 20 Dec 2026 02:38:15 +1100
+Message-ID: <20261219153815.78015-3-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261219153815.78015-1-8@tle.id.au>
 References: <20261219153815.78015-1-8@tle.id.au>
@@ -110,51 +110,353 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CRTC is programmed from the VBIOS mode tables. For a display mode,
-ast_vbios_find_mode() returns the entry of the mode's resolution with
-the highest refresh rate that does not exceed the mode's refresh rate.
-A mode with a refresh rate above all entries, or in between two of
-them, is therefore accepted and then displayed with the timings of a
-slower entry.
+The Raptor Blackbird feeds the video output of its AST2500 into an ITE
+IT66121 HDMI transmitter and has an HDMI connector instead of a VGA
+connector. The monitor's DDC lines end at the transmitter. On the bus
+that the driver uses as VGA DDC bus, the transmitter's control interface
+answers at address 0x4c and nothing answers at the EDID address 0x50.
 
-A monitor's 1920x1080 mode at 120 Hz passes mode_valid and is displayed
-at 60 Hz, while userspace assumes 120 Hz. In the same way, 640x480 at
-67 Hz from the established timings is displayed at 60 Hz. On a 4K
-monitor, the 120 Hz mode even comes first in the connector's mode list.
+The driver therefore never finds an EDID. It handles the output like a
+VGA connector without a monitor and offers the default modes with a
+preferred resolution of 1024x768, whatever the attached monitor
+supports.
 
-Only return an entry with the mode's refresh rate. Allow for a
-difference of 1 Hz, as some entries are 1 Hz below the refresh rate
-that DRM calculates for the same mode. That's the 72 Hz entry for
-640x480 at 73 Hz and the 84 Hz entries for modes at 85 Hz. Modes
-without such an entry now fail the CRTC's mode_valid and no longer
-show up in the connector's mode list.
+Look for the transmitter's ID registers on the DDC bus when setting up
+the VGA output. If the transmitter is there, take the hotplug state from
+its status register and read the EDID through its DDC master. The
+register sequence for the EDID is the one of the ite-it66121 bridge
+driver. That driver cannot be bound here. It needs a device-tree node
+with a reset GPIO and an OF graph, which the host's device tree does not
+have, and it resets and reprograms the transmitter.
+
+The transmitter is already configured when Linux starts. It runs in DVI
+mode with its analog front end set up for pixel clocks above 80 MHz.
+Registers 0x62, 0x64 and 0x68 read 0x88, 0x94 and 0x00, and they stay
+like that across mode changes. The modes of the test monitor, with pixel
+clocks from 25.175 MHz to 148.5 MHz, all produce a picture, so leave the
+configuration alone. The only registers written are those of the DDC
+master.
+
+The DDC bus is bit-banged. Retry after failed transfers, like
+drm_do_probe_ddc_edid() does. After a failed EDID read, the
+transmitter's DDC master does not take another command until the failed
+one has been aborted. If the abort arrives while a command is still
+running, the DDC master stays busy. It then takes SCL pulses on the
+monitor's bus and a second abort to get it going again.
+
+Apart from the one probe transfer, outputs without the transmitter
+behave as before.
+
+With this, my Blackbird comes up in 1920x1080 on a 4K monitor instead
+of 1024x768. That monitor has a three-block EDID, so the segment pointer
+gets some exercise as well.
 
 Signed-off-by: Trung Lê <8@tle.id.au>
 ---
- drivers/gpu/drm/ast/ast_vbios.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/gpu/drm/ast/ast_drv.h |   3 +
+ drivers/gpu/drm/ast/ast_vga.c | 251 +++++++++++++++++++++++++++++++++-
+ 2 files changed, 252 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/ast/ast_vbios.c b/drivers/gpu/drm/ast/ast_vbios.c
-index 0953e6dd3..36c53b3d7 100644
---- a/drivers/gpu/drm/ast/ast_vbios.c
-+++ b/drivers/gpu/drm/ast/ast_vbios.c
-@@ -237,5 +237,16 @@ const struct ast_vbios_enhtable *ast_vbios_find_mode(const struct ast_device *as
- 			best_vmode = vmode;
- 	}
+diff --git a/drivers/gpu/drm/ast/ast_drv.h b/drivers/gpu/drm/ast/ast_drv.h
+index 4f221b848..68a54b744 100644
+--- a/drivers/gpu/drm/ast/ast_drv.h
++++ b/drivers/gpu/drm/ast/ast_drv.h
+@@ -152,6 +152,9 @@ struct ast_connector {
+ 	struct drm_connector base;
  
-+	/*
-+	 * The CRTC gets programmed with the timings of the table entry. Don't
-+	 * return an entry that is slower than the display mode. The mode would
-+	 * be displayed at a lower refresh rate than the one that userspace
-+	 * selected. Entries can be 1 Hz below the refresh rate that DRM
-+	 * calculates for the same mode, such as 72 Hz for 73 Hz or 84 Hz for
-+	 * 85 Hz.
-+	 */
-+	if (best_vmode && refresh_rate > best_vmode->refresh_rate + 1)
-+		return NULL;
+ 	enum drm_connector_status physical_status;
 +
- 	return best_vmode;
- }
++	/* HDMI transmitter behind the VGA output, on the DDC bus */
++	bool has_it66121;
+ };
+ 
+ static inline struct ast_connector *
+diff --git a/drivers/gpu/drm/ast/ast_vga.c b/drivers/gpu/drm/ast/ast_vga.c
+index bc415ec91..5c0984dad 100644
+--- a/drivers/gpu/drm/ast/ast_vga.c
++++ b/drivers/gpu/drm/ast/ast_vga.c
+@@ -6,9 +6,240 @@
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+ 
++#include <linux/delay.h>
++#include <linux/i2c.h>
++#include <linux/jiffies.h>
++
+ #include "ast_ddc.h"
+ #include "ast_drv.h"
+ 
++/*
++ * ITE IT66121 HDMI transmitter
++ *
++ * Some boards, such as the Raptor Blackbird, feed the VGA output into an
++ * IT66121 and have an HDMI connector instead of a VGA one. The monitor's DDC
++ * lines then end at the transmitter, and the transmitter's own control
++ * interface sits on what would be the VGA DDC bus. Firmware sets the
++ * transmitter up; all that is needed here is to ask it for the hotplug state
++ * and to read the EDID through its DDC master.
++ */
++
++#define AST_IT66121_I2C_ADDR		0x4c
++#define AST_IT66121_NUM_TRIES		5
++#define AST_IT66121_DDC_TIMEOUT_MS	200
++
++#define AST_IT66121_REG_VENDOR_ID0	0x00
++#define AST_IT66121_REG_SYS_STATUS	0x0e
++#define AST_IT66121_SYS_STATUS_HPD	BIT(6)
++#define AST_IT66121_REG_MASTER_SEL	0x10
++#define AST_IT66121_MASTER_SEL_HOST	BIT(0)
++#define AST_IT66121_REG_DDC_HEADER	0x11
++#define AST_IT66121_DDC_HEADER_EDID	0xa0
++#define AST_IT66121_REG_DDC_OFFSET	0x12
++#define AST_IT66121_REG_DDC_BYTE	0x13
++#define AST_IT66121_REG_DDC_SEGMENT	0x14
++#define AST_IT66121_REG_DDC_COMMAND	0x15
++#define AST_IT66121_DDC_COMMAND_EDID	0x03
++#define AST_IT66121_DDC_COMMAND_CLR	0x09
++#define AST_IT66121_DDC_COMMAND_PULSE	0x0a
++#define AST_IT66121_DDC_COMMAND_ABORT	0x0f
++#define AST_IT66121_REG_DDC_STATUS	0x16
++#define AST_IT66121_DDC_STATUS_DONE	BIT(7)
++#define AST_IT66121_DDC_STATUS_ERROR	(BIT(5) | BIT(4) | BIT(3))
++#define AST_IT66121_REG_DDC_FIFO	0x17
++#define AST_IT66121_DDC_FIFO_SIZE	32
++
++static int ast_it66121_read(struct i2c_adapter *ddc, u8 reg, u8 *buf, u16 len)
++{
++	struct i2c_msg msgs[] = {
++		{ .addr = AST_IT66121_I2C_ADDR, .len = 1, .buf = &reg },
++		{ .addr = AST_IT66121_I2C_ADDR, .flags = I2C_M_RD, .len = len, .buf = buf },
++	};
++	int ret;
++
++	ret = i2c_transfer(ddc, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++
++	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
++}
++
++static int ast_it66121_write(struct i2c_adapter *ddc, u8 reg, u8 val)
++{
++	u8 buf[] = { reg, val };
++	struct i2c_msg msg = { .addr = AST_IT66121_I2C_ADDR, .len = sizeof(buf), .buf = buf };
++	int ret;
++
++	ret = i2c_transfer(ddc, &msg, 1);
++	if (ret < 0)
++		return ret;
++
++	return ret == 1 ? 0 : -EIO;
++}
++
++/*
++ * Bit-banged transfers can fail spuriously on a loaded machine, which is why
++ * drm_do_probe_ddc_edid() tries several times. Do the same here, unless
++ * nothing answers at the transmitter's address.
++ */
++static int ast_it66121_read_retry(struct i2c_adapter *ddc, u8 reg, u8 *buf, u16 len)
++{
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < AST_IT66121_NUM_TRIES; ++i) {
++		ret = ast_it66121_read(ddc, reg, buf, len);
++		if (!ret || ret == -ENXIO)
++			break;
++	}
++
++	return ret;
++}
++
++static bool ast_it66121_probe(struct i2c_adapter *ddc)
++{
++	u8 id[4];
++
++	if (ast_it66121_read_retry(ddc, AST_IT66121_REG_VENDOR_ID0, id, sizeof(id)))
++		return false;
++
++	/* vendor 0x4954, device 0x612 */
++	return id[0] == 0x54 && id[1] == 0x49 && id[2] == 0x12 && (id[3] & 0x0f) == 0x06;
++}
++
++static enum drm_connector_status
++ast_it66121_detect(struct i2c_adapter *ddc, enum drm_connector_status last_status)
++{
++	u8 status;
++
++	/* Without an answer, there is no reason to assume a change. */
++	if (ast_it66121_read_retry(ddc, AST_IT66121_REG_SYS_STATUS, &status, 1))
++		return last_status;
++
++	return status & AST_IT66121_SYS_STATUS_HPD ?
++	       connector_status_connected : connector_status_disconnected;
++}
++
++static int ast_it66121_ddc_wait(struct i2c_adapter *ddc)
++{
++	unsigned long timeout = jiffies + msecs_to_jiffies(AST_IT66121_DDC_TIMEOUT_MS);
++	bool expired;
++	u8 status;
++	int ret;
++
++	for (;;) {
++		expired = time_after(jiffies, timeout);
++
++		ret = ast_it66121_read_retry(ddc, AST_IT66121_REG_DDC_STATUS, &status, 1);
++		if (ret)
++			return ret;
++		if (status & AST_IT66121_DDC_STATUS_ERROR)
++			return -EIO;
++		if (status & AST_IT66121_DDC_STATUS_DONE)
++			return 0;
++		if (expired)
++			return -ETIMEDOUT;
++
++		usleep_range(1000, 2000);
++	}
++}
++
++/*
++ * Get the DDC master ready for the next command after a failure. It keeps its
++ * error state, and ignores commands, until the failed command has been aborted.
++ * An abort that arrives while a command is still running leaves it busy for
++ * good. Clock pulses on the monitor's bus and another abort end that state.
++ */
++static void ast_it66121_ddc_recover(struct i2c_adapter *ddc)
++{
++	ast_it66121_ddc_wait(ddc);
++
++	ast_it66121_write(ddc, AST_IT66121_REG_MASTER_SEL, AST_IT66121_MASTER_SEL_HOST);
++	ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND, AST_IT66121_DDC_COMMAND_ABORT);
++	if (ast_it66121_ddc_wait(ddc) != -ETIMEDOUT)
++		return;
++
++	ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND, AST_IT66121_DDC_COMMAND_PULSE);
++	ast_it66121_ddc_wait(ddc);
++	ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND, AST_IT66121_DDC_COMMAND_ABORT);
++	ast_it66121_ddc_wait(ddc);
++}
++
++static int ast_it66121_read_edid_block(struct i2c_adapter *ddc, u8 *buf, unsigned int block,
++				       size_t len)
++{
++	unsigned int offset = (block % 2) * len;
++	unsigned int segment = block / 2;
++	size_t remain = len;
++	size_t cnt;
++	int ret;
++
++	ret = ast_it66121_write(ddc, AST_IT66121_REG_MASTER_SEL, AST_IT66121_MASTER_SEL_HOST);
++	if (ret)
++		return ret;
++	ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_HEADER, AST_IT66121_DDC_HEADER_EDID);
++	if (ret)
++		return ret;
++
++	while (remain) {
++		cnt = min_t(size_t, remain, AST_IT66121_DDC_FIFO_SIZE);
++
++		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND,
++					AST_IT66121_DDC_COMMAND_CLR);
++		if (ret)
++			return ret;
++		ret = ast_it66121_ddc_wait(ddc);
++		if (ret)
++			return ret;
++
++		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_OFFSET, offset);
++		if (ret)
++			return ret;
++		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_BYTE, cnt);
++		if (ret)
++			return ret;
++		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_SEGMENT, segment);
++		if (ret)
++			return ret;
++		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND,
++					AST_IT66121_DDC_COMMAND_EDID);
++		if (ret)
++			return ret;
++		ret = ast_it66121_ddc_wait(ddc);
++		if (ret)
++			return ret;
++
++		/* The FIFO register does not advance the register address. */
++		ret = ast_it66121_read(ddc, AST_IT66121_REG_DDC_FIFO, buf, cnt);
++		if (ret)
++			return ret;
++
++		buf += cnt;
++		offset += cnt;
++		remain -= cnt;
++	}
++
++	return 0;
++}
++
++static int ast_it66121_get_edid_block(void *context, u8 *buf, unsigned int block, size_t len)
++{
++	struct i2c_adapter *ddc = context;
++	unsigned int i;
++	int ret;
++
++	/* The EDID core does not call again after an error, so retry here. */
++	for (i = 0; i < AST_IT66121_NUM_TRIES; ++i) {
++		ret = ast_it66121_read_edid_block(ddc, buf, block, len);
++		if (!ret || ret == -ENXIO)
++			break;
++
++		ast_it66121_ddc_recover(ddc);
++	}
++
++	return ret;
++}
++
+ /*
+  * Encoder
+  */
+@@ -26,7 +257,16 @@ static int ast_vga_connector_helper_get_modes(struct drm_connector *connector)
+ 	struct ast_connector *ast_connector = to_ast_connector(connector);
+ 	int count;
+ 
+-	if (ast_connector->physical_status == connector_status_connected) {
++	if (ast_connector->physical_status == connector_status_connected &&
++	    ast_connector->has_it66121) {
++		const struct drm_edid *drm_edid;
++
++		drm_edid = drm_edid_read_custom(connector, ast_it66121_get_edid_block,
++						connector->ddc);
++		drm_edid_connector_update(connector, drm_edid);
++		count = drm_edid_connector_add_modes(connector);
++		drm_edid_free(drm_edid);
++	} else if (ast_connector->physical_status == connector_status_connected) {
+ 		count = drm_connector_helper_get_modes(connector);
+ 	} else {
+ 		drm_edid_connector_update(connector, NULL);
+@@ -51,7 +291,10 @@ static int ast_vga_connector_helper_detect_ctx(struct drm_connector *connector,
+ 	struct ast_connector *ast_connector = to_ast_connector(connector);
+ 	enum drm_connector_status status;
+ 
+-	status = drm_connector_helper_detect_from_ddc(connector, ctx, force);
++	if (ast_connector->has_it66121)
++		status = ast_it66121_detect(connector->ddc, ast_connector->physical_status);
++	else
++		status = drm_connector_helper_detect_from_ddc(connector, ctx, force);
+ 
+ 	if (status != ast_connector->physical_status)
+ 		++connector->epoch_counter;
+@@ -118,6 +361,10 @@ int ast_vga_output_init(struct ast_device *ast)
+ 
+ 	ast_connector->physical_status = connector->status;
+ 
++	ast_connector->has_it66121 = ast_it66121_probe(ddc);
++	if (ast_connector->has_it66121)
++		drm_info(dev, "Using ITE IT66121 HDMI transmitter on the DDC bus\n");
++
+ 	ret = drm_connector_attach_encoder(connector, encoder);
+ 	if (ret)
+ 		return ret;
 -- 
 2.56.1
 
