@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682987;
-	b=KYC4381iC+riHBoX+AhHXhAhfb3UM9SyXSk5qlxLQckqo/clk95o/bCR2Y0MjRjL/dev
-	 zlNUeQ0EtntD+NbNmCg5bzLRsX85/mpuSzTb6aYXHf1fJ9EIQjGOM36p4iPfFPjsxoxHG
-	 ImiIyw0rv8Z+rGuvJA9LMLLj8eSvIdhr5pmzGTIQ5piTzSwgYCho44zpBU6RRXp+vgKEv
-	 D5INaztHj+5tOYuvfk7sw2jzbyptUWBI+P9ANYCNlo83CnAXJiZzUJy6vq6uyTzhZYkxd
-	 xk8Kr0VeZ8KFeB/fUVuUi+mtvwqVpI2OdYBDciSLjFHsQe7qP1wRDM/SKFY5B9u/YxA==
+	t=1797683151;
+	b=5jzpkJxPq8Uxevk5aBaquDgfW+TSq7f03+Xqjzt+HZhjUb/h58q5ClOEVjrIHb9kJGL+
+	 JI2kSI7z69KPRohHWsy8t22g7oLTvehpjcsbnxfZRTyRfKRMqEwY0dPNUi0+XKUtaKNuo
+	 mGQI/FTmzcNlk3cV3I2iZl3NkTk9IO+WZEZk8fA/1lo/Y9UvjVtg4qTNzoMbJ5gTzvCjo
+	 JicsTkIyLTub5C99oGThN8AhnClPNDF0G++tAlTIH3CogjTRibEV/lvopyIXRFbFqoiG8
+	 7+CqL0oGfYlCYpuhzjETb+rxI7neQwUnNgX/en2xP+aG/wIaxg9wruDTLC3H2qjuj1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682987;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=n/vYJH7W/KlqBr80CcRGmDK/EBbqBrTDq9Wr027+dbk=;
-	b=JOFRqBQdL4I3c+Z/aBD3wn5jZ21/NGJ1yNHyw2RgC3U/fe10UwtmE7bBL6eCaqAvc/GC
-	 933Z16pjtG6XsYsVZiVaKwpi07zZlFJO02P8Eie5kGVZi4s3s9H0ff760BP54lYZiewse
-	 vqxmmJocrBAgbT1M5fWwjmTVKdUl70zvGLbX26Tc96JGv+8ru5Kwvsl8mD3htEVgY9XRX
-	 dAZE9fvMJItjvr0qDMa8vGa14iYRo2T+fB5uCl4nDHzzd+POasjRrAMk0QO2Vwo1+Oe9I
-	 oH2LdUDLtlBsxFVH8fcCJDHTEanD6ijjAFgwn9COcqygnMLNmOFfCQ2JdJ0dd4QzeWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683151;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=YkaAkAR54VEF5fPHsUSuO1jKBWcs6xmAed6hjV2z1n4=;
+	b=2eNur2dXdxYDUpBg26hsdAMPFhH1Dui35tiKnepv65ORGv5qi8HiZvK70CLtjV4Vs5Pa
+	 TRmRi2eKoKS37z51X1AML5fZlLHjQp9l7MMXKfWMtEE5IqA02CQpZ2/90mCQj8YmAA95J
+	 di4oMh/7rOwnHnz1WbQSKYuorhhDmof74nh1GEoFnkJo0vEfzuH0J9l71KKuUrzlpugCV
+	 /xT8LZMT0YIDl3gHg11OpycqKC85uKUUKEX3FmPL1Nbd8oi8cc20/LX5DGsNyzLVbbP06
+	 nGooPzQSBzTG8PEbtw88pkOMTYPcoIuvO/CE6LvyzBR3whX9vEDCN9tLsXURIvZe2XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asailor.org;
-	spf=pass smtp.mailfrom=rsend.asailor.org;
-	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=UIrF4R4i;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=B4F0FFIs;
-	arc=none smtp.remote-ip=54.240.11.30
-Received: from a11-30.smtp-out.amazonses.com (a11-30.smtp-out.amazonses.com [54.240.11.30])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77922606A32F;
-	Sat, 19 Dec 2026 12:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77922606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=C0OHqF98;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 791F0606A32F;
+	Sat, 19 Dec 2026 12:25:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791F0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=UIrF4R4i;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=B4F0FFIs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1797682986;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=nQwRrmYpb0BNr+HAnC6T69Q9Ye8+4dse9lpw6J9og0o=;
-	b=UIrF4R4iiyJoYntBr2hvgkEXlAkdR/Fh/jYdPRZ83tkCJdl7vkz1yojY9bCGnC7P
-	/38bg+xp5lhjn4W/XbrO7Zi+P5qZQ0CIUegVK31s04SQWrQQMP1nWeLjW66+6qyb1qh
-	o3EQmZeF7jYzFTz8IY21r8B24ttAIsT+rh1+DJnw=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797682986;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=nQwRrmYpb0BNr+HAnC6T69Q9Ye8+4dse9lpw6J9og0o=;
-	b=B4F0FFIsDBZU5BGe0VgNg/jF/Nrl7OilQDRIN9mEP4kkPwsWcsVghPwI/V+LQj//
-	VCQ5D8RN2IEeO0rkAtz+N4L/TQR3aJpwxj/N/9Mqv5ADt2/cL342L+ycjoyXxFPwwe1
-	Yd7D5ww2zFFKrnwsYQypqt3Gpp5GntsNRbKDMfoY=
-In-Reply-To: <20261218-elephant-scribing-a7eee8b9452a@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
- <20261218-elephant-scribing-a7eee8b9452a@spud>
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Arthur Saylor <me@asailor.org>
-To: Conor Dooley <conor@kernel.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 19 Dec 2026 12:23:06 +0000
+	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=C0OHqF98
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=YkaAkAR54VEF5fPHsUSuO1jKBWcs6xmAed
+	6hjV2z1n4=; b=C0OHqF98ZfoiM48SnS8FUAxzSHV3axX6rrZqIwfeYMdnvFTnUm
+	QcDf91SdQzGiySHYj/ttbl/VvoclpKN8Z1NHBvKNEk4vy/l33Q3/Blx7e75Fgyqi
+	q1Fd6n5PjFKIvZEN61o/SPlf8uoKJApj+9moV+aiArTlDrOemRyylGtWU=
+Received: from [58.206.202.11] (unknown [58.206.202.11])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQA3Cz_JdyZrx3YCAA--.6861S2;
+	Sat, 19 Dec 2026 20:25:45 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v4] usb: phy: twl6030-usb: disable usb3v3 before releasing it
+Date: Sat, 19 Dec 2026 20:25:48 +0800
+Message-ID: <179768314819.672.16318086955629464168@mail.zgclab.edu.cn>
+In-Reply-To: <179767994211.20068.17367957203254547627@mail.zgclab.edu.cn>
+References: <179767994211.20068.17367957203254547627@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,59 +59,213 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.19-54.240.11.30
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQA3Cz_JdyZrx3YCAA--.6861S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gw1UJw43JryftFW8uFW5GFg_yoWxuF4kpF
+	WUWa1YyFW0q34xKayxCF4IyF15Crn7t34fG34xK3y5Xa4Yv3ZI934kAFyFyF48XrZ8ZrnI
+	yF4avayfGF47AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xS
+	Y4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWU
+	AwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUY
+	jL9UUUUUU==
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgMGD2slsS+KYAAEs2
 
-On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
-> Maybe just use "nuli"?
+The VBUS and ID interrupt handlers enable usb3v3 and record the state in
+twl->asleep, but both remove and the probe error path only call
+regulator_put(), which warns on the still-held enable count and leaves the
+LDO powered. Unbinding with a cable connected therefore leaks the enabled
+rail and pollutes dmesg with the enable_count warning.
 
-Hi Conor,
+Guard regulator_enable() with !twl->asleep, set twl->asleep only after it
+succeeds, and disable usb3v3 on teardown when it was enabled. Hold
+twl->regulator_lock across the full handler bodies so the hardware reads,
+linkstat update, musb_mailbox() notification and regulator transition are
+serialized against twl6030_status_work() and the other handler, which can
+otherwise invert the link and power states. Drop the redundant
+twl->asleep = 0 in probe, which can clobber an enable done by an
+interrupt firing between request_threaded_irq() and that assignment.
+Mask the TWL6030_CHARGER_CTRL_INT_MASK interrupt in remove() to mirror
+twl6030_enable_irq(), so a VBUS event latched across unbind/rebind cannot
+fire the handler before the driver is set up again.
 
-Thanks for looking into this and =
-discussing it with Geert. I really
-appreciate it.
+Fixes: 6dc2503b81a0 ("usb: otg: enable regulator only on cable/device connect")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+---
+Changes in v4:
+- Hold twl->regulator_lock across the full bodies of twl6030_usb_irq() and
+  twl6030_usbotg_irq(), serializing the hardware reads, linkstat update,
+  musb_mailbox() notification and regulator transition so a stale
+  disconnect cannot power off usb3v3 after a concurrent reconnect (Sashiko
+  AI review).
+- Remove the redundant twl->asleep = 0 in probe, which could clobber an
+  enable performed by an interrupt firing before the assignment (Sashiko
+  AI review).
+- Mask the TWL6030_CHARGER_CTRL_INT_MASK interrupt in remove() to mirror
+  twl6030_enable_irq(), so a VBUS event latched across unbind/rebind cannot
+  fire the handler before the driver is ready.
+Changes in v3:
+- Serialize the twl->asleep and usb3v3 transitions with a mutex, since
+  twl6030_status_work() and the threaded IRQ handlers race on the
+  check-then-act while regulator_enable()/disable() sleep across I2C
+  (Sashiko AI review).
+- Point the Fixes: trailer at 6dc2503b81a0 ("usb: otg: enable regulator
+  only on cable/device connect"), the commit that moved the regulator
+  enable into the interrupt handlers and removed the remove-side disable
+  (Sashiko AI review).
+Changes in v2:
+- Guard regulator_enable() with !twl->asleep and set twl->asleep only on
+  success, so the teardown regulator_disable() stays balanced when the
+  interrupt fires more than once or regulator_enable() fails (Sashiko AI
+  review).
 
-As a Chinese developer, =
-I'm fairly confident that the "NL" in "NLnet"
-comes from the Pinyin =
-initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the Pinyin
-initials of an online handle is quite common in Chinese online
-communities, although I haven't been able to confirm the origin of this
-particular name directly.
+ drivers/usb/phy/phy-twl6030-usb.c | 44 +++++++++++++++++++++++++++++++--------
+ 1 file changed, 35 insertions(+), 9 deletions(-)
 
-My only hesitation about using "nuli" is that I =
-haven't come across it
-being used as a name for the project itself.
+diff --git a/drivers/usb/phy/phy-twl6030-usb.c b/drivers/usb/phy/phy-twl6030-usb.c
+index 9bfcb2c1dfd0..2219d4de0a59 100644
+--- a/drivers/usb/phy/phy-twl6030-usb.c
++++ b/drivers/usb/phy/phy-twl6030-usb.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/io.h>
+ #include <linux/usb/musb.h>
+@@ -94,6 +95,7 @@ struct twl6030_usb {
+ 	int			irq2;
+ 	enum musb_vbus_id_status linkstat;
+ 	u8			asleep;
++	struct mutex		regulator_lock; /* serializes asleep, linkstat and usb3v3 */
+ 	bool			vbus_enable;
+ };
+ 
+@@ -209,17 +211,22 @@ static irqreturn_t twl6030_usb_irq(int irq, void *_twl)
+ 	u8 vbus_state, hw_state;
+ 	int ret;
+ 
++	mutex_lock(&twl->regulator_lock);
++
+ 	hw_state = twl6030_readb(twl, TWL6030_MODULE_ID0, STS_HW_CONDITIONS);
+ 
+ 	vbus_state = twl6030_readb(twl, TWL_MODULE_MAIN_CHARGE,
+ 						CONTROLLER_STAT1);
+ 	if (!(hw_state & STS_USB_ID)) {
+ 		if (vbus_state & VBUS_DET) {
+-			ret = regulator_enable(twl->usb3v3);
+-			if (ret)
+-				dev_err(twl->dev, "Failed to enable usb3v3\n");
++			if (!twl->asleep) {
++				ret = regulator_enable(twl->usb3v3);
++				if (ret)
++					dev_err(twl->dev, "Failed to enable usb3v3\n");
++				else
++					twl->asleep = 1;
++			}
+ 
+-			twl->asleep = 1;
+ 			status = MUSB_VBUS_VALID;
+ 			twl->linkstat = status;
+ 			ret = musb_mailbox(status);
+@@ -232,6 +239,7 @@ static irqreturn_t twl6030_usb_irq(int irq, void *_twl)
+ 				ret = musb_mailbox(status);
+ 				if (ret)
+ 					twl->linkstat = MUSB_UNKNOWN;
++
+ 				if (twl->asleep) {
+ 					regulator_disable(twl->usb3v3);
+ 					twl->asleep = 0;
+@@ -239,6 +247,9 @@ static irqreturn_t twl6030_usb_irq(int irq, void *_twl)
+ 			}
+ 		}
+ 	}
++
++	mutex_unlock(&twl->regulator_lock);
++
+ 	sysfs_notify(&twl->dev->kobj, NULL, "vbus");
+ 
+ 	return IRQ_HANDLED;
+@@ -251,14 +262,19 @@ static irqreturn_t twl6030_usbotg_irq(int irq, void *_twl)
+ 	u8 hw_state;
+ 	int ret;
+ 
++	mutex_lock(&twl->regulator_lock);
++
+ 	hw_state = twl6030_readb(twl, TWL6030_MODULE_ID0, STS_HW_CONDITIONS);
+ 
+ 	if (hw_state & STS_USB_ID) {
+-		ret = regulator_enable(twl->usb3v3);
+-		if (ret)
+-			dev_err(twl->dev, "Failed to enable usb3v3\n");
++		if (!twl->asleep) {
++			ret = regulator_enable(twl->usb3v3);
++			if (ret)
++				dev_err(twl->dev, "Failed to enable usb3v3\n");
++			else
++				twl->asleep = 1;
++		}
+ 
+-		twl->asleep = 1;
+ 		twl6030_writeb(twl, TWL_MODULE_USB, 0x1, USB_ID_INT_EN_HI_CLR);
+ 		twl6030_writeb(twl, TWL_MODULE_USB, 0x10, USB_ID_INT_EN_HI_SET);
+ 		status = MUSB_ID_GROUND;
+@@ -272,6 +288,8 @@ static irqreturn_t twl6030_usbotg_irq(int irq, void *_twl)
+ 	}
+ 	twl6030_writeb(twl, TWL_MODULE_USB, status, USB_ID_INT_LATCH_CLR);
+ 
++	mutex_unlock(&twl->regulator_lock);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -363,6 +381,7 @@ static int twl6030_usb_probe(struct platform_device *pdev)
+ 
+ 	/* init spinlock for workqueue */
+ 	spin_lock_init(&twl->lock);
++	mutex_init(&twl->regulator_lock);
+ 
+ 	err = twl6030_usb_ldo_init(twl);
+ 	if (err) {
+@@ -393,7 +412,6 @@ static int twl6030_usb_probe(struct platform_device *pdev)
+ 		goto err_free_irq1;
+ 	}
+ 
+-	twl->asleep = 0;
+ 	twl6030_enable_irq(twl);
+ 	schedule_delayed_work(&twl->get_status_work, HZ);
+ 	dev_info(&pdev->dev, "Initialized TWL6030 USB module\n");
+@@ -403,6 +421,8 @@ static int twl6030_usb_probe(struct platform_device *pdev)
+ err_free_irq1:
+ 	free_irq(twl->irq1, twl);
+ err_put_regulator:
++	if (twl->asleep)
++		regulator_disable(twl->usb3v3);
+ 	regulator_put(twl->usb3v3);
+ 
+ 	return status;
+@@ -417,8 +437,14 @@ static void twl6030_usb_remove(struct platform_device *pdev)
+ 		REG_INT_MSK_LINE_C);
+ 	twl6030_interrupt_mask(TWL6030_USBOTG_INT_MASK,
+ 			REG_INT_MSK_STS_C);
++	twl6030_interrupt_mask(TWL6030_CHARGER_CTRL_INT_MASK,
++			       REG_INT_MSK_LINE_C);
++	twl6030_interrupt_mask(TWL6030_CHARGER_CTRL_INT_MASK,
++			       REG_INT_MSK_STS_C);
+ 	free_irq(twl->irq1, twl);
+ 	free_irq(twl->irq2, twl);
++	if (twl->asleep)
++		regulator_disable(twl->usb3v3);
+ 	regulator_put(twl->usb3v3);
+ 	cancel_work_sync(&twl->set_vbus_work);
+ }
 
-"NLnet" may well have started as an informal name chosen by the project
-organizer based on their online handle. It has, however, been in use
-since 2023, across multiple generations of the hardware [1].
-
-Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
-large user bases in China, have also adopted the name. ImmortalWrt
-already uses "nlnet,xiguapi-v3" for board-specific network
-configuration [2].
-
-Given the existing downstream usage, would it make =
-sense to keep the
-"nlnet" prefix and clarify the description in =
-vendor-prefixes.yaml
-along these lines?
-
-  "^nlnet,.*":
-    description: NLnet (XiGuaPi hardware project)
-
-We could also include =
-the Chinese name in the description if that's
-what Geert had in mind.
-
-I'm open to other suggestions, of course.
-
-Thanks,
-Arthur
-
-[1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d29a=
-abd02922
-[2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef=
-3f48676a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board=
-.d/02_network#L114-L118
