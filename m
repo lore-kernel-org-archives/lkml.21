@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666744;
-	b=JUMRxj8nRoHCPYEvFqAatwswzQE73QVYpFr6WxN/RM1wXsezBPeYPGuTBelRL4IE/qwK
-	 2KaUmUjPfZ7GMtsCZmw/OXO1z8ceuJsZJmDHff1FHvXuJxOJYcNKyRGI/Oip+iG2UWsyB
-	 Kqp17IjeobV4sR5+ZA8We/W/nGS/3M80qQp+fUnegAMLMxunNPGswkcH4YgMwfm3/0eGM
-	 V0rg0mc1ZImdOFAM/2VWPEN4szhSH1RitfxuCruuZW/ItSiVadmUsdIez/5egQGSWqq3S
-	 T34mBhApUSs4Ue3WpucJ8yo+yrv6ZlrvOCAFtRowzdhfFf/G10kke2/gT0MrObmwsWA==
+	t=1797666798;
+	b=yVfxnLw18Wv1N0mraLRMyWO1VicpCmWVTsXbG0dQkNTBAp3K3HymzplYSKG3QOjRHcOT
+	 +Zl+h+rRpcza5HcTmg6wrnCiPy0CzSwF0ZhnqOop/Xdom2y0Z2kJsTqQ3rYQroU/7emDy
+	 dJ5XIm6qNldbmhDCYCiKkr4CXFV4vay62sreIVFVmzFjHw58mBxrRx5OtVPQnQROCf7Wm
+	 +Ght5t2zV3XK40NOwAJRgtWYOo0WI8wHtRe+Ovnz61gXFJXEQ60RA1Yl9r+rrcsYev38U
+	 FY+sgw5jx9SVgLJ7JGUS9ipxbMlPDeuCvq1uCmGNNaqV6P67npCeoXgIjCRpLeEduJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666744;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
-	b=ov2G9+ytYiVJ4YQ7IAzOcsKNZ8IjCHgc+MAQVyUyXsdJoTxWrI0XKeLLc47K0BYLWWiY
-	 88AbSBtNJwYTiKPqy3/zg1a4mLSpt/paQDn0eFvLJ6ZReqiWjVmBFj4wZrTXGKo30Tsjs
-	 U0XMXIBVf4tUzBCGzKTZMoDVQOHvvego5tR4BmHwg11rh1cPJ23Zhi8tTT5b0MD7MnOtp
-	 n5lexe1b1h41tGZGH+KKyBwhWI1PwUahFbfyD71BORPmqgBrDG9D/A/DHFyz4AsLuJfkG
-	 5bVMDgA0H7gtEdbvbn6IDdCNqWKEFHWPeZtCSuQAHl2JGOGO9BWKAORbtOM8FlwuRPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jpgz0LEEcwbX91SaM07ebOv6Gg6WkkIoDPMUaLRT61M=;
+	b=g3lUUkqvIQ2qdY+tmvXF1N9KrNs9adcKlHozPhziz/EgJPD2tsXvuuPjyUAfGtjsgzmI
+	 sA08HaWNBOC0BkVeSWaBJxgiyiR2tPd8RPYCk2/9NZpv+jxR8b3/UtzlSbrMFJfGLzoZL
+	 vsqd8Y/uoFfdeE4KTF+TutfKc9mghhXTlf0muPsawkIWzES7umiDAIHskuYSvfCVKn5MX
+	 ie7V5Lkh6qdh0x792H6/4L85t4MMhkiCSNP4E4DZ/03tPH9WmApb82ZFp+FBMEcrfQWS5
+	 RDXFj1H2pXvakRFGOzKF2UplMqmRzUds1jeeMEzmNff//R137dITy3atRzt5AFyNU4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hk/S4Q9W";
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8CC606A331;
-	Sat, 19 Dec 2026 07:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8CC606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478C3606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478C3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797666734; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
-	b=NhpTAhLP+ZfVf5YAiWPwHfibTWuq2UMSkli+SIJV1jvY8Y38YdIleAt6LDy56Wdb1tjjw6sbEefuhxFYq6/U2TN2++Krbo8IOY6p+n10SJoDHbaRbrmA1wqDx5Y+BFVl7+SM9oRKUMre4W0EhWVsN+EvqhLeYasKkQxDO5qqUk4=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.696177-0.0122956-0.291527;FP=10380776729856458392|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRTQmH7_1797666732;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRTQmH7_1797666732 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 15:52:13 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hk/S4Q9W
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f5333128f7so8727025ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:53:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797666796; x=1798271596; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jpgz0LEEcwbX91SaM07ebOv6Gg6WkkIoDPMUaLRT61M=;
+        b=hk/S4Q9WFL4VqVRPaibp0j4WJBUJz4VPgPBp/UOzzxGOfQv6l9H5ZS0FmTgPq5SaOp
+         6HeLKLYdo36QxEPL6AfLNdHWfxlfZDDZr2syX0QMBgfMlMSRWU047zwULBIRjcjWtm3R
+         wdjT52OiLyWmsTkQ23buDgto/mkIX7610ZcyqyEp8Uo1199SC8NtnVYJz5FvaYT09BZq
+         7gjTbfMmPjj09WvKPik1MtnmmWClJQe4TE7/FIYQQLpQbpMmJNecVSKGtYWSrtWzJ125
+         YGkniKksg2Kuq0EykApwIHO1znPeHN2QY1reskbWy0vKSFF+C4lcYCHAcReYPH1vWBaX
+         yp7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797666796; x=1798271596;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jpgz0LEEcwbX91SaM07ebOv6Gg6WkkIoDPMUaLRT61M=;
+        b=m+MgyiCakMtnOIvv6KzkCgXD3gLEx3fwggNOpUdoC3TvTZVBtZ++SqyxRW7rMJas4g
+         BcgAzxdGJmqXV3M6d1U1e8lS2TTK2d6JRkPSSAFrLU9FaePYtJ+aQKeYg9mLzhQFFpup
+         P3SpwytBX0Y66wkigRmFy6zY0BfWXlP5TxhN+jenyuC7AxEdZyC9dI7HiJRiMCAhI+JW
+         H5Sz4CA9tYjlDa25JbJ/mNmh/ULJhvp4y6pb5sxO7GNMwUPYYo9P8e9+xb+coLuNNRyc
+         x44VsDrEfNv6xjtXkZrK9w+YlWPhkyy6rZDILLCWKutet01HD1J4zJhVU/mwZ6WXsP+t
+         QMgA==
+X-Forwarded-Encrypted: i=1; AL+hErHHyT25J251RZvofQlCMVyKQ+furfHHU3wzlSqLvn8jvjX+OC5GJRwr+7wMSByZJveIeKdwka6l5YL5tGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv+gGinKg36E+cxg0KPYt6yXcV9VlGlq0oP0CN9nUPQToigbTR
+	ofprn3tdhRA7ZfsbVmkG/MSI/I5TJ37KuEd18h7iipvveg2tsJVSID9c
+X-Gm-Gg: AZFdTZcZLFvuCINkUVLnzJIs3keJY81+For4pUtPE9QZqgPie2C4LU0ZWXHJ7nl/TkM
+	o0M6WgnhBn9xeuy0XEPedf1Ascl9cOAl+UtZ7yOmfQLTV75ZWc+l7c81Ii9dje9IUGiARk1kgEV
+	Emg7VoL/s2WW5/bJz2fM3iZKugqfrDGq/UDb4FRfAWjYSAweJRq9YrEI2RzJKbdvfopRLnCf7ae
+	WNZJcKsSMSgNMIzf5YVLjBCV8u6blBSkvkh/OYFoJzig6W19YZtXqMBjtmwClB/80LtXiURkwVa
+	ff7mJ51foOIeUh7UlAMEQslaBpVf+1CT4ZkXHZALEG6staFJ9YFFkTLDnnqJqUHiHNbnQabx2Of
+	jZFwqDg1eYicoMR609U5E5/zcR+1u+F3Ow+jckZLTjFdc+zQsWBm705jz/8rJN/7KmQm9MLtP3Z
+	mNpESirexkO0q3N/vl0uNzRj/Vmb48Nrh08pJwG2byXVZG23fu9jwQ+SVUcwh6ZZzBty+J8wuty
+	rio6CJDY3cr9tvpVlhrcoxY5hME0+pKK00JpTFg/j5JtjMm3jYn6N5hoj+HQR9OPPH236btlBQd
+	TwTZmDws7Ejrgt+g069aB6W8AXQOSEFgSDp6szolEu2JwvtczlNRgFq85zDX13I=
+X-Received: by 2002:a17:903:2b0f:b0:2f5:339f:951f with SMTP id d9443c01a7336-2f58cccc63emr9144605ad.45.1797666796375;
+        Fri, 18 Dec 2026 23:53:16 -0800 (PST)
+Received: from localhost.localdomain ([85.211.246.197])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm6665735ad.73.2026.12.18.23.53.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:53:15 -0800 (PST)
+From: nanx95726@gmail.com
+To: seanjc@google.com,
+	pbonzini@redhat.com
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: [PATCH] firmware: imx: sm-misc: bound the reset reason index from the firmware
-Date: Sat, 19 Dec 2026 15:52:12 +0800
-Message-ID: <20261219075212.1046407-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	vkuznets@redhat.com
+Subject: [PATCH v6] KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
+Date: Sat, 19 Dec 2026 15:53:07 +0800
+Message-ID: <20261219075307.34161-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-279196@kernel.org>
+References: <sashiko-outbox-279196@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,123 +107,208 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-scmi_imx_misc_get_reason() prints the name of the reset reason that the
-firmware reports:
+From: Hang Nan <nanx95726@gmail.com>
 
-    rst = (const char **)of_machine_get_match_data(allowlist);
-    ...
-    dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
-             system ? "SYS" : "LM", rst[boot.reason],
+Wait for vCPUs in READING_SHADOW_PAGE_TABLES before freeing zapped
+shadow pages when an arch remote TLB flush handles the flush without
+waiting for lockless shadow page table walkers.
 
-The reason is an eight bit value that comes from the secure firmware, and
-the two tables behind the match data have 32 entries each, one per reason
-that the SoC defines.  A reason value of 32 or above reads the name past
-the end of the table, up to 224 entries beyond it.
+kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
+its page table modifications and wait for all vCPUs that were walking
+shadow page tables locklessly before it frees the zapped shadow pages.
+On x86, kvm_flush_remote_tlbs() skips the KVM_REQ_TLB_FLUSH request and
+its wait whenever kvm_arch_flush_remote_tlbs() returns success, i.e.
+whenever kvm_x86_ops.flush_remote_tlbs() reports that it performed the
+TLB invalidation.
 
-Keep the size of the table next to the table itself, and report a reason
-that does not fit as unknown.
+The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
+L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
+bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
+TLB entries via a hypercall, but it does not synchronize with vCPUs in
+READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
+shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
+sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
+page.  The lockless walker then writes to sp->write_flooding_count in
+the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
+184-byte slab object), i.e. a use-after-free.
 
-Fixes: c17216c1a922 ("firmware: imx: sm-misc: Print boot/shutdown reasons")
+Add kvm_flush_remote_tlbs_sync() for callers that need the arch remote
+TLB flush path to synchronize with lockless shadow page table walkers.
+When the architecture handles the flush, it waits for vCPUs in
+READING_SHADOW_PAGE_TABLES using the existing per-CPU cpu_kick_mask and
+a single smp_call_function_many() wait; otherwise the existing
+KVM_REQ_TLB_FLUSH wait is used.  Use the new helper only in
+kvm_mmu_commit_zap_page(), so other full flushes and range/per-SPTE
+flushes that do not free shadow pages do not pay this cost; this also
+covers large range flushes that fall back to a full flush, and any
+future arch flush callback.  Do not kick vCPUs in IN_GUEST_MODE: such
+vCPUs can only start a lockless walk after exiting guest mode, and
+smp_store_mb() in walk_shadow_page_lockless_begin() orders the walk
+against page table modifications.
+
+Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Hang Nan <nanx95726@gmail.com>
 ---
- drivers/firmware/imx/sm-misc.c | 45 +++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 9 deletions(-)
+ arch/x86/kvm/mmu/mmu.c   | 17 ++++----
+ include/linux/kvm_host.h |  1 +
+ virt/kvm/kvm_main.c      | 88 +++++++++++++++++++++++++++++++++-------
+ 3 files changed, 82 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/firmware/imx/sm-misc.c b/drivers/firmware/imx/sm-misc.c
-index fb8d7bdb5b08..af210cd238f0 100644
---- a/drivers/firmware/imx/sm-misc.c
-+++ b/drivers/firmware/imx/sm-misc.c
-@@ -34,10 +34,25 @@ static const char * const rst_imx94[] = {
- 	"sm_err", "fusa_sreco", "pmic", "unused", "unused", "unused", "por",
- };
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 2571dae..8db2041 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -575,8 +575,8 @@ static void walk_shadow_page_lockless_begin(struct kvm_vcpu *vcpu)
+ 		kvm_tdp_mmu_walk_lockless_begin();
+ 	} else {
+ 		/*
+-		 * Prevent page table teardown by making any free-er wait during
+-		 * kvm_flush_remote_tlbs() IPI to all active vcpus.
++		 * Prevent page table teardown by making the free-er wait via
++		 * kvm_flush_remote_tlbs_sync() for the lockless walk to end.
+ 		 */
+ 		local_irq_disable();
  
-+struct rst_reason_map {
-+	const char * const *names;
-+	size_t count;
-+};
-+
-+static const struct rst_reason_map rst_imx95_map = {
-+	.names = rst_imx95,
-+	.count = ARRAY_SIZE(rst_imx95),
-+};
-+
-+static const struct rst_reason_map rst_imx94_map = {
-+	.names = rst_imx94,
-+	.count = ARRAY_SIZE(rst_imx94),
-+};
-+
- static const struct of_device_id allowlist[] = {
--	{ .compatible = "fsl,imx952", .data = rst_imx95 },
--	{ .compatible = "fsl,imx95", .data = rst_imx95 },
--	{ .compatible = "fsl,imx94", .data = rst_imx94 },
-+	{ .compatible = "fsl,imx952", .data = &rst_imx95_map },
-+	{ .compatible = "fsl,imx95", .data = &rst_imx95_map },
-+	{ .compatible = "fsl,imx94", .data = &rst_imx94_map },
- 	{ /* Sentinel */ }
- };
+@@ -2881,15 +2881,12 @@ static void kvm_mmu_commit_zap_page(struct kvm *kvm,
+ 		return;
  
-@@ -101,28 +116,38 @@ static void scmi_imx_misc_put(void *p)
- 	debugfs_remove((struct dentry *)p);
+ 	/*
+-	 * We need to make sure everyone sees our modifications to
+-	 * the page tables and see changes to vcpu->mode here. The barrier
+-	 * in the kvm_flush_remote_tlbs() achieves this. This pairs
+-	 * with vcpu_enter_guest and walk_shadow_page_lockless_begin/end.
+-	 *
+-	 * In addition, kvm_flush_remote_tlbs waits for all vcpus to exit
+-	 * guest mode and/or lockless shadow page table walks.
++	 * Publish page table modifications and wait for vCPUs that were
++	 * reading shadow page tables locklessly before freeing the pages.
++	 * kvm_flush_remote_tlbs_sync() waits when it falls back to a request
++	 * and also waits for lockless walkers after an arch remote TLB flush.
+ 	 */
+-	kvm_flush_remote_tlbs(kvm);
++	kvm_flush_remote_tlbs_sync(kvm);
+ 
+ 	list_for_each_entry_safe(sp, nsp, invalid_list, link) {
+ 		WARN_ON_ONCE(!sp->role.invalid || sp->root_count);
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index 0e1cf5c..1168584 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
+@@ -1621,6 +1621,7 @@ int kvm_vcpu_yield_to(struct kvm_vcpu *target);
+ void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool yield_to_kernel_mode);
+ 
+ void kvm_flush_remote_tlbs(struct kvm *kvm);
++void kvm_flush_remote_tlbs_sync(struct kvm *kvm);
+ void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
+ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
+ 				   const struct kvm_memory_slot *memslot);
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 88a131b..d8393e7 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -317,27 +317,87 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
  }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
  
-+static const char *rst_reason_name(const struct rst_reason_map *rst, u8 reason)
-+{
-+	if (reason >= rst->count)
-+		return "unknown";
-+
-+	return rst->names[reason];
+-void kvm_flush_remote_tlbs(struct kvm *kvm)
++/*
++ * Return %true if the architecture performed the remote TLB flush, %false if
++ * a KVM_REQ_TLB_FLUSH request is needed.  Callers that modified page tables
++ * rely on the request's barrier or on the explicit smp_mb() in
++ * kvm_wait_for_lockless_walkers() before reading vcpu->mode.
++ */
++static bool __kvm_flush_remote_tlbs(struct kvm *kvm)
+ {
+ 	++kvm->stat.generic.remote_tlb_flush_requests;
+ 
+-	/*
+-	 * We want to publish modifications to the page tables before reading
+-	 * mode. Pairs with a memory barrier in arch-specific code.
+-	 * - x86: smp_mb__after_srcu_read_unlock in vcpu_enter_guest
+-	 * and smp_mb in walk_shadow_page_lockless_begin/end.
+-	 * - powerpc: smp_mb in kvmppc_prepare_to_enter.
+-	 *
+-	 * There is already an smp_mb__after_atomic() before
+-	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
+-	 * barrier here.
+-	 */
+-	if (!kvm_arch_flush_remote_tlbs(kvm)
+-	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
++	if (!kvm_arch_flush_remote_tlbs(kvm)) {
++		++kvm->stat.generic.remote_tlb_flush;
++		return true;
++	}
++	return false;
 +}
 +
- static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
++void kvm_flush_remote_tlbs(struct kvm *kvm)
++{
++	if (!__kvm_flush_remote_tlbs(kvm) &&
++	    kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
+ 		++kvm->stat.generic.remote_tlb_flush;
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs);
+ 
++/*
++ * Wait for vCPUs that are reading shadow page tables locklessly.  A vCPU
++ * keeps IRQs disabled until the walk ends, so waiting for an IPI on the
++ * vCPU's current CPU waits for the walk to finish.  vCPUs in IN_GUEST_MODE
++ * only start a walk after exiting guest mode, and smp_store_mb() in
++ * walk_shadow_page_lockless_begin() orders the walk against page table
++ * modifications.
++ */
++static void kvm_wait_for_lockless_walkers(struct kvm *kvm)
++{
++	struct kvm_vcpu *vcpu;
++	struct cpumask *cpus;
++	unsigned long i;
++	bool found = false;
++	int me;
++
++	me = get_cpu();
++	cpus = this_cpu_cpumask_var_ptr(cpu_kick_mask);
++
++	/* Publish page table modifications before reading vcpu->mode. */
++	smp_mb();
++
++	kvm_for_each_vcpu(i, vcpu, kvm) {
++		int cpu;
++
++		if (READ_ONCE(vcpu->mode) != READING_SHADOW_PAGE_TABLES)
++			continue;
++
++		if (!found) {
++			cpumask_clear(cpus);
++			found = true;
++		}
++
++		cpu = READ_ONCE(vcpu->cpu);
++		if (cpu >= 0 && cpu != me && cpu_online(cpu))
++			__cpumask_set_cpu(cpu, cpus);
++	}
++
++	if (found && !cpumask_empty(cpus))
++		smp_call_function_many(cpus, ack_kick, NULL, true);
++
++	put_cpu();
++}
++
++/*
++ * Flush remote TLBs and wait for vCPUs that were walking shadow page tables
++ * locklessly before returning.
++ */
++void kvm_flush_remote_tlbs_sync(struct kvm *kvm)
++{
++	if (__kvm_flush_remote_tlbs(kvm))
++		kvm_wait_for_lockless_walkers(kvm);
++	else if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
++		++kvm->stat.generic.remote_tlb_flush;
++}
++
+ void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
  {
- 	struct scmi_imx_misc_reset_reason boot, shutdown;
--	const char **rst;
-+	const struct rst_reason_map *rst;
- 	bool system = true;
- 	int ret;
- 
- 	if (!of_machine_device_match(allowlist))
- 		return 0;
- 
--	rst = (const char **)of_machine_get_match_data(allowlist);
-+	rst = (const struct rst_reason_map *)of_machine_get_match_data(allowlist);
- 
- 	ret = imx_misc_ctrl_ops->misc_reset_reason(ph, system, &boot, &shutdown, NULL);
- 	if (!ret) {
- 		if (boot.valid)
- 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[boot.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, boot.reason),
- 				 boot.orig_valid ? boot.origin : -1,
- 				 boot.err_valid ? boot.errid : -1);
- 		if (shutdown.valid)
- 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[shutdown.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, shutdown.reason),
- 				 shutdown.orig_valid ? shutdown.origin : -1,
- 				 shutdown.err_valid ? shutdown.errid : -1);
- 	} else {
-@@ -134,12 +159,14 @@ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
- 	if (!ret) {
- 		if (boot.valid)
- 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[boot.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, boot.reason),
- 				 boot.orig_valid ? boot.origin : -1,
- 				 boot.err_valid ? boot.errid : -1);
- 		if (shutdown.valid)
- 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[shutdown.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, shutdown.reason),
- 				 shutdown.orig_valid ? shutdown.origin : -1,
- 				 shutdown.err_valid ? shutdown.errid : -1);
- 	} else {
+ 	if (!kvm_arch_flush_remote_tlbs_range(kvm, gfn, nr_pages))
 -- 
-2.50.1
+2.56.1
 
