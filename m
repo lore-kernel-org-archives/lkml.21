@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797649162;
-	b=n37DJnbsBjO98R2QDyxY9GpEOCViTNcO86slb62L0DNewuESHqNc04TE0FX9Rb2D5pzY
-	 ch6slnejpBeR0Zi3IgLpVMrBrEsUoyNnhq2fywuzRzucQtpI4f+W8ftw75uzFXFbyg3ww
-	 2OtG76PUgb2QURlOPy6ZkUHHtvOGMfgrqTookCJxnhfhyqWEkG6q1gRaWG3xJE6961Pzi
-	 cFc3M25JG9cLSGE1S/MCIKE7cdKE8CBUD3gtS4XgTNBahHmEtWyJdZmfy6T0NILIoP0hq
-	 UkBevjYpB0GlGT14QHlhBrsMuRSHa8u+0Dm2nVmZ7rvqcYiJozuUk3YD+h67KovOBaw==
+	t=1797649255;
+	b=xUGBYOh1A+S4bsQf6T9D70xFTdbsNIH8Jhl6FcFZM6E4Sm24PxP584jH9A1UAyoN6RkS
+	 M3PorJRWpgOZGjC1zK0ORCgZY+m1lOhCURX8DQEknmeTzfVoCBrwMNy0uEMRyowHEOMlK
+	 1QL3ImKLmuWvueowVxsv3xVfB7iYWp74y16aeIWksqS0AklzHK6O4aBZREt+BGJZmzsc+
+	 tcV0aFNdgp2Z2WuNnNwVXtpFNooQHMkoHp4bWN620sBWRJGxSpBNCzyNkzkLPE2FWMULq
+	 DlIczYLnENU4iq9CmRTvhcPXOznX+xHCeXYTNs50E7CbFga6SYXCs3ql+XIyvRbPKhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797649162;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rwZRnfEoi6IkuJSeaY/nx6kHSxmwdoBUiDIPKaB2t0s=;
-	b=fNpr3ogrEpUbCy2wzEKuPUwI8QstxF2zJQY6Nb/6s7oIT+In18v1jooKo0TcOY/Cv2OD
-	 2okd6p1LsRiZZZxU1EH+GSMAw+TbO8tLHtP+mAut/pFtoCg5fTeS9JulAjWjVBq+yJYVO
-	 2uejncq9KzyHOMX4ouwdJOVfZRJvGq1DY3q2refbvPPKdPV+7dQjOaaIGeAwDDOoIhPqF
-	 sWpvBb5e8HUPk4WI1uVaV7n0ngtiIyiG3jWAV6ZxExNODtn+EE2K+ATkVp63c3Lg91dWu
-	 EtRJfYOHVQtK6SUKM/xsXRXxbhTZBGVnU2xvQu2bj8AfU8rSDYxs/KgCfjMWsShJfUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797649255;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=I/3X7n7y9sJicpcFNf7mvXtTnTOU1X3dM4uNUtTiZKs=;
+	b=vXvew2+aMkiLMoW2Ou/kLiI9gO4lnRk7648PI4B3Dy1eTey7HbZhbVayQ+xyo7GARU81
+	 t+NQbRlr8C9U34HbqHQQY/WoT5dMxVfS1vst5Qn29aFhva/5TzdxOFs8l7x1ABuA211rc
+	 Z7YK6jFFAaVbcN9Ywyj03WwEMO3Mp3z+Xn8KXSZmQV+YudeU+Ko8zt1pSm2H7QK7Fn/A6
+	 W1wuRbFI0hk1cl8vWhABcVqDp1pfpVEJaFZlrRUs+M4feTCX1TgBNtB2PF6vG/uP2ax9X
+	 3KVp2PLfbV+9GS9No96Y/uVpBXVotgFoBo26J/JNercfCQo8hkoyf3dktmSH1BvFvGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dGiA5lRF;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DF5606A32D;
-	Sat, 19 Dec 2026 02:59:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DF5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LSub9N+D;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 177C0606A32D;
+	Sat, 19 Dec 2026 03:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177C0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dGiA5lRF
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LSub9N+D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797649162; x=1829185162;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=rwZRnfEoi6IkuJSeaY/nx6kHSxmwdoBUiDIPKaB2t0s=;
-  b=dGiA5lRFqkL7AmLt4ICloSrb/vH2yhcoW7A/y/5kM0VQ+ecV0CRGv8tx
-   BbQg0ozrIkboQVAEt96ffNk6IQy0QoByYUE8CtdhZFfJEwtco+CooV3ry
-   sfTToYkJAdfNnZiw1DFgOJcFMa+5Myl2syMwny2le55pINyfxazE3J917
-   kUWsghojqFAo9O/yArV7NXipHqFvJ38py4JNEcYLguwockx9JbIjUEp7S
-   NPekM/bOEpmFVJOrFYM93I/dm06khMOVmkph/asesBKEfuQVDB42gddkn
-   ptu5rlDWol04uZoM1ilaDixWCkJ2YajwdZ+r6P6xpp/6/eCyYy4P38mwJ
-   A==;
-X-CSE-ConnectionGUID: DSMu+x9QT7+2IJ1M+DPEqw==
-X-CSE-MsgGUID: JOXIWzT0SUKnCaLi6Fl3mw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6832893"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6832893"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 18:59:21 -0800
-X-CSE-ConnectionGUID: ILdxz4T6RP+A973sAgyogg==
-X-CSE-MsgGUID: K3sCxlDqQU+xUlL02o9f0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18311083"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 18 Dec 2026 18:59:16 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xekfA-000000004p7-3HBY;
-	Sat, 19 Dec 2026 02:59:12 +0000
-Date: Sat, 19 Dec 2026 03:58:30 +0100
-From: kernel test robot <lkp@intel.com>
-To: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Igor Korotin <igor.korotin@linux.dev>
-Cc: oe-kbuild-all@lists.linux.dev, rust-for-linux@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, Albert Esteve <aesteve@redhat.com>,
-	mripard@kernel.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 1/7] rust: of: add Node type
-Message-ID: <20261219035136.u0HmtsJ7-lkp@intel.com>
-References: <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=I/3X7n7y9sJicpcFNf7mvXtTnTOU1X3dM4
+	uNUtTiZKs=; b=LSub9N+DGV2anOSPNdQDg1sio1XrPcTgX2sHHOsufRsVaeVro1
+	EwV9n44XtTbOw5fT3tU6lS2gYzklyW0KWwKdT8DQLvErbrAwtwY/z0VCEvfK81uE
+	XNwLahkqQ52GUS566RfojD3jqw63Yyki9pVZEU7XxpupZzfWdvyQ8QsiI=
+Received: from jbt.. (unknown [124.127.74.153])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQBXKz9G8yVrJdQAAA--.2005S2;
+	Sat, 19 Dec 2026 11:00:33 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH net-next] net/sched: etf: update parent backlog on expired drops
+Date: Sat, 19 Dec 2026 11:00:18 +0800
+Message-ID: <20261219030018.65618-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,41 +69,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQBXKz9G8yVrJdQAAA--.2005S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtw17XFW5KFyUZF1rAFy8Grg_yoWDXrg_W3
+	W5JrykKa15Jryqga15J3WfXFZYgFWUtFnaqa10gFWfuFn5WwsxWan8Gr97ZF1fG3yxtrn8
+	KF45Xw13GFW3ujkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbDAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_
+	Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr
+	1j6rxdM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
+	0VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwV
+	AFwVW8GwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUg4SrU
+	UUUU=
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQMGDGslr-4wmwAAs8
 
-Hi Albert,
+Please drop this patch.
 
-kernel test robot noticed the following build warnings:
+I missed an earlier equivalent submission [1] that was withdrawn after
+review. Two main issues were raised against calling
+qdisc_tree_reduce_backlog() from timesortedlist_drop() inside ETF's
+->dequeue():
 
-[auto build test WARNING on d74658b96e25068f71203c4be3d2c2c827f8b10c]
+1. An infinite loop in htb_dequeue_tree() when htb_qlen_notify()
+   deactivates the scan start class while HTB is walking the row.
+2. Parent qfq_dequeue() state corruption (qlen / in_serv_agg) when
+   re-entered mid-dequeue (e.g., under QFQ -> QFQ -> ETF or
+   QFQ -> TBF -> ETF), leading to a NULL dereference in qfq_peek_skb().
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Albert-Esteve/rust-of-add-Node-type/20261216-094419
-base:   d74658b96e25068f71203c4be3d2c2c827f8b10c
-patch link:    https://lore.kernel.org/r/20261216-drm_bridge_bindings-v1-1-6d6239c260c0%40redhat.com
-patch subject: [PATCH 1/7] rust: of: add Node type
-config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261219/20261219035136.u0HmtsJ7-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219035136.u0HmtsJ7-lkp@intel.com/reproduce)
+Although the first issue has since been fixed in net-next by commit
+23f91f156659 ("net/sched: htb: keep dequeue start in the active row"),
+the second still remains. Moreover, as concluded in the earlier
+discussion, ETF should not notify parent qdiscs from inside its
+->dequeue() path in the first place.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219035136.u0HmtsJ7-lkp@intel.com/
+Sorry for the noise.
 
-All warnings (new ones prefixed by >>):
+[1] https://lore.kernel.org/r/20261104135707.725-1-me@riley.kitchen
 
->> warning: `as` casting between raw pointers while changing only its constness
-   --> rust/kernel/of.rs:84:9
-   |
-   84 |         self.0.get() as _
-   |         ^^^^^^^^^^^^^^^^^ help: try `pointer::cast_const`, a safer alternative: `self.0.get().cast_const()`
-   |
-   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#ptr_cast_constness
-   = note: requested on the command line with `-W clippy::ptr-cast-constness`
+pw-bot: reject
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
