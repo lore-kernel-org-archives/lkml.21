@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693030;
-	b=U4EylrCdw9sjC7ESkebx0/JLkZJU0seQ0qx/szuk01eFO09jTq5gY3t5ICMmUlLzXq32
-	 nx6PAHZ/jERKs2kv2eoSLl9Y241nhb+ypo4cVRrVAoBhH0+t4oxKcZgdYkMx9k0M+IQRR
-	 xvTmDFR9R4LZ6N+/r/jU8VTyP8dyDx3l9tarJV2STbBB0MrxmR8TkVoCfd8PdsHcAFqVL
-	 UXYsE3r3SBOoLPDSpWDJ7D1l/+Ss7MqajiCBOuAnQOEjX8lk73VYtwHFmbtRMbjmFXZFW
-	 574dL3swCyn201DUZeUvr2qkSc5fpBs7XLA2ZL6UwBymQ/0eLVJow2tXMmaBJ+O1whQ==
+	t=1797693031;
+	b=V1y1CECjFWoEwS3/bBIzRbzJ/AgUdJvL+26ZNxZhhQPIWpJ75N2jWGfTuw6coPOWDkv+
+	 AvHJ72IPHDPDU7RrAbtP2CwBMNACMuZVu/Z4mP7dKbzq43/fw3qMVoRJceK/OOmmwIrPz
+	 VqGJo8MwdQq0nU1t8/8Zx3Zu9vm+sTirA7OQhE8UYGDHKrVnHzo4JiSm+DccOhIAhcZRy
+	 dM6lGCu1Pqc25/Rr6d/9WXd1d4LmYYzzTtmhh2Fn/1MbU4hJ20InwrNcjPy0QK+hEAIXB
+	 oPSRpHmthNticFatcfJ+wsZU1WpJOdCZlAVH37JM5t5sR1FK1vhZYNdTgZ2mlEEt+QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693031;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=VPHxorSgl4XW0+MJzTI4u9bS6IKD83trd82P+E5ji4s=;
-	b=mwzveQRe6kuI/9fZmVYzVsnhribwZMBBjsmIe8zIJRv2RLfGc+qX3HxQhnOhOssfAgwt
-	 2xIuoQU2qqsmbSJGqUeptSllyQyMQT1rKkIDjJC8QZx2+xED1lpG/7gNRbRmA7C5a3ZWM
-	 MHWeXDlIIGwgoRYsos5V0KMqoh8jCcefIqby+wONZgC8X+v9D/844rQAmv7u7/swMIQ4y
-	 2T5sal7Xj+B+5jpXi7buMeufDi7aNcGNuvHSwUCinD6TAeKQLIm3EDIlcks3cSKWu9OpW
-	 +TNDVrMoDVeCoNJdIgJfmFll8jLZyUCFTHkpWMlGhuiq2aUXugdUl8Ruc4P8pWR8/lw==
+	bh=qM2CY5jfLYxSwf4gH8Qlxv3/zR3Jro/h4Z03LOtc8SI=;
+	b=ZoONobKTVZD9jLWhy/0B4dyyiHLzGV2jx6S6D15dJisnreoCd4X7cEMrH4VNgaUmOObi
+	 Zf30Gh5ZFvTAFT91pTIEwSB4Mf5SJV3P+I8OLv8KZ0W5JLwgHUP03UXMhU+ueOzoNZeFF
+	 jgMuPa/vP6EZtkWCTOxOD5OW1DFOxbmSB55RwthhmpAwFGdrmjIjhDVyYI0DnpMokQ30H
+	 4wWaR7H4Y6bFm4dXyNs46Cyu2HlXMq7zdGsxld+AfR8W7W84RyJhlYj42Q+vbQLKD4/r6
+	 7DUhfuN7IGwnVUVEocvKRgFndlNezaKOog8zpFzAMBNTb1vC4dats4JalWZ17amDBig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+Br4PMj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNFBDxJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3AC606A32F;
-	Sat, 19 Dec 2026 15:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD577606A339;
+	Sat, 19 Dec 2026 15:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+Br4PMj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89181F000D9;
-	Sat, 19 Dec 2026 15:10:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNFBDxJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6571F000D9;
+	Sat, 19 Dec 2026 15:10:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797693029;
-	bh=VPHxorSgl4XW0+MJzTI4u9bS6IKD83trd82P+E5ji4s=;
+	s=k20260515; t=1797693031;
+	bh=qM2CY5jfLYxSwf4gH8Qlxv3/zR3Jro/h4Z03LOtc8SI=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=P+Br4PMj846fkMR1BpZnbvoIQXpm0nHtqp5P7Mn7Qb/SkSGMFqT/s8za5sEthkp9t
-	 yz+vtW2VpaIImtuFAL737poKqW19l1Vwh5nE+EvtnYcKsKsLJZwaB2FdkaeLaMNAmA
-	 wNkJb8+swlrEMIx4LIra+ueZdTcuePapcTBKjFH6ebXCK1iln414a61Z54uRTqEudm
-	 +mMvxtMAAWZNshyf8LYAz4JcY9gzU+m/859tWh8L02GtREpqX8Lna3Fuss/Ny/5bwL
-	 +NapBkqIT5DMzJsCSHIWumotmgnfQBqlc6Ux2sQ9skqNHYPF+MBWnDZtdoGvof7Iv7
-	 eVd/YfZbVMSyw==
+	b=hNFBDxJ5TsQgYv/CQNpRLREzdHjz+EfQdeZWkg8uW3Vekqdi0VEuxUn+GqpkCru/P
+	 OtEtYQo938xZTkMa6uTg5l+bGOBLLHeh9/RU1zy2UmoG/qLHvIue5wQJoCvCJ/5Hpp
+	 jDOrdU1KDwAK9dwHlMcDX/oe0RlruLVKcqpmjV5AyMksL3QSEfAX1z62ERjIDthLEu
+	 wnP4pfnp538fKtpumKQPR47lAYLxnH2bXPxYAh3zXuZnDPSxv+tHNK5gnbAoaE/Ag0
+	 vATsI44GDo8xLFugLcVZk0NocljuGmkcw2afklds+wOW4OpEl9HdIN3UXinWnI0Me/
+	 QWqolGakuh25Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACCBC39358FA;
-	Sat, 19 Dec 2026 15:10:29 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FADE39358FA;
+	Sat, 19 Dec 2026 15:10:31 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,52 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/5] net: drop un-necessary carrier off for
- phylink
- users
+Subject: Re: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link
+ partner sees the link when probed
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179769302813.2357254.7847345878306415462.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 15:10:28 +0000
-References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
-In-Reply-To: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
+ <179769303012.2357254.10524149699512764898.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 15:10:30 +0000
+References: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
+In-Reply-To: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: theo.lebrun@bootlin.com, andrew+netdev@lunn.ch,
- conor.dooley@microchip.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, madalin.bucur@nxp.com,
- marcin.s.wojtas@gmail.com, alexanderduyck@fb.com, olteanv@gmail.com,
- willemb@google.com, horms@kernel.org, linux@armlinux.org.uk,
- kernel-team@meta.com, sdf.kernel@gmail.com, bobbyeshleman@meta.com,
- bjorn@kernel.org, dimitri.daskalakis1@gmail.com, daniel.zahka@gmail.com,
- thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ willemb@google.com, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, skhan@linuxfoundation.org, bobbyeshleman@meta.com,
+ sdf@fomichev.me, leitao@debian.org, matttbe@kernel.org,
+ thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 16 Dec 2026 11:50:09 +0100 you wrote:
-> Hi,
+On Wed, 16 Dec 2026 10:08:27 +0100 you wrote:
+> When probing for the kselftest remote in the Pause test, we try to
+> detect if it is directly connected to the DUT, or if it's reached
+> through switches.
 > 
-> This is a low-prio cleanup series for various drivers that use phylink.
-> 
-> It removes redundant calls to netif_carrier_off() in places where
-> phylink already does it.
+> For that, we trigger a renegotiation on the DUT, and check if the link
+> flaps on the remote end. The current implementation may hit a race
+> condition if the link flap happens so fast that we don't see it when
+> checking on the remote.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,1/5] net: mvneta: Don't set the carrier state off when stopping the MAC
-    https://git.kernel.org/netdev/net-next/c/f8c4bb6b71d4
-  - [net-next,2/5] net: macb: Let phylink manage the carrier state
-    https://git.kernel.org/netdev/net-next/c/a8b5227fa4f4
-  - [net-next,3/5] net: dpaa: Let phylink manage the carrier state
-    https://git.kernel.org/netdev/net-next/c/6efb52337d83
-  - [net-next,4/5] net: dsa: Let phylink manage the carrier state for user ports
-    https://git.kernel.org/netdev/net-next/c/25e1797f3c6f
-  - [net-next,5/5] eth: fbnic: Let phylink manage the carrier state
-    https://git.kernel.org/netdev/net-next/c/2cb114e0dcc0
+  - [RESEND,net,v2] selftests: drv-net: pause: ensure the link partner sees the link when probed
+    https://git.kernel.org/netdev/net-next/c/e19cde90b3d5
 
 You are awesome, thank you!
 -- 
