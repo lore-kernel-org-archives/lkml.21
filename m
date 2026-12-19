@@ -1,75 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656296;
-	b=PHHxq+rqCouDxAfWlM0s3slbtFRphJR7ZN2bMqLCtIbQBZix0fRVYxiLtU70aWFu8G4T
-	 nTit9pIOM9TX3oKKwrBEbpCal4YKhloGc1WkgXvLL9DI37P7RV8AswEDYpLTSB17eG9PT
-	 ngBDXblaQCNpPqjMLFaGmLWqwmoLvBB82E0pOxJFDKa2+ly01+zc4jHXrrgvqWX/cau1T
-	 S/YVPgWHgrAtGBfozcZLA64MT6sQ32+L1okhl9U/VWMslh3dBWgpE844SBzjILZC7/LdZ
-	 8rFMNlffiMLfYaELRTos6SYNDAguymu04nHkRALhXpWvWoPJK6+8wUjU8gdtR3YWsgw==
+	t=1797656460;
+	b=Vz90bLqn5IStLzy+ZTxNldjccrSZF7ZJNtu8qprSVnTydODST8XeYB0kMSzBjnviTT6g
+	 uK2AccymU4W6f6+J3Fwrj7tcdXAV2CmHBWSB3chtGqm1eWVe9WVACvL6f+lued7sj+EoG
+	 v3egWG09pWf/PsWDI3U+12JGfNYfFK8fbM1u6NhKu4zUclu+wjbB+KAj9ddYXCB4lUCUX
+	 ZYPTHw10mlePYaLKGkVI2ftQqTuBcNW9mEls446vpcSR4Tm2ka7c3WgJWhfNa7VcRMOgt
+	 WOc4lmGoX6jJSrj59aZwFQnN2KpHDEFwvnFA0FTb53mDaj8hopd5mGrlyb5nzWBmR1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656296;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/f7J3Fb142FPeZy1tbov9GIhLU2jsntjkx0BtDiY+jM=;
-	b=zIz5kNnTqETzv/EXd3Lv1A4yLe8865rk1jIZqzQaT6YQqJY9wE+hYuz9OQGD/dy64nVZ
-	 6R9ho5MJjE4smBukGF3o8cKa6utNONby2KhWRsnKZ6RpThRiZYCKSSYJY47YNZk0YfdRV
-	 xd1sYjAb2ysjKJeKzb2BeZXyz/foB+7i1of0KAuspzmzb/s58iVl+CKO183t2vsOKseip
-	 VE1vNe/0MKQlVKEEhBAacRtpNjm/aROGlQ28phUBIsVOepNX2xOk7nW0eVfTlZb7snECT
-	 oINQ5T3mdzTQZpJezTyGO4ARY/vbiEWVsUEfTJFJgFZnyRYEqjTmcISqsmBdu673TSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656460;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	b=AaDEY0NvYED4IU67pX5few9J0vQFSBy0poVOCjmgDnsrQaik3jfdrfz/XvVXpceaMkF8
+	 fXYFmyRIfb0kx1bKoNVcpH/KlBrippcC/lsRLOCsfi1Gn1rYshesw4X3mnZrTabcq+dXO
+	 HEJCt/wrLWHXi01Bj49yneLIzAci7n53iXzxV10laXKshEwWkAGx/V6vrQNZsvIMYTbvZ
+	 hToCYEzgWPvm5QRZ8RezTkFOwlYJ6YMUr1k6W4C1nAgrPVZGy5jMZlEJxWv1e0RrlLth3
+	 AeBjzPuA5SQUt1ho3jXQirR3JiCmaqaHuaEhhoNpvBx5EefPdgA3zmap9WAPTePuovw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhT7NOTz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BED606A32D;
-	Sat, 19 Dec 2026 04:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E2606A32D;
+	Sat, 19 Dec 2026 05:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhT7NOTz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36A61F000D9;
-	Sat, 19 Dec 2026 04:58:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8AE1F000D9;
+	Sat, 19 Dec 2026 05:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656296;
-	bh=/f7J3Fb142FPeZy1tbov9GIhLU2jsntjkx0BtDiY+jM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VhT7NOTzz5q4xgHwgFVVvAhLHETBHTuhm7hPVeR9LCvYPnCUgw6Fb6Le6hrNYJ0Um
-	 twJ1/HpfgJqJHvsecjxgRQsWwZWkm/BLk9ie2JaSfWlV6D3IlWCFZUBU2GL8dJsaqK
-	 MFQwR92X12+UgL4ZQsEEN80Jbvu72SobJygxzLNO0mPcz5nftxVKpFIKhZnggOx93u
-	 LtTE86Hbn6WiCMHyzdmcgOhsL1a/wnWSwZ971Al0qRLYpCwSMTeDEripqb3cZBU5Vq
-	 uN3hH+19CLtxZ6asBwxZ7tNM/9K9Nd4rPrIFdn5A0lROFzBlkjyZLB3dOevaoaMoMt
-	 1BsgUK34C/5Lg==
-Date: Fri, 18 Dec 2026 20:58:15 -0800
-From: Kees Cook <kees@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Marco Elver <elver@google.com>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
- enabled
-Message-ID: <202612182056.5CE37FA56@keescook>
-References: <20261217110524.2799846-1-kees@kernel.org>
- <20261219000602.GB1622007@ax162>
+	s=k20260515; t=1797656460;
+	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MlXWl8fi+ldK1A2IPUFij0JkOt5t32uRFU4qP0sbEvi/HhYzQ/U4b6WtuXmSvQbVe
+	 5v/kWFGuWPMdbjusDO/4cUiUrBTmEcMkt3ZzjA0pu5aqXSkxZIiwwgw/Mt0rpDJghJ
+	 jdwJ6msJvfnBD6wHsorf9dpASpQIEjRuBKhPIkSe3ED5rIE/ujk2Rel4qjzUuNttNR
+	 kCwOtACY6Zw8GDAG4maf0Be0C5dm2tb+O5vjZf+QWAAEETsQcPoub86hlHm32ZiCD8
+	 wGgyRjOWJ+quppgaoi9mbDdTqawQJNXX6sRVP05Yaug9EoqnGgquTWQ5R1vwh0AP4Y
+	 MgW3Ni5kOuudQ==
+Subject: Re: [PATCH v3 02/10] can: can327: Validate DLC and skip payload copy
+ on RTR frames
+From: netdev-bot+sashiko@kernel.org
+To: lee@kernel.org
+Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
+ haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Sat, 19 Dec 2026 05:00:59 +0000
+Message-ID: <179765645912.3144.3279097971287484817@kernel.org>
+In-Reply-To: <20261217140440.2825660-3-lee@kernel.org>
+References: <20261217140440.2825660-3-lee@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,25 +64,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219000602.GB1622007@ax162>
 
-On Fri, Dec 18, 2026 at 05:06:02PM -0700, Nathan Chancellor wrote:
-> Because then you could just recommend people turn on
-> CONFIG_UBSAN_BOUNDS_TRAP than having to turn on CONFIG_UBSAN_TRAP then
-> enable all the other WARN options for whatever other sanitizers they
-> have enabled. I see it more like the global CONFIG_WERROR vs.
-> CONFIG_DRM_WERROR. CONFIG_DRM_I915_WERROR, CONFIG_DRM_AMDGPU_WERROR,
-> etc.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Yeah, that is much more idiomatic. I was thinking about it from the
-perspective of "maximal enforcement with opt out" but "opt in until
-everything is at full" works just as well. (v2 sent)
+Low priority / nit picks for your consideration:
 
-Thanks!
+- [Low] The commit message says that for RTR frames the payload copy loop
+  in can327_parse_frame() ends up "overrunning frame->data and reading…
 
--Kees
+--
+
+can: can327: Validate DLC and skip payload copy on RTR frames
+
+This patch makes can327_parse_frame() reject a non-hex DLC character. It
+also clamps frame->len with can_cc_dlc2len() and skips the payload copy
+loop for RTR frames. Together these changes stop writes past the 8-byte
+frame->data array.
+
+Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
+
+> For RTR frames, the line-length check is skipped
+> entirely and the subsequent payload copy loop still runs for frame->len
+> iterations, overrunning frame->data and reading past elm->rxbuf.
+
+[Severity: Low]
+Is the "reading past elm->rxbuf" part of this accurate?
+
+Before this patch frame->len is a u8, so it is at most 255. datastart is
+either 6 or 14. The highest index the old loop could read is therefore:
+
+    datastart + 3 * (len - 1) + 1 = 14 + 3 * 254 + 1 = 777
+
+elm->rxbuf is declared in struct can327 as:
+
+    #define CAN327_SIZE_RXBUF 1024
+    ...
+    u8 rxbuf[CAN327_SIZE_RXBUF];
+
+So the old loop could read past the end of the current line (past hexlen)
+into stale buffer contents. It could not read past the end of the rxbuf
+array. The memory-safety problem is the write overrun into frame->data,
+and the message already describes that correctly.
+
+The code change itself looks fine. Since the patch is tagged for stable
+and links to a bug tracker, could the commit message drop the out-of-bounds
+read claim, or say that the loop reads stale data beyond the current line?
 
 -- 
-Kees Cook
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217140440.2825660-1-lee%40kernel.org
