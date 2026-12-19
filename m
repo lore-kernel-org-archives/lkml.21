@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721033;
-	b=pgypWKI608+4Zvzu/SU65fzjLD/AKx9M55KbYD5cGHqpM567CcNLOO6DN8SuVdR1xoPq
-	 J+UBib6ADYBhkRVS9DQZz25b2xad3bhV7mzcy/k01Qf7Maz9Y3l8m/1zTtmAqXSuVWRsG
-	 +BJbZ23FiRs/81mXS7A8MWYyhRpBu12rXuqGWI+8mLQEYnqJhC5fcR7zzp3lDjwZvOINa
-	 Zg/DH6GikpY9pHs52wMczos5oDT3/asMj0xAjNuZZyN6QIeRYAzZw/iK91RXPdOrVWJUm
-	 GiZe+SHme9GK0ZOOlHMTsWsHIyOrChtvX0PycfPO4szZ90YFvZv2Nk+YZRgveBpW3Kg==
+	t=1797721038;
+	b=AtdmEajclHsjHRVlDeuGlem3G2PRB9BfTgiwCnX+2QH0cuu9A3QeA7d2bbvxs1mnE1hx
+	 43ZOzSxn+/fdXOOQB6N1xNJW3KIbLyr/lW+J+fz0bMx3qdMByE4m6VICE3j8BOke003ug
+	 ArLargGzIpp1NUbBc/YVAfK/GwfkWypSVyfiNSvJ2BIHjhP5jX8LJCw3gzDRsXxJE/HR6
+	 kWKUMAICC+3NKsOtyuaWiR6USd/DX4a8jH1ec6qZMlkrnaDgxejTuGEi10X9ICPvpz89G
+	 SzL3//WEf5u9ttMUQc2rwK34BMVNHMJC5VqKt8AsOCORGEPuHx2KMeqo/CPkYpf64QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q6ex/vABF5x42GzCPTwT03SUFi3TIBLX6yypDrNPgvQ=;
-	b=W3KvIrThmxQc3Q3YYN0j7AIGQipWURR3+Hu+DqtVd6Epj99Tr7pgI7E9+KgCxVTiYMfr
-	 g7vk+T974D0L36vSmD6K09/KYrxB4RF1gct3a7NnutPjPPCzaXdeJkgMP5SuLAv69yrCU
-	 eRInF7tw2FE8ePNxvC9zxb1JmTdnKup0Ei6MK9u0pWSpjqlDcNqJzgeoHEJwQ6hpJWDUo
-	 dNYjdhZkZHmu3dbrMBZe7xerveaDdh/XZLewZn6SuAF9CYrB2fWNQkySYjT76FuRT+zFB
-	 NtYpAGX7IwUlB6Otx2xGwqS8EgOuTVyWkacLwM3GiQir47HCo5EA4WhDRORTUvKVV4A==
+	bh=6ngdhCguWbPhJPyafUXGg0zl1sJwGYf2FKpOoEM2rX8=;
+	b=GfHh2C7eAL6yrcDcH5a1HqxoXF93O5qIosNQ8ykqYCy4ZirgodC8AqzeCgx+xSD5XHHV
+	 XsAfWhG/kxq/WbGWn4RTWBRwMM6cYY7ZUElQ0V/O3vFDjzgXP2W1m5O7A39ONUVR6l9B4
+	 R0dtiQcDSknNfh21iH7LjPAQ8ZjvE6PenFBwCe3NoBFXwNYM5/WsYWTXGJLM08xHEqtaa
+	 fGEeUCo1zLtF+Ba/0ThiaZl/lrNcIvtsTSbloS1GVij2VSIxULblch+dCV/90ocMC3y7r
+	 Tzoz04ZmxgEU4cAfwjv3eo/vHqOS4ll/siRiCf5AcBUPE+mq83wjZnlb1uzuC6crOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F+8kbYvy;
-	arc=none smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WU9i6VjT;
+	arc=none smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9861A606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9861A606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAACB606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAACB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F+8kbYvy
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-980c4258105so1743599241.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:57:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WU9i6VjT
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7db2037c561so1590078137.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:57:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797721031; x=1798325831; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797721037; x=1798325837; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q6ex/vABF5x42GzCPTwT03SUFi3TIBLX6yypDrNPgvQ=;
-        b=F+8kbYvyIDxrtnXrbRKW7cwhOPpeH1LamlPu5epNqsZI+x7MFpsp5iJwGc9Ci+occD
-         bzX9KrG9pMp3X/CTssPKv6wl9c/QLDTi2mJYDHNyJn9t8dKO+gg4FSfDcgmoxz91l3Wq
-         BX0pMHc+s4jCxc/FYRs8zPf6MbtYKj1Bi2/yUIPaGs4kuaJILv0xlvnHoFKQ/FPNzbmr
-         aGpzIZUUddQ0pVIvcdK6fof2U4q2qyXfCmseaoT79sFyWJs9pIECqA5Of1033blV638D
-         qZX7tP/JpCC5G3nZP3G5FNHFTFUfCnEo+qElKOfdCGTBm/L0VIl7LmJkSNGnULk1HsO3
-         Z08A==
+        bh=6ngdhCguWbPhJPyafUXGg0zl1sJwGYf2FKpOoEM2rX8=;
+        b=WU9i6VjTAYKq8vMpO6jBj8CHFB5dW+mVsYuzDFnrR1NNflnXv8h4IiiiK5tiKne/qe
+         AHNd7bMSVccOpUj5rzzq4E3kqFdgiQkFsofqm8nwOgeI8+Gh2PPNWf/swrwhzoddKuNp
+         Op81xvgU1L2gm7hLTQQubzJ1eu/mrzt8hIbsi253YiWADLEROl4zitEsnunWvZm78lqP
+         lzOgUO7sJBOVdbtwAIFGQ0AjPWXT0n6FGHGb6DD8YZTIXwd6xMGdqQbJvgjl08HJ7gZS
+         GAqw1EQC0BKdIBmlk5jJd06QYkp83cUAvib+79itZCZzsCm3hEkLVpt4Anl4cZ+Qw8xj
+         jXWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797721031; x=1798325831;
+        d=1e100.net; s=20260707; t=1797721037; x=1798325837;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q6ex/vABF5x42GzCPTwT03SUFi3TIBLX6yypDrNPgvQ=;
-        b=CtvU5Th3v3mZzTmFvjcn99BBibleiC9X1Gt46as/5nlvk+VgWcEpvuBY7es7V5NwRu
-         UEwXO1FHLD2pwTli68QalKtVBNenKj9UC4+h808Q5HUEJljFkKi0FYSySOjA5YEjvkMV
-         XC6yBFLoVfPBmNDqQUhCh/vjCIOnxgSjh8DgCaKIeUBAjVP8Ea8QeU4O1R2G6Viw4SP2
-         42+1PQVNUYYVrrFA7fz0l0Fce3bkgRKiruh+WW4V2nLh707oCxme/o/fx+T50hIAtxAg
-         Qc/IuwZeS2PWAwPph4p0AFnJfvkQBEHaNeNR9IimX+n4wUpGMmkj0m8RSH1s8hoWQ6kW
-         K1Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFy8BOl7jHlhQfIupr1CHbN9Kqm6AHXj91GBvGsjmVSwBX7s9mlwSI7aRkeFsFNgbOCgQSyOeSe590qJnA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuaRR6+w5azUSZOWDLgr3UtOFn80HCF4mRgay85ja2wI+vd3Yo
-	CywW6rQvUxUXNyoU/4hT/c3A15Sx95xsM23HWGHfVG+QPbahJEs5H6WV
-X-Gm-Gg: AZFdTZc+mV0mjhwhDJUJwwHcZhA8GN7CleXXnFE6kwdzjkiKCiC4tr+vjTz01dY8fmK
-	uqSoxgnYQXwG/4Ykf7+VT2sTXSmk0VkPBicVwaGhVrxDiMBY0h200zcOE2H+v8gvEA/mMhkWIJp
-	UKAiT3LPKRhorUGsqLpSp6HYMMp8S1LNPo/RF4mxE7Ie3xQKAFKzQ37wHY7JzZlc6SuIahoSrJy
-	RYjKzwlnXlVRBMlDfS6U1oLQHQiSF7+ZfUrOMvkTSr/1HyGrpvLGi2ONZmoAtEZjhZUgxMH1Epz
-	WTEA2oFPYRXIMqXfqLZpxAq1FFuuZgTgflmTod+6QO3QbHvJITmIyLjf62vhuzc0KeWvfW53QU0
-	J5mH88D7AmodQYRpSAsDl77MrTcRsG8DWT1i7hjZsGo6rw0wHP3ENqfRY+zQi+KWWRjOPM1maYC
-	0L5FNGQsIkW4mjNADA/0IROJYTy6Ep4h6R9MgDqTvOMnO2S6mgNpbx+aw0AzEEWpedbAfG3OxbF
-	tBqq8BAFUSaG3tTaFsE7/ctqpGnApv7PWQEwGfA8YZcKw3aoECpfZvMad+xa+xxm/7S7FZrB2lv
-	a+ViN0LxunanYwc8bP+H/09UZjF1ZXjVil+tIlmLGC5MDwo9NgoUxQfE7QRhX/a/RNG1kpakBQf
-	hj2vHQH+ZNVXIRHCUohLgkqsdMtHMp3L/cOWE2siWAcMubuyI2jltePEbU0E7hURHpkSTbqyuId
-	8tSBjyJH2kRhTj6Rp3uBPC+QQ=
-X-Received: by 2002:a05:6102:865a:10b0:7dd:9943:5974 with SMTP id ada2fe7eead31-7dd994359ddmr332399137.18.1797721031496;
-        Sat, 19 Dec 2026 14:57:11 -0800 (PST)
+        bh=6ngdhCguWbPhJPyafUXGg0zl1sJwGYf2FKpOoEM2rX8=;
+        b=hYwU40H5GQq1mL3C7mWUrGuOw7Dqn/swLHDaZ20UrhlfGZ0iV2HfTreDGUVzwfg+uz
+         IFYyKeCS7kLz1drjqXgnpVoTbgDcl+IqSiABl1glBysxDxQb9/qviMGAZLFYxd1Wjjrj
+         zIxfgHG5XRrfTfjTy/bbBsVrppP9Cs8p3T/vbllbzceAKWiQnmPlCpXln+v1Xrdb4Uzq
+         9B3bqAIpk4Iv0nzAYyxGcgSpJ5c2WmhWwW7CwFF84rFADNycdqiJ3pZZcMuXdg3Zx5dW
+         nePli5G/IcrGuH5gZTjHF+zQSFu4vZOroMcRAYKt3e3INobbqwxeHSiY7q+i4gPQ5Efy
+         kp+w==
+X-Forwarded-Encrypted: i=1; AL+hErFfIRRCpG3i6BTLkB9gZZ/fo1uCppG+HPRC9VKUDAqegP8rsIPWiM2Ot/DsEZbvbeba5pmHj+QlGhHkPYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFX76X7ZOzc2kAF6lNoKZ65iKrDqz9Z64w0z1hgDAqQPJhbfmR2
+	PdTtcWoFWEWoaqngMxr0+OdRUSyTC8Lu/p75zXUX7fDJiLBdjM3LP/ki
+X-Gm-Gg: AZFdTZe8iJJRwwUnFUpkk+C8lik4tncq+vLtOqIQMYLyFJMB+hwWhhNTf1AkI8s4PMP
+	wgqPOPo8NI6cewIrFentnI5jCgec7NSNYQte7hG/lfthqiROMtZdhBLYbvnfXZE1EUkYFhOgx6+
+	eO7gG6K/x+wS19BZjSN7qyJrdVjPQc+k5c4XqElUyzcBIG+nRp8/sKs0zHfH5lXVk5EasLwhbTN
+	g1GC06azisHDwbaHLgoT7arZ9F75XgpCTBfsD5/l/yvlVgkUafkc8KprtpLhXB2h4O231zIlYCH
+	HoQGKm7ssVdCrmLK7pt6oC1n6IqMvIhQH/JaVorsjlPbT5zPWSYS1jt+CLzZBEiAsU3xgwxZtpB
+	hZj3iEYcyEUkYNXX3Av+/zQhIFgW7UkRkQ8XvuSPbVkigct8bfcsTDeUJagmRt5IEx6yNdzVpiT
+	r06Kn89n3Ko7W1ACaw48RmfknexbUF0dD5T+oE8Q04K/R/XuvAeMrebeijR5KdjUGptos7o7Ca8
+	bWr70AnwB9SSNZtH34UpixY0vEFJiTq1h+KoYEgUe/0KOZCsJ8KqgJWt4qn4MEqcbnYorIM/gKj
+	KoImOTDao+Gf49ZIB+0bzI0vpYt4iGmGYulg67q00Ln+fmpQALkeFxkumoJPRiw8nMFnrAoNiNF
+	4WHD8PyHY16x9ytjtyfacLtLtjEWW6uqLRgAkB1GhldxqVlUCaxXXcAOrKOaLGd8Wlu8eDahS65
+	0yMQ==
+X-Received: by 2002:a05:6102:580d:b0:7db:56a:eb07 with SMTP id ada2fe7eead31-7dd9094e56fmr843866137.36.1797721036719;
+        Sat, 19 Dec 2026 14:57:16 -0800 (PST)
 Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9087b5cesm821712137.3.2026.12.19.14.57.10
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm844578137.9.2026.12.19.14.57.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:57:11 -0800 (PST)
+        Sat, 19 Dec 2026 14:57:16 -0800 (PST)
 From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Ketan Mukadam <ketan.mukadam@broadcom.com>,
+To: Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
 	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
 	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
+Cc: MPT-FusionLinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH] scsi: be2iscsi: fix NULL dereference and DMA leak in beiscsi_alloc_mem()
-Date: Sat, 19 Dec 2026 22:56:46 +0000
-Message-ID: <20261219225647.31479-1-davemadmaxxx@gmail.com>
+Subject: [PATCH] scsi: mpt3sas: handle non-EAGAIN errors in mpt3sas_base_attach()
+Date: Sat, 19 Dec 2026 22:57:11 +0000
+Message-ID: <20261219225711.31509-1-davemadmaxxx@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,71 +105,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In beiscsi_alloc_mem(), if dma_alloc_coherent() fails after at least one
-chunk has been allocated (j >= 1) or if kmalloc_objs() for
-mem_descr->mem_array fails, execution jumps to free_mem while
-mem_descr->mem_array is still NULL (the newly allocated chunks are only
-recorded in mem_arr_orig). The error handler then dereferences
-mem_descr->mem_array[j - 1], causing a NULL pointer dereference.
+In mpt3sas_base_attach(), the error check 'if (r) goto out_free_resources;'
+is nested inside 'if (r == -EAGAIN)'. If the first call to
+_base_make_ioc_operational() fails with any error other than -EAGAIN
+(such as -EIO from _base_send_ioc_init() or -EFAULT from
+_base_event_notification()), the error is silently ignored and
+mpt3sas_base_attach() returns 0 with a non-operational controller.
 
-In addition, the unwind loop 'while ((i) || (j))' exits once i is
-decremented from 1 to 0 with j == 0, leaking the DMA buffers and
-mem_array of phba->init_mem[0].
-
-Fix the error path by first freeing any chunks recorded in mem_arr_orig
-for the current entry, and then walking backwards through phba->init_mem
-from i - 1 down to 0 to free all previously allocated DMA buffers and
-mem_array allocations (skipping entries whose mem_array is NULL). Also
-cast the stored bus address to dma_addr_t rather than unsigned long.
+Move 'if (r) goto out_free_resources;' outside the -EAGAIN retry block so
+all failure return codes from _base_make_ioc_operational() are handled.
 
 Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
- drivers/scsi/be2iscsi/be_main.c | 31 +++++++++++++++++--------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ drivers/scsi/mpt3sas/mpt3sas_base.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
---- a/drivers/scsi/be2iscsi/be_main.c
-+++ b/drivers/scsi/be2iscsi/be_main.c
-@@ -2555,22 +2555,26 @@
- 	kfree(mem_arr_orig);
- 	return 0;
- free_mem:
--	mem_descr->num_elements = j;
--	while ((i) || (j)) {
-+	while (j > 0) {
-+		j--;
-+		dma_free_coherent(&phba->pcidev->dev,
-+				  mem_arr_orig[j].size,
-+				  mem_arr_orig[j].virtual_address,
-+				  (dma_addr_t)mem_arr_orig[j].bus_address.u.a64.address);
-+	}
-+	while (i > 0) {
-+		i--;
-+		mem_descr = &phba->init_mem[i];
-+		mem_arr = mem_descr->mem_array;
-+		if (!mem_arr)
-+			continue;
- 		for (j = mem_descr->num_elements; j > 0; j--) {
- 			dma_free_coherent(&phba->pcidev->dev,
--					    mem_descr->mem_array[j - 1].size,
--					    mem_descr->mem_array[j - 1].
--					    virtual_address,
--					    (unsigned long)mem_descr->
--					    mem_array[j - 1].
--					    bus_address.u.a64.address);
--		}
--		if (i) {
--			i--;
--			kfree(mem_descr->mem_array);
--			mem_descr--;
--		}
-+					  mem_arr[j - 1].size,
-+					  mem_arr[j - 1].virtual_address,
-+					  (dma_addr_t)mem_arr[j - 1].bus_address.u.a64.address);
-+		}
-+		kfree(mem_descr->mem_array);
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -8666,11 +8666,10 @@
+ 		}
  	}
- 	kfree(mem_arr_orig);
- 	kfree(phba->init_mem);
+ 	r = _base_make_ioc_operational(ioc);
+-	if (r == -EAGAIN) {
++	if (r == -EAGAIN)
+ 		r = _base_make_ioc_operational(ioc);
+-		if (r)
+-			goto out_free_resources;
+-	}
++	if (r)
++		goto out_free_resources;
+ 
+ 	/*
+ 	 * Copy current copy of IOCFacts in prev_fw_facts
 -- 
 2.43.0
