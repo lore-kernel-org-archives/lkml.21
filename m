@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712669;
-	b=mFciCotkl78kavJvoG4/XzKhSbHvC2HuIOBnt5Zscun9EA4kBHVXS+drySztcol6W+4G
-	 IJQcDAK8omguQDBTLrj55GhRMuogQzDoG9UuMBG/XggdD8mPSn0aHoUn0JnWQIv3W3tmj
-	 khXuqe2p9I940Fjbj2Nf3WBCcKNlIquEnQx6AJT1IaUS8SR5ydPQW6q3Na6mFFRcjA265
-	 9gImdBctFtcZJ5MJi5uujFTrp3GwrO+n24nBi3itKFyfjS3vtFuy3GGv3c8P9u8TlsJV0
-	 PPDhVYVgVmm2LvTq7AE8ZNaays7w+d7T1/4wMg6suo7e1LbqmedMhashue5UQmEwz4w==
+	t=1797712709;
+	b=5FPOfeYRw4vpPCeuhU3ejUmNdY2slK5hziSXAFRyI5/cwyC9Xhkz/RlpTPJQgfuRUWMV
+	 ixpTFh1I4saduUVmSCMArqZsGrJp2A+nyHjJBYRtuTDOa0z9OXPuOowKl3ziDPUaezDcw
+	 E48aIMWdhPRa7fQPHlgOcwNBuro+nHKGqcFPgywUj9uk92pCBWKWya8YbAFZsGbU0sABC
+	 aQSWfNQ3ZdBF8Ipb+ttkBs3v6Tq7LHTNY+x/ncGAYofOs02XSsqQlRP7iYrKF+tm06yuv
+	 dcWlaISM6HV81s5A7Ew7dCmjs72HskLojXFH5/PdD0vhjRH3xRyMBZOjIhxnGQ2SHoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712709;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sxWG0lQpLhe3Nycw+CLqkFsazQmpDvB1ktqfgvz9Ct0=;
-	b=3lcaN4rfnlcb9AHuDz9xczVtxhLA9DSR613PC/GdH9YSrkwlscQtj+DwSyPNZ3k/Vlur
-	 SnKaSVOKYDqt0ZmsG4QghCd6EBEMGOhHAUjywLSPQ8NO0a8MvrQxlbs6hkoNZgkzrvsSw
-	 5ZNKXkpw5JkD/wgRHgzVTs51r2/hKwe3XFGoetrJUihh+SkuVcwyEdlIS+NanOO2ji2e6
-	 UDSZEb5nnkEZ7htSeH7eQXGjROcpXh7DWCtQwJYzTTmk9SiB5yK66WOoop1v1dqxWu+PN
-	 uYF/YsnxH1iGrtXl4Dzq5qfQErTP8fJf6ZV/QKFSp6HxjTOcuwDePUlgbOgG/Rg/cWw==
+	bh=+fk+DYYUqX+pKZmvbTDTdpn0twA4I6nnKM9Bd/WuW+E=;
+	b=3r06q8CrqH7lEmMtpzu8XJL8klvgTNYE/YBotcG81oaw6/P52/2AsJbR32gz4TYI/2ZS
+	 fiaTXcxhhk2FajKc4QA83udcDHaw/dGNo27O8/X90MfxSNtofwTccKK7HMGSsHkI1O47H
+	 J74Z+HOERAUmHuP/XYgFk0a7f9NE7uMdyTtsKspiho2G/T6HrpPYg9Yyh8kNY05GWzYNb
+	 TOlejej6sz717EpAtHgQdg9qR4NIIMWd0iQLwrAAQ/lrlbzNaJ2tRoRc01OpDWIusv6oI
+	 Xc8KLJop1pOnxKq2tJPfKp6Kza3+3HMCPX9DfhsNBO6S58Lca9u8eUiq7U37q5R/5ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngh6QFGn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuA+UCLo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AE0606A32F;
-	Sat, 19 Dec 2026 20:37:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613E5606A32F;
+	Sat, 19 Dec 2026 20:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngh6QFGn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 719481F000DA;
-	Sat, 19 Dec 2026 20:37:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuA+UCLo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A68B1F000DA;
+	Sat, 19 Dec 2026 20:38:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712668;
-	bh=sxWG0lQpLhe3Nycw+CLqkFsazQmpDvB1ktqfgvz9Ct0=;
+	s=k20260515; t=1797712708;
+	bh=+fk+DYYUqX+pKZmvbTDTdpn0twA4I6nnKM9Bd/WuW+E=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ngh6QFGnh3AXduAywJt0IwNdS33IK9eN61uXCCzwF8WibIv5mxEgpLZVqxy+xMgxZ
-	 Hu0XtIDgV5q0GaXyqCsKduXV7GA5/1Dxfzev/e4RhbetNYc2KdPTGOmi+keMGK0KmL
-	 a4K+C+E28E9oatG3xS6DFYjx565Uf4Ua9HX+xuqMCh+NDAzzQpnB7DNo2h9PyydmB3
-	 1bBpdiPczyEG1qxttvZK6s6hbbkk3dyzxaAkysvZJ9wAFu4vOHV7DhkuGCJqgCDVYp
-	 5lX9UOht+qLkmSJbLluehsTzximp4tj+/L3wBqdGiUAVgTTCE8YMrhOxNzV2iFZgoc
-	 bMjFnPx0p6Dvg==
-Date: Sat, 19 Dec 2026 12:37:47 -0800
+	b=BuA+UCLoSJjKZDKh4JvnMJ1PPnisV7cfLr2vDcDmodbop3y9eTVi2RMXmerfJ48Cb
+	 vplY0lny66Z8XB/8lGNhED0gspPeiajp7B2cuYLvl0W4s7fUxhLWwDz6OS2Dh1T3XQ
+	 MqJiJRmcyrgFNQiubmoz9IjqDKM0GlZYekUdXcAyzqAcySEkysyAHJ93yzcZlwoPC5
+	 XtMM95nas3PhHazwRUzSHoGgcd1vzAHBKM7zd+A5vrtdrOzcIP4wxVgJODxGTd688o
+	 JcZmX6nV0l6kyA2a56KnTaJ54OBrk8ijzHIJ08nbNLQiiQu7dhf8APb0ygzxaYswRw
+	 mpqYEcA7BIwcg==
+Date: Sat, 19 Dec 2026 12:38:27 -0800
 From: Jakub Kicinski <kuba@kernel.org>
 To: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Cc: filipp.dunsky@gmail.com, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit
- <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Markus Elfring <Markus.Elfring@web.de>, Willem de
- Bruijn <willemb@google.com>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v11 0/3] Add Cortina Systems CS7542 MDIO
- controller support
-Message-ID: <20261219123747.029f045d@kernel.org>
-In-Reply-To: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
-References: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
+Cc: filipp.dunsky@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Linus
+ Walleij <linusw@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Hans
+ Ulli Kroll <ulli.kroll@googlemail.com>, Russell King
+ <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn
+ <willemb@google.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v16 0/3] Add Cortina Systems CS7542 network
+ engine support
+Message-ID: <20261219123827.0bca951a@kernel.org>
+In-Reply-To: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+References: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,13 +69,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 20:51:54 +0300 Fil Dunsky via B4 Relay wrote:
-> This series adds a Clause 22 MDIO controller with an APB input clock.
-> It uses bounded, sleepable polling. The driver accepts an optional
-> MDC frequency limit and preserves a nonzero firmware divider when the
-> board omits that limit.
+On Sun, 13 Dec 2026 20:51:59 +0300 Fil Dunsky via B4 Relay wrote:
+> This series adds support for the three GMACs in the Cortina CS7542
+> network engine. It depends on the reset IDs and provider in CS7542
+> global-controls v7.
 
-Bindings are missing an ack and it's a bit late in the cycle to add
-new drivers. Please repost after new year
+Same story as the MDIO series, plus not sure if the sashiko review
+was already answered in previous iterations?
 -- 
 pw-bot: defer
