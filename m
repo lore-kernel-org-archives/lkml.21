@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797671879;
-	b=g7jISl70piVkxmfe3vyr6YNcgG5MF0qjtx99p7IaWsipN1IzELJQUexzlc1Iv5FNGjAj
-	 Wg86Ys1mO3BoIkgTfHe2GDugDI+AbCWNgkDMdgNGcMZMkgakrFPQqQYrIRKUrPg5Gtnbm
-	 32iFpS/LClHgCR8MoMxpX34fd/LT7WH5ZhXh4RTksDugl1di+KiTj4GObD3XbMiEa+0og
-	 LXv4xKzEyDoePO4jxnI+c9cBnYALG8dHnaF5DtekSZsQD9u4LIfwn5rsMzbduYoi1o4P6
-	 l2GEx0eA5O+Hl8zlF+xtylHA+ILyY3+gpv3HE0GiHwtyBO06p5FyHxJrcq9XwO/8DJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797671879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-	b=LbRT3F/VQdq+tmb1iZQJ47eXEJdxzaQPZeff3HxsPI19QwjqbtN2inSSEu4/2ts5NCHu
-	 0FP0jPNmpOobZwnV/jTEBdij06WtLMPJqsX4t/oxARrGX8i/joZHZ16wS04lBRmdQzHJU
-	 yglIY9D3iMbLHqPMRrB67/Aw9PaAmjpe/9z4HNIHEcYzZhqKREIHTT3lLB1a8wgIdh1AO
-	 fGCaf/FN86+/LMntzIcoii8PsB+GupxmIStQifMwdEcYTnsmY69zlPuBcG0EmSbFrPeNN
-	 /SzXcqDKYS3kCaWR7azzphT9DGbXuFQrkQeqL/S1DLlhUaxh4wKzqAlK52ZF2RbYf1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RiKLt3sg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75799606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75799606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797671888;
+	b=wCTFwGDHm9vs4Jb8EGTjxKZCFHU6h0dX8BMXxc2ibnJR5GBNTF5baXS2NxbGxrP55JE5
+	 t3VygE+89Ytv0CD9+8oUQMaYgKgRmgJHf0Kjz4j/XtQC70T971ufNT1RKwVFAZc5tN2AL
+	 CdbftwkEir45TT+EHUsVyHO61YITmIUAYGbpRF/KJ6kq3HcrnGYFtWub/k4HV5owm5DWa
+	 Y7CG5XR1BBignp8LEmZlHKunO3EgJkuu4RrVaZrBBKRyNZ0XGEROeW0ojqqEbZuVq6UXw
+	 KBts5YWejTvaqeEWk8WXWqkna9GB+u8WLhqeBDTf16I92M0uzEWYZLGy4iY3OPrNFeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797671888;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=j6r4LGtBnfAPSd2XY5QHr1++xzEPqNOsU6VIn897IrI=;
+	b=4esIVDLBm/jg3Daxi+JggwCZ/WQLO4EtYGjQT8Ilqt1Z1LAZD3yj/iWVO88C8lOBuk4b
+	 Lnhex+zpZ/HkmAJ2amkF/3XKBH35lDB9TDYF//R57bYIfPe+ly6aS+JA+m8TscK3LUtho
+	 qpRDbxZtuHyh4HD4CoK/XdC2xTR6H0dC5JqkRpSkmftdiKNV9nhu/LbnMqUwltA6z/kjN
+	 gAoD3ucRL2maJOKHDHe4XzZjX2UXfSDqoFXhRNCdzvavnCBNMFKHXDiwfiiOrjY9FfMoW
+	 yOPQvgbftVMXRRJsxnAN+42XJ5IyMoDj/qVl+dT/Ka+ID/IYVE5fn4GUB4XInWJQFag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VMEpxIeE;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A42D1606A332;
+	Sat, 19 Dec 2026 09:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A42D1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RiKLt3sg
-Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b8e373b9e4so531317b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:17:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797671878; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AFmNdxOxUfrs00MjaLlaC3ILc3uIKdle6D4wUuChcX/oMoJSyGCa+4odsGr56D8xo7
-         /kcPVcrh9vX0fZFmC0WZ3I1OWo7kvLizjXVuTSpiLUe5bg18WNBJmdF8yWXJTrEqN3UE
-         2/jzOpqk3DA1zSwclKmfyaLGastAClWfNfw6hfuSPOdK6h396xYyt2pE4Og6UpqwW+xA
-         a+HtdIjnh6vPOla6Jc5IV8dOEgF7Nyb0iPZDde+suWgBObnv11lcEaqFL0Hsa+yvFUv2
-         UGOftqrbvOldn8WpWsvnzgKM3AwtgyfBBFatmVWJft8+hQTxlN2S6Tu+k0ZZadZrhvKs
-         ReDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-        fh=vWHT46F4QKObkjGXoUHbQ56raqqlbqxSgZ4lu3AxyBU=;
-        b=fhG8Wx/NHJfe5jMwIJuPvaDI/ypR5IQ66KilXovhpoSnT2W4NRGl4akClZhNUm3cVz
-         pv7OgmsVwrZPnTr5atwyFd1D8kCxnysOKX2wp2cCRHERj1naNSAhzUCv7ROTUs41KwLB
-         rqSAJ9fABE3DoxqKisd5zZBwkEYSAoMZ87JSbFZNriI+5HVTzcoqRh0R7MKVo2F5P08K
-         32wboGZ1Aw8zURfG87pj9J7tVW5d0z+GN7rCpsMUBsv33rlcGhmhnqZsyYyMu4zg5BDc
-         L0ssHycexVqMF90NfW2/Uvl+nUesZnbcuxAYbQLSbzeESsjiqviPqqA3cFlE1a/2zyWL
-         qT8w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VMEpxIeE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797671878; x=1798276678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-        b=RiKLt3sgX4yepAB5jxD1cRxzGkOFM6TT8UZ1uaC+hW+4mkmEooRPPHHyEBUN9hNolU
-         z6znzvuM6sQJQhjMLn0lVyjwYGoVMOj0LSY/N6N3+SyAoGdCzo8NcQoKyty9bslEKZ/S
-         G8ULmHYP6lIeoGGuY3Jlv4xuQzx00IW8cVJvpIkgmh9Z0ncF54/01Jm5UxhoIDFjNPkQ
-         Vt4PX4vCMQlCjEk9it2+YWaxw//BsK0gJunISMjvq96XLEo6Jb5Ew8V4/4Xs5K5oUpJU
-         L1ZABLT19UvRthp5FNtU20fgPkPAaJLuU+LJtX2FX/Z27+skH/nBf/CaGn5e/gp51EHl
-         2K9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797671878; x=1798276678;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-        b=lsgKNyVU/TpFylC2Osulk26A8AJ6FZuBIl+AcvYXCniuHR1EaaekI2qoXRXQePOC5R
-         h5imB/eQ64ZvJZPQuu7bw3MRGFZif0MLGZZApvma8NHrffnj0QhkeS1g83h4SnryJZlG
-         btHHmDwixK/VpN5UDIawku5Ty5dNSK+ILgFXoLE8UKCXjskH94bvZcYGdqCEKJHH73LG
-         0QtLhhDih642BWg/g6hlmdcLq2oO4fcmiDtGSv13w1A9P+Wk6ap2p665HJsTFUXKuTsd
-         kmxUPKeblsRP1dOHZwQZFbF3X8hBZ/EeVezuq1Yvlf6etsEaXqCcN9rxPJy2DxTB63fh
-         STAg==
-X-Forwarded-Encrypted: i=1; AL+hErF4BN6cuhp8deA+FZapeZf+IDLCSN72iMFj3EZOtqwWoj80BBUMw4wYdksype1Vd/mBgiXt2ojYcO21ieQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQk2ePzWQCEGhtXk4LkJ7OEjlM3a7VimNj7jpQFiFMCPZxzOfc
-	LlfVfb3AeRZLbD4H6Vv7h/g1+6PmHskiV+7UTHk/0c2lwY7ZNr5/1gopNn3qVjbD2jq/rB0ozBV
-	0kycJaRDXtXcRtM4hnesmWI9Kn/3f8v4=
-X-Gm-Gg: AZFdTZfsPZ9kTnZTzrIjpSiJQF6eM2ixxjNbvD/cSQZB6uUbjHyXR2bHrLRi7R65/1U
-	2LLfmsC9BQL9SfEPzVFEicSuFWiTpra5IWeW/zCN4c+8WbBLv4VmePX0pi9pfwrs9urh2IY+/Ee
-	xeeJ/eKN+6Hl0K4rxQJLYe7c4nIqpc1/9boBAF96FvwyVcro2j7p2JcgOORlBgBXq2MI8AKa7nu
-	pxa6LYH/zXqIsKsmTndocFE3soJ0x6yET6IDW2a8CP83fbZBOQ/96G/0RxAX7FdH2jjzWY3yag+
-	J7X3Cz9Hk8It2gADUF/OQ8d6EuiHGhqjFB6BpPyKI6sDmI+uCRZrePhV3LcVWIYCt9h9uGE2ZKH
-	jTyNlnn5Bm0gD8Yy8KBPey8AmwUKbCi4yZnBjBwNjdhE+wSqJ8e+sTF7b8tY=
-X-Received: by 2002:a05:690c:60c5:b0:8b7:ef86:ce09 with SMTP id
- 00721157ae682-8b8e4dee354mr3781237b3.32.1797671878547; Sat, 19 Dec 2026
- 01:17:58 -0800 (PST)
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=j6r4LGtBnfAPSd2XY5QHr1++xzEPqNOsU6
+	VIn897IrI=; b=VMEpxIeEO1eyNTvhycYRrvcLTqZ1Lv3AGdmdkKW5P0rrX65RBy
+	4FHmxxV0Ziu3la0EUPf+oNTHiKZKqq6asF63+I5tadYcWPTbBMgWBD83kc7Owvp5
+	MsbdnpZlFojvKfjKNRbYvRKcX99zyN9mErFt65c6+HzgQgBhnNxpZCV6U=
+Received: from [58.206.202.11] (unknown [58.206.202.11])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQAnsr3ESyZr5WQCAA--.6525S2;
+	Sat, 19 Dec 2026 17:17:56 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] usb: dwc3: meson: g12a: fix remove() teardown
+Date: Sat, 19 Dec 2026 17:17:59 +0800
+Message-ID: <179767187900.6360.16732337258896453912@mail.zgclab.edu.cn>
+In-Reply-To: <179767017329.10732.17414628640517495332@mail.zgclab.edu.cn>
+References: <179767017329.10732.17414628640517495332@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,56 +58,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219043310.3857143-1-l1za0.sec@gmail.com> <179765524472.382735.10746955999223823198@kernel.org>
-In-Reply-To: <179765524472.382735.10746955999223823198@kernel.org>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sat, 19 Dec 2026 17:17:45 +0800
-X-Gm-Features: Aa3M54oz4L5cYQm1s55FLSMNAnbJpLzHHc4WcPNmeCQlYQvtn9meQzHoYtLPBrQ
-Message-ID: <CAAwbnpcmHS35tdbWNTPv1Gde=7R1nXMe3JOQZ1HrefLgwxLaoQ@mail.gmail.com>
-Subject: Re: [PATCH] net: openvswitch: only export ND data for zero ICMPv6 code
-To: netdev-bot+sinfo@kernel.org
-Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, netdev@vger.kernel.org, dev@openvswitch.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQAnsr3ESyZr5WQCAA--.6525S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrur1UAw4UCr1fZr4DWFyUWrg_yoWktwb_uF
+	yrC397Kw15ZFsIkFySkrnFyrWUGayj9FW7ZF1vqr18tryDZrn8XF48ury3uFW8uFWjkrn8
+	GrWjvryFqw4akjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbh8YjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402
+	YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GFWl42xK82
+	IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
+	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
+	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUg_gCUUUUU
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgQGD2slsS91wwAAsp
 
-On Sat, Dec 19, 2026 at 12:40=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrot=
-e:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+Two fixes for missing cleanup and incorrect ordering in
+dwc3_meson_g12a_remove():
 
-Hi,
+ 1. The OTG ID interrupt is requested with devm_request_threaded_irq() and
+    is only released by devres after remove() returns, so it stays live
+    while remove() disables the clocks. A pending ID-change interrupt in
+    that window reads the glue registers with the clocks off, causing an
+    asynchronous external abort. Patch 1 stores the interrupt number and
+    frees it with devm_free_irq() before any teardown.
 
-The issue was identified by a tool developed by our research group.
-The tool combines static analysis with LLM-based analysis to identify
-potential bugs in Linux kernel drivers.
+ 2. The vbus regulator enabled by probe() is never disabled on removal, so
+    VBUS stays powered after unbind. Patch 2 enables vbus only in host
+    mode and disables it on removal, which also fixes the peripheral
+    (USB_DR_MODE_PERIPHERAL) case where probe() used to enable the
+    regulator even though a device port must not drive VBUS.
 
-These issues were identified through analysis only and have not been
-triggered or reproduced at runtime. Therefore, we do not have runtime
-symptoms or corresponding kernel logs to report.
+Patch 1 also removes the race that patch 2's vbus disable would otherwise
+have with the OTG ID interrupt thread.
 
-Best regards,
-Haocheng, Yihe
+Haoran Wang (2):
+  usb: dwc3: meson: g12a: free otg irq before disabling clocks
+  usb: dwc3: meson: g12a: disable vbus on removal
+
+ drivers/usb/dwc3/dwc3-meson-g12a.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
