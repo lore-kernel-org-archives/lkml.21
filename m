@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797691148;
-	b=e9h/SxCk5X19XjhwwouI4yOe5nqk6aZopxKzSffexp1ibMd/jPOQy/z95nv9Yr+ybpmf
-	 IiSMHw4TFk1nIaJTEfK7FSjdJCvfYKC1wQH27MsRep8gG8alWFUt5AcnMb/DFduEHN+xx
-	 KsZTXJsweCXY8EohKXB1TLhU2WRBw/+wLm2uJIsvdQr6Ki2S0vncUsl4/OiY1huucG1fH
-	 nsH8d0GauVvhOMCneaYPSMRODa2zQ7AzzrD1trbThfUD89+f4UUPNoR7Xcl3DGWXXsS1X
-	 89EvFyG4R1kTjo574phMVqiCTiVEbeHbp5zsEjIVye3KcSZNbZlh1WA7H2CU+d+pyxg==
+	t=1797691149;
+	b=ziQtxUCc1ZLAk2QchlY2LNrE0rKKPQ/OhbFSbyoQUcQ4eOLA4ghE3VIlW3f9cXkVglUU
+	 9yRORE0VbsdDNHEurAzhEBIh2joOaVeVow5nAmxTiAMrzpU7SegW5Q6nBxGjIBH+KxAD8
+	 MAHRLhdVssl4d+yjYja8UcZmjbOW2Yfryd3VQ2u3I45Bz7tUHuQlDLCcSfDOliQw2gbr3
+	 Yj6e0p+b8H+MlWNQ6mjmsMCWKxnfplonc9kPJhYmy2dlflwep/nmN1V1J2BaI1wpCchC+
+	 ckeJqP+RRYK3MAV0Xoq/TqkfvIii5u1FTM017MprlEkaMsDLwVb+s3DkWTW8Ia3vzoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797691148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691149;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZfCITqx11Hko275FgqY+nmhnfrYUbt8o72GaHSRrs4g=;
-	b=zgvq1z7ihDeUMDCi3Aza4o4I+xt3Xlc2qLLCi/Yr54PJ3a0t4pi/u+luqbQoZZDEsVl/
-	 YFvar6uXdfxFx6U4m6QXOQAsMxN2gC1N8jSK8NMNzGf5YITgK2XusKzRjdhaTrv3yGPwJ
-	 OZ8Zn6oalWv/hk/T1jTenLySvUZUkrBw1T3DiOjAA/BRciubEQG87unklaJUNFzdQkOq3
-	 hkHdZM+4uiG1Ac3jNzySzIRaURU1ht/xDTQPSZrimd96+XqHFntnNrz7DUvQ6aUEZJt0I
-	 TM+Xc+vPR84Aq6reET5cGrrLnlBYzwCYJ5j3cWgjEZYV/hEUJl3y6r8VCpB6VRbXDvw==
+	bh=hFvOSZ5o7QMhrcrw63dLxB41VDtbon90yZ6b6Gg4nRg=;
+	b=mupO45l8ETQLFP5xXc1qQh0ZzsxAa5F5LAwhgevFcw8ZmyBWRBvACW2E5nRU4xQ9O5wV
+	 1McdSIxwJ13wAMK1Clm1/78IymdWl37dU8gffNuCdRDdJLl1tIFbIiVVF5Q8lbvQhT9W6
+	 ar39w+QCR5aC9ql/neaLRwOJbaC8MqGGZC2E5POcr+x6Yh3FD5e9gowGxEQBRDqzg2wSo
+	 Pz0ZJkUMx0BJBbJwZBWa4dhZGORV96YNg4OGuK3ibhKcEvi5mNbFEdPd2CYu0JI6HKbH0
+	 +KmgS2r+n5lcaR8hO/Qi5nDNf6JF/Sdv6wtxkQ6Yp/AK/9seaaamwmGoocwdDY1bcUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMTb5HJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGy+LWaT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03EA606A6A1;
-	Sat, 19 Dec 2026 14:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BAD606A6AC;
+	Sat, 19 Dec 2026 14:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eMTb5HJ4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGy+LWaT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797691148;
-	b=gNqJwnGp2Y3FBGKyAlIRkqAfIJJxS4guNnMg2ULjY7Q/wXovHl0kAcbPobVHqs0YlN0w
-	 MX8APfuOUblkDGrlrWLRDfnvm1pRzCQhRuqgSC1wri4J3p4T2aVTByKKljHvwpfRBTI/d
-	 VZmQbiSdR0/ooYU61R2CeM4YYjtJRWafw7V5fJshfeq/axLXSyXjaZIDugDMN3wKrmz5Q
-	 /ksWdRwtPRuYt5CJhx2LEAI3M+/C5DHJ6j9OPq3sDpKpfg4IsVm1JXiSu+aa5ZZHm/PaJ
-	 LHKyREcBAID9w0SnkgtVJIs7AwnaD0GSrwi4DribvtrFZnwEb882+G37meV6p5VpIgQ==
+	t=1797691149;
+	b=S9PEy7UVN2z46aZCas/LEnyVKoxd2V5Lzp9ndN5CZyI33p7B5ZSV/ctmXOioLAIk2VTP
+	 55P08JCBI5Q6RO4NYss1K9/CYbjZwlgaezhJN3vW/umtVoZvCX4Lrr5L6dh6lJrwA1rD3
+	 axNr6FN3W9XS9g+R5vq2Hj7PPk2tEopCXYzw2pfU7TXa7Yn8AzfI02PGEiH/JsEPY53yf
+	 ce94m7oTbnTayU+CDBf5dIdf2VuhlTcrpczrQD1WIiWMxyaOOHCYUY5UDflW5We0G2WVV
+	 DnPU1N7GoxLpn4Zs95x4iNf+ghAln8Ep0jAKTwq9b+kRwmpfp2+8+cu3kZsHeb1YGhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797691148;
+	c=relaxed/relaxed; t=1797691149;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZfCITqx11Hko275FgqY+nmhnfrYUbt8o72GaHSRrs4g=;
-	b=fD5kmUPK6yJdKcs0lH/BLAxyQpb5tW2+yuJSSfU4myAhm+X3P7ExdbHmbR2eZjhF6i1/
-	 C9MkuJhf8Mu81hvjSNTOmTiPaYZneRygYmsa6ivqJ+rRKbCcpDWmWv7rd/4ho4U22YaCs
-	 jAOGTLgc2gvLcdzTzY2KWp8E2m78lUrkjYSIwoy5iIrHatvZJWiqV+L/CtuFZOlTpKEYl
-	 L8ldiUK28Zk8PuQGQ3H90WJ0UzE8B32Vs2Sg8MymoQHeJx/jqgET3m76NqhkktukH/kjz
-	 mE8pASQb1O76XjqhFr3jGfYLh+6EbHO6pn0EnOiVDAG5cN+mWm9IkvXdJnGUI8bA8og==
+	bh=hFvOSZ5o7QMhrcrw63dLxB41VDtbon90yZ6b6Gg4nRg=;
+	b=qLleB+67qdrqlJ8wfxiWPTq1UEy3dV81S8e4+LN3tg66wCJu3nJXnFT+ZGusic8LzNlr
+	 cu0/ddqAG/QNo+pMmQ1Ei94Qn/bUzeoH7tLPjLhtwqWv0XwZBS2VMQZxVUwfHX3AlEDNz
+	 jb/jCwmLIt7jka3BZpnqJJ6jzn4e5ZCQB5eVwYnsHJ2DCKvMhnbsEmDOulahDwsw1e5QD
+	 GrreuaPMIzDFM9yO3aBgogOZTPi/Un4IOgzPspwlsQbCMYSsQtAm9tUoypbvnQA3iY9f0
+	 224o8TN5I+u7Zz0QsH5RhouWf/nopR/BLidZ3hsXWAP96EUI5NOzTErjvW6FQPztqmw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E49EE1F000DC;
-	Sat, 19 Dec 2026 14:39:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E82931F008B4;
+	Sat, 19 Dec 2026 14:39:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797691148;
-	bh=ZfCITqx11Hko275FgqY+nmhnfrYUbt8o72GaHSRrs4g=;
+	bh=hFvOSZ5o7QMhrcrw63dLxB41VDtbon90yZ6b6Gg4nRg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eMTb5HJ44qKuYDzLnjwuS5n/VLtknFgAFmj3kknnq3eMASdTYb+IO3tDQkqsMK7j9
-	 6PKYqDfoD6p5CunO6cLo1Ecs17+rqXkH3vW/NqRgXZwt1R9nxQU2zrtwJJM/WHet2I
-	 ezFr0W+NiNTyL0OO9xiWD6Icf/TP7rHaSvwIlv3aSvwIRplNj1BrK0Ytsb7Cci1AjY
-	 Q0b4GhBSoz8bY1osP3U7S0AYseysQVLv3yiSnohm9RYz8rq7VZT5rCJBmeith7kBGN
-	 PehKAm+Ko9uT3qlc1cZ6SAn4sbNR+J8xdgfIgFm5RAhNqfofAucHi8C4gK0oQOiAxv
-	 2kibz2S1U/xMA==
+	b=SGy+LWaTjRkki9wluQ01x5vYCIKk2JHyu3Tq4ao2gvCnodt/3C+eB5vo8TCdmtmMi
+	 TOwUZSC6LT2Cf6QBggLb7+A1Q/l/xHzl5GaRMuAAf2r2vehOk/UrNAoh7/uT7r9S1H
+	 YQM2PrcZ9xW89lNyy+RGVUlhNPnZZLRkBmzquw6ZxS0i1NyJeaY9LITAB/+cv5BWmJ
+	 /dikBPsTBErKJNmsr8mGzq1QhcdlPmYwP9UzGpyqx2/r6J0I/2iqugPck8ZPYPpvPo
+	 DmfS0Z3fH2MMenc+RSNU5BSeASvmhW2RdcaaJwEbMg3L5JeNtrhfSn0jxlczsHkHKh
+	 U/N5DXnypVhhg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 73E57558E6;
-	Sat, 19 Dec 2026 14:39:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4C90D558F6;
+	Sat, 19 Dec 2026 14:39:07 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 17:39:06 +0300
-Subject: [PATCH v16 3/7] mtd: rawnand: macronix: preserve OTP errors on
- mode exit
+Date: Sat, 19 Dec 2026 17:39:10 +0300
+Subject: [PATCH v16 7/7] MAINTAINERS: Add Cortina CS7542 NAND controller
+ entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-cs7542-nand-v16-3-76c5fac6bae5@gmail.com>
+Message-Id: <20261219-b4-cs7542-nand-v16-7-76c5fac6bae5@gmail.com>
 References: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
 In-Reply-To: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -97,11 +97,11 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797691144; l=2025;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797691144; l=858;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=qMTUvcsUh3NGVC8fjdcp4kC2lvEXmjO1RROaSbKDwF4=;
- b=Ch35uRXmEZ+TT5FkOhrak5sQpRP7ux0gRcVzGM6dj8ZJf+Y9F5o9JGbAKLryM9OIlPltlrkJR
- YRYDMayszzKAPeqyr6jDGE6fwWKJuuZP6rYl7fgoxQoqCebPF9cbNJf
+ bh=G9C2WC1nf1BzVs2MjI9vJ6xNZyHFLIdG/WqeFUMWKWk=;
+ b=foclhlTrQbvijvqua2YVayH8tL0ocAvTIOc+n3j5GNyE6MB8WtOYRMKP821ThaWCh6HdYZ6va
+ HzqgKnfZJaRAhRrV3fRY09YArIBkIu+iaBQzc4mifR4i4cO8wvZBX9F
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -112,68 +112,32 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-A successful exit from OTP mode can turn an earlier read or write
-error into success. Return the original error in preference to a
-cleanup failure and report the number of bytes transferred before
-the first failure.
+List the binding and driver under the author maintaining the Almond+
+platform support, together with the appropriate subsystem mailing list.
 
-Fixes: e87161321a40 ("mtd: rawnand: macronix: OTP access for MX30LFxG18AC")
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/mtd/nand/raw/nand_macronix.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/mtd/nand/raw/nand_macronix.c b/drivers/mtd/nand/raw/nand_macronix.c
-index 4fe7036ae9921..de0cd308c3239 100644
---- a/drivers/mtd/nand/raw/nand_macronix.c
-+++ b/drivers/mtd/nand/raw/nand_macronix.c
-@@ -374,10 +374,10 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
- 					u_char *buf, bool write)
- {
- 	struct nand_chip *nand;
--	size_t bytes_handled;
-+	size_t bytes_handled = 0;
- 	off_t offs_in_page;
- 	u64 page;
--	int ret;
-+	int ret, cleanup;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 222b7fc2c3aab..958439d08be29 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6918,6 +6918,13 @@ S:	Maintained
+ F:	Documentation/hwmon/corsair-psu.rst
+ F:	drivers/hwmon/corsair-psu.c
  
- 	nand = mtd_to_nand(mtd);
- 	nand_get_device(nand);
-@@ -390,7 +390,6 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
- 	page = offs_in_flash;
- 	/* 'page' will be result of division. */
- 	offs_in_page = do_div(page, MACRONIX_30LFXG18AC_OTP_PAGE_SIZE);
--	bytes_handled = 0;
- 
- 	while (bytes_handled < len &&
- 	       page < MACRONIX_30LFXG18AC_OTP_PAGES) {
-@@ -415,21 +414,20 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
- 		page++;
- 	}
- 
--	*retlen = bytes_handled;
--
- out_otp:
-+	*retlen = bytes_handled;
- 	if (ret)
- 		dev_err(&mtd->dev, "failed to perform OTP IO: %i\n", ret);
- 
--	ret = macronix_30lfxg18ac_otp_disable(nand);
--	if (ret)
-+	cleanup = macronix_30lfxg18ac_otp_disable(nand);
-+	if (cleanup)
- 		dev_err(&mtd->dev, "failed to leave OTP mode after %s\n",
- 			write ? "write" : "read");
- 
- 	nand_deselect_target(nand);
- 	nand_release_device(nand);
- 
--	return ret;
-+	return ret ?: cleanup;
- }
- 
- static int macronix_30lfxg18ac_write_otp(struct mtd_info *mtd, loff_t to,
++CORTINA SYSTEMS CS7542 NAND CONTROLLER
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	linux-mtd@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
++F:	drivers/mtd/nand/raw/cs752x_nand.c
++
+ COUNTER SUBSYSTEM
+ M:	William Breathitt Gray <wbg@kernel.org>
+ L:	linux-iio@vger.kernel.org
 
 -- 
 2.53.0
