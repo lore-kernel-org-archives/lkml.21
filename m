@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797703558;
-	b=rEa48Jo1RhiSAH6H7brmYe/7sb8iRGKJciaa8yYXRg3WP+qwAuGqN9ZRdLTXLe+xtDuY
-	 g9QzwloxUwEwFjeTDNsrZlUahGfV93VRIWkHjABi2RCgviscrISdtPSoecBoT+tNNvcje
-	 abuHA8MMckrs98VCrW38KOe+U9mx9Agqz/YEVutvRWkgrlTvUOO51SeICXNzKBzlAqoie
-	 8cbkzU520bWvpsTpDxgrf66sQMU93IXBeb/Q7LvbNoiDHcbNklN9oxwQdfyk3o+aaQC7p
-	 Uo4J039u4k6lj3hhOfsBo9QC/5GihS3tmbkIvVyuy8reeNSw0v3whYykjjiCJeKal2Q==
+	t=1797703854;
+	b=37FQdIuO0f3bxakCchn9q4+4QV7M6UPeyPpC2wuZuA+cKkaOoFTpT5rOC3bWOj+LmSY9
+	 m/kWv9qN5nRmrkmqDZ1WWYkLcr2370Gw0ZYGu5kgSuV/ZVC5orIsggyI8U/qC1e4u6vgH
+	 vkmtxnuNJGHrzRUcxRxA5hM1DpXGJ95+nDiMfruHyAJ2dhEPN4iGL6TawArD7kHgxiOea
+	 wgzPYAMlFDWW797cWBX4mJOCdWbTeKqu6Wh6JmnLNBQIOASQo/10v2kT6O2qw5Ps3F2qo
+	 5FqyVgACWGKliakUr5RtmvL3SwM8JvOwaWFwcMZqzLv+PmiIuclxfRM6WYLuMqWaPvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797703558;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport:Content-Transfer-Encoding;
-	bh=UqsnGDAX+N0J7WDCFYZKDYZGF9Gy53sI5tBBp3/ZG2U=;
-	b=VD16iq/ijszD4pmjxYwTLdSUp+CdRbegA93J1BPt/uSHs8MLrRGOh8MLZv1zi80k8wqU
-	 onkn3oa/W1ftyzzgXtYUFX397XgiW+VqYhZ9avI9Y01CLVbd/M5FlMwrcX3bvG4TecAFW
-	 NVunPRPbrLm6oHLylX9QiKxZ731dMU38cQxyX4cJ9xWGZBuwi0UvJ0qLIcVl/8ni5AVx9
-	 JUU+yEVjZeYZz4t7fMoei0xRcPstSPuocoh6PXYsiZgxuRfHehqlMzXSBY7XYmNbFYl2M
-	 CAIvChR8k6CzACiJ11hgeMAf2i59SN0532WGsFAAIavS5dCy48+q3+UJXzee5cl9IoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797703854;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=rI59By/5Pvj25O+D9UcN/XWs7vEZb5SyHJmQizDGz8E=;
+	b=nfQH9Wv/McJFUm12euF+Jg15ahRTonIrNt1FVEyAW4DhyMhTdh0zxB4hiJ5tg8a/kh58
+	 YG2E30SOZiaojiRey7IXLuh20LyaDr0sU8FhpqNKGtWUsjzyjW0ivwvZfj62wqcj/UBcH
+	 Ix4k46sABHeEOnRfLjaajLB70ee9SQX6HxeKUgglpef3HrShgY/h7+0PPQKoHmk8iUMXE
+	 JgAzOEIkbIYAvWzOwEZQwUDy1hGCg+h/NqtI+Y1nb71a+X7mkFQc9Sq268J6In+Q6ZaCs
+	 T4w+7ISnT1N5PgbbOkImDgVRNcwtfS/1fWANqgAH92yc9nPVBytPLMkIEQOpPZvrAIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.li;
-	spf=pass smtp.mailfrom=gmx.li;
-	dkim=pass header.d=gmx.li header.i=arc@gmx.li header.a=rsa-sha256 header.s=s31663417 header.b=YrmbuwZt;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9529D606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9529D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.li
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.li header.i=arc@gmx.li header.a=rsa-sha256 header.s=s31663417 header.b=YrmbuwZt
-DKIM2-Signature:  i=1; m=1; t=1797703555;
- mf=PGFyY0BnbXgubGk+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.li;
- s=s31663417:rsa-sha256:IRO3qs4ll6Cd+HVM9ZnWAI6X5sLq
-   1z5qSRzvIuBBfzhUBwQDcMUbh2QbyUunK8fmbScQ/YpvxRnk3X5TupbHlCG512PaMth3FdUKUp4
-   dk1AbiHfaTIwDJEMepMP0QI9lCc3Gua/rTwNl8GBcLCK6Wq9k5Zd5cyTxISF3wwqKRZWuKTpio5
-   nSK694/he8z48+zVlAThO+CFKEU8CGaQhacAWqIKV48+C/fYrENzu1EZxwYwKa1ByfwK5v+jQEk
-   eSZ6+TsOXlqqhR6yqDUUqBuOW6w6q6pMIH5G1tOuTd4s6SmlIUObu3RnT4iuCE1azZ1c14x7xrJ
-   lmFI77bRdQ9bAQ==;
-Message-Instance:  m=1;
- h=sha256:
-   PKdDtu2sYfkMr99MiROL0SXy/9LSZ7mfT50kyB9vIB4=:
-   UvethY7H2+6UmohYLTh0BfS7+LMxmJqHF1yImvgtBcM=,
-  sha512:
-   sUYLJO77Cf9qU+2sLCuif/YsXppbyVjqoL/Lf/HsCKrHDb0brjpudcOB+kAQseZ6K+c4Vo90UWtFRnsm5XkJhA==:
-   na4zqyP7axzX6hHecM6n9upiyhcTQ4/YXLCkDcYQA9+zTTrDKu7pa8Qve3YXiYYbQ5FX5d8iCq6iNVwzf4iaWA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.li;
-	s=s31663417; t=1797703538; x=1798308338; i=arc@gmx.li;
-	bh=UqsnGDAX+N0J7WDCFYZKDYZGF9Gy53sI5tBBp3/ZG2U=;
-	h=X-UI-Sender-Class:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:In-Reply-To:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=YrmbuwZtkulWCqnxTaLcdCppdsSw1aH664zAY0D/2Jz6C63I8Z6r3DkGp7dYI7ym
-	 dpDho7gk7iagCFTsPVAfHUHYWAD7AQN8su7usdjwhNIkMquoyzJdQnC9wcXludWgA
-	 YDGuhLhQ6q3lYyKWuUjq+Ypo8+jXvHPDbM7gUVgz1mFtcs432F+4PBxj42lCkZFTP
-	 NGPTcqPZTulwXsON61+pSRKktYt/mweUxDbNjCMOJogD80+fK/4AXkds9ypUk1Q+a
-	 cEqv+ugUI0tYE0hHjqSq51E0yohdRbKH/XbAgVOS1ff2Lgt+/AgizEgH+2p1TdZwI
-	 KJVOX90xXLc9bQUZZg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MmUHp-1y5Y7U2GtV-00laIV; Sat, 19
- Dec 2026 19:05:37 +0100
-Date: Sat, 19 Dec 2026 19:05:36 +0100
-From: Christian Ruppert <arc@gmx.li>
-To: Will Porter <mrwillporter@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>, Nikita Tarasov <nik@tarasov.top>,
-	Etienne Robert <etiennerobert33@gmail.com>
-Subject: Re: [PATCH v5 22/22] ALSA: mixer_audient: Restore cached controls on
- resume
-Message-ID: <aybHcOFFcah1jaot@khmer.arcnet>
-References: <sashiko-outbox-273235@kernel.org>
- <20261216221853.943461-1-mrwillporter@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C901606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C901606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5848dfa446eso983888b6e.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:10:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797703853; x=1798308653;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rI59By/5Pvj25O+D9UcN/XWs7vEZb5SyHJmQizDGz8E=;
+        b=qOtuS9CBvJSEwFFlR2rbdClp7gZ0eAjC91U0OUqI7VlDo37bPyN6eovrfQL+xBKbmk
+         fbkp5yyvxA+ERbkM4nkC3TK/lrs/lw/dL8H98vvpwfGuSga0SWYq0RS/H0hCLoF2Nrww
+         3UZYBuGucXsXPVKLM27VqJSQTsAeEFPOjvprPEA4WUbMyCwpRa4YU5cb71CHFuwL/Gts
+         hGR5IsIuBdIGfEQ/SppNx7ikpiDrPpXYRFMGWBOHy37z/DIEFwv5HqIfA0WrGul4L+IE
+         D7Ocbg3CwW28rmsJO6V4CPPUaJolHu8EjCkDZNdt/ciT5pU35HaUVp6WiS86JLrBaDTU
+         JXxw==
+X-Forwarded-Encrypted: i=1; AL+hErHqZZdw6NMP0FJQa/JSGfasWvjsmb8I3BQZUrjv7ogEo71cIfXr/VhXFhGF7YUT2OHq9JK/7qCVVhIy44o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH13F+HE27jRqIm/iY23oRg9TQ8jT1Yc4aVWvrjJYsmyj/jrM/3
+	mvDCjQTSRvYLb7Ys0k6De7x8F39R3lcOppffIj6evYPCJUoYTfRpPuaTsI+RoPxElV2niOQRpN8
+	UrsbkvUYDL6GO6WZMrDTgayk3iqW8vNjjNseHrTZkYrGzKsvKvz9eiGwhvYA=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,157 +58,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216221853.943461-1-mrwillporter@gmail.com>
-X-Provags-ID: V03:K1:LV1T+0zgAHxaI8LRuq1LJkcJkpeBC7rUOYU22KhfK3xGPa7+ceY
- hEpbZunI30J/nLtn3Lr3ctd7kyxFgkUFKS3zgNgUhbXTPh+gqAB9bG6G0otqsu4KnxONqgj
- HPXteVyAltmh9fQOdYW3zX0f80cc6JAhCLJ+QvKIoiMpFAkEox5BBuXJjUejU/cVsGmKzEd
- OvYjDDzNWNCjfDuNLwXHQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:zssDVnurw0w=;l5YzHEkiR7qKDXop0ou7nBTgE8i
- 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
-Content-Transfer-Encoding: quoted-printable
+X-Received: by 2002:a05:6808:4f5f:b0:573:2541:180e with SMTP id
+ 5614622812f47-5856b11f109mr1650950b6e.10.1797703853394; Sat, 19 Dec 2026
+ 10:10:53 -0800 (PST)
+Date: Sat, 19 Dec 2026 10:10:53 -0800
+In-Reply-To: <6abed2d2.eb639fcc.2b981.0006.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b26c8ad.32eedea3.a494a.0001.GAE@google.com>
+Subject: Re: [syzbot] [btrfs?] kernel BUG in btrfs_backref_release_cache (4)
+From: syzbot <syzbot+918038c3f9425b05dcd3@syzkaller.appspotmail.com>
+To: clm@fb.com, dsterba@suse.com, jbacik@fb.com, linux-btrfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mason@kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Will,
+syzbot has found a reproducer for the following issue on:
 
-On Wed, Dec 16, 2026 at 04:18:53PM -0600, Will Porter wrote:
-> Hi,
->=20
-> sashiko-bot found that the resume callback can send a value that was
-> never in the cache. I think the finding is right, and the patch below
-> fixes it on top of v5.
+HEAD commit:    015013480955 Merge tag 'riscv-for-linus-7.4-rc8' of git://..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=112b6f7d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=918038c3f9425b05dcd3
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=146f1f6d580000
 
-If my understanding of this one is correct, it seems to be yet another
-symptom of the broken locking and should be fixed as a side-effect of the
-resume locking fix.
+The issue was bisected by AI to:
 
-Also, your proposed patch below might make the fix of the cache
-invalidation race condition upon update events impossible. I think we
-should keep both independent: Suspends during which the device loses power
-are most probably extremely rare compared to update events (at least for
-devices which send them).
+commit 75bfb9aff45e44625260f52a5fd581b92ace3e62
+Author: Josef Bacik <jbacik@fb.com>
+Date:   Fri Sep 19 14:40:00 2014 +0000
 
-Do you think it would make sense if instead we simply initialize the cache
-with safe values until we fix the underlying locking issues (to prevent
-hearing loss and heart attacks of those who plug this into high power
-sound systems)?
+    Btrfs: cleanup error handling in build_backref_tree
 
-> Takashi, would you prefer this folded into patch 22 as a v6, or
-> applied on top of v5?
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1b6d6f8e-0fda-4d0e-9c43-2c0cea9c1d49
 
-Depending on what it is it's probably best to keep it separate in case we
-want to roll it back after locking is fixed.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+918038c3f9425b05dcd3@syzkaller.appspotmail.com
 
-> Christian, can the EVO4 runtime-suspend on a normal desktop, or does
-> another interface keep it awake? On the iD14 MkI, usbhid keeps it
-> awake, so this path needs a test setup there. If you have time on the
-> weekend, a run with this patch on top of v5 would help too.
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 75bfb9aff45e ("Btrfs: cleanup error handling in build_backref_tree")
 
-The EVO4 can runtime-suspend but I have yet to find a way to make it lose
-state or power during the suspend without re-enumerating. I tried several
-approaches suspending the entire system but my host system doesn't seem to
-have a power state which provokes this. So until I figure something out
-this is untestable on my setup.
-
-Best,
-  Christian
+BTRFS info (device loop0): relocating block group 2097152 flags metadata
+assertion failed: !cache->nr_nodes, in fs/btrfs/backref.c:3163 (cache->nr_nodes=2)
+------------[ cut here ]------------
+kernel BUG at fs/btrfs/backref.c:3163!
+Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 5652 Comm: syz-executor130 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:btrfs_backref_release_cache+0x1fe/0x230 fs/btrfs/backref.c:3163
+Code: 0f 0b e8 f5 e5 80 fd 48 c7 c7 c0 9e 7c 8c 48 c7 c6 20 9f 7c 8c 48 c7 c2 20 96 7c 8c b9 5b 0c 00 00 41 89 e8 e8 e3 3f df fc 90 <0f> 0b e8 cb e5 80 fd 48 c7 c7 60 9f 7c 8c 48 c7 c6 c0 9f 7c 8c 48
+RSP: 0018:ffffc900021cf7e8 EFLAGS: 00010246
+RAX: 0000000000000052 RBX: ffff88801463e020 RCX: 47336f48c68cf700
+RDX: 0000000000000000 RSI: 8000000000000000 RDI: 0000000000000000
+RBP: 0000000000000002 R08: ffffc900021cf567 R09: 1ffff92000439eac
+R10: dffffc0000000000 R11: fffff52000439ead R12: dffffc0000000000
+R13: 1ffff110028c7c04 R14: ffff88801463e0f0 R15: ffff888049ee13a8
+FS:  00005555863e6400(0000) GS:ffff88808abd8000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000055733b93707c CR3: 000000004d00f000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ relocate_block_group+0xb6a/0xea0 fs/btrfs/relocation.c:3753
+ do_nonremap_reloc+0xa7/0x560 fs/btrfs/relocation.c:5390
+ btrfs_relocate_block_group+0x6dd/0xaf0 fs/btrfs/relocation.c:5557
+ btrfs_relocate_chunk+0x114/0x820 fs/btrfs/volumes.c:3771
+ __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4710
+ btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5097
+ btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3521
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f6b54990d7b
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007ffcef21d6c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f6b549ede08 RCX: 00007f6b54990d7b
+RDX: 00007ffcef21dd30 RSI: 00000000c4009420 RDI: 0000000000000004
+RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffcef21dd30
+R13: 00007f6b549ede17 R14: 00000f9b00000000 R15: 00007f6b4ca08008
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:btrfs_backref_release_cache+0x1fe/0x230 fs/btrfs/backref.c:3163
+Code: 0f 0b e8 f5 e5 80 fd 48 c7 c7 c0 9e 7c 8c 48 c7 c6 20 9f 7c 8c 48 c7 c2 20 96 7c 8c b9 5b 0c 00 00 41 89 e8 e8 e3 3f df fc 90 <0f> 0b e8 cb e5 80 fd 48 c7 c7 60 9f 7c 8c 48 c7 c6 c0 9f 7c 8c 48
+RSP: 0018:ffffc900021cf7e8 EFLAGS: 00010246
+RAX: 0000000000000052 RBX: ffff88801463e020 RCX: 47336f48c68cf700
+RDX: 0000000000000000 RSI: 8000000000000000 RDI: 0000000000000000
+RBP: 0000000000000002 R08: ffffc900021cf567 R09: 1ffff92000439eac
+R10: dffffc0000000000 R11: fffff52000439ead R12: dffffc0000000000
+R13: 1ffff110028c7c04 R14: ffff88801463e0f0 R15: ffff888049ee13a8
+FS:  00005555863e6400(0000) GS:ffff88808abd8000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000557355e5f5f8 CR3: 000000004d00f000 CR4: 0000000000352ef0
