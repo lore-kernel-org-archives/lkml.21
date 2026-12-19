@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698277;
-	b=WPWooJk4/Xgj1UT0iO2g+UzysXG4meR5LZQzHekOIzoQEIio7lIrL9Poq4Dxdf8Ql9wF
-	 ffdi1JWAKuUf0odH6U38CBFjxqPGSwWkO2IflcMqOU23tqV+ogndnWZYF7ucLk+eSq5rb
-	 fD5b1YzBOZ9fu2i7MTRKI/CvbwWVx6kpSakoVj/QFoX5XBqwbsTBo61/frSVy9TitI7Cv
-	 9LxC/GOjHdvijIV2g2XlvfuYk5HxID0oqeqKS+ZNRLNerLuNETc2+EqFnI9XtHQFep3k+
-	 2Qarp71se2Wh/EVUUqMmiTSGP/n7CoeXfZ3qluWWPRj19yfJxLTPAR1RyvHjallZDmA==
+	t=1797698418;
+	b=2o81VGCUPO6j6R7SDAtyQe7e1k8DbkXm3MomKWAYIm2ej98h06E/S5wHNJ52gYHgxkO0
+	 +1Z14RtxYdauLtgOHEpQHdyvUfxuiPBqhftMNkEzUVIkxtYVcMq2TkWC9guo0+K83H4y1
+	 O2/5AR57FWZyknUj7+M7vdc42aZJLWJElTT+TcBMZ98xvKY164GcKm/K5xppodQ/PnSaI
+	 gbtXATLm1ej+VXzEz5iGpXeLzgBECqSONCAwRfqXq4VhFb5AXycFXQ4jswWhlTjm5DhON
+	 2nvoQX71HsPExRZbjDp/97mLgfsenGaxuBro9LZm8t2nAMlZqtp+LZRLRduXH0S2dpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698277;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=IlpDaE6kLsarW3YHFNq6rmMtj52r8f4HdPn9jVA89X0=;
-	b=RaZvBoZgCvTj9dfeaFtZfGZP79JTxRbIiXLLoUjYsIcV6m9MO9W1JaaNdpy54rCVv6oE
-	 fgAw0ULyFD+I88Dsvm4duKfYtZj4xVAPuRvQRY3Iz5pAmt3IDAQcFqyCIVhNqLKVALt6s
-	 FRNbOyRgnTmZA8zTp4v6pnvDfCrVAvoDJmKDMfJuN6C5x6GO/OtdrNgZ8PtTbmrcLsGGb
-	 w4fQFCA5OXIlFNgAvzf7/bnRWcr95tOrALmgW62vENJyPvMiGW5gVj7y7f+5rrfXQyXvb
-	 uv5W1Q/ukx9uJd93igXpe7q35yTMg/DuGWk6yErtM4DUqQrX3sLlqAkCM3Kug3mAhtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Yx+bzNqru5FcsjCup60mTT/hIMJ37AJzF9kHDqiqegw=;
+	b=d08hmjYcNXgmyPtmJWYlOXt9JbVKG8dmCbAmuVAU39FFT0Ox4Hnn/IwULWWUM5octrSa
+	 aWRPS9ueAfUWVVSIfjcaqEDGxeT1Df4IfT35C9Fg9PeTNoQslWHSnVMgmUWHxPYLqZcUy
+	 by1mOJ1EOhTs+sq/KIvcH5c7BpSFWrTMdUpwBV0CrzHl4lqXsYDY8d/TqgpOezAnubW4a
+	 Azy4fQ7r3G1LbnxLVvyX241sBGrpzpwd4yrV3RPjOLpQ6qQOFu6BXKI4QAE1/ZxyzDzgY
+	 pluJwcvFT8S00gEodBveuOt6F39p7ZGZc9StoXUPt6kEk6x89xmAYxi9KaB5VXqCqGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMQmFktb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z11yvTdZ;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D3F606A32F;
-	Sat, 19 Dec 2026 16:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517F2606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517F2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMQmFktb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034AF1F000D9;
-	Sat, 19 Dec 2026 16:37:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698277;
-	bh=IlpDaE6kLsarW3YHFNq6rmMtj52r8f4HdPn9jVA89X0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XMQmFktbiHLdoy4qDhxfEe4V0SSZXQt3EBcMMcMtzWQtglsvbvJ2jeJcunwRZIOLp
-	 7ERbi3YblRcqZBzmPANXUeSyKhmtCZIK0+ZZsF3el8JnD5O4KHCamv3NtgXUZlYqWo
-	 VaaIAw1eSfc9g/dnz4OMqyMiHwOpTRlYXYSvQ8KdcVslDh/xxrBAdpf+xC/aB9yUt0
-	 +NK2qI0NTDjLIs/cbJd9dgS8s97+3jMANKDvL8tR5JH3eZksPGG0OjuSitMygxq7Dg
-	 5sNUFDgbhRwgjVugrGuimxtPDW1XOyDFCQ1PwS187UbreQ1rcnc4QA9P35DSlujRjQ
-	 Z9mHFmbzYN9Ow==
-Date: Sat, 19 Dec 2026 17:37:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Charan Pedumuru <charan.pedumuru@gmail.com>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, linux-pwm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6] dt-bindings: pwm: st,sti-pwm: convert to DT schema
-Message-ID: <20261219-humble-colorful-boar-e9bb1d@quoll>
-References: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z11yvTdZ
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b984e34ebaso1493652a91.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:40:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797698418; x=1798303218; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yx+bzNqru5FcsjCup60mTT/hIMJ37AJzF9kHDqiqegw=;
+        b=Z11yvTdZWSZH7y/ZeW8ZFyXrybSeVwcaYatfJ2WwA2AwKTlnbZaJSBdMRjRK7ZF6Xi
+         pPQXLHKNL2owNuE/E7HohsYsLCOfxyFnn2c/dlqq8Ms9ePatK4gjs0dGuaN136u38LQe
+         /GVEDHL756QUpEP6qvtdDwOoznS2Hj5wqdut0BfO+8WOVJHT8fvKp/+Rko47yz+XVblz
+         el9fQh4NQfk2zwGeQ9IhwlIpX5HU0/j73DEZUifuZP9xRiS7gULvzn9Xqmk2rMIaOeu+
+         gs3XX0EHZdFk8RP0HNoPZ8x6/4fPjIMEtCUzCwJswO0NonAFVc6W9wOu7z7kiu44FggY
+         qymw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797698418; x=1798303218;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yx+bzNqru5FcsjCup60mTT/hIMJ37AJzF9kHDqiqegw=;
+        b=hbejsY/qF+aZFLmwxDTnpPTpHmoj5F3bHoyJXkDOsspcypgz5Q/SMPFuYjfsmCAAuA
+         RfBTZnID+v4RrT76KTZZ+19veknqVeXOiHMa/WAxYiuAk9l1lcE8nMBbGaWs9yCWe5/c
+         Bh9fDmMuAaRjmb/P7yDSZFLdnV1lZiEU6w70X2ezrJtodM3dJtnJZkBxFhPql38haAjq
+         lYJFXp1WEjYyDpjDxviVWqLYKMLbSOxHGvnCOP+3FgJQLv15jFKr24ZLAu2LZBO9bnYD
+         aMB/SnvLhWWLFCFmqfFn7v2k2pbWy7LOZMtA0y8K88qT3SCTr9q9fVzk4V0iOdHIpLgs
+         dl1A==
+X-Forwarded-Encrypted: i=1; AL+hErElu3tKI0fL0LwiEV3zEAqFOJzjVWAupOk5cWFFS2nxG0zR7Z3EPqDXA0aKSlZ0z3+Hns+SmpN+h3feZDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdJaDjjMafOerwsSDrPusob0UeOTIYTSAhljCQt9Xa6v7lKYYN
+	mmamRfSFaGiw3zFOiwf5zO5EPs7n7hcBT4HktsbLeXyVqIvgSyBTJqLo
+X-Gm-Gg: AZFdTZeMQCBy9ewGf5HXNfMjbmgmjf8BJIFh2/Iu8GAVfvg/6owIZBgqGf0AmuRxg7T
+	qmFr6AKrKlvJ275hYu+CiLM2FhLfwn0Rd0iXamZ17hrTOMOn3Eogu0FfIRd8IT6qOvo7GRPUZpZ
+	pmvnOC7C/dq2kKclFwuWRlUjPai+Kr/K05CaiDoaF8mvVwnWQb++GRSCMGKjX3l9YFCPZ3ZjmTw
+	lEitR2tqp8e6x674pYslSUKBtar7YdRBj4Bfkt94diBLZnRWqdN1BNX/XVJKaoTyKu6zZ+zfw1A
+	1HwhT1yLxoTB6xpadUKB2mBWBL+RKM0F8hbZJsJ86bdb+TMj0A8V1BZhMq9xOsl73cvLlu8FodL
+	0SZb+6vzY0ez2yfrWzq0HLCz05fz1Jdtl0aGOEBu8IixQggrrIHYnc1W/Akx1lPMbfhXW1LCDhI
+	K6uzlleJVPcpXaNfAeN8hUe6vmpE3/2kLNPjyD8yc4JnTM7neV3QfOAaNuu4L1VtLTeIbOBAIiR
+	SPI+3JlIf/qEBhr6DER0tgblnmT9sI/QBw6yhBfud0MV1KBFyTy4Qjg4UHUki8hgmNdXXHZseYF
+	ewq+509cYhqi/j/5YyXzxGZ/t4hjWS8MQMbxvsuk5B1XrO3ezWQUjQgoJ+AeNZ9GGfyavQeYGx4
+	=
+X-Received: by 2002:a17:90b:55cf:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b9b4247180mr1655473a91.40.1797698417642;
+        Sat, 19 Dec 2026 08:40:17 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm1918204a12.0.2026.12.19.08.40.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:40:17 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-afs@lists.infradead.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH 0/2] afs: fix rotation counter wrap and unchecked retry sleep
+Date: Sun, 20 Dec 2026 00:40:10 +0800
+Message-ID: <cover.1797697006.git.zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,120 +102,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 02:41:07PM +0000, Charan Pedumuru wrote:
-> Convert STMicroelectronics STiH41x PWM/Capture controller binding
-> to DT schema.
-> Changes during conversion:
-> - Fix compatible string from "st,pwm" to "st,sti-pwm" to match the
->   actual hardware variant naming convention used across STi bindings.
+This series fixes two bugs in fs/afs/rotate.c, based on afs-fixes
+(d748d741920f):
 
-"to match existing in-tree DTS and driver."
+  1. Avoid a 16-bit wrap of op->nr_iterations back to 0 after 65,536
+     retries (which skips restart_from_beginning: and hits BUG() at
+     start:) by testing !op->server_list for the initial call and
+     widening nr_iterations to unsigned int.
+  2. Check the return value of afs_sleep_and_retry() at the two
+     remaining call sites in afs_select_fileserver() so an interrupted
+     retry sleep exits via failed: instead of starting another
+     iteration.
 
-Because variant naming conventions are not really reason to change
-existing ABI.
+Both issues were reproduced on v7.4-rc5+ (d14d00a5fea1, with
+CONFIG_AF_RXRPC_IPV6=y); patch 2 was runtime-tested against the
+reproducer and both patches were compile-tested on afs-fixes
+(d748d741920f) with KASAN and -Werror.
 
-> - Drop pinctrl-names from the required list as pinctrl properties are
->   inherited and validated by the pinctrl schema.
->=20
-> Signed-off-by: Charan Pedumuru <charan.pedumuru@gmail.com>
-> ---
-> Changes in v6:
-> - Change maintainer to "Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org>"
-> - Update "clock-names" binding to support both single and dual clock conf=
-igurations.
-> - Add "maxItems: 2" and use enum-based validation for "pwm" and "capture"=
- clock names.
-> - Link to v5: https://patch.msgid.link/20260629-st-pwm-v5-1-a93f2bfec38c@=
-gmail.com
->=20
-> Changes in v5:
-> - Enforce stricter validation of the clock-names property.
-> - Link to v4: https://patch.msgid.link/20260625-st-pwm-v4-1-958d7d6bdf39@=
-gmail.com
->=20
-> Changes in v4:
-> - Fix compatible to "st,sti-pwm" in examples.
-> - Modify subject line to point to the correct YAML file.
-> - Link to v3: https://patch.msgid.link/20260625-st-pwm-v3-1-ace9bff88529@=
-gmail.com
->=20
-> Changes in v3:
-> - Fix compatible to "st,sti-pwm".
-> - Drop pinctrl-names from required.
-> - Modify the commit message to explain the changes made.
-> - Change maintainer to "Lee Jones <lee.jones@linaro.org>".
-> - Link to v2: https://patch.msgid.link/20260618-st-pwm-v2-1-c792d5795ce2@=
-gmail.com
->=20
-> Changes in v2:
-> - Add the missing interrupts to the required following the old binding.
-> - Modify the commit message to explain the changes made.
-> - Link to v1: https://patch.msgid.link/20260613-st-pwm-v1-1-458c2c89709a@=
-gmail.com
-> ---
->  Documentation/devicetree/bindings/pwm/pwm-st.txt   | 43 ----------
->  .../devicetree/bindings/pwm/st,sti-pwm.yaml        | 92 ++++++++++++++++=
-++++++
->  2 files changed, 92 insertions(+), 43 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/pwm/pwm-st.txt b/Documenta=
-tion/devicetree/bindings/pwm/pwm-st.txt
-> deleted file mode 100644
-> index 19fce774cafa..000000000000
-> --- a/Documentation/devicetree/bindings/pwm/pwm-st.txt
-> +++ /dev/null
-> @@ -1,43 +0,0 @@
-> -STMicroelectronics PWM driver bindings
-> ---------------------------------------
-> -
-> -Required parameters:
-> -- compatible :		"st,pwm"
-> -- #pwm-cells : 		Number of cells used to specify a PWM. First cell
-> -			specifies the per-chip index of the PWM to use and the
-> -			second cell is the period in nanoseconds - fixed to 2
-> -			for STiH41x.
-> -- reg :			Physical base address and length of the controller's
-> -			registers.
-> -- pinctrl-names: 	Set to "default".
-> -- pinctrl-0: 		List of phandles pointing to pin configuration nodes
-> -			for PWM module.
-> -			For Pinctrl properties, please refer to [1].
-> -- clock-names: 		Valid entries are "pwm" and/or "capture".
-> -- clocks: 		phandle of the clock used by the PWM module.
-> -			For Clk properties, please refer to [2].
-> -- interrupts:		IRQ for the Capture device
-> -
-> -Optional properties:
-> -- st,pwm-num-chan:	Number of available PWM channels.  Default is 0.
-> -- st,capture-num-chan:	Number of available Capture channels.  Default is=
- 0.
+Zong Cao (2):
+  afs: avoid 16-bit wrap of op->nr_iterations in afs_select_fileserver()
+  afs: check afs_sleep_and_retry() return value in
+    afs_select_fileserver()
 
-=2E..
+ fs/afs/internal.h          | 2 +-
+ fs/afs/rotate.c            | 8 +++++---
+ include/trace/events/afs.h | 2 +-
+ 3 files changed, 7 insertions(+), 5 deletions(-)
 
-> +  pinctrl-names:
-> +    const: default
 
-Drop this too, in such case.
-
-> +
-> +  clock-names:
-> +    items:
-> +      enum: [pwm, capture]
-> +    minItems: 1
-> +    maxItems: 2
-
-You did not implement my comment. Above allows any order, which might
-have been implied by old wording, but not really looks like implemented
-in DTS.
-
-You got my comment, you implemented it and you got review. Then you
-invalidate it because slop machine told you so? Honestly?
-
-Best regards,
-Krzysztof
+base-commit: d748d741920fe3c6946aab70277cdab78736cf70
+-- 
+2.49.0
 
