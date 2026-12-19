@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722033;
-	b=b4pQOW3o2CtupzGkLFTUEFWTZ15oJi3RJE4EyjngfGgmmgWdvYm9jIkywMwFpAChIn6R
-	 yhP+z6pypyftOeH+GotsJDuKVMvNBNZZFr2lGC2l9Ca8odiQDW9pvWfNDOMbcLSzaQhhe
-	 N4IZFpB4oPBOw6mdp9Ss0cxSeu0TOD3ShHye6uQ3xfThcu/6oGp/+ZboFN+DtLY3VWwe+
-	 1ZqIIBvqq2dATtwl7IZF08f3YHwuZqMWni9zCk0osaY5bvVRZlepXx++ROcifTqWtzrIy
-	 uoPkwHBlZy3KAh5mc8CxFc0zDSFmBfUlnL+AtazHjrT756UJglneo8fjp0aHem7KFrA==
+	t=1797722164;
+	b=mbOZeV8VvbAdP5pk2fF9Cmc6N6xM83kq0iFNtiPXET0AJ0yQ2umto34zznGmXq5cFLXQ
+	 ePKjO1vSmnqczhqxzzdQBL753KlZmKRP6zG6EaCJc5HRQ4XVrqXBf44x6dgNwle+uZZ1c
+	 pmub9mmi+y5TDxp/NZT9G8l6T0kjovL1jFn+1+fO/uj0KBqVcUZJ5G0Ik2hOKoNi4lYlC
+	 jlJFj5FU7QKPu0Bq4hs3tHGm6t3k+SCoVf6bXeDRVqhGvr+laKCwKON2VKEojwEyCSiJO
+	 tW5y3wBierOsjXj4C7IGTIvLE4rykFIEP5XXVq8gt+woi9tzWAfELYbbr+j88iS2txA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722033;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=F+OC8VXgoJ6iUCwYvjPv0g83acJlI5qGBS6l12WCj88=;
-	b=LmxTF2M12fF3ldC1fJhq67vOCqr4t51mEMfgFEd1ytkOKtnadCrhIDbldXN8Gp+lPwRs
-	 b1F5i/rUkgQmQlNRhY4xZ5HOOZoLCKKA7CK3cR3AMrVp5befxwhe+u9gnM6nO4IFxM2nk
-	 t370bUJlkg0mCA6MpurrQyzqrk89wUGJPMPeUofB5qsiQKCkNGmXJ3l0dSSaToKkDJBb9
-	 b8IyRBo2AcAv05obbDZNCaSlxyM/DRtfQjWdLHbBmwoOCoy1b/sXwu23Osoav9jbHqcy5
-	 RZYCqGRepqBf4/Yqj17JvgxmqXuC8RPk7IdH6TNtkfJ7IvrM174LkAe96sNbCAp6SRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722164;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=2/5Gm/Xer6kXbeYdathyQHCqfDQyOV7rTvKYuAI1X3A=;
+	b=b9ajk5iJU7pq2bJkmMgcJVW0vrAWCQvZKo5gi5qQIUtYaE7LPe9CEFRi9tzfoAIB6Pf8
+	 Ojt1VKXekQYmNe/M/B2BsExIA91UgjO1TH57u5rsctzVLP0xZ1WQaVuzYdYonqyaicJQl
+	 XjbiAkk2qfe9xoH77W8hMel+QZfDTyEtBdE/QknubhgeGSm2HmVQi9xnoGsbJBG+CjEke
+	 u3QXpSssMx7CAeAlKR8+wnCJ6HCtdUSSjBHLehn8zQWyntFzm3uWMu7pyCqNSBig5HfCa
+	 GYrGl5E5pjBdKgL8PGpzRRbFeGs/TlYJORe8xqHJMtqgV9sBnLXcXNDQhPs2qUahvig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNQXzjlv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=1wt.eu;
+	spf=pass smtp.mailfrom=1wt.eu;
+	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b="ra/KSglo";
+	arc=none smtp.remote-ip=51.159.59.229
+Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6B0606A32F;
-	Sat, 19 Dec 2026 23:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A63606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A63606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNQXzjlv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CFAD1F000D9;
-	Sat, 19 Dec 2026 23:13:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797722033;
-	bh=F+OC8VXgoJ6iUCwYvjPv0g83acJlI5qGBS6l12WCj88=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NNQXzjlvfNxj9xQ/No1nVHvsFlLe0kLDfZK2okZl+pcBlIEMtCNP7eS00tqoZdLsk
-	 vMB7BKzU2/4/ss0ROYCcpzvZekJQDRo4xowq04WfIBTHtrsCNVyfLWDeTEwxmTs2Vj
-	 La68BSj8lhMN2TfNgJ/YuCU3LsJFlWDCqgLsfc1AGclQ9BwjkYofVlsD8SYDL/RZ0G
-	 W8GUBdsdghYbR7j3KabFF6zMsbXA24Hb5rRZhzJEBP3JFjSl/Jl5IotT78E51MVYaH
-	 U8vk7NZsV4dCLv3Cm3RgeHmtLocHZE3EfhjTuiPdvBtqv80G5L9om8bHVWLUaB2o9g
-	 H0OWQlSBzMxyA==
-Date: Sat, 19 Dec 2026 15:13:52 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Cc: vjardin@free.fr, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Donald Hunter <donald.hunter@gmail.com>, Nicolas
- Dichtel <nicolas.dichtel@6wind.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?B?QXNiasO4cm4=?= Sloth =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn
- <willemb@google.com>
-Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Message-ID: <20261219151352.1a56920c@kernel.org>
-In-Reply-To: <20261219151215.0591f141@kernel.org>
-References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
-	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
-	<20261219151215.0591f141@kernel.org>
+	dkim=pass (1024-bit key) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ra/KSglo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
+	t=1797722162; bh=2/5Gm/Xer6kXbeYdathyQHCqfDQyOV7rTvKYuAI1X3A=;
+	h=From:Message-ID:From;
+	b=ra/KSgloj3Tm8WYcDyhHXZmMM9OFIW/bM7zT+J14XNcszglt4U40Az2y8/hGBGcmd
+	 223nWhxRvddhD7c2x3Py5mNQ1rw93eTQz7FnfW34kZFBwQ58Q0RFgebZg3f9uauMKt
+	 BMRnQFtp9RdvhOia4OO8386E74/f+6eRctqOeU4M=
+Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
+	by mta1.formilux.org (Postfix) with ESMTP id 6217DC06AB;
+	Sun, 20 Dec 2026 00:16:02 +0100 (CET)
+Date: Sun, 20 Dec 2026 00:16:02 +0100
+From: Willy Tarreau <w@1wt.eu>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/6] selftests/nolibc/test_mmap_munmap: unmap the correct
+ mapping on failure
+Message-ID: <aycQMsFqaXHkwhjy@1wt.eu>
+References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
+ <20261219-nolibc-test-resource-leaks-v1-2-8152e297c9ab@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,17 +60,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261219-nolibc-test-resource-leaks-v1-2-8152e297c9ab@weissschuh.net>
 
-On Sat, 19 Dec 2026 15:12:15 -0800 Jakub Kicinski wrote:
-> > +LISP DATA PLANE DRIVER
-> > +M:	Vincent Jardin <vjardin@free.fr>
-> > +L:	netdev@vger.kernel.org
-> > +S:	Maintained
-> > +F:	drivers/net/lisp.c  
+On Sat, Dec 19, 2026 at 11:28:03PM +0100, Thomas Weiﬂschuh wrote:
+> WHen mremap() remains MAP_FAILED to original mapping should be unmapped.
+> Currently the MAP_FAILED is unmapped.
 > 
-> All the files you create are yours. At a glance you missed
-> selftests and docs.
+> Unmap the correct region.
+> 
+> Fixes: 55175d8659d2 ("tools/nolibc: add mremap()")
+> Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
+> ---
+>  tools/testing/selftests/nolibc/nolibc-test.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index 249a4e210cb7..dffc531c09cb 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -1321,7 +1321,7 @@ int test_uname(void)
+>  int test_mmap_munmap(void)
+>  {
+>  	int ret, fd, i, page_size;
+> -	void *mem;
+> +	void *mem, *mem2;
+>  	size_t file_size, length, mem_length;
+>  	off_t offset, pa_offset;
+>  	struct stat stat_buf;
+> @@ -1370,14 +1370,14 @@ int test_mmap_munmap(void)
+>  		goto end;
+>  	}
+>  
+> -	mem = mremap(mem, mem_length, mem_length * 2, MREMAP_MAYMOVE, 0);
+> -	if (mem == MAP_FAILED) {
+> +	mem2 = mremap(mem, mem_length, mem_length * 2, MREMAP_MAYMOVE, 0);
+> +	if (mem2 == MAP_FAILED) {
+>  		munmap(mem, mem_length);
+>  		ret = 1;
+>  		goto end;
+>  	}
+>  
+> -	ret = munmap(mem, mem_length * 2);
+> +	ret = munmap(mem2, mem_length * 2);
 
-Ignore, your LLM added it in each patch, sigh.
+Here I'd suggest a tiny variation to avoid mistakes if new lines are added,
+because the mem->mem2 dance becomes more difficult to follow. The idea is
+to have mem2 only temporary until the operation is confirmed, and switch
+back to mem whenever the result is OK (it also avoids keeping a dangling
+mem pointer):
+
++	mem2 = mremap(mem, mem_length, mem_length * 2, MREMAP_MAYMOVE, 0);
++	if (mem2 == MAP_FAILED) {
+		munmap(mem, mem_length);
+		ret = 1;
+		goto end;
+	}
++	mem = mem2;
+
+	ret = munmap(mem, mem_length * 2);
+
+Otherwise I fully agree to fix this common trap.
+
+Reviewed-by: Willy Tarreau <w@1wt.eu>
+
+thanks,
+Willy
