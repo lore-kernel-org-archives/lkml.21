@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797654642;
-	b=Lhuj72nVfh06OhztNULrHQXYkEBi0VZYWRdRn9vJ7y/z+T1DolWb1nLj1Zc/clA0ZgCV
-	 0TpD2W1Zu6vUh0BPdkNy/a4lnU/wABFskSyq2yTUzVSHRdhBQwkNTM2b7WJbc26KUKIeD
-	 DjPeJnmbMpTvX9X43VfchzLrltZ2W+hviM3PNmjhuymj5jBxO1K5IzVjDmc3gZnkmjzD7
-	 VG82nwFeUpziCIzlHq67gfZOcc9gpllD6eDppEHIXUKVlIo5z6J5zOn/uVkLWsxZWnV6t
-	 RU8xWhpXTfGMmBitZ6PuB8hKwFOSNaAuYNBPxHkBNHpfcEn6kj0+sdlAPwlIYkS8VAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ikYqLiLRxpTGzaYD+s05oE/qBvipZR/hHvYbiKrth8M=;
-	b=5tz0oEhlj21vJjbMiCAxuVQoCbVeY+t8fMbBVnnXjGAhUH4Hy3xQewNjyxkJj2KAErPz
-	 fTsRDhEGcaiiV5CRzm7CVDnKBR8fEfIYLqsPTdeTBOOfH3Zz+VuMOHFkcMyeTmH4/KSYB
-	 1ZYhqoLzRVKiGTSBw4XESulSMzVM/ROg5GXPH7HFXpU7TC1nipXla5K6e0UOroB27uOvN
-	 bogKJkl1MKvjn4UBXZLcZdbz5FaVBa/FtSuIZMBriXNna9WqnKEHAikdwexebQeme9tVK
-	 R/zZMedM+vHl8OFC3tS1YmSp6iquiXCJKtLnPnLAgALY4SUmKVcfeWZk7KOzQ4aBwMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHGJ4opW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797654648;
+	b=ZiROkIuY8bjiXU8LgIZZF4MgvmIJuL1rAPODjRayqjdnW+iY5qP6CAWf4U+0ZLht1JIp
+	 X/hyVEzVwkUEkyVlo9xWdYie77qHqNw7t+g7+RycDnRaKlcyopo76HlezuwOfy1sJgs+0
+	 CfG47pYfa9hehUrZOsaHhxNjjcUTq/obE6B0nMbAi1Sj1oqWpGnQbbI93a2hEYVCCxtRP
+	 L+XcsPDHKmwZPSjo01io3inMS0AVI0qU/SJleV9VeUbTOmp7b5NayFj/Nd41IB2AEnfze
+	 KixsHdE2u+LLXgX5tdVEKuTinR+PVlGA0+xrylrsDy9tuIF4xEqR19jTPXuF4qeCzJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654648;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8uYSPdM4hHl1NIIB4NHsX7/zQPDpnbBVJaGi4xUbeLQ=;
+	b=VT+AmuVU5JMyWdD+ak4wYjpFHXOE6S1ACgsljUQveThSmAzuOtG4VlG946Fb7xlAPJGL
+	 xQWVuBtzaOD/WrZ+O9iOSx8pH+6i+gACAOQfV3s3HVQ/LuRNuzDcYs+u0U42eizkGH3bB
+	 WCb+hy2zkqEQlOBTvVCwjeIjeE56L4GG+ebiflKCY1Z0RE6wxUnbwvf8aNsBWSDY8zoYd
+	 gVpfU/m9LGVLPC5xFZxwmQALZSwB6nrm2W7fQBpW61mO8+7rs7/d3pLD2DeNoRcEe4j4y
+	 tHQ4KMdoK2tXx/IWwVL6/ZqohUo9jhEPw+7nZ07t381m2NkGEdVq105d2+OcomwAEXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEf2XfvC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E41606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:30:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E41606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E3B606A680;
+	Sat, 19 Dec 2026 04:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHGJ4opW
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3bd7eed7e58so7713321fa.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:30:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797654640; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SC1+cr1QvAImuGVYorBZDzDH9o/O9DmpGLdOP3n+fwYZdz8ngflpiQulL3HV49sBd3
-         /AzGL/nVVQwJFRRoWrXw7GEBuZ6zW6tx86JB3quoEAgJI3GKAUBJrxnfiO56KeOWVUko
-         hP+RNQBgu/UKWCVdD07poj4nDlDFtU7DWxRaUKj4AYRkt5EY6cy/TkUo3PdVZwwJFIR7
-         t/aVxW8tTePSAwbm6Y/VJ2mZgUjydpJsBsaU0MMlwYETqLZIi2miqGJk3zlmJjTn+4ZW
-         p/++2R/tDroneGMbfME8flz/LD5L+My4la6tniJaJbo2SKdVmOxQAh1Pb9S9YggITlE4
-         BA+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ikYqLiLRxpTGzaYD+s05oE/qBvipZR/hHvYbiKrth8M=;
-        fh=t1vw2prHOkcSCYeayuET3zjq6IZRB0ia8cKk2q1OLoo=;
-        b=KUrOaHNmVbpIhE1u1LzPYX3NvRRx4yXj79tNUU+cjDhdGtbJ/gknVEW01hhLlWOma+
-         qeOWSPKLuLO1aoSYXfha8MypVoRPue7ogy185FKn2alPqJvjPPWpESKtv8ukBt8iJ+cW
-         n5S2+XCVWIHxdj/b0vqkPmWI+CqngPujzihRVjuabQ1LwXUhTXQcXOdoeU5BLW7y17MY
-         aRmYqV1XjVoPFqcaEnuRbpEY9534MVOX2XkI9KuGXlj/cXlrbNuWklwMIfCHzUvZ3+X+
-         Pdv6qq0XpSnaQ3rmzDejO4ek647UyCJdghIpthK8tKRBi4NaexDZg9yIapEZKkTjkSXb
-         UQcQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797654640; x=1798259440; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ikYqLiLRxpTGzaYD+s05oE/qBvipZR/hHvYbiKrth8M=;
-        b=GHGJ4opWGZpwb94fQ/A2Y4AGMFJCLGX4zhZ9OAMnVkUin/qLZBet2L/5CZgrwfi2Cx
-         ls/vyR9THQ36h4ue1UNWuOsjKXXzt2kDdm/hMqkjcWHDiYnzBlAHww5iCtf6U1YuRAx0
-         fzNZ7REgcpvxE4hnDpqlcvuBml0Hv7TlZdXz/BIhysVTOJh8xGm78/cdN5R6s6cZeSRd
-         RdtDGgLuLkHnclDPn9QXRoYf7KkgHQIf+BTHR1q9HWUTALEjc4c5PorkA3teI/WUlA3H
-         0wjFbRcE6h6/gh22e4dTr2ZJKgFELYawp3XIKz/xqps5wYq0/Py/r0su4scz6UScUJDx
-         Irlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797654640; x=1798259440;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ikYqLiLRxpTGzaYD+s05oE/qBvipZR/hHvYbiKrth8M=;
-        b=HJfDDeQCXgeWJTP/fE9W9FD0cQrlTUa3joyiPufhnbOQNSk4OfH+MV0ZLJn3+TD/zo
-         +CjxJQ4v9l0vvVyql12g10BtFtK1733hqytIGjxjWVSUgvTta1zJ4clyVXZEdqZdbNxN
-         CGLy5JjmBxoV2bka7ZNr5IoVqqfna7gR3GtCacFT6Yfskowua5hYyJJhMz5bM1lhMITK
-         cAR6QhPTkU5zCRGA5C8HmYcW2tEGk7x+4xsCN/HYVmFxtc0D7YR1i3HzSXJC91iQuQdV
-         e7WuF4ZoCGWEcT8NTvPOHDF6Fuz/tgSdUhA0X6PxFmLeE8u9ACKI/VSjA79NWfVpqF7h
-         NRrA==
-X-Forwarded-Encrypted: i=1; AL+hErHL3cKZ/UuAbdcWHRCGHAPnlKY90EYyKPcb8HrjtFuNlfkDHyZ1rZwNnf3VUOyo30J56OBuf++MKQdDKgo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIsM+R6DuP0hQtCFbLfwiiYh5HOewWZ9vE6d0dLAEXGqpB60M9
-	NTsP8fgD/ZFssuIOby9ANjTKeA5XlA35KTpbIK6eSNoZBmYaSZyx0sWqionVqCVdAUSFmhFIwm9
-	xOpL6XDk7GcXnC4+FM0wYO7QbworXOzE=
-X-Gm-Gg: AZFdTZf4Igeu1IMMojEC+Qgk/cBtU0+3+RJkszTCTbO7HKsUZSaalU6jlWIHLwhLGCC
-	XOxmP5f5vuH4tX3DTNXFw2ZxutW3ZrPqTOhrgUkEmJ+O89lZ7PNoG0J6pFvCslU4sdQnoHjMogo
-	rtkJoZd1ovVlSC4y4iPxUt/50ojdk4HzxJ7TB/3icVNkopQYcps/2NMFLkdyAd7pS/eAsqAXuqI
-	f7Zvn8kJ2neGDsG6Tct+Vh51Ut4iEr7wwiLJCXR6RkupNBOKQGdwPgWhg/5AYPQkp9LGZ6EFhMJ
-	/wgkT3MrOThpvKx/wuTGjIINgEFgYPuiVzdTJTGgTfO+5E3+X410aYJsHO/wJDpgjPzdOsIBcYN
-	3b+L2AqWFLEVRNpNzSAtzianNOLarVNwH2f88QqrLvXPhxJYI3hxDqWIZPbfZZxsvBKl85dSPX/
-	IaG2U/eYF5zf0IEzOsN0k=
-X-Received: by 2002:a05:651c:3136:b0:3b0:2257:511e with SMTP id
- 38308e7fff4ca-3be735cc149mr891191fa.14.1797654639927; Fri, 18 Dec 2026
- 20:30:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEf2XfvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321B31F000D9;
+	Sat, 19 Dec 2026 04:30:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797654648;
+	bh=8uYSPdM4hHl1NIIB4NHsX7/zQPDpnbBVJaGi4xUbeLQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EEf2XfvCcFHs7j7KnOm2QOXkFxQyDbldVTVz/46gZoY8TiPAlQDBpDE11jnSgGsTp
+	 XpOk4M772vg7bYJ69bcDsa+/qRS/UuqRw8QPPjECLz4K9Uwdt6RjPSV7EJvHt4kgGp
+	 IF6jny4HCzy+xIOds7DNpOnE1RLf+uah3m2xe0D0dI86/CeHIfxBG2pO7HIdfWr5hS
+	 bugUe2QbSoUGn1UJVUdEtS/izZfd9H8f/ZmxvT0BHX7Z0hxTomNW5X4qHPkX1m/RiZ
+	 isIyt5q2uQyVjb4FglzFEMRciZT+wMiglbau8bCpKWTOBVWd3a0G93NgyQ6nrVxEpB
+	 SsYhalla+QWEA==
+Subject:
+ Re: [PATCH net-next v7 04/12] amt: send the Membership Query over IPv6
+From: netdev-bot+sashiko@kernel.org
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
+ idosch@nvidia.com
+Date: Sat, 19 Dec 2026 04:30:46 +0000
+Message-ID: <179765464674.3147.13132397301933260039@kernel.org>
+In-Reply-To: <20261214233455.666983-5-omar@blockcast.net>
+References: <20261214233455.666983-5-omar@blockcast.net>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,42 +65,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029205751.3513474-1-holofermes@gmail.com>
- <20261029205751.3513474-2-holofermes@gmail.com> <20261030-dynamic-oarfish-of-dignity-feaef6@quoll>
- <CAB3Lz5a67uvP3+1fXd8iUeJWzH8wUoPdauu8zVW4t4KXMbTN8A@mail.gmail.com> <xlv1wlqgsx3g.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-In-Reply-To: <xlv1wlqgsx3g.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-From: Fabio Piparo <holofermes@gmail.com>
-Date: Fri, 18 Dec 2026 23:30:12 -0500
-X-Gm-Features: Aa3M54rkqVijroQgNs6QYTQQf2rD2XbVp2rzF4-nER6MYuwbz9r0ALxg3681L3g
-Message-ID: <CAB3Lz5Y3h-xTo6wBQYoDb8xEU2dCjyhKf3Wwcf5bwWZWzktORQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: display: solomon,ssd132x: Add col-offset
- and dclk properties for the SSD1322
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Amit Barzilai <amit.barzilai22@gmail.com>, Mario Limonciello <mario.limonciello@amd.com>, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Javier,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Sorry for the late reply.
+Low priority / nit picks for your consideration:
 
-On Fri, Nov 13, 2026 at 8:02 AM Javier Martinez Canillas
-<javierm@redhat.com> wrote:
-> Fabio, I suggest to just drop this patch and as a first step just
-> set a default_dclk_{div,freq} in the SSD1322 struct deviceinfo.
->
-> That way, your driver changes won't be blocked by the DT binding
-> schema changes. Later, once your driver changes land, we can figure
-> out what to do to make all this configurable from DT.
+- [Low] The two IPv6 send paths in drivers/net/amt.c follow different tx-
+  stats rules for AMT control messages.
 
-Sounds good. I'll drop this patch in v2 and keep the clock defaults
-in deviceinfo for now. Once the driver changes land, I'll start a
-separate thread on adding the refresh rate control.
+--
 
-Thanks,
-Fabio/
+amt: send the Membership Query over IPv6
+
+This moves the routing and sending of the relay's Membership Query into
+a new amt_udp_xmit() helper. The helper sends over IPv4 or IPv6
+depending on the device's outer family. amt_send_igmp_gq() and
+amt_send_mld_gq() now take the gateway's endpoint as a union amt_addr.
+
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index 29e5186870b90..537557c6686eb 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
+
+[ ... ]
+
+> @@ -1235,6 +1240,63 @@ static void amt_req_work(struct work_struct *work)
+>  				 msecs_to_jiffies(100));
+>  }
+>  
+> +/* Route and send an AMT message to @daddr over the device's family. @dscp is
+> + * for the IPv4 lookup only: IPv6 always routes on AMT_TOS.
+> + */
+> +static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
+> +			struct sk_buff *skb, const union amt_addr *daddr,
+> +			__be16 sport, __be16 dport, dscp_t dscp)
+> +{
+> +	struct rtable *rt;
+> +	struct flowi4 fl4;
+> +
+> +	if (amt_v6(amt)) {
+> +		struct dst_entry *dst;
+> +
+> +		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
+> +				 sport, dport);
+> +		if (IS_ERR(dst)) {
+> +			netdev_dbg(amt->dev, "no route to %pI6c\n",
+> +				   &daddr->ip6);
+> +			return PTR_ERR(dst);
+> +		}
+> +		/* Unlike iptunnel_xmit(), udp_tunnel6_xmit_skb() does not scrub
+> +		 * the skb.
+> +		 */
+> +		skb_scrub_packet(skb, false);
+> +		udp_tunnel6_xmit_skb(dst, sk, skb, amt->dev, &amt->local_ipv6,
+> +				     &daddr->ip6, AMT_TOS,
+> +				     ip6_dst_hoplimit(dst), 0, sport, dport,
+> +				     false, 0);
+
+[Severity: Low]
+This passes amt->dev to udp_tunnel6_xmit_skb() for the Membership Query.
+Does that conflict with the comment in amt_send_ctrl_v6()?
+
+drivers/net/amt.c:amt_send_ctrl_v6() {
+    ...
+	/* No netdev: control messages stay out of the tx stats, and a drop
+	 * after this call, which returns void, is not counted.
+	 */
+	udp_tunnel6_xmit_skb(dst, sk, skb, NULL, saddr, daddr, AMT_TOS,
+			     ip6_dst_hoplimit(dst), 0, sport, dport, false, 0);
+    ...
+}
+
+The Query is also an AMT control message. With a non-NULL dev,
+ip6tunnel_xmit() in include/net/ip6_tunnel.h counts it:
+
+	if (dev) {
+		if (unlikely(net_xmit_eval(err)))
+			pkt_len = -1;
+		iptunnel_xmit_stats(dev, pkt_len);
+	}
+
+The recursion-limit path also increments tx_errors on dev. So when
+amt_v6() is true, the IPv6 Query ends up in amt->dev's tx stats through
+amt_request_handler()->amt_send_igmp_gq()/amt_send_mld_gq()->
+amt_send_membership_query()->amt_udp_xmit().
+
+The IPv4 Query was already counted through iptunnel_xmit(), so passing
+amt->dev here keeps IPv4 and IPv6 consistent. That leaves the comment in
+amt_send_ctrl_v6() describing a driver-wide rule that only holds for
+messages sent through that helper.
+
+Should that comment be narrowed, or should NULL be passed here for the
+Query? The mismatch is still present at the end of the series, and
+amt_send_membership_update() also sends through amt_udp_xmit() in a
+later patch.
+
+> +		return 0;
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233455.666983-1-omar%40blockcast.net
