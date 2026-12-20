@@ -1,67 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788497;
-	b=BsCErXtC4Kx38K80kinNRz8gGTXN9yMCG/mwCW9vpUJkvwSfJcvYrlc0yqu3OkhEj5uV
-	 vJo9AsX7JYOGfEOfVq4LJjt8dSF7PQyq3EwrJ0lFY5a/cCFBa57TvmtNK07UVjuaLZav6
-	 VThc6MLKphqU2r/6tJ74QaF9hX13ttS0gjzGn9ykzjRxYaPbQ3VAPFWhc/L0dspqWDQ2l
-	 qP/LPnKlPQUmqQRpOtxiinQPVmGhp7bP/u+ipt2XW2MpnZo0Fn9zKFlzedvkHARoYLVCA
-	 37tMq/2dANtgoHKMUdltIo7FcurFzoEUE9ULT/+0QCG3tJiW2M/m3RMAxZhA1tQsKCQ==
+	t=1797788742;
+	b=IMJZMM54mxeiMmvIt8mb8M5h4qdSRXwb9zt5qKglwRLxSOrxP47Wihzt9eHS2jsUw5w0
+	 c9F9wqO7TgGb8+qu7hyTVJ/VnpioxSudAvBZDNJlQhFQTgquuC2vzlMztQHvXN4XsSH+i
+	 UtTxcsW3UP8Otq4UXJ+qhyy8a3ftONLtfOKYdfNYNON0X6sYNqIhoGSDnATMFkOmi3dUj
+	 Tsukqz+q9TU25P93gStrVp4BaA6hx4pfYsxyavGHQvDj2ITltVRuQQIBzmp5faPGoOPpO
+	 nfutPmn6AThxWUSE97DAdm2LQr2Qqwvx12Xi1W9lwe/Baez5V4J+I0KHriOZWMSfJjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788497;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hUXb+BasgaautHwVtRvdBDdNfrxX/3TPoWAr0TndR68=;
-	b=D7RADKtH4h9uCUfKZNUrYNvOiQ1te0aOXiTK6x7NoUjFY6F/4ojw4XCNNNz63vm/CUxi
-	 CpcH80GffAFWuOmdAGOffZ+BYOC89elk4J2YIc6hpBgU4GGjc64h1PkhrWFGXHf9oDxNZ
-	 QAmQzXv1Jg/m7t4X1Car9QSxaL8W9xlysKXl9i5Yw7GxhPVkTGWeCWP2z7sfsr07tWJ4m
-	 GWH5sBlPLERjNaCqoY9FNuNt7xqDx8C8xqD01AY+RVxvKCv2cNaVXetCalCdMdZLfaJ5i
-	 WITYyDFiDMkpMKfWEfZl8E4au53A6669a7gP5vrTs//LqRzeX6dAKLBiWauq6XYxMtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zwE1qBvcSTJYhDc1gM8gPLlw90l5KjFTeYyGtEUvCXE=;
+	b=zwokrTHSm4COUysH6JacY6EwjbDJaT4T6towT6PfPGeuty/L6igkd7PM+JGR7F99Zmie
+	 lMgoA+HMiiQFcWxly9b/CqvU/juUBiedEFzkm4cfjTZ2hv5kUuddYruURA/EFzoRF5LDJ
+	 hw+Jp13va9CMf4MpfM/XeYcyyxncQyzCvrB7YabuzPRXhY8nuAswcWLa7cMppKCZRwqC6
+	 eK5lSlPf9u+nfPZ3ugKrLBM+bESzHHwMkT9mu50T57iYEB+HdeLW3b6Kz7ILjpVrcXqg8
+	 IKlj1BTPfhYgXpN5oZQlBraEYFxV1jQWS9ZVgaf4wrVpfgoN0WgGZnpKfyJkyYmol+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ChH7/AYN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F/LucLfg";
+	arc=none smtp.remote-ip=209.85.221.177
+Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0725C606A31A;
-	Sun, 20 Dec 2026 17:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCE1606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDCE1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChH7/AYN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB1D1F000D9;
-	Sun, 20 Dec 2026 17:41:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797788496;
-	bh=hUXb+BasgaautHwVtRvdBDdNfrxX/3TPoWAr0TndR68=;
-	h=From:To:Cc:Subject:Date;
-	b=ChH7/AYN/gMY/FsM/w9DtqyM4Ur6ErAUAW0yWtldiYtpIWvjLYspryOhT2wgMeQtP
-	 8XEzAxRVLjtF6+56UubzxMXLzb7fnAUCDldXFzGVZ+cJD0NDPzajDe0LUWAbE5Nf7Y
-	 KXJ3/REjVgKsfWEg9UgVmhA3cEjDIeaN1e3PfPDmfVY1YokxNczB1Jki+6A/1GEijo
-	 YNVxOyZVqz2Wjqlf4Frx6DlX1NYUb6MbZGD1qEo7xgRW0KmRd7jZfdHp58yj2C48zq
-	 qdrlCsw+Nz4QyFIISP6YyFEeUQIoHBvveUq77U3gkDrN6LTUSOKk9Q0HZZcfMGLH3m
-	 WBuky1gn/bAjw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: dakr@kernel.org,
-	bhelgaas@google.com,
-	kwilczynski@kernel.org,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev
-Cc: linux-pci@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: pci: restore the adapter's remove callback
-Date: Sun, 20 Dec 2026 18:41:30 +0100
-Message-ID: <20261220174130.1567383-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F/LucLfg
+Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso2151825e0c.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:45:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797788741; x=1798393541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zwE1qBvcSTJYhDc1gM8gPLlw90l5KjFTeYyGtEUvCXE=;
+        b=F/LucLfgOPS4OjJ6sgxInJKAAjFbBui8xxFePmiH2lZL8xpVKVYtU3zG8FW+ocMTGk
+         +Ncqfik4VG3jLetmcMe4lx8dVfdXJ/Dz49jtMh1U5ptyOX1/xxj8A9XWF0KkMolO1r+e
+         AEGspu6YadCh8oErj8keEQbpEpyKeDwobMJGLZM5gaDyirfUwEvHuNXLiAZhTt/kmtC8
+         qneFJ7ZKTFNUsT0lvdQhrIpDxQ5+khM1ex+asqBylT9SfD3c63BU1/TMXoYEkSelSuiK
+         CxTNP6wVjLSOE44bDj7u0N0LOLNTjzv54xnG1J4SQLlNcngmMGB0mm7M1nutvFFvgGwW
+         cdHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797788741; x=1798393541;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zwE1qBvcSTJYhDc1gM8gPLlw90l5KjFTeYyGtEUvCXE=;
+        b=rAPgNef/pURKQQI/tpo60KFxcMYkIekhHP1sXieRjsYTb1d+2DYlmzrxQrvDeuZIfE
+         nP5Rs9oAQpjK3up7Tn7jtTuUXh/dx1aWp7lcwIuaqmIJ0oqePjLDnzNiLYsKV621BVhl
+         g6P+lYHNfYexDOzY8FjyuAt6HyPM0ZH2u8CSUhFP+HB0a3iQbBDgjQ+bQioNXHM04EcT
+         /leY/XZj01xThpBvOAQmHc03LD9AWEAnkXBQLoZouJ913Jf/oUTNMNHLFZoVQy8xm681
+         DdSfR9MCnL3NQwB+n4zeKEW3HEDaDLHmkyA/Vh1Shgt/benTRxQdsigUQ+TLyyUyVarM
+         7Ylg==
+X-Forwarded-Encrypted: i=1; AL+hErE1VAiQFoearsUuQ7MfWoSX9m/6ktrJqwr9MXGrZlmRJHdCdO+ZFJ6DSmY+saBdihgFdbpik2LpsZ8ov2Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKbtke7KWsAKJL3qdTk/qo3x7sAEGBdKXSmUhPvQYKHconMVsR
+	qa6aOhyh1ZitXIPojz+CI1/1VIdkPkjOTQdev9rXhRq92CZRHL4iBwVu
+X-Gm-Gg: AZFdTZc0B54178NYFwx26RhhRG6aYDrlaalPzC5Rvs2nDC0bu5foUgtSGpH3toQydTz
+	KGaflnmjmzcDdeKGX3Qe2GV34M0giZHggZ1D8oayAFWLRQUTDA+jKkXk3Al/cXBneRz+mvki/+Y
+	UBlpaTje/nvUX2kv25ToMYLmr0TX/DADfeep8B/GlBcTdmnUYPlHZMkM3xWacjGQJFgGK6A0TwP
+	n1pLqgx3igfJrycQ7/qlK6TmigQBugXzG7HZ2w8UiUtRJxzX+Riv2fdPwFyVLOLstpgvQ2oOCvS
+	ci8+oxzBiDjMRwPh3pYtzabAO9nGNWF0l8brcLCPyaRkNGi5xPwFWY0SEO3Almt+FZIUGSVSVEQ
+	T5b7qwda+AT17uQFk6XNWuYJ98sUiRhV4hmFaeCtrbptrARyoA5N4npRv3LzbdwWE8l+A7yGiVk
+	c7g170ZHLv7MCQf1+J5aoS5W41RjnrLYMj43um7OuwyJDi+nlZjC3qJUBlbrqNYfMDZZspbkkVN
+	greJM7nTu7GhhHetRHRCs5QRTkohdWupGy+wXeok1Grua8NYWbpLdPB/krefA/oNUY7j0FFBb9d
+	wZCab6mJCoqNPoocrZROYyGI1LEWq3OEmK1WbCsXTnsqmCTrCKsG/AY7ibBtJnkijVywSuy+d7+
+	vFfJrSuP09xhrj2yOkvtOB+9YPnmIiAuGFeogl81E7+PriyB18WgOycKleyxbe9AqN/wv3mwS5l
+	MpPsh8AJI2Jz45JmKPpgUGBw==
+X-Received: by 2002:a05:6122:4b16:b0:5f0:464f:32d3 with SMTP id 71dfb90a1353d-5f1d8955864mr1758778e0c.11.1797788740772;
+        Sun, 20 Dec 2026 09:45:40 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d901270esm1261935e0c.5.2026.12.20.09.45.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:45:40 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: andrew@lunn.ch
+Cc: gregory.clement@bootlin.com,
+	sebastian.hesselbarth@gmail.com,
+	linux@armlinux.org.uk,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] ARM: kirkwood: check ioremap() return value and unmap cpu_config
+Date: Sun, 20 Dec 2026 17:44:56 +0000
+Message-ID: <20261220174456.32815-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,63 +101,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removing pci::Driver::unbind() also accidentally removed the code added
-by commit 5120ea00f3f7 ("rust: pci: drop driver data before remove
-returns").
+Hi Andrew,
 
-Restore the adapter's remove callback to obtain and drop the driver's
-device private data early.
+Thanks for the review and the context. Fair point -- if this mapping
+fails at this stage the system is in bad shape anyway, and it has
+worked fine for 17 years. No need to take this one.
 
-Fixes: 9e6b9ff01bf6 ("rust: pci: remove the unbind() callback")
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
----
- rust/kernel/pci.rs | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index f6ac2d8c0309..95d8b1178a5e 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -102,6 +102,7 @@ unsafe fn register(
-         unsafe {
-             (*pdrv.get()).name = name.as_char_ptr();
-             (*pdrv.get()).probe = Some(Self::probe_callback);
-+            (*pdrv.get()).remove = Some(Self::remove_callback);
-             (*pdrv.get()).id_table = T::ID_TABLE.as_ptr();
-             (*pdrv.get()).driver.support_driver_override = T::SUPPORT_DRIVER_OVERRIDE;
-             (*pdrv.get()).driver_managed_dma = T::DRIVER_MANAGED_DMA.is_some();
-@@ -153,6 +154,29 @@ extern "C" fn probe_callback(
-         })
-     }
- 
-+    extern "C" fn remove_callback(pdev: *mut bindings::pci_dev) {
-+        // SAFETY: The PCI bus only ever calls the remove callback with a valid pointer to a
-+        // `struct pci_dev`.
-+        //
-+        // INVARIANT: `pdev` is valid for the duration of `remove_callback()`.
-+        let pdev = unsafe { &*pdev.cast::<Device<device::CoreInternal<'_>>>() };
-+
-+        // SAFETY: `remove_callback` is only ever called after a successful call to
-+        // `probe_callback`, hence it's guaranteed that `Device::set_drvdata()` has been called
-+        // and stored a `Pin<KBox<T::Data<'_>>>`.
-+        let data = unsafe { pdev.as_ref().drvdata_obtain::<T::Data<'_>>() };
-+
-+        // Drop the private data here, ahead of `driver::Registration::post_unbind_callback()`,
-+        // which would otherwise drop it after `pci_device_remove()` returns. `drvdata_obtain()`
-+        // has cleared the driver data pointer, so that callback finds nothing left to drop.
-+        //
-+        // This is a special case for VFIO-PCI: `vfio_pci_core_unregister_device()` must be
-+        // called from `pci_device_remove()`. In general, private data must not rely on being
-+        // dropped from the bus remove callback; any point after the driver's remove callback and
-+        // before `devres_release_all()` in `device_unbind_cleanup()` is sufficient.
-+        drop(data);
-+    }
-+
-     extern "C" fn reset_prepare_callback(pdev: *mut bindings::pci_dev) {
-         // SAFETY: The PCI core only ever calls the reset_prepare callback with a valid pointer to
-         // a `struct pci_dev`, while holding the device lock.
-
-base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
--- 
-2.56.1
-
+Best regards,
+David
