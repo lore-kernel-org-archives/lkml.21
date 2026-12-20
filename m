@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762100;
-	b=DtDi1Tlo+Cz3+Uj/Of5ljUr122aJAcdGHdylFGTwSS2luSOj1sClRbsaJl1k34hPwbxA
-	 5eZOdVVRyuR4aGhJdQ8Ok5V7pmVYtUxkglHG5md+0MFK4ap3ukUKjq0jUaKH2wAPh+zsl
-	 zg9veH6Ff6hSy/ytrBkKNaa3nq3wQBAxtAV6n1ZgQtIWnwoVJJCWILMeD+VZJEKaSnyDy
-	 1AMv9HqA7WuFMy7zRFYFTkXzy24xiVvPx+yRpDrYbRAOtA3kuyROEnyyCXC4aiMY564gb
-	 C/X01u1lu0SvuBIAQSg1toIy5fk7PvEem5a4ybqrAJHuTUr+1NJAq6sfFGa045TFSEw==
+	t=1797762101;
+	b=bRwbKY755G/8dztGv8hcIJvWXCrAb7W07NJROhanNpZOBZ3fi57TwTMWDn9xAT+FpH6f
+	 Hyowjw8yCxnkwFA0+8f9Ja3tDY2NLY8Ka58hxVUnbq5IH7wVSD1GNM125+3Isdhc0EJEf
+	 U5P5iSSp54Knb4ZILvWnRw+Jk1miPDp40SKx8MPKepemJV913S2Ek8Cd9JtiPkVA63ofI
+	 OP0GT9dAomk0mMW3lfISv/WFkXpqy0i1oJDkhrwwgaJLJRXyUcPvnfoOP/8pWoLgTY61x
+	 TFXD/FggfiUY/xT8/g9OTiK7aPtvN8QVQZ2fgk5YjEm6AubTbWuf3OAV0jjRixmGT/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hFHEG23qLUWcMs4nR6j7LCuX+CODgTwt5nV/9J3C5Ts=;
-	b=H25ny4j4It7IFV6y0QluW7PwQYJyMsgPQoabf7wTeyfRkO+cXthS1O3R8uA8/6N0qNfO
-	 Wm5jX8bL8rBK7w3sQUFzYSLISCjR5+JpYq/onN3MbHzTnrzDJHCcR/gir5dfhREcIvIBU
-	 eGyQuxjc/R0Oa84VKNXv7PmrKg6WEDfksrcOUZPugwtPZyHTjvrk8/t9ezDvSiz04K7MT
-	 BPtTC/RW/tY1zrhMM+TnlcLiI9rfqZEF+bXF1k2Gw4rF7ZSW1VGRGLdeJRY6/oC2Quix8
-	 fpdrYSxuzZ9pioYB/eOFr9cO6Rb2s42t1ZrUuAJZwmiloGg328LL53GeX8M2mY3kHFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762101;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=mp6m9LdBQGQqsqwXPKNHZF2Pfw6CxuuXCmdwIHQTIdI=;
+	b=CaTU5ZDUT3QVMIKa2h4oZU2lRqDUK7mqLtPovpIbR4TKH1d5TguWzrPD/rg+adEvhUXB
+	 Nui7QasB+0AWHlsXOMibdFA7/2EtESA3p9eyeRDION1Cw3ZIssPsFswK1jerDaku0rrMQ
+	 JmG2+ahAp4ukk47OdbvPkPIYgFMzhlMqR6MhI/pV8qVOxUzZFQ4s+PXpwvtQyHVFd5eow
+	 PkhWsV7cwZhIqCG+65QO0IpEhI5U8VbajGhv5ozUbBw0QnHtVA+B6Y/pExbe4naLmgORF
+	 zMLcJXkw9Zxfe7b3WUru/H6LToA8+VhTs1c5wRpcpZcaU/sp9A755cWLI9ZCPNC7C6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1++naS2;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bakEi0Sr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67416606A687
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67416606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B078D606A685;
+	Sun, 20 Dec 2026 10:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1++naS2
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02ec4e3c1so2643315ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 02:21:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797762100; x=1798366900; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hFHEG23qLUWcMs4nR6j7LCuX+CODgTwt5nV/9J3C5Ts=;
-        b=v1++naS29xA1b0/TkmhgJBUrSTWjfC+N0ABvKa3T+fU7faIpXmUy1c0FQ9124SHvnu
-         fw8CtqW4K71kF8FEyQ1URmmVPWevgteH/XmKNBui0nGzPKyPgtUFb/G52J7FHDR4N9qa
-         6lqohlZ4dJiw4keA15pZY2fdyhV+SR+2dTaDYNlLfGYN5R63G/+xheeM/UEh94YIve5m
-         rpZmEskrM56pRtlafyhGOPkGiLtyLOVFzUhXVZettjzqHG6M+CnpRtb9zoVsK4l8ZbEr
-         SErKmvR1uJnH9Dh3cK/55lfRUVPioOCWJGy/xt/bt2ZD7dMDco1W85B567fSSmswrgA0
-         vSfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797762100; x=1798366900;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hFHEG23qLUWcMs4nR6j7LCuX+CODgTwt5nV/9J3C5Ts=;
-        b=t19Odx2j6d7YukP/FMZecAFpHSbgXUzRJ9Gq/1w4Qy7JR7hcHBhTaGvaBSnFEUaqwf
-         IBPW/wVxI/Sf4kK/cCYaPIEBBas/sgMVN/tV+U8GJOjVYvsl9JrWiMenZt0LBXcfA2Sx
-         aj02ZvV+tZBtIhe9RvQFmqazvp9SDI0gJqseiojpXRczLG23ZNZjeGfFH+iPO3fFCfrl
-         pFGk19BNxt6h2EA9p7SlUVQFHbkvqqqWgh/CD6EAeW2USME7YWTFvf+wW+pkXHE3Bh9n
-         9Rowv4iz/eTmPBFTvZyW1cyvBTN/SszN+Yf5H7EbXt+WPd67TW7/UtbUiyXBX2yec3Me
-         3Ppg==
-X-Forwarded-Encrypted: i=1; AL+hErEGtL6y6MPcZY1VPTVD/4vpXXwLCWen846CoJ+oce0eLqLqMoNQHJ058p1sD2vA8UC9yAeU59kPu9CsVSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDhU7nQ6vBi+y9OS2iQF7V7qfz05NFs1NVRuwEUsoejebtSw9G
-	/4O8+bZ8pvT80HM1IJ1KFRTCcR3Y9Cz5+AOLs4qU4Il3SLTChKORNsEH
-X-Gm-Gg: AZFdTZc20Z8uiUWf1MX4xIVU0a7663XkId6A414Esnsq7lMcGKZtj62/8UDJMnqZ4MQ
-	/mwXRsiYVU0mGi1ZJzJaBxCmM8ph/SuSUFuhsF6Rk6R9e8+L8qkm9GuBYXwRIBnfUlzuPvKso3X
-	raIfkr6BgyemamGXbr9V6FboLqXiFSoAJO7UhV01BBY34rdnhqaQtoIvdVECAt4GpOJSKwjBaDF
-	/jQ/s33e/9jgnoWz1k4Bx+ipZlk8yJPA4btW8DZvb55Lnd6tHIa9496PaUnuQF+lOAlDM26P7ZP
-	kiBOzeQ5cUGAxosLTActVcl199gpgAIHEvHwhCHdNh9wRMh0Q/PvgGfl2qi6fW/pH2y35ypLWtu
-	0CDNNgoCoWZnp5cto6g0Psv8Gi1XBpRTHW5nRZZ9DuULeCIsoV6IMEw2i1NqhiDASICjlONJ4Kp
-	Uz5FNfQ07TGLac2W0DINT6cCQIjpZkV1ryJpHdnafDs4JYNOpNRvSwYDfMwNmtAvknxOkj6m/4H
-	JH6R7Sa+Nn7S5Oe6mnEIDentqkAG8mkfRhL2QvOty4qfQeb6AZfTj0EvZQ8XdP2Zf9iFfCUyPsT
-	SwOAiLQ2e7bAuHolrGH0A0eVKLhAeJbKuTI6WFh7XpgiNUpNIyvqIp2E5ttZjE9ejGbn
-X-Received: by 2002:a17:90b:1c0a:b0:3b9:836b:c850 with SMTP id 98e67ed59e1d1-3b9b405b4e8mr5284652a91.3.1797762099768;
-        Sun, 20 Dec 2026 02:21:39 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm6485706a91.0.2026.12.20.02.21.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 02:21:39 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Qiang Yu <yuq825@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	lima@lists.freedesktop.org,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bakEi0Sr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6433C1F000D9;
+	Sun, 20 Dec 2026 10:21:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797762101;
+	bh=mp6m9LdBQGQqsqwXPKNHZF2Pfw6CxuuXCmdwIHQTIdI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bakEi0SrylymUjDw55gTuGAelePERpmku6CBdADi3jRqINujcw3KnlVSSgNPo95Kb
+	 Ih45lHy/4QzgrBf/fuIxSTvYm+6TRc9twviP1wNdOdBg4+pKjbIBtv2TnoYOUWkwdp
+	 7yLQDImP9VKsZZYS5cRdPNHO1p61O2gTVjdC464/JXTashT3f8Rww9ykOUAoPhrW2n
+	 MB4H9KvkqRPC9P4r26SHj17pr4l/2vZ2WfSiJzpvzt6S20d7bX0MsRvQPUzK8ycbG7
+	 DqL7vxl463lde5hOKP6QllaZ7CpRZInfbMV3OycQ+TU3juE1TuHehtMIbu5ubjASbq
+	 Ki6pnqyNwLDMg==
+Date: Sun, 20 Dec 2026 12:21:33 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Seke Kazuru <kazuruuni@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org, regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] drm/lima: fix integer overflow in error task dump
-Date: Sun, 20 Dec 2026 18:21:28 +0800
-Message-ID: <20261220102128.1492541-3-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220102128.1492541-1-wirsbf@gmail.com>
-References: <20261220102128.1492541-1-wirsbf@gmail.com>
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property
+ name
+Message-ID: <ayesLWYsZz_OB3H1@kernel.org>
+References: <20261216102159.1434-1-kazuruuni@gmail.com>
+ <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+ <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,48 +67,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
 
-lima_sched_build_error_task_list() sums the size of all task BOs in a
-u32, which can wrap with large BOs. kvmalloc() then returns an
-undersized buffer that the following memcpy() calls overflow.
+Hi,
 
-Compute the size in a u64 and skip the dump if the accumulated dump
-size would exceed INT_MAX, the kvmalloc() limit. This also keeps the
-u32 dev->dump.size from wrapping.
-
-Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
- drivers/gpu/drm/lima/lima_sched.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lima_sched.c
-index 5e418ed39..2850f75bb 100644
---- a/drivers/gpu/drm/lima/lima_sched.c
-+++ b/drivers/gpu/drm/lima/lima_sched.c
-@@ -281,7 +281,8 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 	struct lima_dump_chunk *chunk;
- 	struct lima_dump_chunk_pid *pid_chunk;
- 	struct lima_dump_chunk_buffer *buffer_chunk;
--	u32 size, task_size, mem_size;
-+	u64 size;
-+	u32 task_size, mem_size;
- 	int i;
- 	struct iosys_map map;
- 	int ret;
-@@ -308,6 +309,10 @@ static void lima_sched_build_error_task_list(struct lima_sched_task *task)
- 		size += bo->heap_size ? bo->heap_size : lima_bo_size(bo);
- 	}
+On Sat, Dec 19, 2026 at 12:28:57PM +0200, Seke Kazuru wrote:
+> Hi Rob,
+> 
+> Thanks for the reply.
  
-+	if (dev->dump.size + size + sizeof(struct lima_dump_task) +
-+	    sizeof(*et) > INT_MAX)
-+		goto out;
-+
- 	task_size = size + sizeof(struct lima_dump_task);
- 	mem_size = task_size + sizeof(*et);
- 	et = kvmalloc(mem_size, GFP_KERNEL);
--- 
-2.56.1
+Please don't top-post on the Linux kernel mailing lists.
 
+> No. I do not know of production users, and I missed that part of the
+> review. Could you point me to it?
+
+https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/ 
+
+> What I would still raise is that the failure is silent. The new kernel
+> finds linux,kho-fdt, does not find the range, and returns from
+> early_init_dt_check_kho() with no message, so the preserved state is
+> gone and nothing in the log says why. When the KHO compatible strings
+> differ, KHO does say so ("handover FDT ... is incompatible") and
+> disables revival.
+> 
+> If compatibility is not wanted, would a v2 that keeps the new name and
+> only adds a pr_warn() for linux,kho-fdt without linux,kho-bootmem be
+> acceptable?
+
+The renaming series should have bumped compatibility string, that's the
+only fix required.
+ 
+> Thanks,
+> Seke
+> 
+> On Thu, Dec 17, 2026 at 5:02 PM Rob Herring <robh@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 4:22 AM Seke Kazuru <kazuruuni@gmail.com> wrote:
+> > >
+> > > Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
+> > > renamed the /chosen property that carries the KHO boot memory range,
+> > > from "linux,kho-scratch" to "linux,kho-bootmem". The writer
+> > > (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
+> > > together, so a kernel only finds the range when the previous kernel
+> > > uses the same name.
+> > >
+> > > The property is part of the handover between two different kernels.
+> > > A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
+> > > "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
+> > > returns without calling kho_populate(). The new kernel then boots as
+> > > if from a cold boot, and the preserved state is lost without a
+> > > message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
+> > > The KHO and LUO compatible strings are equal in both kernels, so
+> > > nothing refuses the pair. x86 is not affected, since it passes the
+> > > range in setup_data.
+> > >
+> > > The /chosen binding in dt-schema documents "linux,kho-scratch", and
+> > > no released kernel writes "linux,kho-bootmem". Restore the old name in
+> > > both places, with a comment so that the name is not changed again. The
+> > > rest of the rename stays.
+> > >
+> > > Tested on QEMU arm64 (virt) with the liveupdate selftest
+> > > luo_kexec_simple: with this patch the preserved session is retrieved
+> > > after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
+> > > direction retrieves it.
+> > >
+> > > The fault was found with a cross-version live update test harness
+> > > written for an ongoing study. The harness, this patch and its
+> > > changelog were prepared with an AI coding assistant (Claude Code,
+> > > Anthropic) and reviewed by the submitter.
+> >
+> > The incompatibility was discussed during review of the rename and it
+> > was a conscious decision that compatibility was not needed. Are you
+> > saying that was wrong and there's real users in production?
+> >
+> > Rob
+
+-- 
+Sincerely yours,
+Mike.
