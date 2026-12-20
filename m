@@ -1,83 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797799282;
-	b=imRKYujb7em7gzbMj3G1yerysOqfiMAbUZEHn9Etrzt8EEk6L1ycPnUWiQDqttuq1yvV
-	 XCIv6pjrsw5hHffOXdFuO4xavGXiFiI+EGGxAHRQigiBQtzNY0U5v9/2abP69iEsfmthh
-	 LD5nf4lrfQk6E7NiGaQiB6Ne7xEF4lK+VUbmsXkmmZFQLOjmU+K3WsyejfnC9hnltvBN5
-	 zBeNkhmZZ4ZQIcYG+dMD0T/+N3CxV8jEq6jNbAOu13sVNlvBfpwmM1j3NSTLj1jr7+Ykv
-	 Hdg0cZHl39tm39czv3nRzcx/UGg4blOsJAT1UkrVQNhZHj/27z7EU+DhDeKRGK0zlww==
+	t=1797799358;
+	b=FBp3bcQxzrKptFTIGptX4xPbdUJC5t/PWXJgPeZeje5rP4PC8DV9xqHLrY40Ox75OsU8
+	 DxBS5A48gabHO5hBR5gQTyzKO4f/hRFRh6SXfOR1BNVXXBUTGYMfSbOO+2lPSaCEcTnIi
+	 mvvfZcfNU9l/seN3DjEXgNrOOz4oI64b91eKNmTjZ5TmsWK8ZklyLlS1uMPcVanqXILo/
+	 rCMHvF2vF55L0wIhs93U277CocN/EhenhWA0z6m1IWQioudsVU2F1niNdw0YSvIrpeHJt
+	 l2ONMoWfJxJyO+1l31dfwIWwvv7dBj/mnLNwoOvnbhZi5/BVmdIx0wORqAa07DP2VfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797799282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797799358;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=e2Qb0KWXbxESBrGNVjwOPcdFrUQc9EEvEDkEQUaKOU4=;
-	b=MX902B2sYPPDevg+Kcacv1mqrtWAriH7pOxosT5JbQVvXJLUECFWuv08OOGfPZYO9UNk
-	 H0Ji7/qUWndnl36wjroTIYurZflkZDPZ/yH3ohe3B953fnT3R7yrAdDAkUXtGLWBd8t63
-	 yrpEufTjcs/uNRaxfXKxfTylInz1KL17CZZE1Tbq0UqKG5oqF+TpuIVQC1sqOs8OrE7lc
-	 kooYWOPjFnrv2iPhXU+bBW1p6L7Srx3G08sOtejpECLS/QAymMY9FIoPKESMYeXIHbkMd
-	 5FnCU1Sh+1Jk5e3VS7d9UJnO1cF4wWnC1VSEOqLiuJ0K0IaGT8gJ0LzOn63DbVr4y6A==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=KjuZZ0mqvUD/TzjDa5Z6AyeN+5enIa5Mh4cA+Jaw+Lg=;
+	b=10+/O5jML9pJSTp/3yf+T0zCpRf/yrCXXm1aiW7UihRX1iLhTtbGqnytpRzXUxZSh0pC
+	 FtI9dNOUGM96fYxYDP3HJLw8aHAxAZKj5l9tXPo8QVzSUSFzob7j0gTGFot0PG5imb5nI
+	 8Cf2Ow/8t76OKsUHowmpuyk+524P6Bc6IWfwBnPaZcQnUDhFU4jMSQip9b2O3DDFmo8nb
+	 j2TatHRgEAShZ2I1+Jn4v8ch2OprzbRQEazUIrTNiSuiq5mWvb8AFLQR3S4XWwGLUKElH
+	 ZV4MG2iqrNcIrotHpbQu/WelZMH0g/MN/gnD06/xP7TpV0kyG3yKQnE8g7InzDhjllQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvfxtuQW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZkkSre3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2C7B0606A31A;
-	Sun, 20 Dec 2026 20:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE4D606A31A;
+	Sun, 20 Dec 2026 20:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvfxtuQW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0FC041F000D9;
-	Sun, 20 Dec 2026 20:41:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZkkSre3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9BC31F000D9;
+	Sun, 20 Dec 2026 20:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797799281;
-	bh=e2Qb0KWXbxESBrGNVjwOPcdFrUQc9EEvEDkEQUaKOU4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hvfxtuQWPSfprcFFfg8DGDoaGWNLxyorETdbZDbP7h3WyisimsiYCgt8BX85FYnc4
-	 MASybAXdLVXg5UqIj7/LTuoVcNuKPblRCRWbtuZ+F6tnIqHCYr3AHOOKOaZp58aZCQ
-	 YZ8t2PCPp51U/kvaJvTWais8WwiYd2RPv9v0dN0bOLTm8ik4KeGDUPeZ9Phipkwnfj
-	 OI04FiTsFglXWDfK7/bN+L5TMkL62wSkIptQ09RKHPG1ii5USS1uKyWH+mxLfnagw2
-	 xQZrI30kZD5hxPdrIsmEYlPxqlub6fkIxNbyLO7mfXIcn1PrKTvXA4WWgw82ak7IwX
-	 wJ7KdHvVNJk6g==
-Date: Sun, 20 Dec 2026 22:41:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v9 00/15] KEYS: Drop key_type_dead
-Message-ID: <ayg9bRWcHG1dAp7_@kernel.org>
-References: <20261220200308.2963925-1-jarkko@kernel.org>
+	s=k20260515; t=1797799358;
+	bh=KjuZZ0mqvUD/TzjDa5Z6AyeN+5enIa5Mh4cA+Jaw+Lg=;
+	h=Date:From:To:Cc:Subject;
+	b=dZkkSre3yBJ1Vv9Z/jezhi+hdPqwb57Zr/zWQJI8LyQPWJg2uGU6VC3JHaDx4vN8R
+	 V4QOdbHbHl4eq/WH55N5o4C+z4rV0S2CxwyQWF+7x7OmwSh0kkCkVKUJDDmbPY8ri6
+	 OEwYzbw970e8y1hrBoOEce0aFnjAy+2zB+DvJoX3rvpXDTztYndEzmku5rAj92ZUsf
+	 fRZCh4BT7QWXPo03lOXQ2dH+Za6E2lc+t7l+nEXUPmK4E1MmRzXl5OyaWiPnY3K7NA
+	 8SBoDHAaRzrv/q37zoPCCEaREsedx9FLGE1/dZdnm6e0kR4VuPl3vZqe73Uc60GibL
+	 9lmNrUj9uzWOg==
+Date: Sun, 20 Dec 2026 12:42:32 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-fscrypt@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>, David Sterba <dsterba@suse.com>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Tal Zussman <tz2294@columbia.edu>, Thorsten Blum <blum@kernel.org>
+Subject: [GIT PULL] fscrypt updates for 7.5
+Message-ID: <20261220204232.GD9722@quark>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,22 +60,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220200308.2963925-1-jarkko@kernel.org>
 
-On Sun, Dec 20, 2026 at 10:02:53PM +0200, Jarkko Sakkinen wrote:
-> When a module unregisters a key type, the garbage collector makes several
-> passes over the serial tree to find live keys of that type, change their
-> type to key_type_dead and destroy their payloads.
-> 
-> Let keys and keyring restrictions pin the module that provides their key
-> type. This removes the need for key_type_dead. While a key or restriction
-> pins the module, rmmod fails.
-> 
-> Release cached keys before module unload. Where keys can outlive their
-> users, move the key type into a separate module so that the keys do not
-> pin the client module.
+The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
 
-I'll do v10 to fix the remaining Sashiko issues for this but after that
-at least two week break.
+  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
 
-Br, Jarkko
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/fs/fscrypt/linux.git tags/fscrypt-for-linus
+
+for you to fetch changes up to 48dea64bd9503746bf030628c4720b777d9abf14:
+
+  fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr() (2026-12-06 19:15:55 -0800)
+
+----------------------------------------------------------------
+
+- Forbid setting an encryption policy on immutable or append-only
+  directories
+
+- Fix a bug where the key quota could be temporarily double-charged
+
+- Fix a bug where the "test_dummy_encryption=v1" mount option could
+  cause a casefolded directory to inherit a v1 encryption policy
+
+- Many cleanups including adding defensive checks, removing unused
+  code, adding a helper macro, and updating outdated comments
+
+----------------------------------------------------------------
+Eric Biggers (7):
+      fscrypt: Remove extra newlines from log messages
+      fscrypt: Clean up outdated and incorrect comments
+      fscrypt: Defensively clear dangling crypto_buf pointer
+      fscrypt: Defensively check max_len in fscrypt_prepare_symlink()
+      fscrypt: Don't allow test_dummy_encryption to create v1 casefolded dirs
+      fscrypt: Avoid temporarily double-charging the key quota
+      fscrypt: Defensively check oname->len in fscrypt_fname_disk_to_usr()
+
+Suyuan Wang (1):
+      fscrypt: Don't set a policy on immutable or append-only directories
+
+Tal Zussman (2):
+      fscrypt: remove fscrypt_pagecache_page()
+      fscrypt: remove fscrypt_is_bounce_page()
+
+Thorsten Blum (4):
+      fscrypt: Add FSTR() helper macro
+      btrfs: Use FSTR() for the "default" name
+      f2fs: Use FSTR() in f2fs_do_make_empty_dir()
+      ubifs: Use FSTR() in ubifs_xattr_{set,get,remove}()
+
+ Documentation/filesystems/fscrypt.rst |  2 +-
+ fs/btrfs/inode.c                      |  3 +-
+ fs/btrfs/ioctl.c                      |  3 +-
+ fs/btrfs/super.c                      |  3 +-
+ fs/crypto/block.c                     | 12 +++---
+ fs/crypto/crypto.c                    | 34 ++++++----------
+ fs/crypto/fname.c                     | 33 +++++++++-------
+ fs/crypto/fscrypt_private.h           | 26 ++++++-------
+ fs/crypto/hooks.c                     |  4 +-
+ fs/crypto/keyring.c                   | 30 ++++++++------
+ fs/crypto/keysetup.c                  | 30 ++++++++++----
+ fs/crypto/keysetup_v1.c               |  4 +-
+ fs/crypto/policy.c                    | 32 +++++++--------
+ fs/f2fs/dir.c                         |  7 +---
+ fs/ubifs/xattr.c                      |  6 +--
+ include/linux/fscrypt.h               | 73 ++++++++++++-----------------------
+ 16 files changed, 140 insertions(+), 162 deletions(-)
