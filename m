@@ -1,65 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780303;
-	b=DqWiJGW8m3iSLD0w2Sx0F7azITksUJeOdGC5CghFtY6VcaJamxrfqoPqfJpb9snlDlEM
-	 SuWvMuh8sKtCthHgydKEJ+EYVUNNJvsGPrJQd9hNq0/AFjW+t7MlaI9bEebetHUFPerSy
-	 rpmURtBRvDidA3Gx95CNbgefS9Lzt0iRCppBzqKxWv9JwnP4QAQ0VTtzg9QdeyoXcoTUR
-	 bnAxKcIAS0H9dpW0kXugbDFwDm5KuUCWfKF/W1cK4aWs/dguAftbL6WoQzAcQfM8AIgSC
-	 ng7r1UNUDZwynbyWDz2M/l3fVY7z2uC+XF5soqVSJtHxu23DcZNpbYExci9bygW1fLA==
+	t=1797780365;
+	b=2jGLUgN9W4pH0HC0XSXyHTy5356rUwzpQ0IM0nmEHt2b2rK0L1eYbRIlm+LPOP4iKWZs
+	 HO6/vA5ovp4XSlRWCUshZamuIXp33/ruPWFEuGZVBEvxWMtzhsINwiRpnptNIcmpBGTLh
+	 nHBSAdsZyCwolJgFDDRCLenBKJZAs++waJdjHyBckYgke/65jRz26vubcwIbqGubvafv6
+	 9rosCox0i8WgmQh0bEtCwKXY40klFcZwxzUiytITIx8yK101aanP3hvV3pYVUSRDPA/SU
+	 pUdYfBXD2yFs96F41fF9dpWGW0qUdXEItsHQyNsGJ6hiam/dojRHydASd2J0nFyNmqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780365;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
-	b=X3ymkA8yQ2z6DsO+ZiTssN8sqUTvL2ywCnAJyaTEHuDFdb6atA0Re4jXglo70viJtiYk
-	 qysj6bEVaJflHn6XBDBWDAvikE68SLBJtE67FUg6z5o+3t4JyihuuPPTy21CEqWJmA1FN
-	 F1qNRLAiX277Hz2RuDCrNE6cP2oc/ARB9MFf992zcOMxSLWBBkLc0mAwSl409zMhFQBt6
-	 lUf1b/vbp241PbwFPr1FtVrbnYj6BxEsBijPZRMmtNnzQCNPbMgG0JQIBbtR553/8xAFc
-	 texBBlupyijEmtgNqzj/lN5PhY7oaFzvh5442969nvnxtV6JluCmQ0t/AOxfBPGvN3Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=v4FhK8EOpppwigDpAhHrEmxbTzvFCK8EeycNZcs+20Y=;
+	b=1qHzxyJwYM0ridkwx40Sr5e5y7xMsonv4TE283YSY1UZeOsYVsGa4NDjgIDbu8oit3vg
+	 +u8GsvGLmINusoY7OJA1shCtq/yBNj88z/Lv46mpeTpb1+TUSdImvGSQ1SAKRfJYXRcH6
+	 W8mt3CmL5P+bQPVeXY6q1CVlqrBtb90L0pKR70QyPuRPkHgkDjUI8CH5I9j50A0VnpMzv
+	 J7+raoFBbxZCqQdx8wTRmaHk0YuNIPM+oOnK9OPKkhtu1/TfL3hvg8T/TPe7hSe2oIjm8
+	 JikJnM2CdMoUwcjgIjJV0/sJxYczAgn3MrwPS+2lRkU3T4xrwBqmjE0bwGgk+uYlsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ft3KW70f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FD9606A31A;
-	Sun, 20 Dec 2026 15:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BD5606A31A;
+	Sun, 20 Dec 2026 15:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3581F000DB;
-	Sun, 20 Dec 2026 15:25:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780303;
-	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Su2Ss+pmPXVd8sC5N7CStebHSV2BdQBcmrlCFFGUaaUleYT114U0NsxNsTPEAUmbr
-	 AfsiLTntsjvnV7k8IkZHeqdsEq6C6Py1UG15jFZVoT+EohIlMQIMBJ+fdVTANLZhFv
-	 jFnEjO17DPLVYdOA2aeWhO5OJJFSEVmRw1sc7Z6cPnsFZDJZB0BI08HXDk4wEHUuxd
-	 4ePZQGQpjvrV5IcZhRgdjqFeM8pALe9k0sJpVU2QfNc6xqM3g90qupy5nRh0uDjh7U
-	 uczIrWRFAtazydMFjGMNlEk7Xv2VJmfbWdQV7LQ6wQ763OUi7B4+/if0jEROpdh2VC
-	 1neTZXw19LJGA==
-Date: Sun, 20 Dec 2026 07:25:01 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- richardcochran@gmail.com, linux@armlinux.org.uk, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-kernel@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org,
- bcm-kernel-feedback-list@broadcom.com, bpf@vger.kernel.org,
- horms@kernel.org, florian.fainelli@broadcom.com, quic_abchauha@quicinc.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com
-Subject: Re: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to
- build system
-Message-ID: <20261220072501.2933696a@kernel.org>
-In-Reply-To: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
-References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
-	<20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ft3KW70f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC211F000DA;
+	Sun, 20 Dec 2026 15:26:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797780365;
+	bh=v4FhK8EOpppwigDpAhHrEmxbTzvFCK8EeycNZcs+20Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ft3KW70fYhBc7Z9iFlsnhcc3Lsa0LAkYw0XuGcLGA952wxOyCT4ek9MRpAbsVbhlg
+	 WqoGYqFlucoZiinIJaIJasQOYnSrnPEVX8Kd4PwAq6hKFibLkdOq3WvIL0LVzudNRC
+	 ov/cwQ3brVnOQw5Nyw5CeMFGq7uB1I9poOPRkKG8=
+Date: Sun, 20 Dec 2026 16:25:58 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Athanasius <link@miggy.org>
+Cc: linux-kernel <linux-kernel@vger.kernel.org>, stable@vger.kernel.org,
+	Eric Dumazet <edumazet@google.com>
+Subject: Re: 6.18.69 - ICMP ping often not working
+Message-ID: <2026122023-backward-repent-c736@gregkh>
+References: <ayfMlkuF8_AEwBTu@fysh.org>
+ <ayfTFa3GoLvawX9Q@fysh.org>
+ <ayfmTFw25UJr8kmh@fysh.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,14 +55,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayfmTFw25UJr8kmh@fysh.org>
 
-On Thu, 17 Dec 2026 17:56:00 -0800 Jitendra Vegiraju wrote:
-> +config DWMAC_BRCM
+On Sun, Dec 20, 2026 at 02:29:32PM +0000, Athanasius wrote:
+> On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
+> > On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
+> > >   I'm not currently subscribed to either list, so please CC.
+> > > 
+> > >   I rebooted a KVM host and its guests to 6.18.69 this morning.
+> > > 
+> > >   icinga2, running in one of the guests started complaining it couldn't
+> > > ping various hosts, both remote and local.   Initially this appeared to
+> > > only affect ICMPv6, but then IPv4 as also affected.
+> > 
+> >   Initial testing with 6.18.68 shows the problem is not present.
+> 
+>   Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
+> 
+>   NB: Sometimes I got a *single* icmpv6 reply come through at the start
+> of a ping then nothing more.  Also, the VM I used to quickly smoke test
+> each bisection (because it's none user facing) occasionally couldn't
+> ping an RFC 1918 IPv4 address *on itself*.
+> 
+>   I'm going to run up a modified 6.18.69 without the above patch now to
+> double-check.
 
-We are wrapping up the 7.5 release, I'd prefer not to add new kconfig
-symbols this late. Please repost in the second week of Jan (once
-net-next reopens)
--- 
-pw-bot: defer
+If you could verify that a revert of this fixes the issue, please let us
+know.
+
+I swore I saw another report of this, but can't find it anywhere...
+
+thanks,
+
+greg k-h
