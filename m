@@ -1,87 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797789302;
-	b=AHTuJlQYwLBAKfXWIFr9e015pKy3KQiOMe4a9F2JA/CY01UUatfoncBJEAQog4LtN/15
-	 ClMHOi2KbG2RZecpQ5WToy5cY48jauaJEScN2uHrbaEtLC2C3Hp+S5DkqM7/fonAeuh0k
-	 wAy4tFkS+c3Chb7Pjn4gkETlGRZwtmbNmr0Dl+nHAK3IW7eQ3tuNkeuLxff5cY+/T4QiO
-	 n26dEm+vG/OqQ+bG8nsw0MYHb5AUbkT+A+Ma001zeP/V80n3vjWKO1pQ4qK1zjZd+X+hy
-	 1SRr0A471FtjreqQlgU33OCWpp9BgEiNndaB5r5bn0tpiZ63wkT20eqy+oHlAhWCPqA==
+	b=Rzivgt2S9sdR6ZjhRnA69S87NQWWsLg8hJFlstnTySZMCUFy1p72nPqNHsobzfzgwx5S
+	 H4xaRXwqg+I9SWQ47F0u/jOH/sb4bVrJZb6ELDmxQ8TlwydXo76U+EjaSnbmPxdxzM8M+
+	 xNbS49Acasy3zVqORDoyAao5kdjisrR83BWcPsQbg352dwFuzrv3kpwBIyl4++Pj+qMRJ
+	 gb6qVOnCq/66oNy4XfsBaT3BL2zov5httPYypsg5OVnlNzajAytY7b404Uk+UuBKSj5YW
+	 bOmFhn7nIZXGa3/JpyU0bWkHr1HfIal4mPMiNHbGRCUXslMVeNNRxNKWN0tyYgBuR3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797789302;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hxZZjdPWLfPKVMoJfSk/kkt0zNoMukZEucJMU6nsTcU=;
-	b=exqqLj6wZ9fGJBneW406LvTSfK4Ei5uY8puoxb1cdHOK1TfhdX5AgqVWKdK5Yq1l26/X
-	 SAvPl1dbAuBK2MICBxka6i4oYxk7y1lOkpKuI+zyocnBtMuNxKPL4Qm9qTuf4qKc3uWsK
-	 kAP1KejQygJzXZ1zhqwyj1JWTPlt31wGhnCOmz+sr4mNPs+dxZencCX5lzU+UkG8ZiKQy
-	 6wXr5mcrVhcGyauzMx9GtcC+aJZpbSA+UTR/Bw14nbMQqmKAfDZP/cvs3QJ24m6VTn1oG
-	 7h0NgqzuUAEwAXKPJD3uqf8l2c0MWDYtsmbQYi2Pf9wTNERL17S+UmE/2mkqTjE42cg==
+	 X-Original-From:Reply-To;
+	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
+	b=QN3gnqS3ofQ7J3lThiS5CuyL48/FjrK8K6pO6hK89Sn3lkeshR1XKyavJtXGHGAGQbze
+	 uvIh1cFYjTVErTjqzYLCFtOchx2DauOGIs+ierYHxfAaPVVKK/yMK6Y7hmXagbHUZOnP/
+	 DaD5bxQQo5Qown5DRsllXpTkyLKD1r1AalaLgQuYYZTIU36IMyWCiiM+eIL3XFHXnjwnw
+	 Y38b7MaWxGNyJ8sxfoOj+PudP/aLrXuklfzbSK4yY5AcfwTa5yFuPwa5zh8vrXw3fYebm
+	 aggEJ6q6ZBpv+KLwiIUIs8BjOz9Ip+dwF2YqXxdKKCIkANC4MotSVXnj+MMc62yncBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBVjJdZ8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT9pAnK1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39ACB606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EF8606A33C;
 	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBVjJdZ8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT9pAnK1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797789302;
-	b=Vw0xn0TcWrJ/LDjaWTfE5BJn5c1pcmGJN2f9wyfU59O7VjSBNeHAotzVt/g1H5z8kolh
-	 ydIP/XlHxZXN23nmX8QrtX9YJp2ewz6hV7EnyJv+OVczIyixOCSDsnI/O9Kgis0AJb+bE
-	 ATNh66UWy2dPl7qCmgjvBpuDnCigkAQxJSyYTwF3vliEBK2suLBEQlIXIJbe950xrq2V4
-	 w4zaTMQGhu9g0yxdBg8XJ5AMA8rdhKkPWuw3lmApNyd0M45hWN2l1jeEchcaJ5o3+4ZGc
-	 alS1Rer0ElafAmz6QCVRyUOMWpts5aTBNhAePK5GiYsD1mdmc++cb+ym62+9dL81f5w==
+	b=FCzzJ/QwtbpPAU0kLmdzFODAIncHcplcoyylPTjF9saqnhjasDIF2moI8fWs8UX5NdkD
+	 JSgXLL1EfML7xPGe/OfP2PC4Hs5mXX8279g0dyeFhDSOOEQILAUJCpjNleAQkTDZYBns5
+	 RpSMUey3Sc5OoA5uwF95rQOf8V2Kn/O9HKORZKUPz5pXuMgDf8d77HSt2lEU6PTwu3V9/
+	 CVl7Qkkj3bf5AlI8h4Vrvt68GGjkq7uEkwTjgPLz7eDDSLnCJ6GLrf5+O1hitMOHFnPMM
+	 2O/iT1XGDTQoTZRH1h+LrEaM1tPJf5bximOgM1JMrRkpKLxaLjlb4J1L8Ww4qvkH4Xw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797789302;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hxZZjdPWLfPKVMoJfSk/kkt0zNoMukZEucJMU6nsTcU=;
-	b=jb+yKfaWmlXan5ws+kDoG+REdovYrqOWlMkJutVT+YuiPz8BSfUSq+yZ6dHMVrIdDIPf
-	 ySYfnPE73jPXlaHCA15JJMeBrS9+72+Qhzc+lcWtq7vEQrlaOP2q90pQiQ6Pt9Qg8NIRP
-	 F+4X1y7B6XrPUHBopYLjesSRzgq9q14BEW+Qn76GDYtE0UYcOB5k949SWnyBx7GCcLJfV
-	 BFnCPnQ7A8nuOepNmAcJXYniWkCOOgg3YoLZAgZncLG4FXrT9e2EqnUOqPiI5oQUpNaOJ
-	 HlyWo3Ffq6nJ+/yrR5qg8bzvyni7mfbv8p+4TRuBxV6lHQ//Rir1UQ6ajOeOsq+zEJw==
+	 X-Original-From:Reply-To;
+	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
+	b=mLxO5oNM72r4ev7sWoL16ulczn/GDgnLlO3Lv1Xmh7M+wT0jGnV1jbj8btYc0h51/z+p
+	 8lhaGooYuHksEd44mpQOC7DH+Uk41YW8ps19owPctkhRGfMPk1IbQd/mYQk+EMqd16RbH
+	 aiJDgLM+K9yVHiCR3fNr5w5jg1cbmSuy8H5PuKV1j3DVW4QDvl0Yo9cSqWKYy7oR2rnfT
+	 lhKanehHNDgUlrrwg3BfVLpt1BpptP3ul/eB13VrfLcZqPfH4VoMVpTM4LvM4Fk1q8ox7
+	 IfjT9VqCixjAri23SeVPPy+AhZ4R1SWnfJjaisl+1NgXcOZvf5dizTCc90tt+RJxRUA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3AE381F000DA;
-	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1552B1F000DD;
+	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797789301;
-	bh=hxZZjdPWLfPKVMoJfSk/kkt0zNoMukZEucJMU6nsTcU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=HBVjJdZ8LHtu9GMhLCyCXEDzuDqU6ROMjz6Fwy1T7P2zHXkI6qR9SV352otNRWXSi
-	 QBYs3rhoMEuK0M1Fxt5u5f4IvZ8KDIiqumj4uKg8fz7nPZ1sUOpGXGIKq0f3oRMq01
-	 pzaOBpnRS0uEr3nx8Kf3JtKpTzUoWkAZqor619+qF9huwTX2vbRJVoCbbHN2pTtz8i
-	 GWWq/WAU915EtC3tqGxHaT34uqmF/xnE0/zMLjDri6sNlh59JBjbf3PVso4pgeSbjG
-	 CIj1i8yncHBg2lev3c1JSDCbixisQNqP0x7DCWK6PrIxLIZDY0m/2WH27fTRTCM9Hd
-	 EXfi5OzVjG4ZQ==
+	s=k20260515; t=1797789302;
+	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=KT9pAnK1vHERA7XGTI/TGqWrzsm/IEX2LmnOLS1LK4SrIjiEyQA6orY+ZG93VvAp3
+	 7wSjuaizP12IWOI9Uzf1R/DALhrFJiXBqyCZgrOduihpIRW+UHBEmgaSlkSXH9afZf
+	 yGB5z7l6U8VkK1HtgacTJcn4TQWyTS5gsStiSv//2AS70SSkWuMSzqApvnSA29s0dg
+	 Ac72ftLEKvp/WLaFNv3RJ4mtDjgUWlBZI6RjbFlN2ewUVl/9L+Q/puxH6QBYxAumwU
+	 s1yHYcNfd3R6mrduXxpWejJ0pzw5qLeXRG0I/Cw553kFXrGKhEhniAHSTZdt6Kkddo
+	 2mfV4EIXobD+g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B978A55D6A;
-	Sun, 20 Dec 2026 17:55:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 949FB55D77;
+	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: [PATCH v3 1/2] media: i2c: ov13b10: implement get_selection pad op
-Date: Mon, 21 Dec 2026 01:55:00 +0800
-Message-Id: <20261220-ov13b10-ov8856-get-selection-v3-1-4ac935296ce1@gmail.com>
-In-Reply-To: <20261220-ov13b10-ov8856-get-selection-v3-0-4ac935296ce1@gmail.com>
-References: <20261220-ov13b10-ov8856-get-selection-v3-0-4ac935296ce1@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
+ Markus Elfring <Markus.Elfring@web.de>, 
+ Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v3 0/2] misc: fastrpc: fix Audio PD remote heap allocation
+ and warm reboot
+Date: Mon, 21 Dec 2026 01:55:01 +0800
+Message-Id: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
 X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,243 +95,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789299; l=7322;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789301; l=5083;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=MMonhdTP+yJ7qi/MMmL7J5Vsb+uRSy8VDW5qRBxXmV4=;
- b=XY48Kg98mkr25txbDlSqxDWcfrZoJ1H5xGfLZj9BtorgAAoU6iE/R4IDBQ2Mydoc/jQ0Ojg14
- QK0pInI1mFMBbsxhebreaPqTSrhyTXoMpW2HZo2vjWgAtzS7JDWY4qb
+ bh=vSbBUufp54DxjqXUU4ghdxZYM1i8YnXsCxPe2SO0kvg=;
+ b=pEYlrBUaqCWepA9bAvTys9vsc3fMX6zI5T/1xWJkC6ZWQDGrSKdTuQfhpKKzcxADm5Ad858Kk
+ xpCHXbRuqB+AT15J3+wKjyObOAhmCNOLlbzoMW0QQAIyF8pgdDv/oz3
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
  with auth_id=1923
 X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
 Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
+memory for Audio PD in probe"), the FastRPC driver assigns the Audio PD
+reserved-memory region to the DSP during rpmsg probe without allocating
+it from the device's CMA pool.  For reusable shared-dma-pool regions
+backed by CMA, the pages remain in the buddy allocator as MIGRATE_CMA
+while the DSP owns them; any HLOS access through CMA, dma-heap or page
+migration then touches XPU-protected memory and can hard-lock a CPU.
 
-Implement the V4L2 subdev get_selection pad operation for the OV13B10
-sensor, reporting V4L2_SEL_TGT_NATIVE_SIZE, V4L2_SEL_TGT_CROP_BOUNDS,
-V4L2_SEL_TGT_CROP_DEFAULT and per-mode V4L2_SEL_TGT_CROP for both active
-and try states.
+Patch 1 handles reusable CMA regions for ADSP_DOMAIN_ID channels: when
+the channel's DT memory-region carries the "reusable" property, probe
+requires devm_of_reserved_mem_device_init() to succeed, allocates and
+zeroes the entire region with dma_alloc_coherent() before calling
+qcom_scm_assign_mem(), and verifies that the returned DMA address
+matches the reserved-memory range.  The region and coherent pointer are
+cached for ADSP_DOMAIN_ID only after SCM assignment succeeds and
+released on probe errors and remove.  no-map regions (including
+non-power-of-two shared-dma-pool regions) and SDSP channels are left
+untouched.  Reads of remote_heap_addr/remote_heap_size in
+fastrpc_init_create_static_process() are guarded under cctx->lock.
 
-The native size is the full 4240x3152 pixel array and the default crop
-bounds are the 4208x3120 active area starting at (16, 16).  Each mode's
-crop rectangle is derived from that mode's sensor window registers
-(0x3800..0x3814) in native array coordinates.  Initialize the try crop
-in ov13b10_open() and update it on V4L2_SUBDEV_FORMAT_TRY in
-ov13b10_set_pad_format().
+Patch 2 handles warm reboot: driver remove does not run during reboot,
+so a probe-time SCM assignment stays in place if the Audio PD never
+received the heap.  A reboot notifier registered only for ADSP_DOMAIN_ID
+channels with a cached remote heap returns the unused region to HLOS and
+frees the coherent CMA allocation.  A monotonic remote_heap_sent latch
+(placed in the existing padding after audio_init_mem) ensures that an
+invoke failure after delivering the address cannot cause reboot to
+revoke XPU permissions from a live Audio PD, and cctx->lock serializes
+reboot against concurrent static-process initialization.
 
-Without get_selection, libcamera logs ENOTTY for targets 2/1/0
-(CROP_BOUNDS, CROP_DEFAULT, CROP) and falls back to guessed pixel array
-dimensions.
+Base: char-misc-linus at <0c2bc7e77f8a46125d6da37a048612fe7dd4be24>.
 
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
----
+Compatibility with char-misc-next: commit 5bdab8e3f765 ("misc: fastrpc:
+map ADSP remote heap into remoteproc IOMMU domain") adds an IOMMU
+mapping path and fastrpc_remote_heap_release(), and later char-misc-next
+commits replace of_platform_populate() in probe, so this series does not
+apply textually on top of char-misc-next.  When rebased, the
+dma_alloc_coherent() allocation must happen before
+fastrpc_remote_heap_map() as well, and the buffer must be freed after
+fastrpc_remote_heap_release().
+
+Compile-tested with CONFIG_QCOM_FASTRPC=m and W=1 on arm64 (clang) and
+x86_64 (gcc), with CONFIG_DMA_CMA enabled and disabled, both after patch
+1 alone and with the full series applied.
+
+The corresponding downstream fix was tested on Xiaomi Mi Pad 5 Pro
+(xiaomi-elish, SM8250, CSOT panel) with Linux 7.3.8:
+- Before the fix, accessing the 8 MiB reusable CMA adsp-rpc-remote-heap
+  region hung CPUs; bisect narrowed it to commit 9e47ad9c562e.
+- With the fix, the 8 MiB region at 0xff800000 is allocated from the
+  reusable CMA pool with zero allocation failures and clean stress runs.
+- Consecutive warm reboots succeeded cleanly (tested both with lockup
+  detectors/netconsole enabled and with default boot parameters).
+
 Changes in v3:
-- Updated ov13b10_get_selection() to accept the new
-  const struct v4l2_subdev_client_info *ci parameter in
-  media-committers.git next, fixing the build error reported by kernel
-  test robot.
-- v2: https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-0-c137ffb247a5@gmail.com/
+- Addressed cross-SoC and race issues flagged by Sashiko AI review on v2:
+  - Restricted full-region allocation, caching, teardown and reboot
+    notifier registration strictly to ADSP_DOMAIN_ID channels, and
+    restricted coherent DMA allocation strictly to DT "reusable" CMA
+    regions (avoiding non-power-of-two no-map shared-dma-pool failures
+    and leaving SDSP sid == 0 pools and shared VMIDs untouched).
+  - Fail probe instead of SCM-assigning free CMA pages when
+    devm_of_reserved_mem_device_init() fails on a reusable ADSP region.
+  - Switched from dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) to
+    dma_alloc_coherent()/dma_free_coherent() so CMA pages are zeroed
+    before crossing the VMID boundary.
+  - Guarded all remote_heap_addr/remote_heap_size reads in
+    fastrpc_init_create_static_process() under cctx->lock, and added a
+    monotonic remote_heap_sent latch (in existing padding, 0 extra bytes)
+    to close the audio_init_mem reset/reboot race.
+- Adopted scoped_guard(spinlock_irqsave, &cctx->lock) as suggested by
+  Markus Elfring.
+- v2:
+  https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
 
 Changes in v2:
-- Rebased onto media-committers.git next at
-  <fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa> as requested by the media CI
-  robot.
-- Resent without mail-client line wrapping; no functional changes from v1.
-- v1: https://lore.kernel.org/r/CAJ5MVFJB=-uNBm2gErKXbzoZgoEpFV14bJtzFVdc+F=o8RUSAA@mail.gmail.com/
+- Resent without mail-client line wrapping; addressed Greg's v1 review
+  comments (removed redundant bool and all #ifdefs, kept Fixes tags on a
+  single unbroken line).
+- v1:
+  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
 
- drivers/media/i2c/ov13b10.c | 92 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 91 insertions(+), 1 deletion(-)
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 
-diff --git a/drivers/media/i2c/ov13b10.c b/drivers/media/i2c/ov13b10.c
-index 59e94b2..64d4d4d 100644
---- a/drivers/media/i2c/ov13b10.c
-+++ b/drivers/media/i2c/ov13b10.c
-@@ -81,6 +81,14 @@
- /* Vertical Window Offset */
- #define OV13B10_REG_V_WIN_OFFSET	0x3813
- 
-+/* Pixel array geometry (full 4240x3152 array, 4208x3120 active area) */
-+#define OV13B10_NATIVE_WIDTH		4240
-+#define OV13B10_NATIVE_HEIGHT		3152
-+#define OV13B10_PIXEL_ARRAY_LEFT	16
-+#define OV13B10_PIXEL_ARRAY_TOP		16
-+#define OV13B10_PIXEL_ARRAY_WIDTH	4208
-+#define OV13B10_PIXEL_ARRAY_HEIGHT	3120
-+
- struct ov13b10_reg {
- 	u16 address;
- 	u8 val;
-@@ -116,6 +124,9 @@ struct ov13b10_mode {
- 	/* Pixels per line in current mode */
- 	u32 ppl;
- 
-+	/* Analog crop rectangle in native array coordinates */
-+	struct v4l2_rect crop;
-+
- 	/* Default register values */
- 	struct ov13b10_reg_list reg_list;
- };
-@@ -615,6 +626,12 @@ static const struct ov13b10_mode supported_4_lanes_modes[] = {
- 		.vts_def = OV13B10_VTS_30FPS,
- 		.vts_min = OV13B10_VTS_30FPS,
- 		.ppl = 4704,
-+		.crop = {
-+			.left = 16,
-+			.top = 16,
-+			.width = 4208,
-+			.height = 3120,
-+		},
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(mode_4208x3120_regs),
- 			.regs = mode_4208x3120_regs,
-@@ -627,6 +644,12 @@ static const struct ov13b10_mode supported_4_lanes_modes[] = {
- 		.vts_def = OV13B10_VTS_30FPS,
- 		.vts_min = OV13B10_VTS_30FPS,
- 		.ppl = 4704,
-+		.crop = {
-+			.left = 40,
-+			.top = 16,
-+			.width = 4160,
-+			.height = 3120,
-+		},
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(mode_4160x3120_regs),
- 			.regs = mode_4160x3120_regs,
-@@ -639,6 +662,12 @@ static const struct ov13b10_mode supported_4_lanes_modes[] = {
- 		.vts_def = OV13B10_VTS_30FPS,
- 		.vts_min = OV13B10_VTS_30FPS,
- 		.ppl = 4704,
-+		.crop = {
-+			.left = 40,
-+			.top = 406,
-+			.width = 4160,
-+			.height = 2340,
-+		},
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(mode_4160x2340_regs),
- 			.regs = mode_4160x2340_regs,
-@@ -651,6 +680,12 @@ static const struct ov13b10_mode supported_4_lanes_modes[] = {
- 		.vts_def = OV13B10_VTS_60FPS,
- 		.vts_min = OV13B10_VTS_60FPS,
- 		.ppl = 4704,
-+		.crop = {
-+			.left = 16,
-+			.top = 16,
-+			.width = 4208,
-+			.height = 3120,
-+		},
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(mode_2104x1560_regs),
- 			.regs = mode_2104x1560_regs,
-@@ -663,6 +698,12 @@ static const struct ov13b10_mode supported_4_lanes_modes[] = {
- 		.vts_def = OV13B10_VTS_60FPS,
- 		.vts_min = OV13B10_VTS_60FPS,
- 		.ppl = 4704,
-+		.crop = {
-+			.left = 40,
-+			.top = 406,
-+			.width = 4160,
-+			.height = 2340,
-+		},
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(mode_2080x1170_regs),
- 			.regs = mode_2080x1170_regs,
-@@ -676,6 +717,12 @@ static const struct ov13b10_mode supported_4_lanes_modes[] = {
- 		.vts_min = OV13B10_VTS_120FPS,
- 		.link_freq_index = OV13B10_LINK_FREQ_INDEX_0,
- 		.ppl = 4664,
-+		.crop = {
-+			.left = 754,
-+			.top = 854,
-+			.width = 2728,
-+			.height = 1536,
-+		},
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(mode_1364x768_120fps_regs),
- 			.regs = mode_1364x768_120fps_regs,
-@@ -692,6 +739,12 @@ static const struct ov13b10_mode supported_2_lanes_modes[] = {
- 		.vts_min = OV13B10_VTS_60FPS,
- 		.link_freq_index = OV13B10_LINK_FREQ_INDEX_0,
- 		.ppl = 2352,
-+		.crop = {
-+			.left = 16,
-+			.top = 16,
-+			.width = 4208,
-+			.height = 3120,
-+		},
- 		.reg_list = {
- 			.num_of_regs =
- 				ARRAY_SIZE(mode_2lanes_2104x1560_60fps_regs),
-@@ -854,7 +907,7 @@ static int ov13b10_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
- 	try_fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
- 	try_fmt->field = V4L2_FIELD_NONE;
- 
--	/* No crop or compose */
-+	*v4l2_subdev_state_get_crop(fh->state, 0) = default_mode->crop;
- 	mutex_unlock(&ov13b->mutex);
- 
- 	return 0;
-@@ -1146,6 +1199,7 @@ ov13b10_set_pad_format(struct v4l2_subdev *sd,
- 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
- 		framefmt = v4l2_subdev_state_get_format(sd_state, fmt->pad);
- 		*framefmt = fmt->format;
-+		*v4l2_subdev_state_get_crop(sd_state, fmt->pad) = mode->crop;
- 	} else {
- 		ov13b->cur_mode = mode;
- 		__v4l2_ctrl_s_ctrl(ov13b->link_freq, mode->link_freq_index);
-@@ -1171,6 +1225,41 @@ ov13b10_set_pad_format(struct v4l2_subdev *sd,
- 	return 0;
- }
- 
-+static int ov13b10_get_selection(struct v4l2_subdev *sd,
-+				 const struct v4l2_subdev_client_info *ci,
-+				 struct v4l2_subdev_state *sd_state,
-+				 struct v4l2_subdev_selection *sel)
-+{
-+	struct ov13b10 *ov13b = to_ov13b10(sd);
-+
-+	switch (sel->target) {
-+	case V4L2_SEL_TGT_CROP:
-+		mutex_lock(&ov13b->mutex);
-+		if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
-+			sel->r = *v4l2_subdev_state_get_crop(sd_state,
-+							     sel->pad);
-+		else
-+			sel->r = ov13b->cur_mode->crop;
-+		mutex_unlock(&ov13b->mutex);
-+		return 0;
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
-+		sel->r.left = 0;
-+		sel->r.top = 0;
-+		sel->r.width = OV13B10_NATIVE_WIDTH;
-+		sel->r.height = OV13B10_NATIVE_HEIGHT;
-+		return 0;
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+		sel->r.left = OV13B10_PIXEL_ARRAY_LEFT;
-+		sel->r.top = OV13B10_PIXEL_ARRAY_TOP;
-+		sel->r.width = OV13B10_PIXEL_ARRAY_WIDTH;
-+		sel->r.height = OV13B10_PIXEL_ARRAY_HEIGHT;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
- /* Verify chip ID */
- static int ov13b10_identify_module(struct ov13b10 *ov13b)
- {
-@@ -1343,6 +1432,7 @@ static const struct v4l2_subdev_pad_ops ov13b10_pad_ops = {
- 	.enum_mbus_code = ov13b10_enum_mbus_code,
- 	.get_fmt = ov13b10_get_pad_format,
- 	.set_fmt = ov13b10_set_pad_format,
-+	.get_selection = ov13b10_get_selection,
- 	.enum_frame_size = ov13b10_enum_frame_size,
- };
- 
+Jialin Yang (2):
+  misc: fastrpc: allocate reusable CMA heap before SCM assign
+  misc: fastrpc: release unused remote heap on reboot
+
+ drivers/misc/fastrpc.c | 250 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 193 insertions(+), 57 deletions(-)
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 2.56.1
 
