@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735967;
-	b=0G1QPTLYE7hxPaATm8p2OudfntJ6iuuNNOCeco5O6dWSp09TvWLTWsih+WbkIrTlcoPE
-	 89+XacgTsu/KSvJDG5jFAXGei5YwPjcoKeN9120xJa5hE7hS838oWKDIqyBORfGj7cci5
-	 PDCAHKdAOdsC/m2tTGm77vchrrwbLZD3PxOVnyMZ2nFRHPgP5ms48CARjw9Sr+q4nL0RI
-	 iYWQXca9BZMbDY2qS7MB9ZRIutddk3Y9Ir8oeBWymoTgDOJbfWA/lwlhaTyF2F9tm0+Ed
-	 BZas6iK80flBtnWXu9uerQ4RD59XmGfBkgBQhoQ2OK5mWExwl4owB/Hp7a1E5cmc2LA==
+	t=1797736276;
+	b=UgK0F8IuDQcetm01xoRr/cvkFUqND0uDKVnlePoR/rDKlBKyX8aWSIFROQAyNAnFYdzB
+	 BvZt2lKuSDuKxVgobF0IFGNRAe52whVMmdeRXf73l+cVIJy3cvW4bVjW5ziyfn16ACWHT
+	 En1LxGkuylBvxvmk3YvSiLDhwG3piVOWw42K/05gUfkqccxjY6Z7R5x7qCPsWcJi0j6M6
+	 IneHQ3pgBLqrTU/yzPVo7M6ljwW3Ves8YDWLngiN6Sgo+rDeuzPZdi8kIvndX5zx3uBwO
+	 ycG8QJp7A6WBcuyqp+qLiLzIBMD3jklOEpONDgMQarfIW6Lnf3zT7f22kOUc+LcsyCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735967;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=9CzCtia7+DQuhmHHSYkb7aU0AeC74HTdRfEkk5Re9MI=;
-	b=hgwDz2EudAb4P3k3d2Ljf2AalM2UwN0Dk0TL93N6KZ5K8j420J3Q1IkMOIaDR0B2KQH1
-	 s90L6Tf2TC4+j8d8Et6/BlKXSRml5fZAeS/EYsHsrE9yzdwq0mucfNO+aQSa6acuNYTm4
-	 Ce/Yyyg3mpi3q86arJUhypwa/RYt1pHg5gdWIEWM46wPUkY3fvo/KqlVp+IhptQ52ojYJ
-	 OyzcsvV+hbAMiOeAMdWTst0fYjQPY/ZfusNyfka3mtuWUTUCnyUaTRokAB0PEK9niiv6a
-	 l0AQaP1HN94fpJQAbnUXKLLx9msnzsCje+mznoQBrZCMYTkdgMMmR07NCTzjYmlhkyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797736276;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3XZM6R3DdVhLtUZBRO62h5LoTNVwSSFC5mXT3+nBKHc=;
+	b=qoxFSY10RQ6tw5NbmmorUh8drEBm9ni/vCeuW1GEJGv8AI4OqvY+bOs9tuN83WrcDRMz
+	 /rwwRC6LthurXVxdNVvaenEtQpL32p1o1DnBCNGio6ypklrp/8NzYIS7SwtB4/2ktLKq2
+	 Jg0KQQ/NTXYJFwsyGc3KjSnYUa5BlkuoxjdO0J69U5SrdMo+j0aEXTxKYlSb73DJkgaqM
+	 MjXSTuvyCGTGSfy322qP1HpRQQ9HVaAYncNmyFi9ni5zQx//uyZtzJqgSslkSKbW9AJ5d
+	 fDD1q9UaYLhT2NlpOw0MgCT8xDviK1m9r9cwA+hFsojEL/JXxv9oyYqhbrErV+zvxWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u4vqQbeB;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9270606A339;
-	Sun, 20 Dec 2026 03:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9270606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmYEUXrx;
+	arc=none smtp.remote-ip=91.218.175.157
+Received: from mta0.migadu.com (out-157.mta0.migadu.com [91.218.175.157])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBB3606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FBB3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u4vqQbeB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=9CzCtia7+D
-	QuhmHHSYkb7aU0AeC74HTdRfEkk5Re9MI=; b=u4vqQbeBqQjE2rBamZgkVrRi/4
-	osBIq7SlGodBEGL2qcZWi36o/TFWwZ3kCm2U8eTnUwK1wmrP3pXRq1lyfm8YPOqC
-	77EgkDX+iygpprHTzP3TpaUwuRQOeIsHHEazcyV8fKodC2nd7LW+A9NxcoRt6STR
-	p9dvQqL+SVwvdMm2w=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S2;
-	Sun, 20 Dec 2026 11:05:50 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 00/11] ASoC: aw88461: fixes and cleanups on top of the applied series
-Date: Sun, 20 Dec 2026 11:05:39 +0800
-Message-ID: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmYEUXrx
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hGONMcZEyyyS58RmjPk6+pQKqpBFCSIi2efgS9uMJK4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797736272; v=1; x=1798341072;
+ b=tmYEUXrxbJ6JkJg6vX/scdIKABSsYQq7qoqW0EEvOkW37FpsVSXJQRaH+jo+80S4s5WSrzn0
+ ri/YklcgUNdJT+W/IoPBqLRpaFfCyj9mol4D+NckIr993XhOUDXXIOS8pn4ZNLsLTk45WR3iSaz
+ dAvqLZuz3u4Ojuq7bJZGdgY4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b95042713bb1672d;
+	Sun, 20 Dec 2026 03:11:12 +0000
+X-Mizu-Trace-ID: b95042713bb1672d
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Waiman Long <longman@redhat.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Zefan Li <lizefan@huawei.com>,
+	cgroups@vger.kernel.org (open list:CONTROL GROUP (CGROUP)),
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v2 cgroup/for-7.5] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
+Date: Sun, 20 Dec 2026 11:10:50 +0800
+Message-Id: <20261220031050.2078121-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,78 +74,258 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFy7AFWUGFWxCFWUCF45Wrg_yoW5XFW3pF
-	Zagas0gr4qgFyUCwn3Ar1xAa4F93y7Jas8G34Dta4fA3Z8tay8KFZ8Kw40kFy5CrsFkF1j
-	9Fyjgr98ZF4YyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
-	8E87Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
-	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
-	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
-	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
-	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
-	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7IU56yI5UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAACs-
 
-Board test: same tree and .config as the running kernel, booted from RAM
-so nothing is written to storage.  Both amplifiers probe, and with no
-dvdd-supply node the log says "supply dvdd not found, using dummy
-regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
-dmesg had no start, PLL-lock or fault messages.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-What changed since v1:
-- dvdd: devm_regulator_get_enable(), not the optional variant.  The
-  optional call returns -ENODEV without a supply, so those boards failed
-  to probe; the non-optional call hands out a dummy regulator.
-- I2SEN: the driver no longer writes it.  With the bit held clear, SYSST
-  read 0x0211 (NOCLKS clear) and the PLL still locked; SWITCHING (bit 8)
-  came up only after the bit was written back.  The profile sets it.
-- fixes 1-5 first, cleanups 6-11 after.  Old patch 3 is three patches now
-  (optional RSTN, default ACF name, DVDD).  The FW_LOADER change is gone,
-  the redundant comments are removed, the delays are one enum, and the
-  patches that fix code already in the tree carry Fixes: tags.
-- the delays patch only names values: the mute before TXEN off stays
-  10 ms and the PLL wait 100 ms.
-- shutdown: boards without an RSTN line now go through stop(); boards
-  with one are held in reset, which already cuts the output, so that half
-  is unchanged.
+The VMA mempolicies of a process are rebound and its pages are migrated
+only for the thread group leader, both on attach and on a cpuset.mems
+change. Once the leader calls pthread_exit(), it becomes a zombie with
+no mm, and the other threads are skipped as they are not the leader. So
+nothing handles the mm, and the pages stay on nodes that are no longer
+allowed.
 
-Not in this series: profile get/set and a "Playback Switch" control,
-full rate/format support, set_tdm_slot(), the 48fs I2SBCK mapping for
-24-bit slots and CCO_MUX.  Moving start/stop off the trigger work item
-needs a hardware check on PLL lock vs BCK start from DAPM alone.
+This can be reproduced on a 2-node system with cgroup v2: a process
+touches an anonymous region and a region bound to node 0 in a cpuset
+with cpuset.mems 0, then its main thread calls pthread_exit(). After
+the process is moved to a cpuset with cpuset.mems 1, or cpuset.mems of
+its cpuset is changed to 1, all its pages stay on node 0 and the bound
+region is still bind:0. With the leader alive, they move to node 1.
 
-Qianhui Xu (11):
-  ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
-  ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
-  ASoC: codecs: aw88461: support boards without an RSTN line
-  ASoC: codecs: aw88461: fall back to a default ACF file name
-  ASoC: codecs: aw88461: enable the DVDD supply
-  ASoC: codecs: aw88461: give the volume control a TLV and the usual
-    name
-  ASoC: codecs: aw88461: use named delays and poll timeouts
-  ASoC: codecs: aw88461: simplify the profile loader
-  ASoC: codecs: aw88461: use dev_err_probe() in the probe path
-  ASoC: codecs: aw88461: keep the stop error paths uniform
-  ASoC: codecs: aw88461: name registers and masks consistently
+Add task_handles_mm() to choose the thread that handles the mm: the
+leader if it is alive, or the first thread visited otherwise. The task
+that handled the mm last is recorded so that the other threads of its
+process skip it. Nothing changes when the leader is alive. mm->owner is
+not used as it only exists with CONFIG_MEMCG.
 
- .../bindings/sound/awinic,aw88395.yaml        |  20 +-
- sound/soc/codecs/aw88461.c                    | 341 +++++++++---------
- 2 files changed, 187 insertions(+), 174 deletions(-)
+The leader is looked at under RCU as it may be released concurrently.
+The task is recorded only after get_task_mm() succeeds, and is pinned in
+cpuset_update_tasks_nodemask() so that its signal_struct can't be
+reused. If the threads of a process are not visited one after another,
+the mm is handled more than once, which is harmless as mpol_rebind_mm()
+is idempotent. A new thread from CLONE_INTO_CGROUP still doesn't handle
+the mm in cpuset_fork().
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Fixes: 3df9ca0a2b8b ("cpuset: migrate memory only for threadgroup leaders")
+Fixes: eda17a3a7084 ("cgroup/cpuset: Rebind/migrate mm only for threadgroup leader in cpuset_update_tasks_nodemask()")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
-*** AI-assistance disclosure ***
-This series was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted below; the design decisions and any errors are the
-author's.
+Changes in v2:
+- Rebase on cgroup/for-7.5.
+- Read the leader under RCU (Sashiko).
+- Don't walk the thread list, record the task that handled the mm
+  instead (Sashiko).
+- Rename task_is_mm_owner() to task_handles_mm().
+- Link to v1: https://lore.kernel.org/all/20261212130049.185644-1-ridong.chen@linux.dev/
 
-2.53.0
+ Documentation/admin-guide/cgroup-v2.rst | 12 ++---
+ kernel/cgroup/cpuset.c                  | 71 +++++++++++++++++++------
+ 2 files changed, 61 insertions(+), 22 deletions(-)
+
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 2f792ff294250..b65cd42c96294 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2633,12 +2633,12 @@ Cpuset Interface Files
+ 	a need to change "cpuset.mems" with active tasks, it shouldn't
+ 	be done frequently.
+ 
+-	For a multithreaded process, the threadgroup leader is
+-	considered the owner of the group's memory. Memory policy
+-	rebinding and migration will only happen with respect to the
+-	threadgroup leader. To avoid unexpected results, non-leading
+-	threads shouldn't be put into another cgroup whose "cpuset.mems"
+-	doesn't fully overlap that of the threadgroup leader.
++	For a multithreaded process, memory policy rebinding and
++	migration will only happen with respect to the threadgroup
++	leader. If the threadgroup leader has exited, it may happen
++	with respect to any live thread. To avoid unexpected results,
++	the threads shouldn't be put into cgroups whose "cpuset.mems"
++	don't fully overlap each other.
+ 
+   cpuset.mems.effective
+ 	A read-only multiple values file which exists on all
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 60fb72efd8f3b..bd3688a5fbbab 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -2743,6 +2743,29 @@ static void cpuset_change_task_nodemask(struct task_struct *tsk,
+ 
+ static void *cpuset_being_rebound;
+ 
++/*
++ * Check if @task should handle the mm of its thread group: the leader if it
++ * is alive, or the first thread visited otherwise. @mm_done is the task whose
++ * mm was handled last.
++ */
++static bool task_handles_mm(struct task_struct *task,
++			    struct task_struct *mm_done)
++{
++	struct task_struct *leader;
++
++	lockdep_assert_cpuset_lock_held();
++
++	/* @leader may be released concurrently */
++	scoped_guard(rcu) {
++		leader = READ_ONCE(task->group_leader);
++		if (!(READ_ONCE(leader->flags) & PF_EXITING) &&
++		    READ_ONCE(leader->mm))
++			return task == leader;
++	}
++
++	return !mm_done || !same_thread_group(task, mm_done);
++}
++
+ /**
+  * cpuset_update_tasks_nodemask - Update the nodemasks of tasks in the cpuset.
+  * @cs: the cpuset in which each task's mems_allowed mask needs to be changed
+@@ -2762,6 +2785,7 @@ static void *cpuset_being_rebound;
+ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ {
+ 	static nodemask_t newmems;	/* protected by cpuset_mutex */
++	struct task_struct *mm_done = NULL;
+ 	struct css_task_iter it;
+ 	struct task_struct *task;
+ 
+@@ -2785,14 +2809,19 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ 
+ 		cpuset_change_task_nodemask(task, &newmems);
+ 
+-		/* Rebind and migrate mm only for thread group leader */
+-		if (!thread_group_leader(task))
++		/* Rebind and migrate mm only for the task that handles it */
++		if (!task_handles_mm(task, mm_done))
+ 			continue;
+ 
+ 		mm = get_task_mm(task);
+ 		if (!mm)
+ 			continue;
+ 
++		/* Pin @mm_done so that its signal_struct can't be reused */
++		if (mm_done)
++			put_task_struct(mm_done);
++		mm_done = get_task_struct(task);
++
+ 		migrate = is_memory_migrate(cs);
+ 
+ 		/*
+@@ -2807,6 +2836,8 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ 			mmput(mm);
+ 	}
+ 	css_task_iter_end(&it);
++	if (mm_done)
++		put_task_struct(mm_done);
+ 
+ 	/*
+ 	 * All the tasks' nodemasks have been updated, update
+@@ -3188,6 +3219,7 @@ static void clear_attach_data(struct llist_head *head, bool cancel)
+ /* Called by cgroups to determine if a cpuset is usable; cpuset_mutex held */
+ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ {
++	struct task_struct *mm_done = NULL;
+ 	struct cgroup_subsys_state *css;
+ 	struct cpuset *cs, *oldcs;
+ 	struct task_struct *task;
+@@ -3210,13 +3242,13 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 	 * 2) Disabling v2 cpuset controller will move all the tasks in child
+ 	 *    cpusets to the parent cpuset.
+ 	 *
+-	 * In the former case, it is the mm setting of the group leader that
+-	 * really matters. So attach_ctx.old_cs should track the oldcs of the
+-	 * group leader. It falls back to the oldcs of the first task if there
+-	 * is no group leader in the taskset. In the latter case, effective_mems
+-	 * of child cpusets must always be a subset of the parent. So no real
+-	 * page migration will be necessary no matter which child cpuset is
+-	 * selected as attach_ctx.old_cs.
++	 * In the former case, it is the mm setting of the task that handles
++	 * the mm that really matters. So attach_ctx.old_cs should track the
++	 * oldcs of that task. It falls back to the oldcs of the first task if
++	 * there is no such task in the taskset. In the latter case,
++	 * effective_mems of child cpusets must always be a subset of the
++	 * parent. So no real page migration will be necessary no matter which
++	 * child cpuset is selected as attach_ctx.old_cs.
+ 	 *
+ 	 * For a v2 threaded subtree where cpuset isn't enabled in some of the
+ 	 * cgroups, it is possible that oldcs == cs for some of the tasks.
+@@ -3248,9 +3280,11 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 		if (ret)
+ 			goto out_unlock;
+ 
+-		/* Update attach_ctx.old_cs to the latest group leader */
+-		if (task == task->group_leader)
++		/* Track the oldcs of the task that handles the mm */
++		if (task_handles_mm(task, mm_done) && READ_ONCE(task->mm)) {
+ 			attach_ctx.old_cs = task_cs(task);
++			mm_done = task;
++		}
+ 
+ 		if (setsched_check) {
+ 			ret = security_task_setscheduler(task);
+@@ -3310,7 +3344,8 @@ static void cpuset_cancel_attach(struct cgroup_taskset *tset)
+ 	mutex_unlock(&cpuset_mutex);
+ }
+ 
+-static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
++static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task,
++			       struct task_struct **mm_done)
+ {
+ 	struct mm_struct *mm;
+ 
+@@ -3333,17 +3368,18 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
+ 	cpuset_change_task_nodemask(task, &attach_ctx.nodemask_to);
+ 	cpuset1_update_task_spread_flags(cs, task);
+ 
+-	if ((task != task->group_leader) || !attach_ctx.mems_updated)
++	if (!attach_ctx.mems_updated || !task_handles_mm(task, *mm_done))
+ 		return;
+ 
+ 	/*
+-	 * Change mm for threadgroup leader. This is expensive and may
++	 * Change mm for the task that handles it. This is expensive and may
+ 	 * sleep and should be moved outside migration path proper.
+ 	 */
+ 	mm = get_task_mm(task);
+ 	if (mm) {
+ 		struct cpuset *oldcs = attach_ctx.old_cs;
+ 
++		*mm_done = task;
+ 		mpol_rebind_mm(mm, &cs->effective_mems);
+ 
+ 		/*
+@@ -3366,6 +3402,7 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
+ 
+ static void cpuset_attach(struct cgroup_taskset *tset)
+ {
++	struct task_struct *mm_done = NULL;
+ 	struct task_struct *task;
+ 	struct cgroup_subsys_state *css;
+ 	struct cpuset *cs;
+@@ -3400,7 +3437,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
+ 	}
+ 
+ 	cgroup_taskset_for_each(task, css, tset)
+-		cpuset_attach_task(cs, task);
++		cpuset_attach_task(cs, task, &mm_done);
+ 
+ 	if (attach_ctx.task_work_queued)
+ 		schedule_flush_migrate_mm();
+@@ -3827,6 +3864,8 @@ static void cpuset_cancel_fork(struct task_struct *task, struct css_set *cset)
+  */
+ static void cpuset_fork(struct task_struct *task)
+ {
++	/* Only a new process handles its mm, not a new thread */
++	struct task_struct *mm_done = task;
+ 	struct cpuset *cs, *oldcs;
+ 
+ 	rcu_read_lock();
+@@ -3865,7 +3904,7 @@ static void cpuset_fork(struct task_struct *task)
+ 	attach_ctx.cpus_updated = attach_ctx.mems_updated = true;
+ 	attach_ctx.task_work_queued = false;
+ 	attach_ctx.old_cs = oldcs;
+-	cpuset_attach_task(cs, task);
++	cpuset_attach_task(cs, task, &mm_done);
+ 	if (attach_ctx.task_work_queued)
+ 		schedule_flush_migrate_mm();
+ 
+-- 
+2.34.1
 
