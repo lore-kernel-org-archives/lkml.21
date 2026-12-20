@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797741758;
-	b=lGA1Ori2UoC5TZk0L3oA+9Mt0CdPiuelOGOG5ba6qpiiln4M/XdIs673P+zGxtSHiShu
-	 V8sO9hBpxae7OmYLwmV8+8YNKk+K8mi0SrzFkrTWrTaadS+TPNjrJoOyigI4MFe1MYJq9
-	 Q9oyvlpP85tPe6mSrfDV70lT8+ngoOHbU5S54SET7Qzm8btbCAgWB6AQrZPrMr+kWx47G
-	 HbT54hP7tHOb4WO76dI1oAmjYk238appEhnx4llsX5jaWH3ajlh4m6tGEF90Ok7mt6W2B
-	 ogAVoQDPrxCgvscwoIpX6iNcgd7WFQOFiTf7ZlfKyklQ4rG7B7MxrooVwK8drzCm2rA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797741758;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797741867;
+	b=RWAWvX9V35WoFM9PJ4vloE2AliOigm+ZJCsdd20tXfF51lgI3ewOfyIpkq4wRhMz5z6b
+	 02bkSKscXKN1O7r27x1ormgvNxoEg8tpCbelfzxCryX7SXUAn8BZ4Q5wy2OC78loxm479
+	 knAvFJ2xXnnP7cdOlxnK8rEEUPMtG61Qx/IEPQ5iQE+9dLmZ48EMJrcGWQ2pvugYvhzO1
+	 JZBIxqBv6uvicv7bn3BeJVBBzV08pnNWbf/37yk8kr2fYHSA4jVZVqAmvzaG84yrF/343
+	 ZwTclvrMiggRfzgcSmEc5PmMETL1lxqj0TE30v5BBR5OsuVILjlgjKYJZ+kgLFdcxnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797741867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=i7BOpxOmq1O+bNYyQCVmbju95xH3dbIZx4QlePmKhwo=;
-	b=Zw+ykhrSqRGcyfz2Om27ABn7bKpyRKqesj2VtNNx0b5Z+yHVKPq6EW5zdheGuLS4GKiZ
-	 A9NY0b7aRz0CtRvPp+HOAsVF0vMHk/DQrrRv3qVFr7GnMcbeW7BTH7napOWMujkOI/oge
-	 nfruY1KPuIZ7l6GX4zkTO2xng1Vz+aqW4aCAN9amkyeBY88V07UrtPUiByPlyO7E169lh
-	 ldCHmWAB9r+G79HL6GG/a0AAeS1M5lnv+PGWVo0tRjkLCIzIe2Yz/3NF8IvZijGZUzCkF
-	 GZ2cZk2z1YTvqkLOXiyYHeqoQxnmrnKXTobQgpcVG426wDGZlXHipjTklKWjWOIDiDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prMDBQRf;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
+	b=CTA91p13TdENDzFqXSCs+04bxArPNcTypz3LnT23QJRr205m0ZHRqiY66vJ5a7kfTgj0
+	 hfUBJU64XDffxlxlJPvqPc5eP7kqrGsuNdTcoA+Uuzg6sbuXmWUuoIGYVOQ45jYR0bvQ7
+	 gTvdcUZpRPfNan3u4DMYsdRyGgwgu5WkQesxRHXI/Pa3wDTV8BjS8ONzQF4MhYvhgRWZt
+	 9y5dHFx/XTL0/oUmbDqDJRdox+BbcSRnhk5tT24CmGvoAwsRyD8y/+9Hk3Wpf4O6/7ZKg
+	 41PGJjWGjU9QqfVMIN6O/JIOB9rcQ0hXQE0LyMHC4nIlP1Z2ulduWOXT8VZcy8DszWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=pUIj995S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273C3606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 273C3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FB1606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4FB1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prMDBQRf
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so9953618eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:42:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=pUIj995S
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56c646b924so243059266b.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:44:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797741865; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RaeiAaQGb/xLZeoBGUm/lqyVasTOO3NSGaK0kD53Y1UJMZU9ylioGXC5Q6TyNDOCex
+         LhzlNPDwF6ZIobFElMNmcn1Ao7P03kpEqKQRs2voysf3dVuvaf6KW9ue6fUqrqPcTQAT
+         lIm7n4c3jsl7iu7sSfmnLH3IuqL1SlMHD/pbR4Atpv8kjnQcAjNZpfLNdQ+kCyqMfrDR
+         mxz79QdyaAHxjfdBqOXd4J67jQ80U8iZi5jHe0kmO0G1A4Nd/lluKy0mKB54oo2j2LUX
+         Oqnl8mMWiycOzshK3iIXDlJ/rol7sJsa6bHlAljt2zmQF+yIhRhSchScVItQQkT/yDjw
+         Bk/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
+        fh=7CTw6eBm4XqRza7W8L4s7G4XvFQGACVTOKUAQpDXPJQ=;
+        b=ntHFO49K5VuUfWb6FbQ/GinSi5U0Drq+4Z56qZt3b6WCykA2sGfNC0GP6V1iYBjvCW
+         rUKH4nBjvHWkvErAVfawvcTsUbcp+UaQ+iFZimpkSO2x23xzsQ1kjT1Q+DATiiGuXiXg
+         FxWEJFJ+UTbecpvVDjAQNi2lzRrtGhPBsWT9786GjQFxg2OWE2rDZwaWeFfeDQOml8+x
+         7RbdnzM1SIMld3zU83s9tG6vqmDkISzK12PcN/+kQ5BROsT0yXvfvzt5jfHFeDhR34kC
+         mJHYEsSCOBvViM8AsVdYh0af0WWZOWbFF59rSrSysvva1jlanVV68hh4wJE1zBZwlcjK
+         lvww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797741757; x=1798346557; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=flipper.net; s=google; t=1797741865; x=1798346665; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=i7BOpxOmq1O+bNYyQCVmbju95xH3dbIZx4QlePmKhwo=;
-        b=prMDBQRf83eckBpglsvwBCVn5id9YL56KTmezUOqqxCd2ZhiPnmRa646LNoqsFrj6F
-         av6LjhjkiUplYSvD/rYR+LNfzp85CHn9/cQqB33Vmj8PNBD/L+ygSeqxbuGx1Rucbpdr
-         9eUNThoGXBePvXeB0tbBZrnL/1QcwCRkvHDUrXfl1UzAzO3NskzCpPG+bvKDsNJdFwo5
-         JDd+TStNroSUsq7QsLz7ijYeXbtT1hRFbGdCrWWouCEvym9iIcIaBFSlrKZzsgYzpuHC
-         7K/IomUzTK/kTjKFb5+vnLL2ZHwvPCaA0QYiSBluDWyddgP6K/6H4MLWC3QtrTks5Ka1
-         pgrg==
+        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
+        b=pUIj995SPV8e9xZplZwXjqMvHi1Rl/dA/f2CjP8ELknvZNske4koJTS3HHU8ilaRqu
+         kw7WBuWHlJ3jACTqt72BgYL4C50RzZrYXd0pg8W9alFU+/TDH4UnfMmo7lVVwkhKZjYJ
+         boYnmprZf776RF5KGvaoYjewY4wWTFkHXMAZneBrOWO8Qo4SDapVn2x/3wPAi2BpewJ7
+         8lmLXOHwv3zfajy2LNViKBelxj4aOxlI+ROVuOKIYwbvRBW06wBN+JWhuC3yBveRa8LP
+         Dy56Os2ASxVsg7MkYRuDRuXK92YY1oNuTm6xkCUWmdzvip1rqy3rXHO5m6zNNLSMca0d
+         P7aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797741757; x=1798346557;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797741865; x=1798346665;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=i7BOpxOmq1O+bNYyQCVmbju95xH3dbIZx4QlePmKhwo=;
-        b=BvuVS893EVlV2nbR36dbj+giCsCNLTjwpOLZn4X1irA04vZXJXxyaumWnrqt563E/V
-         e6oWsFmUgt5O5Q8Am+OY8K4n4WOtuBd8xeL1AUvJYXogm/ak55brW3kiRyqELTD8eSHy
-         P/LhThFi0pJ+YOplMm+NHFUuhqFjWQSrVj/X18rHcOVWhGrATuaJJpLHdS8r3NnKXkzm
-         sZbFSSzKAw+Dn1ujiL8JL/jI2K3g2GW+LnFJ/z2xqDxtBLgYOHLjFqEOGLi6WsE+V3sP
-         3UCIVo5ZiQyRDWJrQ1Aqab/w2Od0nNlD/gKDpCFdFKe/M6ac+9dc6jkPlli7Wfrjxle5
-         3eyw==
-X-Forwarded-Encrypted: i=1; AL+hErGAsvLoq1fIN9IXfAclK3yKKx+sxAnFdez/D3jKHxOKK9YeQFM425KOCuaumrSv8hxvbI0Hr3vgoTWFL/Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElufvzIIEUtbbbK+HzaevJTacw6pyHfb84srlVIjuW1HJXFjoG
-	7C1z0KQn99/Eus7XyWodcJV710i/KQ4KW0ZWBKaNk419jCZ1/SUwdZzA
-X-Gm-Gg: AZFdTZduQ8EKIXnY8VoehYkv8aW18Ywa7T4EtnNHkLjwQVVi62J0PJ9Z9LH2u62H4pB
-	LmhaThg1S7PaTS+YyMq7l/ymTL5CQrhm0uy9sa9nuESw5etR0W4FuwN/0mU2HpkK2usP7QFSDaf
-	bd7Me1qNLGlCGuXgSXVgNN/4u5lbYJ8JuOkREqSRqA5CM8mwQFXAmqbOrKeqel68iomlRj/HjFS
-	fZjleFXUS6Dlh8nmM3f1WupCVmD0kzue0zbl57sFZhiEgdxttnsarWTEzxQHbt2F9BHYv9G/h/3
-	UmPxkw+88wYTo+zWcsFrul1lIAE7pITgQnkl3BQxLmaIAo287oXg/7Djh+2/2yj3eQBIEEv4D22
-	A+AJxus91UUFlb1no+TWkS5Uq2M/FOOBo9PhVicYTnO4Bm7NKow93mlYZqTJPeykFx6BvGDWh64
-	svmS2LJzeBhNCL8TrPN0Cvy2+mbEZF8bB35OYYN+CwkfIDOL2mXPzPqFXEXZGqPptM34WS4Bsrm
-	Efw4/I1CFeQ2UOHj7prdHWFQh511v4pBgaAPrI/AvC1WfS61V73qldFmZ/Lb53sZ+oBJyZ5X6YC
-	N54gRxKOi/lfcuk9k3i6P3m6X5Q4I8WueookwgCuNeRzHNK/WlNgVmf86k34K++MREliOzY52vX
-	0GxW45xliWodNvPQbuYUk7o3FgsMfsCaE0OhkOw==
-X-Received: by 2002:a05:7300:72c5:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38a9a0b670dmr5344299eec.30.1797741757031;
-        Sat, 19 Dec 2026 20:42:37 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:6d70:29a5:31e2:f246])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm12943346c88.8.2026.12.19.20.42.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 20:42:35 -0800 (PST)
-Date: Sat, 19 Dec 2026 20:42:32 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Hillf Danton <hdanton@sina.com>
-Cc: syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>, 
-	edumazet@google.com, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>, 
-	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Subject: Re: [syzbot] [net?] possible deadlock in tasklet_action_common (3)
-Message-ID: <aydchExTWvf8cxX4@google.com>
-References: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
- <20261219063504.613-1-hdanton@sina.com>
+        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
+        b=GMAlcdjTKtoHEuS+Lb46oGDK99SYQvA+xQ5nIY+TemTJilwwQ/SmzTCNQlPD4v+pEe
+         hHNYUteGVh2TXFDO39cZ6ms2QvEXcZ8ZRZFiZUo4WF09AzwAz5rxNWDOHAstmRbs1u1o
+         ViSqcFzma/NLgawjvm7ROO19bf48BHD+JvSBqyCVF3ytHRJcIb+v6V4ZY/kJReZ4VC+W
+         u9wIUxMxU2/gNBPOtU8keabQlcGjxLR05nd4cQ9m10QxBxHba8n8oZoQmHOzKHIfxoZo
+         ncg//ItbRtGoiICkXpZw107rxTo4VKWDTqhSGJvbrIDfpnSqioAUdhZ6Jc/FiCunK7NC
+         Lxsg==
+X-Forwarded-Encrypted: i=1; AL+hErEVHFLz4QG8pbgDloeSedRqzgxlFSsrdb0fhvbdyLQPJ/ygRDwxN10Syyz2jXyO+oIL3i8mI6H+NLD5E04=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwSXtj4SW/YDR77vfwguHtjRYY+sylZBvP6yHhBUjXUAlrNaUK
+	Ib3G5zUyBkk9OJ2/FZfdMqYgEJSbRvs8S8L27Snx2iKQ3ousKrbyt5XLsNgx8Md6zkj2Np2xfIp
+	LpU+pnq7QhaJhdjHDu+bwXJ55eTEWEpz/aQhDWnf2AA==
+X-Gm-Gg: AZFdTZcVPcSMCs2g1kNnKR4gvHh3oEeTSeYko2FUq0i+71QAQK4/9fSqEnNy9Q7qzpW
+	6kslGn8hv2jvxBHUlj+fSLxITTIp71gwJ6EoMSsWPp1p7DUaYm/kxm/iS+Vib8o79j1AvkR6xrZ
+	/mwiORQQRzP/1O9GYFDRDvrvKZuZVYVxqFjarBQIgzwAcPkPtKkwKK68JNG0ocPebCjAE+EDk3O
+	hfy6/YtpMvJgjvdO1IQOq+X0NbCfrKIMNRtakmysZrAyfWO3rhZURXaYyquBL89oirtuQ2xLv9j
+	HwC2DZLHZ8w7bVQx/iLOMr/sYhDvncpbpiTOWVz/0DwAg1RoyJ0lcwz82i9Vjv/fade322kiRSu
+	kPfiXoVIrNQIfQlM4VMsBdmNXGPgFLEbluez3B3YdF1VeWpGq78kyy81YenjYjCJUocY2zRUaFg
+	e9ByWYMZKBTncx
+X-Received: by 2002:a17:907:e8e:b0:c56:61d6:f8ab with SMTP id
+ a640c23a62f3a-c599c725361mr177332166b.43.1797741865101; Sat, 19 Dec 2026
+ 20:44:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,158 +105,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219063504.613-1-hdanton@sina.com>
+References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com> <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
+In-Reply-To: <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Sun, 20 Dec 2026 08:44:13 +0400
+X-Gm-Features: Aa3M54rinowF4g49XruMOBJ6P-cRWqhdqrp2Od4U56JbnsBgICNi2WmSxJyNheY
+Message-ID: <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
+To: Chaoyi Chen <kernel@airkyi.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+	Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 02:35:02PM +0800, Hillf Danton wrote:
-> > Date: Fri, 18 Dec 2026 12:51:17 -0800	[thread overview]
-> > Hello,
-> > 
-> > syzbot found the following issue on:
-> > 
-> > HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
-> > git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> > console output: https://syzkaller.appspot.com/x/log.txt?x=10b317d9580000
-> > kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-> > dashboard link: https://syzkaller.appspot.com/bug?extid=96b008441cedac4f8fb4
-> > compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> > C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15644b6d580000
-> > 
-> > The issue was bisected by AI to:
-> > 
-> > commit 21664814b89e1268bc48e9f641b813746a7dbaae
-> > Author: Eric Dumazet <edumazet@google.com>
-> > Date:   Sun Nov 16 20:27:17 2025 +0000
-> > 
-> >     net: use napi_skb_cache even in process context
-> > 
-> > reasoning:      https://syzkaller.appspot.com/ai_job?id=3161a2bb-5612-4462-8ef4-b5ea819da3a6
-> > 
-> > AI-generated root cause summary:
-> > On CONFIG_PREEMPT_RT kernels, spin_lock_irqsave() maps to an rt_spin_lock that
-> > does not disable hardware interrupts, preemption, or bottom halves. When
-> > input_inject_event() holds &dev->event_lock via spin_lock_irqsave() and calls
-> > hidp_input_event() -> hidp_send_message() -> alloc_skb(..., GFP_ATOMIC),
-> > __alloc_skb() checks `if (!in_hardirq() && !irqs_disabled())`
-> > (net/core/skbuff.c:697), which unexpectedly evaluates to true on PREEMPT_RT and
-> > invokes local_bh_disable() / local_bh_enable() around napi_skb_cache_get(false).
-> > Because preemption and BH were not disabled by &dev->event_lock,
-> > local_bh_enable() (__local_bh_enable_ip) runs __do_softirq() inline while
-> > &dev->event_lock is held, acquiring tasklet_sync_callback.cb_lock in
-> > tasklet_action_common() and creating a circular locking dependency (and real
-> > deadlock) with kbd_bh -> input_inject_event(), which acquires those locks in the
-> > opposite order.
-> > 
-> > full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96b008441cedac4f8fb4
-> > 
-> > IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> > Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
-> > 
-> > The bisection result may be wrong.
-> > If you agree with it, please also add:
-> > Fixes: 21664814b89e ("net: use napi_skb_cache even in process context")
-> > 
-> > ======================================================
-> > WARNING: possible circular locking dependency detected
-> > syzkaller #0 Not tainted
-> > ------------------------------------------------------
-> > syz-executor289/6035 is trying to acquire lock:
-> > ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-> > ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:934 [inline]
-> > ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-> > 
-> > but task is already holding lock:
-> > ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
-> > ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-> > ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
-> > 
-> > which lock already depends on the new lock.
-> > 
-> > 
-> > the existing dependency chain (in reverse order) is:
-> > 
-> > -> #1 (&dev->event_lock){+.+.}-{3:3}:
-> >        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
-> >        spin_lock include/linux/spinlock_rt.h:45 [inline]
-> >        class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
-> >        input_inject_event+0xcb/0x320 drivers/input/input.c:419
-> >        led_trigger_event+0x13b/0x220 drivers/leds/led-triggers.c:577
-> >        kbd_propagate_led_state drivers/tty/vt/keyboard.c:1130 [inline]
-> >        kbd_bh+0x1b4/0x2c0 drivers/tty/vt/keyboard.c:1309
-> >        tasklet_action_common+0x31c/0x600 kernel/softirq.c:995
-> >        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
-> >        __do_softirq kernel/softirq.c:703 [inline]
-> >        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
-> >        local_bh_enable include/linux/bottom_half.h:33 [inline]
-> >        irq_forced_thread_fn+0xe9/0x120 kernel/irq/manage.c:1170
-> >        irq_thread+0x460/0x6d0 kernel/irq/manage.c:1278
-> >        kthread+0x38b/0x470 kernel/kthread.c:436
-> >        ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-> >        ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-> > 
-> > -> #0 (tasklet_sync_callback.cb_lock){+...}-{3:3}:
-> >        check_prev_add kernel/locking/lockdep.c:3209 [inline]
-> >        check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-> >        validate_chain kernel/locking/lockdep.c:3952 [inline]
-> >        __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-> >        lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-> >        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
-> >        spin_lock include/linux/spinlock_rt.h:45 [inline]
-> >        tasklet_lock_callback kernel/softirq.c:934 [inline]
-> >        tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
-> >        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
-> >        __do_softirq kernel/softirq.c:703 [inline]
-> >        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
-> >        local_bh_enable include/linux/bottom_half.h:33 [inline]
-> >        __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
-> >        alloc_skb include/linux/skbuff.h:1391 [inline]
-> >        hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
-> >        hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
-> >        hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
-> >        input_event_dispose+0xad/0x700 drivers/input/input.c:322
-> >        input_inject_event+0x216/0x320 drivers/input/input.c:424
-> >        evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
-> >        vfs_write+0x29f/0xbb0 fs/read_write.c:665
-> >        ksys_write+0x156/0x270 fs/read_write.c:719
-> >        do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-> >        do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-> >        entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> > 
-> > other info that might help us debug this:
-> > 
-> >  Possible unsafe locking scenario:
-> > 
-> >        CPU0                    CPU1
-> >        ----                    ----
-> >   lock(&dev->event_lock);
-> >                                lock(tasklet_sync_callback.cb_lock);
-> >                                lock(&dev->event_lock);
-> >   lock(tasklet_sync_callback.cb_lock);
-> > 
-> >  *** DEADLOCK ***
-> 
-> A known issue [11]
-> 
-> [11] Subject: Re: [syzbot] [input?] possible deadlock in tasklet_action_common (2)
-> https://lore.kernel.org/lkml/20260522073508.VfBubDl8@linutronix.de/
-> 
-> But Eric looks innocent if irq thread is preempted.
-> 
-> 	irq_thread
-> 	lock(tasklet_sync_callback.cb_lock);
-> 	
-> 	preempted
-> 		lock(&foo->lock);
-> 		__do_softirq
-> 		lock(tasklet_sync_callback.cb_lock);
-> 
-> 	lock(&foo->lock);
+Hi Chaoyi,
 
-I have plans to convert the tasklet in keyboard.c to a work struct, but
-I do not believe this is a priority really...
+On Sat, Dec 19, 2026 at 11:34=E2=80=AFAM Chaoyi Chen <kernel@airkyi.com> wr=
+ote:
+>
+> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>
+> HDMI and DP generally require an accurate pixel clock, otherwise it
+> may cause display glitches.
+>
+> Let's check it in vop2_crtc_atomic_check().
+>
+> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> ---
+> Changes in v2:
+> - Relax the frequency tolerance to 0.5%(Alexey).
+> - Try to get real frequency of dclk(sashiko).
+> - Use drm_dbg() instead of drm_warn()(sashiko).
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++=
+++++++
+>  1 file changed, 59 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/d=
+rm/rockchip/rockchip_drm_vop2.c
+> index c7e68981707d..75389b190af5 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> @@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop=
+2_video_port *vp,
+>         return 0;
+>  }
+>
+> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
+> +                                      struct drm_crtc *crtc,
+> +                                      struct drm_atomic_commit *state,
+> +                                      struct drm_crtc_state *crtc_state)
+> +{
+> +       struct vop2 *vop2 =3D vp->vop2;
+> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(cr=
+tc_state);
+> +       struct drm_encoder *encoder;
+> +       long request_rate =3D 0, round_rate;
+> +
+> +       if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_st=
+ate))
+> +               return 0;
+> +
+> +       if (vcstate->output_type !=3D DRM_MODE_CONNECTOR_HDMIA &&
+> +           vcstate->output_type !=3D DRM_MODE_CONNECTOR_DisplayPort)
+> +               return 0;
 
-Thanks.
+Does the same logic apply to eDP, too, especially given that it can
+drive a regular DP connector via an onboard adapter, as I believe some
+Cherry carrier board does?
 
--- 
-Dmitry
+> +       /*
+> +        * When the HDMI PLL is available, we assumed that any frequencie=
+s can be obtained.
+> +        * Otherwise, use the system CRU and check if the frequency is av=
+ailable.
+> +        */
+> +       if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
+
+Can we also check the link type, so that the logic doesn't break once
+FRL is introduced, which uses the PHY PLL for the link clock instead
+of the pixel clock?
+
+> +               struct clk *pll_hdmiphy;
+> +
+> +               pll_hdmiphy =3D vop2_hdmi_phy_get_parent(vop2, crtc, stat=
+e, crtc_state);
+> +               if (pll_hdmiphy)
+> +                       return 0;
+> +       }
+> +
+> +       drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder=
+_mask) {
+> +               struct rockchip_encoder *rkencoder =3D to_rockchip_encode=
+r(encoder);
+> +
+> +               request_rate =3D vop2->ops->get_dclk_rate(vp, rkencoder->=
+crtc_endpoint_id,
+> +                                                       crtc_state);
+> +       }
+> +
+> +       if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
+> +               request_rate *=3D 2;
+> +
+> +       if (!request_rate)
+> +               return -EINVAL;
+> +
+> +       round_rate =3D clk_round_rate(vp->dclk, request_rate);
+> +       if (round_rate < 0)
+> +               return -EINVAL;
+> +       if (abs(round_rate - request_rate) > request_rate / 200) {
+
+Can this truncating division misfire for any non-round rates? It's
+perhaps unlikely, but swapping the expression around to make the 200 a
+multiplier instead of a divisor might be good regardless, given that
+this only runs on AArch64 and thus won't overflow the long type.
+
+Best regards,
+Alexey
