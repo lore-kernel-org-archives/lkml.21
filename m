@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782161;
-	b=g1pnn3N5wLE2dcJr2o7cgk0szQygQCYUrOX59qzYdp51Qb1EE+xvDYp6TNiHMXbRpiAi
-	 vzhspKLcrRvyyXFq794HeMCxBqA8MsS+HuNEM1xqSC6Fb7pCucKlamj8C9Ay1frrFU/Lu
-	 xIHQundUA6JWZR8I5pnj5lQDG/lSLTJ0MemYRQlduqgzcAKIs+sCho5aUocgCWP4gL+Zh
-	 WzaaIIqfjL9hm4i4Bx2fYPsczXlMTpboG3qzab/MYrlYNpPYzNGJlBEycEx9/PHV9PPVM
-	 u97fOu3jTWXH+aHnppxJi2MbIAtoKbwZTUX7yx5zr5P5MNkLiyaTgJEEtnJ5H03SM8Q==
+	t=1797782268;
+	b=YsxU0hH5B8i7s7H5oe2+kJdviEmNO1J+d8AUE2jOIJTJK1XpsBtkZ2a4Lc4V5TK8PPJD
+	 LmM19fJFo/L8Fn8IzGhytUddrZejARNhkmfF7OyoFCYFiWQ51nVxdJiiXfF6aYLPnBzGK
+	 iZk5kLKYakPPxnCCE6ZJAC4rUin60IjzFwpQyBghvQc36gy/de/W5gXuciotF0GWqRWup
+	 usNBcJb1TVop2gQcz9wx/RFaNK8sgoadp0gZ66VtAvBRlyNEBU6razCC+1/6R4L0IrpZK
+	 btYn8ygO2dhjeKxSPBYk6lP6srEi85ItgPKe9lkF/38aQSj43HMGCe8CI83c2NqvTKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uMqui0g3JcEPfcx/R3qS0hytBJaXX6cUSEhjz4Py7ws=;
-	b=4y8sdRza+emnETOxuI7ecgzJStAeF8h2ZB1bbw8uobgGaXYX/Qibmfg/PItqHqbPwSOt
-	 nM8R1JOnoAiAgBRYxbajqtg+RxEkX5Lm3Pz6AC0uAWorLMHPBWGb/U2W3VpGvukvKcw0R
-	 XrKQF3JUq1MZ8X5PJwFv9l3uc9bFYixUXueVGhv7CriqH/ap1EKwDizn3dFYsAIpWqZkI
-	 BHTqHpMm53hhW2HsFCPZ9SbDtL8zsLBCpqsIi6bc69plXRcaRce3u75hlEPEkfmIm81/d
-	 f9SgJk/U4IPc4qjuQRtNkyiCI19rQdGNzFzBAB0xw+b4/CrPPF1Z1O+Y2hEsqRxs6Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782268;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=51sgW7giK2XBc6aLeoMj4dHHQHLXqoCzBT7hBjLozqg=;
+	b=AszDTM/ZfUA4c6RCroyHGfKDfQdBQ12eSjK23n+9auNZ7tFjY6I+mKxgKETK8PLA2qrC
+	 DgQ+9JY289W+Pw38jhnDuGehXpsJO8dWJd4bf6Htc4Eg7kvsAU8RiDZXD541yQyhRlh0n
+	 AD8wh4vMrQFujs5TKz/soBE5c/uyhnoETRthq2z/VkI7pGWd1yq7MZkJHXb37c0wKYJVY
+	 yqhuCV7YB3jsZVaAQldzFEQtZXGCOhCMRi03I2gyPIG4b9HM3bHPVJOnXJbQftq2f3KB4
+	 ed4olXm0kV0Wc6JXPWX4BDXq2mCNcaMrKhkFMfVOV/pABB3ZP1VQshLfM6g+Rx+lMhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZCq6K24;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GFMcmxaO;
+	arc=none smtp.remote-ip=91.218.175.97
+Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD01A606A31A;
-	Sun, 20 Dec 2026 15:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920C9606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:57:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920C9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZCq6K24
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AC561F000D9;
-	Sun, 20 Dec 2026 15:55:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782161;
-	bh=uMqui0g3JcEPfcx/R3qS0hytBJaXX6cUSEhjz4Py7ws=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LZCq6K24PML5CRoWO/q5PZKk1KC3flG5lLphUA8XuEMMdGqN4M9moEHTf8+vaJzsh
-	 x4OZl7a8vwH4od8i87S8AgFHLRbWSZo699npppL4gqEIsqsBEK8sGvdtbQuPFMVd1+
-	 DTlj1wQtEczXUQq4ritfJgUTGQOE3CVCKnXM8QeWuroIpoW6rlVlnr6giC/SwU+R1P
-	 aSRiaO6h2hl77nakdwIm4kC8ssAmu9rCbCekwyLFBx2aHamdeLpWa7tvqFH3E3Mrjp
-	 jK6CY13kqoADvGO+FXnh5gy8p3F9jJ77A71KOuQapZGys2i6og0SoIadWpivk7Ou5Q
-	 lx84UKOitfM4g==
-Date: Sun, 20 Dec 2026 15:55:50 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 16/21] iio: adc: ad4170-4: Drop ad4170_iout_pin_tbl
-Message-ID: <20261220155550.1eaaddb4@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-16-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-16-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GFMcmxaO
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aVF/2vB5cHFmjrZfv6JXG6rySCviw8IziIK4xC6cOmk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797782265; v=1; x=1798387065;
+ b=GFMcmxaOgS8feAutE1zXdTrZySOEQ1PSkqTQenGmzlJRrCFjb7la3qcXtGaaHwwh4ibSCk1Q
+ uW1P2MOkEalf8cAqtmQzaKNR2kxrC1dPYuRdFPBwdXrpNGdUZ+uhJZ5L9tVW8n6p6nR5yk3FNcj
+ 7FSk6CerUoJNSQwp/Kz991Zw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 521609373ed5f142;
+	Sun, 20 Dec 2026 15:57:45 +0000
+X-Mizu-Trace-ID: 521609373ed5f142
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: jpoimboe@kernel.org,
+	puranjay@kernel.org
+Cc: peterz@infradead.org,
+	joe.lawrence@redhat.com,
+	song@kernel.org,
+	mbenes@kernel.org,
+	guodongtai@kylinos.cn,
+	live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/5] objtool/klp: Find ftrace call sites on arm64
+Date: Sun, 20 Dec 2026 07:57:34 -0800
+Message-ID: <20261220155739.400833-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,21 +69,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 16:10:36 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+From: George Guo <guodongtai@kylinos.cn>
 
-> The valid CURRENT_SOURCEn I_OUT_PIN values are the analog input pins and
-> GPIO0 to GPIO3, which are two contiguous ranges. Check them directly
-> instead of looking the pin up in a table listing every value, and check
-> the pin availability in the same branch that identifies the pin type.
-> 
-> This prepares for devices with a different number of analog input pins,
-> for which a fixed table of valid pins would no longer fit.
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Applied.
+klp diff rejects a changed function which has no ftrace call site.  It
+looks for call sites only in __mcount_loc, but arm64 records them in
+__patchable_function_entries (PFE), so every changed function is
+rejected there:
+
+  error: objtool: target: no ftrace call site, can't patch
+
+Patch 1 fixes the PFE lookup for objects where some functions start with
+BTI C and others don't.  Patch 2 makes klp diff find the call sites in
+the PFE sections.  Patch 3 builds the arm64 test fixtures with ftrace,
+and patches 4 and 5 add tests for the two problems Sashiko found in v1.
+
+The series applies on top of Josh's arm64 klp-build v5 [1].
+
+Josh, patch 1 fixes "objtool/klp: Add arm64 support for prefix/PFE
+detection" from that series, so its Fixes: hash will change when you
+repost.  Feel free to fold patch 1 into yours.  Patch 2 fixes a commit
+which is already in tip objtool/core.
+
+Tested with the objtool klp self-tests:
+
+                                        before              after
+  arm64, GCC 15.2                       10 pass, 33 fail    45 pass, 0 fail
+  arm64, GCC 15.2, CALL_OPS layout      -                   45 pass, 0 fail
+  arm64, Clang 22                       10 pass, 34 fail    46 pass, 0 fail
+  arm64, Clang 22, CALL_OPS layout      -                   45 pass, 0 fail
+  x86, GCC 15.2                         48 pass, 0 fail     48 pass, 0 fail
+  x86, Clang 22                         51 pass, 0 fail     51 pass, 0 fail
+
+Two notes for running them with a distro GCC, neither related to this
+series:
+
+  - Ubuntu's arm64 GCC needs -fno-pie in CC, like the kernel build.
+    Otherwise the jump label and static call fixtures don't build.
+
+  - test-local-to-global-flip fails when every fixture is built with BTI
+    or, on x86, with CET, which Ubuntu's GCC enables by default.  Making
+    the function global adds a BTI C or ENDBR64, so it really changes.
+    The x86 results above use -fcf-protection=none.
+
+Changes since v1:
+  - New patch 1: handle PFE offsets of 0 and +4 in the same object, for
+    both the call site lookup and the cloned PFE entries (Sashiko).
+  - Read the PFE offset from the original object instead of using the
+    patched object's (Sashiko).
+  - Read the PFE offsets only after finding a changed function, so that
+    klp diff doesn't fail on an unchanged object.  Sashiko reported this
+    on Josh's series.
+  - New patch 3: set the arm64 ftrace flags in lib.sh, as offered in v1.
+  - New patches 4 and 5: add tests for the first two items.
+
+[1] https://lore.kernel.org/all/cover.1797232818.git.jpoimboe@kernel.org/
+
+v1: https://lore.kernel.org/all/20261215025438.40243-1-dongtai.guo@linux.dev/
+
+George Guo (5):
+  objtool/klp: Handle mixed arm64 BTI offsets in PFE relocations
+  objtool/klp: Find ftrace call sites in __patchable_function_entries
+  objtool/klp: Build arm64 test fixtures with ftrace
+  objtool/klp: Add test for mixed arm64 BTI offsets
+  objtool/klp: Add test for a function made notrace on arm64
+
+ tools/objtool/klp-diff.c                      | 76 ++++++++++++++-----
+ .../tests/arm64/fixtures/pfe_mixed_bti.c      | 26 +++++++
+ .../tests/arm64/fixtures/pfe_notrace.c        | 17 +++++
+ .../objtool/tests/arm64/test-pfe-mixed-bti.sh | 37 +++++++++
+ tools/objtool/tests/arm64/test-pfe-notrace.sh | 29 +++++++
+ tools/objtool/tests/lib.sh                    |  7 ++
+ 6 files changed, 175 insertions(+), 17 deletions(-)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
+
+base-commit: be0790732a9e9c69f465b0543b91cc69c5ad02f5
+-- 
+2.53.0
+
