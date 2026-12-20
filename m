@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797775819;
-	b=X0b0f0jlkPEzJlmodnMMBJhoW6BSWGt1Y9YlaRUUx73IJuWfpewvGxF12+BQuMOA5Uub
-	 LA4OwM6iCTlVdEDFTk/KIOTSLNnOS5szOxroy37Vu3TSAfMgLjFZFMuZqX1yF0LIihPNR
-	 2pk604SosQTYHgKTfM5e9SDuEzaYjkzjL0t5if4zWlbcQOx/GNcn4LRHYT8iu4Pwk8Zub
-	 LJnYP93dm5I1hC7+czKG3VRPKeK68+OVVUFl5KE+V+CjAZRk9gTChIcO8WwHeH7Y1/GMf
-	 yHkC3GfUSGvmGgKWvX6XLQ3ng5UtbdJ9hgum7s75d3qE2JKRq3bv+h5/XGhWpVYVCSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=i12GmQMt6iffUBKfNkNn2F9McMpaeUOMO2YzNTWiiTo=;
-	b=23O9KVWW0ExcZ/JfnaKrsFforoWLhuz5DtTYXGuecCIDaDT6ky0XXyU2BQWQATJ4lcjy
-	 XJJ6vyXzQn2En7rER2xcpAxwZPEYObwpGuCsz2Lxad7h8uNL/ivM0E4EaYJKWD0SMnOvu
-	 Z6Yco3h7tp1g6XXg2Vra3NZDc4/XZVzhHetsEDSaO1K3UliryqkC95V41eFawxeihAxUO
-	 seYp8FppZhM0QIkT0fDolnk8DQpx7o/bBAegeQN04Ves9aqM1VH6b6nwk6aIFDZnIWoUT
-	 weQOlzSbP02jCsjU+IUPT9QMhFQAu29euKELB4PqosozMZoow3CWXh6mUBvIZ/EaMgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vjq2Pd9D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797775885;
+	b=KGxmUaQ3Jq/4DlEC2lVR/BdSAefoad5JM1wgH0fbMnSD6B2XNEqU0DPQfIIX/K0Cv0WB
+	 rKyuq/0a7EN+GHUcz+0sXCntMDz5ToR+NTBP7mX4/7yO+1FkqpZo/WchylTxla/u6XYq4
+	 3Rvk8kP2AmvOYqmRAcKmTZ0qcEZUfEmRnDQ0krQzTDx760rr9+gqmZYmQAm9wwOoRK7RV
+	 cfmCT/lyxBsKzp/BRyojYCEyNCrNwqhmtVqmcZdY0XEgF2hdEZyiQSuAXUXCk1qEtLF2I
+	 Pgjxet+77orv9qGLwnqb1ZOTzEctrHUo84zC9N2BIQIGFRw/+l3u8OmGnDh9a0hLK8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775885;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=GF76AAv42xu4uh7pPP7qbjjcjjCRL9FUYBKMcKyeaAo=;
+	b=5Nv5EYownlvlrU7C/AdHynah87z2nluQA4uzk0AumpO0PYSQztoxlpSQx0ukMv8Xs55N
+	 nZDqdTyKAPOT5rVMvYgtsbdRSyAVBkpbhmcdJ3lvUzrjKAnMUPDqp5aryECwC10TQGwj6
+	 /9LkDgaA1jjfJ4u/4RZVWkNuGq31Zj6+GUwVtYhQz6DVssjPlX2n2eyUOTWhI96GYEqs+
+	 C6iUinLEDqX9RDVaIkQnInmICUT5ioHz3eKCXHP+V68qovP8qkqlx6G/1IZobohf3NysD
+	 cjXMKfHh1LCTW1y5jRwUqWe+zw8gFlV/kA8mZYCMpptHPQrYf0x6JlQmXbZbUn1LeRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Tv19cRb9;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D727E606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D727E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D50606A31A;
+	Sun, 20 Dec 2026 14:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D50606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vjq2Pd9D
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b5c0d8a835so31308547b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:10:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797775818; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xoj8CSUwuE3RFvSvB71HUUpepvn6XkEFXB0rL4dpk2FRenmmCzbcK21nzbWJrsms/+
-         g+5PXTFwk/N9LVy09Y+IvbHfJoYKv0E2SugQINuNT58wL2Osmel1/ErNz5guiDnH7TgP
-         +63fvefk5G+pHS4gq5tqsLYBLs4lqiCClCk7aYh24ftxXHZq/JulBxZgHiYuiYBQi4Ym
-         Du+bxpoXSjkW+Bn0YMTESRwfcG17cEMBEsIv683abklT0guYwJggk4JCUKA9RuLKmCg8
-         5s0yznvSlHVtQ6vyC/VIV8j8djNRQtRCm0n+lyzy/0hA9892UAMoL7GoVbLn9bLSkuwt
-         UGoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=i12GmQMt6iffUBKfNkNn2F9McMpaeUOMO2YzNTWiiTo=;
-        fh=4t2ukhO7b1qnuVEMH9bFMOR41R56iBPizdr2qJ8ul4o=;
-        b=bHP3f6bkSA5C28bs3v093ueGTUbqz9dizAMCULOOOi0c063TVs1Rf1xODzrXyWelJo
-         Jr7q5Szi76auNb2128WsaXoOl9iha3ShWBV3tz7i6n5jSfGt9cb6KbNXPCY9IyMB2OkO
-         Fq3XQ+F3llJqCT+CAADh/FnTvhu9Fm+PK1o0VFX3e0qZo30+m3Pzvx6Zsu7vpKmh6SWK
-         dLkvauXGYhZYm4yXZkFJ/CWEa5BORb2q7XxxByqa8e4q+d/dJesHbRN2CtcyVQg81odk
-         sGjC91hEKzKHO1FZhFxOwIKDJaKZyLl5zHKZXGa1byRT21zbgFIsYX5gLECKlwEZXjs/
-         Az0A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797775818; x=1798380618; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i12GmQMt6iffUBKfNkNn2F9McMpaeUOMO2YzNTWiiTo=;
-        b=vjq2Pd9DEH8z9rNEqv/+0udUNwQ1hgGADSMN0eUa6+nH2RebKmtihMf6UA+jfai9cd
-         G9NsT/bY/GPEozDmHcNulLpyxdaIgjRKYSb0NKk78J1bRRzONFj2r+uDxuTECL35AA/n
-         o0fiofULxbCaYi2UfJPdm5AvT0dFy1HMtAaa2AU03/CB0juDIfoPakkPY8Y2MJYmZf9H
-         q2hts8VjvDFSsua1VERVRSrDhfYMol6ALQR93N8N/kvTHtUG61PSvL+817UlQbSazzzU
-         85XHuoofjq0vhcWOuRe56EwMRlkBMHcG5zj+nuh0SduXeI/jwF7MmWuCk3kptEBidXr7
-         qwsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797775818; x=1798380618;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=i12GmQMt6iffUBKfNkNn2F9McMpaeUOMO2YzNTWiiTo=;
-        b=GVrtZrZtTri9FhWwIDtu3kM5RUjiAeQwJThstCjMjA8n2yKH6kp9WzWiXrdZJc1IgO
-         gcmIF8uqt2gOCMVnwxtrj4iXnjEwMUzGG5MaY+0TMgeIull3Xfd09sRtSv1z8IsjEhIQ
-         /Iedug7hpAC5OuvLsUu/kyT32OeL0Eh89ol3F/0kpPJfrauemhKWrUgCwrw17e29eKL5
-         GhEO0I8IllBo3JuO0R1YLsLgn2g3tLV/HTLik5W49j7rLd8xZIlTWhzfqhm+oAhK5Lyd
-         QrqRQbqV1EPefia4FUG2zyvTI5A5XQyywW3HlNEXvF1z4TOFu2wkrd+g1MBRWpCcJJpO
-         pv+w==
-X-Forwarded-Encrypted: i=1; AL+hErFH8Gbsn8S+6O5g3czf1QOTkZdAJIw+5gx9XCf5n79kXHcz3fd5tqzMj06PY4gYf+0NsN0RKdVQGrx9ncM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgjLQvLMeLcOzVZSDGe3sDM78iwLD5HdMcpA6Dha7M4W+7p9Um
-	asdG29a+7oHs6vTKuANifhvELyej6+FrodcojMGNmNdTMXaEx+aJgCuAQF7Si10GzCv1vFxyTIz
-	QMQv67hCkBDKnAA2VOcq+MKb/pX5lep4=
-X-Gm-Gg: AZFdTZcbMbA3S67IG0CYq5rHcrduRivqDSnegYRhkLWFyjBtNCtlb5yx3x0k0dbIFPf
-	PWLi4ZSK1jp68IpqB5AzmxQskwoeJ6VK0ggmshJhZv9JJXWEitzJjWIgaSeHv2MZxX+DJutBH8R
-	W5NagJOZOaVpJ2PodWGQG9OGxUCyQ27RIGIfp4PqENLBaK3wiq7RZrqz8mHMb46sXIvpHb7+e3A
-	MlhOAYG1DA/o0elghkzD1mDtQMUFYSPOFBX9APJf6jKQKjAvaS2+jCn2UA6s7ulqsAgTw5z7pbX
-	pfkreul5/hX6KQqKxFPK6ciQOvtama0T+EjIX9g7VEvSR7mTRgbTePdJwEYd67NJjTfkpcouPiI
-	fmvW3CRV0I/NYh1tS0IxQZ8DETGl3MJNnoZ9cYzR3VEXT4Yg7YxsBYIsI2REgkew0QjUFLyv8qq
-	xorH+RhyCHafeU7hdFshAo2/giXElrh9AggEo=
-X-Received: by 2002:a05:690e:12cf:b0:681:f133:2651 with SMTP id
- 956f58d0204a3-681f1333f5amr285198d50.24.1797775817704; Sun, 20 Dec 2026
- 06:10:17 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 20 Dec 2026 08:10:16 -0600
-In-Reply-To: <1795844918.22303.56574936672463@163.com>
-References: <1795844918.22303.56574936672463@163.com>
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Tv19cRb9
+Received: from PC-202605011814.localdomain (unknown [58.241.16.34])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7192946e0;
+	Sun, 20 Dec 2026 22:11:16 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Priyank Rathod <rathodpriyank@google.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	Ziwen Wang <ziwenwang@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] PCI: shpchp: Fix poll timer teardown and cleanup ordering
+Date: Sun, 20 Dec 2026 23:11:15 +0900
+Message-Id: <20261220141115.4186657-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,139 +58,274 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: No Thanks <lord.xidious@gmail.com>
-Date: Sun, 20 Dec 2026 08:10:16 -0600
-X-Gm-Features: Aa3M54rMnBs9adRGGT_GKDSExtyo5jyZCwqqtkNooJUAYmRVhJQlI6nDseaO2pU
-Message-ID: <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
-Subject: Re: [PATCH] sched/rt: push a queued task when its priority is boosted
-To: regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-rt-users@vger.kernel.org
-Content-Type: multipart/mixed; boundary="000000000000004b2d0663114ddf"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa293cae0b103a1kunm35f1c9a1b6167
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZThlMVh0fSB4fSkxNT0NMGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJT0pVSk1VSE9ZV1kWGg8SFR0UWUFZT0tIVUpLSEpPSE
+	xVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Tv19cRb9aCoaW3ooqYmd2sAiVit2DokvfUh4vVPNF13gsqCXsiMxcldlkUMPphYSlD4mfFuAXq0rYPzx/1G7/HeNk1XqOFIHMMlM78V4gB+cmVI3MbQ3EOPAeO4yH3JUI1QsGoSoZHTlaQVIfXevD3oUXvLJJtSMQ6V9qCVAZr4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=GF76AAv42xu4uh7pPP7qbjjcjjCRL9FUYBKMcKyeaAo=;
+	h=date:mime-version:subject:message-id:from;
 
---000000000000004b2d0663114ddf
-Content-Type: text/plain; charset="UTF-8"
+When shpchp is loaded with shpchp_poll_mode=1, int_poll_timeout()
+calls shpc_isr(0, ctrl) and unconditionally rearms ctrl->poll_timer via
+start_int_poll_timer() -> add_timer(). However, shpchp_release_ctlr()
+cancels the timer with asynchronous timer_delete(), which neither waits
+for an in-flight callback on another CPU nor prevents rearming before
+iounmap(ctrl->creg) and kfree(ctrl) in shpc_remove() and shpc_probe()
+error paths.
 
-Hi Chaosheng,
+In addition, teardown has several ordering races:
+- shpchp_release_ctlr() calls cleanup_slots(ctrl) before stopping the
+  poll timer or quiescing slot event dispatch (and shpc_probe() also
+  calls cleanup_slots(ctrl) before shpchp_release_ctlr() on the sysfs
+  creation error path), allowing shpc_isr() to traverse ctrl->slot_list
+  and access freed slots or destroyed workqueues. Meanwhile, freeing the
+  IRQ before cleanup_slots(ctrl) in default interrupt mode would break
+  CMD_INTR_PENDING wakeups for shpc_wait_cmd() while draining in-flight
+  SHPC commands.
+- cleanup_slots() deletes each slot from ctrl->slot_list before
+  deregistering sysfs and draining slot->wq, so a draining remove_board()
+  calling shpchp_find_slot() can hit NULL or traverse a removed node. It
+  also uses non-sync cancel_delayed_work() before draining slot->wq,
+  allowing an already-queued INT_BUTTON_PRESS item to re-arm the 5 s
+  slot->work timer right before slot->wq and slot are freed.
+- Masking SLOT_REG(i) or SERR_INTR_ENABLE while shpc_isr() can still run
+  races with shpc_isr()'s read-modify-write updates to those registers.
+- shpchp_poll_mode is a 0644 writable module parameter; changing it
+  between shpc_init() and shpchp_release_ctlr() causes teardown to skip
+  poll_timer deletion or run it on an uninitialized timer while leaking
+  or falsely freeing the IRQ.
 
-I built and tested the version from your November 28 reply, the one
-that re-adds the pushable_tasks entry before queuing the push:
+Snapshot ctrl->poll_mode in shpc_init(). In shpchp_release_ctlr(), set
+ctrl->releasing and call timer_shutdown_sync() (in poll mode) or
+synchronize_irq() (in interrupt mode) before cleanup_slots(ctrl),
+skipping slot event dispatch in shpc_isr() while ctrl->releasing is set
+so CMD_INTR_PENDING wakeups and RW1C slot status clears continue working
+during drain. In cleanup_slots(), run a first pass over ctrl->slot_list
+to deregister sysfs, flush slot->wq (draining any queued
+INT_BUTTON_PRESS items), synchronously cancel slot->work with
+cancel_delayed_work_sync(), and destroy slot->wq before unlinking and
+freeing slots in a second pass. After cleanup_slots() finishes, free the
+IRQ so shpc_isr() can no longer run, mask all slot and controller
+interrupts/SERRs, and then disable MSI. Also drop the premature
+err_cleanup_slots step in shpc_probe().
 
-	if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
-		dequeue_pushable_task(rq, p);
-		enqueue_pushable_task(rq, p);
-		if (p->prio >= rq->donor->prio)
-			rt_queue_push_tasks(rq);
-	}
+An LLM assisted with this patch.
 
-This applies cleanly on top of v7.4-rc7. I built it with
-CONFIG_FTRACE, CONFIG_FUNCTION_TRACER and CONFIG_DYNAMIC_FTRACE
-enabled and added two temporary trace_printk probes for testing
-purposes only, not part of the patch: one at the top of the new
-branch in prio_changed_rt(), and one right after
-pick_next_pushable_task() in push_rt_task().
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org # v6.2+
+Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hust.edu.cn
+Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+Changes in v3 (addressing review feedback from Priyank Rathod):
+- Reorder cleanup_slots() into two passes: deregister sysfs,
+  flush_workqueue(slot->wq), cancel_delayed_work_sync(&slot->work), and
+  destroy_workqueue(slot->wq) while ctrl->slot_list stays intact (so
+  draining remove_board() calls to shpchp_find_slot() cannot hit NULL or
+  a removed list node and queued INT_BUTTON_PRESS items cannot re-arm
+  slot->work after cancel), then unlink and free all slots.
+- Move SLOT_REG(i) and SERR_INTR_ENABLE masking after
+  timer_shutdown_sync()/free_irq() (and before pci_disable_msi()) so
+  register read-modify-write updates cannot race with shpc_isr().
+- Drop non-standard Assisted-by trailer (kept disclosure in prose).
+- Link to v2: https://lore.kernel.org/all/20261217082106.2056676-1-runyu.xiao@seu.edu.cn/
 
-The reproducer is three SCHED_RR threads on a 2-CPU guest: a priority
-50 task that busy-loops forever pinned to CPU0, a priority 1 task
-that holds a PTHREAD_PRIO_INHERIT mutex, and a main thread at
-priority 10 on CPU1 that blocks on that mutex to trigger the PI
-boost. The low-priority holder starts pinned to CPU0 only and gets
-its affinity widened to CPU0+CPU1 immediately before the main thread
-blocks, so the boost lands while it is queued but not running, with
-nr_cpus_allowed > 1.
+Changes in v2:
+- Keep CMD_INTR_PENDING wakeups and IRQ registration active during
+  cleanup_slots() in interrupt mode so in-flight workqueue items and
+  sysfs callers issuing shpc_write_cmd() do not stall for the 1000 ms
+  timeout.
+- Add ctrl->releasing and synchronize_irq() before cleanup_slots() to
+  stop slot event dispatch while still clearing RW1C slot status bits.
+- Link to v1: https://lore.kernel.org/all/20261214055035.643728-1-runyu.xiao@seu.edu.cn/
 
-Across 5 trials, the branch fired on 4 of them (the 5th trial's boost
-happened to make the holder outrank the donor outright, taking the
-resched_curr() branch instead, which is expected and correct). All 4
-times the branch fired, the trace looked like this:
+ drivers/pci/hotplug/shpchp.h      |  2 ++
+ drivers/pci/hotplug/shpchp_core.c | 14 ++++----
+ drivers/pci/hotplug/shpchp_hpc.c  | 55 +++++++++++++++++--------------
+ 3 files changed, 41 insertions(+), 30 deletions(-)
 
-    prio_changed_rt: branch hit comm=pi_push_test newprio=89
-donorprio=49 will_push=1
-    push_rt_task: pick_next_pushable_task picked comm=pi_push_test prio=89
+diff --git a/drivers/pci/hotplug/shpchp.h b/drivers/pci/hotplug/shpchp.h
+index a425530e09393..9813231d45c4a 100644
+--- a/drivers/pci/hotplug/shpchp.h
++++ b/drivers/pci/hotplug/shpchp.h
+@@ -86,6 +86,8 @@ struct controller {
+ 	unsigned long mmio_size;
+ 	void __iomem *creg;
+ 	struct timer_list poll_timer;
++	bool poll_mode;
++	bool releasing;
+ };
+ 
+ /* Define AMD SHPC ID  */
+diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpchp_core.c
+index 8d6f8eea599d5..57697807a0c15 100644
+--- a/drivers/pci/hotplug/shpchp_core.c
++++ b/drivers/pci/hotplug/shpchp_core.c
+@@ -127,11 +127,15 @@ void cleanup_slots(struct controller *ctrl)
+ {
+ 	struct slot *slot, *next;
+ 
++	list_for_each_entry(slot, &ctrl->slot_list, slot_list) {
++		pci_hp_deregister(&slot->hotplug_slot);
++		flush_workqueue(slot->wq);
++		cancel_delayed_work_sync(&slot->work);
++		destroy_workqueue(slot->wq);
++	}
++
+ 	list_for_each_entry_safe(slot, next, &ctrl->slot_list, slot_list) {
+ 		list_del(&slot->slot_list);
+-		cancel_delayed_work(&slot->work);
+-		destroy_workqueue(slot->wq);
+-		pci_hp_deregister(&slot->hotplug_slot);
+ 		kfree(slot);
+ 	}
+ }
+@@ -282,13 +286,11 @@ static int shpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	rc = shpchp_create_ctrl_files(ctrl);
+ 	if (rc)
+-		goto err_cleanup_slots;
++		goto err_out_release_ctlr;
+ 
+ 	pdev->shpc_managed = 1;
+ 	return 0;
+ 
+-err_cleanup_slots:
+-	cleanup_slots(ctrl);
+ err_out_release_ctlr:
+ 	shpchp_release_ctlr(ctrl);
+ err_out_free_ctrl:
+diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpchp_hpc.c
+index 183bf43510a10..b4d1bf6e2187c 100644
+--- a/drivers/pci/hotplug/shpchp_hpc.c
++++ b/drivers/pci/hotplug/shpchp_hpc.c
+@@ -268,7 +268,7 @@ static inline int shpc_wait_cmd(struct controller *ctrl)
+ 	unsigned long timeout = msecs_to_jiffies(1000);
+ 	int rc;
+ 
+-	if (shpchp_poll_mode)
++	if (ctrl->poll_mode)
+ 		rc = shpc_poll_ctrl_busy(ctrl);
+ 	else
+ 		rc = wait_event_interruptible_timeout(ctrl->queue,
+@@ -539,8 +539,20 @@ void shpchp_release_ctlr(struct controller *ctrl)
+ 	int i;
+ 	u32 slot_reg, serr_int;
+ 
++	WRITE_ONCE(ctrl->releasing, true);
++	if (ctrl->poll_mode)
++		timer_shutdown_sync(&ctrl->poll_timer);
++	else
++		synchronize_irq(ctrl->pci_dev->irq);
++
++	cleanup_slots(ctrl);
++
++	if (!ctrl->poll_mode)
++		free_irq(ctrl->pci_dev->irq, ctrl);
++
+ 	/*
+-	 * Mask event interrupts and SERRs of all slots
++	 * Mask event interrupts and SERRs of all slots and controller after
++	 * shpc_isr() can no longer run and race on register read-modify-write.
+ 	 */
+ 	for (i = 0; i < ctrl->num_slots; i++) {
+ 		slot_reg = shpc_readl(ctrl, SLOT_REG(i));
+@@ -552,23 +564,14 @@ void shpchp_release_ctlr(struct controller *ctrl)
+ 		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
+ 	}
+ 
+-	cleanup_slots(ctrl);
+-
+-	/*
+-	 * Mask SERR and System Interrupt generation
+-	 */
+ 	serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 	serr_int |= (GLOBAL_INTR_MASK  | GLOBAL_SERR_MASK |
+ 		     COMMAND_INTR_MASK | ARBITER_SERR_MASK);
+ 	serr_int &= ~SERR_INTR_RSVDZ_MASK;
+ 	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
+ 
+-	if (shpchp_poll_mode)
+-		timer_delete(&ctrl->poll_timer);
+-	else {
+-		free_irq(ctrl->pci_dev->irq, ctrl);
++	if (!ctrl->poll_mode)
+ 		pci_disable_msi(ctrl->pci_dev);
+-	}
+ 
+ 	iounmap(ctrl->creg);
+ 	release_mem_region(ctrl->mmio_base, ctrl->mmio_size);
+@@ -759,7 +762,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 
+ 	ctrl_dbg(ctrl, "%s: intr_loc = %x\n", __func__, intr_loc);
+ 
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/*
+ 		 * Mask Global Interrupt Mask - see implementation
+ 		 * note on p. 139 of SHPC spec rev 1.0
+@@ -798,24 +801,26 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 		ctrl_dbg(ctrl, "Slot %x with intr, slot register = %x\n",
+ 			 hp_slot, slot_reg);
+ 
+-		if (slot_reg & MRL_CHANGE_DETECTED)
+-			shpchp_handle_switch_change(hp_slot, ctrl);
++		if (!READ_ONCE(ctrl->releasing)) {
++			if (slot_reg & MRL_CHANGE_DETECTED)
++				shpchp_handle_switch_change(hp_slot, ctrl);
+ 
+-		if (slot_reg & BUTTON_PRESS_DETECTED)
+-			shpchp_handle_attention_button(hp_slot, ctrl);
++			if (slot_reg & BUTTON_PRESS_DETECTED)
++				shpchp_handle_attention_button(hp_slot, ctrl);
+ 
+-		if (slot_reg & PRSNT_CHANGE_DETECTED)
+-			shpchp_handle_presence_change(hp_slot, ctrl);
++			if (slot_reg & PRSNT_CHANGE_DETECTED)
++				shpchp_handle_presence_change(hp_slot, ctrl);
+ 
+-		if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
+-			shpchp_handle_power_fault(hp_slot, ctrl);
++			if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
++				shpchp_handle_power_fault(hp_slot, ctrl);
++		}
+ 
+ 		/* Clear all slot events */
+ 		slot_reg &= ~SLOT_REG_RSVDZ_MASK;
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+  out:
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/* Unmask Global Interrupt Mask */
+ 		serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 		serr_int &= ~(GLOBAL_INTR_MASK | SERR_INTR_RSVDZ_MASK);
+@@ -987,7 +992,9 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+ 
+-	if (shpchp_poll_mode) {
++	ctrl->poll_mode = READ_ONCE(shpchp_poll_mode);
++
++	if (ctrl->poll_mode) {
+ 		/* Install interrupt polling timer. Start with 10 sec delay */
+ 		timer_setup(&ctrl->poll_timer, int_poll_timeout, 0);
+ 		start_int_poll_timer(ctrl, 10);
+@@ -1028,7 +1035,7 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
+ 			      CON_PFAULT_INTR_MASK | SLOT_REG_RSVDZ_MASK);
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/* Unmask all general input interrupts and SERR */
+ 		tempdword = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 		tempdword &= ~(GLOBAL_INTR_MASK | COMMAND_INTR_MASK |
+-- 
+2.34.1
 
-That is the fix working as intended: pick_next_pushable_task()
-immediately picks up the boosted task at its new priority (89, not
-the stale value it had when first enqueued), confirming the
-re-add-before-push ordering actually closes the gap Sebastian found.
-Without your November 28 change, I separately confirmed the older
-version's branch does execute and has_pushable_tasks(rq) does return
-true, but that alone does not prove the push targets the right task.
-
-The kernel booted and ran all 5 trials cleanly each time, no crash,
-no warning, no lockup, across repeated runs on both an unpatched and
-a patched v7.4-rc7 build.
-
-I have not been able to test the original pro-audio workload itself
-or RT_PUSH_IPI interaction, since I only have a 2-vCPU TCG guest here
-with no real audio hardware or hardware timers to reproduce the
-multi-second stalls directly. This confirms the mechanism in
-isolation, not the original bug's full workload.
-
-Tested-by: David Fisk <lord.xidious@gmail.com>
-
-Thanks,
-David
-
---000000000000004b2d0663114ddf
-Content-Type: text/plain; charset="US-ASCII"; name="0007-reply-sched-rt-tested-by.txt"
-Content-Disposition: attachment; 
-	filename="0007-reply-sched-rt-tested-by.txt"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: 1b46d49704c27ee1_0.1
-
-U0VORCBUTzogQ2hhb3NoZW5nIFF1IDxxdWNoYW9zaGVuZzAwMDQwNkAxNjMuY29tPiwgQ2hhb3No
-ZW5nIFF1IDxjaGFvc2hlbmcucXUubGludXhAZ21haWwuY29tPgpDQzogU2ViYXN0aWFuIEFuZHJ6
-ZWogU2lld2lvciA8YmlnZWFzeUBsaW51dHJvbml4LmRlPiwgU3RldmVuIFJvc3RlZHQgPHJvc3Rl
-ZHRAZ29vZG1pcy5vcmc+LCBNYXJ0aW4gS2luZyA8bWFydGluM2t4QGdtYWlsLmNvbT4sIFBldGVy
-IFppamxzdHJhIDxwZXRlcnpAaW5mcmFkZWFkLm9yZz4sIEp1cmkgTGVsbGkgPGp1cmkubGVsbGlA
-cmVkaGF0LmNvbT4sIFRob3JzdGVuIExlZW1odWlzIDxyZWdyZXNzaW9uc0BsZWVtaHVpcy5pbmZv
-PiwgcmVncmVzc2lvbnNAbGlzdHMubGludXguZGV2LCBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwu
-b3JnLCBsaW51eC1ydC11c2Vyc0B2Z2VyLmtlcm5lbC5vcmcKSU4tUkVQTFktVE86IDwxNzk1ODQ0
-OTE4LjIyMzAzLjU2NTc0OTM2NjcyNDYzQDE2My5jb20+ClNVQkpFQ1QgTElORTogUmU6IFtQQVRD
-SF0gc2NoZWQvcnQ6IHB1c2ggYSBxdWV1ZWQgdGFzayB3aGVuIGl0cyBwcmlvcml0eSBpcyBib29z
-dGVkCgpCT0RZIFNUQVJUCkhpIENoYW9zaGVuZywKCkkgYnVpbHQgYW5kIHRlc3RlZCB0aGUgdmVy
-c2lvbiBmcm9tIHlvdXIgTm92ZW1iZXIgMjggcmVwbHksIHRoZSBvbmUKdGhhdCByZS1hZGRzIHRo
-ZSBwdXNoYWJsZV90YXNrcyBlbnRyeSBiZWZvcmUgcXVldWluZyB0aGUgcHVzaDoKCglpZiAob2xk
-cHJpbyA+IHAtPnByaW8gJiYgcC0+bnJfY3B1c19hbGxvd2VkID4gMSkgewoJCWRlcXVldWVfcHVz
-aGFibGVfdGFzayhycSwgcCk7CgkJZW5xdWV1ZV9wdXNoYWJsZV90YXNrKHJxLCBwKTsKCQlpZiAo
-cC0+cHJpbyA+PSBycS0+ZG9ub3ItPnByaW8pCgkJCXJ0X3F1ZXVlX3B1c2hfdGFza3MocnEpOwoJ
-fQoKVGhpcyBhcHBsaWVzIGNsZWFubHkgb24gdG9wIG9mIHY3LjQtcmM3LiBJIGJ1aWx0IGl0IHdp
-dGgKQ09ORklHX0ZUUkFDRSwgQ09ORklHX0ZVTkNUSU9OX1RSQUNFUiBhbmQgQ09ORklHX0RZTkFN
-SUNfRlRSQUNFCmVuYWJsZWQgYW5kIGFkZGVkIHR3byB0ZW1wb3JhcnkgdHJhY2VfcHJpbnRrIHBy
-b2JlcyBmb3IgdGVzdGluZwpwdXJwb3NlcyBvbmx5LCBub3QgcGFydCBvZiB0aGUgcGF0Y2g6IG9u
-ZSBhdCB0aGUgdG9wIG9mIHRoZSBuZXcKYnJhbmNoIGluIHByaW9fY2hhbmdlZF9ydCgpLCBhbmQg
-b25lIHJpZ2h0IGFmdGVyCnBpY2tfbmV4dF9wdXNoYWJsZV90YXNrKCkgaW4gcHVzaF9ydF90YXNr
-KCkuCgpUaGUgcmVwcm9kdWNlciBpcyB0aHJlZSBTQ0hFRF9SUiB0aHJlYWRzIG9uIGEgMi1DUFUg
-Z3Vlc3Q6IGEgcHJpb3JpdHkKNTAgdGFzayB0aGF0IGJ1c3ktbG9vcHMgZm9yZXZlciBwaW5uZWQg
-dG8gQ1BVMCwgYSBwcmlvcml0eSAxIHRhc2sKdGhhdCBob2xkcyBhIFBUSFJFQURfUFJJT19JTkhF
-UklUIG11dGV4LCBhbmQgYSBtYWluIHRocmVhZCBhdApwcmlvcml0eSAxMCBvbiBDUFUxIHRoYXQg
-YmxvY2tzIG9uIHRoYXQgbXV0ZXggdG8gdHJpZ2dlciB0aGUgUEkKYm9vc3QuIFRoZSBsb3ctcHJp
-b3JpdHkgaG9sZGVyIHN0YXJ0cyBwaW5uZWQgdG8gQ1BVMCBvbmx5IGFuZCBnZXRzCml0cyBhZmZp
-bml0eSB3aWRlbmVkIHRvIENQVTArQ1BVMSBpbW1lZGlhdGVseSBiZWZvcmUgdGhlIG1haW4gdGhy
-ZWFkCmJsb2Nrcywgc28gdGhlIGJvb3N0IGxhbmRzIHdoaWxlIGl0IGlzIHF1ZXVlZCBidXQgbm90
-IHJ1bm5pbmcsIHdpdGgKbnJfY3B1c19hbGxvd2VkID4gMS4KCkFjcm9zcyA1IHRyaWFscywgdGhl
-IGJyYW5jaCBmaXJlZCBvbiA0IG9mIHRoZW0gKHRoZSA1dGggdHJpYWwncyBib29zdApoYXBwZW5l
-ZCB0byBtYWtlIHRoZSBob2xkZXIgb3V0cmFuayB0aGUgZG9ub3Igb3V0cmlnaHQsIHRha2luZyB0
-aGUKcmVzY2hlZF9jdXJyKCkgYnJhbmNoIGluc3RlYWQsIHdoaWNoIGlzIGV4cGVjdGVkIGFuZCBj
-b3JyZWN0KS4gQWxsIDQKdGltZXMgdGhlIGJyYW5jaCBmaXJlZCwgdGhlIHRyYWNlIGxvb2tlZCBs
-aWtlIHRoaXM6CgogICAgcHJpb19jaGFuZ2VkX3J0OiBicmFuY2ggaGl0IGNvbW09cGlfcHVzaF90
-ZXN0IG5ld3ByaW89ODkgZG9ub3JwcmlvPTQ5IHdpbGxfcHVzaD0xCiAgICBwdXNoX3J0X3Rhc2s6
-IHBpY2tfbmV4dF9wdXNoYWJsZV90YXNrIHBpY2tlZCBjb21tPXBpX3B1c2hfdGVzdCBwcmlvPTg5
-CgpUaGF0IGlzIHRoZSBmaXggd29ya2luZyBhcyBpbnRlbmRlZDogcGlja19uZXh0X3B1c2hhYmxl
-X3Rhc2soKQppbW1lZGlhdGVseSBwaWNrcyB1cCB0aGUgYm9vc3RlZCB0YXNrIGF0IGl0cyBuZXcg
-cHJpb3JpdHkgKDg5LCBub3QKdGhlIHN0YWxlIHZhbHVlIGl0IGhhZCB3aGVuIGZpcnN0IGVucXVl
-dWVkKSwgY29uZmlybWluZyB0aGUKcmUtYWRkLWJlZm9yZS1wdXNoIG9yZGVyaW5nIGFjdHVhbGx5
-IGNsb3NlcyB0aGUgZ2FwIFNlYmFzdGlhbiBmb3VuZC4KV2l0aG91dCB5b3VyIE5vdmVtYmVyIDI4
-IGNoYW5nZSwgSSBzZXBhcmF0ZWx5IGNvbmZpcm1lZCB0aGUgb2xkZXIKdmVyc2lvbidzIGJyYW5j
-aCBkb2VzIGV4ZWN1dGUgYW5kIGhhc19wdXNoYWJsZV90YXNrcyhycSkgZG9lcyByZXR1cm4KdHJ1
-ZSwgYnV0IHRoYXQgYWxvbmUgZG9lcyBub3QgcHJvdmUgdGhlIHB1c2ggdGFyZ2V0cyB0aGUgcmln
-aHQgdGFzay4KClRoZSBrZXJuZWwgYm9vdGVkIGFuZCByYW4gYWxsIDUgdHJpYWxzIGNsZWFubHkg
-ZWFjaCB0aW1lLCBubyBjcmFzaCwKbm8gd2FybmluZywgbm8gbG9ja3VwLCBhY3Jvc3MgcmVwZWF0
-ZWQgcnVucyBvbiBib3RoIGFuIHVucGF0Y2hlZCBhbmQKYSBwYXRjaGVkIHY3LjQtcmM3IGJ1aWxk
-LgoKSSBoYXZlIG5vdCBiZWVuIGFibGUgdG8gdGVzdCB0aGUgb3JpZ2luYWwgcHJvLWF1ZGlvIHdv
-cmtsb2FkIGl0c2VsZgpvciBSVF9QVVNIX0lQSSBpbnRlcmFjdGlvbiwgc2luY2UgSSBvbmx5IGhh
-dmUgYSAyLXZDUFUgVENHIGd1ZXN0IGhlcmUKd2l0aCBubyByZWFsIGF1ZGlvIGhhcmR3YXJlIG9y
-IGhhcmR3YXJlIHRpbWVycyB0byByZXByb2R1Y2UgdGhlCm11bHRpLXNlY29uZCBzdGFsbHMgZGly
-ZWN0bHkuIFRoaXMgY29uZmlybXMgdGhlIG1lY2hhbmlzbSBpbgppc29sYXRpb24sIG5vdCB0aGUg
-b3JpZ2luYWwgYnVnJ3MgZnVsbCB3b3JrbG9hZC4KClRlc3RlZC1ieTogRGF2aWQgRmlzayA8bG9y
-ZC54aWRpb3VzQGdtYWlsLmNvbT4KClRoYW5rcywKRGF2aWQKQk9EWSBFTkQK
---000000000000004b2d0663114ddf--
