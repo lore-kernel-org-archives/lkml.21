@@ -1,107 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797796528;
-	b=uarM7salYcHD1fZMUqIfD4Jiep4gbdNWrmTm3D9AWRA9SwYKTwm7/SoWaa0ny6W3Myel
-	 Rk8Meoe+00MVKUJfmysBqtBIOBZL2gOs4DzN5pHSoxovNHCOJgeQPtZZ/c36P4YrDA84c
-	 cGAHEMbg/bR4Z4dug77sQY4a8L94T6dBFUZR4i93e+RSojKiVfOMnGYDF/GfYoJS4+xZQ
-	 dfEpGmmAQzdl53QD95FINwZO3iy6Bz1gV7r/3fMho4p7DPQ1DsOrIOtgt8Bd3+aLW3ue2
-	 aoc2JGCzLhY5yhPbdXVaLQpeNPwLW4lpPSY6zL4ePDAWFLIa3KRXfsaiupE4fulIWoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796528;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Wf7/DyxJYgyxfuVakkcl7SavttgJd5LK7e3Nn08t8+o=;
-	b=RJg1mw9XGPoiEmNisi1u+IFLAudxbTpxeQue+w12zw9qb+bYB/CP7ZAwss+yxmCHcmue
-	 Bxnf47kU3YnlydyJUZqZ5i88rymh9og7vLorjKBx+Po+hGxpuFwgoLC3BblaPMicjGfmH
-	 JNfUbMbZyAE8zuDkxKfIlC0nm0ok5VNatc5BJb3YsoVG3qWwz33kxS1en6/4VS1IWj676
-	 D63p82NmXGJ4zyscxNH80LZoYOykiD2KSzXfz+cluQ+cp5rIxCJC+FnAmE6gAHZWXYfwd
-	 Q9QKTGIfcqs8PkT++UzPHpSw7Ay5+D6x1OdXoMl6Bvf1mapM7R/0jpzsWDW+9kDIxdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eUswljHl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.1
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012001.outbound.protection.outlook.com [52.101.48.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797796997;
+	b=h5ttNbK3zp48xUd+eFcz/Acb4WdUBocDWLnJXRboXYHeY7ckDnZlAx7F5Un/jmhYW6br
+	 61HQrvbTQZfEJ4L7RnGQDBQgEJGvvPNZMgQbT/BCytf+GUJMToprIPk2MZcZqBPbWWGqj
+	 YbWSOuD8cK3n2e9z+xmd1wPpeZWPQ3vnTAM4fraNzyz32nIy4qyqznKrv5JMc7rD1uKoM
+	 ar0R66SUcWtdgP22TgSLqJySGpMqeIa0PBnjNpZiGoLE6Z2dP4Bk/+OsDdVaDoWfzKLZ2
+	 zJCx4TNHMhuDTPpKnbMX8t1yx4AM7dUqODrddWo58PakEZNEg3yazlnm4XigM5IwrAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796997;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3IhQvOuXYiBQjYIm8ObRiY3RwgHh/nY9qEaOZj8Zq3E=;
+	b=tChdEs0XfMVkfah8DM527Gqcx25M83SkRGnq1JT91/Z/M5IKWPBUWG6h+1bTiy/uag39
+	 55M0fy9ZnSUj7tSHY/3ZGUeakghap2MRGTftGeGQD3IyI9Su70NoJIfqLI7MGU4slYeWG
+	 huhNpG0BgRK9kQublhq5GxTeZ5B4QJE0affyuP2je+u+SCv2oGSaa7VAvEHVxTGjoEDTG
+	 YC1wXbzFId0pLeLdgA4yqvUWXarMiSA2MHHXzYrCA6ouJrWXZp67vQx6TwOPXZmQMtZpz
+	 b2WK6M4MtwwHnhxXw+OaBVJfnTyoB8LdpBrQVt7QqAjU92ALU/uyfVjkssihsPyahVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbvZBpXB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A01606A31A;
-	Sun, 20 Dec 2026 19:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A01606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1E080606A333;
+	Sun, 20 Dec 2026 20:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eUswljHl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a3wqWoReJUgL8kwR0H53w5WT3ztKWkI1pv+nQHk46rK/vyeS4uDxCMBRo2WKfDnJVnNbysCrrs5M0bCK0XVxJpU5cpLi8OyvTsmjwnDgUwgbhbEoEJXC/+0qER/iGqr2YjnZJvcpJMHPC1GVPb1J7PiT3pVLam5yJ2Pws5V5wNLPZZDtAuSe4M7oDUS4AZFsZMt2sKTswbz3fZOpsM6LcBrnrtEI+wGAA40kr2I8CaCBGh1VOM7w6XUIQqbpsKaRV9NArdli4oUrzo2bF+G0OlXfa8Gyoly290bGILvXTsAT9T7h5Zvs3WSmPgPzIoVB42cXzBTxx6ekS/dJAzsljw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Wf7/DyxJYgyxfuVakkcl7SavttgJd5LK7e3Nn08t8+o=;
- b=Tm6uc97gcu2N+SUx4AJW8IgtOox40bGoT4LNVttb+Cz2Hl9KtxJL3/vfmttdOdBWkOG2PmltJ9OrXW0NGftz//f7noJ7Qk9Upn5XIlX9KZGKSjoSkWaoN2FhXY8obbcjhO3FynL751m22lHFOkg6P7JO+uqzHbM/r1IcbPTC0iZq++u+wOC2F3Lk+2I0lPbxPyvmh2IMZ/x9GX9lki9STe14mbfdd3KL3yCQjBGiBEfZIjX9eHbVl4zoGOC4AhiLY45wtlve/NIlQQtDYWPuKefCytbBnKbnQYRAfm325MHkAK35enbbFtDraqFEHfxJh2jmgUrQ5jhqz2TwH8wqig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=gmail.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Wf7/DyxJYgyxfuVakkcl7SavttgJd5LK7e3Nn08t8+o=;
- b=eUswljHliViVPPSqr+gQGaeXgdUPxr6SRqmUsTZM5ZY2qN+qSS/sCpVOR/GcsyxV4jsDNb5cBGCIznseDcgGzcmf81Xcdlv0j96tdAO3YAZTNA30ss9hoGlwEXEeDe4QOIuVQJcIgwzlfmfqb+B8fpF4qaL1w9vBE7eWeW9dvyJZ5MFvvKa7UJsaSZZ+nfr2/6782h/wcqBwxErwEaRC87vxam7e9GqHipjpdoSVMGLIkg1wTBhJij1QzL+mPkkY0MZn38PFitnVoRWeLP86I2wbj8+ZSmxcidZbSzyojZHzbMy4N34xC6IP+WnxgfUw8WhIOcC3Usa6Vn24vOb8WQ==
-Received: from MW4P222CA0002.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::7)
- by MW3PR12MB4394.namprd12.prod.outlook.com (2603:10b6:303:54::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 20 Dec
- 2026 19:55:23 +0000
-Received: from BY1PEPF00026967.namprd05.prod.outlook.com
- (2603:10b6:303:114:cafe::61) by MW4P222CA0002.outlook.office365.com
- (2603:10b6:303:114::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sun,
- 20 Dec 2026 19:55:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BY1PEPF00026967.mail.protection.outlook.com (10.167.244.151) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 20 Dec 2026 19:55:22 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 11:55:11 -0800
-Received: from localhost (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
- 2026 11:55:10 -0800
-Date: Sun, 20 Dec 2026 21:55:07 +0200
-From: Leon Romanovsky <leonro@nvidia.com>
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-CC: <chengyou@linux.alibaba.com>, <kaishen@linux.alibaba.com>,
-	<jgg@nvidia.com>, <linux-rdma@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] RDMA/erdma: fix PCI region leak on BAR mask mismatch
- in erdma_probe_dev()
-Message-ID: <20261220195507.GL21659@unreal>
-References: <20261220122132.4030-1-davemadmaxxx@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbvZBpXB
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 184D21F000DA;
+	Sun, 20 Dec 2026 20:03:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797796996;
+	bh=3IhQvOuXYiBQjYIm8ObRiY3RwgHh/nY9qEaOZj8Zq3E=;
+	h=From:To:Cc:Subject:Date;
+	b=KbvZBpXB9AK6HDgXikBN525pSnUA9gK+dAZ0FB/7GTbfIi8dObSef67+VigJCQxGi
+	 sWxkEUb/JHsB20xv1+pIBAqINlKwrLTr7i7Sf8RRFDrao8bTAcmzh6Lf5KJSC0kN/0
+	 fPeqd0MllF+1UNruf4oiNZF8SJ8620S07Jw+uOlxTDb/LmIYxgbJRF1P/b0UiQlOkJ
+	 8SHfc4Xs6EF+SGU27XlPLp7BcqcAFc7lAdpeibmzKezTQNG87YP+gm0MxoHSljJzZ4
+	 tEk4Juitpa5/tI3ciFwcNyCjbhzi7aCAI5R7PV18IJnX1XPbEg2RAO9UrAbCOgf7+m
+	 XvVYZmo1WptGQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v9 00/15] KEYS: Drop key_type_dead
+Date: Sun, 20 Dec 2026 22:02:53 +0200
+Message-ID: <20261220200308.2963925-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,69 +99,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261220122132.4030-1-davemadmaxxx@gmail.com>
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF00026967:EE_|MW3PR12MB4394:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c2b1403-b510-4563-e02c-08df5ed32f10
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|22082099003|18002099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261009223027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	NW7wWg+Oq+t5dMQ/36Ts6Nb0k3eiPlY5xeGa7xp8rINWjnIxZJhMDEY9WsQGl2YcgxVIEnseYUIT7lva4G7+dX1Q+TlB4VI7vrp5cH5HUpVDlFFR21we8Sp97LLRiIJhUx83L6rMwWNkLo8UUCo+ReVxoLzoZcof6wszL9Z0KMjBjb9K8gVWF3JOqnUPD53+guK5cXZsAgwcOaxAvtMV/x9B09bfahRgDNDvbjU41pk91l8JMZaLh5X0sETq28V1lZv+JlGXRDpNu5pKTBXxF5ehdTc3abSi/0ZsbsY3YqQWC1BnUmLCH+38EuVqJZNpj3WbbMODaXOH8re2PlZPdRyNb+6c8ucwm/5XZCCNHqnIwz5K+SgOkd9Gnardb5I2s/FxTPP5eaaZjsuLN2GQsJgGav53EXPc+HVQo1CWXzCJHQ4H9mH1jAu341d9g1FHq9VqZtofo+t+4kmqJ8hQnYYY23h54TMHkNd19K3AhhjMvn9HgbDlnQCTXscVMV99zVv1W9SODCJL8eONGw+Mbo1s84/NkyYa7CfAKr5RG1zuzd4df3lNv8s5DpDDF1hmTG3bIh1Qunzb3zb0vASFQLV9N9xNvha4lnLQfoHJ7pTVDfc404gJt0yOyQFTTv3oqXbCYxrOCfmfj69PegqqgDEPKNNLtqhef5yLqbVZ6BiBcfgrEKpRm6UVwUXlsAPhtquxzX1ffBnt0FSAMRew6g==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	IP3b4JtOtFpMe4Oin9ULB/3p1+/Lena91XhJWQmLKVcX+v9+I/OCcqheXsjVejw5eCvVYzCzQ5w2cNh9bTAZ7v/aoI+pjFAKRWyDfFFvnswepcBH/pyP501Fr7/rY96r0BnyaPxvL0mQlSmlfe6wm/7eyovIX4vvTQMfJSf560rVQkEv0uYaoHUEZKhsBK425L9/JNLPkgyg4qatODCSGxfFg5Qw81a0DkHv88vbahqxTD7wOSmJNfs1Ns1TAzwiWwtkIeJ0U0tTMOjc2g0MoquOJU9cMYQ5Lx/FXmoWDrIDNHXd5xqn5lvquQ1T3xDQJsstM0jvb/M5e8sfxj+at9Ew/BWEwTSn0g0e2blnDS3+LXnWUDhVZhSnobtSRPOo4w4TqGL3iHc6qJdz8lnRNHS/WPwK4/+H4zHWZVZXW7YU+yrR0+aI2Ie5ocyR1mLX
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 19:55:22.9939
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c2b1403-b510-4563-e02c-08df5ed32f10
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF00026967.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4394
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 12:21:32PM +0000, David Maximiliano Hermitte wrote:
-> In erdma_probe_dev(), pci_request_selected_regions() is called before
-> validating that bars == ERDMA_BAR_MASK. If pci_request_selected_regions()
-> succeeds (err == 0) while bars != ERDMA_BAR_MASK, the function jumps to
-> err_ib_device_release, bypassing pci_release_selected_regions() and
-> leaking the requested PCI memory regions.
-> 
-> Check bars != ERDMA_BAR_MASK before calling pci_request_selected_regions().
-> 
-> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
-> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-> ---
-> Changes in v2:
-> - Add Fixes tag (suggested by Sashiko AI review).
-> 
-> Found by static analysis; compile-tested only.
-> 
->  drivers/infiniband/hw/erdma/erdma_main.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infiniband/hw/erdma/erdma_main.c
-> --- a/drivers/infiniband/hw/erdma/erdma_main.c
-> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
-> @@ -263,11 +263,14 @@
->  	dev->pdev = pdev;
->  
->  	bars = pci_select_bars(pdev, IORESOURCE_MEM);
-> +	if (bars != ERDMA_BAR_MASK) {
+When a module unregisters a key type, the garbage collector makes several
+passes over the serial tree to find live keys of that type, change their
+type to key_type_dead and destroy their payloads.
 
-I'm curious: what are we checking here? Is it possible to get a BAR that
-doesn't exist in the hardware? How can these BARs differ from
-ERDMA_BAR_MASK?
+Let keys and keyring restrictions pin the module that provides their key
+type. This removes the need for key_type_dead. While a key or restriction
+pins the module, rmmod fails.
 
-Thanks
+Release cached keys before module unload. Where keys can outlive their
+users, move the key type into a separate module so that the keys do not
+pin the client module.
+
+CHANGES
+=======
+
+v9:
+- Hopefully this is a better success than v8, and this would become
+  ready for v7.6 review pipeline.
+- Split the quota fix out of the s390 patch and moved both fixes to the
+  start of the series. The quota update now holds a keyring reference
+  to prevent a double refund.
+- Avoided queueing another GC pass when one is already pending.
+- Changed key_gc_flush() to accept multiple key types and serialize
+  flushes per type. It now reaps keyrings first and waits for index
+  cleanup.
+- Limited last-user cache clearing to unloadable NFSv4 and SMB modules
+  and moved GC flushes outside the cache and session mutexes.
+- Distinguished -EPERM from an uninitialized s390 certificate store.
+- Detached the device from Turris signing keys on unbind.
+- Added cleanup of the trusted key type on TEE driver registration
+  failure.
+- Hid key types from lookup until module initialization completes.
+- Flushed pending keys in unregister_key_type().
+- Reserved the former 'D' column in /proc/keys.
+
+v8:
+- Updated the series for the switch from assoc_array to rhashtable.
+- Rebased on next-20261210.
+- Updated the keygcbench results.
+- Checked KEY_FLAG_USER_ALIVE before reading keyring restrictions in
+  key_gc_flush() to avoid racing with restriction changes (Guicai Ma).
+- Protected the restriction reference drop on keyring allocation failure
+  with RCU. In unregister_key_type(), wait for outstanding RCU readers
+  before warning about a nonzero key count (Guicai Ma).
+- Unlinked the s390 cert_store keyring from its parent before invalidating
+  it so that GC cannot remove the link first (Anastasia Eskova).
+- Refunded link quota in keyring_gc() when removing invalidated keys
+  (Anastasia Eskova). After 50 invalidations, an empty keyring no longer
+  accounts for an extra 200 bytes.
+
+v7:
+- Renamed the patch set to "keys: Drop key_type_dead".
+- Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
+- Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
+  WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
+  front of the series.
+- Filtered key_gc_flush() by struct key_type (including keyring
+  restrictions) and serialized flushes in a single bounded pass.
+- Deferred NFSv4 and SMB client last-user cache clearing to work items so
+  client and noreclaim demux paths do not block on synchronize_rcu().
+- Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
+  turris-signing-key release, and moved TEE key-type unregistration to
+  trusted_tee_exit().
+- Hardened rxrpc, s390/cert_store, and KEYS core module reference release
+  and dead-keytype cleanup based on pre-review findings.
+
+v6:
+- Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
+  patches:
+  1. "KEYS: trusted: Update static calls before init"
+  2. "KEYS: trusted: TEE: Synchronize session lifetime"
+  No actual code changes.
+
+v5:
+- Moved TEE session lifetime synchronization before suppression of the
+  sysfs bind attributes.
+- Released conn->key in rxrpc_process_event() on failure of
+  init_connection_security().
+- Updated Documentation/networking/rxrpc.rst to reference
+  net/rxrpc/security.c instead of net/rxrpc/server_key.c.
+- Stored the delay-adjusted reap timestamp in gc->end in
+  key_garbage_collector() instead of recording unadjusted key->expiry and
+  adding key_gc_delay a second time.
+
+v4:
+- Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
+  SPNEGO cache-clearing helpers with pr_warn_ratelimited().
+- Moved key garbage collection from the shared events workqueue onto a
+  dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
+  key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
+  can flush key GC safely.
+
+v3:
+- Split dns_resolver and rxrpc key types into dedicated provider modules
+  (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
+  so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
+- Dropped the standalone nvme-keyring fix as it was picked up by the
+  subsystem maintainers.
+- Hardened key_gc_flush() to serialize against chunked key_gc_work
+  continuations, and fixed a restriction module reference leak on failed
+  keyring instantiation.
+
+v2:
+- Adapted the client subsystems to module pinning.
+
+VERSIONS
+========
+
+- v8:
+  https://lore.kernel.org/keyrings/20261212225653.4053928-1-jarkko@kernel.org/
+- v7:
+  https://lore.kernel.org/keyrings/20261129170543.2915157-1-jarkko@kernel.org/
+- v6:
+  https://lore.kernel.org/keyrings/20261112040242.247168-1-jarkko@kernel.org/
+- v5:
+  https://lore.kernel.org/keyrings/20261108222719.304712-1-jarkko@kernel.org/#t
+- v4:
+  https://lore.kernel.org/keyrings/20261107131512.3603168-1-jarkko@kernel.org/
+- v3:
+  https://lore.kernel.org/keyrings/20261105005311.804098-1-jarkko@kernel.org/
+- v2:
+  https://lore.kernel.org/linux-integrity/20261103030226.2685251-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-s390@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Benjamin Coddington <bcodding@hammerspace.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Keith Busch <kbusch@kernel.org>
+Cc: Marc Dionne <marc.dionne@auristor.com>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Willem de Bruijn <willemb@google.com>
+
+Jarkko Sakkinen (15):
+  KEYS: Refund quota for links removed by keyring_gc()
+  rxrpc: Release conn->key when init_connection_security() fails
+  KEYS: Move key garbage collection to a dedicated workqueue
+  KEYS: key_garbage_collector(): process in chunks
+  KEYS: Add key_gc_flush() for draining RCU callbacks
+  dns_resolver: Move the key type into a separate module
+  NFSv4: Clear idmap keyring cache when the last client unloads
+  smb: client: Clear idmap/SPNEGO caches when the last session is
+    unloaded
+  s390/cert_store: Start tracking subsystem keys
+  rxrpc: Move key types to their own module
+  nvme-keyring: Move the PSK key type into a separate module
+  platform/cznic: turris-signing-key: Flush key GC on key release
+  KEYS: trusted: Unregister key type on module exit in TEE backend
+  KEYS: Pin the backing kernel module for a key type
+  KEYS: Remove key_type_dead
+
+ Documentation/networking/dns_resolver.rst   |   8 +-
+ Documentation/networking/rxrpc.rst          |   2 +-
+ Documentation/security/keys/core.rst        |  36 +-
+ arch/s390/kernel/cert_store.c               | 190 ++++-----
+ drivers/nvme/common/Kconfig                 |   9 +-
+ drivers/nvme/common/Makefile                |   2 +
+ drivers/nvme/common/keyring.c               |  63 +--
+ drivers/nvme/common/psk_key.c               |  74 ++++
+ drivers/platform/cznic/turris-signing-key.c |  24 +-
+ fs/nfs/nfs4idmap.c                          |  49 +++
+ fs/smb/client/cifs_spnego.c                 |   7 +
+ fs/smb/client/cifsacl.c                     |   7 +
+ fs/smb/client/cifsfs.c                      |   4 +
+ fs/smb/client/cifsproto.h                   |  10 +
+ fs/smb/client/misc.c                        |  45 +-
+ include/linux/key-type.h                    |  12 +-
+ include/linux/key.h                         |   7 +-
+ include/linux/nvme-keyring.h                |   4 +
+ net/Makefile                                |   4 +-
+ net/dns_resolver/Kconfig                    |  15 +
+ net/dns_resolver/Makefile                   |   4 +-
+ net/dns_resolver/dns_key.c                  |  65 +--
+ net/dns_resolver/dns_query.c                |  64 +++
+ net/dns_resolver/internal.h                 |   7 -
+ net/rxrpc/Kconfig                           |  20 +
+ net/rxrpc/Makefile                          |   7 +-
+ net/rxrpc/af_rxrpc.c                        |  19 +-
+ net/rxrpc/ar-internal.h                     |  53 ++-
+ net/rxrpc/conn_event.c                      |   7 +-
+ net/rxrpc/key.c                             | 128 ++----
+ net/rxrpc/proc.c                            |   6 +-
+ net/rxrpc/rxgk.c                            |  69 +---
+ net/rxrpc/rxkad.c                           |  47 ---
+ net/rxrpc/security.c                        | 185 +++++++++
+ net/rxrpc/server_key.c                      | 260 +++++++-----
+ security/keys/gc.c                          | 428 +++++++++++---------
+ security/keys/internal.h                    |  22 +-
+ security/keys/key.c                         | 241 +++++------
+ security/keys/keyring.c                     |  95 ++---
+ security/keys/permission.c                  |   7 +-
+ security/keys/proc.c                        |   2 +-
+ security/keys/trusted-keys/trusted_tee.c    |  30 +-
+ 42 files changed, 1303 insertions(+), 1035 deletions(-)
+ create mode 100644 drivers/nvme/common/psk_key.c
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+--
+2.47.3
+
