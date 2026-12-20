@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793391;
-	b=fo+4YW0avPNc4y4O6AK7wvgC/UGg5EmjspZA12VN/Yhvwi3V3+wDwT/3cIx8JK3GvCI3
-	 JcSCxKx7pia+2rLnzYD4GElmWj1eogvOEEDHsDW/HCNIy/+B7EV/YAA/0ApiCh37sTDh3
-	 ho6VPXqRTXYt2JeEAf5lQxbiGnryk0NIrlPjGrkIG1rbZh/odCvUQBVnlKxvGD9ElLyM1
-	 t5IiQkgrXuM1RD2GpaBCM6Ry5IZdgBv6a/UEVhLXVs70OV8j9Goq8LglC2FbryHCpiMFp
-	 K1m65AwAHS8rf5qk3MJ+Qbwh9Sr/XDwvSrG4Cvi080peV6lWjEc7dJ7WOuLX1THG4qQ==
+	t=1797793567;
+	b=CHB3bk/kdmVt8yVgsIomEMOpxt1gAankgp1TGGhIFiGgKCyH10AHHcs/+hopZCf+4DNw
+	 ckz6pLEeMkfytzDXGVd6GElnWF2SdpnjrPFehLDMPZP7DtcuwTKx8MO11yNwojZSyHeZ0
+	 vnWdehsiqMsbeaxtguYQK93lyqiCMPS8V8nbw+5SB0jAZURLTkOcDUg4G2uOEddUOKNIy
+	 cDEHx/i4peKf4RAzpuvELP/7t5Dp9hrn/eoYMt92FoLmT6r0I8tcN23C7jz+4huI75e28
+	 +laB0TruyMQebAI0y2CAVaXolGvZGd53BS9+2EisolVGXzFaAXPbPI3BabwGfChVeyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793391;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5nf1GuJPSfPRHjxfHWVJnyX72kGCbYV/oR4BeJilmtA=;
-	b=WqIkp/EVifnYLjXo8hSUbhgBlILlYKRGTIO/HbpdP2iP2byvz/mZ/taYlTv/0yDqnx97
-	 Vui5yx8Ve/sJvGMEymi/++Wrr6sTg/VFekCEm/QxZ9OzMl6gQTR8EHSsn3U4Qt7IL6Xvj
-	 qWjE/IcU3myodm+o9wdiJl9snOErg3n0g8z0ZOylwGbcVVTQ8Q3BOlIYavv2bBrbOryvf
-	 vQm/B12YaPNReqWn0Dfu06nLrnm796kircB0dF8xuvDIlavUjQvjA6gwyp5rkRCmsJRCl
-	 Kk64co7iTaweO7BrmwjcU10RlznnmrdsDuKkaK4+LhEEENtXuIa4iNw7jGjPFOO3giA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793567;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Rspamd-Queue-Id;
+	bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+	b=rFqeSKDX3jDqbWWu4I1Bzhl4q8TWzfOADrrbslTYQSrU5OsKkphAxFxixXNRdLNEaMrw
+	 2zXBFbA6T5LgGL/6ovygyj+D9whfGoP81dkT/u+vpt4b0nhBp43/+3ZspWvL0exxhsri7
+	 rXt359vGMYOQAPTHnZoBKIhnl7EUmE/W1nfsVCOJEjl2xvZaRc4Kq20Lfzo1ld9dbFE4a
+	 kwArlEqZb5r4ce3uI58IyBvT+h6XVxei0FJ4aPHl76oeJzbITCBVnRvQ8sdAPOrkKRc3K
+	 N8GIvNyk7WqErY2fOjbl/jCpgdkLml+7ywAot+JF4z1C+yOu6Q7LwHTUVcUxxL3Gnyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMZzKk3y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=steffen.cc;
+	spf=pass smtp.mailfrom=steffen.cc;
+	dkim=pass header.d=steffen.cc header.i=@steffen.cc header.a=rsa-sha256 header.s=MBO0001 header.b=XibVxa8x;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870BD606A335;
-	Sun, 20 Dec 2026 19:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA947606A31A;
+	Sun, 20 Dec 2026 19:06:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA947606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=steffen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=steffen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMZzKk3y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3721F000D9;
-	Sun, 20 Dec 2026 19:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797793391;
-	bh=5nf1GuJPSfPRHjxfHWVJnyX72kGCbYV/oR4BeJilmtA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AMZzKk3ydgUc/epJySM/HxWuJV8BV+v5B4L5IKvzt7WObs6p96XpmKALWxmVgGsf7
-	 HQn3XyE3LpPEvTgytSHNIJaiT9hrsAZcW8OMa0b/BSWzvYK6ZCfFYkFXHekGEVWDkZ
-	 E7jN72JqTlpjNA6yXEXQxqoFS1HIJQe6FSuKLVfn7N+09pAUjePFD3JjzejManyyYw
-	 BsBcL7mjX75W7JZ9oDBirtOpO4zrjOli0u38SUOtToXjyzu+XgK1vgZM1HpQrYrQDa
-	 U2PI5+mLHCOxYSLCSE2ptrLNAF88hzQZ80A1AJH/JUZYzb3GH5Fc7sL5G2zuVO5eNB
-	 eBXY20Yzff9GA==
-Date: Sun, 20 Dec 2026 20:03:08 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	Taniya Das <taniya.das@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Brian Masney <bmasney+clk@redhat.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>
-Subject: Re: [PATCH v2 1/5] dt-bindings: clock: qcom: document the Camano
- Global Clock Controller
-Message-ID: <20261220-buffalo-of-fascinating-plenty-4dabe7@quoll>
-References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
- <20261218-camano-clk-v2-1-7c392a88448d@inferno0230.in>
+	dkim=pass (2048-bit key, unprotected) header.d=steffen.cc header.i=@steffen.cc header.a=rsa-sha256 header.s=MBO0001 header.b=XibVxa8x
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jsrT70VRJz8vk4;
+	Sun, 20 Dec 2026 20:06:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=steffen.cc; s=MBO0001;
+	t=1797793563;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+	b=XibVxa8xdwdy7P+KlyQZdnmFfbmF+Bv7SSHX+MsrSVymN5O9WOjdw1HMwnOpZbS2blVL9O
+	KH/N9VBklvJhFniKgGVHssGXT4lxeDgx+Z7aWqoYe20yvmAdBz4xh+UOtLBHcsp1yIcdu/
+	cz/AMV4r1MXHM2K69k/d5VGTT3EDu3znZQjR2WxVh1Pl8+88ElP2vW51RAAWRve/dGDhzn
+	2OObCXwTGmyidbVAaeHA3+fAeYSDXMdJnMMPPQJaZlZDh8/d/X6daoK9NLhJHp/b4f7VWv
+	FCGTMnA9FFE49RHJE7s71LvrrlWj7/DXuzmVbR76s+ZZdGOTu8CISgOUx6wMgA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of lists@steffen.cc designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=lists@steffen.cc
+Message-ID: <d2a044bd9f47e503ff3073c40af9338931171c75.camel@dirkwinkel.cc>
+Subject: Re: [PATCH iwl-net 0/5] intel: fix a Tx hang at boot on I219 and Tx
+ hang recovery
+From: Steffen Dirkwinkel <lists@steffen.cc>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel	
+ <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, David Ertman
+ <david.m.ertman@intel.com>, Toke =?ISO-8859-1?Q?H=F8iland-J=F8rgensen?=	
+ <toke@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Curtis McBurney <cmcburney@telcobridges.com>, 
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Helge Deller <deller@kernel.org>, Kurt
+ Kanzenbach	 <kurt@linutronix.de>, Steffen Dirkwinkel
+ <s.dirkwinkel@beckhoff.com>, 	stable@vger.kernel.org
+Date: Sun, 20 Dec 2026 20:05:30 +0100
+In-Reply-To: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+References: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,29 +84,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-camano-clk-v2-1-7c392a88448d@inferno0230.in>
+X-Rspamd-Queue-Id: 4jsrT70VRJz8vk4
 
+On Mon, 2026-11-23 at 10:55 +0100, Steffen Dirkwinkel wrote:
+> Patch 2 fixes why such a hang, or any other e1000e Tx hang, never
+> recovers: since v6.12 every hang report refreshes trans_start, so
+> dev_watchdog() never calls ndo_tx_timeout.
+>
+> Patches 3 to 5 make the same change in igb, igc and e1000, which stop
+> the queue on every hang report too.
 
-On Fri, 18 Dec 2026 08:43:45 +0000, Aditya Choudhury wrote:
-> Add bindings documentation for the Global Clock Controller on Qualcomm
-> Camano (e.g. SM7550) SoC. Reuse the SM8550 bindings schema since the
-> controller resources are exactly the same, even though the controllers
-> are incompatible between them.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  .../devicetree/bindings/clock/qcom,sm8550-gcc.yaml |   8 +-
->  include/dt-bindings/clock/qcom,camano-gcc.h        | 222 +++++++++++++++++++++
->  2 files changed, 228 insertions(+), 2 deletions(-)
-> 
+Curtis fixed this in the core in the meantime, with commit 593142f8baa5
+("net: keep txq->trans_start on repeated netif_tx_stop_queue()")
+So please ignore patches 2 to 5.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
-
+Patch 1 (I219 ignoring the global reset) is still relevant.
