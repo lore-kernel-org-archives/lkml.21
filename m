@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.248.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770401;
-	b=iVabqHaGvHS5G9wm1KpXb4rQui1jnWfmR+8BA4RZrY3WO1ZmK7eiZN9c23P9du+qUoxn
-	 MAaxoARV0J2HVytQvt2StxVM4XB246krv7QKRKerIzjUPoKVjoCR3MClmNQkvyddeNGp/
-	 4J2iatUzMWxbP7jy+yzA4I5X6I6m1Kbhw79hr/NI9Q3t3jYICpSXT4dJ5GpO5FIDgdE15
-	 61q9OiGkZbpJEZn1fmMP3QfZv6+OpNbNYV+C0XbnTy8OuFRvs8z2Id8IQ90Tf2AKa4lfp
-	 jGrmHr+dgLLOmQnjJf+TykEMGGAo0Ba54sNJ5JB+LeFYrwfroorwTWjos5DY6bmY96g==
+	t=1797770410;
+	b=W8dbEoke9mi6imiqkwIaGxJYyUy8gZIg4Nl0S60wINqt7phhsN1SwOywx4Vqj2/I5WKf
+	 zFTo6AdNfWoRXmiIWATezoSAS3Spt3sUA1mOBcORaOH7ueAfxQ/cTSCJvLAjDZMIuKjbj
+	 qjgbrIwbnA/4YMgXPNhp29t38R0ht98n3smQjuSzA+DG9RAHoUHva8V97tRp1ChtYej+5
+	 a6XLsJlQb8cG1F03anyMKlaaNuBZ/VuEMumv7M+RWf5J9an+ir/wJuDCDsrzfajXrTnWd
+	 HB6NydxNO3OUvLyvaVVmVEuDJaT3uGYE7vKxmlJt7p+TjteRc5oHDu2KFO2JLPLDutg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770401;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-gpg-fingerprint:X-gpg-key;
-	bh=At30RqpIgp5HHCLhwbE9lA804kXoID1uq+EFv2AO0g8=;
-	b=ZokVesbUljeDM8NQapMpiybdL4Kueh3A8EKIKEBcoAnIFYqEKT6HMxapGQSaOo9nkGoo
-	 OGtwTgbLA092pTkt/SHWeIFCFdLBo9IAh5Ctwc70QQPFJQ2GoN3DdK9IWE0oMjgPAvIdz
-	 idHNqVm0LGHmoVNHTSMdwIF6cuoKEFJM5DEavrFdnZrQKZBJ1QthKdsgChnSVNPebRWWB
-	 c5coyuf95nnmyLn4di06rQwAf4n/Hm6GH7/tdA0GLx4S/Z/5pNQTs76heGfdQGHzgsP7R
-	 w+vAb5NSvZMOAzSQKFWMNKWRKOIFwTr3TtTwZYr1H6/5dcm8IbILWILO8gR51rLADNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797770410;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=9Vyu+u7iP8KH+nUdoyI/aiJ0JPKYpVcYNs1kD7wh47w=;
+	b=GEoz8lrs+pv4E23OGioDUe0UrcCUa6/X8pAcCLdlN9fO7jcDiQDGxbjCCKpRciANG+5Y
+	 mJJCQnVg4/+0zYwIZRBCGQyIk92Yn7rr0IMBdbG0RQaHmthjE5qQ7WAqSwTSNEtkL0ETa
+	 7ro2lNSOd4tTLSahkYe4ezD7Bt8bZfxFmG5K/BmPu1PnrSziX3HtIhMvXtXhhQe0URo0Q
+	 xmlPu2tNSTQ52F0IdUt5Z+0TNdRT+V1Yy2Q3hALamKODIl0I/wAhlmYcfqiBnSChqtalZ
+	 Jm+JW5WUEKPszsra286AGZwbQPeV732W7ZL/JfQ7rbS849tuR8MyBQg3qGCgp16cfBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=miggy.org;
-	spf=pass smtp.mailfrom=miggy.org;
-	dkim=pass header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=C3ZanXlf;
-	arc=none smtp.remote-ip=87.98.248.19
-Received: from river.fysh.org (river.fysh.org [87.98.248.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1e0+WHK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3349B606A31A;
-	Sun, 20 Dec 2026 12:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3349B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=miggy.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=miggy.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB585606A31A;
+	Sun, 20 Dec 2026 12:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=C3ZanXlf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=miggy.org;
-	s=20170316; h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=At30RqpIgp5HHCLhwbE9lA804kXoID1uq+EFv2AO0g8=; b=C3ZanXlfuS8/Ln4xhykltNQP9T
-	wqMO74XkXBdn8G2x5S36LWMk9fKbzD+eyjyK7hqGFb0X05s+FvLysSNghMRNn0YWUh+Jcml74chrm
-	zEClggZFSCNbx7acq9FMb2K2TqY4XYajurjCYuCTDRg+0Khe9L3sX1XM5Em5oE1QqhQU=;
-Received: from athan by river.fysh.org with local (Exim 4.98.2 #2 (Debian))
-	(envelope-from <link@miggy.org>)
-	id 1xfGCc-00000000JJN-3oZR;
-	Sun, 20 Dec 2026 12:39:50 +0000
-Date: Sun, 20 Dec 2026 12:39:50 +0000
-From: Athanasius <link@miggy.org>
-To: linux-kernel <linux-kernel@vger.kernel.org>
-Cc: stable@vger.kernel.org
-Subject: 6.18.69 - ICMP ping often not working
-Message-ID: <ayfMlkuF8_AEwBTu@fysh.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1e0+WHK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3885C1F000DE;
+	Sun, 20 Dec 2026 12:40:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797770409;
+	bh=9Vyu+u7iP8KH+nUdoyI/aiJ0JPKYpVcYNs1kD7wh47w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U1e0+WHKQIaWECUunfjHzO3ip+tB5K1BRBjR8a00w2jXYAUR4o2Ygw3ptbWAuj5Af
+	 TItYLLzql0i3UbxmzEAKUCgvgtk7rWo+G1Rtoqy/nsLgPDfYQAqUkYBEsxxjfiZDrP
+	 pRxzKsP5fgcP7ykEXDjc7tKIVx105MI1fOXGvahcPqi8YPSU8VRK2PdkOKR5J0WxxR
+	 1TvP40Nn+QW6CrUfimiU8/753UUXqdYMF50Q8mXWsjTprx9CoHdfVTTghxlDR+G6ng
+	 zX0KDPAzF8Pwr50tBB5jApq4wsCRL5tPIxyQvse61Y/umtO4+w/gUuww7jBWy9M7f9
+	 ca4ywQg9hUHLg==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 31AF539951AE; Sun, 20 Dec 2026 12:40:07 +0000 (GMT)
+Date: Sun, 20 Dec 2026 12:40:07 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jordan Crouse <jordan@cosmicpenguin.net>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jon Hunter <jonathanh@nvidia.com>,
+	Romain Gantois <romain.gantois@bootlin.com>,
+	Robert Marko <robimarko@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	Ilia Lin <ilia.lin@kernel.org>,
+	Harry Austen <hpausten@protonmail.com>,
+	Yassine Oudjana <y.oudjana@protonmail.com>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	mfd@lists.linux.dev, linux-clk@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH v16 00/70] Qualcomm CPR3/CPR4/CPRh support for MSM8996,
+ MSM8998 and SDM630/660
+Message-ID: <ed9c16c1-57eb-4e52-9226-91524575b4fb@sirena.org.uk>
+References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,41 +96,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="iUZkZJhgmaUsmEHh"
+Content-Disposition: inline
+In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
+X-Cookie: Phasers locked on target, Captain.
+
+
+--iUZkZJhgmaUsmEHh
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-gpg-fingerprint: E218CE1D
-X-gpg-key: http://www.fysh.org/~athan/gpg-key
 
-  I'm not currently subscribed to either list, so please CC.
+On Sat, Dec 19, 2026 at 01:04:44AM +0200, Dmitry Baryshkov wrote:
+> The CPU and GPU rails of MSM8996, MSM8998 and SDM630/660 are factory
+> characterised, but upstream ignores those fuses. The rails run at
+> board-fixed voltages chosen to be safe for the worst part, or, on
+> MSM8998 and SDM630/660, the CPUs never leave the frequency the
 
-  I rebooted a KVM host and its guests to 6.18.69 this morning.
+This series is absurdly large and covers many different subsystems,
+please split it up somehow (eg, by subsystem) rather than submitting it
+all in one go, that's too much to digest and the cross tree issues alone
+are really going to slow everything down.
 
-  icinga2, running in one of the guests started complaining it couldn't
-ping various hosts, both remote and local.   Initially this appeared to
-only affect ICMPv6, but then IPv4 as also affected.
+--iUZkZJhgmaUsmEHh
+Content-Type: application/pgp-signature; name="signature.asc"
 
-  The outbound ping packets aren't affected.
+-----BEGIN PGP SIGNATURE-----
 
-  Replies are coming from the other host(s).
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfMpwAKCRAv73Ows9A4
+iT8mAQCKtJkw24aOXLTIybWxmokpkCVXWxvkXm6KWy9vEhMIqgEA2kJRiSnzwSlj
+xswkHgJ3WT82qR2E4CuAVSFimo8Hcwo=
+=tiSv
+-----END PGP SIGNATURE-----
 
-  tcpdump shows the replies coming in.
-
-  Firewall rules are not dropping the packets (double-checked with a
-temporary INPUT chain ACCEPT to be sure, and watch the counter).
-
-  ping's recvmsg() gets EAGAIN.  This doesn't appear to be a configured
-timeout, as it takes well under a second:
-
-1797770195.269584 sendto(3, "\200\0\0\0\377\377\0\2\323\313'k\0\0\0\0\1\35\4\0\0\0\0\0\20\21\22\23\24\25\26\27"..., 64, 0, {sa_family=AF_INET6, sin6_port=htons(58), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "2001:41d0:303:e2f1::1", &sin6_addr), sin6_scope_id=0}, 28) = 64
-1797770195.269798 recvmsg(3, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
-
-That's 214 microseconds, versus 45 (as shown in tcpdump) for the reply to come back.
-
-  The affected hosts were using 6.18.66 kernel before this reboot, so
-the issue could be anywhere between those two versions.
-
--- 
-- Athanasius (he/him) = Athanasius(at)miggy.org / https://miggy.org/
-                  GPG/PGP Key: https://miggy.org/gpg-key
-	   "And it's me who is my enemy. Me who beats me up.
-Me who makes the monsters. Me who strips my confidence." Paula Cole - ME
+--iUZkZJhgmaUsmEHh--
