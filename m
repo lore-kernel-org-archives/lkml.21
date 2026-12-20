@@ -1,124 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776145;
-	b=MKq5SI/6gQ1SHo5SppGp2Zy/Lcm7/lZnu8x7PE/OmbNl/Q1XEmnN8jIaCYEdhKTusiIn
-	 jUSxEXzxEJiJwWjNezQ+LUGG2lV8mrZF85CvMDQer+Obl64cfW+EFCq7RYPif5dmfbsaG
-	 39h7XKQCNbwFfa4xHI1EGbzelhP3eS14Hg0JJLu702hNnqiwobZxu3AfitW+/WP/DsVzV
-	 FkyAkmm05h8BHE4AdjoPXwl8cCG2k4CUWzckdmI1bVvR8t7Z5lh8ncjtOzyPkBLUnolpX
-	 MzbpJiAWRv2AX/3D8+FwS9sfIAi0x5JGLJhlkjbkT1SWKxYG96hqhk3jX9Q9LuhSXqw==
+	t=1797776300;
+	b=OYufFQcNT6rQuPmT4hHJHPR8Iol64Bnq5/Rh2/PQfh00i4UBAtZNJqV8ggWLabCoQ/zd
+	 9jkzysJ6h1CV1KSH13Gopw1c8pN+IzH1ZZG5x97QRaaSvuns19GcMQVWKt2f0y8HGM+Dw
+	 2b3E/ni9lcJiv/Ri7RNcoXbFZuQ8C0XcmAqoMMm1l+dytaK2/eob55O+rgQRPtAGrOFWD
+	 6QBDp/Eb9pUOnekGYc8+cLX5HMKMQ4+Pkajcvl4/Facb4xSr66cqv+jDeibSpkZaTZ4C0
+	 bCTSuV2fsBwq0+wXA16vgC8ZXudEXzrEamSP28xPJSPvlFUdpMve+aWhtd8mRdPyFlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776145;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=owX8FTx6Jv21C6dFKlVKbz7iIEqoMGJdHR6BlEr9Ev4=;
-	b=tfjwTN/rBZ5qy8ymupqa8W+3vqh2wWdIZiOwrtlZqVGhobpRQ75h2rUSaUazF6Ge4mR4
-	 5lLAhRlOS88kzeW1dCAFzmcTELwqj/btLQJ/40l9WV7ERpTNiR2iWZGkz1qj1B7HQNhAM
-	 XauWqAuW1lt4uOowhbGrwvPM3uEQvVXAVRGQ4LlLjBoH93gcW81XaEMs3HE8t+aeCxDJH
-	 W9xs8ZuCgEjOzsI2naYPfTgR+XdvYb9+dwEiOLbKWVK84SwU+ZFVmHo9yc+hlaDwPhgdy
-	 aPxwsrlV6hFlZQbJw6lONGLNlA/WoST166Qk1xO9DNgauTJmtP+/fBDn3AHJwhUZK7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776300;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cXgvTiuk1GcMKgzhDN0EiDR0ch34D456AXHJ4sLwACc=;
+	b=j+2O9A0PwxUMuUYCQdEalpuSHUYOoAF7hZRCgHyMEZ7RyxuRxCJF93FhX1otuNBmQuen
+	 8k3XPMiWq2EWTOL792oHbAW+V/p9Bcoe4G2i0vt9avqt99ErRhdu1oa1JD4M2moTlB+pO
+	 xO2GkVDHdsqJHciNO3aiLpPwvwVYWC1gR1FYdzDnBmsJyNOwn6yhwd+1NeSK6f9iz11gQ
+	 jacUQvBOHmJFNaBo0eEp6ajtStiIGUP8VEzIBisXCoXklK9tRdjQCCHLZ8yzwpNl4LbQg
+	 JxfG79xpZg7fPZixxT8J44CT+7C7HWJO4dXORC3YDDxspqleWB7jWwlRlxRjVkjyGBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=YrbHwNZC;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FFhLhDWD;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=kbHosSkW;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFA2606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFA2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484D9606A31A;
+	Sun, 20 Dec 2026 14:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=YrbHwNZC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FFhLhDWD
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id D692AEC052F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:15:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Sun, 20 Dec 2026 09:15:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797776143; x=
-	1797862543; bh=owX8FTx6Jv21C6dFKlVKbz7iIEqoMGJdHR6BlEr9Ev4=; b=Y
-	rbHwNZC7KIkVZ824jA2PnVu8iut7NIoWWL9MoeM4JA4droHb0CsCxf46goxU0X90
-	FIBH3udYccVZaXBMc6y6zbGplUe8VJxBSLRrW+asqsI9BNLhgkPRl2GsTTzaFrVQ
-	jL0hrkl9Sc87eJy44ieqE68jPMIiuUi28+w1l882Zq573yXCjyAKtQj/UCS4k+41
-	gQr3tC+pExPSuxYb14g4gZgJgu7xKXEmmrERN35PNLO3gbTDdJV+VLMwFRdzO2tA
-	4Sscx0JycrpRuOaFwtEYujP9MzmVTqJ2mQRUdWrRMv6498XrGed80ZiiY6vg+c3v
-	MDRSFD7QbdVFYb2hBOiGA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797776143; x=1797862543; bh=owX8FTx6Jv21C6dFKlVKbz7iIEqoMGJdHR6
-	BlEr9Ev4=; b=FFhLhDWD1RRl8hEpEUUo1/y7cqVeQ800N2cylmWJ04S4RlL/8Nq
-	ZM86S4I/Ajx2rS6alJFWuaOJTWV89w4aguxVNz48HfSIBi6La6yYj1pQz1OJBKIx
-	2KNBWb3pb+WdA8zarpSoaV6Om5xElAMJ/wxHdoAw997ovNFzv3bXRbnDWjwSYg6w
-	hnASbVDIg0OtkrwZGlWZvav7xZ+c1KnBof3QA/2Q5MRYuDeaFkfz2ildeMLXksfH
-	lB1RPBUpIanP2GTfxxMs7SQFFiuPQQS+//TEuXVDqGlhUgs7/w5dJNlAbNBiTFA/
-	KObGjooCSwXwccnImjFOp54k+AoKRlmbvdg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797776143; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:VBbHROkBX7vc2CuNXTbSqlZW6C+NMyC94x3XR3xMidKZSOe
-	KRYuOzaIZXIPzEVwBPCVWpxjRPDQylh53XQ22s0G/AVVa6+x2IkHGFbVn/6x0Lo0
-	NYD7uy3UY13Fa2YYTP4CR95Xt/xvBAzO8tl4HBFBUKDjVjXVVHo1xytFq1weTjq5
-	DIDCkKAeVtdvqiDHwXj4VgvEJUJiyNw44BtRuvI6jyUzA5DUaF4wcu59hhA2+Te4
-	be9TdOKSWy4iJFPqlgcKr42VMU6HyiEzKPaFlBK6gk9DgjjNQaplLvdFegpb+wce
-	+b9XuwqFPLGL3mTOqKBAQz36os/5Npb6byY43dw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,mail-followup-to,message-id,mime-version,references,
-	subject,to;
-Message-Instance: m=1; h=sha256:yqn8Yvo3KSXtsG3DlvT3nqW0OQ3lMZBLqvhcyrekMhA=:ql62dzkrU/m3z3yllw9Bk+E3oxRh/cSio3aH8Me8pAA=;
-X-ME-Sender: <xms:D-MnazNzMJCPP2o4YrcKZsrxZr86zHD9EgyffkwJxhwDuB1UFAONqg>
-    <xme:D-Mna5Ysu6cReuMRRnJm1uSf8lGUfMNFSldFpg062on6B8APtlKiWOPpXaFh4ikz7
-    yjPMKMXQoEL9MfQNRYbzXS2lgyhwCeASxIYiNc7gTIP6pMamq6iX34>
-X-ME-Received: <xmr:D-Mna1zT80odpdoumpQFbvWaGzlPMNQZffxzHFTNlSo_WVYyFpbzIGJNadRSwPFsXxdb9t0Erm3qvEIT4h_vVOVj9G7cXcM>
-X-ME-Proxy-Cause: dmFkZTFevxLDeTngUjz+9/uqNWROH2CUUjoGaDKe0RBtq6TqwIlr4HdWTMb5oewT49k97X
-    C1KIfNCK6/R+XD1odbfrwlbkp8zx7fKCiaZ8orbb+670gRosJ1lTq99ddjYPBLviyPpgnF
-    Zr3PG/8gry92zaRDdNsKuCAxWxGPTfs0dXeGX7D9cBYEI/C9rGBboTrbJcTyQufcb3Z/NQ
-    q4GQ+akuNLbMouBMdtE9smRnrDAcYR0sCVYyjKi0+THj+SRwr+QDXeVEJiZob9coXJGzV5
-    4bMVRKMOxyDwo+pdO9LfkW44XJCXTxOaL+kCDXe+npcpCn8mXVlRZPJweNSR9phtazztQV
-    kBStIkoGOZTh1LGx9IC8m0WV+hZrfcClWfZJQYyIucAFgIeZ//CUw2KaGWHUw3BLMJuh0f
-    yGZ+Hqdm9merEYVHCMACD27tWNPoW/B6VVV5nYSLYYVsoMyTJBStE8t5U+BiRbrGW2ifzi
-    iYv2pDyv/YuQyYXHTsttBzQj3Y82gF7/hL3fmIAv+83lzDevqplKClnduCx9ajfRCf1oKG
-    4WSFoYh4yWSuaBltG6GJsT9Ya2sVLE7gO3WCtYlV6nzxOdoREKrF2Cp2JnL4yO5VpRSFku
-    KKCTfdZyfZQX2xitQzyeRYJavx27ZpsyXh/fpcztHmcYTKj3lxHeLhGUJiUw
-X-ME-Proxy: <xmx:D-Mna8KMsrVnTU38jh9bP5zKlWwUoNH4NgGvAHRmhL_BxU6ijMoQyQ>
-    <xmx:D-Mna3rNZmnKMoO3HPIfUmoQMDNqIopVxS5MnMspNEo929ZwaOLz4g>
-    <xmx:D-MnazJDevsNDDMQyor2hohUdpaj9RhVm_1UVRFb_aW638DyGvYrsw>
-    <xmx:D-Mna0RFm27mUnx7oN38uezE-9U4VmkxzbAkEfa2wxW-YnZYTmpT0w>
-    <xmx:D-Mna4rgQluxvFbEZTPJZcg5Y-sqSo7dYxcYIqDUiG1X3jwxwXXTFUM->
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 20 Dec 2026 09:15:42 -0500 (EST)
-Date: Sun, 20 Dec 2026 23:15:39 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: Daniel von Mitschke <hello@danielvonmitschke.com>
-Cc: linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=kbHosSkW
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 0D60522D552D;
+	Sun, 20 Dec 2026 15:18:17 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id JquY4LQnjAB2; Sun, 20 Dec 2026 15:18:16 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 37D1722D552A;
+	Sun, 20 Dec 2026 15:18:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1797776295;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ezWstaqDpwbkX8KLNP/3pblzLJ9Me8LDuHLpZEwDKhQ=;
+	b=kbHosSkWjkNNJ2bMu8Z/9NulJ/PGvQttJHSdCCrKivQv5HnW6IcfGnproX4YhqBI7QJrsl
+	cqg64tWHsf5oWzi9OJRS6eBXiEatHOFCWNtTDVGQi2fZylQ5VWmorf8hG+mx2eGt5nfbKQ
+	bS3tHypXg1GHLekyJoLHwgpBfJwWQL/jblb1tFTokPBsyncUll2ALo7M8LS9DK6C92z0C1
+	BopjyhPZwvSYpNG6DMSHa764sk8vch0TGd6zfKZmFHTd3DA7QtTgpQ+2wtXkInEPXDf99H
+	lZCvkuFTlFLA19ncOxQdFlZOukgq9MCVOVsIcYhi9DiO4Qn+izrURpEXNr7ASg==
+From: Oliver Schinagl <oliver+list@schinagl.nl>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Oliver Schinagl <oliver@schinagl.nl>,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management
- ORB login response
-Message-ID: <20261220141539.GA332498@sakamocchi.jp>
-Mail-Followup-To: Daniel von Mitschke <hello@danielvonmitschke.com>,
-	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-References: <20261220092817.GA312616@sakamocchi.jp>
- <20261220104108.61140-1-hello@danielvonmitschke.com>
+Subject: [PATCH] PCI/PM: Restore bridge bus numbers before platform power-up
+Date: Sun, 20 Dec 2026 15:18:06 +0100
+Message-ID: <20261220141807.22462-1-oliver+list@schinagl.nl>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,74 +73,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220104108.61140-1-hello@danielvonmitschke.com>
+Content-Transfer-Encoding: quoted-printable
 
-Hi Daniel,
+From: Oliver Schinagl <oliver@schinagl.nl>
 
-Thank you for testing quickly. I'm glad to receive your successful report
-and to identify the cause of issue.
+After S3 the bus number register of a PCI bridge is back at its reset
+value of 0 until pci_restore_state() writes the saved copy. On resume,
+pci_pm_default_resume_early() calls into the platform first, through
+pci_power_up() and platform_pci_set_power_state(), and restores the
+saved state only afterwards.
 
-On Sun, Dec 20, 2026 at 11:41:08AM +0100, Daniel von Mitschke wrote:
-> Hi Takashi,
-> 
-> On Sun, Dec 20, 2026 at 06:28:17PM +0900, Takashi Sakamoto wrote:
-> > Oops. v6.18 is used in the Raspberry Pi 5 board, Please use the following
-> > patch with the expanded macros:
-> 
-> Thank you, I tested the expanded version on the Flextight X1 (Raspberry
-> Pi 5, BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel). It was
-> applied to the unmodified sbp2.c, without my coherent DMA change, so the
-> response buffer is still mapped with dma_map_single().
-> 
-> First, as a control, the unmodified driver:
-> 
-> - insmod: "logged in to LUN 0000 (0 retries)", then "error status: 0:9",
->   no sg device, so the corrupted login response is reproduced
-> - rmmod: "error status: 0:9" again, the logout fails
-> - afterwards the X1 refused every login with "error status: 0:4" until I
->   power-cycled it, presumably because it still held the old login
-> 
-> With your patch, after the power cycle, same procedure as for v1 and v2:
-> 
-> - insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
-> - three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
->   short): each time "ORB reply timed out, rcode 0x11" and "failed to
->   reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
-> - rmmod and insmod again (logout, login): ok, INQUIRY ok
-> 
-> No warnings in the kernel log. So the cache line sharing is enough to
-> explain the corruption, and your layout fix resolves it on this hardware.
-> 
-> For what it is worth, the Raspberry Pi 6.18 tree (rpi-6.18.y) already
-> carries __dma_from_device_group_begin()/end() in dma-mapping.h, so your
-> first version would have built there as well; I used the expanded one as
-> you asked.
-> 
-> Tested-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+Firmware may need those bus numbers in the power-up method. On
+Broadwell-era MacBooks (tested on a MacBookPro12,1) the _PS0 method of
+the root port that holds the AHCI SSD (RP06) polls the class code of
+the SSD behind it, until the link is up and the class reads as mass
+storage, for at most one second. AML locates the device below the
+bridge through its secondary bus number, so with that still 0 the class
+never matches, and every resume waits the full second:
 
-The v2 patch has been sent for v7.4 kernel, thus we have enough time to
-work for the complete solution in this issue. I suspect this is a cache-line
-sharing issue, and in my opinion, replacing the existing code with the
-coherent DMA API is not guaranteed to work on every machine.
+  pcieport 0000:00:1c.5: PM: pci_pm_resume_noirq returned 0 after 1074549=
+ usecs
 
-The patch you evaluated leaves room for breaking down the
-sbp2_management_orb structure into several smaller parts. For example,
-both request and response fields could be kept in function-local
-variables rather than being placed in the all-in-one structure.
+Write the saved bus number register back before powering up a bridge.
+pci_restore_state() then finds it already in place. With this, the root
+port above resumes in about 70 ms, the fixed delay in _PS0.
 
-I suspect that the sbp-2 driver has been extensively tested only on
-machine architecture where cache coherency is guaranteed by the hardware
-itself (e.g. ia32, amd64, and 32 bit ppc). It is quite possible that the
-driver still has similar cache-line sharing issues elsewhere, such as in
-its handling of the sbp2_command_orb structure.
+Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
+---
+I've been using this for a while and it's shaving a good second of my
+suspend/resume time. I'm not sure how this affects others of course,
+according to my AI Assistant, who helped me figure this out and solve
+it, stated that this was a _PS0 bug that should be solved, and not a
+macbook 'guard'.
 
-Could you please check the offsets and sizes of data structure, taking
-cache-line alignment into account, particularly for the memory regions
-whose addresses are passed to the target unit for DMA transmission?
+As I don't follow the list, please be so kind to include me in the CC.
 
+ drivers/pci/pci-driver.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Thanks
+diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+index 7efe808..e589b1b 100644
+--- a/drivers/pci/pci-driver.c
++++ b/drivers/pci/pci-driver.c
+@@ -609,8 +609,26 @@ static void pci_pm_default_resume(struct pci_dev *pc=
+i_dev)
+ 	pci_enable_wake(pci_dev, PCI_D0, false);
+ }
 
-Takashi Sakamoto
++/*
++ * Firmware power-up methods may access devices below a bridge, which th=
+ey
++ * find through its bus numbers, so put those back before powering it up=
+.
++ */
++static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
++{
++	u32 saved, val;
++
++	if (pci_dev->hdr_type !=3D PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_sa=
+ved)
++		return;
++
++	saved =3D pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
++	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
++	if (val !=3D saved && !PCI_POSSIBLE_ERROR(val))
++		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
++}
++
+ static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+ {
++	pci_pm_restore_busnrs(pci_dev);
+ 	pci_pm_power_up_and_verify_state(pci_dev);
+ 	pci_restore_state(pci_dev);
+ 	pci_pme_restore(pci_dev);
+--
+2.56.1
+
