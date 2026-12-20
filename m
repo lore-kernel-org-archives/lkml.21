@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780007;
-	b=nAVwSbNqVOyOg+eH7v7P1mKXzZ8Z+pQbN6HdCU3ypNBdIDZz2LFIhrQRcjgqxBeuS6Q7
-	 OmHSEhG7EIwa3Yh0OsQdyQ5uhfbJ79RwtU9mnDWo3IMI0Cdb/M3OR27P9tpe/NNrAIlwA
-	 QOYSF9rc2R3mOh+89WUAzMlHpOu9dVf22RqGEiaS9BDSccAc0SF+0LZemVhgTv6Xdl0/k
-	 pGUViROn3N9r1A4CAWCeFlhUCG6a5QengAtdOQAkZe0VXNgIA8nPA0oBa9xduMBIhTcfQ
-	 4rObwU8ZyMssIiIZyekut9kGa/7QzE1+PkvK9nQmLV3PIk7Ca8VTssgaapFLX0ye7UQ==
+	t=1797780102;
+	b=JS6bGuayLbUvGNxN/fsKM9JI00xXFvNSazix4rO7NDN5yUtbw2ozchn1gK02P8imMoOq
+	 W9g2FjgbioROX8Vin2pT6qDIzIK34U1thF0LdprD6LUsG//7iq1/BSset6pxjZno6dbuT
+	 jTQsMVtBT8oYmEGbzljnTc61dGUhe2Z1DaPr8z4ELih5FKXyCkuZBSk5QYOPwxyx4ZeLz
+	 /oli9fxxfBZ2w6forg6HA/YcIdfjWx8uuWXw/dEdtsRTjXZIagIoiBJEPKiFoQsiSCM9P
+	 DrsNv95skAgsvRyF+IPmPuTyKwP37RE10hP7ilord/Jd+2q7iJIhA65FdxPPGWEZHUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780102;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4jChAaHsmOTzsTJO9FZs+x4usFSWu650JiW18R+kOSY=;
-	b=u9ODg5jUoqyhbMQFc8+xOO/9Vku1yZzUA/buvlWJcZPAC/NzOnIiWEFcnIKLBi3VT9/U
-	 8XV61evUw/PfT4VjfAkfIjOmzoM8vuTPKCKN5H3Y/S/oo3ex8PtRS6cmM0ClW+lT/+/Gu
-	 2SaRr+2W+nA3pNMGtXP2EfJq371eHksKqsSbqG0sd03i1mmxBkVc+qK83JodMQuBdETWn
-	 55s9UYR9nc6c2Mzwv6DM4UYUlR6WGMqaRg8818RXD5GJVYRx9FVwhPZGiSRkeImy3Bx+L
-	 99Tt2hLmXLqj/TuJbBDTMDpJkDTcawNVXrrtXWhUcZ7uJBv2tGXfsd1tUZoqpnbELHw==
+	bh=QnQiVd0cn837SxHUO59+sHWAQpjZa1xTct390eajLgE=;
+	b=3VvP1QPuqvpSFYHWW4TlDZ7RvR4IHLXXVhOdSYkodPpf3ccWaqeeEmEdEVsLhSkpvUDu
+	 269VFgvtKvkH7M2TmUj04AMOYSqWqq0pH25sJuWPKg/C2a4TnVTDcK9+CbHBTzH29b+UD
+	 gpLASp9DHgE8DDGTkBvScKu9ROWgGZjP5QIs4vWGfUldYnadHdw/q8r17eiiAm1Umodx3
+	 LojOs3gX4AEZOxTFxufWUD1VMRlk4Flv9n/lGG1CCfTUU8f+nvZNYNTdSWUA7O2ZztPhs
+	 Td3W06+HSGQzL0RrpAvCJmKzFh/O54pyZdqdbw0O/gpTCu+6hJcS0bsuvd3GEXrEPNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Oh/mBHm4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPQe97+J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569FD606A33C;
-	Sun, 20 Dec 2026 15:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD03606A31A;
+	Sun, 20 Dec 2026 15:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oh/mBHm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B46B1F000D9;
-	Sun, 20 Dec 2026 15:20:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPQe97+J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA441F000D9;
+	Sun, 20 Dec 2026 15:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780007;
-	bh=4jChAaHsmOTzsTJO9FZs+x4usFSWu650JiW18R+kOSY=;
+	s=k20260515; t=1797780102;
+	bh=QnQiVd0cn837SxHUO59+sHWAQpjZa1xTct390eajLgE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Oh/mBHm42TzxsI9XX5N/yZU8DmjIPiBILoyxY9wsRfLJfCCJlgvoYmAD4iPuHLBVE
-	 noK4u0o86K8VmJhOd1K1wI7DRwWGZaXHRkrjFVi8oxBvPS3tcYc88xXzRfLhr6IX+r
-	 k9oNEyS5FfHqr6OpF+Eg+F0jej5T8JoHx/+2SDV4kEfDkwc+PlP2GV0InEBF42mwED
-	 mSVb7zo4VbRg5ERbUkZuP9JIXxiR0FRF1bZAGv/QaNouBuKW2tOMVHgR/QpXQjBPP7
-	 Acgln2sz7y0WnA2+iSZsgk4nwqwTPaQH5PQuQDL79tr9ujE+DQkprA6jrL9HEyA5g2
-	 jL/DTmCkysktg==
-Date: Sun, 20 Dec 2026 15:19:55 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Cc: rva333@protonmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
- <angelogioacchino.delregno@collabora.com>, Zhiyong Tao
- <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- Ben Grisdale <bengris32@protonmail.ch>
-Subject: Re: [PATCH 4/4] iio: adc: mt6577_auxadc: Add efuse calibration
- support
-Message-ID: <20261220151955.2032643b@jic23-hlaptop>
-In-Reply-To: <20261219-6768-adc-v1-4-6f05e5eb6d37@protonmail.com>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-	<20261219-6768-adc-v1-4-6f05e5eb6d37@protonmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	b=PPQe97+JVgPKkEPkHyqtCjHmyMdmQm33xKZ4ERqSpMFBjAQm2TsF5+BqYPzwFcvHj
+	 wyyAUI1JyXZVzNOR7vSqYQQB261WkNY1/6bzQbdC1n4GE3k/Q1YwyvReL+E2X0AA/V
+	 U0aiwSQxoJbHrGW84xTqarTMAZm7YVPnjtAzEoaQCkdSwbgyjV54fBkaRrYryhzfph
+	 3g+42im3pr4p3as0OhVkJM+3Fp9k87gGb0M5QfoWFsC9ycOG81jqreFKBYCCgVLTIV
+	 f/iOVziAoig+w4ECtrTdMzR3zbJZYAGlAUD1LLBTKQaUzFp8mtmHAmGfJCKxaw9Xkl
+	 mxhv690xkuqEA==
+Date: Sun, 20 Dec 2026 07:21:41 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Gustavo Luiz Duarte
+ <gustavold@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Andy Shevchenko
+ <andriy.shevchenko@intel.com>, kernel-team@meta.com
+Subject: Re: [PATCH net-next] netconsole: enable context analysis
+Message-ID: <20261220072141.292cb71a@kernel.org>
+In-Reply-To: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
+References: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,60 +65,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 17:05:00 +0200
-Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wrote:
-
-> From: Ben Grisdale <bengris32@protonmail.ch>
+On Thu, 17 Dec 2026 20:14:32 +0000 Chris Down wrote:
+> Andy asked in review whether __must_hold() would let the compiler catch
+> locking mistakes in netconsole [0]. It only does that in files built
+> with Clang's context analysis, so let's enable it for netconsole.
 > 
-> Commit 6d97024dce23 ("iio: adc: mediatek: mt6577-auxadc, add mt6765
-> support") added mt6765 support with mt_auxadc_get_cali_data() that
-> returned passed parameter as-is, without any processing. However, SoCs
-> compatible with the mt6765 auxadc support calibration for better voltage
-> reporting. Add support for efuse calibration in the auxadc driver.
-> 
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6768
-> [rva333: reword commit, clamp result to 0, use FIELD_* APIs]
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> With Clang 23 netconsole.o builds without warnings at W=1, with and
+> without CONFIG_NETCONSOLE_DYNAMIC.
 
-One question inline.  I'd rather not generally add prints to the kernel
-log.  I guess there is no other way of telling if we are calibrated
-or not, but it would be good to understand if expectation is that almost
-all production devices will have this calibration.
-
-> +static int mt6577_auxadc_update_cali(struct device *dev,
-> +				     struct mt6577_auxadc_device *adc_dev)
-> +{
-> +	struct mt6577_adc_cali_info *adc_cali = &adc_dev->cali;
-> +	u32 val;
-> +	int ret;
-> +
-> +	if (!device_property_present(dev, "nvmem-cells"))
-> +		return 0;
-> +
-> +	ret = nvmem_cell_read_u32(dev, NULL, &val);
-> +	if (ret) {
-> +		if (ret == -EOPNOTSUPP)
-> +			return 0;
-> +
-> +		return dev_err_probe(dev, ret, "failed to read calibration data\n");
-> +	}
-> +
-> +	adc_cali->cali_en = FIELD_GET(MT6765_AUXADC_CALI_EN_MASK, val);
-> +	if (adc_cali->cali_en) {
-> +		adc_cali->cali_oe = (s32)FIELD_GET(MT6765_AUXADC_CALI_OE_MASK, val) -
-> +				    MT6765_AUXADC_CALI_OFFSET;
-> +		adc_cali->cali_ge = (s32)FIELD_GET(MT6765_AUXADC_CALI_GE_MASK, val) -
-> +				    MT6765_AUXADC_CALI_OFFSET;
-> +	} else {
-> +		dev_info(dev, "Device not calibrated, using default calibration values\n");
-
-That's a little noisy but I assume we don't expect to ever see this on production
-devices?
-
-> +	}
-> +
-> +	return 0;
-> +}
-
-
+Let's do this after the merge window, please repost in ~2.2 weeks
+-- 
+pw-bot: defer
