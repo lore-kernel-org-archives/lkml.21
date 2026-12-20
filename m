@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775188;
-	b=XVSvpDh4HfvDFdSx7KroclQAtLV6my1PEJwqH54Q80bzdtcaXagovb1HT1+9IUoY8avQ
-	 1Cta0YgPhGaRlGs59MTUUlXXtscvK9Q1l6Y7CGspdAwtCYW4VyxhOwou7jntd330TLkqC
-	 xQdZbcJ1Vf16ogaRNNueKCM+F1+7xyi8R7R7/O5gtstVxqtMmHuLry/YQufznxxSFGwYU
-	 9ekpIZbs68MEIJXnYFQPrhlBCGQag5KK2+vVVt+svas9cvY/WewOoLOTH+FRrSmsiX48F
-	 hecFaSV9U80fIYhxwkSD4Mt5UdEDiEX9U6UODVi2lDySRdYVxkKcdMIYLXesg67eLbA==
+	t=1797775406;
+	b=W4d7Ezc2BJUyM74Ot3kcA+8jLu74zCJhln+R/5uJ5E5dMzFw+qWVOWEB8CPSyisgj7P+
+	 DizqlJeRjdXAROvYvmXZgvG0FkN3l1DC/uVLxZzT3GjE7d/YexR5/qC02eh2rArrPLL+A
+	 D6cHFgNjTLOWYK2TJ+lOjby0UVtk2uzsE8s16PFmJBJwhQcGDPGZ+nLkCT3+aPVWKOik9
+	 Oz7KgDWJ9NasmSw2B/qJtBKltgYtH6m+Uw3CcBteIGpVyrkkzpxumwIEni9YCqPJnQtPi
+	 K5RWwdoYYrn6ea08ZJEBBnhxI/ZQ523NMzP/hedPmmFQiFZbUr2dvVfipOiNS36fd4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775188;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=AbHNErFOLEafUfNbMWuFISz4fiR7pkcBTTOaIZ2U4ps=;
-	b=41E6FSCN47b22+kHYhM65s6jJWqTUVhA4U6nEvuHkw/cqrnLwE0g7AYBhSlvdwp/4H0N
-	 GWVgxOOp4a6iyUS25TGVVdgMg7xA5N+nhgyMXjrAjpAO09iNNIjOmGSrxrBEsL/4gowoF
-	 8CM7SNyQbPxK72R/9Mou+WHqOKQZuB+UiF8xdQpD4LJS+vrDoRU+yxsGi4j4eE5YUOFiv
-	 5Ba1a/dtnbtrEHc6MgcK6zKMpC8oVBDCk1tJc0laH7FlerphSicsakdadLD6J216dYasB
-	 9nmTZ2x2lw793uzfQV/Q1sOcdxv1b68NTFDmhgC6aYepButjoiJFinT5c6mvyp4mErA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775406;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=zn7kI5Q7pUgh18vx6GjMl2uA9gDtqeLQgBCxZj35VZ4=;
+	b=tR9cn/1UhLM45w9TG59Xe77+hwwX3jxjG7zNEx/6WYGPe8rmWUYxbFZXiuIOmyXBaK8Y
+	 5J60v9ntiw0nQahmWVU6O2Nen4UwtXNd8vesQT2t4Asn6Wr5azP/bX3DgsF03rDfq+utA
+	 GsSb+Z4DJdDU+P/qqqkVR5fGdebMF8j9b5JSLhuKuYTApORaEy5LqnwA2It1vKG7NNE9R
+	 h1yMuL5Q6HOqxwmfJCrktmZweXJT/kF3AuP6BMpKdXzTozXffCbOvdAYiCcyFguoANxTV
+	 aSQu5OfIDo1zAw647JVkR1sbBXzR6ZC71V3PXKIDSIb/H4ZIxEDw2gih2FrHj0LxEQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghRoq7t9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=m.fudan.edu.cn;
+	spf=pass smtp.mailfrom=m.fudan.edu.cn;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=AW2EhTem;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D5E606A336;
-	Sun, 20 Dec 2026 13:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76377606A31A;
+	Sun, 20 Dec 2026 14:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76377606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghRoq7t9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8A51F000D9;
-	Sun, 20 Dec 2026 13:59:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797775188;
-	bh=AbHNErFOLEafUfNbMWuFISz4fiR7pkcBTTOaIZ2U4ps=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ghRoq7t90p4eEO2gPD/UZexq7dGs1WGtVLWHqjywiwGJ+9J24XOwMERiJIrp5V2bR
-	 rhxRvmq3V7ydTyW+B6kWsuaeKyWeUEWIK1NqupPIqE43QGFbVHF4fFSSj6jA/7NJnq
-	 ZyIdAJEa18UJPa7p1pF7YmannX06bynYtKGc8faaoQi9wz6bm9VhL/eFgUZihzhbUe
-	 UwGkUL3dBFQnWBMyrFIjIxe0uP3IikeyIfafE8fx0dHT2FYCi/DkEYbs9w46d7PVHa
-	 SwqngexJHDU04mmRCUTQWnAy3CG6newGSZFJsyRrfyiBLEZYjzrCSBsYpJQ9zPZXat
-	 79LyTO20qKjCA==
-Subject:
- Re: [PATCH net v3] net: reject oversized heads in alloc_skb_with_frags()
-From: netdev-bot+sashiko@kernel.org
-To: zhaogongyi@bytedance.com
-Cc: netdev@vger.kernel.org, willemb@google.com, jasowangio@gmail.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- yanhaishuang@cmss.chinamobile.com, narcisav.kernel@gmail.com,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 13:59:47 +0000
-Message-ID: <179777518710.3147.5980770679151803542@kernel.org>
-In-Reply-To: <20261216134050.9165-1-zhaogongyi@bytedance.com>
-References: <20261216134050.9165-1-zhaogongyi@bytedance.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=AW2EhTem
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
+	s=sorc2401; t=1797775378;
+	bh=zn7kI5Q7pUgh18vx6GjMl2uA9gDtqeLQgBCxZj35VZ4=;
+	h=Mime-Version:Subject:From:Date:Message-Id:To;
+	b=AW2EhTemVAS/e5POKxc7syrRtMwktJzfWdE833WPJOHbGSZ/0tANSEqr0V/OyxHpf
+	 lS6XYt13iD9ouFo9UUpuqgoKYAaQTqtI8077mweuuWv7aX26ES82nQnaOStngAa+2r
+	 vxhU1oBo6Wsi6kg7wFEqnuWjKM752Yziy2+HMceo=
+X-QQ-mid: esmtpgz15t1797775377t366df259
+X-QQ-Originating-IP: vbtxN52fHdUYZmQYxLSTH49TKHrizpbS0cXFGFtoJeI=
+Received: from smtpclient.apple ( [202.120.234.212])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 20 Dec 2026 22:02:55 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 9596589094353067665
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,113 +59,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: Re: [PATCH] nilfs2: fix use-after-free of ns_writer on remount
+ failure
+From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+In-Reply-To: <CAKFNMonP14OSp5MBi09wNZy1x1V2uESvYTjKy8waQCz70OpN5g@mail.gmail.com>
+Date: Sun, 20 Dec 2026 22:02:44 +0800
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+ linux-nilfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <9C5CC2CE-EFA2-45AB-AF39-C8D4D984347A@m.fudan.edu.cn>
+References: <CB9247A8165D975F+20261219151202.4027873-1-huk23@m.fudan.edu.cn>
+ <CAKFNMonP14OSp5MBi09wNZy1x1V2uESvYTjKy8waQCz70OpN5g@mail.gmail.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: NyTsQ4JOu2J2YJ86SeDxRXVNsiYWbN0p9mgZ7D8+uuPtFpHqPLFOt4Fj
+	QNLxReLNrlPCnxxAh4tg21KnDuDxBi0uDhc9SWhhXsO5xD6Hzc3yO4pOPDG7Y+nqGut0XU2
+	2QBR4J+6j0z6IqBUkPTqN3XPF2/Rc0kWAffUxoks1a48TFP7AP+njyR83DuQ5MCxP+yRKO7
+	Rvaa5DFXNqrgtxwrju8EEe9o3eo10FzaUiExFaTxaCP8aX4zDLRaXaZaksM9ERMbdNnt6hx
+	sli5pH9m/T2H4Yp8haO5Paz7WBtVaccVGx/Nwa8bNotqa/k2uZPyadRbtMDe9GVV0BH0sOh
+	fSX99cgMGDlTUVnt9r7AyjTUenqPFFMzwlJhRXxjfc/sGdNI3AQbE8hVb5W+r6utIr5NfmM
+	WT1W4q3C66frMXB3tn516uikKyHimSNTjHUwrt+U7IVN5AHoSWioDZkQGlYpKSzWIazsgY2
+	G6FsKOvnv5qIkKl4FcaiAYetxE85RoqB2IQjv6VzQe9ivIUFNPMS0/+ldz3zpy/JuRwUFHs
+	Ir7pAWwWy3UerxOpuw9/jUfaHylOfqbMb9SnlMwkhz7AV4+eM6ep1lTs0Zrf9zLq0tuigvW
+	vuJD67+tXXKy92ow2KNOfMtAMJC2WvwBmpsBINn4cgnROiZPOghnpc+FCsIe8/VWZKAB63W
+	edYpZ+2IOx7DgAxUKE+bpGNQlLXryrn/Pr74Ojzi7HnF8aH5+RI1JTnTHSr567v6x4WTYkI
+	kqBDecwa81eKORq6dGAiNj/lJcSCwtdrpZjYZvnMhrtYVqu97DSoc98CvDcA++GX7Pt15wq
+	2XY6PdW7xoP8T0ccVxfX3P5nIy1W362Qa3IQa3ASnFpSsdk2sHUJzYQf7rLirm+wW/bfGfe
+	ESHEQUIDxsmGmDQ8RPYA97nELtV8h6MfTBY9FkNFm1AoWcbBkIoKN6W8IVBfp8FxlI2DVkP
+	rn2pYu3zgsoNnEm7J286so2MsQgAhTwKZBZOQAe/U78dY7PXKrXVctG5MonxPrP88FbF8UA
+	S4jZodpA==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+> Could you please hold off on submitting further LLM-assisted patch
+> proposals until after the New Year?
+> We can take a closer look once things resume in January.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Hi Ryusuke,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Understood, thanks for the explanation and review. 
+I'll hold off until January. Enjoy the holidays.
 
-- [Medium] The patch fixes one caller of the faulty retry, but the retry
-  itself is left unchanged.
-
---
-
-net: reject oversized heads in alloc_skb_with_frags()
-
-This commit adds a check to alloc_skb_with_frags(). If header_len exceeds
-SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE), the function fails with -EMSGSIZE
-before it calls alloc_skb(). The goal is to stop the pfmemalloc retry in
-kmalloc_reserve() from reaching the allocator warning in
-___kmalloc_large_node().
-
-Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
-Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
-
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..76ab0444a7097 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -6964,6 +6964,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
->  	int nr_frags = 0;
->  
->  	*errcode = -EMSGSIZE;
-> +	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
-> +		return NULL;
-> +
-
-[Severity: Medium]
-This covers the alloc_skb_with_frags() callers. Can other callers still
-reach the pfmemalloc retry in kmalloc_reserve() with an impossible size?
-
-The first attempt in kmalloc_reserve() is quiet. The retry passes the
-caller's flags through unchanged:
-
-net/core/skbuff.c:kmalloc_pfmemalloc() {
-	if (!gfp_pfmemalloc_allowed(flags))
-		return NULL;
-	...
-	return kmalloc_node_track_caller(obj_size, flags, node);
-}
-
-gfp_pfmemalloc_allowed() is true for a PF_MEMALLOC task, for an OOM
-victim, or when __GFP_MEMALLOC is set. In that case an obj_size above
-KMALLOC_MAX_SIZE reaches WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags)
-in ___kmalloc_large_node() without __GFP_NOWARN.
-
-ppp_write() is one example. It only checks the lower bound on count:
-
-drivers/net/ppp/ppp_generic.c:ppp_write() {
-	...
-	if (count < PPP_PROTO_LEN)
-		return -EINVAL;
-	ret = -ENOMEM;
-	skb = alloc_skb(count + pf->hdrlen, GFP_KERNEL);
-	...
-}
-
-count is bounded only by MAX_RW_COUNT. Opening /dev/ppp needs
-CAP_NET_ADMIN in the user namespace.
-
-Would an OOM-victim task that writes more than KMALLOC_MAX_SIZE to a PPP
-unit hit the same warning through this chain?
-
-ppp_write()->alloc_skb()->__alloc_skb()->kmalloc_reserve()->
-    kmalloc_pfmemalloc()->kmalloc_node_track_caller()
-
-Head expansion may be a second route, though I have not confirmed it end
-to end. With the new limit, SKB_HEAD_ALIGN(header_len) can be exactly
-KMALLOC_MAX_SIZE. If such a head was served from reserves,
-pskb_expand_head() does this:
-
-	if (skb_pfmemalloc(skb))
-		gfp_mask |= __GFP_MEMALLOC;
-
-	data = kmalloc_reserve(&size, gfp_mask, NUMA_NO_NODE, NULL);
-
-Here size is osize + nhead + ntail, which is above KMALLOC_MAX_SIZE.
-Could that reach the same retry? pskb_carve_inside_header() and
-pskb_carve_inside_nonlinear() follow the same pattern.
-
-Would it make sense to also handle this in kmalloc_reserve() or
-kmalloc_pfmemalloc()? For example, the retry could fail quietly when
-obj_size exceeds KMALLOC_MAX_SIZE, or add __GFP_NOWARN in that case. The
--EMSGSIZE check here could stay for the errno.
-
-The patch is Cc: stable. Could the commit message mention that these
-other paths are still exposed?
-
->  	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
->  		return NULL;
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216134050.9165-1-zhaogongyi%40bytedance.com
+Regards,
+Kun
