@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797773298;
-	b=OJ81IC31fbTqigmwPtuTl2jatJqTJDcyhi/17ZBxfJExKZAx8AEchuX3PDqVWCZie86v
-	 4kDMKTkqIPJFT0vBLRY9+xsx2AcTpoz4cvpLfOaGnCumZWVsG1tXLkeRuaRIfPJ3H/X0m
-	 npB0iXB716of2VVujOc1EyPcVNVkpL+nF7vaE9QNhgmpnjzp/QEYuwzOOWQlEB0/L0Tpd
-	 +iLm+yPPVur2jaV0wlExXAkaBw68PPGhCfO4xntrilIWGGU+5TR5ryX5H6syNLqFUVSbk
-	 bjVf1DQiiUvgDmiPjpw4PqHV9BEib2ffcS33IL5M2j1weegkKSHXR92oz9xlvqWXKKg==
+	t=1797773377;
+	b=PpfhsGhJr5C0HMATqBY8O8w9hTm/5OVGIXaF22A1EsN3SY39GWAf6pS4O/3nUJA0g2a5
+	 TZPf+IfWXj//1varSXy+M7AREzq1IqPtyPoGSBRsE9IBEW/AwzRwi6cih5gUoVGT4kc5l
+	 tsdGMy/NI+MK0FCvgq6HG4q41Dce7r6YAQTfEJf3xeUcUT4GnGCeIkfBmWSBkNZQT4hXm
+	 U7SS/+BsbowomPTYvK8DTFBWjthkFfChJlwKyXWEqErrIbiMIuukYkZiLqss2dHyUIr2s
+	 +RRfevug8eb8GRUQZNW0P17zMBQdXxYmZKXCNE3249bY9JdeZXLDONq8yaR6MSJcA0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797773298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773377;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/DJMhLh2Ybwf+sqdsHI3sLvURLXrJ5OXGrtMqz9VEhs=;
-	b=0M78V89v3Fq6Pqu7/7Bb6qi9bLdlI+l4fuNb52eOnEH7VvVzRP9WIhMS+UONTtATtv9o
-	 Q6ra1GPg5NhprZ2mTSAoPvcGosUI5RzrQJUf7G9GIv2TdnjA+ORh24fv5NyHtctZQZ98i
-	 KR3tRN26Qkhelx8lydZVe+EA2+cYel6uf8PDiS8DxDuJtrcR+mk83EcxHuH+BYfEXABOZ
-	 nckyOYmDUMQTS4rHGevAz5NlTUkpp7hGA6mMNqJggxp3fGt/t73vab8syzeROlDBNcOJz
-	 0x5nWmcKP+dcHuuNilxSmdcHnDS3nooeQnRHEoVavE1GYdimiVBn7pI70nttZio5ehQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8+aGh7gi477U6eMfRsJUWrUm6mtCrbl+HdDBKaL7wjo=;
+	b=H9ehnPyNb4XgEC2KVKxsRrK2+Cm0AWD41tvHehzeHOK6JP62GaPi+MAsP6NHZYAu8JJd
+	 1+ZErGvf3DWHi/idu6RxEkcFyFPUa/GiVbWbG0/imjnR/835Cw9vxE0q/iP8B8c4aWseG
+	 i2baHa+XyIyLpsjAjH1vsXtPqR0/aF5EHfCnhbOXEzFKgVVZzSgt4pWZ+79NoB0/pIHPB
+	 gQIRAL0y+CQ8++r/mdQV330ZNl/aJBYYSdLsIwqeQoDOpC+Ku3sSgI63quZ3WsWyD4wZ4
+	 UIw5JryMTTQoO6cQcU5VJhpqawjXqtBGcvdWEkBtWhcqFmyCnRI3/Yt6u+kewX4lK2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFSrphYa;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS2Wrhzi;
+	arc=none smtp.remote-ip=209.85.217.47
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10478606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 13:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10478606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F31606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 13:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F31606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFSrphYa
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f5298ef30cso30532545ad.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:28:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS2Wrhzi
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7db7f87b82aso928531137.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:29:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797773297; x=1798378097; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797773376; x=1798378176; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/DJMhLh2Ybwf+sqdsHI3sLvURLXrJ5OXGrtMqz9VEhs=;
-        b=DFSrphYag2Vii//1dANUEu6I5hbxfzKQLPvS6EAAaXdZbKFtQq0xhQO/cLaA11sbyc
-         /sdp7wUsQWqtqfC2XXfa9jDflsq1AN7Mbg6KfqlBS9qOAPp2lnvpl9D2dvJ0O/D7njKq
-         LDk/6ihK13QpWrox5KWzL56Lta0bMRCxE/9Emxfhl/s3wse7wKvu5P0ZLhHByZwYvrlX
-         W837wgGTSL8EUFVZrT09afrJlXteyPovwU+it9uRTldYABLXrSWVRiqslt/anljNN433
-         T2MJqDsXqhl1ZmjogwlwlYEfo1oj6juxN9eMjfYfTx7nT1Rv5rYPixBxgDcCqw89Nvx0
-         I3LA==
+        bh=8+aGh7gi477U6eMfRsJUWrUm6mtCrbl+HdDBKaL7wjo=;
+        b=jS2WrhziU6i7x4sxaU1JEr4Z14zaa/EN/9ZdGeQfMI28OpCEKtfV0Fbhc3tTKNlHjU
+         wjpdX6rdwH6z5xARcncwN9ATw43sLohQN/u6vv9b82t3FfXlG6FgiLMhZajvWf3W6sKD
+         l8qjCSZiAF0sGNgRu5YWh7nn/G6fuNeA9NsGEU9QWq9fqszefEu1hGIsCyBingzGAq1T
+         +giN7pLskZ7ZdBlYODijtW0PTXVMmRXXlClTdU19q19OHKpK318eFOTVSDeYWFKMFE4J
+         ORc4kefv2Bz99Pihs/u7TgeaojaDONV8nAYiqrVS9V9S9RVoQPvQAvAH+wblImguftOO
+         r1mA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797773297; x=1798378097;
+        d=1e100.net; s=20260707; t=1797773376; x=1798378176;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/DJMhLh2Ybwf+sqdsHI3sLvURLXrJ5OXGrtMqz9VEhs=;
-        b=NDOx6GGDXyj3ZR3Ti80r7wB4m3J1HBkPGbik3L/QJ3NCzj0euPhQ2MwhCnoz7cMqEa
-         kGvh+XF4nj85dEJnupdUXgl1v+by4UpBb8IhYjUm3HzfeOrSeKnEFLKCAEu1tqFCjuId
-         jLKUh6vtY4YxpwIUHseZc2KJv5j8pO3vzP7C+t3a10ml1GFfbY7jwlJ3O3azbn85Dq9x
-         PfgVI2kvrh3f//MXdduNenkT6heSxtqMS6oWmmhTx7A2Iw/jxipUiysQAJou8yQTG7yY
-         Ypp4m14wgHJEop4bvP/OPKpHidAWeWjnw2N5RWXVjJ1D9hhXoGF4vdicxkCbA3hO62rH
-         v3qQ==
-X-Gm-Message-State: AB4q+uGIKjWbmq1R08fauimbyjXvQTzIr/Cdb9v7122aedRs1YFXJlrK
-	9XWRFyCy9KP4tgMAe9ZTGFmfkcdY90OyKd08s0xFUNe8esoTVepZfk0C
-X-Gm-Gg: AZFdTZf2t02i5El08Hh3Dx48EXzhYM9PkzA1IAQq2CPVKkHta+ja0Wo+l5q1YuQ2CnC
-	zGZ5Pbm9u0rV4Ncft6reWqbBeyoMJU9nxqekrSG2oIWxRVrSlbMCKcKph3xxDsRxW4p+euArG4c
-	Chnv1sXzySoUnbcvwBep+8rOdMHXZHp5kHCskWQqUe2a7mZwlrWBnrwnOVJiSv+bb5lUK9kpplz
-	wDf0XcV5ZyeW9fgLK5B89att6yqdwwONmqwJxqqfiVGvMJPotZ9eGb0tjJx1a4dzR0O5DM0aH+Z
-	XjbjX+AkkpVpcrRMZNma1ZA6cHzfRZphUHV8pX0Gh+hn0aa7XXnxQwn5YKcFXIAKTDct9N5/XZj
-	EcLVYmuhylabv+WJW7f0cX4hyh2XVAF5dUVxhkJkLQx3CVjwbWn9efmO0g6vmJGK5m+LnIuNkPD
-	SXvECbasHn7AFkTBeBK9c6ALmhZ36CRBUM43VBoMachzvm0qo0B/EK0tPIF1A9EIpE7l5I8SQaT
-	W1Ng7YCy4Xru+zT4zhthih2yuwR8+IvEP6PShJg+wN5NIybvIYOKjdZjOtPJC8AGGVeFwvoOAuJ
-	I4CuqQoegcol34P5FopUuBVC3Zy7KlrOtwaj90xLaNg2oPy6x6VK3LxkKwFFaMx7LQeW86PYF1z
-	dWX6yoFSanwSfgLvc31ITSKS7WPiqnw==
-X-Received: by 2002:a17:90b:1d46:b0:3b9:4248:3847 with SMTP id 98e67ed59e1d1-3b9b4493480mr3338528a91.62.1797773297212;
-        Sun, 20 Dec 2026 05:28:17 -0800 (PST)
-Received: from masaki-eng.taile96923.ts.net ([2400:4152:5865:9b00:ed02:4e84:cba4:27fb])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893b2baasm7333421a91.1.2026.12.20.05.28.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 05:28:16 -0800 (PST)
-From: Masaki Yamada <masakyamad0815@gmail.com>
-To: Phillip Lougher <phillip@squashfs.org.uk>
-Cc: linux-kernel@vger.kernel.org,
-	Masaki Yamada <masakyamad@pasona.co.jp>,
-	stable@vger.kernel.org
-Subject: [PATCH] squashfs: reject xz dictionary sizes larger than the maximum block size
-Date: Sun, 20 Dec 2026 22:28:09 +0900
-Message-ID: <20261220132809.69531-1-masakyamad0815@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=8+aGh7gi477U6eMfRsJUWrUm6mtCrbl+HdDBKaL7wjo=;
+        b=lP/thn+R1cStTBbePf7n+L29rI6BozdOF7Mx13qlu/B6cFwHXDZ3YyVPenQZZh2iHd
+         hl9g2R6DJ7wZbaO0cqzNsxkFNYr0NX7iqfvO6Sx9tXtkBxR4LJiYJXy+Afv+EinxPX3o
+         +qEkrZNLK2hneh2Qndb7wnxLVPDRcWQxpe/exsd2Spm3unoqBV4v/QRnJB+tKPe6FBvT
+         pSR/2ZxRsbym5O19Hdzt1NCprgWByyvH+YWPUgk/1i7qZIr8VYvqZ6Pmi96aWxoGHNaQ
+         XRY4N9+mVRUBl0qEd7ziKm4MBpchzSAR1H+UvW6vxi7SvzgeSUakcmeI3dvxBOMlQAzZ
+         Rn/g==
+X-Forwarded-Encrypted: i=1; AL+hErFxYwkVaHa15viiN/4zj2nI2J7LFsjD7OzUmTZlTJAkhsuaKUYsfjt2J3TorBkwhFJwfwAel/lZukaukH4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgOIDF1WjZdQ2n3bUsDyNvSGLOufm345lOGgBk5WxEchlexUZm
+	DgABg1Cex6x5gVXitSIc+MtD+/Q/ePk8bWOnPV0qnMawOVb0e2ArMlq5
+X-Gm-Gg: AZFdTZf3efAYN3MQU/2mYhplHF84GI5Oyu21pAOmrq6SqN+pOUMmHi3WY0QVDzah4es
+	JyXA/JHFWu8GrH1XNOvCSFyWRAf/nd3ztMX+5RlzAUypyIQiuSxnBlagbqPkjpgxN/kVXV8lHxT
+	t39nm0xT5T4ja8Lh+ztaNx2QQIFbrqT7Md79rPo+PwoRTC16Ls3HSb4FH8+payE3dv7XxLkj0Rm
+	Qvusfi+ggaXf1ueGEZf9VLbnJFDDpBjpu38l73Qott3y77QUNWYou+EZAZ1+UlDZoalXvGaykxg
+	/i2Z8x2vIccHrZo4C4MokuleKlSmJYDzSk7DPUdLP9ZZhr8Zbub6rV07q8+inbYsNI+9v2SJmQt
+	ojiu1guIE0bjmEBjv88T+BXkELEClanJ3OxNBJxxTI/4BHCvi94Hzgy4A4QEog+Cu6ZXvhg1q2C
+	RaaF2Gq3f3OnCrS+ZM9b5DRo31rhLkB9pjR8glHzdQ60HcfWVvWah1crPJDE0i/ARIpCXVpWc13
+	5T1aoSmkaqMXAgS4Vgn4IsCD1tjqGkUCN2xci0xSFXGN660Xi9cgIXg+S+O8chO8HE+B16EEPbb
+	SNezT/nTeOVQUByFeRJvMYRcCy8s1CryuKK8UD7Jf0GATPJACqZx8hMCEAdM32+JpBqaWvHf8B7
+	4zEDlaRtB7A4/a4jvcDwblCPlF76d+xUjyroiFT8ZCCZ+p7vor6NSoQBZJpH5PF4zUwDb/TysX5
+	TYLJshKFI7bberKeMAtm8Vtw==
+X-Received: by 2002:a05:6102:2924:b0:7be:37d8:1567 with SMTP id ada2fe7eead31-7dd9302672cmr729242137.10.1797773376205;
+        Sun, 20 Dec 2026 05:29:36 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a359267fe0sm1096366241.11.2026.12.20.05.29.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 05:29:35 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH] ARM: imx: mmdc: bail out and disable clock if of_iomap() fails
+Date: Sun, 20 Dec 2026 13:29:21 +0000
+Message-ID: <20261220132921.11273-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,55 +103,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Masaki Yamada <masakyamad@pasona.co.jp>
+In imx_mmdc_probe(), if of_iomap() fails and returns NULL,
+WARN_ON(!mmdc_base) only logs a warning and execution continues directly
+into readl_relaxed() on mmdc_base + MMDC_MDMISC, causing a NULL pointer
+dereference.
 
-Mounting a corrupted xz squashfs image can make the kernel vmalloc up to
-1.5 GiB per decompressor until umount: squashfs_xz_comp_opts() does not
-limit the dictionary squashfs_xz_init() preallocates to what a block needs.
+Return -ENOMEM when of_iomap() fails and call clk_disable_unprepare() on
+mmdc_ipg_clk to avoid leaving the clock enabled on the error path.
 
-Reject dictionaries above SQUASHFS_FILE_MAX_SIZE (1 MiB), not above the
-block size: gensquashfs writes dictionaries up to 1 MiB regardless of it.
-
-Tested in QEMU on mainline after v7.4-rc7: three dictionary sizes above 1
-MiB fail with -EIO without allocating. Tried images act as before: xz from
-mksquashfs 4.6.1 and gensquashfs 1.3.2; mksquashfs gzip, lzo, lz4, zstd.
-Found and fixed with the help of an LLM-based coding assistant.
-
-Fixes: ff750311d30a ("Squashfs: add compression options support to xz decompressor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masaki Yamada <masakyamad@pasona.co.jp>
+Fixes: 9fbbe6890c88 ("arm/imx6q: add core drivers clock, gpc, mmdc and src")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
+ arch/arm/mach-imx/mmdc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Notes:
-    An image from another tool that records a dictionary above 1 MiB
-    would no longer mount.
-
- fs/squashfs/xz_wrapper.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/fs/squashfs/xz_wrapper.c b/fs/squashfs/xz_wrapper.c
-index 6610af241..796a4724b 100644
---- a/fs/squashfs/xz_wrapper.c
-+++ b/fs/squashfs/xz_wrapper.c
-@@ -64,6 +64,16 @@ static void *squashfs_xz_comp_opts(struct squashfs_sb_info *msblk,
- 			err = -EIO;
- 			goto out;
- 		}
-+
-+		/*
-+		 * The decompressor allocates the whole dictionary at mount
-+		 * time.  mksquashfs and gensquashfs do not write one larger
-+		 * than SQUASHFS_FILE_MAX_SIZE, so reject anything larger.
-+		 */
-+		if (opts->dict_size > SQUASHFS_FILE_MAX_SIZE) {
-+			err = -EIO;
-+			goto out;
-+		}
- 	} else
- 		/* use defaults */
- 		opts->dict_size = max_t(int, msblk->block_size,
-
-base-commit: 01501348095533e86c662735e2b45e32950f77a6
+diff --git a/arch/arm/mach-imx/mmdc.c b/arch/arm/mach-imx/mmdc.c
+index f6d993b9b..4acf5e9f3 100644
+--- a/arch/arm/mach-imx/mmdc.c
++++ b/arch/arm/mach-imx/mmdc.c
+@@ -560,7 +560,10 @@ static int imx_mmdc_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	mmdc_base = of_iomap(np, 0);
+-	WARN_ON(!mmdc_base);
++	if (WARN_ON(!mmdc_base)) {
++		clk_disable_unprepare(mmdc_ipg_clk);
++		return -ENOMEM;
++	}
+ 
+ 	reg = mmdc_base + MMDC_MDMISC;
+ 	/* Get ddr type */
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
