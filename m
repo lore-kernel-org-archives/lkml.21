@@ -1,92 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797789304;
-	b=V8ZPlA3y0+1YjmgYaJRarjjpsAaWwZjQOQazKhOEX2fJYSs8iGIUdJ+sBTJHcxjvwlZy
-	 eAsH0FlyAmkJrS4SkvsXNFp1BLv8DvOmiI3ZacJuYYnyj4bjumhi6wckdRYfE4/Qj/U4M
-	 FeEasvRaQJz/j+YM5yCs5gitQ/qRvltIExyFIQ0c2gXh8XjUkOnfyTzJSsh56uXk4UVwc
-	 XN0m8FsRYCU3Pqu+Ph5+FWjjJnW6oum4/5hV7krRzS4Lcj7KiJYu7lucO1vGr/PE9dIkr
-	 bz0vxIdmzRtkKmKRIcakVxsGBOXGe8EU/SvSC8nXvHglTnh2Ns4Apnbp+6UhrriCV1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797789304;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dF8JVB9gBOJ06OWKY5Bg7fKBfoWCA68LGcR5S7z8cRY=;
-	b=Y8IPltSn8cxcnC8Lnc895mHpdyHd7F9mOZa19xqJSzfsTudhTdMDelRDajufc7XgFFWN
-	 yZxcbeucva/O4asZyr3X+9ABlqPf6XQfvw6IWjMK2BBp223jfIxWZVNksCDxrhnx+ZDZT
-	 KDqglaoXrJUvbDDKQNwoTJ1wVZusCU6bWAlVwISCPvdfdnjAJi58PPc20eIq09XVL3VFM
-	 SToiLD+MWdIwhJj7NupYwnFF9hf3UBUAOvTvPXGFJBIjvUmNMVjSGwpsTpFd6O+kTRTs7
-	 EZxD7DfdORodshqDaJDbTn7EFOXeXQ8p2Hvf1rwFvnvi1rI/CsXdS3TCJvS3CyJqmLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y5Ftp8/5";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E94A606A333;
-	Sun, 20 Dec 2026 17:55:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5Ftp8/5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797789304;
-	b=r8ZlR/APO8X58RQLs89XDHX+1KDhzDtIzUUcBKbiBtCF/SwdWf4sYPHVBkJHst4ScUYv
-	 yj8dIQsywR5Txyr4tUJEkaqGsLab1I/+CCGVHaZi17EG6zRqi+zqjYh/8miNCng0aLQsq
-	 uWSwcXcRDu02fMLBukaOKzUW4jyuznAeolj68swJOwWxf51Xq/9KxbSGP9e5v+xxfHcfr
-	 BYUTGEkMIxM0pahB9K1q8Vk6w8dMpbEyiHu2Hy7HUl5BhGqXbJqqedlZbD7pqEbaVlLWZ
-	 oDJOYgh/w8PumNTHzLo4bFg6ph79vp40Fr5e/wJcwPeRBr3evPL7Mbh1pdMaBSgMjKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797789304;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dF8JVB9gBOJ06OWKY5Bg7fKBfoWCA68LGcR5S7z8cRY=;
-	b=eVwZ8UrjgXlyeTyhqzsRa1hD971SmY1FlBYGB9ZDwzzEsvhWe2P8Z6+KVlcq3Y/Q7Z+8
-	 RzrCjBN8Ki0XrEv4eHmufCecWEKE7HubfFXUTQimcQba6f8XnumQzcAZEXXBr/JFl+qCk
-	 KT8meTN67xvi9BQ5bvmFD6l3p+Eb3wEhY5zADbugiXqkzhtYJ6i+yaIiBS1Vwu8xfZ/o0
-	 UxBh8I9hMdlFOw5+3I/7cd5E57Zt9I307cnXYnLJ7QiB3kKqVQl0WqBbogH6RuX6J0P+h
-	 rNhtbN6emunyDXfvNbhpK5MXkurBzZKF0FbUxrPEbQKGUyMHfKEvdzbMSs9YJKm1h8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797789765;
+	b=KKLJZcVGS6lwjPOJXBpfSSdz6d8kTeGSKUPrwl/u+YAmdy9sWJfgTAjZv3M4iJYZpqJM
+	 BlfdZJd3k+A56vLZx3JQWyqGKMgy3UqPrcM7qXFPYMidm1+hV8SUb0CZ2ndDi0yen7fAT
+	 wPiQ75w/3llnOMmvDoAKfi410cxWON+u+M1rJzXUDBGQwPsVlag9RTnqsJME5KtBdYN8q
+	 3qJkJSMWdCKXSpJyM3A48v4U0+gpP1OYVXFFB0cMDPUjdVVKdxIKgF4xpJfgvl9xtuT9E
+	 t2lYqS2QDXQxjS9+oLfelYfvCHrdTjUDHkfuiImVawRiJqHqWkWz7KUTgAJhRwWn3dg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789765;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=9pWtznhK30Bb0qc57UkzmvZEcCeQfuefs1wWqiL9Yok=;
+	b=V5C9aPt3HU3hYaU8RopczE2kzGHNvF0TaAnNGfHcnr0/m8ai9vpks2Zd4Ins+r+xti7+
+	 GPC+gBiw4feiP8WZ3rFYFEyBfhoxOF8A1L744Q9Rm49u6SCxvTB4phAG924dPtRb/jS2q
+	 9suhEsubm0TOpYU/s1WOA+mspHv5G+G5k6ZzIcupTk8Kh9MBo3Z6kdPmFLkzbELzZk+E7
+	 KUtXTagRDGtqSwIl0hMCRBNq8lAoZRqQDVLMPqmerYte50jaCFElWTpxEuSHDBqqsiMtI
+	 iVA7UnBk/Dfua1PYLUa8rK62EkLJPzsasoBMHFTHZko8V5xP2XQ8JCcu3q1TaEXW+0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=mPY1lvlp;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4D7421F000DC;
-	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797789304;
-	bh=dF8JVB9gBOJ06OWKY5Bg7fKBfoWCA68LGcR5S7z8cRY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=Y5Ftp8/5FrxyWxRzCXv1iGyCvLDRANxp0lf+4AKPrRDDbjapG1uwVVbCGTvm4AURe
-	 F0Vjt+VBqFClSo8EkSHlbmXUK5+tjKzQDp8Wo9B7B+0JMY8awlku8e6RnFFfvQmTtq
-	 TIB+zLWqgaf0CZConRK8TMJSQKUa5X6k+8F3mP3Sfg5HcYBihhaZcIn8hAG9yQ2f1P
-	 zgBLNV0HnHMe3ubg/gWtLkkEFikQbM7+5OLMVHUs/soA7Ilx1LLkA2eJ6W2g5xJsTD
-	 PliO86aqJjqboTyG6e8yc2kUVO+2PGUzVO7cKXtOcHCEq2wknVyc/Igbi1jSVwrZEk
-	 +na0x16o0wFpQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDD7A55D89;
-	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
-From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
- Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
- Markus Elfring <Markus.Elfring@web.de>, 
- Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v3 1/2] misc: fastrpc: allocate reusable CMA heap before
- SCM assign
-Date: Mon, 21 Dec 2026 01:55:02 +0800
-Message-Id: <20261220-fastrpc-reusable-cma-v3-1-7eae4da1d12b@gmail.com>
-In-Reply-To: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
-References: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
-X-Mailer: b4 0.16.0
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575B6606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:02:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 575B6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=mPY1lvlp
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 67123240101
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:02:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1797789756;
+	bh=9pWtznhK30Bb0qc57UkzmvZEcCeQfuefs1wWqiL9Yok=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=mPY1lvlp5vJHSjj2hKC76HIR9ruooMVx0CpintYJozuMT9pr/miiOf4F8syAvHYQj
+	 A58NWA7P1857j8oKXMXv/U53GbomJ+0f/4NK+F+sg2+tujNMH1jHZThstXRAizBEDz
+	 QqYjISPk03aE33veDCy0g19y/e5K3AhMVvUxbyp7gEA3hTJxx+IwA5glUUeV4puyAw
+	 HgSs72a6G3mOVwNVdrBkSc+dNd6Lf15iIwD8WNf2ppsBlHaDKRW9K7S+6cEamGG/M8
+	 4YvAs+ZcjnHI3/UEQfzIHZT/Kyq/yG/pSStAZNtpyWb9lRXSsr/8yzk4UqOD5fbYJM
+	 WVGuaEEtefY+g==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jsq3v1hf6z9rxL;
+	Sun, 20 Dec 2026 19:02:35 +0100 (CET)
+Message-ID: <ef6767b8e3cef9d825feaaa33e2c44c82107f5a3.camel@posteo.de>
+Subject: Re: linux-next: manual merge of the tty tree with the driver-core
+ tree
+From: Markus Probst <markus.probst@posteo.de>
+To: Danilo Krummrich <dakr@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Greg KH <greg@kroah.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>, Linux Next Mailing List
+ <linux-next@vger.kernel.org>, "Rafael J. Wysocki"	 <rafael@kernel.org>
+Date: Sun, 20 Dec 2026 18:02:36 +0000
+In-Reply-To: <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
+References: <axwLU9vcC7BlIzTi@sirena.org.uk>
+	 <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=mQINBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93
+ qReNLkOWguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVA
+ m76Ww+/pAnepVRafMID0rqEfD9oGv1YrfpeFJhyE2zUw3SyyNLIKWD6QeLRhKQRbSnsXhGLFBXCqt
+ 9k5JARhgQof9zvztcCVlT5KVvuyfC4H+HzeGmu9201BVyihJwKdcKPq+n/aY5FUVxNTgtI9f8wIbm
+ fAjaoT1pjXSp+dszakA98fhONM98pOq723o/1ZGMZukyXFfsDGtA3BB79HoopHKujLGWAGskzClwT
+ jRQxBqxh/U/lL1pc+0xPWikTNCmtziCOvv0KA0arDOMQlyFvImzX6oGVgE4ksKQYbMZ3Ikw6L1Rv1
+ J+FvN0aNwOKgL2ztBRYscUGcQvA0Zo1fGCAn/BLEJvQYShWKeKqjyncVGoXFsz2AcuFKe1pwETSsN
+ 6OZncjy32e4ktgs07cWBfx0v62b8md36jau+B6RVnnodaA8++oXl3FRwiEW8XfXWIjy4umIv93tb8
+ 8ekYsfOfWkTSewZYXGoqe4RtK80ulMHb/dh2FZQIFyRdN4HOmB4FYO5sEYFr9YjHLmDkrUgNodJCX
+ CeMe4BO4iaxUQARAQABtCdNYXJrdXMgUHJvYnN0IDxtYXJrdXMucHJvYnN0QHBvc3Rlby5kZT6JAl
+ QEEwEIAD4CGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AWIQSCdBjE9KxY53IwxHM0dh/4561
+ D0gUCaIZ9HQIZAQAKCRA0dh/4561D0pKmD/92zsCfbD+SrvBpNWtbit7J9wFBNr9qSFFm2n/65qen
+ NNWKDrCzDsjRbALMHSO8nigMWzjofbVjj8Nf7SDcdapRjrMCnidS0DuW3pZBo6W0sZqV/fLx+AzgQ
+ 7PAr6jtBbUoKW/GCGHLLtb6Hv+zjL17KGVO0DdQeoHEXMa48mJh8rS7VlUzVtpbxsWbb1wRZJTD88
+ ALDOLTWGqMbCTFDKFfGcqBLdUT13vx706Q29wrDiogmQhLGYKc6fQzpHhCLNhHTl8ZVLuKVY3wTT+
+ f9TzW1BDzFTAe3ZXsKhrzF+ud7vr6ff9p1Zl+Nujz94EDYHi/5Yrtp//+N/ZjDGDmqZOEA86/Gybu
+ 6XE/v4S85ls0cAe37WTqsMCJjVRMP52r7Y1AuOONJDe3sIsDge++XFhwfGPbZwBnwd4gEVcdrKhnO
+ ntuP9TvBMFWeTvtLqlWJUt7n8f/ELCcGoO5acai1iZ59GC81GLl2izObOLNjyv3G6hia/w50Mw9MU
+ dAdZQ2MxM6k+x4L5XeysdcR/2AydVLtu2LGFOrKyEe0M9XmlE6OvziWXvVVwomvTN3LaNUmaINhr7
+ pHTFwDiZCSWKnwnvD2+jA1trKq1xKUQY1uGW9XgSj98pKyixHWoeEpydr+alSTB43c3m0351/9rYT
+ TTi4KSk73wtapPKtaoIR3rOFHLQXbWFya3VzLnByb2JzdEBwb3N0ZW8uZGWJAlEEEwEIADsWIQSCd
+ BjE9KxY53IwxHM0dh/4561D0gUCaIO9eAIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCR
+ A0dh/4561D0oHZEACEmk5Ng9+OXoVxJJ+c9slBI2lYxyBO84qkWjoJ/0GpwoHk1IpyL+i+kF1Bb7y
+ Hx9Tiz8ENYX7xIPTZzS8hXs1ksuo76FQUyD6onA/69xZIrYZ0NSA5HUo62qzzMSZL7od5e12R6OPR
+ lR0PIuc4ecOGCEq3BLRPfZSYrL54tiase8HubXsvb6EBQ8jPI8ZUlr96ZqFEwrQZF/3ihyV6LILLk
+ geExgwlTzo5Wv3piOXPTITBuzuFhBJqEnT25q2j8OumGQ+ri8oVeAzx24g1kc11pwpR0sowfa5MvZ
+ WrrBcaIL7uJfR/ig7FyGnTQ1nS3btf3p0v8A3fc4eUu/K2No3l2huJp3+LHhCmpmeykOhSB63Mj3s
+ 3Q87LD0HE0HBkTEMwp+sD97ZRpO67H5shzJRanUaDTb/mREfzpJmRT1uuec0X2zItL7a6itgMJvYI
+ KG29aJLX3fTzzVzFGPgzVZYEdhu4y53p0qEGrrC1JtKR6DRPE1hb/OdWOkjmJ75+PPLD9U5IuRd6y
+ sHJWsEBR1F0wkMPkEofWsvMYJzWXx/rvTWO8N4D6HigTgBXAXNgbc3IHpHlkvKoBJptv6DRVRtIrz
+ 0G0cfBY0Sm7he4N2IYDWWdGnPBZ3rlLSdj5EiBU2YWgIgtLrb8ZNJ3ZlhYluGnBJDGRqy2jC9s1jY
+ 66sLA9rQZMHhJTzMyIDwweGlvMzJAcG9zdGVvLmV1PokCbQQTAQgAVxYhBIJ0GMT0rFjncjDEczR2
+ H/jnrUPSBQJpa71VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjExLDIsMgIbAwULCQgHAgIiAgYVCgkIC
+ wIEFgIDAQIeBwIXgAAKCRA0dh/4561D0gKJD/9uOQKYlsDoQX65Gd0LiMT0C+5vXgr3VI0PHDOwcv
+ 51fJ3A1vNyPZRFPGrz8+mDEXUQOF/INfnz5Tu1QHwf+iYcWcTGAN/FHgVR6ET6VBNU2hJaKhu+Ggo
+ kjYyJTOvyX+3yNRUfSny0GjTjIPuPTErjqmHF+BtjXslpgwqnNMznf3lRIuUjRORupos6p3k1DndE
+ 5vzUTmXSvMyXyOD2KhBl/kL76k0bHYyAQytZPag12pltrtFbA/r2phDGN2si8PooDT99bSTJjaM45
+ MTAAHbHKJfvgfK41bNFD5mMtpWpL195XRtS0Nrxdg3PaYBxN5gtTG0RyZfpYRlkdEhm+jj/8RxuSG
+ i/qdhRdbiI7K2IELWeQVHSNDi9JabR/UzlR4NSnhfAjRIVlRM+eFbUl8XwxwVrAkojF5IraH2qRvg
+ VCmuFsHUW07FUlrDrzpjXsD73cKppoFGDCdDR0BHJepXbFLS9+AqkT+guRJlnCTg2p+TQtnbwPgKp
+ Vj98JixovCl99zRYTsL2bRNU5+q8iET65VMJ1ydyNanvLd5vI/NqDkXhlXLsGmdaDTtu4R21PkToX
+ dQNGrZ91M9nlIBKw8Y7c7xZ4098qX2b8JX/CxD+gC1r4C8vuA3GkhFLx+KlkON7LyiJPkrePp6Qky
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-+9fDneHdPiyFB0f42e1g"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,410 +118,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789301; l=13520;
- i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=305z1T0uuP3O7JG1yz/oyjBG1JZ3yDtntMpwyQN4w1g=;
- b=V/lUtGL16uLDG5j/q+/KXVhnvlS4lLWlUzOn3T/VIhdlWpijeTeo9L+B3FRYi4pbC5l+ymWLw
- mFfN+M03woQDxd4EQBoiJUh4Hcd+9oqcHppz5IC9HIvlCNueTaPsEfX
-X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
- pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
-X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
- with auth_id=1923
-X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
-Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-memory for Audio PD in probe"), fastrpc assigns the Audio PD
-reserved-memory region to the DSP at probe time without allocating it
-from the device's CMA pool.  For a reusable shared-dma-pool region, the
-pages remain free in the buddy allocator as MIGRATE_CMA while ownership
-has already been transferred to the DSP.  The HLOS can then allocate,
-migrate or map those pages through CMA, dma-heap or page migration and
-touch XPU-protected memory, which hangs the CPU.
+--=-+9fDneHdPiyFB0f42e1g
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-For ADSP_DOMAIN_ID channels whose memory-region carries the DT
-"reusable" property, require devm_of_reserved_mem_device_init() to have
-succeeded (failing probe rather than SCM-assigning unallocated buddy
-pages on transient errors or when CONFIG_DMA_CMA is disabled), allocate
-and zero the entire region with dma_alloc_coherent() before calling
-qcom_scm_assign_mem(), and verify that the returned DMA address matches
-the reserved-memory range.  Cache the region and its coherent pointer
-only after the SCM assignment succeeds, and release them via a shared
-helper on probe errors and remove after returning the region to HLOS.
-
-Restrict the full-region allocation, caching and teardown strictly to
-ADSP_DOMAIN_ID and reusable CMA regions: no-map regions (including
-non-power-of-two shared-dma-pool regions whose size would fail
-__dma_alloc_from_coherent()'s get_order() rounding) keep their existing
-handling, and SDSP channels keep their per-invocation CMA pools for
-sid == 0 and shared-VMID lifetime untouched.
-
-Also guard reads of remote_heap_addr and remote_heap_size in
-fastrpc_init_create_static_process() with scoped_guard(spinlock_irqsave,
-&cctx->lock) so teardown cannot race with an open file descriptor, and
-set the DMA mask and channel lock before reserved-memory init.
-
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
----
-Changes in v3:
-- Restricted full-region allocation, caching and teardown strictly to
-  ADSP_DOMAIN_ID channels whose DT memory-region has the "reusable"
-  property: no-map regions (including non-power-of-two shared-dma-pool
-  regions) and SDSP pools (used by sid == 0 per-invocation RPCs and
-  shared across subsystems) are left untouched.
-- Fail probe when devm_of_reserved_mem_device_init() returned an error
-  on a reusable ADSP region instead of SCM-assigning unallocated CMA
-  pages.
-- Switched from dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) to
-  dma_alloc_coherent()/dma_free_coherent() so CMA pages are zeroed
-  before being assigned across the VMID boundary.
-- Guarded remote_heap_addr/remote_heap_size checks in
-  fastrpc_init_create_static_process() and fastrpc_release_reserved_mem()
-  with scoped_guard(spinlock_irqsave, &cctx->lock).
-- v2: https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
-
-Changes in v2:
-- Removed the redundant bool and all #ifdef guards; kept the Fixes tag
-  on a single line.
-- v1: https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
-
- drivers/misc/fastrpc.c | 207 +++++++++++++++++++++++++++++------------
- 1 file changed, 150 insertions(+), 57 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ca5af64..a91c311 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2011-2018, The Linux Foundation. All rights reserved.
- // Copyright (c) 2018, Linaro Limited
- 
-+#include <linux/cleanup.h>
- #include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/dma-buf.h>
-@@ -324,6 +325,7 @@ struct fastrpc_channel_ctx {
- 	/* Audio PD reserved remote heap region */
- 	phys_addr_t remote_heap_addr;
- 	u64 remote_heap_size;
-+	void *remote_heap_virt;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -1571,14 +1573,14 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 		u32 pageslen;
- 	} inbuf;
- 	u32 sc;
--	unsigned long flags;
- 	bool sent_heap = false;
- 
--	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
--		err = -ENOMEM;
--		dev_err(fl->sctx->dev,
--			"remote heap memory region is not added\n");
--		return err;
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-+			dev_err(fl->sctx->dev,
-+				"remote heap memory region is not added\n");
-+			return -ENOMEM;
-+		}
- 	}
- 
- 	args = kzalloc_objs(*args, FASTRPC_CREATE_STATIC_PROCESS_NARGS);
-@@ -1621,18 +1623,22 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	 * DSP. Subsequent attaches reuse the previously
- 	 * initialized memory pool.
- 	 */
--	spin_lock_irqsave(&cctx->lock, flags);
--	if (!cctx->audio_init_mem) {
--		pages[0].addr = cctx->remote_heap_addr;
--		pages[0].size = cctx->remote_heap_size;
--		cctx->audio_init_mem = true;
--		inbuf.pageslen = 1;
--		sent_heap = true;
--	} else {
--		pages[0].addr = 0;
--		pages[0].size = 0;
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-+			err = -ENOMEM;
-+			goto err_invoke;
-+		}
-+		if (!cctx->audio_init_mem) {
-+			pages[0].addr = cctx->remote_heap_addr;
-+			pages[0].size = cctx->remote_heap_size;
-+			cctx->audio_init_mem = true;
-+			inbuf.pageslen = 1;
-+			sent_heap = true;
-+		} else {
-+			pages[0].addr = 0;
-+			pages[0].size = 0;
-+		}
- 	}
--	spin_unlock_irqrestore(&cctx->lock, flags);
- 
- 	args[2].ptr = (u64)(uintptr_t) pages;
- 	args[2].length = sizeof(*pages);
-@@ -1651,9 +1657,8 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	return 0;
- err_invoke:
- 	if (sent_heap) {
--		spin_lock_irqsave(&cctx->lock, flags);
--		cctx->audio_init_mem = false;
--		spin_unlock_irqrestore(&cctx->lock, flags);
-+		scoped_guard(spinlock_irqsave, &cctx->lock)
-+			cctx->audio_init_mem = false;
- 	}
- 	kfree(name);
- err:
-@@ -2625,11 +2630,62 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
- 	{},
- };
- 
-+static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
-+					 struct device *rdev)
-+{
-+	void *virt;
-+	phys_addr_t addr;
-+	u64 size;
-+
-+	scoped_guard(spinlock_irqsave, &cctx->lock) {
-+		addr = cctx->remote_heap_addr;
-+		size = cctx->remote_heap_size;
-+		virt = cctx->remote_heap_virt;
-+		cctx->remote_heap_addr = 0;
-+		cctx->remote_heap_size = 0;
-+		cctx->remote_heap_virt = NULL;
-+	}
-+
-+	if (!size)
-+		return;
-+
-+	if (cctx->vmcount) {
-+		u64 src_perms = 0;
-+		struct qcom_scm_vmperm dst_perms;
-+		int err, i;
-+
-+		for (i = 0; i < cctx->vmcount; i++)
-+			src_perms |= BIT(cctx->vmperms[i].vmid);
-+
-+		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
-+		dst_perms.perm = QCOM_SCM_PERM_RWX;
-+
-+		err = qcom_scm_assign_mem(addr, size, &src_perms,
-+					  &dst_perms, 1);
-+		if (err) {
-+			/*
-+			 * Leave the allocation unreleased: returning pages the
-+			 * DSP still owns to the buddy allocator can hang the CPU.
-+			 */
-+			dev_err(rdev,
-+				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+				&addr, size, err);
-+			return;
-+		}
-+	}
-+
-+	if (virt)
-+		dma_free_coherent(rdev, size, virt, addr);
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
--				     struct device *rdev, u32 domain_id)
-+				     struct device *rdev, u32 domain_id,
-+				     int rmem_init_err)
+On Sun, 2026-12-20 at 17:43 +0100, Danilo Krummrich wrote:
+> On Fri Dec 11, 2026 at 3:40 PM CET, Mark Brown wrote:
+> > Hi all,
+> >=20
+> > Today's linux-next merge of the tty tree got a conflict in:
+> >=20
+> >   rust/kernel/serdev.rs
+> >=20
+> > between commit:
+> >=20
+> >   f8b96c650fa2e ("rust: serdev: remove the unbind() callback")
+> >=20
+> > from the driver-core tree and commit:
+> >=20
+> >   055cd1f3e1b7d ("rust: serdev: Simplify callbacks")
+> >=20
+> > from the tty tree.
+> >=20
+> > I fixed it up (see below) and can carry the fix as necessary. This
+> > is now fixed as far as linux-next is concerned, but any non trivial
+> > conflicts should be mentioned to your upstream maintainer when your tre=
+e
+> > is submitted for merging.  You may also want to consider cooperating
+> > with the maintainer of the conflicting tree to minimise any particularl=
+y
+> > complex conflicts.
+>=20
+> This resolution seems incorrect, please see below.
+>=20
+> [...]
+>=20
+> > diff --combined rust/kernel/serdev.rs
+> > index fd998b68b74f3,0cd10dedd171a..0000000000000
+> > --- a/rust/kernel/serdev.rs
+> > +++ b/rust/kernel/serdev.rs
+> > @@@ -81,6 -76,7 +76,6 @@@ unsafe impl<T: Driver> driver::Registra
+> >           unsafe {
+> >               (*sdrv.get()).driver.name =3D name.as_char_ptr();
+> >               (*sdrv.get()).probe =3D Some(Self::probe_callback);
+> >  -            (*sdrv.get()).remove =3D Some(Self::remove_callback);
+> >               (*sdrv.get()).driver.of_match_table =3D of_table;
+> >               (*sdrv.get()).driver.acpi_match_table =3D acpi_table;
+> >           }
+>=20
+> [...]
+>=20
+> >  -    extern "C" fn remove_callback(sdev: *mut bindings::serdev_device)=
  {
-+	struct device_node *rmem_np __free(device_node) = NULL;
- 	struct resource res;
- 	u64 src_perms;
-+	void *virt = NULL;
- 	int err;
- 
- 	/* Only SDSP and ADSP domains use a reserved remote heap region */
-@@ -2647,21 +2703,69 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 	}
- 
- 	/*
--	 * Audio PD (ADSP) is a static PD: cache the region so its lifetime
--	 * is tied to the rpmsg channel instead of being controlled by
--	 * userspace.
-+	 * Audio PD (ADSP) takes the entire reserved region at probe time. If
-+	 * the region is a reusable CMA pool, its pages remain in the buddy
-+	 * allocator as MIGRATE_CMA until allocated; assigning them to another
-+	 * VMID while still allocatable lets the HLOS touch DSP-owned memory
-+	 * and hangs the CPU. Allocate and zero the pool before SCM assignment.
-+	 *
-+	 * Leave no-map regions (including non-power-of-two shared-dma-pool
-+	 * regions) and SDSP pools (which allocate per invocation for sid == 0)
-+	 * untouched.
-+	 */
-+	if (domain_id == ADSP_DOMAIN_ID) {
-+		rmem_np = of_parse_phandle(rdev->of_node, "memory-region", 0);
-+		if (rmem_np && of_property_read_bool(rmem_np, "reusable")) {
-+			dma_addr_t dma_addr;
-+
-+			if (rmem_init_err) {
-+				dev_err(rdev,
-+					"reusable reserved heap %pR has no DMA pool (%d)\n",
-+					&res, rmem_init_err);
-+				return rmem_init_err;
-+			}
-+
-+			virt = dma_alloc_coherent(rdev, resource_size(&res),
-+						  &dma_addr, GFP_KERNEL);
-+			if (!virt)
-+				return -ENOMEM;
-+
-+			if (dma_addr != res.start) {
-+				dev_err(rdev,
-+					"reserved heap allocated at %pad, expected %pa\n",
-+					&dma_addr, &res.start);
-+				dma_free_coherent(rdev, resource_size(&res),
-+						  virt, dma_addr);
-+				return -ENOMEM;
-+			}
-+		}
-+	}
-+
-+	if (cctx->vmcount) {
-+		src_perms = BIT(QCOM_SCM_VMID_HLOS);
-+		err = qcom_scm_assign_mem(res.start, resource_size(&res),
-+					  &src_perms, cctx->vmperms,
-+					  cctx->vmcount);
-+		if (err) {
-+			if (virt)
-+				dma_free_coherent(rdev, resource_size(&res),
-+						  virt, res.start);
-+			return err;
-+		}
-+	}
-+
-+	/*
-+	 * Audio PD (ADSP) is a static PD: cache the region only after SCM
-+	 * assignment succeeds so its lifetime is tied to the rpmsg channel
-+	 * instead of being controlled by userspace.
- 	 */
- 	if (domain_id == ADSP_DOMAIN_ID) {
- 		cctx->remote_heap_addr = res.start;
- 		cctx->remote_heap_size = resource_size(&res);
-+		cctx->remote_heap_virt = virt;
- 	}
- 
--	if (!cctx->vmcount)
--		return 0;
--
--	src_perms = BIT(QCOM_SCM_VMID_HLOS);
--	return qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
--				  cctx->vmperms, cctx->vmcount);
-+	return 0;
- }
- 
- static void fastrpc_notify_users(struct fastrpc_user *user)
-@@ -2690,7 +2794,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- {
- 	struct device *rdev = &rpdev->dev;
- 	struct fastrpc_channel_ctx *data;
--	int i, err, domain_id = -1, vmcount;
-+	int i, err, rmem_init_err, domain_id = -1, vmcount;
- 	const char *domain;
- 	bool secure_dsp;
- 	unsigned int vmids[FASTRPC_MAX_VMIDS];
-@@ -2713,9 +2817,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return -EINVAL;
- 	}
- 
--	if (devm_of_reserved_mem_device_init(rdev))
--		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
--
- 	vmcount = of_property_read_variable_u32_array(rdev->of_node,
- 				"qcom,vmids", &vmids[0], 0, FASTRPC_MAX_VMIDS);
- 	if (vmcount < 0)
-@@ -2727,6 +2828,14 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (!data)
- 		return -ENOMEM;
- 
-+	rdev->dma_mask = &data->dma_mask;
-+	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
-+	spin_lock_init(&data->lock);
-+
-+	rmem_init_err = devm_of_reserved_mem_device_init(rdev);
-+	if (rmem_init_err)
-+		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
-+
- 	if (vmcount) {
- 		data->vmcount = vmcount;
- 		for (i = 0; i < data->vmcount; i++) {
-@@ -2735,7 +2844,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		}
- 	}
- 
--	err = fastrpc_init_reserved_mem(data, rdev, domain_id);
-+	err = fastrpc_init_reserved_mem(data, rdev, domain_id, rmem_init_err);
- 	if (err)
- 		goto err_free_data;
- 
-@@ -2748,10 +2857,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	kref_init(&data->refcount);
- 	atomic_set(&data->ctx_seq, 0);
- 
--	rdev->dma_mask = &data->dma_mask;
--	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
- 	data->rpdev = rpdev;
-@@ -2809,10 +2915,15 @@ err_depopulate:
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	of_platform_depopulate(rdev);
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
- 	fastrpc_channel_ctx_put(data);
- 	return err;
- 
- err_free_data:
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
-+	dev_set_drvdata(&rpdev->dev, NULL);
- 	kfree(data);
- 	return err;
- }
-@@ -2836,25 +2947,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->remote_heap_size && cctx->vmcount) {
--		u64 src_perms = 0;
--		int err, i;
--		struct qcom_scm_vmperm dst_perms;
--
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
--
--		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
--		dst_perms.perm = QCOM_SCM_PERM_RWX;
--
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
--		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
--	}
-+	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
- 
- 	of_platform_depopulate(&rpdev->dev);
- 
--- 
-2.56.1
+> >  -        // SAFETY: The serial device bus only ever calls the remove c=
+allback with a valid pointer
+> >  -        // to a `struct serdev_device`.
+> >  -        //
+> >  -        // INVARIANT: `sdev` is valid for the duration of `remove_cal=
+lback()`.
+> >  -        let sdev =3D unsafe { &*sdev.cast::<Device<device::CoreIntern=
+al<'_>>>() };
+> >  -
+> >  -        // SAFETY: `remove_callback` is only ever called after a succ=
+essful call to
+> >  -        // `probe_callback`, hence it's guaranteed that `Device::set_=
+drvdata()` has been called
+> >  -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+> >  -        let private_data =3D unsafe { sdev.as_ref().drvdata_borrow::<=
+PrivateData<'_, T>>() };
+> >  -
+> >  -        T::unbind(sdev, private_data.driver_data());
+> >  -
+> >  -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointe=
+r to `serdev_device`.
+> >  -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+> >  -    }
+>=20
+> I think the correct resolution is to retain Self::remove_callback, so the
+> resolution I came up with is:
+>=20
+> diff --cc rust/kernel/serdev.rs
+> index fd998b68b74f,0cd10dedd171..c60a2e9d4738
+> --- a/rust/kernel/serdev.rs
+> +++ b/rust/kernel/serdev.rs
+> @@@ -209,6 -172,24 +172,11 @@@ impl<T: Driver> Adapter<T>
+>           })
+>       }
+>=20
+> +     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+>  -        // SAFETY: The serial device bus only ever calls the remove cal=
+lback with a valid pointer
+>  -        // to a `struct serdev_device`.
+>  -        //
+>  -        // INVARIANT: `sdev` is valid for the duration of `remove_callb=
+ack()`.
+>  -        let sdev =3D unsafe { &*sdev.cast::<Device<device::CoreInternal=
+<'_>>>() };
+>  -
+>  -        // SAFETY: `remove_callback` is only ever called after a succes=
+sful call to
+>  -        // `probe_callback`, hence it's guaranteed that `Device::set_dr=
+vdata()` has been called
+>  -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+>  -        let private_data =3D unsafe { sdev.as_ref().drvdata_borrow::<Pr=
+ivateData<'_, T>>() };
+>  -
+>  -        T::unbind(sdev, private_data.driver_data());
+>  -
+>  -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer =
+to `serdev_device`.
+>  -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+> ++        // SAFETY: `sdev` is guaranteed to be a valid pointer to `serde=
+v_device`.
+> ++        unsafe { bindings::serdev_device_pause_rx(sdev) };
+> +     }
+> +
+>       extern "C" fn receive_buf_callback(
+>           sdev: *mut bindings::serdev_device,
+>           buf: *const u8,
+
+Good catch. The `remove_callback` with the call to
+`serdev_device_pause_rx` is indeed still required.
+
+Reviewed-by: Markus Probst <markus.probst@posteo.de>
+
+Thanks
+- Markus Probst
 
 
 
+--=-+9fDneHdPiyFB0f42e1g
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsoGDIbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSSdwP/RU2903bitnIm+jmNre2
+Zedk/ejiI0t9FK56FkvekBeWHfwwVL8cURNKqQkhF+EMUUyYTMpBulBFGjrQirRS
+oLvcEhB5QUhvulaH6JYstugEnYXBi1SPv5JvMWKLufQYARuJ5RxcKTiPI4rEyd3z
+LsZtroo4tCLq+UFUqEKjYSEtSFbSZBZ4yNi4lZOFtXSGeqfeZIMFAnXCpi0ToqOK
+RAdBx0rcHO4VX2SWGue1dvSUeChexYw8KiC0cG+aNiZNakBbMc/m8A1coRrilhrA
+qr8PNXATBpGPoEEZqKOUhcG/zcnxmGqoBCIRuIdeI43UdupOnJlLCSDSI+whmz+p
+ANH59Y3wIUSLbFTWy2Fs+kSO90OFItU5LQln3EGFXbbx7NYC/mTrOsC0AYQ4nDsL
+ru8GurjRP8k03iWylrLY1vz/TUClm/qUX96/c7k/6KN8t6uT9ZQmEbVqKUTVVSV1
+onGG3uFkl7QTLURsjt1U7Qn7BySiHIzQuWiD/CGE+Idz8cV7e2RL8fWDvTH4MCnd
+zTVD3+xDRZ9Lvd0aE7cuNoVTbr1fxqExSiwdDGbdjUy2SkaHwX2Ow9uBSu6naPR2
+oLBZw364lxg512+Rsw/kzNhpAdkWOs8nqI87HDRaHSmmBu+wPnQchoOMX29EMAdp
+iZ8PHEEwGkRNQa35k7u1z201
+=2CUI
+-----END PGP SIGNATURE-----
+
+--=-+9fDneHdPiyFB0f42e1g--
