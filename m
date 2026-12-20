@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786026;
-	b=TnhmPCq0FNCFi3YUJ4AXh4aLTE6Jq2E5nd99nh1vrVWk1L2OvhrQ7F1zvL3SSYtzz6JI
-	 P+ZU5+8XyNS2n9Tw4fDV9shLiFFyWGCuUkaF8c436z2hR+qx18S+zRu2IMO9+rsnqusQn
-	 md9Le+AMoloYos7QI5crwW4zYoW0yGh8qc/hDUmCJterL88bnjKmMK+psdjRK3frTpat0
-	 8L8Tnm5H+SVbDfSEJTcEzT81uQxxTKSUKpwwqxh06LQnoDbeJ5MkqygfMr1fkVN/3aqXd
-	 47GnRGkwP+TMqqIHphS7iBpb6pvZq30EvnJ0CpAX/enfEnunTD0yS19X2rLpOejK10Q==
+	t=1797786598;
+	b=anHpU60UPQglpNS+RrxgjT4LYiNiDDT5s+qWwrStVlAq7uhIg+f999ECmd1ppoGTM6OQ
+	 MHtIRvclJJ9Ly+oUUUT1QxF+huZPm8/t7NLZ0UTFGyqX9m478UgJ++B3pNnWs9AHYnfol
+	 ykGYFZBpowXZMwYUpKC5Gikv6y4hp5RFXsuvHayp+F0PBYHkUh36eCSyOYzfjsp2sycSu
+	 vwnaG8BGXKkuzW9phs50/il0wcMUXEmsB0vGMXIFTM2tV8mtrWAJDD3baRIAARGdv5zHK
+	 DnyDNr5ErWj98TZqrogqKJFYl7NKPAT1zQB8Z7yjacnO0wF+85XYWpnlXazDRFOfB7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786026;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9gOV8LtGBmTOWRUX0DHFyYwilASKaHnmefjv9QW9bXg=;
-	b=Z3GGY0My2QyBsY+nrB9X2hR9m/p94KsRVdtlQXdbcAKjJQTvuWW9QAWSBeA6Qr+OL8gA
-	 vAyA0L4yAQiwBUpzJT8Dr/FHHbm5DVl8PM+RDo/3lULTG091igABXVEIVE9QDGN11RCvp
-	 1fvn95Vjie+tvk1vG9WdOobXEE9hdAAIc0SPP05UB/U8wAzwCFx6zUFEd2I/MY2oxHJLn
-	 Zcl5bZqQK0QyofKZLwhuGQdkZos/f7Piy7cjE7CccPnhG9Fax4pmwfPuu59Slzreo5Ya1
-	 lbytad5ToHkAMCXHn/IQyIZtV0kiblYM1Zlcyj6jZlZ31QYY1/hkHIFCLDp2eGci6dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786598;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hh6wsOgA2YgwmrjpGgFtWPk+GDcc0MgCxVyDceYRsMQ=;
+	b=gbSg5wBYESkZ1rpumeihxHC9nyULIKoif5SCtrZxIUNUup5TkTKlmL2rhyoZLnWZpBu3
+	 zx1faP68ZApJrxyfMsiDe+TuBF6FxarXrOwgDolhppFG1+IiSNvmC7ezBcgG/hgSZB3OG
+	 b6dgm6s0hoEPK9o7+20XklWak0xZTdo6Bs/rzVRbLyQUZgIHEkJp+a+bm1zc3/QB8b7OS
+	 bTQuvAJOqjFRTbQT7w1pkN5RkoA1uYt1M7qyL5TA0dQoGXLShkg71xxWmEGNN+4AFviE6
+	 bx6EJ7kGJBbZdefilIEzICdJYjJvoJOaGA2p4QIyGCSQ6uuuiMaXdC0xO70vAGxfn0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YfngRQwj;
-	arc=none smtp.remote-ip=209.85.167.174
-Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPkG29fF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23BB606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23BB606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143D6606A31A;
+	Sun, 20 Dec 2026 17:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YfngRQwj
-Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-585e6c7357fso356798b6e.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:00:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797786025; x=1798390825; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9gOV8LtGBmTOWRUX0DHFyYwilASKaHnmefjv9QW9bXg=;
-        b=YfngRQwjAnsLf6KIuCjAZ11wpKTOBJkomUr35CdPTL2JjOl76AtBNlHc/gzLbra0GE
-         hcvYXmFwPIqFRPF2NJngLIKnsq0eNePrCgwZgdTwYuy5/BCbA1X+Szjejec0P7/A3ks5
-         XvUeHF+nWYeNfN/EcK2rqNvWjcMlkdC7Vk4MFoQmDFxmjLnwrFhqHklbBv4Aco7A0F/o
-         AhrfZPcDtlmHb/9QQdpP7WfpILAEAt98nxxUBjWqXZTmd7Xei8wdxmUUuadH5ISpY4Ty
-         z9CSyRwzSlfp6SE6E4a13QsB1lOLEDmMEd1bg67U5i8G8qlCVeXrqCgpT7SxNpfv20lK
-         alXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797786025; x=1798390825;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9gOV8LtGBmTOWRUX0DHFyYwilASKaHnmefjv9QW9bXg=;
-        b=CJ3E3tOXJeEemyCCsxsQKjrKO2rmMI30tE/wCg3HZNRgJWGl7NAp1Gc+hxPXxxp8JI
-         L55+Pn3+VtAnxIC5BtWAsmdnkhesdcdt4joAQ3L07Hr4noMCNH8U17LKqP/vlgELs1Sm
-         VVCW69kL2lPCFTVsprD3cm+DHTe8yG9sKiai7cyrthSTeV3Uq+aeztUzlxzlhStB/R/+
-         HbjKlnis8Mr/kUFQ1YIi1nozZgM+cUsmJR/XIVSrBWmT32uY4WxuWGhvZicVZvriqOo1
-         KccidpmwiQ+4rBR7Vg3D6icQW63LK+z5M0hg/mLTmIEm3acYj2+eV7Lh7X1pkpFNxS+g
-         hpCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIyknbez2e9ccccb+SYLjkqzrHEYalbTQ1a68QqdOU1u26N9G/sc1LMWMmUlRp2O5HotoOVhNhY/4TO2A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyTMN9YqPm8B4+TdyVNW5UhsNoqh3lnk4Pz/NlUfy6pdiDf6fJ
-	pMJdARbHKaQHq6Zd03uC1j7/D2y5bYxpulI1cjD7zVz/jzSgI3JkvHqa
-X-Gm-Gg: AZFdTZce/F7iFfk7/bjF4awROOwjctO1o53Fe1ZhnS0sZjlD/4IvVkz6xeEBagSfnFz
-	XbZ+mkjkuEOOIAIWXY76mqecUIxbIm5NKp+m7kw8ekQD1Eo03SHWs0oOPZZ+7Xq6XGBeXPSTnFp
-	wTuQNLnQikH/JfdnWreiCge6MWcZoVwC8GayXVmVPisXdVxB2Zo5X6xoKgQTqIJbEzYPZ0hSxsi
-	1u7K7dJyCrcQ/7kCD8GgrZWKC+yjx2Gl0fHwsJKSqTOwzdFAZYnarJoERdGg6SDvN98hwaQF+8T
-	v2/M3keeVK7KaHTQK8PRf+rD7ncIz0pphLEr+7loxq7sZb4U2yC8y1idGb5IMCkx+Paa4f5dGtM
-	wLFzGpUYo95kzGAJ1UZuHv5kdV2UJUeouvhbqBNZ+FbU0dIWZRibcVmy61vZqUCl2GJbOYGM/BO
-	pkdHCkNfkKZtZgXm65SSvsjZBr9CwoQKF34gpbcxZoPO0gEP/YpvvtJPoqW/9EW6bMrcd85fECY
-	Rgu7BS4kf/ViadytTDmPTCBANgPyGmh1mb8s8wIB8/oiVJbPiQX1TjOCccxhXA3hJUtbfohqVZi
-	6SvCQZaOaL5WCUncLS7tD18YDqJCr/9eQ7gIfgobmetAXar2CLAikyzXswlC//2Rk3etCLGMI+w
-	WHT+kczX0+LYzmkH0hiwWKRa7f+sfsovRZprMIMU=
-X-Received: by 2002:a05:6808:1b0a:b0:573:5cd9:3111 with SMTP id 5614622812f47-5856877a1d1mr3595878b6e.9.1797786024523;
-        Sun, 20 Dec 2026 09:00:24 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-513118217e4sm3897402fac.5.2026.12.20.09.00.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:00:24 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Mohammad Rafi Shaik <quic_mohs@quicinc.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Alexey Klimov <alexey.klimov@linaro.org>
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: wsa883x: Disable vdd on all probe error paths
-Date: Sun, 20 Dec 2026 17:00:19 +0000
-Message-ID: <20261220170019.3834498-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPkG29fF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FFD1F000D9;
+	Sun, 20 Dec 2026 17:09:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797786597;
+	bh=Hh6wsOgA2YgwmrjpGgFtWPk+GDcc0MgCxVyDceYRsMQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GPkG29fFD67Cd3GTP6fsOXGyDHWCvHxKxRqiTIxgr151UYPje/No6k6Br5lKlz31D
+	 ZpyIhzbvmvRimnXr/wSjC25GzV/Vg1Ao77In3R0xvRijbHB85/rPX/z438GHsq2Q/u
+	 Dyw76HsW8LABBZZGQQ4kr96bqEriA9rwq7BxvLjQ=
+Date: Sun, 20 Dec 2026 18:02:23 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Eddie Chapman <eddie@ehuk.net>
+Cc: Athanasius <link@miggy.org>,
+	linux-kernel <linux-kernel@vger.kernel.org>, stable@vger.kernel.org,
+	Eric Dumazet <edumazet@google.com>
+Subject: Re: 6.18.69 - ICMP ping often not working
+Message-ID: <2026122015-stiffly-affidavit-383c@gregkh>
+References: <ayfMlkuF8_AEwBTu@fysh.org>
+ <ayfTFa3GoLvawX9Q@fysh.org>
+ <ayfmTFw25UJr8kmh@fysh.org>
+ <2026122023-backward-repent-c736@gregkh>
+ <ayf0z1B098KjhKep@fysh.org>
+ <2026122049-raven-hurling-c660@gregkh>
+ <2026122017-jackal-earwig-87f1@gregkh>
+ <6b76ddcf-e1b2-48c2-8c57-c14df2089b69@ehuk.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,89 +61,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6b76ddcf-e1b2-48c2-8c57-c14df2089b69@ehuk.net>
 
-wsa883x_probe() enables the vdd regulator with regulator_enable() and
-undoes it only at the err label. The regulator itself comes from
-devm_regulator_get(), which only puts it, and the driver has no remove
-callback, so nothing else disables it.
+On Sun, Dec 20, 2026 at 04:56:02PM +0000, Eddie Chapman wrote:
+> On 20/12/2026 16:32, Greg KH wrote:
+> > On Sun, Dec 20, 2026 at 04:47:16PM +0100, Greg KH wrote:
+> > > On Sun, Dec 20, 2026 at 03:31:27PM +0000, Athanasius wrote:
+> > > > On Sun, Dec 20, 2026 at 04:25:58PM +0100, Greg KH wrote:
+> > > > > On Sun, Dec 20, 2026 at 02:29:32PM +0000, Athanasius wrote:
+> > > > > > On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
+> > > > > > > On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
+> > > > > > > >    I'm not currently subscribed to either list, so please CC.
+> > > > > > > > 
+> > > > > > > >    I rebooted a KVM host and its guests to 6.18.69 this morning.
+> > > > > > > > 
+> > > > > > > >    icinga2, running in one of the guests started complaining it couldn't
+> > > > > > > > ping various hosts, both remote and local.   Initially this appeared to
+> > > > > > > > only affect ICMPv6, but then IPv4 as also affected.
+> > > > > > > 
+> > > > > > >    Initial testing with 6.18.68 shows the problem is not present.
+> > > > > > 
+> > > > > >    Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
+> > > > > > 
+> > > > > >    NB: Sometimes I got a *single* icmpv6 reply come through at the start
+> > > > > > of a ping then nothing more.  Also, the VM I used to quickly smoke test
+> > > > > > each bisection (because it's none user facing) occasionally couldn't
+> > > > > > ping an RFC 1918 IPv4 address *on itself*.
+> > > > > > 
+> > > > > >    I'm going to run up a modified 6.18.69 without the above patch now to
+> > > > > > double-check.
+> > > > > 
+> > > > > If you could verify that a revert of this fixes the issue, please let us
+> > > > > know.
+> > > > > 
+> > > > > I swore I saw another report of this, but can't find it anywhere...
+> > > > 
+> > > >    Yes, reverting:
+> > > > 
+> > > > 	613a9d413557bbd88e6d0e8895c9a33a2f256e25 (dependency of)
+> > > > 	71b18200f1937d4f69c3a4b17466fe5fb5b12f58
+> > > > 
+> > > > has resulted in a working kernel.
+> > > 
+> > > 
+> > > Odd git ids, don't know where they came from, but I can get the right
+> > > ones...
+> > > 
+> > > >    Presumably something about this change affects virtio network devices,
+> > > > not just tun.  One of the VMs has some tun devices, but it's not the one
+> > > > I originally saw the issue on.
+> > > 
+> > > ok, let me do some reverts and push out an update, thanks for the
+> > > report.
+> > 
+> > Now released 6.18.70 with these reverted, thanks for the testing and
+> > letting us know.
+> > 
+> > greg k-h
+> 
+> Greg, I think the other report you saw somewhere but couldn't locate might
+> be this regression report sent to the stable list yesterday:
+> 
+> From: Daniel Suchy <danny@danysek.cz>
+> Subject: [REGRESSION] Linux 6.18.69: ICMP/ICMPv6 RAW socket receive broken
+> Date: Sat, 19 Dec 2026 19:47:23 +0100
+> Message-ID: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
+> 
+> The regression can be fixed by applying prerequisite upstream commit
+> 734ea7e324ad1cee2a21f909f756b5e2d903a224. I tested this yesterday myself by
+> applying that on top of 6.18.69 and updated two physical kvm host servers
+> with it very early this morning. No problems observed so far.
+> 
+> I see Eric replied on that thread with a backport a short time ago.
+> 
+> Of course reverting as you've done in 6.18.70 also resolves it.
 
-Two error paths return directly instead of going through err: the
-failure of devm_add_action_or_reset() for the reset action, and the
-failure of devm_hwmon_device_register_with_info(). On either one, probe
-fails with vdd still enabled and its enable count unbalanced, so the
-supply can never be switched off again, and a later successful probe
-adds another enable on top.
-
-Jump to err on both paths, as the regmap and runtime PM failures
-already do.
-
-This was found with an experimental script that looks for error returns
-in the middle of a function that skip the cleanup label used by earlier
-failures. We wrote it for a research project that turns review feedback
-on earlier kernel patches into search rules. The hit was then checked by
-an AI code review agent, and I confirmed it by reading the code.
-
-I have no WSA883x hardware, so the probe was run in a QEMU guest on
-v7.4-rc7-58-gdb76e4b3b62c, on a SoundWire bus and a vdd regulator
-registered by a test module, with allocation failures injected into the
-probe one at a time (fail-nth). When the failure is in
-devm_add_action_or_reset() or in devm_hwmon_device_register_with_info(),
-probe fails, the use count of vdd stays raised, and the regulator core
-warns when devres puts the supply:
-
-  WARNING: drivers/regulator/core.c:2678 at _regulator_put+0x70/0x80
-
-With this patch no probe that returns an error from wsa883x_probe()
-leaves vdd enabled. Not tested on real hardware.
-
-Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-warnings.
-
-Fixes: cf6518224776 ("ASoC: codecs: wsa883x: Handle shared reset GPIO for WSA883x speakers")
-Fixes: a02c42d41af7 ("ASoC: codecs: wsa883x: Implement temperature reading and hwmon")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- sound/soc/codecs/wsa883x.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-The fix and this changelog were drafted with an AI coding assistant and
-checked by a separate AI review pass; I reviewed the analysis and the
-change before sending.
-
-The test module used for the reproduction above is not part of this
-patch; I can send it if that is useful.
-
-diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
-index 64391d654a08..deb0acc7aa27 100644
---- a/sound/soc/codecs/wsa883x.c
-+++ b/sound/soc/codecs/wsa883x.c
-@@ -1644,7 +1644,7 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 	wsa883x_reset_deassert(wsa883x);
- 	ret = devm_add_action_or_reset(dev, wsa883x_reset_assert, wsa883x);
- 	if (ret)
--		return ret;
-+		goto err;
- 
- 	wsa883x->regmap = devm_regmap_init_sdw(pdev, &wsa883x_regmap_config);
- 	if (IS_ERR(wsa883x->regmap)) {
-@@ -1660,9 +1660,11 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 							     wsa883x,
- 							     &wsa883x_hwmon_chip_info,
- 							     NULL);
--		if (IS_ERR(hwmon))
--			return dev_err_probe(dev, PTR_ERR(hwmon),
--					     "Failed to register hwmon sensor\n");
-+		if (IS_ERR(hwmon)) {
-+			ret = dev_err_probe(dev, PTR_ERR(hwmon),
-+					    "Failed to register hwmon sensor\n");
-+			goto err;
-+		}
- 	}
- 
- 	pm_runtime_set_autosuspend_delay(dev, 3000);
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
--- 
-2.43.0
-
+Yup, that's the one, thanks!
