@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788878;
-	b=qzcYN9s5LD9ue0nRYp0QTv9gXFWcuDLogosX3TMGcysdxi/fdqvX1+pwwOEhoaWYmJtW
-	 hXXXMZsSHaa0HhfpSSbq3VDDnm6j4p2/h04fw+pf/ru1aO7g1Bx3csZ3ToR6HjmkW/Ok3
-	 +4bBkJr1UINIj6Ff38pNhz+zpL6eapYcdS/MlaYt3tQdVrX2rzXYkGIxu012eoUDbzng0
-	 8VO3hqeX3CzDthK1WILuREOnSekKUU9yJCsNyUQ5+eLeoir1pnbYZWjhXt78oTDUaW1M2
-	 O2eRA03SWYY73Ya6bj/5SatbfGy+tBgAZsj5Itqx+ddUCQF4BjwLzZY6UBY7fCH3Viw==
+	t=1797789035;
+	b=dYOfHEW14KJLUCk6ePwZCijR3ucq/e5y0jhNM+ChgirnxoHPD8gaJDHRs6nhHKWCJt0T
+	 srS9hspnM2OBWThoH8yRpT9ainOAWb+kkbU/h7ScnjNvu4KAV/vrWxfOtu0p4AIl0gSAR
+	 CdrdobRaNWbj7FvwyxLIpAOdhzosypfraB6rBxq3SsuIGB9tw8C1H4KhV+19y0UYa0mv7
+	 ejvkKvegN/1lh06nMKK8BBkobMEQKxW03OfXsARXqSU9qLUZybPUAb72KNFj/e+b0btJl
+	 BEzoXUeCgXP9D7UNqZVbUJ8uMqfS4+9kZj5dGkbyLhJp7i2518iArq3uZTm00GqebOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788878;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=92DlcrpyScWIhgro/VHegwv6HwojLRRyAcxDSa+xLIE=;
-	b=lRkT6dMm4hJw0gY5uLGTLSNbIoKeTjLbscYpCVPzHZM7g6jpmmuji3a867WXG/0Mbgv9
-	 DfrVHJX3fUSeDcrDeyTufsMOSwEu1aEOEnfb9M8ASk6drcafB+yCHivJf+AFpgyd7o5Xe
-	 aUA/sou1lUn7iwnD0ESxb+0ELQDjiGYbjDz+03w/vBqFIr5nHt2pHK+/yBaASN8p4v3Zt
-	 O2M0xpB4CMM0G1cr63xyC2hZ07HEM6vdZbHnyslDhioVufGLLncww9kHoG5WtEvCm4CH4
-	 P9Hq9MKnShQ1h9ZnLAezJEGiTI6qSoWq+lt9Rc0YM1g46wmvU1/5MGos8jUAAN266gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jy0fQ0xVn+CI4KNjUeY1VuojtZDoYtDQMBSOLnDEAbE=;
+	b=3Rq58y2V/uz/Mo6eb6MPQF19Ev/FE81mNSPVu/C15Nc2rZyBCeXTq9eEemp71nqev0lH
+	 q0G+/n92bqhcvWM5BbZpDB9jT/sfqZCOxIgKyYsN1fZcxSsXvYsju1eemjECPilrWMRoA
+	 zHLT+AvIr3J6Lkzdk5AAt7RuVsYT435UiKRUhvKs8nHDjG88lPLu5NmqhQlL+WDQMPCsD
+	 ENhgGI+fE8EJYed6Zj9crlYD8/bzo69zoZC+TlZnltgbJ3b3+ugQvbWg3Aiy35lVKv+0n
+	 1540tT5+ReV62pfT9eIPaxrOOjD36f7OepoG+X9isodFEp6s0QbyDsY2rNRWykxiYsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=VW9kq9FK;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O4Rt+F0/";
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1094606A33A;
-	Sun, 20 Dec 2026 17:47:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1094606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC55F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:50:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC55F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=VW9kq9FK
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jspkn5D15z5B1J4;
-	Mon, 21 Dec 2026 01:47:45 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797788865;
-	bh=KanUSkU8b0Y8FK2CL0eRBrQ5aFGwAZAYvEX1X+lvlDk=;
-	h=Date:From:To:Cc:Subject;
-	b=VW9kq9FK9/2j9wFd24tmu9DPBPY4z1w5498BC7fm7BWQqKY4tKKmUFl5QJTGrCrOb
-	 KS3Pg27sDwpxN/u80dORkhx5I+V4NM8ZDB965eIobzJ5q+KJLFB+RZIHkqnl2gIB+B
-	 NzgSSdF8cRrRw1YgZDbxKnRiVPzipstHsV1+2xkgQMkTbEq+aNuzwhY49QvoxzzJ4c
-	 8Nzml6V+5Sl0JT5MNNYTzsQHaGvvy+Hdi9/1YtZGQyiG9PDQ4AG3nIqngt32oYJTIL
-	 SXcXLRUlC5EdnGnWD2g7G1FdXyqSFQK6n2KS/v53CS1bzFn22WEazOWUu2GN3o2jqy
-	 2CppAuVezHUAQ==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl2.zte.com.cn with SMTP id 6BKHlewi059783;
-	Mon, 21 Dec 2026 01:47:40 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 21 Dec 2026 01:47:44 +0800 (CST)
-X-Zmail-TransId: 2afa6b2814c0f2a-c04ce
-X-Mailer: Zmail v1.0
-Message-ID: <20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn>
-Date: Mon, 21 Dec 2026 01:47:44 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4Rt+F0/
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8663b9e669fso1708938a34.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:50:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797789034; x=1798393834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jy0fQ0xVn+CI4KNjUeY1VuojtZDoYtDQMBSOLnDEAbE=;
+        b=O4Rt+F0/5U8Cb+IDeCn2OQzD2l8d4R6wrWHTjtccKRrLj4GyK5aYXrMZ4cMq8V1gm3
+         MIa6ulSBkWerZLDlJvUehJfAYFNpqOtjRvFBsWESAXgUM83eHWK5hvz5OGA7Lvrng+kG
+         hVOfeweJhbhcRgoK38jjvgX5zgB/CBTx3EpAr5r1xzUgEaBhmhenHKvoWZM9f9jBtTfo
+         FUBajr2xrRR3e+phfXZ0bglTt19fI/EEKCZoLgNd3I222w02FaPhHn2EWTSxlmuWrocv
+         D5BZkIQrhpG9n8GYjJ4an7vgdrk0Cig/0W62GlOEO0T9NBaoRZH/o5TBbMJGNJXpNIuN
+         Y1Fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797789034; x=1798393834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jy0fQ0xVn+CI4KNjUeY1VuojtZDoYtDQMBSOLnDEAbE=;
+        b=MWygO+OVdTuX/JQb4vX8/808z4ObyjJ7fcyzEboWIxFNi8Rj0qrjAZWdlXj8qBPRoD
+         jabs8XBp6W+Z1mxvOIGfXpnnB3Ri2yy8nErx4yU6AFeN/zq11Fb6cgIGYVeqMLYYPZrN
+         Exw4dBVCQTHmz98tqwSdjeLy/izfAF9BHZWWcHZvBUdEkK6+Y0IaKv1XXdoJeLLbRoE3
+         giHmXm9YaSqyorpDpu1KWsZcd+k7bINzvTx5+AWrTNj8zHxmM/KuOzv670fixmMJkaXU
+         OLtTMhvpRQax+TEmL/nTfrq85swgtFFQTtT4LQoIqLVGPPBMdW/cH40Kco9QOVbGaOcu
+         rLUg==
+X-Forwarded-Encrypted: i=1; AL+hErEQtU+06vQ5N4aM8Xf7Noy9vOYHEOOkprJtKWNAvg7v6RRp+Gsou/RKitoUBWKOG4nasl4XWXVPmc0OARI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/Ebo0lBYzAfCWm666t9VCdFkDIUQHwVcpoiOxk7ZgzpgHEcRb
+	tfL5ze7xQjVNhsYk3kcwpFnjXSEqYa+1fB0yO1CZ2WBiShh0cALrp/JF
+X-Gm-Gg: AZFdTZci+f+RYauNZjmSjIoFD694vAMpl1vyw/9seXjXmcetjY54Po/LsD/20b5Dfte
+	j1KaXywRJCIqsN6xDWuHGe3awu4D12Dv4x8xm4DbGpvzxaAxYKIzGyjA66icHudGPQw8iJ96q5u
+	ZZG6Xygxq+2nmV0lHXDhdSiy1R94+zXEjbGlYH7xi1fUmfRrGLGNIB4awmrFQdsJVzanNDc1Ruc
+	QRTMUOUHoV2FV3pTbY3RtqPrAfFwWWgkb9RGs1/HB2JgZEdY9mHp7FjN6nf7yCI1sspGHfD7Kft
+	fw31RvJKySkhItEn+ITf2dBCn0x4ytWPUyEtAFaAjzO12wW1D0XzjwPDH7brtrHRBJ/jBxb1ioS
+	ZXkBAUu7S5YU1Gl5gS4X4m/bCbRI5J9OFiuHTkjGEH+cwrtaO5thMPpSj6HsEo7pUxWU/Her3fB
+	dzGo9DSVbsyIwOCUALp4/L5NtfBvVj45pXVeqWMONa6rWU130yJOkM1vrWJR/AzfQnTDa0HBcWL
+	uHnVDTHZnk9LcBk/Lp3rRJdXtlfvrWWOxzTZTLMlUi4xHNGDLHxldlF+vicdRSdUGB8ismGnapt
+	yJjaTBdnDwGxGavHKUYuLaVmICFLW3Rfx1FwVX2T1MoHbSq/l8JQfgjTHQ4G5Gz0XZjMuhPefYP
+	AObv2lzVqZixKd365k/6paMde2xq7M5P2ezCtOc4IVw8=
+X-Received: by 2002:a9d:65c8:0:b0:866:61fa:ec0a with SMTP id 46e09a7af769-86661faee91mr1317411a34.12.1797789033735;
+        Sun, 20 Dec 2026 09:50:33 -0800 (PST)
+Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86666d21a8bsm1164256a34.16.2026.12.20.09.50.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 09:50:33 -0800 (PST)
+From: Odin Bjerke <od.bjerke@gmail.com>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] arm64: uprobes: simulated instructions leave PSTATE.BTYPE stale
+Date: Sun, 20 Dec 2026 18:50:17 +0100
+Message-ID: <20261220175027.44518-1-od.bjerke@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <undine-1797561505702689503-84fecad887e9b8d6@undined.local>
+References: <20261214184053.7427-1-od.bjerke@gmail.com> <undine-1797561505702689503-84fecad887e9b8d6@undined.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,105 +103,19 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
-        <mpatocka@redhat.com>, <bmarzins@redhat.com>
-Cc: <sarthakkukreti@google.com>, <ebiggers@kernel.org>, <bgeffon@google.com>,
-        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBkbS12ZXJpdHk6IGRvY3VtZW50IHRoZSBzY29wZSBvZiBtYXhfYWN0aXZl?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BKHlewi059783
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Mon, 21 Dec 2026 01:47:45 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2814C1.000/4jspkn5D15z5B1J4
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Hi Masami,
 
-Administrators can tune max_active through sysfs, but the mapped
-device's disk name does not appear in the workqueue name. Show how
-to find the current limit using the device's major and minor numbers.
+On Fri, 18 Dec 2026 11:38:25 +0900, "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> Nit: maybe the flag should be cleaned in simulate-insn.c instead of uprobe
+> handler. (Then it can fix kprobes too)
 
-Explain which work shares this per-CPU limit and when verification
-can bypass it. Clarify the try_verify_in_tasklet description so that
-it also covers inline verification and fallback on a cache miss.
+Agreed, and v2 [1] does that: it resets BTYPE in the simulate_*()
+handlers in simulate-insn.c, so kprobes is covered too. Sorry, I
+should have replied here with a link to it when I sent it.
 
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Changes in v2:
-- Show how to look up the workqueue by major:minor and account for
-  changing IDs across table reloads.
-- Describe the per-CPU limit on active work items, including data
-  block verification and hash tree prefetch.
-- Clarify when try_verify_in_tasklet can bypass the limit and when
-  verification falls back to the target's workqueue.
+[1] https://lore.kernel.org/all/20261215104727.74721-1-od.bjerke@gmail.com/
 
-v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
-
-Tested on next-20261204 in QEMU with and without try_verify_in_tasklet.
-Checked the sysfs lookup across a table reload, changed max_active and
-restored it, and read from the mapped device before and after the switch.
-Rendered verity.rst with rst2html --halt=warning.
-
-OpenAI Codex helped check the review comments against the source,
-revise the documentation and commit message, and run the tests.
-
- .../admin-guide/device-mapper/verity.rst      | 29 +++++++++++++++++--
- 1 file changed, 26 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
-index 9e9d4b8157c0..8669d8671795 100644
---- a/Documentation/admin-guide/device-mapper/verity.rst
-+++ b/Documentation/admin-guide/device-mapper/verity.rst
-@@ -169,9 +169,12 @@ root_hash_sig_key_desc <key_description>
-     can no longer be turned off.
-
- try_verify_in_tasklet
--    If verity hashes are in cache and the IO size does not exceed the limit,
--    verify data blocks in bottom half instead of workqueue. This option can
--    reduce IO latency. The size limits can be configured via
-+    For I/O within the size limit, dm-verity may verify data blocks
-+    inline at I/O completion or in softirq context. This can reduce latency
-+    when the required hash blocks are cached. On a cache miss, verification
-+    falls back to the target's workqueue.
-+
-+    The size limits can be configured via
-     /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
-     correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
-     IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
-@@ -321,6 +324,26 @@ is available at the cryptsetup project's wiki page
-
-   https://gitlab.com/cryptsetup/cryptsetup/wikis/DMVerity
-
-+Workqueue tuning
-+================
-+
-+For each dm-verity target, ``max_active`` limits how many work items can
-+be active per CPU on its workqueue. Data block verification and hash
-+tree prefetch queued there share this limit. Verification that completes
-+inline or in softirq context with ``try_verify_in_tasklet`` is outside
-+this limit.
-+
-+With sysfs enabled, use the mapped device's major and minor numbers to
-+find its workqueues. For example, to check the limits for ``dm-0``::
-+
-+  # dev=$(cat /sys/block/dm-0/dev)
-+  # grep -H . /sys/bus/workqueue/devices/kverityd-"$dev"-*/max_active
-+
-+The numeric suffix can change when the target is recreated. During a
-+table reload, both old and new workqueues may appear. Check the paths
-+again after switching tables. To adjust the limit, write a positive
-+integer to the selected ``max_active`` file.
-+
- Status
- ======
- 1. V (for Valid) is returned if every check performed so far was valid.
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
--- 
-2.43.0
+Odin
