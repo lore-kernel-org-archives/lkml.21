@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728031;
-	b=ptBvrK8MeVeYN391uKUzEidDMAuFQWPun1A7DQnU/XkHm2rjHIC9Uo9S1JZ829JFIN+k
-	 nfs2iDh1fEwKQBxBKljCM+flTXo2/pvfYGFEMCgnuVCVfA9eVoyHQtSX5oJYqt2SfYL1+
-	 1jea8G0tO/4Rd0M1kHpjGPlKdorKn/o1Ev2d6/BD8FLrW20UlBJADFagGS5bHQpW98H/N
-	 r7jbesh5wgeP+mgt8KnTgIfG5I37c6tjoZJ9K+DJo5mxOL7ON+Wy/WWUIdUFPMZaD1AZg
-	 fvbHXOpmQM2rj8Gc+FeNjsz/jngI4TWhV+BtLnf18bx4QEyR7Kqgum8UO62VgFJCbnQ==
+	t=1797728027;
+	b=dG45fGI3ZBIY2BZQl+7skJtBQbeo1VcVkBHBlcOrmjMZnoa470XiWfWvE9CL5bwSD+tp
+	 ZxqjZFpV5uvd44Ls91cKRrKXZP2LT2N/MeUIqf0z+1SHnjwgrO0I0Uw0qcUcKGCCSGeTz
+	 an20ZTfeJlyHkINtLAsSwlyb2RPfp9ULwdChb5Shf37i5HQSPJ4xYCViLCvgYSJtzckp6
+	 a0iDMxJhfiVrqwHfC8iWgzW53NfCSK5EV6rH5c31+BuMAclRX1hlbBa/lAIN9zc0cNv93
+	 pFfqg5OeWxWnqLtfITsThXdN8Kdbk9PfcHhxX31TtMS2JpZvuMzMhld4I1/KZNw42ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728027;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DwyQF6L7P6Mxd7Exy5wsJUByXFGpUMm9KIShKbEKpms=;
-	b=wi5N7KtyoIziVTGDskA/4Ch+Z5H6e871e+InS+Jr7lZgOcY5WzkX6Pf+TP3k0tjJUQHD
-	 7alcKuCfcvuRvEwls22hLUbHXJjLOUkD28sNbMysgrKAH10Ip9nWelJM1XZXtAQQIFBQ9
-	 X9kui/xiUBni+PLzMqn7X0mW53Z6Vn4UEgaigwPk1zrOD5IyqWecO3vI9Kkw9qxzX3rbT
-	 e8j1DF513XklN4oDJMHHyikvp0HXHDp96HyIHRtkMrj6xdV0UtUAO8cO2m13AyZGmt3rX
-	 9mbqWpZWe/qOnc+vOdu0mMoOz+r8lr/ABJsGEFTm1CfPOCE0o26TbnOsnmwRc7u3URA==
+	bh=YSw2fOjfpEPNeliMCiA19vmRmqKjuobTy06C0wfQQqs=;
+	b=k7n6CbrfZ6G/kZTyiEbPoGsysIrzDCr3+BOVukzwsS4HYLR9YB5FoVZ5vxnrsmdmkhDZ
+	 K92NskqrtTxMH2BMBrJl/g8ppXD3PfXIb5BM/D7P78ntpkG+q+wG5NbXVANoSBo1kWhHz
+	 F0FBpjjHCKEBUQhXZp/tCF7a4oGPuHQGqt4A+sxk7ppkFyVLcFTlqMZHsWrwoD79+Gfbp
+	 oa/VlL1UVdUETX1dZogmK4DRfMwa+YwJdtqHCow3sDyY09bBBIRWBbXiQto2ZX9lLyjpb
+	 rx/ku6jrWl5xn/1HMO/ZKq9zwjNSxntp3s17DiyKm6Cir0e9XBOFL2pzNHIjg9LO5gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhKXjjeM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkawl5G2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67670606A68C;
-	Sun, 20 Dec 2026 00:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD8A606A683;
+	Sun, 20 Dec 2026 00:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhKXjjeM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7DA1F000E7;
-	Sun, 20 Dec 2026 00:53:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkawl5G2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976E51F000DB;
+	Sun, 20 Dec 2026 00:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728031;
-	bh=DwyQF6L7P6Mxd7Exy5wsJUByXFGpUMm9KIShKbEKpms=;
+	s=k20260515; t=1797728027;
+	bh=YSw2fOjfpEPNeliMCiA19vmRmqKjuobTy06C0wfQQqs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RhKXjjeM3PRv8dc25v6FUUIMN9Wwy7x9NpgKfOmlrCnn8GXOQfxifoju1brObMV56
-	 QkmiH+a6VGrM3cWctBW7eD/7JEDjV4uv+8jmgw+PI14qJZNasSzRjmsyxoWgPI9vAq
-	 eeLrT3vL4JIwBQJ6g420IPIQbufHxjjUNzSN2Bkgm2LIAsX352igD3ywE0zi6WSzR2
-	 JVCGCmpCtvhuanmwj0UXREClS5dDa5oROG8ZAjm4N4jbslS8q/yLLe0dBUWS4EoGnV
-	 DJvwrHf7WVOCGLsYxUprPJxW2vn9n3T6WWwASBKtoLxu7vy502Xqf4op2zilj55zaX
-	 4zl2bB78pnQCQ==
-Subject: Re: [PATCH net-next v2 5/6] netxen_nic: fuse TX DMA mapping and
- descriptor fill into a single pass
+	b=mkawl5G2F4wGcUn+/8Pc/2tlUIIUyIZyDe95JeFnUpQJxsDeHyJyfqfSX9cZTULAL
+	 PqnI2HsxnBqlc1hN42yZz1GF7dYc7U2sOK32w8QE2jtz+e8gjY8EdtFzTrfxnzw6tI
+	 KTA4RGTG6CABpCloZND0Fx8zzOBVjPPxULQv6CDbewuBh5VlaXxRrMmMvjfaRx5gp5
+	 JrYpPeNmmlvLWLrvVZvS49wcG/ZidjVo7sVu8Ny8N1IkgqXfVT81VHrQsTVmfb4BMG
+	 rQdExczwyntFYiF3bt6InvH2pe90MTsTGKOw0/uvB0u4ad3J7/uHoeT1V0iTfr33rT
+	 bHCoaOCrdfvAw==
+Subject: Re: [PATCH net-next v2 2/6] netxen_nic: allocate ring structures and
+ buffer arrays on device NUMA node
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Sun, 20 Dec 2026 00:53:50 +0000
-Message-ID: <179772803011.3147.13948400558706759008@kernel.org>
-In-Reply-To: <20261218032916.44339-6-GermanAizek@yandex.ru>
-References: <20261218032916.44339-6-GermanAizek@yandex.ru>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:53:46 +0000
+Message-ID: <179772802617.3147.3753026692809708115@kernel.org>
+In-Reply-To: <20261218032916.44339-3-GermanAizek@yandex.ru>
+References: <20261218032916.44339-3-GermanAizek@yandex.ru>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,77 +65,152 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The commit message presents benchmark numbers as the effect of
-  this patch: average ping drops 0.553 -> 0.396 ms (about 28%), TX4…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch bundles a real memory-safety fix into a NUMA
+  placement optimisation, with no Fixes: tag and no Cc: stable.
+- [Low] The commit message's own benchmark does not support its claim
+  that NUMA-local placement avoids remote memory traffic.
 - [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
-  but the only Signed-off-by trailer is 'Herman Semenoff…
+  but the only Signed-off-by is 'Herman Semenoff…
 
 --
 
-netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
+netxen_nic: allocate ring structures and buffer arrays on device NUMA node
 
-This patch merges the DMA mapping loop from netxen_map_tx_skb() into the
-descriptor fill loop in netxen_nic_xmit_frame(). It also makes
-cmd_buf->skb != NULL the only marker of live TX DMA mappings. With that,
-netxen_release_tx_buffers() unmaps only when cmd_buf->skb is set, and
-netxen_process_cmd_ring() no longer zeroes frag->dma on completion.
+This patch moves the tx_ring, cmd_buf_arr, rds_rings, rx_buf_arr and
+sds_rings allocations onto the PCIe device's NUMA node, using
+kzalloc_node(), kcalloc_node() and vzalloc_node(). It also sets
+recv_ctx->rds_rings to NULL after kfree() in netxen_free_sw_resources(),
+so a failed re-attach does not lead to a double free.
 
-> Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
->   Before: ping min/avg 0.334/0.553 ms, TX4 896 Mbps, RX4 639 Mbps
->   After:  ping min/avg 0.277/0.396 ms, TX4 906 Mbps, RX4 647 Mbps
+> Allocate tx_ring, cmd_buf_arr, rds_rings, rx_buf_arr, and sds_rings
+> on the PCIe device's local NUMA node via dev_to_node(), kzalloc_node(),
+> kcalloc_node(), and vzalloc_node() so hot descriptor and skb tracking
+> arrays avoid remote NUMA memory traffic on multi-socket systems.
+
+[ ... ]
+
+> Tested on a dual-socket Intel Xeon E5-2699 v3 (2 NUMA nodes; NIC
+> 0000:81:00.0 and its MSI-X IRQs on NUMA node 1) against an OpenWrt
+> 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (6s):
+>   Before (Patch 1): TX1 714, RX1 621, TX4 954, RX4 626 Mbps
+>   After  (Patch 2): PING avg 0.426 ms, RX1 620, RX4 613 Mbps
 
 [Severity: Low]
-Do these numbers show an effect of this patch?
+Do these numbers support the claim that remote NUMA traffic is avoided?
 
-The only hot path change is the loop fusion in netxen_nic_xmit_frame().
-The dma_map_single() and skb_frag_dma_map() calls, the descriptor writes
-and the netxen_nic_update_cmd_producer() doorbell write are the same before
-and after.
+The "After" line leaves out the TX1 and TX4 figures that the "Before"
+line reports. Both RX figures went down slightly, 621 to 620 and 626 to
+613 Mbps. The PING value has nothing to compare against, since the
+previous patch in the series ("netxen_nic: use RX-only NAPI poll for
+secondary MSI-X rings") gives no PING figure.
 
-The other changes are in netxen_process_cmd_ring(), which no longer does
-the frag->dma = 0ULL stores, and in netxen_release_tx_buffers(), which now
-checks cmd_buf->skb before unmapping.
+The "Patch 1" and "Patch 2" labels refer to positions in the series and
+won't mean anything once this is in git history.
 
-Can those changes cut the average RTT by about 0.157 ms (0.553 -> 0.396
-ms)?
+The peer is an MT7621 MIPS router on a 1GbE link. That setup is likely
+limited by line rate or by the peer, so can it show NUMA effects at all?
 
-The next patch in the series, "netxen_nic: batch RX free-list removal under
-rds_ring lock", starts from a tree that already contains this patch. Its
-baseline is:
-
-  Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
-
-That is about 0.12 ms slower than the "After" ping reported here for the
-same code. So the noise between runs is about as large as the gain claimed
-here. The data also comes from a single 8 second run, with no repeat count
-or variance, and TX4/RX4 are not defined.
-
-Could the commit message describe this as a simplification instead? The
-other option is to back the numbers with repeated runs and variance, or
-with a cycle level measurement of the xmit path.
+Is the "hot descriptor ... arrays" wording accurate? The hardware
+descriptor rings (desc_head for tx, rds and sds) are allocated with
+dma_alloc_coherent(&pdev->dev, ...) in netxen_alloc_hw_resources() in
+netxen_nic_ctx.c. This patch does not change them, so only the software
+tracking arrays move.
 
 > Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
 [Severity: Low]
-This isn't a bug, but the author address and the sign-off address don't
-match:
+This isn't a bug, but the Signed-off-by address does not match the
+author address (germanaizek0@gmail.com). checkpatch reports this as
+"From:/Signed-off-by: email address mismatch".
 
-  Author: Herman Semenoff <germanaizek0@gmail.com>
-  Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+The other patches in the series have the same mismatch, including
+"netxen_nic: use RX-only NAPI poll for secondary MSI-X rings" and
+"netxen_nic: batch RX free-list removal under rds_ring lock".
 
-checkpatch.pl warns about this From:/Signed-off-by: email address
-mismatch. If the patch is applied as is, the recorded author address has
-no sign-off. All six patches in the series have the same mismatch.
+Could the author and Signed-off-by addresses be made consistent when
+the series is resent?
 
-Could the git author be set to the yandex address, or a Signed-off-by be
-added for the gmail address?
+> diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> index 8bc4e2b69569e..a1e4472161d50 100644
+> --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> @@ -162,6 +162,7 @@ void netxen_free_sw_resources(struct netxen_adapter *adapter)
+>  		rds_ring->rx_buf_arr = NULL;
+>  	}
+>  	kfree(recv_ctx->rds_rings);
+> +	recv_ctx->rds_rings = NULL;
+>  
+>  skip_rds:
+>  	if (adapter->tx_ring == NULL)
+
+[Severity: Medium]
+This change looks correct. Should it be split into its own patch for net,
+with a Fixes: tag, instead of being part of a NUMA placement patch?
+
+Without this line, the current code can reach the stale pointer from
+userspace through ethtool -G:
+
+netxen_nic_set_ringparam()
+  netxen_nic_reset_context()
+    netxen_nic_detach()
+      netxen_free_sw_resources()    <- kfree(rds_rings), pointer left set
+    netxen_nic_attach()
+      netxen_alloc_sw_resources()
+        vzalloc(cmd_buf_arr) or the rds_ring array allocation fails
+        goto err_out                <- before recv_ctx->rds_rings is reassigned
+          netxen_free_sw_resources()
+
+The second netxen_free_sw_resources() call finds rds_rings non-NULL. It
+then reads rds_rings[ring].rx_buf_arr from freed memory, passes those
+values to vfree(), and calls kfree() on rds_rings a second time. The MTU
+change, firmware recovery and resume paths also go through
+detach/attach.
+
+The subject line only mentions the NUMA change, so stable tooling and
+backporters are unlikely to pick up this fix. git blame shows that the
+rds_rings == NULL check and the kfree() without clearing came in with:
+
+Fixes: 4ea528a15154 ("netxen: refactor netxen_recv_context struct")
+
+The NUMA change could then go to net-next on its own.
+
+> @@ -184,8 +185,9 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
+
+[ ... ]
+
+> @@ -194,7 +196,7 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
+>  	tx_ring->num_desc = adapter->num_txd;
+>  	tx_ring->txq = netdev_get_tx_queue(netdev, 0);
+>  
+> -	cmd_buf_arr = vzalloc(TX_BUFF_RINGSIZE(tx_ring));
+> +	cmd_buf_arr = vzalloc_node(TX_BUFF_RINGSIZE(tx_ring), node);
+>  	if (cmd_buf_arr == NULL)
+>  		goto err_out;
+
+[ ... ]
+
+> @@ -202,7 +204,8 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
+>  
+>  	recv_ctx = &adapter->recv_ctx;
+>  
+> -	rds_ring = kzalloc_objs(struct nx_host_rds_ring, adapter->max_rds_rings);
+> +	rds_ring = kcalloc_node(adapter->max_rds_rings, sizeof(*rds_ring),
+> +				GFP_KERNEL, node);
+>  	if (rds_ring == NULL)
+>  		goto err_out;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218032916.44339-1-GermanAizek%40yandex.ru
