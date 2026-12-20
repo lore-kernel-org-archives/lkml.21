@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797742937;
-	b=0enFVdcpsaifNFVF60kLurPvS5QiaGDbuDuxPPzg1JjzIOjXsfSV11VPnNl5JWukIBtV
-	 6FA63hoAHtY/Pc2dMJxmYfsUrP+Qz0kTy6UdD43932mYw2ccQPVCZLI2rS/vJtntoni6p
-	 NdM7Z5VilGLZJ6JN1L7+N2EBuqU0ygBbl357ELHU69DBschOmipJ5Mb2ziIYxoa+720pj
-	 Izz/3pVl8nKLEiCXs3H+Cd310r/2/lCcg4b2xE0aJ2cwEtIxwHF/r1En9vm/Kl3qomVko
-	 F0xpaNL3PxUjF3nWwHWPrCnDKky/YDyHLPSpWPld8gi2U5j0Z7CCyBH2SFGg/HKwcuA==
+	t=1797743156;
+	b=NjXKTzAvZtcvhWkQNIUPtH8WTa3a/5rYkpRCpHb+/AXD9e2UB7DiZDvIlICjWiYAR3Yu
+	 6y+FOeFqQrga433VTX5VLnmqHg1XDGNy6yztRH2VUmSjg+T0Kbscajy2S+wn/Nw0sn2p/
+	 sziEKDDlM7Kzj3H41NZlGNQFMbg3bcTqCscuuL+tpIVih8iFsNnQjIO+IfahWQN5MFQBR
+	 EMQEervHahZdBqiQjz636IRh7S0FSWNmli/9DkEMlF5AFHOFPvPm/OeLmRPiPvlY+hUsf
+	 T5iA9wk84gn8B16JdYTRtv+K13Abf7sHHgookv5jjMwunXkr1GKFaAXA1yXDlXfbnrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797742937;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=//gJ+5ni+/ABXhvmWszaBYe7B8ikXNlQRKYuQAfip7U=;
-	b=Qd2trmVNZp78fDCF1gF5cnAS/BrPB07NsfJV0SE9WCqv9SfcAvT59K+eY1jFRM0t3lWk
-	 dXWxrpsUSMaAXFJeJr7jTampHnTdtcoN6V4J5sNnV2Dqq0t+Hs/+lZ3lF1qr+v8JtFfV8
-	 xdYJEaTQ86Vlb8BMrW0/UXxRSz91lncjvzFePT+DJ9IVchGuXOEdPnsgqlOTv9AIE1UtB
-	 ir7PVoFzVWKF3ZblC2UQ4ZByk6Sfx5AWpW8cRlcFHhKFOWTFRr3EqNlJ0qWrpgBopXjEV
-	 EUGOzUS1uKhi4oevk+HVg8ZIBneoG8NQqAekZBRAW2IzC/Uo1Y1EaC7h62KATw6ATUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=97arv8wFlB1jzRC/WNC9FMhRBdseiXrbkXcE+qMZuPE=;
+	b=bpy61sxEM7y1iyCVBWslO2jD9Jiq1L3PJQq4xIubTjgAhr2o/Xr5x16uiKC2j231GdDe
+	 l8LQXEkF1caxzYMThRBjDbLudn2TdHQ4VNWk4AJ+NB21sT7bQuV0vCTayPHA2GaYVu7RT
+	 WVwYXRL8tj0i9l1PY6s7imFMUn8Mj+YKAMwdNzi024xXX7iF4kK5V+HFsQ3jEwPi3oI5c
+	 h/FW70hUJz8ZFlJnY6T31G6VfpGGDKyNM4U3a1TSpsoRKCecfaZPXlekuULhu06pTDsYf
+	 7mlLKyHEsjvDNRRuC1Vd5AGFJ/KX6yGya0KUMkvh+Sc0wCqXVq5BUKWbwbVYG55BfAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=tlnJxfee;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaV5vMkl;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87545606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87545606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD6D606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:05:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD6D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=tlnJxfee
-DKIM2-Signature:  i=1; m=1; t=1797742934;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:AfPd8oDwkjFvpp56c+fMVjN+j+j8
-   BvHn4Y1d39HeFIZ73P/DFrCa8Z42EkOp+Y+lRqq2n3oo0z9m+8tllNg/uRSaejLSzguy+pWr5p2
-   ZiZtyE3KGZPNJ7/6wlyF2OoFPYf68YtOJJFwXOPvtsgOpOgPzCbet/grdTATCjYAlQMc5WMoHTh
-   bOLD2rthakJS08Ebc0nNieOgqVo6r8KURIo066WIIAUOgww1L0k3F3hjoXE9y5hVLC2JCmmb6fQ
-   tLmAc9J6++zZ7S4ie+bUWkZmKyQD2nu8u+Dt6/TCFbspRp9mEb9Nvsbm7pGfFUpeUUedYWJz4lp
-   MihSvm1Y6CawTg==;
-Message-Instance:  m=1;
- h=sha256:
-   hevcGMsY2fAmJGoTppYkzEpdjvNxzbJ6PuqiXiUd0Js=:
-   //gJ+5ni+/ABXhvmWszaBYe7B8ikXNlQRKYuQAfip7U=,
-  sha512:
-   G+pR83yO2BS9ylqPbOKnoF/xE+X6/WxYwhBOVYQk5DAhy4oz/si7piNakAiXktx9UMBV2uzPVyxGl4I+SNcnvA==:
-   d8t86OTSO/vzDBKZjKRSrK4rRGNUpsUuF9NDsSARYqYv29daub+dy++oVQ1MEcUIH75QOpzAlCctxVMowXSlvw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797742919; x=1798347719; i=deller@gmx.de;
-	bh=//gJ+5ni+/ABXhvmWszaBYe7B8ikXNlQRKYuQAfip7U=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=tlnJxfeeTZfKi0m0B9fUou4Ye1PjWbG8vNs28X5yFCCZWLi2guFuyA4TuZjiMH3V
-	 fozxnBqNc9qLa+RI0TWe+v2/bQuv1awUcdewzEfVjXq52ANg4NYeIQVUOLdOAgSwB
-	 UwAxQts7DXd9aabEPavfMhjpvSkSRTQ/fNujTCq2g8WoPcYoveE9tCrhv0NKE8+yP
-	 psuob1nkFgnFREAfnzcw0hj6VRSbRIicqoRTL3KOri8AB9Y5jBFNfYQmDSpqIkD8A
-	 lvhys6B+cNMEQk7AApicOYkA/uCUjgJc7mMMndFF0wUbffDBDVrORxGn8yCVOOM4b
-	 Aj19u3xpxMcKbK0o6w==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mg6dy-1yJSky3tBm-00eCPG; Sun, 20
- Dec 2026 06:01:59 +0100
-Message-ID: <ebe97613-369c-4794-8c7d-49fa355aa8c0@gmx.de>
-Date: Sun, 20 Dec 2026 06:01:53 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaV5vMkl
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f3f8e00920so9285015ad.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:05:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797743155; x=1798347955; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=97arv8wFlB1jzRC/WNC9FMhRBdseiXrbkXcE+qMZuPE=;
+        b=JaV5vMklIKt7L0vQmH20U2tUubVZfTC8Z71l7tK/RSh5E+j/xf9JkhbNKfnoIwnLL6
+         D6wfEO2b99ZoGqWOC7sP3OpQWDVgntp+OfjxxU+dCxIWrCEFhTtgDdj7VaoLXhHn3rck
+         bQwx6q30TaQswidkmypfNRpb0B8KTbQXs17XocSU/6voLwv/h4tqoHOuWShsxEvdq3ft
+         X8syOA+viPJrZ1IqLArOQQxyBBVSetrmxuh3WzumIqFCgEdGvjDMId01rdnClUpKfNny
+         cMbmA4AM3XiLvaYBC/JNzUckWcu5Ds+wrCImzrG+tdg6sju2/T34k49L1kRaQTzcmJ0D
+         mj4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797743155; x=1798347955;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=97arv8wFlB1jzRC/WNC9FMhRBdseiXrbkXcE+qMZuPE=;
+        b=Lo7HGcJVTB6nD6rgNtwf0gzrfjw7OZXuSs763+mkjQYpm3xNkzpcnk8qRKbaaRHUNY
+         Z9BUH+p0B42kJL3E04MBuG0mg1wI6wNMrR5N4fnPFXmx8qMs7ZJw3+LrazQeWCFt7+0S
+         497xtnwG6rYAB5Z3bfG6EpRE+pRmpVra9V+b7W2SVoy2qM/h+MPWD6M7nzdeZgyBeJUr
+         TLjOFkd++5Kt6X5jx9iwT6J8ig0bxT5GixFACQDairTv4wZc8rlAy4QdYitQZZcp4mM7
+         /AkJjs5Qii9tFaZGD8IUvzsedIRIJkn66T+bYvS7H4qAVPZuue5eETs8lTFF7ynpPGpR
+         yuJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlsXRp1Op6zBCBG5ZbU4MkKVneZBdMKAylf9J7ABdxmWrNlEAJJqruyB4AqUnY9R99VMcA8UH/lqqfwaU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEyfBU7Ob1ud25s5SgLaqWYGuzEcROHXQ8kgaVPoTfU6V7PBve
+	QD3PRtn9kbSDrpriTZqVLiq/Y6AZ3dPqkDuQOrl3NljOdh+pBAW/GGom
+X-Gm-Gg: AZFdTZcp/HO36WnBmd/A3xwG72CwqtYxHh0jdDeCfiPWHB8e7yXWckCzfO0PyRzNVxl
+	nllt1AbjKG8FbuLtuXrnVY7dcUdMJW9dEJYKW6t0nijzmJogPt2YVWyJIf1D+tNNoKmNBz4/INU
+	ANsfFZQbcS6sL/mwLPAZJSS/OIKrSdDhtawaIr3TZe0xZkcyJ7Qq6OqYi8BB1ACMbiXHyg3Jq24
+	arUN7Y3WJ3b/Xku1lUJXeL2AoNulY1XjQkZViFQFvZ8pUvu2B3PAcaLAwYBcFaCkTHWwexy2ysc
+	qTmoW61O5ix9gfVOSPGGrM15OgENgXye3GZ/1QklazU+BJA18Cc3CSH3Usc+daJFgR7S6C/MMnm
+	lneUwpkpHEv+G8A/UPEmjR0dMAemDcZEMN0efzX/qhlAZm5C75Ngz98uvmYzgSMRUNJe3dlM3LS
+	pP9SRxZwBhRJY/wxOCxpjO4PelSjpqw/GFPwJO8NxVCvqffF8TtUxW4Qn6CQUdkJorIkGXEgSUi
+	h1soVqjWzPsbu+QLvcbvNjqATvpuMSnIw3c39vLf+bO4oxxQwfm5Iq0BrUbVyXGyJU1yoUgINVc
+	QzPOFEy3MYyV0VthIVXQdPy3i7zjKbkd7WS3AYpn3WQcboR+AA/edUfgUrLyIyw3SxvOJqdD99X
+	hQENvZtX7iW9ckQ==
+X-Received: by 2002:a17:903:3846:b0:2f5:9f70:4eb with SMTP id d9443c01a7336-2f59f700972mr13776705ad.20.1797743155015;
+        Sat, 19 Dec 2026 21:05:55 -0800 (PST)
+Received: from [127.0.1.1] ([2405:201:201e:8863:97bb:12c1:1453:27a7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f720de1eb5sm1635655ad.40.2026.12.19.21.05.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 21:05:54 -0800 (PST)
+From: Viral Patel <viral8854@gmail.com>
+Subject: [PATCH v4 0/2] iio: magnetometer: add Infineon TLE493D-W2B6
+ support
+Date: Sun, 20 Dec 2026 10:35:38 +0530
+Message-Id: <20261220-tle493d-v4-0-c46c96b0d14d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,192 +94,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] fbdev: omapfb: account each mmap only once
-To: l1za0.sec@gmail.com
-Cc: zenghongling@kylinos.cn, kees@kernel.org, linux-omap@vger.kernel.org,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>,
- stable@vger.kernel.org
-References: <20261219132035.2168821-1-l1za0.sec@gmail.com>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <20261219132035.2168821-1-l1za0.sec@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Og9TyrRcNOBsePivrY9fVJyGK9rrwZnxt6hfkCuBIs9HflfLEdx
- WgQzzAseNnYiby9gsq5lxNeLw4ZY1LBvYveAgt9cmQP73QD2jVBW2Bi5omw8vEDiJuiM7/n
- m37jfZRlQGm1aLp4dlEyM9VcZsAw87+sh1u98cSUjTKmg2g/2QmGggpZ42h1u/jGhntkAPe
- 1bf0r2+ECvjg2SkqUwO5Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:vpoeAXnmfZ4=;J1BHZYl0k99etf6mtxXSizAZ78M
- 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
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACJiJ2sC/13NTQ6CMBCG4auQrq3pzJSfuvIexgWWKTQBMUCIh
+ nB3CyaCLr9Jn7eT6Lnz3ItTNImOR9/79h6GPkTCVvm9ZOmLsAUqTEBhJoeataFCgraUObwVmJI
+ Irx8dO/9cS5dr2JXvh7Z7reERluunASr+NkaQShLqhA1wQkafyyb39dG2jVgaI+4cwuYwOINFy
+ nFq2Wbm39HmcP8fBQfGWa1dBkQ/bp7nN4Bp6OQOAQAA
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Dixit Parmar <dixitparmar19@gmail.com>
+Cc: Victor Chernyakin <chernyakin.victor.j@outlook.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Viral Patel <viral8854@gmail.com>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797743149; l=9119;
+ i=viral8854@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=M3iZ0WANTKRrU+k6xJNjI707OLXEqPAiFa8qtww/OpA=;
+ b=gT8+FMvqTmLXBn/Q+bRglOS0oRfauFw/vHTp3DCxceFtMBABrBZtYoE1anTh/g5szxDnpom5k
+ 2JOFqoSolIGBkKhFsrcJMDokH7kTeW6AUMrdQNkd+hj9T3jZYB2DsIi
+X-Developer-Key: i=viral8854@gmail.com; a=ed25519;
+ pk=UC+UDB53t70pTK4wncXf3tfh0hsYMCqpxYnTaKX3MYA=
 
-On 12/19/26 14:20, l1za0.sec@gmail.com wrote:
-> From: Haocheng Yu <l1za0.sec@gmail.com>
->=20
-> The region is already pinned before vm_iomap_memory(). The second
-> increment on success is never balanced by VMA close, leaving the region
-> permanently busy. Remove the duplicate increment.
->=20
-> This issue was identified by a tool developed by our research group,
-> which combines static analysis with LLM-based analysis to identify
-> potential bugs in the Linux kernel.
->=20
-> The issue was identified through analysis only and has not been
-> triggered or reproduced at runtime. The described failure scenario
-> and impact are theoretical; we have no observed runtime symptoms or
-> corresponding kernel logs to report.
->=20
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 7958e67375aa ("fbdev: omap2: fix use-after-free in omapfb_mmap")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-applied.
+This series adds support for the Infineon TLE493D-W2B6, a 3D
+Hall-effect sensor with an I2C interface, 12-bit X/Y/Z data and an
+integrated temperature sensor. It was tested with the TLE493D-W2B6
+Shield2Go board (variant A0, I2C address 0x35) on a Raspberry Pi 5.
 
-Thanks!
-Helge
+Why a new driver
+================
+The TLE493D-W2B6 is a second-generation sibling of the TLV493D-A1B6
+(drivers/iio/magnetometer/tlv493d.c). Only the X/Y/Z bit packing is
+shared; everything else differs, so this adds a new driver rather than
+extending tlv493d.c, as agreed with Andy in the RFC [1]:
+
+ - Writes: the byte after the I2C address is a register address that
+   also carries ADC trigger bits; tlv493d writes a raw stream starting
+   at write register 0.
+ - Reads after reset: the sensor starts in a 2-byte read protocol that
+   Linux cannot drive, so the first access must be a write that sets
+   the PR bit to switch to plain reads starting at 0x00.
+ - Register map: a single unified map, 0x00-0x16.
+ - Mandatory odd parity bits (FP, CP). A wrong FP makes the sensor
+   release the bus until it is reset, so FP is recomputed on every
+   mode register write.
+ - Data validity: a Diag register (PD0/PD3, frame counter, bus parity)
+   instead of the channel bits tlv493d polls in register 3.
+ - Temperature: 10-bit, with a different encoding and scale/offset.
+ - Different power modes and update rates, and a selectable short
+   range (X2); the A1B6 has a single range.
+ - A dedicated I2C reset sequence.
+
+The other Hall-effect drivers in drivers/iio/magnetometer (tmag5273,
+als31300, si7210) were also checked; none share the register map, the
+write format or the parity scheme.
+
+Scope
+=====
+The driver supports master-controlled single-shot measurements of
+X/Y/Z and temperature at full range, via sysfs and a triggered buffer
+with a soft timestamp.
+
+The temperature has 10 bits of resolution. It is reported as the
+12-bit aligned register value, so in_temp_raw moves in steps of 4 and
+the scale and offset follow the datasheet's 12-bit LSB.
+
+Not supported yet (possible follow-ups): wake-up thresholds, the
+built-in self-tests, low-power and fast modes, sampling-frequency
+control, and the short range.
+
+Testing
+=======
+The series is based on iio.git togreg and build-tested there. W=1,
+sparse, checkpatch --strict and dt_binding_check are clean apart from
+the Datasheet: tag line-length/link warnings.
+
+The v3 and v4 changes were build-tested only, as the hardware was not
+available for these revisions. They are review clean-ups; the parity
+helpers rewritten with parity8() in v3 were checked against the v2
+versions on 2 million random inputs in userspace.
+
+The hardware results below are from v1 and v2, on a Raspberry Pi 5
+running the downstream rpi-6.18.y kernel (6.18.59). For v1 both
+patches were applied there unchanged apart from a Makefile context
+fix-up; for v2 the driver from this series was built as a module
+against that kernel and re-tested.
+
+ - Probe: the module autoloads from the DT compatible and the Version
+   and ID registers match the A0 variant. With the sensor disconnected,
+   probe fails cleanly with -EREMOTEIO (v1).
+ - Reset: the Pi's DesignWare adapter advertises I2C_FUNC_SMBUS_QUICK.
+   An i2c/smbus trace of probe shows two Quick reads from 0x7f and two
+   Quick writes to 0x00, each NACKed as expected, followed by the MOD1
+   write to 0x35.
+ - Raw reads via sysfs: with no magnet nearby, X/Y/Z read within
+   +/-3 LSB of zero; temperature reads about 30-33 degC at room
+   temperature, matching a userspace bring-up tool.
+ - Triggered buffer with an hrtimer trigger at 10, 100 and 500 Hz: no
+   missed samples (20/20, 200/200 and 1000/1000 over 2 s). In v1 the
+   mean period at 100 and 500 Hz was 10.000 ms and 2.000 ms with at
+   most 3 us jitter.
+ - sysfs reads from four processes in parallel, and sysfs reads while
+   streaming, work.
+ - 10 rmmod/modprobe cycles and unbind/bind: no errors.
+
+Known limitation
+================
+After a sensor power-on reset while the driver is bound, reads return
+-ETIMEDOUT until the driver is rebound. The reset clears PR, so the
+sensor is back in its 2-byte read protocol, plain reads return 0xff,
+the frame counter never changes and the driver times out waiting for
+a new frame. Recovery is planned as a follow-up.
+
+Use of AI tools
+===============
+My part: I wrote the hardware specification the driver is based on
+(register map, parity rules, I2C protocol, conversion constants and
+test vectors, from the User Manual). I did the bring-up and the v1
+hardware testing on the Pi 5, including the device tree overlay and
+boot setup, analysed the power-loss behaviour, and checked the TLV493D
+datasheet to confirm the binding can be shared. I decided how to
+address each round of review, re-tested v2 myself and wrote the v3
+driver commit message. I reviewed every patch and take responsibility
+for all of it.
+
+Claude (Anthropic), used through Claude Code, wrote the initial drafts
+of the driver, the binding and a userspace bring-up tool from my
+specification and the IIO style requirements I gave it. It also made
+the v2, v3 and v4 code changes, analysed the v3 review comments and
+the Sashiko report, ran the v2 re-test on my setup and drafted parts
+of this cover letter.
+
+[1] https://lore.kernel.org/linux-iio/atyPf0msZ85z2m19@ashevche-desk.local/
+
+Signed-off-by: Viral Patel <viral8854@gmail.com>
+---
+Changes in v4:
+- Rebased onto current togreg
+- Wrap the read_raw() arguments logically (Andy)
+- tle493d_reset(): replace the frame table with two loops and explain
+  why each frame is sent twice (Andy)
+- tle493d_reset(): hold the I2C segment lock across the four reset
+  frames so no other transfer can come between them (Sashiko)
+- Reorder the MOD1 FIELD_PREP()s: MODE, IICADR, then the flags (Andy)
+- Pick up Andy's Reviewed-by on the driver
+- Link to v3: https://lore.kernel.org/r/20261205-tle493d-v3-0-19fc44f81339@gmail.com
+
+Changes in v3:
+- dt-bindings: use a folded description and drop the A0-A3 address
+  paragraph (Jonathan)
+- Move the MAINTAINERS entry to the driver patch, without the binding
+  F: line (Jonathan)
+- Pick up Rob's Reviewed-by on the binding
+- Shorten the driver commit message (Jonathan)
+- Link the user manual with a second Datasheet: tag (Jonathan). Andy
+  suggested Link:, I followed Jonathan's request for Datasheet:
+- tle493d_write(): fill buf[0] first, write buf[1] in the switch (Jonathan)
+- Comment on why only the four IICadr addresses work (Jonathan)
+- Use parity8() for FP, CP and the data parity check (Andy)
+- Declare loop counters in the for statements (Andy)
+- Add a helper for the Diag frame counter (Andy)
+- Sleep for the 175 us conversion time before polling, then poll every
+  50 us; timeout as (1 * USEC_PER_MSEC) (Andy)
+- Add tle493d_measure_locked() using guard(), used by read_raw() and the
+  trigger handler instead of mutex_lock()/mutex_unlock() (Andy)
+- Write the scan mask with BIT()s (Andy)
+- Drop linux/bits.h (Andy)
+- Andy asked whether the temperature can be negative: over the
+  -40 to 125 degC operating range the raw value is about 909 to 1597
+  (1180 at 25 degC, 0.24 K/LSB), so the top bit is never set
+- Andy asked whether tle493d_init() needs a rollback: it only
+  configures sensor registers and vdd is released through devm, so
+  there is nothing to undo on remove
+- Link to v2: https://lore.kernel.org/r/20261121-tle493d-v2-0-92d7e57cec89@gmail.com
+
+Changes in v2:
+- Rebased onto current togreg
+- dt-bindings: add the compatible to infineon,tlv493d-a1b6.yaml instead
+  of a new file. interrupts is allowed as for the TLV493D, since both
+  parts have /INT on SCL and Infineon recommends wiring it up (Jonathan)
+- Use FIELD_GET() for the single-bit Diag flags (Jonathan)
+- Comment on why Diag is cached before the error checks (Jonathan)
+- Use guard() in read_raw() and mutex_lock()/mutex_unlock() in the
+  trigger handler (Jonathan)
+- Send the reset as SMBus Quick commands and skip it if the adapter
+  lacks I2C_FUNC_SMBUS_QUICK (Jonathan)
+- Declare the reset loop counter in the for statement (Jonathan)
+- Comment on IICadr and on the 7-bit vs 8-bit addresses (Jonathan, Victor)
+- Link the user manual in the driver commit message (Victor)
+- Link to v1: https://lore.kernel.org/r/20261105-tle493d-v1-0-3246e91e6394@gmail.com
+
+---
+Viral Patel (2):
+      dt-bindings: iio: magnetometer: infineon,tlv493d-a1b6: add TLE493D-W2B6
+      iio: magnetometer: add Infineon TLE493D-W2B6 driver
+
+ .../iio/magnetometer/infineon,tlv493d-a1b6.yaml    |  11 +-
+ MAINTAINERS                                        |   6 +
+ drivers/iio/magnetometer/Kconfig                   |  13 +
+ drivers/iio/magnetometer/Makefile                  |   1 +
+ drivers/iio/magnetometer/tle493d.c                 | 584 +++++++++++++++++++++
+ 5 files changed, 613 insertions(+), 2 deletions(-)
+---
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+change-id: 20261028-tle493d-14c38f2bd273
+
+Best regards,
+-- 
+Viral Patel <viral8854@gmail.com>
+
