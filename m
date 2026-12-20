@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782021;
-	b=as4dpH3HzGmSrjgJ1yE7CleastDBoPEyrhmUQnHE74ys8jlRuk1HkEAEHvbZi9LEYfpX
-	 9QvOxMQVPmqouUFrBcMxhO4J03SJwKqgtmjJmBPdwgsm9Y3BHk8wXb6H+6V+N4gf09gri
-	 b6dkXvaXpyIf1jUtu9nyTYtY6hFUxMwOJk5pHzNAI+afKNegbpW4GkYS4GWmsy2Rvw2GL
-	 ar7pxArvelb1Ej8TA+zwVJew8O0MmhDXAQJvlUDhu6fDUJHx6tQbGZC0Mun7IAaYF+nbL
-	 oHjCDThmVbDXNqv0MGWdJli+FLEZXYcUAQ5cnhQk0SjL5aDWwbDRXv3jG0h8VLy7rkg==
+	t=1797782080;
+	b=RQhJsREORSue0VnZbxH+vSE+e6qUQO/zTUwq35tJAZmRL+/AmdC/LKBAK7ziJ+S55+CT
+	 2ge2jZuFSjSlt7bAP4ciW9qdGUwcKPjtbR8xlpsWyE3O3lBLuxAHlZ+pvnhpkXWujmsw1
+	 rPt7LK36Ko0L7qaHBMUPNiEzHcBym5JHof0zKwGnSCLeTh3NoU2cAr12Qj1kCD0LN0KuB
+	 zHRI72z9l8CLV7dUCYb3rXA3mP+G/M3PNc89+kRnbY6Kt9RnO3bnTr5vi9JpNxB2S5tmc
+	 Enky4oPn13yfje62pb6W0X+KjTaEF7ddFd/GzNF1tf0B65DFTgt8hZB6OGnNfKwQPBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782021;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782080;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=a73+I0qj4ZGwRr/qbhLf367+3ZU/xDAcAgP2mvdXyDU=;
-	b=qQ6dJovnYJuRKzFcvTagW3kXOSRnJaqaWdPVUKqcdRtNG/RhzrjEiFSmhKP/ts43dKS3
-	 VgM1/VCOCoNZCuNDN2mDcW68wAd7qEjjY+V+3VHcPrLUnw31x17dTLUpa8TYHSDF/JWHE
-	 aOzg95hDHTCGWosdYfyTfh53Ta/D5/PkfyVV7DAv34wIQdJGK8/7mIE/0RtVT1W7ED1GO
-	 Dz+9FZcLlLZGDZJ3nMRxSBvv3r7gb1gT0unWFn7Nh99sd9VnvN+3qnI/mDViHNKJrWSbK
-	 gjGPqTxhhMoJsfTjcnfGL867jGyBCCDs7wiRiJT3wCpPboZv5W/wRZ0JxN6MIS21U+g==
+	bh=X6hdAUaoz+nBId2ziYjR3R+FOinRby6RYysZrHAlr9w=;
+	b=TH5taCz9gPc8dPiha6ULJHyYTGp8NRuBu5XjU0ZSy5Ctsup8zk1gJI6kvK+wV4eWqBwm
+	 +Q0zcD9MydqIpiAmejsU0ODHwZ5n/P2pJyLL2B5rZjwbbxJucFK4pZzWeeDfS7XcDGgUS
+	 bng4IgPiTVS5b1gDyuz29/TN+khh/VzZfNKCZTK6ga4V64Gt3mXxD2Scyy0y/4R84bawm
+	 KJXKUsrlM7XSn/SZIVkbwiudOA24R5i1l/UT0nRdVPpk5VYJ4A+Bob2JMTx9jyfwn4g82
+	 RfXYhJ24BjLyyhPFX5R2Ti0itwPClhYoNxR/B9DnN5sb0QctGzTVSa+41nqC0dsKfbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvTnmWbE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BqFsu3R+;
+	arc=none smtp.remote-ip=209.85.221.180
+Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FD8606A31A;
-	Sun, 20 Dec 2026 15:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EF2606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:54:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1EF2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvTnmWbE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B521F000D9;
-	Sun, 20 Dec 2026 15:53:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782021;
-	bh=a73+I0qj4ZGwRr/qbhLf367+3ZU/xDAcAgP2mvdXyDU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XvTnmWbEl6MRgZjosVuqU7qEgvdDDzKAKtaoJeah5u/CSyYSV3GZ2kwQaiPrloRTk
-	 wLCXe/DMlrqr8MaF775W9ag5RW8ajykwteY/XVlOWcEvb7TXySql1MOs5JwFTlnInl
-	 3IZ0fnV9FkAWsJKGqTOn9UZ+4+SQ4XMfv6Wm0ECRIHLOIQcUa1VjNrZ+unLtqsMeeE
-	 2u+mQCon55+UcQbgodiFvCFJWefo6WcVaEzAzc+Y8vEq20t94F2FQR36WfOaHhhWyO
-	 0p5mLiix+RQxb5xB/zub/QeuzuPkb176brXbEPzZzCi4yUsyO0GtkA6JmygGftz0e0
-	 zIF9NvbZzfd/g==
-Date: Sun, 20 Dec 2026 15:53:30 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 14/21] iio: adc: ad4170-4: Require equal chopped
- excitation currents
-Message-ID: <20261220155330.1cdf8e61@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-14-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-14-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BqFsu3R+
+Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f1d78726f5so875064e0c.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:54:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797782079; x=1798386879; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X6hdAUaoz+nBId2ziYjR3R+FOinRby6RYysZrHAlr9w=;
+        b=BqFsu3R+ckyaovFN60aluAotZRJe4yrI0WNzgteojEy8Y4HZs6nnxoOQ0G9kiD1QnV
+         Ouz9yqEtrctIPpE8REi4fnCdl09bR6a7d92egJl2whzekBgVOrI7zgJ8saSzmv0zdwv5
+         Bz4X0FBF5rMmpDxze2ByaTIxMaZ5s+r/yAGP+nULOQZLd2qcQX3gnl9SNNqRempBCFQR
+         PnlsqNcniN0i2QwJf+ciuaRAvb0iNyG4yQr5Q5ieoSMnX9mGN5pEg2oZwc+7+PTpDQcV
+         mFQkmpQX68V4wHy8arRA0zo9SY48eS2ttCzwz+tLJEj9SANqiPrRjvZyZEpOq/jOmCYk
+         DLGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782079; x=1798386879;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X6hdAUaoz+nBId2ziYjR3R+FOinRby6RYysZrHAlr9w=;
+        b=oBuYdshGAlZpmZInr2UxfRy5KjLZitHFaLMZDbzFAv7cYjhsWi9rZ5u0BTKru2xOdd
+         Ke/nmeWHVR9ZFRHJd7Iu9IGkfi+wXTMolSUfg65FNRQ7PWZUm8Pntnh4cVd5Yb1o//un
+         XtJl2cOgMszNc0rYmLoT+Z8mEJKkiXqzNT0Pm0ctDB+aILOlG4gR3mhcrkdJCK17esjP
+         uCGZ57XRY5HgtXIzQ1ysKxJ6uWfSmXzca9F3JaGDnLvwa2G00p+Optic0298cl8xUmxE
+         cAy4WPd5FsTm5xQ1qaVzq+lmKt0KjSRI7BaABRJ1JsrRDq8GSzbzI5/UJJ8kYBbAAD6b
+         6oMA==
+X-Gm-Message-State: AB4q+uF4G14f5OlLaec7UD8j8ucmNKSHeBgMJvRV9cH+LGGNMxZ1kKtv
+	zczWKYinFiuYP8ta3Q4Vzq+uPS5KI52dvriDQOY4ovpUR+IA+2dMmoZwrvB/KH8t2i8=
+X-Gm-Gg: AZFdTZc9TGajQT1CZ4lsj0fxY5lmk2GPcxE9fZ4j/pVL1AvINzxO0Gn9TS+W3SvF10E
+	mGn8O+kIi8zJhyn5I8UcK1QERuA9l8ew5+HHlEYnw/VIKgD45ZZ9r/r5mu0juwRIytlGGNY9o8E
+	GuJOvcLw5elZStOYakB/ynH5GWfZnt5ZOIT0aCcSxsjLnjwqcg2AIUvE4hhc22JKT5WddTw6oZN
+	tZvNDU6ptNwrIaQUGBWvSWKZAYUVCmWdjMsPsZ+IVu8TG93kG6Onxlwzojw0OY3T1RQJ4e2CXnp
+	eW448yv0mirOiEPqJRU7fHV1H34soE/mSXyFeQ58GYXE7LA5tYAq4BQoc+XBYLt+X9/1mFC40UX
+	C5JER8IWmB+27P70TH9kmdmPUMei4IgNo73cgAqD3UW0Nw2Ii11FEdiGUZ4ujg4r9a1nl+eMOUj
+	CRyzrtMOp1O3DvFkjHa33ppFoA+mqVs0qQaQa1B7k1ICTux8TKJ26Q1nTO4/DGngZnkQojdBNvM
+	sPRwSWzqGZ+91LO8fxQcDOnTJSmbCMqOqRsixF31JofPNkdZMZxky5o3e7J9VprUb7H/gK7ocQ3
+	4y1y1N3e9EZUs9q//23gpDmSlLj0/Deeby52Ksxy16a8rgFxLdQTsQkBwZYp930mr32i/PC/b41
+	IcpwO1aIPPJ9mX3OVCo4e0uBC3JzfvyLyOWZ+uCiGP2NEbDM+JUYFVORj7PJmWGozcbUxg2Sci3
+	r02LKr2o0GVMuxFEQ+tEiU+kTHFBvvbCrhOIHBRngIHTI=
+X-Received: by 2002:a05:6122:4895:b0:5f0:38eb:654d with SMTP id 71dfb90a1353d-5f1d8998df8mr1448176e0c.18.1797782078674;
+        Sun, 20 Dec 2026 07:54:38 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9029133sm1217240e0c.9.2026.12.20.07.54.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 07:54:38 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: linux@armlinux.org.uk,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	imx@lists.linux.dev,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2] ARM: mxs: bail out if of_iomap() fails in mxs_get_soc_id()
+Date: Sun, 20 Dec 2026 15:54:20 +0000
+Message-ID: <20261220155420.26811-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220153842.26081-1-davemadmaxxx@gmail.com>
+References: <20261220153842.26081-1-davemadmaxxx@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,22 +104,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 16:10:34 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+In mxs_get_soc_id(), if of_iomap() fails and returns NULL,
+WARN_ON(!digctl_base) only logs a warning and execution continues
+directly into readl(digctl_base + HW_DIGCTL_CHIPID), causing a NULL
+pointer dereference.
 
-> Excitation current chopping periodically swaps the output pins of a
-> pair of current sources, which the datasheets state requires both
-> currents to have the same value. The driver enables chopping without
-> checking the currents, so a pair with an omitted, zero, or different
-> current is accepted and chopped. It also accepts three excitation
-> sources, of which only the first pair can be chopped.
-> 
-> Reject current chopping unless it uses two or four excitation sources
-> and both currents of each chopped pair are nonzero and equal.
-> 
-> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Applied.
+Release the device node reference and return "Unknown" when of_iomap()
+fails.
+
+Fixes: 2046338dcbc6 ("ARM: mxs: Use soc bus infrastructure")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+v2:
+- Add Fixes: tag.
+
+ arch/arm/mach-mxs/mach-mxs.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/mach-mxs/mach-mxs.c b/arch/arm/mach-mxs/mach-mxs.c
+index c8231a480..69373d78b 100644
+--- a/arch/arm/mach-mxs/mach-mxs.c
++++ b/arch/arm/mach-mxs/mach-mxs.c
+@@ -286,7 +286,10 @@ static const char __init *mxs_get_soc_id(void)
+ 
+ 	np = of_find_compatible_node(NULL, NULL, "fsl,imx23-digctl");
+ 	digctl_base = of_iomap(np, 0);
+-	WARN_ON(!digctl_base);
++	if (WARN_ON(!digctl_base)) {
++		of_node_put(np);
++		return "Unknown";
++	}
+ 
+ 	chipid = readl(digctl_base + HW_DIGCTL_CHIPID);
+ 	socid = chipid & HW_DIGCTL_CHIPID_MASK;
+-- 
+2.43.0
