@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797741867;
-	b=RWAWvX9V35WoFM9PJ4vloE2AliOigm+ZJCsdd20tXfF51lgI3ewOfyIpkq4wRhMz5z6b
-	 02bkSKscXKN1O7r27x1ormgvNxoEg8tpCbelfzxCryX7SXUAn8BZ4Q5wy2OC78loxm479
-	 knAvFJ2xXnnP7cdOlxnK8rEEUPMtG61Qx/IEPQ5iQE+9dLmZ48EMJrcGWQ2pvugYvhzO1
-	 JZBIxqBv6uvicv7bn3BeJVBBzV08pnNWbf/37yk8kr2fYHSA4jVZVqAmvzaG84yrF/343
-	 ZwTclvrMiggRfzgcSmEc5PmMETL1lxqj0TE30v5BBR5OsuVILjlgjKYJZ+kgLFdcxnA==
+	t=1797742116;
+	b=niRALb73EHM3d7S7lNh0EmHVerbGxSd9tKMx1xapCQjhMriD6D0YduVs+rUd6in9mzz1
+	 /J/WV8/kh2x0CqJEZR7An+Tlw3R3Ryy3m2rx66NLoWZ0uwIsz+95UTKNo76X9+yPDGuaY
+	 7Ack0ikJ514NKNXkk3Egdp9HoN2PPMh9r4CyAbqv7wSRYlOgXTjdVlvtsP7hn5/VDzeDG
+	 qYUpv+iuQUiB+KWY98W1sR2C3esGbMUtLmdP4Uj9hgIKKW2AEBwyejGeQ3PvzA3PKtzXG
+	 iVpjhDCEPB7jrzHKb5hZVt7/4zUhit1MNLea5oWhx9qusq74AsLJVoXvPslGnR9GKQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797741867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-	b=CTA91p13TdENDzFqXSCs+04bxArPNcTypz3LnT23QJRr205m0ZHRqiY66vJ5a7kfTgj0
-	 hfUBJU64XDffxlxlJPvqPc5eP7kqrGsuNdTcoA+Uuzg6sbuXmWUuoIGYVOQ45jYR0bvQ7
-	 gTvdcUZpRPfNan3u4DMYsdRyGgwgu5WkQesxRHXI/Pa3wDTV8BjS8ONzQF4MhYvhgRWZt
-	 9y5dHFx/XTL0/oUmbDqDJRdox+BbcSRnhk5tT24CmGvoAwsRyD8y/+9Hk3Wpf4O6/7ZKg
-	 41PGJjWGjU9QqfVMIN6O/JIOB9rcQ0hXQE0LyMHC4nIlP1Z2ulduWOXT8VZcy8DszWw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+	b=lXhzsREqsv89uWJXVNoY6TH0bMayKmvL2bgpTnsn1+yE0AllL27qyWfQPvd1EvXj4x/g
+	 X9/OLH+EXDgPVnerZEsoLl50HKJ//BIWSpmif75qwxooLUnnXa5oIRmAn+8mBrhBEXiyQ
+	 uB6pGiIuO1wiNvjYywmoBY3dxIQpnIUl+opiexNiPSAXnpDTxzTcw7WTLYwVbeh/Ifnw/
+	 lev++80fA4vjhaU6kzw4v5IR3uNi/n9I2eQcMbYHTAXqFo+X14GOG6rI0az+mYLw/FGVH
+	 wDimUSq+oH4wDg7pm98RJGms2ak8XFjibeHL2f62LIP+RDgiFtzjGs7T+6zJcEdx0Pg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=pUIj995S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IOURroa/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FB1606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4FB1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5252C606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5252C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=pUIj995S
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56c646b924so243059266b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:44:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797741865; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOURroa/
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab5b0184aso197604eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:48:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797742114; cv=none;
         d=google.com; s=arc-20260327;
-        b=RaeiAaQGb/xLZeoBGUm/lqyVasTOO3NSGaK0kD53Y1UJMZU9ylioGXC5Q6TyNDOCex
-         LhzlNPDwF6ZIobFElMNmcn1Ao7P03kpEqKQRs2voysf3dVuvaf6KW9ue6fUqrqPcTQAT
-         lIm7n4c3jsl7iu7sSfmnLH3IuqL1SlMHD/pbR4Atpv8kjnQcAjNZpfLNdQ+kCyqMfrDR
-         mxz79QdyaAHxjfdBqOXd4J67jQ80U8iZi5jHe0kmO0G1A4Nd/lluKy0mKB54oo2j2LUX
-         Oqnl8mMWiycOzshK3iIXDlJ/rol7sJsa6bHlAljt2zmQF+yIhRhSchScVItQQkT/yDjw
-         Bk/w==
+        b=r7Tjjbz6tAws2EdWI7e1QSjNNxeVd4WD2L2YTlcE8W4TaswmQMNsPbRBmc23gTTu0J
+         XyINP+zQz8jNKWJ6ygsr5T8rl3C6TdrSrv2lgXx/h5Vg1+W/f8fPzQ0Da+JP+SnyDP6w
+         eXw0bgalk7fPnv7IY3S5Yqoxbo4vDnMXonWq38pmDnjgJGudKvkwYTYY9DOrk9WbkPA5
+         P2BUVJoi0E+DC2OzMk+j/peObfcbsHctPtuIVKyUY8x3fNhVZ1mSB7v9HmfsAt1rALls
+         RChOImUeXNdDPEYDYNa9dghwvpCIlA6NyVqR+wdu/hQAEZMGp6vuyqnWngcny++r0Fp9
+         m0uQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-        fh=7CTw6eBm4XqRza7W8L4s7G4XvFQGACVTOKUAQpDXPJQ=;
-        b=ntHFO49K5VuUfWb6FbQ/GinSi5U0Drq+4Z56qZt3b6WCykA2sGfNC0GP6V1iYBjvCW
-         rUKH4nBjvHWkvErAVfawvcTsUbcp+UaQ+iFZimpkSO2x23xzsQ1kjT1Q+DATiiGuXiXg
-         FxWEJFJ+UTbecpvVDjAQNi2lzRrtGhPBsWT9786GjQFxg2OWE2rDZwaWeFfeDQOml8+x
-         7RbdnzM1SIMld3zU83s9tG6vqmDkISzK12PcN/+kQ5BROsT0yXvfvzt5jfHFeDhR34kC
-         mJHYEsSCOBvViM8AsVdYh0af0WWZOWbFF59rSrSysvva1jlanVV68hh4wJE1zBZwlcjK
-         lvww==;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+        fh=n70hygrf/urLpkA2hzw6AuwpGRebCeZUTt1Sd6h7Psw=;
+        b=gCadEB8ssP5+0XwnCyMc7q07eWQrQLtrs5A0yXR63ryqW0K+EoxBHMa2yiMFZ17o/s
+         /ZjaYubaYbbuyiI2DofK3A3P7u/vYWp5lndAKPudhQO7/JxSn38D7oupLAR+kLIULFM+
+         vfrSMitR84ZsMsBsXEZC/n4ub7+C4defT8BAeCeWloRqL3suKNDmpciF+ccLRakiSaGU
+         sFxaPYLYrpRpj6EfSHnrieDQE48xSfVl3o+tFhHyaZ8z20oLdBiPcRAQHnEfOoL4noNk
+         JMAPC9O9KC3A9RPLvzdXBFKTkBc9RJBNoXHwfTuYnYoVLbhAyRc6D1yvKGykhR8agD2m
+         IzGg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797741865; x=1798346665; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-        b=pUIj995SPV8e9xZplZwXjqMvHi1Rl/dA/f2CjP8ELknvZNske4koJTS3HHU8ilaRqu
-         kw7WBuWHlJ3jACTqt72BgYL4C50RzZrYXd0pg8W9alFU+/TDH4UnfMmo7lVVwkhKZjYJ
-         boYnmprZf776RF5KGvaoYjewY4wWTFkHXMAZneBrOWO8Qo4SDapVn2x/3wPAi2BpewJ7
-         8lmLXOHwv3zfajy2LNViKBelxj4aOxlI+ROVuOKIYwbvRBW06wBN+JWhuC3yBveRa8LP
-         Dy56Os2ASxVsg7MkYRuDRuXK92YY1oNuTm6xkCUWmdzvip1rqy3rXHO5m6zNNLSMca0d
-         P7aw==
+        d=gmail.com; s=20260707; t=1797742114; x=1798346914; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+        b=IOURroa/Q4tp+V+aSHpo9hAV3LPwKDMnaKk+YH9nRk81psy2sThMcl1kk9+f8xNA87
+         zpzXQL/vtVIzlfDdsob2l+3/2RU9+bSV/q3ZtAg1zhpzae0lWFOO312gXsdMgf5y1hHF
+         l9e2qAgO0YCmKj3hdVOJbjSLwzvv0CER54ongCxQgskdJY7OpXjERSxDC2FYYvyXE6E3
+         kRahxkmAqC244bQqCrzkmsUxihZT34cUSeH1B3IFqh6LQB6yvEVSSshx2+Cp2rHHredg
+         HfiuVW/yvhO1bC+xZOT+HLS7dv/V7vYxMKZH/ZgRfarA4Pmk6JFd2BaUIDNJdJ63dYkD
+         nt4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797741865; x=1798346665;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-        b=GMAlcdjTKtoHEuS+Lb46oGDK99SYQvA+xQ5nIY+TemTJilwwQ/SmzTCNQlPD4v+pEe
-         hHNYUteGVh2TXFDO39cZ6ms2QvEXcZ8ZRZFiZUo4WF09AzwAz5rxNWDOHAstmRbs1u1o
-         ViSqcFzma/NLgawjvm7ROO19bf48BHD+JvSBqyCVF3ytHRJcIb+v6V4ZY/kJReZ4VC+W
-         u9wIUxMxU2/gNBPOtU8keabQlcGjxLR05nd4cQ9m10QxBxHba8n8oZoQmHOzKHIfxoZo
-         ncg//ItbRtGoiICkXpZw107rxTo4VKWDTqhSGJvbrIDfpnSqioAUdhZ6Jc/FiCunK7NC
-         Lxsg==
-X-Forwarded-Encrypted: i=1; AL+hErEVHFLz4QG8pbgDloeSedRqzgxlFSsrdb0fhvbdyLQPJ/ygRDwxN10Syyz2jXyO+oIL3i8mI6H+NLD5E04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwSXtj4SW/YDR77vfwguHtjRYY+sylZBvP6yHhBUjXUAlrNaUK
-	Ib3G5zUyBkk9OJ2/FZfdMqYgEJSbRvs8S8L27Snx2iKQ3ousKrbyt5XLsNgx8Md6zkj2Np2xfIp
-	LpU+pnq7QhaJhdjHDu+bwXJ55eTEWEpz/aQhDWnf2AA==
-X-Gm-Gg: AZFdTZcVPcSMCs2g1kNnKR4gvHh3oEeTSeYko2FUq0i+71QAQK4/9fSqEnNy9Q7qzpW
-	6kslGn8hv2jvxBHUlj+fSLxITTIp71gwJ6EoMSsWPp1p7DUaYm/kxm/iS+Vib8o79j1AvkR6xrZ
-	/mwiORQQRzP/1O9GYFDRDvrvKZuZVYVxqFjarBQIgzwAcPkPtKkwKK68JNG0ocPebCjAE+EDk3O
-	hfy6/YtpMvJgjvdO1IQOq+X0NbCfrKIMNRtakmysZrAyfWO3rhZURXaYyquBL89oirtuQ2xLv9j
-	HwC2DZLHZ8w7bVQx/iLOMr/sYhDvncpbpiTOWVz/0DwAg1RoyJ0lcwz82i9Vjv/fade322kiRSu
-	kPfiXoVIrNQIfQlM4VMsBdmNXGPgFLEbluez3B3YdF1VeWpGq78kyy81YenjYjCJUocY2zRUaFg
-	e9ByWYMZKBTncx
-X-Received: by 2002:a17:907:e8e:b0:c56:61d6:f8ab with SMTP id
- a640c23a62f3a-c599c725361mr177332166b.43.1797741865101; Sat, 19 Dec 2026
- 20:44:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797742114; x=1798346914;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
+        b=dWprHs8Qc7Lf41+nm8tEcKb+u+j+M6/Ubl5cydZAidj6WTofajc3VBDW51UmJMblq3
+         QOhO5icMDkFRSWIV1/LvdFlWIAhb03vYbsy1n4QK0jYDXLg8u6PmlFeoJ/f+7DrjlAOP
+         jccSAbbnfakQ2/I38JaTI0ThJ0I2rDNe2XosZBK1apyEhskITEQx7b8qa2WqDfaP2uix
+         HdRFWuiD6xCKqNr9WUIDgE0JunM501Cqd3iqhWx+3MgKc6+4oG1kNT8ezU9B16OczoHM
+         LkcHFNhHhldDD66+RI8i8Wn64vK9j/XIuLHTVP3aDHwFldYRip4x17pUIgvJv3uRZc9I
+         wbxg==
+X-Forwarded-Encrypted: i=1; AL+hErECG48VCTS8DuaekmjDHP1PN7WYMBGKQz2keh9CI+9ByEGxSQuO1yPaYDm9IIhQqdu52IhoZZrBFErTAG4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQLFx0zAqIIjxVBkEP19T1yEcy+kMhcWk02WDUEqTdyxENrLUu
+	d4Vwc+CwiWwc686JBBOel7sHbsivMu56KC/TR/XwgBRs8mcV7kzWJA97fr2W4u6jteAlGXWCJxR
+	PPFKVkcaOjwDwFO4zTxGjz6tNr2AVVpI=
+X-Gm-Gg: AZFdTZdUGdmuZo4QZQ4e0KOErBbuJ74Rc+zBZeZSRA+MYRry4rQ8Ga0WZfnB4K3IkRC
+	qGZ+MGxzuPOVlpU6efoBOcKkQKGs1OcfvCSRgxsvQNltBhRSKpC7sz0TMBsa7vG28KX1RFl8sg4
+	Ny8dAmSwF9LORqeCI9koZ7G4IMVZzsfwXdb5THbWjr3+JQCUbDxXbjlLCpFR9TDcdVgdiO5kqvb
+	9F/Mbqvq+5e0FxNT9ow1IvPW9D9GOYZDEY8cyHa8f2yqqx6xQmxGKWbscI1r1tmmMSDtatzSbE6
+	7gHPlKzcwHKGS4WcTdggdn1ZQ4IbxWsM64FqMBzT0oK1XT4c2hWyGLGmhc7ruFhAVZe6uijxtsy
+	nh9/5VuDj+jPPReakU4aGKtef4O6+J4F91mee4OOTVLJNP5PdDeLOjcoSDyA4/ljaROMxszZl5z
+	2Zf8ls
+X-Received: by 2002:a05:7301:2f9b:b0:387:1be3:2c1b with SMTP id
+ 5a478bee46e88-38a9a04596dmr5149339eec.15.1797742114213; Sat, 19 Dec 2026
+ 20:48:34 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 22:48:33 -0600
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,125 +105,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com> <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
-In-Reply-To: <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Sun, 20 Dec 2026 08:44:13 +0400
-X-Gm-Features: Aa3M54rinowF4g49XruMOBJ6P-cRWqhdqrp2Od4U56JbnsBgICNi2WmSxJyNheY
-Message-ID: <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
-To: Chaoyi Chen <kernel@airkyi.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
-	Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Date: Sat, 19 Dec 2026 22:48:33 -0600
+X-Gm-Features: Aa3M54pTFUa24UFCIUz_gwT_Uf_41KPMzTe-ttqFGmqhjXDrTk1lSVF3htkMy6I
+Message-ID: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
+Subject: [PATCH net-next v3] net: dsa: mv88e6xxx: size ATU snapshot buffer and
+ region by num_macs
+To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Luke Howard <lukeh@padl.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Chaoyi,
+From: Luke Howard <lukeh@padl.com>
 
-On Sat, Dec 19, 2026 at 11:34=E2=80=AFAM Chaoyi Chen <kernel@airkyi.com> wr=
-ote:
->
-> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->
-> HDMI and DP generally require an accurate pixel clock, otherwise it
-> may cause display glitches.
->
-> Let's check it in vop2_crtc_atomic_check().
->
-> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> ---
-> Changes in v2:
-> - Relax the frequency tolerance to 0.5%(Alexey).
-> - Try to get real frequency of dclk(sashiko).
-> - Use drm_dbg() instead of drm_warn()(sashiko).
-> ---
->  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++=
-++++++
->  1 file changed, 59 insertions(+)
->
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/d=
-rm/rockchip/rockchip_drm_vop2.c
-> index c7e68981707d..75389b190af5 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-> @@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop=
-2_video_port *vp,
->         return 0;
->  }
->
-> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
-> +                                      struct drm_crtc *crtc,
-> +                                      struct drm_atomic_commit *state,
-> +                                      struct drm_crtc_state *crtc_state)
-> +{
-> +       struct vop2 *vop2 =3D vp->vop2;
-> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(cr=
-tc_state);
-> +       struct drm_encoder *encoder;
-> +       long request_rate =3D 0, round_rate;
-> +
-> +       if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_st=
-ate))
-> +               return 0;
-> +
-> +       if (vcstate->output_type !=3D DRM_MODE_CONNECTOR_HDMIA &&
-> +           vcstate->output_type !=3D DRM_MODE_CONNECTOR_DisplayPort)
-> +               return 0;
+The ATU devlink region and its snapshot buffer are both sized by the
+number of forwarding databases, but the ATU can hold up to
+mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
 
-Does the same logic apply to eDP, too, especially given that it can
-drive a regular DP connector via an onboard adapter, as I believe some
-Cherry carrier board does?
+Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Luke Howard <lukeh@padl.com>
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+---
+v3: regenerated so the patch survives mail transport intact (the v2 copy
+    arrived with the leading space stripped from blank context lines, which
+    is why it did not apply). The base blob is still 124f986 and the change
+    is byte-identical to v2; there is no code change in this revision.
+    Added the discovery/testing information requested by the patchwork bot.
 
-> +       /*
-> +        * When the HDMI PLL is available, we assumed that any frequencie=
-s can be obtained.
-> +        * Otherwise, use the system CRU and check if the frequency is av=
-ailable.
-> +        */
-> +       if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
+v2: repost of patch 16/17 of the July 2026 series
 
-Can we also check the link type, so that the logic doesn't break once
-FRL is introduced, which uses the PHY PLL for the link clock instead
-of the pixel clock?
+    https://lists.openwall.net/netdev/2026/07/03/134
 
-> +               struct clk *pll_hdmiphy;
-> +
-> +               pll_hdmiphy =3D vop2_hdmi_phy_get_parent(vop2, crtc, stat=
-e, crtc_state);
-> +               if (pll_hdmiphy)
-> +                       return 0;
-> +       }
-> +
-> +       drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder=
-_mask) {
-> +               struct rockchip_encoder *rkencoder =3D to_rockchip_encode=
-r(encoder);
-> +
-> +               request_rate =3D vop2->ops->get_dclk_rate(vp, rkencoder->=
-crtc_endpoint_id,
-> +                                                       crtc_state);
-> +       }
-> +
-> +       if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
-> +               request_rate *=3D 2;
-> +
-> +       if (!request_rate)
-> +               return -EINVAL;
-> +
-> +       round_rate =3D clk_round_rate(vp->dclk, request_rate);
-> +       if (round_rate < 0)
-> +               return -EINVAL;
-> +       if (abs(round_rate - request_rate) > request_rate / 200) {
+    Rebased; no functional change. Reposted with the original author's
+    permission.
 
-Can this truncating division misfire for any non-round rates? It's
-perhaps unlikely, but swapping the expression around to make the 200 a
-multiplier instead of a divisor might be good regardless, given that
-this only runs on AArch64 and thus won't overflow the long type.
+On discovery and testing (requested by netdev-bot):
 
-Best regards,
-Alexey
+ - How found: manual code inspection of the mv88e6xxx devlink region code
+   while reviewing the July 2026 series. The fix was written by Luke
+   Howard; I helped with the rebase and repost.
+ - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
+   a code-level fix. The mismatch is static: the region is created with
+   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
+   with the same count, while an ATU database can hold num_macs() entries,
+   so a region access beyond the FDB count walks past the allocation.
+ - No stack traces or kernel messages to include.
+
+ drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
+b/drivers/net/dsa/mv88e6xxx/devlink.c
+index 124f986..add1811 100644
+--- a/drivers/net/dsa/mv88e6xxx/devlink.c
++++ b/drivers/net/dsa/mv88e6xxx/devlink.c
+@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
+ 	int fid = -1, err = 0, count = 0;
+
+ 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
+-			     mv88e6xxx_num_databases(chip));
++			     mv88e6xxx_num_macs(chip));
+ 	if (!table)
+ 		return -ENOMEM;
+
+@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
+dsa_switch *ds)
+
+ 		switch (i) {
+ 		case MV88E6XXX_REGION_ATU:
+-			size = mv88e6xxx_num_databases(chip) *
++			size = mv88e6xxx_num_macs(chip) *
+ 				sizeof(struct mv88e6xxx_devlink_atu_entry);
+ 			break;
+ 		case MV88E6XXX_REGION_VTU:
