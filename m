@@ -1,68 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782284;
-	b=KUywEGV1h00gscDG+wG39ha2d9YGrkzoAh4nshRR3YSo1N6w/yIEDbUCqSaYXv62vQ0j
-	 9yLb7aGhJ1zSDHOLU3KNJpIlSlV6v7C4xJCDIy7npKImCOtBSKmc8hE6j/km6NpKiktBL
-	 YrHzYwq0R3tyV4vgY5vabvs7J3Q/LeY1VZI/w9Lr22i2VzPCplnJoFi9aaSSSubwRfN2G
-	 7JGjHOV9VJeWE5t+UXLd72PxEhgZ5VYGtVNDe6t5l7DP2IR2HZKSt+zBJAizkZmYo+lt5
-	 84ncupvJn6ocQaRGN8Oj+BWMnNrbmzmShSkRNaKCOZXka77pTOkuFUOntxyb01doJ+Q==
+	t=1797782291;
+	b=Rq4WCWK+S8bHr5/RpcpUNoMGm9xWFNWJedAqAF8fwPUNBDI8M3rp/cGCBz33DztpCP02
+	 WphdHrKWlmmERZnQgDMlz5dciJbBmnbcyBCjE36LFwbrULwG4L8sN+in3608lXbKMe9F2
+	 ADo4DBuEwgHc2KljrV4wU0VZsuCfooqGrw9tlTBwGiI/VC8EzjVZOcFMnPz92U1KbrthY
+	 9TiRwYCouJiJSckbXuLPlVnxV+iKVfX6KvqIonQCvRM86LKcF0mOZPTFowYAJE/D6PTmk
+	 u5Kq4I66bpYQyMxi7QC8h40iCBpUl1uzvLPv8SkY3BZ2r3na+h0eCD/3uc4lpduCBQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782284;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782291;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=K9yMx69zmowzatIXHRlFwvc6B22Ogqj7CYn+N3tYQCA=;
-	b=b6fT4aLBgrbebrb+n4Al4W1HpXGFYmDbJ1nZcmUE/Xk5pVR92T5k4Ohr1FCUCpu2Q50+
-	 RQLgQbbuzM2D/hV63JDUxtc7SCLH/GQErgTvtsv2Rc/hDRyU35X5JmLp65OTzR/9uky9R
-	 QFwp9tFDKGPEtt8idOzRXYCoj4ABr0BvFPbc/dMz/JO2ect5ERwFWiYO0aEOOuXVcowJs
-	 S3qVwJ+4hhcGFN+UXihEqpcwbOrpfnZQn64RkcXYA2612uJf1UwI3Z4F52FQgVeDc7aHb
-	 c0RpNcd1BOrQ5huJW2JsPbL87+Patb6J5KbGlrc9P8wkHtimvMZ0UKBaUCH8yI4ORRA==
+	bh=vlsf8Tw3Z3bDNXp3nFJ7n3M0/6AerTgMlfXGVhFagpU=;
+	b=cek0CrTVi5O8TPFE9cXWBzrIwwYOSTH/+2dKqr/ToiebMSjVzktGkWHRD1KyxetpcMTx
+	 +oz4UDO/Y+JaMrwDDbr7tY7R3Olo/5tVU+Gbrh+kQRm5W+CXmjrsWhGyofDWrOttLXLke
+	 IQuHnCWDPWyZqSEOFSFNp8h+SWldaxoPLXrvRNmjR8wq8nCku++viSc0RFF+WIj7HL7W6
+	 mwl9AZcV4QFB7yv/U+bRWe3b0z4OWkVZDjP7ES0R83m9W5Z7pQqe17lMPRCMYH42Prsvw
+	 glUvng3DFHM945ZUKTwcPOzklP+VvfVdHGL/NhQ2ZKHIDI04TAwkbCLhX9JdL8Cbpxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g8g+2YUE;
-	arc=none smtp.remote-ip=91.218.175.117
-Received: from mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncZMFida;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF64E606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF64E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E277606A31A;
+	Sun, 20 Dec 2026 15:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g8g+2YUE
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NnEM733aFxlEmTSphC1eGrfaeqNjwuqY4h6rOLJCsGQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797782282; v=1; x=1798387082;
- b=g8g+2YUERxCmamMMwXq0wO6LQixSZQi6DwgdUVQeRP2fG2iYhCGK0W4DVhk5u2SDWTP/aBV3
- plfOSH7jhoYtUlcfaY7zSsIJ887RCXY90QFA28peR3OPhqtNeUKa0yqgMF/vXqNjb72P+mesyfd
- ksrU2d9OmnnpQ74c9yLJ7004=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0da50e05d5b0616;
-	Sun, 20 Dec 2026 15:58:01 +0000
-X-Mizu-Trace-ID: d0da50e05d5b0616
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org,
-	puranjay@kernel.org
-Cc: peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	mbenes@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/5] objtool/klp: Add test for a function made notrace on arm64
-Date: Sun, 20 Dec 2026 07:57:39 -0800
-Message-ID: <20261220155739.400833-6-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220155739.400833-1-dongtai.guo@linux.dev>
-References: <20261220155739.400833-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncZMFida
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212B91F008B4;
+	Sun, 20 Dec 2026 15:58:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797782290;
+	bh=vlsf8Tw3Z3bDNXp3nFJ7n3M0/6AerTgMlfXGVhFagpU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ncZMFidaZ3n1R5l7vSdLGdXUjHE/mfTJ8Et8W8JzOGSXOyAylCxm4xYVKunTXiT/i
+	 djgMR7al/S/zLb2h4SdDNAjVmkt4PY22hjnEvKkmTZZRpyglKDwS4eJUujxcETIMGw
+	 IJL3DuFkDJPWnwFFPjFGp3ePxEs0rZPM21oNk2omnNNYERW8WJQqoflPD2v9iV8Qbv
+	 xjxAtoQbDbB/RNQRR5lYXmnVjjs7tWKT/b+fp2SOx8lhqLxv8+qqTsh3+MR5LPc4eK
+	 9LGtUCEp7vjfNQCZitXWwFIWsg69IIjrbixh1QrDhjYlUzd4kcm3G3Bpd1bcQiWebt
+	 lC3lX177kAdyw==
+Date: Sun, 20 Dec 2026 15:58:00 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 18/21] iio: adc: ad4170-4: Allow voltage bias on all
+ nine analog inputs
+Message-ID: <20261220155800.338e1d9d@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-18-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-18-8c0cc98464b5@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,83 +68,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: George Guo <guodongtai@kylinos.cn>
+On Fri, 18 Dec 2026 16:10:38 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-With CALL_OPS, the PFE entry is 8 bytes before the function.  Making the
-only function in an object notrace leaves the patched object without any
-PFE entries, so the offset has to come from the original object.
+> The four-input parts expose AIN0 through AIN8, and the binding allows
+> nine adi,vbias-pins entries. The driver uses the highest pin number
+> as the array length and count limit, so probe rejects a list that
+> applies bias to all nine pins.
+> 
+> Size the array by the number of analog pins and use its size to check
+> the property count.
+> 
+> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Should have been before the dt-binding patch with all the other fixes.
 
-Check that klp diff still finds the original function's call site and
-accepts the change.
+Ah well, applied to the testing branch of iio.git
 
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- .../tests/arm64/fixtures/pfe_notrace.c        | 17 +++++++++++
- tools/objtool/tests/arm64/test-pfe-notrace.sh | 29 +++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
- create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
+I'm not yet sure if we are ready to merge the binding as not
+read the rest of the thread yet!
 
-diff --git a/tools/objtool/tests/arm64/fixtures/pfe_notrace.c b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
-new file mode 100644
-index 000000000000..318cf9ac58b2
---- /dev/null
-+++ b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
-@@ -0,0 +1,17 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
-+
-+/* Match notrace with CC_USING_PATCHABLE_FUNCTION_ENTRY. */
-+#ifdef PATCHED
-+__attribute__((patchable_function_entry(0, 0)))
-+#endif
-+int target(int x)
-+{
-+#ifdef PATCHED
-+	return x + 2;
-+#else
-+	return x + 1;
-+#endif
-+}
-diff --git a/tools/objtool/tests/arm64/test-pfe-notrace.sh b/tools/objtool/tests/arm64/test-pfe-notrace.sh
-new file mode 100755
-index 000000000000..156a898bb2cb
---- /dev/null
-+++ b/tools/objtool/tests/arm64/test-pfe-notrace.sh
-@@ -0,0 +1,29 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS puts the original PFE entry eight
-+# bytes before target.  Making the only function notrace leaves no PFE
-+# entry in patched.o from which to infer that offset.  The original
-+# function still has a call site for livepatch to redirect.
-+
-+. "$(dirname "$0")/../lib.sh"
-+
-+setup
-+build_pair pfe_notrace.c -fpatchable-function-entry=4,2
-+
-+assert_input_symbol target
-+in_symbols "$orig_obj" |
-+	awk '$4 == "FUNC" && $8 == "target" && $2 ~ /^0*8$/' | grep -q . ||
-+	fail "original target does not start at offset 8"
-+in_relocs "$orig_obj" | awk '/\.rela__patchable_function_entries/,/^$/ {
-+	if ($3 == "R_AARCH64_ABS64" && $5 == ".text.target" && $7 == "0") print
-+}' | grep -q . || fail "missing PFE entry at .text.target + 0"
-+has_input_section "$patched_obj" __patchable_function_entries &&
-+	fail "patched object still has a PFE section"
-+
-+assert_checksum_differs target
-+run_diff
-+assert_patched target
-+assert_no_section __patchable_function_entries
-+
-+pass "original CALL_OPS function can be replaced by a notrace function"
--- 
-2.53.0
+Jonathan
+
+> ---
+>  drivers/iio/adc/ad4170-4.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index aea4e74b9e53..7c4a0c40fb61 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
+> @@ -2515,7 +2515,7 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
+>  
+>  static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+>  {
+> -	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
+> +	unsigned int vbias_pins[AD4170_NUM_ANALOG_PINS];
+>  	struct ad4170_state *st = iio_priv(indio_dev);
+>  	unsigned int num_vbias_pins, vbias_mask = 0;
+>  	struct device *dev = &st->spi->dev;
+> @@ -2554,7 +2554,7 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+>  
+>  	ret = device_property_count_u32(dev, "adi,vbias-pins");
+>  	if (ret > 0) {
+> -		if (ret > AD4170_MAX_ANALOG_PINS)
+> +		if (ret > ARRAY_SIZE(vbias_pins))
+>  			return dev_err_probe(dev, -EINVAL,
+>  					     "Too many vbias pins %u\n", ret);
+>  
+> 
 
