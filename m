@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781461;
-	b=3yuCLazBFrm5+LEbkHtDNE4E8m12LzM2iW5PVzX004CCyNwuKomkPmnIAXSetjwUcYwo
-	 UOoAxkvGLe5eczE4D5fkBnQqXVLdkVwwmYvChFy/y5O4ufP508f/GGd/DLoT7Iup49S41
-	 kS8Ors276m9EEGeFq6I3kExOLL+/xlE/AbPZ+9sB9FPNT7irYLLhEl6PmAUgUTsQaH9xQ
-	 9OigdgaXEGboev+2QbHBdNCGCrIk3MWnoV/51saE54yJwi1jystTT1SRpnOOGVBPrentk
-	 Bk+EUBaleHzGRGqxszToU1yQ8k+R2TQ6EHX1HJz6wbNGPv53R6zJh7cH31aMs66sRHg==
+	t=1797781481;
+	b=KwGGeWCoELQNDIOI1a9QVwZJ0iuGngMkWx59v/PTpksyU49Uhi4YtwW4h5XfDgbzXT2n
+	 MlhAVopkwN0NPdtF0dR7EP8/9NXv6yd4PAlc1buKzlkPs/vYtigyJ64uQZS4QwhjqAFJf
+	 Blf5ZejM8FqPYVtsd+D3NZjcfV+2xHXdsa5JRfndZbmFPWA0QjEC7CWNGQNxU5iwlB/DU
+	 FcPwGFc+rL1hPy0K8cPVqkSsddCE1O5/MTTCt+xrIZ15Bdek6PMRQFinzmqWRA3OQ47B4
+	 gT8PrXypMQg8U+PDwoU8ZM75b1KOdwWPVwvMhIb+vd3ReHgeMXWXbe/TtsR/vd5b9LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781461;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=ykdYNc7YKZEAW8VdfvPI2sEGK8YDkfFTNTCScKsnX78=;
-	b=QeEO1Rp0cHM/Gn/CKy1CWsdmFmpkz4diJE85EMUQd+joSdZXPwH2ft5BgTx4upsJLlf/
-	 BQemkQ3Zg4NHh5A1hlkfJ4FaoghWtzy1g12MprV2MpPfcig5K56cpEcs9QNabEhW4CyvD
-	 UidzB9r7pY8uVhgGo2Mf95aMpWuQ5rTpOa+u1I0loIXt6vlaPbGaqqkivRp0NekAnvBRZ
-	 dfAmQ+DTGf0zKDcC2zby1yRLSnlfbdqqgGeolWzjWVSJ+/enSvP54Hzr54yQZ4kbDneLM
-	 cDqJptot+wvz3Kj7igFEFpDiVOuQTx//Hyc/9i5G1sUdYHlYN937KqNf2SW7NccEhbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781481;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HTKC1hQ2YXqwZJ21+ntUnd77Xa7GNJQpk0ZcCvKmYZM=;
+	b=0si4KYeBaQslpTxs8+32I1wgDn/QFlwJ+A6gjrrWKGVbixApZJX81wm5C1S6i7PLEs4j
+	 wHR7j7va5LbZx6mFfEKXc4s6rFgrmjEXDSqtOyoiVLGUtuUHh20c8opsS8fGe55SBNiVp
+	 3GyTwUChN4/b+vlBz/E7Gks++BJdiIxr5WVqwUXuk7C+bfLPAAOpHAnuZ8uOOqSTDA1n4
+	 jLlJ8+RPcKM2+37Ei/FvqPV3D+XztgQseLXBuVn7j3hw+QwlrI3h6ISdwDR2NaYv6vQa5
+	 hKOpc1f22MSmM4IicDmRpeuaxrAf7kJz6iQyA+7+s78lSWjJv9fuZV3P+HSjgH6dHCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=rZOeq7o3;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cm5XAFrG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2735F606A6B4;
-	Sun, 20 Dec 2026 15:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2735F606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F326606A31A;
+	Sun, 20 Dec 2026 15:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=rZOeq7o3
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BKFiEVi94057696, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797781454; bh=ykdYNc7YKZEAW8VdfvPI2sEGK8YDkfFTNTCScKsnX78=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=rZOeq7o3m79dM5SyfidYruAAn7iChNt215/SecE/80p1mNp7qf3fnsJGN/DUDrbUW
-	 Qmxw2CmNUC9GmpfmS1GL26Ip5iSy+dqayBxaxKWHJcsuAeUvC23dWBXWQBaMgVP5xH
-	 Fwf+j8kj1+rjca5l9Fx7XHVbOQuyOdOpykYFGbguzEEKZ7b/TGoWY5tSCJJC5am61l
-	 JW5Ljw/VL55I8P7oBiRvQ+BiUjrqYy/fQi9GJiDLXAVjStWFRPqWssY4oC9n5ejSLY
-	 LlfprrtNc4NZhkiSf8jB+IEN1D0+IIIC+FAEkHSuVyDcED77Ag3+zFfs9MSiHbydpc
-	 v/19vrihUiSHQ==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BKFiEVi94057696
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 20 Dec 2026 23:44:14 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 23:44:10 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 23:44:09 +0800
-Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
- Transport; Sun, 20 Dec 2026 23:44:09 +0800
-From: Yu-Chun Lin <eleanor.lin@realtek.com>
-To: <lee@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-	<conor+dt@kernel.org>, <tglx@kernel.org>, <radu@rendec.net>
-CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <james.tai@realtek.com>,
-	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
-	<eleanor.lin@realtek.com>
-Subject: [PATCH v6 4/6] irqchip/realtek-rtd1319d: Add driver for Realtek RTD1319D and RTD1325 SoCs
-Date: Sun, 20 Dec 2026 23:44:06 +0800
-Message-ID: <20261220154408.2351892-5-eleanor.lin@realtek.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261220154408.2351892-1-eleanor.lin@realtek.com>
-References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cm5XAFrG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C67D1F000D9;
+	Sun, 20 Dec 2026 15:44:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797781480;
+	bh=HTKC1hQ2YXqwZJ21+ntUnd77Xa7GNJQpk0ZcCvKmYZM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cm5XAFrGdf7uPE+LrUcW2zR98ekCbXmQffVzjRPtTHxgQO2uRm4B5tOeuWqp8waE5
+	 pz6zfm6fZkB4imAlgCHRhHXxOWfX586VNge7MxiYP90Tts1QTomfxA9PhKmAUnJnRC
+	 jmCB+roYeMviCiWFBpUK6Qgz7Lkwi0z125oMS+HZ2s9OIMw5A29swC8vZUT9PO2puM
+	 2Ch2h0+T71LNIJ3G7aV8Sd5ybnzV0b91rGPPa84EC8o5z3yoQGyqIqbLciqwfr/ot8
+	 B9DfQnm4v86NYLi2D0sbj2pqOLyFt41lrsf3E6BX6WfJKSvF74KEFfFjtatzWWuvwq
+	 +yaVTDbOEq4AA==
+Date: Sun, 20 Dec 2026 15:44:29 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 07/21] iio: adc: ad4170-4: Fix output data rate on
+ AD4190-4 and AD4195-4
+Message-ID: <20261220154429.1bdf9dea@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-7-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-7-8c0cc98464b5@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,270 +68,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: James Tai <james.tai@realtek.com>
+On Fri, 18 Dec 2026 16:10:27 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-Add support for interrupt controller driver found on Realtek DHC RTD1319D
-and RTD1325 SoCs.
+> The main clock divider (CLOCKDIV in CLOCK_CTRL) defaults to divide-by-1
+> on the AD4170-4, but to divide-by-2 on the AD4190-4 and AD4195-4. The
+> driver uses the undivided input clock for the sample rate table and the
+> conversion timeout. On AD4190-4 and AD4195-4 this doubles the reported
+> sampling frequencies and halves the calculated settling time.
+> 
+> Add a per-device clock_div to chip_info and divide the main clock by it.
+> Initialize each channel's FILTER_FS to its reset value of 4. A fixed
+> default sampling frequency assumes a 16 MHz clock and can make probe fail
+> with -EINVAL for a valid external clock. For example, with a 12 MHz clock
+> the default filter on AD4190-4 runs at 46875 samples per second.
+> 
+> Fixes: 5731f2a06c0f ("iio: adc: Add basic support for AD4170-4")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+> ---
+> 
+You addressed the sashiko review comment on this previous version thread.
+To link things together it would be helpful to either have a Link here under
+the --- or just repeat what you said there about the reset value being safe.
 
-Signed-off-by: James Tai <james.tai@realtek.com>
-Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
----
-Changes in v6:
-- Add match realtek,rtd1325-{iso,misc}.
----
- drivers/irqchip/Kconfig                |  11 ++
- drivers/irqchip/Makefile               |   1 +
- drivers/irqchip/irq-realtek-rtd1319d.c | 204 +++++++++++++++++++++++++
- 3 files changed, 216 insertions(+)
- create mode 100644 drivers/irqchip/irq-realtek-rtd1319d.c
+Anyhow, I went looking and found it.
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 55ee35a1d83d..889019a89b7e 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -298,6 +298,17 @@ config REALTEK_RTD1319_INTC
- 
- 	  If unsure, say N.
- 
-+config REALTEK_RTD1319D_INTC
-+	tristate "Realtek RTD1319D and RTD1325 interrupt controller"
-+	depends on ARCH_REALTEK || COMPILE_TEST
-+	select REALTEK_DHC_INTC
-+	help
-+	  Enable support for the Realtek RTD1319D and RTD1325 SoCs Interrupt
-+	  Controller. Each Realtek DHC SoC has two sets of interrupt
-+	  controllers, each capable of handling up to 32 interrupts.
-+
-+	  If unsure, say N.
-+
- config RENESAS_INTC_IRQPIN
- 	bool "Renesas INTC External IRQ Pin Support" if COMPILE_TEST
- 	select IRQ_DOMAIN
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index 6a1191871c2b..9cde9fee6ce2 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -50,6 +50,7 @@ obj-$(CONFIG_JCORE_AIC)			+= irq-jcore-aic.o
- obj-$(CONFIG_RDA_INTC)			+= irq-rda-intc.o
- obj-$(CONFIG_REALTEK_DHC_INTC)		+= irq-realtek-intc-common.o
- obj-$(CONFIG_REALTEK_RTD1319_INTC)	+= irq-realtek-rtd1319.o
-+obj-$(CONFIG_REALTEK_RTD1319D_INTC)	+= irq-realtek-rtd1319d.o
- obj-$(CONFIG_RENESAS_INTC_IRQPIN)	+= irq-renesas-intc-irqpin.o
- obj-$(CONFIG_RENESAS_IRQC)		+= irq-renesas-irqc.o
- obj-$(CONFIG_RENESAS_RZA1_IRQC)		+= irq-renesas-rza1.o
-diff --git a/drivers/irqchip/irq-realtek-rtd1319d.c b/drivers/irqchip/irq-realtek-rtd1319d.c
-new file mode 100644
-index 000000000000..11a8d5eaa2c0
---- /dev/null
-+++ b/drivers/irqchip/irq-realtek-rtd1319d.c
-@@ -0,0 +1,204 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Realtek RTD1319D and RTD1325 interrupt controller driver
-+ *
-+ * Copyright (c) 2023-2026 Realtek Semiconductor Corporation
-+ */
-+
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include "irq-realtek-intc-common.h"
-+
-+#define ISO_NMI_WDT_MASK	0x08008090
-+#define ISO_NORMAL_MASK		0xf7ff7f6e
-+#define MISC_NORMAL_MASK	0xffe0ded6
-+#define MISC_UART1_MASK		0x00000028
-+#define MISC_UART2_MASK		0x00002100
-+
-+#define ISO_ISR_EN_OFFSET	0x40
-+#define ISO_ISR_OFFSET		0
-+#define MISC_ISR_EN_OFFSET	0x80
-+#define MISC_ISR_OFFSET		0xc
-+
-+enum rtd1319d_iso_isr_bits {
-+	RTD1319D_ISO_ISR_TC3_SHIFT		= 1,
-+	RTD1319D_ISO_ISR_UR0_SHIFT		= 2,
-+	RTD1319D_ISO_ISR_LSADC0_SHIFT		= 3,
-+	RTD1319D_ISO_ISR_WDOG1_NMI_SHIFT	= 4,
-+	RTD1319D_ISO_ISR_IRDA_SHIFT		= 5,
-+	RTD1319D_ISO_ISR_SPI1_SHIFT		= 6,
-+	RTD1319D_ISO_ISR_WDOG2_NMI_SHIFT	= 7,
-+	RTD1319D_ISO_ISR_I2C0_SHIFT		= 8,
-+	RTD1319D_ISO_ISR_TC4_SHIFT		= 9,
-+	RTD1319D_ISO_ISR_TC7_SHIFT		= 10,
-+	RTD1319D_ISO_ISR_I2C1_SHIFT		= 11,
-+	RTD1319D_ISO_ISR_HIFI_WAKEUP_SHIFT	= 14,
-+	RTD1319D_ISO_ISR_WDOG4_NMI_SHIFT	= 15,
-+	RTD1319D_ISO_ISR_TC8_SHIFT		= 16,
-+	RTD1319D_ISO_ISR_VFD_SHIFT		= 17,
-+	RTD1319D_ISO_ISR_VTC_SHIFT		= 18,
-+	RTD1319D_ISO_ISR_GPIOA_SHIFT		= 19,
-+	RTD1319D_ISO_ISR_GPIODA_SHIFT		= 20,
-+	RTD1319D_ISO_ISR_ISO_MISC_SHIFT		= 21,
-+	RTD1319D_ISO_ISR_CBUS_SHIFT		= 22,
-+	RTD1319D_ISO_ISR_ETN_SHIFT		= 23,
-+	RTD1319D_ISO_ISR_USB_HOST_SHIFT		= 24,
-+	RTD1319D_ISO_ISR_USB_U3_DRD_SHIFT	= 25,
-+	RTD1319D_ISO_ISR_USB_U2_DRD_SHIFT	= 26,
-+	RTD1319D_ISO_ISR_WDOG3_NMI_SHIFT	= 27,
-+	RTD1319D_ISO_ISR_PORB_HV_CEN_SHIFT	= 28,
-+	RTD1319D_ISO_ISR_PORB_DV_CEN_SHIFT	= 29,
-+	RTD1319D_ISO_ISR_PORB_AV_CEN_SHIFT	= 30,
-+	RTD1319D_ISO_ISR_I2C1_REQ_SHIFT		= 31,
-+};
-+
-+static const u32 rtd1319d_iso_isr_to_scpu_int_en_mask[32] = {
-+	[RTD1319D_ISO_ISR_SPI1_SHIFT]		= BIT(1),
-+	[RTD1319D_ISO_ISR_UR0_SHIFT]		= BIT(2),
-+	[RTD1319D_ISO_ISR_LSADC0_SHIFT]		= BIT(3),
-+	[RTD1319D_ISO_ISR_IRDA_SHIFT]		= BIT(5),
-+	[RTD1319D_ISO_ISR_I2C0_SHIFT]		= BIT(8),
-+	[RTD1319D_ISO_ISR_I2C1_SHIFT]		= BIT(11),
-+	[RTD1319D_ISO_ISR_VFD_SHIFT]		= BIT(17),
-+	[RTD1319D_ISO_ISR_GPIOA_SHIFT]		= BIT(19),
-+	[RTD1319D_ISO_ISR_GPIODA_SHIFT]		= BIT(20),
-+	[RTD1319D_ISO_ISR_PORB_HV_CEN_SHIFT]	= BIT(28),
-+	[RTD1319D_ISO_ISR_PORB_DV_CEN_SHIFT]	= BIT(29),
-+	[RTD1319D_ISO_ISR_PORB_AV_CEN_SHIFT]	= BIT(30),
-+	[RTD1319D_ISO_ISR_I2C1_REQ_SHIFT]	= BIT(31),
-+	[RTD1319D_ISO_ISR_WDOG1_NMI_SHIFT]	= IRQ_ALWAYS_ENABLED,
-+	[RTD1319D_ISO_ISR_WDOG2_NMI_SHIFT]	= IRQ_ALWAYS_ENABLED,
-+	[RTD1319D_ISO_ISR_WDOG3_NMI_SHIFT]	= IRQ_ALWAYS_ENABLED,
-+	[RTD1319D_ISO_ISR_WDOG4_NMI_SHIFT]	= IRQ_ALWAYS_ENABLED,
-+};
-+
-+enum rtd1319d_misc_isr_bits {
-+	RTD1319D_MISC_ISR_UR1_SHIFT		= 3,
-+	RTD1319D_MISC_ISR_TC5_SHIFT		= 4,
-+	RTD1319D_MISC_ISR_UR1_TO_SHIFT		= 5,
-+	RTD1319D_MISC_ISR_TC0_SHIFT		= 6,
-+	RTD1319D_MISC_ISR_TC1_SHIFT		= 7,
-+	RTD1319D_MISC_ISR_UR2_SHIFT		= 8,
-+	RTD1319D_MISC_ISR_UR2_TO_SHIFT		= 13,
-+	RTD1319D_MISC_ISR_I2C5_SHIFT		= 14,
-+	RTD1319D_MISC_ISR_I2C4_SHIFT		= 15,
-+	RTD1319D_MISC_ISR_DRTC_HSEC_SHIFT	= 16,
-+	RTD1319D_MISC_ISR_DRTC_MIN_SHIFT	= 17,
-+	RTD1319D_MISC_ISR_DRTC_HOUR_SHIFT	= 18,
-+	RTD1319D_MISC_ISR_DRTC_DATE_SHIFT	= 19,
-+	RTD1319D_MISC_ISR_DRTC_ALARM_SHIFT	= 20,
-+	RTD1319D_MISC_ISR_I2C3_SHIFT		= 23,
-+	RTD1319D_MISC_ISR_SC0_SHIFT		= 24,
-+	RTD1319D_MISC_ISR_SC1_SHIFT		= 25,
-+	RTD1319D_MISC_ISR_SPI_SHIFT		= 27,
-+	RTD1319D_MISC_ISR_FAN_SHIFT		= 29,
-+};
-+
-+static const u32 rtd1319d_misc_isr_to_scpu_int_en_mask[32] = {
-+	[RTD1319D_MISC_ISR_UR1_SHIFT]		= BIT(3),
-+	[RTD1319D_MISC_ISR_UR1_TO_SHIFT]	= BIT(5),
-+	[RTD1319D_MISC_ISR_UR2_TO_SHIFT]	= BIT(6),
-+	[RTD1319D_MISC_ISR_UR2_SHIFT]		= BIT(7),
-+	[RTD1319D_MISC_ISR_I2C5_SHIFT]		= BIT(14),
-+	[RTD1319D_MISC_ISR_I2C4_SHIFT]		= BIT(15),
-+	[RTD1319D_MISC_ISR_DRTC_HSEC_SHIFT]	= BIT(16),
-+	[RTD1319D_MISC_ISR_DRTC_MIN_SHIFT]	= BIT(17),
-+	[RTD1319D_MISC_ISR_DRTC_HOUR_SHIFT]	= BIT(18),
-+	[RTD1319D_MISC_ISR_DRTC_DATE_SHIFT]	= BIT(19),
-+	[RTD1319D_MISC_ISR_DRTC_ALARM_SHIFT]	= BIT(20),
-+	[RTD1319D_MISC_ISR_SC0_SHIFT]		= BIT(24),
-+	[RTD1319D_MISC_ISR_SC1_SHIFT]		= BIT(25),
-+	[RTD1319D_MISC_ISR_SPI_SHIFT]		= BIT(27),
-+	[RTD1319D_MISC_ISR_I2C3_SHIFT]		= BIT(28),
-+	[RTD1319D_MISC_ISR_FAN_SHIFT]		= BIT(29),
-+};
-+
-+static const struct realtek_intc_mask rtd1319d_intc_iso_cfgs[] = {
-+	{ ISO_NORMAL_MASK, },
-+	{ ISO_NMI_WDT_MASK, },
-+};
-+
-+static const struct realtek_intc_info rtd1319d_intc_iso_info[] = {
-+	{
-+		.isr_offset		 = ISO_ISR_OFFSET,
-+		.scpu_int_en_offset	 = ISO_ISR_EN_OFFSET,
-+		.isr_to_scpu_int_en_mask = rtd1319d_iso_isr_to_scpu_int_en_mask,
-+		.subset_mask		 = rtd1319d_intc_iso_cfgs,
-+		.subset_num		 = ARRAY_SIZE(rtd1319d_intc_iso_cfgs),
-+	},
-+};
-+
-+static const struct realtek_intc_desc rtd1319d_intc_iso_desc = {
-+	.banks    = rtd1319d_intc_iso_info,
-+	.bank_num = ARRAY_SIZE(rtd1319d_intc_iso_info),
-+};
-+
-+static const struct realtek_intc_mask rtd1319d_intc_misc_cfgs[] = {
-+	{ MISC_NORMAL_MASK, },
-+	{ MISC_UART1_MASK, },
-+	{ MISC_UART2_MASK, },
-+};
-+
-+static const struct realtek_intc_info rtd1319d_intc_misc_info[] = {
-+	{
-+		.isr_offset		 = MISC_ISR_OFFSET,
-+		.scpu_int_en_offset	 = MISC_ISR_EN_OFFSET,
-+		.isr_to_scpu_int_en_mask = rtd1319d_misc_isr_to_scpu_int_en_mask,
-+		.subset_mask		 = rtd1319d_intc_misc_cfgs,
-+		.subset_num		 = ARRAY_SIZE(rtd1319d_intc_misc_cfgs),
-+	},
-+};
-+
-+static const struct realtek_intc_desc rtd1319d_intc_misc_desc = {
-+	.banks    = rtd1319d_intc_misc_info,
-+	.bank_num = ARRAY_SIZE(rtd1319d_intc_misc_info),
-+};
-+
-+static const struct of_device_id realtek_intc_rtd1319d_dt_matches[] = {
-+	{
-+		.compatible = "realtek,rtd1319d-iso",
-+		.data = &rtd1319d_intc_iso_desc,
-+	}, {
-+		.compatible = "realtek,rtd1319d-misc",
-+		.data = &rtd1319d_intc_misc_desc,
-+	},
-+	{
-+		.compatible = "realtek,rtd1325-iso",
-+		.data = &rtd1319d_intc_iso_desc,
-+	}, {
-+		.compatible = "realtek,rtd1325-misc",
-+		.data = &rtd1319d_intc_misc_desc,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, realtek_intc_rtd1319d_dt_matches);
-+
-+static DEFINE_NOIRQ_DEV_PM_OPS(realtek_intc_rtd1319d_pm_ops, realtek_intc_suspend,
-+				realtek_intc_resume);
-+
-+static int rtd1319d_intc_probe(struct platform_device *pdev)
-+{
-+	const struct realtek_intc_desc *desc;
-+
-+	desc = of_device_get_match_data(&pdev->dev);
-+	if (!desc)
-+		return -EINVAL;
-+
-+	return realtek_intc_probe(pdev, desc);
-+}
-+
-+static struct platform_driver realtek_intc_rtd1319d_driver = {
-+	.probe = rtd1319d_intc_probe,
-+	.remove = realtek_intc_remove,
-+	.driver = {
-+		.name = "realtek_intc_rtd1319d",
-+		.of_match_table = realtek_intc_rtd1319d_dt_matches,
-+		.pm = pm_sleep_ptr(&realtek_intc_rtd1319d_pm_ops),
-+	},
-+};
-+module_platform_driver(realtek_intc_rtd1319d_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Realtek RTD1319D and RTD1325 Interrupt Controller Driver");
--- 
-2.43.0
+Applied.
+
+Thanks,
+
+Jonathan
+
+> AI-assisted review identified the probe failure with a valid external clock.
+> ---
+>  drivers/iio/adc/ad4170-4.c | 19 +++++++++++--------
+>  1 file changed, 11 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index f36d4bc2af29..d4a7654bb28b 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
+> @@ -194,7 +194,6 @@
+>  #define AD4170_SPI_INST_PHASE_LEN			2
+>  #define AD4170_SPI_MAX_XFER_LEN				6
+>  #define AD4170_NUM_CURRENT_SRC				4
+> -#define AD4170_DEFAULT_SAMP_RATE			(125 * HZ_PER_KHZ)
+>  
+>  #define AD4170_INT_REF_2_5V				2500000
+>  
+> @@ -211,6 +210,7 @@
+>  #define AD4170_SINC5_MIN_FS				1
+>  #define AD4170_SINC5_MAX_FS				256
+>  
+> +#define AD4170_FILTER_FS_REG_DEFAULT			4
+>  #define AD4170_GAIN_REG_DEFAULT				0x555555
+>  
+>  #define AD4170_ADC_CTRL_CONT_READ_EXIT			0xA5
+> @@ -374,18 +374,22 @@ static const char * const ad4170_sensor_type[] = {
+>  
+>  struct ad4170_chip_info {
+>  	const char *name;
+> +	unsigned int clock_div;
+>  };
+>  
+>  static const struct ad4170_chip_info ad4170_chip_info = {
+>  	.name = "ad4170-4",
+> +	.clock_div = 1,
+>  };
+>  
+>  static const struct ad4170_chip_info ad4190_chip_info = {
+>  	.name = "ad4190-4",
+> +	.clock_div = 2,
+>  };
+>  
+>  static const struct ad4170_chip_info ad4195_chip_info = {
+>  	.name = "ad4195-4",
+> +	.clock_div = 2,
+>  };
+>  
+>  /*
+> @@ -437,6 +441,7 @@ static const char * const ad4170_filt_names[] = {
+>  
+>  struct ad4170_state {
+>  	struct mutex lock; /* Protect read-modify-write and multi write sequences */
+> +	const struct ad4170_chip_info *chip;
+>  	int vrefs_uv[AD4170_MAX_SUP];
+>  	u32 mclk_hz;
+>  	struct ad4170_setup_info setup_infos[AD4170_MAX_SETUPS];
+> @@ -2471,7 +2476,7 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
+>  
+>  	if (!ext_clk) {
+>  		/* Use internal clock reference */
+> -		st->mclk_hz = AD4170_INT_CLOCK_16MHZ;
+> +		st->mclk_hz = AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
+>  		st->clock_ctrl |= FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
+>  					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
+>  
+> @@ -2498,6 +2503,8 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
+>  				     st->mclk_hz);
+>  	}
+>  
+> +	st->mclk_hz /= st->chip->clock_div;
+> +
+>  	return 0;
+>  }
+>  
+> @@ -2614,6 +2621,7 @@ static int ad4170_initial_config(struct iio_dev *indio_dev)
+>  		chan_info = &st->chan_infos[chan->address];
+>  
+>  		setup = &chan_info->setup;
+> +		setup->filter_fs = AD4170_FILTER_FS_REG_DEFAULT;
+>  		setup->gain = AD4170_GAIN_REG_DEFAULT;
+>  		ret = ad4170_write_channel_setup(st, chan->address, false);
+>  		if (ret)
+> @@ -2628,12 +2636,6 @@ static int ad4170_initial_config(struct iio_dev *indio_dev)
+>  			return dev_err_probe(dev, ret,
+>  					     "Failed to write CHAN_MAP_REG\n");
+>  
+> -		ret = ad4170_set_channel_freq(st, chan,
+> -					      AD4170_DEFAULT_SAMP_RATE, 0);
+> -		if (ret)
+> -			return dev_err_probe(dev, ret,
+> -					     "Failed to set channel freq\n");
+> -
+>  		ret = ad4170_fill_scale_tbl(indio_dev, chan);
+>  		if (ret)
+>  			return dev_err_probe(dev, ret,
+> @@ -2926,6 +2928,7 @@ static int ad4170_probe(struct spi_device *spi)
+>  	if (!chip)
+>  		return -EINVAL;
+>  
+> +	st->chip = chip;
+>  	indio_dev->name = chip->name;
+>  	indio_dev->info = &ad4170_info;
+>  
+> 
 
