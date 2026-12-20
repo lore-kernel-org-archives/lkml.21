@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797767081;
-	b=p2t6k8BKkv6OiREjZDruPfgbXrzKa4kFBzpUx9tdrX4lKQqTGqi3nkz1tku2rtamTGg3
-	 Ny1GxXDL57F+VRM9+mLsiCLjW/jO54NDzRkzcF2a/XGM/Oar7wGcFKcySU6EFE3wpKgkV
-	 OQYWakGvH5WaFjdNABxOIzyp7nt8rpZzImS5Q/4+/cCH9x4jCxsFzmnTL2KRrYjDj6145
-	 t1suFb963+6fd3O0mq8232Nj4ohR4TaTq7ldrPI6Q55owrY9iXhKOrWBQxhuJpZmorbtH
-	 k8wmQ9ck747OlUVzKdEetDwAuE3dduD7MSZu1BsZnzy4bTRhYQdbHuot1B14qOdb9+w==
+	t=1797767247;
+	b=b5c3ReX4Z3dsd1qgPoITU/euZE3RgVPjvPKJeIv+f6FU7JUhrICPfivKEIQRx7Hz570z
+	 uDjuwi1d2BUFfAE0/CcvbZ08zlcJygykce+34/xbv73W7wBGRnx/vj7gEUiq8bpY8zfHZ
+	 OLsVH5UvQG2IOO/LHZUikUmh5bMrhVNyJlPpD4Cfnwrh1YF55dVceWiJHH86Ia5j9ocIr
+	 3rq/hL240oH+qeu69QvRgvV5QdrZL4loMw4yuyRYOvNoSKaAR3qbQTVgkI2g3DclxFHFO
+	 Lodf2kuNgjcXhZ3cX94DmP4j0gdKexZp43ZsJjvh7CNujQoKKmD9Vuqrt6Dv/s0HE9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797767081;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=910wMYM8SDGZ2cWqKVWdzJZUCLJyhILtnJ2oY87slOE=;
-	b=4Y3eIMwJHXrSwSWnu7Ybexc0nmkqztBouPekA9I+APtk8H0x1nIFq7VKm4VzCAwKqTh7
-	 yWo39ycyeQZ/wDK6LYoKz5A36ofQ8N4kpcUduiw/HCROncltYp//A9cPFZyQSkqmKNYHq
-	 EvVKqauSj5GgCf6lmCItp4XrJ2uGSML2khRfc1jXUMmzOxI1RyDQ2G7GrRxJzPb5cz9Xh
-	 l/oxl0cz4NvlGL+Ekxikk8NZdCspcwr/gk3gQTBuc7Ot3UOfiZOloBpB691xxlEUtoOqn
-	 XmFqv/VxoAQy2398womoYnpe1pjSoXQ+t4QniUDP6SbaAxHX7WhCWcUCmVP/u3ra7gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797767247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=ysgG8SOyYlftoyxhRBdu/jNS8uLzYkuLct0OofR2wwg=;
+	b=FsAOQz6a0pzEOuarZiNjZ9Ah7RKK8gF1L5YPzxq7fr3+ZfDJ8tGOGZepfGYh+rK7ZIVz
+	 GdZoWVkERML8S2KfZGPKWRDCkf1nNzt8/bVnUWvPlQH7KlXctvfzAeqSuNZHFU/LdTKdk
+	 R5NGPvVUB+q00nsFhtmzoqoeDxxE2Y+knmC8UGv5uWNM5Ij4lQyoQUeafY3tVgcvr55e8
+	 jWQcpfoCJm7vd1UTQLoLRxtBGaxVELBy78hbMqCyEUOppq7QpeBpPEghP9NmA66HDiicR
+	 ZWyyNHY9zJJFXR1zZN/VLZyocRQe2VIk8a8sxjyCVcUMVaSj67qSusvvzXgfM+idSvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dD1Ya6Yj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=VA6jyNuM;
+	arc=none smtp.remote-ip=212.77.101.12
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E609F606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD85606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD85606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dD1Ya6Yj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56BE1F000DA
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:44:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797767080;
-	bh=910wMYM8SDGZ2cWqKVWdzJZUCLJyhILtnJ2oY87slOE=;
-	h=From:Date:Subject:To:Cc;
-	b=dD1Ya6YjRFScGltQT34jp3FkqKHeC4xtnQloRTB+mTZxWNxD2MEJRGHEPFtMh8aFC
-	 XIk6Pv+AICDiSHLJPAMVeg823cj6bMEtXqvhGLCQj6pxRM5u+LW5yAJfoK7ZWxySPz
-	 QPHjgcUG2uaARq1NHyO7iXqGKQIe2jHowDpNI7y2aGejhwv2dol1acg55ta4yK/zRP
-	 b/2a/3huQvJwEWIIOafUJqzRvRRP8G6/D0xmK/iLcds/1y4yh5DK0xNuoYeUkbNvfJ
-	 m57rNPc1XSVj9q4qEk1iYEaa2xeyKTpuiJq86D6jkqdcvtniEczVkulGl5ulelo8IZ
-	 0OE06ahgqi+cA==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c521de65d01so560752566b.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:44:40 -0800 (PST)
-X-Gm-Message-State: AB4q+uEVowr2miGhjgCy48RvnPvx0C0RorWEhVEcYP+fmw3GMFyKaQZ1
-	pLN6hozqZNMSIvYMC11dvGbAwgD51tv6onmHDInd9XJWrWxVtk0ZAJQMBhcGTfDRRvNu5I7oc/Z
-	fYl4rW8KxbuWUFbOeEsbJ6CnhCigyDvI=
-X-Received: by 2002:a17:907:72d4:b0:c59:97a2:809f with SMTP id
- a640c23a62f3a-c599c1fe36emr220265966b.5.1797767079343; Sun, 20 Dec 2026
- 03:44:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=VA6jyNuM
+Received: (wp-smtpd smtp.wp.pl 40918 invoked from network); 20 Dec 2026 12:47:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1797767236; bh=ysgG8SOyYlftoyxhRBdu/jNS8uLzYkuLct0OofR2wwg=;
+          h=From:To:Cc:Subject;
+          b=VA6jyNuM+13+qHoVFY0xUJ2mSaXDkkg9ay3vDxuQOC+4CHMySFfa1gpxBMunXUwCi
+           6EupsKrdM7jRjy/82ShRn1JTZcuFAOwLuZehiIYoJV41i87p876A3rM5eteybD1u7G
+           wUhK5Ec4nAxWLQU80hhZq4yHNqGJ6KmsjcHnGUmbqOoxCQvSGo48KaL4N7KKdi8Zk1
+           PT9frtNgWV3qQLwmvWIK8EEXKmcr6qjGIjsLTzWtjuc421QyKqy414V0bUR8uj+XTi
+           CYppWg/R3q+ABhBSWz5SS8xZjdhTZhPmFGB0iXSFiaPtJtffhjPTdXUXzQWwYJLytc
+           /7ytNLq6B/LOA==
+Received: from monika-vivobook (user-46-112-222-142.play-internet.pl [46.112.222.142])
+          (envelope-sender <mikolaj.q@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 20 Dec 2026 12:47:15 +0100
+From: =?UTF-8?q?Miko=C5=82aj=20Kuligowski?= <mikolaj.q@wp.pl>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] HID: i2c-hid: add NO_IRQ_AFTER_RESET quirk for ASUS ITE5570
+Date: Sun, 20 Dec 2026 12:47:01 +0100
+Message-ID: <20261220114701.9056-1-mikolaj.q@wp.pl>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,314 +64,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 20 Dec 2026 20:44:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_SxEL2Y095ffwni9q_ZNm6BoCub9V5TpbVU+rTte1aRg@mail.gmail.com>
-X-Gm-Features: Aa3M54pQby9I5C0MUP3rY9rOW27DE13Uj_-HZiK7vl3wybRlB1UI8_f2rdbMYkk
-Message-ID: <CAKYAXd_SxEL2Y095ffwni9q_ZNm6BoCub9V5TpbVU+rTte1aRg@mail.gmail.com>
-Subject: [GIT PULL] ksmbd server update for 7.5-rc1
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, CIFS <linux-cifs@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-WP-MailID: 14e67f7583e40b9b1557299dc1219dee
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [oXOk]                               
 
-Hi Linus,
+The ITE5570 I2C HID controller (0b05:5570) in the ASUS Vivobook S14
+(M5406WA), which drives the keyboard RGB lighting, never raises its
+interrupt after a reset. The interrupt count stays at 0 for the whole
+uptime, so i2c_hid_finish_hwreset() waits for the full timeout on every
+boot and logs "device did not ack reset within 1000 ms".
 
-This is ksmbd server update pull request for v7.5-rc1. I add a description of
-this pull request below. Please pull ksmbd with following ones.
+The delay is not confined to this driver. i2c-hid-acpi probes
+asynchronously, and do_init_module() calls async_synchronize_full() for
+every module that did not request async probing itself. Modules loaded
+during that second therefore block until the probe finishes. On this
+laptop that includes vfat, needed to mount the ESP, and amdgpu.
 
-Thanks!
+Add the device to the quirk table. With the same entry in the i2c-hid
+module of a 7.3 distribution kernel, amdgpu finishes initializing
+2.65-2.68 s after kernel start instead of 3.72-3.86 s.
 
-The following changes since commit c7e6e95444f8ce006354c276220cbcf1948d086a:
+Boot tested on the M5406WA with hid.git for-next (7.4-rc4): the timeout
+message is gone, the device is registered and the keyboard lighting
+works.
 
-  Merge tag 'ksmbd-for-7.4-rc7' of
-git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb
-(2026-12-11 15:43:23 -0800)
+Assisted by LLM: a coding assistant was used to trace the delay, write
+the change and draft this changelog.
 
-are available in the Git repository at:
+Signed-off-by: Mikołaj Kuligowski <mikolaj.q@wp.pl>
+---
+Not tested on for-next: suspend/resume. The quirk table entry has been in
+daily use with the distribution kernel since November.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git
-tags/ksmbd-for-7.5-rc1
+ drivers/hid/hid-ids.h              | 1 +
+ drivers/hid/i2c-hid/i2c-hid-core.c | 2 ++
+ 2 files changed, 3 insertions(+)
 
-for you to fetch changes up to 63882ae693398cf44d7f347929777aca846ef9dc:
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 9134e3ef7..8d0238824 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -227,6 +227,7 @@
+ #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
+ #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
+ #define USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD	0x0101
++#define USB_DEVICE_ID_ASUSTEK_I2C_ITE5570	0x5570
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1 0x1854
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD2 0x1837
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
+diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
+index bf54c6102..d0e04eafb 100644
+--- a/drivers/hid/i2c-hid/i2c-hid-core.c
++++ b/drivers/hid/i2c-hid/i2c-hid-core.c
+@@ -157,6 +157,8 @@ static const struct i2c_hid_quirks {
+ 		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
+ 	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
+ 		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
++	{ USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_I2C_ITE5570,
++		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
+ 	{ 0, 0 }
+ };
+ 
 
-  ksmbd: don't start the server from an init work that a reset
-overtook (2026-12-17 07:25:05 +0900)
-
-----------------------------------------------------------------
-Performance improvements:
-
- - Use MSG_SPLICE_PAGES to avoid an extra copy when sending eligible
-   standalone READ replies over TCP. For single-channel 256 KiB
-   sequential reads, this increased throughput by 60.8% and reduced
-   host CPU cycles per GiB by 40.5%. Also queue unsent READ pages
-   by reference after a partial TCP send.
-
- - Let ksmbd.mountd select an unbound request workqueue at startup
-   so that the receive thread and workers can run on different CPUs.
-   Compared with the per-CPU default, unbound dispatch increased
-   single-channel write throughput by 48.1% at 256 KiB and 51.0%
-   at 1 MiB, but reduced it by 29.5% at 4 KiB.
-
- - Reduce compound reply buffer sizes using per-command limits for
-   CREATE, SET_INFO and CLOSE. This reduced elapsed time by 34.3%
-   for tar extraction, 26.7% to 32.5% for touch and 63.5% for rm -r.
-   For FILE_ALL_INFORMATION and POSIX queries, size reply buffers
-   for the fixed fields and a UTF-16 pathname, reducing rsync scan
-   time for unchanged files by 83.3% to 84.4%.
-
-Other changes:
-
- - Export the workqueue attribute and sysfs registration helpers
-   needed by ksmbd when built as a module.
-
- - Return long pathnames in standalone SMB3 POSIX file queries when
-   they fit in the client's output buffer.
-
- - Use a common security descriptor decoder and encoder for access
-   checks, inheritance, QUERY_INFO and SET_INFO. Add KUnit coverage
-   for security descriptors and ACL handling.
-
- - Match SIDs exactly during DACL inheritance and POSIX ACL conversion.
-   Accept revision 3 DACLs from smbcacls and older ksmbd versions.
-   Report security descriptor read and write errors to clients.
-
- - Verify SMB3 session binding signatures and use the channel signing
-   key for reauthentication. Use the negotiated SMB 3.1.1 signing
-   algorithm and check each command's signing flags in a compound.
-
- - Use a per-session nonce counter for encrypted responses and SMB
-   Direct reads. Check for session keys before decrypting requests.
-
- - Support FSCTL_VALIDATE_NEGOTIATE_INFO on SMB 2.1 connections and
-   disconnect clients on a mismatch. Check NTLMv2 key lengths and
-   NTLMSSP challenge sizes.
-
- - Fix message ID and credit accounting for invalid or expired sessions.
-   Prevent guest and anonymous logins from closing other sessions.
-
- - Hold mount write references during CREATE and SET_INFO metadata
-   updates to protect against filesystem freezes. Pin parent dentries
-   during lease breaks, maximal access checks and rename share checks.
-
- - Enforce DOS attribute checks on open, overwrite and rename. Prevent
-   removal of the share root through delete-on-close or SET_INFO.
-   Keep the share mode unchanged when updating a security descriptor.
-
- - Fix FILE_CREATE and FILE_OVERWRITE handling for named streams.
-   Prevent concurrent opens from truncating a newly created stream.
-
- - Fix user.DOSATTRIB alignment and validity flags for compatibility
-   with Samba. Keep version 3 size and timestamp fields intact across
-   updates. Fix UTF-16 filename conversion on big-endian systems.
-
- - Read CREATE context data at the supplied DataOffset. Check for
-   embedded NULs in extended attribute names and bound FileId reads
-   in compound requests.
-
- - Fix durable handle expiration across timer wraparound and keep the
-   scavenger running until all disconnected handles are gone.
-
- - Fix a race between CANCEL and request decompression. Unblock
-   deferred byte-range locks before freeing them. Avoid a deadlock
-   between rename and the last close of a parent directory handle.
-
- - Fix server startup and reset races, a deadlock in the IPC heartbeat
-   path and lifetime issues in procfs readers. Register the netlink
-   family last during module initialization.
-
- - Release the SMB Direct listener socket on setup failure and avoid
-   waiting for more RDMA credits than the connection can provide.
-
-----------------------------------------------------------------
-Andreas Claesson (1):
-      ksmbd: refuse to write to a handle that is not open for writing
-
-Bin Luo (1):
-      ksmbd: fix deadlock between startup_lock and ipc_timer_work
-
-Hang Nan (1):
-      ksmbd: reject a short NTLMv2 key instead of truncating it
-
-Huiwen He (9):
-      ksmbd: send READ payloads with MSG_SPLICE_PAGES
-      ksmbd: retain unsent READ pages on the TCP send queue
-      ksmbd: keep server in RESETTING until defaults are restored
-      ksmbd: reset the server directly on startup failure
-      workqueue: export attribute and sysfs setup helpers
-      ksmbd: add request workqueue mode startup option
-      ksmbd: return long pathnames in standalone POSIX file queries
-      ksmbd: shrink reply buffers for CREATE, SET_INFO and CLOSE compounds
-      ksmbd: shrink reply buffers for FILE_ALL_INFORMATION and POSIX queries
-
-Hungyu Lin (1):
-      ksmbd: require read permission for FILE_EXECUTE in maximal access
-
-Ian Bridges (38):
-      ksmbd: fix smb2_cancel() use-after-free during request decompression
-      ksmbd: read create context data at its DataOffset
-      ksmbd: do not treat an unreadable security descriptor as none
-      ksmbd: drop the get_write argument that every caller sets
-      ksmbd: store the security descriptor from a copy
-      ksmbd: do not log a stale security descriptor as an error
-      ksmbd: allocate the security descriptor reply at its padded size
-      ksmbd: rate limit the log for a failed security descriptor store
-      ksmbd: omit the DACL flags when the query omits the DACL
-      ksmbd: fail SET_INFO when the security descriptor cannot be stored
-      ksmbd: build an inherited security descriptor with its own offsets
-      ksmbd: compare the whole SID when adding POSIX ACL entries to a DACL
-      ksmbd: count the ACL header when bounding the DACL size
-      ksmbd: check the ACEs after an NFS mode ACE in a DACL
-      ksmbd: reject a security descriptor with OffsetDacl but no DACL_PRESENT
-      ksmbd: return only the control flags of the parts in a query reply
-      ksmbd: add a security descriptor decoder and encoder
-      ksmbd: use the security descriptor codec in callers
-      ksmbd: match SIDs exactly when a DACL is mapped to POSIX
-      ksmbd: replace only the CREATOR SIDs in inheritance
-      ksmbd: skip SIDs with no sub-authority in the access check
-      ksmbd: build the SD from the inode if an inherited SD is not stored
-      ksmbd: fail a non-directory delete-on-close open of a directory
-      ksmbd: don't take an existing file's attributes from an open request
-      ksmbd: don't create a missing stream for FILE_OVERWRITE
-      ksmbd: fail an open whose stream cannot be created
-      ksmbd: accept a DACL with ACL revision 3
-      ksmbd: check the cached read-only attribute for delete-on-close
-      ksmbd: fail an overwrite or supersede of a directory
-      ksmbd: fail an overwrite that would clear the hidden or system attribute
-      ksmbd: refuse write access to a read-only file at open
-      ksmbd: fail a rename that replaces a directory or a read-only file
-      ksmbd: fail FILE_CREATE of a named stream that exists
-      ksmbd: use wrap-safe durable handle deadlines
-      ksmbd: keep the durable scavenger until disconnected handles are removed
-      ksmbd: check the rename share access without a handle reference
-      ksmbd: do not count a stream deletion mark in NumberOfLinks
-      ksmbd: create a named stream only if it is still missing
-
-Michail Andreas Michalopoulos (11):
-      ksmbd: refuse EA names that contain a NUL byte
-      ksmbd: verify the signature of session binding requests
-      ksmbd: sign with the negotiated SMB 3.1.1 signing algorithm
-      ksmbd: use the channel signing key for session setup on a bound channel
-      ksmbd: refuse a binding request on a connection that is already a channel
-      ksmbd: check a request before signing STATUS_NETWORK_SESSION_EXPIRED
-      ksmbd: use the current command's header for signing in a compound
-      ksmbd: consume the sequence number of a request on a failed session
-      ksmbd: account for the credits of a request on a failed session
-      ksmbd: do not decrypt requests for a session without encryption keys
-      ksmbd: do not let guest or anonymous sessions remove other sessions
-
-Namjae Jeon (7):
-      ksmbd: protect SET_INFO metadata updates against filesystem freezing
-      ksmbd: protect CREATE metadata updates against filesystem freezing
-      ksmbd: fix DOS attribute NDR union alignment
-      ksmbd: validate startup configuration strings
-      ksmbd: bound NTLMSSP session setup challenge blobs
-      ksmbd: return success for absent DACL
-      ksmbd: statically initialize ipc_timer_work
-
-Piyus Kedia (3):
-      ksmbd: compare the passkey lengths in ksmbd_compare_user()
-      ksmbd: unblock a deferred byte-range lock before freeing it
-      ksmbd: do not read past a directory entry name in __query_dir()
-
-Sasha Levin (6):
-      ksmbd: give global_ft.lock its own lockdep class
-      ksmbd: don't take conn->session_lock in show_proc_sessions()
-      ksmbd: create the files procfs entry after the global file table
-      ksmbd: fix use-after-free when reading /proc/fs/ksmbd/server
-      ksmbd: register the netlink family last in module init
-      ksmbd: don't start the server from an init work that a reset overtook
-
-Shawn Shao (1):
-      smb: smbdirect: reject impossible RDMA credit requests
-
-Stefan Metzmacher (3):
-      smb: server: use a counter for the nonce of encrypted responses
-      smb: server: don't leak the smbdirect listener socket on errors
-      MAINTAINERS: add the trees of the SMBDIRECT entry
-
-Taigo Nakajima (2):
-      ksmbd: disconnect on invalid negotiate info
-      ksmbd: validate negotiate info on SMB 2.1 connections
-
-Ukhyeon Lee (1):
-      ksmbd: refuse to remove the share root via delete-on-close or disposition
-
-Xingyuan Mo (1):
-      ksmbd: fix use-after-free of parent dentry in lease break notification
-
-Yashvardhan Saraf (2):
-      ksmbd: update fp->conn under fp->f_lock in the durable unbind
-and rebind paths
-      ksmbd: bound the FileId reads of an unvalidated compound request
-
-Yiqing Wu (1):
-      ksmbd: remove unreachable input length check in FSCTL_SET_SPARSE
-
-Yuansheng Yang (2):
-      ksmbd: pin parent dentry in maximal access check
-      ksmbd: pin parent dentry in rename share check
-
-ZhangGuoDong (2):
-      smb/server: fix little-endian values in diagnostic messages
-      smb/server: fix file name conversion on big-endian systems
-
-Zhenwen Liang (1):
-      ksmbd: add a barrier between atomic_dec() and waitqueue_active()
-
-Zong Cao (1):
-      ksmbd: do not grant FILE_SHARE_DELETE in smb2_set_info_sec()
-
-koraynilay (3):
-      ksmbd: decode and honor DOS attribute validity flags
-      ksmbd: decode version 3 fields in ndr_decode_dos_attr()
-      ksmbd: zero out file_kattr fa in __ksmbd_vfs_set_compression()
-
- MAINTAINERS                         |    2 +
- fs/smb/server/Makefile              |    2 +-
- fs/smb/server/auth.c                |  108 ++-
- fs/smb/server/auth.h                |   11 +-
- fs/smb/server/connection.c          |   50 ++
- fs/smb/server/connection.h          |    2 +
- fs/smb/server/ksmbd_netlink.h       |    8 +-
- fs/smb/server/ksmbd_work.c          |   88 ++-
- fs/smb/server/ksmbd_work.h          |   18 +-
- fs/smb/server/mgmt/share_config.c   |   60 ++
- fs/smb/server/mgmt/share_config.h   |    2 +
- fs/smb/server/mgmt/user_config.c    |    3 +-
- fs/smb/server/mgmt/user_config.h    |    5 +
- fs/smb/server/mgmt/user_session.c   |   17 +-
- fs/smb/server/mgmt/user_session.h   |    7 +
- fs/smb/server/misc.c                |    7 +-
- fs/smb/server/ndr.c                 |   29 +-
- fs/smb/server/oplock.c              |   52 +-
- fs/smb/server/oplock.h              |   10 +
- fs/smb/server/proc.c                |    2 +
- fs/smb/server/secdesc.c             |  800 ++++++++++++++++++++++
- fs/smb/server/secdesc.h             |   66 ++
- fs/smb/server/server.c              |  195 +++++-
- fs/smb/server/server.h              |    5 +-
- fs/smb/server/smb2ops.c             |    4 +-
- fs/smb/server/smb2pdu.c             | 1254 +++++++++++++++++++++++++----------
- fs/smb/server/smb2pdu.h             |   20 +-
- fs/smb/server/smb_common.c          |    2 +-
- fs/smb/server/smbacl.c              | 1106 ++++++++++--------------------
- fs/smb/server/smbacl.h              |   17 +-
- fs/smb/server/tests/Makefile        |    3 +
- fs/smb/server/tests/secdesc_kunit.c |  922 +++++++++++++++++++++++++
- fs/smb/server/tests/smbacl_kunit.c  |   84 ++-
- fs/smb/server/transport_ipc.c       |   32 +-
- fs/smb/server/transport_ipc.h       |    1 +
- fs/smb/server/transport_rdma.c      |    2 +-
- fs/smb/server/transport_tcp.c       |  223 ++++++-
- fs/smb/server/transport_tcp.h       |    1 +
- fs/smb/server/unicode.c             |    4 +-
- fs/smb/server/vfs.c                 |  204 ++++--
- fs/smb/server/vfs.h                 |   14 +-
- fs/smb/server/vfs_cache.c           |  251 +++++--
- fs/smb/server/vfs_cache.h           |    8 +-
- fs/smb/smbdirect/rw.c               |    4 +
- kernel/workqueue.c                  |    4 +
- 45 files changed, 4307 insertions(+), 1402 deletions(-)
- create mode 100644 fs/smb/server/secdesc.c
- create mode 100644 fs/smb/server/secdesc.h
- create mode 100644 fs/smb/server/tests/secdesc_kunit.c
+base-commit: 05d8c8475bbbe25471dce23ae7198321c11dc6fc
