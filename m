@@ -1,69 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776300;
-	b=OYufFQcNT6rQuPmT4hHJHPR8Iol64Bnq5/Rh2/PQfh00i4UBAtZNJqV8ggWLabCoQ/zd
-	 9jkzysJ6h1CV1KSH13Gopw1c8pN+IzH1ZZG5x97QRaaSvuns19GcMQVWKt2f0y8HGM+Dw
-	 2b3E/ni9lcJiv/Ri7RNcoXbFZuQ8C0XcmAqoMMm1l+dytaK2/eob55O+rgQRPtAGrOFWD
-	 6QBDp/Eb9pUOnekGYc8+cLX5HMKMQ4+Pkajcvl4/Facb4xSr66cqv+jDeibSpkZaTZ4C0
-	 bCTSuV2fsBwq0+wXA16vgC8ZXudEXzrEamSP28xPJSPvlFUdpMve+aWhtd8mRdPyFlA==
+	t=1797776534;
+	b=lDMHuQbRewP42fTkRZTUO8d0cWhu4WYC2NpjnyAnfZt5F2CDwR8BEgTutv1BRWwXFOE3
+	 lPsazv3POoCMm/DA46ZhKygz2vNxixEi/3mqyLT43VBzXUWsAa7fu7DsoXUDvvn3o5r72
+	 vh6/Xp56DxnI50v/tWk7bXJK/JgMFjfAlnqvLFnVGwz4ZOs+de+NyvdweBKX2SNygf9KO
+	 uht4+0I7FUjoxU6cb//a7QPo1eZzpWzjBQD64oDbE7n9UWBgQA0dkc+mOeZo7GsmfhcgV
+	 9xSAzHMbvEH+JnubOqNAF1+rLRM2Fa018oAnmE/cfKolIN7ZVkulYk00DtLnGH0QX5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776300;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cXgvTiuk1GcMKgzhDN0EiDR0ch34D456AXHJ4sLwACc=;
-	b=j+2O9A0PwxUMuUYCQdEalpuSHUYOoAF7hZRCgHyMEZ7RyxuRxCJF93FhX1otuNBmQuen
-	 8k3XPMiWq2EWTOL792oHbAW+V/p9Bcoe4G2i0vt9avqt99ErRhdu1oa1JD4M2moTlB+pO
-	 xO2GkVDHdsqJHciNO3aiLpPwvwVYWC1gR1FYdzDnBmsJyNOwn6yhwd+1NeSK6f9iz11gQ
-	 jacUQvBOHmJFNaBo0eEp6ajtStiIGUP8VEzIBisXCoXklK9tRdjQCCHLZ8yzwpNl4LbQg
-	 JxfG79xpZg7fPZixxT8J44CT+7C7HWJO4dXORC3YDDxspqleWB7jWwlRlxRjVkjyGBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pWWELzgmUO5TFCnTRydeBKDgi/sWaAtoQ9A1yJOTGL0=;
+	b=KmeBjG+uWtB0ZUJHyWzUGzGyrg99LPUGsCeE4uWNDn98NW9DlL+rjlI52eK5405yZhxh
+	 aQfz0YyKhyARyRSptQrV8pAe0J0KzEp2akw+/PQlqf2Lt0zXQ9NszWdZxp7A+Zs+kmDNR
+	 Ynchq9NPSKgCokM00v2UWRdCESTII4zL7a+zRbE19fyQOMyBicJFEXBF85uMCWsH0d0sR
+	 /JxMssVVNab5mt+xmB4VEeedxuiVN/q+TqsTfmUamTeTZZ3XMSjOmG5RQi3/jcxO73MzV
+	 57pmBFPpThl27NL6GH2xbDaiLiISlVHasDetBh9Kqp184L9jpz7Y4szA04H4vDEPftg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schinagl.nl;
-	spf=pass smtp.mailfrom=schinagl.nl;
-	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=kbHosSkW;
-	arc=none smtp.remote-ip=185.238.129.13
-Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dbQyOOAI;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484D9606A31A;
-	Sun, 20 Dec 2026 14:18:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484D9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A547F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A547F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=kbHosSkW
-Received: from localhost (7of9.are-b.org [127.0.0.1])
-	by 7of9.schinagl.nl (Postfix) with ESMTP id 0D60522D552D;
-	Sun, 20 Dec 2026 15:18:17 +0100 (CET)
-X-Virus-Scanned: amavisd-new at schinagl.nl
-Received: from 7of9.schinagl.nl ([127.0.0.1])
-	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
-	with LMTP id JquY4LQnjAB2; Sun, 20 Dec 2026 15:18:16 +0100 (CET)
-Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
-	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 37D1722D552A;
-	Sun, 20 Dec 2026 15:18:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
-	t=1797776295;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ezWstaqDpwbkX8KLNP/3pblzLJ9Me8LDuHLpZEwDKhQ=;
-	b=kbHosSkWjkNNJ2bMu8Z/9NulJ/PGvQttJHSdCCrKivQv5HnW6IcfGnproX4YhqBI7QJrsl
-	cqg64tWHsf5oWzi9OJRS6eBXiEatHOFCWNtTDVGQi2fZylQ5VWmorf8hG+mx2eGt5nfbKQ
-	bS3tHypXg1GHLekyJoLHwgpBfJwWQL/jblb1tFTokPBsyncUll2ALo7M8LS9DK6C92z0C1
-	BopjyhPZwvSYpNG6DMSHa764sk8vch0TGd6zfKZmFHTd3DA7QtTgpQ+2wtXkInEPXDf99H
-	lZCvkuFTlFLA19ncOxQdFlZOukgq9MCVOVsIcYhi9DiO4Qn+izrURpEXNr7ASg==
-From: Oliver Schinagl <oliver+list@schinagl.nl>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Oliver Schinagl <oliver@schinagl.nl>,
-	linux-pci@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dbQyOOAI
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-923f3cc84f5so23836026d6.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:22:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797776532; x=1798381332; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pWWELzgmUO5TFCnTRydeBKDgi/sWaAtoQ9A1yJOTGL0=;
+        b=dbQyOOAIICSA4uUOHnbgUP8OQqXfhR2rFozIZsrO3KRGNvNhedyvUk1fGkhuMgzBns
+         xE7YQ3Tewy96Zy9DuRPZtuQEAmWUwRrQ7p2pEk5Jd7AMagUrMvPdcr5CU5cyril8357D
+         5qhBu0WttaueK2xephqkYp3z9JSnWE/qhNjFzmhqCjDaWc17XRZ5KEcD5Rny8D4CfcEQ
+         bJFMp/ZfT5smDBlRm8zgf4POXqQ7cYjJwv3nnr/syM2DUYH0D4+RBtcmIp74oiJzpFza
+         Vwd3g5bAgZDuCC6SpTlRIzEMdJRZ5DVx0THICT/EH2cm4Lg3MBTa3LU8bX06Fh2pofp7
+         a++g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797776532; x=1798381332;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pWWELzgmUO5TFCnTRydeBKDgi/sWaAtoQ9A1yJOTGL0=;
+        b=eIVYSPYP8jXE4U9Ju8pnPegCf7KdlFT0lYE763qBwzFodz90vfH+U5cFXgqNQUeZ6K
+         70Ckzk+c+JgnH7I0yRu9EljBZ1n8XKMcxq1IzyveQnRO07LMtqFx0oDe3F6pwYeAX/ae
+         W52qv4o0hIGZ5Ctii2dgc0+zBSP6c1iDorVIZOD19fiazhxCev5FXHKnMf/QVe1bbQ6F
+         gh6V3EWrWZt/3QbC3SkaCecSNVdyRRl4itZCi9D7G2hsCWM/7W3hvJQ4dAqiYN7dwn0i
+         MwmIWYY6jJtzKGpjbPKYggjAB3rJnpNT4rFCSSWSJbdh1ELuX4CXblIIhYj7irfmxiSs
+         rYwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLZqquUNXe2ogjJn6S+WBj7p914PPsENazoHnmNLm2j9+yXfdZpep9WmfD9WKkyax+IrohcuwO9/jw8Gs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRdOsBkbfUTsO3Gvv2DqSWqmVaRjpfSJBMOzFtyC1v5hPL7LPQ
+	a3Dv07JQFnKOPjsaBooPZnxoM9GcsFDEZV+4TvGIBr6pq5kIee0V3Z3Z79R3+INE4DI=
+X-Gm-Gg: AZFdTZfkBD8Qp7QGf3GCkXn6ZL96TeIBUHNoAUfyCKlxLIygW9YApn1vSrTY6Rn8W7m
+	LrOU/7HgZdDeiw3Imy8N2nmD7zbaCid85a1NFN9Zwumwr0tUlR2QO/CflUibIMGzyEW62MZSwmE
+	9YV6fe7p0cXt42oPgIsEKt3rRGtmtA/QBk5MhiSonPa+lrzUot3NlT4IRcv0Tv6ejN9rzXoijWm
+	JTOoiyzqKrNjAtco9kuDxImPMo+LU5Nc/kqtycAqpLHX5MuuRImf1hECZCa1ZxA1tHAp/NUos86
+	4Pz3cEk92E9x/bxMzbzKIn1cVWVS9Jf7BMgjQNfr2z2DOJTj5AVZtbo2ApFLGFUWMuu+IwFngKD
+	bitB8QzorhC2toQuxv0BKQO12rPn+OBblq78wRbEayEo8XM6pMPpI/s8Afe6PsT2IlUBsfBNvMc
+	rgw28UkXPdQ8jqO6Eik+Y5Wm3A0mxDcGB0o42c1FCMCkOplnmz6990KspJrbAj8C9WS9vzmDiZF
+	CDkAUkk1zSpVsKYKKJxfQ400ThkyTsgSS7ttQpxm5bCaKiFLUsS1d6apX3kQGz3jBUSXTM0RSuU
+	BG6EI70cxDN1xzoG/mPnTnADfW1bAdsexpP6QJmYT/KOkrGZSqvrariplH3H+0rie622hwdzDb+
+	eNDRbQMCt1xr9J8VWsbw6r/Y=
+X-Received: by 2002:a05:6214:3284:b0:924:12ac:d9af with SMTP id 6a1803df08f44-9246eb18f1dmr71026906d6.2.1797776532545;
+        Sun, 20 Dec 2026 06:22:12 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:ec24:7c0c:7828:2fe9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92478e771dbsm27853186d6.14.2026.12.20.06.22.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 06:22:12 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Hou Pu <houpu.main@gmail.com>,
+	Guixin Liu <kanie@linux.alibaba.com>,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] PCI/PM: Restore bridge bus numbers before platform power-up
-Date: Sun, 20 Dec 2026 15:18:06 +0100
-Message-ID: <20261220141807.22462-1-oliver+list@schinagl.nl>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH] nvmet: trace the Set Features Save bit from the right position
+Date: Sun, 20 Dec 2026 09:22:11 -0500
+Message-ID: <20261220142211.17706-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,79 +100,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-From: Oliver Schinagl <oliver@schinagl.nl>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-After S3 the bus number register of a PCI bridge is back at its reset
-value of 0 until pci_restore_state() writes the saved copy. On resume,
-pci_pm_default_resume_early() calls into the platform first, through
-pci_power_up() and platform_pci_set_power_state(), and restores the
-saved state only afterwards.
+nvmet_trace_admin_set_features() masks byte 3 of CDW10 with 0x8, which
+checks bit 27 instead of bit 31. As a result, the nvmet_req_init trace
+event reports sv=0x0 when the Save bit is set. Use 0x80 to check the
+Save bit.
 
-Firmware may need those bus numbers in the power-up method. On
-Broadwell-era MacBooks (tested on a MacBookPro12,1) the _PS0 method of
-the root port that holds the AHCI SSD (RP06) polls the class code of
-the SSD behind it, until the link is up and the class reads as mass
-storage, for at most one second. AML locates the device below the
-bridge through its secondary bus number, so with that still 0 the class
-never matches, and every resume waits the full second:
+The issue was found by Claude Opus 5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with Claude Sonnet 5.5; I wrote this changelog.
 
-  pcieport 0000:00:1c.5: PM: pci_pm_resume_noirq returned 0 after 1074549=
- usecs
-
-Write the saved bus number register back before powering up a bridge.
-pci_restore_state() then finds it already in place. With this, the root
-port above resumes in about 70 ms, the fixed delay in _PS0.
-
-Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
+Fixes: 8d84f9de69ca ("nvmet: add set feature tracing support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-I've been using this for a while and it's shaving a good second of my
-suspend/resume time. I'm not sure how this affects others of course,
-according to my AI Assistant, who helped me figure this out and solve
-it, stated that this was a _PS0 bug that should be solved, and not a
-macbook 'guard'.
+Tested on mainline 21eda3ea57c5 in arm64 QEMU with KASAN: CDW10
+0x80000007 traced sv=0x0 before and sv=0x80 after.
+A reproducer is available on request.
 
-As I don't follow the list, please be so kind to include me in the CC.
+ drivers/nvme/target/trace.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/pci/pci-driver.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-index 7efe808..e589b1b 100644
---- a/drivers/pci/pci-driver.c
-+++ b/drivers/pci/pci-driver.c
-@@ -609,8 +609,26 @@ static void pci_pm_default_resume(struct pci_dev *pc=
-i_dev)
- 	pci_enable_wake(pci_dev, PCI_D0, false);
- }
-
-+/*
-+ * Firmware power-up methods may access devices below a bridge, which th=
-ey
-+ * find through its bus numbers, so put those back before powering it up=
-.
-+ */
-+static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
-+{
-+	u32 saved, val;
-+
-+	if (pci_dev->hdr_type !=3D PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_sa=
-ved)
-+		return;
-+
-+	saved =3D pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
-+	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
-+	if (val !=3D saved && !PCI_POSSIBLE_ERROR(val))
-+		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
-+}
-+
- static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+diff --git a/drivers/nvme/target/trace.c b/drivers/nvme/target/trace.c
+index 6dbc7036f..5f83825be 100644
+--- a/drivers/nvme/target/trace.c
++++ b/drivers/nvme/target/trace.c
+@@ -54,7 +54,7 @@ static const char *nvmet_trace_admin_set_features(struct trace_seq *p,
  {
-+	pci_pm_restore_busnrs(pci_dev);
- 	pci_pm_power_up_and_verify_state(pci_dev);
- 	pci_restore_state(pci_dev);
- 	pci_pme_restore(pci_dev);
---
-2.56.1
+ 	const char *ret = trace_seq_buffer_ptr(p);
+ 	u8 fid = cdw10[0];
+-	u8 sv = cdw10[3] & 0x8;
++	u8 sv = cdw10[3] & 0x80;
+ 	u32 cdw11 = get_unaligned_le32(cdw10 + 4);
+ 
+ 	trace_seq_printf(p, "fid=0x%x, sv=0x%x, cdw11=0x%x", fid, sv, cdw11);
+-- 
+2.53.0
 
