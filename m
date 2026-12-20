@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792345;
-	b=ctK5r1kzMMup8gaR5q/58G55sf6FV4pzKqohFo5DTXixIUf774Rlg28W1U+w6OYF1MV3
-	 zDaGHts+QRg1s3JecprLAcu1h005mHLkIORXzeFtHhHCnIvFAcDYWIOeWIEGMRAvrvtVt
-	 jXXL7A2AT8hYpLdSPSqonkeIe+/A6DlYWsMKZM6CDLWsIlA/Sn+fTBeKvcB1uWjFtRBAc
-	 /syFK/QbQhO6MMgBi5gqwA4s/gSRTYOxoPcAmj4roaUPXJzeIaNRhnzvx52ykw8Z3lOzO
-	 Ab/GQP9A5Tw+NLWNdHYxF4Uypa9eH0sh+YAiT7QVHPrrLmgJ4wTcqHULqZZgoN7awtg==
+	t=1797792527;
+	b=EvTnvkHiHMej+vCDch4PsV4CPGMmjMtz1YVGIANIWi5c2WuOcP4he9a16lCfxYcER1OP
+	 svbmQiO288DnUmf2AIZNT9p7bFJ0eVygyyEXtl3LWfIwhip24CALq8FOOKZyL+gZE7n5Y
+	 5Z11wqTTueFrEbkVqoubEAMdxz/Bgnmly+gtZHsaa7tSk4oS1sBLxfnwyAnilslv+4vDM
+	 gUVpUZHnO2A+w//cio4IPSHxOm0Ef/e0yVbmeXFQkiE64uL3iOuFUSI6SGB9wWQeyXZgm
+	 daVNb9QorKExJIb+psF7xqvrvA9sWmi2OdPjXuhxv41plKMsM9ek/Z2dySfJOg7p6lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792527;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XgzgRbRzP2VAqfYY1XS/HXAEM7nmBHc7an0LYpGDtN4=;
-	b=NGj5O9iJ+68+X9E9Fg8/LDUgEh2/s0WE5odWHMzula3jxw1k4JTrxrt1kNcwEM32SgTW
-	 zsCXAcW+0MnVczefAzIa0eiWzr1FCf7/KkcMWyJXlp1yKzV/N092hmJhwppIlxCvDlgMN
-	 xFpt0HS8qNALGmVd9kfTPxYRm/xPqGtFzMgrfRxJEpEruVeg4L0+eUQWUzoW3P62qVlzo
-	 LdxyR7vbti0tns3GYUADZF6ni0Noq2gzi7HsURUvW91cpc/4uSljeZqAigJm8N4jAou1w
-	 1nZpM1NeG2SnyH51E0g7XFe/4Fx6VuSm+kysnehvu7oqc3sb6sU7+G03QV04nwhqDcA==
+	bh=zgF7jxTs6YjTKGOAEi6SEZqhsbLRLhfFAs2dKztNnSc=;
+	b=nEV16NRK9alcY1l9QTLwTk/RgwTXpRpkBsb3oZhP6PirHMNkYkVB01dR+JsPNFoHB3ku
+	 /NnxQunjGp4Ebb53AhoJ1FbkBBkmR2x6q1GpFp045HcQb5Hq9uls450dhbHKl0oNKtGyp
+	 kk22Q3IBO96J2S8di5uu8K7C13qD4pfhX492NZmzDXB6HfpDPAAn9/QvPVknSqTZ3v1GZ
+	 pbaO5Angzm+exFm2PIdJwvw2O6rNviZdtBKfMEUB47MBilC+YVCytXV6Bm22fGAkuEXL8
+	 slDl0YjjdymT6XM8NanEhTQiUJrYVzRnw2bZSsWUN7ipiSi07P1isyMe63M261SzRkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUCZl6MJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1hCGUl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D299606A33F;
-	Sun, 20 Dec 2026 18:45:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D14606A337;
+	Sun, 20 Dec 2026 18:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUCZl6MJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33BC81F000DA;
-	Sun, 20 Dec 2026 18:45:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1hCGUl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11D4A1F000D9;
+	Sun, 20 Dec 2026 18:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797792344;
-	bh=XgzgRbRzP2VAqfYY1XS/HXAEM7nmBHc7an0LYpGDtN4=;
+	s=k20260515; t=1797792526;
+	bh=zgF7jxTs6YjTKGOAEi6SEZqhsbLRLhfFAs2dKztNnSc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AUCZl6MJLBWJZ7DuW/nnDZ+J/pBglLJIi8YD4vptsErSLBIbCBm5TlrORjKE+uOs8
-	 PhQTAJ4X9Cq3yJJo5tkXnuLwceToTLzMu79mx8SoZFY1D9gB7BJxFFYpnES5B3CyqI
-	 7w5nVWUVgZOVmqzLr9tE0+jeiTk0xf8Nb/U16LcFWbjSwTqhmK3VCRyl2CqYK0bjW2
-	 BOMYcYU/8890Bg15u4ous0MH1yGEwu2U7vj9j70z+XAJihBUkEkMzzv8UcbkF17CzS
-	 tttdZ3Z1OfpiueRzVE1DSp3GNxiunNY9xsFuBOV7U0cJoF+pMSfChmEX8jeaJ3l0iM
-	 Vwz8Ka/SxjLaA==
-Date: Sun, 20 Dec 2026 19:45:41 +0100
+	b=Jv1hCGUlYN0KTsTL6w6enVn2/a4ao0UIKGNba2/+++cXbCn5w8l5MWNP0QkKd6Gcz
+	 Dgxn5FA53OVxCY9aqZ0GuRmakTFyXZvGqS2r8bJzwGNhrzFVhItX0AjWr3BE2CNhbJ
+	 mXk1v4pragq3BpcuNGHlINqbbcCzsDKh2nx7DSFqyOTzXC06FqxQyWFqWk2sb4yean
+	 nbKEeySHKaVjIw+OK5Dp6RivjFiVK73mQTe32ZDQJOsUYc5I3vwLhKq/CEfOu/SyEg
+	 2DuKzDfnM110Jr9BnJ7X7tRqHu41ka2t7Ei6QbrZKCUJF1FTybv+CMpA/JTnt01YG9
+	 DvX7tBy6iavog==
+Date: Sun, 20 Dec 2026 19:48:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yu-Chun Lin <eleanor.lin@realtek.com>
-Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, tglx@kernel.org, radu@rendec.net, mfd@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, james.tai@realtek.com, 
-	cy.huang@realtek.com, stanley_chang@realtek.com
-Subject: Re: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
- controllers
-Message-ID: <20261220-dazzling-industrious-wasp-c9bcda@quoll>
-References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
- <20261220154408.2351892-2-eleanor.lin@realtek.com>
+To: Richard Leitner <richard.leitner@linux.dev>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Alexander Stein <alexander.stein@ew.tq-group.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Rob Herring <robh@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-media@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Message-ID: <20261220-elated-truthful-hippo-7aeff1@quoll>
+References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+ <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,58 +64,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261220154408.2351892-2-eleanor.lin@realtek.com>
+In-Reply-To: <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
 
-On Sun, Dec 20, 2026 at 11:44:03PM +0800, Yu-Chun Lin wrote:
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - realtek,rtd1319-iso
-> +          - realtek,rtd1319-misc
-> +          - realtek,rtd1319d-iso
-> +          - realtek,rtd1319d-misc
-> +          - realtek,rtd1325-iso
-> +          - realtek,rtd1325-misc
-> +          - realtek,rtd1619b-iso
-> +          - realtek,rtd1619b-misc
-> +          - realtek,rtd1625-iso
-> +          - realtek,rtd1625-isom
-> +          - realtek,rtd1625-misc
-> +      - const: syscon
-> +      - const: simple-mfd
 
-You do not have any children.
+On Thu, 17 Dec 2026 13:20:53 +0100, Richard Leitner wrote:
+> Vision Components MIPI camera modules feature an FPGA-based controller
+> between the module connector and the image sensor. The controller sits
+> on the host I2C bus and forwards I2C transactions addressed to the
+> sensor onto a separate, sensor-facing I2C bus. It also provides the
+> sensor clock, derived from an oscillator on the module, and switches
+> the on-module sensor supplies.
+> 
+> This binding describes this FPGA-based controller as a single, generic
+> compatible. All VC MIPI modules use the same controller with the same
+> register interface regardless of the attached sensor.
+> 
+> This stability "guarantee" is based on information from the vendor and
+> on about a decade of experience with these modules. Differences
+> observed so far come from FPGA bitstream revisions that fix bugs. They
+> do not change the register interface, are not tied to a sensor type and
+> cannot be distinguished by a sensor-specific compatible.
+> 
+> Should a module ever expose an incompatible interface a more specific
+> compatible can be added then.
+> 
+> [...]
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupt-controller: true
-> +
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 4
-> +    description:
-> +      Contains the GIC SPI interrupts mapped to the external interrupt lines.
-
-Why is this flexible?
-
-> +
-> +  '#interrupt-cells':
-> +    enum: [1, 2]
-
-Why is this flexible?
-
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +unevaluatedProperties: false
-
-Why?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
