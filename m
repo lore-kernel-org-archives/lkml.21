@@ -1,60 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.40.151.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785750;
-	b=kcGWgn37bCPDRJijPbBrSaq8l6JhkPREHCS8mUV2HIeR2JQNi9p+0DH+PHVquCQDrabk
-	 Efd2USpyGfsfvwGmOZc10ddNc8WMrlbR+ZLlkBWuvkZiSDC1IlLivlRDVV0Rk3w6eftcA
-	 pODdGY0cS7Sgdp3lotKvhmmDbKFiReBqRF3AvuoLWTooBf60JMGx7MyGzqrFvlxaGirvT
-	 Bcq5F0BAzP1Vdv2W7MDK7lvHCWQ2fd2PhRkrHtUWehzxolrBU/bS4CtNmWjmBK8Gn35n0
-	 53UJOsGSVYnfsj7U0QwEEaTCAe6gpYELDnac9hi3zUZPbeZQf+U/+s5zaJQVOzL9wPA==
+	t=1797785771;
+	b=LqG1eHw+cq3mlC+/zhsS2H55um9uBk+2ykJ6FrSIok1lDmqhsybfP2U6L/yDYgL+eXQ9
+	 kaVgVWbMKzP7PFmIloB33HfF2U4OhcEV6pRU+gEgPwFJdpvbaDXy0SmauoVjm+mmMCa76
+	 AWKyXzszo34+h9Cg18DeaerdX3pQLtYRyHSvs/QomOwmMBLvIYk1mFmA30PuJLwtM3kvI
+	 BP+aAWidC0KlY6m3Cad+X2aflt+PfS1qpYhyxmznJKohaW7VagxF5YBgkcGMiBlU4L/xo
+	 36MWcKZYKdGqhSb8QTzXckoplhUOHRhiVzjHI1Aa+DDILHI9qg3fYxcaOPmtX9leeaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785750;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=cSoHEsUIapX/hGZE4ZlKwIQHX7rHU6DP6yyawi33LKg=;
-	b=BeifPRfhPcnsHZxQynmTSdCa8Ltjlb7Bje8Hx1z4HFXFC8akqANCJ5mkaw/0bDrDVn40
-	 3B+JggGDohE/A/H+oakoe2wlIRIYi/PVKDRPuA07JkMKYlilTocPOAwQOhy/OyKvgOuG5
-	 5Kt/FmZQ7zGSc+1k4e2S/U3rxmlFqzdaAyqzOTMoai11XL03sAX3Qy4d0EeM3fXcxnm8T
-	 pCdz324lcIc65Lw58TTyWdzvVoMlNdKFeYCXh5+Vu8ksVi+FthY3frDZfuOXrf/0Lkyoc
-	 UU4AD3A57/yQ9lAO6qwdL9kNTCCCfzSjWIRuWmcZXX89aKM7BudeEW7DoCCD7BqsAsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785771;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=UjKbSa/QpEQtpoz7JvB9vGp0gvB5hbgkv7zytbCK66I=;
+	b=J3m/MpjkeGcX13M8c9+IA+g8/800CLTwK7/b1vpDJIMmHJ66mDWUet3JTNdAAB0VMKHX
+	 Y/dNp9GppklkMPXvg5rkau81f/6W7l2by+8R12myeYDykKaIXzec9jXCqNxQHYNK70QsE
+	 Of08VtPi3nsOSwXtxTiS4PlxDH3FgcevmpjBUtF8mmFyrc1XkGJCxjwiT+n1MoYkpJtOy
+	 q9s3GVmVyC43ZJEk4BIAbGoqLe2N/277JR3k37+RsTwoK37BTlppFgerGyaF+AlUFGpHx
+	 nzNiOx2SraHqgabavDjPON/PbSUuGFvBcG0/lFnszg8K0qMV9Rr9EhQfbOROyU0c27A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ydc6qr+O;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=ehuk.net;
+	spf=pass smtp.mailfrom=ehuk.net;
+	dkim=pass header.d=ehuk.net header.i=@ehuk.net header.a=rsa-sha256 header.s=default header.b=I87ViUst;
+	arc=none smtp.remote-ip=78.40.151.100
+Received: from james.steelbluetech.co.uk (james.steelbluetech.co.uk [78.40.151.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3363606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3363606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FBC606A31A;
+	Sun, 20 Dec 2026 16:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FBC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ehuk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ehuk.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ydc6qr+O
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=cSoHEsUIapX/hGZE4ZlKwIQHX7rHU6DP6yyawi33LKg=; b=ydc6qr+O3WsqPPbsMahsh/DBo9
-	qqzqJDByMzijzfUKlBbcQ5LqUj54GW06n/mEuGnfazVlsSj94I/PyP32XGEci4GAsKMha0lP+o6V2
-	a7C7zA1AWNjh2lpWxak2Vx0C8qwfy/b2MPxGcFTGHmhmkjxNPheWHY15t8Kp+vGqNq9E=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfKCI-006Gs0-J9; Sun, 20 Dec 2026 17:55:46 +0100
-Date: Sun, 20 Dec 2026 17:55:46 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Cc: Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] ARM: kirkwood: check ioremap() return value and unmap
- cpu_config
-Message-ID: <f1eaa8d4-4382-4c21-8f69-69a82ae9dc46@lunn.ch>
-References: <20261220153828.26048-1-davemadmaxxx@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ehuk.net header.i=@ehuk.net header.a=rsa-sha256 header.s=default header.b=I87ViUst
+Received: from [10.0.5.25] (tv.ehuk.net [10.0.5.25])
+	by james.steelbluetech.co.uk (Postfix) with ESMTP id E0FCBBFC1C;
+	Sun, 20 Dec 2026 16:56:02 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.10.3 james.steelbluetech.co.uk E0FCBBFC1C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ehuk.net; s=default;
+	t=1797785762; bh=UjKbSa/QpEQtpoz7JvB9vGp0gvB5hbgkv7zytbCK66I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=I87ViUstczfGCAcvvYzCEIVwob6EQevCC89XdE+Xyu+Bqm2U6aV8cdJUoZIkPUdDj
+	 B8ZPtZprwAfrB2Er21LQv7p+3AEHgcX6dgN5EE+xuvr09YufGR0NZLmvbxN8ugfLKz
+	 /u6woGm7xLUPYYuf745IdrzkXiep5AgxwemeBtCrWskQ7r1lxyYtAJjeYcKyNz94rI
+	 IFOm8FjaT2yZigdmMb2vm6hp7XVDf3vQNvM2N314EhoMkmUqJhL4G3z9deMtGXjtK5
+	 jbcc59sTf9IosEIXv7uZJhbzAEi5LsA6EiBOzCPfkH/nzpt0/yM6hMbCih8L9y1J0u
+	 qIreV4Crbtc1g==
+Message-ID: <6b76ddcf-e1b2-48c2-8c57-c14df2089b69@ehuk.net>
+Date: Sun, 20 Dec 2026 16:56:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,21 +57,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220153828.26048-1-davemadmaxxx@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: 6.18.69 - ICMP ping often not working
+To: Greg KH <gregkh@linuxfoundation.org>, Athanasius <link@miggy.org>
+Cc: linux-kernel <linux-kernel@vger.kernel.org>, stable@vger.kernel.org,
+ Eric Dumazet <edumazet@google.com>
+References: <ayfMlkuF8_AEwBTu@fysh.org> <ayfTFa3GoLvawX9Q@fysh.org>
+ <ayfmTFw25UJr8kmh@fysh.org> <2026122023-backward-repent-c736@gregkh>
+ <ayf0z1B098KjhKep@fysh.org> <2026122049-raven-hurling-c660@gregkh>
+ <2026122017-jackal-earwig-87f1@gregkh>
+Content-Language: en-GB, es-ES
+From: Eddie Chapman <eddie@ehuk.net>
+In-Reply-To: <2026122017-jackal-earwig-87f1@gregkh>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang
 
-On Sun, Dec 20, 2026 at 03:38:26PM +0000, David Maximiliano Hermitte wrote:
-> In kirkwood_disable_mbus_error_propagation(), ioremap() is not checked
-> for NULL before readl()/writel(), and the mapping is never released with
-> iounmap().
+On 20/12/2026 16:32, Greg KH wrote:
+> On Sun, Dec 20, 2026 at 04:47:16PM +0100, Greg KH wrote:
+>> On Sun, Dec 20, 2026 at 03:31:27PM +0000, Athanasius wrote:
+>>> On Sun, Dec 20, 2026 at 04:25:58PM +0100, Greg KH wrote:
+>>>> On Sun, Dec 20, 2026 at 02:29:32PM +0000, Athanasius wrote:
+>>>>> On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
+>>>>>> On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
+>>>>>>>    I'm not currently subscribed to either list, so please CC.
+>>>>>>>
+>>>>>>>    I rebooted a KVM host and its guests to 6.18.69 this morning.
+>>>>>>>
+>>>>>>>    icinga2, running in one of the guests started complaining it couldn't
+>>>>>>> ping various hosts, both remote and local.   Initially this appeared to
+>>>>>>> only affect ICMPv6, but then IPv4 as also affected.
+>>>>>>
+>>>>>>    Initial testing with 6.18.68 shows the problem is not present.
+>>>>>
+>>>>>    Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
+>>>>>
+>>>>>    NB: Sometimes I got a *single* icmpv6 reply come through at the start
+>>>>> of a ping then nothing more.  Also, the VM I used to quickly smoke test
+>>>>> each bisection (because it's none user facing) occasionally couldn't
+>>>>> ping an RFC 1918 IPv4 address *on itself*.
+>>>>>
+>>>>>    I'm going to run up a modified 6.18.69 without the above patch now to
+>>>>> double-check.
+>>>>
+>>>> If you could verify that a revert of this fixes the issue, please let us
+>>>> know.
+>>>>
+>>>> I swore I saw another report of this, but can't find it anywhere...
+>>>
+>>>    Yes, reverting:
+>>>
+>>> 	613a9d413557bbd88e6d0e8895c9a33a2f256e25 (dependency of)
+>>> 	71b18200f1937d4f69c3a4b17466fe5fb5b12f58
+>>>
+>>> has resulted in a working kernel.
+>>
+>>
+>> Odd git ids, don't know where they came from, but I can get the right
+>> ones...
+>>
+>>>    Presumably something about this change affects virtio network devices,
+>>> not just tun.  One of the VMs has some tun devices, but it's not the one
+>>> I originally saw the issue on.
+>>
+>> ok, let me do some reverts and push out an update, thanks for the
+>> report.
 > 
-> Return early with WARN_ON() if ioremap() fails, and call iounmap() after
-> updating the register.
+> Now released 6.18.70 with these reverted, thanks for the testing and
+> letting us know.
+> 
+> greg k-h
 
-As the comment above this code says, if this fails the system is
-likely to be dead in the near future. So in practice, this never
-fails, otherwise there would of been reports of problems in the last
-17 years since the code was added.
+Greg, I think the other report you saw somewhere but couldn't locate 
+might be this regression report sent to the stable list yesterday:
 
-   Andrew
+From: Daniel Suchy <danny@danysek.cz>
+Subject: [REGRESSION] Linux 6.18.69: ICMP/ICMPv6 RAW socket receive broken
+Date: Sat, 19 Dec 2026 19:47:23 +0100
+Message-ID: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
+
+The regression can be fixed by applying prerequisite upstream commit 
+734ea7e324ad1cee2a21f909f756b5e2d903a224. I tested this yesterday myself 
+by applying that on top of 6.18.69 and updated two physical kvm host 
+servers with it very early this morning. No problems observed so far.
+
+I see Eric replied on that thread with a backport a short time ago.
+
+Of course reverting as you've done in 6.18.70 also resolves it.
+
+Eddie
