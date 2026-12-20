@@ -1,97 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768509;
-	b=tJocepT5eV71eDdMpMWdAcSRGjbsCbGoKYiOA9MDY+FWAeVm/v0fdUAqgKMQOqtR9N4s
-	 qyIzZ8S5QoOY6c2bZjN1pn8kElOqW0BvsMU6tCPOvlS36qOkqqElY8GuuZC7SnERt6FZw
-	 CPvxtrT121zOFuMF8kztP+IRQbAcVaC06TSdy5OvzHvY4YeV8xv4q0K/bqg6K9K3SS/1N
-	 oDXMjAjOvwHVXVgwB240NIt1WaS30BNPZnj7Gr4ZgnXOiL7dDdgmNgD1barFGwddm58tr
-	 b2Yk1PdoQBMdFIrAoG0u270ONf/bzgZzJeUReFML5n3uOHG0GSa2HR4INBeXPk9Vd4g==
+	t=1797768579;
+	b=ahULRA9z9Yh+utT9p/dlS77hGfUjs/Mz7OKLvm7gHzJJDxa59kJ4sJVPzm1WkgC2dglx
+	 e+JEui0F9emXqzbeP82Nmm0VwjLCl+waj9BeV8lOmEuZwUBGAGk65P7gNjiIPwzvIabjk
+	 UVC5KQbzoOzOrSWGZRLyUlT0SicFK0Dz5C1xyKJo++L+FNNqyO26fAbx3hCob3cGtDqME
+	 0aDUhVqgDP0D/LEk8DGQsziE282dWM42c6T4XAACJtvkocMT1MZ8QqWQeRsncWrQgg6t+
+	 /QxR6CLcAQRSfjsZex+dhae0p5VGVB2DqqL/Flx2apkJy+zre44xZ6b014/QLKO/1Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768509;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
-	b=31wQ+907vMgbMcE4Ze8cJzb5FfQAoiunop3x9CgQFgMLEETEk9+Dc7p6IinU+9lrSQUB
-	 hAfufnSugx7CfmnN8zKUTtJMaBMO4NMSFv1N5qpF2V8mo/n71aPzzA9mpzIULtu0JKV38
-	 RKNMjfQmf2PnEg99UryfDe8MIodwGNFCYhPgv4p0YfMUmkG9QRUimXVAzi76viLvVnRW8
-	 dg6ICvtnwRtwtZ8ORXKoZCgMKHbpF7a3u6Ov1BheirRvIaFs9TdYZ+ac2c8zbzZigaS93
-	 /6yHKYiREhkJ1uLpVpbFaNRKMSnHRCm0A9zyr3Qo0y9lf+nQIUIO9COuId0VHBnLnpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768579;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=QJeDmNSRTYyQ86kxXocitCqHgcZJo4GxbdA6jblgr4c=;
+	b=AOtoEjzAfcK8duQN2bkf0LWHYn4ORUacr0FN9rS6T8U7hGaPYo2y8NmU3FkgEujSr0oe
+	 dYds0CkxFIbLMwQrPpqYh1KxdH2EeFwmhUARn3qDqatM7sIY62qgRPA955pJjDq3qmNKi
+	 7s50+NY//5FCnmFGE+sBo431hUrd2adcAE+0k+uZetVSqO9ihlTcWf2Q/GBUjQRlDsTVA
+	 UPFaeDzkO5sq1jyIfhOyg7vlAyFU0BQ6E1eguzKWxZHUTbXB+uHuk1LIyEIVovr+8tGY2
+	 nzq1J+ngX76fzmKALC9r+1oQCVmpjB+W80CHOo2dYrX+Yb2tH98Lhq7CbjF4mloeb4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Y/fntSpv";
-	arc=none smtp.remote-ip=91.218.175.19
-Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=yoxcu.de;
+	spf=pass smtp.mailfrom=yoxcu.de;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=DN0+1eXt;
+	arc=none smtp.remote-ip=194.36.144.171
+Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F81606A337
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F81606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D12606A31A;
+	Sun, 20 Dec 2026 12:09:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y/fntSpv
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797768506; v=1; x=1798373306;
- b=Y/fntSpviE0G2npEvkz6IvgLcI0EW3XIpr5ek2n2Y3tXqNowECkVIjTMjjUeUrFmDZbOCLaP
- ZvpNXVaVwdDF1PzbrKuyd1uv7eyOS8t9z4gLet6is+YhOT6+2Uxwvtb51F+hyuzkHX4uiVWEgps
- KjbX4Tv63ZrRKAFTa6PYOiPI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 16292085af560b36;
-	Sun, 20 Dec 2026 12:08:26 +0000
-X-Mizu-Trace-ID: 16292085af560b36
-X-Migadu-Flow: FLOW_OUT
-From: Igor Korotin <igor.korotin@linux.dev>
-To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Liam R. Howlett <liam@infradead.org>,
- Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Christian Brauner <brauner@kernel.org>, Rafael J. Wysocki <rafael@kernel.org>,
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>,
- Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
- Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Krzysztof Wilczyński <kwilczynski@kernel.org>,
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
- Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas Hellström <thomas.hellstrom@linux.intel.com>,
- Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian König <christian.koenig@amd.com>, Dave Jiang <dave.jiang@intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>,
- Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Markus Probst <markus.probst@posteo.de>
-Cc: Philipp Stanner <phasta@kernel.org>, Oliver Mangold <oliver.mangold@pm.me>,
- Uwe Kleine-König <ukleinek@kernel.org>,
- Benoît du Garreau <benoit@dugarreau.fr>, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, driver-core@lists.linux.dev,
- linux-block@vger.kernel.org, linux-security-module@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-serial@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>
-Subject: Re: [PATCH v24 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-In-Reply-To: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
-References: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
-Message-ID: <1797768503027.bb394381555b4b47b1a5e480fb8a908f@linux.dev>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=DN0+1eXt
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0B04E1D87D4F;
+	Sun, 20 Dec 2026 13:09:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
+	t=1797768577; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=QJeDmNSRTYyQ86kxXocitCqHgcZJo4GxbdA6jblgr4c=;
+	b=DN0+1eXtxZVHvldodCUewA7SULAhCw3suU50YMVgyOld7vd0M3ESiPAcp4YGtGOC0TdzqK
+	IOJv5cGu1tsTsTIPCQ8Vi+vxsojyLdjz7ur+pfQiJoRSsSvzVjpxmkgLZj2sPcxl1nZgAP
+	q/EZtFmFwD+PvVTy87Xx9i2Zqog5SNBAxOfKOOzmV9ECWF0d/DXJ77XSj20uS1T4ok+o01
+	0/egNjWtBZz1SWXAewn0qcz2uFs88F7RjSng5WpQ5GbmCduDUz3w5Z2ZsP0ZQWLmS5xMPT
+	KdzVquGdSSuJ3gkGMtaBPItJimRAs53l4O5wYQzSqgaU0cWInXLkrMTJo5YR9A==
+From: Michael Auer <mick@yoxcu.de>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Georgi Djakov <djakov@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mike Tipton <mike.tipton@oss.qualcomm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] interconnect: qcom: bcm-voter: Clear the ALC vote left by the bootloader
+Date: Sun, 20 Dec 2026 13:09:31 +0100
+Message-ID: <20261220120933.2488113-1-mick@yoxcu.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261123210146.1465862-1-mick@yoxcu.de>
+References: <20261120122152.198114-1-mick@yoxcu.de> <6e30e65c-3fa7-409c-90da-2740f7bf0a24@yoxcu.de> <b11d2e6b-8802-4450-8eb1-7984034d5c4e@oss.qualcomm.com> <20261123210146.1465862-1-mick@yoxcu.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,10 +69,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 12:08:26 +0000
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-For i2c:
+Hi Konrad,
 
-Acked-by: Igor Korotin <igor.korotin@linux.dev>
+Gentle ping on the question in my last mail: is the active-only (12, 0)
+plus sleep (0, 0) rpmh_write() variant what you had in mind? If so, I
+will send it as v3.
 
-Igor
+My phone has been running that variant since 11-23 without problems.
+
+Thanks,
+Michael
