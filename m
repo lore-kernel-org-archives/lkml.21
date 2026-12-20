@@ -1,55 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806941;
-	b=Tdxf3ilQPT4Xz+dn68x71G1YDBS/RgSHQj1sI+kLdyk5Up1BKTxgKCEaU35hZWAXwt4z
-	 tsIj5qv7JEReWsFTixQW85UbKHmQLLUrHGlcsxCj85g55oQepwvAC/tNGA5VJfGFQXlM/
-	 kHosx0lQtgSFnEPs4K90xYpj5b2amy5qxpa5hwxaWTQyk6QsY2/GB00b7oMP7qnJ0oLDL
-	 ubwrsYkDs7oKRZ8IXZwAtdAmtNfJ9BBnvPjH4qzjfxk4ioWPSEwsFIMo+8CRQa3h+4efi
-	 m0meykYZQJHv1XY4TbRCAUNDg4OEP7Qmc0Yn5uPWmFwO74xXN9lvTPe1H5XRDdiw2Ew==
+	t=1797806994;
+	b=SGEk+OvPQSnjRQ+VDjeRq+qIXau9asaKD/jmQHNc9LNAr35g7LURs9D4klpH5x02zob0
+	 e5q3BXx0VY+oZn7V9i5Z/Vev/CPPx5IG80yCykExFJxOFJ+FdyE7d854RRLfPtlXX6Wyx
+	 HijBJ+mn24u7VO085nEbrTgFeEVvEvP2SAz7hldqhIda0ECzR1b6sxmXnpn/qRK1TqxTS
+	 9fvsE5JSua5vNIHYFoqtIK+CS7Pb6BD9k7664v4qlNrGCJ/LjDaELp3IRqXSZUhV6ZNct
+	 t1tFaeLiwJqSjTnUrUD5E8r4KzhZJbP4YNVoUYX5qvOymqPC7MkXqdAipycdXafuXnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806941;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hHwMacgKJVjeNesVJ5bjOyktIWUDOnX/2fP+h9e7CMg=;
-	b=k4+uSqIjaLgWCfPuh5Aaa7zJOdfeDsVlocXM1KkHjqpFtVMbgdIUHcIz/lYttCdSRsQy
-	 aLbnOVyFMmhggZYEl8DZZg3i9sjGy6nvWolieEku9v2DovUgyVHaC05jDbSyaXoR0K8/I
-	 DKIdB0AoJDoIs7RsPx7UbAFWo0zGMkSkGjTzgcWPH8nCk+CMcf1xi1Fi5uEogjtW6p+1c
-	 wiTBo7//ZQ967UJa6UyAh7Wml9/SHVJgeLhAP/YqouukFCSZC490NEcLyIFeQpSy/UVzA
-	 UDmcUavd78tgDU0w0a0QpDJU7F4sxyUdpRo5Q/NnLVQvA32RkwdkptvftfmAnDwEscw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806994;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
+	b=cQJ7qvTProfPsDTkhu+Efaui8Y1xFp1DkZkaqeq2GmrccwW+TL9KWy7RK4nUtQ8BnXFG
+	 VtCbTDet03e9K973o16f1lT7cm9rAAG6uWRFmEobbcFAkE57AaWSEJf4g1qgS3RKmFiQ9
+	 mPhe3ajSk6rHh0oBDyiuYSwqDeyzvNUrz+EZ2BHIfpAFGvYnfLkd7qeOAr+/En7XkD3Nw
+	 SD3ouaWYQaWy1pwvM0gPoiaFTmUcGDiDdvosVMkOSYVNeofCImYTIBnzY1lc9U3Yrnie+
+	 qdA1TbaD5AQZjrdFBzciKYwqUjRTJyeUKO3VggOLwuTjxaocUlpdE8M7VHaZBUhHINQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MpFD94;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66493606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80626606A31A;
+	Sun, 20 Dec 2026 22:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MpFD94
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C1C1F000DE
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:49:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2881F000D9;
+	Sun, 20 Dec 2026 22:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806941;
-	bh=hHwMacgKJVjeNesVJ5bjOyktIWUDOnX/2fP+h9e7CMg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=j1MpFD948CR+89UXw4GtUBoLFGedxsCN27/8HOt/BQUaHWwBBBPvNcQrjZaWkUxtJ
-	 5r9zeN3WqA6CbhDraIVesGTNOkb17UjkrJghmAo7nXSzN6TW/snbxdqKDkoa9+hMl6
-	 e4kzZYvMmPDWlLMxDLE+7EHKnrjXjiffTgQyBoKbKWz6uOMSHK4vIgpjrJIVuPwm9V
-	 uxM2vHKPOtpPUFYe8XKDF3agZapUiL1nc/qP0MYf/j1s99zwqhYjtm6ZtHJQJ1tpnI
-	 6GDbnKEcfixGrs5L+4STkppqhRHrSFuqTPfIGK9VdPLYvVZ9R0QdpZ96ub/UyAGsLp
-	 wgDF+jUuXpRbA==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-9524f0aecfdso155280785a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:49:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHywNcG9DMUDfMN1yuimwg4+DaHjlkKgaqvFm28lPAQjYSMw14yA9R1K/O8PzxrYIR4srtLeM2qRe1nULU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpBMLFDh/KERJcnQyWmHpBItc9vv2BCn275C3vT+6iWgxQcKYW
-	1CIuwg+fiXdzewrhYpYi8OhtLe775+A/cuC1j7j/TyMJli2FQelrUGxQ7En2gVlDylySc0//noe
-	+a4ZltFVwBB2cE0EAssjFMKCZK+tqzHA=
-X-Received: by 2002:a05:620a:2a09:b0:93e:6c4f:bdf1 with SMTP id
- af79cd13be357-951dc72b435mr1032530985a.17.1797806940401; Sun, 20 Dec 2026
- 14:49:00 -0800 (PST)
+	s=k20260515; t=1797806994;
+	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d+kWM5UvSXcuZv1YJ9+E+maKjRcwyd3WA1rIVDRJvsGsirioieGECvsAwi79iXPDX
+	 MKpIoLJl5MWvMzPdGyyNnkxTCMpMFysNMUACfgEoFfp1uGjHCwPzw/otXKxm73Mqxc
+	 X54rr61FdHqfyxo4tHFk5nnE1k0Kdu7i29GqbXJZtOK4CGhXiFDb66aPU5TSqZqwoD
+	 fLOwMKQ9HBx2zb9MMD2L32dIXLmVQwQMvIV6tgKnYBv9/x+1EWvRr8lEx2Dl1BU4L+
+	 Ah+T7m58i4apOjP4iw49aDE1DV1TO4ItIWJK7T8zCUcQ5a3ktDyUTgSCHuOuMq+US4
+	 uHkrG2+GUTDHw==
+Date: Sun, 20 Dec 2026 14:49:52 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Theodore Ts'o
+ <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Vlastimil Babka <vbabka@kernel.org>,
+ workflows@vger.kernel.org, ksummit@lists.linux.dev,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton
+ <akpm@linux-foundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Mauro Carvalho Chehab
+ <mchehab+huawei@kernel.org>, Leon Romanovsky <leon@kernel.org>, Konstantin
+ Ryabitsev <konstantin@linuxfoundation.org>, Thorsten Leemhuis
+ <linux@leemhuis.info>, "Michael S. Tsirkin" <mst@redhat.com>, Kees Cook
+ <kees@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
+ <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Alexei Starovoitov
+ <alexei.starovoitov@gmail.com>, Julia Lawall <julia.lawall@inria.fr>, SJ
+ Park <sj@kernel.org>, Bradley Morgan <brads@mainlining.org>
+Subject: Re: [GIT PULL] Agent skills for v7.5
+Message-ID: <20261220144952.7355ed03@kernel.org>
+In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
+References: <20261211042531.621264-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,62 +73,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220064108.9457-1-wujianyue000@gmail.com>
-In-Reply-To: <20261220064108.9457-1-wujianyue000@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Mon, 21 Dec 2026 06:48:48 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-X-Gm-Features: Aa3M54q6TuXw9dKnLW5eRhRPjznLdQ7LS30hVfB_1xivtdwgr_7rzrz8axFWQ20
-Message-ID: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-To: Jianyue Wu <wujianyue000@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.com>=
- wrote:
->
-> Attempting to hibernate a system with an active swapfile on a network
-> filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-> dereference.
->
-> Network-backed swapfiles have no underlying block device, so
-> claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-> __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-> SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-> kernel, automatic hibernation crashes in find_first_swap() and
-> SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-> the NFS swapfile precedes a valid block swap device:
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000034
->   RIP: 0010:find_first_swap+0x64/0x80
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000034
->   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
->
-> Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helpers.
-> Regular swapfiles on block-backed filesystems remain eligible because
-> their sis->bdev is non-NULL.
->
-> Verified with an in-kernel loopback NFSv4 swapfile:
-> - NFS swapfile only: automatic test_resume returns -ENODEV without oops.
-> - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
->   /dev/vda, and automatic test_resume skips the NFS swapfile and complete=
-s
->   snapshot write and restore on /dev/vda.
->
-> Fixes: 21bd900572f3 ("mm: split swap_type_of")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-> ---
+On Thu, 10 Dec 2026 23:25:31 -0500 Sasha Levin wrote:
+> Add agents/ as a home for skills for coding assistants. Skills use the
+> Agent Skills format: one directory per skill with a SKILL.md entry point.
+> Each one points at the process documentation that covers its task and adds
+> only what assistants tend to get wrong.
+> 
+>  - find-fixes determines the Fixes tag of a bug fix, and returns no tag
+>    when the origin of the bug cannot be established
+>  - stable-tag decides whether a fix goes to stable and which releases it
+>    should reach
+>  - find-siblings looks for the same bug elsewhere in the tree, with
+>    Coccinelle when it is available, and reports the sites it finds
+>  - commit-message writes or reviews commit messages, cover letters and
+>    pull request text, keeping them short
+>  - writing-kunit-tests, from Ted Ts'o, designs, writes, verifies and
+>    reviews KUnit tests
+> 
+> coding-assistants.rst lists the skills, and its bug-fix procedure uses the
+> first four. Those four only inspect and report: they do not change files,
+> create commits or tags, or send mail.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+Is there any guidance on what should end up in the "skill" files
+and what is the sensitivity to different models here?
+The first two things you're adding (fixes and stable) most models
+get right (or should I say on a quick read on what you're adding 
+I don't think it will make much difference in cases they get wrong).
 
-I'm also curious what would happen if the hibernation device were
-zram, which is a block device but not persistent storage.
+For code review (sashiko, review prompts) we seem to periodically
+revisit the topic of models getting better and the written down
+instructions becoming noise / waste of input tokens.
+
+Is it reasonable to have some benchmarks to check which content
+matters and whether it still matters as training ingests
+all our rants?
