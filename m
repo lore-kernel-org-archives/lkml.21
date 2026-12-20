@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762181;
-	b=4j04mcWf+JhndnjhPjamDcxTmII+5Fqbw0POgbNR1L7ZAqFEI2q6SKVvXYAfXM2JwskN
-	 xUPpxXvASlpz86WIl2M9zXkaFvfro6Ig92av73YaLLmh8iy2oNrxmCf2kODuv20IYvwfd
-	 SKg5xaJDBqA6oo1T2V+TXmrHRhkLgD2eMLmfCVxSf9jTThL8GrZxhmB3xr6dtIJer+Dbt
-	 l6KgP+D0Sn4MOSSOPgzuSVZpQv5mJGvigwh1vU0UqXAZGhIGMKW9W14/MG3Bkbb+j2y4D
-	 P9Z6DsRC6eRcIzgIheHgeH6MShJaYrUtfbKpByka5dVWdPg0LfhSnd+HOYfVxtqEDTQ==
+	t=1797762237;
+	b=oML+RejYrhJhrcW9G1kAf98o7O3AM/ks/IkWPJJIxyLUT3ZcUNbuJKVUXQF+5gZzpEEJ
+	 jNjIqcs/UMZWhQFG78d8LsTYz/L6sJNmRFvBRIZvtbVWHdYkKOCFvbV6oKsGPPuTwhC10
+	 oB0IYLDUsgZpYi9kH5RFZ66AvGadYs3rupaknzM5zKMsf0MObPvKB3RBCgo2J+m3jlKPr
+	 jQf/3gG7WnU+6hiYF+J9DBQdEGPYC57iHjHfsnWhjDrHowLuyRKqvWszpcHUJDJxjLmaf
+	 isewc4X4RhsvOfAeIQUO0n32tD76bWe7XODjVVCGusHOQ/RljQOA/uwiQmbTswAdnTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762181;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rTwgn+1nUTRu4pT9akXFCbc03mnMTv+PCk/1X34i+Y0=;
-	b=y26VnBvHtPhsLdDnByzfNWQOU+OobSlyIvffAfWSZzrhmm4i0VF/PKB6XguIedlMPy8T
-	 E2r4aKNYaZvmUzuUu8HlyiLv0wsrmxS47+qbbawHw7y+ofzRC2dy+a5iAs0MlsSI1bxTf
-	 2LoMXwsQcFPcFn0KTPGUL7hr7hIeDI6ZBNPKY/e+ZCCvA+wBHbvBZ0ViRvw/n28awndDf
-	 NDYWTCPb6dA0ffr7mZk6go5Iw4lQkZglL5tScCZEJnodO8p1I4eF9+gr8JnSVInLyNbnc
-	 lhqEbRcQh8Ih1ZalQZ98r6TE9gZTOP1UZf86TEG7dNpz1ySJnrmxI+qsHWEW3/lhJew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762237;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=y+9xirmAHfWtyyojCwiu/DEWz4lABShiPacNX+XpvnE=;
+	b=cMgJoKI6lCYnxKEZAcGKPi95VYY6bkkgTZFbPNeUVGiS3gcndtGM/Opc8jxhSzLB7lnD
+	 aUuE4fimgxaZtjpAUKpZ2lGz0zMs8qmSS53cnOqCDZZstvmTCxXNH4LDg8kKtlkPy1BqO
+	 Gul0I1TS+AK9iFx39YC20BXYM5/4NqmVYgFjkNL0bhe5hIEH1emN45popsaIY2zLOS1C4
+	 M9JMTKbIgvlObsbwLKwHbDIwzKx84cl/1zgyAKRRw9497XmSiFpFb5NEFW0vlRXbO34NJ
+	 JptzSJerGdiHqNB0gzo7rXVZXKR1IcWKjr3ivaU+tjhs2e/eTNtzc6jQREOSX7njTkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=SoitQekr;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Bz6RsRmO;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A27606A31A;
-	Sun, 20 Dec 2026 10:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A27606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8F1606A31A;
+	Sun, 20 Dec 2026 10:23:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D8F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=SoitQekr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797762287;
-	bh=rTwgn+1nUTRu4pT9akXFCbc03mnMTv+PCk/1X34i+Y0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SoitQekratTr2J5LrzvMdysRj8pn6v1rGwtOXJJaXaNMcfqNiGlqqtp3QAwZYql5R
-	 DVltI8Oh7F2UPi4H5MDhqExiwXT+3cG8P2ZvitbXm6/c7h9gWANCbehCat1Nmo786V
-	 Gminy6s9lBSIZPb7vlz4qqvqHDARh88SwE4o7coJ9lNcVa1oAN//3rWOgOatT9P7Im
-	 /3aEe0amE3g4FWLsc2kPRbnTww9kmF04cyQiMVKNGCl6y3IHfZYdvHEA9i+MhXLqWX
-	 5caicl7C8MD2vv+NwKcQItOJBeGrdlQYeyixSvpepLxaYKBoRtAEbiEMYfJEq6yyll
-	 ocFs8vAHJaUFg==
-From: Jelly Jia <Jelly.Jia@cixtech.com>
-To: jperlow@gmail.com
-Cc: vkoul@kernel.org,
-	Frank.Li@kernel.org,
-	robin.murphy@arm.com,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 00/15] dmaengine: arm-dma350: Add slave support and Sky1 integration
-Date: Sun, 20 Dec 2026 18:22:44 +0800
-Message-ID: <20261220102244.3010807-1-Jelly.Jia@cixtech.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216022833.40099-1-jperlow@gmail.com>
-References: <20261214105632.1938335-1-jelly.jia@cixtech.com> <20261216022833.40099-1-jperlow@gmail.com>
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Bz6RsRmO
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7190e21a6;
+	Sun, 20 Dec 2026 18:23:47 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Brad Warrum <bwarrum@linux.ibm.com>,
+	Ritu Agarwal <rituagar@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Steven Royer <seroyer@linux.vnet.ibm.com>,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] misc: ibmvmc: Copy user data before acquiring hmc->lock in ibmvmc_write()
+Date: Sun, 20 Dec 2026 19:23:45 +0900
+Message-Id: <20261220102345.4081305-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,31 +59,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa292fa9d7a03a1kunm60a2fe8dab92f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUhCVklMSx9MT0pOHhhJQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Bz6RsRmOHNKOs2CuUk6BQoOLoEKvmqgtvh78lpKXw8iubTvOHjcYGgauMzT1PW7vrPJuguHAAyLGjnNnPuUuXjTaohBS13TbA7U8a5OwxzR+rre15uYW6/Ey7SEjQJdFfRttxkXjourCxQmUdGFpR2WAdTyNzkS3OkWjvLOPuBM=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=y+9xirmAHfWtyyojCwiu/DEWz4lABShiPacNX+XpvnE=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Jason,
+ibmvmc_write() acquires hmc->lock with spin_lock_irqsave() and then
+calls copy_from_user() while holding the spinlock with interrupts
+disabled. Because copy_from_user() may page-fault and sleep, calling it
+in atomic context is invalid and triggers a sleeping-in-atomic bug.
 
-Thanks for trying the series on your Orion O6 and for following our
-upstream work.
+Dropping hmc->lock around a copy directly into vmc_buffer->real_addr_local
+would risk a use-after-free if a concurrent HMC reset frees the DMA
+buffers under hmc->lock. Instead, validate the write size against
+ibmvmc.max_mtu (bounded by MAX_MTU, 16 KiB) and copy the user payload
+into a temporary staging buffer with memdup_user() before acquiring
+hmc->lock, then memcpy() into vmc_buffer->real_addr_local under the
+lock and free the staging buffer after unlocking.
 
-The current series targets Device Tree platforms. ACPI support is not
-currently planned, so the lack of binding to the ACPI-enumerated devices
-on your O6 is expected.
+An LLM assisted with this patch. Our static analysis tool flagged this
+issue.
 
-Regarding the DMA address windows, the earlier DTS patches describe the
-DMA-visible RAM and peripheral address ranges using dma-ranges on the
-parent bus:
+Compile-tested only (ARCH=powerpc pseries_defconfig + CONFIG_IBMVMC=m
+W=1 build of drivers/misc/ibmvmc.o with Clang 21.1.8, zero warnings);
+runtime behavior was not tested.
 
-- Sky1 FCH DMA-350 DTS patch:
-  https://lore.kernel.org/all/20261106013453.1134239-6-Jelly.Jia@cixtech.com/
-- Sky1 AUDSS DMA-350 DTS patch:
-  https://lore.kernel.org/all/20261106013520.1134450-6-Jelly.Jia@cixtech.com/
+Fixes: 0eca353e7ae7 ("misc: IBM Virtual Management Channel Driver (VMC)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ drivers/misc/ibmvmc.c | 51 +++++++++++++++++++++++++------------------
+ 1 file changed, 30 insertions(+), 21 deletions(-)
 
-These provide references for the address translations, but do not provide
-ACPI support for the O6.
+diff --git a/drivers/misc/ibmvmc.c b/drivers/misc/ibmvmc.c
+index d03aeb8dea8fd..d35c0342f1fa3 100644
+--- a/drivers/misc/ibmvmc.c
++++ b/drivers/misc/ibmvmc.c
+@@ -1036,7 +1036,7 @@ static unsigned int ibmvmc_poll(struct file *file, poll_table *wait)
+  *	0 - Success
+  *	Non-zero - Failure
+  */
+-static ssize_t ibmvmc_write(struct file *file, const char *buffer,
++static ssize_t ibmvmc_write(struct file *file, const char __user *buffer,
+ 			    size_t count, loff_t *ppos)
+ {
+ 	struct inode *inode;
+@@ -1044,12 +1044,9 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
+ 	struct ibmvmc_file_session *session;
+ 	struct crq_server_adapter *adapter;
+ 	struct ibmvmc_hmc *hmc;
+-	unsigned char *buf;
+ 	unsigned long flags;
+-	size_t bytes;
+-	const char *p = buffer;
+-	size_t c = count;
+-	int ret = 0;
++	void *kbuf = NULL;
++	ssize_t ret = 0;
+ 
+ 	session = file->private_data;
+ 	if (!session)
+@@ -1059,6 +1056,22 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
+ 	if (!hmc)
+ 		return -EIO;
+ 
++	if (count > READ_ONCE(ibmvmc.max_mtu)) {
++		spin_lock_irqsave(&hmc->lock, flags);
++		if (hmc->state != ibmhmc_state_free && hmc->adapter)
++			dev_warn(hmc->adapter->dev,
++				 "invalid buffer size 0x%lx\n",
++				 (unsigned long)count);
++		spin_unlock_irqrestore(&hmc->lock, flags);
++		return -EIO;
++	}
++
++	if (count > 0) {
++		kbuf = memdup_user(buffer, count);
++		if (IS_ERR(kbuf))
++			return PTR_ERR(kbuf);
++	}
++
+ 	spin_lock_irqsave(&hmc->lock, flags);
+ 	if (hmc->state == ibmhmc_state_free) {
+ 		/* HMC connection is not valid (possibly was reset under us). */
+@@ -1107,22 +1120,17 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
+ 		ret = -EIO;
+ 		goto out;
+ 	}
+-	buf = vmc_buffer->real_addr_local;
+-
+-	while (c > 0) {
+-		bytes = min_t(size_t, c, vmc_buffer->size);
+-
+-		bytes -= copy_from_user(buf, p, bytes);
+-		if (!bytes) {
+-			ret = -EFAULT;
+-			goto out;
+-		}
+-		c -= bytes;
+-		p += bytes;
++	if (count > vmc_buffer->size) {
++		dev_warn(adapter->dev, "invalid buffer size 0x%lx\n",
++			 (unsigned long)count);
++		ret = -EIO;
++		goto out;
+ 	}
+-	if (p == buffer)
++	if (!count)
+ 		goto out;
+ 
++	memcpy(vmc_buffer->real_addr_local, kbuf, count);
++
+ 	inode = file_inode(file);
+ 	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	mark_inode_dirty(inode);
+@@ -1135,12 +1143,13 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
+ 		goto out;
+ 	}
+ 	vmc_buffer = NULL;
+-	ret = p - buffer;
++	ret = count;
+  out:
+ 	if (vmc_buffer)
+ 		vmc_buffer->free = 1;
+ 	spin_unlock_irqrestore(&hmc->lock, flags);
+-	return (ssize_t)(ret);
++	kfree(kbuf);
++	return ret;
+ }
+ 
+ /**
+-- 
+2.34.1
 
-Thanks again for your interest and feedback.
-
-Best regards,
-Jelly
