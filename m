@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797761557;
-	b=hjn0b6kxjBoiu0XA5nkn0nr8lDwiK2Dj+ow/DNlIyiDW35oE2xFjNbt7m6G2Z4hA1opw
-	 fUQPAE7Z/CW6JlrZrfji2uzozSeq2zq6918e5oA6DGYWYKojxk3RReQX4hPtZIGUUmuqC
-	 Z0aCc/3sGgi/IA11uSwEGqWg5wsJUzp/s0iqqwW1DtjCKkvkZNa7GY2J9vrIL8OWk4w3w
-	 DOX1MDPex6q/ErZvTB3d8CGt4900JAHMmV5bsUNYa1FwiagWDHS1+PkK7UhKyLng2psYp
-	 VGEJ3hAPbnW85I5hlCQ7n8UzhI2xY+pE4akFgjay1terNUvOn79Yy2UUWJ5V9AtBijA==
+	b=05XECTWKAhMqn45Z1fdzkpGv+fFYhMAHOTP162+5X1WLrOqDk/0yXRsRGd5Kegh6tXBr
+	 XSgOojm2yboG/95Zz4VrlgyMW1CMPpIIspeC6Ndjg6Gj3F1lZkmuX3IGTQqxCsoYbp7R5
+	 gwrWTD2YtjlvVS2LnYC06m+0ea23yNhQgym8LszRAbl+8Z7u1RGdWrlrL2rJp5wXNw1cZ
+	 rwHx5LMdpi/RJ6ikUedSNhzpFa5yLSq3uYxEKMtpQczaW/f1BxsJvKpu1rFl9hg/C4+ZS
+	 5FE+E3GHJ9jt3dNNG+vbFGy/yotZ/37wHVXYr/nhiffjWKbBkoYVDVZ+JJUXt5m6XHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797761557;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MDc5LcoAXo8R/paORCiix3Qxd9d0xTWiiYmmYw2PmPs=;
-	b=FBxpvXcSFxRcLLcBqAP+B3Cnfe+2kXBCaNalU5OF4Z9HDKQNucJWMxLN6zHTPb3u3OIi
-	 TGjVf4us8qSCn5ZWmvVK42ABRONE7lnEqZBQmF3LGSmGz3MhA0ehGLKauBT9UTT3gHL/Q
-	 0R2vZPP+bc7+9Wj7fmEO2bdAiX9/e+474JqCIKfaAVONspKWKzwyuuLFiBv4li1L/D5dN
-	 cYRLvYO3m7GrWo2Wuqdx1H2P7JAxARZWDQE1DqVcnN27KAbWvNcXyyT6QdhSwCksUYxgE
-	 HIvtRs9UVgqqRenMtUTAHOZIK0IlDRMNqH7484+3bj1P6SCMo4h9RLag+hl/S9vhEPg==
+	bh=4xXqSz7HSQZE42mNi/xHHL8YDUdSM/YMilP+s043VU8=;
+	b=no94Gwg545ImKCemiU4X3PzDaXSRy42xn1BSoq7ymmFGBszrZrRsSwFltlso/xGfA7FB
+	 IkoLfEJLAE3qNyTTnoCs3+S6PbIcws6tahihRX1GLXXzRAREQxfMXphWNPj48teV+FKAg
+	 v6NJ2eLMI0sBV5Z8y22mqLxI5ELvoUSJlUNQokAKA42OM6kowj3vKX2RPkc9ikPbxpU6s
+	 NwvLVXoiQyiyZdhYVroQE9IVenVVFmv4YH4+Yk2LcycSgzSD2ltpK5YDjFt861QXNpa0K
+	 vjOhohM5IvZB5sL9Hm6o6AO6p9uU1PumtHAShomSr3pUtwOLbj5PE/fWsfVRe7VoPJQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zj+WwL1W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI4gjAHF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED2D606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E97F606A32F;
 	Sun, 20 Dec 2026 10:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zj+WwL1W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI4gjAHF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797761557;
-	b=EClLVSBfPVy+svtply6C5BamltpVX/HQUgJLI30KtbP4F2mBlee4mTnXAveFghEB0dWk
-	 pPXFGl1AdsAS90Lb+8r2NM8sej27hBQDp6dAPZ8//pbhkg/wE077yYO426PczBz+sO10c
-	 5FbS6HITJbesB5TcKLn5BKLsv6t4f2C7GI/annnnfsAaRBdcuW9f3fjqjPNfcN9ZxTz6f
-	 h+oGmTVLrYnVUQW5WeuxapmNk6W1giao0p2H8YRQEOWoS6zya+Oi90b9/YWxt/Uasvp4O
-	 gEc7D+h0386oH8XjZoKzTrxx/LajRpZlWQkPivkN+cYCtNLerOdUStg6GkLNsSwqRWg==
+	b=Esew8KiTlDMDoxACEdNOH24yRXloR058mzwWg2j1IIQubiOprhYL3J+sKVUr5xiCCa2X
+	 KTZcb48KCn4Ppff1NgYewxpXqQFFZCFhib6Ip8kcvZBMcr02rT7YZ1Nur3SMJGQNKghKR
+	 yUFGY9X8Vi1Iud6yoQS98rv+LQSj/LRi9lWJzt0ZCOuGdsD27PZO7rfaNLmy9fkxChkNT
+	 AD/sbgBSi8dwxkEOzO9P9ToTtiMebxsP6TT8qW+K7BKSlYrZvEpJ6tU0xzHTD++vQvCWI
+	 gBZdoVtuWSQA5WlpWlSz1swx+Kr4s6N5sXR/Mj/YdAxKPFjhFBZuK4eZEMoylbWoOzA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797761557;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MDc5LcoAXo8R/paORCiix3Qxd9d0xTWiiYmmYw2PmPs=;
-	b=KHUQ3LiOooxk57z6RxyRpzPqP5Ldi1Y2VJA3lreEWHVavZHOXiIfK75aNxd+0L3q2gnE
-	 LReplL40XjQtFo6yu6Fhoqi0PURpCDH+ANPJJSofpNnCooJgktctkItW0LjTK89adLW+F
-	 yLfkVC0bJP+v3apdaGJNufbXLxNjKMoBlCHdRrRm1YPKwy3fPr6e77p1qhrUYw15AC5/l
-	 tOGpjNj9ROTEpV+gXHsmSF+Iq2FZcOBSxnm7dbMEoEkLGLcE5xwmFEB5XSeYoz7UW2MPa
-	 PNSUSb0ajA0oTwy2gmcMz2vDbhJgCvNlU2W1VT5NqTgraugCt7M+7KrrRqLpy1ddhyg==
+	bh=4xXqSz7HSQZE42mNi/xHHL8YDUdSM/YMilP+s043VU8=;
+	b=gh/Ncr3qX27V3wSEVdWjs0JgFVnXRmmehVcwxAQp44hQ7jgNALmh6yIODOMp2tq7MQCY
+	 il7i3JVqwn91gVNaj+3nadBmY6TNPELSC0gRncIA4+3P5bVoQu/FeUWXQ1ZDXtC90Ynra
+	 uS++EtISrGknXeVordOb7c9/3pVVaMzxy6c7QfFo/jbXP4UulxGB5RlzEBaNboLvVlvDG
+	 Ff4kdhawB6d0AukaHHM3097RmZk6cfbk8k8cv/7gJhQ7VUAihBr6AxWPodC1VQkG6IPd6
+	 cv8adYU2NfGhmi228TrL8vMMzgbziekOLcu+G3xRngudEJ77W0C2HURHvaEdOg8CqGw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 690961F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id A8C0D1F000DB;
 	Sun, 20 Dec 2026 10:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761556;
-	bh=MDc5LcoAXo8R/paORCiix3Qxd9d0xTWiiYmmYw2PmPs=;
+	s=k20260515; t=1797761557;
+	bh=4xXqSz7HSQZE42mNi/xHHL8YDUdSM/YMilP+s043VU8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zj+WwL1WiLPL/wAnfb87fxKIYUl/k4WKVFHhVFgaxGx5fzOMl2S87eD65cwvZzMG6
-	 /BfbpX0n5ZcYQVfDp9+bUr6V6cC+OZ+kUbEJec1qEN81Z78xqr7RSDHiaePlU6PFD4
-	 qxKTQrJ54ocKfpsyWziELGGvF60cKVzUUTcVHkXjKPUQIQUjMgnjNqit96BN2604bW
-	 vka+SXbRnrRe28DYnCB79HGRrQYHjqY1OwJqrkyMZocIh5tQc6TGeHwFzrP2v5NLzL
-	 gOPGjDC+nO0eof+Zrc5KbPW9LQ76zY10zgFU4JHKsHSeWEO3Pjw7NWAB5kH2eCbr48
-	 tWcH0sgHZ6BLQ==
+	b=EI4gjAHFnq+P4zL6b+3BRfSfBKLOpmfyvhZCQ/8Ay60rZvItL9YQIR30tfQUAmF2X
+	 tlF/NGVu94dFQ9iYiS8gnB6B5YdlqUESkGtJa8wZGkokOWMs878sCuwzUvUFActqBa
+	 R6eLQCxXwqu+3captFIPceDvBMylIwbrdGBc/TCk5mJCDAykG9crLeprg2YROkto+e
+	 v9h0uwBJXMO4lR9lSQBS9h1C6GI2IJKY8j8QpMQse1Y7t37wl09KAGTH1YA78D4kFA
+	 pY2cH0pmk4NLCAkn8dcpAxqmQxx0SrWwpbo7VVBnMH/EGwzvc7Nu/S1jCT/Pyng/Qq
+	 LjB4MVCYgdu9A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E665755C4B;
-	Sun, 20 Dec 2026 10:12:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 317B255C4F;
+	Sun, 20 Dec 2026 10:12:36 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sun, 20 Dec 2026 11:12:27 +0100
-Subject: [PATCH 1/6] ceph: initialize i_fragtree_nsplits when allocating an
- inode
+Date: Sun, 20 Dec 2026 11:12:28 +0100
+Subject: [PATCH 2/6] ceph: reject fragtree splits whose width wraps the
+ depth check
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-ceph-fragtree-leaf-v1-1-4e07e45bd766@clyso.com>
+Message-Id: <20261220-ceph-fragtree-leaf-v1-2-4e07e45bd766@clyso.com>
 References: <20261220-ceph-fragtree-leaf-v1-0-4e07e45bd766@clyso.com>
 In-Reply-To: <20261220-ceph-fragtree-leaf-v1-0-4e07e45bd766@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -94,9 +94,9 @@ Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.15.2
 X-Developer-Signature: v=1; a=ed25519-sha256; t=1797761553; l=2374;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=LWrtXiH8zBaSdpCrh58SkvH11L2H/zEXt5awD03U8yA=;
- b=EmwlDf5OYaRuZ5mK76hy6jiweuQ8zhk/pxatnTy2a1jUBGFKmPKLSQR6hfHFUZBkZTiimVJ/n
- vwHtUlDxMTlAgF7vEQy972dyg/y+Z9Ru9hqCR7P8RNVDfjb2pgMB8hU
+ bh=Kceufny2IYrOH34Uvhk8AHGQXLvo+8FX9sMYo/wfWA4=;
+ b=8UqpYPdEco19LHFJhgdtUWtn3AE5ERX+DmlVGXBTqU0aW7rsnpkkjQxamTjnX5LtW05q6Nhge
+ gwjwnP13I28Dztkab8/CyBXXGAoKDu+myeu8QiOoAI+PkywC24Jmo6f
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,58 +107,57 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-ceph_alloc_inode() sets up i_fragtree but never i_fragtree_nsplits.
-The slab constructor does not clear it either, and the field is only
-zeroed in ceph_evict_inode().  An inode allocated from a fresh slab
-page, without init_on_alloc, can therefore start with a stale non-zero
-count.
+ceph_fill_fragtree() checks a split from the MDS with
+"ceph_frag_bits(id) + split_by > 24".  Both are unsigned, so a split
+by 0xffffffff of a frag of depth 1 adds up to 0 and is accepted.  It
+is stored in the int split_by of the node as -1, and walking the tree
+through it never ends: __ceph_choose_frag() goes from the frag to a
+"child" of depth 0, the root, and from the root back to the frag,
+under i_fragtree_mutex, from the reply handler and from every request
+in that directory.
 
-ceph_fill_fragtree() compares the number of splits in each reply with
-i_fragtree_nsplits to decide whether to rebuild the cached fragtree.
-The rebuild adjusts the count relative to its current value, so a
-stale count never matches again, and every reply that carries the
-directory inode rebuilds the fragtree.  Each rebuild can drop the
-leaves that record which MDS is auth for a delegated dirfrag, and the
-next lookup in such a frag goes to the directory's auth MDS and is
-forwarded.
+A split whose id has value bits below its depth is accepted too, and
+is never reached by __ceph_choose_frag(), which only looks up the
+canonical id of each frag.
 
-Measured on a 7.4.0-rc2 VM (testing 52117d176e39) against a vstart
-cluster with 3 active MDSs: a directory pinned with
-ceph.dir.pin.fragtree is split by 3, then each fragment the first MDS
-holds is split by 3 again; 1000 files in it are stat'ed from a fresh
-mount, three times, with dynamic debug on for ceph_fill_fragtree().
-To make the stale count certain, "without" sets
-i_fragtree_nsplits to 0x5a5a in ceph_alloc_inode(); "with" is this
-patch alone:
+Check split_by on its own before adding it to the depth, and reject an
+id that is not canonical.  A real MDS sends neither: frag_t::split()
+asserts nb > 0 and frags are always made canonical.
 
-  +---------+---------------------+----------------------+
-  |         | forwarded/requests  | ceph_fill_fragtree() |
-  |         | pass 1, 2, 3        | dout lines per pass  |
-  +---------+---------------------+----------------------+
-  | without | 437/1440 435/1438   | 1846                 |
-  |         | 436/1439            |                      |
-  | with    | 6/1009 5/1008       | 4                    |
-  |         | 6/1009              |                      |
-  +---------+---------------------+----------------------+
+Tested with a kernel client whose reply handler rewrites the split of
+"0*" to a split by 0xffffffff: the getattr never returns and a
+ceph-msgr kworker spins at ~97% CPU for over 12 minutes, until the VM
+is reset.  With this patch the split is reported as invalid, the
+getattr returns and lookups in the directory keep working.
 
 Fixes: 1b1bc16d66a7 ("ceph: improve fragtree change detection")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/inode.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/ceph/inode.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index ab5d556dc3f8..a81598a7f76e 100644
+index a81598a7f76e..02679ae841cb 100644
 --- a/fs/ceph/inode.c
 +++ b/fs/ceph/inode.c
-@@ -660,6 +660,7 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
- 	RCU_INIT_POINTER(ci->i_layout.pool_ns, NULL);
- 
- 	ci->i_fragtree = RB_ROOT;
-+	ci->i_fragtree_nsplits = 0;
- 	mutex_init(&ci->i_fragtree_mutex);
- 
- 	ci->i_xattrs.blob = NULL;
+@@ -566,7 +566,16 @@ static int ceph_fill_fragtree(struct inode *inode,
+ 	for (i = 0; i < nsplits; i++) {
+ 		id = le32_to_cpu(fragtree->splits[i].frag);
+ 		split_by = le32_to_cpu(fragtree->splits[i].by);
+-		if (split_by == 0 || ceph_frag_bits(id) + split_by > 24) {
++		/*
++		 * split_by is unsigned: check it on its own first, or a
++		 * huge value wraps the sum below.  A split whose id has
++		 * value bits below its depth would never be reached by
++		 * __ceph_choose_frag().
++		 */
++		if (split_by == 0 || split_by > 24 ||
++		    ceph_frag_bits(id) + split_by > 24 ||
++		    id != ceph_frag_make(ceph_frag_bits(id),
++					 ceph_frag_value(id))) {
+ 			pr_err_client(cl, "%p %llx.%llx invalid split %d/%u, "
+ 			       "frag %x split by %d\n", inode,
+ 			       ceph_vinop(inode), i, nsplits, id, split_by);
 
 -- 
 2.53.0
