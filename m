@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806994;
-	b=SGEk+OvPQSnjRQ+VDjeRq+qIXau9asaKD/jmQHNc9LNAr35g7LURs9D4klpH5x02zob0
-	 e5q3BXx0VY+oZn7V9i5Z/Vev/CPPx5IG80yCykExFJxOFJ+FdyE7d854RRLfPtlXX6Wyx
-	 HijBJ+mn24u7VO085nEbrTgFeEVvEvP2SAz7hldqhIda0ECzR1b6sxmXnpn/qRK1TqxTS
-	 9fvsE5JSua5vNIHYFoqtIK+CS7Pb6BD9k7664v4qlNrGCJ/LjDaELp3IRqXSZUhV6ZNct
-	 t1tFaeLiwJqSjTnUrUD5E8r4KzhZJbP4YNVoUYX5qvOymqPC7MkXqdAipycdXafuXnw==
+	t=1797807081;
+	b=NHeXXs6eqaVB3E8NDaGzkhZfDgMv1G11s0K4Cp9/bIuDRtpAGm4k5M2u9MKnvS9sEF3C
+	 EQr3rG5TBD+XCaVRE/WxvXC6WAioQmPgHk/hhZplztyNFqDdzr7By9lsaLnoHtkPXQNPq
+	 rbnpoQzsjcfBDDzWB5y1I/wGVzOvrSUlYm9IGIoApBC1urs7GBka6SUpMxXAo3rqOuQwg
+	 uPHXzgM8XzJON+n0VzmaCVOYLzEe/iPvWIVY2aER7bbtmZAaajdTxqIwvema08hSmJbMP
+	 8t9IuhtxWFPD+0/daahmesTqana/4ER6MceoUb8Jl37w6nKOKRCLbtektzUBDfd5M1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806994;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
-	b=cQJ7qvTProfPsDTkhu+Efaui8Y1xFp1DkZkaqeq2GmrccwW+TL9KWy7RK4nUtQ8BnXFG
-	 VtCbTDet03e9K973o16f1lT7cm9rAAG6uWRFmEobbcFAkE57AaWSEJf4g1qgS3RKmFiQ9
-	 mPhe3ajSk6rHh0oBDyiuYSwqDeyzvNUrz+EZ2BHIfpAFGvYnfLkd7qeOAr+/En7XkD3Nw
-	 SD3ouaWYQaWy1pwvM0gPoiaFTmUcGDiDdvosVMkOSYVNeofCImYTIBnzY1lc9U3Yrnie+
-	 qdA1TbaD5AQZjrdFBzciKYwqUjRTJyeUKO3VggOLwuTjxaocUlpdE8M7VHaZBUhHINQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807081;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=rAQU0fZdFlFVzxgipCOVX9gMmL8Q+xOGAKCvzdBvFSA=;
+	b=awuIYXW5R0jBNijC8IHjTU3OltdNwnYeuCfipYWKol9kAOsuyetWI/M93r7E8lr2c4zM
+	 pBNCLvPBwwFtXs0C6/CzEQqmeQ8QMgdPrXqxD/w5gZn7XIdI6kEXDdJf+/RGVHswJW30I
+	 sd7j5DEsy57uWiiihP5W21XhOs+t4T8bsc8lbjx2W6OAVYA7dSGuuTbkVFa7tMyAlneR8
+	 JC0INm/qK4o9TRcF58tnfLQDE4wiBUfT6QjPqw8z51V3OeuwA9o4waxKHYnkXOscOeMiC
+	 jt8F/GZ1e61U+QfZQZNqdr330EJ6J97Vltekxg97T4kOhseqp4g41n2mflLUPgcyUsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=w4YIy9GS;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80626606A31A;
-	Sun, 20 Dec 2026 22:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37C7606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2881F000D9;
-	Sun, 20 Dec 2026 22:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806994;
-	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=d+kWM5UvSXcuZv1YJ9+E+maKjRcwyd3WA1rIVDRJvsGsirioieGECvsAwi79iXPDX
-	 MKpIoLJl5MWvMzPdGyyNnkxTCMpMFysNMUACfgEoFfp1uGjHCwPzw/otXKxm73Mqxc
-	 X54rr61FdHqfyxo4tHFk5nnE1k0Kdu7i29GqbXJZtOK4CGhXiFDb66aPU5TSqZqwoD
-	 fLOwMKQ9HBx2zb9MMD2L32dIXLmVQwQMvIV6tgKnYBv9/x+1EWvRr8lEx2Dl1BU4L+
-	 Ah+T7m58i4apOjP4iw49aDE1DV1TO4ItIWJK7T8zCUcQ5a3ktDyUTgSCHuOuMq+US4
-	 uHkrG2+GUTDHw==
-Date: Sun, 20 Dec 2026 14:49:52 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Theodore Ts'o
- <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, Vlastimil Babka <vbabka@kernel.org>,
- workflows@vger.kernel.org, ksummit@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton
- <akpm@linux-foundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Mauro Carvalho Chehab
- <mchehab+huawei@kernel.org>, Leon Romanovsky <leon@kernel.org>, Konstantin
- Ryabitsev <konstantin@linuxfoundation.org>, Thorsten Leemhuis
- <linux@leemhuis.info>, "Michael S. Tsirkin" <mst@redhat.com>, Kees Cook
- <kees@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
- <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Alexei Starovoitov
- <alexei.starovoitov@gmail.com>, Julia Lawall <julia.lawall@inria.fr>, SJ
- Park <sj@kernel.org>, Bradley Morgan <brads@mainlining.org>
-Subject: Re: [GIT PULL] Agent skills for v7.5
-Message-ID: <20261220144952.7355ed03@kernel.org>
-In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
-References: <20261211042531.621264-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=w4YIy9GS
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jsxT10s40zKm57;
+	Sun, 20 Dec 2026 23:51:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797807077;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rAQU0fZdFlFVzxgipCOVX9gMmL8Q+xOGAKCvzdBvFSA=;
+	b=w4YIy9GSLgmslJeWeCZOC+pEOWr1F3nSikKuxgMLcNhAxHoDVsorgd+WGjApc8V9jN+tKA
+	iHGaiezOgj7NqdVhzm+xMjjhgLlKSOwFUHF6DNNTUhjbyD+o8KYnm4wyoEW6Pn6SqSQGR0
+	umqpU7KCd32v9vuDuxO1zoLR7qcI/SoySldhT9s44JrHZyJD7C5XIgPwvn7x2zmH0Qestx
+	Zn8m4CAXbV2miw9+Kw31UahtHQH0hFq7GZrwf7lunGSVpyaLiguyL8CTg4peF/WaZZTNuh
+	hf5OCHUqCVAayDCpXo8tGXQE7/zdXN/lq5KjnyAKGQDpVKZ/Ndi+dDCRPp1mew==
+Message-ID: <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+Date: Sun, 20 Dec 2026 23:51:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,40 +62,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>, Matt Turner
+ <mattst88@gmail.com>, Christian Zigotzky <chzigotzky@xenosoft.de>,
+ Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+ Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+ chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org,
+ dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev,
+ mingo@kernel.org, peterz@infradead.org, tglx@kernel.org,
+ sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+ kprateek.nayak@amd.com, srikar@linux.ibm.com, tim.c.chen@linux.intel.com,
+ yu.c.chen@intel.com, ritesh.list@gmail.com, jhladky@redhat.com,
+ blum@kernel.org, venkat88@linux.ibm.com, samir@linux.ibm.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+Content-Language: en-US, de-DE
+From: Erhard Furtner <erhard_f@mailbox.org>
+In-Reply-To: <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: ajokfr4nm8te7iig65apri3st7pqq69n
+X-MBO-RS-ID: 0252ff5aba3ba345176
 
-On Thu, 10 Dec 2026 23:25:31 -0500 Sasha Levin wrote:
-> Add agents/ as a home for skills for coding assistants. Skills use the
-> Agent Skills format: one directory per skill with a SKILL.md entry point.
-> Each one points at the process documentation that covers its task and adds
-> only what assistants tend to get wrong.
+On 12/17/26 07:03, Shrikanth Hegde wrote:
+> Hi Matt, Thanks for trying it. Appreciated!
 > 
->  - find-fixes determines the Fixes tag of a bug fix, and returns no tag
->    when the origin of the bug cannot be established
->  - stable-tag decides whether a fix goes to stable and which releases it
->    should reach
->  - find-siblings looks for the same bug elsewhere in the tree, with
->    Coccinelle when it is available, and reports the sites it finds
->  - commit-message writes or reviews commit messages, cover letters and
->    pull request text, keeping them short
->  - writing-kunit-tests, from Ted Ts'o, designs, writes, verifies and
->    reviews KUnit tests
+> On 12/15/26 1:00 AM, Matt Turner wrote:
+>> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde 
+>> <sshegde@linux.ibm.com> wrote:
+>>> Please test this series on other PowerPC platforms, particularly those
+>>> with different device-tree cache descriptions.
+
+I tested the v4 series on top of v7.4 on my PowerMac G4 DP:
+
+  # lscpu
+Architecture:          ppc
+   CPU op-mode(s):      32-bit
+   Byte Order:          Big Endian
+CPU(s):                2
+   On-line CPU(s) list: 0,1
+Model name:            7455, altivec supported
+   Model:               3.3 (pvr 8001 0303)
+   Thread(s) per core:  1
+   Core(s) per socket:  1
+   Socket(s):           2
+   BogoMIPS:            83.78
+Caches (sum of all):
+   L1d:                 64 KiB (2 instances)
+   L1i:                 64 KiB (2 instances)
+   L2:                  512 KiB (2 instances)
+   L3:                  4 MiB (2 instances)
+
+The script shows FAILED with following output:
+
+  # ./validate-cacheinfo.sh compare before after
+
+Comparing cache sysfs values excluding id and uevent...
+cache sysfs values excluding id and uevent: PASS
+
+Comparing CPU online mask...
+CPU online mask: PASS
+
+Comparing CPU offline mask...
+CPU offline mask: PASS
+
+Comparing CPU possible mask...
+CPU possible mask: PASS
+
+Comparing CPU present mask...
+CPU present mask: PASS
+
+Comparing lscpu topology without cache IDs...
+lscpu topology without cache IDs: PASS
+
+Expected generic-cacheinfo additions:
+   Before IDs:     0
+   After IDs:      4
+   Before uevents: 0
+   After uevents:  8
+
+Cache IDs exposed by generic cacheinfo:
+CPU  INDEX   ID
+0    index2  0
+0    index3  0
+1    index2  1
+1    index3  1
+
+Validating generic cache IDs...
+ERROR: cpu0/index0 has no shared_cpu_list
+ERROR: cpu0/index1 has no shared_cpu_list
+ERROR: cpu1/index0 has no shared_cpu_list
+ERROR: cpu1/index1 has no shared_cpu_list
+Cache ID validation: FAILED
+
+Informational files for manual inspection:
+   before/lscpu-cache.txt
+   after/lscpu-cache.txt
+   before/lscpu-extended.txt
+   after/lscpu-extended.txt
+
+The lscpu CACHE column may legitimately change from contiguous
+userspace-generated values to sparse kernel-provided cache IDs.
+
+The new id and uevent files are treated as expected ABI additions
+and are excluded from the compatibility diff.
+
+Overall result: FAILED
+  # cat before/lscpu-cache.txt
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      64K    8 Data            1  128                      32
+L1i       32K      64K    8 Instruction     1  128                      32
+L2       256K     512K    8 Unified         2  512                      64
+L3         2M       4M    8 Unified         3 2048                     128
+  # cat after/lscpu-cache.txt
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      64K    8 Data            1  128                      32
+L1i       32K      64K    8 Instruction     1  128                      32
+L2       256K     512K    8 Unified         2  512                      64
+L3         2M       4M    8 Unified         3 2048                     128
+# cat before/lscpu-extended.txt
+CPU CORE SOCKET NODE L1d:L1i:L2:L3
+   0    0      0    - 0:0:0:0
+   1    1      1    - 1:1:1:1
+  # cat after/lscpu-extended.txt
+CPU CORE SOCKET NODE L1d:L1i:L2:L3
+   0    0      0    - 0:0:0:0
+   1    1      1    - 1:1:1:1
+
+> So far, we haven't seen split L2 caches, Which sashiko was quite
+> confident of.
 > 
-> coding-assistants.rst lists the skills, and its bug-fix procedure uses the
-> first four. Those four only inspect and report: they do not change files,
-> create commits or tags, or send mail.
+> Let me cc few mores folks in MAINTAINERS file and ones i see may have
+> a different platform. Apologies in case i have missed anyone.
+> 
+> Feel free to shout at me if it breaks your system.
+> 
+> If i don't hear from anyone about split L2/L3 cache, i  plan to drop
+> PATCH 4 "cacheinfo: Support higher level split caches"
 
-Is there any guidance on what should end up in the "skill" files
-and what is the sensitivity to different models here?
-The first two things you're adding (fixes and stable) most models
-get right (or should I say on a quick read on what you're adding 
-I don't think it will make much difference in cases they get wrong).
+Also tested the series with patch 4 reverted and the G4 still boots.
 
-For code review (sashiko, review prompts) we seem to periodically
-revisit the topic of models getting better and the written down
-instructions becoming noise / waste of input tokens.
-
-Is it reasonable to have some benchmarks to check which content
-matters and whether it still matters as training ingests
-all our rants?
+Regards,
+Erhard
