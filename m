@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791175;
-	b=g5YjxJm8iIXosNmER0a103j+DuBJTKN15wjTb4ZwQQMgJKJ/deaF10ktg8Q7Al4/w0+9
-	 DDsLjiLgptZ2r0mC8nRw5CTNjveo42CZYSajRxRBkK0pA/bWsmK1U6OSPRhOyQpUzMftv
-	 YrFFTXV0nWGNmdXzprYTkGbIEpRhX7e0Ke0vhGLHyLBQMQAisGTAhio5htgXpuTqbibRY
-	 Rapql4Y4msK/SXI026zw+hyfrvpfPIBDusprloVfmbg/n7UmK3VsSYRDRLEqaY+DYywJr
-	 VgaoTH4jZ/ickhJe/qOh9ImdKpoKVGf1Cpcx+FBmHgVO9BLVe+Qyk3vH2VsrJyi7UmA==
+	t=1797791189;
+	b=Tbk9/qMUu/VcrXfIaOumGlf/RDcXAnOiUGOvkZVmfXC45cB/hwCFLQV382lYQhziNsLQ
+	 ZKrm9H/I/bS00uRwRTxuBG19RCjCJoXyNL5mSSqDg1Nl3gOfCWf4O6nabBC1LtMhQrMFv
+	 GaXXdzsnapqKm/Jralsz+eAVxJ66sg/Orx+VuaSHiXx/dx2iidlCOL+9j4YKtJHlLMcNg
+	 MeLCR8LFhYfTHvhN6sw3tlZbTrMravCJj0p7sceC9JJbH+PqfBZ/qtPUndrmMUc4ZZHrH
+	 KcxhNMlmWLaIyOw2PhyovIOWRk4Q+zGGvN0ZrtDI4sFsUPLtoZ51Z/23tG6FrihK8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791175;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RxiqVKiwAK+X4ygKvq4fhgQOtxcyTjFwZXEOXdYzCtw=;
-	b=YCWIRhme+beHcQpQ1DACxf5Go8z6lJJCeIeIlkuRqX+x8kVMQwQBTsszx5KpiKc9jVvj
-	 x+HmO0Zo+goWgJz0T/uzHXqE2TFNkqpsm+yfgQWGzX4uT5OLSxBvcqg1yF8dfN85qhIZ7
-	 jLtMmpb0Emq4V5l3aElRdP+NkTYXEcof8e62D/t/fk+CHxONokTO8Si0yCEqT6PXs7Q7q
-	 tA0lGJ2YAccU92lnmthPg4cZy4lDtUDCmmLnWAiwpGMF6xe7PTjerot7ui8W75CidAR83
-	 CFFk6XXrQV+tyXBXkUoRqC+Oi9nyvuwX8SeUYZT3jOvbK/cnunMjnbyiRy4ZtJPna/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791189;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
+	b=eIhwuwqWE0xeTH7KOemysuFGAnKjQVfah3DhbHmb+7id8rl9Z08/m5XxOJ8K9tA+S6uh
+	 s5UNdm8Ww4nSvjSgN2NOz358p8ODN6fAJAxbOEDFrcGBGMLAGwjH18jV5DbQirkN+rFoi
+	 THAnyRzDUURIR/rL/KVkdAao+/Y+UTJlRbRVaE1e4Fvr5tfzLurxtj2P9XK8+lSa+hEl4
+	 db9C5eVF4jsSOvzLkvKYgK0ViC+HGJ922TRY60TgPDdNfUdTQAJN7iIKUwufac1/cTfqQ
+	 rhuz7HBupQeqhsjym4G/xwRWW1dLPpU/qxFoMxdgIEtyp9R21bKsRqQgl+n7cC7EdxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CleLPcoV;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6B8606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E6B8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6920606A31A;
+	Sun, 20 Dec 2026 18:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CleLPcoV
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so16160005e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:26:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797791174; x=1798395974; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RxiqVKiwAK+X4ygKvq4fhgQOtxcyTjFwZXEOXdYzCtw=;
-        b=CleLPcoV4oOlk67Cr59MNz9CsgLVBYqMK1R8Z6YMutzHB74qo72luQe852DdAFhkDy
-         0EtPxfJrDtptHu7noo5adPtejhLkXAlqyg0F3gd8DA7fE1RdG8WnUnxi39MZz4xhLJxg
-         +3YpE0QXca5eW2V2mljA8yZhFB6B0Hx0QLUKIurjqXi61byWnHPHxYcW4f9/xLHmbk5u
-         RLN35t1g1fp/uUdFKC1yqT9axeDT7j1gyHxxpcsZrrY0U+f/7DloMo/jQxzwWoM7E8Ph
-         Ew+0W3QQaZPKLhR+yK7DIS1fYGe+m1FPwM/GEmn24r9+hWppoRTg9Vli8Vs3nNT9ha0Q
-         0e3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797791174; x=1798395974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxiqVKiwAK+X4ygKvq4fhgQOtxcyTjFwZXEOXdYzCtw=;
-        b=rEyjVKsTUz+Q2q2TZsI1JY1DhNnDPwDkLR6NazNi2YF03ekTZHO/iptZ3jKFad9XAu
-         FDU77BUrLqDJSbG7RGFqJGpFUkz7agRhv84+zI74vIk4uNPT3ls25MeyAJtiJ9cd2ToS
-         8FjRYZl3zJSD3saxHqJE4+zweJjjyjAcJconUfJoKEJMN/xIp0ksR7m3te4xFQ2aCbLF
-         OECh3CQNdKJ4A8Uf7d9cj4VdJN43ZoEa2zKyXZcutjywfBjG3RpRz2elNpx5x2eQ6IlW
-         NdobOWpcV2ILgPNZ1YoHdptOkM/kx85UOvkXgbx6KS31YdM6zONtWyX3mZWelkSq3LIl
-         Q1kg==
-X-Forwarded-Encrypted: i=1; AL+hErGQqYPIcHlxFpjfRFkbDBz777A2z5TD/2zRxtLYUOLOXP2tyu0SmPcBDmSrGjvSEn/MFTuWmZVMK4I/1rI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcdGvdWxBO7i3U4wAlxsYxcj1+ZUMdQXjNVb5jVQS2vf9hM3mf
-	4WxrOunSOohdFtMBVdIu1HiHls/8hyK3vJRtYit4mqWYwbqrc0npE0OW
-X-Gm-Gg: AZFdTZe2v/y0Bejwr+YT0uRZu38jpibEQ6g3zelspwdS5ugPEqNjfkDaBEzHC75T1dH
-	JdPCwIm/IFQWrVqJp1fqI2/lzAwESz4i9CPd82Zjnk925M9pnUkEEu0twe4YyXp5w17y8ogF8jX
-	/14/HQ9rzmL/IuI27E4EDnKHztWNmrZqF709fAnVc2B3Vwqa31c7fj8TvPdAevOX4eYY+L1EReP
-	cGgE69qq1IC+mKVwU3/fxSylQ+DyYGo1gd8ogatKezL+LAWMH7kd3VEtwvO8pyMQRSkHI9I0vRA
-	f2w5iEkSlTgkbkoU+9ZWTEdmrQa/TtnkJ2soWWY9jqVnV3fpXzUnoBrrDrJl4E/ifj8FH2AFADs
-	fZIPWjJrKHMk7zDELsL5LbU3NiuDQGNpObiNS1kehuvKtxgEVDZt/yZlwxXuCaTC8uvqinavgjm
-	5XIB5okkgw2KDBnA2JITzchsPMy8nr6lJCugSW4U8NxE7kRyyHtUoyebmfKbUouYy16uUCxzlr8
-	XaZ3SJhz2cSl6WaHyCokdkrkTUFZ7ry1ZfNOjmhoro37sitHc5J6O0GghTdys6ckQ6S+Gl5FIuk
-	miGZsf1Yll0cqpgimG5Ok+BanXfGpQbbJfpXV3CgYpwJDAC/fw==
-X-Received: by 2002:a05:600c:6385:b0:4bd:bf05:dc7e with SMTP id 5b1f17b1804b1-4bdbf05ddfdmr31358005e9.2.1797791173956;
-        Sun, 20 Dec 2026 10:26:13 -0800 (PST)
-Received: from fedora ([102.210.29.17])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm145804095e9.1.2026.12.20.10.26.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 10:26:13 -0800 (PST)
-From: Bramuel Barack <bramwelbarack89@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	John Ogness <john.ogness@linutronix.de>,
-	Petr Mladek <pmladek@suse.com>,
-	Bramuel Barack <bramwelbarack89@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH 4/4] serial: sifive: touch the watchdogs in write_atomic()
-Date: Sun, 20 Dec 2026 21:24:18 +0300
-Message-ID: <20261220182422.29287-5-bramwelbarack89@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220182422.29287-1-bramwelbarack89@gmail.com>
-References: <20261220182422.29287-1-bramwelbarack89@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048FF1F000D9;
+	Sun, 20 Dec 2026 18:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797791188;
+	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=If4GV1FxYURaSDoQbtb8/fU0Hsr8CIk4gamcodYiP+oQnCVmuosNnHQnh16VlEKFx
+	 M3b99hBiwj5Yy+xMMsCOhqL1UoaU7uTxMAPq58EVoU/G92/D11orEI/EhE91mZVAnf
+	 kWg4Gl4fa+kTwlajubff9meBuuffaOkS2IL31MPD3jyvuESfqZm/wnLPOtELf4SQtn
+	 1I3INULsbMzMxjWSli9f5izFAVVX3t3UANbO0rNbA44NHhkBaF3d5a8cFlP/q0Qbtr
+	 fVo/51oWbE4Mp9ySeo98lCpLOvzlMXw6jeGAGsUn2OikA+EJy3rQRAggUjf3Nwh2Z2
+	 8057Vrr2qZjag==
+Message-ID: <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
+Date: Sun, 20 Dec 2026 19:26:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,47 +51,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/5] arm64: defconfig: enable the SM8650 LPASS CPU driver
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
+ <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In emergency context, such as WARN(), nbcon prints pending records
-through write_atomic() with preemption disabled and IRQs potentially
-masked for the entire backlog.
+On 18/12/2026 11:24, Neil Armstrong wrote:
+> Boards like the Valve Deckard drive the SM8650 audio interfaces from Linux.
+> 
+> Enable the SM8650 LPASS CPU driver as a module.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-sifive_serial_console_write_atomic() busy-waits on the UART while
-transmitting characters, so flushing a large backlog over a slow
-serial console can outlast the hard lockup threshold and trigger a
-false hard lockup report or panic.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Follow commit 687b9af7fc3f ("serial: amba-pl011: touch the watchdogs
-in write_atomic()") and call touch_nmi_watchdog() at the end of
-sifive_serial_console_write_atomic().
-
-Signed-off-by: Bramuel Barack <bramwelbarack89@gmail.com>
----
- drivers/tty/serial/sifive.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/tty/serial/sifive.c b/drivers/tty/serial/sifive.c
-index 44ce0567e364..4e8ed05e0412 100644
---- a/drivers/tty/serial/sifive.c
-+++ b/drivers/tty/serial/sifive.c
-@@ -35,6 +35,7 @@
- #include <linux/io.h>
- #include <linux/irq.h>
- #include <linux/module.h>
-+#include <linux/nmi.h>
- #include <linux/of.h>
- #include <linux/of_irq.h>
- #include <linux/platform_device.h>
-@@ -832,6 +833,8 @@ static void sifive_serial_console_write_atomic(struct console *co,
- 	__ssp_writel(ier, SIFIVE_SERIAL_IE_OFFS, ssp);
- 
- 	nbcon_exit_unsafe(wctxt);
-+
-+	touch_nmi_watchdog();
- }
- 
- static void sifive_serial_console_write_thread(struct console *co,
--- 
-2.56.1
-
+Best regards,
+Krzysztof
