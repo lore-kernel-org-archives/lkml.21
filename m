@@ -1,101 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797753315;
-	b=F5lvC6rPpzBJiAZkwZA9iQGELEuMLK2vwuxcTlNipmSxNOYDGKRdxOpqysuZlQb+hmRm
-	 FVqlSm3V1LkbbwOUJ7JYR0qVRIruaODTUHsrDic+fhB93lR40gB677xEyPXSUyzE64WZL
-	 mEIA4wGyn8uhw83/h1G77gBoDAbPujXS18/B+Ld+MkT6JBIlRIDZBPrqKrfLj7BU+eKcX
-	 qMRVA8xZjOvZLKNweNrpEIWgx4buhCPjwqKij1QyKXFhHjnmwLyBlwUiZPzlfU+wDC8GV
-	 9z3TLAjlXZjIPdOUDyZXmE8jIOlIizQ2hJVzaHVfwh6J0HL6tqzBAQ+Ph9Q3NNze9og==
+	t=1797753504;
+	b=EPhrb0j4cKIgvbsRSH1IsYg30mrx+vD0JHL97NK7o4nlM4VxJpN42KR2tRNt0MUfi/Xj
+	 5CLBisNhYPPzFL0VfqdShUvDi+wB5pMps9CVI7SoYptV6vT21JMn/489nohF8IMDlFtjt
+	 7zJmRJJ1ywj2APAIk5xplUxNQlGkxAn428X42WaeQDOxuUxDIvjp2Ue+II7YSKkumV+YE
+	 netXReonngxArFCJY01CtedMqVqDIfi6dMbgoxXrvGeRiHNZFNyis1i2xkTZkNNqP5N7i
+	 da91suHmjeH9qh1TT3elyGm7IR7V80EZPrsvEHP9ff+7eIsYtKRUYqbNE1NyhlzSCnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797753315;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=I5T1dViKtjimH1t8qY5IsSM0VUzzkcpkAiJeiVelWqw=;
-	b=v/wCj11pwJ/uQykqPKHPtHx5t61BJF8XYC7wUvHa1d7DKXm0mPMXtmhczQ+JnHcBjSbg
-	 9nBEiG0Dni74XudA+sl7yqbl/rzrS7qw4A6z3qqD2g+bBAH1TNiDu1Q8YrVY/oFXf2DBf
-	 E6dDd2icmdw1elNkxvH7gTWCzat9M32m47c9wvqE+YQftv24ZpDPqYArU/UBlVCRuINyh
-	 raFSvTJTmpydY6L4V+UwaOMoYY5Ofo9ZDC9whcrnp7V798yPT/2A/ftekjBvn5M4gpXHC
-	 tsBzvM9QjeKBo6yTKis+h4uHI0djsqYGYcco/+ShUMx9k+pCLGTysfwBejD6D2t24Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797753504;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=+Umkt+daQDdy97sLHDu+pquXuRSQqG+0Fs4BcEG/3ro=;
+	b=PmnL3gDjtd2wjbqNlgm54vD4tmtB1dIydNn8RMpXUoNNnNbNwPLHCLWO/hQHN85oGgUT
+	 JBO/FRmdWQcQ2I+W4ItviSf95FCrFKeopdGoMmWRN6MI8WWMtsoDjDwsNa0N3FzR5My5K
+	 VnP9OeLQ3kJyYf6V5lAOn9koClshtk4ESx0waiDoD4llKhwyhhOQ/r8hEM2JhYB6HiUc+
+	 jakx2Y1M5wBal2nCSc2mvupSwa1ziPollXLiJ0c1BCO50UJFRrwp0K2yHEtasgDxqtsYt
+	 iVkcrLrWGHDzxQPK287hXi8CKDfOQ/U5f3KAoYN6yj4JA/c7YEJxC2adt0/MqTRDyyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T5DdJfvg;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T7tICZhs;
+	arc=none smtp.remote-ip=160.236.52.92
+Received: from mail-m1602365292.xmail.ntesmail.com (mail-m1602365292.xmail.ntesmail.com [160.236.52.92])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E37606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E37606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B88F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B88F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T5DdJfvg
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so253467f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:55:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797753313; x=1798358113; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I5T1dViKtjimH1t8qY5IsSM0VUzzkcpkAiJeiVelWqw=;
-        b=T5DdJfvgbw0u0tYqLvxyaAR67ek3A2lhI3xfSTpX9ESfPSbrL2aF1vTNvEDA2nZKYg
-         OVRXK/CipVIPkXmrok1nLXSfBkSslsyeEWlVvrEF0Wewst6l5oDrbpVQEN2PmwZAEgT6
-         CwUZ4QZqa0DSYtuBcYxMs3DYKyVyc7T0Z10QVTONJQMimP7FvkwB4okyCn0hqsHKj6sM
-         NTDWB1KQ5OT6kwnFN6LOfvW32w3NVK12hB3T9fBA3H5USNz5wZgSbNImvD7zIpQbbpq0
-         xr3B7bnJ2UUR34z83E/dp4X2kDrYB0YpThx7o7NHfYGoD1+IHruqsz63d6oq+x0ouUNp
-         lUpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797753313; x=1798358113;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I5T1dViKtjimH1t8qY5IsSM0VUzzkcpkAiJeiVelWqw=;
-        b=q3VbLsoC6eqPEbQ1YEuypFjqaoHu2CSIQKwC3VMojFDxVfQhzS8wRV6dpdydjla9Sd
-         7OW+Sl/x1W6ai7feVcnovN0Sb1J3rHvVPHRFZEuuiXyVabQbqM/JfVEGu0lTEG1DjDrw
-         88O3+N1aMi9UTVCjACU9L2gGZAUHGphf2KufRPNp3f4YfStRK9K7+XdBv/9TDk0kHpja
-         tf56S0BPDCy9qUpivoZ9tPyi/ysGX5Mn3cQsCavszG3Rg+zuWu6g06jJSa90Tg1RGhkK
-         2T5e53vmWIew93SaV5o8N1U2jueJ3mVktG1Wnzjhy2q0isZuYEs3eXqn3U79luyotok9
-         xPpA==
-X-Forwarded-Encrypted: i=1; AL+hErG1q081WUp+55ZHj925xySW0QN1W5gEtOZBM+0JJJZ3zHmolS8nGnN+OKfyFQ/vf9q4mv4afDigHMCGg20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTF4+470gdvPfdR3oOQ3mPlx53HAeo9r208zY2dZ79qHilo70B
-	xgEa+qJwyu1u/h0RFOVB87hk3uGMSLE2jmc4mWmJtZKdz2rqWQNtQ4/B
-X-Gm-Gg: AZFdTZeN0k3W+M+IcL5rEcNsPpeFBF18HnOQlnflH0SY7Jxqrwc7o0cd3SP8spYkUAo
-	J04ADFoqCWKG/hOhimEf80qSkdIta5RkCuHtFf+2dDVT89ewgdwK4Nc6tFrg8k9SvBNn5vK2koH
-	OHlmWneRdzGRF2XLb9tLxseso0Ny8V6CgosSldu2oXmk0S1ROH3KLvr7WvGFM8Q4RiZ32cLR6Tq
-	L53GCcWQbCeHMu6g5jDUHD2RY/fhxStzgiPh5kxFXPg6ZGccDqKRQaWZE2efczmCsw6cI5zE+Yp
-	mJ6y13DJWIw1hJj10pDNW5+ELvEfFN+wc+RdD+mY5EMyve/+QBU3CuBwuRe1URIQ3hX1yo9+/z9
-	KM6niqfhjh4E2TwIetG1tlS57LKkV48Ntu0JOpzG3YxyJlQUSoB8g9ORMZdzQAvyS7VxbH/E9Cv
-	WmxIyVClIyGfiQU0VWT6gAIStc8XrzTl7B/5RQ/K5TAgVnlIFRY8XGFU9halkIKXXrohKKD2gtl
-	dNR/ni2U5b0fViYmA7DpNpZvYTFH+Ptc4r+05/2SXJiIE5KkTU9frGzr/PjjkFYul21+P/dmvxB
-	UrWwu6cX8eh7AfvhNpC90CWMjx2wWxtbAame4dZX+5UsEQMTiBxEoq6CY3BW13DY88QDJoX9cDr
-	R0URjaDiBXKH4bz8i7RfR0QeVBW9TZ8KU+shL8So0hXBX/ryitE/nUq7JhSNNxh0=
-X-Received: by 2002:a5d:5c89:0:b0:4ee:8d91:c6ed with SMTP id ffacd0b85a97d-4eee3f6db24mr6121858f8f.55.1797753312524;
-        Sat, 19 Dec 2026 23:55:12 -0800 (PST)
-Received: from hermes-agent.lan (0.red-80-29-142.dynamicip.rima-tde.net. [80.29.142.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cce81dsm8774143f8f.46.2026.12.19.23.55.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 23:55:12 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	linux-nvme@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH 2/2] nvme-pci: free the host memory buffer on hibernation
-Date: Sun, 20 Dec 2026 07:54:35 +0000
-Message-ID: <20261220075435.1269722-3-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220075435.1269722-1-ramonjesusmiranda@gmail.com>
-References: <20261220075435.1269722-1-ramonjesusmiranda@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T7tICZhs
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 718f9a55a;
+	Sun, 20 Dec 2026 15:58:11 +0800 (GMT+08:00)
+Message-ID: <e7cb57d0-08c7-4d54-a31c-866340b7a774@rock-chips.com>
+Date: Sun, 20 Dec 2026 15:58:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,60 +48,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in
+ vop2_crtc_atomic_check()
+To: Alexey Charkov <alchark@flipper.net>, Chaoyi Chen <kernel@airkyi.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
+ <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
+ <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa292754e1b03a7kunm4c35cdd82f0576
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSBlNVkpKQ00aSxkdGhlLT1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=T7tICZhsEd6fFZJ5iI4XPlvbBaW9T5oLawgC41SrQkXnw+DBt4MX7XdNFYsWQZH0y+P4hJH0iI7lgpqH5kizERZg+PEQjAR919Bw079+23FcXouk3BkSYnV5eiZoEjfAUkkCXy11N9hfe0YaKIEMTnP9QkVwC9MnEwXbUueARxs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=+Umkt+daQDdy97sLHDu+pquXuRSQqG+0Fs4BcEG/3ro=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Hi Alexey,
 
-The host memory buffer stays allocated over freeze and poweroff, so its
-descriptors and contents are saved in the hibernation image. After
-restore, nvme_setup_host_mem() finds the buffer and enables it with
-NVME_HOST_MEM_RETURN, which tells the controller that the contents are
-unchanged. They are not: the pages hold what they held at snapshot
-time, while the controller kept using the buffer to write the image
-and then used the boot kernel's buffer.
+On 12/20/2026 12:44 PM, Alexey Charkov wrote:
+> Hi Chaoyi,
+> 
+> On Sat, Dec 19, 2026 at 11:34 AM Chaoyi Chen <kernel@airkyi.com> wrote:
+>>
+>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>>
+>> HDMI and DP generally require an accurate pixel clock, otherwise it
+>> may cause display glitches.
+>>
+>> Let's check it in vop2_crtc_atomic_check().
+>>
+>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>> ---
+>> Changes in v2:
+>> - Relax the frequency tolerance to 0.5%(Alexey).
+>> - Try to get real frequency of dclk(sashiko).
+>> - Use drm_dbg() instead of drm_warn()(sashiko).
+>> ---
+>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++++++++
+>>  1 file changed, 59 insertions(+)
+>>
+>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>> index c7e68981707d..75389b190af5 100644
+>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>> @@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
+>>         return 0;
+>>  }
+>>
+>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
+>> +                                      struct drm_crtc *crtc,
+>> +                                      struct drm_atomic_commit *state,
+>> +                                      struct drm_crtc_state *crtc_state)
+>> +{
+>> +       struct vop2 *vop2 = vp->vop2;
+>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
+>> +       struct drm_encoder *encoder;
+>> +       long request_rate = 0, round_rate;
+>> +
+>> +       if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_state))
+>> +               return 0;
+>> +
+>> +       if (vcstate->output_type != DRM_MODE_CONNECTOR_HDMIA &&
+>> +           vcstate->output_type != DRM_MODE_CONNECTOR_DisplayPort)
+>> +               return 0;
+> 
+> Does the same logic apply to eDP, too, especially given that it can
+> drive a regular DP connector via an onboard adapter, as I believe some
+> Cherry carrier board does?
+>
 
-Disable the buffer and free it in nvme_simple_suspend(). A new one is
-allocated on thaw and restore and enabled without Memory Return.
+Yes, that could be the case. @Damon may know more details.
 
-Written with the help of an AI coding assistant (Claude).
+>> +       /*
+>> +        * When the HDMI PLL is available, we assumed that any frequencies can be obtained.
+>> +        * Otherwise, use the system CRU and check if the frequency is available.
+>> +        */
+>> +       if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
+> 
+> Can we also check the link type, so that the logic doesn't break once
+> FRL is introduced, which uses the PHY PLL for the link clock instead
+> of the pixel clock?
+> 
 
-Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
----
+I've considered this problem. Maybe we could add some logic in
+vop2_hdmi_phy_get_parent(). But this may involve some details,
+so I think it would be better to revisit this when we add FRL support.
 
-Notes:
-    Found by reading the code. I have not reproduced a failure caused by
-    the stale buffer, and there is no A/B test.
-    
-    Tested on a Surface Pro 11 (X1E80100, WD SN740, DRAM-less, 64 MiB
-    HMB), carried on 7.3.x based kernels since 2026-11-23, about 220
-    hibernation cycles: a new buffer is allocated after every thaw and
-    restore, btrfs device stats and SMART media_errors are 0.
-    Compile tested only on linux-next.
+>> +               struct clk *pll_hdmiphy;
+>> +
+>> +               pll_hdmiphy = vop2_hdmi_phy_get_parent(vop2, crtc, state, crtc_state);
+>> +               if (pll_hdmiphy)
+>> +                       return 0;
+>> +       }
+>> +
+>> +       drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
+>> +               struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+>> +
+>> +               request_rate = vop2->ops->get_dclk_rate(vp, rkencoder->crtc_endpoint_id,
+>> +                                                       crtc_state);
+>> +       }
+>> +
+>> +       if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
+>> +               request_rate *= 2;
+>> +
+>> +       if (!request_rate)
+>> +               return -EINVAL;
+>> +
+>> +       round_rate = clk_round_rate(vp->dclk, request_rate);
+>> +       if (round_rate < 0)
+>> +               return -EINVAL;
+>> +       if (abs(round_rate - request_rate) > request_rate / 200) {
+> 
+> Can this truncating division misfire for any non-round rates? It's
+> perhaps unlikely, but swapping the expression around to make the 200 a
+> multiplier instead of a divisor might be good regardless, given that
+> this only runs on AArch64 and thus won't overflow the long type.
+> 
 
- drivers/nvme/host/pci.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+It makes sense. Multiplier is also faster than divisor.
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 8279412cdbd5..7c90f792f2b3 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4316,6 +4316,16 @@ static int nvme_simple_suspend(struct device *dev)
- {
- 	struct nvme_dev *ndev = pci_get_drvdata(to_pci_dev(dev));
- 
-+	/*
-+	 * Give the host memory buffer back and free it. Otherwise it is saved
-+	 * in the hibernation image and nvme_setup_host_mem() re-enables it
-+	 * after restore with NVME_HOST_MEM_RETURN, although its contents are
-+	 * those of snapshot time and the controller has used it, and the boot
-+	 * kernel's buffer, since then.
-+	 */
-+	if (ndev->hmb && !nvme_set_host_mem(ndev, 0))
-+		nvme_free_host_mem(ndev);
-+
- 	/*
- 	 * Before a restore the controller is handed over to the image kernel
- 	 * within milliseconds and nothing is mounted: disable it, but do not
 -- 
-2.43.0
-
+Best, 
+Chaoyi
