@@ -1,125 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797809429;
-	b=0q6NiDRVeHo0VLrEAr+yEFRVz3IvIWPRZitw/AsgiR+kyJqUxK0GVEEdB9/gmiQLxpaK
-	 6q+Flf4nNvfxF/+dCfK9NK7LZA0Rfv7XXrpQwXDaHsYBAVA9l9y26J4+U87Op5Wwc8N6w
-	 D7xW3GaYh+07VhFB1U7hQZNl4sfSmp4IBitl1B1s5pMy8VMJqPUaz722i2ppk6SOx4Ofj
-	 pcIccxJzxzitsI4sEXeJIQegYs21FVJRUaB6bgBH83qDd9iLFyCcFt/O0pm+WOXwtiBqf
-	 36tBYLgs0JQEbpgmRb1TNvcT6foYfP8OKpKDQmt4W45ZKRwWx+VNEALvl7lMbG7yRZQ==
+	t=1797810221;
+	b=cg+O47SxfT2FkdnwhHJ+5mr0+Ev/Lh0U+EwcWoxnLiK8LplcQvQYCJgoXwqNGUUPIhr4
+	 1sJsQ/9o9uAOEaJYaDjQWmjoJFQDBO/PIaNcIco0U3L4QHgttiUcFmO88cCl7MUkeaGkl
+	 XG1mmknaaejN+ExmplF5jzDFunotjtDnsXYFSARb/FqdoBsYX4kxbPPKqdj05O2mJu0YC
+	 xOE2wG+7kJcWlAgdTLS88cqrwbCbryQZpPgoWV4WpyNxnNQD4AhjUb/D33jXVlbCxfK6j
+	 WIJhZbaC6iGKsI6C7Rjl7srNQ4pnVxGMSRoSv9PSC0oby+wayZ4x6kyHNrlTI122bKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797809429;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
-	b=27pHE4Y0gyshuQ/JQnRLp3u1IEJlIO1e5mzk3kVUEiEc2XJ9pOX1AwJ1lt5dDSHJE8ux
-	 klo74VjLeDXRBVLlnCGq7BItV8o/iEIpnULv3RIvUuKkfauErg7ABgCoRAQ0A/xBQePNk
-	 hNvxRFmvi90rofY2ZFsR3w+q9QKhKcFRC9bwvY3nDFZ5tzWRcAadsnTf6AZ+9qV4/wkSd
-	 HZ2aBxpzzAVO6Z3vLE+o5bn58rBcAY4/fP2wu0HX7vUvosr75l6q3ZtvdeScmR9BV+l3M
-	 ZezeRQwJcGT1KtDQDwXKpaBWUzbpS9PoMzBXhKKkG7wKiYQuTWuOKUZO+lkjByDvL3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797810221;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 Date:MIME-Version:Content-Type;
+	bh=llnAY2A/n936aKMFkvGGdFxMZ7dNrjRRZbs8LKqb4Uo=;
+	b=byXiu3+8vlh6qPDn97GChkdQHCCCab+jqhfFQW3F6XuoIR6STEV2Bc8IT2uZIqBbjcvv
+	 LFJ2pHKqtraogaYt8qzwWUBfaiFQizmwXQLEkf5R8qYeVnUzUfvURCvTTv4Av9L18L3+I
+	 wRsLuw3447ciN+ETep3Q2YWJD/bmfDTNXyBcPROWq+ha7h1oK5e5FknrLrmSnr9Z9jtg1
+	 +L23xtVJbEA3Iuz0s5wqh/f2BOaz/eX9Udny0mI43VFPL9zsKhcoYMkLKrOosCI3vMoHR
+	 pPzRVV/ItL85Vs1HHYvrZK5K6qzeK/PasomjGHjGl6Ipno7/i78NOlxx66wQ9B5QkMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N2UtRlmD;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iDNZzVhj;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=K1cytJPN;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC2E606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC2E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF35606A31A;
+	Sun, 20 Dec 2026 23:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF35606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N2UtRlmD;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iDNZzVhj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797809427;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
-	b=N2UtRlmDo/r/DJThtwvcazExFE2CodI/jHGuW6K796hZHZM8ZM6d4KtaD7iuX0HFNQ08Gc
-	wFYQJqfDmuUSZYPb9rlcgzOhp5EFJGkraviSX8Ks6+Uil29Tuhm4KNRhwDViur806JxwXp
-	AKD+G0Q3+ZvaQpSpQzk49kd78jxGNao=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-680-1-Fsphd6M-6DnQyBKdRetw-1; Sun, 20 Dec 2026 23:30:26 +0000
-X-MC-Unique: 1-Fsphd6M-6DnQyBKdRetw-1
-X-Mimecast-MFC-AGG-ID: 1-Fsphd6M-6DnQyBKdRetw_1797809425
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bdb38a4f5eso8502475e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:30:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797809425; x=1798414225; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
-        b=iDNZzVhjOFxQCZzEp5Ai+CtmiLDLXzfdIb+IdyCtgCsJoCQIV/3YM8XXGkN+sEQ8iB
-         T6I8vZ6EI/6enU8m98VqnZ9Zj+j807Oa28Becjl1lHOBjiLuMayvWh4CkMbAoVhwr3vh
-         n0mKrcsjTZvoUW0UuaFQPGnygbCxQLzw1OtqXufG8a8h/e+PBEpm1a42Z80ghA3CzBJw
-         /7v9zE3NFM7yK962KHap7wQ9/IgNyVhQkBt6hFCFY/L/jF1AIk8EUkJIrhxfgIDWmqGj
-         yzvoBjD5X+Yy401oxfFn3BVELYmuaKEQcT2Uyca13ir0czzgDv2CSkfBQIkbdj/zzgfc
-         D7RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797809425; x=1798414225;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
-        b=E7JLNrrCAGd2aVxHqzjLMLmNe1bnL01EVsWr5mzrGUgOXOSOA3Hp4ic1TJOkS4bV6m
-         drpBPVDTy55nW5kB4uvnb8syqi5hToaw+HtKOWugP9ixLTjEplB9nEaoSh2b+EzGG13V
-         /XWSqD31UhhwdG3NPXKp0slRLDKXm2zj4xnPg1QnYb/EMiVl7Teya8j0LbCdWxEvgjW7
-         VzxAtkEVHUZEIIFRqOuhFqU9YrP3eHJD+eJGd8DZ6vXrno7w++Pvp7HR63mmWz+GL23B
-         /RWFkD61k0UkHacBmI6YK5uk/6OnEhIqDy7AJMZ5vEW66hZxYs+CgE3rC5kHCtYkFOdz
-         DTcg==
-X-Forwarded-Encrypted: i=1; AL+hErFQHFGhmXkDYgUkH7Sg0T0bJtnU4FJZl97qkcdgxeUT8FrKu+VduUKslmCHmai5w0ZnFfuFA9SLIaOTU+E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhwWOdmkpyjgOtYdZm9Ri2wNm4gxWOaEhD1JxLloTmqO6xW0D5
-	CTuZHq2LMJp2bKOnLq0apyt1vffH9ZROmTLmZ338NboJzUw7ntB0sXbQFnmrxQjHKEMgfEhssYr
-	z6NIYMWSI0Him6VNKpuk6IAgAoqy6qDU8AHzo/jhlHjLLPKcG8U2BsWz9CqlLJYjbGe4uC3TtbQ
-	==
-X-Gm-Gg: AZFdTZfeZyWUF3o6W5bH7malQ4ByIsj+g8Z3agrYCxwy4+4+P8BeqQlMWwmVl/yX6GQ
-	uNbYBDstIT7tlOrkX6ZJHSFpmz4mP9VULluWDyiOwFDR9zhWXEX6Ok12cMesajIPvm5bRkdihXJ
-	mJPVbPkDgRPvYn8lc7SovXIGog8zaqhSgJ0J00qKncrAC94pfzxsFAWVi/3FZrOHdQUH2BGFTyN
-	vBsi+RhRT1eDVKkjd7MQbBmy12clBZehu8Rnjvxha+WFR1lB4iwAi9bmUnuRMwZP0ItYWty2KgH
-	gTZgN29k3v3sq2FkQEsgSGvToli+Qj+yPk7Xl6uNEU/e1h1FC1jphP4u8lntfuyh7HTwz/+vdJy
-	5sHIGMuIJuHCP2UI1iURrUCQgvMIPiW49ph77ARpx59+4lRsw0TTlNA==
-X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr23281885e9.10.1797809424814;
-        Sun, 20 Dec 2026 15:30:24 -0800 (PST)
-X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr23281405e9.10.1797809424301;
-        Sun, 20 Dec 2026 15:30:24 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm85777955e9.1.2026.12.20.15.30.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 15:30:23 -0800 (PST)
-Date: Sun, 20 Dec 2026 18:30:17 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
-	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
-	alison.schofield@intel.com, iweiny@kernel.org, jasowangio@gmail.com,
-	eperezma@redhat.com, xuanzhuo@linux.alibaba.com, jgross@suse.com,
-	sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
-	baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
-	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
-	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
-	kvm@vger.kernel.org, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 06/10] vdpa: Allow untainted use of driver_override
-Message-ID: <20261220182928-mutt-send-email-mst@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <20261220231616.2142382-7-dakr@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=K1cytJPN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:Subject:Cc:To:From:
+	Message-ID:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=llnAY2A/n936aKMFkvGGdFxMZ7dNrjRRZbs8LKqb4Uo=; b=K1cytJPNnwdfjk+XfHr9ihiJ6y
+	qSigDqbsBz5upK9LFOiGSbGUB3I0xJ4Tn/GiRayqoWbJGy7jhEOb/p+0Rm/y8Qb0GnEWs68yvzbrd
+	Q4P4dmH58Wdf8E2WKp2M7jts6AfnMRJFFvYCjA+RLVnlMM4y4ZO/9et2jC5ApnyS1lbESIObxyb8e
+	lqbabumEl1RnewesOBU50Bdqp8O12ifceSU99a1PhU2bsO5MP+I1pxMeLBPCMhU9snQWBi/iBNn6e
+	3S5E3kgaiCeff0LP8qqV55IbQzA4V01Y6r8lAS0CPjVYNY3T7YqwL0JBlmVBCMs8VZ+J8EZSFcl2f
+	00zOBhLg==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xfQYu-000000014Pd-2AoJ;
+	Sun, 20 Dec 2026 20:43:32 -0300
+Message-ID: <c6d9084cf80fa3f504f50ef41b0ce2be@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] smb client changes for 7.5
+Date: Sun, 20 Dec 2026 20:43:32 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,61 +60,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220231616.2142382-7-dakr@kernel.org>
+Content-Type: text/plain
 
-On Mon, Dec 21, 2026 at 12:15:50AM +0100, Danilo Krummrich wrote:
-> Commit 539fec78edb4 ("vdpa: add driver_override support") added
-> driver_override so userspace can choose which vDPA driver binds to a
-> device. Without an override, vdpa_dev_match() matches all vDPA drivers
-> and the first one to probe successfully binds.
-> 
-> Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
-> rejects matches via driver_override for both drivers by default.
-> 
-> Set .support_driver_override for both drivers to restore explicit driver
-> selection.
-> 
-> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+Linus,
 
+Please consider pulling these smb client changes for v7.5.
 
-But can actually limit what is the override?
+Thanks,
+Paulo
 
-Because the reason we have these is just so people
-can bind virtio-vdpa as an option.
+----------------------------------------------------------------
+The following changes since commit c7e6e95444f8ce006354c276220cbcf1948d086a:
 
-It is not an arbitrary driver.
+  Merge tag 'ksmbd-for-7.4-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb (2026-12-11 15:43:23 -0800)
 
-> ---
->  drivers/vhost/vdpa.c         | 1 +
->  drivers/virtio/virtio_vdpa.c | 1 +
->  2 files changed, 2 insertions(+)
-> 
-> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-> index c912ac40ca37..44efe17b297e 100644
-> --- a/drivers/vhost/vdpa.c
-> +++ b/drivers/vhost/vdpa.c
-> @@ -1761,6 +1761,7 @@ static void vhost_vdpa_remove(struct vdpa_device *vdpa)
->  static struct vdpa_driver vhost_vdpa_driver = {
->  	.driver = {
->  		.name	= "vhost_vdpa",
-> +		.support_driver_override = true,
->  	},
->  	.probe	= vhost_vdpa_probe,
->  	.remove	= vhost_vdpa_remove,
-> diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
-> index f9559b6b2e0b..47b745ff2a49 100644
-> --- a/drivers/virtio/virtio_vdpa.c
-> +++ b/drivers/virtio/virtio_vdpa.c
-> @@ -534,6 +534,7 @@ static void virtio_vdpa_remove(struct vdpa_device *vdpa)
->  static struct vdpa_driver virtio_vdpa_driver = {
->  	.driver = {
->  		.name	= "virtio_vdpa",
-> +		.support_driver_override = true,
->  	},
->  	.probe	= virtio_vdpa_probe,
->  	.remove = virtio_vdpa_remove,
-> -- 
-> 2.56.1
+are available in the Git repository at:
+
+  https://git.manguebit.org/linux.git tags/cifs-for-7.5
+
+for you to fetch changes up to c1a388a3cbab277bd5751f6782b075611de59fc2:
+
+  smb: client: release master_tlink last in cifs_umount() (2026-12-18 23:19:07 -0300)
+
+----------------------------------------------------------------
+ - Apply traditional (non-lease) oplock breaks on SMB 3.x mounts, which
+   the client ignored, so reads returned stale data and a later write
+   could overwrite another client's data on servers that grant oplocks
+   (such as ksmbd)
+
+ - Stop treating a batch oplock or a NOCHANGE lease as read-only under
+   forcemandatorylock, which dropped a granted oplock and sent all later
+   I/O on the file uncached
+
+ - Honour read caching and byte-range locks in splice(2) on strict-cache
+   mounts, which could return stale data or a stale file size and, under
+   forcemandatorylock, ignore locks held by other owners
+
+ - Fix several busy-dentry panics and a dentry leak on unmount of mounts
+   sharing a tree connection: cached directories left on the dying list
+   or owned by a sibling superblock, a cancelled deferred close, and an
+   unlocked dentry assignment in open_cached_dir()
+
+ - Fix two use-after-free reads of strings that a reconnect frees and
+   replaces without the lock /proc/fs/cifs/DebugData reads them under:
+   the share's nativeFileSystem and the session OS, LAN manager and
+   domain strings
+
+ - Fix a use-after-free of the DFS root session when unmounting a
+   multiuser DFS mount, by releasing the master tlink only after the
+   secondary tcons are gone
+
+ - Clamp the SMB1 reparse point buffer to the received response length,
+   completing the CVE-2026-98168 fix so a crafted response can no longer
+   be read past the response or the request allocation
+
+ - Add the missing length checks in the SPNEGO key payload,
+   CIFSSMBSetCIFSACL() and SMB2_set_info_init() that let an oversized
+   key, security descriptor or extended attribute overrun the request
+   buffer
+
+ - Open secondary multichannel channels in the primary server's network
+   namespace, so the extra channels of a mount made in a non-init netns
+   no longer fail to open
+
+ - Fix the inverted setuids mount option, which since the mount API
+   conversion set the flag for nosetuids and cleared it for setuids
+
+ - Send the munged fsuid and fsgid with idsfromsid instead of the raw
+   kuid_t and kgid_t values, which were only correct in the initial user
+   namespace
+
+----------------------------------------------------------------
+Abdifatah Suruur (1):
+      smb: client: clamp SMB1 reparse point buffer to the response length
+
+Anh Nguyen Hoang (1):
+      smb: client: use the primary server's netns for secondary channels
+
+Fredric Cover (1):
+      smb: client: release master_tlink last in cifs_umount()
+
+Jaegyun Lee (2):
+      smb: client: fix use-after-free read of nativeFileSystem
+      smb: client: fix use-after-free of session strings
+
+Josef Bacik (1):
+      smb: client: don't send the raw value of a kuid_t
+
+Peter Graham (3):
+      smb: client: apply traditional oplock breaks on SMB3 connections
+      smb: client: do not treat batch oplock or NOCHANGE as read-only
+      smb: client: check read caching and mandatory locks in strict splice_read
+
+Piyus Kedia (3):
+      smb: client: check the cifs.spnego key lengths against its payload
+      smb: client: check the security descriptor length in CIFSSMBSetCIFSACL()
+      smb: client: check the data length in SMB2_set_info_init()
+
+Siddharth Chintamaneni (3):
+      smb: client: drop dentries for dying cached dirs during unmount
+      smb: client: fix busy dentry on unmount from cancelled deferred close
+      smb: client: fix dentry leak and data race in open_cached_dir()
+
+Yifan Feng (1):
+      smb: client: fix the inverted setuids mount option
+
+ fs/smb/client/cached_dir.c  | 70 ++++++++++++++++++++++++++++++++++-----------
+ fs/smb/client/cifs_spnego.c | 12 +++++++-
+ fs/smb/client/cifsacl.c     |  3 +-
+ fs/smb/client/cifsfs.c      |  4 +--
+ fs/smb/client/cifsfs.h      |  3 ++
+ fs/smb/client/cifssmb.c     | 20 +++++++++----
+ fs/smb/client/connect.c     | 16 ++++++++++-
+ fs/smb/client/file.c        | 58 ++++++++++++++++++++++++++++++++++---
+ fs/smb/client/fs_context.c  |  2 +-
+ fs/smb/client/misc.c        | 32 +++++++++++++++++++--
+ fs/smb/client/smb1ops.c     | 17 +++++++++--
+ fs/smb/client/smb1session.c | 51 +++++++++++++++++++--------------
+ fs/smb/client/smb2ops.c     | 16 ++++++++++-
+ fs/smb/client/smb2pdu.c     | 16 +++++++++--
+ 14 files changed, 256 insertions(+), 64 deletions(-)
