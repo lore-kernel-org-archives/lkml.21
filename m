@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782277;
-	b=IZS9X/QcmoydqDvh0NSywehbBvq2cTDj8udAUFQCXo3IIiRgfggRM2xgTiRT6eUfHfU2
-	 hQZef/QF9QunJqhiLI9j/NiL7GMio/IAdfMDYtqBrji8xA55xOEumiRhKEfcyxHf2DD0M
-	 oDOtDJ1IfnMG0Be3Hmey7nCN7QseARPgeS8qbhrwYgqsmCb7D5nnPrzDprBhA0HJbJeeF
-	 odPDPFgbz6Es4ckRO3InM963PgbLFk4Idk4l79iIbVtkA2SQI94vVCXSUvNBK8yXyCYni
-	 wXsqyra6wXA4OkxL0g7G9ht7sBAFpxl0qNwn9OJYw1vbKvVf2Ucj2saJoI+yHlBTSKw==
+	t=1797782280;
+	b=S+NY12/bVcvg2uNjkIm0TqfC3UlhWgLPQCiCKKnRuImGyo/iy0B2B/++bzTtE5jok68v
+	 X0vO0xCrxTOJEZGwsSSU4jFMFc6Xe3uXDm9DfHHLJG+g5UQrbLEP+pchblfC736dAW+IJ
+	 pVKh6eWjmAH9Aga6bUMEBC1DW6S3IyfN2zOfVfPXMN01BIU0jbo2bgRluVIi3s7T56HhS
+	 G6WHJNpxAazLVUpOh+tdKIwW6dOXLdEp5ddX3xZeHwO4sB2VgfGIPAkhsTWGBg56mKD31
+	 Bw1YytBa+qxWbduHMz5hpUg8cmNPxvze4Q5WExQGAoD1jPud+ux4J0sMwuPvOftNoPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782280;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7mmfzZp/pksn74bdLgiSWNxWnzO3nh1Yk8+JOG1aNto=;
-	b=EYc61orYGrk01wSPkOzJZBLWg8LqU0i4eEtfleKmUnif9b2ZFZHP72+mVjBpcqjN+FkL
-	 O6mMz+iF+HyB3u2TngB+jdBIBeuIeRWxSx7HE5xXDEx6v59II58nYWBwhyAF7+a/0jGyI
-	 h0V00WqTxz1PISv7eQ05tmnR/1XTW2DzXiZ7u2m1b7KqSDW08U/jUYOrwXwrfl0Hd75lS
-	 OoEmWNopWxTrT8iIHeCEuPvRcxzQIA62amq1Lo/wa7qiVq9xn8vfwG3dpt9uoR1oJuzAC
-	 M9uLSuiwIeKI7N2aJ+bBkdSsXhdE94E0NDjUdWRhZ1qvbR9zoAR3wVywFlgbTkWC7Kw==
+	bh=JY3GtdYDvfEjz+2mkeAwMmsfOV05v2ZoOhPDRePdbdg=;
+	b=OZBULtLwTgHPrx3Bx/jRRIdbTsgGfmS1LmSRm+Xkk4r2ShqtdzL+sT9v24CW/ptQIN6d
+	 tMesERkbuuCdEW7ZyWUEwSfSojPDSm9+DtQWNyUJtLhh8HanTuosjO+C1dcR31meUe4Uo
+	 ClgzWxMzuLtq31F1+NZm6qUWFMnJEbrzsD77LKKMf+B5GGxm7k22KGK2g+2Ez6iiIjeTX
+	 3Q+qqtsXL8IyiTzfPqjtLE//bi4EH6w31HMxjqvOxKOKKUpU52WoUC9IMYDuV0j/jXdpk
+	 wJMQ99jc9NMvVucdKj6D07FFyVA8iTQRh6bVh9xUAYNoe2P11deNR77Wc8r8Bzp+PUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GSmvmjHW;
-	arc=none smtp.remote-ip=91.218.175.109
-Received: from mta0.migadu.com (out-109.mta0.migadu.com [91.218.175.109])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FfKUsv90;
+	arc=none smtp.remote-ip=91.218.175.114
+Received: from mta0.migadu.com (out-114.mta0.migadu.com [91.218.175.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517EB606A336
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517EB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54798606A334
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54798606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GSmvmjHW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FfKUsv90
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9fxEdz9eELbWmPNuJXr6/9UwREsIIXOvY3u5vEhQbFI=;
+DKIM-Signature: a=rsa-sha256; bh=1OkRHoVmGQtsnSovmB9FdvUNl1lF5PKSH+LLuJowBU4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797782274; v=1; x=1798387074;
- b=GSmvmjHW+GG3ASveMuSz5RKZGVkBRNIdusnpf4mO3Z9TMhMAsw7JVKAt10nQOS8xfoyhyjI3
- M/5CHTU/kVbTTGHIWgLOUYTo4DNG3W6+zEFJvoM8I6pSqj2SuoUYOVA76E+JPU7tbmtJ2yYUecL
- rP5NBdR6N7fPOMTefBqZpmEA=
+ t=1797782277; v=1; x=1798387077;
+ b=FfKUsv90GsVVvmKTLqH2j2JJ+Qn/dT1bg35HhpHvGbayQetcJ3sJQBIyKPCXgY6LzlLa4Bk+
+ 3iHYRC+NHmmVSUo7LhqWVtT4J2badu/DGMLQMxUmoUR/QWhT/Li77saImUa6IZQ3kQr99Uu3T4h
+ 3AeD10YaqaRs0KvNDHDaMDUA=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8420101ee9a35db9;
-	Sun, 20 Dec 2026 15:57:54 +0000
-X-Mizu-Trace-ID: 8420101ee9a35db9
+Received: by smtp.migadu.com with ESMTPS id 993b56ffbbafa177;
+	Sun, 20 Dec 2026 15:57:56 +0000
+X-Mizu-Trace-ID: 993b56ffbbafa177
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: jpoimboe@kernel.org,
@@ -57,9 +57,9 @@ Cc: peterz@infradead.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/5] objtool/klp: Build arm64 test fixtures with ftrace
-Date: Sun, 20 Dec 2026 07:57:37 -0800
-Message-ID: <20261220155739.400833-4-dongtai.guo@linux.dev>
+Subject: [PATCH v2 4/5] objtool/klp: Add test for mixed arm64 BTI offsets
+Date: Sun, 20 Dec 2026 07:57:38 -0800
+Message-ID: <20261220155739.400833-5-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220155739.400833-1-dongtai.guo@linux.dev>
 References: <20261220155739.400833-1-dongtai.guo@linux.dev>
@@ -76,42 +76,97 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-klp diff rejects a changed function without an ftrace call site.  The
-test fixtures are built with ftrace only on x86, so on arm64 they have
-no call sites and 34 tests fail:
+With BTI and without CALL_OPS, PFE offsets can differ within an arm64
+object: +4 in a global caller which starts with BTI C, and 0 in a static
+helper without it.
 
-  error: objtool: target: no ftrace call site, can't patch
-
-Build them with -fpatchable-function-entry=2 on arm64, which is what
-the kernel uses without CALL_OPS.  If $CC already has a
--fpatchable-function-entry option, keep it, so that the CALL_OPS layout
-can be tested with -fpatchable-function-entry=4,2.
-
-With Clang 22 and GCC 15, all arm64 tests now pass or are skipped.
+Either entry can come first, depending on the compiler.  Change both
+functions, and check that klp diff accepts them and keeps the PFE
+relocations at caller + 4 and helper + 0.
 
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/tests/lib.sh | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../tests/arm64/fixtures/pfe_mixed_bti.c      | 26 +++++++++++++
+ .../objtool/tests/arm64/test-pfe-mixed-bti.sh | 37 +++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
 
-diff --git a/tools/objtool/tests/lib.sh b/tools/objtool/tests/lib.sh
-index d07eb07d1561..0c704ac5a8a5 100644
---- a/tools/objtool/tests/lib.sh
-+++ b/tools/objtool/tests/lib.sh
-@@ -172,6 +172,13 @@ if [ "$KLP_TEST_ARCH" = x86 ]; then
- 	FTRACE_CFLAGS="-pg -mfentry"
- 	[ "$KLP_TEST_MCOUNT" = cc ] &&
- 		FTRACE_CFLAGS="$FTRACE_CFLAGS -mrecord-mcount -mnop-mcount"
-+elif [ "$KLP_TEST_ARCH" = arm64 ]; then
-+	# The layout without CALL_OPS.  Leave it alone if $CC already picks
-+	# one, e.g. -fpatchable-function-entry=4,2 for CALL_OPS.
-+	case "$CC" in
-+	*-fpatchable-function-entry=*)	;;
-+	*)	FTRACE_CFLAGS="-fpatchable-function-entry=2" ;;
-+	esac
- fi
- FIXTURE_CFLAGS="$FIXTURE_CFLAGS $FTRACE_CFLAGS"
- 
+diff --git a/tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c b/tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+new file mode 100644
+index 000000000000..e0277fcd259c
+--- /dev/null
++++ b/tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0
++
++static const char __modinfo[]
++	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
++
++static int helper(int x);
++
++/* The externally visible caller gets BTI C. */
++int caller(int x)
++{
++#ifdef PATCHED
++	return helper(x) + 2;
++#else
++	return helper(x) + 1;
++#endif
++}
++
++/* Keep a direct call so the compiler can omit BTI C on the local function. */
++static __attribute__((noinline)) int helper(int x)
++{
++#ifdef PATCHED
++	return x + 2;
++#else
++	return x + 1;
++#endif
++}
+diff --git a/tools/objtool/tests/arm64/test-pfe-mixed-bti.sh b/tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+new file mode 100755
+index 000000000000..8698ebdee70b
+--- /dev/null
++++ b/tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+@@ -0,0 +1,37 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# CONFIG_ARM64_BTI_KERNEL without CALL_OPS: PFE offsets can differ within
++# an object.  The caller starts with BTI C, so its entry is at +4; the
++# static helper has no BTI C, so its entry is at 0.  Change both, as the
++# compiler decides which entry comes first: each must be accepted as
++# traceable and keep its own PFE offset in the output.
++
++. "$(dirname "$0")/../lib.sh"
++
++setup
++cc_supports -mbranch-protection=bti || probe_skip "compiler lacks BTI support"
++build_pair pfe_mixed_bti.c -mbranch-protection=bti -fpatchable-function-entry=2
++
++assert_input_section __patchable_function_entries
++for obj in "$orig_obj" "$patched_obj"; do
++	entries="$(in_relocs "$obj" | awk '/\.rela__patchable_function_entries/,/^$/ {
++		if ($3 == "R_AARCH64_ABS64") print $5, $6, $7
++	}' | sort)"
++	[ "$entries" = $'.text.caller + 4\n.text.helper + 0' ] ||
++		probe_skip "$obj lacks the required +4 and +0 PFE layout"
++done
++
++assert_checksum_differs caller
++assert_checksum_differs helper
++run_diff
++assert_patched caller
++assert_patched helper
++assert_reloc_count __patchable_function_entries 2
++for entry in "caller 4" "helper 0"; do
++	section_relocs __patchable_function_entries |
++		awk -v e="$entry" '$5 " " $7 == e' | grep -q . ||
++		fail "expected a PFE relocation to ${entry/ / + }"
++done
++
++pass "functions with and without BTI C keep their own PFE offsets"
 -- 
 2.53.0
 
