@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780830;
-	b=CUEagLUGonYau0tvPL2iHvbwgG1s3FTfg84fror4RRTA+Lhf7kMjwP7PwLan3V9BTqy3
-	 Ek2pUNDXR6KnvoVX8Fow3rqIByAkMRaJef9d16kWfWcY5YS2GsX7uu44Uj+/Fp2P4umDe
-	 1n+T8Ti24U7qL2RzLsdKuAZ4sKMSMRiVNOjY79TSV22+EnjafFw/Fvry+SYfwypnDmqv6
-	 oTWU3nAiKXipBELEA71HUT53DQr9NEdgEBw90bSi97Pzxwlpa0MOYRwmvDGQsGPhV8zfE
-	 p+DCn910AfHgxJ2FpGsc6hhCpPK7ycdGF0eAimgJvkRrqaKZA4uLjr52GcHV60kMwnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780830;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=z8HcwM/k5RGtihBdB5udQjjQb/SA9mwqVFSOKS4m9Y4=;
-	b=lvwgBVxg5uYLijaFCOoSOGRAfy85LKBFwmpa9erN19kdOcOgt77Dq4NxSmsI15WMPnlr
-	 LZx11Zq6+RWa94plV7cbLJBQPRPWzWetgxsBEf9tShhx438JKEgqqLVmPmidEGzrakzOR
-	 SH1LhpVMXGwajvOmQNriR4dRkJonqxCD6b3K+idHk4SdAdUYQl/d6T29fLsc56NMlKEZH
-	 eAseHVProPDdJwlsQ7HDKNFdaUH98iE3Kk3FoeEnBT+53p6DwkuCYQ4M7BVwxJavJvFwK
-	 kZMyiYPFQoxDrzTF4q1D8QbN8+zZ8RTNMSAC/fKH2koZ2RvoneMle4do19Iy7IpzH+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VWuqyVPc;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797780952;
+	b=vloB3g29ymQ25na3sPq+V0IUK/Tk3pLbGsakHOH7PeZY5e5tcvB2bWm75B5RRl/3L4KI
+	 Pb9+yXUbcmRtB33LDlSWnMBtSS1ZtrzSDb8MBUMxUAklBp6YAssYuUs+QgD9X7pEwu3wx
+	 Q2qCRPekjcKodLC74OtfLcvzw3RBl+R9l+mWS80noizd/n3rX6shaq4894rz0u9ReHuzI
+	 44Oyu8W4GFvsgDjKsp/h6wGRQzISDNGxJWpExuOL5N0E8Q+DFIyfaewmy0SMZItnc28FO
+	 j+9HauLL46buwoMMt4OhW6fTkbgN4XTAtjg+E8IGgYuJ1C4b8kvZtCgG3yFdTLhY0jA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3ltNOCJwWpF6CAozGiMftd1sM+LpXevCrSqrNjF65/U=;
+	b=o3Rg2OvgT/M2cIBfIryXZuEiqg4l59OrXogp5XCRKuYxtGv5123h2nkkxAJKAKUeen2V
+	 NYacgnTXsxqMlQMyEzeqaM2ImXt7DhqB0T4RzVuD6A9FlMrlHK4ssoWariqI4bNSpVM5m
+	 iWu4wJFzZlM4znrgf7yHSvz1CGlZjp2p5Fn1iFIYteCJLGF461VrEFnqbDOYfkBFjGz4+
+	 R3DJ6XB5p5JGECrBFLS47HsSSYNMWMLDE4J8/f9V6fMWbeSBSap0iC3GDtekW5twPdhRm
+	 xfsxt1A6dNdunW9NtT+xzIxY7FZLsz9wYKsRmKIf9tv//hQKI38I8rY8sFXBDtV2l/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uber.com;
+	spf=fail smtp.mailfrom=uber.com;
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b="m/Kpwlgx";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F8F606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8C7606A333
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8C7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VWuqyVPc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797780827; x=1798040027;
-	bh=z8HcwM/k5RGtihBdB5udQjjQb/SA9mwqVFSOKS4m9Y4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VWuqyVPcnx/J3y8CuPC/zm3PuY8ReWL5CXQyYBoXFHlzVBgiivN7lYbthaHdEGj07
-	 /hP3HYEC4Itd1VHLTaXUHsAizILxheUkssAtrRF34ezg36i53e+H/mGPjL7gGtayXp
-	 U4FgxBkjoZTkk9ThC57Z59WuK69IzTPtk8Abdqmq/GmXK3F6hJ9+jLPpIRaXUnnr66
-	 WXbRDUdVFUK3JsB2oWU2lWcesr+VbVzcPbK+CQBAmJuOpJbcmOhew1+91nLCwWsbSG
-	 UQ+3zfd/T6HzthSqpmcpl6SMpXlzoFsvvkl3Au5zmydYaAhvYuOneaJTOvuDviX+uB
-	 u0SHTFKqPY78Q==
-Date: Sun, 20 Dec 2026 15:33:41 +0000
-To: Jonathan Cameron <jic23@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
-Subject: Re: [PATCH 4/4] iio: adc: mt6577_auxadc: Add efuse calibration support
-Message-ID: <eSv9h5c86zKNMnW3kEqw0h7onEFEkKsyeVCglDtxKjEaYDMHxl5xXK-4SOm_tvd6b8v3FUXPJ2TauL-Tkdm70x25ukRJANfnAtKzCWmH1rs=@protonmail.com>
-In-Reply-To: <20261220151955.2032643b@jic23-hlaptop>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com> <20261219-6768-adc-v1-4-6f05e5eb6d37@protonmail.com> <20261220151955.2032643b@jic23-hlaptop>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: e28de1915873a82aa9361a22ebfe52e8ed8af075
+	dkim=pass (1024-bit key, unprotected) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=m/Kpwlgx
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-68081eb31cfso2569486d50.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:35:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797780946; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p7PCUHOlyDSMGWMGlx+CkPp9PY/IZV1VXXtAV4jv2m31oRd6K5Jcu2dYZKbV1am4+y
+         4dHRUqcCW15FLztDoVxGAyDZVZumccOo+Sib8uq8AK+2UdYOVqN4n/CA4eC57VXy1b4w
+         0308cO39SGQMYiZBvDaeWHXZKmfb3p8B2zNnXtr4z/63mMNmfGRfsoJ22/0tQqnmIeys
+         r1Q1H2ErshPmQM67XN4pYUoPgOsY/Nl6fTQ1vJkCwGu1qyE+H7f7a19fkgzA2hh7y1ci
+         BguL7WzAPyzuvBk9g6W/g13C35qjrSph/re3tEU2dy+KQ1N746H5xByLR7Y3AnY6fx8K
+         CFuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3ltNOCJwWpF6CAozGiMftd1sM+LpXevCrSqrNjF65/U=;
+        fh=A1qpm08Z1f1R3Qbg9CKTQJrf+UDc+vVMVOOIat3qdyo=;
+        b=FMQsUZYHAyYpPPcVH/YKM0xmRF73XyFKVFIgV9OcJqiHYlkD6tlBl1etQIYH8oOJvS
+         7iqHeyk2SEknh1AHslLp7c8JhvvufqgOFioMY51oj2zK/EtogaDDJw2j81x8oDVWP+0e
+         vL1VwZscbxnz+W5BtCgpafqiyZW8tKIaieOI5kChRvNNPFtt29yx8miq0EfEiCFMxKRX
+         rC8p457LrcScWzqRcGEWiQqU7tlirjc6gVJ70xkfaCsB0p3QlzR487q6O1uOn00sNahc
+         7mAsR7Cuusaap0adWGpiYrHqOGZdBG9HzSQB1waMVrO1SA8LiDak1/o0sIEJc9EuN2cF
+         k8Nw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uber.com; s=google; t=1797780946; x=1798385746; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3ltNOCJwWpF6CAozGiMftd1sM+LpXevCrSqrNjF65/U=;
+        b=m/KpwlgxG4nYiBxMXtLPYxlJTKnj+PLhpgLp0VjuJpOe66WUeUruN9Rgb82dJtY0jz
+         kt0MICw43PWaYoUsgQI1hrLjvyzSS/yvKuFRCzRh5cY9vNMgKRiEHrdkgsFdUY/zTct7
+         kpuxGnSFJRCIim4pPTc9bim16QknHixzBljkM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797780946; x=1798385746;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3ltNOCJwWpF6CAozGiMftd1sM+LpXevCrSqrNjF65/U=;
+        b=s1SbTfnC5RpsDfNsxLnq7kTcOyTdKt2qnOTuRUnkTOska/xVimiAJb3sUR4Gfh8Lx1
+         DFd5CYEjsRAwmCUT93hy1s9kdvVnQ1scmjbJF9onGM2elFIQIuZspd+g7SBTba+o9qKN
+         ydXMf1FF4SIdf2RL8Hu+Hcl+ezWYIkDe4xaoiC7ePQp2jK7+idO+xmSPB5eg0amJqMiQ
+         HFrpajHWCGQeeBhkBjQ7g57mIFrsujSJZ2hoghA21uyEq7XWfAh1B6aXShBwmDXJ3IZJ
+         oHYoEYt827GmwtQr58mobug9ONtN8JqnTjvAxgqmoFEIiqE36OQYDHOmUJ/rTqd/eFfu
+         cDTA==
+X-Forwarded-Encrypted: i=1; AL+hErEI31iATm8TNmr3pDTSLNb9VJQsZhBZpycw8hfPGvw60aFaBxf62uq/DWWVSEcllEMJQ+uOuBykAW6H094=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeMY5qHWGzn4tfGNujNptkO6Rh0M3AvXkYopqo1MIHOyYmje5H
+	lxSjwbaAvF0PTdVkeA9NBHl864Nv/m4N8zCXOUiDTQUqAOLsr1AMsLByy0DRclLj9Xt6RfF6jBq
+	GmgIvWg15sMt4uMKYh3m5iIBiNtOlEnU8n/PEN4Qh+Q==
+X-Gm-Gg: AZFdTZczBBzDScZ2+2i2+/ZGXuWqktYxazXMXfV6UIbt3KE6sZb7FjmVAm7+rTX22Oo
+	Ml8hCOaHY8ZhA6bUoDWPYZ4QjifFIjQCC3ZWJkYvhG3m0ksK9nyBusOw9tk+bm5CW2ibA5daAyK
+	3wskNhNAsCBR710Lf7iVqTof3+yHsM5jrBpc3aappk3mflt0v0Tv6diXPcEhDJpha8+FOhbG4PV
+	5rNly4FU+ihC+a9/fzDqnr90KS4gjIVuqkaoWGp5P0PUQn/5Oqhx4IN9itzNkEiC6qacKCcgz+o
+	DFyXNy1ZdJsfC7ll1nlcek672/X6Ouupkb4KyNTsPOdhe/vbRWbidx+A9Gec3B7kitqyfAdAaZ9
+	C4SrmIZ5HdYweCA5ONI614xjXdFdJe+1W9bpfGUvw7A99NrDr9OQJOKOFG3YLE6IsedHGnAdX8I
+	UsG5Qx/DNLbuxw71Y=
+X-Received: by 2002:a05:690e:1508:b0:680:9546:b41 with SMTP id
+ 956f58d0204a3-681d9969cd7mr1001817d50.3.1797780945555; Sun, 20 Dec 2026
+ 07:35:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,76 +101,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com> <20261219-perf-data-pprof-v1-3-c5c33b07f64d@uber.com>
+In-Reply-To: <20261219-perf-data-pprof-v1-3-c5c33b07f64d@uber.com>
+From: Alireza Haghdoost <haghdoost@uber.com>
+Date: Sun, 20 Dec 2026 07:35:28 -0800
+X-Gm-Features: Aa3M54r9lXQTbWQpSLt352JdS-qnsgEYmYh-sgMS1xm-HI_9H6uTwwvuBSiwyOI
+Message-ID: <CA+w=M=SatRQMcV9vD_wtc0vbBWF5uyZwhRe-4rSYX6NpS1BZCA@mail.gmail.com>
+Subject: Re: [PATCH 3/5] perf data: Add --to-pprof conversion support
+To: Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sunday, December 20th, 2026 at 5:20 PM, Jonathan Cameron <jic23@kernel.o=
-rg> wrote:
+Hi Namhyung, Ian,
 
-> On Sat, 19 Dec 2026 17:05:00 +0200
-> Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wro=
-te:
->=20
-> > From: Ben Grisdale <bengris32@protonmail.ch>
-> >
-> > Commit 6d97024dce23 ("iio: adc: mediatek: mt6577-auxadc, add mt6765
-> > support") added mt6765 support with mt_auxadc_get_cali_data() that
-> > returned passed parameter as-is, without any processing. However, SoCs
-> > compatible with the mt6765 auxadc support calibration for better voltag=
-e
-> > reporting. Add support for efuse calibration in the auxadc driver.
-> >
-> > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> > Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6768
-> > [rva333: reword commit, clamp result to 0, use FIELD_* APIs]
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->=20
-> One question inline.  I'd rather not generally add prints to the kernel
-> log.  I guess there is no other way of telling if we are calibrated
-> or not, but it would be good to understand if expectation is that almost
-> all production devices will have this calibration.
->=20
-> > +static int mt6577_auxadc_update_cali(struct device *dev,
-> > +=09=09=09=09     struct mt6577_auxadc_device *adc_dev)
-> > +{
-> > +=09struct mt6577_adc_cali_info *adc_cali =3D &adc_dev->cali;
-> > +=09u32 val;
-> > +=09int ret;
-> > +
-> > +=09if (!device_property_present(dev, "nvmem-cells"))
-> > +=09=09return 0;
-> > +
-> > +=09ret =3D nvmem_cell_read_u32(dev, NULL, &val);
-> > +=09if (ret) {
-> > +=09=09if (ret =3D=3D -EOPNOTSUPP)
-> > +=09=09=09return 0;
-> > +
-> > +=09=09return dev_err_probe(dev, ret, "failed to read calibration data\=
-n");
-> > +=09}
-> > +
-> > +=09adc_cali->cali_en =3D FIELD_GET(MT6765_AUXADC_CALI_EN_MASK, val);
-> > +=09if (adc_cali->cali_en) {
-> > +=09=09adc_cali->cali_oe =3D (s32)FIELD_GET(MT6765_AUXADC_CALI_OE_MASK,=
- val) -
-> > +=09=09=09=09    MT6765_AUXADC_CALI_OFFSET;
-> > +=09=09adc_cali->cali_ge =3D (s32)FIELD_GET(MT6765_AUXADC_CALI_GE_MASK,=
- val) -
-> > +=09=09=09=09    MT6765_AUXADC_CALI_OFFSET;
-> > +=09} else {
-> > +=09=09dev_info(dev, "Device not calibrated, using default calibration =
-values\n");
->=20
-> That's a little noisy but I assume we don't expect to ever see this on pr=
-oduction
-> devices?
+Before I roll a v2 to address the valid points from Sashiko's review,
+I wanted to check in on the overall direction:
 
-Ideally yes, production devices should have calibration fused, though
-in practice it depends on the ODM. One ODM may decide to fuse, other
-may not (especially on relatively old devices).
+  1. Does adding --to-pprof to `perf data convert` make sense for perf?
+  2. Are you okay with the small self-contained protobuf3 wire writer
+     in util/pprof-proto.{h,c} or you prefer a different approach?
 
-This behavior mirrors auxadc_thermal.c driver, which also prints dev_info
-for uncalibrated efuse values. If you prefer dev_dbg instead, let me know.
-
-Best regards,
-Roman
+Thanks,
+Alireza
