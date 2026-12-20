@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813985;
-	b=dXQL95jv69B8GGtYlH1EVrv1+LnLYxCPaGv+VvSBBq35D/+QPR8/gvMycOy+1WPARb8G
-	 nkLanTcYgjthwK4xxGIlLe0JQeyGYvH2fi0/1KGKr1Z5EHjULYXgXeN9qisdmZupId79k
-	 p2mhDERxMTRHsus0k1g8myiYbL8Ar2ID9PNj+haIOlmxQ37esLGrQ8N3wZP8cF0JJxR4+
-	 SQpt9Hk89L+fVz0nvZtc7LXi8iwSkutY6bpZHLA+bjn1Had5k3T6d33474a8arD5+SvBT
-	 YKhwaa6WMKkG/shJ5Z5jm+ZLG8Tw78lUd2suISETQVjgIP2qX2nyhsYU5NTAH6C59rg==
+	t=1797814035;
+	b=qb+2s40pfcbJ2lIPZyUtaONlx/XcaN5OIWNF+ePOda6wDn0br/GNVsJlPESqabAlxmsr
+	 J53FEjZE3245oO92fG9iu46UZr/MGZSjw1uGzUmDRFbRdZqHNxtbRer9LfCblv4T5m641
+	 wQ9LHUPhVvfwxeVk5RSOFrlPkXon/bDY7IE/KIF2TlI47gGldPl/fC+3eNEfAFAmTwyDT
+	 MklxqDXwMdwOafGHaT2s/4c51QZVVKbPVpAwD0yGTyoZUqk6eKS9cCQqQyueYLl85CqcY
+	 ajKpCEt7hlSgLLURSil3fzzAsTQIPr97Me0JqPBZOE2EfaLDmFNsW7QuU9F7U0T2vzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797814035;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ds/500kLY1j0kQYkQazUTL5D+isaZLUmYbSnVbPfBjk=;
-	b=fhkLucV8ypk8447yIcrnjmMzq5mBU5ZJ+AA1LbhrXWdcs3fwgN4NCvIjGpZBXmUBVffI
-	 +Snn5pqYa3QKPsQX2exFtmGxu97A+g/4VygZruNp7ttMnp6br0h8SoSGXrbdLvCB0AiXz
-	 Q7Q314ajUmn5+VRPgZ8oehajDdD/teQPm2QByjfUN6+nCKCkcJZc8hfekQYUDB4ZLh1pL
-	 vYnokNkIKMikgHgiapFSvWDvg5++kniTfvDj56eNq66sScJch2XGiuni3R/mI5hMAlfPz
-	 jeM86Bc+LyRX7AeyuHAQSEXOfsKe1IXIGSY3kFbfum8FZzRYAlUrECMLYRzEeUz+lKQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
+	b=lRm53dqe61zuf4x1rChLzQ/41sEk61J8raSyn9fcPOHP+S4xaDyVToSUH6EssvMvrSPN
+	 zAciJvrI/fzFzfYS1uoXiH1UrgWdlc9v9377ZWbvPuiLmGDN8VCffuuoHq30xH6wXD0IO
+	 lPAxpu4jRMN1TiwWVIDjMPQ+v1WkY1tOrPovaGPUxA8wS7o6eWJhvmTC6QH7nyBQOhe0z
+	 IO1iP47yesVU+RpnyElrH9Hd8+0URFHljXeRU9hz/QYsg4GJVEgDlGo5HafH168CdlxAz
+	 myhwEBeD3D79iSenIBCpKBUAdQmQK/z4NP39KQP9O0zKrVsoXc93JlnTAyzkkyvf1yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g63+SavM;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H204e+d8;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3864A606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3864A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D25606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83D25606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g63+SavM
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1712858b3a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:46:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H204e+d8
+Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3bb8e6d04f8so49384a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:47:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797813984; x=1798418784; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ds/500kLY1j0kQYkQazUTL5D+isaZLUmYbSnVbPfBjk=;
-        b=g63+SavM7wj5cmf2WKJPmnY7pkz2PyCc80ZLJgNwTz26qPT9xVytUYqEmVzKm2gSXt
-         Rd5ZAZTtUZNLQnxxo1HdIYTSjZOMDj+7c2s0pCbOoW5rqhNYEiOzdk8D4Pm/7SxkO34A
-         LeoJ999ZATgeIvjPpwhP5JnPuMekWklVU4Tu+Fg6bk4OglF1g4IX0VtJviCVIBf/aUn/
-         I0uWkWa+9Vbzx9T6y5zMBdDGeq9UN3EdBP5cZTlRTMrGKjpHCVdz2yreLP79VB9QsbyN
-         bRwwbP7MtAkDnYQI6yf/Af9kdh/AnspghFaQFgOe3GrZQXYxwyhY0sgBfbtD3kcREx6d
-         8R+g==
+        d=gmail.com; s=20260707; t=1797814035; x=1798418835; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
+        b=H204e+d8Q5DVR0LqefXmzThc96O13+ULCr3yCBFvFJirTlmLu4ncKCp2yaScHNLBTT
+         TXIk0YDTFbRGAkCsnEO6kUr50jmptfqDGYj1WfH2A+/1xgKlIGfXdVazMR0vfuqCtE2s
+         CJS5Du4+FUQvMqsvk8wBf+jno9jgOV0V6C4TPeaYJMj0QQi/49QyDw6B7KY2ug6ut7x0
+         lr9EPhJAsLxSI7EybpWAOo4Vq4xTgvhrMHiWGCx3nfarOLp2K0u6Z1kUjBeHC1v2Gbdd
+         Wj4uOO7ivOuEZGVWFx4aINPMAvxIOzvOSCPHaBdgEM2rDkYgtaNhB5XtMKV9n6MapPMj
+         W4nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797813984; x=1798418784;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ds/500kLY1j0kQYkQazUTL5D+isaZLUmYbSnVbPfBjk=;
-        b=PivccFKycjSsUM9P6949Zg5oVMdj1Pb9ls1rVM7vxL2CrDeXdyJHiw2VRy1RsVRyMJ
-         Te/BSR9i1t/p6KfGavP8Eks65SVrV1Pv2NKMAFg1tMIoOqMSDM+1vAW6W+q46pV0roxx
-         VBbbZ/wB5UmniHis1saPsoKY1s2tnHFxOy0Wux6NkA+AFSzoMjrNBrx5r8riV/5Fx1uY
-         MNuem5YHC/xiPGDpDCV2TvzyfYd3vWfMUDW/gAtBg6BJFJoL7NBdb6x7EbbDz+aPOAy4
-         OKPa3CZzHuCcIKcUG0bKHoRyicb61XW2VtBPOZiM1QlyLsLde5lH8LZpUWnqrZuTee98
-         ++XA==
-X-Forwarded-Encrypted: i=1; AL+hErGZr+Hja/JVp2Tc5OpSE2G0naZrj+EvQaRbPnMkCzHBh97bo1xuC3NVSfUGteWn+Ib7P2O8nn4VYcPEdEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbZ0U1TnyPjf9aooH87LeJe57Oq2fT4Dln2Ucx0PAPfzX8gJL7
-	zVD+A7SqLtsakfDhlSQ1rfff1s2Ww2rXF/0XuBw25D4CRjJs1YtuTGtW
-X-Gm-Gg: AZFdTZcUc7wj5qJthRsM7uPkTgVdjA4hNMJ0/MhpPVX4x5GXK5GIHOqwxJjQNkQZHgS
-	RjsHk5PZiZCIFcXWKeM8tTVQ1pOYo9FPvtHEnxrzBw+eQdVhlAJXSEcPOsU/gISYHH6B2j2eA5q
-	myIta2LZOXB8p+xwWQFRkAfDJfjCjQkw3bD1fULJLfXGitTRf2k9RXXcdoTbKf6joChrFbaaa7C
-	WsF1xA3LkJAeCi5uFB8VR9o47gorr6fOOfD9hnYz6Z0agIVUB9Hywd4hBZX1goWZa2NjKlFiG6F
-	aevEYfl42Hz1RR6fZ8BeTrwTRkXK6j3yLyyeEkVxcfUuq294X87WL3d1lqnsH+3od9NYJpd8J+h
-	XCoGkOuZGVgQG/HP6HCM1gyrblUOIYhFO8OHu6bJ3VVtVbEhXOP6CAEqojj+5UHuU/iWnm2GSLL
-	URpzDUOnN4UnQ/UMU8o9grmZ1Z+uDeEfLljwhPCT+Qj7Zb0/gTvl5sJqP/PU2RJ293u/f7utH2A
-	XNEariCboLlxU0BxV328i9Xstat1QG2DvYD1a/oiffvlOoJC3t2Bq3ive2EeHxMVs6edL8UH/Lk
-	hldjgUG4tuY97Jx2sD/+9cdMbblSL6USREKc5ur8Qg==
-X-Received: by 2002:a05:6a00:929b:b0:8e2:a5ee:b3b5 with SMTP id d2e1a72fcca58-8f246089db3mr4256784b3a.15.1797813984537;
-        Sun, 20 Dec 2026 16:46:24 -0800 (PST)
-Received: from archlinux ([212.192.12.80])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm4023698b3a.37.2026.12.20.16.46.14
+        d=1e100.net; s=20260707; t=1797814035; x=1798418835;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
+        b=pAgANwS4K+/ugv9KYZFCV4Cui+6/9HtvlH8R4jqR/1HNGNS9UHgTDrM+MOT3W9VM7W
+         xelsuvgpw+8U76LtpECiVDeVXePplF5UMHmHs+vEBnxRq++a8+leKRTO5lhf4x7QQ1xm
+         5DBHzhXMthfovlfTdQ7WnA1a0eZNk5tIZOzsJI6mKSAq12IgK0uq0iMU75x59imvC3Wy
+         bn0/+wktVd9n22/Jo+JEVejd4qpXzQh0iUxHjngVAWdBx52R4/1/fhyqsOfmsOI8K267
+         FiqSvo7K0TjsuPb1BRldyT7Y+Dw4+6HGIwyx2WpqjRNuXdSWRRPeK9iaPAt8h99svlyd
+         2mRg==
+X-Forwarded-Encrypted: i=1; AL+hErGjBduV7z1s8sDM4XZSfx1roLJ0woOi0BrUpZAs9QZ8GpG1K8DxywKKW1LrS+LqQTMXkUM47x4dYQXS9qw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvxI7YSlFYG7yHvY0l7IGsaS4vy4fNaJckkiXibTyn3hgYWy5Y
+	fiFVhXA2W2sYx/jmOUuxYWj+33TxEys/snDxjznx1fNOtnJSVTjSvDSB
+X-Gm-Gg: AZFdTZd7LP6jcDOu8bztSvnK/7mJDKRVvvSowzGDPgx7aclJ/MqskdXIhF3xqfekbtu
+	RzAivsUxx9XVaWDtaH+DyaGusC23JfCP71CHQO22BhUhRffEor9FDyD7TzzaqNFPg+8xiS9lycN
+	eLQ6SIYaw5VRNyYt5Ce5uXn6e9HZiIHdC/Lqw0I2ZSU3Plce81pGdo9EXbZWp4bmi0/lApmfrAo
+	05cdXtGGJuXWsHQ9jxbnY3XLIca+3KaW+ofRNpP9U5CC8YHlhMqO+C+WlcVjZBM0a43iejaG/C0
+	rXhP05f8Dqz3OCWOM7gkes2H0EOMS9k0aLJan6/Blwj3H3h5uIjcTnfn2XK2deziLx0RqeTPIyW
+	fcvU7UTKDlnm1afWwAYUaq282JS1cKp58OpcB90w46ZtpjofyqGAwLD3G824yhf6a+WMaTcRT1x
+	MdDjyrr1Qzw6FVLPoTx0uo5CtszHJ1Z4vUpxEfeGbZnSgMCqDsz94XsCRHd8iQqOwSXws0KYEk0
+	G4P//KyzAbykm4CS8UMYqoKsKb9gAFEuu5kMMD0OmjWvtOkAgkYn6X4JSaNR7bMDHtDcsz3uota
+	6CLGVeTjjafsXJ+9Vf20fm7Hxu/zydrpgBy0vilLCx9ydiZKDZWH0+h7LiKvcFZZ1pJAn6lCMRV
+	MPNDhg7k3ch3Bxy9cKsB/1OPHrG2xSRIiAfLUFrOWUzf8Cg0KdbqmnKiqUadUFfazkl7ZuMEFRs
+	EqP9n2BvJF
+X-Received: by 2002:a17:90b:4c4d:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bb66938bfdmr2502772a91.61.1797814034753;
+        Sun, 20 Dec 2026 16:47:14 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm3897343b3a.0.2026.12.20.16.46.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:46:24 -0800 (PST)
-From: Mikhail Kalashnikov <iuncuim@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: allwinner: add WalnutPi 2B board
-Date: Mon, 21 Dec 2026 08:45:33 +0800
-Message-ID: <a7ccdd4833ff3c6f44e57d7865192d48bd7481b8.1797812116.git.iuncuim@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797812116.git.iuncuim@gmail.com>
-References: <cover.1797812116.git.iuncuim@gmail.com>
+        Sun, 20 Dec 2026 16:47:14 -0800 (PST)
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Mon, 21 Dec 2026 10:58:05 +1100
+Subject: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,481 +92,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBBFf4V07ShT5OXK/zAs2jJADQXTAtEQ/
+ t0W40qXd+bck7syR1aTY5doZZYW7fQ4+JAcIqY6MbQEuvaZ8ZhnyDEGY8C0vZ1B9SSs//YEHM+
+ NLFCUaV4z33xYavRzt96qT3azvJOagioQUjgCacWgunAy5vQjDUhAO+2m0b72hQsG5XcM/h2zI
+ CCUSVrwtE5EmeXX1gjdH9VoWLVt2xupbruT8wAAAA==
+X-Change-ID: 20261210-mm-mglru-clear-idle-214fb81a957d
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>, 
+ Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
+ damon@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, 
+ Oleksandr Natalenko <oleksandr@natalenko.name>, 
+ Qi Zheng <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>, 
+ Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>, 
+ sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
+ Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
+ Steven Barrett <steven@liquorix.net>, 
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yu Zhao <yuzhao@google.com>
+X-Mailer: b4 0.16.0
 
-The WalnutPi 2B is a single-board computer based on the Allwinner T527
-(sun55i) SoC.
+With MGLRU, folio_mark_accessed() returns right after updating the LRU
+refs and never clears the idle flag. A buffered read of an unmapped
+file folio leaves no young PTE either, so page idle tracking and DAMON
+paddr monitoring miss the access.
 
-Hardware summary:
-  - Allwinner T527, 8x Cortex-A55
-  - AXP717 main PMIC and AXP323 companion PMIC
-  - LPDDR4, eMMC, microSD, 8 MiB SPI NOR flash
-  - Gigabit Ethernet with RTL8211F PHY
-  - AIC8800 SDIO WiFi and UART1 Bluetooth
-  - Onboard WCH CH334 USB 2.0 hub on EHCI1/OHCI1 (three ports wired)
-  - USB-C OTG (EHCI0/OHCI0 host side), one USB 3.0/USB 2.0 host port
-  - Mali GPU, RTC with external 32 kHz clock
-  - IR receiver, GPIO status LED, user key
+The page table walker and look-around also clear the young bit in PTEs
+without clearing the idle flag. Clear it in folio_inc_lru_refs() and
+folio_inc_lru_refs_walk() to cover them all, and in
+folio_mark_accessed() for unevictable folios, which skip the refs update.
 
-This initial submission enables only what mainline supports today:
-UART0 console, four-wire UART1, IR receiver, microSD (mmc0), eMMC
-(mmc2), SPI NOR flash (spi0, 2 MHz), GMAC1 RGMII with RTL8211F PHY
-and PHY LEDs, EHCI1/OHCI1 with the onboard WCH CH334 hub (the three
-USB 2.0 ports), EHCI0/OHCI0 (USB-C OTG host side, unused in peripheral
-mode), USB-C peripheral mode, SDIO WiFi (mmc1 with power sequence and
-host-wake IRQ, usable with an out-of-tree driver), Mali GPU, RTC,
-AXP717/AXP323 regulators, GPIO status LED (PB8) and user key (PB7).
-The self-powered CH334 hub is enumerated automatically and needs no DT
-node; its fourth downstream port is not wired.
-
-HDMI, display engine/TCON and MIPI DSI0, MIPI CSI0/VIN/ISP, PCIe 2.1,
-USB 3.0, the PWM fan and the A523 audio codec are deliberately left out
-for now.
-
-Assisted-by: OpenCode:DeepSeek-V4.1-Flash
-Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+Fixes: 018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap")
+Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+Suggested-by: Kairui Song <ryncsn@gmail.com>
+Suggested-by: Lian Wang <lianux.mm@gmail.com>
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 ---
- arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../dts/allwinner/sun55i-t527-walnutpi-2b.dts | 422 +++++++++++++++++++++
- 2 files changed, 423 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
+Based on mm-stable, which has MGLRU-FG now.
 
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d1f768dd64..cb9375d141 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -68,3 +68,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-walnutpi-2b.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts b/arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
-new file mode 100644
-index 0000000000..4581b534e3
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
-@@ -0,0 +1,422 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-+/*
-+ * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun55i-a523.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "WalnutPi 2B";
-+	compatible = "walnutpi,walnutpi-2b", "allwinner,sun55i-t527";
-+
-+	aliases {
-+		ethernet0 = &gmac1;
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	ext_osc32k: clock-32k {
-+		#clock-cells = <0>;
-+		compatible = "fixed-clock";
-+		clock-frequency = <32768>;
-+		clock-output-names = "ext_osc32k";
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		user-button {
-+			label = "KEY";
-+			linux,code = <KEY_OK>;
-+			gpios = <&pio 1 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PB7 */
-+			debounce-interval = <10>;
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led {
-+			function = LED_FUNCTION_STATUS;
-+			color = <LED_COLOR_ID_BLUE>;
-+			gpios = <&pio 1 8 GPIO_ACTIVE_HIGH>; /* PB8 */
-+			default-state = "on";
-+		};
-+	};
-+
-+	wifi_pwrseq: pwrseq {
-+		compatible = "mmc-pwrseq-simple";
-+		clocks = <&rtc CLK_OSC32K_FANOUT>;
-+		clock-names = "ext_clock";
-+		reset-gpios = <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
-+	};
-+
-+	reg_vcc5v: regulator-vcc5v {
-+		/* board wide 5V supply from the Type-C port */
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc-5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&ehci0 {
-+	status = "okay";
-+};
-+
-+&ehci1 {
-+	status = "okay";
-+};
-+
-+&gmac1 {
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ext_rgmii_phy>;
-+	phy-supply = <&reg_cldo3>;
-+	tx-internal-delay-ps = <100>;
-+	rx-internal-delay-ps = <100>;
-+	status = "okay";
-+};
-+
-+&gpu {
-+	mali-supply = <&reg_dcdc2>;
-+	status = "okay";
-+};
-+
-+&ir {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&ir_rx_pin>;
-+	status = "okay";
-+};
-+
-+&mdio1 {
-+	ext_rgmii_phy: ethernet-phy@1 {
-+		compatible = "ethernet-phy-id001c.c916";
-+		reg = <1>;
-+		reset-gpios = <&pio 9 16 GPIO_ACTIVE_LOW>; /* PJ16 */
-+		reset-assert-us = <10000>;
-+		reset-deassert-us = <150000>;
-+
-+		leds {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			led@0 {
-+				reg = <0>;
-+				color = <LED_COLOR_ID_GREEN>;
-+				function = LED_FUNCTION_LAN;
-+				linux,default-trigger = "netdev";
-+			};
-+
-+			led@1 {
-+				reg = <1>;
-+				color = <LED_COLOR_ID_AMBER>;
-+				function = LED_FUNCTION_LAN;
-+				linux,default-trigger = "netdev";
-+			};
-+		};
-+	};
-+};
-+
-+&mmc0 {
-+	vmmc-supply = <&reg_cldo3>;
-+	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
-+	bus-width = <4>;
-+	status = "okay";
-+};
-+
-+&mmc1 {
-+	bus-width = <4>;
-+	mmc-pwrseq = <&wifi_pwrseq>;
-+	non-removable;
-+	vmmc-supply = <&reg_aldo3>;
-+	vqmmc-supply = <&reg_bldo1>;
-+	status = "okay";
-+
-+	wifi@1 {
-+		reg = <1>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
-+		interrupt-names = "host-wake";
-+	};
-+};
-+
-+&mmc2 {
-+	bus-width = <8>;
-+	cap-mmc-hw-reset;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	vmmc-supply = <&reg_cldo3>;
-+	vqmmc-supply = <&reg_cldo1>;
-+	status = "okay";
-+};
-+
-+&mmc2_pins {
-+	drive-strength = <40>;
-+};
-+
-+&ohci0 {
-+	status = "okay";
-+};
-+
-+&ohci1 {
-+	status = "okay";
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_cldo3>;	/* via VCC-IO */
-+	vcc-pc-supply = <&reg_cldo1>;	/* eMMC I/O */
-+	vcc-pd-supply = <&reg_dcdc4>;
-+	vcc-pe-supply = <&reg_dcdc4>;
-+	vcc-pf-supply = <&reg_cldo3>;	/* SD card I/O */
-+	vcc-pg-supply = <&reg_bldo1>;	/* WiFi I/O */
-+	vcc-ph-supply = <&reg_cldo3>;	/* via VCC-IO */
-+	vcc-pi-supply = <&reg_dcdc4>;
-+	vcc-pj-supply = <&reg_dcdc4>;
-+	vcc-pk-supply = <&reg_dcdc4>;
-+};
-+
-+&r_i2c0 {
-+	status = "okay";
-+
-+	axp717: pmic@35 {
-+		compatible = "x-powers,axp717";
-+		reg = <0x35>;
-+		interrupt-controller;
-+		#interrupt-cells = <1>;
-+		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
-+		vin1-supply = <&reg_vcc5v>;
-+		vin2-supply = <&reg_vcc5v>;
-+		vin3-supply = <&reg_vcc5v>;
-+		vin4-supply = <&reg_vcc5v>;
-+		aldoin-supply = <&reg_vcc5v>;
-+		bldoin-supply = <&reg_vcc5v>;
-+		cldoin-supply = <&reg_vcc5v>;
-+
-+		adc {
-+			compatible = "x-powers,axp717-adc";
-+			#io-channel-cells = <1>;
-+		};
-+
-+		battery-power {
-+			compatible = "x-powers,axp717-battery-power-supply";
-+			/* no battery */
-+			status = "disabled";
-+		};
-+
-+		regulators {
-+			/* Supplies the "little" cluster (1.4 GHz cores) */
-+			reg_dcdc1: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpul";
-+			};
-+
-+			reg_dcdc2: dcdc2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <920000>;
-+				regulator-max-microvolt = <920000>;
-+				regulator-name = "vdd-gpu-sys";
-+			};
-+
-+			reg_dcdc3: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1160000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-dram";
-+			};
-+
-+			reg_dcdc4: dcdc4 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vdd-io";
-+			};
-+
-+			reg_aldo1: aldo1 {
-+				/* not connected */
-+			};
-+
-+			reg_aldo2: aldo2 {
-+				/* not connected */
-+			};
-+
-+			/* supplies the I2C pins for this PMIC */
-+			reg_aldo3: aldo3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-pl";
-+			};
-+
-+			reg_aldo4: aldo4 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pll-dxco-avcc";
-+			};
-+
-+			reg_bldo1: bldo1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pg-wifi";
-+			};
-+
-+			reg_bldo2: bldo2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-dram-1v8";
-+			};
-+
-+			reg_bldo3: bldo3 {
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-codec-hdmi";
-+			};
-+
-+			reg_bldo4: bldo4 {
-+				/* not connected */
-+			};
-+
-+			reg_cldo1: cldo1 {
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pc-emmc";
-+			};
-+
-+			reg_cldo2: cldo2 {
-+				/* not connected */
-+			};
-+
-+			reg_cldo3: cldo3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-codec-eth-sd";
-+			};
-+
-+			reg_cldo4: cldo4 {
-+				/* not connected */
-+			};
-+
-+			reg_cpusldo: cpusldo {
-+				/* supplies the management core */
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdd-cpus";
-+			};
-+		};
-+
-+		usb-power {
-+			compatible = "x-powers,axp717-usb-power-supply";
-+		};
-+	};
-+
-+	axp323: pmic@36 {
-+		compatible = "x-powers,axp323";
-+		reg = <0x36>;
-+		#interrupt-cells = <1>;
-+		interrupt-controller;
-+		vin1-supply = <&reg_vcc5v>;
-+		vin2-supply = <&reg_vcc5v>;
-+		vin3-supply = <&reg_vcc5v>;
-+
-+		regulators {
-+			aldo1 {
-+				/* not connected */
-+			};
-+
-+			dldo1 {
-+				/* not connected */
-+			};
-+
-+			/* Supplies the "big" cluster (1.8 GHz cores) */
-+			reg_dcdc1_323: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpub";
-+			};
-+
-+			/* DCDC2 is polyphased with DCDC1 */
-+
-+			reg_dcdc3_323: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1000000>;
-+				regulator-max-microvolt = <1000000>;
-+				regulator-name = "vdd-npu";
-+			};
-+		};
-+	};
-+};
-+
-+&r_pio {
-+/*
-+ * Specifying the supply would create a circular dependency.
-+ *
-+ *	vcc-pl-supply = <&reg_aldo3>;
-+ */
-+	vcc-pm-supply = <&reg_aldo3>;
-+};
-+
-+&rtc {
-+	clocks = <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
-+		 <&r_ccu CLK_R_AHB>, <&ext_osc32k>;
-+	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
-+	assigned-clocks = <&rtc CLK_OSC32K>;
-+	assigned-clock-rates = <32768>;
-+};
-+
-+&spi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&spi0_pc_pins>, <&spi0_cs0_pc_pin>;
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <2000000>;
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	status = "okay";
-+};
-+
-+&uart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
-+	uart-has-rtscts;
-+	status = "okay";
-+};
-+
-+&usb_otg {
-+	/*
-+	 * The USB-C port is the primary power supply; VBUS control is not
-+	 * wired in mainline (AXP717 has no drivevbus), so the port can only
-+	 * act as a USB device powered from the host side.
-+	 */
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	status = "okay";
-+};
+Tests passed in x86_64 and i386 QEMU.
+
+Changes in v3:
+- Clear the 32-bit page_ext idle flag outside the cmpxchg loops, as
+  pointed out by Sashiko.
+- Add Fixes tags for the look-around and the page table walker, as
+  suggested by Ridong.
+
+Changes in v2:
+- Use folio_inc_lru_refs*() instead to also cover the page table
+  walker and look-around, as suggested by Kairui and Lian.
+- Update the subject and description to match.
+
+v2:
+https://lore.kernel.org/linux-mm/20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com/
+
+v1:
+https://lore.kernel.org/linux-mm/20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com/
+---
+ mm/folio.c  |  2 ++
+ mm/vmscan.c | 23 ++++++++++++++++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/mm/folio.c b/mm/folio.c
+index 367627e85b31..38f66f67b2ed 100644
+--- a/mm/folio.c
++++ b/mm/folio.c
+@@ -396,6 +396,8 @@ void folio_mark_accessed(struct folio *folio)
+ 	if (lru_gen_enabled()) {
+ 		if (!folio_test_unevictable(folio))
+ 			folio_inc_lru_refs(folio, 0);
++		else if (folio_test_idle(folio))
++			folio_clear_idle(folio);
+ 		return;
+ 	}
+ 
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 6dd70ee19225..62e7f9cdc070 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -856,6 +856,22 @@ enum folio_references {
+  * LRU_REFS_WORKINGSET independently to make full use of tiering.
+  */
+ 
++static inline void lru_clear_idle_flags(unsigned long *flags)
++{
++#if defined(CONFIG_PAGE_IDLE_FLAG) && defined(CONFIG_64BIT)
++	*flags &= ~BIT(PG_idle);
++#endif
++}
++
++/* On 32-bit, the idle bit is stored in page_ext, so clear it separately. */
++static inline void lru_clear_idle_page_ext(struct folio *folio)
++{
++#if defined(CONFIG_PAGE_IDLE_FLAG) && !defined(CONFIG_64BIT)
++	if (folio_test_idle(folio))
++		folio_clear_idle(folio);
++#endif
++}
++
+ /**
+  * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote it.
+  * @folio: The folio being accessed.
+@@ -882,6 +898,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+ 	BUILD_BUG_ON(LRU_REFS_ACTIVATED < LRU_REFS_WORKINGSET);
+ 	BUILD_BUG_ON(LRU_REFS_WORKINGSET <= LRU_REFS_REFERENCED);
+ 
++	lru_clear_idle_page_ext(folio);
+ retry:
+ 	old_flags = READ_ONCE(*folio_flags(folio, 0));
+ 	do {
+@@ -929,6 +946,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+ 		lru_set_refs_flags(&new_flags, refs);
+ 		if (gen != old_gen)
+ 			lru_set_gen_flags(&new_flags, gen);
++		lru_clear_idle_flags(&new_flags);
+ 		if (new_flags == old_flags)
+ 			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+@@ -1041,11 +1059,13 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
+ 				   const vma_flags_t *vma_flags, int *new_gen,
+ 				   int *old_refs, int *new_refs, int *type)
+ {
+-	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
++	unsigned long new_flags, old_flags;
+ 	unsigned int refs;
+ 	int old_gen, max_gen;
+ 	unsigned long max_seq;
+ 
++	lru_clear_idle_page_ext(folio);
++	old_flags = READ_ONCE(*folio_flags(folio, 0));
+ 	do {
+ 		max_seq = READ_ONCE(lruvec->lrugen.max_seq);
+ 		max_gen = lru_gen_from_seq(max_seq);
+@@ -1071,6 +1091,7 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
+ 			*new_refs = min(refs, LRU_REFS_MAX);
+ 			lru_set_refs_flags(&new_flags, *new_refs);
+ 		}
++		lru_clear_idle_flags(&new_flags);
+ 		if (new_flags == old_flags)
+ 			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+
+---
+base-commit: 68d9de88d78d51fdc175aef5cb7b8be61336bc86
+change-id: 20261210-mm-mglru-clear-idle-214fb81a957d
+
 -- 
-2.56.1
+Aveline Noir <jm5905938@gmail.com>
+
