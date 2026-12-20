@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761861;
-	b=uoHvEZZWkYRSxWo4Eho6SZ0e9sLM1CeVylkHzAgBYMYV/jIxW+eRLGiLSUsGkLEexV9n
-	 p6svfbkMOW2Kredutd0g/ELR1XsB8GXO2TYcIY9H/iyD5xPZcsZk9i5A1I4KkC/efimPV
-	 FaAbTb8UunFsgD5cpLbyMf7Or7OMpfz2E4lQEgKSb/5LXjDsAxdsTOk8MPMltxZLjIAaX
-	 P2/o9KBoalRS2R4M18ShnJUxODlW0N5P+hoDZWkqIzqeAE/bRwPMM6LFCCidhPbjvRYtQ
-	 GnofJp+Y8qVA1klxkHRIIBtlGJrFnGFuR9xPgok4e72whIBVcdXhcBK5NmXRGX/swQg==
+	t=1797762038;
+	b=mTao27CmD+fbanp59WMVJsMk/F36naE0MO1rLhCNdsT3YjNeSgdedGK6GL68yu4u8yiT
+	 Pih5LfZT81lNw/YDqvHG5aNIaqhTmXUmFkc9aFqAJY7TMGj0Gm90dtJ94x5WSz0pWWrYm
+	 cnoHSGIEpLH9HimkfIB1NovpEX5kwY6Hy94e825h9oxDUkFerxueCb3Y6rdLl2cVxWamK
+	 paKZmkUe5Xa+mU1iqWtkaXpTbsHd9/p+H2MfuQUpiuPaaCXe01PKjlD2kpicg3IKWuI8A
+	 srn1n5boj//Nk0702tsXRmXO77pphWJTYTpYBFYdqrnyQfVMWVsU9AsqdX9JQKglpvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761861;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+0nC2KIsYqS4hSvhytXXqSzu4eE0Yx6v9cpgo5fdQ/A=;
-	b=mxrsbnALbQv4BPC5c4rwbGGghAsyFCnM6DY3ZHEvF83BAiCxSoYhku8Yl4hVPDqCxZun
-	 s5sLljxkeoADMzJng9yPNPUYND217cWzW+5n7GYs3qpmMdBgoUs0KhvE7obb3brQJHhhx
-	 kh+ImSvzRIHgU5zMgqRfbSDhnXvleEYwjahHKCfRMXpuxk/nYlBD7gDYgOubmM4fwpBuG
-	 hC2miIkKs6mAsHHsWZFQPvuj3GPVMC80LIJedCtc55lewycs1y7YOPTOWX9hQZljlziVI
-	 Nk73BRsGJU6Suuh6q0Gm8ot261Q8iTu2kKADP5lbWLEvo9Hw4JQZWQI/VPEFpxcly0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762038;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=xNY9+EOpnf/0QOM5fMyZg7ews7yunMoEqw9+yW/+FTM=;
+	b=cS987ZeFnV8YE6jteJhTTuUrWoYfU5nSWd0dUgYIGFD+QpO2enXN0lQaNwfmJQfG+/Sy
+	 3cEovyzrq5BOw8t6ws34A5bVWk7JzUntVdlQggHLozdyxywOV77JEUQeKbQsRMnIgGC2g
+	 KWsl/Km5FW0o/V4LddGMFVaSW6sq9bwtLP5wr5Cpmbk1icV9d1oG4MUeb9SFjY/oruFHA
+	 tH9eqnM6rmQBU3sJXwigCFsIHxffnoTJiVtZX57QiK/XHqNtxx4WBnuKD1NVKKbggJprb
+	 DM+ct3j6KcikGZPLb9N2vjmC6TOViYdvXECbNQFaxTavCP8FhcGb3kRTx02x71ggWPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8fO53Th;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=HmqdOWHo;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC0C606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7C9606A31A;
+	Sun, 20 Dec 2026 10:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E7C9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8fO53Th
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957B01F008B0
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761861;
-	bh=+0nC2KIsYqS4hSvhytXXqSzu4eE0Yx6v9cpgo5fdQ/A=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=d8fO53ThheDGKivQT460WJWkSUZ2sBrebLRrfVCkK9YF5q51qmZ2S/0JE1wvsP3uZ
-	 8gNmgve2k97PpOfBN0zghi8WyZDo+OvP6G5Uz7XI5ITyTv9uJgSqfH97IrX8Pjapm3
-	 HWjK3Q8CM5hsSY/7ktVBxAyvk456Zsf2HiWDGPh5D3F+m3l5M84HUjspoAvNpXSa2W
-	 3T2a8i4+YNrSmGJCbNQ+nOQgtwdWUdw2XuhtDCAqLQ315PIeWJE87cMuhA4rD/fFQx
-	 MlB57EDxHO7o0Cfu3Y/kLBe1zhyQuepWdVLFvB+bWpnPrwFLdpr3OPikDCF/TKjMmP
-	 lHG4jMQVkhLQQ==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso29834661fa.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 02:17:41 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH0qaHGHpmSrInsmYSYBijRcXe4CryGyCsExO8El3+Kem6Lvdh206JEEmEJMNOCNwiyn24UFoY9V5sWahA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHt/3szFW1PUbAAOnT5R56qWujdKgmdvSK99BYGKH32ju4MgOkG
-	s3Egb7lgI86uR7et2c14XLBhp3lvIZrj6D4c8umnCO8n4gOhtSA1L5bsdOTFSXajzAw7pR2kIOq
-	lUM5qfc/QYYUUkx0TeTI/ydBw/qujOu0=
-X-Received: by 2002:a05:6512:a83:b0:5c5:7512:5857 with SMTP id
- 2adb3069b0e04-5c580a46ac3mr702893e87.39.1797761859927; Sun, 20 Dec 2026
- 02:17:39 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=HmqdOWHo
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7190da142;
+	Sun, 20 Dec 2026 18:20:25 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org,
+	Xiaohan Li <xiaohan-li@foxmail.com>
+Subject: [PATCH] media: radio-cadet: Use delayed_work for RDS FIFO polling
+Date: Sun, 20 Dec 2026 19:20:19 +0900
+Message-Id: <20261220102019.4079248-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,56 +59,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
-In-Reply-To: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 20 Dec 2026 18:17:27 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67FPtp3BrtBcZb6R-ESV07fkj7Qx1S1x+gdRuX-hC9EcQ@mail.gmail.com>
-X-Gm-Features: Aa3M54po9YUzviC9IEUot3_8yKVV8OvX_Ga77nBuLG9QsXCOdTXg4Yml2FfhDXY
-Message-ID: <CAGb2v67FPtp3BrtBcZb6R-ESV07fkj7Qx1S1x+gdRuX-hC9EcQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] arm64: dts: allwinner: a733: Add DMA and SPI support
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa292f7882f03a1kunm1c7b806bab68b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZShkYVk5JTElOQ0tMGkhNHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=HmqdOWHoYaSM9UAhBvU98I/LDxIR7FsZVji+QlhHy7Bh+L3ko3hrTqOzDZo3MlmmjRaO7hrmFhEZ5yDASG5p8+5bcdX4MqH0XwkO9Bp0im9GRbBrYVe+anHDumPbJL7mdYey5fcI4usl2hUKRYBC6QtFbw2yDq/aJ9mYoIYa62g=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=xNY9+EOpnf/0QOM5fMyZg7ews7yunMoEqw9+yW/+FTM=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 18, 2026 at 4:12=E2=80=AFAM Jerome Brunet <jbrunet@baylibre.com=
-> wrote:
->
-> This series adds the DMA controller and the SPI controllers to the A733
-> dtsi, then enables the SPI-NOR flash of the Radxa Cubie A7A.
->
-> The DMA controller is part of this series because the SPI controllers
-> use it. The request lines of the UART and I2C controllers are described
-> as well.
->
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
-> Jerome Brunet (3):
->       arm64: dts: allwinner: sun60i-a733: add dma support
->       arm64: dts: allwinner: sun60i-a733: add spi support
->       arm64: dts: allwinner: cubie a7a: add SPI-NOR support
+cadet_handler() runs in softirq timer context and calls
+mutex_trylock(&dev->lock) as well as cadet_has_rds_data(), which
+unconditionally acquires the sleeping mutex dev->lock. Calling mutex
+operations in softirq context is invalid and triggers a
+sleeping-in-atomic bug. In addition, cadet_release() holds dev->lock
+while calling timer_delete_sync(&dev->readtimer), which can deadlock
+against cadet_handler() waiting on dev->lock in cadet_has_rds_data().
 
-Applied (with some tweaks) to sunxi/dt-for-7.6. This branch _will_ be
-rebased after v7.6-rc1 is released.
+Since cadet_handler() performs slow 50 ms ISA port polling, convert
+readtimer from struct timer_list to struct delayed_work so it runs in
+process context. Check whether RDS data is available while already
+holding dev->lock in cadet_handler() instead of calling
+cadet_has_rds_data(), and clear dev->rdsstat before calling
+cancel_delayed_work_sync() in cadet_release() so the handler neither
+blocks on dev->lock nor re-queues itself during teardown.
 
->
->  .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts   |  15 ++
->  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi     | 154 +++++++++++++++=
-++++++
->  2 files changed, 169 insertions(+)
-> ---
-> base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git =
-sunxi/for-next
-> change-id: 20261217-a733-dma-spi-ae52efab4a23
->
-> Best regards,
-> --
-> Jerome
->
+This issue was found by a static analysis tool and validated by manual
+code inspection (not reproduced at runtime; no ADS Cadet ISA hardware
+was available). An LLM assisted with this patch.
+
+Compile-tested only (x86_64 COMPILE_TEST W=1 builds of
+drivers/media/radio/radio-cadet.o with GCC 15.2.0, zero
+warnings).
+
+Fixes: ce0ede2c0620 ("[media] radio-cadet: avoid interruptible_sleep_on race")
+Cc: stable@vger.kernel.org
+Co-developed-by: Xiaohan Li <xiaohan-li@foxmail.com>
+Signed-off-by: Xiaohan Li <xiaohan-li@foxmail.com>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ drivers/media/radio/radio-cadet.c | 33 +++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/media/radio/radio-cadet.c b/drivers/media/radio/radio-cadet.c
+index 53c1d1061cf47..5e71cfb46e5cc 100644
+--- a/drivers/media/radio/radio-cadet.c
++++ b/drivers/media/radio/radio-cadet.c
+@@ -39,6 +39,7 @@
+ #include <linux/param.h>
+ #include <linux/pnp.h>
+ #include <linux/sched.h>
++#include <linux/workqueue.h>
+ #include <linux/io.h>		/* outb, outb_p			*/
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-ioctl.h>
+@@ -72,7 +73,7 @@ struct cadet {
+ 	int tunestat;
+ 	int sigstrength;
+ 	wait_queue_head_t read_queue;
+-	struct timer_list readtimer;
++	struct delayed_work readwork;
+ 	u8 rdsin, rdsout, rdsstat;
+ 	unsigned char rdsbuf[RDS_BUFFER];
+ 	struct mutex lock;
+@@ -282,12 +283,17 @@ static bool cadet_has_rds_data(struct cadet *dev)
+ }
+ 
+ 
+-static void cadet_handler(struct timer_list *t)
++static void cadet_handler(struct work_struct *work)
+ {
+-	struct cadet *dev = timer_container_of(dev, t, readtimer);
++	struct cadet *dev = container_of(work, struct cadet, readwork.work);
++	bool ready = false;
+ 
+ 	/* Service the RDS fifo */
+ 	if (mutex_trylock(&dev->lock)) {
++		if (!dev->rdsstat) {
++			mutex_unlock(&dev->lock);
++			return;
++		}
+ 		outb(0x3, dev->io);       /* Select RDS Decoder Control */
+ 		if ((inb(dev->io + 1) & 0x20) != 0)
+ 			pr_err("cadet: RDS fifo overflow\n");
+@@ -298,29 +304,28 @@ static void cadet_handler(struct timer_list *t)
+ 			if (dev->rdsin + 1 != dev->rdsout)
+ 				dev->rdsin++;
+ 		}
++		ready = dev->rdsin != dev->rdsout;
+ 		mutex_unlock(&dev->lock);
+ 	}
+ 
+ 	/*
+ 	 * Service pending read
+ 	 */
+-	if (cadet_has_rds_data(dev))
++	if (ready)
+ 		wake_up_interruptible(&dev->read_queue);
+ 
+ 	/*
+ 	 * Clean up and exit
+ 	 */
+-	dev->readtimer.expires = jiffies + msecs_to_jiffies(50);
+-	add_timer(&dev->readtimer);
++	if (READ_ONCE(dev->rdsstat))
++		schedule_delayed_work(&dev->readwork, msecs_to_jiffies(50));
+ }
+ 
+ static void cadet_start_rds(struct cadet *dev)
+ {
+-	dev->rdsstat = 1;
++	WRITE_ONCE(dev->rdsstat, 1);
+ 	outb(0x80, dev->io);        /* Select RDS fifo */
+-	timer_setup(&dev->readtimer, cadet_handler, 0);
+-	dev->readtimer.expires = jiffies + msecs_to_jiffies(50);
+-	add_timer(&dev->readtimer);
++	schedule_delayed_work(&dev->readwork, msecs_to_jiffies(50));
+ }
+ 
+ static ssize_t cadet_read(struct file *file, char __user *data, size_t count, loff_t *ppos)
+@@ -471,8 +476,8 @@ static int cadet_release(struct file *file)
+ 
+ 	mutex_lock(&dev->lock);
+ 	if (v4l2_fh_is_singular_file(file) && dev->rdsstat) {
+-		timer_delete_sync(&dev->readtimer);
+-		dev->rdsstat = 0;
++		WRITE_ONCE(dev->rdsstat, 0);
++		cancel_delayed_work_sync(&dev->readwork);
+ 	}
+ 	v4l2_fh_release(file);
+ 	mutex_unlock(&dev->lock);
+@@ -486,7 +491,8 @@ static __poll_t cadet_poll(struct file *file, struct poll_table_struct *wait)
+ 	__poll_t res = v4l2_ctrl_poll(file, wait);
+ 
+ 	poll_wait(file, &dev->read_queue, wait);
+-	if (dev->rdsstat == 0 && (req_events & (EPOLLIN | EPOLLRDNORM))) {
++	if (READ_ONCE(dev->rdsstat) == 0 &&
++	    (req_events & (EPOLLIN | EPOLLRDNORM))) {
+ 		mutex_lock(&dev->lock);
+ 		if (dev->rdsstat == 0)
+ 			cadet_start_rds(dev);
+@@ -595,6 +601,7 @@ static int __init cadet_init(void)
+ 
+ 	strscpy(v4l2_dev->name, "cadet", sizeof(v4l2_dev->name));
+ 	mutex_init(&dev->lock);
++	INIT_DELAYED_WORK(&dev->readwork, cadet_handler);
+ 
+ 	/* If a probe was requested then probe ISAPnP first (safest) */
+ 	if (io < 0)
+-- 
+2.34.1
+
