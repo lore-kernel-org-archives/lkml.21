@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797725471;
-	b=Uw3jFOaMNk7ZsxYE+jIRaml+fWQTSQ9wB/+hBIP5hJd9QoMQ0j8qN2EEaDqJ3fXx5CgC
-	 nDCi8hT85c3JaqSTSmu1XIdRtIYOtPHD8el4TDxIRp2sA5lkOZKv3IChr4vPgy6F6+rAb
-	 KH88FKy8C3Qjb9Hhh+cmLvdnemttDGB4Kv2tja8inSa8Q6rs5rZXFYOE0nipeXvLgJkEq
-	 nMg6oSIHEG9ao3n7YEYVTztofzm+j8/SSeuMkTnFUzPiUR8ahLICv3rgoR0MhD9Xnmh0W
-	 WlpFFWe6500BnkDomphpD8+X8l9Xb3A0RCM2eBlojAqFqwhDgQvZp8vbabhjVBcvXsg==
+	t=1797725769;
+	b=lZuVwwfp6kA6OY9dLYXo1M+puX0io/+/W8FJ30eugPzyYJ8v5xHh2KjUIbg+iYqK3n9b
+	 CF0dyA9vCQ8upemPVs5CXMdgShHJ/srT3lTTT1XpROjtknYMCdRtSIg1ODwNrAwFZ/wqe
+	 GKDAfxv9ySdSeJnUUZhBcDoE8HBKHqQ9jkasi1aTQnnQREd/EjnW5jOS6cXQBtvVzRwr5
+	 5aTxHHRzm3aTcqZnN8dfdOslMJkOEtniXTlo0nIaK4loxkxjMZj8bJoV8F7foPKda8Kwp
+	 dBKD3NOSlFV7ElbdSxhNPrnsCIusv/UsU+Gt9Jt1E+yty+eso4cT7sbaDRPFNLrwdyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797725471;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=hswIPOPhPIGQF53m5K+Hku3pLBAeeEH0OadtputNxWw=;
-	b=DUR9ke8i9IDuQKDVhJgETyfJu2NMsyelq1+Wcvs6IcSOB6S8cjc8XfEfU7+LhTKTM4lC
-	 eNIOsiDv/vE2EEx+bWYl/D2mon8UJ+oljRAbisiP1h74oXyQNBL05TZW8011w2Hg1ZaiQ
-	 8IPbEnDAw/+8b40s8aPpRo8HjOn1EjaTyhqlsLILhuJArQwohDEkE4cEfRHnGlnnLEWNk
-	 p1ViDb9PegwHscrn06vvCWeqzEHm0XF5Hz/TS8Hn11hugIsB+7xuFOFjiWSX2UAFf9qno
-	 lSkMOHB30WWSP/d1dDtdyosvM0WmmJsKU7KVCnlzBrUq6Esw11+xjPjR5AnZ/5IDyEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797725769;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=sNjArI085mDR/l2t2gMzks63SMZgVyHj0xCBTi7fU+U=;
+	b=Ol55zuyiXxqXww6If1PD+UA8GAEoFiU6RrV4DTj8kMJq5lx0mDMme60ouVwCJHnMJxN4
+	 KkAlqGBrefDptey8Jq/1Wjz4MGADfsUz8ioqmWQrdZ3hhpfV+hn/nrw7ON2lALHwY5ufa
+	 NlHLfe7tVrsxgukU800Wv18iTcDMWRscr2jgeQ33AErID830CzMpqfvyUKYiI+4qi30C0
+	 Nk6D9hiiMGUaDsqL1gIQTORWfXW7KVDeKGy9MhrtEMmfEluY6n0FPsyyqdagKuqzC84oN
+	 p5mhkHUIsi5ufFHzXI5okCJL/ek3st96R85r9Uayj57j/DIgIN1pxgsCMe0X+PrLOjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=sn6XAFzv;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yid7Ui2e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E185606A32F;
-	Sun, 20 Dec 2026 00:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E185606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09ED1606A32F;
+	Sun, 20 Dec 2026 00:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=sn6XAFzv
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jsMHT0gZqzKqVn;
-	Sun, 20 Dec 2026 01:11:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797725461;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hswIPOPhPIGQF53m5K+Hku3pLBAeeEH0OadtputNxWw=;
-	b=sn6XAFzv/cm8qPSQUSHVBTu/Jf98Xy3Vr0qeZwwwo5wO/CYrQC3zczvVvpWP8IkpmHcOgk
-	HDNkSFG8LvJXN+hOZF3VzEFzVy0Fs5GT5q2ncrgYhfFBbEbdRG4f51H5guR08vr+Pds6gS
-	ti50pkXgm5DlKoV0XP+tlr4kD5IEWu+LOxhacpFZp2AutfgeZFRjPXUXLwWzM8Tc5fcPQj
-	NMAbCJEgvlKxcGiojgMxNznw+hPghSNKZPFl7QlWV3Oqp2SZAsTIPNMBa5QBE3fDash6mj
-	EgW7V0mN92JSGNql+R8WjYOuq55uI6CMjSZPz8sTqI0iSjXIDxNlAblc9lAFsQ==
-Message-ID: <02517eba-49f9-4922-a01b-592069607f31@mailbox.org>
-Date: Sat, 19 Dec 2026 16:36:52 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yid7Ui2e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E56B1F000E7;
+	Sun, 20 Dec 2026 00:16:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797725768;
+	bh=sNjArI085mDR/l2t2gMzks63SMZgVyHj0xCBTi7fU+U=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=Yid7Ui2etesK2wP5z53mvwTOX3VnRXwiqDHwnOtjpTEom5lpbJAPyACOiyrGp9yaP
+	 Kg2ZzqPlZcXsVa8PNC44b6Jj1n4J+6aizhj/j0shkuEuCtsvVWzwaj0f90KPHgcv3+
+	 uy71+8gDx+sZL1LdY5v8OD4zjJrr6Sf34E3vd3JOP+ZNXmtZNDcR2TgW+ZamSfN/Pa
+	 YIvun8fY0tdgXFJYrY+RXBTgV6Vsf++g1DcDauLahZ3e/qpYYV67es0p0Yd5fl4EA/
+	 DTIJLXXcXcurDojA+dNYdllmRzC7tp6P8YK30bsE2SRYXDscB/nROApThGHx7w552U
+	 awTDyIuLu1Lqw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 575AFCE0E8E; Sat, 19 Dec 2026 16:16:08 -0800 (PST)
+Date: Sat, 19 Dec 2026 16:16:08 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Sanxchep Sharma <sanxchep@gmail.com>
+Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <jfern@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>
+Subject: Re: [PATCH 0/2] rcu: Survive and report unpaired rcu_read_unlock()
+Message-ID: <9202e032-152f-46f9-a9a2-0c80cb9b4961@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261219154842.2154282-1-sanxchep@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,116 +69,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
- GPIO reset aux driver
-To: linux-pci@vger.kernel.org
-Cc: =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Alex Elder <elder@riscstar.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Arnd Bergmann <arnd@arndb.de>, Bartosz Golaszewski <brgl@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Jingoo Han <jingoohan1@gmail.com>, Koichiro Den <den@valinux.co.jp>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
- <mani@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Randolph Lin <randolph@andestech.com>, Rob Herring <robh@kernel.org>,
- Sherry Sun <sherry.sun@nxp.com>, Siddharth Vadapalli <s-vadapalli@ti.com>,
- Vidya Sagar <vidyas@nvidia.com>, Vincent Guittot
- <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>,
- Xincheng Zhang <zhangxincheng@ultrarisc.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: c493a5259a9a7df534b
-X-MBO-RS-META: 6prgpuqp5b9uc8ftj7dbb7f9kfqogrip
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219154842.2154282-1-sanxchep@gmail.com>
 
-On 10/28/26 6:21 PM, Marek Vasut wrote:
-> There is currently one user of core DWC PCIe struct gpio_desc *pe_rst
-> field, which is R-Car Gen4 driver. This driver already does convoluted
-> handling of both GPIO controlled PERST# and reset controller controlled
-> PERST#. Simplify the situation using reset GPIO aux driver.
+On Sat, Dec 19, 2026 at 04:48:40PM +0100, Sanxchep Sharma wrote:
+> On Ubuntu's 7.0.0-48 kernel, RCU observed a nesting depth of -1 in
+> systemd-logind.  An expedited grace period then stalled for over five
+> hours, with runc and an overlay unmount waiting in
+> synchronize_rcu_expedited().  The source of the negative depth is
+> unknown.  Commit ee40d543e97d ("mm/pagewalk: fix bootstopping regression
+> from extra pte_unmap()") fixed an earlier unpaired unlock that caused a
+> similar expedited stall at boot.
 > 
-> First, eliminate the pe_rst GPIO from DWC core, so it is not in the
-> way, this is the easy top half of this patch.
+> When rcu_exp_handler() sees a negative depth, it warns and returns
+> without reporting a quiescent state or asking for one later.  The IPI
+> is not resent, so the grace period never ends, and every later
+> synchronize_rcu_expedited() caller waits until reboot.
 > 
-> Second, deal with the resets using reset GPIO aux driver in the R-Car
-> Gen4 PCIe driver. The R-Car Gen4 PCIe driver currently handles two
-> variants of DT description which can be passed to it:
+> Patch 1 keeps the warning and then handles a negative depth like a zero
+> depth, through the existing reporting path.  For this, the shared
+> deferred-QS check also has to accept negative values.  Paul McKenney
+> sketched similar handling in a different context [1].
 > 
-> 1) Combined mandatory PCIe core resets and optional GPIO PERST#:
->     pciec@nnn {
->         compatible = "renesas,r8a779g0-pcie", "renesas,rcar-gen4-pcie";
->         ...
->         resets = <&reset 624>, <&reset 1121>;
->         reset-names = "pwr", "core";
->         reset-gpios = <&gpio2 2 GPIO_ACTIVE_LOW>; // This is GPIO PERST#
->         ...
->     };
->     The PCIe core resets are requested already in pcie-designware.c
->     dw_pcie_get_resets(), but the reset-gpios GPIO PERST# has to be
->     handled later, in R-Car Gen4 PCIe driver host .init callback,
->     to avoid interference with the core dw_pcie_get_resets(). The
->     GPIO PERST# has to be requested by index since there is no
->     reset-names entry for it, using the first unused reset index.
+> Once a task's count is wrong, RCU cannot track that task's readers
+> exactly either way.  Today, a reader that starts at -1 already runs at
+> depth 0 and is treated as quiescent.  Patch 1 applies the same rule to
+> negative values, so the risk is the one that already exists at depth
+> zero, and the permanent hang goes away.  I would appreciate a check of
+> this reasoning.
+
+The behavior here is not too different from that of unbalanced spinlocks.
+If you acquire a spinlock and never, release it, you hang.  If you
+release it without acquiring it, arbitrarily bad things can happen.
+
+But please see below for the currently intended way to handle
+mismatched rcu_read_{,un}lock() calls.
+
+> Patch 2 is optional, and patch 1 does not depend on it.  It reports the
+> underflow at the unpaired rcu_read_unlock() itself, with a stack trace,
+> and resets the count to zero, so that the task's later readers are
+> tracked correctly again.  This costs one conditional branch in the
+> unlock fast path.  If you would rather keep the fast path as it is, I
+> can rework it as a debug option.
 > 
-> 2) Separate mandatory PCIe core resets and optional reset controller PERST#:
->     pciec@nnn {
->         compatible = "renesas,r8a78000-pcie4", "renesas,rcar-gen5-pcie4";
->         ...
->         resets = <&reset 345>;
->         reset-names = "pwr";
->         ...
->         pciec40_rp: pci@0,0 {
->             compatible = "pciclass,0604";
->             ...
->             resets = <&reset 815>; // This is reset controller PERST#
->             reset-names = "perst";
->         };
->     };
->     The PCIe core resets are requested already in pcie-designware.c
->     dw_pcie_get_resets(), and root port reset controller PERST# used
->     to be handled in rcar_gen4_pcie_get_resources(), but now the root
->     port reset controller PERST# has to be handled later, in R-Car Gen4
->     PCIe driver host .init callback, to avoid interference with the core
->     dw_pcie_get_resets().
+> In QEMU/KVM tests that inject one unpaired rcu_read_unlock() into
+> unpatched rcu/dev (0c7ec26b4d8e), the unmount was still blocked 70
+> seconds after the affected task exited.  With patch 1 alone, and with
+> both patches, it completed in every tested case: the task in user
+> mode, in preemptible kernel code, and with preemption disabled.
+> TREE01, TREE03 and TREE09 each passed a 10-minute rcutorture run with
+> both patches applied.
 > 
-> Ultimately, this simplifies both the core and the R-Car Gen4 PCIe driver.
+> I used OpenCode with claude-opus-5-5 to help analyse the incident
+> logs and kernel source, write the test module and QEMU test harness,
+> draft the patches and changelogs, and run the tests described above.
+
+The usual approach for this type of bug is to run your tests on a
+kernel built with CONFIG_PROVE_LOCKING=y, which will also build with
+CONFIG_PROVE_RCU=y.  The resulting lockdep mechanisms will then detect
+an rcu_read_unlock() that lacks an rcu_read_lock().  And eventually an
+rcu_read_lock() that lacks an rcu_read_unlock().
+
+So why not test with CONFIG_PROVE_LOCKING=y, get rid of the mismatches,
+and then be happy?
+
+							Thanx, Paul
+
+> [1] https://lore.kernel.org/all/b1b5d560-7c9b-4098-bb0f-469dcea4d8d6@paulmck-laptop/
 > 
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> ---
-> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-> Cc: Alex Elder <elder@riscstar.com>
-> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Cc: Arnd Bergmann <arnd@arndb.de>
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: Frank Li <Frank.Li@nxp.com>
-> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-> Cc: Jingoo Han <jingoohan1@gmail.com>
-> Cc: Koichiro Den <den@valinux.co.jp>
-> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: Magnus Damm <magnus.damm@gmail.com>
-> Cc: Manivannan Sadhasivam <mani@kernel.org>
-> Cc: Neil Armstrong <neil.armstrong@linaro.org>
-> Cc: Randolph Lin <randolph@andestech.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Sherry Sun <sherry.sun@nxp.com>
-> Cc: Siddharth Vadapalli <s-vadapalli@ti.com>
-> Cc: Vidya Sagar <vidyas@nvidia.com>
-> Cc: Vincent Guittot <vincent.guittot@linaro.org>
-> Cc: Wilfred Mallawa <wilfred.mallawa@wdc.com>
-> Cc: Xincheng Zhang <zhangxincheng@ultrarisc.com>
-> Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-pci@vger.kernel.org
-> Cc: linux-renesas-soc@vger.kernel.org
-> ---
-> NOTE: Thanks Bartosz for helping me figure the GPIO reset aux driver out
-How can we proceed with this patch ?
+> Sanxchep Sharma (2):
+>   rcu: Don't stall expedited grace periods on negative nesting depth
+>   rcu: Report unpaired rcu_read_unlock() at its call site
+> 
+>  kernel/rcu/tree_exp.h    | 20 ++++++++++++++++++--
+>  kernel/rcu/tree_plugin.h | 34 +++++++++++++++++++++++++++-------
+>  2 files changed, 45 insertions(+), 9 deletions(-)
+> 
+> 
+> base-commit: 0c7ec26b4d8e01466da76f676c414845e3792035
+> -- 
+> 2.53.0
+> 
