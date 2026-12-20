@@ -1,88 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1797789302;
-	b=Rzivgt2S9sdR6ZjhRnA69S87NQWWsLg8hJFlstnTySZMCUFy1p72nPqNHsobzfzgwx5S
-	 H4xaRXwqg+I9SWQ47F0u/jOH/sb4bVrJZb6ELDmxQ8TlwydXo76U+EjaSnbmPxdxzM8M+
-	 xNbS49Acasy3zVqORDoyAao5kdjisrR83BWcPsQbg352dwFuzrv3kpwBIyl4++Pj+qMRJ
-	 gb6qVOnCq/66oNy4XfsBaT3BL2zov5httPYypsg5OVnlNzajAytY7b404Uk+UuBKSj5YW
-	 bOmFhn7nIZXGa3/JpyU0bWkHr1HfIal4mPMiNHbGRCUXslMVeNNRxNKWN0tyYgBuR3w==
+	b=Za4XVYWN0KaSdKeHkra81k0RXdr+SslqDLlXeNu7aDSwtyFNAG1va5C1CzSFaxrPRw+f
+	 ZxuqCYpoQCewwWzZPzmuN4Xis7RzwTXaKnuWl5u/dWj/drRHCfd+r+PMWKOXuPoT1AN20
+	 lxdK0eMFUmxhSQJhoEmqE4QZtlRs/Aox26ShDNDvvL3XQUWkfmSxWIrqa3msPI65Xad/c
+	 17YhSMEKdJpQwMb3kDfrR7vVsnYQrY/2OL6q41/PgwqIPVj1iixshfrHZNSyS8u7jYZHM
+	 R+7CbtB9Nvy7J+uLBA0xGERk0RlPjkNppG27qBPK1VqmR/27J4iPfX2njDcv+KzHmaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797789302;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
-	b=QN3gnqS3ofQ7J3lThiS5CuyL48/FjrK8K6pO6hK89Sn3lkeshR1XKyavJtXGHGAGQbze
-	 uvIh1cFYjTVErTjqzYLCFtOchx2DauOGIs+ierYHxfAaPVVKK/yMK6Y7hmXagbHUZOnP/
-	 DaD5bxQQo5Qown5DRsllXpTkyLKD1r1AalaLgQuYYZTIU36IMyWCiiM+eIL3XFHXnjwnw
-	 Y38b7MaWxGNyJ8sxfoOj+PudP/aLrXuklfzbSK4yY5AcfwTa5yFuPwa5zh8vrXw3fYebm
-	 aggEJ6q6ZBpv+KLwiIUIs8BjOz9Ip+dwF2YqXxdKKCIkANC4MotSVXnj+MMc62yncBQ==
+	bh=tjfd6gMA6ZuQsUmrTo/K1FQrTMntYUV2E28c+HWKlNk=;
+	b=EIbucv1npPV0Ha8XkTUDVcTk5VeyaAPq3rBgwm4xgkwRblo0cOK6hB80Cxhxejt/1E+p
+	 5MZpszMXsoVWVDtte1oB7JbvieisB+zw9GDbvT5wE+XuDg3hVo/7wOOL2HeeIuQvl/Ocm
+	 l6seGDCkbnjsxeBlgxGEoIxA3DTB3gIqzdC+tmq9WFW7zwaFDSr42w+D21p8N3zuLRQab
+	 CuZau6TI+Z8Ro1AqejfUi3w8VVixmWZlslmr9xSGXEwI398JcBoB3Nw9IeWDq2MlHZ1IA
+	 okO8yuuuehEbR/4zONTFp5sR8BY1AyAPneI3Q1P22tF/SlHWiSRKO/xwJfv3VledEZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT9pAnK1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G00oKNYr;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EF8606A33C;
-	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39AED606A32F;
+	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT9pAnK1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G00oKNYr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797789302;
-	b=FCzzJ/QwtbpPAU0kLmdzFODAIncHcplcoyylPTjF9saqnhjasDIF2moI8fWs8UX5NdkD
-	 JSgXLL1EfML7xPGe/OfP2PC4Hs5mXX8279g0dyeFhDSOOEQILAUJCpjNleAQkTDZYBns5
-	 RpSMUey3Sc5OoA5uwF95rQOf8V2Kn/O9HKORZKUPz5pXuMgDf8d77HSt2lEU6PTwu3V9/
-	 CVl7Qkkj3bf5AlI8h4Vrvt68GGjkq7uEkwTjgPLz7eDDSLnCJ6GLrf5+O1hitMOHFnPMM
-	 2O/iT1XGDTQoTZRH1h+LrEaM1tPJf5bximOgM1JMrRkpKLxaLjlb4J1L8Ww4qvkH4Xw==
+	t=1797789301;
+	b=jy5SUSWlXexlurAL620nK9ntkegv356aDGL7Dlaeemd/3/hM5hC0XC2zNUqkIsuPToQk
+	 x03kwe6OORvpjlA75t2MmuFrRx2ZmyAGpi54WpTkX5qZitfksx3oRw6nLiPlOkhQFnVUA
+	 hVOZ9xQ4GdMPTE8vea6tIfExGEdJkmY6Jieiyr6jIvnrP5GMI77y0LqNaekTyHCUTi5Gv
+	 cYc5rAOmGVgchzDbay1JBoccIPwT8mSAl8SgMlV5v9Csji6LpCKTmMKcxheHBKiBx4tnE
+	 Vpf7v5xCLVPmgP2yalKJXpn9s2tr8mytHu3DCbHY/Twvf3xKuEEW6aYwCwvNUb3lhLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797789302;
+	c=relaxed/relaxed; t=1797789301;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
-	b=mLxO5oNM72r4ev7sWoL16ulczn/GDgnLlO3Lv1Xmh7M+wT0jGnV1jbj8btYc0h51/z+p
-	 8lhaGooYuHksEd44mpQOC7DH+Uk41YW8ps19owPctkhRGfMPk1IbQd/mYQk+EMqd16RbH
-	 aiJDgLM+K9yVHiCR3fNr5w5jg1cbmSuy8H5PuKV1j3DVW4QDvl0Yo9cSqWKYy7oR2rnfT
-	 lhKanehHNDgUlrrwg3BfVLpt1BpptP3ul/eB13VrfLcZqPfH4VoMVpTM4LvM4Fk1q8ox7
-	 IfjT9VqCixjAri23SeVPPy+AhZ4R1SWnfJjaisl+1NgXcOZvf5dizTCc90tt+RJxRUA==
+	bh=tjfd6gMA6ZuQsUmrTo/K1FQrTMntYUV2E28c+HWKlNk=;
+	b=PICKaz3ehp64QVUMwo+NDaeDhl6MELveyOjEn7qCVTeHoFIhbsMqAg4yJhCpBhyziIiY
+	 C/ROpnEpR8UFnqVKqZpVJo6Mn7pGcr2nXRchyWToUMNMYnZd2fuHrvHnMLMhG2k+bUTND
+	 7ASGebspk9jqPiwBQvpMZkNhD01ME5kArNJreGy8m2YLRStjFcIlMUalbSFEh2Cc7Y/91
+	 nDhIe7XE+jkI3rOuP0dNDP12I8r0LxOW2yopAqETl2kC0BEQ4T/GxtM5NKkcu6gUFy/wn
+	 Ywfg16K9ClbuuoYfJ97EY5yzP4i8UH1x/1JaoMNe84SbtIdqJKY1e6qiMvJ/y96sKmg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1552B1F000DD;
-	Sun, 20 Dec 2026 17:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797789302;
-	bh=rngjCh8Gr1IPI/t4QDlajjcTjJk6lKOlnqg/Ys5YGWU=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=KT9pAnK1vHERA7XGTI/TGqWrzsm/IEX2LmnOLS1LK4SrIjiEyQA6orY+ZG93VvAp3
-	 7wSjuaizP12IWOI9Uzf1R/DALhrFJiXBqyCZgrOduihpIRW+UHBEmgaSlkSXH9afZf
-	 yGB5z7l6U8VkK1HtgacTJcn4TQWyTS5gsStiSv//2AS70SSkWuMSzqApvnSA29s0dg
-	 Ac72ftLEKvp/WLaFNv3RJ4mtDjgUWlBZI6RjbFlN2ewUVl/9L+Q/puxH6QBYxAumwU
-	 s1yHYcNfd3R6mrduXxpWejJ0pzw5qLeXRG0I/Cw553kFXrGKhEhniAHSTZdt6Kkddo
-	 2mfV4EIXobD+g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 949FB55D77;
+	by smtp.kernel.org (Postfix) with ESMTPS id 24A721F000D9;
 	Sun, 20 Dec 2026 17:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797789301;
+	bh=tjfd6gMA6ZuQsUmrTo/K1FQrTMntYUV2E28c+HWKlNk=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=G00oKNYrKMhG7Hl+oLd+vjsTlCe5Z31Ce6p5m2XGr1Bqy1H1QMp1KRNY471Wed7Kl
+	 g+un3hJVD0z9NHv94VxCR/CdQgUjDMn/UQx86HmPh5/KiYwt9yY046GAf/PqAnfpZd
+	 lo+S8xfdh/rjZ246prAawlfP/aBZndM5mt4FoZe5Nr5+PjHkut/NDG46UKbw2GlixP
+	 3lN9iwlPRbqElmxrROO/BDqAT3XrPTvANMKBligko+uoacwvIpiFEFnlzmz4QgkyVE
+	 HBGXBRTFuF9fQ4OESHeBMg2TgcqEThRMBMxrSIdMslCM/91cfyXdBEoHFYOXkwCLl2
+	 FaqxQqSeYIEkQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 73F8255D7C;
+	Sun, 20 Dec 2026 17:55:00 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
- Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
- Markus Elfring <Markus.Elfring@web.de>, 
- Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: [PATCH v3 0/2] misc: fastrpc: fix Audio PD remote heap allocation
- and warm reboot
-Date: Mon, 21 Dec 2026 01:55:01 +0800
-Message-Id: <20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v3 0/2] media: i2c: ov13b10/ov8856: implement get_selection
+ pad op
+Date: Mon, 21 Dec 2026 01:54:59 +0800
+Message-Id: <20261220-ov13b10-ov8856-get-selection-v3-0-4ac935296ce1@gmail.com>
 X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -95,11 +91,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789301; l=5083;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797789299; l=2592;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=vSbBUufp54DxjqXUU4ghdxZYM1i8YnXsCxPe2SO0kvg=;
- b=pEYlrBUaqCWepA9bAvTys9vsc3fMX6zI5T/1xWJkC6ZWQDGrSKdTuQfhpKKzcxADm5Ad858Kk
- xpCHXbRuqB+AT15J3+wKjyObOAhmCNOLlbzoMW0QQAIyF8pgdDv/oz3
+ bh=5eTXCGtwl1XCu9FyNzrDjoBkw3KCqyqLcYouMRfJxYQ=;
+ b=mBdMfC6dpOmwdXlzIQL1O7b10xlxhKzPaTzYX7yz6TEn5XKljpVlVxAd64uahVOmYDzs9bdp8
+ 1ouS4dsu8OiAnOUsBJok9Xf3In52kI1U4urUGyMx9pIViZeYs51Adp0
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
@@ -107,99 +103,62 @@ X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
 X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
 Reply-To: zeshimengxin71453@gmail.com
 
-Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-memory for Audio PD in probe"), the FastRPC driver assigns the Audio PD
-reserved-memory region to the DSP during rpmsg probe without allocating
-it from the device's CMA pool.  For reusable shared-dma-pool regions
-backed by CMA, the pages remain in the buddy allocator as MIGRATE_CMA
-while the DSP owns them; any HLOS access through CMA, dma-heap or page
-migration then touches XPU-protected memory and can hard-lock a CPU.
+Both the OV13B10 and OV8856 sensor drivers lack the V4L2 subdev
+get_selection pad operation.  libcamera consequently logs ENOTTY for
+targets CROP_BOUNDS (2), CROP_DEFAULT (1) and CROP (0) and falls back
+to guessed pixel array dimensions.
 
-Patch 1 handles reusable CMA regions for ADSP_DOMAIN_ID channels: when
-the channel's DT memory-region carries the "reusable" property, probe
-requires devm_of_reserved_mem_device_init() to succeed, allocates and
-zeroes the entire region with dma_alloc_coherent() before calling
-qcom_scm_assign_mem(), and verifies that the returned DMA address
-matches the reserved-memory range.  The region and coherent pointer are
-cached for ADSP_DOMAIN_ID only after SCM assignment succeeds and
-released on probe errors and remove.  no-map regions (including
-non-power-of-two shared-dma-pool regions) and SDSP channels are left
-untouched.  Reads of remote_heap_addr/remote_heap_size in
-fastrpc_init_create_static_process() are guarded under cctx->lock.
+Patch 1 implements ov13b10_get_selection() and per-mode crop data for
+OV13B10.  Patch 2 does the same for OV8856.  Each driver reports
+V4L2_SEL_TGT_NATIVE_SIZE, V4L2_SEL_TGT_CROP_BOUNDS,
+V4L2_SEL_TGT_CROP_DEFAULT and per-mode V4L2_SEL_TGT_CROP for active and
+try states.  Crop rectangles are derived from the sensor window
+registers (0x3800..0x3814) in native array coordinates, and try crop is
+initialized on open and updated on V4L2_SUBDEV_FORMAT_TRY.
 
-Patch 2 handles warm reboot: driver remove does not run during reboot,
-so a probe-time SCM assignment stays in place if the Audio PD never
-received the heap.  A reboot notifier registered only for ADSP_DOMAIN_ID
-channels with a cached remote heap returns the unused region to HLOS and
-frees the coherent CMA allocation.  A monotonic remote_heap_sent latch
-(placed in the existing padding after audio_init_mem) ensures that an
-invoke failure after delivering the address cannot cause reboot to
-revoke XPU permissions from a live Audio PD, and cctx->lock serializes
-reboot against concurrent static-process initialization.
+The patches are based on the media-committers.git next branch at
+<fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa> and compile-tested with W=1
+(both clang and gcc) against its updated 4-argument get_selection
+v4l2_subdev_pad_ops signature.
 
-Base: char-misc-linus at <0c2bc7e77f8a46125d6da37a048612fe7dd4be24>.
-
-Compatibility with char-misc-next: commit 5bdab8e3f765 ("misc: fastrpc:
-map ADSP remote heap into remoteproc IOMMU domain") adds an IOMMU
-mapping path and fastrpc_remote_heap_release(), and later char-misc-next
-commits replace of_platform_populate() in probe, so this series does not
-apply textually on top of char-misc-next.  When rebased, the
-dma_alloc_coherent() allocation must happen before
-fastrpc_remote_heap_map() as well, and the buffer must be freed after
-fastrpc_remote_heap_release().
-
-Compile-tested with CONFIG_QCOM_FASTRPC=m and W=1 on arm64 (clang) and
-x86_64 (gcc), with CONFIG_DMA_CMA enabled and disabled, both after patch
-1 alone and with the full series applied.
-
-The corresponding downstream fix was tested on Xiaomi Mi Pad 5 Pro
-(xiaomi-elish, SM8250, CSOT panel) with Linux 7.3.8:
-- Before the fix, accessing the 8 MiB reusable CMA adsp-rpc-remote-heap
-  region hung CPUs; bisect narrowed it to commit 9e47ad9c562e.
-- With the fix, the 8 MiB region at 0xff800000 is allocated from the
-  reusable CMA pool with zero allocation failures and clean stress runs.
-- Consecutive warm reboots succeeded cleanly (tested both with lockup
-  detectors/netconsole enabled and with default boot parameters).
+The corresponding downstream implementation was tested on Xiaomi Mi Pad
+5 Pro (xiaomi-elish, SM8250, CSOT panel):
+- libcamera 0.7.2 no longer logs "Unable to get rectangle 2/1/0 ...
+  Inappropriate ioctl for device" for either sensor and no longer falls
+  back to uncalibrated.yaml.
+- cam -c1 -p reports OV13B10 PixelArrayActiveAreas=(16,16)/4208x3120;
+  cam -c2 -p reports OV8856 active area (8,8)/3280x2464.
+- Camera enumeration and PipeWire video capture paths were exercised on
+  the device.
 
 Changes in v3:
-- Addressed cross-SoC and race issues flagged by Sashiko AI review on v2:
-  - Restricted full-region allocation, caching, teardown and reboot
-    notifier registration strictly to ADSP_DOMAIN_ID channels, and
-    restricted coherent DMA allocation strictly to DT "reusable" CMA
-    regions (avoiding non-power-of-two no-map shared-dma-pool failures
-    and leaving SDSP sid == 0 pools and shared VMIDs untouched).
-  - Fail probe instead of SCM-assigning free CMA pages when
-    devm_of_reserved_mem_device_init() fails on a reusable ADSP region.
-  - Switched from dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) to
-    dma_alloc_coherent()/dma_free_coherent() so CMA pages are zeroed
-    before crossing the VMID boundary.
-  - Guarded all remote_heap_addr/remote_heap_size reads in
-    fastrpc_init_create_static_process() under cctx->lock, and added a
-    monotonic remote_heap_sent latch (in existing padding, 0 extra bytes)
-    to close the audio_init_mem reset/reboot race.
-- Adopted scoped_guard(spinlock_irqsave, &cctx->lock) as suggested by
-  Markus Elfring.
+- Updated ov13b10_get_selection() and ov8856_get_selection() to accept
+  the new const struct v4l2_subdev_client_info *ci parameter in
+  media-committers.git next, fixing the build errors reported by kernel
+  test robot on v2.
 - v2:
-  https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
+  https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-0-c137ffb247a5@gmail.com/
 
 Changes in v2:
-- Resent without mail-client line wrapping; addressed Greg's v1 review
-  comments (removed redundant bool and all #ifdefs, kept Fixes tags on a
-  single unbroken line).
+- Rebased onto media-committers.git next at
+  <fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa>, as requested by the media
+  CI robot.
+- Resent without mail-client line wrapping; no functional changes from v1.
 - v1:
-  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+  https://lore.kernel.org/r/CAJ5MVFJB=-uNBm2gErKXbzoZgoEpFV14bJtzFVdc+F=o8RUSAA@mail.gmail.com/
 
 Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 
 Jialin Yang (2):
-  misc: fastrpc: allocate reusable CMA heap before SCM assign
-  misc: fastrpc: release unused remote heap on reboot
+  media: i2c: ov13b10: implement get_selection pad op
+  media: i2c: ov8856: implement get_selection pad op
 
- drivers/misc/fastrpc.c | 250 +++++++++++++++++++++++++++++++----------
- 1 file changed, 193 insertions(+), 57 deletions(-)
+ drivers/media/i2c/ov13b10.c | 92 ++++++++++++++++++++++++++++++++++++-
+ drivers/media/i2c/ov8856.c  | 89 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 179 insertions(+), 2 deletions(-)
 
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
 2.56.1
 
