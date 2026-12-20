@@ -1,51 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797769744;
-	b=dO/WhQpWk7rQiS8zxK9Eq2mHxFBRAHBzNbQIQgYZkieit/L33hN672SaRIV/fYtAXJst
-	 VEdt82jVFiqhHmkeZqvWHDg3Mq3XgsWtYAt4gSwrBzrpWDAH5sBj9FyOFmmfeb+Dgqk4I
-	 Q7e0LkvePE1T1p9LLgvWvOzlbq5YgeCyqABtZNsC/SXa4sY2Xl0bqDRIko1MzNhXYX7B9
-	 pDQkoV0W92+cLI+P+x6NK//Mm2FC05mSwFIPmyD8pCRHqvo99IShyKMXalpAN5BjKOJ8/
-	 Rng2LCv6XF6COyOa3mj4g6PglPcYaHK1fyeLK7E4uEx7DfZh5tMGCZzMNV1rBG+N3Xg==
+	t=1797769815;
+	b=Rh5vGuiPECL3Olb3/8aVUtJRmt01XiQZECYxNgUM2Kro5k89cndhIou6y/du0kLjwE05
+	 95GVmSSbMt5mSi169iDq0nb6cdKl9urX3AK/vc4y+Pu0mwGilejL66jS8L1ty0a9XoONJ
+	 F7pUc7V0QDTsy4F7eUo/c41rbz5aZQy4bnkf7SjINr3MGyje4PXOMKRZQsCed1P4yYw4e
+	 h0tt78tewteD8vuC1NTdunZx8l3Daiq3PWUVHA5icHNPY6Ap2Dp6oMcjOfEJMVa914ogE
+	 DNdENriJX+74P3Tpaw2L3LflwB4yGdOOKCIGcUb6mgT/ptnq1E55XuHglcLIdQsSH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797769744;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id;
-	bh=aMJ6FzErBU+NFX1W4PY1HBDwk0k68oeXakSL1g5XdCM=;
-	b=RKFiHyGC6srPDHuikwzEwttvxTmMLG8LDJKxhzLFdAG+hlPtVFYfHM4WlQARg3rIThx5
-	 BkxMmMB1jeYwnrT4mhnmizrdf441LReKf07ACdiX6ZhaTvFQhka+lJf1kcLImPGR2AYzD
-	 Heu2JydQByTWz4xgsCPWhq2BjoL7aBrO7LFfT1B+85pFKCBmUOX0ExGXJIHOSyzQ7NrYa
-	 jfAr4htmFWQmgr6DHN1ei8hMBwobXXyLKH8wFuTTtvB2r8BxT38vSuS0I++17Z31G5Ss5
-	 bXlgcaUSDrk/hkHzFxlZczTJqZ49L/PETT9i2I6tRALk2VVAU53TJ0KrfHfzIJt8CEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769815;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=6xmX4A7dRT0DGxbCjZ3mpbZwhpWd4wuZapD2eNJCvhQ=;
+	b=Ut7JOaChnpcJKhAHYiFBCwBqIDBwKZa/9fe3uMCWuSzekcD4Fe7xUS7b+6nSNLEZb/xn
+	 LI2yZF3m6kcfPHFPC/sreCGztirnMPZUGEiZ/V6h3F1MqH/9s+P0HXOUqejA9UESQ3/7k
+	 rszSqEZhMR1p3BJRo9yCd90Qe/JGKx6r/bLA9QKyxqJoQbt9iJv76/DJaOezgb09IIB5u
+	 4uxnsvmulnxlXAmCZpveKJyQFLzHiwB3HrBXldPn9KMdJQY+Hscz05MNp8NL/M7Y95BrS
+	 1QOYb7SaweQcoDIFrgIphif2MXeVWHodXMQtI4m2o5Y/frkM1W2PaR+sTWQ5N6q2hJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXUmiRsc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOj46cWI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB15606A31A;
-	Sun, 20 Dec 2026 12:29:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A88606A325;
+	Sun, 20 Dec 2026 12:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXUmiRsc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22BE51F000D9;
-	Sun, 20 Dec 2026 12:29:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOj46cWI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1724F1F000D9;
+	Sun, 20 Dec 2026 12:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797769744;
-	bh=aMJ6FzErBU+NFX1W4PY1HBDwk0k68oeXakSL1g5XdCM=;
-	h=From:To:Cc:Subject:Date;
-	b=iXUmiRscLrBHyzGLoxSqDrMOzdumcQsnuI+sA1CQuMac0pPg9OPcPkw56YEGQHYt1
-	 uHPLzm9/5DDgjk5xWrBP5/hJYkuFIBy1WtX2wxp7IFIU9yR6AfrgiG+fC100Y063xf
-	 3aB/q5f9bW/9qpgLIMhfdSYpiQtxGZjCawU9Vb6JaJRqbLp4UrOpLhwiDdTWcboMXS
-	 VQnOHm/vcpcexR2yRL65DEEhJLLX2b9BtDoCJMNaIFLQV+U+SDO9yk9+HxPH1k+ouu
-	 07o9oGajVHVmPDSs4N/uQu9blFgdnWxsjhSiwOqmWiFZDZlOYemx4ZCMo4QgXQvx6o
-	 hFqdeg03+CFSA==
+	s=k20260515; t=1797769815;
+	bh=6xmX4A7dRT0DGxbCjZ3mpbZwhpWd4wuZapD2eNJCvhQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IOj46cWI5ZnGdlj6twMeXg4NYK3ObWyXb66OdMMVN2j3goFyYDfKUHbj/VNucjA73
+	 wQqDK5yd9nvG4uci5vgL8Fr2+TxIxVAHncMm4KHUoKcFSKLUDdGAdxqx+MXUaCKGzE
+	 BJbXyqgwul71w2V4/cWSiV5R45z6NRJ8O/wsPAdQP9VNtxe9lSk0KczeO2QOptTFUl
+	 1pp56zFx15CmnO1fiBc0xeYPE1mYsqwJqC6lBaX5uZkBuWeZe3ptXtO3Vx7pA6aCZe
+	 FKyZ03qNuXQAa95V7Etz2VKRZUL3lGDak0jD294NVNqTvv9z1bz7imVBL23qfiTlEO
+	 n6iDoKsF0/Q1w==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id E219839939DB; Sun, 20 Dec 2026 12:29:00 +0000 (GMT)
+	id 40C903993A06; Sun, 20 Dec 2026 12:30:13 +0000 (GMT)
+Date: Sun, 20 Dec 2026 12:30:13 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Subject: [GIT PULL] SPI fixes for v7.4-rc7
-Date: Sun, 20 Dec 2026 12:26:47 +0000
-Message-Id: <20261220122900.E219839939DB@traversing.sirena.org.uk>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, Liam Girdwood <lgirdwood@gmail.com>,
+	Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Alistair Francis <alistair@alistair23.me>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 1/3] dt-bindings: regulator: move silergy,sy7636a
+ from mfd
+Message-ID: <bf9b1ca1-2263-4599-9a6f-4185d384e7c5@sirena.org.uk>
+References: <20261219162102.25791-1-pmazzini@gmail.com>
+ <20261219162102.25791-2-pmazzini@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,29 +71,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tqNafrnc/dIF1BrX"
+Content-Disposition: inline
+In-Reply-To: <20261219162102.25791-2-pmazzini@gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
+--tqNafrnc/dIF1BrX
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-are available in the Git repository at:
+On Sat, Dec 19, 2026 at 04:21:00PM +0000, Pablo Mazzini wrote:
+> The SY7636A is bound by its regulator driver now, like the TPS65185 and
+> FP9931, whose bindings are under regulator.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git tags/spi-fix-v7.4-rc7
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-for you to fetch changes up to 2b28314c89e8313efe515babcfa437dc804809bd:
+--tqNafrnc/dIF1BrX
+Content-Type: application/pgp-signature; name="signature.asc"
 
-  spi: omap2-mcspi: align the K3 DMA transfer limit (2026-12-14 16:17:46 +0000)
+-----BEGIN PGP SIGNATURE-----
 
-----------------------------------------------------------------
-spi: Fix for v7.4
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfKVAAKCRAv73Ows9A4
+ic8IAQDPFk5+NYdxcrEeE1jQJ7E1tdEewEjPOeg7CgF3AY408gD+JbJAL3Zttrlj
+aipETP6DUODXR3qrlM4FMxy+0WkeRgM=
+=v5t9
+-----END PGP SIGNATURE-----
 
-One last fix for v7.4, for an issue with transfers not a multiple of 4
-bytes not dealing with the end of transfer properly seen on actual
-hardware.
-
-----------------------------------------------------------------
-Markus Klotzbuecher (1):
-      spi: omap2-mcspi: align the K3 DMA transfer limit
-
- drivers/spi/spi-omap2-mcspi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+--tqNafrnc/dIF1BrX--
