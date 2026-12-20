@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727724;
-	b=2lT3dKjkGrxAnYVZxTiBTch7t/fGazHWjdlNXb6WzqXqCZUukvmyHA/9edV7TU6MEg+L
-	 Iu+cVdwUfTzzRi2AyyCOl6wlPNRxX5Kq/oIX6BIYBLsQ3lbyMwfmAOwhgy9sqpBmnwOB1
-	 Ru31gDFRvQGTv4fmIYxreArx52cQT5c0B0nvfNS2f46G4zrX4w4J9xzhrppbDsFDPfb4X
-	 ZyZmcERyCl0WPZzv9Fvii6jLOVVlbPNbGDJWTY6eB3+O7s7nj3YaA0I+NBauvPLXVkZ68
-	 pgv4oMiJrKCCjvHWpSzz1KHjWjuODs9HoDRiJ0gb6Vg+L1vwvR+ZhvzxPzHEbOZnm/g==
+	t=1797727725;
+	b=qXbFcJ6ZRmdCv+elkMjTiIowWDqZv+H3ErXkI1FY4xAQTo7tjWAh65GarK/IpMJWV7la
+	 T5T3rNZsq7jBwCR+Ybvf4a45af4gvexceh+vF4oKL2KciKioVF+EeZpyG58mj3p/76CkC
+	 gExDSqPg2ACwEzBkkGCJV2MJ8L+Fkktwup/4uwFMFOJSJaFkUPZgmdXx2eRUADhmVPoeL
+	 6cKcoWWuwt3bK5eGPCutF7gcwfVv4tinZ/WG+8bwuShQEw4A79VTmFU0OrfbzsZo0WP1e
+	 UvAwLBIABkUeesvlEtg8hCKi7yAqWveXIJNa9B7e8N/CVI/3KJhG0AKrnTN50vUbaJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727725;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=k2Dq5a3ggMQdH0lVsEJ78iT2+OMMitAxyNKgcLdtmHc=;
-	b=Jm5jMeGKNDFRVyWuciqRyK0H8e0aKJO1dOsttw5Ce5e7QCmjeFWo5DfTPLEQen5uPEci
-	 D+V7zdAt7nGY2uzbzAFdA/pOCJxQLobF+5L7ol2jXxvfFW/HcdXCcdJFIldoEJyENHNXN
-	 dopG6E5AQFAep/s2yxdM1FAVAK7rqqVQbjXEj+tCajb6XtvNamMrsxmmxsG7PzNPa/y2p
-	 DF+paMj1bsVtXZUygaeZBJ8BCSGtuCsjstv0LTWWB4a3g8mk4sHcrOZ8MifbUntYLeqyd
-	 WnLnLcktJe2R1yYI1oceXDdsc1A55N9o7kdSGe1PQUU+Nii2FYeSVs6WwT0AstqUQCw==
+	bh=UeTml80HMa7uXVVyBZH0r9xSnUGMubuk1jdVGDLN9ow=;
+	b=OXY4pnagv4uItGhoh/AcvyZAnIMYmdkFoM+6pkQTes5TVpq3WcyVEZOOnoUxU8WXmhc2
+	 EWfk2FMujK3bL2Y8xTBrvyMmHzuC+rC3wSpMePBxSs5YIzbHkMlBSDb66aOT+YcZCGBSp
+	 qAXRKoB53vm/JpIRO/D02i4lL2oWl0HSbAT5XzsWtolSyTr/aMGhrBDWLXv6PW9d4rXgj
+	 krzKuT1O4dT9nApQAyKASocoxNxVlScXiG5AHJEShOtJ6Hu3M7FXxhTIrjgd6TBjsEehS
+	 TqYNMI4JgUYw5X6JS8gP77Ce6mEqW6d8KMkeofOOt2oE0DaN5qVO0oQm88Iur+qXq4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh37Xsc4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGo4V+JA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BCD606A68A;
-	Sun, 20 Dec 2026 00:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA62F606A686;
+	Sun, 20 Dec 2026 00:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yh37Xsc4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51691F000DE;
-	Sun, 20 Dec 2026 00:48:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGo4V+JA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81BC81F000E4;
+	Sun, 20 Dec 2026 00:48:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727723;
-	bh=k2Dq5a3ggMQdH0lVsEJ78iT2+OMMitAxyNKgcLdtmHc=;
+	s=k20260515; t=1797727725;
+	bh=UeTml80HMa7uXVVyBZH0r9xSnUGMubuk1jdVGDLN9ow=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Yh37Xsc49wKE7sFY1+p9ow36OZ8/uBgBpY9oP+vWhm0mF2KOUBgWw6VvDUhqUb0pd
-	 bexTDTZDtI1goxomgkA3UU19L5DhS4P0SpvieScDJ2ScoXQ1xewJTbc0/LABk4c1CB
-	 vAMWZIy/KvHOB5tfr3yUSiqTtJ+Kyn8ZQbg0btz9mgONoir3MFTTEfHO7Fwd9C/UM8
-	 BoFPF0QJ20VBQcdfl2RPLbgcqm+yWe+/VbVuzS5lENExUYyOsdEFNTS5yHNKCP6CDN
-	 g9NtL/fPVhXGurH2cG03Q8tYRc3Ujtn8JN9o2Jmib3VtrIFn9GKdqRaIoJkH4mZI+B
-	 w+3N/TvAgDMdw==
-Subject: Re: [PATCH v36 net-next 2/8] net/nebula-matrix: add common resource
+	b=eGo4V+JArA2dRfjQrHiOFPLdTWg7VuO4wfFtuM6F2e17Y0LSJpRHtMxp6UfFDdeO7
+	 zHoCYEPZJzrJIf1EraPF2vzJwYwOkwDJXYYrhqnhFMKKCRG7ehGF+gpo2oPmAWdVt4
+	 Xs1hyZs4x4HRN1Sc3OOxW9O+QJyvLB1LKJ+ZJJSnbplutid8NsiftLmHAdDSes+P28
+	 2t93SaW7Uk6SAkUt/PrVUuZsYFATJCRMblxATZuCVB00kpQ8ZHj33+Lv6w+vLwOOf/
+	 lyYiQs5OuT2DDXBCjagcvyWGsx9sONem7i7w2v8vW2Zp88InomAUvx9e5Z1YxDrR6B
+	 swVU0PyKnedFA==
+Subject: Re: [PATCH v36 net-next 3/8] net/nebula-matrix: add intr resource
  implementation
 From: netdev-bot+sashiko@kernel.org
 To: illusion.wang@nebula-matrix.com
@@ -50,11 +50,11 @@ Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
  pabeni@redhat.com, vadim.fedorenko@linux.dev, lukas.bulwahn@redhat.com,
  edumazet@google.com, enelsonmoore@gmail.com, skhan@linuxfoundation.org,
  hkallweit1@gmail.com, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:48:42 +0000
-Message-ID: <179772772240.3147.12288352294411465374@kernel.org>
-In-Reply-To: <20261218010807.4605-3-illusion.wang@nebula-matrix.com>
-References: <20261218010807.4605-3-illusion.wang@nebula-matrix.com>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 00:48:44 +0000
+Message-ID: <179772772406.3147.11058696930519065137@kernel.org>
+In-Reply-To: <20261218010807.4605-4-illusion.wang@nebula-matrix.com>
+References: <20261218010807.4605-4-illusion.wang@nebula-matrix.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 4 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,769 +78,1020 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] In nbl_res_wait_board_words() (nbl_resource_leonis.c),
-  -EPROBE_DEFER is used as a timer for firmware readiness.
-- [Medium] nbl_res_init_pf_num() validates one snapshot of k_pf_mask
-  (words.pf_mask) and stores the result only as common->max_pf.
-- [Medium] The readiness predicate nbl_res_board_words_ready() treats
-  pf_mask == 0 as 'firmware has not programmed this yet', and the…
-- [Medium] common->fw_words_settled is set in nbl_res_wait_board_words()
-  (line 75) right after any failed nbl_res_board_words_ready() check.
-- [Medium] nbl_hw_read_board_words() reads K_PF_MASK, TL_CFG_BUSDEV, DW6
-  and DW3 as four separate MMIO reads.
-- [Low] The new lookup helpers log every rejected request with plain
-  dev_err(), which is not ratelimited: nbl_res_func_id_to_vsi_id() at…
-- [Low] net/nebula-matrix: uninitialized words.board.rsv copied in
-  nbl_res_start()
+- [Medium] net/nebula-matrix: stale MSI-X INFO/FID entries not scrubbed
+  on kexec probe
+- [Low] nbl_hw_set_mailbox_irq() (drivers/net/ethernet/nebula-
+  matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c:169-189) ends by…
+- [Low] net/nbl: contradictory HOST_MSIX_FID_TABLE comment for
+  nbl_intr_setup_mgt()
 
 --
 
-net/nebula-matrix: add common resource implementation
+net/nebula-matrix: add intr resource implementation
 
-This adds the control PF resource layer for the nbl driver. It takes one
-snapshot of the firmware board words (PF mask, DW3, DW6 and the captured
-bus) with a bounded readiness poll, then builds read-only PF/BDF, Ethernet
-and VSI tables from that snapshot, and probe returns -EPROBE_DEFER if the
-words are still unprogrammed when the poll expires. It also adds
-VSI/PF/Eth ID conversion helpers that later patches in the series use.
+This adds an nbl_interrupt module that manages the chip-internal MSI-X
+vector index space (net and other bitmaps) and programs the per-function
+MSI-X map, INFO and FID tables. It also adds the matching leonis hardware
+helpers, and enables bus mastering only after nbl_core_init() has returned.
 
 > diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> index f2e519f4b0d98..cea14ef599b75 100644
+> index cea14ef599b75..790ba1a955b97 100644
 > --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
 > +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
 
 [ ... ]
 
-> @@ -298,6 +325,43 @@ void nbl_hw_cfg_mailbox_qinfo(struct nbl_hw_mgt *hw_mgt, u16 func_id,
+> @@ -117,6 +155,148 @@ static void nbl_hw_get_fw_eth_map(struct nbl_hw_mgt *hw_mgt, u32 *eth_map)
 
 [ ... ]
 
-> +/*
-> + * Read the firmware board words and the captured bus together, so the
-> + * four values are sampled back-to-back rather than across the allocations
-> + * and setup that separate them in the probe path.  They are still four
-> + * independent reads - firmware can update between them - which is why
-> + * nbl_res_board_words_ready() asks for a self-consistent set before any
-> + * table is built from them.
-> + */
-> +void nbl_hw_read_board_words(struct nbl_hw_mgt *hw_mgt,
-> +			     struct nbl_board_words *words)
+> +void nbl_hw_set_mailbox_irq(struct nbl_hw_mgt *hw_mgt, u16 func_id,
+> +			    bool en_msix, u16 gvec)
 > +{
-> +	nbl_hw_get_host_pf_mask(hw_mgt, &words->pf_mask);
-> +	nbl_hw_get_real_bus(hw_mgt, &words->hw_bus);
-> +	nbl_hw_get_fw_eth_map(hw_mgt, &words->eth_bitmap);
-> +	nbl_hw_get_board_info(hw_mgt, &words->board);
+> +	u32 data = 0;
+> +
+> +	spin_lock(&hw_mgt->reg_lock);
+> +	nbl_hw_rd_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id), &data,
+> +		       sizeof(data));
+
+[ ... ]
+
+> +	nbl_hw_wr_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id), &data,
+> +		       sizeof(data));
+> +	spin_unlock(&hw_mgt->reg_lock);
+> +	nbl_hw_flush_writes(hw_mgt);
 > +}
 
-[Severity: Medium]
-Does nbl_res_board_words_ready() check that the set is self-consistent with
-respect to pf_mask? It only compares DW3 with DW6:
+[ ... ]
 
-    hweight32(words->eth_bitmap) == words->board.eth_num
-
-pf_mask is only compared with 0 and 0xffffffff. It is never compared with
-eth_num.
-
-Suppose a snapshot combines a PF mask that is non-zero but not yet final
-with final DW3/DW6 values, or the other way round. The predicate accepts it
-on the first poll.
-
-nbl_res_init_pf_num() would then reject the mask as non-contiguous. If the
-mask passes, nbl_res_ctrl_dev_setup_eth_info() fails instead:
-
-    if (res_mgt->common->max_pf != eth_info->eth_num) {
-        dev_err(dev, "Invalid PF-to-port topology: ...
-        return -EINVAL;
-    }
-
-Wouldn't that fail the control PF permanently with -EINVAL inside the
-reprogramming window the poll is meant to cover? The equivalent DW3/DW6
-mismatch gets polled again.
-
-The code can't tell whether firmware ever shows a non-zero, non-final mask,
-so this depends on firmware behaviour.
-
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.c
+> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_interrupt.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_interrupt.c
 > new file mode 100644
-> index 0000000000000..a5b726ad26e5b
+> index 0000000000000..672b17f53c2dd
 > --- /dev/null
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.c
-> @@ -0,0 +1,379 @@
+> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_interrupt.c
+> @@ -0,0 +1,860 @@
 
 [ ... ]
 
-> +#define NBL_RES_FW_READY_POLLS		10
-> +#define NBL_RES_FW_READY_POLL_US	10000
-> +#define NBL_RES_FW_READY_TIMEOUT_MS \
-> +	(NBL_RES_FW_READY_POLLS * NBL_RES_FW_READY_POLL_US / 1000)
-> +
-> +/*
-> + * The board words are reprogrammed by firmware after cold boot, FLR and
-> + * bus reset, so a control PF probed inside that window reads words that
-> + * are not valid yet.  Wait for a self-consistent set instead of treating
-> + * a zero word as an invalid configuration.
-> + */
-> +static bool nbl_res_board_words_ready(const struct nbl_board_words *words)
+> +static int __nbl_res_intr_set_mailbox_irq(struct nbl_interrupt_mgt *intr_mgt,
+> +					  struct nbl_resource_mgt *res_mgt,
+> +					  u16 func_id, u16 vector_id,
+> +					  bool en_msix)
 > +{
-> +	return words->pf_mask != 0 && words->pf_mask != 0xffffffffU &&
-> +	       words->board.eth_num != 0 && words->eth_bitmap != 0 &&
-> +	       hweight32(words->eth_bitmap) == words->board.eth_num;
+
+[ ... ]
+
+> +	if (!en_msix) {
+> +		nbl_hw_set_mailbox_irq(res_mgt->hw_mgt, func_id, false, 0);
+> +		nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +		return 0;
+> +	}
+
+[ ... ]
+
+> +	gvec = func_res->interrupts[vector_id];
+> +	nbl_hw_set_mailbox_irq(res_mgt->hw_mgt, func_id, en_msix, gvec);
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +
+> +	return 0;
 > +}
-
-[Severity: Medium]
-Does pf_mask == 0 really mean an unprogrammed register? The kernel-doc for
-nbl_hw_get_host_pf_mask() in nbl_def_hw.h says:
-
-    All-zero mask (0x00) means all 8 PFs enabled, which is
-    unsupported by the driver.
-
-The comment in nbl_res_init_pf_num() says the same. That function relies on
-the pf_num != 1/2/4 check to reject such a mask.
-
-With this predicate, a board that reports all PFs enabled fails all 11
-polls. The timeout check in nbl_res_wait_board_words() then matches on
-!words->pf_mask and returns -EPROBE_DEFER with the "board info unprogrammed"
-warning.
-
-So nbl_res_init_pf_num() never sees a zero mask, and its "only 1/2/4 PFs
-supported" error can't be reached. The device is deferred again on every
-retry, sleeps about 100ms each time, and fw_words_settled gets set as well.
-
-This also seems to contradict the comment above the timeout check, which
-says a snapshot that is present but invalid is not deferred. Is the
-documented meaning of 0 wrong, or the predicate?
-
-> +
-> +static int nbl_res_wait_board_words(struct nbl_resource_mgt *res_mgt,
-> +				    struct nbl_board_words *words)
-> +{
-
-[ ... ]
-
-> +	for (i = 0; ; i++) {
-> +		nbl_hw_read_board_words(hw_mgt, words);
-> +		if (nbl_res_board_words_ready(words))
-> +			return 0;
-> +		/*
-> +		 * A cold boot, FLR or bus reset clears both driver_status
-> +		 * and the board words, while a kexec or an unload that
-> +		 * never reached deinit leaves both behind.  So the first
-> +		 * read not being usable is what tells the two apart: it
-> +		 * proves a reset preceded this probe, and the asynchronous
-> +		 * reclaim pass triggered by nbl_hw_clear_stale_status()
-> +		 * therefore has nothing to reclaim.  Recorded for
-> +		 * nbl_dev_setup_chan_qinfo(), which programs the per-PF
-> +		 * routing such a pass would clear.
-> +		 */
-> +		common->fw_words_settled = true;
-
-[Severity: Medium]
-Does an unusable first read really prove that a reset came before this
-probe?
-
-The flag is set after any failed nbl_res_board_words_ready() check, not
-only when a reset cleared the words. That includes a snapshot that is
-present but inconsistent (hweight32(eth_bitmap) != eth_num) and any
-transient bad read.
-
-Later in the series, "net/nebula-matrix: add common/ctrl dev init/remove
-operation" uses the flag in nbl_dev_setup_chan_qinfo():
-
-    if (!common->fw_words_settled)
-        nbl_hw_sync_fw_cleanup();
-    ...
-    if (ret == -EIO && !common->fw_words_settled)
-        return -EPROBE_DEFER;
-
-Suppose nbl_hw_init_leonis()->nbl_hw_clear_stale_status() started a reclaim
-pass on a stale driver_status, and the first snapshot here happens to be
-unusable. Wouldn't the driver then skip the wait that is meant to cover
-that pass?
-
-The pass could then wipe the QINFO routing that was just programmed. Probe
-would fail permanently with -EIO, or the mailbox would be left dead if the
-wipe lands after the read-back.
-
-The conclusion rests on a hardware property (a reset clears both
-driver_status and the board words, and nothing else makes the first read
-unusable). The code doesn't check that property.
-
-The flag is also wrong in the other, harmless direction. After a cold boot,
-or on the retry after a deferral (the adapter is allocated fresh), it stays
-clear even though a reset happened. That only costs an extra wait.
-
-The commit message doesn't describe this heuristic. Could it be documented,
-or based on a more direct signal?
-
-> +		if (i == NBL_RES_FW_READY_POLLS)
-> +			break;
-> +		usleep_range(NBL_RES_FW_READY_POLL_US,
-> +			     NBL_RES_FW_READY_POLL_US + 2000);
-> +	}
-> +
-> +	/*
-> +	 * Still absent: ask for a deferred probe instead of failing the
-> +	 * control PF permanently.  Sibling PFs stay deferred on this PF's
-> +	 * device link, so -EINVAL here would keep the whole chip unbound
-> +	 * until someone rebinds function 0 by hand.
-> +	 *
-> +	 * A snapshot that is present but self-inconsistent is not deferred:
-> +	 * the table builders below then report the topology error that
-> +	 * actually describes it, rather than hiding a broken firmware
-> +	 * image behind an endless deferral.
-> +	 */
-> +	if (!words->pf_mask || words->pf_mask == 0xffffffffU ||
-> +	    !words->board.eth_num || !words->eth_bitmap) {
-> +		dev_warn_ratelimited(dev,
-> +				     "board info unprogrammed after %ums, deferring probe\n",
-> +				     NBL_RES_FW_READY_TIMEOUT_MS);
-> +		return -EPROBE_DEFER;
-> +	}
-
-[Severity: High]
-Can -EPROBE_DEFER act as a retry timer here? The driver core doesn't
-re-probe deferred devices on a timer. A retry is triggered by
-driver_bound() of some other device, by deferred_probe_initcall() and the
-deferred_probe_timeout work during boot, or by device_unblock_probing().
-
-The sibling PFs can't supply that bind event. nbl_probe_chip_deps() defers
-them while function 0 is not DL_DEV_DRIVER_BOUND. Any device link has
-function 0 as the supplier, so it re-queues the siblings, not function 0.
-
-Take an FLR or bus reset after boot, followed by a sysfs bind or a modprobe.
-If firmware needs more than about 100ms (NBL_RES_FW_READY_POLLS *
-NBL_RES_FW_READY_POLL_US) to reprogram the words, wouldn't function 0 stay
-on the deferred list even after firmware finishes?
-
-The whole chip would then stay unbound until some unrelated device binds or
-someone rebinds function 0 by hand. That is the outcome this comment and
-the commit message say the deferral prevents.
-
-nbl_probe() also treats the deferral as benign and logs it only at debug
-level:
-
-    if (err == -EPROBE_DEFER)
-        dev_dbg(dev, "Nbl adapter init deferred: %pe\n",
-
-The same pattern is still there at the end of the series. "net/nebula-matrix:
-add common/ctrl dev init/remove operation" adds another case of it:
-nbl_dev_setup_chan_qinfo() turns -EIO into -EPROBE_DEFER.
-
-Would a longer bounded poll, or a hard failure, be more reliable than
-deferral here?
-
-[ ... ]
-
-> +static int nbl_res_init_pf_num(struct nbl_resource_mgt *res_mgt, u32 pf_mask)
-> +{
-
-[ ... ]
-
-> +	 * This is the only validation of the mask in the driver.  The channel
-> +	 * layer reads the same raw register value to program the mailbox
-> +	 * QINFO table and assumes the layout checked here, so it depends on
-> +	 * this running first.  What actually orders the two is not layer
-> +	 * setup - nbl_chan_init_common() runs before nbl_res_init_leonis() -
-> +	 * but the QINFO programming point: it is reached from nbl_dev_init()
-> +	 * via nbl_dev_setup_chan_qinfo(), long after resource init has
-> +	 * finished, so the mask has already been validated by then.
-> +	 */
-
-[Severity: Medium]
-Is this description of the channel layer accurate?
-nbl_chan_cfg_qinfo_map_table() in nbl_channel.c uses neither the validated
-snapshot nor common->max_pf. It reads K_PF_MASK from hardware again:
-
-    nbl_hw_get_host_pf_mask(p, &pf_mask);
-    for (func_id = 0; func_id < NBL_MAX_PF; func_id++) {
-        if (!(pf_mask & (1 << func_id)))
-
-The commit message says firmware reprograms the PF mask after cold boot,
-FLR and bus reset, and that every table is derived from a single snapshot.
-
-What if the value read in nbl_dev_init()->nbl_dev_setup_chan_qinfo()->
-nbl_chan_cfg_qinfo_map_table() differs from the words.pf_mask validated
-here? Wouldn't QINFO routing then be programmed for a PF set that pf_info,
-vsi_info and max_pf were never validated or sized for?
-
-With a narrower mask, some present PFs would get no routing. With a wider
-mask, entries would be programmed for PFs that the dispatch responders then
-reject.
-
-The comments in nbl_def_hw.h and nbl_channel.c make the same
-validate-then-program claim, and the code is unchanged at the end of the
-series. Could the channel layer use the validated mask or max_pf instead of
-reading the register again?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_resource.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_resource.c
-> new file mode 100644
-> index 0000000000000..b316fb8e70519
-> --- /dev/null
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_resource.c
-> @@ -0,0 +1,125 @@
-
-[ ... ]
-
-> +int nbl_res_func_id_to_vsi_id(struct nbl_resource_mgt *res_mgt, u16 func_id,
-> +			      u16 type, u16 *vsi_id)
-> +{
-
-[ ... ]
-
-> +	ret = nbl_res_pf_dev_vsi_type_to_hw_vsi_type(res_mgt, type, &dst_type);
-> +	if (ret) {
-> +		dev_err(dev, "Invalid vsi type %u func_id %u\n", type, func_id);
-> +		return ret;
-> +	}
-
-[ ... ]
-
-> +int nbl_res_get_eth_id(struct nbl_resource_mgt *res_mgt, u16 func_id,
-> +		       u16 vsi_id, u8 *eth_num, u8 *eth_id, u8 *logic_eth_id)
-> +{
-
-[ ... ]
-
-> +	abs_pf_id = nbl_res_vsi_id_to_pf_id(res_mgt, vsi_id);
-> +	if (abs_pf_id < 0) {
-> +		dev_err(dev, "Failed to get PF ID from VSI ID %u\n", vsi_id);
-> +		return -EINVAL;
-> +	}
-> +	if (abs_pf_id != pfid) {
-> +		dev_err(dev, "func_id %u does not match pf derived from vsi_id %u\n",
-> +			pfid, vsi_id);
-> +		return -EINVAL;
-> +	}
 
 [Severity: Low]
-Should these messages be ratelimited? Later in the series,
-nbl_res_func_id_to_vsi_id() and nbl_res_get_eth_id() are called from the
-mailbox responders nbl_disp_chan_get_vsi_id_resp() and
-nbl_disp_chan_get_eth_id_resp(). The peer PF supplies param.type and
-param.vsi_id:
+This isn't a bug, but are both flushes needed here?
 
-    ret = nbl_res_get_eth_id(disp_mgt->res_mgt, src_id,
-                             le16_to_cpu(param.vsi_id), &result.eth_num,
+nbl_hw_set_mailbox_irq() already ends with nbl_hw_flush_writes(hw_mgt),
+and __nbl_res_intr_set_mailbox_irq() is its only caller. On both the
+disable and the enable path, the caller calls nbl_hw_flush_writes() again
+right after the helper returns. So every mailbox IRQ toggle reads
+NBL_HW_DUMMY_REG twice in a row, and the second read has no writes left
+to order.
 
-A peer can send an invalid type, or a vsi_id that maps to no PF or to a
-different PF. Each such message reaches a plain dev_err() here. Only
-nbl_res_pf_dev_vsi_type_to_hw_vsi_type() uses dev_err_once().
+Nothing in the code says whether the helper or the caller owns the flush.
+The same pattern is still there at the end of the series, where this is
+reached from nbl_dev_enable_mailbox_irq(), nbl_dev_disable_mailbox_irq(),
+the destroy and reconfigure teardown, and the sibling-PF set_mailbox_irq
+RPC responder.
 
-The kernel doesn't enforce the "no PF passthrough" assumption. Once
-function 0 is bound, a sibling PF can be bound to vfio-pci, as the
-channel-layer commit message notes.
-
-Could a buggy or hostile peer flood the control PF's log this way?
-dev_err_ratelimited() or dev_dbg() may fit better.
+Could one of the two flushes be dropped, either in the helper or in
+__nbl_res_intr_set_mailbox_irq()?
 
 [ ... ]
 
-> @@ -0,0 +1,379 @@
+> @@ -0,0 +1,860 @@
 > +// SPDX-License-Identifier: GPL-2.0
 > +/*
 > + * Copyright (c) 2026 Nebula Matrix Limited.
 > + */
 > +#include <linux/device.h>
-> +#include <linux/pci.h>
-> +#include <linux/bits.h>
-> +#include <linux/bitops.h>
 > +#include <linux/delay.h>
-> +#include "nbl_hw_leonis.h"
-> +#include "nbl_resource_leonis.h"
+> +#include <linux/dma-mapping.h>
+> +#include <linux/bitfield.h>
+> +#include "nbl_interrupt.h"
 > +
-> +static struct nbl_resource_mgt *
-> +nbl_res_setup_res_mgt(struct nbl_common_info *common)
-> +{
-> +	struct nbl_resource_info *resource_info;
-> +	struct nbl_resource_mgt *res_mgt;
-> +	struct device *dev = common->dev;
-> +
-> +	res_mgt = devm_kzalloc(dev, sizeof(*res_mgt), GFP_KERNEL);
-> +	if (!res_mgt)
-> +		return ERR_PTR(-ENOMEM);
-> +	res_mgt->common = common;
-> +
-> +	resource_info =
-> +		devm_kzalloc(dev, sizeof(*resource_info), GFP_KERNEL);
-> +	if (!resource_info)
-> +		return ERR_PTR(-ENOMEM);
-> +	res_mgt->resource_info = resource_info;
-> +
-> +	return res_mgt;
-> +}
-> +
-> +#define NBL_RES_FW_READY_POLLS		10
-> +#define NBL_RES_FW_READY_POLL_US	10000
-> +#define NBL_RES_FW_READY_TIMEOUT_MS \
-> +	(NBL_RES_FW_READY_POLLS * NBL_RES_FW_READY_POLL_US / 1000)
+> +#define NBL_MSIX_DMA_SYNC_MIN_US	1000 /* us */
+> +#define NBL_MSIX_DMA_SYNC_MAX_US	1200 /* us */
 > +
 > +/*
-> + * The board words are reprogrammed by firmware after cold boot, FLR and
-> + * bus reset, so a control PF probed inside that window reads words that
-> + * are not valid yet.  Wait for a self-consistent set instead of treating
-> + * a zero word as an invalid configuration.
+> + * Bounded best-effort wait for in-flight pcompleter fetches of a MSI-X
+> + * map table after that entry's VALID bit has been cleared and flushed.
+> + *
+> + * The chip exposes no idle/completion status for those fetches, so the
+> + * only ordering available is: clear VALID -> flush_write() -> wait.  The
+> + * window is sized well above the tables' worst-case fetch/response
+> + * latency; it is not a guarantee, so it is never what makes coherent
+> + * memory freeable.  A per-function destroy only returns the global
+> + * vector ids to the pool and leaves the table allocated for the
+> + * function's lifetime (see
+> + * __nbl_res_intr_complete_destroy_msix_map()); what the window does
+> + * protect is the vector set a reconfiguration hands to another function.
+> + *
+> + * Those are bus-master reads tagged with the control PF's BDF, so
+> + * pci_clear_master() is the only other lever.  A table that was ever
+> + * armed is freed in nbl_intr_mgt_stop(), which nbl_remove() reaches
+> + * through nbl_core_remove() after clearing bus mastering: the device
+> + * cannot start a new fetch and this window covers the ones already in
+> + * flight.  The only other free is the error path of
+> + * nbl_res_intr_cfg_msix_map(), and that one drops a table it has just
+> + * allocated and never armed, so no fetch can target it.
 > + */
-> +static bool nbl_res_board_words_ready(const struct nbl_board_words *words)
+> +static void nbl_intr_quiesce_wait(void)
 > +{
-> +	return words->pf_mask != 0 && words->pf_mask != 0xffffffffU &&
-> +	       words->board.eth_num != 0 && words->eth_bitmap != 0 &&
-> +	       hweight32(words->eth_bitmap) == words->board.eth_num;
+> +	usleep_range(NBL_MSIX_DMA_SYNC_MIN_US, NBL_MSIX_DMA_SYNC_MAX_US);
 > +}
 > +
-> +static int nbl_res_wait_board_words(struct nbl_resource_mgt *res_mgt,
-> +				    struct nbl_board_words *words)
+> +/*
+> + * Release global vector IDs back to intr_net_bmap / intr_other_bmap.
+> + * Caller must hold intr_mgt->lock, passing the intr_mgt it locked:
+> + * nbl_intr_mgt_stop() clears res_mgt->intr_mgt while a caller may
+> + * already be blocked on that mutex, so it must not be re-read here.
+> + */
+> +static void nbl_intr_release_bitmap(struct nbl_interrupt_mgt *intr_mgt,
+> +				    struct nbl_resource_mgt *res_mgt,
+> +				    u16 *vec_buf, u16 cnt)
 > +{
-> +	struct nbl_hw_mgt *hw_mgt = res_mgt->hw_mgt;
-> +	struct nbl_common_info *common = res_mgt->common;
-> +	struct device *dev = common->dev;
-> +	int i;
+> +	u16 bit;
+> +	u16 i;
 > +
-> +	for (i = 0; ; i++) {
-> +		nbl_hw_read_board_words(hw_mgt, words);
-> +		if (nbl_res_board_words_ready(words))
-> +			return 0;
-> +		/*
-> +		 * A cold boot, FLR or bus reset clears both driver_status
-> +		 * and the board words, while a kexec or an unload that
-> +		 * never reached deinit leaves both behind.  So the first
-> +		 * read not being usable is what tells the two apart: it
-> +		 * proves a reset preceded this probe, and the asynchronous
-> +		 * reclaim pass triggered by nbl_hw_clear_stale_status()
-> +		 * therefore has nothing to reclaim.  Recorded for
-> +		 * nbl_dev_setup_chan_qinfo(), which programs the per-PF
-> +		 * routing such a pass would clear.
-> +		 */
-> +		common->fw_words_settled = true;
-> +		if (i == NBL_RES_FW_READY_POLLS)
-> +			break;
-> +		usleep_range(NBL_RES_FW_READY_POLL_US,
-> +			     NBL_RES_FW_READY_POLL_US + 2000);
-> +	}
+> +	lockdep_assert_held(&intr_mgt->lock);
 > +
-> +	/*
-> +	 * Still absent: ask for a deferred probe instead of failing the
-> +	 * control PF permanently.  Sibling PFs stay deferred on this PF's
-> +	 * device link, so -EINVAL here would keep the whole chip unbound
-> +	 * until someone rebinds function 0 by hand.
-> +	 *
-> +	 * A snapshot that is present but self-inconsistent is not deferred:
-> +	 * the table builders below then report the topology error that
-> +	 * actually describes it, rather than hiding a broken firmware
-> +	 * image behind an endless deferral.
-> +	 */
-> +	if (!words->pf_mask || words->pf_mask == 0xffffffffU ||
-> +	    !words->board.eth_num || !words->eth_bitmap) {
-> +		dev_warn_ratelimited(dev,
-> +				     "board info unprogrammed after %ums, deferring probe\n",
-> +				     NBL_RES_FW_READY_TIMEOUT_MS);
-> +		return -EPROBE_DEFER;
-> +	}
+> +	if (!vec_buf || cnt == 0)
+> +		return;
 > +
-> +	return 0;
-> +}
+> +	for (i = 0; i < cnt; i++) {
+> +		u16 intr_index = vec_buf[i];
 > +
-> +static int nbl_res_ctrl_dev_setup_eth_info(struct nbl_resource_mgt *res_mgt,
-> +					   u32 fw_port_num, u32 eth_bitmap)
-> +{
-> +	struct device *dev = res_mgt->common->dev;
-> +	struct nbl_eth_info *eth_info;
-> +	u32 eth_num = 0;
-> +	int i;
-> +
-> +	eth_info = devm_kzalloc(dev, sizeof(*eth_info), GFP_KERNEL);
-> +	if (!eth_info)
-> +		return -ENOMEM;
-> +
-> +	res_mgt->resource_info->eth_info = eth_info;
-> +
-> +	if (eth_bitmap & ~((1 << NBL_MAX_ETHERNET) - 1)) {
-> +		dev_err(dev, "FW reported invalid eth_bitmap 0x%x\n",
-> +			eth_bitmap);
-> +		return -EINVAL;
-> +	}
-> +	if (fw_port_num != hweight32(eth_bitmap)) {
-> +		dev_err(dev, "FW inconsistency: port_num=%u, bitmap=0x%x\n",
-> +			fw_port_num, eth_bitmap);
-> +		return -EINVAL;
-> +	}
-> +	/*
-> +	 * Valid port counts are 1/2/4; 0 (invalid configuration), 3
-> +	 * (unsupported topology), and >4 (exceeds hardware max) are all
-> +	 * rejected with -EINVAL.
-> +	 */
-> +	if (fw_port_num == 0 || fw_port_num == 3 ||
-> +	    fw_port_num > NBL_MAX_ETHERNET) {
-> +		dev_err(dev, "FW reports %u Ethernet ports, unsupported (valid: 1/2/4)\n",
-> +			fw_port_num);
-> +		return -EINVAL;
-> +	}
-> +	eth_info->eth_num = fw_port_num;
-> +	/* Intentional design constraint: each PF maps to exactly one
-> +	 * Ethernet port. This couples PF identity to port identity
-> +	 * and is required by nbl_res_get_eth_id() which indexes
-> +	 * eth_info->eth_id[] by relative PF id.
-> +	 */
-> +	if (res_mgt->common->max_pf != eth_info->eth_num) {
-> +		dev_err(dev, "Invalid PF-to-port topology: max_pf=%u, eth_num=%u\n",
-> +			res_mgt->common->max_pf, eth_info->eth_num);
-> +		return -EINVAL;
-> +	}
-> +
-> +	/*
-> +	 * Any subset of valid bitmap bits is accepted (e.g. 0/1, 0/2,
-> +	 * 1/3, etc.).  Firmware only needs to report the correct count
-> +	 * of active ports; no hard-coded fixed bit positions required.
-> +	 * eth_id[] is filled in ascending bitmap-bit order, so the Nth
-> +	 * relative PF owns the Nth logical port (max_pf == eth_num is
-> +	 * enforced above).
-> +	 */
-> +	for (i = 0; i < NBL_MAX_ETHERNET; i++) {
-> +		if ((1 << i) & eth_bitmap) {
-> +			eth_info->eth_id[eth_num] = i;
-> +			eth_num++;
+> +		if (intr_index >= NBL_NET_INTR_BASE) {
+> +			bit = intr_index - NBL_NET_INTR_BASE;
+> +			if (bit < NBL_MAX_NET_INTERRUPT)
+> +				clear_bit(bit, intr_mgt->intr_net_bmap);
+> +			else
+> +				dev_warn(res_mgt->common->dev,
+> +					 "invalid net intr index %u\n",
+> +					 intr_index);
+> +		} else {
+> +			if (intr_index < NBL_MAX_OTHER_INTERRUPT)
+> +				clear_bit(intr_index,
+> +					  intr_mgt->intr_other_bmap);
+> +			else
+> +				dev_warn(res_mgt->common->dev,
+> +					 "invalid other intr index %u\n",
+> +					 intr_index);
 > +		}
 > +	}
-> +
-> +	return 0;
 > +}
 > +
-> +static int nbl_res_ctrl_dev_pf_info_init(struct nbl_resource_mgt *res_mgt,
-> +					 u8 hw_bus)
+> +/*
+> + * Internal (unlocked) mailbox IRQ bind.  Caller must hold
+> + * intr_mgt->lock, passing the intr_mgt it locked (see
+> + * nbl_intr_release_bitmap()).
+> + *
+> + * The disable path deliberately carries no state check: the teardown
+> + * sequence uses it to disarm routing while func_res->state is still
+> + * CONFIGURED, and it stays harmless after nbl_intr_mgt_stop() because
+> + * the hardware op ignores gvec when en_msix=false.  Only the enable
+> + * path is gated by the stopping latch and the per-function state.
+> + */
+> +static int __nbl_res_intr_set_mailbox_irq(struct nbl_interrupt_mgt *intr_mgt,
+> +					  struct nbl_resource_mgt *res_mgt,
+> +					  u16 func_id, u16 vector_id,
+> +					  bool en_msix)
 > +{
-> +	struct nbl_common_info *common = res_mgt->common;
-> +	struct nbl_pf_info *pf_info;
-> +	struct device *dev = common->dev;
-> +	u16 function;
-> +	u16 func_id;
-> +
-> +	if (common->function + common->max_pf > NBL_MAX_PF) {
-> +		dev_err(dev, "PF count exceeds available function space\n");
-> +		return -EINVAL;
-> +	}
-> +	pf_info = devm_kcalloc(dev, common->max_pf,
-> +			       sizeof(*pf_info), GFP_KERNEL);
-> +	if (!pf_info)
-> +		return -ENOMEM;
-> +
-> +	res_mgt->resource_info->pf_info = pf_info;
-> +	/*
-> +	 * Real bus number of the control PF.  The BDF table below, and the
-> +	 * MSI-X and mailbox QINFO maps that consume it, are programmed with
-> +	 * the bus the chip captured rather than the one the OS kept, so they
-> +	 * always carry the requester ID the silicon routes on.
-> +	 *
-> +	 * The device number stays on the OS view: TL_CFG_BUSDEV exports only
-> +	 * the bus field, and the two views cannot diverge for a PF here
-> +	 * because the platform forbids passing any PF through to a VM (see
-> +	 * nbl_get_func_param()), so pdev->devfn is the physical devfn.
-> +	 */
-> +	common->hw_bus = hw_bus;
-> +
-> +	for (func_id = 0; func_id < common->max_pf; func_id++) {
-> +		pf_info = res_mgt->resource_info->pf_info + func_id;
-> +		function = common->function + func_id;
-> +		pf_info->bdf = PCI_DEVID(common->hw_bus,
-> +					 PCI_DEVFN(common->devid, function));
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int nbl_res_ctrl_dev_vsi_info_init(struct nbl_resource_mgt *res_mgt)
-> +{
-> +	struct nbl_eth_info *eth_info = res_mgt->resource_info->eth_info;
 > +	struct nbl_common_info *common = res_mgt->common;
 > +	struct device *dev = common->dev;
-> +	struct nbl_vsi_info *vsi_info;
-> +	int i;
+> +	struct nbl_func_interrupt_resource_mng *func_res;
+> +	u16 gvec;
 > +
-> +	vsi_info = devm_kzalloc(dev, sizeof(*vsi_info), GFP_KERNEL);
-> +	if (!vsi_info)
-> +		return -ENOMEM;
-> +
-> +	res_mgt->resource_info->vsi_info = vsi_info;
-> +	/*
-> +	 * case 1 one port(1pf)
-> +	 * pf0 (NBL_VSI_SERV_PF_DATA_TYPE) vsi is 0
-> +	 * case 2 two port(2pf)
-> +	 * pf0,pf1(NBL_VSI_SERV_PF_DATA_TYPE) vsi is 0,512
-> +	 * case 3 four port(4pf)
-> +	 * pf0,pf1,pf2,pf3(NBL_VSI_SERV_PF_DATA_TYPE) vsi is 0,256,512,768
-> +	 */
-> +
-> +	vsi_info->num = eth_info->eth_num;
-> +	/*
-> +	 * eth_num can be 1/2/4:
-> +	 * - 2/4 ports use dedicated gap constants;
-> +	 * - 1 port falls back to NBL_DEFAULT_VSI_ID_GAP (1024).
-> +	 * All three values produce valid base_id offsets.
-> +	 */
-> +	for (i = 0; i < vsi_info->num; i++) {
-> +		vsi_info->serv_info[i][NBL_VSI_SERV_PF_DATA_TYPE].base_id =
-> +			i * nbl_vsi_id_gap(vsi_info->num);
-> +		vsi_info->serv_info[i][NBL_VSI_SERV_PF_DATA_TYPE].num = 1;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int nbl_res_init_pf_num(struct nbl_resource_mgt *res_mgt, u32 pf_mask)
-> +{
-> +	u32 exp_contiguous_mask = 0;
-> +	u32 pf_num = 0;
-> +	int i;
+> +	lockdep_assert_held(&intr_mgt->lock);
 > +
 > +	/*
-> +	 * k_pf_mask register rule:
-> +	 * bit N == 0  -> PF#N enabled; bit N == 1 -> PF#N masked out.
-> +	 * Hardware constraint: bit0 is PF0's mask bit; driver requires
-> +	 * PF0 enabled as management PF, so bit0 must be clear.
-> +	 * All-zero pf_mask means all PF0~PF7 are enabled, which is unsupported
-> +	 * by the driver
-> +	 *
-> +	 * Product firmware constraint: only 3 valid configurations supported:
-> +	 * 1 PF  (PF0 only): pf_num = 1, mask = 0xfe
-> +	 * 2 PFs (PF0,PF1):  pf_num = 2, mask = 0xfc
-> +	 * 4 PFs (PF0~PF3): pf_num = 4, mask = 0xf0
-> +	 * No other PF count or sparse/non-contiguous PF layout is allowed.
-> +	 *
-> +	 * This is the only validation of the mask in the driver.  The channel
-> +	 * layer reads the same raw register value to program the mailbox
-> +	 * QINFO table and assumes the layout checked here, so it depends on
-> +	 * this running first.  What actually orders the two is not layer
-> +	 * setup - nbl_chan_init_common() runs before nbl_res_init_leonis() -
-> +	 * but the QINFO programming point: it is reached from nbl_dev_init()
-> +	 * via nbl_dev_setup_chan_qinfo(), long after resource init has
-> +	 * finished, so the mask has already been validated by then.
+> +	 * func_intr_res[] is indexed by the raw hardware function id; this
+> +	 * bound check is the only guard on this path, so it is what keeps
+> +	 * VF ids out.  Whether the PF is present on this board is not
+> +	 * checked here: callers pass either common->mgt_pf or an id that
+> +	 * nbl_res_intr_cfg_msix_map() has validated.
 > +	 */
-> +	for (i = 0; i < NBL_MAX_PF; i++) {
-> +		if (!(pf_mask & (1 << i)))
-> +			pf_num++;
-> +	}
-> +
-> +	/*
-> +	 * Sanity check: enabled PFs must be contiguous starting from PF0.
-> +	 * Current resource framework uses relative PF id, sparse PF layout
-> +	 * will cause mismatch between resource layer and hardware func_id.
-> +	 */
-> +	for (i = 0; i < pf_num; i++)
-> +		exp_contiguous_mask |= BIT(i);
-> +	if ((pf_mask & exp_contiguous_mask) != 0) {
-> +		dev_err(res_mgt->common->dev,
-> +			"pf_mask 0x%08x: non-contiguous enabled PF, unsupported\n",
-> +			pf_mask);
+> +	if (func_id >= NBL_MAX_PF) {
+> +		dev_err(dev, "func_id %u out of range\n", func_id);
 > +		return -EINVAL;
 > +	}
 > +
-> +	/* Only allow product-specified PF count: 1 / 2 / 4 */
-> +	if (pf_num != 1 && pf_num != 2 && pf_num != 4) {
-> +		dev_err(res_mgt->common->dev,
-> +			"Invalid pf_num=%u (mask=0x%08x), only 1/2/4 PFs supported\n",
-> +			pf_num, pf_mask);
+> +	if (!en_msix) {
+> +		nbl_hw_set_mailbox_irq(res_mgt->hw_mgt, func_id, false, 0);
+> +		nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * Enable path: the map must be live and not under teardown,
+> +	 * otherwise routing would point at a vector that the complete
+> +	 * phase is about to release and never re-disables.
+> +	 */
+> +	if (intr_mgt->stopping)
+> +		return -ESHUTDOWN;
+> +
+> +	func_res = &intr_mgt->func_intr_res[func_id];
+> +	if (func_res->state != NBL_INTR_FUNC_CONFIGURED) {
+> +		dev_err(dev, "func %u MSIX map not configured (state %u)\n",
+> +			func_id, func_res->state);
+> +		return -ENODEV;
+> +	}
+> +
+> +	if (vector_id >= func_res->num_interrupts) {
+> +		dev_err(dev, "vector_id %u out of range (max %u)\n",
+> +			vector_id, func_res->num_interrupts - 1);
 > +		return -EINVAL;
 > +	}
 > +
-> +	res_mgt->common->max_pf = pf_num;
+> +	gvec = func_res->interrupts[vector_id];
+> +	nbl_hw_set_mailbox_irq(res_mgt->hw_mgt, func_id, en_msix, gvec);
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
 > +
 > +	return 0;
 > +}
 > +
-> +static void nbl_res_init_board_info(struct nbl_resource_mgt *res_mgt,
-> +				    const struct nbl_board_words *words)
+> +/*
+> + * Internal (unlocked) MSI-X map teardown prepare phase: only hardware
+> + * register operations. The DMA address is retained and only the VALID
+> + * bit is cleared; zeroing the address (Stage 2) is deferred to the
+> + * complete phase after the hardware-DMA quiesce window.
+> + *
+> + * Caller must hold intr_mgt->lock.
+> + */
+> +static int
+> +__nbl_res_intr_prepare_destroy_msix_map(struct nbl_interrupt_mgt *intr_mgt,
+> +					struct nbl_resource_mgt *res_mgt,
+> +					u16 func)
 > +{
-> +	res_mgt->resource_info->board_info = words->board;
-> +}
-> +
-> +static int nbl_res_start(struct nbl_resource_mgt *res_mgt)
-> +{
-> +	struct nbl_common_info *common = res_mgt->common;
-> +	struct nbl_board_words words;
-> +	int ret = 0;
-> +
-> +	if (common->has_ctrl) {
-> +		ret = nbl_res_wait_board_words(res_mgt, &words);
-> +		if (ret)
-> +			return ret;
-> +
-> +		nbl_res_init_board_info(res_mgt, &words);
-> +
-> +		ret = nbl_res_init_pf_num(res_mgt, words.pf_mask);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = nbl_res_ctrl_dev_pf_info_init(res_mgt, words.hw_bus);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = nbl_res_ctrl_dev_setup_eth_info(res_mgt,
-> +						      words.board.eth_num,
-> +						      words.eth_bitmap);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = nbl_res_ctrl_dev_vsi_info_init(res_mgt);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +int nbl_res_init_leonis(struct nbl_adapter *adap)
-> +{
-> +	struct nbl_common_info *common = &adap->common;
-> +	struct nbl_resource_mgt *res_mgt;
+> +	struct nbl_func_interrupt_resource_mng *func_res;
+> +	u16 *interrupts;
+> +	u16 intr_num, i;
 > +	int ret;
 > +
-> +	res_mgt = nbl_res_setup_res_mgt(common);
-> +	if (IS_ERR(res_mgt)) {
-> +		ret = PTR_ERR(res_mgt);
+> +	lockdep_assert_held(&intr_mgt->lock);
+> +
+> +	if (func >= NBL_MAX_PF) {
+> +		dev_err(res_mgt->common->dev, "Invalid func_id %u\n", func);
+> +		return -EINVAL;
+> +	}
+> +
+> +	func_res = &intr_mgt->func_intr_res[func];
+> +	if (func_res->state != NBL_INTR_FUNC_CONFIGURED)
+> +		return 0;
+> +
+> +	interrupts = func_res->interrupts;
+> +	intr_num = func_res->num_interrupts;
+> +
+> +	/* Step 0: disable mailbox IRQ routing before tearing down map */
+> +	ret = __nbl_res_intr_set_mailbox_irq(intr_mgt, res_mgt, func, 0, false);
+> +	if (ret) {
+> +		dev_err(res_mgt->common->dev,
+> +			"disable mailbox irq failed, func=%u ret=%d\n",
+> +			func, ret);
 > +		return ret;
 > +	}
-> +	res_mgt->hw_mgt = adap->intf.hw_mgt;
 > +
-> +	ret = nbl_res_start(res_mgt);
-> +	if (ret)
-> +		return ret;
+> +	/* Step 1: invalidate each MSIX info entry in hardware first */
+> +	for (i = 0; i < intr_num; i++) {
+> +		nbl_hw_cfg_msix_info(res_mgt->hw_mgt, func, false,
+> +				     interrupts[i], 0, 0, 0, false);
+> +	}
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
 > +
-> +	adap->core.res_mgt = res_mgt;
+> +	/*
+> +	 * Stage 1: retain the DMA address, only clear the VALID bit.
+> +	 * Stage 2 runs after the quiesce window in the complete phase.
+> +	 */
+> +	nbl_hw_cfg_msix_map(res_mgt->hw_mgt, func, false,
+> +			    func_res->msix_map_table.dma, 0, 0, 0);
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +
+> +	func_res->state = NBL_INTR_FUNC_DESTROYING;
 > +
 > +	return 0;
 > +}
 > +
-> +void nbl_res_remove_leonis(struct nbl_adapter *adap)
+> +/*
+> + * __nbl_res_intr_complete_destroy_msix_map - finish hardware teardown and
+> + * release vector bitmap and interrupt buffer after the hardware quiesce
+> + * window has elapsed.  The coherent map table is deliberately kept (see
+> + * below) and released only by nbl_intr_mgt_stop().
+> + *
+> + * Caller must hold intr_mgt->lock.
+> + */
+> +static int
+> +__nbl_res_intr_complete_destroy_msix_map(struct nbl_interrupt_mgt *intr_mgt,
+> +					 struct nbl_resource_mgt *res_mgt,
+> +					 u16 func_id)
 > +{
+> +	struct nbl_func_interrupt_resource_mng *func_res;
+> +	struct device *dev = res_mgt->common->dev;
+> +	u16 *interrupts;
+> +	u16 intr_num;
+> +
+> +	lockdep_assert_held(&intr_mgt->lock);
+> +
+> +	if (func_id >= NBL_MAX_PF) {
+> +		dev_err(dev, "Invalid func_id %u\n", func_id);
+> +		return -EINVAL;
+> +	}
+> +
+> +	func_res = &intr_mgt->func_intr_res[func_id];
+> +	if (func_res->state != NBL_INTR_FUNC_DESTROYING)
+> +		return 0;
+> +
 > +	/*
-> +	 * No resource release here because all memory uses devm managed
-> +	 * allocation
+> +	 * Stage 2: the quiesce window has elapsed, it is now safe to
+> +	 * zero the DMA base address in the hardware map register.
 > +	 */
+> +	nbl_hw_cfg_msix_map(res_mgt->hw_mgt, func_id, false, 0, 0, 0, 0);
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +
+> +	interrupts = func_res->interrupts;
+> +	intr_num = func_res->num_interrupts;
+> +
+> +	if (interrupts) {
+> +		nbl_intr_release_bitmap(intr_mgt, res_mgt, interrupts,
+> +					intr_num);
+> +		kfree(interrupts);
+> +	}
+> +
+> +	/*
+> +	 * The coherent table is kept, not freed here.
+> +	 *
+> +	 * A sibling PF can reach this teardown at runtime while the control
+> +	 * PF stays bus master.  The pcompleter fetches the table with the
+> +	 * control PF's BDF, and the quiesce window above is best-effort -
+> +	 * the chip reports no fetch completion - so freeing here would let
+> +	 * a late fetch read reused memory.  Keeping the table for the
+> +	 * function's lifetime removes that exposure, and a later
+> +	 * configuration of the same function reuses the buffer instead of
+> +	 * allocating a new one.  nbl_intr_mgt_stop() frees every table,
+> +	 * after the last window has passed and with bus mastering already
+> +	 * off.
+> +	 */
+> +
+> +	func_res->interrupts = NULL;
+> +	func_res->num_interrupts = 0;
+> +	func_res->num_net_interrupts = 0;
+> +	func_res->state = NBL_INTR_FUNC_IDLE;
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Internal (unlocked) MSI-X map teardown.  Caller must hold
+> + * intr_mgt->lock for the whole sequence, including the hardware-DMA
+> + * quiesce window: dropping the lock would let a concurrent caller (or
+> + * nbl_intr_mgt_stop()) install/free state against this teardown.
+> + *
+> + * This is used for the single function synchronous destroy path.
+> + */
+> +static int __nbl_res_intr_destroy_msix_map(struct nbl_interrupt_mgt *intr_mgt,
+> +					   struct nbl_resource_mgt *res_mgt,
+> +					   u16 func_id)
+> +{
+> +	int ret;
+> +
+> +	lockdep_assert_held(&intr_mgt->lock);
+> +
+> +	if (intr_mgt->stopping)
+> +		return -ESHUTDOWN;
+> +
+> +	ret = __nbl_res_intr_prepare_destroy_msix_map(intr_mgt, res_mgt,
+> +						      func_id);
+> +	if (ret)
+> +		return ret;
+> +	/*
+> +	 * prepare() only transitions CONFIGURED functions; an IDLE func
+> +	 * has nothing to wait for or complete.
+> +	 */
+> +	if (intr_mgt->func_intr_res[func_id].state !=
+> +	    NBL_INTR_FUNC_DESTROYING)
+> +		return 0;
+> +
+> +	nbl_intr_quiesce_wait();
+> +
+> +	return __nbl_res_intr_complete_destroy_msix_map(intr_mgt, res_mgt,
+> +							func_id);
+> +}
+> +
+> +int nbl_res_intr_destroy_msix_map(struct nbl_resource_mgt *res_mgt,
+> +				  u16 func_id)
+> +{
+> +	struct nbl_interrupt_mgt *intr_mgt = res_mgt->intr_mgt;
+> +	int ret;
+> +
+> +	if (!intr_mgt)
+> +		return -EINVAL;
+> +
+> +	mutex_lock(&intr_mgt->lock);
+> +	ret = __nbl_res_intr_destroy_msix_map(intr_mgt, res_mgt, func_id);
+> +	mutex_unlock(&intr_mgt->lock);
+> +
+> +	return ret;
+> +}
+> +
+> +/**
+> + * nbl_res_intr_cfg_msix_map - allocate & program MSI-X mapping table
+> + * @res_mgt: resource management instance
+> + * @func_id: target function identifier
+> + * @num_net_msix: required net data interrupt vectors
+> + * @num_others_msix: required control interrupt vectors
+> + * @net_msix_mask_en: enable mask for net interrupt entries
+> + *
+> + * Allocate interrupt vectors; MSIX coherent DMA table is allocated once
+> + * per function on first configuration, entries are rewritten while the
+> + * map is invalidated on subsequent reconfigurations. No free/realloc of
+> + * DMA table on vector count changes. This removes the DMA table
+> + * free/realloc cycle. On reconfiguration the map VALID bit is cleared
+> + * and the hardware-DMA quiesce window is observed (lock held) before old
+> + * vectors are recycled and the table is rewritten.
+> + *
+> + * Reconfiguration transiently needs room for the whole new vector set on
+> + * top of the old one, because the old set is only released after the new
+> + * allocation has succeeded (a failed reconfiguration must leave the old
+> + * configuration intact).  The bitmap pools are therefore sized for peak,
+> + * not maximum, concurrent use: a reconfigure of the same or a smaller
+> + * size still fails with -EAGAIN when the pool is nearly exhausted.  The
+> + * expected use is one non-net vector per PF, far below
+> + * NBL_MAX_OTHER_INTERRUPT.
+> + *
+> + * Serialization: this function takes intr_mgt->lock internally to
+> + * protect the global vector bitmaps and per-function state against
+> + * concurrent callers.
+> + *
+> + * Return: 0 on success, negative errno on failure
+> + */
+> +int nbl_res_intr_cfg_msix_map(struct nbl_resource_mgt *res_mgt,
+> +			      u16 func_id, u16 num_net_msix,
+> +			      u16 num_others_msix,
+> +			      bool net_msix_mask_en)
+> +{
+> +	struct nbl_interrupt_mgt *intr_mgt = res_mgt->intr_mgt;
+> +	struct nbl_common_info *common = res_mgt->common;
+> +	struct nbl_msix_map_table *official_tbl;
+> +	struct nbl_msix_map *msix_map_entries;
+> +	struct device *dev = common->dev;
+> +	u16 requested, intr_index;
+> +	u8 bus, devid, function;
+> +	bool entry_masked = false;
+> +	u16 *tmp_interrupts = NULL;
+> +	u16 allocated_cnt = 0;
+> +	u16 *old_interrupts;
+> +	u16 old_num;
+> +	bool had_config;
+> +	bool tbl_alloc = false;
+> +	int ret = 0;
+> +	u16 gvec;
+> +	u16 i, j;
+> +
+> +	if (!intr_mgt)
+> +		return -EINVAL;
+> +
+> +	if (!common->has_ctrl)
+> +		return -EINVAL;
+> +
+> +	if (func_id >= NBL_MAX_PF) {
+> +		dev_err(dev, "Invalid func_id %u\n", func_id);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (num_net_msix == 0 && num_others_msix == 0) {
+> +		dev_err(dev, "MSI-X vector count cannot both be zero\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (num_net_msix > NBL_MSIX_MAP_TABLE_MAX_ENTRIES ||
+> +	    num_others_msix > NBL_MSIX_MAP_TABLE_MAX_ENTRIES) {
+> +		dev_err(dev, "MSI-X count out of limit: net=%u, others=%u\n",
+> +			num_net_msix, num_others_msix);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (check_add_overflow(num_net_msix, num_others_msix, &requested) ||
+> +	    requested > NBL_MSIX_MAP_TABLE_MAX_ENTRIES) {
+> +		dev_err(dev, "Total MSI-X vectors %u exceeds maximum %u\n",
+> +			requested, NBL_MSIX_MAP_TABLE_MAX_ENTRIES);
+> +		return -EINVAL;
+> +	}
+> +
+> +	ret = nbl_res_func_id_to_bdf(res_mgt, func_id, &bus, &devid, &function);
+> +	if (ret) {
+> +		if (ret == -EOPNOTSUPP)
+> +			dev_err(dev,
+> +				"MSI-X mapping: func_id=%u is not a PF present on this board\n",
+> +				func_id);
+> +		return ret;
+> +	}
+> +
+> +	mutex_lock(&intr_mgt->lock);
+> +	official_tbl = &intr_mgt->func_intr_res[func_id].msix_map_table;
+> +
+> +	/* Reject new configs once global teardown has started */
+> +	if (intr_mgt->stopping) {
+> +		ret = -ESHUTDOWN;
+> +		goto out_unlock;
+> +	}
+> +
+> +	had_config = intr_mgt->func_intr_res[func_id].state ==
+> +		     NBL_INTR_FUNC_CONFIGURED;
+> +
+> +	/*
+> +	 * Phase1: allocate global vector array first.
+> +	 * Allocate the fixed-size MSIX DMA table only ONCE for this function.
+> +	 */
+> +	tmp_interrupts = kcalloc(requested, sizeof(*tmp_interrupts),
+> +				 GFP_KERNEL);
+> +	if (!tmp_interrupts) {
+> +		ret = -ENOMEM;
+> +		goto out_unlock;
+> +	}
+> +	/* Allocate MSIX DMA table once per function */
+> +	if (!official_tbl->base_addr) {
+> +		official_tbl->size =
+> +			sizeof(struct nbl_msix_map) *
+> +			NBL_MSIX_MAP_TABLE_MAX_ENTRIES;
+> +		official_tbl->base_addr = dma_alloc_coherent(dev,
+> +							     official_tbl->size,
+> +							     &official_tbl->dma,
+> +							     GFP_KERNEL);
+> +		if (!official_tbl->base_addr) {
+> +			dev_err(dev, "Failed to allocate DMA memory for MSIX table\n");
+> +			ret = -ENOMEM;
+> +			goto release_vecs_unlock;
+> +		}
+> +		tbl_alloc = true;
+> +	}
+> +
+> +	/* Allocate net interrupt vectors */
+> +	for (i = 0; i < num_net_msix; i++) {
+> +		intr_index = find_first_zero_bit(intr_mgt->intr_net_bmap,
+> +						 NBL_MAX_NET_INTERRUPT);
+> +		if (intr_index == NBL_MAX_NET_INTERRUPT) {
+> +			dev_err(dev, "No free net interrupt vectors left\n");
+> +			ret = -EAGAIN;
+> +			goto release_vecs_unlock;
+> +		}
+> +		tmp_interrupts[i] = intr_index + NBL_NET_INTR_BASE;
+> +		set_bit(intr_index, intr_mgt->intr_net_bmap);
+> +		allocated_cnt++;
+> +	}
+> +
+> +	/* Allocate other interrupt vectors */
+> +	for (; i < requested; i++) {
+> +		intr_index =
+> +			find_first_zero_bit(intr_mgt->intr_other_bmap,
+> +					    NBL_MAX_OTHER_INTERRUPT);
+> +		if (intr_index == NBL_MAX_OTHER_INTERRUPT) {
+> +			dev_err(dev, "No free control interrupt vectors left\n");
+> +			ret = -EAGAIN;
+> +			goto release_vecs_unlock;
+> +		}
+> +		tmp_interrupts[i] = intr_index;
+> +		set_bit(intr_index, intr_mgt->intr_other_bmap);
+> +		allocated_cnt++;
+> +	}
+> +
+> +	/*
+> +	 * Phase2: quiesce the old hardware MSIX config before touching
+> +	 * the live DMA table. Same sequence as destroy:
+> +	 *   disable mailbox routing -> invalidate per-vector INFO ->
+> +	 *   clear map VALID -> flush -> wait for in-flight table fetches.
+> +	 * The lock stays held across the wait, so no concurrent caller
+> +	 * can program the quiesced function. Only then are old vectors
+> +	 * recycled.
+> +	 * NOTE: NO DMA table free here.
+> +	 */
+> +	if (had_config) {
+> +		old_interrupts =
+> +			intr_mgt->func_intr_res[func_id].interrupts;
+> +		old_num = intr_mgt->func_intr_res[func_id].num_interrupts;
+> +
+> +		ret = __nbl_res_intr_set_mailbox_irq(intr_mgt, res_mgt, func_id,
+> +						     0, false);
+> +		if (ret) {
+> +			dev_err(dev, "%s: disable old mailbox irq failed, keep old config\n",
+> +				__func__);
+> +			goto release_vecs_unlock;
+> +		}
+> +		for (j = 0; j < old_num; j++) {
+> +			nbl_hw_cfg_msix_info(res_mgt->hw_mgt, func_id,
+> +					     false, old_interrupts[j],
+> +					     0, 0, 0, false);
+> +		}
+> +		nbl_hw_cfg_msix_map(res_mgt->hw_mgt, func_id,
+> +				    false, official_tbl->dma, 0, 0, 0);
+> +		nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +
+> +		nbl_intr_quiesce_wait();
+> +
+> +		nbl_intr_release_bitmap(intr_mgt, res_mgt, old_interrupts,
+> +					old_num);
+> +		kfree(old_interrupts);
+> +		intr_mgt->func_intr_res[func_id].interrupts = NULL;
+> +		intr_mgt->func_intr_res[func_id].num_interrupts = 0;
+> +		intr_mgt->func_intr_res[func_id].num_net_interrupts = 0;
+> +	}
+> +
+> +	/* Swap new vector array into func state */
+> +	intr_mgt->func_intr_res[func_id].interrupts = tmp_interrupts;
+> +	intr_mgt->func_intr_res[func_id].num_interrupts = requested;
+> +	intr_mgt->func_intr_res[func_id].num_net_interrupts = num_net_msix;
+> +	tmp_interrupts = NULL;
+> +
+> +	/*
+> +	 * The table is rewritten in place while the map is invalid, so the
+> +	 * device cannot observe a torn old/new mix.  No invalidate or
+> +	 * quiesce window is needed first on either path: nbl_intr_setup_mgt()
+> +	 * scrubbed every entry at init, a completed destroy leaves VALID
+> +	 * clear, a failed configuration returns before arming anything, and
+> +	 * the reconfiguration branch above has just cleared it.
+> +	 *
+> +	 * Only entries beyond requested count need explicit zeroing.
+> +	 */
+> +	msix_map_entries = official_tbl->base_addr;
+> +	memset(msix_map_entries + requested, 0,
+> +	       (NBL_MSIX_MAP_TABLE_MAX_ENTRIES - requested) *
+> +	       sizeof(*msix_map_entries));
+> +
+> +	for (i = 0; i < requested; i++) {
+> +		gvec = intr_mgt->func_intr_res[func_id].interrupts[i];
+> +		msix_map_entries[i].data =
+> +			cpu_to_le16(FIELD_PREP(NBL_MSIX_MAP_VALID_MASK, 1) |
+> +				    FIELD_PREP(NBL_MSIX_MAP_INDEX_MASK,
+> +					       gvec));
+> +	}
+> +
+> +	/* Ensure coherent table writes are visible before HW fetch/enable */
+> +	dma_wmb();
+> +
+> +	/* Enable per-vector INFO entries after the table is published */
+> +	for (i = 0; i < requested; i++) {
+> +		gvec = intr_mgt->func_intr_res[func_id].interrupts[i];
+> +		entry_masked = (i < num_net_msix && net_msix_mask_en);
+> +		nbl_hw_cfg_msix_info(res_mgt->hw_mgt, func_id, true,
+> +				     gvec, bus, devid, function,
+> +				     entry_masked);
+> +	}
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +
+> +	/*
+> +	 * Point the map at the table last and set VALID.
+> +	 *
+> +	 * cfg_msix_map uses the control PF's own BDF (common->hw_bus etc.),
+> +	 * not the target function's BDF.  This BDF tags the pcompler DMA
+> +	 * read of the MSI-X map table as originating from the control PF.
+> +	 * The target function's BDF (bus/devid/function from
+> +	 * nbl_res_func_id_to_bdf) is used only in cfg_msix_info for the
+> +	 * host_msix_ctrl table entry BDF filtering.
+> +	 */
+> +	nbl_hw_cfg_msix_map(res_mgt->hw_mgt, func_id, true,
+> +			    official_tbl->dma, common->hw_bus,
+> +			    common->devid, common->function);
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +
+> +	intr_mgt->func_intr_res[func_id].state = NBL_INTR_FUNC_CONFIGURED;
+> +	mutex_unlock(&intr_mgt->lock);
+> +	return 0;
+> +
+> +release_vecs_unlock:
+> +	nbl_intr_release_bitmap(intr_mgt, res_mgt, tmp_interrupts,
+> +				allocated_cnt);
+> +	kfree(tmp_interrupts);
+> +	/*
+> +	 * Release the DMA table only if this call allocated it.  A table
+> +	 * left behind by a completed destroy must survive a failed
+> +	 * reconfigure: it was kept on purpose, because a late pcompleter
+> +	 * fetch may still read it, so freeing it here would hand that
+> +	 * fetch recycled memory while the control PF is still bus master.
+> +	 */
+> +	if (tbl_alloc) {
+> +		dma_free_coherent(dev, official_tbl->size,
+> +				  official_tbl->base_addr,
+> +				  official_tbl->dma);
+> +		official_tbl->base_addr = NULL;
+> +		official_tbl->dma = 0;
+> +		official_tbl->size = 0;
+> +	}
+> +out_unlock:
+> +	mutex_unlock(&intr_mgt->lock);
+> +	return ret;
+> +}
+> +
+> +/**
+> + * nbl_res_intr_set_mailbox_irq - bind mailbox IRQ to specified vector
+> + * @res_mgt: resource management instance
+> + * @func_id: target function identifier
+> + * @vector_id: index inside local interrupt array
+> + * @en_msix: enable/disable mailbox interrupt
+> + *
+> + * Serialization: takes intr_mgt->lock internally and passes the
+> + * pointer it read (before taking the lock) down to the helpers, which
+> + * must not re-read res_mgt->intr_mgt: nbl_intr_mgt_stop() clears that
+> + * pointer while a caller may already be blocked on this mutex.
+> + *
+> + * Return: 0 on success, negative errno on parameter or state check
+> + * failure.  The hardware op is void and cannot report failure.
+> + */
+> +int nbl_res_intr_set_mailbox_irq(struct nbl_resource_mgt *res_mgt,
+> +				 u16 func_id, u16 vector_id,
+> +				 bool en_msix)
+> +{
+> +	struct nbl_interrupt_mgt *intr_mgt = res_mgt->intr_mgt;
+> +	struct nbl_common_info *common = res_mgt->common;
+> +	int ret;
+> +
+> +	if (!intr_mgt)
+> +		return -EINVAL;
+> +
+> +	if (!common->has_ctrl)
+> +		return -EINVAL;
+> +
+> +	mutex_lock(&intr_mgt->lock);
+> +	ret = __nbl_res_intr_set_mailbox_irq(intr_mgt, res_mgt, func_id,
+> +					     vector_id, en_msix);
+> +	mutex_unlock(&intr_mgt->lock);
+> +
+> +	return ret;
+> +}
+> +
+> +/*
+> + * Reset the software state and invalidate every function's hardware MSI-X
+> + * map entry once.  The chip-internal tables (FUNCTION_MSIX_MAP,
+> + * PADPT_HOST_MSIX_INFO, HOST_MSIX_FID_TABLE) can survive a kexec or a
+> + * forced unload without FLR and there is no .shutdown callback to scrub
+> + * them.  Only FUNCTION_MSIX_MAP is scrubbed here: it is indexed by
+> + * func_id (NBL_PCOMPLETER_FUNCTION_MSIX_MAP()), and this driver rejects
+> + * any func_id >= NBL_MAX_PF, so the NBL_MAX_PF (8) entries are every
+> + * entry a previous instance of this driver can have left VALID.  The
+> + * function field inside an entry (NBL_FUNCTION_MSIX_MAP_FUNCTION_MASK)
+> + * is the BDF tag its fetch carries, not the entry index: it holds the
+> + * control PF's function in every entry, so it says nothing about which
+> + * entries are in use.  The 10-bit FID mask belongs to
+> + * HOST_MSIX_FID_TABLE, a separate table indexed by FID.  One register
+> + * write each, after which the pcompleter can no longer fetch a stale
+> + * table that points into memory this kernel may have reallocated.  The
+> + * INFO/FID tables are indexed by global vector id and are not cleared;
+
+[Severity: Medium]
+Is it safe to leave PADPT_HOST_MSIX_INFO and
+PCOMPLETER_HOST_MSIX_FID_TABLE untouched at probe?
+
+The comment above nbl_intr_setup_mgt() says all three chip tables
+survive a kexec or a forced unload without FLR, and there is no
+.shutdown callback to clear them. Only the NBL_MAX_PF
+FUNCTION_MSIX_MAP entries are scrubbed, so any INFO/FID entries the
+previous kernel armed are still VALID when this driver takes over.
+
+The comment then says a map entry is always invalidated before it is
+armed. That holds for FUNCTION_MSIX_MAP, but not for the per-vector
+INFO/FID entries. On the first nbl_res_intr_cfg_msix_map() call for a
+function, had_config is false, so the teardown loop is skipped and
+nbl_hw_cfg_msix_info(..., true, gvec, ...) is called directly. That
+rewrites PADPT_HOST_MSIX_INFO(gvec) while
+PCOMPLETER_HOST_MSIX_FID_TABLE(gvec) may still have VLD set from the
+old kernel. nbl_hw_cfg_msix_info() itself documents the opposite
+rule: clear FID VLD first on teardown, then write INFO before FID on
+enable.
+
+The new kernel's vector assignment also does not have to match the
+old one. Suppose this kernel hands PF1 a gvec that the previous kernel
+had bound to PF0. The INFO entry is then rewritten with PF1's BDF
+while the FID entry still names PF0 with VLD set, until the FID write
+lands. Any stale gvec that is never reallocated stays VALID in both
+tables for the life of the driver.
+
+Would it make sense to clear the INFO and FID entries for the whole
+vector space in nbl_intr_setup_mgt(), FID first, next to the map
+scrub? Or does the hardware make stale INFO/FID entries harmless once
+the map entry is invalid? If so, could the comment say that instead
+of claiming every entry is invalidated before it is armed?
+
+> + * instead a map entry is always invalidated by
+> + * nbl_res_intr_cfg_msix_map() and by the teardown paths before it is
+> + * armed for a new configuration.
+> + *
+> + * No sibling PF is live at this point: the device links make them probe
+> + * only after this PF and remove before it, so clearing all NBL_MAX_PF
+> + * entries cannot disturb a running function.
+> + */
+> +static struct nbl_interrupt_mgt *
+> +nbl_intr_setup_mgt(struct nbl_resource_mgt *res_mgt)
+> +{
+> +	struct device *dev = res_mgt->common->dev;
+> +	struct nbl_interrupt_mgt *intr_mgt;
+> +	u16 func_id;
+> +	int err;
+> +
+> +	intr_mgt = devm_kzalloc(dev, sizeof(*intr_mgt), GFP_KERNEL);
+> +	if (!intr_mgt)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	err = devm_mutex_init(dev, &intr_mgt->lock);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	intr_mgt->stopping = false;
+> +	bitmap_zero(intr_mgt->intr_net_bmap, NBL_MAX_NET_INTERRUPT);
+> +	bitmap_zero(intr_mgt->intr_other_bmap, NBL_MAX_OTHER_INTERRUPT);
+> +
+> +	/*
+> +	 * Invalidate any map entry left VALID by a previous kernel.  One
+> +	 * flush plus one quiesce window covers the outstanding table
+> +	 * fetches, same as the teardown paths do.
+> +	 *
+> +	 * This is the scrub that makes it safe to enable bus mastering:
+> +	 * nbl_probe() calls it with bus mastering still clear, so no new
+> +	 * fetch can start while these entries are still VALID.  That
+> +	 * holds for an orderly kexec, which clears bus mastering in
+> +	 * device_shutdown(); a crash kernel can enter with it enabled,
+> +	 * but then the tables are still the ones the crashed kernel
+> +	 * allocated, since the dump kernel runs in the crashkernel
+> +	 * reservation.
+> +	 */
+> +	for (func_id = 0; func_id < NBL_MAX_PF; func_id++)
+> +		nbl_hw_cfg_msix_map(res_mgt->hw_mgt, func_id,
+> +				    false, 0, 0, 0, 0);
+> +	nbl_hw_flush_writes(res_mgt->hw_mgt);
+> +	nbl_intr_quiesce_wait();
+> +
+> +	return intr_mgt;
+> +}
+> +
+> +int nbl_intr_mgt_start(struct nbl_resource_mgt *res_mgt)
+> +{
+> +	struct nbl_interrupt_mgt *intr_mgt;
+> +	int ret;
+> +
+> +	intr_mgt = nbl_intr_setup_mgt(res_mgt);
+> +	if (IS_ERR(intr_mgt)) {
+> +		ret = PTR_ERR(intr_mgt);
+> +		return ret;
+> +	}
+> +
+> +	res_mgt->intr_mgt = intr_mgt;
+> +	return 0;
+> +}
+> +
+> +/*
+> + * nbl_intr_mgt_stop - global control-PF interrupt teardown
+> + *
+> + * Phase 1 sets the stopping latch and invalidates every configured
+> + * function's hardware map entry while holding the lock.  The lock is
+> + * dropped for the global quiesce window, so a caller that races the
+> + * window is rejected by the latch (checked under the lock), not by the
+> + * lock being held.
+> + *
+> + * The latch is what rejects a caller that raced the window; it is not
+> + * what makes the manager safe to touch.  No caller is in flight here by
+> + * construction: nbl_remove() clears bus mastering and stops the device
+> + * before reaching this point, and every sibling PF - the only remote
+> + * source of these calls - is unbound first through its
+> + * DL_FLAG_AUTOPROBE_CONSUMER device link.  A caller that did latch the
+> + * pointer earlier and then gets in under the lock hits the latch
+> + * instead:
+> + *   - the config path, destroy_msix_map and the enable path of
+> + *     nbl_res_intr_set_mailbox_irq() report -ESHUTDOWN.  The latch is
+> + *     checked ahead of that path's per-function state check, so its
+> + *     -ENODEV is only reachable while the manager is not stopping.
+> + *   - the en_msix=false disable path consults neither and returns 0,
+> + *     which is what lets teardown disarm routing after the latch is set.
+> + * Once this returns res_mgt->intr_mgt is NULL and the public entry
+> + * points report -EINVAL.
+> + */
+> +void nbl_intr_mgt_stop(struct nbl_resource_mgt *res_mgt)
+> +{
+> +	struct nbl_interrupt_mgt *intr_mgt = res_mgt->intr_mgt;
+> +	struct nbl_msix_map_table *msix_tbl;
+> +	u16 func_id;
+> +	int ret;
+> +
+> +	if (!intr_mgt)
+> +		return;
+> +
+> +	/*
+> +	 * Phase 1: set the stopping latch and invalidate all hardware
+> +	 * MSIX map entries.  A caller racing the quiesce window below is
+> +	 * either still waiting for the lock, in which case it observes
+> +	 * stopping == true at its next checkpoint once it is let in, or
+> +	 * it already holds the lock, in which case this phase waits for
+> +	 * it to finish.  The latch is never cleared.
+> +	 *
+> +	 * The en_msix=false mailbox path is exempt from the latch on
+> +	 * purpose: this phase and the per-function teardown use it to
+> +	 * disarm routing, and it only rewrites bits that are already
+> +	 * clear by then.
+> +	 */
+> +	mutex_lock(&intr_mgt->lock);
+> +	intr_mgt->stopping = true;
+> +	for (func_id = 0; func_id < NBL_MAX_PF; func_id++) {
+> +		if (intr_mgt->func_intr_res[func_id].state ==
+> +		    NBL_INTR_FUNC_CONFIGURED) {
+> +			dev_info(res_mgt->common->dev,
+> +				 "intr_mgt_stop: preparing destroy map for func %u\n",
+> +				 func_id);
+> +			ret = __nbl_res_intr_prepare_destroy_msix_map(intr_mgt,
+> +								      res_mgt,
+> +								      func_id);
+> +			if (ret)
+> +				dev_warn(res_mgt->common->dev,
+> +					 "intr_mgt_stop: prepare destroy map for func %u failed: %d\n",
+> +					 func_id, ret);
+> +		}
+> +	}
+> +	mutex_unlock(&intr_mgt->lock);
+> +
+> +	/*
+> +	 * Global quiesce: wait for straggler DMA table reads after all
+> +	 * MSIX map entries have been invalidated in hardware, before
+> +	 * freeing coherent memory.  Best-effort only, see
+> +	 * nbl_intr_quiesce_wait().
+> +	 */
+> +	nbl_intr_quiesce_wait();
+> +
+> +	/* Phase2: safely release MSIX coherent memory and intr resources */
+> +	mutex_lock(&intr_mgt->lock);
+> +	for (func_id = 0; func_id < NBL_MAX_PF; func_id++) {
+> +		if (intr_mgt->func_intr_res[func_id].state ==
+> +		    NBL_INTR_FUNC_DESTROYING) {
+> +			ret = __nbl_res_intr_complete_destroy_msix_map(intr_mgt,
+> +								       res_mgt,
+> +								       func_id);
+> +			if (ret)
+> +				dev_warn(res_mgt->common->dev,
+> +					 "intr_mgt_stop: complete destroy map for func %u failed: %d\n",
+> +					 func_id, ret);
+> +		}
+> +	}
+> +	/*
+> +	 * Free every coherent MSI-X table.  The per-function destroy path
+> +	 * keeps them alive on purpose (see
+> +	 * __nbl_res_intr_complete_destroy_msix_map()), so this is the only
+> +	 * place an armed table is released; the other free, in the error
+> +	 * path of nbl_res_intr_cfg_msix_map(), drops a table that was never
+> +	 * armed.  nbl_remove() has already cleared bus mastering, and the
+> +	 * window above has elapsed, so no pcompleter fetch can still be in
+> +	 * flight.
+> +	 */
+> +	for (func_id = 0; func_id < NBL_MAX_PF; func_id++) {
+> +		msix_tbl = &intr_mgt->func_intr_res[func_id].msix_map_table;
+> +		if (!msix_tbl->base_addr)
+> +			continue;
+> +		dma_free_coherent(res_mgt->common->dev, msix_tbl->size,
+> +				  msix_tbl->base_addr, msix_tbl->dma);
+> +		msix_tbl->base_addr = NULL;
+> +		msix_tbl->dma = 0;
+> +		msix_tbl->size = 0;
+> +	}
+> +
+> +	/*
+> +	 * Unpublish last.  Readers do not synchronize on intr_mgt->lock,
+> +	 * so this only has to happen after every hardware access and
+> +	 * every free above; a caller that latched the pointer earlier is
+> +	 * rejected by the stopping latch.
+> +	 */
+> +	res_mgt->intr_mgt = NULL;
+> +	mutex_unlock(&intr_mgt->lock);
 > +}
 
 [Severity: Low]
-Should words be zero-initialized here? nbl_hw_read_board_words()
-fills pf_mask, hw_bus and eth_bitmap. For words->board, though,
-nbl_hw_get_board_info() only writes eth_num, eth_speed and
-p4_version. The five rsv[] bytes of struct nbl_board_port_info keep
-whatever was on the stack.
+This isn't a bug, but the comment above nbl_intr_setup_mgt()
+contradicts itself about how HOST_MSIX_FID_TABLE is indexed.
 
-nbl_res_init_board_info() then copies the whole struct into
-res_mgt->resource_info->board_info. The rsv[] bytes of an object that
-devm_kzalloc() had zeroed end up holding stale stack data, and KMSAN
-would flag any later read of them.
+It first says the 10-bit FID mask belongs to HOST_MSIX_FID_TABLE, a
+separate table indexed by FID. A few lines later the same comment says
+the INFO/FID tables are indexed by global vector id and are not
+cleared.
 
-Nothing later in the series reads rsv[]. The board_info consumers in
-nbl_chip.c only look at eth_num and eth_speed, so this does not leak
-anything yet.
+The code matches the second statement. nbl_hw_cfg_msix_info() writes
+NBL_PCOMPLETER_HOST_MSIX_FID_TABLE(interrupt_id), so the table is
+indexed by the global vector id. func_id is the value stored in the
+NBL_PCOMPLETER_HOST_MSIX_FID_TABLE_FID_MASK field of each entry.
 
-However, nbl_board_port_info lives in nbl_def_channel.h and is
-static_assert'ed to 8 bytes, which looks like a mailbox wire format.
-If the struct is ever sent to a peer PF as-is, those stack bytes go
-with it.
-
-Would initializing words to {} in nbl_res_start(), or clearing
-*board_info at the top of nbl_hw_get_board_info(), be enough here?
+This is the comment someone auditing the kexec scrub will read to
+decide which tables need clearing. Could the first sentence be
+corrected to say that HOST_MSIX_FID_TABLE is indexed by global vector
+id and stores the FID? The text is unchanged at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218010807.4605-1-illusion.wang%40nebula-matrix.com
