@@ -1,51 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774171;
-	b=DrUFdfTbxsszRKmILZ49vsSaUzSYZl4lSe5IpYRKHUrCEPdv5gq9KT7DSvu+l65MMomf
-	 m0lbyuUKkmM7qhrj+mFHgp2qpi8lP0PaTTDi+7aAGIukqNRGq6J4A/KLZalWWITjDhOBC
-	 Z8Xdy95HSwPOW/s9j6OAuoFYlUpHmPIxOzQpHIcmwsPGIktoiTrwz1ZUx2A/Qb3F5pq9R
-	 gxyN9ZrenJWJXVR29hTElSf2jIhZBvtZpWy2Pc/dbkRiNWCHk3SzcRCmwbzED5Gvrx+Bj
-	 0qr/dJ125BoSJphe2oTP+5cCZ3iykWp8+KmkeSJwPeKpD6I/bpFSj7dzyraOhJiag2w==
+	t=1797774166;
+	b=gdlq1v6Vj0wMPbcKTqcKBK+gcI+NQXBcKlV8pE6WcSjfKJDhlc/7jNAPr/Enc9LkpsaF
+	 riOlyYK7uvhV6HcInNAMzyh71zFMjbfzjN84GQsxnUnGsoHzkclZ0ELkbXkhIufcUhcGC
+	 rZ0C9aSLJIQOQHDnIuj9NE0+x+BdbqFx93YHBalNbn+5rEWHkX/lpBSicNw9JBM0vQx3b
+	 uxUOUmw7+j7CZ/Eta3Mc2yJ0taR8AOuoR2vL9/mKaDZKkx9ZisXAaocxWgbUNN+0KIcYl
+	 I5Kh7ojzM30PJTjdnZFYkg3H4pabMlE7MbEfiS8YFOS43IsdP+IwSHYU0cLE1PXdaYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774166;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=SDrwY3J363GrfYsKAbArn5lZk3xTO7bO1NbKz/y+UI8=;
-	b=TTxu/VKstyrlwLHH/fUVCs9qwpUEqum4B9cqyAwfx05sYnmmLFi9ufdrkdEqFcci9AEa
-	 9tEec/vIE/OtLcLTh7opqD6mKQHdssc5jT7y6I8p9RXRxgvGa7B2hakLDOZsbr7n8V3yW
-	 9Mh6ZKGhXPrAJLbxSCPnNpx+cRx6JAPHcj3vcHg6lfeDyGzhqMlORq6ovRXSr550eRUSD
-	 Ip8F4pOgiQdHEGcELwLTixcmtAoLtYf9FwFP8TVwKVIQggYXBX+VhqHdo0HvQKubziBf/
-	 F3Z3SfYUySn2uIgAIR1F63dwUN/7pJqqKC0ksvDoQdis1Ey+WU+X712tdUsdLVmwCjg==
+	bh=ZPOnazBGM1moM5qRP0vWuGhs/8S0X0zCPKG/mrja5/4=;
+	b=kIxtvgbcjRjGxdTb02Gyholnhr+M7Zmef5dEz0hR7uhN2IIt0NWn3uVoxSXvQBod9W0D
+	 Lm2mq6Qug6+Y30Hb2QOnFhdUOCoJDPyhP1LMPgGVwPon2Z8guUPKAMhU6CpjKpqUrCmla
+	 bLQlkZ0P/CxT366QJCVzhgKG5LACB6ZutagbsjikZSYyn2yU5khi2Wnbznrfhc4NHljbs
+	 P9P0FEp+NC2Wsrzm86B6nYjmiP31q+6sJ4GqiJMHigwbIhW5egCDz4XeqKeh8hr/ekiED
+	 xBm7RD0j3Ovj8OHHIiZIktzCPC0qIa7nAsJ5PWqLG3Bqorz+KGA92ap1s+mgv2Efz0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seu.edu.cn;
 	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b="GTKHHZV/";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=UTw6dAam;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8971606A684;
-	Sun, 20 Dec 2026 13:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8971606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCEE606A33C;
+	Sun, 20 Dec 2026 13:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCEE606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=GTKHHZV/
-Received: from PC-202605011814.localdomain (unknown [221.228.238.82])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925edfb;
-	Sun, 20 Dec 2026 21:42:46 +0800 (GMT+08:00)
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=UTw6dAam
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71925bbe4;
+	Sun, 20 Dec 2026 21:42:40 +0800 (GMT+08:00)
 From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Carlos Chinea <carlos.chinea@nokia.com>,
+To: Vinod Koul <vkoul@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Robin Gong <yibin.gong@nxp.com>,
+	dmaengine@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] hsi: omap_ssi: Initialize and protect omap_port->errqueue
-Date: Sun, 20 Dec 2026 22:42:46 +0900
-Message-Id: <20261220134246.4173589-1-runyu.xiao@seu.edu.cn>
+Subject: [PATCH] dmaengine: imx-sdma: Protect sdmac->terminated with vc.lock
+Date: Sun, 20 Dec 2026 22:42:40 +0900
+Message-Id: <20261220134240.4173463-1-runyu.xiao@seu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -57,102 +66,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0cb5f03a1kunm7ea3d07fb4db3
+X-HM-Tid: 0aa293b0b21803a1kunmb588bb82b4d85
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGBpPVh1JHRlJQk4dHxgZQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUpVSUlDVUlIQ1VDSVlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUsYVk1KGEgaTBgfS09IQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=GTKHHZV/wN/bDjR7nFiVLgUIV+iLIkkMUO62iylnNz/Pf2g2ePjTGDgGFD587tV2CM1o5fOq3xM7Gyf6mQ0y4jRqPC21DtALm/1j3L/ovmQiezCGOEybUWTXlxTah8FvWQIRifmQCmWBHH4RdP0Oa83vXBMDnv4T9Rrv4A77YBQ=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=SDrwY3J363GrfYsKAbArn5lZk3xTO7bO1NbKz/y+UI8=;
+	b=UTw6dAam5prl1i+WaPTl9y9vTdIyo1d+tdtdwqYiYXAhYQCbnewH3ayK418LOWA1GuVT/0rq1eheu5Ergzn3Ekiz0R3v9MRrUMzqopB1+pounr69TNLSrEitcRXZuHgIFGITEenL+RR3CL4mGSgMnW1W3rxReALzIAf/DI/CqO8=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=ZPOnazBGM1moM5qRP0vWuGhs/8S0X0zCPKG/mrja5/4=;
 	h=date:mime-version:subject:message-id:from;
 
-omap_port->errqueue has three bugs on the DMA timeout error path:
+sdma_terminate_all() holds sdmac->vc.lock while splicing descriptors
+into the persistent sdmac->terminated list and scheduling
+terminate_worker. However, sdma_channel_terminate_work() passes
+&sdmac->terminated directly to vchan_dma_desc_free_list() without
+holding sdmac->vc.lock. If another sdma_terminate_all() runs
+concurrently while the worker is freeing descriptors, both paths mutate
+sdmac->terminated simultaneously and can corrupt the list.
 
-1. ssi_queues_init() initializes txqueue, rxqueue, and brkqueue, but
-   never calls INIT_LIST_HEAD(&omap_port->errqueue), causing a NULL
-   pointer dereference on the first DMA timeout.
-2. In ssi_gdd_complete() (tasklet context), the message is dequeued
-   under omap_port->lock, the lock is dropped, and the message is then
-   added to omap_port->errqueue without holding any lock.
-3. In ssi_process_errqueue() (workqueue context), omap_port->errqueue
-   is traversed and mutated without omap_port->lock, and
-   msg->complete(msg) is invoked before removing the entry from the
-   list.
-
-Initialize omap_port->errqueue in ssi_queues_init(), move timed-out
-messages onto omap_port->errqueue under omap_port->lock in
-ssi_gdd_complete() using list_move_tail(), and splice
-omap_port->errqueue onto a local list under
-spin_lock_bh(&omap_port->lock) in ssi_process_errqueue() before
-detaching and completing each message outside the lock.
+Splice sdmac->terminated onto a local list under sdmac->vc.lock before
+freeing the descriptors outside the lock.
 
 This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no OMAP SSI hardware was
+code inspection (not reproduced at runtime; no i.MX SDMA hardware was
 available). An LLM assisted with this patch.
 
-Compile-tested only (ARCH=arm CONFIG_COMPILE_TEST + CONFIG_OMAP_SSI W=1
-build of drivers/hsi/controllers/omap_ssi_core.o and omap_ssi_port.o
-with Clang 21.1.8, zero warnings).
+Compile-tested only (ARCH=arm64 defconfig W=1 build of
+drivers/dma/imx-sdma.o with Clang 21.1.8, zero warnings).
 
-Fixes: b209e047bc74 ("HSI: Introduce OMAP SSI driver")
+Fixes: 4e2b10be1f4f ("dmaengine: imx-sdma: add terminated list for freed descriptor in worker")
 Cc: stable@vger.kernel.org
 Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
- drivers/hsi/controllers/omap_ssi_core.c |  4 +---
- drivers/hsi/controllers/omap_ssi_port.c | 10 ++++++++--
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ drivers/dma/imx-sdma.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hsi/controllers/omap_ssi_core.c b/drivers/hsi/controllers/omap_ssi_core.c
-index d0269793d2628..e022c0c4c19e4 100644
---- a/drivers/hsi/controllers/omap_ssi_core.c
-+++ b/drivers/hsi/controllers/omap_ssi_core.c
-@@ -192,10 +192,8 @@ static void ssi_gdd_complete(struct hsi_controller *ssi, unsigned int lch)
- 		msg->status = HSI_STATUS_ERROR;
- 		msg->actual_len = 0;
- 		spin_lock(&omap_port->lock);
--		list_del(&msg->link); /* Dequeue msg */
-+		list_move_tail(&msg->link, &omap_port->errqueue);
- 		spin_unlock(&omap_port->lock);
--
--		list_add_tail(&msg->link, &omap_port->errqueue);
- 		schedule_delayed_work(&omap_port->errqueue_work, 0);
- 		return;
- 	}
-diff --git a/drivers/hsi/controllers/omap_ssi_port.c b/drivers/hsi/controllers/omap_ssi_port.c
-index a6d654be8c4a5..c75fe45337ef0 100644
---- a/drivers/hsi/controllers/omap_ssi_port.c
-+++ b/drivers/hsi/controllers/omap_ssi_port.c
-@@ -169,13 +169,18 @@ static void ssi_process_errqueue(struct work_struct *work)
- 	struct omap_ssi_port *omap_port;
- 	struct list_head *head, *tmp;
- 	struct hsi_msg *msg;
-+	LIST_HEAD(list);
- 
- 	omap_port = container_of(work, struct omap_ssi_port, errqueue_work.work);
- 
--	list_for_each_safe(head, tmp, &omap_port->errqueue) {
-+	spin_lock_bh(&omap_port->lock);
-+	list_splice_tail_init(&omap_port->errqueue, &list);
-+	spin_unlock_bh(&omap_port->lock);
+diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
+index 749f1fe779075..304a2a484bc16 100644
+--- a/drivers/dma/imx-sdma.c
++++ b/drivers/dma/imx-sdma.c
+@@ -1187,6 +1187,9 @@ static void sdma_channel_terminate_work(struct work_struct *work)
+ {
+ 	struct sdma_channel *sdmac = container_of(work, struct sdma_channel,
+ 						  terminate_worker);
++	unsigned long flags;
++	LIST_HEAD(head);
 +
-+	list_for_each_safe(head, tmp, &list) {
- 		msg = list_entry(head, struct hsi_msg, link);
--		msg->complete(msg);
- 		list_del(head);
-+		msg->complete(msg);
- 	}
+ 	/*
+ 	 * According to NXP R&D team a delay of one BD SDMA cost time
+ 	 * (maximum is 1ms) should be added after disable of the channel
+@@ -1195,7 +1198,11 @@ static void sdma_channel_terminate_work(struct work_struct *work)
+ 	 */
+ 	usleep_range(1000, 2000);
+ 
+-	vchan_dma_desc_free_list(&sdmac->vc, &sdmac->terminated);
++	spin_lock_irqsave(&sdmac->vc.lock, flags);
++	list_splice_tail_init(&sdmac->terminated, &head);
++	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
++
++	vchan_dma_desc_free_list(&sdmac->vc, &head);
  }
  
-@@ -1062,6 +1067,7 @@ static void ssi_queues_init(struct omap_ssi_port *omap_port)
- 		INIT_LIST_HEAD(&omap_port->rxqueue[ch]);
- 	}
- 	INIT_LIST_HEAD(&omap_port->brkqueue);
-+	INIT_LIST_HEAD(&omap_port->errqueue);
- }
- 
- static int ssi_port_get_iomem(struct platform_device *pd,
+ static int sdma_terminate_all(struct dma_chan *chan)
 -- 
 2.34.1
 
