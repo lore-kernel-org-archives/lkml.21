@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777560;
-	b=tj1y9OE97waoWKXqYT5hE+kA6dBzU8U7MRoK1SR/iRz2ct3A98I6zQoUerKTbPmhAfzZ
-	 neI8pV4n7IK0AcNtBwuvPiDtEF8BoIrBV0SCYmeyv+knUk7R5IVAHb0WRROCvm2i4KZjp
-	 3f/kSx8Og2qQNAxkNLmqc9FE3qV8qUEU1XpVsbTh+coHXEoHg2HZN5q/9B5MKfLWisOGZ
-	 8qIBsbiIHt0gtiex0Tv8G6cmqyKZfbmN1W8cxj42GNvPmx+/0I8P2+p8JYRKxJsQi4HcR
-	 eKqzqTnRc5dl2X8ejMfxlJcQwbIGZDejcZhns7ggdvsOnGPhR+PHhcz51hXLxZBhW4g==
+	t=1797777573;
+	b=IJpZuyM1gUxNwFVeu/4JJJDrIdr+Hfzc2wh53ZMs3tRbH57PvLEsMwdc8zkxNOgzKIbH
+	 zY9oHG/l+KxOzv8DR1JSOOay+KcZEtFEuVDfqtM5Vy6jt6OdOVjdoRejKegEucMIDDxY/
+	 yDRm9MSIh35l8fqW6+H++gh4AUxEbn+S7Nuvk1hrS7E8sJ8EKx1iJBTVSN/Kp14H8pr0l
+	 1U/CTFGKP40XDRUhdDvz3AIvBhDrxFR5JaSD3k90qqxs6ad/KCWDO6aMgR756HE6RvIFx
+	 XxaOoIbkhRMPbrX+FKEPfXhGn60CRrLFjpfX4pGVOl2i1RbjSXMaLgbglyaE9UWn0qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777560;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RLGePSuvpaNs8l+uwTaRVV0v3x4ZpTsnJgkni7o+EXg=;
-	b=DDvS4EzX0b9undi7uEOw5FkoJpTYLRFhH8QzeC79mwnTPXryauqIpu0+OEJX1UBNtz+4
-	 WjLxdvvtp4WGndGaNOfTMIY/hNnuHR7mSySUMGIHK00ZvuZt/5jfTtdv5acURHUm0MTgN
-	 Y5UPTsoDzlAcFxPM/FLsi1p2SJAFFxXtAbZLrCSJLrjrkcizuQ1rkKgw//ALmHfqD+Wvc
-	 cZVd9e/SmzEL/4OVJg4wtZcq1fKGgpfzPwGZns89AvFoqtBNfnkAqf9IXbnttMxkktjoG
-	 GoigQ69ZSnIyT+X8f/jROa5vTTwslS5XG4aZZbSuJBS1J7OHsfWjM0I05M+GKU/rqiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777573;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=;
+	b=CEYo4L5oydqAC1UR2oIYVNJpdWDaIEhUHhJFfYSN47Cg37Tt086Py5y5BdtKXMrYfAHQ
+	 owKQ4qQGIEcv3Zk33LyHMmnS32u4UeybzTxGcvmfMsA35L3iFEqmbpgsFuEMtOz+ubN3v
+	 V7Pi4jH3Jl9f/a3SVkVkgKYmnUqQLu/TYRjEWyBcSY3hhtzy+gT4/0CmPIlPBFR67Z04W
+	 UP6fMUQq2Cfx3A1mKCmjh//AQ8Pus4AsPmsq2DbZav456MlyXXYyCRhte+q+qDwe0XW59
+	 dm+G5QH2avwelWSf5TGWvyetSgirzhqH7DnMgzQiKVVc3ToHkdieBD/MjSIQ3gY/6OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3oe94ro;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="QW/RAisX";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3A8606A31A;
-	Sun, 20 Dec 2026 14:39:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FC3606A31A;
+	Sun, 20 Dec 2026 14:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3oe94ro
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7C31F000D9;
-	Sun, 20 Dec 2026 14:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797777560;
-	bh=RLGePSuvpaNs8l+uwTaRVV0v3x4ZpTsnJgkni7o+EXg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c3oe94ronP4CBcpMpXtAVnBDMn5HvUS7z4DP8irIbTJy847ZRuzfkobTm4IQqeefT
-	 nOHZRhXnJFAxiJKXg7jcLsRDTaV3NM3hBkRzH5K3l++a33IFydZ9bgUTpeRpit2sYz
-	 jHD6u7rP8pc+clkChg1FaAnCBEoEHWrfpC9SY93NdYiHjqFy6ZBj7a2JCMj53gXbeK
-	 DP/Ls/1Gzus0QIas2Zb7rCqEWdC5YTNK+dgV7IKIGJrPUyl1YORFAA8YgOTvl79R/9
-	 PtDQqRyXHShtmdFyVc7g/XGTiLhbgLrvWrA3S6K5h7jB7hvyLNdURQ54eOAmEqXtiC
-	 57iF8O+OLavlw==
-Date: Sun, 20 Dec 2026 16:39:16 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Abhijit Gangurde <abhijit.gangurde@amd.com>
-Cc: jgg@ziepe.ca, allen.hubbe@amd.com, nikhil.agarwal@amd.com,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jiri Pirko <jiri@nvidia.com>
-Subject: Re: [for-next v6 4/5] RDMA/ionic: Accept CQ ring buffers as ioctl
- umem attributes
-Message-ID: <20261220143916.GH21659@unreal>
-References: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
- <20261211092234.1169845-5-abhijit.gangurde@amd.com>
- <20261216105330.GI32164@unreal>
- <5ec28079-5cb4-01b3-4b40-f5752f075660@amd.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QW/RAisX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=; b=QW/RAisXJBQGU6CdSLwZzyLkfJ
+	NsSxSfgf9hTon3+SQiMzOJ+1OSkc6Blm0dgBpENUIULVrJKKmWq5F0jlBwd19FI9rvwRbRBYpsQeC
+	Mt0eJKvr+IhIU0FHI2GFeVfRlikUloS+lPNToG4AezvVrsCJjm4Vn/3cNzdaV9Hli3tU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfI4F-006FLO-VJ; Sun, 20 Dec 2026 15:39:19 +0100
+Date: Sun, 20 Dec 2026 15:39:19 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH iwl-next v5 3/4] e1000: attach a CE4100 PHY through
+ phylink
+Message-ID: <51a92ef3-4535-4bbc-8237-aa73728e00b5@lunn.ch>
+References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
+ <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,98 +76,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5ec28079-5cb4-01b3-4b40-f5752f075660@amd.com>
+In-Reply-To: <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
 
-On Thu, Dec 17, 2026 at 09:49:59AM +0530, Abhijit Gangurde wrote:
-> 
-> On 12/16/26 16:23, Leon Romanovsky wrote:
-> > On Fri, Dec 11, 2026 at 02:52:33PM +0530, Abhijit Gangurde wrote:
-> > > Userspace can now pass each enabled CQ ring to create_cq as a
-> > > struct ib_uverbs_buffer_desc in a per-UDMA driver attribute, instead
-> > > of only as a raw address in ionic_cq_req.
-> > > 
-> > > Register two optional UVERBS_ATTR_UMEM attributes,
-> > > IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_0 and _1, on UVERBS_METHOD_CQ_CREATE
-> > > through ibdev->driver_def. Support is advertised to userspace in the
-> > > next patch, once the QP rings are handled as well.
-> > > 
-> > > For each UDMA index in udma_mask, ionic_cq_get_user_umem() pins the
-> > > ring with ib_umem_get_attr() on the attribute for that index. The core
-> > > resolves the descriptor, so the ring can be a virtual address or a
-> > > dma-buf and the driver does not look inside it. req_cq->addr is not
-> > > used when the attribute is present. Without the attribute the ring is
-> > > pinned from req_cq->addr with DMA_FROM_DEVICE, as before.
-> > > 
-> > > A ring passed in the attribute must be exactly req_cq->size bytes, so
-> > > the page table given to the device covers the ring and nothing else.
-> > > Any other length is rejected with -EINVAL.
-> > > 
-> > > The ring page size is still chosen by ib_umem_find_best_pgoff() when
-> > > the page table is built, so a dma-buf whose DMA segments are not page
-> > > aligned is rejected with -EINVAL.
-> > > 
-> > > A ring passed as a virtual address descriptor is mapped
-> > > DMA_BIDIRECTIONAL, because ib_umem_get_attr() derives the direction
-> > > from the access flags. The core CQ helpers that map DMA_FROM_DEVICE
-> > > only take UVERBS_ATTR_CREATE_CQ_BUF_UMEM, not a driver attribute.
-> > > 
-> > > An attribute for a UDMA index that is not in udma_mask is rejected
-> > > with -EINVAL. The kernel admin CQ path passes no attribute bundle and
-> > > is unchanged.
-> > > 
-> > > ionic_cq_req and ionic_cq_resp are not changed, so older providers
-> > > continue to use the write command path.
-> > > 
-> > > Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-> > > Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
-> > > ---
-> > >   MAINTAINERS                                   |  1 +
-> > >   drivers/infiniband/hw/ionic/ionic_admin.c     |  2 +-
-> > >   .../infiniband/hw/ionic/ionic_controlpath.c   | 57 ++++++++++++++++---
-> > >   drivers/infiniband/hw/ionic/ionic_ibdev.c     | 17 ++++++
-> > >   drivers/infiniband/hw/ionic/ionic_ibdev.h     |  2 +
-> > >   include/uapi/rdma/ionic_user_ioctl_cmds.h     | 15 +++++
-> > >   6 files changed, 85 insertions(+), 9 deletions(-)
-> > >   create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
-> > <...>
-> > 
-> > > -	umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL, req_cq->addr,
-> > > -					req_cq->size, IB_ACCESS_LOCAL_WRITE);
-> > > +	umem = ib_umem_get_attr(&dev->ibdev, attrs,
-> > > +				ionic_cq_buf_attrs[udma_idx], req_cq->size,
-> > > +				IB_ACCESS_LOCAL_WRITE);
-> > >   	if (IS_ERR(umem))
-> > >   		return PTR_ERR(umem);
-> > > +	if (!umem) {
-> > > +		umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL,
-> > > +						req_cq->addr, req_cq->size,
-> > > +						IB_ACCESS_LOCAL_WRITE);
-> > I see that you are passing slightly different parameters, and this, together
-> > with the IS_ERR(), !umem dance, looks strange. Since
-> > ib_umem_get_cq_buf_or_va() calls ib_umem_get_attr() internally, it would be
-> > better to reorganize your data structures and control flow so that you only
-> > need to call ib_umem_get_cq_buf_or_va().
-> > 
-> > Thanks
-> 
-> ib_umem_get_cq_buf_or_va() is tied to UVERBS_ATTR_CREATE_CQ_BUF_UMEM, which
-> is a single buffer. An ionic CQ can have two rings, each with its own driver
-> attribute, so I can't pass attrs to it. The second call is only there to
-> keep DMA_FROM_DEVICE on the legacy VA path.
-> 
-> Would a core helper taking an attr id with DMA_FROM_DEVICE be acceptable?
-> Otherwise I can use ib_umem_get_attr_or_va() and accept DMA_BIDIRECTIONAL
-> for CQ rings.
+> +static int e1000_mdio_register(struct e1000_adapter *adapter)
+> +{
+> +	struct device *dev = &adapter->pdev->dev;
+> +	struct device_node *np;
+> +	struct mii_bus *bus;
+> +	int err;
+> +
+> +	np = of_get_available_child_by_name(dev->of_node, "mdio");
+> +	if (!np)
+> +		return 0;
+> +
+> +	/* Without phylink, e1000's own PHY code would drive the bus too */
+> +	if (!adapter->phylink) {
+> +		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
+> +		err = -EINVAL;
+> +		goto out;
+> +	}
 
-I think it is fine for the legacy path to set DMA_BIDIRECTIONAL. This is how
-things worked for centuries before the hardening series.
-https://patch.msgid.link/20260915140933.40580-8-yishaih@nvidia.com
+I don't think this can actually happen because of:
 
-Thanks
+>  
+>  	if (hw->mac_type == e1000_ce4100) {
+>  		err = e1000_phylink_init(adapter);
+>  		if (err)
+>  			goto err_phylink;
+> +
+> +		err = e1000_mdio_register(adapter);
+> +		if (err)
+> +			goto err_phylink;
+>  	}
 
-> 
-> Thanks,
-> Abhijit
-> 
-> 
-> 
+You only register the mdio bus if phylink was successfully
+initialised.
+
+> -		if (adapter->phylink)
+> +		if (adapter->phylink) {
+> +			struct phy_device *phydev = netdev->phydev;
+> +
+> +			/* phylib leaves the PHY's setup to us on resume; the
+> +			 * lock keeps its IRQ handler and state machine out
+> +			 */
+> +			if (phydev) {
+> +				mutex_lock(&phydev->lock);
+> +				if (phy_init_hw(phydev))
+> +					e_dev_warn("PHY setup failed on resume\n");
+> +				mutex_unlock(&phydev->lock);
+> +			}
+>  			phylink_resume(adapter->phylink);
+> +		}
+
+This is probably wrong. There should not be a reason to bypass phylink
+and go direct to the PHY.
+
+    Andrew
