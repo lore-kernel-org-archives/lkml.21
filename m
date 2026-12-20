@@ -1,98 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808434;
-	b=ESjT3nVTcVH9dhYfLTtBSRo+rPtesSRKrRnSrVMITsT+gG6EueI1UtFWe5SpVnlgL/2w
-	 DjLFo0sCxzmietAyzZ5HuQDwEoSZ/Ly11ZgfTcjjA947nkl+VpTYuTYPw2EYH5iW19oox
-	 TJ/N2axOUmIBcG/WVjNi+5d5Q5xlr5moXjLm1cUjcUf38DROxuCab1o/ytM066i+gjJ7S
-	 HSfftLYIxsiHumacRzxnLrUhm6UUkk/cOEGmLTBtgqHVTp4iHS0zTcP6iqW/IXZDLAqxJ
-	 etKlMyaGJAzSq1rn6EzOaK8MoZec8HC8gZlgKgFiTYBQ2HgLxSv4uhntM/kGCzKkM7A==
+	t=1797808585;
+	b=3EKqYGbWj1mxcbXjzxj/8bIGKWGTGBNVoxo9xCmguqS2J8jjfzDCL2dJBexjFK9I+MMv
+	 2MtetA+fX/fDUSny0cVHmWJbtujUYGsrGxGzMhvAW0E35IhuwKRFi1Vy8MilIpFgvSECz
+	 4By2g7PX+ehuXuOHOAs1K2JwAWCrEDAhlLKYAaNsU4opuXofuX/6p1yLmapGTP+or2bei
+	 RaSEQ+4OXhs9tOQGy7+ZQcIb3MlSqnM5RN8GD0yvM5r4EOJYnP/J0WhbWymw2MAdNSrFB
+	 sINZM1yjyjmrqrjPt+u1tuFAbRiNvIonGBqJMldTQ3oJ4cyMSags42eq43w518a9ysg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kqquBQSk4jlrMN+RN9meOyWbkPOjEt/O0IyRKwommtg=;
-	b=bbt4WqFQ+YxBC0vxp9IolpMYldy/T+/thw0yrvUW/LGV4OHjK2k8EtW+DeSCKxqqTGz/
-	 KDvu6eHEk851yiyqt+H3Q7FuHIw94J2Mygjs3rOHUeppxJrzlJv+0YKidoRYDgEGOjn1v
-	 dfaTwWVt8yauGqUUpP1BVD8xm70QnXEgL3KjxZEMfdNatRyQTuoml5EteNOYITodHnB4w
-	 ovk0vM6RlvqeHgiqGjfxzTpRZ5Q3w1SYAOZJY4mOh+0pseBxB2Jj77y9Xek8Y9S803R6R
-	 EIEBuNqqmhfwACBwUnAItmK0rgYO0egCc1VQpPRYumil+rOJOq6d0U0viTy+YiIH4Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808585;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	b=q/6KdWaHKZsxxZLoQnglX+gZPKsjYcEhjr4iqpCTbo4S1KkpF4OkauabmLZ2jUqwQMZp
+	 8w6dfbrUIqi1sPPgR+dgC1Cq6vko4h3iXa+MMyw6T5S4t0rQVyOkF0O/9nZncbtY0Teq2
+	 JOFCYhyi2L1VU7H+0svKGjyT6yE5XdUMaZg46uK8Yn6zzR5tQtz1tdgl6aFqpcj6bwJkZ
+	 YDTp3X3qUyGksaP8r4OPw6OxJk+4/7l9BlHKLAvHS/WI6b0K1yJV26vSivobkW09nhar4
+	 c55pJV3vHycjGOU1NZxj1tpCYaJhpK1XcebxDoc8B8XZGMXEax7rQs6OfgPQLeshQOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K345gWBg;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72880606A337
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72880606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D263606A31A;
+	Sun, 20 Dec 2026 23:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K345gWBg
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so37382585e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:13:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797808433; x=1798413233; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kqquBQSk4jlrMN+RN9meOyWbkPOjEt/O0IyRKwommtg=;
-        b=K345gWBgIGtdTIVIsR9vHmbbM+d5zmk7R50Fssy4natiHL9AVDqhfKcDuY7oNUpKfE
-         nLrHlmdLt2KDGCd9/5bQhD+PGp06dIh49kGac4cGRtNEhpe+bzJGkRj8zUubAYnbOvrb
-         mHDUFVUbjMjlciyJWYHrJFWsnVZjglgRzrTsEH+yIgtEKgpoDH9kmbJNZJ8XhvxzR7DN
-         6R7t5iWz+G/7+cMzSlLHDHU4WrJx7pvPRmA6IIKNOrQTZU764Kxf2Jn4Nf6IDFljUHlp
-         ONb+zJNFDxhFxTZAxzngqUOjDpmV442Cy1GMRJDWxA5Y1juXdVzfj2PE+U1ecIH1q+ja
-         2kDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797808433; x=1798413233;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kqquBQSk4jlrMN+RN9meOyWbkPOjEt/O0IyRKwommtg=;
-        b=E4p6dLy+A+51u0ivHrNFbgQngvrkVrcV6d058J4YMQPGizlhm1uDoxUzpK8FysfNrR
-         7d6vShCKP9yZzaZ+rya85aKFLoC8LK3q32zwd6KnQ+B0CSEd5mJJ591YxdQlzm2uXrB3
-         XO3iT7UJvi0m4sa0WK3uv+JiNsSnErPaQN9V2IDg3ly+8QRzBbA07ZDx0HYypYO4I2qF
-         KyHkdXRKRlMZmyTMBA30xGD/6GAq/+QkfHg2Lz/7SwZu6qGqQArktbdzwYbpynUrYOjG
-         k/MYMiLRQULCyiNcSZNP5It/hFnGS6H3POyyZLrE+/xrv238Wd42vR0yBLZZrbyhEB/Y
-         W2Kg==
-X-Gm-Message-State: AB4q+uF7VLZrpGZo0/s0ia1R4C3QL+evGYPckXBSz7hBzH9g6dLO3YlN
-	dEforvexEX9gxKXNy84MgmDqOIyPCosPpJWnFy5zkgNjDPJXcnmPIOf+
-X-Gm-Gg: AZFdTZcKyn8jetEBSNDR+SrHcVfkjtDKyxQdyYNA2Phg9wh3fdmWEVV4JtVU1deejuH
-	gPdVeQAQ0bev1THXQI4mIvOWf+XGOiqIGbosZlGD/f+TFPk+HYOBlPq/3BhLCAF3rIfxqlcX/qi
-	fSOghw2eIn2QY+pQpcUuFKWOLseVUpouPR/K+1DDXBDjZKMQwcKAie2P6rfYU9aluI1BrrMhamO
-	ZSPTSJY+/OBbX4e69XO4jdcZheM8RUsbAK4ob+U+uNy164nhXXgofz4XuhCx9pA1aMH3d+NEPsV
-	3ysQQSFzJowfBE7pa6O2cqmwjtfVjwuHILHhumNhNzTzJCNur9MBBfGX7zRktC5eKG0xh7wl3DM
-	KkjDFD9HNhCrtSSB3OZ81Ep40Fx9q4QbQpmS6PHtnCiJ+TlviHS0fO/pEVpzOtrk5bEw/K7oa1M
-	5pF1a/N0fxPmkUJeM/gi3YbS5UaCA2z0UNrtFL/vierDYbtV3hlCLXuWVp6surpRCkiIlha25Sc
-	wyfB32XwpfwoCFTq4pGUUNJOcl5PrKhqvObu9ZlTBHfEO92rb8Cm5wSj3xQtczDXScL9HhCViuM
-	6caT5Lyq1DhASXKVFRGWNb+BPS/szL5ixMcO48xeI9ywQsXs2TgVgR46ky/Z0veo4Mq23T6RNeG
-	v6QUVuM2R4M/7spVRGRmGiroe
-X-Received: by 2002:a05:600c:310d:b0:4bd:8168:edab with SMTP id 5b1f17b1804b1-4bdb28a93b2mr90738255e9.6.1797808432781;
-        Sun, 20 Dec 2026 15:13:52 -0800 (PST)
-Received: from debian.tailb81abf.ts.net ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm12655377f8f.39.2026.12.20.15.13.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 15:13:52 -0800 (PST)
-From: Midgy BALON <midgy971@gmail.com>
-To: Jonas Karlman <jonas@kwiboo.se>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Cc: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Joerg Roedel <joro@8bytes.org>,
-	Midgy BALON <midgy971@gmail.com>
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
-Date: Mon, 21 Dec 2026 00:13:51 +0100
-Message-Id: <20261220231351.41262-1-midgy971@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ADB61F000D9;
+	Sun, 20 Dec 2026 23:16:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797808585;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	h=From:To:Cc:Subject:Date;
+	b=dzQD1sE1sofOeJZ6kl2LWTD+y17lnwStXCjc7dytLzlXvLHsIejazeTcqGiXGDz3V
+	 5cDH4qcShJXP4SumI3KhtxIFEBpYyrOHUY6r7VW/VGTlGuQYggny8VR650kkfifXtR
+	 yKfiNAhyy5VcRbn9JPa9x/ofZ6Jlp0at9p0bswLkFcvnFh3RvdfFDcDmlsawl98+uH
+	 kmxZEuYJkwvoJBUJrjuP9nlorADIWXLHaG6qz0AEbXXCkL2mpztFrekUOp1d/sfuAR
+	 NjvPUS0GAko1U4KySZlkVj+mhEjgQu2m74AmhGxZsk30NerSm40a+qsCKHJ73kHIL6
+	 UhYTRRWOEJdBg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	broonie@kernel.org,
+	geert+renesas@glider.be,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org,
+	xiaqinxin@huawei.com,
+	m.szyprowski@samsung.com,
+	robin.murphy@arm.com,
+	u.kleine-koenig@baylibre.com
+Cc: driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Date: Mon, 21 Dec 2026 00:15:44 +0100
+Message-ID: <20261220231616.2142382-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,21 +93,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Jonas, Chaoyi,
+This series follows up on commit 9472d33e3998 ("driver core: Disable driver
+overriding by default") by opting in a few more drivers for which binding via
+driver_override is an expected use case.
 
-thanks for checking -- agreed, and v9 (sent with this series) does exactly that:
+It also addresses a regression in SPI's new_device interface, which sets
+driver_override even when the named driver already matches the device.
 
-- 04/13 gives the NPU MMU a new compatible, rockchip,rk3568-npu-iommu
-  (added to the rockchip,iommu binding).  rockchip,rk3568-iommu is left
-  untouched and stays on the plain v2 ops, so RK3576/RK3588 fallback
-  compatibles and the VOP/VPU MMUs are unaffected (matches your Fluster
-  results on 8 GiB).
-- 13/13 maps only rockchip,rk3568-npu-iommu to the constrained ops
-  (GFP_DMA32 page tables + 32-bit DMA mask); rockchip,rk3568-iommu /
-  rk3576-iommu / rk3588-iommu are listed explicitly on the plain v2 ops.
+The intent here is solely to avoid regressions. Whether driver_override is the
+right mechanism for each of these use cases is a separate question.
 
-The ISP MMU has the same v1.0 limitation and can use the new compatible
-when its DT node gets added.
+Danilo Krummrich (10):
+  driver core: fix allow_driver_override in the workaround comment
+  docs: driver-model: document driver_override restrictions
+  nvdimm: ramdax: Allow untainted use of driver_override
+  gpio: aggregator: Allow untainted use of driver_override
+  bus: simple-pm-bus: Allow untainted use of driver_override
+  vdpa: Allow untainted use of driver_override
+  xen/pciback: Allow untainted use of driver_override
+  dma-mapping: benchmark: Allow untainted use of driver_override
+  driver core: Add device_driver_override_excludes()
+  spi: Fix driver matching for devices created via new_device
 
-Kind regards,
-Midgy
+ .../driver-api/driver-model/binding.rst       | 10 ++-
+ Documentation/spi/instantiating-devices.rst   |  5 +-
+ drivers/base/bus.c                            | 72 +++++++++++++------
+ drivers/bus/simple-pm-bus.c                   |  1 +
+ drivers/gpio/gpio-aggregator.c                |  1 +
+ drivers/nvdimm/ramdax.c                       |  1 +
+ drivers/spi/spi.c                             | 18 +++--
+ drivers/vhost/vdpa.c                          |  1 +
+ drivers/virtio/virtio_vdpa.c                  |  1 +
+ drivers/xen/xen-pciback/pci_stub.c            |  1 +
+ include/linux/device.h                        |  2 +
+ kernel/dma/map_benchmark.c                    |  2 +
+ 12 files changed, 82 insertions(+), 33 deletions(-)
+
+
+base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
+-- 
+2.56.1
+
