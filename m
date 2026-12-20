@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781711;
-	b=JiNQN3uyYp19FGulcXp9OuYPaZP+4jJgPOAuRD3Yl7Wbqya8xntYpUHs2mEBspZ5h1e8
-	 UPzOJetSgoRyBImIMactuPXeTRKf2Sbq077sadagKb+cJ0HRW4kpzdiZjwITguFKxXZkQ
-	 uywd1KP3Kxcg0E/yRC+I+EC8X1LAQK6tIk9xnjQm4QjAnZCWGs5OQaY7toc7IWKR1960n
-	 /8JV9bKtxt9VQ2F8Wm2PyT8ubma+TGpkv/VWoNHXzTAC9MzU8YrrxpC00uDNwyCjURNWE
-	 j9KtC8XTL6r+DZ0zaU5iOh3DntDlxEciRUxuh4zLl3hDNGsS4FHAzuKTsMkinjbq0bA==
+	t=1797781730;
+	b=czbpfMMP7kmAmYwG91BEL5BpEG6vrUu4qIi196G8M/SCCPxxH8hvn3KHjr2EKpTOb0JZ
+	 qCga44SobJGoIx1DRZnbM+yRj0FTsSGalXXCJ7BFq2/Yn9pLNG/hzojRkqmmrW63WWKlB
+	 OCN5H8ner6Q0G3hddVcHI1WWC/V+VR/L4kri0atXyTvuCEWDzO+Kmo0cWelOUmPXeEDZv
+	 knOGPJSIaDkhTkmRzrc+NkcbjMPuA0LNiFxMe5dNMnptLasBZIeT//KL/VBZ7hJXUzBzp
+	 zNmjukVdP0+eFZ7xnIWo9Dscm0zcpBhHawdAljkBwY2dRlVih2iO7I70PWOAncX2xMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781730;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fLGMWE0SgrYczgnzF/QykyMEm1DgKgqgaGzxwNeGNoc=;
-	b=PKnZX73iu8I2ahV3oE2b6YAKUicP29UNwRuGhpu5TEc+3OScDuE6BccbhA7Iua4HZ/0k
-	 COBtEyI9eI8/2HC72LXudffy4kEykkp8BQC9QGvppmNRm7xQGd86vTlDxoxjpdPCH+bNI
-	 lRcKOLn8g9vF3UcNPpP2G+xfmFOULWdVMD12xxVqRooauSf8H62zoxBPUbrwWOySY3O53
-	 b6DicEw/rnZzDbiVP0W2DXBcxYZI07TQ9q5CkJr3z71/k7XJ30NYylgJNuQOimUpmBvwc
-	 kzsfJl1L07v7vqJfAo+OyROITBPVCUruMKfkrxbX/wzBDKhfG90D+IgWiaVwKG2SiJA==
+	bh=0u4jFDel+1X3hS5chQFb6K8WLzWrcKc2h2invbPzKwc=;
+	b=FTw6PfgapEthA4tkc7a1vb32HdMFgGi1B0+aCJeGpDWW2k8h5Cs587s6NrpGdMFKttO0
+	 XLQA0WQDShBcx+2CMaH1fFnIvJPJyTZT3m3TdMzHmiY2r2Y3RfJcL3nl8t1fQFaHEN0kQ
+	 hgj+j6eDaNPVdoJerh2y+Bwmf+IrFXuPYR0NKrw6pQ95kZv2E5qP3XsmsZMML51TmqN0X
+	 7rFA4HN3uEMpzbUi1VD/ClZ2m0kZ2wUuJGM+cTL0HRsEULdUce0vFT/9OQJZdYyPkaXlq
+	 nXEbkAeMzxMa647Vex9qSxdGN/kdV9BOeWcrkZvfWu8CfEx7UzjXRiCQa9tkB+I1qog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3QOErcq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ku/ZkAHx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87FA606A31A;
-	Sun, 20 Dec 2026 15:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD84606A325;
+	Sun, 20 Dec 2026 15:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3QOErcq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E74B1F000D9;
-	Sun, 20 Dec 2026 15:48:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku/ZkAHx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2129A1F000D9;
+	Sun, 20 Dec 2026 15:48:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781711;
-	bh=fLGMWE0SgrYczgnzF/QykyMEm1DgKgqgaGzxwNeGNoc=;
+	s=k20260515; t=1797781730;
+	bh=0u4jFDel+1X3hS5chQFb6K8WLzWrcKc2h2invbPzKwc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=c3QOErcqUNyX5HzL/CFRej1Mn+NJ3xj4Uxl2UWBdG4JyKI+l9yOQpGbrjKw0HqsFZ
-	 OLr+vinkusofYP0FAS5mFT5OyHTiHKICmgNkI8JS9QFatVu5XUQKmmJ7vVOyRGLS3g
-	 T0Ak+/UAMbAGt3T89oGI8qh9799y9Awju0kh2bKBBMjRoG1Q/f/koVUf7cxwxvRXvh
-	 3Qzr1ofD9FGGTQ5dNHHXez+2LcC+9IY/zxur8V/K6kk9upuq+E6dpJFukJhEjTRWOr
-	 nZo3/t0E1TcGHWhO5MTWgKFf4PfabK4+Q9Cf3fTd8rHTBJoftNRR2S/A9iiwM5cJj2
-	 haW+0C5D2PebQ==
-Date: Sun, 20 Dec 2026 15:48:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 09/21] iio: adc: ad4170-4: Fix lock order inversion
- with IIO direct mode
-Message-ID: <20261220154820.0597cc28@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-9-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-9-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	b=Ku/ZkAHxXdYPxLXY0o85Y9lr05r73s7B1yiE/DYz5OL+TN/Uz+PFvWv2wHcjxb8by
+	 o655Xlywg8m/lCarqnV3RiFN48flylyvsPQ1gMQ4SIN8hTlCi1xrI17TPq7CH+QTBr
+	 JRpJttqp+l5edxIbHJl2CicN9cYRa8Odhza5ghA5lxhT7OQLG4DqPwI2s3VyjXalFx
+	 s+vXFIxY5p8BVr096wmhUgXtj0y9aOI+66X7rNVHwACMZeg5KFIOybdjIbVSRkAF6n
+	 I/aWQCtoJkbOOGwZbS8kwNLPND928b8HKHkf6yX6sRfJ7Rb9SbPnt1YrPYMJDXsO7T
+	 l3Ymm6qCuaJ3g==
+Date: Sun, 20 Dec 2026 07:48:49 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] bonding: use synchronize_net() when unlinking
+ a slave
+Message-ID: <20261220074849.3448446b@kernel.org>
+In-Reply-To: <20261218-feat-bond-release-sync-net-v1-1-408d14d4ab7c@linux.dev>
+References: <20261218-feat-bond-release-sync-net-v1-1-408d14d4ab7c@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,18 +64,11 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 16:10:29 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+On Fri, 18 Dec 2026 03:37:32 -0500 Qiliang Yuan wrote:
+> Subject: [PATCH net-next] bonding: use synchronize_net() when unlinking a slave
 
-> ad4170_read_raw() and ad4170_set_filter_type() take st->lock before
-> claiming direct mode, while ad4170_write_raw() and the IIO core claim
-> the mode lock first and then take st->lock. A raw read or filter_type
-> write racing with a sampling_frequency, calibbias or calibscale write
-> can deadlock, each holding one of the two locks.
-> 
-> Claim direct mode before taking st->lock in both functions.
-> 
-> Fixes: 5731f2a06c0f ("iio: adc: Add basic support for AD4170-4")
-> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Applied.
+Could you add a sentence on how this problem/optimization opportunity
+was discovered to the commit msg? Please repost after the merge window
+(after January 4th).
+-- 
+pw-bot: cr
