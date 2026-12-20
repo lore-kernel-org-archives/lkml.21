@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792529;
-	b=dUGiA0xmPlxJQSt9WU2ZwtH2Nf9aGDR8a3aQ4y0L4ERgh/gnw9P+4CSVus8x70GbEL5g
-	 dhgH7O1D+yqid8UNgfFLwtuzwn9VD6wQB4+19N/8JczbVRjW9oic2Ww4YefKrLr8+Ai4J
-	 SegpqmMY5rPatdqZ5ccJkyHp5LXIloHQ0alPF4TcWFuwpiAzijHFUZv7pcfC20cESemJW
-	 CsEQ5vtlbGGkg+gH8WTYnPTNn0dH/WQT6vELnyEkDi0A5GjIWGH+dEHp0u/dc630bdFso
-	 sp91cPx4MiMqdyXLcifQvefnVILcna6IzRpu35MNwKczH7UsSWkOW0CLFidpZwwiZKw==
+	t=1797792686;
+	b=m9LEMXfELXQJ+fZe3IykdZ4Law5o4AASJuBie8tR1Eh4NDZwP6ykoXDRA+E1Pa81PZNb
+	 3JSjnQC9QFKEvRrLoNhHVYd6bDiV6+kd2Jy1d/PBBlwp/tBAIcHJfLQ+crNbdb/qauX8v
+	 1tjMxSx2LhMg6LGK4ch9CU6lgLWXpvVky+WQ5XLzooQZlkleCRgFSRONm8RFPZhGtze8y
+	 hii0Izz7sPY6FSX03p7SaGWfhmFkeiCQbP8y3IbiY9/Tpk9TSdwzfQgh9vLbb+xpYMiMc
+	 3fH6vVD3O5245pTst7k90XpcQ70bXGtEOZZj02HvlhhzkdrtzkeRnid7ZzSbFPv0jLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792529;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kaXosutrTDeadohwuYPtNpC8VPKX497LCKYJtY96yoo=;
-	b=2HABujJxcSeGtAI7RD8AWenR5nnvUEpWR1S8fCcHb2HzPKJyWllDou+RbhUG7duRTogM
-	 UeVfYFP+jI93F3GEld1g9bnO8hmdJndAMfXxlXyW56uFXT0udxJibGCOuiMsCn0TSadwW
-	 OQaNERHS8s3KCJ9eQWobkYqpIqE6Bb8Szscfa2kLA7dV4mXZ9m7JNFbv04LZJe+qp0LG3
-	 LVYbfKpNjmpKK4/4r24psjjyHFOvNhIDOyMTNOWWL71Ta5HwVHV8GX4lmUM+HCofX2byJ
-	 gdlWUr3KuJvLVVitn5bCkmwyQVV9RTQvVd32iEt2sOpkG2MMYNFWENRdiaCESOSQcGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792686;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
+	b=KcYZV4tMQG6kt5O8TaiJsOk1z2pjzqpSxYSN0iW5lXmmgcHeZsp23BeRl6Nx4RAVzt7d
+	 nk7Mi7/38jqkjh8xN20y7Wd5GxQlztnqI2QGLxV/Sq69w3PaBfPc+NL1GGFhQRKGlMLlU
+	 ci7GUy2VdUnhZyXdKXVdD5zA2US+1DMC/O9c7/3RpYaZK9WR8n85Mzireco/iqzRbHxo+
+	 eXaGHUHkLu1L6AhOn8ralEJ/hFIeoCgtq/zUuYhRHilLRGdPBtXkZlnnjEenxdkYc7JBp
+	 2iQazeeE1n3rvjYCvMJkqdJuew2Kh1Jg88ffyS9xDf7gJ9K6cH1t4HU2GzqCrJ7UHAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SabiR7sY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="sfx/jd6v";
+	arc=none smtp.remote-ip=79.135.106.99
+Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFD9606A690;
-	Sun, 20 Dec 2026 18:48:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FA3606A31A;
+	Sun, 20 Dec 2026 18:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FA3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SabiR7sY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7477C1F000DA;
-	Sun, 20 Dec 2026 18:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797792528;
-	bh=kaXosutrTDeadohwuYPtNpC8VPKX497LCKYJtY96yoo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SabiR7sYBTdVmjrWdvv0TltK21lEyqzgc+LxehObB9G060TTHnDmoOv1RySJFIdhI
-	 R67wA/CCbq9+G81wu0OjbQMPuK4Abqe8Rb3RUr2MOYr/JKg9Y16pQXBCRf20jwXaob
-	 rc2weZQXr/uRS1QDmw/2GGzwHvNzX60Hl6SuPtGvRv8LBz5JfsqXsVXME51XFYE0o3
-	 E3iN3OpFpj6EAxzqyA8fD/FWvCOlh4b/gwQ4EHbX6MmsLJildzWCsmgZx8iE2M4XlV
-	 sX2ggNRZkNZ+mVMB9ShNbzyZJZeeRVH9zSeeIMmXYLmOOheNHH0VWX2Ezbk6zkexG4
-	 FZ+uk9edgo7cw==
-Date: Sun, 20 Dec 2026 18:48:36 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
- Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
- Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
- kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 07/18] iio: adc: s2mpg10-meter: add external shunt
- channels
-Message-ID: <20261220184836.15c0c386@jic23-hlaptop>
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-	<20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sfx/jd6v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797792683; x=1798051883;
+	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=sfx/jd6vAwDvsKNVtGqas21LMk4R0qlqer8o2Lo1ioQhOPPenH1JCHztjTf5ZMy3q
+	 UJt7YowLhLC98Hmq5krxp2wkcVprEBX93ciRdJi5MIk4YHMZtB9tDoWtm4RHV69dDf
+	 gH9lEGEXaYQiDwK8Tm0HFzew6+p5fWqsdI5SCTOv0VMRCttMhI9axYaH+sWXsB+fV/
+	 VYzPufh5dHMXDo2U/sxIUSSn7cjPCH7yRAkLvZ0zbB/UqVVwJEvO/bWdJVSt08ylqk
+	 ze9PsCbNeE2N1s54w4JrHuVaGhT06PO06WM1DHTuI22XcFwpP82PYZjOk4ssTEB8rx
+	 Rqh2uwJdA2VHQ==
+Date: Sun, 20 Dec 2026 18:51:13 +0000
+To: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+From: Gary Dotzler <geldot@protonmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>, =?utf-8?Q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, =?utf-8?Q?Tom=C3=A1=C5=A1_Hnyk?= <tomashnyk@gmail.com>, Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio endpoints
+Message-ID: <-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com>
+In-Reply-To: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com> <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+Feedback-ID: 219410145:user:proton
+X-Pm-Message-ID: 81b63b7af2e7c5c5c5f911b19a09acf58f92a30f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,181 +64,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, 17 Dec 2026 22:34:08 +0000
-Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
-
-> Add support for the three external shunt-sensed rails described in
-> devicetree via channel@[1-3] and shunt-resistor-micro-ohms, exposing
-> their power, current and VSEN_P bus voltage channels.
+On Thursday, 17 December 2026 at 16:03, Kai Vehmanen <kai.vehmanen@linux.in=
+tel.com> wrote:
 >=20
-> The datasheet gives a 5.4 V / 4095 bus-voltage LSB and a maximum shunt
-> voltage of at least 30 mV, without printing the shunt or power LSB. Use
-> a 32.5 mV / 4095 shunt LSB (matching the downstream driver and fuel
-> gauge load-step measurements on Pixel 6/6 Pro) and the measured 3-bit
-> right shift between I*V and the 21-bit power register.
+> > Pipewire added support for "Port_ID" in merge request:
+> > https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
 >=20
-> Whenever an external rail is measured, enable all three EXT_CH_EN bits:
-> with only a single bit set, external load steps read 12-13 % lower and
-> idle readings shift upward on Pixel 6/6 Pro.
+> a friendly ping on this series. Patches 1-2 have reviews from=20
+> sound and xe/i915 maintainers. No comments from other GPU drivers.
 >=20
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-A few minor comments from me.
-
-Jonathan
-
-> ---
->  drivers/iio/adc/s2mpg10-meter.c | 178 ++++++++++++++++++++++++++++++++++=
-++----
->  1 file changed, 160 insertions(+), 18 deletions(-)
+> Is the common bit ok for drm-misc?
 >=20
-> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
-ter.c
-> index 43454ad430ed..3bdb4bc1ee60 100644
-> --- a/drivers/iio/adc/s2mpg10-meter.c
-> +++ b/drivers/iio/adc/s2mpg10-meter.c
-> @@ -18,8 +18,10 @@
->  #include <linux/device-id/of.h>
->  #include <linux/errno.h>
->  #include <linux/lockdep.h>
-> +#include <linux/math.h>
->  #include <linux/math64.h>
->  #include <linux/mfd/samsung/s2mpg10.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/mutex.h>
->  #include <linux/platform_device.h>
-> @@ -27,6 +29,7 @@
->  #include <linux/regmap.h>
->  #include <linux/string.h>
->  #include <linux/sysfs.h>
-> +#include <linux/time64.h>
+> To clarify the merge path: would drm-misc maintainers be okay with acking=
+=20
+> patch 1 so the whole series can go through drm-intel-next (or should I=20
+> split patch 1 out for drm-misc-next)?
+>=20
 
-What got added in here that needs that header?  I probably missed something.
+Hi Kai,
 
->  #include <linux/types.h>
->  #include <linux/unaligned.h>
->  #include <linux/units.h>
+I've been running your patchset successfully on a Minisforum AI X1 Pro (Ryz=
+en AI 9 HX 370, Radeon 890M) under Fedora 45.
 
-> @@ -239,17 +297,35 @@ static int s2mpg10_meter_start(struct s2mpg10_meter=
- *st,
->  	if (ret)
->  		goto err_stop;
-> =20
-> -	/* Never write CTRL1 whole: preserve NTC_SAMP_RATE bits */
-> +	/* Never write CTRL1/CTRL2 whole: preserve NTC_SAMP_RATE / trigger bits=
- */
+This is a single-iGPU multiseat multiuser setup. Users in other rooms now e=
+ach have their HDMI and DP audio routed to their respective seats via their=
+ display cables, which allowed us to decommission ageing workstations with =
+a cheap mini PC (in conjunction with the DRM lease device-node RFC series).
 
-Not sure the Never write bit is useful vs just stating what is preserved.
-
-> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_CTRL2,
-> +				 S2MPG10_METER_CTRL2_EXT_CH_EN |
-> +				 S2MPG10_METER_CTRL2_EXT_SAMP_RATE,
-> +				 FIELD_PREP(S2MPG10_METER_CTRL2_EXT_CH_EN,
-> +					    ext_en) |
-> +				 FIELD_PREP(S2MPG10_METER_CTRL2_EXT_SAMP_RATE,
-> +					    S2MPG10_METER_EXT_RATE_DEFAULT));
-> +	if (ret)
-> +		goto err_stop;
-> +
->  	ctrl1 =3D FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE,
->  			   S2MPG10_METER_INT_RATE_DEFAULT) |
->  		S2MPG10_METER_CTRL1_METER_EN;
-> +	if (ext_en)
-> +		ctrl1 |=3D S2MPG10_METER_CTRL1_EXT_METER_EN;
-> +
->  	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_CTRL1,
->  				 S2MPG10_METER_CTRL1_INT_SAMP_RATE |
-> +				 S2MPG10_METER_CTRL1_EXT_METER_EN |
->  				 S2MPG10_METER_CTRL1_METER_EN, ctrl1);
->  	if (ret)
->  		goto err_stop;
-> =20
-> -	fsleep(S2MPG10_METER_INT_SETTLE_DEFAULT_US);
-> +	settle_us =3D S2MPG10_METER_INT_SETTLE_DEFAULT_US;
-> +	if (ext_en)
-> +		settle_us =3D max(settle_us, S2MPG10_METER_EXT_SETTLE_DEFAULT_US);
-> +
-> +	fsleep(settle_us);
->  	return 0;
-
->  static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
->  {
-> +	struct s2mpg10_meter_rail ext[S2MPG10_METER_NUM_EXT] =3D { };
->  	struct device *dev =3D st->dev;
->  	u64 seen_int =3D 0;
-> =20
->  	st->rails =3D devm_kzalloc_objs(dev, *st->rails,
-> -				      ARRAY_SIZE(s2mpg10_meter_inputs));
-> +				      ARRAY_SIZE(s2mpg10_meter_inputs) +
-> +				      S2MPG10_METER_NUM_EXT);
->  	if (!st->rails)
->  		return -ENOMEM;
-> =20
-> @@ -440,25 +550,44 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_me=
-ter *st)
-> =20
->  	device_for_each_child_node_scoped(dev, child) {
->  		struct s2mpg10_meter_rail *r;
-> -		int idx, ret;
->  		u32 reg;
-> +		int ret;
-> =20
->  		ret =3D fwnode_property_read_u32(child, "reg", &reg);
->  		if (ret)
->  			return dev_err_probe(dev, ret,
->  					     "failed to read channel reg\n");
-> =20
-> -		idx =3D s2mpg10_meter_find_input_idx(reg);
-> -		if (idx < 0)
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "invalid input %#x\n", reg);
-> +		if (reg >=3D S2MPG10_METER_EXT1 &&
-> +		    reg <=3D S2MPG10_METER_EXT3) {
-
-Maybe a switch with ranges will end up clearer for these?  If not feel free
-to go a little longer where it helps readability.  80 chars is no longer
-a hard limit though it is a general good thing to aim for.
-
-See if you can reorganize in general to avoid the indent change below.
-Switch might get you there, or a match covering that else.
+Please feel free to fold this into your series. Codex/GPT-6.3-Astra helped =
+with the initial patch.
 
 
-> +			unsigned int idx =3D reg - S2MPG10_METER_EXT1;
-> +
-> +			r =3D &ext[idx];
-> +			if (r->muxsel)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "duplicate channel %#x\n",
-> +						     reg);
-> +
-> +			ret =3D s2mpg10_meter_init_ext_rail(st, child, r, reg);
-> +			if (ret)
-> +				return ret;
-> +		} else {
-> +			int idx =3D s2mpg10_meter_find_input_idx(reg);
-> +
-> +			if (idx < 0)
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "invalid input %#x\n",
-> +						     reg);
-> +
-> +			if (seen_int & BIT_ULL(idx))
-> +				return dev_err_probe(dev, -EINVAL,
-> +						     "duplicate channel %#x\n",
-> +						     reg);
-> +			seen_int |=3D BIT_ULL(idx);
-> =20
-> -		if (seen_int & BIT_ULL(idx))
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "duplicate channel %#x\n", reg);
-> -		seen_int |=3D BIT_ULL(idx);
-> +			r =3D &st->rails[idx];
-> +		}
-> =20
-> -		r =3D &st->rails[idx];
->  		if (fwnode_property_present(child, "label")) {
->  			ret =3D fwnode_property_read_string(child, "label",
->  							  &r->label);
+-- >8 --
+From: Gary Dotzler <geldot@protonmail.com>
+Subject: [PATCH] drm/amd/display: Populate ELD Port_ID for HDA
+
+Populate ELD Port_ID to allow userspace to associate audio endpoints
+with their DRM connectors. Handle partial reads without modifying the
+cached ELD.
+
+Signed-off-by: Gary Dotzler <geldot@protonmail.com>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c | 14 ++++++++++++-=
+-
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c b/driv=
+ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
+index 199f339839b2..c495b8182c49 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
+@@ -47,7 +47,7 @@ static int amdgpu_dm_audio_component_get_eld(struct devic=
+e *kdev, int port,
+ =09struct drm_connector *connector;
+ =09struct drm_connector_list_iter conn_iter;
+ =09struct amdgpu_dm_connector *aconnector;
+-=09int ret =3D 0;
++=09int len, ret =3D 0;
+=20
+ =09*enabled =3D false;
+=20
+@@ -66,7 +66,17 @@ static int amdgpu_dm_audio_component_get_eld(struct devi=
+ce *kdev, int port,
+ =09=09*enabled =3D true;
+ =09=09mutex_lock(&connector->eld_mutex);
+ =09=09ret =3D drm_eld_size(connector->eld);
+-=09=09memcpy(buf, connector->eld, min(max_bytes, ret));
++=09=09len =3D min(max_bytes, ret);
++=09=09memcpy(buf, connector->eld, len);
++=09=09if (ret >=3D DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN &&
++=09=09    len > DRM_ELD_PORT_ID) {
++=09=09=09u8 eld[DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN];
++
++=09=09=09/* A short read may end in the middle of Port_ID. */
++=09=09=09drm_eld_set_port_id(eld, connector);
++=09=09=09memcpy(buf + DRM_ELD_PORT_ID, eld + DRM_ELD_PORT_ID,
++=09=09=09       min(len - DRM_ELD_PORT_ID, DRM_ELD_PORT_ID_LEN));
++=09=09}
+ =09=09mutex_unlock(&connector->eld_mutex);
+=20
+ =09=09break;
+
