@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.208
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797775656;
-	b=Oo/JLq8YpcH+vMBZylQimk66xKwTdbacfOoZ90KB0KmTJsmdSw8NvHeBExFIejxjWSSL
-	 x2q80z91GMJWr6IO4Z3Gg4bzeSzxms79IhWQLyEFJW+LdwEa4fv2Qd6BKwxVaXH6XtcWD
-	 L1eIwimJe4RfsugaxGLtQHC4o2WGRvmtxNnRzHttUpICktkfjt8pGwO85qdnGKiM/5LO3
-	 kmZtozZmpuVtkKJzMU4z5mfPvB3my4I52E2rurqg+nrAnWgdov1fYoXX8P016yO1Eq109
-	 4HYu/y7TyDo5bC+3r3R7GDW5r0OKNyq831xUaddf2U6TITuj7PGhMjkY6iZR+SphqvQ==
+	b=JLmP5OqWuA8E6s8Vd2HySCQoBUdpCuTe4WydQm5YVhuF0RBNfyIMtAr30F4I3mk8yX3p
+	 I9zSwIMytCU8HanPnKjjRwL/h/lij8dOtSeYlHbBG7Nx2gaIVlJr01/NM64/uJz7a43XY
+	 6gbTfbabkG7V4eaGxOfLFXMd/qS54BRFyvO11imtmIbzsN1pnCk0CoVO5F232H5aEWsp8
+	 AT/YGs+N1sgpuo0Xiuy4QN6j5XjY5OrvsG6qg3NKjn/QpAL4TXCOBjVh81oRfmkhSjXOW
+	 n/hc4a3ygU3WACV+2UA0MxRVLUaU94N2NHS0wuev5uTali61ic/iqGeGgpete/73HTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797775656;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wohqYtjhaIQT5p9RCO/YZdIpv91jUcEkfIjOP51Q9ps=;
-	b=P2mKOdIdHXBv9yarR6NDNEDR3kopONObBUuJJFIKweYoEate+z50sKYJf7wHzW7oubWu
-	 2Cg1y/md3BSzOqW5NS0ZjipWn7mNu+pdN7IYyfGPOd9dAagOvyF/2B7KO91ji4bCfQSXZ
-	 bSV3k6O3bgxAz1xAj5eVsHy3ph+eJz1HNLu6w2s8WTnC6e2aBWU5Wf17h41Ykq0DouHda
-	 FppMSVmKCaMlAC+KeYRh0BF4EPBSOCkhZDQ+I4zsilcDt8EskfAVUKluTQaBoGCc6kJVr
-	 BYey9pbqXRFHBh9KB8WU8ANI0WtdqpW7ihf907aUwjAwv4huWKWm6LHlpiHIGU/u4nw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Uq8BHQpAoEDflV9//P5H5P+hgfs1UYY1xhIJelWiO6s=;
+	b=kmxM6V2uaL4T2lPyMp0vkrROfq1tCorgkdvz0BYPNX4wgF74HwrkR/XmvQdEIGCW+fmy
+	 /NvQPuKfwCCc5CgbVyUFloi9LM/Zi+U5Ynwu5s9g6X4D04Br+s9GIWsDgN8s4rCWYCQXu
+	 wvZnsWLq/s+L0A2OCkWqxHzA3eDFaO/+jR7QklPW6FkPl6xcRPtgJdfA5PSmHB0p06hnI
+	 kuQ8NYvtBAVBZP4bJ4/gonO57zwB26dsRUkLPLnaKyustOfLDbHv2p/JGPxZ51XslIeL7
+	 Kt9UXUDLngJavZYTos9EAsg93Mc4Yqzv5bqPQo4jcSgeLDpv0soea/+RUhw+Xl5SB1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O17QKrg8;
-	arc=none smtp.remote-ip=95.215.58.208
-Received: from mta1.migadu.com (out-208.mta1.migadu.com [95.215.58.208])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ki0M0lrp;
+	arc=none smtp.remote-ip=91.218.175.216
+Received: from mta0.migadu.com (out-216.mta0.migadu.com [91.218.175.216])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8205606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8205606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A5C606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A5C606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O17QKrg8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ki0M0lrp
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UbHNWtF24q5WA6uhxzQBPnO8tQaEQBF5ENJQGl6374U=;
+DKIM-Signature: a=rsa-sha256; bh=b2/CopvDwT4AvbRhgzy+N5RR3gpFFV55oS5OKxDDkWE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797775652; v=1; x=1798380452;
- b=O17QKrg80My5EPUv4v27f8BkNhalr3eoF7haIgo1broYrYstt4msvWHc6DZvM4G9Kxxa/56b
- zv70psxVw8lUDOlEKClnBeI9XDSFCm3NaPTtIPsYl8ZsX++zNk+uscqSoEyeBCwx+IgxbDV84ZR
- /3q9eyQTlfktlBiH69MGtbHA=
+ t=1797775653; v=1; x=1798380453;
+ b=Ki0M0lrpJwzVmQI7qaxocW74vowBLQNJIzwBLtbCUnerBQA4hwUGej7vD1SNJfm+qUXpl+O8
+ A4SzxDF1j3Z6xnWRPpKNrYtQHoPS/JrJgOjAC1km+LjkfAzBzZ/5qEyjGAJm4uWUnI0qW46o9Tv
+ r7agIuixZNEei8EoBIgD6u9U=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 33cad3b293ea22e9;
-	Sun, 20 Dec 2026 14:07:32 +0000
-X-Mizu-Trace-ID: 33cad3b293ea22e9
+Received: by smtp.migadu.com with ESMTPS id 9fb25240eee3fefc;
+	Sun, 20 Dec 2026 14:07:33 +0000
+X-Mizu-Trace-ID: 9fb25240eee3fefc
 X-Migadu-Flow: FLOW_OUT
 From: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
 To: linux-riscv@lists.infradead.org,
@@ -59,10 +60,12 @@ Cc: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
 	Alexandre Ghiti <alex@ghiti.fr>,
 	Atish Patra <atish.patra@linux.dev>,
 	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: [PATCH 0/7] RISCV: KVM: add SBI SSE extension support
-Date: Sun, 20 Dec 2026 15:07:18 +0100
-Message-ID: <20261220140727.1258131-1-clement.leger@linux.dev>
+Subject: [PATCH 1/7] RISCV: KVM: run vcpu reset in sleepable process context
+Date: Sun, 20 Dec 2026 15:07:19 +0100
+Message-ID: <20261220140727.1258131-2-clement.leger@linux.dev>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261220140727.1258131-1-clement.leger@linux.dev>
+References: <20261220140727.1258131-1-clement.leger@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,67 +78,107 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series adds support for the SBI SSE (Supervisor Software Events)
-extension to RISC-V KVM. The first five patches prepare for the
-support of SSE:
+kvm_riscv_reset_vcpu() ran the whole reset with preemption disabled to
+avoid racing with kvm_sched_out()/kvm_sched_in(). Some reset steps can
+sleep though: the PMU reset releases perf events, which takes a mutex,
+and the SBI SSE reset will use locks as well.
 
-- Patch 1 fixes a bug in the vCPU reset path. The reset ran with
-  preemption disabled, but some reset steps can sleep (the PMU reset
-  releases perf events and the SBI reset hooks take locks). The reset
-  now runs in a sleepable context. This is needed as well for SSE
-  which calls sleeping function in the reset path.
+Use vcpu_put()/vcpu_load() instead. They also unregister and register
+the preempt notifier, so the reset can now sleep safely. No other
+thread can run the vcpu while it is detached: KVM_RUN and the vcpu
+ioctls hold vcpu->mutex, and KVM_CREATE_VCPU holds kvm->lock until the
+vcpu is visible.
 
-- Patches 2 and 3 add new hooks to the KVM SBI framework: global and
-  per-VM init/exit hooks, and a vcpu_post_init hook that runs once the
-  vCPU configuration is resolved completely. That needed for SSE
-  to check event support. Some events needs specific hardware
-  features and that must be resolved before evaluating that.
+Also handle KVM_MP_STATE_INIT_RECEIVED outside of mp_state_lock in
+kvm_arch_vcpu_ioctl_set_mpstate(). The reset may sleep now, and this
+path does not read or write vcpu->arch.mp_state so it is safe to move
+it outside of the locked section.
 
-- Patch 4 allows SBI extensions handler to resume the guest without
-  any register update, which is needed to return from an SSE handler.
+With CONFIG_DEBUG_ATOMIC_SLEEP=y, the kernel before this patch reports
+the following when the reset runs and a PMU counter is initialized:
 
-- Patch 5 factors the common vCPU running check into a helper since
-  this is used as well for SSE support to determine if a vCPU is
-  runnable.
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:316
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 125, name: kvm-vcpu-1
+  preempt_count: 1, expected: 0
+  CPU: 0 UID: 0 PID: 125 Comm: kvm-vcpu-1 Not tainted 7.4.0-rc6-00011-g1dc6c6dd0568 #124 PREEMPT(lazy)
+  Hardware name: riscv-virtio,qemu (DT)
+  Call Trace:
+  [<ffffffff8007fa52>] __might_resched+0x11e/0x12a
+  [<ffffffff8007fa8e>] __might_sleep+0x30/0x66
+  [<ffffffff80c75e26>] mutex_lock+0x20/0x5c
+  [<ffffffff8021d014>] perf_event_ctx_lock_nested.isra.0+0x60/0xca
+  [<ffffffff8021dad8>] perf_event_disable+0x12/0x70
+  [<ffffffff80040a5a>] kvm_riscv_vcpu_pmu_deinit.part.0+0x6c/0x132
+  [<ffffffff80041bc6>] kvm_riscv_vcpu_pmu_reset+0x16/0x40
+  [<ffffffff8003cd46>] kvm_riscv_reset_vcpu+0x11e/0x18c
+  [<ffffffff8003d272>] kvm_arch_vcpu_ioctl_run+0x38a/0x6b0
+  [<ffffffff8002a8f0>] kvm_vcpu_ioctl+0x288/0x846
 
-Finally, patch 6 adds the SSE extension itself and patch 7 delivers PMU
-counter overflows to the guest as LOCAL_PMU_OVERFLOW SSE events when the
-guest enabled that event.
+Signed-off-by: Clément Léger <clement.leger@linux.dev>
+---
+ arch/riscv/kvm/vcpu.c | 27 +++++++++++----------------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-This series applies on top of the Linux RISC-V SBI SSE support [1] since
-it uses defines from it. it was tested using both kvm-unit-tests SSE
-tests and a Linux kernel running the SSE test module. Additionnal tests
-have been added to kvm-unit-tests to validate KVM specific support [2].
-
-Link: https://lore.kernel.org/linux-riscv/20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com/#t [1]
-Link: https://github.com/clementleger/kvm-unit-tests/tree/dev/cleger/sse_enhanced [2]
-
-Clément Léger (7):
-  RISCV: KVM: run vcpu reset in sleepable process context
-  RISCV: KVM: add global and per-VM init/exit hooks for SBI extensions
-  RISCV: KVM: add vcpu_post_init hook for SBI extensions
-  RISCV: KVM: allow returning to guest without updating registers
-  RISCV: KVM: add kvm_riscv_vcpu_running() helper
-  RISCV: KVM: add SBI SSE extension support
-  RISCV: KVM: add SBI SSE PMU overflow event support
-
- arch/riscv/include/asm/csr.h              |    3 +-
- arch/riscv/include/asm/kvm_host.h         |    8 +
- arch/riscv/include/asm/kvm_vcpu_pmu.h     |    2 +
- arch/riscv/include/asm/kvm_vcpu_sbi.h     |   33 +
- arch/riscv/include/asm/kvm_vcpu_sbi_sse.h |   72 ++
- arch/riscv/include/uapi/asm/kvm.h         |    1 +
- arch/riscv/kvm/Makefile                   |    1 +
- arch/riscv/kvm/main.c                     |   23 +-
- arch/riscv/kvm/vcpu.c                     |   47 +-
- arch/riscv/kvm/vcpu_config.c              |    1 +
- arch/riscv/kvm/vcpu_pmu.c                 |   37 +-
- arch/riscv/kvm/vcpu_sbi.c                 |  110 +-
- arch/riscv/kvm/vcpu_sbi_sse.c             | 1313 +++++++++++++++++++++
- arch/riscv/kvm/vm.c                       |    8 +
- 14 files changed, 1625 insertions(+), 34 deletions(-)
- create mode 100644 arch/riscv/include/asm/kvm_vcpu_sbi_sse.h
- create mode 100644 arch/riscv/kvm/vcpu_sbi_sse.c
-
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 570b6864e94c..ac3c5afbefe7 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -95,15 +95,9 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
+ 	unsigned long flags;
+ 	bool loaded;
+ 
+-	/**
+-	 * The preemption should be disabled here because it races with
+-	 * kvm_sched_out/kvm_sched_in(called from preempt notifiers) which
+-	 * also calls vcpu_load/put.
+-	 */
+-	get_cpu();
+-	loaded = (vcpu->cpu != -1);
++	loaded = (kvm_get_running_vcpu() == vcpu);
+ 	if (loaded)
+-		kvm_arch_vcpu_put(vcpu);
++		vcpu_put(vcpu);
+ 
+ 	vcpu->arch.last_exit_cpu = -1;
+ 
+@@ -132,8 +126,7 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
+ 
+ 	/* Reset the guest CSRs for hotplug usecase */
+ 	if (loaded)
+-		kvm_arch_vcpu_load(vcpu, smp_processor_id());
+-	put_cpu();
++		vcpu_load(vcpu);
+ }
+ 
+ int kvm_arch_vcpu_precreate(struct kvm *kvm, unsigned int id)
+@@ -547,6 +540,14 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
+ {
+ 	int ret = 0;
+ 
++	if (mp_state->mp_state == KVM_MP_STATE_INIT_RECEIVED) {
++		if (!vcpu->kvm->arch.mp_state_reset)
++			return -EINVAL;
++
++		kvm_riscv_reset_vcpu(vcpu, false);
++		return 0;
++	}
++
+ 	spin_lock(&vcpu->arch.mp_state_lock);
+ 
+ 	switch (mp_state->mp_state) {
+@@ -556,12 +557,6 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
+ 	case KVM_MP_STATE_STOPPED:
+ 		__kvm_riscv_vcpu_power_off(vcpu);
+ 		break;
+-	case KVM_MP_STATE_INIT_RECEIVED:
+-		if (vcpu->kvm->arch.mp_state_reset)
+-			kvm_riscv_reset_vcpu(vcpu, false);
+-		else
+-			ret = -EINVAL;
+-		break;
+ 	default:
+ 		ret = -EINVAL;
+ 	}
 -- 
-Clément Léger
+2.55.0
+
