@@ -1,78 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797806524;
-	b=A5ut8USi+w1tsVJuoKbdECw93dHe04PTA5bjRXriWhvgbjzJ+diBcR1W2GdbRA9W5Hof
-	 Flq/iHPLXLdYXnm/j7dM8NddxRO6nlTlAGD47tK2xvZsVfshWrSsL/eIfs8ybS6rV20LG
-	 CNoMyxcF2SSZqsZhQ6159aKa1rd2573tYp8daZjNmR1VhHXJkuprGtUmDASTuxOE/0YNw
-	 e1quVL4wTuqOSvnwh7rN/7nErMNAQ9Uduh5pSiP/9Id3N+zziwL9ijl3sofahiNHENHxb
-	 wMAB+syD53wIwSXpUO+f51VZFEWAH2O6ta14JkOHScm7Lvkg8V3Pj7iSexCcdvBOpPw==
+	t=1797806729;
+	b=BSTBSqAMiHF9bHBOwFdcGIcnqUpcWgdDTlj72tNUPUBM/XypxlixAztXRSNQKqyG4FyL
+	 NHoPDoLaOjCXU0BdExAzAqnCS/1xzB0zfTCzKWV9FaYA6tf4FNcJ2BSraGonBDXUl5Wmg
+	 Ov60CLksjAyDWTScxbH0bDM6qPYVCMgE42D5FTv5bnyuYy7PKpuCV4W9TPEm6iviXU+Bd
+	 yMRfjD4vPw8J+u7f13SSqUfCor0cTccRQbd45YfvPKf8bSw/8afVw7PQL4HfU5HagLacd
+	 /0+e9LVwBpg4kh/q/2YpmmG8ch9DI3R+yqs4ok/n0uEFgI8FwQUSxT2auXHWyaNxO6w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7fP1rDzH6o4icmzm/SU17YO8XkgYREe0os9UdDvvh5A=;
-	b=2oCgitnEk4Ll0eNBSO19Oks2ILrrGlEq+hNSMZJQTzZiDPgZV0kfGBNPuk60K4MkcvCQ
-	 HXPR66ydwLoUNHrofoSy9WMwcO8ZiKWNpSLZMWc8o4EJOOEf5nqWTrnKTruTogn1anfFm
-	 VkwR3hNtdC71NSlpfhdS32VAs3n53BfJLcUg1inbVIkFxby62o+rFi38gyiVWKloLUSg6
-	 Iq+yqsvw+N7R8oKhLkaM4GEalKksWQaS93PvbIh14LgplL0uEIRme39Cxbx3UzoMR96hl
-	 MtJjI8PTkI6QIxLO63PEwziaxNsQjE0D2KL9VA9fJ1xwQgS/rg2eSgkV21/q+ijXE8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806729;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Content-Type:Date:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Ojrn4aImJpXBy8mRQmZUb2XNJLwo9rcuUw8z/kPJ1tQ=;
+	b=0RVeNzJeSUbuxCYCYu5dwhN8drBd5DpdaqLHNOZIegaf4/6IPl/kOGXXt1STEWarjq8q
+	 1WlqarxWxCFIBqw0Luf/vgTG5Srz6KVRso1ihfwa/qNhKu1d1sV6OAzjHB0PHxwAQucgN
+	 QA/ULOvJT8C9khIxqZZ+TEq9XGbz62CXTrvGQkmg/8KTIjUP3J/IQOQ70gUq0Txw9PQVe
+	 YvnO78fHdw2QUnnVc0Q1Is8BsuRDRc8Oapu9eK1eP0mb8gYb/HdeDb/PK1PHksuZcFijK
+	 8B/2Eyyr1w+d7UnvJMiF1SEbOPl3JG34nj6vcA03g8dnnuJDyh1Fr2ad9FElcpqL8lw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbrewAPl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b="TE1z/3ES";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.8
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011008.outbound.protection.outlook.com [52.101.125.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241BA60A2605;
-	Sun, 20 Dec 2026 22:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC28606A687;
+	Sun, 20 Dec 2026 22:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC28606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbrewAPl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797806523;
-	b=QeiXyGgUZXsI1BVEiXqTZ/s1zIZozr5EilqTYl4Dk5hGHeB6kCgZUAebR6q3t+Ao4pq7
-	 CUjFpm8eIXwj3Cmi/Qi2X4XNLc4zRYRh1Ag4CA0EUe0WtHgwQFSxvxllt5OfIOsT4bj1G
-	 kVTeYefcxW2zYTKfAktRsChsCXw/UXkrUHJ86Shyf+5UGUHladydh2e5/ZOuEyoCFO4O0
-	 UAkjsMBqHkp63uULbzb4wG9BOOL0Kd7HAQ9kQmPnifFAfWbZTld+1MrSkdFx+NRzqCnF0
-	 UgQex09YhZr9Dwwoh5Z6FjUQbW3rBgyBn7QVk4D0BeVNPGP6I35Keak+fAHT78GsHhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797806523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7fP1rDzH6o4icmzm/SU17YO8XkgYREe0os9UdDvvh5A=;
-	b=OR8LzH7xUAAY3ocdfJTDgDPSMQY5xHUlTEdsucIk23BBaIl7eYBpt+UiwgqOagSMrXVq
-	 rU1iD2mTaOpF8u7F/CyMETG+2+otk50jYcF9UaOXtB7NyZO1ceQc+6DLl533WSvUX4+iw
-	 A4csbikPL3tw6rLgrFemECXd/1OFwfQE3F7Aoe73phFuYexwddeI5oeK4P4ih4FGCyKhZ
-	 BmxlvxDsKOZtdaAShpOq424FwiF5FmNVpn2hwIKS7O9uulYax/4awSFsVv9A0raEnV3ed
-	 VJIWM1BGTLvOEK2AhLGO4caPXgRnVY5ZeOIrwRqBXx8iHDF23mCMPt7baBWrYs9G5iQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 880321F000DC;
-	Sun, 20 Dec 2026 22:42:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806523;
-	bh=7fP1rDzH6o4icmzm/SU17YO8XkgYREe0os9UdDvvh5A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LbrewAPlZ0/3gMCazrxnhg7V4iKSGXL6OAednu7N0j7erOGtCV8B7K2DEvZu+CT0+
-	 LskIoXTI5m6H1oTfec7z98O3dTQ++X2TlLXqPLKcONcaoxixGX6gxtZNMApSnX7Otz
-	 aHpxFekELKogIWB30mVgPruIUj38H+JXKOhPkuqVc4409CVTZiouog/Q3lmwBa4aa1
-	 3FLpwLyBeXoNZCwZUdGQbPSFYgLdrAUxDgSnl6Fp2jIreUXKRnjLzqGKswMqdVzB4B
-	 0K5teHE+RXm7yMaL0CEqkjImrP5xSQUpl/1lfNdS4u5MeHThooWwYf75ZqKogZNY5k
-	 PBMdMHM3THRAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0E29F55E0E;
-	Sun, 20 Dec 2026 22:42:01 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Sun, 20 Dec 2026 23:41:55 +0100
-Subject: [PATCH RFC v7 3/5] docs: net: document the LISP devices
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=TE1z/3ES
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oakwmoCUZCd1IyuImHQBgm5GRYHRn299dchdi/peVsp7xVc6sNotTEVXQopXBwJaAYSIIq7mpdJcksoeyY8qSlqsn0HY3gGeWWBFEWbEq7vyNFZzWO9Vyv9FiGJEzY9Lpb75p38h+g3GWnbmoNIvGxwbOSROstbt9x3Q9HUFQmWNQX+9FLHGTcRwDDseFf82endndVSn1ekP0DyxNAePZWOEJ0OrjDBR/k8vcjbv5CsMvd2o9ocK1+6Ai6TQ/Iq1IHbFlj5K4XRgP6oRTdRTVEqC0C+B1ckBgDiGLpTW9FHVOJuXAfnQ0trNQTh1aQUZqvt7WEIQ9GKKXA0ktdACzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ojrn4aImJpXBy8mRQmZUb2XNJLwo9rcuUw8z/kPJ1tQ=;
+ b=GhcKsqiEFMhJ5laFV+viUTDcMdKPxdX9pudyjGRVC6GrfCmvKejtyb8nhf6MEh155lTcs7f15byYggVaJCYc5m5+YjrICz4xDnWN7jz1aP3k1EWSZ9a7piejvpKansXxbGP5IuFzffTd5Qjrv5hhfdjSgL3k3iC/JZgfEqSOuyYmjSTuPeiDq6mFEqZ+Fx9iAXSPzJ9Q5FPzDW8SRhO1TK/ztAmbvCuSO/iLaGc3hEjS7lBJflglljUbYYeofgylj/r0FyGtkJaYWc8L/zNTwjCu38KfLQIVu/+rHmFB81oju6JOs1anOrCc0AlnCjIGLw6aWkGDLKdRlAZf8fDtsg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
+ dkim=pass header.d=renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ojrn4aImJpXBy8mRQmZUb2XNJLwo9rcuUw8z/kPJ1tQ=;
+ b=TE1z/3ES4QyqKNSRK0lBIEIDPTSjUG1yQJNJJ0cfF7UNQ15RzrbGsY6MT6JWARh7Pd41sHug1eaipOeeHsRLu5E1Kl6iPmRFgMBnDwvjTUy3QH7ymz9vJjoycT/lcesLl5oNy3NWIhwXNWBy2DZhuIkTwcgexfmUkth/V3p1cv4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=renesas.com;
+Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
+ (2603:1096:604:4ba::14) by TYRPR01MB13420.jpnprd01.prod.outlook.com
+ (2603:1096:405:1c9::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Sun, 20 Dec
+ 2026 22:45:24 +0000
+Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
+ ([fe80::6a3b:d29c:c743:5180]) by OSOPR01MB749128.jpnprd01.prod.outlook.com
+ ([fe80::6a3b:d29c:c743:5180%4]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
+ 22:45:24 +0000
+Message-ID: <875wwnd119.wl-kuninori.morimoto.gx@renesas.com>
+From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+To: Richard Fitzgerald <rf@opensource.cirrus.com>
+Cc: broonie@kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	patches@opensource.cirrus.com
+Subject: Re: [PATCH v2] ASoC: simple-card-utils: Fix use-after-free of c2c_params on re-bind
+In-Reply-To: <20261217163525.2581664-1-rf@opensource.cirrus.com>
+References: <20261217163525.2581664-1-rf@opensource.cirrus.com>
+User-Agent: Wanderlust/2.15.9 Emacs/30.2 Mule/6.0
+Content-Type: text/plain; charset=US-ASCII
+Date: Sun, 20 Dec 2026 22:45:23 +0000
+X-ClientProxiedBy: OSTP286CA0106.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:225::13) To OSOPR01MB749128.jpnprd01.prod.outlook.com
+ (2603:1096:604:4ba::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,311 +97,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-for-upstream-lisp-v1-v7-3-5a9c59f1870e@free.fr>
-References: <20261220-for-upstream-lisp-v1-v7-0-5a9c59f1870e@free.fr>
-In-Reply-To: <20261220-for-upstream-lisp-v1-v7-0-5a9c59f1870e@free.fr>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vincent Jardin <vjardin@free.fr>, Donald Hunter <donald.hunter@gmail.com>, 
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
- Danielle Ratson <danieller@nvidia.com>, 
- Stephen Hemminger <stephen@networkplumber.org>, 
- Willem de Bruijn <willemb@google.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806519; l=12300;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=bgUmkOr0Dtkcvy8L3T6n0O17EWU/wGS57LelrKsxa8M=;
- b=Xj/o160aN4gHQWibSOVMGJTsZdr9HmsK5FVq2XHDhLwxqD0+kI+hE9abUCIzotPQkGrTyLl38
- hGRS8Ky7La3DQlcMVnVDBheKURbfhBjQdTLmbWYZFRtudQfXLBOblpl
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Reply-To: vjardin@free.fr
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB749128:EE_|TYRPR01MB13420:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6d53bbfa-eb50-412e-2944-08df5eeaef45
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|52116014|23010399003|1800799024|366016|11063799006|56012099006|38350700014|22082099003|18002099003|3023799007|10067099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	CMQuOAG8EiZiqzD/inzM/jReel0KPHEPIngPwgxVa4BKsF9NlHFDOpKrSkrpU9sJ3ctNT2RllQAe2jxogz/R/MdxJMtWjX3VKW/htn2bFoBaZEohj3LQjphewkOYAFYd1OwWq1/E42KVSLMNOf+b5eWaxBXcqUsneOy/wACs3MnJQm2xmSDI/3AuCrjpO3LlgAv0qbg8qFQXNTZ3SCgr75uzmp+pYx9/+hAYAlBUNvJMQ1xSc7hGnMMrulv5r0PiqcFiF59C70XhjuqQw82+FC4lf1iDwWqMtB07kZqb5N4wLOr5yoWrsnufwMTuYfdy8GH0cpm9qwxOMR6yEL0K3meAgXuwzHah3XNjGpZYY5ZdzHrAeZhpNTeU85oHBMWkvX/EAsMeuhsPZN5EMt5TiiPfEkbhW8e3P14lkvrZzWHhKBNN/meAe0CtTrAyJf3wDybNaAXz4edf1ATHrSBvRoWxLwg4CAnBabL8Wm4s+GO7KKPoERma/xF0YBHN75fs2yrX837FCqDVA58iTEGlNlU9pNlbZ/jwubRj81m7Opnp093NCBX00fhWy4kosrAldr5l6xI2Zy5ahSOXnGHFLcZYcK+EwIy6HR0ekQMITEHTuUl4mU+7nAHDvWwsftGwWOgX1r7QuDyGcM1llWkepa8vF7WHXVAArNE1AGOKhA+KkE0+k1Dn1XrCOAClSzmq0xvzsla9+BFMqdyTbNf6SV2r7/KU2Oegu+5j8BJgvYo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB749128.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(38350700014)(22082099003)(18002099003)(3023799007)(10067099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ot6s22sVgneB4VOeryFS+aoh2gEJBQdTp7P0G8nUvQweewPHltVeBaqg72/e?=
+ =?us-ascii?Q?eelGGU6x3eAQE/fsAB5XUUghMROaaZm0Go/CnS0lH+kLAdoOjycdCWQMnYzv?=
+ =?us-ascii?Q?qhqBn0dY369h/whaJs1adUnoNqb8xv305MR4rR02aAI07SlU8p0hpI0YCw1a?=
+ =?us-ascii?Q?wB5pZRtkvSbafk9NmHZ5vTSkkBWacGBkpVFQZNfqmKvL1xsVLBtENVr76GzD?=
+ =?us-ascii?Q?c9NI+zozgc3Wn/KDGkVtzGtd1f31BbmENiPye97j9Rgb8VYEbni5IUfBAr/X?=
+ =?us-ascii?Q?DFOua/veAatxlwGryTpsQJFDcFg5GhSBqffx4bVKNyKmW8BK1ygaoTFvlTzT?=
+ =?us-ascii?Q?jCKqyDmibLVxhTIJz7PGE5gDtSxzteVLHGiH+7ntn7u6IqL7C79aVH0DAuPX?=
+ =?us-ascii?Q?Kpj+Lg7cbXX8u2GhM6lJze9eRCDPP2Oe/2bN0cP6U+gCsLur8pvRm2rNOpn2?=
+ =?us-ascii?Q?q0VJdYLBzbz9BfxQBp8Qt38V9K1xF+qwCL3GYzr1uZqPlSihieZjwv1ai/2f?=
+ =?us-ascii?Q?uPCxMkXScbL4iDDMzlMGQqxv0KT8wGPhZ4wogYt13uSRP+tC1BpHQ5OR8WPP?=
+ =?us-ascii?Q?tY4uVZ+QdcVaiDGPW6p6E6DLZ072G7fOvGNFHlFfOEct40NIMYTQvJC4yt30?=
+ =?us-ascii?Q?xdilBVBP3L6Kmha6Kv7cUb2sHfE5ZxtJfTBio6vnWfmEZk7EaZ0rWzsA4zGA?=
+ =?us-ascii?Q?EwWK0mI+zF2U+N/MP7nmdQ+pXa0NkeaWBpAdbcoehXnIR50lHOm2OXN61KSg?=
+ =?us-ascii?Q?doRnSfYbfnAKLHyV9ZZDW1y/SHqCNTY2Xhx4rs1W6DWwiD1IjnXYaXv/czpP?=
+ =?us-ascii?Q?hdkjxkhVVEorgLruc8ofY5Tt4NuKnhAJLx/pdpXWaNbM5ag+mGCHD34raCeG?=
+ =?us-ascii?Q?D+/w4Msy4OljeqWgInPGZHu5X6ueHoxRfu91joWR/Z3dwSexoM5C5BJ0d1FB?=
+ =?us-ascii?Q?1ulZl8KhMbeeW1yD03Kq/+1lfZ2/CE+9pSs8BfieZtjFYu2sB1tpCwVEcLrl?=
+ =?us-ascii?Q?NHdvqtKyi13IYbU4YN1P7DnZvOqeTvN0PP+RUFZqIaTxQDmPJYyVPJr5b2Oz?=
+ =?us-ascii?Q?WhkrFAe7IL/PJjHac02jEPCaUq1YuyT1MZ7rfxk1mvNmX+wfgZoS5LJAA1hI?=
+ =?us-ascii?Q?9BsilcTF442/tD+GChzYtUp/d05y0fTnshODy3bDNbyjplYHGL3uoJeSHpAG?=
+ =?us-ascii?Q?6S8ASOsZmtEICn1UXX2wba7AldaCLsEnnBGFKL5n1wSKotUz1Fp/LPFjwPqX?=
+ =?us-ascii?Q?1kQq+QBotZ3vO2xxS31HSJ4SrRvOYAoZrW1615Ef+ePs3uoUAoaCgcz6CIhW?=
+ =?us-ascii?Q?0BGMy7KoPW7KBi28PBLXJGxMvG6vH9ehY1LwI9VtN9hbKH2b5+cnOutv0C0/?=
+ =?us-ascii?Q?4cVoONcHcb55uzzhX9srEJGcPN9jy3uKe3lt42sVFjmVrXI8g8wZq+4wqBPO?=
+ =?us-ascii?Q?lsmtQGhDSnRGry43kKemE0qaAbSu5Eh+jAyVZLieEb/d0mcZZz3K41OBjh+V?=
+ =?us-ascii?Q?pY7mUQxKZN4vYqMM6TU4vNV5M85+88gHjieWZMXwaayf5EwVaBbKpj0gcDdE?=
+ =?us-ascii?Q?R8QE90Z5iBa5b9Dn1PhTzz6BuwXvtU6lSM5At6q/jxD+C9lIaP4UxYjjekOn?=
+ =?us-ascii?Q?izMQxlIk8fMNOX4WMjLrRIcNGTu9VAtdalVBxuxJB8V3QJEtSZi00oa+7I7j?=
+ =?us-ascii?Q?emMbArT0dyofFUNE1m7uvflQzaPV9TkadnXBwwFTSd9NkYaWdJnL7LWboDU3?=
+ =?us-ascii?Q?d0akiQ9EtXgBpR1uVsQf3rc9X+lZf1I=3D?=
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6d53bbfa-eb50-412e-2944-08df5eeaef45
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB749128.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 22:45:24.0732
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zBv9D7kNOL3FT13mThZ8qC7U+S3aIINjVCye6c61iX7kiI2DVGysy5SlMatgTmsLB1V1xWEYmVInVYi4rhMApWSSgYbp4hPJtVjywIOt7qxFNX1Th3OgW5Yy5FEe5c8t
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB13420
 
-From: Vincent Jardin <vjardin@free.fr>
 
-Describe the LISP devices, how the routes and the nexthops
-give the RLOCs and what checks the sources of the packets that a
-device decapsulates.
+Hi
 
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> In simple_init_for_codec2codec() allocate codec-to-codec params memory
+> on the card device instead of rtd->dev to prevent a use-after-free if
+> the card is unbound and bound again.
+> 
+> This fixes the KASAN reported BUG:
+> 
+> BUG: KASAN: slab-use-after-free in dapm_dai_link_event+0x1a6d/0x1c90
+> 
+> The dev_err() is still logged against rtd->dev because the params come
+> from the runtime, so we want to log which runtime was missing suitable
+> parameters.
+> 
+> simple_util_init_priv() devm-allocates the dai_link memory against the
+> card device. So it will continue to exist while the card device exists,
+> even if the card is unbound and re-bound.
+> 
+> simple_init_for_codec2codec() devm-allocated the c2c_params against
+> rtd->dev. If the card was unbound, rtd->dev would be unregistered and
+> devres freed that memory. But the card device would not be removed. So
+> the dai_link then pointed to freed memory. If the card was then re-bound,
+> simple_init_for_codec2codec() saw that c2c_params is non-NULL so it
+> re-used that pointer, but this was a pointer to freed memory.
+> 
+> The potential failure sequence was:
+> 
+> 1. The card binds. simple_init_for_codec2codec() devm-allocates the
+>    params against rtd->dev and stores them in dai_link->c2c_params.
+> 2. A component is unbound. This unbinds the card.
+> 3. snd_soc_card_unbind() calls
+>        snd_soc_card_cleanup_resources() calls
+>            snd_soc_remove_pcm_runtime() calls
+>                soc_free_pcm_runtime() calls
+>                    device_unregister(rtd->dev)
+>    which causes a devres free of the c2c params memory.
+> 4. snd_soc_card_unbind() adds the card to unbound_list_head.
+>    The unbind does not remove the card or free the dai_link. So
+>    dai_link->c2c_params still points at the freed memory.
+> 5. The component is bound again and the card re-binds.
+>    simple_init_for_codec2codec() sees that c2c_params is already set and
+>    doesn't allocate new params.
+> 6. When the c2c link powers up, DAPM reads the params from
+>    dai_link->c2c_params, which points to the freed memory.
+> 
+> This was found by AI (Claude Opus 5.5 and GPT-6.2-Astra) while I was
+> working on some changes to ASoC core code. I have checked that the AI
+> analysis of the bug seems correct, and this commit message is my
+> description of the problem.
+> 
+> I have reproduced this and tested the fix in QEMU. I don't have hardware
+> that uses simple-card-utils with c2c links.
+> 
+> Trimmed KASAN report:
+> 
+> BUG: KASAN: slab-use-after-free in dapm_dai_link_event+0x1a6d/0x1c90
+> Read of size 8 at addr ffff888002d15740 by task swapper/0/1
+> Call Trace:
+>  <TASK>
+>   dapm_dai_link_event+0x1a6d/0x1c90
+>   dapm_seq_check_event.isra.0+0x1ac/0x200
+>   dapm_seq_run_coalesced+0x1bd/0x490
+>   dapm_seq_run+0x16f/0xd40
+>   dapm_power_widgets+0xf36/0x1d70
+>   snd_soc_dapm_new_widgets+0x64f/0x15a0
+>   snd_soc_card_bind+0x158d/0x2520
+>   snd_soc_card_bind_call+0x80/0x100
+>   snd_soc_card_rebind+0x5d/0xa0
+>   snd_soc_component_register+0x295/0x410
+> 
+> Allocated by task 19:
+>   devm_kmalloc+0x3f/0x1e0
+>   simple_util_dai_init+0x561/0x9e0
+>   snd_soc_link_init+0x5d/0x130
+>   snd_soc_card_bind+0xeae/0x2520
+>   snd_soc_card_bind_call+0x80/0x100
+>   snd_soc_register_card+0x3c3/0x4f0
+>   simple_probe+0x686/0x950
+> 
+> Freed by task 1:
+>   kfree+0xb5/0x2b0
+>   devres_release_all+0x15f/0x210
+>   device_del+0x73e/0xc90
+>   device_unregister+0x9/0x20
+>   snd_soc_card_cleanup_resources+0x447/0x950
+>   snd_soc_card_unbind+0xcc/0x2a0
+> 
+> Fixes: 75d1b39067ed ("ASoC: simple-card-utils.c: ignore Codec2Codec setting if it already have")
+> Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
+> ---
+
+Acked-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+
+Thank you for your help !!
+
+Best regards
 ---
- Documentation/networking/index.rst |   1 +
- Documentation/networking/lisp.rst  | 213 +++++++++++++++++++++++++++++++++++++
- MAINTAINERS                        |   1 +
- drivers/net/Kconfig                |   3 +-
- 4 files changed, 217 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
-index 44a422ad3b05..f2bc062f80d8 100644
---- a/Documentation/networking/index.rst
-+++ b/Documentation/networking/index.rst
-@@ -69,6 +69,7 @@ Contents:
-    kcm
-    l2tp
-    lapb-module
-+   lisp
-    mac80211-injection
-    mctp
-    mpls-sysctl
-diff --git a/Documentation/networking/lisp.rst b/Documentation/networking/lisp.rst
-new file mode 100644
-index 000000000000..6aa789776577
---- /dev/null
-+++ b/Documentation/networking/lisp.rst
-@@ -0,0 +1,213 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
-+
-+=============================================
-+Locator/ID Separation Protocol (LISP) devices
-+=============================================
-+
-+LISP separates the addresses of the hosts, the endpoint identifiers (EIDs),
-+from the addresses of the routers that the hosts are reachable through, the
-+routing locators (RLOCs). A LISP router, an xTR, carries the packets that are
-+sent to a remote EID over UDP to an RLOC of the site of that EID (:rfc:`9300`).
-+
-+A LISP device is the data plane of an xTR. It encapsulates IPv4 and IPv6
-+packets in a LISP header, UDP port 4341, and an IPv4 or IPv6 header, and it
-+decapsulates what it receives. The family of the RLOCs is independent from the
-+family of the EIDs.
-+
-+The kernel has no LISP control plane and no map-cache: the association of an
-+EID prefix with its RLOCs, a mapping, is a route. Its nexthop gives the RLOC as
-+a lightweight tunnel encapsulation, ``encap ip`` for an IPv4 RLOC and ``encap
-+ip6`` for an IPv6 one, and has the LISP device as output device. The routes are
-+configured, or installed by a LISP control plane in user space (:rfc:`9301`)
-+as any routing daemon does. A packet whose destination has no route with an
-+RLOC is not resolved by the kernel.
-+
-+Devices
-+=======
-+
-+There are two kinds of LISP devices.
-+
-+A device (1) with an instance ID sends and receives the packets of that instance::
-+
-+  ip link add site type vrf table 10
-+  ip link set site up
-+  ip link add lisp101 type lisp id 101
-+  ip link set lisp101 master site up
-+
-+It is meant to be in the VRF of the EIDs of the instance: what it receives is
-+routed in that VRF, and the routes of that VRF send to it. A site has one
-+device per instance, whatever the number of remote sites.
-+
-+A device (2) that collects metadata receives the packets of all the instance
-+IDs that have no device of their own::
-+
-+  ip link add lisp0 type lisp external
-+  ip link set lisp0 up
-+
-+The instance ID then comes with the RLOC, as the ``id`` of the encapsulation
-+of the nexthop. The packets that the device receives have it in their tunnel
-+metadata, where a routing rule (``ip rule add tun_id``), a traffic control
-+filter or a BPF program finds it.
-+
-+The device sends with the ``id`` of the encapsulation, from 0 to 16777215,
-+even when another device has that instance ID: what comes back is then
-+received by that other device. A packet with a larger ``id`` is dropped and
-+counted as a transmit error.
-+
-+A device with an instance ID takes the packets of its instance only while it
-+is up: while it is down, they go to the device that collects metadata, if
-+there is one.
-+
-+Both kinds take the RLOC from the tunnel metadata of the packet. A packet
-+without metadata, sent by a route that has no encapsulation, is dropped and
-+counted as a transmit error.
-+
-+A packet that does not fit the path to the RLOC is dropped and counted as a
-+transmit error, unless it is not larger than the minimum path MTU of its
-+protocol, which goes in an outer packet that may be fragmented. Its sender is
-+told the size to send (:rfc:`9300`, section 7.2), unless the metadata come
-+from a traffic control action or from a BPF program, which give the packet no
-+route that an error can take.
-+
-+``id IID``
-+  The instance ID, from 0 to 16777215. The header of the packets of the
-+  instance 0 has no instance ID, and a packet without instance ID is received
-+  by the instance 0.
-+
-+``external``
-+  The device collects metadata.
-+
-+``local ADDR``
-+  The source address of the packets that are sent to an RLOC of the same
-+  family, a local RLOC. It can be given once per family, and it is a unicast
-+  address of global scope: a loopback or a link-local address is refused. A
-+  source address in the encapsulation of the nexthop is used instead. Without
-+  either, the route to the RLOC gives the source address.
-+
-+``link DEVICE``
-+  A generic option of ``ip link add``, before ``type lisp``. The packets are
-+  sent to the RLOCs through ``DEVICE``: by the routes of a VRF when it is a
-+  VRF device, by its own routes otherwise. The LISP device receives what
-+  comes from the VRF that ``DEVICE`` is, or is in. Without link, or with a
-+  link that is in no VRF, the RLOCs are in the main table. The LISP device
-+  sends through the VRF that ``DEVICE`` is in now, but receives from the one
-+  it was in when the LISP device went up: after ``DEVICE`` moves to another
-+  VRF, set the LISP device down and up, then install its nexthops and routes
-+  again, which the down removed. The LISP device is removed with ``DEVICE``::
-+
-+    ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
-+
-+The devices that have the same VRF of RLOCs share their UDP sockets, one per
-+address family. The sockets are in the network namespace of ``DEVICE``: the
-+one that the LISP device is created from, unless ``link-netns`` names another
-+one, which the LISP device is then removed with. Per VRF of RLOCs, one device
-+has a given instance ID and one device collects metadata: the VRF that a
-+device was set up with while it is up, the one of ``DEVICE`` otherwise. The
-+sockets of a VRF and those of the main table cannot coexist: the RLOCs of a
-+network namespace are either in VRFs or in the main table.
-+
-+Mappings
-+========
-+
-+The RLOC of an EID prefix is a nexthop, shared by the prefixes of the same
-+site, or a group of nexthops for the RLOCs that share the traffic::
-+
-+  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
-+  ip -6 nexthop add id 2 encap ip6 dst 2001:db8::1 dev lisp101
-+  ip nexthop add id 3 group 1,3/2,1
-+
-+  ip route add 10.1.0.0/16 vrf site nhid 1
-+  ip -6 route add 2001:db8:1::/48 vrf site nhid 3
-+
-+An IPv6 nexthop is used by IPv4 and IPv6 routes. With the device that
-+collects metadata, the nexthop gives the instance ID too::
-+
-+  ip -6 nexthop add id 4 encap ip id 102 dst 198.51.100.1 dev lisp0
-+
-+A route can carry the encapsulation itself, without nexthop object. This does
-+not scale with the number of RLOCs: the IPv4 routes that only differ by their
-+encapsulation are compared with each other when one is added.
-+
-+A group counts the packets that it forwards to each of its nexthops
-+(``ip -s nexthop``).
-+
-+A nexthop is removed with its routes when the device goes down.
-+
-+Header
-+======
-+
-+The device sends the LISP header with the instance ID of the packet when it
-+is not 0, and nothing else: no nonce, no locator status bits, no Map-Version.
-+It ignores them in what it receives, and it drops what is encrypted
-+(:rfc:`8061`).
-+
-+The outer header has the DSCP and the TTL of the packet, unless the tunnel
-+metadata set them, as the encapsulation of a nexthop can. It has the ECN field
-+of the packet too, except a congestion mark, which stays in the packet
-+(:rfc:`3168`, section 9.1.1). A packet that is received gets the DSCP of its
-+outer header, the congestion that this header reports (:rfc:`6040`), and its
-+TTL when it is lower.
-+
-+The UDP source port is a hash of the flow of the packet. The UDP checksum is
-+0, also over IPv6, unless the tunnel metadata ask for one, as ``csum`` in the
-+encapsulation of a nexthop does. A packet is received with or without a
-+checksum.
-+
-+Checking the IP sources
-+=======================
-+
-+The device decapsulates what comes for its instance ID, from any RLOC: it
-+does not check the source of a packet. What the kernel has for any device
-+applies to it.
-+
-+The reverse path filter of IPv4 checks the source EID. With ``rp_filter`` set
-+to 1 for a device with an instance ID, a packet is dropped unless the route to
-+its source sends to that device, that is, unless its source has a mapping in
-+that instance. The packets that it drops are counted as
-+``IPReversePathFilter``::
-+
-+  sysctl -w net.ipv4.conf.lisp101.rp_filter=1
-+
-+The kernel uses the larger of the value of the device and of ``all``. The
-+value 2, the loose check that some distributions set for ``all``, differs only
-+for a device that has an IPv4 address: without one, as in these examples, it
-+is the same check.
-+
-+IPv6 has no ``rp_filter``: the ``rpfilter`` match of ip6tables, or the ``fib``
-+expression of nftables, makes the same check::
-+
-+  ip6tables -t raw -A PREROUTING -i lisp101 -m rpfilter --invert -j DROP
-+
-+These checks do not look at the RLOC that a packet comes from. With mappings
-+that user space installs when packets need them, they drop what a site sends
-+until the mapping of that site is there.
-+
-+They do not look at the instance ID either: their lookup has no tunnel
-+metadata, which a routing rule with ``tun_id`` needs. With a device that
-+collects metadata, the source is checked in the tables that the other rules
-+give, not in the table of the instance of the packet.
-+
-+The packets that a device that collects metadata receives have the RLOC that
-+they come from and their instance ID in their tunnel metadata, which a traffic
-+control filter matches with the source EID. These filters accept an EID
-+prefix from the RLOC of its site and drop what else the device receives,
-+which the last one counts::
-+
-+  tc qdisc add dev lisp0 clsact
-+  tc filter add dev lisp0 ingress protocol ip pref 10 flower \
-+      enc_key_id 102 enc_src_ip 198.51.100.1 src_ip 10.1.0.0/16 action pass
-+  tc filter add dev lisp0 ingress pref 100 matchall action drop
-+
-+A device with an instance ID gives its packets no tunnel metadata: nothing
-+checks the RLOC that they come from.
-+
-+LISP does not authenticate the RLOC that a packet comes from: any host that
-+reaches the UDP port 4341 of the xTR, at any of its addresses in the VRF of
-+the RLOCs, can send to an instance, with a source EID that these checks
-+accept. Where the RLOCs of the sites are known, filter that port to them, with
-+netfilter or in the network of the RLOCs.
-+
-+With the RLOCs in the main table and ``net.ipv4.udp_l3mdev_accept`` set to 1,
-+the sockets also receive what comes to that port in any VRF, the VRFs of the
-+EIDs included: leave it at 0, or filter the port in these VRFs.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f3f48cacded..4fd5dc8737a8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15509,6 +15509,7 @@ LISP DATA PLANE DRIVER
- M:	Vincent Jardin <vjardin@free.fr>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/networking/lisp.rst
- F:	drivers/net/lisp.c
- 
- LIST KUNIT TEST
-diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-index 16f398a7a87f..c18fdb9817ee 100644
---- a/drivers/net/Kconfig
-+++ b/drivers/net/Kconfig
-@@ -280,7 +280,8 @@ config LISP
- 	  (LISP, RFC 9300): a tunnel device that carries the IPv4 and IPv6
- 	  packets of an instance ID over UDP, to the routing locator (RLOC)
- 	  that the route or the nexthop of their destination gives as a
--	  lightweight tunnel encapsulation.
-+	  lightweight tunnel encapsulation. See
-+	  Documentation/networking/lisp.rst.
- 
- 	  The mappings of the destinations to the RLOCs come from user space,
- 	  from a LISP control plane or from the configuration.
-
--- 
-2.43.0
-
-
+Kuninori Morimoto
