@@ -1,73 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797754670;
-	b=WExP9q1niMoeNcuuVB+LSvSqGuEI6loeNqcyoTobVJ+/k8grmsqbUWjZc6c1361ECqpN
-	 6fnxfgHLC6XhPKBc/9C1Pl3eklQi+fSs5uO/vp2syHCN/3jIwZEiJP/h5J135AOJynvNw
-	 yll/cdUh51Y7DeGQvvW25od9VU7/GFBbV+ki7pUIkqj2/pU+wo8OxxKs1XeiwPMTMkvzy
-	 BAvpfpWJqhUzqBuI2I5pN26aMY7yk31UDFBkdyHOWoePRm4ntNIPm63Atj05c2ZhkZrDH
-	 kPIgQR3xXNCsx92v/Ndj8YHn9gEKMrHn1F/Al4ywenkYGE45z+4WxUCS8CXj0NZeF4A==
+	t=1797754860;
+	b=va19ew/SBRh2pbE0fbqp9Ap+5S1hNbEHQBzv/PyQiSSuan9VZSwGm1ch+NREnhXDjDCk
+	 fyY1+QFvXrYyV0Gfe8ladZdRrHkSwb+B9bZPTtsrKO4nQTSPgrV2LZNeglIKNgdkT1gcK
+	 L4tKQ8gfDEuoc1uK9lPegnO2aekPkgGYfoz1P4ZtZQ9mH+/3FNASgE3XfXRRiE8ljcb+d
+	 iebrIUXV2zYyjPowz6KKyfpy3IL2EyE+MOsPhuxtmfrnS5jfqSOgBhU1fr60l4BXekz30
+	 6UjgEOKs7nCGrENN8D3TteX70ZKwO1xUKygQWIy8Ew8JmcI7ZLXlw9nF/5TpTSq9+1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797754670;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=uBjmUhWy9JwjN+LmVlXsENJ+OYUw9afeTOLfDlDwb2A=;
-	b=FE7NdQUN9oKHnsi1EuGd4EA0c0gHr2zYPiv6DFegc9uIMadv47TGS63DXtrzOmpqUswr
-	 aMvmGOZdHxQlFIdvg62YT1g5qOELKNf/QT+AA2kOOBMYaafxaaio1Qfxptjl76w6jITMr
-	 BJUE25RYNBvBn0UdQIrrIEYn+0tKO/gcx9HLyz061payp+L7MRHgEucwG8vCVVHk8FX66
-	 YqLZmPrCCZDv8mJIfiUXYTV87BU2WhHmyS2MPvQJeowCQaDovO5zOLFqxuBo+Fpt+BQZj
-	 q5uRD+RC1IUV4mKSiVBrNhLdjCk6ohhjJp1f0PPKpQXjfqTnNHNIM7mGIJcAQhh0SSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=0UGuA5V6tJX0LTLekluilCJYYCf+2tytYjT8FdgEcJM=;
+	b=qf7KJFlpu3L85YxdZy3LkRCGFKX544prH9UsXpJN+Lfna3y73q0GQ5KBYhVmJkcnoZLD
+	 EwX6V95ehOGYi5vLPYvnwmhOAETUNpCrrRVjTEucmhDAcZSqnQaBk8WNvLRbzFK+NMP/F
+	 EWIfwsGbJrJXs9gFHHh81ppJRZ0XbyGjxqfNuH6YY+0ky91eznUZp1YUtxtMZmn115nTy
+	 dj6UdkKdJIt4eTraXajFRfBaYMozzxpZCtm7Aai37gKIhiAbBR+gS4yaganWTs2baLLF0
+	 144Ye0PSQmkZB3iNYNxE+FIg7iYFH0T2bE16aVcCWV5TJPTOIFyhqKlb5tPiwBrkpGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfqMfVHZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YE9ng4hL;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD12606A31A;
-	Sun, 20 Dec 2026 08:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE4BC606A338;
+	Sun, 20 Dec 2026 08:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE4BC606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfqMfVHZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9C91F000DA;
-	Sun, 20 Dec 2026 08:17:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797754669;
-	bh=uBjmUhWy9JwjN+LmVlXsENJ+OYUw9afeTOLfDlDwb2A=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ZfqMfVHZF0TKRsRi1MZ1VsFNrwE6HRtDwQoC6PHRC7W/PAyyePVVrD5a75sYYg6zW
-	 ehrQai0d65hivB82Rz4mS2OPszt7YaYVUOzDbTT7uoV9uUkIIzklAJD4Ecs/GxrG2Y
-	 euBuTffJRIrSQXM/+ta95umnDsIhne+e02mH69ddC2lpLueLcCSvDOX/bZJpbIOLOM
-	 1ZAkU4TbUHFEZ4KOpQ2VCxuMem60rWievVM0AVGEhq7A+VQF550JQMbvkwT4hWscXG
-	 jvPyEIPlB3+aVouMlXrp4SXDdWCraBJBGEX4UDq8n7omfj6IeaSU+gBUEBVkNfuVp6
-	 LP2gWMygfkgOg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 53F8B198003A;
-	Sun, 20 Dec 2026 03:17:47 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 03:17:47 -0500
-X-ME-Sender: <xms:KY8naxbVQ5nd0Uhu1xBjcFCOwmuOVCfhwegMo2Px2oHH4Hgr5ifatw>
-    <xme:KY8nazNSKpOLLmWLxqMBrgg63FxDsi_zLzgJiP8vO9KmkHhOp94LMVbmJt7KNpCOL
-    Y_CE_LKrJR-4k_pFTysfXgMig5lw4_h7-w7tz7n--vW2u1pI2Lv4DHw>
-X-ME-Proxy-Cause: dmFkZTE4k+e14eB58F3+IVhL867MDEcDUbj6J5yYpUYeAjy9tzOvOoXFaSzhWSxSYQafX+
-    IZcQDez1zb38VvY2InbUyA5iBQJ9ynE9a1vY6IF/ERDfCOreEWp+KnWmHt8JKVmKXw/uXa
-    IT6yY7aDRCE2bxkANkJ6+QkwfTkseLLy9napxkYYpuzlDn056G6xNSrRq1IULXceYGqhBf
-    HlS/Dxgqemy3ayjnF9pGp/MrcbKUDUqGCz1bRy5EivjxlzAs0yU6RUPUzAGxBNFiHzXSxA
-    Q2e234Y/i5l8IG1vwk2ibLErYCU8e2JROwg/0sRKVTJSmNf0lSB8VvLsbxh/FBetO+PTpn
-    Ihn36Trv6OWDA/zPeBDFDUtj6C1UOqRQ878a8uzmHIxaKYA9P+jKAiNzeGyTL0JohMsn8U
-    X87ipVUgVwxKC7SfadX01/hm4nwIBf1Sins2cGYUlucfPG+QhOwV3psD58ukiqPEWfzPxc
-    uM0YL7rqH9gyR6SVHf5KIRgqDROwYE4EBolwbNgVhJP93F5oXEd/J1VaQbBNvpMGuo8enc
-    vuexkKfm+D1T1ko45a+pi1uQHy5GHPHluX3rNowWBhr6XDHa/CAoQzgUieFCwdUTuF0+5H
-    t0k9DTgfLKPh0heUXbULoZnmtTM+klmFI+0iNWeroiJv6KqJSHCieKTzyxcQ
-X-ME-Proxy: <xmx:K48na_ALZLE-VRZQHFsVE8ugHMzRwbDYLZAjl588b9rFr125fR6dgA>
-    <xmx:K48na_kU4N3pg79LCeIpJQG0buzAib_DHvRxAANzEx9vW4PbBEw49Q>
-    <xmx:K48na6f_poLYDc7jiCmgYPNJg_HkGjsbr0COC2hUccKiYJDu1PAvug>
-    <xmx:K48nazTfJ7kwqUVx-94gzCRg3JwTZ8KwFqyOMilozJxrxVhhNQkKwQ>
-    <xmx:K48naxt__xeB98YXHZbCowmwol6bI_n_KGW6_3ZTpzF-tbdjLdNB1nUv>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 5ECE3F8009A; Sun, 20 Dec 2026 03:17:45 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YE9ng4hL
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6WwEX2059022;
+	Sun, 20 Dec 2026 08:20:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=0UGuA5
+	V6tJX0LTLekluilCJYYCf+2tytYjT8FdgEcJM=; b=YE9ng4hLiBn7hIMzqdFuff
+	q1GkTho+ptKzElbu1wchNCeK9DUQpKjENEDt8wRZvSGmO6h7g+wWCrMlKuBe1bWg
+	FWBzoPjNSmTbGpZpMy4MUD6yYVPQhjupHLs/J5IkQvBFjKtZBUdllUhZeNn9XhLs
+	VJOrvBqfTEpLi6qmeGdeEuTCtT3E2I0qCqejPgoxcgcCHrMC6KPKC+R5M54mEc1w
+	oBaE3YWtqw13VQriIVTXl6oslxtJaDWsWz+YDoVwzYo2JE70IF+BUm8kGmJSQorD
+	I+wLJ6zYo/9BDMh+o987onxVJmgfQOjU5qSWjjDrHcVb+/51hVXbEdqk+v2KI1Mw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk3twa-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 08:20:44 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6YeVN794767;
+	Sun, 20 Dec 2026 08:20:43 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mv8xyd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 08:20:43 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK8Kg0c22938316
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 20 Dec 2026 08:20:43 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D98555807F;
+	Sun, 20 Dec 2026 08:20:42 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C3BE58083;
+	Sun, 20 Dec 2026 08:20:40 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.39.19.149])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 20 Dec 2026 08:20:39 +0000 (GMT)
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Date: Sun, 20 Dec 2026 13:50:14 +0530
+Subject: [PATCH v3 02/14] ext4: only drop es cache if extent changed during
+ split
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,69 +87,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AgheDODeHiws
-Date: Sun, 20 Dec 2026 09:17:25 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: weidongw@illinois.edu
-Cc: "Kees Cook" <kees@kernel.org>, "Tony Luck" <tony.luck@intel.com>,
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <7a582955-ef76-48c9-a134-60853287fafb@app.fastmail.com>
-In-Reply-To: <20261213-kbug-l2405-v1-1-fc211ffdaace@illinois.edu>
-References: <20261213-kbug-l2405-v1-1-fc211ffdaace@illinois.edu>
-Subject: Re: [PATCH] efi: pstore: Skip variable names that do not fit the read buffer
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261220-ext4-endio-zero-bug-v3-2-4c55cd5fb5ae@linux.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+To: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Zhang Yi <yi.zhang@huawei.com>
+Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: C09ktZlnyM_uzYTb5XC6rd9ZuoD9qZm8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX/zTd8QIjkOs9
+ EX6lzFQHRs3T6T8fXP1hINvmzDOXAO53nUJXcSS4XWlF3d+Qp3AOjyFQ2kxLHYSGuYYQ4Hq3AU/
+ im4v5KNpLbz9fP5BgcT7jvO2ynlzQYg=
+X-Proofpoint-ORIG-GUID: 2rYCUXpUSdYN2IXEI2AxdeQAsqww8qVS
+X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b278fdc cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=1JpoNqvlC9nJ0bl_4nIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfXy8pd8gEXRcD7
+ cVT8V2aT4glEtH1LQ2j4Q5fy8BpS9aXVfy2C/0vP0MgszNJoqUqAs3aPJ7YKsK0yEQhFAbuE8tT
+ DlQ59n/JdMnb+Ny4R47g6PTsxeI1td8enVnMWFAzXaoLWWzUaL+4oKLVtl53u3dsigo/xFDQaPJ
+ zU2E++E3HmzYF68gvegOo1wpV+SZje3RSyNNDW2A51EDC07RSekLZefkdhjnBqSYnBTMnT+pqH/
+ HsiJZbTlHV53z/hG7Yc0yfG4Smfi59uKJQHWAD8dyR65mAl4LsAv+hiEHqzR+V+NO8Al2qgscpW
+ ykLi92FgYYAPd6gBKyaDJYerUFE3+idesAa194QnhWnq3ueSi16WCyXG6rOuYoWrWOKnrJ8q7pU
+ 6+o0hw0w1tLcfSzH0HItoj5V9IMIXs75zYyVGWA7ojnNc1cGpkhTS1JZEtlC2j/Vj+pVM0s+iDN
+ WXR/dqsGdelSNK4citQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-20_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200024
 
+Currently, ext4_split_extent_at() unconditionally drops the extent cache if
+there was any error during split. However, there are cases, like transient
+errors during insert, where we restore the extent back. Don't drop the
+extent cache in such cases since it remains in sync.
 
-On Mon, 14 Dec 2026, at 00:49, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
->
-> efi_pstore_read_func() converts an EFI variable name into a 66 byte
-> stack buffer with ucs2_as_utf8(). For names that fill the buffer the
-> result has no NUL terminator, so the sscanf() calls read past the
-> buffer for names with a long numeric tail, and record->priv is left
-> unterminated. Skip names that do not fit with their NUL. pstore never
-> writes such names, so only variables created outside pstore are
-> affected.
->
-> Found by a static analysis tool.
->
-> Fixes: 5ee9c198a420 ("efi: Add support for using efivars as a pstore backend")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
->
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/firmware/efi/efi-pstore.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/firmware/efi/efi-pstore.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->
-> diff --git a/drivers/firmware/efi/efi-pstore.c 
-> b/drivers/firmware/efi/efi-pstore.c
-> index a5db3534f0a6..4928effc6b65 100644
-> --- a/drivers/firmware/efi/efi-pstore.c
-> +++ b/drivers/firmware/efi/efi-pstore.c
-> @@ -197,6 +197,17 @@ static ssize_t efi_pstore_read(struct 
-> pstore_record *record)
->  		if (efi_guidcmp(guid, LINUX_EFI_CRASH_GUID))
->  			continue;
-> 
-> +		/*
-> +		 * efi_pstore_read_func() parses the name as a C string from a
-> +		 * DUMP_NAME_LEN byte buffer. Skip names that do not fit there
-> +		 * with their terminating NUL; efi_pstore_write() never creates
-> +		 * such names. The ucs2_strnlen() check bounds the walk of
-> +		 * ucs2_utf8size() to the first DUMP_NAME_LEN characters.
-> +		 */
-> +		if (ucs2_strnlen(varname, DUMP_NAME_LEN) == DUMP_NAME_LEN ||
-> +		    ucs2_utf8size(varname) >= DUMP_NAME_LEN)
-> +			continue;
-> +
+Upcoming fixes in zeroout path would depend on the extent cache being
+present for transient errors, hence this change is needed.
 
-Could you move this check into efi_pstore_read_func() please?
+Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+---
+ fs/ext4/extents.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index a8d0a0aa1d11..7fb48bbece43 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -3229,6 +3229,7 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ 	struct ext4_extent *ex2 = NULL;
+ 	unsigned int ee_len, depth;
+ 	int err = 0, insert_err = 0, is_unwrit = 0;
++	bool ex_changed = false;
+ 
+ 	/* Do not cache extents that are in the process of being modified. */
+ 	flags |= EXT4_EX_NOCACHE;
+@@ -3262,6 +3263,8 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ 	if (is_unwrit)
+ 		ext4_ext_mark_unwritten(ex);
+ 
++	ex_changed = true;
++
+ 	/*
+ 	 * path may lead to new leaf, not to original leaf any more
+ 	 * after ext4_ext_insert_extent() returns,
+@@ -3319,13 +3322,15 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ fix_extent_len:
+ 	ex->ee_len = orig_ex.ee_len;
+ 	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
++	if (!err)
++		ex_changed = false;
+ out:
+ 	if (err || insert_err) {
+ 		ext4_free_ext_path(path);
+ 		path = err ? ERR_PTR(err) : ERR_PTR(insert_err);
+ 	}
+ out_path:
+-	if (IS_ERR(path))
++	if (IS_ERR(path) && ex_changed)
+ 		/* Remove all remaining potentially stale extents. */
+ 		ext4_es_remove_extent(inode, ee_block, ee_len);
+ 	ext4_ext_show_leaf(inode, path);
+
+-- 
+2.55.0
+
