@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774181;
-	b=l6GWKKlm+zlt741nxpWjvqntwdhw03mpKRSK2a3CG5ykEwnrbFeCpgHAMbizEni01kZ1
-	 Barq2cPuYInogJuN3vYAhXprGCkvvuI++QDsMvlPdxvTeUFusfv4qVVAVNnYjhraIRbOn
-	 FB+1AsK3bcqeJwv5Kakc9KOE0VDPdklCBekFGJ5p5Uj7Styt8mCLVE+ZkOe3SvjCzseNq
-	 e0Xvqo9XOShDgC/caMy7nj0ERh7V/RA+5DCCe4BAClVRW7pd90KI09Un5dRoJo74DxuE5
-	 sFpbkYG/nCKc3281wHmYya8kUB7zTb5zzQ6FDUqm4nIwCtI5jEsGCyFXzPbZ97/4kxw==
+	t=1797774190;
+	b=bTw8qS+Pu1KLPaDz87JjjCHZZr6WfHKtV8nLWoHOdAqfullfHYbF3ZuI1Hw1uA2ldfyO
+	 Dn82q7UWh2uRQFA8YfKlQmzi2mr2ISEqgSVR9G/F2+YiibhRfViQEj/RSKhpUr6+zqKgH
+	 UbZWCtxY9scareAYQRs1YTq4HKq2xfA58VjZiL4yCLcsmS/NWz1AdfAR5Bp0nTW4ojIJP
+	 Ep21lZXBmb75JIr+N2z2u0AOiYsZ5HIGl3xrYkbhXvwy8LROSiBN8ns9LyaAKfJzRwQU6
+	 R8LhttsEWVGKFKwcH3b6knHMHFkZdkUlvrihSPrminPQtcEBMmjTWdGnG62v5Rxrvug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774190;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=9GESIfo17NPFmO4m4ZABwHYVUH3FXT8mp21UUlXPMOw=;
-	b=Swsq1d8cnsOa3W/Jz/M5OU+CFFt2Rb5STEgmEg7P0l1qoXqKdagzvkSTeY7DV73DV8aL
-	 noq1n7qdmiJQmkcFnJo1bvy68Y48fg6vbNAaqEpR2xyyQqOZpguFC9WvnNI6yEIgpaXcG
-	 /xNfy4TLKh3DRYd/+2ISvrz0WPxhA9erK/RfUiCOwj8WXMfgQ7KsPd4johGAIR/WPKw/6
-	 NfSxJJeg7veC+EPLSU6PcwAydImHelg/PMCpw0gZfo2dNo3fmngfGrywwChLS+74Bg0r0
-	 7c2MZ/cO9oO8jzpEz18Vm7qs46yxkY0cVnpQDo697eDOG6HnBo2fPuiqT76l588u7YA==
+	bh=04FFH0oZG0L0BJGp9u1b1IIZcrMLk7QCYtpfeUs7EzU=;
+	b=Ut0QC3bl3kPtz9BMkU9mGYDTf7wvUuFhxMTYixrC057EFsVA2qWReJBrTHbav0t7ajRd
+	 TCi/qTLqj+4Dmo/iUc30P67tM+lrtIMzugYA3JxfA4dfB2XTWza1gFgDg4wBn5tA28T06
+	 56TBOq4ti/ugLNcXAp1iWg4d1vuYHgfLv6EgMTlxL4sJNb1v9d6SXFtt9gjE+GL9IAk4h
+	 8CCteouTTSdzdFA7Rc4k/uNC4o1jI4x/bjIJgIK8IbnHMJf9GOsKZP3BQlbcX7lo82mYN
+	 jWeRBfDk7qEEoQQEsRKd0rvhW1Q73DfUhhO6o45WNGz4fvQiubhyYntU2vRgzHooDrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seu.edu.cn;
 	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b="JBs7M8/h";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=KWmYcefS;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC7E606A695;
-	Sun, 20 Dec 2026 13:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC7E606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6504B606A32F;
+	Sun, 20 Dec 2026 13:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6504B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=JBs7M8/h
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=KWmYcefS
 Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925c10c;
-	Sun, 20 Dec 2026 21:42:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71925e3ab;
+	Sun, 20 Dec 2026 21:43:04 +0800 (GMT+08:00)
 From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	Frank Huang <frankh@marvell.com>,
+	Amitkumar Karwar <akarwar@marvell.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Nishant Sarmukadam <nishants@marvell.com>,
+	Marc Yang <yangyang@marvell.com>,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] media: cx25821: Hold dev->slock in cx25821_buffer_queue()
-Date: Sun, 20 Dec 2026 22:42:55 +0900
-Message-Id: <20261220134255.4173740-1-runyu.xiao@seu.edu.cn>
+Subject: [PATCH] wifi: mwifiex: Hold ra_list_spinlock around mwifiex_ralist_add() in join
+Date: Sun, 20 Dec 2026 22:43:04 +0900
+Message-Id: <20261220134304.4173901-1-runyu.xiao@seu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -58,68 +63,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0ee8803a1kunmb930a350b4dd0
+X-HM-Tid: 0aa293b111f203a1kunm33c0d75cb4ded
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGhlIVkpPGBlPTB9LTB1NHVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0lCVkMYHR9NSkgfTUNCSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pPSExVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=JBs7M8/hNN0Q1MJTouhUX3KnlHCwOeUOpWz+9UNOhrdfQFdSIR5WXcdANVTohinvRew6ivbzQTI5qyPMVBSPkzjdr27Ywb6nl8vcYGNZYI9tUjulcMv1ZYXhOAfPjXhhorqv2jxQKiWzh07TxAaYjD+nVjyUCsqgIpI4eTqLIoM=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=9GESIfo17NPFmO4m4ZABwHYVUH3FXT8mp21UUlXPMOw=;
+	b=KWmYcefSniTwyQyXEVRk91kzkWGINU2iIFGpA4SrdiGBTZwD954DM+mGK+QtB1XklbxSbgK9JaP801kqm8YDzkmXokInP0EKSriuk37MZcbbc5VVQCj/2y1kyiqNHew1+VEFcIS2KPBcZiJAd7I3osYpY1QjWzjrJgogzplH9io=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=04FFH0oZG0L0BJGp9u1b1IIZcrMLk7QCYtpfeUs7EzU=;
 	h=date:mime-version:subject:message-id:from;
 
-cx25821_video_irq() (hard IRQ) and cx25821_stop_streaming() protect
-dma_vidq.active with dev->slock. However, the vb2 .buf_queue callback
-cx25821_buffer_queue() checks and appends to q->active without holding
-dev->slock, racing with the interrupt handler when buffers are queued
-during streaming.
+All other callers of mwifiex_ralist_add() (via
+mwifiex_wmm_get_queue_raptr()) and WMM TX and cleanup paths accessing
+priv->wmm.tid_tbl_ptr[i].ra_list hold priv->wmm.ra_list_spinlock.
+However, mwifiex_ret_802_11_associate() calls mwifiex_ralist_add()
+without holding priv->wmm.ra_list_spinlock, racing with concurrent WMM
+TX and cleanup paths.
 
-Protect the q->active list manipulation in cx25821_buffer_queue() with
-spin_lock_irqsave(&dev->slock, flags).
+Acquire priv->wmm.ra_list_spinlock with spin_lock_bh() around
+mwifiex_ralist_add() in mwifiex_ret_802_11_associate().
+mwifiex_ralist_add() only performs GFP_ATOMIC allocation and acquires
+priv->sta_list_spinlock, matching the existing lock order used by
+mwifiex_wmm_add_buf_txqueue() and mwifiex_restore_tdls_packets().
 
 This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no cx25821 PCI hardware was
-available). An LLM assisted with this patch.
+code inspection (not reproduced at runtime; no Marvell mwifiex hardware
+was available). An LLM assisted with this patch.
 
 Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/media/pci/cx25821/cx25821-video.o with GCC 15.2.0, zero
+drivers/net/wireless/marvell/mwifiex/join.o with GCC 15.2.0, zero
 warnings).
 
-Fixes: b671ae6bdc1a ("[media] cx25821: convert to vb2")
+Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell mwifiex driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
- drivers/media/pci/cx25821/cx25821-video.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/wireless/marvell/mwifiex/join.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/media/pci/cx25821/cx25821-video.c b/drivers/media/pci/cx25821/cx25821-video.c
-index 84aa1209e7171..4af3984c28568 100644
---- a/drivers/media/pci/cx25821/cx25821-video.c
-+++ b/drivers/media/pci/cx25821/cx25821-video.c
-@@ -241,12 +241,14 @@ static void cx25821_buffer_queue(struct vb2_buffer *vb)
- 	struct cx25821_dev *dev = chan->dev;
- 	struct cx25821_buffer *prev;
- 	struct cx25821_dmaqueue *q = &dev->channels[chan->id].dma_vidq;
-+	unsigned long flags;
+diff --git a/drivers/net/wireless/marvell/mwifiex/join.c b/drivers/net/wireless/marvell/mwifiex/join.c
+index 259140395d353..dffa93012122e 100644
+--- a/drivers/net/wireless/marvell/mwifiex/join.c
++++ b/drivers/net/wireless/marvell/mwifiex/join.c
+@@ -822,8 +822,10 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
  
- 	buf->risc.cpu[1] = cpu_to_le32(buf->risc.dma + 12);
- 	buf->risc.jmp[0] = cpu_to_le32(RISC_JUMP | RISC_CNT_INC);
- 	buf->risc.jmp[1] = cpu_to_le32(buf->risc.dma + 12);
- 	buf->risc.jmp[2] = cpu_to_le32(0); /* bits 63-32 */
+ 	/* Add the ra_list here for infra mode as there will be only 1 ra
+ 	   always */
++	spin_lock_bh(&priv->wmm.ra_list_spinlock);
+ 	mwifiex_ralist_add(priv,
+ 			   priv->curr_bss_params.bss_descriptor.mac_address);
++	spin_unlock_bh(&priv->wmm.ra_list_spinlock);
  
-+	spin_lock_irqsave(&dev->slock, flags);
- 	if (list_empty(&q->active)) {
- 		list_add_tail(&buf->queue, &q->active);
- 	} else {
-@@ -256,6 +258,7 @@ static void cx25821_buffer_queue(struct vb2_buffer *vb)
- 		list_add_tail(&buf->queue, &q->active);
- 		prev->risc.jmp[1] = cpu_to_le32(buf->risc.dma);
- 	}
-+	spin_unlock_irqrestore(&dev->slock, flags);
- }
- 
- static int cx25821_start_streaming(struct vb2_queue *q, unsigned int count)
+ 	if (!netif_carrier_ok(priv->netdev))
+ 		netif_carrier_on(priv->netdev);
 -- 
 2.34.1
 
