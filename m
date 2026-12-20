@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797772963;
-	b=w+aO8lYBUhrThZeYJPiR/TsoXdR8A3gcg5AJV686Qggl6Y5cnNWe+nOJjajZ/qy61fsN
-	 EAN/Lj20/LH4x/gZiVsxYozFl2smGwPJ3STPHjpF1L4Vxk3sx7kdMWW+U46Qrp6JhGbPn
-	 wqg8w/H3t5Z5N/mh7JqfX/6TmISgD30K7br+U5pL1TdwIxEXUv+k8XGSIOL6l2O63EaK5
-	 mlr0i4Qa5YsFphhzcdbCRDu73E3Skl4FqoI9P/frGmtRbpB+TC++Z8PCuzwntnU7B8XDz
-	 ohzDdLOBUnuNS6Izlaz5rKOBjPqvYrj8qlZszR2tdeoGkRCs/G89/gcnEj9Oi3VT8WQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772963;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l0RWIIEaylCAH4mvTfj2cEK7ekr5pQ2ouqK/ZIqLPZ8=;
-	b=caEvInHD1ug9BMwmubdwpcAS23s1L1min9tgFI8B1711pT0BzWndtIdvXliZ/pIpuR9q
-	 D3NaATOnPliyl/vQQhnQCeGJQ2/tWvVJxB+jicw0Q/tQJqOBgshjklZgs/H7KigThAXFX
-	 yUqGaf/L35fLq7/jqj78fJyjV0VJL6+/XiJO0A0SYTDVLz/jfzMm2HWp1h5lIkjJlbGHv
-	 rEct6fyefjdmQL91jWHuc2JuscWlP017Y6McykRL4prxkjAkPCdRV7nAXzKWhcoaW3zFR
-	 dUsVUgrDjitKlNW0UpJf88WCARVemyJ+Ws1YKPoLVO4mlCd23SuFuRuHPIYiYYnRlGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwLOs0hk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 592A0606A334;
-	Sun, 20 Dec 2026 13:22:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwLOs0hk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797772963;
-	b=iIDtdciEcqjuI5HU9kUnx2mUUEdq+hrBxqd+q4xqWmv9/W3/v3Sd27WXoiuK9DZo6TRd
-	 VVl8rh6e66fx6jpk7o5OuGJ8sQ7vYiP5dlTaqyLv7Kq+pPm8lc/a0vvpIOcl14tootHsQ
-	 MRPJPI1ep0EkYBVVhDvjOoRXmmIaYu4nIfzllqKSLQ9a79fW9o98Xq2uiWlndPhr3xmNi
-	 DRpg2Fn1lbGkk/QwsarZzcBbphI6GHhJtgoYf6LJRDOSSE8mA9Fp7vByvuIKnd5SeSX8f
-	 MXXAuWh0ecBlr6JPlIUlEWTKn21iz9Atxn9PnHVyORbE+kYsSfaIZxeDc8wzxQMoDtA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797772963;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l0RWIIEaylCAH4mvTfj2cEK7ekr5pQ2ouqK/ZIqLPZ8=;
-	b=vA3+lmKIUZQ0hm8z7mmvYoYC/Nh26KfxyjSJsLbr17ltvNAjLP+OUbnJ9oS0RObm9Vc8
-	 XW30S5PXsmOQBXr/V2bbtQIf3wdTqQFYs9sKEnn+ehAvmZEMQFS3M1nxuwHx3o64Vci+h
-	 KE5qXssAOweV4P5RDfk4nYMLyu9S+y1iR+dgZNAhGcJ5hABe8wXQcG01/YYp71aA0Hh+u
-	 iHMyrt86EuOkR6vP27tLGfc5xujkPHDt62L8OQiNtCGWtEErV9qnHFrxlVUF+w7I2LRk5
-	 leXrQfNIxmvvKMpqIJo5MdKYHgKiWYD1msZ9+7dkcaTMbFap953BULgY2Bvj1a+gD/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797773118;
+	b=nhASnPztf2xfeMa6oxNCLzDxmTICfj+nWhjxm6hGmb5kQlqXaUwGYYuhczGXXRQQVPEC
+	 ewGxuiYmmZrlHeGtD2HPyMkX/CL0ehCTO6tO11YVPDixDHCvTqty5s2JAcJdjU1xMjggS
+	 TxNx+XJ0B1YfC4LLKmrrC4UVMYEXhwCMu8sDkRxcg3OOr1ehYOWeP76BLbGRvr4ojrY9Q
+	 KnwMgoBceKqR5YK5tqzRGk5EOLW0J6WsOY+1daZJEm8xDAMoFTd7UzbIX5pBT7+yh9Ubp
+	 NbF5n4kOwfnXldjkx5pvEeQ2luAXBjAJQctw2ob5I9sBP6CifD/Yv3MfiWt9Zbu8DKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773118;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=ujswnqtGF3T/m3lZkFIFPu0+hxm3cVhpcSSwcaApQlE=;
+	b=ptNCnkYI6a1BvfBKinvAQ57xWUnko3sFuHiNR+nXiBu7SyHX/dz6ue5HN+a3wdTPATJm
+	 PCvXhnRwBg11C96eSlWKmJjLmf5G4sXu7oUeU9ePfV/JSLTxq68G9h1Ciq8wdT7S8lvqP
+	 TZbOpeE/0r8Fgb+0zMGZZd9UcsFOVXtPp1gzg6lGMmTQhqRd9DcR5Ic0jKPHkGfm/S3n3
+	 zwhgIW+mNPpeYVuEHJiWLr+SpV9mcZkoGTc/IvNdxVxYciolAInoYbODgWUDvIHKLsO5/
+	 Xg4D1geq3LyHYtgDeYEQ3mlAkbf/rljkV765ylHfeHJ5+43aJotapmLP5EgpPgBV0rA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=7xz.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0A0A1F000DB;
-	Sun, 20 Dec 2026 13:22:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797772963;
-	bh=l0RWIIEaylCAH4mvTfj2cEK7ekr5pQ2ouqK/ZIqLPZ8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HwLOs0hkobz8I10x2/m3SUZ43WiohMqVrJ7SdgxiO6b9oNoGOco2o0TDqrSp1EPuz
-	 tZwnqe87svu8JuvVAJCV1pYl/GR3iH+zmqFRuyybe6rK5lg3fZS8yvROwdOvr378F4
-	 hDi1TOoO3oqiFN1+7MablCp+zC0aELqbARSAivtociRHUS8i/h4FwRE3XLrfYaabhV
-	 Eo5fG1ZxfmKb+SmOveaxiazWugiT+r1XgZuWA3QkXH015ZNWew48LU8xmUKpdDK6MK
-	 AJthALjGs0/z/cF7HxLMdpev8yTXpRGkkYiiSl6skisQNx7XsH5QyytKLLVHeaA82o
-	 wwCeRBcuwzx3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D5DB55CC3;
-	Sun, 20 Dec 2026 13:22:42 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 13:22:40 +0000
-Subject: [PATCH 2/2] dt-bindings: arm: amlogic: meson-gx-ao-secure: Add
- Amlogic SC2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B260F606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 13:25:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B260F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=7xz.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-681e52d248bso404935d50.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:25:17 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797773117; x=1798377917;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ujswnqtGF3T/m3lZkFIFPu0+hxm3cVhpcSSwcaApQlE=;
+        b=eWYt6sSy+NPJULDRpF18RgUqgHtxnEZWRt5XIK0sf+JkXI7LaIAnNxc4+xVsl8esDA
+         jhZ4MXxLJz8IdXRUz7V25G3APMDSs4wx224cgU33iatMqWAnFYlKsReNP+VWzJLkDD0x
+         izW/YGA0J7lh68xkDGEguGKLNOaPP+J3YPVMj5AbDifm/Axmfswe8n2Q9xQC+JLav57p
+         rFr768oSyn2iLDtzR2EUHs+Pin9q+HirGM1Sq5cafMpC/Y7y2OUq4TmbjTTBO7WUIROZ
+         BXonOAix3fL+NJlCcfy3UZAoMsqy5Ud8gPucmVyeJfZgVEi+QAbov8KIi0bkCGnnQBsG
+         0FQQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+/3SYwN6ls9bpObdBhlgBARHMsv198VxZvSYusoSGwvH9ir9Z3pbhYfT8P4entTLkA0fQkuWZ4mIB9uU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERCMOd2XU5OMDSkfnwQvgl7rYrU1kcsutx1ep+6XfSGe0ANxlt
+	XVHidBh3qu83HONjutzfllkaTZ50vV/seXRZgmFVrIbRjGF/W9YxRIdaPfq14IumUo8=
+X-Gm-Gg: AZFdTZdtds2i94PbgaXQEA1kTsri+/Mn4q7znxSwXrtPXiWp1+NdZlJO6ZwFuOID/MN
+	qF6sWnUJBNDLVzKbEHid4AWBqOoiQeZPHBIKvfiqRiVuTkKJBlpw/D2sXmWX+uu1O2amatTDaiy
+	hdHkMnFr6wf7sfwb1X7tpVl0zn1X47m/41HAqL56diS1qckfXZf2jfQbARlnj8jP+xJz9pfp2Rs
+	VGEanF+nqgTzrVi8vclTUvqV2d3OZzh/FiXtTkwBwu8XG/NrRMQkv8UjhJZyQQUIXqbDEBmVt26
+	mig/YKwagpg2V0VQ2T923wluEr5hy4iy2Beu5b9ZTys6Um91PUfTfc2QQTkLOzmtmnG5UHV8NAz
+	oi/7kPGP5veYuTgf77B6yiLYfjqa1nkCNzUoNYMwbqY6dECTPyyjIB8/LOHwGxWwtvyYKOJtfvl
+	FjcYKB5SPJ1qKPyfgBuozQMaJq7smoFuCCqdk9OJsgbVcp8UVTAagVR0kOyhmRe+4pvTt9IWJL2
+	8ZQTxCYCm1iKSeJdihcnrrjcB4inEiDPi3+uZ6HEdcT9MakrLT7rQXwZWr9Zeb0BE+ap3gi8LC4
+	GG4/ZAOophStByuKea/k1SqsbkvPe7o7fvnJnnv0U7TBCzqAwTMxMKQHekrq1R7zocUHDTc92Px
+	zeAXpiX/Lz8naHiXNQ8t2ImIjAP4H5uGU71tcwFyYOwanl80EK4fv
+X-Received: by 2002:a05:690e:b48:b0:679:ba40:efab with SMTP id 956f58d0204a3-681d9e81110mr1226547d50.29.1797773116721;
+        Sun, 20 Dec 2026 05:25:16 -0800 (PST)
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com. [74.125.224.45])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e00facc4sm1301507d50.22.2026.12.20.05.25.16
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 05:25:16 -0800 (PST)
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db763cec7so2793063d50.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:25:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHnSnGEV6pmTQGzhmqSV/cboMJfH32IBC09ssyX5foEtv2UMfsLwPRZ9itVWCrpmVABAaYh+86YUkJtXHQ=@vger.kernel.org
+X-Received: by 2002:a05:690e:1509:b0:680:b907:9e38 with SMTP id
+ 956f58d0204a3-681d9ee4cd7mr817164d50.99.1797773115871; Sun, 20 Dec 2026
+ 05:25:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,56 +81,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-sc2-soc-v1-2-0aa7688ec65a@gmail.com>
-References: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
-In-Reply-To: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797772960; l=1013;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=6LLcoevUI4AiGzex+qG18zrpZbCPWC6asSNfG1F21T8=;
- b=rtLSmNkYJvOSQTJ5h9gCbrBK/5mnBPBJrP5cuA0PZBZPVBQEuqugsPRYJbAUmlO9gYWMNCQBo
- f0w7GI2b9x5ApA3zcQkA/alCV+oBv9f+xSGAVlyomLxVwskWXVuJPpi
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261219-nvmet-io-connect-fix-v2-1-bb5736bd1105@7xz.dev> <20261220131557.297574-1-mykola@meshstor.io>
+In-Reply-To: <20261220131557.297574-1-mykola@meshstor.io>
+From: Sihyeon Park <me@7xz.dev>
+Date: Sun, 20 Dec 2026 22:25:03 +0900
+X-Gmail-Original-Message-ID: <CAD6jxUeHE1LwTz1U_t=pwo_8xENTCF-3DAGAm=pwxmMf88A7BA@mail.gmail.com>
+X-Gm-Features: Aa3M54rI0exMUeur-dr8R0Cut5Cd7-dbVV3_aTAuqX1yf30OKzIjpC6TpL_cYmc
+Message-ID: <CAD6jxUeHE1LwTz1U_t=pwo_8xENTCF-3DAGAm=pwxmMf88A7BA@mail.gmail.com>
+Subject: Re: [PATCH v2] nvmet: tie I/O queues to the admin queue's authentication
+To: Mykola Marzhan <mykola@meshstor.io>
+Cc: Hannes Reinecke <hare@suse.de>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+	Chaitanya Kulkarni <kch@nvidia.com>, Keith Busch <kbusch@kernel.org>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Josef Bacik <josef@toxicpanda.com>, linux-nvme@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Mayank Raut <msingh2127@gmail.com>
+On Sat, Dec 19, 2026 Mykola Marzhan wrote:
+> Tested-by: Mykola Marzhan <mykola@meshstor.io>
 
-Add the amlogic,sc2-ao-secure compatible for the Amlogic SC2 (S905X4)
-SoC. Use amlogic,meson-gx-ao-secure as the fallback, as on S4.
+Thanks a lot for testing all of these.
 
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
----
- .../devicetree/bindings/arm/amlogic/amlogic,meson-gx-ao-secure.yaml      | 1 +
- 1 file changed, 1 insertion(+)
+> This is more correct than Josef's patch [1], which makes the same auth
+> change but leaves the TLS cases open.
 
-diff --git a/Documentation/devicetree/bindings/arm/amlogic/amlogic,meson-gx-ao-secure.yaml b/Documentation/devicetree/bindings/arm/amlogic/amlogic,meson-gx-ao-secure.yaml
-index fa7c403c874a..4ae71511c6cd 100644
---- a/Documentation/devicetree/bindings/arm/amlogic/amlogic,meson-gx-ao-secure.yaml
-+++ b/Documentation/devicetree/bindings/arm/amlogic/amlogic,meson-gx-ao-secure.yaml
-@@ -34,6 +34,7 @@ properties:
-               - amlogic,a4-ao-secure
-               - amlogic,c3-ao-secure
-               - amlogic,s4-ao-secure
-+              - amlogic,sc2-ao-secure
-               - amlogic,s6-ao-secure
-               - amlogic,s7-ao-secure
-               - amlogic,s7d-ao-secure
+I had missed that one, thanks for the pointer.
 
--- 
-2.43.0
+> The last row matters without DH-HMAC-CHAP too: today any peer with a
+> PSK the port accepts can attach queues to another host's TLS
+> controller. Your check closes that as well; it may be worth a line in
+> the changelog.
 
+Agreed, I will add that.
 
+> Please don't hold v3 for Lee Seong Hyeon's series.
+
+Fair point. Unless Hannes or Keith prefer otherwise, I will send v3
+with the nvmet_setup_auth() change Sashiko asked for, without waiting
+for that series. Since v3 changes nvmet_alloc_ctrl(), I will leave
+your Tested-by off unless you retest it.
