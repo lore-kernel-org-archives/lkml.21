@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763410;
-	b=oVBETyDHb5OlL/i5zYcOWFgcGJWRNb5ybGMUnNRn9138KorcUoth3o0meBvB70bvrWc4
-	 FDLtrcur4B+OmT+BoZ0PB0xlfPNtptwANAV7zJIIdcb1c8KJOksqr2Oy2XHtgickDLcv1
-	 kTfLmE36wN7/qmWSuq2dC8s+Au5HUWiCoDI+M4+tCZty0pDsCkR4v3fbLlHOuECsDyzgp
-	 yQ/kYdvRAxmjPvHzrOHtgThPwdaoqbXCxSYegBBadKmuw8bRrA3co4zK2QUIRSrNKKQYX
-	 Nwfu5ZmtncdIXgpKdun+niyOi80myc/k3TqyyAScs1XxA1I30g7F4KvESBzU9+MEHvg==
+	t=1797763529;
+	b=dUXRc9h/pFpEdyekrim8w053TysZFA5VUaaMXz2BVFqsNZPoZ56hIksJ93bze5ckZsCe
+	 JyfVAdnU1nL7OEvxTU+LcisKd8f7OSreNdkg744EF8Dj8B36FmX8bzfXTm3IPOilynMG8
+	 B++Ww+DYq+zH+GmuKgXBhghe1VenyAyQV4SW7CM6zN2vLxlpQzKrk/udOXGxVJi4/8wT7
+	 JU7RYNcpHB3l7RHuy2ujlzZkLcZjZqDAs38zdWESVAHZ9PeLXuPTh+VNtnGMsnYitB9bN
+	 icco1yXg6IIB3Wgw03fTu97cqu1UKJdzgVOGbmv+L2XyMQCSzTDxUsxJguXApT2HTxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763410;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Pa98+n1FQC+QTa7BS4JRRHtfgBgxpTl6N4BLjYKzHVI=;
-	b=sgbxruOW7vEmI+99OVJOL3ZcrA+e6WQ+lKABu01EJQ7dBRWnVwkT7qK6lHMlQW7wserD
-	 PvlC8nD99BCAHolRP0UCkEEHj8NU3UeLaIhzpgY2VX1jGu/fQfoC7MnAah+6Ed2B6ZVqP
-	 r2W0pN8GAzA3oyZJYGYJBb7evt4s2vVNPsVknnnsLarTZTm27VL2D74Y6p8iXpCjSupRK
-	 QUWulA6rQzK5Yq20uSqk7tWjbsoBhWmh5Qn8IGAz9grYjro0XOAfetXNc9G3omtgFlLSz
-	 jppv+7k2px7Jhw20L2esuN3kXoiWegi2vlpInfUUJoqTSuueaa6o9BVddDw7rfrmVWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763529;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5iGINPA2pRlwdZ4uxk4vij5GM8BnwDX6U041w4xNXCg=;
+	b=4PjhyNrLDwWSSS4DTET8T64zy9+zX5zoA5y/x96PYoIoI2VWzEvww6hwxrkMB8E0BVVt
+	 Y7cQzuhwhwcQYju0EJKIUrZAbaqLrUWv06F9QBVAUC/Ddqju3j1kAFokoIuwpEjjeFd7T
+	 GfQK6elLTH1j6f/WuquRhykJ3e38G3QzrbGZ5EDb7+tEVcpUZ+VXHN7nJX3yhwSwFiJpa
+	 Rerp/Ad6umJj9F6GzGA4w+oRFDZrPgZjqDoDMf5428aoH/HS33v3jv0xjXVPr8FG+BaB7
+	 sOEyJAHzKqe1/vVWpn/t0jdPvwyCRzDI4GJrsaKoF3BUlUgaxqAXMzHJTGFCSAFjcMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j047+4vZ;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=1wt.eu;
+	spf=pass smtp.mailfrom=1wt.eu;
+	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ByLi09iy;
+	arc=none smtp.remote-ip=51.159.59.229
+Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83547606A31A;
-	Sun, 20 Dec 2026 10:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83547606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA81606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA81606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j047+4vZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797763410; x=1829299410;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Pa98+n1FQC+QTa7BS4JRRHtfgBgxpTl6N4BLjYKzHVI=;
-  b=j047+4vZ1L2AN7vbXSvQ8ZuVyEdZ/MNOmKnqxPn8ekx2gBS7kB8fYMM9
-   oj6SsxJEKG0UNd1RVrH8f9IhkUnxoeHbR9ybfnBT+tllZJrbQDVArr9iT
-   GQOOan5demYZYR9MxzboRk2cDOee5oAMze+yIdrQvHQEc2aNOXEbPButW
-   uMvgKw9VD3LDBbGUbeoC8idiOiMOIW/YsmHtBnYT6RyfDQ5lpp4fOICv8
-   A5IeozhFVIDtpb7Qpk44gE2C4kuSoGP0v95za8zpZOjJNOMZ0f9WK+st8
-   2G0lWIn4/sePXyP/jBuZY/zSX0qyG0CoZnMX5LhY7k8TPuJJgyyA3qmEb
-   A==;
-X-CSE-ConnectionGUID: gY8nYC0wS+WkuwMMJq97LQ==
-X-CSE-MsgGUID: HEMgg87ZTmS7tF1qoNqZaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6912592"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6912592"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:43:29 -0800
-X-CSE-ConnectionGUID: 1s/06AnkQDqZg/UojQuShA==
-X-CSE-MsgGUID: LLPPcemwTN62Qw2kYJoCZA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18576262"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:43:26 -0800
-Date: Sun, 20 Dec 2026 12:43:22 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: bruce.tsao@analog.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH v2 3/4] iio: dac: ad5758: build SPI frames in a byte
- buffer
-Message-ID: <ayexSl1JaJpjYd6s@ashevche-desk.local>
-References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
- <20261220-ad5413-upstream-v2-3-d4ec64d1431c@analog.com>
+	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ByLi09iy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
+	t=1797763525; bh=5iGINPA2pRlwdZ4uxk4vij5GM8BnwDX6U041w4xNXCg=;
+	h=From:Message-ID:From;
+	b=ByLi09iyFpy3ZXUOu8IG7ad0zfkmL918ybgyOewP87MCr2YD/X2fAyqbuVpv4/Ig5
+	 kRCzPcjUwdW9V1JnFcFgB1XyPO2pH9cDm4K3kxGOz4D23E+qp/ATNDq+4zRPJbANN0
+	 bJvTo2RwPLDSoO7GOnSpVcKb5axkjEjOl2+h4c3E=
+Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
+	by mta1.formilux.org (Postfix) with ESMTP id E54CBC06AB;
+	Sun, 20 Dec 2026 11:45:25 +0100 (CET)
+Date: Sun, 20 Dec 2026 11:45:25 +0100
+From: Willy Tarreau <w@1wt.eu>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6/6] selftests/nolibc/test_dirent: Close the directory on
+ all error paths
+Message-ID: <ayexxR5DfyTwjpyG@1wt.eu>
+References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
+ <20261219-nolibc-test-resource-leaks-v1-6-8152e297c9ab@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,67 +60,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261220-ad5413-upstream-v2-3-d4ec64d1431c@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261219-nolibc-test-resource-leaks-v1-6-8152e297c9ab@weissschuh.net>
 
-On Sun, Dec 20, 2026 at 01:20:07AM +0800, Bruce Tsao via B4 Relay wrote:
+Hi Thomas!
+
+On Sat, Dec 19, 2026 at 11:28:07PM +0100, Thomas Weiﬂschuh wrote:
+> Avoid leaking the DIR when the test fails.
 > 
-> The SPI frames are built as a native integer and converted with
-> cpu_to_be32() into a __be32 buffer. Build them in a u8 buffer instead:
-> the address byte, the 16-bit value with put_unaligned_be16() and the
-> last byte, which is 0 as long as the CRC is not used. Read the value
-> back with get_unaligned_be16().
+> Fixes: 665fa8dea90d ("tools/nolibc: add support for directory access")
+> Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
+> ---
+>  tools/testing/selftests/nolibc/nolibc-test.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
 > 
-> This prepares for devices that need a CRC over the first three bytes
-> of each frame.
-> 
-> The bytes sent to the AD5758 are unchanged. The only difference is for
-> a register read through debugfs with an address above 0xFFFF: the
-> excess bits used to be ORed into the command byte and are now dropped.
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index 2db25a62cd20..a75d56880606 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -832,8 +832,10 @@ static int test_dirent(void)
+>  	while (1) {
+>  		errno = 0;
+>  		ret = readdir_r(dir, &dirent, &result);
+> -		if (ret != 0)
+> +		if (ret != 0) {
+> +			closedir(dir);
+>  			return 1;
+> +		}
+>  		if (!result)
+>  			break;
+>  
+> @@ -843,8 +845,10 @@ static int test_dirent(void)
+>  			cmdline++;
+>  	}
+>  
+> -	if (errno)
+> +	if (errno) {
+> +		closedir(dir);
+>  		return 1;
+> +	}
+>  
+>  	ret = closedir(dir);
+>  	if (ret)
 
-...
+Similarly to the previous one, this one would benefit from a single exit
+point, something like the untested one below:
 
-> +static void ad5758_spi_fill_frame(u8 *frame, unsigned int addr,
-> +				  unsigned int val)
+--- a/tools/testing/selftests/nolibc/nolibc-test.c
++++ b/tools/testing/selftests/nolibc/nolibc-test.c
+@@ -826,17 +826,17 @@ static int test_dirent(void)
+ 	int comm = 0, cmdline = 0;
+ 	struct dirent dirent, *result;
+ 	DIR *dir;
+-	int ret;
++	int ret = 1;
+ 
+ 	dir = opendir("/proc/self");
+ 	if (!dir)
+-		return 1;
++		goto leave;
+ 
+ 	while (1) {
+ 		errno = 0;
+ 		ret = readdir_r(dir, &dirent, &result);
+ 		if (ret != 0)
+-			return 1;
++			goto leave;
+ 		if (!result)
+ 			break;
+ 
+@@ -847,16 +847,17 @@ static int test_dirent(void)
+ 	}
+ 
+ 	if (errno)
+-		return 1;
+-
+-	ret = closedir(dir);
+-	if (ret)
+-		return 1;
++		goto leave;
+ 
+ 	if (comm != 1 || cmdline != 1)
+-		return 1;
++		goto leave;
+ 
+-	return 0;
++	ret = 0;
++
++leave:
++	if (dir && closedir(dir) != 0)
++		ret = 1;
++	return ret;
+ }
+ 
+ int test_getcwd(void)
 
-Why val is not u16?
-
-static void ad5758_spi_fill_frame(u8 *frame, unsigned int addr, u16 val)
-
-> +{
-> +	frame[0] = AD5758_WR_FLAG_MSK(addr);
-> +	put_unaligned_be16(val, &frame[1]);
-> +	frame[3] = 0;
-> +}
-
-...
-
-> +	ad5758_spi_fill_frame(st->d8[0], AD5758_TWO_STAGE_READBACK_SELECT,
-> +			      addr);
-
-Put it on a single line, it's okay.
-
-> +	ad5758_spi_fill_frame(st->d8[1], AD5758_NOP, 0);
-
-...
-
->  	mask = (AD5758_WR_FLAG_MSK(AD5758_DIGITAL_DIAG_CONFIG) << 24) | 0x5C3A;
-> -	st->d32[0] = cpu_to_be32(mask);
-> +	put_unaligned_be32(mask, st->d8[0]);
-
-Looking at the above, I'm tending to switch this to two put_unaligned_be16().
-Or did I get the thing wrong and this is indeed a 32-bit value? In such a case
-the commit message is not fully correct / clear.
-
-> -	return spi_write(st->spi, &st->d32[0], 4);
-> +	return spi_write(st->spi, st->d8[0], sizeof(st->d8[0]));
->  }
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Willy
