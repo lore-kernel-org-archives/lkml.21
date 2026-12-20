@@ -1,53 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781684;
-	b=LZ4dGS8xCgIBUWnSw8xUfLZt6O6iGbewOJTSAccauPfVglBD+4ifpe1rwZa4znKHIfSp
-	 u2KcbDxZsDUvZkE/o2RgPd3pQQ3Vhx/jHAGGxDEoDfKZxw5dqAGFRui3mimQ8Rc8rzzs6
-	 D/WQudwG3ShaBAuSTdQUqzFgTAJ/mUJ1bgn1IRFdm9gnEsKknHNM4Zy45B1Xn7L4MWZEk
-	 hQpj/6vJcszq9DPkbQKB/ewY5S5lVFhK+qpZmaUn9foxQGBidFoCpjE0Bzf1rxMn+rbhd
-	 ijuZ3MUf726yAUAjEG4yCcDz5Aty/wkTKQvt5wKCefOCceL4yLpCmZWQvui5df8yruQ==
+	t=1797781711;
+	b=JiNQN3uyYp19FGulcXp9OuYPaZP+4jJgPOAuRD3Yl7Wbqya8xntYpUHs2mEBspZ5h1e8
+	 UPzOJetSgoRyBImIMactuPXeTRKf2Sbq077sadagKb+cJ0HRW4kpzdiZjwITguFKxXZkQ
+	 uywd1KP3Kxcg0E/yRC+I+EC8X1LAQK6tIk9xnjQm4QjAnZCWGs5OQaY7toc7IWKR1960n
+	 /8JV9bKtxt9VQ2F8Wm2PyT8ubma+TGpkv/VWoNHXzTAC9MzU8YrrxpC00uDNwyCjURNWE
+	 j9KtC8XTL6r+DZ0zaU5iOh3DntDlxEciRUxuh4zLl3hDNGsS4FHAzuKTsMkinjbq0bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781711;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AdPXafZAcSJntwZqBZ1808i7Ks+J60wphkbMCAxY4dQ=;
-	b=UP7QLw2EPrTgU+4lBevXJNQ+jupE+DM7DcwUpuV2sVoFpGNXMsoYK5Wo/0QQkI013713
-	 18N9op5kAST1GoJXbb2fBfX0cs5f+5BkBlW32n6x7bvJHa4m3mn7Rex+61UViQ7+79hLr
-	 mrSrR7yFfQ+VggPsL7zL30JP7wCQFtDNWQRvisKYSZuykpXkWX/51rG+uG1dZJ7SXha0G
-	 rRTzmPFtMpgIJzsFwrYWVcRuY/lxPp7NruU1JggsgEiYnrT/noUUoElotOopyx2lx4lCQ
-	 /7IxiEwj7MuI7A2JjQUuw/InqgpeZr+LG8PQLOmu4Nvq+ACkTtpRhOQdIyXlsphZShQ==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fLGMWE0SgrYczgnzF/QykyMEm1DgKgqgaGzxwNeGNoc=;
+	b=PKnZX73iu8I2ahV3oE2b6YAKUicP29UNwRuGhpu5TEc+3OScDuE6BccbhA7Iua4HZ/0k
+	 COBtEyI9eI8/2HC72LXudffy4kEykkp8BQC9QGvppmNRm7xQGd86vTlDxoxjpdPCH+bNI
+	 lRcKOLn8g9vF3UcNPpP2G+xfmFOULWdVMD12xxVqRooauSf8H62zoxBPUbrwWOySY3O53
+	 b6DicEw/rnZzDbiVP0W2DXBcxYZI07TQ9q5CkJr3z71/k7XJ30NYylgJNuQOimUpmBvwc
+	 kzsfJl1L07v7vqJfAo+OyROITBPVCUruMKfkrxbX/wzBDKhfG90D+IgWiaVwKG2SiJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqioUJpf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3QOErcq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7626D606A31A;
-	Sun, 20 Dec 2026 15:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87FA606A31A;
+	Sun, 20 Dec 2026 15:48:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqioUJpf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54851F000D9;
-	Sun, 20 Dec 2026 15:48:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797781684;
-	bh=AdPXafZAcSJntwZqBZ1808i7Ks+J60wphkbMCAxY4dQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YqioUJpfZlLS6rKOVnE6tZN3HvIIZYa65LCM+n7ifSd5ogI2mlM99OXpFCO6zFhrb
-	 +crBq5aYNNzfHkKb6SZSpgxtlM+BbjZj6QHXd8WvWb2QQtLnzpoySuX02jQnO5yrVj
-	 Jzmc7NJG5MBEo0F5qjIkOPEc4tLGgrjIcWGl6VJI=
-Date: Sun, 20 Dec 2026 16:47:16 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Athanasius <link@miggy.org>
-Cc: linux-kernel <linux-kernel@vger.kernel.org>, stable@vger.kernel.org,
-	Eric Dumazet <edumazet@google.com>
-Subject: Re: 6.18.69 - ICMP ping often not working
-Message-ID: <2026122049-raven-hurling-c660@gregkh>
-References: <ayfMlkuF8_AEwBTu@fysh.org>
- <ayfTFa3GoLvawX9Q@fysh.org>
- <ayfmTFw25UJr8kmh@fysh.org>
- <2026122023-backward-repent-c736@gregkh>
- <ayf0z1B098KjhKep@fysh.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3QOErcq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E74B1F000D9;
+	Sun, 20 Dec 2026 15:48:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797781711;
+	bh=fLGMWE0SgrYczgnzF/QykyMEm1DgKgqgaGzxwNeGNoc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=c3QOErcqUNyX5HzL/CFRej1Mn+NJ3xj4Uxl2UWBdG4JyKI+l9yOQpGbrjKw0HqsFZ
+	 OLr+vinkusofYP0FAS5mFT5OyHTiHKICmgNkI8JS9QFatVu5XUQKmmJ7vVOyRGLS3g
+	 T0Ak+/UAMbAGt3T89oGI8qh9799y9Awju0kh2bKBBMjRoG1Q/f/koVUf7cxwxvRXvh
+	 3Qzr1ofD9FGGTQ5dNHHXez+2LcC+9IY/zxur8V/K6kk9upuq+E6dpJFukJhEjTRWOr
+	 nZo3/t0E1TcGHWhO5MTWgKFf4PfabK4+Q9Cf3fTd8rHTBJoftNRR2S/A9iiwM5cJj2
+	 haW+0C5D2PebQ==
+Date: Sun, 20 Dec 2026 15:48:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 09/21] iio: adc: ad4170-4: Fix lock order inversion
+ with IIO direct mode
+Message-ID: <20261220154820.0597cc28@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-9-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-9-8c0cc98464b5@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,56 +68,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayf0z1B098KjhKep@fysh.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 03:31:27PM +0000, Athanasius wrote:
-> On Sun, Dec 20, 2026 at 04:25:58PM +0100, Greg KH wrote:
-> > On Sun, Dec 20, 2026 at 02:29:32PM +0000, Athanasius wrote:
-> > > On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
-> > > > On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
-> > > > >   I'm not currently subscribed to either list, so please CC.
-> > > > > 
-> > > > >   I rebooted a KVM host and its guests to 6.18.69 this morning.
-> > > > > 
-> > > > >   icinga2, running in one of the guests started complaining it couldn't
-> > > > > ping various hosts, both remote and local.   Initially this appeared to
-> > > > > only affect ICMPv6, but then IPv4 as also affected.
-> > > > 
-> > > >   Initial testing with 6.18.68 shows the problem is not present.
-> > > 
-> > >   Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
-> > > 
-> > >   NB: Sometimes I got a *single* icmpv6 reply come through at the start
-> > > of a ping then nothing more.  Also, the VM I used to quickly smoke test
-> > > each bisection (because it's none user facing) occasionally couldn't
-> > > ping an RFC 1918 IPv4 address *on itself*.
-> > > 
-> > >   I'm going to run up a modified 6.18.69 without the above patch now to
-> > > double-check.
-> > 
-> > If you could verify that a revert of this fixes the issue, please let us
-> > know.
-> > 
-> > I swore I saw another report of this, but can't find it anywhere...
+On Fri, 18 Dec 2026 16:10:29 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
+
+> ad4170_read_raw() and ad4170_set_filter_type() take st->lock before
+> claiming direct mode, while ad4170_write_raw() and the IIO core claim
+> the mode lock first and then take st->lock. A raw read or filter_type
+> write racing with a sampling_frequency, calibbias or calibscale write
+> can deadlock, each holding one of the two locks.
 > 
->   Yes, reverting:
+> Claim direct mode before taking st->lock in both functions.
 > 
-> 	613a9d413557bbd88e6d0e8895c9a33a2f256e25 (dependency of)
-> 	71b18200f1937d4f69c3a4b17466fe5fb5b12f58
-> 
-> has resulted in a working kernel.
-
-
-Odd git ids, don't know where they came from, but I can get the right
-ones...
-
->   Presumably something about this change affects virtio network devices,
-> not just tun.  One of the VMs has some tun devices, but it's not the one
-> I originally saw the issue on.
-
-ok, let me do some reverts and push out an update, thanks for the
-report.
-
-greg k-h
+> Fixes: 5731f2a06c0f ("iio: adc: Add basic support for AD4170-4")
+> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Applied.
