@@ -1,64 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787511;
-	b=xjAd1Rwzczj1Fl8Ul6s0pscNx/uXOXYZB5Zm97NjCZYFY+nmzpEqgMzq7UWUpa3del5C
-	 k99mrDK9U+tgJod3z/CMZ4ArkPBkXYa3NEmM5ZMt5pbRybCbX9RRUD8zpczDEShBuM5Ib
-	 9L3pqVeIWGLddMsFBhtbyrOL8FOO848cU3qM6ZCWQXcmEFc0cvUSUHYa4f8SMDZ9uqHPn
-	 gCB0GHzHSS6Sv+leZ+ynUWePIxDw77FIfriRbbzNS3+v4CngoojrBOfifLYGw5pHxObf6
-	 WJOQ1BL9kSb6w1bpJpLaFUjMetWqFE2nChLsmVQrLaiO+r9zvDAgt9vFb5u7VxKGJvQ==
+	t=1797787574;
+	b=SHK4KCCK6mAsDmNNbg+JaQeqjsbKsXMyGmsCzoNJKNKseSU6AnhzekaKOFco549TlU1S
+	 wxdyGyXWb1hs1+yuGAlDD3SP8nPoGsVxXOTVJGkDrfpPAfsOJFAj74FThk98eJdegUC+U
+	 vfCY5aH0zmeHOxXZMyx85LJ5GG6FzIcc41ni/hyQay+DjdBdxRCyIwXDJVFBXAcceEKkN
+	 Z2BwkjS4kJnl5IK4+PsofmHwOiT0i/4jtVpkwRhCVulnGg1IOmxjdOFMkabfH88TWeXhx
+	 Y9UcZp7EJ6pWWs9AMBbOzGe6frAdGnePs1HkWzNDSQAs3D9iyegvB2iex6xVsn1qUnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787511;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=jRagS0pPMqoINRNAUEDRM/YGlzEkaUmddxO5UnA+IDw=;
-	b=bJVODfPkl9/63whNtN1fBx7VeTO9YjLQoPrwJtk0094E1PwcV73mxM2AYX4xCn/u7ldD
-	 cj3Df9i2Qul4SJXOnLgcg3vvQVECrd9BFQrx8tjA1ETbvYO/yNeiuAq+G5yDisQkujafm
-	 RCjrcZ6Pvm7966YP6P7K60VdjzRds8cDHq6CnZBscJoXRV9AXZOGZc8fdX55LO0k7SP+B
-	 +08P/LRl9XSkv5wwQ+JFXCrlk7L93P4WIHU7quIL3jIfakm0riDLMSyvNZ/b+BtMAB31P
-	 nw/IgxfjRaig2HUEqS1EeUn1jcRGTrqR0yUz0IG+XYpOyiXz6s+gzO4f8xLr58y7KsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787574;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
+	b=DyKN7kjHikiwolOEfHuAPrk40YKXCqopAD98u+HGnefPIQ1fRZ8q0fZhfqfVDxvzFC5V
+	 0WdIx0pugNN5RD1JLinWOu+OjPSE07R9v323+FtjFLKMt7zmdvuJQe8SSPTz7ABmGa/Bn
+	 2GnX9PLECgjWS0H8Z055ildx1PLx6EGtb0Phs7nLAxLbMEuPpdvotHoBwQZg6m+Dby/pg
+	 NwwL7RuVuYhaVHqrWymo7g7mPYG6XxYW5lVGLq9A6zIXc8+Z5ZTe5hQU/HkNmRdFMneod
+	 B3G7KxM1cL/M129UbutX+pAkhWWTIYcqhh0QUJVu4GyGYLdj0CPlVKQHtt5nBwADmJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igH8peUA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=c5CAaFti;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3F2606A31A;
-	Sun, 20 Dec 2026 17:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92B8606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E92B8606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igH8peUA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A781F000D9;
-	Sun, 20 Dec 2026 17:25:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787511;
-	bh=jRagS0pPMqoINRNAUEDRM/YGlzEkaUmddxO5UnA+IDw=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=igH8peUAbmKzNxm21UpnKMrkSJIn38jg1dChOGrNr768HadCkAdf/TgCgkaqrWQHZ
-	 ayaK8pJVXNerFN5LUJiEseS6yIv3RFPVsYay1FI9TXDs5jyih54IX24NIFbV2MRDFy
-	 G/eZYgdtAuBBrdckfxxnvrcBA2KkGqB5QUJHzKOfFdEtL1/Zk/PdfqJLPWLepDMlgS
-	 XYlA2MwHG4G8CHzg2nJLoD6xJoJ4/BbmQKq8p2TMqxCSWdVSCeoaYFib8xhR6f//0P
-	 I3pBDzNdJmIVVLsgKNNHeN/6jGX5oIr3l5CEWEWK57DbngFbvBs8xaUce+bej4AH+v
-	 WjAu/p8iYvsWQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FEDB3AA9434;
-	Sun, 20 Dec 2026 17:25:11 +0000 (UTC)
-Subject: Re: [GIT PULL] SPI fixes for v7.4-rc7
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261220122900.E219839939DB@traversing.sirena.org.uk>
-References: <20261220122900.E219839939DB@traversing.sirena.org.uk>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261220122900.E219839939DB@traversing.sirena.org.uk>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git tags/spi-fix-v7.4-rc7
-X-PR-Tracked-Commit-Id: 2b28314c89e8313efe515babcfa437dc804809bd
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 6c58cd2aeea3541b5ef5725224c77671cdc4ea1a
-Message-Id: <179778751014.2870477.5825742506172254407.pr-tracker-bot@kernel.org>
-Date: Sun, 20 Dec 2026 17:25:10 +0000
-To: Mark Brown <broonie@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=c5CAaFti
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso30295755e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:26:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797787571; x=1798392371; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
+        b=c5CAaFtiokWUhNe513KIt2t6o0NyyzYlOnZZvFQcxa6rmgQ36yhRXa0rJxMRpbXbBE
+         UopHhOesW6M623mYAP62TykNOQBgttCmsR5c9wRJ7dThNWGo4kdUzuc1KlK3pnec9NNR
+         ZuZ4V60QlpgXZb4tniAYNp8EpZkx/sBhqVbXQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797787571; x=1798392371;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=up1PMOgyDUMHeuB623G7OVqM2nF3/X/foMoWS4eiY/s=;
+        b=wxAGgxBJNZcTJGnIs2WZB7bs0Z3m13oJosRT+0ckr9Fb7mpjJNQZA/UrEXBaC+Tx22
+         oR7NCHraqvvu9R/B9Iwo+Jt8F1Gma7QuowGJoPHxryc7HKF7ncuStIGNzFQggAn12Vbn
+         EMPoVypn84R24pSfWdP+HJchVuDV6IgO/9brdqkBjfjlNql6gFMHECqxVb0wDtdzg1t5
+         0Y2NhguBT1x3aUz/djqJQz7fotrXc5wLar9mU/55+z8QwkKXfMzlmDnVyYKxnNw6q3Kq
+         swoGMIQrnWoiJQDLxNZTm/BLTCEkQGEKQRxcpaGINWLt6h3zkY965SQG8vFIEGJYuazj
+         iBNw==
+X-Forwarded-Encrypted: i=1; AL+hErFuTIt8Brpb7iHtu90fHqwUkgbskQA69bXc2TApr0djKsaXX2e7D/obDtbmJ+U69nng0Bix4V1BE7g/O1U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhY6EMJqeNFJAeqRP8DlUoHIZifei+1UlPSMf4Y4jPrfnnF3Ah
+	0C0mLF4J4Dkn+N0vfAdTtmcfoPnUwJaxnK9zDPYMzQ6DLKXejyUQNdYSI3S5lDDBQQc=
+X-Gm-Gg: AZFdTZf/eOszq0SquR+SC+GB1AXt2o7nhoC2c5S/4BZBgWGkBSjiizwyuOpL8zomKk2
+	lciL/QEnXnPK4/qQjhuFmOBSBAnISnbGuJZtUHkmXuu6Y0Xi//CfRGH5VBV/MobBGP1xDEHNtnS
+	o6jI2GxAwQxxXrHRFx+j3tGPglHYFi5xw4qFTY6504MMWhReYHArfLKZFHOQQ3InnCvWhx7jsJ8
+	g9BGgEGzO/JmjHKNCTDI04O+tdaB77Qq86ubwXVuUVMztjJBbZIu3YJ6d2E1Clnt323yyN66d2D
+	LirRVohflquww3Z3+8HEHs2O048ZBIBEwQzQvAf8owBYrB6sw1t2AEJ7NilkoCcyDLkJhdsXtpa
+	utNcoxJOQPHrkREm1iWQj0Z0sIv7uBEmvnSDwL2w2V5bUwzxIZKmB4kFUx62f7kxdSvtbIvQN2Q
+	g92zJq06HO9zT6fAw8OuufWtbFc6lQ3ROj8uzGLNj55dcgcY9OaLozebdIGa1tbgs1PwZLnmUb6
+	oABhhY6ZWKHc+pCkBt4AvYGHTgpdllO4IBtUkM3yuZTkdUUBYqOQGAcLby3h/RSfhy4UPhpPxyo
+	b/2H0kybppxqm913MJwoSQ2Fk8e0ChsVZQveSfDCzjsPdvaet8HZ5UDdp38mBF6zjL7Wc6F8WZn
+	03lhMkVFo1sQG8vHdh+uMgoRwoVz3cU5qjVgbTo+JvF4gnvPmU8Z5H+frBMxV9DT1OLcmhGucxV
+	Kpk2g/nUzIHHVzfv7T8qvinFBsAk5KZ1DosMEdXZaRc0ZVi7OA5HLDDlZLTy+c4gEdHfVPsTOPo
+	pmUgC9NufVluNGdzs8JfyoQun6HqXgWgXtbF4GxM0E=
+X-Received: by 2002:a05:600c:8b11:b0:4bd:c003:33a4 with SMTP id 5b1f17b1804b1-4bdc003355amr30266885e9.1.1797787571260;
+        Sun, 20 Dec 2026 09:26:11 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm11525492f8f.53.2026.12.20.09.26.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:26:10 -0800 (PST)
+Date: Sun, 20 Dec 2026 09:26:08 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, Paul Moore <paul@paul-moore.com>,
+	audit@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	Chris Mason <mason@kernel.org>, Willy Tarreau <w@1wt.eu>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
+Subject: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
+Message-ID: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +101,460 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-The pull request you sent on Sun, 20 Dec 2026 12:26:47 +0000:
+get_cmdline() and /proc/pid/cmdline each have their own code with its
+own nuances, despite largely doing the same job.
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git tags/spi-fix-v7.4-rc7
+Unfortunately this has caused some divergences over the years. For
+example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
+in 2018, but get_cmdline() didn't catch up to that until recently. The
+two have also come to disagree about tasks that overwrite their
+arguments, as setproctitle() does.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/6c58cd2aeea3541b5ef5725224c77671cdc4ea1a
+In terms of archaeology, commit 21a6457a79a0 ("proc: Update get
+proc_pid_cmdline() to use mm.h helpers") made /proc call get_cmdline(),
+but get_cmdline() can only fill one buffer from the start of the
+arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE limit of
+/proc/$PID/cmdline") gave /proc a reader of its own.
 
-Thank you!
+Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
+iov_iter instead of a user buffer. /proc/pid/cmdline itself doesn't
+change.
 
+Here is a list of get_cmdline() changes made to match it up with /proc:
+
+- Before it would treat a task as having used setproctitle() when the
+  last byte it read wasn't NUL if the arguments were shorter than the
+  buffer. Now it looks at the last byte of the arguments as /proc does.
+- Before it would append the environment to a title wherever the
+  environment was. Now it only reads on if the environment starts
+  immediately after the arguments.
+- Before it would leave the NUL out of the length it returned for a
+  title. Now it counts the NUL, as it always has for ordinary arguments.
+  Both of its callers trim trailing NULs.
+- Before it would look the mm up again in access_process_vm(), so an
+  exec in between could perhaps have it read the new mm at the old
+  addresses. Now it uses one mm throughout.
+- Before it would read the arguments once exec had set arg_end. Now it
+  waits for env_end as /proc does.
+- Before it would truncate the argument length to 32 bits, now it does
+  not.
+
+get_cmdline() also reads through a bounce page now as /proc does, and
+returns 0 if it can't allocate one. Both of its callers allocate with
+GFP_KERNEL right before they call it so that seems fine.
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+v2 at https://lore.kernel.org/r/4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name
+
+v3:
+
+- Send independently since the other two were merged
+- More comprehensively list the changes (David)
+
+This is based on mm/core's for-next, since it needs "mm/util: don't let
+get_cmdline() stall on file-backed arguments" and "mm/util: drop
+FOLL_FORCE from get_cmdline()" from core-7.5.misc, which mainline doesn't
+have yet.
+
+ fs/proc/base.c     | 133 ++--------------------------------
+ include/linux/mm.h |   3 +
+ mm/util.c          | 173 ++++++++++++++++++++++++++++++++++++---------
+ 3 files changed, 145 insertions(+), 164 deletions(-)
+
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index 7685660c3624..eb1adc0ec8a4 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -49,6 +49,7 @@
+  */
+ 
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
+ 
+ #include <linux/errno.h>
+ #include <linux/time.h>
+@@ -239,145 +240,19 @@ static int proc_root_link(struct dentry *dentry, struct path *path,
+ 	return get_task_root(task, path);
+ }
+ 
+-/*
+- * If the user used setproctitle(), we just get the string from
+- * user space at arg_start, and limit it to a maximum of one page.
+- */
+-static ssize_t get_mm_proctitle(struct mm_struct *mm, char __user *buf,
+-				size_t count, unsigned long pos,
+-				unsigned long arg_start)
+-{
+-	char *page;
+-	int ret, got;
+-
+-	if (pos >= PAGE_SIZE)
+-		return 0;
+-
+-	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
+-	if (!page)
+-		return -ENOMEM;
+-
+-	ret = 0;
+-	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
+-	if (got > 0) {
+-		int len = strnlen(page, got);
+-
+-		/* Include the NUL character if it was found */
+-		if (len < got)
+-			len++;
+-
+-		if (len > pos) {
+-			len -= pos;
+-			if (len > count)
+-				len = count;
+-			len -= copy_to_user(buf, page+pos, len);
+-			if (!len)
+-				len = -EFAULT;
+-			ret = len;
+-		}
+-	}
+-	kfree(page);
+-	return ret;
+-}
+-
+-static ssize_t get_mm_cmdline(struct mm_struct *mm, char __user *buf,
+-			      size_t count, loff_t *ppos)
+-{
+-	unsigned long arg_start, arg_end, env_start, env_end;
+-	unsigned long pos, len;
+-	char *page, c;
+-
+-	/* Check if process spawned far enough to have cmdline. */
+-	if (!mm->env_end)
+-		return 0;
+-
+-	spin_lock(&mm->arg_lock);
+-	arg_start = mm->arg_start;
+-	arg_end = mm->arg_end;
+-	env_start = mm->env_start;
+-	env_end = mm->env_end;
+-	spin_unlock(&mm->arg_lock);
+-
+-	if (arg_start >= arg_end)
+-		return 0;
+-
+-	/*
+-	 * We allow setproctitle() to overwrite the argument
+-	 * strings, and overflow past the original end. But
+-	 * only when it overflows into the environment area.
+-	 */
+-	if (env_start != arg_end || env_end < env_start)
+-		env_start = env_end = arg_end;
+-	len = env_end - arg_start;
+-
+-	/* We're not going to care if "*ppos" has high bits set */
+-	pos = *ppos;
+-	if (pos >= len)
+-		return 0;
+-	if (count > len - pos)
+-		count = len - pos;
+-	if (!count)
+-		return 0;
+-
+-	/*
+-	 * Magical special case: if the argv[] end byte is not
+-	 * zero, the user has overwritten it with setproctitle(3).
+-	 *
+-	 * Possible future enhancement: do this only once when
+-	 * pos is 0, and set a flag in the 'struct file'.
+-	 */
+-	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
+-		return get_mm_proctitle(mm, buf, count, pos, arg_start);
+-
+-	/*
+-	 * For the non-setproctitle() case we limit things strictly
+-	 * to the [arg_start, arg_end[ range.
+-	 */
+-	pos += arg_start;
+-	if (pos < arg_start || pos >= arg_end)
+-		return 0;
+-	if (count > arg_end - pos)
+-		count = arg_end - pos;
+-
+-	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
+-	if (!page)
+-		return -ENOMEM;
+-
+-	len = 0;
+-	while (count) {
+-		int got;
+-		size_t size = min_t(size_t, PAGE_SIZE, count);
+-
+-		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
+-		if (got <= 0)
+-			break;
+-		got -= copy_to_user(buf, page, got);
+-		if (unlikely(!got)) {
+-			if (!len)
+-				len = -EFAULT;
+-			break;
+-		}
+-		pos += got;
+-		buf += got;
+-		len += got;
+-		count -= got;
+-	}
+-
+-	kfree(page);
+-	return len;
+-}
+-
+ static ssize_t get_task_cmdline(struct task_struct *tsk, char __user *buf,
+ 				size_t count, loff_t *pos)
+ {
+ 	struct mm_struct *mm;
++	struct iov_iter to;
+ 	ssize_t ret;
+ 
+ 	mm = get_task_mm(tsk);
+ 	if (!mm)
+ 		return 0;
+ 
+-	ret = get_mm_cmdline(mm, buf, count, pos);
++	iov_iter_ubuf(&to, ITER_DEST, buf, count);
++	ret = get_mm_cmdline(mm, &to, *pos);
+ 	mmput(mm);
+ 	return ret;
+ }
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 3826e51b1bc5..74a4d6123d02 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3621,6 +3621,9 @@ bool folio_mark_dirty_lock(struct folio *folio);
+ bool set_page_dirty(struct page *page);
+ int set_page_dirty_lock(struct page *page);
+ 
++struct iov_iter;
++ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
++		       unsigned long pos);
+ int get_cmdline(struct task_struct *task, char *buffer, int buflen);
+ 
+ /*
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fb..61f68cc2a7d5 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -28,6 +28,7 @@
+ #include <linux/page_idle.h>
+ 
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
+ 
+ #include <kunit/visibility.h>
+ 
+@@ -1015,26 +1016,65 @@ error:
+ 	return -ENOMEM;
+ }
+ 
++static ssize_t get_mm_proctitle(struct mm_struct *mm, struct iov_iter *to,
++				size_t count, unsigned long pos,
++				unsigned long arg_start)
++{
++	char *page;
++	int ret, got;
++
++	if (pos >= PAGE_SIZE)
++		return 0;
++
++	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
++	if (!page)
++		return -ENOMEM;
++
++	ret = 0;
++	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
++	if (got > 0) {
++		int len = strnlen(page, got);
++
++		if (len < got)
++			len++;
++
++		if (len > pos) {
++			len -= pos;
++			if (len > count)
++				len = count;
++			len = copy_to_iter(page + pos, len, to);
++			if (!len)
++				len = -EFAULT;
++			ret = len;
++		}
++	}
++	kfree(page);
++	return ret;
++}
++
+ /**
+- * get_cmdline() - copy the cmdline value to a buffer.
+- * @task:     the task whose cmdline value to copy.
+- * @buffer:   the buffer to copy to.
+- * @buflen:   the length of the buffer. Larger cmdline values are truncated
+- *            to this length.
++ * get_mm_cmdline() - read the command line of an mm.
++ * @mm:  the mm whose command line to read.
++ * @to:  where to copy it to.
++ * @pos: the offset in the command line to start reading at.
+  *
+- * Return: the size of the cmdline field copied. Note that the copy does
+- * not guarantee an ending NULL byte.
++ * This is what /proc/pid/cmdline shows. The caller must hold an mm_users
++ * reference on @mm, as from get_task_mm().
++ *
++ * Return: the number of bytes copied, 0 at the end of the command line,
++ * or a negative error code if nothing was copied.
+  */
+-int get_cmdline(struct task_struct *task, char *buffer, int buflen)
++ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
++		       unsigned long pos)
+ {
+-	int res = 0;
+-	unsigned int len;
+-	struct mm_struct *mm = get_task_mm(task);
+ 	unsigned long arg_start, arg_end, env_start, env_end;
+-	if (!mm)
+-		goto out;
+-	if (!mm->arg_end)
+-		goto out_mm;	/* Shh! No looking before we're done */
++	size_t count = iov_iter_count(to);
++	unsigned long len;
++	char *page, c;
++
++	/* Check if process spawned far enough to have cmdline. */
++	if (!mm->env_end)
++		return 0;
+ 
+ 	spin_lock(&mm->arg_lock);
+ 	arg_start = mm->arg_start;
+@@ -1043,34 +1083,97 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
+ 	env_end = mm->env_end;
+ 	spin_unlock(&mm->arg_lock);
+ 
+-	len = arg_end - arg_start;
++	if (arg_start >= arg_end)
++		return 0;
+ 
+-	if (len > buflen)
+-		len = buflen;
++	/*
++	 * We allow setproctitle() to overwrite the argument
++	 * strings, and overflow past the original end. But
++	 * only when it overflows into the environment area.
++	 */
++	if (env_start != arg_end || env_end < env_start)
++		env_start = env_end = arg_end;
++	len = env_end - arg_start;
+ 
+-	res = access_process_vm(task, arg_start, buffer, len, FOLL_ANON);
++	if (pos >= len)
++		return 0;
++	if (count > len - pos)
++		count = len - pos;
++	if (!count)
++		return 0;
+ 
+ 	/*
+-	 * If the nul at the end of args has been overwritten, then
+-	 * assume application is using setproctitle(3).
++	 * Magical special case: if the argv[] end byte is not
++	 * zero, the user has overwritten it with setproctitle(3).
+ 	 */
+-	if (res > 0 && buffer[res-1] != '\0' && len < buflen) {
+-		len = strnlen(buffer, res);
+-		if (len < res) {
+-			res = len;
+-		} else {
+-			len = env_end - env_start;
+-			if (len > buflen - res)
+-				len = buflen - res;
+-			res += access_process_vm(task, env_start,
+-						 buffer + res, len, FOLL_ANON);
+-			res = strnlen(buffer, res);
++	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
++		return get_mm_proctitle(mm, to, count, pos, arg_start);
++
++	/*
++	 * For the non-setproctitle() case we limit things strictly
++	 * to the [arg_start, arg_end[ range.
++	 */
++	pos += arg_start;
++	if (pos < arg_start || pos >= arg_end)
++		return 0;
++	if (count > arg_end - pos)
++		count = arg_end - pos;
++
++	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
++	if (!page)
++		return -ENOMEM;
++
++	len = 0;
++	while (count) {
++		int got;
++		size_t size = min_t(size_t, PAGE_SIZE, count);
++
++		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
++		if (got <= 0)
++			break;
++		got = copy_to_iter(page, got, to);
++		if (unlikely(!got)) {
++			if (!len)
++				len = -EFAULT;
++			break;
+ 		}
++		pos += got;
++		len += got;
++		count -= got;
+ 	}
+-out_mm:
++
++	kfree(page);
++	return len;
++}
++
++/**
++ * get_cmdline() - copy the cmdline value to a buffer.
++ * @task:     the task whose cmdline value to copy.
++ * @buffer:   the buffer to copy to.
++ * @buflen:   the length of the buffer. Larger cmdline values are truncated
++ *            to this length.
++ *
++ * This copies the start of what /proc/pid/cmdline shows for @task.
++ *
++ * Return: the size of the cmdline field copied. Note that the copy does
++ * not guarantee an ending NULL byte.
++ */
++int get_cmdline(struct task_struct *task, char *buffer, int buflen)
++{
++	struct kvec kvec = { .iov_base = buffer, .iov_len = buflen };
++	struct mm_struct *mm;
++	struct iov_iter to;
++	ssize_t res;
++
++	mm = get_task_mm(task);
++	if (!mm)
++		return 0;
++
++	iov_iter_kvec(&to, ITER_DEST, &kvec, 1, buflen);
++	res = get_mm_cmdline(mm, &to, 0);
+ 	mmput(mm);
+-out:
+-	return res;
++
++	return res > 0 ? res : 0;
+ }
+ 
+ /**
+
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.56.1
+
