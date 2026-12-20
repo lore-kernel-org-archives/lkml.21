@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797731132;
-	b=lLDYiaBGwlbILMq1z02FQfn+8DIBl3/QMCQgbh7ZuiivzgFa6zQzPsfGkH206wBefePe
-	 IYf2e/RYhrUdjeLO3WbH5mP7H5CDA4nALYNl/jrI+odqwcfBP0t4Za14I7Xw1ME7E7mqg
-	 BJprFGP6sOlSOKjP0CLKscmd100qJ7uO8ZYNe7qEo+GlOkMj/oYio9FxIT5M6emr5Zz+i
-	 31LegEv+689y00TYW+C/1moWEirzzszFpR8OnVk3ynEzQAaO65Rw0+6xydrDUea+8magy
-	 bhw+Lu6usGEX/bU0VqxjpMqRoEYdppkGFJLgHp85c9V1WS/YtAWPnnrn85DwPVzvwrg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797731242;
+	b=vcX17cxqLTxX9ZBUrkDFx0Dh2hG/CYuxVatsh7BEI253OfWhAQE3ZwhZEPbYzmOSSqAR
+	 9loEAjmZYoCLZjs/9hpP4Su6NARgkIokIiAbcFiJ0Wstdow4i90UkDpn220vvMmLZIEi4
+	 sjxsM/I41v3erQzAePWazIJj+byPIsDPlKUjWvOIGTU0jEwxHnUW+MrpAt7/7oNrnl9uW
+	 iD1r5z3FY6bfHmbi2ACAJwlnwtSKt1kAzJ8fXZbNC9Eq88QST0JVOq5LtDdfxmnoNR9UR
+	 znKu7S5hIjd0zWhauNW+FuX3Bmh3eG8zDEKet/e8s2zulnF1o648nCXczDgphLnQA6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797731132;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MzFugvXwL4KzJsm+iCUzmaXnnZs0QjSnwkBZUOzLxEc=;
-	b=3+9zDboq/U6jZzyvgwjtZYnf9ZsaHSF/e2jJnRn4q90J2jFtNdDJrkmdP0kJCDz/dt8X
-	 Nczlbh/V/Nwo8pI6CaqF7UzxGrVD1A5WBijUDjFlOXEcuVkCy2sHZFe9XIT9LImsTY1vx
-	 4Qn2O406WwQNtJgNEKsbkahvWqettbwePjCA5kOgHhhRKgoi+23pR3z2WujRDl1dqcont
-	 OPbGOBLzL2jsM0ZawAPKkQwLXV5lddoQddm4v1m17xhUozgF2am5fB8/LfNNjY4B2K5zx
-	 seB4yhHObjZq5UA4dD+CEM8IDsaw1lZvezFA5pluk7zU+W4tJaq3zx6hJbZQ2GS4W4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797731242;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7W0kOG6p3S0ftZasLOkTj13s8NWS6cuSHIEXfzhzw5Q=;
+	b=Korg3lvVRbWzTkwrgX7XuHY8rcae5s8tEZSq346GRsqaFHszbkBzgV1xa449yK5IIjC4
+	 8rj39MV/XA8QY5ZrGLQPk2q0K4kVcRofQAmxo+lQd1QvT6InViB+XogN9K2VnzANiQulM
+	 4pIMAsApaYJ5VFVdTqwPORCUSWAuNbxezfSvUarlXHEvUFYICj1k70/CS4W+uAqE5o303
+	 8RvSOm+hxyGnKHsefRAa7/7WTdEsnsvEqWCM6WQehAKr2hi9BE1uvmRd978RuTXa7W5m7
+	 cBzIgKWRgM8OxMwPadFc6Q8SY5Sa+2cluaR1L6Vmoz1XLeGDFYw9CI5FQeM7EpUeynw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwSZY6Hs;
-	arc=fail smtp.remote-ip=74.125.224.139
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EIKlqXV+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF78606A32F;
+	Sun, 20 Dec 2026 01:47:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EIKlqXV+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797731241;
+	b=fBiwRPLDNMIEHxSuqW9yCaHgFeqmxlbwYFWeiI9h2hXaUjhKVw1beT6Y1zSoH2sKObPq
+	 qz61x1MpneCZJbIS/QF2nqdNc16HOUI56Kp7AbHd24ry5ZlhVQl/FADMltUS3ZtniiJ4I
+	 Oj5efW+bMPlbO3DT65nhh46IQtkt5FbNnrA3CHP/uz9pG5jcuasLsZClqFCYkHbMouY5Z
+	 jbFt0pdaBV09DASpWAq6i5oO29hyTO7/DSlek54QEBzt+ZkvD/tj3NT4f2Hl+WQZ/n5w5
+	 rjqlXDdDwQv9DC9pBXc2QiqjvozOdSTv+XDz3jnfywISwroR3/nSrsdl7REf6KY6Svg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797731241;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7W0kOG6p3S0ftZasLOkTj13s8NWS6cuSHIEXfzhzw5Q=;
+	b=szc4pbhfg+lmgKuPEFQCgLIwvFaOQ6Omvi0ay6RoBe3VntK8DqemfysWg/ClK2xXM9FW
+	 RfN/yGziQxOLV145t9YomRFEWYmlk5bG6TxjzNAciIm7hDYH19RDsezEAbO82SxEAIFwu
+	 wNbkZ+urPo2UluG3kXzcJqfNnh/UYSs8qYrmsLHI65cMCiAHo9JuZ17gOKQ5BmxOL4L+G
+	 XVxIIQU42KFvpvDtV6urZdGjkaxNjrvmef1R2uVDU80BqRnpXJVMRlwAtq5H3DWuzqUW+
+	 5l4yP3IKhofhQ3tB2H9Slb71FMZsRUWZL0QkFwyglGagy8l50JTrqQeyvajgyrL4eKQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9A7606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 01:45:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C9A7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwSZY6Hs
-Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-681dae74a85so343651d50.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:45:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797731131; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xa66twf+yHuvJg/R/vDJdyX0L9l+p/oDq1cTj4YeTNa4BFJ4SS+JzRsnDTl1HxFXU0
-         lusjtAeEKfVttWC9LEZUN7PSb0tj8i2l2pC7UafQJfsCCljk7j4UWN6taDx10fLSTfQc
-         9aVgw2fFE76KUx8aQRAOMEviHJEq+dUN1T631Ehn9XX0bWI1lovEUI/4pBVDWRGU+w4c
-         BgMUBLX1Bd4n/mM774fYThCDPsbTNWpc5LL3u2ukPvHkzqeTkg4f9OKwk3G9V+dwDQrf
-         9rPeditGAOKTEBcxq81z2GttR4Krn8T6Ya+ARvFLOsnxCplQ1AGpazcdJUGTDslu91gx
-         3kKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=MzFugvXwL4KzJsm+iCUzmaXnnZs0QjSnwkBZUOzLxEc=;
-        fh=Cqvw52EZZwTxf0zrTxl2427FXyIwj3cu8bAeALaiuzc=;
-        b=Oph4Y/mqO9NgVMrBl2ssXf02/GzM00a6sUt0NAMdw8xVjIfl6leiW4CSn18yFbmEB8
-         g2LkGwotbHK5hQqhKUN0v7zcr1J7sJv7Bv3npKzQFGGA4vSgv1Ds3AjVeWZa/Y0E9EEo
-         xPwR+ZSh03pRDtSqMMHlpC26jWxHtCgfhk5s4BzUSJWmimfNvKSwH1dg5TsZadcvH8Fn
-         IW9WzO0i5lkhyKST3N2fgE3rbluKVVozGoynyCfNwhMFha7AXhMDnv8H4neDmKp3aPQ5
-         hLKx1Xjc5CAtQ3IOZBacWFxdWu7Xcm7gehY+iclsypYnWmNwnDAwcyXrVM00wNE4MAXO
-         Ww6Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797731131; x=1798335931; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MzFugvXwL4KzJsm+iCUzmaXnnZs0QjSnwkBZUOzLxEc=;
-        b=OwSZY6HsH98YTiEGJgI5Vgfbb1y82i5AMu9NC3dnlQRVARiJrZjvhkNDt0LiNW1bwE
-         KbdM5K40oH/PCJ2tXJQFg67wKegvItdqHq4jd8CoFcD5EAywseBHvOvjnrvo8sfUVo+2
-         Q97gN7CEHpiyZmLrjUnkZYVPSWtHEL3iVfc7Em5j+XfzMBtji5zZV6yASl/eUPWpC0tt
-         OuJrW5nEtDlTAo8zelH2J4/SN8/rgy3gKX1KjKrZxOVpCbaFEp3Ygd40T4gIyiAW0OTr
-         nrmNMdmRrrSKVVeMLWk8Q8lUMEUmbpfL2z9hoy071yp2umf8tzFj//0V5z0qMOxyT/cu
-         MnDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797731131; x=1798335931;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MzFugvXwL4KzJsm+iCUzmaXnnZs0QjSnwkBZUOzLxEc=;
-        b=gM9e4Rm3A/P5uaheYcHwW4TMGJoJsgZOSuVWlaZJyGRDfUptbaoQoh7gmiPfu6dBj2
-         JUutSzIg35xLPWMJRINyDbnUDfmag6QEERIkPF6kY5DK4t+tBPxdf4rPfwCA3ic6fI5k
-         2/T06HwTx73QKjTyn3qr6EQhZrqkAgWRlfqmOhe8X0816y1vY5iULFMF3MKy8IrkdpSU
-         i+lh10WKoVio6ew5lzn2UaPDE+hkLIsTJIijqqJmc38gKWxpCu6gQstLoLek/uHiZrxF
-         Xtu1M7veXVo+aq0m3RLlVSEgAKSuJmg5S5eXT/yaQlMWiCxFwG5bT2av4JKoz9ipPEyq
-         /QUg==
-X-Forwarded-Encrypted: i=1; AL+hErHL6wF3X60BhZDgSj9Pu5l6tk2fPQ46phA7jQNCPs2gSpjlrluDxTQUlaH6enFUVaIDK4XvQxrTQF0e8Lw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjOzZiQnMlwPn7ggM/JFMBoGjDyMRUvsszWepPglGTFZBOZbzG
-	K7w41NEEGMVanwNbZkGTDQsLihUQR9RvLI8SAzM6WRr2HixSa1Im9vtPcFrwzZT3ZEuXSIwAcOA
-	HAR3romuRAmBagjTRuDNlJy9koYNlRMo=
-X-Gm-Gg: AZFdTZei7EU93vh1fkzp9JODbjALCQ/1Sy/s56jWkgo+xSOLpmmxtQiB/CzAMKFga00
-	HtMOLNrizZnMLB6+DkUDASDtNjoM0UDGiuaKN5a6NT6XfpPHgSXczCiJipPZv4ASmzAye5YxxXp
-	CSH4kkjBBqqQC8B7Yg7DehfTgLmAbrK1mxab1QqOa6YCRTo918EHRAiDnSNMhpXiwPA2Vp3dH62
-	R90X93Fv7ttqWSkmB+lhSS8dFnPnGgME1EsvaF3ALskcv0Bp9YUv5jLpVcvli0f7wABHOf2xzbi
-	hsy2FgcoJBQmUlRibYEOe9VpJCI2SCZVz9bQGKyK4RkQFYtX181pApfHUop/M6Y/dye3nrFmr1V
-	5ZdQGJ5K35iFqewloOUT1aEtNZSmto7eQV7HYQreK8VfyalKW9BElnqn0Bwo=
-X-Received: by 2002:a05:690e:13c9:b0:681:ec90:3574 with SMTP id
- 956f58d0204a3-681ec903cfemr154289d50.104.1797731130949; Sat, 19 Dec 2026
- 17:45:30 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D0DF1F000D9;
+	Sun, 20 Dec 2026 01:47:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797731241;
+	bh=7W0kOG6p3S0ftZasLOkTj13s8NWS6cuSHIEXfzhzw5Q=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=EIKlqXV+KBX2lv5xn+KXw+Ih8v08JP4SnlxMLSCnDQPUe0P8LZoNySJZIYElgywZD
+	 klfIUwmt6FGPd4ro+cVX80N7D6u76o3uNjZYn2T2/9NJsTvmtmqu4vM8jRCG+NNNUc
+	 lln2D+quw1/n3CDt2rSntxHle9duON/dfsFfdzVlyoMUsjkQ+qXzrU1qDQUQfKq8rR
+	 PSID82AJYyesIaqCgEhUcede7HmCo0FJSsWgaboYzHh6fW6NFKE54rZgtDV+bkHIDJ
+	 uVlgxYrNfa7MHtRzGif+9VWmDvevDQ83ljVRA1MSV5oGorNML/KiHSO/zVArHrrW9v
+	 +xHy3OsX/a3qg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 92C5255A9B;
+	Sun, 20 Dec 2026 01:47:20 +0000 (UTC)
+From: Joshua Warren via B4 Relay <devnull+joshua.s.warren.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 19:47:20 -0600
+Subject: [PATCH] ALSA: usb-audio: add a quirk for the Apple Studio Display
+ USB microphone
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,58 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219132150.2175111-1-l1za0.sec@gmail.com> <2026121928-frying-sway-3d84@gregkh>
- <efe495b0-2d97-4661-af92-a938316e1afc@kernel.dk>
-In-Reply-To: <efe495b0-2d97-4661-af92-a938316e1afc@kernel.dk>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sun, 20 Dec 2026 09:45:20 +0800
-X-Gm-Features: Aa3M54qiGFxS3gbegNV8k8aPgRJelF0Hxdc9Uk4kQ--ZkYjkcc0oxRHM7boR0ak
-Message-ID: <CAAwbnpeo0e6yGw5jtSDh_KyEosek=jUTx7+YERaVNmfE2QrLNw@mail.gmail.com>
-Subject: Re: [PATCH] block: count integrity segments across all cloned bios
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Greg KH <gregkh@linuxfoundation.org>, cachen@purestorage.com, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-alsa-studio-display-mic-quirk-v1-1-6641beea0f7e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKczJ2sC/yXMOw7CMAwA0KtUnrFUB7UCroIYnMSAofQTNwhU9
+ e4EGN/yFjBJKgaHaoEkTzUd+gLaVBCu3F8ENRaDq11LjvbInTHanKMOGNXGjt/40IBT1nRHT7u
+ WXd00W/JQjjHJWV+//3j627K/SZi/KazrB80NBvOBAAAA
+X-Change-ID: 20261219-alsa-studio-display-mic-quirk-b186a205531b
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Joshua Warren <joshua.s.warren@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797731240; l=1863;
+ i=joshua.s.warren@gmail.com; s=20261219; h=from:subject:message-id;
+ bh=3hWk34Kbd+t1QMExqbDUYL5dJBaWoQKg7EGcbnVcD4A=;
+ b=w4vuYHboXo5G0U7I+Pzw1ZJa739PgD08DygEPzzC0GkxLCFtLIhwvtVcnyNKlnc2+SaZL03oi
+ VhK+GKLH8ZWDR9kkBH+yLZYlSobKkUUK23N8zk0WZjdMK1faN1HWZM4
+X-Developer-Key: i=joshua.s.warren@gmail.com; a=ed25519;
+ pk=gWXk6dgJENx57crDiv+dwLFKB9yZU9q6+oi/N54jOuo=
+X-Endpoint-Received: by B4 Relay for joshua.s.warren@gmail.com/20261219
+ with auth_id=1933
+X-Original-From: Joshua Warren <joshua.s.warren@gmail.com>
+Reply-To: joshua.s.warren@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 9:38=E2=80=AFPM Jens Axboe <axboe@kernel.dk> wrote:
->
-> On 12/19/26 6:30 AM, Greg KH wrote:
-> > On Sat, Dec 19, 2026 at 09:21:50PM +0800, l1za0.sec@gmail.com wrote:
-> >> From: Haocheng Yu <l1za0.sec@gmail.com>
-> >>
-> >> The integrity scatterlist mapper traverses all bios in the request.
-> >> Counting only the first bio underestimates the required entries and ca=
-n
-> >> trigger the segment-count assertion. Sum each bio against the lower
-> >> queue limits and check the full count before storing it.
-> >>
-> >> This issue was identified by a tool developed by our research group,
-> >> which combines static analysis with LLM-based analysis to identify
-> >> potential bugs in the Linux kernel.
-> >>
-> >> The issue was identified through analysis only and has not been
-> >> triggered or reproduced at runtime. The described failure scenario
-> >> and impact are theoretical; we have no observed runtime symptoms or
-> >> corresponding kernel logs to report.
-> >
-> > You have done this for a LOT of patches right now.  Please slow down,
-> > reproduce the issue with a real test, and then consider sending the
-> > patch.  Otherwise maintainers are just going to delete all of these as
-> > you are are just throwing them at us with no feedback at all.
->
-> This patch is also garbage, so yes very close to just blocking this
-> sender.
->
-> --
-> Jens Axboe
->
+From: Joshua Warren <joshua.s.warren@gmail.com>
 
-Sorry for the noise. We will make sure to carefully verify the issues and
-reproduce them with a working PoC before submitting patches in the future.
+The Apple Studio Display USB microphone (05ac:1114, interface 3, S24_3LE
+mono) stalls on the second ALSA capture open after the stream has been
+suspended or paused by the desktop audio server: the capture opens
+cleanly but delivers zero frames (hw_ptr stuck at 0, reads return only
+the 44-byte WAV header) until the USB device is re-plugged. The device
+keeps its previous alternate-setting state across the suspend cycle and
+does not re-arm the capture endpoint on the next open.
 
-Thanks for the feedback.
+Select the interface before the rest of the endpoint setup on every
+open (QUIRK_FLAG_SET_IFACE_FIRST), and keep the device out of runtime
+autosuspend (QUIRK_FLAG_DISABLE_AUTOSUSPEND) so the desktop idle pause
+cannot put it into the state that loses the endpoint.
+
+Selection is by the USB device ID, so the entry applies on any host the
+display is attached to and to every function the device exposes.
+
+Signed-off-by: Joshua Warren <joshua.s.warren@gmail.com>
+---
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index c6dbe5457e7f..fe86085d1039 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2604,6 +2604,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
+ 	DEVICE_FLG(0x05a7, 0x1020, /* Bose Companion 5 */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x05ac, 0x1114, /* Apple Studio Display microphone */
++		   QUIRK_FLAG_SET_IFACE_FIRST | QUIRK_FLAG_DISABLE_AUTOSUSPEND),
+ 	DEVICE_FLG(0x05e1, 0x0408, /* Syntek STK1160 */
+ 		   QUIRK_FLAG_ALIGN_TRANSFER),
+ 	DEVICE_FLG(0x05e1, 0x0480, /* Hauppauge Woodbury */
+
+---
+base-commit: e98de5351ed1f153c653cd434b09554201607764
+change-id: 20261219-alsa-studio-display-mic-quirk-b186a205531b
 
 Best regards,
-Haocheng, Yihe
+--  
+Joshua Warren <joshua.s.warren@gmail.com>
+
+
