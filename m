@@ -1,124 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758902;
-	b=gvbwJl8fX3hVD5ZqhAuO9mNUk6Vls2NADrYTrQ4UdsevAzRq1HnXP+SocK9nyyWQZkzt
-	 Mz9dvJLBYdDUj4ZyqF11JN2Cjfsqc7RmF9VWykxOvwkaLcXETHnO91wHf0vqnO3RngowI
-	 jnwQfSWVgi8fJvgj/M/EU04rYNauD7XW/F73JG5NcHgSxpsOG5O/bv3QX2sn13R3eMtmN
-	 gsG/hRorvpvHGRymd05AL6uVTS2SrmwlZbQnx3Pnf7qE4gun5FllhlAaxaUWIC7/UTYf6
-	 2VWiB97/yeKzPj5bUczakhxHQrPsO1hUosgsbClLVo7jwryFmNGY8Jc3gUiNsMo7D4A==
+	t=1797758949;
+	b=iz4mDZVVl867KmdtBrNkoF0S0sCwEDUnhsAx6aqrTn9XtgOj2IeOI+xqjcuNSD8GDtLk
+	 m300PMiHFHyTfAQwJEabeXZg4W2x72RTUd9diQZ+T6uhC4QQGGqTPe983eRyDwsXqPpRZ
+	 XdypR8zuKF63GM/yrVPRyE24vb81xpSz9grc5l5iCSWLSBJZLN7NYDw0+EuhbZQwTz/yE
+	 +Unfe1qiffJQ447hTvSoEtiaHbLitqLcmqgSQ3uj7VW9yCNBqD1WmXlbU7KiFpIkJhfSX
+	 lCZMIw48ngP8rWjRogV+iOvtBpPd3xp4yzl/NjE2UwLZ+RkIwaX6a1gIixNy6z1PAHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758902;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J/y19/N8+N5IjcBHdoBXgiuuX6RSnKwvo/66tw/UkAM=;
-	b=07HjBT5QjkSNXhoSm7PpklFQ5uVK1obli2uUVA85kW25/GpzW6Am3JPc22EibACw21z5
-	 qvaILDZVpSrOL6zKrkTS7x9idG/nFj9qlJ254TSb2dxJZ+eQ777EuddA50gAq9M6ar6XX
-	 2+tRdX3MT4BkyJdrbBy1HTlBnTohKOtRlXjy9+3zFPbvMjtzgicGC7sK1xQiTYqWa5H2R
-	 FhrSux5l3nGrGuSoD55LfQpGernsC2AgA8qRRWYyesWTdNidaTl6a2jua4IHWUbAb4AkL
-	 WPsRQfErygH4wcFM/HHwXCxDWYRG0lcZrYUqPXOYEyObHCuj9nBkSTkDzYnWPy7gYmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P6T724IcZE3v+wCiH6MXdIvCkjcE5P6v1Y3OUk2PG8g=;
+	b=DZGE9Lt3WS447pPM1lk11Cbqx1kioKugOLwEzMBtciTRVGkS0+IG+dn5bz8bFDnELmG5
+	 0FntTs9sXvDt1x8tYJ6wVqyFdUDC0fR2xfkKCD/zOx+6xrIx44NzCZGXZhhJSlV9y1z71
+	 5aOG3SGIAws1yTbrumfeF6S/0QOQ0Wj1/S1AQL3RTVQbQyoI0cRycePP+PqvCYCwiOXjf
+	 dNh5vm/1vbeUNNHH4asTYpONU996dWHtQHx557qkR60kYvj24DAqT1Z7buQtEpZWUbpnJ
+	 RXmHUJRoYLwdtbe/Cr0BMyMp4bNGAQrXlbGSxlcl71hfrz3AGtZec/2ANJTkUbjiVjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ejCWpUND;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VJ+zJWYn;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5lpoIUB;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73794606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73794606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0F9606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:29:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ejCWpUND;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VJ+zJWYn
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id BA6CAEC0237
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:28:20 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 04:28:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797758900; x=1797845300; bh=J/y19/N8+N
-	5IjcBHdoBXgiuuX6RSnKwvo/66tw/UkAM=; b=ejCWpUND6coqxOQrKtGi+1LjTa
-	zZL9LnF5YbxKZcCwNJSJ1bBOO/K+d3UqWHJawa1jsYXnXeMXByJgbXnEr1MTjIM6
-	s8ICNFJrLqHQibn3cgCXe++rpB8dgWf1m+e59bI35kQbdD6E7/Xa0ZrbVcXzxWiD
-	DrmQmRbvBm8wIHgAOT072Aoa66Tmg/4HZKT8XVScbRW90BHuP8HI/SUSMC9/cEAj
-	uTDDQAcu047oMCWWENhLRjVZSXbXEVLIbkRgtouh80ZrOMWuVWaEVZm/INPz3qWw
-	eeYYExEAgDbdbeTWKeh9L5GlytL+adRg+ZHTkWeYVcT1OIGSgUEH4MsWspRw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797758900; x=1797845300; bh=J/y19/N8+N5IjcBHdoBXgiuuX6RSnKwvo/6
-	6tw/UkAM=; b=VJ+zJWYnJowzJDz9hD7+CRNUJ7n45XHXxBiTaSd8Thr9P4U+Xo4
-	r/+BoZQ+x8tp+VLw2G3+MxL4rbymNapxIWpoWBKipWGEKOtnybRgSkoy4pDtK+qm
-	58FnE/6HZIY4L914mMbpuVUqSCMZIF1nPnZ6Y4E3v0WqtVPPNhWLkHXW7XMu4sRH
-	rdfNR6kigNPnE5uBxbhu80//rWMyy1ZJos/dYo+L1oQUWIYsbNk0lWYttXUr784r
-	wUitr+PfFOqfY2H/DQ35GeUpGmeEGqlh++LiwX74NucTq/2YvPi5yaUCiJUuOfo2
-	otuBHuj7DvMsSYIiQf79no92EwpDgbFw6xQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797758900; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:iy7XeSodTJ3kypqiIJhHPEWZUesAqArjfPFHi3MzLZI709J
-	TF5sUjfDWgBQausm7/5othtwyE//4rDO1IrGTQsrQzQYB0hBxgzEQzoL2RlUE+/x
-	xO6lrmC2tHAd0ag69cRX9Y09jzlmo+Jhu7s2E9eU7KsjsGn3MgISm0HSOxHVbA5I
-	ndo7g8D9T5hD3K7v+8QNbAYd2lWOIZR4JnvwTv7pcpd4U4yqYsUIZ5m3DWDVgXoF
-	hANxLupCx52Fde/rF2QFfJztdjj4pBwRpMEaf08h2TDzRRAP2MG15rZzm6ct1lyU
-	tG8zs4XsZ5U9YItTZVwUiEcnkKjoQuDpZTv9F+Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,mail-followup-to,message-id,mime-version,references,
-	subject,to;
-Message-Instance: m=1; h=sha256:OygtjqMg8iHh4fKzMgIXcyLVjBok1HRK0kjaFEH1KAg=:B1amz6DmxsmwqccHHgPhdNkbEx7Uh/Dp3H5omNmK/tw=;
-X-ME-Sender: <xms:tJ8na4czLmaiN-dJrzWpRRxwHS3zUuDd__nPIZPuUlnu3TOS6hi_jg>
-    <xme:tJ8na1qIAeXNFLRrCAsS_GcGZyrKsuJoC-Ji-ZgxLM-10BxxXD-PyYhhVKMQfnu2y
-    O-_x-651LsSvnVu2OccX_NwD1TPUstB8sA_DDieMGrQqIpJKjblUwBD>
-X-ME-Received: <xmr:tJ8na9D9Cikt6A9xqMUHp85eBQenNfd7Ajhpz336p6LwbCGX4UCQY27izamEAQxZ50cO26JNDkEIE0QkWY0TE7FXOw8xXDA>
-X-ME-Proxy-Cause: dmFkZTEr2JJCmrnUfBb4aPAMaf1P678kp5iHw3n2YRKCs+mTDqywtiaCkD1Wec8znqXIKR
-    sHiQuYu5sVsO/paDn4zVKVyBM0U/+VcSQHMtk8QnwGhRV+62jRR2VLGABQ6G7Pr4iqd6a2
-    U8LBgwmZya5TgR8/FItYLe9bekxM/BWcStznM2CXAqj1ijnvmGx+cyMeV2w+7FItrFZrvL
-    +pO6tlgyaEKCl2z5iM5V8OBK/HOvaxd8L1hiCMpsCOXVYgoUGG1u4Gfxkdczi3MPI+W/dh
-    MAvBf6nnB36EvrMNyOKyCUYswdOwAEOzLJWUdWLXAPRqK5QZgoJ2hkuKpHdk6LHEK3VUpS
-    qtIrqn+L/EQb0Tp6FsZAAbs73AJSyDp0luSocBMN+ZeaFUbKxsY6f/xK8e+qyU1Ewl0JLY
-    dwndNsWclNeIkDoB4YfNDX+2DDJDE0B53E32GCG25yZyAadvtXXHACjPwqw25ZIDbZAGd3
-    9P6aYCIYnB/Sp6daoV4Ohs2yWsdMZK0BaesnksxRmWJ//K7dJ3E0C1IYrTlx5moK11BDvj
-    gPDfipMyJVr3f/9OerKAXLUiR0h7nAxatv183wuLVfCPw/hg6iz/a0PIQYlFxD+41tASs2
-    C2dDVMRI0c78M8VUSTehZEYtP5mRRTsB+TK9i7rCOhzO5DJ0OrROtUVtu1SQ
-X-ME-Proxy: <xmx:tJ8naybYo9ADQabiMCRWnGhdnaNaAbl69Hnx_oKDS10kFMcS_n_2_g>
-    <xmx:tJ8naw6_D-T2kDd8fuj2eagyuXCH00iALYAO6x0egcsU8aNqJyFQsw>
-    <xmx:tJ8nazYX5ArFoscYZky5E06r4rWBDxI0QPVcKVqYYgvYhduemket6g>
-    <xmx:tJ8na_gi1v4yL0S673avcnpSErA1rTL5xbmLxEVVns_KnIJZ6tcGcw>
-    <xmx:tJ8naz6o4ukdA-Nkzruqr-aDFxxJJQ4ARzyheXfRlq6QxlBt97olvaWR>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 20 Dec 2026 04:28:19 -0500 (EST)
-Date: Sun, 20 Dec 2026 18:28:17 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: Daniel von Mitschke <hello@danielvonmitschke.com>,
-	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management
- ORB login response
-Message-ID: <20261220092817.GA312616@sakamocchi.jp>
-Mail-Followup-To: Daniel von Mitschke <hello@danielvonmitschke.com>,
-	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-References: <20261218125708.GA218384@sakamocchi.jp>
- <20261219083029.57895-1-hello@danielvonmitschke.com>
- <20261220084237.GA311788@sakamocchi.jp>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5lpoIUB
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso1943800f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 01:29:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797758947; x=1798363747; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P6T724IcZE3v+wCiH6MXdIvCkjcE5P6v1Y3OUk2PG8g=;
+        b=f5lpoIUBh4xkxjQ64Z6Yvvnq64AEtjT4T7D5YL+soualzjGogwG2LrQpyobpWQcg9+
+         S3/Mzklu4qztHaas+db84K1HTCBQJuOGEjvxYxNRd+/VGoiYSINbqizZU+4D/2Vxn7S9
+         51tyAU6B8MF+7VapbqMRqU5jYu5jdkFTzuVtRir0oRI6AgOx7Lk4EybvkmKwqjS/mMxa
+         E35UL/JpNTsGIM4iYajWRBg3zh1k8r+YG5OK/AbOGnzEViFQIwDxWvBskdNHwp51xllP
+         Ef4QeSQkCTTR+sMKzHzUD3aWNTSmLoH/1OzIms8xLWYxlsGfNNgajiO6a7vn5z/scBvz
+         RHJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797758947; x=1798363747;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P6T724IcZE3v+wCiH6MXdIvCkjcE5P6v1Y3OUk2PG8g=;
+        b=dC1DL38Wy2r6t6g/5z0u0+BX0FN+QENw+bOCNcm0cW/e2jWtai7AB+inOuGuWsNDYx
+         pHMWPHMMRRnDKXe7kxNmewttG7U3xaBuVBG7N+5otCqVFhq4B4dlKSVMz8Xytdbc33c7
+         p7kyhqnt2DTW8AHrGYntgmxzesHbyvn5sz3no/g68ZRwtCwQOZN2gMJAUo55QxqlJ/Eg
+         6VoAHmuq4WpLecdA3vrHyNpF0gp9ZG45bVDHKZZJkHbQzJU41c8WN3LP68HqGgmYREGm
+         mCDb7dIU8lPXCWPpyt2VnFhpvo1rFMiNINpN0toXVAnbGD4iB4KIwbfKvWfPmEWCXVM+
+         HlSg==
+X-Forwarded-Encrypted: i=1; AL+hErGXRe7rgC2W+8kDw6b4GaxJ+kXKi7viCHph+Vt44X0UR2tJCfMp0opdDHI8OdGqXEENWqVjseuFT8oR38c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCGhNsEKOOSF+DztngMgE2DxhegAxRF61LIi60JLIKXYv3vWvQ
+	m8ZK4ZZ84yhQWmiyfeCJE6ab8OjMdPib9O6ye8ao/9g32rArN/T4M6IdInOGEW8L6Hs=
+X-Gm-Gg: AZFdTZcoAW4gKoiFx6KHKhWjPoKNrNP4Q9QSkV2j4VFiLq+UKUvMxCEsfBRT1dnJ/wh
+	DEW+pGq7WyQg/LBS+gY/mIQ4BuJXfyRfQKhPBsNrcaQM45NI6IStKO8DOcsQV+XC3kYLMLrBzgK
+	1LBne/Zsm+4uUwec1o8/6aJcML6gQUxftCi5yVIgYa/ML26jbkfOYEfTgUJeFyu/TnGUS0lg97H
+	c0tA+4ig4ePn3ZnRyTB0GQMQbHdAuz36tPovFHi88RFaSOtIHwxhtJj/19CG5DqFPl9/hVWkDnU
+	O/APvLtZeBBX61ewG23LKLiNNaC+S3V7JQRnryWVkCKjnhUpDi0YuwyKVvHjrSm6oF5jKgRj91m
+	qCXvZjcvF6GGGQSmUklLzALHQEWrfA77LYv0s5KZfjLDrTObEtkIiG3HJA9Vx7Shq+i2Znll4EE
+	FhHgewM+02vH/mvIxHgvLKesodsNkmSauycPRXkEObkIo96Od4MPhDUzWY6rgdGIdqTlq7KjMCW
+	/DW5qWjI27yB4QHO+NKiv3ChTRbdfjNrVgZHEHDCB2x7NP2Y6dYP/kmzZ9HgnnzqMFoXCMz1KbZ
+	KJsf3LFkuBHD79aAjbhhKSAOopX8ZHH7dnF75PQkOFLmJA==
+X-Received: by 2002:a5d:6f0a:0:b0:4ce:a6cc:18d2 with SMTP id ffacd0b85a97d-4eee32f1c3dmr6243091f8f.10.1797758946639;
+        Sun, 20 Dec 2026 01:29:06 -0800 (PST)
+Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efb1526b15sm2265640f8f.0.2026.12.20.01.29.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 01:29:06 -0800 (PST)
+From: Andrey Misiurov <andrey.misyrov@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Andrey Misiurov <andrey.misyrov@gmail.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	Steve French <smfrench@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: do not overwrite a delivered ipc response
+Date: Sun, 20 Dec 2026 10:28:53 +0100
+Message-ID: <20261220092856.917494-1-andrey.misyrov@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,129 +100,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220084237.GA311788@sakamocchi.jp>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 05:42:37PM +0900, Takashi Sakamoto wrote:
-> Hi,
-> 
-> On Sat, Dec 19, 2026 at 09:30:29AM +0100, Daniel von Mitschke wrote:
-> > Hi Takashi,
-> > 
-> > On Fri, Dec 18, 2026 at 09:57:08PM +0900, Takashi Sakamoto wrote:
-> > > Applied to for-linus branch.
-> > 
-> > Thank you. As promised, the v2 test on the Flextight X1 (Raspberry Pi 5,
-> > BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel with the same
-> > change using kzalloc()), same procedure as for v1:
-> > 
-> > - insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
-> > - three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
-> >   short): each time "ORB reply timed out, rcode 0x11" and "failed to
-> >   reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
-> > - rmmod and insmod again (logout, login): ok, INQUIRY ok
-> > 
-> > No warnings in the kernel log.
-> > 
-> > This also answers the open question from my v1 test: the X1 does not
-> > answer the reconnect ORB even a few minutes after a power cycle, without
-> > any prior activity, so that behaviour is the device's and older than the
-> > patch.
-> > 
-> > I have not tested your core-transaction.c patch; I can build firewire-core
-> > with it and run the same procedure if that is useful to you.
-> > 
-> > Thanks,
-> > Daniel
-> 
-> Thank you for functional testing. Your fix will be included in the v7.4
-> kernel.
-> 
-> By the way, let us recall your comment on the v1 patch:
-> 
-> > On a non-coherent platform this is unsafe: &orb->response is not a
-> > cache-line exclusive buffer, so the required cache maintenance can
-> > corrupt the DMA'd-in response.
-> 
-> If the cache-line sharing is the cause of CPU read corruption, the
-> following approach may be worth evaluating. Could you test it on your
-> hardware instead and report the results?
-> 
-> ```
-> From 05af2afabefcffbc22783e060080a4ab066d1157 Mon Sep 17 00:00:00 2001
-> From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-> Date: Sun, 20 Dec 2026 16:42:55 +0900
-> Subject: [PATCH] firewire: sbp2: fix cache alignment of management ORB
->  response buffer
-> 
-> The sbp2_management_orb structure contains buffers used for different
-> purposes: DMA_TO_DEVICE, DMA_FROM_DEVICE, and CPU-only accesses. Mixing
-> buffers with different DMA directions causes cache coherency issues,
-> corrupting CPU reads from the DMA_FROM_DEVICE buffer on non-coherent DMA
-> platforms.
-> 
-> As kmalloc() is known to return a pointer to a memory object aligned to
-> ARCH_KMALLOC_MINALIGN, an appropriate structure layout can prevent this
-> CPU read corruption.
-> 
-> Linux kernel v7.0 and later provides utility macros for this purpose,
-> introduced by commit ca085faabb42 ("dma-mapping: add
-> __dma_from_device_group_begin()/end()"). These macros align the
-> DMA_FOR_DEVICE buffer and the following member to ARCH_DMA_MINALIGN
-> boundaries.
-> 
-> Use these macros to prevent cache coherency issues.
-> 
-> Fixes: 9ba136d0fe5a ("firewire: Add SBP-2 protocol driver for storage devices.")
-> Reported-by: Daniel von Mitschke <hello@danielvonmitschke.com>
-> Closes: https://patch.msgid.link/20261207194510.2318-1-hello@danielvonmitschke.com/
-> Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-> ---
->  drivers/firewire/sbp2.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
-> index 31ee94ecb892..4badabe0d95a 100644
-> --- a/drivers/firewire/sbp2.c
-> +++ b/drivers/firewire/sbp2.c
-> @@ -281,7 +281,9 @@ struct sbp2_management_orb {
->  		__be32 length;
->  		struct sbp2_pointer status_fifo;
->  	} request;
-> +	__dma_from_device_group_begin();
->  	__be32 response[4];
-> +	__dma_from_device_group_end();
->  	dma_addr_t response_bus;
->  	struct completion done;
->  	struct sbp2_status status;
-> 
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> -- 
-> 2.55.0
-> ```
+handle_response() sets entry->response to NULL before it checks the
+response type, and it allocates the new buffer without freeing the old
+one.
 
-Oops. v6.18 is used in the Raspberry Pi 5 board, Please use the following
-patch with the expanded macros:
+The messages of one netlink sendmsg() are handled back to back. If the
+waiter in ipc_msg_send_request() has not taken ipc_msg_table_lock yet,
+a second message with the same handle still finds the entry:
 
-```
-diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
-index 1a19828114cf..31338118e1a3 100644
---- a/drivers/firewire/sbp2.c
-+++ b/drivers/firewire/sbp2.c
-@@ -282,7 +282,9 @@ struct sbp2_management_orb {
-                __be32 length;
-                struct sbp2_pointer status_fifo;
-        } request;
-+       __cacheline_group_begin() __aligned(ARCH_DMA_MINALIGN);
-        __be32 response[4];
-+       __cacheline_group_end() __aligned(ARCH_DMA_MINALIGN);
-        dma_addr_t response_bus;
-        struct completion done;
-        struct sbp2_status status;
-```
+- a reply of the expected type replaces the first reply, which leaks;
+- a reply of another type sets the response to NULL and is ignored.
+  The first reply leaks, and the request fails: the waiter gets NULL,
+  and may sleep until IPC_WAIT_TIMEOUT first.
 
-> 
-> Thanks
-> 
-> Takashi Sakamoto
+ksmbd.mountd sends one reply per request, so this needs a buggy or
+misbehaving daemon with CAP_NET_ADMIN. kmemleak reports the lost reply
+when a duplicate login reply arrives in this window:
+
+  unreferenced object 0xffff888042ed1e00 (size 192):
+    comm "python3", pid 20399, jiffies 4299988025
+    backtrace (crc 5dc9dc02):
+      kmemleak_alloc+0x61/0xd0
+      __kmalloc_node_noprof+0x4e5/0x750
+      __kvmalloc_node_noprof+0x15a/0x210
+      handle_generic_event+0x32c/0x640 [ksmbd]
+      genl_family_rcv_msg_doit+0x216/0x340
+      genl_rcv_msg+0x4bc/0x850
+      netlink_rcv_skb+0x150/0x420
+      genl_rcv+0x38/0x60
+      netlink_unicast+0x5b2/0xa80
+      netlink_sendmsg+0x8b2/0xea0
+      __sock_sendmsg+0x1ab/0x200
+      __sys_sendto+0x1eb/0x300
+
+Check the type first, and ignore a reply for an entry that already has
+one.
+
+Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+---
+Found by code review.
+
+Tested on a 6.12.88 debug kernel with KASAN and kmemleak, with one CPU
+online. A small netlink test client stood in for ksmbd.mountd and
+answered each login request with an "unknown user" reply, either sent
+twice in one sendmsg() or followed by a tree connect reply with the
+same handle. Without this patch kmemleak reported 77 leaks in 200
+logins with a duplicate reply, and 5 of 40 logins with a wrong-type
+reply waited for the 2 s timeout. With it there were no leaks and no
+stalls, and dmesg shows the "Duplicate IPC response" and "Ignore."
+messages for the extra replies.
+
+ fs/smb/server/transport_ipc.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+index e8dfc42..0a28445 100644
+--- a/fs/smb/server/transport_ipc.c
++++ b/fs/smb/server/transport_ipc.c
+@@ -279,7 +279,6 @@ static int handle_response(int type, void *payload, size_t sz)
+ 		if (handle != entry->handle)
+ 			continue;
+ 
+-		entry->response = NULL;
+ 		/*
+ 		 * Response message type value should be equal to
+ 		 * request message type + 1.
+@@ -290,6 +289,12 @@ static int handle_response(int type, void *payload, size_t sz)
+ 			continue;
+ 		}
+ 
++		if (entry->response) {
++			pr_err("Duplicate IPC response for handle %u. Ignore.\n",
++			       handle);
++			break;
++		}
++
+ 		entry->response = kvzalloc(sz, KSMBD_DEFAULT_GFP);
+ 		if (!entry->response) {
+ 			ret = -ENOMEM;
+-- 
+2.43.7
+
