@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779652;
-	b=G6qnH/2OHp7MxupvAjEzwBbeuVFurpJEwSnHIsHhSCpF2XKrB7BQatuoL3U90KInxYS9
-	 K935SfHiiJH3gdDcufqlUwZm0TMftZDr3sznjeQRB53jomzbOxiqaXhmJ1H2TbP5axAhZ
-	 ViE35MrnwL9zUIyf57La+/mSEa3M/LYxYkZ3w7rcr+tG0bd/9OH1NFVAT0chbyRVCbpGR
-	 V8grA/cxpZolkY3IW+rKAorlWVD1t5yR1Gds6MXtrx/sQepxuGRLZSbE+xzauiPRVPTuk
-	 PM9OIJdMq2YO2uJpQhWHonwDqc6P/VVu5sMa1LqU9+uvie0SdHb8FePvrKBoDPv/N9A==
+	t=1797779655;
+	b=P0HJFcRPYVaBUG5/XXvXwx2oabgbv+wvNbxDOJYQQbx2+XQV4WWACeZPp6N1PzG9g0EI
+	 1hla4ogWuxVK4Fh6dpVFuaj5PBgGmtmLLNHaGmn7Gfq5i9cz7mo2PNekBvk3DbwnKXv3z
+	 dQ64teHrIjOaE19jXKYTLpsLT7/68uAryKvv1YMxf33KxJ8E3OQjDtdxzqyWQQz5MJmgP
+	 ANwGmjsqWHHUxf/BE1h+f/Ym9y5rZEOihHVFEDTFn04RlGopq04IRfuRMTkn19wYcae1n
+	 /FeUcOrs/G3rEyqMeu5EvNIb6P/N+H4gblP1hz/Bc/RlAJ4Pj6VJdzDehHlGBPwQxiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779655;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4pCSSCSf1ybvLnX88TYJax7GT5eTwJky7Vzl/OaLGxg=;
-	b=1B2rwBhhIMRfE2RmgTlWYpX22S75++NvmBvGsfY6+/KnTteCwHYMpNyz4/Mg8Tw+hNbM
-	 eDU4QVVb2rb2UmH2+kwGkCwksPYLxB+ujiAyqwuUQTwRSpsS4YUbEXy4xGnC8Q2wy9tr7
-	 VGaItFxjbNP0YGD0Pjn6d7ampde/BAeUz/o0Wxac+P8pKWrAAvI6ModAtfyNv+ieCy/d3
-	 fCIfayNmpAZqi8sec6bDiAG9jyBHVBJQO4SrUyIL+4NGeYwR+o2n2onUubpetF+baW1ZS
-	 uTm4/P736djeTC/TH4aZiah1F4yHZKgvTgtEt2mr2pm647PB/cTwQ4qPneQGiyJanow==
+	bh=8vbylpJA1UhS0X55m/GNDkxB5/UDQE6BifrLcb8mW6A=;
+	b=g+V85I59vcS8SuiXJpZcn8gGSGgL1xF+CL741e4tzlyXdF+wdQxl8SEa1ADpDkjaUTSY
+	 wWUDlIprJmm3DCuKENi6ORCrQa7hyrHX/4cgucTlOC7MzEWwNWRm929dro5W1CyKid6K6
+	 oQQJuZQIjG0uATUTvyJi6v/87ebm875wxTWHULbun899YJsKsaddMv8UHq2eWI6Fiib4U
+	 yLLSVrjn71V9eJ1qF240UU+XdAbLhS8525oTBzMDnKdDG3ikN/YNTKsj+k/749LXhHx05
+	 +pT/Ixw3ItZWcaJY3dhztEzHVCanhaogKoYFvuAlMyZcU1RzSzJMBi00YFt58q2cl+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=XFNjxrTT;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=vDyHwh1s;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3265606A31A;
-	Sun, 20 Dec 2026 15:14:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3265606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB20606A683;
+	Sun, 20 Dec 2026 15:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB20606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=XFNjxrTT
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=vDyHwh1s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797779648;
-	bh=4pCSSCSf1ybvLnX88TYJax7GT5eTwJky7Vzl/OaLGxg=;
+	s=s201512; t=1797779645;
+	bh=8vbylpJA1UhS0X55m/GNDkxB5/UDQE6BifrLcb8mW6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFNjxrTTOxwwHGvG/AyO25m73zoLvqOhijxGMApo3sJDaYdEfpGT1eKH6J9djzNF2
-	 XHLxld8zITdRnMt1tKxVg61cF3/aOevjCedIBxC7uP+O0uUMAXDo0PK16W2GLX8T4U
-	 PtUALt1NKaCVujdTPMOq/qR4+PQQao+xKSCZLb2Y=
+	b=vDyHwh1sxuH5+7L3FpIvjwJcsu/cyHqlZOycCeiTVZYPPWXimNd0AzFKJvWV8q7Yq
+	 b1C1hnnWN2xdrpcgpnv588fYj/koToF6EirLTi+l1Qfq/hVzMRQDw22FIQP1r1Q21n
+	 CDTMv0nNuS+9sKYEwT+KHfzFCgckXnFdQ1zC0VlU=
 Received: from dDostalker ([183.134.43.151])
 	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
 	id 36C38A33; Sun, 20 Dec 2026 23:13:44 +0800
-X-QQ-mid: xmsmtpt1797779644tnr3fmkcd
-Message-ID: <tencent_4889339FB117C098F7BA75E4163A38E42608@qq.com>
-X-QQ-XMAILINFO: MGJQUKeBeYZpGBTFhln7gZ//wzeaxqYdVAG2uKt5N5GVe+OLvNTJbTSExO4Qlt
-	 EeP6i3YRFerzxoitsdHhAVbECG2JFDFiwccyTHt0LlmxAAszxtQ3PShzXxIlwtbSaP4hLySYljkH
-	 xMNQOJml3Nio2bAgprcoygcbit0WW+1V9DgXEIxPvyDAyhOehSUYYJZCKKXh+Ft501jnrCsHlm73
-	 fTiTfWbLHKyv7C6I1kZwLnThswoY5HDT3SMCMLqJ3fOq4dcI1RNbzTzkCXcvdtgcp74zyHXGGHoG
-	 WxAdZ+dKrc18oyjoqqkhZmQ/yHsBcBAcLzLzkzFqpXUH2bnEme6NlWOMsF+79T07yaRLin9nqZa1
-	 ul/zW/Qn5lBml13VLyj+UX+o9rJDKiccvHTOoyTfxBzNQBtFUAmKtvftmd91wN9Ji9+z/Rv+nx5e
-	 hjXKJoG5YirjOJrLnr+RTjcADhBjaKRKHyz/0BnqZ1aKEercixnAUYdZ14FbonPZUZGns5ESWL6a
-	 mKN/XWNrN7AW9xmUNcsKSn5cUFvtfTwamUd7Y+I1NqsjdAfQ1bCLAhPaPJRXPfojlMJkzFFoMSX1
-	 2jBEb6GWLC9nUMjI8ZC/yZw2WGZl10BXyjWYhBftBcvwVHMdWB09aIf8k+IiMIuDG7rNkHpBBivJ
-	 up0YPG2bKNPP+ugZ4qGAXclbrKAP/JYZIW/XTfLQASsplwCGxVTORhmFRZunyLlPHiGcRULrnAf0
-	 0s5qo38mupL26k1QKUs/kqsmqt5MJd+xtuvBvpBoF36UcGcKE9GdB5xX8ifW72az8MD5jF0t8LnB
-	 9O0UjN/K0vHQffPkwNkPLfXNJgx9oifYOcCVUsuc9v8AmfkJkvb+IS3QGikLZlx36RxvkZzQwWge
-	 TnxAAMPxqNaeKC/UzgZTy8kk+fZJy84EWNrXFY8CgJ8sGwMTDlnV8vVBm5vFcy/T4wcxLVIbQxKT
-	 EA5+gh0kpdP0NlM1eeAu+av6OFGiPHA8L3lfZIdnCKlMNtRmmYKQiZSoU/K20ln3Jf6OeSAgKnqd
-	 eB7jlz6o2u71okmomccZRefSbG/8tI6q5jnRLliRS5XmsYeHGYBzVvZzVEuCOP3tM+aM6JPiOQWA
-	 hz/Vlu1FlYe2ZZWU4upv/U/Zfug8MTpbX0HxLV
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-mid: xmsmtpt1797779637tfub6hx8b
+Message-ID: <tencent_176FE629F60298EC3EBD8EC6221E67D3C405@qq.com>
+X-QQ-XMAILINFO: Od8VqZhFMB3N+kFstKoazI2lSfXFg1/6GfRU07UJ1+UhLAqJ5Nt0+xJ70MhOmk
+	 uQSrxA+0nVJcr0EzIe18ccTnWvwGeqotv3J34JW+IfNDvnDcTCODdFkh5vk+ZgwLvCmb9qyn3pCO
+	 KOQrFwdIJmLikIXo7bDKYgDPXoNhBXkpdEO2uIpCNoWNDHZXSibKEdFVcn7hz7hOAYjm6SKfhrmj
+	 EAM4bMcPcQUQED2Qqs5nNg3j8huLehx9TRa29EeGHX+BKkv7IXjnl8K1kNv73HBiv/IIPSiJ/Cpp
+	 mQT7VNZk+dCsgPEul6m8aXQYxAvfPz8CAIBx2S1Z2uWnueQv43OPm5XspMnb4WM8AjU1GqKP/g8F
+	 z7GsCh33V8rdXM1I9MhtRPViOJjmtPSe+YNfgLOGx5kdB3VUU9+VGJLxUW0CY5rtccvv5QcfW5Ok
+	 s6NHE56jMRDDeGANRr73alGuo8OMtTJtX68jYT/6DACoimqycnvow8PalrZ5CSVS0WV+5pMoTJMJ
+	 AI7m1T3d0V1gTIoHiaw6Zu8tCcNtIauwvccKZoJIH06+N2xZGEZjNB+RAPAOhhTE35boJ8qVbm2W
+	 6wUK6bDnNl9okED5iBuhhM+asLvm3skx8Uu01Iek/9ZqN0MG4bVdUZ5dkHRf7QThrnpSzo1b1mfH
+	 4KMA+7oUMWRfeQhsNuY43wTUvijwKhabbQlQVAs+N8R8qOKkLnuiWhG7bN5PmqkRMT6E2LFaGVbg
+	 wzbVr69gsEkqvN6UZDUXxqQEs4ULAdgGq4qZnj5yOKvYkONPuONRNFN9xORBTXtOskBG41aI/HcQ
+	 Hgnrz+KTTL61+WE23A4wzXVFW2YApzM5IUqLE3Hk/7mvuV90Mj3Xbh2Y6niD+Yggow+0ZM01ex50
+	 sxAm1NxwISgJCvrypjSj2LzVGsNbLnmxfoxJpGJIfBP6QpqPAFPBpUz8Jb7V07c68vhakYjW2Xxz
+	 VMv9jmWMloM2zTtZzy+uoSiPK/27mr51AEwoyjyYelngamggYjFrG6YnMYQnmbdJQBAJheYuuhyo
+	 ECatjEl+DYbOyfOXI4gYBcIohX6xXgGRxizLzTKf3+0cOct9CDvzni+EsM5JFd5iLKjXrgmgPxOr
+	 zYIe9k4cTckLe7vdeWD2n8OqSY9yFLJ1qL5HQKhMtGkD4roMGPsiXgsfWGQg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 Sender: ddostalker@foxmail.com
 From: Ronghan Yu <dDostalker@foxmail.com>
 To: alexs@kernel.org,
@@ -73,9 +73,9 @@ Cc: dzm91@hust.edu.cn,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ronghan Yu <dDostalker@foxmail.com>
-Subject: [PATCH v3 2/2] docs/zh_CN: translate bpf/prog_lsm.rst
-Date: Sun, 20 Dec 2026 23:13:39 +0800
-X-OQ-MSGID: <20261220151342.68377-3-dDostalker@foxmail.com>
+Subject: [PATCH v3 1/2] docs/zh_CN: translate admin-guide/perf-security.rst
+Date: Sun, 20 Dec 2026 23:13:38 +0800
+X-OQ-MSGID: <20261220151342.68377-2-dDostalker@foxmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220151342.68377-1-dDostalker@foxmail.com>
 References: <20261220151342.68377-1-dDostalker@foxmail.com>
@@ -91,284 +91,349 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Translate Documentation/bpf/prog_lsm.rst into Simplified Chinese.
-Add the BPF and program type indexes so readers can reach the new
-page from the subsystem API documentation.
+Translate Documentation/admin-guide/perf-security.rst into Simplified
+Chinese and link it from the security section of the admin guide.
 
-Update the translation through commit 6d2ed653185b
-("lsm: move hook comments docs to security/security.c").
+Update the translation through commit a15cb2c16584
+("doc/admin-guide: fix spelling mistake: "perfomance" -> "performance"").
 
 Signed-off-by: Ronghan Yu <dDostalker@foxmail.com>
 ---
 Changes in v3:
+- Remove the unused top-level label.
 - Use the tracking format recognized by checktransupdate.py.
+- Clarify that access to the monitoring modes must be controlled.
+- Reflow paragraphs and match the single quotes in the English text.
 
 Changes in v2:
-- Add TODOList for untranslated entries in zh_CN/bpf/index.rst.
+- Fix missing verb, comma, duplicated words, typo ("安全的" -> "安全地"),
+  and spacing issues in perf-security.rst.
 - Run a full "make cleandocs && make htmldocs" build to verify.
 ---
- .../translations/zh_CN/bpf/index.rst          |  46 ++++++
- .../translations/zh_CN/bpf/prog_lsm.rst       | 152 ++++++++++++++++++
- .../translations/zh_CN/bpf/programs.rst       |  18 +++
- .../translations/zh_CN/subsystem-apis.rst     |   2 +-
- 4 files changed, 217 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_CN/bpf/index.rst
- create mode 100644 Documentation/translations/zh_CN/bpf/prog_lsm.rst
- create mode 100644 Documentation/translations/zh_CN/bpf/programs.rst
+ .../translations/zh_CN/admin-guide/index.rst  |   3 +-
+ .../zh_CN/admin-guide/perf-security.rst       | 295 ++++++++++++++++++
+ 2 files changed, 297 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/translations/zh_CN/admin-guide/perf-security.rst
 
-diff --git a/Documentation/translations/zh_CN/bpf/index.rst b/Documentation/translations/zh_CN/bpf/index.rst
+diff --git a/Documentation/translations/zh_CN/admin-guide/index.rst b/Documentation/translations/zh_CN/admin-guide/index.rst
+index eac72ffa1784..6cc02cb0503d 100644
+--- a/Documentation/translations/zh_CN/admin-guide/index.rst
++++ b/Documentation/translations/zh_CN/admin-guide/index.rst
+@@ -44,11 +44,12 @@ Todolist:
+ .. toctree::
+    :maxdepth: 1
+ 
++   perf-security
++
+ Todolist:
+ 
+ *   hw-vuln/index
+ *   LSM/index
+-*   perf-security
+ 
+ 
+ 内核启动
+diff --git a/Documentation/translations/zh_CN/admin-guide/perf-security.rst b/Documentation/translations/zh_CN/admin-guide/perf-security.rst
 new file mode 100644
-index 000000000000..751904f2c063
+index 000000000000..5d2ffa9eed57
 --- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/index.rst
-@@ -0,0 +1,46 @@
++++ b/Documentation/translations/zh_CN/admin-guide/perf-security.rst
+@@ -0,0 +1,295 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +.. include:: ../disclaimer-zh_CN.rst
 +
-+:Original: Documentation/bpf/index.rst
++:Original: Documentation/admin-guide/perf-security.rst
 +
-+========
-+BPF 文档
-+========
++Perf 事件与工具安全性
++=====================
 +
-+本目录收录了 BPF（伯克利包过滤器）的相关文档，
-+重点介绍扩展 BPF（eBPF）。
-+
-+内核侧的 BPF 文档仍在完善中。Cilium 项目也维护着一份
-+`BPF 和 XDP 参考指南`_ ，其中深入介绍了 BPF 的架构。
-+
-+.. toctree::
-+   :maxdepth: 1
-+
-+   programs
-+
-+TODOList:
-+
-+* verifier
-+* libbpf/index
-+* standardization/index
-+* btf
-+* faq
-+* syscall_api
-+* helpers
-+* kfuncs
-+* cpumasks
-+* fs_kfuncs
-+* maps
-+* bpf_prog_run
-+* classic_vs_extended.rst
-+* bpf_iterators
-+* bpf_licensing
-+* signing
-+* test_debug
-+* clang-notes
-+* linux-notes
-+* other
-+* redirect
-+
-+.. _BPF 和 XDP 参考指南:
-+   https://docs.cilium.io/en/latest/bpf/
-diff --git a/Documentation/translations/zh_CN/bpf/prog_lsm.rst b/Documentation/translations/zh_CN/bpf/prog_lsm.rst
-new file mode 100644
-index 000000000000..f58d0b1162f8
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/prog_lsm.rst
-@@ -0,0 +1,152 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2020 Google LLC.
-+
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/prog_lsm.rst
-+
-+============
-+LSM BPF 程序
-+============
-+
-+特权用户可以用这类 eBPF 程序在运行时对 Linux 安全模块
-+（LSM）的钩子进行插桩，以实施系统级强制访问控制（MAC）
-+和审计策略。
-+
-+结构
++概述
 +----
 +
-+本例中的 eBPF 程序可以挂载到 LSM 钩子
-+``file_mprotect`` 上。该钩子的原型如下：
++使用 Linux 性能计数器（perf_events） [1]_、[2]_、[3]_ 时，被监控进程
++所访问的敏感数据有较高的泄露风险。无论是直接使用 perf_events 系统调用
++API [2]_，还是通过 Perf 用户态工具（Perf） [3]_、[4]_ 生成的数据文件，
++都可能发生此类数据泄露。风险取决于 perf_events 性能监控单元（PMU） [2]_
++和 Perf 为性能分析采集并提供的数据类型。采集到的系统和性能数据可分为
++以下几类：
 +
-+.. c:namespace-push:: zh_CN
++1. 系统软硬件的配置信息，例如：CPU 型号及其缓存配置、
++   可用内存及拓扑结构、内核和 Perf 版本，性能监控设置（实验时间、
++   事件配置、Perf 命令行参数）等。
 +
-+.. c:function:: int file_mprotect(struct vm_area_struct *vma, unsigned long reqprot, unsigned long prot);
++2. 用户态模块和内核模块的路径、加载地址及大小，进程名、线程名及其
++   PID 和 TID，以及捕获到的硬件和软件事件的时间戳。
 +
-+.. c:namespace-pop::
++3. 内核软件计数器（例如上下文切换、缺页异常、CPU 迁移）、
++   架构硬件性能计数器（PMC） [8]_ 和机器专用寄存器（MSR）
++   [9]_ 的内容。它们用于提供系统中各个被监控组件的执行指标（例如
++   内存控制器（IMC）、互连总线（QPI/UPI）或外设（PCIe）的
++   uncore 计数器），这些指标与任何特定的执行上下文状态
++   都没有直接的对应关系。
 +
-+其他可插桩的 LSM 钩子见 ``security/security.c`` 。
++4. 架构执行上下文寄存器（例如 x86_64 上的 RIP、
++   RSP、RBP）的内容、进程的用户空间和内核空间内存地址及数据，
++   以及捕获此类数据的各类架构 MSR 的内容。
 +
-+借助 :doc:`BTF </bpf/btf>` ，挂载后的 eBPF 程序
-+无需包含内核头文件即可访问自身的上下文信息。只需在程序中
-+声明相应的结构体，并列出需要访问的字段。
++第四类数据可能包含进程的敏感数据。如果 PMU 在某些监控模式下捕获了
++执行上下文寄存器的值或进程内存中的数据，就必须妥善规范并保护对这些
++监控模式的访问。因此，perf_events 的性能监控和可观测性操作需要接受
++安全访问控制管理 [5]_ 的约束。
 +
-+.. code-block:: c
++perf_events 访问控制
++--------------------
 +
-+	struct mm_struct {
-+		unsigned long start_brk, brk, start_stack;
-+	} __attribute__((preserve_access_index));
++为了进行安全检查，Linux 将进程分为两类 [6]_：
++特权进程（有效用户 ID 为 0，即超级用户或 root），和
++非特权进程（有效 UID 非零）。特权进程会绕过所有内核安全权限
++检查，因此，特权进程可以使用 perf_events 的全部性能监控功能，
++不受访问权限、监控范围和资源限制。
 +
-+	struct vm_area_struct {
-+		unsigned long start_brk, brk, start_stack;
-+		unsigned long vm_start, vm_end;
-+		struct mm_struct *vm_mm;
-+	} __attribute__((preserve_access_index));
++非特权进程则需要基于进程凭证 [5]_ （通常包括：有效 UID、
++有效 GID 和附加组列表）接受完整的安全权限检查。
 +
-+.. note:: 字段的声明顺序无关紧要。
++Linux 将传统上与超级用户关联的特权划分为若干独立单元，称为能力
++（capabilities） [6]_。可以为非特权用户的进程和文件设置这些能力，
++并在线程级别独立启用或禁用各项能力。
 +
-+如果在构建时能获取 BTF 信息，还可以用以下命令生成
-+``vmlinux.h`` ，进一步简化上述步骤：
++启用了 CAP_PERFMON 能力的非特权进程在执行 perf_events
++性能监控和可观测性操作时，会被视作特权进程，从而跳过内核对 *监控范围*
++的权限检查。CAP_PERFMON 为内核中的性能监控和可观测性
++操作实现了最小权限原则 [13]_ （POSIX 1003.1e:
++2.2.2.39），并为系统的性能监控与可观测性提供了一种安全的方法。
 +
-+.. code-block:: console
++为向后兼容，具有 CAP_SYS_ADMIN 的进程也可以执行
++perf_events 监控和观测操作；但在注重安全的场景下，
++相比于 CAP_PERFMON，不推荐使用 CAP_SYS_ADMIN。如果某个进程使用
++perf_events 系统调用 API 时，进程在系统审计记录 [14]_
++中同时出现了拒绝 CAP_PERFMON 和 CAP_SYS_ADMIN 的记录，
++建议仅向该进程授予 CAP_PERFMON 能力，
++这样可以安全地避免产生两条访问拒绝记录。
 +
-+	# bpftool btf dump file <path-to-btf-vmlinux> format c > vmlinux.h
++在 Linux v5.9 之前，使用 perf_events 系统调用的
++非特权进程还必须经过 PTRACE_MODE_READ_REALCREDS
++ptrace 访问模式检查 [7]_，该检查的结果决定了是否允许监控。因此，
++具有 CAP_SYS_PTRACE 能力的非特权进程可以通过此项检查。
++从 Linux v5.9 开始，不再需要 CAP_SYS_PTRACE
++能力，只需为进程授予 CAP_PERFMON 即可执行性能监控和可观测性操作。
 +
-+.. note:: 如果构建环境与 BPF 程序的部署环境相同，
-+          可将 ``path-to-btf-vmlinux`` 替换为
-+          ``/sys/kernel/btf/vmlinux`` 。
++授予非特权进程其他能力，还可以让它采集更多数据，
++供后续对被监控进程或系统进行性能分析。例如，CAP_SYSLOG
++能力允许从 /proc/kallsyms 文件中读取内核空间内存地址。
 +
-+在 BPF 程序中包含 ``vmlinux.h`` 后，
-+就无需自行定义这些类型。
-+
-+使用 `tools/lib/bpf/bpf_tracing.h`_
-+中定义的 ``BPF_PROG`` 宏声明 eBPF 程序。在本例中：
-+
-+* ``"lsm/file_mprotect"`` 指定程序必须挂载到
-+  哪个 LSM 钩子。
-+* ``mprotect_audit`` 是 eBPF 程序的名称。
-+
-+.. code-block:: c
-+
-+	SEC("lsm/file_mprotect")
-+	int BPF_PROG(mprotect_audit, struct vm_area_struct *vma,
-+		     unsigned long reqprot, unsigned long prot, int ret)
-+	{
-+		/* ret is the return value from the previous BPF program
-+		 * or 0 if it's the first hook.
-+		 */
-+		if (ret != 0)
-+			return ret;
-+
-+		int is_heap;
-+
-+		is_heap = (vma->vm_start >= vma->vm_mm->start_brk &&
-+			   vma->vm_end <= vma->vm_mm->brk);
-+
-+		/* Return an -EPERM or write information to the perf events buffer
-+		 * for auditing
-+		 */
-+		if (is_heap)
-+			return -EPERM;
-+	}
-+
-+``__attribute__((preserve_access_index))``
-+是 Clang 的一项特性，允许 BPF 验证器在运行时根据
-+:doc:`BTF </bpf/btf>` 信息更新字段的访问偏移量。
-+BPF 验证器还会利用类型信息，检查 eBPF 程序对各种
-+类型的访问是否合法。
-+
-+加载
-+----
-+
-+通过 :manpage:`bpf(2)` 系统调用的
-+``BPF_PROG_LOAD`` 操作加载 eBPF 程序：
-+
-+.. code-block:: c
-+
-+	struct bpf_object *obj;
-+
-+	obj = bpf_object__open("./my_prog.o");
-+	bpf_object__load(obj);
-+
-+使用 ``bpftool`` 生成的骨架头文件可以简化加载过程：
-+
-+.. code-block:: console
-+
-+	# bpftool gen skeleton my_prog.o > my_prog.skel.h
-+
-+包含 ``my_prog.skel.h`` 后，调用自动生成的辅助函数
-+``my_prog__open_and_load`` 即可加载程序。
-+
-+挂载到 LSM 钩子
++Perf 特权用户组
 +---------------
 +
-+可以通过 :manpage:`bpf(2)` 系统调用的
-+``BPF_RAW_TRACEPOINT_OPEN`` 操作将 eBPF 程序
-+挂载到 LSM 钩子上。更简单的做法是使用 libbpf
-+提供的辅助函数
-+``bpf_program__attach_lsm`` 。
++借助能力机制、不感知能力的特权可执行文件（privileged
++capability-dumb files） [6]_、文件系统
++ACL [10]_ 以及 sudo [15]_ 工具，可以创建专门的
++Perf 特权用户组，允许组内成员不受限制地执行性能监控和可观测性操作。
++创建流程如下。
 +
-+调用 ``bpf_link__destroy`` *销毁*
-+``bpf_program__attach_lsm`` 返回的
-+``link`` ，即可解除程序与 LSM 钩子之间的挂载关系。
++1. 创建名为 perf_users 的 Perf 特权用户组，
++   将 Perf 可执行文件的所属组改为 perf_users，
++   并限制其他用户访问该文件：
 +
-+也可以使用 ``my_prog.skel.h`` 中自动生成的辅助函数：
-+用 ``my_prog__attach`` 挂载程序，
-+用 ``my_prog__destroy`` 清理资源。
++::
 +
-+示例
-+----
++   # groupadd perf_users
++   # ls -alhF
++   -rwxr-xr-x  2 root root  11M Oct 19 15:12 perf
++   # chgrp perf_users perf
++   # ls -alhF
++   -rwxr-xr-x  2 root perf_users  11M Oct 19 15:12 perf
++   # chmod o-rwx perf
++   # ls -alhF
++   -rwxr-x---  2 root perf_users  11M Oct 19 15:12 perf
 +
-+eBPF 示例程序见
-+`tools/testing/selftests/bpf/progs/lsm.c`_ ，
-+对应的用户空间代码见
-+`tools/testing/selftests/bpf/prog_tests/test_lsm.c`_ 。
++2. 为 Perf 可执行文件分配所需的能力，使 perf_users
++   组成员具备监控和可观测性权限 [6]_：
 +
-+.. Links
-+.. _tools/lib/bpf/bpf_tracing.h:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/lib/bpf/bpf_tracing.h
-+.. _tools/testing/selftests/bpf/progs/lsm.c:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/testing/selftests/bpf/progs/lsm.c
-+.. _tools/testing/selftests/bpf/prog_tests/test_lsm.c:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/testing/selftests/bpf/prog_tests/test_lsm.c
-diff --git a/Documentation/translations/zh_CN/bpf/programs.rst b/Documentation/translations/zh_CN/bpf/programs.rst
-new file mode 100644
-index 000000000000..f15523974746
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/programs.rst
-@@ -0,0 +1,18 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-zh_CN.rst
++::
 +
-+:Original: Documentation/bpf/programs.rst
++   # setcap "cap_perfmon,cap_sys_ptrace,cap_syslog=ep" perf
++   # setcap -v "cap_perfmon,cap_sys_ptrace,cap_syslog=ep" perf
++   perf: OK
++   # getcap perf
++   perf = cap_sys_ptrace,cap_syslog,cap_perfmon+ep
 +
-+========
-+程序类型
-+========
++如果已安装的 libcap [16]_ 尚未支持 "cap_perfmon"，
++改用 "38" 代替，即：
 +
-+.. toctree::
-+   :maxdepth: 1
-+   :glob:
++::
 +
-+   prog_*
++   # setcap "38,cap_ipc_lock,cap_sys_ptrace,cap_syslog=ep" perf
 +
-+所有程序类型的列表见 :ref:`libbpf` 文档中的
-+:ref:`程序类型与 ELF 节
-+<program_types_and_elf>`。
-diff --git a/Documentation/translations/zh_CN/subsystem-apis.rst b/Documentation/translations/zh_CN/subsystem-apis.rst
-index 62680243e799..4f5146b6a298 100644
---- a/Documentation/translations/zh_CN/subsystem-apis.rst
-+++ b/Documentation/translations/zh_CN/subsystem-apis.rst
-@@ -87,6 +87,7 @@ TODOList:
-    PCI/index
-    peci/index
-    usb/index
-+   bpf/index
- 
- TODOList:
- 
-@@ -100,6 +101,5 @@ TODOList:
- * hwmon/index
- * accel/index
- * crypto/index
--* bpf/index
- * misc-devices/index
- * wmi/index
++注意，使用 'perf top' 等工具时，可能还需要添加 'cap_ipc_lock' 能力，
++也可以使用 'perf top -m N' 来减少 perf 环形缓冲区（ring buffer）占用的
++内存，详见下文的内存分配章节。
++
++使用不支持 CAP_PERFMON 的 libcap 会导致
++cap_get_flag(caps, 38, CAP_EFFECTIVE,
++&val) 失败，进而使默认事件回退为 'cycles:u'。
++可以显式指定 'cycles' 事件来解决此问题，即：
++
++::
++
++  # perf top -e cycles
++
++以便在仅具备 CAP_PERFMON 的 perf
++二进制文件下同时获取内核态和用户态采样。
++
++这样，perf_users 组的成员就可以使用配置好的 Perf
++工具可执行文件开展性能监控和可观测性工作，该工具在执行时能够通过
++perf_events 子系统的范围检查。
++
++如果无法为 Perf 可执行文件添加所需能力（如文件系统挂载了
++nosuid 选项，或文件系统不支持扩展属性），
++则可以创建一个具备能力特权的环境（通常是一个 shell）。
++该 shell 会向其子进程传递 CAP_PERFMON 及其他所需能力，
++这样性能监控和可观测性操作在该环境中即可使用。可通过 sudo
++工具仅向 perf_users 组成员开放对该环境的访问。按以下步骤创建该环境：
++
++1. 创建一个 shell 脚本，使用 capsh 工具 [16]_
++   将 CAP_PERFMON 及其他所需能力添加到 shell
++   进程的环境能力集（ambient capability set）中，在启用
++   SECBIT_NO_SETUID_FIXUP、SECBIT_NOROOT
++   和 SECBIT_NO_CAP_AMBIENT_RAISE
++   位后锁定进程安全位，然后将进程身份切换为通过 sudo
++   调用该脚本的用户（该用户本质上应为 perf_users 组成员）：
++
++::
++
++   # ls -alh /usr/local/bin/perf.shell
++   -rwxr-xr-x. 1 root root 83 Oct 13 23:57 /usr/local/bin/perf.shell
++   # cat /usr/local/bin/perf.shell
++   exec /usr/sbin/capsh --iab=^cap_perfmon --secbits=239 --user=$SUDO_USER -- -l
++
++2. 在 /etc/sudoers 文件中为 perf_users
++   组扩展一条 sudo 策略规则：
++
++::
++
++   # grep perf_users /etc/sudoers
++   %perf_users    ALL=/usr/local/bin/perf.shell
++
++3. 检查 perf_users 组成员是否能够访问该特权
++   shell，并确认子进程的允许集（permitted）、
++   有效集（effective）和环境集（ambient）中均已启用
++   CAP_PERFMON 及其他所需能力：
++
++::
++
++  $ id
++  uid=1003(capsh_test) gid=1004(capsh_test) groups=1004(capsh_test),1000(perf_users) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
++  $ sudo perf.shell
++  [sudo] password for capsh_test:
++  $ grep Cap /proc/self/status
++  CapInh:        0000004000000000
++  CapPrm:        0000004000000000
++  CapEff:        0000004000000000
++  CapBnd:        000000ffffffffff
++  CapAmb:        0000004000000000
++  $ capsh --decode=0000004000000000
++  0x0000004000000000=cap_perfmon
++
++完成后，perf_users 组的成员即可访问该特权环境，并在其中使用受
++CAP_PERFMON Linux 能力管控的性能监控相关 API 工具。
++
++上述特定的访问控制管理仅对超级用户或拥有 CAP_SETPCAP、
++CAP_SETFCAP [6]_ 能力的 root 进程有效。
++
++非特权用户
++----------
++
++perf_events 对非特权进程的 *范围* 和 *访问*
++控制由 perf_event_paranoid [2]_ 设置决定：
++
++-1:
++     对使用 perf_events 进行性能监控不施加任何 *范围*
++     和 *访问* 限制。在分配用于存储性能数据的内存缓冲区时，
++     将忽略每用户每 CPU 的 perf_event_mlock_kb
++     [2]_ 锁定内存限制。这是安全性最低的模式，
++     因为允许监控的 *范围* 最大，且不对性能监控分配的
++     *资源* 施加任何 perf_events 专属限制。
++
++>=0:
++     *范围* 涵盖单进程和系统级性能监控，但不包括原始
++     tracepoints 和 ftrace 函数 tracepoints
++     监控。无论在用户空间还是内核空间执行时发生的 CPU 和系统事件，
++     均可被监控并捕获以供后续分析。受每用户每 CPU 的
++     perf_event_mlock_kb 锁定限制约束，但对拥有
++     CAP_IPC_LOCK [6]_ 能力的非特权进程忽略此限制。
++
++>=1:
++     *范围* 仅涵盖单进程性能监控，不包括系统级性能监控。
++     无论在用户空间还是内核空间执行时发生的 CPU 和系统事件，
++     均可被监控并捕获以供后续分析。受每用户每 CPU 的
++     perf_event_mlock_kb 锁定限制约束，
++     但对拥有 CAP_IPC_LOCK 能力的非特权进程忽略此限制。
++
++>=2:
++     *范围* 仅涵盖单进程性能监控。仅可监控并捕获在用户空间执行时发生的
++     CPU 和系统事件以供后续分析。每个用户在每个 CPU 上锁定的内存量受
++     perf_event_mlock_kb 限制，但拥有 CAP_IPC_LOCK 能力的非特权进程
++     不受此限制。
++
++资源控制
++--------
++
++打开文件描述符
++++++++++++++++
++
++perf_events 系统调用 API [2]_ 会为每一个已配置的
++PMU 事件分配文件描述符。打开文件描述符是一种按进程计量的资源，
++受 RLIMIT_NOFILE [11]_ 限制（ulimit -n）约束，
++该限制通常继承自登录 shell 进程。在大型服务器系统上为大量事件配置
++Perf 采集时，很容易触及此上限，从而导致无法完成所需的监控配置。
++可以通过修改 limits.conf [12]_ 文件按用户提高
++RLIMIT_NOFILE 限制。通常情况下，一次 Perf
++采样会话（perf record）所需的打开 perf_event
++文件描述符数量不少于“被监控事件数 × 被监控 CPU 数”。
++
++内存分配
++++++++++
++
++用户进程可用于捕获性能监控数据的内存量由 perf_event_mlock_kb
++[2]_ 设置控制。perf_event 专属资源设置
++定义了用户进程在执行性能监控时允许映射的每 CPU 内存总量上限。
++该设置本质上扩展了 RLIMIT_MEMLOCK [11]_ 限制，
++但仅适用于专门为捕获被监控性能事件及相关数据而映射的内存区域。
++
++假设一台机器有 8 个核心，且 perf_event_mlock_kb
++限制设为 516 KiB，那么用户进程在 RLIMIT_MEMLOCK
++限制（ulimit -l）之外，还可获得 516 KiB * 8 =
++4128 KiB 的内存用于 perf_event mmap 缓冲区。
++需要注意的是，如果希望同时启动两个或更多性能监控进程，
++就必须手动将这 4128 KiB 可用内存分配给各个监控进程（例如使用
++perf record 模式的 --mmap-pages 选项）。
++否则，最先启动的性能监控进程会分配全部可用的 4128 KiB，
++其他进程将因内存不足而无法继续执行。
++
++拥有 CAP_IPC_LOCK 能力的进程，RLIMIT_MEMLOCK
++和 perf_event_mlock_kb 资源约束会被忽略。因此，
++只需为 Perf 可执行文件授予 CAP_IPC_LOCK 能力，就能让
++perf_events/Perf 特权用户在性能监控时使用超出上述限制的内存。
++
++参考资料
++--------
++
++.. [1] `<https://lwn.net/Articles/337493/>`_
++.. [2] `<http://man7.org/linux/man-pages/man2/perf_event_open.2.html>`_
++.. [3] `<http://web.eece.maine.edu/~vweaver/projects/perf_events/>`_
++.. [4] `<https://perf.wiki.kernel.org/index.php/Main_Page>`_
++.. [5] `<https://www.kernel.org/doc/html/latest/security/credentials.html>`_
++.. [6] `<http://man7.org/linux/man-pages/man7/capabilities.7.html>`_
++.. [7] `<http://man7.org/linux/man-pages/man2/ptrace.2.html>`_
++.. [8] `<https://en.wikipedia.org/wiki/Hardware_performance_counter>`_
++.. [9] `<https://en.wikipedia.org/wiki/Model-specific_register>`_
++.. [10] `<http://man7.org/linux/man-pages/man5/acl.5.html>`_
++.. [11] `<http://man7.org/linux/man-pages/man2/getrlimit.2.html>`_
++.. [12] `<http://man7.org/linux/man-pages/man5/limits.conf.5.html>`_
++.. [13] `<https://sites.google.com/site/fullycapable>`_
++.. [14] `<http://man7.org/linux/man-pages/man8/auditd.8.html>`_
++.. [15] `<https://man7.org/linux/man-pages/man8/sudo.8.html>`_
++.. [16] `<https://git.kernel.org/pub/scm/libs/libcap/libcap.git/>`_
 -- 
 2.56.1
 
