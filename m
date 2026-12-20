@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727732;
-	b=0UvX/bFEWUThuPsGvpWdT0UuV7yp8OyzP1ONDhaKhmUWeifhJSEfmvsjsubUEmX4xUAW
-	 fr0iUJ/IrIRTOl6NlaTb1EOgoDGLckPJc+tg3CI0oRR21l7CIJzTTZHyYTe2MC+++tbPX
-	 Xq2u/6SIR3WtdajGurMBiNi9JsaaomJ7Uw6WPPdjIcoBl2e8AD18B733q6iCxBqVp84u/
-	 ygfFVMBVn5/RjYnfu6ipxujGSPWc5qjFqpJsFAIMyxKFwGjps7va/FeVroVpW+vmhZgcY
-	 R7j8UowSN2ynN2/VoabGQJzSIfYaDigcnA+PZEDYd8qvzrVN5coXg6d2qfoI05DPZAw==
+	t=1797727757;
+	b=WDbLgM7w4kLO9L9l1RRrMBW3vjcDUKlrvcomN/dcsu0ehczhehOM0KKKuVx8W5LxYvBO
+	 WXcfiNTHuswcUVp3RGgicQNhmK30NOpJhXx8ZCyAKj+iBKZy0HLTatCxVb04o0b2OW5A5
+	 uIvmmVqugVtW0x9/Kh/mR0QM5zRInKyR5/RjP0D6lpYgbbo8hw+6FH1DzOKHrKlJKvqF3
+	 +RnKZsF9a2VDCtwsj1fTTIn5b/tA1qUYdpe2Gi75JpLEXRDcWWcsKNo8QtIXldo5X60Q3
+	 1n4/XU7uCI7B7tft0891mm/+ce71LI1eBtxTFmgjlFhDxXSFUyC18heGweZKgmexXQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727757;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FKifUniUiaI5kRFOi4DIGeaIgjLSbyifrpuGQng08W0=;
-	b=OJvx6opR/oFd19ZuWHHUxY89YTcQbsuAljpzmpoYAXt2vtENuCkAx1zafhsbz2b7BGiP
-	 dH46TlTL0IJQOqYNZVasMd2p0MOFR0472yvUI6uFp9zBmzjy0t3G5PXIRlCdsk5MspP0D
-	 o/bWlKEpClE4MCULeYyhOFE3twwbGSTivzNVcOtbjNMZfv8+uKi+CE74QECu2Wdp4MEkE
-	 Im7V+rDfZ6dyKyvmACJtAlqM7O033Ncw1K6l86cg9o18Bhy9PvL6I/Qzfcq0emlYszx9z
-	 Q0diXyWGdp0x9qrN8GSpKMaHcsYAI+EyWxwjc/hkC+EGTVE3CcI0O9mZT6MJLIa1YBA==
+	bh=b0WfRPPN+fYTdB49eDAJ1XnccrtRca+KUw0uN8hof18=;
+	b=v36vYEtrYMylAAYFHCQK3FMaJZRzsghwOyXGL+fuGVqyjZr3Uau131zRu7BEQm0xas44
+	 4WB2jvw3AXAq5KjQ+Bl98iM545UhzNj0nCBxoFqDY9LsOPKEbIKmqV5u45bzunwt2czhy
+	 aTdWS9ZbkxKsJOrDE6JOxKOynZdjlIqTzIAlB6oxPYGKipSIJ7fEulD144mOATwPiunDn
+	 +QkbQKe7lSPy+0fPZBATivOxcw33IQYzVshvNjS8ky+fWY6roMy1E+8oSNb0YqTsqDzpe
+	 M91e76wxTJT8wJbd7kcvvs0H/MANyr+Hdhy0hb0VV88q76f4Rib6yaNMRtcrQY7g22Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPcPR6D9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5xRPHo3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62223606A337;
-	Sun, 20 Dec 2026 00:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BC3606A332;
+	Sun, 20 Dec 2026 00:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPcPR6D9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DF01F000DA;
-	Sun, 20 Dec 2026 00:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5xRPHo3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D15B1F000D9;
+	Sun, 20 Dec 2026 00:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727732;
-	bh=FKifUniUiaI5kRFOi4DIGeaIgjLSbyifrpuGQng08W0=;
+	s=k20260515; t=1797727757;
+	bh=b0WfRPPN+fYTdB49eDAJ1XnccrtRca+KUw0uN8hof18=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VPcPR6D9M+2tuUQjF+boQHJV6vkYPRGX9WkBTqCp5O7BZipZ3IeH26Onebtngn+h9
-	 Ct+JEuOMoTJ+pYixDtoevakTsGo5T06viktRNeEF2MBEyaEK9WvqHZ1SMtNS3m4kZJ
-	 eMjmScAXUcB5+qwqHL6S1e5o5ta4uL6/6w36P4BLmzdyPO8VD5OXfOofmg5Buy18aw
-	 yWiKSpgieGKqQdL3KTTd3ZQKfX4TbxLJ9JNNqMFJPCppDicAzvrl5hO4YeGIXoiigc
-	 t17TPywfx6TosMaY3T1URwKx4QtzHMu2u2wzxC23ZPbVMnfwEcUJoMn5R+hmcgb6QD
-	 Timar1pl/dl/w==
-Subject: Re: [PATCH v36 net-next 7/8] net/nebula-matrix: add common/ctrl dev
- init/remove operation
+	b=l5xRPHo35MWAXhdR1w5FIKMFRyrMvKvuNroARg7GrHe9ALlW4Tzd1F2D0xc5KOkSN
+	 Lgjckgub4lU73/NEBjPUqmWLpIB80wtSx2vmob6V1X7XtD9eOUeWl7VepqSPpH5QNg
+	 PmkkfieOruPxVJA9kgO6UQ/qtdxTfTXqZ0J00FgJlNufJ9l4qVWx0/PrKRml3bZg7t
+	 QCNYO3XCoF/nhZpPeff9NmtkraLXky3rByBx6gvpBhCim040lGw50my3V4jcq05h7h
+	 psAZVeKG1fIrWUPAgFoZolX9Z4zwssMWeiG7gSASzx2u2Xi4XEsf5VUNwAWkUVBQGp
+	 SexU5sfsdH7dw==
+Subject: Re: [PATCH net-next v10 2/4] net: stmmac: Integrate dw25gmac into
+ hwif handling
 From: netdev-bot+sashiko@kernel.org
-To: illusion.wang@nebula-matrix.com
-Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
- sam.chen@nebula-matrix.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- corbet@lwn.net, kuba@kernel.org, horms@kernel.org, linux-doc@vger.kernel.org,
- pabeni@redhat.com, vadim.fedorenko@linux.dev, lukas.bulwahn@redhat.com,
- edumazet@google.com, enelsonmoore@gmail.com, skhan@linuxfoundation.org,
- hkallweit1@gmail.com, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:48:50 +0000
-Message-ID: <179772773064.3147.4191163995736229910@kernel.org>
-In-Reply-To: <20261218010807.4605-8-illusion.wang@nebula-matrix.com>
-References: <20261218010807.4605-8-illusion.wang@nebula-matrix.com>
-X-sashiko-severity: Medium
+To: jitendra.vegiraju@broadcom.com
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, richardcochran@gmail.com, linux@armlinux.org.uk,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-kernel@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, bcm-kernel-feedback-list@broadcom.com,
+ bpf@vger.kernel.org, horms@kernel.org, florian.fainelli@broadcom.com,
+ quic_abchauha@quicinc.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com
+Date: Sun, 20 Dec 2026 00:49:14 +0000
+Message-ID: <179772775495.3147.14847531777332930099@kernel.org>
+In-Reply-To: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -70,7 +75,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 2
+Critical: 0 · High: 2 · Medium: 4 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,387 +83,279 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message misdescribes what happens when a mailbox
-  QINFO routing entry fails its read-back.
-- [Medium] nbl_dev_setup_chan_qinfo() treats !common->fw_words_settled as
-  meaning "a firmware reclaim pass may still be in flight" and turns any…
-- [Medium] The per-entry read-back does not do what the commit message
-  says.
-- [Medium] On any nbl_chan_setup_queue() failure,
-  nbl_dev_setup_common_dev() (nbl_dev.c) assumes there is "Nothing to…
-- [Medium] nbl: device-link ABA and torn-read races in
-  nbl_probe_chip_deps()
-- [Low] The comment above nbl_dev_remove_ctrl_dev() in nbl_dev.c states
-  that nbl_probe_chip_deps() "re-reads the supplier's links.status and…
-- [Low] The new error message in nbl_hw_cfg_mailbox_qinfo() prints the
-  routing entry as "bdf %u:%u.%u", so bus and device appear in decimal.
+- [High] net: stmmac: dw25gmac_dma_init_tx_chan() sleeps in hardirq
+  stmmac_tx_err()
+- [High] net: stmmac: dw25gmac_dma_init() omits XGMAC_INTM_MODE1 for
+  multi-MSI
+- [Medium] The DW25GMAC hwif entry added by this patch makes
+  dw25gmac_setup() reachable during probe, and that function programs…
+- [Medium] net: stmmac: unlocked concurrent indirect DMA access in
+  dw25gmac
+- [Medium] net: stmmac: dw25gmac_dma_init() ignores dma_cfg->txpbl and
+  rxpbl
+- [Medium] net: stmmac: dw25gmac_dma_init_{tx,rx}_chan() drops timeout
+  before ring setup
+- [Low] The new DW25GMAC entry in stmmac_hw[] (hwif.c) pairs `.vlan =
+  &dwxgmac210_vlan_ops` with `.setup = dw25gmac_setup`.
 
 --
 
-net/nebula-matrix: add common/ctrl dev init/remove operation
+net: stmmac: Integrate dw25gmac into hwif handling
 
-This adds nbl_dev.c with nbl_dev_init()/nbl_dev_remove(). On the control
-PF these program the mailbox QINFO routing table (each entry is now read
-back to check it stuck), set up the mailbox channel queue and run
-init_module. nbl_hw_init_leonis() now quiesces the stale mailbox TX/RX
-QINFO entries, and pci_set_master() moves into nbl_core_init() between
-resource init and nbl_dev_init().
+This adds a DW25GMAC entry to the stmmac_hw[] table in hwif.c. It also
+stores the hardware dev_id in priv->dev_id before mac_setup runs, so a
+glue driver can override it for early adopter DW25GMAC IP that doesn't
+report the new dev_id.
 
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-> new file mode 100644
-> index 0000000000000..11e4d83e8f5e4
-> --- /dev/null
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-> @@ -0,0 +1,339 @@
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> index 8d26b43ab2a6a..f381fdb1e58ae 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> @@ -287,6 +287,27 @@ static const struct stmmac_hwif_entry {
+>  		.mmc = &dwxgmac_mmc_ops,
+>  		.est = &dwmac510_est_ops,
+>  		.setup = dwxlgmac2_setup,
+> +	}, {
+> +		.core_type = DWMAC_CORE_XGMAC,
+> +		.min_id = DW25GMAC_CORE_4_00,
+> +		.dev_id = DW25GMAC_ID,
+> +		.regs = {
+> +			.ptp_off = PTP_XGMAC_OFFSET,
+> +			.mmc_off = MMC_XGMAC_OFFSET,
+> +			.est_off = EST_XGMAC_OFFSET,
+> +		},
+> +		.desc = &dwxgmac210_desc_ops,
+> +		.dma = &dw25gmac400_dma_ops,
+> +		.mac = &dwxgmac210_ops,
+> +		.vlan = &dwxgmac210_vlan_ops,
 
-[ ... ]
+[Severity: High]
+With multi-MSI enabled, does dw25gmac_dma_init() need to set the DMA
+interrupt mode the way dwxgmac2_dma_init() does?
 
-> +/* ----------  Channel config  ---------- */
-> +static int nbl_dev_setup_chan_qinfo(struct nbl_dev_mgt *dev_mgt, u8 chan_type)
-> +{
-> +	struct nbl_channel_mgt *chan_mgt = dev_mgt->chan_mgt;
-> +	struct nbl_common_info *common = dev_mgt->common;
-> +	int ret;
-> +
-> +	if (!nbl_chan_check_queue_exist(chan_mgt, chan_type))
-> +		return 0;
-> +
-> +	/*
+dwxgmac2_dma_init() has this:
 
-[ ... ]
+    if (dma_cfg->multi_msi_en) {
+        value = readl(ioaddr + XGMAC_DMA_MODE);
+        value = u32_replace_bits(value, XGMAC_INTM_MODE1,
+                                 XGMAC_INTM_MASK);
+        writel(value, ioaddr + XGMAC_DMA_MODE);
+    }
 
-> +	 * The pass that reclaims this routing is driven by the driver_status
-> +	 * 1 -> 0 transition, so whether it can still be running here is what
-> +	 * common->fw_words_settled records: a probe that had to re-read the
-> +	 * board words saw a reset, which leaves driver_status clear and the
-> +	 * pass with nothing to reclaim, while a probe that inherited both is
-> +	 * the kexec or rebind case that can still race it.  That case waits
-> +	 * one more bounded window right before the write.
-> +	 */
-> +	if (!common->fw_words_settled)
-> +		nbl_hw_sync_fw_cleanup();
+dw25gmac_dma_init() never writes XGMAC_DMA_MODE, and
+dw25gmac400_dma_ops reuses dwxgmac2_dma_reset(), so INTM is left at
+its reset value of 0. In that mode every per-channel TX/RX
+completion also asserts the common sbd_intr_o line.
 
-[Severity: Medium]
-The commit message says:
+stmmac_main.c sets dma_cfg->multi_msi_en for STMMAC_FLAG_MULTI_MSI_EN,
+and stmmac_request_irq_multi_msi() puts stmmac_mac_interrupt() on
+the common line. That handler only deals with MAC level events, so
+under traffic it is entered for every DMA completion and finds
+nothing to do. That is a lot of spurious interrupts on the datapath
+and undermines the point of the per-queue vectors.
 
-    Each routing entry is read back immediately after it is programmed, and
-    a write that does not stick is retried before the probe is failed with
-    -EIO.
+The BCM8958x glue later in the series sets STMMAC_FLAG_MULTI_MSI_EN,
+so it hits this on every packet.
 
-Is this still accurate? When fw_words_settled is clear,
-nbl_dev_setup_chan_qinfo() sleeps once more in nbl_hw_sync_fw_cleanup()
-before the routing writes. It then turns the -EIO from
-nbl_chan_cfg_qinfo_map_table() into -EPROBE_DEFER (in the next hunk).
-
-The only place that sets the flag is nbl_res_wait_board_words(), and that
-only happens when the first board-word read is unusable:
-
-drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.c:nbl_res_wait_board_words() {
-    ...
-		common->fw_words_settled = true;
-    ...
-}
-
-So the flag stays 0 on an ordinary cold boot, on kexec, on rebind and on
-every deferred retry. In practice the extra sleep and the deferral are
-the normal control PF behaviour, and the hard -EIO the message describes
-almost never happens. nbl_probe() also reports -EPROBE_DEFER only at
-dev_dbg level.
-
-Could the commit message mention the deferral and the extra wait?
-
-> +
-> +	/*
-> +	 * The op programs one routing entry per unmasked PF and reads each
-> +	 * one back.  A mismatch that survives the op's own retries means the
-> +	 * entry did not stick, which would leave the inter-PF mailbox dead
-> +	 * and surface only as RPC timeouts on the sibling PFs.
-> +	 *
-> +	 * If the pass can still be in flight, ask for a deferred probe: the
-> +	 * retry reruns this function once the pass is over, and the rewrite
-> +	 * then sticks.  With no pass in flight the same mismatch is a
-> +	 * programming failure that a retry cannot fix.
-> +	 */
-> +	ret = nbl_chan_cfg_qinfo_map_table(chan_mgt, common->hw_bus,
-> +					   common->devid);
-> +	if (ret == -EIO && !common->fw_words_settled)
-> +		return -EPROBE_DEFER;
+Does DW25GMAC have the INTM field at the same place in
+XGMAC_DMA_MODE? If so, can the same block be added to
+dw25gmac_dma_init()?
 
 [Severity: Medium]
-Does fw_words_settled actually show whether a firmware reclaim pass can
-still be running here?
+If an indirect channel access times out, does the descriptor ring
+base still get programmed?
 
-The flag only records whether the board words had to be re-read. A pass
-is only started if this probe moved driver_status from 1 to 0.
-nbl_hw_clear_stale_status() knows whether it did, but does not pass that
-on:
+dw25gmac_dma_init_tx_chan() and dw25gmac_dma_init_rx_chan() return
+void. Each does four rd_dma_ch_ind()/wr_dma_ch_ind() calls and
+returns early on any error, for example:
 
-nbl_hw_clear_stale_status() {
-    ...
-	status = nbl_hw_rd32(hw_mgt, NBL_DRIVER_STATUS_REG);
-	if (!(status & BIT(NBL_DRIVER_STATUS_BIT)))
-		return;
-    ...
-}
+    ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
+    if (ret)
+        return;
 
-On a cold boot or a deferred retry the bit is already clear, so no pass
-starts, yet a read-back mismatch is still deferred. The retry also gets
-a freshly devm_kzalloc'ed adapter, so fw_words_settled is 0 again and the
-same path repeats.
+That skips the XGMAC_DMA_CH_TxDESC_HADDR/LADDR(chan) writes, or the
+RxDESC ones, at the end of the function, and the caller can't tell.
+stmmac_init_dma_engine(), stmmac_enable_rx_queue(),
+stmmac_enable_tx_queue(), stmmac_xdp_open() and stmmac_tx_err() all
+go on to set the tail pointer and start DMA.
 
-The comment above says "With no pass in flight the same mismatch is a
-programming failure that a retry cannot fix", but that case never turns
-into -EIO.
+After a DMA reset, the channel is left with the reset value of the
+descriptor base, presumably 0, and DMA is started on it. The AF_XDP
+pool path is worse. stmmac_disable_tx_queue() frees the old ring and
+stmmac_enable_tx_queue() allocates a new one before calling
+stmmac_init_tx_chan(). On a timeout the hardware still points at the
+freed coherent ring when stmmac_start_tx_dma() runs, and the RX side
+has the same problem.
 
-Could a persistent mismatch (a register that won't latch, or a link
-returning all-ones) loop as -EPROBE_DEFER indefinitely? Each retry would
-also print another dev_err() from nbl_hw_cfg_mailbox_qinfo(), and that
-message is not ratelimited.
-
-Nothing triggers a retry when the firmware pass finishes, either. The
-driver core re-runs deferred probes when another device binds, at the
-late_initcall, or from the deferred probe timeout work. The sibling PFs
-are themselves deferred in nbl_probe_chip_deps() until func 0 binds, so
-they cannot provide that trigger.
-
-After a post-boot modprobe, could even a transient deferral leave the
-control PF, and every sibling linked to it, unbound?
-
-The handling is also inconsistent. The same firmware pass clears the
-TX/RX QINFO cfg entries, but an -EIO from nbl_hw_config_mailbox_queue()
-comes back through nbl_chan_setup_queue() to nbl_dev_setup_common_dev(),
-which returns it as a hard failure rather than a deferral.
-
-[ ... ]
-
-> +	ret = nbl_dev_setup_chan_queue(dev_mgt, NBL_CHAN_TYPE_MAILBOX);
-> +	if (ret) {
-> +		/*
-> +		 * Nothing to unwind: chan_info->active is only set on a
-> +		 * successful setup_queue(), so a failed one left no
-> +		 * sender, no registered work item and no mailbox
-> +		 * traffic.  Calling teardown_queue() here would only
-> +		 * take its "channel not active" early exit and emit a
-> +		 * misleading duplicate-teardown warning.  The partially
-> +		 * allocated DMA rings are intentionally kept until devres
-> +		 * releases them at detach (chan_info->dma_allocated
-> +		 * blocks a re-setup).
-> +		 */
-> +		return ret;
-> +	}
+This only happens on an indirect access timeout, but when it does the
+result is DMA into memory the driver no longer owns. Should the
+descriptor base writes happen regardless of the indirect accesses
+failing, or should the failure be propagated, which would mean
+changing init_tx_chan/init_rx_chan to return int?
 
 [Severity: Medium]
-Is there really nothing to unwind in hardware here?
+This entry activates dw25gmac_dma_init(). Should it honour
+dma_cfg->txpbl and dma_cfg->rxpbl?
 
-nbl_chan_setup_queue() programs TX before RX:
+dw25gmac_dma_init() programs dma_cfg->pbl into both burst fields:
 
-nbl_chan_setup_queue() {
+    value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
     ...
-	err = nbl_chan_config_queue(chan_mgt, chan_info, true); /* tx */
-	if (err)
-		return err;
-	err = nbl_chan_config_queue(chan_mgt, chan_info, false); /* rx */
-	if (err)
-		return err;
-    ...
-}
+    value |= FIELD_PREP(XXVGMAC_RXPBL, dma_cfg->pbl);
 
-nbl_hw_config_mailbox_queue() writes the ring base, size and QUEUE_EN=1,
-and only then reads the entry back:
+struct stmmac_dma_cfg in include/linux/stmmac.h documents txpbl and
+rxpbl as separate limits, with pbl substituted only when they are
+zero. The other DMA backends follow that, for example
+dwxgmac2_dma_init_rx_chan() and dwxgmac2_dma_init_tx_chan() use
+rxpbl ?: pbl and txpbl ?: pbl.
 
-nbl_hw_config_mailbox_queue() {
-    ...
-	cfg_tbl.data[3] = FIELD_PREP(NBL_MAILBOX_QINFO_CFG_QUEUE_RST_MASK, 0) |
-			  FIELD_PREP(NBL_MAILBOX_QINFO_CFG_QUEUE_EN_MASK, 1);
-    ...
-	return -EIO;
-}
+stmmac_platform.c parses snps,txpbl and snps,rxpbl from DT into those
+fields, and defaults pbl to DEFAULT_DMA_PBL when snps,pbl is absent.
+A DW25GMAC described in DT with snps,txpbl or snps,rxpbl silently
+gets pbl in both directions instead. A glue driver that sets only
+txpbl and rxpbl and leaves pbl at 0 gets a burst limit of 0.
 
-The commit message says the firmware reclaim pass can make the RX
-read-back fail. If it does, the TX QINFO entry stays enabled and points
-at the dmam_alloc_coherent rings. A failed TX or RX verify can also leave
-a partly enabled entry.
+It also no longer matches stmmac_set_gso_features(), which decides
+TSO eligibility from dma_cfg->txpbl ?: dma_cfg->pbl being at least 4
+and assumes that is what the hardware was programmed with.
 
-active stays false, so nbl_chan_teardown_queue() would take its early
-exit even if it were called. The nbl_core_init() unwind only clears bus
-mastering:
+The BCM8958x glue later in the series only sets pbl, so it is not
+affected.
 
-out_clear_master:
-	pci_clear_master(pdev);
-	nbl_disp_remove(adapter);
-
-The probe then fails and devres frees the rings, while the device still
-has a QUEUE_EN entry whose base points at freed memory.
-
-Isn't this the same stale QINFO problem that nbl_hw_stop_mailbox_txq()
-and nbl_hw_stop_mailbox_rxq() in nbl_hw_init_leonis() now fix for kexec?
-Here it is only cleaned up if nbl binds again. Another driver such as
-vfio-pci that turns bus mastering back on first could expose it.
-
-Should this path call the stop helpers before returning? The final patch
-in the series does not change this path.
-
-[ ... ]
-
-> +/*
-> + * Tear down control device: deinit_module sets driver_status=false
-
-[ ... ]
-
-> + * binds - both of which device_links_busy() reports as busy.  That
-> + * function is deliberately lock-free, so it is the link state, not a
-> + * lock, that a supplier cannot slip past: it re-reads the supplier's
-> + * links.status and the new link's status after device_link_add() and
-> + * defers if the control PF started unbinding in between, so even a
-> + * sibling's first probe cannot come out of it holding a
-> + * SUPPLIER_UNBIND link.
+Can dw25gmac_dma_init() use dma_cfg->txpbl ?: dma_cfg->pbl and
+dma_cfg->rxpbl ?: dma_cfg->pbl like the other backends?
 
 [Severity: Medium]
-The teardown ordering in this comment depends on
-nbl_probe_chip_deps() always leaving the sibling's new link in
-DL_STATE_CONSUMER_PROBE. Is that guaranteed?
+With this entry, is anything serializing access to the indirect
+channel registers?
 
-Both checks around device_link_add() are lock-free reads of
-mgt->dev.links.status and mgt->dev.driver, and neither looks at the
-link. On a sibling's first probe, before the link exists:
+rd_dma_ch_ind() and wr_dma_ch_ind() in dw25gmac.c each do a
+multi-step sequence on the single device-wide pair
+XXVGMAC_DMA_CH_IND_CONTROL and XXVGMAC_DMA_CH_IND_DATA: write DATA
+(for a write), write CONTROL with the mode and channel, poll for
+XXVGMAC_OB to clear, then read DATA (for a read). No lock is held.
 
-- the sibling passes the pre-check while func 0 is bound to nbl
-- func 0 starts unbinding; device_links_busy() finds no consumer link,
-  sets links.status to DL_DEV_UNBINDING and returns false
-- device_link_add() runs and device_link_init_status() starts the
-  link in DL_STATE_SUPPLIER_UNBIND (or DL_STATE_DORMANT if the unbind
-  has already finished)
-- func 0 finishes unbinding and binds to nbl again:
-  device_links_driver_cleanup() leaves the link DORMANT, and
-  device_links_driver_bound() for func 0 moves it to
-  DL_STATE_AVAILABLE and sets links.status back to
-  DL_DEV_DRIVER_BOUND
-- the post-check sees DL_DEV_DRIVER_BOUND and the nbl driver, and
-  returns 0
+dw25gmac_dma_init_tx_chan() and dw25gmac_dma_init_rx_chan() use
+them, and both can run concurrently at runtime:
 
-The sibling then continues into nbl_core_init() with the link in
-DL_STATE_AVAILABLE. When it finishes probing,
-device_links_driver_bound() for the sibling hits the WARN_ON() for a
-link that is not in DL_STATE_CONSUMER_PROBE. If func 0 is unbound
-again before that, device_links_busy() does not count an AVAILABLE
-link as busy, so nbl_remove() on func 0 can run
-nbl_dev_remove_ctrl_dev(), with its firmware QINFO reclaim, and
-nbl_res_remove_leonis() underneath the sibling's mailbox setup. The
-sibling's bind then forces the link to DL_STATE_ACTIVE,
-device_links_driver_cleanup() for func 0 warns, and the sibling stays
-bound while func 0 is unbound.
+- With STMMAC_FLAG_MULTI_MSI_EN, stmmac_msi_intr_tx() is a separate
+  IRQ per TX channel. Two channels taking tx_hard_error at the same
+  time run stmmac_tx_err() -> stmmac_init_tx_chan() on two CPUs.
 
-The two reads in the post-check are not a consistent snapshot
-either. If func 0 is moved to another driver such as vfio-pci in that
-window and then back to nbl, links.status can be sampled while it is
-bound to vfio-pci, and dev.driver after really_probe() has already
-set it to nbl but before func 0 has finished probing. The sibling
-would then reach its mailbox setup before func 0's nbl_dev_init() has
-programmed the QINFO routing.
+- stmmac_xdp_enable_pool() and stmmac_xdp_disable_pool() only stop
+  the target queue, then call stmmac_enable_rx_queue() and
+  stmmac_enable_tx_queue() in process context. A TX hard error IRQ on
+  another queue can run stmmac_tx_err() in the middle of that, on
+  another CPU or by interrupting the same one.
 
-This needs root to unbind and rebind func 0 during a narrow window,
-but the comment presents the ordering as a hard guarantee that
-nbl_dev_remove() relies on.
+If two sequences interleave, one side's CONTROL or DATA write lands
+inside the other's transaction. The descriptor cache size, prefetch
+threshold or TC mapping gets programmed into the wrong channel, or a
+read returns another channel's value. Nothing reports it.
 
-Could the first probe, the one that creates the link, add it and
-then return -EPROBE_DEFER, so that the probe which actually proceeds
-has always gone through device_links_check_suppliers()? That check
-runs under device_links_write_lock() and serializes against
-device_links_busy(), which the lock-free reads here cannot do. Or is
-there another way you had in mind to close this window?
+Since one of the callers is a hardirq handler, this seems to need an
+IRQ-safe spinlock around each indirect transaction, which also means
+the poll inside has to be the atomic variant. Is there a reason it is
+safe as is, or would you add a lock for the indirect pair?
+
+[Severity: High]
+With this entry, the TX error recovery path can now reach
+dw25gmac_dma_init_tx_chan(). Doesn't that run in hardirq context?
+
+dwxgmac2_dma_interrupt() returns tx_hard_error on XGMAC_TPS or
+XGMAC_FBE. stmmac_interrupt() (through stmmac_dma_interrupt()) and
+stmmac_msi_intr_tx() both handle that by calling stmmac_tx_err()
+directly from the IRQ handler. stmmac_tx_err() then calls
+stmmac_init_tx_chan(), which is dw25gmac_dma_init_tx_chan() for this
+entry.
+
+dw25gmac_dma_init_tx_chan() does four indirect accesses through
+rd_dma_ch_ind() and wr_dma_ch_ind() in dw25gmac.c. Both helpers poll
+with a sleeping poll:
+
+    ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL,
+                             reg_val, !(reg_val & XXVGMAC_OB),
+                             100, 10000);
+
+The non-zero sleep_us makes poll_timeout_us() call might_sleep_if(),
+and usleep_range() whenever XXVGMAC_OB is still set on the first read.
+On a DW25GMAC, any TX hard error then sleeps in hardirq. That is a
+scheduling while atomic bug, and CONFIG_DEBUG_ATOMIC_SLEEP will warn
+even when the first read succeeds.
+
+Can these helpers use readl_poll_timeout_atomic()? Or is the indirect
+access slow enough that the recovery needs to be deferred out of the
+IRQ handler for this core?
 
 [Severity: Low]
-This isn't a bug, but does this comment match nbl_probe_chip_deps()?
-After device_link_add(), that function only re-reads the supplier's
-state:
+This entry uses dwxgmac210_vlan_ops, which has the hardware tag filter
+callbacks. Should dw25gmac_setup() also set mac->num_vlan?
 
-	if (READ_ONCE(mgt->dev.links.status) != DL_DEV_DRIVER_BOUND ||
-	    READ_ONCE(mgt->dev.driver) != pdev->dev.driver) {
+dwxgmac2_setup() in dwxgmac2_core.c does this:
 
-Its own comment says the returned link pointer "is good for the NULL
-check only", because the driver core can free the link. It also says the
-unbind race is covered "without reading link->status".
+    mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
 
-Could this comment be corrected so a later change doesn't add a
-link->status read based on it? The final patch in the series leaves this
-comment unchanged.
+dw25gmac_setup() has no such call. num_vlan therefore stays 0 from
+devm_kzalloc_obj() in stmmac_hwif_init().
 
-[ ... ]
+stmmac_vlan_rx_add_vid(), stmmac_vlan_rx_kill_vid() and
+stmmac_vlan_restore() in stmmac_main.c all gate the perfect filter path
+on this field:
 
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> index 35901ddcfa2af..a914d4c9be138 100644
-> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
+    if (priv->hw->num_vlan) {
+        ret = stmmac_add_hw_vlan_rx_fltr(priv, ndev, priv->hw, proto, vid);
 
-[ ... ]
+Take a DW25GMAC probed through this entry with no plat->mac_setup. Its
+VLAN tag filter table is never programmed, and filtering falls back to
+the hash filter only.
 
-> @@ -1276,25 +1291,67 @@ static void nbl_hw_get_real_bus(struct nbl_hw_mgt *hw_mgt, u8 *bus)
+The BCM8958x glue later in the series sets mac->num_vlan = BRCM_MAX_VLANS
+itself, so it doesn't hit this. Other DW25GMAC integrations that use the
+generic setup path would.
 
-[ ... ]
-
-> +	for (i = 0; i < NBL_QINFO_MAP_VERIFY_RETRIES; i++) {
-> +		spin_lock(&hw_mgt->reg_lock);
-> +		nbl_hw_rd_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id),
-> +			       &data, sizeof(data));
-> +		data = (data & ~mask) | want;
-> +		nbl_hw_wr_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id),
-> +			       &data, sizeof(data));
-> +		nbl_hw_rd_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id),
-> +			       &got, sizeof(got));
-> +		spin_unlock(&hw_mgt->reg_lock);
-> +
-> +		if ((got & mask) == want)
-> +			return 0;
+> +		.hwtimestamp = &stmmac_ptp,
+> +		.ptp = &stmmac_ptp_clock_ops,
+> +		.mode = NULL,
+> +		.tc = &dwmac510_tc_ops,
+> +		.mmc = &dwxgmac_mmc_ops,
+> +		.est = &dwmac510_est_ops,
+> +		.setup = dw25gmac_setup,
 
 [Severity: Medium]
-Does this read-back catch the race the commit message describes?
+With this entry, probe can now reach dw25gmac_setup(). Will a 25G link
+then be programmed as 10G?
 
-Each entry is checked once, a few MMIO accesses after its write. Then
-nbl_chan_cfg_qinfo_map_table() moves on to the next func_id:
+dw25gmac_setup() in dwxgmac2_core.c puts the 25G encoding in the xgmii
+field:
 
-	for (func_id = 0; func_id < NBL_MAX_PF; func_id++) {
-		if (!(pf_mask & (1 << func_id))) {
-			ret = nbl_hw_cfg_mailbox_qinfo(p, func_id, bus,
-						       devid, func_id);
+    mac->link.xgmii.speed25000 = XGMAC_CONFIG_SS_25000;
 
-For a given entry K there are three cases:
+The only reader of a 25G speed value is stmmac_mac_link_up() in
+stmmac_main.c, and it reads the xlgmii field:
 
-- A pass that clears K before it is written does no harm, because the
-  write sticks.
-- A clear between the write and the read-back is caught.
-- A clear that lands after K's read-back is never seen. That covers the
-  rest of the loop, queue setup and init_module.
+    case SPEED_25000:
+        ctrl |= priv->hw->link.xlgmii.speed25000;
+        break;
 
-If the pass is still running when the sync window ends, the third case
-seems the most likely. The probe then succeeds, nbl_hw_init_module() sets
-driver_status, and the routing quietly differs from what was programmed.
-That is the RPC timeout symptom on the sibling PFs that the commit
-message says this prevents.
+For DW25GMAC, link.xlgmii.speed25000 is never set, so it stays 0.
+link.caps includes MAC_25000FD, so phylink can resolve SPEED_25000, for
+example on 25GBASE-R. stmmac_mac_link_up() then clears the SS bits and
+writes back 0, which is XGMAC_CONFIG_SS_10000. The MAC runs at 10G while
+the link is at 25G, and no warning is printed.
 
-The TX/RX QINFO cfg entries that nbl_chan_setup_queue() writes later have
-the same gap. Its own comment admits the window between the read-back and
-the doorbell is not covered.
+The in-series BCM8958x glue uses mac_setup and limits the link to 10G,
+so it avoids this. A platform with a real 25G DW25GMAC on this generic
+path would hit it.
 
-Is a final re-check of the routing table and cfg entries needed once
-programming is complete?
+Should dw25gmac_setup() set link.xlgmii.speed25000 instead? The other
+option is for stmmac_mac_link_up() to pick the field based on the
+interface.
 
-> +
-> +		if (i + 1 < NBL_QINFO_MAP_VERIFY_RETRIES)
-> +			usleep_range(NBL_QINFO_MAP_VERIFY_MIN_US,
-> +				     NBL_QINFO_MAP_VERIFY_MAX_US);
-> +	}
-> +
-> +	dev_err(hw_mgt->common->dev,
-> +		"qinfo %u (bdf %u:%u.%u) mismatch, read 0x%08x\n",
-> +		func_id, bus, devid, function, got);
-
-[Severity: Low]
-This isn't a bug, but the bus and device here are printed in decimal. The
-dev_err() prefix, lspci and pci_name() all use hex, so a bus of 0x3b
-shows up as 59. Would %02x:%02x.%u be easier to match against the
-device?
+> +		.quirks = NULL,
+>  	},
+>  };
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218010807.4605-1-illusion.wang%40nebula-matrix.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218015600.162555-1-jitendra.vegiraju%40broadcom.com
