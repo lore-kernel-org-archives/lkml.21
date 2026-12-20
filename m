@@ -1,76 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797803121;
-	b=1tm/sJyDB+4fo/a7ne3zhf0KD+Qb3CJOdcFOOTVdOX4kJ9UXWRtMLHj2kvvPxsgGeQxt
-	 l3tyg/HZorxxJKAVhN84Klhrgcpo9AhkcU+2hxsHA+96fVU6BtbukTyPELsyPqrncafzw
-	 esqC9C+1fBKEasoMfcKtAt5PbsBCDvofNoAPjiB4bLQhaBgylN7GrKunUd6vWu079imF8
-	 U30hRUH37D8TOAkvrEkf8G4dtTahAANCAb5t8ot1UFVUqK9am2amnRYaN0SS87tMmFrUc
-	 x8kTAicHf8yzUD4naT/DHWzaiY3kGncHcG8DeQoZEIgwq7CgA+i1BvrxWVQfSqRryJw==
+	t=1797803638;
+	b=HuL01kSLtUJy1x+DRnq6BDgkc+mYT3KOBarWvRSPuPiWHt4qaTs0NcQgIkjH9gimwElY
+	 dGqP7dkNsGc+OSmCnkzUpkW4LLA5MLG7uN9meFm1IX055fR2jN8qRr7IhbKzFRnuRsoFz
+	 6iGYRym0IczaEeF0yQ26AzCo7FiyzXtzFppCxjFV0iR60siJvNcw6jMv3VRBPChFeLHo4
+	 HSEI7HADGrup3hxvgFjiWN2z/D3qnYjoF5Xrcgz/gv5GODJvld7zkewnzRf/Cr/rnyvl/
+	 YDULt79uGvOWAlovprBbuDSorhw11wOdjddZu/XLD/XV9FVsW1itP4aJMBvONOA9Xcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797803121;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=RBoKdG5wHE46TQDxddTS3L7GdLETq96arZlR/9qtqtM=;
-	b=V3H9yx7iByLSIMWZS5rLn/hr8MHI6dHatrUtS3SRoXd79aY/54XxqwjV3D6q7r+IZ4AQ
-	 FnJ9HEIMKIlUqjLXGHOihiwz4MJ3SuPLolW4qIkvXdDZvfvtF6cFE+/M3KCpxYunx5rlh
-	 qhyKGKX6PI9ea4ms2VxDOEq/jW+vwRyJllNWPl5S2C5GdTnePyy9+qBPNZ0gRYOXsA0Vb
-	 rcY5Nx6/vXEbjHjAfo/UqcX7BI5bJkPwtRtSh0dYgxO2vdJ/xdcErY4YHeN+sNCBuQGHn
-	 +erNHumP9fJAN09XGX/EvYueg+FJ+nMhthqfHsnHA5YsTOHBqbnCia0SG2B9QiQHFfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797803638;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sF6HZczDCPMXPnTcEAeVe93VyYl9YZVj9IVy2UtOe3g=;
+	b=yXwgZMUohYhSGfKfSiBzVNV3WrdNqXi0OYryadIpj5W3AG0gU9D2T8Q5tjzEmR8B47H4
+	 4Zafgv824aHmKmnsCSuBq8V1Ir0ssF4a8QQvvHZAjWLoOs+FEmrG5gG7kOWUXmDhgfIYh
+	 GjHCydF1YFb1uYb6Op9DVi1SmPEokZ26uOdq+HG5he+3GCY+3hAPQQjY+30w2k2GE5uib
+	 iSfTwnTGJjWvs53trO1dkz7BZCxWIRo2K7DEt43gynnrTPuPDmEIHlQpP1Mq/cw7KWPDa
+	 Z1N6xwHgM4AFRHT7fv77udV6b2fYSHyoCHI2i+AmJatnRvNmlKB6zOAseDjv0hDKzSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hJjLowlg;
-	arc=none smtp.remote-ip=212.27.42.6
-Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMKrXc7H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BFC606A31A;
-	Sun, 20 Dec 2026 21:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49BFC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F449606A31A;
+	Sun, 20 Dec 2026 21:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hJjLowlg
-Received: from l30177.home (unknown [IPv6:2a01:e0a:ac2:22b0:650b:4376:a864:3ae7])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 0C491780316;
-	Sun, 20 Dec 2026 22:44:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797803112;
-	bh=99Vg0d4HaeEppXeezUlo4Hc0ZfUlnjLX6BclUBx9Csg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=hJjLowlgmEutGvEZxgk6aZmldfDfZXvrinvNyO5vdYfyk2uJp8NJvW73A+Ax6fjPB
-	 /f20+CRCl6Y2yM4XMzkOHFv0WTomKeBPzvFoN/t/N0V68NFG76dOAo6t4SgUoWeTUe
-	 jod8WPs98lc/PcSztWXb1lGpScKK6V4BJwh4h2i3HkfXAZATZk4V3tMdyZBiSzGJ+J
-	 0BR5PRJyXAdr6B+qwfzi8AuLsUMHlcea5uLySVIewJL6S3eq5FhzzJumLk1CGVs7LD
-	 1HOHsMgGjSco7N0UgU8jiwtIZ9J7cr/6HJ7yjpPlkZl/YEHEM5vsdkTGIUtJQQyuxs
-	 7c1fQAfXJNfHg==
-Date: Sun, 20 Dec 2026 22:44:50 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	=?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
-	Danielle Ratson <danieller@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Message-ID: <ayhMUrmiGvucmXL2@l30177.home>
-References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
- <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
- <20261219151215.0591f141@kernel.org>
- <ayccvAE0a1XrSQ_a@L30177.local>
- <20261219164353.19900be4@phoenix.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMKrXc7H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EC4E1F000D9;
+	Sun, 20 Dec 2026 21:53:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797803638;
+	bh=sF6HZczDCPMXPnTcEAeVe93VyYl9YZVj9IVy2UtOe3g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YMKrXc7HpBUJhPJYjBRe4305+tl8eCVAmnqUvahzdtm36BdRrnRF/ZCNPGadzTUNE
+	 9Q30tlc4+OpjTxhe/D5k44EyWhTE2OmTvV64MQ5CG8dlwTJPJ/a82hPZ0xZ2UU/Ty9
+	 soydGMOAB2stiPK1Y/2CRCgOoCYqfEQCUcONs6EujMiAJ1jh/4gRLSPl/81HDK9aAV
+	 u1LgzRZuYFdBJNcIvBRS2vpuo97YUG+yDtB0ZZqhCbmXGTnxEySmmj9ViOfWwuNlYy
+	 Rvm48vJbQtLuaTN1E10fzs+ROpWawNLlUg0n6IShBF9U92nt72P0I3hZC/nO2cCAgl
+	 L2HCEKGQp269Q==
+Subject:
+ Re: [PATCH net-next] net/sched: etf: update parent backlog on expired drops
+From: netdev-bot+sashiko@kernel.org
+To: jbt24@mails.tsinghua.edu.cn
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 21:53:56 +0000
+Message-ID: <179780363696.3147.13604181645767978683@kernel.org>
+In-Reply-To: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,29 +64,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261219164353.19900be4@phoenix.local>
 
-On Sat, 19 Dec 2026 16:43:53 -0800, Stephen Hemminger wrote:
-> What about interoperability? If I remember correctly Cisco had
-> there own non-standard extensions to LISP.
->
-> What did you test with? Linux to Linux is uninteresting.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-I ran some interoperability tests: first with lispers.net as an xTR,
-and then today, as you asked, with an evaluation image of a Cisco
-CSR1000v as another xTR.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-For the Cisco tests, I used static mappings, with the Cisco CLI and
-with the iproute2 LISP extension. I have also started running the
-same tests with the WIP FRR lispd.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In all cases tested so far, the kernel LISP implementation
-interoperates correctly with the Cisco xTR. It is expected
-since most of the interop issues will be with the control plane.
+- [Medium] This patch adds a qdisc_tree_reduce_backlog() call to
+  timesortedlist_drop() in net/sched/sch_etf.c.
 
-I'll add few line about it into the v7.
+--
 
-thank you,
-  Vincent
+net/sched: etf: update parent backlog on expired drops
+
+The patch makes timesortedlist_drop() call qdisc_tree_reduce_backlog()
+after it drops expired packets. Without this, ancestor qdiscs keep stale
+qlen, backlog and drop counters when etf sits under a parent such as cbs
+or prio.
+
+> diff --git a/net/sched/sch_etf.c b/net/sched/sch_etf.c
+> index aaafcf640bc7e..338baa6493f44 100644
+> --- a/net/sched/sch_etf.c
+> +++ b/net/sched/sch_etf.c
+> @@ -201,7 +201,9 @@ static int etf_enqueue_timesortedlist(struct sk_buff *nskb, struct Qdisc *sch,
+>  static void timesortedlist_drop(struct Qdisc *sch, struct sk_buff *skb,
+>  				ktime_t now)
+>  {
+> +	unsigned int prev_backlog = sch->qstats.backlog;
+>  	struct etf_sched_data *q = qdisc_priv(sch);
+> +	unsigned int prev_qlen = sch->q.qlen;
+>  	struct sk_buff *to_free = NULL;
+>  	struct sk_buff *tmp = NULL;
+>  
+> @@ -227,6 +229,8 @@ static void timesortedlist_drop(struct Qdisc *sch, struct sk_buff *skb,
+>  	}
+>  
+>  	kfree_skb_list(to_free);
+> +	qdisc_tree_reduce_backlog(sch, prev_qlen - sch->q.qlen,
+> +				  prev_backlog - sch->qstats.backlog);
+
+[Severity: Medium]
+Can this tree walk read the wrong qlen when QFQ is the parent of etf?
+
+timesortedlist_drop() runs from etf_dequeue_timesortedlist(), and by then
+the parent's ->peek() has already returned the expired head.
+etf_peek_timesortedlist() hands that skb back without dropping it:
+
+    p = rb_first_cached(&q->head);
+    if (!p)
+        return NULL;
+
+    return rb_to_skb(p);
+
+For a tree such as DRR/HFSC -> QFQ -> ETF with SO_TXTIME packets that
+expire while queued, the call chain is:
+
+drr_dequeue() / hfsc_dequeue()
+  qfq_dequeue()
+    qfq_peek_skb()
+      etf_peek_timesortedlist()     <- returns expired head
+    qdisc_qlen_dec(sch)             <- QFQ qlen is now T-1
+    agg_dequeue()
+      qdisc_dequeue_peeked(etf)
+        etf_dequeue_timesortedlist()
+          timesortedlist_drop()
+            qdisc_tree_reduce_backlog()
+
+Here T is the number of packets in QFQ before this dequeue, and n is the
+number of expired packets etf drops. When the walk in
+qdisc_tree_reduce_backlog() moves from QFQ to the grandparent, it
+decides whether to notify using:
+
+    notify = !sch->q.qlen;
+
+At that point QFQ's qlen is T-1-n, not T-n.
+
+If T == n, QFQ's qlen briefly wraps to UINT_MAX, so the grandparent never
+gets a qlen_notify for QFQ going empty. Under DRR, QFQ's class then stays
+at the head of q->active. Each drr_dequeue() peeks QFQ, gets NULL, hits
+qdisc_warn_nonwc() and returns NULL. Can sibling classes stall like this
+until QFQ receives a new packet?
+
+If T == n+1 and the one remaining in-time packet is not dequeued,
+qfq_dequeue() restores the count with qdisc_qlen_inc(). By then the walk
+has already seen 0 and sent a spurious qlen_notify. Under HFSC,
+hfsc_qlen_notify() makes the class passive and removes it from the
+eltree. hfsc_enqueue() only reactivates a class when this is true:
+
+    first = !cl->qdisc->q.qlen;
+
+That never happens again while QFQ still holds a packet. Would a
+link-share-only HFSC class over QFQ then never be scheduled again? Under
+DRR/ETS, the leftover packet would sit there until the next enqueue to
+that class.
+
+codel_peek(), fq_codel_peek() and dualpi2_peek() drop packets and call
+qdisc_tree_reduce_backlog() inside ->peek(). That happens before QFQ's
+pre-decrement. The other qdiscs that drop at dequeue time use
+qdisc_peek_dequeued(), so they also drop during peek. As far as I can
+tell, etf is the only child that now reaches this window.
+
+Before this patch, the same tree was not in better shape. QFQ's qlen
+stayed inflated with no active aggregates, so qfq_choose_next_agg() could
+return NULL and qfq_peek_skb() would be called with it. Still, the commit
+message describes the fix as covering any etf that is "not root and lacks
+TCQ_F_NOPARENT", and that includes this topology.
+
+Would either of these close the window: dropping expired packets at peek
+time, as codel_peek() does, or moving qdisc_qlen_dec() in qfq_dequeue()
+after a successful agg_dequeue()?
+
+>  }
+>  
+>  static void timesortedlist_remove(struct Qdisc *sch, struct sk_buff *skb)
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216213921.569679-1-jbt24%40mails.tsinghua.edu.cn
