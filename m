@@ -1,105 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763656;
-	b=1HsS4eFLjJ9gyAqNGUcTSNyC81g4yAzOG7Unz5DA36SfvwKGYT5nDYQO3BxSa/3AMAZU
-	 Zlb/j1bS2rON3EiCg5LPcUsqmnPUkPg63ujFc+TrDT6gfwnVGbKFXw4LrXvkla590lfV9
-	 YOVCtOqKqwAlcJO6CHsbQqZ8gngb/vg18fFwo1n4iLhrbpbjQCNU2+rC5/+RIRqv2Nf0L
-	 YTvECdy7qKjsAtvqEX+GeiecIrfP9FuGW4b6EIA4T9wSv4Zzkd8R/OS/ceusrhsyY87bS
-	 5tY4sMav+3jEjeny8snTbmwQYdARNAujxBF37r1s5vkmo7duOV67rs3blhzcPYt5RpQ==
+	t=1797763654;
+	b=Z1Aa3ya6RXDf9bagDInNliEhxp4kCaIZ4Q3DdB8SPMX4W9iBpvWvarJ8VOzvFSBfTO/T
+	 qJy/JA/t+LZ7+p5UtLsl+z0K9zsba+XL38zghURMXk6SPjzQQo2MPKFLOBpcRVVjSXYse
+	 L8TJj2dWQ8VizAuuMQCdP3JFfMCFLcnGj4rZkE05LnxcXpQO+ygcIIqndCjSN8X2WPWNH
+	 z1OJbLApjCZqEnKhqE4YB9878xN0ZxvSbceKlRLRj3LQSA4wtqFMsBXBg2Yc5qkXfHgo6
+	 fOiBOP+tRcPXb1zl/ffnShn1U//eYAQMZPSull83m8gY4NBx81f5eDJdEfreAaN91qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763656;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Z/e9o3FMGguj2tK+PYk24J3br9l2Td9R/d9+EFmEaCA=;
-	b=Za8QaQIYcJot+38/ZVT6eluBWhimdsX4RU8PQ2v90ntBqMgB6iTWBFXSFYQAgsNiKisl
-	 ZTOi3QYlsNW6i/0K1cHWDBmVDe6cHQvkupJusz733mWRgds1b+Kze7bbNGZzUvXNlqi5I
-	 hXOHGySGOe8MKfAWgnpahEgELWEiLpUo9iRUJr1vIP6JdeR2m/5vNcAcYBgeIIUkSHekH
-	 FF+e4KKPk5r3t6a1SE5E2WKbSxx9Utkd0rTIJIovh2oFS55TaitEAzjBQbVYk5yGfWnS6
-	 wjqJFha9sPMxzH4LYziNulq4jjH2s3DR/i8Uu9aNv/aEGNXhlO/17tl/xdbQFrmCSBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763654;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OJ2eV6VAk66kHCzElt00MSvJsKjZHjBLFuTpUhtbxRw=;
+	b=o77eJqtaDMivIPX6YgegEYwvkDa55tQqQts9AnBvJhYU7oLjMGDImC0tfAnF0tU/zUXG
+	 6OfDjRI6npYUhTacvHKPqDl0dtN5xEVC57iFjkFlUa+XXPp0p2QNo1lq5WubMlUbAkFJ3
+	 XIA8nIbxKDO/8KkOGya7w50YKVJBtx2TeaKvvImvAEYiZxx58zUYKxJkw4DVWRlJUBFW3
+	 H3GD3mLM3wWwETDvsDBltYcy3qQZ9alOwZf7F9GRK13sk0aRDN1Qj7kp3Qiu5Mw3L+2o7
+	 GwRkFwDm9P4O4rvPojTD/WwuU/JbfLIPZhs04dPYI4/Pm8azVpN1XaN1S7Y/vfHhsYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="Lq+ljwY/";
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=iKMumZ1S;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DAC606A335
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DAC606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211BC606A31A;
+	Sun, 20 Dec 2026 10:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 211BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Lq+ljwY/
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso194070a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 02:47:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797763654; x=1798368454; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z/e9o3FMGguj2tK+PYk24J3br9l2Td9R/d9+EFmEaCA=;
-        b=Lq+ljwY/hQcjXd7g/iIhuZK4DU/hIxGz2sYqhmDUcsb6pV9WFyQ6noPCW9w+G6NhOT
-         vhpI0HgEieXdkOFvbXHrW62K1p3830uVh8gk05LAAEZke7GAkqFLOz/ZnSOa3Pm+cyH7
-         i1sMGju00iaVOeWwjESROYUWGP/l7TfnFsUJeYyHoOVVFEUes+LNTB6P35RfgTCtZ90y
-         IPxczETDaSrPHNCllZxbrxsx6QJ1sW0EgggxAe2GOjEeWM0fuNQKtFBgIGdVFRtnSVe3
-         LQy9ht4I5xbBhKvEmRrFNgsIQmAFnYC1MQjjsE6D0H4TjwzAUINkiE/5kAC6QQlo2lr+
-         AzCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797763654; x=1798368454;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z/e9o3FMGguj2tK+PYk24J3br9l2Td9R/d9+EFmEaCA=;
-        b=GyiDAfUNR+Kc9l3pdqFHrmAkeIz9QFz4HJpnRpTD728Q20ny0nL/NJ8t1vjwADw9wN
-         DvbUbw3LiHaSDt4/UPrUYMqx6isc3Jn8Us2D6iQSfr0FeXsSobfldf2yLzOBoN9xjnOQ
-         mj3f2vlxoj5B3hL7e/cJ8tA95mbPQQW21CEAhTVC7i3Wev0N98heOfe5MSh413uJKcHB
-         zGefXWkN0fZI1QgfccIuj0hrvCvbdyEKQaXp988/evykjjSe5Ac2hGD35f9aX4QKwdYr
-         OFwTIQNUck93OvIWIC38ErV/JcOOHANCJxSJSJEFTGMhrNSih5+zsc5gBmZrVLM5O4xg
-         6+7w==
-X-Forwarded-Encrypted: i=1; AL+hErErpafSm2vMJUgsrBIjCPWvgTZmuDfzabb2nlDBPnRZcx8MyMGQDCTr6/LZimf/K4PsOu7oENBJ8KKwWcQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdnP5uSMmVbShsimVVaBiIBcfQR5w5KyyZCGvklVbSxE97IWW/
-	59/dnTCDDj4ldHuqoxYj09PX4J9DijSdAum5SRlRUmdoOFKT1P7zpGvhldHrdAE5mmo=
-X-Gm-Gg: AZFdTZdPuqo3XgfUAETPLh6sTC0jq9yOM84u0i9+aJrZoNfmojSqg7TH8Lwrk3D34HH
-	OROgiB+lRQbV6gv8G2IoqLUEzGniTsstNJ++An8YGpf3fCZ3YStKuOedTcb3bmk6/32R+rRtLSj
-	ADpz9vH+ISFTsBbklJwGjyokpIKZHqv9ksHxynmZWU9Jd3fiOfF73v1Akol5oH9yknk2fob2C3P
-	C8v5POwG4VaiHihX+IXMiMgxxg3cjszTRJqAymqFHUu6tX8U5lQtuG0hwMUlAZ8H+uKIXRO1cLx
-	NQNCbTi3zlG1MZO0TzmiaJvmBhqj6WYtUxRN2Vdedzm/J8hOJVxI9LbxwXOs2lzWiIqDwQzI4Zo
-	ZRdR/PXHGjRP046FF70gr5xeuXwUoNS2U63PKcaPxyI4fJO8ufnrJdc4Xln4MYwGyu+I8UFyOtX
-	paPv4I63D+wmzbsmkBu06OEzfn28PCaN+Cgrfg7P3gWsJjEgEro9Xu3lOP+eWiAoUkItjkgxpZt
-	iCG0ubLW/2j6ae4Ib4C2tZSobKPZVszhdEQk0ubWTz/9/BVZlfcltXqtIf1bCGM6quSw5Zued69
-	oRwPEtH4ZPiiIh1xhEfINJnDKnE3gHUixq6bN44OLUXN8Taxxj2ZR6akQyL8fzU81z59owbNjDg
-	8HYQ8fXM+D6M5eCxG+32wCFW1YF9PgeN4Hvs=
-X-Received: by 2002:a17:90b:3145:b0:3b9:ba44:a0f3 with SMTP id 98e67ed59e1d1-3b9ba44a57amr2766003a91.15.1797763654619;
-        Sun, 20 Dec 2026 02:47:34 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db38120sm6493713a91.3.2026.12.20.02.47.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 02:47:34 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=iKMumZ1S
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=OJ2eV6VAk66kHCzElt00MSvJsKjZHjBLFuTpUhtbxRw=; b=iKMumZ1SzihoDYDBV+/IyaSZFP
+	ldORD1Q++jKY27g/or+H5L8/mSJMJyaDT5EmWxMy2VNVPHK++dj1lVLOfEO0fpy6i4yJr/YwWZWGj
+	7+n45H4EIorYNIuw4I7EW03VdMQGzAezZDb+Wg8AsUfYj8XcN9wKAmSnVediOFn7PwA0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfERr-006Dpt-8v; Sun, 20 Dec 2026 11:47:27 +0100
+Date: Sun, 20 Dec 2026 11:47:27 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Hanyang Zhou <justiceupholdyqm@gmail.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: "William A. Kennington III" <william@wkennington.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
-Date: Sun, 20 Dec 2026 10:47:33 +0000
-Message-ID: <20261220104733.891104-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Luke Howard <lukeh@padl.com>
+Subject: Re: [PATCH net-next v3] net: dsa: mv88e6xxx: size ATU snapshot
+ buffer and region by num_macs
+Message-ID: <1c3a3669-e791-4ba0-a084-1a604152b183@lunn.ch>
+References: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,44 +67,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
 
-ftgmac100_adjust_link() derives rx_pause and tx_pause solely from
-phydev->pause and phydev->asym_pause, ignoring the local pause
-advertisement. That violates IEEE 802.3 Table 28B-3 in 10 of the 16
-local/partner combinations (for example, when both ends advertise
-Pause + Asym_Pause, tx_pause is cleared instead of enabling symmetric
-TX+RX pause; when local advertises neither and partner advertises
-Pause, both TX and RX pause are enabled).
+On Sat, Dec 19, 2026 at 10:48:33PM -0600, Hanyang Zhou wrote:
+> From: Luke Howard <lukeh@padl.com>
+> 
+> The ATU devlink region and its snapshot buffer are both sized by the
+> number of forwarding databases, but the ATU can hold up to
+> mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
+> 
+> Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
+> Assisted-by: Claude:claude-opus-4-8
+> Signed-off-by: Luke Howard <lukeh@padl.com>
+> Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+> ---
+> v3: regenerated so the patch survives mail transport intact (the v2 copy
+>     arrived with the leading space stripped from blank context lines, which
+>     is why it did not apply). The base blob is still 124f986 and the change
+>     is byte-identical to v2; there is no code change in this revision.
+>     Added the discovery/testing information requested by the patchwork bot.
 
-Use phy_get_pause() so negotiated flow control is resolved against both
-local and link-partner capabilities per IEEE 802.3.
+Still does not apply.
 
-Only update negotiated pause when the link is up (new_speed != 0) so
-link-down/phy_stop() does not clear priv->rx_pause/tx_pause to false
-and trigger a spurious MAC reset on NC-SI reopen.
+https://patchwork.kernel.org/project/netdevbpf/patch/CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com/
 
-Fixes: 7c8e5141ca63 ("ftgmac100: Add pause frames configuration and support")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- drivers/net/ethernet/faraday/ftgmac100.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Please send it to yourself, and apply it using "git am", which is what
+we do.
 
-diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 565bda9328146..dafb6fb310996 100644
---- a/drivers/net/ethernet/faraday/ftgmac100.c
-+++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -1471,10 +1471,8 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
- 		new_speed = phydev->speed;
- 
- 	/* Grab pause settings from PHY if configured to do so */
--	if (priv->aneg_pause) {
--		rx_pause = tx_pause = phydev->pause;
--		if (phydev->asym_pause)
--			tx_pause = !rx_pause;
-+	if (priv->aneg_pause && new_speed) {
-+		phy_get_pause(phydev, &tx_pause, &rx_pause);
- 	} else {
- 		rx_pause = priv->rx_pause;
- 		tx_pause = priv->tx_pause;
+If you cannot figure out what is corrupting your emails,  maybe look at:
+
+https://b4.docs.kernel.org/en/latest/contributor/send.html
+
+	Andrew
