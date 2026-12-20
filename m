@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728050;
-	b=oC9YVH+pRQL6MZzl3KXJmbsJ2AGOdXdwwUmXlijZbJAuL71kt5SQSU+x4K8kLwFfVApW
-	 buRuiK0Wd3/p1wTCeM9C6thSAuleBtyCDbnvF/IrpVVy6xsMGzhMX4VZPujwx+PDaZDKq
-	 NMVxL4dkn9c92CeFX5JK/vcmVUsQaD/EzbduCp/FSGC3LzCFKBuMhpLYVvHH6MXMslAnm
-	 n709Cr5wRpSSNLuSL9WdhGOLkHM9AslJKBqVGBFJAcJl9CPSltph3udEkiRZ+lNcfq5g3
-	 lXQ44xm1/VG/WfiKDceSA0/o6zkvYPSDFVrA6oXKFrrsEwTgVBtpqCcNcFAdYlb0dUQ==
+	t=1797728077;
+	b=tjxivNgsE7WzDwfLGt90g8t8Lr6f40rlGxJ1DBglM4s5qj+AkopiWwkvUtmcHmk2R7Jz
+	 Eral6lcakVxc34C4aqKvXVAr6vE4OSnaV5HxOMAtcIVibSNO4WxZhZ6ifz2fZRAiSYyPT
+	 Msqnc7knx9bw6BgNiuvqgLos44BuWL2TNgrEil5+N1nvFH5BTuU7fChP2/pMjzEzpc0ZO
+	 eAoj+d6PYI/R31YB6Puv+msGOdcGbDFbIOXNdxw1XXuhETEYJCaE03C1GWWKzrloBBW/n
+	 rI6mfJrD8OgdZ7upecnA+23atEfUmt6zHmxRvqNBMro411Tifmjn3IQzp9jhQVdKSfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728050;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
-	b=x1vHXiaNLLywxG+flYQfbBgbTu02B3KaVNelSOMUTFWEvWrMCF/Zxh0R1pfgtbtvWWBB
-	 C4+/yh6oGVUSrQqM0g/7ZVqo1B+1OXJo9Fwx6NI7FQei4+igvALduZZeKJdgTEteO+ir9
-	 jp4scaF3xzcK861RSo2/npa6ujAJuvlnU9wrA4VXWzNQMxKhHQ9pFpa7WngcuuxoNrOC6
-	 DUeqvwwfINUo8hljoBs2JnW3HkUIZh+Z/KwzCcRQekCKQHYm7o0G3iMXWU2/AIgKPZVF9
-	 kdoQhAaGBDxLL0YnxcwAKkgNRrZROzJeNbNrrmMjMmw7UeUnGxGqTijwipUIDaMsb6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728077;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TZecqpd+nnR9go778id/MFYEC49jf3XTbLuxKKbsVCM=;
+	b=lBKW8j6ssG/2hKDMP5ntEncLntHujjWmfuPH0ArY9/mSqGPnO2wj8xOVc+X5auwskClK
+	 Ketqf1IRpP0D5Gqv7zGuADYD+kPp1Aw92o2BpsWF1PNJ/YIzzs0IGNxlzU29Mi4YYnRgK
+	 A8AgG2Dt61bC9geq6eBVKNWZRRlIUiMYKwVMIW63r+xLCUhqKMKkrul22AEr53pEA/vZA
+	 IUa+vb/Sb8FWxpUxtCFUljeY13MDSRbLeKB1zk1APMjtqjXXRJTd9GYC9m6NjWS437rrm
+	 7e2a+KpWGSJAv4QkZ6JLvu6dzu9ZM2MHCEh9EMzySr2mt1Xeo6TORr8EmCwq36+RWAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHXNmCyw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8A0606A33D;
-	Sun, 20 Dec 2026 00:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCD9606A334;
+	Sun, 20 Dec 2026 00:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E5C1F000D9;
-	Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHXNmCyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849591F000D9;
+	Sun, 20 Dec 2026 00:54:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728049;
-	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GyCzFOx2majTkVX96WT1BXS5m8AW3QJPFX1zPAuUxE77reBCuXrBFnCjpXdyTRSNe
-	 bkI5Fs2sp6mZF/+USEg8EtprhWWLsz/4V9mm67vra5kqnHZmRfHhe3WBqfb2klWSV+
-	 pfjsL43F0ywpI8yAReLz2WKTB2BZ3B7ziMQL7Ze1YRMXwZ6w3w8Sybdd8QuRKhHVGl
-	 36IOJZh8TtbKhw4jC9Bag/uOLw6yVub7klqour4BEak6cfB8H1aVlnG01Zdn/yGI2j
-	 szQY8EgLSljUFODnSWo5zX2hvoy9YkwPoNIXlb1CguwiqZ4kPznIm1Vp2bVcrr4H9o
-	 CetH3gP58c81w==
-Date: Sun, 20 Dec 2026 00:54:05 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <20261220-impose-yam-f3a8ffb9b3d7@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
- <20261218-elephant-scribing-a7eee8b9452a@spud>
- <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
+	s=k20260515; t=1797728077;
+	bh=TZecqpd+nnR9go778id/MFYEC49jf3XTbLuxKKbsVCM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EHXNmCywYkRM52hrGgP3/5ZbU2NeSBzE3dA54tk0WtrdP9Z3+Q7nYgCMnm1IM2XMh
+	 j7JYmTqpKirhuBGNFjyJPVjKDL1AqLDHHZgW95NprSOe17yniHysbkgP14rxfidMuU
+	 xVIl2rCSxhjcfJTagladuomWGaVUEkALYYR1/F5DL7oLMJqhuh3lJPVs49MmiefDc2
+	 ssK24GW17yn9U0dBP+IEkpV1l6XeUtbh3BERc733hjmyapWkvXjnEk2npgl2jcF2r6
+	 IO0kwoWKWRmSHQTZB7WuO2DJRCIX/mXdAAnQNxqYAmaHKNeZXmW0F6jsLL1Ra+hrp6
+	 u0L2/9n9P8vbA==
+Subject: Re: [PATCH net-next v12 05/12] r8152: split r8156_init by generation
+ and factor out wait_autoload_done
+From: netdev-bot+sashiko@kernel.org
+To: hsu.chih.kai@realtek.com
+Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
+ nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+ edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ mail@birger-koblitz.de
+Date: Sun, 20 Dec 2026 00:54:36 +0000
+Message-ID: <179772807605.3147.10148015770102186832@kernel.org>
+In-Reply-To: <20261218053749.45769-6-nic_swsd@realtek.com>
+References: <20261218053749.45769-6-nic_swsd@realtek.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,83 +64,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rt3eQNL5gGPzpsWM"
-Content-Disposition: inline
-In-Reply-To: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
 
---rt3eQNL5gGPzpsWM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Sat, Dec 19, 2026 at 12:23:06PM +0000, Arthur Saylor wrote:
-> On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
-> > Maybe just use "nuli"?
->=20
-> Hi Conor,
->=20
-> Thanks for looking into this and discussing it with Geert. I really
-> appreciate it.
->=20
-> As a Chinese developer, I'm fairly confident that the "NL" in "NLnet"
-> comes from the Pinyin initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the=
- Pinyin
-> initials of an online handle is quite common in Chinese online
-> communities, although I haven't been able to confirm the origin of this
-> particular name directly.
->=20
-> My only hesitation about using "nuli" is that I haven't come across it
-> being used as a name for the project itself.
->=20
-> "NLnet" may well have started as an informal name chosen by the project
-> organizer based on their online handle. It has, however, been in use
-> since 2023, across multiple generations of the hardware [1].
->=20
-> Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
-> large user bases in China, have also adopted the name. ImmortalWrt
-> already uses "nlnet,xiguapi-v3" for board-specific network
-> configuration [2].
->=20
-> Given the existing downstream usage, would it make sense to keep the
-> "nlnet" prefix and clarify the description in vendor-prefixes.yaml
-> along these lines?
->=20
->   "^nlnet,.*":
->     description: NLnet (XiGuaPi hardware project)
+Low priority / nit picks for your consideration:
 
-Uh, you know what, sure. Go for it.
+- [Low] The commit message says "No functional change intended", but the
+  new wait_autoload_done() helper in drivers/net/usb/r8152.c does not…
 
-Please note this stuff in the commit message though about where the name
-comes from.
+--
 
-Cheers Arthur,
-Conor.
+r8152: split r8156_init by generation and factor out wait_autoload_done
 
->=20
-> We could also include the Chinese name in the description if that's
-> what Geert had in mind.
->=20
-> I'm open to other suggestions, of course.
->=20
-> Thanks,
-> Arthur
->=20
-> [1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
-9aabd02922
-> [2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef3f48676=
-a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board.d/02_n=
-etwork#L114-L118
+This splits r8156_init() into r8156_init() for RTL8156/RTL8156B and
+r8157_init() for RTL8157/RTL8159. It also moves the repeated
+PLA_BOOT_CTRL AUTOLOAD_DONE polling loop into a new wait_autoload_done()
+helper built on read_poll_timeout(). The r8153 init and UPS paths are
+converted to use the helper too.
 
---rt3eQNL5gGPzpsWM
-Content-Type: application/pgp-signature; name=signature.asc
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index bca9f607e0f37..aa07659a30544 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -4178,6 +4178,23 @@ static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
+>  	return data;
+>  }
+>  
+> +static int wait_autoload_done(struct r8152 *tp)
+> +{
+> +	u16 ocp_data;
+> +	int ret;
+> +
+> +	ret = read_poll_timeout(ocp_read_word, ocp_data,
+> +				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
+> +				(ocp_data & AUTOLOAD_DONE),
+> +				20000, 10 * USEC_PER_SEC, false, tp,
+> +				MCU_TYPE_PLA, PLA_BOOT_CTRL);
+> +
+> +	if (ret)
+> +		dev_err(&tp->intf->dev, "autoload done timeout\n");
+> +
+> +	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : 0;
+> +}
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+The commit message says "No functional change intended". Does
+wait_autoload_done() keep the timing of the loops it replaces?
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaycnKgAKCRB4tDGHoIJi
-0sETAQDPlW/aXkMijZWC1nqBpcMRa4uQDKDdsMtssB1c9+A0DwEAxQV7rJgclhoi
-msDQM7nSCI5GQW02uRDEsq8M/2RPLwM=
-=MAld
------END PGP SIGNATURE-----
+The removed loops in r8153_init(), r8153b_init(), r8153c_init(),
+r8156_init(), r8153b_ups_en() and r8153c_ups_en() were bounded by an
+iteration count:
 
---rt3eQNL5gGPzpsWM--
+	for (i = 0; i < 500; i++) {
+		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+		    AUTOLOAD_DONE)
+			break;
+
+		msleep(20);
+		...
+	}
+
+That gives a worst case of 500 synchronous USB control reads plus 500
+msleep(20) calls. This is at least 10 seconds plus the read latency, and
+longer with msleep() jiffy rounding (roughly 12 to 15 seconds with HZ=250
+or HZ=100).
+
+With sleep_us = 20000 and timeout_us = 10 * USEC_PER_SEC,
+read_poll_timeout() uses a fixed 10 second ktime deadline. Between reads
+it sleeps with usleep_range(5001, 20000). So the maximum wait is shorter,
+and polling can run up to about four times as often.
+
+A plain timeout still returns 0. Suppose a chip's autoload takes longer
+than 10 seconds but would have finished within the old bound:
+
+  - r8153b_ups_en() and r8153c_ups_en() now go on to
+    tp->rtl_ops.hw_phy_cfg() before autoload is done.
+  - The init paths go on to r8153_phy_status() and the rest of bring-up
+    before autoload is done.
+
+Before this patch, both kept waiting.
+
+The "autoload done timeout" dev_err() is also new. None of the old loops
+printed anything on timeout.
+
+wait_autoload_done() still uses the same read_poll_timeout() parameters
+at the end of the series.
+
+Could the commit message describe these timing and logging changes? Or
+should the helper keep a bound equivalent to the old 500 x msleep(20)?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218053749.45769-1-nic_swsd%40realtek.com
