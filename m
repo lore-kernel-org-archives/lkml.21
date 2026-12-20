@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791091;
-	b=ei/vg8RBXCvpq2eFoZaeadRbip/hacExIo8M3yseXsXQry/wG7xuCsFn6KX8/ocBKQEJ
-	 EqRropsrzsy82eZZUrP2Y6aqUodXxIUOexchGftHo+xwVp5qY5cW8bqveseVg2kYq4UZ1
-	 XdjACYPkNKMewBgOCUdehW4n94fVgVZj8Yw7r5ZW3cWRYX+EP9fBP6EaVasOTWAolyOAl
-	 olLOMYrd4FYnKh8bAG4MtDO9S+HsfiMXuApg3JMrkVHP7tJOvX/mjfusQvm0I+WljEcdO
-	 BI2dFhdI/0MfJFXJV19Lg2+ZfAVF0NPRuEoqaJJET6pO+0QDKuPMBs64jgmruaMS1gA==
+	t=1797791108;
+	b=D/sxbU//MZYacRkBB+azblAPxta9FT/bY8qtUHhsKhBzCfXAQAKLHVKqy91TZ5RIR2+V
+	 bt0R9ZjK4wCXq/pGy0aziHY8QAD69g37ONkVO5xCdD4lWfUGmnoeh09ldzkuLBHHA8FcB
+	 MOB/8yi/DKSq7hWjvspX6MdbW3vXzgBJRzglDFZ1hHdd9Gnqo7579M4ce0Z4GAl87gHjG
+	 2NnpBYHFBX2DqlP7mgecC3UR1EcGU/aOdrWU1VEW5FV+GdWlVWvDyQLz6a8irmKy0hCGi
+	 Q0V6hSisHNEU8YMmt6DV2D4RRrzniTXTerGdEg+sb86rJIn1sVMG4WiAjg6mRkhwh8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791108;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=QtVz3naTVtyx3xk8YuTTEw9Mh/iXaeBAfLwYy1M608A=;
-	b=hU/TNtg7Pr6e6AUNwhN2+FcUSN5zAwuxpOiscVNdXZtzCvQ4VtUDpeoAOrSgxVTBoly/
-	 IJr92lOVH4fzXaMS7loYYyqcFKVMX3v+pfOAUY/TgHIqoBI6tQGebzlJgCohnSt25LlZB
-	 tQAeQ0W4pk146xNZ6HD0V2ZVjykvamO2soscy2irnCJaouI9u8WsQveQAapdASjU/DdjQ
-	 sCkOziFIRYQjCRAY94QrI+wXn0srOJxtfInhTARL604gf075zl4XYsZbY7bDCf3mB7HKj
-	 gAAcDY+7iyCFzzLJ67pfJKirVfpY3SMUi8SBu7uDIUbdEpON1buDoGbREkpKgtLidOA==
+	bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=;
+	b=HugL9yHmOZ5A9eclpeLKpai1esbRK5k9G1SKj0xvGnJ8aPuHHnmfIgLBz7ZBodNdJv1J
+	 NQdLJaqNsPVV7Fv+5A39r5oI/jM7vqCCFIgGGJ+8Sr0jH4+9fEYQWl1err8B2Z45V9KH2
+	 nKKR4iryiN+E8AfZtPGhiwVacJrOhHX+dQdnazas+F2smTfbM6LIK8IKHJI7ga7BfAN1W
+	 rMBAMWjfTxdJxJ2CE7iHZ4dWHIwhLmjScdt21wghtnDeNQbhFp/pLMk6Nm2HBjMuchVOz
+	 JUrtz98xQuZf2zUIzOBAOSqIdVb2IyW8gecbccsZGx2MomHpG/Qxc39Kvpa+LELtA0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euuezsYe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj96koWu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524BE606A31A;
-	Sun, 20 Dec 2026 18:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEE4606A31A;
+	Sun, 20 Dec 2026 18:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euuezsYe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E65F1F000D9;
-	Sun, 20 Dec 2026 18:24:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj96koWu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528401F000D9;
+	Sun, 20 Dec 2026 18:25:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791090;
-	bh=QtVz3naTVtyx3xk8YuTTEw9Mh/iXaeBAfLwYy1M608A=;
+	s=k20260515; t=1797791108;
+	bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=euuezsYeHVmSGqV6OsaZe5pv/x4vRNZb+jtrxg/6xsWy352sF7ZGbZegaDf4Bzm/F
-	 9Uvki6fjCcr3/CCXEBC+ePK7uzSC4DiZxsYYiSmkB2Iy/vvajgmose0qkSe4uJm3jY
-	 bCvOAuw5SyYR9rl8rFUqjPQlf5OqsJr9f6Jk2+oyr1suaVtJWaKVABN3CvuQRozQCy
-	 N7GXP8QMbKlh/loD7lq2bMRtYHGzbyKfvxNQ2EHXJOGAfbj1UYgStGaSA/noGNhmIO
-	 hPHGjillXWyxZdhykshp9P4RZcAfr1S4mrmCtq2J6VGLhT4zSq3tU71j6EW7WtbLNK
-	 2TG8Pnj7zCvoQ==
-Message-ID: <3f97b5c6-b69c-4312-bb30-4763271c675c@kernel.org>
-Date: Sun, 20 Dec 2026 19:24:43 +0100
+	b=Sj96koWu9NM6PK4UVHFIHODR8vkNnZGVn5Gs60YuXtf95qX7X6auBQRC44OpKjUPW
+	 bgsVOF3HgLYffsNleJUqitQPuOJbQGj4oDQgBWR+X1zdxqNfKSrwgAP6LbgZNtVRxL
+	 80ftSla8L8xJNnIp5HrU37JXIaq77HnnrENp6m2k9CVZtu/cvuOpNkITpHrtsvXolI
+	 PAyi/a2uCVbS7hM0qVzWV8nHTuWHvVRZdSEIaQiigeqk1kNYXLF96Mz37tvQt17IeB
+	 CBC5LA0CUcSFMl9dBv6gB+Qndrd3Fnr2aNS3YEMOTTYIHPjRJYgPs07hOn058IpdtM
+	 S0Ozvvdt07XDQ==
+Message-ID: <7465eb87-1c46-4981-95e4-3d80b2217024@kernel.org>
+Date: Sun, 20 Dec 2026 19:25:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,38 +122,9 @@ On 19/12/2026 16:54, Harry Bit wrote:
 > ---
 >  .../devicetree/bindings/arm/phytium.yaml      | 24 +++++++++++++++++++
 >  1 file changed, 24 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/arm/phytium.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/phytium.yaml b/Documentation/devicetree/bindings/arm/phytium.yaml
-> new file mode 100644
-> index 000000000000..d2cbae8acf20
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/arm/phytium.yaml
-> @@ -0,0 +1,24 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/arm/phytium.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Phytium Platforms
-> +
-> +maintainers:
-> +  - Harry Bit <idleassetsd@gmail.com>
-> +
-> +properties:
-> +  $nodename:
-> +    const: "/"
-> +  compatible:
-> +    oneOf:
-> +      - description: Phytium PE2204 based boards
-> +        items:
-> +          - enum:
-> +              - phytium,pe2204-phytiumpi-v3
 
-So the change is v2 to v3? This is NOT a reason to request re-review.
-It's completely irrelevant change to review. Do not ask for doing the
-same work twice.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
