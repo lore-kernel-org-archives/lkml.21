@@ -1,62 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797727386;
-	b=VQ16wIEbhocVBvbpLaI8/6ZqpJR6ks4lAt//2lym+TPonPwX0VcQKHUcKgfItH66HlFy
-	 nqlB8OIhxQq5oWmuTwGg9hQWQ6g5858ArRcYxQ0JmZfGzutTnd9fPtXiunOiOTafLf0lk
-	 mj9cEt+LA1uq6Td5XsvhBypzY/qxCA65FiYsZWrykJT9MNYqA5tpezTl1vBrRsuRJhVVf
-	 P5MrsT08av2rhUIr3u0wOU97hu2rS93mqn4mBPS98ZsNwyoelD+zI2zQngzJ+Qntv6ohC
-	 ECQ/5FvIpaD+uhKrEpclhUcx6iQYcB0rJD8hILb4UstZs1YoFBTf4VpIuZGk3Ct2YvA==
+	b=Jm5TAOooGMwuzXGXh7fJUk9dszc09WueRyRc0mkZLyLOgXJBZvc4MKCDqaoOeJ/rC4eK
+	 vmVzSUDe1HEEsqcX8UzndnXarE8n2pSRr+npr3aZkZivVC44aSFNOI4eJCc3VN3Dw6zEi
+	 6zPytHByXOwKBdaBFHaLwotqR/dJjqCelrxHOMn5WZ8N6rXXCeosoJgMrmAH+ih5cm3Cq
+	 eWBj6+27Gq1isBUuETGvo/sOECiiYOe9F3kRBrb61Bzo4FOUF2EupxwUn8VTtxyg+bWeB
+	 66fSic4YHw0bg2OQGYL9zqs8gWduLraJnJPHhnGidMhTOUWxNR/8rzg6pQZi3ygqPvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797727386;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SJ5U+UxRzL3lgEtZ0dkxU+LcowVUPT/kNRyTYL6BOIo=;
-	b=NQqIp0sWkRd8SFEjpUpZCQvEKL9AyREZSdByWKZTGK3s46+Sos1O8nMyfXXSL+kEecDS
-	 MsS9SwFaUhzO8nDP8y9PG2xpBMkEXiDYU8he1dk+tmCwFwAXxgKqKNCxaGsiuWxCaoCGC
-	 9BzuAbLNPvMji8GxhG+e+5PkSZUOGrPMR85qKT7lAvmHgz2H4hGlAKG5fQtMHETAYeNUe
-	 hYCqS6ULzGQd91+Digc50dq97Sc6M34D5fEp4al59ZMiHDWlp2HUDjQmhKIhhciviSblF
-	 m6VthXdj3NkmG+Lxxmyro0WKg+cVYFKlUvCMIZj0dkAoWlU3c2/Q0QRIxjerYWADGiw==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=a6hKRgarnJqSANGE9ZeZ9jzIKkUWiBLv/STB1eRbL98=;
+	b=jAsHj+QY0ZXmSnY5qYwGF5XY59oWV1mRvRntlraYezFTXmKPJ0npgKfzY7zsoecT8B2e
+	 T1w95Kn7veXQyLnCySva7XecPGhiMag8vdUAU/lspi0og61+XcWake1THSXODJvmIl2RM
+	 3KXxx9h29hyPTPhlMIRtvgE5vAsyssqFCUwuYfEr4Iw/aQvVrzT+/XW9FTAn9GJDaJCbx
+	 17EInIGwh4/FBRYiB4sfRJQPFCuk2yPjMdcQ9Ied31HGJ5L70yVpiBB1Qg5YNOVZGvf8X
+	 vOKRh4wIPsEEXUbInu4xIfCe+R92KjLvmIBCZiYEtT/Z9GxyP6U5Eu4UGXjkvGX72MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAI+oxkH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z/BaYWIt";
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEF1606A337;
-	Sun, 20 Dec 2026 00:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886BC606A680
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:43:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886BC606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAI+oxkH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD981F000D9;
-	Sun, 20 Dec 2026 00:43:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727386;
-	bh=SJ5U+UxRzL3lgEtZ0dkxU+LcowVUPT/kNRyTYL6BOIo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MAI+oxkHa95jZe+HDAK1BG06AixydKOwABw8j9f57WAzdk/wf4VGBSF03QuWf5hU9
-	 cDrAs8jhUbjVnf3sfdwlq+aYu+1CayOxGfM8swXSAxpyins50n/0aPU8UAPJxfNqso
-	 mHEKf0on+8phudaygLwiMx/881ZKtRy2H+VMd8RBj0wj0pIFWohS+FMhD9KJSPKdCV
-	 vQ105J4U/pYvpgsbfj8XRcIW5dGH/GjUyQv/B8YHAPsjnhbxTakZEse7Ntsq+vH+id
-	 ikmdZfMc8zDFPuC7G360mumvTC41+sXHorTNGRYrfyhWiQtO8hrXJRfV41lv7iFHP9
-	 RYDd+vW+9gY6g==
-Subject: Re: [PATCH net-next v9 2/2] selftests: net: Add
- arp_no_learn_l2_multicast test
-From: netdev-bot+sashiko@kernel.org
-To: starchang@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg,
- donald.hunter@gmail.com, corbet@lwn.net, rdunlap@infradead.org,
- skhan@linuxfoundation.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:43:04 +0000
-Message-ID: <179772738464.3147.14700195299737192752@kernel.org>
-In-Reply-To: <20261217063105.1117356-3-starchang@google.com>
-References: <20261217063105.1117356-3-starchang@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/BaYWIt
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce41378f809so1187269a12.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:43:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797727386; x=1798332186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a6hKRgarnJqSANGE9ZeZ9jzIKkUWiBLv/STB1eRbL98=;
+        b=Z/BaYWItF5R1O+qFgAdYJwXKGmfECW9UP1cq27Qpx0ZOMGLzftjkuOmFY2eRBGGvfv
+         3g5Luq7o5aQ9HTNvJ6k66NMJ80/PL+vPiwce4XaOmBrxwNJq9gZKJa09DZVCk/xFtgxD
+         TJvHvKuq8eI6p8YhLwC2xxJ4oUrkfP7Pw7R6kVwKz0Fq91JuUX1uq8edJPBcbQ2Rynew
+         2WALs6PGgwCqkZBB7oGj54po0mAt1/lHd1/7MYx2MyIvcii1PanaUPu6xcnMKxlvAM2Y
+         gML44P30WnudUQ6C7II7pi9etvd4hLbmP0lc1DSdbIIMBS4nn581RvHkdcVDSbMTu/DN
+         ZhPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797727386; x=1798332186;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a6hKRgarnJqSANGE9ZeZ9jzIKkUWiBLv/STB1eRbL98=;
+        b=hoddAbkI/72Sp6FeGYHJddMq6Xc7JWPFAI5ydebXFFbAW88UMCfspio67YPQcFXlJf
+         rzDz5dWqeA6DmR9l0/9ntHgg0kJd/H8bM0Z5ouKusRx1VSfsJSkDEQJohR0S/ZQ+d3em
+         24GPT7OcONkD3zImB1+4DXLjWljZdU6ExGo92Pzg4L3kj7VT0rjrS7gUiXjHWKmAlMJe
+         IZkPEpJL+hRTzTRCaqIrHK2ykH4cPDbI9gdBcC2HMN+KDHW1+uMA9wgX57eCH4U5jpgD
+         rxW+4Ka9xZyrUyFpAfFePPjG4XNVOwzyJCcgW9kvytDxCAWKfKLa/zJhUxI1AJ7oTTJt
+         NbPQ==
+X-Forwarded-Encrypted: i=1; AL+hErE721f1gR+Ag0nszoTMN5R9vWcnJOQfNgmysMZ9SfU0r4g56qgX3OlSkf6m4W8lVSiTFHX1knRZJ2VKpPc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETJgVbxGCSpqbV5lL/8lIRc4ihqjwt0ySCxKsqY+b6E2ForjGy
+	hNDe4WZZhgneJkEBJ1H095BdXuMAWvTLa6EUpqz+8cuMiitIl3cQW9+V
+X-Gm-Gg: AZFdTZeekSV9owduhS6+8K3lQekLuTR8/qS0CYaRYiyw1E7geA6RevhwL2rYgajnpSh
+	RVaILdG4yvM4twTnJ6R6dEAgUjjTm1P8g5OxI2JEsMCWRzoNzJejMxyZtQdL+cBYXRGhFwb7/hf
+	0Pa6zfBhNzpR+rC1GKEL6HV1QAbiDRutftFbA3/2wN2I7ZbAKXEW0wQ66tjIYFoUFGmK4l1VuPZ
+	kF2AVWRqlAq5/ZJUkfLWD4s4jUQsXknTBZfUfHltbz/C24DYaGaSr5P/bEz/pSTi8z9XCawepSN
+	qa8kaTeQVSSqu9o4+NJF+u4YcsIysMCjhKBqVfKOBX3RycqK1orJOcLV+8zvV5BVUk1V5lNI8lE
+	rVrpJwGTv5A5OingPppWfQ6G5Adf1LRY0Vfeo/lN6hGZJAB2375RkRT+ZpIFWt6MmQAMtIUhsLN
+	mpjJsEb2qwxgBoyXYXJcDdMynErIoEdPp2YeMVNBku6q5M4ImTJpXECZ6M8OT0BXE0M8MabB7CA
+	1iNooDNE5sDN3dx2TMBUpgNfVzjisiL+9DAOdE15OFBuaCS5+natNZB6qYaC+h7qINJByQT7K4V
+	T+XHw3mT0dpW91Z7ChbRl7R8KxSF2FWjPSfqUWotW7wQKTkiR2Bl/AvrhDIaAf3B4y6TedZMdDO
+	nue/Ghg7df6PY47rwgHSx1b7qd0+TN+dxuINt+onQJbxxwCoU/zxvz8YcMDx6/oh+onzTG87Y+7
+	8AdhPD0MioTmCbwoJEJGJkhXu0/fUiOAPbxR382uSme6dhQHFnDGuD3WcFJilGwHRJHXsu/ODAX
+	XJomVfjVzs=
+X-Received: by 2002:a05:6372:45b3:b0:3de:8ee8:8323 with SMTP id adf61e73a8af0-42cb679ab5amr2889888637.29.1797727385820;
+        Sat, 19 Dec 2026 16:43:05 -0800 (PST)
+Received: from localhost (c-76-105-152-216.hsd1.or.comcast.net. [76.105.152.216])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4264993fcsm529386a12.28.2026.12.19.16.43.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 16:43:05 -0800 (PST)
+From: Bruce Robertson <brucer42@gmail.com>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>,
+	linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Bruce Robertson <brucer42@gmail.com>
+Subject: Re: [RFC PATCH v8 2/4] i2c: rust: implement SMBus access via IoBackend
+Date: Sat, 19 Dec 2026 16:43:01 -0800
+Message-ID: <20261220004301.57285-1-brucer42@gmail.com>
+X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
+References: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,137 +118,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Dec 01, 2026 at 23:55:06 +0700, Muchamad Coirul Anwar wrote:
+> Implement fallible SMBus byte and word access for bound I2C clients
+> using the generic I/O backend infrastructure.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Back in July I offered to rebase my SMB347 charger port [1] onto this
+series and report back, since unlike the AS5600 it writes. Sorry for
+the delay; here is the report.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I applied patches 1/4 and 2/4 of v8 on their base (v7.4-rc4,
+b6a9fa34ce41) and moved the SMB347 driver from my own SMBus helpers
+to smbus_io(). Built for x86_64 with gcc, then bound against i2c-stub
+in a virtme-ng guest:
 
-- [Medium] selftests: net: iputils-only arping flags break with Thomas
-  Habets arping
-- [Low] The new selftest
-  tools/testing/selftests/net/arp_no_learn_l2_multicast.sh only tests…
+ - try_read8(): the three power-supply properties (status, online,
+   charge type) read back the values seeded into the stub.
 
---
+ - try_update(): the config-unlock path does a read-modify-write of
+   command register A. With the register seeded to 0x02, it reads
+   0x82 after probe: the allow-write bit is set and the neighbouring
+   bit is preserved.
 
-selftests: net: Add arp_no_learn_l2_multicast test
+So the write side works for a second driver.
 
-This adds a selftest for net.ipv4.conf.<dev>.arp_no_learn_l2_multicast.
-With the knob cleared, it checks that a broadcast gratuitous ARP updates an
-existing neighbour entry. With the per-interface knob set, it checks that
-broadcast ARP neither changes nor creates entries, while requests for local
-addresses are still answered and unicast replies are still learned.
+The driver also needs the new Sync impl for I2cClient<Bound>: it
+keeps a &I2cClient<Bound> in its driver data for the property
+callbacks, and with that impl removed the build fails with E0277,
+since Data must be Send.
 
-> diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-> new file mode 100755
-> index 0000000000000..a15fcb426e8fa
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-> @@ -0,0 +1,185 @@
+Not covered: word access, a real adapter, and error paths (i2c-stub
+does not NACK).
 
-[ ... ]
+For patches 1/4 and 2/4:
 
-> +set_knob()
-> +{
-> +	ip netns exec "${VICTIM_NS}" \
-> +		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
-> +}
+Tested-by: Bruce Robertson <brucer42@gmail.com>
 
-[ ... ]
+Bruce
 
-> +send_garp()
-> +{
-> +	ip netns exec "${ATTACKER_NS}" \
-> +		arping -A -c1 -I veth1 "${GW_ADDR}" >/dev/null 2>&1
-> +	# A fixed delay, since the negative checks wait for an update that
-> +	# must not happen
-> +	sleep 0.5
-> +}
-
-[Severity: Medium]
-The comment above send_garp() reads as if Thomas Habets' arping is
-handled. However, all three arping invocations use iputils option
-semantics:
-
- - In Habets' arping, -A does not send an ARP reply. It only filters
-   which replies are counted.
- - The interface is normally given with -i rather than -I.
- - The meaning of -w has changed between its releases.
-
-The prerequisite check at the bottom of the script only runs
-command -v arping. If the arping in PATH is the Habets one, the test
-runs instead of skipping. That is what the package named arping
-installs on Debian and Ubuntu.
-
-send_garp() discards both stderr and the exit status. A rejected or
-misinterpreted invocation therefore means no gratuitous ARP with
-sip == tip ever reaches veth0. The results then look like this:
-
- - test_disabled() fails, as intended for the positive control.
- - test_bcast_garp_ignored() reports [ OK ] without having exercised
-   anything.
- - The "broadcast request does not update entry" check in
-   test_bcast_request_answered() also reports [ OK ] without having
-   exercised anything.
- - test_bcast_request_answered() and test_bcast_request_no_create()
-   report FAIL (no reply) instead of exiting with ksft_skip.
-
-So on those systems the run is a mix of spurious failures and
-vacuous passes, which is worse than a clean skip.
-
-Could the script check up front that it has the iputils variant and
-exit with ksft_skip otherwise? One way would be to check that
-arping -V mentions iputils. Alternatively, the frames could be built
-without relying on arping's option parsing at all, for example with
-mausezahn or a small raw socket helper.
-
-Either way, the comment above send_garp() should be updated so it no
-longer implies the Habets variant is supported.
-
-[Severity: Low]
-This isn't a bug, but the test covers only part of what arp_process() and
-Documentation/networking/ip-sysctl.rst define for this knob. Would it be
-worth extending it?
-
-Every frame comes from arping. That is send_garp() here, plus the plain
-requests in test_bcast_request_answered() and
-test_bcast_request_no_create(). The victim only ever sees
-PACKET_BROADCAST, so the multicast half of the condition is never reached:
-
-net/ipv4/arp.c:arp_process() {
-    ...
-	l2_bmc_no_learn = (skb->pkt_type == PACKET_BROADCAST ||
-			   skb->pkt_type == PACKET_MULTICAST) &&
-			  IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev);
-    ...
-}
-
-set_knob() only writes conf/veth0, and setup() forces conf/all to 0. The
-documented rule is that the knob is enabled if either conf/all or
-conf/<interface> is set (IN_DEV_ORCONF in
-IN_DEV_ARP_NO_LEARN_L2_MULTICAST()), and that is never checked. A case
-with conf/all=1 and veth0=0 would cover it.
-
-Forwarding and proxy_arp/pneigh are never configured. That means the
-IN_DEV_FORWARD branch of arp_process(), which has its own guard, never
-runs:
-
-	if (!l2_bmc_no_learn) {
-		n = neigh_event_ns(tbl, sha, &sip, dev);
-
-ip-sysctl.rst also says that proxied requests are still answered, and that
-broadcast replies no longer resolve pending (INCOMPLETE) entries. Neither
-of these is tested.
-
-The commit message describes the narrower broadcast-only scope accurately,
-so this is only a coverage gap. As it stands, a regression in the
-multicast, conf/all or proxy paths would still pass all five checks.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217063105.1117356-1-starchang%40google.com
+[1] https://lore.kernel.org/all/20260708214738.25008-1-brucer42@gmail.com/
