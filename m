@@ -1,53 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758900;
-	b=ZF/G8oZlUCAs4rmafqmqwlKZCYSRO/tYMeySHOJCwhkCNyQs1NeRMLff6SjN0wqS5XKa
-	 Lv7NfSXk0IwLJQNUYy2s44suOZiJXH06BhzQ9mW8Y0lafdvC1VPPK740DNmpQ+qbRMrC/
-	 m9p/syrKBTDG0ScsXV/wB5sNynoRUNeSu/Zj7ZR1DrqA5EQmzyoMbiJ33W3cjMRx0bb2u
-	 Y0YKxmFbYEFUz67jy4NUwhMjxNqGV/2gH4Let/w7OW1tA6kf29SMUNtI3h8NasA3nQm+k
-	 iUw8y7ORSnLIX98gUMCSaLP07ioBtWLS+9IJaqq+C+g7hmkusnKc4A4neTX0Bb09FZw==
+	t=1797758902;
+	b=gvbwJl8fX3hVD5ZqhAuO9mNUk6Vls2NADrYTrQ4UdsevAzRq1HnXP+SocK9nyyWQZkzt
+	 Mz9dvJLBYdDUj4ZyqF11JN2Cjfsqc7RmF9VWykxOvwkaLcXETHnO91wHf0vqnO3RngowI
+	 jnwQfSWVgi8fJvgj/M/EU04rYNauD7XW/F73JG5NcHgSxpsOG5O/bv3QX2sn13R3eMtmN
+	 gsG/hRorvpvHGRymd05AL6uVTS2SrmwlZbQnx3Pnf7qE4gun5FllhlAaxaUWIC7/UTYf6
+	 2VWiB97/yeKzPj5bUczakhxHQrPsO1hUosgsbClLVo7jwryFmNGY8Jc3gUiNsMo7D4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758900;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
-	b=DGhr1nIgSLRNFvBil/dISyeS0BE14HIwk8Emtu5t/JTbd4LH54bOiAuTMPOO2WBTdsmn
-	 bNbtJdvn36Zsj5GUOhlRDSeKyLGQykBP/aZifnwL6hGAaJ9vi6kkptm0CYMxjHOS7Ho4j
-	 S9j8CPT5NgOfAVpwelVLBPwLV+B48sC4wHS4/VYHjzUjqiaoAaU1wvQJohsCNlyYJ3mF+
-	 S0FAWQg+9s/9KJ2gwpjjNmihzN0rNdpDtkTB73inqxhMYHlQkoNjmqxJ6Vnzva8bmfvHo
-	 tPZ+imJ4xSwJTrFzrOPScNuQgIZc8o3FxkHjVjtbm10N6NkGu0OCOJLtPFC0/l0o4dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758902;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J/y19/N8+N5IjcBHdoBXgiuuX6RSnKwvo/66tw/UkAM=;
+	b=07HjBT5QjkSNXhoSm7PpklFQ5uVK1obli2uUVA85kW25/GpzW6Am3JPc22EibACw21z5
+	 qvaILDZVpSrOL6zKrkTS7x9idG/nFj9qlJ254TSb2dxJZ+eQ777EuddA50gAq9M6ar6XX
+	 2+tRdX3MT4BkyJdrbBy1HTlBnTohKOtRlXjy9+3zFPbvMjtzgicGC7sK1xQiTYqWa5H2R
+	 FhrSux5l3nGrGuSoD55LfQpGernsC2AgA8qRRWYyesWTdNidaTl6a2jua4IHWUbAb4AkL
+	 WPsRQfErygH4wcFM/HHwXCxDWYRG0lcZrYUqPXOYEyObHCuj9nBkSTkDzYnWPy7gYmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ejCWpUND;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VJ+zJWYn;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D65606A31A;
-	Sun, 20 Dec 2026 09:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73794606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73794606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BA21F000D9;
-	Sun, 20 Dec 2026 09:28:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758899;
-	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PYNhpow6PMLM6Zw3pJ+CKvUrkRYmd98UqOjsrEIN8xbh+9C9B5y1Jzapmfhj01aAM
-	 4IheAKl4CBDM+l7OlvCan6bwbor+myA0K2OBZ9flNdaYS/rNXfSO0mEWO+XVSmw0CH
-	 N621jAFQBTJWQf5MVohSKQAn9kAgzsppY1koy2TsAX0bmuLyAcjykgbMgSmni373b7
-	 8ENMBqNKz/lJlzZUEWdAPwQzBBI3Yk59eKPEN0HUD0vCnA3+ZOe0cmObZOYK32n5mV
-	 aM1p831bVncJqJXRD/TbbhoKs8hsGYZAuzdwZh03a5XcJEKn0gBe6HFGFgVOPeukAR
-	 CRp7G/uUCvwkg==
-Date: Sun, 20 Dec 2026 11:28:14 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Abhijit Gangurde <abhijit.gangurde@amd.com>
-Cc: jgg@ziepe.ca, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
- IOVA page offset differs
-Message-ID: <20261220092814.GA21659@unreal>
-References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ejCWpUND;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VJ+zJWYn
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id BA6CAEC0237
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:28:20 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 04:28:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797758900; x=1797845300; bh=J/y19/N8+N
+	5IjcBHdoBXgiuuX6RSnKwvo/66tw/UkAM=; b=ejCWpUND6coqxOQrKtGi+1LjTa
+	zZL9LnF5YbxKZcCwNJSJ1bBOO/K+d3UqWHJawa1jsYXnXeMXByJgbXnEr1MTjIM6
+	s8ICNFJrLqHQibn3cgCXe++rpB8dgWf1m+e59bI35kQbdD6E7/Xa0ZrbVcXzxWiD
+	DrmQmRbvBm8wIHgAOT072Aoa66Tmg/4HZKT8XVScbRW90BHuP8HI/SUSMC9/cEAj
+	uTDDQAcu047oMCWWENhLRjVZSXbXEVLIbkRgtouh80ZrOMWuVWaEVZm/INPz3qWw
+	eeYYExEAgDbdbeTWKeh9L5GlytL+adRg+ZHTkWeYVcT1OIGSgUEH4MsWspRw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797758900; x=1797845300; bh=J/y19/N8+N5IjcBHdoBXgiuuX6RSnKwvo/6
+	6tw/UkAM=; b=VJ+zJWYnJowzJDz9hD7+CRNUJ7n45XHXxBiTaSd8Thr9P4U+Xo4
+	r/+BoZQ+x8tp+VLw2G3+MxL4rbymNapxIWpoWBKipWGEKOtnybRgSkoy4pDtK+qm
+	58FnE/6HZIY4L914mMbpuVUqSCMZIF1nPnZ6Y4E3v0WqtVPPNhWLkHXW7XMu4sRH
+	rdfNR6kigNPnE5uBxbhu80//rWMyy1ZJos/dYo+L1oQUWIYsbNk0lWYttXUr784r
+	wUitr+PfFOqfY2H/DQ35GeUpGmeEGqlh++LiwX74NucTq/2YvPi5yaUCiJUuOfo2
+	otuBHuj7DvMsSYIiQf79no92EwpDgbFw6xQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797758900; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:iy7XeSodTJ3kypqiIJhHPEWZUesAqArjfPFHi3MzLZI709J
+	TF5sUjfDWgBQausm7/5othtwyE//4rDO1IrGTQsrQzQYB0hBxgzEQzoL2RlUE+/x
+	xO6lrmC2tHAd0ag69cRX9Y09jzlmo+Jhu7s2E9eU7KsjsGn3MgISm0HSOxHVbA5I
+	ndo7g8D9T5hD3K7v+8QNbAYd2lWOIZR4JnvwTv7pcpd4U4yqYsUIZ5m3DWDVgXoF
+	hANxLupCx52Fde/rF2QFfJztdjj4pBwRpMEaf08h2TDzRRAP2MG15rZzm6ct1lyU
+	tG8zs4XsZ5U9YItTZVwUiEcnkKjoQuDpZTv9F+Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:OygtjqMg8iHh4fKzMgIXcyLVjBok1HRK0kjaFEH1KAg=:B1amz6DmxsmwqccHHgPhdNkbEx7Uh/Dp3H5omNmK/tw=;
+X-ME-Sender: <xms:tJ8na4czLmaiN-dJrzWpRRxwHS3zUuDd__nPIZPuUlnu3TOS6hi_jg>
+    <xme:tJ8na1qIAeXNFLRrCAsS_GcGZyrKsuJoC-Ji-ZgxLM-10BxxXD-PyYhhVKMQfnu2y
+    O-_x-651LsSvnVu2OccX_NwD1TPUstB8sA_DDieMGrQqIpJKjblUwBD>
+X-ME-Received: <xmr:tJ8na9D9Cikt6A9xqMUHp85eBQenNfd7Ajhpz336p6LwbCGX4UCQY27izamEAQxZ50cO26JNDkEIE0QkWY0TE7FXOw8xXDA>
+X-ME-Proxy-Cause: dmFkZTEr2JJCmrnUfBb4aPAMaf1P678kp5iHw3n2YRKCs+mTDqywtiaCkD1Wec8znqXIKR
+    sHiQuYu5sVsO/paDn4zVKVyBM0U/+VcSQHMtk8QnwGhRV+62jRR2VLGABQ6G7Pr4iqd6a2
+    U8LBgwmZya5TgR8/FItYLe9bekxM/BWcStznM2CXAqj1ijnvmGx+cyMeV2w+7FItrFZrvL
+    +pO6tlgyaEKCl2z5iM5V8OBK/HOvaxd8L1hiCMpsCOXVYgoUGG1u4Gfxkdczi3MPI+W/dh
+    MAvBf6nnB36EvrMNyOKyCUYswdOwAEOzLJWUdWLXAPRqK5QZgoJ2hkuKpHdk6LHEK3VUpS
+    qtIrqn+L/EQb0Tp6FsZAAbs73AJSyDp0luSocBMN+ZeaFUbKxsY6f/xK8e+qyU1Ewl0JLY
+    dwndNsWclNeIkDoB4YfNDX+2DDJDE0B53E32GCG25yZyAadvtXXHACjPwqw25ZIDbZAGd3
+    9P6aYCIYnB/Sp6daoV4Ohs2yWsdMZK0BaesnksxRmWJ//K7dJ3E0C1IYrTlx5moK11BDvj
+    gPDfipMyJVr3f/9OerKAXLUiR0h7nAxatv183wuLVfCPw/hg6iz/a0PIQYlFxD+41tASs2
+    C2dDVMRI0c78M8VUSTehZEYtP5mRRTsB+TK9i7rCOhzO5DJ0OrROtUVtu1SQ
+X-ME-Proxy: <xmx:tJ8naybYo9ADQabiMCRWnGhdnaNaAbl69Hnx_oKDS10kFMcS_n_2_g>
+    <xmx:tJ8naw6_D-T2kDd8fuj2eagyuXCH00iALYAO6x0egcsU8aNqJyFQsw>
+    <xmx:tJ8nazYX5ArFoscYZky5E06r4rWBDxI0QPVcKVqYYgvYhduemket6g>
+    <xmx:tJ8na_gi1v4yL0S673avcnpSErA1rTL5xbmLxEVVns_KnIJZ6tcGcw>
+    <xmx:tJ8naz6o4ukdA-Nkzruqr-aDFxxJJQ4ARzyheXfRlq6QxlBt97olvaWR>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 04:28:19 -0500 (EST)
+Date: Sun, 20 Dec 2026 18:28:17 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Daniel von Mitschke <hello@danielvonmitschke.com>,
+	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management
+ ORB login response
+Message-ID: <20261220092817.GA312616@sakamocchi.jp>
+Mail-Followup-To: Daniel von Mitschke <hello@danielvonmitschke.com>,
+	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+References: <20261218125708.GA218384@sakamocchi.jp>
+ <20261219083029.57895-1-hello@danielvonmitschke.com>
+ <20261220084237.GA311788@sakamocchi.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,64 +130,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
+In-Reply-To: <20261220084237.GA311788@sakamocchi.jp>
 
-On Wed, Dec 16, 2026 at 01:54:53PM +0530, Abhijit Gangurde wrote:
-> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
-> ib_umem_release() subtracts it again. Both take the number from
-> ib_umem_num_pages(), which is computed from umem->iova.
+On Sun, Dec 20, 2026 at 05:42:37PM +0900, Takashi Sakamoto wrote:
+> Hi,
 > 
-> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
-> replaces it with the IOVA the driver asks for, and does so before it can
-> fail.
-
-I recall that we decided to set the IOVA there.
-
-> When that IOVA has a different offset into the page than the user
-> address, the range spans a different number of pages, and the number
-> subtracted at release is not the number that was added.
+> On Sat, Dec 19, 2026 at 09:30:29AM +0100, Daniel von Mitschke wrote:
+> > Hi Takashi,
+> > 
+> > On Fri, Dec 18, 2026 at 09:57:08PM +0900, Takashi Sakamoto wrote:
+> > > Applied to for-linus branch.
+> > 
+> > Thank you. As promised, the v2 test on the Flextight X1 (Raspberry Pi 5,
+> > BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel with the same
+> > change using kzalloc()), same procedure as for v1:
+> > 
+> > - insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
+> > - three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
+> >   short): each time "ORB reply timed out, rcode 0x11" and "failed to
+> >   reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
+> > - rmmod and insmod again (logout, login): ok, INQUIRY ok
+> > 
+> > No warnings in the kernel log.
+> > 
+> > This also answers the open question from my v1 test: the X1 does not
+> > answer the reconnect ORB even a few minutes after a power cycle, without
+> > any prior activity, so that behaviour is the device's and older than the
+> > patch.
+> > 
+> > I have not tested your core-transaction.c patch; I can build firewire-core
+> > with it and run the same procedure if that is useful to you.
+> > 
+> > Thanks,
+> > Daniel
 > 
-> Drivers that need a user buffer to start on a page boundary ask for an
-> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
-> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
-> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
-> 0, the driver releases the umem, and one page is subtracted. Every such
-> call leaves one page in pinned_vm until the mm is destroyed, so a process
-> can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
-> when the call succeeds, if the device page size is smaller than
-> PAGE_SIZE, because only the offset into the device page has to match.
+> Thank you for functional testing. Your fix will be included in the v7.4
+> kernel.
 > 
-> ib_umem_num_pages() is for callers that work on CPU pages, and the pages
-> that are pinned are those of the user address range, whichever IOVA the
-> driver picks later. Compute it from umem->address and umem->length
-> again, as it was before ib_umem_num_dma_blocks() was split out of it.
+> By the way, let us recall your comment on the v1 patch:
 > 
-> ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
-> a zero size. 
-
-Interesting where AI got this idea. It is not supposed to be true.
-
-> That only worked because umem->iova is still 0 there;
-> counted from the offset, a zero size at an unaligned offset is one page.
-> Check the size directly.
-
-Size must be valid from the beginning.
-
+> > On a non-coherent platform this is unsafe: &orb->response is not a
+> > cache-line exclusive buffer, so the required cache maintenance can
+> > corrupt the DMA'd-in response.
 > 
-> The remaining callers have an IOVA with the same page offset as the
-> address, for which the result does not change.
+> If the cache-line sharing is the cause of CPU read corruption, the
+> following approach may be worth evaluating. Could you test it on your
+> hardware instead and report the results?
 > 
-> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
-
-Please rewrite the commit message to clearly explain what is broken. Include
-real-world examples showing what failed before this change and how it works
-afterward.
-
-Thanks
-
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> ```
+> From 05af2afabefcffbc22783e060080a4ab066d1157 Mon Sep 17 00:00:00 2001
+> From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+> Date: Sun, 20 Dec 2026 16:42:55 +0900
+> Subject: [PATCH] firewire: sbp2: fix cache alignment of management ORB
+>  response buffer
+> 
+> The sbp2_management_orb structure contains buffers used for different
+> purposes: DMA_TO_DEVICE, DMA_FROM_DEVICE, and CPU-only accesses. Mixing
+> buffers with different DMA directions causes cache coherency issues,
+> corrupting CPU reads from the DMA_FROM_DEVICE buffer on non-coherent DMA
+> platforms.
+> 
+> As kmalloc() is known to return a pointer to a memory object aligned to
+> ARCH_KMALLOC_MINALIGN, an appropriate structure layout can prevent this
+> CPU read corruption.
+> 
+> Linux kernel v7.0 and later provides utility macros for this purpose,
+> introduced by commit ca085faabb42 ("dma-mapping: add
+> __dma_from_device_group_begin()/end()"). These macros align the
+> DMA_FOR_DEVICE buffer and the following member to ARCH_DMA_MINALIGN
+> boundaries.
+> 
+> Use these macros to prevent cache coherency issues.
+> 
+> Fixes: 9ba136d0fe5a ("firewire: Add SBP-2 protocol driver for storage devices.")
+> Reported-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+> Closes: https://patch.msgid.link/20261207194510.2318-1-hello@danielvonmitschke.com/
+> Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 > ---
->  drivers/infiniband/core/umem_dmabuf.c | 5 +----
->  include/rdma/ib_umem.h                | 8 +++++++-
->  2 files changed, 8 insertions(+), 5 deletions(-)
+>  drivers/firewire/sbp2.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+> index 31ee94ecb892..4badabe0d95a 100644
+> --- a/drivers/firewire/sbp2.c
+> +++ b/drivers/firewire/sbp2.c
+> @@ -281,7 +281,9 @@ struct sbp2_management_orb {
+>  		__be32 length;
+>  		struct sbp2_pointer status_fifo;
+>  	} request;
+> +	__dma_from_device_group_begin();
+>  	__be32 response[4];
+> +	__dma_from_device_group_end();
+>  	dma_addr_t response_bus;
+>  	struct completion done;
+>  	struct sbp2_status status;
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.55.0
+> ```
+
+Oops. v6.18 is used in the Raspberry Pi 5 board, Please use the following
+patch with the expanded macros:
+
+```
+diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+index 1a19828114cf..31338118e1a3 100644
+--- a/drivers/firewire/sbp2.c
++++ b/drivers/firewire/sbp2.c
+@@ -282,7 +282,9 @@ struct sbp2_management_orb {
+                __be32 length;
+                struct sbp2_pointer status_fifo;
+        } request;
++       __cacheline_group_begin() __aligned(ARCH_DMA_MINALIGN);
+        __be32 response[4];
++       __cacheline_group_end() __aligned(ARCH_DMA_MINALIGN);
+        dma_addr_t response_bus;
+        struct completion done;
+        struct sbp2_status status;
+```
+
+> 
+> Thanks
+> 
+> Takashi Sakamoto
