@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775657;
-	b=Wf1CQvXg+oyuf0YWAydslxuL4xaXJaupx6VZiQDvaoXUU04J1rG1uRfm/PSoqIPvL53j
-	 rykamTlcyNW8C5tNXoEhE8n4QAQKHXscHWH0IzBrmMwUmHYxgFvVFEvD1vMujmIBo2oKE
-	 7EJlWVIfFZmPP2P9yJhn/Mq3kzs1M+URWn8msmvDAv8DrwfVoaZ2Chp1Vye4uVAvTkKxM
-	 SWyYn235nfCxeMujGsyFj1UGA5WZcnmMp7e9vUrw5lFeZiZ4rfDtygAJnL/+waMYBPZMi
-	 FPOJXprbr829axiWodsT81vAi30ocZdafEmIku41F+u/qtN/xRSKRyNS3BUwrGQjGcw==
+	t=1797775658;
+	b=RkObgwWS3A7X3y3M5/T/9rEN0I8YU/YPKkpJ/5xp8Z7eNn03CTHGNhNWDwrTrQI78LiO
+	 LKyfrZq6o7QWvseY/SOnYw1icYW/hSPrM1bRnZzDYy6gwM+DAaAOKA1WShlIbNklPa6ro
+	 trFNNUyVUf6kQF8bBoHfPrAkbG3VnJgxbrxwQpN27gFKmE0192xznPHoXKUOFqZd0sX1c
+	 1BsU/yED6JzOWLuCPxQMmP6iFtq025O8vBsnjxgqaoZ6a4fbp5QMZiv4wIeNtynDxwcC2
+	 RDMn1kuS/DurdLntrhi5Fzs2gkw5dV1y/KJpSTZAGcB4XgcZdcQIAVP3dBzOnrCMFvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775658;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+XMClARiXSw25dwz1cS+N3OZ1HHifsmx/nJF56RCwD8=;
-	b=PIU/JdIGR+b0i7rAsRCxhS9Qt8obZpAH7haoSOvyDw5E8tF08pMW+e8a56wR8Xh2taJi
-	 Q8XQYaepzavUQoCXlRB1Rgo6likDFVsP+27c2pRy+9yAN2cj2km4kw48oCyk7N3TIekTw
-	 u3WKngiWjVoMrJJB0iIyCZJljUEvEoSlCrtdmvitG86gX7+RRiviZEbBJJEOVFgpTeVIQ
-	 b57Q76C73iZEIZQU+4xp9G1PIULjj4kVPIermM/f4zgl1wjSlTWTZvEeHfWoJc7jmBaxc
-	 6CKMWLiNdofwUaboccGnxM4Kcc6N1odvra7KUQyVZyD3Izh2Mjh7J12oTaiFeiw7jmg==
+	bh=L2udjsGMOwSaaZZFzeVwhSstwUvFJpUxdgjSLWCu4X0=;
+	b=ab96oDHPPgHeQfWCyUkvqnEXtJwDggpbXFzvMcL0sZwVFxD4lHD4MmC7uVsbBLCsDgqV
+	 69XpyTNiV6LW5AAbFaDrF8NEippjMSU+OEgH66n2doTMAAqLmH55rG1uCKko1T6TNixKZ
+	 xQHSyU3iYG0REXR0sS/Sb4f5BnPVyvtfdjAKR98eoNtjffVhkMIUog/U1PKGSA13774tb
+	 7OPYfivee+jKR1ompHoVq8c6C4wtgwepyGX+cqQtzfy54TSAEFRgvCGEhulKh150/i9MO
+	 4iCU9rn77nOV75X033e7g/iZj0WRUW/OK5+hsn1LP2NSN+6kyxb3GQmQ2QgTN7/2h5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PVmiGJTM;
-	arc=none smtp.remote-ip=91.218.175.220
-Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u3Tb4rzt;
+	arc=none smtp.remote-ip=91.218.175.222
+Received: from mta0.migadu.com (out-222.mta0.migadu.com [91.218.175.222])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357F0606A68E
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357F0606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0E2606A6A0
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA0E2606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PVmiGJTM
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u3Tb4rzt
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZmyzGvAJfUw1FyM6/AMk3n76FZ45j/PjDz5B9UphMcA=;
+DKIM-Signature: a=rsa-sha256; bh=1L5qSYnoqSkLrHDJrIRvL5V3mDA8KdubAFNFK9JZJp4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797775655; v=1; x=1798380455;
- b=PVmiGJTMyf6TKHKd5zwTcG2wLlxVrH3/pSWAWvB0KVe11hV8rmLKhyeRafVvtRbAk7iJ2LOu
- 4yWqvtIEUnrS2sP712pmcOkyc/jSnFlhh2TSTdfSjM6vHyYvacJ7cFf5DxpB+HmosRQYgO0n7HP
- VBFa0SL5vg3LiJ+RxkLhbcWc=
+ t=1797775656; v=1; x=1798380456;
+ b=u3Tb4rztFeT7MKlAzYHQvS65kbkwzaROFUYBmqVfYveS1JeQ/u0DpyQVpED0V7ONBZ60duVV
+ 2GUmI3iex37rhLu0MXmKK/DaGSUICeiNcDzjzU/7g4VXDyTAGViVSqTeTKv8qaoCaNqiOv+HgCm
+ CSa0sOxcZDnZdD4vvvPFZ+/0=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 744ee17a3459a294;
+Received: by smtp.migadu.com with ESMTPS id 650c3c4f8e237d6c;
 	Sun, 20 Dec 2026 14:07:35 +0000
-X-Mizu-Trace-ID: 744ee17a3459a294
+X-Mizu-Trace-ID: 650c3c4f8e237d6c
 X-Migadu-Flow: FLOW_OUT
 From: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
 To: linux-riscv@lists.infradead.org,
@@ -60,9 +60,9 @@ Cc: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
 	Alexandre Ghiti <alex@ghiti.fr>,
 	Atish Patra <atish.patra@linux.dev>,
 	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: [PATCH 3/7] RISCV: KVM: add vcpu_post_init hook for SBI extensions
-Date: Sun, 20 Dec 2026 15:07:21 +0100
-Message-ID: <20261220140727.1258131-4-clement.leger@linux.dev>
+Subject: [PATCH 4/7] RISCV: KVM: allow returning to guest without updating registers
+Date: Sun, 20 Dec 2026 15:07:22 +0100
+Message-ID: <20261220140727.1258131-5-clement.leger@linux.dev>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261220140727.1258131-1-clement.leger@linux.dev>
 References: <20261220140727.1258131-1-clement.leger@linux.dev>
@@ -78,81 +78,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SBI extension framework walks the sbi_ext[] table to call the
-per-vCPU hooks, but it has no hook for the point where the vCPU
-configuration is frozen at the first run.
-
-Add an optional vcpu_post_init hook, called from
-kvm_riscv_vcpu_config_ran_once() after kvm_riscv_vcpu_sbi_validate(),
-when the ISA and the SBI extension state can no longer change.
+Add a skip_regs_update flag to struct kvm_vcpu_sbi_return. It lets an
+extension handler resume the guest without updating sepc, a0 or a1.
+This is needed for SSE which divert the execution.
 
 Signed-off-by: Clément Léger <clement.leger@linux.dev>
 ---
- arch/riscv/include/asm/kvm_vcpu_sbi.h |  7 +++++++
- arch/riscv/kvm/vcpu_config.c          |  1 +
- arch/riscv/kvm/vcpu_sbi.c             | 12 ++++++++++++
- 3 files changed, 20 insertions(+)
+ arch/riscv/include/asm/kvm_vcpu_sbi.h |  1 +
+ arch/riscv/kvm/vcpu_sbi.c             | 10 +++++++---
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/arch/riscv/include/asm/kvm_vcpu_sbi.h b/arch/riscv/include/asm/kvm_vcpu_sbi.h
-index f8ef52589b34..74ea4b0d8e92 100644
+index 74ea4b0d8e92..408a634f75f6 100644
 --- a/arch/riscv/include/asm/kvm_vcpu_sbi.h
 +++ b/arch/riscv/include/asm/kvm_vcpu_sbi.h
-@@ -65,6 +65,12 @@ struct kvm_vcpu_sbi_extension {
- 	/* Allow the extension to correct its parameters before the first run */
- 	void (*validate)(struct kvm_vcpu *vcpu);
+@@ -33,6 +33,7 @@ struct kvm_vcpu_sbi_return {
+ 	unsigned long err_val;
+ 	struct kvm_cpu_trap *utrap;
+ 	bool uexit;
++	bool skip_regs_update;
+ };
  
-+	/*
-+	 * Called once at the first run, when the vcpu configuration (ISA,
-+	 * SBI extension state) is frozen and cannot change anymore.
-+	 */
-+	void (*vcpu_post_init)(struct kvm_vcpu *vcpu);
-+
- 	/*
- 	 * Global init/exit functions called once during KVM init/teardown.
- 	 * These might be used if the SBI extensions need to allocate or
-@@ -115,6 +121,7 @@ void kvm_riscv_vcpu_sbi_init(struct kvm_vcpu *vcpu);
- void kvm_riscv_vcpu_sbi_deinit(struct kvm_vcpu *vcpu);
- void kvm_riscv_vcpu_sbi_reset(struct kvm_vcpu *vcpu);
- void kvm_riscv_vcpu_sbi_validate(struct kvm_vcpu *vcpu);
-+void kvm_riscv_vcpu_sbi_post_init(struct kvm_vcpu *vcpu);
- int kvm_riscv_sbi_ext_init(void);
- void kvm_riscv_sbi_ext_exit(void);
- int kvm_riscv_sbi_ext_init_vm(struct kvm *kvm);
-diff --git a/arch/riscv/kvm/vcpu_config.c b/arch/riscv/kvm/vcpu_config.c
-index 9b8e4f1f12f4..1b86a7d9318a 100644
---- a/arch/riscv/kvm/vcpu_config.c
-+++ b/arch/riscv/kvm/vcpu_config.c
-@@ -71,6 +71,7 @@ void kvm_riscv_vcpu_config_ran_once(struct kvm_vcpu *vcpu)
- 		cfg->hedeleg &= ~BIT(EXC_BREAKPOINT);
- 
- 	kvm_riscv_vcpu_sbi_validate(vcpu);
-+	kvm_riscv_vcpu_sbi_post_init(vcpu);
- }
- 
- void kvm_riscv_vcpu_config_load(struct kvm_vcpu *vcpu)
+ struct kvm_vcpu_sbi_extension {
 diff --git a/arch/riscv/kvm/vcpu_sbi.c b/arch/riscv/kvm/vcpu_sbi.c
-index 6de246d22398..5c065fa701e2 100644
+index 5c065fa701e2..f66eac404087 100644
 --- a/arch/riscv/kvm/vcpu_sbi.c
 +++ b/arch/riscv/kvm/vcpu_sbi.c
-@@ -754,6 +754,18 @@ void kvm_riscv_vcpu_sbi_validate(struct kvm_vcpu *vcpu)
- 	}
- }
+@@ -621,10 +621,14 @@ int kvm_riscv_vcpu_sbi_ecall(struct kvm_vcpu *vcpu, struct kvm_run *run)
  
-+void kvm_riscv_vcpu_sbi_post_init(struct kvm_vcpu *vcpu)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(sbi_ext); i++) {
-+		const struct kvm_vcpu_sbi_extension *ext = sbi_ext[i].ext_ptr;
-+
-+		if (ext->vcpu_post_init)
-+			ext->vcpu_post_init(vcpu);
-+	}
-+}
-+
- int kvm_riscv_sbi_ext_init(void)
- {
- 	int i, ret;
+ 	/*
+ 	 * When the SBI extension returns a Linux error code, it exits the ioctl
+-	 * loop and forwards the error to userspace.
++	 * loop and forwards the error to userspace. When it sets
++	 * skip_regs_update, the guest is resumed as-is instead: keep running
++	 * the vcpu but skip the sepc/a0/a1 update.
+ 	 */
+-	if (ret < 0) {
++	if (ret < 0 || sbi_ret.skip_regs_update) {
+ 		next_sepc = false;
++		if (sbi_ret.skip_regs_update)
++			ret = 1;
+ 		goto ecall_done;
+ 	}
+ 
+@@ -650,7 +654,7 @@ int kvm_riscv_vcpu_sbi_ecall(struct kvm_vcpu *vcpu, struct kvm_run *run)
+ 	if (next_sepc)
+ 		cp->sepc += 4;
+ 	/* a1 should only be updated when we continue the ioctl loop */
+-	if (!ext_is_v01 && ret == 1)
++	if (!ext_is_v01 && ret == 1 && !sbi_ret.skip_regs_update)
+ 		cp->a1 = sbi_ret.out_val;
+ 
+ 	return ret;
 -- 
 2.55.0
 
