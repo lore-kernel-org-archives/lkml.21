@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779002;
-	b=Ak02k/rpd8TN4qpY6UXqIqqy/NYa5+DddZc4oHf7yKwG2hbThuvrSEnyCqV31mjUb4So
-	 tr4xM2/cTzi7Bxbd/O8PZDSqBVgkm3VUBX7AtehNETlZimm207dROf/OxkdZ3sfubDP39
-	 hvtjiaqflKdVQPlyerLFNgVISEDEYdZvvVrOXFLkNLSpi1WUX7wf/j20VxXCGcUSSe27y
-	 xW8ddFHEReehWaMR/apXsW+WVNSGLLxHzeuFA6MN9awD01DlO0RT6d4TDfDVSDvVp5Jjc
-	 e/kQH5drTYuJ+efnoeDcQaLbp/OYGfzLA5s7PsQyp9vfoMrPvMh2UvAipnIEPmDpT1w==
+	t=1797779212;
+	b=VA4xeJ9sAwW/QzEQByG+54dT2RpR0dacxCh+DSYNWSVr+voQVQjJZkDgiVswjF+7WY6b
+	 r3nqJayfuVhUV1EgzlcV/TEEZGvoOCzDXa3XOxsN8ZRqoCKdp3h9aWxB+z9y5aYV7WiNf
+	 YpKsbVJGb6mEmkGCzzOQWsWmlDSek/gjfB99tBjG7dSKoOh9wwfzIVD2OhVedzTfNdblJ
+	 gRFZIu3gnK8WNVnEmdRjOlaNmxtJntNSW/RUWzlBcVp9+yTwUIzaovWVQAQbvrdgfKioI
+	 8O2TFV/4d9xF9wT1vY30vmefiPMIcN1hJaBvLd+KFSQhBHNKZrPtbnNV2wfCkSlXkcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JFVvYqglRMFaP/6WSl+H1fL/wvBfiTwArMpuZQRsL9w=;
-	b=SB2UVfIaBDLa55L0Ax1aVNO27GEGax6q7p1EAPhRLM1wXKIGWIQ+7ikc6hixDR+9sylP
-	 VCZthwhSkSSvcQYbgnwIfE5OnBaBU4QdMuGDJYCXfgyWvo1msXEyHK8NhCU7CHqm7kVOR
-	 wJtuEzOeDKDGiqusJiHIp1x170cjxhRiFrTyrGkpBfLuV8Xp0Tyr4n2fEj2MIyzsOSyiO
-	 98AkGiaGWyhuR44KzD2tKtagFwilJutb/mPeDgF2eONRoIIzT1x7ld+uha2dRUen01E62
-	 ECXlPrJ+4f9qpauThXj5gmbcAj3zuFNKvG0pNoGqGKbX2YAsQeZyU8Jpc4bxupvnCbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779212;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=u0TZokz46hI7QUHZcvsXwjRZwDxjRcipcrd4cnh5dFo=;
+	b=qH48zGycXyOQqNSZcpYlwejIrXBHiL9cqz5yVDOvoUkSjGMOLBjO6+ktQnsgszCYSGoF
+	 85Ic9GsnavJmaK2SZxHAW9ozrK5DrHUjU6HYCgDqjZ89KoaGV4BXrK9F3XYvdxgOiAETm
+	 tNd97HOdyzToT76p2zOSlkUwNV5lrjih0efrPGHN+if4MTc8IN0RHCmHHSJ+WF2XUhenL
+	 RSf1GYBJ2rxSRi5UWXvcfdoHPPeLJ70GIDaWY4AQOZDdsmySHB1TwBgVBnqQ2JOE3LxVK
+	 X9FpZnRt3lkg0u+vudKPCjOpDi9Cz3YqyxdmBJuyF+a6xb8UAbraczyJuZUDQ7h7l6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4nCee7k;
-	arc=none smtp.remote-ip=209.85.221.177
-Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8+LbyGl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FC6606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49FC6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37249606A31A;
+	Sun, 20 Dec 2026 15:06:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4nCee7k
-Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f17ac6b797so2444657e0c.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:03:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797779000; x=1798383800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JFVvYqglRMFaP/6WSl+H1fL/wvBfiTwArMpuZQRsL9w=;
-        b=J4nCee7kmVhkH1+ZoLCHUiHwnJC96KRWoS47ds+tjQBOIxSM8vsmbZjnK68AZuxgt3
-         jfWv/ORUAQOpkzyj8nv8LswmpRT965QtLv/QQXWu64Ne7a0mK3vRNw0+YQx+2XIZotPc
-         T9m9bZKdna9leJbrGMDPeeLgYbMYjufBdVkdsBw6Obdq7Epka8CprmMNBzkeJ7Xox6bu
-         J4p3EqjHISUAjigdsJaerwGI4ntkc+LlMeBXaXKb8/mI0pQGq1boYuTB8P36jZi/D8FL
-         XZsCBTDcmo7n0/t074W60foZcibNh0nzcsZrHlEEDN6/fDCM4uf21O1hDR7FLyvAjsVA
-         KpsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797779000; x=1798383800;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JFVvYqglRMFaP/6WSl+H1fL/wvBfiTwArMpuZQRsL9w=;
-        b=akM+ljH4VidTk+kKn5o4BZu+ug/tGHLuGj2DFGVdFb+sCsJoaZka8ivzsRFza0iknU
-         Vto+cV8Nl645ZY884OFqjJTo2em0Z245Qz2f3xp7XGt5RjBtfIAgsBgv+m+fswRVe6A6
-         pSLrtOoTwaxNZFWdLaB+ghahlZmbycLWRdMeK6W6Tx4wi9wwDin3suvIWMpMbpEcrTVP
-         pYR7y6bP+MRwJDHSRkiugeVAoX/4qUexIJqnVA53R+t2SB/Q+aiKtTp0y3bCrOHTXcDF
-         58fYyQl9HQkaETkPouCVy707OVNfUvo6XdTiKqhyzcWa2zBL1/+yIQ0bux0wd3hIJMRu
-         AtoQ==
-X-Forwarded-Encrypted: i=1; AL+hErEomp3MLYet8wHRKax3Ohpa8HrNIAPn3Ie72wZvFntmt2UawsBHRyRYUQ16ccM+U6oLBA3NPuqN8Q/fhFk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE90q/wqwom2wR9QHuBtgbB+mr3k1nvqKdMwVD9muo69eysmO9O
-	D1EZXfaLCmpJlIJ+X9UrL1Z8A9aejsmtY6p9ZdHSiv6uudAcv5TT0dBV
-X-Gm-Gg: AZFdTZdek3vsX4YQ/nYgxJ9Y9vmfWNz0qF+6Yn7Duf2aF/fXJlSIvtTRvgh7PlOLat2
-	JuR1oNlMUokh1HBANN/Z0lz/AzUYlKo3JaGH2EQ/fwSvuwpevDltW0VYKhPe2WQDHey387khA/J
-	uHVyHqVf3M6/RIZVAvnB2mxA+nSQkmrDV0Q9GBw0VfqF5/3ESteiSjwAGpkAcARdDywJqL/wtQm
-	dCWhPE/Mr04y/lprGUiNAVdKQmwAQonJQ/ykJ474KlhVtVm9d90rsy7abpoWz59QlTsW12JJ7Py
-	9vTDPxls05SstYkYZsPdkEX3Gbi9Ld4YGIWoY53qWoRFPLlCU9eUqwbVPWJtOn+Hcb6o2spDnIs
-	Vgb9Hl08VhNZ9l0XJDq6dJzvu60++NINGeCphEwPWLTwe5xNRKpmXTwE0iK1edWgRi4NOkDrdiK
-	FOSB1+Vpa5EEeWtTSPRVinIcUYTGKQiQIQU8/Sys8gc6EuaD18KUVx7o64dQTL/G5xFAt4jtCL5
-	EIZjTZEbJhi4Nl/PtSFBZphNescs7f8YhMWqYUF6LtCftL/jNHCMPbIw370WV5J9aju88vOkaX2
-	/rzG/VbHI7jdTcnxXNB0nBc32MZRaHsI9bV1U12Vu8vNHjvBLHnO6r0nZXpXA8P7As0PeAg6bdn
-	GZzQMFsJ8mUwL7VR2reSaF6u0jPsCC2ZZARN5XY/W2zds8nDz+rU5eUnJlcGKDbehRXd82ny6wY
-	5HXOvnbDmWhqpT8L2wCi2OEw==
-X-Received: by 2002:a05:6122:7c7:b0:5f0:433b:6ee4 with SMTP id 71dfb90a1353d-5f1d89bf104mr1422211e0c.12.1797779000183;
-        Sun, 20 Dec 2026 07:03:20 -0800 (PST)
-Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a36b2a17c2sm455766241.1.2026.12.20.07.03.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 07:03:19 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de
-Cc: linux@armlinux.org.uk,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v2 6/6] ARM: imx: tzic: return -ENOMEM if of_iomap() fails
-Date: Sun, 20 Dec 2026 15:01:10 +0000
-Message-ID: <20261220150110.17055-7-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220150110.17055-1-davemadmaxxx@gmail.com>
-References: <20261220150110.17055-1-davemadmaxxx@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8+LbyGl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89CE01F000D9;
+	Sun, 20 Dec 2026 15:06:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797779212;
+	bh=u0TZokz46hI7QUHZcvsXwjRZwDxjRcipcrd4cnh5dFo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=l8+LbyGlUJFyVpZHJr5emAbZVZEG+SsJ1OhIuZ32lWgqsyE2f/aKHARl7jfpZWSOl
+	 ZWokQg1jQS62zUHOkoVM1jbpz9wIhYBFw0ExTMCGNDIgOinyL3hP7WQQbJETFp1bt+
+	 Y+TlC/CXy8XsV1HQXh4IFWsWhONn5jPl0m69M9IS7JzmFE72YKQ4Sqv1/r0BpLEsa0
+	 fofhF2l3LAQ6m4fB2WCoQr4RyXVDDvDEZjJZ9o85SUTB4E2OZRmwKqkoBiF6/gE+V6
+	 ikktyHz2sVoSJ2Qv3cEmS4Yc9jVLjo97HojwU0r1LB5UMy+2Hzg3rWe7cLnyl2O2F6
+	 okDr0jK6yPsIg==
+Subject: Re: [PATCH net RESEND v4] sctp: fix use-after-free after association
+ migration
+From: netdev-bot+sashiko@kernel.org
+To: pkfxxxing@gmail.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 15:06:51 +0000
+Message-ID: <179777921110.3147.17268079823052618083@kernel.org>
+In-Reply-To: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+References: <20261217030320.1656545-1-pkfxxxing@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,51 +63,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In tzic_init_dt(), if of_iomap() fails and returns NULL,
-WARN_ON(!tzic_base) only logs a warning and execution continues directly
-into imx_readl(tzic_base + TZIC_INTCNTL), causing a NULL pointer
-dereference.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Return -ENOMEM if of_iomap() fails. Because of_irq_init() treats a
-non-zero return as non-fatal and imx5_cpu_do_idle() calls
-tzic_enable_wake() unconditionally, also return -ENODEV in
-tzic_enable_wake() if tzic_base is NULL.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Fixes: fffa051281f7 ("ARM: imx5: tzic_init_irq() can directly be .init_irq hook")
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
----
-v2:
-- Add Fixes: tag.
-- Return -ENODEV in tzic_enable_wake() when tzic_base is NULL (Sashiko review).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
- arch/arm/mach-imx/tzic.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+- [Medium] The patch moves the "does this PMTU actually lower anything?"
+  filter out of sctp_icmp_frag_needed() (net/sctp/input.c) and into…
 
-diff --git a/arch/arm/mach-imx/tzic.c b/arch/arm/mach-imx/tzic.c
-index 50a5668e6..000000000 100644
---- a/arch/arm/mach-imx/tzic.c
-+++ b/arch/arm/mach-imx/tzic.c
-@@ -152,7 +152,8 @@ static int __init tzic_init_dt(struct device_node *np, struct device_node *p)
- 	int i;
- 
- 	tzic_base = of_iomap(np, 0);
--	WARN_ON(!tzic_base);
-+	if (WARN_ON(!tzic_base))
-+		return -ENOMEM;
- 
- 	/* put the TZIC into the reset value with
- 	 * all interrupts disabled
-@@ -209,6 +210,9 @@ int tzic_enable_wake(void)
- {
- 	unsigned int i;
- 
-+	if (!tzic_base)
-+		return -ENODEV;
-+
- 	imx_writel(1, tzic_base + TZIC_DSMINT);
- 	if (unlikely(imx_readl(tzic_base + TZIC_DSMINT) == 0))
- 		return -EAGAIN;
+--
+
+sctp: fix use-after-free after association migration
+
+The SCTP timer callbacks and the ICMP error handlers now recheck
+asoc->base.sk after taking the BH socket lock. If the association has
+migrated, they defer or skip processing. The PMTU "does this lower
+anything" check moves from sctp_icmp_frag_needed() into
+sctp_transport_update_pmtu(), and asoc->base.sk is now published with
+WRITE_ONCE() in sctp_assoc_migrate().
+
+> diff --git a/net/sctp/input.c b/net/sctp/input.c
+> index 9494cfa51106c..555695718abf9 100644
+> --- a/net/sctp/input.c
+> +++ b/net/sctp/input.c
+
+[ ... ]
+
+> @@ -372,12 +372,7 @@ static int sctp_add_backlog(struct sock *sk, struct sk_buff *skb)
+>  void sctp_icmp_frag_needed(struct sock *sk, struct sctp_association *asoc,
+>  			   struct sctp_transport *t, __u32 pmtu)
+>  {
+> -	if (!t ||
+> -	    (t->pathmtu <= pmtu &&
+> -	     t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu))
+> -		return;
+> -
+> -	if (sock_owned_by_user(sk)) {
+> +	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
+>  		atomic_set(&t->mtu_info, pmtu);
+>  		asoc->pmtu_pending = 1;
+>  		t->pmtu_pending = 1;
+
+[Severity: Medium]
+With the filter moved out of sctp_icmp_frag_needed(), can a PTB that
+lowers nothing now overwrite an earlier pending reduction in
+t->mtu_info?
+
+Before this patch, only values that could lower pathmtu reached the
+deferral branch. Now every ICMP_FRAG_NEEDED or ICMPV6_PKT_TOOBIG value
+is stored whenever the socket is user-owned or the association has
+migrated.
+
+Take an example where pathmtu is 1500 and the socket is user-owned:
+
+  PTB mtu=1200  -> mtu_info = 1200, pmtu_pending = 1
+  PTB mtu=9000  -> mtu_info = 9000  (the parent commit dropped this one)
+
+When the owner releases the socket, sctp_assoc_sync_pmtu() consumes
+only the last stored value:
+
+net/sctp/associola.c:sctp_assoc_sync_pmtu() {
+    ...
+		if (t->pmtu_pending && t->dst) {
+			sctp_transport_update_pmtu(t,
+						   atomic_read(&t->mtu_info));
+			t->pmtu_pending = 0;
+		}
+    ...
+}
+
+sctp_transport_update_pmtu() rejects 9000 with the relocated check, but
+pmtu_pending is still cleared. Is the 1200 reduction then lost, so the
+association keeps sending oversized packets until another PTB arrives?
+
+> @@ -410,7 +405,8 @@ void sctp_icmp_redirect(struct sock *sk, struct sctp_transport *t,
+
+[ ... ]
+
+> diff --git a/net/sctp/transport.c b/net/sctp/transport.c
+> index 6ea55b9fbde45..2124e73f7e794 100644
+> --- a/net/sctp/transport.c
+> +++ b/net/sctp/transport.c
+> @@ -404,6 +404,10 @@ bool sctp_transport_update_pmtu(struct sctp_transport *t, u32 pmtu)
+>  	}
+>  	pmtu = SCTP_TRUNC4(pmtu);
+>  
+> +	if (t->pathmtu <= pmtu &&
+> +	    t->pl.probe_size + sctp_transport_pl_hlen(t) <= pmtu)
+> +		return false;
+> +
+
+The relocated check also runs after the SCTP_DEFAULT_MINSEGMENT clamp
+and SCTP_TRUNC4(). Was that intended?
+
+A report below 512 (including mtu=0 from older routers) is now raised
+to 512 before the comparison. If pathmtu is already at or below 512,
+that report now returns false here, where before it went on to
+dst->ops->update_pmtu().
+
+Neither change seems to be needed for the use-after-free fix. The
+commit message only says:
+
+  "Skip socket error reporting after migration and check PMTU only under
+  the owning socket's lock."
+
+It doesn't mention that filtering now happens after the value has been
+recorded for deferred processing. Since this is tagged for stable,
+would it be better to keep the original filter ahead of the deferral
+branch in sctp_icmp_frag_needed()? Alternatively, could the commit
+message describe the behaviour change?
+
+>  	if (sctp_transport_pl_enabled(t))
+>  		return sctp_transport_pl_toobig(t, pmtu - sctp_transport_pl_hlen(t));
+>
+
 -- 
-2.43.0
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217030320.1656545-1-pkfxxxing%40gmail.com
