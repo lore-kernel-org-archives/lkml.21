@@ -1,64 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728403;
-	b=Rlr/9cfInxN/UPfU0BZCXxD1TgURsNISdz0EFoy6R35IejadxG+5z0SkIGcRp4P8XjBb
-	 BpBd92MlQ0u6aqPyy8R+HrcxKEaTTrsAYaQm572Uu8G4+jCKr/UAMVl19mAeKyy7exXLh
-	 SY3Ox5O37NbOaUSDjetQxSKe4KVeRScPUvOZQhGOkY67JnTTPFcSzrTyEqOEQYVYD2v7J
-	 QRU6chkNWoch95mKM1oa5OXZ3VErNuTiMz3O89+oQhOtBVl7383EjfejcWKXYRdIAl7IW
-	 48eaJBOqahAKBU54HI6G+pRgqLVjKLbMsZTcAJ2/wGsq6VivkdX9qYF3QHSxcmuiGGg==
+	t=1797729052;
+	b=oAsdADd8oQrK+DK78aqWu/ed5in4F1rq0d66eE+eF9L8mI4V2YYGWvK5b/1FUXMdKEPD
+	 IqlU60gRQw69XCVKQgUJvP3KBz/yp9FCu5dLCYnjU31/0zk7wjySBl28adoHX47JJwWUS
+	 MyyyITJkWUab6vWWLgG+fzgvo7W2YTPBZlsNzairR9iHL7by675EEFMJNTq/ZYa1RkQQr
+	 AmHgnjBMPsspG4FHnnSRPYcpGtrV6l8iN/Ejia+evOpo/ory8+/Gw02XWRgMuipF1MXQR
+	 f2GtcqBcE+tI8ryFUbZ1H5owQ86Ii/k0wuszLJWP1R9E8k+KVA9nYrqnQK8vya+J5Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728403;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=+3qTSwFakQHJ8Riuqd0iyQMZBFFO02WXjxF+dN80QXg=;
-	b=nL1TOtMi6ZlV56sv+Ox/Lh3h3MaMsx62+iN4UBko3lxXtosxq2L0n8itdhKMegNfRwtw
-	 2DbZdk4BTg8Gij4cHO9cnZCMrT21v/kRDS6NzFyqqvzMl4vTMNrIj8JQUYomb6koT3Per
-	 DFoel4/5N8FjxKGdy7qV2JHiJza4+iCq2QZtypXW4BpQNxdbqFs9Tb7XvvIn1IF1ZSQoR
-	 NnkZJ3J3CiYRPZRRMU9F7dBQ8WFxVUdA+3uVDVGJ8AmaN4Zdh7Y321mzXcimLN0QFybIi
-	 btOOmKja3jJJxS2MJvBcNxqb7Fd+LO6m6nCb59kNJzMdLErJ76BdXAMZ9srRMqjSoCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729052;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=kKVe1c+gtBsJ582AeHo5KgIl5lR94wR6u9LTRxrXLkw=;
+	b=TTk271KzGZHjY4dcULtGcCQPpFzIK+xPNBL6p6Geo+8HE+NoX6Laf+xtuy9V+zGnJEKI
+	 FnfzMjsXxAxFiBHWtDn7M3ZjseDIfagnDwzYDk8iRa7adh2NkoOZK2ME7F60YM2ubV2Qp
+	 ulk9tPzG2bdkmpzFXQHPcFyNyOJ9zw72dV6XuRxYVfUv/CjP7aoGP0bdY8fiFRgIKABvX
+	 fomcqDtroUtF+PVQTttsanm88rJnLLprbbuj88cvi3kv5OroW5+X7hp+/aOZPkBiyogMN
+	 PxB1nflbWGCW3Mk+sdO/N+hL9p9FdslHkK+G14QBLY3BK/j6ZJf5LSCT9rQrvllbz/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDMdlCjd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA6D606A32F;
-	Sun, 20 Dec 2026 01:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E189C606A334;
+	Sun, 20 Dec 2026 01:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDMdlCjd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1FBB1F000D9;
-	Sun, 20 Dec 2026 01:00:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E51231F000D9;
+	Sun, 20 Dec 2026 01:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728403;
-	bh=+3qTSwFakQHJ8Riuqd0iyQMZBFFO02WXjxF+dN80QXg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=FDMdlCjdTPHzP3qFyhdtbPGCnxk7+car3r6cAwy8I6Yc9cCu6Sd7OmbcHJ8vJa7iq
-	 ucvxDPGm+7xniBCWSL/BewNu3Kk/MgoKVq3Vbjn6WptW+tc65aBzO6+e8XW+y51ZCp
-	 pzdLEj3XTBv2bhRljNFfexFN0d6PsF8/EnJ/4l2TNV8lI3z+4kvD/qKMV8AJd89ZFm
-	 8qB4h15+KNT43bE1Jb25a+LwecNexg/gDQi6BT1hG644jzLFL5CdR0DArFoJlNK/Gv
-	 4Yw8LA3lsnR8jkj1KD+pRSt3PbwF9nIe9ey038lL7NL4LyFl0FAjalECYrAG1sUOy7
-	 EdJzFomFeFFuA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id BB68839D5FDA;
-	Sun, 20 Dec 2026 01:00:02 +0000 (UTC)
-Subject: Re: [GIT PULL] Kbuild fixes for 7.4 #4
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261219233211.GA607907@ax162>
-References: <20261219233211.GA607907@ax162>
-X-PR-Tracked-List-Id: <linux-kbuild.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261219233211.GA607907@ax162>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git tags/kbuild-fixes-7.4-4
-X-PR-Tracked-Commit-Id: 78630b946bdd7b6ff208d49aaab4aa1a5294620c
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: b40f3b02059978d0628f383f24ce8f74e74d3a2b
-Message-Id: <179772840155.2549588.7704934321227148283.pr-tracker-bot@kernel.org>
-Date: Sun, 20 Dec 2026 01:00:01 +0000
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+	s=k20260515; t=1797729051;
+	bh=kKVe1c+gtBsJ582AeHo5KgIl5lR94wR6u9LTRxrXLkw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Vp5FxisKl4DVzOe1jmOj8u+cKX96P6HeN/TN11XInZzMnyTW3009/EJpgeS5ObOT2
+	 X5Rssg8iD68uTHN9JozSqeDGvXFFwmVvWbU6aoCmIh6hWLDBJ1X9+zJnQQbHIAy934
+	 YaOmFpuEuyWjkh9LxGcMlrxRl2OtOz7MFjKSFD45fikaN6v7UmD2gqUk2a8Nk3zfhh
+	 ysCuvE2uNcRdOSi/UsmNEs/w9olDs8WkLeG3KKBLC2VBe0XTEnBDdbDU9p/NkbLDRN
+	 8bbjainQR1iXyVMphl7nC+qSHevrO3memzEKLh2bbN9rEdMZGOFirMDLJpqvvJQka8
+	 7/Tz2EJR9DseQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Subject: [PATCH 01/25] tpm: vtpm_proxy: Allow the emulator to retry reads and writes
+Date: Sun, 20 Dec 2026 03:10:12 +0200
+Message-ID: <20261220011037.1461168-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
+References: <20261220011037.1461168-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +85,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Sat, 19 Dec 2026 16:32:11 -0700:
+vtpm_proxy_fops_read() erases the TPM command even if copy_to_user()
+fails. vtpm_proxy_fops_write() clears STATE_WAIT_RESPONSE_FLAG before
+copy_from_user(), so a second write fails with -EIO.
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git tags/kbuild-fixes-7.4-4
+Erase the command only after copying it to the emulator. Clear
+STATE_WAIT_RESPONSE_FLAG only after copying the response from it.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/b40f3b02059978d0628f383f24ce8f74e74d3a2b
+Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ drivers/char/tpm/tpm_vtpm_proxy.c | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-Thank you!
-
+diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
+index b81fd2a537df..d5f6fb50e2be 100644
+--- a/drivers/char/tpm/tpm_vtpm_proxy.c
++++ b/drivers/char/tpm/tpm_vtpm_proxy.c
+@@ -74,7 +74,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
+ {
+ 	struct proxy_dev *proxy_dev = filp->private_data;
+ 	size_t len;
+-	int sig, rc;
++	int sig;
+ 
+ 	sig = wait_event_interruptible(proxy_dev->wq,
+ 		proxy_dev->req_len != 0 ||
+@@ -98,18 +98,17 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
+ 		return -EIO;
+ 	}
+ 
+-	rc = copy_to_user(buf, proxy_dev->buffer, len);
++	if (copy_to_user(buf, proxy_dev->buffer, len)) {
++		mutex_unlock(&proxy_dev->buf_lock);
++		return -EFAULT;
++	}
++
+ 	memset(proxy_dev->buffer, 0, len);
+ 	proxy_dev->req_len = 0;
+-
+-	if (!rc)
+-		proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
++	proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
+ 
+ 	mutex_unlock(&proxy_dev->buf_lock);
+ 
+-	if (rc)
+-		return -EFAULT;
+-
+ 	return len;
+ }
+ 
+@@ -142,15 +141,13 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
+ 		return -EIO;
+ 	}
+ 
+-	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
+-
+-	proxy_dev->req_len = 0;
+-
+ 	if (copy_from_user(proxy_dev->buffer, buf, count)) {
+ 		mutex_unlock(&proxy_dev->buf_lock);
+ 		return -EFAULT;
+ 	}
+ 
++	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
++	proxy_dev->req_len = 0;
+ 	proxy_dev->resp_len = count;
+ 
+ 	mutex_unlock(&proxy_dev->buf_lock);
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.47.3
+
