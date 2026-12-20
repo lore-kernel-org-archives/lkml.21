@@ -1,165 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797773827;
-	b=4/GDEsGKQdDrqMwh8+r6jSpJOiijD6uyrG55K8yS5akdLeLdtnUEO0EMCZTheNrbK+j+
-	 XcTl9pOzIOttm4euiqwblRv7vQcfyg4DbSLPh8h3MSoRDGayGRcCw+oWvp2sPI5K/doOM
-	 5lzqnDGzSf8kERGYtb0lYh0Kgzg3D75gEapGZxCdkCVgUuhe7ZI6UMdkC9XIAlf2Fni7S
-	 +GK4VxhUVsRNfLikIvnVsv01VAiI2mr+pVgBg6k64tcKGKuMop/pgFOjx3jUlzaegEwhv
-	 Ctg9J77YjjXTRCvzi5xwKrBljLdflseTftnVvSA2Xm9nU0ymEcgRO6YiwcOUmRTqX7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797773827;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qJ2H0SGcDoo0Txi6VZ+WQ4mAu7zqiMwKvLd7vU7DBQw=;
-	b=UvbXvwEauDInMZZYTtxHkSLD2Pdznbk3SG9c3cCDIRfeevwi/HlL1c9t3Ke2/0Hz1MdG
-	 poZ3S8Dr8gi4pAR5PnPott97l5HGIaCusZJ3S8zSGy0yh98RNn9lVGRPAwhuo0HfEjk5i
-	 lD/SN1GUUVYwUht5UshM72iIf9mNtkA590PNGgp0MFZDgacPvKXZVlc+zZmYGE5OdtuNH
-	 kx4ONF4Kc/OB51Yr1m/Eboe4GiqdRzPQCVKQHt7CYoPM7dexXZthnU6BpgjT09FTrCSP1
-	 /y3YuIgj4sco+2oUkFe5y6LjjAlvyb47QSx2OvaE2iz4ADxkh/NjMGmjqQWZzG2+Njw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=dwtVcsL9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.56
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011056.outbound.protection.outlook.com [40.107.74.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797773852;
+	b=qyUJvVOk9jinBq/x/RabNtxn3WI+nnNSuAQ4iGFyylRJAiED2h/zudQfPj/3NCpqJXSB
+	 3Hs0CSh5iru/MaOi7IVCNHsOXtm3HnYzvQyH1eMTVeWN0HOSxZpwjkvY4o2oc3HcRg4Vm
+	 nC09vn++uU2w2k5+WTz6E84XjTRxatclIwBVwBeqi1pv7YgJtrXDFeop+rV0coKjYZ+mQ
+	 Pgv5i7lO2BmCnSKqesN29uypyVLl3vnD3/pC+qEBfIP9woyCfV16FnTJggyYb/w2+sXHM
+	 BRwF80dCBm9QwTBu7Z4Z/NAPFLkJsC5lZb3jHAQgGuxmEY+z6FRZSQ4vqmzRyM+qUvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773852;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cz8Y0bgVPXPZbqMekrKuldPRpJ+t+X7jOhhA1fNlxyI=;
+	b=QXfgJVZZbJTi0dmZr7sFUDY+xxcbgzJBssCqSGJni1Ut9Sfbp4nHbOi7spDy4xCO7Bmc
+	 Zi1nTxAKFlRuXgta4i1AlHCgOgJRD7LFu0SbWfmkKC/pvy84bD98lXFRa1VTCT9LUcOvN
+	 DGY/BudNg6w5Wh9hTvU2hreyIjx24c8HnfjXVd+dGjWD6v1T/2eNzbKsPPU7a/ftR7aUR
+	 +hVyoEQXNo6GBtFT5WNXA6o0doN6p0Lczl3FSN/DmVD7xP+2qIQaxsG/hWze/7u6+q0Zt
+	 15IFpMNBNkqLkeCHviV/uVgkcykQrX20/QOBVyXbrdcWF8y7IsPNGSDHg9Y1tEY4S7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq7m9f8A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF92F606A31A;
-	Sun, 20 Dec 2026 13:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF92F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C405A606A332;
+	Sun, 20 Dec 2026 13:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=dwtVcsL9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S+m+UblxxuRCGYpNsrAtzCOeS6oYshI3i1m5NY6axijiN5CYrVaZ0t516A7FS5p6yvl1/pbFs60B2Q9GldCKY4xtr8j3aZ+p83RNW/YP2nVpQci+QCPSoEI94Ue2mmJGOo5xLjkEK2rxsVFhZl+VEXTozsDpz9HMcx1qt4vfUg1rWjcHhBCrh8u5A7KjOUY09RIACBU1ZTH+Qzibtk5cMlwNLVEbMglinqKb+O3ZpWA3arLXVCNCfVFxLUfGMvBJje1xc+kXVVVBcnM6X8ii3ZBHPv4FQkk/QRqaRqjm2pF5OXdYKKcQn2AhTuBtfeZna6cpUqGUI+YvaQf6SPL+ng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qJ2H0SGcDoo0Txi6VZ+WQ4mAu7zqiMwKvLd7vU7DBQw=;
- b=VpulOrllReLUhrIX48+8RvCC/QVBH+UX6LIrv/MoB8AzMOw3I0Kf9KUh/EpaOQkZF7C7USyXmjxG4oR79urkqvuxE0yt7ke1g+49Smlod0yaq9by2gq0gLMJS9oiHYSh283gIXiGJAz8pOncIVWP4LTtudhf4InQCZdCibxqOj3Hs9TvdImMJqgrJqaSKNLTdbjMvlMeP4w2GjKONi1nDWt8/TKJYJvJqtBEBdGmVdo1nOD6CAzNPRR13dGoBTqaOm4PKdCPnIzVXA/ZMq3V5ZPWifDAhXNLxs1F3FDqoJqYl0C5VkCRuZTBojPjK41GOFE1t4PIwxMdWzs0+MwdJg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qJ2H0SGcDoo0Txi6VZ+WQ4mAu7zqiMwKvLd7vU7DBQw=;
- b=dwtVcsL91+8ljVttonTeMjXj85V7shaWtm4x0j33SU772fzoFll4hwcbmalwiL/Lw4h8Nfg/ti9PfCyXVwm9+Aibk55q++287Xe94PJX8Vrd2PEu6C4LCyWpAkbSAzQ8Nr6P1mHq5Ailz1Ps8rKb2+EUQMuLoLSGn5ZBkzwTC8Y=
-Received: from OSZPR01MB6600.jpnprd01.prod.outlook.com (2603:1096:604:fc::6)
- by TY6PR01MB17476.jpnprd01.prod.outlook.com (2603:1096:405:360::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sun, 20 Dec
- 2026 13:37:03 +0000
-Received: from OSZPR01MB6600.jpnprd01.prod.outlook.com
- ([fe80::51b1:d25f:dd38:52a9]) by OSZPR01MB6600.jpnprd01.prod.outlook.com
- ([fe80::51b1:d25f:dd38:52a9%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 13:36:57 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Igor Velkov <iav@iav.lv>
-CC: Andrew Lunn <andrew@lunn.ch>, Russell King <linux@armlinux.org.uk>, Heiner
- Kallweit <hkallweit1@gmail.com>, "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, geert renesas
-	<geert+renesas@glider.be>, Prabhakar Mahadev Lad
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	Chris Paterson <Chris.Paterson2@renesas.com>, Ovidiu Panait
-	<ovidiu.panait.rb@renesas.com>
-Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
- phy_resume() to __phy_resume()
-Thread-Topic: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
- phy_resume() to __phy_resume()
-Thread-Index: AQHcyoTCwk/y+FOuVk2TB1SqOfN5wrXeu0yAgAAsRFCAAP1L0IGE70EAgAKkHsA=
-Date: Sun, 20 Dec 2026 13:36:56 +0000
-Message-ID:
- <OSZPR01MB6600327E9F971ABDDDBB70E6865A2@OSZPR01MB6600.jpnprd01.prod.outlook.com>
-References: <20260412140032.122841-1-biju.das.jz@bp.renesas.com>
- <20260412140032.122841-6-biju.das.jz@bp.renesas.com>
- <b3521be0-c5da-45ef-b6bd-64e4a7b97966@lunn.ch>
- <TY3PR01MB113462DBCD0E25184E2B1630186252@TY3PR01MB11346.jpnprd01.prod.outlook.com>
- <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
- <20261218-230435-re-607e91e0@iav.lv>
-In-Reply-To: <20261218-230435-re-607e91e0@iav.lv>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OSZPR01MB6600:EE_|TY6PR01MB17476:EE_
-x-ms-office365-filtering-correlation-id: 315f50a9-82c6-4ce4-d40c-08df5e9e5131
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|38070700021|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261026140227099003|261009223027099003|4143699003|56012099006|11063799006;
-x-microsoft-antispam-message-info:
- 37USoaG/ptYBYWt6IB81nNG80bxxf05mQYfnpoeIXo69ahYAEK21lrIHvrGdYTMvYAsxlL4OifYuV4HcSc4szRMiZCg644Ew2qiHWXqAnFjrhL+n14324I6U4hYnzyMqLU8fibUyMTauP4oxz4wkIqNNfVLJARJwZBsUGZEiVSDr1U3lxR4MB/Sdojx0R1DIWLiF9JW+8zjJjtK2AoNWbs3sDJcrmvYlar/3nNjN9qKFhB4VNQokvi1rnNMbNZndmYYdd2VjpsLBME6+yxDxh9uVvbwmaHEu+eAoBe5izkb4IeSTHsJ3jJo9qP48U3bs4jtG/G2Oc9kapAnD8+LbA/VWGhhYrmT5Q+K+UO0KTDQ4p+MrPCob/IxsnXj452+IANrueLDZdPWXjKSoZFmUaJghagAg1amDrujQqtXCjv0vef/I3/ebiFanGzDUEwFU/K8jTp8YAFFcxTwLfe+3JDFE938Q/r9tAeF7Tr8Y73lThIgUmVw7yK0sXMr23u+aiTj4N/a9wDJssDB50jJb8ZveoD5fgDm6vCSqIPI+/J9HeXqkYaYb4AiXsEMJL8+qqv0mTTam7T1lsmmIxn2DtAI1sxNMABuqfIq0MvXfxICCzIYJE25LSAaxW3B0bdmmzv7pWl0SN7yUti6Zsbc+snnuxmp6od6k7S/oyio2XfRQrKBCFU9uV/J7xPH1psG5
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSZPR01MB6600.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(38070700021)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261009223027099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?a1hZSURDZmh2TkdvYnN4NzhFUEhza1MrTEJVK0Yyd3FWbWRjNDdraTlYdEU5?=
- =?utf-8?B?N0wyYTZBclE1RVJRUzBHM04wRktuVFlMZjZnbHVDZGlnQytZeVVGVE9VZS9l?=
- =?utf-8?B?NkwxdUxld1BRcG93TFMvRzdFVjlSbVdldytGZzlTYVJ1TXo2ajREaFM2S2FI?=
- =?utf-8?B?K2hIQm1OYW1RTmFjVTVWajJxc0NSc09rT3gwUlR0cmd2d0NQOHFjdVlyNndE?=
- =?utf-8?B?cDlDUlcyNVpWSTRGdTd2Q29qTlNKTmpEc0ZwazRoMzJPamxXWWY2MWJPM1M2?=
- =?utf-8?B?WHlSZnZYQ2NHWStjekdwcUVyYkVhTGREWkpXUUdwV282YWlCQll3Zk84QU5v?=
- =?utf-8?B?blplQkFsekdvYzBCb3hKeUVvWWVObVVCZzBxYmlTUnhrNVlycVlUUnNuMEVu?=
- =?utf-8?B?ZVlTWHpKNmlkU08xQ0dUaldVWms5a051U1h2UmFNV1VEcFllNmpDSXl0alk3?=
- =?utf-8?B?eTEraUx4TlB6aDRJbXE0TEtTMFRKMWZVSVdOZE1aWm5nQUdGNFNFSW1SU2Jn?=
- =?utf-8?B?b1ZSLzV4OHpSWEo3M1c2UEpabUpyVitwaHRCL3pwZ1NvbnJTbDNaVGs5dnpq?=
- =?utf-8?B?Q2oyYmd6SjhVTEhJV3F5cmhmbTJhWFVvOGtyL29pc09xZVR6Z1Y0WmpiOWQw?=
- =?utf-8?B?WjU0VkhpZVhsU08wMmpnMVZuSWpDbjhVc2tWa3RDN2FOT2pKU1RWejNrbmUv?=
- =?utf-8?B?SWZwdGJkWXd5bWhJNHZsVnlKUEQ3UllYWmhJcitsTS9EV2NUM0JsR0UvbVdr?=
- =?utf-8?B?RTNHZmRvcm5vMytiQmt6UUhPUmNvNGFOdGN6UFY5MHBnU2xWT1RjU0gzUDN0?=
- =?utf-8?B?WWNKbXA3Q2Q2eWlpRS9XMnpKWStjU0RNaDNSczBCeVQ4ZENJRkhVdzI1bzRP?=
- =?utf-8?B?bWtWL1NlNWJDY1hNZkN2aTJhQ2QvbjVzQWpablI0UXh5cTNTYlhFWUtUQ29j?=
- =?utf-8?B?WHFLblp1bGs5Lzgzdjc2clZZblJNcHhyM01FWENiamVMai9HdWNDZm04RFpE?=
- =?utf-8?B?UTVBa2RESkRRZkZlSkFHWHU5b2NMenJZaTNqb0MxNjF0VWQzdms0Ry9IUS94?=
- =?utf-8?B?LzhIaFRSU1ZxWU80RFovUVEzQ2tKKzFjS0llam05M2d4TmhtMWVZbjVUdW9K?=
- =?utf-8?B?Qk5ldUdiSVRLSmFPaTE1VFNVMUNGVmpuOGtVbjRxTFZxRENab1pLamVFUnZW?=
- =?utf-8?B?c3Z3TFRkWE4vb1AwUGp6eER5ZmhZdjJIWjhCNzBDaGI1NjBiMVo1RjBVUXNy?=
- =?utf-8?B?K01SZkFLcmhZSXJuQVU4RzJOcmdXYTdvN2IxU0x4ZEgwVWgzZG5CRmIwY1dB?=
- =?utf-8?B?Q3JCZ0RCRUFZVjRxSWJHbk5oNGlTV1BZTHF2SkI0akpMQWdoS1dEejZJSFhi?=
- =?utf-8?B?TkVLdHJwQ0ZBclR3SkRPK3g3c2FlTXJ5TlhXVExoUGYwVUhCQzBKT2s4Wk8y?=
- =?utf-8?B?Tm9wUWd5dnpVYUc0bmMxemZzeERTQTdGZGJ0VkdaeG80c1IxZGRtQ2I3K2lj?=
- =?utf-8?B?cWx3Y3N4YXZNdkFxMVd0R3IzcWtBLytSeDEwV1FDUGtCMi93M2JBWTdtSlJJ?=
- =?utf-8?B?Y0NCV0w5NjdyUXdDSDNUekJ2aEV0YjFqc08vL0FkQ0RRaWkxdHBjUUU2dDYv?=
- =?utf-8?B?T2E2MC9jRklxSmlScDdicW5zS2d1OElhbk93TFRyV0VNekRVOXNQVlZrcWVn?=
- =?utf-8?B?RGUvcTUxNFYxVCtMNWhLSThNZVFrMFdZZDNGK1JDUTkwL1pxZnB0dFFxWEFn?=
- =?utf-8?B?a1JrN0hva0d6M1BQcmRmNDluMkhxNUNYK25jQ1FvRUdtaTZTd0dIZjZ2eGZ4?=
- =?utf-8?B?L0tkT3pjZTNDSlpLelF0NVljbDNuMGJZVm5HQjJSVU5ERzllQUVaL1FqRERU?=
- =?utf-8?B?ZnZUWDZwR3dlTnk2RzhHRlBWejRUT1NTZE1XcHdhd0M4SkV0NThFa3E3Wjcw?=
- =?utf-8?B?eUhNbkE3UGt1VkJqaVNJWXZxZWxNcng2bmVUWWdOL3B3M0JSTXEzOEwzbll6?=
- =?utf-8?B?MzVxT2FDRm0wNUd6NGpnNDlreW1sODVXQWowTEhzYlZFZGZqUGhjaEV6SUFP?=
- =?utf-8?B?TFpHNVZCQlZTREJQYTdUbml3RlBTckxCMTZLeVRCWE81bEJidGhvMzlFNkMr?=
- =?utf-8?B?YU9iUVlXdmFOUDlkdjJ0WjhveDdKOW94Rnh0STI2eUxmTWtzR0FPYWoyQ0JP?=
- =?utf-8?B?cm42Ynk4dngwZlQ1bUZQeTVuajdoaEl4ZFo1bjI4OWNRYXZwUkFTazYzQVQy?=
- =?utf-8?B?WU9rSGVHTVVUMjlNdit1NGFTbFkvV2dtL1VCOThheDZKQVJwVXQ1RWVEWi9u?=
- =?utf-8?B?ay8xTDhCRWtXMlI3OU42L29IQmJYZTVxdTRENVVYQ0JreTk1anRSQT09?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq7m9f8A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB621F000D9;
+	Sun, 20 Dec 2026 13:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797773852;
+	bh=cz8Y0bgVPXPZbqMekrKuldPRpJ+t+X7jOhhA1fNlxyI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lq7m9f8AARKHtSaqyeEz0dQ3j+dxNBvWnIhL7QEHdKa73jUabVfB+xgJmAymWBvId
+	 IG5/7G9gIGoAV5enSxdjIqWqMV5zH6hMsdW5tcD0VjWrCt/AKASizVDVek7wh0mvQT
+	 BWC+oV9fifU2vUHBA1NUkRI7u+P4wrUnsqnDduhPDvhSbm1s6KJzQ0nQ3jrkOiU21j
+	 H8y0LHyLX0Cq/q+a66eFbAsW4/3C4uEPNufbrVNHSc+pl+RI4but7lFMWLLOLfW6M6
+	 DUSfd+9lJ6Ks0uBYLCIp/A7pWk6/p/DKIiojM39YUcCXFOAe1y3qK/3VqiHusFQ1/P
+	 uncy7UwZqRy4w==
+Subject:
+ Re: [PATCH net v3] net: macb: check pdev->dev for wakeup around PHY PM
+From: netdev-bot+sashiko@kernel.org
+To: NicoleBarnes6102@outlook.com
+Cc: theo.lebrun@bootlin.com, conor.dooley@microchip.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, radhey.shyam.pandey@amd.com, nb@tipi-net.de,
+ linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 13:37:31 +0000
+Message-ID: <179777385112.3147.13664327201640880997@kernel.org>
+In-Reply-To: <DM5PR20MB2134C50276AD43E743322607D25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+References: <DM5PR20MB2134C50276AD43E743322607D25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -169,30 +64,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OSZPR01MB6600.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 315f50a9-82c6-4ce4-d40c-08df5e9e5131
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 13:36:56.9840
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Eww40DYgNjcuz6k2z5ML7lX+j/iB0K2nH6LbYIVrjisOOEGDTfFUdGy8VSHyDUp2fvhAIpgBbKl4KhkJ1IX5cpQQLqNrm22fKC/KrCvkN5k=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY6PR01MB17476
 
-SGkgSWdvciwNCg0KPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBJZ29yIFZl
-bGtvdiA8aWF2QGlhdi5sdj4NCj4gU2VudDogMTggRGVjZW1iZXIgMjAyNiAyMToxMw0KPiBUbzog
-QmlqdSBEYXMgPGJpanUuZGFzLmp6QGJwLnJlbmVzYXMuY29tPg0KPiBTdWJqZWN0OiBSZTogW1BB
-VENIIG5ldC1uZXh0IHYzIDUvNV0gbmV0OiBwaHk6IE1vdmUgcGh5X2luaXRfaHcoKSBmcm9tIHBo
-eV9yZXN1bWUoKSB0bw0KPiBfX3BoeV9yZXN1bWUoKQ0KPiANCj4gT24gV2VkLCBBcHIgMTUsIDIw
-MjYgYXQgMTA6MDAgKzAwMDAsIEJpanUgRGFzIHdyb3RlOg0KPiA+IFRoaXMga2luZCBvZiBjbGVh
-bnVwL2ZpeGluZyB3aWxsIGJlIGluIDcuMiBjeWNsZSwgcmlnaHQ/DQo+IA0KPiBJcyBhIHY0IHBs
-YW5uZWQ/IHN0bW1hYyB3aXRoIGFuIFJUTDgyMTFGIGxvc2VzIHRoZSBQSFkgaW50ZXJydXB0IGVu
-YWJsZSBhZnRlciBoaWJlcm5hdGlvbiBmb3IgdGhlDQo+IHNhbWUgcmVhc29uIChPRFJPSUQtSEM0
-KTsgSSBjYW4gdGVzdCBhIHY0IHRoZXJlLg0KDQpJIGFtIHdhaXRpbmcgZm9yIE1hcnZlbGwgZm9s
-a3MgdG8gY29tbWVudCBvbiB0aGUgaXNzdWUgbWVudGlvbmVkIGluIFsxXSwgDQpvciBpZiBhbnlv
-bmUgaGF2ZSBiYW5kd2lkdGgsIHBsZWFzZSB0YWtlIG92ZXIsIEkgYW0gaGFwcHkgZm9yIHRoYXQu
-DQoNClsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvVFkzUFIwMU1CMTEzNDYzRkIyMEZD
-NTBDMDNGMTBBNkZEMTg2MjIyQFRZM1BSMDFNQjExMzQ2LmpwbnByZDAxLnByb2Qub3V0bG9vay5j
-b20vDQoNCkNoZWVycywNCkJpanUNCg==
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new PHY teardown guard in macb_suspend()/macb_resume()
+  checks device_may_wakeup(dev), which is the PM wakeup policy flag.
+- [Medium] macb_pm_ops uses SET_SYSTEM_SLEEP_PM_OPS(macb_suspend,
+  macb_resume), so the same callbacks also serve .freeze/.poweroff and…
+- [Medium] Before this patch the guard in macb_resume() was always true,
+  because &bp->netdev->dev is never wakeup-capable.
+
+--
+
+net: macb: check pdev->dev for wakeup around PHY PM
+
+This patch changes the phy_exit() and phy_init() guards in macb_suspend()
+and macb_resume() to check device_may_wakeup() on the platform device
+instead of the net_device. The PHY is still torn down and reinitialised
+when the interface is not running.
+
+> diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
+> index 5ad0e32e2b400..81949b375dfbe 100644
+> --- a/drivers/net/ethernet/cadence/macb_main.c
+> +++ b/drivers/net/ethernet/cadence/macb_main.c
+> @@ -6518,7 +6518,7 @@ static int __maybe_unused macb_suspend(struct device *dev)
+>  	u32 tmp, ifa_local;
+>  	unsigned int q;
+>  
+> -	if (!device_may_wakeup(&bp->netdev->dev))
+> +	if (!netif_running(netdev) || !device_may_wakeup(dev))
+>  		phy_exit(bp->phy);
+
+[Severity: Medium]
+
+Should this guard check bp->wol & MACB_WOL_ENABLED instead of
+device_may_wakeup(dev)?
+
+The rest of macb_suspend() uses bp->wol to decide whether to arm the MAC
+or reset it:
+
+macb_suspend() {
+    ...
+	if (bp->wol & MACB_WOL_ENABLED) {
+		... program WOL register, IER WOL ...
+		enable_irq_wake(bp->queues[0].irq);
+	}
+    ...
+	if (!(bp->wol & MACB_WOL_ENABLED)) {
+		rtnl_lock();
+		phylink_stop(bp->phylink);
+		rtnl_unlock();
+		spin_lock_irqsave(&bp->lock, flags);
+		macb_reset_hw(bp);
+		spin_unlock_irqrestore(&bp->lock, flags);
+	}
+    ...
+}
+
+The two flags are only synced in macb_set_wol():
+
+	device_set_wakeup_enable(&bp->pdev->dev, bp->wol);
+
+macb_probe() calls device_set_wakeup_capable(&pdev->dev, 1). That exposes
+a writable power/wakeup attribute in sysfs. Writing to it changes
+should_wakeup but leaves bp->wol alone.
+
+Take the case where power/wakeup is enabled, ethtool WoL is off and the
+interface is up. macb_suspend() skips phy_exit() but still goes through
+phylink_stop() and macb_reset_hw(). macb_resume() then skips phy_init()
+too.
+
+If the SERDES loses its state during suspend, could the PS-GTR lane PLL
+and protocol still be unprogrammed when macb_init_hw() and phylink_start()
+run? Before this patch the lane was reinitialised on every resume.
+
+Now take the opposite case: ethtool WoL is on and power/wakeup is
+disabled. The MAC is still armed and enable_irq_wake() is still called
+while phy_exit() runs. This is the "phy_exit() while the MAC is armed"
+case from the commit message. pm_runtime_force_suspend() also gates the
+MAC clocks here, so this case behaves the same as before the patch.
+
+[ ... ]
+
+> @@ -6631,7 +6631,7 @@ static int __maybe_unused macb_resume(struct device *dev)
+>  	unsigned long flags;
+>  	unsigned int q;
+>  
+> -	if (!device_may_wakeup(&bp->netdev->dev))
+> +	if (!netif_running(netdev) || !device_may_wakeup(dev))
+>  		phy_init(bp->phy);
+
+[Severity: Medium]
+
+How does this guard behave across hibernation? macb_pm_ops uses
+SET_SYSTEM_SLEEP_PM_OPS(macb_suspend, macb_resume), so these callbacks
+also run for .freeze/.poweroff and .thaw/.restore.
+
+With WoL enabled and the interface up, .freeze now skips phy_exit(). The
+hibernation image is then taken with the PHY's init_count at 1 and the
+refclk counted as enabled. .restore then skips phy_init().
+
+The hardware is power cycled between image creation and restore. The boot
+kernel's quiesce runs ->freeze with the interface down, so it calls
+phy_exit(). xpsgtr_phy_exit() then does:
+
+	clk_disable_unprepare(gtr_dev->clk[gtr_phy->refclk]);
+
+After restore, the image kernel never reprograms the lane, and its clock
+framework still treats the refclk as enabled. Calling phy_init() would
+not help either, because of this check in phy_init():
+
+	if (phy->init_count == 0 && phy->ops->init) {
+
+init_count was restored as 1, so xpsgtr_phy_init() would not run.
+
+Could macb_init_hw() and phylink_start() then bring up SGMII on a lane
+that is unconfigured or has no refclk? A later ifdown/ifup only calls
+phy_power_on() -> xpsgtr_wait_pll_lock(), which may time out.
+
+Before this patch the old guard was always true. .restore therefore
+always ran xpsgtr_phy_init(): refclk enable, xpsgtr_configure_pll(),
+xpsgtr_lane_set_protocol() and xpsgtr_phy_init_sgmii().
+
+Whether this actually breaks depends on the board's refclk provider. For
+example, the boot kernel's phy_exit() would really stop a gateable si5341
+output.
+
+[Severity: Medium]
+
+Does the SERDES stay powered during a WoL suspend on ZynqMP?
+
+Before this patch every resume, WoL resumes included, went through
+phy_init() -> xpsgtr_phy_init() and reprogrammed the PLL and lane
+protocol. With this change a WoL resume (interface running, wakeup
+enabled on the platform device) never touches the PS-GTR lane.
+
+Commits f22bd29ba19a and 6c461e394d11 describe PMU firmware powering off
+the whole FPD, SERDES included, "if none of the FPD devices are in use".
+The GEM is in the LPD, and zynqmp_gpd_power_off() only requests the
+wakeup capability for the GEM's own node:
+
+	may_wakeup = zynqmp_gpd_is_active_wakeup_path(pdd->dev, NULL);
+
+Suppose the FPD still goes down. xpsgtr_runtime_resume() only restores the
+saved lane registers and recomputes skip_phy_init, which only affects USB
+in xpsgtr_phy_init_required(). It does not restore ICM_CFG or the PLL.
+
+Would macb_init_hw() and phylink_start() then run on an unconfigured
+lane? init_count stays at 1, so a later ifdown/ifup only reaches
+xpsgtr_phy_power_on():
+
+	return xpsgtr_wait_pll_lock(phy);
+
+Could that hit the same "PLL lock timeout" failure that 6c461e394d11
+fixed for the non-wakeup case? The commit message says the change was not
+tested on ZynqMP hardware.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/DM5PR20MB2134C50276AD43E743322607D25E2%40DM5PR20MB2134.namprd20.prod.outlook.com
