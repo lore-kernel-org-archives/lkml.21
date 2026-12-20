@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.24
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797738257;
-	b=rkpT5oy9TEnYzYzY4c9iijVRlRKxFg7kWCO34KQIPMoZqmE1xi2fmbudwHI9o6ZSiEak
-	 6VnOCsuh+sIZd47Lb2zI4ySuTH8toxbC19+eSnrypjLr3U7TpwTcki/CxvcbUTaPDRigd
-	 v758impfqG8xsmZJDyHbutmExztxrgt/fx2HxKqcTL5YkFJCJXq3faYZJiwreeJy+uNaN
-	 LZdJeZR2z+0seDsvUTD0GWThHi+sJ3SzWPoUWBr9JuM6j4j2brJ39Gj5Un32UchJdQT+K
-	 1DvIdElLik5PHcy0XKHbQjYORa5Ff4JFr1jZh2Pc+lPEUhJj7xCsi7DvjbwK0pkwJBQ==
+	t=1797738281;
+	b=fxD9A1ofyPsCaGaQ9cqLvbLHSW5/SvAdH4s3+J5wlqIOGLjGLqvBB22CVK6lC9Yx18rg
+	 YfUQi4jryocIXoCP/M1Do8uoTLBSustutIVGau/oeZODf1ZmcTx65xDtY8cV0E3cO9MT+
+	 UnfeB3hpHBdUwPsGh0YWdbPQHmEDY/zDFq0b1h/ovkP4xLns0jSwLFZJg0IVSyjnitGdB
+	 P4Uka+hW5kl3EgCHo+mQC2K03GcfRuguiMnT9oAxl8knAyxb33w0xxNUdFWASu80BtRjR
+	 YSSw6nlPfF/e0EK/lkJTVbr90qpGlPRnTtMnnUzKvts0AHcRNbs8WsXdpwe506bs6sw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738281;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
 	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
@@ -23,54 +23,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zh0o71Q5j980IvFNmv61Q0JUdKNxIlgCqOY3sNN9xic=;
-	b=q7MbnS32d9qjjl3AflQ/dnwP+SE3Bm1fuVSSo5hw168YbobXhkNQnBxziGOYoRHuVy0L
-	 KCyxgTnkaNebe1saLSodrxCxSfHgJUcprjcwdZyMANL7bM4Yt2QFd63ZVUFAMffsOu2+7
-	 HLJdOAnzdLG4AMw6tyEgX3cdNNzvVKRLoH3f0pzslyeTT/oTBLUFejniw/gq3y9umIby7
-	 euu1qgNyx+RmrjazytQ1ut+Zs3u+jdpDzInwGyBq2jWeCFnC7F3CwjyltbHPuI2wUXOuj
-	 xAt3CESMsd9FtX3+8wDXTDs7UPaVfxEyS6wx3VMeDDowrC/H9DqSIYof0v7JOQlk5AA==
+	bh=X78OgUHtOVu+644OcKXmhWZuelOvcsrISvexx87Ki3E=;
+	b=KxDg1sCInV4v42aoKZRwP83Z56UOlb5wEbxv1A7F01lMw9ylVzTl+qFZC0yitYPtP8TN
+	 dFkjUliVsslB1QyOBgt/PNgwretbgEtZhoVryFmGlmArlPCz8Sd8QWzt5iJ+X7AU1ZvXr
+	 dLB7Zg/QSvdzam8V7Ns1pnuICXb6tgj2uQUttLHhI3jVSySoy5COg/SsrHxzVxLWko5LD
+	 9Dqh/SyH4XokEzk6ZeX/TOEUKoKLok+kBbVnL++tRWHNP12Kt+Q+PrtAnEPLpaJemB2E7
+	 6wwene340pMU3D+trw51NKSEX7G9fIjPXiM7PbDiEkcQOE2Kjhj0wRK+usH7I4POYzg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fA6rafBW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.24
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011024.outbound.protection.outlook.com [52.103.66.24])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=gGBOkWfK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011030.outbound.protection.outlook.com [52.103.66.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F7F606A31A;
-	Sun, 20 Dec 2026 03:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3F7F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A1A606A31A;
+	Sun, 20 Dec 2026 03:44:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A1A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fA6rafBW
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=gGBOkWfK
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=izO5ZM6TSVp5dJAMWEe3IoeyWuKmmOQCvUIm1/7e2ORhgdFKtzC1WIpHKiCYoPxiGTiZvNCfK1sajvoCoLKi1aMgcJGyaTVOgLxMG8+PQ9eQPZR0RgPHAf5MtejQABnjbjVq+/OVA/c5je/mRcpG2vGC7ex035xmy7C/NjPzh29lFXZkRxHtiHl43XUiqH8yGlMsp874JHLtuxLd7gLAVA35uonBcP8WV23t0QBCuGnBh6Od9qQrbEKTURjNJqvxYFiEVw67JBCwbxR2Zsulf4jKopbCtv/FTkqiBHSsq8T8yJXmsjTeaol5ibeuc5E/ACLEO9gYbMd2xAFlmSzvcA==
+ b=fQ/xpv6v9MuLT6tA7PcuuIVsIps4ugFbwZVacBQMAVpyampQ3VZQZDPAM6yjC8NYqB2zii/eZutyPTuozqdGmrVpWpF8LTnx69OVM5H0ZnIVj8Ke2ajwh91rdNUzmH9wtIU/0GqKlAFQ0+KZWkS3NmPX3vujv9enwUxxcL6/gSwMJzc5OurAjgfQCO7akiLDTjPovldiO3WUM3teB/fyXKVwTyWzId35NMFFAAZ0StaZY2L2amT2Ki/gJvh9ZCqQoZsmWr7QjTua4h0gpi8tPFB/uv2eLUdIl8fDI5zTPPuEmxi1MmzDB4xZljRhHmf81eFbd1GFGdJBi4Xrqr5zGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zh0o71Q5j980IvFNmv61Q0JUdKNxIlgCqOY3sNN9xic=;
- b=EUENvXQ1ZU/jGzsujMF7yHZb5WcQzouShOHad24XKQHVPR9HVca+l5gOLiSMNThJaQoZcn0FTdyvr136VtqnY1T2efyISHKLF3w9FbDnlyby12oZxhjf5FqPcSJ7zVAN6mGawWNEYSDwkDDD5eFrgsckUq7uc3oC3albSsktBFeN9HTpmeRKNB+3dFC+JA08XyGUdISadWDgF7teoOI6vUH9mTEoLihBmw9eMmzPz5JG2hKR4CL6TysLJoV7vz3SGfA5S242sD6PelOv5TwwcYxf3Jq0On4pw9ABp61OnkhWCj0UAEY5OkeKfkkufTRR0Tx6UFs6s4DH6qnBG2uzgQ==
+ bh=X78OgUHtOVu+644OcKXmhWZuelOvcsrISvexx87Ki3E=;
+ b=WtzBIshVLV6qJRW93TFdy+MSExXH2JhuPvNlmIaDfAArwiyhq5v+GGlD4OSrBl5c3dOESgzLjdXnvjGz9sZRMHKCxKrgZKjJndnZKTLXq/VhFa7k71K6fWe5JZWAYxMGOCS1MdIJ51i1CKW3MeiYG9us61wlT1VLVmIEGfWfHRpF5zwUycgb1EzLbLlJfwBcGiLClkM2e3TJxDGDLa4qIAgrzPULbDvPW/jNHIJoyDnHTZmUhlzfuv7zOXixisrzo906RXmC4v4KcYLgj6JT5PXVC4ZfrZevFHpjAKKc3o6wcbfEx9GI7/UiBPrNHZg+5cgVS1am+oI/j5XOKhc6IQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zh0o71Q5j980IvFNmv61Q0JUdKNxIlgCqOY3sNN9xic=;
- b=fA6rafBWmVQVNrz0AQlNhS4E5GQCLG2Tcw7mg3laocLxXUxxjcXL7maVO4k0/5Flv5tOJz1iGgrsJrQkR9Pcp08EmMKqwt2rKPZb+NJFncWXB7w+u4RWmWd1XpYFP+RzwyyTAghKf1fZrTTgYXy6gTEP2bhm2SbVr0I0K5lGezc8FdAC+GilkXWtkduvWta19e9qdbtpLPMXHD9lJ6WslEZtmUdSL6KjqEaY1egZr/7OBNbJ6ctCIjWUZ61yDPknld+AmQgAEgPZCZVb+sZuR9EXNIeu+iGms80lEURbQT49SvPnkMnYWQZU5XWmENEAUDzA1Z3mQNCftTDzPU4AuQ==
+ bh=X78OgUHtOVu+644OcKXmhWZuelOvcsrISvexx87Ki3E=;
+ b=gGBOkWfK2OtmoIJcDeE2Jqt9M+cSzoiD+nQx1tvH3vH+EmcRfpv4yFzJJHI104ZxgVC9q0RXr9CnmDrxxcHFjzUNpfcEVWX51P9wl3f1tZ3VRZsu9+W2DLcm3rCPhoVa3YpSQQYQ/63oldVnsSCMKa6UolEuvVnS5t0E2vEtmNVCVsNipqQPtUtVfiFUGDRat+bCghP5n3tx+can/iJqmcvs+XN1zf0hINgAlGlBh7TlAu485BZ1IBFqyY6P8VP5PohJwEHhFhDdjXhE1vbjRejN7+Urx02V7j6IfA6W7kTw9NRlfn9R9wOckbxNP9SqnR7E7WPzOutRWKiDo6YHdQ==
 Received: from TYCPR01MB11607.jpnprd01.prod.outlook.com
  (2603:1096:400:37f::12) by TYCPR01MB18497.jpnprd01.prod.outlook.com
  (2603:1096:405:3f2::20) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Sun, 20 Dec
- 2026 03:44:11 +0000
+ 2026 03:44:35 +0000
 Received: from TYCPR01MB11607.jpnprd01.prod.outlook.com
  ([fe80::def3:5bc0:3bf5:6e64]) by TYCPR01MB11607.jpnprd01.prod.outlook.com
  ([fe80::def3:5bc0:3bf5:6e64%4]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 03:44:11 +0000
+ 03:44:35 +0000
 From: Jianqiang Zou <jq.zou@outlook.com>
-To: Richard Cochran <richardcochran@gmail.com>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>
+To: Justin Lai <justinlai0215@realtek.com>,
+	Larry Chiu <larry.chiu@realtek.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -81,17 +81,17 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Xuan Tang <26031212449@stu.xidian.edu.cn>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ptp: ocp: handle missing signal output resources
-Date: Sun, 20 Dec 2026 11:43:49 +0800
+Subject: [PATCH] rtase: serialize deferred transmit timeout reset
+Date: Sun, 20 Dec 2026 11:44:13 +0800
 Message-ID:
- <TYCPR01MB11607AB43FC9D08A395E6F586895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+ <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
 X-Mailer: git-send-email 2.43.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SEWP216CA0092.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2bf::18) To TYCPR01MB11607.jpnprd01.prod.outlook.com
+X-ClientProxiedBy: SEYPR04CA0021.apcprd04.prod.outlook.com
+ (2603:1096:101:2ae::25) To TYCPR01MB11607.jpnprd01.prod.outlook.com
  (2603:1096:400:37f::12)
-X-Microsoft-Original-Message-ID: <20261220034355.671-1-jq.zou@outlook.com>
+X-Microsoft-Original-Message-ID: <20261220034417.725-1-jq.zou@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,59 +104,60 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: TYCPR01MB11607:EE_|TYCPR01MB18497:EE_
-X-MS-Office365-Filtering-Correlation-Id: 17b8dbb2-d9e1-4f6d-e49c-08df5e4b823b
+X-MS-Office365-Filtering-Correlation-Id: b9416718-996a-4e84-7678-08df5e4b90ae
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|8060799015|41001999006|21061999006|25010399006|51005399006|260925184616899003|15080799012|24021099003|23021999003|5072599009|5062599005|40105399003|440099028|26104999009|3412199025;
+	BCL:0;ARA:14566002|19110799012|8060799015|41001999006|21061999006|4140399003|25010399006|51005399006|260925184616899003|15080799012|24021099003|23021999003|12121999013|5072599009|5062599005|40105399003|440099028|26104999009|3412199025;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?KnpdLIAXYqyvEr0gOGFMWBD4s0bImm1psWs6gF0Irtni0IfhSME0n0xBiIom?=
- =?us-ascii?Q?kq5TCtBwq+3rkerEdipcR5WlcaHeIx07jjHAVi9jRcSpr+lWb21rte4wShIV?=
- =?us-ascii?Q?DLgMhVn04w9Xu+YI76SNmW+qeXlvHQJQPA4XERX1zp1ESIWmm7nL0x7Sjv4o?=
- =?us-ascii?Q?OzxOUTt1YyZloktJc5EhDtG7xWcLFNy8vvHQGJi+y/91UX2kQa/kkxtoE39l?=
- =?us-ascii?Q?cNEBQf9YVem/MFAlWtb+OWyAMFuiqDgtL86RdbRhOVctcLOh6jrX+TANyEhb?=
- =?us-ascii?Q?JPmwqy5SVnh79o7M9HCF/OWdBmu+nVCUuPytff+3eZ+Ip17sARU9FoBxlZvR?=
- =?us-ascii?Q?02YJyaRcYE/y3gYjsJ2A3bS/VjlgeTu1QX/86HRsW+dAOXitlSTsZmFsNtKS?=
- =?us-ascii?Q?i520FeqCGZibE/esKJsRRuAbTolSf1H4mjkB/dEee29ADqn20E+6+BUzLmTl?=
- =?us-ascii?Q?ogvjGuG6WdlQuQdno3fwhAsoxecm+lGhp1yGHnHWC3FMoFOtHmaoANxzlCN3?=
- =?us-ascii?Q?3gYnjJ7beJg9nmcU08XBH4osabIh10UWZWApxvzQ4bUIzp7b0G7YMWbI4XiH?=
- =?us-ascii?Q?K/Guz+aFcdSiWQoaUfrP19KMDL4MdyHki3tUnS3A9vBcXAyC4MRj9t/yESxl?=
- =?us-ascii?Q?ZVpL6BJ4pGO6XvSJdaFWXjMhJbB+RbaRq8iQ+fTFYuaybhO6QY6o3fWTNcH7?=
- =?us-ascii?Q?geWXR7h0MEV6MAGthzUzV/G0mZFuCkcfbbuuw8AoCkVjm3hXRkfP7SLEINzV?=
- =?us-ascii?Q?rdRqHsWJXRvHiNqBDFeQ4ZoREHZmbiZR98L+/yCmLIWVYmo3jlq5SoFtBGyT?=
- =?us-ascii?Q?lz6O0e8HidE/ThF8EutbOJndoobN/CLe1BavUlLVUqwVVL3HkldOWgzbjM3I?=
- =?us-ascii?Q?5lT2RjzuNjggS9sxC7+8EVxo0xQWy2KDShxP3k2pzEub8+Tiw+lmc8hMgfxY?=
- =?us-ascii?Q?ZWgai984G7cBWAWRIfy65wSOAAHYodK2dBpUNFLlzBdJn78lS7S+/4EJYtMm?=
- =?us-ascii?Q?BW+6TXM4Q+/cV84vzbxJBBpmHA=3D=3D?=
+	=?us-ascii?Q?HHn9C4rxfC/xw3qHd6QmjRerm5Qy6r1o3a/7vhtwZYGeCTI/g+L7x+UxgO2a?=
+ =?us-ascii?Q?b4A5mmPkT8NsfO7pxnf4x9CIOsf8iOzVgYKdNYDJ9eA/liVZiW7IO6kdROCf?=
+ =?us-ascii?Q?SeJaQe+L/MgdrusG+JuKEAYU2E+lk9EbsVQztJu/mRWJn4g2EkPRdRlqXHxK?=
+ =?us-ascii?Q?5cfHa6tizkL2k6I2KqudcMS0Y7r6g7ViXXPJeLaTvG7IEsYp7dwWFF7MJl2t?=
+ =?us-ascii?Q?skHnUW2CgR6aiPIajSP8r5HBQwhA/ObPUxdD823NGE4iiciQPMeuvviSQmqz?=
+ =?us-ascii?Q?5FsOLIecQxrbzxJOlm3+RjUD7Woqx3nAfp9DOeiDbRP+PzDOjTsfpNA+E3k0?=
+ =?us-ascii?Q?xNZ7gyVlmLA114TJoLkCXdNCKMb9jx7jBrXq2GWegHGxnQibDlScqfQ7Mey5?=
+ =?us-ascii?Q?WC6cXSGFaKAfQReQBRIY5M0UZUHhSKmdVvQFIq2UAGfLCWkf2xJIDxIDyc1U?=
+ =?us-ascii?Q?9Pafgt3jaiXbxB9MH2uQurCx6V5ZwCFv/4w+a/6m9wL+MHG72CEDwqJQQkY9?=
+ =?us-ascii?Q?8uvSxPIhu45Ew/cZXOU0II+EAiVKFGZwmVvKaW4WuznhJ6Ti7XiaDIQuW8iP?=
+ =?us-ascii?Q?Mag8/4rH3auS5wigKReX6BVubYZE/gKD4HiBYSFkjSOC1wG/tJHalsQhncls?=
+ =?us-ascii?Q?GZ+iXNDDV+PFjrKwdtwwIq/d39Mqwds+vcOLUVuXNprer18gAy/AbxS0Mw8r?=
+ =?us-ascii?Q?oNq+d+96WDoJI7MSRb2l2z8QqR+MFtErTaG3FkV/0xfDLDFlr/A4zajgGTgy?=
+ =?us-ascii?Q?Z+togavvETU2k1I6NCTHlgmPeiOJijMRSlyeZc6WQq8AN7tFw7cLjYcDH2sn?=
+ =?us-ascii?Q?3BfsmxX00uwoyEJbCvle8g9UkC0d5TU9BtV9wFsbkQQqn7tJjjq0zudzfDBI?=
+ =?us-ascii?Q?Wys4UStXV+3hCAy40Lxg63N2t78UzW1C8KXS+og3V/BVHPyWn5o3LPalu5Te?=
+ =?us-ascii?Q?820xOkm8zbODEOLyyEmDCoqOUv+blF8MTR2nNG3SFNc7M/SwpGxDIBmbx3MF?=
+ =?us-ascii?Q?VwVLH/u29AxEAmdxKlUgdl3ePxwNBJxgUVyJKLVF7H7gppxIrl50BFyw0aMM?=
+ =?us-ascii?Q?fLrxg64M?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dgko7xTyMVCYafcjJplXsX71Cr7N1lWCIoNfkIsDdoVItHToD18bdTRp1E9N?=
- =?us-ascii?Q?nlAqtHUvT3EjFFxDSr17saqXNJt9tHlPXmTc0vaZh/rlb6dhsMQhQchDlLfJ?=
- =?us-ascii?Q?XVRKZrXHsX+JDHJWajBD3ASBE1OJsAwmDGEt27Ky/w1dDkdyVt3fTdKO7jgM?=
- =?us-ascii?Q?RuXxr+DZX7F+lUiEy0zbV8KYAZCBlPoFSQDh/9Gd+h+AghiS91vLqokUULWY?=
- =?us-ascii?Q?k+OgSbQTb97ZMXs9VfwJMspY0wbcVsOB55ZdjtohpYfHFKL1BUU4VMGNUT6i?=
- =?us-ascii?Q?QtgiRaRQi+LemGK597Pqi2BgJJG9v16Rr9ryxZZZvz6lHunk05aL48SO+Opy?=
- =?us-ascii?Q?NSoozZjimcNJ3VG/t1HKzBOxbiYKU5SalQH5NjHc63HGQpKX1voJLWrQ6RzN?=
- =?us-ascii?Q?4JJ4Xa9q3MiM6Y6OJHg9nW4phEqFnqYzDiIMij5I/4oXzbjXod5D/fBRVy3E?=
- =?us-ascii?Q?wok9mBBDHl+V2h+1REuwKwCdMldnRuS5WiEh5l6ewDT/8KyH/O6RxMr2vhpx?=
- =?us-ascii?Q?ozuni3PnomH0DdtOAeZDAZ1u3UKGmPWqEYLVgIeuVzi+ayBJ3pT16dukt3n1?=
- =?us-ascii?Q?HAYhl/RmJK/1GanmPgfTh77PBrofNU5H6qL2VauvG5xPhu81pluDQfBiLEPc?=
- =?us-ascii?Q?WCcDGU2FQrmAgFIOQBrCZUZ22qshL0nXBRzeBpmfMu39wAyGALt47TIjzqTz?=
- =?us-ascii?Q?+XJWUyDToTWu9s5Ikk+4FtFqrKFIlz66vmYOSTCFtNqej6uxMmtsR7SDMOJh?=
- =?us-ascii?Q?tTdObVepXgG0lecSuSG/NrMxOhgJ+DmcEG2y2h9lPdaUsV2H1J91je4S8Zx2?=
- =?us-ascii?Q?Qs9BvAyCKKCo28NSEzMSnoyOtEmCWSFSNxcMFKtYIJq8cxucnpXaNX+hwUaf?=
- =?us-ascii?Q?SYcAwFd1nY7DADwaAmjdivgHy7sp034HX3XpIzHOhAOrRsLt6bDucfaayg6N?=
- =?us-ascii?Q?KAAXsEbCtByGz1HKeLLLcDDxxs6jTK1kMV6RzrC3y2FhKplPP307YnOl1Sxo?=
- =?us-ascii?Q?JpR1UKQakhFuuM4zMwwzCw5UMG11y4e2/m89lO42uvMmpalo/dhmzni1AeUm?=
- =?us-ascii?Q?dKX+0zIXJ5Mn7/MgpAm6CnaoNtHeMOsMk/9AEejaE7nefXmJg1o/Cgkfb4Z1?=
- =?us-ascii?Q?ClXxMiltbdxhiUp6eoq5i0vbT8YqaPBx+Q5nUr4vnhIb/rEezOZ3Fat9npe2?=
- =?us-ascii?Q?p1Ovr8WvR1f5d4CrpWv7+0NGQYiNYusL2LqnkcnSjHHfDXlvheY7ug4FixLh?=
- =?us-ascii?Q?jzPJQIZXoNQXZx2RTLlC6ZHiyF3sDKBE1p0r1DYr93HLM1Wwu4mRZ/c0U0Nb?=
- =?us-ascii?Q?r9M0DsOpKwbbH8aDnAQ86wLbZ+vDnylkbKXIl47iX73F3SXPsPRfG0X70v5U?=
- =?us-ascii?Q?aivH0tLJ3o+ZbSXJpzYL0h5S/FuN?=
+	=?us-ascii?Q?7IVoH9/fGaMUWPefVJCYK5EXJvEa/zamoJQLou8UKVYhqsB5bJFyGLuVtwci?=
+ =?us-ascii?Q?vIVgWOssiQ3rJLKVHcgAmQ9jq3YDGEt8LHCMjuKX6ZvN1jq5cKY0YPYYof97?=
+ =?us-ascii?Q?cS6Cj2h2+ZgvPrUqeN753Eprr7Jsu8YZDtz6qEr5JHnwTwKEr8IAJqWsojL/?=
+ =?us-ascii?Q?Daiyz2Z7lV+e5emCiKBM6IKvaomJIwhXiiVyImfSYQJIfhXjKOAKIOnzCOpk?=
+ =?us-ascii?Q?3QXArUSfGToR7Lb0JClu5ZMDWi+VOxYa8q5+WNotId4MACnyKDOK+XKLDbWq?=
+ =?us-ascii?Q?VQP36BFkv7LVuQb+jq/6GZORDAyEBikQLRFOE4QwxcytWR1FVhttdlSRVBFc?=
+ =?us-ascii?Q?o3hhz11XCHpeqp2t4YaGUyA+auYfRa+zLT50rdtEjpFBPbC9VUJca3RjgrjZ?=
+ =?us-ascii?Q?Xks5Q3GpP93r0BHBJHTuNRiTmm8wmcv9/zoVlKcox2KW52RQ3q4nzzpx+u3n?=
+ =?us-ascii?Q?7ck5AJ3Dd6FYJfY3VK2xl10ZZk7kuNoCMT79nO07mF3V1NbfGDt4xjhgSODQ?=
+ =?us-ascii?Q?taiSW6yfB394P6onx3iQjoig60ZZ1Fln427Y9hCgNZHdLqPdH+SpZ1CQp8fI?=
+ =?us-ascii?Q?iQ+q5umSGnz0Hq1ghRST0SeHDSKoVciRaeETWUALl5GtUjd1uIle9KALLVKa?=
+ =?us-ascii?Q?mkDsPGwuV46B7eJhM2AAJ9r5smquzEEzMfZeDkxY37DuJ2F4gy8jeo/mAIe/?=
+ =?us-ascii?Q?NRdT5ygCG3YbD7TykTmL9LNrV+u8hMo+613b7Q4yypdsSSVLRd7B2Zs91P9w?=
+ =?us-ascii?Q?LMpiIe35lntCjDRt6nGQC/UOCCb4CAc0NOW3sk8pAhxy0KsbPawI6GXe6Io3?=
+ =?us-ascii?Q?DwpcIvTvCdodaZKBZkiGuiKUGsmMKLexeBZMvtZQsZ3jFL5nsYzfOKRj2/mc?=
+ =?us-ascii?Q?p9UYZ3zpYayIHZD6WaO1Mk1V79W+QQCbBLekJZQkji4GbphKIJLZ0fWJNL2D?=
+ =?us-ascii?Q?ibJvMbqxt26fXQF3RNtXW2KpOKyyVChvb9ASUdw8pSGVitNfbUkbPEbAuCAm?=
+ =?us-ascii?Q?Q2uFcBm2qzgWoiq1Ii2/D2U5mlbKvlfhpXQ4nTsfwpkWFy5TR60bG+nD9blA?=
+ =?us-ascii?Q?n75Q46N1L8nKDPpUDh/aGK1fWMzvMw/hF9VWjFzL3v/PkpY9vM22W53m/QBM?=
+ =?us-ascii?Q?7v+SMpcvGhPUzlV+w3rWnAJ3hO3KPbYbbJqWm0J+7461oIlcrSntg+mw0/F3?=
+ =?us-ascii?Q?6EeaQsXv/QKFvVgwAvo4LQ4jz8NydFhNOyeYIPw+QAJnLJXl6tNJKXtiRQtU?=
+ =?us-ascii?Q?F47nJ9ypzv4vtCGdpJbXjMU8atZgiRWInrN9hClHfSU89WVuBDobx1p7ADnk?=
+ =?us-ascii?Q?MDOT5Vf/QBowqaydEgExxA8W2syFnFOosrpncJ2F1YcMPSdFwDqtgLV8iNDA?=
+ =?us-ascii?Q?wY8TcwT5hLQvUfLwRqLzDVFTu8/L?=
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 17b8dbb2-d9e1-4f6d-e49c-08df5e4b823b
+X-MS-Exchange-CrossTenant-Network-Message-Id: b9416718-996a-4e84-7678-08df5e4b90ae
 X-MS-Exchange-CrossTenant-AuthSource: TYCPR01MB11607.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 03:44:11.4766
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 03:44:35.7626
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -166,11 +167,18 @@ X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB18497
 
 From: Jianqiang Zou <jq.zou@outlook.com>
 
-ptp_ocp_summary_show() can visit a signal output whose interrupt resource
-was not registered. Skip that summary entry when signal_out[nr] is NULL.
-The corresponding genN signal attribute is still exposed by the firmware
-capability, so reject writes before changing cached state and guard the
-enable helper against a NULL resource as well.
+Moving the timeout reset to a work item makes the operation sleepable, but
+the work no longer runs under dev_watchdog()'s TX serialization. Stop and
+synchronize all TX queues before rtase_sw_reset() tears down the rings.
+
+On suspend, detach the device and disable TX before canceling reset work.
+Taking the TX locks waits for any watchdog callback already in progress,
+so it cannot queue work after cancellation. Disable TX again after
+cancellation because a running worker may wake queues before it exits.
+The worker also skips a reset if the device is detached.
+
+Track a reset in progress so repeated timeout callbacks do not queue
+another reset while the current work is pending or running.
 
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
@@ -180,60 +188,110 @@ Co-developed-by: Xuan Tang <26031212449@stu.xidian.edu.cn>
 Signed-off-by: Xuan Tang <26031212449@stu.xidian.edu.cn>
 Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
 ---
- drivers/ptp/ptp_ocp.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/realtek/rtase/rtase.h    |  5 +++
+ .../net/ethernet/realtek/rtase/rtase_main.c   | 34 ++++++++++++++++++-
+ 2 files changed, 38 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-index a8cba2f64..bad661011 100644
---- a/drivers/ptp/ptp_ocp.c
-+++ b/drivers/ptp/ptp_ocp.c
-@@ -2382,11 +2382,16 @@ static int
- ptp_ocp_signal_enable(void *priv, u32 req, bool enable)
- {
- 	struct ptp_ocp_ext_src *ext = priv;
--	struct signal_reg __iomem *reg = ext->mem;
--	struct ptp_ocp *bp = ext->bp;
-+	struct signal_reg __iomem *reg;
-+	struct ptp_ocp *bp;
- 	struct timespec64 ts;
- 	int gen;
+diff --git a/drivers/net/ethernet/realtek/rtase/rtase.h b/drivers/net/ethernet/realtek/rtase/rtase.h
+index 03b12d83f..8551d91a2 100644
+--- a/drivers/net/ethernet/realtek/rtase/rtase.h
++++ b/drivers/net/ethernet/realtek/rtase/rtase.h
+@@ -9,6 +9,9 @@
+ #ifndef RTASE_H
+ #define RTASE_H
  
-+	if (!ext)
-+		return -ENODEV;
++#include <linux/atomic.h>
++#include <linux/workqueue.h>
 +
-+	reg = ext->mem;
-+	bp = ext->bp;
- 	gen = ext->info->index - 1;
+ #define RTASE_HW_VER_MASK     0x7C800000
+ #define RTASE_HW_VER_906X_7XA 0x00800000
+ #define RTASE_HW_VER_906X_7XC 0x04000000
+@@ -334,6 +337,8 @@ struct rtase_private {
  
- 	iowrite32(0, &reg->intr_mask);
-@@ -3473,6 +3478,9 @@ signal_store(struct device *dev, struct device_attribute *attr,
- 	int argc, err;
- 	char **argv;
+ 	struct pci_dev *pdev;
+ 	struct net_device *dev;
++	struct work_struct tx_timeout_work;
++	atomic_t tx_timeout_pending;
+ 	u32 rx_buf_sz;
  
-+	if (!bp->signal_out[gen])
-+		return -ENODEV;
+ 	struct page_pool *page_pool;
+diff --git a/drivers/net/ethernet/realtek/rtase/rtase_main.c b/drivers/net/ethernet/realtek/rtase/rtase_main.c
+index e3cd4f7c1..5c01dd2d3 100644
+--- a/drivers/net/ethernet/realtek/rtase/rtase_main.c
++++ b/drivers/net/ethernet/realtek/rtase/rtase_main.c
+@@ -1199,6 +1199,8 @@ static int rtase_close(struct net_device *dev)
+ 	const struct pci_dev *pdev = tp->pdev;
+ 	u32 i;
+ 
++	cancel_work_sync(&tp->tx_timeout_work);
++	atomic_set(&tp->tx_timeout_pending, 0);
+ 	rtase_down(dev);
+ 
+ 	if (tp->sw_flag & RTASE_SWF_MSIX_ENABLED) {
+@@ -1757,6 +1759,21 @@ static void rtase_sw_reset(struct net_device *dev)
+ 	netif_wake_queue(dev);
+ }
+ 
++static void rtase_reset_work(struct work_struct *work)
++{
++	struct rtase_private *tp =
++		container_of(work, struct rtase_private, tx_timeout_work);
 +
- 	argv = argv_split(GFP_KERNEL, buf, &argc);
- 	if (!argv)
- 		return -ENOMEM;
-@@ -4332,12 +4340,16 @@ gpio_output_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit)
- static void
- _signal_summary_show(struct seq_file *s, struct ptp_ocp *bp, int nr)
++	if (!netif_device_present(tp->dev)) {
++		atomic_set(&tp->tx_timeout_pending, 0);
++		return;
++	}
++
++	netif_tx_disable(tp->dev);
++	rtase_sw_reset(tp->dev);
++	atomic_set(&tp->tx_timeout_pending, 0);
++}
++
+ static void rtase_dump_tally_counter(const struct rtase_private *tp)
  {
--	struct signal_reg __iomem *reg = bp->signal_out[nr]->mem;
-+	struct signal_reg __iomem *reg;
- 	struct ptp_ocp_signal *signal = &bp->signal[nr];
- 	char label[16];
- 	bool on;
- 	u32 val;
+ 	dma_addr_t paddr = tp->tally_paddr;
+@@ -1856,8 +1873,16 @@ static void rtase_dump_state(const struct net_device *dev)
  
-+	if (!bp->signal_out[nr])
+ static void rtase_tx_timeout(struct net_device *dev, unsigned int txqueue)
+ {
++	struct rtase_private *tp = netdev_priv(dev);
++
++	if (!netif_device_present(dev))
 +		return;
 +
-+	reg = bp->signal_out[nr]->mem;
- 	on = signal->running;
- 	sprintf(label, "GEN%d", nr + 1);
- 	seq_printf(s, "%7s: %s, period:%llu duty:%d%% phase:%llu pol:%d",
++	if (atomic_cmpxchg(&tp->tx_timeout_pending, 0, 1))
++		return;
++
+ 	rtase_dump_state(dev);
+-	rtase_sw_reset(dev);
++	schedule_work(&tp->tx_timeout_work);
+ }
+ 
+ static void rtase_get_stats64(struct net_device *dev,
+@@ -2414,6 +2439,8 @@ static int rtase_init_one(struct pci_dev *pdev,
+ 	tp->mmio_addr = ioaddr;
+ 	tp->dev = dev;
+ 	tp->pdev = pdev;
++	INIT_WORK(&tp->tx_timeout_work, rtase_reset_work);
++	atomic_set(&tp->tx_timeout_pending, 0);
+ 
+ 	/* identify chip attached to board */
+ 	ret = rtase_check_mac_version_valid(tp);
+@@ -2547,9 +2574,14 @@ static void rtase_shutdown(struct pci_dev *pdev)
+ static int rtase_suspend(struct device *device)
+ {
+ 	struct net_device *dev = dev_get_drvdata(device);
++	struct rtase_private *tp = netdev_priv(dev);
+ 
+ 	if (netif_running(dev)) {
+ 		netif_device_detach(dev);
++		netif_tx_disable(dev);
++		cancel_work_sync(&tp->tx_timeout_work);
++		netif_tx_disable(dev);
++		atomic_set(&tp->tx_timeout_pending, 0);
+ 		rtase_hw_reset(dev);
+ 	}
+ 
 -- 
 2.43.0
 
