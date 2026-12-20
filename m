@@ -1,80 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774916;
-	b=wXdoMy9hJu2fNnV/iuEobeBrLCvDJpxnR32YMcBP6pFVwCHW/QX4aDWh+8+4V4jnzmww
-	 RRRb1vSj3z4krCHml257AZf77D4YokQ4XUH9WM0frqZDnf3vzYgjB3usztwWENpUN68s/
-	 U1nSMW6rZ69qIc8trXH5STxZ8O4mzCQzTw7M28hqlURN5MXFpn6fEnBSYxgpUxr5/xsaL
-	 ypxO2rhxT2ZKtbPOaqJYCKgk11lPJEcFkmmqVcIUrcTou6vDKMuyCWjYNXmaK69pswySX
-	 wgEaSSzfZ3Q8Hhl6NQV9pJc2JhR7nA4oZAjOiTF3Q10wMrinOF/S2ER7AKxNSpxV26Q==
+	t=1797775188;
+	b=XVSvpDh4HfvDFdSx7KroclQAtLV6my1PEJwqH54Q80bzdtcaXagovb1HT1+9IUoY8avQ
+	 1Cta0YgPhGaRlGs59MTUUlXXtscvK9Q1l6Y7CGspdAwtCYW4VyxhOwou7jntd330TLkqC
+	 xQdZbcJ1Vf16ogaRNNueKCM+F1+7xyi8R7R7/O5gtstVxqtMmHuLry/YQufznxxSFGwYU
+	 9ekpIZbs68MEIJXnYFQPrhlBCGQag5KK2+vVVt+svas9cvY/WewOoLOTH+FRrSmsiX48F
+	 hecFaSV9U80fIYhxwkSD4Mt5UdEDiEX9U6UODVi2lDySRdYVxkKcdMIYLXesg67eLbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774916;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
-	b=IwTWHWjztglwMn3Yk0cFIrPb2P0RWclyGP6SeChIZVXr0DvdldJB0A4PaTvHm/UEHnQa
-	 K1J/HYJLPz1FHqW/ckGfWeyYgnTLMP6Hfxy654NL5c1EjrpJ4Wj35I0LtXUYB4JbFtHgA
-	 HA4ZXogK+oJTuoia0jcCx9di6D9XzS0yGI/Vr1NCmKIp66wJBd5W8xCuz8ZCPdfOAD6l9
-	 tHCBj4w8Xq0k4usmAh9CBS5/GtHMqZZUOCzlppdbBsiAnUfBOOEn3PH23G6yA8/X5NZq8
-	 +lylg+VkWIeKnPJE4mczfKLX+4u/8iRrNIzG4ewOiT2FEN5BT/TZT9aTKJ9MehaAszw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775188;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=AbHNErFOLEafUfNbMWuFISz4fiR7pkcBTTOaIZ2U4ps=;
+	b=41E6FSCN47b22+kHYhM65s6jJWqTUVhA4U6nEvuHkw/cqrnLwE0g7AYBhSlvdwp/4H0N
+	 GWVgxOOp4a6iyUS25TGVVdgMg7xA5N+nhgyMXjrAjpAO09iNNIjOmGSrxrBEsL/4gowoF
+	 8CM7SNyQbPxK72R/9Mou+WHqOKQZuB+UiF8xdQpD4LJS+vrDoRU+yxsGi4j4eE5YUOFiv
+	 5Ba1a/dtnbtrEHc6MgcK6zKMpC8oVBDCk1tJc0laH7FlerphSicsakdadLD6J216dYasB
+	 9nmTZ2x2lw793uzfQV/Q1sOcdxv1b68NTFDmhgC6aYepButjoiJFinT5c6mvyp4mErA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghRoq7t9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B895E606A31A;
-	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D5E606A336;
+	Sun, 20 Dec 2026 13:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A98A1F000D9;
-	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghRoq7t9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8A51F000D9;
+	Sun, 20 Dec 2026 13:59:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774916;
-	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FiUEb3rgMbEdeLthKKCx7QvucWfjBlTA5xaKzwhPL1eK1fdsD8d0Vl6PFQJdYXzkM
-	 IoOkd9iU+kGmk6Fvmx2+a/nnlZRr5OP3RBibg5z5uccGg/doIZGaHkfJHoDxUpHVgI
-	 Lb9NPhixyTPCntxoGxXXi4V7AK4RnUJgGk+Seo9sMAmIQYbSJEQwZ0MWBXf4mMhX+f
-	 22pJaVPAkVIh4hWNKcfdffMiNs7qSoPA8ivGoMwHtOrB8R7gBG38nuf45Xbk3VfzBo
-	 bcU6Z0qR1T4W0bdtaPhAERmLkfsSpUDDm6bgdByQAu0IDubW7nhN4NkknmsLPUPqSm
-	 u5wDf3JBEEpTw==
-Date: Sun, 20 Dec 2026 15:55:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Message-ID: <ayfeQLbAzidyTY5q@kernel.org>
-References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-3-jarkko@kernel.org>
- <ayezc_NFWte7eKo7@kernel.org>
- <aye0UlSQioaDdTaC@kernel.org>
+	s=k20260515; t=1797775188;
+	bh=AbHNErFOLEafUfNbMWuFISz4fiR7pkcBTTOaIZ2U4ps=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ghRoq7t90p4eEO2gPD/UZexq7dGs1WGtVLWHqjywiwGJ+9J24XOwMERiJIrp5V2bR
+	 rhxRvmq3V7ydTyW+B6kWsuaeKyWeUEWIK1NqupPIqE43QGFbVHF4fFSSj6jA/7NJnq
+	 ZyIdAJEa18UJPa7p1pF7YmannX06bynYtKGc8faaoQi9wz6bm9VhL/eFgUZihzhbUe
+	 UwGkUL3dBFQnWBMyrFIjIxe0uP3IikeyIfafE8fx0dHT2FYCi/DkEYbs9w46d7PVHa
+	 SwqngexJHDU04mmRCUTQWnAy3CG6newGSZFJsyRrfyiBLEZYjzrCSBsYpJQ9zPZXat
+	 79LyTO20qKjCA==
+Subject:
+ Re: [PATCH net v3] net: reject oversized heads in alloc_skb_with_frags()
+From: netdev-bot+sashiko@kernel.org
+To: zhaogongyi@bytedance.com
+Cc: netdev@vger.kernel.org, willemb@google.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ yanhaishuang@cmss.chinamobile.com, narcisav.kernel@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 13:59:47 +0000
+Message-ID: <179777518710.3147.5980770679151803542@kernel.org>
+In-Reply-To: <20261216134050.9165-1-zhaogongyi@bytedance.com>
+References: <20261216134050.9165-1-zhaogongyi@bytedance.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,57 +65,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aye0UlSQioaDdTaC@kernel.org>
 
-On Sun, Dec 20, 2026 at 12:56:22PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 20, 2026 at 12:52:39PM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
-> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-> > > sets O_NONBLOCK. If two readers wake up for the same command, the
-> > > second can return zero bytes because the first already cleared req_len.
-> > > 
-> > > Check req_len under buf_lock. If no command is available, return
-> > > -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-> > > acquiring buf_lock.
-> > > 
-> > > The wait condition and the status callback run without buf_lock. Use
-> > > atomic bit operations for the flags and pair the lockless reads of the
-> > > request and response lengths with WRITE_ONCE().
-> > > 
-> > > Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
-> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > I'll drop the two tpm_vtpm_proxy patches from this series, and
-> > make a dedicated series for it.
-> > 
-> > I have more improvements for it and it is not interesting for
-> > the integrity features.
-> > 
-> > It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
-> > where I've seen it being used.  However, it lacks the main
-> > feature for this use case, which would be boot time deployment,
-> > which it existentially must have.
-> > 
-> > With FPGA given extra slow init and constant triggering have
-> > devastating effect too. It's like if on ASIC we get the init
-> > to 50 ms then on FPGA it will be 1000 ms.
-> 
-> This thought came up after I got "ASIC versions" init from
-> 1000 ms down to 50 ms, which is already much more acceptable.
-> It was quite horrible to work on a RISC-V SoC on FPGA with
-> the current driver few years ago.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-So to put other words: I know it can be useful when you need it
-so let's fix it:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-1. Performance and availability stuff that I'm working on now.
-2. Boot-time static executable payload.  We'll see when.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Second is a sudoku of options but it can't be as tricky as SGX
-at least. I try a bunch of approaches at one point. 
+- [Medium] The patch fixes one caller of the faulty retry, but the retry
+  itself is left unchanged.
 
-Br, Jarkko
+--
+
+net: reject oversized heads in alloc_skb_with_frags()
+
+This commit adds a check to alloc_skb_with_frags(). If header_len exceeds
+SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE), the function fails with -EMSGSIZE
+before it calls alloc_skb(). The goal is to stop the pfmemalloc retry in
+kmalloc_reserve() from reaching the allocator warning in
+___kmalloc_large_node().
+
+Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
+Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
+
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..76ab0444a7097 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -6964,6 +6964,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
+>  	int nr_frags = 0;
+>  
+>  	*errcode = -EMSGSIZE;
+> +	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
+> +		return NULL;
+> +
+
+[Severity: Medium]
+This covers the alloc_skb_with_frags() callers. Can other callers still
+reach the pfmemalloc retry in kmalloc_reserve() with an impossible size?
+
+The first attempt in kmalloc_reserve() is quiet. The retry passes the
+caller's flags through unchanged:
+
+net/core/skbuff.c:kmalloc_pfmemalloc() {
+	if (!gfp_pfmemalloc_allowed(flags))
+		return NULL;
+	...
+	return kmalloc_node_track_caller(obj_size, flags, node);
+}
+
+gfp_pfmemalloc_allowed() is true for a PF_MEMALLOC task, for an OOM
+victim, or when __GFP_MEMALLOC is set. In that case an obj_size above
+KMALLOC_MAX_SIZE reaches WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags)
+in ___kmalloc_large_node() without __GFP_NOWARN.
+
+ppp_write() is one example. It only checks the lower bound on count:
+
+drivers/net/ppp/ppp_generic.c:ppp_write() {
+	...
+	if (count < PPP_PROTO_LEN)
+		return -EINVAL;
+	ret = -ENOMEM;
+	skb = alloc_skb(count + pf->hdrlen, GFP_KERNEL);
+	...
+}
+
+count is bounded only by MAX_RW_COUNT. Opening /dev/ppp needs
+CAP_NET_ADMIN in the user namespace.
+
+Would an OOM-victim task that writes more than KMALLOC_MAX_SIZE to a PPP
+unit hit the same warning through this chain?
+
+ppp_write()->alloc_skb()->__alloc_skb()->kmalloc_reserve()->
+    kmalloc_pfmemalloc()->kmalloc_node_track_caller()
+
+Head expansion may be a second route, though I have not confirmed it end
+to end. With the new limit, SKB_HEAD_ALIGN(header_len) can be exactly
+KMALLOC_MAX_SIZE. If such a head was served from reserves,
+pskb_expand_head() does this:
+
+	if (skb_pfmemalloc(skb))
+		gfp_mask |= __GFP_MEMALLOC;
+
+	data = kmalloc_reserve(&size, gfp_mask, NUMA_NO_NODE, NULL);
+
+Here size is osize + nhead + ntail, which is above KMALLOC_MAX_SIZE.
+Could that reach the same retry? pskb_carve_inside_header() and
+pskb_carve_inside_nonlinear() follow the same pattern.
+
+Would it make sense to also handle this in kmalloc_reserve() or
+kmalloc_pfmemalloc()? For example, the retry could fail quietly when
+obj_size exceeds KMALLOC_MAX_SIZE, or add __GFP_NOWARN in that case. The
+-EMSGSIZE check here could stay for the errno.
+
+The patch is Cc: stable. Could the commit message mention that these
+other paths are still exposed?
+
+>  	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
+>  		return NULL;
+>  
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216134050.9165-1-zhaogongyi%40bytedance.com
