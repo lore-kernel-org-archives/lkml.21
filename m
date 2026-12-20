@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747309;
-	b=LJje4CPuDeTGru1KiyfYF04sh3aCclPfjru1v7eTTvIlLUQQXIR0ZziQCuAqCWVyJ2Hx
-	 2l+FKn0zVHqYUsaFRvnW0cfPDPGDNVCKzBfOMULor1/xNRW58IRhVYaaU81AlQGuPC/Sc
-	 pnMkEA1nUAzT2XTr4SLRqy8PNMD8FYvkq7SpewKShiNN/BRimQDLWVIgVQjA9ioIakS9u
-	 0mJa5s9DIq4KV5Ds1GN+uR55vLPQdDzFRG3CqErvz8ZYbMsX1ARS3FDmdQ7i+hmsYKhQR
-	 g+Kqez0Jlg5jgGS/T3nFRoil43Og87YdDIUKiV9oDOKqyWp/08A9a8p0LGubX8YI9lg==
+	t=1797747684;
+	b=1rNbnVb/OxM03s18Pc/Js++j4gqoYHR57H5vES6qKWhuXy5WUFoBx5CdApBPtoFk7ip3
+	 BYWjY5TtXzLt2Xo7LOYnRo0J9lcXoLelcFqh5W4MJFmSjwUO8qiiMvJ/6E6yTy3tH0D2P
+	 /le3/NuGE2lfr5KG66F5mTuv+HWUv+CcFQLFwoH8EX26Jw3zroIUu42nZKqbriCHEXq4j
+	 KjLkGACxONAOz/gmafBG2qh115zihuppKk4DfGrCRNPTc5RbDFQqCsre1ggdy2lhYJ9Xs
+	 /wWeDzV6xVMFdSW/dpRcDT3ebiFO6wnkPzeBqHOftnUhkw/nVHGjApSX0d5DVZv1dXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747309;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=clGw9O+0m7y9bx7kMJCEdizguXjHlexhplRcTJY/2M5bSv8ah2olR/KqrSvIx3HHKzJP
-	 +w3XSOMmd8FOdoCJrXlwOSzFq5TAUE8TKkDA0sqE6Gqb1jGY7FAY1QhQJwwOmYIjmsZ7W
-	 tQvn2kLowfT5rWE+pm5ZrdLeSiuVzPIMnToCMoIKd3fWsDD9tR3FUGRjY2djr3LcfxV/x
-	 uHzbwohFBAGy5rgCQDCzBRp5mc5nd+cnox07v6XLHA8LpQPA6n26lZ9sSwOwUJuxl0wh+
-	 F9tyALkaBb3UEFaj83zMiZ6svSbJ+0f5d8pPGCX+gehsEpEzQjf5W2ze/uvo51hJIWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747684;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SkjfmPwnb+8xVFZjjSPvgAEKLP4x1TZMi47kwAmV4gY=;
+	b=DYy2RasExNfcYPj1oxkUXZfjZ59DMNFW3n1sVIiFqD6raHybNcLW85HQwg+/g1/hpokP
+	 nSm4Mm+er7zlkR6dYXa6zbPt0ignCGsr8bxH3dDkdqr+OD2EWRfJnINkgFxRwWk+MyhzV
+	 kRCd+Te0FtXPyN+okhZ+554y5lcW/PrtD8hOBzj3c+i/gy+uN+EFtxE9zSTsUpvigw6wH
+	 uOxfZxLt4lUekdIROHdaTGluNX8/so9GDOyQ+YHyxLtm93AKTkeM0VSs7q+/mme6I220Y
+	 ndwZeIfJM+cl8bu7vNhSYDPUzq6eNUFlZyIle0qLjckKlrHr7R2/DxHyDb0gy9UvgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEkyDcUD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0pD36/an";
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EB2606A31A;
-	Sun, 20 Dec 2026 06:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE007606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE007606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEkyDcUD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED8B1F000D9;
-	Sun, 20 Dec 2026 06:15:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797747308;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NEkyDcUDnDFvhSlOBDmde92KTl3x8o/HtbA/mNk7EpCwfAEPZXaCm/tlJFEs2o6wN
-	 90PhhPJuaEFae6eTfOsAbE/cC2mwSOs/I09unzUpuFpFAW2glWgwUHeiq8GwVX3aS0
-	 56uZx+UEGzFludOpLPQYqzKie76pnbGhxXqz9Pk4gboIcww2/MQXtjqn3uQXuexD6v
-	 AWYNNtnWqBpxw+BtnefZf8YbBK8HRw2o9FnhOo+WoNx4xdE2b2rRnDYKB+4RmaMa0z
-	 zsncvhjhbcm+Ew42QDn10MaIuz4GfMCgxBSb53QuhHU17Tbx2t6TTGZ6ihfM/2quri
-	 eznZSqrLgvxNw==
-From: netdev-bot+sinfo@kernel.org
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Ion Badulescu <ionut@badula.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Lin Qiaojie <linqj@xiaopeng.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: starfire: reject receive descriptors with an out
- of range entry
-Date: Sun, 20 Dec 2026 06:15:07 +0000
-Message-ID: <179774730750.382735.5046909835589685879@kernel.org>
-In-Reply-To: <20261220060917.1694293-1-liuc63@xiaopeng.com>
-References: <20261220060917.1694293-1-liuc63@xiaopeng.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0pD36/an
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b7f44f6e3aso18454517b3.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:21:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797747683; x=1798352483; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SkjfmPwnb+8xVFZjjSPvgAEKLP4x1TZMi47kwAmV4gY=;
+        b=0pD36/anxz7lZ55cD2Tcd9TQZf1EMlhqI8u+fJxpPAZaztfT2ILrsqL83dmMkY8pO5
+         7wFu9d2RlYNkdhs7AHeYDXh9iMRo7xh5ZZ3L4v7WoYfxx366JHt919ZJFhc0ghXYpBT6
+         NbOuAZPn6EmEb8FjE61fnzx/Zh+ziVrx+b+VGoz85t51UOBbSAEY+X1LR3GFkKhEITOl
+         AV5kaYMO9o3xnRV0YGACdb9HQ6FnLa9alj4rbluSJJw9RLCML3SOv1c7ivGvJdOLuFSt
+         815h9ZbqyTySq158bm9dmoxJ/ASan1h7vih0d0V5M5jMsgNE1VP2dymYA8SMFdelHcxk
+         Zsdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797747683; x=1798352483;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SkjfmPwnb+8xVFZjjSPvgAEKLP4x1TZMi47kwAmV4gY=;
+        b=f7a0sB1MwDZ4+ur5pRAuVeRtOl3C4M3zuPnRdtDLqInURJktZo/ExItitjSHxFVatX
+         OZjnqM3UUv0Y8c+0TndiKM/CH1DjE2hLoVor14gLEq4YA3109pANjIMUvULRVKFDHXG6
+         NPDOUEGA+ioPz8jFdiVMWm4IP8P7GMm5o8Q7geUFjH1sf8sgI7+BLOKUeJ8fbQVe8Tgv
+         qSAaITcum3rLF7Ang72xPAa5UB5B6CmkCrbgaQnDpibCm3q7mOep8gP1PfVVEAOJfbJe
+         jiLEgPe7MOs0BOG300TPBOlWwtjvTZRpzlKxcvrAwyR5whyWnAoATOcuR/2bXQUA9Cdt
+         QCDg==
+X-Forwarded-Encrypted: i=1; AL+hErGUz06A1dx7rYXk53gJK4A6laxwkZajUqRf3qC6QrQqEkV3nn9h5E/IlMeu/pi1TykVzAHiQIWnDTHPdow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxA1/Q6SGB82/+M/cjl7DXA4DKHKVYuDp38dZmjxqlLVzrqdJC
+	aXK4rVYNCGncXqiWRgMt+bKNDZlUdbBDz4g4Bbsj87q5iwvZzUXGaq33
+X-Gm-Gg: AZFdTZe+5DlyK8P7YjVNSvYEUZ4aNBb19vgBXGWLVPk13LSdyBHsb/BQouZ4cmQkyLc
+	sQUnNx6VDmyxmn5rAdWIw4mkeD3omg+FPTaIdS3OnqWyrZxaM03bvYWEVf64uBRJcL/xNfeN1oN
+	oJo+qdHbFKhwqSETch97rsCAOXAPvW3eae9gOFG02FOGz4y+Z6WSHwueD8yjIDaDm95Rlu5YZm4
+	N6D1UBpbJbmxIi3df5Sk1poGgAiszvZbnfTMHjAW2+PuRHIdDrsPewrvJg94+agEX4Gt8hhe2WX
+	EIdM6Djc6jkc+f7Hq3IoRlt4undRqNtcLOQqHX+r8SaekyfDrkjD86y8apQQszavYQoys56uQXa
+	PMZXn6rN0NwJaD0daD+KQJ+NXA0YFdrihZ4LeoKbTuZXg3QhipgWfn4mPjriwu3I1TXWZO8gyeJ
+	LtRtarL0Km/z99AJUY4Ojc6twbhFXD478w+LvjB4eXCfw7Ozp5RVlRJADqjsXR7SWWDBlgvKAUb
+	r0WEKNWNkvox+srtOlfFTU9t6jt8TT0a4mM19O30KSjhWDJNG6lW/7PdAHsz8vMvmiR40xnRkK+
+	UTL/WDyt89R48QvmI28W2VeaeOtN0cwSlV3RRjiE/tK7Y8ELy1HU+lejzqXVJwlo5GkAiQZQ8WP
+	iyGbrgHqdn9xcIrOj+BlWrsAuyyxunBVyjwPPFS6ZSRsav3BDbw7iJSFBVuLiWbFyouhHk31G97
+	3t46bd+gIG9f8/4wksrcVtUM0qILhZu21h/0yhAFEJETOxMzABYNP2aQAJOTMCvP97x+eizPd+G
+	3NwRykCf/0Y5u7TYbw=
+X-Received: by 2002:a05:690c:fc1:b0:8b5:cc63:8114 with SMTP id 00721157ae682-8b8e4dcf90cmr11575197b3.32.1797747682750;
+        Sat, 19 Dec 2026 22:21:22 -0800 (PST)
+Received: from localhost.localdomain (104-12-105-135.lightspeed.miamfl.sbcglobal.net. [104.12.105.135])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fdcesm17617457b3.4.2026.12.19.22.21.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 22:21:22 -0800 (PST)
+From: Jason Perlow <jperlow@gmail.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panthor: Unregister the devfreq cooling device
+Date: Sun, 20 Dec 2026 01:21:21 -0500
+Message-ID: <20261220062121.67302-1-jperlow@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,30 +104,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+panthor_devfreq_init() registers a devfreq cooling device but nothing
+ever unregisters it. The devfreq device it points at is device-managed,
+so after an unbind, or a probe failure after devfreq init, the thermal
+core keeps a cooling device whose devfreq has been freed.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Unregister the cooling device through a device-managed action. It is
+added after the devfreq device, so it runs before the devfreq device
+is removed.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Fixes: fac9b22df4b1 ("drm/panthor: Add the devfreq logical block")
+Signed-off-by: Jason Perlow <jperlow@gmail.com>
+---
+Build-tested only (arm64, W=1). Found by code reading: panfrost
+unregisters its cooling device in panfrost_devfreq_fini(), panthor
+never does.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+ drivers/gpu/drm/panthor/panthor_devfreq.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/panthor/panthor_devfreq.c
+index 8b215e24b02c..eb88f71d07aa 100644
+--- a/drivers/gpu/drm/panthor/panthor_devfreq.c
++++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
+@@ -131,6 +131,11 @@ static struct devfreq_dev_profile panthor_devfreq_profile = {
+ 	.get_cur_freq = panthor_devfreq_get_cur_freq,
+ };
+ 
++static void panthor_devfreq_unregister_cooling(void *data)
++{
++	devfreq_cooling_unregister(data);
++}
++
+ int panthor_devfreq_init(struct panthor_device *ptdev)
+ {
+ 	/* There's actually 2 regulators (mali and sram), but the OPP core only
+@@ -261,10 +266,18 @@ int panthor_devfreq_init(struct panthor_device *ptdev)
+ 	}
+ 
+ 	cooling = devfreq_cooling_em_register(pdevfreq->devfreq, NULL);
+-	if (IS_ERR(cooling))
++	if (IS_ERR(cooling)) {
+ 		DRM_DEV_INFO(dev, "Failed to register cooling device\n");
++		return 0;
++	}
+ 
+-	return 0;
++	/*
++	 * The devfreq device is device-managed: unregister the cooling device
++	 * with it, so a later probe failure or unbind does not leave the
++	 * thermal core holding a cooling device that points at a freed devfreq.
++	 */
++	return devm_add_action_or_reset(dev, panthor_devfreq_unregister_cooling,
++					cooling);
+ }
+ 
+ void panthor_devfreq_resume(struct panthor_device *ptdev)
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.53.0
+
