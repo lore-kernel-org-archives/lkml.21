@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776540;
-	b=ui6nSJvC5OXE8fwOJjHM0/T0aIJZlTqxRbXG4QXE9uMM5kjLDjJ6gJmX69SGu4YsBoXC
-	 aOorS2SQABN2YRA/n1BUlW5bSG4HuC+xs3cdz2k7Sw++NGxDNaUce/nrY4/hPvncx+Jwh
-	 fXhRZb8gYinGE/857wSb/UgVP0KjimT4SCrRYkrzwnl2k030z/ZoS2qYmB10iQx2uQcaY
-	 zw194OvQ9jCWhtn0vE6tVDcAgCZ/AIK+afxx5/GWvbrBDQ08/pd3dpRj28s4pTjH6/+Gi
-	 zgl75SoHpu9H2R08pWJXMeUYLbRmnOFUjrhYv0e32Iccm61Sqi0f7dSMuo67xsW4tFQ==
+	t=1797776542;
+	b=p3yTnC4hObbbdP5mR2Di/c8nKEGvEk01/tZcxvtvwboyTCTcDTuGNQ2bJpUOlb1iYqDx
+	 L0xJp4X7v29dNsdm8wAo3EQDD+wVTWlC54uM7Y5rI+cJqwANwkSSAY7y8vZMNIsF/FH0k
+	 G07USS5IoCC/5xhPDX53PtoWpXjVBlKpyOJqy077rm0IHzAwOwdkdyeyRmZwOHSvPWvQR
+	 xMxqnGj6VbQDeoXuPw6y8REJV0/e97gru0895amd7BCEN6ixTsfOcMEwzktu7bk8YiWzx
+	 AolkTaT9I8iu3L7wMZ/WXpbaWLNKH1Hj+eXHHyZa27c12ty4lmKI8MpBJM93nnMO6xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+u33ePuD+HQLqpw/vB+ffaFvsPvNRnZ6DcYVCtzlTw0=;
-	b=o5t6xhf/VfMNPgzOOn7wb8BtTc3KMh/3yhnnnA8AFvKXfjXumsGhQSf177vnDpXTtRnG
-	 sngzsvszEs8pqwNb/XKheYHke9ySqQLm2SzsXNewG3PwBmxn04OJKewdeC26aBI7gSIaZ
-	 cIroUljtxa00w6tT09fnLNUKhdKGcgiXIXiRzPeQmKMgGQPWHaS1fyTLjwzQdJqYg/zzF
-	 rExiVbflfPgrd1GJkUtyZ9WTMSZpCiTTh9xObyR+a81c498Vowirs/GbQXljd2vtF1nhi
-	 9ZbcQYx5VL/20kWsTKhYquypsepd4Co7f/rnbT18DETtkPYDRRNzUvZ9zqMTQK4y5lw==
+	bh=SVzdb5h4iQG2E6ITgnBniSNLa/gvmeFUhTyUOu+IInU=;
+	b=IkYFyKWvbmDJYTepvSTgZCOTPixApEGMyPfH5LzBVM6IJE4sfQ/0svF1YrIWh2pv3SJ6
+	 dCSOCGBgcPOb48J4rR7LM7pzBiAN4VeeuDGWH/jDMO42WBCXH/WkZdImOwjLBZR1dB9hm
+	 dHdOOOI1oqtxgFkzI+IDQAfjNyO1zPpQGDmYnu4j0/REPdTbnZAWb5Sed7qRP0SjlO9dV
+	 o9pnT+/WqXCz2zeAK4CtmGEvQrmcAOR8iPt7k2yy2zdKPTgq378BCd/gFlxp7r81alEWD
+	 xsS9wP9qVlF0T8AIDbsCdcpihgvONOG4aRPNLakE/8W//QYU+6luAjpEVhR8fDBbiBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VNBL3wIE;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FWBbMjsY;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B63A606A338
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B63A606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F81606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F81606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VNBL3wIE
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921cf98f9e4so18109636d6.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:22:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FWBbMjsY
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952643d2dffso137050985a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:22:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797776539; x=1798381339; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797776541; x=1798381341; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+u33ePuD+HQLqpw/vB+ffaFvsPvNRnZ6DcYVCtzlTw0=;
-        b=VNBL3wIEw5aDK1nQ0DTPFDz586KJTTvIAIl7zlRhVOKGGrp+CfxR06xWjo4Hi5WCQe
-         C5p1vsx7GY06BNNUNFcEz0K+GYbhtxhUog20vweMGkgdTbMYoTJ7GqyJs3yTe7BwIJOX
-         b43CB/DcNIgO4hmCOczmjEadY979keocddpUyCf+LZL+bBeHHL1siQvNRHSmAx+H94Hc
-         9qiUeNHj6FbrurtNllTsSiUdM2wCC4eb5RYw/wpJI2jhtbKz5fmDr13GJLi7NQMhIQev
-         TR/e+pCV+WJaUjJk66jUJ8vscUJ9XxziJTiC+APk5qj+UQnQOTE5NsK8Q3u+K0b+DzLf
-         Y99Q==
+        bh=SVzdb5h4iQG2E6ITgnBniSNLa/gvmeFUhTyUOu+IInU=;
+        b=FWBbMjsY4wxb51/OPqLKUoJ5Uoc6VPcTAADLN9ljhNCoQ7m3x15gNkXPd07iCpgFGw
+         dZjL9TlE7F9fL34RcstHBJgfYhWlPrZelh+5MwqbUpi8pTCVQUUv/dnmlE4/M2Lpc71B
+         bdLrmM+e6l/2Xt1NmzvQ9ioiJ5odEtpq0mq/WQxcunvJVoRu6PA2cYCYrpFzIKCYRUtY
+         0vXFKvNpax2HaP1xZLOfcvpP8NaH1zBIq6mZGmqzeplQ6XoShAxigHthq/xdfIz0KMms
+         tVUBAKxylN1xFx1mMehb8cQtZViQ8hljbEhAEfoAIbKnhe9yhaz5gP02IAeD/CM+yVdI
+         7uLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797776539; x=1798381339;
+        d=1e100.net; s=20260707; t=1797776541; x=1798381341;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+u33ePuD+HQLqpw/vB+ffaFvsPvNRnZ6DcYVCtzlTw0=;
-        b=xiX5CMGF6hvlv3XjD8EJCqikXo52/NLFJA1Tig/3MVxjusu2EiixRQPNOJZI89ptr8
-         CcpyHo1WcTqyLEhXGGu6WVyiVRSTgEa7IfwpTQgbm6GVM8L75+T2RZQY6q5rp+34QNRh
-         zygcuXAe2yjEUXsuGF6cWQW2I7XIsL6yPHdJrdycuY0HYuCIBZJS7JMWnIylRKQezYGo
-         Df6up7kZBZ0PiZRr7qGhhlyN18AMlr/HeE8QQOnx+opW6PQ0kl5bbdw5YRj8ZIGLy1UW
-         oAow7qQ5v2W/a6ot+RWqbIW+9mla9v1BgwJVzgm+fZGUzegcvslxqyKiRq/TLlGOZcWy
-         Y54A==
-X-Forwarded-Encrypted: i=1; AL+hErF8ldXDGl2G4sYbhdzQ8DIzKf8GuNKmhGkRubRaGYp7De8i48oQOOfz3Y9LAIRnEPp/KQnhgGxAqmDJJgE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbcsdVH2OEao/4YoJKc5MeB9h8GPI87gXhQlyVJQT2/7sHP2q/
-	O03P1TfPzcGk3szZM+okCVP429058A72LFBnokRzRD/GbMoKnvyZJl1uANtxoea0IqPAGOFI4AG
-	O4Uhy0tI=
-X-Gm-Gg: AZFdTZcj96smqlAS3IboGzOCxFYp31ymSk0/O+azbJg+brl0JTYqEMfTTdskz9PC2OE
-	5PQ6BKh6xvk/sDUuw+U7EEU0T4Jnx4tuS61TttW9UFFkSxg84W+KWXedXME97jB5Ugj8yAOVt+9
-	UPtFuMpPIaMsYYliNiUCb/ROzyfAooat6Uo7xYG5vJozfQamtNFtJ3IBRhbvBqJnPLpD2NYj77y
-	1xUg3IsL2GbRx8P2I58XF132vosuzPeUJu2iBN2d3bHpUzKPB4kx3XsYvJXkgW/WId7FdDXsqCn
-	CO+Ajl2EMdMgIzW7sbOMY009WWrFVMMRvsqWZXKk7dztuJP2/oK3yTuF4nVbAHv7svKWwsJQwUQ
-	7GnhD407Hq3updTeAGhli+87SkT9WRDFsmJX68aOsPig/DVEAyP1GI8ml9RcvSpDyZ1MFPAJSDA
-	H9u/jxug1WP5GZkzI7fGIKF73/Xpqoz6ztpkI8RxD3aVS6kkCWI3+cPOkxJcHARkbRNVON0Opb4
-	rtxHcjDdAPVwc+NMOotK9R56HdsRcMHJ5nSaskSFfI5G2fKlk2P+p0U9+BBhrD7pPFMHdJbHz/l
-	gqAhTH6LCPT3MVCOOtT3VBAsnCUhSKskQ8bbYUoLDbGT9jY6I1DF5PwJOZPe3pt1zbEduyi/z7U
-	7QvAG1KZWq4A3gI4Ue2seMrQ=
-X-Received: by 2002:a05:6214:29c3:b0:924:7c40:d5eb with SMTP id 6a1803df08f44-9247c40d68amr59868296d6.57.1797776539214;
-        Sun, 20 Dec 2026 06:22:19 -0800 (PST)
+        bh=SVzdb5h4iQG2E6ITgnBniSNLa/gvmeFUhTyUOu+IInU=;
+        b=uLYXVR/YjePSzuoO1w5Wg8wUurO1yO5dt74MXtZbj3Thi5RbrymyJdQNTy5B373BWP
+         hG5uccaCeaoLufLhHzCT1c0n+Bh4jYrgDJP+E5bCny7sPudLETwu2cB9kmcXdhXAnvYV
+         dOS6YnJHP+F3OQb2vNjdrsDUkBLuFzCI4W1MuwyugscmQs3LQSAXUxMiADJxHmHdppIe
+         FrPjJ/iSroSJmAnbgBQmAVHSAgaR4HCRGR/geavHWq0ZjGwZkG3pvGCyebhwZJIxbBYL
+         mt9aYC/uCJu8NFrFP8M+LTr2sNjRXyej4EciyWrp6Nke2VT57kZzAdXOsN15/W3cLYcL
+         1+SA==
+X-Forwarded-Encrypted: i=1; AL+hErFPmq+Wp6JfvxU5YfOu8qTGSRP//TYSJpzIqsvJdQyPrE2FwNljWXNnlfEqW9cyJTR25fc5ZMOAK4pWE5k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOsSgqr65j42oRaqvd28ZXE7y+w3quPeuLtq4P9PH8eUgdWhXD
+	GtlE4wi/vRCLw6jSI2Krz8RXlobHRR2N0XAIShLluTDJRkLLhk7bPcMdVKjG3tG+SME=
+X-Gm-Gg: AZFdTZf8LwtwZK51gPYDZdj6zbxmh5iRVCUPNdt7NLBlgTDcCBeI3AWsIKKSWqGLVAD
+	BYhRw5A1kJhjZI78N5qcVMWtu5PeXZ7bQicBtzBPW78EtuKGq05KYBgCaQa10/im/eXs2dSibKX
+	ODZdeYJYyOaOPXOv+Fb9bG3nK1w4sdDSZp7TUO0usfvk3weartjF5il6OJcZnmvWyzDNbjbJhR2
+	KFJP3hMbblLzD4YngLq4Zh165aW43crnZ61TeaaYdbJaZ15GiD+sDxKcmJonNOQhQjbjM8JgYXY
+	fZNde7s/BRI1KlSMiX4KvVOng2vERvRkeW/tiOHEtmGmJR3EQS90m2O8P3jG5CZ2N/Tj0fDzHxE
+	8iBFU69PJn9khwRiOyONxLPImy/ux052UNEDx7ak9/+r93sN5PynK0JNV25hsneE9fI5dyWk2kx
+	Ype+d6c1/JfpkBAx6QPxOih7WoU7i+fCsuk8Xu6FPhDJ5po+rgicQarmrGUG97cTLLeAGMj9Sne
+	eai10PkiHRUv+sp5FCwl6fJK6Vuo3HtZ6RxPXC5P42KHxYs6QgW+N4b66g6r07jzr/OFo9pezr8
+	UxVssYsCnb+7MdnKJU/6d7HY2rnGOVGWtS6DyLZHXKBFvhFO/o5zGkNKpExmLrXatBKxRtv5+Zw
+	wfZCOmpOMBjYrJLFhoEFc7Wdz5oSzcNeqqtMk8FjZzPD4
+X-Received: by 2002:a05:620a:284b:b0:94a:d45a:4fa4 with SMTP id af79cd13be357-9520c323784mr731331385a.75.1797776540863;
+        Sun, 20 Dec 2026 06:22:20 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:ec24:7c0c:7828:2fe9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef160c6sm34118296d6.15.2026.12.20.06.22.18
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5bc8sm33804436d6.6.2026.12.20.06.22.20
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 06:22:18 -0800 (PST)
+        Sun, 20 Dec 2026 06:22:20 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>
 Cc: Jens Axboe <axboe@kernel.dk>,
-	Martin George <marting@netapp.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvme-fabrics: remove stale keep_alive_tmo=0 warning
-Date: Sun, 20 Dec 2026 09:22:18 -0500
-Message-ID: <20261220142218.17779-1-bugs@stellman-greene.com>
+Subject: [PATCH] nvme-fabrics: don't let nqn= clear the discovery option
+Date: Sun, 20 Dec 2026 09:22:19 -0500
+Message-ID: <20261220142219.17800-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -104,39 +104,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-nvmf_parse_options() warns that setting keep_alive_tmo to 0 disables
-keep alives on an I/O controller, but it subsequently replaces the zero
-with NVME_DEFAULT_KATO. kato isn't 0, so remove the warning.
+nvmf_parse_options() clears discovery_nqn when it parses an nqn= option
+that doesn't specify the well-known discovery NQN. This makes the order
+of the options significant: specifying discovery before a unique
+discovery NQN fails with -EINVAL, while specifying it afterward works.
+Set discovery_nqn when nqn= specifies the well-known discovery NQN
+without clearing it for other NQNs.
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
+The issue was found by OpenAI GPT-6 (Codex) running Quality Playbook, an
 LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with Claude Sonnet 5.5; I wrote this changelog.
 
-Fixes: 32feb6de4724 ("nvme-fabrics: fix kato initialization")
+Fixes: 20e8b689c908 ("nvme: Add connect option 'discovery'")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on mainline 741be8d29b7e in arm64 QEMU with KASAN, nvme-tcp loopback:
-the warning printed before the patch, not after; sysfs kato was 5 both times.
+Tested on mainline 741be8d29b7e in arm64 QEMU with KASAN over nvmet-tcp
+loopback: "discovery,nqn=<unique NQN>" failed with -EINVAL before the
+patch and connected after.
 A reproducer is available on request.
 
- drivers/nvme/host/fabrics.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/nvme/host/fabrics.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-index 5aaf8fd13d8f..247f064b0978 100644
+index 5aaf8fd13d8f..d533c6450a67 100644
 --- a/drivers/nvme/host/fabrics.c
 +++ b/drivers/nvme/host/fabrics.c
-@@ -841,9 +841,6 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
- 				pr_err("Invalid keep_alive_tmo %d\n", token);
+@@ -778,9 +778,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
  				ret = -EINVAL;
  				goto out;
--			} else if (token == 0 && !opts->discovery_nqn) {
--				/* Allowed for debug */
--				pr_warn("keep_alive_tmo 0 won't execute keep alives!!!\n");
  			}
- 			opts->kato = token;
+-			opts->discovery_nqn =
+-				!(strcmp(opts->subsysnqn,
+-					 NVME_DISC_SUBSYS_NAME));
++			if (!strcmp(opts->subsysnqn, NVME_DISC_SUBSYS_NAME))
++				opts->discovery_nqn = true;
  			break;
+ 		case NVMF_OPT_TRADDR:
+ 			p = match_strdup(args);
 -- 
 2.53.0
 
