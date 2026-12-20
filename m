@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727490;
-	b=pGfQYOjdJe4wFBXNd6ONVrkKBqwjoc5XaHHjPjupqGVu/qDqtcdYbq/sGHoUW1ZTnxYP
-	 sJpyrcEk56uRKD1omG30kzNq3E/vre03mI71AlhhyWoK0Nw1Fs5O0/YTjJbtMOTz+1XPK
-	 VcQsDVgX93DhxpOfwgKvqkQMiWpWKkiVyUXzj+hTDPa9xHUWvfAp+vxO6lWXlD2Pm7aR8
-	 6IJPWu5NnKcSw0/ZbDrk7ucoI50gmHOammvzIvE7e5zQnwYbCmN7hFaIbIiEYLP1Vz7ai
-	 lcp48X1BZj5Pvv9oLaFo7PzjPAC2X7+swDLGIJI14oo9AnPm6r5kFwEE/7QI16I6gTg==
+	t=1797727506;
+	b=3ulUqJ7d1jv6xIWXMPaNFCE1QKZvwZvtnTEyjYUM7JstCPAtMZa6dcTIF0pbkt3TLgQ2
+	 vBHxJ59FnTMSFmPeNXe6cGdvye5kqaXrsNM9hzciByleJPVFmE1u1I8YVozAmiCWcigGD
+	 CNm9mr/rRnheKbz05NriQmPth9NNAUDq3erCTHFXE0VNLbD8r67TfeJmCQMVUA5pSWwHk
+	 y9cU5M+LZw9PhVIJb7YTRhlveTXq+Dvvx+2Bl9Lb3b7diFEFndhy1piTqUJnkimOsoI75
+	 7QM58pcts4XHKCjOEaUBi0+t3KPWm1cZocCcji44OdIB7t1ha4bbZNaSmr7Yq+dh3vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YdRDlbuZDKRAxMmYqdGkfb22OwB4OsQfTeuTFTxyc1I=;
-	b=sP1kHIETaJGaozO5xtIe/mot+ejf+feMhx4BvR/hfWaFlK0VZY4PWx/7cjpxcb1kPi6/
-	 n0en8PVF3AcNCsOdYdESJFMytKIZq4yp79GfybQEBmUo2dwvY/icN3NtnoeYgDIRzo/zy
-	 tdm5RJ+JBVJwcRHDQNskXWDf0MmZwBUOozeJPbfDOpwgDMXcw0fJoXgMjTDE07zJGEwiB
-	 yzLYLC4eEenaq1uIQrKLW4xU2PCXqxLc47A1VdRBGaAV+LnLYqRRt4vekiFzRApTZK1aK
-	 sMD2hrmVmLU1Qi2hXGnfKn7ahmzonmxBhRI/NMIcaUSZYGig+nB634t3885nxqVJ4ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727506;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2Exoq3I4D/Ek8R2TyNj+yNhAb1bOr5/8W4uW3GjEfpU=;
+	b=0FgxNX/gkrWUHZnIWcsKskYV5JuVUg27BwEpVQFhb4kpecLx8pvW8gVLIbo+J7fBXCV7
+	 y01aIgEfycONVUWzOY5gWJYcK9QrFHJYG6iiIz+FXnVPlhbs8Gbt4BHGNaeBzRptSUNzB
+	 1K8LbQKwAGwuhZPnlRkHgoF1eAi1xCFfEiW7wiLPc7RthkOY0Blv9EMpe8ODiiU5XnU2v
+	 xgqM/gDcOgNlKKrm0KwnQL75CUMgo/G5t6w9R3WAk+CbkCvOgF6dQBjs737t5HmdWtiYk
+	 4Ug1WH7QiMEnTk6WIGUb93zbzQG7wDLSjsEvwa+8pW+jujZXfYKo77/sT8DicX9L3qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmCFIqNl;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lj0rTS2X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8712606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8712606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA56606A334;
+	Sun, 20 Dec 2026 00:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmCFIqNl
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so30944355e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:44:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797727488; x=1798332288; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YdRDlbuZDKRAxMmYqdGkfb22OwB4OsQfTeuTFTxyc1I=;
-        b=cmCFIqNlef7KwD++pg+DIkhYDqff8boAHh65Cco8ZfR+ysXMaLwWg+cieowsBDP2se
-         pQuQVOJuAOIIFMJ97vbzD5wV9XFKyTkrVdhgOYigpoRxgQ0WnxZdqYCfhNHDLvkZd3WT
-         OfUf068ipn5MuTF52AZnZrzx5rUg6cBXQwxK7Xi1ip/FdZFYVeiJ9YSb9W98vqbrmQW7
-         sDeQ8q1XLvm7o4EpIDNk8halQaz76j/Hrp2z81W5eajoUVj4S3Jvprey1BlJ/GWgCHjR
-         GSXbVF2pcp0tB1HIT8DFFX+Dw5327FBrXqjYI1WYFchBGH1ePQH4+RpiBhVWbjXYnc78
-         aUsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797727488; x=1798332288;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YdRDlbuZDKRAxMmYqdGkfb22OwB4OsQfTeuTFTxyc1I=;
-        b=KKk4aDi7+2XUlL3FuuAqw3cvLU0dtsWDquW3IuHhISauYDyJkhRWjpanwHcSx5Yt8S
-         xHC2uSzxmd5Cp2xFxPTYB5T0M7Lrf0CGV1boFHPrq4zWX1mbIhgwgLpmZ8m8wO5rDnjM
-         8qb0UKh9xtIWWMEp0ZwF50cegE6I+BVexaaRurzZVuKRr4ge2ha/CaWu3Kpl5XFYgFrO
-         QQBhefygvAza38ixLigCTj49KwMkpYKrZdm+oR0dx+P3GWYbzU/HIkL0rWzPhNqWxLic
-         z/FD6xzYCldyz+gihVAALsM+X7XOEVkfaYp7IwM4Qx/AKE5suTwOGNiKPOayRNHp3NaW
-         0iww==
-X-Forwarded-Encrypted: i=1; AL+hErGqPaO8zEmaHUFVFk7da7fVLDPXEyjWzHqi9heixy9Qe2mahs/IBOu9ZwK/3RdK4vwQwljfcx/SCQ55fCk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGbYRRQdz2NusT5yBFa2XqY4LyOdl2zWmMhQehyG+6XIRBe6GD
-	cfPFNq7/0qEDF840Jhe9oR7HbmpuuJ8d8iPLpB4k+j+sPQw1rFM3jHfY
-X-Gm-Gg: AZFdTZcR5yxmVBAIWFBVCZ96hW06AjnxRVFjWdnkTUkGK249qFRUTQFJEVzjVK/Uh8+
-	Gt+d66QR/XpZMRWyJhTSvmugyz+Sr8o/wQxtT4TgnJFGK+U0m1Xjt3HFwUo+DTKXx8kujkNsEzc
-	n+ELRfwSd23W6PTNjZ0YdclBpeyEo2VR8/zr5sFR7bR26w8pe6Q9eypcoYPe8lpmA0MZWGJ5doQ
-	ft75vnKrJzt4BXURcNJZJrFelsxBQM0wZ+JHWezwwyIumkk+IbwxOE9DU4cXgL+ZZ288CtFRee3
-	j3ppfhwGBMy8nLS1PhUowmKvJg9MIC4HyixjZ6Lh10dwvmO0J4DKbo+sxY0VP4to9Umtx2uI3jx
-	d4TMF8UTy6HwjkslV4PfU6tUFxP0KC7wV8w4V5PDVzyIuXkzv3P0hj129/+x2esSelekRY2/qfb
-	NMxJvpMs31KCzXW/ax3ZZaV9V36qWuoB11ytxoENAbgO82yLinhPLwqcuuS/I7kfjhy5rQ3sxBv
-	v7t7qNzbZ7zN7c74cUAkr59ovpC4aWve67iTVmxl4rg5EqI+8Gbg/IMkj0ElM/Luv26JdFSxLJT
-	9vpWpAxGRKZ7O9AzUDtdZqV+oWWGcA19DLZpDM0c/0S2kUT5LKMZBBld3CyGgOmYgP1QM034+V8
-	chr6gEgiMZAYG6U82vyfDG1aMgvO+Qe+OlQqU9NQIVUPbFl8bJeXDM8mKQFpQDQmdjOfQd3fOpN
-	J6bgIwfdz4EYTISyYA0iTjrIuxbbTlm7FLmvrePdxreqFN+lZ5yM+LIKIrpYyufBi8xVW7nAghw
-	/HWxA8La59PpVdqFA==
-X-Received: by 2002:a05:600c:a47:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bdb247f059mr54482875e9.0.1797727488108;
-        Sat, 19 Dec 2026 16:44:48 -0800 (PST)
-Received: from [192.168.1.51] (host-79-0-11-79.business.telecomitalia.it. [79.0.11.79])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccef4asm7350934f8f.47.2026.12.19.16.44.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 16:44:47 -0800 (PST)
-From: Luis Di Vittorio <divittorioluis@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: pcm: Check buffer_accessing for pause and drain init
-Date: Sun, 20 Dec 2026 01:44:46 +0100
-Message-ID: <20261220004446.47725-1-divittorioluis@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lj0rTS2X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878C31F000D9;
+	Sun, 20 Dec 2026 00:45:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727506;
+	bh=2Exoq3I4D/Ek8R2TyNj+yNhAb1bOr5/8W4uW3GjEfpU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Lj0rTS2XDpIwUoeWX89SFU+jkAQmzqzZf2hzO4uHbKQtwjM59V1zlZzEgD6uZpH9A
+	 JIMzcOucgGZ7FTr92oBGTJin8wICHiTDou6Gg0iOtl1AMja5Y8ZtBuHPX2kRRDQpCR
+	 UAffB1dQI3xjjORqRCcsEuUaBYx3Szz/U8E6naGeeG3AUbTiZPNfuggUJ4kt4VIKTr
+	 LhWaCNY9twrAULtntBdlxrIRODMRMVl6mMG38AX4k3p8XKAYkNpvvhVC8SUI3uGj7X
+	 gR7HieLF+eZB7EhVKautaI77rgseTIEddPeE4PAkqkDoRxn8o8vT5K951PJO9DIzyP
+	 +GK6mIJL2J12g==
+Subject: Re: [PATCH net-next v17 1/4] net: mana: track when the HWC has been
+ handed to the PF
+From: netdev-bot+sashiko@kernel.org
+To: weh@linux.microsoft.com
+Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
+ davem@davemloft.net, pabeni@redhat.com, edumazet@kernel.org,
+ andrew+netdev@lunn.ch, willemb@google.com, jgg@ziepe.ca, leon@kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ shradhagupta@linux.microsoft.com, horms@kernel.org, ernis@linux.microsoft.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, weh@microsoft.com
+Date: Sun, 20 Dec 2026 00:45:05 +0000
+Message-ID: <179772750512.3147.10701443346520722981@kernel.org>
+In-Reply-To: <hwc-v17.47d894491436d81db492091cf21791e8.1@linux.microsoft.com>
+References: <hwc-v17.47d894491436d81db492091cf21791e8.1@linux.microsoft.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,80 +67,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit acac7b5e0734 ("ALSA: pcm: Fix race between non-atomic ops and
-trigger-start") added a runtime->buffer_accessing < 0 check to
-snd_pcm_pre_start() to prevent trigger-start while a non-atomic PCM
-operation (hw_params, hw_free, or prepare) holds the buffer-access lock.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-However, snd_pcm_pre_pause() and snd_pcm_pre_drain_init() still invoke
-driver triggers without checking runtime->buffer_accessing.  In
-particular, for a PREPARED playback stream with a non-empty buffer,
-snd_pcm_do_drain_init() calls snd_pcm_do_start() directly, bypassing
-snd_pcm_pre_start().
+Low priority / nit picks for your consideration:
 
-Concurrent SNDRV_PCM_IOCTL_HW_PARAMS (or HW_FREE/PREPARE) can therefore
-free and reallocate USB-audio endpoint URBs while DRAIN or a
-pause-release transition starts them, producing a use-after-free in the
-USB trigger path.
+- [Low] The patch fixes several defects in the MANA HWC code but carries
+  no Fixes: tags and no Cc: stable.
+- [Low] The new comment in mana_hwc_destroy_cq() (hw_channel.c) says the
+  EQ is destroyed before the CQ and comp_buf are freed "so EQ IRQ…
 
-Add the same runtime->buffer_accessing < 0 check to snd_pcm_pre_pause()
-and snd_pcm_pre_drain_init().
+--
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Luis Di Vittorio <divittorioluis@gmail.com>
----
-Notes (not part of the commit message):
-- Process: AI-assisted finding and patch; reviewed and verified by the
-  submitter.  Per Documentation/process/security-bugs.rst this is handled
-  publicly with no embargo; a plain-text reproducer is available privately
-  to maintainers on request and is not posted publicly.
-- Kernel tested: 7.3.9 with CONFIG_KASAN=y, CONFIG_SND_PCM=y, and
-  CONFIG_SND_USB_AUDIO=y, booted in QEMU/KVM with QEMU's standard
-  qemu-xhci / usb-audio device; no physical USB audio hardware was
-  available.
-- Baseline (unpatched): KASAN failure in the snd_pcm_drain() path and
-  panic in 2/2 runs of the hwparams/drain race (500-iteration harness).
-- Patched: 3/3 runs x 500 iterations completed cleanly without KASAN
-  reports; overlapping DRAIN attempts returned -EBADFD in 58-70 cases per
-  run.  The snd_pcm_pre_pause() guard was verified by code inspection and
-  warning-free build, not separately runtime-exercised.
-- Patch applies cleanly to mainline
-  14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0 (7.4-rc7).
-- Scope note: snd_pcm_pre_resume() also calls ops->trigger(RESUME) without
-  checking buffer_accessing < 0 on SNDRV_PCM_INFO_RESUME drivers; kept out
-  of this minimal patch to stay within the tested DRAIN/PAUSE scope, and
-  happy to include it in v2 if preferred.
+net: mana: track when the HWC has been handed to the PF
 
- sound/core/pcm_native.c | 4 ++++
- 1 file changed, 4 insertions(+)
+This patch has mana_smc_setup_hwc() report whether the PF may own the HWC
+and stores that in hwc->setup_active. Teardown now uses setup_active instead
+of gc->max_num_cqs to decide whether to send SMC_MSG_TYPE_DESTROY_HWC. The
+device-reported max_num_cqs and cq_id are staged until gc->cq_table is
+allocated and published, and teardown is reordered so the HWC EQ IRQ is
+deregistered and an RCU grace period runs before cq_table and the HWC
+queues are freed.
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 50239b7..d9854bf 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -1729,6 +1729,8 @@ static int snd_pcm_pre_pause(struct snd_pcm_substream *substream,
- 			return -EBADFD;
- 	} else if (runtime->state != SNDRV_PCM_STATE_PAUSED)
- 		return -EBADFD;
-+	if (atomic_read(&runtime->buffer_accessing) < 0)
-+		return -EBADFD; /* during hw_params, hw_free or prepare */
- 	runtime->trigger_master = substream;
- 	return 0;
- }
-@@ -2169,6 +2171,8 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_substream *substream,
- 	case SNDRV_PCM_STATE_SUSPENDED:
- 		return -EBADFD;
- 	}
-+	if (atomic_read(&runtime->buffer_accessing) < 0)
-+		return -EBADFD; /* during hw_params, hw_free or prepare */
- 	runtime->trigger_master = substream;
- 	return 0;
- }
+> mana_hwc_destroy_channel() currently uses gc->max_num_cqs > 0 to decide
+> whether to send SMC_MSG_TYPE_DESTROY_HWC. That conflates PF ownership of
+> the HWC with whether the VF happened to receive the
+> HWC_INIT_DATA_MAX_NUM_CQS event: if establishing the HWC times out or
+> fails before that event arrives, the PF already owns the HWC buffers and
+> doorbells, yet teardown skips SMC_MSG_TYPE_DESTROY_HWC. Conversely, the
+> device-reported max_num_cqs and cq_id are written directly to live GDMA
+> state during IRQ handling before gc->cq_table is allocated.
+
+[ ... ]
+
+> Signed-off-by: Long Li <longli@microsoft.com>
+> Signed-off-by: Wei Hu <weh@microsoft.com>
+
+[Severity: Low]
+The commit message describes several bug fixes. Should it also carry
+Fixes: tags and Cc: stable?
+
+The gc->max_num_cqs > 0 gate that skips SMC_MSG_TYPE_DESTROY_HWC came from
+62ea8b77ed3b ("net: mana: Improve the HWC error handling").
+
+The write to gc->max_num_cqs from mana_hwc_init_event_handler() before
+gc->cq_table is allocated goes back to ca9c54d2d6a5 ("net: mana: Add a
+driver for Microsoft Azure Network Adapter (MANA)"). In that window,
+mana_gd_process_eqe() checks only cq_id >= gc->max_num_cqs before it
+indexes gc->cq_table[cq_id], and the table can still be NULL.
+
+The old teardown order in mana_hwc_destroy_channel() came from
+684603842b78 ("net: mana: Add support to process throttled EQEs"). That
+order frees txq, rxq and comp_buf while the HWC EQ is still on the GIC
+eq_list. During that time, mana_hwc_init_event_handler() can still write
+through hwc->rxq->gdma_wq and hwc->txq->gdma_wq.
+
+684603842b78 is tagged Cc: stable@vger.kernel.org. Without a Fixes: tag
+pointing at it, would stable trees that picked it up keep the old teardown
+order?
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+> index fb9f38f65911c..dd77773a60d3c 100644
+> --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
+> +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+
+[ ... ]
+
+> @@ -384,14 +384,19 @@ static void mana_hwc_comp_event(void *ctx, struct gdma_queue *q_self)
+>  
+>  static void mana_hwc_destroy_cq(struct gdma_context *gc, struct hwc_cq *hwc_cq)
+>  {
+> -	kfree(hwc_cq->comp_buf);
+> -
+>  	if (hwc_cq->gdma_cq)
+> -		mana_gd_destroy_queue(gc, hwc_cq->gdma_cq);
+> +		mana_gd_detach_cq(gc, hwc_cq->gdma_cq);
+>  
+> +	/* Destroy the EQ before freeing the CQ and comp_buf so EQ IRQ
+> +	 * deregistration drains handlers referencing hwc_cq.
+> +	 */
+>  	if (hwc_cq->gdma_eq)
+>  		mana_gd_destroy_queue(gc, hwc_cq->gdma_eq);
+
+[Severity: Low]
+Is this comment accurate on the normal teardown path?
+
+mana_hwc_destroy_channel() deregisters the EQ IRQ before it calls
+mana_hwc_destroy_cq():
+
+    if (hwc->cq && hwc->cq->gdma_eq)
+        synced = mana_gd_deregister_eq_irq(hwc->cq->gdma_eq);
+    ...
+    if (hwc->cq) {
+        mana_hwc_destroy_cq(gc, hwc->cq);
+
+That call sets eq.msix_index to INVALID_PCI_MSIX_INDEX. When this function
+then goes through
+mana_gd_destroy_queue()->mana_gd_destroy_eq()->mana_gd_deregister_eq_irq(),
+it takes the new early return:
+
+    msix_index = queue->eq.msix_index;
+    if (msix_index == INVALID_PCI_MSIX_INDEX)
+        return false;
+
+So this call runs neither list_del_rcu() nor synchronize_rcu(). Freeing the
+CQ and comp_buf is safe only because the caller already waited for a grace
+period.
+
+At this commit, the drain the comment describes happens only on the
+mana_hwc_create_cq() error path.
+
+Later in the series, "net: mana: add dynamic HWC queue depth with reinit
+path" moves HWC EQ IRQ registration into mana_hwc_prepare_channel(). After
+that change the comment is never true. On the create_cq error path the IRQ
+is not registered yet, and on teardown mana_hwc_teardown_queues() has
+already deregistered it.
+
+Could the comment instead say that callers must deregister the EQ IRQ and
+wait for a grace period before calling this? A later change that relies on
+the current wording and moves the caller's deregistration could cause a
+use-after-free of hwc_cq.
+
+> +	if (hwc_cq->gdma_cq)
+> +		mana_gd_destroy_queue(gc, hwc_cq->gdma_cq);
+> +
+> +	kfree(hwc_cq->comp_buf);
+>  	kfree(hwc_cq);
+>  }
+
+[ ... ]
+
 -- 
-2.56.1
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v17.47d894491436d81db492091cf21791e8.0%40linux.microsoft.com
