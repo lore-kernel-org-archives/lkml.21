@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787683;
-	b=w+DbGNHPoqxPasFX35rO43iKUZsqOTMv3nCQezlw5wuV5XzsmqMdsTVAkix1/qdVYCnD
-	 zDseo90yX5fjY3BUG3o1YiJN+AEgfPGjXWQjmMCEzsVxM70M8aolyQPBHS+wm/1yD0dN8
-	 MgRD7d4BkiKxE2GdfQ8sI4f192scbbbFAPu54QtTrC/cuABFSGz6gecImIOcDNdmFNAi9
-	 obJ7jdCRNp5IuDYtrnkU01fBoc/Vvu3GDNUmftIFGpSNhZnTXTuwZKSLkjYDvCP2M8yrg
-	 rGyVXN2NpagO6d0zY2c4cTSWrw4Qiw+QFqusCtOriZDt925/DNRhpeQxBvoZEZemJUQ==
+	t=1797787686;
+	b=tDkT4BOhCxKCZ/PictnRsdHxZmxZdLT7DKxaT8Nwy3CfLQBkn1TQM2t5VeZEIn6R8WWs
+	 Q+EjexOahvekes1nAGoKLKbNrZY2Lxe6BFgdZfBMD+2C0Ka8guyiIldEjqSV+ta6qVb7K
+	 tEM+Hw6uPRoSDnXKY9CGblODjReYTCJJNvh7U0IcCYQpYyuai80IuleobCjs7lxG/Mcj3
+	 nTsFUw2RhFOIA4DvyVKHpQiwTjgWIdnQB+GbCG9qkn7AlMqQNXPjtx+DrK1pPO4kdeADK
+	 wFk36R6A6zM31uhCBG7PDr8Bh1rFtUbc8oejJWN65TKzzTYGqhnPgwCtc7ikwfuRq0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787686;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HvsPHq5WyEbkHegRGgrfIB4LyrhbU437E6fD5W0oinA=;
-	b=eCpZzLsZ5zne64RUdvCLTNQ0tPMM8Ru8tk4uojHZMUsyqNWu/fUpryivJih7216neO/b
-	 g0TyN3I01sWc3hBfbx6fDrl97sX05RxM7DwdBdRnMCIV1JqYnyhJQg9Oe/MKULriQel23
-	 j5YgQ3XAaC56a4ukKIWhqDs2HAdrTuhKhK8IYFb6o5xBCg6q6J5ATLPcQCCPb9+TbOEAf
-	 RN5lLb68Peno/5ac46XPje2NkHEUf1RNI7nJND41Tyou4Z9YFHg7hNIVfexkL0H5D/pGp
-	 UhF1261iWAe25jzUOQDQQu73OPFUEBjgR6f+27+JgUjJWDBqJVM3z5xYW+Vyw5KqqEg==
+	bh=rptzhJWaGnx7J6xpWAsVdXwDT5NTfbVysFIgaWvTKM8=;
+	b=nzytepPuNEe2dyR+IDYWWOeIuBzIXFjsLYFajXp7jMrq0BsTZamk9JgaaPAu4u+u4t3w
+	 JaTOHLbRG/3p5hfaevQ3x4uRj6Ih2nXVOq4VSQ1JM5TdBgl22RAPUXaOIjljr8TfZXOFY
+	 7iZ0mdtEhHrxkQzeNonao/9PMLKIT7LT8NJ5v//THEJhC4iZLYNfg0Dy3SVx8Tf17vwen
+	 Ycjleo88tt8XNYLdYmghbIdNfZ3IF7JQ3wr+mkWL1OLKpnyUT0RJ2gsifOpjxjvQJMxp4
+	 IQ2mE0JP7rd7v1Dcqz7m/JlJlHnjnMCZLWdfv3GEm49ennNkH/Ly0lxzPaR5m4fvN/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUXE5Wui;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oug7/2TQ";
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEAA606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEAA606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD32606A33B
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD32606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HUXE5Wui
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c71ef500aso268063485a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:28:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oug7/2TQ
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55fd7f75ff2so42009221cf.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797787682; x=1798392482; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797787685; x=1798392485; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HvsPHq5WyEbkHegRGgrfIB4LyrhbU437E6fD5W0oinA=;
-        b=HUXE5Wuiiocwmpuv/VRNHKQ750bdCWugydwtQ6goVWqcTs8aKgyBohZm4a6Cd7btbv
-         5pUqIA87C0JFiRGJP8GYZswtmu42VJg+K/B1rdI5maGYtbZCRjyq+xPzpAUjGMODEBUD
-         KDN2VwOfAzz1jabKwWE+aSQFIX5rAiWFusYS3S9+LXXg5ZN+DjEkGHX3ZMZtqf31yvVx
-         qE7hWop/PHYkvubJ6W7mG6Ln44O5XgQfazeeUZky6xrW02BPW8WtvL6DrZLnMYXkg6Gz
-         dNVwueVlATtcJWflUma+Ht1pVJTlTPLFmDVWDgx+k3K/UMgX33Bj9M0/c9Z3rNjcFSiB
-         Un8Q==
+        bh=rptzhJWaGnx7J6xpWAsVdXwDT5NTfbVysFIgaWvTKM8=;
+        b=oug7/2TQWPBs5LM2SX5AUSYtQAGlPhQwO2EJ4EDeHwKjibkeujCulA62m7PswIe/hh
+         Rn8ojv6Fk4bA5GyiwYs2AlZ32yE1rwez6pT3YtGyaSbeBoUwLwy+3w5tZ2HNVN8e4hin
+         EtOxvv8NMnU/iYSHAWGpkJTz21Sj66jm+IohU7TuKtq8Oiw7MRUJsw1niBNg/MyZDESF
+         AqM1BH5V7WIbbp7vwUtGg0K86wxb7/QllQj+uyhbZUL4odfHK8ziriNrS2RaS50RBcZT
+         2uzg08ufpVaTe8ajFcf44QuY+ONiob2LCuW0KXIMpgTAFbhpHXO1qIfv6yQcatee2PMs
+         q+kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787682; x=1798392482;
+        d=1e100.net; s=20260707; t=1797787685; x=1798392485;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HvsPHq5WyEbkHegRGgrfIB4LyrhbU437E6fD5W0oinA=;
-        b=h6Vmdi4+N1S9HpT9Kjil805ptoNahlDGXxgdkGGZ6TiwFDMEkVZaiMJiOOBneXLcew
-         HfJwfIKoPTJdLknlGRGnk5cBxZyeGi2yszVKWG4nDhPHarvktQEXO3ZRX9bnvzmj/Z14
-         OPZIlHgdwHx/+rugkpstc10X4RMhs+oSqTPaSIPBSfqzI+Pjgy+UxIrD2P4bz9RHMgSX
-         nFyx/pRMb/CbF9eAUkUjU44lLiQG2qJFAW4bPTegW7XgVn6Wfpy4LscVFRb6UZWY1xww
-         H+fOuhaEHWiRrgrDkecXG0S4fi0tIT0WbQAY71/CSfmFCkbpxBny+YhImQqdD2xWaeDB
-         k6CQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3IKKn3W/2G4h9/vtdd2jMJcGnkSkZv0qBsmRkp72cyqULScd4XtOO0Wjy7fyQzqCDg3uyJveGYSoMjn8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETvkEObgtb3Z5SznYc9/QEwKnEZXXYTY79C7Ztu3dIAV0wIBKu
-	Q6J2Cq1QNHiBAvwuMNNi213NGnGC/FE7xXSkDsL5HVrLZ7dgKsm5iOmh
-X-Gm-Gg: AZFdTZeJidPUceIDT3gPnab0Vk9Glpy4C1qCybANooMcZB4Sn6zOLOGFDKpp9BMj29Y
-	JiTQPyBdHJROFpdMKldsrfYByjdR9acz2J5MKHGPkwHumdjwKaedOZ0kKymPmfZf0yqDdmXvsoc
-	vnrsJ0RR2EWIMx3jVjpu+xpcaTUGl83d2VTr1qBbJkZcM8kZDSauJDropwRjS4nx5M5+CBz7bc3
-	XqF2nYg2gnS8kquZTuPzR3v+ULOHKFnXfVfAQsW7PakfajIeFZ7ShhVi2j4r9QGGtGuVi5QsUzS
-	QgOaiYAqmHSuKl2LNH55gq49FW0uOf6Gmbspgq5das2vcBxIgkSlzw9uF0YPc7di3kXndZzZhhD
-	83pCBOseUIk8fhEnYVdVpwIDlvaspRpYoR2dvZ51L8Pd0N2as6Yj+s4xL0OhyEStoAUd+ni857m
-	BJmfKMG5i5wfBb5CG8v06YSa+3ziOy2Py9cpJdmIKoO8uvWqnJIfZvcwP0NvDJqilBTiR9OF6ml
-	Qglr5kVjqOJ0Q5TzCDhyHc/qYBErK3Ylr5+PvesV73znCyzbwUj6whXx0y2JSEZUendkSvkclIy
-	4mP9aZR1v1bqo5ZAlEJKVAUjc530rvxhHmt6JVQX3qtpHLK0D4f53kH6nmvtxMf1KsB+DNBlyQL
-	EyPPcOMEMFlSDrEBhk0xwZXyu3w==
-X-Received: by 2002:a05:620a:294d:b0:94e:c429:1f15 with SMTP id af79cd13be357-951d9cb3e1cmr853955785a.2.1797787682252;
-        Sun, 20 Dec 2026 09:28:02 -0800 (PST)
+        bh=rptzhJWaGnx7J6xpWAsVdXwDT5NTfbVysFIgaWvTKM8=;
+        b=dN9I6p04udWrLBxR0vdSVpeIKpLTIJcEWMLapPD6wvGgANRjxgvmVqb12U5w3dlT2E
+         2Ircj1YYKLIS7eF2F2Ei5YijxniZ7/bNc8h5AvBkoZUnX85byOkiPYHB5DEWQEAE64t3
+         SJNWb3GWezdK9wqoym3eBCaTBD3eIV3ecCoQHIUF3bpg8W3/E5tEEd/40lLkSb9J/Xjx
+         38eUpHWUx8TmWILv3CSq03TeQT4tklqpK+DVQgiJmb90sATyANTKqr4hDyqfV3dBASYD
+         U2D04M5+2jGQStgfLhmkoLaATf2QsprnaojFdu5BEXkNk+sUUH8R6eq3FF1DC81iwprR
+         ogew==
+X-Forwarded-Encrypted: i=1; AL+hErGxVM00cBsMWjmCpezPUhQuoBof7msh/mtf1rwEdZ8t6j03TN6E0tYDER6ExfwPtqd5WFIWD9izJeAbs9Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0suR+YbtypgriPY7yDexsdNri+WJCPG03a6PtsM3MT0XhQg3n
+	R42LU8E0NH41vQLhZ2WsgMO9aX9Z+RsD1JZ4sc2anBZ1o7MEr4rmwVgR
+X-Gm-Gg: AZFdTZeGjGk4di6neF81JG8lZ6G6WD9diGmH2JIJfvYyvZiGVV1M1bDHnBX1ipbkop6
+	O52zxsPYxVVdxTLpd5mTwZv9PF2bPJLYQmVAHNsHnQLWzQGLzwxmh5sPwepYtQw2OOkkc5YwRzD
+	vhTByVX4Kr1eOW8ocFfCLT22vm814QFUM4nkXUxuDqNvwxGfo4rSqLnrC9GLt0532m8IuwPlL+W
+	GyLQ8tiqIokfxw6UkZlsGJcEmAKf1qXmVZOzqkIZplLC2G4HocrBgYmuekcl9HdMFLvI5PeMEwD
+	Zi2UB0dey7K/7jZrDPf4CD0sqjOBTQwGAacE7fFp4fizQiRTDJZUxL5JjgDJ2oGGBtgoOz9m93w
+	KT5ASJ5nzS59oYP8CLDcefOkv+tazJ5lxFg9oGGSiU4Vk585AESTetEmaTXVY+TomTA87/c/SsX
+	/sTQ4n/nPOp2sqwbtREqL31d3uqvDaa/wYNAWcXkE2v9xxjpmXzZajhnQEhO36HUYAmxf2muJ5U
+	62OMAsqLnRxE20015Tih6aeOrZOfBS/T4KtOd7f5CW3nBWl32Y2azlhSJER9C7T3D/sgJSTREtQ
+	trhgapuHpT7EmN6irbmK2vYO6UiPk0BVekfIdFlfnjynLRv40Ua7RnJh8JHfaShPVTB+4i5+hxG
+	iJp9ezrvJkuDh+pckBGwzEYa4u3A=
+X-Received: by 2002:ac8:44c4:0:b0:560:7cc9:9ea6 with SMTP id d75a77b69052e-5607cc9a11amr15813991cf.18.1797787684750;
+        Sun, 20 Dec 2026 09:28:04 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-952b4454d0fsm260890685a.22.2026.12.20.09.28.01
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606ff24b2esm34322371cf.1.2026.12.20.09.28.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:28:01 -0800 (PST)
+        Sun, 20 Dec 2026 09:28:04 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: Pavel Begunkov <asml.silence@gmail.com>
 Cc: Jens Axboe <axboe@kernel.dk>,
 	io-uring@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] io_uring: prevent mmap offset collisions for large zcrx and pbuf ids
-Date: Sun, 20 Dec 2026 20:27:57 +0300
-Message-ID: <20261220172759.35316-1-ndokutovich@gmail.com>
+Subject: [PATCH v2 1/2] io_uring/zcrx: fix mmap offset collision for large ifq ids
+Date: Sun, 20 Dec 2026 20:27:58 +0300
+Message-ID: <20261220172759.35316-2-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218181023.118-1-ndokutovich@gmail.com>
+In-Reply-To: <20261220172759.35316-1-ndokutovich@gmail.com>
 References: <20261218181023.118-1-ndokutovich@gmail.com>
+ <20261220172759.35316-1-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,57 +103,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The two patches fix mmap offset collisions for large zcrx ifq IDs and
-provided-buffer bgids.  Both ID fields start at bit 16 and overlap the
-region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx offset
-returned by the kernel fails with -EINVAL (and some larger IDs decode as
-another region type), while for pbuf some bgids fail mmap() and others
-alias a lower ring.
+io_mmap_get_region() identifies the region type with IORING_OFF_MMAP_MASK
+(0xf8000000).  zcrx ifq ids are encoded from bit 16, and ids whose bits
+11..15 are non-zero ((id & 0xf800) != 0) overlap that type mask, so
+mmap() of the returned rd.mmap_offset fails with -EINVAL or decodes as
+another region type (for example id 0x5000 yields offset 0x80000000,
+classified as IORING_OFF_PBUF_RING).
 
-Both fixes keep the existing offset format and cap only the IDs that need
-a kernel-provided mmap offset, rather than widening the encoding around
-IORING_OFF_MMAP_MASK:
+Only kernel-allocated refill regions need a usable mmap offset;
+IORING_MEM_REGION_TYPE_USER regions are pinned user memory and are
+rejected by io_region_validate_mmap() anyway.  Limit the xa_alloc() range
+to IORING_ZCRX_MMAP_MAX_ID, the largest id whose encoded offset fits
+below IORING_OFF_MMAP_MASK, for kernel-allocated regions and for imported
+kernel-backed regions (io_region_is_user_provided()), and keep the full
+31-bit range for user-backed regions.
 
-- zcrx: kernel-allocated refill regions, including imported kernel-backed
-  regions, are capped at IORING_ZCRX_MMAP_MAX_ID (2047), the largest id
-  whose offset fits the 11 bits below IORING_OFF_MMAP_MASK.  User-backed
-  regions (IORING_MEM_REGION_TYPE_USER) are pinned user memory and never
-  mmap through io_uring, so they keep the full 31-bit range.
-- pbuf: IOU_PBUF_RING_MMAP registrations are rejected when bgid exceeds
-  IORING_OFF_PBUF_MAX_BGID (2047).  User-backed pbuf rings do not use the
-  kernel mmap offset and keep the 16-bit bgid range.
+Reproduced on x86-64 with ZCRX_REG_NODEV: registering 2050 ifqs succeeds;
+ids 0, 1, 2046 and 2047 mmap their refill regions, while id 2048 returns
+0x38000000 and id 2049 returns 0x38010000, both failing mmap with
+-EINVAL.  With this fix kernel-allocated ids stop at 2047, so the
+allocator fails cleanly instead of handing out an unmappable id.
 
-Changes in v2:
-- Bound kernel-allocated zcrx IDs, imported kernel-backed zcrx regions and
-  IOU_PBUF_RING_MMAP bgids to the legacy 11-bit range instead of widening
-  the mmap offset encoding (following Jens Axboe's review).
+Fixes: 76f1cc98b23c ("io_uring/zcrx: add support for multiple ifqs")
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ io_uring/memmap.c |  5 +++++
+ io_uring/memmap.h |  4 ++++
+ io_uring/zcrx.c   | 15 +++++++++++++--
+ 3 files changed, 22 insertions(+), 2 deletions(-)
 
-Compatibility:
-- Existing zcrx IDs 0..2047 keep their offsets; kernel-allocated
-  registrations and kernel-backed imports fail cleanly once the next ID
-  would collide.
-- pbuf bgid 2048..32767 fail registration with -EINVAL instead of
-  succeeding and failing later in mmap(); bgid 32768..34815 are rejected
-  instead of aliasing a lower ring, and 34816..65535 now fail at
-  registration with -EINVAL instead of later in mmap().
-- User-backed zcrx and pbuf regions are unaffected.
-
-The collisions were reproduced with raw io_uring probes on x86-64 before
-the fix; both patches are checkpatch --strict clean and the modified
-objects build for i386 and x86_64.
-
-Nikolai Dokutovich (2):
-  io_uring/zcrx: fix mmap offset collision for large ifq ids
-  io_uring/kbuf: fix mmap offset collision for large pbuf bgids
-
- include/uapi/linux/io_uring.h |  3 ++-
- io_uring/kbuf.c               |  3 +++
- io_uring/memmap.c             |  5 +++++
- io_uring/memmap.h             |  8 ++++++++
- io_uring/zcrx.c               | 15 +++++++++++++--
- 5 files changed, 31 insertions(+), 3 deletions(-)
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+diff --git a/io_uring/memmap.c b/io_uring/memmap.c
+index 8d88fc7221af..bee95ae8d401 100644
+--- a/io_uring/memmap.c
++++ b/io_uring/memmap.c
+@@ -299,6 +299,11 @@ static void *io_region_validate_mmap(struct io_ring_ctx *ctx,
+ 	return io_region_get_ptr(mr);
+ }
+ 
++bool io_region_is_user_provided(const struct io_mapped_region *mr)
++{
++	return mr->flags & IO_REGION_F_USER_PROVIDED;
++}
++
+ static void *io_uring_validate_mmap_request(struct file *file, loff_t pgoff)
+ {
+ 	struct io_ring_ctx *ctx = file->private_data;
+diff --git a/io_uring/memmap.h b/io_uring/memmap.h
+index 0714bb5a9616..6c90cabb1a3a 100644
+--- a/io_uring/memmap.h
++++ b/io_uring/memmap.h
+@@ -6,6 +6,9 @@
+ #define IORING_MAP_OFF_ZCRX_REGION		0x30000000ULL
+ 
+ #define IORING_OFF_ZCRX_SHIFT		16
++/* The id sits between IORING_OFF_ZCRX_SHIFT and IORING_OFF_MMAP_MASK. */
++#define IORING_ZCRX_MMAP_MAX_ID		\
++	((~IORING_OFF_MMAP_MASK & U32_MAX) >> IORING_OFF_ZCRX_SHIFT)
+ 
+ struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages);
+ 
+@@ -18,6 +21,7 @@ unsigned long io_uring_get_unmapped_area(struct file *file, unsigned long addr,
+ int io_uring_mmap(struct file *file, struct vm_area_struct *vma);
+ 
+ void io_free_region(struct user_struct *user, struct io_mapped_region *mr);
++bool io_region_is_user_provided(const struct io_mapped_region *mr);
+ int io_create_region(struct user_struct *user, struct io_mapped_region *mr,
+ 		     struct io_uring_region_desc *reg,
+ 		     unsigned long mmap_offset);
+diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+index ed5e81434bd9..218814bc4c6f 100644
+--- a/io_uring/zcrx.c
++++ b/io_uring/zcrx.c
+@@ -863,7 +863,12 @@ static int import_zcrx(struct io_ring_ctx *ctx,
+ 	refcount_inc(&ifq->user_refs);
+ 
+ 	scoped_guard(mutex, &ctx->mmap_lock) {
+-		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
++		struct xa_limit limit = xa_limit_31b;
++
++		if (!io_region_is_user_provided(&ifq->rq_region))
++			limit.max = IORING_ZCRX_MMAP_MAX_ID;
++
++		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, limit, GFP_KERNEL);
+ 		if (ret)
+ 			goto err;
+ 	}
+@@ -1041,8 +1046,14 @@ int io_register_zcrx(struct io_ring_ctx *ctx,
+ 	ifq->rq.nr_entries = reg.rq_entries;
+ 
+ 	scoped_guard(mutex, &ctx->mmap_lock) {
++		struct xa_limit limit = xa_limit_31b;
++
++		/* the id of a kernel allocated region must fit the mmap offset */
++		if (!(rd.flags & IORING_MEM_REGION_TYPE_USER))
++			limit.max = IORING_ZCRX_MMAP_MAX_ID;
++
+ 		/* preallocate id */
+-		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
++		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, limit, GFP_KERNEL);
+ 		if (ret)
+ 			goto ifq_free;
+ 	}
 -- 
 2.43.0
 
