@@ -1,99 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776847;
-	b=wsHzOTIlyEU+btz1FqI5U9HXwZtbC15RMWdH9Sc0FLo4nbo+H+Evfr3/fdvv9w3doOtI
-	 olPTtTXr/arP3OuxK7R/n+hqP628LEGQFNG40y7x1aytsYdxyVAqb7bPro7vU4bvThu9Q
-	 nW37ET5K7QLXmCH+TerJ8EYu96zVWpehsKyfvYrmfEjtHNe9Q9nmTafV2sji3EQYI14cy
-	 G9cD0oDw5hOJqwisBX/87KNzee+jNEMdge82nqHXt+cDxcB01Y/y6vn2VycRH/I7LtYki
-	 o1Hd20+mGeHtwop/Xgr79K23GYTohKibA9pREJ9KBaY7hLw0aEcMDpVGD5IDoH4+1tg==
+	t=1797776947;
+	b=H+AAIf8ZzdoFS32KbUDrv6GNg+M7baMPl+meLEiNNJwfO3JyTPIpK8s1/cIho1VfwjFZ
+	 FgYkx9SjP8FjVB6Pty8zOfh71619t1JXsEScKoe4cXGVJ/Qa67w5nRu/vfTTNrGqp91aB
+	 sSjWBuHWlbMBadUjBYDJKSzyT8mXJHY8OlxLWqxilJr3j+RBZEAzb/byLuLPgm8m2oRZr
+	 Q6P4kf8ct0u5B/xVIUe1M1mn1eqvbVNIbtkv/rGM54+qx+2gwTlPR9+8SiQKBhC0vqsCf
+	 0sLpve6ZVOkwW9WQzpFMpGhlmBPYHGvVUdaqB6RkQ/oWLSe1JL51W7z0i8DJTZdOpjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776847;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=G1ao4WETT76BVWMj5vhYY/SuSTJQQwbAV99QAzW4yi8=;
-	b=HDx0oAnhOVx1F43Hgv3TYjU3sCtGccVeRQBh0gwWDnIeHiGiNvhNCDXiVLlqlY8TwqFo
-	 KrAOL4iLn+GRuehAVPtlk1jXge5KPGirAV23N92/dNpytpYQUqwOCZvdb+VC/bR8OkA3y
-	 RhDIf0GDOEDynBjmCl+7dc/kODJ4S/3FwbGSxjSn2CHOqKtHZ5TNmd3LGpvu1wwCQ30yd
-	 2ZkPspHVzsTWQuljBesUqFPh/NSWBF3lYRX5ugMZn8zC3AtfaYS4UQwsRIkvu6ciABJJg
-	 Aly3Z2AUQB8CEzNv6iTWkALyAnRtMNXj2PEinSCMpJMWvkENQieVVxtwQy/NK48WhKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776947;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=BzMdjfka4o77Mq5ueaer7djEtR0TvKt8QZPkyF2i/+o=;
+	b=aYT0c+9haFwChEpypzWmc/yrjw4AMVzANwoGveaZG0WhLvVnV1JVhASJpkDtlZ26yph0
+	 WRQuwN6+He1Z4OzdywF2lfQ17WVjj9XZ3Njj2vw0qw9YZAaYrvd25XAB198JXSVk4N90K
+	 yXf+uuctHYqALDIGlDq7Q8ngFxzOOUVPqmMl8VAX5WbGvtb0YyZ4WUo1RfdFj/uLcLwYF
+	 YY0J8ztkt7L0oE8EmJjnzU8qLq1b8JoiENVIWFI+MgjE4o6xwtDksMtLj2imOEWkih9ts
+	 sMjCDBBcibxupT+jw5sb4Tqu6XQhYwDoFYsVeT5qG/79WfcA2quT5vwI8Bo4aJti7BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TT8yvVR2;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="1nClo/E0";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33F6606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33F6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA758606A31A;
+	Sun, 20 Dec 2026 14:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA758606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TT8yvVR2
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f717c96531so2628295ad.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:27:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797776846; x=1798381646; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G1ao4WETT76BVWMj5vhYY/SuSTJQQwbAV99QAzW4yi8=;
-        b=TT8yvVR2Pxuc0Y3PMNnVmHb7DtdhzNEbVWILtgRQrUZvu3avYgyjDMrz/J1I65SZbd
-         wEn8JvkydGsz6ihIHKW1V70ZNy9WGnPXMHiPfqRu+wMGjEEBF95tVNF1D4n1lGxyhC8o
-         zNE0cNYF+K5aozEePJc9BdS+tkxyafQzuo0DQEQYuUdCwwEB48Bh2riOarqlOkyrHMYs
-         EwqS4DKJqk+/Xfozpl269zNRjHjdaQIuz6NPDGqX78zqtUC/ezT5bkeB/dn2fSs3M7Fs
-         YiBussi8rCvilEIIAzB2Y0spnoN0mSib/2BloEwQXoZX0YVLcca84VQIn53D5HdQnpxd
-         H3kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797776846; x=1798381646;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G1ao4WETT76BVWMj5vhYY/SuSTJQQwbAV99QAzW4yi8=;
-        b=zT1HlKyqyHLqcLVWdgR4edqwNv8yCBhNTa13a/Ef8XsQfHxWBSxhkkmjZjo51JB0Sb
-         AcDBaP80yfSZLWL6icjdrWgbgDG3wC0P54XKFk7z3TgjhR9+2CLrcIWBh77EX0s5/wVe
-         HyOBREQoYRNdYf2+BygpRlYS7OPAZWcc8psvf0IDkr2z+IoRipA6d9HOheHgr2jx05yx
-         Ku+7Qkmcs/5sDY6gNT92PmX/ksQtJweFu5Ge1Ml+qfCEkrgQ9Dpp0XDfJHerk76JprOh
-         m9QvWWIiVnbozJvgZ5kEXi5hbAWW0nLhJrbKSHIH4+zSTBDOl0L9kRknM6yNaTkixCPQ
-         OHXw==
-X-Forwarded-Encrypted: i=1; AL+hErFbRQKjv+tfNEtTZ1OnTtguB8mnQ3twwQIM4xFDX47ndDGBnREN8RWPAE1Oe1/6IESHPQYFvUGwzvmuK4E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYOkqABUpi5Ly/RtwypmQESKueQ960R0DtUsmQLKJM3ilwd+10
-	bHXtxA7VblV6gBdFNHOv7/edC1s04ZPPaZDN6cayWMxdVdqN9kW9EL02
-X-Gm-Gg: AZFdTZcWKYMyCxXejvMcWCVUPkjT9kGyUNmjQyA9muz0QlfF6mkeZk57tL1epNjGnjW
-	00WPK3VoR9RLeIbpQKc34kTD6NLOcE9zYRqTrdgpH5UETPRmRyN8gZVtSBKalAJ+GACIR84WTdY
-	0tyZH875/Bf5KbhJBJkpURndO0uSlL/THFxeosuvBMD0KQDfZSjrCZ2PDMEBI5NU7lYn955QEef
-	0RSrbQvS6l9AofXcF2wUbs7JzQeqoH/H7ZMn6FPnJuauxn83KdCRHM5BmHbQFibdkxfCtBHLSpm
-	ZwPm9hSJ8UZiZYoFK4VrgKZsiDqe03gKxcsW0M5eNIfzRzsn08St+TT6f7z5F3JxrtS85kBWVAc
-	uBQnc0yeZwh6EwBrGMoAtB/uvGiSTLudd6PLqZiO+q7kuNvIqBTpF34EguoyxLiYbYNbkiGAFnP
-	5it4FFZPFL+yeaEzQS26M1wiyu4lnIZS28ejCdRIRQHASN3+dyI7vplIqgDSl6xQSt3s9XMajGm
-	iqDC7ZokGTk+Agbgw1uQ7ANjr6H4G5W6P1bvSU5i+RbRk6ql9X5kn9hIff7mc2S119CB7FuQv5z
-	MD7km7OkbxBQrWyr4MgzxVhvOqiBPd0HBnD9VHYYJKt80PAlx0quEEWM5+CJHBUdwqVd+AZJ2vL
-	+bYvaKQ==
-X-Received: by 2002:a17:902:c94e:b0:2f7:202b:1da8 with SMTP id d9443c01a7336-2f7202b2519mr8822725ad.22.1797776845985;
-        Sun, 20 Dec 2026 06:27:25 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.7])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59ff74681sm18474875ad.50.2026.12.20.06.27.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 06:27:25 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/swap: mask the off-list bit when checking whether swap is full
-Date: Sun, 20 Dec 2026 22:26:52 +0800
-Message-ID: <20261220142710.2727-1-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1nClo/E0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=BzMdjfka4o77Mq5ueaer7djEtR0TvKt8QZPkyF2i/+o=; b=1nClo/E0hxmEMx2cD8YJj1ngcX
+	NSG5yujas1YxixKh37bW0LNVR8hWkEkv/ZqHtq39RGCFrtgAztVXpd5DsJAr0nsS3fxzYUeCmGm+m
+	wqwTcX5Ndw6nEeEY3Xy7aqJ67VTw88M/Hyyx5otlANh13FkpWb8J5YScDJLGY3BypOXw=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfHu4-006FGR-LC; Sun, 20 Dec 2026 15:28:48 +0100
+Date: Sun, 20 Dec 2026 15:28:48 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH iwl-next v5 2/4] e1000: use phylink for a CE4100 fixed
+ link
+Message-ID: <3a0fb2dc-4ed7-4f84-9866-96fc5bd8acac@lunn.ch>
+References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
+ <20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,50 +74,315 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev>
 
-If try_to_unuse() fails before freeing any slots on a full swap
-device, swapoff calls reinsert_swap_info() while the device is
-still full.
+>  static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
+>  {
+> +	/* Under phylink the MAC has no PHY of its own to loop back
+> +	 * through, so the test is skipped and reports a pass.
+> +	 */
 
-add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
-atomic_long_fetch_and_relaxed(), which returns the old value with
-the bit still set. Comparing that value directly with si->pages
-puts the full device back on the available list, so subsequent
-allocations can keep trying a device with no free slots.
+Nitpick: This sentence suggests the problem is phylink. However, that
+is not strictly true. It is that you only use phylink when there is a
+fixed-link, and a fixed-link does not support loopback. Maybe
+something like:
 
-Mask the state bit when comparing the page count. Keep the existing
-cmpxchg so that a concurrent free can still make the device available.
+/* Currently phylink is only used when there is a fixed link. As such,
+ * the MAC has no PHY of its own to loop back through, so the test is
+ * skipped and reported as passed.
+ */
 
-Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
-Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4df@linux.dev/
-Cc: stable@vger.kernel.org
-Acked-by: Chris Li <chrisl@kernel.org>
-Signed-off-by: Lian Wang <lianux.mm@gmail.com>
----
-This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
-separately because it also fixes the current plist allocator. The
-one-line change is the same. The commit message now describes the
-swapoff error path.
+Maybe in the future the code will get generalised, so that PHYs can be
+supported as well using phylink. At that point this code will need
+some changes, both nothing serious.
 
-The xswap v8 series also includes this fix [2].
+> @@ -1470,6 +1496,13 @@ static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
+>  static int e1000_link_test(struct e1000_adapter *adapter, u64 *data)
+>  {
+>  	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	/* Under phylink the MAC's link is forced; ask phylink */
 
-[1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.1795439990.git.lianux.mm@gmail.com/
-[2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.dev/
+I would prefer to try to keep the code generic where possible, don't
+make the assumption that a fixed-link is used, if there is a generic
+solution which would work in the future with a real PHY.
 
- mm/swapfile.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+phylink manages the carrier. It will set it up, independent of
+fixed-link, a PHY, or SFP etc. So generic implementation would be to
+use netif_carrier_ok()
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 29a53951b628..3c79ff7f53ff 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
- 	 * that updater happen to be here, just skip adding.
- 	 */
- 	pages = si->pages;
--	if (val == pages) {
-+	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
- 		/* Just like the cmpxchg in del_from_avail_list */
- 		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
- 					    pages | SWAP_USAGE_OFFLIST_BIT))
+> +	if (adapter->phylink) {
+> +		*data = !READ_ONCE(adapter->phylink_up);
+> +		return *data;
+> +	}
+
+> +/**
+> + * e1000_setup_forced_link - force the MAC to the link phylink resolved
+> + * @hw: Struct containing variables accessed by shared code
+> + *
+> + * phylink owns the link, so set speed, duplex and link up in the MAC from
+> + * what it last reported rather than from autonegotiation.
+> + *
+> + * Return: E1000_SUCCESS, or the error from setting flow control.
+> + */
+> +s32 e1000_setup_forced_link(struct e1000_hw *hw)
+
+There is a bit of a naming problem here.
+
+"Forced" generally means autoneg has been turned off, and the user has
+picked a link mode. Both the MAC and the PHY are forced into that link
+mode, without asking the link partner. phylink supports this, it is
+just another way ksetting_set() can be used.
+
+The MAC sees no actual difference between a user forcing the
+configuration, or autoneg. phylink tells the MAC what to do in both
+setups. Fixed link also makes no difference. The MAC should not need
+to do anything different due to a fixed link, phylink will tell the
+MAC how to configure itself, just the same as if there was a PHY.
+
+So i suggest you drop the _forced_ from the name here. Nothing is
+being forced, this is just the way the MAC should be configured.
+
+> +	switch (hw->forced_speed) {
+> +	case SPEED_1000:
+> +		ctrl |= E1000_CTRL_SPD_1000;
+> +		break;
+> +	case SPEED_100:
+> +		ctrl |= E1000_CTRL_SPD_100;
+> +		break;
+> +	default:
+> +		ctrl |= E1000_CTRL_SPD_10;
+> +		break;
+> +	}
+> +
+> +	if (hw->forced_full_duplex)
+> +		ctrl |= E1000_CTRL_FD;
+> +
+> +	ew32(CTRL, ctrl);
+> +	E1000_WRITE_FLUSH();
+> +
+> +	e1000_config_collision_dist(hw);
+> +
+> +	return e1000_force_mac_fc(hw);
+
+And drop all the _force from these.
+
+> +}
+> +
+>  /**
+>   * e1000_setup_copper_link - phy/speed/duplex setting
+>   * @hw: Struct containing variables accessed by shared code
+> @@ -2375,6 +2433,12 @@ s32 e1000_check_for_link(struct e1000_hw *hw)
+>  	s32 ret_val;
+>  	u16 phy_data;
+>  
+> +	/* phylink tracks the link, with no PHY access from here */
+> +	if (e1000_uses_phylink(hw)) {
+> +		hw->get_link_status = false;
+> +		return E1000_SUCCESS;
+> +	}
+
+Again, the generic solution is netif_carrier_ok() when phylink is in
+use.
+
+> @@ -2787,6 +2851,9 @@ s32 e1000_read_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 *phy_data)
+>  	u32 ret_val;
+>  	unsigned long flags;
+>  
+> +	if (e1000_uses_phylink(hw))
+> +		return -E1000_ERR_PHY;
+> +
+
+Taking a quick look at the code, most callers of e1000_read_phy_reg()
+don't actually look at the return value. Maybe you should also set
+*phy_data to a value. 0xffff would be consistent with there not
+actually being a PHY.
+
+But i also think you need to see where the calls are coming
+from. e1000_get_regs() in the ethtool code you don't need to worry
+about too much. But calls from other places suggests you have some
+holes in your phylink conversion.
+
+> @@ -2924,6 +2991,9 @@ s32 e1000_write_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 phy_data)
+>  	u32 ret_val;
+>  	unsigned long flags;
+>  
+> +	if (e1000_uses_phylink(hw))
+> +		return -E1000_ERR_PHY;
+
+Maybe add a netdev_warn_once() here. Any writes the to PHY suggests
+you are missing something in your phylink conversion.
+
+> +	/* phylink does not report a link it still has after a reset */
+
+How disruptive is a reset? Maybe you need to call phylink_stop()
+before the reset and phylink_start() after? That will then trigger
+phylink calling into the MAC driver to tell it how it should be
+configured.
+
+> +static void e1000_mac_link_down(struct phylink_config *config,
+> +				unsigned int mode, phy_interface_t interface)
+> +{
+> +	struct e1000_adapter *adapter = e1000_from_phylink(config);
+> +	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	WRITE_ONCE(adapter->phylink_up, false);
+> +	WRITE_ONCE(adapter->link_speed, 0);
+> +	WRITE_ONCE(adapter->link_duplex, 0);
+> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+
+mutex locks, plus WRITE_ONCE suggests there is something wrong. What
+is accessing these members without taking the locks?
+
+> +static void e1000_mac_link_up(struct phylink_config *config,
+> +			      struct phy_device *phy, unsigned int mode,
+> +			      phy_interface_t interface, int speed, int duplex,
+> +			      bool tx_pause, bool rx_pause)
+> +{
+> +	struct e1000_adapter *adapter = e1000_from_phylink(config);
+> +	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	hw->forced_speed = speed;
+> +	hw->forced_full_duplex = duplex == DUPLEX_FULL;
+
+> +	if (tx_pause && rx_pause)
+> +		hw->fc = E1000_FC_FULL;
+> +	else if (tx_pause)
+> +		hw->fc = E1000_FC_TX_PAUSE;
+> +	else if (rx_pause)
+> +		hw->fc = E1000_FC_RX_PAUSE;
+> +	else
+> +		hw->fc = E1000_FC_NONE;
+
+Please double check this. It might be correct, but i cannot say
+without more checking. Generally, phylink resolves pause to the two
+bits you need to write into the hardware. No further processing is
+required. Now it could be this hardware is odd, and this is
+correct. I've no idea. But pause is often wrong, so it would be good
+to verify this.
+
+Maxime was also shown that a number of Intel drivers get pause
+wrong. So don't assume the current code is correct.
+
+> +static int e1000_phylink_init(struct e1000_adapter *adapter)
+> +{
+> +	struct device_node *np = adapter->pdev->dev.of_node;
+> +	struct phylink_config *config = &adapter->phylink_config;
+> +	struct e1000_hw *hw = &adapter->hw;
+> +	phy_interface_t interface;
+> +	struct phylink *phylink;
+> +
+> +	if (!np || !of_phy_is_fixed_link(np))
+> +		return 0;
+> +
+> +	if (of_get_phy_mode(np, &interface) ||
+> +	    !phy_interface_mode_is_rgmii(interface)) {
+> +		e_dev_err("phy-mode must be an rgmii mode\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	config->dev = &adapter->netdev->dev;
+> +	config->type = PHYLINK_NETDEV;
+> +	config->mac_managed_pm = true;
+> +	config->mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE | MAC_10 |
+> +				   MAC_100 | MAC_1000FD;
+> +	phy_interface_set_rgmii(config->supported_interfaces);
+> +
+> +	phylink = phylink_create(config, of_fwnode_handle(np), interface,
+> +				 &e1000_phylink_mac_ops);
+> +	if (IS_ERR(phylink))
+> +		return PTR_ERR(phylink);
+> +
+> +	adapter->phylink = phylink;
+> +	hw->forced_speed = SPEED_1000;
+> +	hw->forced_full_duplex = true;
+> +	hw->autoneg = 0;
+> +	adapter->fc_autoneg = 0;
+> +	hw->fc = E1000_FC_NONE;
+
+I would actually set these to SPEED_UNKNOWN, DUPLEX_UNKNOWN etc. If
+anything is accessing them before e1000_mac_link_up() is called, that
+code is broken, and you want to know.
+
+> @@ -1414,6 +1596,13 @@ int e1000_open(struct net_device *netdev)
+>  	/* fire a link status change interrupt to start the watchdog */
+>  	ew32(ICS, E1000_ICS_LSC);
+>  
+> +	if (adapter->phylink) {
+> +		mutex_lock(&adapter->phylink_lock);
+> +		adapter->phylink_tx = true;
+
+What exactly does phylink_tx mean?
+
+You don't actually start transmitting packets until you get
+carrier. phylink will call mac_link_up() when everything is ready.
+
+> @@ -1453,6 +1642,9 @@ int e1000_close(struct net_device *netdev)
+>  	set_bit(__E1000_DOWN, &adapter->flags);
+>  	clear_bit(__E1000_RESETTING, &adapter->flags);
+>  
+> +	if (adapter->phylink)
+> +		phylink_stop(adapter->phylink);
+> +
+
+You call phylink_start() while holding phylink_lock. But you don't
+hold the lock when calling phylink_stop()? That seems odd.
+
+> @@ -2397,6 +2589,9 @@ bool e1000_has_link(struct e1000_adapter *adapter)
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	bool link_active = false;
+>  
+> +	if (adapter->phylink)
+> +		return READ_ONCE(adapter->phylink_up);
+
+Another place for checking the carrier.
+
+>  	/* for non-gigabit speeds, just fix the interrupt rate at 4000 */
+> -	if (unlikely(adapter->link_speed != SPEED_1000)) {
+> +	if (unlikely(READ_ONCE(adapter->link_speed) != SPEED_1000)) {
+>  		new_itr = 4000;
+>  		goto set_itr_now;
+>  	}
+
+It appears to me, this is an existing problem. adapter->link_speed is
+set by e1000_get_speed_and_duplex(), which is called from a few
+different locations. There is no clear locking scheme. So you might
+want to add the READ_ONCE/WRITE_ONCE calls in a preparation patch,
+which will make your phylink conversion patch smaller.
+
+> @@ -3602,15 +3797,20 @@ void e1000_update_stats(struct e1000_adapter *adapter)
+>  	struct net_device *netdev = adapter->netdev;
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	struct pci_dev *pdev = adapter->pdev;
+> +	u16 link_speed, link_duplex;
+>  	unsigned long flags;
+>  	u16 phy_tmp;
+>  
+>  #define PHY_IDLE_ERROR_COUNT_MASK 0x00FF
+>  
+> +	/* phylink may change these while the watchdog runs */
+
+I'm not sure this is actually phylink specific. It probably could
+happen with the existing driver. So again, make this part of a
+preparation patch.
+
+> @@ -4904,8 +5106,12 @@ static void __e1000_vlan_mode(struct e1000_adapter *adapter,
+>  			      netdev_features_t features)
+>  {
+>  	struct e1000_hw *hw = &adapter->hw;
+> +	bool phylink = adapter->phylink;
+>  	u32 ctrl;
+>  
+> +	/* phylink's link-up rewrites CTRL too */
+> +	if (phylink)
+> +		mutex_lock(&adapter->phylink_lock);
+
+Does this need to be conditional? Can you just take the lock in all
+cases? That keeps the code simpler.
+
+	Andrew
