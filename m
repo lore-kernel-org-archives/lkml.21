@@ -1,66 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797744626;
-	b=Ejpoix13dMmx/oJQQ11MOe8A5wzp5fhD24efiXKSYIlp4G9mW63/PHokT5RNNokXhP8B
-	 DczMfWi541i/x2xJeoZBZMPsKht7S7jVaZ8noIIxEKtMHER7RzrgvtI5dzrTUKHWyWPeH
-	 zwRbU0DEr8L2UTymlQ1H7RuZMe0vbsr5It6XsPikrDcMpt8FQ+nqhrqhZoX77qNjbbM5r
-	 8iyLx/bUdw9+BR2UB1vwtImWF9BgnJdhFsoQJmv2gKP/wbN0ZHazg3dlUKjrY696kJSvg
-	 Jl8hm0BT5aeRQXigI4EQNlaiUP02MFLwKkX5NI+rCOEHRX9MIhd5aVZ2ZYDDZTqoFZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797744626;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Im70e1NBAGI+lFxOwqXlHgSKvgbd9dwl9g5Ebl5+boU=;
-	b=2iH98xD+Nh4Dmh/Nyv7ivbb9qVGW6Ho2vkR/8wa6ls0mZlj8sL+s8Mt92RyTOUGhK4HT
-	 iZGyQPbMuugVHAZRB9PC44OSjBkpU2wbz/NnwSCBLEwYCvlm29eCBtebitDWBR4E7wIay
-	 r9ykn9DzlJxsJfiQ2ReXE29bPeyGV9BKbBpGiudjlXNEgFBjnvA+PnE0Ftr7soDR8oW27
-	 rJseAKtT8lZZbBxsEuOJM2AcFOfUbZyXEV3lGm4cxT1BBdJTKS0q8yhZ2TCLzpA4j+0Mr
-	 syeYrb4z8kKZ75mUjyms0vXCQz8ULhYdNPz0np+fLKFo95vLwFZ9gklL+DOEOvSWxOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aptSuKRm;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797744892;
+	b=DB3tVWjfI+xPqYoaQoY/igoCDs7stugIB5dp3YwDiQwq5UlQBdVY5XUxZZOca0wW3z4t
+	 osbGLF4AAzCGFPzIOuPSg2vsjlDzqhXygTEAwm+YQBqguadpMWnKMYd2LpHCrskAr5DPJ
+	 79E56CtliNtzb60yTdekbP7+XMxR6kTY5B2G+4iugvSGkyTsJjm5y7rxMw6yFQCiVou23
+	 1tvN5yWK5U4iy3n+YUWO55SNhLwldMwWZsJMlmzcRIhw2ymCpMF0bn5o/wumpsSC3NE3k
+	 ic5CL9rR+1HZXY/+tpFSEgEGHRON8P/Pv2/pL7Sr+WesP7EVZ83G7tL9Q0/5RHUCmEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797744892;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kDcqRTpm1dh+xrBWgR5PMdRz/iNVm/7y9zfxeJFIPuQ=;
+	b=rPqT8yRV8IAw+//n7JzO0b/rFCJmJsG25Iar1rI7seMqOKraIeDmK++LcRcuYViBRJe7
+	 r/xZ1Czm6ycSMIHxr4TzB/+BYD3ZxMHyKEMQz17wlOEgsvtpqNRCFN7BIlPSxVjAqoUFn
+	 cJSwAq/M+yPzwZO+CmtM1BuNpc2haPeQ22ZElvPP+A1i+OaIg5w/u+ntdZO+994XBJnB6
+	 S/3LwssjHpKH7VKoS4BAq5FDCLHnTF+gGDRvsIvSLFCfJpZo83MU1bgXQKP6mJxGQp5c0
+	 UXC16OtF0YRv5Sy9yYLRON7jch61TstNKeuuQJRBcldknq4gxb0eoWendzlmv57ak+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Ju9SikBn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.21
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010021.outbound.protection.outlook.com [52.103.66.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6FE606A31A;
-	Sun, 20 Dec 2026 05:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56FA606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:34:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D56FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aptSuKRm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Im
-	70e1NBAGI+lFxOwqXlHgSKvgbd9dwl9g5Ebl5+boU=; b=aptSuKRmeMU/oSA/tD
-	jB5lsdB0geCchs/f4oyNlYS8oe2A6maIbCK/ImNq2ciNwY5XvViW3+XJPyqoOdCb
-	G1Av2iTyr4YCI/fiFn+IEdUKAgqp+MB2iegZn7Ry0Bhvrzg28cjCZAsV/ga9A1jR
-	ILcIzxmUNs4fkdoLu8uPfFaq0=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgB3ppu3Zydrx5JNMw--.49226S2;
-	Sun, 20 Dec 2026 13:29:28 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rxrpc: Fix lost wakeups when recvmsg() contends on call->user_mutex
-Date: Sun, 20 Dec 2026 13:29:27 +0800
-Message-ID: <20261220052927.394-1-cod2643377464@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Ju9SikBn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zOkBAr+dyfwM2u4+HZVZCPmkz+gz4lho2FJuAFa1yfr5auWSFn9N8UCvCsVIRYubKYNPIF61j7H6yny2EkmN04bnDnI6xQINPCMCzo2j1v8KJJR+Tu+Y1Fgv7et+XKGnE2EDdgBjloonveGJvobAa2+hp/2i0EHS/V7Npls0q6BxiMHi8QnZGanTk70Nsq3MH14FfyqpU6MYZQwhEGvVbF78pflKcoaNqJGL05JvxGRWtwWs/GMfkJo+T8D75r2GvJfgv0Nyd87b6Oc/6pFpEjQ8XvfXVrv1DkLd2q/1kgaTgWQtxUhMJHBOQ1HdsP9M7IRZfuLxORcRrkyu7EBTwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kDcqRTpm1dh+xrBWgR5PMdRz/iNVm/7y9zfxeJFIPuQ=;
+ b=DlNGCsQ1dQwg07lh9LHV+AzkJ1GHTluywAdFhhnBVik+iDI4cnadmm4B3/6kUEgLNR3XXxqX54in2bjDsKBNhigdZ8WW2LpzP8KDYfYPbdlU9i6prg4egy5yq2CWky1uOsTo43WN7vaqgvDRd6PysOIqoRi0WxOec/GSLzBHDisuhVhP2LfVFmVFU7ERf2h6Nr0WVsXWWDR47AqXbtu5Md4uMuqPGadnfRdjzVshYeoOR799Tf2AznNhR5aSXB2EYJ3wCCeOlbhB6wvej1K1iFPafdwbHSylulznfmkMJuHplwCYmgHIw+9EWqmpd7zKzsOcUOueNzwxlzP8WmMYEA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kDcqRTpm1dh+xrBWgR5PMdRz/iNVm/7y9zfxeJFIPuQ=;
+ b=Ju9SikBnndGPoITBF7e8U96uFNntAtEwKsO782o7dDKJrfQZwnJoUcLtR9gNdFJ9gngY1nuPRC40RHPhGFoo2f0+No92mAXjyIa2u+FrlU3MmIRmF3nvXvs8lYk7XRHxljMiwxyp4MdmuRBvQ9Xc3QmoUlJFtlOH2eGV33J0LF1/2oBB6qwqRz9tkN4uOKlQb44rYlPyFscQV54rNd5BCvcrMI9xNXoyX59kNlLn84846oqHBpl0aJbr0pHiT49GLh1Tx//sZfs1BtbdrwX68QdXNaUs13H9HsAGjyeX3c6TA5R5iRVykj3//ibAN71aLlGP5AiIvVaahu7U9FaI0w==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TYCPR01MB18465.jpnprd01.prod.outlook.com (2603:1096:405:390::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 20 Dec
+ 2026 05:34:47 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
+ 05:34:47 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH v2] virtio_console: Put device on failure
+Message-ID:
+ <OS3PR01MB102515B9123157DB9BC95DEB5E75A2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <michail.tatas@gmail.com>
+Cc: <amit@kernel.org>, <mst@redhat.com>, 
+	<arnd@arndb.de>, <gregkh@linuxfoundation.org>, 
+	<fan.jiaming@hotmail.com>, <virtualization@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <20261218235850.598921-1-michail.tatas@gmail.com>
+References: <20261218235850.598921-1-michail.tatas@gmail.com>
+Date: Sun, 20 Dec 2026 05:34:42 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0023.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:a::7)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <3c7ef80f-05cf-440d-983f-8766e86d6d15@milk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,178 +96,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgB3ppu3Zydrx5JNMw--.49226S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XrW8ur17KFW5JFWxZF1UWrg_yoWxZFW5pF
-	4rXrZxGw48Xw1IyrZaqFyxWF1rXr4xW3y7Gr1ru3Z3Cr18uFZYqF18KwsxXF1Ykws7Jr1j
-	qr1q93yjkr45Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jYNtxUUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0hmsmmsnZ7kFwAAA3q
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYCPR01MB18465:EE_
+X-MS-Office365-Filtering-Correlation-Id: 457d9ee3-7b74-4cc4-3958-08df5e5af521
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|15080799012|24021099003|55001999006|25010399006|23021999003|5072599009|41001999006|8060799015|19110799012|6090799003|8022599003|22091999003|25031999004|24121999003|12091999003|1602099012|10035399007|3071699003|440099028|4302099013|3412199025|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?bTZRdjZ6WWE0UnNKa0YvcDc5QWNlc1AwejVKNWUzeWVHblFrVDh6WVEvdHN3?=
+ =?utf-8?B?VS9KL2V1T0p2L3pabUxmTnMxUFRJc3AwUGptRXZteTRCK2wwb25uaGZoOVFo?=
+ =?utf-8?B?Ris3ZHF0MmIvbmlpSGFtYmxWNVVYMEg3MEl1dDI2ZmhyU0lVeS9Uam4xRTR6?=
+ =?utf-8?B?Y2w1cEJTMGJ2a2Q5VndoRGRDd29neGZLYkw2dTlDSytwL2ZQWVROVnkrYWhh?=
+ =?utf-8?B?U25RSzlOci9uZzJyZVM0UlFKVGdleTRxUXpDeEdnZ1N2aVVybjlPWGdWODNo?=
+ =?utf-8?B?Q2xmZ2Yrb0NQT1R4WDdxVjE3dTEwOGJxNkF5S1dLNy9rODVKdzFoV2JITWUy?=
+ =?utf-8?B?VzF5aWpqUXlpanRJSTBUaTJRQWY2YlB4RHd3R1JLMkxwSzBQVC9oSnIvT2Zi?=
+ =?utf-8?B?TGZuMmtVNkc2c21uTDNVRTVoek9sOFF0a1lxaGppczVnRDhMWFNzdVNPOFBu?=
+ =?utf-8?B?SWhNN2RCSnFjS2NrMzFpTlF5MkdMbVJyT0V4d0todVRJaHBwTSs0UWlDcWx0?=
+ =?utf-8?B?NlJFMmx3WDB4TTYxSHBZMnpMREIxbFV0cUlMWFhHaHVINFc2VnE2RWJEMmdD?=
+ =?utf-8?B?M2h5Y2VWdEhzS1dsYzhMazJ5Y0JhaE8yTC8yOXVscWNNS3J3SURVMGZDVzNU?=
+ =?utf-8?B?R2xuQlNlWFBZTG9QZjlXREJ3Y25WVEFFb1FPbGNXK01hWnJaNm8zVWdIKzgv?=
+ =?utf-8?B?c1NuVzBnbTVPTzdyWEZNdzdpcG5YTmYvZlVBcmRDR3UrcGNJM1dIeExhSm4v?=
+ =?utf-8?B?MlFnQ3BjamQ1MUN0R0VWYmZNOTZTMVVLYzNaMTN4bkFjVFR5N2x6N2JuajRY?=
+ =?utf-8?B?VWZGTDlrNUhSNWplMlZkWmIzMEtJOEtSQVZhbXA2TFJvT0dRZDFvSnZvb2pH?=
+ =?utf-8?B?TFVpQnZibjNNYVF6ck84VWNoODBxRGdWS3IwcVp2RnNKT1I3STUzR3hHQlln?=
+ =?utf-8?B?aUZmS2tPTjRWSzFnN0VORUdlQ3pUMFpzQ2Z1VDU0RmFtNHRSN20zU2FXd2hO?=
+ =?utf-8?B?c2g3NVFBaS9DUEgwUVJxWThlVkRhV2RWeVUxVEhXbzRSTHM3Z09USzdQOVAz?=
+ =?utf-8?B?c0liMFlDTjNWRktDaGtXci9KblVsKzFnbS96eFpQYTZSUkNTVWdjNVlXNnRJ?=
+ =?utf-8?B?Q292NEpRY1FwdVA2cmVXUW9SeFFyK1k3WHV4ZXAvNDhjN1hKcTMyZzNwK0t5?=
+ =?utf-8?B?SVVqWEc4RGRoMDJZSVJHZ1I1Y3owd3FOMzJEbmZZMWcwaHVSZUNpcGVVWHkz?=
+ =?utf-8?B?dnpzS1l5b0FmejJrUEJqSWx6M2cyVS9SWVlSZW13L3BaUjlNK1lOTThEMExT?=
+ =?utf-8?B?bTc5cFFISTJqTmMyNHpUQUhDZ3RpUTRpMEd4QUQ4TTBMaENlWjZhSHBLRkQ1?=
+ =?utf-8?B?VEtoanhkUWFXNGpnV0ZqMS9YSHZKdkEwRHhScVMvQkpXaWg1TlhQNUExMjZS?=
+ =?utf-8?B?MWhSKzZpWE96TW9jVzg4MVlSdXljVmhaWDNLOXluR0xRU25QZVRlY2tXYmho?=
+ =?utf-8?B?VlFZSWJLakJCd3gyWmNjamxvOStSbnNZSXpBbUQvRFZFRGtWVmttZTdNQTVY?=
+ =?utf-8?B?RW5xUUhXUFBjV25rTVo4WXdyK3FxWTM1SkZZTUhsZFBHb29DQ3VlK21NNzFu?=
+ =?utf-8?Q?pr2Q6uKiilz1MrE20uGfXIokqrmKy0GBXqedEuxLwBdQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TE9oUGc5dUpWeDNQN3R3TGVqb0J3S2NaOUVSamdRY0VUOVhkM2VjZVgwYU5L?=
+ =?utf-8?B?d2JnUHZQczEvUEdHTFpRZERoZENQNTFmcUgxQXUwNkhXaGhyb1U5OWovSlRs?=
+ =?utf-8?B?bDdwSjFKMkx3c2ZqWEJydXpxS3FodjJEYnEwOHFUR2c4MjJhSHhHS1IxWmlz?=
+ =?utf-8?B?bkZYcy9NbWFzSTFXY3RDazdLMFJYSkJQNzlGLzk0Rk9jdit5ZkU0ak5Cd1di?=
+ =?utf-8?B?MVc3NGpmS1NkOVlEKzNHODI3dXJTQWRRMWZtWG53MmtWOHJrd2d6SmJqZWFr?=
+ =?utf-8?B?aGRHZkQvL25LZ3hCcjBXL0NuVXRySkdaK1VHZVdlcEZFSlpkUkc3RVFhV1Z5?=
+ =?utf-8?B?dWYxbDdHSlNPRzRUWjl0TldOb0Q2bGQ3VUp6ZC9kVWJWZlZXcGtjclpsdUpZ?=
+ =?utf-8?B?ZGh5WUpnSWpnd0FHRDR5Y2VRWmpISmI2ei90eTkzclg1V1dZVC9YS3hSenlQ?=
+ =?utf-8?B?YU5uTHB4MnNsY3pDeHAzYjBQUzhqRDF5ZnNCcnRLUnFFWjdibHJkd3BRbTg5?=
+ =?utf-8?B?c050cE84OWJFQXptUEV4RTBVclBYamlsK2hhS1hySXkxdVVYU21XaWVvbDRE?=
+ =?utf-8?B?QTNBdzFZanJ5TEdmclBHTEtuVjB5NnNLRjlZZWFGalBXd0UwNEhHckxuZXM1?=
+ =?utf-8?B?clNwcy82UmZNZkxZb203Mm5CdkdaL2pORkNKcHFCMEZTWFVnQVhRMzJSeFZk?=
+ =?utf-8?B?Q2EvS2lodi8zRmpyYllvdytZVElHYktxcXFCdkJFY1MzNUp6WUNJTExLOHBW?=
+ =?utf-8?B?WEdPbGhIUWZjbi9Qd2tVbWF0clJmazJicWNJT2pONFk4VGhURS9IckFVSmtM?=
+ =?utf-8?B?dnFhbUFtUHVIQjBnZ3hleFZKWngyZFIrbDhUQ0pQTmNvRy84YVF1Ry9raEV3?=
+ =?utf-8?B?elRoTmZtWE04bm96emRtSVlSRXdqeDhaRE8xN2FCZk0zODh5eDNxSGkvaEJm?=
+ =?utf-8?B?eHNFV1grb0RDTyt1ckgzOWRpUWRTR0piWnRTZCtra1ZrcU00U0VYdVV1UWV6?=
+ =?utf-8?B?bFFaNFdvVkZYZFB1UThWWklSc21paEZmajRiWEhTY0wrWmMxTWF2ZHdrTnNU?=
+ =?utf-8?B?bExlMHVGWFQrVGM1c1JhWkVvUGZ4VlFIQXloRlNvV1B5ZnBVL01wM2JnSmZG?=
+ =?utf-8?B?aVBsb3hTQjNOM1JEWTZZOU5YbGlQWGZDU0k1UlI4ZnQwd1dXWHRYT1ZQWURS?=
+ =?utf-8?B?T09KL2VVQXZsYXNZLzBhWFVHMTRQL3l1WXJsVkJoY0xjTyttY1owc2NTK3Ax?=
+ =?utf-8?B?SEczWEpRRzlzRVp4UlRsV1FzdWllV2tZdXcvMzBQQU5mZ0lLdHVyYTVGcy9m?=
+ =?utf-8?B?T0hJVGJHVTZUVmxtbzRTODJOTUY2SXk4WWQxQzA0M2Ewd09RNkpCS2ppRUUw?=
+ =?utf-8?B?UDdYRDBVWnQyQ3g3ZTl1c1JBajZ4UlBMMUVPMzRNSnhDQlZ1ZkdvWXA2ZXJK?=
+ =?utf-8?B?TWh1MHhxTXVTMGFXWGRmRE5ENWwxMmJqK2ptdytNMWFzWld5NkVoMVhpUDRp?=
+ =?utf-8?B?TWdiYVloMHdIdWNTT29BUXZpaVl3QjcrcXJOeXYxMjBDcDZyL2M0VFVHYnFI?=
+ =?utf-8?B?a0w2L2NPOU5SeFBVQ09rVnl2YlpLbzRXUEQvaUZZM283RFBDeXhtT3hOZ2hH?=
+ =?utf-8?B?WktyL1Z4dEhvczdWM0RDdzcrdnk2SVJ4N1dYRjh6VzJwdEQvdVhYN3FYa2VV?=
+ =?utf-8?B?M3FYVEZXd1hubWxJUjBRUGhKM2p0WFJ6aERkTXE0Yzh6WDdNSmQ0eWt6Myt6?=
+ =?utf-8?B?anQwc2N3N2ZRQzJBTDBVbzdRcGpJRkRhMHNkWGdScHh6NGwxczZDcVpRUXla?=
+ =?utf-8?B?akFqY0hIK2krL2p3dmdSK3Azb1hWZk9DSXRFRXYwWCt6cHREcnpYQ2NoTkZ4?=
+ =?utf-8?B?Mk12WVExR3huaCtvQWJkeEsxSjQ5Y1d6RG9OTFhlUUhGc1E9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 457d9ee3-7b74-4cc4-3958-08df5e5af521
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 05:34:46.9432
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB18465
 
-From: Yi Lu <amatri@whu.edu.cn>
+> If dma_alloc_coherent() fails, the buffer is freed but not the
+> reference which is acquired before calling dma_alloc_coherent().
+> Fix by calling put_device in the error path.
+>
+> Fixes: 1b6370463e88 ("virtio_console: Add support for remoteproc serial")
+> Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
+Should we Cc stable as well?
 
-In rxrpc_recvmsg(), a non-MSG_PEEK reader first unlinks the front call
-from rx->recvmsg_q under rx->recvmsg_lock and only afterwards attempts
-to acquire call->user_mutex. If call->user_mutex is contended (for
-instance by a concurrent sendmsg()) and MSG_DONTWAIT is set or
-mutex_lock_interruptible() is interrupted by a signal, execution jumps
-to error_requeue_call without notifying socket waiters.
-
-This loses wakeups in two ways:
-
-1. While a non-MSG_PEEK reader has temporarily removed the call from
-   rx->recvmsg_q before error_requeue_call puts it back, a concurrent
-   rxrpc_poll() or another rxrpc_recvmsg() thread checking
-   list_empty(&rx->recvmsg_q) after prepare_to_wait_exclusive()
-   (neither of which holds lock_sock()) can observe an empty queue and
-   go to sleep.
-2. rxrpc_recvmsg() sleeps via prepare_to_wait_exclusive(), so
-   sk_data_ready() wakes only a single waiter. If that waiter (with or
-   without MSG_PEEK) blocks on mutex_lock_interruptible() for
-   call->user_mutex and is interrupted by a signal, any remaining
-   exclusive waiter stays asleep even though unread data remains queued
-   on rx->recvmsg_q.
-
-Keep the call on rx->recvmsg_q by taking a call reference until
-call->user_mutex has been acquired, and only unlink it afterwards when
-MSG_PEEK is not set. Consequently:
-
-- A failed MSG_DONTWAIT mutex_trylock() never removes the call from
-  rx->recvmsg_q and never consumes an exclusive wakeup, so it drops the
-  temporary reference without calling sk_data_ready(), avoiding an
-  EPOLLET or FASYNC busy-spin while call->user_mutex remains held.
-- When a blocking reader (including MSG_PEEK) is interrupted in
-  mutex_lock_interruptible(), forward the wakeup via sk_data_ready()
-  after releasing the socket lock if rx->recvmsg_q or rx->recvmsg_oobq
-  is still non-empty.
-
-Discovered by our static concurrency analysis tool and manual code
-inspection of rxrpc_recvmsg(), rxrpc_poll(), and rxrpc_notify_socket().
-Dynamically reproduced and verified in a QEMU/KVM VM (CONFIG_AF_RXRPC=y,
-CONFIG_USERFAULTFD=y) with user-space AF_RXRPC loopback tests covering
-interrupted non-MSG_PEEK and MSG_PEEK exclusive waiters as well as
-EPOLLET + MSG_DONTWAIT under call->user_mutex contention.
-
-Fixes: 540b1c48c37a ("rxrpc: Fix deadlock between call creation and sendmsg/recvmsg")
-Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
----
-v1: https://lore.kernel.org/r/20261216043618.1511-1-cod2643377464@163.com
-Changes in v2:
-- Defer unlinking the call from rx->recvmsg_q until after
-  call->user_mutex is acquired so MSG_DONTWAIT contention neither
-  creates a transient empty-queue window nor triggers an EPOLLET/FASYNC
-  spin via sk_data_ready().
-- Forward the exclusive wakeup when a blocking MSG_PEEK reader is
-  interrupted in mutex_lock_interruptible() as well.
-- Drop the extra Fixes: 2c28769a51de tag and include the discovery and
-  runtime QEMU reproduction details in the commit message.
- net/rxrpc/recvmsg.c | 63 ++++++++++++++++++++++-----------------------
- 1 file changed, 31 insertions(+), 32 deletions(-)
-
-diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-index 0c960f1..cbc1f8a 100644
---- a/net/rxrpc/recvmsg.c
-+++ b/net/rxrpc/recvmsg.c
-@@ -474,10 +474,10 @@ try_again:
- 		goto error_trace;
- 	}
- 
--	/* Find the next call and dequeue it if we're not just peeking.  If we
--	 * do dequeue it, that comes with a ref that we will need to release.
--	 * We also want to weed out calls that got requeued whilst we were
--	 * shovelling data out.
-+	/* Pin the front call on rx->recvmsg_q and leave it queued until we
-+	 * hold call->user_mutex, so a failed trylock/wait never transiently
-+	 * hides the call from poll() or other readers.  We also want to weed
-+	 * out calls that got requeued whilst we were shovelling data out.
- 	 */
- 	spin_lock_irq(&rx->recvmsg_lock);
- 	l = rx->recvmsg_q.next;
-@@ -504,27 +504,37 @@ try_again:
- 		rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 		goto try_again;
- 	}
--	if (!(flags & MSG_PEEK))
--		list_del_init(&call->recvmsg_link);
--	else
--		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
-+	rxrpc_get_call(call, rxrpc_call_get_recvmsg);
- 	spin_unlock_irq(&rx->recvmsg_lock);
- 
- 	call_debug_id = call->debug_id;
--	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
- 
- 	/* We're going to drop the socket lock, so we need to lock the call
- 	 * against interference by sendmsg.
- 	 */
- 	if (!mutex_trylock(&call->user_mutex)) {
- 		ret = -EWOULDBLOCK;
--		if (flags & MSG_DONTWAIT)
--			goto error_requeue_call;
-+		if (flags & MSG_DONTWAIT) {
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
-+			goto error_no_call;
-+		}
- 		ret = -ERESTARTSYS;
--		if (mutex_lock_interruptible(&call->user_mutex) < 0)
--			goto error_requeue_call;
-+		if (mutex_lock_interruptible(&call->user_mutex) < 0) {
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+			goto error_wake_next;
-+		}
- 	}
- 
-+	if (!(flags & MSG_PEEK)) {
-+		spin_lock_irq(&rx->recvmsg_lock);
-+		if (!list_empty(&call->recvmsg_link)) {
-+			list_del_init(&call->recvmsg_link);
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+		}
-+		spin_unlock_irq(&rx->recvmsg_lock);
-+	}
-+	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
-+
- 	release_sock(&rx->sk);
- 
- 	if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-@@ -589,25 +599,14 @@ error_unlock_call:
- 	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
- 	return ret;
- 
--error_requeue_call:
--	if (!(flags & MSG_PEEK)) {
--		spin_lock_irq(&rx->recvmsg_lock);
--		if (list_empty(&call->recvmsg_link)) {
--			list_add(&call->recvmsg_link, &rx->recvmsg_q);
--			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
--			spin_unlock_irq(&rx->recvmsg_lock);
--		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
--		} else {
--			list_move(&call->recvmsg_link, &rx->recvmsg_q);
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_move);
--		}
--		trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_requeue, 0);
--	} else {
--		rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
--	}
-+error_wake_next:
-+	release_sock(&rx->sk);
-+	if ((!list_empty(&rx->recvmsg_q) ||
-+	     !skb_queue_empty_lockless(&rx->recvmsg_oobq)) &&
-+	    !sock_flag(&rx->sk, SOCK_DEAD))
-+		rx->sk.sk_data_ready(&rx->sk);
-+	goto error_trace;
-+
- error_no_call:
- 	release_sock(&rx->sk);
- error_trace:
--- 
-2.43.0
-
+Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> ---
+> Changes in v2:
+> - Add Fixes tag
+> - Cc Michael S. Tsirkin, as this may go through the virtio tree
+> - Rebase on next-20261218
+> - Link to v1: https://lore.kernel.org/all/awbGObIpMjR21JSC@michalis-linux=
+/
+>
+>  drivers/char/virtio_console.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.=
+c
+> index d81d18feaf7c..605fb9393928 100644
+> --- a/drivers/char/virtio_console.c
+> +++ b/drivers/char/virtio_console.c
+> @@ -451,18 +451,22 @@ static struct port_buffer *alloc_buf(struct virtio_=
+device *vdev, size_t buf_size
+>  		/* Increase device refcnt to avoid freeing it */
+>  		get_device(buf->dev);
+>  		buf->buf =3D dma_alloc_coherent(buf->dev, buf_size, &buf->dma, gfp);
+> +		if (!buf->buf)
+> +			goto free_buf_and_put_dev;
+>  	} else {
+>  		buf->dev =3D NULL;
+>  		buf->buf =3D kmalloc(buf_size, gfp);
+> +		if (!buf->buf)
+> +			goto free_buf;
+>  	}
+>=20
+> -	if (!buf->buf)
+> -		goto free_buf;
+>  	buf->len =3D 0;
+>  	buf->offset =3D 0;
+>  	buf->size =3D buf_size;
+>  	return buf;
+>=20
+> +free_buf_and_put_dev:
+> +	put_device(buf->dev);
+>  free_buf:
+>  	kfree(buf);
+>  fail:
+>
+> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+> --
+> 2.43.0
+>
+>
