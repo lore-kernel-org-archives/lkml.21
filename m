@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.135
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797732402;
-	b=pk16QXcwI47BejxI0BCyiIbG0iUHeKsl4P0Xt1oXpG7Hpws/6dsWPNU+UyFVlSXH5VLe
-	 O86wKTmkTRdAaNtF3ArTdh/guLmr5RTpvSej2Q1j21gLwSQBRyhtn2GdbqZJklbmwrCjN
-	 bqf46lkOzNPVyUDOiWn5fzKLsp9sLkaHbNJBq5VBYu4DW0ebRbmppHXnaB5Dum3xniJGv
-	 OxqZzEKTivxLpV/xSj71yirDihbDPE4stdLpn3G8X+zyda6Me2yMkHGnafVSkEN+u/F0W
-	 CfGHl/72mG1onjjI1P9Z+U496lvASe45V65UQzbcS7JmVLCANPLma2XcZAlSo30QpOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732402;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797732513;
+	b=P3nfBxGP/Ag7fcDLzkWAJVvvZ+AoOiLJbbBpXsW//TJJn/UzU0FCDJtly72UiEL2xCOY
+	 SOfkbudg84k3RR3j8DP51R47e1MZW+/JbdXwhig0PoeGDPa7eG2DZ8sbd/UXxaj1pqXwh
+	 u4RPeOk7mMRSKByAmTZvOr8nQALBpsyfQD97P022JM5Rexfzf/MAA9etyNY01MXcVxEXs
+	 u4yONPW89eUtMmG0JNdhBAZWtDgmcqwdPN1xZjTSPMBgNyS4rhBMJV4QtwRZJCCWyvhH/
+	 auj1w/yVf8coi2wpda0iu0VBMVA2+e4t6gqODNOl0vUonM5juK/htQ2NsRshCIA+5iA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797732513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=N3kpopc1dE7rxBTB2/jvk9Zbf5Gdp0Q3GHYyTWtRBJw=;
-	b=cm1lkgr77EQefEnE5/gS2ktzz5Ev2sVYMZP7N8mMPC0OCSctMn1fU0tE37yNTPRP7bcO
-	 NmgH7/RhR/yq/ngIstktSKNBscMtoznBsyZ+W97Rc+ecQQELq4TliSRvhxzKAeSRk0h26
-	 iK5aDCH+cTKkZHa8eIESIFY0on9lRyVLNhEmbbl8uzBzPWtVvh3iKVC/WLWfna28W3vNG
-	 U0MfMXqKCNZXYypMDjsM0fBhRLrgnbwybNINgE4iR5TGgZ+FHyLRegSU23BiOmSBvFiOq
-	 NRlOx90FsUkpzddSF2JXndW6gfqNobxFDt3gv/509LHOuffX/dhEg0BmRtLbMS2dLtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZMSBTR6;
-	arc=fail smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qFqLLXxnFCqEQm2NY/LO8ciPe30SFsRD0bAiTJ4pqIw=;
+	b=pTsC98aSM/Ed3U0DNyMGXu27zyNi76pcdKMGrHSmW/R2uy9TYN3XfvMGugQ928Q4Rk06
+	 Gsz03+aGjW/QW0Jty1/N22+h36AkRq8sz5HhEG2qwfqaLKylKiMfsFzAX+p7Gz6xX7YDm
+	 wvyrQPbhQfRKg49LCKVdRVHRy9mRLhnKv3nIXbh/SAQlsf988WTJzMtQkEHhCSCv9bOwA
+	 gcM8eg/AeTgC3GwrySw5wEr9/ia2sQH1TQJSLUx65nZrBJx91rYP072QwyJ7JR/1taP8s
+	 8jEvuBVmxKVZUPvqcBjtRDocvUwkkD1Ne/5Fs9zixDY3sLvJuBlYf3GdG/RR91McRKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="dHpws/m8";
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46879606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 02:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46879606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED8C606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 02:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED8C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZMSBTR6
-Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b7f2d4fe24so7303377b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:06:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797732401; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XG7DfgV8izOlEYFt+QxWp/m20nPb17jRzpSMbdGlOnAq2tR9q5yYOsKUx3PqeUyKvV
-         dLTmm1RHmBSLWnLtABoE7PTHhHpLo+ZhfMIURldZ1Ty/JDU4VTWnbkgp/M4vRzc5jpjP
-         FXZdkUlPRIL7K4lwpO2aTIbpg/rcAQC6mgTd0zFOKzSBX3Y7U2wicgOnBdgacpiPqQU3
-         df1IuoeOP0Nkh3U9hU0eTrBv+oYwCIyOCEIeO6dKU8YNXamtw3yWAidRo5nmGhdWcFPr
-         06vGHOFcmI2aYOyfVNNqvRPtC6ZpwrNscJvPwXCfrLLGKQu00vlSQkZ89y9YFKLxk5P9
-         L+FQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=N3kpopc1dE7rxBTB2/jvk9Zbf5Gdp0Q3GHYyTWtRBJw=;
-        fh=a4xsyTG/t+4+geZMlI4g6zRgrQp3x0oMZgV/MMmuxb8=;
-        b=Zxa7IsDFrEzVBBm6tuoiKMfBbBlMWVtsOQoq+q+E7+/heNs13vLlbVKRu0Fr+r9cgs
-         7V/1meEEz8DeS4oV4BnzqgrAjc3kXQ8/8s72L5zRj95wMf3I2jjeG6AeYs7NvSfjbxDM
-         k6slpOhvOCYzWn5Bg3Wcdqa1/vFsrDPr/vy7mUZMHosAV5C8a+flOy3dw0Pgmgb1N/BJ
-         cpKonNffgTvEwak1f4k9aGFbi/Ngb+qHe31Cns4LwNPySI7qkW9A2cdiaE6DB+ckHZiU
-         JZVgNljmL92O9lmakhXPtwJMwSXxz/bv3nJHcMreRxRB/ORbpY14ewMe+QPzucSdgMU4
-         hQtg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dHpws/m8
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9308eafb465so893087385a.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:08:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797732401; x=1798337201; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N3kpopc1dE7rxBTB2/jvk9Zbf5Gdp0Q3GHYyTWtRBJw=;
-        b=MZMSBTR6+vqCwF3ReQHfb92oN4yrQivaBaUx7O5GmD/zdJ96JgXUNGKS4GEsw96fYa
-         //4Hxb6+KEYy/GvqYHVpzAkrLHoFS6LwVBnv+vLH9tuakWAXHHtXmBWkcb2NAWoDWe2a
-         jgbFAoN3Ti8SFRrntM3EWIGwLiRM7I30Z5goeXUKEoGBu48K/tPWw0TQ130e0lOg7WNd
-         qFI7El5ojoF1w/qdqVuU+FszTKFrUmcPkvanwW+SoJESFmD9HzVmpn1T171A+jtxo2/+
-         1u7pofM9enMXTwrdjGzG3J1b5KH+gsDiw06CVGbyK+OcP9g+po7B6f/WuP7o4ULTtpaW
-         Z7xQ==
+        d=google.com; s=20260707; t=1797732511; x=1798337311; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qFqLLXxnFCqEQm2NY/LO8ciPe30SFsRD0bAiTJ4pqIw=;
+        b=dHpws/m8DvLRsmMEk4Z/qN/u22wGSj13eGiU+AMZzjhXLVXfPgmhDFf8y9QeyUtQvx
+         iQeeikGbbVGd+1xVtZCkoT43edvJF33YgUfcQate4RB0ItPG0EYC0tLPduGgd/QtgPHA
+         AFp0cYuihs5LzD5csHiLVw+z41v2g8qjzSmBGnDu96vhct95pfGIgSsBHmL6hU42/7eV
+         eiPZtKnCuOVY+k+U98k4f86qT+e0bSMtEiye64hJHXp8NAN4Jz9R4uAJZ/ciI3SyQEdY
+         /O/tDn+llNTCmd7l242fbAxccjHYq3153XTtul8jGA889tv+70AWON7+/VD/AhuyhHnZ
+         7PiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797732401; x=1798337201;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797732511; x=1798337311;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N3kpopc1dE7rxBTB2/jvk9Zbf5Gdp0Q3GHYyTWtRBJw=;
-        b=Mir74fcuPgxia2wZxcF+3kTpRpyKmjHkLqZJAJHiy4EBko9fTZEAvptV32UEZmLjMT
-         YkU7caLQbqZq52VxcbSu/C0HZ18ycDo1QuIkMwDKpSjZQ63wfnVcuC2hAVvID6Gu0dCp
-         ysml1a5hl7IvnW4whQDGbpfpoooHRRDUniIgJIR4exqOJPRh2BRtxtVl2jpb7qvr0WIc
-         b0MDA4hxfvQdJ4EuVsngVkTqXEL66u2yp3xVTYrS/InuuVvIp7+5ZMR4VDg5CK7bxksx
-         jZUSlWvOTp/Mptl4oeZlLtKD+T3h0HdEOj3sOpb0+n0iJAVxiN7PlnFPoB5YVYkQNPlb
-         0aTA==
-X-Forwarded-Encrypted: i=1; AL+hErGP1k+JY4Hc+zp2/CSz99wWGVbCk0s/0DTFBhMVxmIU5Aj2wDu5nmxlbE/MNjNF3piM9u5TgqSiyZtSOJs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCCWxDU5PmzEscPlJ9s2RkpsRaJZO6/eGRXSbi5CaAxpilyON1
-	D+pc4xdCaJk3Qq5Z3KUytRukbUKXSOMDCNr1fOlkT2JLarPNFfHsVaNWWJfsFdwNQB5byK9sfn7
-	On+/cSQ4j1PcKZw2QH+jd3pjrcKlUz8Q=
-X-Gm-Gg: AZFdTZdNm6ie9dbh1wMcyGhgcRjYy0dyImt1r0Ln/FhKkeKtoYmrP8UvO6iVgb7ubmF
-	y/hDtd2DUndMVYg6uhNG86IZVtCGU+Gaayrn0al6tZGq0ch8rITx1hB8CQfi7LvUvX7jILvhsnG
-	53fVMZPM7Z63j2N4Dab01t+lXcFNZ1MYhaLYOF1WAQ2CyoVBRx+uVc4yHQXJjoXRwBj2pCwXDtS
-	xAbpQ1CikdiUQRmbGBfZ8r6ucOHiLX599vFimy9Xw4qEdg4OfD75YmYJsEuqkBRR+GIGDj/7bur
-	qQ30KA+AFNUYGCiKiiPXyzYVefBSA6IJ/Gm/j5+6UNTUWQE04lDiP9JTyFbXZ0NT/re9Dj79ETy
-	U8XseSFr4yFlZ4G62RQGlUmtKperP/TVWRg3hdRO5xGzA+58nVaNdfFN/19I=
-X-Received: by 2002:a05:690c:fca:b0:8b4:ddd4:d554 with SMTP id
- 00721157ae682-8b8e34252e6mr10010077b3.65.1797732401331; Sat, 19 Dec 2026
- 18:06:41 -0800 (PST)
+        bh=qFqLLXxnFCqEQm2NY/LO8ciPe30SFsRD0bAiTJ4pqIw=;
+        b=T8cuI0uDVbqxdcrM+u9ecs5rtKAWIsYVyXthbuwKEcpcLIlPw/GwjTvEZIueLQjgBH
+         IAF+W+X4UEANELGwptrPcStUhWaYy9A41n0b9ZHGGDU7rVKT3lCLks/snP1vMtmpHw4S
+         4yz1naUjokUhoX4Ys0OZCPSpRpgM8d6WbYE1EGASwUzjKDyPIks7YEyMMYjFfdwHeei2
+         2r4FjeznWIBjCqKpKzbR451XpxEnNNhoXIYWv2FKZh1+INQB5HGijU6XF+oIiXzXd4+q
+         XIMskuguf4rXCP2wZEnuhyf37utq3bHxpPikWXEwRQkklIBowPj1C7vNki6aFKqww7Yy
+         KtNg==
+X-Forwarded-Encrypted: i=1; AL+hErFkBAasNBQDFpPG+dKZkpECa1oIKormFk/BbPCY5LTMpkenxSZnS91qZqhdoGr7M0iHbMk1pjsDWu1hBdY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTRA44bZ+SnTxgBqcN6ghZON2y2+cZFWJCPRxuSb8AADyCILPY
+	g+AVjc2x8jQ+ASKrBPXYnqmFMGcNG/NmXiOmfig2J2o0Riqw5sxhA38P5MdlM1FgGc2FYIdNyiP
+	E8pKJOOsGTw==
+X-Received: from qknsg27.prod.google.com ([2002:a05:620a:935b:b0:949:b6e4:de0e])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:c42:b0:94d:713:da52
+ with SMTP id af79cd13be357-9520abf4d85mr485426985a.17.1797732511185; Sat, 19
+ Dec 2026 18:08:31 -0800 (PST)
+Date: Sat, 19 Dec 2026 21:08:30 -0500
+In-Reply-To: <20261217065700.3594950-1-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,41 +79,89 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261219083021.772558-1-l1za0.sec@gmail.com> <20261219210224.29d2b974@robin>
-In-Reply-To: <20261219210224.29d2b974@robin>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sun, 20 Dec 2026 10:06:29 +0800
-X-Gm-Features: Aa3M54qYTqk3d9WkLQ3qsMaIn4YqgAMH1kOfhL8xDI4HoLS7KM_9Ff82yOc4Q4I
-Message-ID: <CAAwbnpfLES-5DEo7=EkyOt9QO0kLy2RY9GwCB__+beTPbRwBGg@mail.gmail.com>
-Subject: Re: [PATCH] tracing: reject cross-instance named histograms with variables
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com, sh_def@163.com, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <20261217065700.3594950-1-wangxiaolei01@kaihong.com>
+Message-ID: <willemb.2585ae1eb5831@google.com>
+Subject: Re: [PATCH net-next] net: net_test: align frag_list member buffers in gso_test
+From: Willem de Bruijn <willemb@google.com>
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	almasrymina@google.com, josef@bacik.io, arnd@arndb.de, wang.zhan@smartx.com, 
+	nilayvaish@google.com, daniel@iogearbox.net, fw@strlen.de
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 20, 2026 at 10:02=E2=80=AFAM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Sat, 19 Dec 2026 16:30:21 +0800
-> l1za0.sec@gmail.com wrote:
->
-> > From: Haocheng Yu <l1za0.sec@gmail.com>
-> >
-> > Named histogram data with variables holds a reference to its trace
-> > array. Sharing it across instances can make instance removal release
-> > the final histogram under trace_types_lock and recursively acquire that
-> > lock in trace_array_put(). Reject cross-instance reuse when the shared
-> > histogram has variables or variable references.
->
-> You can stop fixing named histogram bugs. I'm deprecating it. It's too
-> complex and doesn't have any known users.
->
-> -- Steve
+Xiaolei Wang wrote:
+> where frag_size is the member's logical length.  The non-uniform layout
 
-Understood. Thanks for the clarification.
+Oddly truncated first sentence? Or continuation from the subject line.
+Please reword when respinning.
 
-Best regards,
-Haocheng, Yihe
+> uses 1 and 2 byte members, so build_skb() ends up with skb->end =3D=3D 1 =
+and
+> skb_shinfo() pointing at page + 1.  The skb_shared_info is then not
+> naturally aligned.
+>=20
+> That is normally harmless, since build_skb() only does a memset() and an
+> atomic_set() on it, both plain accesses.  But with SG enabled
+> skb_segment() clones such a frag_list member, and __skb_clone() does
+> atomic_inc(&skb_shinfo(skb)->dataref).  On arm64 the LSE atomic needs a
+> 4-byte aligned address:
+>=20
+>     Unable to handle kernel paging request at virtual address
+>     ESR =3D 0x96000021
+>     FSC =3D 0x21: alignment fault
+>     pc : __skb_clone+0x4f0/0x6e0
+>     Call trace:
+>      __skb_clone
+>      skb_clone
+>      skb_segment
+>      gso_test_func
+>=20
+> Request an aligned data area, keeping the logical length unchanged:
+
+Dangling colon after unchanged: text removed?
+
+> Tested on arm64 and qemu x86_64: all gso_test_func
+> cases pass, no oops on arm64.
+>=20
+> Fixes: 4688ecb1385f ("net: expand skb_segment unit test with frag_list co=
+verage")
+
+When respinning, keep in net-next and can then drop the Fixes tag, thanks.
+
+> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+> ---
+>  net/core/net_test.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index 80b41a2b6d7f..6985c110ef02 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
+> @@ -429,7 +429,7 @@ static void gso_test_func(struct kunit *test)
+>  				page =3D alloc_page(GFP_KERNEL);
+>  				KUNIT_ASSERT_NOT_NULL(test, page);
+>  				frag_skb =3D build_skb(page_address(page),
+> -						     frag_size + shinfo_size);
+> +						     SKB_DATA_ALIGN(frag_size) + shinfo_size);
+
+The head skb build_skb() call at line 391 has the exact same alignment bug:
+sizeof(hdr) is 9 (including NUL), so sizeof(hdr) + tcase->linear_len is 9,
+17, 1009, 1509, 2009, or 2010, leaving skb_shinfo(skb) misaligned on every
+head skb in gso_test_func().
+
+Please fix both in the same patch.
+
+Because both sites allocate a full page via alloc_page(GFP_KERNEL), passing
+PAGE_SIZE directly =E2=80=94 build_skb(page_address(page), PAGE_SIZE), matc=
+hing the
+other build_skb() calls in net/core/net_test.c =E2=80=94 aligns skb_shinfo(=
+) for both
+sites, reflects the real page allocation in truesize, and lets you remove t=
+he
+local shinfo_size variable. (Alternatively, use SKB_HEAD_ALIGN() at both
+sites.)
+
+pw-bot: cr
