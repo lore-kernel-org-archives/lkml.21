@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727631;
-	b=qGvgMw1jNnVTsXdHpmVNXxPTWwy9OPsOR6bmqLXGaqYlOnhqmmz+M8CUAmrrqEkf6Dhl
-	 qhIzZ1S+SqgstnFMagZkN7mXfhGMzp3vZcVFyxvyj4Rvt3w7084CT/PPvWkrM+J35T0KH
-	 sRBIIpqeUinJjpjevIi53CpSZ1bPLcB3F7F1pmvb5qvNd5wnG3GEa1/09kEpXCRXsloIj
-	 RGU7nfmM7grveLnq/QjHZ3ivXhG6+o60zW1DJT2kHVxIWAAvuF1RYT/Chy3KIkuInS7mv
-	 d9huGyYtWvRYR0XV1S9TJfeOBHG6BFHji6QYex1RquUugGG0a64Vrjkl+oXxeaFOeqA==
+	t=1797727636;
+	b=zMHf+meAdLQZjAXpxzSEx+ZAlPfmsiUXJoLhQI+pFr9ACmtt4WP9wmUoILdAFftlXTPy
+	 TMA36jgIav8whzq/4kiBMAtS5ZyW8heYQV5P/pBBm4NIGy9SC6/ng6qheCjaHXGVZT+6D
+	 5YDMzPrADikBgRyp5dF2lbNBWO41WFoxDQ6O9Nvl6Jjoav0HYxsxLScSdvigGvGreMuvj
+	 Rt24zLP6xLbCHiBbVp5lnCLdq62acrSQ2oSxdWUODsoZD4XJR+NvckQ7l331Rr39VnKJX
+	 d6mBrUsRSOCelAO8AwQDzyZOTmCu/gybJGDq864EDhbpGguhDGK18tp7X6Cl3S8zjDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727636;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Mn9QvUcAIycBDvAjkqJiqSnI1nHTu/7ZN0v5NdPSK+c=;
-	b=Oe2j3L6+jYrGbt7+MnKv4l1i0JG8DhE2nZ49sZaFQMxIYPzn2DJJ3VY8HFtV4xbjuOmQ
-	 oOZika12J8qrRWVpzjqtlxn0p2tERIMT8UgQRTf1bgvf7KgGGGwhoipaalMT8qwQhRYhQ
-	 fo2HhXLMOIpzfvqgjLsq3qJEHzx/7Ov7zB3Ffxb6NtgFaOww3hUoinAibWBkXk+4mdxx0
-	 eu1O7MmncO+wyo8UfXYly1HwiL0zaxGFNk8Vj+2sXb64bDuuyjkHj+3wR5PPf6a3Jokfe
-	 cnRsxW2Cz0Y66wahAJ6Yn80Nu1RKqVtd/9DW2r9mGfeblWiD1379rmI+ZpIvr4tlkWg==
+	bh=NWdrzhI8fZFELfi0scE7C4be/2lv12RoWt6QtH9hwvw=;
+	b=1JC1MBOIGcWiZhKgNXJCxsdonI8Iiwbw+ptKlMzmKQHR8ugtdFlW1w5QS8Ub2Ld9UHyJ
+	 1JnSAj4ybzRf+vr8FrIu4+/W+1bM80HQKLQLLLFHiS9gdg0LBuiI3l+9krKnjyc0K03kH
+	 ZMLLImdh2UOJvuvjrSOsnI/hTaqNBhH8d1clXRL8tRcJaxCtoXhRWtX50l5Lfflr3+ZZi
+	 J9rpKrrHRBwNNQxRsusVUBoaaTrOHtOlezUrtjvE3MBamNMUUEBSkCRGHfXveSGYc6VJ7
+	 azYD7yAQGGf/u7ZByeqDxY6UHqIQ5UU438FiokpTuVGwMmgsOIOKKKgBfCPjTrsVX6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY9GPg2z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5KkXlb+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699EF606A332;
-	Sun, 20 Dec 2026 00:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE03606A68B;
+	Sun, 20 Dec 2026 00:47:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY9GPg2z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 871671F000D9;
-	Sun, 20 Dec 2026 00:47:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5KkXlb+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1FA1F000DC;
+	Sun, 20 Dec 2026 00:47:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727631;
-	bh=Mn9QvUcAIycBDvAjkqJiqSnI1nHTu/7ZN0v5NdPSK+c=;
+	s=k20260515; t=1797727636;
+	bh=NWdrzhI8fZFELfi0scE7C4be/2lv12RoWt6QtH9hwvw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VY9GPg2zsdHsM/AzbtbVv+1zsYajjpmgXHlJgKMaAOEQuqDnrKKBcsHaJw3w7QPSr
-	 1GB67w/FoOe5yL1eSzQhqkQS3dWLeJ5EWcBu9wpqFXtgvzAIiFUd1Ed81dIw1DV+f3
-	 zH22UFAbnYxgdbDsz2KHZhO4TLN/GsBXXK7i3+WnyfQ1ZB0/LNU6QYM5QE3Ff8IDc0
-	 3JsQBXuJgyDxzzPQXf+mtUo4bpklQk5qgCX2doi1OCWU7CX46Vr1gCBgmSrqnd8wbr
-	 y9CMsO8qKYxSpnfBLy8UHKchET1vdbwpZSKcaVzBPjxrWJLseSza+ATEE9Crx143br
-	 BUC4fHWKlHLbg==
-Subject: Re: [PATCH net-next 2/6] gve: create and initialize mailbox queues
+	b=R5KkXlb+s2JzqfQYhlJvSKJ2aSnAlwJYLzyvwg40OPZMcpjOrJidkKqgAKhABiLHV
+	 jbi0eR5Dtil2bqbvmT+K4BkLhKdI5X7ilfmHa7vgGLbKBz6KuEL+Xj0Kcz9bmVZoPW
+	 UCf1JLP1Zt28pKTG0wcI4xXu9SGZyMgQwOalNjCJb7G7OaYg+KRo86w04BkDn4aOlq
+	 mnu5nnmyhRVhM1SI8bWkwx2RNNEulLx5NtmI6pdhlVOKovx671D2cM9X8Yzup6vs16
+	 nMWjRJ9JiTwIlTtozxmLoY0Vj3Ruwnr6eQkoVm5gfrt3lJUNV3gjT1dVpsp+ao/XG1
+	 LPOruOBBuPsYA==
+Subject: Re: [PATCH net-next 6/6] gve: set up a mailbox task to clean messages
+ from the mbx queue
 From: netdev-bot+sashiko@kernel.org
 To: hramamurthy@google.com
 Cc: netdev@vger.kernel.org, joshwash@google.com, andrew+netdev@lunn.ch,
@@ -48,10 +49,10 @@ Cc: netdev@vger.kernel.org, joshwash@google.com, andrew+netdev@lunn.ch,
  ziweixiao@google.com, willemb@google.com, jordanrhee@google.com,
  przemyslaw.kitszel@intel.com, maolson@google.com,
  linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:47:10 +0000
-Message-ID: <179772763010.3147.14822429917497923284@kernel.org>
-In-Reply-To: <20261217222336.3587200-3-hramamurthy@google.com>
-References: <20261217222336.3587200-3-hramamurthy@google.com>
+Date: Sun, 20 Dec 2026 00:47:15 +0000
+Message-ID: <179772763523.3147.10628624587913605472@kernel.org>
+In-Reply-To: <20261217222336.3587200-7-hramamurthy@google.com>
+References: <20261217222336.3587200-7-hramamurthy@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,264 +77,186 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] gve: coherent DMA leak in gve_mbx_teardown() on PCI disconnect
-- [Medium] gve: missing BAR0 length validation before mailbox MMIO
-  register accesses
+- [Medium] gve_probe() publishes priv to the mailbox poll task with a
+  plain WRITE_ONCE(mailbox->priv, priv), which has no release ordering.
+- [Low] The commit message describes only the new polling work item.
 
 --
 
+gve: set up a mailbox task to clean messages from the mbx queue
+
+This patch adds a delayed work item on a dedicated ordered workqueue. The
+work polls the mailbox RX ring every 1ms and cleans completed messages. It
+is enabled in gve_mbx_start() and disabled in gve_mbx_stop(), and
+gve_probe() and gve_remove() are adjusted so the work stops before priv
+goes away.
+
 > diff --git a/drivers/net/ethernet/google/gve/gve_mailbox.c b/drivers/net/ethernet/google/gve/gve_mailbox.c
-> --- /dev/null
+> index 4992dda93b26a..c8877d65d8cd2 100644
+> --- a/drivers/net/ethernet/google/gve/gve_mailbox.c
 > +++ b/drivers/net/ethernet/google/gve/gve_mailbox.c
-> @@ -0,0 +1,204 @@
-> +// SPDX-License-Identifier: GPL-2.0 OR MIT
-> +/* Google virtual Ethernet (gve) driver
-> + *
-> + * Copyright (C) 2026 Google LLC
-> + */
-> +
-> +#include <linux/etherdevice.h>
-> +#include <linux/iopoll.h>
-> +#include "gve.h"
-> +#include "gve_mailbox.h"
-> +
-> +static void gve_mbx_enable_queue(struct gve_mbx_queue *mbx_q, u32 tail)
-> +{
-> +	iowrite32(tail, &mbx_q->reg->queue_tail);
-> +	iowrite32(0, &mbx_q->reg->queue_head);
-> +	iowrite32(lower_32_bits(mbx_q->desc_ring.pa),
-> +		  &mbx_q->reg->base_addr_low);
-> +	iowrite32(upper_32_bits(mbx_q->desc_ring.pa),
-> +		  &mbx_q->reg->base_addr_high);
-> +
-> +	/* Enabling the queue must be the last write */
-> +	iowrite32((mbx_q->ring_size | GVE_MBX_Q_ENABLE_M),
-> +		  &mbx_q->reg->queue_len);
-> +}
-> +
-> +static int gve_mbx_alloc_desc_ring(struct gve_mailbox *mailbox,
-> +				   struct gve_mbx_queue *mbx_q,
-> +				   u32 reg_offset)
-> +{
-> +	struct gve_dma_mem *desc_ring = &mbx_q->desc_ring;
-> +	size_t size;
-> +
-> +	mbx_q->ring_size = GVE_MBX_RING_SIZE;
-> +	mbx_q->reg = mailbox->reg_bar0 + reg_offset;
-> +
-> +	size = GVE_MBX_RING_SIZE * sizeof(struct gve_mbx_desc);
-> +	desc_ring->va = dma_alloc_coherent(&mailbox->pdev->dev, size,
-> +					   &desc_ring->pa, GFP_KERNEL);
-> +	if (!desc_ring->va)
-> +		return -ENOMEM;
-> +
-> +	desc_ring->size = size;
-> +	return 0;
-> +}
-> +
-> +static void gve_mbx_free_desc_ring(struct gve_mailbox *mailbox,
-> +				   struct gve_mbx_queue *mbx_q)
-> +{
-> +	struct gve_dma_mem *desc_ring = &mbx_q->desc_ring;
-> +
-> +	dma_free_coherent(&mailbox->pdev->dev, desc_ring->size, desc_ring->va,
-> +			  desc_ring->pa);
-> +	desc_ring->size = 0;
-> +	desc_ring->va = NULL;
-> +	desc_ring->pa = 0;
-> +}
-> +
-> +static void gve_mbx_free_rings(struct gve_mailbox *mailbox)
-> +{
-> +	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_rx);
-> +	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_tx);
-> +}
-> +
-> +static void gve_mbx_reset_queue(struct gve_mbx_queue *mbx_q)
-> +{
-> +	memset(mbx_q->desc_ring.va, 0, mbx_q->desc_ring.size);
-> +	mbx_q->next_to_use = 0;
-> +	mbx_q->next_to_clean = 0;
-> +	mbx_q->next_to_post = 0;
-> +}
-> +
-> +static int gve_mbx_alloc_rings(struct gve_mailbox *mailbox)
-> +{
-> +	int err;
-> +
-> +	err = gve_mbx_alloc_desc_ring(mailbox, &mailbox->mbx_tx,
-> +				      GVE_PF_MBX_TX_BASE);
-> +	if (err)
-> +		return err;
-> +
-> +	err = gve_mbx_alloc_desc_ring(mailbox, &mailbox->mbx_rx,
-> +				      GVE_PF_MBX_RX_BASE);
-> +	if (err)
-> +		goto free_mbx_tx_desc_ring;
-> +
-> +	return 0;
-> +
-> +free_mbx_tx_desc_ring:
-> +	gve_mbx_free_desc_ring(mailbox, &mailbox->mbx_tx);
-> +	return err;
-> +}
-> +
-> +static bool gve_pf_reset_done(u32 status)
-> +{
-> +	return status != U32_MAX && (status & GVE_PF_MBX_RESET_COMPLETE);
-> +}
-> +
-> +/* HW reset of the entire device, which also stops the mailbox queues. */
-> +static int gve_pf_reset(struct pci_dev *pdev, void __iomem *reg_bar0)
-> +{
-> +	void __iomem *status_reg = reg_bar0 + GVE_PF_MBX_RESET_STATUS;
-> +	void __iomem *reset_reg = reg_bar0 + GVE_PF_MBX_RESET_CTRL;
-> +	u32 status;
-> +	int err;
-> +
-> +	iowrite32(ioread32(reset_reg) | GVE_PF_MBX_RESET_TRIGGER, reset_reg);
 
-[Severity: Medium]
-gve_probe() maps BAR0 with pci_iomap(pdev, GVE_REGISTER_BAR, 0), which
-only ioremaps pci_resource_len() bytes. The legacy struct gve_registers
-sits at offset 0, but the mailbox registers range from
-GVE_PF_MBX_RX_BASE (0x08400000) up to GVE_PF_MBX_RESET_CTRL
-(0x0840700C). BAR0 has to be at least 0x08407010 bytes long.
+[ ... ]
 
-Nothing in gve_probe() or gve_mbx_init() checks that. A device (or a
-misbehaving hypervisor) could advertise a smaller BAR0. In that case
-several accesses land past the end of the mapping:
-the read-modify-write of GVE_PF_MBX_RESET_CTRL here, the poll on
-GVE_PF_MBX_RESET_STATUS, and the queue register writes in
-gve_mbx_enable_queue(). They either oops or scribble over whatever
-else happens to be mapped there.
-
-This is unreachable today since gve_check_mailbox_mode() returns false,
-but it goes live once that helper keys off the new device ID. Could
-gve_mbx_init() verify that pci_resource_len(pdev, GVE_REGISTER_BAR)
-covers GVE_PF_MBX_RESET_CTRL + sizeof(u32) and fail the probe
-otherwise? libie's __libie_pci_map_mmio_region() does a similar check
-before touching its control queue registers.
-
-> +
-> +	err = readx_poll_timeout(ioread32, status_reg, status,
-> +				 gve_pf_reset_done(status),
-> +				 GVE_MBX_RESET_POLL_US,
-> +				 GVE_MBX_RESET_TIMEOUT_US);
-> +	if (err)
-> +		dev_warn(&pdev->dev, "Device reset timeout!\n");
-> +
-> +	return err;
-> +}
-> +
-> +/**
-> + * gve_mbx_stop - stop the mailbox and reset the device
-> + * @mailbox: mailbox to stop
-> + *
-> + * Resets the device so that it no longer accesses the rings. Safe to call
-> + * on an already stopped mailbox.
-> + *
-> + * Return: 0, or the error from the device reset.
-> + */
-> +int gve_mbx_stop(struct gve_mailbox *mailbox)
+> @@ -386,6 +389,17 @@ static void __maybe_unused gve_mbx_clean_rx_ring(struct gve_mailbox *mailbox)
+>  	gve_mbx_post_rx_bufs(mailbox);
+>  }
+>  
+> +static void gve_mbx_task(struct work_struct *work)
 > +{
-> +	return gve_pf_reset(mailbox->pdev, mailbox->reg_bar0);
-> +}
+> +	struct gve_mailbox *mailbox = container_of(work, struct gve_mailbox,
+> +						   task.work);
 > +
-> +/**
-> + * gve_mbx_start - bring the mailbox up after gve_mbx_stop()
-> + * @mailbox: mailbox to start
-> + *
-> + * Re-initializes the existing rings and enables the queues. Must only
-> + * be called on a stopped mailbox.
-> + *
-> + * Return: 0.
-> + */
-> +int gve_mbx_start(struct gve_mailbox *mailbox)
-> +{
-> +	gve_mbx_reset_queue(&mailbox->mbx_tx);
-> +	gve_mbx_reset_queue(&mailbox->mbx_rx);
+> +	gve_mbx_clean_rx_ring(mailbox);
 > +
-> +	gve_mbx_enable_queue(&mailbox->mbx_tx, 0);
-> +	return 0;
-> +}
-> +
-> +/**
-> + * gve_mbx_init - initialize a mailbox in caller-provided zeroed memory
-> + * @mailbox: zeroed mailbox memory
-> + * @pdev: PCI device the mailbox belongs to
-> + * @reg_bar0: mapped register BAR of @pdev
-> + *
-> + * Allocates the descriptor rings for the lifetime of the mailbox, resets
-> + * the device and brings the mailbox up.
-> + *
-> + * Return: 0 on success, negative errno on failure.
-> + */
-> +int gve_mbx_init(struct gve_mailbox *mailbox, struct pci_dev *pdev,
-> +		 void __iomem *reg_bar0)
-> +{
-> +	int err;
-> +
-> +	mailbox->pdev = pdev;
-> +	mailbox->reg_bar0 = reg_bar0;
-> +
-> +	err = gve_mbx_alloc_rings(mailbox);
-> +	if (err) {
-> +		dev_err(&pdev->dev, "Failed to alloc mailbox queues\n");
-> +		return err;
-> +	}
-> +
-> +	/* The device must be reset before the mailbox is started */
-> +	err = gve_pf_reset(pdev, reg_bar0);
-> +	if (err)
-> +		goto free_rings;
-> +
-> +	err = gve_mbx_start(mailbox);
-> +	if (err)
-> +		goto free_rings;
-> +
-> +	return 0;
-> +
-> +free_rings:
-> +	gve_mbx_free_rings(mailbox);
-> +	return err;
-> +}
-> +
-> +/**
-> + * gve_mbx_teardown - stop the mailbox and free ring memory
-> + * @mailbox: mailbox to tear down
-> + *
-> + * The caller frees the gve_mailbox memory. Must be called once per
-> + * successful gve_mbx_init().
-> + */
-> +void gve_mbx_teardown(struct gve_mailbox *mailbox)
-> +{
-> +	if (WARN_ON(gve_mbx_stop(mailbox)))
-> +		return;
-> +
-> +	gve_mbx_free_rings(mailbox);
+> +	queue_delayed_work(mailbox->wq, &mailbox->task,
+> +			   msecs_to_jiffies(1));
 > +}
 
 [Severity: Medium]
-If the device has been surprise-removed or the link is down when we get
-here, every MMIO read returns all-ones. gve_pf_reset_done() treats
-U32_MAX as not done, so gve_pf_reset() sits in readx_poll_timeout() for
-the full GVE_MBX_RESET_TIMEOUT_US (10 seconds) and returns -ETIMEDOUT.
-gve_mbx_teardown() then hits the WARN_ON() and returns without calling
-gve_mbx_free_rings().
+This work item now runs on another CPU from gve_mbx_init() onward, which
+is before gve_probe() publishes priv. Is the publication in gve_probe()
+ordered strongly enough for this new reader?
 
-Both callers, gve_remove() and the abort_with_mailbox unwind in
-gve_probe(), go straight on to kfree(mailbox). That loses the va/pa of
-the mbx_tx and mbx_rx coherent rings for good, and the device is
-unbound with DMA allocations still attached to it. CONFIG_DMA_API_DEBUG
-will complain about pending allocations on unbind.
+gve_probe() initializes priv and then publishes it with a plain
+WRITE_ONCE():
 
-Leaking on a live device that failed to reset makes sense to avoid DMA
-use-after-free, but a device that is no longer present cannot DMA into
-the rings. Would it make sense to check pci_device_is_present() when
-gve_mbx_stop() fails and free the rings in that case? Checking it up
-front in gve_pf_reset() would also avoid the WARN splat and the 10
-second stall on an ordinary hot-unplug.
+	priv->gve_wq = alloc_ordered_workqueue("gve", 0);
+	...
+	INIT_WORK(&priv->service_task, gve_service_task);
+	INIT_WORK(&priv->stats_report_task, gve_stats_report_task);
+	spin_lock_init(&priv->stats_lock);
+
+	if (mailbox) {
+		priv->mailbox = mailbox;
+		WRITE_ONCE(mailbox->priv, priv);
+	}
+
+The task reaches priv like this:
+
+gve_mbx_task()
+  gve_mbx_clean_rx_ring()
+    gve_mbx_process_err_resp()
+      gve_schedule_reset(priv)
+        queue_work(priv->gve_wq, &priv->service_task)
+
+where gve_mbx_process_err_resp() does:
+
+	priv = READ_ONCE(mailbox->priv);
+	if (retval == GVE_MBX_STATUS_UNAVAILABLE_ERROR && priv &&
+	    !gve_get_reset_in_progress(priv))
+		gve_schedule_reset(priv);
+
+WRITE_ONCE() has no release semantics. On a weakly ordered CPU such as
+arm64, the task could see a non-NULL priv while priv->gve_wq still holds
+the zero from alloc_etherdev_mqs(), or before service_task has been
+initialized. In that case, would queue_work() be handed a NULL workqueue
+or an uninitialized work item?
+
+On the reader side, READ_ONCE() plus the address dependency on priv
+should be enough. Would the writer in gve_probe() need
+smp_store_release(&mailbox->priv, priv) instead of WRITE_ONCE()?
+
+The earlier commit "gve: add logic to receive mbx messages" initializes
+gve_wq and service_task before setting mailbox->priv so that a mailbox
+error can schedule a reset. On another CPU, WRITE_ONCE() alone does not
+guarantee that ordering.
+
+Before this patch gve_mbx_clean_rx_ring() was __maybe_unused and had no
+callers, so this is the first reader that can run concurrently with
+probe. The window requires the device to post an unsolicited
+GVE_MBX_STATUS_UNAVAILABLE_ERROR descriptor during that part of probe.
+
+[ ... ]
+
+> @@ -632,7 +671,12 @@ int gve_mbx_init(struct gve_mailbox *mailbox, struct pci_dev *pdev,
+>   */
+>  void gve_mbx_teardown(struct gve_mailbox *mailbox)
+>  {
+> -	if (WARN_ON(gve_mbx_stop(mailbox)))
+> +	int err = gve_mbx_stop(mailbox);
+> +
+> +	destroy_workqueue(mailbox->wq);
+> +
+> +	/* If reset failed, leak ring memory to avoid DMA use-after-free */
+> +	if (err)
+>  		return;
+>  
+>  	gve_mbx_free_rings(mailbox);
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+> index f8acab25f8728..d524634b389dd 100644
+> --- a/drivers/net/ethernet/google/gve/gve_main.c
+> +++ b/drivers/net/ethernet/google/gve/gve_main.c
+> @@ -3143,6 +3143,9 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  	if (mailbox)
+>  		WRITE_ONCE(mailbox->priv, NULL);
+>  	disable_work_sync(&priv->service_task);
+> +	/* Stop the mailbox work before priv goes away */
+> +	if (mailbox)
+> +		gve_mbx_stop(mailbox);
+>  	destroy_workqueue(priv->gve_wq);
+>  
+>  abort_with_netdev:
+> @@ -3176,14 +3179,15 @@ static void gve_remove(struct pci_dev *pdev)
+>  	unregister_netdev(netdev);
+>  	disable_work_sync(&priv->service_task);
+>  	gve_teardown_device(priv);
+> -	destroy_workqueue(priv->gve_wq);
+> -	priv->ctrl_ops->unmap_db_bar(priv);
+>  
+>  	if (mailbox) {
+>  		WRITE_ONCE(mailbox->priv, NULL);
+>  		gve_mbx_teardown(mailbox);
+>  	}
+>  
+> +	destroy_workqueue(priv->gve_wq);
+> +	priv->ctrl_ops->unmap_db_bar(priv);
+> +
+>  	free_netdev(netdev);
+>  	kfree(mailbox);
+>  	pci_iounmap(pdev, reg_bar);
+
+[Severity: Low]
+The commit message only describes the new polling work item. The patch
+also makes three other behavior changes. Could the commit message mention
+them?
+
+In gve_remove(), destroy_workqueue(priv->gve_wq) and
+priv->ctrl_ops->unmap_db_bar(priv) now run after gve_mbx_teardown()
+instead of before it. Is the reordering needed because the mailbox task
+can reach gve_schedule_reset(priv) through gve_mbx_process_err_resp()?
+The commit message does not give a reason.
+
+In gve_mbx_teardown(), the WARN_ON() around gve_mbx_stop() was dropped:
+
+-	if (WARN_ON(gve_mbx_stop(mailbox)))
++	int err = gve_mbx_stop(mailbox);
+
+Was that intentional? When the device fails to reset, the rings are now
+leaked silently. The only trace is the dev_warn() in gve_pf_reset().
+
+In the gve_probe() abort_with_wq path, gve_mbx_stop() is called with its
+return value ignored. The code then falls through to abort_with_mailbox:
+
+	if (mailbox)
+		gve_mbx_stop(mailbox);
+	destroy_workqueue(priv->gve_wq);
+	...
+abort_with_mailbox:
+	if (mailbox)
+		gve_mbx_teardown(mailbox);
+
+gve_mbx_teardown() calls gve_mbx_stop() again, so the device goes through
+gve_pf_reset() twice. Each reset polls for up to GVE_MBX_RESET_TIMEOUT_US
+(10 seconds). On an unresponsive device, this error path could block for
+about 20 seconds.
+
+The gve_mbx_stop() kernel-doc does say the reset is repeated on an
+already stopped mailbox. Is a full device reset needed here, though, when
+the only goal is to stop the work item before free_netdev()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217222336.3587200-1-hramamurthy%40google.com
