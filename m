@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797806254;
-	b=jhTt8Rwc2Jiwh/snJI4lTrBAeK7AxEYxBAQfL2G1SFu29yyn9o8h2OIf54v10PGactWE
-	 onz8NRCNdTf1JP5Tm6Co8bc0g8PnvVtQyiApgy6FizOZjxbIDgx09RScKtr1n7cmLy6MM
-	 znSTUAhz9z31JSTQEfngeZWoxwofZCIhdCLXPojQrRiCeLUbmbuAaGkdghIp+3WPHvQ+r
-	 UAZ3ypjInM2utaGpfmAVFiWtQQw/n7u1v0ayLsigj6Ztcl/vNkUw520LnR+pyGtjUZez5
-	 +vY0xMoEfBvtgnFdxCWBIt8bUvn1/88P8tonADE/iFPp87XhUIGYrChJvhuV9hm9P5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806254;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
-	b=amaMmk64Uib7h1WV+jiZXpmsA16Ib/WGFCR9ugTnyPFAHyVpu4uQ1JdWT/MItDO15WdG
-	 1dUKOxQHXXHQVK1VIslNZRtqjnR1IX/ZTNFKp7Cw488XyOFQYhhEsFfnvYUqhuMty5cdz
-	 hXnAx7E07avN1lz6BAlpbWyJCoXVLv9J6jx3e6XRVEetQ8mVrd/Mc70YndCiZXUhpQiS9
-	 tQF8zgJm9J3Ucqug6VKS/aUmv8aK8fQivY+IaJywUM+5Exnvtd69Pp389ftx12NJv35hf
-	 zeHLYGEehJND9hy0TixiUClO92hBP2H1GYmH3i37/Xo8PHJf3E0omC1pHI651XVnNdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDBYZ2mk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6794E606A31A;
-	Sun, 20 Dec 2026 22:37:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDBYZ2mk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797806254;
-	b=VTNFlSjgzB/YKmJIUMmXrzxTu33ArUPk/sVxV89XAcUbIq+wX3h6sD02tO7E510jggbM
-	 TMkdZn+qQb/+YCYyELiUj6c7vnESesd3oNro7BYlZ/BOy6l0A01ZLovRw1GQ+JQnkvw2k
-	 1kPDHyQiYVmY7mDDo2Zr++TretlutovKQhvHalgu0kftzX72IwSIUVwdlPc5PnVCtBPwM
-	 ZYMpY0UwFefbBtUx3m0Wi7Q8ctgUKnleUdkisgLSQim088IYMz1cbti2U5bMrYDVntn+5
-	 C37T8M8/4YK1JKAc8IKjdF9Z+HQL4Mry+kyjHndqdOs6Cu53StSQU9C7v38UKOTHQvA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797806254;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
-	b=EKZMfCwTuKnr8ir1vG3SPZJzrKs2SMrdsIJuCGapypaHxM4G6h5nU1vFz6G8aIr477kN
-	 BiOhsL9wpy09bPQop4NYHb62BNuTcn5DSNjPf98Bw2SFM1ROVdGzsAipm2x0brVT/Y3Ds
-	 SEEF9sZSgW2dYSFvs74g5g2Cla5uDszaFoLomO165lDDRSBS99j0FzPVAGNRVzGmRcviQ
-	 m9q1jJaB5af05q4eT3TZzCwM7CGRF5zSve5TGr+ZAIzK9TDlhpXH7JkAD2GU7m15iySKA
-	 YROFCS1WYVruroUlzVafyxLA8dh2PvxpD1/a4ntv0EaZikDnsYQonbkfe09bzROG1lA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797806277;
+	b=rflhwZqeHG1hEYLW50+wt/nURszC5TLJVD/RwwRh8/Sq3IxVik6CK0UwMcYXI86XFRE3
+	 2TTUBT23es+WO+NGPXOhUcMunkCuTSK5Y27PBi4ldxo6XgcFHL0934HryDSSnh3Ume1dF
+	 BRJiSmwZQuMV5XRi/oZ4e8VjRhk7xclp5UOllwhnCfJalm2lHrynYslYReXMrLYdUUzOb
+	 7N1fY8CEdvTGeZOXTDW9MasgNfx0sMCExGeoTXCf4lXAn2Zuswr7snlDY57whvhBp+tXO
+	 HUgI0Iw5zR4RQUhx7XUy8V9w3DkEl7UwgBQHYVxGMX7veaVr9j8JXawnXdZE82aO+VA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806277;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e1vjHpm7CCuS1i2VmLLCZAYenjg9G/fQL200CuWN15o=;
+	b=fIE5lzyy1b4ZrGcj+54xMx/K7zPCh8UEgNNlaExMF3g3Lb3eT9BQb7zWcf5uTdeqPro+
+	 k+2DdksGXS99Uxy/Q7JncGl8SjqJLIui/iJlFXG8LUOenjemAzzNpJcboaxOBf9zZa8uH
+	 OoGZxrjXMehpuSFo/6B4JYD2S7QGXvG+0y/IJWJuPxgj1ODnK+uQj4dIpIIYqOYvNVMDM
+	 gAfRea84/LI7qeQKK6OUz4e9cbqcpyZjzXmWyYu4nU5OXHxaAtLONFRekpIbp/z8f7dpf
+	 g4EhrieKIhTmJeDJWnaU3QCtbL/7+WV/SmGuaHy5v2IxZnyDFx59zCgwCergD9efZ1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tuxtab.com;
+	spf=pass smtp.mailfrom=tuxtab.com;
+	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=rQVjdJ80;
+	arc=none smtp.remote-ip=51.195.150.36
+Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 866921F000D9;
-	Sun, 20 Dec 2026 22:37:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806254;
-	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TDBYZ2mkAw+kWFvG/SroRHgjgasdZ/7h2N7tLzlvRUAy6tOZh8JT/TDdOY5iiq7dP
-	 WafhEfXttiNgYHytivndeKgPgXIEEu9GmifurFK8OhSxqJaYgn3RC5TxZDki1Uh2ZO
-	 X3VK3tPAmEwIA7dJFNOlpffYqM9Ng5szbLpbfiXF7JpL/V7XA9A+scIVsyTXsg9Uor
-	 XTXhpuItZRSAcSmgC7X/UMwW46vYt5jgp6r+emAdvOTs+3V0SVO0ALTmuYE47PEeTB
-	 7jsIrQBkIumy7UQLfJI1lhwRWtl8ZFreAh25eic0KUbJCHr4/b6edPz7lY86/qdLz6
-	 oU+GWXv2I71RQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08BAB55DF8;
-	Sun, 20 Dec 2026 22:37:33 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:37:31 -0600
-Subject: [PATCH] drbd: Free unused csums/verify tfm in drbd_adm_net_opts()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4995606A333;
+	Sun, 20 Dec 2026 22:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4995606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=rQVjdJ80
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
+	s=2016050301; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
+	:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=e1vjHpm7CCuS1i2VmLLCZAYenjg9G/fQL200CuWN15o=; b=rQVjdJ80W7tTyTGpIlvrW5mCGl
+	lPtgA65EZ18apYz7HkDu3aT/ZcyVFdTS1xd0n2MT5yOUPiLViUhzz4Be9UCx9SXYAfZNk53uvnrgF
+	p8jwhKJF8/EooZJh70yRqjwjiPRNJk3hDlfjc0eYZkLxEjsA45+4J+IcKA0sh261UmuA=;
+Received: from [2a00:23c8:5aa4:901::1f6] (helo=desktop.lan)
+	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3 (FreeBSD))
+	(envelope-from <dieselnutjob@tuxtab.com>)
+	id 1xfPXD-000000008ed-2p17;
+	Sun, 20 Dec 2026 22:37:43 +0000
+From: Philip <dieselnutjob@tuxtab.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Jagan Teki <jagan@edgeble.ai>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Rob Herring <robh@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Cc: devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH RESEND 2/7] dt-bindings: display: panel: jadard,jd9365da-h3: Add Higole F8R panel
+Date: Sun, 20 Dec 2026 22:37:15 +0000
+Message-Id: <20261220223720.483103-3-dieselnutjob@tuxtab.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,76 +86,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKpYKGsC/yXMTQ5AMBBA4avIrDVh/MZVxKJlyiBIqyIRd1csv
- 8V7F1gyTBaq4AJDB1teF484DKAd5NKT4M4bMMI8RozEpFwv5iRJc1FKqbKs1FoXCD7YDGk+v1n
- d/LZOjdTu7wHu+wH0L586bgAAAA==
-X-Change-ID: 20261220-kbug-l3346-8aab558fff72
-To: Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
- Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806252; l=1608;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=+BsGMQ9JtPKPK2UD/4w9mIR0I4muog7tUL/vvTi7e9M=;
- b=LYCns5soaTKkkblNaPVukwlUMFQJy46/0nDJMomgEE43vieXahJ+m1yRhBetQIT38IhVzlv3Q
- 2XrcFG2JaI2DKRt6cGB3KFHX1oNcQlMXyG9Rb+ZhCzhKJoNSqSXeQQy
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Add the 8" 800x1280 MIPI-DSI panel of the Higole F8R tablet. It is
+built around a Jadard JD9365 (it reads back ID 0x93 0x65 0x04). The
+module maker and part number are unknown: the F8R is a sealed,
+waterproof rugged tablet, and opening it to read the panel markings
+might compromise its sealing.
 
-A net-options update can allocate a new csums or verify transform that
-it then does not install because a resync or online verify is running.
-The success path does not free that transform, so it is leaked. Free it.
+Written with the help of an AI assistant (Claude); reviewed and tested
+on the hardware by the submitter.
 
-Found by a static analysis tool.
-
-Fixes: 0fd0ea064c30 ("drbd: Consider all crypto options in connect and in net-options")
-Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Signed-off-by: Philip <dieselnutjob@tuxtab.com>
 ---
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+ .../devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml   | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/block/drbd/drbd_nl.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/block/drbd/drbd_nl.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-index a1db06d6e0b9..97f9d013fa0f 100644
---- a/drivers/block/drbd/drbd_nl.c
-+++ b/drivers/block/drbd/drbd_nl.c
-@@ -4632,6 +4632,9 @@ int drbd_adm_net_opts(struct drbd_adm_ctx *adm_ctx)
- 		connection->verify_tfm = crypto.verify_tfm;
- 		crypto.verify_tfm = NULL;
- 	}
-+	/* Not installed while a resync or online verify is running */
-+	crypto_free_shash(crypto.csums_tfm);
-+	crypto_free_shash(crypto.verify_tfm);
- 
- 	crypto_free_shash(connection->integrity_tfm);
- 	connection->integrity_tfm = crypto.integrity_tfm;
-
----
-base-commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
-change-id: 20261220-kbug-l3346-8aab558fff72
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
+diff --git a/Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml b/Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml
+index 9e20e2faf..4bcf4d104 100644
+--- a/Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml
++++ b/Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml
+@@ -20,6 +20,8 @@ properties:
+           - anbernic,rg-ds-display-top
+           - chongzhou,cz101b4001
+           - dcltek,dt300250
++          # 8" 800x1280 panel of the Higole F8R tablet (module part number unknown)
++          - higole,f8r-panel
+           - kingdisplay,kd101ne3-40ti
+           - melfas,lmfbx101117480
+           - radxa,display-10hd-ad001
+-- 
+2.25.1
 
