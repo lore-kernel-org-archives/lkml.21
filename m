@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792861;
-	b=PeerZQ+bwhiJHViJNh5iyUZQ2rDxxq1/o2DIrgmiR//92G7PxWo/xNVU2oronCL1fm62
-	 A+hPig9bH1VbcjuNFR0csF2RMuxttS3Pkgd7EvkEa+f6Eg0Om7/mnnAZZV2Py/jbM9DvB
-	 InQFg79Rb4Z4hnwj2i/tn7H+e1h75YgaiULmiH8+wzkG7bVl1Re23Am2g+SqqE7AmuDms
-	 oSKuRJYdTMqDZeHXnt3Z/BsDY8rFaHZ2yBUFMZOUI5SaZRS0kCQzZdNVzbVZMRWLRMlRn
-	 46bbFLcmWeqWPu9vPhtsxFmoCMX/LghEjpb5li5/NLj1NgKK1c7fud5JTDo2jBNGO6w==
+	t=1797792864;
+	b=ioPJn2wS8t7lvURYeFy0sDbgO/OHBy6EG0AtYLVYNXnKGXIs0pDwq88QOQNRHm33K5qH
+	 6LFzOFwKnBoTAvOKrXfqRHORC8fyqqSAUVoBccNBfbqGdfpL66L4nu+xeFgYWfrQwnXnG
+	 0Ky6KbAjEHMrM+wbd+UN26FEwE/nK7aGwgU3PGf11wJttng55cfoJm8L1Uj//l12UJlIN
+	 R2Z126TEOB6PwYHIMh+ExSJ065g8nyke+va2SvV3ANNpPircpIxNlnQIt288qQC97PxkL
+	 KxrhxlupRyLEFrl+RPdPBIkSxTju7bdDCOwQVhB9vle1h6hLC2N39QVIOqU+gj7luOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LJOerwha9s3NH7GCeEcXAMv2bXRuATarrGuRv+ey+mk=;
-	b=cLEgB1NxzY4wtpARiiXn7SNbjnmjKoF609c3qpto2rezhWvuBgEzfP8utML2mKjORR5b
-	 vfOZ5sFEHZCbYP1OvHo5/c+X3VsTsHkWuST0hCr27gJP/hUGiPyNnVafy+I6sWxCaYjgx
-	 0aKYvsW1UApJYpLjnua1amLGFcdV7gHDP5JpKbjjQY8HCAfYGFgZcfdXaLoKJit9SsiU2
-	 +bUniAMEcrupCP9/bjmGFxe3I5BsJ245cwY32ktnJPdaDFDvUuK2W4OpqHgRGt5WJNZxs
-	 UjgNzTuaMJfpkrUTplFh0CFCJI9+x9gaEuVijsHawO2ywK9yMiC1JuC9q7Cg/80bjGw==
+	bh=1SBQgqVjDgc3JF1VfsIGsBsM37/AvV3VKls60n+M38E=;
+	b=wQx5G92bv9tJpY8tYms+SzUVVlLTUH5y9jAIQ+QkIEWSykbJNFoDGfmglHCoA41yuwNs
+	 NF4sPcJv2z4mGKjrlrZMnuieYduGVGnqUjlrxSyinxz/ZTBjVjPBkID26OEi1aoWl10Us
+	 6WUBAuq+qyGjbwnSkT2pBPlDWuL4eFYH/2qc1Hxv/bEt5fS6keNwRg9dS1MY/Ac6W/6Xy
+	 v9KR2F2XQfeDNhmG8+wl+bBn1lHE0U4LXrgruVQ/eTzsA7XqGyXCduhffuHK3CWi2ixnk
+	 mZxMi7CGWt6oGoQcwku0qH707L6Q46yPlCgXhMgbTDNX/+Bjrww9LXNKEl3J5SlAgoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRIvG7vi;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hL6/OxeA";
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59524606A337
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59524606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DD2606A333
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38DD2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRIvG7vi
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-865be8e64d5so2153856a34.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:54:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hL6/OxeA
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8643d4fae53so1351008a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:54:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797792859; x=1798397659; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797792863; x=1798397663; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LJOerwha9s3NH7GCeEcXAMv2bXRuATarrGuRv+ey+mk=;
-        b=gRIvG7vijUe+hsJ3imKi3F+OcdhEEPlbvK9mjMfKGR2ENgVXPHu61ALGb1bgC95jDb
-         9TNYYrqdWCLCq5bjsrdkHuUEKqdbLWcZM6pWhKEZPhNPJHLK9SgoIbjyhfLYM4PZluSM
-         u2X7NpAzE9Zc9cunuZzNxTbTuvRAzG+MrhZsNHW/5iQb/0JnPd5QqXX0gD/o9m8JiUJ5
-         uvQq6/6K5lqVJkwLdvHvdGWwJ8DewUVMgE3BKQW9uJw9/iJz1q/K1eD+Wf5tmvwnelks
-         rUuj9qiXNDdXKgE+W0JeFMtgeqaWctZiiFb3jmmhB3i6I1MOy8cQZ6c5FEtE0WICtChR
-         SeKQ==
+        bh=1SBQgqVjDgc3JF1VfsIGsBsM37/AvV3VKls60n+M38E=;
+        b=hL6/OxeAUUWUeNAz7HwmuosSZOJPhwGc5TFscTCH8RbUURkBVGZS1z2wH5VP6Pzxni
+         A02C7+u3FZqeDbV6UsTjcFk2dIj1nfvHI1qj6B8CafNX/CZ+Pj9jk7ZOzd7496B82Am2
+         N/D3lqJKTOryL2fdoXubJML8gtLBUEn9spNhV3Tmf7WIe7AQ8gHbw2pmxPU7uXBFMpqs
+         GbXBDptWEJfuDeyftfBgupAe6dS7PRWXToYhOdS6PJhKCkrYz5XtbvXUw6iSZkmAWVwC
+         EvSKQ2Tb3BeGeB9m7S5mV1JAvO01iQnN2vIO75bI1qKs3Q2WtehFFm1MahfWl7Zs7UxT
+         K/+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797792859; x=1798397659;
+        d=1e100.net; s=20260707; t=1797792863; x=1798397663;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LJOerwha9s3NH7GCeEcXAMv2bXRuATarrGuRv+ey+mk=;
-        b=Vbh0+z14chHQw8V0CXSIrP00uNXL6676/NZ5WXkAokayf7JfaadtOyrq6/HgJUKyy7
-         ZisyeHpQLNjFM9JUszYmxmtJp7RC6/Vk8JkHCyCoXywd2SHEY2RLwgotbvah4W+b4ZNM
-         UprZ8pHrUi4aHI7l4LSPrecPmmhzxbQLjI+PgbyBCws+26Cy+kHhUpFmHn2VSI9eFql4
-         hwRBmgeTQbQIUawQwij9V/4zcU8an6HnFjLfdx6IgDc/Px9JfihqkYMN3zzwBY0GpHNc
-         vLyEc0SJPpF+Yk4TArwBQhLkJpD6XmMbGXVtIDIVvxfdGYH0+L0ShaImuMTrpmg4OQ0m
-         QSYg==
-X-Forwarded-Encrypted: i=1; AL+hErGIFoFboxtfKEm7/67BhGLTdtZpwg4VJKy9QJbQjGIRUkmnrNJiCkyAahHS+xYygX58tS/+bg9ZMeyPKd8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ/nNzVYLq75h6ov7CNAhQzGcStzBjLynEmCjzM/u2nGt5blrY
-	CBqmeJ6eshuJZ+uESoEQT7yP1r2C77dyhdw35lyS3SN2T4hx0paEpBAV
-X-Gm-Gg: AZFdTZejhEAwbKJBiw6w7c4CoMyx2RiSWIPEAqQ6Zt4R4Wn+bUT6OOma/iyVo8pmmn2
-	4fmlAdzQCVbg2+6Af/vb7+SDnHMrvU0APEkRsUJhPIdXiuoyu63FoGNjq6HWWDU/MEx6mQq/Do2
-	z24KNsxkZ8gzlbZEp8BnRmuO67qRdNX1dNPdfmNpcInVryKaQfFPaSpTHEvIOFfq7cPtodJcXNv
-	TZL2zv+e0ISLemzlJHd5soyn4QTVxc8xJNpRQL4M7cbvfIkXsRdMNdO6JIslF9s/QmT7a+OYDvr
-	HU8Rt9l1PVVJAfB/1CXRu0aC90YaAPY+Qgma9UhC/QVcxobe6kq0pmPGP7pRACY4a59fb+iINbj
-	AiP2sb9mrmT/Og362wQ6OGXRcaCiz6C3fOmfyf62OVxVGplW33ROJeuQ4MoIFSjY0yrXHBC9idn
-	GOwSP3NwmgoCkNnfHZZ6ZjRjxbdK5PdoMwoOrzxhZLmWEgN3Qpy7U5Y3vYXLRt4aFkLPzhAZCUx
-	YjdzcdTWmki5uvmdsyt1n2s1oEP7GSW4si0MTfWLxVHsHiP9ukUXgEUxRivkakSccVjYXuLF1UM
-	eWLb/51bVOWRiMNmR6wE6MQxEAG1oa0XKla2bm1+lLVNhyrisRebkKH67OZaufEPQ0+fww9cd9e
-	bZ64J76Az550pVkmlTI1QF3TE3o8LgrOn4pu2a8U=
-X-Received: by 2002:a05:6830:268f:b0:866:6873:cb46 with SMTP id 46e09a7af769-8666873cd23mr838186a34.13.1797792859218;
-        Sun, 20 Dec 2026 10:54:19 -0800 (PST)
+        bh=1SBQgqVjDgc3JF1VfsIGsBsM37/AvV3VKls60n+M38E=;
+        b=NhEgs4zWtutKo+nVaruHPaaqXEd4ISbSgXuv6tmfOzUNjeo7Ue6p6DxQWl5JEkdngM
+         eb53fNugC16JkPlVu88JSWhhKIntO+eZ1wa4QbBWv8IEPGm5K2ekOAvIxmi81/fiOarS
+         M5eLVFcVi4rdtSkIrbWodlJ0ANPN0v4H18mj1CTVwcqpnuVK4xp9gVlntcoxbL8zPOLL
+         trNIbHT3St8CcDrS265maQ37Y42lTv2Qt2KLijJhzjbLWVxEqkrTu3Ougb5zsv6p89nW
+         KrIOGnHOPztnKngoTE5GqdXUnlwi7B0snHmI0VuyVGifyz0OP6txMOUuszPd4CF0TwAb
+         Wcww==
+X-Forwarded-Encrypted: i=1; AL+hErHCrs2tAfQFCmShuYtk4gwta3pc/TQ8/nlDScV2TZJRC4Y/pP46AwAc7A+bNM3s/qpvKEuigy9VqXlgRy4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTxH51oo7wlVbT+Xe2gN5D8SrkNF1gZ5/6R9msy0g9AXMNascJ
+	ve4k4tOhNY11JBK3bVNrvKpGOD2zgyM3aCRBaQbtwxRly1XIbOrT8qdZt2WsZCtp
+X-Gm-Gg: AZFdTZe+SKfBhxRA/3jzQlO3H5xo1Nr9sOezPvOZXXtfmIk0gkULimDNJEHwFV4rg97
+	CmBQ9yWx9bm2W7CotQacHkY+RRgbs571bU8w1rzD4vq64gYpj9a2/kO+qypapBq/09PZ1eHSEiD
+	997hwDBbtw5kIk5DyL//ab7pPWJ3AfbcEouVpyBtoSBVHbzcqUPmOZGMSr0SVWmR8HB4GuI8+qM
+	UWIhG+7eqnPyusPcxZWUpGpuiPhRGHgYf/TLTBVfjzVfFppDzcBYG2krivMLnv52DukB+c7ChhX
+	50aCCh3WOIuz3gnHw9etaQA/b3PhXFexTaxvkUlidgPbPZ9EO8LdUJoAwc6QWD1+l71lWjddbRF
+	9Sfxz8Dr3GajrOs9vefwyg5g8lXcyj+ugk4FQFGfuJ4AsDMPUr1jbWsyA+IODr3hE9PFSICj+XR
+	31A2LkjcKIyEif7rlik0U/65b1i+PoiMu/t2lAljgEEzVpe2R1IPIoHwt/KjH/7U0bKdfGoAVkC
+	qZBiuJm7sVJOxVLpn9STuNLsyuIrMLvOjK9mzrl8t0HRX3pgUfKzrgq6Gc+VOCNMawt1CxdyQlT
+	+1CkALkM7Cv/W8Ygv/yKnEJJHXj9UDZSzCoFG3zWjPSaVfgZQ1RJNUwtsP6M/1FsuSa89qj1Ba3
+	Y6ac1HlzWyBkPzfhTFBYwR7ilJTOshDnJkbfQSXc=
+X-Received: by 2002:a05:6830:82ee:b0:7fa:ab72:9e04 with SMTP id 46e09a7af769-8664e8cc05fmr3271897a34.28.1797792863118;
+        Sun, 20 Dec 2026 10:54:23 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665d8b26ccsm2281475a34.7.2026.12.20.10.54.18
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86659ba63fbsm3165158a34.15.2026.12.20.10.54.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 10:54:18 -0800 (PST)
+        Sun, 20 Dec 2026 10:54:22 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Johannes Thumshirn <jth@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Michael Moese <mmoese@suse.de>
-Cc: linux-watchdog@vger.kernel.org,
+To: David Sterba <dsterba@suse.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Marco Crivellari <marco.crivellari@suse.com>,
+	Eric Sandeen <sandeen@sandeen.net>
+Cc: linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] watchdog: menz069_wdt: release mem region if registration fails
-Date: Sun, 20 Dec 2026 18:54:15 +0000
-Message-ID: <20261220185415.3912469-1-bailuyao1997@gmail.com>
+Subject: [PATCH] affs: reject a reserved block count above INT_MAX
+Date: Sun, 20 Dec 2026 18:54:19 +0000
+Message-ID: <20261220185419.3912574-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -100,79 +101,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-men_z069_probe() requests the IP core's register region with
-mcb_request_mem(), which is not device-managed, and releases it on the
-devm_ioremap() failure path and in remove(). The result of
-watchdog_register_device() is returned directly, though. If the
-registration fails, for example because no watchdog id is free or the
-character device cannot be added, the region stays requested and every
-later probe of the device fails in mcb_request_mem() with -EBUSY.
+The "reserved" mount option is parsed as a u32 but stored in the signed
+int sbi->s_reserved. A value of 2^31 or more becomes negative there.
 
-Release the region when watchdog_register_device() fails.
+affs_validblock() then accepts every block below the partition size,
+so a root block given with root= is still accepted, and in
+affs_init_bitmap() the subtraction s_partition_size - s_reserved wraps.
+On a device of close to 2^31 blocks, s_bmap_count comes out as 0.
+kzalloc(0) returns ZERO_SIZE_PTR, the bitmap loop is skipped, bh stays
+NULL, and the code after the loop reads and writes through bh->b_data:
+a NULL pointer dereference on a read-write mount or a remount to
+read-write.
 
-This was found with an experimental script that looks for probe
-functions that return the result of their last registration call
-directly although an earlier failure path in the same function releases
-a resource. We wrote it for a research project that turns review
-feedback on earlier kernel patches into search rules. The hit was then
-checked by an AI code review agent, and I confirmed it by reading the
-code.
+With 0 <= reserved < partition size, which a valid root block
+guarantees, s_bmap_count is at least 1. Reject reserved values that do
+not fit in an int when the option is parsed, the same way an invalid
+"bs" value is rejected.
 
-I have no MEN hardware. I tested in a QEMU guest on
-v7.4-rc7-58-gdb76e4b3b62c with a test module that registers an MCB bus
-without hardware behind it and adds a 16z069 device, so that the
-unmodified men_z069_probe() runs through the bus core, with the N-th
-allocation made to fail (fail-nth), for N = 1..74. Without this patch,
-watchdog_register_device() failed in 43 runs; after each of them the
-region was still requested (/proc/iomem: "200000000-200000fff :
-z069-wdt") and probing the same device again without a fault returned
--EBUSY. With this patch it failed in 41 runs, the region was released
-each time, and none of the following probes returned -EBUSY. Not tested
-on real hardware.
+This was found with an experimental script that looks for a pointer that
+is only set inside a loop and is used after the loop without a check. We
+wrote it for a research project that turns review feedback on earlier
+kernel patches into search rules. The hit was then checked by an AI code
+review agent, and I confirmed it by reading the code.
+
+Reproduced in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c, on a virtio
+disk of 2^31 - 1 sectors (a sparse file) with a hand-written boot block
+and a root block at block 880:
+
+  mount -t affs -o reserved=2147483648,root=880 /dev/vda /mnt
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000028
+  RIP: 0010:affs_init_bitmap+0x28a/0x370 [affs]
+  Call Trace:
+   affs_fill_super+0x45f/0x6c0 [affs]
+
+With this patch the same mount fails with -EINVAL and "affs: Invalid
+number of reserved blocks". A read-only mount without the option and a
+mount with reserved=2147483647 behave the same with and without the
+patch: the first one mounts, the second one finds no valid root block.
+The remount case was not tested.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: 81ceed41d0c2 ("watchdog: add driver for the MEN 16z069 IP-Core")
+Fixes: de25e36d83fc ("affs: convert affs to use the new mount api")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/watchdog/menz69_wdt.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/affs/super.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 The fix and this changelog were drafted with an AI coding assistant and
 checked by a separate AI review pass; I reviewed the analysis and the
 change before sending.
 
-The test module used for the reproduction above is not part of this
+The test program used for the reproduction above is not part of this
 patch; I can send it if that is useful.
 
-diff --git a/drivers/watchdog/menz69_wdt.c b/drivers/watchdog/menz69_wdt.c
-index 61434604f902..523d864812ad 100644
---- a/drivers/watchdog/menz69_wdt.c
-+++ b/drivers/watchdog/menz69_wdt.c
-@@ -104,6 +104,7 @@ static int men_z069_probe(struct mcb_device *dev,
- {
- 	struct men_z069_drv *drv;
- 	struct resource *mem;
-+	int ret;
- 
- 	drv = devm_kzalloc_obj(&dev->dev, struct men_z069_drv);
- 	if (!drv)
-@@ -130,7 +131,13 @@ static int men_z069_probe(struct mcb_device *dev,
- 	drv->wdt.parent = &dev->dev;
- 	mcb_set_drvdata(dev, drv);
- 
--	return watchdog_register_device(&drv->wdt);
-+	ret = watchdog_register_device(&drv->wdt);
-+	if (ret) {
-+		mcb_release_mem(mem);
-+		return ret;
-+	}
-+
-+	return 0;
- 
- release_mem:
- 	mcb_release_mem(mem);
+The Fixes tag names the mount API conversion because the u32 parsing
+comes from there. Before it, the option went through match_int(), which
+accepts negative numbers, so a negative reserved= value gave the same
+negative s_reserved; this patch does not apply to those kernels.
+
+diff --git a/fs/affs/super.c b/fs/affs/super.c
+index ed8225b3c93d..7bde1809731a 100644
+--- a/fs/affs/super.c
++++ b/fs/affs/super.c
+@@ -237,6 +237,10 @@ static int affs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		affs_set_opt(ctx->mount_flags, SF_IMMUTABLE);
+ 		break;
+ 	case Opt_reserved:
++		if (result.uint_32 > INT_MAX) {
++			pr_warn("Invalid number of reserved blocks\n");
++			return -EINVAL;
++		}
+ 		ctx->reserved = result.uint_32;
+ 		break;
+ 	case Opt_root:
 
 base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
