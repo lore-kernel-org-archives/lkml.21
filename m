@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778414;
-	b=DyV2pewodSy7/Mf8siOg2ZWiwKIQYUYMq6N2rG2KfhRQftMYQlBZg1d9IU2XQAA49+/L
-	 8dGwvowDUJEyrysWJKfdzi6XabqK/eS716RtqiO7QHkvrgOjZ7PEPla3zET9Zx3voykqO
-	 U7S/wNQ96BcjilMx/EaGo61JyDRct4v3bCJwvGlUTC828URVxZ1vc6Iuxc47GSaOVcc01
-	 nxzguyuxvhK0Wsmz7T9iOvG9yDU+0KmFxcXpKgEvs+zHbiPLAvHv//VDvyoaKYFuTGUqZ
-	 V/gYWe6JD2/9krHCBzUrlfQ+lyIRCDFkuhSB6HcoQhK3wSQEBs51PH77qnr+jRjlSug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778414;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gusfZ95SX58R2SkhwZcmE4rkTF8FPvKLUMn51EKhkPU=;
-	b=es0BgxH4v7564WXZQFDA+tDRCB7XAq13Bl6cytUe6w5sNXOhlyGHgVhTpGCmJVOrSChC
-	 PRt6tcnueWmjQVMfH7GZ0N59E3Ep6AtzAleGcjEFDIHSW/rXGnmPFfN5jbwPL36uBwsDN
-	 i6zUjXCAGhnXoaLjngez7eXnFTGTaqrjXAutfcVqn8kYgQg2DHgHhfHZI2ncuLwP63bXg
-	 nA1OmZMVsyXpBQ+46kRK+EWuDcnwHNeYnkwOENcEcM5qlpMlzAi/+CPhrY/F557jN0ZQn
-	 jfY5vUAi4i/hRVX1Xnp0Bps8OZThxEwB6UsFcl5FMHj6AqxXhwJBiRemFbTW1qfhMlg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=JKG9pPgM;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797778445;
+	b=GBMxmMkZ9TnLVay5dXks/Cxvp1JF9+bHPKVQOxAASVxE9Ys0DF22AX6tBa9kS7sj2EOD
+	 AuubGaBd31ey5sKUmA80KTIA8vdTSs0xMRucqQ2Qp6wlt3mZcWX/F2cRNFKKP3uz9lggv
+	 QhgRtgYmV1O4DaRB70iFjaSFoRML1AJIJZGvDKRyHqOVMyNB60b5T1UPm/uQPzrYw542I
+	 Fk2tpWzfoCdcIgiIp5Etrd6f0Srfd2B1aHd5Aq5oLMDHOWkRRyncgroRQ+3fmfr4J1k8C
+	 grDqdDz2AC4eOVAmgXf7V5Xy3GLuNeeid9tFxKjRSQrr5IndH0TpeZyT05Il+Pq2Vug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+ftsbc0CZgJnbnOvbJKGj/L1B+TqiQfkFyYQfivtNzU=;
+	b=uFuVJzQu5QFipuwnNshUflu5eHe1yGKCFhQ7Pmok9/sDdNd+K0hCk25vrC+nx3+E5sqm
+	 U7OoUKReQbBULDhdxmT75VKkg3sEjrT8PHIMU9W/n5rC/Qu9ZAWeKW/0KtUloWo6gW2W/
+	 KRG+ozUAXAPt/nvt9cd5vWU35vqVoQeVmpJihrsh0DndCZFePdPfZ6ml51bd/lIdBugZH
+	 5sl7Q2kbGPqrs3wdMkDDTqAxrkIG8Pn4sBC4PiRdxLXwKWnH1XwYClZ8hQvEUb3iyOAee
+	 tBTLRJqwXVkiTYp1vMLmw5PsiU9luofnq1OLH6YXj3fDHlLq0X2X+K3cs/txkHEhPTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp0UO5De;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85969606A325;
-	Sun, 20 Dec 2026 14:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85969606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A73606A33C;
+	Sun, 20 Dec 2026 14:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=JKG9pPgM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=gusfZ95SX58R2SkhwZcmE4rkTF8FPvKLUMn51EKhkPU=; b=JKG9pPgMc1ZMx1JXm5Jy2Yy1KM
-	NF1QfJJsRW0xatZ4Qt3u0dr+G76gpPI+GuoJOYXyogfOkYtatGF5rkyUwhqC422uZKiC/LHTJ5wF/
-	lpt2HJJRm13M6G5wOB96qUbpEBmJSWv7Zrgu9cOXJazewgNN6U0Zcaq1Ezr5Fr2sm1eM=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfIHa-006FV7-KY; Sun, 20 Dec 2026 15:53:06 +0100
-Date: Sun, 20 Dec 2026 15:53:06 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
- negotiated pause
-Message-ID: <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
-References: <20261220104733.891104-1-william@wkennington.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp0UO5De
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797778445;
+	b=ervVTWWXzUEj2gi40hUCeYyvF1foshn0TDCccBuen1UanHe5yQ/tATFKyf1NSZ4yDFP9
+	 dpS0IIe0MH+IyS9GfK12gypJlHc/XyiK4rknLp/YqfLWfpWvqFP5/WyyeeU96l9r7hdDL
+	 jlJguB/OnMnvMuxN6CfX8LH8UujWXsbE39Syvxafd4R/oxfPGX6WS/EyCHNw54eAxo7xG
+	 0TnTAHJzGPDPUvq/bEXDuoq66GufsYrGfIflE0e9NVkNM/w7XBF12fgUsrTZ39J5ZgSlR
+	 2aNFjvgUaRjca/SuY9ucCHF9d+gKk3EPm33FJDTVOHLbUTm1V8AlCGvHjLgo6eQnshQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797778445;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+ftsbc0CZgJnbnOvbJKGj/L1B+TqiQfkFyYQfivtNzU=;
+	b=Z8uiPzzoScJ8Qy6RtKT8EK21ncgGUymvhbDdTgRGLllWB8Gvro9HG0R2h8DuSsG2gf7m
+	 mTO1bPqYFerngMLpgKal00JYMsWPoX7JiC3STFSG9b+x1WF7ABFiidC1KJoXRvsew6f5e
+	 rEiICfYGxHMGeXMG/VrHei3wrflZDr+yc4CFVObCojjpEThWISkJe7W+/J/d043dNbL/t
+	 +KGYHS48jEeASSLOQADsZ9EJ8tgF5sYOxsRNu0M6qMgRxwvp1NhL1ujcp4wfHQaJUMxA8
+	 A6yZKyOR5Tp5fWlV4G/GtRxmZ1+fnTJGppTP+KWds0yV0YYnNIyWSycruR0u8zGI58Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C42C51F000DC;
+	Sun, 20 Dec 2026 14:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797778445;
+	bh=+ftsbc0CZgJnbnOvbJKGj/L1B+TqiQfkFyYQfivtNzU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mp0UO5DeOUaki4DIlet3+/MUVunlRr6TvjipjCjmRJLtA05FR48nqV179iVEm5DKo
+	 OoSkwRavXJx6PAafmI1zaCAr4J4XR5pXMvIrZQn74Q9cCz0mwXxn7no9dPBLmpWZiG
+	 CDv2kEsY3/RoM6uv1HOQdmF19D1GpARn/oOd2nUg+QC1Ofkyf7WcsRNCdhPBY+Hiba
+	 mBpA4RlJ+swtPF88OH+H7Sa+0UdCT/QnrnhbJgmXFpATHEUpy9tHQBPDzKjdoofAl8
+	 G1fkZwl+u8uJHmcHrdiiVmqbDIwLO250NAV1eJ6CJxtCuuijnepIMrUdL2oWk2gUnM
+	 scttfhsD3Xg7g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4FBA755CFE;
+	Sun, 20 Dec 2026 14:54:04 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 14:54:04 +0000
+Subject: [PATCH v2 3/3] clk: samsung: exynos7: Keep PERIS accessible and
+ expose MCT and AUD clocks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,66 +83,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220104733.891104-1-william@wkennington.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-clk-exynos7-peric-mct-aud-v2-3-391eae0b2f32@gmail.com>
+References: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
+In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
+To: cw00.choi@samsung.com, krzk@kernel.org, sboyd@kernel.org, 
+ s.nawrocki@samsung.com, conor+dt@kernel.org, bmasney+clk@redhat.com, 
+ jbrunet+clk@baylibre.com, robh@kernel.org, peter.griffin@linaro.org
+Cc: devicetree@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778441; l=4492;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=E7XCkCJI0xlM1Q60JVLZHuWTlErkCIR6325oQ3xl1Co=;
+ b=/niNKTN9h9Ooi5Ed02lZ1DleyXGhsjiF3dFDJkmMS2UyHD7Ui9hBid636a+anBdf6jmk3UnkA
+ yCXmGLYg2pJDwHLuQvhfmGGcOY0TSXQU/CK5iqL5KlBXLBm9RnfZ4QG
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 10:47:33AM +0000, William A. Kennington III wrote:
-> ftgmac100_adjust_link() derives rx_pause and tx_pause solely from
-> phydev->pause and phydev->asym_pause, ignoring the local pause
-> advertisement. That violates IEEE 802.3 Table 28B-3 in 10 of the 16
-> local/partner combinations (for example, when both ends advertise
-> Pause + Asym_Pause, tx_pause is cleared instead of enabling symmetric
-> TX+RX pause; when local advertises neither and partner advertises
-> Pause, both TX and RX pause are enabled).
-> 
-> Use phy_get_pause() so negotiated flow control is resolved against both
-> local and link-partner capabilities per IEEE 802.3.
-> 
-> Only update negotiated pause when the link is up (new_speed != 0) so
-> link-down/phy_stop() does not clear priv->rx_pause/tx_pause to false
-> and trigger a spurious MAC reset on NC-SI reopen.
-> 
-> Fixes: 7c8e5141ca63 ("ftgmac100: Add pause frames configuration and support")
-> Signed-off-by: William A. Kennington III <william@wkennington.com>
-> ---
->  drivers/net/ethernet/faraday/ftgmac100.c | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 565bda9328146..dafb6fb310996 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-> @@ -1471,10 +1471,8 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
->  		new_speed = phydev->speed;
->  
->  	/* Grab pause settings from PHY if configured to do so */
-> -	if (priv->aneg_pause) {
-> -		rx_pause = tx_pause = phydev->pause;
-> -		if (phydev->asym_pause)
-> -			tx_pause = !rx_pause;
-> +	if (priv->aneg_pause && new_speed) {
-> +		phy_get_pause(phydev, &tx_pause, &rx_pause);
->  	} else {
->  		rx_pause = priv->rx_pause;
->  		tx_pause = priv->tx_pause;
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-This looks sensible:
+Export the existing AUD UART gates and add the audio SRAM gate next to
+the DMA controller on the AUD bus. The two bus clocks supply the
+Exynos7420 LPASS reset sequence.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+When the PERIS user mux selects the bus clock, disabling the last
+peripheral can cut off access to the CMU itself. Mark the TOPC bus
+gate critical and save its enable register across suspend. Ignoring
+unused clocks on a leaf would not hold a reference to the parent.
 
-However, i think there is another bug in ftgmac100_set_pauseparam():
+Register the MCT APB clock at PERIS bit 5. Older device trees use the
+architected timer without requesting an MCT clock, so leave the firmware
+gate state alone during unused clock cleanup.
 
-	if (netif_running(netdev)) {
-		if (!(phydev && priv->aneg_pause))
-			ftgmac100_config_pause(priv);
-	}
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ drivers/clk/samsung/clk-exynos7.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-phydev should not make a difference here. If pause autoneg is off, you
-always configure the MAC with the forced setting.
+diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
+index c3fd207..2f29a1e 100644
+--- a/drivers/clk/samsung/clk-exynos7.c
++++ b/drivers/clk/samsung/clk-exynos7.c
+@@ -82,6 +82,7 @@ static const unsigned long topc_clk_regs[] __initconst = {
+ 	DIV_TOPC0,
+ 	DIV_TOPC1,
+ 	DIV_TOPC3,
++	ENABLE_ACLK_TOPC1,
+ };
+ 
+ static const struct samsung_mux_clock topc_mux_clks[] __initconst = {
+@@ -146,8 +147,9 @@ static const struct samsung_gate_clock topc_gate_clks[] __initconst = {
+ 	GATE(ACLK_MSCL_532, "aclk_mscl_532", "dout_aclk_mscl_532",
+ 		ENABLE_ACLK_TOPC1, 20, 0, 0),
+ 
++	/* Keep the PERIS register bus accessible after the last user. */
+ 	GATE(ACLK_PERIS_66, "aclk_peris_66", "dout_aclk_peris_66",
+-		ENABLE_ACLK_TOPC1, 24, 0, 0),
++		ENABLE_ACLK_TOPC1, 24, CLK_IS_CRITICAL, 0),
+ 
+ 	GATE(SCLK_AUD_PLL, "sclk_aud_pll", "dout_sclk_aud_pll",
+ 		ENABLE_SCLK_TOPC1, 20, 0, 0),
+@@ -847,6 +849,9 @@ static const struct samsung_mux_clock peris_mux_clks[] __initconst = {
+ };
+ 
+ static const struct samsung_gate_clock peris_gate_clks[] __initconst = {
++	/* Older DTs use the architected timer without an MCT consumer. */
++	GATE(PCLK_MCT, "pclk_mct", "mout_aclk_peris_66_user",
++	     ENABLE_PCLK_PERIS, 5, CLK_IGNORE_UNUSED, 0),
+ 	GATE(PCLK_WDT, "pclk_wdt", "mout_aclk_peris_66_user",
+ 		ENABLE_PCLK_PERIS, 6, 0, 0),
+ 	GATE(PCLK_TMU, "pclk_tmu_apbif", "mout_aclk_peris_66_user",
+@@ -865,7 +870,7 @@ static const struct samsung_cmu_info peris_cmu_info __initconst = {
+ 	.nr_mux_clks		= ARRAY_SIZE(peris_mux_clks),
+ 	.gate_clks		= peris_gate_clks,
+ 	.nr_gate_clks		= ARRAY_SIZE(peris_gate_clks),
+-	.nr_clk_ids		= PERIS_NR_CLK,
++	.nr_clk_ids		= PCLK_MCT + 1,
+ 	.clk_regs		= peris_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(peris_clk_regs),
+ };
+@@ -1278,7 +1283,8 @@ static const struct samsung_gate_clock aud_gate_clks[] __initconst = {
+ 			ENABLE_SCLK_AUD, 27, CLK_SET_RATE_PARENT, 0),
+ 	GATE(SCLK_I2S, "sclk_i2s", "dout_sclk_i2s",
+ 			ENABLE_SCLK_AUD, 28, CLK_SET_RATE_PARENT, 0),
+-	GATE(0, "sclk_uart", "dout_sclk_uart", ENABLE_SCLK_AUD, 29, 0, 0),
++	GATE(SCLK_UART, "sclk_uart", "dout_sclk_uart",
++	     ENABLE_SCLK_AUD, 29, 0, 0),
+ 	GATE(0, "sclk_slimbus", "dout_sclk_slimbus",
+ 			ENABLE_SCLK_AUD, 30, 0, 0),
+ 
+@@ -1287,7 +1293,8 @@ static const struct samsung_gate_clock aud_gate_clks[] __initconst = {
+ 	GATE(0, "pclk_wdt1", "dout_aclk_aud", ENABLE_PCLK_AUD, 22, 0, 0),
+ 	GATE(0, "pclk_wdt0", "dout_aclk_aud", ENABLE_PCLK_AUD, 23, 0, 0),
+ 	GATE(0, "pclk_slimbus", "dout_aclk_aud", ENABLE_PCLK_AUD, 24, 0, 0),
+-	GATE(0, "pclk_uart", "dout_aclk_aud", ENABLE_PCLK_AUD, 25, 0, 0),
++	GATE(PCLK_UART, "pclk_uart", "dout_aclk_aud",
++	     ENABLE_PCLK_AUD, 25, 0, 0),
+ 	GATE(PCLK_PCM, "pclk_pcm", "dout_aclk_aud",
+ 			ENABLE_PCLK_AUD, 26, CLK_SET_RATE_PARENT, 0),
+ 	GATE(PCLK_I2S, "pclk_i2s", "dout_aclk_aud",
+@@ -1298,6 +1305,7 @@ static const struct samsung_gate_clock aud_gate_clks[] __initconst = {
+ 	GATE(0, "aclk_smmu_aud", "dout_aclk_aud", ENABLE_ACLK_AUD, 27, 0, 0),
+ 	GATE(0, "aclk_acel_lh_async_si_top", "dout_aclk_aud",
+ 			 ENABLE_ACLK_AUD, 28, 0, 0),
++	GATE(ACLK_SRAMC, "aclk_sramc", "dout_aclk_aud", ENABLE_ACLK_AUD, 30, 0, 0),
+ 	GATE(ACLK_ADMA, "aclk_dmac", "dout_aclk_aud", ENABLE_ACLK_AUD, 31, 0, 0),
+ };
+ 
+@@ -1308,7 +1316,7 @@ static const struct samsung_cmu_info aud_cmu_info __initconst = {
+ 	.nr_div_clks		= ARRAY_SIZE(aud_div_clks),
+ 	.gate_clks		= aud_gate_clks,
+ 	.nr_gate_clks		= ARRAY_SIZE(aud_gate_clks),
+-	.nr_clk_ids		= AUD_NR_CLK,
++	.nr_clk_ids		= ACLK_SRAMC + 1,
+ 	.clk_regs		= aud_clk_regs,
+ 	.nr_clk_regs		= ARRAY_SIZE(aud_clk_regs),
+ };
 
-Everybody gets pause wrong, which is why phylink made it much
-simpler. If you are having fun hacking on this driver, you could
-convert it to phylink.
+-- 
+2.56.1
 
-    Andrew
+
