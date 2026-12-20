@@ -1,67 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778944;
-	b=GMqwVKpDeWeHs7gG6OFGWQ1oCSPRB2VQBjDkfXJvpX3OMKV9+IOA+VjvnOcL4ywinGnr
-	 iTIkT7iTcfJP2l5reBN+6yyeDjqIQJ3dcpp33UMT0fX4BIxdFesQIjve/L5ol47lOC/BH
-	 gVXLwgVjGN4jIhg1iFLZQwvy44Vx7+Og8FgWpD0AK6tyQpLkhpf5da64T77MREeHlDRJn
-	 HTkdET5J+BJW4pa4mJyakT+Vwc0Hq3FQsaeo109/rg69+tHTmdkfNYpM0DtqbghG89gcf
-	 bKMS5wcFW6osQVx95C7x9Za7OTQmCRD3EsZaJf0PFCPWAvyeBRhCRWZmR5em7dNkLVQ==
+	t=1797778990;
+	b=Vw11PV8vPSYjqWlgam/W5NowBVQt2YUIso1yr1YYw5t5D0zZXd1FCm6Hch5pa3JMrr+9
+	 0ktwOMjE+nTfeFWaOy9sDpREKxfZuI92SMVuuKl3XB50K78boV5LxleSEneFj1OXG3IT1
+	 Wum+yj1i9Vno0+LthHvWlfhJs8UVgbo5T58xM8WuNSQWOzN9edrzWLLUHGnwystiNBgVK
+	 gp7LDapxxQEa0VgpUw+SSgzVoyrYUBgvyxm1AW1GAbYABRd+GyR/JkTWPXt/yCgvcES+0
+	 2+IqK+uAEfc6c77ntsdsfaYc1Oov+RKrNJcJw92gAqPx28UGZEFf1LEJ95mjVakSUdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778944;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=hcJS1kbu6gcnfcJCKrhV1jUlVT5UFQnejLyCMCs/zIo=;
-	b=21d7DyDbihIW7ddwBKkaV8cCRY2AjFyXfo7Z1rGlLQwTjso7Cxh+x2nQo/d+msm+iwUA
-	 Z6gWnER0F48Okha5Tlgp6jEdVDWlw6COZLKR5ntt1EHPWlMHnlWxALnGgMpDgvqxcbHvO
-	 g0yVb9G/RfZ2WTfIhaJV6T7lTz/2r8I8aLaKf1HwBgUMY/sUEbttj63KiaIWwkmvqSJFD
-	 0WLJlCLjUSxDWaJAwf88y2+Pipo6q1POIW+u6JgEYhP/1JjUWOpe5SUi6mck9IyG88uX4
-	 cWM9/uL7CXR3rvr2CTfksDgGl47O9U+JeLmzfaY9Tlw5F/MFgtY9WH1UKC6ygnlA4/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778990;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dfSNTW0WZqFo67gN+Q3uk3iSBeQLohRoJ+3YNacZiCs=;
+	b=4tCezI5+od99Zi+dOdFNpqg0jby2CUPl4tyaBAxd50WSyYwTOOaYZewtML5CS7XOb2ku
+	 u1G5rxwKx/Q/zP0j4Iti1+GUIMbO628kQliaLFLI/9w17GF4HjJLdak3s0L2uzYLG9F5D
+	 FaLvOD75AJs9SCDstcvFeQY0Yb+w+JpymwYxzuGSVPvmDdviL9QGZcg8iVQNMS+JhuJF1
+	 h4RxbHKxVrzLzfEP1NMLVfgFD6M2SMm44fAnAU5iIPuSOfmJvnNUvlxBkKoEHTeLH05Nx
+	 GH5Teef4GCElchaKP6lGx9T+Eg4SWG/PhMh6EWFIWd2be+prPpMaCbdKUn3WqCgylYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=danielvonmitschke.com;
-	spf=pass smtp.mailfrom=em901383.danielvonmitschke.com;
-	dkim=pass header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b="G/crgy+3";
-	arc=none smtp.remote-ip=158.120.85.99
-Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T2oqdwJC;
+	arc=none smtp.remote-ip=209.85.222.48
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442A7606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442A7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danielvonmitschke.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em901383.danielvonmitschke.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7AD606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7AD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=G/crgy+3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T2oqdwJC
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a36a4e133eso326683241.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:03:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=danielvonmitschke.com; i=@danielvonmitschke.com; q=dns/txt;
- s=s901383; t=1797778942; h=from : subject : to : message-id : date :
- list-unsubscribe : list-unsubscribe-post;
- bh=hcJS1kbu6gcnfcJCKrhV1jUlVT5UFQnejLyCMCs/zIo=;
- b=G/crgy+3Q6l6JHvmzkplk+IGViVAdt7CVHXmKnEBXBIaOzCZpnq1a+N4+XgbAEBVClZsY
- NCjwzYpKMuuobWgkdc5Em+xKiM5awlv0Z/B6bHcWYfLcC0oTVHGSJhXCTAv+sGwj+P7xsSi
- dXplzZ7PDHPzRnYLIsfFSUjxIq+rxaJ5b6Un+KfwPOZDWPVb7YVvaa//VTQEdzFTSnPSjSl
- GfpE8rzhoBIiBgwJhDTECauQqYfA5p58g9WfU/TNZzmDg0cbYFrofyeAsM/705xpee1sCp1
- x/GacTsBBkIHquk5qJctfpTEyDJ9azaVUdt/hzOfvmcIrC8x7Mkw09Ejd+8w==
-Received: from [10.27.245.57] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA512__CHACHA20_POLY1305:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <hello@danielvonmitschke.com>)
-	id 1xfIQS-4o5NDgrtJNd-fnUH;
-	Sun, 20 Dec 2026 15:02:17 +0000
-From: Daniel von Mitschke <hello@danielvonmitschke.com>
-To: o-takashi@sakamocchi.jp
-Cc: linux1394@lists.linux.dev,
-	linux1394-devel@lists.sourceforge.net,
+        d=gmail.com; s=20260707; t=1797778989; x=1798383789; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dfSNTW0WZqFo67gN+Q3uk3iSBeQLohRoJ+3YNacZiCs=;
+        b=T2oqdwJCIAXQq+Z2qRqJybfVrhjsHLucSC7XuRNpsSKWDESeYIiZJ9kKBPHDxC0G5g
+         No2WRNT94hMasaJnoR95vEyZ7FSwUzQaoNvQANe82swhTG+y1BDcFCclng8peDEP1QF1
+         Bcc1QutRmZYE5A87YVrWJ6NgRs3Y3+bXtpmNBgFuj5nw7Nswbw9HGnpOVJpT7UhaVtT5
+         DOP04D9mxCvJlnO+F4SIaLpoEOemU2dCqFnVRtrM4/NW5AY5W3DnQzTSGOhScuizXN/9
+         W1dbNVt/kS6wPgFtGLaL6oZujo68H4JCxL7cTB47tyvXZVFC5+fhc8Oo30abqgQm+nDo
+         OIqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797778989; x=1798383789;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dfSNTW0WZqFo67gN+Q3uk3iSBeQLohRoJ+3YNacZiCs=;
+        b=W/GNWwuWBLQ0Z1e7z7C/hadPf5K7IpMDtN9laJVYFjDziugwpOVgNvm2xgii5oG+VO
+         3XxC4aEJXf5lMY1ub23FmVxxbpfkRwTe6HS7b0Nv1pJsz/KViSDxk4FacUlr5/VSL8FZ
+         C8UegyavU3qc7476h52s8ptLUNuzcaWJ0+NFKhNNL8YPuTv2lsoV4eEcjvCMXKaGqV5M
+         cIJZGKGTqN3Ehv3+S0XKuprKkndmZp+NI5Nym5zwVCZ1S1NGUx4WBmJx1MesvY3C1mtN
+         FEG7qZyofJVJ4uUThlNQRUUYpJ93O9gKBKmhPWPPXz3XmO4MzSqXF6QnFmdF5jTm5zag
+         aj7w==
+X-Forwarded-Encrypted: i=1; AL+hErFnmH0S11cAA2e0X5xAJHP81wauKmePkbDQkThxa2kHbHceaY3NLYMGcF0K+UNfC0DHvr2X1OELNM6hG+E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH63PqF2/hN/7rQQOhUxXMhu9NMKEli5qoLbIb/OjrmxjcOgkJZ
+	WOoVNgg9Wn2HTJczXMw2FXsZdP12KmXLVr3bYfIFynNPwPncRTI29PAWSj34YLOAXhI=
+X-Gm-Gg: AZFdTZdnnsPHNBYZ3cYEdQk2IN6ah8+Xgg1fQmHZmd95WFiBMAGtUSkHg1TEUecc4Ml
+	kHdjB4/mcfTd8zsSLzu13SbcMXL96G+FbsHVJm2gqchC2fgV0KUGKmea32waWWgE3zn2r/gYP68
+	9E3ZerovvkHQVyg2cqYU+S6t3xotSME99mHE5KQ6iBOgEDh6t0q+KKcbVItk4DKDG/Q/CXpl2Ox
+	DSVzZOKYeXyHZGUI4igE92C26wSxv3x/pFg+saYjSu5z+YZQZvcCCTk2HWpIKapQeCFHm7s2k+F
+	Fk5BjhJrFOTXOtiN6ECyEmPAsoSyoy8sCYe4MIH2sWf8mC2KDklIxfy3dH18MKMjtr0EIJk75YX
+	+mgTix5UOjZgjtJNBjItyH4GI8f84NmAlGTVExIhiqsd64gFPz7LUbybrmR2TKdnYVInWUBpT+q
+	uBjbInNTOReRz3Hm/IGwX2sWIAMQfpwYXjyqYv2o77Dx3kMzMPcovSTBhckDqJFDtdLVdpRH6uA
+	GDcfLm59tKrcMhSu1Ao3V1axMt4llemt0ZS8TT7R3vBntze35go7DjAfCTIQ783oxgEpspzTgwc
+	Clktiw2vl4PPILmwsth4Gi5XMoZKX1k2LAD9pYyTcR9FIt3XYQDPjWGhNf+4gQbsjxOObt+gLsH
+	7pEZ2ne+lUce2R1kgGG97gbeOrw8mTG5q6H0NsRe8KMWgLwNiMhKQvBMhbMJ/7qVgnlXVF4JLPT
+	8iqITD+m3FxZvvUfc+BwPk3p6eGtuO2Pe2maNX7VA16fg=
+X-Received: by 2002:a05:6122:f1b:b0:5f0:3964:5bf6 with SMTP id 71dfb90a1353d-5f1d8975a75mr1403212e0c.14.1797778988998;
+        Sun, 20 Dec 2026 07:03:08 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a36b2a17c2sm455766241.1.2026.12.20.07.03.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 07:03:08 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Frank.Li@nxp.com,
+	s.hauer@pengutronix.de
+Cc: linux@armlinux.org.uk,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Daniel von Mitschke <hello@danielvonmitschke.com>
-Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management ORB login response
-Date: Sun, 20 Dec 2026 16:02:08 +0100
-Message-ID: <20261220150208.9807-1-hello@danielvonmitschke.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220141539.GA332498@sakamocchi.jp>
-References: <20261220141539.GA332498@sakamocchi.jp>
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2 2/6] ARM: imx: pm-imx5: bail out and clean up if ioremap() fails
+Date: Sun, 20 Dec 2026 15:01:06 +0000
+Message-ID: <20261220150110.17055-3-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220150110.17055-1-davemadmaxxx@gmail.com>
+References: <20261220150110.17055-1-davemadmaxxx@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,87 +106,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 901383m:901383afVN8WO:901383sTsYH_mHSs
-X-smtpcorp-track: qkU62mTwpVP9.plSP05pnkj32.IyIqagdaNrb
 
-Hi Takashi,
+In imx5_pm_common_init(), if any of the ioremap() calls for ccm_base,
+cortex_base, or gpc_base fails, WARN_ON() only logs a warning and
+execution continues into mx5_cpu_lp_set(), which immediately dereferences
+all three pointers via imx_readl(). In addition, arm_pm_idle was already
+assigned and gpc_dvfs_clk was left enabled.
 
-On Sun, Dec 20, 2026 at 11:15:39PM +0900, Takashi Sakamoto wrote:
-> Could you please check the offsets and sizes of data structure, taking
-> cache-line alignment into account, particularly for the memory regions
-> whose addresses are passed to the target unit for DMA transmission?
+Return -ENOMEM if any mapping fails after unmapping any successful
+mappings and disabling/putting gpc_dvfs_clk, and defer assigning
+arm_pm_idle until after the mappings succeed. Also call clk_put() if
+clk_prepare_enable() fails.
 
-I built the unmodified sbp2.c with debug info against the Raspberry Pi
-6.18.65 tree (arm64) and read the layouts with pahole. The offsets below
-are from that build; other configurations may differ. The PCIe nodes in
-the device tree have no dma-coherent property, so the OHCI controller is
-a non-coherent device, and it is not behind an IOMMU. The CPU reports
-64 byte cache lines (coherency_line_size), ARCH_DMA_MINALIGN is 128.
-This kernel has DMA_BOUNCE_UNALIGNED_KMALLOC disabled (see below), so
-the kmalloc minimum alignment is the cache line size, 64; /proc/slabinfo
-has no kmalloc caches below kmalloc-64. struct sbp2_management_orb (376
-bytes) comes from kmalloc-512 and struct sbp2_command_orb (1336 bytes)
-from kmalloc-2k, so both start on a cache line boundary and the offsets
-below are also offsets within cache lines.
+Fixes: 36b66c3fc20a ("ARM: imx5: use dynamic mapping for Cortex and GPC block")
+Fixes: 565fa91f2365 ("ARM: imx: clean and consolidate imx5 suspend and idle code")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+v2:
+- Add Fixes: tags.
 
-Regions whose bus address is given to the target:
+ arch/arm/mach-imx/pm-imx5.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-  region                         offset  size  direction       target
-  management_orb.request           256    32   DMA_TO_DEVICE   reads
-  management_orb.response          288    16   DMA_FROM_DEVICE writes
-  command_orb.request              256    36   DMA_TO_DEVICE   reads
-  command_orb.page_table           304  1024   DMA_TO_DEVICE   reads
-  scatterlist data buffers           -     -   scsi_dma_map()  both
-
-Regions that are not mapped:
-
-- The ORB pointer in sbp2_send_orb() is on the stack, but it is 8 bytes,
-  so firewire-ohci copies it into driver_data->inline_data while
-  fw_send_request() runs. It is never mapped.
-- The status block arrives as a write transaction at the address
-  handler and is copied by the CPU.
-- sbp2_logical_unit and sbp2_target are never mapped.
-
-The only DMA_FROM_DEVICE region in the driver itself is
-management_orb.response, and it is the one that is not aligned:
-
-  64 byte line   256..319: request (32), response (16), response_bus (8),
-                           done.done and done.wait.lock (8)
-  128 byte line  256..383: additionally the rest of done and status
-
-While the response mapping is live, the CPU writes to the same line:
-response_bus, the request fields, the completion (wait_for_completion()
-and complete() take done.wait.lock), and status (memcpy() in
-complete_management_orb()). The write to response_bus comes right after
-dma_map_single() returns, so the line is dirty, with the old response
-in it, before the ORB is even sent. On unmap (and also on map for DMA_FROM_DEVICE in this tree),
-arm64 runs dcache_inval_poc() over 288..303. Both ends are partial
-lines, so it uses "dc civac" (clean and invalidate) rather than
-"dc ivac" for them. If the line is dirty at that point, the stale cached
-response is written back over what the target wrote. This is read from
-the code; I did not trace it or dump the corrupted response.
-
-The command ORB looks safe in the current code. Both of its regions are
-DMA_TO_DEVICE, and the target only reads them. The request is mapped
-last and not changed afterwards. The page table shares its first and
-last lines with request.data_descriptor, misc and command_block and
-with page_table_bus, which the CPU writes after the page table is
-mapped. For DMA_TO_DEVICE this is harmless: the map cleans the lines
-and the unmap does nothing on arm64.
-It would become a problem only if a DMA_FROM_DEVICE field were added
-next to them.
-
-One more observation, which I have not tested. Mainline arm64 selects
-DMA_BOUNCE_UNALIGNED_KMALLOC (arch/arm64/Kconfig in 7.4-rc7) and always
-sets up swiotlb for it. With it, dma_kmalloc_needs_bounce() is true for
-a 16 byte DMA_FROM_DEVICE mapping on a non-coherent device, so
-dma_direct_map_phys() would bounce the response through swiotlb and the
-corruption would probably not be visible. The Raspberry Pi tree comments
-that select out ("Disable this to save 64MB when DMA controllers can
-reach all of RAM"). So a test of the unaligned layout on another arm64
-board with a mainline configuration may not reproduce the problem, even
-though the layout is the same.
-
-Thanks,
-Daniel
+diff --git a/arch/arm/mach-imx/pm-imx5.c b/arch/arm/mach-imx/pm-imx5.c
+index 6f0de45b7..8f4dd82b9 100644
+--- a/arch/arm/mach-imx/pm-imx5.c
++++ b/arch/arm/mach-imx/pm-imx5.c
+@@ -381,15 +381,27 @@ static int __init imx5_pm_common_init(const struct imx5_pm_data *data)
+ 		return PTR_ERR(gpc_dvfs_clk);
+ 
+ 	ret = clk_prepare_enable(gpc_dvfs_clk);
+-	if (ret)
++	if (ret) {
++		clk_put(gpc_dvfs_clk);
+ 		return ret;
+-
+-	arm_pm_idle = imx5_pm_idle;
++	}
+ 
+ 	ccm_base = ioremap(data->ccm_addr, SZ_16K);
+ 	cortex_base = ioremap(data->cortex_addr, SZ_16K);
+ 	gpc_base = ioremap(data->gpc_addr, SZ_16K);
+-	WARN_ON(!ccm_base || !cortex_base || !gpc_base);
++	if (WARN_ON(!ccm_base || !cortex_base || !gpc_base)) {
++		iounmap(gpc_base);
++		iounmap(cortex_base);
++		iounmap(ccm_base);
++		gpc_base = NULL;
++		cortex_base = NULL;
++		ccm_base = NULL;
++		clk_disable_unprepare(gpc_dvfs_clk);
++		clk_put(gpc_dvfs_clk);
++		return -ENOMEM;
++	}
++
++	arm_pm_idle = imx5_pm_idle;
+ 
+ 	/* Set the registers to the default cpu idle state. */
+ 	mx5_cpu_lp_set(IMX5_DEFAULT_CPU_IDLE_STATE);
+-- 
+2.43.0
