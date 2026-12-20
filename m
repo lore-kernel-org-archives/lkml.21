@@ -1,63 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.62.254.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774801;
-	b=k9vTHgUFzDIVqxMwlpAwktgK2huCkpa842DrCkMucnxdjgYfxdfq1BaNQDMJ1onkaqc4
-	 WfloAG8vSCPcPdoUz77xypFTDp788ws6ni5o0P0Mdte8vTOvBNSGfawBU+XKMck4dDbhz
-	 0QF3678CI4r+cn9aVJKVnHpus7SB6fwGe+hDgrW8SwtPW8Esll/PTcQLHNxvpX1zSOkDy
-	 uID2FVGMKCw7co5BbAug2OQZ0qnBhthCzHdvs6QAH33nEO6KY59qmFMf9oT4ZqEY9Ku7h
-	 QY8CdmdEotXwZXQBIrcqr1c0BJOKUNnPnU9ZMgoTtK7BU79vzmth0oI/QWjBnUXsCNQ==
+	t=1797774916;
+	b=wXdoMy9hJu2fNnV/iuEobeBrLCvDJpxnR32YMcBP6pFVwCHW/QX4aDWh+8+4V4jnzmww
+	 RRRb1vSj3z4krCHml257AZf77D4YokQ4XUH9WM0frqZDnf3vzYgjB3usztwWENpUN68s/
+	 U1nSMW6rZ69qIc8trXH5STxZ8O4mzCQzTw7M28hqlURN5MXFpn6fEnBSYxgpUxr5/xsaL
+	 ypxO2rhxT2ZKtbPOaqJYCKgk11lPJEcFkmmqVcIUrcTou6vDKMuyCWjYNXmaK69pswySX
+	 wgEaSSzfZ3Q8Hhl6NQV9pJc2JhR7nA4oZAjOiTF3Q10wMrinOF/S2ER7AKxNSpxV26Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774801;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=r7NvDWizp6HARvO+UbIzb/E41MvIRyz8GbI4TCISmJ4=;
-	b=mlRRprOMy9hb0OuAcR1wuCbvC4I3mN+s3Bx77RHHCjCiVJczHxiZzN+RrHSFiEttls77
-	 8Oxb4xTuWCkPd33Wb/hu4wZMqkl3891a4CmcKLNGk3XYw1KJqvkUHI3GrQbDKNT16/tgt
-	 uJJa80rjmNUiESqHntrbZHrNknEFXwGn7NISeUkAeAEj2ouUz/rmstU7AJBDGEdpQOeEg
-	 5CdIJZvTNV70tylel2y4Gkdihg9Fs93QcJ4eD3Wvk82Jj6iBbGKpLr4VvZLpDs0UncVSC
-	 9g74VLg3y9PYm/WwUQRyN4DxUis+EwO6I9Wkgu//3n6Nkar2klgmkwz6en5Lr5C+1MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774916;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
+	b=IwTWHWjztglwMn3Yk0cFIrPb2P0RWclyGP6SeChIZVXr0DvdldJB0A4PaTvHm/UEHnQa
+	 K1J/HYJLPz1FHqW/ckGfWeyYgnTLMP6Hfxy654NL5c1EjrpJ4Wj35I0LtXUYB4JbFtHgA
+	 HA4ZXogK+oJTuoia0jcCx9di6D9XzS0yGI/Vr1NCmKIp66wJBd5W8xCuz8ZCPdfOAD6l9
+	 tHCBj4w8Xq0k4usmAh9CBS5/GtHMqZZUOCzlppdbBsiAnUfBOOEn3PH23G6yA8/X5NZq8
+	 +lylg+VkWIeKnPJE4mczfKLX+4u/8iRrNIzG4ewOiT2FEN5BT/TZT9aTKJ9MehaAszw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ilvokhin.com;
-	spf=pass smtp.mailfrom=ilvokhin.com;
-	dkim=pass header.d=ilvokhin.com header.i=@ilvokhin.com header.a=rsa-sha256 header.s=mail header.b=gKADEt66;
-	arc=none smtp.remote-ip=178.62.254.231
-Received: from mail.ilvokhin.com (mail.ilvokhin.com [178.62.254.231])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE48606A31A;
-	Sun, 20 Dec 2026 13:53:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE48606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ilvokhin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilvokhin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B895E606A31A;
+	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ilvokhin.com header.i=@ilvokhin.com header.a=rsa-sha256 header.s=mail header.b=gKADEt66
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilvokhin.com;
-	s=mail; t=1797774793;
-	bh=r7NvDWizp6HARvO+UbIzb/E41MvIRyz8GbI4TCISmJ4=;
-	h=From:To:Cc:Subject:Date;
-	b=gKADEt66S0Z5nx3GTxz//clgqyprlxeMSPVrEJewsWsyjlCggdc6BNQ5U6Qnk2ElW
-	 H5QlPPBMFfvLruKJY9grBn9md/aApy4aBxdqJdAQUy5kMS0wP612J3WLY74tBrBURm
-	 idQmEJzNbnB5L/LNVR1BdsxqDYv6CZX7qJYj5DDc=
-Received: from localhost.localdomain (shell.ilvokhin.com [138.68.190.75])
-	(Authenticated sender: d@ilvokhin.com)
-	by mail.ilvokhin.com (Postfix) with ESMTPSA id DE51511443E;
-	Sun, 20 Dec 2026 13:53:12 +0000 (UTC)
-From: Dmitry Ilvokhin <d@ilvokhin.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Dmitry Ilvokhin <d@ilvokhin.com>
-Subject: [PATCH] futex: Make futex_q_init visible to compiler
-Date: Sun, 20 Dec 2026 13:52:31 +0000
-Message-ID: <20261220135231.83200-1-d@ilvokhin.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A98A1F000D9;
+	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797774916;
+	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FiUEb3rgMbEdeLthKKCx7QvucWfjBlTA5xaKzwhPL1eK1fdsD8d0Vl6PFQJdYXzkM
+	 IoOkd9iU+kGmk6Fvmx2+a/nnlZRr5OP3RBibg5z5uccGg/doIZGaHkfJHoDxUpHVgI
+	 Lb9NPhixyTPCntxoGxXXi4V7AK4RnUJgGk+Seo9sMAmIQYbSJEQwZ0MWBXf4mMhX+f
+	 22pJaVPAkVIh4hWNKcfdffMiNs7qSoPA8ivGoMwHtOrB8R7gBG38nuf45Xbk3VfzBo
+	 bcU6Z0qR1T4W0bdtaPhAERmLkfsSpUDDm6bgdByQAu0IDubW7nhN4NkknmsLPUPqSm
+	 u5wDf3JBEEpTw==
+Date: Sun, 20 Dec 2026 15:55:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+Message-ID: <ayfeQLbAzidyTY5q@kernel.org>
+References: <20261220023749.2382873-1-jarkko@kernel.org>
+ <20261220023749.2382873-3-jarkko@kernel.org>
+ <ayezc_NFWte7eKo7@kernel.org>
+ <aye0UlSQioaDdTaC@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,179 +84,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aye0UlSQioaDdTaC@kernel.org>
 
-Constant futex_q_init defined in kernel/futex/requeue.c translation
-unit. Because of that compiler is not aware futex_q_init has only few
-non-zero fields and generates suboptimal code for struct futex_q
-initialisation in other translation units.
+On Sun, Dec 20, 2026 at 12:56:22PM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 20, 2026 at 12:52:39PM +0200, Jarkko Sakkinen wrote:
+> > On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
+> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > > 
+> > > vtpm_proxy_fops_read() waits for a TPM command even when the emulator
+> > > sets O_NONBLOCK. If two readers wake up for the same command, the
+> > > second can return zero bytes because the first already cleared req_len.
+> > > 
+> > > Check req_len under buf_lock. If no command is available, return
+> > > -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
+> > > acquiring buf_lock.
+> > > 
+> > > The wait condition and the status callback run without buf_lock. Use
+> > > atomic bit operations for the flags and pair the lockless reads of the
+> > > request and response lengths with WRITE_ONCE().
+> > > 
+> > > Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > I'll drop the two tpm_vtpm_proxy patches from this series, and
+> > make a dedicated series for it.
+> > 
+> > I have more improvements for it and it is not interesting for
+> > the integrity features.
+> > 
+> > It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
+> > where I've seen it being used.  However, it lacks the main
+> > feature for this use case, which would be boot time deployment,
+> > which it existentially must have.
+> > 
+> > With FPGA given extra slow init and constant triggering have
+> > devastating effect too. It's like if on ASIC we get the init
+> > to 50 ms then on FPGA it will be 1000 ms.
+> 
+> This thought came up after I got "ASIC versions" init from
+> 1000 ms down to 50 ms, which is already much more acceptable.
+> It was quite horrible to work on a RISC-V SoC on FPGA with
+> the current driver few years ago.
 
-For example, GCC 16.2.1 generates memcpy()-like loop for struct futex_q
-init in __futex_wait() for x86_64:
+So to put other words: I know it can be useful when you need it
+so let's fix it:
 
-    501: mov %edx,%eax
-    503: add $0x20,%edx
-    506: mov -0x7d9e9460(%rax),%r9
-    50d: mov -0x7d9e9458(%rax),%rdi
-    514: mov -0x7d9e9450(%rax),%rsi
-    51b: mov -0x7d9e9448(%rax),%rcx
-    522: mov %r9,(%rsp,%rax,1)
-    526: mov %rdi,0x8(%rsp,%rax,1)
-    52b: mov %rsi,0x10(%rsp,%rax,1)
-    530: mov %rcx,0x18(%rsp,%rax,1)
-    535: cmp $0x80,%edx
-    53b: jb  501
+1. Performance and availability stuff that I'm working on now.
+2. Boot-time static executable payload.  We'll see when.
 
-Convert futex_q_init to FUTEX_Q_INIT macro and define it in
-kernel/futex/futex.h header to make it visible in all translation units
-to improve code generation.
+Second is a sudoku of options but it can't be as tricky as SGX
+at least. I try a bunch of approaches at one point. 
 
-Explicit zero initialisation of requeue_state field was dropped to avoid
-moving of Q_REQUEUE_PI_NONE.
-
-With patch applied, GCC 16.2.1 on x86_64 produces a better code:
-
-    501: mov  %eax,%edx
-    503: add  $0x20,%eax
-    506: movq $0x0,(%rsp,%rdx,1)
-    50e: movq $0x0,0x8(%rsp,%rdx,1)
-    517: movq $0x0,0x10(%rsp,%rdx,1)
-    520: movq $0x0,0x18(%rsp,%rdx,1)
-    529: cmp  $0x80,%eax
-    52e: jb   5501
-
-This gives -1.9% instructions:k on KVM measured by:
-
-    perf stat -e instructions:k -r 10 \
-        perf bench futex hash -t 1 -r 1
-
- Metric          Baseline              Patched               Delta
-+------------------------------------------------------------------+
- instructions:k  3453597397 (+-0.03%)  3387471385 (+-0.03%)  -1.95%
-
-That is beind said, I think the main benefit is to avoid cache miss on
-futex_q_init read access in __futex_wait() and it quite hard to capture
-with microbenchmarks, since it constantly hammers this memory location.
-
-Clang (23.1.5) a bit more stubborn and refused to produce better code
-until recently [1], but next release should improve code generation as
-well.
-
-Since there is no need to have futex_q_init global anymore,
-bloat-o-meter reports -162 bytes image size decrease on x86_64,
-defconfig.
-
-Link: https://github.com/llvm/llvm-project/pull/240876 [1]
-Signed-off-by: Dmitry Ilvokhin <d@ilvokhin.com>
----
- io_uring/futex.c        |  2 +-
- kernel/futex/futex.h    |  7 ++++++-
- kernel/futex/pi.c       |  2 +-
- kernel/futex/requeue.c  | 10 +---------
- kernel/futex/syscalls.c |  2 +-
- kernel/futex/waitwake.c |  2 +-
- 6 files changed, 11 insertions(+), 14 deletions(-)
-
-diff --git a/io_uring/futex.c b/io_uring/futex.c
-index 615eaa9104b1..cf6f99e63037 100644
---- a/io_uring/futex.c
-+++ b/io_uring/futex.c
-@@ -337,7 +337,7 @@ int io_futex_wait(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	req->flags |= REQ_F_ASYNC_DATA;
- 	req->async_data = ifd;
--	ifd->q = futex_q_init;
-+	ifd->q = FUTEX_Q_INIT;
- 	ifd->q.bitset = iof->futex_mask;
- 	ifd->q.wake = io_futex_wake_fn;
- 	ifd->req = req;
-diff --git a/kernel/futex/futex.h b/kernel/futex/futex.h
-index f00f0863ed44..d4c80673758b 100644
---- a/kernel/futex/futex.h
-+++ b/kernel/futex/futex.h
-@@ -224,7 +224,12 @@ struct futex_q {
- #endif
- } __randomize_layout;
- 
--extern const struct futex_q futex_q_init;
-+#define FUTEX_Q_INIT (struct futex_q) {				\
-+	/* list gets initialized in futex_queue() */		\
-+	.wake		= futex_wake_mark,			\
-+	.key		= FUTEX_KEY_INIT,			\
-+	.bitset		= FUTEX_BITSET_MATCH_ANY,		\
-+}
- 
- enum futex_access {
- 	FUTEX_READ,
-diff --git a/kernel/futex/pi.c b/kernel/futex/pi.c
-index 98f1b962e59a..e715e356897f 100644
---- a/kernel/futex/pi.c
-+++ b/kernel/futex/pi.c
-@@ -990,7 +990,7 @@ int futex_lock_pi(u32 __user *uaddr, unsigned int flags, ktime_t *time, int tryl
- 	struct hrtimer_sleeper timeout, *to;
- 	struct task_struct *exiting;
- 	struct rt_mutex_waiter rt_waiter;
--	struct futex_q q = futex_q_init;
-+	struct futex_q q = FUTEX_Q_INIT;
- 	DEFINE_WAKE_Q(wake_q);
- 	int res, ret;
- 
-diff --git a/kernel/futex/requeue.c b/kernel/futex/requeue.c
-index 150517b9ee6d..86e8d94e70f3 100644
---- a/kernel/futex/requeue.c
-+++ b/kernel/futex/requeue.c
-@@ -57,14 +57,6 @@ enum {
- 	Q_REQUEUE_PI_LOCKED,
- };
- 
--const struct futex_q futex_q_init = {
--	/* list gets initialized in futex_queue()*/
--	.wake		= futex_wake_mark,
--	.key		= FUTEX_KEY_INIT,
--	.bitset		= FUTEX_BITSET_MATCH_ANY,
--	.requeue_state	= ATOMIC_INIT(Q_REQUEUE_PI_NONE),
--};
--
- /**
-  * requeue_futex() - Requeue a futex_q from one hb to another
-  * @q:		the futex_q to requeue
-@@ -801,7 +793,7 @@ int futex_wait_requeue_pi(u32 __user *uaddr, unsigned int flags,
- 	struct hrtimer_sleeper timeout, *to;
- 	struct rt_mutex_waiter rt_waiter;
- 	union futex_key key2 = FUTEX_KEY_INIT;
--	struct futex_q q = futex_q_init;
-+	struct futex_q q = FUTEX_Q_INIT;
- 	struct rt_mutex_base *pi_mutex;
- 	int res, ret;
- 
-diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
-index 2fa19d9d008d..29c0b4beccdf 100644
---- a/kernel/futex/syscalls.c
-+++ b/kernel/futex/syscalls.c
-@@ -247,7 +247,7 @@ int futex_parse_waitv(struct futex_vector *futexv,
- 		futexv[i].w.flags = flags;
- 		futexv[i].w.val = aux.val;
- 		futexv[i].w.uaddr = aux.uaddr;
--		futexv[i].q = futex_q_init;
-+		futexv[i].q = FUTEX_Q_INIT;
- 		futexv[i].q.wake = wake;
- 		futexv[i].q.wake_data = wake_data;
- 	}
-diff --git a/kernel/futex/waitwake.c b/kernel/futex/waitwake.c
-index cf18309e5770..1463bf964721 100644
---- a/kernel/futex/waitwake.c
-+++ b/kernel/futex/waitwake.c
-@@ -701,7 +701,7 @@ int futex_wait_setup(u32 __user *uaddr, u32 val, unsigned int flags,
- int __futex_wait(u32 __user *uaddr, unsigned int flags, u32 val,
- 		 struct hrtimer_sleeper *to, u32 bitset)
- {
--	struct futex_q q = futex_q_init;
-+	struct futex_q q = FUTEX_Q_INIT;
- 	int ret;
- 
- 	if (!bitset)
-
-base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
--- 
-2.56.1
-
+Br, Jarkko
