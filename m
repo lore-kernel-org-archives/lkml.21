@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777816;
-	b=LDqWnbl0kIHXoR8OztgFfxgpmYLlCIfLXd66ixgCdAz9zqeZqRTB876BU7+FtcYGjNsy
-	 zLgexcAsWy+VgCbW6CVrECR7aB915XQ1bX7UrXR1Q2IZTOrJgrXOmD99yI98XxJP+46Wr
-	 I0NcN4/z0bWadSMUYihaq1XwfR7GuWmr5zXChF/ItzE0bzxqdPGIBLewLX93DVNyaOJgJ
-	 ZO95fx3MVog1Hrjj+DTw6I5bETnqVaUIa8XUMp6y/HLpS8c2stFMg0GfgvBgmWIZ4cY9H
-	 xBPQCAvft4owCVHQu87mECYzWns5PIQTv9T806r2MZtzYf94vffEY7Ezh+sN64Vxh+A==
+	t=1797778030;
+	b=f2qdeXz5FlGhLShFx/lAOp6sxW1dax1yqUgtTBkju13RUxIqXoziAdvy2OLLXZJP2ktI
+	 1p253/yTKdSz7WAUsXY0ybASbNM+gxaBEIV4DOoXD6dX4tE1NtDuNbXjd1Pt8D1dmky87
+	 N/83IvRbqcXg6uqPmSZdQKIll8qIrEEjIOh25JlFQERg/BSawQQnUO/jCtYLDXJdtH44i
+	 gvr/OnJpVDOkvcRpc6pUr67rG8/VnySjR9FrpkcDGD5Sc5LWoIzK8UK7MKej14L8XFf6A
+	 ucnPRYo/fi4DBBBf8bUK5seLUuLjSuKC2TiDyHXAPGA0+u7Rn0UrV+4iU6gyGxJSqYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777816;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T3HAlXundyDTPy/ngWtaHW3mAJ/pzSzumNzaYFD1vEE=;
-	b=FSniePRWm59NJGXx7hgGyhWm3dexuC8CK1GNrNIRX+fmVULlBl/icZlZaWsarqblv+f6
-	 1/QIVhmPMbadvkZF6I3oENPbM8F+Wcqwp9RtPzKHE77FJYrf5Qf3ZplqCB9WguItDwqBa
-	 3vLDbfG7q3LswswOnpjXtb+XQsY0tJcVwnQyxjbTxUm5OrG8aIZ13NlrJBp653TOkY3Y0
-	 UHMo7R1lnXtbPLi05rFCQKbYifmw2qA9TEu1uerx6tyBi2+p62wdTge1X9XvWdS5e3Sjp
-	 gFiKO8JtcaAHt4agAOO2nI/4twqXoOZxjXtWnGH+ajb/9YMmOwHLYCt+kinhBfCez4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778030;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
+	b=QVdOlMQ+wPvhbaur6Xm6onDDJq4WpCmlTxZSnoh6odMQxrfsy1GT8hTxxyr7EFpdjo4A
+	 UiJQj8AABl1qxsUtWkqqDC7Wt5yD2KiqsipfdC/ljXuWtYoCqmHqtaFQk3zOmC+ohovHP
+	 YSH0BlK4gyyNBk3eyBsVTxe9ZEWtUqQwsPd/Ul/1E3KbXCVHogFtFoH85MBIG4HIaY903
+	 gd0D+lzPkoruTxSzhJ+LO3hH61IyfPBE9sjy+iOZNyqROn5UjAshQWOPxIVXqmx08wr3c
+	 iqX5Y5Af1jG4Jirk8K3sXQsDTuNy3pUBHGrulSvFdp77g89aho3nBiB/7lYEFpRjbgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fS8TCWQ1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53883606A31A;
-	Sun, 20 Dec 2026 14:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A58606A325;
+	Sun, 20 Dec 2026 14:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A58606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fS8TCWQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC381F000D9;
-	Sun, 20 Dec 2026 14:43:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797777815;
-	bh=T3HAlXundyDTPy/ngWtaHW3mAJ/pzSzumNzaYFD1vEE=;
-	h=From:To:Cc:Subject:Date;
-	b=fS8TCWQ1/LRtBuYknqX3yyXBQQreUzDmy1MAnlEDjRKpnVPkwidyg7z5rairh7UlG
-	 bHhE5G7rWu0aWwSQc6APBOnUeYS0hHZQZ5a6t1W3xPQFzD9FArAQCGbooM/70C7lVn
-	 dI/2H9FwIFqCPXVICEz1a79Y7AokBzjvIK2ZOEhXMPHMStG94DXxDUfjUQER7OC/Jw
-	 lJX2YjITudMKPzNR4hmzoE+w3NPX4HmfnWBlAlHaz3vwlm8BTmf+QakW4o6bOjaS0Y
-	 4PCkDent1DAxQLWcd//w6jwxm0c1D8Ui+IPmTnjBAa8ifoUp6bWf2b+cZR1e1NjIVT
-	 GyMX4EcBg5h2w==
-From: Sasha Levin <sashal@kernel.org>
-To: Alexander Graf <graf@amazon.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	David Hildenbrand <david@kernel.org>,
-	Shivank Garg <shivankg@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	linux-next@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797778017; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
+	b=po57uCjErwUz6lhJAGm4dClWJa57wf4Rb/8aLtQqmICifNlzdsliOe9G1JcL3tuuBU+SVUmt1e+iCAVIBPbb9NnMrBl3MqujlCY+U9vjAqhXlIsfuUqw8eUAKVjYWq1qjZUtp9zjjD+NZVsxZknghUzo2l9yw+QjEH7dir1/uhk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi63_1797778014;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi63_1797778014 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sun, 20 Dec 2026 22:46:55 +0800
+From: fangyu.yu@linux.alibaba.com
+To: anup@brainfault.org,
+	atish.patra@linux.dev,
+	andrew.jones@linux.dev,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	fangyu.yu@linux.alibaba.com,
+	guoren@kernel.org,
+	kvm-riscv@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nitro_enclaves: don't use PROCESS_PAGES_NON_PREEMPT_BATCH
-Date: Sun, 20 Dec 2026 09:43:33 -0500
-Message-ID: <20261220144333.2625612-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Subject: [RFC PATCH 0/7] RISC-V: KVM: Migrate SBI PMU hardware counter state
+Date: Sun, 20 Dec 2026 22:46:27 +0800
+Message-Id: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,59 +79,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ne_zero_span_pages() caps the zeroing span at
-PROCESS_PAGES_NON_PREEMPT_BATCH when the preemption model is not
-preemptible. Commit ba9ec212f583 ("mm/memory: drop
-PROCESS_PAGES_NON_PREEMPT_BATCH") in the mm tree removes that constant,
-so the driver no longer builds once the two trees are merged:
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-  drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:22: error: 'PROCESS_PAGES_NON_PREEMPT_BATCH' undeclared (first use in this function)
+A guest can migrate with perf events open. On arm64 and x86, KVM
+already lets userspace save and restore guest PMU counter values and
+event selectors during migration.
 
-Clear a single page per span in that case, as the mm commit does in
-clear_contig_highpages(). Since commit 7dadeaa6e851 ("sched: Further
-restrict the preemption modes"), x86 and arm64, the only architectures
-this driver builds on, only offer preemptible models, so this changes
-nothing in practice.
+On RISC-V, KVM owns the counter bindings and the address of the SBI PMU
+snapshot page. The VMM currently has no way to transfer either to the
+destination.
 
-Fixes: 2dba97359cd7 ("nitro_enclaves: Add NE_ALLOC_MEMORY ioctl")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+In a Linux guest running perf stat, migration completed but the next
+counter read trapped as an illegal instruction in
+riscv_pmu_ctr_read_csr(). A guest that had only registered a snapshot
+page also lost that registration. Registering the same page again on
+the destination made the next snapshot succeed.
+
+Design notes
+============
+
+* Expose one GLOBAL register per vCPU and one COUNTER(i) per hardware
+  counter through ONE_REG. With the source vCPU stopped, the VMM reads
+  GLOBAL to find counters with a binding or a nonzero value. Stopping
+  a counter with SBI_PMU_STOP_FLAG_RESET releases the binding but
+  preserves the count. A zero event index lets KVM restore that count
+  without allocating a perf event. GLOBAL also carries the snapshot
+  GPA and the started and overflow masks. SIP carries the pending PMU
+  interrupt.
+
+* On the destination, the VMM restores guest RAM and stages the counter
+  records on a vCPU that has never run. Writing GLOBAL from the thread
+  that will run the vCPU lets KVM validate the complete set and create
+  its perf events before installing them. If this fails, the previously
+  installed PMU state remains intact.
+
+* Both ends must expose the same virtual counter layout. The ABI covers
+  standard hardware and cache events. For raw events, the VMM must also
+  ensure that every eligible hart interprets the selectors and filters
+  consistently. A bound SBI firmware event makes saving GLOBAL return
+  -EOPNOTSUPP, even when the counter is stopped.
+
+The series is based on Linux 7.4-rc7 plus mainline changes through
+d74658b96e25.
+
+Testing
+=======
+
+I tested round-trip migration on an RV64 L1 host running under QEMU
+TCG. Both L2 QEMU processes used KVM and the modified QEMU branch [1]
+with -cpu host,debug=off,x-kvm-pmu-state-migration=on.
+
+The guest collected 72 consecutive samples in each configuration,
+with one vCPU (aia=none) and four vCPUs (aia=aplic-imsic). I also
+verified that stopped counters retained their values across migration
+and that RESET preserved the count until CLEAR_VALUE was requested.
+
+get-reg-list --config=sbi-pmu and sbi_pmu_test passed with both 18
+and 31 hardware counters.
+
+[1] https://github.com/fangyu0809/qemu/tree/riscv-kvm-vpmu-migration-rfc
+
 ---
-Build tested on char-misc-next, with and without ba9ec212f583 on top
-(x86_64 with gcc, arm64 with clang). I have no Nitro hardware to run it
-on. ba9ec212f583 is in David's 7.5 MM pull to Linus, so the merge
-window build breaks the same way if char-misc goes in without this.
+LLM-based coding assistants were used for code exploration,
+implementation, patch review, test execution, and drafting/editing
+commit messages and this cover letter. I reviewed and finalized all
+resulting code and text.
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Fangyu Yu (7):
+  RISC-V: KVM: Track auto-started PMU counters
+  RISC-V: KVM: Separate PMU event allocation from installation
+  RISC-V: KVM: Support larger SBI state registers in ONE_REG
+  RISC-V: KVM: Implement ONE_REG for SBI PMU hardware state
+  RISC-V: KVM: Support migration of raw SBI PMU events
+  KVM: riscv: selftests: Add SBI PMU state to get-reg-list test
+  KVM: riscv: selftests: Test SBI PMU state save and restore
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index e131502560683..f19bd46ceaffe 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -4483,9 +4483,8 @@ static int ne_zero_span(void *arg, struct page *page, u64 off, u64 len)
- 
- /*
-  * How much of a run one span of the zeroing walk covers. clear_user_highpages()
-- * does not reschedule, so under a cooperatively scheduled model a caller has to
-- * keep a batch within PROCESS_PAGES_NON_PREEMPT_BATCH, which is a single page on
-- * every architecture that does not supply its own clear_pages(). Under
-+ * does not reschedule, so under a cooperatively scheduled model clear a single
-+ * page per span and let the walk reschedule between spans. Under
-  * PREEMPT_DYNAMIC the model comes from the command line, so this asks at run
-  * time rather than testing a config symbol. Either way NE_ZERO_SPAN_PAGES stays
-  * the upper bound, so a fatal signal is still noticed within a few megabytes of
-@@ -4496,8 +4495,7 @@ static unsigned long ne_zero_span_pages(void)
- 	if (preempt_model_preemptible())
- 		return NE_ZERO_SPAN_PAGES;
- 
--	return min_t(unsigned long, NE_ZERO_SPAN_PAGES,
--		     PROCESS_PAGES_NON_PREEMPT_BATCH);
-+	return 1;
- }
- 
- /**
+ Documentation/virt/kvm/api.rst                |  83 ++++
+ arch/riscv/include/asm/kvm_vcpu_pmu.h         |   9 +-
+ arch/riscv/include/asm/kvm_vcpu_sbi.h         |   2 +
+ arch/riscv/include/uapi/asm/kvm.h             |  35 ++
+ arch/riscv/kvm/vcpu.c                         |   7 +-
+ arch/riscv/kvm/vcpu_pmu.c                     | 380 ++++++++++++++++--
+ arch/riscv/kvm/vcpu_sbi.c                     |  73 +---
+ arch/riscv/kvm/vcpu_sbi_pmu.c                 |  30 ++
+ .../selftests/kvm/riscv/get-reg-list.c        |  31 +-
+ .../selftests/kvm/riscv/sbi_pmu_test.c        | 120 +++++-
+ 10 files changed, 674 insertions(+), 96 deletions(-)
 
-base-commit: 56eb0eec6fcfae309096f144903b85a7923352bd
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-2.53.0
+2.50.1
 
