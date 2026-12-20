@@ -1,78 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797775643;
-	b=txKtRR3oFrbyVf3bFWzz7jcbEDUQFSGty0iBm9jgrCxCIyMCq6LCBEAvCFE6PN0laTBg
-	 NcsMM/ftqt+PpHnxZK+NKCGXI8dbABhBo0I+mAe0pAyxhJYLNz/PBiy39CUQPBU7LTB+z
-	 umFNqbesI+o/zj8i1un1FWusdtncNyO0wD9eFmAJ10cQvSUweF7nZrxXhxKlL7HzpKUYg
-	 FUjfRviECzAwT3/Hqo1k0SR0x/v1ZrYHkjR++ZuoPLrmknX/IR8ueSIqC9U3rfj1iLCcy
-	 6PvSqkOorYQSiZQY2gCMdxlMU2IqJ3E4cPgppdGYGjFHp+ZnwuYhy4OTwS+sfX0t+WQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775643;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jfJChiGzdNDhlUI3rQBboTwmj6TlsnSKXvhDGSA6HzI=;
-	b=Y/WoKClhM2pzIe1+J89FZwVYUZ0KpsR+by1B11KGZ/N5/ZszqL1X0IcW7cAIoj3KNvLZ
-	 gxpeorwCKRD0YPk95j8jdDoPWFZX0lDWHQzB6z0eCoP3r/6BxC2dzkWpF5LG+MeEf85A3
-	 GSfboefk4aJGYiFa3jTqkKfYi5xrDqG6D35aGFXfpwq6Q6yyiBK0XZu0BmC5kgeGHeg/l
-	 T96bGJtVHm+RytQJON3qxNaM0WTiQ4m6htAoIfUxH0QLQYpsiENWQKfmdkoOrgFJ165em
-	 qVDt04V5sjII9f94DOR3+9VOWVUPUg+kst1rFg+z6EkesJKnQgfJN/ZZU1iXjlhidNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVBIrS28;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22365606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:07:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVBIrS28
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797775642;
-	b=bnFqc+E15OmUEx+z+u8oKf7cnVBpIl83dU6Yi85gfj9bmT8zbvouGX1711azcjTvM2Mf
-	 Z4vH4o90u6wGAsYEw4cLVIEPWhRoE4uieL0kG5Iyx8XXTy/8D8VK+D6vmMY7ZVRW8H+ia
-	 lx0bYfsosbYVuhIiZqhMbU6eqPNykMcte0lDvBpsrtYAIpQbKWF1DRLALStlosW/U1JAj
-	 92lyah43xZdtX5lYSL+Mffqo/KYyHmVhbDKg+Y3NGEnu1Apm2xAWYXUEZJpn7PFDMcjWo
-	 o5j8PdKcQvYH+9Zp8rFQlvabzp2NKaPYY8vcAaY8AXlgRDZsg26YEveT7RjjcCdBUUA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797775642;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jfJChiGzdNDhlUI3rQBboTwmj6TlsnSKXvhDGSA6HzI=;
-	b=O9XPzgDPXyW+/ZQz0v76N3D0dVwZwTyAp1S2SUmuqLRm58AKVITWGEt9/Dr8zEuQ9on6
-	 WaOo8AnEnSoQCgLZ2tdEbQBtRvGro0iTy01vwdSK4SxhuYqa46TCYsAa6j+rH/0TbRrvt
-	 j5DirT4ZF4zlCglIziJjz4DmSyBmd7SyY4Ag96atY8eYTS+n90VrYctrvsg58VPThxeMx
-	 w3ZLH4IhREnwIYOZYIiVcrOu0V8GpjWBApDx2dsiof9LtlmKdqjPu6XESMjtee6DDJ+8G
-	 McENtonRs+0zeQCjkSo6Zi3E1LISqmYW3Um0ym9q6U+4JgWQwBoYZZwH1QQQjci1fqQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.208
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797775656;
+	b=Oo/JLq8YpcH+vMBZylQimk66xKwTdbacfOoZ90KB0KmTJsmdSw8NvHeBExFIejxjWSSL
+	 x2q80z91GMJWr6IO4Z3Gg4bzeSzxms79IhWQLyEFJW+LdwEa4fv2Qd6BKwxVaXH6XtcWD
+	 L1eIwimJe4RfsugaxGLtQHC4o2WGRvmtxNnRzHttUpICktkfjt8pGwO85qdnGKiM/5LO3
+	 kmZtozZmpuVtkKJzMU4z5mfPvB3my4I52E2rurqg+nrAnWgdov1fYoXX8P016yO1Eq109
+	 4HYu/y7TyDo5bC+3r3R7GDW5r0OKNyq831xUaddf2U6TITuj7PGhMjkY6iZR+SphqvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775656;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=wohqYtjhaIQT5p9RCO/YZdIpv91jUcEkfIjOP51Q9ps=;
+	b=P2mKOdIdHXBv9yarR6NDNEDR3kopONObBUuJJFIKweYoEate+z50sKYJf7wHzW7oubWu
+	 2Cg1y/md3BSzOqW5NS0ZjipWn7mNu+pdN7IYyfGPOd9dAagOvyF/2B7KO91ji4bCfQSXZ
+	 bSV3k6O3bgxAz1xAj5eVsHy3ph+eJz1HNLu6w2s8WTnC6e2aBWU5Wf17h41Ykq0DouHda
+	 FppMSVmKCaMlAC+KeYRh0BF4EPBSOCkhZDQ+I4zsilcDt8EskfAVUKluTQaBoGCc6kJVr
+	 BYey9pbqXRFHBh9KB8WU8ANI0WtdqpW7ihf907aUwjAwv4huWKWm6LHlpiHIGU/u4nw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O17QKrg8;
+	arc=none smtp.remote-ip=95.215.58.208
+Received: from mta1.migadu.com (out-208.mta1.migadu.com [95.215.58.208])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 58C8B1F000D9;
-	Sun, 20 Dec 2026 14:07:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797775642;
-	bh=jfJChiGzdNDhlUI3rQBboTwmj6TlsnSKXvhDGSA6HzI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=eVBIrS28wEw+idK0I2EuLqxE2NXUFi/a/u5HjNp3MR5c3CvHggUacXt4VWALKN/Wy
-	 /mKMb04+fKjc/+DPBf6vr5nNJyj3ULCXU1eqhJ9JexiDUInjfLa+U31oEYD4JpYqm1
-	 /FMofBxBDShqBaaHb1F5F/GL1uXlugUg2c0IUeerIrglaex+ieUWfS5PNHB7AwwgmL
-	 mecbKvcyw4JCSj74SAI3Jekf1lzZfa7po4PrfZJMACglB/qjqJcKP7yWxzErCZKoV6
-	 DfcbPTSv1ai5N+3+iDv5o2Rr2kM4EgUDDutkgit6o9goFR9VeVZpPikK+5oVpPVI3E
-	 9IiqJR7KoQSqg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C64C055CE6;
-	Sun, 20 Dec 2026 14:07:21 +0000 (UTC)
-From: Jeronimo Garcia via B4 Relay <devnull+garciaj.uk.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 14:07:22 +0000
-Subject: [PATCH] isa: Fix kernel-doc parameter name in max_num_isa_dev()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8205606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8205606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O17QKrg8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=UbHNWtF24q5WA6uhxzQBPnO8tQaEQBF5ENJQGl6374U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797775652; v=1; x=1798380452;
+ b=O17QKrg80My5EPUv4v27f8BkNhalr3eoF7haIgo1broYrYstt4msvWHc6DZvM4G9Kxxa/56b
+ zv70psxVw8lUDOlEKClnBeI9XDSFCm3NaPTtIPsYl8ZsX++zNk+uscqSoEyeBCwx+IgxbDV84ZR
+ /3q9eyQTlfktlBiH69MGtbHA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 33cad3b293ea22e9;
+	Sun, 20 Dec 2026 14:07:32 +0000
+X-Mizu-Trace-ID: 33cad3b293ea22e9
+X-Migadu-Flow: FLOW_OUT
+From: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
+To: linux-riscv@lists.infradead.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Anup Patel <anup@brainfault.org>
+Cc: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Atish Patra <atish.patra@linux.dev>,
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+Subject: [PATCH 0/7] RISCV: KVM: add SBI SSE extension support
+Date: Sun, 20 Dec 2026 15:07:18 +0100
+Message-ID: <20261220140727.1258131-1-clement.leger@linux.dev>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,62 +72,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-isa-kdoc-param-v1-1-42b96267353d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMAyA4VchPduk7KDiqxAO3ValEIGsYEzI3
- t2Bx+/w/zuYJBWDR7VDko+azlNBfakg9Dy9BDUWgyN3rZ0jVGMc4xxw4cRv9ESN3H28MQUo0ZL
- kqd9z2HZ/2+YHCetxgZx/t8e5WXIAAAA=
-X-Change-ID: 20261220-isa-kdoc-param-b009e8bd7a0c
-To: William Breathitt Gray <wbg@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, Jeronimo Garcia <garciaj.uk@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797775641; l=1182;
- i=garciaj.uk@gmail.com; s=20261220; h=from:subject:message-id;
- bh=058uA/+jzPM8JqYULcfpKiymNvcGDyK+X+Z1OHnxE1c=;
- b=T+m41e1o+sWXHzvo/slVGxA+DU6RRLBQe467L4bf/2fRKdzgcqPvvLZxeZRV2LyWrXzi87jhA
- erCtkUQzbHPBLG/T86EUoIGLU3pGe+gbxPWZjdsUd9eQNTF0InOanPV
-X-Developer-Key: i=garciaj.uk@gmail.com; a=ed25519;
- pk=BS3LSKjxjNIWqCpNdAb7AJ5YUhoJ9gmzZqnjKAr31rU=
-X-Endpoint-Received: by B4 Relay for garciaj.uk@gmail.com/20261220 with
- auth_id=1938
-X-Original-From: Jeronimo Garcia <garciaj.uk@gmail.com>
-Reply-To: garciaj.uk@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Jeronimo Garcia <garciaj.uk@gmail.com>
+This series adds support for the SBI SSE (Supervisor Software Events)
+extension to RISC-V KVM. The first five patches prepare for the
+support of SSE:
 
-The kernel-doc for max_num_isa_dev() names its parameter
-@__ida_dev_ext, but the macro argument is __isa_dev_ext. That makes
-scripts/kernel-doc -Wall complain about a missing description and an
-excess one. Just fix the name in the comment.
+- Patch 1 fixes a bug in the vCPU reset path. The reset ran with
+  preemption disabled, but some reset steps can sleep (the PMU reset
+  releases perf events and the SBI reset hooks take locks). The reset
+  now runs in a sleepable context. This is needed as well for SSE
+  which calls sleeping function in the reset path.
 
-Fixes: d9a9c6172d1c ("isa: Implement the max_num_isa_dev macro")
-Signed-off-by: Jeronimo Garcia <garciaj.uk@gmail.com>
----
- include/linux/isa.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Patches 2 and 3 add new hooks to the KVM SBI framework: global and
+  per-VM init/exit hooks, and a vcpu_post_init hook that runs once the
+  vCPU configuration is resolved completely. That needed for SSE
+  to check event support. Some events needs specific hardware
+  features and that must be resolved before evaluating that.
 
-diff --git a/include/linux/isa.h b/include/linux/isa.h
-index 4fbbf5e36e08..47770815353f 100644
---- a/include/linux/isa.h
-+++ b/include/linux/isa.h
-@@ -93,7 +93,7 @@ module_isa_driver_exit(__isa_driver)
- 
- /**
-  * max_num_isa_dev() - Maximum possible number registered of an ISA device
-- * @__ida_dev_ext: ISA device address extent
-+ * @__isa_dev_ext: ISA device address extent
-  *
-  * The highest base address possible for an ISA device is 0x3FF; this results in
-  * 1024 possible base addresses. Dividing the number of possible base addresses
+- Patch 4 allows SBI extensions handler to resume the guest without
+  any register update, which is needed to return from an SSE handler.
 
----
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
-change-id: 20261220-isa-kdoc-param-b009e8bd7a0c
+- Patch 5 factors the common vCPU running check into a helper since
+  this is used as well for SSE support to determine if a vCPU is
+  runnable.
 
-Best regards,
---  
-Jeronimo Garcia <garciaj.uk@gmail.com>
+Finally, patch 6 adds the SSE extension itself and patch 7 delivers PMU
+counter overflows to the guest as LOCAL_PMU_OVERFLOW SSE events when the
+guest enabled that event.
 
+This series applies on top of the Linux RISC-V SBI SSE support [1] since
+it uses defines from it. it was tested using both kvm-unit-tests SSE
+tests and a Linux kernel running the SSE test module. Additionnal tests
+have been added to kvm-unit-tests to validate KVM specific support [2].
 
+Link: https://lore.kernel.org/linux-riscv/20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com/#t [1]
+Link: https://github.com/clementleger/kvm-unit-tests/tree/dev/cleger/sse_enhanced [2]
+
+Clément Léger (7):
+  RISCV: KVM: run vcpu reset in sleepable process context
+  RISCV: KVM: add global and per-VM init/exit hooks for SBI extensions
+  RISCV: KVM: add vcpu_post_init hook for SBI extensions
+  RISCV: KVM: allow returning to guest without updating registers
+  RISCV: KVM: add kvm_riscv_vcpu_running() helper
+  RISCV: KVM: add SBI SSE extension support
+  RISCV: KVM: add SBI SSE PMU overflow event support
+
+ arch/riscv/include/asm/csr.h              |    3 +-
+ arch/riscv/include/asm/kvm_host.h         |    8 +
+ arch/riscv/include/asm/kvm_vcpu_pmu.h     |    2 +
+ arch/riscv/include/asm/kvm_vcpu_sbi.h     |   33 +
+ arch/riscv/include/asm/kvm_vcpu_sbi_sse.h |   72 ++
+ arch/riscv/include/uapi/asm/kvm.h         |    1 +
+ arch/riscv/kvm/Makefile                   |    1 +
+ arch/riscv/kvm/main.c                     |   23 +-
+ arch/riscv/kvm/vcpu.c                     |   47 +-
+ arch/riscv/kvm/vcpu_config.c              |    1 +
+ arch/riscv/kvm/vcpu_pmu.c                 |   37 +-
+ arch/riscv/kvm/vcpu_sbi.c                 |  110 +-
+ arch/riscv/kvm/vcpu_sbi_sse.c             | 1313 +++++++++++++++++++++
+ arch/riscv/kvm/vm.c                       |    8 +
+ 14 files changed, 1625 insertions(+), 34 deletions(-)
+ create mode 100644 arch/riscv/include/asm/kvm_vcpu_sbi_sse.h
+ create mode 100644 arch/riscv/kvm/vcpu_sbi_sse.c
+
+-- 
+Clément Léger
