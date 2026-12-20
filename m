@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728026;
-	b=UyrTnBR6RIKYOXK4ND6jM58DkLFq0klRzvv6EEoCxoNQi/BZkb52AD4fsbHmaSyvEtYT
-	 6CBQCzd46pdcXMfRRU/p6xlC45fn9/0IX6xPkXms4OEl6eyV00hgdgMhdiiiFUc1CUutW
-	 F/8CLD/gzTt9z0CYwwbiac631X3db9WO7C0fu6iEJ8hRQABDBWXNdRkfi4qNljVCvnJYe
-	 XC5nzARDo2tV2TtSTtY6mBGjckhzCwga66b2hBamk/jUJqOPTnQh+sApbySEQaZNoTjwZ
-	 9J4hMmD11Mt81kcTVHpNANZINz7EwbbWBnZ+e60mw/gqIatyYhcvtqqT89pM1qji39A==
+	t=1797728028;
+	b=ORg0lqs1oK6kwV0DJlwUGrcUJ7n6ibY4+q5hu7dLoWeRFZKTNc+HwQXarqyx4Snf4bZj
+	 7r51t3Eay5/dFcqlSsEsmfOJxuBkwnlOyKvUEMaYjpEImqNmApVgtsh6eUUnHrHsrXxLv
+	 71Au/nQhRN7DEJLe7XH+caPZSSFnqge0H2lW92Xr8phv7Jn+yAIzOsx4qlEaxXA59IJGu
+	 h2rKW8nxhzC3ca+dMUzyeXX207PpNmIZKapsm/ot84vj5Tn/JDUJs3Kf3Q6A7yiMO7tYs
+	 8JsJ02nAaUvCvEuqbesqwU9s7g9PxwyuZGPNMTdDSoiQnDwQM/1jsgMzaMhwAe4GT2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728028;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rV3ANPJA/Fi8y+OrWlPQ/dx3kKolUJUdOKsw6MLlBnw=;
-	b=LflUtr3NZy5ZA3t+x2+luzqEnqjJyiW2e5lxqhDVwjJopf1zAYhn2Q+iBNN/wuwT3vp2
-	 k/Symbq9vOfYSAtLo2UlaDmB2jiGXPsn8eXiYOocz3Gd4r0DyMDcjZWuGld6d8ol6JeAA
-	 Vf/1mFABrr6GJ3YUL9xYIm6d43fpCtwASdWTWCjnR2ilvp+3dneYpaX7mDNpykodN4MPC
-	 3ilVWxcky1U0sU8D5BPZse8JiZOI6Fhcv3mVkzI/UfpJ6rTMmJEwS5+ExaA9e/Fqm+N+l
-	 um3PVgbNXupCqHl5hYfsFhR4vEk8TetapszDwCkFHy8YXrjUH3U1apW6I4nkluE6fGQ==
+	bh=5K9PyslZPkab5+Va03Fwb2wcY/Kq1ye02VrVhz82oEw=;
+	b=nBdEeUtA0+5E8zfl35hgpMqvw0ySCKsST2XNNncGvfYi0jbbKvdJpy/MuOTOsRTgxP1I
+	 +uLyUcHig6uJanFyJKL5IUO7XgjjOtCnf0Dvvc3mWwYh6YcYaE5uripkq8xnnZSz9i9r6
+	 6DBPu81OI5aLJmgQF0vt1PW1PhSC8sfOPQXGh9QplpmdyqxUSZxXPdxoTFsvtkLW3gx8/
+	 u1yqmXhO5/dYLf99M4ADUu5FTqgV4PQSM7iTncgIZaAwwJdk4poJ5jgRm+BlwuWJ5j2Sv
+	 8F5ZEllAC0U9zYl74tjH3d2JBjZc2FavHzE1uc1hHdkF2Hu3zIMHFzeIhbh0GEWKYrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL7zEHmF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ldSpKM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27559606A332;
-	Sun, 20 Dec 2026 00:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DEE606A33F;
+	Sun, 20 Dec 2026 00:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL7zEHmF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F87A1F000D9;
-	Sun, 20 Dec 2026 00:53:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ldSpKM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01631F000DC;
+	Sun, 20 Dec 2026 00:53:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728026;
-	bh=rV3ANPJA/Fi8y+OrWlPQ/dx3kKolUJUdOKsw6MLlBnw=;
+	s=k20260515; t=1797728028;
+	bh=5K9PyslZPkab5+Va03Fwb2wcY/Kq1ye02VrVhz82oEw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mL7zEHmFx51uZJgmqa07aBnaUVolbYlWOM90kBd393V8+OUG57oN89RGyruBEniaZ
-	 tvu7C/RUDpeCm5uUmN8Gt0YH8W8aHkpql1I3PGESxKchTdf3x6ttVWUJhu9GA0JmyN
-	 HuzdtMNkRkp5rVri0LZDkN+DVM7q9b0Vop8BI0AQaXXzEPx+o2ZuCdcNrcl1qNVO+M
-	 ieBo6eiZHh9hKnIalKyv7KBZJAlVLqVSxcAc0goj8olYzkz1fJ5tEM0N/VBRIU2fF5
-	 BMYnJAgJewgLsHDjMJvOrsiyhCIBqASP5JLupaV6sZPF+wraXgwau0+jv4G3m+bVlH
-	 uR8nzKAlXHtGQ==
-Subject: Re: [PATCH net-next v2 1/6] netxen_nic: use RX-only NAPI poll for
- secondary MSI-X rings
+	b=B7ldSpKM3QUIDwwEHmMQrLJC/NipAJ6Yta51bfPKNlAVg0kbC85StX1L6c3pYu2EN
+	 BRTvWYSzHu3Py848xSfknllGgaU7m1QRqg5Iwbv4pafMiXzyPi9nsDOYL1zY9AH9OI
+	 8gaQWshb+S4MySXIng1X00bAi5fD1fxMUdI3bK4Dewae+osoVCob/zFQLJEdJu1rHp
+	 IdQeaavZThEi6D/w0CMwbapHAEDhKB85naIihTn6t6zHeunthE6dQ4nPCjXOs2P+2k
+	 Z3EiUMA998eQ0ShAlSGrLILsMzH/7iWPUlB4yzZDsxuNomtE5B6Lmx8BjQrtxBy5Yc
+	 +WNpLnGuGRD0w==
+Subject: Re: [PATCH net-next v2 3/6] netxen_nic: inline P3 MMIO doorbell and
+ status register accesses
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Sun, 20 Dec 2026 00:53:44 +0000
-Message-ID: <179772802497.3147.7492790717684041272@kernel.org>
-In-Reply-To: <20261218032916.44339-2-GermanAizek@yandex.ru>
-References: <20261218032916.44339-2-GermanAizek@yandex.ru>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 00:53:47 +0000
+Message-ID: <179772802746.3147.12449294642000560935@kernel.org>
+In-Reply-To: <20261218032916.44339-4-GermanAizek@yandex.ru>
+References: <20261218032916.44339-4-GermanAizek@yandex.ru>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,209 +65,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] netxen_napi_add() now registers netxen_nic_rx_poll() on
-  sds_rings[1..N-1] of every P3 adapter, so only ring 0 reclaims TX…
-- [Medium] On P3 with MSI-X and RSS, ring 0's NAPI is now the only TX
-  reclaim path, which widens the missed-TX-interrupt window that…
-- [Low] The patch also changes the existing netxen_nic_poll().
-- [Low] Submission hygiene: the commit author is 'Herman Semenoff
-  <germanaizek0@gmail.com>' but the only Signed-off-by is 'Herman…
+- [Low] The benchmark in the commit message of "netxen_nic: inline P3
+  MMIO doorbell and status register accesses" does not support the…
+- [Low] The commit author email and the Signed-off-by email do not match.
 
 --
 
-netxen_nic: use RX-only NAPI poll for secondary MSI-X rings
+netxen_nic: inline P3 MMIO doorbell and status register accesses
 
-This patch adds netxen_nic_rx_poll(), which only processes the receive
-status ring, and registers it for sds_rings[1..] on non-P2 adapters. On
-P3, only ring 0 then reclaims TX completions. The patch also changes
-netxen_nic_poll() so the ring interrupt is re-enabled only when
-napi_complete_done() returns true.
+This commit turns the NXRDIO() and NXWRIO() macros in netxen_nic.h into
+static inline helpers. On P3 adapters the helpers call readl() and
+writel() directly instead of going through the adapter->io_read and
+adapter->io_write function pointers. P2 adapters keep the indirect path.
 
->       Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
->       Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954, RX4 626 Mbps
->
->     Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
-
-[Severity: Low]
-This isn't a bug, but the Signed-off-by address does not match the author
-address (germanaizek0@gmail.com). checkpatch reports this as
-FROM_SIGN_OFF_MTCH. Could the two addresses be made to match, or a From:
-line be added to the body?
-
-The benchmark results are also labelled "Patch 1:". That ties them to
-series numbering rather than to this commit.
-
-> diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-> index cffa93a98c332..12507896b4730 100644
-> --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-> +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-
-[ ... ]
-
-> @@ -172,7 +173,11 @@ netxen_napi_add(struct netxen_adapter *adapter, struct net_device *netdev)
->
->  	for (ring = 0; ring < adapter->max_sds_rings; ring++) {
->  		sds_ring = &recv_ctx->sds_rings[ring];
-> -		netif_napi_add(netdev, &sds_ring->napi, netxen_nic_poll);
-> +		/* TX completions are bound to msi_index 0 on P3+. */
-> +		netif_napi_add(netdev, &sds_ring->napi,
-> +			       (ring == 0 ||
-> +				NX_IS_REVISION_P2(adapter->ahw.revision_id)) ?
-> +			       netxen_nic_poll : netxen_nic_rx_poll);
-
-[Severity: Medium]
-Has it been confirmed that TX completions always arrive on vector 0 on
-P3? The commit message says:
-
-  On P3+ adapters, nx_fw_cmd_create_tx_ctx() binds TX completion
-  interrupts to msi_index 0 (sds_rings[0]).
-
-However, nx_fw_cmd_create_tx_ctx() only requests shared CRB mode:
-
-drivers/net/ethernet/qlogic/netxen/netxen_nic_ctx.c:nx_fw_cmd_create_tx_ctx() {
-    ...
-	prq->host_int_crb_mode =
-		cpu_to_le32(NX_HOST_INT_CRB_MODE_SHARED);
-
-	prq->interrupt_ctl = 0;
-	prq->msi_index = 0;
-    ...
-}
-
-The qlcnic driver sends the same TX context request in its non multi-TX
-path. There, the binding of TX to a status ring comes from a separate RX
-context field:
-
-drivers/net/ethernet/qlogic/qlcnic/qlcnic_ctx.c:qlcnic_82xx_fw_cmd_create_rx_ctx() {
-    ...
-		prq->txrx_sds_binding = nsds_rings - 1;
-    ...
-}
-
-qlcnic_napi_add() then puts the TX-reclaiming poll on the last ring, not
-on ring 0:
-
-			if (ring == (adapter->drv_sds_rings - 1))
-				netif_napi_add(netdev, &sds_ring->napi,
-					       qlcnic_poll);
-			else
-				netif_napi_add(netdev, &sds_ring->napi,
-					       qlcnic_rx_poll);
-
-netxen never sets an equivalent field in its RX context request. The
-vector the firmware uses for TX events therefore looks like an
-undocumented default.
-
-What if that default is not vector 0, or TX completions are only
-signalled together with RX status interrupts? When the RX traffic (for
-example TCP ACKs) hashes to rings 1..N-1, what reclaims TX descriptors?
-netxen_process_cmd_ring() is the only place that wakes the queue:
-
-	if (netif_queue_stopped(netdev) && netif_carrier_ok(netdev))
-		if (netxen_tx_avail(tx_ring) > TX_STOP_THRESH)
-			netif_wake_queue(netdev);
-
-A queue stopped in netxen_nic_xmit_frame() would then stay stopped until
-netxen_tx_timeout() resets the device.
-
-Before this patch, every ring's poll called netxen_process_cmd_ring(), so
-reclaim worked whichever vector the firmware used. A passing single-stream
-TX test does not settle this, since the ACK flow may simply have hashed
-to ring 0.
-
->  	}
->
->  	return 0;
-> @@ -2351,11 +2356,27 @@ static int netxen_nic_poll(struct napi_struct *napi, int budget)
->  	if (!tx_complete)
->  		work_done = budget;
->
-> -	if (work_done < budget) {
-> -		napi_complete_done(&sds_ring->napi, work_done);
-> -		if (test_bit(__NX_DEV_UP, &adapter->state))
-> -			netxen_nic_enable_int(sds_ring);
-> -	}
-> +	if (work_done < budget &&
-> +	    napi_complete_done(&sds_ring->napi, work_done) &&
-> +	    test_bit(__NX_DEV_UP, &adapter->state))
-> +		netxen_nic_enable_int(sds_ring);
+> Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
+> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (6s):
+>   Before (Patch 2): PING avg 0.426 ms, RX1 620, RX4 613 Mbps
+>   After  (Patch 3): PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
 
 [Severity: Low]
-This isn't a bug, but this also changes netxen_nic_poll(). That poll runs
-on every P2 ring and on ring 0 or single-ring P3 setups. The interrupt is
-now re-enabled only when napi_complete_done() returns true.
+Do these numbers show what this change gains? The two lines report
+different metrics. The before run has RX1 and RX4, and the after run has
+only TX4, so neither throughput direction has a before/after pair.
 
-The new behaviour is the usual NAPI pattern. However, the commit message
-only mentions the napi_complete_done() check for netxen_nic_rx_poll(). It
-also says "P2 adapters keep netxen_nic_poll() on all rings", which
-suggests P2 is unaffected.
+Average ping is the only figure on both lines. A 0.015 ms difference from
+one 6 second run could easily be noise.
 
-Could this change be described in the commit message, or split into a
-separate patch?
+The most recent TX4 figure earlier in the series is 954 Mbps. It comes
+from "netxen_nic: use RX-only NAPI poll for secondary MSI-X rings" and is
+carried forward as "Before (Patch 1)" in "netxen_nic: allocate ring
+structures and buffer arrays on device NUMA node". If those runs are
+comparable, 935 Mbps here is a small drop.
 
-> +
-> +	return work_done;
-> +}
-> +
-> +static int netxen_nic_rx_poll(struct napi_struct *napi, int budget)
-> +{
-> +	struct nx_host_sds_ring *sds_ring =
-> +		container_of(napi, struct nx_host_sds_ring, napi);
-> +	struct netxen_adapter *adapter = sds_ring->adapter;
-> +	int work_done;
-> +
-> +	work_done = netxen_process_rcv_ring(sds_ring, budget);
-> +
-> +	if (work_done < budget &&
-> +	    napi_complete_done(&sds_ring->napi, work_done) &&
-> +	    test_bit(__NX_DEV_UP, &adapter->state))
-> +		netxen_nic_enable_int(sds_ring);
+Could the message give before/after numbers for the same metrics, or
+leave the figures out?
 
-[Severity: Medium]
-On multi-ring P3, ring 0 is now the only TX reclaim path. Does that widen
-the missed-interrupt window that netxen_process_cmd_ring() documents?
+The "Patch 2" and "Patch 3" labels refer to positions in the series. They
+won't mean anything once the commit is in git history.
 
-drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c:netxen_process_cmd_ring() {
-    ...
-	 * There is still a possible race condition and the host could miss an
-	 * interrupt. The card has to take care of this.
-	 */
-	hw_consumer = le32_to_cpu(*(tx_ring->hw_consumer));
-	done = (sw_consumer == hw_consumer);
-	spin_unlock_bh(&adapter->tx_clean_lock);
-    ...
-}
+The code change itself matches the description, since
+netxen_setup_hwops() installs netxen_nic_io_read_2M() and
+netxen_nic_io_write_2M() for non-P2 parts.
 
-After that last check, netxen_nic_poll() on ring 0 still runs
-netxen_process_rcv_ring() and napi_complete_done() before
-netxen_nic_enable_int() unmasks the vector. TX completions that arrive in
-that gap are signalled while vector 0 is masked.
+> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
-Before this patch, an RX poll on any RSS ring also called
-netxen_process_cmd_ring() and reclaimed those late completions. Here,
-netxen_nic_rx_poll() re-arms the interrupt without ever checking
-tx_ring->hw_consumer.
+[Severity: Low]
+The author address (germanaizek0@gmail.com) doesn't match the
+Signed-off-by address (GermanAizek@yandex.ru). checkpatch.pl reports this
+as FROM_SIGN_OFF_MISMATCH.
 
-Suppose the TX queue was stopped by netxen_nic_xmit_frame() or
-netxen_send_cmd_descs(), and RX traffic is steered away from ring 0. What
-reclaims the remaining descriptors and wakes the queue before the
-watchdog reset? The commit message mentions higher TX reclaim latency,
-but not a possible stall.
-
->
->  	return work_done;
->  }
+Could the two addresses be made to match, or a From: line added? The
+other patches in this series have the same mismatch.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218032916.44339-1-GermanAizek%40yandex.ru
