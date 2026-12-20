@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797810221;
-	b=cg+O47SxfT2FkdnwhHJ+5mr0+Ev/Lh0U+EwcWoxnLiK8LplcQvQYCJgoXwqNGUUPIhr4
-	 1sJsQ/9o9uAOEaJYaDjQWmjoJFQDBO/PIaNcIco0U3L4QHgttiUcFmO88cCl7MUkeaGkl
-	 XG1mmknaaejN+ExmplF5jzDFunotjtDnsXYFSARb/FqdoBsYX4kxbPPKqdj05O2mJu0YC
-	 xOE2wG+7kJcWlAgdTLS88cqrwbCbryQZpPgoWV4WpyNxnNQD4AhjUb/D33jXVlbCxfK6j
-	 WIJhZbaC6iGKsI6C7Rjl7srNQ4pnVxGMSRoSv9PSC0oby+wayZ4x6kyHNrlTI122bKg==
+	t=1797810461;
+	b=XCkEkjvH8YQ5E0oyLSJactG84cen2lZBT3SVrzArCtvAMKfzFdCAUYKkOuQUq6UJMps+
+	 GE3gJ7aRWqJYPRfXe1kle/R3UEHGLqht8HlxuyktHiRIZf7M+F2gyXxPw9adqfNWA5nMc
+	 XJXEP7jeZbMxzhSBS5uuTD13ly7sOixX6Ty3no0KT2sjdB67JUkeyWaucR4Yzwor/Mp8C
+	 mNjfZg+6o7jIGd8tOcwiAX2czzIc6Tg+gms/uI3YahTZVY+7vnKETJDeAfdZ89E8Zeqzu
+	 J4yF/Ml5CXJ8EFUithvvbynGTjQwt49gsBJx03G0TejJGE/EZstC5IemMGKvuQUolyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797810221;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
-	 Date:MIME-Version:Content-Type;
-	bh=llnAY2A/n936aKMFkvGGdFxMZ7dNrjRRZbs8LKqb4Uo=;
-	b=byXiu3+8vlh6qPDn97GChkdQHCCCab+jqhfFQW3F6XuoIR6STEV2Bc8IT2uZIqBbjcvv
-	 LFJ2pHKqtraogaYt8qzwWUBfaiFQizmwXQLEkf5R8qYeVnUzUfvURCvTTv4Av9L18L3+I
-	 wRsLuw3447ciN+ETep3Q2YWJD/bmfDTNXyBcPROWq+ha7h1oK5e5FknrLrmSnr9Z9jtg1
-	 +L23xtVJbEA3Iuz0s5wqh/f2BOaz/eX9Udny0mI43VFPL9zsKhcoYMkLKrOosCI3vMoHR
-	 pPzRVV/ItL85Vs1HHYvrZK5K6qzeK/PasomjGHjGl6Ipno7/i78NOlxx66wQ9B5QkMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797810461;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QXim03N1UuMWm9Rl26VyIP2x4/KemZutFrrSPB50DLk=;
+	b=tHZJYII8nNVuukgtSZjbShhLJzFlMECer3EE4zjxc8ldds9i7VHVS5Hc1q/aLThDw1Ja
+	 oxS3SPXRnYg0BzH90ObGMOaVlaOnJe1bJ4BmvoF0vzGpdJQKcHAxcpnOpUUUNlZMLHGVu
+	 G9enB/Ma9BWmBcRHIq5vMpCm+ldAHXwzOT+Fv98287HDfJxivLXVHF6b44V35QpuhhIxC
+	 EpGQE2lkOx4KMNxmO/BPlV6Pfkkmtb/3lzOcsm26I8e1rKOGhMHnrHg1eb+tGNLbmmsvh
+	 1fw7vZQm5C6bmb8/vUMCRzq2wpz2mZ2r9+yOVf2fOjblBX6FRBWNcFTD1NLLtDaQfkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=K1cytJPN;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hjK2j2pt;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF35606A31A;
-	Sun, 20 Dec 2026 23:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF35606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AEE606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9AEE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=K1cytJPN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:Subject:Cc:To:From:
-	Message-ID:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=llnAY2A/n936aKMFkvGGdFxMZ7dNrjRRZbs8LKqb4Uo=; b=K1cytJPNnwdfjk+XfHr9ihiJ6y
-	qSigDqbsBz5upK9LFOiGSbGUB3I0xJ4Tn/GiRayqoWbJGy7jhEOb/p+0Rm/y8Qb0GnEWs68yvzbrd
-	Q4P4dmH58Wdf8E2WKp2M7jts6AfnMRJFFvYCjA+RLVnlMM4y4ZO/9et2jC5ApnyS1lbESIObxyb8e
-	lqbabumEl1RnewesOBU50Bdqp8O12ifceSU99a1PhU2bsO5MP+I1pxMeLBPCMhU9snQWBi/iBNn6e
-	3S5E3kgaiCeff0LP8qqV55IbQzA4V01Y6r8lAS0CPjVYNY3T7YqwL0JBlmVBCMs8VZ+J8EZSFcl2f
-	00zOBhLg==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xfQYu-000000014Pd-2AoJ;
-	Sun, 20 Dec 2026 20:43:32 -0300
-Message-ID: <c6d9084cf80fa3f504f50ef41b0ce2be@manguebit.org>
-From: Paulo Alcantara <pc@manguebit.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] smb client changes for 7.5
-Date: Sun, 20 Dec 2026 20:43:32 -0300
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hjK2j2pt
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9545d18b1bdso20369785a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:47:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797810460; x=1798415260; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QXim03N1UuMWm9Rl26VyIP2x4/KemZutFrrSPB50DLk=;
+        b=hjK2j2ptVFVWClrY+ivk2KJbcMSWt7exVA3YtF+UeHjAovYzt9iznWG9sshMzJImdq
+         E7MzDGSeNrVCYn5No2Et0Hg9Fb/DsEGHcqxoHWuhiT+3dEmXj1lfKlmvmgbdObFsy7L+
+         ZRUD/waZVV/iJMD1B973unJCCOknThmtinX5EEgJM5rqJ4E6Jp0YIgtWZyOPLPNB2iBy
+         uzatEOLeo7YU167rdhaRlYqfzQpd72JZFZ4hh8EwY8DRNAF5TpjHGeI//SysSjn3Txdd
+         Pgz0KrcPefw+IGcOf8LOw6OBM2l8BSoi5XLShh2T9mXP471ru2HAxJJqzijHX4zaOzXZ
+         rgqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797810460; x=1798415260;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QXim03N1UuMWm9Rl26VyIP2x4/KemZutFrrSPB50DLk=;
+        b=KdT1YcQkpQjIB8fVJJNpRIlERsAcyPz1SAbpkaRWMMppKI2EAlLqzWhmITTaJD6XId
+         UVnCbcETtiRWhic3K+YGalqxvAleoeHjwpo4OgPDDSUI3tNe5ck8d5kL2nAlb60xEEYd
+         byXbnc+DLwwg30c9SCwsg2JyHjUEEmigMepmMuGjPbJMJEQn1gTUF0u1vZUpOd86lYt3
+         E+eBWqhM0lgdQqrv05MzqqffZ44xtH+cy7dnoeNo1D5yhieVXrSsu/zMnuxM826zhB01
+         5BGxADV4JA7UlyisQekqeFg+QxLyfwMIp2oA12ljn/LmE38LC7Xal8uVpesG/mXqr4HB
+         GnEg==
+X-Forwarded-Encrypted: i=1; AL+hErGA3pEPdbALyuUXoJ5lnA3eOf0vM9nj+splyNr2AM8MPlWkTZXdNoYWhZas/foMQJYKFtF+Rham2BFDdcg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFopzPT7i25Gl5kB4qumqlUEZ16vk6Hzo0fCgwjpf0zb6YRydCC
+	vLOsyHj22RxSrt6WNr8mUP9boMbh4OyI6IraU9CieJYj7LLln4VjtyoB
+X-Gm-Gg: AZFdTZddaVZq494v74fkV9+R4ieSZDjyOu8K8uWofydmjl9vQfhdtpfYPj4Y/MasVrf
+	h6Y2tI19vjTYZPXXTo7gmc4NAP5PcXH+jdaEj32TMW+pZmCkDWuSDd5XacU1wm03edCFIKBPFM4
+	odaVd/7hCa0+AZggqo0de4NAP1CK8nXHmvhSZrh2ioNBaiTPL81xUMX5oEhHfMJCWOhKXTV9iSh
+	7tQvyKgOONz3Jl9zRMl1KakiESTPBxDeZuCvkTT5lwunD8WJiYkzEcSOg9wb01kuQnkhfU+KeUo
+	A/k1vl/aPG/wfSkx+UVC1DB2MWcenIT2PAATeMtEszhY3myEWXzES0ZYQo5sOGqTALKzOUnL5Wi
+	R04/5R3VACauExCIMuHBSYHBNK/BUvzqEs5GZWChxENlrYHW9uOsFxffL0kHYsKgyE3qLl9Kj9b
+	OgrY+1Bhkv5Fyoc7JFHmFOw/zHiNs2cjCsLS3ir6OcKwedHi7JxZkxW3yQI7T1PngcIHYO2Dv9D
+	EbzqqyDolyqLKPGk/fY8xxwmXRfGjQwsfylBMFcDQRsuIt8PccpDmdQNEH1XzDILr49AfjRcUUi
+	4rDC18y1Xc5KbJclS0rzeyc0hnTzsB7T4TQJqcWg8TMNuZSlhjHaIpo6F7IYJSkAYORNMV9ZWsf
+	tGYVjFs48J8g3jqlt49Wn3oTuTBM5r0Xpkxy5MbMBQVOfXKmBwL0jfT1V7w==
+X-Received: by 2002:a05:620a:17a4:b0:954:10e9:d9b0 with SMTP id af79cd13be357-95410e9dbb5mr307723285a.23.1797810459653;
+        Sun, 20 Dec 2026 15:47:39 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm426563085a.13.2026.12.20.15.47.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 15:47:39 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Bob Pearson <rpearsonhpe@gmail.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Vangelis Tasoulas <vangelis@tasoulas.net>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next 0/3] RDMA/rxe: Fix a read that reports success without its data
+Date: Sun, 20 Dec 2026 15:47:31 -0800
+Message-Id: <20261220234734.16951-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,123 +101,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Linus,
 
-Please consider pulling these smb client changes for v7.5.
+A soft RoCE RDMA READ can complete with IB_WC_SUCCESS and byte_len set to
+the whole transfer length while none of the data arrived.
 
-Thanks,
-Paulo
+The responder is the first half.  read_reply() leaves rdatm_res_state_new
+before it sends the first packet of a read response, so when that send
+fails the resource keeps the state of a response that is under way while
+res->read.resid and res->cur_psn still describe the packet that was never
+sent.  The next read request at that PSN is answered with a RDMA READ
+RESPONSE MIDDLE packet carrying the PSN of the first packet.  Patch 1
+chooses the opcode from the data that was sent instead.  It also keeps
+the memory-region pointer NULL when resending the response of a zero-byte
+read, which has no valid memory key to recheck; without that the same
+failed send ends the read with a remote access error.
 
-----------------------------------------------------------------
-The following changes since commit c7e6e95444f8ce006354c276220cbcf1948d086a:
+The requester is the second half.  check_ack() returns COMPST_ERROR for a
+response packet that cannot start a response sequence without setting
+wqe->status, so do_complete() reports the IB_WC_SUCCESS the work request
+still carries and make_send_cqe() fills in the full byte_len.  Patch 2
+returns COMPST_ERROR_RETRY there, so the requester can retry instead of
+completing the read with the unchanged success status.
 
-  Merge tag 'ksmbd-for-7.4-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb (2026-12-11 15:43:23 -0800)
+Six more paths of check_ack() return COMPST_ERROR with wqe->status
+untouched, so a peer that answers a read or an atomic with a NAK
+syndrome, a reserved AETH type or an unexpected opcode ends the work
+request the same way.  Patch 3 sets IB_WC_FATAL_ERR on all of them, as
+the one path of that function which already does.
 
-are available in the Git repository at:
+Reproduced with rxe on a veth pair between two network namespaces, with an
+nftables rule in the output hook of the server that drops the first packet
+of every read response: a 64 KiB read completes with success and 0 of
+65536 bytes.  With patches 1 and 2 it returns an RNR retry error after a
+finite retry limit, or delivers all 65536 bytes once the rule is removed.
+A zero-byte read also succeeds after the drop stops.  With 5% of the
+read response packets dropped, rping finished 2 of 5 runs before and
+5 of 5 after.  The paths of patch 3 were reached with a responder changed
+for the test to answer a read with AETH_NAK_REM_ACC_ERR and a send with a
+reserved AETH type: without the patch the read completes with success and
+byte_len 65536 and rxe_comp.c:899 warns, with it both complete with a
+fatal error.
 
-  https://git.manguebit.org/linux.git tags/cifs-for-7.5
+Tested in arm64 QEMU with two rxe devices on a veth pair, with KASAN
+and lockdep on and no report.
+Found and written with the help of an AI coding assistant.
+Yifan Feng (3):
+  RDMA/rxe: Restart a read response whose first packet was not sent
+  RDMA/rxe: Do not report success for a read whose data never arrived
+  RDMA/rxe: Set a completion status on the remaining check_ack() errors
 
-for you to fetch changes up to c1a388a3cbab277bd5751f6782b075611de59fc2:
+ drivers/infiniband/sw/rxe/rxe_comp.c | 17 +++++++++++++----
+ drivers/infiniband/sw/rxe/rxe_resp.c | 22 ++++++++++++++--------
+ 2 files changed, 27 insertions(+), 12 deletions(-)
 
-  smb: client: release master_tlink last in cifs_umount() (2026-12-18 23:19:07 -0300)
 
-----------------------------------------------------------------
- - Apply traditional (non-lease) oplock breaks on SMB 3.x mounts, which
-   the client ignored, so reads returned stale data and a later write
-   could overwrite another client's data on servers that grant oplocks
-   (such as ksmbd)
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.39.3 (Apple Git-146)
 
- - Stop treating a batch oplock or a NOCHANGE lease as read-only under
-   forcemandatorylock, which dropped a granted oplock and sent all later
-   I/O on the file uncached
-
- - Honour read caching and byte-range locks in splice(2) on strict-cache
-   mounts, which could return stale data or a stale file size and, under
-   forcemandatorylock, ignore locks held by other owners
-
- - Fix several busy-dentry panics and a dentry leak on unmount of mounts
-   sharing a tree connection: cached directories left on the dying list
-   or owned by a sibling superblock, a cancelled deferred close, and an
-   unlocked dentry assignment in open_cached_dir()
-
- - Fix two use-after-free reads of strings that a reconnect frees and
-   replaces without the lock /proc/fs/cifs/DebugData reads them under:
-   the share's nativeFileSystem and the session OS, LAN manager and
-   domain strings
-
- - Fix a use-after-free of the DFS root session when unmounting a
-   multiuser DFS mount, by releasing the master tlink only after the
-   secondary tcons are gone
-
- - Clamp the SMB1 reparse point buffer to the received response length,
-   completing the CVE-2026-98168 fix so a crafted response can no longer
-   be read past the response or the request allocation
-
- - Add the missing length checks in the SPNEGO key payload,
-   CIFSSMBSetCIFSACL() and SMB2_set_info_init() that let an oversized
-   key, security descriptor or extended attribute overrun the request
-   buffer
-
- - Open secondary multichannel channels in the primary server's network
-   namespace, so the extra channels of a mount made in a non-init netns
-   no longer fail to open
-
- - Fix the inverted setuids mount option, which since the mount API
-   conversion set the flag for nosetuids and cleared it for setuids
-
- - Send the munged fsuid and fsgid with idsfromsid instead of the raw
-   kuid_t and kgid_t values, which were only correct in the initial user
-   namespace
-
-----------------------------------------------------------------
-Abdifatah Suruur (1):
-      smb: client: clamp SMB1 reparse point buffer to the response length
-
-Anh Nguyen Hoang (1):
-      smb: client: use the primary server's netns for secondary channels
-
-Fredric Cover (1):
-      smb: client: release master_tlink last in cifs_umount()
-
-Jaegyun Lee (2):
-      smb: client: fix use-after-free read of nativeFileSystem
-      smb: client: fix use-after-free of session strings
-
-Josef Bacik (1):
-      smb: client: don't send the raw value of a kuid_t
-
-Peter Graham (3):
-      smb: client: apply traditional oplock breaks on SMB3 connections
-      smb: client: do not treat batch oplock or NOCHANGE as read-only
-      smb: client: check read caching and mandatory locks in strict splice_read
-
-Piyus Kedia (3):
-      smb: client: check the cifs.spnego key lengths against its payload
-      smb: client: check the security descriptor length in CIFSSMBSetCIFSACL()
-      smb: client: check the data length in SMB2_set_info_init()
-
-Siddharth Chintamaneni (3):
-      smb: client: drop dentries for dying cached dirs during unmount
-      smb: client: fix busy dentry on unmount from cancelled deferred close
-      smb: client: fix dentry leak and data race in open_cached_dir()
-
-Yifan Feng (1):
-      smb: client: fix the inverted setuids mount option
-
- fs/smb/client/cached_dir.c  | 70 ++++++++++++++++++++++++++++++++++-----------
- fs/smb/client/cifs_spnego.c | 12 +++++++-
- fs/smb/client/cifsacl.c     |  3 +-
- fs/smb/client/cifsfs.c      |  4 +--
- fs/smb/client/cifsfs.h      |  3 ++
- fs/smb/client/cifssmb.c     | 20 +++++++++----
- fs/smb/client/connect.c     | 16 ++++++++++-
- fs/smb/client/file.c        | 58 ++++++++++++++++++++++++++++++++++---
- fs/smb/client/fs_context.c  |  2 +-
- fs/smb/client/misc.c        | 32 +++++++++++++++++++--
- fs/smb/client/smb1ops.c     | 17 +++++++++--
- fs/smb/client/smb1session.c | 51 +++++++++++++++++++--------------
- fs/smb/client/smb2ops.c     | 16 ++++++++++-
- fs/smb/client/smb2pdu.c     | 16 +++++++++--
- 14 files changed, 256 insertions(+), 64 deletions(-)
