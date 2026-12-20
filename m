@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797744157;
-	b=XaqsBrlqYhUSvWLCU0ppJ4GSy5BbA2rWgf+3tSKrKe3VHRFZF03h7nPNWKBiTXa4bXDn
-	 t0prYZcqTf+r5/ml/3qtV8+ji6R29t59qxUSpcpHbStrUnfAxt4xbROjS94xbiWqAHmPw
-	 vtuabfZwCauGV+deLIXoxpU1QrNGuxAHQCJCbp2mVc/izwI3BfjWYzYbfeC0SkkTh3mIA
-	 YiDUocmlg0NFB2Y3YZtfpOOIcdjSnXI9tavA4pEHLI7bfNzmImQ4gg0NzAmYn7pqNmrVK
-	 hm2MMY8KBUtThxnuXJnPIBZM7Z5UgcvHMVApLTYRZYSZyNL+I5j5yDc2Ee/Vu2oNSmg==
+	t=1797744573;
+	b=ykOq4Uy3cJ0+iLzqkndpOPbksjs2IvP+uC6cki7WOGco1X49kn+HDDfUi6ze4hg6ktxZ
+	 SRM7mn/Qj9z5ac7gT8MYlFsuRHcTmZYVeLEaHa12oxQ0GZEvVIUbtKk/6cfcG9hj8uxeo
+	 XDjpSLWpluCzv/ovv9IsY1utHrk6Cvq2fujkfmtWJzgtxe6R4VQp4bqfKcCalS5QYAn0I
+	 IXFYu2cY/LJMdSofRNNKe4Zgd60HFg2E2gCEXceJHcVJkbPH44bBnjYvkwL0MSwVsgimA
+	 3lKRWjZuHVABmZSxha1AfbdHdP0OAR/XE5Qtm1ta1pOhsXX2tS+VMXt3cl/ztnVMxCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797744157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8gjPBRe8wCrZHttPAlqc+UDLl6iaW44CkXDITPQCZPQ=;
-	b=0YeIc8KCn8RSfK8D+m1MsYcPdEEsXpfGLi5Hnej4KzEoOAb5CO9Hj9fpvBE+/SOolaxv
-	 Tc3eI2ZZQzTnzmfGaaTf0UVhWG0fCprLVDOA+kDvMl/WYGhFeWgrDz0UrDy2t6tlt7GAD
-	 z2v/w8iLVEca2wU6DcXDkbkkMBARdYsPU7Gky53EzaMzQAL7bqBrK2J1rW1e/EMCC62b1
-	 /le7GhvplNwFUY/pIYP4lWpd9k6lytHxb7LyskICJbSKwe6xVC8AqwS3IbYct0VRNK8AL
-	 l1J4+JXciNVDEMVJ5+dyvuZVYn8ThmNSq4PeMsk8XE7u3IBIOXhTYIhH+NZxIDCLnWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797744573;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=wCh75psL06M87uNWMatfmqxTs0MbSvU5U5RIPVDAGvQ=;
+	b=YtYXMHj9gI7rGHhmrBaZe5L8iwy14VKYpuQfLzig1cTLQxJk321mlMOI7Ji0LHRuVBmj
+	 kwc+Qf0e/3F7PgIoAG9PpAqFrG/wkWN/PJBVfzxz6GqSNMAICrs6RFjTjZ5mn5FeAogL0
+	 JIHvjtPVYr/dtKbprb0FgTaja32+A+uNZNfbl2FsIqdWjYkNo0zy3Iz8+6lq2t/WERg4B
+	 ayjm/Wv8ZovKeyhYcmMWg+UPMqth2j4u5ZPvrTP06kawZb/WXK3vlmY5C+1atR45+vfQk
+	 ZXKRuHz5XG9rKztiyi6Xe+JlenG/J/56nkYyV0rwO/hC0qMTPpMOG0ac2uWH7sP6XMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ynVNVz+s;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lAKSSwxS;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BA6606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BA6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B09606A31A;
+	Sun, 20 Dec 2026 05:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B09606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ynVNVz+s
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa42d64daso1104945eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:22:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797744156; x=1798348956; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8gjPBRe8wCrZHttPAlqc+UDLl6iaW44CkXDITPQCZPQ=;
-        b=ynVNVz+sZ6Q6sUJ1exOyQlwQOaESjN+4j0wVAAwnXRoD4TONBGRoMI83uWo2lhO/df
-         9UV6uTnKWXaMUlQEfsJAQSl+2XdrGz8feYenPcwcSrMthJeoeismF961RSdtvu49ldxs
-         MqdNfg3Y1dEq9rpzLPvyM8IvsDjsrcIPnwMAbJuYEfrupujCnKmAopPbwqIPCeexofd1
-         qNegh67vyAwyGaWn+wjCHC67ozOVX/oanv1tA4PmRICNNPxbbM4m6X8qPQeW4MjKThf4
-         AkJSsKAvAxPtocJpO7zOkh/QCt6Y5qQyn6Bmtm4LR6cMRfdUMiNiiIqx5zjeJZUithwI
-         vYPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797744156; x=1798348956;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8gjPBRe8wCrZHttPAlqc+UDLl6iaW44CkXDITPQCZPQ=;
-        b=zdOpHtwFnRR200LycK25qjnrAenC/osDtDh7nd3yh/bsRQJp0TinvcCJZdyL7QU8D0
-         QOzmIRx0ZI9PnSQECj0rKFgHQS0HWX8z4iz+jRVfUieIyNnTBIrYieXSkVzhHXHSIHHQ
-         Jqozt8lx4Q7a+RFk4BLrVDBXZHR51S5ir4VEirHZ114ZSEGxqWEmVBRmcE4LOHA/4+5G
-         ET0A7j/R+0bN4YGDAoTiVJf+rWc7mEPuYWBf4uKr2eeqolVkOCOmhJfDnqr9b6nxt2pr
-         CffTNVpuY9GDsWNv+UP7PT7d4cftekKRTVZz5yuxqKCMF0JqX2gYWUHHHXB+FNlFBWT7
-         4yTw==
-X-Forwarded-Encrypted: i=1; AL+hErGb4e59G3Y7GMy1kr3O/dEGum0xF07kq+eaSrEYlvtnA2Mj0aZv5KJHyxKYsrUv3Rn2UFq/AkPxstRRFjU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuxy0MKHm2juAwUCveKVHhXDb0qsx4Ua/2rGDXdi80/NuWjEkZ
-	u65mPkNPfXRg+39Ycpw5pLlby8won8eXLbmMR5kEOUSv1WuG6G5gfTr8
-X-Gm-Gg: AZFdTZeDBeWXra5BMPNIcPhh9c0AZ10lCJG9eXWJDbO9DAtAa7sVIQ4g/dmAKFyFs1t
-	pe4lzcRTcyoGgZ3+WWlgeHxzEUiR8bSDxGJZo13FDggQBG8f9l4konENCfe0Ew2B4cF7TGsn4/O
-	KqFvKiXS1FCP/2UATDNsXS1AHShQRzmMosGSVkFnpE+cOy/zKKcLTx3m4j2WVoKslMBSanXVAXy
-	jvA/01TZJ+Gk7OaNLju/gbXqhr5klGg/1JpcixSr0cJzyO+2f87BUII8jcWdi0swntr/VmxkqUP
-	brnGXKkD9bNuSH7IP9efPtLDhwkxUaG3631uOdBDRd+5f/LOd3/f5+ESdHI27ePzFlArZLfekOA
-	wf8SBZ99WeW6p2hpPUh/P6bhV5khwjndCOBgEzMYrNdDT3JqIaEPXLQrdMTS5Af4ycSUz7E02TK
-	lnzpuK29KBrCHHRzJRfuZjKhCdPqheUzPMQmq0wgTJsQu7NEwgo2ylnTe1lOyO4EPc10LpjEaeq
-	s09OH6qv0WBj6o/OBSM87AHOnMBjRVsGtziEbsXd0D5vynesy8DgsOn8fPc1x8cykHkdOYkQ1Dr
-	9xjB5ZjQKfvnL+QsA9MvgzkFT5t2GCrt+U3qJgeIujL9yZc8tWqdXpY0Z04PZ6K2ZW0zPQV7QxB
-	gE724lduSYwfPyheyPg==
-X-Received: by 2002:a05:7022:b141:20b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c1c351b8dbmr3445468c88.22.1797744155649;
-        Sat, 19 Dec 2026 21:22:35 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:6d70:29a5:31e2:f246])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm11776515c88.15.2026.12.19.21.22.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 21:22:35 -0800 (PST)
-Date: Sat, 19 Dec 2026 21:22:32 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Li Ruijian <li.richking@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Ian Rogers <irogers@google.com>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] fixp-arith: Keep the 16-bit negative peak in range
-Message-ID: <aydmABAwObztrEK-@google.com>
-References: <20261217034640.4138679-1-li.richking@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lAKSSwxS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=wCh75psL06M87uNWMatfmqxTs0MbSvU5U5RIPVDAGvQ=;
+	b=lAKSSwxSZbwT0S0kocoGBnxmZM6w/qHC9hCxgbG7FPuSrDMRZfzRq3+U8DjFqz
+	bi8/W7ufSemekAaFVetiIw4U9yeR/LNCfiG53rBcAyI6qCj3Rg1S+28rT/SOcqXJ
+	WUA1GyaqXAJKtFhgEcMYdUvxnV6xVvLVCesfzu+Kg5amA=
+From: Yi Lu <cod2643377464@163.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+ Marc Dionne <marc.dionne@auristor.com>, Yi Lu <amatri@whu.edu.cn>,
+ Jing Chen <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,
+ Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, linux-afs@lists.infradead.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rxrpc: Wake socket waiters when requeuing a contended
+ call in recvmsg()
+Date: Sun, 20 Dec 2026 13:28:32 +0800
+Message-ID: <179774451203.34828.2622836064636120186@163.com>
+In-Reply-To: <179774243432.3147.11291163392399822426@kernel.org>
+References: <20261216043618.1511-1-cod2643377464@163.com>
+ <179774243432.3147.11291163392399822426@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,35 +67,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217034640.4138679-1-li.richking@gmail.com>
+X-CM-TRANSID:PSgvCgCn6hl+ZydrYf51MA--.29468S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7XrWrCr4DXw1DAry5Wr4xCrg_yoW8JrWDpF
+	W5W343X398Jr97ZrsrtryIvF1rJwnxWa15Jw1rJFn5uryfZas09rWkKan09a1rKws3tayj
+	q395u398ZFWrGrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ua9aPUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0QCejGsnZ4AYZAAA3U
 
-On Thu, Dec 17, 2026 at 11:46:40AM +0800, Li Ruijian wrote:
-> fixp_sin32() returns values in [-0x7fffffff, 0x7fffffff], where every
-> non-zero entry in sin_table[] has non-zero low 16 bits. Using an
-> arithmetic right shift by 16 rounds negative values toward negative
-> infinity, biasing all non-zero negative angles by -1 and pushing
-> fixp_sin16(-90) and fixp_cos16(180) to -32768, outside the documented
-> [-0x7fff, 0x7fff] range.
-> 
-> Beyond breaking the documented symmetry, returning -32768 causes 16-bit
-> signed overflow in callers that negate or scale full-scale forces, such
-> as ff-memless and hidpp_ff_upload_effect() in hid-logitech-hidpp (where
-> (-32768 * -32768) >> 15 produces 0x8000 and wraps to -32768 in s16).
-> 
-> Use signed division by 0x10000 instead of a right shift so truncation
-> toward zero keeps fixp_sin16() and fixp_cos16() symmetric within
-> [-0x7fff, 0x7fff] without pulling in <linux/minmax.h>.
-> 
-> Claude and Codex helped prepare the v2 update, verify the angle table
-> outputs, and draft this description.
-> 
-> Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
-> Link: https://lore.kernel.org/all/20261119170443.1513294-1-irogers@google.com/
-> Signed-off-by: Li Ruijian <li.richking@gmail.com>
+On Sun, 20 Dec 2026 04:53:54 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] The fix is incomplete: the MSG_PEEK branch of error_requeue_call
+>   in rxrpc_recvmsg() (net/rxrpc/recvmsg.c) still loses the wakeup that...
+> - [Medium] rxrpc: sk_data_ready() on MSG_DONTWAIT contention causes
+>   EPOLLET spin
+> - [Low] rxrpc: inaccurate Fixes trailer citing 2c28769a51de in commit
+>   message
 
-Applied, thank you.
+Hi,
 
--- 
-Dmitry
+All three points are valid:
+
+1. A blocking MSG_PEEK reader interrupted on
+   mutex_lock_interruptible(&call->user_mutex) consumes the exclusive
+   waitqueue wakeup just like a non-MSG_PEEK reader, so it also needs to
+   forward the wakeup if unread data remains queued.
+2. Unconditionally calling sk_data_ready() when a non-blocking
+   MSG_DONTWAIT reader hits mutex_trylock() contention re-arms EPOLLET
+   and FASYNC while call->user_mutex is still held. Leaving the call on
+   rx->recvmsg_q (pinned with a reference) until call->user_mutex is
+   acquired avoids both the transient empty-queue window and any need to
+   call sk_data_ready() on MSG_DONTWAIT trylock failure.
+3. Fixes: 2c28769a51de will be dropped in v2, keeping only
+   Fixes: 540b1c48c37a.
+
+I will send a v2 addressing all three items shortly.
+
+pw-bot: cr
+
+Best regards,
+Yi Lu
+
