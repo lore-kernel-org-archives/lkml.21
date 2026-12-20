@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791668;
-	b=Ep2EvBUtPRJrDKQtVqrKwBWyUdJeKmMODinbILiaoYbaptjx+OlMKlp8rVVvF2erYCSh
-	 A+j2UeQvWEVUdkwJvj+YXVBi6hupGtwsewj7yLFTJEiQvz5stWUxMfKRYSRx8DeUBvu7q
-	 07okhd9/M6lVIbg/scUIZPWEUTL6E46RcDgyc/WiDSjNUpbF5gxBshCy70TQNzVinBidI
-	 wBmWh9JTFRA3yuRkzztzY3yoPfuglpawzoZNbrU4k+W75iLeAzhmWrcORC9v4jyPPTYA3
-	 y10Z881Ng0NHzvFJpEWfsBTFUqwEOxXkXcBOQov3GIAO9EzWMvmq4W23M0wlIKBQnnw==
+	t=1797791844;
+	b=VR/Ryu543JkrodFDeaxL9kIXsbaBBmperLfse0ECovEcBg403nt+dDtltgc23GCCfnL5
+	 4scrCFjiZQLrhsPVxC4CWp7HHLiI4rBS5MQq1ACkYhHv+i6q3I1NBIuQR4p/Z+AVJPXQ0
+	 MfYCyvkESidshdhbQ0RB5bdqjkBLso/mIOCB7KE8izCOgOKanJD9PGagIZ3ixi6kl3KtK
+	 Y4UTgn6s1uCH+yKoR4prq1MvgdNNx9uKpSR1uWo6hXtuZ3Aa38e7Yv2bJtKnP2Kmp+Jlo
+	 uTmzACWh4nY/0xaYl+Koz8J9/O3rhj2tp+kSo3OWnEJk7rv5RhcWRQTiAsPz5dmnaFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791668;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=l0tq4DrzhJWVEceq/yK1Xf4+N9rDTyOAG5T8EWTt9LA=;
-	b=jv1Lp2pi95q+P05mv/UMem3S+oFZX75YDfTaK98YowG+whhyhOTzLcGbc5oawCYGi5s1
-	 HAm0jEG3PQ7HZ0+QttJM9cotJmPcL5xDz8NW621wywvHNd9odexzTHBiw5M3NhUWqgEAR
-	 tH5qdnvtaEXb0f/pzFAz08aF+CQvdut6suFQgYgAx5Sril5eaGNj6hRtaFJ6R34g591jk
-	 tWYlXamYLEhKWl+ka++eXDO5881Mi14DHqacqrANhxqpPab6GEiZbK1BRUUHHdnz+2zkg
-	 7SU202L2ZHpTBevBLOk4dhV+3uOa7ttueUodrn19XLea4IMCoFnExr0an1U2lBQtd6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791844;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dwJtO24Aj19FiPDZY8c+F0VXBimRbVFhEHtjQpfJ1ZU=;
+	b=1Iy3HPjrAq9OpVIrt0nf71/WhsQ9VpjK7SELQDnDvTj4UlCCM0h1cl4gJqgQNvj7pTpB
+	 zTZK52IO0G/k/TfjhflsHc5MUFVPapzZ8A34S5nRJURnzNPaxvL2OUD7iVJu7GWf3/dq0
+	 ekvoUdbOiq2GhI9M05KTCH3DsKw+zjzKfZy8s0Y8IMGhWYw4srcCZD1dUm1w69gwFH9Xd
+	 q11zvtEjw5KBqxL+duFoMTsXHOHyZebCO7YJ+kVWWlbnkgJDOfZub9n9HF8rmLzdEVZTW
+	 GSwSU8JLjFKEEZhLV/5dp4f6Yk2qcAWNLAtWDnZORz40QxaRea7uwMaIgRYPpXb5/wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.78
-Received: from mail-ot1-f78.google.com (mail-ot1-f78.google.com [209.85.210.78])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC5F606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC5F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f78.google.com with SMTP id 46e09a7af769-863a494dddaso3824518a34.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:34:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797791667; x=1798396467;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l0tq4DrzhJWVEceq/yK1Xf4+N9rDTyOAG5T8EWTt9LA=;
-        b=Mi/DNBfparJ5GEJ222EmSH/SiSvJRnprvqA3+w/BNEaKPRiZlLmdqoY7gitG9SxelC
-         2EEc7BgRhArJV1I2NEE2KaQbdDolu4S12HvAofQZc607SJDSBLwqDFv89i3A4cN8Ibt5
-         7Op/v+VZn5kryZuViI20s6b9V9AqtnFItbsroI9nE3sV+dmhFdbKPdK6MvGGvX/FyM+W
-         xdEwuRauW5omLvSSqeYimvlIWQMteiHxR5dRkFgN5E2BUWVHooWNYQ0fs2C8X1vkiA4w
-         obDgzC7sNe4EXfYvEC84ualEhsHu79rLIeaQCUiftCNcTxR1qWXzMPDjmUKLObcpeT7r
-         mH9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGSFBDv2o/BZXzAkVOYjrpcGIJcs9V4UDdJS0fhLOXAaCjKhAnMP50/ymTmd7wtVc9brsPfnunCcgqzkas=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwcbIpc01isYit6vmBL3oR8hP29EyVbxh4dplpceuRUBeSwZcL
-	wjWETC7QOBtHHdeYxGIbm6JXHb5h6ShLP5ujQl2G3OF+UIbSIs827rPUhGgYWNsUREBOoFBgo1U
-	qIhOpww4NmIAj6DOwAc4jzIL08AJbF1RUveS/GzAw9XwOw4Y5AT6VGz70low=
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=CZEdVqMD;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6548F606A32F;
+	Sun, 20 Dec 2026 18:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6548F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=CZEdVqMD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=dwJtO
+	24Aj19FiPDZY8c+F0VXBimRbVFhEHtjQpfJ1ZU=; b=CZEdVqMD22yL/Fuy2dkuQ
+	8xqZBBG3mBUBNc0q5sr1pTlcA4teHHwJS9rmV2uWD++lYyx4p0UVCE/03jGC4glp
+	13+syLYRW8HxpkYI/+uDRYFj03nLzUaKuvMvf8LUla43coB4FrLKmqYg2Ugl/ttM
+	IhvtNKlrqmeAUsEMVWoXKY=
+Received: from jbt.. (unknown [59.66.222.18])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQAH3D9HIChrcsYHAA--.18438S2;
+	Mon, 21 Dec 2026 02:37:05 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH net 0/2] net/sched: sch_htb: fix deficit underflow and negative quantum
+Date: Mon, 21 Dec 2026 02:36:52 +0800
+Message-ID: <20261220183654.419829-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,219 +65,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a0d:b0:571:76cb:b4d7 with SMTP id
- 5614622812f47-584cda884b4mr4368120b6e.44.1797791667201; Sun, 20 Dec 2026
- 10:34:27 -0800 (PST)
-Date: Sun, 20 Dec 2026 10:34:27 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b281fb3.730ae3bf.1c51ce.000a.GAE@google.com>
-Subject: [syzbot] [block?] INFO: trying to register non-static key in blk_mq_hctx_notify_dead
-From: syzbot <syzbot+a98f71e26a278f9ed631@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ming.lei@redhat.com, rcheerla@redhat.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQAH3D9HIChrcsYHAA--.18438S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jw1fKF45XFy7Jry5Jw1fZwb_yoWDurg_Zw
+	1kZ34DJr1DAF4UAFW7tF18urySka17Kr17XF4qqr4qq34kKFZYqFs2grn7Xa4xWFW8tryk
+	ZF1qy3WxGrsrujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbDxFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_
+	Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVWxJr
+	0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67
+	AK6ryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
+	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU1eHqUUUU
+	U
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQQHDGsnAX-iJAAAs6
 
-Hello,
+In net/sched/sch_htb.c, HTB stores signed int cl->leaf.deficit[level]
+and cl->quantum for each leaf class. In htb_dequeue_tree(), there are
+two related bugs. First, sustained packets larger than cl->quantum can
+drive deficit below INT_MIN and wrap positive, starving sibling classes.
+Second, a user-specified quantum above INT_MAX turns cl->quantum
+negative, corrupting deficit updates and distorting borrowed-bandwidth
+sharing.
 
-syzbot found the following issue on:
+Patch 1 updates cl->leaf.deficit[level] in s64 and bounds it from below
+at INT_MIN.
 
-HEAD commit:    4ec6bc80cce1 Add linux-next specific files for 20261217
-git tree:       linux-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=15d1b7d9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=5878ef67da052dbd
-dashboard link: https://syzkaller.appspot.com/bug?extid=a98f71e26a278f9ed631
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Patch 2 rejects hopt->quantum > INT_MAX with -EINVAL in
+htb_change_class().
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Both issues were found by a formal verification tool under development,
+reproduced on unmodified kernels, and verified with local tdc tests and
+the existing tdc htb selftests.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/efaf2435909a/disk-4ec6bc80.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e41aae6977dc/vmlinux-4ec6bc80.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/54e3dfe2fea9/bzImage-4ec6bc80.xz
+Baiting Jiang (2):
+  net/sched: sch_htb: avoid signed deficit underflow in htb_dequeue_tree()
+  net/sched: sch_htb: reject quantum above INT_MAX
 
-The issue was bisected by AI to:
+ net/sched/sch_htb.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-commit 7b815817aa58d2e2101feb2fcf64c60cae0b2695
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Fri May 17 02:05:14 2024 +0000
+-- 
+2.43.0
 
-    blk-mq: add helper for checking if one CPU is mapped to specified hctx
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=6072f1b3-bcab-4dd0-90c4-01d689fc5404
-
-AI-generated root cause summary:
-In blk_mq_init_allocated_queue() (block/blk-mq.c), blk_mq_realloc_hw_ctxs()
-registers the newly allocated hardware queues (hctx) with the CPU hotplug dead
-notifier (CPUHP_BLK_MQ_DEAD) via blk_mq_add_hw_queues_cpuhp() before
-blk_mq_init_cpu_queues() initializes the per-CPU software queues (struct
-blk_mq_ctx). Because blk_mq_init_allocated_queue() does not hold
-cpus_read_lock() across these steps, a concurrent CPU offline operation
-(_cpu_down) can invoke blk_mq_hctx_notify_dead() for an hctx whose per-CPU ctx
-is still zero-initialized from alloc_percpu(). Consequently,
-blk_mq_hctx_notify_dead() acquires an uninitialized ctx->lock (triggering
-lockdep's non-static key warning) and calls list_splice_init() on a zeroed
-ctx->rq_lists[type] (where next == NULL), causing a NULL-pointer dereference at
-address 0x8.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a98f71e26a278f9ed631
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a98f71e26a278f9ed631@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 7b815817aa58 ("blk-mq: add helper for checking if one CPU is mapped to specified hctx")
-
-smpboot: CPU 1 is now offline
-INFO: trying to register non-static key.
-The code is fine but needs lockdep annotation, or maybe
-you didn't initialize this object before use?
-turning off the locking correctness validator.
-CPU: 0 UID: 0 PID: 15000 Comm: syz.0.2454 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- assign_lock_key+0x133/0x150 kernel/locking/lockdep.c:1028
- register_lock_class+0xcc/0x2e0 kernel/locking/lockdep.c:1343
- __lock_acquire+0x10c/0x2de0 kernel/locking/lockdep.c:5158
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- __raw_spin_lock include/linux/spinlock_api_smp.h:190 [inline]
- _raw_spin_lock+0x2e/0x40 kernel/locking/spinlock.c:173
- spin_lock include/linux/spinlock.h:347 [inline]
- blk_mq_hctx_notify_dead+0x29a/0x990 block/blk-mq.c:3902
- cpuhp_invoke_callback+0x32c/0x810 kernel/cpu.c:216
- __cpuhp_invoke_callback_range kernel/cpu.c:972 [inline]
- cpuhp_invoke_callback_range kernel/cpu.c:996 [inline]
- cpuhp_down_callbacks kernel/cpu.c:1386 [inline]
- _cpu_down+0x2f8/0x7b0 kernel/cpu.c:1456
- cpu_down_maps_locked kernel/cpu.c:1482 [inline]
- cpuhp_smt_disable+0xe4/0x1b0 kernel/cpu.c:2670
- __store_smt_control kernel/cpu.c:2941 [inline]
- control_store+0x1eb/0x320 kernel/cpu.c:2986
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f90d9ba9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f90daaa1028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007f90d9e35fa0 RCX: 00007f90d9ba9c99
-RDX: 0000000000000003 RSI: 0000200000000100 RDI: 0000000000000005
-RBP: 00007f90d9c3c203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f90d9e36038 R14: 00007f90d9e35fa0 R15: 00007fff0f774208
- </TASK>
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000001: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-CPU: 0 UID: 0 PID: 15000 Comm: syz.0.2454 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:__list_splice include/linux/list.h:582 [inline]
-RIP: 0010:list_splice_init include/linux/list.h:624 [inline]
-RIP: 0010:blk_mq_hctx_notify_dead+0x371/0x990 block/blk-mq.c:3904
-Code: 3c 08 00 74 08 4c 89 ff e8 ac 8d 63 fd 4c 89 7c 24 10 4d 8b 3f 49 8d 7d 08 48 89 f8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 05 e8 74 8e 63 fd 48 8d 84 24 80 00 00 00 49 89 45
-RSP: 0018:ffffc900041ef960 EFLAGS: 00010202
-RAX: 0000000000000001 RBX: 1ffffd1ffffb0630 RCX: dffffc0000000000
-RDX: 000000000007ffff RSI: 0000000000080000 RDI: 0000000000000008
-RBP: ffffc900041efa48 R08: 0000000000000003 R09: 0000000000000004
-R10: dffffc0000000000 R11: fffff5200083df1c R12: ffffc900041ef9e0
-R13: 0000000000000000 R14: ffffe8ffffd83180 R15: 0000000000000000
-FS:  00007f90daaa16c0(0000) GS:ffff888123134000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b2d61bff8 CR3: 0000000052c0c000 CR4: 00000000003526f0
-DR0: 0000000000000000 DR1: 0000000000008000 DR2: 0000000000000000
-DR3: 0000000000000000 DR6: 00000000ffff0ff0 DR7: 0000000000000400
-Call Trace:
- <TASK>
- cpuhp_invoke_callback+0x32c/0x810 kernel/cpu.c:216
- __cpuhp_invoke_callback_range kernel/cpu.c:972 [inline]
- cpuhp_invoke_callback_range kernel/cpu.c:996 [inline]
- cpuhp_down_callbacks kernel/cpu.c:1386 [inline]
- _cpu_down+0x2f8/0x7b0 kernel/cpu.c:1456
- cpu_down_maps_locked kernel/cpu.c:1482 [inline]
- cpuhp_smt_disable+0xe4/0x1b0 kernel/cpu.c:2670
- __store_smt_control kernel/cpu.c:2941 [inline]
- control_store+0x1eb/0x320 kernel/cpu.c:2986
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f90d9ba9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f90daaa1028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007f90d9e35fa0 RCX: 00007f90d9ba9c99
-RDX: 0000000000000003 RSI: 0000200000000100 RDI: 0000000000000005
-RBP: 00007f90d9c3c203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f90d9e36038 R14: 00007f90d9e35fa0 R15: 00007fff0f774208
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__list_splice include/linux/list.h:582 [inline]
-RIP: 0010:list_splice_init include/linux/list.h:624 [inline]
-RIP: 0010:blk_mq_hctx_notify_dead+0x371/0x990 block/blk-mq.c:3904
-Code: 3c 08 00 74 08 4c 89 ff e8 ac 8d 63 fd 4c 89 7c 24 10 4d 8b 3f 49 8d 7d 08 48 89 f8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 05 e8 74 8e 63 fd 48 8d 84 24 80 00 00 00 49 89 45
-RSP: 0018:ffffc900041ef960 EFLAGS: 00010202
-RAX: 0000000000000001 RBX: 1ffffd1ffffb0630 RCX: dffffc0000000000
-RDX: 000000000007ffff RSI: 0000000000080000 RDI: 0000000000000008
-RBP: ffffc900041efa48 R08: 0000000000000003 R09: 0000000000000004
-R10: dffffc0000000000 R11: fffff5200083df1c R12: ffffc900041ef9e0
-R13: 0000000000000000 R14: ffffe8ffffd83180 R15: 0000000000000000
-FS:  00007f90daaa16c0(0000) GS:ffff888123134000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b2d61bff8 CR3: 0000000052c0c000 CR4: 00000000003526f0
-DR0: 0000000000000000 DR1: 0000000000008000 DR2: 0000000000000000
-DR3: 0000000000000000 DR6: 00000000ffff0ff0 DR7: 0000000000000400
-----------------
-Code disassembly (best guess):
-   0:	3c 08                	cmp    $0x8,%al
-   2:	00 74 08 4c          	add    %dh,0x4c(%rax,%rcx,1)
-   6:	89 ff                	mov    %edi,%edi
-   8:	e8 ac 8d 63 fd       	call   0xfd638db9
-   d:	4c 89 7c 24 10       	mov    %r15,0x10(%rsp)
-  12:	4d 8b 3f             	mov    (%r15),%r15
-  15:	49 8d 7d 08          	lea    0x8(%r13),%rdi
-  19:	48 89 f8             	mov    %rdi,%rax
-  1c:	48 c1 e8 03          	shr    $0x3,%rax
-  20:	48 b9 00 00 00 00 00 	movabs $0xdffffc0000000000,%rcx
-  27:	fc ff df
-* 2a:	80 3c 08 00          	cmpb   $0x0,(%rax,%rcx,1) <-- trapping instruction
-  2e:	74 05                	je     0x35
-  30:	e8 74 8e 63 fd       	call   0xfd638ea9
-  35:	48 8d 84 24 80 00 00 	lea    0x80(%rsp),%rax
-  3c:	00
-  3d:	49                   	rex.WB
-  3e:	89                   	.byte 0x89
-  3f:	45                   	rex.RB
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
