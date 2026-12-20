@@ -1,60 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780264;
-	b=Fv+VyJrqvPh9cAwBT5AVyafTradPIT/tJ2uqIoOoS4b6asqc5qxktvrfptiUvIwNTYg5
-	 +Qpmi2kr5ccTxY5dYU51fe097dhYMaoar+ZAySXwi2B31TodYLGNwo3+eYGUs9Y9VYX8q
-	 wIwyLLvN1/gasLy8zcs07UGZok8m4VH2o+M6UJOarF9z3kzUh2oocK+jso6Qy8u+cF1l5
-	 I8ehMpvmhYUCJX/eDbH7C68GmkgH7BlPDFMPOkgNCxEvHKMRC+oSQZ51fdn3Mu/qf2Efa
-	 Qc8AU4BUrBjt2NzmlJBNM5+HC1WoQtIziT20GGK7da1bNWTRfX2KjKdvQLZeSLQoGCg==
+	t=1797780303;
+	b=DqWiJGW8m3iSLD0w2Sx0F7azITksUJeOdGC5CghFtY6VcaJamxrfqoPqfJpb9snlDlEM
+	 SuWvMuh8sKtCthHgydKEJ+EYVUNNJvsGPrJQd9hNq0/AFjW+t7MlaI9bEebetHUFPerSy
+	 rpmURtBRvDidA3Gx95CNbgefS9Lzt0iRCppBzqKxWv9JwnP4QAQ0VTtzg9QdeyoXcoTUR
+	 bnAxKcIAS0H9dpW0kXugbDFwDm5KuUCWfKF/W1cK4aWs/dguAftbL6WoQzAcQfM8AIgSC
+	 ng7r1UNUDZwynbyWDz2M/l3fVY7z2uC+XF5soqVSJtHxu23DcZNpbYExci9bygW1fLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780264;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TriOyPpNg15wGGjaiEFF+YnSdMpm49haIOe5D75ytNE=;
-	b=TrDGyr4gkwXGx1P7Cz1FYXCqx3iXi7hJfrpf8hJ0u51k8Hqn635ZeLJjQDjAsRMtk/1c
-	 DyhFkIV6F/+rbEvsJ1zEDF0zf1ZvdAHt5H2z91pxW8Clen4aYyiCcLA6L17D6S8cdyME9
-	 /nbh1DKhZMCBUOPFxYJbW5CN9nzp9HgbHk9XU6lmIM+ZjMMesS2h+S2JNQyrI4pYO6j+S
-	 fnUpBoXOf0k/feJp/RRfR34Y5qq1ZLXOhjrTjPpuixn707I6nezkFxxoOmtWsaBYe/Ca1
-	 2i0HJvWPVsr0DSt2B/kJPWKnaM+Vds5yoMqPP548A5tBDMnVhcCK5WGc6MzcqczaxBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780303;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
+	b=X3ymkA8yQ2z6DsO+ZiTssN8sqUTvL2ywCnAJyaTEHuDFdb6atA0Re4jXglo70viJtiYk
+	 qysj6bEVaJflHn6XBDBWDAvikE68SLBJtE67FUg6z5o+3t4JyihuuPPTy21CEqWJmA1FN
+	 F1qNRLAiX277Hz2RuDCrNE6cP2oc/ARB9MFf992zcOMxSLWBBkLc0mAwSl409zMhFQBt6
+	 lUf1b/vbp241PbwFPr1FtVrbnYj6BxEsBijPZRMmtNnzQCNPbMgG0JQIBbtR553/8xAFc
+	 texBBlupyijEmtgNqzj/lN5PhY7oaFzvh5442969nvnxtV6JluCmQ0t/AOxfBPGvN3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VBbBP5if;
-	arc=none smtp.remote-ip=109.224.244.116
-Received: from mail-244116.protonmail.ch (unknown [109.224.244.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D58606A31A;
-	Sun, 20 Dec 2026 15:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D58606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FD9606A31A;
+	Sun, 20 Dec 2026 15:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VBbBP5if
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797780262; x=1798039462;
-	bh=TriOyPpNg15wGGjaiEFF+YnSdMpm49haIOe5D75ytNE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VBbBP5ifZwy/KLKFenst5QsUdl4114EXSHC6u3C7fUZVZnrvIYZXqaN1vm6WteOFg
-	 fz1B1z3bFuO4zyUR0GpgFNe3OUhSjb0hqQ+F6HVT90XLSxGCZ3GM1yQXDKEcbpsIXd
-	 26vN5C7zGC3/eP4PJ0R6oucJTSoo1D/CowwvafI6Oil66kKL/XH2Yqan+HiWeDY/xE
-	 AKVLSNMiGgRS+IP6tuKojvV4BlQ5ARrc+pJBotsOGkM1higjMJJUWLvQmlAXrhSBFM
-	 3iEr6ZIfOIU6dGV+G83pb/WVev/EPgJlHRQ9khXmWo3Y35ApYaxaLMfhAMyojzv3pR
-	 j0pREi42xbjiw==
-Date: Sun, 20 Dec 2026 15:24:14 +0000
-To: Jonathan Cameron <jic23@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 3/4] iio: adc: mt6577_auxadc: convert driver to modern APIs
-Message-ID: <Biipqfs19eKDlLpQe4s04uCltEVR0mt8w7GH4qoFKiE_2dGoxUWCcOPgPgyD_JKYcphoReUy97Prla6bsQHjrHZmgw0Oy8gsOt27Z-gqDbg=@protonmail.com>
-In-Reply-To: <20261220151525.30f92d68@jic23-hlaptop>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com> <20261219-6768-adc-v1-3-6f05e5eb6d37@protonmail.com> <20261220151525.30f92d68@jic23-hlaptop>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ee7bee1ded15fb135bd093757a4c72a67f099191
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3581F000DB;
+	Sun, 20 Dec 2026 15:25:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797780303;
+	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Su2Ss+pmPXVd8sC5N7CStebHSV2BdQBcmrlCFFGUaaUleYT114U0NsxNsTPEAUmbr
+	 AfsiLTntsjvnV7k8IkZHeqdsEq6C6Py1UG15jFZVoT+EohIlMQIMBJ+fdVTANLZhFv
+	 jFnEjO17DPLVYdOA2aeWhO5OJJFSEVmRw1sc7Z6cPnsFZDJZB0BI08HXDk4wEHUuxd
+	 4ePZQGQpjvrV5IcZhRgdjqFeM8pALe9k0sJpVU2QfNc6xqM3g90qupy5nRh0uDjh7U
+	 uczIrWRFAtazydMFjGMNlEk7Xv2VJmfbWdQV7LQ6wQ763OUi7B4+/if0jEROpdh2VC
+	 1neTZXw19LJGA==
+Date: Sun, 20 Dec 2026 07:25:01 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, linux@armlinux.org.uk, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, linux-kernel@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ bcm-kernel-feedback-list@broadcom.com, bpf@vger.kernel.org,
+ horms@kernel.org, florian.fainelli@broadcom.com, quic_abchauha@quicinc.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com
+Subject: Re: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to
+ build system
+Message-ID: <20261220072501.2933696a@kernel.org>
+In-Reply-To: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+	<20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,40 +69,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Jonathan,
+On Thu, 17 Dec 2026 17:56:00 -0800 Jitendra Vegiraju wrote:
+> +config DWMAC_BRCM
 
-On Sunday, December 20th, 2026 at 5:15 PM, Jonathan Cameron <jic23@kernel.o=
-rg> wrote:
-
-> On Sat, 19 Dec 2026 17:04:59 +0200
-> Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wro=
-te:
->=20
-> > From: Roman Vivchar <rva333@protonmail.com>
-> >
-> > This driver already partially uses devm_* APIs, except the mutex, which
-> > is initialized with mutex_init() and never destroyed. Replace it with
-> > devm_mutex_init for additional debugging features. Also replace manual
-> > locking with guard() macro to get rid of goto and return error in-place=
-.
-> > Finally, replace &pdev->dev boilerplate with local 'dev' variable.
-> >
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->=20
-> There seem to be several different types of change in here.
-> Generally for that we would break them up into individual patches with
-> one per type of change.
->
-> Here that would be one for the guard() usage + refactoring that enables
-> and one for the local variable dev.  Fine to role the devm_mutex_init()
-> into that second one to reduce churn.
-
-This driver looks pretty small to split refactoring. If you prefer
-separate patches anyway, I'll split this into (1) guard() and
-(2) devm_mutex_init() + dev variable.
-
-Best regards,
-Roman
+We are wrapping up the 7.5 release, I'd prefer not to add new kconfig
+symbols this late. Please repost in the second week of Jan (once
+net-next reopens)
+-- 
+pw-bot: defer
