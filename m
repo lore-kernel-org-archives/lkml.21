@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797738045;
-	b=Kal7vsJOU6erPe2nKBvKWJOgWmnCdkynvt78hisvWvXIrjxNC7Uzp6MPvh+R+fNX2vT2
-	 rEUkIivdsy3zFg1YBDOjpcbgH5KiCsGhcOpLjVYkOjJ0s2lgmR6UGsHG+G8bdQAtdcSK0
-	 9DJwvRHzF+zrUzCH+vz0OlyOH8lShysfTYJ/W5DsElDmxd7AYXeYK0vSatrvdZ2rV0aeu
-	 axOCR9PSx6xdT0dNBCbzgHf1Zwid81hAP/LqCJ546DOC3NFjXf0f8wLbEur7jTY5rQdaC
-	 NkzSFsuaTaw4JxR9+hgzBnh41Mv3Tf6ogJzlGRecyeBaghi8pS2O5IBnXTuPaAq3Btg==
+	t=1797738044;
+	b=zWDdSO+A2EX9I6MX6a+iWGjIBWatEPPmHeMgeNILQ2+9AP67Fx2lRsaJXcVfosmRwPSC
+	 JdPRDQcv5ui4s/P2r49UaQpJ4dy6ctcERUs8Yt7ddSv269oLGicfqj8WwnnR6PmM3DIzA
+	 DnpIxSnIX76ntVeN63zhgSkahp1t56fBnJSLzV4POytIaokewmA5Ml02YpnzBMS2+uEqt
+	 zgkzyOIa9qOZlJdJstRhjG6rsWU4YzzY13Xt8Gyk7rCVMQ1pvFJfGERCFM6/oSAyZ5vJH
+	 hu9pDEgpoXPIUtOogItBt7hHPZuT+fmsp9dks0gbO27bOMIPJsgebRX7J72KffL8P9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738044;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cnaPX8oXRRN2JNxqAmmkk1KkOvavquHCRUcvgWytSiQ=;
-	b=1ObYICDE53vu+IiKp01ry9HcXRkkppGLKdmbLxiB0o5Gzgkvxde7SSWTvV96Zn6Vq/qM
-	 oGqq0RWfhNHN2PfA2pFqLXvgbArhACB6PTJqD4jOzp7tIqMDHu0KSuM2gdbUcGMfSNT97
-	 hrteZj5kmY3ggtLk0Lho7GdcVMo1A6tZMF/Vv0+1wWy6AMevMB8GC8vJeuHhpEK8lq4yi
-	 JuyeJGnVfoRzzV49yTSlbHLVdTo8wDmydxweFOLKwNZSxmIvXa0Z1baleFV6w4uMSdyqy
-	 ZNxbckIa1aDiaGYiujVqNsMWIvb01V+L8eMAP0IbK6nlTCTgSi+GiDqSbTv+v9/iHWA==
+	bh=kTf741edGogWA/ajKTQ0OEQ8+0Hsasx+/1+XOxB/TZc=;
+	b=1ODVUOd2V0RrOxrG9vwidCqDkl0nvFW8tqiHVioZRGBPPibSemHcPE4wv+JvqbAd0lxW
+	 xx2pVF5D0un0m0dzIDKtHfnSVfcYttRx8U47B1uYfI7ToHThH3TYbWA9qMG+MGNR5OqG9
+	 L32JZemLFmSnPw6tyTQOCdRzT7IcRvUb09pCVvE0dtbyuyL/o10SLKjyidOaim7aPy7qE
+	 pFxFaVFc90WfNvoJQ48XeB05p8tiTBr2vx8b2/mKGXDTHpRuCVvSZI47ErK6H3ZlNZpHk
+	 c1lnGWNLN5QbEppKqiprMir2RFoR3VWOKLkjpJZSgMRlc6u1DXLm9uasXaxYUxkFmjQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bW+1moUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alXgqfpo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29DD606A68F;
-	Sun, 20 Dec 2026 03:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40427606A325;
+	Sun, 20 Dec 2026 03:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bW+1moUU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alXgqfpo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797738045;
-	b=ZOivjRohC88dCjOiQ0roc2Tzf9Duzeaz66uXQ4GfHJoa3priu2Z5SpUiS7qmEkiIbott
-	 vQrexNz52LV9smSdvXLQ/9x0Pg1+gVp+7U4QEkPDGWF0BuPZix3BhuXq+kvMx+pdkUrhc
-	 7M/I3F+THVtVqSBiUPjbk/LlZZQ+sn91T3jQFRFZqhwDcDnZg9/cnAzT0LDm9xNN98YSm
-	 +yKt4Zg5+exodvpDlBPW9MM4hBPiriDv72GvF+ZOZpOvnfKVjj3ASwzmhrzH/HUdld9Sc
-	 kzB4ahhiSvSpdMNBy8LEcbvLXY2I9poLCyhJWppEYykdD4byyWiS08SNWzxesrPJhng==
+	t=1797738044;
+	b=ZGtisXt0xMQTIwoUCIz5NYCFmI3UPFqu5VBVpRFCcJ1VKG3zGakHoG2+DGfVsBBf75h4
+	 fomIcGtxCceJFHUhLv5id9PTjmkigzWynABZIhL/QJmMv7lg2xxoLnI/djFy2+2aZhZyP
+	 6kx0Glf1xd7oFO0DDlZSfhzOmQCqClUbTw15kLBusU2Bm2gtZ73hY2io/SokRqfcyd2iv
+	 IKUfQHjpnU/8GWANh2Hy/7sx7w60EmxmAVBhrot0VU6t8QJKmU4dhhfdNXbWThoImR68f
+	 EWl9rzoskpBHwvAUPTaoce2TeZ4lmZ1CQMSA7n39i36lYJyjbonn2XqpFHXTJf8bqaw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797738045;
+	c=relaxed/relaxed; t=1797738044;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cnaPX8oXRRN2JNxqAmmkk1KkOvavquHCRUcvgWytSiQ=;
-	b=uNyG+isY56O0tQYPNTjjIz0u2tyA7ucDtaXG8kVuk717BrVoY4uMIgwXI4sanuWZH/+d
-	 G1Gv6y8Ie1SGfzL855Uwu+O4VOC2Iuu2cTdUFmPSukuTXQLmcu68W9+95oMTtj0/Ojkjy
-	 aeSd8rE76NBOaO7gJnUAiTvBzmk7xJ4n0Qe1QDK5PzxKqDIq83Ggq8h5LiKTiacSgrGvl
-	 hZ0dnxvCO4fvJCfYmwZTJvOMJbN8KOftZOHmgBCi/4zQQz5l6FLBTWmK7b3LuIcKJaa57
-	 EvrV1wwYBRt85DZwOO3mVABFiHorlO0IrK8QkB0kb/yImRqxJ2Sgn1h0Jazf2HB4rKg==
+	bh=kTf741edGogWA/ajKTQ0OEQ8+0Hsasx+/1+XOxB/TZc=;
+	b=sqn9sZTtNoeaX1HhUqjXKItJL9X04bzpNpsCGOK+IlshhMgHzYqTpEjYTz5RbafUeb/+
+	 dd30OM3fll7V5aAt5bCTYc5Cp4F58OM7VQNc9uu6r1EPJOpP/OAWz5Mskwx0FLG5tcn6S
+	 8gAO3J82zUhbEtA5ScZGn88bPtKF5UmOHRFybxnoSw+HNuC8utnwh+g7u1/UbhuTuU206
+	 60Mx+ApDkLZ4B5unZFajkjv/OHpgnTvSspmS8c9WsOpAoikBKCWi6fcKSdZDFL7acV4bh
+	 EziD3VVkP94pMzqHWQuRHgiMsAtU1fHPvN6np+AwiDOBPtKI3nbR7cLagHv0YGTt63Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4CE261F000D9;
-	Sun, 20 Dec 2026 03:40:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797738045;
-	bh=cnaPX8oXRRN2JNxqAmmkk1KkOvavquHCRUcvgWytSiQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bW+1moUUL5hmJfP5gejq2XYvSUnz+Is8IfH9Yq1flOqg1ScEsZYPb4RkB4yg52ML6
-	 bhvKVjjruxiMzThQg7Yz8Ak/yy9LrvF9b5bIepgeJPB8Chi2ptf7rP4lAPIFgUE6r8
-	 Q9jVo1j9jcMMs2jNCsaz1Dpar6CQEc3ae1X3S37Ur+0r+PC7FCJ+LHZJ6re4cC7/rZ
-	 7YK5a/zQ3S4M56KJuwawGdtY1GRiLV862EwJZVHEiMPk+cUqwxwSI4MGOy8nObsFOj
-	 NTaCZiw1hof6dDO+6kAxdZrEApEgKeiKHsAFjquigAWXUXXW9rF5abT9Ru7DGPGcUq
-	 CAPjV0UZlsXgQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 79D0B55AEA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 24BBB1F000DA;
 	Sun, 20 Dec 2026 03:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797738044;
+	bh=kTf741edGogWA/ajKTQ0OEQ8+0Hsasx+/1+XOxB/TZc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=alXgqfpoUb9PgKWXEoIuhnj8Xq/9wvmccZUsQtRKK5ARfYCTwBEhucSSnZsk3IqOE
+	 G7eKCmiFoZ4LtE3X/gVNO7/tiYi3L2XNAHkGCCIEZ+zdc+xZ20DTBMORBiIjew0Csk
+	 Z0a4pIjWsHYBX+7KqYqYRYZ0vj03yRnBWIumEOOw+kVa6XW9+HAZuqC33xVgQjggaL
+	 KUUXN+5FREiakvxTwOQTP/ku8un2ySPdVHr9ptiyjwVMDQPospHD0JMsgCVSR78V2A
+	 IkY2FpvYnUkFVZDwxL5XW7b0KexdcSMsXTHbRFApuKbwpY7tMUBqFzZjyRAou9BOcE
+	 njKv+EnP9Yl2A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A6D0B55ADC;
+	Sun, 20 Dec 2026 03:40:42 +0000 (UTC)
 From: Alireza Haghdoost via B4 Relay <devnull+haghdoost.uber.com@kernel.org>
-Date: Sat, 19 Dec 2026 19:36:14 -0800
-Subject: [PATCH 5/5] perf test: Add shell test for perf data convert
- --to-pprof
+Date: Sat, 19 Dec 2026 19:36:10 -0800
+Subject: [PATCH 1/5] perf util: Add minimal protobuf wire writer for pprof
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-perf-data-pprof-v1-5-c5c33b07f64d@uber.com>
+Message-Id: <20261219-perf-data-pprof-v1-1-c5c33b07f64d@uber.com>
 References: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
 In-Reply-To: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -97,21 +96,21 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alireza Haghdoost <haghdoost@uber.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4427; i=haghdoost@uber.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8521; i=haghdoost@uber.com;
  h=from:subject:message-id;
- bh=qs6yrSN43AvSM/QUTAr7DxCF4cg04E40mT0b/MiC1yc=;
- b=owEBiQJ2/ZANAwAIAVNlBDxl2ALYAcsmYgBrJ0435+nA2/u1251BtsMgBQBsDJji/PJoCrNy9
- 70EYjbe/deJAk8EAAEIADkWIQS5+sFL3gX/8PrA0S1TZQQ8ZdgC2AUCaydONxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQU2UEPGXYAtiSAQ//Yk8f6v7r00FaTolj/nnilT9F72f/Tg3
- mxFY32Gb6uNazOpycXQqEFZ3V8v1IeA2Op90S7LSxlmBPuxyfiFvu0GG+xK2EDfXujIwdGytZvi
- vR9g8zoKxTla5MG8UakbeIcE+S+WBFK5r0dLbjdEjvx3dlqUX81fQpnhGsr63+TELnwfqchV7id
- ZoRdzgQfABpnTXTB3YfEI8rYG6BSXEk6o6gnq8qoo4vhjKrGOF8NZhwiImQT0M/vemOFQ0yAMxz
- kPhinmitljPFoUB6qN9ScQrzmGbcnW5soTYzEseM+eZkO5XVF9GUSNo7dlvrLAI1B/hj939F9vO
- jYW7/Dt+V/icya6C3lxfEdyF+JiVn3DQ3iSUSsJg8vf82QGu78f97pu94v39j/Tn1+M+YXzXSEG
- dtRWeiVt84G1tQcYr9nnWNnNqvtm/M2/BHcIyariC+3GDhqYO5rcGVvrbpctDNjgk3GypFB4253
- a+uQvyfDFqx3/CQB7A4AgcujitNY2VUTEwHHO4Q08dAPAGwH2Y0fBGzlPFqsnUCrSw0cKcCCrJ5
- 7kb9UyCNww8hcscVfO0jtRJHE3h2LFy9Zgt0gdFDenG+HLlrmjOTK1z4dN9jeNhWvfXt0vDjXuU
- IE2p/qb9VtLaeOmywSJWVbzMQ8sVsN+aelBLEIRXpl4CO+TIkz+o=
+ bh=YhGF53O84A1yOHaxozSBU2OEkvf+JIRozyuhS1mFXb8=;
+ b=owEBiQJ2/ZANAwAIAVNlBDxl2ALYAcsmYgBrJ042JOOHXyYaiC071aeMo4v5+pelfsDlj0sMV
+ oajY6pfV/KJAk8EAAEIADkWIQS5+sFL3gX/8PrA0S1TZQQ8ZdgC2AUCaydONhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQU2UEPGXYAthIKw//U2xPZuOII4PQ0vpa1AqBa0kNheMZUYA
+ BJ9uyneuns8rHNBQM+da0ngQjpLq4WbQu/LfqTs5KC60LlVV/ck3d96owX5MvrSXmt71e1L8gO2
+ Lv1E8qBtWsEfToc1Ltt+MkEdn0dmNxF+dAEZFYR5VcWF65XII4ERjDpUP4vvRGDZqitnRNWGoV5
+ cet6W0CfkOWjTfe5g1/32FPm7PDOweYpzV+5kisf8i8f1AZZvioR6/W1rdOspu7Q0Q32+UFRVKS
+ U1wEdwQX8cP+LXi+amTgGbcem/msc9c0b1IMzEyNibGvoPB1A+mhWc0oHSqktVXOMaEi+EbR0kO
+ ZMCKMxF3i5qrX4lX9tJaM8gynEASUJTNZavBis1neKSg35ETTdI739KTkAzDQ8kZlcs7+thXfZW
+ Jflr/6LmbCuqjEgfC7qNIrdrhU3qRcPH0+raVye646MJ4EJqsnNTdZUIEDx33t4bAaH/XjxV2tR
+ F/aRKuJbTpa27iNlpBrNMwsZci74Nuv5qDfvjTCDs+aTCNw6wf17jfLZXXE7CmA+50BGIlHqqca
+ X8ywvac2TPRn5Q7nQPJW9phGKf2TuxIXeDl0eAcTm6f+qzh4EBaKOOfggTvJKH8jGUWx0j8l077
+ qEINpW/sh2rTiKQgtbScWLgH961E/5mgHGxugjn0tG7X9Zjvl3ME=
 X-Developer-Key: i=haghdoost@uber.com; a=openpgp;
  fpr=B9FAC14BDE05FFF0FAC0D12D5365043C65D802D8
 X-Endpoint-Received: by B4 Relay for haghdoost@uber.com/default with
@@ -122,153 +121,319 @@ Content-Transfer-Encoding: 7bit
 
 From: Alireza Haghdoost <haghdoost@uber.com>
 
-Add `test_perf_data_converter_pprof.sh` covering:
-- File-mode `perf data convert --to-pprof` conversion of a recorded
-  callchain workload, checking gzip validity and running `go tool pprof`
-  (`-top` and `-traces`) when `go` is available.
-- `--lazy-load-symbols` byte-for-byte parity against eager symbol
-  loading.
-- DWARF call-graph (`--call-graph dwarf`) conversion (gated on DWARF
-  unwind support) verifying multi-frame user-space stacks are preserved.
-- Pipe-mode end-to-end streaming with both explicit `-i -` and implicit
-  FIFO stdin.
-- Clean SKIP (exit 2) when perf is built without zlib support.
+Add a small, self-contained protobuf3 wire writer and streaming zlib
+gzip helper in tools/perf/util/pprof-proto.{h,c} to support exporting
+gzipped google/pprof (profile.proto) without adding libprotobuf,
+libprotobuf-c, or protoc build dependencies.
+
+Implements only the two wire types needed by profile.proto (varint and
+length-delimited), proto3 scalar default omission, 10-byte
+two's-complement negative int64 encoding, explicit empty-string writing
+for string_table[0], packed repeated varint fields, submessage framing,
+overflow-checked buffer growth, and chunked gzip streaming via zlib
+when HAVE_ZLIB_SUPPORT is enabled.
 
 Signed-off-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- .../tests/shell/test_perf_data_converter_pprof.sh  | 124 +++++++++++++++++++++
- 1 file changed, 124 insertions(+)
+ tools/perf/util/Build         |   1 +
+ tools/perf/util/pprof-proto.c | 229 ++++++++++++++++++++++++++++++++++++++++++
+ tools/perf/util/pprof-proto.h |  41 ++++++++
+ 3 files changed, 271 insertions(+)
 
-diff --git a/tools/perf/tests/shell/test_perf_data_converter_pprof.sh b/tools/perf/tests/shell/test_perf_data_converter_pprof.sh
-new file mode 100755
-index 000000000000..c2762a1c6f10
+diff --git a/tools/perf/util/Build b/tools/perf/util/Build
+index 2c1f880c4c47..c0e5a25d4053 100644
+--- a/tools/perf/util/Build
++++ b/tools/perf/util/Build
+@@ -234,6 +234,7 @@ ifeq ($(CONFIG_LIBTRACEEVENT),y)
+ endif
+ 
+ perf-util-y += data-convert-json.o
++perf-util-y += pprof-proto.o
+ 
+ perf-util-$(CONFIG_ZLIB) += zlib.o
+ perf-util-$(CONFIG_LZMA) += lzma.o
+diff --git a/tools/perf/util/pprof-proto.c b/tools/perf/util/pprof-proto.c
+new file mode 100644
+index 000000000000..2d7d4df17c0a
 --- /dev/null
-+++ b/tools/perf/tests/shell/test_perf_data_converter_pprof.sh
-@@ -0,0 +1,124 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# 'perf data convert --to-pprof' command test
++++ b/tools/perf/util/pprof-proto.c
+@@ -0,0 +1,229 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <errno.h>
++#include <fcntl.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#ifdef HAVE_ZLIB_SUPPORT
++#include <zlib.h>
++#endif
 +
-+set -e
++#include "debug.h"
++#include "pprof-proto.h"
 +
-+if ! perf check feature -q zlib; then
-+	echo "SKIP: perf built without zlib support"
-+	exit 2
-+fi
++enum {
++	PPROF_WIRE_VARINT = 0,
++	PPROF_WIRE_LEN    = 2,
++};
 +
-+err=0
-+perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXXX)
-+result=$(mktemp /tmp/__perf_test.output.pprof.XXXXXX)
-+result_lazy=$(mktemp /tmp/__perf_test.output.pprof.lazy.XXXXXX)
-+
-+cleanup()
++void pprof_buf__init(struct pprof_buf *buf)
 +{
-+	rm -f "${perfdata}" "${result}" "${result_lazy}"
-+	trap - EXIT TERM INT
-+}
-+trap cleanup EXIT TERM INT
-+
-+validate_pprof()
-+{
-+	file="$1"
-+	label="$2"
-+
-+	if ! gzip -t "$file" 2>/dev/null; then
-+		echo "$label: invalid gzip stream [FAILED]"
-+		err=1
-+		return
-+	fi
-+
-+	raw_size=$(gzip -dc "$file" | wc -c)
-+	if [ "$raw_size" -le 0 ]; then
-+		echo "$label: empty decompressed payload [FAILED]"
-+		err=1
-+		return
-+	fi
-+
-+	if command -v go >/dev/null 2>&1; then
-+		if ! go tool pprof -top "$file" >/dev/null 2>&1; then
-+			echo "$label: go tool pprof -top failed [FAILED]"
-+			err=1
-+			return
-+		fi
-+		if ! go tool pprof -traces "$file" >/dev/null 2>&1; then
-+			echo "$label: go tool pprof -traces failed [FAILED]"
-+			err=1
-+			return
-+		fi
-+	fi
-+
-+	echo "$label [SUCCESS]"
++	memset(buf, 0, sizeof(*buf));
 +}
 +
-+test_pprof_convert()
++void pprof_buf__reset(struct pprof_buf *buf)
 +{
-+	perf record -o "$perfdata" -F 99 -g -- perf test -w noploop
-+	perf data convert --to-pprof "$result" --force -i "$perfdata"
-+	validate_pprof "$result" "pprof file conversion"
++	buf->len = 0;
++	buf->err = 0;
 +}
 +
-+test_pprof_lazy_parity()
++void pprof_buf__exit(struct pprof_buf *buf)
 +{
-+	perf data convert --to-pprof "$result_lazy" --lazy-load-symbols \
-+		--force -i "$perfdata"
-+	validate_pprof "$result_lazy" "pprof --lazy-load-symbols conversion"
-+
-+	if ! cmp -s "$result" "$result_lazy"; then
-+		echo "pprof eager vs --lazy-load-symbols mismatch [FAILED]"
-+		err=1
-+		return
-+	fi
-+	echo "pprof eager vs --lazy-load-symbols parity [SUCCESS]"
++	free(buf->data);
++	memset(buf, 0, sizeof(*buf));
 +}
 +
-+test_pprof_dwarf()
++static int pprof_buf__reserve(struct pprof_buf *buf, size_t extra)
 +{
-+	if ! perf check feature -q libdw-dwarf-unwind &&
-+	   ! perf check feature -q libunwind; then
-+		echo "pprof DWARF call-graph skipped (no DWARF unwind support)"
-+		return
-+	fi
-+	if ! perf record -o "$perfdata" -F 99 --call-graph dwarf -- \
-+	     perf test -w noploop >/dev/null 2>&1; then
-+		echo "pprof DWARF call-graph skipped (record unsupported)"
-+		return
-+	fi
-+	perf data convert --to-pprof "$result" --force -i "$perfdata"
-+	validate_pprof "$result" "pprof DWARF call-graph conversion"
++	size_t need, new_cap;
++	u8 *new_data;
 +
-+	if command -v go >/dev/null 2>&1; then
-+		# Verify DWARF unwinding produced multi-frame stacks (>1 frame).
-+		if ! go tool pprof -traces "$result" | awk '
-+			/^---/ { if (n > 1) ok = 1; n = 0; next }
-+			/^[[:space:]]+/ { n++ }
-+			END { exit !(ok || n > 1) }'; then
-+			echo "pprof DWARF call-graph: expected multi-frame stacks [FAILED]"
-+			err=1
-+			return
-+		fi
-+	fi
-+	echo "pprof DWARF call-graph multi-frame check [SUCCESS]"
++	if (buf->err)
++		return buf->err;
++	if (extra > SIZE_MAX - buf->len)
++		return buf->err = -ENOMEM;
++
++	need = buf->len + extra;
++	if (need <= buf->cap)
++		return 0;
++
++	new_cap = buf->cap ? buf->cap : 256;
++	while (new_cap < need) {
++		if (new_cap > SIZE_MAX / 2) {
++			new_cap = need;
++			break;
++		}
++		new_cap *= 2;
++	}
++
++	new_data = realloc(buf->data, new_cap);
++	if (!new_data)
++		return buf->err = -ENOMEM;
++
++	buf->data = new_data;
++	buf->cap = new_cap;
++	return 0;
 +}
 +
-+test_pprof_pipe()
++int pprof_buf__write_varint(struct pprof_buf *buf, u64 val)
 +{
-+	perf record -o - -F 99 -g -- perf test -w noploop | \
-+		perf data convert --to-pprof - -i - > "$result"
-+	validate_pprof "$result" "pprof pipe conversion"
++	if (pprof_buf__reserve(buf, 10))
++		return buf->err;
 +
-+	perf record -o - -F 99 -g -- perf test -w noploop | \
-+		perf data convert --to-pprof "$result" --force
-+	validate_pprof "$result" "pprof pipe conversion (implicit stdin)"
++	while (val >= 0x80) {
++		buf->data[buf->len++] = (u8)((val & 0x7f) | 0x80);
++		val >>= 7;
++	}
++	buf->data[buf->len++] = (u8)val;
++	return 0;
 +}
 +
-+test_pprof_convert
-+test_pprof_lazy_parity
-+test_pprof_dwarf
-+test_pprof_pipe
++static int write_tag(struct pprof_buf *buf, u32 field, u32 wire_type)
++{
++	return pprof_buf__write_varint(buf, ((u64)field << 3) | wire_type);
++}
 +
-+exit ${err}
++int pprof_buf__write_uint64(struct pprof_buf *buf, u32 field, u64 val)
++{
++	if (!val || write_tag(buf, field, PPROF_WIRE_VARINT))
++		return buf->err;
++	return pprof_buf__write_varint(buf, val);
++}
++
++int pprof_buf__write_int64(struct pprof_buf *buf, u32 field, s64 val)
++{
++	/* Protobuf encodes negative int64 as a 10-byte two's-complement varint. */
++	return pprof_buf__write_uint64(buf, field, (u64)val);
++}
++
++static int write_len_delim(struct pprof_buf *buf, u32 field,
++			   const void *data, size_t len)
++{
++	if (write_tag(buf, field, PPROF_WIRE_LEN) ||
++	    pprof_buf__write_varint(buf, len))
++		return buf->err;
++
++	if (len) {
++		if (pprof_buf__reserve(buf, len))
++			return buf->err;
++		memcpy(buf->data + buf->len, data, len);
++		buf->len += len;
++	}
++	return 0;
++}
++
++int pprof_buf__write_string(struct pprof_buf *buf, u32 field, const char *str)
++{
++	if (!str)
++		str = "";
++	return write_len_delim(buf, field, str, strlen(str));
++}
++
++int pprof_buf__write_packed_uint64(struct pprof_buf *buf, u32 field,
++				   const u64 *vals, size_t count)
++{
++	struct pprof_buf tmp;
++	size_t i;
++	int ret;
++
++	if (!count)
++		return buf->err;
++
++	pprof_buf__init(&tmp);
++	for (i = 0; i < count && !tmp.err; i++)
++		pprof_buf__write_varint(&tmp, vals[i]);
++	ret = pprof_buf__write_submsg(buf, field, &tmp);
++	pprof_buf__exit(&tmp);
++	return ret;
++}
++
++int pprof_buf__write_submsg(struct pprof_buf *buf, u32 field,
++			    const struct pprof_buf *sub)
++{
++	if (sub->err)
++		return buf->err ? buf->err : (buf->err = sub->err);
++	return write_len_delim(buf, field, sub->data, sub->len);
++}
++
++#ifdef HAVE_ZLIB_SUPPORT
++int pprof_gz_open(struct pprof_gz_writer *w, const char *path, bool force)
++{
++	int fd, saved_errno;
++
++	memset(w, 0, sizeof(*w));
++
++	if (!strcmp(path, "-")) {
++		fd = dup(STDOUT_FILENO);
++		if (fd < 0) {
++			saved_errno = errno;
++			pr_err("Failed to duplicate stdout: %s\n",
++			       strerror(saved_errno));
++			return -saved_errno;
++		}
++	} else {
++		fd = open(path, O_CREAT | O_WRONLY | (force ? O_TRUNC : O_EXCL), 0666);
++		if (fd < 0) {
++			saved_errno = errno;
++			if (saved_errno == EEXIST)
++				pr_err("Output file exists. Use --force to overwrite it.\n");
++			else
++				pr_err("Error opening '%s': %s\n", path,
++				       strerror(saved_errno));
++			return -saved_errno;
++		}
++	}
++
++	w->gz = gzdopen(fd, "wb");
++	if (!w->gz) {
++		saved_errno = errno ? errno : ENOMEM;
++		close(fd);
++		pr_err("Error initializing gzip output stream.\n");
++		return -saved_errno;
++	}
++	return 0;
++}
++
++int pprof_gz_write_buf(struct pprof_gz_writer *w, struct pprof_buf *buf)
++{
++	size_t off = 0;
++
++	if (buf->err)
++		return buf->err;
++
++	while (off < buf->len) {
++		unsigned int chunk = (buf->len - off) > (1U << 20) ?
++				     (1U << 20) : (unsigned int)(buf->len - off);
++		int written = gzwrite(w->gz, buf->data + off, chunk);
++
++		if (written <= 0 || (unsigned int)written != chunk) {
++			int errnum = 0, saved_errno = errno;
++
++			pr_err("Error writing gzip stream: %s\n",
++			       gzerror(w->gz, &errnum));
++			return (errnum == Z_ERRNO && saved_errno) ? -saved_errno : -EIO;
++		}
++		off += chunk;
++	}
++
++	pprof_buf__reset(buf);
++	return 0;
++}
++
++int pprof_gz_close(struct pprof_gz_writer *w)
++{
++	int zret, saved_errno;
++
++	if (!w->gz)
++		return 0;
++
++	zret = gzclose(w->gz);
++	saved_errno = errno;
++	w->gz = NULL;
++	if (zret != Z_OK) {
++		pr_err("Error finalizing gzip stream (zlib err %d)\n", zret);
++		return (zret == Z_ERRNO && saved_errno) ? -saved_errno : -EIO;
++	}
++	return 0;
++}
++#endif /* HAVE_ZLIB_SUPPORT */
+diff --git a/tools/perf/util/pprof-proto.h b/tools/perf/util/pprof-proto.h
+new file mode 100644
+index 000000000000..76a217511a34
+--- /dev/null
++++ b/tools/perf/util/pprof-proto.h
+@@ -0,0 +1,41 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __PERF_PPROF_PROTO_H
++#define __PERF_PPROF_PROTO_H
++
++#include <linux/types.h>
++#include <stdbool.h>
++#include <stddef.h>
++
++struct pprof_buf {
++	u8     *data;
++	size_t	len;
++	size_t	cap;
++	int	err;
++};
++
++void pprof_buf__init(struct pprof_buf *buf);
++void pprof_buf__reset(struct pprof_buf *buf);
++void pprof_buf__exit(struct pprof_buf *buf);
++
++int pprof_buf__write_varint(struct pprof_buf *buf, u64 val);
++int pprof_buf__write_uint64(struct pprof_buf *buf, u32 field, u64 val);
++int pprof_buf__write_int64(struct pprof_buf *buf, u32 field, s64 val);
++/* Always writes the field even when empty (needed for string_table[0] == ""). */
++int pprof_buf__write_string(struct pprof_buf *buf, u32 field, const char *str);
++int pprof_buf__write_packed_uint64(struct pprof_buf *buf, u32 field,
++				   const u64 *vals, size_t count);
++/* Always writes the submessage record, including zero-length submessages. */
++int pprof_buf__write_submsg(struct pprof_buf *buf, u32 field,
++			    const struct pprof_buf *sub);
++
++#ifdef HAVE_ZLIB_SUPPORT
++struct pprof_gz_writer {
++	void *gz;
++};
++
++int pprof_gz_open(struct pprof_gz_writer *w, const char *path, bool force);
++int pprof_gz_write_buf(struct pprof_gz_writer *w, struct pprof_buf *buf);
++int pprof_gz_close(struct pprof_gz_writer *w);
++#endif /* HAVE_ZLIB_SUPPORT */
++
++#endif /* __PERF_PPROF_PROTO_H */
 
 -- 
 Git-157)
