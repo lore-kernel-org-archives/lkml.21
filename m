@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771697;
-	b=mrn1qe0JrbQTqIggR+HukPsw7F6wdgSpVKLZSssn55Pu8ivdrTaaJMRIbBSNWHOCM5Xe
-	 xqWB+VZes4T/PpZRfQwCrxwG/fGKGuy+4ZbLBXUPukNBEdu8OAafg41tItyVkCAwsT3un
-	 M/wfVa/iEYuzt3fsfV3Wl8y8p7SGLQx/NpdO/2oJ8/HUNN6lytk9L4Ur77/BJAimb+bpB
-	 yhxNfN0uhwaCQfFWLfx+iXqHFnHYUALO1SLi78k4oL4h1zOeguH2qHQFzwR/Kcj4lz9Xb
-	 BnG3pOQpYktuh6eqEq0lMfgjyyHma0LyVfM3DGIvjNCf/COV/WwluG/QklA4TY4q6GA==
+	t=1797771922;
+	b=ihQsPbxq34jMf2KA9jSB/Fy3szAN+9ch1Me+jfHV3EOu8eQE1HGowh9/EbzEA+uvwdnT
+	 dehaf5ezZ26gOTWMP7/skNahT1Iuq+SKaJrQ3HqCC47F5pR87GHyjdjhY8vRjpAyazodg
+	 4gXa4A1IcSzkbWODPuHREr+GINtONEY6+uZEszGgDbGNtS7hrUI5QGipcPjQsgKPsTaA/
+	 Sro4q3LenV6rt7AVcwJWIMdelV5Pv5OfCTI97j4Puw+OMJa1GNsfnextCNSmYRu0FzsOR
+	 F9XiMemJWCCBdqjkFJtq5sl4PnPjRoRulGrq/eik25/jia0kBF14O31i/er0uxmJD7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771697;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ekqJWcVZQGJ+Y14EkiiLTxzBnv8FRWMIFUFGbtLpMUk=;
-	b=rEEVrO9rfmehCzEA6jPYXJN3ENfO5XNiXH8jciV4KfmYkva5GQBmhoMtjD1doYzZBZDM
-	 iqIO/12dc76FOTecE1ikUYw/4sdbzHme3ZYKzWRsReBB36U8rbI3L0Tp9OBdVTaUjifvK
-	 8z5nZ/2ulymYhkTKivm+axh2tZ13aCL7yY+W3TV6mFIjMNXgd5Pw0QOokqf914asi9LFM
-	 wGpif9sCCq7BrtdQnFBBJKphXakDqolz/8mkvl8EKLMO87Azd+nuk+dqiCEoqYM9ssbOJ
-	 4vB5HAguSoeruhkartkPlKeNgeg3BD1eXhDDkC72GLQZHjBNT5KbG+ELTdhBWj2NaYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771922;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=1QgHekFa2i7IO0BynrawIIcdslcdfDQehrjMSRG3la0=;
+	b=fYt5rKqVtmPEkWsSzOaU6G6FEYqmda4ipvklDZaurjunD2uIxEeIv6E22AW6GLC9lQ9S
+	 qgt9u3BxPtazNqNgW+9y5EAGrm4CYYZ8LfkWAL7n+XKA++flCdFpCbPpkmq1HkL+gri4/
+	 ZUL1EOCIkJCNmJmplunQqhlBTS8qWRRKZqKMj4WxMj9Z3eyHueEXA9CXPjpzHUfmPujjt
+	 BbDYrHjiqjwgrXI97X1vypol9ZeVAAgQeJCUhnoV0Cob3nb6wMiXVNVsa81NMoHelBBLj
+	 mPqej+rutg4Ym4LbHyEiXG5ydr00kP4ANBytGyFNMi0RZ1TX+drLh0CGAE0b2pA0VHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=z0uhr6Kc;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2191606A335;
-	Sun, 20 Dec 2026 13:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2191606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Up+lZ0Ni;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7A9606A32F;
+	Sun, 20 Dec 2026 13:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7A9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=z0uhr6Kc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=z0uhr6Kc42qZQzqCFRWEz/HoRtrPZ13BeOVi3ztO5OGCsMSHAiqCO0xN3MyCHd8UcuC7GPbU1nAd4
-	 SdXj6ZpKpca0TRNUxbAyVNQrP4iLG6PzRkekLumkKYZJEFlRhnQN17vH5I+D13PQfWLr0HpKbNhijR
-	 XsopX/DCBOuHcpVI=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b27d1a6e89-6e844;
-	Sun, 20 Dec 2026 21:01:26 +0800 (CST)
-X-RM-TRANSID:2ee26b27d1a6e89-6e844
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b27d18ee6d-ce0b0;
-	Sun, 20 Dec 2026 21:01:26 +0800 (CST)
-X-RM-TRANSID:2ee46b27d18ee6d-ce0b0
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v4 3/3] virtio_net: keep the XDP program across suspend
-Date: Sun, 20 Dec 2026 05:01:03 -0800
-Message-ID: <20261220130103.12506-4-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Up+lZ0Ni
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1Q
+	gHekFa2i7IO0BynrawIIcdslcdfDQehrjMSRG3la0=; b=Up+lZ0NiPnQAIxr8wU
+	s2uJ7VAHP7mnr9C9c6r1LaUwbW7KHmQK7w1cytaw/Fwgc4D77rKuasxVM9WelOxB
+	Gz1MvmTPpMcwYgzARphyH7BAhsRiDWI1svZMshMTj8AorvzNOlYUhXqAOADRqwKb
+	cmw+6lzcAb/hi9PTWMgAaL8f8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXYHFX0idrH2pKLg--.21171S2;
+	Sun, 20 Dec 2026 21:04:23 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC status read
+Date: Sun, 20 Dec 2026 21:04:22 +0800
+Message-ID: <20261220130422.209542-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
+In-Reply-To: <20261220093324.183232-1-zihengw03@163.com>
+References: <20261220093324.183232-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,173 +66,115 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgAXYHFX0idrH2pKLg--.21171S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur1ktr4UAw4fXFyUJFWDJwb_yoWrtrWfp3
+	yYkayakr1UXryfZr18Aa1rKry3uan5ArW7Cr93W3sxu3Z8Gr45Z3sxZry2v3WUCrZrJryU
+	Wa4Iga4jgFsrC3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UBuWJUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rpvv2sn0lo74wAA37
 
-virtnet_freeze() drops the XDP program with the receive queues and
-virtnet_restore() never reinstalls it, so after resume packets bypass the
-program (e.g. an XDP_DROP filter stops dropping). Detaching it then leaves
-vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off" fails -EBUSY.
+toshiba_nand_benand_read_eccstatus_op() passes
+PSEC_TO_NSEC(sdr->tADL_min) without checking the return value of
+nand_get_sdr_timings(). That helper returns ERR_PTR(-EINVAL) when the
+configured interface is not SDR. Because nand_choose_best_nvddr_timings()
+also tries NV-DDR mode 0 for non-ONFI devices on controllers that accept
+it, a BENAND ECC status read on an NV-DDR interface dereferences an
+ERR_PTR.
 
-Keep a reference at freeze and install it on all queues before the device
-is opened at restore, clearing the guest offloads the reset turned back
-on. A detach while suspended drops the kept program and refuses attach.
-If restore fails, release the program, removing it from the queues before
-they are freed.
+In addition, 8-bit status reads with force_8bit receive every byte
+twice in NV-DDR mode (once per clock edge). Without doubling the read
+length into a temporary buffer and keeping every even byte,
+ecc_status[] only captures the first half of the sectors duplicated,
+so toshiba_nand_benand_eccstatus() double-counts bitflips for the first
+half of the page and silently misses ECC status (including uncorrectable
+errors) for the second half.
 
-Found by code review, reproduced in QEMU: with the fix XDP_DROP still
-drops and XDP_PASS sees every packet after resume, and rx-gro-hw can be
-turned off after detaching.
+Use NAND_COMMON_TIMING_NS(conf, tADL_min) so both SDR and NV-DDR
+interface configurations supply tADL_min. Guard chip->ecc.steps against
+TOSHIBA_NAND_MAX_ECC_STEPS (returning -EOPNOTSUPP), and when
+nand_interface_is_nvddr(conf) is true, read 2 * chip->ecc.steps bytes
+into a temporary buffer and copy every even byte back into ecc_status[]
+on success, matching nand_status_op(), nand_get_features_op(), and
+nand_readid_op() in nand_base.c.
 
-Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Fixes: a9ecc8c814e9 ("mtd: rawnand: Choose the best timings, NV-DDR included")
 Cc: stable@vger.kernel.org
-Tested-by: Kees Cook <kees@kernel.org>
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/net/virtio_net.c | 69 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 66 insertions(+), 3 deletions(-)
+Changes in v2:
+- Point Fixes: to a9ecc8c814e9 ("mtd: rawnand: Choose the best timings,
+  NV-DDR included") instead of fca88925d769, because only SDR existed
+  at fca88925d769 and older stable trees lack NAND_COMMON_TIMING_NS()
+  from d7a773e8812b.
+- Handle NV-DDR double-byte 8-bit status reads in
+  toshiba_nand_benand_read_eccstatus_op() using a temporary 2x buffer
+  and copying even bytes back into ecc_status[], and guard
+  chip->ecc.steps against TOSHIBA_NAND_MAX_ECC_STEPS.
+- v1: https://lore.kernel.org/r/20261220093324.183232-1-zihengw03@163.com
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 99d74e66d3ee..4aea1d87f9c7 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -401,6 +401,9 @@ struct virtnet_info {
- 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
- 	bool xdp_enabled;
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
+Not tested on real BENAND hardware; runtime-tested in QEMU (x86_64,
+KASAN + lockdep) with a temporary in-module selftest calling
+toshiba_nand_benand_eccstatus() against a mock ->exec_op() that models
+NV-DDR double-clock-edge byte duplication (each status byte emitted
+twice):
+- v1 on NV-DDR 4-sector [1, 2, 3, 0x0F]: read len=4, returned
+  max_bitflips=2, corrected=6, failed=0 (silently missed 0x0F).
+- v2 passed all 5 cases with zero KASAN or lockdep reports:
+  NV-DDR 4-sector (len=8, max=3, corrected=6, failed=1, delay_ns=400),
+  NV-DDR 8-sector (len=16, max=6, corrected=21, failed=1),
+  SDR 4-sector (len=4, max=3, corrected=6, failed=1, delay_ns=400),
+  NV-DDR -EIO fallback to nand_status_op(), and
+  ecc.steps=9 (-EOPNOTSUPP) fallback to nand_status_op().
+
+ drivers/mtd/nand/raw/nand_toshiba.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/nand_toshiba.c b/drivers/mtd/nand/raw/nand_toshiba.c
+index 32062b26a1f6..8519003032be 100644
+--- a/drivers/mtd/nand/raw/nand_toshiba.c
++++ b/drivers/mtd/nand/raw/nand_toshiba.c
+@@ -32,16 +32,34 @@ static int toshiba_nand_benand_read_eccstatus_op(struct nand_chip *chip,
+ 	u8 *ecc_status = buf;
  
-+	/* XDP program kept across freeze/restore */
-+	struct bpf_prog *frozen_xdp_prog;
+ 	if (nand_has_exec_op(chip)) {
+-		const struct nand_sdr_timings *sdr =
+-			nand_get_sdr_timings(nand_get_interface_config(chip));
++		const struct nand_interface_config *conf =
++			nand_get_interface_config(chip);
++		u8 ddrbuf[TOSHIBA_NAND_MAX_ECC_STEPS * 2];
+ 		struct nand_op_instr instrs[] = {
+ 			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
+-				    PSEC_TO_NSEC(sdr->tADL_min)),
++				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
+ 			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
+ 		};
+ 		struct nand_operation op = NAND_OPERATION(chip->cur_cs, instrs);
++		unsigned int i;
++		int ret;
 +
- 	/* I like... big packets and I cannot lie! */
- 	bool big_packets;
- 
-@@ -5812,6 +5815,34 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- }
- 
- static int init_vqs(struct virtnet_info *vi);
-+static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
-+static void free_receive_bufs(struct virtnet_info *vi);
++		if (chip->ecc.steps > TOSHIBA_NAND_MAX_ECC_STEPS)
++			return -EOPNOTSUPP;
 +
-+static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
-+{
-+	if (vi->frozen_xdp_prog) {
-+		bpf_prog_put(vi->frozen_xdp_prog);
-+		vi->frozen_xdp_prog = NULL;
-+	}
-+}
-+
-+static void virtnet_restore_xdp(struct virtnet_info *vi)
-+{
-+	struct bpf_prog *prog = vi->frozen_xdp_prog;
-+	int i;
-+
-+	if (!prog)
-+		return;
-+
-+	vi->frozen_xdp_prog = NULL;
-+	bpf_prog_add(prog, vi->max_queue_pairs - 1);
-+	for (i = 0; i < vi->max_queue_pairs; i++)
-+		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
-+
-+	/* The reset turned the guest offloads back on */
-+	if (virtnet_clear_guest_offloads(vi))
-+		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
-+}
- 
- static void virtnet_restore_vlans(struct virtnet_info *vi)
- {
-@@ -5829,7 +5860,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	err = init_vqs(vi);
- 	if (err)
--		return err;
-+		goto err_put_xdp;
- 
- 	err = virtnet_create_page_pools(vi);
- 	if (err)
-@@ -5841,12 +5872,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
- 	virtnet_restore_vlans(vi);
-+	virtnet_restore_xdp(vi);
- 
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
- 	rtnl_unlock();
- 	if (err)
--		goto err_destroy_pools;
-+		goto err_free_bufs;
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
-@@ -5855,7 +5887,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 	enable_rx_mode_work(vi);
- 	return 0;
- 
--err_destroy_pools:
-+err_free_bufs:
-+	/* Drop the XDP program first, so ndo_xdp_xmit() stops using the queues */
-+	free_receive_bufs(vi);
-+	synchronize_net();
- 	virtio_reset_device(vdev);
- 	free_unused_bufs(vi);
- 	virtnet_destroy_page_pools(vi);
-@@ -5865,6 +5900,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- err_del_vqs:
- 	virtio_reset_device(vdev);
- 	virtnet_del_vqs(vi);
-+err_put_xdp:
-+	rtnl_lock();
-+	virtnet_put_frozen_xdp(vi);
-+	rtnl_unlock();
- 	return err;
- }
- 
-@@ -6108,6 +6147,21 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	u16 xdp_qp = 0, curr_qp;
- 	int i, err;
- 
-+	/* Suspended: the queues are gone, only forget the program */
-+	if (vi->frozen_xdp_prog) {
-+		if (prog) {
-+			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
-+			return -EBUSY;
++		/* ECC status bytes are received twice in NV-DDR mode */
++		if (nand_interface_is_nvddr(conf)) {
++			instrs[1].ctx.data.len *= 2;
++			instrs[1].ctx.data.buf.in = ddrbuf;
 +		}
-+		virtnet_put_frozen_xdp(vi);
-+		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
-+		vi->xdp_queue_pairs = 0;
-+		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
-+		xdp_features_clear_redirect_target(dev);
-+		vi->xdp_enabled = false;
-+		return 0;
-+	}
 +
- 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
- 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
- 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
-@@ -7274,6 +7328,7 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	net_failover_destroy(vi->failover);
++		ret = nand_exec_op(chip, &op);
++		if (!ret && nand_interface_is_nvddr(conf)) {
++			for (i = 0; i < chip->ecc.steps; i++)
++				ecc_status[i] = ddrbuf[i * 2];
++		}
  
- 	remove_vq_common(vi);
-+	virtnet_put_frozen_xdp(vi);
+-		return nand_exec_op(chip, &op);
++		return ret;
+ 	}
  
- 	free_netdev(vi->dev);
- }
-@@ -7284,6 +7339,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
- 
- 	virtnet_cpu_notif_remove(vi);
- 	virtnet_freeze_down(vdev);
-+
-+	/* remove_vq_common() drops the XDP program, keep it for restore */
-+	rtnl_lock();
-+	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
-+	if (vi->frozen_xdp_prog)
-+		bpf_prog_inc(vi->frozen_xdp_prog);
-+	rtnl_unlock();
-+
- 	remove_vq_common(vi);
- 
- 	return 0;
+ 	return -ENOTSUPP;
 -- 
 2.43.0
 
-
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
