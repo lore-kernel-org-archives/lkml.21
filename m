@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797755885;
-	b=qJbDPE/l8GEVtZxsLccCEM0biEVLFvelCC2bDl7xas8nI8RiTcutIr89t0heDRU9SHs9
-	 ZNBEJsz+OyeSaNN5zErCt2GDPkoR0HuYAuJEgzZTbT94OxEJJ5UEkwD2Kw84IK3Cxjhft
-	 gTotJFFBceSNHFNRdBic3r7H2AczXfcT5oWRO/wgUMbIVKl+DbL223Lerz1vLXf6Oy+s5
-	 h9PhDAP6SQSFj1fD2yf+5JvZBIe4Jq8DV3n8GBc4+SRbRBmTslkP0crwRidF0zcxpcaHi
-	 tlSvINI2ziQ9LgoK+Y5njtzuUtpt6rFHagtihXcX2jdv03GhtzM67/xQsSiqo+iKRHQ==
+	t=1797755892;
+	b=ZMrYetvcbjfNHJKuUqiuX480fW9b4Ir433T4ND8TEkkaYK1OxivzoDTebog3EAgxeEFG
+	 KlhTi+4Z5yn3Jxr0x6Vq8VCeMk34t9AIicOOlJe+8uaJPFNSeLnl1DnyWDzOR3a/hjehv
+	 8Kq+x15RmnbK8bfFF34Idq7brW7f95NVBlDhtjUsMtwx+lsHI9B3GiLfIWUc8MaY6SZOv
+	 dwTTPWB6ZIMdK41B63N8G97nafcy/LtpCCUaPR4CyqenFtQVxZeg71rPYfHuWDt4C7nBv
+	 UZvm2LblLP/rGWtfhifx477uvbB/L/R4566v4jQiLD2gOx1S2vhFKB0B1l634hG0b0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755892;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cS5AHwIzLofx17McHvM3EZhHWkQQAMgzvf8h+fOvNJc=;
-	b=5BY4qRtVjM62SRUB3SyjNpkYUecOZYPww0NkXw3kkUzPbWxD4IRWc9cMTcbjQE5XoXf7
-	 J/3gg2d64rY7R8WiPfdFkkcYo4n42k15HzsDQMGZ1cN1sVy8sY5pyij2SJGxKeFO3vR1f
-	 /eK0hSkv0tFH5SvY/AAwcoT8kna6KGMk51tdN22aGwiwqq4WnvvT+5CEAoCW8HHWVpnh0
-	 KMWae3wizt7rRXsCEEVtmjY0KevNViCZpXnriI/PVwmuLO5swKL95npHuIw6Nro/Lb9dk
-	 R7flFZ6kHGPrPzookMijjUwbM1T9hqR3JKM1Jh6m1wkZTvAwywDRpZjLhaIBrujKIfg==
+	bh=oAP4UDy8ZPQFKCgdBnubDK+mW3pEIQn9Qdn3kgz11Yo=;
+	b=hA4OFq4HZDzbjo6KDHeTMIXYZUQzx9AnwYDS8zIumbMV8ITI65qJ5EQfRFyDfsV8ysvI
+	 +vr8cGVRpgOce1bImUlR1On8D0EM9V4xIx6yQmKpnXd1+XrWyytRv8XxwtIIQ8lIZewYp
+	 26eSmwS5r02h8gXyWVtFwsdRqu+yTkRtlKnX5c23XFqjl9lKFQYlakSBJJtH3ltR+7/2C
+	 uYpwuxSfIG02f4xOOOXaaWVWIFD7taTnl4xwJemChpyINeMtsu6oGNXO7Y8SLNWp/B53f
+	 ErxKAn7CttzZqZjQvEKG2uGc/uxVd/V62+oe0FTf5+IwEsYTddX4qm9gaROClGZlGDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Q4YYyES4;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=08SzdPUY;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD76606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD76606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A387860A5BDA
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A387860A5BDA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Q4YYyES4
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so2274974b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:38:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=08SzdPUY
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f47a86637fso18080375ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:38:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755884; x=1798360684; darn=vger.kernel.org;
+        d=wkennington.com; s=google; t=1797755891; x=1798360691; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cS5AHwIzLofx17McHvM3EZhHWkQQAMgzvf8h+fOvNJc=;
-        b=Q4YYyES4+FGTIDsF6KzJ0Nlzyi6qhrP85IOCjnCZktHdSF9a/4Ri4p/MmZOodKo8Ft
-         y/HuYDGV4uZ4yXFLoaCG7/C2Rlpz3xjygHfH4YXlt0lfKALUON7Rwo75U33Npz8MuZRi
-         KaPtqLgG1gEh1VriJgh0jM//UobltWusSsp/QbD+AGNrZBerGvKaQaS6GnnxRME6NfxW
-         HAaDCITMnkZAHAVoMu0Orm+CMy6wvZcQ0xPa/UwZpW3pI+NFh3z4y4ee7Ra8v+5vlk29
-         VYs5jzm6BKEguxjX2oXL3ShZcXMPqEz6tTBfuTUV6/JhUqqnw7dRAqhXQq5BTBipB7PM
-         Ayng==
+        bh=oAP4UDy8ZPQFKCgdBnubDK+mW3pEIQn9Qdn3kgz11Yo=;
+        b=08SzdPUYRCY5E4V+qY8U+ahE9uQMJJfE4yu0gYAgxMJVQhJBUDKLhcnTwtGZQcqVLZ
+         DgFU2GCNwGfQfUVRWnrn8VGKugAanJQCY5+s4hOrP457xoN/w86DmqAHnY+uiuUuaCNG
+         SYNsMA8+kG20zhPIrX/vWfO2togWyTwCnSNo0rItrltRk9t721y9yqu8pWCQ3+Ndb1eH
+         sijKQLBDKiIB9wuFkMv4a8zhc9MBHJRXB3jucpGq4sUIcGOFDv1NLXO8aKP8z8uiMEU8
+         laU8Ee0E8Jg7R+31N4vmJAucVJ4/CCwHVHkkVcDK9c5FXR56pzwBUTjS0upBjly3DWaT
+         2IRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755884; x=1798360684;
+        d=1e100.net; s=20260707; t=1797755891; x=1798360691;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cS5AHwIzLofx17McHvM3EZhHWkQQAMgzvf8h+fOvNJc=;
-        b=Lx9c0PWq8BfdJM8f22rZqTxhd7xM0KEx0KhjG+L0nWXXGdLFfPqAar47LBe0DeFE2m
-         l0On9hgAkVr7CyBcjnpSSd4r9/pcNAQn9V5WKQEb7tgYYhru9lTangRuenUryhzabA8O
-         2u8An5P/7qtz2IB3YWdvCtnrmXh+8+8nGvMPBK1xHPjChzIUoSHLPmleue2q+UlVHujW
-         ve1cnACiCMZw+6Cns/rAvwfNTcSRRi5i8/OnqQrphz2Ddc8IC+PN6gH/KvBp4usVJeSw
-         tsuDdfCvfmGDFw3Jq5872IW3CoSMDzt3GTjS+YF9pwXCqvIwgQJMOJiYaWcwkmXxTJql
-         F7HA==
-X-Forwarded-Encrypted: i=1; AL+hErFMVJcCt1xmklSygkmmcjzjEZ+prqdgJq13FFxxw8dz/x7CzW0/faKZbvbFDcWm/QB041FSEFLxnHx6HcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFT6T+dPS9wZ8gSPOrYsJxVZtP4cX9Q+rPF/f5ds/CzWIhYYdW+
-	5xTe4XtvB88JAM59raW3eVViITRkSdGBYTwciBmez2Ichy78QZzGl8DEoNlRfWwFueI=
-X-Gm-Gg: AZFdTZeAvCmCc9MGXA3TOGhqx2uNWuiyFerHlQqurB1HgqRMW899Dysox9VZi/1QBZt
-	r5XbEUFXu76KOEYm8U1fZeWb/bU6qQOkBjbXMqglDvdH6D3wH0TWBwNnbXSH8LRpWHKuYihbFh+
-	47vVPhQGxPYaupcdgnXSii3DorHOykCdnziXfuOOLuFfF4geqMqoNx8pWZ/zWe+VsTyOPWflb7m
-	YFaV9P8Fn9uh/xyWTJtbd9gpm9a80nwx1aRlfEICSm37XhoH9tsxQZDSJF6rylril4dg3783hlz
-	5oZxw3capN5QHe60OkFWXcZOyXDT6zKp7Ju97E90aSbe/H4LRh9GELZVL3U0G/Kg+igl24MeifD
-	WTEapb7dk9ro6H1rxgsX0qbOsLvS5vLQi5s0N8YSZu2mUAUNmgUFtgnEhhDnYCxAVe+8/tcV1C3
-	9ffJ5uuTfZcDQt1AaDyfu0R/Q3zGn6cMvxw4Nb4AHxQHgpDSP3Y8OZ4WC3WB+cOgVZpYwMLMVfS
-	HtJ8VH3AV95h00Od9wFWUbkeC0d2WLRrj/U7wGkzMASWchMSA68uPgeRVTuAfwtIY7Xpm6qlGtc
-	e1FFGW3iFp6DXRZPQH8mVQUBMR5ZRPaZCoD7zsVR+ntIfBF/EcUlhn9NgKswzn8GX9tEQn2ct3C
-	gaE4Aeh0Wh3/muOgrNhtkqG4BSesM12RwlRw=
-X-Received: by 2002:a17:90b:5887:b0:3b9:b9e2:2c84 with SMTP id 98e67ed59e1d1-3b9b9e22cd9mr2415502a91.18.1797755884113;
-        Sun, 20 Dec 2026 00:38:04 -0800 (PST)
+        bh=oAP4UDy8ZPQFKCgdBnubDK+mW3pEIQn9Qdn3kgz11Yo=;
+        b=JRqezam5PDWd2Wl/FDfzhigVXEzOpYbRdgTM/pSOimuyVlfLeadYgGMyBlEfYSEE0n
+         ZX0a+Zf91q5pcM4cCe7CO8NDdZJxl20eC84Bp6tmdpmf2uO8CToI7G5f8dg2MudKLAuo
+         D9kSvsayrsv33FFDUtIskIVExQr1L57rTPTalXOqbCZE23+s+g9zKvo36C5zRyYDeGl/
+         uFEjmb8WEXjwn/r0q5/oT+K+M1ihjQoD18Zu5A3lz49bXyCCs2W1jTFJtT9gPsmnOnRJ
+         +AMNxa85Qj2UzSL2CKokwfRPqFYZyJZFhVVKExPhxbOUTm6APARGxaahW9XiyvOXpgDu
+         5Ruw==
+X-Forwarded-Encrypted: i=1; AL+hErFVGXogDrpsuYvXP0wid61NKojpomWwgsTf+T5TlShD8LntjCY7luwBGi9XjRPPYMDIPaPIyAlo3ckW+LE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHqVmZE3M9iPlV6PtF0/C4kXDGP18x6AZjr8TUwkF+pasWPRkH
+	sLNFjpc82baT8K3fghJ5006aY8rk1oXOgCVugbJoVhPcvDmaahOr6vaYn8lohUVyizk=
+X-Gm-Gg: AZFdTZdgs7vCxLYF100XFIx6j+Vytk53SObk5xdd0t3/IrY/htH6UNR1xBDrSob+W33
+	fm5kUDHJiHxOlSsbgYT06lcqhGy2zZqSE3dKy2JbyUIr/bakoqnAWb9D7mfgAfOgP1VmCz6TkFV
+	ocQv3y6A3qGZv0pb4Mxs8E9e0S6El666pjT+VaxqHNoZxjdZdpWp4nTjJAQzeK8xhyqm3zPnMri
+	JSIiZd3QwFeF24usKwtpXIRNx9ypxwSu0r90aKZRU9hIqE14eNv8CZ5w+dKi8SKrLp4QlI8kpI4
+	9/8/jVo4+lIB0K381EmHeg3k6gz9Ca56ehrXpqyNVl8NEEAagQM0RTQGVQLX0Ty64CoIS0Fz7bo
+	qxD61HggYx6XT5LDx+QE6SoaQ+2wmp3nsOuTAZk9FmIdpZ7P7xCb8iAHS0lN1T8dJm7pYl7Br5R
+	dnwWMgnmYfzqSZ+avRVzmsR5ZCwmkhp5URGqYO2R4jylOiR3HARAFKIwa9MDHbB1lXfMv+iIV5v
+	zKjua/nEAhyIFT5vlQ1j0IWVtlN0EZgjTeht/WYmkKVY/K03YvsY8kyno9qh+G7m93a8XBl8lnF
+	83HGsYQrZFM1AChWb+2trGVmo1yi2mz91yxbrOklfVDgoPlltvXIgkMZxKwf/ee2Q3kimmtAbmr
+	KleEPzbgys6tGFhM+OSHqHEzZhRdBTfHV2ko=
+X-Received: by 2002:a17:902:f70a:b0:2f5:5920:f69a with SMTP id d9443c01a7336-2f590ef3f41mr29350185ad.34.1797755891091;
+        Sun, 20 Dec 2026 00:38:11 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.03
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:03 -0800 (PST)
+        Sun, 20 Dec 2026 00:38:10 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -97,9 +97,9 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 01/11] net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
-Date: Sun, 20 Dec 2026 08:37:52 +0000
-Message-ID: <20261220083800.1-2-william@wkennington.com>
+Subject: [PATCH net v3 11/11] net: ftgmac100: Restore MAC address after probe clock enable
+Date: Sun, 20 Dec 2026 08:38:02 +0000
+Message-ID: <20261220083800.1-12-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261220083800.1-1-william@wkennington.com>
 References: <20261220083800.1-1-william@wkennington.com>
@@ -115,52 +115,51 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ftgmac100_probe() writes FTGMAC100_TM_DEFAULT to FTGMAC100_OFFSET_TM
-(MAC58) on AST2600 to configure hardware arbitration per the AST2600
-datasheet (recommended value 0x18000000). When
-ftgmac100_reset_and_config_mac() pulses the SCU reset line on Aspeed
-RMII interfaces, the entire MAC IP block resets and FTGMAC100_OFFSET_TM
-reverts to 0.
+ftgmac100_initial_mac() reads the bootloader-programmed MAC address
+from MAC_MADR/MAC_LADR before ftgmac100_setup_clk() enables the Aspeed
+MAC clock gate. On Aspeed SoCs, enabling a gated MAC clock releases a
+coupled SCU reset that zeroes MAC_MADR/MAC_LADR, so a subsequent kexec
+or driver unbind/rebind before ndo_open() reads zeros and falls back to
+a random MAC address.
 
-Move the FTGMAC100_TM_DEFAULT write from ftgmac100_probe() into
-ftgmac100_init_hw() alongside the other MAC configuration registers so
-it is programmed once on open and reliably restored after every external or
-MAC reset.
+Write priv->netdev->dev_addr back to MAC_MADR/MAC_LADR immediately
+after enabling MACCLK in ftgmac100_setup_clk() whenever
+addr_assign_type is not NET_ADDR_RANDOM.
 
-Fixes: af350ee72e9d ("net: ftgmac100: Add optional reset control for RMII mode on Aspeed SoCs")
+Also read back FTGMAC100_OFFSET_MAC_LADR in ftgmac100_write_mac_addr()
+to flush the posted MMIO writes before any subsequent clock gate or
+reset assertion.
+
+Fixes: 4b70c62b9eaf ("net: ftgmac100: Request clock and set speed")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 6d2fe5c2f3903..3bda9eac81530 100644
+index b0c74b3392a7f..0163d95de2074 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -349,6 +349,11 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
- 	reg |= (tfifo_sz << 27);
- 	reg |= (rfifo_sz << 24);
- 	iowrite32(reg, priv->base + FTGMAC100_OFFSET_TPAFCR);
-+
-+	/* Disable ast2600 problematic HW arbitration */
-+	if (priv->mac_id == FTGMAC100_AST2600)
-+		iowrite32(FTGMAC100_TM_DEFAULT,
-+			  priv->base + FTGMAC100_OFFSET_TM);
+@@ -218,6 +218,8 @@ static void ftgmac100_write_mac_addr(struct ftgmac100 *priv, const u8 *mac)
+ 
+ 	iowrite32(maddr, priv->base + FTGMAC100_OFFSET_MAC_MADR);
+ 	iowrite32(laddr, priv->base + FTGMAC100_OFFSET_MAC_LADR);
++	/* Flush posted MMIO writes before any subsequent clock gate or reset */
++	ioread32(priv->base + FTGMAC100_OFFSET_MAC_LADR);
  }
  
- static void ftgmac100_start_hw(struct ftgmac100 *priv)
-@@ -2052,11 +2057,6 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 			goto err;
- 	}
+ static int ftgmac100_initial_mac(struct ftgmac100 *priv)
+@@ -1827,6 +1829,10 @@ static int ftgmac100_setup_clk(struct ftgmac100 *priv)
+ 		return PTR_ERR(clk);
+ 	priv->clk = clk;
  
--	/* Disable ast2600 problematic HW arbitration */
--	if (priv->mac_id == FTGMAC100_AST2600)
--		iowrite32(FTGMAC100_TM_DEFAULT,
--			  priv->base + FTGMAC100_OFFSET_TM);
--
- 	/* Default ring sizes */
- 	priv->rx_q_entries = priv->new_rx_q_entries = DEF_RX_QUEUE_ENTRIES;
- 	priv->tx_q_entries = priv->new_tx_q_entries = DEF_TX_QUEUE_ENTRIES;
++	/* Restore non-random MAC address cleared by clock-coupled reset */
++	if (priv->netdev->addr_assign_type != NET_ADDR_RANDOM)
++		ftgmac100_write_mac_addr(priv, priv->netdev->dev_addr);
++
+ 	/* Aspeed specifies a 100MHz clock is required for up to
+ 	 * 1000Mbit link speeds. As NCSI is limited to 100Mbit, 25MHz
+ 	 * is sufficient
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
