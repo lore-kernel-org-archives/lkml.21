@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728073;
-	b=xYRgIfnIoQpAXGCzXN7py+SQ73dq/D3GmKqewX+RreG7YAMt+2iOl+opgke4Urn5G7Ku
-	 OoTWgxqh3AkRaEnct0Nzg2QvsGOR/Y+Fyju2gWdX30iQZ1BCHvcbTCPAQQ3Okqvyt+D/e
-	 eFpm+s8EUtbQI8BfO8tVxdVDKbPXn9fHYhPAooVGgRh9Dp3AIk+k+FvObXX3V4zO1SyGK
-	 1hAZl5pHUd2KJghvpsRI1k7d/pGRxGl9xCUhOfz4a80uhaZitlMF5bNWt3vhsx7VK8YMc
-	 VYOw3gZoJvN/xtrg92bp/oc782kaP8S8qvcWCQfXers7CeJufXw2l/wDgkXWd+WwgoQ==
+	t=1797728074;
+	b=DyocTvkYxrtIGBnbvxp2O7Ks/+cem19FVET1pM6712Ga/TfSfLcmlXZM0V5xjJ3UZQxp
+	 urtRxDNI+3QtungGf83LOKySCdQWfG3jDbE0rHhcjTeZtr8in8xleXX2rgPMa1N1oSOMK
+	 zRVl95o+PpPFV5g/CMbPFn3U1kFTY5ySETLYKvslURmpu0OUEoUs7ExMZFkImWk+B/yFv
+	 T2Pyz6EHtKnDveSox/LWIf1bSgRzQHq0h6QD/D1f+AAia6SJpR/yJ5L3A+a5/hKR976oH
+	 4yS8ihg7YIb8PxWAfaBT89LboKrcpGsOMU1UWRegd2x1lDoVmIUtVE5f7uyodkEKniA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728074;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=z+RVT3vqMORr7qcXtB198nveKAXr0qhfT1y25HnW6JE=;
-	b=MgGgtKmNL27YRNlwP/PufxBpmJqsaxeZYj+LH7onGwiV94PcUsKB6078Z5MJkhgh32r4
-	 72AK4UnFVW2EmIVGUxBDfae5IJ3rpetalm48DsRDTbiIwrc+jueO9ZCHrLpMykMG2xDj9
-	 vJjpTPnELfHfVfHxu/wiIIwTS7S+8tqqCoKCEU9JFo/pRTj1gtHbPIN6UI3H6vP9oaHO7
-	 G7fLAao9DJbCtfoY0MeNZT+h+GNvmaykxcx9wk4CBseSoWrrGDveIowA0GHcqPFpgySej
-	 V0aXkR0f2MYCIkZMSOWeEmiR87ZT3uqFP/zuj1rBqmhdCrxUM28ZN84vs2VcOgpsKJg==
+	bh=L8ndvepEOezulk26fTp37Fupvj2FkwUvZNmm5lhnx3Y=;
+	b=xFEOLFsLR9JOkI7tQVGTca3Wf136zXPj+rs7PuCMyGyO79VwtIzqXX0E7g/bv3IcUfsM
+	 cGmNC8VaXZb2KbNWOES0kgLGdoBV4+XnqXDSoWDqvYHjNYm83rK9ycP6Sp80WCiN2nOa8
+	 KOlVwx3F0e1qDvqO6S0HNqo65Yr0YkzeH+vu2nfY1YaAtX2OeIyG9FhTOMCCaz/vpH43l
+	 xioCHnWmT8KaoXMrqGOWhgNG/+A1rdlga878SaUBIlw9IO3rPHQdVxryV8J+r4RWhWnNz
+	 +ODIkQi1xqqhxL6rR+IZYYFviFsKqCLo4Rj1g+IvadTycCAYZdtjhm0uhqAA9ixnxpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWITexZl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxSQlsTX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB26D606A32F;
-	Sun, 20 Dec 2026 00:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16EF606A33F;
+	Sun, 20 Dec 2026 00:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWITexZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2341F000D9;
-	Sun, 20 Dec 2026 00:54:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxSQlsTX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075A31F000D9;
+	Sun, 20 Dec 2026 00:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728073;
-	bh=z+RVT3vqMORr7qcXtB198nveKAXr0qhfT1y25HnW6JE=;
+	s=k20260515; t=1797728074;
+	bh=L8ndvepEOezulk26fTp37Fupvj2FkwUvZNmm5lhnx3Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kWITexZlh1TBzKHiALDUSSh6FY+xtXW3DBZJn6Kbey+fjyOKYJaBb6Nk2eWxbhecw
-	 pq9EnjJCViCtuajp8ot+ReOK4WuhE+7Z5Pnwa1qNs2rG9uVz1G3BseZOrDsVzI7I1n
-	 WG8N++ZIxYPlIwBcUR2T1MBEvc3JlE0jpcWvG+8De7asgEnV1MKdVZN/iGxXUx5+a5
-	 3GyjxpE6ebBPxSYSBp6GMaohXmq4vC0CXJ8i6nrAg2jgZiFKVz4u8vJOHFo/zK46SP
-	 Cen98VTq4Z7ImDikX1QDsam+EelkyYuAcAnTuZacJb0Dog7quXcGy3o1LCcS5aK3fY
-	 +wz4DM/4vR6Bw==
-Subject: Re: [PATCH net-next v12 02/12] r8152: add rtl8157_unload() for
+	b=lxSQlsTXZH2Do5JaGQQoPxs3P3kSbEhGPetLHzivYTYWzzDtyOIsMUi2ZrVDM/hS+
+	 /toQ2Mbj5Sq0r/kIcjG0vQtWs7/ezCfF1fX08a4Ykzze1OSp7HcbwlKAf7MmA35jjk
+	 2Qutsb16D9iRkxOjhRDnNWxd2EOWF4ueTXy/ePL98E9kAk3iOy43M17lwU+9Lo2e83
+	 wxqGdjBRIqp5h2e+Uer/rLA9utruaqQwL/EayOlbVZFFz3rNHeNkvG1Gtjsb2ZAfzc
+	 26oy4dJHrd/BhV3G+MZY/hAsWszvxAhFnNhrOLHQeKMk9VkbwTC3FfmAwF/m5YFOEn
+	 fI/RAQeNgkg6w==
+Subject: Re: [PATCH net-next v12 03/12] r8152: add rtl8157_change_mtu() for
  RTL8157 and RTL8159
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
@@ -48,10 +48,10 @@ Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Sun, 20 Dec 2026 00:54:32 +0000
-Message-ID: <179772807222.3147.11704158703355373163@kernel.org>
-In-Reply-To: <20261218053749.45769-3-nic_swsd@realtek.com>
-References: <20261218053749.45769-3-nic_swsd@realtek.com>
+Date: Sun, 20 Dec 2026 00:54:33 +0000
+Message-ID: <179772807354.3147.11114002168345024205@kernel.org>
+In-Reply-To: <20261218053749.45769-4-nic_swsd@realtek.com>
+References: <20261218053749.45769-4-nic_swsd@realtek.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,123 +71,64 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch carries two Fixes: tags but names no symptom.
-- [Low] For RTL_VER_16/17, unload no longer clears
-  USB_POWER_CUT.PHASE2_EN, and the commit message does not say so.
+- [Low] This patch carries two Fixes: tags (fd3c7d080df5, ad2a55b63b41),
+  so it is likely to go to stable, but the commit message never says…
 
 --
 
-r8152: add rtl8157_unload() for RTL8157 and RTL8159
+r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
 
-This commit adds rtl8157_unload() for RTL8157 and RTL8159 (RTL_VER_16/17).
-It replaces rtl8153_unload() for those chips. The new function disables
-power cut with r8157_power_cut_en() and always clears the interrupt
-mitigation bits in 0xcf04, which rtl8153_unload() previously did only for
-version >= RTL_VER_16.
+This patch adds rtl8157_change_mtu() for RTL8157 and RTL8159. The new
+helper sets PLA_MTPS from the configured MTU: max_pkt_size / 64, at
+least 10K and capped at 0xff. The old code used the fixed MTPS_JUMBO
+from rtl8156_change_mtu(). rtl8156_up() now calls
+tp->rtl_ops.change_mtu(), so each chip uses its own helper.
 
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index 39f25ba248e2b..8f1b45120bff1 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-> @@ -9699,11 +9699,6 @@ static void rtl8153_unload(struct r8152 *tp)
->  		return;
->  
->  	r8153_power_cut_en(tp, false);
-> -
-> -	if (tp->version >= RTL_VER_16) {
-> -		/* Disable Interrupt Mitigation */
-> -		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04, BIT(0) | BIT(1) | BIT(2) | BIT(7));
-> -	}
->  }
->  
->  static void rtl8153b_unload(struct r8152 *tp)
-> @@ -9714,6 +9709,16 @@ static void rtl8153b_unload(struct r8152 *tp)
->  	r8153b_power_cut_en(tp, false);
->  }
->  
-> +static void rtl8157_unload(struct r8152 *tp)
-> +{
-> +	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-> +		return;
-> +
-> +	r8157_power_cut_en(tp, false);
-> +	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04,
-> +			  BIT(0) | BIT(1) | BIT(2) | BIT(7));
-> +}
-
-[Severity: Low]
-What user-visible problem does this fix? The patch has two Fixes: tags,
-but the commit message only says:
-
-  "Per the datasheet they need r8157_power_cut_en()"
-
-Here are the old and new unload paths for RTL_VER_16/17.
-
-Old, rtl8153_unload():
-
-  r8153_power_cut_en(tp, false)
-      clears USB_POWER_CUT PWR_EN | PHASE2_EN
-      clears USB_MISC_0 PCUT_STATUS
-  clears 0xcf04 BIT(0) | BIT(1) | BIT(2) | BIT(7)
-
-New, rtl8157_unload():
-
-  r8157_power_cut_en(tp, false)
-      clears USB_POWER_CUT PWR_EN
-      clears USB_MISC_0 PCUT_STATUS
-      clears USB_MISC_2 BIT(1)
-  clears 0xcf04 BIT(0) | BIT(1) | BIT(2) | BIT(7)
-
-Moving the 0xcf04 clear does not change behaviour. Only RTL_VER_16/17
-ever met the old version >= RTL_VER_16 condition. That leaves the
-USB_MISC_2 BIT(1) clear as the only new write.
-
-The only code that sets that bit is the enable branch of
-r8157_power_cut_en():
-
-	if (enable) {
-		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_POWER_CUT, PWR_EN | PHASE2_EN);
-		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_MISC_2, BIT(1));
-
-Nothing calls r8157_power_cut_en(tp, true), either at this commit or at
-the end of the series. r8156_init() also clears the bit at probe:
-
-	if (tp->version >= RTL_VER_16)
-		r8157_power_cut_en(tp, false);
-
-Do firmware or hardware set USB_MISC_2 BIT(1) on their own? If so, could
-the commit message say so and describe the symptom? That would let stable
-maintainers tell what this fixes.
-
-[Severity: Low]
-Is it intended that unload no longer clears PHASE2_EN in USB_POWER_CUT on
-RTL_VER_16/17?
-
-r8153_power_cut_en(tp, false) cleared both bits:
-
-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
-				  PWR_EN | PHASE2_EN);
-
-The disable branch of r8157_power_cut_en() clears only PWR_EN:
-
-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT, PWR_EN);
-
-At this commit, nothing in r8156_init() clears PHASE2_EN for these chips
-either, since r8156_ups_en(tp, false) clears only UPS_EN | USP_PREWAKE.
-A PHASE2_EN value left by power-on or firmware used to be cleared at
-unload. Now it stays set.
-
-Later in the series, "r8152: enable UPS for RTL8157 and RTL8159 QFN68"
-makes r8157_ups_en(tp, true) set UPS_EN | USP_PREWAKE | PHASE2_EN on
-runtime suspend. r8157_ups_en(tp, false) clears only
-UPS_EN | USP_PREWAKE. So on RTL_VER_16 and RTL_VER_17_QFN68, PHASE2_EN
-would be left set when the driver unbinds.
-
-RTL8153B already works this way with r8153b_ups_en() and
-rtl8153b_unload(), so this may be deliberate. Could the commit message
-say that PHASE2_EN is now intentionally left set?
+> RTL8157 and RTL8159 used rtl8156_change_mtu(), which programs a fixed
+> MTPS_JUMBO. Per the datasheet they need an MTPS scaled from the
+> configured MTU instead: max_pkt_size / 64, at least 10K and capped
+> at 0xff.
 
 [ ... ]
+
+> Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+> Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
+
+[Severity: Low]
+Could the commit message say what goes wrong with the fixed MTPS_JUMBO
+on these chips?
+
+With two Fixes: tags this patch will likely go to stable. The message
+only says the chips "need" a scaled MTPS "per the datasheet". It does
+not give the user-visible symptom, such as dropped or truncated jumbo
+TX frames, a TX hang, or something else. It also does not say which
+MTU range is affected.
+
+The change also reaches users who never set a jumbo MTU. The old value
+was 0xc0:
+
+drivers/net/usb/r8152.c:
+    #define MTPS_JUMBO		(12 * 1024 / 64)
+
+rtl8156_change_mtu() wrote that value for every MTU:
+
+    ocp_write_byte(tp, MCU_TYPE_PLA, PLA_MTPS, MTPS_JUMBO);
+
+The new rtl8157_change_mtu() does this:
+
+    /* Use at least 10K for MTPS */
+    ocp_data = max_t(u32, max_pkt_size, 10 * 1024) / 64;
+
+When mtu_to_size(mtu) <= 10240, PLA_MTPS is now 0xa0. That includes
+the default MTU of 1500 (max_pkt_size = 1522). So the default-MTU
+value drops from 12K to 10K.
+
+At the top of the range, max_mtu for RTL_VER_16/17 is
+size_to_mtu(16 * 1024). That gives 0x100, which is capped to 0xff.
+
+Could the commit message mention the symptom being fixed? Could it also
+note that the MTPS for the default MTU drops from 12K to 10K, so stable
+maintainers can judge the risk?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218053749.45769-1-nic_swsd%40realtek.com
