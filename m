@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777219;
-	b=HS5bH3tF/dbstb0Osac9kKefDHdRdpBKkXaYcTfTe6hooY+gAdeYxEOg1Dn9TRF/C88O
-	 BcXWCz7Im7qwoknkrD1VHX9Po9JeAGl3tgDY/APjc/Ojmc3Jd3PLjfzeQfp5BrXPcrdaX
-	 YLPbri5bXHh8Yqe5e4S4SIUbPzA8luqXbyuRVAsSHC1rEqeQ5z/akSnldyTErI+itb9So
-	 M7cTRLJushVLmnrO+1IqZTJwnG1tGccC/EYEgr9pkAkSxIyA2i70iXlpd128CcsFaAE4Q
-	 mdaLYnYXb0FBbQSkmAqW/DhzQt4oOgqtW40LWjUfQcKias1NyiMJysSpg1dJp4X2iWQ==
+	t=1797777295;
+	b=BhcybwRP8k6TdqbqbIJG8Jp8vuNrrEzrb3I9ka1Dc21j5L6YyuqlbsN+vfBxfA9fFx0u
+	 9urI1TigO43r+GDh9T+FsrPYpYWKkqttxQj2Nl9dqxPXIbD/hRiK/XK4P25HmeeUlNMa9
+	 YsJ27hO1yvbAf7+hVl7fP9gkmHcdf1SHjKopieAe8lJknOEOmVPHw5X8vldUU+5fE9ScY
+	 sP2mAjgvvGSZNIY4orICySy2qvst2WlLttdfXMmKA7CZueyjUMFYCBA7dX0fDzUgOC7dy
+	 7zDBkYibxur9DypbUljJeUXnCBiX03iBoS7T0dIN+euGrXc1Xusm97IHKS22EdjmyxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
-	b=BxICd125LtI/r9yUtow8yJctXpzy1hNYmGFDWQgW/SeAPUqgzwKheuLZc9gix/fpaI0X
-	 dnh4y5rlBCYhRUWTHM3QPnUEE0EBB66PQjhnHJ4OYD1+AvljsJTbepaRw/MDRWU2Lqoar
-	 /t7BaigU6ZS2XZZKUpFowXE4znczxwkd4HZiGLJPDesI4nyKxPb09zQveY1nxpXLGIPL0
-	 QUN3fmeeyUa52JyyGBpTcp8CNa+j8hnAHLR41lUainhUU8HBf0Az7r/bflNu2ZoD9/YJv
-	 yg1+D8gA1m0OueW5xSdhhGe/u8eAWWwqzxLOVkBeWzktTrAynF/Whr4UiS+6QkDWpoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777295;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
+	b=4zLOfY1zBf4Dex5B8uWb71mJD1su5AAvRBP1v8/5D+SKqFVjgzoodGgCJvvU0GNPLUed
+	 eqbWCdcT7JebOxNmb7g70G8rzQC3jxR/I/hG5Kjc/rgEy4siTk9Jl1aIfELwGjiv2s52U
+	 /lI+NihJ4cryQdS6zfQB2OyIYk2b7mUNPHZRNJCcAIK6VhWSF7AqopHZuBctcbk+q6m9f
+	 jmai+aCxzTV/cEOPCT9m+iGFE96tCiQ3oJRU7/KrOcYiBXyTh1VSwuCC/ssIswvJiyR56
+	 NiG704kA17X5x28uANCw4bVB2dMFYyy76aLv8cuiypHJgnYoMP/fj/0O5jU613Byrug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jR8vjMG0;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ovn.org;
+	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
+	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=fvCNC1FE;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LrsqUuHg;
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBA4606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFBA4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D97606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D97606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jR8vjMG0
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso184311f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:33:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797777217; x=1798382017; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
-        b=jR8vjMG0+F6p2tKnox6H4SrnK+PPenyr/TKqAagnjFYe8UOmhqkBUG/HjMXsWfy/NQ
-         FlWp0FZHr7URQVz0EjTyBtQY/RANQwLpycQVuVfDbFDUmlUJqLhYnyBv3stB1+N3srIe
-         xw3ahnfAIRaT75iV1/LM13rnCf4ewJDI3JowJWBBSC04ndT0L4qa6QCqxax08UF/aMQ+
-         y2PTx/G64MBMp1s0+AwrEbf+J+r7zCtwl0IDZaoUymR2iD9jMepw77hgj9QkU0igCwme
-         jypBDkyQYU9D6/M+CwIHqRParuB5haDpzJXiMyQZrQe9BfDqgxG4L1buZivDyIYaeWJ7
-         BtSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797777217; x=1798382017;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
-        b=xaZpro8GD1JydTXA70OE6xDlCvOqHs5M0i0n4k/WLQb6R523c7zf6yWk0/EB4lFUa7
-         sGeZQK2xthOYVQns8UDMLIl5k6J4LACQKoJBvi1GkoNWf2id21q0LKYyjOqqetYIoDFL
-         G+WjHhNky3vjzX/+kB6wzUt+1DSuCe5C6cfcgG0/tWyh6PJxi4X7aCNquogoPQHoNPQt
-         y+O/I8sh6z/IMWcdRDFYeE8W4iJmpByeOME2wPhmy2lVOPVktQPCwo6l5SrA927E0sc/
-         i2kpMzzBaUZfjdTgZ3nLu31Jwu161g+Lm1gAKxYyXeQEGpqYljxkjK+l31o8Lm/hkMOb
-         +JdQ==
-X-Forwarded-Encrypted: i=1; AL+hErG//DgB1NnmXZ0a85gDfJrFV5vIOrWvhmLeB/syyh0INVoasXEWg1kKJ1pmkGPWAgkzBHweeXM2EPmp34s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9vXZTq/HhqN52wdxAuv3l/6//o5atUqNg9nrtMRi7rPLn/Mn9
-	CqaFu2Z7QucmojJca11klqHQQ9dDQobEUZrp/x2mjntInw5nqXOA0YLalb4jJk6VQiI=
-X-Gm-Gg: AZFdTZcoW+N7DWoRDwwQx5bc/0CsCEFpegm6UnchkEcUjSN3VMIJR8XznNtUdOFQp4N
-	ydkuDsQ7MR/Y7QvMm7W29ZZuSg/Rq7Jr+zuAPMPs+vpYnQfmSwRuIU5Kfa+fKdfuE2MveUe1ujd
-	Hvl1QOYP7tGHLeLiuQBTRb8kT6TTSXH/sU60MO1zmSbrRlG13xteFOIwWtv+Jl/3pWin7axWY9H
-	j+8UzTcI54+0fsU2Z1AnvGtfy9CnTiT/pQ1N+vqm1Nh4p1bIJgdkdXXVCgjPZTYigSLvGDUW47d
-	T0VW/hAMVm1f5/azNdXU0qmrC+iuJFyj9WhA6Z2ybH+RDwQ5y8haPO5oNeRycsVLlX7tJoH1t5P
-	SNgg7txEExxPOpQeQWgECqJkoACrEgWZVxFVBvdJAtAI9UmOueUhCctnDgn2cEMZ23704zNIdSv
-	sf+4AG8TNSKHmRC9TFxELOR3hABVA/syLjXQLaMjvUeMxT4Im0yfNhPBqxTSjMe/e8Yx+3O0sO7
-	9tLi9XOMTvHHm6b+6FsZvm7fOiotCPHE974rXZukyJk7trMerPVyHFyA93wc4By74oTqRNsE5GC
-	vB6ubIfXTLO5ISzT+eyq1+Qgc9+j1a6YMwJVB9nDp0h/+evTtg3k5ihSxhIGzcBwKpA0rw==
-X-Received: by 2002:a05:6000:4a0a:b0:4b5:7aed:6812 with SMTP id ffacd0b85a97d-4eee122b3c0mr7793628f8f.4.1797777217034;
-        Sun, 20 Dec 2026 06:33:37 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm9683023f8f.20.2026.12.20.06.33.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:33:36 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: wens@kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] arm64: dts: allwinner: sun60i-a733: add spi support
-In-Reply-To: <CAGb2v65p8kr5J9cR5chfedtdgxDJ_yOc9oymJsgWmBt3DQCYOA@mail.gmail.com>
-References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
- <20261217-a733-dma-spi-v1-2-6c4db198b44e@baylibre.com>
- <CAGb2v65p8kr5J9cR5chfedtdgxDJ_yOc9oymJsgWmBt3DQCYOA@mail.gmail.com>
-Date: Sun, 20 Dec 2026 15:33:35 +0100
-Message-ID: <1jtsk82f9c.fsf@starbuckisacylon.baylibre.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=fvCNC1FE;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LrsqUuHg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
+ h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
+ References: In-Reply-To: Subject: Cc: To: From: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-13eddc7e57; t=1797777288;
+ bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
+ b=fvCNC1FED0CamFQGs/APPua4Mjsb2lNF872QeJKlzQAp3jliAO3+BdP9gNiTds06BRLlnxaF/
+ u+RtlFtXIIg8ENpF06+upMsUAFmjX+or4Ih9DvMfl7lSEcuzOWwClh0eNZ6clboqd61ERNXmjGN
+ rYgslqA/wx3nEb/mGnkH5cU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
+ References: In-Reply-To: Subject: Cc: To: From: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1797777288;
+ bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
+ b=LrsqUuHgzm456KDjJTDCRtqBwE4oNkTkZ55G16xfeuwioPHzQ3P1AslMsojvjilyfohnZZnjR
+ b7IWTjTcCq4G84Ca334YTLGmiiXEwHdB/PIBTH/daVdsu2CnOTL7MnmhI7NdaRPTQeYNP+miJQD
+ a0A09rdW9MqK5WrQR/QMuQo=
+CFBL-Feedback-ID: 6b27e787ec5ede25b9861376:78ba86d757c1efbc9ba30e0019757bb7
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b27e787ec5ede25b9861376
+X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
+ 121.127.44.73
+X-Forward-Email-Version: 2.19.56
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Aaron Conole <aconole@ovn.org>
+To: Li Zao via dev <ovs-dev@openvswitch.org>
+Cc: netdev-bot+sinfo@kernel.org,  Li Zao <l1za0.sec@gmail.com>,
+  aconole@redhat.com,  echaudro@redhat.com,  i.maximets@ovn.org,
+  davem@davemloft.net,  edumazet@kernel.org,  kuba@kernel.org,
+  pabeni@redhat.com,  horms@kernel.org,  netdev@vger.kernel.org,
+  dev@openvswitch.org,  linux-kernel@vger.kernel.org,  Yihe Zhang
+ <l1zao@zju.edu.cn>,  stable@vger.kernel.org
+Subject: Re: [ovs-dev] [PATCH] net: openvswitch: only export ND data for
+ zero ICMPv6 code
+In-Reply-To: <CAAwbnpds-iL92051dNibgr_DXpobiumbQ78yR7Qr+w3h2tqzNw@mail.gmail.com>
+	(Li Zao via dev's message of "Sun, 20 Dec 2026 15:26:00 +0800")
+References: <20261219043310.3857143-1-l1za0.sec@gmail.com>
+	<179765524472.382735.10746955999223823198@kernel.org>
+	<CAAwbnpcmHS35tdbWNTPv1Gde=7R1nXMe3JOQZ1HrefLgwxLaoQ@mail.gmail.com>
+	<CAAwbnpds-iL92051dNibgr_DXpobiumbQ78yR7Qr+w3h2tqzNw@mail.gmail.com>
+Date: Sun, 20 Dec 2026 09:34:45 -0500
+Message-ID: <87tsk8hvga.fsf@bytheb.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,143 +92,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun 20 Dec 2026 at 18:15, Chen-Yu Tsai <wens@kernel.org> wrote:
+Li Zao via dev <ovs-dev@openvswitch.org> writes:
 
->
-> This property comes after the common ones, so after drive-strength.
->
->> +                               drive-strength = <20>;
->
-> Maybe the drive strength should be left to the board to set? Let me know
-> what you think.
-
-I'm not sure either. The drive strengh (and tolerable overshoot that
-goes with it) depend on the function and the actual HW. I think it
-makes sense to have a sane default. If another board needs somthing
-different, it can be overriden.
-
-I admit I've just picked the vendor value and checked that it worked.
-
->
->> +                       };
->> +
->> +                       /omit-if-no-ref/
->> +                       spi0_cs0_pins: spi0-cs0-pins {
->> +                               pins = "PC3";
->> +                               function = "spi0";
->> +                               allwinner,pinmux = <5>;
->> +                               drive-strength = <20>;
->> +                       };
->> +
->>                         uart0_pb_pins: uart0-pb-pins {
->>                                 pins = "PB9", "PB10";
->>                                 function = "uart0";
->> @@ -507,6 +523,67 @@ i2c12: i2c@251c000 {
->>                         status = "disabled";
->>                 };
+> On Sat, Dec 19, 2026 at 5:17=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrot=
+e:
 >>
->> +               spi0: spi@2540000 {
->> +                       compatible = "allwinner,sun60i-a733-spi",
->> +                                    "allwinner,sun55i-a523-spi";
->> +                       reg = <0x02540000 0x1000>;
->> +                       interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH 0>;
->> +                       clocks = <&ccu CLK_BUS_SPI0>, <&ccu CLK_SPI0>;
->> +                       clock-names = "ahb", "mod";
->> +                       dmas = <&dma 23>, <&dma 23>;
->> +                       dma-names = "rx", "tx";
->> +                       resets = <&ccu RST_BUS_SPI0>;
->> +                       status = "disabled";
->
-> "status" is always the last property within the same node. (I know it's a
-> bit weird since technically the two *-cells properties apply to child nodes.)
->
->
-> The ordering issues are fixed when applying.
->
-
-Thanks a lot for this. I'll pay attention to this next time.
-
->
->> +                       #address-cells = <1>;
->> +                       #size-cells = <0>;
->> +               };
->> +
->> +               spi1: spi@2541000 {
->> +                       compatible = "allwinner,sun60i-a733-spi-dbi",
->> +                                    "allwinner,sun55i-a523-spi-dbi",
->> +                                    "allwinner,sun55i-a523-spi";
->> +                       reg = <0x02541000 0x1000>;
->> +                       interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH 0>;
->> +                       clocks = <&ccu CLK_BUS_SPI1>, <&ccu CLK_SPI1>;
->> +                       clock-names = "ahb", "mod";
->> +                       dmas = <&dma 24>, <&dma 24>;
->> +                       dma-names = "rx", "tx";
->> +                       resets = <&ccu RST_BUS_SPI1>;
->> +                       status = "disabled";
->> +                       #address-cells = <1>;
->> +                       #size-cells = <0>;
->> +               };
->> +
->> +               spi2: spi@2542000 {
->> +                       compatible = "allwinner,sun60i-a733-spi",
->> +                                    "allwinner,sun55i-a523-spi";
->> +                       reg = <0x02542000 0x1000>;
->> +                       interrupts = <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH 0>;
->> +                       clocks = <&ccu CLK_BUS_SPI2>, <&ccu CLK_SPI2>;
->> +                       clock-names = "ahb", "mod";
->> +                       dmas = <&dma 25>, <&dma 25>;
->> +                       dma-names = "rx", "tx";
->> +                       resets = <&ccu RST_BUS_SPI2>;
->> +                       status = "disabled";
->> +                       #address-cells = <1>;
->> +                       #size-cells = <0>;
->> +               };
->> +
->> +               spi3: spi@2543000 {
->> +                       compatible = "allwinner,sun60i-a733-spi",
->> +                                    "allwinner,sun55i-a523-spi";
->> +                       reg = <0x02543000 0x1000>;
->> +                       interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH 0>;
->> +                       clocks = <&ccu CLK_BUS_SPI3>, <&ccu CLK_SPI3>;
->> +                       clock-names = "ahb", "mod";
->> +                       dmas = <&dma 26>, <&dma 26>;
->> +                       dma-names = "rx", "tx";
->> +                       resets = <&ccu RST_BUS_SPI3>;
->> +                       status = "disabled";
->> +                       #address-cells = <1>;
->> +                       #size-cells = <0>;
->> +               };
->> +
->>                 gic: interrupt-controller@3400000 {
->>                         compatible = "arm,gic-v3";
->>                         reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
->> @@ -736,5 +813,20 @@ rtc: rtc@7090000 {
->>                         clock-names = "bus", "hosc", "ahb";
->>                         #clock-cells = <1>;
->>                 };
->> +
->> +               r_spi: spi@7092000 {
->> +                       compatible = "allwinner,sun60i-a733-spi",
->> +                                    "allwinner,sun55i-a523-spi";
->> +                       reg = <0x07092000 0x1000>;
->> +                       interrupts = <GIC_SPI 210 IRQ_TYPE_LEVEL_HIGH 0>;
->> +                       clocks = <&r_ccu CLK_BUS_R_SPI>, <&r_ccu CLK_R_SPI>;
->> +                       clock-names = "ahb", "mod";
->> +                       dmas = <&dma 53>, <&dma 53>;
->> +                       dma-names = "rx", "tx";
->> +                       resets = <&r_ccu RST_BUS_R_SPI>;
->> +                       status = "disabled";
->> +                       #address-cells = <1>;
->> +                       #size-cells = <0>;
->> +               };
->>         };
->>  };
+>> On Sat, Dec 19, 2026 at 12:40=E2=80=AFPM <netdev-bot+sinfo@kernel.org> w=
+rote:
+>> >
+>> > Hi!
+>> >
+>> > This is an automated message. This series looks like a fix, but its
+>> > commit messages seem to be missing some information:
+>> >
+>> >  - How the issue was discovered, e.g. hit in production, hit during
+>> >    development, syzbot report, manual code inspection, LLM or static
+>> >    analysis tool scan.
+>> >
+>> >  - Whether the issue was actually triggered, or is only theoretical
+>> >    (e.g. found by LLM and not proven at runtime). If it was triggered
+>> >    please include the symptoms, like the stack trace or kernel message=
+s.
+>> >
+>> > Please do not repost the series just to address the above. Instead,
+>> > reply to this email with the missing information, so that reviewers
+>> > can take it into account.
+>> >
+>> > *IMPORTANT*: If you do repost (for other reasons) - please include
+>> > the relevant info in the cover letter or commit messages.
+>> > --
+>> > The evaluation is done by an LLM so it may be wrong, if you think
+>> > that is the case please reply and explain.
 >>
->> --
->> 2.53.0
+>> Hi,
 >>
+>> The issue was identified by a tool developed by our research group.
+>> The tool combines static analysis with LLM-based analysis to identify
+>> potential bugs in Linux kernel drivers.
+>>
+>> These issues were identified through analysis only and have not been
+>> triggered or reproduced at runtime. Therefore, we do not have runtime
+>> symptoms or corresponding kernel logs to report.
+>>
+>> Best regards,
+>> Haocheng, Yihe
+>
+> Please hold off on applying this patch for now. I need to properly reprod=
+uce
+> and verify the issue before resending it.
 
--- 
-Jerome
+I rolled a quick test using scapy and ovs-dpctl.py listening and was
+able to upcall a code=3D1 packet, but on my system I wasn't able to get
+any kind of primed stack bytes back.  Maybe that's the same issue you're
+running into.  I'll spend time tomorrow looking over the patch again.
+
+> Sorry for the inconvenience.
+> _______________________________________________
+> dev mailing list
+> dev@openvswitch.org
+> https://mail.openvswitch.org/mailman/listinfo/ovs-dev
