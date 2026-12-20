@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777295;
-	b=BhcybwRP8k6TdqbqbIJG8Jp8vuNrrEzrb3I9ka1Dc21j5L6YyuqlbsN+vfBxfA9fFx0u
-	 9urI1TigO43r+GDh9T+FsrPYpYWKkqttxQj2Nl9dqxPXIbD/hRiK/XK4P25HmeeUlNMa9
-	 YsJ27hO1yvbAf7+hVl7fP9gkmHcdf1SHjKopieAe8lJknOEOmVPHw5X8vldUU+5fE9ScY
-	 sP2mAjgvvGSZNIY4orICySy2qvst2WlLttdfXMmKA7CZueyjUMFYCBA7dX0fDzUgOC7dy
-	 7zDBkYibxur9DypbUljJeUXnCBiX03iBoS7T0dIN+euGrXc1Xusm97IHKS22EdjmyxQ==
+	t=1797777428;
+	b=kmXiQp21huTNrCZXfqJ3v0tPvuDRKJowACti+u8cRVkYRZJ5P42YbqrYX/ulRDtYPBNQ
+	 4HvdDrDz9n7263W47uo+ZC0nL9E++mTL4LI/kgyzUoHpMNLx35ZH6RLTTkWvBoeHvU8TN
+	 qimoYDg/JJX6ptWV3k5WWp/oB8QAugbSMLUfJ2MOAhPXfIwK5UZ1DC6eMTaE8MoD416iC
+	 /kedfpfte2bE3NM9W2OTHptAVAL6I/jyvXJbT05LiQXdHi1Gjuxbyzt0ginYWCZFNRh1c
+	 eGnCfXMrbS6RPBLvorFX8X4Vv9p4ZLZAH2K8dIs6RKpX5tC3drWRuTGBGAC/ng5n/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777295;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777428;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
-	b=4zLOfY1zBf4Dex5B8uWb71mJD1su5AAvRBP1v8/5D+SKqFVjgzoodGgCJvvU0GNPLUed
-	 eqbWCdcT7JebOxNmb7g70G8rzQC3jxR/I/hG5Kjc/rgEy4siTk9Jl1aIfELwGjiv2s52U
-	 /lI+NihJ4cryQdS6zfQB2OyIYk2b7mUNPHZRNJCcAIK6VhWSF7AqopHZuBctcbk+q6m9f
-	 jmai+aCxzTV/cEOPCT9m+iGFE96tCiQ3oJRU7/KrOcYiBXyTh1VSwuCC/ssIswvJiyR56
-	 NiG704kA17X5x28uANCw4bVB2dMFYyy76aLv8cuiypHJgnYoMP/fj/0O5jU613Byrug==
+	bh=xNN3t/yNul98V2pObRXmZPXWOr6MG0+YaZCd/lmdkcI=;
+	b=sE6UIZF7iu/5NY5f2eo/9PyObRRo6mL0MkmTHTYluI2MTo1VB295N/iLAawOoXcsVYci
+	 Nhse/e5Xne9BplT/ReRFNZ4TyhiUIrVgZqzfItZGS1uKXCcXQgnz1VXo8Wb5kHj7Udu/4
+	 hFd3bUbloCQGdojcuEmzTxi+zb1ZI0iT49Sr/kimY86j7dZD9wSr65Am0jZqB5h37WsRV
+	 yEa8dpviNRWBaPBbLL2nIn8Imsu+XbZIcDY3cv29gjm2rzKVDUgnpZ6D9ssoilM4iT1ql
+	 N7HWXr4ryMuf+hYxC0HmUqcRE+WXP8c6NzOiQSwpf9j5VQKAv6/BJz3P76DYEFTEC9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=fvCNC1FE;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LrsqUuHg;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMlzLmkv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D97606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:34:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D97606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110F3606A31A;
+	Sun, 20 Dec 2026 14:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=fvCNC1FE;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LrsqUuHg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
- References: In-Reply-To: Subject: Cc: To: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-13eddc7e57; t=1797777288;
- bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
- b=fvCNC1FED0CamFQGs/APPua4Mjsb2lNF872QeJKlzQAp3jliAO3+BdP9gNiTds06BRLlnxaF/
- u+RtlFtXIIg8ENpF06+upMsUAFmjX+or4Ih9DvMfl7lSEcuzOWwClh0eNZ6clboqd61ERNXmjGN
- rYgslqA/wx3nEb/mGnkH5cU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
- References: In-Reply-To: Subject: Cc: To: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1797777288;
- bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
- b=LrsqUuHgzm456KDjJTDCRtqBwE4oNkTkZ55G16xfeuwioPHzQ3P1AslMsojvjilyfohnZZnjR
- b7IWTjTcCq4G84Ca334YTLGmiiXEwHdB/PIBTH/daVdsu2CnOTL7MnmhI7NdaRPTQeYNP+miJQD
- a0A09rdW9MqK5WrQR/QMuQo=
-CFBL-Feedback-ID: 6b27e787ec5ede25b9861376:78ba86d757c1efbc9ba30e0019757bb7
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b27e787ec5ede25b9861376
-X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 121.127.44.73
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Aaron Conole <aconole@ovn.org>
-To: Li Zao via dev <ovs-dev@openvswitch.org>
-Cc: netdev-bot+sinfo@kernel.org,  Li Zao <l1za0.sec@gmail.com>,
-  aconole@redhat.com,  echaudro@redhat.com,  i.maximets@ovn.org,
-  davem@davemloft.net,  edumazet@kernel.org,  kuba@kernel.org,
-  pabeni@redhat.com,  horms@kernel.org,  netdev@vger.kernel.org,
-  dev@openvswitch.org,  linux-kernel@vger.kernel.org,  Yihe Zhang
- <l1zao@zju.edu.cn>,  stable@vger.kernel.org
-Subject: Re: [ovs-dev] [PATCH] net: openvswitch: only export ND data for
- zero ICMPv6 code
-In-Reply-To: <CAAwbnpds-iL92051dNibgr_DXpobiumbQ78yR7Qr+w3h2tqzNw@mail.gmail.com>
-	(Li Zao via dev's message of "Sun, 20 Dec 2026 15:26:00 +0800")
-References: <20261219043310.3857143-1-l1za0.sec@gmail.com>
-	<179765524472.382735.10746955999223823198@kernel.org>
-	<CAAwbnpcmHS35tdbWNTPv1Gde=7R1nXMe3JOQZ1HrefLgwxLaoQ@mail.gmail.com>
-	<CAAwbnpds-iL92051dNibgr_DXpobiumbQ78yR7Qr+w3h2tqzNw@mail.gmail.com>
-Date: Sun, 20 Dec 2026 09:34:45 -0500
-Message-ID: <87tsk8hvga.fsf@bytheb.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMlzLmkv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8ED71F000D9;
+	Sun, 20 Dec 2026 14:37:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797777427;
+	bh=xNN3t/yNul98V2pObRXmZPXWOr6MG0+YaZCd/lmdkcI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=FMlzLmkvp17neq+EjEdiOqIWkYx2bfq/emX+87KOEAz5g4kCTv+O7l7DzqtVaObyk
+	 hSu5S1IJkH9PZRlo+JYoE+th71UMUHgrt4jUEZtQKXbU5w9fwE2JqGaH5VYAMH6N76
+	 82lcdNNA5wRwOGVaIAkCi15bW3hB+dEgiqGFHI22QOF4MbgEb2ywbSV8olbUwpGsvk
+	 OX0bvB2TRaEpZqke17cHor5Kc0gpUzz8ZMKrjwF/ZUkl72IP1gcM/7rK9XLnlFrPwF
+	 viInArzn5FerWf75gWKls6tpPXD6NIlb4wJtioEI4FXsDGfRLzmNBjJIIqAQA9uEG5
+	 Q8kr2OoTex95w==
+Date: Sun, 20 Dec 2026 14:36:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Andreas Kemnade <andreas@kemnade.info>, Michiel van Beers
+ <michielvanbeers@gmail.com>, Pablo Mazzini <pmazzini@gmail.com>, hrdl
+ <git@hrdl.eu>, antoine@ayakael.net, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "linux-iio@vger.kernel.org"
+ <linux-iio@vger.kernel.org>
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+Message-ID: <20261220143658.03a3f084@jic23-hlaptop>
+In-Reply-To: <aaf5eafc-3ff8-44fe-a161-94891c4388e7@roeck-us.net>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+	<987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+	<20261218201525.2c627f7e@kemnade.info>
+	<aaf5eafc-3ff8-44fe-a161-94891c4388e7@roeck-us.net>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,65 +65,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Li Zao via dev <ovs-dev@openvswitch.org> writes:
+On Fri, 18 Dec 2026 12:37:18 -0800
+Guenter Roeck <linux@roeck-us.net> wrote:
 
-> On Sat, Dec 19, 2026 at 5:17=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrot=
-e:
->>
->> On Sat, Dec 19, 2026 at 12:40=E2=80=AFPM <netdev-bot+sinfo@kernel.org> w=
-rote:
->> >
->> > Hi!
->> >
->> > This is an automated message. This series looks like a fix, but its
->> > commit messages seem to be missing some information:
->> >
->> >  - How the issue was discovered, e.g. hit in production, hit during
->> >    development, syzbot report, manual code inspection, LLM or static
->> >    analysis tool scan.
->> >
->> >  - Whether the issue was actually triggered, or is only theoretical
->> >    (e.g. found by LLM and not proven at runtime). If it was triggered
->> >    please include the symptoms, like the stack trace or kernel message=
-s.
->> >
->> > Please do not repost the series just to address the above. Instead,
->> > reply to this email with the missing information, so that reviewers
->> > can take it into account.
->> >
->> > *IMPORTANT*: If you do repost (for other reasons) - please include
->> > the relevant info in the cover letter or commit messages.
->> > --
->> > The evaluation is done by an LLM so it may be wrong, if you think
->> > that is the case please reply and explain.
->>
->> Hi,
->>
->> The issue was identified by a tool developed by our research group.
->> The tool combines static analysis with LLM-based analysis to identify
->> potential bugs in Linux kernel drivers.
->>
->> These issues were identified through analysis only and have not been
->> triggered or reproduced at runtime. Therefore, we do not have runtime
->> symptoms or corresponding kernel logs to report.
->>
->> Best regards,
->> Haocheng, Yihe
->
-> Please hold off on applying this patch for now. I need to properly reprod=
-uce
-> and verify the issue before resending it.
+> On 12/18/26 11:15, Andreas Kemnade wrote:
+> > On Fri, 18 Dec 2026 08:49:50 -0800
+> > Guenter Roeck <linux@roeck-us.net> wrote:
+> >   
+> >> Hi Andreas,
+> >>
+> >> On 12/18/26 07:04, Andreas Kemnade wrote:  
+> >>> A bunch of patches pops up these days regarding EPD PMICs. These chips
+> >>> usually also provide temperature information to tune the refresh of
+> >>> EPDs.
+> >>> Provide an interface to hwmon now, so everyone can build upon that.
+> >>> That prevents people from creating iio duplicates or thermal zone wraps
+> >>> like described in Documentation/devicetree/bindings/display/repaper.txt
+> >>> To be useful this needs of course #hwmon-sensor-cells added at several
+> >>> places.  
+> >>
+> >> I keep thinking about this. I suspect it won't solve the problem that some
+> >> people just prefer IIO. Those people will come up with other reasons to
+> >> implement IIO drivers. I tried myself with a random driver, just asking an
+> >> AI agent to give me reasons for implementing an IIO driver instead or in
+> >> addition to a hwmon driver, and it gave me lots of compelling sounding
+> >> arguments.
+> >>
+> >> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+> >> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+> >> register the driver with the IIO subsystem). I never found the time to do that,
+> >> but now it should be quite straightforward to implement (or, rather, ask some
+> >> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+> >> access the data provided by the driver through the existing IIO in-kernel API.
+> >>
+> >> Would that work for your use case ?
+> >>  
+> > Hmm, it should work. But what should the decision ta add
+> > HWMON_C_REGISTER_IIO based on?  
+> 
+> My prototype code just bases it on HWMON_C_REGISTER_IIO and a new
+> configuration flag, but I am absolutely open to suggestions.
+> Making it dependent on the existence of a devicetree node makes sense
+> to me.
+> 
+> > Of course, yes TPS65185 / SY7636A / FP9931 should declare it.
+> > But in the Repaper case it is an ordinary LM75 clone.
+> > 
+> > Or should that bridge just be created because of the presence of the
+> > #io-channel-cells property or if such a wireup is found.
+> >   
+> 
+> That might be an option (or whatever else would be a mandatory iio
+> property).
 
-I rolled a quick test using scapy and ovs-dpctl.py listening and was
-able to upcall a code=3D1 packet, but on my system I wasn't able to get
-any kind of primed stack bytes back.  Maybe that's the same issue you're
-running into.  I'll spend time tomorrow looking over the patch again.
+Given aim here is to provide the consumer interfaces, that certainly
+works as it must be present for those.  If we get 'other reasons' then
+we can figure out how to instantiate it for those when they arrive.
 
-> Sorry for the inconvenience.
-> _______________________________________________
-> dev mailing list
-> dev@openvswitch.org
-> https://mail.openvswitch.org/mailman/listinfo/ovs-dev
+> 
+> > Somehow I would expect to be able to throw in a devicetree against a system,
+> > and if the drivers are there, I expect to have it working and do not want
+> > to patch drivers to accept my wireup and not adding flags at random places.  
+> 
+> Yes, sure, that is the idea. Maybe we can even drop HWMON_C_REGISTER_IIO
+> and fully use some means to identify iio support via devicetree. I actually
+> like the idea a lot (though I'd want to keep the configuration option).
+> Jonathan, any thoughts ?
+
+Having it 'mostly' from device tree is fine.  I can see like the consumer
+map creation we occasionally get in drivers (rather than from dt) there may
+be static cases where we know we need it and can opt in.  That's mostly
+MFD drivers with interdependent elements.
+
+> 
+> > 
+> > I am also wondering if we can somehow see it as two systems having a
+> > common base and have an API to just access the common base (polling
+> > of values).
+> >   
+> 
+> That would add a lot of cross-dependencies (as with mfd). Personally I'd
+> prefer to avoid that.
+
+Agreed.  If we ever get to the point of IIO allowing devices with no direct
+userspace interfaces it would sort of serve that purpose, but we aren't
+there and haven't gotten there in last 10 plus years since I started
+trying to go in that direction.  That doesn't solve current hwmon drivers
+for which we want minimal modifications.
+
+Jonathan
+
+
+> 
+> Thanks,
+> Guenter
+> 
+> 
+
