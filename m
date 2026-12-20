@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797726323;
-	b=m9eZWexsQtW8j0ORm3nDq9DPKzYaIDE7WmL0Rh4wlA1PPX2BX/UlAMwSuDCdVGTlp/M8
-	 MoB91rBrkTaZU+AxOMXa1Sy5H8/smuh9uoP2AmZ+MAW/fz59TDw7F2Ic9380UbHR3hLdj
-	 n2jn9BK4hm8KyNhh/Qz8KGCHIzOPmiZC7+UMDWczWOG7rLL/02HpNkgaDWJmO8cZua1Hc
-	 fOmFJNzry688VPH+gqprFnc/B/SEFx0Nl3HKgwVXZwtEfiPtmEwYpobln59e1bO7JjOyu
-	 W0BSFo/HCX7HJVw9d0Y5XNnrj+D0DWnZ3P5e/la5srM19cV7Vkmxlue2bYeUBAAqvQQ==
+	t=1797727303;
+	b=gL2vMqR2ck7PMvPT/swe3nvoh9kHqx5XqkVYAXSYeKA4yJgkkfQIlvL4GgHPDTyR5+i/
+	 lDxVADlx8yh3mIENoEa4JnfBdJ6QWCUJMwZmMXfM/qejFNXYK3QpETciXBZk8lu6BAUmd
+	 hWMai2+2i3dj0VrYTUI1qUQbTb4csj4vyMWtmXcevQzoPJbqRe7q0aZkbe/AZzeRGZdGU
+	 JEGfFinzuQpySSPhjFpQkHzMYvKXUQgVgM/VVl1F0PtiBgS/vOTMp+ksmCWWxJn62AYUo
+	 7DPirdgRTJa8pRKPWn8pbEiXoWYw8dc96OkgklsxLj6XzIjuCMQS7PO+9zLwBPjDBBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726323;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=grLd44rKISp7wRdmvNdKql6cXRAko5CfSGdrx+cDDOE=;
-	b=RP4yXwwrl2i3o6sDptpjunuKItU6yYAtPI3vLU2aiwRMVT2Qhrr7LnlSSQ33u9/H7Cpt
-	 vpyBdcuk9fV75zQ418wQZ4pbNccVsZS3+7M6jF9lrb58biBRU/Y8qoylpa/fDAcXdh9JX
-	 DaVbtf9ah0GFTseQ32K3zzeu/UGRUZ52F4am9SxrinLJZGYerh8FpX/Fqvjh74Hx21xPj
-	 3mkmCGdDgD9DlmGPROZWD5Ux08HdZlcHzT8nEtGbkVM/0c5/yxaXHozjn6RDj+nRIXUWv
-	 F//JR3sbM9CAUq38mGQ6SMEQZnjTttN7V4trijDno77+b/igkGXVdyCWihvnjnuD9MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727303;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OhAeegxB9ImXxvd/ZmasoIJlAv5qPERwNIYmZQhQQA4=;
+	b=ZKCOeFEdomeIke31uvfJu4u4DgkIhnlAKviZXLPQQidtCNqQeWhcv3tsrqZmhSyrIhlp
+	 dFn8+7kBKU/O60JYYGW/spwggxGzrn4hB2pjfvGmptD0NS8B8AB7pPjMCh4AkKpyTVVO4
+	 kq3DsvWaiJOO5jYYUv1Tl9PwWPWlXGSr00APBnquL+HnoM+yQxdI88xcd6iaTwj3hUkMA
+	 x4KqkXEYquoJgP1kOhR831WCAZA4n/NmPqI4FLe2qhPOdyqEylliOrr5LF9s1TaJQz5Mc
+	 JaJLl7RKPHs6qR1FCJx4u11COWr//zmPnnMOJuZANNsSyO+ke1eNhKP/r/emvVhctmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2 header.b=v5hlh6bD;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fop2C5ga;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E707F606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E707F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA19D606A334;
+	Sun, 20 Dec 2026 00:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2 header.b=v5hlh6bD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=ozg6syfkunerbjvzfe6tb3nw5y.protonmail2; t=1797726321;
-	x=1797985521; bh=grLd44rKISp7wRdmvNdKql6cXRAko5CfSGdrx+cDDOE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=v5hlh6bDXz/4QPt+rVDMuuWXmFBd9xrsTwX/pT2W9FSEko4UN35WCARtjcB7BZRWe
-	 USHec1G36yJnd5Bz4Pmy2Bp5YYKqhGJgYSURIrM+eBFSjjX8DHnjr2bMzVD0VcccjP
-	 llUwQKnmBjIBZwXkXanQuzFWA0WbxW6H7HkN1wslodWsonl/LPO5n6xGkF/eJOd8bg
-	 v1xHsxOQ5gZdbl4PbeFMGqe4ds4Q5QElL3Jwq5rAmQbMFH3Y8MIlBj0jvLuC+uYrVZ
-	 0dbHOwH9ZWqFOddkhvPv+3J3N0kV2sYP4tq9I63EiReR6kcJRK9JNrwRHV/IB8Bt8E
-	 v+D2tc1h8S3iw==
-Date: Sun, 20 Dec 2026 00:25:14 +0000
-To: linux-bluetooth@vger.kernel.org, artu72@gmail.com
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: luiz.von.dentz@intel.com, marcel@holtmann.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v6] Bluetooth: btusb: support larger LE packets on TP-Link UB500
-Message-ID: <20261220002447.835582-1-cochcoder@proton.me>
-In-Reply-To: <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-References: <20261013032742.497402-1-cochcoder@proton.me> <20261029023235.1280321-1-cochcoder@proton.me> <20261029023235.1280321-2-cochcoder@proton.me> <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me> <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: b3f1253498963a40f6baf3fdacae601c0adb8a31
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fop2C5ga
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8197B1F000D9;
+	Sun, 20 Dec 2026 00:41:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727303;
+	bh=OhAeegxB9ImXxvd/ZmasoIJlAv5qPERwNIYmZQhQQA4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Fop2C5ga3omY5EGQPBJuvNWL5z/cMxYYlE+TsYFUfPt/a0hUiIuT72K8y62EEUKp2
+	 ItCZbFC7OzWPtkw1FWceuXr4CMLAVhJ84c9Fi80+DAtj3ttmHOpFcvHxfviV6SOszE
+	 n2zXaNR+lak1fSBPfDunNU94jigiX4YF9+QeKBmWXhglOtsazVwZd3v4bYqnNQg1FV
+	 5kVkuFg0ChpGHDiq/FJKb506793At3fJPC781fgn49cvrUF9OpJP+yQzf6iqfgA5OH
+	 n4KS4a1rIt8u7A0l3TIiGPiBtq2HRUFffPU3WS3CjuJtrdQB7VXmAyIG4R4g/WM7pD
+	 K7WPPNnM0UYjQ==
+Subject: Re: [PATCH net-next 1/3] net: hibmcge: enable HW CRC stripping and
+ add rx-fcs support
+From: netdev-bot+sashiko@kernel.org
+To: shaojijie@huawei.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, shenjian15@huawei.com,
+ liuyonglong@huawei.com, chenhao418@huawei.com, yangshuaisong@h-partners.com,
+ ningwei15@huawei.com, fengzheng6@huawei.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:41:42 +0000
+Message-ID: <179772730207.3147.7494922094403768045@kernel.org>
+In-Reply-To: <20261216032654.2892229-2-shaojijie@huawei.com>
+References: <20261216032654.2892229-2-shaojijie@huawei.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,99 +65,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL MTU with eight
-packet credits on firmware 0xdfc6d922 and 0x09a98a6b. This fragments
-167-byte HCI packets carrying ASHA audio. Both firmware versions
-carried whole 167-byte packets with the larger host MTU. A direct HCI
-test on 0xdfc6d922 also delivered 251-byte packets intact, with one
-packet outstanding at a time.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-For those firmware versions, set the host LE ACL MTU to 251 after
-initialization when the controller reports 27 bytes, eight LE packet
-credits and a maximum LE TX data length of 251. Check the available
-credits as well. Leave other firmware versions and buffer reports alone.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-Keep the reported packet count, available credits and BR/EDR
-accounting unchanged. This is an HCI packet sizing workaround.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-AI assistance: gpt-6.2-sol
+- [Medium] The patch adds `hbg_hw_set_crc_strip(priv,
+  !(priv->netdev->features & NETIF_F_RXFCS))` to…
+- [Low] This patch fixes a user-visible bug but is presented as a new
+  feature, with no Fixes: tag.
+- [Low] hbg_net_set_features() changes the GMAC CF_CRC_STRIP register
+  (HBG_REG_SGMII_BASE + 0x1B0, BIT(0)) with a read-modify-write while…
+- [Low] hbg_hw_init_rx_control() always enables RECV_CTRL_STRIP_PAD_EN_B
+  (HBG_REG_RECV_CTRL_ADDR BIT(3)).
 
-Codex helped review the firmware comparison, revise the USB and
-firmware matching, check the source and prepare the retest.
+--
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
----
-Changes in v6:
-- Restrict the override to the two observed firmware versions.
-- Preserve the reported LE credits and leave other reports alone.
-- Clarify that the 251-byte HCI test and the Link Layer length report
-  are separate observations.
+net: hibmcge: enable HW CRC stripping and add rx-fcs support
 
-With two N8s, both firmware versions stayed silent at MTU 27. At MTU
-251, 0xdfc6d922 and 0x09a98a6b were clear through the clip with two ASHA
-sequence discontinuities. Observed HCI completions accounted for all
-outgoing packets on the older firmware. Peak outstanding depth reached
-eight on that run.
+This commit turns on HW CRC stripping by default in
+hbg_hw_init_rx_control() and adds NETIF_F_RXFCS to hw_features. A new
+ndo_set_features callback toggles the strip register, and
+hbg_restore_user_def_settings() restores the setting after a reset.
 
-Andrea, can you retest on the N7 audio and lmk if it still sounds metalic?
-Also, I'm still unsure but I think that 0xdfc6d922 struggles with getting
-onto 2M rather than 1M unlike 0x09a98a6b for some reason.
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+> index 7234618e8e818..9c08715527655 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+> @@ -35,6 +35,7 @@ static void hbg_restore_user_def_settings(struct hbg_priv *priv)
+>  	hbg_hw_set_pause_enable(priv, pause_param->tx_pause,
+>  				pause_param->rx_pause);
+>  	hbg_hw_set_rx_pause_mac_addr(priv, rx_pause_addr);
+> +	hbg_hw_set_crc_strip(priv, !(priv->netdev->features & NETIF_F_RXFCS));
 
-Previous revision:
-https://lore.kernel.org/linux-bluetooth/5a7311d6f4cc94931fd753e5fe0d54a2a65=
-f631a.1793315289.git.cochcoder@proton.me/
+[Severity: Medium]
 
- drivers/bluetooth/btusb_main.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Can this race with ethtool -K rx-fcs on the FLR path?
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.=
-c
-index 3da2402..6e32e25 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -2994,6 +2994,22 @@ static int btusb_setup_realtek(struct hci_dev *hdev)
- =09return ret;
- }
-=20
-+static int btusb_ub500_post_init(struct hci_dev *hdev)
-+{
-+=09/* Match the HCI revision and LMP subversion after firmware download. *=
-/
-+=09if (!((hdev->hci_rev =3D=3D 0xdfc6 && hdev->lmp_subver =3D=3D 0xd922) |=
-|
-+=09      (hdev->hci_rev =3D=3D 0x09a9 && hdev->lmp_subver =3D=3D 0x8a6b)))
-+=09=09return 0;
-+
-+=09if (hdev->le_mtu !=3D 27 || hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8=
- ||
-+=09    hdev->le_max_tx_len !=3D 251)
-+=09=09return 0;
-+
-+=09hdev->le_mtu =3D 251;
-+=09bt_dev_info(hdev, "LE ACL MTU 27 -> 251; LE packets 8 unchanged");
-+=09return 0;
-+}
-+
- static int btusb_recv_event_realtek(struct hci_dev *hdev, struct sk_buff *=
-skb)
- {
- =09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
-@@ -4747,6 +4763,9 @@ static int btusb_probe(struct usb_interface *intf,
- =09    (id->driver_info & BTUSB_REALTEK)) {
- =09=09btrtl_set_driver_name(hdev, btusb_driver.name);
- =09=09hdev->setup =3D btusb_setup_realtek;
-+=09=09if (data->udev->descriptor.idVendor =3D=3D cpu_to_le16(0x2357) &&
-+=09=09    data->udev->descriptor.idProduct =3D=3D cpu_to_le16(0x0604))
-+=09=09=09hdev->post_init =3D btusb_ub500_post_init;
- =09=09hdev->shutdown =3D btrtl_shutdown_realtek;
- =09=09hdev->reset =3D btusb_rtl_reset;
- =09=09hdev->hw_error =3D btusb_rtl_hw_error;
+hbg_pci_err_reset_done()->hbg_reset_done()->hbg_rebuild() reaches this
+code without rtnl_lock(). hbg_err_reset() takes rtnl_lock() around
+hbg_reset(), but this path does not.
 
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
---=20
-2.56.1
+On the feature side, __netdev_update_features() calls ndo_set_features()
+first and stores dev->features = features only afterwards.
+hbg_reset_prepare() calls netif_device_detach() without RTNL. FLR only
+needs the interface to be down, and ethtool -K still works in that state.
+hbg_net_set_features() also does not check HBG_NIC_STATE_RESETTING.
 
+One possible interleaving:
 
+CPU0 (ethtool -K rx-fcs on)      CPU1 (FLR reset_done)
+hbg_net_set_features()
+  hbg_hw_set_crc_strip(priv, 0)
+                                 hbg_rebuild()
+                                   hbg_hw_init_rx_control()
+                                     hbg_hw_set_crc_strip(priv, 1)
+                                   hbg_restore_user_def_settings()
+                                     reads old dev->features (no RXFCS)
+                                     hbg_hw_set_crc_strip(priv, 1)
+dev->features |= NETIF_F_RXFCS
+
+The hardware would then strip the FCS while the netdev reports rx-fcs on.
+It stays that way until the feature is toggled again. The opposite
+mismatch looks possible in the same way.
+
+Both writes are also non-atomic read-modify-writes of
+HBG_REG_CF_CRC_STRIP_ADDR, so they can interleave too.
+
+The MTU and MAC address restore here already lack this serialization. This
+patch adds one more case for the new feature.
+
+>  }
+>  
+>  int hbg_rebuild(struct hbg_priv *priv)
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+> index 54ed1c17bc2df..4ec0c3189f17e 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+
+[ ... ]
+
+> @@ -368,8 +374,7 @@ static void hbg_hw_init_rx_control(struct hbg_priv *priv)
+>  			    HBG_STATUS_ENABLE);
+>  	hbg_reg_write_field(priv, HBG_REG_RX_BUF_SIZE_ADDR,
+>  			    HBG_REG_RX_BUF_SIZE_M, priv->dev_specs.rx_buf_size);
+> -	hbg_reg_write_field(priv, HBG_REG_CF_CRC_STRIP_ADDR,
+> -			    HBG_REG_CF_CRC_STRIP_B, HBG_STATUS_DISABLE);
+> +	hbg_hw_set_crc_strip(priv, HBG_STATUS_ENABLE);
+
+[Severity: Low]
+
+Should this default change be split out as a separate fix for net, with a
+Fixes: tag?
+
+The commit message says:
+
+  The driver did not enable HW CRC stripping, so the 4-byte FCS
+  remained in received packets.
+
+The HBG_STATUS_DISABLE default comes from commit a239b2b1dee2 ("net:
+hibmcge: Add mdio and hardware configuration supported in this module").
+Since that commit, hbg_napi_rx_poll() has passed the FCS to the stack
+through skb_put(buffer->skb, pkt_len). It has also counted the FCS in
+rx_bytes through dev_sw_netstats_rx_add(priv->netdev, pkt_len).
+
+Without a Fixes: a239b2b1dee2 tag, stable kernels won't pick up this fix.
+It is also combined with the new NETIF_F_RXFCS / ndo_set_features feature,
+which is net-next material.
+
+Could the commit message also mention the visible behavior changes? The
+rx_bytes accounting changes, and bridged, forwarded and AF_PACKET frames no
+longer carry the trailing 4 bytes.
+
+>  }
+>  
+>  int hbg_hw_init(struct hbg_priv *priv)
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> index 4c8bd32166b43..536f74f0dd842 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
+
+[ ... ]
+
+> @@ -235,6 +237,18 @@ static void hbg_net_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+>  	netdev_info(netdev, "%s", buf);
+>  }
+>  
+> +static int hbg_net_set_features(struct net_device *netdev,
+> +				netdev_features_t features)
+> +{
+> +	netdev_features_t changed = features ^ netdev->features;
+> +	struct hbg_priv *priv = netdev_priv(netdev);
+> +
+> +	if (changed & NETIF_F_RXFCS)
+> +		hbg_hw_set_crc_strip(priv, !(features & NETIF_F_RXFCS));
+
+[Severity: Low]
+
+Is it safe to change CF_CRC_STRIP while the port is up and MAC RX is
+enabled?
+
+Elsewhere the driver changes GMAC framing settings only while the port is
+quiesced. hbg_hw_adjust_link() calls
+hbg_hw_mac_enable(priv, HBG_STATUS_DISABLE) before it changes port mode
+and duplex. hbg_net_change_mtu() does:
+
+	if (netif_running(netdev))
+		return -EBUSY;
+
+hbg_net_set_features() does neither. Suppose the bit changes while a frame
+is in the GMAC->PCU pipeline. Could the descriptor pkt_len that
+hbg_napi_rx_poll() uses for skb_put() and the stats then disagree with the
+buffer contents? The frame would carry 4 extra non-FCS bytes or be
+truncated by 4 bytes.
+
+Unless the hardware is known to apply this bit only at frame boundaries,
+would it make sense to return -EBUSY while running, or to wrap the write in
+hbg_hw_mac_enable(DISABLE/ENABLE)?
+
+[Severity: Low]
+
+With rx-fcs on, does the delivered FCS still match the delivered frame?
+
+hbg_hw_init_rx_control() always enables pad stripping:
+
+	hbg_reg_write_field(priv, HBG_REG_RECV_CTRL_ADDR,
+			    HBG_REG_RECV_CTRL_STRIP_PAD_EN_B,
+			    HBG_STATUS_ENABLE);
+
+This function only clears CF_CRC_STRIP and leaves pad stripping on.
+
+The Ethernet FCS covers everything from DA through the pad. Suppose the
+GMAC removes the pad from short frames but keeps the FCS. The trailing 4
+bytes would then be either an FCS over bytes that were removed, or not the
+FCS at all.
+
+Unless the hardware turns off pad stripping when CRC stripping is off,
+should pad stripping be disabled whenever NETIF_F_RXFCS is set? It would
+then need to be turned back on when the feature is cleared, and set
+correctly again in hbg_restore_user_def_settings().
+
+> +
+> +	return 0;
+> +}
+> +
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216032654.2892229-1-shaojijie%40huawei.com
