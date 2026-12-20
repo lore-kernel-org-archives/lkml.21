@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762496;
-	b=4lVPOKTQvSQ+BaMHwdGAmmdH+YgWaV9J/ofq5vVCpf7jvDOD8t7IWnH2VPoY6u+Yzy3x
-	 M7qvQ2Q1n/XYS5LxWgvBVPtOXwdKRt5CK39pmb/iFZi9GZ2sn8UVx6JAfuYz8ft+aifQD
-	 rZVaNj2Rknpuv8ln3mxK/vDP44/e3GIYDISqOLIlkjVT/Xmq79tS+/l5MHkbabk35yz8l
-	 16jVb8m2peG6oDIPkw5JyJsrn8yoSaJ3unZ60xpLRsld+vFeUM7q29TcOeVypa7J8SLqN
-	 dD5lemiQX+itCl2MHOx8E6fvHItcU8TGBoN3rC38RkfptkltV0vJgTRIWU/eEdRSoeQ==
+	t=1797762570;
+	b=s1lKyC0i9viKJEcprUQXrJ/40WA5UZnaF1fHyDBhsPmIU5j8H3elE/WMf1fR72ncsaLU
+	 bHIOOhmaMWxRhLS/4nI5nS9RPUui4I0bV+td2tMeecJCNs6FljVLh9X9UkuJ02p9C9c4F
+	 im5+9oaVxEZJSw/Yl2MKNu370CigsQklD6KY3W1e9k4DLgYqD7o0/zDw9Z9yYoFNRlFgd
+	 a3H/CqvM6OBcLQshGvXLc1rGnTA8JIafFjS2PGA4kCoESHrEMUH/kGqKtpWHbVH8PhiUx
+	 UQqN71oPs5yKuurZ6V8ZmSF7rh4nM4ZbIkwkFHrPZprIpZZTUb5GdKiPzIiFAcENo2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762496;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=0hm+nWfas97ZxRlQjVdxSJm0QLFevQs4uITB5GZpRvw=;
-	b=cEEWYT6/bxMCbJeEXlPXWDMOWPGQZn39xgI/e1yfZu4UO0aAv9Af/vAK4eniCbcbFi4t
-	 Jqg2Z3gfWgqCAzIHZGznKtm/4z5PC/7WNel7R2ImO/P/ltrMPHfNoD63PPH4f/8JLeaYd
-	 pG5dxEyMIw7tn/KYZseWO/XhWDdK7q6y0q/RqV+5dO29kr/JqT0fox7mcANEyQ9lO8MMH
-	 M9sSonIeyAte62rUKpSwBj9OUciyQwvDLV+MBMhkFcX9rRHrHTrfh4xdEvR6m3umVT6dq
-	 weIXvrDBS5T9N6ieJEvBHHNfKVuRjvc+NzIOeKjoamdXGwGByZn9XwGgcOFkJ5o0P6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762570;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Oc6AcrXQv9hhQcFjfq+8jpHWUTBIeHiMbp/V/H+X1qc=;
+	b=HBSjsA721B+J4S+F9KgqK6s32fy526Tt3FlQxmPy2B9YdVCuF2COgzSqd4ngJaATcYAZ
+	 X1ZJe/WW9/xc3OFM0T9dwWpbFC1DaRIaxM1+hHw5vRrEPL75XA+Y2hy1fhKI+xQfw3uIh
+	 +KFl+NcbXuJfF90vowOssjMiafwc2c7SuyIOG9KABUnaV8eDULIjGxWLDMp9/bpmDav5d
+	 dWtts40PQmYGDaw2XyG6brbciG7S66WEUlWehqRcteTCvxpFi4B3bnD4uZxYrJFoTQDWP
+	 dlPbJoeZnfDlYCR/WPkeF8cy0OI10FKjgT2VmkeligMKvtN4ECua6TYYBamD8mO+0Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=DGCZmr6p;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+;
+	arc=none smtp.remote-ip=95.215.58.201
+Received: from mta1.migadu.com (out-201.mta1.migadu.com [95.215.58.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A23606A333;
-	Sun, 20 Dec 2026 10:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A23606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1529606A686
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1529606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=DGCZmr6p
-Received: from PC-202605011814.localdomain (unknown [223.112.146.162])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7190ecfb0;
-	Sun, 20 Dec 2026 18:28:11 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Sridhar Samudrala <sridhar.samudrala@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] net_failover: Use rtnl_dereference() in RTNL-protected paths
-Date: Sun, 20 Dec 2026 19:28:09 +0900
-Message-Id: <20261220102809.4083760-3-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261220102809.4083760-1-runyu.xiao@seu.edu.cn>
-References: <20261220102809.4083760-1-runyu.xiao@seu.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fJ9+mLvB5hkf7JscA5AgoBgplhajwvMqftin71Geu8w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797762561; v=1; x=1798367361;
+ b=vzkKy5E+VmA8xCOVVXuuoUo7C49NvyQGFakZ2coRjLaw4sgBWUDchkcg02vPu3rc3jC1QG5V
+ doKYjBfCaPea5US7+4MGoi/puWd3r+cvnRkN5QU0o/uMQPJ4IF1bb9vUkmLszgZgeOsu1VhOE/I
+ kA5EfP81iGw0xmKJEG2YxDNE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d2501ba63a2c3c7e;
+	Sun, 20 Dec 2026 10:29:21 +0000
+X-Mizu-Trace-ID: d2501ba63a2c3c7e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2816793f-104f-4366-9fab-7cdc82941781@linux.dev>
+Date: Sun, 20 Dec 2026 18:29:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,122 +58,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa292fea58b03a1kunm6a724016abc84
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUsdVh0YHUhPGhkYSkNJS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSkpJVUpPTVVKTUlZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=DGCZmr6p6EdD3uDF8fQtqQmfmXQeVkhNr3NsT6Gdl5f/1MhFLtP4c++CyC6BFUo+BcJVNm8/98BjJ1fnI/6xIehymBlmc4Bd1jj7qS4hCLO3t+f16etBIFr6LCP4rbnv4D2hcFzFDgcGCNGPVbMMYsesXySH+BLEir+eu14TlNE=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=0hm+nWfas97ZxRlQjVdxSJm0QLFevQs4uITB5GZpRvw=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>, Barry Song
+ <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
+ damon@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
+ <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
+ SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>,
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yu Zhao <yuzhao@google.com>
+References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Several control-path functions in net_failover dereference RCU-annotated
-pointers with plain rcu_dereference() without holding rcu_read_lock(),
-triggering suspicious RCU usage warnings under CONFIG_PROVE_RCU:
 
-- net_failover_destroy() dereferences failover->failover_dev before
-  acquiring rtnl_lock().
-- net_failover_vlan_rx_add_vid(), net_failover_vlan_rx_kill_vid(), and
-  net_failover_compute_features() run under rtnl_lock() and dereference
-  nfo_info->primary_dev and nfo_info->standby_dev with rcu_dereference()
-  (and the VLAN callbacks call sleepable vlan_vid_add()/vlan_vid_del()).
 
-Move rtnl_lock() ahead of dereferencing failover->failover_dev in
-net_failover_destroy() and use rtnl_dereference() in all four functions,
-matching the rest of the driver.
+On 12/19/2026 6:10 PM, Aveline Noir wrote:
+> With MGLRU, folio_mark_accessed() returns right after updating the LRU
+> refs and never clears the idle flag. A buffered read of an unmapped
+> file folio leaves no young PTE either, so page idle tracking and DAMON
+> paddr monitoring miss the access.
+> 
+> The page table walker and look-around also clear the young bit in PTEs
+> without clearing the idle flag. Clear it in folio_inc_lru_refs() and
+> folio_inc_lru_refs_walk() to cover them all, and in
+> folio_mark_accessed() for unevictable folios, which skip the refs update.
+> 
+> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
 
-This issue was found by a static analysis tool and reproduced at runtime
-in QEMU on x86_64 7.4.0-rc6 with CONFIG_PROVE_LOCKING=y,
-CONFIG_PROVE_RCU=y, and -device virtio-net-pci,failover=on (with patch
-1/2 applied so lockdep remains enabled). Before this patch, all seven
-dereference sites triggered "WARNING: suspicious RCU usage" during
-device registration, VLAN add/del (ip link add/del type vlan id 10), and
-virtio-pci unbind. After applying this patch, all operations completed
-with zero RCU or lockdep warnings (debug_locks=1). Also build-tested
-with x86_64 allyesconfig and allmodconfig W=1 builds (GCC 15.2.0,
-CONFIG_WERROR disabled; zero warnings in drivers/net/net_failover.c).
-Kernel selftests were not run. An LLM assisted with this patch.
-
-Fixes: cfc80d9a1163 ("net: Introduce net_failover driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/net/net_failover.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/net_failover.c b/drivers/net/net_failover.c
-index 9ed10ac78db93..6d294346237e0 100644
---- a/drivers/net/net_failover.c
-+++ b/drivers/net/net_failover.c
-@@ -265,14 +265,14 @@ static int net_failover_vlan_rx_add_vid(struct net_device *dev, __be16 proto,
- 	struct net_device *primary_dev, *standby_dev;
- 	int ret = 0;
- 
--	primary_dev = rcu_dereference(nfo_info->primary_dev);
-+	primary_dev = rtnl_dereference(nfo_info->primary_dev);
- 	if (primary_dev) {
- 		ret = vlan_vid_add(primary_dev, proto, vid);
- 		if (ret)
- 			return ret;
- 	}
- 
--	standby_dev = rcu_dereference(nfo_info->standby_dev);
-+	standby_dev = rtnl_dereference(nfo_info->standby_dev);
- 	if (standby_dev) {
- 		ret = vlan_vid_add(standby_dev, proto, vid);
- 		if (ret)
-@@ -289,11 +289,11 @@ static int net_failover_vlan_rx_kill_vid(struct net_device *dev, __be16 proto,
- 	struct net_failover_info *nfo_info = netdev_priv(dev);
- 	struct net_device *slave_dev;
- 
--	slave_dev = rcu_dereference(nfo_info->primary_dev);
-+	slave_dev = rtnl_dereference(nfo_info->primary_dev);
- 	if (slave_dev)
- 		vlan_vid_del(slave_dev, proto, vid);
- 
--	slave_dev = rcu_dereference(nfo_info->standby_dev);
-+	slave_dev = rtnl_dereference(nfo_info->standby_dev);
- 	if (slave_dev)
- 		vlan_vid_del(slave_dev, proto, vid);
- 
-@@ -384,7 +384,7 @@ static void net_failover_compute_features(struct net_device *dev)
- 	struct net_failover_info *nfo_info = netdev_priv(dev);
- 	struct net_device *primary_dev, *standby_dev;
- 
--	primary_dev = rcu_dereference(nfo_info->primary_dev);
-+	primary_dev = rtnl_dereference(nfo_info->primary_dev);
- 	if (primary_dev) {
- 		vlan_features =
- 			netdev_increment_features(vlan_features,
-@@ -400,7 +400,7 @@ static void net_failover_compute_features(struct net_device *dev)
- 			max_hard_header_len = primary_dev->hard_header_len;
- 	}
- 
--	standby_dev = rcu_dereference(nfo_info->standby_dev);
-+	standby_dev = rtnl_dereference(nfo_info->standby_dev);
- 	if (standby_dev) {
- 		vlan_features =
- 			netdev_increment_features(vlan_features,
-@@ -798,13 +798,13 @@ void net_failover_destroy(struct failover *failover)
- 	if (!failover)
- 		return;
- 
--	failover_dev = rcu_dereference(failover->failover_dev);
-+	rtnl_lock();
-+
-+	failover_dev = rtnl_dereference(failover->failover_dev);
- 	nfo_info = netdev_priv(failover_dev);
- 
- 	netif_device_detach(failover_dev);
- 
--	rtnl_lock();
--
- 	slave_dev = rtnl_dereference(nfo_info->primary_dev);
- 	if (slave_dev)
- 		failover_slave_unregister(slave_dev);
+Nit: ac35a4902374 only covers the folio_mark_accessed() part. The
+look-around and the page table walker were added later by
+018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap") and
+bd74fdaea146 ("mm: multi-gen LRU: support page table walks"). Maybe
+add Fixes tags for them as well?
 -- 
-2.34.1
+Best regards
+Ridong
 
