@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783718;
-	b=KSBY5DFv5h2vvBMSxhPUvfMqs97jeowAqphZCdO66M18k+kC3wRzM5WMRvO8gGtNHTp+
-	 3jSU1uzug78pVj4g72PjX8P5o1KdnpsIcfGETha3CDqh9ESMfVVeS1RoF5N+1NfCIeQYS
-	 aKxMBN1NfF8l+Er52Y+PW0SftA/EAzowR69Fsuwcd9USc1QcuUc7qej4ZCGy4d3V1KPSF
-	 zzMOHachA7XKTW/bfd7fNqNw3YjXLomOVGic5ty5+7rH9Pt62Ph/3YGhf2tYbjtuONfV+
-	 hhyxvC1ULTQtjtQIo+4qxs5rOk3Yg7xOP7s3jro5uAFXY/DedtwZpH5o3wHCF2rOReA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783718;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=cphdXzdbYtkLt082CvaTro/ht2JJYbpJTp6cCGS/6Vs=;
-	b=X9suGYUJrHFDw6qltqxc5wLqFTfPl7TUvcBlHjJXDrC1bF9fKouuJ9Lo4z+1pBVcFDx/
-	 AwxUmYoJNQdDkNTdQ6VrjpfXerF3Eg1VsKaFQZVog8ujWTZLb87u76YydipTS/BkoejSs
-	 Ggz5dJTc6a8c689+LZn8zxZV5Gd5Xq55ocl7RJ6B+mqQaQjmRvgAoBdENjizkx3N6jT8T
-	 xjd3xE6E1wVHGzTLaXT1sfwWoDJOWKJbemesWIgEQbwapsfx9hOJRNZ6UZllPY+Gj5omr
-	 rToCGwsRTmIaBDwsbKtYEmojvn/dF5YtjN4ZjymvU72KtuYUG+Q13kiHl3+um02lgvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dV0WaMsl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797783962;
+	b=mAcK8rL/4x+v4aq5PnO0F7d1fkkAniNeYb7ACiaHOlVIKvZlGgWPTm55+a+3R1sUIsib
+	 jJT5n6ntMhBjRCsdJWQPxAiT0FUL1nr6mjCmm78xxqi+G5Aw3mB6EEYXLjLwrDYtT3tO/
+	 jYEcyRNUKZ+skTauIhtgdExW8Ae7NQgZZpyF2UbrzhVOxPPZwf9gBv6muiix5Zmnxn94X
+	 VChTKZmIWD3U/rhRZR3X08ZXYiXMWC75oFF4bmn4GTSW3sQ0YEeQv+4hJnDmkFvmRhouv
+	 2Yc5QK9RMcfk4I0vIzViDTBsV2avQhaR5PjLqjjgwNxnJHoV7jqZbWER4FQKszetUEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783962;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
+	b=1vibhSlJLCc3CyR/jyC7EoSqIR2B7E3Xb7edQ+GJ6/rBrPo/dj3vvMRfAgmhLqh5mVxP
+	 hV+gimW2NteJ66ZOgGj62rRyhaaNbR+C3U4nG80GSGx/pTdoDLf6daXZj+INnR5aaV1jf
+	 XSLeEJSE6GThPX44H+wR33Zm6f151BHvs+NNxZZ7RceWb84JfbRt3MWQSl1lKx8ckPyb5
+	 g1ap2hOWEhzW2JFxR8swFvOKGs1UEtfHowXR/x/eWu6wnBes3v1TNxlEXQK1u0caZqEyD
+	 iwmAh+XoXAkKHMdEnGt2bquLlS7XaM1Uc58Rf/hlCKzqR+YcMAcQC9naFWujmrK3jHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iokpp.de;
+	spf=none smtp.mailfrom=iokpp.de;
+	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=mSLnc5HL;
+	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="I/QAeJxo";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42B97606A31A;
-	Sun, 20 Dec 2026 16:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5F1606A31A;
+	Sun, 20 Dec 2026 16:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iokpp.de
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=iokpp.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dV0WaMsl
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 43F1C1F000D9;
-	Sun, 20 Dec 2026 16:21:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797783717;
-	bh=cphdXzdbYtkLt082CvaTro/ht2JJYbpJTp6cCGS/6Vs=;
-	h=Date:From:To:Cc:Subject;
-	b=dV0WaMslWNl4VpdFhd8q3hdDch9L+M58Ii0FjDi024Q28GnnKuQ3EOvx/vWerRH5u
-	 51fcH6Y2wtnbmhfZTT2IL+ryQGzqpqKlIM572KDYZS8djwxXDmOAJu6WDgsLnB24Bl
-	 jVqB3I1lrkl6iDUzAbOWixBWRoCk4AszlK2MlusRNOMJLdK6rN1d5uPEkmVSdvpooz
-	 6z013SFN2EndWcxQKiSBi6qlO4ibR9/MCkkRFmcgL/D5tqjfw/KvjlPPs+cvWiS/5v
-	 wk3Qow7nCMEK+EG8wfnnRJsRPqBcTBjPreNVRuGBdmKt+BCdVWPy6BEb7/dNOFwnWs
-	 +Mz8NJiTgYVVg==
-Date: Sun, 20 Dec 2026 18:21:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Cc: linux-integrity@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC] Pathwork guidelines for linux-integrity
-Message-ID: <aygAotEWWHdMcfcn@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=mSLnc5HL;
+	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=I/QAeJxo
+ARC-Seal: i=1; a=rsa-sha256; t=1797783941; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=NwTWBsoJrFo0epMGref8+cTHSomLLQH56eADT1uv7oqg4slOedpc+D04mZAOxf+7VG
+    p9CpACb84G1xug2M4CwifotN3HHU3DPlRbyP1tz+aU9zBJDHJmCTgbq8v09mi2Oq4tfZ
+    4r8tTc7oiJZ3pvtpb67Kb/ccB5gwtSSWrIIKM6TihNdUIYUN2Mv16uJoj9NH5DUMhNRa
+    k73e7UxQVYIw1IFz6xeCpYYRHEKYIFoGAgxtdZZ+9EWUlRMP7WMefYCUfWjT0PEsGm77
+    9gzjOyhb08UbD9HWbtotxmFqhj0Fo8SHqu2fl/wejZXCZ60x2mAQXhkmRbIei+5agpM1
+    k2mg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797783941;
+    s=strato-dkim-0002; d=strato.com;
+    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
+    b=Ulm8McPMh+dK55BnhBLaAI8yVpKk98nRwez0ijIpjj55dD55IzBgoU3fhFu/0BsTKT
+    rBEP6J0vH8D2IbVVgTxo1EIQjThzibQdSjgkp+hEPYPw4Amjpx714ehnFy504oaWJX9r
+    fcBXgF/eMvhPFMxHlWC1thynid83AaIaiA31EE1fQpXkfmh1fVrLfiG7Ab9uIG2bQ6ku
+    M8htc6lXQN8A3JHqwOCBrQtNFyCzU5r6g3c20jshnG9Du/G54nYIFro4jxtY9R83i40B
+    721FkesOn+hLs3F6g7mJ8+Y51C2swt6Y6Ri+3jUDhUabU2ruWjcI1FWOeKB7iYM6vi3z
+    6uFg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797783941;
+    s=strato-dkim-0002; d=iokpp.de;
+    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
+    b=mSLnc5HL+LA31qQHrrDnR7UnyxpOY0bQr0sNLRb+IYMUL6rn7zlhdv3Q/Nyob+39x+
+    KOyGs+hjnpxEjXy7EmHH7iKJSgx0vaxdbPzATEKCrGwy8N7maWm5Uyy4keE4bRndsoah
+    n6f2RCprKWVUWooqREjlixdJH/cmlQGToftjOtd82q9NkAwf3RCEQQAECArSNvxuLUWn
+    BlU1wAXr6qL5c0wvCevRKeD42Rq9JyWzTRM2JEkCuUteQSbrHwW9qP0BzTauBCusONA0
+    s0bd024g27/D3XibIHqwdQAn6MnlNp8pvt53KDc5vHBV48Vcmia1+IivYfoZ9kr42uJP
+    thWw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797783941;
+    s=strato-dkim-0003; d=iokpp.de;
+    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
+    b=I/QAeJxosTbayZr9O0jEoDZcXCdRkk+HxdcQkvEw255/G3XvWdfM6qO5AxN9ZglBJE
+    QBOwLK6kNtJgIUt4yrDw==
+X-RZG-AUTH: ":LmkFe0i9dN8c2t4QQyGBB/NDXvjDB6pBSe9tgBDSDt0V0zNriHg+YfT0rGaWpI7m/dq8dRj1+IzZw0hPnsFuaHyDvw2xcw=="
+Received: from p200300c5872607a09f98aef769425499.dip0.t-ipconnect.de
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id z831ad2BKGPenQ6
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Sun, 20 Dec 2026 17:25:40 +0100 (CET)
+Message-ID: <cc8e417fcc301c9c7d8fd507ca3c06ada35dab81.camel@iokpp.de>
+Subject: Re: [PATCH v2] scsi: ufs: core: Clear clki->enabled on clock enable
+ rollback
+From: Bean Huo <beanhuo@iokpp.de>
+To: jiangtianyou189@gmail.com, James.Bottomley@HansenPartnership.com, 
+	mkp@kernel.org
+Cc: beanhuo@micron.com, linux-kernel@vger.kernel.org, stanleyjhu@google.com,
+  linux-scsi@vger.kernel.org, alim.akhtar@samsung.com, bvanassche@acm.org
+Date: Sun, 20 Dec 2026 17:25:39 +0100
+In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
+References: 
+	<20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.44.4-0ubuntu2.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,120 +107,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-I thought I open this up in public because I studied the topic, and
-want to expose what I learned in order to learn more; not as much
-to express any opinion. I just peeked and poked until I ended up
-to an usable mixture of tools.
+The fix looks good to me.
 
-Discarded tools:
-
-- git-pw: Literally even curl provides more ergonomic access to
-  patchwork than this tool. I tried both and curl is across the
-  board more user friendly interface.
-- patchwork-cli: I don't know what this is but it looks broken.
-
-Here's my best practices. Thanks to Konstantin for pointing me out
-to b4's pathwork features. They do help making something reasonable
-out of this mess.
-
-Managing kernel patches with Patchwork
-======================================
-
-b4
---
-
-Starting with v0.15, b4 provides a terminal user interface for browsing
-outstanding patch series, updating patch states, archiving patches and
-tracking series for review.
-
-Unfortunately Debian Trixie ships with a relatively old b4 v0.14.2. A
-newer version with terminal user interface support can be installed
-with::
-
-    pipx install 'b4[tui]'
-
-Configuration
-~~~~~~~~~~~~~
-
-Configure Patchwork integration in ``.git/config``. For example, for
-the linux-usb project::
-
-    [b4]
-        pw-url = https://patchwork.kernel.org/
-        pw-project = linux-usb
-        pw-key = YOUR_API_TOKEN
-
-The API token can be obtained from the Patchwork user profile.
-
-Start the Patchwork terminal user interface with::
-
-    b4 review pw
-
-Automatic state transitions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Automatic Patchwork state transitions are also supported by earlier
-versions of b4.
-
-The following configuration enables automatic state transitions::
-
-    [b4]
-        pw-review-state = under-review
-        pw-accept-state = accepted
-        pw-discard-state = rejected
-
-The configuration maps b4 commands to Patchwork states as follows:
-
-==================  ===============
-Command             Patchwork state
-==================  ===============
-``b4 am``           Under Review
-``b4 shazam``       Under Review
-``b4 ty``           Accepted
-``b4 ty -d``        Rejected
-==================  ===============
-
-Leave ``pw-review-state`` unset if patches are routinely retrieved for
-testing without starting a review.
-
-Patchwork bot
--------------
-
-Kernel.org provides Patchwork bot integration for Git repositories
-hosted on git.kernel.org.
-
-The bot monitors configured branches for newly applied patches and
-updates the corresponding Patchwork entries. It can also notify
-contributors when their patches have been applied.
-
-Integration can be requested by sending an email to
-helpdesk@kernel.org.
-
-When using the Patchwork bot, leave ``pw-accept-state`` unset to defer
-the transition to the Accepted state until the commits have been
-pushed to a monitored branch.
-
-Maintainer workflow
--------------------
-
-#. Browse outstanding patch series with ``b4 review pw``.
-#. Review the patches and update their Patchwork state as appropriate.
-#. Apply the patches with ``b4 shazam``.
-#. Push the commits to a branch monitored by the Patchwork bot.
-#. Let the Patchwork bot mark the corresponding patches as accepted
-   and notify the contributors.
-
-References
-----------
-
-* `b4 configuration
-  <https://b4.docs.kernel.org/en/latest/config.html>`_
-* `b4 review
-  <https://b4.docs.kernel.org/en/latest/reviewer/getting-started.html>`_
-* `Requesting Patchwork integration
-  <https://korg.docs.kernel.org/patchwork/index.html>`_
-* `Git Patchwork Bot
-  <https://korg.docs.kernel.org/patchwork/pwbot.html>`_
+Reviewed-by: Bean Huo <beanhuo@micron.com>
