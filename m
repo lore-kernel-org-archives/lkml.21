@@ -1,112 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795484;
-	b=To3RfjHKUxZhQQZkwSby/jafOZige9TAnCG0sovc4psSmLha1D3CWAtqNdRV0+JIhsbs
-	 /5PdXsT0sPnAaVzNJBinaIpwbHDw83rMrAOCz9xj/5vmhO86SIrO7hz0BPmjApE67WIwC
-	 oA3AyEP1dqdh6m2iCDahehYUakbi5yhZ5yZ2SyiZ3CEa8zEWiTi8ZL9sLlRnGZ9+lDWD8
-	 G2dYrIpSS4PmS2nOKwY3hhrBEWNK7XEUpZnokTvUR7gjLrRILsnxhTXowtNCcbPAAKa4D
-	 MJv9QQW7VL+OM8ygPueR1MGiHQlvh2WJNAdMFob73ccAceVJGbm7WyQV/Q4fqrIvokA==
+	t=1797795513;
+	b=dHts26xcT9aI+LA4euSVelb5V158k4HPW3c7CTtFThJxeuvZTyf6p016WKeyO8PlIMC+
+	 FUNbAQwcENwPANM1R+jhiO5SHuZ49sVJHRn3LfLjke/ewxtKU+IYANx81UtgZXf8/DK/9
+	 ibbb0QYi5tec5SSscE4f3GlOlWojvx1WoTHHtIdOgubNF3dZgj2ZPpbKSCK58mobUzNZT
+	 aTm+J4m511Yoe/5wnS00OvnRCiSL8mu/gpORtfIck0XmlzxRKDz+XUTfRj7Mk2XGps0TJ
+	 NBBvz6/Wvui2o4aZFoAQaCsSHDacYZ37x3UKbzlqXCqycbBR7rhsM7zvetrWnwpbclw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BgPf7jT7vHlcn0jwknz5MdpVVcvzD2/7JE8vGgAOuOc=;
-	b=x5WtRgMMqVQN4VR/2AUYiXkXxmS8v+FpvH55z2dbUtxUxo939lKiyolEu3nY6mesjzt+
-	 aezZqu+7BGUTcjSvPdFt6jOJ1AJx6zNqoo3PwYcKTHWFPlYXhInIf91LPAAGWA73KKEjp
-	 GiFTq65Gb+vfixLrn5gfZTeHb0hblVQlu7wO0HzPNzo1Bhg1hr/EkU6Be9/XG/hPWL8kS
-	 xseBh2Lmto+sseds8kV/EKSbCCfmBFHgMdEHsnlEGIb8xqnPm+SQQHAtuckS+4m/jPIZs
-	 JZ0IM5gHEorHKJ7nvsQROjkXmRNIWyucX1hQrQTVIVHdhGlBX6KKiD8Pedo1LaQmSCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795513;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=tK5o5rYY06vevYyRntCYJufP9nnJ7r2eWefjhCtI008=;
+	b=DslCnwPtudXP/gFihxhxzteyMtkm3BTTHhuqNr9omj5QH8qBbGze+OW79IuyP51z+CaJ
+	 8UgGOIEUr4pqMJgYVApA0ryZDh39TvhcOGvXh642BreNTh6fUza0g1oqXBAZetNSBD6Md
+	 a6GwHxTfdhQtt7xKoU31M3h0hd7XSuPlGNo6lSp3jvU5xxjNSBFcwXbNPVdM/+tYqMwCc
+	 kqGn3jNCvMV5ts+gAcdj0yY5+QOq0+elUgRuNW91InKnXlAy5OJpuXFz3c91Y8+0nMLrL
+	 IJp2BQ6Zyd5ysY0y17YQbZAqcXXb8LhR5J/TK+RrWjZYCT/7bpGtW0FjVFu9apVejGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0AInnaG0;
-	arc=none smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=benboeckel.net;
+	spf=pass smtp.mailfrom=benboeckel.net;
+	dkim=pass header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=iAJdRebO;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PLeXQhZN;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E02606A33A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E02606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA1606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FA1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=benboeckel.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benboeckel.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0AInnaG0
-Received: by mail-yx2-f10.google.com with SMTP id 956f58d0204a3-681e15ad12fso319350d50.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:38:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795482; x=1798400282; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BgPf7jT7vHlcn0jwknz5MdpVVcvzD2/7JE8vGgAOuOc=;
-        b=0AInnaG0bNCRbOuad+3m7ReX27IjH91GtE84W1xLJjs3mF4eJDG1/7cTWkQCh72Kev
-         gOBkS2YYOkJXkMc89hSqMLrhBWlk+kxSYK+LDQb4GIDn8jL2/z6KysSejPBNbBUjZTnk
-         bdKE/OEX96kZPrBYbKRGwsNdyK4gimrTtmhy6qGd/LPFcDXyDus6/zpFzz+obsOMF2no
-         2ZazOGEZArHzyxD8pqZMnaqOQQGFXUGY7o+YeHtmgUpN9VjWZ6wT12ZQQFO2wEIPkiOM
-         VXa9X/PpkpY/s0cAxAbkV6c82Wp2PdY8Ldphr2BlymauraR1/3zfqlBNEW3ecdsJgD1n
-         fIFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795482; x=1798400282;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BgPf7jT7vHlcn0jwknz5MdpVVcvzD2/7JE8vGgAOuOc=;
-        b=IUMRZ2x6/1BCqxVS4+cn1198ThVaLyBTiogECW/n4CXliw8CQipfkwn5NscIJSJ6wI
-         hsbR3tM1rNnbVEX4uBjhd9TdGhgCRS41yY1VO8QxMM5nHQWZcDw7IaCcqNmAJsA/m48e
-         57cMEVx3WNDoDg289f4AmQjppEUy0890n/9K2+O7Q/xUkju0a238z0jn5xEHgkRsUuLl
-         X63LMiNDd9CpioS9dkL4TeG5dyWrEjmjCTJvNPYX8Q9X23rxzqshLcf5vP0vC7DaKo+3
-         ReZqz7nvnOMGXJHFiFPuh7OlGOc8SFHrmAxnS59yyEe9fuHk2ZKNU25gsUu0VwpBvr4f
-         rhDg==
-X-Forwarded-Encrypted: i=1; AL+hErEGnkEdtv8VDrLPrCj6kfEr2fhmZ0BGAXYlM/Y6tGe5CI3RYRpPKmbFIjE01BVzrqwvGlagYCcCzb/5I/c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhrCZhYFXbkuGheThxhyzbrbbIbTsXvkUeq4kqFopZEGc0CGXO
-	JlwiWZEFI6LVR7bZcDJdssOHdVqDer++5Lqyt2lgcJBcePWajESJS7U=
-X-Gm-Gg: AZFdTZdq60KJImxhHvwSEaRUjaWzIQQACXrpccg++9+zfFfhRS9BDxjv3MgOh4ELI9z
-	0RiwzOpxN2zt9dJUrGom9vf4aYdBPDtADaRkcF9ObLGGBgsSPZHaeQ2h2yE2P8lTkLskwDt4b92
-	bmUm4oXP+RgAu1OslhNI78syhG5UA6utzUtydbQUwE8tp2SRR9QeWI2CPtmo4qoatG1l8LmK+0R
-	veqnuZaUHg/LhrQy4HdsJRgddz5JmBmHhyIEcX4edn+z+KVa7BACCxUmMYDPh9hjgFMykOoZjj5
-	+6rypim/zg5z6/rdQ3Tl98ZOHa1KTLJSqD9P2FOQhZjflLyhPcHi6giJHHRb6r5M2AuXhAI6zzm
-	Es9VCF3Sbi4E6MMDjeu1qQ+ji4XUgCPOxkFVw/+DxF/gYX5vVtTKpxUjf+E3M14uD52pMv0mXfv
-	TR2EML+E7guwlfGR0JJtoE6bYHeqcLd0XmQ9VOvoyIE0GcIF7vfqqQ/3WNMzcnl809EpappNofI
-	pvB1o23/xkqrXCfeEH5wc1a2h7Mq01gx27Es1Ys7wasONqlxL7Pr4q++mt4VLeTpki7Og1iYKQ3
-	8W5EaK28Nx77c7ZiBHO0ff1ry2Y7L5W8Lx4JifUNtDwdb/YjBmbsjS8ojuGfTYJsN8HLLDRrT6D
-	TMoep6wNAqoSCcR5d9Q==
-X-Received: by 2002:a05:690e:168e:b0:680:be1f:ec8b with SMTP id 956f58d0204a3-681d9de1479mr1655114d50.25.1797795482181;
-        Sun, 20 Dec 2026 11:38:02 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:38:01 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: sj@kernel.org,
-	akpm@linux-foundation.org,
-	dave@stgolabs.net
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	gourry@gourry.net,
-	rientjes@google.com,
-	weixugc@google.com,
-	corbet@lwn.net,
-	bijan311@gmail.com,
-	ajayjoshi@micron.com,
-	honggyu.kim@sk.com,
-	yunjeong.mun@sk.com,
-	akinobu.mita@gmail.com,
-	lianux.mm@gmail.com,
-	kunwu.chan@gmail.com,
-	jic23@kernel.org,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [RFC PATCH v6 9/9] Docs/mm/damon: describe perf sampling in the usage guide
-Date: Sun, 20 Dec 2026 11:37:33 -0800
-Message-ID: <20261220193733.65292-10-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220193733.65292-1-ravis.opensrc@gmail.com>
-References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
- <20261220193733.65292-1-ravis.opensrc@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=iAJdRebO;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PLeXQhZN
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.stl.internal (Postfix) with ESMTP id 1CB771D0024F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:38:32 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Sun, 20 Dec 2026 14:38:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:reply-to:subject:subject:to
+	:to; s=fm3; t=1797795510; x=1797881910; bh=tK5o5rYY06vevYyRntCYJ
+	ufP9nnJ7r2eWefjhCtI008=; b=iAJdRebO2vLMH9gDyp3muX86yn7tAw9D992on
+	O7aTmj9FGUAVUDXyO9QUTC/Y+9kiA2kO5WBwHSg0UmfcVcWvs1x3WE7SqNPGKX3P
+	teux06Xl1mSGP/jGCwo4O0lVzfISKcASvSAgYVbEPglYhg+sqcF+ZRA/2PekUZgs
+	jHLbjE/n8+UTrRZmnmHONI7UO253Uf1B+z8y268RgXc80aZI349/X9zp6b0ABuAc
+	JKK1V/R0ZG0orta+xWTv+FR72gstfw1BhyfcVzh0JeH3tOUGVtP1fvK6lhfslA37
+	mjlCm+Yprh0/0KMQLJoD6AYgc1qiERHo2jgJ63WyDbsRMBEPA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797795510; x=
+	1797881910; bh=tK5o5rYY06vevYyRntCYJufP9nnJ7r2eWefjhCtI008=; b=P
+	LeXQhZNlMQSPzZVhEofJEcYG1uMuQczdnJyCBn/tjfb+Dl+OpI1siNjlMoEZ/XCK
+	fnalLBcqXdgs8MbVPRkj2zrbx2QJaVr8hGsiU6kpAw/0yaFxU0mAonPxfK1u00E+
+	fGz1/K+qhMvbqYxy1/SdcZ3YV2vaS+6WmP+A54iOFCvc9rgXKqZO0+BH+yEPwNPI
+	SY30vwumwxEhN4DYXWyj20DSnaPQpsXyL3ZjKCNnGS9XbuPLy6w84LD49QqS+Z9J
+	qy6IdRY7CRbaLq9d7df9sYPlxzxByYgqMrsqxjpOVMk5uFalpy7UDLggYlPO0yzz
+	te49kn2HBMZSpYjbKVsNw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=benboeckel.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797795510; d=benboeckel.net;
+	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:DDpC5y6wdDxyUDRKcjekw1mjzY8lQTXDWPc/2pJgZLI3+0B
+	Op8pB6zZIJndiSjfiJEs3t1QiJz437mTiojthPsnikn+WOoSeU73AtYfKNaJkN1u
+	B5p+GXRWYBFGaHk95SVjqav9bmNYaGpHvKTdPJ4vJ79F6z8oLKzDfd1nNAysfjL4
+	FKP93JGUluM8wRaTYdafZZ0LIiwKNHg+g7xNgNkVNhCzEwJuzj7eWHDFBL56VL7U
+	2aeqtVcjMDa2XHf22V80E5Cnu6q09TiSr8fnwD5eDlc7s8sbflZrlWl5vCl/PLY1
+	2aF+7QUOAvUrqhE/rdeWb/O6iSdJos6jW+aZnBw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=15;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,reply-to,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:nnx/clh64pSwtylFRe6x+k93ApoifWFOhGuHN1J1IjY=:v0g5oZeDl+mAjcV461suW2PGq0XGa3MHGqhkMybf9HI=;
+X-ME-Sender: <xms:tS4oazowOO-nzsfU-eMsNB1Yyr63uynQyti0A6TxmL-O4NhKiJcpHA>
+    <xme:tS4oa-FaWincTiTe1fg_4iQZZHVfn8zaDKSdMCWydXYuzfiLvTPUaYaPuNPRTl-93
+    9osw2ELH2bgXju7S2uTTb41QhKTJBhEU1t0xAiKqsZKOPzDBRnDbS-1>
+X-ME-Received: <xmr:tS4oaw7UkXfpYsll0aTQKiwgXLd3dxN3isXAJgqYnLPW1nmeQx_iIgXDXZD7tm0CfbRxYYBeAwPlBtfv533VTtW17FN_aTKn>
+X-ME-Proxy-Cause: dmFkZTGOguSh6wScOPCVslwhsQ19Iq8kzKWvUlTk4HEn582Etfucz4yxh5lspL8KDU3bPr
+    44fu3kdCUg5YiidHaUhbxFuoukCLzpdlsPGtZ90oYBnOZEpL1/ZAqgAUjcR3Ggr0bedVlQ
+    WgnJVhZwttEJrqx4FQhH2997IRlERKItWQt/SR6bYhJdr/pYnH9xlZ+A8T38L4WxlX2QQw
+    wH9g6uGLzsLjQRn9FInT7DVrKGnb0XxWsxa4A+fFaeGQxwysEJ+2nicG29FLMkwTXtL4tP
+    7XuCcz6i3EFMihLgcxUmrgSaFM2T5+1dzWq3ennxc5eXyMyZZ5+4Sqi1Xr1U5uihS+YmGR
+    Z26f1D2VzR/a8r5k/NSChF0nNvwoxE9x6dN/AQjW5O0jRVrG8QPkYNulra/Y3z1v6Lo8C3
+    HJ+jRbQ4CPMaScUOMms79cBA9fH7jtWNR+hpAArAu1HBJEqWE+Y/X4MfrnW186TbdkLo5U
+    KBvCq3xI9YfBAwQEYXmaC9DD36f8zDEvbZsV1lhnALs36jgjWgddNZEvAHlgRHSL/H0VBj
+    xJaudkUpFmgR2Txp+noKq/pjSbsduZSeVzKiLbIzWWNgLHFx8pJYSYqBTx2zG2y7xEFyO+
+    6uuVyj/LzLxESWrSuFj5aB+cYI7MCcvduXgxokqCJ7dcnoBMLVpuUEeehjNg
+X-ME-Proxy: <xmx:tS4oa-fETwbxWiqe5c-Sn9NJULf7CW_JI_8JvdaVPLGXkkIqezIbUw>
+    <xmx:tS4oaz6ZeKUe41IGtqQU887IVDZAqYytIBL2fRZu6F6K1bjTsa5WyQ>
+    <xmx:tS4oa7_0owdeNlPHM-yadGF8LHr5ZJ8qem3st05LQ-OnfeI_bCe9gg>
+    <xmx:tS4oa1Gn5Cy8H-1SOOJNZHfb3ZYVHEbp_kTQUV9QCt0ktSZRLqsnTQ>
+    <xmx:ti4oa6tBYhRU0skc34pR-wOe-n7whNFnHSgyNBe09fWLMS6GV1P0UaGL>
+Feedback-ID: iffc1478b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 14:38:29 -0500 (EST)
+Date: Sun, 20 Dec 2026 14:38:26 -0500
+From: Ben Boeckel <me@benboeckel.net>
+To: Hans de Goede <hansg@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Edvinas =?utf-8?Q?=C5=A0ulcas?= <edvinas.sulcas@gmail.com>,
+	Pierre PINON <pierre@pinon1.fr>,
+	Jason Chen <jason.z.chen@intel.com>, Jimmy Su <jimmy.su@intel.com>,
+	linux-media@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] media: i2c: ov08x40: Do not expose the broken
+ 1928x1088 binned mode
+Message-ID: <aygusuAy0WV0hdRU@rotor.lan>
+Reply-To: list.lkml.media@me.benboeckel.net
+References: <c09eb409-a7df-4d9e-8a18-944382a6cf0f@pinon1.fr>
+ <20261017132953.45183-1-edvinas.sulcas@gmail.com>
+ <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
+ <25a83b1f-e615-4dcf-bcf0-4e49e3d00e6b@kernel.org>
+ <ayJnuFwzu5ndJk0Y@kekkonen.localdomain>
+ <8f1fdb6c-d557-41a8-8421-8c58f630ee0d@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,369 +137,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <8f1fdb6c-d557-41a8-8421-8c58f630ee0d@kernel.org>
+User-Agent: Mutt/2.4.3+94 (92af99c1) (2026-12-18)
 
-Add a Physical address sampling section to
-the DAMON usage guide, under report producers.
+On Wed, Dec 16, 2026 at 19:14:59 +0100, Hans de Goede wrote:
+> Right, so my plan has slightly changed since writing this email and
+> my new plan is to give the affected sensor drivers a new "binned_modes"
+> module parameter which controls the available of binned-modes and
+> default that to 0 on x86 and 1 (no-op) elsewhere.
+> 
+> This way the behavior can be overridden if necessary.
 
-A minor-fault example shows how to configure
-and arm a hw_sample producer. It then shows
-how a probe matches only that producer's reports
-by setting filter_producer_id to its producer_id.
+This sounds reasonable to me.
 
-Setting filter_producer_id to zero matches
-reports from all producers of the selected
-report type. Setting it to a specific
-producer_id matches only that producer. One
-filter holds one producer_id, but two matching,
-allow filters in one probe match reports from
-either producer; separate probes match their
-producers independently.
+> > My suspicion is the CVS/CVF might require a fixed image size, depending on
+> > the camera sensor attached.
+> > 
+> > The ipu-bridge could create a dummy-CVS device that still sits on the
+> > pipeline, and after all I think it's worth having it: it very much affects
+> > how the pipeline works (or rather doesn't)...
+> > 
+> > I wrote a few patches to restrict the size on CVS (the exact limitations
+> > are a bit murky to me so I just have a size a little bigger than what the
+> > binned mode of ov08x40 has) and libcamera already works with that. If we
+> > need to, we can make it specific to the sensor / CVS implementation.
+> 
+> That sounds good to me but we really need to get this fixed sooner rather
+> than later.
+> 
+> I can make some time to review a patch-series for this, it would really
+> be good to get something -next for this soon after 7.5-rc1 is released.
+> 
+> So if you want this fixed this way it would be good if you can submit
+> a v1 series for this soon.
 
-The section also covers device PMUs,
-statistics, configuration ordering and
-arm-time validation. It explains drain
-latency, report timestamps and sample drops.
+I can test patches on Dell Pro 13 Premium PA13250 (I'm the author of
+rhbz#2377621). I could also ask an agent to spin something out, but I
+suspect I'm better suited to testing in this case (though I may take a
+stab at it if enough time passes).
 
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
- .../ABI/testing/sysfs-kernel-mm-damon         |   3 +-
- Documentation/admin-guide/mm/damon/usage.rst  | 259 +++++++++++++++++-
- Documentation/mm/damon/design.rst             |   4 +-
- 3 files changed, 259 insertions(+), 7 deletions(-)
+My current dance to get things to work:
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-mm-damon b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-index c1cb14754860..ccbc90228e64 100644
---- a/Documentation/ABI/testing/sysfs-kernel-mm-damon
-+++ b/Documentation/ABI/testing/sysfs-kernel-mm-damon
-@@ -843,7 +843,8 @@ Description:	Perf event attributes staged for an 'hw_sample' report
- 		with type hardware (0) or hw_cache (3), config[63:32] is
- 		the PMU type ID (see
- 		/sys/bus/event_source/devices/<pmu>/type) and config[31:0]
--		is the event ID; PMU type 0 means raw.  Alternatively,
-+		is the event encoding (for hw_cache, the
-+		cache/op/result encoding); PMU type 0 means raw.  Alternatively,
- 		stage the PMU type ID directly in type.  config1 and
- 		config2 are passed to perf unchecked.
- 
-diff --git a/Documentation/admin-guide/mm/damon/usage.rst b/Documentation/admin-guide/mm/damon/usage.rst
-index 2f519f1f78d1..3258139dc1a9 100644
---- a/Documentation/admin-guide/mm/damon/usage.rst
-+++ b/Documentation/admin-guide/mm/damon/usage.rst
-@@ -81,7 +81,7 @@ comma (",").
-     │ │ │ │ │ │ │ │ │ 0/prep_action
-     │ │ │ │ │ │ │ │ │ ...
-     │ │ │ │ │ │ │ │ filters/nr_filters
--    │ │ │ │ │ │ │ │ │ 0/type,matching,allow,path,min,max,filter_report_type
-+    │ │ │ │ │ │ │ │ │ 0/type,matching,allow,path,min,max,filter_report_type,filter_producer_id
-     │ │ │ │ │ │ │ │ │ ...
-     │ │ │ │ │ │ │ ...
-     │ │ │ │ │ :ref:`targets <sysfs_targets>`/nr_targets
-@@ -123,7 +123,9 @@ comma (",").
-     │ │ ...
-     │ reports/
-     │ │ :ref:`producers <damon_usage_sysfs_reports_producers>`/nr_producers
--    │ │ │ 0/report_type,producer_state,addr_start,addr_end
-+    │ │ │ 0/report_type,producer_id,producer_state,addr_start,addr_end
-+    │ │ │ │ perf_event/type,config,...
-+    │ │ │ │ │ stats/submit_ok,no_addr,...
-     │ │ │ ...
- 
- .. _sysfs_root:
-@@ -364,6 +366,26 @@ When the filter ``type`` is ``report_made``, the :ref:`report
- <damon_design_attr_reporting>` type for the filtering should also be specified
- by writing the type name to ``filter_report_type`` file.
- 
-+``filter_producer_id`` also controls which producers' reports the
-+filter matches. Setting it to zero matches reports from all producers
-+of the selected report type. Setting it to a specific ``producer_id``
-+matches only that producer's reports. Committing a ``report_made``
-+filter without setting ``filter_report_type`` fails with ``-EINVAL``
-+instead of silently never matching.
-+
-+The staged ``filter_report_type`` / ``filter_producer_id`` pair is
-+not evaluated until the context is committed, so an actor that
-+writes both files and then commits (or turns the kdamond on)
-+applies the pair together. A commit by another actor between the
-+two writes applies the intermediate pair, so coordinate multi-file
-+updates with anyone who can commit the context.
-+
-+One filter holds one ``producer_id``, but two matching, ``allow``
-+filters in one probe match reports from either producer. Separate
-+probes match their producers independently. A probe records at most
-+one hit for a region in each check, even if several reports or
-+filters match.
-+
- .. _sysfs_targets:
- 
- contexts/<N>/targets/
-@@ -794,7 +816,7 @@ an integer ``N`` to the file creates the number of directories named ``0`` to
- ``N-1``.  Each number-named directory is for configuring each report producer
- and called "producer directory".
- 
--reports/producers/<N>/
-+reports/producers/<P>/
- ----------------------
- 
- Files below exist in each producer directory.
-@@ -808,7 +830,8 @@ the last successfully written input.  Refer to the :ref:`design document
- shows ``on`` or ``off`` if the producer is enabled or disabled, respectively.
- Users can write below keywords for the producer to the file.
- 
--- ``on``: Enable the producer.
-+- ``on``: Enable the producer. An already enabled ``hw_sample`` producer
-+  returns ``-EBUSY``; repeating ``on`` for ``user_report`` succeeds.
- - ``off``: Disable the producer.
- - ``submit``: Generate and submit a new ``user_report`` type report, if
-   ``report_type`` is ``user_report``, and the producer is enabled.
-@@ -818,7 +841,233 @@ type.  Those set the address range of memory to manually report .  Users can
- set the start and end address of the address range by writing the addresses to
- the files.  Note that it is open-end range (``[addr_start,addr_end)``) and
- therefore the end address is exclusive.  Reading the files shows the last
--successfully written input.
-+successfully written input. Reads and writes are serialized with
-+submission and can return ``-EBUSY`` on lock contention. The two address
-+files are updated separately; users must coordinate multi-file updates with
-+submitters to avoid reporting an intermediate range.
-+
-+Physical address sampling
-+~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+With ``CONFIG_DAMON_PERF_SOURCE``, a producer of type ``hw_sample``
-+can supply page ranges to physical-address monitoring probes.
-+
-+Perf can supply a physical address directly. It can also translate
-+a sampled address. Samples without a usable physical address
-+increment ``perf_event/stats/no_addr``.
-+
-+``hw_sample`` names the report type. It does not necessarily mean
-+a hardware event. The example below uses a software event.
-+
-+On a fresh setup, sample every 1009 minor page faults on each
-+covered CPU. ``single_instance`` defaults to 0, so this is
-+per-CPU mode and the period applies to each CPU's counter.
-+Run the example as root with ``set -e`` so a failed write
-+stops it: ``/proc/iomem`` addresses are zeroed for other
-+users. Set ``ram_end`` first, to the end of the physical
-+address range to monitor, for example the end of the last
-+System RAM range in ``/proc/iomem`` plus one::
-+
-+    set -e
-+    ram_end=$(awk '/System RAM/ {split($1, a, "-"); end=a[2]} \
-+        END {print "0x" end}' /proc/iomem)
-+    ram_end=$((ram_end + 1))
-+    [ "$ram_end" -gt 1 ] || { echo "run as root"; exit 1; }
-+    cd /sys/kernel/mm/damon/admin/reports/producers
-+    echo 1 > nr_producers
-+    cd 0
-+    echo hw_sample > report_type
-+    echo software > perf_event/type
-+    echo minor-faults > perf_event/config
-+    echo 1009 > perf_event/sample_period_events
-+    echo on > producer_state
-+    producer_id=$(cat producer_id)
-+    [ -n "$producer_id" ]
-+
-+Read ``perf_event/stats/submit_ok`` to count accepted samples.
-+Write ``off`` to ``producer_state`` before changing the
-+configuration.
-+
-+A physical-address probe matches these reports through a
-+``report_made`` filter. Continuing the fresh setup, create a
-+physical-address context with one target region, one probe
-+and one filter, point the filter at only this producer's
-+reports, and turn the kdamond on. Region addresses are
-+physical byte addresses (``addr_unit`` defaults to 1)::
-+
-+    cd /sys/kernel/mm/damon/admin
-+    echo 1 > kdamonds/nr_kdamonds
-+    echo 1 > kdamonds/0/contexts/nr_contexts
-+    echo paddr > kdamonds/0/contexts/0/operations
-+    echo 25000 > kdamonds/0/contexts/0/monitoring_attrs/intervals/sample_us
-+    targets=kdamonds/0/contexts/0/targets
-+    echo 1 > $targets/nr_targets
-+    echo 1 > $targets/0/regions/nr_regions
-+    echo 0 > $targets/0/regions/0/start
-+    echo $ram_end > $targets/0/regions/0/end
-+    probes=kdamonds/0/contexts/0/monitoring_attrs/probes
-+    echo 1 > $probes/nr_probes
-+    echo 1 > $probes/0/weight
-+    echo 1 > $probes/0/filters/nr_filters
-+    echo report_made > $probes/0/filters/0/type
-+    echo Y > $probes/0/filters/0/matching
-+    echo Y > $probes/0/filters/0/allow
-+    echo hw_sample > $probes/0/filters/0/filter_report_type
-+    echo $producer_id > $probes/0/filters/0/filter_producer_id
-+    echo on > kdamonds/0/state
-+
-+The probe then counts matching regions in its weighted
-+hits sum, which schemes can consume through a
-+``probe_hits_wsum`` filter. Accepted samples are visible
-+in ``reports/producers/0/perf_event/stats/submit_ok``
-+and armed perf events in ``.../stats/cpus_armed``. To clean
-+up, turn the kdamond and then the producer off::
-+
-+    echo off > kdamonds/0/state
-+    echo off > reports/producers/0/producer_state
-+
-+Reports from other producers are ignored by that probe; they
-+are not dropped from the report queue.
-+
-+The ``perf_event/type`` file accepts ``software``, ``hardware``,
-+``raw``, or a numeric perf event type. Set ``type`` before
-+``config``; names are interpreted using the currently staged
-+type, changing ``type`` does not reset other fields, and reads
-+return supported names or decimal values.
-+
-+For a device PMU, read its type from
-+``/sys/bus/event_source/devices/<pmu>/type``. For software
-+events, ``config`` accepts ``page-faults``, ``minor-faults``,
-+and ``major-faults``.
-+
-+Other events take numeric encodings in ``config``, ``config1``,
-+and ``config2``. The encodings come from the selected PMU's
-+format. Sampling requires an event that supplies an address
-+and supports overflow interrupts.
-+
-+``sample_period_events`` counts occurrences of the selected
-+event. Alternatively, set ``freq`` to 1 and ``sample_freq`` to
-+the requested frequency in samples per second.
-+
-+Per-CPU events cover the supported online CPUs. At arm
-+time, CPUs rejecting the event with ``-ENOENT``, ``-ENODEV``,
-+``-EINVAL`` or ``-EOPNOTSUPP``, including scoped or
-+redirected events, are skipped, so coverage can be partial;
-+any other error aborts arming. Arming succeeds only if at
-+least one CPU accepts the event; otherwise it fails with
-+the rejection error. An event is opened when
-+a supported CPU comes online and released when it goes
-+offline, so coverage follows CPU hotplug without re-arming.
-+Reopening uses the credentials of the arming write, so the
-+hotplug caller needs no perf permission. If perf policy
-+has tightened since arming, a reopen can fail and that CPU
-+stays uncovered; ``cpus_armed`` shows the number of
-+armed perf events.
-+
-+Set ``single_instance`` to 1 to open one event on a supported
-+CPU for a system-wide PMU. This is not validated: setting it
-+for an ordinary per-CPU event covers only that one CPU, as
-+``cpus_armed`` shows. Use it only for scoped, system-wide
-+events. If that CPU goes offline, the event follows
-+perf/PMU migration where the PMU supports it.
-+Where it does not, sampling stops and no event is reopened
-+when a CPU comes online. The producer stays armed with
-+``cpus_armed`` reading 0, so check that statistic and
-+disarm and re-arm the producer to restore sampling.
-+
-+Writing ``nr_producers`` recreates every producer directory,
-+including when growing the count. Staged configuration is
-+discarded and recreated directories get new ``producer_id``
-+values. The write returns ``-EBUSY`` while a hardware sample
-+producer is armed, so disarm producers before resizing. If
-+directory creation fails after the old directories are
-+removed, all producer directories are removed and
-+nr_producers reads 0. Retry the write to
-+recreate them.
-+
-+Arming requires a period of at least 1000 and less than
-+2^63, or ``freq=1`` with a nonzero ``sample_freq`` no greater
-+than ``/proc/sys/kernel/perf_event_max_sample_rate``. Boolean
-+fields accept 0 or 1 at arm time and ``precise_ip`` 0 through
-+3; PMU and perf restrictions also fail at arm time. Arming
-+errors include ``-EINVAL`` for an invalid combination,
-+``-EPERM``/``-EACCES`` for perf permission, ``-ENOENT`` for an
-+unknown or filter-rejected PMU, ``-ENODEV``,
-+``-EOPNOTSUPP`` for an unsupported PMU
-+(including software non-fault, trace, AUX and breakpoint
-+events) or
-+disabled ``CONFIG_DAMON_PERF_SOURCE``, ``-ENOMEM``, ``-EBUSY``
-+for an already enabled producer or exclusive event, and other
-+perf/PMU errors passed through unchanged. The ABI document
-+lists which errors skip a CPU and which abort arming.
-+
-+Staging writes reject unknown names, values outside the field
-+width, and writes while the producer is on; lock contention
-+returns ``-EBUSY``. All staged fields default to zero, except
-+``type`` zero reads back as ``hardware``. Config names use the
-+type staged at read time as well as write time.
-+``wakeup_events`` is passed to perf, with zero becoming
-+one. It can affect PMU behavior, but does not set the drain
-+cadence described below.
-+
-+Statistics describe the current armed instance: disarming
-+discards them, reads while off return zero, and cumulative
-+counts and high-water marks restart for each arm.
-+
-+Samples reach probes through per-CPU rings and delayed
-+drain work:
-+
-+- Overflow handlers queue addresses in 4096-entry per-CPU
-+  rings.
-+- Drain work submits them to the report queue, rescheduled
-+  20 ms after each drain.
-+- Report timestamps use drain time, not access time.
-+
-+Probe matching follows submission time:
-+
-+- A ``report_made`` filter matches for about one sample
-+  interval after submission.
-+- Checks before drain miss the sample; later checks in
-+  the window can count it.
-+- The window is jiffies-quantized, so one batch can match
-+  consecutive checks.
-+
-+Interval changes also affect probe scoring:
-+
-+- Changing ``sample_us`` rescales ``probe_hits_wsum``
-+  approximately.
-+- Intervals tuning does not use probe hits, so it can
-+  move ``sample_us`` independently.
-+
-+The rings and the report queue drop samples independently:
-+
-+- A full per-CPU ring increments ``ring_dropped``. A nested
-+  overflow while the ring writer is busy does the same.
-+- A report that loses the report queue lock increments
-+  ``submit_busy`` and is discarded.
-+- The 1000-entry report queue overwrites its oldest
-+  reports. At high sample rates, a report can therefore be
-+  evicted before any probe reads it. No statistic counts
-+  queue evictions; ``submit_ok`` counts submissions, not
-+  reports still present when a probe checks.
-+
-+Drain batches submit in CPU order, so when a batch
-+exceeds the queue size, the earliest CPUs' reports are
-+overwritten first; a busy producer can likewise evict
-+another producer's reports. Each ring alone can hold
-+4095 addresses, over four times the queue size, so one
-+busy CPU can evict every other CPU's reports. A report
-+is evicted once 1000 newer reports are submitted, while
-+a probe check can lag its submission by up to about one
-+``sample_us`` window. Compare ``submit_ok`` with probe
-+hits before treating missing matches as missing
-+accesses.
-+
-+Other counters are ``submit_inval`` for other submission
-+errors and ``no_addr`` for samples without a usable physical
-+address. ``ring_hwm_max`` is the peak ring occupancy, at most 4095.
-+``cpus_armed`` counts attached events in inactive or
-+active state.
- 
- .. _tracepoint:
- 
-diff --git a/Documentation/mm/damon/design.rst b/Documentation/mm/damon/design.rst
-index cce27576ecc7..ba46e3a4dda7 100644
---- a/Documentation/mm/damon/design.rst
-+++ b/Documentation/mm/damon/design.rst
-@@ -384,7 +384,9 @@ supported filter types.  Currently below filter types are supported.
-   of a given size range.
- - ``active``: Same as that for DAMOS filters.
- - ``report_made``: Matches if a :ref:`report <damon_design_attr_reporting>` for
--  the memory is made in last sampling interval.
-+  the memory is made in last sampling interval.  Only physical address
-+  operations evaluate this filter; the sysfs interface rejects committing
-+  it under other operations with ``-EINVAL``.
- 
- If such probes are registered, DAMON executes the probes for each region's
- sampling memory when it does the access :ref:`sampling
+- a static page which has a fixed-resolution request
+- request access from that page
+- turn it off (it only gets black pixels)
+- start `qcam` and exit it
+- enable the camera on the static page (it now gets pixels) (*)
+- enable the camera in Meet (it just gets white pixels otherwise; the
+  agent traced it to asking for one of these bugged modes)
+- as long as the static page remains open, previews in permission
+  requests and visuals in the main Meet "application" work
+
+(*) The need for the enable/disable/qcam dance likely needs a separate
+investigation, but one bug at a time here…
+
+Thanks,
+
+--Ben
