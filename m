@@ -1,110 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793203;
-	b=2ULIKKJ4/k7no2GNy3aGXF1YJl2gTHU5GKvckK2NguSaE4HCuFvQJ/Lr+qWjV5c6n4fp
-	 0jrYOHF3MbbYKFYyScv+VpopkpXkmG3o7UvGiTD60YHZwr9k8Jz6I4ncBM6qGe43AzRgg
-	 EDESwGkUd5SVUoiSbBe74GQE44k8ZiDWsapa3AwavwpovvqcCyP9AT9dKT8y7ysmObQwf
-	 8AMGiISGFYk0rSi6GJCCXOQMeB4nKOF5L+7NN5XCMRFb3b1NwKkFW1BnjpT9LEFbAz+AP
-	 c0mMjTitj/81JmVWQSuE0t5uo3MZdsMbMj5q3EciDyLmzirjwcvorkQHt3p5uK/Deag==
+	t=1797793278;
+	b=clZPmHfEZRUjPoJNyRF77hzv8hoJ7+ZgpX5UmP9+HdVXrSPcJF/iqvXEFd4o2LEy1SAj
+	 S/e1nq8gO65Eu2Kndkzgzy9gGbNRlXCtTBwTg1pbMwfPdCr0HVUmfrVr5ZywDWYXoMNOV
+	 2tCghRZD6RBm2giWZcS+wSSgmSlk5ae9RNzViA2iLSXOJKz4TDtWgJ5fofLOSAXxDXuh3
+	 WaogeS8qWjas6v9Ye9x7RyOFCkUA2Xy6QvPrnl5cqky6q8SrQXwAOJRYifD/AFvh5HlAU
+	 Kjg8n7weQnrquc5Yc/gz5lAqdqIRRhLVSn++/kYp89xsCmuWp+h/inxomwj2V8HrdpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=E2QkNi6b9JHLl+7WIZeDODMzA86r/hC6lj0hJAsO/mM=;
-	b=mHd1nTVsfQ6Cqc2ZHJm4uquOoVtRx/MGcHvlU85XpNUwCtRC1js4NMZ0yqlNYKaMXiEv
-	 Uz3Zzr2RJpUgTHBTt7WLsmaqLBUJ8eYv+ncmoWLLeevj/ecjXel7phGDjwCM/S+55ZP9m
-	 zpBvxrnw0JwWH4oPx0xLLs+Q+DZeJeDqiTnDHqvuWld7cFIssCRXaxeoDoDzVXP75dlDk
-	 OdY7KaDb8/fetG3g0YXqetPwMKA8SU8+jsZFioqEk0Wwury1SJHYud2tTCy5mbdO2Xrlq
-	 yyPAqkghqg3tf3N6kOQrzwcNjcPEJNELojVBbLz6au9V6kmupzf1LYEvJjalTCrWJQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793278;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mv/EurxyGRBiHhuLXa5BLtLppgegKY+5HBWLjI0nw24=;
+	b=gZWJKQ8slB0pOsebcydGu36SavUhpk4W7J7V7vXXpYa0Ae5lWM5CzxDSV2rlihHi3QXg
+	 h94bXtfJr/2ic4ub/PTvj7Dq9KLo29dZxc0DrDfqOspNdygMu5iMFxzspvGXPnCu4TRKR
+	 p0gEHJC7Ic/ekUvQDT3JMbInMlIoBjcaE9F2hvyNvTEZGLo1F8W4Nylw6Pt/74gyb9YSc
+	 OIt/F2ig3pQDDLyF32X4GSzjuMKhJoFSAblzH6gdzCCCvgVLTzg5dF5H1ZUxm6lxFhiP1
+	 0VkpGgKxWd+AKsNhsZ5D9XsmHajlrr9su9qX43kxJx5FXEOTqeIuODGcptX08IZ6Dxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CaNgTgez;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=email.cz;
+	spf=pass smtp.mailfrom=email.cz;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lbVvZWCQ;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81B8606A333
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81B8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ADE606A334;
+	Sun, 20 Dec 2026 19:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21ADE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CaNgTgez
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b35e6f613dso9882567b3.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:00:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797793202; x=1798398002; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E2QkNi6b9JHLl+7WIZeDODMzA86r/hC6lj0hJAsO/mM=;
-        b=CaNgTgezd15nj1VfpRbNjrQK2ouA9G4Laph7SBG5DDSdC9ki5fnHPvR2UF6D1kEhkq
-         1WZWSgGbBY3KoQIZjv6nX/vAqtRKqD2HkG+OvLvkpy2ZiXJJV+CBnpxLAOJi5u1NdGxM
-         LmiQUOUAb5V14JwL12X/Q9xS5/R36ELgxcyxVB7R28W+zM3JYsMeABTHwddcWGhxRoKz
-         U8TzdgygQ6KDgb8YveRgcGcz5MM0sPjyjmkKVjK/luFqjGUaNmvpV9DyRN/uVYRthUvF
-         JBhCHc9rY5gp6ljMdMacbS4epnSN8UnN9BP5nIueJHIFU+YGSzZBSte1Am9bPgSGREV4
-         VWWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797793202; x=1798398002;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E2QkNi6b9JHLl+7WIZeDODMzA86r/hC6lj0hJAsO/mM=;
-        b=eUAGcyGqfWCtTwiuKnzRFfqTy/+W9ggYe/wudBtP1nvq21PGImlUVmcCSRzlpW+Xgw
-         +zoVa79N5q+iWQr0wn08qj8OvaqPPFnnlvAuLxaySiQRfhttXN2j8kV8MTEyANuhnHAg
-         JZiy3X1rUs9Ew91yPnEcBzeKaWHWh37+SV6PU9kB5KWn4uV2l2Z9j1aoQ1o1wFYaLY3n
-         pIhaKI6TeezncLBtcKtU2O83SXe2Jug9ogOfPmV7q6dpV543ji8bcTWtCRTyHrxmGsm7
-         KcwTS4czQbrdwvx/hlM5CcuxSqFKHaiqygbAsUy/5YoEuCgL+1YUivyjiC+luV1L7myr
-         xAYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEiHjrT4fBjN2ZMJkwomq0P6+0oS8hnUss0Rcehy8iQFhCCsgjFGti8lej/UoAo27H0KRMLkOUgvB5lEHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVJGAgiHkDNfXDi0yGRxwSjYeTNzrZd7gb6tOiMKgluWYRjYmp
-	Mf4J8Rq6eaH0hTa6ljJVvnh5RyoQijwDalsDydG6hze2nLqvSE/4hEQ=
-X-Gm-Gg: AZFdTZcl5mDSLc0AI6FmiV6JXxGg8PVODM4krx9ajFgCBd4ryGSBudw/KcySlXOODCs
-	r3UsMS/w4nMNICA3l1X8tpWdi4VwJz7MdPgatHZ6qmki7ozvzEZuAjS29klDngmyVqhIN1ELyJP
-	0rw8Nc7OdYyIeXPXvLE9biGFzyzRkvp0wTpmVLoSq0tceJQolFkYf90heZFE2T9gH6AuaHZ/OVF
-	r7iUgkT4enUcgX91jjREZwE79eVsGPPQgN9n+FoMbne3WuXr46rmgqK0ucDIe6qWgxZZol6cw05
-	aVW5pIsddneHT0rp7Y4tUH1NYWQUJpjafctcmGQ7HiCAFXnjNcp6j/OoM2dFEtXfIVCyS+RnBRp
-	kXMHBlfQq+0tFhFvBZVmMBDhWY5f3hgXQg6jmVYsAz9sF4wiPhUgUJ9hFxKUzgZ04BtfehMkBe4
-	3bv69dBJGAYpJxv/uLaR1tLHlI21oSdI9u0x01GtQUHLkKYBf4aOFxQtAfDKseRc3ol2hHldN24
-	11L3Cn93Laae0idS4rYZNXIdl+bC7sEc3RSVHaIjyEiQcy7YUam5/wiRyk3f3EhTGdcLrdhgLlZ
-	B74uvbqYDfmr8dYOz2eQafXuKvUn6mmQuvR7ge5aVyGTQcFHTZgh9AqF9a3W0VNHFBEpbd9iYeM
-	7CTcj1Z8v1FTFd3rdBUM=
-X-Received: by 2002:a05:690c:dc4:b0:8b8:1305:68 with SMTP id 00721157ae682-8b8e33faea6mr20887737b3.58.1797793201967;
-        Sun, 20 Dec 2026 11:00:01 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2efc9acsm23410517b3.38.2026.12.20.10.59.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:00:01 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: SJ Park <sj@kernel.org>
-Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
-	akpm@linux-foundation.org,
-	dave@stgolabs.net,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	gourry@gourry.net,
-	rientjes@google.com,
-	weixugc@google.com,
-	corbet@lwn.net,
-	bijan311@gmail.com,
-	ajayjoshi@micron.com,
-	honggyu.kim@sk.com,
-	yunjeong.mun@sk.com,
-	akinobu.mita@gmail.com,
-	lianux.mm@gmail.com,
-	kunwu.chan@gmail.com,
-	jic23@kernel.org
-Subject: Re: [RFC PATCH v5 0/6] mm/damon: PMU-agnostic hardware-sampled producer
-Date: Sun, 20 Dec 2026 10:59:58 -0800
-Message-ID: <20261220185958.63423-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261218054825.184609-1-sj@kernel.org>
-References: <20261217210002.42911-1-ravis.opensrc@gmail.com> <20261218054825.184609-1-sj@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lbVvZWCQ
+Received: from email.seznam.cz
+	by smtpc-mxd-64cc55b57b-5nwbq
+	(smtpc-mxd-64cc55b57b-5nwbq [2a02:598:64:8a00::1000:a10])
+	id 4d6fca13b39b78b94de1440b;
+	Sun, 20 Dec 2026 20:00:36 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1797793236; bh=mv/EurxyGRBiHhuLXa5BLtLppgegKY+5HBWLjI0nw24=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	b=lbVvZWCQ7DTCWlN+n2/TbL12yUfc5DhKSzY7OvTqrO4ELOW4beAIal0z4NdkpyS3W
+	 XKoXSEChDtJnLCU9Q8wE3P86Aavx8QYnfiB9wezPbkRhG/pDxOggBH/RjmEtRt0AGr
+	 MuNyC5Zlh37DkTCak6ciLIHl65fW3MvozMdbUqXlTKbnziX/8tWD3ExUf4wRGHY17b
+	 QcuEDrs/S21rfo3aL9Ob0e6JkfY1gnYKoID+y7ObGMihBdEGTcc7PJCk2eZdyVNtUC
+	 E4/TqLi7Is9WRu8NUel4DWBkkTgjfuRRVeslmn1apZSjZmu5ndmc1LzrDiBSB1/+R7
+	 spj3msNWUrVSw==
+Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
+	by smtpd-relay-5dfd47847-k67kg (szn-email-smtpd/2.1.9) with ESMTPSA
+	id 78d5b361-6092-4762-a3af-543263e324bc;
+	Sun, 20 Dec 2026 20:00:24 +0100
+From: Tomas Paukrt <tomaspaukrt@email.cz>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Radu Solea <radu.solea@nxp.com>,
+	Franck LENORMAND <franck.lenormand@nxp.com>,
+	Leonard Crestez <cdleonard@gmail.com>,
+	Marek Vasut <marex@denx.de>,
+	linux-crypto@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/7] crypto: mxs-dcp - Fixes and faster request processing
+Date: Sun, 20 Dec 2026 19:59:58 +0100
+Message-ID: <20261220190011.313877-1-tomaspaukrt@email.cz>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,9 +82,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thanks. I understand milestone 2 gates RFC to PATCH and the
-interface should remain a prototype until then. I will address
-the other points in the next version, which I will share soon.
+Hello,
 
-Best,
-Ravi
+this series fixes several bugs of the i.MX DCP driver and removes most
+of the overhead that the driver adds to each request.
+
+Patch 1 fixes a wrong CBC output IV of requests whose length is a
+multiple of the bounce buffer size and whose data ends at the end of a
+scatterlist entry that is not the last one. Patch 2 stops registering
+the hashes that cannot be allocated, because their software fallback is
+not built. Patch 3 does not allow unbinding the device through sysfs,
+as the transforms that exist at that time keep using the freed device.
+All three are independent of the rest of the series.
+
+Patches 4 and 5 speed up the AES path. The buffers are no longer mapped
+and unmapped for each transfer, and the requests are started from the
+context of the caller and completed from a BH work item instead of the
+kernel thread of the channel.
+
+Patch 6 keeps the state of a hash in the request, using the context
+switching of the hardware. Currently the state is kept in the hardware
+and in the transform, so concurrent requests get wrong digests, update()
+takes a mutex in atomic context, and export() and import() do not carry
+the state of the hash, so the hmac template cannot be used on top of the
+driver. The patch is large, as it replaces the hash path as a whole and
+moves it to the request processing introduced by patch 5.
+
+Patch 7 resets the block after an error or a timeout, as a channel does
+not recover from an error without it.
+
+Results on i.MX6ULL (single Cortex-A7), current driver vs. the series:
+
+                                        current   series
+  cbc(aes), 1424 B requests [MB/s]         23.0     39.4
+  sha256, 1424 B requests [MB/s]           34.6     61.7
+  IPsec ESP, board sends [Mbit/s]          24.4     29.2
+  IPsec ESP, board receives [Mbit/s]       24.9     53.0
+
+The first two lines are measured by a kernel module with 8 requests in
+flight. The IPsec lines are iperf3 with one TCP stream over 100 Mbit/s
+Ethernet, transport mode, AES-128-CBC with HMAC-SHA256, where cbc(aes)
+is provided by the driver and the HMAC by the software implementation.
+With hmac(sha256-dcp), which can be instantiated since patch 6, the
+board sends 32.7 Mbit/s and receives 69.9 Mbit/s.
+
+The series was tested on an i.MX6ULL board with v7.4-rc1:
+
+ - the crypto self-tests including the full tests,
+ - a test module comparing random AES and hash requests with the
+   software implementations, after each patch,
+ - IPsec traffic, also for one hour together with the test module,
+ - injected errors and timeouts, also while the device is stopped the
+   way remove() stops it,
+ - lockdep, DMA-API debugging and KFENCE.
+
+Changes in v2:
+
+ - Patch 2: The hashes are registered also when their software
+   implementation is built as a module, as the core loads it when it
+   allocates the fallback. Because of this change, I dropped the
+   Reviewed-by tag of Frank Li.
+ - Patch 3 is new.
+
+Changes in v2, from the review by Frank Li:
+
+ - Patch 1: Added the Reviewed-by tag.
+ - Patch 4: Added measurements to the commit message.
+ - Patch 5: DCP_TIMEOUT is now DCP_TIMEOUT_MS, the value in
+   milliseconds.
+
+Changes in v2, from the review by Sashiko:
+
+ - Patch 5: The status of the interrupts is read, cleared and passed to
+   the work item under a lock, as both interrupt lines share it. The
+   interrupts are requested after the reset of the block. When the
+   device goes away, new requests are refused, the interrupts, the
+   timers and the work item are stopped before the block is reset, the
+   transfer in progress is allowed to finish and the requests that are
+   left are failed. The first transfer of a request is started before
+   the second one is prepared.
+ - Patch 6: The hash algorithms are registered with
+   CRYPTO_ALG_DUP_FIRST, so the core does not use the copies in the
+   memory of the device. Messages of 512 MB or more are passed to the
+   software fallback instead of being rejected with -EOVERFLOW, and so
+   are empty messages. The commit message no longer claims that
+   requests with virtual addresses work: updates of such requests give
+   wrong digests because of a bug of the core, for which I sent a
+   separate patch [1].
+ - Patch 7: All channels are checked before any transfer is started,
+   so nothing is started right before the reset, and the first error is
+   reported. The channels are disabled while the driver waits for the
+   transfer in progress. The block is reset under the lock of the
+   interrupt status, so no interrupt of an aborted transfer is taken for
+   an interrupt of a new one.
+
+Not changed:
+
+ - Patch 4: On ARMv5 (i.MX23, i.MX28) coherent memory is neither cached
+   nor buffered, so I tried input buffers allocated with
+   dma_alloc_noncoherent() and synchronized for the length of each
+   transfer. On i.MX6ULL this takes 8 to 19 % more CPU time per 1424 B
+   request and 30 to 45 % more per 4096 B request, so the series keeps
+   the coherent input buffers. I have no i.MX23 or i.MX28 board to
+   measure it there.
+ - The lock is still held while the data is copied to and from the
+   bounce buffers. All SoCs with the DCP have a single core, and copying
+   outside of the lock would need the kernel thread back.
+ - The error path still waits up to 1 ms for the transfer of the other
+   channel with the lock held. It only runs after an error or a timeout
+   of the hardware, and a reset during a transfer can hang the system.
+
+v1: https://lore.kernel.org/linux-crypto/20261213231310.397182-1-tomaspaukrt@email.cz/
+
+[1] https://lore.kernel.org/linux-crypto/20261214055008.542404-1-tomaspaukrt@email.cz/
+
+Tomas Paukrt (7):
+  crypto: mxs-dcp - Do not submit an empty bounce buffer
+  crypto: mxs-dcp - Register only the hashes with a software fallback
+  crypto: mxs-dcp - Do not allow unbinding the device
+  crypto: mxs-dcp - Do not map the bounce buffers for each transfer
+  crypto: mxs-dcp - Process AES requests without a kernel thread
+  crypto: mxs-dcp - Keep the state of a hash in the request
+  crypto: mxs-dcp - Reset the block after an error
+
+ drivers/crypto/mxs-dcp.c | 1457 ++++++++++++++++++++++----------------
+ 1 file changed, 858 insertions(+), 599 deletions(-)
+
+
+base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
+-- 
+2.43.0
+
