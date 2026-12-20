@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797738624;
-	b=J3XhsQWYx0feOUVjSEvTYZdKEktXYNL3qVx8uhJlZGfTGNl8x39BPwofI2CWwIlyJWbl
-	 jX24qxDbt+eikSxWkyh4/dpu9GMYhKcB0NQDdxAp0bLPiYst4gdoLCWrudkVF9X0XyVcn
-	 JyDHJEZAqd7cIN5b+BnUojziQdo7ODoMShBDaRYHJON3f324OsrT7Ly/CNj0qbC0QUDw6
-	 fwqutj+kZ3gFPU6nmtlxhHKzFASXT37f2hszdP01nY02cUo/Qiunk6865v3wHdW8c/0N1
-	 cDrtqgVBNHkjcfH4EnvtpKNam3kNvneWISSwx6qTZjilkgolPs6v3IrAqTPta4KyBpQ==
+	t=1797738868;
+	b=DLOQ8tEzL1IkoGDSlzITqixCC4ykYWS/RdCEpYRjpp470TcwT33y1D2LoLKinBJ1cDeE
+	 /W7idPlGAB4J597aTAdC7toOesWypYSXaUJWET54BSdB/nt1j8hWg6q5ZeHe30Gg9jBLD
+	 udajQmIem+bOWcsE2FLjuPAMhqYPYmnoFkdYE9eCOT4hhMsnbfl/weDEnazLKM6ZODChE
+	 4nfl54iRDOmmqk6FWwLovIR2IPqWA96Q0NjbGKhbTVj5h8YFH7ZZ0pPEP5WiZ60ASFLY5
+	 zm0+DY/6IGq/QGMP/KeZk1yKBWu1xCxaom35XTP7eK0lnK+f7Va3ToiRrDIAHjdarhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738868;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=QVbbpa7ntcTNEtF/Vgp0e2hsKic5jpFpx5jidL2vYhxM1Mu+WPEawqyytJKXfBZR5uow
-	 LDe8/4oy89kennvOQdj0Jf4yVNS4bu8U61s+7NNOsqEUOidio+d3Gd/kYy9bzONC8POeI
-	 sNsy/WSCu1SG1nqTTBOvLdJFbWkQxihjri3LxkyrmvwTJtae/wQSD2T0igL2JVa/NoCcA
-	 4TxSnqDIkUN0jJ//+jYp+dadRQHMzqnja0ZBbbj5n1zSG9E/tThnO+vVWhwKDatQ6GYkx
-	 EsLm9kVGl8emEgBnJfE4qvgxKIeQG+aEzCJ7zbup0W2RJj/cgsGoYfd9t491GoVGW6A==
+	b=RStjE7ST3oEsLPDCCF9oysLaXFGd4Q2+w8J6CtGFQEfiPSMnkNsbFnh9UPUsARnpFkPG
+	 BOm1Htq/l8ZulDDPMWdCEwRCG7WLkwQtVkAUcdTKcT1EZJ+EmS6nbtZbIoBiL7DCGRZ3z
+	 UMAEYdq/ellnMHbKvVJQJwHunDu77RzKpqbeW9SFfzlLFxFcNgyiXNkTUorf09yvQOwXL
+	 mJHRMO2GnknKJum/zICOp/rsgyVWUyZ35t44r2hKyXdrIRXRv9CNlr49cq+xoduDj18h9
+	 rFYIAocBTIMBEFBbDBJrqoMNDmEEKfG+bgOs8ViDxuv49x+cFDzSpmMcvbrIl9XIYLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkTf7T8o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FExWIEVL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C504606A31A;
-	Sun, 20 Dec 2026 03:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF941606A31A;
+	Sun, 20 Dec 2026 03:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkTf7T8o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A001F000D9;
-	Sun, 20 Dec 2026 03:50:23 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FExWIEVL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4E1C1F000DA;
+	Sun, 20 Dec 2026 03:54:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797738624;
+	s=k20260515; t=1797738867;
 	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkTf7T8oFl65KnvA3HK5qZovJL3CQEVHAmMXtow0nQ+vuTX5361YWKrvKPdnZFAJW
-	 +kGke2kSadjR4wRjs+FxC9xJKKmjAM3thNH1UtIiqLIMal94B3lZdb3p7n+3A81x/6
-	 EgfjoyaKBHtDIhABUFT6wroi7MvM10nHCLvuym9RhJ13/GDon1b89zr9QAERoM+caI
-	 X/z6mbJUOwbAz90MC7rs36SSys/5xfDAk3JL2xjiXLKcUCrM3U7kGIM0Xtd+UoB5AN
-	 tZYJZy/mDlorFS0nK9MbxWO5Ax0xP2wfugPW0ByGT2ThJY65txCrHJnp4gbYLqb7+D
-	 W9wkAL2CzMv7w==
+	b=FExWIEVLuYV/kqHNwH98ePcSZs/2x2q4WebpY5nA1y/I3J3CdUODJRe065NfU//kl
+	 w7KjczkKDR1Ut4tMyyehtE5938+A9K3GcPsftGyjunkAAa47jK44tYT0UhNMh38plV
+	 MRgi/wfmYm2ZZg+/YQKrH2j5z95/O6+j8VLLD2g9kadZYCRL8YdOx2JZCLP7nPrzWz
+	 aFgJhziJFoY0E3yErOoOmpwF8O9EetS6lmTdjqHHjpF8zEhKm1mZaBBorDZ5TA9DmW
+	 75O8iBhmRtBl5LK71RAyv1NnN08BqDBD7pHiX64gokdQGC/lRJa+QXE7dDbHBw6MHJ
+	 3P6HTG88+tZVw==
 From: netdev-bot+sinfo@kernel.org
-To: Jianqiang Zou <jq.zou@outlook.com>
-Cc: Justin Lai <justinlai0215@realtek.com>,
- Larry Chiu <larry.chiu@realtek.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Bin Yu <byu@xidian.edu.cn>, Mingyu Wang <25181214217@stu.xidian.edu.cn>,
- Xuan Tang <26031212449@stu.xidian.edu.cn>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rtase: serialize deferred transmit timeout reset
-Date: Sun, 20 Dec 2026 03:50:23 +0000
-Message-ID: <179773862299.382735.11406322438922250903@kernel.org>
-In-Reply-To: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-References: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+To: Vikas Gupta <vikas.gupta@broadcom.com>
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
+ vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
+ dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+Subject: Re: [PATCH net-next] bnge: preserve additional RSS context tables
+Date: Sun, 20 Dec 2026 03:54:26 +0000
+Message-ID: <179773886618.382735.17598255662413240099@kernel.org>
+In-Reply-To: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
+References: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
