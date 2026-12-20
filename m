@@ -1,59 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808663;
-	b=zn4Vj1iNI6e1OXuKS0ESkm3KGENbsXyon2TFw9fVQQ5QvsFhevJtTIEEwUBwDlFTg8M3
-	 i06FQARrqgixrZQsMYuuASQV6unjMMyr+f50WEFgXDhHyJ9BnxTXwSTRU4eImUXkvovWz
-	 dKcOUTNqD2Lnd4QDjX+13Q+UdobV7IAKJsEE+t7t0Bn/Al443sOGT2wdQEWA8n4r8yHvZ
-	 5q20I514p7PVMzkMldlnRjLdrwNtc1xn7hkd16XsrfDODq99OP/NeK2mF1yrZY4z07NvW
-	 8MWJOi4xd8QGH+JVrCDzLV1ILArg0fqvidEyw5iklHboKcqQMBsuT0awYzHmz3P70RA==
+	t=1797808657;
+	b=yDigpRBlMXT1A/2iF57qEBvkITqryTQ/t2lTVU4mcvv6brxrRISXOHNc/g5UfRhU7Hgf
+	 ipQOZ5kj85KDwc6PGhGh6Sc6QoiTk+bHek3teX00TXeYb3BwSL0lJKCAyPzMSPRHkmdMy
+	 3d92n76JJvQaOOhaaMIBnf1WL+hmmonAPFNWmcIIACuiQeMVtRfdNskoQLOjH6YNKms7n
+	 ESE2tCGQnG33v8mo4HwYu8UDCvfwzSSqU+F8MD8iiHyeGIN9V4KSRbF2VgIfRIDzf3D2S
+	 qxi8Whuhw2se5FIdHVoOyjI/bR92F1e2dd9u1MyZcaibY5yFvdp1OChiX0xbXOawcVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808663;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=bT8i+1P4/msSyQVHg0UG+cO1S7GAoHSKWpOdk0Xdli8=;
-	b=3M0F47inE+1E2ppp4Zn8lwQCJnPgNDJzygzFTv+vLjb4ysU0M0j3upDyYNh/REfZWQuZ
-	 zdQ9hElye29gHCKelzFoC5ggccKUfJr883dM2S7Jp2++wxh97G8JeiPOHiMgqyt7XHRFW
-	 Bc4osh8T9q97osHSeDhlLbjpu6D1krWZx8F3N6STZZKZ9WFMvC2B1JGsDDYFW5BKwDe4I
-	 ejVbi3EMNnaDyJV2yN4JYiKiMNvJ5Yo5ZDGPisX0DSO5A+42QLhEMHd8sn5Cl6JJlJf3u
-	 wP9DpUo1MH7u2sjUBZIrPIAolgyqGG7VQlAGSX7drdbkyKkcUr0xT0PqpuzcAFAuu0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808657;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=e72VOjMWxi4dD7GxKVJJdLN4C7sZb7dVcNbb+wCsAkM=;
+	b=i1BHiAEz6wfcIP54Zzt12JxibpK51hkAP3acHWtDQog6EhNd8y8jcgqG/HFzWnSj9XF7
+	 9RfemT6KIAfcskF/EZlv2xI7dNbBiMHC1gO1BGvKYujsgUvqtpNHrrW2Ukop+NbQuBd1k
+	 JQG7pdG8Q2OcfaJAgtLHVGKcjt8pal+8tHwptE7GxFwh7E2Q9xcCnhCJ/HhEq8XYUWQkr
+	 lHtC623ByXvoZl2xX3+SZLpyWQZTsD0/fmtlgCfNuYY7FUWDN7Ft5Kf+w7pCJO/5DNTar
+	 bdvGNyDzMQ9U7r6tkQvn/KHyoKdaRK0iyWRMz5Pj5nUk83hX0lzkRXxsQawQvJtvJiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=M6FKaqby;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="o0oH/Kn+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB84606A335
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB84606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D14C606A333;
+	Sun, 20 Dec 2026 23:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=M6FKaqby
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=bT8i
-	+1P4/msSyQVHg0UG+cO1S7GAoHSKWpOdk0Xdli8=; b=M6FKaqbyD7xK9yCAgju0
-	H0j2rZPhOtxJVOEmyi5ZGmMd93psKq6Nvry9rXxRtz+vcNEJGAQU1nxlqa0T979R
-	ztIH3QvT1yQgpVsJPy30He0D+uF1bEeRhmLOHgUO6bz7Hz6og1LMMXAQm6Cp6qwQ
-	CrKWtdwa7wmdtZjZUn0ATcyE/9RCm5jc1i08s09ezZCpQRNkc84RqxvKg7nmI0aK
-	mo5b5va9wwzguvrN1eYtPvXe9NO0Kw6TPuwvLCEI+N8GAI8OaYKF3ioyz1fdMtQL
-	EuYAHbJPYj2dVCpTf6SHmr/dGb7hJrKhi3kgBFM2g7LUxD7jvGKyGbBywFXzhISb
-	+Q==
-Received: (qmail 1160174 invoked from network); 21 Dec 2026 00:17:31 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 21 Dec 2026 00:17:31 +0100
-X-UD-Smtp-Session: l3s3148p1@wicJ8hhjHscujnsw
-Date: Mon, 21 Dec 2026 00:17:31 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Luc Bertho <luc.bertho.kernel@gmail.com>
-Cc: hansg@kernel.org, ilpo.jarvinen@intel.com,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: dell-lis3lv02d: Add Dell Latitude E5510
-Message-ID: <ayhiB7gDYwGKhGYE@shikoro>
-References: <20261219233047.38564-1-luc.bertho.kernel@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0oH/Kn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4051F000D9;
+	Sun, 20 Dec 2026 23:17:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797808657;
+	bh=e72VOjMWxi4dD7GxKVJJdLN4C7sZb7dVcNbb+wCsAkM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=o0oH/Kn+pVOq59AmyWEx0J1M/6OfHfHjcatgqL8jAoXrbZ2xflFzWWXXWBxLdbF8g
+	 wHTDmEg3K10+aoYiul+IqDqI2vhkZ3fUjMq3qEEE1BPJgO1Gvdi2CHgwNU0rKjdgPS
+	 5IKopPYs5XoYGowE6xgzaMODFL+KTET3AoYOpL1KQVJhEIUyoO0TqPiqDF4/QiaWQ4
+	 N/qWjd3++bZcudtVTQprTRwcgcqlHBNbGCQMU9vGXFKiuomp1++mRsworCsWX+IJai
+	 V8QJpmLbFTVdMEw+J0jOssKLQX0gXOxVYeYBvHwk7qnM14VTxsstXSWhG6EkzatlNE
+	 JtONkTb8T+0Lg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	broonie@kernel.org,
+	geert+renesas@glider.be,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org,
+	xiaqinxin@huawei.com,
+	m.szyprowski@samsung.com,
+	robin.murphy@arm.com,
+	u.kleine-koenig@baylibre.com
+Cc: driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: [PATCH 10/10] spi: Fix driver matching for devices created via new_device
+Date: Mon, 21 Dec 2026 00:15:54 +0100
+Message-ID: <20261220231616.2142382-11-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,44 +93,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5Fd8loMFxqDDsjm4"
-Content-Disposition: inline
-In-Reply-To: <20261219233047.38564-1-luc.bertho.kernel@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---5Fd8loMFxqDDsjm4
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Commit e0db3f62dbe6 ("spi: add new_device/delete_device sysfs interface")
+set both modalias and driver_override to the supplied driver name. This
+lets drivers like spidev bind even though their SPI ID table omits their
+own name.
 
-On Sun, Dec 20, 2026 at 12:30:47AM +0100, Luc Bertho wrote:
-> Add the Dell Latitude E5510 to the dell-lis3lv02d driver's allowlist for
-> the LIS3LV02D accelerometer. This enables proper sensor initialization
-> and functionality on this model.
->=20
-> Signed-off-by: Luc Bertho <luc.bertho.kernel@gmail.com>
+Disabling driver overrides by default unintentionally prevented drivers
+that already match the modalias from binding as well. For example,
 
-Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+	echo ad7314 0 1000000 > /sys/class/spi_master/spi0/new_device
 
+now creates an unbound device even though ad7314 is both the driver name
+and a valid SPI ID.
 
---5Fd8loMFxqDDsjm4
-Content-Type: application/pgp-signature; name=signature.asc
+Simply dropping driver_override would allow drivers other than the one
+requested by userspace to bind. For example, dac124s085 is both the name
+of an LED driver and a valid SPI ID of the ti-dac082s085 IIO driver.
 
------BEGIN PGP SIGNATURE-----
+Setting .support_driver_override for all drivers without an SPI ID table
+would let them match arbitrary SPI devices. It would also not fix
+ad7314, which has an ID table.
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsoYgcACgkQFA3kzBSg
-Kbalnw//VRsYzbs3XaPpDV+EAxo6gS7GfJfPiho8HSGdJb86oGKFpvRl5zCgyXt6
-vkWlXLj6WLxUwMMxk34SwBzYr1hueJKZCrPoD+4lNhHGZ+GmhQdB/aJ7hw3wHzyD
-ujH2KxrlvjVKU6DP6v9Zhvs7DJPb08DkEVtSWmAqY0EkEdLAXzrvGcNWeEeKLxsf
-y/i3ExEeixs1cLfCxDzpndIwIEDNH+GUrSp9APIf/I0yEl6rBP4+VYEm+XOhYgy7
-6AFwTAaqYE46btiR1xITgDuduuC2jDckYauzCmwE7W+HF+pGfy32tgiqm1XuCkOd
-CyeTd8jE5OmCIBLkkodegZrkkuAsFonR7hSgXCkykP8F/8uSl3NZa65M3vd5yyGe
-hoksLZWsejYQMog/a+vtY4ApL/uocc4p/psePDpjgYG70YSL/N/Un6wjkPIP3tDj
-Q1jDtNLpvNv2E3QdiicQ1oeHhh+vd82BbzrIDGZnZXBpZOPnb3DGFBJCxm12Z/Gu
-IJ0ahrCU3uKDhxVlP3zNGrlZ/jDkq7XFxUXu4elWBmFswEsGaodskxAMdozguoXZ
-CMfWomaJ2RCkd6E3xKxLUOBiliadWkfPjRhPtg07SxNXyLK2s+xDesK5JBRSTjRd
-EVHr2erCR/+NWW9+lF57cH6+qPnYFs/hZaIKqxMzFJEc/LDgnOE=
-=rHoB
------END PGP SIGNATURE-----
+When the driver name matches the modalias, check the driver's SPI ID
+table if it has one. If the driver matches, use driver_override only to
+exclude other drivers. This also applies to explicit overrides on
+devices instantiated by other means.
 
---5Fd8loMFxqDDsjm4--
+Keep requiring drivers to opt in to forced matches by default.
+
+Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+---
+ Documentation/spi/instantiating-devices.rst |  5 ++---
+ drivers/spi/spi.c                           | 18 ++++++++++++------
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/Documentation/spi/instantiating-devices.rst b/Documentation/spi/instantiating-devices.rst
+index ec07353b425d..9a67bfc26680 100644
+--- a/Documentation/spi/instantiating-devices.rst
++++ b/Documentation/spi/instantiating-devices.rst
+@@ -40,9 +40,8 @@ device (a string), the chip select number, and optionally
+   <modalias> <chip_select> [<max_speed_hz> [<mode>]]
+ 
+ The modalias is set both as the device's ``modalias`` field and as its
+-``driver_override``. This ensures that the device binds to the named
+-driver directly, bypassing the normal bus matching logic (OF, ACPI,
+-and ``id_table``). This is necessary because drivers like ``spidev``
++``driver_override``. This restricts binding to the named driver.
++Drivers like ``spidev`` also need the override because they
+ deliberately exclude generic names from their ``id_table``.
+ 
+ If ``max_speed_hz`` is omitted or 0, ``spi_setup()`` clamps it to
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 8a06fb4e309a..11fa7c919f6f 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -386,11 +386,8 @@ new_device_store(struct device *dev, struct device_attribute *attr,
+ 	strscpy(spi->modalias, modalias, sizeof(spi->modalias));
+ 
+ 	/*
+-	 * Set driver_override so that the device binds to the driver
+-	 * named by modalias regardless of whether that driver's
+-	 * id_table contains a matching entry.  This is needed because
+-	 * some drivers (e.g. spidev) deliberately omit generic names
+-	 * from their id_table.
++	 * Restrict binding to the named driver. Drivers like spidev also
++	 * need the override because they omit their name from id_table.
+ 	 */
+ 	status = device_set_driver_override(&spi->dev, modalias);
+ 	if (status) {
+@@ -561,7 +558,16 @@ static int spi_match_device(struct device *dev, const struct device_driver *drv)
+ 	const struct spi_driver	*sdrv = to_spi_driver(drv);
+ 	int ret;
+ 
+-	/* Check override first, and if set, only use the named driver */
++	/*
++	 * new_device sets both the modalias and the override to the driver
++	 * name. If the driver already matches, the override only restricts
++	 * driver selection; it does not force an otherwise invalid match.
++	 */
++	if (streq(spi->modalias, drv->name) &&
++	    (!sdrv->id_table || spi_match_id(sdrv->id_table, spi->modalias)))
++		return !device_driver_override_excludes(dev, drv);
++
++	/* Otherwise, check the override before normal bus matching. */
+ 	ret = device_match_driver_override(dev, drv);
+ 	if (ret >= 0)
+ 		return ret;
+-- 
+2.56.1
+
