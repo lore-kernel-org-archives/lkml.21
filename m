@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762570;
-	b=s1lKyC0i9viKJEcprUQXrJ/40WA5UZnaF1fHyDBhsPmIU5j8H3elE/WMf1fR72ncsaLU
-	 bHIOOhmaMWxRhLS/4nI5nS9RPUui4I0bV+td2tMeecJCNs6FljVLh9X9UkuJ02p9C9c4F
-	 im5+9oaVxEZJSw/Yl2MKNu370CigsQklD6KY3W1e9k4DLgYqD7o0/zDw9Z9yYoFNRlFgd
-	 a3H/CqvM6OBcLQshGvXLc1rGnTA8JIafFjS2PGA4kCoESHrEMUH/kGqKtpWHbVH8PhiUx
-	 UQqN71oPs5yKuurZ6V8ZmSF7rh4nM4ZbIkwkFHrPZprIpZZTUb5GdKiPzIiFAcENo2w==
+	t=1797762656;
+	b=ypHgun7HWPOTV1KF7UDQzZKazF2izDeLJVl8NoHSHNQRhuINFhobOLjRX4MMAv8lHaDn
+	 t6D08WMpxyhrclVyS63Myzog4Yb7g9e89HfHSdCMOJVDcUM6NpFiDxwcLLsTF7i4Kthso
+	 BSHnb+gmC2O0yDKUoV+tjqBcapgOErKaxND8jzLuiDFhysDi82eDR0xiPWBkaM/aIkVUn
+	 7oaCtHsmS1Ur63H3BYfc8GDAMR8n6hqi7je1wqiyViz+XZ77gEci0hWX4iOoYK3J5QJei
+	 7Qke8iHy2KMQM8yhjmyv1FV2xLk6vII3uc/zLZq0hC5bv9LLqpp/WK69FxG9kCYQSrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762570;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Oc6AcrXQv9hhQcFjfq+8jpHWUTBIeHiMbp/V/H+X1qc=;
-	b=HBSjsA721B+J4S+F9KgqK6s32fy526Tt3FlQxmPy2B9YdVCuF2COgzSqd4ngJaATcYAZ
-	 X1ZJe/WW9/xc3OFM0T9dwWpbFC1DaRIaxM1+hHw5vRrEPL75XA+Y2hy1fhKI+xQfw3uIh
-	 +KFl+NcbXuJfF90vowOssjMiafwc2c7SuyIOG9KABUnaV8eDULIjGxWLDMp9/bpmDav5d
-	 dWtts40PQmYGDaw2XyG6brbciG7S66WEUlWehqRcteTCvxpFi4B3bnD4uZxYrJFoTQDWP
-	 dlPbJoeZnfDlYCR/WPkeF8cy0OI10FKjgT2VmkeligMKvtN4ECua6TYYBamD8mO+0Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762656;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=BPu08meQ80aw5lsMm6a9jqlCjb10q4nIpmSFCdgHTEo=;
+	b=mBPFeEhSeWSB2Pw4o7V7PsIYkvIJQnI8Yu4x8TuOOE/+/9tFPsrbDw9jFP33EeTtQhFw
+	 PViaum5tY9ydBoY4QC1hilnJUwEzDc8MB2O+KhNajlcQH/AFC7s+PndqunJNbq4lTIvOJ
+	 yiSZmNMeqeLhdD3ujSdvT3h70don54SnTO/Xgvuoa24bVUfLFdk2q09sWLUFwoAv8ASbB
+	 MlP15W82KHGs6zWIL72u1i5sD9p1aa2UFpqgqor4sExXmXC+/BhSd/w9DvlyGuzDFkrTW
+	 i1l4VjP5SC5vW5EFOffNg+MgfcJW79hgsI5eYHA5Cl4Jbe3fRPkUS18qzIGYNbtvPcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+;
-	arc=none smtp.remote-ip=95.215.58.201
-Received: from mta1.migadu.com (out-201.mta1.migadu.com [95.215.58.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=EzE8INeO;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1529606A686
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1529606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B337E606A6A5;
+	Sun, 20 Dec 2026 10:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B337E606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fJ9+mLvB5hkf7JscA5AgoBgplhajwvMqftin71Geu8w=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797762561; v=1; x=1798367361;
- b=vzkKy5E+VmA8xCOVVXuuoUo7C49NvyQGFakZ2coRjLaw4sgBWUDchkcg02vPu3rc3jC1QG5V
- doKYjBfCaPea5US7+4MGoi/puWd3r+cvnRkN5QU0o/uMQPJ4IF1bb9vUkmLszgZgeOsu1VhOE/I
- kA5EfP81iGw0xmKJEG2YxDNE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d2501ba63a2c3c7e;
-	Sun, 20 Dec 2026 10:29:21 +0000
-X-Mizu-Trace-ID: d2501ba63a2c3c7e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2816793f-104f-4366-9fab-7cdc82941781@linux.dev>
-Date: Sun, 20 Dec 2026 18:29:11 +0800
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=EzE8INeO
+Received: from PC-202605011814.localdomain (unknown [223.112.146.162])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7190f139c;
+	Sun, 20 Dec 2026 18:30:48 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Sridhar Samudrala <sridhar.samudrala@intel.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: failover: Use rtnl_dereference() in failover_unregister()
+Date: Sun, 20 Dec 2026 19:30:48 +0900
+Message-Id: <20261220103048.4084875-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,55 +62,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
-To: Aveline Noir <jm5905938@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>, Barry Song
- <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
- damon@lists.linux.dev, David Hildenbrand <david@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
- Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
- Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
- <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org,
- sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
- SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>,
- Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yu Zhao <yuzhao@google.com>
-References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa293010a8803a1kunm9f1aaaccabea8
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSR5PVkpJSB4eSRoYGE5CQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSkpJVUpPTVVKTUlZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=EzE8INeO8Hx0UCwlH+ZJFbdUv1YJF0CVtVwVDUPvhe7iYOB28f5qfNUg+TmbpDiF3/DK/e3nzVEugiSRw91e21elY/wtZC04+0fKaXgkcdL5u7BmyYJ8097Bwe7OuMGwxrLbSAe05fko1NvxZUZKkmgkxJ907UY8GFGe0gNWK+o=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=BPu08meQ80aw5lsMm6a9jqlCjb10q4nIpmSFCdgHTEo=;
+	h=date:mime-version:subject:message-id:from;
 
+failover_unregister() dereferences failover->failover_dev with plain
+rcu_dereference() without holding rcu_read_lock(), triggering a
+suspicious RCU usage warning under CONFIG_PROVE_RCU.
 
+Callers invoke failover_unregister() under rtnl_lock() (as also required
+for clearing IFF_FAILOVER in failover_dev->priv_flags), and
+failover_get_bymac() already reads failover->failover_dev with
+rtnl_dereference(). Use rtnl_dereference() in failover_unregister() as
+well.
 
-On 12/19/2026 6:10 PM, Aveline Noir wrote:
-> With MGLRU, folio_mark_accessed() returns right after updating the LRU
-> refs and never clears the idle flag. A buffered read of an unmapped
-> file folio leaves no young PTE either, so page idle tracking and DAMON
-> paddr monitoring miss the access.
-> 
-> The page table walker and look-around also clear the young bit in PTEs
-> without clearing the idle flag. Clear it in folio_inc_lru_refs() and
-> folio_inc_lru_refs_walk() to cover them all, and in
-> folio_mark_accessed() for unevictable folios, which skip the refs update.
-> 
-> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+This issue was found by a static analysis tool and reproduced at runtime
+in QEMU on x86_64 7.4.0-rc6 with CONFIG_PROVE_LOCKING=y,
+CONFIG_PROVE_RCU=y, and -device virtio-net-pci,failover=on (with
+net_failover's stats_lock initialized so lockdep remained active).
+Unbinding the virtio-pci device triggered "WARNING: suspicious RCU
+usage" at failover_unregister() before this patch, and completed with
+zero RCU or lockdep warnings (debug_locks=1) after applying it. Also
+build-tested with x86_64 allyesconfig and allmodconfig W=1 builds (GCC
+15.2.0, CONFIG_WERROR disabled; zero warnings in net/core/failover.c).
+Kernel selftests were not run. An LLM assisted with this patch.
 
-Nit: ac35a4902374 only covers the folio_mark_accessed() part. The
-look-around and the page table walker were added later by
-018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap") and
-bd74fdaea146 ("mm: multi-gen LRU: support page table walks"). Maybe
-add Fixes tags for them as well?
+Fixes: 30c8bd5aa8b2 ("net: Introduce generic failover module")
+Cc: stable@vger.kernel.org
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ net/core/failover.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/core/failover.c b/net/core/failover.c
+index 4c3894a02cb71..2ede35790e709 100644
+--- a/net/core/failover.c
++++ b/net/core/failover.c
+@@ -283,7 +283,7 @@ void failover_unregister(struct failover *failover)
+ {
+ 	struct net_device *failover_dev;
+ 
+-	failover_dev = rcu_dereference(failover->failover_dev);
++	failover_dev = rtnl_dereference(failover->failover_dev);
+ 
+ 	netdev_info(failover_dev, "failover master:%s unregistered\n",
+ 		    failover_dev->name);
 -- 
-Best regards
-Ridong
+2.34.1
 
