@@ -1,53 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774176;
-	b=KyVfFRh90k1SIP71XETTODn4hopMlj2TWefJWq62X2XnNtSFWTx5xZ6H4nvA8okExE2s
-	 O/jypJpndlI9jV5zzhF4ProN2oU4PTmQoNzo4iF2USdjDXuAVCn7V8EhMgNeQJiPQthcw
-	 Q4kBvSPr5cF6CKD43Q0ZYSObSltH0Le5W84S2KCO10FJCG0qO3WDNVGADFBFhwuPk7CU2
-	 GKT2rJJXk2vP2mvmV2ER1cVIl3RTUwooJ75GPL/ZUt1Cfm7ZNOqjhP4b/Ma/9nOokyDQS
-	 IG1HvAzn8erUvIMQSubOj15cDBKhY1P3DSsZXgL419bMoI3824z0KAmGnJ/cbuLzm9g==
+	t=1797774182;
+	b=e5lL8wWBpMKqLc8nNKkpbw5KTbhmcyffCAaLDH7F7BjpM8xi6CqjZqq+ykrd+WkU7T7j
+	 UzYa4/LqRnln63yzNRzfIYjqktnxIWa8a8WatJMp7VKwJVmK9XTtIzjFM0WMgU6KjmB9H
+	 mNuXfmHip2GDgDhg5eAmyDS7BqEVdee7PNadGeY0m7ZHwetAFe/DTgjK9UcBS3FK3j5uM
+	 FkXxL0CEJ1G4kfbRNSCvqq/X+6EUS9kMq6hcIdf73DiqMy9s8coSJhOmW9fRO78P0/UdM
+	 04ojY9xFrONCzk6BzKirQfP5j1WhgJ7VFp6ziq1Ox6VG1p6xNZOBFHIBolN+kP3U/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774182;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=IOpNB0Yj8NY10b7RYD0Ga9CxTQBGc4Difjx+s18/MBE=;
-	b=dDmMaKaOfgDvsKeWPF6fIVOoiKg7o+vOJJOi7DOeciP8/jNkrKyk84ciX+DvAr/GOjRV
-	 y+EPYlb4bTA/hh4jRj58MUv2vBgJmS0yC5oz7kR+ZrjRC7oty5VuHXA6UP4MVQ7BOYRh9
-	 9cTWgLWUGdccCkt1A/9Q2gH5ae6k/Eu2bPsyrGaT3zgn1AG97Jn0QHC43zlmPaOYyV/hQ
-	 z+p4zBOjEgADjDBE8nez2bZiu2lQFm43JxGUeFRKqQ+f59GMC6elrO94jjY3cQDm+RXtf
-	 Wf6tE0LZqH7HO2WPhVVRkTRVMldvgZdHlzbFeHfhXLvYI0nJHZus4clQJJiEWGkIitQ==
+	bh=VG1FBJeu2l/dUzinc+sxrrJLpkGp980m0JiWgy55MpI=;
+	b=diXGmmnqsMW/byk7TtZftcL71gIoQCqAOniDSfy2gonhnCG80OQdt6v1Ow72fIOBSoUK
+	 8NU0vnUFb5jS7LMmiWNfRF4/YoLkEF60xjyVkayP0S/yivNb87TsGUqnkofb8jjuYhvua
+	 1nrIoooFEcwCK/cyntOqTPQNyFdtDQ786bvRj/92aBIpBsIsj+ikDZCF7t/XZtlMITqqY
+	 iGfygbZIg/46dwuHM2G1w9pFrEXceAM1xPYcodW1dc9GlEz+c3t6oVxnsFPizgShxZCEr
+	 aOpSJM7TZl9RMxzZhbM8Kpl82GZ5HqpuTuGwCqAysQ3mmqPGzF4eC/Wkn8z/rsyBjmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seu.edu.cn;
 	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=dyhgYtgP;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=V43y1ZDi;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93480606A339;
-	Sun, 20 Dec 2026 13:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93480606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2CBC606A33A;
+	Sun, 20 Dec 2026 13:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2CBC606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=dyhgYtgP
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=V43y1ZDi
 Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925bc16;
-	Sun, 20 Dec 2026 21:42:52 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71925e37c;
+	Sun, 20 Dec 2026 21:42:58 +0800 (GMT+08:00)
 From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Andy Walls <awalls@md.metrocast.net>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: Hans Verkuil <hverkuil@kernel.org>,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] media: cx18: Serialize s->vb_capture with spin_lock_bh() in timeout and mailbox paths
-Date: Sun, 20 Dec 2026 22:42:52 +0900
-Message-Id: <20261220134252.4173678-1-runyu.xiao@seu.edu.cn>
+Subject: [PATCH] media: cx88: Hold dev->slock in buffer_queue callbacks
+Date: Sun, 20 Dec 2026 22:42:58 +0900
+Message-Id: <20261220134258.4173789-1-runyu.xiao@seu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,85 +58,127 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0e2d603a1kunm73dfe248b4dca
+X-HM-Tid: 0aa293b0fa3103a1kunmcd61adfab4dd5
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSEsfVktMSx9OHh9MSRhKS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTx4dVktLGk9KGEhOGkseGlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pPSExVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=dyhgYtgPh8aJVHi9SjKTj73VzV0EvF5cYB1EivXmuklMNmbVshpwuCySqy2mTVkUyfva60uhNtRoqzSlPpeOwbBmWUZiTKIXxFNMn/tcLo2QsHk8wuh9p34uQijdAlIbe13PXXEqsdty78NoUxERLO56oXnrSCxTOpWvTTDiOro=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=IOpNB0Yj8NY10b7RYD0Ga9CxTQBGc4Difjx+s18/MBE=;
+	b=V43y1ZDiRqzVCQj9dNtVcXzmTUdURi2a6ejH9xT/SytsdDwTlsMFsKzJnyO3V1H/WJswiem03XJEVLmd2p8pwK8fETqxpdliDiARDfAZR1wwKsv6mjU2ZahZRJMz+3on2tc7knES7ZWUavxh/1VdvV+jeleBRDGAnk2NkIb0rz8=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=VG1FBJeu2l/dUzinc+sxrrJLpkGp980m0JiWgy55MpI=;
 	h=date:mime-version:subject:message-id:from;
 
-cx18_buf_queue(), cx18_start_streaming(), cx18_stop_streaming(), and
-cx18_mdl_send_to_vb2() all protect s->vb_capture with s->vb_lock.
-However, the timer callback cx18_vb_timeout() calls cx18_clear_queue()
-without acquiring s->vb_lock, racing against concurrent buffer queuing
-and delivery on s->vb_capture.
+The interrupt handlers (via cx88_wakeup()) and stop_streaming() /
+do_cancel_buffers() protect the active DMA buffer lists (mpegq.active,
+vbiq.active, and vidq.active) with dev->slock. However, the vb2
+.buf_queue callbacks in cx88-mpeg.c, cx88-vbi.c, and cx88-video.c check
+and append to the active lists without holding dev->slock, racing with
+concurrent IRQ completions while streaming.
 
-Furthermore, because cx18_vb_timeout() runs in timer softirq context
-while cx18_mdl_send_to_vb2() runs in workqueue context and acquires
-s->vb_lock with plain spin_lock(), simply locking s->vb_lock in
-cx18_vb_timeout() would risk a softirq self-deadlock if the timer fires
-while cx18_mdl_send_to_vb2() holds s->vb_lock.
-
-s->vb_lock is never acquired in hardirq context. Use spin_lock_bh() and
-spin_unlock_bh() around cx18_clear_queue() in cx18_vb_timeout() and in
-cx18_mdl_send_to_vb2().
+Protect the active list manipulation in cx8802_buf_queue(), VBI
+buffer_queue(), and video buffer_queue() with
+spin_lock_irqsave(&dev->slock, flags).
 
 This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no cx18 PCI hardware was
+code inspection (not reproduced at runtime; no cx88 PCI hardware was
 available). An LLM assisted with this patch.
 
 Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/media/pci/cx18/cx18-fileops.o and cx18-mailbox.o with GCC
-15.2.0, zero warnings).
+drivers/media/pci/cx88/cx88-mpeg.o, cx88-vbi.o, and cx88-video.o with
+GCC 15.2.0, zero warnings).
 
-Fixes: 643e83501461 ("media: cx18: convert to vb2")
+Fixes: 0b6b6302d983 ("[media] cx88: convert to vb2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
- drivers/media/pci/cx18/cx18-fileops.c | 2 ++
- drivers/media/pci/cx18/cx18-mailbox.c | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ drivers/media/pci/cx88/cx88-mpeg.c  | 3 +++
+ drivers/media/pci/cx88/cx88-vbi.c   | 3 +++
+ drivers/media/pci/cx88/cx88-video.c | 3 +++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/drivers/media/pci/cx18/cx18-fileops.c b/drivers/media/pci/cx18/cx18-fileops.c
-index 445afcd3092b6..0668dad394f92 100644
---- a/drivers/media/pci/cx18/cx18-fileops.c
-+++ b/drivers/media/pci/cx18/cx18-fileops.c
-@@ -634,7 +634,9 @@ void cx18_vb_timeout(struct timer_list *t)
- 	 * Return all of the buffers in error state, so the vbi/vid inode
- 	 * can return from blocking.
- 	 */
-+	spin_lock_bh(&s->vb_lock);
- 	cx18_clear_queue(s, VB2_BUF_STATE_ERROR);
-+	spin_unlock_bh(&s->vb_lock);
+diff --git a/drivers/media/pci/cx88/cx88-mpeg.c b/drivers/media/pci/cx88/cx88-mpeg.c
+index cd2366768f4a3..0cbc111a41cb3 100644
+--- a/drivers/media/pci/cx88/cx88-mpeg.c
++++ b/drivers/media/pci/cx88/cx88-mpeg.c
+@@ -242,6 +242,7 @@ void cx8802_buf_queue(struct cx8802_dev *dev, struct cx88_buffer *buf)
+ {
+ 	struct cx88_buffer    *prev;
+ 	struct cx88_dmaqueue  *cx88q = &dev->mpegq;
++	unsigned long flags;
+ 
+ 	dprintk(1, "\n");
+ 	/* add jump to start */
+@@ -249,6 +250,7 @@ void cx8802_buf_queue(struct cx8802_dev *dev, struct cx88_buffer *buf)
+ 	buf->risc.jmp[0] = cpu_to_le32(RISC_JUMP | RISC_CNT_INC);
+ 	buf->risc.jmp[1] = cpu_to_le32(buf->risc.dma + 8);
+ 
++	spin_lock_irqsave(&dev->slock, flags);
+ 	if (list_empty(&cx88q->active)) {
+ 		dprintk(1, "queue is empty - first active\n");
+ 		list_add_tail(&buf->list, &cx88q->active);
+@@ -264,6 +266,7 @@ void cx8802_buf_queue(struct cx8802_dev *dev, struct cx88_buffer *buf)
+ 		dprintk(1, "[%p/%d] %s - append to active\n",
+ 			buf, buf->vb.vb2_buf.index, __func__);
+ 	}
++	spin_unlock_irqrestore(&dev->slock, flags);
+ }
+ EXPORT_SYMBOL(cx8802_buf_queue);
+ 
+diff --git a/drivers/media/pci/cx88/cx88-vbi.c b/drivers/media/pci/cx88/cx88-vbi.c
+index e3e379e6f6207..3ed7df9e3f283 100644
+--- a/drivers/media/pci/cx88/cx88-vbi.c
++++ b/drivers/media/pci/cx88/cx88-vbi.c
+@@ -170,12 +170,14 @@ static void buffer_queue(struct vb2_buffer *vb)
+ 	struct cx88_buffer    *buf = container_of(vbuf, struct cx88_buffer, vb);
+ 	struct cx88_buffer    *prev;
+ 	struct cx88_dmaqueue  *q    = &dev->vbiq;
++	unsigned long flags;
+ 
+ 	/* add jump to start */
+ 	buf->risc.cpu[1] = cpu_to_le32(buf->risc.dma + 8);
+ 	buf->risc.jmp[0] = cpu_to_le32(RISC_JUMP | RISC_CNT_INC);
+ 	buf->risc.jmp[1] = cpu_to_le32(buf->risc.dma + 8);
+ 
++	spin_lock_irqsave(&dev->slock, flags);
+ 	if (list_empty(&q->active)) {
+ 		list_add_tail(&buf->list, &q->active);
+ 		dprintk(2, "[%p/%d] vbi_queue - first active\n",
+@@ -189,6 +191,7 @@ static void buffer_queue(struct vb2_buffer *vb)
+ 		dprintk(2, "[%p/%d] buffer_queue - append to active\n",
+ 			buf, buf->vb.vb2_buf.index);
+ 	}
++	spin_unlock_irqrestore(&dev->slock, flags);
  }
  
- void cx18_stop_capture(struct cx18_stream *s, int gop_end)
-diff --git a/drivers/media/pci/cx18/cx18-mailbox.c b/drivers/media/pci/cx18/cx18-mailbox.c
-index 8c70b638a40ca..41e82203ef00d 100644
---- a/drivers/media/pci/cx18/cx18-mailbox.c
-+++ b/drivers/media/pci/cx18/cx18-mailbox.c
-@@ -158,7 +158,7 @@ static void cx18_mdl_send_to_vb2(struct cx18_stream *s, struct cx18_mdl *mdl)
- 		return;
+ static int start_streaming(struct vb2_queue *q, unsigned int count)
+diff --git a/drivers/media/pci/cx88/cx88-video.c b/drivers/media/pci/cx88/cx88-video.c
+index f8f2843495f3c..340986cb21196 100644
+--- a/drivers/media/pci/cx88/cx88-video.c
++++ b/drivers/media/pci/cx88/cx88-video.c
+@@ -505,12 +505,14 @@ static void buffer_queue(struct vb2_buffer *vb)
+ 	struct cx88_buffer    *buf = container_of(vbuf, struct cx88_buffer, vb);
+ 	struct cx88_buffer    *prev;
+ 	struct cx88_dmaqueue  *q    = &dev->vidq;
++	unsigned long flags;
  
- 	/* Acquire a vb2 buffer, clone to and release it */
--	spin_lock(&s->vb_lock);
-+	spin_lock_bh(&s->vb_lock);
- 	if (list_empty(&s->vb_capture))
- 		goto out;
+ 	/* add jump to start */
+ 	buf->risc.cpu[1] = cpu_to_le32(buf->risc.dma + 8);
+ 	buf->risc.jmp[0] = cpu_to_le32(RISC_JUMP | RISC_CNT_INC);
+ 	buf->risc.jmp[1] = cpu_to_le32(buf->risc.dma + 8);
  
-@@ -198,7 +198,7 @@ static void cx18_mdl_send_to_vb2(struct cx18_stream *s, struct cx18_mdl *mdl)
- 	mod_timer(&s->vb_timeout, msecs_to_jiffies(2000) + jiffies);
- 
- out:
--	spin_unlock(&s->vb_lock);
-+	spin_unlock_bh(&s->vb_lock);
++	spin_lock_irqsave(&dev->slock, flags);
+ 	if (list_empty(&q->active)) {
+ 		list_add_tail(&buf->list, &q->active);
+ 		dprintk(2, "[%p/%d] buffer_queue - first active\n",
+@@ -524,6 +526,7 @@ static void buffer_queue(struct vb2_buffer *vb)
+ 		dprintk(2, "[%p/%d] buffer_queue - append to active\n",
+ 			buf, buf->vb.vb2_buf.index);
+ 	}
++	spin_unlock_irqrestore(&dev->slock, flags);
  }
  
- static void cx18_mdl_send_to_alsa(struct cx18 *cx, struct cx18_stream *s,
+ static int start_streaming(struct vb2_queue *q, unsigned int count)
 -- 
 2.34.1
 
