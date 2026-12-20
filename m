@@ -1,108 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797755918;
-	b=A59JeGj9dPggwSdicB3W3SDtEnDxEVYB6Xlfxz2nQBZ3SxbAcE/zVV0LSkCFLHQONzP4
-	 B8I8+uqb4QAwUSdzSCDE8/lDaiuLym+HXKn/j+ps9VfBCZwJDLIztZqE8EW+KS6a6zvVg
-	 52EH8I8m5H5O6HYgXoEAAX9OTk2vFbaCroOL78GD4yiImmKzOXfl94YrMkOO3JtzDSqNG
-	 SQj0uPYtJ3/4afG/BF+MAvgT7hEGV0XEm3/Zo4ypE5s8ftrFI2uE/+DZDF/2MeerLD+jW
-	 ho4TxCxm54vXXP1HZkF+KCN9YrIfErH8HKSFvRFx9Rqf45pLNzBvSt+RKfq767VPkVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3MdMjL8/4zfXjxoEOTKpnrljZLAf78qkzvL4dlX0kO4=;
-	b=SMUYnYB9JB/y4quQ5++JBV1xYjDuxojTcEgGZDQpPxVrQudi4mAOU2x/SCPDp96jKWxd
-	 L1cS3XkPdHwrem/TsCoDje+CocSshdrofRy35OqjogfJ+OYRi8hGlEKouL5qblGM8y6oN
-	 231a8zdN7nMsdNri4YYrToO04bZLZHH5xCl46Yh4Zv38hRfJ1tVz3/ee8X2e4PbfQ1Oeq
-	 z9BbCcLIyV0j9WOIVo2B4K0hbw/KNagBCjxmaULgKricfbZSBAgG8y9h5JOOqevr3Xfdn
-	 7jMzoCC5zAIMSI63rYtBo8rQnJdDUenEXbL+/mWB0qb44a9BrRUkTUdrnuHZWqn+lig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=fyvCjJaQ;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797755959;
+	b=B+OTIjqCZilUYFPD2NzajStunB8dUVPqlHO3AMSdUqiQ2Hzcj8J6gA2MgWQR0QciPbXA
+	 FBc3847ds9otX0heUfQqdQExXa8ce9Evemt3nBdeFC32LyQuTTHxBwr9zs3PJ0eMJvKHC
+	 hpNM9K2SOrVwrgtalBfRl6KdUTJGrL8zAePdcYx4bV1CNynsmh74oRu1JU1wNpxrVs2f+
+	 W1qytq2nSD9ICX5td4YJLJmoiYlgdfMSH2ljG6+H6G93WjeZbmffvXcIef5uAonMaN8ni
+	 6WaMYOT6LmM9KON7nOJDOmGy3IiFW3Ezp3z47BT+MoqCZteG7hWhv+wNaNftJ7VDR8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755959;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hDIZd7YT2FcuGKhj/p85As/9/UORvFoNAcsoKwBbiW8=;
+	b=qIn4J1l6rvJlhOyMhUdZmOqZ24UVDY+b60r4Dle5V52iKhyNouYms45KI618KpusqzU8
+	 LaRzRaS6UW7ELO01gsIgkcz3j05tsZ8VIxswbKM90u9f4qFFspJ5kWh8vqiF2UlzCG9jB
+	 r0/tuKpLclg+m4Hahltcz34gVI5Vps4dptO3HwBAxc5Pc686b81NzNmABuqLnOazHyAVF
+	 HcywdPgkDTddSlkZhiiSH1thvUN9FhpB0zJgGlWwwnHPdVtx/4tXFtgPbAjXGsaEzSIa/
+	 GbrLQ9VlFDPwVmX6OmUdLqWUAtOWgPKMOdKFvFuzAzKiSiJoqCp/rnU9GhMIlDpGzIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn5eXX9A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69711606A325;
+	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn5eXX9A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797755959;
+	b=R9Ea1FvYLswjr8I0owL/XuvqkPZt+fwfWxk7yVyAlyklabncfbngRYvn/yuJ+xsxhPc2
+	 MR3JooCkGbgiLKAoQ0AFJ+VAe+G3TJTmq1xc27kkShbFUmiQURNUdbhFmKHN64CFcl1I6
+	 5azM1XUebwCcQguzCRFOLDLleK0AeoXOO1+bFVwQwucZH1zXsgTL9u0DHJWzXJmulbafS
+	 bogp8cgTDtAEodWZ2nYxoObiu0hWH6ThuRib30WvcW40c5e0bpPrjVAmE0cWBC/21HWMb
+	 btkqJzIp7f7BZ9VpXjuI1+owYhw3EwQtA4S6/suHQfAEFTgGU+RsTuJqtp104V2EREA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797755959;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hDIZd7YT2FcuGKhj/p85As/9/UORvFoNAcsoKwBbiW8=;
+	b=nwqP8tLvOHhJAZX64psazHJmQMUYZ/JdXeZKleIVPB67usN5+ttjkvlvp7dzIvtKnH1y
+	 boBsR/q8IdT903qWZdnbhALdG2TCjk4n6JIk2MQDO8SEkEv/UjMy4ra54ogbSKi0rH9+U
+	 lC544ZNvHtKJPFVjbpTTlPJ9fNAGp5ec+7gTl5DZdCSzEvRrfMiDK9GVeC7QJo4YA0o6L
+	 ES0povsbNIArDpHPz/9ni/bpDonOBIVR8ovoNR7UE0We2NcyWrQjjZhP6sHzgXTN8NHgA
+	 AgBdSsfDGYRXKahks0aY8RD97a54eY6qS+6V+Lj05W/Q7QHGgOHvAKBx05h+nOzd9OQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B6C60A380E
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B6C60A380E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=fyvCjJaQ
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f02f04a426so24231265ad.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:38:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755917; x=1798360717; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3MdMjL8/4zfXjxoEOTKpnrljZLAf78qkzvL4dlX0kO4=;
-        b=fyvCjJaQlxdfKS7+uplkI8rbVAJlj02g7SSIYiH62a7Ptv5Ye/Sw1I2DwGjSLUIccK
-         zaz5OJJKlKM1NJl7gQw068ttpGG0v1UQGDNr8VfoFue4GOMDfQHon6T6RKLGQeRtxpZx
-         f73ImEMoGjM+P2CnSpdA5ow83mQ03BDhH//ueyzMx+ripfNLNLZjq4Q5ku+PSa54W/bc
-         4dbTVZkW8gpeY+3Xu3Ndh9RncAAJOEh4//o2Abk6EpP++i7xgnA0mViZm3ga+jrGrz+4
-         hBKV2bmwbGURsBCkWGAgEn39InK7gVhKme7fuwvmplz3TrH4qlM0WM0PTcHhmVglXB97
-         xMQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755917; x=1798360717;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3MdMjL8/4zfXjxoEOTKpnrljZLAf78qkzvL4dlX0kO4=;
-        b=fP5YSV5bSNeN+reNwntmUCDI1m5OmLrrDciK2r6fHW2/TzwWRzuAZ9OUZebd8foCuw
-         vIrbRnRHmopYkVXPTsrN4fUQu21PHdAxP75WB4trL4b7VTS/blViyvM+/M5h20i5zW46
-         tx0bvyh/hVgxzvNfbSZ2Xfgxlre9h3FxeXYQVA92q56Cpy3vVQf9O16s5xYhLiSnM0Uf
-         yqKJLHFDOuQW/geg601VgYnW3ViKM1vlVauOUts0UPytTccij4i+KN960+0B0SOQ6XMj
-         vg5fq18/2JSd/lgr+5NhoM32woZ42CBZW4aq3ui1mxcrV382rxaEVX8szO3ZUpkXpI5+
-         LHwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpn0oKU3wQoSBcMmIo67bWbhTpRz7yhh3LWM2lbQBATZDitpHCIat04CxCxmmBt7WtE+Pv+j25pcT0Z3s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVHDEsN6I/oKzE+cx3R4j941VX4XuPd0DfiqNFJdjZHG0qLz3i
-	EvR4RPkp2yPTmv9obH4y+avcxYDwDMubSH8A4+rhr7e7TDpmmhcXDAJLqIznwAk2Hjo=
-X-Gm-Gg: AZFdTZdF+hXh6TUsETXPgcGjgSU77Ub8MrHHFYovD8HpAT4HQ/rhpIseMh5BZNMi+hd
-	NME4CIOhAbVkMCjT9QlpMwY9FMlhzFADnztmo+JtfAuUgSUIY+fsVOuw/hv2zUl4MFjxUtUODuB
-	AsR7wHCDZiVi6yBBWmegLVtO8C9Pijyh8wRV5/+a6DlvQJbbXZpfNAyXkOcpAjhTVv4l3deeLuD
-	iaCvfbdInxuPP3uIPXmPPMvUK2pyNhv8Rd/sVVRF4KKBB/l7T0WkOYMhlwgRv208wJMGMRI2Yif
-	iPpNj/MJT1qHjUE91I8LY7pXit3KWSZ05rAjmtj6HEAcvrFxSA1tXSqHAKCtNw/qIeDGKPVyKz/
-	ctVOj/FTZ90U4H2YkymKry+l2mhAxYt+nwCC/I0VqY62C729sPjVmIe9N5h+2665L7Ha6NMnIUb
-	OGAPKye5oKOSBH42AB3C0BX2zCB5XuHcBVxTBGJEKzT4PvdILeQe03Z453if40Zzq9g/bdCRPz+
-	opgFZ7Ur9+nkMb6X6O2JLcuKE2zsF3EZ0LqUXMZg4/3+y/aFVLuM+G7eZcyxU+yrp822Z+wJcqX
-	JG6DKN7QTcQlexDtZaK4rp1dMzxh70ccrrqx5s7ZdqkcH1IobSmVkQnIVieWvtiReKamLR0URmx
-	nbyYhX6ge2DxLSCSFAaQrfRVQmiGDmA2ZyQjs
-X-Received: by 2002:a17:903:181:b0:2f5:3e3f:1e8d with SMTP id d9443c01a7336-2f58d218015mr34680815ad.57.1797755917125;
-        Sun, 20 Dec 2026 00:38:37 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:36 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: "William A. Kennington III" <william@wkennington.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next 6/7] net: ftgmac100: Convert RX path to page_pool and napi_build_skb()
-Date: Sun, 20 Dec 2026 08:38:31 +0000
-Message-ID: <20261220083900.1-7-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <20261220083900.1-1-william@wkennington.com>
-References: <20261220083900.1-1-william@wkennington.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 139971F000D9;
+	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797755959;
+	bh=hDIZd7YT2FcuGKhj/p85As/9/UORvFoNAcsoKwBbiW8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Yn5eXX9AxhPnrhWaJoPj84LfXiH5rxOaNpyR8180eWKH472MBV/eevfgZNqB00+S3
+	 XwrMCNxOux787a7sgLTV8/2itbPdiKEJCmv+mhQEcQjWXqbJaubw5Uy84WnDBMSDQr
+	 R4g+3Uy5E4H3arFab5wr3oibqcg3ZITlla1xyxkS7zE0RapF3b43YWgEgG1b1r/XS4
+	 OND7Ru4tmEGVgd8sHTrm7iA4soGpJBw81Ky5r/ac6Z2BfIqPaH/ZNO/nmRIs/OBKrI
+	 9quT+SlnhHuuv0+ZiHrXVaw8BuxL9o4qbCyOn3KBkTdVuC3RU08bHIq4Pitor8ix/G
+	 Jg+1ViUhEaBxQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6A8C355BB8;
+	Sun, 20 Dec 2026 08:39:17 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH RFC net v6 00/10] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+Date: Sun, 20 Dec 2026 03:39:15 -0500
+Message-Id: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,388 +84,244 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oEYY4huhX6AW3GRx62Oi1iSK
+ kLpv5vq8tzLOTNVFEGlYzdTwVuqPHMDu+ko3n2+gSU1Jq203WqtOBhOUkdOBs5Gv2PsA5wbDjD
+ KU9PGgkE+v+SFzv1p3TImuv6/+goPxGlt0rJ8AQFLVTeAAAAA
+X-Change-ID: 20261220-b4-disp-d4e86ca3-e5be88f9e40a
+To: Willem de Bruijn <willemb@google.com>, 
+ Hidayath Khan <hidayath@linux.ibm.com>, 
+ Alexandra Winter <wintera@linux.ibm.com>, 
+ "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, 
+ Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
+ linux-s390@vger.kernel.org, netdev@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=12198;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=uxNy47KGTp3TGFcOa9bp6TXdKE362nQdCEacVwA4UUw=;
+ b=OumOVed57DpAIPg4ceeRWeMH5KcQ4d75yzs0DPOKuPkb1be2HdKFx1VjjBO+GRh99eAh56o9O
+ +0NcpeSHlOFBEEPMznoD6biiK0Bfi4h6zZhNACh8KUQfszEe8BH/7TG
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
 
-Convert the ftgmac100 RX ring from per-packet __netdev_alloc_skb_ip_align()
-+ dma_map_single()/dma_unmap_single() churn to page_pool fragment
-allocation with napi_build_skb() and skb_mark_for_recycle():
-- Select PAGE_POOL in Kconfig and create a DMA-mapped page_pool bound to
-  priv->napi in ftgmac100_alloc_rings() (ordering netif_napi_add() before
-  page_pool_create(), and disabling direct recycling or destroying the
-  page pool on open error paths before netif_napi_del()).
-- Allocate RX buffers via page_pool_alloc() (splitting 4 KiB pages into
-  fragments with accurate truesize when two fragments fit per page, and
-  falling back cleanly to whole pages when rx_frag_size > PAGE_SIZE / 2),
-  sync only the received length for CPU, and build SKBs via
-  napi_build_skb() with recycling.
-- Reuse RX descriptors in-place without reallocation on error/drop paths
-  and guard against hardware VDBC > RX_BUF_SIZE.
+v6 of stage 1 of the socket-locking rework [1]. It is v5 [2] with code
+changes to 4/10, 8/10 and 9/10 after Hidayath's review of v5 [3][4].
+The same ten patches, in the same order:
 
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+   1/10  a HiperSockets socket records that its SYN left; after that
+         SO_MSGLIMIT fails, connect() sends no other SYN, and a
+         SYN|ACK or SYN|FIN that answers no SYN is dropped
+   2/10  iucv_send_ctrl() leaves sk_shutdown alone
+   3/10  sendmsg() fails with -EPIPE when sending is shut down while
+         it waits for the window
+   4/10  recvmsg() under lock_sock()
+   5/10  the frame dispatch and three state changes moved into
+         functions of their own, no functional change
+   6/10  the HiperSockets rx path under the socket lock: a control
+         frame waits for the task that owns the socket
+   7/10  closes the race between shutdown(SHUT_RD) and a frame in
+         flight
+   8/10  EOF, not -ENOTCONN, for a reader parked when the peer closes
+   9/10  a frame that is reported as pending and then fails no longer
+         leaves a socket that cannot send
+  10/10  the socket forgets a SYN that the device reports
+         unreachable, so connect() can send one again
+
+1/10 to 3/10, 8/10 and 9/10 are fixes in their own right. 1/10 to 3/10
+and 9/10 each apply to net without the rest; 3/10 is complete only on
+top of 2/10. 8/10 is written on top of 6/10: its hunks are in functions
+that 4/10 and 5/10 add. 5/10 moves code and is there for 6/10. 10/10
+gives back a retry that 1/10 takes away: it needs 1/10 and, for a SYN
+the device first reports as pending, 9/10. 10/10 stays last and on its
+own, as in v5.
+
+Still RFC: Hidayath named a classic IUCV test between two z/VM guests
+as the condition for dropping the tag [3], since 4/10 changes code that
+the z/VM transport shares.
+
+Changes in v6:
+
+- 4/10: the receive wait ends on an skb that its last look at the queue
+  did not see, as __skb_wait_for_more_packets() does, not on a non-empty
+  queue (Hidayath [4], AI review of v5 [5]). In v5, a blocking MSG_PEEK
+  read looped in its wait without sleeping until a signal came, when its
+  queue held only a zero-length skb it had already peeked and
+  RCV_SHUTDOWN was lost
+- 8/10: a reader that finds the socket no longer connected first reads
+  an skb that came in since its last look, then returns EOF or
+  -ENOTCONN (Hidayath [3]). v5 returned -ENOTCONN with that skb queued.
+  The test is the one 4/10 now waits on, not "queue not empty", which
+  would keep the MSG_PEEK read above looping forever once the socket is
+  disconnected [6]. So the EOF test no longer looks at the receive
+  queue; it still asks for backlog_skb_q and message_q to be empty
+- 9/10: the two delayed error notifications wake a sender that waits
+  for the pending count, as TX_NOTIFY_DELAYED_OK does (Hidayath [4], AI
+  review of v5 [5]). The count goes down after the state change, not
+  before it, so that a woken sender does not send behind the failed
+  frame
+- 1/10: the first paragraph of the commit message in Alexandra's words
+  [7]; no code change
+- 2/10: a Closes: tag for the AI review of v3 that pointed at the code
+  2/10 fixes; no code change
+- the commit messages of 4/10, 8/10 and 10/10 are shorter, and 10/10's
+  now says that connect() waits "at least" until its timeout (notes of
+  10/10). What 4/10 and 8/10 no longer say is below their ---. 9/10's
+  now also says that the count-down wakes a sender and follows the
+  state change
+- Tested-by and Reviewed-by from Alexandra on 1/10 [7], and Tested-by
+  from Hidayath [8] on every patch but 4/10, 8/10 and 9/10, whose code
+  changed
+- Hidayath's question whether a connect() that times out should forget
+  its SYN [9]: no change, as Alexandra suggested [10]
+- the other points of the AI review of v5 [5] are not changed, as
+  Hidayath suggested [4]; two of them are under "Still open" below
+- on net 9287b6bb221d; net/iucv, include/net/iucv and drivers/s390/net
+  have not changed since v5's base
+
+Hidayath ran v5 on a z/VM guest with two HiperSockets devices and on
+two LPARs, each with and without the series [8]: no lost sk_shutdown
+bit, no backwards read, no data after shutdown(SHUT_RD), EOF for every
+parked reader, -EPIPE at once for a writer whose socket is shut down,
+the SO_MSGLIMIT cases of 1/10 gone, and 10/10's retry working for a
+user ID that does not exist. No KASAN report, and the only af_iucv
+KCSAN pair left was the one on hs_dev, which 1/2 of [11] covers.
+Alexandra tested the two SO_MSGLIMIT cases and reproduced the second
+SYN after a non-blocking connect(), and saw all three go away with 1/10
+[7]. For the seven patches whose code did not change, those runs tested
+the code in v6. 4/10, 8/10 and 9/10 have not run on hardware as they
+are in v6.
+
+The three changes were tested on an s390x guest under QEMU TCG, two
+vCPUs under -icount, with the real qeth and qdio drivers on an emulated
+HiperSockets adapter, and an emulated z/VM CP for the IUCV transport.
+The adapter and the CP are models, not the hardware: where they and the
+hardware disagree, the hardware is the reference. Kernels: net, v5, v6,
+and eight v6 kernels that each take out or change one piece of the
+three changes. For each change, a test fails on v5 or on net and passes
+on v6. Each of the eight kernels fails the test aimed at its piece, for
+the reason given in the patch's notes. Some tests hold a race window
+open with a delay added to the kernel, or stand in for a race with a
+test kernel; the notes say which.
+
+v6 also gives v5's result in the 53 default tests, the z/VM tests and
+26 opt-in tests of v5, the failing ones included. KASAN, PROVE_LOCKING
+and DEBUG_ATOMIC_SLEEP were on, and no KASAN, lockdep or atomic-sleep
+report came up in any of the 52 boots. The logs do show recvmsg()'s
+WARN_ON() for a frame counted past the message limit, on v5 and v6
+alike, and on net the WARN_ON() in iucv_sock_destruct() from the
+MSG_PEEK leak that 4/10 fixes. The tests and the logs are available to
+the maintainers on request.
+
+Not tested for v6:
+
+- 9/10's wake shows only on a test kernel that makes the notification
+  read the socket's state from before it connected. The real race needs
+  the notification to stall between its state test and the count-down.
+  The count-down itself runs on a real path, with no added delay
+- on HiperSockets nothing in the series loses RCV_SHUTDOWN (by
+  inspection), so for the MSG_PEEK cases of 4/10 and 8/10 a test kernel
+  does not set the bit there. Over z/VM the bit is lost for real
+- what 4/10 and 6/10 change when a peer sends past the message limit:
+  recvmsg()'s WARN_ON() and -EFAULT now run under the socket lock, and
+  6/10 limits the frames that wait in the backlog. No test here checks
+  what either changes there: the tests that reach that WARN_ON() show
+  only that v6 gives v5's result
+- each test holds one order of its race, and KCSAN was not run on v6
+
+Not in v6, as in v5 [2]: the rest of the iucv_send_ctrl() rewrite, the
+window update only while connected, and the credit reset. Without them,
+five of the 53 default tests fail, on v6 as on v5. shutdown(SHUT_WR)
+with the send memory used up sends no SHT (two tests), and the
+NETDEV_GOING_DOWN FIN does not go out. recvmsg() sends a window update
+after the peer's FIN. A window update that finds no room leaves its
+credit, so the SHT read next is counted past the window and hits
+recvmsg()'s WARN_ON() and -EFAULT. 2/2 of the two net fixes from
+28 Oct [11] covers the last two. That 2/2 and 4/10 touch the same lines
+of recvmsg(), so whichever is applied second needs a rebase.
+
+Still open, as in v5 unless marked:
+
+- afiucv_hs_callback_txnotify() and the z/VM callbacks change sk_state
+  without checking whether a task owns the socket, and so does
+  afiucv_netdev_event(), whose fix Nagamani is holding for this series
+  [12]. One effect, new in this list, from the AI review of v5 [5]: a
+  waiting reader can still return EOF while a frame that passed the
+  state test in afiucv_hs_callback_rx() is not queued yet, when the
+  device goes down or a transmit fails in between. By inspection; net
+  has the same window at the top of recvmsg()
+- backlog_skb_q stays unbounded for a peer that ignores its window
+- a listener with a full accept queue still leaks the child of the SYN
+  it refuses, and leaks one when the SYN|ACK fails to go out (by
+  inspection) [3][13]
+- connect() tests sk_state before lock_sock() [14]; since 1/10, a
+  HiperSockets socket that got connected in between sends no second SYN
+- on a z/VM socket, iucv_sock_shutdown() and recvmsg() update
+  sk_shutdown under lock_sock() while iucv_callback_shutdown() updates
+  it under bh_lock_sock(), so either side can lose its bit.
+  iucv_callback_rx() tests RCV_SHUTDOWN with no lock. 7/10 takes the
+  spinlock on the HiperSockets branch only
+- iucv_callback_connreq() answers a path request for a listener that
+  close() is emptying, the race 6/10 closes for a HiperSockets SYN
+- new in this list: __iucv_sock_wait() prepares its wait only once, so
+  after a first wake-up it no longer sleeps. A connect() whose SYN
+  fails is busy for most of its wait and comes back after its timeout,
+  on net too (Hidayath's report [15]; notes of 10/10)
+- new in this list: 4/10's wait wakes for EPOLLOUT too, while
+  skb_recv_datagram() filtered for EPOLLIN and EPOLLERR: a cost the AI
+  review of v5 [5] points at
+
+Seen in net too, and not touched, as in v5: a HiperSockets recv() that
+owes a window update while the send memory is full sets IUCV_DISCONN; a
+z/VM sendmsg() that waits for send memory does not return when the peer
+severs the path (by inspection); and afiucv_hs_send() passes
+NET_XMIT_DROP through, so a send() or connect() whose frame the qdisc
+dropped returns 1.
+
+[1] https://lore.kernel.org/all/20260724222917.134769-1-hexlabsecurity@proton.me/
+[2] https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me/
+[3] https://lore.kernel.org/netdev/b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com/
+[4] https://lore.kernel.org/netdev/bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com/
+[5] https://lore.kernel.org/all/sashiko-outbox-250972@kernel.org/
+[6] https://lore.kernel.org/netdev/20261219023536.3516158-1-hexlabsecurity@proton.me/
+[7] https://lore.kernel.org/netdev/02be7607-a3f9-4f99-a1ee-85a000939ec4@linux.ibm.com/
+[8] https://lore.kernel.org/netdev/859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com/
+[9] https://lore.kernel.org/netdev/ac73a755-45d0-4ad7-aff4-936aa730511b@linux.ibm.com/
+[10] https://lore.kernel.org/netdev/572c7b2f-bed3-4391-aef5-ddbc9889340e@linux.ibm.com/
+[11] https://lore.kernel.org/netdev/20261028-b4-disp-dd3e4ebb-v2-0-3747658d59bd@proton.me/
+[12] https://lore.kernel.org/netdev/1d9d3cc1-24fb-40e0-a4c7-6fbfbcf4dc37@linux.ibm.com/
+[13] https://lore.kernel.org/netdev/5f88daf4-cd8e-4464-b132-ac45be205121@linux.ibm.com/
+[14] https://lore.kernel.org/all/sashiko-outbox-210383@kernel.org/
+[15] https://lore.kernel.org/netdev/82691101-92d7-4838-b16e-2e41a83f65d0@linux.ibm.com/
+
 ---
- drivers/net/ethernet/faraday/Kconfig     |   1 +
- drivers/net/ethernet/faraday/ftgmac100.c | 183 ++++++++++++++---------
- 2 files changed, 113 insertions(+), 71 deletions(-)
+Bryam Vargas (10):
+      net/iucv: record that a HiperSockets socket sent its SYN
+      net/iucv: do not clear SEND_SHUTDOWN to send a control frame
+      net/iucv: fail sendmsg() with EPIPE once sending is shut down
+      net/iucv: run recvmsg() under the socket lock
+      net/iucv: factor out the HiperSockets frame dispatch and state changes
+      net/iucv: serialize HiperSockets receive with the socket lock
+      net/iucv: set RCV_SHUTDOWN under the socket spinlock
+      net/iucv: return EOF to a reader parked when the peer closes
+      net/iucv: decrement pendings when a pending frame's transmit fails
+      net/iucv: forget a SYN that the device reports unreachable
 
-diff --git a/drivers/net/ethernet/faraday/Kconfig b/drivers/net/ethernet/faraday/Kconfig
-index c8d72bd8e20e9..d915c2766f6d6 100644
---- a/drivers/net/ethernet/faraday/Kconfig
-+++ b/drivers/net/ethernet/faraday/Kconfig
-@@ -30,6 +30,7 @@ config FTGMAC100
- 	tristate "Faraday FTGMAC100 Gigabit Ethernet support"
- 	depends on ARM || COMPILE_TEST
- 	depends on !64BIT || BROKEN
-+	select PAGE_POOL
- 	select PHYLINK
- 	select MDIO_ASPEED if MACH_ASPEED_G6
- 	select CRC32
-diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index d65225b04dc96..35ca544d17f5b 100644
---- a/drivers/net/ethernet/faraday/ftgmac100.c
-+++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -28,6 +28,7 @@
- #include <linux/of_net.h>
- #include <net/ip.h>
- #include <net/ncsi.h>
-+#include <net/page_pool/helpers.h>
- 
- #include "ftgmac100.h"
- 
-@@ -60,6 +61,7 @@ struct ftgmac100_match_data {
- 
- #define MAX_PKT_SIZE		1536
- #define RX_BUF_SIZE		MAX_PKT_SIZE	/* must be smaller than 0x3fff */
-+#define FTGMAC100_RX_HEADROOM	(NET_SKB_PAD + NET_IP_ALIGN)
- 
- /* Min number of tx ring entries before stopping queue */
- #define TX_THRESHOLD		(MAX_SKB_FRAGS + 1)
-@@ -78,7 +80,13 @@ struct ftgmac100 {
- 	unsigned int rx_q_entries;
- 	struct ftgmac100_rxdes *rxdes;
- 	dma_addr_t rxdes_dma;
--	struct sk_buff **rx_skbs;
-+	struct page_pool *page_pool;
-+	struct ftgmac100_rx_buf {
-+		struct page *page;
-+		unsigned int offset;
-+		unsigned int truesize;
-+	} *rx_bufs;
-+	unsigned int rx_frag_size;
- 	unsigned int rx_pointer;
- 	u32 rxdes0_edorr_mask;
- 
-@@ -480,31 +488,29 @@ static int ftgmac100_alloc_rx_buf(struct ftgmac100 *priv, unsigned int entry,
- 				  struct ftgmac100_rxdes *rxdes, gfp_t gfp)
- {
- 	struct net_device *netdev = priv->netdev;
--	struct sk_buff *skb;
-+	unsigned int truesize = priv->rx_frag_size;
-+	unsigned int offset = 0;
-+	struct page *page;
- 	dma_addr_t map;
- 	int err = 0;
- 
--	skb = __netdev_alloc_skb_ip_align(netdev, RX_BUF_SIZE, gfp);
--	if (unlikely(!skb)) {
-+	page = page_pool_alloc(priv->page_pool, &offset, &truesize, gfp);
-+	if (unlikely(!page)) {
- 		if (net_ratelimit())
--			netdev_warn(netdev, "failed to allocate rx skb\n");
-+			netdev_warn(netdev, "failed to allocate rx buffer\n");
- 		err = -ENOMEM;
- 		map = priv->rx_scratch_dma;
- 	} else {
--		map = dma_map_single(priv->dev, skb->data, RX_BUF_SIZE,
--				     DMA_FROM_DEVICE);
--		if (unlikely(dma_mapping_error(priv->dev, map))) {
--			if (net_ratelimit())
--				netdev_err(netdev, "failed to map rx page\n");
--			dev_kfree_skb_any(skb);
--			map = priv->rx_scratch_dma;
--			skb = NULL;
--			err = -ENOMEM;
--		}
-+		map = page_pool_get_dma_addr(page) + offset +
-+		      FTGMAC100_RX_HEADROOM;
-+		dma_sync_single_for_device(priv->dev, map, RX_BUF_SIZE,
-+					   DMA_FROM_DEVICE);
- 	}
- 
--	/* Store skb */
--	priv->rx_skbs[entry] = skb;
-+	/* Store page fragment */
-+	priv->rx_bufs[entry].page = page;
-+	priv->rx_bufs[entry].offset = offset;
-+	priv->rx_bufs[entry].truesize = truesize;
- 
- 	/* Store DMA address into RX desc */
- 	rxdes->rxdes3 = cpu_to_le32(map);
-@@ -547,8 +553,10 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- {
- 	struct net_device *netdev = priv->netdev;
- 	struct ftgmac100_rxdes *rxdes;
-+	struct ftgmac100_rx_buf *buf;
- 	struct sk_buff *skb;
--	unsigned int pointer, size;
-+	struct page *page;
-+	unsigned int pointer, size, offset;
- 	u32 status, csum_vlan;
- 	dma_addr_t map;
- 
-@@ -566,6 +574,19 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 	/* Order subsequent reads with the test for the ready bit */
- 	dma_rmb();
- 
-+	/* If the slot had no buffer (failed to allocate earlier), try to
-+	 * replenish it now and drop whatever landed in rx_scratch.
-+	 */
-+	buf = &priv->rx_bufs[pointer];
-+	page = buf->page;
-+	if (unlikely(!page)) {
-+		ftgmac100_alloc_rx_buf(priv, pointer, rxdes,
-+				       GFP_ATOMIC | __GFP_NOWARN);
-+		priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
-+		netdev->stats.rx_dropped++;
-+		return true;
-+	}
-+
- 	/* We don't cope with fragmented RX packets */
- 	if (unlikely(!(status & FTGMAC100_RXDES0_FRS) ||
- 		     !(status & FTGMAC100_RXDES0_LRS)))
-@@ -594,14 +615,22 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 		}
- 	}
- 
--	/* If the packet had no skb (failed to allocate earlier)
--	 * then try to allocate one and skip
--	 */
--	skb = priv->rx_skbs[pointer];
--	if (!unlikely(skb)) {
--		ftgmac100_alloc_rx_buf(priv, pointer, rxdes, GFP_ATOMIC);
-+	if (unlikely(size > RX_BUF_SIZE))
-+		goto drop;
-+
-+	offset = buf->offset;
-+	map = page_pool_get_dma_addr(page) + offset + FTGMAC100_RX_HEADROOM;
-+	dma_sync_single_for_cpu(priv->dev, map, size, DMA_FROM_DEVICE);
-+
-+	skb = napi_build_skb(page_address(page) + offset, buf->truesize);
-+	if (unlikely(!skb)) {
-+		dma_sync_single_for_device(priv->dev, map, size,
-+					   DMA_FROM_DEVICE);
- 		goto drop;
- 	}
-+	skb_mark_for_recycle(skb);
-+	skb_reserve(skb, FTGMAC100_RX_HEADROOM);
-+	skb_put(skb, size);
- 
- 	if (unlikely(status & FTGMAC100_RXDES0_MULTICAST))
- 		netdev->stats.multicast++;
-@@ -623,30 +652,13 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 			skb->ip_summed = CHECKSUM_UNNECESSARY;
- 	}
- 
--	/* Transfer received size to skb */
--	skb_put(skb, size);
--
- 	/* Extract vlan tag */
- 	if (priv->rx_vlan && (csum_vlan & FTGMAC100_RXDES1_VLANTAG_AVAIL))
- 		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q),
- 				       csum_vlan & 0xffff);
- 
--	/* Tear down DMA mapping, do necessary cache management */
--	map = le32_to_cpu(rxdes->rxdes3);
--
--#if defined(CONFIG_ARM) && !defined(CONFIG_ARM_DMA_USE_IOMMU)
--	/* When we don't have an iommu, we can save cycles by not
--	 * invalidating the cache for the part of the packet that
--	 * wasn't received.
--	 */
--	dma_unmap_single(priv->dev, map, size, DMA_FROM_DEVICE);
--#else
--	dma_unmap_single(priv->dev, map, RX_BUF_SIZE, DMA_FROM_DEVICE);
--#endif
--
--
--	/* Resplenish rx ring */
--	ftgmac100_alloc_rx_buf(priv, pointer, rxdes, GFP_ATOMIC);
-+	/* Replenish rx ring */
-+	ftgmac100_alloc_rx_buf(priv, pointer, rxdes, GFP_ATOMIC | __GFP_NOWARN);
- 	priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
- 
- 	skb->protocol = eth_type_trans(skb, netdev);
-@@ -664,7 +676,8 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 	return true;
- 
- drop:
--	/* Clean rxdes0 (which resets own bit) */
-+	/* Reuse the existing buffer in-place by clearing OWN */
-+	dma_wmb();
- 	rxdes->rxdes0 = cpu_to_le32(status & priv->rxdes0_edorr_mask);
- 	priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
- 	netdev->stats.rx_dropped++;
-@@ -1008,16 +1021,13 @@ static void ftgmac100_free_buffers(struct ftgmac100 *priv)
- 
- 	/* Free all RX buffers */
- 	for (i = 0; i < priv->rx_q_entries; i++) {
--		struct ftgmac100_rxdes *rxdes = &priv->rxdes[i];
--		struct sk_buff *skb = priv->rx_skbs[i];
--		dma_addr_t map = le32_to_cpu(rxdes->rxdes3);
-+		struct page *page = priv->rx_bufs[i].page;
- 
--		if (!skb)
-+		if (!page)
- 			continue;
- 
--		priv->rx_skbs[i] = NULL;
--		dma_unmap_single(priv->dev, map, RX_BUF_SIZE, DMA_FROM_DEVICE);
--		dev_kfree_skb_any(skb);
-+		priv->rx_bufs[i].page = NULL;
-+		page_pool_put_full_page(priv->page_pool, page, false);
- 	}
- 
- 	/* Free all TX buffers in ring order so multi-fragment SKBs are
-@@ -1042,9 +1052,15 @@ static void ftgmac100_free_buffers(struct ftgmac100 *priv)
- 
- static void ftgmac100_free_rings(struct ftgmac100 *priv)
- {
--	/* Free skb arrays */
--	kfree(priv->rx_skbs);
-+	/* Destroy page pool (teardown disables direct recycling before NAPI del) */
-+	page_pool_destroy(priv->page_pool);
-+	priv->page_pool = NULL;
-+
-+	/* Free buffer arrays */
-+	kfree(priv->rx_bufs);
-+	priv->rx_bufs = NULL;
- 	kfree(priv->tx_skbs);
-+	priv->tx_skbs = NULL;
- 
- 	/* Free descriptors */
- 	if (priv->rxdes)
-@@ -1063,19 +1079,42 @@ static void ftgmac100_free_rings(struct ftgmac100 *priv)
- 	if (priv->rx_scratch)
- 		dma_free_coherent(priv->dev, RX_BUF_SIZE,
- 				  priv->rx_scratch, priv->rx_scratch_dma);
-+	priv->rx_scratch = NULL;
- }
- 
- static int ftgmac100_alloc_rings(struct ftgmac100 *priv)
- {
--	/* Allocate skb arrays */
--	priv->rx_skbs = kcalloc(MAX_RX_QUEUE_ENTRIES, sizeof(void *),
-+	struct page_pool_params pp_params = {
-+		.flags = PP_FLAG_DMA_MAP,
-+		.order = 0,
-+		.pool_size = MAX_RX_QUEUE_ENTRIES,
-+		.nid = dev_to_node(priv->dev),
-+		.dev = priv->dev,
-+		.napi = &priv->napi,
-+		.netdev = priv->netdev,
-+		.dma_dir = DMA_FROM_DEVICE,
-+	};
-+	int err = -ENOMEM;
-+
-+	priv->rx_frag_size = SKB_DATA_ALIGN(FTGMAC100_RX_HEADROOM + RX_BUF_SIZE) +
-+			     SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-+
-+	priv->page_pool = page_pool_create(&pp_params);
-+	if (IS_ERR(priv->page_pool)) {
-+		err = PTR_ERR(priv->page_pool);
-+		priv->page_pool = NULL;
-+		return err;
-+	}
-+
-+	/* Allocate buffer arrays */
-+	priv->rx_bufs = kcalloc(MAX_RX_QUEUE_ENTRIES, sizeof(*priv->rx_bufs),
- 				GFP_KERNEL);
--	if (!priv->rx_skbs)
--		return -ENOMEM;
-+	if (!priv->rx_bufs)
-+		goto err_destroy_pp;
- 	priv->tx_skbs = kcalloc(MAX_TX_QUEUE_ENTRIES, sizeof(void *),
- 				GFP_KERNEL);
- 	if (!priv->tx_skbs)
--		goto err_free_rx_skbs;
-+		goto err_free_rx_bufs;
- 
- 	/* Allocate descriptors */
- 	priv->rxdes = dma_alloc_coherent(priv->dev,
-@@ -1114,10 +1153,13 @@ static int ftgmac100_alloc_rings(struct ftgmac100 *priv)
- err_free_tx_skbs:
- 	kfree(priv->tx_skbs);
- 	priv->tx_skbs = NULL;
--err_free_rx_skbs:
--	kfree(priv->rx_skbs);
--	priv->rx_skbs = NULL;
--	return -ENOMEM;
-+err_free_rx_bufs:
-+	kfree(priv->rx_bufs);
-+	priv->rx_bufs = NULL;
-+err_destroy_pp:
-+	page_pool_destroy(priv->page_pool);
-+	priv->page_pool = NULL;
-+	return err;
- }
- 
- static void ftgmac100_init_rings(struct ftgmac100 *priv)
-@@ -1794,6 +1836,7 @@ static void ftgmac100_teardown(struct ftgmac100 *priv)
- 	free_irq(netdev->irq, netdev);
- 	if (!priv->hw_quiesced)
- 		napi_disable(&priv->napi);
-+	page_pool_disable_direct_recycling(priv->page_pool);
- 	netif_napi_del(&priv->napi);
- 	netif_tx_disable(netdev);
- 	priv->need_mac_restart = false;
-@@ -1839,12 +1882,14 @@ static int ftgmac100_open(struct net_device *netdev)
- 	priv->resetting = true;
- 	netif_addr_unlock_bh(netdev);
- 
-+	/* Initialize NAPI before creating the page pool */
-+	netif_napi_add(netdev, &priv->napi, ftgmac100_poll);
-+
- 	/* Allocate ring buffers */
- 	err = ftgmac100_alloc_rings(priv);
- 	if (err) {
- 		netdev_err(netdev, "Failed to allocate descriptors\n");
--		mutex_unlock(&priv->reset_lock);
--		goto err_phy;
-+		goto err_rings;
- 	}
- 
- 	/* When using NC-SI we force 100Mbit/s full duplex on RMII.
-@@ -1870,14 +1915,11 @@ static int ftgmac100_open(struct net_device *netdev)
- 	priv->reset_retries = 0;
- 	atomic_set(&priv->reset_pending, 0);
- 
--	/* Initialize NAPI */
--	netif_napi_add(netdev, &priv->napi, ftgmac100_poll);
--
- 	/* Grab our interrupt */
- 	err = request_irq(netdev->irq, ftgmac100_interrupt, 0, netdev->name, netdev);
- 	if (err) {
- 		netdev_err(netdev, "failed to request irq %d\n", netdev->irq);
--		goto err_irq;
-+		goto err_hw;
- 	}
- 
- 	/* Start things up */
-@@ -1911,12 +1953,11 @@ static int ftgmac100_open(struct net_device *netdev)
- err_alloc:
- 	free_irq(netdev->irq, netdev);
- 	ftgmac100_free_buffers(priv);
--err_irq:
--	netif_napi_del(&priv->napi);
- err_hw:
- 	ftgmac100_free_rings(priv);
-+err_rings:
-+	netif_napi_del(&priv->napi);
- 	mutex_unlock(&priv->reset_lock);
--err_phy:
- 	if (priv->phylink)
- 		phylink_disconnect_phy(priv->phylink);
- 	return err;
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+ include/net/iucv/af_iucv.h |   8 +
+ net/iucv/af_iucv.c         | 779 ++++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 669 insertions(+), 118 deletions(-)
+---
+base-commit: 9287b6bb221d039c444faf4176187fcbf09e8bf8
+change-id: 20261220-b4-disp-d4e86ca3-e5be88f9e40a
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
 
