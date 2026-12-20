@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797774054;
-	b=CiAtsLH06kb/OS/BpYd0fjrSd3cC0k291Z+lRDubzWl0wAIfc1sRDQwGHhlXaJN95bct
-	 vb0Veu4cI9HnJJBhzDtiLWHTHFALKH2CxvD2ChBJheoROO/UVsebtzQu0qrkMyN6tY5fZ
-	 3ugtQRG1/OOMOuHc//tymQi9Ef/laRsmyLhtOTzRdKGrmtM4RYewjxVYwS6BJXYmB5x18
-	 1fc7oSEWhX0EosJj1xWGayGRCpC9wucucfsev2kxkRwTeYObQrnXft2rhx75QcUPtDWc5
-	 wlXytM+cDEY2jzJMxMnHH/aeWU4iucYMNjeXvuWVnSCUyW9EN6k155BbbgB3qCz8QIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774054;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=F6PEhMTQYssH0l12fMBwYccLqoQUqM2IQDW3L2seevA=;
-	b=2g7H6bdZ8pJ6EOpntCcoN9++XXeUvDksgSJGkXsYW8TM5zK2cvqHw0j5zs3FokFT5wO7
-	 PTRzDPOski66S3TcI/nw2Y36kYLw1go0vRmGoAYyvoBOZNDwj6w+KDTBUikUbqzaCJFQj
-	 ZGWfTvzc6phZvRPDUrRqkrTfz2P91i8IPuZkACwx86Q6LTDLvq5kckXIoHoTyQ16uv8Rs
-	 SulUZnSuc+k9Q+ezkK7RZdxKQcB62gMGBegKNg9Z61GMM5xY/XJd8Dq31fBULDp3Rgcfe
-	 kKFgzyRzHaZV4FU+d16KOvsSNF8nu54kBgcwc4IaAzxdVIOGEPw9jXsjyTn/CZkqZAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Gh+WTOYM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013071.outbound.protection.outlook.com [40.107.159.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797774068;
+	b=I2y8uMJzRsfnD271tiiP6yNk090YzHTWfwa9HwIrcFAHCspv8NFnZjthJg674U3NPedm
+	 vcG22W8fkWU9AZctzOio2lWc9pjEemnHPZRCKc0dQN6nLvXsHqwCOltBDupL72iHf4rpx
+	 F6zCZ7aGj+KWzpzko8ozk0Z1EQ6v1lFlz6xjlTsbMnZn6FVHS4vDVaaZW9nGFWk9dXGrE
+	 apHBi/7CpCFe3Rr+d28AA5xQgfb/Zo4jjD63/MIKqM+Pi7plPiChH1CUz0hDBl4H+0QZb
+	 WbFqiy4cScLTy/FK7sxJrLuKVxopToJxP0bCVDmfNzjq3CIUJ2sg9hoF2oRy0fAwkRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Fhu71KPJlHT8U2ir+y/QxuqryHKWbHPe6yFuytvRXvo=;
+	b=ze3I2cUUbzWaOvT1h470iGhQkEMsfpD/08xjf5pG23pICyzK0rD1cbqWUCQr82icyMlA
+	 723VWovytAqCao/eBHxJPXXIpaJZoyISnhn0tv2rKhHuNHxJyGEUIAE6iuP++9J9s8s6s
+	 cycQvY5O4nGfvwWn0ZEKJNwZG4Gm3hl4PnZtR4CuBDPt6RauaOo/yQ5bsE7ZjTA6Ix8q8
+	 ZFK3k7IouZ1JzTlvzw9tc+rgFYZqn3bH0TsfbqT4M2Hm/wJLcTPIz6nOmD2oWW2SeZROD
+	 Yvoh0+GIKJa6cPyZRzG2xasvSE0c6PtPgYZO9KENwHlIgEkVMZ4iCS09SwpKQUc7ZMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kz5XEXGO;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81105606A325;
-	Sun, 20 Dec 2026 13:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81105606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A60606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 13:41:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A60606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Gh+WTOYM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ELREDgNdnzc9l8ofP4MR+TCXgn3J4gGgXdhpO9AZhYsLFUQJhOnwiQEMqZALFWjQYIoLx04xrMn/1jxj+8ffOGwIGFe3y/3MwiWTQDu8MXojKl5AXd2FA+5/qP7ree+2KwaXADcc+2HDqP+zZHDXdTX3ciKQ2d9309UMX07g5Cna+EmHBV9kUFnEOdWj2WPt/pDiwz+YwInkOcjEI5d5MnIRQHaytJlO/VxPlbQk4VH/cFaaRerrtnePNe7/jZrL5F6eHfASFPwqQgWNLBPVyTjGn/milzhr/VL3+rBXU4wuJP/123TA+dijgx/MKzfupSztwPXw/dWq8w05R6N1pQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=F6PEhMTQYssH0l12fMBwYccLqoQUqM2IQDW3L2seevA=;
- b=Ewra8+Df2QE/iLzYPHrNKN0sT3D+0k2fNlsn/5YWau4Gq4Er/egEGm4Y91GNzhhErYrnSV37MQUkypao9MvuBBIXz6C7iR+w19pQgNmBnIj/CBaVH2t5dtltWjJY1dftLd4ZdraRY516H6ato0YnhKWgg+U/ZwGNjDg4yGXC7iEYILJxccLV4YtgZmOH1OQrdJosqgMd2KarWTw7dfirBpCwoN60p4qala8j62THkCgHzoQpiNi9j34T+Apn+i3HfccfBBL6BXhZ3uSoXhBo2DZI1Zg474DRCPY60W+A8SXJpgYfhRNGJh4XLgMHztNSh92L5hr7mWu1zOkcElrFcw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=F6PEhMTQYssH0l12fMBwYccLqoQUqM2IQDW3L2seevA=;
- b=Gh+WTOYMT7n5On6QkTcUWvD2iKz9yj8OolaDqUo6kMuN3Nt3IG7ECvpsDgBlpD6/LOCSeguAcnpDjOlgrmNNbXbpHIs/n3vr6PPCb8CstEn4IQJfUK/TOZGgyse9L9rv/FhTrU99bJQ4pD1Qo2jbPhN1MAhL4Hd6XgxOUCKM60F9ww4X1OwCAmCTM25qh+K0KpCmU8raQk2aIu9e3VKBGBcqJ/rw+CDYMFDHmbUBoHxemzYOe687AsDJsddL0O12Nwh9asYpw78JmGzsxxORHH/5rA5/5DYgSV8UfBymgR+QdesNIsEQQ/AaZ9qFtLKg22PFAFZe3dCvtK4Jbpjfbg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by DBAPR04MB7318.eurprd04.prod.outlook.com with HTTP via P2P; Sun, 20 Dec
- 2026 13:40:48 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0731.010; Sun, 20 Dec 2026
- 13:40:47 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/bridge: adv7511: defer before creating the ancillary I2C devices
-Date: Sun, 20 Dec 2026 15:40:37 +0200
-Message-ID: <20261220134037.611617-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR2P281CA0001.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:a::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kz5XEXGO
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so1494561b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:41:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797774067; x=1798378867; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fhu71KPJlHT8U2ir+y/QxuqryHKWbHPe6yFuytvRXvo=;
+        b=Kz5XEXGO6JKyivQShKqE70Sh5KOw47s2YsoSnDP3pEqvcssGsYQqqKZ/7dMFti9InX
+         UCmi6E+hz6AxEQnZje+g7WDhhjnK+ZniEbRL03ymQhBL02vrAo52yzSDHeN3IE8CZ+zf
+         cuwHAsaY7gIlrHzTvK5weQ30VF+05vepIHlhXgvbJa0jbaxCBhiloSLGxHkuKl/XjVu1
+         YCyOGwAuOcP3U4K/azXaFe53LudgFwgRV4WCaL+tEee+gPE/LoGMn0u7Fc5XTkc5IA0t
+         v6ER5GZvH/OtN2XEtObbguokk+w5Dtr0bOd/DYUcqxY9t2mWcTjNdwX4LkTS4Hg3D1z/
+         WEbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797774067; x=1798378867;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fhu71KPJlHT8U2ir+y/QxuqryHKWbHPe6yFuytvRXvo=;
+        b=NjDPB6uVZh71+PM9mhbeOa8JCX+Wukx5sLgpDVp/D8TMpI5SfRZWmbmm0AHJibVVvq
+         LraoPsIIg5uue3mArMqz6dy9g4uqWyo3EfKRBBNPhboCYIEL9FnQpfWqpTExjRN8uzN6
+         hCHd4V/6xm7m9fCsbXnvDbOsu8IOogE2AOuP5V1L/sHFG1HMGciYDWXrJcePt7eX1bo+
+         pmtA7tTHkLIuFpDfzqqb4GtFyMGnOvvOs3F9QzoGPvYEOc2+eIkMJYmxJi85zl1H2d8F
+         2Zh7BLSXNSa9RkwDW48CIOTNdb7cdJ92UQyd7ST9spJDM0zGlkjdipdQM4sShfe53H3q
+         0zlw==
+X-Forwarded-Encrypted: i=1; AL+hErH65ZsQe/Hbed4Rdy0fc6iOuGZUdWVkIaDDZ5K2mQNuubqVhmg/pp8L6NhYtbcgSv3sTkBy4lpWTnpnrqQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjgwFFuDZivFAIdf3E1FjzFD7aDIhq5C4qqw6UUoI13CDEl3e2
+	W03UWcnkC7/AC4JSuybO6IVaVDCuwI5Ddg0NtK41nozFBznKfcTW3jBy
+X-Gm-Gg: AZFdTZd2KaETBRwtj1UwlZdH1/uqz2XGAB4qQx621W154zy2rmUg2C741j59zjicHZT
+	LeVr6mRYLMCzh6Yhs4B2C/didOSJ995+0fls73Th5CvSt7lMRCvW/pOoSKnbBUy875AGe6ZIkjg
+	bVK6g7Vgak5plfuUwr1XcoCRO5DFhpDdWxhfKj47xmp5HsGWHounEWmerf7DJKX2HcXF29UQXDB
+	BcE50kLr1UPljE8PHBIZ2lrLdeGoRzCw0OPBoqELBwV+Vcb6Uznaizd9YorQ9TuMtGltp1jltzq
+	4VcB7l3Ob8r4FqN481XzvEOVVRAhSSl36ZBK0V9rJ1JqdVQ738LRpByS/fAm0LAtpVA7iMV6A55
+	Bqge2wLcDbmtr5J+cZUiFE+FEU4pRtQbRz490I8LUZABP6Dy0u3OsmmeFBA6bQgHQFMDMRQIlHQ
+	DZRyD5f0cMKJZXeHpZFEDJRmBULXz/p+l/e1juZlez62MWlg9Ld5/GOCy3fAkhsL3sJUSxHYTVt
+	MekbkOICXLEjVd+PTN/WhMB8raQ54Zkw3kUkkQnf3SOPx/BepoThJ6xceYltDbdQPLuD9yQ9Fr9
+	y203r/vIzLpYGm4E5eSaPLDoK3Z5UMN0tcPJQ/SLQGt+6/qh2AM=
+X-Received: by 2002:a17:90b:280e:b0:3b9:59e3:55c4 with SMTP id 98e67ed59e1d1-3b9b3d5dc1bmr3167246a91.54.1797774067270;
+        Sun, 20 Dec 2026 05:41:07 -0800 (PST)
+Received: from thangnn-ASUS.. ([2a09:bac5:d435:e6::17:33e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm7843528a91.12.2026.12.20.05.41.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 05:41:06 -0800 (PST)
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+To: syzbot+44c7cef8c6690ed380d8@syzkaller.appspotmail.com
+Cc: jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [syzbot] [net?] BUG: workqueue lockup in devlink_release
+Date: Sun, 20 Dec 2026 20:41:02 +0700
+Message-ID: <20261220134102.20034-1-ngocthang2710.1999@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b246a4a.9b13f5d0.1928f2.0001.GAE@google.com>
+References: <6b246a4a.9b13f5d0.1928f2.0001.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,113 +103,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DBAPR04MB7318:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6298c4e9-390d-44b5-b562-2177e60f31d3
-request-id: de80a5b7-6561-43c7-caab-08df5e9edab3
-X-MS-Office365-Filtering-Correlation-Id: de80a5b7-6561-43c7-caab-08df5e9edab3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|376014|1800799024|7416014|366016|18002099003|10067099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	+2NjFVPxe3UG7xjYJ0TtODs++biX3lUBEjErLsZypCIzPxMK7DNx09/F5N2Fep4f2Q6JuS4lW0zXr3pUy0qUJEoJWnYgGOhRmRke65BjQz2QQnbdGgpqVXWOzB2Zo5AKFyiBJUC2cmXwT2RKxp9sDwAaO5gpILUwAAHT1fEpK1kHfKv7ifWkOLpnA7TyBYnJggBxA9ZCeNsZawRFc53uNpK4gdNoFz1VWQca3s8YOPZns1zaweY/XLjvE/hQOi9hVn3Jf/4XUoVhwgpRmjnu+CvS0lfZhQYzPMz8tZuENuuQLcz68kIyEds3aoxKUYdFi+Ph3a+RKNvcxFfo8GD8jaG+sswrgY+C8gMdeXbDZMjh9y+AqXbjE7cwDvTUPEt6+iHOIrFOt5j+q3gTdX/IubzdHSTn1QGGH95cOapEq6kChIJb33acBBfj8YahthMnjcXKmaJUR3CODVU0wV2CA9up+korgZwIdD35gAyJhl9fYPNodayxW1Q9Nv6GWVcyFbMqovkC8LVKQmoHememiKdS3TmCaYB4wHtvlTGLUun+QcjWAfL0M1X+Dn3aOVxm8crxeDpC5SrjJOObISlwwHZS3jM50CjpAmqMXZbDC1wtsHWZZXUcxbhEtK3JYwWmTumRHLa82dK2sxdhglIlNWyzrxWgN0lR51oSQuBSw50=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(376014)(1800799024)(7416014)(366016)(18002099003)(10067099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?0ltMr05HqdJEzD0gq3+b/Xdu489D47d5kOiTFdS/rfatdp6RNE9BxNvFMpuO?=
- =?us-ascii?Q?m0EtYwADufUQZLHh3cV7U3JSaY8NRAb79cbPNYxE5uladIKVdyfjrQVp6Anm?=
- =?us-ascii?Q?/pvSRzPK7jOOJx8SXHpXVWB8LwEfPcL17NTRbteFWbqowOf3IOY4mpjseiry?=
- =?us-ascii?Q?BqtABlXuS6YHUjwRysCZP+yga7XWeWIrofBYKA41rYcopXlm8EmZQKZQkSed?=
- =?us-ascii?Q?M8yc0EBNlK5alH1NtxIkARjU6fh2WqAs0dnnulfaY+RrDwHHAw9/7HGcYkrm?=
- =?us-ascii?Q?M5To0orS6p57Wya82pYsHIY9QFmUT5hL8xxaX58uD2MXb324AYGORneOa9ra?=
- =?us-ascii?Q?V1D7HLObJ2dohIO0/WzMhv49LlXlK24S6l/+RqkhemdOUcxS9wnvqumlr60z?=
- =?us-ascii?Q?mby51XkX/uTiw4HlSPqwW39j1ZSzMHeY6xuWBlCdXlti24Vzf7X2+0IBs9tj?=
- =?us-ascii?Q?5pzHed54zZ/rXCZZ/5AyND67dS4PPXsWVJE62QlfNcdYKx/tEdob2JDHBBys?=
- =?us-ascii?Q?mnLwcc6lKIBmUDlNyEAdIGRrHEhbWD8kjn31ZYQBDqEpzrmnuwdxBy0QLT0t?=
- =?us-ascii?Q?82eqbqo3J3olhMfCDXSyiFelB2qDjxd21TufuGuzriqgCz+rk0tsJWX0+BNs?=
- =?us-ascii?Q?Hp1lq6ibWWet/ffIP1Dksnm+t4MoA9o5PZXuexKQL+B9hFoCSXXZDID+oOHE?=
- =?us-ascii?Q?RlF55QWzXFv197cWVdyT6Z8BoQedtOLs5WD0SEsRVHj9J481IVV5qNekTca7?=
- =?us-ascii?Q?biJoCsP1pF5TZIeqZTuZI+DjfUFCJIJa/XpDOI0VFKdNYTWqyjJSR1c/mgi6?=
- =?us-ascii?Q?5rl3RbRsEaEqa9xsqw8RijxjEFikQshPdKaYHa9oszMk5mdBP/sSLOAsinzp?=
- =?us-ascii?Q?Gc8wey/yUaQbO9CNycrQwlmWJRNG94TayxN7YMAo9w0DWWy8Kzf4r6WCv9f9?=
- =?us-ascii?Q?I2GWStmXFH2KPUwAgth82H0jWcGrtADYz7HLgDIU+m3a/5vet+6TQAYK0SEx?=
- =?us-ascii?Q?7eJbPrkI2PAcLWzkBR3RIO7Q3N2+PcRD3wbA3AsZmLNTGvIkIUF7Eo+2rSwI?=
- =?us-ascii?Q?0AZWM4082QSnDzp5Zl/+wpjl499mMvRcbRcnsnMjeFWZsXPDczi8rOelD59E?=
- =?us-ascii?Q?zpBDNywdblH8o5fsjBCmOexYOYuQy+lhSJkwzymdwM8dZ1uCPMcegvkxik3L?=
- =?us-ascii?Q?67G5zE/Iu4cs22M9aYPsAD3R2X1c232/osCU71NPHnAyFdb3tzg4bkinvdYa?=
- =?us-ascii?Q?qfdHN1H/Qd5a4OHIFh3U41X6PKncRzU4jBsivZJXjaoDBRFhYxeDmjO4OWOl?=
- =?us-ascii?Q?NpM2fwBuUtfzM0lmVi9ZlCTMMfQ0n/cCaaoOwmd1EmNZ8ktEQggmJx1xtX/O?=
- =?us-ascii?Q?c2yUT4dvNMEGIwD0h32Wn6XYyFgnNnVbg7ljc5pRbb+YG9MMb5NHzeij6LT/?=
- =?us-ascii?Q?RcZCkV0TiIVHk1GQ4eFKItaHzI1KR/ZqtmYPpRa8VKo6PgTOM5jCvkx3OXM8?=
- =?us-ascii?Q?7lEilMJtCbt5Vlsto8BwjBsOW0mzhAPR8u8zns48VGZc4eeULxVJiJn3xjqg?=
- =?us-ascii?Q?086Cv9NR9PddXcHYUtlGoU1vU0wqCUXnqAz8i+wZF6QUZl7MPsbk53wbvcmy?=
- =?us-ascii?Q?Tb6jpA3aVdhbh/omdJreTMVa+AsO2hYqsIecJSLzh77OpULYzFS8aO7a1Key?=
- =?us-ascii?Q?UuFaAOCW9A63NTJFp/Iy3OXuWYzs1gv1BXCefJdjMLa/c4Y/h5+rCgyOi2hx?=
- =?us-ascii?Q?F827WLwCDA=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: de80a5b7-6561-43c7-caab-08df5e9edab3
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 13:40:47.8471
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pWkFWD3mZG6hAhbvP1qPAWFXaBD0LntWINHSgN8AnVri5j7KC1+3mTtg6PkSNOvxvSwNkQlopAOR/Odh0bfxbw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7318
+Content-Transfer-Encoding: 8bit
 
-adv7511_probe() creates the EDID, packet and CEC I2C devices, which
-bind to the dummy driver, and only then looks up the DSI host of an
-ADV7533/ADV7535. If the host is not registered yet, the probe defers
-and removes those devices again. Their binding has already retriggered
-deferred probing, so the probe runs again at once, and this repeats for
-as long as the host is missing.
+#syz invalid
 
-With the driver built in and no DSI host driver, as on an i.MX8MP EVK
-with the MIPI-DSI to HDMI adapter and DRM_SAMSUNG_DSIM disabled,
-deferred_probe_initcall() never finishes and the boot hangs.
+This is CPU starvation of the per-CPU kworker on CPU 1. It is not a
+devlink bug. devlink_release() is simply the work item that happened
+to be in flight when the watchdog fired.
 
-Look up the DSI host right after parsing the device tree, before
-anything is created. The DSI device is still registered and attached
-at the end of the probe.
+The C reproducer is not a plain user of devlink. As root it:
+  - disables RT throttling (sched_rt_runtime_us = -1),
+  - sets the CPU 1 fair_server runtime to 0,
+  - pins a SCHED_FIFO prio 99 busy loop to CPU 1. The loop starts
+    when it sees a kworker in devlink_release in state R, and runs
+    for 100s.
+After that, no CFS task can run on CPU 1, so the kworker cannot finish.
+The NMI backtrace in the report shows the same thing: CPU 1 is running
+syz-executor118 in user space, and the kworker is preempted
+(preempt_schedule_irq) right after the IRQ restore in
+lockdep_unregister_key(). The worker is not stuck in devlink or lockdep.
 
-Tested on an i.MX8MP EVK with the adapter: without DRM_SAMSUNG_DSIM the
-board boots and adv7511 stays deferred with "failed to find dsi host";
-with it, the DSI device attaches and the HDMI connector registers as
-before.
+The 12/15 crash without a reproducer looks the same. The programs set
+SCHED_FIFO/SCHED_RR on their threads, a bridge loop floods softirq on
+CPU 1 (~52000 "received packet ... own address" messages per 5s), and
+the pool dump has many other work items stuck for 40-60s
+(cfg80211_wiphy_work, cleanup_net, wb_workfn, reg_todo).
 
-Fixes: 864c49a31d6b ("drm/bridge: adv7511: Register and attach our DSI device at probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
----
- drivers/gpu/drm/bridge/adv7511/adv7511_drv.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+I ran the reproducer in QEMU (x86_64, 2 vCPUs, KASAN + lockdep) on
+4f069ab1ec24:
 
-diff --git a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-index d3964adbb1067..bdcb3b71bcc69 100644
---- a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-+++ b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-@@ -1245,6 +1245,16 @@ static int adv7511_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * Defer before the ancillary I2C devices are created: their binding
-+	 * would retrigger deferred probing and loop while the host is missing.
-+	 */
-+	if (adv7511->info->has_dsi &&
-+	    !of_find_mipi_dsi_host_by_node(adv7511->host_node)) {
-+		ret = dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n");
-+		goto err_of_node_put;
-+	}
-+
- 	ret = adv7511_init_regulators(adv7511);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to init regulators\n");
+  mode                                   lockups  devlink_release max
+  as-is, workqueue.watchdog_thresh=140   0        61.3 s (31313 runs)
+  as-is, workqueue.watchdog_thresh=30    1 (*)    41 s in flight
+  same netdevsim churn on CPU 1,         0        164 ms (83148 runs)
+  no RT spinner, no sched knobs
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
--- 
-2.53.0
+(*) "BUG: workqueue lockup - pool cpus=1 ... stuck for 41s!" with
+devlink_release in flight at lockdep_unregister_key+0x187, the same
+signature as this report. The repro then panics because it sets
+panic_on_stall=1.
 
+Without the RT spinner, devlink_release takes at most ~160ms under
+KASAN and lockdep, and no lockup is reported. A cond_resched() or a
+change in devlink or lockdep would not help: the worker is already
+preempted. It never runs again because of the scheduling policy that
+root chose.
+
+Thanks,
+Nguyen Ngoc Thang
