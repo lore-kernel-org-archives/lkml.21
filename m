@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779422;
-	b=dhy4Mb3E6tZMigaixz6f82Fk2QZMhm1J9cYXd2x1FiM84PYMM26emFtWrGtxKTbVWGRb
-	 ds9dEn7j0XGXkVGvRkh1XNfu8c9DATZ1sFvk/oDmkqJjTWloOfTlldX9Cc9W6n4c4nMCa
-	 PMri/S3hUvIoLYb3LQZapY97NwNmHgxVEzSg1g8EDfARbGGpd/KPUWVcNSn6rs7jXjF6D
-	 tkj9QL4zelf1pPWMr/LvKkfwFMQVO9VkjDaZo7+kfoBzgxKIB4tcfTYn+DTNVGyW/ZnKV
-	 FnbYTPduRuXb0zgBVICQ++fQT4VfGsMkiiwm8VJkEhx6GNvK/kva2C3wBCyFRxQI4dg==
+	t=1797779423;
+	b=usTGl6A5TsK4iXnvpjvlly3S+Rv3xRQ40qFYc86rrsV7u+YH3ZaeROrfDleFkzspCZP+
+	 kPKxkuDvykkpm889+ibQO0TDTs91VYXoHFcep8kc1mKI7UEZOlg+7VxN6RUf/jMZZnfXd
+	 6NpjfWxlub4nCuVRjdZ2kkpNVfA+VOEH0a45D77tQLiqdAqSGMhcEEP0WaFLeWlKaYVUh
+	 MCMHCxu3zIRoUmg2X0mNsdgzDt5aHprNhuRpzedYF62MF3wQynJ/tO/9Iv9f3KaKJXkYL
+	 hHJ0uluK2ClCjF0VAS5ibJ7oDTCJCfs/5UqRZOkY1pLnM5YTSqeHaca/LU8eqgTa53w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779423;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=GgMow4FHSvjl0UH8WrXitJIiwAKjrlHoEBot/7n09QU=;
-	b=oxAejSK9G/H5Yr2Ss4a8aQ/rcklu7d4slFk6P4DCV/zW7NGI9RoN/F918wppFY5vJFAk
-	 sEo7pW4CTfamjxgp5+xTAv7kKZ4v9sqRZtQaIgH1SFOPLyAISsFNTOfaQV93Rj6iUYhEY
-	 /jz961wY6//axnsAALuwKwyRWFrdNc9cblCTqsUz2rBauqf+OVBWlrQ/58mCA0fFZgT32
-	 k0I7tE0lKasAzryueuQ1H8YtoJXl3sbU4QNNfLUgVlQ5ooJ8Qq9HNwAOLi9CVMhGjGEiM
-	 utw0dUg+T3blkB+JrjXiKRLYkRgJyNJyK7NnGrlyksuNq2v2ofu8DIuB9ZEWls3s3hA==
+	bh=ZSRVh2xTaCbNcUnqz6y6nCeCdWcpdHwhw9ZW4jNb9r0=;
+	b=q6cZX9ReuHKlGoaioXn6A6IQta6J/gFtt2VWQIUNzQIbl9cqcIvQQq3Jaaipq/c8aifd
+	 42D1hXl588gkp+HG9pryGX8TRHxhhNz6JpuhmK7cjlwhY9Yxr3gaPYGmwCii+jfbCfckD
+	 nhnDqzEhA9HhffE0eMBUqjFz4EEizaxXWbWrXBgQ78yQsWxvVdA7jXPQ8e+sHBDl5L9Nr
+	 Z7npAqr4fpS9nYKrBETOt7QyEmsrQQJ1pOMTzv8F9X7S0u04qlaVcmrm4CkUKsaLoaKMC
+	 6i390us7tjnMlE0E/Zz0uszNYmXw68Fl5id1rCRm5M8J4LUPyphmLGBnsH/YxPuZixg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOrm+rU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7FX5xJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21187606A33A;
-	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6409E606A333;
+	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOrm+rU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60781F000DB;
-	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7FX5xJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF911F000DA;
+	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779421;
-	bh=GgMow4FHSvjl0UH8WrXitJIiwAKjrlHoEBot/7n09QU=;
+	s=k20260515; t=1797779423;
+	bh=ZSRVh2xTaCbNcUnqz6y6nCeCdWcpdHwhw9ZW4jNb9r0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=loOrm+rUnOgkMa6hvlA/ljQr5BJ0OvBzDpEeQXW2fpyKZjzc8/WLFa/uR5tj0tDri
-	 3yRqkN3xWYFmRRnuxRqchO/DvW0u1X2FQ73e726eJixodcv9g3rVTCXZ6UeiXunice
-	 7lviXunvCiDZDxCto7dG5uHHjZYan3aqyPNyouCspP3Gw8Nd/B8WsDKmMsbeWoN1j2
-	 kkJQNhd41XmtJkfDSzJd/og9KAZr4a1xt73R9GaC8MpDnEmW/ZCdkZuEbgN4ZCF8xy
-	 MyHOSy9RQX5X5xF1mAYUysRTzs5WuGbOHtW1cHGiu45fpl++srdU8K1sCNpn3xsZWY
-	 AlRaQS8pdFI6g==
+	b=S7FX5xJa84Z/HRFt2ggkSdWVnw0x3X7G7UX74vWmc8RqUo4S1PBKF5ehwfnOyiT3I
+	 /n7xyr81Kixbr6l9SLBxFGoosQKuvx0BG2nEMK21MdTcdu0EwTd0xA88KtEC1lhNc/
+	 +7fptwvmGnEPBdhsgs5/3RAvGXMqpgDoUlT3rPzhFnXiQvwOmt8iDNfSn+LH/UY4G4
+	 euJY2oV7xiDtbMQ3ilbUKrkhr1di1mZ5dmv0YwUSvuSy/VpNEPvQ/jhUfrCx1+crKf
+	 EE81nlyxKbjLJ+lxNPJhUtGSraEG3hHVNBkox2zm1FclKDizCZujEopwrELV29L0p6
+	 BplL5FKTHlR2A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBA13809A18;
-	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32D473809A18;
+	Sun, 20 Dec 2026 15:10:23 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,48 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v12 0/4] net/sched: sch_fq_pie: add per-flow
- class
- statistics
+Subject: Re: [PATCH net-next v2 0/2] net: ethernet: mtk_eth_soc: fix the PPE's
+ flow accounting setup
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179777942024.2821431.4678420951514000181.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:10:20 +0000
-References: <20261215185434.389210-1-hemendranaik@gmail.com>
-In-Reply-To: <20261215185434.389210-1-hemendranaik@gmail.com>
-To: Hemendra M. Naik <hemendranaik@gmail.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
- jhs@mojatatu.com, shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net,
- toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- vishy0777@gmail.com, tahiliani@nitk.edu.in
+ <179777942174.2821431.6437568195617781584.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:21 +0000
+References: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+In-Reply-To: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+To: coderbri coderbri <coderbri@gmail.com>
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 
 Hello:
 
 This series was applied to netdev/net-next.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 16 Dec 2026 00:24:30 +0530 you wrote:
-> FQ-PIE runs an independent PIE controller per flow but exposes no
-> per-flow statistics. This series wires up fq_pie_class_ops to expose
-> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
-> 'tc -s class show', following a similar pattern as FQ-CoDel.
+On Wed, 16 Dec 2026 12:05:52 -0500 you wrote:
+> Two fixes to how mtk_eth_soc sets up the PPE's per-flow counters (MIB),
+> both dating from the commit that added them, 3fbe4d8c0e53 ("net:
+> ethernet: mtk_eth_soc: ppe: add support for flow accounting").
 > 
-> This patch series is accompanied by a companion iproute2 patch series that
-> will be posted on net-next as well.
+> Patch 1 turns on the MIB counter cache, which mtk_ppe_start() means to
+> enable but leaves off, and turns it off again in mtk_ppe_stop(). On
+> MT7986 that takes about 150 ns off each packet the PPE forwards.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v12,1/4] net/sched: sch_fq_pie: add per-flow statistics via class ops
-    https://git.kernel.org/netdev/net-next/c/7fb20b4b417a
-  - [net-next,v12,2/4] selftests: tc-testing: add fq_pie per-flow class stats test
-    https://git.kernel.org/netdev/net-next/c/9a67a643d5a6
-  - [net-next,v12,3/4] net/sched: pie: correct tc_pie_xstats field documentation
-    https://git.kernel.org/netdev/net-next/c/49f99fe32c65
-  - [net-next,v12,4/4] Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
-    https://git.kernel.org/netdev/net-next/c/8f76771cd797
+  - [net-next,v2,1/2] net: ethernet: mtk_eth_soc: enable the PPE MIB cache
+    https://git.kernel.org/netdev/net-next/c/161d2c41746b
+  - [net-next,v2,2/2] net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
+    https://git.kernel.org/netdev/net-next/c/6ed628e598a2
 
 You are awesome, thank you!
 -- 
