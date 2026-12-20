@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760799;
-	b=W3tI+BnmbHKYFwPG9OuGrH9cIDkHn5oORVe2S78xKAjiShEUfvGNiDgYzH53PIaczE5q
-	 5fbptTqFt4EFQBm7aK6MCORIna06+t/dYBIZP0IPOhwG/p5cFPGByX/MFqx8OD9MCWOP7
-	 DFggHziR8UXLeuExDc0oV57CSgWpDmbtq8P99ZRXuzfmTi1MENq6gGuR6H4G+KKu8kNJG
-	 gC/I56DexqDpAWBrAoH959J4Si8HPRZXZCpeRhOpQDpXuqLRzbtUc2J8kNFgL1QhDXIjp
-	 1r/cVdcckoVhAd62iL++oizWrDUQeF+oABnrUasuEJ+C6GmrwU8AA1U4df484PPKFyw==
+	t=1797760842;
+	b=YGxFMeiaHg7IIB922Yg6T5xHfS86lRejllw3GRFt770rKfxQDpyav6nX6xWFeMQg/mIV
+	 //CWKzd+7or4c2by6VdQhykaTqJGYqPmqeXsYnIxyHAQ+brQLShOcb+OsQBnMcxDAMaib
+	 xbwAzzFFV908W+7sg89HktdqWSGG6N2hF3Tb6E45YphhlvPNPYzmC/gmQLVoXiiJj/Dmv
+	 AFC12xn2r/XnnosZaLgk8cb2W5ubo3ZxdIhiX9GsPtuEOIg0zMBDSLTbQH4dhywpFVhjC
+	 w90Je57WovFc5scqbJeNpEsUtToecm94PpJJ56iR9w08lCzlIL3NJLcZcb/3C8ncNlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760799;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fI0tcZKzO2qS6fE9B+iZI3j9jchxM0CEhjwRplMDYpw=;
-	b=w/DDjMxnyxPLGCC2TqhVgIcq+1uXVebcV3lYFpYgE1XkicZOv4rSGGwpltE0XILyyCn3
-	 412BTuhmn6xCDYQLUhjF3e4GDyBP3cFUZH1hzkV8l7BlYcaCtIZ0pDv5NZ2HlVBNmh49F
-	 XuZSz0P9TFVkpkPdTgRAf4haDeZ/BgpCbGYn1fDSB7I9CN5HFPVnLNEkJBF3R7gPx9LPd
-	 cv8ZeFyIA9E27jQO2+K9c/VR5Egz1dGA1/+UW9EXcPT+OzflsNXSWAel7g+6v0Nv6+mn9
-	 9QqScDg6UJxbmavo+IXxBGuSThnwJJHRuwh+vvGpa5Y+TMyb3/+i+W7FnVcLv6wL8Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760842;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=pndq4GYykSCbph5SRukGCmfA7wKolxsYqxIgXJVt/Ts=;
+	b=aWi34msX7drhrcdXYXvIprqQrMgXY/73yMUpu9DOQaQYTwG8ICgJWxlJjuNWRM2vwKm1
+	 70BuftHkg611BtBWXLQA45BhyIwMrzN3c+7nGPm1DpT5xF9IIW7lHZBWntbdObOmjzN8G
+	 nb76K28w18LSbcvbnJtGndNyZXHC1vncNLVFI65xsGm8TqgPYQH5bWzlfXnKBmwYnuyLr
+	 1bZAsnA59YDt3uvE4+xU3sRArV4MM/od/5wBo5YlFHHWo/6rdYqoRGhu45Q07Q7Ff/Rgu
+	 gTK4ulNYqlQOHwQlZrZUYWJSVkANZaHlfY+j69uFtKg5psx+sLl3Tl7OUZAZ2j9BTNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wxwi5Vvu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XdF5peB1;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FDD606A31A;
-	Sun, 20 Dec 2026 09:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED14606A339;
+	Sun, 20 Dec 2026 10:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED14606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wxwi5Vvu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937B91F000D9;
-	Sun, 20 Dec 2026 09:59:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797760798;
-	bh=fI0tcZKzO2qS6fE9B+iZI3j9jchxM0CEhjwRplMDYpw=;
-	h=From:To:Cc:Subject:Date;
-	b=Wxwi5VvukhF9d1zfyjShKoK1WEh/lV0Umk80RSvshbyuuioPLdsRfe0LCdv/utTuz
-	 xGydorWknMS87a54KzHDAGspPMICk6zpy0YxPir10bcXWEw4ShCdMGMMy0hA318Gko
-	 E7bAEAB4N4qiu4UDbUNLrYi+Ikj6FV/7uHZlkCASg8m07kVcd8iGjkFCu1ehBNd+Nd
-	 wmXetqayvp7oRmgcbmbIEz5tQ5qr+jbHDpE2w9PDooJH4t/fQVCdzdR1FCWwZAw+R1
-	 X+KC6YvNjBR3pSZtBocYmcQ2uLcS8rW+W9bARbQWQgeKTh7MxEEUX63cE5F2nlKUTk
-	 +0nSMV84gu7XQ==
-From: Mike Rapoport <rppt@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	kexec@lists.infradead.org,
-	liveupdate@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] liveupdate: updates for 7.5-rc1
-Date: Sun, 20 Dec 2026 11:59:52 +0200
-Message-ID: <20261220-liveupdate-v7.5-rc1-80d52f3874f2@rppt>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XdF5peB1
+X-UUID: 326413a0fc5c11f1b9cf3d4034dccee2-20261220
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:To:From; bh=pndq4GYykSCbph5SRukGCmfA7wKolxsYqxIgXJVt/Ts=;
+	b=XdF5peB1wtLbcJqb92Ee+qrfyd7haAGhfnCMKrm60M1Mw+mCCh0uZZqpSX+Ng/tj+5drWywRPRhSjDDA8z/clLa+fu/IfvMzP/2ckz1DWmpdtdvODlmKly1/J/Gs6aAYEC1RAZYBuCV06735DotE7hBB9d8tCjdHsVPD6CjX5kA=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:da7c557d-ff66-4efc-a0fa-5283930ac5fd,IP:0,U
+	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:71efaa54-9102-4070-9a67-1b2d072c6e82,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:2,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
+	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 326413a0fc5c11f1b9cf3d4034dccee2-20261220
+Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1762172525; Sun, 20 Dec 2026 18:00:33 +0800
+Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:32 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:30 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
+	<sakari.ailus@linux.intel.com>, Laurent Pinchart
+	<laurent.pinchart@ideasonboard.com>, Mauro Carvalho Chehab
+	<mchehab@kernel.org>, Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
+	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>,
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>, Houlong Wei
+	<houlong.wei@mediatek.com>, Nathan Chancellor <nathan@kernel.org>, "Nick
+ Desaulniers" <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, Nicolas Dufresne
+	<nicolas.dufresne@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>, "Hans
+ Verkuil" <hverkuil+cisco@kernel.org>, Sebastian Fricke
+	<sebastian.fricke@collabora.com>, Guangshuo Li <lgs201920130244@gmail.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>, Haoxiang Li
+	<lihaoxiang@isrc.iscas.ac.cn>, Qianfeng Rong <rongqianfeng@vivo.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>, Alexandre Courbot
+	<acourbot@chromium.org>, Xiaoyong Lu <xiaoyong.lu@mediatek.com>, George Sun
+	<george.sun@mediatek.com>, <linux-remoteproc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
+	<llvm@lists.linux.dev>
+Subject: [PATCH 00/34] media: mediatek: harden stateless decoder handling
+Date: Sun, 20 Dec 2026 17:59:54 +0800
+Message-ID: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,232 +97,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-Hi Linus,
+The stateless decoder uses separate LAT and CORE work and keeps firmware
+and media-request callbacks across several lifetime boundaries. This
+series validates format, geometry, and buffer inputs. It completes
+requests on CORE errors and serializes firmware callbacks with
+instance and device teardown.
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+The main changes are in the MediaTek vcodec driver. The VCP and VPU
+provider patches synchronize unregister with callbacks. The media
+controller patches keep the callback owner alive and finish request
+bookkeeping before the driver can free its request and media device.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+The integration tree built and linked on arm64 with Clang 20 and W=1.
+That configuration enables VPU, SCP, and VCP firmware support.
 
-are available in the Git repository at:
+The series passed 144 hardware decoder performance cases across H.264,
+HEVC, VP9, and AV1. In CtsMediaV2TestCases, simple decode, adaptive
+playback, and both maximum concurrent-instance tests passed on each of
+the four decoders.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git tags/liveupdate-v7.5-rc1
+The final results from 10 video decode CTS groups were 1,710 passed,
+0 failed, and 800 skipped by test assumptions. Two groups were rerun
+after a CTS process crash and an ADB disconnect.
 
-for you to fetch changes up to d9ff51319ccb94098dc7a48ba04c1e4213e3922c:
+The 38 prerequisites are based on the public series below. Apply VCP
+remoteproc support and the decoder binding fix before MT8196 decoder
+support, followed by MT8196 encoder support and MT8189 vcodec support.
+The prerequisite-patch-id trailers identify the versions used for the
+build and integration tests. The integration versions include rebases
+and the VCP mailbox slot-count correction.
 
-  selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped (2026-12-14 11:54:09 +0200)
+MediaTek VCP remoteproc support
+  https://lore.kernel.org/all/20260427111446.22955-1-xiangzhi.tang@mediatek.com/
+MediaTek decoder binding fix
+  https://lore.kernel.org/all/20261019212431.4109371-1-robh@kernel.org/
+MT8196 decoder v11
+  https://patchwork.linuxtv.org/project/linux-media/cover/20261219093423.2468448-1-kyrie.wu@mediatek.com/
+MT8196 encoder v8
+  https://lore.kernel.org/linux-media/20260914073423.16131-1-irui.wang@mediatek.com/
+MT8189 vcodec v14
+  https://patchwork.linuxtv.org/project/linux-media/cover/20261220091337.2622229-1-kyrie.wu@mediatek.com/
 
-----------------------------------------------------------------
-liveupdate: updates for 7.5-rc1
+Changes by patch
 
-KHO:
-* Fix KHO bootmem sizing so that it won't count the same reserved memory twice.
-* Drop the handover if preserved memory could not be reserved in memblock to
-  avoid freeing that memory to the page allocator while its user still expects
-  to restore it.
-* A preservation split at a NUMA node boundary is only partially restored.
-  Take the order of each chunk from the preservation itself.
-* Fix accounting of KHO bootmem in CmaTotal and in /proc/zoneinfo.
-* Enable KHO on 64-bit RISC-V.
-* Document that KHO is an expert feature that can affect workloads even when no
-  KHO kexec is performed.
-* Small cleanups: build KHO into a single kho.o, rename and move its files,
-  and fix printk formats, stub types and kernel-doc.
+ 01. Match decoder fourccs to the OUTPUT or CAPTURE queue type.
+ 02. Reject busy S_FMT requests before changing decoder state.
+ 03. Complete AV1 and VP9 requests on CORE errors and honor the AV1
+     completion handoff to CORE.
+ 04. Recheck CAPTURE plane counts, offsets, and capacity at decode time.
+ 05. Validate AV1 tile coordinates, bitstream ranges, and DMA bit counts.
+ 06. Bound AV1 coded and upscaled dimensions by the CAPTURE geometry.
+ 07. Check VP9 frame dimensions before LAT setup and again in CORE.
+ 08. Check HEVC SPS dimensions against the configured CAPTURE geometry.
+ 09. Reject VP9 references with stale dimensions or insufficient capacity.
+ 10. Validate H.264 SPS macroblock and map-unit dimensions on all paths.
+ 11. Clear H.264 DPB descriptors and reject missing active references.
+ 12. Join CORE work before freeing queue buffers and frame data.
+ 13. Drain CORE before replacing VP9 motion-vector and segmentation buffers.
+ 14. Drain CORE before replacing H.264 and HEVC motion-vector buffers.
+ 15. Free partial H.264 and HEVC motion-vector allocations and retry.
+ 16. Clear single-core H.264 motion-vector buffers and DMA slots on failure.
+ 17. Keep H.264 request completion in CORE after the LAT handoff.
+ 18. Initialize stateless H.264, HEVC, and VP8 DEC_START payloads.
+ 19. Validate decoder IPI acknowledgements and serialize command results
+     per decoder instance.
+ 20. Protect decoder IPI contexts through callback completion.
+ 21. Serialize VCP IPC callback unregister with in-flight receive callbacks.
+ 22. Synchronize VPU IPI and watchdog callback unregister with execution.
+ 23. Separate last-close firmware release from final provider teardown.
+ 24. Unregister SCP IPIs before shutdown and retain the provider for reopen.
+ 25. Remove VPU callbacks before dropping the provider at final teardown.
+ 26. Validate VCP receive lengths and drain receive state on final teardown.
+ 27. Serialize debugfs instance publication and removal with readers.
+ 28. Keep debugfs output offsets within the allocated buffer.
+ 29. Hold the debugfs lock through output sizing and traversal.
+ 30. Pin the media request callback module until the free callback returns.
+ 31. Finish media request bookkeeping before invoking the driver free hook.
+ 32. Retain decoder state across removal and flush per-instance CORE work
+     on ordinary close.
+ 33. Serialize hardware child publication and removal with parent shutdown.
+ 34. Retain decoder state across media requests and media devnode release.
 
-LUO:
-* A retrieved memfd can be modified before its users, like iommufd, take
-  their references.
-  Keep it frozen until finish.
-* memfd preservation relies on memfd_pin_folios() in a fragile way and pays
-  for an extra folio array.
-  Walk the page cache directly instead.
-* Userspace cannot tell an unsupported ioctl from a bad argument because
-  unknown ioctl numbers return -EINVAL.
-  Return -ENOTTY for them.
-* selftest improvements.
+---
+ drivers/firmware/mtk-vcp-ipc.c                     |  55 ++-
+ drivers/media/mc/mc-device.c                       |   9 +-
+ drivers/media/mc/mc-request.c                      |  22 +-
+ .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c      | 105 +++---
+ .../mediatek/vcodec/common/mtk_vcodec_dbgfs.h      |   2 +-
+ .../mediatek/vcodec/common/mtk_vcodec_fw.c         |  68 +++-
+ .../mediatek/vcodec/common/mtk_vcodec_fw.h         |   2 +
+ .../mediatek/vcodec/common/mtk_vcodec_fw_priv.h    |   9 +
+ .../mediatek/vcodec/common/mtk_vcodec_fw_scp.c     |  30 +-
+ .../mediatek/vcodec/common/mtk_vcodec_fw_vcp.c     | 123 ++++---
+ .../mediatek/vcodec/common/mtk_vcodec_fw_vpu.c     |  43 ++-
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec.c       |  43 ++-
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c   | 381 +++++++++++++--------
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h   |  22 ++
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c    | 107 +++---
+ .../vcodec/decoder/mtk_vcodec_dec_stateless.c      |  36 +-
+ .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c      |  29 +-
+ .../vcodec/decoder/vdec/vdec_h264_req_common.c     |  16 +-
+ .../vcodec/decoder/vdec/vdec_h264_req_common.h     |  18 +-
+ .../vcodec/decoder/vdec/vdec_h264_req_if.c         |  24 +-
+ .../vcodec/decoder/vdec/vdec_h264_req_multi_if.c   |  76 ++--
+ .../vcodec/decoder/vdec/vdec_hevc_req_multi_if.c   |  23 +-
+ .../mediatek/vcodec/decoder/vdec/vdec_vp8_req_if.c |   2 +-
+ .../vcodec/decoder/vdec/vdec_vp9_req_lat_if.c      |  46 ++-
+ .../mediatek/vcodec/decoder/vdec_msg_queue.c       |   5 +-
+ .../platform/mediatek/vcodec/decoder/vdec_vpu_if.c |  89 ++++-
+ .../platform/mediatek/vcodec/decoder/vdec_vpu_if.h |   5 +
+ drivers/media/platform/mediatek/vpu/mtk_vpu.c      |  19 +-
+ include/media/media-request.h                      |   2 +
+ 29 files changed, 1017 insertions(+), 394 deletions(-)
 
-LUO-PCI:
-* Add PCI core support for preserving devices: drivers tell the core which
-  devices are preserved, and the core keeps their upstream bridges, bus
-  numbers, ACS and ARI settings and bus mastering intact.
-
-----------------------------------------------------------------
-Merge conflicts:
-
-* With the kexec pull request, in MAINTAINERS and arch/riscv/Kconfig.
-  The resolution is to keep the lines from liveupdate:
-
-  MAINTAINERS, "KEXEC" entry:
-	F:	kernel/irq/kexec.c
-
-  arch/riscv/Kconfig, "config RISCV":
-	select ARCH_SUPPORTS_KEXEC_HANDOVER	if 64BIT && MMU
-
-* With the integrity tree, in kernel/Kconfig.kexec, reported by Mark Brown:
-  https://lore.kernel.org/all/ayAg5CjfVGTRC7lg@sirena.org.uk
-  Keep both additions:
-
-     config HAVE_IMA_KEXEC
-     	bool
-
-    +config HAVE_IMA_KEXEC_OF
-    +	bool
-    +	select HAVE_IMA_KEXEC
-    +
-    +config ARCH_SUPPORTS_KEXEC
-    +	bool
-    +
-     config KEXEC
-     	bool "Enable kexec system call"
-
-----------------------------------------------------------------
-Chen Pei (4):
-      riscv: Call early_ioremap_setup() before parsing the DTB
-      riscv: Add support for KHO
-      selftests: kho: Add riscv support
-      selftests: liveupdate: Add riscv support
-
-Chris Down (7):
-      kho: count bootmem in zoneinfo's cma after a KHO kexec
-      kho: count bootmem in CmaTotal
-      liveupdate: Return -ENOTTY for unknown ioctl numbers
-      kho: don't use is_kho_boot() to check for inherited bootmem
-      selftests/liveupdate: Test ENOTTY for unknown ioctl numbers
-      kho: leave inherited bootmem alone if the handover fails
-      kho: drop the handover if preserved memory can't be reserved
-
-David Matlack (13):
-      PCI: liveupdate: Set up FLB handler for the PCI core
-      PCI: liveupdate: Track outgoing preserved PCI devices
-      PCI: liveupdate: Track incoming preserved PCI devices
-      PCI: liveupdate: Document driver binding responsibilities
-      PCI: liveupdate: Auto-preserve upstream bridges across Live Update
-      PCI: liveupdate: Preserve bus numbers during Live Update
-      PCI: Refactor matching logic for pci_dev_acs_ops
-      PCI: Save and restore the ACS Control register and Egress Control Vector
-      PCI: liveupdate: Adopt ACS controls in incoming preserved devices
-      PCI: liveupdate: Adopt ARI Forwarding Enable on preserved bridges
-      PCI: liveupdate: Freeze preservation status during shutdown
-      PCI: liveupdate: Do not disable bus mastering on preserved devices during kexec
-      Documentation: PCI: Add documentation for Live Update
-
-George Guo (1):
-      selftests/liveupdate: Preserve VM workspaces with run-vmtests.sh -k
-
-Mike Rapoport (Microsoft) (12):
-      kho: reject zero bootmem scale
-      kho: walk bootmem areas in address order
-      MAINTAINERS: add kernel/Kconfig.kexec to KEXEC
-      kho: skip zero-sized lowmem and global bootmem areas
-      arch, kexec: declare kexec and crash capabilities in Kconfig.kexec
-      kho: fix bootmem sizing
-      kho: docs: update description of bootmem regions
-      Merge patch series "kho: fix bootmem sizing"
-      Merge patch series "memfd_luo: keep memfd frozen until finish"
-      Merge branch 'lu-pci-preservation' into liveupdate-7.5
-      Merge patch series "kho: handle failures to reserve preserved memory"
-      kho: clarify that KHO is an expert feature
-
-Mukesh Pilaniya (1):
-      kho: fix restore order for NUMA-split preservations
-
-Nevzat Kutay Aydoğdu (1):
-      selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped
-
-Pasha Tatashin (4):
-      Merge patch series "riscv: Enable kexec handover and live update"
-      MAINTAINERS: add irc channel for live update and kexec
-      MAINTAINERS: update Pasha Tatashin's email address
-      MAINTAINERS: update mailing list for live update
-
-Pratyush Yadav (Google) (8):
-      liveupdate: luo_file: allow keeping private_data from retrieve until finish
-      mm/memfd_luo: don't use memfd_pin_folios()
-      mm/memfd_luo: keep memfd frozen until finish
-      kho: build KHO objects into a single kho.o
-      kho: use acronym for KHO .c files
-      kho: move kho_{block,radix_tree}.h into include/linux/kho/
-      kho: use unsigned long for kho_preserve_pages() and co when KHO=n
-      kho: fix kernel-doc return for kho_alloc_preserve()
-
-Sasha Levin (1):
-      selftests/liveupdate: include <termios.h> for TCGETS
-
-Srivatsa S. Bhat (Microsoft) (1):
-      MAINTAINERS: Add missing files to KEXEC and KHO subsystems
-
-Thorsten Blum (1):
-      kho: Remove redundant 0x prefixes
-
-Xiaotao Zeng (1):
-      liveupdate: drop redundant lower-bound check in luo_session_ioctl
-
- Documentation/PCI/index.rst                        |    1 +
- Documentation/PCI/liveupdate.rst                   |   35 +
- Documentation/admin-guide/kernel-parameters.txt    |   16 +-
- Documentation/admin-guide/mm/kho.rst               |   15 +-
- Documentation/core-api/kho/index.rst               |   37 +-
- Documentation/core-api/liveupdate.rst              |    5 +
- MAINTAINERS                                        |   43 +-
- arch/arm/Kconfig                                   |   12 +-
- arch/arm64/Kconfig                                 |   36 +-
- arch/loongarch/Kconfig                             |   20 +-
- arch/m68k/Kconfig                                  |    4 +-
- arch/mips/Kconfig                                  |   12 +-
- arch/parisc/Kconfig                                |    8 +-
- arch/powerpc/Kconfig                               |   30 +-
- arch/riscv/Kconfig                                 |   29 +-
- arch/riscv/kernel/setup.c                          |    2 +-
- arch/s390/Kconfig                                  |   28 +-
- arch/sh/Kconfig                                    |   16 +-
- arch/x86/Kconfig                                   |   48 +-
- drivers/pci/Kconfig                                |   14 +
- drivers/pci/Makefile                               |    1 +
- drivers/pci/liveupdate.c                           | 1017 ++++++++++++++++++++
- drivers/pci/liveupdate.h                           |   72 ++
- drivers/pci/pci-driver.c                           |    9 +-
- drivers/pci/pci.c                                  |  173 +++-
- drivers/pci/pci.h                                  |    5 +
- drivers/pci/probe.c                                |   16 +-
- drivers/pci/quirks.c                               |   58 +-
- include/linux/kexec_handover.h                     |    6 +-
- include/linux/kho/abi/pci.h                        |   96 ++
- include/linux/{kho_block.h => kho/block.h}         |    0
- .../linux/{kho_radix_tree.h => kho/radix_tree.h}   |    0
- include/linux/liveupdate.h                         |   11 +-
- include/linux/pci.h                                |    7 +
- include/linux/pci_liveupdate.h                     |   72 ++
- kernel/Kconfig.kexec                               |   42 +
- kernel/liveupdate/Kconfig                          |   15 +
- kernel/liveupdate/Makefile                         |   12 +-
- kernel/liveupdate/kho_block.c                      |    2 +-
- kernel/liveupdate/{kexec_handover.c => kho_core.c} |  353 ++++---
- .../{kexec_handover_debugfs.c => kho_debugfs.c}    |    4 +-
- .../{kexec_handover_internal.h => kho_internal.h}  |    6 +-
- kernel/liveupdate/luo_core.c                       |    4 +-
- kernel/liveupdate/luo_file.c                       |   11 +-
- kernel/liveupdate/luo_internal.h                   |    2 +-
- kernel/liveupdate/luo_session.c                    |    8 +-
- mm/memblock.c                                      |   11 +
- mm/memfd_luo.c                                     |  405 +++++---
- tools/testing/selftests/kho/riscv.conf             |    9 +
- tools/testing/selftests/kho/vmtest.sh              |    3 +-
- tools/testing/selftests/liveupdate/config.riscv64  |    3 +
- tools/testing/selftests/liveupdate/liveupdate.c    |   40 +
- tools/testing/selftests/liveupdate/run-vmtests.sh  |   18 +-
- tools/testing/selftests/liveupdate/vmtest.sh       |   10 +-
- 54 files changed, 2372 insertions(+), 540 deletions(-)
- create mode 100644 Documentation/PCI/liveupdate.rst
- create mode 100644 drivers/pci/liveupdate.c
- create mode 100644 drivers/pci/liveupdate.h
- create mode 100644 include/linux/kho/abi/pci.h
- rename include/linux/{kho_block.h => kho/block.h} (100%)
- rename include/linux/{kho_radix_tree.h => kho/radix_tree.h} (100%)
- create mode 100644 include/linux/pci_liveupdate.h
- rename kernel/liveupdate/{kexec_handover.c => kho_core.c} (88%)
- rename kernel/liveupdate/{kexec_handover_debugfs.c => kho_debugfs.c} (97%)
- rename kernel/liveupdate/{kexec_handover_internal.h => kho_internal.h} (91%)
- create mode 100644 tools/testing/selftests/kho/riscv.conf
- create mode 100644 tools/testing/selftests/liveupdate/config.riscv64
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+prerequisite-patch-id: 39595072439e69b2d244a670da45507ce8ed1cf0
+prerequisite-patch-id: fdcd031b01e7814a6397f24ed5fab98c65465c2e
+prerequisite-patch-id: dee8633604fd7528e9ebcb9de25a3e42231f1f80
+prerequisite-patch-id: f464ff9a2860b4fc07c051961e26c10047a1731d
+prerequisite-patch-id: 80c1a36957f211e414604f8cb14663279bd9da13
+prerequisite-patch-id: a4abfe16fb9cfd55e44707491259f72f50783a33
+prerequisite-patch-id: 472784c2603c63038b064dd36d867b9105a23eda
+prerequisite-patch-id: b9bb46522b73329d7f2d92a42fc028bc520c50f3
+prerequisite-patch-id: 3e9f9d5336485e4bd3be2a8726d2c2428619e286
+prerequisite-patch-id: a3018f0ed76fe3308db195cb6c3992eb0912a9c2
+prerequisite-patch-id: 051092a8424afa3002442799fb016651eb80f79f
+prerequisite-patch-id: 0053f4a078d3c5436fac542ed7d1098575ccf475
+prerequisite-patch-id: c263a79890cb2c7cc4160b723c55de905361db36
+prerequisite-patch-id: d8a3b0e7f634d02d3ef0625a9ad0d7f2fcc20b31
+prerequisite-patch-id: 2129e8aec7acd498dd7badbaa5610d03df7dc52d
+prerequisite-patch-id: 6659ecd9b8bb8c38e13edadee8fa0003362ad45c
+prerequisite-patch-id: 7d41207a5d2d040ef77700c1d8a8bfca933ce040
+prerequisite-patch-id: 1e5eb8ffad8ac92cea848342d2dec1b73683e75a
+prerequisite-patch-id: 4489e714c6a152266194fdef803ba5fb48a685c6
+prerequisite-patch-id: 341fd7d3230b150b3e17f298d1c06cfb2ad3ad5a
+prerequisite-patch-id: de717dc84d8be3c25942021a48b8c26ba714a432
+prerequisite-patch-id: 263c52d86ef675aff8c1b6c348e9ecc3ac75d7cd
+prerequisite-patch-id: 2b0b00b672f448f333e9def6b9864afc11df991a
+prerequisite-patch-id: 9fbf014b290db330f44f6702777acdef8ed5d76f
+prerequisite-patch-id: acac610274fe76d67cedcd2d9729659132ab891f
+prerequisite-patch-id: afa01b367b18eebac4bded1729931f4b1d1fc2ae
+prerequisite-patch-id: 2844bb2bbd9328add841f4b13bdbdd3c120ffa5f
+prerequisite-patch-id: e7405e261fde65f2cbe4f9d78d15fd411fb749bb
+prerequisite-patch-id: 0c447a1386c5e03b31bc0847425646109cd690c7
+prerequisite-patch-id: cc7feed0c27dfea626f7b4f52a448ba44ee42671
+prerequisite-patch-id: 63ae5551833d7cf13f82eb4e8c92ca2dc8d08da0
+prerequisite-patch-id: b5a53bd79b1c508f0030bda3ce35f9f987e78f3b
+prerequisite-patch-id: 7fdb1f5f7e1715b70ada5625f96166ded461446e
+prerequisite-patch-id: 4a7dd91d4a0739a41a071b57c440b60d063195d5
+prerequisite-patch-id: 5a545bd8b6808120991ca7cd9f3cbf26e1e881bd
+prerequisite-patch-id: 01e211eaef1150048d8c15c418b7142281395ef8
+prerequisite-patch-id: 7b9ec6a660633100a66b2db3f29ccf6f04bda933
+prerequisite-patch-id: feee24616bbb6fe1d8a38cbb8db681085a85c2a6
