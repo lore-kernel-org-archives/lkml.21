@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782271;
-	b=CVAgFbEPBQ+T/kPdXhxfegqnPo2XzgMbE3M4BPXPKvV6GhCZ5rOOPpCdw9PcAyZPAAOm
-	 pb4a1K4Im8f4mgKMWlqlBHrspaqi0WiZhckV6CFt66h01a9kld2EoWTfYK0ZxA1stNO/B
-	 PPMkLEmmbu9VOB6UQaIz1ceQhUq68rBbTAhH4hH/5VMQ649FHuKolfFW/op/oaMa7Fa/L
-	 jEjllPC5LretM5Cia20lIHtvMsrQXYOUQo5NfrhFk/rKH1EuUIstgsV7JuTGASIWksb7X
-	 3JhwddLHub3ZuK8zuINc1g+0hpfkoe6tkW/Hq9WBbIcj8rUwTyaxw84iN8PAa/SuZSg==
+	t=1797782273;
+	b=dcwgXQ67J3RXaIPIEaZ0gyewB3K6yvqmy7cdG0YL8Bsn97W6z39rpNWl3CMlvhvCCAbZ
+	 PtUyitOcBxAPcsuHY/TFRo3NfqhlFdLel2I2zFjZyWJeubzvLiKPBLXcsGRGB8ax9U7P/
+	 6xNeOI0ggH1RmEfEGV9yp4i8WL8FG+0dmbvlQmYG841VOme1FWZoq8GtLhOeWsaiCcst+
+	 jquRNCnHdTKgdqGnAVQto3HpcEundqcqVksfw4sXK37iiRmgFCRWID4crX7/7mU/cU41H
+	 youJr9WpJqzjapkDBLlWWtLtwqAjGFp/pSwNqwTZE9rqdtMkIvhdptiI5fAtWmN7FWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782273;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kO5TI03ktABsHWRANL7CkbbQFo5GfaCutGR44/hvG4c=;
-	b=a/7obocX2SvtpMdfAx0zaujIg+1hNVkbsFA16f3g+QbTGwsbiqKnzSrL8wZSFTpIusJZ
-	 m0/guZnriuY9wETuiPO89GamvHmeio5RbRY3ugjnDOdiPahQc+3UOi29PWZ0bQCQLwvqv
-	 r0RL5yI71pDmPm+XaHlGpSx6tp66mWb6npDLZ+iCWw/1vvFnFBEWyGDnEkqjhkxXB7QDd
-	 hrfZwVPh6d4fwt64q68jJTw3Pn4w3ubFuEJc+mVKORlADqH+vNemRM5rLE6xkD2IUPQPJ
-	 wjQtY5GMsqhYMaQl1tiIvJoVyPi/H31smZaeYzc7n2sIKd0j8i+aO0zuI24P7tuH/+w==
+	bh=a7wDT2m095MRuycKpB55OoEiCJnT5McfAf09mdB7FMs=;
+	b=UtCppFHvmHCS90e+nbBdyocSNeVmgqTLtexxtr+SdekAFvAndPXjVHS12kpZNf862lEF
+	 4GbrclaHTBMxANuAogMYFSUhKLzPhPMNBFnGNhhhFppsfVIaViicAKa/ZcUkrk7sdJT2F
+	 6jmCSHzsbqjGcBlGEdKril5JStNH5YyUCyDTy+VyVzWh9JsU+HvkcbO9d7K4LppGDXUYT
+	 nJ7owI4wHexDpT8PAbH42QITIBdmqMEmnrnDAtr6rqNKJ3sf/3w7vPv33/V2+skIeWH/K
+	 FZGXdUQ8Te9Om55M1XGsAQ3ne/lCPMuZ3utsmq2vvVN2ujEXvVeplZw53lEFYjIV8wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lr3r4CNE;
-	arc=none smtp.remote-ip=95.215.58.86
-Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tHuPE6Qn;
+	arc=none smtp.remote-ip=95.215.58.93
+Received: from mta1.migadu.com (out-93.mta1.migadu.com [95.215.58.93])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40011606A333
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40011606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1870606A334
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1870606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lr3r4CNE
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tHuPE6Qn
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xxz+QNQgeutJ3hDKkTN8fGIBIfb221o79rLujEGofMY=;
+DKIM-Signature: a=rsa-sha256; bh=NVSKx2Jq25BhNtX0UzdRnMXWGWu0TL9Dt33rZSpovY4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797782268; v=1; x=1798387068;
- b=lr3r4CNE0BoetrNEbwoAt4MrtPtkwdmOhmcrkX+RHZ7Aje0WA3I6xZA+5frhJX8aZQGMUPmq
- XU3g1LLtK1fhbc8X65aCa0ZidroYVF6gYVf4UbBPqtCCF1ozJT5iPNHcw5zXXbGMki8VaNLfk1q
- fOoZGo1IbfRE37IzTW+6J/Mw=
+ t=1797782271; v=1; x=1798387071;
+ b=tHuPE6QneXTxYcjKVIKMEKHrhC3H5iuiuEVuqZMhWFD4A19PItnXzdH4/B/trPfsnjz3XDty
+ 8N0Unh4kh6SSYvQ24odCdJ9SDl3NnmsjqRoTwTVpbsbqXwQ+uiye152zR0VkCT+L75WCimkwwPU
+ 1KQ9I7p0tv/8MwqlCe0xqPg4=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 17dfce0aec18f49f;
-	Sun, 20 Dec 2026 15:57:48 +0000
-X-Mizu-Trace-ID: 17dfce0aec18f49f
+Received: by smtp.migadu.com with ESMTPS id 6b3b1518b2427d09;
+	Sun, 20 Dec 2026 15:57:50 +0000
+X-Mizu-Trace-ID: 6b3b1518b2427d09
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: jpoimboe@kernel.org,
@@ -57,9 +57,9 @@ Cc: peterz@infradead.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/5] objtool/klp: Handle mixed arm64 BTI offsets in PFE relocations
-Date: Sun, 20 Dec 2026 07:57:35 -0800
-Message-ID: <20261220155739.400833-2-dongtai.guo@linux.dev>
+Subject: [PATCH v2 2/5] objtool/klp: Find ftrace call sites in __patchable_function_entries
+Date: Sun, 20 Dec 2026 07:57:36 -0800
+Message-ID: <20261220155739.400833-3-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220155739.400833-1-dongtai.guo@linux.dev>
 References: <20261220155739.400833-1-dongtai.guo@linux.dev>
@@ -76,84 +76,106 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-On arm64 without CALL_OPS, a patchable function entry (PFE) can be at
-the function symbol or four bytes past it, after BTI C.  Both layouts
-can occur in the same object.
+Livepatch redirects calls through the original function's ftrace call
+site.  klp diff checks for that site by looking only in __mcount_loc.
 
-convert_pfe_reloc() assumes that the offset found by read_pfe_offset()
-applies to every function.  For example, when a patch adds a caller with
-BTI C and a static helper without it, subtracting four from the helper's
-entry misses the function.  klp diff succeeds but silently drops the
-helper's PFE relocation from the output object.
+On architectures such as arm64 and LoongArch, the compiler can record
+the sites in __patchable_function_entries instead.  The linker script
+collects both sections into the same table, but klp diff examines the
+individual objects before linking and rejects traceable functions:
 
-Look up the function containing the relocation target.  Only adjust the
-target when the entry precedes the function, as it does with CALL_OPS.
-Compute the addend relative to each function symbol to preserve the
-original relocation target.
+  error: objtool: target: no ftrace call site, can't patch
 
-Fixes: ce2b335e152b ("objtool/klp: Add arm64 support for prefix/PFE detection")
+Scan all __patchable_function_entries sections for traceable functions.
+An object can have many sections with that name, typically one per
+function.
+
+Use find_pfe_func() to handle entries before the function symbol and
+functions with and without BTI C.  Read the PFE offset from the original
+object, since making the only traceable function notrace can leave the
+patched object without any PFE entries.
+
+Fixes: dee7e5a566e7 ("objtool/klp: Reject changed functions without an ftrace call site")
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/klp-diff.c | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ tools/objtool/klp-diff.c | 49 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 11 deletions(-)
 
 diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index ba7b8da8c1d4..49442f65ae9d 100644
+index 49442f65ae9d..66f7df6cb8ad 100644
 --- a/tools/objtool/klp-diff.c
 +++ b/tools/objtool/klp-diff.c
-@@ -1238,6 +1238,20 @@ static int mark_changed_functions(struct elfs *e)
- 	return !changed ? 1 : 0;
- }
+@@ -1258,16 +1258,34 @@ static void mark_traceable_functions(struct elf *elf)
+ 	struct reloc *reloc;
  
-+/*
-+ * With arm64 CALL_OPS the PFE precedes the function by a fixed amount.
-+ * Otherwise it lies inside the function, at offset 0 or after BTI C.
-+ * Both offsets can occur in the same object.
-+ */
-+static struct symbol *find_pfe_func(struct section *sec, unsigned long target,
-+				    int pfe_offset)
-+{
-+	if (pfe_offset < 0)
-+		return find_func_by_offset(sec, target - pfe_offset);
+ 	sec = find_section_by_name(elf, "__mcount_loc");
+-	if (!sec || !sec->rsec)
+-		return;
++	if (sec && sec->rsec) {
++		for_each_reloc(sec->rsec, reloc) {
++			struct symbol *func;
+ 
+-	for_each_reloc(sec->rsec, reloc) {
+-		struct symbol *func;
++			func = find_func_containing(reloc->sym->sec,
++						    reloc->sym->offset + reloc_addend(reloc));
++			if (func)
++				func->traceable = 1;
++		}
++	}
 +
-+	return find_func_containing(sec, target);
-+}
++	/*
++	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
++	 * recorded in __patchable_function_entries.  An object can have many
++	 * sections with that name, typically one per function.
++	 */
++	for_each_sec(elf, sec) {
++		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
++			continue;
+ 
+-		func = find_func_containing(reloc->sym->sec,
+-					    reloc->sym->offset + reloc_addend(reloc));
+-		if (func)
+-			func->traceable = 1;
++		for_each_reloc(sec->rsec, reloc) {
++			unsigned long target = reloc->sym->offset + reloc_addend(reloc);
++			struct symbol *func;
 +
- static void mark_traceable_functions(struct elf *elf)
- {
- 	struct section *sec;
-@@ -1417,25 +1431,26 @@ static int convert_reloc_sym_to_secsym(struct elf *elf, struct reloc *reloc)
++			func = find_pfe_func(reloc->sym->sec, target, elf->pfe_offset);
++			if (func)
++				func->traceable = 1;
++		}
+ 	}
  }
  
- /*
-- * __patchable_function_entries relocs point to the patchable entry NOPs,
-- * which are at 'pfe_offset' bytes from the function symbol.
-+ * On arm64 with BTI, PFE offsets can vary within an object.  Using a
-+ * single offset to look up the function can silently drop a valid entry
-+ * when cloning special sections.  Derive each addend from the relocation
-+ * target and the corresponding function symbol.
-  *
-  * Some entries (e.g., removed weak functions, syscall -ENOSYS stubs) don't
-  * have a corresponding function symbol.  Skip those with a return value of 1.
-  */
- static int convert_pfe_reloc(struct elf *elf, struct reloc *reloc)
- {
-+	unsigned long target = reloc->sym->offset + reloc_addend(reloc);
- 	struct symbol *func;
+@@ -2490,9 +2508,6 @@ int cmd_klp_diff(int argc, const char **argv)
+ 	if (read_sym_checksums(e.patched))
+ 		return -1;
  
--	func = find_func_by_offset(reloc->sym->sec,
--				   reloc->sym->offset +
--				   reloc_addend(reloc) - elf->pfe_offset);
-+	func = find_pfe_func(reloc->sym->sec, target, elf->pfe_offset);
- 	if (!func)
- 		return 1;
+-	if (read_pfe_offset(e.patched))
+-		return -1;
+-
+ 	if (correlate_symbols(&e))
+ 		return -1;
  
- 	reloc->sym = func;
- 	set_reloc_sym(elf, reloc, func->idx);
--	set_reloc_addend(elf, reloc, elf->pfe_offset);
-+	set_reloc_addend(elf, reloc, (long)(target - func->offset));
- 	return 0;
- }
+@@ -2502,6 +2517,18 @@ int cmd_klp_diff(int argc, const char **argv)
+ 	if (ret > 0)
+ 		return 0;
+ 
++	/*
++	 * Read the offsets only if something changed: read_pfe_offset() fails
++	 * if no PFE entry has a function symbol.
++	 *
++	 * The patched object may have no PFE entries even if the original does.
++	 */
++	if (read_pfe_offset(e.orig))
++		return -1;
++
++	if (read_pfe_offset(e.patched))
++		return -1;
++
+ 	if (validate_traceable_functions(&e))
+ 		return -1;
  
 -- 
 2.53.0
