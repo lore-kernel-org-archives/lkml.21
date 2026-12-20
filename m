@@ -1,53 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.40.151.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785771;
-	b=LqG1eHw+cq3mlC+/zhsS2H55um9uBk+2ykJ6FrSIok1lDmqhsybfP2U6L/yDYgL+eXQ9
-	 kaVgVWbMKzP7PFmIloB33HfF2U4OhcEV6pRU+gEgPwFJdpvbaDXy0SmauoVjm+mmMCa76
-	 AWKyXzszo34+h9Cg18DeaerdX3pQLtYRyHSvs/QomOwmMBLvIYk1mFmA30PuJLwtM3kvI
-	 BP+aAWidC0KlY6m3Cad+X2aflt+PfS1qpYhyxmznJKohaW7VagxF5YBgkcGMiBlU4L/xo
-	 36MWcKZYKdGqhSb8QTzXckoplhUOHRhiVzjHI1Aa+DDILHI9qg3fYxcaOPmtX9leeaQ==
+	t=1797785780;
+	b=TOTsUUZYB5xgY6NfPfYg42GWQRnwG1n8ciALCfcfchxJI1odiv6VyFywqWf1sOlyDh/8
+	 WkjQCXmy64h8zxFYHc1NO6X2gCqyZaPm1pgfR6RHrUe9OnaaQNDrk31lnp84PXJbCMcps
+	 S4ZYH5CaS1Yw60TBu1nXl94qkzd6Nk4zvYM4xu7TGyOAMbKiGHLc4DMmACBCnB3QTh6Cf
+	 oxZS4bA8Wr/UCgBmfdCifOfmGXKVli9g4w97JFcwwFh17UjscBAtHrF5YuPcVjJ6+PHIC
+	 L1kRQ6dyTgutB+AcVrlGNJClfjLI8G4MvOmWd6T08p6zLKxHFuDzPHhANONU6XDBx3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785771;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=UjKbSa/QpEQtpoz7JvB9vGp0gvB5hbgkv7zytbCK66I=;
-	b=J3m/MpjkeGcX13M8c9+IA+g8/800CLTwK7/b1vpDJIMmHJ66mDWUet3JTNdAAB0VMKHX
-	 Y/dNp9GppklkMPXvg5rkau81f/6W7l2by+8R12myeYDykKaIXzec9jXCqNxQHYNK70QsE
-	 Of08VtPi3nsOSwXtxTiS4PlxDH3FgcevmpjBUtF8mmFyrc1XkGJCxjwiT+n1MoYkpJtOy
-	 q9s3GVmVyC43ZJEk4BIAbGoqLe2N/277JR3k37+RsTwoK37BTlppFgerGyaF+AlUFGpHx
-	 nzNiOx2SraHqgabavDjPON/PbSUuGFvBcG0/lFnszg8K0qMV9Rr9EhQfbOROyU0c27A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c+vHXSf45pQ/n2rvKzQwmcoGwKcbqHLeYEJBaDJHjck=;
+	b=TTETHrf/WP6goIO0QE/LOY2sZnhJjvzXFt+TJhsPAA0g/u4EUrteaVpBGq4KwgixjfIE
+	 iPhcLF3NarqH1Devt+sw1CMO7EIi9+wKfxkEsDAwDilt7a3m+4LEPgp9ICFOk3AGP7q9p
+	 twSJzirmAAHlO0zJAbL3QMtYUOuSjt0svBu/Or7er9TLR9jmKhiLNE2K5n+O5q01oP9EN
+	 ZI+Ihdp6pPJSpGIVrfWMwcIgNekBcbwiDxqF0AbYGIGSqBv2WI+5Gn8/5AXrs2mPDAwvB
+	 w2zeRZWENsqsMGz9yU2Dg07GFUtne0fDc3lNUMiGdPX0LzDZq4aAw3UQKFHYFDNysLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ehuk.net;
-	spf=pass smtp.mailfrom=ehuk.net;
-	dkim=pass header.d=ehuk.net header.i=@ehuk.net header.a=rsa-sha256 header.s=default header.b=I87ViUst;
-	arc=none smtp.remote-ip=78.40.151.100
-Received: from james.steelbluetech.co.uk (james.steelbluetech.co.uk [78.40.151.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrArU9LT;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FBC606A31A;
-	Sun, 20 Dec 2026 16:56:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FBC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ehuk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ehuk.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68D0606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ehuk.net header.i=@ehuk.net header.a=rsa-sha256 header.s=default header.b=I87ViUst
-Received: from [10.0.5.25] (tv.ehuk.net [10.0.5.25])
-	by james.steelbluetech.co.uk (Postfix) with ESMTP id E0FCBBFC1C;
-	Sun, 20 Dec 2026 16:56:02 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.10.3 james.steelbluetech.co.uk E0FCBBFC1C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ehuk.net; s=default;
-	t=1797785762; bh=UjKbSa/QpEQtpoz7JvB9vGp0gvB5hbgkv7zytbCK66I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=I87ViUstczfGCAcvvYzCEIVwob6EQevCC89XdE+Xyu+Bqm2U6aV8cdJUoZIkPUdDj
-	 B8ZPtZprwAfrB2Er21LQv7p+3AEHgcX6dgN5EE+xuvr09YufGR0NZLmvbxN8ugfLKz
-	 /u6woGm7xLUPYYuf745IdrzkXiep5AgxwemeBtCrWskQ7r1lxyYtAJjeYcKyNz94rI
-	 IFOm8FjaT2yZigdmMb2vm6hp7XVDf3vQNvM2N314EhoMkmUqJhL4G3z9deMtGXjtK5
-	 jbcc59sTf9IosEIXv7uZJhbzAEi5LsA6EiBOzCPfkH/nzpt0/yM6hMbCih8L9y1J0u
-	 qIreV4Crbtc1g==
-Message-ID: <6b76ddcf-e1b2-48c2-8c57-c14df2089b69@ehuk.net>
-Date: Sun, 20 Dec 2026 16:56:02 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrArU9LT
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso1562853eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:56:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797785779; x=1798390579; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c+vHXSf45pQ/n2rvKzQwmcoGwKcbqHLeYEJBaDJHjck=;
+        b=PrArU9LT+cuJyKvGd/CC0qoUt62cmywY+0uSOJmIU7Devdz+xic6Vb3vwsqiwri3Ih
+         NI1KpsVegNnb04RzVmfggOr6nFugj7UY3RH9ZqfslBfs+TTFSGovZiiHnPMK61yNyCOF
+         31ObRMauvnnZzhvN64CjTHl1hr0RCKNImqrIlpr81AzL0/Nx6+zn+XUFvkwQQEPPeE7h
+         YECOTaSQys1Ow6rr9BZasZhDcOK9BzM4RQ4WFSJbsZU1VTBOatyTHNzuLhuRSU6nxK9u
+         C25rOdSaZ/cDJqbJW5UvWypdswTTHNNHyZWwuG06Mrm4bOFuj3qx6D4sa2q4mS0JdC/v
+         LlYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797785779; x=1798390579;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c+vHXSf45pQ/n2rvKzQwmcoGwKcbqHLeYEJBaDJHjck=;
+        b=D+mGnciwSaaa6slwuKmX5AvH5ok+Mji/VNEq8uiieHeNkbQ6Smx1AGdxjJVucZxmrR
+         Idd4fDzkVdDqFmTGNJrPw04ZnWNJy6DU+sZarFzh94UqsMNEBDC5oc/TOleC7LYxJ2TL
+         xdkatyaD2Rh8L11WYFJn7bG4qpa6rbIAroUe5OMCc6+JZLdOuABtb9MJygePBPaNzTJR
+         lmPLSgnRTj5hgwycgFPU9UFzennXlhMk5PPDC7ZlLcuhiw8mjlktSNzWrK89sM0+zsSb
+         xw3JzAOCEUqNatq39xTawBgZNEFll8gyayG9vpIgowZK9oMGcDuNZ3bHfiZTJmn8weYK
+         fpvg==
+X-Forwarded-Encrypted: i=1; AL+hErHmx8R+KOEZXy0hBft8bXr6gTSR/f+ksYnrXT9lnyOuwQdrBfGp82wW2IB8rVsRVtyEl407X/tVc0BUpz0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvpabJ5fB7CYrOWuMD0gENf/TJvh/Bcj7lkX0DCR8SKjO+gCLP
+	WZTRLzb8tN92b9BER/84xYe9qTZkO+CKpaWxtawxC7c3EHIIhEoEiVay4M9lNw==
+X-Gm-Gg: AZFdTZcJJ2aofeD4w93IZ6D0I+ditob31fd1tr28C7svw21mAyVdY7sIzx5b7b9j6Qu
+	WNFQVGRkVfjIMU+j4sz3aCRxZmciVdRko4GJ4aXm7RJZyfHPJVHe1/YYFM0/D5V5pnGIaDjBtKS
+	Pcw3Q3Aw/qdOGYI8e0QAN5cD9rFaKH9mqAo1ZnnAjWSjydgKCIwmqpomGtIO+seo88M7DeAdxNu
+	pCC04USz0ZW/Hz4ORx3600cMelc3f3YqsJ7JihWkFXcKt8jDvRjJ4udpPgK7XoyQMX73XIWcCP2
+	bOwXeq0LRCtWuPtfXxV2qVcow6z+uwyjNN6mjqnNzQ8e5raSpi8P6KX8xaYw1CqG81fERC8XMIy
+	inwH9/GoXtOywIGeJbEKdxsS5VJeihhLnRcHiIyT6Da8BKUX5o4/iAOU+JuWq9V3lJ5Vd53wRYz
+	wigaSANIPCjfnTayJTRzmNggAplGyUhHoFnjCtSspE5IGLJfSDr0xJ2fH35y1JuIXl8+Xl/NHHJ
+	UWuab6o0ocqiXvHkIRoEdx71NL8U+SHALTaoUGbDprYr2prbTAA4YbwWFruvcBNDltdngpT9hWj
+	8iLm5kIVdhnwLpdRhyhebSdpuaMDeQ==
+X-Received: by 2002:a05:7300:f692:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38a9a362dc8mr7392292eec.27.1797785778826;
+        Sun, 20 Dec 2026 08:56:18 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm16516250c88.14.2026.12.20.08.56.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 08:56:17 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: linux-mips@vger.kernel.org
+Cc: geert@linux-m68k.org,
+	kaloz@kernel.org,
+	tsbogend@alpha.franken.de,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH 1/3] MIPS: Use the generic ELF definitions in asm/module.h
+Date: Sun, 20 Dec 2026 08:54:34 -0800
+Message-ID: <20261220165444.2601479-2-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220165444.2601479-1-f.fainelli@gmail.com>
+References: <20261220165444.2601479-1-f.fainelli@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,92 +100,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: 6.18.69 - ICMP ping often not working
-To: Greg KH <gregkh@linuxfoundation.org>, Athanasius <link@miggy.org>
-Cc: linux-kernel <linux-kernel@vger.kernel.org>, stable@vger.kernel.org,
- Eric Dumazet <edumazet@google.com>
-References: <ayfMlkuF8_AEwBTu@fysh.org> <ayfTFa3GoLvawX9Q@fysh.org>
- <ayfmTFw25UJr8kmh@fysh.org> <2026122023-backward-repent-c736@gregkh>
- <ayf0z1B098KjhKep@fysh.org> <2026122049-raven-hurling-c660@gregkh>
- <2026122017-jackal-earwig-87f1@gregkh>
-Content-Language: en-GB, es-ES
-From: Eddie Chapman <eddie@ehuk.net>
-In-Reply-To: <2026122017-jackal-earwig-87f1@gregkh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang
+Content-Transfer-Encoding: 8bit
 
-On 20/12/2026 16:32, Greg KH wrote:
-> On Sun, Dec 20, 2026 at 04:47:16PM +0100, Greg KH wrote:
->> On Sun, Dec 20, 2026 at 03:31:27PM +0000, Athanasius wrote:
->>> On Sun, Dec 20, 2026 at 04:25:58PM +0100, Greg KH wrote:
->>>> On Sun, Dec 20, 2026 at 02:29:32PM +0000, Athanasius wrote:
->>>>> On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
->>>>>> On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
->>>>>>>    I'm not currently subscribed to either list, so please CC.
->>>>>>>
->>>>>>>    I rebooted a KVM host and its guests to 6.18.69 this morning.
->>>>>>>
->>>>>>>    icinga2, running in one of the guests started complaining it couldn't
->>>>>>> ping various hosts, both remote and local.   Initially this appeared to
->>>>>>> only affect ICMPv6, but then IPv4 as also affected.
->>>>>>
->>>>>>    Initial testing with 6.18.68 shows the problem is not present.
->>>>>
->>>>>    Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
->>>>>
->>>>>    NB: Sometimes I got a *single* icmpv6 reply come through at the start
->>>>> of a ping then nothing more.  Also, the VM I used to quickly smoke test
->>>>> each bisection (because it's none user facing) occasionally couldn't
->>>>> ping an RFC 1918 IPv4 address *on itself*.
->>>>>
->>>>>    I'm going to run up a modified 6.18.69 without the above patch now to
->>>>> double-check.
->>>>
->>>> If you could verify that a revert of this fixes the issue, please let us
->>>> know.
->>>>
->>>> I swore I saw another report of this, but can't find it anywhere...
->>>
->>>    Yes, reverting:
->>>
->>> 	613a9d413557bbd88e6d0e8895c9a33a2f256e25 (dependency of)
->>> 	71b18200f1937d4f69c3a4b17466fe5fb5b12f58
->>>
->>> has resulted in a working kernel.
->>
->>
->> Odd git ids, don't know where they came from, but I can get the right
->> ones...
->>
->>>    Presumably something about this change affects virtio network devices,
->>> not just tun.  One of the VMs has some tun devices, but it's not the one
->>> I originally saw the issue on.
->>
->> ok, let me do some reverts and push out an update, thanks for the
->> report.
-> 
-> Now released 6.18.70 with these reverted, thanks for the testing and
-> letting us know.
-> 
-> greg k-h
+The ELF type aliases and relocation accessors for 32-bit and 64-bit
+MIPS match those in asm-generic/module.h. Include that header and
+drop the duplicate definitions.
 
-Greg, I think the other report you saw somewhere but couldn't locate 
-might be this regression report sent to the stable list yesterday:
+MIPS already selects HAVE_MOD_ARCH_SPECIFIC, so the generic header
+leaves struct mod_arch_specific to the architecture. Keep the MIPS
+relocation types and accessors for the special ELF64 layout.
 
-From: Daniel Suchy <danny@danysek.cz>
-Subject: [REGRESSION] Linux 6.18.69: ICMP/ICMPv6 RAW socket receive broken
-Date: Sat, 19 Dec 2026 19:47:23 +0100
-Message-ID: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
+OpenAI Codex assisted with the conversion, testing and commit message.
+---
+ arch/mips/include/asm/module.h | 19 +------------------
+ 1 file changed, 1 insertion(+), 18 deletions(-)
 
-The regression can be fixed by applying prerequisite upstream commit 
-734ea7e324ad1cee2a21f909f756b5e2d903a224. I tested this yesterday myself 
-by applying that on top of 6.18.69 and updated two physical kvm host 
-servers with it very early this morning. No problems observed so far.
+diff --git a/arch/mips/include/asm/module.h b/arch/mips/include/asm/module.h
+index 724a0882576b..a6a881d258b2 100644
+--- a/arch/mips/include/asm/module.h
++++ b/arch/mips/include/asm/module.h
+@@ -5,6 +5,7 @@
+ #include <linux/list.h>
+ #include <linux/elf.h>
+ #include <asm/extable.h>
++#include <asm-generic/module.h>
+ 
+ struct mod_arch_specific {
+ 	/* Data Bus Error exception tables */
+@@ -36,15 +37,6 @@ typedef struct {
+ } Elf64_Mips_Rela;
+ 
+ #ifdef CONFIG_32BIT
+-#define Elf_Shdr	Elf32_Shdr
+-#define Elf_Sym		Elf32_Sym
+-#define Elf_Ehdr	Elf32_Ehdr
+-#define Elf_Addr	Elf32_Addr
+-#define Elf_Rel		Elf32_Rel
+-#define Elf_Rela	Elf32_Rela
+-#define ELF_R_TYPE(X)	ELF32_R_TYPE(X)
+-#define ELF_R_SYM(X)	ELF32_R_SYM(X)
+-
+ #define Elf_Mips_Rel	Elf32_Rel
+ #define Elf_Mips_Rela	Elf32_Rela
+ 
+@@ -54,15 +46,6 @@ typedef struct {
+ #endif
+ 
+ #ifdef CONFIG_64BIT
+-#define Elf_Shdr	Elf64_Shdr
+-#define Elf_Sym		Elf64_Sym
+-#define Elf_Ehdr	Elf64_Ehdr
+-#define Elf_Addr	Elf64_Addr
+-#define Elf_Rel		Elf64_Rel
+-#define Elf_Rela	Elf64_Rela
+-#define ELF_R_TYPE(X)	ELF64_R_TYPE(X)
+-#define ELF_R_SYM(X)	ELF64_R_SYM(X)
+-
+ #define Elf_Mips_Rel	Elf64_Mips_Rel
+ #define Elf_Mips_Rela	Elf64_Mips_Rela
+ 
+-- 
+2.53.0
 
-I see Eric replied on that thread with a backport a short time ago.
-
-Of course reverting as you've done in 6.18.70 also resolves it.
-
-Eddie
