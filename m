@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763216;
-	b=NNTqKzSyWHnoA2Sbbh/dYxXz4swlghMBnbGnWZ+dsRCjr5jqbrY2HIxBF6hFU0+ZnvRx
-	 04Gte3pC+nzW6ZFf5YvnCw2yHCV3ILzfvpIadAbGj8sf7PmP4LDWDuInY8h/hFUpmXo71
-	 zz7A38tVOYtMek6n5kEP6HP1VvYOKY/MjdSGERPsaucRFnNFucgakT8KT8sUOrCpK0BXu
-	 213WzWlmXmZsz0O/gfQm7ljfOpF0Jxzj4+WR4dIDxN49FTGZzKE7I1shEogf+bkhzkB4N
-	 +GlzRheDoRYGfNc2iSiFvQZtllZfSGzC0fTKMzKl0ay1BpyHcGUfduWOH2WPAGCNs+A==
+	t=1797763274;
+	b=zPGes08JmGjq3wi3Gi9kFFZIMAtSKvKSCwUvaanYYhmlj09XOyEmID6v+TP8GomNjLMK
+	 xbL9iAr9HexChnW0hX4L9vSYG3ZTJlJriRq4sWkzoaCR3z8U0l+zuwhxFdOYBclG7lvJi
+	 i6IncgaL389lJ+w0ZGr+yz9YYyawPPPxHn0EpIvxjenInutj0RqoNOcPCXZo53G0m0Ln3
+	 aKqjYqZqP0oPAyCxnDU0FAw8uHaI9HUuMn3hF/hiabXVLisVf09UBPMxTlC4TfcunwB7Y
+	 mFfX66XnJMSJfJld70shGdiCCznn4a7nakNaemPCb9OO1pC/OYPPG0tKaSbnYt8Lc/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763216;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=n8eZWCZRS7/Qs0h1ECTW9JvVxKb6P3ZQgaZoAMfDqx4=;
-	b=PtKI4OY43R7Q2FWazyIQbiPPLulqce70ioBhoLRsOnHd5M+OVcbwD2U77qvvtezbGWNU
-	 +9JiRAElGWnR6K5b/FRaHP6QMtjjZVYx4KGckTIVOeMQJhIPdkfXc4Z08Fc+XuFsZiLXr
-	 SBlYUHq3qh2/278/HpGx6U931qr89KU9R6syp3S6LclC1Oc6ay0rgrfzOMOE5Z+7gsL48
-	 EyibMuGcWs3xayqWL3th3KcFC5+EjMd+CL7LbUBruZzngNeNcyk3aURddjRPEfORA69lJ
-	 eSkW+y3C8lwgtI110INmGWiXslHzl+4MjbqnUqE2OP9nXGMENNao/XXTKQOKB5GZYnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763274;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JH1MSO1UwuIUazNMKKVe6PUlv9sZoCqyLRFQpci66x8=;
+	b=FfAJ0MAVBnQx5U3yQQlzNPDZFnyKvwe/dLa7jdsvJ/bURd4z9xa935A+o2sj/0eL1TmP
+	 gFFlr+lyHBsp7g46T8+j63qcyJT8uI7105x9n8T60Y89wvOCjydE4LuJExJ7pMoFeVit5
+	 JP9hW5jTa5/4O4Tcn88zKwOrM2+Y/9ZdysQraOKnKfHqWkjUqdkPlDDvutfwerwWqKb6Q
+	 ziDSbWyWwB7aNEFd8f48IjRU8km0nDqqFMmdhNPHivdOetkfcAwcaA9fBbVsl2FwgXsg/
+	 NqHmx6gvfbs79CxxWhfIftBfxscs2OKPWZ1A0OyDH4hkAVNodGFwufLX/lSGcOy6JYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=RebSn7AR;
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5IwPQy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E19D606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:40:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E19D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1E2606A31A;
+	Sun, 20 Dec 2026 10:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=RebSn7AR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1797763213; bh=n8eZWCZRS7/Qs0h1ECTW9JvVxKb6P3ZQgaZoAMfDqx4=;
-	h=From:Message-ID:From;
-	b=RebSn7ARCrrCeKdf44o0XENKEHgq9Oteg9FoEtAh9dq0faMaDC7QSlXSwF0uIqtsD
-	 mS7wX0QfncQqVe8yxGorYnIl7i92dIvCGMp+ps6TpPq94Kx0Kk+pw5hA0MAih0cVFL
-	 RoLW2OJUwmrt/m3Sw7qq83QgdnSwI2MciOACQSdM=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id B3AB9C06AB;
-	Sun, 20 Dec 2026 11:40:13 +0100 (CET)
-Date: Sun, 20 Dec 2026 11:40:13 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] selftests/nolibc/test_file_stream_wsr: Close the
- file on all error paths
-Message-ID: <ayewjWabCw9Vk_dL@1wt.eu>
-References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
- <20261219-nolibc-test-resource-leaks-v1-5-8152e297c9ab@weissschuh.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5IwPQy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375CB1F000D9;
+	Sun, 20 Dec 2026 10:41:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797763274;
+	bh=JH1MSO1UwuIUazNMKKVe6PUlv9sZoCqyLRFQpci66x8=;
+	h=From:To:Cc:Subject:Date;
+	b=hF5IwPQyUfObNEzgPGw07va/TuMProHj4CU9pqpDdgc6La+zuPCtYWo6E0MJfEaCs
+	 T7GrbvhoQfHxQ+W2evbcN2JR/EhgV/3Yit+zHbarm1NyQeULIS1RwCE6N2ZqY33sFC
+	 aiE7MrMbNNceun53qLVM6AYr2veZ1WMK3m4CU7WHT81R76S06y9lwipDpPr6fno7ms
+	 QslF46QcKT5lmxUVU/Jgj4GhC9UhVULfpGoA8Yj8Wdih6NSRNThCO95NfzxVKUS6sA
+	 7KmS+iB3JgpZdY+0orDKVQmVunGnQKV5Ii8dSIkY7ZWv1xHwuJcu/pyA/HOTXnanXi
+	 ZPbLIIbAH5pzg==
+From: "Carlos Bilbao (Lambda)" <carlos.bilbao@kernel.org>
+To: corbet@lwn.net
+Cc: skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Carlos Bilbao (Lambda)" <carlos.bilbao@kernel.org>
+Subject: [PATCH] docs/sp_SP: Add translation of process/coding-assistants.rst
+Date: Sun, 20 Dec 2026 02:41:08 -0800
+Message-ID: <20261220104109.220504-1-carlos.bilbao@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,83 +59,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219-nolibc-test-resource-leaks-v1-5-8152e297c9ab@weissschuh.net>
 
-On Sat, Dec 19, 2026 at 11:28:06PM +0100, Thomas Wei�schuh wrote:
-> Avoid leaking the FILE when the test fails.
-> 
-> Fixes: a5f00be9b3b0 ("tools/nolibc: Add a simple test for writing to a FILE and reading it back")
-> Signed-off-by: Thomas Wei�schuh <linux@weissschuh.net>
-> ---
->  tools/testing/selftests/nolibc/nolibc-test.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> index b3bdde487c0e..2db25a62cd20 100644
-> --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> @@ -1040,19 +1040,19 @@ int test_file_stream_wsr(void)
->  	errno = 0;
->  	r = fwrite(dataout, 1, datasz, f);
->  	if (r != datasz)
-> -		return -1;
-> +		goto err;
->  
->  	/* Attempt to read from the file without rewinding,
->  	 * we should read 0 items.
->  	 */
->  	r = fread(datain, 1, datasz, f);
->  	if (r)
-> -		return -1;
-> +		goto err;
->  
->  	/* Rewind the file to the start */
->  	r = fseek(f, 0, SEEK_SET);
->  	if (r)
-> -		return -1;
-> +		goto err;
->  
->  	/* Attempt to read back more than was written to
->  	 * make sure we handle short reads properly.
-> @@ -1060,17 +1060,21 @@ int test_file_stream_wsr(void)
->  	 */
->  	r = fread(datain, 1, datasz + 1, f);
->  	if (r != datasz)
-> -		return -1;
-> +		goto err;
->  
->  	/* Data we read should match the data we just wrote */
->  	if (memcmp(datain, dataout, datasz) != 0)
-> -		return -1;
-> +		goto err;
->  
->  	r = fclose(f);
->  	if (r)
->  		return -1;
->  
->  	return 0;
-> +
-> +err:
-> +	fclose(f);
-> +	return -1;
->  }
+Translate Documentation/process/coding-assistants.rst into Spanish.
 
-Yeah the classical trap of the multi-return function. IMHO this one
-would be even further served by using a ret variable:
+Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
+---
+ .../sp_SP/process/coding-assistants.rst       | 91 +++++++++++++++++++
+ .../translations/sp_SP/process/index.rst      |  1 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 Documentation/translations/sp_SP/process/coding-assistants.rst
 
-   int ret = -1;
+diff --git a/Documentation/translations/sp_SP/process/coding-assistants.rst b/Documentation/translations/sp_SP/process/coding-assistants.rst
+new file mode 100644
+index 000000000000..7d48b151d291
+--- /dev/null
++++ b/Documentation/translations/sp_SP/process/coding-assistants.rst
+@@ -0,0 +1,91 @@
++.. SPDX-License-Identifier: GPL-2.0
++.. include:: ../disclaimer-sp.rst
++
++:Original: Documentation/process/coding-assistants.rst
++
++.. _sp_coding_assistants:
++
++Asistentes IA para programación
+++++++++++++++++++++++++++++++++
++
++Este documento ofrece orientación para las herramientas de IA y los
++desarrolladores que se asistan de IA para contribuir al kernel de Linux.
++
++Las herramientas de IA que ayudan con el desarrollo del kernel de Linux
++deben seguir el proceso estándar de desarrollo del kernel:
++
++* Documentation/process/development-process.rst
++* Documentation/process/coding-style.rst
++* Documentation/process/submitting-patches.rst
++
++Para instrucciones sobre contenido generado por asistentes de programación
++con IA, consulte:
++
++* Documentation/process/generated-content.rst
++
++Requisitos legales y de licencia
++================================
++
++Todas las contribuciones deben cumplir con los requisitos de licencia del
++kernel:
++
++* Todo el código debe ser compatible con GPL-2.0-only
++* Utilice los identificadores de licencia SPDX apropiados
++* Consulte Documentation/process/license-rules.rst para más detalles
++
++Signed-off-by y el Certificado de Origen del Desarrollador
++===========================================================
++
++Los agentes de IA NO DEBEN añadir etiquetas Signed-off-by. Solo los
++humanos pueden certificar legalmente el Developer Certificate of Origin
++(DCO). El remitente humano es responsable de:
++
++* Revisar todo el código generado por IA
++* Asegurar el cumplimiento de los requisitos de licencia
++* Añadir su propia etiqueta Signed-off-by para certificar el DCO
++* Asumir la total responsabilidad de la contribución
++
++Procedimiento para encontrar y corregir errores
++================================================
++
++Cuando se emplee un asistente de IA para encontrar y corregir errores,
++este **DEBE** seguir como mínimo los siguientes pasos:
++
++1. Antes de comenzar, leer toda la documentación del proceso listada
++   anteriormente, así como cualquier otro documento mencionado en la
++   orden del usuario. No se puede simplemente confiar en partes aisladas
++   encontradas por búsqueda de palabras clave.
++2. Anotar el ID del commit y localizar un error (bug) según las
++   instrucciones.
++3. Para cualquier error encontrado que no sea trivial, verificar que
++   parece real, intentando reproducirlo como demostración (reproductor).
++   La ausencia de esto puede causar que el reporte sea ignorado, ya que
++   muchos informes de errores no verificados enviados a los maintainers
++   resultan ser inválidos. Detenerse aquí si finalmente parece incorrecto.
++4. Escribir código que arregle el error. Esta parte no es opcional: salvo
++   en casos muy raros, un asistente de IA capaz de encontrar un error es
++   capaz de corregirlo. Nótese que las correcciones escritas en la misma
++   sesión utilizada para encontrar el error generalmente conducirán a
++   correcciones mejores y más precisas, ya que el contexto de razonamiento
++   del LLM permanece presente.
++5. Compilar y verificar que la corrección funciona, ya sea usando el
++   reproductor o ejecutando un análisis completo nuevamente; descartar
++   cualquier corrección que no funcione e intentar otra. La corrección no
++   debe añadir advertencias de compilación y debe pasar las comprobaciones
++   de checkpatch.pl (ver submitting-patches.rst).
++6. Hacer commit de la corrección funcional con un mensaje detallado que
++   describa el problema, la solución y una etiqueta Fixes. No añadir una
++   etiqueta Signed-off-by.
++7. Identificar a los maintainers y listas usando
++   scripts/get_maintainer.pl.
++   Documentation/process/security-bugs.rst muestra cómo hacerlo.
++8. Indicar lo que no se pudo hacer. Si la corrección no pudo compilarse
++   o probarse, o si no se pudo producir un reproductor, decirlo
++   explícitamente: los maintainers actualmente pierden demasiado tiempo
++   analizando informes no verificados y correcciones no probadas.
++9. Leer Documentation/process/threat-model.rst para determinar si el error
++   es una vulnerabilidad o un error normal, y dejar el resultado al
++   usuario para su revisión (el asistente nunca debe enviar nada por sí
++   mismo). Los errores normales se envían como se describe en
++   Documentation/process/submitting-patches.rst, las vulnerabilidades como
++   se describe en Documentation/process/security-bugs.rst.
+diff --git a/Documentation/translations/sp_SP/process/index.rst b/Documentation/translations/sp_SP/process/index.rst
+index cff972fe0084..8ab2159ddcb0 100644
+--- a/Documentation/translations/sp_SP/process/index.rst
++++ b/Documentation/translations/sp_SP/process/index.rst
+@@ -30,3 +30,4 @@
+    submit-checklist
+    howto
+    maintainer-kvm-x86
++   coding-assistants
+-- 
+2.53.0
 
-   if (...)
-      goto leave;
-
-   ...
-   ret = 0;
-
-leave:
-   fclose(f);
-   return ret;
-
-Willy
