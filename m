@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797738044;
-	b=3empUBFQVwm6ifaGu1FBHVJA4GyYMWFIaS7WSFP6WdiLVcN0F0o1uCxhOz+OISpHdFzQ
-	 C+xj8/xwyJbzYOnI8fcS2CoxNo6u0vH6WF3jhKbw0QfA5Ib9O3HU2qRCkDAi0yfL7gw+j
-	 MMxF6YU/w55/C23khyPxpQbBATFNQ3qDO/mSz4ZumBpGSZEfFHR4YwVeg0paThYBtNFpM
-	 AI/HFOZfHpGr749iYd2wndb4wzUzj+j29+v+Co1B4am7I/fs7WlWqkc20tVmSG0QwuR8I
-	 9VHViZ9SeCxshVTmUpUr48SehpMTvtnqXdYIajK2K7lI3A6vRAUaX8YYMWdOLV/YRiQ==
+	b=LgUs3AQvIVosc3KDuy9d6IRP0FNnXbIOibgRRoHnf4QLULBbqFRUf9Io08FsKIXI91Bx
+	 Cq2hFuDIjBnSlo+7I461lp/ji+AFSz2GfliBsDywkH3f1Ul1byMCKPV5U8DqygvZYdKnk
+	 ce7g6DLm+QuJH+Nkoa9v7SYpXyjgNTufTl2dnmz4kfdOpggUVAf35YAJze/DrFmYgzSp2
+	 OqHVWFYtZgDfmhON/CkVfMw+NVM6NCqEAMw64LjC4BADxomu+XEHNFXGw+JuWAcNg/4/q
+	 z9rcxozD7e8iFuqfQLnkNIN5vdeaJuM4Cdr+VL7wVkjZbE6CHIkmjmTq+SjobFg7xbg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797738044;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FO9yoybAN4I/1g4eJFQVcZPMF2/D6p4WPcpV93SW5Qw=;
-	b=AryODjtmf/8FElCb7Jg0mFt/jVu7r4QciurwjpDB0TLETpot7P8O1gBh5crW1my2dAmh
-	 yUCLNriFZ0oc23Uq7oDrbFFIauvCLgdMNn3rmi1cZv7IsXbbKM7tvNxi+jhAGkBERppGp
-	 8ZqzuHSPVs6wrUFoOVArd2icx4Y1uCQuzYXa0DLW7tnX7a2TVjUMBpclhjkD94AFM+mJk
-	 gp69WUHaEMsBEbwrmzQw7EfdlH7+/36kavNCz/jwRIisvh/zdWEInjxrzj0FxIcIinLgI
-	 8SNmdyPmj1BSuSKkFyVkBypqRY/biOxyqdWkbcFJ9TmKsc5g7gwEDPNDWFRQdOP6FQw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hDK8ld/adu4GKzYqEhiIi6oq2pEzCdxWfRP0yCi/hpc=;
+	b=hJzDyElf/r7hZJxaivIA1sJK0+BHrU9FOBrxgarQsTTVqfhHlQQ21SpA0hne0CmTztIY
+	 Fzm6l/aA0kcexEb76kdf69QH4MNmByVKSpt7MX6vWxF+Nc8m1MC6tFJpLuIFwYQo8Qab5
+	 Nxx7oeGRrKhg5QBrx8pVPIwNuqWadMmuggJECSI5X1y55ASpGubbUN2vjdlqsN3nqnR7f
+	 czV/JVFwT7g5lLse8ItGl2B73xJptSskf4AlRDqLsDGK7YcjRp8GDFZIxaXUU8f+8kHs1
+	 dl4kxajvxq70cal8R1utFmgYIbGfCy7wyzBhjdDtEq0rtoyRa6pgwtX4PCwlYdX7N7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+YuPXvf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTi5f+9Z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CB8606A31A;
-	Sun, 20 Dec 2026 03:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987B4606A33A;
+	Sun, 20 Dec 2026 03:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+YuPXvf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTi5f+9Z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797738043;
-	b=edwdnmZxScZKS3f4cDijtSP6WfZW675NPkoUZjs/WUK4BJK7FLFBaR+BZl8gnWYsYH0u
-	 EJ/HWCvzTvQUtuG4wviAS7jj+MByE8yC3SZMOgENwmyvLvreZZWn46o1V2Mvd6i2OlKqU
-	 dgEPSq0DAKSPPmQqieER+dkSbJ0yvA3W2ZbwN5SE3d3WiAUF9Ub85gjpCsTHaIXyf3Xq/
-	 AGasyrAJpCSHd0sjXKBNk4uzfph6sWkCJvA8e5w0CeZ0/XFx+lnGHnnD5CPAbGJC4C/AW
-	 5OUsAebrRU3dpd1tdsO8s6F0C9XL0Dt6PdNYQbso3MDGUVntuoP2Lq9BqKyoxrc6Ssw==
+	t=1797738044;
+	b=r4e/poppLT3TkH67w2UXA6+PtkHEdNlXO1V0t83UUmRzQ6M3U6mXcdkJoxOJSw5S3+kn
+	 PqCZVgedblBhz6lkTz8NZFGIY8sVHqitv9CP7cFHrzC6mYt8tsOVuSchPNVwUKdd7flYf
+	 g5UB5Wy72AN5m6qMtv5OF6HJRH9gtbkbYw098Nsa/RpKVUBOpikjoXzn/4XAEmXdBjd4Q
+	 rcogN58CkMK3TlzDIiQlj4t4+/seRIJFyHWY7kg5/qxFTWs1/LPSQNRgW0QAbRWJcN7sz
+	 KBpz7b9lMRt1doSk8iCtJcT+2G+V8kTPNvzX7ni5WMrlZ06WZbE9CN+BqGxE/4AVPTw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797738043;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FO9yoybAN4I/1g4eJFQVcZPMF2/D6p4WPcpV93SW5Qw=;
-	b=GbxP/eWD1AgK0sgIllQEsDNofTtLRY5d7Irvw9bL+tdb3qk20fC2PPj0/x0xjrIRpb9m
-	 q3jQMb1bcgKFnzhv231OH19xVKePigJX8SA1W8rt9UTCK2aU+ZX4naeQA+gNlPqhb+vqG
-	 sKy5My7eZSxm4Xjhg/GkantLPg32bpEPyNbUIFX5xz+LcB/SoFldPTJ/j3wyzHSSPnF42
-	 sy2JmvvDKDmwbuPLvpXGEs71aJCF82cgIMz+W3xP2gMZjYzFK0hu35DKviktJumvzJ94B
-	 Oag2gl4Zx95P37QlYMkMQjd/8igMe52exX1HttW9Kl+C6MH3IIESZv9K8ZUKk71kiow==
+	c=relaxed/relaxed; t=1797738044;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hDK8ld/adu4GKzYqEhiIi6oq2pEzCdxWfRP0yCi/hpc=;
+	b=ymDT+z/2WGExuHnsItLBMhjIdKvC4ppkXoRwQ12biDqanQfb3LdagrsgTlSnh7Hf5Uv2
+	 obSTwf4Jb5CW2ny+gqbohZ5ijaTrEvApwcbxxwhHLn4qGI+y58Q6TVy3Zptm5HJCte5IC
+	 vkVIQfntd91FX47/KaYMSb915JT5BSjyLDq+qnXNs5UEjVwuDoOuUcB0t0qHCImhKaeqf
+	 02Chbnani5Ja/fIXn49bz4Er6AhoYvdLFNPWxvffSpuN0HpDJqqcrmpmlvrxuPRW9Qp9q
+	 86xUQg12npsIEZhZwNCeNKEh1TSC0bFbU7Bcp+vQcrUUbGWX9tlDBWTyEMPg4D1mG1g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 16F911F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id C34F01F000DD;
 	Sun, 20 Dec 2026 03:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797738043;
-	bh=FO9yoybAN4I/1g4eJFQVcZPMF2/D6p4WPcpV93SW5Qw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Z+YuPXvfhhBSW0/nPOhk/uQBs+S/kztXaRlcdy95dD5eru52dv3PUMdPUQTyRQizb
-	 Uckdg/SNo3oTM7H+UltdfFAhGWZxXV2FK2eAzH5/cGi26s6YsEaS0zR9LKSgnA+hdM
-	 9qD6FAQl+TSLlkP8Wx1fMpZfVbpDsB8RlmpKH8yBkMFguzrB8h89OQkiui5lcHFl8J
-	 JyXtIhqlgaanGwISoLIxoU/ehT96gUfCFvJ+2wbdupm0I+fPUq9OO7X0TTpkPktgeF
-	 Uzt+2cdCDdyrXNRi116oyMNR9uVksYQ9sb1kXPGRcBIC/rKYfigncDfasDQMUR2K7Y
-	 rQcop00fMr5QA==
+	s=k20260515; t=1797738044;
+	bh=hDK8ld/adu4GKzYqEhiIi6oq2pEzCdxWfRP0yCi/hpc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WTi5f+9ZtZx/Z3A9byBcHhSYNATsio+e6nRM6qlTfrpyR5kJWfVm8tYtvzy2ZqFYW
+	 jw8Khukej/vnQ7zeZPDm4vO4Ddu/L6HpSNcMQSK8rAAJgXmHLZDn5nJbe0cXtloPyz
+	 r01xVQHpYZF+YhssNaqBT/jY1qWrbkx3CIM1G39Jjw5mwfg8LHpWWlWqUOekKoD//Q
+	 prQl4gE3cZGFcwmlJhyx6CoRUbDwVs/CX67W3HXZJqkGHAz9U0LL13doxG2Bce1QM0
+	 E+EEBQJKDUal+eLl3EeIdlTUtv4Hk4UKbe90hOF8k/kCgy3HJgnZhEjFCtvLdMWm08
+	 BIHou9SUVRp8g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C7DA55AC8;
-	Sun, 20 Dec 2026 03:40:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4931355AE6;
+	Sun, 20 Dec 2026 03:40:43 +0000 (UTC)
 From: Alireza Haghdoost via B4 Relay <devnull+haghdoost.uber.com@kernel.org>
-Subject: [PATCH 0/5] perf data: Add --to-pprof conversion support
-Date: Sat, 19 Dec 2026 19:36:09 -0800
-Message-Id: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
+Date: Sat, 19 Dec 2026 19:36:13 -0800
+Subject: [PATCH 4/5] perf data: Add --lazy-load-symbols option to perf data
+ convert
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz7VEglwEV6k6pIlTzACRA6gS4
- u6EMr7h/x0yq3CGvtpBeZMs81RgHhX4wU1fRgnFYGv7NNZ0mFgjBrc4TEnniI0LRJ6oJUtQqqQ
- c5fc/vt638/oZ2S/XBo7jBJ+D1lpzAAAA
-X-Change-ID: 20261219-perf-data-pprof-3ad55c557525
+Message-Id: <20261219-perf-data-pprof-v1-4-c5c33b07f64d@uber.com>
+References: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
+In-Reply-To: <20261219-perf-data-pprof-v1-0-c5c33b07f64d@uber.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
  Namhyung Kim <namhyung@kernel.org>
 Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -99,108 +97,80 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
  James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alireza Haghdoost <haghdoost@uber.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3740; i=haghdoost@uber.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2154; i=haghdoost@uber.com;
  h=from:subject:message-id;
- bh=HcTU1xglRXBBGZ3bf/jxn4Fvo9HMOxWvRj1DUfLgCRU=;
- b=owEBiQJ2/ZANAwAIAVNlBDxl2ALYAcsmYgBrJ042XYRW4XFB9dNdUgi8rCErPvYViMyG6rDY3
- SxJkdtTtG2JAk8EAAEIADkWIQS5+sFL3gX/8PrA0S1TZQQ8ZdgC2AUCaydONhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQU2UEPGXYAtgCcg//SxchfAuChK794ssyPu5qxvP2DLqoEGe
- NgjjrRfINOsogWLz31IRwdmU2KlvaVcHssukOt+z/bhAdvl/nIuTF9SrpGBaQSNg8UuHhM9ZSPb
- Q3TktwVLzGm5JM+YKHtS4EBBrQvWxIxlPFjoE0xjEEIlfpfnJUkEKizThfPpwyy2pSm6GDkAL+9
- edEcC0VR3SNn4Fw0M+knyMATYSTLM/QhvNVI2BXypmecUyXkW7zqOjYWShDjnrAagCWO/0AEY1Z
- a8MI0oCz0N63un2scN9opImRCqLJSAvbDBgM6dg9IYswGOzY6XDGCzUvfgggSsg8jFdr6wqQxzV
- CfB1KIi89SngjKdybBSDv4AFpDX89gtIpD7I/m8f/E71fRa0uj9qErzXIJEWS3eN9mgA9YovAJD
- 1fI3hXQZ/1PJltIO00pAZro0iQ9d2DQrCwjKAwdBd/oJRvAe9o0o8t/qOXN0RU7gbS/R1gTjuiZ
- ZUMOSCLYR3g6L09G3J5tqN/TrtVsqygr8U9Cxlp2aE9V47X+/CH1gcM5oArF4F+ih0ZvOkLeOIK
- xySYvjK2P5x30i8IbCzY5CLFw/MZuyGAs/ELKOgtEZ9irpt2reO9dRE7QQHFTW1uVcpVLdEGJOO
- aHPWGj4rYkA6lKNiLNicG7wz6xNPdDEGr782eVrcJ9fAaimAw9Xk=
+ bh=XB/k7mQl6AZ93TYkO6xLMWtnbOVd3F4WDV4LuWeGtTU=;
+ b=owEBiQJ2/ZANAwAIAVNlBDxl2ALYAcsmYgBrJ043BiDvYh2WcgG/p6lluksWeBus1IOOp3b3P
+ eGviEYHU12JAk8EAAEIADkWIQS5+sFL3gX/8PrA0S1TZQQ8ZdgC2AUCaydONxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDMACgkQU2UEPGXYAths5g//YDzkoI7gwa3spCr5j56aSU/GobZEGzA
+ xEZ3KmyzkCu7nnuA1ML7p2cERYfw2PhJ2BPsx15ZlEaTtMw+wRCKcIIqizZsZsyFxp5z+V9Us/7
+ L9Wz9xDb3WfLiumiRZ+FrZ+EMtKgyV1xMRKFVEXLbKTgF3+xkFRBdxL/V/UbnKf94ljo2lp063j
+ r0LDpoGd9Cg0I+A6FO5zhVyqmdjtDkmRmDupEVb5UnHPJFY6SuL7W18Y9+6p8ZXC2Yc/c+8fbi3
+ ZE0wZaBnNoZ6VRkQd37Aw+gz6h30cufsfmxa6OgX0xIh88kDI9oeNjCT+wUn6bcPYUgZCxVnPaw
+ xAXx/kYFje44JX4KorzB7e9BiUSS0/q3oCjXvU3dHR0adkLMOuIlPUDZqYSc4ifyP8RHC5Xov7b
+ 7/wBmRUnZEcCkAqw/wq/7gN4aNvBeI8MUUCPhXs61EU7sWnhYfPg1/mzaEYm26tCqjnoUG80svD
+ vNxbKyVpNoVjb0m0+e8DPPngJ7P7Y0D67T54XobyabTXXuSk73hZFrBRrDZRW51n7dX23Tk1ALB
+ AY8uENnss8scrxFEzhBIb/Bh6PAxi/fGjYd2Q/S81QILmIC5JXW+pMRi37fXQ9rNbVoVwB3TD1Q
+ FVchpIL6k8AI7q8I7GMZovKmXuQYTbAHtMYcD6SPG6n7HqomJsYs=
 X-Developer-Key: i=haghdoost@uber.com; a=openpgp;
  fpr=B9FAC14BDE05FFF0FAC0D12D5365043C65D802D8
 X-Endpoint-Received: by B4 Relay for haghdoost@uber.com/default with
  auth_id=764
 X-Original-From: Alireza Haghdoost <haghdoost@uber.com>
 Reply-To: haghdoost@uber.com
+Content-Transfer-Encoding: 7bit
 
-This series adds --to-pprof to perf data convert, producing compact,
-compressed symbolized profiles without emitting or parsing text. It
-uses the standard pprof format and perf's existing zlib support, with
-no new external library dependencies.
+From: Alireza Haghdoost <haghdoost@uber.com>
 
-Motivation
-----------
-Moving a profile to another machine or sharing it with someone else
-usually means choosing between two extremes:
+Expose `symbol_conf.lazy_load_symbols` as `--lazy-load-symbols` in
+`perf data convert`, matching `perf report`, `perf script`, and
+`perf annotate`.
 
-  - Binary, unsymbolized data: perf.data, including perf record -z,
-    stores samples compactly but needs the sampled binaries for
-    symbolization elsewhere. perf archive can package those binaries,
-    but they can add hundreds of MiB to over a GiB for large C++ apps.
-
-  - Symbolized text: perf script and perf report --stdio resolve
-    symbols where the binaries are available, but repeat full symbol
-    names in verbose output. Deep or template-heavy C++ call stacks can
-    expand to tens of MiB, and downstream text parsing costs CPU,
-    memory and maintenance effort.
-
-The missing middle is compact, compressed, binary symbolized output.
-With --to-pprof, perf data convert resolves available symbols,
-deduplicates strings and stacks, and compresses the result with zlib.
-Downstream pipelines need neither text parsing nor the sampled binaries
-to use the resolved symbols. Choosing the standard pprof format also
-lets existing tools consume the output directly.
-
-Results
--------
-For a 60-second multi-process capture with 45,073 samples, perf script
-produced 51.2 MiB of text in 25.65 seconds and perf archive produced
-an 873.7 MiB uncompressed bundle. The pprof output was 768.0 KiB,
-cutting conversion time to 2.28 seconds (68x smaller and 11x faster
-than default perf script).
-
-On the same capture, --lazy-load-symbols further reduced conversion
-time to 2.08 seconds and peak memory from 332.2 MiB to 182.0 MiB, with
-identical pprof output. The sample and period totals matched perf
-report --stdio.
-
-Usage
------
-  perf data convert -i perf.data --to-pprof=profile.pb.gz
-  perf record -F 99 -g -o - -- ./workload | \
-      perf data convert -i - --to-pprof=- > profile.pb.gz
-  go tool pprof -top profile.pb.gz
-
-Builds were checked with GCC, Clang and NO_ZLIB=1, all with WERROR=1.
-The series was also verified with ASan and UBSan, and checkpatch
-reported no errors or code warnings across the series.
+When converting profiles from large C++ or Go binaries, eager symbol
+loading materializes every symbol in every mapped DSO even if only a
+small fraction of symbols appear in callchains. Enabling
+`--lazy-load-symbols` loads symbol names on demand and substantially
+reduces converter RSS while producing identical output (on a
+45,073-sample multi-process profile including 525 MiB C++ and 338 MiB
+Go binaries, peak RSS drops from 332.2 MiB to 182.0 MiB with
+byte-for-byte identical pprof output).
 
 Signed-off-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
-Alireza Haghdoost (5):
-      perf util: Add minimal protobuf wire writer for pprof
-      perf test: Add unit test for pprof protobuf wire writer
-      perf data: Add --to-pprof conversion support
-      perf data: Add --lazy-load-symbols option to perf data convert
-      perf test: Add shell test for perf data convert --to-pprof
+ tools/perf/Documentation/perf-data.txt | 4 ++++
+ tools/perf/builtin-data.c              | 2 ++
+ 2 files changed, 6 insertions(+)
 
- tools/perf/Documentation/perf-data.txt             |  13 +
- tools/perf/builtin-data.c                          |  27 +-
- tools/perf/tests/Build                             |   1 +
- tools/perf/tests/builtin-test.c                    |   1 +
- tools/perf/tests/pprof-proto.c                     | 216 +++++
- .../tests/shell/test_perf_data_converter_pprof.sh  | 124 +++
- tools/perf/tests/tests.h                           |   1 +
- tools/perf/util/Build                              |   2 +
- tools/perf/util/data-convert-pprof.c               | 875 +++++++++++++++++++++
- tools/perf/util/data-convert.h                     |   5 +
- tools/perf/util/pprof-proto.c                      | 229 ++++++
- tools/perf/util/pprof-proto.h                      |  41 +
- 12 files changed, 1531 insertions(+), 4 deletions(-)
----
-base-commit: fa2e9e0dc1aa2df3815889cea0307bf73abc50a7
-change-id: 20261219-perf-data-pprof-3ad55c557525
+diff --git a/tools/perf/Documentation/perf-data.txt b/tools/perf/Documentation/perf-data.txt
+index d9cb496189fc..aef240ffb01e 100644
+--- a/tools/perf/Documentation/perf-data.txt
++++ b/tools/perf/Documentation/perf-data.txt
+@@ -39,6 +39,10 @@ OPTIONS for 'convert'
+ --symfs=<directory>[,layout]::
+ 	Look for files with symbols relative to this directory.
+ 
++--lazy-load-symbols::
++	Read symbol names only when they are needed instead of eagerly
++	loading full symbol tables for every DSO.
++
+ --tod::
+ 	Convert time to wall clock time.
+ 
+diff --git a/tools/perf/builtin-data.c b/tools/perf/builtin-data.c
+index 5ac83be59884..172e8c52a882 100644
+--- a/tools/perf/builtin-data.c
++++ b/tools/perf/builtin-data.c
+@@ -47,6 +47,8 @@ static const struct option data_options[] = {
+ 			   "Convert to gzipped pprof (profile.proto) format"),
+ 		OPT_CALLBACK(0, "symfs", NULL, "directory[,layout]", SYMFS_HELP,
+ 			     symbol__config_symfs),
++		OPT_BOOLEAN(0, "lazy-load-symbols", &symbol_conf.lazy_load_symbols,
++			    "Read symbol names only when they are needed"),
+ 		OPT_BOOLEAN(0, "tod", &opts.tod, "Convert time to wall clock time"),
+ 		OPT_BOOLEAN('f', "force", &opts.force, "don't complain, do it"),
+ 		OPT_BOOLEAN(0, "all", &opts.all, "Convert all events"),
 
-Best regards,
---  
-Alireza Haghdoost <haghdoost@uber.com>
+-- 
+Git-157)
 
 
