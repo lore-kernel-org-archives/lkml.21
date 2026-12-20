@@ -1,131 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782789;
-	b=pF3Vpo511SWLnLBU+CN5yqubnHIg6cnxwMcyxlNOyr/ygeiW7PtJ2NU9CXiwwzUaFMoJ
-	 qz221fOodGaYS5G0wBJ/EaNBE7uaMj9TJgVTf5LzEfrzBec6Wm3NwPY4lImbW0BLjpkRj
-	 gZS+9Shwm16fuuvoPdL10JfDAsSXdE/fakwWBG5SX7q1rD9je0GptaI9COAJ17MOqwmYP
-	 ulhI6vZDKEnCWEsJBzr8OQtSM0thAqBjWnCMJwaDu/If6B3vEJlYc1acItWwXElC1b/is
-	 z823IotU4lADdj2FRdr/UdeZmVdu35xV+bC6YUMRt+Bxf5lw844KhYvUoYBb6ScyWFA==
+	t=1797782845;
+	b=iJva37z4gI9tzYS/rlyHOW1diQBqYT024PWqb8h2U7bfsVJ8+NQCpHs34XEOX2/69SRK
+	 TJ8I/SkUTGXabJhksFi9luXMQOLYW7MLDsxeM3uWJzP40S4GNSDg6q+vxWQfa0+I6pSY0
+	 aqrbNMQnEveZOgSBcQJr9PKgly+7daklpI2VRfji97VlJRGpjAaVbX5cDSmRtj6nhKO8d
+	 hCcEM7BAyqLOK8kDhxOThswv+8mvZ19qgbKLN5rURbayf5wQagXvMjZX6t70aos+bz1gy
+	 HzS9nJAQvRDxvDwGlneI1EwpWgb+L/FoDVS2ldjkekPNzWtdiCYVywJ8/NIpAv9lU1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782789;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=BEAw5b9d/Lg3wOrormyfRFpYxCISqCWTrQHi+KDidzg=;
-	b=WpMsiMnbGLh0ApyhC5OCNbg55TleCMPz9akVHwK/RvhF8Y866A9M8z9gCBltWaGkQu+f
-	 9PbHe0GrEGNldDOYqBxPtbMfiL38jATXbjjFlE0up3KH7XLbIiHZpKdkbqCrIR5KiEv1r
-	 HuBTwNpuxhZ5FsynPsnXJS7dbvuiFld2wYgVxbCMI5232aMcEIDqwWUt+lExY+wlw9rig
-	 1CM3zXM/os9icjI+YYUOb0d549M6kcy0UK9OOOTjTh5qZvaEUgvTJIOkyeiewX6dMqbC/
-	 v16k8BjUcXwpy18dEKSbSfvT6M+DvR5YkvMwreNJ2FMezUTCmuy5lppMIJDgNBnA1hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782845;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Z5w5XokQBMkuxSkaJB0Q2hPOL49uJtKXCycVasVMjHo=;
+	b=AQwR+IuKaNZ+upUNVAuYGMyIluy9cK3BvBsiJ3MUQ22fF6EWdlY6j55Mh0jm0suAAgR9
+	 qjh9x6vY54+dvRYWP5v6AXQciezmhQzhpBYOztBWwtEINHHuami4qZSMfERhrVGO/lz2d
+	 wFI8Vib4KX4IEFE5fEJcyvjUQyNAXHVlI/XEa+nRTdeKEKA4wsLdivvm8XEUR9B7gFXNs
+	 09jQTty33GjYJ+LeNKYYY+ND0zhlWB9T9XoQ+mzO8peOVNBDizZgxbo6NU5ILPjuW+x5P
+	 q/G4ZCkdyymsbPBt7zniDf6jycrPBKG8bHtikRa9b8zg5QTTFVgY9DJkMKd1FRBBm/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=w0lChU5n;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CQ0swxP/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83456606A33A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83456606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD075606A31A;
+	Sun, 20 Dec 2026 16:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=w0lChU5n
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efce145bdbso147584f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:06:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797782788; x=1798387588; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BEAw5b9d/Lg3wOrormyfRFpYxCISqCWTrQHi+KDidzg=;
-        b=w0lChU5ny5M8Uh16sXqSJnw1P+lYPNtuszNTKiBVhSPprHS3vlJLfEOoCEmPZNfuTA
-         tw9Ko7/CaAP7QxRVRbsTidgvp55k7zgxpo5vcgONw63CD71fA2ryLOCzNUd2fwIYtmKD
-         Rf/YoGXzMprU9yGHLRd5xeIIkcYqZA/Mfg96I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782788; x=1798387588;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BEAw5b9d/Lg3wOrormyfRFpYxCISqCWTrQHi+KDidzg=;
-        b=y76q4ukCWXglN94AV7a531xF9tbXdB530AXI1j5sgxflFmpOcv7CM7dZ5MWAjrqBkt
-         qnJ8eOlVQp8EHhV7ejF14wuLcheoKcw80vCHm5lx+I9CfaPJAT1ulR8SCw32SoOXAO+s
-         3K5XchPghdf3W99xqeLbmCvVFUfi8omSJCOej7qsELr3XTwudTWI21j39hUldGc/qOtz
-         pmB7Qn/oCB9n4+qGeB6n70mq4j1dALULbSVzFEv8FIf+E5cdH/1nI2RBoamSS5JKUwf+
-         MR+rER3LjUnaFza6j1iMtkldpLJygpaiazvNfQhnFtULXnPEstGSiZ7A0Fd8MolTn7sb
-         pmcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtczcHyICKQ3ec5DvXtvnBNOUe2aQ9fswG2Qjs+Cbk93HvAH9i/nk2jurcwRHlJ+fBK8IJSj1KwXIDQrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF735uZEZ7jVHqHhUgq1+oPI7xME4ghcPWR8MXdsw7/0RfZ3Njf
-	1wSRXmbJp1SkKwQZbgjhf1xzLNwPUlx5qKL+Ptd+Cde8GBI3jgohf9Hy62K1+mY1reI=
-X-Gm-Gg: AZFdTZeP7yKnrAbLgk9Ul4ojm2Z4qAeTC6PnaU1/dhbWUc5sNWIbwMpsTJY4N5jqfO/
-	mkxLJIY/1PJhjwMWAR8HVZ3vRLQ5+d4yyc63yNdLgVbNLmyzys1I5/ybhT3SNliCV2g/WU5RxIn
-	/+1AcNXP1FjEK/4haX0X09TboojP/m81uG2Fh+KicQKFo8qCgociAyt7/MkvS3njDQkJPttDZNi
-	+K6dIErXGK53jI1WjsW74ljXDZXIy+3iaDhTZ+24g8gYqzgReP0AfbtjwKOBqgzD98IP9NqR733
-	DJ+vnSFPnqox1YQPGIHuWd0MLNc7rYMg3hBUM4tG1Emp840duamTRDrDQu0pv/wkgwKkj0yIsCz
-	4tY/64mCvQ0no2JFZdyukZgt3pZs/NDihWjbeUy3Aq+KKiKafqIoC071hkeUZJ9lGp1erYWLtqL
-	UqB5X4HiAK2Ms3hu+B12lac6G04/sSRjwc6ACrsM9cvQyfZFQBQhrVsj8wtN6DEVXQcHdXZRo1Z
-	cPqsxljWXkTkC0QVGKMQaNUxtGr8SIkaMC4qinD2jjbi6aYZt8Wpryc+/STWkABgvE8LGfreBXv
-	3uVNB5Wt8aSt509d/spzxuc3m/i4i10NYxVOIf+DLFUhemt8K1Fji41hZ1Pawd4SpvsWJb4cSMh
-	3/0TQ/Wikb9izeHFwnJLvkK/vgqJq9IYv6iiBqQ7w9EKPuZFvIAKkzUQ3t3afVfnd4dPwQ/xCTW
-	/63mdXhaF3oBNTEMMMORSNXxeS8u8GXzqZ/uFUHrp+SagQ1FH02qD1V/WMj7Lf3+5fmovPE1fa0
-	8OE3ICLqCvQN7jTc1nmKh0l6S0ezXmozW3DDKEtmzx1d+ezD70oof3edYojrklm
-X-Received: by 2002:adf:e014:0:20b0:4ec:6361:e484 with SMTP id ffacd0b85a97d-4eee1510bd3mr5950143f8f.25.1797782787899;
-        Sun, 20 Dec 2026 08:06:27 -0800 (PST)
-Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efcbdb135asm2486205f8f.7.2026.12.20.08.06.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 08:06:27 -0800 (PST)
-Date: Sun, 20 Dec 2026 08:06:24 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-Message-ID: <ayf9AEhvYnzoRgAm@chrisdown.name>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
- <axrjE_5ZiEKI-twA@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ0swxP/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802C71F000D9;
+	Sun, 20 Dec 2026 16:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797782845;
+	bh=Z5w5XokQBMkuxSkaJB0Q2hPOL49uJtKXCycVasVMjHo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CQ0swxP/IQGuWvBPHqlzyg9Uj1w6bM2OKBElQFbZmIH8JlvZL2pMwWu1B7cV0dnPB
+	 EE/KGJL3MhVh3p5niXKOr7Xg5nj/lmEfP5/kHQlYlOmFbfA3TJZUSZerAT7LfvecyN
+	 +fYuKkZZ/+f9t+iZeZBfg9axGSFqo0mH5EUtutfvheJHkQ6EktQ4LDLWFrFHnDcSmG
+	 p5p7njB3QpX6RbuuztLuXw1p7vVzHGd/RbvcvAa3o4I8WGeKA7g6WSHRPoSSe9IZ0c
+	 iCio/UH1MnjJByDE7z9DTcnC/S2DUsQx1r+hR5ZtaGNZF9/iREBHrPys3yfFO0RVgF
+	 A2QMRuR4PLofA==
+Subject: Re: [PATCH net-next] bnge: preserve additional RSS context tables
+From: netdev-bot+sashiko@kernel.org
+To: vikas.gupta@broadcom.com
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
+ vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
+ dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+Date: Sun, 20 Dec 2026 16:07:24 +0000
+Message-ID: <179778284403.3147.8181084084171599433@kernel.org>
+In-Reply-To: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
+References: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,20 +65,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axrjE_5ZiEKI-twA@gremlin>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Lorenzo Stoakes (ARM) writes:
->So can we retain it, please :)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Sure, it will make a return in v5 then.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
->You might want to also set !COMPILE_TEST to be explicit about this, though.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Sure, I'll add that as well.
+- [High] This patch makes ndo_open fail with -ENOSPC on any RX ring
+  reduction while at least one additional RSS context exists.
 
-Thanks!
+--
 
-Chris
+bnge: preserve additional RSS context tables
+
+This commit replaces bnge_check_rss_ctxs_lost() and
+bnge_refill_dflt_rss_ctxs() with a new bnge_check_rss_ctxs_rings(). The new
+function checks the table size and queue indices of every additional RSS
+context against the new RX ring count. If any context does not fit,
+bnge_reserve_rings() returns -ENOSPC before the driver ring counts are
+updated, instead of resizing, regenerating or deleting contexts.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> index 1fe2242df7388..e6d5096f4b238 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> @@ -401,11 +401,17 @@ int bnge_reserve_rings(struct bnge_dev *bd)
+>  	if (!bnge_rings_ok(&hwr))
+>  		return -ENOMEM;
+>  
+> +	rx_changed = rx_rings != bd->rx_nr_rings;
+> +	if (rx_changed) {
+> +		rc = bnge_check_rss_ctxs_rings(bd, rx_rings);
+> +		if (rc)
+> +			return rc;
+> +	}
+> +
+>  	bd->tx_nr_rings = hwr.tx;
+>  	if (!bd->num_tc)
+>  		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> index a18a2be118cde..3e81c9e4d7558 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+
+[ ... ]
+
+> @@ -245,86 +245,40 @@ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
+>  	mutex_unlock(&bn->netdev->ethtool->rss_lock);
+>  }
+>  
+> -void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings)
+> +int bnge_check_rss_ctxs_rings(struct bnge_dev *bd, u16 new_rx_rings)
+>  {
+
+[ ... ]
+
+> -		if (!ctx->indir_user_size)
+> -			continue;
+> -
+
+[ ... ]
+
+> +		/* Hardware programming uses the table size of the active rings. */
+>  		if (ctx->indir_size != tbl_size) {
+> -			resize = true;
+> -			break;
+> +			rc = -ENOSPC;
+> +			goto out;
+>  		}
+
+[ ... ]
+
+> +		for (i = 0; i < ctx->indir_size; i++) {
+> +			if (indir[i] >= new_rx_rings) {
+> +				rc = -ENOSPC;
+> +				goto out;
+> +			}
+>  		}
+
+[Severity: High]
+The "if (!ctx->indir_user_size) continue;" check is gone. Does this loop now
+reject every additional context on any RX ring reduction, including contexts
+that were created without a table?
+
+bnge_create_rxfh_context() always fills a new context with the default
+spread:
+
+	/* Populate defaults in the context */
+	bnge_set_dflt_rss_indir_tbl(bn->bd, ctx);
+
+That writes i % rx_nr_rings into a table with at least rx_nr_rings entries,
+so the table always contains rx_nr_rings - 1. Suppose firmware grants even
+one ring fewer, for example 7 instead of 8, where the table size stays the
+same. Then indir[i] >= new_rx_rings is true and this returns -ENOSPC.
+
+That error comes back through bnge_reserve_rings() into bnge_open_core():
+
+	rc = bnge_reserve_rings(bd);
+	if (rc) {
+		netdev_err(bn->netdev, "bnge_reserve_rings err: %d\n", rc);
+		goto err_if_change;
+	}
+
+So the interface fails to open. bd->rx_nr_rings keeps the old value while
+hw_resc already holds the reduced reservation. Won't
+bnge_need_reserve_rings() then re-reserve on every later open and fail the
+same way while the firmware shortfall lasts?
+
+Creating contexts also raises the VNIC/RSS demand through
+bnge_get_total_vnics() (vnics += bn->num_rss_ctx). The next open therefore
+re-reserves, and that is when a reduced RX grant can appear.
+
+Recovery looks hard as well. bnge_modify_rxfh_context() calls
+bnge_rxfh_context_check(), which refuses changes while the interface is
+down:
+
+	if (!netif_running(bn->netdev)) {
+		NL_SET_ERR_MSG_MOD(extack, "Unable to set RSS contexts when interface is down");
+		return -EAGAIN;
+	}
+
+bnge also has no set_channels op. The only way back seems to be deleting the
+ntuple filters that reference the contexts, and then the contexts
+themselves. Isn't that the loss of contexts and filters that the commit
+message says the patch avoids?
+
+The ethtool core treats a context with indir_user_size == 0 as not
+user-configured and always resizable. ethtool_rxfh_can_resize() in
+net/ethtool/common.c has:
+
+	if (!user_size)
+		return true;
+
+The indir_size != tbl_size check also rejects user tables that the core
+helpers could fold. Before this patch, the default-spread contexts were
+regenerated and the interface came up.
+
+Context 0 is handled differently in the same bnge_reserve_rings(). It is
+regenerated, or reset with ethtool_rxfh_indir_lost(), and the open
+continues.
+
+Could contexts with indir_user_size == 0 be regenerated instead, with the
+notification sent after hardware programming, rather than failing the open?
+
+The commit message says:
+
+    Reject an incompatible resource allocation with -ENOSPC, keeping the
+    contexts and their filters intact
+
+It does not mention that ndo_open then fails and keeps failing. Could the
+commit message say so?
+
+> +out:
+> +	if (rc)
+> +		dev_warn(bd->dev, "RSS context %lu does not fit %u RX rings\n",
+> +			 context, new_rx_rings);
+>  	mutex_unlock(&bd->netdev->ethtool->rss_lock);
+> +	return rc;
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220034942.1530928-1-vikas.gupta%40broadcom.com
