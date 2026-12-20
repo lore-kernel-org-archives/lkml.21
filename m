@@ -1,87 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.228.185.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771446;
-	b=QBTiRG3cOQjGAOXQ+ZBWGo5ME4enXzLQGDVsXCDtxCQ47XDp1roCTK34giRszUJkrvqD
-	 45D/GinrwycJUSmBOnIxMVy4g8WuGQnKgqQWK2y84JZNwtxhvjDAidK2wOrvyEiFq/f9T
-	 gFkoS1gy4qgLnmDH/UyHoRw/j29GN13sq6jWFVtvbQygh0OQPuOUwZIbFomWpJ/e2UJzz
-	 B5xiJjTzPOGowZOoHcUu8UU7VqaozjUHnD2zQP3GNctA9fO3sRZyrAyC5eRIBb+TEMvlc
-	 K1DIgf/OSGcgwkwX9mPmzCQodyvfj3YvAQQGMLMfktDErj9ygMSpX6BN63MB1NAcITg==
+	t=1797771474;
+	b=lDAMNNQYSpFlSEISNhkpV/tNFOnIAnNHMxi5CWXwEKFP+SWNql4st1VfFoNVwKzwR9zx
+	 ac6h3zKNbEmkI2jhwFz8z6NTPEOcGiok4mE49E2xPl0ErECt6In+/foJyWOY+WgWE5Tc9
+	 2UDCoMdncuMTq04mJ6t9tnK+HdJTXH/TKlDFnOJwmK5EbetwrpOP7tBcl6mcCYjAzcgky
+	 99ISbSrtKKKFppoD6sat1oymaKRDZiUK+uCFz0bNTcI4aAy5QOrBuo7iTAbdiXlQJggTF
+	 Uk2ZwuoZRwdyV+VHjceW8gbd7o4N6McqpYXxLxCVWzP6Fmc3Epg87YrZfcoFRYfgR6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771446;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Received:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Smtpcorp-Track:Feedback-ID:
-	 X-Report-Abuse;
-	bh=qFxSBx1/obyhndR+bq68tk5JjI0KfjiH9CR5N7tPfZU=;
-	b=sHxjOL6j8xHhL2CnKDv10lRoNvsKWicp3/8CP1DiI1rKWpxasUr2zlT1kl7ynDLpf8M6
-	 PTo4ayURkHxGStZEaIsbv9YqldIKIPlNW5SM4ooV0W97LxV9MvA7bb40T+pSj/Lcofxau
-	 5ZN33tQ6HAcVnzBZjcwWJ6Tc+rSn4T6WmTwx3bcVuG8wuyOmZTreADmHvKgwWMdjBgyyI
-	 eY9WnqPdkL02U7HH12L4fzhH/QOKa9Mk19rTEr2tN/rCTPDds5TDxkJYNBZFbxMepaVtL
-	 kTXdFKWtcHBRi7y36JZdwCMf8bLnO23lGAm9vXwnSMq62Jpy0kbvmiLFSgcYJ3N5Pzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771474;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=bIt/pDX2ZOROeNxrvncBlE2Ek7tafAUWzddOQVyXc2I=;
+	b=p0M1EYwOZvck8dQhkOVteHZcXP4ZI+IL7T+gMWQBuoEGkjC8BlyV+2WwH0nB2Z5nKHvf
+	 wPZESZNa8Go702pppU0pNfya8yHON1SaDgcmORr+DHDVZZpP8quzjAM+0Qh5QAemK5GqG
+	 4p9Xqq9D/HIcdkewHIpRrWny33GJXcbTx12dt074KC3mg+BTQ2AweS1ChXinzxNOvPOmS
+	 G/7nh1wrM5Wa9hLZwHjFT7h9Rb/8PcukQDeV/bRjfNuiFWCd0YnTC8vJavqrvlx2oqMgS
+	 wXvWGL3jA5xvRrDrkCZeBLQyd1x4zTXDxXup/zyl555AjFHfbqDbHtmFwOce8jQlVNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dilluti0n.com;
-	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=smtpservice.net header.i=@smtpservice.net header.a=rsa-sha256 header.s=mi0c40.a1-4.dyn header.b=w589Nne7;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=VTfLmGSe;
-	arc=none smtp.remote-ip=43.228.185.178
-Received: from a1i434.smtp2go.com (a1i434.smtp2go.com [43.228.185.178])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjL2DDsP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40AF4606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40AF4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7FC606A31A;
+	Sun, 20 Dec 2026 12:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=smtpservice.net header.i=@smtpservice.net header.a=rsa-sha256 header.s=mi0c40.a1-4.dyn header.b=w589Nne7;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=VTfLmGSe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=smtpservice.net; s=mi0c40.a1-4.dyn; x=1797772346; h=Feedback-ID:
-	X-Smtpcorp-Track:Message-ID:Date:Subject:To:From:Reply-To:Sender:
-	List-Unsubscribe:List-Unsubscribe-Post;
-	bh=qFxSBx1/obyhndR+bq68tk5JjI0KfjiH9CR5N7tPfZU=; b=w589Nne7PsQxcDqOLOpM1tl8JG
-	PjE02kaAXPgx9DtECGsoNtMRhF/8n9D8bN5uqV7r9m+NUDlhCFGkpruYIglB+kuzYgV1fKgwLYPit
-	XKU6WTzzMsdmkhHLriPOBr6gli2XwG0+k9bq4hW5K2ZFoTs+ESwENqe313v0zNdc/1TQKbkLTuVcP
-	8Wl8qcEXGTQBAI8K2c88zjtVXnwmqlNeFycoLVMgBTlOgSQhUfFEHRwaIxy8u/OFHiGmttx1a7Tjs
-	WyWBGtP2jqX3a0WUmW0tXsmFBUgghwak81yGAPif1AhN/3OJyzzsxTFUj+8uVEtMhCzvtgc3jHAIH
-	SYbc/4xg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1797771446; h=from : subject
- : to : message-id : date;
- bh=qFxSBx1/obyhndR+bq68tk5JjI0KfjiH9CR5N7tPfZU=;
- b=VTfLmGSepaHQc9ioVeUpiSQPw5XnK9bZpW72xnKy4+0qbcLZg/Sue91iNmhz+REtZg1Io
- FO4gX/y7/TEp1NYctycVCfd/118whLeGt1FzwIKEqwF7rqVMXbLqmmOdLU8xrL2GMHbFSsL
- 8EA78NnJz9fQpA/nqgBbMdRYaRf8KALPnw1Irwpm7ztFAC+CP3xOMk8i75I1C1IUCKV70Ei
- 5zr8/kwiTQxPvn8yb8zUfJW/YqFKxx2fVUZMwKQjE92iIInVDGkcSYJ92AHoNWmLfYgpf9j
- qpaPy5S0CpZu9JJi3yxm7V4jk8TX3h9xk78bbAD5UyVPg3rJKx+F0sLT/+YQ==
-Received: from [10.45.33.53] (helo=SmtpCorp) by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.94.2-S2G) (envelope-from <hskim@dilluti0n.com>)
- id 1xfGTP-bD9kkG-PP; Sun, 20 Dec 2026 12:57:11 +0000
-Received: from [10.40.244.132] (helo=dilluti0n.com)
- by smtpcorp.com with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
- (Exim 4.100.3) (envelope-from <hskim@dilluti0n.com>)
- id 1xfGTO-4o5NDgrrXY8-eqkz; Sun, 20 Dec 2026 12:57:11 +0000
-Received: from localhost (<unknown> [10.42.0.2])
- by dilluti0n.com (OpenSMTPD) with ESMTP id 44e7dfa1;
- Sun, 20 Dec 2026 12:57:03 +0000 (UTC)
-From: Hee-Suk Kim <hskim@dilluti0n.com>
-To: Greg KH <gregkh@linuxfoundation.org>, Linus Torvalds
- <torvalds@linux-foundation.org>, Linux kernel regressions list
- <regressions@lists.linux.dev>, LKML <linux-kernel@vger.kernel.org>,
- linux-usb@vger.kernel.org
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>, Philipp Plocke
- <philipp.plocke@delta4.net>, Augusto Caringi <acaringi@redhat.com>, Mario
- Limonciello <mario.limonciello@amd.com>
-Subject: Re: [PATCH] Revert "usb: pci-quirks: always assert xHCI OS ownership"
-In-Reply-To: <2026121915-grant-food-0328@gregkh>
-References: <c18c2bfd-3a97-4abe-a098-c8bf105e9c7a@leemhuis.info>
- <2026121910-collapse-unbeaten-104d@gregkh>
- <2026121915-grant-food-0328@gregkh>
-Date: Sun, 20 Dec 2026 21:57:03 +0900
-Message-ID: <87tsk8p0tc.fsf@dilluti0n.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjL2DDsP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B971F000D9;
+	Sun, 20 Dec 2026 12:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797771474;
+	bh=bIt/pDX2ZOROeNxrvncBlE2Ek7tafAUWzddOQVyXc2I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EjL2DDsPLGtIp7o5LAtx0f5QuRwgT632/MLGpaUXOZYFIZuuFRoljkgDbDfPii9g9
+	 T7/ZatSvFRERSlE1s4hZvxRZ4EuySNBcAdf0V+14sI+xyXdBET+Gi7MqWZ0o9j4xTh
+	 dEQwkRwEwkkKmwbtrHysuWmx4BsBBvEuwax4dDiawz+E5sQFuzYMY3SykxGLi2yo3T
+	 mYEbUKh6dWU2yteDkVGsMF9L1cf9SHKnD6K/5K5NUvtQGuLD7f1ONCrshITSkUoKc+
+	 Saxfu0vscUWOnNwFiI6OBqAfFHsKlX9BjOqBRHLXmJZ80nTMONAKmM3WHniYA7vKeY
+	 j96Q4KWNs2Kug==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id B88323996D8B; Sun, 20 Dec 2026 12:57:51 +0000 (GMT)
+Date: Sun, 20 Dec 2026 12:57:51 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Aniket Limaye <a-limaye@ti.com>, Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	gehariprasath@ti.com, u-kumar1@ti.com, s-jain1@ti.com,
+	lianfeng.ouyang@starfivetech.com
+Subject: Re: [PATCH v6 4/5] i2c: dwc-adv: Read ACPI bus speed limits
+Message-ID: <324daf88-9941-4349-9344-472a45fe2082@sirena.org.uk>
+References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
+ <20261218-tda54-upstream-i2c-v6-4-3d9453e0ba9c@ti.com>
+ <ayWspHTtAqlc4a9n@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,43 +67,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Smtpcorp-Track: AsKsOvtmX-aF.3E3trfRew8PM.XDrtdAa3i9u
-Feedback-ID: 840244m:840244atORciv:840244s5EMniRu6s
-X-Report-Abuse: Please forward a copy of this message, including all headers,
- to <abuse-report@smtp2go.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xE+4TtDCFwY7u+30"
+Content-Disposition: inline
+In-Reply-To: <ayWspHTtAqlc4a9n@ashevche-desk.local>
+X-Cookie: Phasers locked on target, Captain.
 
-Greg KH <gregkh@linuxfoundation.org> writes:
 
-> From: Mario Limonciello <mario.limonciello@amd.com>
->
-> This has caused some unexplainable cases that the system warm
-> resets from S5.
->
-> This reverts commit 5550405351199fe78f4a3cd606c07f5ad7220e1b.
+--xE+4TtDCFwY7u+30
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-FWIW, the reverted commit also introduced a boot hang on ASUS TUF
-B450M-PLUS GAMING (BIOS 4622, Athlon 3000G), with xHCI controllers
-[1022:43d5] and [1022:15e5].
+On Fri, Dec 18, 2026 at 11:59:00PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 18, 2026 at 06:22:47PM +0530, Aniket Limaye wrote:
 
-It hung on
+> > +	if (acpi_speed && t->bus_freq_hz)
+> > +		t->bus_freq_hz =3D min(t->bus_freq_hz, acpi_speed);
+> > +	else if (acpi_speed || t->bus_freq_hz)
+> > +		t->bus_freq_hz =3D max(t->bus_freq_hz, acpi_speed);
+> > +	else
+> > +		t->bus_freq_hz =3D I2C_MAX_FAST_MODE_FREQ;
 
-    EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-    EFI stub: measured initrd data into PCR 9
+> This reminds me 1:1 copy from the other driver. I don't think it actually
+> depends on the I=B2C host controller IP and can be factored out into
+> i2c-core-acpi.c.
 
-and nothing further was printed.
+I thought about that when I was writing the code, it probably should be
+factored out but I looked at all the existing implementations and there
+was rather more variation between how they handle things that I'd have
+hoped.  It seemed like something that was worth going back for a second
+pass just doing the consolodation, I'd be nervous about breaking some
+systems due to differences being workarounds.
 
-So I added the following command line
+--xE+4TtDCFwY7u+30
+Content-Type: application/pgp-signature; name="signature.asc"
 
-     video=efifb:640x480 earlycon=efifb keep_bootcon fbcon=nodefer printk.time=1 panic=30
+-----BEGIN PGP SIGNATURE-----
 
-to get the messages on screen, but with them the boot
-succeeded... much like Schroedinger's cat.
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfQzwAKCRAv73Ows9A4
+ifJ0AQCsyqkRFMO1TBqmYhY2h8ku3DQSw9HJj8hRbfLKdLLUiAD9G4YB2cWAuVVs
+Gxfgmx2blLj5M2v9sxavhRwoGwua/g0=
+=E6ZA
+-----END PGP SIGNATURE-----
 
-The sad part is that I had no way of knowing this commit had already
-been reverted before spending five hours on the bisect
-(v6.12.119..v6.12.120).
-
-Anyway, I'm glad the problem has been fixed. Thank you.
-
-hsk
+--xE+4TtDCFwY7u+30--
