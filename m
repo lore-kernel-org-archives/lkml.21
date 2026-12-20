@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762923;
-	b=eHZWL5v2+VmuAdex1lXcpinWb6Q9JHZlk2Rjl29BGL/PrjQZjZaBYhLYn2TLl1K5yWwn
-	 OIzI5s4kofoF0XZHQlw+oCgfDd9XK+eL/R3vVbvzB3hDnZCzIopGirKCUGCusV6jcBNCA
-	 cEuUfaqiJWiZc4YKGUQwpn5RgQ8BeTwThBd52VY5utyAOvgSlnuFiPaEP6zKb1l0RzXk8
-	 lIi50uxqf50Rkrc/6mAphQMBmXMtyBvF/Wj9x85loDFptRMsjiUeh+NNzHS471l4+xjr5
-	 qXRftgohToV9FSTSTthEZ+3o8+ZiuLMcx20iaJb22pwQ7Wj2Y7l2AN80XglMrRrLleQ==
+	t=1797763100;
+	b=mlaQyM7hQaZBthn7sxM0E1LvmMkAefow+xVcUpktMhxiWwJD/DLKbJEnqHP/tANKw+cy
+	 U8ceJyKTN4pVUCeeyCCGu2HEJPqoq0a6RX8h9hHIpLXqc1KRZKueT8FbXRgfbMNG6/ynT
+	 6KBaVD/LorKLxg/+PTq+9ixS5KU/cMVlTQB91mAqEx+h1Qc8V5j3JoXWvRb16kIr6JY8v
+	 2Ovue95NWcZ50x2YNR3FV33VGG+NPxOfZY6r0HBvMzT84DR9uJls5yD4OPrXlXYNmAsSB
+	 3D4THhcc/dMMElW6HTDuB+rAPMb8IdFOBWy1+Xi0EcKt+C/WJxzkAG1RDi8WnZgZfGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762923;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=RrnBGhfEMQeoTxcMvteW0UbeBcvTtowvRNc2ZsYPdYc=;
-	b=ehiexe3VwREGbRuENVVR4BwnF6m6O9M8VQRmhrf94zlGfJSKc4DH7+UHjZEnyWHzk2/i
-	 K+wCsCFlLQ3hwfvVZeDwzbFSqrYG5uSJh6RIUl2XCrZ1L+WKUXJoGlewK3/cndHZW1AhP
-	 l5gPsrGcrPOnYsJExP8usJMLEC7XUC4nAwtEWPF5BQ3z78n/ssqVVDq+6lLvBhu1M5YjZ
-	 kxTb7jBKjsywZEbuGLkZvkw2V6BLwGPrIcLPkBBGN7Oqolfb+9T7T1Upqu5uHOlsUwWH+
-	 o0nuTaL/ZkYhEwKc3LGqc++eYSAET3foeXFf5GNpsxG5gizuO1Q55bYZkiUW40wCTXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763100;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Wj8CDeFSnpKq3llGY4P1uQL2HPLNLlQlsT3lXt0b5Dc=;
+	b=lpF2jHBVMfk3PR7jJGQyn+xzpC7YW7s8TSRReyR5TYI7ofj/fvrI0jfROkn/A/l6FNBd
+	 r7gEkSP1UVuSN8NFJrPlBFqTseZqu5SQl9k7fNb/uOv8+QoUQVVUcCyHvk0gypgg4F4Vi
+	 cH3tEAoUHfVZiox8emCARn7Lh9lQEYqPuVB/d1NHviX6Yhm8LR44VA3QgduT/flxJyV5N
+	 ac4Xan6yDd5qXcKG0ml5CtHLPsqnk6NpMALYEVPJtxhEfLeCR3dv/0DvGaxjGKr2M0aGH
+	 eHFrNqGkjkkfk2SZwFFmNi/1vVHZMX0ZY/AY1cciqpgb6FiZUsoXHhbBFAyVWo/mo4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=al6CIoiI;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKNyhWru;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88578606A31A;
-	Sun, 20 Dec 2026 10:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88578606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F0D606A31A;
+	Sun, 20 Dec 2026 10:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F0D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=al6CIoiI
-Received: from PC-202605011814.localdomain (unknown [223.112.146.162])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7190f7701;
-	Sun, 20 Dec 2026 18:35:17 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>
-Cc: Guixin Liu <kanie@linux.alibaba.com>,
-	Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] nvmet: pr: Use non-RCU list traversal under pr_sem
-Date: Sun, 20 Dec 2026 19:35:17 +0900
-Message-Id: <20261220103517.4087009-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKNyhWru
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797763100; x=1829299100;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uBLf/rb93IfGTxXsS4VTSBrI76mDXV3djaK8ALBokcc=;
+  b=RKNyhWru3Vml+I3EfNmh5qXSKkmaJwpTUwdwrJ9txMrbuo+WUKMtbHrx
+   pXoR6CEl6L2uvUCqHcqsdA+0vVmuGYjjRT+V/EjCGcKe215ajbEVSiLij
+   JKdwjPUeD5VhxoaTsbXDoQKx4vcD030uvWg6Mht3l2g7Dp+5SaX4mSfj9
+   MLhlJRVYQOs/AHZrKQ1RMwSrLtbSQrBIHn9cLptp2lEcu94J+KqeuqUpV
+   JUT7gwIy1dcbg7Inn1GPOKTFFPrSKlA1Y1EyZ7qFYaUwbTmHWMrQZBq6M
+   J3qUnnasnUAc/apadXqeSYKC20oswtkzuLLsXvpeXOsIvszGex8LnV6Sb
+   A==;
+X-CSE-ConnectionGUID: ggdt6ldGRHG1eFZYNiZgUg==
+X-CSE-MsgGUID: LLKNRY1oQI2h+ytVbJPC0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="203518"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="203518"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:38:19 -0800
+X-CSE-ConnectionGUID: QETDKW4kRgC9HQRv37KDZw==
+X-CSE-MsgGUID: M5x+9+0oRBaRZMAKIEuMMA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="18959972"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:38:16 -0800
+Date: Sun, 20 Dec 2026 12:38:13 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: bruce.tsao@analog.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH v2 2/4] iio: dac: ad5758: add chip_info
+Message-ID: <ayewFRGLFZkoKcdq@ashevche-desk.local>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+ <20261220-ad5413-upstream-v2-2-d4ec64d1431c@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,134 +86,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29305247503a1kunm5bef96b6ac211
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR4YVkhLGEhLThofS0JOQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSkpJVUpPTVVKTUlZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=al6CIoiIya47G3as0NwC6E9BFxNQpEgLIlJ7znEeZdUq/92tFBi50xTW25hr8gxR7pdYhb78lAfDpBIoD2KJ/GoFTq3cdaCUTlW8lEXA3yyY3RZT7FRHSEjI5VV9H0+HU8/fkoQ66pI2vt2IH+AgaG4AL4DYf0v71+8Cu7OOcFE=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=RrnBGhfEMQeoTxcMvteW0UbeBcvTtowvRNc2ZsYPdYc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-ad5413-upstream-v2-2-d4ec64d1431c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Several reservation control paths hold down(&pr->pr_sem) without
-rcu_read_lock() and traverse pr->registrant_list using the 3-argument
-list_for_each_entry_rcu():
+On Sun, Dec 20, 2026 at 01:20:06AM +0800, Bruce Tsao via B4 Relay wrote:
+> 
+> Move the per-device constants (device name, DAC resolution, full scale
+> and whether the device has a dc-to-dc converter and uses the SPI CRC)
+> out of the code and into an ad5758_chip_info structure selected via
+> the OF/SPI match data. This allows further DACs of the same family to
+> be added as chip_info entries.
+> 
+> No functional change intended: the structure holds the existing AD5758
+> values.
 
-- nvmet_pr_unregister()
-- nvmet_pr_replace()
-- nvmet_execute_pr_acquire()
-- nvmet_execute_pr_release()
-- nvmet_pr_find_registrant(), when called from nvmet_pr_register() and
-  nvmet_pr_resv_released()
+...
 
-Because pr_sem is a semaphore rather than an RCU read-side lock, this
-triggers suspicious RCU usage warnings under CONFIG_PROVE_RCU_LIST.
+> +struct ad5758_chip_info {
+> +	const char *name;
+> +	u8 realbits;
+> +	u64 full_scale_micro;
+> +	bool has_dcdc;
+> +	bool uses_crc;
 
-Use plain list_for_each_entry() for these pr_sem-serialized updater
-traversals (matching the existing list_for_each_entry_safe() loops under
-pr_sem in the same file), and add nvmet_pr_find_registrant_rcu() for the
-rcu_read_lock()-protected reader in nvmet_pr_check_cmd_access().
+From the code I would name it 'needs_crc' and invert the conditionals,
+so it will be like
 
-This issue was found by a static analysis tool and reproduced at runtime
-in QEMU on x86_64 7.4.0-rc6 with CONFIG_PROVE_LOCKING=y,
-CONFIG_PROVE_RCU=y, CONFIG_PROVE_RCU_LIST=y, and
-CONFIG_NVME_TARGET_LOOP=y using an nvmet-loop namespace with
-resv_enable=1 over /dev/ram0. Issuing NVMe Reservation Register,
-Acquire, Report, Release, Replace, and Unregister commands via
-NVME_IOCTL_IO_CMD triggered "WARNING: suspicious RCU usage" ("RCU-list
-traversed in non-reader section!!") at all five pr_sem-held sites before
-this patch, and all six commands succeeded with zero RCU or lockdep
-warnings (debug_locks=1) after applying it. Also build-tested with
-x86_64 allyesconfig and allmodconfig W=1 builds (GCC 15.2.0,
-CONFIG_WERROR disabled; zero warnings in drivers/nvme/target/pr.c). An
-LLM assisted with this patch.
+	if (st->chip->needs_crc) {
+		ret = ad5758_crc_disable(st);
 
-Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/nvme/target/pr.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+> +};
 
-diff --git a/drivers/nvme/target/pr.c b/drivers/nvme/target/pr.c
-index 63ea607d48646..dc87d340a1598 100644
---- a/drivers/nvme/target/pr.c
-+++ b/drivers/nvme/target/pr.c
-@@ -29,6 +29,18 @@ nvmet_pr_find_registrant(struct nvmet_pr *pr, uuid_t *hostid)
- {
- 	struct nvmet_pr_registrant *reg;
- 
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
-+		if (uuid_equal(&reg->hostid, hostid))
-+			return reg;
-+	}
-+	return NULL;
-+}
-+
-+static struct nvmet_pr_registrant *
-+nvmet_pr_find_registrant_rcu(struct nvmet_pr *pr, uuid_t *hostid)
-+{
-+	struct nvmet_pr_registrant *reg;
-+
- 	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, hostid))
- 			return reg;
-@@ -306,7 +318,7 @@ static u16 nvmet_pr_unregister(struct nvmet_req *req,
- 	struct nvmet_pr_registrant *reg;
- 
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid)) {
- 			if (ignore_key || reg->rkey == le64_to_cpu(d->crkey)) {
- 				status = NVME_SC_SUCCESS;
-@@ -375,7 +387,7 @@ static u16 nvmet_pr_replace(struct nvmet_req *req,
- 	}
- 
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid)) {
- 			if (ignore_key || reg->rkey == le64_to_cpu(d->crkey))
- 				status = nvmet_pr_update_reg_attr(pr, reg,
-@@ -707,7 +719,7 @@ static void nvmet_execute_pr_acquire(struct nvmet_req *req)
- 
- 	status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid) &&
- 		    reg->rkey == le64_to_cpu(d->crkey)) {
- 			status = __nvmet_execute_pr_acquire(req, reg,
-@@ -818,7 +830,7 @@ static void nvmet_execute_pr_release(struct nvmet_req *req)
- 
- 	status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid) &&
- 		    reg->rkey == le64_to_cpu(d->crkey)) {
- 			status = __nvmet_execute_pr_release(req, reg,
-@@ -999,14 +1011,14 @@ u16 nvmet_pr_check_cmd_access(struct nvmet_req *req)
- 	case NVME_PR_WRITE_EXCLUSIVE_REG_ONLY:
- 	case NVME_PR_WRITE_EXCLUSIVE_ALL_REGS:
- 		if ((nvmet_is_req_write_cmd_group(req)) &&
--		    !nvmet_pr_find_registrant(pr, &ctrl->hostid))
-+		    !nvmet_pr_find_registrant_rcu(pr, &ctrl->hostid))
- 			status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 		break;
- 	case NVME_PR_EXCLUSIVE_ACCESS_REG_ONLY:
- 	case NVME_PR_EXCLUSIVE_ACCESS_ALL_REGS:
- 		if ((nvmet_is_req_read_cmd_group(req) ||
- 		    nvmet_is_req_write_cmd_group(req)) &&
--		    !nvmet_pr_find_registrant(pr, &ctrl->hostid))
-+		    !nvmet_pr_find_registrant_rcu(pr, &ctrl->hostid))
- 			status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 		break;
- 	default:
+Also, run `pahole`, it will propose a better layout.
+
+...
+
+>  		max = st->out_range.max;
+> -		*val = div_s64((s64)min * (1 << 16), max - min);
+> +		*val = div_s64((s64)min * (1 << st->chip->realbits), max - min);
+
+		*val = div_s64(min * BIT_ULL(st->chip->realbits), max - min);
+
+>  		return IIO_VAL_INT;
+>  	default:
+>  		return -EINVAL;
+
+...
+
+>  	switch (info) {
+>  	case IIO_CHAN_INFO_RAW:
+> -		if (val < 0 || val > U16_MAX)
+> +		if (val < 0 || val > (1 << st->chip->realbits) - 1)
+
+BIT() respectively.
+
+>  			return -EINVAL;
+
+...
+
+> +	if (st->chip->has_dcdc) {
+> +		/* Set the dc-to-dc current limit */
+> +		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
+> +		if (ret < 0)
+> +			return ret;
+
+
+So, these booleans are not required for chip_info conversion, right?
+Split them into the followup that will explain that this is preparatory
+for adding chips that may have these features provided by HW or so.
+
+Also you can probably use boolean bitfields (but looking at the current
+layout it won't save anything right now).
+
+...
+
+> +	st->chip = spi_get_device_match_data(spi);
+> +	if (!st->chip)
+> +		return -ENODEV;
+
+ENODATA
+
 -- 
-2.34.1
+With Best Regards,
+Andy Shevchenko
+
 
