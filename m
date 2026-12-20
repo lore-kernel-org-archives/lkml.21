@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781106;
-	b=uweSKYuaqUg9DKNy2e51RFG2X9Hbxv/YWLH60bmChotBYYRr10S9XHRFY3QdWCJbHscq
-	 7y74B2YpRU2pNVUdy60b/IUkgewVsAlm7+c5zMts3uI4WHE3K16TshNYe5qRsS8mzAyKr
-	 NXavyoCfK0tgMqPj3WphUbK5XvMFMGYb9G6+Z292vLTP0OKunnFW5FOr3Nm/UA0Gpce7E
-	 SNqds+XLtbfVqbdthziGx3L8ruEGqe9yyiqZOFkiFVGt5K0m0r4M7I07MZVBKv+CYj4iS
-	 dZ9EPxeEwl6lavZD+OCm/Y8/CYO/h/7a7bIpLp0Aff9ogZH6j9TgoNfAxPVkLlN9sWw==
+	t=1797781120;
+	b=D6orWpiK27sF6s0ANMmx6JlJ8Zu7uqW8pGnDEJaZsLeNabqLv5akxONaW8qbciVvF2cT
+	 PmANskcCiAJ25YhQM25RPYKoPaOff0rz4TXmPJ7aCJM2P0LmFqS6BlmwwFYhxQOvgA/zp
+	 jsOO6yLP5k9cFLvWWsLaBwP438IlcbzHKzs9ZGeiqNsEDmcATT+LjJ+TeGd6IHt/AGTYU
+	 cHiKzq4pw+LpoQV9c2eAMbt5i7hLYVN7LHDPy84CnKTHgjleM35QqiQvWowB4sSlhw8Hg
+	 R//PksUtbNcXXCV2R1w7cPJk5vXFF2OzhwN5LzXN/KMr2I9qvsmMghW+2lu1MGjtuIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781106;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5xpQBVlkyoBGnPu+JB6WKLV3V9tEtvg1LG4TK0uoGss=;
-	b=GLLcngcD3up5kdP4dK5H6udeXmEoZTDS4eT5n8sK2dCM0zZO+GTDm6VI4LKcShiDvWpp
-	 KPo/xL0Px3kvssLy5yR2/v2/GFaR9MSjYKT1HP4ZHAuNJi7a4O0zmMSUF/kKNiOFUmDoI
-	 BRCK3RLOgGJGbq2VXlF/NiOIwKcwg77tMxrAekShmZGsvAlNgi7gxvwQta/tzcnV/Bpu7
-	 5IfHZo41i+eqc8Nmoz1ccYPW/fQj6YGSl3EFPN2fSNeiP5T6hmAl3xiiVQVTHpHLHpVlH
-	 VAbFMCoMakdw5XltpsNJ7d/DncYUpJ2N6GyQ4DXdvaKcUVaRPGXx7ShwrFfmFtSyLcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lVHmkqNkgLzvyfAeoDVU3/3xdnbaiVQoCnhRCGK1mlU=;
+	b=l/g4xhFroXAq1q91yIySDKG9msJkQOqWbEo36nWYXhmTUTvGbdzTAfyJt91kVspMJlsi
+	 9ZE8Q3f1Wbw1spSkEX1lecpMr3UXfoHKwLCa+yKBHNsXnnye5MUTkFrKgXhfDZ+ol/6mW
+	 Rom/WXvZn7b47Zy9/NTA0YVjUr+gOJdClZNGyoKYq4312u9fBu3A9DvF2L59gU8SDu8rV
+	 XOVluV0xMwa+O9Lr54X3JV/uxcucSrKncTXiygwUnSJIoYszqT54WmQHEdRo0b9MO7bbv
+	 7bWPqdw1uhsaeoCyM1H6YHLIVR0EZEENftCrMNv2VIvnSs0cqGbZi2ikFF0uQRQcpTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CrDbeP/v";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nw3Smu7v;
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE94606A31A;
-	Sun, 20 Dec 2026 15:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C08F606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 15:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C08F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrDbeP/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B633A1F000DA;
-	Sun, 20 Dec 2026 15:38:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781105;
-	bh=5xpQBVlkyoBGnPu+JB6WKLV3V9tEtvg1LG4TK0uoGss=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CrDbeP/v8mNJ2rurH73/uQvi1xGMuGaYQ4m4u/d1NzP/72nZXLDycj9+MaIKI/b6x
-	 DkjtNgf4KXzHgkivQlU1+Ypwt1+BN4UGrfzkzDW8CxEzx4mkDzEsVqWwMJS/zxy3cH
-	 QGLjfT0Rmupe+hJ8OU5U7EwDaZzjZ0/LbiN7kcGRdnok3AwjA5Un7fAZTlNJv1gAnA
-	 tlBUsoSga8I7xprf2FtPTzKLtLO8iQXSGmSgzYsktytKbgQXfuWWfBh3dVvZXncyoD
-	 doyDR7vqQQQw5VJHE3VpFhSNNdibix9AGHmHj8YpnV5UYusSSkWNMD/OSTTcPrU5HP
-	 0aa+2h64NBy6g==
-Date: Sun, 20 Dec 2026 15:38:14 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 01/21] dt-bindings: iio: adc: ad4170-4: Restrict
- AD4170-4 only properties
-Message-ID: <20261220153814.53c80eda@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-1-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-1-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nw3Smu7v
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f1c79c8644so1511101e0c.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:38:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797781118; x=1798385918; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lVHmkqNkgLzvyfAeoDVU3/3xdnbaiVQoCnhRCGK1mlU=;
+        b=nw3Smu7vc8vRNynnB9hn/mu73V471NY4cd99gY5ORUmWO3Yul/iqSyL9Fn5fEo9a6s
+         b2txZDQLk20H/pnJYXxVutkSPZWAGowlKjOPK0rP478gFIU2HNhLYXND+03XY3rY4Ab2
+         ijx8/wYQwf7K/Pp6OLD23z/2K9P68FXvvkiLRhf/zoNUv0I2SnjXbVrwD7PxJw4mXWeN
+         0+cBD8pvyC8Mn6X+xTlUmlQXRk7Hly8PjgOCJoK7x96Sg3YWHIxPPH5XoRnSKMD5qROP
+         Df+dw4RbpUY+4AWBo2YcEVdfrdZwhYVEyXqj8YgJGwO9vH1joMXOzPomm8gFvtHJNzLG
+         rrqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797781118; x=1798385918;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lVHmkqNkgLzvyfAeoDVU3/3xdnbaiVQoCnhRCGK1mlU=;
+        b=gKTG+cPijDm2552/2O2w9Co7/aeNScPCXCg4I0lhBXKDrccs7hqZ/8Umti34xW0UQ+
+         haPfTJJeEvJFsKIogWSUNOIyp6sTPkWcuAB+Kv4HzgX6Nief6dDZJQik2rIe1WXntKKo
+         L+4B4bwgXcpNfoCJ9TYXlxjgwkVf+5bSyAu8z+htH09y4o1/C60eo4kTrOk1tHnWhpvF
+         TccA2fEY+EX40nQHovqr5FetMcJxZg8BNWkhs8It/mnnSxH3xyjqDaydLrtzzVy2vXAb
+         2v2Nrse/hybOyNDCOXDQG2igpVy2ZHZn6drng+kD+eoFQYQBXYROvtr2KRjc8IEHiROz
+         RRLg==
+X-Gm-Message-State: AB4q+uEfmo4OvwxGlJS3l20SwyqVlF9G3efUMyNcWZMovJUt35jdip3L
+	kVu0BYe7x7WLSqXNBC6x033nAGqn8bR8PMjUadSairbuU5FJndVM/w4S
+X-Gm-Gg: AZFdTZfw+zKVYPn+mX8gxbdWSnYnrN5Ct+P+AwBxpmHNPsWjYGfqz59QmvIG5WUw57i
+	ZUfYOaHDwUBYgfidMiqvm2tYufd07iLmmckXcf+/QB4RoGC+m/SwKsfhkP2vhKRHZHGfglhE6UV
+	ar0HdURgZxig+ZhwcmilCsAiq7c0eDyUdinjNMab8GZnQ7Nl1NzRfQH/gz/I/Q1guvPLSk1wcdB
+	5NkMvN5WpIzpiHa4JlWnp39JcjRaxDwGAgnxc1f6BDajSiNIlQNen+AeHytKq+qtxcpe8BOvSpl
+	eVIuc1N3of/Ha2DEQOmaXsxRW01dkWe8oqD0XpeoK4zTdPr21OKQj6+bMU+JXoI93r23ykfOlZb
+	BgBYKfC4XvaYLQVNj/AvlH6RWRRiHiOf5voHFMcRZyvriDaGA/9Q7iU31H9bzCgz/p1Q6bjha4g
+	ofKXrbp0M5VEx1bjvtGFCP9TwOEDILWnFM957IjJK8knh9gag51Wlb6csPlOetS4WPkqYdjYXyz
+	9623e1KZGPP+rAVhtrBd9cEwa0J/83r15nmwDJ0xsLuPLc6jcTz0NIxvujV78sf8uhmKHsOOz+n
+	FXhWHsARcqxAV5X59UYbeTAVbjWOiafFeuOLs54usf/MhFmDRCouCcMgEmG5c87QeWvOhLFFTpf
+	vdRdaTt1M4FKZF8pLBn47ufVqsinpWCflpxVcQSqZoVoH2gQsFxCsU2Gri8LhJk9AWPq5GG3x7I
+	nkbsEKJcSArnObaG15BrzIFAKuLEGv7Q50XsbHPhRn14RW
+X-Received: by 2002:a05:6123:2c5:b0:5f0:340b:a282 with SMTP id 71dfb90a1353d-5f1d89989b5mr1544257e0c.19.1797781118387;
+        Sun, 20 Dec 2026 07:38:38 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a36b2a17c2sm475195241.1.2026.12.20.07.38.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 07:38:38 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] ARM: kirkwood: check ioremap() return value and unmap cpu_config
+Date: Sun, 20 Dec 2026 15:38:26 +0000
+Message-ID: <20261220153828.26048-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,150 +98,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 16:10:21 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+In kirkwood_disable_mbus_error_propagation(), ioremap() is not checked
+for NULL before readl()/writel(), and the mapping is never released with
+iounmap().
 
-> The binding also covers AD4190-4 and AD4195-4, which lack the integrated
-> DAC, the XTAL1/XTAL2 pins and the third and fourth excitation current
-> sources of AD4170-4. Gate all three on the compatible so only AD4170-4
-> can select them.
-> 
-> AD4190-4 and AD4195-4 also cannot AC excite a bridge through their GPIO
-> outputs, their CHOP_ADC AC excitation codes being reserved. Require both
-> excitation pins and both nonzero excitation currents for AC excited
-> bridges on those devices, so that chopping of the IOUT0 and IOUT1
-> excitation currents remains the only AC excitation mode.
-> 
-> Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Return early with WARN_ON() if ioremap() fails, and call iounmap() after
+updating the register.
 
-I'm going to apply as much of this set as is ready to go now.
-Note that means that any future versions will need to have appropriate
-tags in the cover letter for patches that it is dependent on.
-Personally I'd just ask b4 to generate that for you, but it can be
-done by hand.  The reason you need that to be in a particular form
-is for sashiko to pull the patches from earlier versions such that it
-applies on trees it will use.
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+ arch/arm/mach-mvebu/kirkwood.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Applied to the testing branch of iio.git.
-
-Thanks,
-
-Jonathan
-
-
-> ---
->  .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 81 ++++++++++++++++++++--
->  1 file changed, 75 insertions(+), 6 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-> index da93213d12d4..ef5ca2ed8210 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-> @@ -134,17 +134,86 @@ properties:
->        maximum: 8
->  
->  allOf:
-> -  # Some devices don't have integrated DAC
-> +  # Only AD4170-4 has an integrated DAC. On the other devices, the DAC output is
-> +  # not routed to the multiplexer either, making mux input number 20 reserved.
->    - if:
->        properties:
->          compatible:
-> -          contains:
-> -            enum:
-> -              - adi,ad4190-4
-> -              - adi,ad4195-4
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
->      then:
->        properties:
->          ldac-gpios: false
-> +      patternProperties:
-> +        "^channel@[0-9a-f]$":
-> +          properties:
-> +            diff-channels:
-> +              items:
-> +                anyOf:
-> +                  - maximum: 19
-> +                  - minimum: 21
-> +
-> +  # Only AD4170-4 can be clocked by an external crystal. The other devices
-> +  # have no XTAL1 and XTAL2 pins.
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
-> +    then:
-> +      properties:
-> +        clock-names:
-> +          const: ext-clk
-> +
-> +  # AD4170-4 has four excitation current sources. The other devices have two.
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
-> +    then:
-> +      patternProperties:
-> +        "^channel@[0-9a-f]$":
-> +          properties:
-> +            adi,excitation-pin-2: false
-> +            adi,excitation-pin-3: false
-> +            adi,excitation-current-2-microamp: false
-> +            adi,excitation-current-3-microamp: false
-> +
-> +  # Only AD4170-4 can AC excite a bridge with its GPIO outputs. On the other
-> +  # devices, an AC excited bridge needs chopped excitation currents on IOUT0
-> +  # and IOUT1, which must be nonzero. The driver also requires them to be equal.
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
-> +    then:
-> +      patternProperties:
-> +        "^channel@[0-9a-f]$":
-> +          if:
-> +            properties:
-> +              adi,sensor-type:
-> +                contains:
-> +                  const: weighscale
-> +            required:
-> +              - adi,sensor-type
-> +              - adi,excitation-ac
-> +          then:
-> +            required:
-> +              - adi,excitation-pin-0
-> +              - adi,excitation-pin-1
-> +              - adi,excitation-current-0-microamp
-> +              - adi,excitation-current-1-microamp
-> +            properties:
-> +              adi,excitation-current-0-microamp:
-> +                minimum: 1
-> +              adi,excitation-current-1-microamp:
-> +                minimum: 1
->  
->    # Require to specify the interrupt pin when using interrupts
->    - if:
-> @@ -198,7 +267,7 @@ patternProperties:
->            17: Internal temperature sensor
->            18: (AVDD-AVSS)/5
->            19: (IOVDD-DGND)/5
-> -          20: DAC output
-> +          20: DAC output (AD4170-4 only)
->            21: ALDO
->            22: DLDO
->            23: AVSS
-> 
+diff --git a/arch/arm/mach-mvebu/kirkwood.c b/arch/arm/mach-mvebu/kirkwood.c
+index 73b2a86d6..a0a1cf0dc 100644
+--- a/arch/arm/mach-mvebu/kirkwood.c
++++ b/arch/arm/mach-mvebu/kirkwood.c
+@@ -152,7 +152,10 @@ static void kirkwood_disable_mbus_error_propagation(void)
+ 	void __iomem *cpu_config;
+ 
+ 	cpu_config = ioremap(CPU_CONFIG_PHYS, 4);
++	if (WARN_ON(!cpu_config))
++		return;
+ 	writel(readl(cpu_config) & ~CPU_CONFIG_ERROR_PROP, cpu_config);
++	iounmap(cpu_config);
+ }
+ 
+ static struct of_dev_auxdata auxdata[] __initdata = {
+-- 
+2.43.0
 
