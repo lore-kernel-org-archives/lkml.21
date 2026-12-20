@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735966;
-	b=tMNQqagV4sjfFQGdDsfo6suKp9RdT4yo/azsrPBZfTYEYFZRpzvjBTtYB1s4YY6z0M6b
-	 xj0y8jjZn0RKt3I8s/ajTo50E9CDvBhjXPWKDYDKKMH5ah5yQqxf1XcOLoaxXRNmev+wF
-	 9crp3xRvm9LXy+WRdg8dyQGoyaFQSe9khq4GAc6F3hGFisAckB5tHT7K2XHlcEC2SqKrE
-	 Gw5I/HRpj2ETSjAIQJmQWsFQqRtFSUM8KP1EfboJpwoOPup8jCf2qj5SV8FgmYfAncwj0
-	 66FobFNmac3QH6eKVwZeGQwOvvhI66UIArIBuTzWzLsosPLg9q/gNYRn5TPj4KX6ZXA==
+	t=1797735969;
+	b=uN2fg85EH5aRieqb6M7npjeySwpss0E6rVOIy5DCd8eU87Xz4T4XzQxsPuiIDedvKsLu
+	 dUDYHMtA3lZ8ZonLFKjMySpzwWh7iTWJ+JEQo/80w8rwxqWY/pkEaDmyIj1Nc+NYArP5d
+	 8Gh744EVoVsG8Csr9ZZVjJq7zh67unU6Ha1NS7pABuOA+x4LYcLNblGQP6fot4RsM7Snv
+	 SUr9FN4IvvSphGnsWdR/kAUhuXuKX3cl1RyYPNBTLy4h1v9rtq7Zt5MWsuHxkhP4koStn
+	 jTRVtVsmwD3v24gXQle3jTON3ep6pGcCAcr/sD2NcY/e88c7h38uPUi8uWqdpWTSETQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735969;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=h06wqrrLb6YP+IG2FLD6ljyxRhy07h424sG5heyi4nk=;
-	b=P4yR4xppdsu9dvADHLRzgm3wOl4A+lIjryPw5tHHNjRkYfKNWvuxLcB5umwZj42v2vb2
-	 wWMF8SzOL6ZpUQMV+Ff0rYukhGgB8iJLfjXScomsl6LNJYyYSIIOqS2n3ba1kxTVWNPgT
-	 UKouj/mTUcprBtDfhMkTJfmaxRw5zDdl2Jp7kPMosh+EtpooRRg950cGK+ySgONlRxA13
-	 uCJmI4f1K+eT6oNO94g1dY5JEA7GXd40aWgyOu9X2J1MQfaH4fw3OS9o2+x6k73gIpL/R
-	 M2e2thB/VAwKb6m1vfA6vtqYqruD5gAlSonzdKeEIusW4kswHPT2r3ohr0RNi+2GrKQ==
+	bh=MqfRGBoto6/Mn9ZzUUlL2J/EKfLbyhZkqrSs2Mi1VxM=;
+	b=Hir56K2T4Vk+Pt4ekW3fPtwX5brRAmTdaWIFU/994sTGkoW6tlRq6EQbTiUORm5kg0JA
+	 d3uC4odS5LtOaaJcCWGbC82i84OwKDk21E+6LBpVIdeyVnrajjVoPjY6L3GqtcsNdrVL9
+	 Sh6O8oPTaIFftkfu1hIOAlWCxwj+x74fhnpK2fbfHL7K3d8sJVUwRlgI0WMRXMv3lt/S+
+	 5p6daJE5f+5y+XKQTGS9D0RKwcdw51oQLjU3pQA16TKpHJRvi7SSsecjy9G6F5x5M1WGn
+	 9bajhf66Ph35uCx3mmPxaIYS5NCr4ffR0omuuuwvQN+vwYtvrz6L5WCauozEmdEN0dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IJfXVlg7;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="wmx/JVZV";
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1C5B606A325;
-	Sun, 20 Dec 2026 03:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C5B606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CCAF2606A6A7;
+	Sun, 20 Dec 2026 03:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAF2606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IJfXVlg7
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=wmx/JVZV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=h06wqrrLb6YP+IG2FLD6ljyxRhy07h424s
-	G5heyi4nk=; b=IJfXVlg7NrLjAgdYcjgPMdPu1iWZtowYuTLuMBKTR9GAYE55bQ
-	O19dMiZolmG5/IaNVBtrgmp6RIhtQ5/xshLckypYZHGaUoPoI0zwq8md/hJ/ooYZ
-	PL6vCIO3VryCJbGHorosXpgJ0lidQvMZuQL956RtTmiCQBNcJYPHBT0MQ=
+	Content-Transfer-Encoding; bh=MqfRGBoto6/Mn9ZzUUlL2J/EKfLbyhZkqr
+	Ss2Mi1VxM=; b=wmx/JVZVynS3y3pvhSCIoHJykTbs+wDthxiiqprZmna1fJCLSt
+	DA8ApdCE6+8gjA56e92IJpLVl8aMl0f+4jBPveu2B5DsrjggXKqZNR5LB4g4E/eV
+	XnQo57bObdQOdEBtOoilb1sOTgdFuTv+Etb4o0ALVgDbQRrX3f3L/ZX34=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S4;
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S3;
 	Sun, 20 Dec 2026 11:05:50 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: broonie@kernel.org
@@ -53,9 +53,9 @@ Cc: marco_giunta@outlook.it,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 02/11] ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
-Date: Sun, 20 Dec 2026 11:05:41 +0800
-Message-ID: <20261220030550.1032198-3-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+Date: Sun, 20 Dec 2026 11:05:40 +0800
+Message-ID: <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
@@ -69,13 +69,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxuF15Aw4xXw15urW3Gw13twb_yoW5WFWDpF
-	15KFyvgFs8KrsxCw1YgF1vqa4Syr1xGFZrKF1qqw4jv3Z8Aw48tFW8Cw17CF98CFn2gr15
-	t398Ga4rCa43ZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zr1xZr1UCw4fCFWfuw17Wrg_yoW8AryxpF
+	s5GFZ3GF4ktr43A39Fqa40y3W8ZFykAFy5Cr17C3W0qFWrXa40vryUKw15Zr15CryxJa4f
+	JFWvgryrJF4FyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
 	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
 	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv
 	6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
@@ -86,22 +86,17 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxuF15Aw4xXw15urW3Gw13twb_yoW5WFWDpF
 	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
 	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
 	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
-	43ZEXa7IU8sZ23UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAAEs5
+	43ZEXa7IU0bzVUUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAADs+
 
-hw_params() and recover() wrote GENMASK(9, 0) of I2SCTRL1, which clobbers
-I2SMD and overwrites I2SSR, the field that carries the sample rate, with
-whatever the driver computed for the other fields.
+The RSTN pin may be tied high on a board and the driver falls back to a
+default firmware name, so neither reset-gpios nor firmware-name is
+mandatory for the AW88461.  awinic,sync-flag is a driver capability, not
+a property of the hardware, so the binding must not reject it.
 
-AW88461_I2SEN was worse: it pointed at BIT(3), which is the top bit of
-I2SSR (0b1000 is the 48 kHz code), so a write of that bit selected a
-sample rate and enabled nothing.  The module is enabled by the profile,
-and the other Awinic drivers leave that bit alone, so drop the define.
+The part does have a DVDD pin, so do not forbid dvdd-supply for it.
 
-Restrict the writes to the fields the driver computes and give each field
-a name instead of a magic mask.
-
-Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+Fixes: 2f1e8c7f7cd3 ("ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant")
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
@@ -110,53 +105,47 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 ---
- sound/soc/codecs/aw88461.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../bindings/sound/awinic,aw88395.yaml        | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 13144a6b2d6f..c1a8cf14157e 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -33,9 +33,13 @@
- #define AW88461_AMPPD		BIT(1)
- #define AW88461_HMUTE		BIT(8)
- #define AW88461_TXEN		BIT(13)
--#define AW88461_I2SEN		BIT(3)
- #define AW88461_ULS_HMUTE	BIT(15)
- #define AW88461_VOLUME		GENMASK(9, 0)
-+#define AW88461_I2SSR		GENMASK(3, 0)
-+#define AW88461_I2SBCK		GENMASK(5, 4)
-+#define AW88461_I2SFS		GENMASK(7, 6)
-+#define AW88461_I2SCTRL1_MASK	(AW88461_I2SSR | AW88461_I2SBCK | AW88461_I2SFS)
-+#define AW88461_I2SSR_48KHZ	8
- #define AW88461_NOISE_GATE	BIT(0)
- #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
- #define AW88461_BOOST_READY	BIT(9)
-@@ -159,7 +163,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- 		return -EIO;
- 	if (amp->i2sctrl1)
- 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
--				   GENMASK(9, 0), amp->i2sctrl1);
-+				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
- 	return aw88461_down(amp, -EIO);
- }
+diff --git a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+index 20a74e9d1b76..944a65eaeebf 100644
+--- a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
++++ b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+@@ -61,16 +61,6 @@ required:
  
-@@ -421,11 +425,12 @@ static int aw88461_hw_params(struct snd_pcm_substream *substream,
- 		return -EINVAL;
- 	}
- 	frame = params_physical_width(params) == 16 ? 0 : 2;
--	val = FIELD_PREP(GENMASK(7, 6), width) |
--	      FIELD_PREP(GENMASK(5, 4), frame) | AW88461_I2SEN;
-+	val = FIELD_PREP(AW88461_I2SFS, width) |
-+	      FIELD_PREP(AW88461_I2SBCK, frame) |
-+	      FIELD_PREP(AW88461_I2SSR, AW88461_I2SSR_48KHZ);
- 	guard(mutex)(&amp->lock);
- 	ret = regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
--				 GENMASK(9, 0), val);
-+				 AW88461_I2SCTRL1_MASK, val);
- 	if (ret)
- 		return aw88461_down(amp, ret);
- 	amp->i2sctrl1 = val;
+ allOf:
+   - $ref: dai-common.yaml#
+-  - if:
+-      properties:
+-        compatible:
+-          const: awinic,aw88461
+-    then:
+-      required:
+-        - reset-gpios
+-        - firmware-name
+-      properties:
+-        awinic,sync-flag: false
+   - if:
+       properties:
+         compatible:
+@@ -90,7 +80,15 @@ allOf:
+     then:
+       required:
+         - dvdd-supply
+-    else:
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - awinic,aw88261
++                - awinic,aw88461
++    then:
+       properties:
+         dvdd-supply: false
+ 
 -- 
 2.53.0
 
