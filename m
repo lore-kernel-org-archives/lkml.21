@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797738614;
-	b=o6IBkEpL4HrWavDCvtADzJQJQhtViero8bNQgot4jRKVhCYeITUCydsF2ExaRRHklNdH
-	 znx3P8Zfp0kVxYB/arErgYiGqHd81IoUeCH3M885cWHkNkr5eh/D7br3d5BIDpUyRxrfE
-	 nXFHnBWXEO9meEow0KPWeEO029VFNtGJIdInpJ/DimLvjW14IS7uZJHFHWUROnF4E1B7J
-	 A+in2kFnvENbrLvyc8eKPMdovE5K2IW1RMz2CSCYQzB3pw6ed8GOGyvIORgobp1J1b1x3
-	 82vKeAa8cEHxRKyaIKzvHUqoDDHVFFH3XUcanOCEFa+46BF44vCATGaBuVHZWz6Mkkg==
+	t=1797738624;
+	b=J3XhsQWYx0feOUVjSEvTYZdKEktXYNL3qVx8uhJlZGfTGNl8x39BPwofI2CWwIlyJWbl
+	 jX24qxDbt+eikSxWkyh4/dpu9GMYhKcB0NQDdxAp0bLPiYst4gdoLCWrudkVF9X0XyVcn
+	 JyDHJEZAqd7cIN5b+BnUojziQdo7ODoMShBDaRYHJON3f324OsrT7Ly/CNj0qbC0QUDw6
+	 fwqutj+kZ3gFPU6nmtlxhHKzFASXT37f2hszdP01nY02cUo/Qiunk6865v3wHdW8c/0N1
+	 cDrtqgVBNHkjcfH4EnvtpKNam3kNvneWISSwx6qTZjilkgolPs6v3IrAqTPta4KyBpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738624;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=pVQpin30FFRHPnTE+QYO2dtjb4Ku3lqEJfWVqiURllUCL/zZ8scjmwJaUK/Myz2mJ3Zk
-	 uBgfpJ29Lzyg3/5dLw64Ts6HdYeiBoZ2agRFNwNMq13IIBu+3HToS7udDis0fFr7pUUfv
-	 1QPYFe4+aWDVXsSBMzpm7pd4Q2x54mJNQvWgA+au5oP0x8FZ3CLuebTUHCztqdkjFN0Km
-	 Uq9J/CAW9Pn3VaEmGGu0eUQhFFyN8r/EruJzWrxwlAKYPcMLKLqr6rMPw8ec7ovxRnbiw
-	 E531U3k1k4IM/JLgRd6cQLcSrIZxBS4Rz7ZRLWz3punXTCoyQpk9QbD8lgBqEznawmg==
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=QVbbpa7ntcTNEtF/Vgp0e2hsKic5jpFpx5jidL2vYhxM1Mu+WPEawqyytJKXfBZR5uow
+	 LDe8/4oy89kennvOQdj0Jf4yVNS4bu8U61s+7NNOsqEUOidio+d3Gd/kYy9bzONC8POeI
+	 sNsy/WSCu1SG1nqTTBOvLdJFbWkQxihjri3LxkyrmvwTJtae/wQSD2T0igL2JVa/NoCcA
+	 4TxSnqDIkUN0jJ//+jYp+dadRQHMzqnja0ZBbbj5n1zSG9E/tThnO+vVWhwKDatQ6GYkx
+	 EsLm9kVGl8emEgBnJfE4qvgxKIeQG+aEzCJ7zbup0W2RJj/cgsGoYfd9t491GoVGW6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjmvD0oL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkTf7T8o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDCE606A33A;
-	Sun, 20 Dec 2026 03:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C504606A31A;
+	Sun, 20 Dec 2026 03:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjmvD0oL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 390531F000DB;
-	Sun, 20 Dec 2026 03:50:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkTf7T8o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A001F000D9;
+	Sun, 20 Dec 2026 03:50:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797738613;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	s=k20260515; t=1797738624;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HjmvD0oL1nDDv5D8+rEuprxXt3QnukIL3A1eWEodvYNsuNFNLgcGxlkqgBXvJ8mw5
-	 rSPGOAlwfW4vSsu3DVNzEXxn77ewNmbbX6g98IydGKUQ53MCM94Bd107uymE3wzma4
-	 42TZlrc2mguy223DdzHFOpWpr3MKgX2Lz70qCjO/1ecp5G/6mw4z2rxOJagiJXbBhO
-	 ZK8CxwRHtFVXaunc9k9xavHShd5JJCQSo25nLP6vtr6rzySXvr98DUUF4l5wn0U65d
-	 toF/HyPTdSAtNsizVZmBqkS54M0oWttk6/5wDYBkel0hrJlnRUMfze6IGjlnY2bwZi
-	 i3LBE3TeWhrfw==
+	b=KkTf7T8oFl65KnvA3HK5qZovJL3CQEVHAmMXtow0nQ+vuTX5361YWKrvKPdnZFAJW
+	 +kGke2kSadjR4wRjs+FxC9xJKKmjAM3thNH1UtIiqLIMal94B3lZdb3p7n+3A81x/6
+	 EgfjoyaKBHtDIhABUFT6wroi7MvM10nHCLvuym9RhJ13/GDon1b89zr9QAERoM+caI
+	 X/z6mbJUOwbAz90MC7rs36SSys/5xfDAk3JL2xjiXLKcUCrM3U7kGIM0Xtd+UoB5AN
+	 tZYJZy/mDlorFS0nK9MbxWO5Ax0xP2wfugPW0ByGT2ThJY65txCrHJnp4gbYLqb7+D
+	 W9wkAL2CzMv7w==
 From: netdev-bot+sinfo@kernel.org
 To: Jianqiang Zou <jq.zou@outlook.com>
-Cc: Richard Cochran <richardcochran@gmail.com>,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Bin Yu <byu@xidian.edu.cn>,
- Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+Cc: Justin Lai <justinlai0215@realtek.com>,
+ Larry Chiu <larry.chiu@realtek.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Bin Yu <byu@xidian.edu.cn>, Mingyu Wang <25181214217@stu.xidian.edu.cn>,
  Xuan Tang <26031212449@stu.xidian.edu.cn>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ptp: ocp: handle missing signal output resources
-Date: Sun, 20 Dec 2026 03:50:12 +0000
-Message-ID: <179773861281.382735.5541061140931502683@kernel.org>
-In-Reply-To: <TYCPR01MB11607AB43FC9D08A395E6F586895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
-References: <TYCPR01MB11607AB43FC9D08A395E6F586895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+Subject: Re: [PATCH] rtase: serialize deferred transmit timeout reset
+Date: Sun, 20 Dec 2026 03:50:23 +0000
+Message-ID: <179773862299.382735.11406322438922250903@kernel.org>
+In-Reply-To: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
+References: <TYCPR01MB11607E75C24C9F2058A1D0E01895A2@TYCPR01MB11607.jpnprd01.prod.outlook.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -80,6 +79,10 @@ commit messages seem to be missing some information:
  - Whether the issue was actually triggered, or is only theoretical
    (e.g. found by LLM and not proven at runtime). If it was triggered
    please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
