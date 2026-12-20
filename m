@@ -1,103 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797783962;
-	b=mAcK8rL/4x+v4aq5PnO0F7d1fkkAniNeYb7ACiaHOlVIKvZlGgWPTm55+a+3R1sUIsib
-	 jJT5n6ntMhBjRCsdJWQPxAiT0FUL1nr6mjCmm78xxqi+G5Aw3mB6EEYXLjLwrDYtT3tO/
-	 jYEcyRNUKZ+skTauIhtgdExW8Ae7NQgZZpyF2UbrzhVOxPPZwf9gBv6muiix5Zmnxn94X
-	 VChTKZmIWD3U/rhRZR3X08ZXYiXMWC75oFF4bmn4GTSW3sQ0YEeQv+4hJnDmkFvmRhouv
-	 2Yc5QK9RMcfk4I0vIzViDTBsV2avQhaR5PjLqjjgwNxnJHoV7jqZbWER4FQKszetUEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783962;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-	b=1vibhSlJLCc3CyR/jyC7EoSqIR2B7E3Xb7edQ+GJ6/rBrPo/dj3vvMRfAgmhLqh5mVxP
-	 hV+gimW2NteJ66ZOgGj62rRyhaaNbR+C3U4nG80GSGx/pTdoDLf6daXZj+INnR5aaV1jf
-	 XSLeEJSE6GThPX44H+wR33Zm6f151BHvs+NNxZZ7RceWb84JfbRt3MWQSl1lKx8ckPyb5
-	 g1ap2hOWEhzW2JFxR8swFvOKGs1UEtfHowXR/x/eWu6wnBes3v1TNxlEXQK1u0caZqEyD
-	 iwmAh+XoXAkKHMdEnGt2bquLlS7XaM1Uc58Rf/hlCKzqR+YcMAcQC9naFWujmrK3jHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iokpp.de;
-	spf=none smtp.mailfrom=iokpp.de;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=mSLnc5HL;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="I/QAeJxo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797783989;
+	b=BOqkaD/61TKOUaR+A9QdIWUvJVKpeMcPOiACNTCskbq7iswTphmiaWQ/qPrdN26WvzDQ
+	 WgyIaibuVnvfKocGbDkrIyfkpaTdAzZCLdCO7HWR9GTd/ayCN16MIUkKy28y9QYDro+BQ
+	 Xvg1NZNR1rGXhJ1/faOjxsLwwRAyLco1nxQ/XLaUdqjZct5kg6GwAYMAbdsu/CuP1OVwD
+	 qhK4V1/a9viEg0o1DC1zT/CCzUmZJm+NSKAxWrPkkKnYbVY+cO9WpKY74kqsB5tWjE5Zt
+	 hcadooPCES/jqdB9DBnUfdgyI9XhOrm6KnAKC3w6oEzw/e1hnLaNrinMQh5tCryNviA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783989;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ss6yxa4d0Qy4MiScaMktxBmb7VyT5+zoRKE9x/6D698=;
+	b=fQwWLP10YABBmsGRYpeCrvaV87RB0BJw4R8efp2oK7GH1jgtYeWFy9hnBnU6Z5c18whx
+	 HBj+c/EgqBBKDskSY9PTxJ+M1eiQIehqL2sxQmeYMsJK77Kk2f/k7Pw5YB2Yr2caD4dHO
+	 Yy53zP6biFcV13EeGv+hKhsHq6EFcxpiNLtpJ/gCwvbqymvtkogN24NOks3QwicxuNzRZ
+	 Sm4XvFE33Q38GqjZL/PHPSjQ6AWQ6t3H5FCOfpyqjM87okMg59BqtUj7jSAiYHeeUI0Vr
+	 jd4xvtNn+5Xa9jIQ0Tf1ICezWOKoULSmATnBUoj12SLZqCHQi05XVSb93+ywi9+HnWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h40eq/Np";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5F1606A31A;
-	Sun, 20 Dec 2026 16:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5F1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iokpp.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=iokpp.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06225606A31A;
+	Sun, 20 Dec 2026 16:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=mSLnc5HL;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=I/QAeJxo
-ARC-Seal: i=1; a=rsa-sha256; t=1797783941; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=NwTWBsoJrFo0epMGref8+cTHSomLLQH56eADT1uv7oqg4slOedpc+D04mZAOxf+7VG
-    p9CpACb84G1xug2M4CwifotN3HHU3DPlRbyP1tz+aU9zBJDHJmCTgbq8v09mi2Oq4tfZ
-    4r8tTc7oiJZ3pvtpb67Kb/ccB5gwtSSWrIIKM6TihNdUIYUN2Mv16uJoj9NH5DUMhNRa
-    k73e7UxQVYIw1IFz6xeCpYYRHEKYIFoGAgxtdZZ+9EWUlRMP7WMefYCUfWjT0PEsGm77
-    9gzjOyhb08UbD9HWbtotxmFqhj0Fo8SHqu2fl/wejZXCZ60x2mAQXhkmRbIei+5agpM1
-    k2mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797783941;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-    b=Ulm8McPMh+dK55BnhBLaAI8yVpKk98nRwez0ijIpjj55dD55IzBgoU3fhFu/0BsTKT
-    rBEP6J0vH8D2IbVVgTxo1EIQjThzibQdSjgkp+hEPYPw4Amjpx714ehnFy504oaWJX9r
-    fcBXgF/eMvhPFMxHlWC1thynid83AaIaiA31EE1fQpXkfmh1fVrLfiG7Ab9uIG2bQ6ku
-    M8htc6lXQN8A3JHqwOCBrQtNFyCzU5r6g3c20jshnG9Du/G54nYIFro4jxtY9R83i40B
-    721FkesOn+hLs3F6g7mJ8+Y51C2swt6Y6Ri+3jUDhUabU2ruWjcI1FWOeKB7iYM6vi3z
-    6uFg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797783941;
-    s=strato-dkim-0002; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-    b=mSLnc5HL+LA31qQHrrDnR7UnyxpOY0bQr0sNLRb+IYMUL6rn7zlhdv3Q/Nyob+39x+
-    KOyGs+hjnpxEjXy7EmHH7iKJSgx0vaxdbPzATEKCrGwy8N7maWm5Uyy4keE4bRndsoah
-    n6f2RCprKWVUWooqREjlixdJH/cmlQGToftjOtd82q9NkAwf3RCEQQAECArSNvxuLUWn
-    BlU1wAXr6qL5c0wvCevRKeD42Rq9JyWzTRM2JEkCuUteQSbrHwW9qP0BzTauBCusONA0
-    s0bd024g27/D3XibIHqwdQAn6MnlNp8pvt53KDc5vHBV48Vcmia1+IivYfoZ9kr42uJP
-    thWw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797783941;
-    s=strato-dkim-0003; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=AQ8a4aYB1Vm/Q2WHp43gKrT8X70Df+hpMUueNeE5wk8=;
-    b=I/QAeJxosTbayZr9O0jEoDZcXCdRkk+HxdcQkvEw255/G3XvWdfM6qO5AxN9ZglBJE
-    QBOwLK6kNtJgIUt4yrDw==
-X-RZG-AUTH: ":LmkFe0i9dN8c2t4QQyGBB/NDXvjDB6pBSe9tgBDSDt0V0zNriHg+YfT0rGaWpI7m/dq8dRj1+IzZw0hPnsFuaHyDvw2xcw=="
-Received: from p200300c5872607a09f98aef769425499.dip0.t-ipconnect.de
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id z831ad2BKGPenQ6
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Sun, 20 Dec 2026 17:25:40 +0100 (CET)
-Message-ID: <cc8e417fcc301c9c7d8fd507ca3c06ada35dab81.camel@iokpp.de>
-Subject: Re: [PATCH v2] scsi: ufs: core: Clear clki->enabled on clock enable
- rollback
-From: Bean Huo <beanhuo@iokpp.de>
-To: jiangtianyou189@gmail.com, James.Bottomley@HansenPartnership.com, 
-	mkp@kernel.org
-Cc: beanhuo@micron.com, linux-kernel@vger.kernel.org, stanleyjhu@google.com,
-  linux-scsi@vger.kernel.org, alim.akhtar@samsung.com, bvanassche@acm.org
-Date: Sun, 20 Dec 2026 17:25:39 +0100
-In-Reply-To: <20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
-References: 
-	<20261218-ufshcd-clk-rollback-enabled-v2-1-0386b63a2954@gmail.com>
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-User-Agent: Evolution 3.44.4-0ubuntu2.1 
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h40eq/Np
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DCF61F000D9;
+	Sun, 20 Dec 2026 16:26:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797783988;
+	bh=ss6yxa4d0Qy4MiScaMktxBmb7VyT5+zoRKE9x/6D698=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=h40eq/NpCRkNvZ5tVeeLyD1urFUR9fWLecZkf2uBa/THsSqWIrTjAmH6wJ6+jbCv9
+	 qBrErZl7iVfB20jReZPJ1Ii6BhYmUEvZgga/upPD2VFSgMaqJ0Ftc7ktJaKaX7nK2v
+	 m9K4wNVbKkCIlNYR23eT2eM69hdKeLh42LEjZ/qtxD9xEUcck8nHo363pr5QeCYSun
+	 CNOa2Knd6EZohmdHduMA6bc+u6C33/RV3dbCBuhM1PrF7bwuel3fpj8sTGVworqIUH
+	 mpmZPKiIOeMW4Ilthdj7bRqZRfgPqSuDd7r2r0DqdIgog6LnBEtjlLozUp6bbh3R6g
+	 RMCoxQmqT/IxA==
+Date: Sun, 20 Dec 2026 16:26:17 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 10/21] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
+ range on AD4190-4 and AD4195-4
+Message-ID: <20261220162617.168b4247@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,7 +68,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The fix looks good to me.
+On Fri, 18 Dec 2026 16:10:30 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-Reviewed-by: Bean Huo <beanhuo@micron.com>
+> The sinc5 filter of the AD4170-4 accepts FILTER_FS values 1, 2, 4, and
+> multiples of 4 up to 256, but on the AD4190-4 and AD4195-4 the lowest
+> allowed value is 4. The driver has a single table of sinc5 FILTER_FS
+> values, taken from the AD4170-4, so on the AD4190-4 and AD4195-4 it
+> builds the two highest sinc5 sample rates out of FILTER_FS 1 and 2,
+> which those parts reject. Both rates are listed in
+> sampling_frequency_available and either can be written to
+> sampling_frequency.
+> 
+> When switching to sinc5, ad4170_set_filter_type() also clamps FILTER_FS
+> to a hardcoded minimum of 1 (AD4170_SINC5_MIN_FS). This permits values
+> below the minimum of 4 on the AD4190-4 and AD4195-4.
+> 
+> Give the AD4190-4 and AD4195-4 a sinc5 FILTER_FS table starting at 4.
+> Use the device's table for sample rate selection and reporting, and use
+> its first entry as the lower bound when switching to sinc5.
+> 
+> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Applied.
+
