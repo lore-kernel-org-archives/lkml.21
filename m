@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757631;
-	b=WU799JHHmudPgQ04ZMXWZMJS/d94NgcOZoyCHWayvT0uCSB9YW6HyL1QhKyiRlWFoZW0
-	 4mRwKwmSJNJor8hp1aQevrIkJwxE/CCA7Bc6XLmyFBREdf0tZYoeVvkaPgs+MJ5Q+Cg0x
-	 A02DQdUpcyBe4KtavKLd9cOL375ECGz4xxUoznQrCCgjc52W2aqhKr6XnXUZ66xmSNmrV
-	 fkui/n2tyb2f0pU77lG/LP6be5ez0UZjcLdesyVh5DQBG7yy2eYhAE+cpXByVAO5hhW4A
-	 6ZD0bdA0IIpEnj/qEHNIqnyu6IgkTqiUxkp92EntB5ORqsF7ZPtD00D/uAH1dx8bD+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8xjmAp1emmQg7tB8iwy5afEHmjEJtsvFDFIJqPygSiI=;
-	b=ha7Y3Ee9GlxlWDlLOuaL2hLMEq/86SLNTTDKvUBVhN+lVm1cplPiamoTNsLPYDNshscl
-	 La9Pw80PL4knqis07ZzusQL3DMUSmVyjFPfMSqQKUTXfvypNYFkKlOcFGFWz9Z2l1CqTD
-	 hZlzcUnn/3gosOKClA4g6te61jl9LQMATxdBJQna4GIQ5S0l4PL4r07cP4E1mKH+/6oLE
-	 V8+Cq110R3/mm1mHnky4qmWPHT5FZoqozNKZcjmfzxeB7O905roTkuWcZXGOi+fFzdQex
-	 y9saW2/WRzHSaUmK5nRYe6Wkgk45URGsCm4mUhkualGN7XbV7hmWFrHMUpYIw0H2z8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZyU8zoQ;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797757841;
+	b=z2QJ6+ousP42ZJL2+VUxUSsquQzAS1BUeSElRrRuOnhsJ0R/aicy4b2ke1PBPQNeU7vG
+	 60aWOTyxUAcgtvmNiLsxklvW6aT5EBqXCmEqNlgKEbCp/X02dwo4J1PzXn2Refnvu5nmS
+	 zzWrh/cpkwpqy2cb6rZ9P7qcSRbNkIn+5/+rk4Y0OdRNv2l5jqP45QzEG4+CvJfj8Ihuz
+	 AUrm5eob0ZD3k/WMslQRekdoCJMnJSywzD3v9l70CkHzudcZd/0RPJiLK/hW1L6m+kKC/
+	 fpO+cycquesM0xfA4325Wf7QTDcTn/4sp63h+HOOl/bfobAh/hAzgU60D2/dhPzHXow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757841;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rSr2/KH97ii2HJqbdVtgo+zIAaIpwg1uniEMhiHzmgM=;
+	b=oZ49MElaJCX8gSxvYdGc3/k5CB1TpSXtxLXq51x2OhNrVEEnvN16bEQ44vIUo/SGX6e/
+	 ydz2HwUEr7jD4Sr9zWm2+YpHbi9lWKW5GtliltMHw5mll1PPY2TT0BphrThz9DGyrB8SQ
+	 w6hv3lP9KRcnh21FKeGYKdnrgQKqeYiW3EEe5ykHb7l6eEmAfIT7/1tfudG/HdWYA2ZWx
+	 CZTevklar2Erw910XycXJdafAo4aPYi7XZs+un0QP9Pp+6v0k8JrhYlbHbAUbjXEKIDTK
+	 ZOuxDQY5GbwuhDSC0MDJFtgT1DdsfG5BQKqfUdbhhjnAcg5Y8J+0GJfQH2yYdePfNLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY6ytltg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7994B606A33B;
+	Sun, 20 Dec 2026 09:10:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY6ytltg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797757841;
+	b=bdKPah5Plp9l1Nysdp5UKA1+KEg+xtKq6JUThgq/vkAkYrEHpXfCLcd5oJzOc5Lf8CGo
+	 gZTjzEiXv4PWL0QmMfA+N7DkZdzWtWWQ+CzsSDNUirOHjFDFanJCDwLCDt6P0nj+i8lLv
+	 2GMC6Jfe4YC52nB0PTmMcT5Yfh/BAxe2jX5Cvb4+dSpo+g+rIQFTgPFzwPr+Ak50oSzzp
+	 +AmtefLiV9/vQ9UI1EklCb1JPR77oKNM4yKptQPwmdGV7RbZQg72fsYrZu6hlbmdPhHFm
+	 xOOIj6TOeVAo7lpU/2hdZ9giOfIIigtn94YfpHht17r8ysinAbx5rr5ebjREgsSqpnA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797757841;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rSr2/KH97ii2HJqbdVtgo+zIAaIpwg1uniEMhiHzmgM=;
+	b=TiCZzH414+iNgtZBVAvqMzKrkQP6DZxMuwNX09MuU53oohT+ru5NzMA4pDz/njktVRqd
+	 6cACVC3UoJNbb5lAyAMfYOqb0MU+MyzSQ3dDVb8pb2jTt01Uk9htT1btjsovoz+Shg7Nt
+	 zvJoa/b+JWPImta8eGQeifRM7Cu+JjG9usihIjrFC+Ni4lunBUWeyAPzJBh9VwxkVfpdm
+	 QjS0v4th97cfba18/QRAne+FylfeclHl19D+CWCAVL7wAHqWH9KzyCnQxrLfh56BIDpL7
+	 H8p9VxkdYm59Bi8K3WCENyHKGCFfisL2GgoOSEb3j8j4G8jz0ms9gD8cTvr/fAWRinQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F95606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F95606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZyU8zoQ
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa699ce1cso1190496eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 01:07:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797757631; x=1798362431; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8xjmAp1emmQg7tB8iwy5afEHmjEJtsvFDFIJqPygSiI=;
-        b=vZyU8zoQ8xaWUfhzLras/B762hMiAuPiGQML63e1C+66uXRtaSf5O+fyginIeB3vMg
-         HkBtXzfGn8c99ZzrHDvq5GmArbQQbj4NOm+2lPb2cUXUL33moV9fw/4K/xmAJkUr10Kd
-         kY5GIJ4vYSYRkT0mFT/TyJEDiyzszn3U9qFYNJnkp3vMctEUuxMJeM0pK4paKLqzpVEp
-         K3jw1gylDgU8E2opri5Bur1mvEBfor7GM6ZrTLWt7pVua4y8iZurnE3TS02369usgiKn
-         BzHzoTem/uN8vUhH8fS6gHAENHgm3NmcaAH+Wwze98gAI0djrWTkX8dBqME7964PD+Pd
-         mm4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757631; x=1798362431;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8xjmAp1emmQg7tB8iwy5afEHmjEJtsvFDFIJqPygSiI=;
-        b=Lago9VX1kfDPbUNcQo9c3XhbXMmLBHxI6QdEuKCncDv9CrRfI9KIv4XqUP6bs0mkDi
-         3YtdZQN3dKlUFSLNe0CpPg4QXaKBbv7G3zO7udXCrHvsdJkZagyKEzzqhgLnPBZcLhui
-         WkOwkV4VUpRF7mB4dcvCREbrEpIrc2BhaeSCLHMZF6wd6MerbhtDGL+RhjXWBDh/Q8Pj
-         yxm3HqdSlHAX/lOjFDr640jfzYHGzc16xIdCW1y+AvefcyiAI0OMKY5dvPfRo4OCkSRh
-         QrEnYs9QPuS489gaAB0/f9iV1RVksBwyxGVh1kGYjFpgdltfiY7U+HdZtOtmsT0SWp3k
-         nIyg==
-X-Forwarded-Encrypted: i=1; AL+hErH1PO+JF16eO3PliFvMMESNbK+0fhIHHshSkpahaAb4Zz2rwa33lF8Ian7ojl4hHREpkrQe2tFDdFR6uuY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWRzbCWwbWm2+JXj+GlA0sNEssu6lRbTI7hZgbA5sZUR4FfHu7
-	FMZRELJbIVe2BcqnMSvwoItCmjPtPQ/3yBDrNYpbRUV3xQC68ZZVdMWT
-X-Gm-Gg: AZFdTZd81NE4ajcszx/XG1ulbCXRcyWo9/0C7TVJK++QIh73mXprm2sDsWZWKRicL1s
-	WJoKPswTC9sJC9A1cXXgppgdNyPiaOmCtoZ/Ijl3UZFAk5vg1sEnjZBOU5avU9xSF3GVprZzvVF
-	mnpmu6RSNwmkXqRm/CTixpnNK1fB1GvaTXcUX4C6kD1CBpc3sV3oP0WREWY6vA4R1fPlVFhxlHS
-	MLw9n+A+IatSj+bs5dPiWAgLjehs8q0EsCZocxBJv6NPAJmTIKF0C6Kn+b2k21l1yDwetFJtJ/R
-	bcxC3VooGl6IKgS3lli6+6Cu0LaKgHfLNXrUU1ucYwPibQwUi9IhGC/+ZzKGIBiuGvCHzWx0f7r
-	a6Grx3t6wXUVqNRgkcl9Ut9bQD3v3dTsXFpg4rc3myMsn3sAQLXQvxpJ2KNwc31DnQNTDCNI5t1
-	A7+jufYouCtff/9hIuS1bEQEjsYaKvIJ4IJ9HXFu1quXGt1D2ugMaidY4d1MZPJai+2xFHFajMr
-	+DkfUNtM36dZJdoe5DGO9uAhzqC4MS/DzYNe1mGcjLXJtSCi00R4DsX/iLJJtRtAw+yYAm5k4qU
-	A/wYiFy+g95n+M/Et9qvUo0DOki+6lCyvIzxFV5beGfOgu8=
-X-Received: by 2002:a05:7300:a14c:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38a9a0d4ac4mr6498757eec.9.1797757630485;
-        Sun, 20 Dec 2026 01:07:10 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm12987779eec.0.2026.12.20.01.07.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 01:07:10 -0800 (PST)
-Date: Sun, 20 Dec 2026 17:06:58 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-Message-ID: <veoeubzircyuzsoccr6xmophe2buaoggmmqmrzbfmin2tjswg5@pviyyqsg3ffv>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
- <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
- <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 393C71F000DB;
+	Sun, 20 Dec 2026 09:10:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797757841;
+	bh=rSr2/KH97ii2HJqbdVtgo+zIAaIpwg1uniEMhiHzmgM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RY6ytltgQS1aVxEL0nB6MjukZe26JbpaA2aY9CoUmolUgDxsnPzKsiNVXktui52sL
+	 V9HjfdxKBXW23N3tNKEya02O5032gg/VpR0c+ZYvGqzi0vEjFjhF9FC0L0otmTsSVx
+	 Oc2rmKGSUX1ESCXHYOSNvfQgGkXnupebQS9pePtaR2p5/l4bQ2aVkl9lY3NQlmdji+
+	 mv3SQ1Q0gvdgmAHl04Y8/edR9lhTqdGaqVOOHD+uybRVXMbiVNhMjMrzuTx1RbfJDC
+	 YAMV4siVQvChmWgxukLrwKnbur8etqL9K8i/qvQ4ydh9O1bjigdK63HV++rr3FR81J
+	 MLo0rJ9OTx+EA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2EDC55C21;
+	Sun, 20 Dec 2026 09:10:39 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 09:10:39 +0000
+Subject: [PATCH 2/2] regulator: Add support for Samsung S2MPB02
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,50 +82,319 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-regulator-s2mpb02-v1-2-5159300e96fa@gmail.com>
+References: <20261220-regulator-s2mpb02-v1-0-5159300e96fa@gmail.com>
+In-Reply-To: <20261220-regulator-s2mpb02-v1-0-5159300e96fa@gmail.com>
+To: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
+ broonie@kernel.org, conor+dt@kernel.org, andre.draszik@linaro.org
+Cc: devicetree@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757837; l=9449;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=xLryZYr1Ituvl7rqj3hz14CWySjtnq845pDZqCvDs+w=;
+ b=0kO4NQm2wcYf9ma+hRw47kwrVPEOEQzK2Ln1k04jzhuZ3JufawQsQ3rjUqkDlQiyRYdzo816M
+ ciVFKpzVSZ/BWcUzRu9g3IM1fwVNxILXYPB5otaX4EaTF9c83W8AzAL
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Iker,
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Thanks for offering to rerun the load test!
+Register the two buck converters and eighteen LDOs used for camera and
+peripheral supplies. Keep each nonzero boot-time buck mode across
+disable and enable to preserve external PWREN selection. Use the normal
+enabled mode for rails that start off.
 
-On Fri, Dec 18, 2026 at 10:03:03AM +0100, Iker Pedrosa wrote:
-> Hi Jiayu,
-> 
-> On 16/12/26 17:59, Jiayu Du wrote:
-> > SpacemiT confirmed that setting CFG bit 25 enables auto-zero
-> > calibration. With bit 26 clear, TSEN reports temperature. Setting
-> > bit 26 selects an internal voltage for debugging.
-> > 
-> > On my COM260, bit 25 was already set and bit 26 was clear at probe.
-> > For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
-> > TSEN. There's no need to toggle them afterwards.
-> > 
-> > Would you mind repeating the load test when I post v1?
-> 
-> Happy to repeat the load test on the Pico-ITX once v1 is posted.
-> 
-> One question for v1 or for the SpacemiT thread: does auto-zero need a
-> settling time after being enabled before the first DATA read is valid?
-> Is the 1-2 ms channel-settle window enough to cover a full
-> calibration cycle?
+Use the 12 mV/us ramp rate and the separate 100 us buck and 180 us LDO
+enable times from the Samsung universal7420 regulator driver. The ID
+register reports a revision, so rely on explicit device enumeration for
+the model.
 
-The 1-2 ms delay in get_temp() is for channel settling. The driver
-waits at least 1 ms after each write to SELECT, including the first
-one after enabling TSEN. I couldn't find an auto-zero settling time
-in the K3 manual, so I'm not sure whether that delay covers both.
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ drivers/regulator/Kconfig             |  11 ++
+ drivers/regulator/Makefile            |   1 +
+ drivers/regulator/s2mpb02-regulator.c | 230 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 242 insertions(+)
 
-The downstream K3 driver[1] sets CFG bit 25 and then clears it without
-an explicit delay. In v1, I set bit 25 before enabling TSEN and leave
-it set to keep auto-zero enabled.
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index 83a76b7..ab0f6fd 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -1480,6 +1480,17 @@ config REGULATOR_S2MPA01
+ 	 This driver controls Samsung S2MPA01 voltage output regulator
+ 	 via I2C bus. S2MPA01 has 10 Bucks and 26 LDO outputs.
+ 
++config REGULATOR_S2MPB02
++	tristate "Samsung S2MPB02 voltage regulator"
++	depends on I2C
++	select REGMAP_I2C
++	help
++	  Say Y or M here to enable support for the Samsung S2MPB02 companion
++	  PMIC connected over I2C. The S2MPB02 provides two synchronous buck
++	  converters and eighteen low-dropout (LDO) voltage regulators.
++
++	  If built as a module, it will be called s2mpb02-regulator.
++
+ config REGULATOR_S2MPS11
+ 	tristate "Samsung S2MPS11/13/14/15/S2MPU02/05 voltage regulator"
+ 	depends on MFD_SEC_CORE || COMPILE_TEST
+diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+index 6aabcc5..25063cf 100644
+--- a/drivers/regulator/Makefile
++++ b/drivers/regulator/Makefile
+@@ -170,6 +170,7 @@ obj-$(CONFIG_REGULATOR_RTQ6752)	+= rtq6752-regulator.o
+ obj-$(CONFIG_REGULATOR_RTQ2208) += rtq2208-regulator.o
+ obj-$(CONFIG_REGULATOR_S2DOS05) += s2dos05-regulator.o
+ obj-$(CONFIG_REGULATOR_S2MPA01) += s2mpa01.o
++obj-$(CONFIG_REGULATOR_S2MPB02) += s2mpb02-regulator.o
+ obj-$(CONFIG_REGULATOR_S2MPS11) += s2mps11.o
+ obj-$(CONFIG_REGULATOR_S5M8767) += s5m8767.o
+ obj-$(CONFIG_REGULATOR_SC2730) += sc2730-regulator.o
+diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2mpb02-regulator.c
+new file mode 100644
+index 0000000..9011979
+--- /dev/null
++++ b/drivers/regulator/s2mpb02-regulator.c
+@@ -0,0 +1,230 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Regulator driver for the Samsung S2MPB02 companion PMIC.
++ */
++
++#include <linux/bits.h>
++#include <linux/i2c.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++#include <linux/regulator/driver.h>
++
++#define S2MPB02_REG_ID			0x00
++#define S2MPB02_REG_B1CTRL1		0x0b
++#define S2MPB02_REG_B1CTRL2		0x0c
++#define S2MPB02_REG_B2CTRL1		0x0d
++#define S2MPB02_REG_B2CTRL2		0x0e
++#define S2MPB02_REG_LDO1		0x1e
++#define S2MPB02_REG_LDO2		0x1f
++#define S2MPB02_REG_LDO3		0x20
++#define S2MPB02_REG_LDO4		0x21
++#define S2MPB02_REG_LDO5		0x22
++#define S2MPB02_REG_LDO6		0x23
++#define S2MPB02_REG_LDO7		0x24
++#define S2MPB02_REG_LDO8		0x25
++#define S2MPB02_REG_LDO9		0x26
++#define S2MPB02_REG_LDO10		0x27
++#define S2MPB02_REG_LDO11		0x28
++#define S2MPB02_REG_LDO12		0x29
++#define S2MPB02_REG_LDO13		0x2a
++#define S2MPB02_REG_LDO14		0x2b
++#define S2MPB02_REG_LDO15		0x2c
++#define S2MPB02_REG_LDO16		0x2d
++#define S2MPB02_REG_LDO17		0x2e
++#define S2MPB02_REG_LDO18		0x2f
++
++#define S2MPB02_BUCK_ENABLE_MASK	GENMASK(7, 6)
++#define S2MPB02_LDO_VSEL_MASK		GENMASK(6, 0)
++#define S2MPB02_LDO_ENABLE_MASK		BIT(7)
++
++static bool s2mpb02_readable_reg(struct device *dev, unsigned int reg)
++{
++	return reg == S2MPB02_REG_ID ||
++	       (reg >= S2MPB02_REG_B1CTRL1 && reg <= S2MPB02_REG_B2CTRL2) ||
++	       (reg >= S2MPB02_REG_LDO1 && reg <= S2MPB02_REG_LDO18);
++}
++
++static bool s2mpb02_writeable_reg(struct device *dev, unsigned int reg)
++{
++	return (reg >= S2MPB02_REG_B1CTRL1 && reg <= S2MPB02_REG_B2CTRL2) ||
++	       (reg >= S2MPB02_REG_LDO1 && reg <= S2MPB02_REG_LDO18);
++}
++
++static const struct regmap_config s2mpb02_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = S2MPB02_REG_LDO18,
++	.readable_reg = s2mpb02_readable_reg,
++	.writeable_reg = s2mpb02_writeable_reg,
++	.cache_type = REGCACHE_NONE,
++};
++
++static const struct regulator_ops s2mpb02_ldo_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.is_enabled = regulator_is_enabled_regmap,
++	.enable = regulator_enable_regmap,
++	.disable = regulator_disable_regmap,
++};
++
++static int s2mpb02_buck_enable(struct regulator_dev *rdev)
++{
++	const unsigned int *mode = rdev_get_drvdata(rdev);
++
++	return regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
++				  S2MPB02_BUCK_ENABLE_MASK, *mode);
++}
++
++static const struct regulator_ops s2mpb02_buck_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.is_enabled = regulator_is_enabled_regmap,
++	.enable = s2mpb02_buck_enable,
++	.disable = regulator_disable_regmap,
++};
++
++#define S2MPB02_LDO(n, step) {						\
++	.name = "LDO" #n,						\
++	.of_match = "ldo" #n,						\
++	.regulators_node = "regulators",				\
++	.id = (n),							\
++	.ops = &s2mpb02_ldo_ops,					\
++	.type = REGULATOR_VOLTAGE,					\
++	.owner = THIS_MODULE,						\
++	.min_uV = 600000,						\
++	.uV_step = (step),						\
++	.n_voltages = 128,						\
++	.vsel_reg = S2MPB02_REG_LDO##n,					\
++	.vsel_mask = S2MPB02_LDO_VSEL_MASK,				\
++	.enable_reg = S2MPB02_REG_LDO##n,				\
++	.enable_mask = S2MPB02_LDO_ENABLE_MASK,				\
++	.ramp_delay = 12000,						\
++	.enable_time = 180,						\
++}
++
++#define S2MPB02_BUCK(n) {						\
++	.name = "BUCK" #n,						\
++	.of_match = "buck" #n,						\
++	.regulators_node = "regulators",				\
++	.id = 18 + (n),							\
++	.ops = &s2mpb02_buck_ops,					\
++	.type = REGULATOR_VOLTAGE,					\
++	.owner = THIS_MODULE,						\
++	.min_uV = 400000,						\
++	.uV_step = 6250,						\
++	.n_voltages = 256,						\
++	.vsel_reg = S2MPB02_REG_B##n##CTRL2,				\
++	.vsel_mask = 0xff,						\
++	.enable_reg = S2MPB02_REG_B##n##CTRL1,				\
++	.enable_mask = S2MPB02_BUCK_ENABLE_MASK,			\
++	.ramp_delay = 12000,						\
++	.enable_time = 100,						\
++}
++
++static const struct regulator_desc s2mpb02_regulators[] = {
++	S2MPB02_BUCK(1),
++	S2MPB02_BUCK(2),
++	S2MPB02_LDO(1, 12500),
++	S2MPB02_LDO(2, 12500),
++	S2MPB02_LDO(3, 12500),
++	S2MPB02_LDO(4, 12500),
++	S2MPB02_LDO(5, 12500),
++	S2MPB02_LDO(6, 25000),
++	S2MPB02_LDO(7, 25000),
++	S2MPB02_LDO(8, 25000),
++	S2MPB02_LDO(9, 25000),
++	S2MPB02_LDO(10, 25000),
++	S2MPB02_LDO(11, 25000),
++	S2MPB02_LDO(12, 25000),
++	S2MPB02_LDO(13, 25000),
++	S2MPB02_LDO(14, 25000),
++	S2MPB02_LDO(15, 25000),
++	S2MPB02_LDO(16, 25000),
++	S2MPB02_LDO(17, 25000),
++	S2MPB02_LDO(18, 25000),
++};
++
++static int s2mpb02_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct regulator_config config = { .dev = dev };
++	struct regulator_dev *rdev;
++	struct regmap *regmap;
++	unsigned int id;
++	unsigned int i;
++	int ret;
++
++	regmap = devm_regmap_init_i2c(client, &s2mpb02_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "failed to create regmap\n");
++
++	ret = regmap_read(regmap, S2MPB02_REG_ID, &id);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read chip ID\n");
++
++	config.regmap = regmap;
++	for (i = 0; i < ARRAY_SIZE(s2mpb02_regulators); i++) {
++		const struct regulator_desc *desc = &s2mpb02_regulators[i];
++
++		config.driver_data = NULL;
++		if (desc->ops == &s2mpb02_buck_ops) {
++			unsigned int *mode;
++
++			mode = devm_kmalloc_obj(dev, *mode);
++			if (!mode)
++				return -ENOMEM;
++
++			ret = regmap_read(regmap, desc->enable_reg, mode);
++			if (ret)
++				return dev_err_probe(dev, ret, "Failed to read %s mode\n",
++						     desc->name);
++
++			/* Keep any boot-time PWREN selection across disable. */
++			*mode &= desc->enable_mask;
++			if (!*mode)
++				*mode = desc->enable_mask;
++			config.driver_data = mode;
++		}
++
++		rdev = devm_regulator_register(dev, desc, &config);
++		if (IS_ERR(rdev))
++			return dev_err_probe(dev, PTR_ERR(rdev),
++					     "failed to register %s\n",
++					     desc->name);
++	}
++
++	dev_dbg(dev, "S2MPB02 ID %02x\n", id);
++	return 0;
++}
++
++static const struct of_device_id s2mpb02_of_match[] = {
++	{ .compatible = "samsung,s2mpb02" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, s2mpb02_of_match);
++
++static const struct i2c_device_id s2mpb02_i2c_id[] = {
++	{ "s2mpb02" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, s2mpb02_i2c_id);
++
++static struct i2c_driver s2mpb02_driver = {
++	.driver = {
++		.name = "s2mpb02-regulator",
++		.of_match_table = s2mpb02_of_match,
++	},
++	.probe = s2mpb02_probe,
++	.id_table = s2mpb02_i2c_id,
++};
++module_i2c_driver(s2mpb02_driver);
++
++MODULE_AUTHOR("Jiang Tianyou <jiangtianyou189@gmail.com>");
++MODULE_DESCRIPTION("Samsung S2MPB02 regulator driver");
++MODULE_LICENSE("GPL");
 
-Troy, is the 1 ms wait after selecting the first channel enough for
-auto-zero to settle? If not, how long after enabling TSEN should we
-wait before the first valid DATA read?
+-- 
+2.56.1
 
-[1]: https://github.com/spacemit-com/linux-6.18/blob/7d17e358c660f1046eb1f27f26eea33955813afd/drivers/thermal/k3-thermal.c
-
-Best regards,
-Jiayu Du
 
