@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793296;
-	b=zZ9ZwdS8AYy6PFhpp85SPUBoVSr1qJpypMWHiSaBah7h2spqa8tW5p+4UBqEnLJ08v2M
-	 LSUpS6ig4RgiNwrYvJCfoWJUVcnoKXqR0ZoBjcctZgvuiYNjcMvUhVeQ8aVDWtvgLomHI
-	 09OP+yK8oeOhnTs9F2Vs5AKFeNBP3Mf/pdG+ZKEq+J9COKGDFQTNjBNz5kNT8X5nDgqrE
-	 Z1k+DcJYELre4ECukgkXtMPM7d7JGB9AS/k3s3RiAGLddqg8puaPulByAwJC2Ns2YNYBi
-	 FpYyidL3UflYMeY6bZl1ox/G57M1jo8Tt+FpE9yebHcRyMI1Oxc2mADbUweYCyGfZMA==
+	t=1797793333;
+	b=l7b5OmdLBSbljL3E05EO8vgIdXwadiAiAQPHdp1XnXL4a/FGLm5fb8S1tvKsIe8VlY44
+	 U9yC2A4Ao5d7Jffn8PyFU9nRaEBY4t//AiTyUhCmIn9wfZYLaf4cYiv2wlyK4jXxGsA/i
+	 HQLN3DvqyokKTL4Nn7G8IsckYMR+KU2rClC2NwrqxQtQDdFx64BeYLV7KDeg+JBQ3mUMP
+	 UkifZ0Qhlk3p7zpQDc5FDxgd6kL97KBbmdcWMJvwyKuFJCLcUhe4VWvA5P0iuM0DPjOiA
+	 ka4gGkOcFKEERi8SDN1GgiuCk8TC0n1DNrakrqBiSd1D5iBTWyXjQklTzC+7E1xwREQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793333;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rtRzsNzQRnrYyp7b8E4rDxoFHyuEByncSeSa56SC4eU=;
-	b=X3yUWPCmvOAjustcaQ+lSOyOciPNS6fXcwDx5nhgwqEOSLhJOAVLIAKqZIUkSSNc4EX8
-	 b+jy1P+m7Jb4NW6IVgFwjsK6U8p5Yq3SPJl6pdH75zFT8OohI/xiIJFLrlfhI62BMUsKE
-	 LEDP7mY0Ioo02tOVMoO3wgpAGnt3F2WLRpBdYB/b6OBRJbZ+OoMU82AWOZ129U+qjH3Qu
-	 gvsfsI8ApKxJhKK/onmSshXZWp1SmeoHpVIMBglg9XKxSbezpuCUoxZWO8gIBcKNDqv0E
-	 UQoEup2hhkoTnGaZg1HLvHEXxLoOa7/F2LLpwD2sBePIl8BRh/2AhnWq5JkkPlrdBxg==
+	bh=lYdnCRx2DEJaQSaFaEWkmQXP+Ap4NeiCxOzOB2Mfpzw=;
+	b=Ds+8szAWF3MaWlh8pz8fumrm7y7KBgVv/QULVhGOeu8PFKdjns9n7KNSKuUkaLxJ/CF/
+	 gOz9RywZGA/MNzQFRdJqA470nYpDfImc9bUs30hFk23hnL5ZqtGNuHZfqNptjP566fJuB
+	 iahfi+HXeUQVxl+DcGZfST3UE3+DFE+oUhx1UwJQ/EavxKF5hQlZkpGj72tZb1Je3pc4X
+	 woaQuFfSBpY49g3Wzg+tLMd2Q7Ti/dwk0wKuLxFbLxn5SgdKyfWocBMVaLOCgMKuuD6cn
+	 lrktdZ+L6XqZqsN4ttdf3Is3DwMIDzMZYKiZZ0Em20LfpjK9y9Zvy8lLftNRbjuVNTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekmunAIw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdzqScsa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F639606A32F;
-	Sun, 20 Dec 2026 19:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20285606A31A;
+	Sun, 20 Dec 2026 19:02:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekmunAIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F6C1F000D9;
-	Sun, 20 Dec 2026 19:01:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdzqScsa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FAA71F000D9;
+	Sun, 20 Dec 2026 19:02:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797793296;
-	bh=rtRzsNzQRnrYyp7b8E4rDxoFHyuEByncSeSa56SC4eU=;
+	s=k20260515; t=1797793332;
+	bh=lYdnCRx2DEJaQSaFaEWkmQXP+Ap4NeiCxOzOB2Mfpzw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ekmunAIwqR6O5ThMGtPnaFHzinJQw9WdZNzcAtp0YpbyT6hR6KjvasWz+LNx314ML
-	 gW99x6mb7x1rZfowXg6E+QhAtCFxFoGfRDkWQG6aKA4ToNHNHxeNvu6IuEdl7ZIz6k
-	 WRHtS36afId54TGRPN2gJmr8EozwnlRG80HLY5JCoFqDKNXEowzBKEB8hJ/QJXrrgC
-	 ek/ex8jisNpB+Q1kVWz54TtpB/Wndsy2yA8BCsMZf384a25hebzHNrysHgJCSnefE1
-	 +zi/SLLvYAP4lVoiKx5G4EWBrfdNAlQ5z4l4PA5beDpMls77t3ZuDcXTlzQ/jHEsep
-	 nxuFhIplW8Png==
-Date: Sun, 20 Dec 2026 20:01:33 +0100
+	b=EdzqScsa3co7viwq52fbGFukSPqGS61d+sGuPzt2vkTVe3olsiu8Hxkt5Qtk9852D
+	 f4ecHsTtmN85wqpzvoRH9yylXYCa0+tU5c85s9kUejnCFUZ8UdD4IcW9Vq6RYll5wS
+	 u1VdrBaCWj4JvulUH043NLLpnIR8Cab1KUkmWjeLvmVsSYR8VoI0+6SE0M015EStX5
+	 Ue5NFi0SpMPP0BkyxdrVsRM52nOB7UmNKCaDy7S6VPkRfNpqg7agHGbuCiZGYeGCz1
+	 bddfhN4n3A5KhN2BZNBulBM2+bk3MEoWQnTv/PevBWY16mipedN+2dZpkYuZz5MlnG
+	 MOR+UbJ7Xqtkw==
+Date: Sun, 20 Dec 2026 20:02:10 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jianfeng Liu <liujianfeng1994@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, lujianhua000@gmail.com, 
-	fshao@chromium.org, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: usb: describe the Xiaomi Elish
- keyboard MCU
-Message-ID: <20261220-classic-automatic-grouse-2c6ad4@quoll>
-References: <20261217082218.451648-1-liujianfeng1994@gmail.com>
- <20261217082218.451648-2-liujianfeng1994@gmail.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Taniya Das <taniya.das@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/5] dt-bindings: clock: qcom: document the Camano
+ TCSR Clock Controller
+Message-ID: <20261220-classic-rampant-jackrabbit-587ade@quoll>
+References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
+ <20261218-camano-clk-v2-5-7c392a88448d@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,35 +65,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217082218.451648-2-liujianfeng1994@gmail.com>
+In-Reply-To: <20261218-camano-clk-v2-5-7c392a88448d@inferno0230.in>
 
-
-On Thu, 17 Dec 2026 16:21:56 +0800, Jianfeng Liu wrote:
-> The Xiaomi Mi Pad 5 Pro connects its detachable keyboard cover through
-> a Nanosic WN8031F MCU hard wired to a USB host port. The MCU firmware
-> enumerates as 3206:3ffc.
+On Fri, Dec 18, 2026 at 08:43:49AM +0000, Aditya Choudhury wrote:
+> Add bindings documentation for the Camano (e.g. SM7550) TCSR Clock
+> Controller. It is fully compatible with the one found on SM8550, so use
+> that as fallback.
 > 
-> Describe its 3.3 V and 1.8 V supplies and optional notification
-> interrupt. Use the common pinctrl properties for board pin states.
-> 
-> Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
+>  Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
-> Changes in v2:
-> - Identify the Nanosic WN8031F MCU.
-> - Use common pinctrl properties, order interrupts after reg, and simplify
->   the example.
-> 
->  .../usb/xiaomi,elish-keyboard-mcu.yaml        | 55 +++++++++++++++++++
->  1 file changed, 55 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
-> 
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
+> index f199655790da..a9073443074c 100644
+> --- a/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
+> @@ -42,6 +42,11 @@ properties:
+>                - qcom,maili-tcsrcc
+>            - const: qcom,hawi-tcsrcc
+>            - const: syscon
+> +      - items:
+> +          - enum:
+> +              - qcom,camano-tcsr
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+tcsrcc, no?
 
 Best regards,
 Krzysztof
-
-
-
 
