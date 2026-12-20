@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.137
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797751633;
-	b=ikDDNqH+903xybPsvrOaLt/I3AR2Vvn/RdhejH+VnaJqvkS2ZkjJ7IFRUTiZyED4hqS+
-	 CI783jGhIiiXbhansgsBDlqO/0VH53Pyqn7x/uMl1+gBxi93SNwVG9M5DZxkv+vxtgAIw
-	 D91bPtoNiIeHG8UCIbBPdjNg/Qb6GoGENCPj2NxH1lR7pvxcKu70qbswSWtf3E8b7vRdv
-	 UL9YNMruccENOOoztppMFtJqingcevhzVhLBvw6DvEhkDichtQSG0AvS3izWsTukuI70F
-	 aQg4pYFi9q4C35fFZOVfL4UlWITmRWHoFvCqs4d0wf8pcnnO+h0Zt2ACaOL8b812trw==
+	t=1797751851;
+	b=bWAbesd/bcvs7OPHNJT5Y1Bsd+D5GHOvmuAk5CipiCuLq+tSSUOZdO6znCwKfwSAHMBc
+	 xuz8qmcBeWffS6uE+Ut7NLlqcBvxHQsPAveEPg8TflAHKfZEgZ4cqOhkgSL5SIsV7dBS8
+	 jnwZZGz7x9o+6VEKbl51nAdosQiETJl6PC16MmqFWWpb3SIp1e4IhZxgYSHH84dTaLoZW
+	 srr7jb9tqyD4x30gPykUKWNBzuZcfhvZ5DnNGIZng82YW284+dzYmlVbIOdDs0lhCOpy2
+	 fJpgAFhyRYqksdRhuPZMhObPW0f97ROVHNEDVwEvFc1ZMbeorsbBRw/uJPydTCVBZQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797751633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797751851;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HCeiiua9n6d7tjrXERMsLoC4IacDcnnt+2PwBkqLOks=;
-	b=CQZXhkaSMe7XFG1/zDba58JfT//mbJiTdPkOAFMmKxbQaXcnvxdwHh4PeF/Ww9gjGRZ9
-	 JMpGq51rZdyJ70/90wZ04hXHpgf8kESsWbKd4NJazfjfuPano4x7kJwdYHaO0ap1hpwiz
-	 QOK7whJl1sUxcmlXyztQahY/VTFeVFB1qO2DogFULRhsKSBjh/APEP4MNIMg5YruHMrQl
-	 zKR2B8dq5IAec2f8De+JRzqoNy2MHzfcZTDzayvJDMD8GsnuXR4A+47DQXl5evIbsuxiF
-	 8udCYvkGqR6VGXOwft66P/f7LKEgDXGfLWJLhJvHA4pb3m3yMX6TVCy7s1vmSx8xlYQ==
+	bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
+	b=VWq8E6E3NTU/rb95dQbonz5QW0jlIzi6CE4Bt1qXl1VSV26iIm5+O+yGl8ZCoXN8U7IQ
+	 /cRe1qKihRrKCnD7ueu5KAknZtNog7xD8Jr+W/sFY82XME7gHIBBl6dW8JBEPbrE356ln
+	 vlGUs4e72J+E3VHrcI4aFHv/P/dOTtxi34g0/V/yJsKV9c9RivX2YCTA7UIDz8Vrykx4M
+	 cS3x9HudBdJYznYO4TKes4MNkhinJCCGufuvTfnp4TcQsi3d2eEGwzckb0GLnuKLSldQj
+	 wk5KKjXHlN1akwIvj3f4zZBRd3+asOGyJ9S1V5XVx46Ug7bmvdVZSD8mqu7giIoiUpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tFHk9/MU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.137
-Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWKr1jiD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FB5606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32FB5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51563606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:30:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51563606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tFHk9/MU
-Received: by mail-yx2-f9.google.com with SMTP id 00721157ae682-8b4d009162bso7786517b3.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:27:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797751632; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWKr1jiD
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b7d2817e9cso11587847b3.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:30:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797751849; cv=none;
         d=google.com; s=arc-20260327;
-        b=YQW4QG0Ncgu1WjBhlKgIrUOvsYOAn/eXbCaDJHAsg1C72ar8AFj8+IVDzWEL2PW8bY
-         fw2Y20nmeFOWqrFIfyQGq2BDlQue9Z+ykAiI1Ms2rLzDj1WU2riNpBW6kP2k3XRtEhfG
-         /NH8WgtqkX8w27As7GMny3uzShPxsvIJBhhpzafPAp1hk3Y7fl6Pj6O0tF2CxIYyfNTc
-         VGBQn7Tws3JJilWDP5TRLFHPSiFcm8uTLIj/Pu3+KPb05T2DxUjyp7Y5N5EDzhCsc48k
-         eBqJMpovukj7gFxp/COap/I98Nuxwgu2WW/tWuph04EqYOlmqGBD2XU/u+7KY21p0CHE
-         uM1g==
+        b=chRpD0zuODIomM6jrE2lnIviZVYlFJyQvmf854jvc4oUDPX9+NYf0YRT42o6dPE/Y+
+         yUdDE0E401DyLpR5rKA03d1SYMhVoqpfILbB6AVR2B5cJHGjE/bykyx8RvI2oOP51uzN
+         Uyp31QaJ9eTOtb/JAvVTB2Rg7/OfwektBqVZrIMPS/f9PPWJNZzg/Da33LkPYBWmbN3s
+         frUexmJXYlYsoPEnQNWFJDNehh4OCA+mUvykLoUijVk6F+IbX3RHR0h++eYE/aJ7RT5B
+         ihBb77IwsmMGNH7XKlqtR1wYyGfPvXI13Q+iWMfO5PoT1l75u82W2vBgjCgZTYToXq4H
+         xXig==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=HCeiiua9n6d7tjrXERMsLoC4IacDcnnt+2PwBkqLOks=;
-        fh=JI94AT0HWW/WilNhsRcbrXvD5QM+K9/gC7KCBclMcdo=;
-        b=JdDZf0Y+HAvqy0ur7MrEfCaIuyjeaLVEYdsX2JhB/PdwGLldOpIyoDY/zVR8UtwH//
-         leok9gwkU/FTz406/CTdLZ90MPDdEYk8emDlueBbbHgp0N1P0qzzfetY9qn6TVOo4pnh
-         QPOwYnZEdbjuoEOE1G6k4hh3MZK7u8dAr9iR6mQJhvXrYmOlQE2dr/NBAkNHmqrASz7q
-         /2mda3VVmlL6VEQHHWesXGMwSBebsIELPzmXByprU0CZPrJmiXC5cyh1b5t2J07t2/9k
-         lVxDN9as4l8MwTgqhp/7JDSW34I5O9mEHBAOeL4YrmoU8SCTWErzz1LfEnp7+5VuH8MS
-         tt1g==;
+        bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
+        fh=8JS324a/cAjWwL9uOTsCjaXdlWVd96TGmAZhgWIjfPU=;
+        b=mrKj6co8sKiSI5aPGp8iT5cGRrKqqqxRVC3EL9Jfc8+rWvcYtnSD0aAPsj3kBuO9bh
+         giSOQSRsRaIOu58qRqsH9Bx7XsI5rQioGCzZKn4hyQ5xXBPE7qUlP+TdFYYv9MYzOsl0
+         zWKTiOqh+5F8sEswsBe2JlaHis7gKSlcU7R3Rp36pxOaXsrLdMzS5545/ktI8e6XlzN1
+         IJZu5en31hp8SNItdODWQOzShpkqLHwT5fXklH+F3Xop0YxWG6U6HZxb40s7axEir+zD
+         hUgpSVEm3PbdoulIqvcSJIvfRNPJV/2Dx0XSaRYrYMWbe6XvEu+G4Pb6D2pyC5+3RElE
+         /zNQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797751632; x=1798356432; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797751849; x=1798356649; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HCeiiua9n6d7tjrXERMsLoC4IacDcnnt+2PwBkqLOks=;
-        b=tFHk9/MUK2ctkEngWZip71dC5/aNQhhIhk0HMQcbJNcvyz54ah4lW/ScuzahjmXMAg
-         6mMOuERSyDw/LCaDYcWMk9DwQZKXDVmkvOTQZG1BOts2Ko563K7WHKRT7YE3ChnJjcPR
-         45GexDN49gAgQaRsMuyGQxX0Y1S+qqx0rrV3vRiFGxAcgm4Tw3WMiLXy+o2ZtnOluoZ2
-         ko6ceZzhRCUoLHOc8Rflzc7Rk3Fx9kFS/wEjJzhxMM9I4KEknZji5wRjuUaqjETaGTnc
-         bjkK4nz5Yj2HjfDaPtjJSq6xusyfJKqq20oxNaCFmz9vnN4V6Poq/GOLGo74ThPoKE2v
-         Snyw==
+        bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
+        b=pWKr1jiD2bxGq4KAMNjQeRRSWPPb9BJXelQZw4Gg2yIsudRO71NsR9gCnMrzXMlyCm
+         9A4lCWTVBKaXkExYweB6WsH40WTB6HFC+lmBfm9nWDAKLxmVoCNEOupO2CzxUyEt33Bl
+         CykYJzIW70J2KzIIyQjBHHmCyuC3oW0C5s/xMzwtToKJnjVLc1M0kljjqgcmI2zh7F0R
+         HwnFIaB2dZffyJh2J6A8QtpYng6JHsZP93xvcRfLRQafabP4tgekjIeSRTTC6+J7ncIu
+         dSuqK3RiFKtZOFsRXa3S/eUkQtmn1hUs+94zWt/YDpC3gXplxSP62tBsEqmqy40Hx3z4
+         QHDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797751632; x=1798356432;
+        d=1e100.net; s=20260707; t=1797751849; x=1798356649;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HCeiiua9n6d7tjrXERMsLoC4IacDcnnt+2PwBkqLOks=;
-        b=ZhxZPDTywXULRTUynVEgtURRRPLKMcLZQdS/7uLBJKZQ21uDR8pxB3GOmo+UYtxjSL
-         nlo51ENYauUw5gCytiBSSBFYlzJXZm6fuyVDEFyubgEcJATOdbyNJSpBjCM1+ZPk4x0a
-         AZJOCUHpQ68gXB7SPcEZLWnpEg/AhL9BNaqcYNOalgXjEybCDEObG3V5uaNbID7NdDSf
-         P8Oo867Qdcs2bGsyLMGOE79cztCCdzrdGSSPNv83bqa+IsVBZNgYntt8aomRV3RlDX/V
-         AfDeTgDRkHtO+U2t/oJrAyAGWEDUPRc0IOX1aIqt9FogUGHhz7021c9BbvGj+Ma0A3xr
-         rUOA==
-X-Forwarded-Encrypted: i=1; AL+hErG1/jqyeMl5fs7KtffRF2/fQdLXhwsmy/16+60X9pKsPB/zDgc+/dG2rQrcaCIbpDp5lkHCRwiCL7Qu4AQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBZx7AF1RdifspjAiWr3s2BrfxDSDDILRZ4U3W2kGGogftj8iz
-	Z9VNTIMHKN+4G9NbcldO2r6E0tVlcp/LzeMdCUwpiD5OS39mB/htPkb2DlwQ8pLdBPwcHxUfszA
-	YCvkk1xXXKU14F9Jo8lmFKIZdHXJQSDo=
-X-Gm-Gg: AZFdTZet9fqFSqegWgYaW+c3SQN0q9Fm11FaizxC6csEcGsWUGlz3pOtnK6pcfjBYP8
-	qZ1vTthzXU86/YuRFIhh42aqOO7OXvVKf3S6LBw7SLc31NxVFRMeFvHMs7n07VtqdeE2m1fKUmN
-	01M9CaEtS7MoUGpASlkuOMK510rw5svxW0ei35H1VfjdHM4XB3qxfBMLisDyVeEWtdMjIVeuMPG
-	yMF7hSyEwJQ9b736lWtn5EWMdnGipY3hZ093sSjOCcok2+/xbptSQKolNzk4YDyQb+6AamZ347Z
-	ikGRS+93bbqYcOCCg0qp+pWWss6cH8VZdydubX1Do+/gQ8FMwWwnw4uHjhr1uVEDjK6SczMfydM
-	wV+q07lWosnhk/Za+u9Ceee9h5iWM+WAHqHUIIeUddsMrR11NL9ndDMAmGiQ=
-X-Received: by 2002:a05:690c:6607:b0:8b7:5d38:1f18 with SMTP id
- 00721157ae682-8b8e33db3admr12999007b3.61.1797751632446; Sat, 19 Dec 2026
- 23:27:12 -0800 (PST)
+        bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
+        b=lVBrfnewgpmoQ1pntPeZ5jnYXYCzX1fBOkJDsbEPSEOQqdjsUYVKsQS9uo4IotlroT
+         zPNST22QieTkFRdi7v5wd6CoDk1TyNb4ZgGsOznpGiiMJ8JVXqifgrINmwO0D7Gzr45d
+         u8WvX75qhNHTHnAQeNQ+P1nW17idutIfPDTmttGF9B/XMZUbxhLhh5rfm5C/6Uz8Tn/b
+         HERTeoSC66puHJTwoz398TC98Ck+hkSxyQF1kVbXuCtY0VekVG1ATMyQY3NVNXuovp2c
+         VSVXpLmHZXZx5bzidjiH7OeYYI8M+GLJ47Uug8FJH+sKCd1utzpi0O+sn00CNH81t5cg
+         Bxqw==
+X-Forwarded-Encrypted: i=1; AL+hErE983KM1QhJBAcEOuTkisGEB9OOjBvjNyFE3k8XsmdtBzkfNOWrDWVS+PX7Sc38afgZEzEx96TlBxWTaec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyhzBn4Un58AsfMHEj7x429LUYmnxxR8q5i/suuycRwOhky+BW
+	DKHQCdrbBwEXtx7Da4GTP0MaVwCleG5nFcJiOLAl42cLKJ8pj2TvRZEF8HwxCnfm3Nb3Aj4JOU8
+	i12juaqYnDAoFa0ygnUT6zGL/dHXQtAk=
+X-Gm-Gg: AZFdTZdzr3iRACXQgLSlDOvQXzNQ+71qE3De8HChkJCDys7CK7qIS163lVOHS+AuEdA
+	hGGRObws7YiHjEVUkFxbhDMl08Fh9+TxqnZsxa7BjagEuAF87QrtHkVVAuiHm8tplaF1nDMVsCY
+	reOmAWZn9mifAA1cRvatVlcMvpKrEz8O9AhOL66qDAy0SQeO7U79rUR2mAya3Fa8FZS8W1MGiFt
+	EDeVStjOdGAmebHObl46hJCIaN6Mh4eaK5I48YZMeSEhpXnEOqxcg0MATl2p5TPxPUj7uwXFDo8
+	z6JhuZJntWEM5Agusk5tf+4tRrG2lMOltE+Wxk8UmVEo7rDu08WG4KdqXytqO0iae2+03MTbqu1
+	5LScMukayjrSDfOt5dAlkBza0BzagbJPJjBwGjXqRqVDkMTXty0lZyruxUIc=
+X-Received: by 2002:a05:690c:4f92:b0:8b1:6e9d:5e1 with SMTP id
+ 00721157ae682-8b8e2d8cbecmr11118897b3.0.1797751849462; Sat, 19 Dec 2026
+ 23:30:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,67 +104,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219082233.735061-1-l1za0.sec@gmail.com> <5ad3e3b0-e072-43ab-b2be-fea9d42ebee3@app.fastmail.com>
-In-Reply-To: <5ad3e3b0-e072-43ab-b2be-fea9d42ebee3@app.fastmail.com>
+References: <20261219044318.3905191-1-l1za0.sec@gmail.com> <20261219061005.GC989762@ZenIV>
+ <20261219102809.1340911-1-l1za0.sec@gmail.com>
+In-Reply-To: <20261219102809.1340911-1-l1za0.sec@gmail.com>
 From: Li Zao <l1za0.sec@gmail.com>
-Date: Sun, 20 Dec 2026 15:27:00 +0800
-X-Gm-Features: Aa3M54rm0sbr308trkE8UC6B3jklkSoOiSQ22TEzhFD1qujVmt1fggCr1flaLts
-Message-ID: <CAAwbnpdG2C9b6hb9xmLMYkfFxxUoyqCQHTan_wvYT7qrkxbb+w@mail.gmail.com>
-Subject: Re: [PATCH] efivarfs: initialize statfs ratelimit flags once
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Jeremy Kerr <jk@ozlabs.org>, Anisse Astier <anisse@astier.eu>, linux-efi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Date: Sun, 20 Dec 2026 15:30:36 +0800
+X-Gm-Features: Aa3M54rDW6-LXUUgkM_ByT6i578GfrIlo-RdxVwywP3ZVXcu2WrQNFidoxC2Y8U
+Message-ID: <CAAwbnpdhhv4yr74P6QoK1qFj4mabe8T3EPRof9Rp1N08GyUDNg@mail.gmail.com>
+Subject: Re: [PATCH v2] fs: defer filesystem inode freeing after
+ initialization failure
+To: viro@zeniv.linux.org.uk
+Cc: brauner@kernel.org, jack@suse.cz, rostedt@goodmis.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 9:45=E2=80=AFPM Ard Biesheuvel <ardb@kernel.org> wr=
-ote:
+On Sat, Dec 19, 2026 at 6:28=E2=80=AFPM Haocheng Yu <l1za0.sec@gmail.com> w=
+rote:
+>
+> A filesystem alloc_inode callback can publish its inode on an RCU
+> protected list before inode_init_always() succeeds. For example, tracefs
+> adds the inode to tracefs_inodes, which remount traverses under RCU.
+>
+> If inode_init_always() fails, alloc_inode() calls the filesystem's
+> destroy_inode callback to unlink the inode, but then invokes i_callback()
+> synchronously. The free_inode callback can therefore free the object
+> while an RCU reader still holds it.
+>
+> Use call_rcu() unconditionally at the tail of this failure path, just as
+> destroy_inode() does. This also defers generic inode freeing, avoiding a
+> special case on an already slow error path. Filesystems that handle
+> freeing in destroy_inode without a free_inode callback still return early=
+.
+>
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: 0b6743bd60a5 ("tracefs: Use generic inode RCU for synchronizing fr=
+eeing")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> ---
+> v2:
+> - Use call_rcu() without testing ops->free_inode, as suggested by Al Viro=
+.
+>   Keep the failure cleanup consistent with the tail of destroy_inode().
+>
+>  fs/inode.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/fs/inode.c b/fs/inode.c
+> --- a/fs/inode.c
+> +++ b/fs/inode.c
+> @@ -349,7 +349,7 @@
+>                                 return NULL;
+>                 }
+>                 inode->free_inode =3D ops->free_inode;
+> -               i_callback(&inode->i_rcu);
+> +               call_rcu(&inode->i_rcu, i_callback);
+>                 return NULL;
+>         }
 >
 >
->
-> On Sat, 19 Dec 2026, at 09:22, l1za0.sec@gmail.com wrote:
-> > From: Haocheng Yu <l1za0.sec@gmail.com>
-> >
-> > Setting ratelimit flags after every rejected request clears the interna=
-l
-> > initialization flag and replenishes the budget on the next call. Set th=
-e
-> > message flag in the initializer to preserve the active rate window.
-> >
-> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
->
-> Queued up in efi/next, thanks.
->
-> > ---
-> > diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
-> > --- a/fs/efivarfs/super.c
-> > +++ b/fs/efivarfs/super.c
-> > @@ -96,12 +96,13 @@
-> >       storage_space =3D remaining_space =3D 0;
-> >       if (!sfi->mount_opts.nostatfs &&
-> >           efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INF=
-O)) {
-> > -             static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
-> > +             static struct ratelimit_state _rs =3D
-> > +                     RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
-> > +                                                RATELIMIT_MSG_ON_RELEA=
-SE);
-> >               static u64 storage, remaining;
-> >               static DEFINE_SPINLOCK(lock);
-> >
-> >               if (!__ratelimit(&_rs)) {
-> > -                     ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEAS=
-E);
-> >
-> >                       spin_lock(&lock);
-> >                       storage_space =3D storage;
-> >
-> > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > --
-> > 2.43.0
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> --
+> 2.43.0
 
 Please hold off on applying this patch for now. I need to properly reproduc=
 e
