@@ -1,95 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788742;
-	b=IMJZMM54mxeiMmvIt8mb8M5h4qdSRXwb9zt5qKglwRLxSOrxP47Wihzt9eHS2jsUw5w0
-	 c9F9wqO7TgGb8+qu7hyTVJ/VnpioxSudAvBZDNJlQhFQTgquuC2vzlMztQHvXN4XsSH+i
-	 UtTxcsW3UP8Otq4UXJ+qhyy8a3ftONLtfOKYdfNYNON0X6sYNqIhoGSDnATMFkOmi3dUj
-	 Tsukqz+q9TU25P93gStrVp4BaA6hx4pfYsxyavGHQvDj2ITltVRuQQIBzmp5faPGoOPpO
-	 nfutPmn6AThxWUSE97DAdm2LQr2Qqwvx12Xi1W9lwe/Baez5V4J+I0KHriOZWMSfJjQ==
+	t=1797788875;
+	b=JEMssy1jdCKDB0MWcpNuwnDB+0HSJH1ocNDB4i9xzJ7/FhOFMF8gW46O2r02ru3kxKnP
+	 LMWKoREzcklqJtfXipbUhd8pJk8HGjPXdef7MB1I35mMrjDp14NktwoKfLTEPUZAI7yft
+	 he06ZzEz7Njyd6nsJYThMdhe2TYT5Mn22k5EGpIN99pVCIuzx07HrrRgZsWjk08t0r/4J
+	 mTX9FK09YJ3FIyxgfMI+WyTcf2cx9lcZ5yVhwno3pyLhnel5b7vzZ2ALFrOP7V9bfqp3O
+	 8SbV8dCCclXWQCm6Ld0d90cRJJd6WmlkxOq18Ogza84sEqbiwkpMNICpKRWvRwGLOIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788742;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zwE1qBvcSTJYhDc1gM8gPLlw90l5KjFTeYyGtEUvCXE=;
-	b=zwokrTHSm4COUysH6JacY6EwjbDJaT4T6towT6PfPGeuty/L6igkd7PM+JGR7F99Zmie
-	 lMgoA+HMiiQFcWxly9b/CqvU/juUBiedEFzkm4cfjTZ2hv5kUuddYruURA/EFzoRF5LDJ
-	 hw+Jp13va9CMf4MpfM/XeYcyyxncQyzCvrB7YabuzPRXhY8nuAswcWLa7cMppKCZRwqC6
-	 eK5lSlPf9u+nfPZ3ugKrLBM+bESzHHwMkT9mu50T57iYEB+HdeLW3b6Kz7ILjpVrcXqg8
-	 IKlj1BTPfhYgXpN5oZQlBraEYFxV1jQWS9ZVgaf4wrVpfgoN0WgGZnpKfyJkyYmol+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788875;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=3vck3j3T6fY4Kv77P3+rbvRyGqelaD4Gz3mJTqxEHD0=;
+	b=xjZEjy8/ftktAWHV6WPwZ5ygz4x/u7zoB1o+gPBTOqBK5q7g5zei69nnP4PCxHDNwri7
+	 lnOhD/PZ+oPrdWvfkj894IbVxWiDTRquncMHhHYdxao1zY1DBN64YyIS161CaRen+zC4E
+	 oNLQyTE4fajlyRrjFjgRz5e6OHM7EpcmnH/MtJvY7QfmqImaL+cOP8LIPEB7m/hyL0OqI
+	 lYPjb2WmusLKfC+1TSxealfa2EEm7S8uug8PQcGDOArl9wARnZO1Za19psMRDUcea+4hJ
+	 MbF22DZiu7l4b68bhxPliPlkgtTKcn616Er4z8MjHpweZ/SmmIKgPBVOzUlmg8NWpag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F/LucLfg";
-	arc=none smtp.remote-ip=209.85.221.177
-Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=XOYMPPKh;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCE1606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDCE1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA50606A32F;
+	Sun, 20 Dec 2026 17:47:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA50606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F/LucLfg
-Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5ee36376a0dso2151825e0c.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:45:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797788741; x=1798393541; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zwE1qBvcSTJYhDc1gM8gPLlw90l5KjFTeYyGtEUvCXE=;
-        b=F/LucLfgOPS4OjJ6sgxInJKAAjFbBui8xxFePmiH2lZL8xpVKVYtU3zG8FW+ocMTGk
-         +Ncqfik4VG3jLetmcMe4lx8dVfdXJ/Dz49jtMh1U5ptyOX1/xxj8A9XWF0KkMolO1r+e
-         AEGspu6YadCh8oErj8keEQbpEpyKeDwobMJGLZM5gaDyirfUwEvHuNXLiAZhTt/kmtC8
-         qneFJ7ZKTFNUsT0lvdQhrIpDxQ5+khM1ex+asqBylT9SfD3c63BU1/TMXoYEkSelSuiK
-         CxTNP6wVjLSOE44bDj7u0N0LOLNTjzv54xnG1J4SQLlNcngmMGB0mm7M1nutvFFvgGwW
-         cdHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797788741; x=1798393541;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zwE1qBvcSTJYhDc1gM8gPLlw90l5KjFTeYyGtEUvCXE=;
-        b=rAPgNef/pURKQQI/tpo60KFxcMYkIekhHP1sXieRjsYTb1d+2DYlmzrxQrvDeuZIfE
-         nP5Rs9oAQpjK3up7Tn7jtTuUXh/dx1aWp7lcwIuaqmIJ0oqePjLDnzNiLYsKV621BVhl
-         g6P+lYHNfYexDOzY8FjyuAt6HyPM0ZH2u8CSUhFP+HB0a3iQbBDgjQ+bQioNXHM04EcT
-         /leY/XZj01xThpBvOAQmHc03LD9AWEAnkXBQLoZouJ913Jf/oUTNMNHLFZoVQy8xm681
-         DdSfR9MCnL3NQwB+n4zeKEW3HEDaDLHmkyA/Vh1Shgt/benTRxQdsigUQ+TLyyUyVarM
-         7Ylg==
-X-Forwarded-Encrypted: i=1; AL+hErE1VAiQFoearsUuQ7MfWoSX9m/6ktrJqwr9MXGrZlmRJHdCdO+ZFJ6DSmY+saBdihgFdbpik2LpsZ8ov2Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKbtke7KWsAKJL3qdTk/qo3x7sAEGBdKXSmUhPvQYKHconMVsR
-	qa6aOhyh1ZitXIPojz+CI1/1VIdkPkjOTQdev9rXhRq92CZRHL4iBwVu
-X-Gm-Gg: AZFdTZc0B54178NYFwx26RhhRG6aYDrlaalPzC5Rvs2nDC0bu5foUgtSGpH3toQydTz
-	KGaflnmjmzcDdeKGX3Qe2GV34M0giZHggZ1D8oayAFWLRQUTDA+jKkXk3Al/cXBneRz+mvki/+Y
-	UBlpaTje/nvUX2kv25ToMYLmr0TX/DADfeep8B/GlBcTdmnUYPlHZMkM3xWacjGQJFgGK6A0TwP
-	n1pLqgx3igfJrycQ7/qlK6TmigQBugXzG7HZ2w8UiUtRJxzX+Riv2fdPwFyVLOLstpgvQ2oOCvS
-	ci8+oxzBiDjMRwPh3pYtzabAO9nGNWF0l8brcLCPyaRkNGi5xPwFWY0SEO3Almt+FZIUGSVSVEQ
-	T5b7qwda+AT17uQFk6XNWuYJ98sUiRhV4hmFaeCtrbptrARyoA5N4npRv3LzbdwWE8l+A7yGiVk
-	c7g170ZHLv7MCQf1+J5aoS5W41RjnrLYMj43um7OuwyJDi+nlZjC3qJUBlbrqNYfMDZZspbkkVN
-	greJM7nTu7GhhHetRHRCs5QRTkohdWupGy+wXeok1Grua8NYWbpLdPB/krefA/oNUY7j0FFBb9d
-	wZCab6mJCoqNPoocrZROYyGI1LEWq3OEmK1WbCsXTnsqmCTrCKsG/AY7ibBtJnkijVywSuy+d7+
-	vFfJrSuP09xhrj2yOkvtOB+9YPnmIiAuGFeogl81E7+PriyB18WgOycKleyxbe9AqN/wv3mwS5l
-	MpPsh8AJI2Jz45JmKPpgUGBw==
-X-Received: by 2002:a05:6122:4b16:b0:5f0:464f:32d3 with SMTP id 71dfb90a1353d-5f1d8955864mr1758778e0c.11.1797788740772;
-        Sun, 20 Dec 2026 09:45:40 -0800 (PST)
-Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d901270esm1261935e0c.5.2026.12.20.09.45.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:45:40 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: andrew@lunn.ch
-Cc: gregory.clement@bootlin.com,
-	sebastian.hesselbarth@gmail.com,
-	linux@armlinux.org.uk,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] ARM: kirkwood: check ioremap() return value and unmap cpu_config
-Date: Sun, 20 Dec 2026 17:44:56 +0000
-Message-ID: <20261220174456.32815-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=XOYMPPKh
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jspkp35phz8Xrr9;
+	Mon, 21 Dec 2026 01:47:46 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797788866;
+	bh=m6qlfrjgzLzqSKw8jU43uaGaPPSulYOk5DTqnjkAtUs=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=XOYMPPKhKjtqpiIK/ln8GcsoaUnqa/ePT6xQFXiPe8GLmZPyMMj+BqH9h4CaBRn6h
+	 xmVBbG94NX8WJN7vu21vQ45PeSlbllbGEniRihlbd6UEAPP+SZP52A3e3/ryU8msdC
+	 dyaH13KwPOVp3zNf4ExiyQPxiZfcy360xLvUcY5pxDiGl4B4LYP9hbWxn/Ibm+8WsJ
+	 pmg2dAX50gZG6Nf880TxvMYRK8GX9mC0YQcjkJv094SrMxWyAM+SbwPZvatpL3jNsf
+	 bayCq7QyU9l2EjJK/at34aAh5urZErYr7v6c+vPeaNm36C+8k2TNouQXUzSAL+Uc5c
+	 80hiTzYx5Cdeg==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BKHleia059784;
+	Mon, 21 Dec 2026 01:47:40 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp05[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 21 Dec 2026 01:47:44 +0800 (CST)
+X-Zmail-TransId: 2afc6b2814c010c-bc6b3
+X-Mailer: Zmail v1.0
+Message-ID: <20261221014744657XuCg2w6QRisa1tGVMQVqR@zte.com.cn>
+In-Reply-To: <20261216200113.GE2008@quark>
+References: 2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn,20261216200113.GE2008@quark
+Date: Mon, 21 Dec 2026 01:47:44 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,14 +72,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <ebiggers@kernel.org>
+Cc: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
+        <mpatocka@redhat.com>, <bmarzins@redhat.com>,
+        <sarthakkukreti@google.com>, <bgeffon@google.com>,
+        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gZG0tdmVyaXR5OiBkb2N1bWVudCB0aGUgcGVyLWRldmljZSB2ZXJpZmljYXRpb24gd29ya3F1ZXVl?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BKHleia059784
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Mon, 21 Dec 2026 01:47:46 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2814C2.000/4jspkp35phz8Xrr9
 
-Hi Andrew,
+Hi Eric,
 
-Thanks for the review and the context. Fair point -- if this mapping
-fails at this stage the system is in bad shape anyway, and it has
-worked fine for 17 years. No need to take this one.
+> Will this UAPI committment to specific implementation details prevent
+> dm-verity's implementation from being optimized later?
 
-Best regards,
-David
+Documenting where each read runs would make it too easy to rely on
+today's scheduling decisions. I've narrowed v2 to the scope of
+max_active, which cd4c9aae6b42 ("dm-verity: export verify_wq to sysfs")
+already exposes. Future optimizations can move more verification off
+that queue without changing what the limit means.
+
+I also got the path wrong in v1. The queue name uses the mapped
+device's major:minor. In QEMU, dm-0 had device number 254:0, and I saw
+both kverityd-254:0-1 and kverityd-254:0-2 during a table reload. The
+example now looks up the current paths instead of writing to a fixed ID.
+
+> In fact this new documentation is already misleading, since with
+> try_verify_in_tasklet (now the default on Android) small requests are
+> verified inline or in softirq context, not in the documented workqueue.
+>
+> This documentation also conflates the concept of workqueues with the
+> kworker / task execution context.  dm-verity also uses system_bh_wq.
+
+With try_verify_in_tasklet, verification can complete inline or via
+system_bh_wq in softirq context. Neither counts against the target
+queue's max_active. If a required hash block is missing from the
+cache, verification falls back to the target queue and the limit
+applies there. I've updated the option description to cover this too.
+
+> Also, this documentation misleadingly claims that "hash blocks" are
+> being verified, when it's actually data blocks.
+
+I've corrected that to data block verification. It shares the per-CPU
+limit on active work items with hash tree prefetch. I've dropped the
+claim about worker thread counts.
+
+Thanks,
+Shao
