@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797743331;
-	b=oRKbm1+OWHSSknnu/+5L68jU5H09eQPWlOzW0x1daBXmt7eMdIo/cMFeKRGHxLRlDLDm
-	 UoipiZBjGuN+6I+hF6ISk3LI0RcOFrGjbN+P0rF4kpGcplq+qfnu3KnrCQD8j1efMtTrM
-	 pQdfeimVGcSQXcGxI7yNEiPz1BRBT4nmTIwhpokwZHZfUVT+kWJbhvo1SLd7kONU24jro
-	 1qrgqge3mctf5oLnOncjTqhC1fd+bvqG8+7vGLHT20R8WslldAo/MecwedqVmkcJ8pcyx
-	 j3ARFRUajDXSrnT/z/TEmSehV0R73HFxlAhV4i7eYkxHaVTxIShPd40HjMKxgZU1b6w==
+	t=1797743336;
+	b=xGu790UCMt9qgD5XQAPu2+LJq3UnDVtnyvn70GbO3T0Xa5971axeoWWs799bFl3jMufY
+	 rt8GqrmXHRjbyhoB1CBzFxLunJGQ5iT8H6dGgxLOx7619D0lf/cx3cFa3PXh6RSXdNOYt
+	 SE2thE4i52/ZvwIrAQ/7bJy4wEneLUbeeKqSu1jzOEb9gnMR5Rdj1/0iBMjq9wq0Vrg2O
+	 /9dAvj1d9oJxaXLMTdSL5iqzUlXoqEAsPYrkekVeiDlZOetoBPNRRMDa/tL5t/vdZhboq
+	 e+DA0Ylku3zswZt0w/uUJ6FoYM1IDbD1qzfQHtlEOCBpfCn6IFpFP0usa/aCz4ItfjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797743331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743336;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
-	b=fb0c6RvHMgvkZhRYOtroHx8Zk0nrJWy1LF7+lEw8TpgaiQRhzHkGUz81x5aypAeHrNnc
-	 rO0ZACzs+sHHikdjCWcPWQDeaGovy5jDfjbPLVfSx//EctslAjqbGgpQB9+LAMdJ9WMNK
-	 tzbycekiz+4E6t7DP9PWI1aEcZAGBTpR7jcHfr5o3zlwQkkhEKJ3/GIODQ8jbfrj/C9oe
-	 M7wpLkW0/XDM06rS4F/AJ9Prrot/OGnA5+3q2VSM/iHYCzA/WbqjVnn0VKzInIyKeM/u/
-	 FXcd0VXo00pqLasQWl3emZZX7vt/Zi8yvLYX9tSVgL4blpwPwHts2qvk1urXTukFJdA==
+	bh=u4ZSTPeSxKtRlmrIQC/rWa+9Uaw8vwpEVsxu9yrv9UI=;
+	b=DhFakhWK9W3jvFhIIzvQIHUleJgOUO3Gp32y8MCbS4cCH34Am58c8mSgA0KDjXnEm2BX
+	 hxLb37ONfEn62XZvRnTxz4SXpQmOsWuDqjIjuXb2oM2HcuYF+K3i47mJHe6/6FXH11/3v
+	 cqrYeB7nJG4qt99gpJEB6CMhgZtNsDbibF2HXFaKhgYDWbyKy1PlWHQJc3zx1a3d7eKgG
+	 FPyMERKe2lWDm5DvfN2prQ8IkccgIQWWaJ4uZPXGigwxQhHixFuoUimBDZSgOweg0KVbd
+	 +2E9QgK2aBwLOJM/N0D0JUCmi6+oW3H71cSwIUGRFKKbKq9/YPUugf7B7dJmPuI+ygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvHoUcxq;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0R1IhBoX;
+	arc=none smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBE7606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FBE7606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E2A606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:08:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E2A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvHoUcxq
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1885376e87.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:08:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0R1IhBoX
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so2869268e87.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:08:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797743329; x=1798348129; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797743335; x=1798348135; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
-        b=tvHoUcxqW8VQvIu8Na+lkM7+t403ocZzFnVPf1eIf+pBsiiUjfrr9apQcMnrw0E3IP
-         ocW/BUiXMjYrOKznq7T+AyKbEELWRVryE+ZTLDdkx4f3fqgnu99yDwcRAlsEf4Fls53v
-         6X0d99MqoPnQXHRBCSPDefN4Edx69xnHaof1sIr5kJBCcqJbHwaSKdUjWpn+WHPKuKDv
-         CEegBDVR/M24W7uCCW18qjnN7WVH/UtRxW4yXMT+Hdlf/CF788pWomHK1DiyvjysMHx9
-         OgBNw7TzanD8Jcc9daT0dEnXwjNysO8fx4Wj0zTdO3ndmP0anc9+FbSWddcP/uqXzADe
-         8FbA==
+        bh=u4ZSTPeSxKtRlmrIQC/rWa+9Uaw8vwpEVsxu9yrv9UI=;
+        b=0R1IhBoXHVEYNn7Lwoy17S+gzuPGuatZOOM+x8eDpfWtGorSeggq5OpInBGqk5Hgum
+         vTK9qCDoEWIgVcFpyBLlvvNr0emEDlP8bR1a/s00Gg5T8V2uNaa0DG85r3T3ofNREPdV
+         khp2fj+eBA3bPJXPhUypToa1gV+3l0XmKqwKZ35cC8419VWK+3adHtpVALRjvqLS9Jfn
+         kv++7D2l6Foimd6sOmeAEF3GsyxND9rZeg0bY2Ki3pnUrMj7TfZahnc5t38Bwmy/jNZA
+         9Jt1JXZTFxi2v0h7FheFVRV0dqNYRk17X5HRnqTAFZ1gpwVpgV/A7/1fLJxQtQwLjG1n
+         5ZIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797743329; x=1798348129;
+        d=1e100.net; s=20260707; t=1797743335; x=1798348135;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
-        b=m/8X7HDuvYIzKiSHjvnadTbBaznyi+qzJBsMkpIlmXy3TCuUiSrbnFuLZvQzJgy2ln
-         5vTXJ63ub+iPfHh9WZtl492VpSGIH/K+jPTMWqh+xcpSDdZTicsMtSpw/Ha8C3lKk87l
-         +CfZ6d3aWUtNDEvRg+7aKP4SEXdqiw1LclOrS+uUaADQzOyuzCyyo/bytAnGO269kwTn
-         ji/3wAVwBEIk+P2SHPLVKZrdPW319eVw4vfUCK5rM6aFlaqLSJerSIrQavp4IHK7dDfY
-         yb8PL0yfX3c0U4gJpKHhXoezuhV7beeDySMldCsDInRvw/k732Pr15Zwb+u6sENWkkIM
-         7j/A==
-X-Forwarded-Encrypted: i=1; AL+hErHgqXdlAoHtse4CQRt7QOPiiqbn+v8c/0p9ssO+GYPvmKVYnIUlAcvVdyt2MGm4Afrh8tnTwHgeD5myR6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHAx++P26sDnoN/T2ENBcPfK6b0bdabbIRBGhCCdO+kbVn1/jv
-	OlmciduxiROZMplNgXCVCCRyanif054oy4KzdQ+9Ny0ZzAQoj5WPs44R
-X-Gm-Gg: AZFdTZd/Or8bKlJK29VbyEZPySMjjm3gWIGja1XYVx8xJyFLjCaX6LF0qNqFDQXskjb
-	RuJSUYJmfr01Z68rXRV0lkMwnytz44BLo147ZyaofQlh9esnorMvHDhp01RPErLwqNJiM8AyVCO
-	U9jo+4kfce8UXDtNdQpvTaqFW6a4Glmg222CPC+cZJE3lHKHGIK5ABMwXerm0UEz6fy6d4+wEdB
-	8P29wM831YDCMz11C3UU1OrAo7wrck8ojdnxp8IyIUqQmAu38SR4ikX6OF7z//e3U8tURF5ePMu
-	4SPeBP4VmJY7V6MH0jRvCUYlaMcgtU7tXuvcg/tDt2FnKPx9XsrSJGDt8tQGG7tWMtWb/Nn846L
-	aHi5t0c57vCkzyIIvzEnIebLSqZY1/oN7e7oAQQ9KYfhAx29Z7p5QrFiua41XjkhOXgyIcQXE7z
-	TfCZ4+fdy9NcLte8kJtWeL7yQ2VsKG7rd/zO6T5oP1Gx1HdOhaijFdXxYSf5wrQZShQMapBdJqx
-	tPtpOH/D3FrI0eiBt3HH6RDjGLeMN7sYKPrj3PfCDlsknDdeBzVMzpABvDwHnTgjCsikxOEbXxK
-	MeXR4sae5GLvYuq6k9vUs++MS7SbVRErUSnKZ6EMKWBzfpY31aj4nqhLBvBbYETkuvwhFwXiAqW
-	b
-X-Received: by 2002:a05:6512:10c1:b0:5c5:7880:49f0 with SMTP id 2adb3069b0e04-5c580a53e9fmr527400e87.45.1797743329314;
-        Sat, 19 Dec 2026 21:08:49 -0800 (PST)
+        bh=u4ZSTPeSxKtRlmrIQC/rWa+9Uaw8vwpEVsxu9yrv9UI=;
+        b=k/W9Va9Tp+JehaKlKLeqjL7HIqNryjIwsnzjYVmBdZmXHQYidr35bR/kfdwRnV/ubo
+         2ZEmFfquTGT7Q0sXiV/uFae6p9VFMF3+9q45wvg0x6zazSaWI9AJeLGfhgTCNWZXoEi+
+         WlAt8+YYo8Cde30fQzjdRl8DI4q4FBb14tktn4tg+CCAxvfAx5eJGxLMoPoFQw/fYJWv
+         bAckR8PWFSgToS/QZy7wOkYe0Q1UleyCF2QwkFiqMb9W0OHTsZhGTqL4haYZqHe2FanK
+         MAVyx07rBgzdmicFRZMmDkYVId17F3cn6Xu0W0t8zzQQOnFSYuhkVVIS0RQvwPUTmM5X
+         pzmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkYw8oc80CmXLm6fOZqdURXk3no+Gm4QgIPe1CgC+CWeSohMZpyqj9Ep3WaPBp5qWt+RGzmOAClWQ8r5c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHD0Yz6qRfeAEpw2dYFqkX3DjPPACPp3pJRfAWEXveMh+HyV8l6
+	zgNmWjs07eTOQlVAt7OVkZHcl1BzulSz/iqutHkYnsX0eDM1gVQvkufK
+X-Gm-Gg: AZFdTZcxNl7wqiICA7foB8X31KimwCB+UYkfZ6EwI7o+zDdE5C/gxTUXERfIqEzB7pD
+	egJ1U24GOX1nA6EVJSzQVp+bIv9yij7KMirgpjJvIMLxA9SQNZ7YklhPhhJhS7WCB3HTh1I2vDe
+	99/Av075QaPNpKo2/llqWbtVs851r+g2BPCTOlVkSatovakzbJLRewFB79IOM1jjCvQ8yGtlJ7G
+	dhiw93AxbO7IHHia20U7xSR+Xxhtw6QVKRoeMst7gMp4+S1C6Yrl/Eo7DrpgVdQL5050bs+zpA7
+	uI5gRMcQNAonh6bKXsoA3/4X9EqsTX0dLaXZo8XC+NiVelKUhU13OQa9sbrJrRVc3y1q4sKr5xY
+	nPQvDOk5SzzEiQfDV1TLxIkqqo6/62puNy7eds+iqsgONbWhtEKexNIlYXkg0jzVP9uXUYDQz1B
+	z4Wd5xBK5Y7LRuWj0mEP3p9xCfhusvJbY5phcExO4fvQPgmFUkMa9aQf5390DhB5uvsdWacGnI3
+	0LRtzX/DwBKYohSJgzXI04GxfpZ1OFL9F3+SN0wy+8sS9J2zVPVxbhTq1tF35p9IjsaArmlRDoq
+	WerIK5VVtantn3fJczM2X3hLP+Snxlawu3D4F9RMC7XVg3XeRdBUeRCEvKEMbLWZPDh7fEjAS3c
+	1
+X-Received: by 2002:a05:6512:31d0:b0:5c5:7880:4a1e with SMTP id 2adb3069b0e04-5c580a305aemr619869e87.35.1797743334465;
+        Sat, 19 Dec 2026 21:08:54 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9e5b69sm699575e87.34.2026.12.19.21.08.47
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1b4e4sm729088e87.80.2026.12.19.21.08.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 21:08:49 -0800 (PST)
+        Sat, 19 Dec 2026 21:08:54 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -88,13 +88,13 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, willemb@google.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-In-Reply-To: <179744727884.3136.18156986134418819983@kernel.org>
-References: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
- <179744727884.3136.18156986134418819983@kernel.org>
+Subject:
+ Re: [PATCH net-next v16 2/3] net: cortina: Add CS7542 CPU network datapath
+In-Reply-To: <179744728053.3136.5983795390339355853@kernel.org>
+References: <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
+ <179744728053.3136.5983795390339355853@kernel.org>
 Date: Sun, 20 Dec 2026 08:04:54 +0300
-Message-ID: <179774309438.12.18076991162549466005@gmail.com>
+Message-ID: <179774309438.12.12360085804332987154@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -107,23 +107,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-> Shouldn't the binding describe the hardware, rather than the subset one
-> driver uses today?
+> Is the 16us CS_NE_RX_SETTLE_US deadline a guaranteed hardware bound?
 
-Yes. There is no existing upstream DT to preserve here. I've removed
-the three-interrupt fallback locally and checked that the schema
-rejects the shortened lists. All 14 interrupt lines must be described
-even though the driver only requests three.
+I haven't established that. The delay comes from the vendor driver.
+The current draft waits at the tail and can process an earlier frame
+when the next descriptor is CPU-owned. I still need confirmation of
+what orders the DDR writes against descriptor publication. Neither
+cache maintenance nor the traffic tests establish that ordering.
 
-The reset header comes from the CS7542 global-controls series. I'll
-make the dependency explicit and check the example on the intended
-base before resubmitting.
+I've switched RX mappings and syncs to DMA_BIDIRECTIONAL. Before
+returning a buffer I clear the cache-aligned range covering the
+header, data and FCS for a valid single-buffer frame. I clear the
+whole mapping on errors and for multi-buffer frames. This addresses
+old data on reuse, but doesn't prove that DMA has finished.
 
-The three WoL interrupts alone don't establish that the board can
-wake the system. I haven't verified a wake path on Almond+, so I've
-left out wakeup-source. The board uses non-coherent DMA without an
-IOMMU. I haven't identified additional clock or power-domain inputs
-to describe.
+> Can one unexpected descriptor permanently disable RX on this port?
+
+When the buffer list is valid, the driver can drop an errored frame
+and recycle its buffers. If the list or ring links can't be trusted,
+I still stop RX on that port. Advancing the consumer in that case
+would risk handing back buffers whose ownership I can't establish.
+Recovery currently requires rebinding the device. I saw no split
+descriptors over 23 ring wraps on Almond+, but that does not rule
+out a split on other traffic patterns.
+
+> What happens if the reset provider doesn't implement the .status op?
+
+Probe fails. The drain sequence needs the state of NI, DMA and QM.
+The CS7542 global-controls series supplies all seven resets and
+implements .status. I've documented that requirement and replaced
+the undefined ARCH_CORTINA_ACCESS dependency with ARM || COMPILE_TEST.
+
+On Almond+ the QCA8337 supplies the RGMII delays on its CPU ports.
+The MAC must not add them a second time. I've clarified the fixed-link
+example to identify which end supplies the delays.
+
+I've also changed TX to linearize and zero-pad short frames to
+ETH_ZLEN before DMA mapping, and documented the 64 MiB no-map region
+at 0x1c000000 for the supported 512 MiB memory layout.
+
+get_device() alone cannot preserve DMA translations after unbind.
+On teardown, if I can't stop DMA or assert reset, I retain the DMA
+buffers. I've excluded IOMMU-mapped devices and limited orphaning to
+unshared skbs with known socket write destructors. A persistent
+failure still requires a reboot.
 
 Thanks,
 Fil
