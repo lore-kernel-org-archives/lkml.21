@@ -1,72 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734822;
-	b=uNSzZTK19qjZLhcVMuUZptvliNR3PJ5itR8Ox8l9a1tPkODqAGP+NfZhFBG3ES4ue2Cx
-	 4jSdAmSe2qEEhiefyMBSyB8GJyPBC/DmpRBDFZHZzrjv/rwxJM2NUyfpToq6NNvXY22Dk
-	 X7CDa5YCzQXPsf7u0ccKPxWdTMnX3gHeJI2ea593q2VdsjYtU2DHF/UXq+Nguc6eIr/sG
-	 zKshUKJslgA518G06R08UdMjJ+i+Btr/7kYIzuUDuS9SxiG5OqGiRcVDEMhVDib6d3fGo
-	 UalBwFo6sfvMdIg7BOfSMREK2MjNLOs6SwcVwXSzorbFi7r1MqJGsrYxYaFlShHOyxA==
+	t=1797734974;
+	b=ApCfXv+QYB5lBNGwovp1qiqW2PDryjgWy1R4TO7xXqmMgsfpIQbSTi0QdcJgKyNYhi4T
+	 ++jWZ5yNvLffFPJqfz7bbFN1vk8LMIlCDuvhrJzm1Vyy3LAgNlVAXsci0h1JBPHM+n3Nf
+	 IzhSIkxTvk0WCvaTjLTUnv7+2xOcSO6X4PaPI75qTpgaxLauvfOypjhJduSpdE/xObSgu
+	 UIv1uLk4pvWBcy5wx0+K6XEzJGkJ/rM52+E/S4I7Mpa/1JnQHjHuvJP/tvz2ql+erRDv0
+	 ZwGIAqhZqZugYqrTb3gnMKUIVUrhKVWvdJ0e8W6liPvbPXAAUr4SBCRRl3eoNhdo4GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bOFxAEH+ZFyMZuI7EGvq5j1GO9KqNo7OLMLpxBG7sEg=;
-	b=yQuZoFz09fgc6d2THObH+tnm82w03O4DL5ju38r5IGWTFq+0yURNYSa5KJ+ZzVOkOwXK
-	 7aFHDRO6jb3TlQgHJW/j0JBisyajNAj1Q7ih8pvihqDai0lgnUzSVOzLKGSYXkCe50FNO
-	 a9iQQCamjUz3HPftlyo3cxvBOAn5Ii78p6k3tfOqErhJ4CwkS4Jy8iXbsl9mjlONTspNZ
-	 9xAAK6ffwZFsad7jSIEhzT1Z+ZUpjDvj5x8lJ4Z8/7jUkOEAQi5jXCsReezG5DOSHfjob
-	 9+I5AriHFEr7YSrXfVHTRW+5Ax3RKlTX/xE4RbC22kfSK586z4rbknXXJiVokntB2yg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DAnXOQAfZHfXlRhJl/I8FW7Z3FQ7Rm9U9gmqP+m8/Eg=;
+	b=eGW/74z7msGYMRPtmoZkNZI2ZNezK/0OMSujuml/wYNfjazWskeNc8MhXQsfkmxbQTET
+	 M9P4B6KJyRa0vLAPa/exQUQZKx2Nl5hvlzX2ChAqQC2l80J+9zS6l4nL9PLOmlZaQi1aI
+	 Ra/L6F2R4TKoasc5GBPNX3HwzF5TCksjruft634HgHCO9SNrs4mOTOn15bsty0lCnGDI6
+	 sJZ2/2Bni3yNmG8bhSGrQ8opFw5R0Yfh2PqOljHZfBNvbbUFq77AW03j6UxlqLX0NZipp
+	 zRN0l1LtjV/cZvVzVD/nGc/nEdxw6BEAcpvH/Bi/DtNA7CNO97HaCYg6KzE5578HGIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUiZaXGj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTHX//KY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B142606A68A;
-	Sun, 20 Dec 2026 02:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5505606A325;
+	Sun, 20 Dec 2026 02:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUiZaXGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E1B1F000D9;
-	Sun, 20 Dec 2026 02:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTHX//KY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336EA1F000D9;
+	Sun, 20 Dec 2026 02:49:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734822;
-	bh=bOFxAEH+ZFyMZuI7EGvq5j1GO9KqNo7OLMLpxBG7sEg=;
+	s=k20260515; t=1797734974;
+	bh=DAnXOQAfZHfXlRhJl/I8FW7Z3FQ7Rm9U9gmqP+m8/Eg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eUiZaXGjOloNfB5qcCor2T7f5/g+qCDL2XlHgpMsi80SZUtWkFhSa3OAwKYf6k7+3
-	 l2XL6EBdpC3xdTNqvF5Zhhjv9HzMxnmYxUxZHO69BR1j/8FtxF/mbMtARCkpV/R+jP
-	 X/5dCA/6BtS/mglpe3oVKbJbmFeS9c/G71yMWlutKSYH8NgRTQ5dtkGXrXcCjs6mPC
-	 HgISFouOZzikp43zyhKRt9X9c/EeRk8Bekmi1USrUVjabeTj9yhtJGq0HJ6HEtLwOT
-	 6GArsNFHsHq8S16J/AJ3ls+tv0BoY7giIqZT2WcMgVAVj3llfllXbGzd+hmNMQHF6L
-	 1iK+qtp0fIATg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	linux-kbuild@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 8/9] Documentation: describe building tools with the kernel
-Date: Sat, 19 Dec 2026 21:46:39 -0500
-Message-ID: <20261220024640.1480089-9-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220024640.1480089-1-sashal@kernel.org>
-References: <20261220024640.1480089-1-sashal@kernel.org>
+	b=RTHX//KYH42trdMug+Cau2HXfccRsDyrT8w8Dx3soF0ZlJQSCu0ojeRtGA1BMoubG
+	 9pG6KbNcJ2oACFF/BUMkXyHYDcGKv6UuZ7UIlU1PY2GK5GJvMxDoLC7BO+imue+x+v
+	 hCWcWOs7rSHzkcYN7Gjq/FwTcqidFOlDjQD1IplvHe5jmYqZCuX0lFN52un6eSqQjr
+	 pSKhh0UB/hknmB+klX4nBp74grtqiWo66HARfh8cUVFKZ4QZa0F8PtsjwQ8LOkS0fB
+	 fTzCcSBJC6DWqyYuptoFP74CWd0f1TR1512Jr6oXKvwAxux3BPzTzAuJJkOcgayybt
+	 QUjjsdOxAjChQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: error27@gmail.com
+Cc: oe-kbuild@lists.linux.dev, Weiming Shi <bestswngs@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, lkp@intel.com, oe-kbuild-all@lists.linux.dev, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
+Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update failure
+Date: Sun, 20 Dec 2026 11:49:30 +0900
+Message-ID: <undine-1797734970406550390-fa6add58ab5f5707@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261219154204.BLuWZhdD-lkp@intel.com>
+References: <20261219154204.BLuWZhdD-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,70 +58,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Mention CONFIG_TOOLS_BUILD and "make tools_build" in the submit
-checklist, ask for libc-only selftests to be added to tools/Kconfig,
-and note that USERCFLAGS and USERLDFLAGS also apply to the tools.
+Hi Dan,
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- Documentation/dev-tools/kselftest.rst      | 4 ++++
- Documentation/kbuild/kbuild.rst            | 4 +++-
- Documentation/process/submit-checklist.rst | 5 +++++
- 3 files changed, 12 insertions(+), 1 deletion(-)
+On Sat, 19 Dec 2026 18:06:18 +0300
+Dan Carpenter <error27@gmail.com> wrote:
 
-diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
-index 0772525cbc627..9dc771ee185fb 100644
---- a/Documentation/dev-tools/kselftest.rst
-+++ b/Documentation/dev-tools/kselftest.rst
-@@ -371,6 +371,10 @@ Contributing new tests (details)
- 
-     TARGETS += android
- 
-+ * If the test builds with only a C library, add an entry for it to the
-+   "Kernel selftests" menu in tools/Kconfig and to tools/Makefile.kbuild,
-+   so that it is built together with the kernel.
-+
-  * All changes should pass::
- 
-     kselftest-{all,install,clean,gen_tar}
-diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
-index e71a692a559ac..ea48a11b513e7 100644
---- a/Documentation/kbuild/kbuild.rst
-+++ b/Documentation/kbuild/kbuild.rst
-@@ -131,12 +131,14 @@ of the same name.
- 
- USERCFLAGS
- ----------
--Additional options used for $(CC) when compiling userprogs.
-+Additional options used for $(CC) when compiling userprogs and the tools
-+selected in tools/Kconfig.
- 
- USERLDFLAGS
- -----------
- Additional options used for $(LD) when linking userprogs. userprogs are linked
- with CC, so $(USERLDFLAGS) should include "-Wl," prefix as applicable.
-+The tools selected in tools/Kconfig get these options in LDFLAGS.
- 
- KBUILD_KCONFIG
- --------------
-diff --git a/Documentation/process/submit-checklist.rst b/Documentation/process/submit-checklist.rst
-index beb7f94279fdb..9857b05824c2d 100644
---- a/Documentation/process/submit-checklist.rst
-+++ b/Documentation/process/submit-checklist.rst
-@@ -91,6 +91,11 @@ Build your code
-      Use ``make htmldocs`` or ``make pdfdocs`` to check the build and
-      fix any issues.
- 
-+  e) Changes to tools/ or to UAPI headers do not break the userspace tools
-+     selected by ``CONFIG_TOOLS_BUILD``. ``allmodconfig`` turns it on when
-+     the compiler can link glibc programs for the target (currently x86_64
-+     and arm64), and ``make tools_build`` builds only the tools.
-+
- 2) Builds on multiple CPU architectures by using local cross-compile tools
-    or some other build farm.
-    Note that testing against architectures of different word sizes
+> smatch warnings:
+> kernel/trace/fprobe.c:1031 register_fprobe_ips() error: we previously assumed 'fp' could be null (see line 1021)
+>
+> vim +/fp +1031 kernel/trace/fprobe.c
+>
+> 944240317711bc Weiming Shi               2026-12-18  1020  	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
+> 944240317711bc Weiming Shi               2026-12-18 @1021  	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
+>
+> I don't think "fp" can be NULL.  Delete this check.
+
+Thanks for the report. Hmm, this seems like a false positive: fprobe_init()
+checks `if (!fp || !addrs || num <= 0) return -EINVAL;` (and
+fprobe_registered() does not dereference `fp`), so line 1031 is unreachable
+when `fp` is NULL and the patch is safe as-is.
+
+That said, moving the `!fp` check up front in register_fprobe_ips() would
+make a nice cleanup to silence smatch, which we can do separately if needed.
+
+Thank you,
+
 -- 
-2.53.0
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
