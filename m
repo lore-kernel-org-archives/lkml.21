@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797804803;
-	b=Z8ElFH9ozISr6LqAXGhqQjqchlaXZ8t2i5EvIZrC3RxMu4dMfIezpXud9pkPSkAZIor3
-	 MTdPYZxpvEk3cJa2pDSfm1DorJU1YKgwvBBfSmWCRRR0NbdbsYCNvIZXLyfCjBwjLSIMh
-	 3kaiTPB9nM5rM1h1ezeLF8F/U6Uflp6ym3VKw1NiUCC6KTjrY6fSKr3mXPGorgUvyhyNo
-	 KNTzKSLTIw1Uw12hscKIc9UWGIIikSU4rHH0jqZB/VDeHXvDqPwj6RTxtDXUugsewPbGW
-	 lunePxdPgRqwV+/5RWsiP62Ih8UcbIXyvDjBBgHC/dZd1JRWC4I3L+s+x2L+bMEZxLA==
+	t=1797804807;
+	b=hRtzTNc3jlMY4/2kyivUI5JIlWvlF4s9HIZTNgRzneJHbSrK7jvJs/MCYd5O365MtL2p
+	 LIRGxLLeCzyT7f58U4FvZTuLQBsTm0i2zeFD8vS5vhQ99evPgxSgreW8fLG7I0yTQMr5d
+	 c8QB7pyCd/DCNILMv5OMOcuveSoAVWUoj7Yo0IssS2lXN4xFOC8zgTLlQa3SvVWguEKWy
+	 jJufR1y+En0Ep1y85vaaww1HxVz1ZSyrlz4fDM7bDWIrnY4/bTIFP9tRYKaMJhV4JMR+X
+	 kL+Qd8YPp1nMzuX+BldGAwGKaNZv8IwFpQCoB9bJrSqUn5QAjGDY2Rb5lV8jjQe/TkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797804803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797804807;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=QUtEpuZcbfiSXgO2ljOoMnojraYaDG2BxSDSD0bTC1A=;
-	b=Zimb+sUuv8k72Blx9WE0gBqLm6NDWM5o1OESdMZU7fvVjuIx/yMfdACKlk+SdvlP3L9u
-	 Ul8NHpzYY+Dv7hnJstn42lEvtFq/+9jwwuJHvk3nEGPKre5hQKEy4AwcnzDHP0M+Qtwb7
-	 i8FSHifvlOhAC2uGnhw0eesDiYeeTgC1zpn91PJSdLKxxvlIgKdq+ij+8qOjMdNbrFmTa
-	 7r51ND9AclWz1bwFzDyqs8vI0ZZdtgxLd3eDFTUfRCMA9z+rk6PJg5iIzQ6s7NuKXvbF+
-	 /LFRPemYhhNOfSXHQE62vp5wGK3agOuBzVlBz84Q5m/F17KR8HAX6YW/Pq02q5Wi9Aw==
+	bh=2zd5CvrNf3FcxeymsRSxxQW7OmBMqtB/lL6As0Kphp8=;
+	b=xI/BYDaH/MbuAb9NHUqOqy8YIA32K7XLDDZHjstuBbkfA8Prvpvho6OgL40JiUVAXAuF
+	 GAo+y9GbZtJlncwm4brKnoRR0VvH9sVnbS5L+VubdJThdk2+mmhBcaEK9jG30MPDtMhAE
+	 MY4hVww1Rs/yDNCbZaFmIE4G80Nozg3mrTffoTk3luY0x2B7M7i2ctvOimc7LdEm4EUqZ
+	 UUkJdQgXLLF8Wd/DshkpPU1avdCArdS/vXlowIYHRVheGrEQxrqf+wSuG7JhDYMfNKcMr
+	 KuYucZwFyNleLLXk+2doTInOlqIkriPZHGz4Eqa/Y4y/LflpCe43lze62dGXgThX5BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wr4BhtZ4;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dy4Nv8cY;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56406606A33D
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56406606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9538C606A337
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9538C606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wr4BhtZ4
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef905a6745so500831f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:13:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dy4Nv8cY
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ec860521d9so3071214f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:13:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797804802; x=1798409602; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797804805; x=1798409605; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QUtEpuZcbfiSXgO2ljOoMnojraYaDG2BxSDSD0bTC1A=;
-        b=Wr4BhtZ4DcV8IhIlNSmA8jdGlDaVg2r7PLuXxzFAKzMPFFdgJpNHYEWTD/BF8begtj
-         KDeG121vzW1CyoqP2Y1TCyGUCLW0s1SZghteejsuy+dv0HDc/12gLZLZ9r1mt38bVQI7
-         V31quaztcSK/NE8H2tX0sEwOtULR4C5JJTvT02fn4OlaM5hiH78bzOkGOcEdA17kx9lb
-         Zj5eRoylMCY1e+BHS5B5iqc8YY3a9WYEKGkp+UjNMsZAU1hBRBkZS5Iz8vQBFAjyorWH
-         iZ/0BlDbrHcvUlyII8e5kmIaftCaDcJzepC1idH3gzKEnpFBEnd0SEe4i7rlog9I6cy9
-         th/w==
+        bh=2zd5CvrNf3FcxeymsRSxxQW7OmBMqtB/lL6As0Kphp8=;
+        b=dy4Nv8cYP4Wc1bZEytaLNfld1qoGJl/AKexSYYebMDHx1RgK4U+LYsgDqzZj9Xka9E
+         k25tK+bKQ1xU8haW7IMMigTMCvtDUo9fwpefXjDIshxLbepvyOamPjWuVhJGN/bNBaTo
+         QXMB+PIPxY3k51SCZ2QX35DoeA6xXMzJAc7XD9RBtVbfj700Uvl9Mml833+o9otHXlvU
+         +a2qo35bhp0vB3kWCaWnTnqaHkAh5LwZNBGrGUPrRmx3XEK0hG+mLK6PORAjTDTpe3Cv
+         q/mnkSOfNSl9kWONvGpeuvqw/xSF452BwPJACnUrlAfJOniqlJxrRwrUBkniNY8bbviI
+         qCaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797804802; x=1798409602;
+        d=1e100.net; s=20260707; t=1797804805; x=1798409605;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QUtEpuZcbfiSXgO2ljOoMnojraYaDG2BxSDSD0bTC1A=;
-        b=OydrIqiAogsJ4HSRZ9DSZf6exbzE7nUS3gwXIX84rfnScYUZ2TOo+z6RTRsQaVlURG
-         GLNe/7AY21/3hGKsvd7qVaBE9FCw5lsEwNZeRco7wX+eeDdbG66yWd42MllfEvF+S8/y
-         +IoAJj/iFIP+Nfkj3vNH59YnAoeDoZ1UaMCcrfMyCevT7y+7844Ub98HXuFaZdQ+NMZW
-         dp/jdut0FhJ0l4wMGWRd61xTK8f+WepFOMb/sa0ZHD7fcPFfZK0w5eyURN/Srfz8kyDN
-         eiqRJkB18UP1ntnHbUZZaR5j9jG3aeek1d8lqm9FkLsLHfqdylP5LjN0Grlgk7Fs555c
-         ejnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxPbT7Z1P24L4I7tIwGhdrOjqs2uxvQCKBlp2cEfy06//LCZs6lpKwE7/BkiLqirN6/SK/FoL4ZhRSyoU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuYInlsdGSzU7wlwksQMveOnTbaWYWb2AX9azaK/OxaCLBMV4G
-	qZ8o3wdBMyB8jpmi67GwCPX6Qwz9eRCfDF+Ev4kptZpzHW+z99A9dLpq
-X-Gm-Gg: AZFdTZe/zMSVEu4uvGG80BPr/ZOuegrQmG8M5lqnljR4qDRIYK/xyK4oI3NnjYvHJNm
-	pnaZoJLCVOyb5USr2jIza1fnT1D3HGxJA8jBOd+DgdUqXDloJNZvZxS+y83whUGacDqAESadttv
-	RE4wpu5wYhSI5orXJLMCliWTYVyapo+86n1EdReTiASnVO1FGanavMqT3sfijF7+1LsO5qPAHD3
-	HlZnf4/Pnmq5umsjWEc3jd3PAudD5EHAN6hFx/5NjjsyRLMAoDvJgcE1VjlhuyOU5xKlotNYV4J
-	mmi89L02cjAnEQZ/kyYCw4Yl8+baNSlj4GrkDpd5rv+k60QeOXvqI4acREJ08zgOHbIjzfXMDBR
-	SNo+fSIkW+EzRb3JjUXCyhUM6f+lc/cXSVWMtNy3X1lLTPXLVafb1yhwiDJ1IQV2XGMbze3Lf2e
-	8fMqvAKgGrrGFrpVW0XkET63d7DcugYUYMSX/4OWnKnfpF9UcWeUT/cZstFdNj7TbAUneLEHllG
-	dTdkHEzDW+jvoqge6me/zqXyaBOD3JbjA1bd5+01wYif3Y4/1Go4K4eQl+WquVjEmg4P+MV3eZG
-	ifKJK5IphDE83gWoNVpfLvf3SrTLHzOveRtiYOtJLB/wTHvAG5D/yO6YsMnmxUgPj6VXd+mU+Li
-	hj+gcwVmenbVIT+fkikbeVibLSKFBZuIqk5Jea10QE3d4d/oP9BJI7AKQ2b+txEJftATJMh81
-X-Received: by 2002:a05:6000:2410:b0:4ec:a2b6:3615 with SMTP id ffacd0b85a97d-4eee2a44ae9mr7783999f8f.54.1797804801561;
-        Sun, 20 Dec 2026 14:13:21 -0800 (PST)
+        bh=2zd5CvrNf3FcxeymsRSxxQW7OmBMqtB/lL6As0Kphp8=;
+        b=LHtmoB7l0/z71IXB46JEo/yM3V5+VieQ5AOKXpsTqtw5S6jR7/d1qfMk+x99GQ5QLH
+         gvEq786otXPwP9H/jjdsJZTAdKetQsKhMSGSegCENwo84gHSPb4veBIPhaCDq4LEd8Op
+         +in9v2CX2XORr5yqAl3ftnP4ggc8iN0HJCnOoLWa74VicqIgXC/DoFSVrmB58q4lAph0
+         XiLj84YJ/ZYaTn+X4gAV4oGLFlklZ+35mXLSaEzTpTNWq1CwQV0iYBkQlPntROnDtobX
+         QXjnUPrkdZrBXmzWMCO7DzVjVSDSZwP+kiX8+/rjcLV5wrrkPEfRh7rMbIr1DfK8tTz6
+         hEKQ==
+X-Forwarded-Encrypted: i=1; AL+hErEKseezD702Tr8vP4dqjj016PPp8+lJI1aV/eEarint0aopu/t5cjLItuHvH4pXYXkd2omIsIlhEc25FPo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEI0RciHAF8bcIvrY0eg2IAvu5P7Xv0vCeO2EXtnEv7JYbK15MN
+	ljQ5RKpeGNXC6fRoyKfF6ppHwovxDWwuvWo1IyCh66S5RHlPfUVoAtoT
+X-Gm-Gg: AZFdTZdlYWhoYHJug+77s0yC7BBme+AgETtGNk5mFFDiYCx0tHeYtxsEg9yv9w4XWUq
+	mYhKGtJ7q9kDv8q0bZvnVssP7JpUaYRDW4KiQ9VfxrxspI5FoH4zFCyC/elwOUSCrgTmM7RpNTu
+	TinQ0nPGlu5IOFktWgfUiKFbGy8CSoiJVOFruohkUy1pXlj8ftSQ92QUZ5J0Dkg94MNcK9JJsE1
+	dgDHwpCuDBBF+TUJNXfWfQHjTFVBnXuIcU1im51zVfHL4Gwt+XkHD/c6hJWScRp8GnZCjSUwUAr
+	Nbocm4xOWBpTExDSW9A/zQmFYLY0QTZbOK8wOUWdYuOCEoyTtA2SdjuODUYMk/x50OB/3Tnw9b2
+	7OwfjsGOghRmY0dqwRyOZODM8x63RTbNaf0h3CRdxN9xTzb+sXHhxxq9scOrwLiruIJkmQfQvZh
+	d1qC8fYOgr0dsXlxpkpYp1cszGfYfBeVnNvogre/CmLdHkRJHaJIDZgazp3Xd3YBoZbelviq71S
+	ajs3ksX5p4IMwPeWMQCyMznjF1N26s00GCwvTRIKy+u4Y7EQ+jwQ0HV44vCkZJ9UFViq9pVU7W7
+	ht8ftoyyQrzBurZGMP6bPEfz2rk9ksKybqOQ42GFE0fRyLfoHdOBgzQhvJV+O/mMoHUV1ESTNzl
+	aCGW8WuLs8KMLV5bO/N2eeHlywDXEbq8zQPqmkcltfiv2XIg4VV8rj+borNUZOHvGYNw9j2AY
+X-Received: by 2002:a05:6000:2405:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4eee1cc0b4fmr9184645f8f.30.1797804804945;
+        Sun, 20 Dec 2026 14:13:24 -0800 (PST)
 Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at. [80.108.121.211])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 14:13:20 -0800 (PST)
+        Sun, 20 Dec 2026 14:13:23 -0800 (PST)
 From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Sun, 20 Dec 2026 23:13:12 +0100
-Subject: [PATCH v3 2/9] drm/etnaviv: Stop the IRQ handler and the sync
- point worker for hang recovery
+Date: Sun, 20 Dec 2026 23:13:13 +0100
+Subject: [PATCH v3 3/9] drm/etnaviv: Don't set up a GPU on resume that is
+ not initialized
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-2-87db5bb351af@igalia.com>
+Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-3-87db5bb351af@igalia.com>
 References: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
 In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
 To: Lucas Stach <l.stach@pengutronix.de>, 
@@ -112,40 +112,62 @@ X-Mailer: b4 0.14.3
 
 From: Christian Gmeiner <cgmeiner@igalia.com>
 
-Hang recovery frees all events, but the IRQ handler or a queued sync
-point worker can free the same events. The worker also restarts the FE
-of the reset GPU. Disable the IRQ and flush the worker first.
+etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
+which is ignored on purpose. The device stays bound and is runtime
+suspended and resumed later.
 
-Fixes: a8c21a5451d8 ("drm/etnaviv: add initial etnaviv DRM driver")
-Fixes: 357713ce9bc8 ("drm/etnaviv: add 'sync point' support")
-Cc: stable@vger.kernel.org
+etnaviv_gpu_rpm_suspend(..) sets the state to identified without
+looking at the old state. So the next resume programs the clock and
+runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
+unbound GPU keeps the identified state as well, so the next bind sets
+it up before it is reset.
+
+Go back to the unknown state when etnaviv_gpu_init(..) fails and in
+etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
+
+Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
+bind after the first.
+
+Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
+Cc: stable@vger.kernel.org # 6.6+
+Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
 ---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 5ddc8175dcd5..af0db49d351e 100644
+index af0db49d351e..a5ad7a13cddc 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -1516,6 +1516,10 @@ void etnaviv_gpu_recover_hang(struct etnaviv_gem_submit *submit)
- 	if (pm_runtime_get_sync(gpu->dev) < 0)
- 		goto pm_put;
+@@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+ 	return 0;
  
-+	/* the IRQ handler and a sync point free events, finish them first */
-+	disable_irq(gpu->irq);
-+	flush_work(&gpu->sync_point_work);
-+
- 	mutex_lock(&gpu->lock);
- 
- 	etnaviv_hw_reset(gpu);
-@@ -1529,6 +1533,7 @@ void etnaviv_gpu_recover_hang(struct etnaviv_gem_submit *submit)
- 	etnaviv_gpu_hw_init(gpu);
- 
- 	mutex_unlock(&gpu->lock);
-+	enable_irq(gpu->irq);
+ fail:
++	/* the init failed, treat the GPU as in an unknown state */
++	gpu->state = ETNA_GPU_STATE_UNKNOWN;
  	pm_runtime_mark_last_busy(gpu->dev);
  pm_put:
  	pm_runtime_put_autosuspend(gpu->dev);
+@@ -1870,6 +1872,9 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+ 		etnaviv_gpu_clk_disable(gpu);
+ 	}
+ 
++	/* an unbound GPU is in an unknown state */
++	gpu->state = ETNA_GPU_STATE_UNKNOWN;
++
+ 	if (gpu->mmu_context)
+ 		etnaviv_iommu_context_put(gpu->mmu_context);
+ 
+@@ -2015,7 +2020,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
+ 
+ 	etnaviv_gpu_hw_suspend(gpu);
+ 
+-	gpu->state = ETNA_GPU_STATE_IDENTIFIED;
++	if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
++		gpu->state = ETNA_GPU_STATE_IDENTIFIED;
+ 
+ 	return etnaviv_gpu_clk_disable(gpu);
+ }
 
 -- 
 2.56.1
