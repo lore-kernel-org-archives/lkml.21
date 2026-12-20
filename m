@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797765221;
-	b=YzjP/iNXKcaMPufZao5nE1VclFRU7tkKYVHvG+mRvBhvFHyP4zydSUAmdEfvVRZqAvkD
-	 01ImN78wCMtVN4iYEBCgv9iSRlrmtBjdVRErsgwmEHN7PIMCExDR6Z2YxXHCG7pIiwFY4
-	 FF7/4DdAvCdSr4gwWcm4wafe69Wt/QLFCtDMbSeZiSZgaDMV9meF91u4Xm5z351h+pyPA
-	 T762QfwvkW4E8AYCPa2Lv3gZrVHkkSXhGe0YI9A51ozopAaH9PbDUBo0p9sFiJeDh7NgL
-	 Yp2UI8oHO+hUV86dVf0ia1CXxbTYjH5IQivBpwBWI3R35V24BnDZW1aETzEkhhao+Qw==
+	t=1797765756;
+	b=dyZSrcBvFLJoUkiHPhWlYW47js8AzMPzkjkvOsZ8h+QmiQWlPiWI/yIP4KqkNb5tBFh3
+	 RlzeQFCZ+2OBkNIQ3Qf5GD6HGBtVnsG0h3o/a2r04ZQOwBP/GifwgVUrdlBSAGbT0sDMc
+	 QhgyUrUwKlHflUQ2QexZ7sEM+JWB8/PWI2qlulv/88l4BOWyCE6GLjV923MEx7ttIOFJ5
+	 POKonw8xTWlcmJQbTDMhMq+AbigP7Ebg1qvHPF/PVu65E/Zo4m6ZCsZj60xNJ8trOEoKE
+	 hb942X75KgEzL6rISq4Wu8pm2WzMI+41bMfHqc8ZRJNOr/0KzVbvmLoUEJbfP7akLgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797765221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sHPKNTxHxAuKr5jEcrZFhSmgttFFuzIKgOvburPOYE0=;
-	b=lC/a0FyZBz3osjuTC+C1lCzXBEgr0NMgDShcVmKptxFDWudSKTqw0Vgy4AmAfxETx9fr
-	 Az1BJCNRIBhCGkkSSmSgvRFtKdswTvuVWYotYwsCTniWrT5ebvLbGXj4i7RAfGTOnPhDP
-	 jO6KIOtK8IMj1CknsUOfoQ+lDSHKElKulqfbWoU/WPYQYNz/WRKpkVE00iweyX5rzyApW
-	 RzusLPui+VkTUF5QZUCVstqVDYZbPaUGhtZcaG5coJ6SQpWDh9vCAtw2hIgGLUXp+Nkn4
-	 ZJA5NG81KaRyETnJtIn7zYdMZU08nE2Ko+3Io3WJgl/JOUCrWLbWJstc3ofGT5sPf9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765756;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=ciOFYwr9KgYPUSKi9SChNJZj7sMCIkOYSb0JLpbiMa0=;
+	b=qAuWCPTK3Siuwg141eekql+Hg/RN7ErKTWGwSZJ3D1Cmjhj8cAaQheUzN3DeNtJN1UmJ
+	 wcspwfEmk/e0IyeVik2+R4ysKLteu/SgLnPkc27Rn3GM4M3MM9Wsuilu42iiqRM/T0i1c
+	 aFVf03akKxye1c/UzgcBbjWmKTGjuBnrFfBk3jHKBiyD2nPXoDKEccAEacA/En6rw/pfz
+	 aM0hqsPL13g929u9xkJcgqGijMH+u9AJvXJd3cHQ7EsGvizf680Qppc7WboEz9ozXWIEH
+	 VXWlGlhfjQHf0QvoS2mjde9lCAxucHOQ1TYgkhZVj3UpRNViicvpJHFhcW1yuG4Z31A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZCCuLqt;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiOKtC+N;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C191D606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:13:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C191D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C7B606A31A;
+	Sun, 20 Dec 2026 11:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C7B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZCCuLqt
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f59df37e6bso2096895ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:13:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiOKtC+N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797765220; x=1798370020; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sHPKNTxHxAuKr5jEcrZFhSmgttFFuzIKgOvburPOYE0=;
-        b=UZCCuLqtk8NtmK/viFLcb1kXnUE569SCHaKHSTaorbS0HfOfD44Gqz9yfpuK6/RBIT
-         rxcAKinxZrf4zoLbiic2kmHqK5BQIPLzk4Spnw0ASli76x1/HJ93vsd9nbCkGfQxtL+d
-         y2gYxKHbWQJei1u/HoFAg6ZbaRdEUOLFzsTVeBFJHNWSRFo50IfwCjj0uR8ejw/hNSHR
-         4FOD8q45uM1Z7l3d7h0zScXsGSdYxhlCAvS8uIFzxi4P62fgNLMSZKCdbPXlH2OXpyiF
-         bIfwt7jpVLwp7Xoep4oaJ2HRV+N45a4Qe4GogUrJmrp8XDq8kdDjQ63Sx8P4G55fIHxS
-         1Vhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797765220; x=1798370020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sHPKNTxHxAuKr5jEcrZFhSmgttFFuzIKgOvburPOYE0=;
-        b=KpgZCvzE85BJ/5pcS65TV7hbWokpaYE1vWi3AVEGsuRELoOhqNUvRdFhIGM3/5P7hL
-         YeRalIS4hhy9caBoPMp9CghTuVyUDrf9U11paEzAD5BQCKvcsm/qel4VGPaOsdE0+O5e
-         lN9R7vXCEY+kNlsJoyCBSD3Jw5RI1bNXl3r3kvYx/WqqUOFFbzKTTMFBufdxOTdkpzPr
-         FDO9EMSIwACAVq1jpZr2qVa+xBXV5Una+KIAPu1kptds+QLoWBZ3jzf37uMCLGBt6T6F
-         JjD6C3FXzGeCSSj9IUhfKS++BGBhNenIRenYc02szn/ZAkVIH57yIA9eHUQZ4/kN2vCf
-         N7Pw==
-X-Forwarded-Encrypted: i=1; AL+hErGGZwh9XX7Qpz3Z8DBRQrX3/lfeBY7/yBeFDicnkTveAq9UpICK3mUncB5L2ueiQaBFpSP9/3vtrcnLe/A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESav34kLGhInS8sqdY789UMKUFPFCl1p6QpupB3r47ikO1QjzC
-	AqiFWC4E/ZQ77Fx1C4XzZztSB2nf9BwSvu4ctlmmnDFm238RAHP4nbh7
-X-Gm-Gg: AZFdTZfRaqwu35B3Zuvf2JRre02kBqWemzfzsKOGQK/E7NTW1bC0eQiWI8BlvlehHQM
-	jQ12uHZfvOqhLjmJMd1I1VL/fPWnuyIza1cqMFReBEqdY60IvEMqO7J30NfB4tJ0HnBwfgXMBJ7
-	Qd5Js/syK4gKO0iZEC7Z7Y1clkqoUqxcKgz1OrVtF3Q838+Es6Lr4qcef0cRdZ6Ufea1mNn/p3Y
-	Y05WTi5/kgj2KOat6Wuxc6zaIq5mlcqmYGal9jALCGpuaV3i3TNqHGS30ieCGHJuJcfkqaL3+Ev
-	R61h8ICD/sur0oJVazag6MMMs0wURLQOlWM3ACndNymGhC6SQAYr8z1amRz8z8knQgdN1epx/pq
-	BpduOFQXtQv4ZfRPwzXj8hYDRJVtnDwn2JLOw782eDSeI5BF0f2S2FnYD3w58HfJk49jEo3Wax9
-	lxIZfb4v36i4Io0zT58z80ClLIMTvegtB8aZ7fAYLoj1O5KcECpt88MA9Oj8xP+RmrRyt0DNIGf
-	gRB81TwDb2t6e3z7I62C9hMCdegG4Wn+iHH9wFBXZOeaGFc5qahkaxErJrsyEtofyUWc9Bm2Mu9
-	GW+cWtvXnG+8WVqEObFFItVPSiEisrwCKKNV0ZMUxFwdzglw4XQqOlUKNCs=
-X-Received: by 2002:a17:90b:1641:b0:3b9:59cf:170 with SMTP id 98e67ed59e1d1-3b9b421bb65mr1938840a91.35.1797765219881;
-        Sun, 20 Dec 2026 03:13:39 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm2741177a91.17.2026.12.20.03.13.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 03:13:39 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: Jeremy Kerr <jk@ozlabs.org>,
-	Ard Biesheuvel <ardb@kernel.org>
-Cc: Anisse Astier <anisse@astier.eu>,
-	linux-efi@vger.kernel.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797765756; x=1829301756;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=ciOFYwr9KgYPUSKi9SChNJZj7sMCIkOYSb0JLpbiMa0=;
+  b=GiOKtC+N584KR0QI1rD3Q0kJ8VbeRABiOyp+Vh4O8JcDRgrIWSguoxkd
+   sqRi/YZ39nXETt9FRT8O1nvpJhglv+zvtLDiHOvtzfVfuZObgfr5V4Ftu
+   UxZgK1AudfXZkB9QYmnO6pqPAGoTcMHcjyycb9fvsbsv8gy8f1Ol8uvtK
+   9sQRpLDVZaW0vBHX97e10OJ1qAdL+PpT9rOirHvcOKwN2SrohTmM/3lt1
+   gmw+eYNrs1yGKgi8DeV7vBFYeoEJZcshIEEzElpjyDK3La+0SAeGY/JjK
+   MoPp/jT4lmJQUUIdKuD471dD2zt3xUJR4gZ6t4imzOL6Gvt/1CIu+HzU9
+   w==;
+X-CSE-ConnectionGUID: vJHEa0jnSVScHH31PGDlqQ==
+X-CSE-MsgGUID: uB1vDUd8TauGnmrkVWReaQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6884533"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="6884533"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:22:35 -0800
+X-CSE-ConnectionGUID: XB09xUpJSA+yhLBAPFTc2w==
+X-CSE-MsgGUID: jlFHi/49Q9C/NhxV3oIUig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="18179367"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:22:33 -0800
+Date: Sun, 20 Dec 2026 13:22:30 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Imre =?iso-8859-1?Q?V=E1radi?= <varadi@v-m.hu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] efivarfs: initialize statfs ratelimit flags once
-Date: Sun, 20 Dec 2026 19:13:25 +0800
-Message-Id: <20261220111325.959067-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Yegor Yefremov <yegorslists@googlemail.com>,
+	Stefan Roese <sr@denx.de>, Yixun Lan <dlan@kernel.org>,
+	spacemit@lists.linux.dev
+Subject: Re: [RFC PATCH v3 1/2] serial: 8250: do not enable auto flow control
+ when RTS/CTS are GPIOs
+Message-ID: <aye6dj1XOkEB4HoO@ashevche-desk.local>
+References: <20261219192433.98708-1-varadi@v-m.hu>
+ <20261219192433.98708-2-varadi@v-m.hu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,260 +86,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261219192433.98708-2-varadi@v-m.hu>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+On Sat, Dec 19, 2026 at 08:24:32PM +0100, Imre Váradi wrote:
+> serial8250_set_afe() sets UART_MCR_AFE whenever CRTSCTS is requested on
+> a port with UART_CAP_AFE. MCR-based auto flow control acts on the native
+> RTS and CTS pins of the UART. Since commit 4a96895f74c9
+> ("tty/serial/8250: use mctrl_gpio helpers") the modem control lines of a
+> non-ACPI 8250 port can be GPIOs instead (rts-gpios, cts-gpios). The
+> native pins are then usually unused or muxed to another function. If the
+> native CTS input reads as inactive, hardware auto-CTS stops the
+> transmitter even though the CTS GPIO is active.
+> 
+> Set UART_MCR_AFE only when neither RTS nor CTS is a GPIO, as
+> omap_8250_set_termios() already does for its EFR-based auto flow
+> control. With a GPIO line, flow control falls back to the software path
+> of the serial core: uart_throttle() and uart_unthrottle() change RTS
+> through set_mctrl(), which drives the RTS GPIO, and CTS changes reach
+> uart_handle_cts_change() through the GPIO interrupt that mctrl_gpio sets
+> up in enable_ms().
 
-Setting ratelimit flags after every rejected request clears the internal
-initialization flag and replenishes the budget on the next call. Set the
-message flag in the initializer to preserve the active rate window.
+> The problem was reported by the Sashiko AI review of v2 of the next
+> patch, which adds UART_CAP_AFE for XScale UARTs [1]. It was found by
+> reading the code and has not been reproduced: I have no board that uses
+> GPIOs for RTS/CTS on a port with UART_CAP_AFE, and no in-tree device
+> tree does that for an XScale UART. The change was build-tested only.
+> 
+> [1] https://sashiko.dev/#/patchset/20261214133342.69714-1-varadi@v-m.hu?part=1
+> 
+> The change was analysed and prepared with the help of an AI coding
+> assistant (Claude, Anthropic); the submitter reviewed the result.
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
-v2:
-- No code changes from v1. Add the runtime validation summary and complete
-  reproducer below.
+All this goes to the comment block after '---' line below.
 
-Testing:
-Validated on Linux 7.4.0-rc7 at commit
-9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU x86_64 guest booted with
-OVMF EFI firmware and CONFIG_EFIVAR_FS=y. The guest mounted efivarfs, checked
-that the firmware's QueryVariableInfo() was available, and created a new
-512-byte nonvolatile variable before each of 12 statfs() calls. The returned
-f_bfree drops when statfs() obtains fresh data from firmware and stays at the
-previous value when the rate limiter returns the cached value.
-
-In five fresh boots before the patch, f_bfree refreshed in 10 of the 12
-variable-creation samples, including six refreshes after the initial burst
-of five quota units had been consumed. All samples completed in under one
-second. With this patch applied, all ten fresh boots refreshed only the first
-four samples and returned the cached value for the remaining eight; there
-were no refreshes after the burst was consumed, and each run again completed
-in under one second. The reproducer below is self-contained and is not part
-of the commit.
-
- fs/efivarfs/super.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
---- a/fs/efivarfs/super.c
-+++ b/fs/efivarfs/super.c
-@@ -96,12 +96,13 @@
- 	storage_space = remaining_space = 0;
- 	if (!sfi->mount_opts.nostatfs &&
- 	    efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO)) {
--		static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
-+		static struct ratelimit_state _rs =
-+			RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
-+						   RATELIMIT_MSG_ON_RELEASE);
- 		static u64 storage, remaining;
- 		static DEFINE_SPINLOCK(lock);
- 
- 		if (!__ratelimit(&_rs)) {
--			ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEASE);
- 
- 			spin_lock(&lock);
- 			storage_space = storage;
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
-2.51.0
+With Best Regards,
+Andy Shevchenko
 
-Reproducer (poc.c, complete and not part of the commit):
 
-/*
- * efivarfs statfs() rate-limit reproducer.
- *
- * Runs as the static init process of a disposable EFI-booted guest.  A new
- * non-volatile EFI variable is written before each statfs() call.  A fresh
- * firmware query therefore returns a lower free-space value, while a denied
- * statfs() call returns only the previously cached value.
- */
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <inttypes.h>
-#include <stdarg.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/mount.h>
-#include <sys/reboot.h>
-#include <sys/stat.h>
-#include <sys/vfs.h>
-#include <time.h>
-#include <unistd.h>
-
-#define EFIVARS "/efivars"
-#define VARIABLE_GUID "12345678-1234-5678-9abc-def012345678"
-#define VARIABLE_DATA_SIZE 512
-#define VARIABLE_SAMPLES 12
-
-static void say(const char *format, ...)
-{
-	char buffer[1024];
-	va_list args;
-	int length;
-
-	va_start(args, format);
-	length = vsnprintf(buffer, sizeof(buffer), format, args);
-	va_end(args);
-	if (length < 0)
-		return;
-	if ((size_t)length >= sizeof(buffer))
-		length = sizeof(buffer) - 1;
-	(void)write(STDOUT_FILENO, buffer, (size_t)length);
-}
-
-static void mount_filesystem(const char *source, const char *target,
-			     const char *type)
-{
-	int result;
-
-	(void)mkdir(target, 0755);
-	errno = 0;
-	result = mount(source, target, type, 0, NULL);
-	say("POC_MOUNT type=%s rc=%d errno=%d\n",
-	    type, result, result < 0 ? errno : 0);
-}
-
-static int64_t elapsed_ms(const struct timespec *start)
-{
-	struct timespec now;
-	int64_t seconds, nanoseconds;
-
-	(void)clock_gettime(CLOCK_MONOTONIC, &now);
-	seconds = (int64_t)now.tv_sec - start->tv_sec;
-	nanoseconds = (int64_t)now.tv_nsec - start->tv_nsec;
-	return (seconds * 1000000000LL + nanoseconds) / 1000000LL;
-}
-
-static int create_variable(unsigned int index)
-{
-	char path[512];
-	unsigned char value[4 + VARIABLE_DATA_SIZE];
-	uint32_t attributes = 0x7; /* NV | BS | RT */
-	int fd;
-	size_t done = 0;
-	size_t total = sizeof(value);
-
-	snprintf(path, sizeof(path), EFIVARS "/StatfsProbe_%02u-" VARIABLE_GUID,
-		 index);
-	memcpy(value, &attributes, sizeof(attributes));
-	memset(value + sizeof(attributes), 'A' + index, VARIABLE_DATA_SIZE);
-	fd = open(path, O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
-	if (fd < 0)
-		return -errno;
-	while (done < total) {
-		ssize_t result = write(fd, value + done, total - done);
-
-		if (result < 0) {
-			int saved = errno;
-
-			if (saved == EINTR)
-				continue;
-			close(fd);
-			return -saved;
-		}
-		if (result == 0) {
-			close(fd);
-			return -EIO;
-		}
-		done += (size_t)result;
-	}
-	if (close(fd) < 0)
-		return -errno;
-	return 0;
-}
-
-static void power_off(void)
-{
-	sync();
-	(void)reboot(RB_POWER_OFF);
-	for (;;)
-		pause();
-}
-
-int main(void)
-{
-	struct timespec start;
-	struct statfs st;
-	uint64_t previous_free = 0;
-	unsigned int refreshed = 0, cached = 0, invalid = 0;
-	unsigned int post_burst = 0;
-	int64_t sample_ms;
-	int result;
-	unsigned int index;
-
-	setvbuf(stdout, NULL, _IONBF, 0);
-	say("POC_BEGIN reproducer=efivarfs-statfs\n");
-	mount_filesystem("proc", "/proc", "proc");
-	mount_filesystem("sysfs", "/sys", "sysfs");
-	mount_filesystem("efivarfs", EFIVARS, "efivarfs");
-	(void)clock_gettime(CLOCK_MONOTONIC, &start);
-
-	errno = 0;
-	result = statfs(EFIVARS, &st);
-	sample_ms = elapsed_ms(&start);
-	say("POC_SAMPLE index=00 ms=%" PRId64 " rc=%d errno=%d blocks=%" PRIu64
-	    " free=%" PRIu64 "\n",
-	    sample_ms, result, result < 0 ? errno : 0,
-	    result == 0 ? (uint64_t)st.f_blocks : 0,
-	    result == 0 ? (uint64_t)st.f_bfree : 0);
-	if (result < 0)
-		goto out;
-	previous_free = (uint64_t)st.f_bfree;
-
-	for (index = 1; index <= VARIABLE_SAMPLES; index++) {
-		int create_result = create_variable(index);
-
-		errno = 0;
-		result = statfs(EFIVARS, &st);
-		sample_ms = elapsed_ms(&start);
-		if (create_result == 0 && result == 0) {
-			if ((uint64_t)st.f_bfree < previous_free) {
-				refreshed++;
-				if (index >= 6)
-					post_burst++;
-				previous_free = (uint64_t)st.f_bfree;
-			} else if ((uint64_t)st.f_bfree == previous_free) {
-				cached++;
-			} else {
-				invalid++;
-			}
-		} else {
-			invalid++;
-		}
-		say("POC_SAMPLE index=%02u ms=%" PRId64 " create=%d rc=%d errno=%d "
-		    "blocks=%" PRIu64 " free=%" PRIu64 "\n",
-		    index, sample_ms, create_result, result,
-		    result < 0 ? errno : 0,
-		    result == 0 ? (uint64_t)st.f_blocks : 0,
-		    result == 0 ? (uint64_t)st.f_bfree : 0);
-		if (result < 0)
-			goto out;
-	}
-	sample_ms = elapsed_ms(&start);
-	say("POC_SUMMARY samples=%u refreshed=%u cached=%u invalid=%u "
-	    "post_burst_refreshed=%u elapsed_ms=%" PRId64 " within_window=%d\n",
-	    VARIABLE_SAMPLES, refreshed, cached, invalid, post_burst, sample_ms,
-	    sample_ms >= 0 && sample_ms < 2000);
-	if (invalid || sample_ms < 0 || sample_ms >= 2000)
-		say("POC_RESULT=INCONCLUSIVE\n");
-	else if (post_burst)
-		say("POC_RESULT=RATE_LIMIT_BYPASS_OBSERVED "
-		    "refreshed=%u post_burst=%u\n", refreshed, post_burst);
-	else if (refreshed == 4 && cached == 8)
-		say("POC_RESULT=RATE_LIMITED refreshed=%u cached=%u\n",
-		    refreshed, cached);
-	else
-		say("POC_RESULT=INCONCLUSIVE\n");
-
-out:
-	say("POC_END\n");
-	power_off();
-	return 0;
-}
