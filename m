@@ -1,64 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791844;
-	b=SqgxtZJkED6ajoTGInIY5gmT00P47BRc204Lii3IgdpNS0inS/ID+/aFFjA+e96tpGND
-	 zHi8crB1D/fKlVZ8fNdF6qKsrpJ2u4ueQ/XVVmY8u1RGG8fRnwpO8TEcJV3z3+CVWzMX1
-	 GnifDXORAe4qBLI/MFNvMyHCuMNHLVrzmCtjMuoDTl1N1Y0saAb2t2nEF+zwF2W1R83ty
-	 7TKTorXDB7OsXUl+InbdhIi6+cIuZJYohH8jenUFZURcrO2CmDx5ca3mqZ3M8Wj++kpnJ
-	 UnUMQQE6jd5Bwan6b7nGVT3j7iKqIbhixra4zScI70HHeGvdJdrU6ASY6n64femceVw==
+	t=1797791927;
+	b=GCChMBjxPuMlLNVZpWNeF/ZaiGrHNJmwyx3xWbpn14/NHttHaSGvdUjo4M7g8alleiyX
+	 T1xryeRDeXtppw760ZAe3OgUpWmNIqFU2GTzczkg22fuiCPoVHPa55kIvQt9dPkxKd7pP
+	 Rk0/lfTa0IMNAwyHvSOITr6hADj6Ey0MCBoLGPD5Oy3za8mGLs6TmrR/x1pZgwi3YYyus
+	 qmzZg9KvSLkKmbw6j/fTZj3ChbRd5i3sevH92NSYivxwqHqnkv8IPYvynuq0eXpoLR4N8
+	 nqypI/X4Dpx3tyn/D/trYwyG1MXlYwpYNGCu1ytYLhf/9fw1VDesTkKTLru2lNwERUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791844;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=2jM+DVpYEObhB48u2VHafjkaADE0yPsSPysip2bbi/4=;
-	b=s9I6mmwdii3+9ovQ+k98ugbCoJRwU7oLAPLF6HjbkGIUCNQqqWUL//stpi7dvrGSwlYE
-	 h9q9osWko671rKrrAxJcVLR8MXvPpzL8MN9rawMc8eVtFY0Hi2onGX7OBcg4uNj6BbVUY
-	 7sXrRsRiNV4Yr0LFy1fcCUOeow5S5aWVA57Un0qKWyO1eu87tivHckQlMwBEFhitgg5yF
-	 Qg/UpqGV8AARNe/NJq2pXRkEGPxCmB7SpWF9bTCipZFApZF7jMJCywvho6mPzGK/6ZupH
-	 wwBQzLu18ku6wy/EeqwSlyol5grG8o+WSZ1jOm5AuHtozxKzFQXt9HbYihN5Ms2ewcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791927;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wpdrMobUVa+NmrLVSa5m1y7MJU+17LSkdh3xuT/tdqs=;
+	b=Hk17+Cap7j9i5bt009SRcEg9ApTNyq69ihvNHxxANy2GhpmrRS/887qNvHP/iEWbDRuM
+	 fA5YBd40FKrGGuPHVctKPnAVWGheYI/EzWRrzg/JaBOdWG9Zk4BD33DN/kltsAvL3AHhj
+	 EVYSNE1L43qHX9bjZDQjnwOO4VG6NrOJ5ExEaiBS4kbOQl1z43Qi/inR+xMK4wDXEkqvf
+	 /u1FT/ep6YGTlPjbCocXzAAhvD8VDIMhCE+fIn3pg18s5zrSmq1o5vCttEua6yxw6aKPm
+	 sNcWCArFsJugu/k+kVPLTwsVZkBBIvS66ey4PSsY2c/TJTcTrt59tgDwuyWnS8CfI/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ph48+rvh;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F41A606A31A;
-	Sun, 20 Dec 2026 18:37:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F41A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DL/UVDiA";
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFF5606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEFF5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ph48+rvh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DL/UVDiA
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c56c646b924so280171966b.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:38:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=2jM+DVpYEObhB48u2VHafjkaADE0yPsSPy
-	sip2bbi/4=; b=Ph48+rvhLIYstWh+WUFBAFPJWJxQhkLJQnSx2LNRp8DmBmPkAh
-	tCHmKMFFBWCR4ubgWKJQA/UMAZV1Ep+nTe/WRbqfU6r4hYFiv7iR4rUviqvzGUWW
-	jkG+S6aJy/wXTkwMD80NfxO12hMXtoc2N4H+7TCmEI6zo38mPwFjbmjd0=
-Received: from jbt.. (unknown [59.66.222.18])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQAH3D9HIChrcsYHAA--.18438S3;
-	Mon, 21 Dec 2026 02:37:05 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1797791925; x=1798396725; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wpdrMobUVa+NmrLVSa5m1y7MJU+17LSkdh3xuT/tdqs=;
+        b=DL/UVDiAk5ik+GtxWLlhHFol0EfEbNVKqhwumxmxmpwbPYKgzRgfZYbH6OI1XHJbJ+
+         WW1TYBG1JqZJPmEaHKNjvXZVyNSPIynhKxYfmlcce5G+o62/rnUoM9P4EPDF23KFo/eh
+         hAIB6uC5IJOSFJ7Jt2VpnyM+GFyC/jY2h7TigQ7fgA0AS749vdB1/OQ+FKLBjWfLhKLB
+         YaC+nspAQ2+izedY+zxr5k4X8y09+Lw39RIuKOikfw1XpDA184tJ717kSh8maxxq8YDC
+         QPA5/R4QTTVKE2BlKBIQdFNSYNPL98Fp7jOkNykt+5QOiVzmgEk3DYdbpPKwSxxUWpmF
+         tEww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797791925; x=1798396725;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wpdrMobUVa+NmrLVSa5m1y7MJU+17LSkdh3xuT/tdqs=;
+        b=pjCUVTYFVVUy3qXI6yV2et0iy1zusIx9k7uYm96W3svmM0wf2cUWLACnnyi8m8wM/K
+         OjPpd/Md3r17FryCFXHA8aRGQCVXfzdyIX9pYPIN/h5YLmR0d2zXBBJGtjc+XMYipcQ5
+         RsUshHfUojXhLTi0XzSv1SFulMp/y50PTMftZwHHMrHLFXB5/++jdElazDuveqEQbfC4
+         eTwNqLU25xT8hXUA8Hcy1IRG6l5H+ltc80f92QU4AVyDlprYTWW13nHF/qU3B+jmo1mq
+         OW4y3DSRCethdZ+p2cZpNZaBaMd/KFpLaWzeLLvDF2ayzir5WuGKehhkshSHzqhLhMuM
+         oJEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdcLWRyWO7qB/M8PXQ5bBoD2OaxZ9alAXoUpdXG9rscplxoZWcb26KtaJBeKtBqIXASY40hILwL0L5VDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwHIhOyhQJNnxGdhLfNLr8N6ygxDBOLEv4+g42GosdZ6eygW9C
+	UbHpZQEUnYJ5LOZlchJH3YaJS/dFZHySeV8c9/5kqIag2DDj0KaYCPLW
+X-Gm-Gg: AZFdTZdpsy2QOW7KVWoCssEO97MD+paTgVme4XLdbg1UkaAGbyLNnmS9ir60cnujqG7
+	U0KsqShUkBCnX99XdBN1yrzUqfJNP/oRW9IAK8IePR6vQ1b3Q0AoLoi8oypUB65tcj0FsWg95QP
+	aan2/LDZT7Vb+l6t5xKiv8bpHYEzMO7tFuO20znhW0L5a0gsvkAY6M6R/hh8gER6kQ69WP+SwiC
+	G1r5jC+J95B/srK4PqaSCqkCS3q5q2bfJzxtjKiIfLvFRLOhovG9GgthX+Q/Y8mx+I1PdGK7NFB
+	ocu5/BAvmIRj2a8VVqhdtDsLY4b3RAKqTbbfGKQyo7I+QXHh/L1QGhMGul1eW7ibpSrast+1hFT
+	ZKErRbb1P05Q98ft3YVC8NJGluiN3Irg4hBzwHNeLufxfzE5ERcfhQPWwPY6EHpI+owLxu3lV23
+	n/zBjQsx+89G53uU0b+dRJFkG+Uc1GKDhHwwBxRNllfKMERnjNlwdYy/PO2MDmr7oyRnhv9R8uX
+	JDCoJzGDY7AVwtxO1d/8sDFd2ri0zdaVO8w5NjeerFmo7yofIgRW9Ls8g9FeAHNRukFY/CoqfB7
+	pF/rMtOUJI59YWODqK/o2qad9rCgjt41am8Wrcg5r828iBwhRBSuNC4USlAxzf48J+m+IVJYttq
+	GuSo12hC9ivpvwO+IQoWw7HE1gPDxSg==
+X-Received: by 2002:a17:907:7ba0:b0:c55:6192:70f4 with SMTP id a640c23a62f3a-c599c70c180mr277567466b.38.1797791925035;
+        Sun, 20 Dec 2026 10:38:45 -0800 (PST)
+Received: from desktop.home ([46.205.206.71])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a633975sm121052966b.54.2026.12.20.10.38.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 10:38:44 -0800 (PST)
+From: =?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: Harry Wentland <harry.wentland@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Rodrigo Siqueira <siqueira@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net 1/2] net/sched: sch_htb: avoid signed deficit underflow in htb_dequeue_tree()
-Date: Mon, 21 Dec 2026 02:36:53 +0800
-Message-ID: <20261220183654.419829-2-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220183654.419829-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261220183654.419829-1-jbt24@mails.tsinghua.edu.cn>
+	=?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
+Subject: [PATCH v4 0/2] drm/amd/display: HDMI FRL training fixes for a Samsung TV
+Date: Sun, 20 Dec 2026 19:38:41 +0100
+Message-ID: <20261220183843.344130-1-andrzej.piatyszek@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,111 +107,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQAH3D9HIChrcsYHAA--.18438S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr1fur48Aw18Wr4DAFy7Jrb_yoW5KFWrpF
-	yjyr98Kw4DtFWxZ3Z7K347JF45C3Z3A3W3CFyrJw1vv34q9w4Fqr1rK3yj9F17CFWkG3yY
-	qr1Yq3s3GF1jgaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUH014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxd
-	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
-	C7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5
-	MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JV
-	WxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7sRiw05UUUUUU==
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQQHDGsnAX-iJAABs7
 
-htb_dequeue_tree() first dequeues a packet on a leaf class's turn
-without checking the signed int cl->leaf.deficit[level], then subtracts
-qdisc_pkt_len(skb) from it. If the deficit is negative, it adds
-cl->quantum once and rotates to the next class. As a result, if packets
-larger than cl->quantum keep arriving, deficit drops monotonically until
-it underflows INT_MIN and wraps to a large positive value near INT_MAX.
+An RX 9070 XT mostly trains a Samsung QE65Q80T (2020) at 6 Gbps x 3,
+where 4K 120 Hz needs DSC. Windows on the same machine trains it at
+10 Gbps x 4.
 
-Even under the default HTB configuration, a low-rate class gets the
-minimum auto-derived quantum of 1000 bytes, which is smaller than
-standard 1500-byte MTU or GSO packets. The deficit is also never reset
-when a class goes idle. Once wrapped, the class stops rotating and
-starves same-priority siblings for ~2 GiB of traffic.
+Patch 1 makes LTS:3 program the TxFFE level that the sink requests, as
+hdmi_frl_poll_status_flag() already does.
 
-Perform the deficit update in s64 and bound the result from below at
-INT_MIN before storing it back into cl->leaf.deficit[level]. This
-prevents the 32-bit counter from underflowing and wrapping positive.
+Patch 2 handles the TV's slow wake-up. The TV raises HPD seconds before
+it answers link training, and since c953b39f9487 every hotplug runs the
+destructive link verification, which lowers the rate after each timeout.
+For this TV, the hotplug handler checks the link again every second, for
+up to 15 s (3 s at boot), until it trains at the advertised rate. I
+based the wait on the existing quirk for the Gigabyte GBT 0x3215, which
+sleeps 10 s in the same handler. hdmi_hpd_debounce_delay_ms can't
+replace it: the TV answered up to 8.2 s after dropping HPD.
 
-Found by a formal verification tool under development and reproduced in
-a QEMU/KVM guest without kernel changes or error injection:
+Other sinks may have the same problem (#5709, #5749, #5780 and #6161 on
+gitlab.freedesktop.org/drm/amd), but patch 2 limits the wait to the TV
+it was tested on.
 
-  ip netns add t
-  ip -n t link add d0 type dummy
-  ip -n t link set d0 mtu 65535 up
-  ip -n t addr add 10.77.0.1/24 dev d0
-  tc -n t qdisc add dev d0 root handle 1: htb
-  tc -n t class add dev d0 parent 1: classid 1:1 htb rate 1000gbit \
-    ceil 1000gbit
-  tc -n t class add dev d0 parent 1:1 classid 1:2 htb rate 1kbit \
-    ceil 1000gbit
-  tc -n t class add dev d0 parent 1:1 classid 1:3 htb rate 1kbit \
-    ceil 1000gbit quantum 200000
-  tc -n t filter add dev d0 parent 1: protocol ip u32 \
-    match ip dst 10.77.0.2 flowid 1:2
-  tc -n t filter add dev d0 parent 1: protocol ip u32 \
-    match ip dst 10.77.0.3 flowid 1:3
-  ip netns exec t ping -q -l 35000 -c 35000 -w 2 -s 64000 10.77.0.2
-  tc -n t class change dev d0 parent 1: classid 1:1 htb \
-    rate 500kbit ceil 500kbit burst 1600 cburst 1600
-  ip netns exec t ping -q -f -w 1 -s 1000 10.77.0.2 &
-  ip netns exec t ping -q -f -w 1 -s 1000 10.77.0.3 &
-  wait
-  tc -n t -s -d class show dev d0
-  ip netns del t
+Tested on 7.3 with a backport on 20 December: all 12 link-ups reached
+10 Gbps x 4, and 4 TV wake-ups needed the wait, for up to 8.8 s. The
+series builds with W=1 on amd-staging-drm-next, and the amdgpu_dm KUnit
+tests pass.
 
-After the 35000 large ICMP packets pass through class 1:2, both leaves
-contend for borrowed bandwidth from class 1:1. Before the fix, class
-1:2 takes all borrowed packets and sibling 1:3 sends none despite its
-larger quantum. After the fix, sibling 1:3 takes most of the borrowed
-packets. The fix was also verified with local tdc tests along with the
-existing tdc htb selftests.
+Changes in v4 (patch 2):
+- A suspend, a GPU reset or a shutdown ends the wait without a connector
+  update, which could commit while a reset holds dc_lock.
+- A failed check doesn't end the wait while the sink stays connected.
+- pm_runtime_get_if_active(), a shutdown check before the SCDC read, and
+  KUnit fixes for CONFIG_PM=n and slow machines.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
-AI tools assisted with the reproducer, local tdc tests, and English
-changelog; I reviewed the fix and verified the reproducer above.
+Changes in v3 (patch 2): the wait decides under the caller's dc_lock,
+takes dc_lock only with mutex_trylock(), holds a runtime PM reference,
+and waits only once on a cable that can't carry the advertised rate.
 
- net/sched/sch_htb.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Changes in v2: dropped v1 patch 2, and replaced v1 patch 3 with patch 2.
 
-diff --git a/net/sched/sch_htb.c b/net/sched/sch_htb.c
-index 1ba67b121d..1fc69e5ab1 100644
---- a/net/sched/sch_htb.c
-+++ b/net/sched/sch_htb.c
-@@ -925,13 +925,16 @@ static struct sk_buff *htb_dequeue_tree(struct htb_sched *q, const int prio,
- 	} while (cl != start);
- 
- 	if (likely(skb != NULL)) {
-+		s64 deficit;
-+
- 		bstats_update(&cl->bstats, skb);
--		cl->leaf.deficit[level] -= qdisc_pkt_len(skb);
--		if (cl->leaf.deficit[level] < 0) {
--			cl->leaf.deficit[level] += cl->quantum;
-+		deficit = (s64)cl->leaf.deficit[level] - qdisc_pkt_len(skb);
-+		if (deficit < 0) {
-+			deficit = max_t(s64, deficit + cl->quantum, INT_MIN);
- 			htb_next_rb_node(level ? &cl->parent->inner.clprio[prio].ptr :
- 						 &q->hlevel[0].hprio[prio].ptr);
- 		}
-+		cl->leaf.deficit[level] = deficit;
- 		/* this used to be after charge_class but this constelation
- 		 * gives us slightly better performance
- 		 */
+v3: https://lore.kernel.org/r/20261219175604.404346-1-andrzej.piatyszek@gmail.com
+v2: https://lore.kernel.org/r/20261217193842.1626986-1-andrzej.piatyszek@gmail.com
+v1: https://lore.kernel.org/r/20261110130956.160024-1-andrzej.piatyszek@gmail.com
+
+Andrzej Piątyszek (2):
+  drm/amd/display: Apply requested TxFFE level right away in FRL
+    training
+  drm/amd/display: Check the FRL link again while a Samsung TV wakes up
+
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 208 +++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  12 +
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  11 +
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c |   4 +
+ .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  |  21 +
+ .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 511 ++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dc_types.h     |   1 +
+ .../display/dc/link/protocols/link_hdmi_frl.c |  30 +-
+ 8 files changed, 778 insertions(+), 20 deletions(-)
+
+
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
 -- 
-2.43.0
+2.56.1
 
