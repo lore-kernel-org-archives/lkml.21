@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774586;
-	b=K3x9EFLcusa0QJ1WOEcW0qeLy5KoJvXliB6b03sNMuOX5O2Vk4wIyTqIiwOcxq2YB7oJ
-	 djE895T25x5ZKwq0pGQy2RbxwxKLBiICPe0p85rOfGkZspjJH/D9OSVmseANfKk4tre87
-	 3wXpaBOiRYR1u2oksCpnrFqsx/qt8BM44DY/nCEx/BtaKAVPOhT250szZxoT2DSvY4KZy
-	 OPqiOmx6LVO0hMMcjjsUlSRZtHYaJZhmQmrprmW47tBso+06sh1CSAazB4b5GOR2amKZL
-	 +CbvZNCGJbbwoSbyl89IDvswA9FgS5zRKtq3hLUkqRY7YBDzSS47uWTWU4Zyu/F6TVw==
+	t=1797774694;
+	b=bD6Dr9hVXoJ1eI4jZCXRlH/c9MpfaM9SkBeSKt3QxWSZxjs3OICHlUk0uLZDsRtVzSTS
+	 /5K+BUQ7MRXq54xzwT08xhLJP/HNIWnfRISlhl99dS1Rs6m9mcvWimyEXFqYXI5OxA59G
+	 u7qkdzAZd67ahLJ9K+9zwoWZ123X3lZbf18VF72xnRHbGz1p8zmw0G58q0wzDkcN5G1Yo
+	 aUTMmZ+Kx0hjN2PfycmMNv7eI0IlhHMgek33WAGQFQRrCDEblSCnuh0gqPxlcPwmRJQBq
+	 wY4z5sywVYkejO11XmwxNljJ6V6VqFpZgkmvjH4ph6bBMhhlDLXoLsYhL6LX20JjYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774586;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Qqs2T5Rvd256/5zFV/vLVZKHhGGAzd6wUganz6s12YU=;
-	b=xQH25o29GnFKwBAOXm4l22+uDR21JWY+rUr5ErPHHfr4Gc72Yx75/eeS263ibAgkE/P8
-	 UZSgoz4R4BhJ88hsVt6nZ4BfQRNTUm7bLk3EKJOVVwmMMpLdtuQ3CH9fYkVEvJ760ivpi
-	 r74UB7z5VIbtGJrti224M9gp3hNgxBMAUyDqTFJKhwtT0D7JBH77ByCQ3hc5KRDISYuFv
-	 wZdJoGGe7drY4hQkuGbZVX9U/hJHYEBU7npGXvfr9/TAVfC+2wq84i2/cmuYDVSi6tBCc
-	 lvwsGs2UxdCi1D1nDN1oDf15pe6XzMN6H9icXdFWJeiiAnXqm1g2Z8k/yGFyXkMDvYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774694;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=870gqROFmNfjO9mpsfivBCgjEntzy2gi11XqaMl9d7s=;
+	b=zaS0XCRi3lwBqOivZxdaJtSw4YnLn2rOOGv6CfYd7vtX79Zg5OAdB6Sg33TRwklcBGte
+	 goV6mOTsjiSMxdTGnAYIMXeDYfkteQb/yv+cCrUVQHSdgXkADyCrte01ZQZPIMLk8hsXL
+	 UTXWPKnMzAurffm18Li7F38s0/yrNWcTaBWAVN2EXgZ1yY8FED+5CRf5EdvUcdt0YvxfA
+	 CDXFD21LbrMo5gXn+sRGEJ7Bsr8QYK9N6LzjnKJho0VylJId5L7dkv0uvQnovft6CX/4Z
+	 P/3USQiZb9173rB9Dth5gnsm2XOlf45LDY8GTFrC6VNOVjbIR9lhMH+axrJiehr5+vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaIr4PTQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpVlglno;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24647606A31A;
-	Sun, 20 Dec 2026 13:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08419606A31A;
+	Sun, 20 Dec 2026 13:51:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaIr4PTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44FE41F000D9;
-	Sun, 20 Dec 2026 13:49:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpVlglno
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2931F000D9;
+	Sun, 20 Dec 2026 13:51:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774586;
-	bh=Qqs2T5Rvd256/5zFV/vLVZKHhGGAzd6wUganz6s12YU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jaIr4PTQbGpOqqKIiPxksuDYQZni4MCYy/4RGQZnVbR6adiwrowTeublgROCZXIjt
-	 v1Wws0lKx28JJb6utTQy+P4NphaOpuVQ0m9fjtb74Sez2g5Ih1NHYeTDa+8xyRKuLB
-	 nDEJHMNTVivW66tBbMHfnNtYcGUqAqJ3uLyFmq1aRp4EcIU+MfPHMLlNtrrrJOti30
-	 ZNjTRW6JvinZROcNglf8aWVOZEvqTMA4lpMcfE1jnii1XfA35XIBj3UuMXwpU/P4b6
-	 MThv6n5hsMFlWUQlkoEBgC5/3GYuOUwZXGVdpBlvqAl8yccYNabwaAvXAPdPD+vLLT
-	 ALpQUza0e/n8Q==
-From: Leon Romanovsky <leon@kernel.org>
-To: jgg@ziepe.ca, Abhijit Gangurde <abhijit.gangurde@amd.com>
-Cc: allen.hubbe@amd.com, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261218114900.3835251-1-abhijit.gangurde@amd.com>
-References: <20261218114900.3835251-1-abhijit.gangurde@amd.com>
-Subject: Re: [PATCH for-next v1 1/4] RDMA/ionic: Destroy admin CQ before
- freeing its adminq
-Message-Id: <179777458126.76146.10281676403130202387.b4-ty@b4>
-Date: Sun, 20 Dec 2026 15:49:41 +0200
+	s=k20260515; t=1797774693;
+	bh=870gqROFmNfjO9mpsfivBCgjEntzy2gi11XqaMl9d7s=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TpVlglnoewsXHK2VKFjLOsqUS2USw2NPMyiFnd7XBO/RKMxYT6r9rNNjn7BLesMpK
+	 mtM+AYDAqtARg/QSbdZbBYW6kOnH3ip67wzz3GVIMCVn+onTJNDr45UKZsZqNj5KuI
+	 QOQSDanBIoWIANUEpFXECaubYWZFlMkRmQuGqchFbP1augXTOge5CRi3auscb64Ie4
+	 PH0nn/uouLLlIwflU92bOTvPG5elXmzXowDfOwgckMqvMQyKqxUkQJXgIrg6bWGcQQ
+	 FPKlyicAqz/a/6qZ+6nF4zFtlllL8061EqtW70I9833YnOPOs9bor5ZV7ITlVlCNmi
+	 UUx9n4j9d+NIg==
+Date: Sun, 20 Dec 2026 13:51:23 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Viral Patel <viral8854@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Dixit Parmar <dixitparmar19@gmail.com>, Victor
+ Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Andy Shevchenko
+ <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v4 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
+ driver
+Message-ID: <20261220135123.726da2e0@jic23-hlaptop>
+In-Reply-To: <20261220-tle493d-v4-2-c46c96b0d14d@gmail.com>
+References: <20261220-tle493d-v4-0-c46c96b0d14d@gmail.com>
+	<20261220-tle493d-v4-2-c46c96b0d14d@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,37 +66,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
 
+On Sun, 20 Dec 2026 10:35:40 +0530
+Viral Patel <viral8854@gmail.com> wrote:
 
-On Fri, 18 Dec 2026 17:18:57 +0530, Abhijit Gangurde wrote:
-> ionic_destroy_rdma_admin() frees each adminq and only then destroys its
-> completion queue. The admin CQ uses the adminq as its handler context,
-> and it stays in cq_tbl until ionic_pre_destroy_cq_cmd() erases it. The
-> EQs and their interrupts are torn down after all the adminqs, so they
-> are still live in between.
+> Add a driver for a 3-axis Hall effect magnetometer with 12-bit
+> resolution and a built-in temperature sensor. Communication is via I2C.
 > 
-> An EQ event for the admin CQ in that window reaches ionic_cq_event(),
-> which finds the CQ and calls ionic_rdma_admincq_comp() or
-> ionic_rdma_admincq_event() with the freed adminq. The reference taken
-> on the CQ keeps only the CQ alive, not the adminq.
+> The driver runs the sensor in master-controlled mode. As /INT is
+> combined with the SCL pin, the interrupt and clock stretching are
+> turned off.
 > 
-> [...]
+> Communication uses raw I2C transfers rather than regmap. Once the PR
+> bit has been set, a plain read always begins at register 0x00, and the
+> register address byte of a write also carries trigger bits.
+> 
+> Channel data can be read through sysfs and through a triggered buffer.
+> 
+> Datasheet: https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle493d-w2b6-datasheet-en.pdf
+> Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-usermanual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Viral Patel <viral8854@gmail.com>
+> ---
+>  MAINTAINERS                        |   6 +
+>  drivers/iio/magnetometer/Kconfig   |  13 +
+>  drivers/iio/magnetometer/Makefile  |   1 +
+>  drivers/iio/magnetometer/tle493d.c | 584 +++++++++++++++++++++++++++++++++++++
+>  4 files changed, 604 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 857422d8fd65..10f6ba6d1b3a 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -13148,6 +13148,12 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/sound/infineon,peb2466.yaml
+>  F:	sound/soc/codecs/peb2466.c
+>  
+> +INFINEON TLE493D-W2B6 DRIVER
+> +M:	Viral Patel <viral8854@gmail.com>
+> +L:	linux-iio@vger.kernel.org
+I dropped this.  Your patch series cross with me apply a change that ripped out
+all driver specific list references on the basis that the top level catch all entry
+for IIO provides that.
 
-Applied, thanks!
+> +S:	Maintained
+> +F:	drivers/iio/magnetometer/tle493d.c
 
-[1/4] RDMA/ionic: Destroy admin CQ before freeing its adminq
-      https://git.kernel.org/rdma/rdma/c/d3399571f4d636
-[2/4] RDMA/ionic: Wait for in-progress reset when killing admin
-      https://git.kernel.org/rdma/rdma/c/b4bdd494dd8753
-[3/4] RDMA/ionic: Unlink flushed QPs and CQs before dropping the reference
-      https://git.kernel.org/rdma/rdma/c/70a855319a1abe
-[4/4] RDMA/ionic: Cancel the EQ work instead of flushing it
-      https://git.kernel.org/rdma/rdma/c/44b594ebb2d78b
+Applied. If it turns out my quick datahsheet cheek on the voltage thing or
+any of the other sashiko reports (all valid but so far things we have decided not
+to cover) require fixing before this goes upstream we can do those as follow on
+patches.
 
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
-
+Jonathan
