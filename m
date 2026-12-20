@@ -1,65 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779515;
-	b=n4Tv0IfF00AWWqZ0DpD1gt5WWzHS7pxtU8pV6vxMf13yY5ghSraR5SePetG7WCGPRaW/
-	 cYx08QCS9Nq1euQdvwKc5LG/EDc72aFkpGKwCZSQ81ozivHa1ht9R88AdoE4Hm7kXDEEC
-	 0VV3oNqfFw6++5rFWHl5mfgsu/JbxuJjQ5wT1ft+20ga3cR0Zab/4I6hvxdKQAw6l4l6l
-	 WvNCkTAFCUXp3FLD4kWCN6LdrLGe6WX9JnGSQCuL8R1w6S09ILBCxMM1vfXSeoqC3S06J
-	 6T8XmdyM6oWYn3nbmsAo/OfCkpC9qOLwcOvVIXmN4Si8AhqOs3MrAxE2Hg9ItDx+GFQ==
+	t=1797779544;
+	b=IB/rejCBBri1rsYPqvMncxbhbZ2SCjYIHpesiiOjGUzDjU3DH1WAKf511Zd4VH8hk1kA
+	 kcPrLSSAPexPGmOYSVi73E8wlMFO1aL0Ud6l3JuMIGDGVcO8cykGpnNVf4I5goW351z6L
+	 eGlmG3b9MSA74AxxFd3eO5L8gfbnuWyeICt50b7O1DUOzC5WlqG61Otghkq9NH2CWoLbA
+	 G0OHvZxC2p3cdEB3RGCsidRcSaAw8IOXu76r0Mq8JxzXby/KqcPWlTKERD9m1Mn+F9jGh
+	 8M8Ev2XC7aYzOHghSKoLU6fiGlhDsOPVXtMdXCYf3WjWM1+YNLaz1Y9fWLRhrpkkR6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779515;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LwCKu9CjKoO0+arvAuRhk6Ueds2rosRoBNRnprfKyUg=;
-	b=DhiSIMBoeUhPFc+o92Zj6wWK8kIcrS1h5JiTSpjHkB0JO+Hq36ONCJHJs29QftmqaS0k
-	 +hD5uVFN0Ybd1k8TAaPX7hF/wz6DKAg/3FdZBb+d33Dd4VXCPtQ89tCbZPZ3azKqqE14n
-	 uqJ4EYwVcoJae6PO1hsxc07vD5vOGk7CgKBWdHGKgC1OBWvgvCQ06qIe3QWLtUru6kZzK
-	 atHdp7AZujhLacHPDZhz+NhOqGKy77BvBYCYBaeK73Ts0h0SMMOxouz7JU3/KaJ6PsWvy
-	 vgmZAVQPmVRLEEI8rTMU/kI3b/8q5vjqFmu6tdHvQQ5eV7j8QrEVGclrfGx25WyZJPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779544;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=L2dBzxCJT2h/J1hiSOjH7FCODPrWPMAcZQt+5kj3IqM=;
+	b=2hlNEWcVldzULFg0ZldgJeDqbv881sLYm2N505Hz9miXLYyHPK9eBjO6tWfRcvDxlAkW
+	 NwkguzvabgdRl2yUIRdjkBqdAm8u4v9zUZTP5EFUKg0jR84ubcx3XX9HCaSoUZEZB42ml
+	 BxsIXrRDtZNOFJIby3VWUmBOfwG+TnJeN3Xje833jVq0d7fqhKm3MXgBvwlG+04BwzMbD
+	 JqIuVISgrqely479Vh2C85FhdCu5RvEDkgh0w3j+cBEuxLZpxsMnQ9qTGNYaTuGVTgtRf
+	 iMsbIkHfHJ4RwTwCbWLmRCxi6IL1zQcXTZtYpRK8EtMAtzphnlI87Hn25w4yJIg7oiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/4kjAA2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy5XV2uS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7514606A31A;
-	Sun, 20 Dec 2026 15:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF40606A31A;
+	Sun, 20 Dec 2026 15:12:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/4kjAA2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7AB1F000D9;
-	Sun, 20 Dec 2026 15:11:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy5XV2uS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749311F000D9;
+	Sun, 20 Dec 2026 15:12:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779515;
-	bh=LwCKu9CjKoO0+arvAuRhk6Ueds2rosRoBNRnprfKyUg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=G/4kjAA2p+o3Opa+soTor3IJ6q1a1fVngUXxFcayJ4F8a9ykz7V2ujPHtRfupPAM0
-	 lClz8iMqcn3xss7n251pW70T1IF/Kb9BJg7M7lPncdDrs/O8/XyFLd4azYwvV823FD
-	 PEUbDeticIThuH9TntK1Q+aR2r+7FbyZJqFAjVsG4lTeuIieCM0MAmHDgcn1FIq1fU
-	 LXT9KfarlswYyMphivpDI7BtCGygVfYcSA8+2okc+78zE4IlNmY/exbbfV8pQ4Qtwu
-	 +hLWtFoeOqyGPD791RYpgvx+0K0jb5vXGyUaI47Xn8rJy67B1apUj444UApCtWqIG+
-	 A5w1qMRacaqvg==
-Date: Sun, 20 Dec 2026 15:11:44 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Cc: rva333@protonmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
- <angelogioacchino.delregno@collabora.com>, Zhiyong Tao
- <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- Ben Grisdale <bengris32@protonmail.ch>
-Subject: Re: [PATCH 1/4] dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add
- support for calibration
-Message-ID: <20261220151144.64c99dd0@jic23-hlaptop>
-In-Reply-To: <20261219-6768-adc-v1-1-6f05e5eb6d37@protonmail.com>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-	<20261219-6768-adc-v1-1-6f05e5eb6d37@protonmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797779544;
+	bh=L2dBzxCJT2h/J1hiSOjH7FCODPrWPMAcZQt+5kj3IqM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Wy5XV2uShzbB3qN+sdzu3F4DSnnAwWYTPrM3e57JoP00SrOW9w1mn8AkdU2vuOX6e
+	 Z1vOmAyB3BD2MrQmD0iv3TJFXsdy8zDD9TpWxY0bf/yV2XFFgsTtgkqZwkmAzC03IJ
+	 H2yQk9IdBn9USa3S11cQcYfNvdu037xdJgCq+0vXz2rtlnRF8SKGljIPhB2A4mJDXN
+	 3KsAAiai95/HxJTKmc2NcWIaG1qiK21TrDsGOVjX6ZPNUy3WB2ZK7R/r/wNqZzbmo3
+	 qAiEAJknhCm/fGjqhYrnQfqwIJGiOjlMAWGwZfB1osXBjrooFkHR7oOE4RoMUuFS9K
+	 w74cKUcBiMOBQ==
+Message-ID: <e7af9d05-25bc-42c5-acfc-115259d36e69@kernel.org>
+Date: Sun, 20 Dec 2026 09:12:21 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,63 +51,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq/amd-pstate: Add EPP tuning value for 0x1a/0xdc
+Content-Language: en-US
+To: Vishal Badole <Vishal.Badole@amd.com>
+Cc: Jagadish.Hadimani@amd.com, Rajesh1.Kumar@amd.com, ray.huang@amd.com,
+ rafael@kernel.org, viresh.kumar@linaro.org, perry.yuan@amd.com,
+ kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261219033537.2821602-1-Vishal.Badole@amd.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261219033537.2821602-1-Vishal.Badole@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 17:04:57 +0200
-Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wrote:
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
+
+On 12/18/26 21:35, Vishal Badole wrote:
+> SoC 0x1A/0xDC needs different tuning values than other Zen 6 SoC.
 > 
-> Document nvmem-cells property that provides calibration data on SoCs
-> compatible with the mt6765 auxadc.
+> Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
 
-If you end up doing a v2 for other reasons, mention the move of
-additionalProperties to expected location just before examples.
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
 
-> 
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> [rva333: drop nvmem-cell-names, add nvmem-cells bounds, reword commit]
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+I'll add this to bleeding-edge and it will be 7.6-rc1 material.
+
 > ---
->  .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml       | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
+>   drivers/cpufreq/amd-pstate.c | 16 ++++++++++++++++
+>   1 file changed, 16 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-> index 750e1e837fb8..7ca7a8cdce51 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-> @@ -60,7 +60,10 @@ properties:
->    "#io-channel-cells":
->      const: 1
->  
-> -additionalProperties: false
-> +  nvmem-cells:
-> +    maxItems: 1
-> +    description:
-> +      Phandle to the NVMEM cell containing the AUXADC calibration data.
->  
->  required:
->    - compatible
-> @@ -69,6 +72,19 @@ required:
->    - clock-names
->    - "#io-channel-cells"
->  
-> +allOf:
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              const: mediatek,mt6765-auxadc
-> +    then:
-> +      properties:
-> +        nvmem-cells: false
+> diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+> index 230eeb44958c..acc8419c641c 100644
+> --- a/drivers/cpufreq/amd-pstate.c
+> +++ b/drivers/cpufreq/amd-pstate.c
+> @@ -227,11 +227,27 @@ static const struct amd_pstate_epp_soc epp_soc_zen6_client __initconst = {
+>   	},
+>   };
+>   
+> +static const struct amd_pstate_epp_soc epp_soc_zen6_dc __initconst = {
+> +	.efficiency_core  = {
+> +				.performance = 64,
+> +				.balance_performance = 64,
+> +				.balance_power = 64,
+> +				.power = 115
+> +	},
+> +	.low_power_core  = {
+> +				.performance = 64,
+> +				.balance_performance = 64,
+> +				.balance_power = 115,
+> +				.power = 115,
+> +	},
+> +};
 > +
-> +additionalProperties: false
-> +
->  examples:
->    - |
->      #include <dt-bindings/clock/mt8183-clk.h>
-> 
+>   static const struct x86_cpu_id amd_pstate_epp_soc_ids[] __initconst = {
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x80, &epp_soc_zen6_client),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x81, &epp_soc_zen6_client),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x84, &epp_soc_zen6_client),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x85, &epp_soc_zen6_client),
+> +	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xdc, &epp_soc_zen6_dc),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xe0, &epp_soc_zen6_client),
+>   	{}
+>   };
 
