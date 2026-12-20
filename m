@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781663;
-	b=I3RbG81Cs2C5g7laDIsxnOEuqYyPmaGlntsV8SojYlACS1DSg/fqw+RmvLJ4Wr9gMacZ
-	 TCxvd9MSAmTpCBu+HmmhsmTtSk6vkcTbBF//+aKpJLjBUz9O1Yxf834N2hGCJ70gaYYFU
-	 ATh/CUyfSzmx0w8FOCtDPL0zZhNoV0qkqWuEgj9FQtzjwHUsh1g82asHXJyEiPTmDSkl0
-	 fG9+epHm9Nmho+RGqq06pv5Pluyct+LOr5Dv1M6RnibMcQnLh8qM4HFFZiANby/leX76q
-	 j+vPhMSOKjWOk7e0p7DKzcdVevehHlommfQwbkw02E+dAUgRSTMR/dPne9qkFgtbcXA==
+	t=1797781684;
+	b=LZ4dGS8xCgIBUWnSw8xUfLZt6O6iGbewOJTSAccauPfVglBD+4ifpe1rwZa4znKHIfSp
+	 u2KcbDxZsDUvZkE/o2RgPd3pQQ3Vhx/jHAGGxDEoDfKZxw5dqAGFRui3mimQ8Rc8rzzs6
+	 D/WQudwG3ShaBAuSTdQUqzFgTAJ/mUJ1bgn1IRFdm9gnEsKknHNM4Zy45B1Xn7L4MWZEk
+	 hQpj/6vJcszq9DPkbQKB/ewY5S5lVFhK+qpZmaUn9foxQGBidFoCpjE0Bzf1rxMn+rbhd
+	 ijuZ3MUf726yAUAjEG4yCcDz5Aty/wkTKQvt5wKCefOCceL4yLpCmZWQvui5df8yruQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781684;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Lwe/E9wfOAqXZzzlfjbii0d34mHtm1vjhBuA+I0uRxM=;
-	b=Hgmz8eWSbJGj9QGXeIppHZgxc2oNU5X+j9ynfOvrFcHiwiZUA7nElBUvRMKGjbkMS69r
-	 0njIOXoKdfXYG0RYLXhQ2zcxonsS9zVDRHIFhX03mNnXIwa2lf5NmZNc5t3yw/5OqxDTw
-	 +VM02fZ4GBRww0EGqp2TOMYeXh3op57rDFpiKy1ttfuGkQzwYFFwjRLanofvlt6X2fC2o
-	 a7MqhNJC20dGZ3SoEsMD8PfiQLMRLMG0S6GDMNYs4l45rwo8vW9XqEKgh6CtpSdhiSSpi
-	 5Fe/oSqzBMOa7Z6PaOKVCydMs71rXFif6ZAWqzhKJQaMLIIByfhqWrKJTOXM4ZM5Qqg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AdPXafZAcSJntwZqBZ1808i7Ks+J60wphkbMCAxY4dQ=;
+	b=UP7QLw2EPrTgU+4lBevXJNQ+jupE+DM7DcwUpuV2sVoFpGNXMsoYK5Wo/0QQkI013713
+	 18N9op5kAST1GoJXbb2fBfX0cs5f+5BkBlW32n6x7bvJHa4m3mn7Rex+61UViQ7+79hLr
+	 mrSrR7yFfQ+VggPsL7zL30JP7wCQFtDNWQRvisKYSZuykpXkWX/51rG+uG1dZJ7SXha0G
+	 rRTzmPFtMpgIJzsFwrYWVcRuY/lxPp7NruU1JggsgEiYnrT/noUUoElotOopyx2lx4lCQ
+	 /7IxiEwj7MuI7A2JjQUuw/InqgpeZr+LG8PQLOmu4Nvq+ACkTtpRhOQdIyXlsphZShQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdIWdDIm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqioUJpf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74210606A31A;
-	Sun, 20 Dec 2026 15:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7626D606A31A;
+	Sun, 20 Dec 2026 15:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdIWdDIm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B0401F000D9;
-	Sun, 20 Dec 2026 15:47:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781663;
-	bh=Lwe/E9wfOAqXZzzlfjbii0d34mHtm1vjhBuA+I0uRxM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gdIWdDImgoKkaCT0Nw3bCPlslE/EPBJo2A+FLjVg5gNXNW/WjcoDqBh0kGHOjdEVp
-	 BjEzZJp3y9v9htAk6c71SMLFLu6wfCJgNTMcIQ+ALjUIBwVj6xSXmmvEB8mlR29ldb
-	 GCbp1vaUN/YCT/4UX3SqQUstMc/sSfDeMFYdr1hGvm2uofoTPK4xI7KzhPOtXPDqJ+
-	 Y9IHBoS+cQ6ackS2xlrxYkVFQoOy3rTCLgwCsb5wa4/w533k6qD8F5x2aQjLEaG2Gx
-	 /cBDrzROn4p9p7V15rgkUz3ZVY9kQSg2tEvSCFCi+roe4++cEWzxZhuBpKeRZo2l8x
-	 ungj5CjmF0U3Q==
-Date: Sun, 20 Dec 2026 15:47:31 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 08/21] iio: adc: ad4170-4: Fix filter_fs adjustment
- on filter type change
-Message-ID: <20261220154731.17921d17@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-8-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-8-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqioUJpf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54851F000D9;
+	Sun, 20 Dec 2026 15:48:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797781684;
+	bh=AdPXafZAcSJntwZqBZ1808i7Ks+J60wphkbMCAxY4dQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YqioUJpfZlLS6rKOVnE6tZN3HvIIZYa65LCM+n7ifSd5ogI2mlM99OXpFCO6zFhrb
+	 +crBq5aYNNzfHkKb6SZSpgxtlM+BbjZj6QHXd8WvWb2QQtLnzpoySuX02jQnO5yrVj
+	 Jzmc7NJG5MBEo0F5qjIkOPEc4tLGgrjIcWGl6VJI=
+Date: Sun, 20 Dec 2026 16:47:16 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Athanasius <link@miggy.org>
+Cc: linux-kernel <linux-kernel@vger.kernel.org>, stable@vger.kernel.org,
+	Eric Dumazet <edumazet@google.com>
+Subject: Re: 6.18.69 - ICMP ping often not working
+Message-ID: <2026122049-raven-hurling-c660@gregkh>
+References: <ayfMlkuF8_AEwBTu@fysh.org>
+ <ayfTFa3GoLvawX9Q@fysh.org>
+ <ayfmTFw25UJr8kmh@fysh.org>
+ <2026122023-backward-repent-c736@gregkh>
+ <ayf0z1B098KjhKep@fysh.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,63 +57,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayf0z1B098KjhKep@fysh.org>
 
-On Fri, 18 Dec 2026 16:10:28 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
-
-> Each digital filter has its own FILTER_FS range, so filter_fs has to be
-> brought back into range when the filter type changes.
-> ad4170_set_filter_type() means to clamp filter_fs but passes val, the
-> requested filter type, to clamp(). Filter type values are 0 to 2, below
-> both minimums, so the clamp always returns the minimum and writing
-> filter_type discards the configured sampling frequency, setting it to
-> 500 kSPS or 125 kSPS on AD4170-4.
+On Sun, Dec 20, 2026 at 03:31:27PM +0000, Athanasius wrote:
+> On Sun, Dec 20, 2026 at 04:25:58PM +0100, Greg KH wrote:
+> > On Sun, Dec 20, 2026 at 02:29:32PM +0000, Athanasius wrote:
+> > > On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
+> > > > On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
+> > > > >   I'm not currently subscribed to either list, so please CC.
+> > > > > 
+> > > > >   I rebooted a KVM host and its guests to 6.18.69 this morning.
+> > > > > 
+> > > > >   icinga2, running in one of the guests started complaining it couldn't
+> > > > > ping various hosts, both remote and local.   Initially this appeared to
+> > > > > only affect ICMPv6, but then IPv4 as also affected.
+> > > > 
+> > > >   Initial testing with 6.18.68 shows the problem is not present.
+> > > 
+> > >   Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
+> > > 
+> > >   NB: Sometimes I got a *single* icmpv6 reply come through at the start
+> > > of a ping then nothing more.  Also, the VM I used to quickly smoke test
+> > > each bisection (because it's none user facing) occasionally couldn't
+> > > ping an RFC 1918 IPv4 address *on itself*.
+> > > 
+> > >   I'm going to run up a modified 6.18.69 without the above patch now to
+> > > double-check.
+> > 
+> > If you could verify that a revert of this fixes the issue, please let us
+> > know.
+> > 
+> > I swore I saw another report of this, but can't find it anywhere...
 > 
-> Clamp filter_fs, as intended.
+>   Yes, reverting:
 > 
-> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-whilst this one curiously has had not obvious review, it's been there
-unchanged since the start so I guess no one found anything wrong with it!
-
-Applied to the testing branch of iio.git.
-
-Note I'm taking these fixes that path both because there are lots of them
-and because we want to land the new support on top and it is easier to
-do it that way.
-
-If there is a strong reason to rush these in, then shout and I'll queue
-the fixes up for after rc1 rather than the merge window after the one that
-probably opens today.
-
-Thanks
-
-Jonathan
-
-> ---
->  drivers/iio/adc/ad4170-4.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+> 	613a9d413557bbd88e6d0e8895c9a33a2f256e25 (dependency of)
+> 	71b18200f1937d4f69c3a4b17466fe5fb5b12f58
 > 
-> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-> index d4a7654bb28b..57f6a1c6a063 100644
-> --- a/drivers/iio/adc/ad4170-4.c
-> +++ b/drivers/iio/adc/ad4170-4.c
-> @@ -885,10 +885,12 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
->  			return -EBUSY;
->  
->  		if (val == AD4170_SINC5_AVG || val == AD4170_SINC3)
-> -			setup->filter_fs = clamp(val, AD4170_SINC3_MIN_FS,
-> +			setup->filter_fs = clamp(setup->filter_fs,
-> +						 AD4170_SINC3_MIN_FS,
->  						 AD4170_SINC3_MAX_FS);
->  		else
-> -			setup->filter_fs = clamp(val, AD4170_SINC5_MIN_FS,
-> +			setup->filter_fs = clamp(setup->filter_fs,
-> +						 AD4170_SINC5_MIN_FS,
->  						 AD4170_SINC5_MAX_FS);
->  
->  		setup->filter &= ~AD4170_FILTER_FILTER_TYPE_MSK;
-> 
+> has resulted in a working kernel.
 
+
+Odd git ids, don't know where they came from, but I can get the right
+ones...
+
+>   Presumably something about this change affects virtio network devices,
+> not just tun.  One of the VMs has some tun devices, but it's not the one
+> I originally saw the issue on.
+
+ok, let me do some reverts and push out an update, thanks for the
+report.
+
+greg k-h
