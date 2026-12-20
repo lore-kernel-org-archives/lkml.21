@@ -1,89 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729354;
-	b=IoxPT0Ic6b2PuZTxqY8zW+dFu9lnsSNg/WuxBhgIciHfuYm4JpcTZ+88uEVOxawM9Bvt
-	 /5JKUYu8aN7Fla70BawA75/3ogrFYUxTmk+0OwURYFnQDcdy5mVFcQ9n8WQm/yiLZ/4qT
-	 ZSsn5V1lug/kHyGCIYHCy+0cX4ZV2DqfY/7vZeSpPOqDcExx8o7dEAWrBXIxrpxObht8R
-	 E0gkExlKWhe3XbO+NrkwRi9ximzNsdpU3nrIMwLGX0ch8zbAnnUYaWhLS2EPhB3LhAIfu
-	 O9ZxwQFmvdmp1FwnoebPwvcLOfETNn9lDzuyQjfYBKCHwU+uiexnXt88VbyKFir9MDQ==
+	t=1797729432;
+	b=JwTcsUDy/2Vh9otDAW7oF1oTtKx9sFbqnqTemkzZQjmKCwFoMZe2FpkRIowJLGsGt3Jg
+	 FKlKhM7o/rgxrIinw2O0i+EN0QUQ+rVoRU1mKobdVNtHfKLu19hcUg4lBqNUdGWYySeEx
+	 pk6PaQRi3/naQdZOkrP9XBRCFENyApKmP4c86bVG/+rthOj18LwNl6Ia/kpdKl+8uF9sZ
+	 zAPkifvA93riHu/Cy/EjgJlZ9ipD0VMCDUcf3jZA4bjuaexxf535tVkuq1ufRKvDgBa7q
+	 4+7xQTrb8YQeb3NffjiMGuU7uNOs9QXJQ6UoHgd+0CxHU/NIjAz6QAJmTEcIgQ+rZ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Y1WFlALqahlBhXMZimiw5VKdasMpLin9yCptNageYfs=;
-	b=5YdRaX5LdFPx1iOcjgZAH4utDb36gbcnYI5LwgYebEFeJtpMxtDzYtlG2Zhh6Sop373j
-	 heT2qCOHLjLJtA6UCD42WBhogcTMIoILu++WN3Siw3PljSk9UJcq98ln+LsRaPhiDCrA3
-	 Lt1gz9EAySVAA+KK7yDqxHmtEGe5O1AXBCdOLY9zZRSDvsG1SuMcAAYrjkuAGphejd8lC
-	 7RSHsVW/1MQMFw4uGEXLFcVV6D4TwIL5M4hl3tvzr5Muttf8rwm4NvZQ++PfNqK4W+pK8
-	 WB/xXXE/OXvnjPWxaec8sVck+93RAN95FaWfhUYJgG1uvCzdbsBEkia9XSJ6YjD3R3w==
+	bh=1jfcKXJKNSmf9YHR69suUMw+eBQGlSskVcUGelRNDvg=;
+	b=AFUgGtjoGK4V6wWfjDamBkRqbPAO41FjpU/Ch3TMgWcmKfDcqszpTTNHcbcywqpwuNZA
+	 xVaK6QUIGiVl56GY2nZScXAKhiAvPkW54/cTz1OhazQFsU3hBcupF0MVi4VEcJpx8ZW6n
+	 5Nd5R102kN5FunLbXmlU/lxmQ5nN1Irs9WUaQaRc+b8E/W6vJZhkEh9VXoybDZ5TYSAqg
+	 uZ2E+IqdkaPrkUvzRJqacsggUMSqvZO0KDMPXZiUeWmOH6VBDBAgQqBq1S3DzK3twDgkV
+	 qbUwrEkyz1TzsggtZCQCL7D5QAWDmWKg3suvu19Px8TRlVdZTKH/smt31RtS+iz87Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=NMbPtdlQ;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmr8XZZq;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A99606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 01:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A99606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F74606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 01:17:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F74606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=NMbPtdlQ
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1586599c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:15:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmr8XZZq
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9243c88ca48so86491376d6.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:17:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797729353; x=1798334153; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y1WFlALqahlBhXMZimiw5VKdasMpLin9yCptNageYfs=;
-        b=NMbPtdlQUIpzcYakU+FrxaeWivKQgJmECzYQnee+pcRr+4RigX+CYlEW/BNRmb+HAV
-         j5Nie4cOecmp5YngROEDpqN087dW2nKh0G8j1Iaas4rFXd6vC3fVhbNrtpb9JhSuyekQ
-         3GA24RxnoKkzObSRDPpgihtVhbJMtQMORoCpdSsUsvIDh8lEjmTH+J0ISm2MCOqOLamw
-         2NK0P77ta2clGta8eUk9e68aaGOnOHye5eSZGUaz+l9z8w5JqdJRTDlhQ+Z2j3t7BVzf
-         HfNwEJfrEQ6pe9kPS1AZsYLiMENW0YssaPefucwnPXCj7hfeEGux8aC085ET+cr/w0cc
-         HGeQ==
+        d=google.com; s=20260707; t=1797729431; x=1798334231; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1jfcKXJKNSmf9YHR69suUMw+eBQGlSskVcUGelRNDvg=;
+        b=dmr8XZZqqIZn7r0MWacWJyhWWDePaJNinBewJiBmjiYnDvoPGiwA2OA/7j3Z3KQK86
+         h8zPRdLuXI1AL6EWK3QqbeSMeJW4FP+oWKI160Gv/jyRyVVtuWuSvZ9H/Pju+rZdQvif
+         k2dnFlHbXsqw9ZAn/0E5XlR9PaXP8SKuRqY+qc8DVuYcpksDPk5ri9M5dxAo62SYuaQc
+         785kqvcsWfDW/Msi1dQ6dKhj9f3cCx6FMeKi0o7SU3vObocnlqDKa5BF/iQ5ATaINcjt
+         rwPysYEylGq6iejDL+J6ZGBFTJlYtQZVvTAXq54BCfENdwPyyzH3kgMDSTahcfd3x8XH
+         PVgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797729353; x=1798334153;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y1WFlALqahlBhXMZimiw5VKdasMpLin9yCptNageYfs=;
-        b=x3S20dfC5OFVIuyx6p6Vhs26Z68Fw53QLGjIH3hpNANXCXs7fDMEKHwBAoErQ2mGER
-         KIqP6THsZLPQtrXuCd0BSkok2RdiY12+ybqe3v4LQ8McanhBB7U9bkXGWg478Daoag4z
-         /Y7Antg9Jgw7N9vJdVOPk5Cv8ZJGwuOWqzOFIOgKYzVFx/ADRfpT4VYmY7wxbBq/4yXq
-         hoFeugGZ94HOIhlTlqOJ+4bqITU7mwWMJg3A64hPtfoPUrQQCs7BKHQiIpiXIQQYBNhZ
-         BIQbq8WKDKPKsZJ0aweM8wKLEgsfS+ct4rYGW0KLSd8qvREz63d1k1T1K6/HU1xA+UdB
-         czeA==
-X-Forwarded-Encrypted: i=1; AL+hErEkJHCdgMs0ebAQhGMr95e2Kf2TFR/0f636YRtf8y3ya7jRyZ8/BrtuLJv0NQuRFNn962dJvEKUOryKGSM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYxMxFogYUISmABhwlI7vmIfcMoW33Ty6ybEJ3fkiWDSKVM/sm
-	vDEqCvjZlSmsd0CJkMWeKBJT7YH8iDtGT1KT/s4INYQtLeXG8IstEg3HjBuG+kt5TGg=
-X-Gm-Gg: AZFdTZe3XvkQgEX1nhGX5f0SsHbPHrjlEW61sj0SBSCdyIr+WPYISzgB3o42Sxdu7is
-	2EBFYnuDS+gosHVIpV7Qm5cwc/oDZdvEVXmg7OZV5BR8ls0V/N9+1+76aiQPUs9TIGVq0nyHJUl
-	5roHRYjveUWSQnGL1utyJfpquFeI5sQntEfEBQCHI68smEOhZ6dfpxQfmbMNYP91VZMlnB7DZOS
-	sASgCTiKj1NJ9nNXi9w4KqUy6R4JFlFdJMPe6qU3mKBULo58QKnee3SlKr6EYouamYHXKC0TUmR
-	eV7r1B8RsVIj78Txiy9VSmXU2jOGtpBqoQ2B/5NUnf7PbzCggs300ypGWwvPwn7ZMIlDZs5afle
-	lU/rzc2s8fcqbD5t07MsiMYGfJjVEgKDFQke+axmqcgy6d3lUhgDXxDYeXjaOeEoGPvnEVxRmIL
-	Eb0VefKzWDoC4QyfpDSb3nqbV2dzo7FdWuiqFQo/xzKPTPDQoxLY/Gt5vLOtyx24v3flHRquKCP
-	NGrDSrLzMnfXfEbjiIkePMufEjYazB0EcphfPPTYTHGyWlyRyL4NXp7vYUIKcy/JedGuNfBLdSM
-	CVjh3ZyASkr7gRrkGViN0XBZwPP6hXY1EsMaassAYVTIakqrgF/sOXkD/T1CAaJFRyQqn86HnPn
-	PETRNup5LdqE1JpUUaLMDm4AAqp1D
-X-Received: by 2002:a05:7023:e4e:20b0:1b6:2cac:2268 with SMTP id a92af1059eb24-1c14fa28efcmr3136764c88.19.1797729352960;
-        Sat, 19 Dec 2026 17:15:52 -0800 (PST)
-Received: from ?IPV6:2600:1700:5ae0:228d:e58:7bff:fe94:34ed? ([2600:1700:5ae0:228d:e58:7bff:fe94:34ed])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm10423208c88.6.2026.12.19.17.15.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 17:15:52 -0800 (PST)
-Message-ID: <a74a875d-3467-4781-ae42-031d36a0114e@wkennington.com>
-Date: Sat, 19 Dec 2026 17:15:51 -0800
+        d=1e100.net; s=20260707; t=1797729431; x=1798334231;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1jfcKXJKNSmf9YHR69suUMw+eBQGlSskVcUGelRNDvg=;
+        b=SxLhWPygEEo9iAFGsFJRbWsITQ4rIFY8SMZemkwDUPDyUk51an+1FOtz0eoJ+kd7Ym
+         whdYfeWhc8rEo1ydrfEJO6JBFFb4xs7r2qmyY2WUT6+paQJtEEPvBEL2aRiMQhKHwtfN
+         Umku1iF6EN7oxtkT15G7JJxeL+IsbVauobtF+YibhQmJyVHOKVSfQAmR809PdO2F3Vrd
+         P4Wz3SkDURFRHCEv4+7Idbc1JYdXgPTUFJi6ZiRPVJOaU9Z1i4YTfr7No6w/0U3yNvVV
+         yFT43ySNDUapepzfl9+7Acw7MF5GdFEjfgv7xyLm1jU8itE2HNa77CzgQ7pefT456bw5
+         J9ng==
+X-Forwarded-Encrypted: i=1; AL+hErH7dxYkpfiOIYMDZMXnuSNcFg+yvJ/UPGU0q+/uOs1XhoYO2YIHFOYP32EdaASFiml7UoWFOquSx71EQhg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/FlEcFJXzDFSaHEpgSS78tGdPrWWM3kzKPflZ3LZ0svgULZp3
+	N1O6NJur5nVYIUufSf3JNHjETWqOjvRpTt0OzvjzcHW6e1ZytRZH+Wuh4dnK5xaLj00mYs7qN5P
+	ZcKVXppC9kA==
+X-Received: from qvbna2.prod.google.com ([2002:a05:6214:2d42:b0:923:b615:d53b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5f04:b0:921:dfcf:981a
+ with SMTP id 6a1803df08f44-92471d240famr52328176d6.42.1797729430669; Sat, 19
+ Dec 2026 17:17:10 -0800 (PST)
+Date: Sat, 19 Dec 2026 20:17:10 -0500
+In-Reply-To: <179772730472.3147.4282749215905339617@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,49 +79,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 10/13] net: ftgmac100: Fix rtnl_lock deadlock and
- serialize reset paths
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261218085656.3904602-1-william@wkennington.com>
- <20261218085656.3904602-11-william@wkennington.com>
- <09351ac9-6c31-43bd-9ff1-17791dc6d130@lunn.ch>
- <20261219070142.2228413-1-william@wkennington.com>
- <f9ddc8c7-5c8f-48b0-9575-4c72a0638a7a@lunn.ch>
-Content-Language: en-US
-From: "William A. Kennington III" <william@wkennington.com>
-In-Reply-To: <f9ddc8c7-5c8f-48b0-9575-4c72a0638a7a@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261216032654.2892229-4-shaojijie@huawei.com> <179772730472.3147.4282749215905339617@kernel.org>
+Message-ID: <willemb.719792063a97@google.com>
+Subject: Re: [PATCH net-next 3/3] net: hibmcge: add RX recovery via RX_DROP interrupt
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, shaojijie@huawei.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, andrew+netdev@lunn.ch, shenjian15@huawei.com, 
+	liuyonglong@huawei.com, chenhao418@huawei.com, yangshuaisong@h-partners.com, 
+	ningwei15@huawei.com, fengzheng6@huawei.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 2 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [High] net: hibmcge: unmasked RX_DROP IRQ and no OOM backoff cause IRQ
+>   storm
 
-On 12/19/26 02:57, Andrew Lunn wrote:
-> On Sat, Dec 19, 2026 at 07:01:42AM +0000, William A. Kennington III wrote:
->> On Fri, Dec 18, 2026 at 02:00:59PM +0100, Andrew Lunn wrote:
->>> I don't know this driver too well.
->>>
->>> Why are we in this mess in the first place? Is the driver structured
->>> wrongly? Rather than adding more locks, would it be better to fix the
->>> structure of the driver?
->> Yeah... this definitely is a mess and adding more locks is not helping.
->> Let me do a bigger fixup of this and send it in v2.
-> We are about to enter the merge window. Maybe split off the patches
-> which are not controversial, and submit them for merging. A big
-> rewrite as you suggest is net-next material, so will need to wait for
-> the next cycle.
+Follow one of the common patterns in other drivers:
 
+- Allocate a new buffer before sending an skb up the stack.
+  On allocation failure, post this buffer back and drop the packet.
 
-Will do, let me see if I can fix the issues I had while making sashiko 
-happy enough to get them landed in a smaller changeset. I'll send some 
-larger work as an RFC to net-next now and then I can follow up with the 
-final set when the window opens. Feel free to drop comments on those.
+- Schedule napi from some delayed worker, without NIC HW IRQ.
+  hibmcge already runs a periodic task, though at 1 sec interval
 
+- Tell napi to repoll immediately, though that can cause frequent
+  rescheduling.
 
-William
+Please also take a look at the other Sashiko findings for v2.
+
+pw-bot: cr
 
