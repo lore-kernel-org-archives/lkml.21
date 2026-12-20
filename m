@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797755963;
-	b=Y8ZAwLI9Ydwj0wS1r1vDh7KCYEiKzsZKJoxDKupONjvLsblGdqiYCvTCivJIoh24ZdC+
-	 j9cmMq8/jCWRIHNl6CCHbt65dZsp487GCasPno8Fzs2hfI/nsHRJzzrKYTkF0kuYsjkhZ
-	 e3L5dpvBSs+ud9RDXm18yjnCNTSShAGfrBejFX/rDx+6FnIrOHmqnXnNhibRzXEh0Jevk
-	 5Qu5xBK+F9pNNa/YvIsOTUre7zmYsmYnylDLThGoLWEyHfR7wVwspOW4Igos84m94pYMm
-	 T3jEN+KG1LpgVBhAoWttgD3OBjOg6gcXnOKOsJQwSP8aDkPLqLm1QKSSNXhdNLuG62Q==
+	t=1797755959;
+	b=bdy/z4z3rZ9/5P08HrNC0hQgB3HbqDeZVnkJ3rmU77K9yCHdmBbi+ea4xf/NX2EDNgUj
+	 H+LI1L+IjszaISzHmImO09RWTZkAOWT2ddpR+xbN+pm2+51vMF2kOMSrIYkRhTo0aVxu2
+	 Y8mZ9QI4J38wpGLWahcjQ8t88rateMuld7YIVanwKfrOAbT/eklIIt8GyxBO+sbKVabDA
+	 sh/hEH/L6DFeS9dk58kPs/Vlaq+VPIMbSmIOcjcNTtFtCT1Pv3p6R76R24OQVLowPhKKO
+	 bctmhPh1z+fGk/oOGNwoczZimXk2vd7Ddlc6w0Ub3TDhXg1z8aiIBsYIztHvrUD2H8A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755959;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JwIG2Tmmrm2Ooqns4fT0c1P73KLhvna4JUpKfdwhFMM=;
-	b=INcN4h9BQjcumkS+3TCDh+Q0/VVnX7eDH7nRRsrexLA1r/B3LaiHfKccYMrpNcfLNhjd
-	 COG/20MHsCGCvg9pmBV/ZZchoFbGgbK1tFgsmBHYanrn4uh4QLnR4+mdHij8j4t+9kGRK
-	 riSFEkohI/FB/RoRV0VoEjGLtmYSoBIKsLnYki1W+qk6LEJc9rX4U6i5frT//WjwS+cM6
-	 OqS4zNMsQptFPKEopyb9mCa0nepwCVCZ0bfGzLcp6fAjm9OLjrnqREU1hk62HQhkyJCK2
-	 m/I8Knh/wCc25MnWHutnoRs55Ss/7FIksoYZs1nRBDo9L1AxK9K86esqyOGxK9AcUQg==
+	bh=5BLIIp0PbvNqcyGO+/m6boD43Yys7MjXJI31k8RlQnw=;
+	b=ccGZ86lANi/HnIbSft/NvFxIBi2EuzQRSWGzGzsK7fl/h/To7ipM1prnPLOg62zmxz5j
+	 oL2GpRuWR5olawxccAgf7adbjdClJ/s98gsIkAxfEs5yN+D72lLuZ+r/zrvqfdua8fpQb
+	 AtmOTN7J+OrDi1IL+Hb1DO5CnM63Rg2ye59379yZVyMKXLbAkHa+RDyoUd47w7o1ZJFLu
+	 K4iDJFKHIXubjHQTKVlv/wNYbDEPUXOOjN1TCXo+9PJIlzklhpaXCtSXFLY2oRPSr1BrR
+	 FqCS9HhC8DYOoaGsW+rfNoLVStyX5Pw6CVI3IDiKcxh0VZnb7MmKfA0Rgnk9M/3ue3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsjXlaY+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow+CjUiE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AD260A2635;
-	Sun, 20 Dec 2026 08:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B7C606A31A;
+	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsjXlaY+
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow+CjUiE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755963;
-	b=DinziNJOiPHtBGmh51LezPMbZEfLqjGyEIrFirbSlZHwyJOncaEl44saSDv64sImBwdV
-	 8ENMIvhrXAH6NAmHooKiL8qRMT7dPCMLrt2kEneoyqWaQW4/PrCzll4k7vX+PrQ/H5yQi
-	 ieFRUJTABv5BBz5CGCIxtcoMjLFniu4sU+/zi3QUxGwLDTwPY/DKZ11IEA0LOBEDy9kR1
-	 T75KAlSuwT0FfhD3yCQtRC4qwtHMbu1x/AOgMqP5KkjcEb9uILQa6dW1fO9nwrKIwpd8T
-	 RsviAAa4sRH2HLzJmMov1YpP68M+KfMu3lTl5TnjmnVZWV03eTeHVfxAfHg4vGsvmmA==
+	t=1797755958;
+	b=1U28qTgoJM7MWnoNugYYMbcmdhL7QFpC7Q38uME27zmjFKzZ2QRqSnj22quXPxgte+CY
+	 1Qvhxkr+kqjvrVmty1U3NAYHiMaO2wjXkYz4D5sd9b6hfyymoLDhDmbcNtAmX7dp5RKr6
+	 NL5RWw+flVP4PqmF+pVlsnaUusbDeX5aU/t8mRhuvDyhH7qsP0Crny1u/tZPngG52d/v5
+	 kAEXtG8Aau+oiGVkUSWtTxsyOdpTdqEUEwhy8oYagac/W5D6EqFeqWrM5DMNErA8bEp5s
+	 Sk9pNyNdP4mT9O8RgBNlvYHWXM0qefHsNB2dWEnJGEhnAPf/yD0KPAzMncOGprc4KIQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755963;
+	c=relaxed/relaxed; t=1797755958;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JwIG2Tmmrm2Ooqns4fT0c1P73KLhvna4JUpKfdwhFMM=;
-	b=C+9JpY+fzBT8RLuxfZsMSiiIfkgJkTFTcHhL7WebLGswcp3GTtKISsU5igwC+OGgHdeV
-	 Yue03iapUMEM0RWVc5kJcBkeYIm++O2cwqA3bodQUuwyzrM63vrDKLayDEHITp28PlimN
-	 lycS+1WsG4yKX9f9yu+4hWx+aQaTtasC5mQZnO0Kg4iOfUfkg/vvAnegajiTAkib2w755
-	 jr2BpuyKRy0HsuX2h9paxJS/E82LzrfnDRTVYdKNiSQOR24HEby2840yjtiO9kGlErJfh
-	 CrZJiwtM+dTH7z7+p1QEzWsEcWFY0RCUS2OgV40GjeIZaqkMiarHbP+9i4nEihHB3jQ==
+	bh=5BLIIp0PbvNqcyGO+/m6boD43Yys7MjXJI31k8RlQnw=;
+	b=OfnLcs7Sh2lJjYnSvu9sv7ckjQ71ssLbpegLh7DwA7+NJSsUfDsBwKnZLlpPEKP2sQ1h
+	 29bdp2oHo5RPD8C05y/xQEbsrCc5ELom4k9v/3VvHt/D2Ox3xgMdYe600+1RtCU7SfIK4
+	 NV+vLEH4TCjzaUUBC19M3IDbPWJi4Vmg+2LTWAlAkuI0LN78Ku3KZrxnrO2AVhQl30gvq
+	 fHL5HFmHtRDS0vQwu1dy0MlCfyJAFY3rFyDNw3K4G1R2k49AO6JT7hS+Bcetw4qCdir2v
+	 cjsND6YPGvbey94qFFQP65GD2TR3/AgJhCdlg7oYl2TJkXqc21gIhXP0lfjbXgJ6oRg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 652401F008B0;
-	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755963;
-	bh=JwIG2Tmmrm2Ooqns4fT0c1P73KLhvna4JUpKfdwhFMM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SsjXlaY+d37dLjOjaNI2k/iDlTUfbFxX5kOoczFMF/Aq6yPlRVNItV+kZR7sFNsNO
-	 6eHFFRxYMlC3V53Acx33cFBD8oQ12zmmo4eic5vJQoGL10hWPeu7g4qLL9jnRtToRx
-	 ROCxteVKBjmfdzBCHFqqwI5LhamImidZBCAhtLELeFA7b7Yfg5e7joKp2i89z3MeRz
-	 ijIuDrXKXCbecgbtTbU5xuBlagZOAmrwdGAuWQDx8wPPfFZCjmu4u6To2Skq5F4S4S
-	 UT/iKUwp2dK8SpJ1afg2KrejGMxlFcRk3X0eeq11fN7jzBSe+J2ddVnHreE0Qyp8r5
-	 EXHn60UKH8Amw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8F2E55BD6;
+	by smtp.kernel.org (Postfix) with ESMTPS id 229661F000DA;
 	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797755958;
+	bh=5BLIIp0PbvNqcyGO+/m6boD43Yys7MjXJI31k8RlQnw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ow+CjUiErMbST+u0ANDmJdQZF8AfWHVFGrogzvcGWlZZP3pxRXGgAUrSiMy/nQH3J
+	 SmHxgHCa16LGLXqbCVVrJSm+o/IKecDYrhdUNM+oT0hDMWlRFNPipWYFYSmjLjhBhI
+	 ZLOQQAe1ve3yPSEsDnljYEJzOFjkozmpVrzDPB7AOstUqSHTFvM3KxaBOhH3ZjQ3TM
+	 YXXuvasa3xUTuFYsTS3J2IUTezt0G72hGXQPGQRHDDpyZ2GAGb/Xl22Inx0h8v441O
+	 mP8EkbqnvTXpj2/rNOwd2Vee+JnnQcIYJElAR/xY1sqx/26WqHLjBM6U30RqkHJYF8
+	 jKl+cwy0f6lOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A399655BC4;
+	Sun, 20 Dec 2026 08:39:17 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 20 Dec 2026 03:39:21 -0500
-Subject: [PATCH RFC net v6 06/10] net/iucv: serialize HiperSockets receive
- with the socket lock
+Date: Sun, 20 Dec 2026 03:39:16 -0500
+Subject: [PATCH RFC net v6 01/10] net/iucv: record that a HiperSockets
+ socket sent its SYN
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-6-fdf21043a3b3@proton.me>
+Message-Id: <20261220-b4-disp-d4e86ca3-v6-1-fdf21043a3b3@proton.me>
 References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 To: Willem de Bruijn <willemb@google.com>, 
@@ -96,11 +96,11 @@ Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
  Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
  linux-s390@vger.kernel.org, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=26650;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=6054;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=50xK1Ponj9503Pv7WDBOsy/4ZDcqwzt9R92K/MM4R4Y=;
- b=fZTFJRlZhstoX/0IXgHzChW4vDPjUQI3VIurZhwxh9I4hvYNVFOEF8HuapOS0DnJSbaBhJbU5
- 1vysyOac00CDykEQpHhhVc0tBKbyJ0lVJpgxJTVB501zF/1IiL1PPQ7
+ bh=1LEFn1rgP2+iktONZ2TH2EC6OTDRppwUR7Fbdas2Q8w=;
+ b=jpkm0Lw0S0UVmCdYJRSIC1AU0IUM4hYVCramXjdz4VXyXzYC9yufoHmRzE6DD7/WKwIXuiewQ
+ KNC6r7QPhgVAP/mYZyCpy0oLFbuYy8IKPox+Bbl4QWN2VfcksOoF5tL
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -111,706 +111,157 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-The HiperSockets receive callbacks change sk_state under bh_lock_sock()
-without testing sock_owned_by_user(). A SYN|ACK, SYN|FIN or FIN that
-arrives during a system call on the socket is applied under the task
-that holds lock_sock(), which goes on with the state it read. A SYN is
-answered for a listener that close() is emptying: the child is left on
-the accept queue of a socket that is then freed, and nothing can close
-it. It keeps the listener's name, so bind() to that name fails with
--EADDRINUSE from then on, and it keeps its reference on the net device.
+A HiperSockets socket is IUCV_BOUND from bind() until the SYN|ACK
+arrives. The sk_state is the same whether or not a SYN has already been
+sent. This leads to the following problems:
 
-Either needs only a frame from the peer at the wrong moment. No
-memory-safety report is known.
+- SO_MSGLIMIT is accepted after the SYN carried msglimit to the peer as
+  the receive window, while recvmsg() counts the frames it reads against
+  the new value. When the limit is lowered, a peer that keeps to its
+  window has the socket closed on it once the receive buffer is full and
+  frames wait in backlog_skb_q: WARN_ON(), -EFAULT, the rest of the
+  stream lost. When it is raised far enough, no window update is sent
+  and the peer's writer waits for one that only a data frame from us
+  would carry.
+- A later connect() sends another SYN: one restarted after a signal, or
+  one that follows a non-blocking or timed-out connect(). The listener
+  makes a second child with the same names.
+- A SYN|ACK or SYN|FIN is accepted by a socket that sent no SYN.
 
-Take bh_lock_sock() once in afiucv_hs_rcv(), for every frame that finds
-a socket. While a task owns it:
-
-- A SYN|ACK, SYN|FIN or FIN is recorded in the socket and applied by
-  the owner from proto->release_cb. It is not queued: nothing resends a
-  control frame, and the socket backlog can refuse one under memory
-  pressure, since it does not take a pfmemalloc skb.
-  connect() applies a recorded reply each time its wait tests the
-  state, so a connect() that is non-blocking, or whose wait ends on a
-  timeout or a signal, still sees a reply that is already in.
-  sendmsg() applies a recorded FIN the same way in its wait for the
-  window, so it does not send to a peer whose FIN is in.
-- Data, SHT and WIN frames do not change sk_state and are handled on
-  arrival, as before. They wait in the socket backlog only while a
-  SYN|ACK to our SYN is recorded and not applied yet, and behind frames
-  that wait already, up to the window given to the peer plus one.
-- A SYN for a listener waits in the backlog, cut to its header, up to
-  the accept queue plus one. Past that, or if the listener closed or
-  its queue filled meanwhile, it is refused without a child.
-
-A frame that no state of the socket can use is freed in afiucv_hs_rcv()
-and such a SYN refused there: any frame for a closed socket; a SYN|ACK
-or SYN|FIN outside IUCV_BOUND or for a socket that sent no SYN; a FIN,
-data, SHT or WIN frame for a socket neither connected nor about to be;
-and data, SHT and WIN frames behind a recorded FIN. The frames freed are
-NO_SOCKET drops, except a FIN and a WIN without data, which are
-consumed. A SYN for a socket that does not listen was refused only after
-a child had been allocated for it, and that child was never freed; it is
-now refused without one. A listener whose accept queue is full still
-leaks the child when no task owns it, as before.
+Record that the SYN was handed to the device. From then on SO_MSGLIMIT
+fails with -EINVAL, as on a connected socket, and connect() sends no
+other SYN: it waits for the reply to the first, or fails with -EALREADY
+if it names another peer. A SYN|ACK or SYN|FIN for a socket that sent no
+SYN is dropped. A SYN that was not sent records nothing.
 
 Fixes: 3881ac441f64 ("af_iucv: add HiperSockets transport")
+Fixes: 800c5eb7b5eb ("af_iucv: change net_device handling for HS transport")
 Suggested-by: Alexandra Winter <wintera@linux.ibm.com>
-Link: https://lore.kernel.org/all/20260724222917.134769-1-hexlabsecurity@proton.me/
-Cc: stable@vger.kernel.org # 6.18.x: f38bce9af9e2: net/iucv: take a private, writable frame before rewriting it in place
 Cc: stable@vger.kernel.org # 6.18.x
+Tested-by: Alexandra Winter <wintera@linux.ibm.com>
 Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
+Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-v6: no code change. The hunk that extends the kernel-doc of
-iucv_sock_recv_skb() now has 4/10's new paragraph in its context.
+v6: the first paragraph of the commit message is in Alexandra's words
+[7]; no code change. Tested-by and Reviewed-by from Alexandra [7],
 Tested-by from Hidayath [8].
-v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-6-0bce531e20d0@proton.me/
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-6-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-5-35677b68e697@proton.me/
-v2: https://lore.kernel.org/netdev/20261022-b4-disp-1d26b87a-v2-1-7ee1264d812a@proton.me/
-v1: https://lore.kernel.org/netdev/20261011-b4-disp-410518f4-v1-1-753bf3258292@proton.me/
+v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-1-0bce531e20d0@proton.me/
+v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-1-f96c506447ce@proton.me/
 
-v5's notes (link above) list what a caller sees differently from net
-when a frame comes in while a call owns the socket, and the tests behind
-each item. The code of this patch is the same in v6, and v6 gives v5's
-result in v5's default, z/VM and opt-in tests (cover letter). Hidayath
-saw no race left in this patch [3].
+Alexandra saw both SO_MSGLIMIT cases and the second SYN after a
+non-blocking connect() go away with this patch [7]. On Hidayath's z/VM
+guest, v5 had no -EFAULT and refused the option with the SYN still
+unanswered in 128 of 130 cycles, while net-next returned -EFAULT in 472
+of 535 [8]. v5's notes (link above) have the tests of this patch. Its
+code is the same in v6, and v6 gives v5's result in v5's default, z/VM
+and opt-in tests (cover letter).
 
-Not tested for v6: the limit this patch puts on the data, SHT
-and WIN frames that wait in the backlog (the window given to the peer
-plus one). v5's notes describe the one test that reached it, on a kernel
-without 1/10's SO_MSGLIMIT check.
-
-Not in this series, as Hidayath suggested [3]: deferring every frame
-while a task owns the socket, which would make 7/10 unneeded. The three
-points of the AI review of v5 on this patch [5] are not changed either;
-they are among the annotations and performance points that Hidayath
-suggested leaving out of stage 1 [4].
+What this patch costs, as in v5: a socket whose SYN got no reply cannot
+connect again. 10/10 gives the retry back when the device reports the
+SYN unreachable. A SYN that was delivered and not answered, or lost with
+no report, still needs a new socket.
 
 [n]: the references of the cover letter.
 ---
- include/net/iucv/af_iucv.h |   7 +
- net/iucv/af_iucv.c         | 412 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 391 insertions(+), 28 deletions(-)
+ include/net/iucv/af_iucv.h |  1 +
+ net/iucv/af_iucv.c         | 30 +++++++++++++++++++++++++++---
+ 2 files changed, 28 insertions(+), 3 deletions(-)
 
 diff --git a/include/net/iucv/af_iucv.h b/include/net/iucv/af_iucv.h
-index ecddce19dcb2..a94d52df44e9 100644
+index df85d19fbf84..ecddce19dcb2 100644
 --- a/include/net/iucv/af_iucv.h
 +++ b/include/net/iucv/af_iucv.h
-@@ -15,6 +15,7 @@
- #include <linux/list.h>
- #include <linux/poll.h>
- #include <linux/socket.h>
-+#include <net/net_trackers.h>
- #include <net/iucv/iucv.h>
- 
- #ifndef AF_IUCV
-@@ -128,14 +129,19 @@ struct iucv_sock {
- 	struct sock_msg_q	message_q;
- 	unsigned int		send_tag;
+@@ -130,6 +130,7 @@ struct iucv_sock {
  	u8			flags;
-+	u8			hs_pending;	/* AF_IUCV_PEND_*, af_iucv.c */
  	u16			msglimit;
  	u16			msglimit_peer;
-+	u16			hs_pending_window;
- 	bool			syn_sent;	/* HiperSockets: our SYN left */
++	bool			syn_sent;	/* HiperSockets: our SYN left */
  	atomic_t		skbs_in_xmit;
  	atomic_t		msg_sent;
  	atomic_t		msg_recv;
- 	atomic_t		pendings;
- 	int			transport;
-+	/* frames in sk_backlog since it was empty */
-+	unsigned int		hs_backlog_data;
-+	unsigned int		hs_backlog_syn;
- 	void			(*sk_txnotify)(struct sock *sk,
- 					       enum iucv_tx_notify n);
- };
-@@ -144,6 +150,7 @@ struct iucv_skb_cb {
- 	u32	class;		/* target class of message */
- 	u32	tag;		/* tag associated with message */
- 	u32	offset;		/* offset for skb receival */
-+	netdevice_tracker	dev_tracker;	/* SYN in the socket backlog */
- };
- 
- #define IUCV_SKB_CB(__skb)	((struct iucv_skb_cb *)&((__skb)->cb[0]))
 diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index 541a1a4b94b3..b21b5c8b4ffc 100644
+index ce13fe3c85b5..0c69fd661431 100644
 --- a/net/iucv/af_iucv.c
 +++ b/net/iucv/af_iucv.c
-@@ -44,7 +44,8 @@ static char iucv_userid[80];
-  * @sk:		the socket, in IUCV_BOUND
-  * @window:	the window in the SYN|ACK: the frames the peer takes from us
-  *
-- * Context: Softirq, under bh_lock_sock().
-+ * Context: sk_lock.slock held: softirq with no task owning the socket, or
-+ * the owner in afiucv_hs_apply().
-  */
- static void afiucv_hs_synack(struct sock *sk, u16 window)
- {
-@@ -77,10 +78,81 @@ static void afiucv_hs_fin(struct sock *sk)
- 	sk->sk_state_change(sk);
- }
+@@ -255,11 +255,17 @@ static int afiucv_hs_send(struct iucv_message *imsg, struct sock *sock,
+ 			phs_hdr->flags = phs_hdr->flags | AF_IUCV_FLAG_WIN;
+ 	}
  
-+/* iucv_sock.hs_pending: control frames recorded for the owner */
-+#define AF_IUCV_PEND_SYNACK	0x01
-+#define AF_IUCV_PEND_SYNFIN	0x02
-+#define AF_IUCV_PEND_SYNREPLY	(AF_IUCV_PEND_SYNACK | AF_IUCV_PEND_SYNFIN)
-+#define AF_IUCV_PEND_FIN	0x04
-+#define AF_IUCV_PEND_ALL	(AF_IUCV_PEND_SYNREPLY | AF_IUCV_PEND_FIN)
++	/* Set before the transmit: the reply can be in before it returns */
++	if (flags == AF_IUCV_FLAG_SYN)
++		WRITE_ONCE(iucv->syn_sent, true);
 +
-+/**
-+ * afiucv_hs_apply() - apply the control frames afiucv_hs_record() kept
-+ * @sk:		the socket, owned by the caller
-+ * @mask:	the AF_IUCV_PEND_* bits to apply
-+ *
-+ * A socket closed meanwhile takes none. The test is SOCK_ZAPPED, since
-+ * __iucv_sock_close() leaves IUCV_BOUND as it is. A socket whose SYN could
-+ * not be sent after all takes no reply to it.
-+ *
-+ * Context: Process context, under sk_lock.slock.
-+ */
-+static void afiucv_hs_apply(struct sock *sk, u8 mask)
-+{
-+	struct iucv_sock *iucv = iucv_sk(sk);
-+	u8 pending = iucv->hs_pending & mask;
+ 	atomic_inc(&iucv->skbs_in_xmit);
+ 	err = dev_queue_xmit(skb);
+ 	if (net_xmit_eval(err)) {
+ 		atomic_dec(&iucv->skbs_in_xmit);
+ 		atomic_add(confirm_recv, &iucv->msg_recv);
++		if (flags == AF_IUCV_FLAG_SYN)
++			WRITE_ONCE(iucv->syn_sent, false);
+ 	}
+ 	return net_xmit_eval(err);
+ 
+@@ -770,6 +776,15 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+ 
+ 	lock_sock(sk);
+ 
++	/* A HiperSockets socket sends one SYN: wait for the reply to it */
++	if (iucv->syn_sent) {
++		err = 0;
++		if (memcmp(iucv->dst_user_id, sa->siucv_user_id, 8) ||
++		    memcmp(iucv->dst_name, sa->siucv_name, 8))
++			err = -EALREADY;
++		goto sent;
++	}
 +
-+	iucv->hs_pending &= ~pending;
-+	if (sock_flag(sk, SOCK_ZAPPED))
-+		return;
-+	if (!iucv->syn_sent)
-+		pending &= ~AF_IUCV_PEND_SYNREPLY;
-+	if ((pending & AF_IUCV_PEND_SYNACK) && sk->sk_state == IUCV_BOUND)
-+		afiucv_hs_synack(sk, iucv->hs_pending_window);
-+	if ((pending & AF_IUCV_PEND_SYNFIN) && sk->sk_state == IUCV_BOUND)
-+		afiucv_hs_synfin(sk);
-+	if ((pending & AF_IUCV_PEND_FIN) && sk->sk_state == IUCV_CONNECTED)
-+		afiucv_hs_fin(sk);
-+}
-+
-+/**
-+ * afiucv_hs_apply_now() - apply recorded control frames before the release
-+ * @sk:		the socket, owned by the caller
-+ * @mask:	the AF_IUCV_PEND_* bits to apply
-+ *
-+ * For an owner about to test sk_state: a frame recorded since it took the
-+ * socket is not in sk_state yet. The bits of @mask are cleared even if
-+ * sk_state does not let them apply. A caller that passes the FIN alone must
-+ * know that no SYN|ACK is recorded, or the FIN is lost, and that no data
-+ * waits in the backlog, or the FIN overtakes it: see iucv_sock_send_ready().
-+ *
-+ * Context: Process context, socket owned by the caller.
-+ */
-+static void afiucv_hs_apply_now(struct sock *sk, u8 mask)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	afiucv_hs_apply(sk, mask);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
-+/**
-+ * afiucv_hs_release_cb() - proto->release_cb, apply what was recorded
-+ * @sk:		the socket, still owned by the caller
-+ *
-+ * Runs after the backlog, so a recorded FIN follows the data before it.
-+ *
-+ * Context: Process context, under sk_lock.slock.
-+ */
-+static void afiucv_hs_release_cb(struct sock *sk)
-+{
-+	if (iucv_sk(sk)->hs_pending)
-+		afiucv_hs_apply(sk, AF_IUCV_PEND_ALL);
-+}
-+
- static struct proto iucv_proto = {
- 	.name		= "AF_IUCV",
- 	.owner		= THIS_MODULE,
- 	.obj_size	= sizeof(struct iucv_sock),
-+	.release_cb	= afiucv_hs_release_cb,
- };
- 
- static struct iucv_interface *pr_iucv;
-@@ -131,6 +203,7 @@ static void iucv_sock_kill(struct sock *sk);
- static void __iucv_sock_close(struct sock *sk);
- 
- static void afiucv_hs_callback_txnotify(struct sock *sk, enum iucv_tx_notify);
-+static int afiucv_hs_backlog_rcv(struct sock *sk, struct sk_buff *skb);
- 
- static struct iucv_sock_list iucv_sk_list = {
- 	.lock = __RW_LOCK_UNLOCKED(iucv_sk_list.lock),
-@@ -193,6 +266,24 @@ static int iucv_sock_in_state(struct sock *sk, int state, int state2)
- 	return (sk->sk_state == state || sk->sk_state == state2);
- }
- 
-+/**
-+ * iucv_sock_connect_done() - test whether connect() has its answer
-+ * @sk:		the socket, owned by the caller
-+ *
-+ * The reply to our SYN may be recorded and not applied: connect() owns the
-+ * socket while it sends the SYN, and again each time its wait wakes up.
-+ * Apply the reply first, or connect() fails with it already in.
-+ *
-+ * Context: Process context, socket owned by the caller.
-+ * Return: true if the socket is connected or was refused.
-+ */
-+static bool iucv_sock_connect_done(struct sock *sk)
-+{
-+	if (iucv_sk(sk)->transport == AF_IUCV_TRANS_HIPER)
-+		afiucv_hs_apply_now(sk, AF_IUCV_PEND_SYNREPLY);
-+	return iucv_sock_in_state(sk, IUCV_CONNECTED, IUCV_DISCONN);
-+}
-+
- /**
-  * iucv_below_msglim() - function to check if messages can be sent
-  * @sk:		sock structure
-@@ -214,6 +305,28 @@ static inline int iucv_below_msglim(struct sock *sk)
- 			(atomic_read(&iucv->pendings) <= 0));
- }
- 
-+/**
-+ * iucv_sock_send_ready() - test whether sendmsg() can stop waiting
-+ * @sk:		the socket, owned by the caller
-+ *
-+ * The peer's FIN may be recorded and not applied: sendmsg() owns the socket
-+ * while it copies the message, and again each time its wait wakes up. Apply
-+ * the FIN first: otherwise sendmsg() sends behind it, or gives up its wait
-+ * with the FIN already in. The FIN overtakes no data: the backlog was empty
-+ * when sendmsg() took the socket, and a connected socket handles data on
-+ * arrival. Nor is a SYN|ACK recorded: sendmsg() saw the socket connected.
-+ *
-+ * Context: Process context, socket owned by the caller.
-+ * Return: true if the window has room, the socket is not connected or
-+ * sending is shut down.
-+ */
-+static bool iucv_sock_send_ready(struct sock *sk)
-+{
-+	if (iucv_sk(sk)->transport == AF_IUCV_TRANS_HIPER)
-+		afiucv_hs_apply_now(sk, AF_IUCV_PEND_FIN);
-+	return iucv_below_msglim(sk) || (sk->sk_shutdown & SEND_SHUTDOWN);
-+}
-+
- /*
-  * iucv_sock_wake_msglim() - Wake up thread waiting on msg limit
-  */
-@@ -550,6 +663,8 @@ static struct sock *iucv_sock_alloc(struct socket *sock, int proto, gfp_t prio,
- 		iucv->transport = AF_IUCV_TRANS_HIPER;
- 
- 	sk->sk_destruct = iucv_sock_destruct;
-+	/* not from iucv_proto: sk_alloc() does not copy proto->backlog_rcv */
-+	sk->sk_backlog_rcv = afiucv_hs_backlog_rcv;
- 	sk->sk_sndtimeo = IUCV_CONN_TIMEOUT;
- 
- 	sock_reset_flag(sk, SOCK_ZAPPED);
-@@ -835,8 +950,7 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
- 		goto done;
- 
- 	if (sk->sk_state != IUCV_CONNECTED)
--		err = iucv_sock_wait(sk, iucv_sock_in_state(sk, IUCV_CONNECTED,
--							    IUCV_DISCONN),
-+		err = iucv_sock_wait(sk, iucv_sock_connect_done(sk),
- 				     sock_sndtimeo(sk, flags & O_NONBLOCK));
- 
- 	if (sk->sk_state == IUCV_DISCONN || sk->sk_state == IUCV_CLOSED)
-@@ -865,7 +979,8 @@ static int iucv_sock_listen(struct socket *sock, int backlog)
- 	if (sock->type != SOCK_STREAM && sock->type != SOCK_SEQPACKET)
- 		goto done;
- 
--	sk->sk_max_ack_backlog = backlog;
-+	/* read in softirq by afiucv_hs_backlog_add() */
-+	WRITE_ONCE(sk->sk_max_ack_backlog, backlog);
- 	sk->sk_ack_backlog = 0;
- 	sk->sk_state = IUCV_LISTEN;
- 	err = 0;
-@@ -1101,8 +1216,7 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
- 
- 	/* wait if outstanding messages for iucv path has reached */
- 	timeo = sock_sndtimeo(sk, noblock);
--	err = iucv_sock_wait(sk, iucv_below_msglim(sk) ||
--			     (sk->sk_shutdown & SEND_SHUTDOWN), timeo);
-+	err = iucv_sock_wait(sk, iucv_sock_send_ready(sk), timeo);
+ 	/* Set the destination information */
+ 	memcpy(iucv->dst_user_id, sa->siucv_user_id, 8);
+ 	memcpy(iucv->dst_name, sa->siucv_name, 8);
+@@ -778,6 +793,7 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+ 		err = iucv_send_ctrl(sock->sk, AF_IUCV_FLAG_SYN);
+ 	else
+ 		err = afiucv_path_connect(sock, addr);
++sent:
  	if (err)
- 		goto fail;
+ 		goto done;
  
-@@ -1322,7 +1436,8 @@ static void iucv_process_message_q(struct sock *sk)
-  * @err:	set when no skb is returned
-  *
-  * skb_recv_datagram() would sleep with the socket lock held. This sleeps in
-- * sk_wait_event(), which drops it.
-+ * sk_wait_event(), which drops it; a FIN recorded for the owner is applied
-+ * then and ends the wait.
-  *
-  * As in __skb_wait_for_more_packets(), the wait ends on an skb that the
-  * last look at the queue did not see: a MSG_PEEK read skips a zero-length
-@@ -2028,7 +2143,6 @@ static int afiucv_hs_callback_syn(struct sock *sk, struct sk_buff *skb)
- 	}
+@@ -1544,8 +1560,14 @@ static int iucv_sock_setsockopt(struct socket *sock, int level, int optname,
+ 		break;
+ 	case SO_MSGLIMIT:
+ 		switch (sk->sk_state) {
+-		case IUCV_OPEN:
+ 		case IUCV_BOUND:
++			/* the SYN gave the peer msglimit as its window */
++			if (iucv->syn_sent) {
++				rc = -EINVAL;
++				break;
++			}
++			fallthrough;
++		case IUCV_OPEN:
+ 			if (val < 1 || val > U16_MAX)
+ 				rc = -EINVAL;
+ 			else
+@@ -1947,7 +1969,8 @@ static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
+ {
+ 	struct iucv_sock *iucv = iucv_sk(sk);
  
- 	nsk = iucv_sock_alloc(NULL, sk->sk_protocol, GFP_ATOMIC, 0);
--	bh_lock_sock(sk);
- 	if ((sk->sk_state != IUCV_LISTEN) ||
- 	    sk_acceptq_is_full(sk) ||
- 	    !nsk) {
-@@ -2038,7 +2152,6 @@ static int afiucv_hs_callback_syn(struct sock *sk, struct sk_buff *skb)
- 		err = dev_queue_xmit(skb);
- 		if (nsk)
- 			iucv_sock_kill(nsk);
--		bh_unlock_sock(sk);
- 		goto out;
- 	}
- 
-@@ -2068,7 +2181,6 @@ static int afiucv_hs_callback_syn(struct sock *sk, struct sk_buff *skb)
- 		sk->sk_data_ready(sk);
- 	} else
- 		iucv_sock_kill(nsk);
--	bh_unlock_sock(sk);
- 
- out:
- 	return NET_RX_SUCCESS;
-@@ -2085,9 +2197,7 @@ static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
- 		return NET_RX_SUCCESS;
- 	}
- 
--	bh_lock_sock(sk);
- 	afiucv_hs_synack(sk, iucv_trans_hdr(skb)->window);
--	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
- }
-@@ -2103,9 +2213,7 @@ static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
- 		return NET_RX_SUCCESS;
- 	}
- 
--	bh_lock_sock(sk);
- 	afiucv_hs_synfin(sk);
--	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
- }
-@@ -2121,10 +2229,8 @@ static int afiucv_hs_callback_fin(struct sock *sk, struct sk_buff *skb)
- 		return NET_RX_SUCCESS;
- 	}
- 
--	bh_lock_sock(sk);
- 	if (sk->sk_state == IUCV_CONNECTED)
- 		afiucv_hs_fin(sk);
--	bh_unlock_sock(sk);
- 	consume_skb(skb);
- 	return NET_RX_SUCCESS;
- }
-@@ -2139,6 +2245,7 @@ static int afiucv_hs_callback_win(struct sock *sk, struct sk_buff *skb)
- 	if (!iucv)
- 		return NET_RX_SUCCESS;
- 
-+	/* also runs while a task owns the socket, see afiucv_hs_defer() */
- 	if (sk->sk_state != IUCV_CONNECTED)
- 		return NET_RX_SUCCESS;
- 
-@@ -2159,6 +2266,7 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
- 		return NET_RX_SUCCESS;
- 	}
- 
-+	/* also runs while a task owns the socket, see afiucv_hs_defer() */
- 	if (sk->sk_state != IUCV_CONNECTED) {
+-	if (!iucv || sk->sk_state != IUCV_BOUND) {
++	if (!iucv || sk->sk_state != IUCV_BOUND ||
++	    !READ_ONCE(iucv->syn_sent)) {
  		kfree_skb(skb);
  		return NET_RX_SUCCESS;
-@@ -2191,12 +2299,184 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
- 	return NET_RX_SUCCESS;
- }
+ 	}
+@@ -1968,7 +1991,8 @@ static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
+ {
+ 	struct iucv_sock *iucv = iucv_sk(sk);
  
-+/**
-+ * afiucv_hs_stray() - test for a frame that no state of the socket can use
-+ * @sk:		the socket the frame is for, under bh_lock_sock()
-+ * @flags:	the flags of the frame
-+ *
-+ * A stray never waits for the owner. Every frame for a closed socket is
-+ * one: the test is SOCK_ZAPPED, since __iucv_sock_close() leaves IUCV_BOUND
-+ * as it is. A frame finds such a socket only if it was looked up before
-+ * close() cleared hs_dev. A SYN is one outside IUCV_LISTEN; a full accept
-+ * queue is not tested here. A SYN|ACK or SYN|FIN is one outside IUCV_BOUND
-+ * or for a socket that sent no SYN.
-+ * A FIN, data, SHT or WIN frame is one unless the socket is connected or a
-+ * recorded SYN|ACK is about to connect it. Data, SHT and WIN are strays too
-+ * once the peer's FIN is recorded: the socket stays IUCV_CONNECTED until
-+ * the FIN is applied. A frame with any other flags is one in every state.
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ * Return: true if the frame is to be freed or, for a SYN, refused.
-+ */
-+static bool afiucv_hs_stray(struct sock *sk, u8 flags)
-+{
-+	struct iucv_sock *iucv = iucv_sk(sk);
-+
-+	if (sock_flag(sk, SOCK_ZAPPED))
-+		return true;
-+
-+	switch (flags) {
-+	case 0:
-+	case AF_IUCV_FLAG_SHT:
-+	case AF_IUCV_FLAG_WIN:
-+		if (iucv->hs_pending & AF_IUCV_PEND_FIN)
-+			return true;
-+		fallthrough;
-+	case AF_IUCV_FLAG_FIN:
-+		return sk->sk_state != IUCV_CONNECTED &&
-+		       !(iucv->hs_pending & AF_IUCV_PEND_SYNACK);
-+	case AF_IUCV_FLAG_SYN:
-+		return sk->sk_state != IUCV_LISTEN;
-+	case AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK:
-+	case AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN:
-+		return sk->sk_state != IUCV_BOUND ||
-+		       !READ_ONCE(iucv->syn_sent);
-+	}
-+	return true;
-+}
-+
-+/**
-+ * afiucv_hs_defer() - test whether a data, SHT or WIN frame has to wait
-+ * @sk:		the socket, owned by a task, under bh_lock_sock()
-+ *
-+ * These frames do not change sk_state and are handled on arrival, also
-+ * while a task owns the socket. They wait in the socket backlog only if:
-+ *
-+ * - a SYN|ACK is recorded and not applied yet: the socket is still
-+ *   IUCV_BOUND, where data is freed and a WIN ignored;
-+ * - frames wait already: a later one must not overtake them, and
-+ *   sk_backlog.len stays non-zero until __release_sock() has run them all.
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ * Return: true if the frame has to wait in the backlog.
-+ */
-+static bool afiucv_hs_defer(struct sock *sk)
-+{
-+	return (iucv_sk(sk)->hs_pending & AF_IUCV_PEND_SYNACK) ||
-+	       sk->sk_backlog.len != 0;
-+}
-+
-+/**
-+ * afiucv_hs_record() - keep a control frame for the task that owns the socket
-+ * @sk:		the socket, owned by a task, under bh_lock_sock()
-+ * @skb:	the frame, consumed here
-+ * @flags:	the flags of the frame: SYN|ACK, SYN|FIN or FIN
-+ *
-+ * Not queued: nothing resends a control frame, and the socket backlog has
-+ * to refuse a pfmemalloc skb. A bit in hs_pending is kept instead, and the
-+ * window of a SYN|ACK. The first reply to our SYN decides; a FIN is applied
-+ * after it.
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ */
-+static void afiucv_hs_record(struct sock *sk, struct sk_buff *skb, u8 flags)
-+{
-+	struct iucv_sock *iucv = iucv_sk(sk);
-+
-+	switch (flags) {
-+	case AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK:
-+		if (!(iucv->hs_pending & AF_IUCV_PEND_SYNREPLY)) {
-+			iucv->hs_pending_window = iucv_trans_hdr(skb)->window;
-+			iucv->hs_pending |= AF_IUCV_PEND_SYNACK;
-+		}
-+		break;
-+	case AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN:
-+		if (!(iucv->hs_pending & AF_IUCV_PEND_SYNREPLY))
-+			iucv->hs_pending |= AF_IUCV_PEND_SYNFIN;
-+		break;
-+	case AF_IUCV_FLAG_FIN:
-+		iucv->hs_pending |= AF_IUCV_PEND_FIN;
-+		break;
-+	}
-+	consume_skb(skb);
-+}
-+
-+/**
-+ * afiucv_hs_backlog_add() - make a frame wait for the task that owns the socket
-+ * @sk:		the socket, owned by a task, under bh_lock_sock()
-+ * @skb:	the frame
-+ * @flags:	the flags of the frame: a SYN, or a data, SHT or WIN frame
-+ *
-+ * sk_add_backlog() is not used: its limit is in bytes and counts the
-+ * receive queue too, while the window is in frames. So frames are counted:
-+ *
-+ * - data, SHT and WIN up to the window given to the peer plus one. They
-+ *   wait only from the SYN|ACK to our SYN until the owner has run them, and
-+ *   a peer that keeps to its window sends at most that many data frames
-+ *   and its SHT by then, and no WIN;
-+ * - SYNs up to the accept queue plus the one sk_acceptq_is_full() admits.
-+ *
-+ * The counts restart only when __release_sock() has run every frame, so a
-+ * peer cannot keep the owner in its loop. Past the limit a frame is
-+ * dropped and a SYN refused; so is a pfmemalloc skb, on which
-+ * __sk_backlog_rcv() BUG()s unless the socket is SOCK_MEMALLOC. A waiting
-+ * SYN is cut to its header, all the reply needs, and holds its device:
-+ * close() drops hs_dev before the release runs the SYN.
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ */
-+static void afiucv_hs_backlog_add(struct sock *sk, struct sk_buff *skb,
-+				  u8 flags)
-+{
-+	struct iucv_sock *iucv = iucv_sk(sk);
-+	unsigned int *count;
-+	unsigned int limit;
-+
-+	if (!sk->sk_backlog.len) {
-+		iucv->hs_backlog_data = 0;
-+		iucv->hs_backlog_syn = 0;
-+	}
-+	if (flags == AF_IUCV_FLAG_SYN) {
-+		count = &iucv->hs_backlog_syn;
-+		limit = READ_ONCE(sk->sk_max_ack_backlog) + 1;
-+	} else {
-+		count = &iucv->hs_backlog_data;
-+		limit = iucv->msglimit + 1;
-+	}
-+	if (*count >= limit ||
-+	    (skb_pfmemalloc(skb) && !sock_flag(sk, SOCK_MEMALLOC)))
-+		goto refuse;
-+	if (flags == AF_IUCV_FLAG_SYN) {
-+		if (pskb_trim(skb, sizeof(struct af_iucv_trans_hdr)))
-+			goto refuse;
-+		BUILD_BUG_ON(sizeof(struct iucv_skb_cb) >
-+			     sizeof_field(struct sk_buff, cb));
-+		netdev_hold(skb->dev, &IUCV_SKB_CB(skb)->dev_tracker,
-+			    GFP_ATOMIC);
-+	}
-+	__sk_add_backlog(sk, skb);
-+	/* a window of 65535 frames of 64K each would wrap the int */
-+	sk->sk_backlog.len = min_t(u32, sk->sk_backlog.len + skb->truesize,
-+				   INT_MAX);
-+	(*count)++;
-+	return;
-+
-+refuse:
-+	if (flags == AF_IUCV_FLAG_SYN) {
-+		afiucv_hs_callback_syn(NULL, skb);
-+	} else {
-+		sk_drops_inc(sk);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_SOCKET_BACKLOG);
-+	}
-+}
-+
- /**
-  * afiucv_hs_dispatch() - run the callback of a frame
-  * @sk:		the socket the frame is for, or NULL if there is none
-  * @skb:	the frame
-  *
-- * Context: Softirq.
-+ * Context: BH disabled. @sk is under bh_lock_sock(), or owned by the caller
-+ * in afiucv_hs_backlog_rcv().
-  * Return: NET_RX_SUCCESS.
-  */
- static int afiucv_hs_dispatch(struct sock *sk, struct sk_buff *skb)
-@@ -2242,6 +2522,73 @@ static int afiucv_hs_dispatch(struct sock *sk, struct sk_buff *skb)
- 	return err;
- }
- 
-+/**
-+ * afiucv_hs_backlog_rcv() - sk_backlog_rcv, run a frame that waited
-+ * @sk:		the socket, owned by the caller
-+ * @skb:	the frame
-+ *
-+ * Frames run in the order of arrival. The reply to our SYN came before any
-+ * of them, so it is applied first. A SYN is refused if the listener was
-+ * closed or its accept queue filled meanwhile.
-+ *
-+ * Context: Process context, socket owned by the caller, no sk_lock.slock.
-+ * Return: 0.
-+ */
-+static int afiucv_hs_backlog_rcv(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct net_device *dev = NULL;
-+	netdevice_tracker tracker;
-+
-+	afiucv_hs_apply_now(sk, AF_IUCV_PEND_SYNREPLY);
-+	if (iucv_trans_hdr(skb)->flags == AF_IUCV_FLAG_SYN) {
-+		/* held by afiucv_hs_backlog_add(); the reply uses up the skb */
-+		dev = skb->dev;
-+		tracker = IUCV_SKB_CB(skb)->dev_tracker;
-+		if (sk->sk_state != IUCV_LISTEN || sk_acceptq_is_full(sk)) {
-+			afiucv_hs_callback_syn(NULL, skb);
-+			netdev_put(dev, &tracker);
-+			return 0;
-+		}
-+	}
-+	/* BH off: the callbacks take message_q.lock with spin_lock() */
-+	local_bh_disable();
-+	afiucv_hs_dispatch(sk, skb);
-+	local_bh_enable();
-+	if (dev)
-+		netdev_put(dev, &tracker);
-+	return 0;
-+}
-+
-+/**
-+ * afiucv_hs_rcv_owned() - handle a frame while a task owns the socket
-+ * @sk:		the socket, under bh_lock_sock()
-+ * @skb:	the frame
-+ * @flags:	the flags of the frame
-+ *
-+ * A SYN|ACK, SYN|FIN or FIN is recorded, a SYN waits in the backlog, and a
-+ * data, SHT or WIN frame is handled now unless afiucv_hs_defer() says wait.
-+ *
-+ * Context: Softirq, under bh_lock_sock().
-+ * Return: NET_RX_SUCCESS.
-+ */
-+static int afiucv_hs_rcv_owned(struct sock *sk, struct sk_buff *skb, u8 flags)
-+{
-+	switch (flags) {
-+	case AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK:
-+	case AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN:
-+	case AF_IUCV_FLAG_FIN:
-+		afiucv_hs_record(sk, skb, flags);
-+		return NET_RX_SUCCESS;
-+	case AF_IUCV_FLAG_SYN:
-+		break;
-+	default:
-+		if (!afiucv_hs_defer(sk))
-+			return afiucv_hs_dispatch(sk, skb);
-+	}
-+	afiucv_hs_backlog_add(sk, skb, flags);
-+	return NET_RX_SUCCESS;
-+}
-+
- /*
-  * afiucv_hs_rcv() - base function for arriving data through HiperSockets
-  *                   transport
-@@ -2313,18 +2660,27 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
- 	if (!iucv)
- 		sk = NULL;
- 
--	/* no sock
--	how should we send with no sock
--	1) send without sock no send rc checking?
--	2) introduce default sock to handle this cases
--
--	 SYN -> send SYN|ACK in good case, send SYN|FIN in bad case
--	 data -> send FIN
--	 SYN|ACK, SYN|FIN, FIN -> no action? */
-+	/* no socket: a SYN is refused, anything else freed */
-+	if (!sk)
-+		return afiucv_hs_dispatch(NULL, skb);
- 
--	err = afiucv_hs_dispatch(sk, skb);
--	if (sk)
--		sock_put(sk);
-+	bh_lock_sock(sk);
-+	if (afiucv_hs_stray(sk, trans_hdr->flags)) {
-+		if (trans_hdr->flags == AF_IUCV_FLAG_SYN)
-+			afiucv_hs_callback_syn(NULL, skb);
-+		else if (trans_hdr->flags == AF_IUCV_FLAG_FIN ||
-+			 (trans_hdr->flags == AF_IUCV_FLAG_WIN &&
-+			  skb->len == sizeof(struct af_iucv_trans_hdr)))
-+			consume_skb(skb);	/* ignored, not dropped */
-+		else
-+			kfree_skb_reason(skb, SKB_DROP_REASON_NO_SOCKET);
-+	} else if (sock_owned_by_user(sk)) {
-+		err = afiucv_hs_rcv_owned(sk, skb, trans_hdr->flags);
-+	} else {
-+		err = afiucv_hs_dispatch(sk, skb);
-+	}
-+	bh_unlock_sock(sk);
-+	sock_put(sk);
- 	return err;
- }
- 
+-	if (!iucv || sk->sk_state != IUCV_BOUND) {
++	if (!iucv || sk->sk_state != IUCV_BOUND ||
++	    !READ_ONCE(iucv->syn_sent)) {
+ 		kfree_skb(skb);
+ 		return NET_RX_SUCCESS;
+ 	}
 
 -- 
 2.56.1
