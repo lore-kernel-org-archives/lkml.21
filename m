@@ -1,65 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764574;
-	b=xxpBdds8S4Fcx20o82kU8lbzvIcnPYMV+VYzutCR6DlN7jrbbdogjQkz8mbLgI8bZ34i
-	 I9hQy2gH11/G/lNwgc6bv9SD+HVIaBDNLH0HoAxxMpzcquK+oO78kprS2s4qtqq57E3yx
-	 4WANzrZDaw6IipD0Mv7C+x/C4VifbLQSegf4uju6lyVKyxoyfImOaEtQ6U9yEO0qdS/hZ
-	 bbwLy7Kv9NNCOezPbo7FAKmO+jtZumm4jxFck3RUDqQjq+bEdmkJhxEo8UY++kM2rRWEX
-	 OGlgd4Ie60QGiHbpWKW/xzuwIxXqH5BUIxyQMYVNk4XyysHIymlrzbjAMWdg851Lfpw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764574;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
-	b=gfnLW9INYcBsxHgoNzQlkC+1mgAh2dZgR8Uq7BJx+jZd8sdabpoVU0iFVn9Jm9obxMhU
-	 //cFSEylrZDsc0lhOa9miOvmMFmUO4GjVe30OIm/JZLfOO8aKiV/aiJIU5nYSxTH5csfn
-	 MI9wpXAfbdOKl7GedtfP3tvpXOBnmn3NtsATo46I6TcX+MKNQurO1JqOYBdDnrR/q2wDc
-	 7XsGqmHRwfQS06auVkICZbgwJqc885kjgrjcVihzE6Cd0wAyphwHNI9BVhzZm1eedaoAk
-	 LKXaULFfveKuZBY2MS6AeYcBRNUvIdNmZHR1ZaBiGJfNOqKpkIHzVxr7vVW6jUIpDUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797764650;
+	b=EPN/SC//pbWqdy+CoDHmMR3rJJHFsfcRKrD+uYeEfKoxKqJiXUmBe6Yv+XPlaTsSgbbd
+	 WUDePXIIyvLFfu0YM4eUC0GeO08PglzLHQoZjZB6FUcipa17Gv7TD29+dzjcTXIc6bxkI
+	 iSMe5V4OgBcvONBufddGoYUgM8ANbO9TZsUE7V/NBiR1mUAPNY0JkT32XMINb4qeP775L
+	 EqVEzMqYBIbB7W2WxZgD573B8KAcaUoearEqLZ6xVy6LX5QsQ2edWjzUi8CzCe+Yi1n6A
+	 o+ldTYHn0n0WlEiP66hK1prGMOgVJBH33h/GUzWUGLxwW2o91nX+m/Bpso7fOWTMzoA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764650;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=xLgDmXOIowXBDWg0CdFxes7P7GVrnTUYzR7tUMmCmVo=;
+	b=sV0HkpZ0w1HNBvaQSaB1MaC+tjPQKMI9uPyia5yAn3VaQyULs4Jj4nGGeya8iR97WPp1
+	 prN2m0p4zuWxQxTTDfTI6Fs/h/mwRUtAx2Uqr7HVowscxyqb24dufumwpvCnbAWted7sR
+	 smdxzCwFPf2vXutWLZncIcIUTvkEAb90wwij8M1itJO33Tp6SSsFBI3KL6lXKknOW0t7X
+	 CoO35tMIB17RydNE8TWKJR/IF97D4EaR3e6maQEuFcaSpzkWP1MgRMvdcskCxp+/D4ZYh
+	 M9oNW/4Yw70QmrpIElbVhu+bRPh7QXP0rbgZqQd6WEoRWeovQ75PzwlvssP3Rf9o/Xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+4v3KcX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0B7606A32F;
-	Sun, 20 Dec 2026 11:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB78606A31A;
+	Sun, 20 Dec 2026 11:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708801F000DC;
-	Sun, 20 Dec 2026 11:02:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+4v3KcX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797764650;
+	b=dgGPVcoZlVT5a8c/dPPsMp0kPsxrGpppISBk1tarzA1QE6VgvPLjsCj5SdgzGCduTRRL
+	 WJ3bFjtEIy+U96zO+p+Bz4gHQOjbciY1bemSdLC3RWM03rXNnwAuV+jTfzainZsY22QHZ
+	 Mi09LEs+tA6nWszJMfJt858/4swPAj18Axh+QTQzk/eITFETObXBTCiXPqCZyl/VniFrd
+	 XD2OhvbPvftR7qpDbBFkGpuNC39vgCTwoXOiHmBRzURmQGiRFeGYlAzN8RvXv/E4HKji0
+	 6A1zsTiLYW4FKh2sCUPtFAdfo/0C+Yr7Uzb1Cep48ZaMqXSds0vcshl8ouH0Z4HMudw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797764650;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xLgDmXOIowXBDWg0CdFxes7P7GVrnTUYzR7tUMmCmVo=;
+	b=AmZ3Az2hyhKY8BTCTGyyT+hZGh9qDvJkOV1UHuF3p382K/9gM0lQJtCaGy6SXALjByOI
+	 daUl5dmYWMIVAOBZNAPNfl6iBjZgqigG5pqzHkbla8rwhwxhFoBuWxSF62gia+TQfEn5h
+	 3PRwukVkvmeTM3dV+4hihNO01t6u8ulhuCnUpMSQoQEwmb4DSDhy15PHrhwXLtPvOFXxE
+	 1VHNthPmPIcN+xOyg+0phF1nv7jtaKUNVhxVO04jpd47UYTtCgvcFtkWQSW/OSievF+0d
+	 UVXNS2lTBLSe2gOC/shMcy7gfNBacJmRsC4CBx1tioOaGNDohLWaZRAxKIQXhUfbEww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8EE1A1F000D9;
+	Sun, 20 Dec 2026 11:04:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797764573;
-	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Evm5tGyY29EUbcTMr3bh7hdi3YV9tD73Xyg01OJrf79rqepP2jdkAzR9a3ZdxGQvq
-	 EfWlRrStlsyyw//lSCI7nsWiofIc7Tgujvzjx8X5rjRTul+eickdvRhmcRQj6xoSH8
-	 TEzCydIwNIyhZO6VtH0YWQvGwoi4qZ5fcyt2ICodawYTeQIKfRXWFhg7pkreO4ksPR
-	 nTIufx4ffUnwKdHwZa0Cej2Jg44bsHK4TsOKxuuoRNmQZWraHcrgmksxvj9kUJ7sza
-	 7FofAbtDfVR0pWAEE1Tqo3FvLPAz3605Qw0VOW/O0cqR6cbU9N6QB4bPpWEE9ZswqJ
-	 B2wkyFBCh5rEg==
-Subject: Re: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from
- runtime suspend
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 20 Dec 2026 11:02:52 +0000
-Message-ID: <179776457200.3147.5237483525725191840@kernel.org>
-In-Reply-To: <20261216102346.2580138-5-antonio@mandelbit.com>
-References: <20261216102346.2580138-5-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797764650;
+	bh=xLgDmXOIowXBDWg0CdFxes7P7GVrnTUYzR7tUMmCmVo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=G+4v3KcXfVg+lUeOs7Ih2Kb+ZRdhIU/Xu4GrS84ErLtdd+dm5uReAzv5Fs3pVDmKb
+	 aYK1BolBfPa/lqJEMAzXWW9KI6CgL8g/h6ZPc0XuwAVpJWeMF0vpf48NcOuqbqfu5i
+	 eYshicWGiBpk6iHR1cOSll/XyBLY9NFzasQqyGoc3cpprqm7VGI9gEpVPDLUkd2nmF
+	 Suu1bTZg2MZ0JiDWGNW0PqHqjtqVNw/Pu5JSBtQOcwViD4hqMUeb8e6zHmJ0NbB9aF
+	 v+Et+l67aBOKUcw/PTyXk4zJbYo9xnT42i0GsFUIvob/wPqnhLl8qQhqihmZQ3ZmxT
+	 AY6aFHUu9CLXA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1C02055C73;
+	Sun, 20 Dec 2026 11:04:09 +0000 (UTC)
+From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
+Subject: [PATCH 0/3] KVM: x86: Fix emulated stores of segment selectors to
+ memory
+Date: Sun, 20 Dec 2026 13:04:06 +0200
+Message-Id: <20261220-kvm-emulate-store-sreg-v1-0-60d4c67cf162@ahmedabdelfattah.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,152 +84,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche3YT2pQefBXjAcqAqwJmtxATw
+ rtb9TLJd5h/J4MKjM7VTopNTJa5wJ0qSrd2HsHSF5OvfXTeRX5sE2Nan20GW160rGLkGr5rYh8
+ QQqJyfikGef/Cl+vftnZ3pPyt0XF8AD9LQCF6AAAA
+X-Change-ID: 20261216-kvm-emulate-store-sreg-0e2b56d4e44c
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Cc: Nadav Amit <nadav.amit@gmail.com>, kvm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797764648; l=2391;
+ i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
+ bh=RPr3AyDpxomiqZnurKJJIK/8ljHKHp4KzxujayxO31g=;
+ b=SH08gdYESOgkMg+62hhGp0iYryLRmVEm+aJzaPrXVftx3f5EhuSlZ2dwe6OuM4hJA+RQFi/WA
+ YQ+fNsYC9e6Dh0nlq2a+FaFqR7uuBh+rvVBjyvGKtbmX0dJfDbTQ2Zx
+X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
+ pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
+X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
+ auth_id=1438
+X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Reply-To: me@ahmedabdelfattah.dev
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+KVM's emulator gets two things wrong when MOV from a segment register,
+SLDT or STR stores to memory.  With REX.W, it writes eight bytes instead
+of two, overwriting the six bytes after the operand.  For SLDT and STR,
+it also reads the destination first, so a two-byte destination at the
+end of a page, with the next page not present, gets a #PF that the CPU
+doesn't raise.  Patch 1 fixes the store size, patch 2 drops the read,
+patch 3 adds a test that compares each emulated instruction with the
+CPU's.
 
-Low priority / nit picks for your consideration:
+A guest gets these instructions emulated when KVM emulates UMIP on an
+Intel CPU without it (SLDT, STR), when the destination is MMIO or a
+write-protected page, or with the forced emulation prefix.  Found by
+inspection.
 
-- [Low] In the commit message body of "igb: fix RTNL assertions when
-  resuming from runtime suspend", the patch does not say that it depends…
-- [Low] The new comment above igb_rtnl_resume_task() in
-  drivers/net/ethernet/intel/igb/igb_main.c names the wrong guards.
+Tested on an Intel Core i7-7700HQ (Kaby Lake, no APICv, no UMIP), with
+the patched kernel running in a KVM guest and the tests running inside
+it, i.e. with KVM on nested VMX.  The new test needs
+kvm.force_emulation_prefix=1.  Without the series, and with only patch
+1, it fails on the SLDT at the end of a page ("Wanted no exception for
+OSZ32 SLDT, got 14").  With only patch 2, it fails on the REX.W MOV to
+memory ("Wanted 0xffffffffffff0010 for OSZ64 MOV_ES, got 0x10").  It
+passes with both.
 
---
+The x86 KVM selftests, built from kvm-x86/next, and kvm-unit-tests (with
+kvm.force_emulation_prefix=1) give the same results with and without the
+series.  On this setup, vmx_preemption_timer_test and kvm-unit-tests'
+vmx fail intermittently and vmx_vmcs_shadow_test times out, with and
+without the series.  Also built with KVM_INTEL=m, KVM_AMD=m and
+KVM_WERROR=y, plus KVM_SMM, KVM_XEN and KVM_HYPERV.  Not tested on AMD,
+but the emulator is common code.
 
-igb: fix RTNL assertions when resuming from runtime suspend
+---
+Ahmed Abdelfattah (3):
+      KVM: x86: Store 16 bits for MOV/SLDT/STR to memory, even with REX.W
+      KVM: x86: Don't read the destination of SLDT and STR
+      KVM: selftests: Test emulated MOV from a segment register, SLDT and STR
 
-On runtime resume, which runs without RTNL, __igb_open() no longer sets
-the real queue counts or links queues to NAPIs. A new
-igb_rtnl_resume_task() work item takes RTNL and does that work instead.
-Until the work item runs, igb_xmit_frame() drops packets for stack queues
-the device no longer has, and the RTNL assertion for the RSS key moves
-from igb_write_rss_key() to igb_set_rxfh().
+ arch/x86/kvm/emulate.c                            |   6 +-
+ tools/testing/selftests/kvm/Makefile.kvm          |   1 +
+ tools/testing/selftests/kvm/x86/store_sreg_test.c | 119 ++++++++++++++++++++++
+ 3 files changed, 123 insertions(+), 3 deletions(-)
+---
+base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+change-id: 20261216-kvm-emulate-store-sreg-0e2b56d4e44c
 
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Best regards,
+--  
+Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index d11bb83ff70ab..7b93c0d53c381 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
-[ ... ]
-
-> @@ -4169,10 +4172,45 @@ static int igb_sw_init(struct igb_adapter *adapter)
->  	return 0;
->  }
->  
-> +static void igb_link_queue_napis(struct igb_adapter *adapter)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < adapter->num_q_vectors; i++)
-> +		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-> +}
-> +
-> +/* Some settings need RTNL, which isn't held when resuming from runtime
-> + * suspend: apply them from here instead, if the device is still up. Once
-> + * it's resumed, no resume or suspend can run until pm_runtime_put(). There
-> + * are no q_vectors after a failed resume, or a system suspend or shutdown
-> + * that started after the runtime resume.
-> + */
-
-[Severity: Low]
-Is this comment accurate about what guards the work item?
-
-The usage reference taken by pm_runtime_get_sync() only blocks runtime
-suspend. A system suspend through igb_suspend()->__igb_shutdown() with
-runtime == false can still run, and so can __igb_resume() with
-rpm == false. Both take rtnl_lock(), and that is what keeps them out of
-this work item:
-
-__igb_shutdown() {
-	...
-	if (!runtime) {
-		rtnl_lock();
-	...
-}
-
-The next sentence of the same comment also says a system suspend can
-start after the runtime resume.
-
-The part about "no q_vectors after a failed resume" only holds when
-igb_init_interrupt_scheme() fails. __igb_open() can also fail during
-resume, in igb_setup_all_tx_resources(), igb_setup_all_rx_resources() or
-igb_request_irq() on the MSI or legacy path. Its error labels free the
-IRQs and rings but never call igb_clear_interrupt_scheme():
-
-err_set_queues:
-	igb_free_irq(adapter);
-err_req_irq:
-	igb_release_hw_control(adapter);
-	igb_power_down_link(adapter);
-	igb_free_all_rx_resources(adapter);
-err_setup_rx:
-	igb_free_all_tx_resources(adapter);
-err_setup_tx:
-	igb_reset(adapter);
-
-__igb_resume() doesn't clear them either, so adapter->num_q_vectors
-stays non-zero.
-
-After a failed runtime resume, the num_q_vectors check isn't what
-protects the work item. pm_runtime_get_sync() returns -EINVAL because
-power.runtime_error is set.
-
-A failed system resume doesn't set runtime_error, and the runtime status
-stays RPM_ACTIVE. Suppose a work item queued by an earlier runtime
-resume is still pending at that point. It would see pm_runtime_get_sync()
-return 1, netif_running() true and num_q_vectors != 0. Could it then
-call netif_set_real_num_queues() on a detached device and link the stack
-queues to NAPIs that were never enabled?
-
-Could the comment name RTNL and the return value of
-pm_runtime_get_sync() as the actual guards?
-
-> +static void igb_rtnl_resume_task(struct work_struct *work)
-> +{
-> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
-> +						   rtnl_resume_task);
-> +	struct device *dev = &adapter->pdev->dev;
-> +
-> +	rtnl_lock();
-> +	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
-> +	    adapter->num_q_vectors) {
-
-[Severity: Low]
-This work item takes RTNL and then resumes the device synchronously.
-That is only deadlock-free if the runtime suspend path never waits for
-RTNL. That guarantee comes from the earlier patch "igb: don't wait for
-RTNL when runtime suspending":
-
-__igb_shutdown() {
-	...
-	if (!runtime) {
-		rtnl_lock();
-	} else if (!rtnl_trylock()) {
-		schedule_work(&adapter->rpm_retry_task);
-		return -EBUSY;
-	}
-	...
-}
-
-Without that patch, __igb_shutdown() calls rtnl_lock() unconditionally,
-including on runtime suspend. If a runtime suspend is in RPM_SUSPENDING,
-rpm_resume() here waits uninterruptibly for it to finish. Meanwhile the
-suspend waits for the RTNL this work item holds.
-
-Should the commit message body state the dependency on "igb: don't wait
-for RTNL when runtime suspending" and on "igb: resume the device before
-changing XDP or XSK settings"? The only mention is the "patch 1" remark
-in the notes below the --- line, and those notes are dropped on apply.
-
-The patch has Cc: stable, its Fixes: tags differ from those of the
-prerequisites, and there is no "# depends on" note. The other patches
-in the series that have prerequisites name them in their bodies.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102346.2580138-1-antonio%40mandelbit.com
