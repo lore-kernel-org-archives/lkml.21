@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727462;
-	b=MmuZVPfnXEWr/m/ZJ5XtbqRMqr8jtodbgsgiw/a8cPao2ZhCSuQyymjN8nfEZ5603/h/
-	 ufmvhp1LKPK0Ovgx9rCK/C5QFM0HDcWRxhpCKiUVpRZGk5ztLj0SZTe8b2pmPjZ4kX8mG
-	 vZ3XtKhHv4WW+pwIEf8IjSsy/6kfSbT2m+XDxdQhL+nRa+6FkL8NDfP+mqc2W9Lw2YILn
-	 BwyERvgYJmoRuN3fj/SInSOb6TRBjk0TNgFz8a7VxuE5hMXcYU1vIFd704HBErtLJUofc
-	 0LxCT6qO2N6HgdHgQz3i/ua2RyUCi1AJcUJnqJPIhFpn7UeEgTOummgi2gBHPeZBTsQ==
+	t=1797727476;
+	b=1MKOUY3RnopDHWqQ0+j11CnqZj7UtmBEicLGSuLf+6IT4YNNO63ntiJHc8qBI3b2TR46
+	 JVty+Ecf3zwhmwz/bGItSiapBPyi/jCVTsPal/zI9CKVW22nJxO/m/ZkNoqijl9xDZA/R
+	 J1XEg86QhVJ8uakwBIiEwlwNkG3fPKKAG7YAQWMO2wyFAs/u1TWpuDfIP0+KZiViOdQO6
+	 wx1/zEsjWtkGWuabRtbj0BwJClr0AkJoMdcGVDiwC778xHHHYDRkkFjdQpitkUmx2nrv1
+	 idQH0u+MNwjDaspodmcJmARw7XPDs+LDJoIhhWCKS3X3ebq5Ixdv9soLN/4wDX4HJUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727462;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5ICtaFigEnT/rXnlu09+gizySiYeheZM4bpxZW2bmU4=;
-	b=Yqo02sNC28XzHUwz5Q4oPPgQf0sXFxFXNB9EW25Zs8YBE8xoY+bE7T6Gu0DQyv/lFTJB
-	 C7EpWagaC+j2pXyE9FxxC0OE8F2fV/vDh8CpB72ugbyZFC6KxLsucHMJzux15Wx0+GH1q
-	 ymvBLxxefpmxrBnmvQ4kd/n0/SOpPUeLeXO3diOAoGjm7soZpXfmWUD69KajZ91gXb8Sv
-	 aICcHt0NPHXWazZXzRQA6G/DS5ddDwTgxJXJfViyf/Atsbw2vZEW80xY9Ra/XbT0KUYCQ
-	 pkA7VKAYO5nhI3iJvcRNp3JtMNeHiqMKlOforhRkUipF3JmdJ3HIdTaX2SvTYHdb9aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727476;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=JuR4zc5x1+A8dKAlK9UaNg0sH4vLgB+uzBDi6AqjoO8=;
+	b=cneDCKBnZzavSfHlKPq/Xhq4ww7AuYyyaO5Zf5EYRpO4tv80uxc3VehT9xaCWZ7FrCQ0
+	 9fSLGZTGoFDCg1qgV86LheVx+J45VMDnIkbMd5C1ay6lso3yDoaMgAEpj6hXnq/TcTdC1
+	 MYVAahyk7blD2Bmlct0QjlFv5SABupSrK0p5GbIlg+Is0rL4RrJxBEoBk+Aeo6upmeS5G
+	 HUUE8bqld8o1ZxD34JoMf6Qj/1jQcdX5efe/vGr8luKgHdsRdGDlgWoXuOVkLat2axCHl
+	 zBm4XQlKu1J/GwncMaI7z7A3J/c+7hZIWcbZfnWBb79MfKNKZ6TRFXCugJnCN9bJPQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QQOVY/w2";
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9v8ezlA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C651C606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 00:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C651C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32578606A32F;
+	Sun, 20 Dec 2026 00:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QQOVY/w2
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso1928904f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:44:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797727460; x=1798332260; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ICtaFigEnT/rXnlu09+gizySiYeheZM4bpxZW2bmU4=;
-        b=QQOVY/w26t2SVFGWA1IQDtmG3tkMAifyQ8JWrOPb3WPiwq7FUpnf9mNKztUqqCr9yv
-         fKJoWu3Fa49/XPSinTVqwWalTbDwqH5qrSU3wcyFLRvjRp8AkclUtRRapwdFjGksmU6N
-         UEMNnkHYTBGlxkRRlsJk7yhj1a+SAN0izh6EnfK+GwBwNE5xyRpOv01uKGjZ+Uxfkrtu
-         25zAJE6HpLVPJ6ROeChU+3FVBcUZTfyRZGXgI9BIAsq3JP9U1JtgrE65rOoSQOscEJAb
-         lkMuyZLbP4hr0VrkS0fUXTc7dY05+lvptsFPzoYB/kaolBFm5PDFw14LmIrWXwZc++MT
-         /XDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797727460; x=1798332260;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5ICtaFigEnT/rXnlu09+gizySiYeheZM4bpxZW2bmU4=;
-        b=QzA7HtHjvdbmnlSRqAiSM2fEDvmxhzs4PGxaaoptiIPNrlcy6ZuHuiWzpOja5cKQ2M
-         q9lmkPgDScwqHTDCteRt1aqiNWFF4vMEkkRG6a6ziQGYEI/KDImSQrja+RQBPYmE0Ze1
-         rhyYKae3z1ELus/sV0zZkxbJTLU2rc2LrfoKYJOSKtXmNKL4uEAnVvY9MA186x6MhbM6
-         tnLYrV0sa6EJ8iC4XBYxqlw51ZK4y9WkSJggPpPSXFa3cwiiMCqnf1bnrA4BW47dcns0
-         kVIrLblFGuO4ML7aI4fmix6ToaR/n+mi9VE6yLOmCiXi8sbC+RJPTF8jjnFYk0v8zq2x
-         VFoA==
-X-Forwarded-Encrypted: i=1; AL+hErFYsNa+tyRa9fJATDsSWBdzgssMh9bWqQAEaBdZ1cS5NuAeN5Emypw9G9ikKOXFhc/LRnRI/x6IjvFXofw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmY6wNQ63EtjJbiSw4XiD+X2/+OsKWF96Prtr60dEFkwTvmSm2
-	BmmWOj27n017wLQUXFFXXyJNeDmq06QbA7gjRHiUOcfw9Lzif6Ql1U0o
-X-Gm-Gg: AZFdTZexHFlSJ1TNm4zMWhfgx5kXNHbdZByL+SaLo72sSifT1EzTzoIZaFYc08rcHTJ
-	IU+zjhEpQLlLpu/wUx8RrwwdqPLa/Uo2x1KlrHZpU3sUjbfUyW7hpqCBXLsFyDkGYNdhKbCn893
-	/l32cFp1OtBZjEDa5mcOepaHXziO2WLZRx78LD+QdQpuj0LXq5FJooj0NeRIZWEoMAh9mGAQzwr
-	n1NiIW29dAITU+CjSOKP4FO3N3nmwjCER+rxbXubgiWIc6UexHQdTS4JiTEYcSOikocuAV0Wlyc
-	hpIbfTjD0vcR2scIlb2or2L78CiU/1Odz4ck/jFqiKK0SVyyBIOaukt79jcv5R8NxjpmZUQ5Vh2
-	Ezi74sk11+QQDayIRPMYQtv0yMce193YEL+bNJUeGF0fo5jyQB+YoYOMK7kJh7XLEZvaSbUqhE5
-	h8KjRFtj20htOdcqOEfWBh+cakpvn3R+McDG/B2wRgM5qVWbPdI92xO872DV0WwDjmc6llI4tVb
-	tgeXWy7cvODxffnujIrrXVKyogeGzo9Cha/U4C8QEPQ0bZyO+q/uMTyXa+mCEH1CyNzDmezfY8j
-	pdXMHo/gDEX+1JPV166eCuDsdMMiyiewhMMhrGyrXZ3quKpD4bCn9iI5pf0Ytfk0Ovv0G7hA70c
-	=
-X-Received: by 2002:a05:600c:a47:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bdb248611amr54883885e9.0.1797727459971;
-        Sat, 19 Dec 2026 16:44:19 -0800 (PST)
-Received: from localhost.localdomain ([37.167.135.247])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36873absm114220895e9.0.2026.12.19.16.44.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 16:44:19 -0800 (PST)
-From: Luc Bertho <luc.bertho.kernel@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	wsa+renesas@sang-engineering.com,
-	Luc Bertho <luc.bertho.kernel@gmail.com>
-Subject: [PATCH RESEND] platform/x86: dell-lis3lv02d: Add Dell Latitude E5510
-Date: Sun, 20 Dec 2026 01:44:15 +0100
-Message-Id: <20261220004415.55748-1-luc.bertho.kernel@gmail.com>
-X-Mailer: git-send-email 2.39.5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9v8ezlA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8221F000DA;
+	Sun, 20 Dec 2026 00:44:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797727475;
+	bh=JuR4zc5x1+A8dKAlK9UaNg0sH4vLgB+uzBDi6AqjoO8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Q9v8ezlAF6Z2i8qQmnV57zXzepwUf8Av0boxIyU+mbg+tj4JddCsnzicc7cj4GAdz
+	 zOuGmnmxh3aSSzPrxeKBH2Y2nfm0TLT+PlNglfD5G1jZidNi8derqibJwBXWHFD6b4
+	 9nAnvqbh83bJr93obT5JAGD5USUzgjbAKzIU+Xc5gQEIJvykaNFfhgeagJrCkU89JW
+	 DmzuHQkHg3Qok/c8/O5U/AHAbeDaqBJoaYC7yAzVf6FgauPTSU5Oc4pRWvPD3Zr2OG
+	 GCQshjjCkm2oajfpMheGEZoK7RK+rdu5O+Qp425GjrimgyndYuQ3ucFVvvD4/jTmk1
+	 NwgDxtguUdgVw==
+Subject: Re: [PATCH net-next 1/4] ipv6: advance the generation when a
+ nexthop-object route is deleted
+From: netdev-bot+sashiko@kernel.org
+To: ralf@mandelbit.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
+ antonio@mandelbit.com, andrea.mayer@uniroma2.it
+Date: Sun, 20 Dec 2026 00:44:34 +0000
+Message-ID: <179772747474.3147.2724439761969435975@kernel.org>
+In-Reply-To: <609eaf1082df24964e5ef91b4bb9b9ea356a028d.1797513940.git.ralf@mandelbit.com>
+References: <609eaf1082df24964e5ef91b4bb9b9ea356a028d.1797513940.git.ralf@mandelbit.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,22 +64,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add the Dell Latitude E5510 to the dell-lis3lv02d driver's allowlist for
-the LIS3LV02D accelerometer. This enables proper sensor initialization
-and functionality on this model.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Signed-off-by: Luc Bertho <luc.bertho.kernel@gmail.com>
----
---- a/drivers/platform/x86/dell/dell-lis3lv02d.c
-+++ b/drivers/platform/x86/dell/dell-lis3lv02d.c
-@@ -37,6 +37,7 @@
- 	 */
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5250",     0x29),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5450",     0x29),
-+	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5510",     0x1d),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E5550",     0x29),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E6440",     0x29),
- 	DELL_LIS3LV02D_DMI_ENTRY("Latitude E6440 ATG", 0x29),
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix only covers the nexthop's shared per-CPU dsts.
+
+--
+
+ipv6: advance the generation when a nexthop-object route is deleted
+
+Routes that use a nexthop object share that nexthop's per-CPU dst cache.
+A cached dst can therefore outlive the deletion of a route other than
+the one recorded in rt->from. This patch advances the netns FIB
+generation in fib6_del_route() when the deleted route uses a nexthop
+object, so that the shared per-CPU dsts fail rt6_is_valid().
+
+Link: https://lore.kernel.org/netdev/20261215085143.GA1449774@shredder/
+
+> diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+> index 7a13e813ea44c..9215faf5f8c80 100644
+> --- a/net/ipv6/ip6_fib.c
+> +++ b/net/ipv6/ip6_fib.c
+> @@ -2079,6 +2079,9 @@ static void fib6_del_route(struct fib6_table *table, struct fib6_node *fn,
+>  		fn = fib6_repair_tree(net, table, fn);
+>  	}
+>  
+> +	if (rt->nh)
+> +		fib6_new_sernum(net);
+> +
+
+[Severity: High]
+Does this also cover the RTF_CACHE exception dsts kept in the nexthop's
+shared fib6_nh bucket? They look like they have the same problem after a
+route is deleted.
+
+ip6_rt_pcpu_alloc() sets rt->sernum for f6i->nh. ip6_rt_cache_alloc()
+does not:
+
+net/ipv6/route.c:ip6_rt_cache_alloc() {
+    ...
+	ip6_rt_copy_init(rt, res);
+	rt->rt6i_flags |= RTF_CACHE;
+    ...
+}
+
+For an exception, ip6_dst_check() therefore skips rt6_is_valid() and
+falls back to rt6_check(), which compares the cookie with from's
+fn_sernum:
+
+net/ipv6/route.c:ip6_dst_check() {
+    ...
+	if (rt->sernum) {
+		dst_ret = rt6_is_valid(rt) ? dst : NULL;
+		goto out;
+	}
+    ...
+		dst_ret = rt6_check(rt, from, cookie);
+    ...
+}
+
+rt6_check() never reads the netns counter that fib6_new_sernum() bumps.
+
+Consider routes A and B that both use nexthop N. Socket S matches B but
+holds the shared pcpu dst, whose from is A. An ICMPv6 Packet Too Big
+from a remote host reaches __ip6_rt_update_pmtu() with
+res.f6i = rt6->from = A. That inserts an exception for S's daddr into
+N's bucket with from == A.
+
+On S's next lookup through B, rt6_find_cached_rt() returns that
+exception. It matches only on daddr and src_key and does not compare
+the exception's from with res->f6i:
+
+net/ipv6/route.c:rt6_find_cached_rt() {
+    ...
+	bucket = fib6_nh_get_excptn_bucket(res->nh, NULL);
+	rt6_ex = __rt6_find_exception_rcu(&bucket, daddr, src_key);
+
+	if (rt6_ex && !rt6_check_expired(rt6_ex->rt6i))
+		ret = rt6_ex->rt6i;
+    ...
+}
+
+When B is deleted, the path below removes only exceptions whose from is
+B:
+
+fib6_del_route()->fib6_purge_rt(B)->rt6_flush_exceptions(B)
+  ->fib6_nh_flush_exceptions()
+
+net/ipv6/route.c:fib6_nh_flush_exceptions() {
+    ...
+			if (!from ||
+			    rcu_access_pointer(rt6_ex->rt6i->from) == from)
+				rt6_remove_exception(bucket, rt6_ex);
+    ...
+}
+
+The exception with from == A survives. Nothing in the delete path writes
+A's fn_sernum either. Its only writers appear to be fib6_update_sernum(),
+__fib6_update_sernum_upto_root() and fib6_clean_node().
+
+Could S keep sending through nexthop N after B is deleted? This is the
+behaviour the commit message describes:
+
+  "a socket that cached the shared dst through the deleted route keeps
+  sending traffic through that nexthop"
+
+With a PMTU exception this would last until ip6_rt_mtu_expires (600
+seconds by default). A redirect exception has no RTF_EXPIRES, so it
+could last as long as the flow stays active.
+
+Would it make sense to also give exception dsts of nexthop-object routes
+a sernum, or to flush or invalidate N's shared exceptions when any route
+using N is deleted?
+
+>  	fib6_purge_rt(rt, fn, net);
+>  
+>  	if (!info->skip_notify_kernel) {
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797513940.git.ralf%40mandelbit.com
