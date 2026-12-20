@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728027;
-	b=dG45fGI3ZBIY2BZQl+7skJtBQbeo1VcVkBHBlcOrmjMZnoa470XiWfWvE9CL5bwSD+tp
-	 ZxqjZFpV5uvd44Ls91cKRrKXZP2LT2N/MeUIqf0z+1SHnjwgrO0I0Uw0qcUcKGCCSGeTz
-	 an20ZTfeJlyHkINtLAsSwlyb2RPfp9ULwdChb5Shf37i5HQSPJ4xYCViLCvgYSJtzckp6
-	 a0iDMxJhfiVrqwHfC8iWgzW53NfCSK5EV6rH5c31+BuMAclRX1hlbBa/lAIN9zc0cNv93
-	 pFfqg5OeWxWnqLtfITsThXdN8Kdbk9PfcHhxX31TtMS2JpZvuMzMhld4I1/KZNw42ig==
+	t=1797728032;
+	b=2j1tuBJYJ5Mb9E4/+QPkQr8UaRlnKjHAe5TZbQdkeaHdEVkoWKTig7MNhv4a5daE4lFe
+	 UlgSYGXLzVgUTH6FqpyQrAJoENF5c5kJz08MbqQmDEd6lGkkBoaN+/2vgKynA6zvCNWpO
+	 OPPvXWm8F2UU2uVX58kvRKsHr9Xs8MeCAGiuIfiPvswwYoM/xdP2v4WFUduf5RuuFVKiY
+	 14uTvJoJ+DFr43lm5soS7gr2wJk5EKCAhWsYchVSNG0yFzcQLHeCcmlIGVG712O6bmqnI
+	 SW6fezdEOAp7mpDlrSVOrsQfjv1/Jic5qCIGyOWZO/NvD/1qnIe2iqC2s/WNV0JBpaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728032;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=YSw2fOjfpEPNeliMCiA19vmRmqKjuobTy06C0wfQQqs=;
-	b=k7n6CbrfZ6G/kZTyiEbPoGsysIrzDCr3+BOVukzwsS4HYLR9YB5FoVZ5vxnrsmdmkhDZ
-	 K92NskqrtTxMH2BMBrJl/g8ppXD3PfXIb5BM/D7P78ntpkG+q+wG5NbXVANoSBo1kWhHz
-	 F0FBpjjHCKEBUQhXZp/tCF7a4oGPuHQGqt4A+sxk7ppkFyVLcFTlqMZHsWrwoD79+Gfbp
-	 oa/VlL1UVdUETX1dZogmK4DRfMwa+YwJdtqHCow3sDyY09bBBIRWBbXiQto2ZX9lLyjpb
-	 rx/ku6jrWl5xn/1HMO/ZKq9zwjNSxntp3s17DiyKm6Cir0e9XBOFL2pzNHIjg9LO5gw==
+	bh=KV6MP/ra5C+fHTD+i/JqOs7aWpNd5PctoZRj9nPUCgs=;
+	b=bCisL72zVKnAZ6YjRQ7VPCdy+hvcIuD1w/+Mqyb/8mumkYpsEYVmrc1tIi3sALjAriFq
+	 7LcokO0onCh8TTizdQzSNEvuXxY1LpqiIT7rgioh22ezSTRhqqFyHPSO2zXN4NRfgDjdx
+	 oMaEdjOvicCnn6/MKjkNNu54wdJlAzaMN1s3SVsc8cKeuk9x+DaC0r0kMVr9RzsYVkIJj
+	 XyfnD72ajFDFlw9L+V0lI4cnDIIdPzZDJOfvy91g2n6nNtWiFQwweAZTRrV9PkJGgVuGO
+	 JmhPJSF1p1KAMpI7HfUHGws5SAb2jHCWiJu11I/3vBJnzD87CQp1ZC/PZX3p8aH3ckQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkawl5G2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLXoJuzN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD8A606A683;
-	Sun, 20 Dec 2026 00:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0634606A691;
+	Sun, 20 Dec 2026 00:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkawl5G2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976E51F000DB;
-	Sun, 20 Dec 2026 00:53:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLXoJuzN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D721F000D9;
+	Sun, 20 Dec 2026 00:53:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728027;
-	bh=YSw2fOjfpEPNeliMCiA19vmRmqKjuobTy06C0wfQQqs=;
+	s=k20260515; t=1797728032;
+	bh=KV6MP/ra5C+fHTD+i/JqOs7aWpNd5PctoZRj9nPUCgs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mkawl5G2F4wGcUn+/8Pc/2tlUIIUyIZyDe95JeFnUpQJxsDeHyJyfqfSX9cZTULAL
-	 PqnI2HsxnBqlc1hN42yZz1GF7dYc7U2sOK32w8QE2jtz+e8gjY8EdtFzTrfxnzw6tI
-	 KTA4RGTG6CABpCloZND0Fx8zzOBVjPPxULQv6CDbewuBh5VlaXxRrMmMvjfaRx5gp5
-	 JrYpPeNmmlvLWLrvVZvS49wcG/ZidjVo7sVu8Ny8N1IkgqXfVT81VHrQsTVmfb4BMG
-	 rQdExczwyntFYiF3bt6InvH2pe90MTsTGKOw0/uvB0u4ad3J7/uHoeT1V0iTfr33rT
-	 bHCoaOCrdfvAw==
-Subject: Re: [PATCH net-next v2 2/6] netxen_nic: allocate ring structures and
- buffer arrays on device NUMA node
+	b=iLXoJuzNOvhQuU9thaeUX3Y9hFsbySezEGFhpzKG4JSS8FO12TJLSmxc3wEpDttFQ
+	 LA8wkOQurKkoqDOp2BsToHyZgqVSFnUpAJWWuFNPR4ZtBSQKyVsUIswaApkaXdRGth
+	 Hgn+Z6ifhD8AP9b36XO2PSBBHbSBUpsQRMzFzaNFYrjXez8bWYflUbmyqVi/a2Noet
+	 aRoLaVa/AOi9opVDMkaz34W9bQAPnAaZY1hjyzU1GDdaObFWIUi5Taj/DPtcF5KEC3
+	 1aeSIq8ySMqaIcaO585wqxBvaueAhJhVBTwxWtjyX9suMyxdCKyagD030/AWqI+iV1
+	 dM3uEQOUhOYDg==
+Subject: Re: [PATCH net-next v2 6/6] netxen_nic: batch RX free-list removal
+ under rds_ring lock
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Sun, 20 Dec 2026 00:53:46 +0000
-Message-ID: <179772802617.3147.3753026692809708115@kernel.org>
-In-Reply-To: <20261218032916.44339-3-GermanAizek@yandex.ru>
-References: <20261218032916.44339-3-GermanAizek@yandex.ru>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 00:53:51 +0000
+Message-ID: <179772803144.3147.12083820230548447878@kernel.org>
+In-Reply-To: <20261218032916.44339-7-GermanAizek@yandex.ru>
+References: <20261218032916.44339-7-GermanAizek@yandex.ru>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,152 +65,147 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch bundles a real memory-safety fix into a NUMA
-  placement optimisation, with no Fixes: tag and no Cc: stable.
-- [Low] The commit message's own benchmark does not support its claim
-  that NUMA-local placement avoids remote memory traffic.
-- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
-  but the only Signed-off-by is 'Herman Semenoff…
+- [Low] The From:/Signed-off-by addresses don't match.
+- [Low] The commit message overstates the evidence and leaves out some
+  behaviour changes.
+- [Low] __netxen_post_rx_buffers()
+  (drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c) no longer calls…
 
 --
 
-netxen_nic: allocate ring structures and buffer arrays on device NUMA node
+netxen_nic: batch RX free-list removal under rds_ring lock
 
-This patch moves the tx_ring, cmd_buf_arr, rds_rings, rx_buf_arr and
-sds_rings allocations onto the PCIe device's NUMA node, using
-kzalloc_node(), kcalloc_node() and vzalloc_node(). It also sets
-recv_ctx->rds_rings to NULL after kfree() in netxen_free_sw_resources(),
-so a failed re-attach does not lead to a double free.
+This commit merges netxen_post_rx_buffers() and
+netxen_post_rx_buffers_locked() into a shared __netxen_post_rx_buffers()
+helper, and leaves the P2 doorbell write in netxen_post_rx_buffers(). The
+helper walks rds_ring->free_list with list_for_each_entry() and detaches
+all posted entries at once instead of calling list_del() on each buffer.
+netxen_process_rcv_ring() is also converted to list_for_each_entry().
 
-> Allocate tx_ring, cmd_buf_arr, rds_rings, rx_buf_arr, and sds_rings
-> on the PCIe device's local NUMA node via dev_to_node(), kzalloc_node(),
-> kcalloc_node(), and vzalloc_node() so hot descriptor and skb tracking
-> arrays avoid remote NUMA memory traffic on multi-socket systems.
+>     - Iterate with list_for_each_entry(), hoist cpu_to_le32(dma_size) out of
+>       the loop, and detach all posted entries at once via INIT_LIST_HEAD()
+>       (or WRITE_ONCE(head->next, &buffer->list) on partial fill, avoiding
+>       stale pointers to a stack-local list head).
 
 [ ... ]
 
-> Tested on a dual-socket Intel Xeon E5-2699 v3 (2 NUMA nodes; NIC
-> 0000:81:00.0 and its MSI-X IRQs on NUMA node 1) against an OpenWrt
-> 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (6s):
->   Before (Patch 1): TX1 714, RX1 621, TX4 954, RX4 626 Mbps
->   After  (Patch 2): PING avg 0.426 ms, RX1 620, RX4 613 Mbps
+>     Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
+>     against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
+>       Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
+>       After:  ping min/avg 0.380/0.507 ms, TX4 914 Mbps, RX4 667 Mbps
 
 [Severity: Low]
-Do these numbers support the claim that remote NUMA traffic is avoided?
+These numbers come from a single 8 second run on each side. Ping avg goes
+from 0.513 to 0.507 ms, and TX/RX go up by 5 and 3 Mbps, roughly 0.5%.
 
-The "After" line leaves out the TX1 and TX4 figures that the "Before"
-line reports. Both RX figures went down slightly, 621 to 620 and 626 to
-613 Mbps. The PING value has nothing to compare against, since the
-previous patch in the series ("netxen_nic: use RX-only NAPI poll for
-secondary MSI-X rings") gives no PING figure.
+Is that outside normal run-to-run variation? As it stands it doesn't seem
+to show that the batched removal helps.
 
-The "Patch 1" and "Patch 2" labels refer to positions in the series and
-won't mean anything once this is in git history.
+The NX3031 is a P3 part, so the rewritten doorbell branch in
+netxen_post_rx_buffers() never ran during this testing:
 
-The peer is an MT7621 MIPS router on a 1GbE link. That setup is likely
-limited by line rate or by the peer, so can it show NUMA effects at all?
+	if (__netxen_post_rx_buffers(adapter, rds_ring) &&
+	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
+		u32 last_prod = (rds_ring->producer - 1) &
+				(rds_ring->num_desc - 1);
 
-Is the "hot descriptor ... arrays" wording accurate? The hardware
-descriptor rings (desc_head for tx, rds and sds) are allocated with
-dma_alloc_coherent(&pdev->dev, ...) in netxen_alloc_hw_resources() in
-netxen_nic_ctx.c. This patch does not change them, so only the software
-tracking arrays move.
+>From the code, the doorbell count still matches the old
+(producer - 1) & (num_desc - 1) value. Could the message say that the P2
+path, where NXWRIO() goes through adapter->io_write, was not tested?
 
-> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+What does "avoiding stale pointers to a stack-local list head" refer to?
+Neither the old code nor the new code uses a stack-local list head. Also,
+the posted entries are now left with stale pointers into
+rds_ring->free_list.
+
+On the attach path, the old netxen_post_rx_buffers() wrote addr_buffer
+first. The shared helper now writes it last:
+
+		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
+		pdesc->buffer_length = dma_size;
+		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
+
+This looks harmless because the producer NXWRIO() comes after all three
+stores. It still might be worth mentioning in the commit message.
+
+>     Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
 [Severity: Low]
-This isn't a bug, but the Signed-off-by address does not match the
-author address (germanaizek0@gmail.com). checkpatch reports this as
-"From:/Signed-off-by: email address mismatch".
+The author is Herman Semenoff <germanaizek0@gmail.com>, but the only
+Signed-off-by uses the yandex address. checkpatch.pl reports this as
+FROM_SIGN_OFF_MISMATCH.
 
-The other patches in the series have the same mismatch, including
-"netxen_nic: use RX-only NAPI poll for secondary MSI-X rings" and
-"netxen_nic: batch RX free-list removal under rds_ring lock".
-
-Could the author and Signed-off-by addresses be made consistent when
-the series is resent?
+Could this be resent with a matching Signed-off-by? Another option is a
+From: line in the body, so the yandex address is recorded as the author.
 
 > diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-> index 8bc4e2b69569e..a1e4472161d50 100644
+> index ffda9703612da..e1b26297cc082 100644
 > --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
 > +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-> @@ -162,6 +162,7 @@ void netxen_free_sw_resources(struct netxen_adapter *adapter)
->  		rds_ring->rx_buf_arr = NULL;
->  	}
->  	kfree(recv_ctx->rds_rings);
-> +	recv_ctx->rds_rings = NULL;
->  
->  skip_rds:
->  	if (adapter->tx_ring == NULL)
-
-[Severity: Medium]
-This change looks correct. Should it be split into its own patch for net,
-with a Fixes: tag, instead of being part of a NUMA placement patch?
-
-Without this line, the current code can reach the stale pointer from
-userspace through ethtool -G:
-
-netxen_nic_set_ringparam()
-  netxen_nic_reset_context()
-    netxen_nic_detach()
-      netxen_free_sw_resources()    <- kfree(rds_rings), pointer left set
-    netxen_nic_attach()
-      netxen_alloc_sw_resources()
-        vzalloc(cmd_buf_arr) or the rds_ring array allocation fails
-        goto err_out                <- before recv_ctx->rds_rings is reassigned
-          netxen_free_sw_resources()
-
-The second netxen_free_sw_resources() call finds rds_rings non-NULL. It
-then reads rds_rings[ring].rx_buf_arr from freed memory, passes those
-values to vfree(), and calls kfree() on rds_rings a second time. The MTU
-change, firmware recovery and resume paths also go through
-detach/attach.
-
-The subject line only mentions the NUMA change, so stable tooling and
-backporters are unlikely to pick up this fix. git blame shows that the
-rds_rings == NULL check and the kfree() without clearing came in with:
-
-Fixes: 4ea528a15154 ("netxen: refactor netxen_recv_context struct")
-
-The NUMA change could then go to net-next on its own.
-
-> @@ -184,8 +185,9 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
 
 [ ... ]
 
-> @@ -194,7 +196,7 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
->  	tx_ring->num_desc = adapter->num_txd;
->  	tx_ring->txq = netdev_get_tx_queue(netdev, 0);
+> @@ -1806,101 +1802,76 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
+>  	return done;
+>  }
 >  
-> -	cmd_buf_arr = vzalloc(TX_BUFF_RINGSIZE(tx_ring));
-> +	cmd_buf_arr = vzalloc_node(TX_BUFF_RINGSIZE(tx_ring), node);
->  	if (cmd_buf_arr == NULL)
->  		goto err_out;
+> -void
+> -netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
+> -	struct nx_host_rds_ring *rds_ring)
+> +static int
+> +__netxen_post_rx_buffers(struct netxen_adapter *adapter,
+> +			 struct nx_host_rds_ring *rds_ring)
+>  {
 
 [ ... ]
 
-> @@ -202,7 +204,8 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
+> +	list_for_each_entry(buffer, head, list) {
+>  		if (!buffer->skb) {
+>  			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+>  				break;
+>  		}
 >  
->  	recv_ctx = &adapter->recv_ctx;
->  
-> -	rds_ring = kzalloc_objs(struct nx_host_rds_ring, adapter->max_rds_rings);
-> +	rds_ring = kcalloc_node(adapter->max_rds_rings, sizeof(*rds_ring),
-> +				GFP_KERNEL, node);
->  	if (rds_ring == NULL)
->  		goto err_out;
+>  		count++;
+> -		list_del(&buffer->list);
 
 [ ... ]
+
+>  	if (count) {
+> +		if (list_entry_is_head(buffer, head, list)) {
+> +			INIT_LIST_HEAD(head);
+> +		} else {
+> +			WRITE_ONCE(head->next, &buffer->list);
+> +			buffer->list.prev = head;
+> +		}
+
+[Severity: Low]
+Is it worth editing list_head internals by hand here to save a few
+pointer stores per descriptor?
+
+Posted buffers are never unlinked now. Their next/prev pointers still
+point at each other, at &rds_ring->free_list, and at the first unposted
+entry, instead of LIST_POISON1/2. The CONFIG_DEBUG_LIST checks in
+list_del() also no longer run for this removal.
+
+The loop cursor is also used after list_for_each_entry() finishes, when
+it can be container_of(head). It is only passed to list_entry_is_head(),
+so the result is correct. Using the cursor after the loop is a pattern
+the tree has been moving away from, though.
+
+Nothing seems to unlink a posted buffer today. Completed buffers are
+re-added with list_add_tail() in netxen_process_rcv_ring(), and
+netxen_alloc_sw_resources() rebuilds free_list on attach.
+
+If a later change double-unlinks or moves a posted buffer, though,
+wouldn't rds_ring->free_list be silently corrupted rather than tripping
+the poison values or the debug-list checks? Would it be simpler to keep
+list_del() or use one of the standard list helpers?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218032916.44339-1-GermanAizek%40yandex.ru
