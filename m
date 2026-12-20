@@ -1,47 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791189;
-	b=Tbk9/qMUu/VcrXfIaOumGlf/RDcXAnOiUGOvkZVmfXC45cB/hwCFLQV382lYQhziNsLQ
-	 ZKrm9H/I/bS00uRwRTxuBG19RCjCJoXyNL5mSSqDg1Nl3gOfCWf4O6nabBC1LtMhQrMFv
-	 GaXXdzsnapqKm/Jralsz+eAVxJ66sg/Orx+VuaSHiXx/dx2iidlCOL+9j4YKtJHlLMcNg
-	 MeLCR8LFhYfTHvhN6sw3tlZbTrMravCJj0p7sceC9JJbH+PqfBZ/qtPUndrmMUc4ZZHrH
-	 KcxhNMlmWLaIyOw2PhyovIOWRk4Q+zGGvN0ZrtDI4sFsUPLtoZ51Z/23tG6FrihK8/g==
+	t=1797791234;
+	b=fM2OxUfAMU8UpKcweM7EYWZQ9OTAHQEyLw7lGSD4CI5qN3po6BErFgD60q/+qsHXPO8z
+	 tWjFcKmJQBaeTB4uMLjYwBMWX6w+mHfjb5KhYB9eYwRHquV6KyFa2eLgSJ+GsygjFA8Mh
+	 VqWhUGigGL4/jryfANmbZd6tZw2N8qrSzNmex8Cu0JkJoyuypmB0D0pcrC9azZlvu1QGq
+	 N9bcS1yeEzmXcRQ+5YSPOMmwvwYDk88MH7KOoNgvn336MbXHOAMt26YLNWnKaBF2PoEHt
+	 2dEsivOuC5aKw/AC17uybNaFes6ZV0axgbMNFY/TO0uDQiiJarduiGkgmyQb982TN4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791189;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
-	b=eIhwuwqWE0xeTH7KOemysuFGAnKjQVfah3DhbHmb+7id8rl9Z08/m5XxOJ8K9tA+S6uh
-	 s5UNdm8Ww4nSvjSgN2NOz358p8ODN6fAJAxbOEDFrcGBGMLAGwjH18jV5DbQirkN+rFoi
-	 THAnyRzDUURIR/rL/KVkdAao+/Y+UTJlRbRVaE1e4Fvr5tfzLurxtj2P9XK8+lSa+hEl4
-	 db9C5eVF4jsSOvzLkvKYgK0ViC+HGJ922TRY60TgPDdNfUdTQAJN7iIKUwufac1/cTfqQ
-	 rhuz7HBupQeqhsjym4G/xwRWW1dLPpU/qxFoMxdgIEtyp9R21bKsRqQgl+n7cC7EdxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791234;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=4ctQK8ENJ3CM3eKyzXE/Y+TKEEg9IvkDN6OVM6z3Ng8=;
+	b=bVvfcRab4PyyPjWj+UyLWt9A8EV3sTZK3h6bKuuV4oUvvrlql7wfx3/AMlrR2+mo74DQ
+	 t7Gd+SEMiCKmlBslFvHvOfT2ExiJanrrd3WFDkRzkdGy6zFJdPcwwmbYsWc73Y1ZdRXUD
+	 ep3J34hHPzd7a3qAzJiyMiJqGHmjRlxaRBc1frh12RnPDWqUhXWzT5o8J3HXVFA/Shnz9
+	 QDh4+XDSVPeBm9FQ+/gotqybXG9Pi79Pykk26xIdL0FpK6jzloK2SKFQ8d/+kq5/KnkbO
+	 ZWDU47A4A6F/uZeq4zZA4skS74v2fSKhQPhLCbU2ozLizi00cvfpdRtBnRTgnzH8rOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6920606A31A;
-	Sun, 20 Dec 2026 18:26:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048FF1F000D9;
-	Sun, 20 Dec 2026 18:26:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791188;
-	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=If4GV1FxYURaSDoQbtb8/fU0Hsr8CIk4gamcodYiP+oQnCVmuosNnHQnh16VlEKFx
-	 M3b99hBiwj5Yy+xMMsCOhqL1UoaU7uTxMAPq58EVoU/G92/D11orEI/EhE91mZVAnf
-	 kWg4Gl4fa+kTwlajubff9meBuuffaOkS2IL31MPD3jyvuESfqZm/wnLPOtELf4SQtn
-	 1I3INULsbMzMxjWSli9f5izFAVVX3t3UANbO0rNbA44NHhkBaF3d5a8cFlP/q0Qbtr
-	 fVo/51oWbE4Mp9ySeo98lCpLOvzlMXw6jeGAGsUn2OikA+EJy3rQRAggUjf3Nwh2Z2
-	 8057Vrr2qZjag==
-Message-ID: <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
-Date: Sun, 20 Dec 2026 19:26:23 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B9B606A31A;
+	Sun, 20 Dec 2026 18:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B9B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id B6C1E10055F; Sun, 20 Dec 2026 19:27:03 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 74153C02A7; Sun, 20 Dec 2026 19:26:48 +0100 (CET)
+Date: Sun, 20 Dec 2026 19:26:48 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: torvalds@linux-foundation.org
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] MIPS changes for v7.5
+Message-ID: <aygd6E7TalmoMaav@alpha.franken.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,74 +49,407 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] arm64: defconfig: enable the SM8650 LPASS CPU driver
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
- <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On 18/12/2026 11:24, Neil Armstrong wrote:
-> Boards like the Valve Deckard drive the SM8650 audio interfaces from Linux.
-> 
-> Enable the SM8650 LPASS CPU driver as a module.
-> 
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+The following changes since commit aebb7274476403040d582c61478df8f4a7bf9cd3:
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+  Linux 7.4-rc3 (2026-11-15 14:30:11 -0800)
 
-Best regards,
-Krzysztof
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux.git/ tags/mips_7.5
+
+for you to fetch changes up to 75a4086856ce8dfda60e09466f28820f7ac1070c:
+
+  MIPS: eyeq5_defconfig: enable HugeTLB support (2026-12-19 14:55:19 +0100)
+
+----------------------------------------------------------------
+CORE:
+  enable R10000 LL/SC workaround during boot
+
+INGENIC:
+  added support for X1600, X2000 and X2600 SoCs
+  SMP support
+
+Loongson:
+  DTS updates
+
+OCTEON:
+  fix wrong register usage
+  fix warnings
+
+SiFlower:
+  added support for SF19A2890 boards
+
+SGI:
+  workaround for CRIME 1.1 bugs on IP32
+  rework IP27 to allow using it for IP35
+  added first part of IP35 support
+
+Others:
+  cleanup and fixes
+
+----------------------------------------------------------------
+Aibing Chen (1):
+      EDAC/octeon: enlarge the L2C error message buffer
+
+Arnd Bergmann (1):
+      mips: txx9: drop linux/gpio.h inclusion
+
+Carl Smith (1):
+      MIPS: Octeon: Verify the device tree so that /sys/firmware/fdt is created
+
+Chuanhong Guo (2):
+      MIPS: Add support for Siflower MIPS SoCs
+      MIPS: siflower: Override the kmalloc alignment
+
+Ethan Nelson-Moore (1):
+      MIPS: replace GPLv2 license headers with SPDX-License-Identifier
+
+Florian Fainelli (7):
+      MIPS: SiByte: Fix missing function prototypes
+      clk: ingenic: Poll JZ4780 CPU1 power status atomically
+      MIPS: Skip generic IPI setup for platform-specific callbacks
+      MIPS: SiByte: Fix missing function prototypes
+      MIPS: Ingenic: Allow assembler reordering in the XBurst secondary entry
+      MIPS: SiByte: Update effective IRQ affinity
+      MIPS: Cobalt: Make cobalt_board_id __ro_after_init
+
+Guangshuo Li (2):
+      MIPS: ath25: Prevent manual unbind of the AR2315 PCI host
+      MIPS: pci-rt3883: Keep the legacy PCI host bound
+
+H. Nikolaus Schaller (7):
+      MIPS: Kconfig: Allow user selection of BUILTIN_DTB with description
+      MIPS: Ingenic: Configure CONFIG_BUILTIN_DTB=y for Ingenic based devices
+      MIPS: Ingenic: Do not force BUILTIN_DTB in Kconfig
+      MIPS: Ingenic: Update Ingenic XBurst implementation IDs
+      MIPS: generic: Add MACH_INGENIC type and compatible for X1600 and X2600
+      MIPS: Ingenic: Expand Kconfig for X1600, X2000, and X2600 SoCs
+      MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
+
+Hunter Laux (1):
+      MIPS: kexec: Fix kexec on 32-bit non-EVA systems with HIGHMEM
+
+Imre Kaloz (50):
+      MIPS: sgi-ip32: Clear latched CRIME errors at boot
+      MIPS: sgi-ip32: Reserve the firmware memory
+      MIPS: SGI-IP27: Install the cache error vector on every CPU
+      MIPS: mm: Add an R10000 family cache error handler
+      MIPS: lib/uncached: fix run_uncached()'s stack switch
+      MIPS: sgi-ip22: Add prototype for ip22_eisa_init() to header
+      MIPS: ip22_defconfig: correct CPU type, add EISA and refresh config
+      MIPS: ip30_defconfig: drop add-in drivers, enable the LED driver
+      MIPS: ip32_defconfig: drop dead options and add-in drivers, add audio
+      MIPS: Octeon: don't mark octeon_pci_pcibios_map_irq() __init
+      MIPS: sgi-ip32: Fence PIO reads on CRIME 1.1
+      MIPS: SGI-IP22: Retry the third timer calibration sample on zero
+      MIPS: PCI: xtalk-bridge: disable byte swapping for SGI RAD1
+      MIPS: PCI: xtalk-bridge: refuse device numbers past the last slot
+      MIPS: PCI: xtalk-bridge: assign slots the PROM leaves unconfigured
+      MIPS: PCI: xtalk-bridge: write a type 1 IOC3 through the type 1 window
+      MIPS: PCI: xtalk-bridge: flush config space writes
+      MIPS: PCI: xtalk-bridge: reassign slots whose devio window maps elsewhere
+      MIPS: Xtalk: guard the widget identification table from assembly
+      MIPS: SGI-IP27: dump the NMI save areas the CPU scan recorded
+      MIPS: SGI-IP27: add REMOTE_HUB_PI_S()/REMOTE_HUB_PI_L()
+      MIPS: SGI-IP27: detect Bedrock hubs at boot
+      MIPS: SGI-IP27: widen Kconfig for the Bedrock-based machines
+      MIPS: SGI-IP27: fold the dead SN1 arm out of klconfig.h
+      MIPS: SGI-IP27: choose the node address layout at runtime
+      MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+      MIPS: SGI-IP27: mark system_is_ip35 __ro_after_init
+      MIPS: PCI: xtalk-bridge: comment on multifunction slots
+      MIPS: SGI-IP27: decode a Bedrock hub's node id and system size
+      MIPS: SGI-IP27: put a Bedrock hub's boot CPU in slot 0
+      MIPS: SGI-IP27: lay out node memory in 1GB banks on Bedrock hubs
+      MIPS: SGI-IP27: reserve the bottom 64MB of node 0 on Bedrock hubs
+      MIPS: SGI-IP27: route interrupt masks and slices through both PIs
+      MIPS: SGI-IP27: take a CPU's node from the CPU table in per_cpu_init()
+      MIPS: SGI-IP27: resolve the mapped-kernel node shift at runtime
+      MIPS: SGI-IP27: load the kernel at node offset 0x40000
+      MIPS: ip27_defconfig: enable the IOC3 MFD, its cell drivers and tg3
+      MIPS: SGI-IP27: pick the bridge DMA address form by mask
+      MIPS: SGI-IP27: recognize the PXBow crossbar
+      MIPS: PCI: xtalk-bridge: recognize the PIC widget's 64-bit-only registers
+      MIPS: PCI: xtalk-bridge: match PIC's register-level differences
+      MIPS: SGI-IP27: take the IP35 early console UART from uart_base
+      MIPS: SGI-IP27: address a CPU's own PI for NMI, IPI and RT counter
+      MIPS: Use SC_BEQZ in the futex and sysmips ll/sc loops
+      MIPS: Select the R10000 LL/SC workaround at boot
+      MIPS: SGI-IP27: Report all CPUs to the R10000 LL/SC workaround
+      MIPS: tlbex: Follow the boot-time R10000 LL/SC choice
+      bpf, mips: Follow the boot-time R10000 LL/SC choice
+      MIPS: c-r4k: Flush the cache error vector before writing it uncached
+      MIPS: SGI-IP27: find the xbow board by midplane class
+
+Joseph Telaak (3):
+      dt-bindings: mips: Add Siflower SF19A2890 based boards
+      MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200
+      MIPS: configs: Add sf19a2890_defconfig
+
+Mingjie Shen (1):
+      MIPS: OCTEON: irq: Use %pOFn for the CIB node name
+
+Nicolas Thibert (1):
+      MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering
+
+Orgad Shaneh (6):
+      MIPS: OCTEON: keep the second MIX, TWSI and SMI on CN66XX
+      MIPS: OCTEON: size PKO_REG_QUEUE_MODE from the fixed queue map
+      MIPS: OCTEON: set PKO_REG_QUEUE_MODE on CN63XX and CN66XX
+      MIPS: OCTEON: program L2C_CTL on CNF71XX too
+      MIPS: Octeon: flash: allocate the map per device
+      MIPS: Octeon: flash: use the simple map accessors without a shared eMMC
+
+Pengpeng Hou (1):
+      MIPS: malta: use IS_ENABLED(CONFIG_BLK_DEV_FD) for floppy activation
+
+Philippe Mathieu-Daudé (2):
+      MIPS: malta: Fix LCD register offset
+      MIPS: malta: Rename ASCII display node to 'display'
+
+Randy Dunlap (8):
+      MIPS: mm/c-octeon: fix missing function prototype warnings
+      MIPS: Octeon: cvmx-helper: fix missing function prototype warning
+      MIPS: Octeon: cvmx-interrupt: fix missing function prototype warning
+      MIPS: c-octeon: fix missing function prototype warning
+      MIPS: Octeon: octeon-platform: fix missing function prototype warning
+      MIPS: msi-octeon: fix missing function prototype warning
+      MIPS: Octeon: pci: fix missing function prototype warnings
+      MIPS: Octeon: octeon.h: fix missing function prototype warning
+
+Rong Zhang (10):
+      MIPS: Loongson64: env: Don't warn if UART has clocks node when fixing up FDT
+      MIPS: Loongson64: dts: ls7a-pch: Add missing #address-cells to pic node
+      MIPS: Loongson64: dts: ls7a-pch: Use hex in ranges and reg properties
+      MIPS: Loongson64: dts: ls7a-pch: Add miscellaneous clock node
+      MIPS: Loongson64: dts: ls7a-pch: Bind UART nodes to miscellaneous clock
+      MIPS: Loongson64: dts: ls7a-pch: Add watchdog node
+      MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
+      MIPS: kprobes: Flush out-of-line instruction slots before use
+      MIPS: Keep interrupts as they are in breakpoint handler
+      MIPS: tlb-r4k: Only apply 'ntlb' option to VTLB
+
+Rosen Penev (1):
+      mips: ralink: mt7621: avoid casting away __iomem in wraparound test
+
+Sasha Levin (1):
+      MIPS: PCI: xtalk-bridge: use pci_assign_unassigned_bus_resources()
+
+Suyuan Wang (2):
+      MIPS: rtlx: Drop in_open count when rtlx_init() fails
+      MIPS: rtlx: Call finish_wait() when rtlx_open() is interrupted
+
+Thomas Bogendoerfer (1):
+      Revert "EDAC/octeon: enlarge the L2C error message buffer"
+
+Thorsten Blum (10):
+      mips: n64: Use DEFINE_RES_*() helpers
+      mips: n64: Simplify framebuffer allocation
+      mips: n64: Rename the video interface register helper
+      mips: n64: Use SZ_8M in plat_mem_setup()
+      MIPS: decompress: Print full 64-bit addresses in puthex()
+      MIPS: decompress: Mark error() and __stack_chk_fail() as __noreturn
+      MIPS: smp: Stop sibling search early in calculate_cpu_foreign_map()
+      MIPS: r4k-bugs64: Restore -mdaddi test
+      MIPS: r4k-bugs64: Mark read-only panic strings as __initconst
+      MIPS: setup: Fix early boot crash with bare rd_start/rd_size
+
+Théo Lebrun (3):
+      mips: drop redundant 'bool' in 'config EYEQ'
+      MIPS: eyeq5_defconfig: drop implicit lines
+      MIPS: eyeq5_defconfig: enable HugeTLB support
+
+Tzu-Ching Yang (1):
+      MIPS: Fix genex.S build with LLVM before 21
+
+周琰杰 (Zhou Yanjie) (3):
+      MIPS: Ingenic: Add XBurst SMP support
+      MIPS: CI20: Enable SMP with two CPUs
+      MIPS: Ingenic: Add a new CPU_XBURST2 type
+
+ .../devicetree/bindings/mips/siflower.yaml         |  26 ++
+ MAINTAINERS                                        |  13 +-
+ arch/mips/Kbuild                                   |   1 +
+ arch/mips/Kconfig                                  |  68 ++-
+ arch/mips/alchemy/common/platform.c                |   5 +-
+ arch/mips/ath79/clock.c                            |  19 +-
+ arch/mips/boot/compressed/dbg.c                    |  12 +-
+ arch/mips/boot/compressed/decompress.c             |   4 +-
+ arch/mips/boot/compressed/decompress.h             |   1 -
+ arch/mips/boot/dts/Makefile                        |   1 +
+ arch/mips/boot/dts/loongson/ls7a-pch.dtsi          |  49 ++-
+ arch/mips/boot/dts/mti/malta.dts                   |   4 +-
+ arch/mips/boot/dts/siflower/Makefile               |   2 +
+ .../dts/siflower/sf19a2890-glinet-gl-sft1200.dts   |  27 ++
+ arch/mips/boot/dts/siflower/sf19a2890.dtsi         |  97 +++++
+ .../cavium-octeon/executive/cvmx-helper-errata.c   |   1 +
+ arch/mips/cavium-octeon/executive/cvmx-helper.c    |   3 +-
+ .../cavium-octeon/executive/cvmx-interrupt-rsl.c   |   2 -
+ arch/mips/cavium-octeon/executive/cvmx-pko.c       |  14 +-
+ arch/mips/cavium-octeon/flash_setup.c              |  83 +++-
+ arch/mips/cavium-octeon/octeon-irq.c               |   4 +-
+ arch/mips/cavium-octeon/octeon-platform.c          |   5 +-
+ arch/mips/cavium-octeon/setup.c                    |   3 +-
+ arch/mips/configs/ci20_defconfig                   |   3 +
+ arch/mips/configs/cu1000-neo_defconfig             |   1 +
+ arch/mips/configs/cu1830-neo_defconfig             |   1 +
+ arch/mips/configs/eyeq5_defconfig                  |   3 +-
+ arch/mips/configs/ip22_defconfig                   |  79 +---
+ arch/mips/configs/ip27_defconfig                   |   7 +
+ arch/mips/configs/ip30_defconfig                   |  13 +-
+ arch/mips/configs/ip32_defconfig                   |  36 +-
+ arch/mips/configs/loongson3_defconfig              |  54 +--
+ arch/mips/configs/qi_lb60_defconfig                |   1 +
+ arch/mips/configs/rs90_defconfig                   |   1 +
+ arch/mips/configs/sf19a2890_defconfig              |  15 +
+ arch/mips/fw/arc/memory.c                          |  11 +-
+ arch/mips/generic/Platform                         |   1 +
+ arch/mips/generic/board-ingenic.c                  |   8 +-
+ arch/mips/generic/init.c                           |   3 +
+ arch/mips/include/asm/asm.h                        |   7 +-
+ arch/mips/include/asm/bootinfo.h                   |   2 +
+ arch/mips/include/asm/bugs.h                       |   1 +
+ arch/mips/include/asm/cacheflush.h                 |   1 +
+ arch/mips/include/asm/cpu-type.h                   |   1 +
+ arch/mips/include/asm/cpu.h                        |  13 +-
+ arch/mips/include/asm/futex.h                      |   5 +-
+ arch/mips/include/asm/ingenic-smp.h                |  20 +
+ arch/mips/include/asm/io.h                         |  11 +
+ arch/mips/include/asm/kexec.h                      |   7 +-
+ arch/mips/include/asm/mach-ath79/ar71xx_regs.h     |   7 +
+ arch/mips/include/asm/mach-generic/read-fence.h    |  20 +
+ .../mips/include/asm/mach-ip27/kernel-entry-init.h |  33 +-
+ arch/mips/include/asm/mach-ip32/read-fence.h       |  30 ++
+ arch/mips/include/asm/mach-siflower/kmalloc.h      |   9 +
+ arch/mips/include/asm/octeon/cvmx-gmxx-defs.h      |   1 +
+ arch/mips/include/asm/octeon/octeon.h              |   3 +
+ arch/mips/include/asm/pci/bridge.h                 |  91 +++-
+ arch/mips/include/asm/r10k-llsc.h                  |  29 ++
+ arch/mips/include/asm/r4kcache.h                   |   5 +
+ arch/mips/include/asm/sgi/ip22.h                   |   1 +
+ arch/mips/include/asm/sgialib.h                    |   3 +
+ arch/mips/include/asm/sibyte/sb1250.h              |  16 +
+ arch/mips/include/asm/sn/addrs.h                   |  39 +-
+ arch/mips/include/asm/sn/agent.h                   |   5 +-
+ arch/mips/include/asm/sn/arch.h                    |   8 +
+ arch/mips/include/asm/sn/intr.h                    |  14 +-
+ arch/mips/include/asm/sn/klconfig.h                |  19 +-
+ arch/mips/include/asm/sn/kldir.h                   |   1 +
+ arch/mips/include/asm/sn/mapped_kernel.h           |   6 +-
+ arch/mips/include/asm/sn/sn0/addrs.h               |   8 +-
+ arch/mips/include/asm/sn/sn0/hub.h                 |  37 +-
+ arch/mips/include/asm/sn/sn0/hubni.h               |   3 +
+ arch/mips/include/asm/sn/sn1/addrs.h               |  22 +
+ arch/mips/include/asm/sn/sn1/bedrock.h             |  37 ++
+ arch/mips/include/asm/sn/sn1/kldir.h               |  14 +
+ arch/mips/include/asm/traps.h                      |   2 +
+ arch/mips/include/asm/txx9/smsc_fdc37m81x.h        |   6 +-
+ arch/mips/include/asm/txx9/tx4938.h                |   7 +-
+ arch/mips/include/asm/xtalk/xwidget.h              |   9 +
+ arch/mips/ingenic/Kconfig                          |  42 ++
+ arch/mips/ingenic/Makefile                         |   5 +
+ arch/mips/ingenic/ingenic-smp-entry.S              |  51 +++
+ arch/mips/ingenic/ingenic-smp.c                    | 260 ++++++++++++
+ arch/mips/kernel/Makefile                          |   3 +-
+ arch/mips/kernel/cpu-probe.c                       |   9 +-
+ arch/mips/kernel/genex.S                           |  10 +-
+ arch/mips/kernel/idle.c                            |  32 +-
+ arch/mips/kernel/kgdb.c                            |   5 +-
+ arch/mips/kernel/kprobes.c                         |   9 +
+ arch/mips/kernel/module.c                          |   5 +
+ arch/mips/kernel/r10k-llsc.c                       | 111 +++++
+ arch/mips/kernel/r4k-bugs64.c                      |   8 +-
+ arch/mips/kernel/rtlx.c                            |   5 +-
+ arch/mips/kernel/setup.c                           |  11 +-
+ arch/mips/kernel/smp.c                             |  19 +-
+ arch/mips/kernel/syscall.c                         |   2 +-
+ arch/mips/kernel/traps.c                           |   6 +
+ arch/mips/kernel/vmlinux.lds.S                     |  25 +-
+ arch/mips/lib/uncached.c                           |   7 +
+ arch/mips/loongson64/env.c                         |   6 +
+ arch/mips/mm/Makefile                              |   1 +
+ arch/mips/mm/c-octeon.c                            |   1 -
+ arch/mips/mm/c-r3k.c                               |   9 +-
+ arch/mips/mm/c-r4k.c                               |  20 +-
+ arch/mips/mm/cache.c                               |   1 +
+ arch/mips/mm/cerr-r10k.c                           | 141 +++++++
+ arch/mips/mm/cerr-sb1.c                            |   2 -
+ arch/mips/mm/cex-r10k.S                            | 125 ++++++
+ arch/mips/mm/dma-noncoherent.c                     |   1 +
+ arch/mips/mm/tlb-r4k.c                             |  13 +-
+ arch/mips/mm/tlbex.c                               |   7 +-
+ arch/mips/mti-malta/malta-setup.c                  |   4 +-
+ arch/mips/n64/init.c                               |  81 ++--
+ arch/mips/net/bpf_jit_comp.c                       |   5 +-
+ arch/mips/net/bpf_jit_comp.h                       |  12 +-
+ arch/mips/net/bpf_jit_comp32.c                     |   1 +
+ arch/mips/net/bpf_jit_comp64.c                     |   5 +-
+ arch/mips/pci/fixup-cobalt.c                       |   2 +-
+ arch/mips/pci/msi-octeon.c                         |   2 +-
+ arch/mips/pci/pci-ar2315.c                         |   1 +
+ arch/mips/pci/pci-octeon.c                         |   2 +-
+ arch/mips/pci/pci-rt3883.c                         |   2 +
+ arch/mips/pci/pci-xtalk-bridge.c                   | 460 ++++++++++++++++++++-
+ arch/mips/pci/pcie-octeon.c                        |   2 +-
+ arch/mips/ralink/mt7621.c                          |   2 +-
+ arch/mips/sgi-ip22/ip22-int.c                      |   2 -
+ arch/mips/sgi-ip22/ip22-time.c                     |   4 +-
+ arch/mips/sgi-ip27/Platform                        |  11 +-
+ arch/mips/sgi-ip27/ip27-berr.c                     |   4 +-
+ arch/mips/sgi-ip27/ip27-console.c                  |   9 +-
+ arch/mips/sgi-ip27/ip27-init.c                     |  31 +-
+ arch/mips/sgi-ip27/ip27-irq.c                      |  44 +-
+ arch/mips/sgi-ip27/ip27-memory.c                   |  55 ++-
+ arch/mips/sgi-ip27/ip27-nmi.c                      |  54 ++-
+ arch/mips/sgi-ip27/ip27-smp.c                      |  55 ++-
+ arch/mips/sgi-ip27/ip27-timer.c                    |  12 +-
+ arch/mips/sgi-ip27/ip27-xtalk.c                    |  59 ++-
+ arch/mips/sgi-ip32/crime.c                         |  15 +
+ arch/mips/sgi-ip32/ip32-memory.c                   |   3 +
+ arch/mips/sibyte/bcm1480/irq.c                     |   7 +-
+ arch/mips/sibyte/bcm1480/smp.c                     |   6 +-
+ arch/mips/sibyte/bcm1480/time.c                    |   4 +-
+ arch/mips/sibyte/common/bus_watcher.c              |   2 +-
+ arch/mips/sibyte/sb1250/irq.c                      |   8 +-
+ arch/mips/sibyte/sb1250/setup.c                    |   1 +
+ arch/mips/sibyte/sb1250/smp.c                      |   6 +-
+ arch/mips/sibyte/sb1250/time.c                     |   4 +-
+ arch/mips/sibyte/swarm/rtc.h                       |  15 +
+ arch/mips/sibyte/swarm/rtc_m41t81.c                |   1 +
+ arch/mips/sibyte/swarm/rtc_xicor1241.c             |   1 +
+ arch/mips/sibyte/swarm/setup.c                     |  18 +-
+ arch/mips/txx9/generic/irq_tx4938.c                |   9 +-
+ arch/mips/txx9/generic/smsc_fdc37m81x.c            |   7 +-
+ arch/mips/txx9/rbtx4927/setup.c                    |   2 +-
+ drivers/clk/ingenic/jz4780-cgu.c                   |   4 +-
+ drivers/edac/octeon_edac-pc.c                      |   4 +-
+ include/linux/pci_ids.h                            |   1 +
+ include/linux/platform_data/xtalk-bridge.h         |   6 +
+ 158 files changed, 2664 insertions(+), 567 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mips/siflower.yaml
+ create mode 100644 arch/mips/boot/dts/siflower/Makefile
+ create mode 100644 arch/mips/boot/dts/siflower/sf19a2890-glinet-gl-sft1200.dts
+ create mode 100644 arch/mips/boot/dts/siflower/sf19a2890.dtsi
+ create mode 100644 arch/mips/configs/sf19a2890_defconfig
+ create mode 100644 arch/mips/include/asm/ingenic-smp.h
+ create mode 100644 arch/mips/include/asm/mach-generic/read-fence.h
+ create mode 100644 arch/mips/include/asm/mach-ip32/read-fence.h
+ create mode 100644 arch/mips/include/asm/mach-siflower/kmalloc.h
+ create mode 100644 arch/mips/include/asm/r10k-llsc.h
+ create mode 100644 arch/mips/include/asm/sn/sn1/addrs.h
+ create mode 100644 arch/mips/include/asm/sn/sn1/bedrock.h
+ create mode 100644 arch/mips/include/asm/sn/sn1/kldir.h
+ create mode 100644 arch/mips/ingenic/Makefile
+ create mode 100644 arch/mips/ingenic/ingenic-smp-entry.S
+ create mode 100644 arch/mips/ingenic/ingenic-smp.c
+ create mode 100644 arch/mips/kernel/r10k-llsc.c
+ create mode 100644 arch/mips/mm/cerr-r10k.c
+ create mode 100644 arch/mips/mm/cex-r10k.S
+ create mode 100644 arch/mips/sibyte/swarm/rtc.h
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
