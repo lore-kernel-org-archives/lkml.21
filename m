@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797769258;
-	b=dtT/Z/R1jm5osfoN6E816M+4D1fAMpzM3Za1lhd9hwbKRKoDtyQBjQ0r+53wKC8aXf5V
-	 sBjCuIGoi97pi20io2K8atAN9IEB9tjCQpMG98aDh9v7YeZbrTtBVH6ZLZzUnU+9Z87qq
-	 Ur49k33LNIBOe9Qhm+lrUIi5R7Iab1Nks1Ws7se6MmMHPiIu33OEM6vF4zCisPGqVYn9J
-	 VIRVDH2W2pGFn2lc1qG+cxmOjlVikAoEoDXb8kVAC2T+seEy0A7YUIJTGKVkQHEpn4G6W
-	 AlNlXnJBe/UGXP7r+TLGwSaQQgtQpWVcT7c79j4iw2bO+XvnWu+k06/8O4zAVYsN5JA==
+	t=1797769281;
+	b=GywAodbLk09LmhuHiJ8zbRhKrH303o3x0wxTVrdOYb31FQAl8NDIxhZ+n3t75sp6lONw
+	 mwINi+hZlhzl9Y64l6IxvfKKaqautnxfozN1eaFE84tSBVpKq3iswlwM1HpPpFL1fas4a
+	 pdpGNKMCGwGl2lbSOXtzoU5Hv+NHkMtJO8R/uUVMiOEZUqLuTFjmV/4yb0BY5NK4/MDT+
+	 V+vst0jXDdezITC7/nnyH767rYe3g8OpIWu84xy0kidg6j8OAuZPJoudyYE9G/FImiSh/
+	 q3YYXSESyxV8sRlGJCJwjKx9DCrGsnL57vdIZPqZLl5hR+cHo673Eh+Ltn3y+6Thv6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797769258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769281;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lIngZjz5TgfuzuwincJLYU36qxAR5jOq4NfVMyPgUX8=;
-	b=U5VPsghZl7Yy6HP9u0DoG656+TGqkPROlkTdZH/oT1rVcaw4Y9PfZG86xNdHj08jJ/Dz
-	 cLt/LqHLD/KXvyikWxmr2xY65JJl3+lQiHqDUnRzSJwZI0EOMaRIPguLVrXWKpgkl2H+6
-	 ZLm6bJFPB61Ytp9Y2KuDWX8VoKTksnCpVzt+LOT72iNu+FFdbkg8awV5TLxp9DFvATfpA
-	 e1BHTBe2Xz5rI5tiNL4ikKUzmDyH8sNEGyM/R9lGq4vFd/W4l8SN1h+FPUTsg0DMb2sMw
-	 mYkoekYcONkq9b9i7loTUCCxv3wtd4gP9wO15k7DjiLu442kea/WkbX9wk90tTfAbJA==
+	bh=8DFpTT0LUZQtq0Yp2U68ckK3PixVGc4q/VFDmJYVNAU=;
+	b=yJWCCdgMsoAPx790DzOPva/mQxQTKw19KBLhdw/wM5AXT1ZP5Vt0WpCRObAX1xbDGoAn
+	 zgu9TiaGq1PbLtuHMkIxHyVD3LqPmMfvBIYoQAGDVVy9m/pFqGRU8DpJgwwvp1S735fJy
+	 nNLHf3TGxMzRceComlieqAaz27kmOVao8ablqiEsV72sSp58hMUOaSwsQBXhPsop0Cks4
+	 pcYZI4DzmRwA6SBZRzDUEoyJtuIYNbneeQ58zhx2PE5JCbsTWS87HL0sRYUmeQDoTEHFX
+	 bIfC7L97MUglFZCr2EqsPzrtAtu36cAS+SSDVR13D/LbRez2Q+AUeO5UPd/t/VAQTwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnUOeMfR;
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrpZaRaC;
+	arc=none smtp.remote-ip=209.85.217.49
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19559606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19559606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BD9606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7BD9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnUOeMfR
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f03b2e8479so1098770e0c.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:20:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrpZaRaC
+Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7db1ef651e3so2011032137.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:21:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797769257; x=1798374057; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797769280; x=1798374080; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lIngZjz5TgfuzuwincJLYU36qxAR5jOq4NfVMyPgUX8=;
-        b=SnUOeMfRK48qaITMqtJHacQuSdBk1LYBl80C4oltl2oV1KD3qleym4QFwU91W0Ry5m
-         aPkc2Xo9Rp6LxkRv3sE8hkdPclSluU1Q6x8HlV7nUhN+V+atnlI/9s3w2gQnR5Ep9x00
-         ntZkwjMdRT04HwYU0WJXdfSshGrhg5FdmJZHOcn6nz0bhrpUl/KjefhOU/uNBkRCAqYh
-         uSeKHh5NPLXQ3Ax/jqx5NnB253Rxu3TJK4yvmoUnowhfF0mzgoLdKZ2eI+9lCpZlV8UX
-         sHXOFUGyiBeS1SNZDLgpWfa150JpmhbBb5lW94OINdE5dL7WV7w+ZrgZ8JhLK8SxWsji
-         P3HA==
+        bh=8DFpTT0LUZQtq0Yp2U68ckK3PixVGc4q/VFDmJYVNAU=;
+        b=jrpZaRaCpRrK7/ircMP8Iy2ichiRPsvcn/7T83qJWD4M14j5yHNOhVI6XdONuR8HWQ
+         0Q4lrZadpFwgy2C+G13eDGERv+y3l0lwL/9/CEVh51JUv+p/Gzrcm2rjuAee/iVTALM/
+         IkgwHEX7VglUHQZ5hA42FdCuRakomLiItjuosutHICUmjr7xGgZxknm2EULyn4qb+jYW
+         KcG6IyjY9o/3QAb9ubkCccv8ijFhR6AXd+GBMLRuJmhjHaZNoYvjcMJS90MdwI02GPJ/
+         4KLmen0XsyCXNcdbT2zGL1rE54S994U72zSiPSGkMSr5x+9+UTUor3eVw/ESAD9o6mpP
+         DbXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797769257; x=1798374057;
+        d=1e100.net; s=20260707; t=1797769280; x=1798374080;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lIngZjz5TgfuzuwincJLYU36qxAR5jOq4NfVMyPgUX8=;
-        b=tO2gIl+Qq4aMYJCq0Z/4F70SryTFgcVNqpAFL9AQd7iXYt9GAVinxpyxdzg0FPIY1K
-         Rlsk5/vgCehJNfmEmLplw8LlbuC+Ip/5WTKYb+NI+WHt3y3AUY0m1+J0Uwk1g68y8/2q
-         5iPHp3C0qNi7THGsnwq/ox8SkkXdMkrhF4aZ1gbpj2hCRrNdbYX0zg5rbNdcHUENkVZZ
-         MbIkq1qBhcBwJWRXSd3izvrVJzx6dmdrsNcUiHx6C4yli8iSgvgZ47yOuTWm+4MQzBy+
-         oq8EgP9Ci8NlGp2KCdlT2iFPfOVbBPNWy8RPCBhgLcfxpn8eTF2YoHJNaoTL6pIAKt+f
-         mbGQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5aXN17UqNgikXG175LJBFp5FGzoC0Fz/1ZKK60rsAb8qauWXfbW7wD0CGZ1BpsovJYYEohe5IP3LYPno=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgOOZDOzguE3Mg8LaMIMQbbvDHqh72hbfn4Yfhs0nXcHaKmO9k
-	enBlNrYTpDSnCHfKPUy4Ys70NeErHQb/cwO/cehDDtinA5TVl5p18MGy
-X-Gm-Gg: AZFdTZedIew9XNcsrhwt6vkZh53gNYNoe0CYTX4KF14bc+BSe0UnWx/nfxFzVSvnv2b
-	26+DTCh6XGTCRl3PYQM4x80CDb2gqF21A3o5AykXgOYJO4DQshW3CwHkz39VM6OwMqVizcJ77Yo
-	z9yoK0HEpN3F5evf4alQNogBevJefiTMRy7d6OQRHxxXLMoJYaENnhrQ2nCpDITdbw7kneMzBmU
-	rSU+XxOLiU70TGFj41qUGZf4yRmUnxdZFYZRiaBuvi+VmHZaMAxxTJKqrtv+DsuFsYp9gpcg0Hg
-	K0VKI1CxQThhpxZVFwjL5TnPMq/1lZsTxGMyJlOAYR1h5i/Of/iI4FFno1h7mD1MAFLJ3RNPS1+
-	x13ShYgh9v5orV8+hhm6/VYhro/hWR14fnYmNWM1kvDQlRjnJYG8/YLb5eRrpM5GGBt7KNwGv/Q
-	xyZPrO26e5IkZA7f7ba2P9xOd09LD4C7+2GkvAr94PPk7BviPfVwI6reHnThV/LTleXqVk66/tS
-	O31ra27M69UWIzrB/20ggcVxSD8Ux3CLd/eh+iIYA1cox0lDs5wC8ODqp8rNxm7gRl6hJOwpO1v
-	DEp4xatmuWkwpolElR3GBlTGd6subTbNwS6l5BcFDKdSbtD9gNdf2XjXLoSWakEzXEWdNrsi8OY
-	1NSiTHmXWOFUmAlaVrPz6fjPzKDou3bDUsb7azqotz8Wts3umfe4PIWqtFs2Ov0/fvbiDQ6Fdsu
-	tz2vLrg9b1JHHPYNYF8s4RMA==
-X-Received: by 2002:a05:6122:4013:b0:5f0:4690:dcd7 with SMTP id 71dfb90a1353d-5f1d9b1663cmr920159e0c.3.1797769255959;
-        Sun, 20 Dec 2026 04:20:55 -0800 (PST)
+        bh=8DFpTT0LUZQtq0Yp2U68ckK3PixVGc4q/VFDmJYVNAU=;
+        b=VjGh4ChgtdjOI7ESEsObnRHpBMLHmO2bIgCN5k9Pos5kFslUWze0sDEvHU4F8IZmKk
+         4EQKx0fBz/+PR3GdeQ4hydgd97eHJyTA6b1fUyIWmXh/7yzJh2SH51LBA7krYPe2VX+F
+         JbskoagubJzQvsqvO3Md1rr7vjx8i+NUKAphuPpo1LN+PRHjbKvwppIn8tq5btA17oNi
+         4MhKbyUo5IO3vxxYS87meH5iPo+lohsAgwGJbzpU2BxyirTvuBzUaRo3StGyocsq2kAQ
+         a9FPMmF0dB0gNdDw3mfCQiBamBirjkyZq70uh/mUH5LqVHrxp5EVFWKWKrG8lVJ8o5GL
+         EMEA==
+X-Forwarded-Encrypted: i=1; AL+hErEIIueIUX8A426hmIVXRmukxx16mz2k8DgvWWZnXn4/zDz2OimgqXpC1HvEtc/Z14LcecUdaHIytWgfRUw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1J81CNkMvuPFWFUKu3QGsFwtLSQhk+4qHdSu2IxHgfD8z5aWx
+	0lpJ7aPzYT53WpxPuXEqETDfV+edTnNaQwZfn0rxG7IoQ6thkThOXa0g
+X-Gm-Gg: AZFdTZcPi/bUc4MRRktKdeV7cuE1crrdWj3+4/ze4tbMfwpRRZbzHqVNzJVMhmswxKs
+	ePMxFABF2E4ucef8jkODpwJtH4qhlUuVONEAVQgWlXJrjjUqdmuqQkHPv8GpINK/Lng/5U569GN
+	YxxUAEEhipdcyJaBxkl3JKr8LvatGv5ht/hrRiZ3ewEXEIaX2Kvbclx9Se9XhhtIY872/DkufP3
+	GOKt1JB9tttADiQoMTJ/svB+3EN6hwp21vvTJCCFR+jvygOpVYwWlfrhosyIe6c/qm0XyFYbe/F
+	83Daex6a4sqN/cnYhPbFcPkrEciz1F9kuUHeqI5q2drob/SVL0iQB1C9DOBuqmOnbsly1c51Ihs
+	IBVSnGjofw9k5Pqj2Lkk0bOMqyVg1fND/KOWvgJ3vGJUbLVDTgJagnXsl7NmpPcu9FkmjAWSZ/K
+	/C90b4YtBHmn8wJQ+gwLTk1pesaP+7peOzZLLf8T/Hf98GNPDMVUsk4FiSHO8yt8KChQOFbpMtp
+	TR9mAY0p9ikl6GAkXNk1YzrZzm8lWO/yG8jKhxZkG6qOUHJPVqwS9brSna/Usf4ky5cpWzA5TP8
+	7E7k856NFis+/7iCkL1N3WhjNLte1GWRk0D17BaqnvRPMT8vpBtT6R6NCMknB0YUEtsM0WOivUC
+	Wwiw042FV7WsOJoFAz5BZX9/6YQZssVBR8ODrZiyeQFFAc2yWpJEateWtSw421dPNiwPWQIDDIQ
+	5PputvJvK2h34uBKJHZVrc+Q==
+X-Received: by 2002:a05:6102:5805:b0:7dd:7f71:ac83 with SMTP id ada2fe7eead31-7dd9093088bmr1159543137.27.1797769279677;
+        Sun, 20 Dec 2026 04:21:19 -0800 (PST)
 Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9052a10sm1038840e0c.16.2026.12.20.04.20.55
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9087b5d9sm1243108137.4.2026.12.20.04.21.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:20:55 -0800 (PST)
+        Sun, 20 Dec 2026 04:21:19 -0800 (PST)
 From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: sathya.prakash@broadcom.com,
-	sreekanth.reddy@broadcom.com,
-	suganath-prabu.subramani@broadcom.com,
-	ranjan.kumar@broadcom.com,
-	James.Bottomley@hansenpartnership.com,
-	mkp@kernel.org
-Cc: MPT-FusionLinux.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org,
+To: kelvin.cao@microchip.com,
+	logang@deltatee.com,
+	vkoul@kernel.org
+Cc: dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v2] scsi: mpt3sas: handle non-EAGAIN errors in mpt3sas_base_attach()
-Date: Sun, 20 Dec 2026 12:20:40 +0000
-Message-ID: <20261220122040.3989-1-davemadmaxxx@gmail.com>
+Subject: [PATCH v2] dmaengine: switchtec_dma: check ioremap() and put device on error
+Date: Sun, 20 Dec 2026 12:21:06 +0000
+Message-ID: <20261220122106.4009-1-davemadmaxxx@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -105,17 +101,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In mpt3sas_base_attach(), the error check 'if (r) goto out_free_resources;'
-is nested inside 'if (r == -EAGAIN)'. If the first call to
-_base_make_ioc_operational() fails with any error other than -EAGAIN
-(such as -EIO from _base_send_ioc_init() or -EFAULT from
-_base_event_notification()), the error is silently ignored and
-mpt3sas_base_attach() returns 0 with a non-operational controller.
+Fix two error-handling bugs in switchtec_dma_create():
 
-Move 'if (r) goto out_free_resources;' outside the -EAGAIN retry block so
-all failure return codes from _base_make_ioc_operational() are handled.
+1. The return value of ioremap() for swdma_dev->bar is not checked for
+   NULL before dereferencing it in readw(). Return -ENOMEM and free
+   swdma_dev if ioremap() fails.
+2. dma->dev takes a reference via get_device(&pdev->dev), which is
+   normally dropped in switchtec_dma_release(). If
+   dma_async_device_register() fails, switchtec_dma_release() is never
+   called and err_chans_release_exit leaks the device reference. Call
+   put_device(&pdev->dev) in the error path.
 
-Fixes: 19a622c39a9d ("scsi: mpt3sas: Handle firmware faults during first half of IOC init")
+Fixes: d9587042b50f ("dmaengine: switchtec-dma: Introduce Switchtec DMA engine skeleton")
 Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
 Changes in v2:
@@ -123,26 +120,30 @@ Changes in v2:
 
 Found by static analysis; compile-tested only.
 
- drivers/scsi/mpt3sas/mpt3sas_base.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/dma/switchtec_dma.c | 5 +++++
+ 1 file changed, 5 insertions(+), 0 deletions(-)
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
---- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -8666,11 +8666,10 @@
- 		}
- 	}
- 	r = _base_make_ioc_operational(ioc);
--	if (r == -EAGAIN) {
-+	if (r == -EAGAIN)
- 		r = _base_make_ioc_operational(ioc);
--		if (r)
--			goto out_free_resources;
--	}
-+	if (r)
-+		goto out_free_resources;
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1262,6 +1262,10 @@
  
- 	/*
- 	 * Copy current copy of IOCFacts in prev_fw_facts
+ 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
+ 				 pci_resource_len(pdev, 0));
++	if (!swdma_dev->bar) {
++		kfree(swdma_dev);
++		return -ENOMEM;
++	}
+ 
+ 	RCU_INIT_POINTER(swdma_dev->pdev, pdev);
+ 
+@@ -1330,6 +1334,7 @@
+ 	return 0;
+ 
+ err_chans_release_exit:
++	put_device(&pdev->dev);
+ 	switchtec_dma_chans_disable(pdev, swdma_dev);
+ 	switchtec_dma_chans_release(pdev, swdma_dev);
+ 	switchtec_dma_chans_free(swdma_dev);
 -- 
 2.43.0
