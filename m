@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734974;
-	b=ApCfXv+QYB5lBNGwovp1qiqW2PDryjgWy1R4TO7xXqmMgsfpIQbSTi0QdcJgKyNYhi4T
-	 ++jWZ5yNvLffFPJqfz7bbFN1vk8LMIlCDuvhrJzm1Vyy3LAgNlVAXsci0h1JBPHM+n3Nf
-	 IzhSIkxTvk0WCvaTjLTUnv7+2xOcSO6X4PaPI75qTpgaxLauvfOypjhJduSpdE/xObSgu
-	 UIv1uLk4pvWBcy5wx0+K6XEzJGkJ/rM52+E/S4I7Mpa/1JnQHjHuvJP/tvz2ql+erRDv0
-	 ZwGIAqhZqZugYqrTb3gnMKUIVUrhKVWvdJ0e8W6liPvbPXAAUr4SBCRRl3eoNhdo4GQ==
+	t=1797735465;
+	b=m/Dm9gzI1ZfiwU/93SDn56qAUYkwPjBkMgk7rFQKohSt1YJCEJIUZnUgkXjxb0diU4S4
+	 WaV6/93jBYa1nySLAbgsXqtNFqlRG52kGzneF3gM+uYGZuDj9pQ+DlI8knnEcV467UJZz
+	 lvlqtG1El7bkUW+IRQYgpWf3NzbeXF9Qh31Rfmu8MNJFPrFPzOSUXGez5VDNvfC2kbzhf
+	 SBczekNDQOIQuioZM8AQBwLRuFYyRUSw21sr2VzgLMRdhXi1Pi3mZWiGJdI8QRyjOMPX+
+	 WKfDkPUKFnZ/tkpxgtsR6eUuiy9s9EAS75zxs3Lf6HSB0FZMZ/k7wEIvOXXhxpE2Bmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734974;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DAnXOQAfZHfXlRhJl/I8FW7Z3FQ7Rm9U9gmqP+m8/Eg=;
-	b=eGW/74z7msGYMRPtmoZkNZI2ZNezK/0OMSujuml/wYNfjazWskeNc8MhXQsfkmxbQTET
-	 M9P4B6KJyRa0vLAPa/exQUQZKx2Nl5hvlzX2ChAqQC2l80J+9zS6l4nL9PLOmlZaQi1aI
-	 Ra/L6F2R4TKoasc5GBPNX3HwzF5TCksjruft634HgHCO9SNrs4mOTOn15bsty0lCnGDI6
-	 sJZ2/2Bni3yNmG8bhSGrQ8opFw5R0Yfh2PqOljHZfBNvbbUFq77AW03j6UxlqLX0NZipp
-	 zRN0l1LtjV/cZvVzVD/nGc/nEdxw6BEAcpvH/Bi/DtNA7CNO97HaCYg6KzE5578HGIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735465;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=sdSdYthaMG2ksY1mHwY/48uLWCdCU1y2QOR4DNLWKRw=;
+	b=S/+7HFgdFdshYxz7wbOgqoyfAAPquff1whkxZppjHYpyx8M9TjzSR8/Fxzmn07xGzv4J
+	 OVmbyQILkrspQ1ncw7ulBe4Fsje6QOXe6QfbzAwHCiSKeNQHpm6C0lvhz+yYOrwIkS13f
+	 OJ5zAnzhqwam8FnE0TKSqvutBUFXaLKz3HsC7vhqc9QtVypXRFgf6Em4nd/fB9zC9bNrP
+	 /TvL1qZMdVpIIvlNcIcWvgt4E3U2p9Qp93JpjnyG6FD+N+0Ivh2iI4E46AEQe2jlA6kV0
+	 89LLNqtghz9D1JJVZPixYb2AJUGvKX90Rv0E2Jg9cAvdIpgbWUNwnMayp2FdZnH3bBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTHX//KY";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5505606A325;
-	Sun, 20 Dec 2026 02:49:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTHX//KY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336EA1F000D9;
-	Sun, 20 Dec 2026 02:49:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734974;
-	bh=DAnXOQAfZHfXlRhJl/I8FW7Z3FQ7Rm9U9gmqP+m8/Eg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RTHX//KYH42trdMug+Cau2HXfccRsDyrT8w8Dx3soF0ZlJQSCu0ojeRtGA1BMoubG
-	 9pG6KbNcJ2oACFF/BUMkXyHYDcGKv6UuZ7UIlU1PY2GK5GJvMxDoLC7BO+imue+x+v
-	 hCWcWOs7rSHzkcYN7Gjq/FwTcqidFOlDjQD1IplvHe5jmYqZCuX0lFN52un6eSqQjr
-	 pSKhh0UB/hknmB+klX4nBp74grtqiWo66HARfh8cUVFKZ4QZa0F8PtsjwQ8LOkS0fB
-	 fTzCcSBJC6DWqyYuptoFP74CWd0f1TR1512Jr6oXKvwAxux3BPzTzAuJJkOcgayybt
-	 QUjjsdOxAjChQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: error27@gmail.com
-Cc: oe-kbuild@lists.linux.dev, Weiming Shi <bestswngs@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, lkp@intel.com, oe-kbuild-all@lists.linux.dev, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
-Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update failure
-Date: Sun, 20 Dec 2026 11:49:30 +0900
-Message-ID: <undine-1797734970406550390-fa6add58ab5f5707@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261219154204.BLuWZhdD-lkp@intel.com>
-References: <20261219154204.BLuWZhdD-lkp@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE59606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 02:57:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE59606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cc89e86e9eso5330513b6e.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:57:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797735464; x=1798340264;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=sdSdYthaMG2ksY1mHwY/48uLWCdCU1y2QOR4DNLWKRw=;
+        b=N+Y6g0BUhQS3yJwf8Q9mj8JypTYQGUgB9fsMjAcAjXcbNdLqTDqqcSHYrNp0B/ymgD
+         YrGMbQ08GL+NTwaMsYhR5lx7FD3Xnv8LleZhvQzUkqOHSygHsaAHHaXOnOZVcRREjneQ
+         S6bHINvgnwWADfolkkDEcxQ2Ga2juPJKPTrvNTWLPVLnqWhDKbybFv+d3Va3EtMN12IQ
+         chM9td+6vaY+mlEhhw+Jd7IlSMfrF3176+LNLRsaXJBAZDG3cTIf5xCllvGg3QqoJNYT
+         4uVs80VR2e3nvOa1k8QxfyyKjpWai6oWvk8oAJVgw6wwWX+w8Jga6560NwhZis3HXTXS
+         10UA==
+X-Forwarded-Encrypted: i=1; AL+hErHMimvqh+mJEnA++YL6pq+Xgt9jZ7B8AWnHPZbb4sg/AK/rrpixcViFV8/rra8DiEUIQiphxkN9a58NXnY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECeF1qlxlsf8BXLJ91dRE9MTAp/QzBXbB1BjJcGLn5rSpoZekP
+	nzYE3AO5GxjlX5XBBPdEslXONW7kkNAU2F7bPuuwDX0lre8UExZ1iYGLkxwYUD6ZOsXE+4wD+xX
+	c07smsmTyb+fD3bezKRqiHWh8JOGnkpHCfoPlDdnji/ua+9CT8iN9fJY1t2M=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,34 +58,227 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:3448:b0:57f:4406:a223 with SMTP id
+ 5614622812f47-5853b705a63mr2655811b6e.0.1797735464020; Sat, 19 Dec 2026
+ 18:57:44 -0800 (PST)
+Date: Sat, 19 Dec 2026 18:57:44 -0800
+In-Reply-To: <69d2d479.a70a0220.a26f2.0033.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b274428.5704dc2f.1201c0.0008.GAE@google.com>
+Subject: Re: [syzbot] [gfs2?] KASAN: slab-use-after-free Read in gfs2_ail_drain
+From: syzbot <syzbot+84a21b16aba9f279d96a@syzkaller.appspotmail.com>
+To: agruenba@redhat.com, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, tahernady45@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Dan,
+syzbot has found a reproducer for the following issue on:
 
-On Sat, 19 Dec 2026 18:06:18 +0300
-Dan Carpenter <error27@gmail.com> wrote:
+HEAD commit:    d36794e01533 nospec: hide the resulting array index mask f..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=17a57565580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=84a21b16aba9f279d96a
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11d96fd9580000
 
-> smatch warnings:
-> kernel/trace/fprobe.c:1031 register_fprobe_ips() error: we previously assumed 'fp' could be null (see line 1021)
->
-> vim +/fp +1031 kernel/trace/fprobe.c
->
-> 944240317711bc Weiming Shi               2026-12-18  1020  	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
-> 944240317711bc Weiming Shi               2026-12-18 @1021  	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
->
-> I don't think "fp" can be NULL.  Delete this check.
+The issue was bisected by AI to:
 
-Thanks for the report. Hmm, this seems like a false positive: fprobe_init()
-checks `if (!fp || !addrs || num <= 0) return -EINVAL;` (and
-fprobe_registered() does not dereference `fp`), so line 1031 is unreachable
-when `fp` is NULL and the patch is safe as-is.
+commit 864174f976474bfa7b787ec654733febe3b03f84
+Author: Andreas Gruenbacher <agruenba@redhat.com>
+Date:   Tue May 7 11:48:59 2024 +0000
 
-That said, moving the `!fp` check up front in register_fprobe_ips() would
-make a nice cleanup to silence smatch, which we can do separately if needed.
+    gfs2: Don't cache unreferenced glocks
 
-Thank you,
+reasoning:      https://syzkaller.appspot.com/ai_job?id=daa5a289-42c9-404d-aa21-bfa3cc720444
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+84a21b16aba9f279d96a@syzkaller.appspotmail.com
 
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 864174f97647 ("gfs2: Don't cache unreferenced glocks")
+
+==================================================================
+BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report+0x92/0x190 lib/list_debug.c:62
+Read of size 8 at addr ffff888044f95578 by task kworker/0:4/1381
+
+CPU: 0 UID: 0 PID: 1381 Comm: kworker/0:4 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: events gfs2_withdraw_func
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ __list_del_entry_valid_or_report+0x92/0x190 lib/list_debug.c:62
+ __list_del_entry_valid include/linux/list.h:140 [inline]
+ __list_del_entry include/linux/list.h:261 [inline]
+ list_del_init include/linux/list.h:333 [inline]
+ gfs2_remove_from_ail fs/gfs2/log.c:79 [inline]
+ gfs2_ail_empty_tr fs/gfs2/log.c:287 [inline]
+ gfs2_ail_drain+0x1be/0xb20 fs/gfs2/log.c:946
+ do_withdraw+0x10d/0x2e0 fs/gfs2/util.c:125
+ gfs2_withdraw_func+0x2ef/0x440 fs/gfs2/util.c:-1
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+Allocated by task 5621:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_noprof+0x2b4/0x600 mm/slub.c:5047
+ gfs2_glock_get+0x276/0xf20 fs/gfs2/glock.c:1069
+ gfs2_create_inode+0xd9c/0x16b0 fs/gfs2/inode.c:840
+ gfs2_atomic_open+0x116/0x200 fs/gfs2/inode.c:1409
+ atomic_open+0x199/0x550 fs/namei.c:4384
+ lookup_open+0x9a8/0x1ae0 fs/namei.c:4541
+ open_last_lookups fs/namei.c:4785 [inline]
+ path_openat+0x70c/0x20f0 fs/namei.c:5024
+ do_file_open+0x23e/0x4a0 fs/namei.c:5056
+ do_sys_openat2+0x115/0x200 fs/open.c:1449
+ do_sys_open fs/open.c:1455 [inline]
+ __do_sys_openat fs/open.c:1471 [inline]
+ __se_sys_openat fs/open.c:1466 [inline]
+ __x64_sys_openat+0x138/0x170 fs/open.c:1466
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 16:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kmem_cache_free+0x184/0x660 mm/slub.c:6764
+ rcu_do_batch kernel/rcu/tree.c:2650 [inline]
+ rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2919
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
+ smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Last potentially related work creation:
+ kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
+ __call_rcu_common kernel/rcu/tree.c:3287 [inline]
+ call_rcu+0x86/0x300 kernel/rcu/tree.c:3395
+ gfs2_glock_free+0x3c/0xa0 fs/gfs2/glock.c:150
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Second to last potentially related work creation:
+ kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
+ insert_work+0x3d/0x330 kernel/workqueue.c:2372
+ __queue_work+0xd3f/0x1360 kernel/workqueue.c:2562
+ queue_delayed_work_on+0x11a/0x1e0 kernel/workqueue.c:2783
+ queue_delayed_work include/linux/workqueue.h:715 [inline]
+ gfs2_glock_queue_work fs/gfs2/glock.c:198 [inline]
+ do_xmote+0x539/0x770 fs/gfs2/glock.c:711
+ glock_work_func+0x2d4/0x5d0 fs/gfs2/glock.c:982
+ process_one_work kernel/workqueue.c:3512 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+The buggy address belongs to the object at ffff888044f95460
+ which belongs to the cache gfs2_glock(aspace) of size 1176
+The buggy address is located 280 bytes inside of
+ freed 1176-byte region [ffff888044f95460, ffff888044f958f8)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x44f94
+head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x4fff00000000040(head|node=1|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 04fff00000000040 ffff888033e23a00 dead000000000100 dead000000000122
+raw: 0000000000000000 00000002000c000c 00000000f5000000 0000000000000000
+head: 04fff00000000040 ffff888033e23a00 dead000000000100 dead000000000122
+head: 0000000000000000 00000002000c000c 00000000f5000000 0000000000000000
+head: 04fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd2040(__GFP_IO|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5621, tgid 5621 (syz-executor274), ts 160694811412
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3499
+ new_slab mm/slub.c:3550 [inline]
+ refill_objects+0x2d5/0x350 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ kmem_cache_alloc_noprof+0x394/0x600 mm/slub.c:5047
+ gfs2_glock_get+0x276/0xf20 fs/gfs2/glock.c:1069
+ gfs2_create_inode+0xd9c/0x16b0 fs/gfs2/inode.c:840
+ gfs2_atomic_open+0x116/0x200 fs/gfs2/inode.c:1409
+ atomic_open+0x199/0x550 fs/namei.c:4384
+ lookup_open+0x9a8/0x1ae0 fs/namei.c:4541
+ open_last_lookups fs/namei.c:4785 [inline]
+ path_openat+0x70c/0x20f0 fs/namei.c:5024
+ do_file_open+0x23e/0x4a0 fs/namei.c:5056
+ do_sys_openat2+0x115/0x200 fs/open.c:1449
+page last free pid 5620 tgid 5620 ts 155426001869 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1415 [inline]
+ __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2971
+ __slab_free+0x269/0x2c0 mm/slub.c:5926
+ qlink_free mm/kasan/quarantine.c:163 [inline]
+ qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
+ kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
+ __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
+ __alloc_skb+0x1db/0x7a0 net/core/skbuff.c:705
+ alloc_skb_fclone include/linux/skbuff.h:1441 [inline]
+ tcp_stream_alloc_skb+0x3f/0x580 net/ipv4/tcp.c:934
+ tcp_sendmsg_locked+0x149f/0x5940 net/ipv4/tcp.c:1270
+ tcp_sendmsg+0x2f/0x50 net/ipv4/tcp.c:1475
+ sock_sendmsg_nosec+0x10f/0x190 net/socket.c:799
+ __sock_sendmsg net/socket.c:816 [inline]
+ sock_write_iter+0x2de/0x3e0 net/socket.c:1267
+ new_sync_write fs/read_write.c:575 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:667
+ ksys_write+0x150/0x270 fs/read_write.c:719
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff888044f95400: fc fc fc fc fc fc fc fc fc fc fc fc fa fb fb fb
+ ffff888044f95480: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff888044f95500: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                                                ^
+ ffff888044f95580: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff888044f95600: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
