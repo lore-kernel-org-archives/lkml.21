@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797744080;
-	b=S50L5wWRz4N2AeEOXCMBWrRA7gsK4tnYqdm3INvb6QDkfErv94Dkjy1KD4hKfztis6K/
-	 ewESMlLEa0GxPnGcB5FGMxkuUMKgQMWSPx6nqSNWj4QamkWiSp9dhV1/vJhz1/h1nSIOt
-	 d27f0EEMncQp39BvPljod6eBzupsIcaAd74DYhzdpuA8Ir8vnl+OGc/aCqQ80JfwBIwaY
-	 a1boi0JtLz0T7nw7KgjPisOx4e4gPJMSCUIPDMCMikUbbtdfTGsRQBMzZ8dB5lJ7/XjDQ
-	 zSZ4nFtOT4pbGHdk1yG8NmPo0wS6++oGfWa0Dttdm0DORvAZWB7lxWKu2cOiG1jFx+g==
+	t=1797744157;
+	b=XaqsBrlqYhUSvWLCU0ppJ4GSy5BbA2rWgf+3tSKrKe3VHRFZF03h7nPNWKBiTXa4bXDn
+	 t0prYZcqTf+r5/ml/3qtV8+ji6R29t59qxUSpcpHbStrUnfAxt4xbROjS94xbiWqAHmPw
+	 vtuabfZwCauGV+deLIXoxpU1QrNGuxAHQCJCbp2mVc/izwI3BfjWYzYbfeC0SkkTh3mIA
+	 YiDUocmlg0NFB2Y3YZtfpOOIcdjSnXI9tavA4pEHLI7bfNzmImQ4gg0NzAmYn7pqNmrVK
+	 hm2MMY8KBUtThxnuXJnPIBZM7Z5UgcvHMVApLTYRZYSZyNL+I5j5yDc2Ee/Vu2oNSmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797744080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797744157;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RWAg1rumZxCiLOWA9liqnprdHtsMZnqU8oGhxP9grfE=;
-	b=hZwWTtVowsq0Nvm8kWf/5MAWI/eAxWxvIt1J/vEDJ9z2Llcdef7NU8mXbGrOnA74KmYo
-	 J5h1z+K25Dw4GrjvUpG+xsrWuP3/yUSJ5ohxz3h1VSu9LQDX9RrXILZf9NaXZsQG0InjF
-	 RAgu46UgL3Jm073EyM3t2Ve0Q7kbkGeDjM/Dc5wI76+OyWLI0zLWCzK38gexzh2qWI4VJ
-	 0qlIr4PuPMTo7AfyUhT/ULrYYC4GD1LCslzCOFdPp7HKUhibgOSHcYGK51wApMMMrjP8d
-	 LbS0tqZLr3Mt4LRzg7xICpt1jRtB3wpehmFjEcGOsOJxzhGnnuudvMq3VVNmlLhXrFg==
+	bh=8gjPBRe8wCrZHttPAlqc+UDLl6iaW44CkXDITPQCZPQ=;
+	b=0YeIc8KCn8RSfK8D+m1MsYcPdEEsXpfGLi5Hnej4KzEoOAb5CO9Hj9fpvBE+/SOolaxv
+	 Tc3eI2ZZQzTnzmfGaaTf0UVhWG0fCprLVDOA+kDvMl/WYGhFeWgrDz0UrDy2t6tlt7GAD
+	 z2v/w8iLVEca2wU6DcXDkbkkMBARdYsPU7Gky53EzaMzQAL7bqBrK2J1rW1e/EMCC62b1
+	 /le7GhvplNwFUY/pIYP4lWpd9k6lytHxb7LyskICJbSKwe6xVC8AqwS3IbYct0VRNK8AL
+	 l1J4+JXciNVDEMVJ5+dyvuZVYn8ThmNSq4PeMsk8XE7u3IBIOXhTYIhH+NZxIDCLnWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbX7aRxB;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ynVNVz+s;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9453A606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9453A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BA6606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 05:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbX7aRxB
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5807574eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:21:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ynVNVz+s
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa42d64daso1104945eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:22:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797744079; x=1798348879; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797744156; x=1798348956; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=RWAg1rumZxCiLOWA9liqnprdHtsMZnqU8oGhxP9grfE=;
-        b=MbX7aRxBUQGTk+IyxXL2+z694pulMY0e83iw+AwDVBE+8Lfx4c6H3LaQaDo0d3YU+X
-         uJXWCHepiz8l5FuxGmok5PE/lbJHFe69HFG9gs5vZRDvCfg77czD5vyIrOK8OrLCZMQT
-         fhqOpNs50wy8f0x1MXP6UzK4Cs+frcqEIN64PdtgtZRniEzHEHZ015YBM1ecaeVRQU12
-         WDdMM0UT4WKMoYkY76zv7LlYmrVt85HvsOWIxmI8APYxO//ratwVCcOcSmC6UkbzYVNN
-         JHSBuWNlzc2z7EAcowom+7kt/aQ2iwkyvZgIjYT9dsaVSHYvcEAMVQT6uGK0uTUq7U5R
-         VQ5g==
+        bh=8gjPBRe8wCrZHttPAlqc+UDLl6iaW44CkXDITPQCZPQ=;
+        b=ynVNVz+sZ6Q6sUJ1exOyQlwQOaESjN+4j0wVAAwnXRoD4TONBGRoMI83uWo2lhO/df
+         9UV6uTnKWXaMUlQEfsJAQSl+2XdrGz8feYenPcwcSrMthJeoeismF961RSdtvu49ldxs
+         MqdNfg3Y1dEq9rpzLPvyM8IvsDjsrcIPnwMAbJuYEfrupujCnKmAopPbwqIPCeexofd1
+         qNegh67vyAwyGaWn+wjCHC67ozOVX/oanv1tA4PmRICNNPxbbM4m6X8qPQeW4MjKThf4
+         AkJSsKAvAxPtocJpO7zOkh/QCt6Y5qQyn6Bmtm4LR6cMRfdUMiNiiIqx5zjeJZUithwI
+         vYPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797744079; x=1798348879;
+        d=1e100.net; s=20260707; t=1797744156; x=1798348956;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RWAg1rumZxCiLOWA9liqnprdHtsMZnqU8oGhxP9grfE=;
-        b=G2RuRKxTVJ71eC4ISpNf6c0AsSdzi5uZpxbWdVo6Sgu/ymRBkIkCXtyKVU5vl+fPOU
-         Gm4D8mJJfuHXsbDcbqH9uOJU5xKFDv6B2FDQ6cz2wdOE429LGVyGN/JXXIJvu9cAILGx
-         r1C3X+Uug9ZLPHpR26JYgTQNLHxUqg+yIO+klyiYBcea5lnHMpSR5l883oTUkBKNUd8V
-         7LAfU59mMarH+f/fm8ogfc4ohI1EKpjlXsVywv2onUho9ANJbCe62/U8HK9Dp7BD+Ntc
-         zTKdpunTaUsXRW/KinxJClvaCUe7iHT937fzpca7JNgoHxxGVLC67uyTTLDW9RekcHgF
-         ZC1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFE3fM4rbOrlSqdkc7h+v3TQGzQSChqwdGaTaD9GNqGX1uwsScMcHtf3ua4NI1ZNN6JPDQETviuvD6Z/jU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFenwMXFZ8hWzTmKB1B4IhqPzB5+wrcF4mJVS9S5LbBz5Q2Rwuh
-	43h2hBy+iQ9CriwrJOOrN6uPGPef2MIrqOc9sCT0Pe4Ds1GnpXEoyHNY
-X-Gm-Gg: AZFdTZdPfHKNLzR2SZuuFaBcZ4vXpN8tYhL55TL1aPb+w9p6MCz9jNFlU4bdrFQ4aKu
-	Zj23wn+Yp3NC4Dp0TgBi5RZHZY7ZsAnlGpX3JqVvCrO8E+PUEHVnQPA5WjIpchuc91g/1xGU8dX
-	ZFSPEVhWPMogT0IkOMLE6BSdrELhjxmvxi2zmkZGY5T75y3Ztu1NKqo/XmANWTaKBWH2gy0DmZ1
-	5ovNmLMQPwAfQBlvH5McfvUqaEOfPLEa9xaTPbmkM+qdOoSBCyjtveothUcUv8pAxyLqB93/QfF
-	qnbp3UTe6UxMSGZDZhBdwpkNHvisELiKx/QfmRsSJl/qDq8VWudDLWdxnIYjVmK+TEzu1eEkvwI
-	cP1DgYc85rY5j9QK69K90i6157P721ZCU/gl9sLmf7XIFiRo6ay5U5D1zGHsw41btlwvlrj1JO2
-	yV6wGIHhQMAAZYQL4ijMd0nXYBMl2WfXl8js2s7uXP/XabUIj+vwVSEFWE8lEsOFtLB8r3zh4O8
-	yi6AySQnWNzjVsCV03Bo3M4bRc32tpihofPzq+zhI74+hbENuQJwZRwmZATIKtfkTW97NclhHoq
-	En8rQk7LjzC0oaIsamaQWen0Ad63Vx5vqYYk6MIaSXX8ioIDkRilzFYYDpSbKKQLGjkKojJS9rc
-	D61cfpZ6hcJDyxXOT
-X-Received: by 2002:a05:701a:cb8b:20b0:144:fdf0:9d91 with SMTP id a92af1059eb24-1c1c351c41dmr3093352c88.24.1797744078561;
-        Sat, 19 Dec 2026 21:21:18 -0800 (PST)
+        bh=8gjPBRe8wCrZHttPAlqc+UDLl6iaW44CkXDITPQCZPQ=;
+        b=zdOpHtwFnRR200LycK25qjnrAenC/osDtDh7nd3yh/bsRQJp0TinvcCJZdyL7QU8D0
+         QOzmIRx0ZI9PnSQECj0rKFgHQS0HWX8z4iz+jRVfUieIyNnTBIrYieXSkVzhHXHSIHHQ
+         Jqozt8lx4Q7a+RFk4BLrVDBXZHR51S5ir4VEirHZ114ZSEGxqWEmVBRmcE4LOHA/4+5G
+         ET0A7j/R+0bN4YGDAoTiVJf+rWc7mEPuYWBf4uKr2eeqolVkOCOmhJfDnqr9b6nxt2pr
+         CffTNVpuY9GDsWNv+UP7PT7d4cftekKRTVZz5yuxqKCMF0JqX2gYWUHHHXB+FNlFBWT7
+         4yTw==
+X-Forwarded-Encrypted: i=1; AL+hErGb4e59G3Y7GMy1kr3O/dEGum0xF07kq+eaSrEYlvtnA2Mj0aZv5KJHyxKYsrUv3Rn2UFq/AkPxstRRFjU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuxy0MKHm2juAwUCveKVHhXDb0qsx4Ua/2rGDXdi80/NuWjEkZ
+	u65mPkNPfXRg+39Ycpw5pLlby8won8eXLbmMR5kEOUSv1WuG6G5gfTr8
+X-Gm-Gg: AZFdTZeDBeWXra5BMPNIcPhh9c0AZ10lCJG9eXWJDbO9DAtAa7sVIQ4g/dmAKFyFs1t
+	pe4lzcRTcyoGgZ3+WWlgeHxzEUiR8bSDxGJZo13FDggQBG8f9l4konENCfe0Ew2B4cF7TGsn4/O
+	KqFvKiXS1FCP/2UATDNsXS1AHShQRzmMosGSVkFnpE+cOy/zKKcLTx3m4j2WVoKslMBSanXVAXy
+	jvA/01TZJ+Gk7OaNLju/gbXqhr5klGg/1JpcixSr0cJzyO+2f87BUII8jcWdi0swntr/VmxkqUP
+	brnGXKkD9bNuSH7IP9efPtLDhwkxUaG3631uOdBDRd+5f/LOd3/f5+ESdHI27ePzFlArZLfekOA
+	wf8SBZ99WeW6p2hpPUh/P6bhV5khwjndCOBgEzMYrNdDT3JqIaEPXLQrdMTS5Af4ycSUz7E02TK
+	lnzpuK29KBrCHHRzJRfuZjKhCdPqheUzPMQmq0wgTJsQu7NEwgo2ylnTe1lOyO4EPc10LpjEaeq
+	s09OH6qv0WBj6o/OBSM87AHOnMBjRVsGtziEbsXd0D5vynesy8DgsOn8fPc1x8cykHkdOYkQ1Dr
+	9xjB5ZjQKfvnL+QsA9MvgzkFT5t2GCrt+U3qJgeIujL9yZc8tWqdXpY0Z04PZ6K2ZW0zPQV7QxB
+	gE724lduSYwfPyheyPg==
+X-Received: by 2002:a05:7022:b141:20b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c1c351b8dbmr3445468c88.22.1797744155649;
+        Sat, 19 Dec 2026 21:22:35 -0800 (PST)
 Received: from google.com ([2a00:79e0:2ebe:8:6d70:29a5:31e2:f246])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm12278861c88.7.2026.12.19.21.21.17
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm11776515c88.15.2026.12.19.21.22.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 21:21:18 -0800 (PST)
-Date: Sat, 19 Dec 2026 21:21:15 -0800
+        Sat, 19 Dec 2026 21:22:35 -0800 (PST)
+Date: Sat, 19 Dec 2026 21:22:32 -0800
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Gabor Juhos <j4g8y7@gmail.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Linus Walleij <linusw@kernel.org>, Imre Kaloz <kaloz@kernel.org>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] Input: rb532_button: don't configure GPIO direction
- during probe
-Message-ID: <aydluwGF0qCIqJ4S@google.com>
-References: <20261219-rb532-button-use-gpio-as-is-v1-1-3fa0c11daa84@gmail.com>
+To: Li Ruijian <li.richking@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Ian Rogers <irogers@google.com>, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] fixp-arith: Keep the 16-bit negative peak in range
+Message-ID: <aydmABAwObztrEK-@google.com>
+References: <20261217034640.4138679-1-li.richking@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,25 +100,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261219-rb532-button-use-gpio-as-is-v1-1-3fa0c11daa84@gmail.com>
+In-Reply-To: <20261217034640.4138679-1-li.richking@gmail.com>
 
-On Sat, Dec 19, 2026 at 11:12:42AM +0100, Gabor Juhos wrote:
-> Since commit 42671e9c1e40 ("MIPS/input: Move RB532 button to GPIO
-> descriptors"), console input does not work on the RB532 board. The
-> GPIO line used by the button is shared with the UART RX signal,
-> however the devm_gpiod_get() call added by the commit uses the
-> GPIOD_IN flag which in turn reconfigures the function of the pin
-> from UART0_SIN to GPIO and this disconnects the RX signal from the
-> UART.
+On Thu, Dec 17, 2026 at 11:46:40AM +0800, Li Ruijian wrote:
+> fixp_sin32() returns values in [-0x7fffffff, 0x7fffffff], where every
+> non-zero entry in sin_table[] has non-zero low 16 bits. Using an
+> arithmetic right shift by 16 rounds negative values toward negative
+> infinity, biasing all non-zero negative angles by -1 and pushing
+> fixp_sin16(-90) and fixp_cos16(180) to -32768, outside the documented
+> [-0x7fff, 0x7fff] range.
 > 
-> Use the GPIOD_ASIS flag instead of GPIOD_IN to avoid changing the
-> direction of the GPIO line during probe. This restores the previous
-> behaviour such as input is working on the serial console, and the
-> button still can generate input events.
+> Beyond breaking the documented symmetry, returning -32768 causes 16-bit
+> signed overflow in callers that negate or scale full-scale forces, such
+> as ff-memless and hidpp_ff_upload_effect() in hid-logitech-hidpp (where
+> (-32768 * -32768) >> 15 produces 0x8000 and wraps to -32768 in s16).
 > 
-> Fixes: 42671e9c1e40 ("MIPS/input: Move RB532 button to GPIO descriptors")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+> Use signed division by 0x10000 instead of a right shift so truncation
+> toward zero keeps fixp_sin16() and fixp_cos16() symmetric within
+> [-0x7fff, 0x7fff] without pulling in <linux/minmax.h>.
+> 
+> Claude and Codex helped prepare the v2 update, verify the angle table
+> outputs, and draft this description.
+> 
+> Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
+> Link: https://lore.kernel.org/all/20261119170443.1513294-1-irogers@google.com/
+> Signed-off-by: Li Ruijian <li.richking@gmail.com>
 
 Applied, thank you.
 
