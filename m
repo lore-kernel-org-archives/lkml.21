@@ -1,165 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797798088;
-	b=4r6HtHWXilPq92zR2KejTaeRMtyYhFsbZrjKEXX8w2t0qdDjJAjq5mpLXNbazHNzkfes
-	 EcIZt9Ar0xPMUOrFFmUVOVL3aclq00oTAVKAOYnq/5djrAJ26jsRaJYcFBeIbUW7tHIig
-	 kMIv3hIzIT0FeYlT4iIIYYYLaWYNA0g2tDMKd4Cs1/9/0Hb7saA8xnr9KM6J3seCN6FDp
-	 ixIVVxO2HdsKACjeg5uJrfZroGwELKl1vu6f5D7e2hNTj7qJp8xTs+fuZumycl3NNkkLt
-	 21iXbkBh4ve8mN5vXmHuOdM0HTp/lrBuaV0Ri+3d/vccbX/dmEWYkiFCdyIU17Q4wXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798088;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wO49B2649XeljZnQRSEzwU+RUOc40i8O7/fmYlOaMTM=;
-	b=RiH7lN8pJDTs0K6slMkcl5TLq3TWZx3xg6CsOW1zxtD/hw8oxkAS7vdau35+KrsTX+4W
-	 S2uNjrfm0iT0J1FcEK20kQ7PJmROOOerMWYBI4yX0kuubW1+724c2UP4hCzOmmuZ1IILQ
-	 tqnqe3k7BNKpQAvy4wodeZ1LmewENeuTSFUHvW9ngx1IoqWitgjuXxgb9W/2aYAzlmQwp
-	 9gYOfs2vOTuZ1VVbbZab3iR+0AiKjlVnxzXRKYDVY8aj40Cd0kNKZay5qNOfoh3WO6OoW
-	 Ma+hl533MIZzQTxoJJQyHBCkM7KAe6jpmBVOL29EyRHMIDicCqp01pPjCMsGbsJfi6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=bJYaxKaf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.2
-Received: from MEUPR01CU001.outbound.protection.outlook.com (mail-australiasoutheastazolkn19010002.outbound.protection.outlook.com [52.103.73.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797798479;
+	b=yQOQwWXGplVU9q2clgbxNfsd2CsAL7PBkkVP2ka2cTp1CJEzvai2K4VYd3t8jNG5eGHu
+	 TDNXKuXQzNdwTdx8GmLs42cw2nvY7Yc1qzVgUi21iVer1PapyHcPlAe4MRSxw7zoXk35k
+	 vI8pEcpjI9q7RZAa4QNTx3QB+RHYFi47IL6vd8uPZkZ/RzVDx2LsKXLFXy6FT6fthuFz+
+	 7vl2A5+scx0aIuvWcPL7BzF8GG+4itO1XiMhEmLeQnPe2T5irkBhQODiv7kvixQb7QLM+
+	 t9Sbc1cFNt1YNO6zHpT4d+aEnCT+q2G67SSpw7Icg6GOtl9cER+kwzNguSI+///GFFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798479;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=TPig3EnFLfDOwSifvAOVlvgZkiWBHsK1JkbNjXDL9tQ=;
+	b=i7gTuFl96CprRKu7vupvG1Jes5eQMq187CCCGjeFRuxFbnlo/gOtNwZybBWT1tgBQ1on
+	 72SGNemnALbqZOwgaKat6uQEAHhFAPt03t27R2kiHiWuOiPTslQduVF9DnMcVF5uuKr+V
+	 tHe8mgbLsrrPYCmjriRWmPxCNNUvGXdWh+ug/NP8aE1oH7mOSDHz80BFfiGzS6eAxolXQ
+	 YA7eEtcNarOt7qcvUI/O5SbFz+9p+V+2pcxDIvMLFTipSxkNLhdIoWR13Ak++Ig6s9wEZ
+	 hAiJg+7MPpYy+unPVh69KntsslNm2sRrItrRuSCDntl8JVVk9OtDJXJS2aNnnLncn+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJDjAC1H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF18A606A31A;
-	Sun, 20 Dec 2026 20:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF18A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0AA606A31A;
+	Sun, 20 Dec 2026 20:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=bJYaxKaf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HIkFVxdj/EKWSMWXrVR0zVHMHYdycKdh8de+sL8MLDxPNERX8UIptjfZipTGuH+pU2cTzWFh3U14BCvvyMk/Y4YkwNNkeUsQMgDvBXDRT0G01A9MUfBMSnvU2Xdje1JKtN6uM/xf5ACw2aTuZa3S2TEjeIKGg8+jpmyeZIGLtzg2HBDTRfeST9apjETc12Lwl4o51xdVNhWDCkAaEdkHHDYV+GKwt2FTpe9o9ULtBNVXaW0DIyfaYzQMWlkaNTAd/lAFe+LqfUe4syQ7tSrfMLslkmoQ5r18Ai6ILg7wyWT/CpTYI+3zB+3E7ZfI3o7wprz8Q3eb+dmsiekyLCFv4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wO49B2649XeljZnQRSEzwU+RUOc40i8O7/fmYlOaMTM=;
- b=nMqAcxB98SXmm9OTDuWs1a0Nukhr8Y5H+/y7SBwqBYKcobYJfHf75CYfEtQs51XLufTUyVd34z11prfImzKXQ2ZvtakHlPd4w11A060bmVDpmg+RYwS8XUC73sj/PQASGjh9VKnJ7dERTPXW9JxL+jgY9gM4jYqR27iIHOqAApmejeApdBWug7nWsAm551EYCBlOEuICEcqUIVu+nElPVZ7AZNe0tN65AQUNEVjiIiSGrP8aB/bvyQ5EAQwwOTaaV15xDXuqN1U2G5Um6cOkLl6RhUmasUvRjMkH29hyJ0M5aKNQ4v3/UbFDIAKQaq8y5whz0VbhrKLpQhb7F0ZHIg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wO49B2649XeljZnQRSEzwU+RUOc40i8O7/fmYlOaMTM=;
- b=bJYaxKafYmyfW0yW+4ej+9Y6krOpyZeQ1TPDnjoFfGFvyuUBQ0aBTwsSerVztmC+qiO7TljjFGJF+Pea0+iSmUiBSOqVnTNgITDjXFhUy8xbDWgctVoeSOhU3oNIlLx84/P9E+A7DZ7dm1BbwFp5dTXHiqrFxU0kEXJlchZ10xKVNfTMy9PS5ZtZVaCkaoiuUYtw9Dno2hJVKenFgJ4HbkPSrlbaQHIB7FljGoGNJNUkAc8/FlJ7LmnLxEjPEnytr1tMVlG1X2LlwzvKonMO1Dq7PyEMerElXwVdZD/oQRF4Pgp++BhV6fAdV1HpP8i0PfOoMxbqKZ1NYqHNxPC7Yw==
-Received: from SY5PR01MB10600.ausprd01.prod.outlook.com (2603:10c6:10:32c::14)
- by SY7PR01MB11162.ausprd01.prod.outlook.com (2603:10c6:10:333::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Sun, 20 Dec
- 2026 20:21:21 +0000
-Received: from SY5PR01MB10600.ausprd01.prod.outlook.com
- ([fe80::db5f:2818:b791:cc19]) by SY5PR01MB10600.ausprd01.prod.outlook.com
- ([fe80::db5f:2818:b791:cc19%3]) with mapi id 15.21.0731.009; Sun, 20 Dec 2026
- 20:21:21 +0000
-From: Zhang Jiaxi <Z1529105815@outlook.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio
-	<konrad.dybcio@oss.qualcomm.com>
-CC: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH v4 RESEND 2/2] arm64: dts: qcom: Add a minimal REDMI K90 Ultra
- description
-Thread-Topic: [PATCH v4 RESEND 2/2] arm64: dts: qcom: Add a minimal REDMI K90
- Ultra description
-Thread-Index: AQHdkL+tyvxby76Wq0W75xvJKpuWkg==
-Date: Sun, 20 Dec 2026 20:21:21 +0000
-Message-ID: <20261220-b4-warsaw-minimal-usb2-v4-2-85beb82cf1b6@outlook.com>
-References: <20261220-b4-warsaw-minimal-usb2-v4-0-85beb82cf1b6@outlook.com>
-In-Reply-To: <20261220-b4-warsaw-minimal-usb2-v4-0-85beb82cf1b6@outlook.com>
-Reply-To: Zhang Jiaxi <Z1529105815@outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SY5PR01MB10600:EE_|SY7PR01MB11162:EE_
-x-ms-office365-filtering-correlation-id: 1c6f2b35-a4ca-4685-cd51-08df5ed6cfb5
-x-microsoft-antispam:
- BCL:0;ARA:14566002|41001999006|22091999003|25031999004|24121999003|15080799012|24021099003|39105399006|25010399006|31061999003|38102599003|22121099003|8062599012|19110799012|8060799015|4140399003|26104999009|3412199025|440099028|102099032|40105399003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?akpacWVvc0ZMRXlHbEhDTVhOT0FDU2haVkVZdm5yZEVTMFp6YldIUEYyRzkr?=
- =?utf-8?B?V3hxQkhMOWdtNE1iQ1FOT01HU2NrQ1JIa1pRMG1FWDNqNmdoT3lyakxRdG14?=
- =?utf-8?B?S3hpcXJyb3JlMkdGZHBlZnU0T2o4dGdvUFNINE9Tbnlvd2pzQ0pkaW92UFhR?=
- =?utf-8?B?SFN4ZnRGZ0g0cHd0WmJuejVPd3d2aDJvZ2x2R05CQkx2eGdZaG0rMHVtM0U5?=
- =?utf-8?B?RCsxaFp3aUFlK2ZMMHNSWFBJSWs4b3FxT1pxNFVaY1FSR0JwNVpLVWlHT0p1?=
- =?utf-8?B?ajNkY2ZFMXFQbHIvVk05L2FtYkJqczZiSW1sY3NkckhDRStTRnROQ0MxVzlP?=
- =?utf-8?B?a01malFuRDZ4UVZSemFvbXR1Tm5JenZMS0FoWG1IdmZUUm1HZDlUSDc0dFFF?=
- =?utf-8?B?TWwvRWhVU3pxeWV4RXVoRW5vbkh2V3U3b2M0MnpEc1U5ZkpjUytsZ0hiUUt2?=
- =?utf-8?B?aUdYdEZjTVZvOWd2VnFhRjZNTW5SNWFFNEhuVDRFdm5weTVGM1NxVnh5aE1U?=
- =?utf-8?B?T1hvY3RTcmVLdmY0NC9iVDdqbFhhWEtwSktrb3NyRU5KOTNXQTl2UGVVTWMv?=
- =?utf-8?B?MGJZL2wwbDZuS0Y5Q0FySFV3Yjk4ZzZGenpVTnFseWMxYXZBd0sxSEduMWow?=
- =?utf-8?B?N3ZpMlZlS2UzUVZOOHczcDg4Y2JaQ29CaEc4VVhEVTlUWm9kVUNZZVJ3aE5i?=
- =?utf-8?B?UkpwQnN0ZUdHakRyWDFoMVpRNEwrMnpBNW9lRlZDRVcrOVF6L1NGeVl1NGx6?=
- =?utf-8?B?YkYrWkNTa0hIMGhRVnIyTk5xQWMrVU9rbUc0ZnJ4UzhaV245STRhTTI1TWVO?=
- =?utf-8?B?S1YzN2JCODJuQVQ1Tnc2cXVjbjgxejlSNWVxZEdRa0FPM2ZWcW4raUpicHAv?=
- =?utf-8?B?bXlHUzV0R1VPSkdDU2dib1BUY3NyL2NqVHN0TUE5aHlTWGNqVEVLYXl4YXFT?=
- =?utf-8?B?c2ZMZkZTZlRBMktuNVk3Sy8wcEc5d1dIaDNaM1NLdEo3U2h4a2VIRFRVazl2?=
- =?utf-8?B?WTVCVkV1eEVEdEt5dHF5M2ZoWnBEN0FWaERYbGFFRFNQME85WlowcDdlWGR3?=
- =?utf-8?B?UW1zMHJVZ3llTS9ZTnJaby9KOWlRRmliZUZrM0RQRytFeGpBYVJtRStpYy9z?=
- =?utf-8?B?djErUXMvK0tDaVd2ajE5a0YycVBJaFJDQWNrZ0pxQlhOemdPWFRPdmU5WkVI?=
- =?utf-8?B?bVpvVDlnejVRWGY3SjJ6ZkV3bGg3T3VUbFY4YzhGZjZoL3JzREhVUmp4MzJL?=
- =?utf-8?B?ajlXMXlpNFhMazZYN0d4ajZtQUNxTVR5NFkyajcrVlhybDE0bnNwMHFiVG1n?=
- =?utf-8?B?SzczYno3KzAybEVkTzlvNFNOaHNNWHpOUHhrczFZUE9YZW85MGhkYlJVYjR5?=
- =?utf-8?B?ekZTMmh3VUtOZTAzaHhpTFNUUm1MSFBzV1AzZTZDTEltcVgxSHI5bWxkTEI0?=
- =?utf-8?B?RG1iZmIrdTFIRm9HMDN0SzBRR0pPSENGVFNKcjFqNms2elh4bzhXV1B0VktK?=
- =?utf-8?Q?ZvqT3RDAjb7Viqdgm+DnME0VUXe?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?eUxqMXR0cnlGTFlmUkZIbXdUMnF2WGZoL3VUSVN0WFhPdTlPSmtkVlpyMTZl?=
- =?utf-8?B?SzJ6cVFzNTlBNG5zRHh4RTR4S3g2N2NaSmFBcEwwM1lRNllyUHBqZC9kaXhm?=
- =?utf-8?B?M0p2aWM3SVFIME1tcGxkazJsc3B1TDNmK1pWS1N3NmI1bnpJd1Z0VGxmYUN0?=
- =?utf-8?B?ZjFoMmd3UkRSVmZtd1ZaSWxkSElkQk1sVDBGY0VHblFCYm93c2pPVzF0QStC?=
- =?utf-8?B?R2R6dUxtYmJld2lZUXZHNG41ZzN2T2htcFVWcE8xSU9FemMvdVQvM0VKQm00?=
- =?utf-8?B?U2VSMTFDOUtyQkpENHIvb1ZOTXVTWmpEcXNMc3NyRmFGaDhRYmZWY2ppdXB5?=
- =?utf-8?B?MGJza3ovTzcvejVXR1k4WDVoMHE1QlJDS3BwZFZkZEhCVWF0TG94bUJ2cGlY?=
- =?utf-8?B?Z1FESWZ6bEFqbzZSMXI1ajlLZS9aeFdVTFYvOFNpWW1laXhjMy9zOHRsZVBS?=
- =?utf-8?B?LzNpeUo1V1J1RjZRQWIxMi9PUmpPczNiWm10cHZudk9oT1E5MzYwVDRTSkhu?=
- =?utf-8?B?MHVaRzFYSzNMM3FiZS9XMTJubzFXQnJxMklMT3l0QzhPOXQ5MExJSk9EeUlk?=
- =?utf-8?B?MktQMU51c3FpRllxdllnU1VuNEdPU04xSUNBR2dLYm1ZNm5iU2x5VC9tbHhI?=
- =?utf-8?B?ZXlaMDV5YVlEei96RmlFVmFHa0dmc1BrSWR5Z3AyL3UvUWpZaTVtbU4wSTdL?=
- =?utf-8?B?UDJnSXZTT3BqN29lYUkvdnhDclVMSWRiUm42dXNpdDhBMFBSTmsyMExoL1Vw?=
- =?utf-8?B?Q2NReVBRa3ZtdGNvQWhpWU1qeDR5aWpvcUF1YmFTWUJLU0VqS25peUxMTitO?=
- =?utf-8?B?OWR6SHk1MWFWMFkxQVJ3ckxQUE5EekJBUDJyMUdnT3NUbDlEekd0WGpVeGc1?=
- =?utf-8?B?RXlram5JWmZtMW94UHpvL3lqWHlnT01maEJOWUdLb0lTZzBqQjB4THFLUHlQ?=
- =?utf-8?B?bmE4SHRobVhrNVNNTkpCaXppSVVyTXZFTXZyb2RtQTZkZEx0eWZteUgxdVF6?=
- =?utf-8?B?aHh4M1prSjdWZjdyWi91VGVUeC9xblV3WmQ3eCt4UUJzMm1lbU1QemdtVFBs?=
- =?utf-8?B?VzUzSzBEVTdta0tTV0lhNFZieGtRYWhPWEpmaVdFM0dmUmh3M0RFVTFJMUFq?=
- =?utf-8?B?bG1xQWV3d0oxU2lub2xuVHNBYWlkamtkZUd5RVJDcWpzeERzbnNuRkNOdzVo?=
- =?utf-8?B?cldmZllBUVVzdnRMSXlvSWxUSDRxVm5CbTBhZ2hDeCtRU2FaQ0VmaTZtUGd2?=
- =?utf-8?B?c1hQTmRWckg1Q2syaHB3YllwT2lFNC9Qb0Z2QlZVKzBIUHpUZkdtL2R0NEVG?=
- =?utf-8?B?eHYwbzZOdXA4WVBuL3lVSzNUNVhDSkRXc2liSnBSL1BBZkRXSVRPczU3cXZ5?=
- =?utf-8?B?ZWd1YXJwS2xjL2tPOUgyVElNVXF5MDh0ZjM4SWFkeWZZd2NTTFdVVC9SYmk5?=
- =?utf-8?B?ZWtIV0o1cWRwNjltZUE3SFJESlEvaSs3cEFTT2NBMGZnSXNzSFE3bi9wYnNl?=
- =?utf-8?B?aWp6R0FZeDB3dXN1K1BUWWdyNEZ2NW4xNVN5UVdSVVdZckxHeXNidUp1Z1Nt?=
- =?utf-8?B?WElnZGlPWnA0ZER5dEM2SitSNUJwY1BxVFhNMWs5RW9qRGQ2Z1l0SC9Nemhv?=
- =?utf-8?B?RFZJYUd6NWJsT2NqWlVGQ1lxL1lCUjhrVDZyMDhGQ0tuY3d4S2RZWVdsVlVn?=
- =?utf-8?B?c0UzNmlpTDhZZklBZi9VdEJOMFRoWXNGUlpkZWxxcTh5aUJYQzA4QnhqKzR2?=
- =?utf-8?B?b1d6M25SR0wxeUZtN29OdFJVMnFxb2Q4dUVrdDJtcVRkSkpmTEZXeWtrTUZT?=
- =?utf-8?Q?uM8bWM5MAjg2zrD6frry5n+tbaDHPmxCnSZbk=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <502A4B2062BAB744B806BD9CA05E3A34@ausprd01.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJDjAC1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC30F1F000D9;
+	Sun, 20 Dec 2026 20:27:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797798478;
+	bh=TPig3EnFLfDOwSifvAOVlvgZkiWBHsK1JkbNjXDL9tQ=;
+	h=Date:From:To:Cc:Subject;
+	b=bJDjAC1HC+sTkFpHi0zgyq4l9W4wwv6TQqdgfDZFHkYnffBCBZJTIsckbyAKXeksZ
+	 uoPjEoHFRKIXUvJz3zSQrg1mZCb68zyPpYRfwZqanMpb7HnExyhqklc5rCKBzAwZEk
+	 BMrkj/nyqISrIfhyD8YrsDde2+feuGjLnBJCYVdNFyaw/Fd36GJgP8BoGLMQdVJOLc
+	 WeHZX9q2UuivoGkawHVvaqm9VhMXh26X7WSBDIkAnw4Bop5pABjldnWD7RAF9RIow6
+	 7Nc26xYtJBMvOV1CdC0+6cfKJeLRaW9zBU1awDtFYT+wSP/6ZYtiadkDWqM+s36JEV
+	 mQujNDuX40oCQ==
+Date: Sun, 20 Dec 2026 12:27:50 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Etienne Cordonnier <ecordonnier@snap.com>,
+	Imre Kaloz <kaloz@kernel.org>, Lukas Beckmann <lbckmnn@mailbox.org>,
+	Martin Willi <martin@strongswan.org>,
+	Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>,
+	Thomas Huth <thuth@redhat.com>,
+	Tzu-Ching Yang <shingekinocore@gmail.com>
+Subject: [GIT PULL] Crypto library updates for 7.5
+Message-ID: <20261220202750.GA9722@quark>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -169,157 +64,218 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SY5PR01MB10600.ausprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1c6f2b35-a4ca-4685-cd51-08df5ed6cfb5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 20:21:21.0109
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY7PR01MB11162
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-RnJvbTogSmlheGkgWmhhbmcgPHoxNTI5MTA1ODE1QG91dGxvb2suY29tPg0KDQpBZGQgdGhlIFJF
-RE1JIEs5MCBVbHRyYSAoWGlhb21pIGludGVybmFsIGNvZGVuYW1lIFdhcnNhdykgYm9hcmQgaWRl
-bnRpdHksDQpyZWZlcmVuY2UgY2xvY2tzLCBQTTg1NTAvUE1LODU1MCBkZXZpY2VzLCBrZXlzLCBk
-ZWJ1ZyBVQVJUIGFuZCBVU0IyDQpwZXJpcGhlcmFsIGNvbm5lY3Rpb24uIEJ1aWxkIGZyb20gdGhl
-IFNvQyBhbmQgY29tbW9uIFBNSUMgaW5jbHVkZXMuDQoNClJldXNlIHBtaWgwMTA4LmR0c2kgb24g
-U004NzUwIFNQTUkgYnVzIDAgaW5zdGVhZCBvZiBkdXBsaWNhdGluZyBQTUlIMDEwOC4NCktlZXAg
-dGhlIGJvYXJkLXNwZWNpZmljIHJlcGVhdGVyIHN1cHBsaWVzIGFuZCB0dW5pbmcgdmFsdWVzLiBQ
-cmVzZXJ2ZSB0aGUNCk9FTSBmaXJtd2FyZSBHUElPIHJlc2VydmF0aW9ucyB3aXRob3V0IGFzc2ln
-bmluZyBhbiB1bnZlcmlmaWVkIGZ1bmN0aW9uDQp0byBHUElPcyA0OC01MS4NCg0KVXNlIHRoZSB2
-YWxpZGF0ZWQgaGlnaC1zcGVlZCBVU0IyIGdhZGdldCBwYXRoIGZvciBpbml0aWFsIHN1cHBvcnQs
-IGFzDQphZ3JlZWQgaW4gcmV2aWV3LiBUaGUgT0VNIGNvbmZpZ3VyYXRpb24gdXNlcyBPVEcgYW5k
-IFVDU0kgcm9sZSBzd2l0Y2hpbmcuDQpTdXBwb3J0aW5nIGJvdGggcm9sZXMgcmVxdWlyZXMgaW50
-ZWdyYXRpb24gb2YgdGhlIFR5cGUtQyBjb25uZWN0b3IsDQpyb2xlIHN3aXRjaCBhbmQgVkJVUyBw
-YXRoLiBUaGUgZmlybXdhcmUgc3VwcGxpZXMgdXNhYmxlIFJBTSBhbmQNCml0cyByZXNlcnZhdGlv
-bnMgYXQgYm9vdC4NCg0KU2lnbmVkLW9mZi1ieTogSmlheGkgWmhhbmcgPHoxNTI5MTA1ODE1QG91
-dGxvb2suY29tPg0KUmV2aWV3ZWQtYnk6IEtvbnJhZCBEeWJjaW8gPGtvbnJhZC5keWJjaW9Ab3Nz
-LnF1YWxjb21tLmNvbT4NCi0tLQ0KIGFyY2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9NYWtlZmlsZSAg
-ICAgICAgICAgICAgICAgfCAgIDEgKw0KIGFyY2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9zbTg3NTAt
-eGlhb21pLXdhcnNhdy5kdHMgfCAyNDYgKysrKysrKysrKysrKysrKysrKysrKw0KIDIgZmlsZXMg
-Y2hhbmdlZCwgMjQ3IGluc2VydGlvbnMoKykNCg0KZGlmZiAtLWdpdCBhL2FyY2gvYXJtNjQvYm9v
-dC9kdHMvcWNvbS9NYWtlZmlsZSBiL2FyY2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9NYWtlZmlsZQ0K
-aW5kZXggMTkzMTA4NzkzLi5hN2NmOWFiNzcgMTAwNjQ0DQotLS0gYS9hcmNoL2FybTY0L2Jvb3Qv
-ZHRzL3Fjb20vTWFrZWZpbGUNCisrKyBiL2FyY2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9NYWtlZmls
-ZQ0KQEAgLTUwMSw2ICs1MDEsNyBAQCBkdGItJChDT05GSUdfQVJDSF9RQ09NKQkrPSBzbTg2NTAt
-cXJkLmR0Yg0KIGR0Yi0kKENPTkZJR19BUkNIX1FDT00pCSs9IHNtODY1MC12YWx2ZS1kZWNrYXJk
-LmR0Yg0KIGR0Yi0kKENPTkZJR19BUkNIX1FDT00pCSs9IHNtODc1MC1tdHAuZHRiDQogZHRiLSQo
-Q09ORklHX0FSQ0hfUUNPTSkJKz0gc204NzUwLXFyZC5kdGINCitkdGItJChDT05GSUdfQVJDSF9R
-Q09NKQkrPSBzbTg3NTAteGlhb21pLXdhcnNhdy5kdGINCiBkdGItJChDT05GSUdfQVJDSF9RQ09N
-KQkrPSB0YWxvcy1ldmsuZHRiDQogDQogdGFsb3MtZXZrLWVsMi1kdGJzCTo9IHRhbG9zLWV2ay5k
-dGIgdGFsb3MtZWwyLmR0Ym8NCmRpZmYgLS1naXQgYS9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20v
-c204NzUwLXhpYW9taS13YXJzYXcuZHRzIGIvYXJjaC9hcm02NC9ib290L2R0cy9xY29tL3NtODc1
-MC14aWFvbWktd2Fyc2F3LmR0cw0KbmV3IGZpbGUgbW9kZSAxMDA2NDQNCmluZGV4IDAwMDAwMDAw
-MC4uZjhjZTVhMzU3DQotLS0gL2Rldi9udWxsDQorKysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fj
-b20vc204NzUwLXhpYW9taS13YXJzYXcuZHRzDQpAQCAtMCwwICsxLDI0NiBAQA0KKy8vIFNQRFgt
-TGljZW5zZS1JZGVudGlmaWVyOiBCU0QtMy1DbGF1c2UNCisvKg0KKyAqIENvcHlyaWdodCAoYykg
-MjAyNCBRdWFsY29tbSBJbm5vdmF0aW9uIENlbnRlciwgSW5jLiBBbGwgcmlnaHRzIHJlc2VydmVk
-Lg0KKyAqIENvcHlyaWdodCAoYykgMjAyNiBKaWF4aSBaaGFuZyA8ejE1MjkxMDU4MTVAb3V0bG9v
-ay5jb20+DQorICovDQorDQorL2R0cy12MS87DQorDQorI2luY2x1ZGUgPGR0LWJpbmRpbmdzL2Ns
-b2NrL3Fjb20scnBtaC5oPg0KKyNpbmNsdWRlIDxkdC1iaW5kaW5ncy9ncGlvL2dwaW8uaD4NCisj
-aW5jbHVkZSA8ZHQtYmluZGluZ3MvaW5wdXQvaW5wdXQuaD4NCisjaW5jbHVkZSA8ZHQtYmluZGlu
-Z3MvcmVndWxhdG9yL3Fjb20scnBtaC1yZWd1bGF0b3IuaD4NCisjaW5jbHVkZSAic204NzUwLmR0
-c2kiDQorI2luY2x1ZGUgInBtODU1MC5kdHNpIg0KKyNpbmNsdWRlICJwbWloMDEwOC5kdHNpIg0K
-KyNpbmNsdWRlICJwbWs4NTUwLmR0c2kiDQorDQorLyB7DQorCW1vZGVsID0gIlJFRE1JIEs5MCBV
-bHRyYSI7DQorCWNvbXBhdGlibGUgPSAieGlhb21pLHdhcnNhdyIsICJxY29tLHNtODc1MCI7DQor
-CWNoYXNzaXMtdHlwZSA9ICJoYW5kc2V0IjsNCisNCisJYWxpYXNlcyB7DQorCQlzZXJpYWwwID0g
-JnVhcnQ3Ow0KKwl9Ow0KKw0KKwljaG9zZW4gew0KKwkJc3Rkb3V0LXBhdGggPSAic2VyaWFsMDox
-MTUyMDBuOCI7DQorCX07DQorDQorCWNsb2NrcyB7DQorCQliaV90Y3hvX2FvX2RpdjI6IGJpLXRj
-eG8tYW8tZGl2Mi1jbGsgew0KKwkJCWNvbXBhdGlibGUgPSAiZml4ZWQtZmFjdG9yLWNsb2NrIjsN
-CisJCQkjY2xvY2stY2VsbHMgPSA8MD47DQorDQorCQkJY2xvY2tzID0gPCZycG1oY2MgUlBNSF9D
-WE9fQ0xLX0E+Ow0KKwkJCWNsb2NrLW11bHQgPSA8MT47DQorCQkJY2xvY2stZGl2ID0gPDI+Ow0K
-KwkJfTsNCisNCisJCWJpX3RjeG9fZGl2MjogYmktdGN4by1kaXYyLWNsayB7DQorCQkJY29tcGF0
-aWJsZSA9ICJmaXhlZC1mYWN0b3ItY2xvY2siOw0KKwkJCSNjbG9jay1jZWxscyA9IDwwPjsNCisN
-CisJCQljbG9ja3MgPSA8JnJwbWhjYyBSUE1IX0NYT19DTEs+Ow0KKwkJCWNsb2NrLW11bHQgPSA8
-MT47DQorCQkJY2xvY2stZGl2ID0gPDI+Ow0KKwkJfTsNCisNCisJCXNsZWVwX2Nsazogc2xlZXAt
-Y2xrIHsNCisJCQljb21wYXRpYmxlID0gImZpeGVkLWNsb2NrIjsNCisJCQljbG9jay1mcmVxdWVu
-Y3kgPSA8MzIwMDA+Ow0KKwkJCSNjbG9jay1jZWxscyA9IDwwPjsNCisJCX07DQorDQorCQl4b19i
-b2FyZDogeG8tYm9hcmQgew0KKwkJCWNvbXBhdGlibGUgPSAiZml4ZWQtY2xvY2siOw0KKwkJCWNs
-b2NrLWZyZXF1ZW5jeSA9IDw3NjgwMDAwMD47DQorCQkJI2Nsb2NrLWNlbGxzID0gPDA+Ow0KKwkJ
-fTsNCisJfTsNCisNCisJZ3Bpby1rZXlzIHsNCisJCWNvbXBhdGlibGUgPSAiZ3Bpby1rZXlzIjsN
-CisNCisJCXBpbmN0cmwtMCA9IDwmdm9sdW1lX3VwX24+Ow0KKwkJcGluY3RybC1uYW1lcyA9ICJk
-ZWZhdWx0IjsNCisNCisJCWtleS12b2x1bWUtdXAgew0KKwkJCWxhYmVsID0gIlZvbHVtZSBVcCI7
-DQorCQkJbGludXgsY29kZSA9IDxLRVlfVk9MVU1FVVA+Ow0KKwkJCWdwaW9zID0gPCZwbTg1NTBf
-Z3Bpb3MgNiBHUElPX0FDVElWRV9MT1c+Ow0KKwkJCWRlYm91bmNlLWludGVydmFsID0gPDE1PjsN
-CisJCQlsaW51eCxjYW4tZGlzYWJsZTsNCisJCQl3YWtldXAtc291cmNlOw0KKwkJfTsNCisJfTsN
-CisNCisJdnBoX3B3cjogcmVndWxhdG9yLTN2NyB7DQorCQljb21wYXRpYmxlID0gInJlZ3VsYXRv
-ci1maXhlZCI7DQorCQlyZWd1bGF0b3ItbmFtZSA9ICJ2cGhfcHdyIjsNCisJCXJlZ3VsYXRvci1t
-aW4tbWljcm92b2x0ID0gPDM3MDAwMDA+Ow0KKwkJcmVndWxhdG9yLW1heC1taWNyb3ZvbHQgPSA8
-MzcwMDAwMD47DQorCQlyZWd1bGF0b3ItYWx3YXlzLW9uOw0KKwkJcmVndWxhdG9yLWJvb3Qtb247
-DQorCX07DQorfTsNCisNCismYXBwc19yc2Mgew0KKwlyZWd1bGF0b3JzLTAgew0KKwkJY29tcGF0
-aWJsZSA9ICJxY29tLHBtODU1MC1ycG1oLXJlZ3VsYXRvcnMiOw0KKwkJcWNvbSxwbWljLWlkID0g
-ImIiOw0KKwkJdmRkLWJvYjEtc3VwcGx5ID0gPCZ2cGhfcHdyPjsNCisJCXZkZC1sNS1sMTYtc3Vw
-cGx5ID0gPCZ2cmVnX2JvYjE+Ow0KKwkJdmRkLWwxNS1zdXBwbHkgPSA8JnZyZWdfczNnXzFwOD47
-DQorDQorCQl2cmVnX2JvYjE6IGJvYjEgew0KKwkJCXJlZ3VsYXRvci1uYW1lID0gInZyZWdfYm9i
-MSI7DQorCQkJcmVndWxhdG9yLW1pbi1taWNyb3ZvbHQgPSA8MzAwODAwMD47DQorCQkJcmVndWxh
-dG9yLW1heC1taWNyb3ZvbHQgPSA8NDAwMDAwMD47DQorCQkJcmVndWxhdG9yLWluaXRpYWwtbW9k
-ZSA9IDxSUE1IX1JFR1VMQVRPUl9NT0RFX0hQTT47DQorCQl9Ow0KKw0KKwkJdnJlZ19sNWJfM3Ax
-OiBsZG81IHsNCisJCQlyZWd1bGF0b3ItbmFtZSA9ICJ2cmVnX2w1Yl8zcDEiOw0KKwkJCXJlZ3Vs
-YXRvci1taW4tbWljcm92b2x0ID0gPDMxMDAwMDA+Ow0KKwkJCXJlZ3VsYXRvci1tYXgtbWljcm92
-b2x0ID0gPDMxNDgwMDA+Ow0KKwkJCXJlZ3VsYXRvci1pbml0aWFsLW1vZGUgPSA8UlBNSF9SRUdV
-TEFUT1JfTU9ERV9IUE0+Ow0KKwkJCXJlZ3VsYXRvci1hbGxvdy1zZXQtbG9hZDsNCisJCQlyZWd1
-bGF0b3ItYWxsb3dlZC1tb2RlcyA9IDxSUE1IX1JFR1VMQVRPUl9NT0RFX0xQTSBSUE1IX1JFR1VM
-QVRPUl9NT0RFX0hQTT47DQorCQl9Ow0KKw0KKwkJdnJlZ19sMTViXzFwODogbGRvMTUgew0KKwkJ
-CXJlZ3VsYXRvci1uYW1lID0gInZyZWdfbDE1Yl8xcDgiOw0KKwkJCXJlZ3VsYXRvci1taW4tbWlj
-cm92b2x0ID0gPDE4MDAwMDA+Ow0KKwkJCXJlZ3VsYXRvci1tYXgtbWljcm92b2x0ID0gPDE4MDAw
-MDA+Ow0KKwkJCXJlZ3VsYXRvci1pbml0aWFsLW1vZGUgPSA8UlBNSF9SRUdVTEFUT1JfTU9ERV9I
-UE0+Ow0KKwkJCXJlZ3VsYXRvci1hbGxvdy1zZXQtbG9hZDsNCisJCQlyZWd1bGF0b3ItYWxsb3dl
-ZC1tb2RlcyA9IDxSUE1IX1JFR1VMQVRPUl9NT0RFX0xQTSBSUE1IX1JFR1VMQVRPUl9NT0RFX0hQ
-TT47DQorCQl9Ow0KKwl9Ow0KKw0KKwlyZWd1bGF0b3JzLTEgew0KKwkJY29tcGF0aWJsZSA9ICJx
-Y29tLHBtODU1MHZlLXJwbWgtcmVndWxhdG9ycyI7DQorCQlxY29tLHBtaWMtaWQgPSAiZCI7DQor
-CQl2ZGQtczEtc3VwcGx5ID0gPCZ2cGhfcHdyPjsNCisJCXZkZC1sMi1zdXBwbHkgPSA8JnZyZWdf
-czFkXzBwOTc+Ow0KKw0KKwkJdnJlZ19zMWRfMHA5Nzogc21wczEgew0KKwkJCXJlZ3VsYXRvci1u
-YW1lID0gInZyZWdfczFkXzBwOTciOw0KKwkJCXJlZ3VsYXRvci1taW4tbWljcm92b2x0ID0gPDg4
-MDAwMD47DQorCQkJcmVndWxhdG9yLW1heC1taWNyb3ZvbHQgPSA8MTEwMDAwMD47DQorCQkJcmVn
-dWxhdG9yLWluaXRpYWwtbW9kZSA9IDxSUE1IX1JFR1VMQVRPUl9NT0RFX0hQTT47DQorCQl9Ow0K
-Kw0KKwkJdnJlZ19sMmRfMHA4ODogbGRvMiB7DQorCQkJcmVndWxhdG9yLW5hbWUgPSAidnJlZ19s
-MmRfMHA4OCI7DQorCQkJcmVndWxhdG9yLW1pbi1taWNyb3ZvbHQgPSA8ODgwMDAwPjsNCisJCQly
-ZWd1bGF0b3ItbWF4LW1pY3Jvdm9sdCA9IDw5MTIwMDA+Ow0KKwkJCXJlZ3VsYXRvci1pbml0aWFs
-LW1vZGUgPSA8UlBNSF9SRUdVTEFUT1JfTU9ERV9IUE0+Ow0KKwkJCXJlZ3VsYXRvci1hbGxvdy1z
-ZXQtbG9hZDsNCisJCQlyZWd1bGF0b3ItYWxsb3dlZC1tb2RlcyA9IDxSUE1IX1JFR1VMQVRPUl9N
-T0RFX0xQTSBSUE1IX1JFR1VMQVRPUl9NT0RFX0hQTT47DQorCQl9Ow0KKwl9Ow0KKw0KKwlyZWd1
-bGF0b3JzLTIgew0KKwkJY29tcGF0aWJsZSA9ICJxY29tLHBtODU1MHZlLXJwbWgtcmVndWxhdG9y
-cyI7DQorCQlxY29tLHBtaWMtaWQgPSAiZyI7DQorCQl2ZGQtczMtc3VwcGx5ID0gPCZ2cGhfcHdy
-PjsNCisJCXZkZC1sMy1zdXBwbHkgPSA8JnZyZWdfczdpXzFwMj47DQorDQorCQl2cmVnX3MzZ18x
-cDg6IHNtcHMzIHsNCisJCQlyZWd1bGF0b3ItbmFtZSA9ICJ2cmVnX3MzZ18xcDgiOw0KKwkJCXJl
-Z3VsYXRvci1taW4tbWljcm92b2x0ID0gPDE4NTYwMDA+Ow0KKwkJCXJlZ3VsYXRvci1tYXgtbWlj
-cm92b2x0ID0gPDIwMDAwMDA+Ow0KKwkJCXJlZ3VsYXRvci1pbml0aWFsLW1vZGUgPSA8UlBNSF9S
-RUdVTEFUT1JfTU9ERV9MUE0+Ow0KKwkJCXJlZ3VsYXRvci1hbGxvdy1zZXQtbG9hZDsNCisJCQly
-ZWd1bGF0b3ItYWxsb3dlZC1tb2RlcyA9IDxSUE1IX1JFR1VMQVRPUl9NT0RFX0xQTSBSUE1IX1JF
-R1VMQVRPUl9NT0RFX0hQTT47DQorCQl9Ow0KKw0KKwkJdnJlZ19sM2dfMXAyOiBsZG8zIHsNCisJ
-CQlyZWd1bGF0b3ItbmFtZSA9ICJ2cmVnX2wzZ18xcDIiOw0KKwkJCXJlZ3VsYXRvci1taW4tbWlj
-cm92b2x0ID0gPDEyMDAwMDA+Ow0KKwkJCXJlZ3VsYXRvci1tYXgtbWljcm92b2x0ID0gPDEyNTYw
-MDA+Ow0KKwkJCXJlZ3VsYXRvci1pbml0aWFsLW1vZGUgPSA8UlBNSF9SRUdVTEFUT1JfTU9ERV9I
-UE0+Ow0KKwkJCXJlZ3VsYXRvci1hbGxvdy1zZXQtbG9hZDsNCisJCQlyZWd1bGF0b3ItYWxsb3dl
-ZC1tb2RlcyA9IDxSUE1IX1JFR1VMQVRPUl9NT0RFX0xQTSBSUE1IX1JFR1VMQVRPUl9NT0RFX0hQ
-TT47DQorCQl9Ow0KKwl9Ow0KKw0KKwlyZWd1bGF0b3JzLTMgew0KKwkJY29tcGF0aWJsZSA9ICJx
-Y29tLHBtODU1MHZlLXJwbWgtcmVndWxhdG9ycyI7DQorCQlxY29tLHBtaWMtaWQgPSAiaSI7DQor
-CQl2ZGQtczctc3VwcGx5ID0gPCZ2cGhfcHdyPjsNCisNCisJCXZyZWdfczdpXzFwMjogc21wczcg
-ew0KKwkJCXJlZ3VsYXRvci1uYW1lID0gInZyZWdfczdpXzFwMiI7DQorCQkJcmVndWxhdG9yLW1p
-bi1taWNyb3ZvbHQgPSA8MTIyNDAwMD47DQorCQkJcmVndWxhdG9yLW1heC1taWNyb3ZvbHQgPSA8
-MTM0MDAwMD47DQorCQkJcmVndWxhdG9yLWluaXRpYWwtbW9kZSA9IDxSUE1IX1JFR1VMQVRPUl9N
-T0RFX0hQTT47DQorCQl9Ow0KKwl9Ow0KK307DQorDQorJnBtODU1MF9ncGlvcyB7DQorCXZvbHVt
-ZV91cF9uOiB2b2x1bWUtdXAtbi1zdGF0ZSB7DQorCQlwaW5zID0gImdwaW82IjsNCisJCWZ1bmN0
-aW9uID0gIm5vcm1hbCI7DQorCQliaWFzLXB1bGwtdXA7DQorCQlpbnB1dC1lbmFibGU7DQorCQlw
-b3dlci1zb3VyY2UgPSA8MT47DQorCX07DQorfTsNCisNCismcG1paDAxMDhfZXVzYjJfcmVwZWF0
-ZXIgew0KKwl2ZGQxOC1zdXBwbHkgPSA8JnZyZWdfbDE1Yl8xcDg+Ow0KKwl2ZGQzLXN1cHBseSA9
-IDwmdnJlZ19sNWJfM3AxPjsNCisNCisJcWNvbSx0dW5lLXVzYjItcHJlZW0gPSAvYml0cy8gOCA8
-Mz47DQorCXFjb20sdHVuZS11c2IyLWFtcGxpdHVkZSA9IC9iaXRzLyA4IDwxMD47DQorCXFjb20s
-c3F1ZWxjaC1kZXRlY3Rvci1icCA9IDwoLTIwMDApPjsNCit9Ow0KKw0KKyZwb25fcHdya2V5IHsN
-CisJc3RhdHVzID0gIm9rYXkiOw0KK307DQorDQorJnBvbl9yZXNpbiB7DQorCWxpbnV4LGNvZGUg
-PSA8S0VZX1ZPTFVNRURPV04+Ow0KKw0KKwlzdGF0dXMgPSAib2theSI7DQorfTsNCisNCismcXVw
-djNfMSB7DQorCXN0YXR1cyA9ICJva2F5IjsNCit9Ow0KKw0KKyZ0bG1tIHsNCisJLyoNCisJICog
-VGhlIE9FTSB0cmVlIHJlc2VydmVzIHRoZXNlIHBpbnMuIEdQSU9zIDM2LTM5IGFuZCA3NCBzZXJ2
-ZSBORkMNCisJICogZVNFIG9uIFNNODc1MCByZWZlcmVuY2UgYm9hcmRzOyB0aGUgdXNlIG9mIDQ4
-LTUxIGlzIG5vdCB5ZXQga25vd24uDQorCSAqLw0KKwlncGlvLXJlc2VydmVkLXJhbmdlcyA9IDwz
-NiA0PiwgPDQ4IDQ+LCA8NzQgMT47DQorfTsNCisNCismdWFydDcgew0KKwlzdGF0dXMgPSAib2th
-eSI7DQorfTsNCisNCismdXNiIHsNCisJcGh5cyA9IDwmdXNiX2hzcGh5PjsNCisJcGh5LW5hbWVz
-ID0gInVzYjItcGh5IjsNCisJZHJfbW9kZSA9ICJwZXJpcGhlcmFsIjsNCisJbWF4aW11bS1zcGVl
-ZCA9ICJoaWdoLXNwZWVkIjsNCisJcWNvbSxzZWxlY3QtdXRtaS1hcy1waXBlLWNsazsNCisNCisJ
-c3RhdHVzID0gIm9rYXkiOw0KK307DQorDQorJnVzYl9oc3BoeSB7DQorCXZkZC1zdXBwbHkgPSA8
-JnZyZWdfbDJkXzBwODg+Ow0KKwl2ZGRhMTItc3VwcGx5ID0gPCZ2cmVnX2wzZ18xcDI+Ow0KKwlw
-aHlzID0gPCZwbWloMDEwOF9ldXNiMl9yZXBlYXRlcj47DQorDQorCXN0YXR1cyA9ICJva2F5IjsN
-Cit9Ow0KDQotLSANCjIuNTYuMA0KDQo=
+The following changes since commit bfe0952fd05673193cf5fafab8c2e2c5899b9d69:
+
+  lib/crypto: gf128hash: Link libgf128hash before libaes (2026-12-07 21:38:10 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/libcrypto-updates-for-linus
+
+for you to fetch changes up to 124e3c7c4e4cc24c88eaa139f75024000c4cc910:
+
+  lib/crypto: x86/sha512: Limit FPU sections to 4 KiB (2026-12-14 20:10:40 -0800)
+
+----------------------------------------------------------------
+
+Updates to the kernel's crypto library, excluding tests which are in a
+separate pull request:
+
+- Migrate the x86 optimized AES-GCM code into lib/crypto/.
+
+    - This simplifies the code, optimizes the AES-GCM library on x86
+      (including a one-shot fast path for short messages) while still
+      supporting crypto_aead, and fixes the longstanding issue where
+      these optimizations were disabled by default.
+
+    - aesni-intel.ko is removed, since nothing was left in it. All its
+      functionality was migrated to aes.ko (which calls the code in
+      libaes.ko). CONFIG_CRYPTO_AES_NI_INTEL is left as a transitional
+      symbol that causes CRYPTO_AES and CRYPTO_XTS to be selected.
+
+    - Add new GF(2^128) hashing code that consistently optimizes both
+      GHASH and POLYVAL with PCLMULQDQ and VPCLMULQDQ.
+
+- Migrate the remaining SPARC-optimized AES code into lib/crypto/.
+
+    - As a result: x86, riscv, and sparc now have their AES code fully
+      in lib/crypto/; none is left in arch/$(SRCARCH)/crypto/. The
+      remaining architectures are planned for the next release.
+
+- Optimize ChaCha with AVX-512 instructions.
+
+- Apply various other small optimizations to the ChaCha, BLAKE2s,
+  SHA-512, SM3, and NH assembly code on x86.
+
+- Drop the one-off implementations of SHA-256 and SHA-512 for Sandy
+  Bridge and Ivy Bridge.
+
+- Add some constant-time hardening.
+
+- Make LRW no longer use a massive 64K table per key.
+
+- Opt out of initializing MXCSR and 387 state on x86.
+
+- Limit the length of some kernel-mode FPU sections on x86.
+
+----------------------------------------------------------------
+Eric Biggers (47):
+      lib/crypto: poly1305: Hide the mask value from compilers
+      lib/crypto: aes-cmac: Hide selection mask value from compilers
+      lib/crypto: gf128hash: Hide selection mask values from compilers
+      lib/crypto: gf128mul: Hide selection mask values from compilers
+      lib/crypto: x86/chacha: Use bzhi to simplify mask generation
+      lib/crypto: x86/chacha: Remove vzeroupper at beginning of functions
+      lib/crypto: x86/chacha: Improve interleaving in chacha_8block_xor_avx512vl()
+      lib/crypto: x86/chacha: Avoid overly-narrow keystream XORs
+      lib/crypto: x86/chacha: Simplify chacha_dosimd()
+      lib/crypto: x86/chacha: Eliminate more never-taken branches
+      lib/crypto: x86: Opt out of initializing MXCSR and 387 state
+      crypto: x86 - Opt out of initializing MXCSR and 387 state
+      lib/crypto: x86/nh: Optimize nh_sse2()
+      lib/crypto: x86/nh: Optimize nh_avx2()
+      lib/crypto: x86/nh: Remove unnecessary check for SSE2 support on x86_64
+      lib/crypto: x86/blake2s: Drop redundant checks for AVX and AVX512F
+      lib/crypto: x86/chacha: Drop redundant check for AVX
+      lib/crypto: x86/poly1305: Drop redundant checks for AVX and AVX2
+      lib/crypto: x86/chacha: Drop redundant moves from AVX2 code
+      lib/crypto: x86/chacha: Fix mistakes and inconsistencies in comments
+      lib/crypto: x86/blake2s: Permute original message words in AVX-512 code
+      lib/crypto: arm64/sha3: Use assembler for sha3 instructions
+      lib/crypto: arm64/sm3: Use assembler for sm3 instructions
+      lib/crypto: x86/sha2: Drop one-off implementations for Sandy/Ivy Bridge
+      lib/crypto: sparc/aes: Add and use round key load helper
+      lib/crypto: sparc/aes-ctr: Migrate optimized code into library
+      lib/crypto: sparc/aes-ecb: Migrate optimized code into library
+      lib/crypto: sparc/aes-cbc: Migrate optimized code into library
+      lib/crypto: x86/sha512-avx2: Clean up loading and byte-swapping the data
+      lib/crypto: x86/sha512-avx2: Optimize message schedule
+      lib/crypto: x86/sha512-avx2: Factor out SHA512_Round
+      lib/crypto: x86/sha512-avx2: Optimize SHA512_Round
+      lib/crypto: x86/sm3: De-bloat sm3-avx-asm_64.S
+      lib/crypto: sm3: De-bloat sm3_block_generic()
+      lib/crypto: x86/sha512-ssse3: Roll up rounds and reduce stack usage
+      lib/crypto: aes-gcm: Add one-shot AES-GCM arch hooks
+      crypto: aes - Add linear fast path for AES-GCM
+      lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with PCLMULQDQ and AVX
+      lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with VPCLMULQDQ and AVX2
+      lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with VPCLMULQDQ and AVX512
+      lib/crypto: x86/aes-gcm: Migrate AES-NI optimized code into library
+      lib/crypto: x86/aes-gcm: Migrate VAES+AVX2 optimized code into library
+      lib/crypto: x86/aes-gcm: Migrate VAES+AVX512 optimized code into library
+      crypto: x86/aesni-intel - Remove empty module
+      crypto: lrw - Implement field multiplication without gf128mul_64k
+      lib/crypto: gf128mul: Remove unused 64k bbe table functions
+      lib/crypto: arc4: Use a u8 array instead of u32 array
+
+Etienne Cordonnier (1):
+      lib/crypto: mpi: use a 128-bit multiply for umul_ppmm() when available
+
+Imre Kaloz (1):
+      lib/crypto: mips: Remove duplicate Octeon SHA macro definitions
+
+Lukas Beckmann (2):
+      lib/crypto: x86/sha256: Limit FPU sections to 4 KiB
+      lib/crypto: x86/sha512: Limit FPU sections to 4 KiB
+
+Martin Willi (3):
+      lib/crypto: x86/chacha: Rename the AVX-512VL assembly file
+      lib/crypto: x86/chacha: Wrap the 8-block AVX-512 code in a macro
+      lib/crypto: x86/chacha: Add a 16-block AVX-512 function
+
+Mohamad Raizudeen (1):
+      lib/crypto: aes: use memzero_explicit() instead of memset()
+
+Thomas Huth (1):
+      lib/crypto: docs: Add a sentence about zeroizing raw key material
+
+Tzu-Ching Yang (1):
+      unroll: Drop the unused unrolled and unrolled_none macros
+
+ Documentation/crypto/libcrypto-zeroization.rst     |   8 +-
+ Documentation/filesystems/fscrypt.rst              |   2 -
+ arch/mips/include/asm/octeon/crypto.h              |  74 --
+ arch/sparc/crypto/Kconfig                          |  10 -
+ arch/sparc/crypto/Makefile                         |   2 -
+ arch/sparc/crypto/aes_glue.c                       | 344 --------
+ arch/x86/crypto/Kconfig                            |  25 -
+ arch/x86/crypto/Makefile                           |   6 -
+ arch/x86/crypto/aegis128-aesni-glue.c              |   6 +-
+ arch/x86/crypto/aesni-intel_glue.c                 | 888 ---------------------
+ arch/x86/crypto/aria_aesni_avx2_glue.c             |   4 +-
+ arch/x86/crypto/aria_aesni_avx_glue.c              |   2 +-
+ arch/x86/crypto/aria_gfni_avx512_glue.c            |   6 +-
+ arch/x86/crypto/ecb_cbc_helpers.h                  |   2 +-
+ arch/x86/crypto/sm4_aesni_avx_glue.c               |   6 +-
+ crypto/Kconfig                                     |  10 +-
+ crypto/aes.c                                       | 210 ++++-
+ crypto/lrw.c                                       |  90 +--
+ include/crypto/aes.h                               |  39 -
+ include/crypto/arc4.h                              |   2 +-
+ include/crypto/gf128hash.h                         |  48 +-
+ include/crypto/gf128mul.h                          |  42 +-
+ include/linux/unroll.h                             |  13 +-
+ lib/crypto/Kconfig                                 |   2 +-
+ lib/crypto/Makefile                                |  14 +-
+ lib/crypto/aes.c                                   | 109 ++-
+ lib/crypto/arc4.c                                  |   2 +-
+ lib/crypto/arm64/sha3-ce-core.S                    |  73 +-
+ lib/crypto/arm64/sm3-ce-core.S                     |  41 +-
+ lib/crypto/gf128hash.c                             |  17 +-
+ lib/crypto/gf128mul.c                              |  90 ---
+ lib/crypto/mpi/longlong.h                          |  11 +
+ lib/crypto/poly1305-donna32.c                      |   1 +
+ lib/crypto/poly1305-donna64.c                      |   1 +
+ lib/crypto/sm3.c                                   | 143 ++--
+ lib/crypto/sparc/aes.h                             | 348 +++++++-
+ lib/crypto/sparc/aes_asm.S                         |  24 +-
+ .../crypto/x86}/aes-gcm-aesni-x86_64.S             | 414 ++++------
+ .../crypto => lib/crypto/x86}/aes-gcm-vaes-avx2.S  | 419 +++-------
+ .../crypto/x86}/aes-gcm-vaes-avx512.S              | 374 ++-------
+ lib/crypto/x86/aes.h                               | 377 ++++++++-
+ lib/crypto/x86/blake2s-core.S                      |  18 +-
+ lib/crypto/x86/blake2s.h                           |  14 +-
+ lib/crypto/x86/chacha-avx2-x86_64.S                | 338 +++-----
+ lib/crypto/x86/chacha-avx512-x86_64.S              | 863 ++++++++++++++++++++
+ lib/crypto/x86/chacha-avx512vl-x86_64.S            | 836 -------------------
+ lib/crypto/x86/chacha-ssse3-x86_64.S               |  87 +-
+ lib/crypto/x86/chacha.h                            | 184 +++--
+ lib/crypto/x86/gf128hash-cpu.h                     |  54 ++
+ lib/crypto/x86/gf128hash-pclmul.S                  | 559 +++++++++++++
+ lib/crypto/x86/gf128hash-vpclmul-avx2.S            | 537 +++++++++++++
+ lib/crypto/x86/gf128hash-vpclmul-avx512.S          | 516 ++++++++++++
+ lib/crypto/x86/gf128hash.h                         | 328 ++++++--
+ lib/crypto/x86/ghash-pclmul.S                      | 127 ---
+ lib/crypto/x86/nh-avx2.S                           | 116 ++-
+ lib/crypto/x86/nh-sse2.S                           |  60 +-
+ lib/crypto/x86/nh.h                                |  15 +-
+ lib/crypto/x86/poly1305.h                          |  22 +-
+ lib/crypto/x86/polyval-pclmul-avx.S                | 319 --------
+ lib/crypto/x86/sha1.h                              |   4 +-
+ lib/crypto/x86/sha256-avx-asm.S                    | 493 ------------
+ lib/crypto/x86/sha256.h                            |  32 +-
+ lib/crypto/x86/sha512-avx-asm.S                    | 421 ----------
+ lib/crypto/x86/sha512-avx2-asm.S                   | 550 +++----------
+ lib/crypto/x86/sha512-ssse3-asm.S                  | 155 ++--
+ lib/crypto/x86/sha512.h                            |  32 +-
+ lib/crypto/x86/sm3-avx-asm_64.S                    | 236 ++----
+ lib/crypto/x86/sm3.h                               |   2 +-
+ 68 files changed, 4989 insertions(+), 6228 deletions(-)
+ delete mode 100644 arch/sparc/crypto/aes_glue.c
+ delete mode 100644 arch/x86/crypto/aesni-intel_glue.c
+ rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-aesni-x86_64.S (75%)
+ rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-vaes-avx2.S (69%)
+ rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-vaes-avx512.S (74%)
+ create mode 100644 lib/crypto/x86/chacha-avx512-x86_64.S
+ delete mode 100644 lib/crypto/x86/chacha-avx512vl-x86_64.S
+ create mode 100644 lib/crypto/x86/gf128hash-cpu.h
+ create mode 100644 lib/crypto/x86/gf128hash-pclmul.S
+ create mode 100644 lib/crypto/x86/gf128hash-vpclmul-avx2.S
+ create mode 100644 lib/crypto/x86/gf128hash-vpclmul-avx512.S
+ delete mode 100644 lib/crypto/x86/ghash-pclmul.S
+ delete mode 100644 lib/crypto/x86/polyval-pclmul-avx.S
+ delete mode 100644 lib/crypto/x86/sha256-avx-asm.S
+ delete mode 100644 lib/crypto/x86/sha512-avx-asm.S
