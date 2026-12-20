@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807081;
-	b=NHeXXs6eqaVB3E8NDaGzkhZfDgMv1G11s0K4Cp9/bIuDRtpAGm4k5M2u9MKnvS9sEF3C
-	 EQr3rG5TBD+XCaVRE/WxvXC6WAioQmPgHk/hhZplztyNFqDdzr7By9lsaLnoHtkPXQNPq
-	 rbnpoQzsjcfBDDzWB5y1I/wGVzOvrSUlYm9IGIoApBC1urs7GBka6SUpMxXAo3rqOuQwg
-	 uPHXzgM8XzJON+n0VzmaCVOYLzEe/iPvWIVY2aER7bbtmZAaajdTxqIwvema08hSmJbMP
-	 8t9IuhtxWFPD+0/daahmesTqana/4ER6MceoUb8Jl37w6nKOKRCLbtektzUBDfd5M1g==
+	t=1797807295;
+	b=hY7MyjgdtFRb7GjC1jXu8L/2fjt5J1PGF3ME/VvUhptSj+X2gLoa52sd1KJchxvaW74I
+	 0kiGy2VZGOUnRChdC4ElpZk8BR9nFkRX/GifQPSGmPESsY7vkIXoc4W83BelziASshJ/B
+	 KtSnX/pHyJZwc93uV9SmvwyaCuucb1rZE9Q6ZU+VgTZzHVXJwOLJjkfHsFO9iL6zYHsV2
+	 RGpe8c1t7Q1pIWZ4154S8cz0axNpDANshtzkkwOSjFk4XU6SEJ8WWpkqHGBeqwr0A+4Th
+	 E0VlnTiXLxGBBGF1g3/7NvcgBA3avAFqaHaC+jChJjV5SBvMbQa1w+x6YMXXhHd4ekQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807081;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=rAQU0fZdFlFVzxgipCOVX9gMmL8Q+xOGAKCvzdBvFSA=;
-	b=awuIYXW5R0jBNijC8IHjTU3OltdNwnYeuCfipYWKol9kAOsuyetWI/M93r7E8lr2c4zM
-	 pBNCLvPBwwFtXs0C6/CzEQqmeQ8QMgdPrXqxD/w5gZn7XIdI6kEXDdJf+/RGVHswJW30I
-	 sd7j5DEsy57uWiiihP5W21XhOs+t4T8bsc8lbjx2W6OAVYA7dSGuuTbkVFa7tMyAlneR8
-	 JC0INm/qK4o9TRcF58tnfLQDE4wiBUfT6QjPqw8z51V3OeuwA9o4waxKHYnkXOscOeMiC
-	 jt8F/GZ1e61U+QfZQZNqdr330EJ6J97Vltekxg97T4kOhseqp4g41n2mflLUPgcyUsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807295;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yoOv+DVLGJuDG82s1oss2AysDZX9FW1VOwxwZ1fCUpY=;
+	b=fCGkbgCAXIVuTTtgYu6ydyMo9To5qZCSTYiM7VK6xxWr8f31dx/a0QkTbSVZzvYN4WlM
+	 IfS55KNKDU+jKEKURqjQelcbZ2Dpa3hWrDwUmk71fFpgT0AmNhvcbMLabs2PZHBZyiHaZ
+	 76295jadatUwyIGR43VxJgf8QuP8jKNiGQYWiLzLPnzrOeI94LtvNdA6rl9k2liggtM0T
+	 vI416ybhcyqZ44jVJu9TXuy/jZRH/F/InslYP+zel31mVtFHwLvH+e9YK3w5ucD/DZrhT
+	 7KWg+bxq421KbdizdPLMWhej3pOK+57ZtphXsBKvRHcAB2KKsWBiUHUZEDg9vGsg8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=w4YIy9GS;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmQsZZuh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37C7606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D1E606A31A;
+	Sun, 20 Dec 2026 22:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=w4YIy9GS
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jsxT10s40zKm57;
-	Sun, 20 Dec 2026 23:51:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797807077;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rAQU0fZdFlFVzxgipCOVX9gMmL8Q+xOGAKCvzdBvFSA=;
-	b=w4YIy9GSLgmslJeWeCZOC+pEOWr1F3nSikKuxgMLcNhAxHoDVsorgd+WGjApc8V9jN+tKA
-	iHGaiezOgj7NqdVhzm+xMjjhgLlKSOwFUHF6DNNTUhjbyD+o8KYnm4wyoEW6Pn6SqSQGR0
-	umqpU7KCd32v9vuDuxO1zoLR7qcI/SoySldhT9s44JrHZyJD7C5XIgPwvn7x2zmH0Qestx
-	Zn8m4CAXbV2miw9+Kw31UahtHQH0hFq7GZrwf7lunGSVpyaLiguyL8CTg4peF/WaZZTNuh
-	hf5OCHUqCVAayDCpXo8tGXQE7/zdXN/lq5KjnyAKGQDpVKZ/Ndi+dDCRPp1mew==
-Message-ID: <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
-Date: Sun, 20 Dec 2026 23:51:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmQsZZuh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6371F000D9;
+	Sun, 20 Dec 2026 22:54:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797807294;
+	bh=yoOv+DVLGJuDG82s1oss2AysDZX9FW1VOwxwZ1fCUpY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FmQsZZuhueLK+Z9tbOsmstoZcDQZN67uEl2EzJjKZq+1oHVAuANFMuD40T/7Ioc/R
+	 K3N5jDYhPEuTndoy81SQtllQCjkgjqtjUO7KxKszCOgSUwdJ3VoghZIKLRb8h2HNQ9
+	 X7jRbKfl44/j5RuNd9JOFnh2c/Hf/fhDezDJi5m15nB45m/XHSLYFDjnUmBrbNxr4H
+	 Q+1tjgkvMwm4mtAJQVwI3OysvMsGhYZgNXUPaXLjdjMGGOAjQr4bwHOKCQnaPgusp4
+	 i3N4002VP4upc9CIYQKiveN7w+nRPqsNKjHMZk7IH0fLK6YTjMoirXYurmjufnhiBo
+	 gjhjprSj6/kXg==
+From: SJ Park <sj@kernel.org>
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	dave@stgolabs.net,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org
+Subject: Re: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Sun, 20 Dec 2026 14:54:46 -0800
+Message-ID: <20261220225447.112200-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220193733.65292-1-ravis.opensrc@gmail.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,150 +74,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Shrikanth Hegde <sshegde@linux.ibm.com>, Matt Turner
- <mattst88@gmail.com>, Christian Zigotzky <chzigotzky@xenosoft.de>,
- Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
- Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
- chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org,
- dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev,
- mingo@kernel.org, peterz@infradead.org, tglx@kernel.org,
- sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
- kprateek.nayak@amd.com, srikar@linux.ibm.com, tim.c.chen@linux.intel.com,
- yu.c.chen@intel.com, ritesh.list@gmail.com, jhladky@redhat.com,
- blum@kernel.org, venkat88@linux.ibm.com, samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
- <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
-Content-Language: en-US, de-DE
-From: Erhard Furtner <erhard_f@mailbox.org>
-In-Reply-To: <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: ajokfr4nm8te7iig65apri3st7pqq69n
-X-MBO-RS-ID: 0252ff5aba3ba345176
 
-On 12/17/26 07:03, Shrikanth Hegde wrote:
-> Hi Matt, Thanks for trying it. Appreciated!
+On Sun, 20 Dec 2026 11:37:24 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+
+> This RFC lets DAMON consume hardware-sampled physical memory
+> accesses. Samples enter DAMON's report queue. Physical-address
+> probes and DAMOS schemes can then use them.
 > 
-> On 12/15/26 1:00 AM, Matt Turner wrote:
->> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde 
->> <sshegde@linux.ibm.com> wrote:
->>> Please test this series on other PowerPC platforms, particularly those
->>> with different device-tree cache descriptions.
-
-I tested the v4 series on top of v7.4 on my PowerMac G4 DP:
-
-  # lscpu
-Architecture:          ppc
-   CPU op-mode(s):      32-bit
-   Byte Order:          Big Endian
-CPU(s):                2
-   On-line CPU(s) list: 0,1
-Model name:            7455, altivec supported
-   Model:               3.3 (pvr 8001 0303)
-   Thread(s) per core:  1
-   Core(s) per socket:  1
-   Socket(s):           2
-   BogoMIPS:            83.78
-Caches (sum of all):
-   L1d:                 64 KiB (2 instances)
-   L1i:                 64 KiB (2 instances)
-   L2:                  512 KiB (2 instances)
-   L3:                  4 MiB (2 instances)
-
-The script shows FAILED with following output:
-
-  # ./validate-cacheinfo.sh compare before after
-
-Comparing cache sysfs values excluding id and uevent...
-cache sysfs values excluding id and uevent: PASS
-
-Comparing CPU online mask...
-CPU online mask: PASS
-
-Comparing CPU offline mask...
-CPU offline mask: PASS
-
-Comparing CPU possible mask...
-CPU possible mask: PASS
-
-Comparing CPU present mask...
-CPU present mask: PASS
-
-Comparing lscpu topology without cache IDs...
-lscpu topology without cache IDs: PASS
-
-Expected generic-cacheinfo additions:
-   Before IDs:     0
-   After IDs:      4
-   Before uevents: 0
-   After uevents:  8
-
-Cache IDs exposed by generic cacheinfo:
-CPU  INDEX   ID
-0    index2  0
-0    index3  0
-1    index2  1
-1    index3  1
-
-Validating generic cache IDs...
-ERROR: cpu0/index0 has no shared_cpu_list
-ERROR: cpu0/index1 has no shared_cpu_list
-ERROR: cpu1/index0 has no shared_cpu_list
-ERROR: cpu1/index1 has no shared_cpu_list
-Cache ID validation: FAILED
-
-Informational files for manual inspection:
-   before/lscpu-cache.txt
-   after/lscpu-cache.txt
-   before/lscpu-extended.txt
-   after/lscpu-extended.txt
-
-The lscpu CACHE column may legitimately change from contiguous
-userspace-generated values to sparse kernel-provided cache IDs.
-
-The new id and uevent files are treated as expected ABI additions
-and are excluded from the compatibility diff.
-
-Overall result: FAILED
-  # cat before/lscpu-cache.txt
-NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
-L1d       32K      64K    8 Data            1  128                      32
-L1i       32K      64K    8 Instruction     1  128                      32
-L2       256K     512K    8 Unified         2  512                      64
-L3         2M       4M    8 Unified         3 2048                     128
-  # cat after/lscpu-cache.txt
-NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
-L1d       32K      64K    8 Data            1  128                      32
-L1i       32K      64K    8 Instruction     1  128                      32
-L2       256K     512K    8 Unified         2  512                      64
-L3         2M       4M    8 Unified         3 2048                     128
-# cat before/lscpu-extended.txt
-CPU CORE SOCKET NODE L1d:L1i:L2:L3
-   0    0      0    - 0:0:0:0
-   1    1      1    - 1:1:1:1
-  # cat after/lscpu-extended.txt
-CPU CORE SOCKET NODE L1d:L1i:L2:L3
-   0    0      0    - 0:0:0:0
-   1    1      1    - 1:1:1:1
-
-> So far, we haven't seen split L2 caches, Which sashiko was quite
-> confident of.
+> This remains a prototype until the ABIs are explicitly
+> indicated as frozen.
 > 
-> Let me cc few mores folks in MAINTAINERS file and ones i see may have
-> a different platform. Apologies in case i have missed anyone.
-> 
-> Feel free to shout at me if it breaks your system.
-> 
-> If i don't hear from anyone about split L2/L3 cache, i  plan to drop
-> PATCH 4 "cacheinfo: Support higher level split caches"
+> Questions for review:
+> - Does reports/producers/<P>/ align with milestone 2 for
+>   hardware perf samplers, overflow PMUs now and Perf-AUX
+>   later?
+> - Should reports carry cpu/write fields for probe filtering?
+>   The earlier design example [1] had per-CPU write-only
+>   monitoring. producer_id gives coarse source separation, but
+>   not arbitrary CPU-group or write-only queries. cpu/write
+>   filtering can return as milestone 2 evolves.
+> - How much naming should the kernel do for perf events?
+>   Named values are limited to the hardware, software and
+>   raw event types, and the software page-fault events
+>   (page-faults, minor-faults and major-faults).
+>   This keeps DAMON from becoming another perf event-name
+>   parser or duplicating aliases already provided by PMU
+>   sysfs and perf tool. Everything else is numeric. That
+>   includes hw_cache, the cache-event type, and its cache,
+>   operation and result selectors, even though those are
+>   generic perf concepts. It also includes raw and
+>   extended/device PMU config values, whose encodings are
+>   device-specific.
+>   Is this partial kernel mapping the right direction, or
+>   should damo maintain the name-to-encoding mapping in
+>   userspace and write numeric values to the kernel?
 
-Also tested the series with patch 4 reverted and the G4 still boots.
+Unfortuantely I don't have a very clear answers because everything is subject
+to be changed at this stage.  Hopefully the milestone 2 completion will make
+things clearer and stabilizied.
 
-Regards,
-Erhard
+> 
+> Changes from v5 [3]:
+> - Add usage.rst documentation. Use human-readable type/config
+>   values for the supported generic names, rename
+>   sample_period to sample_period_events, and drop
+>   sample_phys_addr.
+> - Drop write-only report size/cpu/tid/is_write fields.
+>   Matching uses range, type, producer and time.
+> - Fix recursive cpus_read_lock nesting, hybrid/subset PMU
+>   arming, extended-type PMU filter bypass and software-event
+>   forwarding. Retain the report slot publication fix from
+>   v5 patch 1/6 as patch 1/9 of this RFC, and add safe queue
+>   initialization publication and zero-size handling.
+> - Use one value per stats file and correct locking claims to
+>   match the code.
+
+From the next time, please do following though.
+
+- Post a new version as a new thread, instead of a reply to the previous
+  version thread.
+- Take time (~1 day) before posting a new version after the last message on the
+  previous version thread.
+- Add full changelog for whole versions.
+
+> 
+> Companion patches, posted separately:
+> - node eligibility core filters v2
+>   https://lore.kernel.org/damon/20261220193706.65209-1-ravis.opensrc@gmail.com/
+> - damos_quota_goal tracepoint v3
+>   https://lore.kernel.org/damon/20261220193709.65224-1-ravis.opensrc@gmail.com/
+> - report queue helpers/tests v3
+>   https://lore.kernel.org/damon/20261220193713.65239-1-ravis.opensrc@gmail.com/
+
+This is unnecessary information.  I'd suggest to drop.
+
+I think we already aligned on the high level direction.  And apparently this
+RFC is not changing the fact.  So I will skip reviewing details of this RFC.
+
+
+Thanks,
+SJ
+
+[...]
