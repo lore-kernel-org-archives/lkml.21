@@ -1,53 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761036;
-	b=w/i91c1QlSJJjvXAlHCTE5X78jHRAKmtYWyAleaHiijpit6dMqH0KBcVqRF+nIMZTVq8
-	 unO4dlRLwLMzH5crlbjlrlMcO6UNRxRjzq1U7lJCSi1tccAG7qukqqDYQ4LkCH0gtKEZv
-	 6crWV9ir3zJgAZ2aCn/0B6a2r65S3DEtonKXTJMON64ZIB+fELLjrTo+ZcdS3xAuImv51
-	 vNNV5wRpwpS3l+g+LVuVhwrJ0PlgGFpzcqsMayxXI0a7jLkY50rNVLirZzO+ubo1paJ6E
-	 fyUFi7mRfqsl837pvtGJ15j77o624/1EDh54laAs/R4l1c/gmsf56ds6IrRYu8CXTYw==
+	t=1797761088;
+	b=d9Gp/flJHKdPARrlOEQ+OiXgrV57UQhBmoQRbNpmZIxhu6QGwpWlkjiu1+Ym5W7SFPPg
+	 FsYuH6Pml7OpotqpuAOoUL7yHsdjhw389LcrXo2+9+V5i6cbAzMiaJXXTEnwwoxXzRC9b
+	 fMXgTNsZlVAJIihd+bmOeGF95BdDCVsjMDSiWc3MQ3Qt9/KO334ZERahnFPXfGf5q/I1U
+	 LaCGeTojjSciJsQ02RaD+HK7JYVA+k76/4sl6ewKDCd5sjGDZXa4eU8A+iq2dsf+UzmE5
+	 fPmrohQk30H7QvjueM4gjDAxL/rgyPgoaOT/ppR6R2/qtgPh/gko5RYu9nH0CdP+9Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jIhYwqUjXF3lk1s86zH7de9qAhD9gIuhShDUZ1kCcGo=;
-	b=dV+TyJmDUbVBO5Bm9RKB8owGYQMUjVstHG7Qjf3IwPc3LvrhyiuUMNxS0SrFRig8s/55
-	 yDX6+FZoTIxiAV9J25p/cRXSp1HZBlwhG4VE8sjkzBvkvWNQe+tznr1oj0PlORwDX3Sgl
-	 Szuo2Ej2SyxxlUSrg68W1VEoY5scLAKgJ/yTf+JlQABxYiEia6Z641U0Tr+XQTtj0he0R
-	 fsyoi8ouhyPMbfkAS8eIMHIHyShS2c64veFcSYBvF/GoySzaV9aiiMTwmurFR/hy+w0Q1
-	 nV3mW0tw6mLOypDx/PFYVTiHM6qH1HjZHaoth73xMxgd5mmwenHAf0eFkVSS1aNUjoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761088;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qeNepwEZMwC1HxI0IijJ/ZbhqLQZ10G9BHD+3nUXKkc=;
+	b=CBbiG/gVgT4w+L0Dkg5puEiiwcFyJ43vw84FboKjP8V0fyFS60VIQ/IUjUkBnaePlaOH
+	 GXivQoo+d0XPxkFrtUIUturDRBBeAXwkdALKzjZznqvLwzuSioiX1Mlmj/R0vcFdIYRzn
+	 VnoyipAMowuxTyPPzmj54znFG33sTr9RYCLjBHwjlJmLGjqwUvC7QJwQTCyQCcy4p5ziK
+	 oNukpdX4WH+9/6hXUUkaogUw0H/Nc5RrJJj2R/7K589FnAm1W1wz3pvXQE6pe+muT4RZp
+	 8ZNciAtMxuj/6PIbgRPaAitGUo/gqF/A3AaT3wDGxNH/AxuQIq8zhR1+OmXuMpWIzjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIMISL9B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCjCt5N5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6BD606A684;
-	Sun, 20 Dec 2026 10:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA672606A337;
+	Sun, 20 Dec 2026 10:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIMISL9B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A951F000DA;
-	Sun, 20 Dec 2026 10:03:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCjCt5N5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A18D1F000D9;
+	Sun, 20 Dec 2026 10:04:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761036;
-	bh=jIhYwqUjXF3lk1s86zH7de9qAhD9gIuhShDUZ1kCcGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IIMISL9B/243L7MhtZknoPZe96Ikca873agS78Yhw58BgLvuOnSF0p6I25Z42K76Z
-	 uYaN0SnL9ibvUNrH96cleMNkwDnurny+0pEX/R5nRDpw3zLq6lmEIWA+hSgqmXcVk7
-	 iigGadNhVECt2D6EONqyv143hDAZvSfFSl4E1YDY/aUSlkL85hKDKD+YNMKVNrwvVg
-	 FN/YNS5hLo3DxIky2olF13AbZ3PyjK/ikPM8Ny0yO6FPGWRoOMfLUMXhFAu40FPTAX
-	 jUy1JsjaN+OQysffpAnzIjw1fHoI3TPV6JfukX42LomeJTphsRuJOeeu8oHZBkDjT0
-	 gb8ae9d9jFLsA==
-Date: Sun, 20 Dec 2026 12:03:52 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Peiyang He <peiyang_he@smail.nju.edu.cn>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH rdma-rc] RDMA/iwcm: Prevent re-entry in iw_cm_accept and
- iw_cm_reject
-Message-ID: <20261220100352.GC21659@unreal>
-References: <15D94B22E270AD79+20261216184238.867556-1-peiyang_he@smail.nju.edu.cn>
+	s=k20260515; t=1797761087;
+	bh=qeNepwEZMwC1HxI0IijJ/ZbhqLQZ10G9BHD+3nUXKkc=;
+	h=From:Subject:Date:To:Cc;
+	b=MCjCt5N5OT18n7jjr0Y3OlBloOXfO4ChJeZj9Gu0V0PG6lh6XqR8QkEW1gIXf2mFl
+	 y/drFezKjpwccXJmdLXEGrmGYbdfk3oL/hDO1MUdHfJIZYtyhKDGau8ZhtG8TJh1DJ
+	 4nIs3o+KRKKFE/UFpwCJIb1CWE7PnxQuJYK5DoIyENWGYCr4JB6OrL21HkWSDcDvIW
+	 tFKTrIhIobqnyKuLFag0T8EEMOjDF5qUxDYnPbarUlswB97iUhrVk+wsf4Y2SGN2yh
+	 5Xttj3KS0kMzhkY/xqHUTN9/U9GV8m/JWYxRYtaVNtSWUgpKs6+xi+Ehe3+rxwzGa0
+	 w2cVu8WWygZiA==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Subject: [PATCH v8 0/9] rust: xarray: add entry API with preloading
+Date: Sun, 20 Dec 2026 11:04:01 +0100
+Message-Id: <20261220-xarray-entry-send-v8-0-c04255faf9f8@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,219 +53,359 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <15D94B22E270AD79+20261216184238.867556-1-peiyang_he@smail.nju.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABKoJ2sC/33Q3WrDMAwF4Fcpvp6HLP/I3tXeY+zCi+XWbCTDK
+ aGh5N3nFLZuJOzyCPQdoasYuRYexdPhKipPZSxD34J/OIjuFPsjy5JaFghoFYKWl1hrnCX35zr
+ LkfskAVBDBjKGnWh7n5VzudzMl9eWT2U8D3W+VUxqnf6nTUqCDGxzTpZ1l+H5nWvPH49DPYqVm
+ /CbcIDg9ghcCdUZ5UjnpLeE/k2EPUI3IhNR5+ybj4wbwtwJB2aPMOsVzubW4SkAbwh7JwLgHmE
+ bkZSPKbIBAr8h3A+h2j/3CNcIlV1IpL3NtP0F3QkE2iOoEdGElNDE6JH+EMuyfAFU2aRlRQIAA
+ A==
+X-Change-ID: 20251203-xarray-entry-send-00230f0744e6
+To: Tamir Duberstein <tamird@kernel.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Uladzislau Rezki <urezki@gmail.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-rt-devel@lists.linux.dev, Daniel Gomez <da.gomez@kernel.org>, 
+ Philipp Stanner <phasta@kernel.org>, 
+ Mukesh Kumar Chaurasiya <mkchauras@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17014;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=qvMgzXS74Ko4CuHjIG41krf27ZCH5gCYzAhY4NOEyUI=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrJ6gXHttxLzyF0UvOgAS0fZ9nxILcfg+CwcGiM
+ O5ys6JpTlWJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayeoFwAKCRD6UCkIqsW9
+ 0F/RD/9Kb9LZNqoChvkaXRcCmm3KYcbRBm+WBtgs6pIfZ0nGEmotWCaqb5+8hp4jg6v/paE4aV9
+ qSjdY/Xg+enS6alatEzC+Op27cKRZpFxdziXXnvF0Or+ZiUkIht+AQb3jzYO/FvSrDB1Hkjtxd8
+ FFD+x+NWfIDysP/NsYQQluIqDzdZFU6V7SVWsFwm6PhnPPGYj6N6sQlEPRcVBw9GVXS+0LL7ZrI
+ Xdi1tSVbm3LORvc3RFAvM7bjGDfXwIaVYgKVL6vIqusxpcmfSMfC7tvZsli1e7nyPZkA1bvnOFC
+ hQn9FXC4QbgPJsys7qL6zrwAlFpD+2diaVLAxXFJoy6Z7FVhfDvYeuYfpqApGGoTkI+989yWLru
+ KvJ3yr1PaHuT9GWD0gsRh4ayVqf8n5ai7HbUlBQzLWOr7GUSr5YwwaMj3hjSXLJf8cdF53IH0cY
+ GVm7t6eJjAjLDpGzwtJiQJMcfWw86xHnF6YFhDVn3Nxg51Pqc0SYMXX8ehK5qqmylWnvnUeyymd
+ Smh3vlrSxDPtGLeYJfEdzMYdDSsqe23zmfksxlsSqxibuENScXJT9gp88HNEcoCcRtqW17Ppn5R
+ eG10qJVHF8ASCDpnDELRHyjhSFJXx1oDc/GV3TajK6r22tgMOrcNIzRjcsmkEnegodbSs0eyHf2
+ QEhMMFglClUhLsg==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-On Thu, Dec 17, 2026 at 02:42:38AM +0800, Peiyang He wrote:
-> iw_cm_accept() leaves cm_id_priv->state in IW_CM_STATE_CONN_RECV until
-> cm_conn_est_handler() asynchronously processes IW_CM_EVENT_ESTABLISHED,
-> and both iw_cm_accept() and iw_cm_reject() set IWCM_F_CONNECT_WAIT
-> before taking cm_id_priv->lock without checking whether an accept is
-> already in flight. A second iw_cm_accept() or a subsequent
-> iw_cm_reject() triggered from userspace (via ucma) before ESTABLISHED is
-> handled passes the state check and invokes the provider's iw_accept() or
-> iw_reject() on the already accepted connection. In siw, re-entering
-> siw_accept() or calling siw_reject() after the CEP has moved out of
-> SIW_EPSTATE_RECVD_MPAREQ drops two extra CEP references, causing
-> siw_qp_cm_drop() to free the CEP and then write cep->state, resulting in
-> a slab-use-after-free
-> (found by our research tool built on top of Syzkaller):
-> 
->   BUG: KASAN: slab-use-after-free in siw_qp_cm_drop+0x589/0x630
->   Write of size 4 at addr ffff88805a173cb8 by task siw-qp-cm-drop-/8235
->   CPU: 1 UID: 0 PID: 8235 Comm: siw-qp-cm-drop- Not tainted 7.4.0-rc6-g292ac9b693fa #27 PREEMPT(full)
->   Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
->   Call Trace:
->    <TASK>
->    dump_stack_lvl+0x10e/0x1f0
->    print_report+0xf7/0x610
->    ? __virt_addr_valid+0x231/0x420
->    ? siw_qp_cm_drop+0x589/0x630
->    kasan_report+0xe4/0x120
->    ? siw_qp_cm_drop+0x589/0x630
->    siw_qp_cm_drop+0x589/0x630
->    siw_qp_modify+0x181/0x1500
->    siw_destroy_qp+0x1ec/0x4f0
->    ? __pfx_siw_destroy_qp+0x10/0x10
->    ? mark_held_locks+0x40/0x70
->    ? _raw_spin_unlock_irqrestore+0x40/0x80
->    ? rdma_counter_unbind_qp+0x190/0x220
->    ib_destroy_qp_user+0x39e/0x620
->    ? __pfx_ib_destroy_qp_user+0x10/0x10
->    ? rcu_is_watching+0x13/0xc0
->    ? ib_uverbs_detach_umcast+0x2a/0x240
->    uverbs_free_qp+0x97/0x190
->    destroy_hw_idr_uobject+0x90/0x150
->    uverbs_destroy_uobject+0x1ac/0x8d0
->    __uverbs_cleanup_ufile+0x1b7/0x430
->    ? __pfx___uverbs_cleanup_ufile+0x10/0x10
->    ? __pfx_down_write+0x10/0x10
->    ? __pfx___fsnotify_parent+0x10/0x10
->    uverbs_destroy_ufile_hw+0x90/0x2e0
->    ? __pfx_ib_uverbs_close+0x10/0x10
->    ib_uverbs_close+0x4f/0x290
->    ? __pfx_ib_uverbs_close+0x10/0x10
->    __fput+0x403/0xb80
->    fput_close_sync+0x11d/0x250
->    ? __pfx_fput_close_sync+0x10/0x10
->    __x64_sys_close+0x90/0x120
->    do_syscall_64+0x119/0x760
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   RIP: 0033:0x41cf54
->   Code: d0 0f 05 48 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 0f 1f 40 00 f3 0f 1e fa 80 3d 0d 71 09 00 00 74 13 b8 03 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 3c c3 0f 1f 00 55 48 89 e5 48 83 ec 10 89 7d
->   RSP: 002b:00007fffbc712338 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
->   RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 000000000041cf54
->   RDX: 0000000000000000 RSI: 00007fffbc7121f0 RDI: 0000000000000007
->   RBP: 00007fffbc712530 R08: 00007fffbc7121f0 R09: 0000000000000003
->   R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000000
->   R13: 0000000000000002 R14: 0000000000000101 R15: 0000000000000002
->    </TASK>
->   Allocated by task 13:
->    kasan_save_stack+0x33/0x60
->    kasan_save_track+0x14/0x40
->    __kasan_kmalloc+0xaa/0xb0
->    __kmalloc_cache_noprof+0x317/0x700
->    siw_cep_alloc+0x50/0x4c0
->    siw_cm_work_handler+0x104e/0x3500
->    process_one_work+0xae7/0x1df0
->    worker_thread+0x64a/0xe80
->    kthread+0x36f/0x490
->    ret_from_fork+0x735/0xd60
->    ret_from_fork_asm+0x1a/0x30
->   Freed by task 8235:
->    kasan_save_stack+0x33/0x60
->    kasan_save_track+0x14/0x40
->    kasan_save_free_info+0x3b/0x60
->    __kasan_slab_free+0x73/0x90
->    kfree+0x301/0x6e0
->    siw_cep_put+0x2d6/0x430
->    siw_qp_cm_drop+0x222/0x630
->    siw_qp_modify+0x181/0x1500
->    siw_destroy_qp+0x1ec/0x4f0
->    ib_destroy_qp_user+0x39e/0x620
->    uverbs_free_qp+0x97/0x190
->    destroy_hw_idr_uobject+0x90/0x150
->    uverbs_destroy_uobject+0x1ac/0x8d0
->    __uverbs_cleanup_ufile+0x1b7/0x430
->    uverbs_destroy_ufile_hw+0x90/0x2e0
->    ib_uverbs_close+0x4f/0x290
->    __fput+0x403/0xb80
->    fput_close_sync+0x11d/0x250
->    __x64_sys_close+0x90/0x120
->    do_syscall_64+0x119/0x760
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   The buggy address belongs to the object at ffff88805a173c00
->    which belongs to the cache kmalloc-512 of size 512
->   The buggy address is located 184 bytes inside of
->    freed 512-byte region [ffff88805a173c00, ffff88805a173e00)
->   The buggy address belongs to the physical page:
->   page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x5a170
->   head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
->   flags: 0x4fff00000000040(head|node=1|zone=1|lastcpupid=0x7ff)
->   page_type: f5(slab)
->   raw: 04fff00000000040 ffff888016441c80 dead000000000100 dead000000000122
->   raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
->   head: 04fff00000000040 ffff888016441c80 dead000000000100 dead000000000122
->   head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
->   head: 04fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
->   head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
->   page dumped because: kasan: bad access detected
->   page_owner tracks the page as allocated
->   page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 8235, tgid 8235 (siw-qp-cm-drop-), ts 150761255013
->    post_alloc_hook+0xfc/0x120
->    get_page_from_freelist+0x104e/0x2fb0
->    __alloc_frozen_pages_noprof+0x2ad/0x31a0
->    new_slab+0xbb/0x690
->    refill_objects+0xe8/0x410
->    __pcs_replace_empty_main+0x2da/0x650
->    __kmalloc_noprof+0x699/0x860
->    alloc_uobj+0xb6/0x320
->    alloc_begin_fd_uobject+0x29/0x320
->    rdma_alloc_begin_uobject+0xd5/0x140
->    ib_uverbs_get_context+0x19d/0x3e0
->    ib_uverbs_write+0xb90/0x1040
->    vfs_write+0x2af/0x1040
->    ksys_write+0x1fd/0x250
->    do_syscall_64+0x119/0x760
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   page last free pid 1043 tgid 1043 ts 129785985836 stack trace:
->    __free_frozen_pages+0x6fb/0x1060
->    tlb_remove_table_rcu+0x325/0x590
->    rcu_core+0x5e3/0x1220
->    handle_softirqs+0x222/0xa30
->    __irq_exit_rcu+0x178/0x220
->    irq_exit_rcu+0xe/0x30
->    sysvec_apic_timer_interrupt+0xa3/0xc0
->    asm_sysvec_apic_timer_interrupt+0x1a/0x20
->   Memory state around the buggy address:
->    ffff88805a173b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->    ffff88805a173c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->   >ffff88805a173c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->                                           ^
->    ffff88805a173d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->    ffff88805a173d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-> 
-> Although reproduced with siw, this bug resides in shared IWCM core code
-> and affects hardware iWARP drivers as well: cxgb4, erdma, irdma, and
-> qedr all rely on IWCM to ensure each inbound CONNECT_REQUEST is accepted
-> or rejected at most once (e.g. cxgb4 and erdma similarly over-put
-> endpoint references, qedr leaks a cm_id reference while over-putting the
-> endpoint, and irdma replaces cm_id->provider_data from struct
-> irdma_cm_node * to struct irdma_qp * on the first accept, causing type
-> confusion on re-entry). In addition, a duplicate iw_cm_accept() corrupts
-> IWCM core state before calling any provider by overwriting
-> cm_id_priv->qp (leaking the first QP reference) and resetting state to
-> IDLE on error.
-> 
-> Use test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags) in
-> iw_cm_accept() and iw_cm_reject(), returning -EINVAL immediately without
-> clearing the flag if another connect/accept/reject operation is already
-> in progress. Since rdma_accept() falls back to rdma_reject() on error,
-> guarding both functions prevents a rejected duplicate accept from
-> calling the provider's iw_reject().
-> 
-> Fixes: 922a8e9fb2e0 ("RDMA: iWARP Connection Manager.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
-> ---
->  drivers/infiniband/core/iwcm.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-> index 4b05867dad89..aa3b58e12720 100644
-> --- a/drivers/infiniband/core/iwcm.c
-> +++ b/drivers/infiniband/core/iwcm.c
-> @@ -608,7 +608,8 @@ int iw_cm_reject(struct iw_cm_id *cm_id,
->  	int ret;
->  
->  	cm_id_priv = container_of(cm_id, struct iwcm_id_private, id);
-> -	set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-> +	if (test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags))
-> +		return -EINVAL;
->  
->  	spin_lock_irqsave(&cm_id_priv->lock, flags);
+This patch series adds an entry API with preloading to the Rust XArray
+abstractions, along with the sheaf abstractions that preloading builds on.
 
-Move these test_and_set_bit() calls under this lock to ensure concurrent
-accesses see a consistent state.
+ - Patch 1 moves a static C helper function to the xarray header so that
+   it can be called from a Rust helper.
 
->  	if (cm_id_priv->state != IW_CM_STATE_CONN_RECV) {
-> @@ -646,7 +647,8 @@ int iw_cm_accept(struct iw_cm_id *cm_id,
->  	int ret;
->  
->  	cm_id_priv = container_of(cm_id, struct iwcm_id_private, id);
-> -	set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-> +	if (test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags))
-> +		return -EINVAL;
->  
->  	spin_lock_irqsave(&cm_id_priv->lock, flags);
+ - Patch 2 adds an abstraction for the C `xa_state` structure and uses
+   it in `xarray::Guard::load`, removing an unnecessary RCU lock. This
+   is a prerequisite for the xarray patches that follow.
 
-Same.
+ - Patch 3 is a simplifying refactor of `xarray::Guard::load`.
 
-Thanks
+ - Patch 4 adds two new methods for finding the next element in an XArray,
+   starting from a given index.
 
->  	if (cm_id_priv->state != IW_CM_STATE_CONN_RECV) {
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> -- 
-> 2.43.0
+ - Patch 5 adds an entry API.
+
+ - Patches 6-7 add abstractions for sheaf-based object caches to the
+   `alloc` module.
+
+ - Patch 8 adds preloading to the new entry API.
+
+ - Patch 9 documents that `Guard::store` may temporarily drop the
+   xarray lock.
+
+The series also changes C code. Patch 1 moves `xa_zero_to_null` to
+`include/linux/xarray.h`. Patch 7 exports the sheaf functions of the slab
+allocator, so that Rust code in modules can call them. Patch 8 exports
+`radix_tree_node_cachep` and moves its declaration to
+`include/linux/xarray.h`.
+
+The feature additions in this series are dependencies for the Rust null
+block driver, most of which is still downstream.
+
+Best regards,
+Andreas
+
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+Changes in v8:
+- Pin the objects that are allocated from a sheaf, so that safe code cannot
+  move an `XArrayNode`: `KMemCacheInit::init` returns a `PinInit` and
+  `Sheaf::alloc` returns a `Pin<SBox<T, A>>` (Sashiko).
+- Rename `SBox::into_ptr` to `SBox::into_raw` and `SBox::static_from_ptr`
+  to `SBox::from_raw`. `SBox::into_raw` is an associated function that
+  takes a pinned `SBox`. `SBox::from_raw` returns a pinned `SBox` and
+  requires that the object was not moved (Sashiko).
+- Forbid `SLAB_TYPESAFE_BY_RCU` caches in the safety requirements of
+  `KMemCache::from_raw`, and require that objects of a cache with a
+  constructor are in the constructed state when they are freed (Sashiko).
+- Add invariants to `KMemCache` for the properties that
+  `KMemCache::from_raw` requires of a cache (Sashiko).
+- Reject zero-sized types and types larger than `KMALLOC_MAX_SIZE` at build
+  time in `KMemCacheHandle::new` (Sashiko).
+- Document that a sheaf must not be created, refilled, returned or dropped
+  in interrupt context, and document the rules for `PREEMPT_RT` kernels
+  (Sashiko).
+- Replace the `CacheRef` enum with the sealed trait `CacheMode`, so that
+  the reference a `Sheaf` and an `SBox` hold to their cache is selected at
+  compile time (Sashiko).
+- Add object lifecycles. `KMemCacheInit::Lifecycle` selects `InitOnAlloc`,
+  where an object is initialized when it is allocated, or `Constructed`,
+  where the cache has a constructor and objects stay initialized while they
+  are free. `Constructed` requires the new unsafe trait
+  `ConstructedObject`. `KMemCacheHandle::new` installs a constructor that
+  runs `KMemCacheInit::init` for such objects, and `KMemCache::from_raw`
+  requires that a cache for such objects has a constructor that initializes
+  them.
+- Use the `Constructed` lifecycle for `XArrayNode`. The constructor of the
+  node cache initializes a node, so do not initialize it again in Rust,
+  and do not export `radix_tree_node_ctor` (Sashiko).
+- Clear the `parent` pointer of a preallocated node before passing it to
+  the xarray, as `xas_nomem` does.
+- Correct the comment in patch 6 on why `KMemCache::new` does not install
+  a constructor.
+- Require a `'static` name in `KMemCacheHandle::new`. The slab allocator
+  can keep a pointer to the name of a cache that it merges with another
+  cache (Sashiko).
+- Remove the type parameter of `KMemCacheInit`. The trait is implemented
+  for the type of the objects, so the parameter was redundant (Sashiko).
+- Remove the lifetime parameter of `StaticSheaf` and `XArraySheaf`. A
+  sheaf of a static cache has the lifetime `'static` (Sashiko).
+- Swap the arguments of `Sheaf::refill`, so that the flags are the last
+  argument, as in `KMemCache::sheaf` and `KMemCacheHandle::sheaf`
+  (Sashiko).
+- Document that `KMemCache::sheaf` and `KMemCacheHandle::sheaf` return
+  `EINVAL` if the size does not fit in a `u32` (Sashiko).
+- Name `KMemCache` as the abstraction for `struct kmem_cache` in the
+  commit message of patch 6, and explain the lifetime of `Sheaf` in the
+  commit message of patch 7 (Sashiko).
+- Assert on the returned value in the example of `Guard::find_next`, and
+  document that `find_next`, `find_next_mut` and `find_next_entry` include
+  the start index in the search (Sashiko).
+- Call `xas_store` directly in `XArrayState::replace` and remove the Rust
+  helper for `xas_result`. Patch 1 now only moves `xa_zero_to_null` to the
+  header (Sashiko).
+- Mark the small functions of the entry API and the preload API
+  `#[inline]` (Sashiko).
+- Document the invariants of `OccupiedEntry`, make its fields private and
+  make its constructor unsafe (Sashiko).
+- Add the constant `xarray::MAX_NODES_PER_INSERT`, the number of nodes that
+  the insertion of one entry allocates in the worst case, and remove the
+  unused constant `XA_CHUNK_SIZE` from the bindings (Sashiko).
+- Move the declaration of `radix_tree_node_cachep` to
+  `include/linux/xarray.h` instead of repeating it in the bindings
+  (Sashiko).
+- Remove the `Drop` implementation of `XArrayState`. `XArrayState::insert`
+  frees a preallocated node that it did not use (Sashiko).
+- Point to `Guard::entry` for storing without dropping the lock in the
+  documentation of `Guard::store` (Sashiko).
+- Drop the patch that set a sheaf capacity for the xarray node cache. Most
+  caches have sheaves by default now, and the default capacity is large
+  enough for preloading (Sashiko).
+- Describe the arguments of the sheaf functions in the text of their
+  documentation instead of in `# Arguments` sections.
+- Correct the documentation on the cost of allocating from a sheaf: an
+  allocation takes an object from an array that the caller owns and does
+  not take the per-CPU lock of the cache.
+- Document that a sheaf is prefilled with at least the requested number of
+  objects, and correct the documented errors of `Sheaf::refill`: a failed
+  refill does not replace the sheaf, but it can add objects to it.
+- Add an `// INVARIANT:` comment to `Sheaf::refill`, and give
+  `KMemCacheHandle` a summary line that tells it apart from `KMemCache`.
+- Add TODO comments for the documentation that names `CONFIG_SLUB_TINY`.
+  The slab tree has changes queued after which the option only selects the
+  default of the `slab_tiny` boot parameter.
+- Use C string literals and `?` in the sheaf examples, remove unused
+  imports from the module example of the sheaf abstractions and from the
+  xarray examples, and remove `mut` from the array bindings in the xarray
+  examples.
+- Allocate with `GFP_ATOMIC` in the example of `Guard::entry` from patch 5
+  on, as the example allocates while the lock is held.
+- Fix documentation that was only correct after a later patch: the
+  documentation of `XArrayState` in patches 2 to 4, of
+  `VacantEntry::insert` and `VacantEntry::insert_entry` in patch 5, and of
+  `KMemCacheInit` in patch 6.
+- Drop unrelated changes to `XArray::iter` and `XArray::lock` from the
+  preload API patch.
+- Correct the documentation of `StoreError` and `VacantEntry::into_guard`,
+  and the safety comment of `xarray_kmem_cache`.
+- Document that `KMemCacheHandle::new` may sleep, and that it returns
+  `ENOMEM` whenever the slab allocator fails to create the cache.
+- Document that every node of an `XArraySheaf` has to come from
+  `radix_tree_node_cachep`, as an `XArray` frees its nodes to that cache.
+- Name the errors of `Guard::insert_entry` in its documentation.
+- Assert in `XArrayState::insert` that the slot is vacant when debug
+  assertions are enabled, and document in `VacantEntry::new` that an entry
+  for an occupied index is a logic error.
+- Cite the commit that added `xa_zero_to_null` in the commit message of
+  patch 1, and introduce `SBox` in the commit message of patch 6.
+- Update the commit messages of the entry API and preload API patches to
+  match the code.
+- Fix typos in documentation and commit messages, and name the example
+  sections `# Examples`.
+- Link to v7: https://msgid.link/20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org
+
+Changes in v7:
+- Rebase on xarray-next and drop the two patches that were applied there.
+- Create the arrays in the examples with `new_xarray!`.
+- Move the sheaf abstractions to the `alloc` module (Danilo).
+- Replace `Deref` and `DerefMut` on `OccupiedEntry` with `get` and
+  `get_mut`, which borrow for the lifetime of the entry borrow and work for
+  any `ForeignOwnable` (Sashiko).
+- Keep the walked `XArrayState` in the entry returned by `Guard::entry`
+  (Sashiko).
+- Fix the documented failure condition of `VacantEntry::insert` and
+  `VacantEntry::insert_entry`, and the documentation of
+  `OccupiedEntry::swap` (Sashiko).
+- Do not mention `Guard::insert_entry` in the entry API commit message
+  (Sashiko).
+- Allocate from sheaves through the `kmem_cache_alloc_from_sheaf()` macro
+  so allocation profiling hooks run (Sashiko).
+- Use `pin_init::raw_init` in `Sheaf::alloc` (Sashiko).
+- Carry the cache mode in `SBox`, so `SBox::into_ptr` and
+  `SBox::static_from_ptr` are only available for static caches (Sashiko).
+- Take a `&'static KMemCache<T>` in `SBox::static_from_ptr`, and document
+  the `CacheRef` invariant where it is established (Sashiko).
+- Add missing `#[inline]` annotations to small sheaf functions (Sashiko).
+- Use the vertical import style in the sheaf module (Sashiko).
+- Link to v6: https://msgid.link/20261120-xarray-entry-send-v6-0-1f69d7385f70@kernel.org
+
+Changes in v6:
+- Rebase on v7.4-rc2.
+- Assert pointer alignment when inserting through the entry API (Sashiko).
+- Correct the documentation of the sheaf capacity: the requested capacity
+  is a minimum, and requesting a larger sheaf yields an oversize sheaf
+  rather than a warning (Vlastimil, Sashiko).
+- Describe static and dynamic caches by whether they are destroyed, rather
+  than by the language creating them, in the sheaf documentation and commit
+  message (Vlastimil).
+- Document that dropping a `Sheaf` never destroys its cache (Sashiko).
+- Document the reference counting done when allocating from a dynamic cache
+  (Sashiko).
+- Merge the two identical `Sheaf::alloc` implementations.
+- Add missing `#[inline]` annotations to small forwarding functions
+  (Sashiko).
+- Move the trailing empty comment to the last item of the import list and
+  mention the `crate` to `kernel` change in the commit message (Sashiko).
+- Remove the `drop` call from the `Entry::is_occupied` example until `Drop`
+  is implemented for `XArrayState`, to keep each patch clippy clean.
+- Link to v5: https://msgid.link/20260902-xarray-entry-send-v5-0-d18adae40708@kernel.org
+
+Changes in v5:
+- Rebase on v7.2.
+- Update the cover letter.
+- Adapt the entry API to the new lifetime bounds on `ForeignOwnable::Borrowed` and `ForeignOwnable::BorrowedMut`.
+- Squash the `xas_load` conversion into the `XArrayState` patch (Tamir).
+- Replace the `GuardRef` trait with a `Deref` bound on `XArrayState` (Tamir).
+- Filter internal `XA_ZERO_ENTRY` entries in `XArrayState::load` and `load_next` (Sashiko).
+- Add a new patch moving `xas_result()` and `xa_zero_to_null()` to the xarray header instead of duplicating them in the Rust helpers (Tamir).
+- Require an exclusive guard reference for `XArrayState::insert`.
+- Add `XArrayState::replace` and `XArrayState::restart_at` helpers and use them in the entry code (Daniel).
+- Clear `XA_FREE_MARK` when inserting through the entry API (Sashiko).
+- Reset the `xa_state` cursor before retrying a failed store in `XArrayState::insert` (Sashiko).
+- Check for NULL before running the object initializer in `Sheaf::alloc` (Sashiko).
+- Set cache object alignment to the alignment of `T` in `KMemCacheHandle::new` (Sashiko).
+- Restrict the `SBox` raw pointer round trip to static caches (Sashiko).
+- Implement `Send` and `Sync` for the sheaf types and `Send` for `XArrayNode` where sound (Sashiko).
+- Add `#[repr(transparent)]` to `XArrayNode` (Sashiko).
+- Document that dropping the last `KMemCacheHandle` reference may sleep (Sashiko).
+- Add a new patch documenting that `Guard::store` may temporarily drop the lock (Sashiko).
+- Import `kernel::fmt` in the `StoreError` `Debug` implementation (Tamir).
+- Add the `__rust_helper` attribute to the new C helpers (Sashiko).
+- Add `#[inline]` to small forwarding functions in the xarray and sheaf abstractions (Sashiko).
+- Fix the SAFETY comment in `OccupiedEntry::insert` (Sashiko).
+- Fix the `KMemCacheInit::init` documentation (Sashiko).
+- Update the `Guard::load` simplification commit message to note it establishes the untyped pointer style for the rest of the series (Tamir).
+- Remove a stray blank line in `Guard::get_mut` (Tamir).
+- Expand the entry API commit message to describe and motivate the added API surface (Tamir).
+- Collect Daniel's Reviewed-by tags. The tag for the `XArrayState` patch is dropped due to substantial rework of the patch.
+- Link to v4: https://msgid.link/20260604-xarray-entry-send-v4-0-965f6028790e@kernel.org
+
+Changes in v4:
+- Rebase on v7.1-rc2.
+- Drop `contains_index` patch (Tamir).
+- Use `kernel::fmt::*` rather than `core::fmt::*` (Tamir).
+- Add `into_guard` to `VacantEntry` and `OccupiedEntry` for releasing the entry borrow while keeping the lock guard (Alice).
+- Refactor `XArrayState` over a new `GuardRef` trait to support both `&Guard` and `&mut Guard` borrows.
+- Improve the `XArrayState` type invariant and update SAFETY comments.
+- Document the `(size_t)XAS_RESTART` cast in `bindings_helper.h` (Tamir).
+- Use GFP_ATOMIC when allocating under spinlock in the examples.
+- Link to v3: https://msgid.link/20260209-xarray-entry-send-v3-0-f777c65b8ae2@kernel.org
+
+Changes in v3:
+- Fix a misconception about sheaf availability under `CONFIG_SLUB_TINY` and `CONFIG_SLUB_DEBUG`.
+- Add missing patch to enable sheaf support in xarray kmem_cache.
+- Update commit messages for last 3 patches.
+- Link to v2: https://msgid.link/20260206-xarray-entry-send-v2-0-91c41673fd30@kernel.org
+
+Changes in v2:
+- Rebase on v6.19-rc8.
+- Update the cover letter.
+- Implement preloading with sheaves.
+- Investigate generating RUST_CONST_HELPER_XAS_RESTART as pointer -> Not possible.
+- Correct wording of commit message for patch "rust: xarray: use `xas_load` instead of `xa_load` in `Guard::load`".
+- Correct wording of commit message for patch "rust: xarray: add `find_next` and `find_next_mut`".
+- Remove last patch (lockdep static key fix) from series, to be sent separately.
+- Expand note on why store to occupied slot cannot fail.
+- Change signature of `OccupiedEntry::swap` to match core::mem::swap.
+- Move // NOTEs about storing NULL closer to relevant checks.
+- Move `insert_internal` to `XArrayState`.
+- Share logic between `find_next` and `find_next_entry`.
+- Rename `XArray::get_entry` to `XArray::entry`.
+- Make `load_next` a method on `XArrayState`.
+- Move load logic to `XArrayState`.
+- Use `PhantomData` to capture lifetime of `Guard` for `XArrayState`.
+- Link to v1: https://lore.kernel.org/r/20251203-xarray-entry-send-v1-0-9e5ffd5e3cf0@kernel.org
+
+---
+Andreas Hindborg (9):
+      xarray: move xa_zero_to_null() to the header
+      rust: xarray: add `XArrayState`
+      rust: xarray: simplify `Guard::load`
+      rust: xarray: add `find_next` and `find_next_mut`
+      rust: xarray: add entry API
+      rust: alloc: add abstractions for allocating from a `sheaf`
+      rust: alloc: sheaf: allow use of C initialized static caches
+      rust: xarray: add preload API
+      rust: xarray: document `Guard` lock drop semantics
+
+ MAINTAINERS                     |    1 +
+ include/linux/xarray.h          |   19 +
+ lib/radix-tree.c                |    1 +
+ lib/radix-tree.h                |    2 -
+ lib/xarray.c                    |    5 -
+ mm/slub.c                       |    4 +
+ rust/bindings/bindings_helper.h |    9 +
+ rust/helpers/slab.c             |    7 +
+ rust/helpers/xarray.c           |   10 +
+ rust/kernel/alloc.rs            |    1 +
+ rust/kernel/alloc/sheaf.rs      | 1266 +++++++++++++++++++++++++++++++++++++++
+ rust/kernel/xarray.rs           |  691 ++++++++++++++++++++-
+ rust/kernel/xarray/entry.rs     |  446 ++++++++++++++
+ 13 files changed, 2436 insertions(+), 26 deletions(-)
+---
+base-commit: fe0612239662b50da2fb7b95409be1f3aa7a2f1f
+base-tree: https://github.com/Rust-for-Linux/linux.git xarray-next
+change-id: 20251203-xarray-entry-send-00230f0744e6
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
+
