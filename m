@@ -1,64 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795224;
-	b=mr7A+3jX0d2y+NeFHJILzZTm3wxO+0Zo7S6Wq0YCIwijrYBlz5wQSxWUpCYf5ArYBzlD
-	 BBJ0BWX0dWqoh0D6LGuxeWV0fHfSvVTV5SSUByJh9U2S6jnHPZKwwO/Qz5DXl+LNKjQMm
-	 oWpV+4UUknSJyGll5soSwZNtGoY/z7X6+ZwErkFGEM0Zv2OMJ7Gkkoih2pw0o9HYXENgx
-	 MSVXVZjlPtx/tS7Iy1ll9Q3RGCuL3GML/R8jlkzQxPaqbMurhfsOO3JzA6yPddUwuTZwB
-	 DzHcsgSL8Jx+uNRAQCCgsYfvTSrr/ukqZamIVbiGmDj3koE12OtR+Eg+RpI+EkjYK9A==
+	t=1797795458;
+	b=FAfW5qAky1KtvKE4RQVboo3E0bm/3HYSzDlnqPYTKv25qaRtdwJ7MGzYbOpr8nUdUnk/
+	 dB5Uy5D+52nJkc2rhzBCE4ZLtnSic/kgYTNDnopn9nib7iDBAj64voltXsQtXtu+/Wu9s
+	 FLa7nAjzRwOK9pBKoZ4HI8JpG+VQ1n8AiJaucyY0V2wCjJSctiFWF3SVEvnsqIhtlVMI1
+	 bZyH4+GDmTj92tjbDrxOnMqhspmHyow5W04VBWNtXNibTNkyUX/doZAx9YebvJV/HIID2
+	 4AHMnwHGikqbuHHsJMlM8rG1IrWyKYxJCCAUjXItD4l4ahLMGTL1bI5OxUMVNHzSG5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795224;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=STQEDFikPonvUacMScNGMlLnegN/uSk9uFMtrN5XvQI=;
-	b=rdtVco5dQq3tTlVIQ3TlM/4zBHL+D6mWdhG8YKHtPvBnxUDFFwL8wIKmubSFD1hJP7qT
-	 4klwnCPw/uOGyPQIYoSzDyok+Wumr7IOr72oDh2Pwfd5Kgakd1eQF2u7MmRQMUBo/U/wk
-	 0i4gq5zED9YROPuWjWfW78rUzhtTZjevfCXOFvfQJii8OCbtL/uYTaRFkGEM0BP+y9ddb
-	 2DaydJxkC3FNvUm1Ksh3L15EmUYlLY0fUe7ZBIoO1hvo3WGmCIukS/OOe3z0TK3Pe309Y
-	 al2c40Aq3Aulp7DUdVVlKGvs9ji5+5Irmr75PAhQ+ETYTz17a/uO5hFe+ta+zt8o8Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795458;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CvWtG0MPkDdEnFs1gzb6yYrQTe6rf2+M+iPLrP3l6lM=;
+	b=R/Q9wXo7F6PoBKL0c2WwTpPq3xDsQofZViBIBy4nxqADCkU62zVZmvlO7yJ5x+yOfxg+
+	 l7sJDFiQEYyo9GIrTWik7fLpZUbVOnwv6k7zP8+MyzuUkPiDCq3APokDXzaees2O/k2t7
+	 ALHdlTWgBRWBHXtnXoLlMy9J7pp6qih9V6cx/65DTPieQPVc5DTcDx/CiLgIkBraNjOTs
+	 UsQDBVEknRruUC1f7Mvujxoc8gWY/QW3D4/RXdG77UuUTJbJxnJuDQmdnzGq/S4oXNjS6
+	 royAWnLXuB9lcZgFKkD9zXpOj1Bo6HbLj+SgtS8norqfC9GmBwxRf3Uv2pHnkBZJELw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igz765qg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFLYcjEl;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E2D606A31A;
-	Sun, 20 Dec 2026 19:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AE5606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8AE5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igz765qg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7791F000D9;
-	Sun, 20 Dec 2026 19:33:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797795224;
-	bh=STQEDFikPonvUacMScNGMlLnegN/uSk9uFMtrN5XvQI=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=igz765qgx5ZJzp6L0ePPK31VjuOOMbxD5IXVmfCsQs1lWnscj+LumothRXRZH7taw
-	 s3ZUHET0Krh1KgclOwsSdM0o50Q4YmM0kuLIUtObkWW4ylTg+QBUL89Kok8zQWpm1X
-	 qwxD36McVSltYApovEtTtaMSgV0LscK64HnYNWdEp2B4naWkk5YQFGddk2WTpL6FZL
-	 jIRDP9adqLVG9H6tgnOv35SvKMcZqWsE6uJ5pDi5e9xn2NUwN3xY7DdjVqaiBwn1hl
-	 WIa2A656M6CIyfb2vxuLQWPakJReFTLSbVbak0O4Ecr9VR54C/3tRd0jwK0RVjqbT2
-	 brzyLQuCEkTgQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32CB03AA9A8E;
-	Sun, 20 Dec 2026 19:33:44 +0000 (UTC)
-Subject: Re: [GIT PULL] Yet more KVM changes for Linux 7.4 (or 7.5?)
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261219181712.588911-1-pbonzini@redhat.com>
-References: <20261219181712.588911-1-pbonzini@redhat.com>
-X-PR-Tracked-List-Id: <kvm.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261219181712.588911-1-pbonzini@redhat.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/virt/kvm/kvm.git tags/for-linus
-X-PR-Tracked-Commit-Id: ea0a7cfb015be119b1ba9cf47ce30ca2509bbeb6
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 4d1b0bfbc07e76df05cafc0b4b6480a8051a0024
-Message-Id: <179779522289.2919447.1412817920369942727.pr-tracker-bot@kernel.org>
-Date: Sun, 20 Dec 2026 19:33:42 +0000
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: torvalds@linux-foundation.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFLYcjEl
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-679a0b1c35eso1548198d50.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:37:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797795457; x=1798400257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CvWtG0MPkDdEnFs1gzb6yYrQTe6rf2+M+iPLrP3l6lM=;
+        b=LFLYcjElXJedqwPIR0GTwcKBWlVKpi/XeoGWlDDJ2cL6dcxO+/mF+sYJ7GOKbN+qqx
+         tG5q0Sod7m/rnAW+9YbotzOYLShzW59KokmolGC5yxp28gOdMfWH0u/IVax07TVp3fJz
+         ehoF9xFbQ4A8/j4FrfMZ+Z5ipiwq5UvP1bSxZkrwP+5lir8bWyEdaDBbtroZ9wqjMviU
+         iY3pwVZzoU7dBQue5I9VaYzau1Fsen9Npd9fGi/NWNuhC1tlU9QtKhfdk8234cc7y8fc
+         rXDKLvHz/tKT7XSJJLWqVRHcHR+46Bg+RPQx++BamipF4anpOzwLdFedFcSAGfL6xPiV
+         6cjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797795457; x=1798400257;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CvWtG0MPkDdEnFs1gzb6yYrQTe6rf2+M+iPLrP3l6lM=;
+        b=hprjM49Pr0orDo+ZdsoGnBNA7KKg9pEFUwFeZxili9AeodSte4G5sA7DUSMtZ3XUSu
+         ajubCSJuj79ushrbqHs4mvRAgOPzi6B4k62/I9mntcqjWbxuAysd/tJqCjgKFblW8kgi
+         d/kcQJ7Zj2XFrwKrgxluC6tKiL27V3jKYCQ1rIIbv5ppyYuKblnDOuhDz4lZ8fzvdwOn
+         2p/3/U8qIYzr26IU4XNOG93rQKbwct1iY6dKR/6mwotWM9reMy+8ZM6kQqvoDAyXN+34
+         LDSqCuzxz+AQeHzpEtEPD/kxN6jcxQtCgsFwX5dtsLmk604mXYVoS6jVfvCsyC3tvsSX
+         D1kQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5AzBM5Nfk3rH0CMO909k8yfOO2uWWzBSfMUtpSm/nIqRT3vxPOoshwKhKatqMIO4lzSSIjkvKS6oWSPg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqBGhZwJjRWE0dL3pRdyYBHVSEq+nsPUk8ixj8tkq6fpvE6qNw
+	T2CcZzFkGkS8WPjdrSHrvV7zRwz+LAoyrUY5CAnhKyztij1Et0915XUFWUnARJB5QHMP
+X-Gm-Gg: AZFdTZdBo+h2v4HKAKvdBuXOTLzXGwDCga7U0XlDSWz555ueJHKlY9wzRsB0iRBC2la
+	b7K857iAghiu2CSDvJhXBhSU+zeryXcyZA7YutYjVGwl3niBXYs/WzugeTtZxPU+xbn2pZd6RAS
+	5O8HA7tO9HDpmFAqs1S72ppK053jEIhXdgSqVgQniFUR6MmZY2HYMFh6FuyfoMGFUqGJrbgcu+j
+	vT6023SIGzpnefZhFlZt650KgxF0DvOI1nLdEjaEMZKO3ztNlpCWvcXb02gNYiThNY5/SGXqYLQ
+	1KROAJ+AwyTTle4/SPxs8v+0SwQWxVswxCf9y0bQavR6dhO6YqQ3g2Tmkephl+s5dHWKTRugfkD
+	Wsx6OMLwr1fUMyqHlvc92pJu7tpFdxaRPPo6n1umMJ4qv+RnPVVVEriZ3Vtvsru8nrxtG0ZPsTt
+	uwpUdZfmYXOLcNrJl89tVx8sAtDKDqkb/GPnY7Ubz2MT21Hjk8lFAtUN7M8PxDLX5zeM1S32h1/
+	6w+bG/ENc7BTB0QE6QeupOtHRZjNFaxoR0WKz4BHymhv/nZRrOJ+hjRERC5rRqcSt1Jbokyc4gV
+	FHJHQRPIqaI3oGekKr0HkT2xlrtZj/mcu/iYDQRVm1Um45ZTrgsS//lm/BlHRko1EPjPm/ip+VY
+	uoigpyckDTsccu14q5w==
+X-Received: by 2002:a05:690e:b85:b0:681:fae8:c93d with SMTP id 956f58d0204a3-681fae8cb0amr25097d50.117.1797795457024;
+        Sun, 20 Dec 2026 11:37:37 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 11:37:36 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: sj@kernel.org,
+	akpm@linux-foundation.org,
+	dave@stgolabs.net
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org,
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Subject: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Sun, 20 Dec 2026 11:37:24 -0800
+Message-ID: <20261220193733.65292-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
+References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +113,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Sat, 19 Dec 2026 19:17:12 +0100:
+This RFC lets DAMON consume hardware-sampled physical memory
+accesses. Samples enter DAMON's report queue. Physical-address
+probes and DAMOS schemes can then use them.
 
-> https://git.kernel.org/pub/scm/virt/kvm/kvm.git tags/for-linus
+This remains a prototype until the ABIs are explicitly
+indicated as frozen.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/4d1b0bfbc07e76df05cafc0b4b6480a8051a0024
+Questions for review:
+- Does reports/producers/<P>/ align with milestone 2 for
+  hardware perf samplers, overflow PMUs now and Perf-AUX
+  later?
+- Should reports carry cpu/write fields for probe filtering?
+  The earlier design example [1] had per-CPU write-only
+  monitoring. producer_id gives coarse source separation, but
+  not arbitrary CPU-group or write-only queries. cpu/write
+  filtering can return as milestone 2 evolves.
+- How much naming should the kernel do for perf events?
+  Named values are limited to the hardware, software and
+  raw event types, and the software page-fault events
+  (page-faults, minor-faults and major-faults).
+  This keeps DAMON from becoming another perf event-name
+  parser or duplicating aliases already provided by PMU
+  sysfs and perf tool. Everything else is numeric. That
+  includes hw_cache, the cache-event type, and its cache,
+  operation and result selectors, even though those are
+  generic perf concepts. It also includes raw and
+  extended/device PMU config values, whose encodings are
+  device-specific.
+  Is this partial kernel mapping the right direction, or
+  should damo maintain the name-to-encoding mapping in
+  userspace and write numeric values to the kernel?
 
-Thank you!
+Changes from v5 [3]:
+- Add usage.rst documentation. Use human-readable type/config
+  values for the supported generic names, rename
+  sample_period to sample_period_events, and drop
+  sample_phys_addr.
+- Drop write-only report size/cpu/tid/is_write fields.
+  Matching uses range, type, producer and time.
+- Fix recursive cpus_read_lock nesting, hybrid/subset PMU
+  arming, extended-type PMU filter bypass and software-event
+  forwarding. Retain the report slot publication fix from
+  v5 patch 1/6 as patch 1/9 of this RFC, and add safe queue
+  initialization publication and zero-size handling.
+- Use one value per stats file and correct locking claims to
+  match the code.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Companion patches, posted separately:
+- node eligibility core filters v2
+  https://lore.kernel.org/damon/20261220193706.65209-1-ravis.opensrc@gmail.com/
+- damos_quota_goal tracepoint v3
+  https://lore.kernel.org/damon/20261220193709.65224-1-ravis.opensrc@gmail.com/
+- report queue helpers/tests v3
+  https://lore.kernel.org/damon/20261220193713.65239-1-ravis.opensrc@gmail.com/
+
+The report queue helpers/tests series should be applied
+first. This RFC is based on it and extends its explicit-queue
+helpers with producer matching, so the two series do not
+duplicate the queue factoring.
+
+Reference configuration, software minor-faults, on a fresh
+setup. This needs CONFIG_DAMON_PERF_SOURCE and perf
+permission for per-CPU kernel sampling. A CPU rejecting
+the event with a skip error (-ENOENT, -ENODEV, -EINVAL
+or -EOPNOTSUPP) is skipped, so coverage can be partial;
+any other error aborts arming. Arming succeeds only if at
+least one CPU accepts the event; otherwise it fails with
+the rejection error. cpus_armed counts attached armed
+events:
+  echo 1 > /sys/kernel/mm/damon/admin/reports/producers/nr_producers
+  echo hw_sample > /sys/kernel/mm/damon/admin/reports/producers/0/report_type
+  echo software > /sys/kernel/mm/damon/admin/reports/producers/0/perf_event/type
+  echo minor-faults > /sys/kernel/mm/damon/admin/reports/producers/0/perf_event/config
+  echo 1009 > /sys/kernel/mm/damon/admin/reports/producers/0/perf_event/sample_period_events
+  echo on > /sys/kernel/mm/damon/admin/reports/producers/0/producer_state
+
+For report_made probes, setting filter_producer_id to
+zero matches reports from all producers of the selected
+report type. Setting it to a specific producer_id matches
+only that producer. Two matching, allow filters in one
+probe match reports from either producer; separate probes
+match their producers independently.
+
+Verification was done in a QEMU x86_64 guest on the
+combined RFC and companion-patch tree. Hot pages moved
+directionally with each target change using
+node_eligible_mem_bp with the perf-based hotness source.
+Isolation and E2E checks passed, with no ring drops. The
+test harness is in the damon-perf-sources repo [2].
+
+Automatic-tiering references will follow once the interface
+shape is frozen.
+
+Earlier versions: v4 [4], whose cover records the changes
+from v3.
+
+[1] https://lore.kernel.org/damon/20261017195747.89961-1-sj@kernel.org/
+[2] https://github.com/ravis-opensrc/damon-perf-sources
+[3] https://lore.kernel.org/damon/20261217210002.42911-1-ravis.opensrc@gmail.com/
+[4] https://lore.kernel.org/linux-mm/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
+
+Ravi Jonnalagadda (9):
+  mm/damon/core: publish report queue slot before advancing tail
+  mm/damon: add hardware-sampled memory access reports
+  perf/core: add a kernel counter for physical address sampling
+  mm/damon: add perf physical address sample producer
+  mm/damon/sysfs: add monotonic producer_id to report producers
+  mm/damon/sysfs: add report_made filter_producer_id
+  mm/damon/sysfs: expose perf_event config and stats under producers
+  mm/damon/sysfs: arm and disarm hw_sample perf producers
+  Docs/mm/damon: describe perf sampling in the usage guide
+
+ .../ABI/testing/sysfs-kernel-mm-damon         | 234 ++++++-
+ Documentation/admin-guide/mm/damon/usage.rst  | 259 ++++++-
+ Documentation/mm/damon/design.rst             |   9 +-
+ include/linux/damon.h                         | 122 +++-
+ include/linux/perf_event.h                    |   4 +
+ kernel/events/core.c                          | 171 ++++-
+ mm/damon/Kconfig                              |  21 +
+ mm/damon/Makefile                             |   1 +
+ mm/damon/core.c                               | 118 ++--
+ mm/damon/paddr.c                              |  47 +-
+ mm/damon/perf_producer.c                      | 657 ++++++++++++++++++
+ mm/damon/perf_producer.h                      |  50 ++
+ mm/damon/sysfs.c                              | 568 ++++++++++++++-
+ mm/damon/tests/.kunitconfig                   |   5 +
+ mm/damon/tests/core-kunit.h                   |  63 +-
+ mm/damon/tests/paddr-kunit.h                  |  27 +
+ mm/damon/tests/perf-producer-kunit.h          | 149 ++++
+ mm/damon/tests/sysfs-kunit.h                  | 281 ++++++++
+ mm/damon/vaddr.c                              |   8 +-
+ 19 files changed, 2675 insertions(+), 119 deletions(-)
+ create mode 100644 mm/damon/perf_producer.c
+ create mode 100644 mm/damon/perf_producer.h
+ create mode 100644 mm/damon/tests/perf-producer-kunit.h
+
