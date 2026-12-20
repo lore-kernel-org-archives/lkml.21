@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797782291;
-	b=Rq4WCWK+S8bHr5/RpcpUNoMGm9xWFNWJedAqAF8fwPUNBDI8M3rp/cGCBz33DztpCP02
-	 WphdHrKWlmmERZnQgDMlz5dciJbBmnbcyBCjE36LFwbrULwG4L8sN+in3608lXbKMe9F2
-	 ADo4DBuEwgHc2KljrV4wU0VZsuCfooqGrw9tlTBwGiI/VC8EzjVZOcFMnPz92U1KbrthY
-	 9TiRwYCouJiJSckbXuLPlVnxV+iKVfX6KvqIonQCvRM86LKcF0mOZPTFowYAJE/D6PTmk
-	 u5Kq4I66bpYQyMxi7QC8h40iCBpUl1uzvLPv8SkY3BZ2r3na+h0eCD/3uc4lpduCBQg==
+	b=KyLRQiOaF+AIMQfsMoP4JndhBQVzUVaO5xKKFHXiZmVID/Tw8lmlfsNUiJ+wfTQ7Kiwf
+	 4QDzCNcLWLeD/eU0yr9xifz1wfJHk1ziXTojAQnRhro/QyVSgVX+//lL8hmHiX95wxUPX
+	 qCHpAhjsCR5tElqHcxDJFHzZhsdvqP24hcgkJTU0COMosc9tKpzmtTvsx7n+nQIxVp5Nc
+	 egFIKgnhNKZ8pkf2M8XNBYYFwM0uE6eAbxk5UJEJgLPpU5pZxx97SSGTHn9HlPqMuJXtW
+	 XkLO2wqqgr3rMzGY1jfGNSt7h4rg46aQ2Hl6EQU31eg21ra4vfVEgmDKQBW8brv6h3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797782291;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vlsf8Tw3Z3bDNXp3nFJ7n3M0/6AerTgMlfXGVhFagpU=;
-	b=cek0CrTVi5O8TPFE9cXWBzrIwwYOSTH/+2dKqr/ToiebMSjVzktGkWHRD1KyxetpcMTx
-	 +oz4UDO/Y+JaMrwDDbr7tY7R3Olo/5tVU+Gbrh+kQRm5W+CXmjrsWhGyofDWrOttLXLke
-	 IQuHnCWDPWyZqSEOFSFNp8h+SWldaxoPLXrvRNmjR8wq8nCku++viSc0RFF+WIj7HL7W6
-	 mwl9AZcV4QFB7yv/U+bRWe3b0z4OWkVZDjP7ES0R83m9W5Z7pQqe17lMPRCMYH42Prsvw
-	 glUvng3DFHM945ZUKTwcPOzklP+VvfVdHGL/NhQ2ZKHIDI04TAwkbCLhX9JdL8Cbpxg==
+	bh=CRodYml3hPeC94kXj3reP3qSfo5Af5GJSs5R6+H/BXM=;
+	b=zWdj3XIZh8dVXEE6r8Z+PJ3m6QWJiPxc1UkyVrsttfTrz6p9T85rc19Xq9Z9cHMBWPsf
+	 0+JmsuwT+sYgBCcYBWZmlw5S3bSeNoqL5w3DcuaRJZFR0FDfqOVDcAH8tmXyN9CM0Qr4/
+	 lWtyS7jaN/g1fsc48rRFcekMe4HC4IQkia+7nUiQCufzPbBLuW+Che5a0NF+UsTVL2Eh6
+	 SWv6s3jemuZaZuMyCJBAVHLfPeNl/ILIz0SiXy8ss5NG3jLhiFHotEleIEHL9ILe8fTuU
+	 ZsE3lKkaMAoElhcnLTITUmrQtciQpP/eQFDLgbZeIVVifZfRYepatTUQ4Sx2sKrlPtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncZMFida;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQvJ8EF2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E277606A31A;
-	Sun, 20 Dec 2026 15:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A475F606A337;
+	Sun, 20 Dec 2026 15:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncZMFida
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212B91F008B4;
-	Sun, 20 Dec 2026 15:58:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQvJ8EF2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086C61F000D9;
+	Sun, 20 Dec 2026 15:58:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782290;
-	bh=vlsf8Tw3Z3bDNXp3nFJ7n3M0/6AerTgMlfXGVhFagpU=;
+	s=k20260515; t=1797782291;
+	bh=CRodYml3hPeC94kXj3reP3qSfo5Af5GJSs5R6+H/BXM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ncZMFidaZ3n1R5l7vSdLGdXUjHE/mfTJ8Et8W8JzOGSXOyAylCxm4xYVKunTXiT/i
-	 djgMR7al/S/zLb2h4SdDNAjVmkt4PY22hjnEvKkmTZZRpyglKDwS4eJUujxcETIMGw
-	 IJL3DuFkDJPWnwFFPjFGp3ePxEs0rZPM21oNk2omnNNYERW8WJQqoflPD2v9iV8Qbv
-	 xjxAtoQbDbB/RNQRR5lYXmnVjjs7tWKT/b+fp2SOx8lhqLxv8+qqTsh3+MR5LPc4eK
-	 9LGtUCEp7vjfNQCZitXWwFIWsg69IIjrbixh1QrDhjYlUzd4kcm3G3Bpd1bcQiWebt
-	 lC3lX177kAdyw==
-Date: Sun, 20 Dec 2026 15:58:00 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 18/21] iio: adc: ad4170-4: Allow voltage bias on all
- nine analog inputs
-Message-ID: <20261220155800.338e1d9d@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-18-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-18-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	b=OQvJ8EF2ZFTN2g9hcQGqF4omOfO/kMav9pcf6ACLRbuS88HF8XwYcZChHhrx9F/Y8
+	 NlZN6px9HLC+Xt9Scs7hzQMW0I8VwHrehXgkS+BFjGscD/UqxOpKqH03yClL0C8nqz
+	 4ygQiIfPoq7uRgbo7ABr0XHRKDiS5JUnuUEjRMjvhfrWHe1z/du+9+O4rr0VAx6ohA
+	 ofSicogcGuSqyxrLgGWjQakSjaLzyQyqdovdoY9o+pZBo4+eSB2Ytm6uLzVO+6ScNV
+	 yNNL9MMn5cnBcT84SzWybtIyOrYKats/cf06ymPnYVF1dC8zktFrmG+Bcib3hevuhO
+	 tgFNOs0as8KgA==
+Date: Sun, 20 Dec 2026 07:58:10 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Cc: dormancygrace@gmail.com, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ Joris Vaisvila <joey@tinyisr.com>, Felix Fietkau <nbd@nbd.name>, Daniel
+ Golle <daniel@makrotopia.org>, Ahmed Naseef <naseefkm@gmail.com>
+Subject: Re: [PATCH net-next v7] net: phy: mediatek: support the MT7620
+ embedded PHYs
+Message-ID: <20261220075810.6a44138b@kernel.org>
+In-Reply-To: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
+References: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,53 +69,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 16:10:38 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+On Fri, 18 Dec 2026 16:21:26 +0000 Gleb Pesin via B4 Relay wrote:
+> The five Fast Ethernet PHYs in MT7620 share analog registers at
+> PHY address 1. Several tuning values differ between the MT7620A
+> and MT7620N packages. Select them using the Ralink SoC bus ID.
 
-> The four-input parts expose AIN0 through AIN8, and the binding allows
-> nine adi,vbias-pins entries. The driver uses the highest pin number
-> as the array length and count limit, so probe rejects a list that
-> applies bias to all nine pins.
-> 
-> Size the array by the number of analog pins and use its size to check
-> the property count.
-> 
-> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Should have been before the dt-binding patch with all the other fixes.
-
-Ah well, applied to the testing branch of iio.git
-
-I'm not yet sure if we are ready to merge the binding as not
-read the rest of the thread yet!
-
-Jonathan
-
-> ---
->  drivers/iio/adc/ad4170-4.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-> index aea4e74b9e53..7c4a0c40fb61 100644
-> --- a/drivers/iio/adc/ad4170-4.c
-> +++ b/drivers/iio/adc/ad4170-4.c
-> @@ -2515,7 +2515,7 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
->  
->  static int ad4170_parse_firmware(struct iio_dev *indio_dev)
->  {
-> -	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
-> +	unsigned int vbias_pins[AD4170_NUM_ANALOG_PINS];
->  	struct ad4170_state *st = iio_priv(indio_dev);
->  	unsigned int num_vbias_pins, vbias_mask = 0;
->  	struct device *dev = &st->spi->dev;
-> @@ -2554,7 +2554,7 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
->  
->  	ret = device_property_count_u32(dev, "adi,vbias-pins");
->  	if (ret > 0) {
-> -		if (ret > AD4170_MAX_ANALOG_PINS)
-> +		if (ret > ARRAY_SIZE(vbias_pins))
->  			return dev_err_probe(dev, -EINVAL,
->  					     "Too many vbias pins %u\n", ret);
->  
-> 
-
+The sashiko review comment looks new, don't have time to investigate
+so please repost in 2 weeks (after net-next reopens again)
+-- 
+pw-bot: cr
