@@ -1,98 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797752644;
-	b=mq7cjuy3nyQaLd6Rg1b/+3iuxq94lqJeQAK/TCNFzGUd8DRSpYfz2xWxu6I7Y8oVKn35
-	 RQFqcNvYAI6JI6eKpb6H0Svd1Sd9D8eC1ghE+HsUriCO3NAvWNjd4TOKjLxsSp+utnAdo
-	 3JIQATC94ORKJpHatXbvXvUDcNBFG4xxpt+oIh53m+I8P+hsoAdQawQgMSL28Y5nZdYDy
-	 KXci7vyDkoWHjaSGrdvfHEHDIL65kr+sYeInvgkAtTZybQRrBMIGY86VNy7OU7k/CQYGq
-	 YehDjgswDAsZ1VlV+k+Kp4mVfNA2cGMKIiSMlbmxWqzEEcyYVz9KJUQ5L5yOUqakTOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797752644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-	b=IhsO5t5YsF+58R33MKllp8KdEoeFBBcTUBkQpdG09Llnl884ngPv6oaXNnDOvd7Zfk/i
-	 F7k8/hyjbydtyIfiNVy/kwZmc6tjBYnIt8ftgTvHrvvDC9phw2a2itSzb7nISmNwvawDN
-	 52bc9RGz3lbkHUJnL5ptASWbh4qBq4bQ69Rc7CE+/mPTZn4CtFa741EXMqrsyS1yBGkgY
-	 Z7ynGqmtL/+5viGFOpiVjwVrOZVrRTbXN+0/GJVsQNn8ck/3tm0+AdIo95O0CZuTVGWyq
-	 kUyfBOryUGAXqJT+mIQ8W+6JXdWY3nj/l/RoIzUmu5qqEsb7eySfPRMUOTqaiDUtYoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG6ZzvrS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797752811;
+	b=uAVR1PXp2C+wT4bBMDLjpz6SI70JQvALU6qkCeXj61FMzoTyOX9ip4LB2yPN9JoIg412
+	 8DSeJdcpBjxXx0dSLAmkeQqRMhYE+39M5ZyJpcYQA3sI1G04X1oKfGS8iHKBXflXOga1F
+	 RAgoDjm1d3eZKCw+yAzc7+EDL6L0ynOC2GqogUcfsYlo8AEJ64TUr5LuEDinCsjxDO/s7
+	 pJ0DdHzrTpNYvq6xMNAtvojuU6xG8lmAIrRVdouM4+UsLpmB9GEZrVRTXkcdiZei/dGtx
+	 xVbelxZEUuoCfRigG5/YmUUYbeJGQJkHeNn2pT0hkC0FrHngAUjtyng3dGFdKyBZVJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797752811;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=T5w+t/hblU2cq4r+sCecNoVm8vdYpAc5f16A87rlCvE=;
+	b=l01xrFQubS8AZvsaykUEoXQSmz6vrAY/LqodAwpUjVfWDFpAW8DKULK080DPkrBo2MiK
+	 l2hPmZnS4iwCttokHHTVgbMC1TiE6YXVZMDrC4QwvO0Wfolc1acovKtUbezubENeBXmx9
+	 w1aSW3lEQVEZ7RaOZQwUCdXRYeZp2Z3Kai/jx4r0s7nmE3Kp/Ab524n1ZtA8+lby64ssy
+	 DMrNQ4Ctg8VKqSEcaDr7xfrS07wI0Ys4ZDbvTVphcuW9gV3BJ2HAIfo8lh3PNm5pj42eN
+	 Ib80Nos9kewL/uv7uyugglPVwOMfBLBweOnfNXL9O0lb8sX5c4Qj3YFZ0PQt69zxuzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f76JSN/L";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79601606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 07:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79601606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0978606A31A;
+	Sun, 20 Dec 2026 07:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG6ZzvrS
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-563a0462094so1814278b6e.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:44:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797752643; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JJ16yhmIaN7mvJJg8T4AYQmUWFvEK/6lXl2hkC2Xg7U1SUDAbxyQF3Aas/8HxvT7UP
-         i/IVVzUASSuMdJi6dxTnp0iQI1Z4bWMHC+WUjUYarHfrjSArzxhoOAcc07QvQucULiF2
-         3KRq/3xzDuKVmqEn5rUblIDAtfRUBsbxKEyoiGgsPHpXJHIqUkbbY5ukfqBwvavU/WJt
-         YChNULr9/6RxlUAk0fYyhipCfOlP6ZDxiLgn0q1UIIApsjdBYnEqkdICabx2xEq61Q+i
-         qF0bYZDVreMLqu5dWVBcIudHHA9oXnCQoRv2Otq6CUsKMZRZqbU55itgydvi7U5fYuSV
-         KtxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-        fh=4OmsQAE0JALA6DuybCNCfkSJieob+lOV//ewMU0hgdk=;
-        b=R0Ewv0wt6axrjSfHxlK6PqrOMlj9ohkHjIg26IrFeBZ8zFz7bmzSLhELuyZU5BCpXJ
-         GnRuz7ppjsMlURY+w+tK6DRHQ/cOOJnKoe7JlnAxuNXRAoyTE5ayXQ7tSIe66Rg7U2/b
-         x7j4iPlfbtpeHCGGrmWChdBwjHon9NMkkVkqgVd3PKGwSbuRdGruAOzRcnp33q5oER+Y
-         NUI96Rqy1n2OE/mkDom7cgu7DRLcbZEAiCKEPA43/7apqs3drHQ3mwTrWdTMgCxDhsKq
-         DDgW8X6duYyD9uozza5OtKxwr33Bd88TAOVvdNRoNwpL4E1R8PfS0nDAQUXPjsmDO9F+
-         CFLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797752643; x=1798357443; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-        b=yG6ZzvrSIhy7XwqMax/krtPUu+5fsYiRAKfHNzSCluY/t2t19EOs/HzIdAVgj5Lm42
-         Ln4cK8yw2j2UDmaTIA4VYTwTwpRfXgoXSnNY8hEcZ5jZe1O0SJ3lNN/cIu/fR3lqhzo6
-         ZRaylyBQ/9H2x5STdS3yBj6Lew3TLZvUu4rBlSuzTreZomop553QD2wkwVZurkHd8Yvn
-         cqh8zU8BOKIVLZ+SYx48Ifw7au2qpPiNxT5lm/J3JFRBWUqP0l/DgYkpLDuUZ6UV/T8V
-         c8aUWmg9iBGNyAr/l4IGag1bavXdL33tuPfrYaPjJzj611whbyppz1YK7q+3dUCodgNY
-         ZmHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797752643; x=1798357443;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AYkF1VFD/cDH9XD8BgC4juq6Y5wQEkfKBuGP4zbpfGg=;
-        b=ZD/VDvVV7n9iFN741np9WeygLkg6AwpnbmCT2pS9joc0q8ZXjjPkFme2hp+F8BscDx
-         sBuDhBHnB0pcHkPWj2f5StAs0N5BZNgzamqEXdYylZTx7Q+Sr9jJ/NB8KIlBcGE4uwaq
-         oJ3wAbrdLrFdCP4AwYfoRPsv6g2QAqCdzkstzpbVyAuqK3wgMYEpFT5Ku6RnSgAjz784
-         vZmyEAMOVoUJpTWfD2JsyH2kLJWVLBEeGkR22UDXHz6IyD6O4c7TIyMgYpRNp4gEwEKN
-         x3PpExHqwl1Gu4WW6cZm5W8ZuyI679Pqjbjx1yhY2RH7q+4DFMJJCTfKtzKK0zfX/teN
-         OSJw==
-X-Forwarded-Encrypted: i=1; AL+hErHiaG0MjdG9zfI4VMd2/v+cf8lKIjU0YEpq6Kr5KteWQaHfLQeoHXrpPFsjZ68LL7vOB6temMWtSjchRsk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESc6hIO89BPBJhYou2+nGFF1ob4OP1+Zp3ko4+QKoU9iCk+W8j
-	Ri6esZ0cZZd7L7FwxsKUBVMczIPG7gJfHMG+xk8GgnvfAk++duKNE3Ru0xRbiRlPg8djDvWN/H9
-	O3BneWK9PGSk1LUces9ZUFVZFBQXx3QBaiw==
-X-Gm-Gg: AZFdTZd+EPI7rm8lfVsCg3lm+BI24QKCoQ0sA67IDPOs+Cv1OHNMVopsM6ptBlWNf+R
-	woGzTAoU3z+xqEtOkzR9YB0yGvqz4ojyMYL4cg69oGzT3/oVWbZ0atVL8mgScHe3X/xsQZrgHw0
-	L514m42nT3W751gE4KX4hAVXzapKX49ISIRyCl7oeaQnJ4WN0yRaYsga2ruo+E8Ho/ibZGtXitO
-	8Av4dLvElPOVrlG13cM7Fqhr4iE8pIDxkPv63yWY8NdCuX4VC8AfsZFFPTy4q3M0uPQ7okS62e0
-	IfTnkrz99edNIjjah0PWALXDHneS2IOyU+c+CpRKMMGhDXkEOOoePAjg4VU//2fWHmQvbtXPI9n
-	nnu9L04FEV44EKxED6/0k9iJQwb1S5XlLK6DGc1rpDbU5vnXo2Id8XEKZeYw4airfSGjNMniFAk
-	+ELZajyd+KRvo1
-X-Received: by 2002:a05:6808:c3d8:b0:573:7a6b:f33d with SMTP id
- 5614622812f47-58542f1ea42mr3181530b6e.42.1797752643188; Sat, 19 Dec 2026
- 23:44:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f76JSN/L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3DB1F000D9;
+	Sun, 20 Dec 2026 07:46:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797752811;
+	bh=T5w+t/hblU2cq4r+sCecNoVm8vdYpAc5f16A87rlCvE=;
+	h=Date:From:To:Cc:Subject;
+	b=f76JSN/L3QjwcM9iFbAZliLeAU9chixlRpLzwyoL1lCqtB9PLe5c91cl621dUwV8m
+	 X1cRq5J/0DMaCKnCrZnucwz2h2l51o0DWhVbaKWE2URKokz0WV/Pzk/apEqfCOmeju
+	 uW4vGhhNWuCgat5zP6JiL+FPmZKm1aYvMjjU4it4763/aFMpk5CIEb1Ujbl4X+NyyF
+	 wUFRBU/4JKNk2VaGyhtlWCkoeVVGcPaQsErf1Fn+7AuJceqRLGsaqea7Cs5LX2bKK4
+	 Q99qXNnlKogk/fqZdjxXJQH+3a4uuUR3Aav/UnExoWSowzgjNnzNBwMxkf+3RGtH/F
+	 JURuzA5QYTqEg==
+Date: Sun, 20 Dec 2026 15:46:47 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: torvalds@linux-foundation.org
+Cc: bleung@chromium.org, chrome-platform@lists.linux.dev,
+	tzungbi@kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] chrome-platform updates for v7.5
+Message-ID: <ayeH5zgtg6a1qdAx@tzungbi-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,124 +55,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Giovanni Aduso <giovanni.aduso@gmail.com>
-Date: Sun, 20 Dec 2026 08:43:52 +0100
-X-Gm-Features: Aa3M54qkJbtZxTaWnYkb-CXodLwepDT3fmThVNvzzxwMax2_T3EhESMv1L4cLsU
-Message-ID: <CAJ9Dr-TxWKWQ3TtPmXQf+YodQAHh8cStUj2+BM7F9QQUNTUnvw@mail.gmail.com>
-Subject: [REGRESSION] Bay Trail N2840: reboot hangs since xhci-pci became
- built-in (25f51b76f90f)
-To: Mathias Nyman <mathias.nyman@intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ben Hutchings <ben@decadent.org.uk>, linux-usb@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mn1S7+fL+M6YzeaD"
+Content-Disposition: inline
 
-Hello,
 
-on an Intel Bay Trail machine (Celeron N2840) every reboot hangs since
-v6.12, and I bisected it to 25f51b76f90f ("xhci-pci: Make
-xhci-pci-renesas a proper modular driver"). The functional change on
-this machine is that CONFIG_USB_XHCI_PCI goes from m to y: with
-xhci-pci built as a module the reboot works, with it built-in the
-machine hangs. This is still the case on v7.4-rc7.
+--mn1S7+fL+M6YzeaD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Symptom: the system boots and runs normally. On reboot the shutdown
-sequence completes (the journal ends with "Journal stopped"), then the
-machine hangs forever and never resets; only a power cycle recovers
-it. A kexec reboot hangs as well, and reboot=pci / reboot=kbd make no
-difference. It happens on every reboot.
+Hi Linus,
 
-Hardware: mini PC, DMI "To be filled by O.E.M.", BIOS 5.6.5
-(05/06/2019), legacy BIOS boot, CPU Intel Celeron N2840 (Bay Trail-M).
-00:14.0 USB controller [0c03]: Intel Corporation Atom Processor
-Z36xxx/Z37xxx, Celeron N2000 Series USB xHCI [8086:0f35] (rev 0e)
-00:1d.0 USB controller [0c03]: Intel Corporation Atom Processor
-Z36xxx/Z37xxx Series USB EHCI [8086:0f34] (rev 0e)
-No device is attached to the xHCI root hub; a USB Wi-Fi card and a
-Genesys hub sit on the EHCI bus.
+Please pull chrome-platform updates for Linux v7.5.
 
-Distribution kernels: Ubuntu 6.8.0-147 and 6.11.0-29
-(CONFIG_USB_XHCI_PCI=m) reboot fine; Ubuntu 7.0.0-48 (=y) hangs.
-Booting it with module_blacklist=xhci_pci did not help, as expected
-for a built-in driver.
+Note that there is a trivial conflict in
+drivers/platform/chrome/cros_hps_i2c.c with:
 
-Bisection: mainline v6.11 (good) .. v6.12 (bad), with a config reduced
-via localmodconfig from the Ubuntu one; each step = boot the test
-kernel, then reboot from it. With the same .config, olddefconfig gives
-CONFIG_USB_XHCI_PCI=m on the parent f35860242548 and =y on
-25f51b76f90f: USB_XHCI_PCI has no prompt and defaults to y, while
-before the commit it was capped at m by USB_XHCI_PCI_RENESAS=m.
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
 
-A/B tests with the same reduced config, the only change being "default
-y" -> "default m" for USB_XHCI_PCI in drivers/usb/host/Kconfig:
-- v7.0, =m: 3 reboots out of 3 completed (53-61 s), xhci_pci loaded as
-a module, USB working
-- v7.4-rc7, =y: hangs on reboot
-- v7.4-rc7, =m: 3 reboots out of 3 completed (53-60 s), xhci_pci
-loaded as a module, USB working
+=66rom your tree (via linux-next[1]), as commit 2c1aa3d09aad
+("platform/chrome: cros_hps_i2c: Fix use-after-free in release() after
+unbind") switches `hps` from devm_kzalloc() to reference-counted
+kzalloc_obj(*hps).  Please keep the kzalloc_obj(*hps) version when
+resolving.
 
-So the trigger seems to be xhci-pci being built-in, not the Renesas
-code itself. My guess is the shutdown order of the xHCI and EHCI
-controllers, which share the ports on Bay Trail; there was a similar
-EHCI reboot hang on Bay Trail in 2014 (linux-usb thread "About the
-reboot hang issue with EHCI driver on the Baytrail platform"). This is
-not verified.
-
-I can test patches or boot parameters on this machine; it is a small
-production server, so tests have to wait for evenings or weekends.
-
-#regzbot introduced: 25f51b76f90f
-
-git bisect log:
-# bad: [adc218676eef25575469234709c2d87185ca223a] Linux 6.12
-# good: [98f7e32f20d28ec452afb208f9cffc08448a2652] Linux 6.11
-git bisect start 'v6.12' 'v6.11'
-# good: [de848da12f752170c2ebe114804a985314fd5a6a] Merge tag
-'drm-next-2024-09-19' of https://gitlab.freedesktop.org/drm/kernel
-git bisect good de848da12f752170c2ebe114804a985314fd5a6a
-# bad: [4965ddb166992557a25848049f1a70e56050eb7a] Merge tag
-'usb-6.12-rc1' of
-git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb
-git bisect bad 4965ddb166992557a25848049f1a70e56050eb7a
-# good: [18ba6034468e7949a9e2c2cf28e2e123b4fe7a50] Merge tag
-'nfsd-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux
-git bisect good 18ba6034468e7949a9e2c2cf28e2e123b4fe7a50
-# good: [abf2050f51fdca0fd146388f83cddd95a57a008d] Merge tag
-'media/v6.12-1' of
-git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media
-git bisect good abf2050f51fdca0fd146388f83cddd95a57a008d
-# good: [fa8380a06bd0523e51f826520aac1beb8c585521] Merge tag
-'bpf-next-6.12-struct-fd' of
-git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next
-git bisect good fa8380a06bd0523e51f826520aac1beb8c585521
-# good: [b2149f948c2d60880f94a68cc784eeefe1e78b77] Merge tag
-'rtc-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/abelloni/linux
-git bisect good b2149f948c2d60880f94a68cc784eeefe1e78b77
-# bad: [7de106b768e299400798f995bd7a50b43d4bdd6b] Merge tag
-'usb-serial-6.12-rc1' of
-ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/johan/usb-serial
-into usb-next
-git bisect bad 7de106b768e299400798f995bd7a50b43d4bdd6b
-# bad: [1d05c382ddb4e43ce251a50f308df5e42a2f6088] usb: typec: ucsi:
-Don't truncate the reads
-git bisect bad 1d05c382ddb4e43ce251a50f308df5e42a2f6088
-# good: [260126159200c2724dab14dd332f79282ff9721a] usb: gadget:
-u_audio: Use C99 syntax for array initializers
-git bisect good 260126159200c2724dab14dd332f79282ff9721a
-# bad: [c26cee817f8bd9a22bfade20f739ec2fc6f20221] usb: gadget: f_fs:
-add capability for dfu functional descriptor
-git bisect bad c26cee817f8bd9a22bfade20f739ec2fc6f20221
-# bad: [82c7a8166ccc5762e4b8f786c3ac90c379465d3e] usb: phy: mxs: keep
-USBPHY2's clk always on
-git bisect bad 82c7a8166ccc5762e4b8f786c3ac90c379465d3e
-# bad: [25f51b76f90f10f9bf2fbc05fc51cf685da7ccad] xhci-pci: Make
-xhci-pci-renesas a proper modular driver
-git bisect bad 25f51b76f90f10f9bf2fbc05fc51cf685da7ccad
-# good: [f358602425486fce2eac1a9592444c9840557754] usb: dwc3: Use
-of_property_read_variable_u32_array() to read "power"
-git bisect good f358602425486fce2eac1a9592444c9840557754
-# first bad commit: [25f51b76f90f10f9bf2fbc05fc51cf685da7ccad]
-xhci-pci: Make xhci-pci-renesas a proper modular driver
+[1] https://lore.kernel.org/all/avtZDbrv2YL6kfQR@sirena.org.uk/
 
 Thanks,
-Giovanni Aduso
+Tzung-Bi
+------
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git t=
+ags/chrome-platform-v7.5
+
+for you to fetch changes up to f7f3a34dd8db7dbb19b2373f30a8704997a22a57:
+
+  platform/chrome: of_hw_prober: Support trackpad probing on Tarkin (2026-1=
+2-12 20:37:44 +0800)
+
+----------------------------------------------------------------
+chrome-platform: Updates for v7.5
+
+* New
+
+  - cros_ec_ishtp: Emit a uevent on EC_HOST_EVENT_PANIC.
+  - of_hw_prober: Support trackpad probing on Tarkin.
+
+* Improvements
+
+  - cros_ec_proto: Retry commands on -EAGAIN, guard protocol v2
+    fallback, propagate feature probe errors, and add corresponding
+    KUnit tests.
+  - cros_ec_sensorhub:
+    - Prevent sample and FIFO timestamps from wrapping into different
+      overflow periods across suspend.
+    - Reset timestamp history on EC/AP time mismatch, ODR, or mode
+      changes, and clamp clock drift slope.
+    - Drop out-of-order sensor samples.
+  - cros_ec_typec: Enforce priority-based alternate mode selection.
+  - cros_kbd_led_backlight: Use the matched ACPI companion handle.
+
+* Fixes
+
+  - cros_ec_rpmsg:
+    - Validate response length.
+    - Record last_event_time on host events.
+  - cros_ec_proto:
+    - Reallocate din/dout buffers atomically.
+    - Reset msg->result before sending a command.
+  - cros_ec_typec:
+    - Fix ABBA lock inversion.
+    - Re-register cable when late SOP' discovery arrives.
+  - cros_ec_chardev: Set .owner in chardev_fops.
+  - cros_hps_i2c: Fix UAF in release() after driver unbinding.
+  - wilco_ec:
+    - Reject out-of-bounds property length.
+    - Fix device reference leak.
+  - cros_ec_sensorhub:
+    - Check FIFO read response length.
+    - Fix off-by-one shift index when updating timestamp history.
+  - cros_ec_lpc: Fix readmem bounds checking.
+  - cros_usbpd_notify: Check ACPI companion presence in probe().
+
+* Cleanups
+
+  - Use KUNIT_EXPECT_MEMEQ() in KUnit tests.
+
+----------------------------------------------------------------
+Andrei Kuchynski (2):
+      platform/chrome: cros_ec_typec: Enforce priority-based mode selection
+      platform/chrome: cros_ec_typec: Reorder altmode registration
+
+Aryan Sinha (1):
+      platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
+
+Bin Luo (1):
+      platform/chrome: cros_ec_typec: Unlock before typec_altmode_vdm()
+
+Chad Aldreda (1):
+      platform/chrome: cros_hps_i2c: Fix use-after-free in release() after =
+unbind
+
+Cheng Yueh (1):
+      platform/chrome: cros_ec_rpmsg: Record last_event_time on host event
+
+Daniel Balint (1):
+      platform/chrome: cros_ec: Fix alignment of ec_params_pwrmon
+
+Ian Rogers (1):
+      platform/chrome: cros_ec_chardev: Set .owner =3D THIS_MODULE in chard=
+ev_fops
+
+Jiale Yao (1):
+      platform/chrome: cros_usbpd_notify: check ACPI companion
+
+Juntao Hu (1):
+      platform/chrome: cros_ec_rpmsg: Validate response length before copyi=
+ng
+
+Maoyi Xie (2):
+      platform/chrome: wilco_ec: Reject out-of-bounds property length
+      platform/chrome: sensorhub: Check FIFO read response length
+
+Masaharu Noguchi (1):
+      platform/chrome: KUnit: Use KUNIT_EXPECT_MEMEQ()
+
+Matt DeVillier (1):
+      platform/chrome: cros_kbd_led_backlight: Use matched ACPI device hand=
+le
+
+Satyam Gupta (2):
+      platform/chrome: cros_ec_sensorhub: Unwrap sample TS relative to FIFO=
+ TS
+      platform/chrome: cros_ec_sensorhub: Reset TS filter on EC/AP time mis=
+match
+
+Scott Collyer (6):
+      platform/chrome: cros_ec_ishtp: report EC_HOST_EVENT_PANIC to userspa=
+ce
+      platform/chrome: cros_ec_sensorhub: Fix TS filter history shift index
+      platform/chrome: cros_ec_sensorhub: Clamp clock drift slope to MAX_DR=
+IFT_PPM
+      platform/chrome: cros_ec_sensorhub: Reset TS filter on ODR or mode ch=
+anges
+      platform/chrome: cros_ec_sensorhub: Increase TS_HISTORY_BORED_US to 2s
+      platform/chrome: cros_ec_sensorhub: Drop sensor samples with past tim=
+estamps
+
+Shiva kumar Martalu Gachanti (1):
+      platform/chrome: cros_ec_typec: Re-register cable on late SOP'
+
+Tzung-Bi Shih (9):
+      platform/chrome: cros_ec_proto: Reset msg->result before sending comm=
+and
+      platform/chrome: cros_ec_proto: Retry sending command on -EAGAIN
+      platform/chrome: KUnit: Add tests for retrying commands on -EAGAIN
+      platform/chrome: cros_ec_proto: Reallocate din/dout buffers atomically
+      platform/chrome: cros_ec_proto: Guard protocol v2 fallback
+      platform/chrome: KUnit: Update test cases for protocol v2
+      platform/chrome: KUnit: Add test cases for protocol fallback
+      platform/chrome: cros_ec_proto: Propagate feature probe errors
+      platform/chrome: KUnit: Add feature probe unsupported tests
+
+Wang Yang (1):
+      platform/chrome: cros_ec_lpc: Correct readmem bounds
+
+Yige Jiang (1):
+      platform/chrome: wilco_ec: Fix device reference leak on open failure
+
+ drivers/platform/chrome/chromeos_of_hw_prober.c  |   4 +
+ drivers/platform/chrome/cros_ec_chardev.c        |   1 +
+ drivers/platform/chrome/cros_ec_ishtp.c          |  43 ++-
+ drivers/platform/chrome/cros_ec_lpc.c            |   2 +-
+ drivers/platform/chrome/cros_ec_proto.c          | 167 ++++++---
+ drivers/platform/chrome/cros_ec_proto_test.c     | 433 +++++++++++++++++++=
+----
+ drivers/platform/chrome/cros_ec_rpmsg.c          |  11 +-
+ drivers/platform/chrome/cros_ec_sensorhub_ring.c | 122 +++++--
+ drivers/platform/chrome/cros_ec_typec.c          |  89 ++++-
+ drivers/platform/chrome/cros_hps_i2c.c           |  74 +++-
+ drivers/platform/chrome/cros_kbd_led_backlight.c |  30 +-
+ drivers/platform/chrome/cros_typec_altmode.c     |  27 +-
+ drivers/platform/chrome/cros_usbpd_notify.c      |   2 +
+ drivers/platform/chrome/wilco_ec/properties.c    |   2 +
+ drivers/platform/chrome/wilco_ec/telemetry.c     |   3 +-
+ include/linux/platform_data/cros_ec_commands.h   |   2 +
+ include/linux/platform_data/cros_ec_sensorhub.h  |   2 -
+ 17 files changed, 813 insertions(+), 201 deletions(-)
+
+--mn1S7+fL+M6YzeaD
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS0yQeDP3cjLyifNRUrxTEGBto89AUCayeH5AAKCRArxTEGBto8
+9KoCAQC3oXu+JU+465GoTHWlCo9fmwAsN2o6qvWM/1W9ga4SlQEA2zsJExiFkj4t
+dzoUwCGfyvp0B2+Hxxe+e55ghZ1hfA4=
+=J2CE
+-----END PGP SIGNATURE-----
+
+--mn1S7+fL+M6YzeaD--
