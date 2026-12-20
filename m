@@ -1,62 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776554;
-	b=QPnqzI1BHEuFg/lsIYtrlkOlzqXp1MDsMHsZq0fkUGFqPT1wqeLpyeXxRLYWccodO5UM
-	 3Swp4rujUCbmIC4zKJs5YWp0ouJ8mqIteF3j/Jz8Qt0O1y0ho0K2KB/GMxmQSh9Fl7jad
-	 2Yip/yfMzYFRHzkaLkOevR0CfJshegTT1BVF4NFevK2jjk+IuN22SIegnctBYc4+jggQK
-	 jN/SQUzk48rDhLQ0sEF+QaWvQqnrHSnneh3IeS0X7zgto+fJoTLX9HCNEDHhMoC7ly35T
-	 rccOYYjEWhBmrG4xC9m1H5L4wmOLsx1rGwiWLgL5uo9As2YsN8UFvJXfEkFRyctFuvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776554;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=4kGuEsMSLgK+Bo60jG4AHcTFbTo6Jg9waWisERdjI8U=;
-	b=Bml4bFJtIjhTQbHVidvetKYAp6eOX3cBNOpvKd/pgcDOq6s6d+8gALQIOnBCSxfu7dmz
-	 53fzvELgre5FOb1rS08UAzJ4+XrWR49lU2wqG2O/rmnNzRReW1yyZCxhdd7/E+7ElZaTv
-	 VRqJdlZMbDSuZOHpLF6qIDFVXjJD9yfPDkzhgY0bD0hwSrqSY20FgSwR6VyZSDUXMOjbM
-	 GkECeKmBk7Rr0983/0I0d8SU8MZ7T2rswD3BkeTbyPfJ3+8TrHtGqRLal0LQF04g8RhIy
-	 F1C7+DDJ0riamKEXM06zEALmemX2asNpraK3JWiZqC3QcClivOrAdtChObWi8yFDjqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=USX9b0GX;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797776610;
+	b=PpGwDGZBmT2rXc3bBp+eYgyVfg3XzcFgnNh/JJwu9HGlM74ekHqgiauMWcHN1vTg6RJ+
+	 DZ6GlZ7tdNbiZnaCHOGOxwUwn2G1FkI4krezfO5Q9bCWtw47IKChBjoVqE77d8wLUsyH+
+	 /CrLIxkFyR7lL1Oecuog0f5NjeQOhvGPn1DsV+r/6HS3RiYmaDf7aKUeQ2l5wg1jVwsFM
+	 PkcqJHQ+rXFY6a8UIOIhuNAjlC065tCRj51irRe43pKM2Qq/ARo3k6ywZzoutpB8j74eS
+	 OSVeIp+0BXzs2LbAIDPR7Bgi70t1YM36mu+m/vioLnq82qy08nz7R9+msKNTgdFOb3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+	b=SYhM3b193jaI+3N0sLGoVC7rfthQxQVkrp6vbjD7UKLqJvqG+ExNMPiL/AiOgNG7Jw8G
+	 oPXoFGqkHfDrAf6lpSka3lFHMfn3T+zttX7yQdig4090tlrx3OVPhRPqxycMjg5wOpuTT
+	 duYdzcYio+ZCj0TevniR8fsD2dfO6h2/Bv45AHfP5cN69ELAuGQ5PTsdymPFd3CypY1ED
+	 FpnmIVAZBC9SH5rjB+6a7lYASb+bVq7G+zllFXERtJFlwkNLUdIJOK3D6pb96yNKbx0LZ
+	 t47ioVEkvdSRxkkHr9VwIyaIWKSgwlnFbkTGiiaePXWCYsb8PW3Qhg2WRg9i16QSgGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS2A9qRo;
+	arc=fail smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A63606A33B;
-	Sun, 20 Dec 2026 14:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A63606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B28B606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B28B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=USX9b0GX
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192a91a7;
-	Sun, 20 Dec 2026 22:22:29 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Zhenyu Wang <zhenyuw.linux@gmail.com>,
-	Zhi Wang <zhi.wang.linux@gmail.com>,
-	Pei Zhang <pei.zhang@intel.com>,
-	Colin Xu <colin.xu@intel.com>,
-	intel-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] drm/i915/gvt: Hold gvt->sched_lock in intel_vgpu_queue_workload()
-Date: Sun, 20 Dec 2026 23:22:29 +0900
-Message-Id: <20261220142229.4193422-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS2A9qRo
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-56077e737d8so5189421cf.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:23:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797776609; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KzTwon+E05MZvbnzzug9sFLQdkVAFhcByHwj8PL1RFU6nc1BMxPU47L2S7QdVZOrv0
+         kr1R90umAAZIlHbCe8MVzqrUKMO7vtpzh5bU0OhpfFL2MeSaTpqkG7VAjv0e6Ls8i6z1
+         ofrdg/tnk948Pd/iSXNsfhjljOmiyiXhCGPut18NV8keyIyZULeB1dcOtO4Ji6A+fTBR
+         2l5HB0DsYqG7l3LEVmsrDsVH+znr6XlDhIRVr/SmZKTetWlVgarDqivMThZRN40IRs01
+         3hMEfBuau7JHs25RaX5PQm5decfveqJC06SGm6N+ubI6BL0b6C9fDVj58FQFFuB5ZATq
+         268A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+        fh=H9jJFQTM6TwqZW65hmt6H+IK5fw4oATm/ncndlckfkk=;
+        b=ak8k20klZnHFujUXoZIWs0hdsQ8ecVHGT5Sg3EenCcS1Rlj3lBkc1iaYo7AtiXK0p1
+         O7H71LpaoKtTQwi0F1iAAfbArwFfIa3ha1+fJAuPj65I9ubG5+Q9g8ONx8EqPTDH1Xnm
+         iq7QPGGbDQdQbEYQZvwZyc6Rbei3LHhn8dWcdaACeTDxBufe9Z0L35FRqbIdtMq3pTL7
+         rM+VqCjgvSGBJ+CgS6Uk9xDe6HCmz8ljQcoZdOQZNLkcC4xyVNkejEVLxCvxwBeb4VhS
+         yF6dNfCqTqx5I0l9HG2kZKnZ618dffqUnsGfl6yUyTH8vs8aD0+8Mu2eQUSX+eVjWl04
+         W8jQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797776609; x=1798381409; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+        b=tS2A9qRo2SBu0YHbarlvC2tQdOS9ECNOanJiHr1rUdQte1e7meUnfaYF+ATV7PhvlT
+         5cRq5SC7ffHVGywYTUDfDUdF3EVXJfNMvS0EypgM7ghIEP9By00gY5PDBWz05tHQLT4c
+         +WwCeS8UYu7ZX9NGs137Ok18oHZy+T5H3FGjqBtHpXDxHyM9caInFN8kS9JQdMoQkeNM
+         yrwpvZcZHCYPuamkX1fgX0qZhVkaTIpARNJ+Js91ac5n/2CTH5fILX/98fKBMLuMNvbj
+         pjAxvqn5pfRUJANJ+8GQvBGAT5rVAlw3ZiM8V4tmIBN6iGfxzjHUX4qMr8KDWAkCR0LL
+         JO/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797776609; x=1798381409;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+        b=stgLUs6u8lUuHdQ/kXx37x0joJjX+U46gwmrk2sZBrcFoRsucFNyZeOJH4nTZZKgIt
+         a4DbE97FE7gXw7HZmRfmdrtD1bQgxJPKnTT1jx+a3vbdRxNtdDQbu0O6qWYz0Gv1xPm9
+         qUR4fQ26GYPYPa14a8yZQfMGe3ePVhMUNB3m+fnRLzxJg/5ytPeOWFwtWkGO/kp97mE2
+         bW6O6LjczfPnkeNJH+FBOuzFhGMiKZXnUx40zxdyUs1w6reRg5YBgsQEjb98um4ncPRH
+         z+NEhHkExyrZn9M3BAWJGr0JAj/St/iG5n/aAZUBEhWkjEZx4WnBelL4nqGV6F2aPih9
+         fSWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrzLHuD0QByen0L6FI2pVNA0AuibYOuQ99zAaDY1wFD2agtGQaFt67skHbQnfwglqfDkOp3/1V02ZyX9g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmM8wxidohbmz7b0NT2JSp6b4a/1j/H9ng11QMPdTFA/qU/Z9L
+	LZKH8Ew1dKIJAbxJVoUl4qn9aCFDcyRLPMU33Tr1GhrI47fCu+urYvvMEdp3nx9XnZEWyTwzMFd
+	v0/3J/OLhQ2kRXjdi7XZoMIraGR9hqto=
+X-Gm-Gg: AZFdTZecRZtyHYmVftYT0YRxuxS4Uf5I0EzjI/LOdo4Ndyv28DAFq3UMgHg1vTl4DFX
+	4CUDkouw0J9cisQtqNhppgbSS8S6DmP2Gktih0D8sCYh+aGr68uV+RsPykiP2cmdyiRIorsGWYj
+	VB+QPBMvaQkLvOMxiyrADfkwCQBTzfb1n6bLT/K4aryeQz1COkuE5gvbEbitrNtkAGabCZmPBSN
+	vReryHq3CpXLi2f+Z24RtQY9gRuBhDrUgxft213HMgHaLdxj/Y3Y4leCiv2O46cZsOwOacCNa9J
+	vgu9E8SxzoKotuCQO33YRd/7kOG4L5vtQKi7dCOAf4NKsAc7A7rFsvsErQ08bf7buaF2Pj9lKf6
+	2WZaBjqCIYJtryBuS+XZl2zzz8nUISzhpvQQa3iOoLVoPzKhYri3/qq+tefFVLDIrnXK6rLO273
+	jCjDGxZFoTZmQJhhb6LKTaq7DhsICJ7if04G7rN96EfYSLnwbSYBBH9MYLOamlLgchuidqTDUfQ
+	+cooldMa7zTMPZRsNxNO+n4J4slfTUYfepMu91zma15jdXgkke10vRNGcrszqZXyaFk+Sk/ZWUN
+	OfpXD3DCw2EhE/O/ybHL
+X-Received: by 2002:a05:6214:5f12:b0:924:693d:4e50 with SMTP id
+ 6a1803df08f44-9246eb937damr76567476d6.16.1797776609259; Sun, 20 Dec 2026
+ 06:23:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,103 +107,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293d5274303a1kunm19214fa2b6913
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGhpIVk5KHkhOTEsfQhpIHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=USX9b0GXhfRLPcOYRxJBOedkG3qIyTpBYyuU0vVg2dxbru30YFJg9q6+2Gzp2KuB7qd8zF9i1NEoJB+lSdYOCst6LHusX1UQ0j0MZ2B8OQxbNPwBf3z1Rx0Utw1AXqPVH/pQ5R1hZNknvTSOcyhrCCX3RvQPc1Es4NOGwjJcFfs=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=4kGuEsMSLgK+Bo60jG4AHcTFbTo6Jg9waWisERdjI8U=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261217031405.39730-1-lucasadramalho@gmail.com> <20261217031405.39730-2-lucasadramalho@gmail.com>
+In-Reply-To: <20261217031405.39730-2-lucasadramalho@gmail.com>
+From: Daniel Pereira <danielmaraboo@gmail.com>
+Date: Sun, 20 Dec 2026 11:23:17 -0300
+X-Gm-Features: Aa3M54o1G8rrkfy8KMNFeESE1C7qAasZtV4LlqMyf8J1-XG05ctpBL48nHmwFhU
+Message-ID: <CAMAsx6cAzRaY1xU+PWq1KC6+xkrZa3NaFEGBe_D-a=fudUU2Gg@mail.gmail.com>
+Subject: Re: [PATCH 1/3] docs: translations: pt_BR: wrap long lines at 80 columns
+To: lucasadramalho@gmail.com
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-All other operations on workload_q_head(vgpu, engine) (including
-pick_next_workload(), complete_current_workload(), and
-vgpu_has_pending_workload()) hold gvt->sched_lock. However,
-intel_vgpu_queue_workload() inserts the workload with list_add_tail()
-before intel_gvt_kick_schedule() acquires gvt->sched_lock, racing with
-concurrent scheduler list traversal.
+Em qui., 17 de dez. de 2026 =C3=A0s 00:14, Lucas Adryell Ramalho
+<lucasadramalho@gmail.com> escreveu:
+>
+Hi Lucas,
 
-Acquire gvt->sched_lock in intel_vgpu_queue_workload() across both
-list_add_tail() and intel_gvt_request_service(gvt,
-INTEL_GVT_REQUEST_EVENT_SCHED), and remove the now-unused
-intel_gvt_kick_schedule() wrapper so gvt->sched_lock is not dropped and
-immediately re-acquired on every workload submission.
+> +++ b/Documentation/translations/pt_BR/admin-guide/bootconfig.rst
+> - [bootconfig params][cmdline params] -- [bootconfig init params][cmdline=
+ init params]
+[...]
+> + [bootconfig params][cmdline params] -- [bootconfig init params][cmdline=
+ init
+> + params]
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no Intel GVT-g hardware was
-available). An LLM assisted with this patch.
+Why wrap this one? It is a single line in the English text, and now it
+is split in the middle of "[cmdline init params]".
 
-Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/gpu/drm/i915/gvt/scheduler.o and sched_policy.o with GCC
-15.2.0, zero warnings).
+> +++ b/Documentation/translations/pt_BR/admin-guide/perf-security.rst
+> -  uid=3D1003(capsh_test) gid=3D1004(capsh_test) groups=3D1004(capsh_test=
+),1000(perf_users) context=3Dunconfined_u:unconfined_r:unconfined_t:s0-s0:c=
+0.c1023
+> +  uid=3D1003(capsh_test) gid=3D1004(capsh_test)
+> +  groups=3D1004(capsh_test),1000(perf_users)
+> +  context=3Dunconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 
-Fixes: 9a512e23f173 ("drm/i915/gvt: Use sched_lock to protect gvt scheduler logic.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
-Changes in v2:
-- Call intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED)
-  directly under the same gvt->sched_lock critical section and remove
-  the now-unused intel_gvt_kick_schedule() helper to avoid dropping and
-  immediately re-acquiring gvt->sched_lock.
-- Link to v1: https://lore.kernel.org/all/20261220134243.4173531-1-runyu.xiao@seu.edu.cn/
+Same here: this is the output of "id", which prints a single line.
 
- drivers/gpu/drm/i915/gvt/sched_policy.c | 7 -------
- drivers/gpu/drm/i915/gvt/sched_policy.h | 2 --
- drivers/gpu/drm/i915/gvt/scheduler.c    | 8 ++++++--
- 3 files changed, 6 insertions(+), 11 deletions(-)
+> +++ b/Documentation/translations/pt_BR/process/maintainer-tip.rst
+> -    x86/intel_rdt/mbm: Corrigir o manipulador de overflow do MBM durante=
+ hotplug de CPU
+> +    x86/intel_rdt/mbm: Corrigir o manipulador de overflow do MBM durante=
+ hotplug
+> +    de CPU
 
-diff --git a/drivers/gpu/drm/i915/gvt/sched_policy.c b/drivers/gpu/drm/i915/gvt/sched_policy.c
-index b353fedc0ba0d..63c0d86fde929 100644
---- a/drivers/gpu/drm/i915/gvt/sched_policy.c
-+++ b/drivers/gpu/drm/i915/gvt/sched_policy.c
-@@ -433,13 +433,6 @@ void intel_vgpu_start_schedule(struct intel_vgpu *vgpu)
- 	mutex_unlock(&vgpu->gvt->sched_lock);
- }
- 
--void intel_gvt_kick_schedule(struct intel_gvt *gvt)
--{
--	mutex_lock(&gvt->sched_lock);
--	intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED);
--	mutex_unlock(&gvt->sched_lock);
--}
--
- void intel_vgpu_stop_schedule(struct intel_vgpu *vgpu)
- {
- 	struct intel_gvt_workload_scheduler *scheduler =
-diff --git a/drivers/gpu/drm/i915/gvt/sched_policy.h b/drivers/gpu/drm/i915/gvt/sched_policy.h
-index 3dacdad5f5292..8675320e23acb 100644
---- a/drivers/gpu/drm/i915/gvt/sched_policy.h
-+++ b/drivers/gpu/drm/i915/gvt/sched_policy.h
-@@ -60,6 +60,4 @@ void intel_vgpu_start_schedule(struct intel_vgpu *vgpu);
- 
- void intel_vgpu_stop_schedule(struct intel_vgpu *vgpu);
- 
--void intel_gvt_kick_schedule(struct intel_gvt *gvt);
--
- #endif
-diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/gvt/scheduler.c
-index 15fdd514ca836..4f0496271cc92 100644
---- a/drivers/gpu/drm/i915/gvt/scheduler.c
-+++ b/drivers/gpu/drm/i915/gvt/scheduler.c
-@@ -1788,8 +1788,12 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu,
-  */
- void intel_vgpu_queue_workload(struct intel_vgpu_workload *workload)
- {
-+	struct intel_gvt *gvt = workload->vgpu->gvt;
-+
-+	mutex_lock(&gvt->sched_lock);
- 	list_add_tail(&workload->list,
- 		      workload_q_head(workload->vgpu, workload->engine));
--	intel_gvt_kick_schedule(workload->vgpu->gvt);
--	wake_up(&workload->vgpu->gvt->scheduler.waitq[workload->engine->id]);
-+	intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED);
-+	mutex_unlock(&gvt->sched_lock);
-+	wake_up(&gvt->scheduler.waitq[workload->engine->id]);
- }
--- 
-2.34.1
+This is an example of a commit subject, which must be a single line.
 
+Thanks,
+Daniel
