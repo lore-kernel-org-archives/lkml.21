@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797755962;
-	b=xT9ezaoj8lvCKAKmCd+vsNF/XjXVdav4e6qeCiYvp88c+2SuYkYEPJF8Dbp5ntPtz8Te
-	 2ZR14YOXpezasAsYUb1mpnTC8wJUwAxEEPFN1yJaJlGoLM01KH+x2Cr6fEd3WMUu1AJv/
-	 b6N6hFP19Tp+h9eezofhRzBD0zCCLt/1e4gPmtN16/HEhmy54J2DLVZmZztlv1BLHClY8
-	 Qwpt+H6BpDue1jlkeufIPrdOa8nS2xKUTrpyjmSYzn62Y3IQezcfVrv/Rr9l+clWY+kb7
-	 45Csv1213OGIDxW39x1TbpQ/vgUJlztO7Oof+8MxpDVCbopYWY2n6XW2rLqD87hw5HQ==
+	b=Z2XfUBWCH++9kIVqSro85TTIdDYnPGZfjb6JjOFR02zvUnJcCGr6oceeljfhjin4QeLo
+	 mubDPmMDybzFU8xYogZJGirRXscfW5V3J5Xm+pRXJTxotFvxWBrge0THVRvTAkTeaAfZ3
+	 YpM7KCRWBWXOhyrSTPSplVnWNh0r7H93247NvjbS8Pq8teCwPD4IP/ZaeweX3VcR3kZkC
+	 U96OnWBy/qFRCLVz27YjWTHqoJ2X8EXrwCvqWT382T47N+mCnh0CPeyctpFM76ChKeK1l
+	 1E9OnBosJ2jHNx9ZhKnSL0AOxLS663Fw+K438KrRrQn0Zh6XEJuwhkNPIt3IBq7l2Ug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797755962;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=muqh8+za3DL9r70AdXuCDqeVqvSLQ2TpCpNU7BafVD0=;
-	b=IuX5IglZjpVVVSHOPT1aHawpHCeHpH3BfqoKj8qUZtO0LyLJs2VXqpAx8SgZTcVMuzV4
-	 oef1Pn6DmicNl6inm7S8kGo8GMkIdcnXI9cF1iM79IgumjR8xbXsYhFuY8mZ1qDZzxkpj
-	 OIlr9kMybLr2oLmRNvmVStisXjnyOFdK9V5QifSD37lvrRefr2XqMZwVoMMsrTFUT35zP
-	 WWibpgHcl1YdiVAzvPlgiiDoBw/p52OlcJ9sjcqmCG4Yadx3zBv44Sddg+ZZM3frXD0Ee
-	 U6ePAKwCooyXcgBdKlAyC9y+0m1hDx2rqhK9I0nNCDXVMDa4Hi74kiXZdyCasJtw0+w==
+	bh=CMmDr54xkAxMw748zRz+NZY5G4HVV16QcPsrDGqPLGo=;
+	b=aS5ZQvYCVMbfkI2tNivPYnYBSsZBKHhGPcyFyrWALea5l/EZ8kbQYU3vqBVhUBgO1Iwt
+	 998/B5po0WLbolcv/orBKRXbIWRd1Bm7WU9QlaYCD30UEN0xuhKZYz3mkbAutn7c50hm0
+	 0jc9mfCQZZ8LR25bOfRWFwAN1OYof+mIfUXgD1auA3iiaCjkaoRWRPOJoOvJFm7ot+S1X
+	 pqzbp4FWryRVHv0svl4FUymul3anhWz/BkoRcGWROwLRJzVvOEhGWQuxYWK4e+CsIHO92
+	 HPrRZG0jtLbsDFp/UhsG1tgG8H4W9beU0ZfrNr9R3A7ySXt6K10HpYmttN4yJoI9kpw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEpKQbpp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrhecrC5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2EA606A6BE;
-	Sun, 20 Dec 2026 08:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3451360A2604;
+	Sun, 20 Dec 2026 08:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEpKQbpp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrhecrC5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755961;
-	b=29bpaCZgbRHRF/e1kLIZSjMLmx+FjjI0NQdVk22+GfC9IEz+VACoRJuVasq1ZLRKctoT
-	 mK+xb+pM1LO35XEpKG526WnwL6HO6blFKn/7rycRN/34/77JWzijFomAcxJ+v/OVF/ZWE
-	 Z2Dekca8bMfr6AaIfjwRkzpjX1LhXd+kHjYnGES9hAFz/0lIO/SyPioKN6l6e2gp49ZkN
-	 gZfTULpFmdtsY1McNbXFtzFBKQRxjotH9jyltZPxOXwA9ALFdjEcVymPUfuCMhMzZktff
-	 r2OVA/5KFr8e/V8mViKegNpAghDVdoTV6LpxaHSPTAY67guMoY8fEH/qIqksed3DgRw==
+	t=1797755962;
+	b=0U3uQ3roA9l+qicJh7vEXAtibLeXaL81Zsxw5dIjdCgGpyIFs5zd1Li6dnhGvAbjHdG6
+	 XeIYM/vRXazx23m8GayfJpI1ZpPvAe7AsnYBw3reV7HJLuNI079ojLXPO2LUAuv0BQbNN
+	 cDLDJeUN6waElhUE2w9LsfMQ0RX1m0lmo/gMU066zfPCjDFs4DyHnDfhPWwarWt5GR5sx
+	 8FDkUBlERRDT11z9SN6sSsHlbsKeQdwqmKddOosBfGiqNcEdSycB+H0fONb7GjvKAZC42
+	 i9RBFGLYk3LUuxpWyI/sKziS1Fwv36xz+qL3FUGpnBwKtkI1YlAVNIJlWcP0kQUrKUg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755961;
+	c=relaxed/relaxed; t=1797755962;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=muqh8+za3DL9r70AdXuCDqeVqvSLQ2TpCpNU7BafVD0=;
-	b=0bh3mERcM8ks5tYDp7R2T+vxlGHSYFGDKQmLMKkNhGI2NXD+6jaBjbbGwx4aZA/je29/
-	 cTg4baG4m+9xzzcfMr0b3LujmUn182y3iCtE3PELlI+kywZtrZFRSZbgWxHQQ2DDgk8HS
-	 bstNrNKurxieN2J6/Qb+wY4SgpdQl8ynuZjBfukM8qWZWuclOFwg4be+hNhbFzuZIJFTm
-	 SP1fmcBvwJq4PXm9qka3BnM8OFcbmfTXl4tjGubOvx2Wj9YL3wGZScNCL8b7RSnXYLyk2
-	 BhVUS6pcJlc5klBUyTe9APgWCYtrztB5nc7YvDWtRRqCHd8hGnu0Hzq+s0VQtB0g5Pg==
+	bh=CMmDr54xkAxMw748zRz+NZY5G4HVV16QcPsrDGqPLGo=;
+	b=KBOUx53IyjJ6jLucSeOullure5m4JYNDe4bDHu+MKfEbHDrA1eiFJSSS1lLQafT3BSrv
+	 Mtypt+pXhf4q2HwAkr/IJsZKCG9Wdod2BcS7fLlRmjRMkPSGJC3Y4wDYW0mLDvGChXXXT
+	 jR/X4Q4vdQOU4fslD2HNtZHu89eDBHqRo3RiHAkbBEmPZ2dcSPwjMnfCGdodQNWcIVBjn
+	 gEY40I3k1cwz1Vcb/xNZmzd4K8FEes1gldqIW0wbrdmOdPB+x9X+XbQOOkT8SVBD051qk
+	 4HSNVR/8+UTDacPhZl+kEuhcwa5Ai7egU7cAcVkME3PaU+o922ksavuDF9g9qEBuoSg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D0EE21F000DB;
-	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 237B51F00ACA;
+	Sun, 20 Dec 2026 08:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755961;
-	bh=muqh8+za3DL9r70AdXuCDqeVqvSLQ2TpCpNU7BafVD0=;
+	s=k20260515; t=1797755962;
+	bh=CMmDr54xkAxMw748zRz+NZY5G4HVV16QcPsrDGqPLGo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YEpKQbppOFx1P4uzT4n3VlDybZlKsZqHroa4u5GmPCSt133FTXiin6o96McXPwNEK
-	 vMGdnIoMmsdNOO0A2uYQva85I3OhkWDthPKL86aZk2KxDSFwYEUR7DDuQ2Qhz0ux2C
-	 ums/2JxlVP+0oAi0zt8GN+Qssc4UmUJno19WZtKEpvg2HI+HDdyeYXperLgAhAvMhK
-	 KwHW2dPLg9sagGfCYhdfaFtEaYn/jlj6jNepUmua4ziZahrMf0JUqFtccT4oD8dp4T
-	 unHccJ5jW0bx94dy+wiMWr8j3DyWqFdgC3AhGGLoNxD5/WMBgR4PBU3Fy5tT3m8hz6
-	 i5aPeyBN8QmOw==
+	b=mrhecrC5xSgVWG+oD8I/rvy5gJg1mp0ApSh6ul33A/UC1kSOiqarwfTD+mCjY4Xv3
+	 ezJGTZkWoi0fTdZiNVE3H3oNnsLr5UwRQ6Ci2VXiwZ3jDsc71xvCde9TT+d3I+G/WL
+	 6t9YIE9UyJAauP1DTcBxX2M7n8IekHrpSxaXtKL4Xo7hpTXCMhkhcZVh4hERT1rFcZ
+	 GqVfGy3JoHNpzW9SiwZlP7jI9ffNQ1P7P7kd0Qjf+tsxikrQmi03LInHQ+DOXLJYX1
+	 cjbaE1mwEYISPg1geeBDkdBeJeCiJ2cFqMq7AZVeXiCAiBYMw3vAdJvU0SYj8PVAD9
+	 phGRFcNgLsirg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DAFAF55BDA;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4B00D55BE1;
+	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 20 Dec 2026 03:39:22 -0500
-Subject: [PATCH RFC net v6 07/10] net/iucv: set RCV_SHUTDOWN under the
- socket spinlock
+Date: Sun, 20 Dec 2026 03:39:24 -0500
+Subject: [PATCH RFC net v6 09/10] net/iucv: decrement pendings when a
+ pending frame's transmit fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-7-fdf21043a3b3@proton.me>
+Message-Id: <20261220-b4-disp-d4e86ca3-v6-9-fdf21043a3b3@proton.me>
 References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 To: Willem de Bruijn <willemb@google.com>, 
@@ -96,11 +96,11 @@ Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
  Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
  linux-s390@vger.kernel.org, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=5008;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=5881;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=T+mzLARt5k19G9uL4PIBE2RZFi+bTcZgIGRuZnM1ff4=;
- b=Oz/24y93rywkdjCeySs7P1BBPsK9mXk0aE74e+zMyHZrbGyKWfmZxEebFnEJxoWxtT9NBjrbp
- aV4GdjQfC4kB7qyLtEBpia3cuAu9UFc7KYk++yz3qwOkfzLmykdLwDs
+ bh=jnAu2xyiO8UCwpFbItjbXE8ed2f5BCzjGOuvGb0PX+g=;
+ b=mbjZSno956M3UftgRqU4Xp54I2vDt3wbirBoIGTc5/XF02whRNPPGXkrCNELHL6XROJvvlMdX
+ z5R/RmBVhEVCifY775K39AdcXDnIHLSGwiwxgXVPKHrZQv8e+ASqus3
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -111,119 +111,115 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-shutdown(SHUT_RD) sets RCV_SHUTDOWN and purges the receive queue under
-lock_sock() alone, and nothing orders that against a HiperSockets data
-frame: a frame that tested RCV_SHUTDOWN before the bit was set is
-queued after the purge, and recvmsg() returns its data after
-shutdown(SHUT_RD) returned.
+When the HiperSockets device keeps a frame for later, qeth reports
+TX_NOTIFY_PENDING and af_iucv counts the frame in iucv->pendings:
+sendmsg() sends nothing while that count is above zero. Only
+TX_NOTIFY_DELAYED_OK takes the count down, so a pending frame that then
+fails leaves it up. A connected socket is disconnected by the error
+anyway. But a failed SYN leaves the socket IUCV_BOUND: once a later
+connect() connects it, sendmsg() returns -EAGAIN, at once or after the
+send timeout, or blocks without one, and poll() reports no EPOLLOUT.
 
-Since the previous patch such a frame is received under sk_lock.slock,
-also while a task owns the socket; one that waited for the owner runs
-when it releases the socket, which shutdown() does only after the purge.
-On HiperSockets, set the bit and purge under that lock. recvmsg() sets
-the same bit under lock_sock() only, when it reads a zero-length record,
-which is how the peer's SHT arrives; that write and the frame's test are
-marked WRITE_ONCE() and READ_ONCE(), and only a frame the peer sent
-after that record can race with it. The z/VM branch is unchanged, less
-a line that was commented out.
+Take the count down for the two delayed error notifications as well,
+and wake a sender that waits for it, as TX_NOTIFY_DELAYED_OK does. Do
+both after the state change, so that a sender woken there finds the
+socket already disconnected and sends nothing behind the failed frame.
+A pending frame that qeth gives up on when it drains its queues is
+reported as TX_NOTIFY_GENERALERROR and is still not counted down.
 
-Without the previous patch this one changes nothing: the frame then
-takes no lock that shutdown() could share with it.
-
-Fixes: 82492a355fac ("af_iucv: add shutdown for HS transport")
-Reported-by: Hidayath Khan <hidayath@linux.ibm.com>
-Closes: https://lore.kernel.org/netdev/b3fea2ca-25ff-42c0-812c-f8cc6bb6667e@linux.ibm.com/
-Cc: stable@vger.kernel.org # 6.18.x, with the previous patch only
-Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
+Fixes: 3881ac441f64 ("af_iucv: add HiperSockets transport")
+Fixes: 800c5eb7b5eb ("af_iucv: change net_device handling for HS transport")
+Cc: stable@vger.kernel.org # 6.18.x
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-v6: no change; Tested-by from Hidayath [8].
-v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-7-0bce531e20d0@proton.me/
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-7-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-6-35677b68e697@proton.me/
+v6:
+- once the count reaches zero, the two delayed error notifications wake
+  a sender that waits for it, as TX_NOTIFY_DELAYED_OK does. Hidayath
+  asked for this [4] after the AI review of v5. v5 took the count down
+  with no wake, so such a sender slept until its send timeout or another
+  wake-up
+- the count goes down after the state change, not before it. In v5 a
+  sender that came in between found the socket still connected and
+  sent behind the frame that failed (shown below with a delay held
+  there)
+- the commit message now says that the count-down wakes a sender and
+  follows the state change; its first paragraph is shorter
+- Hidayath's Tested-by is not carried, since the code changed
+v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-9-0bce531e20d0@proton.me/
+AI review of v5 9/10: https://lore.kernel.org/all/sashiko-outbox-250970@kernel.org/
 
-This is the first of the two races KCSAN reported on v1 in the mail the
-Closes: tag points at: afiucv_hs_callback_rx() against
-iucv_sock_shutdown() on sk_shutdown. The second, on hs_dev, is fixed by
-1/2 of the two net fixes from 28 Oct [11], which are not in this
-series.
+Tested on the emulated setup in the cover letter. The adapter is told
+to report a frame as pending and to end it later with completion code
+16 or 1, which qeth turns into TX_NOTIFY_DELAYED_UNREACHABLE or
+TX_NOTIFY_DELAYED_GENERALERROR.
 
-On Hidayath's z/VM guest, net-next read data after shutdown(SHUT_RD) in
-62 of 354 cycles and v5 in none of 243; on the LPARs v5 read none in
-59779 [8]. v5's notes (link above) have the tests of this patch. Its
-code is the same in v6, and v6 gives v5's result in v5's default, z/VM
-and opt-in tests (cover letter), the shutdown(SHUT_RD) test among them.
+- The count. The SYN is reported pending, connect() times out, the SYN
+  then fails with code 16, and a second connect() connects the socket.
+  A byte sent with a 1 s send timeout goes out on v5 and v6. On net,
+  and on v6 without the count-down, send() returns -EAGAIN at the
+  timeout. No delay is added to the kernel for this one.
+- The wake. The SYN is held pending, and a SYN|ACK sent by the test
+  connects the socket meanwhile. A sender then waits on the count with
+  3000 bytes and a 2 s send timeout, and the SYN fails with code 16. A
+  test kernel makes the notification read the socket's state from
+  before it connected, the stale read the AI review describes. v6 sends
+  well before the timeout. v5, and v6 without the wake, send only when
+  the timeout ends. net, and v6 without the count-down, return -EAGAIN.
+  This shows the wake on that test kernel only, not on a real
+  interleaving.
+- The order. A data frame is pending and then fails with code 1, and a
+  test kernel holds the notification for 300 ms right after the count
+  goes down. On v6 the socket is already disconnected during the hold:
+  a sender that was parked returns -ECONNRESET, one that starts during
+  the hold -ENOTCONN, and the peer gets nothing. v5 does the same for
+  the parked sender, but one that starts during the hold sends its
+  record, and the peer reads it without the failed one. With the
+  count-down and the wake moved ahead of the state change, v6 does that
+  for both senders.
+- The filter. v6 with the count-down on every error notification, not
+  only on the two delayed ones, takes the count below zero after an
+  immediate error on a SYN. When a data frame is pending later, poll()
+  then reports EPOLLOUT and the next send() returns before that frame
+  completes. v6 reports no EPOLLOUT there, and that send() waits.
+- A pending frame that completes with TX_NOTIFY_DELAYED_OK: the parked
+  sender is woken and sends after it, on every kernel.
 
-The z/VM branch is unchanged; what stays open there is under "Still
-open" in the cover letter. The AI review of v5 [5] points out that the
-purge now runs under the spinlock: a cost once per shutdown(SHUT_RD),
-left as it is.
+By inspection, not in the tests run for v6: on net, after a failed
+pending SYN, sendmsg() on the connected socket returns -EAGAIN at once
+when non-blocking and blocks with no send timeout, and poll() reports
+no EPOLLOUT. The last sentence of the commit message, on the frames qeth
+drains, is by inspection too. v6 gives v5's result in the test of that
+case, a device recovery (cover letter), which v5's notes describe.
+
+I can't tell whether a real device reports a SYN as pending and then
+fails it. If it does not, the patch changes nothing that can be seen:
+a SYN that fails is then never counted, and on a connected socket the
+error disconnects it and the count is not read again.
 
 [n]: the references of the cover letter.
 ---
- net/iucv/af_iucv.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ net/iucv/af_iucv.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index b21b5c8b4ffc..060d1be15205 100644
+index 60e3f73109f4..4b1bf00cf2cd 100644
 --- a/net/iucv/af_iucv.c
 +++ b/net/iucv/af_iucv.c
-@@ -1520,7 +1520,7 @@ static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 	rlen   = skb->len - offset;		/* real length of skb */
- 	copied = min_t(unsigned int, rlen, len);
- 	if (!rlen)
--		sk->sk_shutdown = sk->sk_shutdown | RCV_SHUTDOWN;
-+		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
- 
- 	cskb = skb;
- 	if (skb_copy_datagram_msg(cskb, offset, msg, copied)) {
-@@ -1722,16 +1722,28 @@ static int iucv_sock_shutdown(struct socket *sock, int how)
- 			iucv_send_ctrl(sk, AF_IUCV_FLAG_SHT);
- 	}
- 
--	sk->sk_shutdown |= how;
--	if (how == RCV_SHUTDOWN || how == SHUTDOWN_MASK) {
--		if ((iucv->transport == AF_IUCV_TRANS_IUCV) &&
--		    iucv->path) {
--			err = pr_iucv->path_quiesce(iucv->path, NULL);
--			if (err)
--				err = -ENOTCONN;
--/*			skb_queue_purge(&sk->sk_receive_queue); */
-+	if (iucv->transport == AF_IUCV_TRANS_HIPER) {
-+		/* Set the bit and purge under sk_lock.slock: a frame handled
-+		 * on arrival tests RCV_SHUTDOWN under it, also while this
-+		 * task owns the socket, and one that passed the test would
-+		 * be queued after the purge. A frame that waited runs when
-+		 * the owner releases the socket, not in between.
-+		 */
-+		spin_lock_bh(&sk->sk_lock.slock);
-+		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | how);
-+		if (how == RCV_SHUTDOWN || how == SHUTDOWN_MASK)
-+			skb_queue_purge(&sk->sk_receive_queue);
-+		spin_unlock_bh(&sk->sk_lock.slock);
-+	} else {
-+		sk->sk_shutdown |= how;
-+		if (how == RCV_SHUTDOWN || how == SHUTDOWN_MASK) {
-+			if (iucv->path) {
-+				err = pr_iucv->path_quiesce(iucv->path, NULL);
-+				if (err)
-+					err = -ENOTCONN;
-+			}
-+			skb_queue_purge(&sk->sk_receive_queue);
+@@ -2744,6 +2744,14 @@ static void afiucv_hs_callback_txnotify(struct sock *sk, enum iucv_tx_notify n)
+ 			sk->sk_state = IUCV_DISCONN;
+ 			sk->sk_state_change(sk);
  		}
--		skb_queue_purge(&sk->sk_receive_queue);
++		/* Counted when the device reported the frame as pending.
++		 * Taken down after the state change: a sender woken here
++		 * must not send behind the frame that failed.
++		 */
++		if ((n == TX_NOTIFY_DELAYED_UNREACHABLE ||
++		     n == TX_NOTIFY_DELAYED_GENERALERROR) &&
++		    atomic_dec_return(&iucv->pendings) <= 0)
++			iucv_sock_wake_msglim(sk);
  	}
  
- 	/* Wake up anyone sleeping in poll */
-@@ -2272,7 +2284,7 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
- 		return NET_RX_SUCCESS;
- 	}
- 
--	if (sk->sk_shutdown & RCV_SHUTDOWN) {
-+	if (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) {
- 		kfree_skb(skb);
- 		return NET_RX_SUCCESS;
- 	}
+ 	if (sk->sk_state == IUCV_CLOSING) {
 
 -- 
 2.56.1
