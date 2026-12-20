@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797728079;
-	b=D3Tv3yN8BKbjeYQWIcFCdQYvjR8QHFDMAHA08UnZll23j5ol+isND86t8SNjYLKA6H5d
-	 RHmkRqfxBjuycSoiKlrDozxjXg4Nn8yRVbl9fgOPYPHZF60xaxTQpps9oygbzkUOGYHQw
-	 DD7MHOFUVcIqqtjSpOxYtz5+Taxknzq0X7wfjEMH29dMD0Bqi9TvXklGaxy7ja4kuO75F
-	 byqMcJsxyJSbAHVGW3siO/dqTqRme7MjOyRzQQ9vzC8Bt1bh9Y4Pv7shh1ulAeYbjvZUl
-	 lUFTmdr0XRClBDJneSBP5sOlt9To3t+wBl/IfQCV0qJv/YP0I0qsbDdVe3b/jYPTBMA==
+	b=GOZskXdVAIBebBq22kuEQtVgbEVgXxTIT/8Zurwue+RGYlpY06mOJ65/S/RRWMfhujJx
+	 mLAaMpVcTx5UfwKa6h+arwz3kXL2w2GQisghfrmZtGeEanhN4ttHTuavFFje5E8avZgM1
+	 gtSNp42CRHMziAdK8mqLTEtSVIc2oEuYB4lswgkYMkQn1eckJvoNrV5toXhusgtN/QpIf
+	 r61wsdUc90rDT2fk6OgIKL90u6WTSmZiwqRRGWN99cIlr3NFDtjE2ZvQBvMnbL8YNq9FX
+	 kkz4VISO013YNm78EIwBa6aBC8AndDXpd9FMx+Q9sSyXMRqSJSI2L394VNv/HShM+eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797728079;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jfsmqJdPIiORDKix9fpnX0dqgNqDE1Gq9csqm86BHK4=;
-	b=WIVWFh/zX3E/3iN6iuHCOuZom+sg4KVgGXWDFSMFnbsBswVOq5b0ve5ch/OP1X4j3ULX
-	 +Y006t2IymjaVoTkMYyx/IhrHIpbklsDvV7s/CtLxjiifW8GRs7v/RKaDNTRAtcaMHiyS
-	 0/xmT94HRKrjvB4MQh58nYAX3/NNdZIlolU3mQ/kYy5uj+etJ4C73WS8TLOnGBh6GwNk+
-	 zfXofeIpo0bjJU24kxLEiKRjhLEYCMEiEpCGXTG4+ThiTF79HW8N3d8KGCAla1UOzLRvz
-	 gNAlQGJtv/UkaEKXSsfNH7iQX3hln501+FIX9k01dRUFb38KIpAXystsoardZ7nTiYg==
+	bh=BMLvKEsrlqc6kQHCWujtbE451JgFy8CpP6d9/YxfI3U=;
+	b=umJGWjDJE+lCVzlKrqR1eXCMOqzvG0fKz3YByO9Cs/G9EUp6zeauWt2lJ1Ru49Vpa1CD
+	 EcLl3eGWYSJlJ6wzf7YLU6/D6bRzPK/Hn9fB3sBIilc2ejBll5OP051I+aNQq/lELt512
+	 gaWB4eWKpVUax3u6kvn2KpaSgOmaMEcHpPf6i7vNc5KlRROw09XdoovJoLM5+LB8fBELu
+	 MxrX9ftz8+gvJJhn3RMnus8Smpd2P/c9F0nV1E6gD1xC/n4E4nl0O14bzv0XSiFdIcmtb
+	 1gRl/kgbliquwowrk3SdLlrMnkQhGUC7CS5ZkdgpJX8ey+2FFfh//oBMjLl68u1HAqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnZfBCa3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkFNd6qF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E350D606A33E;
-	Sun, 20 Dec 2026 00:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2491606A6B0;
+	Sun, 20 Dec 2026 00:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnZfBCa3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28481F000DD;
-	Sun, 20 Dec 2026 00:54:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkFNd6qF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11ED41F000DD;
+	Sun, 20 Dec 2026 00:54:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728078;
-	bh=jfsmqJdPIiORDKix9fpnX0dqgNqDE1Gq9csqm86BHK4=;
+	s=k20260515; t=1797728079;
+	bh=BMLvKEsrlqc6kQHCWujtbE451JgFy8CpP6d9/YxfI3U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mnZfBCa3ZmWoM0vKIN/IJyy31/vBP/QAWAhMHyM/Js8IIF7QMqpMNcBluWguN0ZqD
-	 PgobpDVZoawW3J2KjmMTSs+vN7m0TVOpSY/+7QnBNaw6uN+gQZ69tjsE5rg/b93rhk
-	 ZwnqYgJ1ijjggFE5Y/7bF3VIVSXHOXThuxl2wk7/mVBKpajSTTL1bLThWmiG2nVvKs
-	 qn++n8nr7zDfqICedAZ20mpoSVfIPPjVdeOAJBhzDD59BVdKoZWqFnzFTQHtVVZuEE
-	 wf5soQNmT3kQ7qaRfdb0kJnznesZsCbi92S+NzYPCLq/EsEwp+jge0lI8zhwOz/aWA
-	 xdyoGaU98bdhw==
-Subject: Re: [PATCH net-next v12 06/12] r8152: add new init writes for
- RTL8156/8156B/8157/8159
+	b=lkFNd6qFYfxdCp44md+7WsugotyPdM6zvtKptlOkeru6lOaEi74GVLzFEitfQ4NVT
+	 Wisw/sOB2aUjfo6IeywzL18s7a4tol2S5wcT/90FZ/9wDxlQEMdPz3mOpz9zTDSTs2
+	 oPCtv3vd793LPnmGVavg0/V2d3qTbl2T6Pl6EGNM0ur7M3b9isbYoidqmBDMxGtpRq
+	 BnwUYwCD6oPQgsQTG20jGHkpBxlz6RnRBkOedPL6hU2eVYy5PKy6QfPiWDJ4GqYQ0C
+	 33vcohvLfThMhw4dIrMLAaGO6LXTtOQo/A3uclEQoJ6TEVv5edCZibWjTqxIzGQVyY
+	 9mrOT+3g2dZog==
+Subject: Re: [PATCH net-next v12 08/12] r8152: split RTL_VER_17 into QFN68 and
+ QFN100 package variants
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Sun, 20 Dec 2026 00:54:37 +0000
-Message-ID: <179772807740.3147.10695935230009881479@kernel.org>
-In-Reply-To: <20261218053749.45769-7-nic_swsd@realtek.com>
-References: <20261218053749.45769-7-nic_swsd@realtek.com>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:54:38 +0000
+Message-ID: <179772807865.3147.2371231296667510738@kernel.org>
+In-Reply-To: <20261218053749.45769-9-nic_swsd@realtek.com>
+References: <20261218053749.45769-9-nic_swsd@realtek.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,104 +65,104 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit message for "r8152: add new init writes for
-  RTL8156/8156B/8157/8159" gives no reason for most of the new register…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The series order opens a firmware hazard one patch before
+  closing it, by the author's own account.
 
 --
 
-r8152: add new init writes for RTL8156/8156B/8157/8159
+r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
 
-This patch adds register writes from the vendor init sequence to
-r8156_init() and r8157_init(). It clears PREBOOT_OPTION and RMT_WAKE_EN,
-adds r8156b_u2phy_backup() for VER_13/15, and clears AUTO_SPEEDUP. On
-RTL8157/8159 it also disables interrupt mitigation, clears the Warm RST /
-Bus RST flag, adds RTL8159-only u1u2/u3phy patch writes, and clears
-RX_END_TRANSFER_EN on all RTL8157/8159 versions.
-
-> r8152: add new init writes for RTL8156/8156B/8157/8159
->
-> Bring the per-generation init functions in line with the vendor init
-> sequence by adding writes the shared r8156_init() never performed.
->
-> - Clear PREBOOT_OPTION and RMT_WAKE_EN in r8156_init() and
->   r8157_init() to drop stale values.  RMT_WAKE_EN is the device's USB
->   remote wakeup enable.  The firmware sets it on the host's
->   SET_FEATURE(FUNCTION_SUSPEND) or SET_FEATURE(DEVICE_REMOTE_WAKEUP)
->   and clears it itself, so the driver never sets it.
->
-> - Add r8156b_u2phy_backup() for RTL8156B (VER_13/15).
->
-> - Clear AUTO_SPEEDUP in r8157_init().
->
-> - Disable interrupt mitigation (0xcf04) in r8157_init().
->
-> - Clear the Warm RST / Bus RST event flag (0xcd06 BIT(11)) in
->   r8157_init().
->
-> - Clear the FW u1u2 patch option (0xb9a6 BIT(0)) and enable the u3phy
->   patch backup (0xb9a2) for RTL8159 (VER_17) only.
-
-[Severity: Low]
-This isn't a bug, but could the commit message say what each of these
-writes fixes, or what goes wrong without it?
-
-For most of them the only reason given is "in line with the vendor init
-sequence". That reason applies to:
-
-  - the PREBOOT_OPTION clear (PLA_INDICATE_FALG BIT(1)), where "to drop
-    stale values" doesn't say what the bit does or what a stale value
-    causes
-  - the AUTO_SPEEDUP clear in USB_FW_CTRL
-  - the Warm RST / Bus RST event flag clear (0xcd06 BIT(11))
-  - the 0xb9a6 BIT(0) clear and the 0xb9a2 = 0x0448 write for RTL_VER_17
-  - r8156b_u2phy_backup() for RTL_VER_13/15
-
-The interrupt mitigation clear in r8157_init() has the same question.
-rtl8157_unload() already does the same write:
-
-drivers/net/usb/r8152.c:rtl8157_unload() {
-    ...
-	r8157_power_cut_en(tp, false);
-	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04,
-			  BIT(0) | BIT(1) | BIT(2) | BIT(7));
-}
-
-Why is it also needed at init time?
-
-The other functional patches in this series carry Fixes: tags. They
-include "r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down
-settings", "r8152: add rtl8157_unload() for RTL8157 and RTL8159",
-"r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159" and "r8152:
-fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159". Those patches add
-the same kind of missing vendor writes to the same chips.
-
-This one has no Fixes: tag and says nothing about user-visible impact,
-so it's hard to tell whether it belongs with the fixes or in net-next.
-Can the commit message state which applies?
+This patch splits RTL_VER_17 into RTL_VER_17_QFN68 and RTL_VER_17_QFN100.
+The package is detected by a new PLA_PKG_DET register read in
+__rtl_get_hw_ver(). It also updates every RTL_VER_17 case in the driver,
+adds a QFN68-only u2phy backup restore write to r8157_init(), and makes
+rtl_fw_init() select rtl8159-2.fw for QFN100.
 
 > diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index aa07659a30544..b2c41dd04629e 100644
+> index 4da26472af9ac..d5a86c8a9a335 100644
 > --- a/drivers/net/usb/r8152.c
 > +++ b/drivers/net/usb/r8152.c
 
 [ ... ]
 
-> @@ -8647,6 +8675,10 @@ static void r8157_init(struct r8152 *tp)
->  
->  	r8157_u2p3en(tp, false);
->  
-> +	/* Disable Interrupt Mitigation */
-> +	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04,
-> +			  BIT(0) | BIT(1) | BIT(2) | BIT(7));
-> +
+> @@ -4906,7 +4920,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
+>  			break;
+>  		case RTL_VER_14:
+>  		case RTL_VER_16:
+> -		case RTL_VER_17:
+> +		case RTL_VER_17_QFN68:
+> +		case RTL_VER_17_QFN100:
+>  			fw_reg = 0xf800;
+>  			bp_ba_addr = PLA_BP_BA;
+>  			bp_en_addr = USB_BP2_EN;
 
 [ ... ]
+
+> @@ -10226,9 +10256,12 @@ static int rtl_fw_init(struct r8152 *tp)
+>  	case RTL_VER_16:
+>  		rtl_fw->fw_name		= FIRMWARE_8157_1;
+>  		break;
+> -	case RTL_VER_17:
+> +	case RTL_VER_17_QFN68:
+>  		rtl_fw->fw_name		= FIRMWARE_8159_1;
+>  		break;
+> +	case RTL_VER_17_QFN100:
+> +		rtl_fw->fw_name		= FIRMWARE_8159_2;
+> +		break;
+>  	default:
+>  		break;
+>  	}
+
+[Severity: Medium]
+Does the order of the series leave a window where an RTL8159 QFN100 applies
+the PLA/USB blocks from the QFN68 image?
+
+The previous patch, b0103af8d0eb ("r8152: accept PLA and USB firmware blocks
+for RTL8157 and RTL8159"), adds case RTL_VER_17 to both the RTL_FW_PLA and
+RTL_FW_USB branches of rtl8152_is_fw_mac_ok(). At that commit every 0x2020
+chip is still RTL_VER_17, and rtl_fw_init() still picks FIRMWARE_8159_1 for
+all of them.
+
+At that commit, a QFN100 part would go through:
+
+  rtl_fw_init()              -> FIRMWARE_8159_1
+  rtl8152_check_firmware()   -> PLA/USB blocks now accepted
+  rtl8152_apply_firmware()   -> rtl8152_fw_mac_apply()
+
+Before that patch, these blocks reached the default case in
+rtl8152_is_fw_mac_ok(). rtl8152_check_firmware() then rejected the whole
+image with "check PLA firmware failed" or "check USB firmware failed". So
+QFN100 never had these blocks applied.
+
+This commit message describes that image this way:
+
+  "That image is the QFN68 one, and it is not known whether its PLA/USB
+  blocks, which the previous patch now accepts, are safe on QFN100."
+
+Both patches carry Fixes: a51e171e176c. This patch, though, depends on
+r8157_init(), which comes from "r8152: split r8156_init by generation and
+factor out wait_autoload_done" and "r8152: add new init writes for
+RTL8156/8156B/8157/8159". Neither of those has a Fixes tag.
+
+A stable backport that takes only the previous patch, or a bisect that
+stops on it, would land in the state the commit message calls of unknown
+safety.
+
+Could the package split be moved before the PLA/USB acceptance? Or could the
+new RTL_VER_17 cases in the previous patch be limited to QFN68? The final
+mainline state does not have this problem, because this patch moves QFN100
+to rtl8159-2.fw.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218053749.45769-1-nic_swsd%40realtek.com
