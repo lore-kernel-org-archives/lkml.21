@@ -1,126 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776106;
-	b=REEpz5hl/KzOC8Dmxtk973rklq751QMDSsQfU5gtNt7PaBvGkchvM69ZNCQyDuw5BvFP
-	 NngpAGMTjXNyMVEVk4jUSA/c0LjOZt5mcpSYQLs2tWvGp/sW7m+a9Wm6AnD6OOC56vQmy
-	 eS/ZXkAwzDd32NNyTsPXm/wQk9nHhMHMuKPWU/hS41A5IVZPjTIJfZsn7LSSacNpixtKm
-	 Jm3ariZeRASntirnPnLfZ8+GThgifOiDaILbXIe3iAAQaBNJZWVIlznUgnm6t6BuFWRuV
-	 7EKjkPVWdfhfle/LqPpMaBxqSfqzDcWkiEsadLqLOgmt5dPLNZabMkcGhLr7kNORH3g==
+	t=1797776145;
+	b=MKq5SI/6gQ1SHo5SppGp2Zy/Lcm7/lZnu8x7PE/OmbNl/Q1XEmnN8jIaCYEdhKTusiIn
+	 jUSxEXzxEJiJwWjNezQ+LUGG2lV8mrZF85CvMDQer+Obl64cfW+EFCq7RYPif5dmfbsaG
+	 39h7XKQCNbwFfa4xHI1EGbzelhP3eS14Hg0JJLu702hNnqiwobZxu3AfitW+/WP/DsVzV
+	 FkyAkmm05h8BHE4AdjoPXwl8cCG2k4CUWzckdmI1bVvR8t7Z5lh8ncjtOzyPkBLUnolpX
+	 MzbpJiAWRv2AX/3D8+FwS9sfIAi0x5JGLJhlkjbkT1SWKxYG96hqhk3jX9Q9LuhSXqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776145;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=;
-	b=DstKNOb9CNp65j9LG/0eOisdqN1sKUrr/ttq6gURDgcQp4Yn/T4dXHc2112ivn2ZDIIe
-	 PmMGSS6HRqGqAP9CHsubAb8NBa+7hUCGVzUkfn7wlL6TVVHKCDnGoFxHO0FVEXVFFZKEC
-	 e5lUqqGtSghyoF1dsAgJAHHBDpnRNn1afPaO1xST7idt1UFdhBFhpZrF49tH3svUHyWA6
-	 V4ecu5OznWe1o4N53dC2ApxXEwIIDybfBDSAmsAO5Oh/PHeB8i/P4KfplsdzpVsX9sW/D
-	 iU892ramGRgtnPmgTlCjUc5RER4pyaDzpcbnzJIyitmaZ8brunC/2kc+IOREisCS5/Q==
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=owX8FTx6Jv21C6dFKlVKbz7iIEqoMGJdHR6BlEr9Ev4=;
+	b=tfjwTN/rBZ5qy8ymupqa8W+3vqh2wWdIZiOwrtlZqVGhobpRQ75h2rUSaUazF6Ge4mR4
+	 5lLAhRlOS88kzeW1dCAFzmcTELwqj/btLQJ/40l9WV7ERpTNiR2iWZGkz1qj1B7HQNhAM
+	 XauWqAuW1lt4uOowhbGrwvPM3uEQvVXAVRGQ4LlLjBoH93gcW81XaEMs3HE8t+aeCxDJH
+	 W9xs8ZuCgEjOzsI2naYPfTgR+XdvYb9+dwEiOLbKWVK84SwU+ZFVmHo9yc+hlaDwPhgdy
+	 aPxwsrlV6hFlZQbJw6lONGLNlA/WoST166Qk1xO9DNgauTJmtP+/fBDn3AHJwhUZK7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ohHOQPWD;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLB8UyoM;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=YrbHwNZC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FFhLhDWD;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947B1606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:15:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947B1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFA2606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFA2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ohHOQPWD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLB8UyoM
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id C20141400420
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:15:04 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 09:15:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797776104;
-	 x=1797862504; bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=; b=
-	ohHOQPWDWIStnWg0aIKEjrwpfo64LKacgK9SWJ0gpip+BAQLFnehof4OYIp6Bc6z
-	hHlgZYoa/z2MKfIrGySygPu6oq5E42kPTEIE/z5Ssygi+kWmPI2tfjVzSO2eUzem
-	rLOH3BYccb1UipWLlQcfr1rqmN8Mz2VmyolpFy7pg1Cye1AOWwIN2dSbnSe6GVJk
-	tGM9Q74T+zFMdilaQG1OzJybyUkNvWZ9b85CvLY184wQOKMgVJNVMqt0VqNKRryi
-	CH5CHOqYDtjkCkCc0oXjRedIdJ0t2op/95Ib5YQr0NkNoxR2RvbS7dLwoFLjEVOD
-	/+2OhtC8Zk1VyaLQ4jaY2w==
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=YrbHwNZC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FFhLhDWD
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id D692AEC052F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 09:15:43 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Sun, 20 Dec 2026 09:15:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797776143; x=
+	1797862543; bh=owX8FTx6Jv21C6dFKlVKbz7iIEqoMGJdHR6BlEr9Ev4=; b=Y
+	rbHwNZC7KIkVZ824jA2PnVu8iut7NIoWWL9MoeM4JA4droHb0CsCxf46goxU0X90
+	FIBH3udYccVZaXBMc6y6zbGplUe8VJxBSLRrW+asqsI9BNLhgkPRl2GsTTzaFrVQ
+	jL0hrkl9Sc87eJy44ieqE68jPMIiuUi28+w1l882Zq573yXCjyAKtQj/UCS4k+41
+	gQr3tC+pExPSuxYb14g4gZgJgu7xKXEmmrERN35PNLO3gbTDdJV+VLMwFRdzO2tA
+	4Sscx0JycrpRuOaFwtEYujP9MzmVTqJ2mQRUdWrRMv6498XrGed80ZiiY6vg+c3v
+	MDRSFD7QbdVFYb2hBOiGA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797776104; x=
-	1797862504; bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=; b=Q
-	LB8UyoMg4QkJR85J9YHpinu1hARe4vVVbDNA5wMG3PwM1gzA+tghIw2XC/tf83OB
-	x5stnO9JShZ2P+e3XVQhGJm+r7IuMazQ0v/G7idHEQrNPpBMY45E2b5LNijtKyh1
-	Gpwtwxq9LJeBlOdMKCiBRBY3xLLulxCGJNzMNdU42FeNUjc1OaPQQbIHT06rUWAI
-	q2p5jXWEpIxqmoHmyx7kJDjVprbpwqs0PteQnXR7KDx54Xxv6n96mKWpWelk1d7u
-	2AbMeW1PB/BtA1b9+rLbPFuXuntEsiCBvxshUyiSOCf2Enjkts+kEWiyZ/nU/mkl
-	8neoUGvavvfhko1cjBtWg==
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797776143; x=1797862543; bh=owX8FTx6Jv21C6dFKlVKbz7iIEqoMGJdHR6
+	BlEr9Ev4=; b=FFhLhDWD1RRl8hEpEUUo1/y7cqVeQ800N2cylmWJ04S4RlL/8Nq
+	ZM86S4I/Ajx2rS6alJFWuaOJTWV89w4aguxVNz48HfSIBi6La6yYj1pQz1OJBKIx
+	2KNBWb3pb+WdA8zarpSoaV6Om5xElAMJ/wxHdoAw997ovNFzv3bXRbnDWjwSYg6w
+	hnASbVDIg0OtkrwZGlWZvav7xZ+c1KnBof3QA/2Q5MRYuDeaFkfz2ildeMLXksfH
+	lB1RPBUpIanP2GTfxxMs7SQFFiuPQQS+//TEuXVDqGlhUgs7/w5dJNlAbNBiTFA/
+	KObGjooCSwXwccnImjFOp54k+AoKRlmbvdg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797776104; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797776143; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:u+TAylALylFKzqJZPtnYO5ARmx4Sa3JCkImS1nTtC5REkSp
-	JrsAV+3S0tn6aPo4J8N6nqGxTvqSXC655UfjZ9dSh0L3/pLX2O2iD1Tlc0pIa8v1
-	v3S4jelKUWDzxdCn+JrQXXlrzTCxxYF6c1qfwFFoUGebN15ByYCDPQlcsQRyO8gh
-	jRJPlHOXCbxXNSgt5TcHrWmxeks1jghYiMEfhMSqU0CQWvsWxARzV9HUchkJtmq3
-	c62fJQrmycOYVFsWnsrO5f8SCZi6VRTkx8eLD+rAkU9/VW+8/ckLslqZiKVeVtd9
-	8akYwmyIpjWz0aV/VoVm0bG9uKzNjA/nqXzVvvA==;
+	s=fm1:rsa-sha256:VBbHROkBX7vc2CuNXTbSqlZW6C+NMyC94x3XR3xMidKZSOe
+	KRYuOzaIZXIPzEVwBPCVWpxjRPDQylh53XQ22s0G/AVVa6+x2IkHGFbVn/6x0Lo0
+	NYD7uy3UY13Fa2YYTP4CR95Xt/xvBAzO8tl4HBFBUKDjVjXVVHo1xytFq1weTjq5
+	DIDCkKAeVtdvqiDHwXj4VgvEJUJiyNw44BtRuvI6jyUzA5DUaF4wcu59hhA2+Te4
+	be9TdOKSWy4iJFPqlgcKr42VMU6HyiEzKPaFlBK6gk9DgjjNQaplLvdFegpb+wce
+	+b9XuwqFPLGL3mTOqKBAQz36os/5Npb6byY43dw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:GoaF+PVOXTOypnjpyeQrMfZKSuNWTdk0rpRZohXJ1rI=:iVm865DyrtjipiTEGOV5NkSVsGNk78SX8Ujj/eUwcS8=;
-X-ME-Sender: <xms:6OIna0ZoxJdJUp2eC_1S1UjPJtZUXnbMzzNRlEyTWo9eIOBk7-D1KQ>
-    <xme:6OIna8Qe9W--uQluO6Gk3EUcVZQNv3a3Xa4iCItvyjDNCWO3kGmY9LJCpXnxtHVSD
-    vpDLvjZhOn42vbSLPRlGZhzIpo2z7ie5QZ87rOf5fmepRm94vESDq_9>
-X-ME-Received: <xmr:6OIna-vmPkdRbP6Pp_lGYVXtKhfzNNcUj0eYesY4n0nAGg9ax4PfCGEi-r5AUsOb_8FG7ZS0uX7wjBO2ESxRt8yNxSouJPc>
-X-ME-Proxy-Cause: dmFkZTEvDQ3hNvEAZiXZznqxwFK8JijZQeBYvbgvH+iVTRncI0ZL4cIGBf2SH/LTJC5rvV
-    Xn+whDFLfIP1nbeQ0ZBsexayoEuJ5slKmRf/G0sOReqW0izHLPBKzv71NGAMdsVxY1nc++
-    +TprInGfQK94NnL5wB4fxQelZ5CbgBtcUBYFwF1YhY99PHu4t1hv8OHQB3IPqApvinnj0I
-    EtNXctu1YrKhJyDyzQrMbH/kEtTo/Gg18bi5PptBB0XfcaFFdNbNN8KFa81LZkhbvS7r0c
-    PvmOn9DiU8FzRZ3tu5t735hOWhvnbmmExXOjwaYhmXrtcalkRXa8ULqL3wYuWKH6I3Y/gz
-    ZCwhK7UANX+nAOb1BC2K0bO9OCMzU599ogx21mKelVf/IsbMcfpxEXz0xyYCKiibJj8wz7
-    fAmR/gXiLcljwZgbrJ+eFYDjTP3Q44aT+BdZez/xH6HnGVkEg7L5tI/BqFyZbwXJ1VFyKT
-    cV1kJu9RqhY/4JYLW1DgOjO9oaTqIRsPy4OIN+ssonPp9V0YChivG7Sx+HXclo8Sr5Txrn
-    NUR2nUSqfAnKtHPF3dhkNwVP8JdacCaYiODz+gWJ+83q0pv0tr2WpNrDUTOPLkCnDPmxO7
-    t3KfEBTaJHrRQ5w6yR0yu9THA9QpqyOqLgqvowX22YqqA16gzPBp9gFzCX6Q
-X-ME-Proxy: <xmx:6OIna-GjYwXPSzMyNu93xBBaYnbFRqI64VB8suedUmprOAr7TgOMfA>
-    <xmx:6OIna_yithOOx5U1qU-v0VMaEp5OIF9ZizzxUkhJwnEI2I0BB_-Lbw>
-    <xmx:6OIna43JiAzWu13Qww7uj5kfSguiXZWgMwkDuti27e7PRbSEcbgUoA>
-    <xmx:6OIna_plGsduyDzTNbEPF-4QQBPMn7LZlCwa8RGl_R53KMaLOG3MiA>
-    <xmx:6OIna2G-uYYF-yHOG-Me1iqj1EvL96hsNVlZnMsfZwNH52ARY4ccFcnf>
-Feedback-ID: i80c9496c:Fastmail
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:yqn8Yvo3KSXtsG3DlvT3nqW0OQ3lMZBLqvhcyrekMhA=:ql62dzkrU/m3z3yllw9Bk+E3oxRh/cSio3aH8Me8pAA=;
+X-ME-Sender: <xms:D-MnazNzMJCPP2o4YrcKZsrxZr86zHD9EgyffkwJxhwDuB1UFAONqg>
+    <xme:D-Mna5Ysu6cReuMRRnJm1uSf8lGUfMNFSldFpg062on6B8APtlKiWOPpXaFh4ikz7
+    yjPMKMXQoEL9MfQNRYbzXS2lgyhwCeASxIYiNc7gTIP6pMamq6iX34>
+X-ME-Received: <xmr:D-Mna1zT80odpdoumpQFbvWaGzlPMNQZffxzHFTNlSo_WVYyFpbzIGJNadRSwPFsXxdb9t0Erm3qvEIT4h_vVOVj9G7cXcM>
+X-ME-Proxy-Cause: dmFkZTFevxLDeTngUjz+9/uqNWROH2CUUjoGaDKe0RBtq6TqwIlr4HdWTMb5oewT49k97X
+    C1KIfNCK6/R+XD1odbfrwlbkp8zx7fKCiaZ8orbb+670gRosJ1lTq99ddjYPBLviyPpgnF
+    Zr3PG/8gry92zaRDdNsKuCAxWxGPTfs0dXeGX7D9cBYEI/C9rGBboTrbJcTyQufcb3Z/NQ
+    q4GQ+akuNLbMouBMdtE9smRnrDAcYR0sCVYyjKi0+THj+SRwr+QDXeVEJiZob9coXJGzV5
+    4bMVRKMOxyDwo+pdO9LfkW44XJCXTxOaL+kCDXe+npcpCn8mXVlRZPJweNSR9phtazztQV
+    kBStIkoGOZTh1LGx9IC8m0WV+hZrfcClWfZJQYyIucAFgIeZ//CUw2KaGWHUw3BLMJuh0f
+    yGZ+Hqdm9merEYVHCMACD27tWNPoW/B6VVV5nYSLYYVsoMyTJBStE8t5U+BiRbrGW2ifzi
+    iYv2pDyv/YuQyYXHTsttBzQj3Y82gF7/hL3fmIAv+83lzDevqplKClnduCx9ajfRCf1oKG
+    4WSFoYh4yWSuaBltG6GJsT9Ya2sVLE7gO3WCtYlV6nzxOdoREKrF2Cp2JnL4yO5VpRSFku
+    KKCTfdZyfZQX2xitQzyeRYJavx27ZpsyXh/fpcztHmcYTKj3lxHeLhGUJiUw
+X-ME-Proxy: <xmx:D-Mna8KMsrVnTU38jh9bP5zKlWwUoNH4NgGvAHRmhL_BxU6ijMoQyQ>
+    <xmx:D-Mna3rNZmnKMoO3HPIfUmoQMDNqIopVxS5MnMspNEo929ZwaOLz4g>
+    <xmx:D-MnazJDevsNDDMQyor2hohUdpaj9RhVm_1UVRFb_aW638DyGvYrsw>
+    <xmx:D-Mna0RFm27mUnx7oN38uezE-9U4VmkxzbAkEfa2wxW-YnZYTmpT0w>
+    <xmx:D-Mna4rgQluxvFbEZTPJZcg5Y-sqSo7dYxcYIqDUiG1X3jwxwXXTFUM->
+Feedback-ID: ie8e14432:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 20 Dec 2026 09:15:04 -0500 (EST)
-Date: Sun, 20 Dec 2026 15:15:01 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] media: rcar-isp: Fail buffer preparation if the
- ConfigDMA buffer is full
-Message-ID: <20261220141501.GP1104229@ragnatech.se>
-References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
- <20261219184950.913310-4-hyeonjunhong330@gmail.com>
+ 20 Dec 2026 09:15:42 -0500 (EST)
+Date: Sun, 20 Dec 2026 23:15:39 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Daniel von Mitschke <hello@danielvonmitschke.com>
+Cc: linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management
+ ORB login response
+Message-ID: <20261220141539.GA332498@sakamocchi.jp>
+Mail-Followup-To: Daniel von Mitschke <hello@danielvonmitschke.com>,
+	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+References: <20261220092817.GA312616@sakamocchi.jp>
+ <20261220104108.61140-1-hello@danielvonmitschke.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,107 +128,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219184950.913310-4-hyeonjunhong330@gmail.com>
+In-Reply-To: <20261220104108.61140-1-hello@danielvonmitschke.com>
 
-Hi Hyeonjun,
+Hi Daniel,
 
-Thanks for your patch.
+Thank you for testing quickly. I'm glad to receive your successful report
+and to identify the cause of issue.
 
-On 2026-12-20 03:49:50 +0900, Hyeonjun Hong wrote:
-> risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-> full, but none of the rppx1 block handlers that call it checks the
-> result of the write callback. rppx1_params() then returns 0, the
-> remaining register writes are dropped without notice and the truncated
-> configuration is queued.
+On Sun, Dec 20, 2026 at 11:41:08AM +0100, Daniel von Mitschke wrote:
+> Hi Takashi,
 > 
-> Keep counting the pairs in the writer once the buffer is full, without
-> storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-> the count is above the number of pairs that fit.
+> On Sun, Dec 20, 2026 at 06:28:17PM +0900, Takashi Sakamoto wrote:
+> > Oops. v6.18 is used in the Raspberry Pi 5 board, Please use the following
+> > patch with the expanded macros:
 > 
-> As the result of the write callback is not used by any caller, change
-> rppx1_reg_write to return void to make that clear. The rcar-isp writer
-> is its only implementation.
+> Thank you, I tested the expanded version on the Flextight X1 (Raspberry
+> Pi 5, BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel). It was
+> applied to the unmodified sbp2.c, without my coherent DMA change, so the
+> response buffer is still mapped with dma_map_single().
 > 
-> Not tested on hardware. Build tested for arm64 with W=1, and the writer
-> and the prepare path were checked in a userspace model built with
-> AddressSanitizer.
+> First, as a control, the unmodified driver:
 > 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-> Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+> - insmod: "logged in to LUN 0000 (0 retries)", then "error status: 0:9",
+>   no sg device, so the corrupted login response is reproduced
+> - rmmod: "error status: 0:9" again, the logout fails
+> - afterwards the X1 refused every login with "error status: 0:4" until I
+>   power-cycled it, presumably because it still held the old login
+> 
+> With your patch, after the power cycle, same procedure as for v1 and v2:
+> 
+> - insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
+> - three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
+>   short): each time "ORB reply timed out, rcode 0x11" and "failed to
+>   reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
+> - rmmod and insmod again (logout, login): ok, INQUIRY ok
+> 
+> No warnings in the kernel log. So the cache line sharing is enough to
+> explain the corruption, and your layout fix resolves it on this hardware.
+> 
+> For what it is worth, the Raspberry Pi 6.18 tree (rpi-6.18.y) already
+> carries __dma_from_device_group_begin()/end() in dma-mapping.h, so your
+> first version would have built there as well; I used the expanded one as
+> you asked.
+> 
+> Tested-by: Daniel von Mitschke <hello@danielvonmitschke.com>
 
-Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+The v2 patch has been sent for v7.4 kernel, thus we have enough time to
+work for the complete solution in this issue. I suspect this is a cache-line
+sharing issue, and in my opinion, replacing the existing code with the
+coherent DMA API is not guaranteed to work on every machine.
 
-> ---
->  .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
->  include/media/rppx1.h                         |  2 +-
->  2 files changed, 14 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> index 611dfbea52ad..1385d070f88e 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> @@ -503,20 +503,21 @@ struct risp_conf_dma_write_desc {
->  	unsigned int count;
->  };
->  
-> -static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-> +static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
->  {
->  	struct risp_conf_dma_write_desc *desc = priv;
->  
-> -	/* Bounds check */
-> -	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
-> -		return -ENOMEM;
-> +	/*
-> +	 * Increment the number of pairs but ignore the write if it would
-> +	 * overflow the buffer. The count is checked before the buffer is
-> +	 * used to detect the overflow.
-> +	 */
-> +	desc->count++;
-> +	if (desc->count > RISP_IO_PARAMS_MAX_PAIRS)
-> +		return;
->  
->  	(*desc->buf++) = desc->base | offset;
->  	(*desc->buf++) = value;
-> -
-> -	desc->count++;
-> -
-> -	return 0;
->  }
->  
->  static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-> @@ -541,6 +542,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
->  	if (ret)
->  		return ret;
->  
-> +	/* The writer can not fail, check that all pairs fit in the buffer. */
-> +	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-> +		return -ENOMEM;
-> +
->  	/* Fill params header. */
->  	cpu_addr[0] = desc.count;
->  	cpu_addr[1] = 0x0;
-> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-> index 2e761046db38..0ea4c7e41265 100644
-> --- a/include/media/rppx1.h
-> +++ b/include/media/rppx1.h
-> @@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
->  
->  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
->  
-> -typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-> +typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
->  int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  		 rppx1_reg_write write, void *priv);
->  
-> -- 
-> 2.34.1
-> 
+The patch you evaluated leaves room for breaking down the
+sbp2_management_orb structure into several smaller parts. For example,
+both request and response fields could be kept in function-local
+variables rather than being placed in the all-in-one structure.
 
--- 
-Kind Regards,
-Niklas Söderlund
+I suspect that the sbp-2 driver has been extensively tested only on
+machine architecture where cache coherency is guaranteed by the hardware
+itself (e.g. ia32, amd64, and 32 bit ppc). It is quite possible that the
+driver still has similar cache-line sharing issues elsewhere, such as in
+its handling of the sbp2_command_orb structure.
+
+Could you please check the offsets and sizes of data structure, taking
+cache-line alignment into account, particularly for the memory regions
+whose addresses are passed to the target unit for DMA transmission?
+
+
+Thanks
+
+Takashi Sakamoto
