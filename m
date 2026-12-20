@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774190;
-	b=bTw8qS+Pu1KLPaDz87JjjCHZZr6WfHKtV8nLWoHOdAqfullfHYbF3ZuI1Hw1uA2ldfyO
-	 Dn82q7UWh2uRQFA8YfKlQmzi2mr2ISEqgSVR9G/F2+YiibhRfViQEj/RSKhpUr6+zqKgH
-	 UbZWCtxY9scareAYQRs1YTq4HKq2xfA58VjZiL4yCLcsmS/NWz1AdfAR5Bp0nTW4ojIJP
-	 Ep21lZXBmb75JIr+N2z2u0AOiYsZ5HIGl3xrYkbhXvwy8LROSiBN8ns9LyaAKfJzRwQU6
-	 R8LhttsEWVGKFKwcH3b6knHMHFkZdkUlvrihSPrminPQtcEBMmjTWdGnG62v5Rxrvug==
+	t=1797774224;
+	b=c4K8+jUMwB+tHgzugAH8SIrZWJWSesr28sUqIN0opKy39TTWs9B1yh6sb9iTatSA6VQg
+	 xEJtEVODIx5yBLPP0IXHOK1yZiSb38h4EMkUOoud5VeSu4mKG6+9zfh0+Vbj47m4igCLz
+	 DNJ3p/0BbXWR5i9m6SQFH51ciSLEGSYhfEoZez0CMiUw3SZzFmjNVWvlY3j4LqsBqz7qy
+	 Y/o7mvfvCRX1tnsUOqKe20tcs1w/Ibd0TygssQO01R5n/0ldjn0Zx9UgbYqtWoQRLwtuq
+	 NmFyydm4GTZcwj2YWXRlCmLI/3/q0NuEcjLOHmtZQvBzJVZKfF7I4FnNV+T31hz6ecw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774190;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=04FFH0oZG0L0BJGp9u1b1IIZcrMLk7QCYtpfeUs7EzU=;
-	b=Ut0QC3bl3kPtz9BMkU9mGYDTf7wvUuFhxMTYixrC057EFsVA2qWReJBrTHbav0t7ajRd
-	 TCi/qTLqj+4Dmo/iUc30P67tM+lrtIMzugYA3JxfA4dfB2XTWza1gFgDg4wBn5tA28T06
-	 56TBOq4ti/ugLNcXAp1iWg4d1vuYHgfLv6EgMTlxL4sJNb1v9d6SXFtt9gjE+GL9IAk4h
-	 8CCteouTTSdzdFA7Rc4k/uNC4o1jI4x/bjIJgIK8IbnHMJf9GOsKZP3BQlbcX7lo82mYN
-	 jWeRBfDk7qEEoQQEsRKd0rvhW1Q73DfUhhO6o45WNGz4fvQiubhyYntU2vRgzHooDrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774224;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cuGdKsmSP/pPWMp1OUDbv7dtmFRRUWXz0cy9IEYaQvA=;
+	b=0hiGq3ILMT+Y9gO/znbUCWxeVonIAjp80OtaLHa2NLVlhoPPVQwNSHlMRC055QXnUiNA
+	 /3C03W76IGryI25V+llt2YKnRjlnO2XFjPVcaPctyMUwzXTeddpt8Qo8CC5G25r56OAbx
+	 a7T+wjpaJK/mvcAY6WwYythQNbgb4Bt2R7upe1IKr0syPwGWgNLSpRprF5IvLokWAH8Yl
+	 8E0kj5NoKPUhTNsSdTnfPHv8yGdcjHDgk/5QLxGvCDgvN1imQWBKDoAWh4zwhGYgCTyHF
+	 ynr5z2YdQb0XeCmYz44KH0IQ13RfwgT2srdHFk34pwnF7VN1/D25StLeToCEAF6CB+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=KWmYcefS;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dH7OV52S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6504B606A32F;
-	Sun, 20 Dec 2026 13:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6504B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D781C606A31A;
+	Sun, 20 Dec 2026 13:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=KWmYcefS
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925e3ab;
-	Sun, 20 Dec 2026 21:43:04 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
-	Frank Huang <frankh@marvell.com>,
-	Amitkumar Karwar <akarwar@marvell.com>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	Nishant Sarmukadam <nishants@marvell.com>,
-	Marc Yang <yangyang@marvell.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: mwifiex: Hold ra_list_spinlock around mwifiex_ralist_add() in join
-Date: Sun, 20 Dec 2026 22:43:04 +0900
-Message-Id: <20261220134304.4173901-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dH7OV52S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEBDD1F000D9;
+	Sun, 20 Dec 2026 13:43:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797774223;
+	bh=cuGdKsmSP/pPWMp1OUDbv7dtmFRRUWXz0cy9IEYaQvA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dH7OV52SMPmnVXDK92lDtfpl4Y9bfxTgI9HVdn7gKXHCne+rU+rGcGmWtHv2hTNyO
+	 p51g26lNy1XE915CnUlpKFnj/PBGuYrLtpDqagrhNVyPkmQf1a/eWJYN3AyHtyu5Sf
+	 idb1yWge1+TYCWzz8G7qhukxxv60AEZASxM6ZXpnWwZhuiP94Vo/P0EA+EFNaB/5j2
+	 9XAYgBCZT2Gtqd4yCxbwXrjGhfQ5C2u9P+31SiOz814+xpgFr+6hISpVuwiqSRCMnX
+	 i4/SEiWT0DOPfYLTuO2W5IPuC4nQ5n8G2SzznDTToGrWXYvxDT0ILL7QFruPifWru7
+	 OHPR3kAR6aBng==
+Date: Sun, 20 Dec 2026 13:43:34 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Viral Patel <viral8854@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Dixit Parmar <dixitparmar19@gmail.com>, Victor
+ Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
+ driver
+Message-ID: <20261220134334.678aa51e@jic23-hlaptop>
+In-Reply-To: <20261220124342.1c1c4287@jic23-hlaptop>
+References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
+	<20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+	<20261206235153.6fa0be86@jic23-hlaptop>
+	<CAFkCdFz6-X9zJdpj0KtjbDL0HBDkx2A13iOy7-m3ZfB4eynYFw@mail.gmail.com>
+	<20261220124342.1c1c4287@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,61 +68,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b111f203a1kunm33c0d75cb4ded
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0lCVkMYHR9NSkgfTUNCSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=KWmYcefSniTwyQyXEVRk91kzkWGINU2iIFGpA4SrdiGBTZwD954DM+mGK+QtB1XklbxSbgK9JaP801kqm8YDzkmXokInP0EKSriuk37MZcbbc5VVQCj/2y1kyiqNHew1+VEFcIS2KPBcZiJAd7I3osYpY1QjWzjrJgogzplH9io=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=04FFH0oZG0L0BJGp9u1b1IIZcrMLk7QCYtpfeUs7EzU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-All other callers of mwifiex_ralist_add() (via
-mwifiex_wmm_get_queue_raptr()) and WMM TX and cleanup paths accessing
-priv->wmm.tid_tbl_ptr[i].ra_list hold priv->wmm.ra_list_spinlock.
-However, mwifiex_ret_802_11_associate() calls mwifiex_ralist_add()
-without holding priv->wmm.ra_list_spinlock, racing with concurrent WMM
-TX and cleanup paths.
+On Sun, 20 Dec 2026 12:43:42 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-Acquire priv->wmm.ra_list_spinlock with spin_lock_bh() around
-mwifiex_ralist_add() in mwifiex_ret_802_11_associate().
-mwifiex_ralist_add() only performs GFP_ATOMIC allocation and acquires
-priv->sta_list_spinlock, matching the existing lock order used by
-mwifiex_wmm_add_buf_txqueue() and mwifiex_restore_tdls_packets().
+> On Sun, 20 Dec 2026 10:20:28 +0530
+> Viral Patel <viral8854@gmail.com> wrote:
+>=20
+> > On Sun, 6 Dec 2026 23:51:53 +0000, Jonathan Cameron wrote: =20
+> > > Please take a look and reply here with a brief answer to each one so =
+that
+> > > we have it for the record.   =20
+> >=20
+> > Thanks Jonathan. Brief answers to the four Sashiko points:
+> >=20
+> > 1. [High] The broadcast reset in probe resets sibling sensors.
+> >    Valid. The user manual (section on reset) recommends the reset
+> >    sequence after each power-up before configuring the sensor, as spikes
+> >    during power-up can leave it in a wrong state, so probe sends it.
+> >    But the 0xff/0x00 frames are not addressed, so with more than one
+> >    TLE493D on a bus (up to four with the A0-A3 variants) probing one
+> >    puts the others back to their reset configuration. A single sensor
+> >    per bus is not affected, and that is the only setup I can test. I
+> >    plan to handle it in a follow-up together with power-loss recovery:
+> >    when a measurement times out, re-init the sensor instead of failing
+> >    until a rebind, which also covers a sibling that was reset. =20
+>=20
+> I'd be tempted to not cover this one unless we have real platforms.
+> It might be possible to check for sibling sensors and just skip the reset
+> with a suitable warning message if that occurs. Maybe even add some track=
+ing
+> to the driver so it resets only once for each bus.
+>=20
+> >=20
+> > 2. [Medium] No I2C bus lock across the reset frames.
+> >    Valid. Fixed in v4: the four frames are sent with __i2c_smbus_xfer()
+> >    while holding the I2C_LOCK_SEGMENT lock.
+> >=20
+> > 3. [Medium] A torn read is possible with clock stretching disabled.
+> >    Valid in principle. The driver waits out the typical conversion time
+> >    and then polls Diag, but a conversion that finishes during the 7-byte
+> >    read can mix old and new bytes, and the single parity bit only
+> >    catches some of them. The fix is to read the data once more after
+> >    Diag shows the new frame. I would like to do that as a follow-up once
+> >    I can test on hardware again, unless you would prefer it in this
+> >    series. =20
+>=20
+> If you aren't seeing this in practice with some long runs of data capture
+> (24 ours or so) then maybe just treat it as a corner case that should nev=
+er
+> happen?
+>=20
+> >=20
+> > 4. [Medium] No power-up delay after enabling vdd.
+> >    Valid. On my board vdd is always on, so I did not hit it. I will add
+> >    a delay based on the datasheet's power-up time in the same follow-up=
+. =20
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no Marvell mwifiex hardware
-was available). An LLM assisted with this patch.
+I'm not sure if leaving this one for now is a good idea.
+However, I did a little datasheet diving.  Looks like there is a constraint
+on the power up ramp, of 10usecs, but nothing to say when the device becomes
+active after voltage is reached. The ramp is the regulator drivers problem
+not the consumers.  If you managed to find a time until device is powered up
+post rails reaching desired voltage, then point me to it!
 
-Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/net/wireless/marvell/mwifiex/join.o with GCC 15.2.0, zero
-warnings).
+Jonathan
 
-Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell mwifiex driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/net/wireless/marvell/mwifiex/join.c | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/join.c b/drivers/net/wireless/marvell/mwifiex/join.c
-index 259140395d353..dffa93012122e 100644
---- a/drivers/net/wireless/marvell/mwifiex/join.c
-+++ b/drivers/net/wireless/marvell/mwifiex/join.c
-@@ -822,8 +822,10 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
- 
- 	/* Add the ra_list here for infra mode as there will be only 1 ra
- 	   always */
-+	spin_lock_bh(&priv->wmm.ra_list_spinlock);
- 	mwifiex_ralist_add(priv,
- 			   priv->curr_bss_params.bss_descriptor.mac_address);
-+	spin_unlock_bh(&priv->wmm.ra_list_spinlock);
- 
- 	if (!netif_carrier_ok(priv->netdev))
- 		netif_carrier_on(priv->netdev);
--- 
-2.34.1
+>=20
+> Thanks,
+>=20
+> Jonathan
+>=20
+> >=20
+> > v4 has Andy's changes and the fix for point 2.
+> >=20
+> > Thanks,
+> > Viral
+> >=20
+> > On Mon, Dec 7, 2026 at 5:21=E2=80=AFAM Jonathan Cameron <jic23@kernel.o=
+rg> wrote: =20
+> > >
+> > > On Sat, 05 Dec 2026 12:51:25 +0530
+> > > Viral Patel <viral8854@gmail.com> wrote:
+> > >   =20
+> > > > Add a driver for a 3-axis Hall effect magnetometer with 12-bit
+> > > > resolution and a built-in temperature sensor. Communication is via =
+I2C.
+> > > >
+> > > > The driver runs the sensor in master-controlled mode. As /INT is
+> > > > combined with the SCL pin, the interrupt and clock stretching are
+> > > > turned off.
+> > > >
+> > > > Communication uses raw I2C transfers rather than regmap. Once the PR
+> > > > bit has been set, a plain read always begins at register 0x00, and =
+the
+> > > > register address byte of a write also carries trigger bits.
+> > > >
+> > > > Channel data can be read through sysfs and through a triggered buff=
+er.
+> > > >
+> > > > Datasheet: https://www.infineon.com/assets/row/public/documents/30/=
+49/infineon-tle493d-w2b6-datasheet-en.pdf
+> > > > Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-use=
+rmanual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
+> > > > Signed-off-by: Viral Patel <viral8854@gmail.com>   =20
+> > >
+> > > https://sashiko.dev/#/patchset/20261205-tle493d-v3-0-19fc44f81339%40g=
+mail.com
+> > >
+> > > Some interesting comments.  Not sure there is much we can do about al=
+l of them
+> > > though given the unusual nature of this device!
+> > >
+> > > Please take a look and reply here with a brief answer to each one so =
+that
+> > > we have it for the record.
+> > >
+> > > Looked good to me btw, so with those minor tweaks Andy asked for v4 s=
+hould
+> > > be ready to merge.
+> > >
+> > > Thanks,
+> > >
+> > > Jonathan   =20
+> >=20
+> >=20
+> >  =20
+>=20
+>=20
 
