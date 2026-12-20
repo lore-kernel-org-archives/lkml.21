@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771367;
-	b=I1fF+99ZgTCyx+KIzmMvazuQ2D9xMMpD5nOKfoY/KprEfcmbnoix2CiJZKiVnkYYa46T
-	 obursKsA37JZfY+qasYEGdV/2jwvjPxdj6bKzb44+tujp8vCgPACyGIpOSS/rLi7JVzK7
-	 JBUt7xfK6v3arxxuAbW4t8HipA8CEl5IcunXq0luUfG/9XvvDHXAUloiPRp9Z1fREYZou
-	 WvAj1sJ4W5PpPMbv24Lj638eVYYGguHnyYTxQYD1OI4S7yPvMAFG5fNJrzkyDmofJDlm9
-	 q5FZsxFMnxq3ZY4qZ/AYtdPdba0YIJGsrCIHVWNMXRjUC+EQl9WsilchLsdJx2kRv2g==
+	t=1797771422;
+	b=SqvZ6GSOFoW3oLQGp28p2dKuYiJA49XyZSUjEOqiWt3yGs1GE26arTwQOCKvz8VReE2I
+	 vmlqM/6ztqbUsqX6O1JDvICTvCs2tW/VDqqON/LZ35UU5tWDxj5jfLah40bUeXPxleokE
+	 ycLTZhd3/Mohh6+c3Kbw6Xh5Z6T9WDeHOEFfZpvuKBfNhLiFuzh9Nyo5hE/4aktz5913l
+	 g/Way7DZC/xwUTsHJrUAUPS8y0nI2wS9/uwunZ8x0ZSZkHWoCYDRdjQlxAT+sMqQC27wR
+	 shPKR05rGiOisc7iBIt/nhvFHrM/QmCUOYgvaul3iHDzvaS5k1yNX706x34Z7G4UHbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771422;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:Message-ID:To:CC:Subject:In-Reply-To:References:
-	 X-Bat-Referred-Message:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DhcONPR0YJwn18pyGCH0G+mURDqYk9PLP9xLKUD7OQ8=;
-	b=kO4wzRPEK3wBWvcbxmNLlE1R5EY1t4wDQVFgmSljQ5yQ3/F6nWD7WZS213MFnVEC98TZ
-	 3v/rRovT0VbO7KPbLSJs6wcSFjGpI1rAESTHNNKwOeQjUBSbzO17urfDO8wUe0uDHlEma
-	 f5yW/uqAAbv6mfmcTobnQVw3dHl9Y4lu7Cq0pf1GQreRPeBVCIAtYmjRPDfgTTAJ00gzD
-	 5Di7kwR6zKcvF22uGa6A7XxArMvSZmwfSVLV7bm+iCl2y88NSxp10JBi1n8Ble3wLxRhA
-	 SXukun5YeVucd7ZzONokOo+x11jRenO+y1TIrV2YudmJiurnN3/raXyQUBVxql6uZvQ==
+	bh=UxlRLAkJOw8OhOWn01vME+mgPtqZ8tqSs5sGK9tljhQ=;
+	b=rRJ1qb2bZPxmUgv8Fb0mnnV0Ahu6IQWsHzI+TwVfoEruJpaInXOd7fEShKouoSKDj6Ng
+	 Y8oPehTxTQzUY2OtZwIk1mwS7MU6a8sWk2G04Ksn7e12ldjVgdpxnpFzBfza8Lc/SwBEE
+	 B7CW+5/V2kNChwung80evR5c7zMYHxFL7vc13niqvZHDjLx2zEtIdt7M9ubgxyGyWAxUV
+	 JWODZeWa1uPiLHL9l/p1YA7ttnbpSRyIxIYEAovyuGNCM/AzO8fIgNpvW6c/JQT1WtlCB
+	 pLmwMs6/iRAiRwMPOWvmoU2k3BKE91sF6WKn5f/FCOqMmUZw40awByLwE4e+jZM6qDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXKKBITS;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHO847OL;
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D53606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D53606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CFE606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CFE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXKKBITS
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3be8dc1fb10so6536901fa.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:56:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHO847OL
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f04b691931so1143453e0c.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:57:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797771365; x=1798376165; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:message-id:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DhcONPR0YJwn18pyGCH0G+mURDqYk9PLP9xLKUD7OQ8=;
-        b=LXKKBITSmgWW47ErTIsdg5Lmpfgormt03RIRCbEXHoN5xvIf666oK0V0Pa+58Csw9t
-         mGkvjVTidS1l3Hu+A5d8/v7eL9NwQBDgO7A9Vsf0aX/SD87fpKjcTkqOQ/gW4iWqT3i7
-         oLCcTKcYknuFpKOi0awuW1iXMJpZKgbttqu8r6Bosbv22AGNOnSgZmyLTGpL68Nr2qnl
-         BtYXJ8/mq+Ge0lht5v5a3rhPWy8elE9RegdVByaQsHuwRfFnyM6RFH54pDP1e3jU0+Nz
-         GswO9yxmJ9jvuIaZwTWh/YtSFWghXLXQJHSVehBNXpbyF2KWD3ShgP0fsEp8uWdmV7Dc
-         2+fw==
+        d=gmail.com; s=20260707; t=1797771421; x=1798376221; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UxlRLAkJOw8OhOWn01vME+mgPtqZ8tqSs5sGK9tljhQ=;
+        b=hHO847OLc327qNoqUts2cpq4r0YknHeNZJvzwJU7BRuLrcQ1NufliknQJ9S0i6+K8y
+         g8fdnmU7nqSNRMZUpvP7jlbsTYkwKm0Oj8U3hQlAzI0ZwNsNV6VLJ4tF6iP09VfcnuOd
+         AabVoMaBQzHXibg0hY//xgZl37MMpln4NSEYIStm303XjJdEiVGfaqeDc9k4sbo1Vb2v
+         2DGgU3caS9Xn9EATjASFu6TSaDRMNpFc7CoMhKzDbiKTleaCbb/4+2MaCslBug0fT7sn
+         PzKhvbuGB/ahPifeDr5OqZx17Mhi4ABo5Zzmp+lR8N/VL5PdC6fYhDSIUerklNdP592G
+         byrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797771365; x=1798376165;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:message-id:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DhcONPR0YJwn18pyGCH0G+mURDqYk9PLP9xLKUD7OQ8=;
-        b=aibEom7DAGm3LkWXCogpH8vWqEd4BWp7JR4esUqKBvjhWjviytAQLgqeElIAVRpq+w
-         FcBoDRS8cIGYX7gAD1E4a1qse65jgPsS6G9iYRlvgbpP4+NP9Zr0evCsGQg2K9/oNirX
-         Piqncb1kPwoTdVU4ntlrW6wo/+O6kvk6b/jHrUjnPeRzyibJtStsF0UmXrZ5V7rkVNFH
-         G02R518mA6zMiDwxxC/oLaqAglbxnnuOQ04vgSyOaNRhqvybCFLwc+q1X522VYkq8dy7
-         s9oz7d3Lw7kyj67Hyf47v5Kxgc3M1cREQX9tIyZOd08C15bEuS/x1IpZW84HFhWGR0Ni
-         U1cA==
-X-Forwarded-Encrypted: i=1; AL+hErHbvY2VTnSERJKr0xZbEbkm4VOmtzuvHfhwP8MuBA/jRxPeOkJrGwTXR31fYLcvqPv2YXumykL4g8vdiyY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOLhVEakLO2K2+VkJsbFTqfrQARTzRhmcLZu7NUXZCfI8QUOcN
-	AeolUA4+UsyLFoR5zQ1hdDHMAeCMVqHm9SXpuWrH5M9lbni2y/ibm74S
-X-Gm-Gg: AZFdTZcKrwpzgAimPIHC+Wfrl5PwQo3mR7fFef0KaIYicZpd2aEWdNb61keoWI7JZRY
-	aLFiQnNtwHip4dmPAYfXLstBNUySTa7NhMeJvcFC2K+BqF1eHiDkUPO5XmsewywBtMREYiiOeHu
-	dZ8Cz3VfFLAuHSETs3YQmyzifDB/U6Q1iRUkSznjFUdSxyTHuFNihIVU9dc09KRlXxpUOTYPfK2
-	1+jKFyMIamvkx7s4uLpTp1IYseR7Lw8wDsqsxTbFb/6vYwJW5XVLv3PeyUPwRAlgWFoGd+W77En
-	LRzTJiHi9TP7KHfuQwpcRB8JUciel1dSvmjmj8WEwm/cVf9+xJq2LTykff44oFT6uXChUxRT7wu
-	mUXatotMGnHd2MXTVvsj9gWD2pWp6hxzK4kD4fPKqt/YQmoaDYCM7aXjI6udqHY6c94h4T+KZb5
-	q9WMO/OwegpzwK30hp7Sl1EoObpdmkvxhTGeKZjWVAvB3kne+rQnh8aDr5LBJhSRypPakBMrAzP
-	mbqHxK/AIpvN3CL101VxNOnD2FU8Rm14Yx+hw1uRolNVrQTEtObLjqrZD0YLG0GlbRGMsLF7J3o
-	h5Cwgg9fTMaCwxAC08Fbl93cgvkjjK8fxTLzVLcxLBxl7k5saQZoH/BYJwYYHuaGNyUIVORxVEP
-	yPII=
-X-Received: by 2002:a05:6512:a83:b0:5c5:7a60:92b2 with SMTP id 2adb3069b0e04-5c5808e493dmr760551e87.5.1797771364628;
-        Sun, 20 Dec 2026 04:56:04 -0800 (PST)
-Received: from ACME.lan ([178.184.250.4])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9e5cfcsm939239e87.45.2026.12.20.04.56.01
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 20 Dec 2026 04:56:03 -0800 (PST)
-Date: Sun, 20 Dec 2026 20:50:06 +0800
-From: Nikolay Vostrikov <anergo@gmail.com>
-Message-ID: <1095889107.20261220205006@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>, Ulf Hansson <ulfh@kernel.org>, 
- Finley Xiao <finley.xiao@rock-chips.com>
-CC: Jonas Karlman <jonas@kwiboo.se>, Alexey Charkov <alchark@flipper.net>, 
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Shawn Lin <shawn.lin@rock-chips.com>
-Subject: Re: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
-In-Reply-To: <153806355.20261217043224@gmail.com>
-References: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>  
-  <rLlFCASIQq-NxJPUcGQkCg@sntech.de> <2810628439.20261215224919@gmail.com>
-  <153806355.20261217043224@gmail.com>
-X-Bat-Referred-Message: msgid:153806355.20261217043224@gmail.com?to=Heiko%20Stuebner%20<heiko@sntech.de>,%20Ulf%20Hansson%20<ulfh@kernel.org>,%20Finley%20Xiao%20<finley.xiao@rock-chips.com>&from=Nikolay%20Vostrikov%20<anergo@gmail.com>&folder=\\anergo@gmail.com\Sent&subject=Re:%20[RFC%20PATCH]%20pmdomain:%20rockchip:%20Keep%20the%20RK3528%20VO%20bus%20active&date=20261217043224&size=0&uid=17&baseindex=16&action=reply
+        d=1e100.net; s=20260707; t=1797771421; x=1798376221;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UxlRLAkJOw8OhOWn01vME+mgPtqZ8tqSs5sGK9tljhQ=;
+        b=BODoUr9I2IJImgGUV9HpDY0yVbsZpKm8PUmSsuPsfmE7yUAEGG4f8Xf6AtC4kMwYUb
+         cnMDmCvKudPp4E5GqYm1un11eQ2ayRqnO3d3bbot+zHDnIxpqLA2x5BIh3f0s5p8LH6D
+         8/zx85uGF6jXogLsPooDiObGlY9+bmqhDgkvmjSCqD8XCMc7kACcz3/gglVmFRClf3Zc
+         x+D3l5UZjy8d/wCVAJuk0M61mxPollIDPN9arxOLiD/j5X0CGe6H+3VGCeL+q1BoEQvM
+         rc5F71fFY7EWe3cGHqiZG0PkDPHuhMV3C5fLAg9TuM14JdQsA+Utu0yQNKC36Q293SZB
+         Zh4w==
+X-Forwarded-Encrypted: i=1; AL+hErERNg4tRfKbXMvCif4TFfwXcooqfNZPZxoPzdqRQGPUysXw/rS+wjJUeaACRCpZL68ftUsTx4Zi5Al7J54=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyRXbpQv72ppdBmala+6A+KIML4szhqthRu3SP91CtM8HWv3pM
+	v3BRjtjwy7/R7dS/Bup2mQiJHVtf5X4yPOQo0F2U8i91tUIvmP85ikAInzE6taBMARaO2w==
+X-Gm-Gg: AZFdTZfEv1mZFc/bj3sfOXaobdQ6QbFJ1KdDxqo45GGPp3P+G/Z/aFVgxnBbeiMHx6d
+	Okq/6GgkVjNW/iL7O5H350OqKJdKosZeKmHpzraOkt9Mmvmxg806T6wvXRRYJuogRIPotYh5ii5
+	9fLi1C/O/XnW1RvbWFqAFzhRS4HYg8jWZU2feIbDGABmKciMxHVdjtV+33FL9vqzUZgpMRBC2bs
+	3O7W/inkBj3mWSa6m4EMcmqwFdFmWIPXi5eMDSa1p5RNDerOBY2LBIcG59hJZqU8CiDkoYUFo06
+	4etBpuml4xU5lHV5IzJNL09enI8d7KRxzVuhdI8tIMXAmGVOcBUjB0c5KtjEAIbdSAHr1a0RqWK
+	X8Xg6tOqz9Had0deRDkHk1RNvCbWNUWd6MgJQLKx+jw00BZav6mX3nq9zGRRGXmBNzgb9GYCLWX
+	xN33ZJlnSeDQpPkmV7ekpGtD3PcyZU3XL+H/RntPBUV3t/LEtCGVtTeZsH+fhYNwfhTWUixuMLb
+	JyGsl3FtKJbmXNTnolSvm37vvOOeVDoWJz91mBgl4UIH/MH6gtzBRym12hVAjpuOrDChquy0h2V
+	1UDhRCzPiSij9fXsbHhN0TAd96KsEYwCDwr8nk1u2PIidakcIAsnN12a1kAgiAYBSP5TVUaAnrd
+	uk0rU8lEPthgZUecfC+CqLfK1xkF337RH0n14H2Za8a3v5gGkkc4bKpzvCpbr0og3oVlh0a2J6p
+	J/oFX4Gy7ecmxrnvMwq+juQg==
+X-Received: by 2002:a05:6122:4d1c:b0:5eb:2a6e:d3a7 with SMTP id 71dfb90a1353d-5f1d9ee6605mr922981e0c.12.1797771421071;
+        Sun, 20 Dec 2026 04:57:01 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d903cea6sm1085512e0c.14.2026.12.20.04.57.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 04:57:00 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: rppt@kernel.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org
+Cc: ruirui.yang@linux.dev,
+	coiby.xu@gmail.com,
+	akpm@linux-foundation.org,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2 1/2] crash_dump: clear keys_header and reuse flag on error
+Date: Sun, 20 Dec 2026 12:56:32 +0000
+Message-ID: <20261220125633.6117-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,57 +102,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+In crash_load_dm_crypt_keys(), if kexec_add_buffer() fails, kbuf.buffer
+(which points to the global keys_header) is freed, but keys_header is
+not reset to NULL. This leaves a dangling pointer that can trigger a
+double-free on a subsequent build_keys_header() call.
 
-> It is still unclear whether the VO bus must be active for the CPU
-> to read BUS_IDLE_ACK on RK3528.
+If is_dm_key_reused was enabled when kexec_add_buffer() fails, resetting
+keys_header to NULL without also clearing is_dm_key_reused would cause
+the next kexec_file_load() to skip build_keys_header() and pass a NULL
+kbuf.buffer to kexec_add_buffer().
 
-I reproduced the abort before booting Linux on a NanoPi NEO3 Plus
-(RK3528A, PCB 2601). After requesting VO idle, I could still read
-GPIO4 and SYS_GRF just before the CPU faulted on BUS_IDLE_ACK.
+Additionally, in build_keys_header(), returning early when a key lacks a
+description or when read_key_from_user_keyring() fails leaks the newly
+allocated, partially populated keys_header.
 
-U-Boot 2026.10 loaded a standalone program into RAM. It ran at EL2
-with the MMU off (Rockchip BL31 v1.20).
+Use kfree_sensitive() to wipe plaintext dm-crypt key material before
+freeing keys_header, clear keys_header to NULL on both error paths, and
+reset is_dm_key_reused to false when kexec_add_buffer() fails.
 
-I wrote 0x00800080 to BUS_IDLE_REQ (0xff601110),
-issued DSB ST, waited 1 ms and performed four 32-bit reads. I saved
-each result to RAM with DSB SY barriers and no intervening UART
-output. Each target had its own cold boot and a control boot with
-only the write omitted.
+Fixes: 479e58549b0f ("crash_dump: store dm crypt keys in kdump reserved memory")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+Changes in v2:
+- Reset is_dm_key_reused to false when clearing keys_header on
+  kexec_add_buffer() failure to avoid passing a NULL buffer on the next
+  kexec_file_load() (Sashiko AI review).
+- Use kfree_sensitive() instead of kvfree() to clear plaintext dm-crypt
+  key material on the error paths (Sashiko AI review).
+- Clarify commit message regarding kexec_crash_image and the reuse path
+  (Sashiko AI review).
 
-The first three reads succeeded on all 12 boots.
+Found by static analysis; compile-tested only.
 
-    1. GPIO4 VERSION_ID   0xffb20078    0x0101157c
-    2. SYS_GRF SOC_CODE   0xff380180    0x42554c4c
-    3. GPIO4 VERSION_ID   0xffb20078    0x0101157c
+ kernel/crash_dump_dm_crypt.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-    Fourth read          Address       No request    VO request
-    PMU BUS_IDLE_ACK     0xff601120    0x00000000    abort
-    PMU PWR_GATE_ST      0xff601230    0x00000000    abort
-    GPIO0 VERSION_ID     0xff610078    0x0101157c    abort
-    GPIO1 VERSION_ID     0xffaf0078    0x0101157c    abort
-    GPIO2 VERSION_ID     0xffb00078    0x0101157c    abort
-    GPIO3 VERSION_ID     0xffb10078    0x0101157c    abort
-
-Each target was readable before the write. In all six request runs,
-ELR_EL2 pointed to the fourth LDR, ESR_EL2 was 0x96000010
-(synchronous external abort) and FAR_EL2 matched the target.
-
-Each of the six reads also faulted when it was the first MMIO
-access after the request. This included reading BUS_IDLE_ACK
-immediately after DSB ST. In separate boots, reads of CRU, PMU_GRF,
-PMU_CRU, PCIe_CRU and VO_GRF registers faulted 1 ms after the
-request. The SYS_GRF BIU status words at 0xff380030, 0xff380034
-and 0xff380038 remained readable and unchanged.
-
-Since the ACK read itself faults, I can't tell whether VO reached
-idle. These results suggest that CPU access to the PMU depends on
-the VO bus being active. It is still unclear how to issue a VO idle
-request safely on RK3528A, or whether that is possible at all.
-
-Thanks,
-Nikolay
-
+diff --git a/kernel/crash_dump_dm_crypt.c b/kernel/crash_dump_dm_crypt.c
+--- a/kernel/crash_dump_dm_crypt.c
++++ b/kernel/crash_dump_dm_crypt.c
+@@ -388,7 +388,8 @@ static int build_keys_header(void)
+ 
+ 		if (!key->description) {
+ 			pr_warn("No key description for key %s\n", item->ci_name);
+-			return -EINVAL;
++			r = -EINVAL;
++			goto err_free;
+ 		}
+ 
+ 		strscpy(keys_header->keys[i].key_desc, key->description,
+@@ -397,13 +398,18 @@ static int build_keys_header(void)
+ 		if (r != 0) {
+ 			kexec_dprintk("Failed to read key %s\n",
+ 				      keys_header->keys[i].key_desc);
+-			return r;
++			goto err_free;
+ 		}
+ 		i++;
+ 		kexec_dprintk("Found key: %s\n", item->ci_name);
+ 	}
+ 
+ 	return 0;
++
++err_free:
++	kfree_sensitive(keys_header);
++	keys_header = NULL;
++	return r;
+ }
+ 
+ int crash_load_dm_crypt_keys(struct kimage *image)
+@@ -442,6 +448,8 @@ int crash_load_dm_crypt_keys(struct kimage *image)
+ 	if (r) {
+ 		pr_err("Failed to call kexec_add_buffer, ret=%d\n", r);
+-		kvfree((void *)kbuf.buffer);
++		kfree_sensitive(keys_header);
++		keys_header = NULL;
++		is_dm_key_reused = false;
+ 		return r;
+ 	}
+ 	image->dm_crypt_keys_addr = kbuf.mem;
+-- 
+2.43.0
