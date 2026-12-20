@@ -1,164 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797798033;
-	b=UXsyRXwf2/7q60n3zQmGIwL9dgQl7HCIc5YCNJHpZFmE1NqTuBehQHVs1Uo0YZDof3qi
-	 nENalm10dFKXz9vNqK3upKt1nN2GzeJjNzcqaXy0hGH7cBy8v8zhkn7P/FRjVO3HUlYhw
-	 QPvh6BHjFeFxN/lblv/cviz/dCSgQnHCXmULwNyGsR2Gkb0m/UvO9KSvHzVJ463hkoKGJ
-	 WSMQ2EksyR3jiagRsa3sCVRlHXHPyM03y6mEl0lH45TgIAX/xAiFa3a3hW4yxkf9zJw/Q
-	 QGoz9qbjRvc0YqFKRkjM+8XvoHfYgK9oLojgUb2Anl8NB76Al8+kkHD1sGqSiPy5wyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798033;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3gnFycwBQ/Fse3Vq7f6zMi/EjVK7bNisJMFxZs5/LxY=;
-	b=edzCPYlcZP/PqcW+tc+hUsIlNhLkPplY+wCJ4ppwUCqKZ/e719wfnetlaCj0Q1/wU46g
-	 5JfZgtY210wrPmQYymNhlEJb0orMWe+dE+2dTaD5SSVIiTYRCzH5cm1aASTXXnmLrfZL2
-	 f/SxCIZS7FRmw3OzmD3tu1seB9ZcDSB8LmQaUQXwjKePUSRIettC7Fo4dzh5rNnFJWBu8
-	 OZ5Grx6twMcIHCAfh/cdKYbFTJ5rZuZjObg2gd4VKaGyvLxj2JjEg1Fs7C6o9x7esUCYx
-	 bQYh2CoHbpyGNGiimVFhEngLy0npBZLLxpLAKDjWK6SmCkFTim2q/7BYUxCNtn+spJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Aw7Ydr0R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.2
-Received: from MEUPR01CU001.outbound.protection.outlook.com (mail-australiasoutheastazolkn19010002.outbound.protection.outlook.com [52.103.73.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797798072;
+	b=gGsY3BX9JjgEulqs7ei6WZn73PM7qUULoKSWJI+4AdP2tQu6V5IQdG9yb+zLVpCqpubx
+	 0n8BnYVZ9Ize/nE7WJTO3+B7tN9Sx+nNl4DJPRjiWCadlGsbbPhnJA7mXh7j0m5gje8EU
+	 eAHEOOr+Z0zqHykgOuxRmp46E4JzY4KchOVPoaT9CSFHn0fjbCnON8F50Ms/Yrn/t+oPB
+	 JrkgxCrWdCdJGO2al7YtxFZRc+7PNy2WrnXMJ1EEPo2vakw4iniayconC/ysmq8JvaVZi
+	 k5n8ou3Fhom8nf80alyl6bPxlw1QR//+OauC/UvDb9ZxWPo/2/zxXXfkY/apOerZmsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=YNAbfPyJVPqYBz1h/39ZSqnG7XS7qqEoJdSyfIGJGrc=;
+	b=Mj84F3O7HaZcfrciKk+ipwDsr8uSZhlmqfHRJ5WS/ffzpf9w1+spXAToG9MkCz7CS/qi
+	 qbqaGVAORwjKjXUN9GQbRUeGMl2E0Hd9ot6jfR9uVgYzDapU7jAi+AzZRFV3YrSj3GNR2
+	 k5+Eoaw6nEzpOwavwS/KYa7udjM1tKAhMJVPoiwMx3mIPAVRHxHdCJfem0GEdkgN9Mwpl
+	 klRb4Uh1DKPHSJMPqwxiPPM7ibpz9NhczZPUPdPDPEVMWYLKnZ07+xG5O5MMuoC5tehmY
+	 LphazAAc8/f7+rxiNxd4Q9abE+V31AkgT3pH9mtpqlsxfUPMrYF/7eHo2qbNy1ebClA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sF3IPvHI;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC8C606A31A;
-	Sun, 20 Dec 2026 20:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC8C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7062606A335
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7062606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Aw7Ydr0R
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wlO4DA9cCy0NGkp4nJ/n8j+zTRFkfzqG9VdZ5SWaogmVL05iss14dHPEXRlXsZKrkb9AMJVy2eFuSttpthhf+CkpTGjzyBP+j4WbUC6XCbLXhsh40wda9Eu000qNCkj1Xdnff7mDTNUpO5RsCInZQ/oPZcP2vP/7rIqRDbgwGz8vHCJFT+DarLoGLuSrqTBLTzhZhIRboy/iqc253VG+XrmXUZ9w0iOhAFQDtxbW3s8/XzavxIYQqUrPbvD8aAltIp4TLx8P/C1fQrRtUM/XOMxuIQa/lwx3TjxpIGZm4ro95NpXloSnHcacJTxY7IFykz5pthvLtOf70zLfyTaJog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3gnFycwBQ/Fse3Vq7f6zMi/EjVK7bNisJMFxZs5/LxY=;
- b=pXOZuHpYTwEpPY5IfpANSrXodBgt+rLTBnF5yg7UFb2AcvcrfFpVgT7OWVzPOJ+4EgACi7t/ZslL1Dt4qDzcBMCEht0BfxV9h2Ye0qHV40xAQa5CY6MnUSgBNCbuB0NSDeWbYVjP+yAAPrNsMEAvkpft9d7XDAvVw6krmTh7g+y+8Dy2g6cdzKKqwD28af49K7S/SQYaHk1FXgrPAUkH5ZtfxTyzW5ErK2l7q2N+8/Vb8CY00JILutao78M6KjO+PRtLDY8R6uT9CQI9QOrHQoLYIGE7rgIMlI2sIs3J5JXDdD7PWSls5MEeaCshn69qt1afpfy7kOJ3NBL3hbFifQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3gnFycwBQ/Fse3Vq7f6zMi/EjVK7bNisJMFxZs5/LxY=;
- b=Aw7Ydr0RANW11wprz1hdCgp2FZ7zsYidZ30jnYJv+1h9Fgg32ByraVVoGgH8zEkxXzpm6ZX6H8CzH2iHitmGaYPDNYLGGRQdwC5oSNXqZl6rOoLj4KEfuyBtjYkfQYxt6mZ0cjNN4bb5tvGHKzn6KoiKsCPvUPk1M/hQuYtXdG0CfkrGcgKK/Q4jMYRRt16kft6PLSjI67Rgew6Febccbc77WviXt/r6anMWIGIIA3NPQcWn9JCEWoc9v6rH3NEwE7f9JXnZNlbolzpe5Hrua6X0RjtNyGRckr+mAxa5HblisOB7PgAJEo+af8g0hTIutFDhBzKVaWQdzjIalMXgtA==
-Received: from SY5PR01MB10600.ausprd01.prod.outlook.com (2603:10c6:10:32c::14)
- by SY7PR01MB11162.ausprd01.prod.outlook.com (2603:10c6:10:333::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Sun, 20 Dec
- 2026 20:20:26 +0000
-Received: from SY5PR01MB10600.ausprd01.prod.outlook.com
- ([fe80::db5f:2818:b791:cc19]) by SY5PR01MB10600.ausprd01.prod.outlook.com
- ([fe80::db5f:2818:b791:cc19%3]) with mapi id 15.21.0731.009; Sun, 20 Dec 2026
- 20:20:26 +0000
-From: Zhang Jiaxi <Z1529105815@outlook.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio
-	<konrad.dybcio@oss.qualcomm.com>
-CC: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH v4 RESEND 0/2] arm64: dts: qcom: introduce minimal REDMI K90
- Ultra support
-Thread-Topic: [PATCH v4 RESEND 0/2] arm64: dts: qcom: introduce minimal REDMI
- K90 Ultra support
-Thread-Index: AQHdkL+MqyhUOsvZgUmBmF/Y1Uqb2w==
-Date: Sun, 20 Dec 2026 20:20:26 +0000
-Message-ID: <20261220-b4-warsaw-minimal-usb2-v4-0-85beb82cf1b6@outlook.com>
-Reply-To: Zhang Jiaxi <Z1529105815@outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SY5PR01MB10600:EE_|SY7PR01MB11162:EE_
-x-ms-office365-filtering-correlation-id: bb30917d-efcc-420c-31d2-08df5ed6af61
-x-microsoft-antispam:
- BCL:0;ARA:14566002|22091999003|25031999004|24121999003|5062599005|12121999013|15080799012|24021099003|25010399006|31061999003|38102599003|8062599012|8022599003|19110799012|8060799015|26104999009|3412199025|440099028|4302099013|10035399007|102099032|1602099012|3071699003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?NXhVOFFmcW5tdTFqbmYraE9xY05zb0ZQQUltdnVDN0J2MVN2a0RXdkxOc1hy?=
- =?utf-8?B?T0NjUUNyY0RyTTdLNFlyZExXNDdSRE9ZQjVpU0FSTjFyN3lVZ2U1Rm5XbUJW?=
- =?utf-8?B?b0c5akpNVVJNT1Z4RFhlSktUMkZtOE1wYkZWeFFsTkRtVWJ4TnVrRTB3ZWtU?=
- =?utf-8?B?QlllZ1NvMENsVmVnN3NXdEdFUXpKYlhXMENJMnI4N0dBSEZzZHVhWmQxRXFP?=
- =?utf-8?B?dXpzSW1nNkJqOVdCRklYc1BObU1CNGQxb29xUEM4QzUyUVU0WW5PbTUrVS8r?=
- =?utf-8?B?WHQ0MU1UNWhrSDJuSU9HUWNCemUvZzRaVDlwRWxZUDR4NHZIb3grSndNaVU5?=
- =?utf-8?B?OXZ4MEd0aEZkeXQ3Q3pUSTFzUjFLMzg0Q1IrclhneXdtSElaeThaUjAwSjZu?=
- =?utf-8?B?TzRsRkIwdTl2U3BLWUxON28zNmtVM2hnWHNqeXl2cFNTcE1vWFhLcFNUZXRJ?=
- =?utf-8?B?Nk54OXh1ZnlnTkNFZ2FPbnltRnZZNm82djRveUI3Um5iNXFKbG9GN1BZZnRL?=
- =?utf-8?B?YTV4LzNOb044dnhJV3pxR3NqVHY3SE1pd3p3Mkk3TlBsdVQyL0U1aGRUdTlE?=
- =?utf-8?B?TUh2L1BBY09LVWJHWitvZWlFcmR2N01zQUhNY0FGT0tyem9qZWw5eWt2WGph?=
- =?utf-8?B?OEd0U3Q5Tld5Q1RhVW4vc1NIbVJYY1lFR2pzQ29RTFRxdW1pWmgvNEUvSFhE?=
- =?utf-8?B?SHd0Sng2R2xYd3NVRG1KaEdNVWpkSjRlR2tWWkFZQkI0NUNMNUhLZlEyYnlq?=
- =?utf-8?B?d1dXMXJGU2pmeGtjMC9UY1J5em1yenZCUTZIQjh3eG1aejFQdlB2d3B3TG54?=
- =?utf-8?B?Vkt4TXRlOG41Uys3dXM1TXlxSXBtWmdDNlh1KzBpU1N5S05yemxQQkt2R0la?=
- =?utf-8?B?RzY5bEdFSE5XL2RnczRsZWprL0RHNm1pZ0RiNThNVEVRdnVZMGNnRTk4WmRX?=
- =?utf-8?B?UFdLaWVtRVVWbFFwdVRjOFFoZ2xoR0psU2ViaVh2UnBGb01QdWdvWjFMai9y?=
- =?utf-8?B?ekRkZVY2Qi85RUN4cDhPMTdMRy9nbEV4S3ViMEswR1FkdmFMdU9rbjdmWWlt?=
- =?utf-8?B?bWpiR0tZT1N3NjdSUHRHazAxRHRkYWdXb0RDMXVKdVVyQ0dXakpzTHp6WWo2?=
- =?utf-8?B?MG80NFJmU3NSWEFiMDdrVlVCKzNNNXhqSGlQcUZubUNOWkFDQThvb1c0ZU45?=
- =?utf-8?B?bTNqN3JNMEEwLzR2QnBsNUU4YmZ6bXF4cmY5Q1BueExwMkU3ZWYyMmhIT2hL?=
- =?utf-8?B?ekhnMUcwWFMvUTZsS0JFck9Rd0Ewc3h1S1NGY3lUQ254TlVieERyOVlsMjhO?=
- =?utf-8?B?Y0lQWG92MTYxcGRtNTdDZlpOSVVLUW4yWlFNMlhjMTlJbTc2RGY3cFFJQW03?=
- =?utf-8?B?TEZDUGpMbCtlcjF6bHZzb0FkSnpHc3NuQTNFVm9raEovaWYrZVNFNUR0UjV1?=
- =?utf-8?B?RUF0alAzUlBTTDJDQ2U1NHVLcS84U3d0cDNSVEorSDFSdFRvdTlUTEpHSmpW?=
- =?utf-8?B?VHhGMXhSTGtBQ05Ed0dLTUNKT1hJK0NPTUU5Uk5nVnBQUkd2Rjh0bE5vc3FI?=
- =?utf-8?Q?CDwepxSFOajb+P7epmlUcALwk=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?cTJ1enY0T0U1MDZha3E5S1lZbHBSTGlYN0poQ2lqS1pHZjZLTlpzcUhEYTRo?=
- =?utf-8?B?RkFlb2lEWmJoMDlnNTFPVlZSMi8vaEdlK3VRWGxVZGlDeW1EM0RyUE5ySlNy?=
- =?utf-8?B?MDJKb3dsb3BubU9VdlRWU3AzUENJZi9HQXUzR2kwSTNLUDRiSWtoQVR2WCtJ?=
- =?utf-8?B?eWF5eHJ6WEZIVW5SSWtuYWRQem53YTc4QVNMOU5XcmZOTEltWEdXTkgvNHli?=
- =?utf-8?B?NjJldnNxOWhJQWVIanpxV2FtUXhjWDZRYTR0WERCQk1kUW1yVktja2lHbk1s?=
- =?utf-8?B?bk9KdFJEY0VnSjYrZXUzVGFZdGlFMkVQUVg4WXdlS0xMdHdtanZCYzhCT1JE?=
- =?utf-8?B?WUxVUkd5ZTI5Q1JueHZmZVFOM1JzdHBuMU1TL3RmbloraHJuZ2tWaEhtTFR5?=
- =?utf-8?B?YVcrMTZlUnMweUdlNkYwQ1NFM0RRMjVVOW1SM0syaHFKWXFWdTd2TWlDRDRm?=
- =?utf-8?B?Vnp1TC9jaGpIQVByLzcwbU5zRzJoRTR1ODNkMWxNMFdGNWZ5TTNOSGpmSjdQ?=
- =?utf-8?B?MndYeGV3TmxQUFJuNjFBb1BmYTJPVmN0WCtubmErU2t0RGpVQ2JXUnI1L2xW?=
- =?utf-8?B?WHc2b3BkU2o1dzdnYk93R09teVY3OC84cW42TGY4NTJTZW04VXh6VElsdGND?=
- =?utf-8?B?Z3hDSnV4WlJBN2FJZHUzVVlMb3k4TW5UZW4ybXE5MjBxcDRwOTllcDFXUXJo?=
- =?utf-8?B?aUg3NTZkSjQreG92TFNyQ0ZTUFFvZDdiVzFSQlB1ZzJkbWlQOVhWQ043TFFo?=
- =?utf-8?B?NWtFVURpc1RqVlMySktpUEFaaVQxcHlNMmNSUVErSjkvZDJrWUNHdjF3cUlE?=
- =?utf-8?B?bDdvNURPdkhPdXNXS2pQSWttTkY3OXNFNWV6aVhyaExFZk1xa1l0MHRZUEsz?=
- =?utf-8?B?SGxBVFoxZnFjMUNoV1NId0oxVWFOdmhidVd6K0V1VHg2N2FoUlUxK3lHTjVR?=
- =?utf-8?B?TkQxcnNoTlREVnZPODM3UlpaaGlUVzR5Uzd0SE1Fb3RhbkFJWWR5ZTJQbG93?=
- =?utf-8?B?MXlDTk5TZXp3K21kbXhlSCtIcHNUV0JXTG5MU3YrbnFYZlc4aFkvRjFTSUFR?=
- =?utf-8?B?SlJ0L0hmSkJEMzV3SnY2L3FCNEx1bjhVWTdVUzBoamhEWUlBTEJ2aXRnSEtr?=
- =?utf-8?B?Qk1lay9KVEJyOXZWeTU1NGJlYjdBVnlLaHJRaU5WV0dYbFdZcnppcFNHSmpt?=
- =?utf-8?B?V1ZVMXpNa2x1UUZPZ3Vkc1M1MzhKT0NNNkpZTS9sZkpKb3JHNW9PVENZcE5l?=
- =?utf-8?B?dGI2WldyOEwyN05BRmZkMVhDWkhhR2FETVg2eEYxNHo2RnV5ZXhtSDcxdzFN?=
- =?utf-8?B?NEhFVnhrU0ErQWV1cVJKSkxGK0RaVGF6c25oT2NKdkE0TVg0bERzOW1mSFVh?=
- =?utf-8?B?QjI1L2RoT051R3FtSDZuR210bm1sbFZxT3VXQ2xLckNYR1Z0YUhKOHNhUzFj?=
- =?utf-8?B?b2RNdEg2b042VkJESVlhS0pEUmtWblBHdkFRVThpWEJWaXkyWWlmOFNxTldW?=
- =?utf-8?B?ZHN4eDl1YWZZSGZuTTlzL2MyTW91REYrOTc3VURqVDBZMjlSNWFJaGZvYlBm?=
- =?utf-8?B?Q3hKNzk0M1BoRkNIVUVqUE9SeXJzLytwdVFjNnI5ZjNJRFBteGV5TGxPSy8z?=
- =?utf-8?B?djliMjJxbEVBY3FyM3B1TUFxdndKK0NXM3RiVng2Q0V2VkM0eU5ucUpjMUlh?=
- =?utf-8?B?UVIvMURKTGlHdWdqU1p3dWRsOC9QNXdlcHYxdGhqV1dibnZHUjNXcjFPdTBC?=
- =?utf-8?B?cDM3N1pwL3BNYVRiZVJaTzNJdEFTQVZ3ZzdwdWlEQ1JiVUVNb2ZlM2UrNXpK?=
- =?utf-8?Q?NB4QqGt1lV7g+ERgMbWD1sKfuLB3CT2cS/A+8=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <AB5A437515910C4ABA6D174A28F12A7C@ausprd01.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sF3IPvHI
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso7035285e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:21:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797798070; x=1798402870; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YNAbfPyJVPqYBz1h/39ZSqnG7XS7qqEoJdSyfIGJGrc=;
+        b=sF3IPvHIyA+uHzTsiiZc0dvYvZ7fmR954eMIhzodIoiNFvjDwzbM0YXuESvbPnHlUc
+         kuhQuxdC0Na7x5SfZS1XoPlFE/VAc2XE7Q+x3WmbeO63uBybW2cnn7qV5EThte9rnY49
+         CXi63a0MNFHRy8yGJptKknWuHdGjp7yA2Z5eI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797798070; x=1798402870;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YNAbfPyJVPqYBz1h/39ZSqnG7XS7qqEoJdSyfIGJGrc=;
+        b=daM5z1caMOgVC+cD4J/Wd1/w+s4QeiQgqUFT6Z8LBwyLmmbvvICjBaVJEAdbzDWrhf
+         1CANhpJ2OYt+KdliboGZkIS4eUtVe7ktTuioiFqHXbN9/K2pFucWuuy0eWXr52Bwnk25
+         G13dOVK1j/RQ9z4GB3Q5R8UXcFQCw+NQlPKkir2K1FexkSlW054DXxs5tTeElXKanJ+C
+         r8SI2D/Hn8BGuklovAoNGARvi1Bw9zyQmV5EbtzDkganvnE/y/xf+BmYkwdIbytHSGv/
+         NEkp3/XFLiwpjNizhLmq+W4hhEWTA0gQjn9yxCudzspsnH2yKctA4jouMoyVg2TQ6aNu
+         JZRA==
+X-Forwarded-Encrypted: i=1; AL+hErF7b1thv2RUm2/T6gfqq6sJFNxLxc95DNT+T5P52VKDTL6JH69ERek/0pQ6Sak0VMsDKdrFbkhSOm7Ymx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJBo8pD5KtZXFU2uLsZtSchyxM3ietqcKv/NOuLdl3gm9zuCEm
+	I0c9llooe267CNgwPcA7ifue4ELXqqs/yKU2JLrCNkvCF3PF7G7vPY6wzacoWkapbaw=
+X-Gm-Gg: AZFdTZecVOc/0Ton0c5Xq6/ZJWF0upMeOF5TVWIVR1lrOe1D/uah18uYAL8krj7DHwj
+	oERafliT0qMkA1yn+Ap9VKQ1lhxvbU45u3ZSF/Wjavjzz9zRMuD4Bz+nWE8hNw04QAI2+tBkkwS
+	c+md1RzHzR957MxggiFpKAFH3fBGS+jsll3QrE6ndaZx6Ej4UJioxCdt9/Jsg35yF+Pw8/EcaHv
+	VeiJFBiKrtthHz9XZ0+BN4ZmvlXq7E4r3Sf1fTrPjrqCa5a9NNFam91Vks1PTfWPRv3VJh5u1Uv
+	k2ghH69sid3e8QXlkgL37srEgY79U2f2onybBHwMnKt+R9SCTovbNgOYaY0Rx5N+T9cf17MC/E0
+	OQEoe0GK1Q23Hwbck8l1Nav2bUT7S+0Zrd32s7fudsoX2X58rxAPLJW7MWxnF1XKeq9T/DzxBsi
+	9w288xqjptSQRsdm697AD/giROf/6u86EhAduihInW16FnOBu3XXEc3E3u4zzPlxIfvCDdKO1+0
+	MrfDYw1fQU+WS2PS2Rv+8dSCNc6wUkonARBabBTj9JBUFP8AvRfkel9/gKXGhD9hCrqJw/COfEP
+	FDIDwV1LKh9CXwZLoghhRN3EI53PAnYJh8l0T8X6wOpZeTshXQzz7Vu3RP80HrZexgcYZW4nXiG
+	zFelgrnubBV2eDyxK6mGSXVKiovJDpGZ+56jVEnPN1OTtX0c4kQCE01j0+ylZ2sSTdPMH2U5zUi
+	cH5MgfgHGym55V47JiU4TClZZgsGLjj3N6vDMxLAVderZrhzNPuk+PXwij5I2o2HH4K76oqiecq
+	dw9ouTZj2onQzFCTvK3DFagiPRhTTrXY8Ov4Pic4vqsi3dS3kZqF4WQDKHUDB1s
+X-Received: by 2002:a05:600c:348e:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdb7835866mr50071415e9.26.1797798069725;
+        Sun, 20 Dec 2026 12:21:09 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm150590595e9.15.2026.12.20.12.21.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 12:21:07 -0800 (PST)
+Date: Sun, 20 Dec 2026 12:21:05 -0800
+From: Chris Down <chris@chrisdown.name>
+To: pmladek@suse.com, john.ogness@linutronix.de
+Cc: rostedt@goodmis.org, senozhatsky@chromium.org, printk@lists.linux.dev,
+	leitao@debian.org, andriy.shevchenko@intel.com,
+	gregkh@linuxfoundation.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org
+Subject: [PATCH v3] proc: consoles: Stop repeating the last console when the
+ list changes between reads
+Message-ID: <d4e2883c66228a2b4e0320d4b9c82501a4b730af.1797798034.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -168,71 +98,251 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SY5PR01MB10600.ausprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb30917d-efcc-420c-31d2-08df5ed6af61
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 20:20:26.7856
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY7PR01MB11162
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-QWRkIHRoZSBjb21wYXRpYmxlLCBEVEIgdGFyZ2V0IGFuZCBpbml0aWFsIGJvYXJkIGRlc2NyaXB0
-aW9uIGZvciB0aGUNClNNODc1MC1iYXNlZCBSRURNSSBLOTAgVWx0cmEgKFhpYW9taSBpbnRlcm5h
-bCBjb2RlbmFtZSBXYXJzYXcpLiBUaGUgRFRTDQpkZXNjcmliZXMgYm9hcmQgaWRlbnRpdHksIHJl
-ZmVyZW5jZSBjbG9ja3MsIGNvbW1vbiBQTUlDcywga2V5cywgZGVidWcNClVBUlQgYW5kIGEgaGln
-aC1zcGVlZCBVU0IyIGdhZGdldCBjb25uZWN0aW9uLg0KDQpVU0IyIGhpZ2gtc3BlZWQgcGVyaXBo
-ZXJhbCBtb2RlIGlzIHRoZSByZXZpZXdlZCBpbml0aWFsIHNjb3BlLiBLb25yYWQNCmFncmVlZCB0
-aGF0IHRoaXMgY29uZmlndXJhdGlvbiBjYW4gYmUgdXNlZCB3aGlsZSBib2FyZCBpbnRlZ3JhdGlv
-biBvZg0KdGhlIFR5cGUtQyBjb25uZWN0b3IsIE9URy9VQ1NJIHJvbGUgc3dpdGNoaW5nIGFuZCBW
-QlVTIGlzIHBlbmRpbmc6DQpodHRwczovL2xvcmUua2VybmVsLm9yZy9yLzJjMjBmZTlmLWMxMTct
-NDdkZS1hZWNhLTI2NDFhYmNiNGI2NkBvc3MucXVhbGNvbW0uY29tDQpUaGUgT0VNIGNvbmZpZ3Vy
-YXRpb24gc3VwcG9ydHMgcm9sZSBzd2l0Y2hpbmcuIFRoZSBwaHlzaWNhbCBUeXBlLUMgRFANCnJv
-dXRpbmcgcmVtYWlucyB1bnZlcmlmaWVkLg0KDQpBcHBseSB0aGlzIHNlcmllcyB0byBRdWFsY29t
-bSdzIGFybTY0LWZvci03LjUgYnJhbmNoIGF0DQpkZGUwMzA4YTJmODg2NzgwNmE0NDRkZjFmZGQ3
-ZTY4NWIxYzU2ZDViLg0KVGhlIHRhcmdldCBEVEIgYnVpbGRzIGFuZCBxY29tLnlhbWwgcGFzc2Vz
-IGl0cyBiaW5kaW5nIG1ldGFzY2hlbWEgY2hlY2suDQpUaGUgRFRCIHNjaGVtYSBjaGVjayByZXBv
-cnRzIHRoZSBzYW1lIFNNODc1MCBBUFNTIHdhdGNoZG9nIGNvbXBhdGlibGUNCmZpbmRpbmdzIGFz
-IHRoZSBzdG9jayBNVFAgRFRCIG9uIHRoYXQgYnJhbmNoLiBUaGUgQVBTUyB3YXRjaGRvZyBhbHNv
-IGhhcw0KYSBzZXBhcmF0ZWx5IHJlcG9ydGVkIE1UUC9HdW55YWggYm9vdCBpc3N1ZToNCmh0dHBz
-Oi8vbGttbC5pbmRpYW5hLmVkdS9oeXBlcm1haWwvbGludXgva2VybmVsLzI2MTEuMy8wODg1OS5o
-dG1sDQoNClRoZSBleGlzdGluZyB2MyBoYXJkd2FyZSByZXN1bHQgdXNlZCB0aGUgc2FtZSBib2Fy
-ZCBEVFMgc291cmNlIG9uIHRoZQ0KdW5tb2RpZmllZCBMaW51eCA2YzM3N2QxOWQ0YTUga2VybmVs
-IGluIGEgUkFNLW9ubHkgYm9vdC4gSXQgcmVhY2hlZA0KQnVzeUJveCBQSUQgMSB3aXRoIGVpZ2h0
-IENQVXMgb25saW5lIGFuZCBhIGNvbmZpZ3VyZWQgVVNCMiBFdGhlcm5ldA0KZ2FkZ2V0LiBUaGUg
-UE1JSDAxMDgsIEdQSU8sIHRlbXBlcmF0dXJlIGFsYXJtIGFuZCByZXBlYXRlciBkcml2ZXJzDQpi
-b3VuZC4gQSBzZXBhcmF0ZSBBUk02NCBhZGFwdGVyIHN1cHBsaWVkIHRoZSBleHRlcm5hbCBGRFQg
-YW5kIGluaXRyZCwNCmhhbmRsZWQgdGhlIGluaGVyaXRlZCB3YXRjaGRvZywgYW5kIHByb3ZpZGVk
-IG1lbW9yeSwgcmVzZXJ2ZWQtbWVtb3J5DQphbmQgY2hvc2VuIGZpeHVwcy4gVGhhdCBydW4gdXNl
-ZCBjcHVpZGxlLm9mZj0xLiBJdHMgc2NvcGUgd2FzIG1pbmltYWwNCmNvcmUgYW5kIFVTQiBnYWRn
-ZXQgYnJpbmctdXAgcGx1cyBQTUlDIGRyaXZlciBiaW5kaW5nLg0KDQpJIHVzZWQgQ29kZXgvTExN
-IGFzc2lzdGFuY2UgdG8gY29tcGFyZSB0aGUgdXBzdHJlYW0gYW5kIE9FTSBzb3VyY2VzLA0KZHJh
-ZnQgYW5kIHJldmlzZSB0aGUgc3VibWlzc2lvbiwgYW5kIHByZXBhcmUgdGhlIHZhbGlkYXRpb24g
-c3RlcHMuDQpJIHJlbWFpbiByZXNwb25zaWJsZSBmb3IgdGhlIHN1Ym1pc3Npb24gYW5kIGl0cyBE
-Q08gZGVjbGFyYXRpb25zLg0KDQotLS0NCkNoYW5nZXMgaW4gdjQ6DQotIFJlbW92ZSB0aGUgUkZD
-IHByZWZpeCBhbmQgcmV0YWluIHRoZSByZXZpZXdlZCBVU0IyIHBlcmlwaGVyYWwgc2NvcGUuDQot
-IE5vIGNvZGUgY2hhbmdlcyBzaW5jZSBSRkMgdjMuDQotIFJlYmFzZSBvbnRvIHRoZSBRdWFsY29t
-bSBBUk02NCBEVFMgdHJlZSB3aXRob3V0IGNoYW5naW5nIHRoZSBib2FyZA0KICBzb3VyY2Ugb3Ig
-dGhlIGJpbmRpbmcgYW5kIERUQiByZWdpc3RyYXRpb25zLg0KLSBDYXJyeSBLb25yYWQgRHliY2lv
-J3MgUmV2aWV3ZWQtYnkgb24gcGF0Y2ggMi8yLg0KLSBMaW5rIHRvIHYzOiBodHRwczovL2xvcmUu
-a2VybmVsLm9yZy9yLzIwMjYxMDIxLWI0LXdhcnNhdy1taW5pbWFsLXVzYjItdjMtMC05ZjQyMTNh
-YjgzZWZAb3V0bG9vay5jb20NCg0KVG86IEJqb3JuIEFuZGVyc3NvbiA8YW5kZXJzc29uQGtlcm5l
-bC5vcmc+DQpUbzogS29ucmFkIER5YmNpbyA8a29ucmFkLmR5YmNpb0Bvc3MucXVhbGNvbW0uY29t
-Pg0KQ2M6IEFiZWwgVmVzYSA8YWJlbHZlc2FAa2VybmVsLm9yZz4NCkNjOiBSb2IgSGVycmluZyA8
-cm9iaEBrZXJuZWwub3JnPg0KQ2M6IEtyenlzenRvZiBLb3psb3dza2kgPGtyemsrZHRAa2VybmVs
-Lm9yZz4NCkNjOiBDb25vciBEb29sZXkgPGNvbm9yK2R0QGtlcm5lbC5vcmc+DQpDYzogbGludXgt
-YXJtLW1zbUB2Z2VyLmtlcm5lbC5vcmcNCkNjOiBkZXZpY2V0cmVlQHZnZXIua2VybmVsLm9yZw0K
-Q2M6IGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmcNCg0KLS0tDQpKaWF4aSBaaGFuZyAoMik6
-DQogICAgICBkdC1iaW5kaW5nczogYXJtOiBxY29tOiBBZGQgWGlhb21pIFdhcnNhdw0KICAgICAg
-YXJtNjQ6IGR0czogcWNvbTogQWRkIGEgbWluaW1hbCBSRURNSSBLOTAgVWx0cmEgZGVzY3JpcHRp
-b24NCg0KIERvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9hcm0vcWNvbS55YW1sICAg
-fCAgIDEgKw0KIGFyY2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9NYWtlZmlsZSAgICAgICAgICAgICAg
-ICAgfCAgIDEgKw0KIGFyY2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9zbTg3NTAteGlhb21pLXdhcnNh
-dy5kdHMgfCAyNDYgKysrKysrKysrKysrKysrKysrKysrKw0KIDMgZmlsZXMgY2hhbmdlZCwgMjQ4
-IGluc2VydGlvbnMoKykNCi0tLQ0KYmFzZS1jb21taXQ6IGRkZTAzMDhhMmY4ODY3ODA2YTQ0NGRm
-MWZkZDdlNjg1YjFjNTZkNWINCmNoYW5nZS1pZDogMjAyNjEwMTUtYjQtd2Fyc2F3LW1pbmltYWwt
-dXNiMi00NDgwOGRmOWYyZjMNCg0KQmVzdCByZWdhcmRzLA0KLS0gIA0KSmlheGkgWmhhbmcgPHox
-NTI5MTA1ODE1QG91dGxvb2suY29tPg0KDQo=
+Since commit 0d97bae9abbe ("netconsole: register one console per
+target") in net-next, a console is registered or unregistered every time
+a netconsole target is enabled or disabled through configfs. But this
+can cause inconsistent behaviour like this;
+
+    ttyS0                -W- (EC N  a)    4:64
+    netcons_1churn10     -W- (E  N   )
+    netcons_base0        -W- (E  N   )
+    netcons_base0        -W- (E  N   )
+
+The reason is that when a read() needs more of the list, seq_read_iter()
+calls c_start() with the number of consoles it has shown so far.
+c_start() then counts that many entries from the head of console_list to
+find the next one. However, this only finds the right console if the
+list hasn't changed.
+
+In mainline with one netconsole target enabled this doesn't actually
+even really need a race:
+
+    # cd /sys/kernel/config/netconsole
+    # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
+    ttyS0                -W- (EC N  a)    4:64
+    netcon0              -W- (E  N   )
+    netcon0              -W- (E  N   )
+
+So instead, let's find the place again by a key rather than by counting.
+
+register_console() puts a new console either at the head of the list or
+right behind it. So let's give each console a new, higher list_id the
+first time it goes behind the head, and have a reader show the head and
+then the rest from the highest list_id down. A reader then only has to
+remember the list_id below which consoles are still to be shown, and
+which console it showed as the head.
+
+Consoles registered while a reader is partway through the list are
+completely ignored. Once it has reached the end, further reads return
+nothing until it reads from the start again.
+
+Fixes: 23308ba54dcd ("console: add /proc/consoles")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+v3:
+
+- Keep a console's list_id when it is moved behind the head again, as a
+  reader which hadn't shown it yet would skip it (Sashiko)
+- Show the consoles by list_id instead of in list order, since the two
+  can now differ
+
+v2: Don't use show() only (Andy)
+
+v2 at https://lore.kernel.org/r/16413db87c8b5e5a8b0f8e1002bb34c4287b7646.1796763728.git.chris@chrisdown.name
+
+ fs/proc/consoles.c      | 70 ++++++++++++++++++++++++++++++++++++-----
+ include/linux/console.h |  3 ++
+ kernel/printk/printk.c  | 13 ++++++++
+ 3 files changed, 78 insertions(+), 8 deletions(-)
+
+diff --git a/fs/proc/consoles.c b/fs/proc/consoles.c
+index b7cab1ad990d..ca36b1372020 100644
+--- a/fs/proc/consoles.c
++++ b/fs/proc/consoles.c
+@@ -68,11 +68,46 @@ static int show_console_dev(struct seq_file *m, void *v)
+ 	return 0;
+ }
+ 
++/*
++ * The console shown as the head may be behind another head by now, hence
++ * @head_id. @in_order only holds until the lock is dropped.
++ */
++struct consoles_iter {
++	u64 bound;
++	u64 head_id;
++	bool in_order;
++};
++
++static bool c_pending(const struct consoles_iter *iter,
++		      const struct console *con)
++{
++	return con->list_id && con->list_id != iter->head_id &&
++	       con->list_id < iter->bound;
++}
++
++static struct console *c_find(struct consoles_iter *iter)
++{
++	struct console *con, *next = NULL;
++	u64 last = U64_MAX;
++
++	iter->in_order = true;
++	for_each_console(con) {
++		if (!c_pending(iter, con))
++			continue;
++		if (con->list_id > last)
++			iter->in_order = false;
++		last = con->list_id;
++		if (!next || con->list_id > next->list_id)
++			next = con;
++	}
++
++	return next;
++}
++
+ static void *c_start(struct seq_file *m, loff_t *pos)
+ 	__acquires(&console_mutex)
+ {
+-	struct console *con;
+-	loff_t off = 0;
++	struct consoles_iter *iter = m->private;
+ 
+ 	/*
+ 	 * Hold the console_list_lock to guarantee safe traversal of the
+@@ -80,19 +115,37 @@ static void *c_start(struct seq_file *m, loff_t *pos)
+ 	 * place to store the SRCU cookie.
+ 	 */
+ 	console_list_lock();
+-	for_each_console(con)
+-		if (off++ == *pos)
+-			break;
+ 
+-	return con;
++	if (*pos)
++		return c_find(iter);
++
++	iter->bound = U64_MAX;
++	iter->head_id = 0;
++	return hlist_entry_safe(console_list.first, struct console, node);
+ }
+ 
+ static void *c_next(struct seq_file *m, void *v, loff_t *pos)
+ {
++	struct consoles_iter *iter = m->private;
+ 	struct console *con = v;
++	struct console *next = con;
++
++	if (*pos)
++		iter->bound = con->list_id;
++	else
++		iter->head_id = con->list_id;
++
++	if (*pos && iter->in_order) {
++		hlist_for_each_entry_continue(next, node)
++			if (c_pending(iter, next))
++				break;
++	} else {
++		next = c_find(iter);
++	}
+ 
+ 	++*pos;
+-	return hlist_entry_safe(con->node.next, struct console, node);
++	iter->bound = next ? next->list_id + 1 : 0;
++	return next;
+ }
+ 
+ static void c_stop(struct seq_file *m, void *v)
+@@ -110,7 +163,8 @@ static const struct seq_operations consoles_op = {
+ 
+ static int __init proc_consoles_init(void)
+ {
+-	proc_create_seq("consoles", 0, NULL, &consoles_op);
++	proc_create_seq_private("consoles", 0, NULL, &consoles_op,
++				sizeof(struct consoles_iter), NULL);
+ 	return 0;
+ }
+ fs_initcall(proc_consoles_init);
+diff --git a/include/linux/console.h b/include/linux/console.h
+index df23148987ee..3829c4a4ef60 100644
+--- a/include/linux/console.h
++++ b/include/linux/console.h
+@@ -325,6 +325,8 @@ struct nbcon_write_context {
+  * @dropped:		Number of unreported dropped ringbuffer records
+  * @data:		Driver private data
+  * @node:		hlist node for the console list
++ * @list_id:		Set when the console first goes behind the head of the
++ *			console list, and 0 until then
+  *
+  * @nbcon_state:	State for nbcon consoles
+  * @nbcon_seq:		Sequence number of the next record for nbcon to print
+@@ -353,6 +355,7 @@ struct console {
+ 	unsigned long		dropped;
+ 	void			*data;
+ 	struct hlist_node	node;
++	u64			list_id;
+ 
+ 	/* nbcon console specific members */
+ 
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..892db158f6e0 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -98,6 +98,8 @@ HLIST_HEAD(console_list);
+ EXPORT_SYMBOL_GPL(console_list);
+ DEFINE_STATIC_SRCU(console_srcu);
+ 
++static u64 console_list_id;
++
+ /*
+  * System may need to suppress printk message under certain
+  * circumstances, like after kernel panic happens.
+@@ -4041,6 +4043,13 @@ static u64 get_init_console_seq(struct console *newcon, bool bootcon_registered)
+ #define console_first()				\
+ 	hlist_entry(console_list.first, struct console, node)
+ 
++static void console_set_list_id(struct console *con)
++{
++	lockdep_assert_console_list_lock_held();
++	if (!con->list_id)
++		con->list_id = ++console_list_id;
++}
++
+ static int unregister_console_locked(struct console *console);
+ 
+ /*
+@@ -4185,6 +4194,7 @@ void register_console(struct console *newcon)
+ 	 * Put this console in the list - keep the
+ 	 * preferred driver at the head of the list.
+ 	 */
++	newcon->list_id = 0;
+ 	if (hlist_empty(&console_list)) {
+ 		/* Ensure CON_CONSDEV is always set for the head. */
+ 		newcon->flags |= CON_CONSDEV;
+@@ -4193,9 +4203,11 @@ void register_console(struct console *newcon)
+ 	} else if (newcon->flags & CON_CONSDEV) {
+ 		/* Only the new head can have CON_CONSDEV set. */
+ 		console_srcu_write_flags(console_first(), console_first()->flags & ~CON_CONSDEV);
++		console_set_list_id(console_first());
+ 		hlist_add_head_rcu(&newcon->node, &console_list);
+ 
+ 	} else {
++		console_set_list_id(newcon);
+ 		hlist_add_behind_rcu(&newcon->node, console_list.first);
+ 	}
+ 
+@@ -4399,6 +4411,7 @@ void console_force_preferred_locked(struct console *con)
+ 
+ 	/* Only the new head can have CON_CONSDEV set. */
+ 	console_srcu_write_flags(cur_pref_con, cur_pref_con->flags & ~CON_CONSDEV);
++	console_set_list_id(cur_pref_con);
+ 	hlist_add_head_rcu(&con->node, &console_list);
+ }
+ EXPORT_SYMBOL(console_force_preferred_locked);
+
+base-commit: 855c33cbf9070ef363e8a9769167e332d41c84f5
+-- 
+2.56.1
+
