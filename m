@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727727;
-	b=KIoZAzkHk31PVISmsjrIp2UBs4xWXfrLiJSyAZ0cIy0sANRrppdItBqF+ZanG9BPjsr4
-	 gGOdmk/zbYZlGDhRY9RNcE4TQiKKZ4sY4gyTf0GzudzPUgwjNTiGhe8Aa4WPcLfy8PU84
-	 DyMDxsyNvL3HYDNum99VHOjOpgC4nKyh5FWHvHnDyOlAdVYUxlmeqNB5OzBYzW0ynIyFr
-	 RhYFk+7neqfkECUPhTKSSkTWoW0TZrsn7J3h7ihhvB6Ojx3DeufDhEeqbQ4fFJPBLRSUa
-	 kXYBaM5WtIi6TRJYYDnmpKErpA1qxeZeGlRnygk74EifCXpliOyTKeqjSuopNp//LTg==
+	t=1797727733;
+	b=Mjpt2hvaQyeGR+qEuUPWuMFIQqrdryyZyhLXVTUnXrbEddFHtDiPelFi544yYYM6DnPY
+	 a5bamUmh5TsH+J+jYMMCqg32vKVgi7tEmUfEjD03dzGM9V5fgW/6skdxR86qEzAfMnbgk
+	 nWUyXw/I3M1rfzvDYNCipD1JkjHe7wZA5bG4VCsPWo6DAbfthxQcG5N5M2IU/eyItmFX5
+	 EHi4vhoOZeXmsAgBYifd4xXepMor7HjaLKrg+lAsxZkugPAxMfz1/qBRutwl24v3BUmNB
+	 YVBNgRfrpu5cR9KQtjq4sCvW762zCRjVa4gPbpnkDvE5n/NqqI5lKfKpi1zhEbtv6IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727733;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=A77z3XTwQ2fl8JKJQ8lV6CSssZSV2pXbr+iXkjwzVZg=;
-	b=3CXwvGTXEj4/0/BVYMB2ldTD7HjLyhGgBbbY/Ijf94RMBaFamb9Dy4GD+spyDh6182KZ
-	 2FsZoQ25zOtTaIJBhDB2CKT5vjLEZxQnmwik9MeKjF6k/VKJnJTGJDUPppIcQTwlBE4rg
-	 YSPW8wLrofExAjEKOHj+bc4O6gg+MH6iQMBU0X/s1dT2VBkbUI96d3y0fChOUHR8Gek6d
-	 WX3qPjQy37Iiw9oPUicsPykyg1vPZu3T4v5Skr4/CsuyfE9viRznXjy773mLoY+ecBb0V
-	 8emGKNT5Hi5lyeY+5hLVc0XDdBTL3xpDZKRS/c6aXknxoET3dVCkg1KKObS8Q1FTf3g==
+	bh=Ra9T84FIvhSgM3Y/W6FDQRgkOa6kTwlVfFbNs7rDyrI=;
+	b=sKBPfPs1zpSA7xP+JSqAsoJOt/jyhF8MGkQyteX23IP5kxZNATxXyKZn2yVOwQYnAQ1R
+	 ZuS4ops9cTOJOAeme6T0WxTW2V14kootHiGSVqLqkghWvYA3HpJzA8fwVjNxxaLHwgoKF
+	 bIh+DNUk8lDeF0Em70D9tCZehxxZg+v5gfk5dZjZN6n+h4FwiVnTxUd/0zncjEET24HoB
+	 MO9sMlk5Xyq1yY5jqQh/m+bkIyAkI7qkjNkW1qG8Lf38YvR6B9w5PAwFJcTT2O+MK00w7
+	 Or1WjXvAoB7lGghjiGqhOvHeaC9Ybh+ptZ2VXpxx2nnFa2n6NkV38EcDC7Q5e0HZdLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTHG5fMg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGxITsbs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB51606A691;
-	Sun, 20 Dec 2026 00:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B204F606A695;
+	Sun, 20 Dec 2026 00:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTHG5fMg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3129E1F000E4;
-	Sun, 20 Dec 2026 00:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGxITsbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AEC11F000D9;
+	Sun, 20 Dec 2026 00:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727727;
-	bh=A77z3XTwQ2fl8JKJQ8lV6CSssZSV2pXbr+iXkjwzVZg=;
+	s=k20260515; t=1797727733;
+	bh=Ra9T84FIvhSgM3Y/W6FDQRgkOa6kTwlVfFbNs7rDyrI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VTHG5fMgACvDoBB1k51aMQvY71xSI9zpTvYKwfAljchWwBAIbA9ohh4GAwQujxxOU
-	 4nhJwcDbx1Shi+K5FY8fZOU/obu9LZf9hNEc+UjS57jeHoOBRihbN761r86oEvtcxT
-	 ygawxUOkqSyedqxB2RKu0QD7cO3+b16FK/EPdT+iDsBTssVTuKwQnDGPoBf1Z8uct9
-	 hPRVaiGQm4pAtrrIWNRl3UxpfqG8p4mEej8R5fChQ30rFjbRt1ya1w0B0K0Z40Ib1D
-	 rlk35ixuybdgvuuLM6xGhkmats2tXBorfSeP/REXl3EiCr07q6XpXF0ueWsO9Ca/nO
-	 CbcR86Qoc8xWQ==
-Subject: Re: [PATCH v36 net-next 4/8] net/nebula-matrix: add chip-wide
- hardware init/deinit implementation
+	b=TGxITsbsNpGprKaVIP5Javy+B0z/fy7axO9/aG2050TZTo2ehdpgQws+jSQKwMCUn
+	 6DyGIobLg/DGZxYKiS7HvqVLfbyvJseGVQBB+3kMm7YH/XJtHFDwmk2stdwXCt+jln
+	 21sbzZoSo590u8e1w0LCnRpZX/9PB0ep8Og2UvGYKRIQQQemwK9D6AVdVlQbxWrs2t
+	 P6mXLewA8vJg7M/cFvzG17q4Kw92UbUyRb8hb8Lt6fL/ZUpUo36fLNJPwfIhdvIrzn
+	 wtE5UVsh8iOX3SEFtliOwwtvi9PTgJ4trZ30y8TUKBeDi57S09PKQ3UV2i/xIwRMbz
+	 ZTfVpwE6UVEDg==
+Subject: Re: [PATCH v36 net-next 8/8] net/nebula-matrix: add common dev
+ start/stop operation
 From: netdev-bot+sashiko@kernel.org
 To: illusion.wang@nebula-matrix.com
 Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
@@ -50,11 +50,11 @@ Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
  pabeni@redhat.com, vadim.fedorenko@linux.dev, lukas.bulwahn@redhat.com,
  edumazet@google.com, enelsonmoore@gmail.com, skhan@linuxfoundation.org,
  hkallweit1@gmail.com, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:48:45 +0000
-Message-ID: <179772772572.3147.10577794979333521042@kernel.org>
-In-Reply-To: <20261218010807.4605-5-illusion.wang@nebula-matrix.com>
-References: <20261218010807.4605-5-illusion.wang@nebula-matrix.com>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 00:48:52 +0000
+Message-ID: <179772773216.3147.10976390645055462481@kernel.org>
+In-Reply-To: <20261218010807.4605-9-illusion.wang@nebula-matrix.com>
+References: <20261218010807.4605-9-illusion.wang@nebula-matrix.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,242 +67,207 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] nbl_uvn_init() sets NBL_UVN_QUEUE_ERR_MASK_DIF_ERR_MASK
-  (BIT(5)) in the chip-wide NBL_UVN_QUEUE_ERR_MASK register (`mask |=…
-- [Low] The NBL_QUIRK_KNOWN_MASK whitelist in nbl_hw_get_quirks() does
-  not provide the protection the commit message and the in-code comment…
-- [Low] nbl_hw_init_module() programs chip-wide datapath state from a
-  port bitmap that is re-read without validation, not from the bitmap…
-- [Low] The firmware per-PF cleanup started by the driver_status 1->0
-  transition is ordered against the next probe only by fixed…
+- [Low] The commit message gives the wrong teardown order.
+- [Low] nbl_dev_start() adds two probe-fatal RPCs, disp_ops->get_vsi_id()
+  and disp_ops->get_eth_id(), and nothing reads their results.
+- [Low] Two comments added by this patch describe the code wrongly.
+- [Low] The comment on the final cancel_work_sync() in nbl_dev_stop()
+  (nbl_dev.c ~703-708) says 'destroy_msix_map() sends ack-requested…
 
 --
 
-net/nebula-matrix: add chip-wide hardware init/deinit implementation
+net/nebula-matrix: add common dev start/stop operation
 
-This commit adds the Leonis chip-wide init_module() and deinit_module()
-hooks. On the control PF they program the datapath registers (DPED, UPED,
-SHAPING, DSCH, USTORE, DSTORE, DVN, UVN, UQM, PADPT) and drive the
-driver_status handshake with firmware. It also adds a firmware quirk word
-read and a probe-time clear of a stale driver_status bit.
+This adds nbl_dev_start() and nbl_dev_stop(), called from nbl_probe() and
+nbl_remove() through nbl_core_start() and nbl_core_stop().  Start sets up
+the MSI-X map, fetches the VSI/ETH ids, allocates the vectors and arms the
+mailbox IRQ, and stop tears them down.  nbl_probe() also now rejects a
+function that has neither the ctrl nor the net capability.
 
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> index 790ba1a955b97..35901ddcfa2af 100644
-> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
+> Start configures the device MSI-X map, resolves the VSI/ETH identity,
+> allocates the MSI-X vectors and arms the mailbox interrupt.  Stop does
+> the reverse: release the kernel vectors, destroy the hardware map and
+> free the mailbox IRQ.
+
+[Severity: Low]
+Does this match what nbl_dev_stop() does?  The code runs:
+
+nbl_dev_stop()
+    nbl_dev_disable_mailbox_irq()     /* clear IRQ_RDY, set_mailbox_irq(false) */
+    nbl_dev_free_mailbox_irq()
+    nbl_dev_clear_interrupt_scheme()  /* pci_free_irq_vectors() */
+    nbl_dev_destroy_msix_map()
+    cancel_work_sync(&common_dev->clean_mbx_task)
+
+The mailbox IRQ is freed first, not last.  The set_mailbox_irq(false)
+request, which is a mailbox RPC to the peer on non-control PFs, is not
+mentioned at all.
+
+The order in the code looks correct.  The comments in
+nbl_dev_clear_interrupt_scheme() and nbl_chan_teardown_queue() depend on
+the IRQ being freed before pci_free_irq_vectors().
+
+Could the commit message be updated to describe the actual order?
+
+> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
+> index 11e4d83e8f5e4..ef1379075d87c 100644
+> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
+> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
 
 [ ... ]
 
-> @@ -155,6 +183,770 @@ static void nbl_hw_get_fw_eth_map(struct nbl_hw_mgt *hw_mgt, u32 *eth_map)
->  	*eth_map = FIELD_GET(NBL_FW_BOARD_DW6_ETH_BITMAP_MASK, data);
+> @@ -337,3 +580,130 @@ void nbl_dev_remove(struct nbl_adapter *adapter)
+>  	if (common->has_ctrl)
+>  		nbl_dev_remove_ctrl_dev(adapter);
 >  }
->  
-> +static u32 nbl_hw_get_quirks(struct nbl_hw_mgt *hw_mgt)
+> +
+> +/* ----------  Dev start process  ---------- */
+> +int nbl_dev_start(struct nbl_adapter *adapter)
 > +{
-> +	u32 quirks = 0;
+
+[ ... ]
+
+> +	ret = nbl_dev_cfg_msix_map(dev_mgt);
+> +	if (ret)
+> +		goto err_destroy_map;
+> +
+> +	/* Fetch VSI/ETH identity after cfg_msix_map */
+> +	ret = disp_ops->get_vsi_id(priv, NBL_VSI_DATA, &common->vsi_id);
+> +	if (ret)
+> +		goto err_destroy_map;
+> +	ret = disp_ops->get_eth_id(priv, common->vsi_id, &common->eth_num,
+> +				   &common->eth_id, &common->logic_eth_id);
+> +	if (ret)
+> +		goto err_destroy_map;
+
+[Severity: Low]
+Does anything use common->vsi_id, common->eth_id, common->eth_num or
+common->logic_eth_id yet?  These appear to be the only writes to them in
+the driver.  The only reader of vsi_id is the get_eth_id call right after
+it.
+
+A failure in either call still aborts probe through err_destroy_map.  On a
+sibling PF that includes -ETIMEDOUT from the mailbox RPC.  The responder
+side in nbl_res_get_eth_id() can also fail:
+
+    if (abs_pf_id != pfid) { ... return -EINVAL; }
+    ...
+    if (rel_pf_id >= eth_info->eth_num) { ... return -ERANGE; }
+
+The comment in nbl_dev_setup_common_dev() says "Nothing consumes these ids
+yet".  The commit message lists resolving the VSI/ETH identity as a start
+step but does not say the results are unused.
+
+Could these two RPCs wait for the patch that adds their consumer, so probe
+does not gain new ways to fail on data nothing reads?
+
+[ ... ]
+
+> +void nbl_dev_stop(struct nbl_adapter *adapter)
+> +{
+> +	struct nbl_dev_mgt *dev_mgt = adapter->core.dev_mgt;
+> +	struct nbl_dev_common *common_dev = dev_mgt->common_dev;
+> +	int ret;
+> +
+> +	ret = nbl_dev_disable_mailbox_irq(dev_mgt);
+> +	if (ret)
+> +		dev_err(dev_mgt->common->dev,
+> +			"Failed to disable mailbox IRQ: %d\n", ret);
+> +	nbl_dev_free_mailbox_irq(dev_mgt);
+
+[ ... ]
+
+> +	ret = nbl_dev_destroy_msix_map(dev_mgt);
+> +	if (ret)
+> +		dev_err(dev_mgt->common->dev,
+> +			"Failed to destroy MSI-X map: %d\n", ret);
 > +
 > +	/*
-
-[ ... ]
-
-> +	 * The register survives a kexec without FLR, so a word left behind
-> +	 * by an older firmware cannot be told apart from a real bitmap by
-> +	 * the word alone.  That is what the known-bit whitelist is for:
-> +	 * anything outside NBL_QUIRK_KNOWN_MASK is reported and masked off,
-> +	 * so a stray bit cannot silently select a non-default UVN prefetch
-> +	 * mode.
-
-[ ... ]
-
-> +	nbl_hw_read_mbx_regs(hw_mgt, NBL_LEONIS_QUIRKS_OFFSET, &quirks,
-> +			     sizeof(u32));
-> +
-> +	if (quirks == ~0u || quirks == 0)
-> +		return 0;
-> +
-> +	if (quirks & ~NBL_QUIRK_KNOWN_MASK) {
-> +		dev_warn_once(hw_mgt->common->dev,
-> +			      "unknown quirk bits 0x%08x, ignoring\n",
-> +			      (u32)(quirks & ~NBL_QUIRK_KNOWN_MASK));
-> +		quirks &= NBL_QUIRK_KNOWN_MASK;
-> +	}
+> +	 * destroy_msix_map() sends ack-requested messages which may
+> +	 * requeue clean_mbx_task via polling send path.  Drain work
+> +	 * after the operation.
+> +	 */
+> +	cancel_work_sync(&common_dev->clean_mbx_task);
+> +}
 
 [Severity: Low]
-The comment above says the known-bit whitelist stops a stale word, left
-behind by a kexec without FLR, from silently selecting a non-default UVN
-prefetch mode. Does the mask change anything here?
+Is this comment accurate for both PF types?
 
-NBL_QUIRK_KNOWN_MASK is defined as exactly the one quirk bit:
+On the control PF, destroy_msix_map points to nbl_disp_destroy_msix_map(),
+which makes a local call:
 
-#define NBL_QUIRK_UVN_PREFETCH_ALIGN	BIT(1)
-#define NBL_QUIRK_KNOWN_MASK		NBL_QUIRK_UVN_PREFETCH_ALIGN
+static int nbl_disp_destroy_msix_map(struct nbl_dispatch_mgt *disp_mgt)
+{
+	struct nbl_common_info *common = disp_mgt->common;
 
-The only consumer, nbl_uvn_init(), tests only that bit:
+	return nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, common->mgt_pf);
+}
 
-	(quirks & NBL_QUIRK_UVN_PREFETCH_ALIGN) ? 0 : 1);
+It sends no ack-requested message, so it never reaches the polling-path
+queue_work() in nbl_chan_send_msg().
 
-So the mask only clears bits that nothing reads. A stale word with BIT(1)
-set gets through the whitelist and still switches UVN prefetch to sel=0.
-The only thing that keeps this from being silent is the dev_info() print,
-not the mask.
+On a non-control PF, nbl_dev_disable_mailbox_irq() runs earlier in
+nbl_dev_stop().  It clears IRQ_RDY and then sends
+nbl_disp_chan_set_mailbox_irq_req() with ack=1 in polling mode, which can
+also requeue clean_mbx_task.  The comment does not mention that source.
 
-The commit message makes the same claim:
+The drain runs after both RPCs, so the behaviour is fine.  Could the
+comment name the actual requeue sources?
 
-  "the driver trusts only NBL_QUIRK_KNOWN_MASK and reports the rest once,
-  so a stray bit cannot silently flip the UVN prefetch mode."
-
-Could the comment and commit message describe what the mask actually does?
-Or is some other handling of a stale BIT(1) intended?
-
-[ ... ]
-
-> +static int nbl_shaping_init(struct nbl_hw_mgt *hw_mgt, u8 speed)
-> +{
-> +	struct nbl_shaping_net_u net_shaping = { 0 };
-> +	u32 eth_bitmap = 0;
-> +	u32 reg_val;
-> +	int ret;
-> +	int i;
-> +
-> +	nbl_hw_get_fw_eth_map(hw_mgt, &eth_bitmap);
-> +	for (i = 0; i < NBL_MAX_ETHERNET; i++) {
-> +		if (!(eth_bitmap & BIT(i)))
-> +			continue;
-> +		ret = nbl_shaping_eth_init(hw_mgt, i, speed);
-> +		if (ret)
-> +			return ret;
-> +	}
+> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
+> index 59999f0fd2a60..dc2087abfc6f6 100644
+> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
+> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
 
 [ ... ]
 
-> +	reg_val &= ~NBL_DSCH_PSHA_EN_MASK;
-> +	reg_val |= FIELD_PREP(NBL_DSCH_PSHA_EN_MASK,
-> +			      eth_bitmap & GENMASK(3, 0));
+> @@ -382,6 +422,11 @@ static void nbl_remove(struct pci_dev *pdev)
+>  	 * nbl_intr_quiesce_wait()).  Clearing Bus Master Enable first
+>  	 * keeps the device from starting a new fetch at all, so that
+>  	 * residual window only covers requests already in flight.
+> +	 *
+> +	 * nbl_core_stop() above has already torn down this function's own
+> +	 * map, so what is left to protect here is the control PF's table of
+> +	 * per-function entries, freed from nbl_intr_mgt_stop() inside
+> +	 * nbl_core_remove().
+>  	 */
+>  	pci_clear_master(pdev);
 
 [Severity: Low]
-nbl_res_chip_init_module() passes down only eth_speed and eth_num from the
-validated board_info snapshot:
+Does this hold on a non-control PF?  nbl_res_remove_leonis() only calls
+nbl_intr_mgt_stop() on the control PF:
 
-	eth_speed = res_mgt->resource_info->board_info.eth_speed;
-	eth_num = res_mgt->resource_info->board_info.eth_num;
-	return nbl_hw_init_module(res_mgt->hw_mgt, eth_speed, eth_num);
+	if (common->has_ctrl && res_mgt->intr_mgt)
+		nbl_intr_mgt_stop(res_mgt);
 
-However, nbl_shaping_init(), nbl_ustore_init() and nbl_dstore_init() each
-re-read DW6 from the mailbox BAR through nbl_hw_get_fw_eth_map(). Is that
-intended?
+So on a sibling PF, nbl_core_remove() does not free any map table.
 
-The resource layer is the only place the bitmap is validated.
-nbl_res_wait_board_words() and nbl_res_board_words_ready() require it to
-be non-zero with hweight equal to eth_num.
-nbl_res_ctrl_dev_setup_eth_info() checks that it fits in NBL_MAX_ETHERNET.
-None of these three re-reads gets those checks.
+Also, nbl_dev_stop() treats destroy_msix_map as best-effort and only logs
+a failure.  The claim that the function's own map "has already torn down"
+is not guaranteed, and after a failed destroy the entry stays VALID.
 
-If a re-read returns 0, every per-port loop is skipped and PSHA_EN is
-written as 0 for all ports. nbl_shaping_init() still returns 0, so
-nbl_hw_init_module() goes on to set driver_status.
+The comment added above the capability check in nbl_probe() has a similar
+problem:
 
-If a re-read differs from the snapshot, nbl_ustore_init() applies a drop
-threshold chosen from the snapshot eth_num to a different set of ports.
-SHAPING, USTORE and DSTORE could also each program a different bitmap.
+    leaves has_ctrl and has_net both clear.  That means a VF, or a
+    foreign device at a function other than 0
 
-This seems to contradict the struct nbl_board_words comment that "every
-table it builds derives from the same generation of firmware state". The
-code is unchanged at the end of the series.
+VFs never reach this check, because the earlier pdev->is_virtfn check in
+nbl_probe() returns -EOPNOTSUPP first.
 
-Would it be better to pass the validated bitmap, or eth_info->eth_id[],
-down into nbl_hw_init_module()?
+The same comment lists cfg_msix_map, get_vsi_id, get_eth_id and
+destroy_msix_map as the NULL ops nbl_dev_start() would call.  It leaves
+out set_mailbox_irq.  nbl_disp_refresh_ctrl_ops() also sets that op only
+at the NBL_DISP_CTRL_LVL_MGT/NET levels, and both
+nbl_dev_enable_mailbox_irq() and nbl_dev_disable_mailbox_irq() call it.
 
-[ ... ]
-
-> +static void nbl_uvn_init(struct nbl_hw_mgt *hw_mgt)
-> +{
-
-[ ... ]
-
-> +	nbl_hw_rd_regs(hw_mgt, NBL_UVN_QUEUE_ERR_MASK, &mask, sizeof(mask));
-> +	mask |= FIELD_PREP(NBL_UVN_QUEUE_ERR_MASK_DIF_ERR_MASK, 1);
-> +
-> +	nbl_hw_wr_regs(hw_mgt, NBL_UVN_QUEUE_ERR_MASK, &mask, sizeof(mask));
-
-[Severity: Medium]
-What does setting NBL_UVN_QUEUE_ERR_MASK_DIF_ERR_MASK do here? Neither the
-code nor the commit message explains why DIF errors are masked chip-wide.
-
-If this bit has the usual error-mask meaning, DMA interface errors would no
-longer be latched or acted on for any UVN queue on the chip. Examples are
-UR/CA completions, IOMMU faults, poisoned TLPs, and reads after Bus Master
-Enable is cleared.
-
-If a UVN queue's descriptor or avail-ring reads fail, could it keep running
-on all-ones or poisoned completion data? Could it then DMA packet data to
-addresses taken from garbage descriptors?
-
-This looks relevant to the kexec-without-FLR cases the commit message
-discusses, since stale queues are a likely source of such errors. The mask
-is unchanged at the end of the series.
-
-Is there an erratum or hardware reason to mask this error class? If so,
-could it be documented next to the write?
-
-[ ... ]
-
-> +static void nbl_hw_clear_stale_status(struct nbl_hw_mgt *hw_mgt)
-> +{
-
-[ ... ]
-
-> +	status = nbl_hw_rd32(hw_mgt, NBL_DRIVER_STATUS_REG);
-> +	if (!(status & BIT(NBL_DRIVER_STATUS_BIT)))
-> +		return;
-
-[Severity: Low]
-This early return relies on the previous unbind's nbl_hw_deinit_module()
-having waited out the firmware pass. That wait is the same best-effort
-usleep_range(2000, 3000). There is no completion handshake, so these fixed
-sleeps are the only ordering between the reclaim and the next probe's
-programming.
-
-The commit message says:
-
-  "That case is detected rather than prevented: the read-back
-  verification in nbl_dev_setup_chan_qinfo(), added later in the series,
-  fails the probe instead of leaving a dead mailbox behind."
-
-The comment above NBL_FW_CLEANUP_SYNC_MIN_US also says
-nbl_dev_setup_chan_qinfo() "reads the QINFO entries back and fails the
-probe if they did not stick". That read-back does not exist yet at this
-commit.
-
-Later in the series, several changes mitigate the early-return case:
-
-- nbl_hw_cfg_mailbox_qinfo() and nbl_hw_config_mailbox_queue() read back
-  with three retries.
-- nbl_dev_setup_chan_qinfo() returns -EPROBE_DEFER.
-- nbl_hw_sync_fw_cleanup() adds one more bounded wait when
-  fw_words_settled is clear.
-
-Each read-back is still only a point-in-time check, though.
-
-If the asynchronous pass reclaims the QINFO routing or the queue cfg
-entries after the read-back has passed, would anything detect it? It looks
-like the inter-PF mailbox would still be left dead, and sibling probes
-would time out.
-
-Could the commit message and comment be adjusted so they don't claim this
-case is always detected?
-
-[ ... ]
+Could these two comments be corrected?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218010807.4605-1-illusion.wang%40nebula-matrix.com
