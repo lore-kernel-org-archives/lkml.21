@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784974;
-	b=v+bq3/2Qh7o+9Kt6J+n7ODKXzxMfpegsZMsopTES102UcYDLXG0trnSVmVPVm0V52pHq
-	 IJRPA+R8j3drqeaT71DtIcYmAzFF2Ns8SvRg/3jG2fBSZK6SSlrT+UTCQrHPVsiAaj7xl
-	 3UPnn1wn8dL1GaVcI5IZNkkHbwahwTuokJNwuFoyOOBpkOCil95uIV+QwnLrPzYUqGhsQ
-	 16Qwpy0c/r6eClceTIH7Ic08SL036Cy4jTNY+7BT9JYHsHXd9sIrAc1Zne5htAV94tsMc
-	 kdYa+oyAqrfswveojHzMuaV5yDUPL/CpOKxlI3+h4pxYq+0NnJFJhm/Nn95RH1VXVrQ==
+	t=1797785038;
+	b=TYDfWsfCAB1R+leYYykjL3HgOWK8PMXDrpnJ0hlxon8f8KKRPXJQy2pG1JoAYAQfaU5Q
+	 F7cOAXyBwq3+ej9NzJlRndh7SF8EdOdcxI9T+nSNICGkfwfeh5Yex2G1z45f4F37dwzfA
+	 NYDSkfPC/Kx9wQ8CJ+o3lU6uYReMSqGv83kOLqdE7ihVslRMWeLElk8bUQUiGogtKCmpF
+	 ZHvWboAjjCc3Rd+hqdfgnfbb/ZhYxe5YmFL2uA/mzYZvLHbrto6MHZwKcxxmoltKjV8y4
+	 il5wXboQ0BeGoJibu4QoGV23OhFePTJVQEoOjQzlb3RbwKEmoKwc6hadVg1y6uYSt5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784974;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
-	b=O72kiRhXmmMPO+mkNYzZ4FYy8H4+M7L/IIZeknYl48O84ArfntkNGpmSD+Udt6dBeUtZ
-	 wQ0HXDJPHLq/pa+B96r1UhftXC/YL0ZCu/ThKx5rMDxsO1vEM8D4GrEpzciQteUGgZi+O
-	 W/g1J2L0XJSQ0epGOaOomeQTu91Rhu4EXrRE6kpPNgrY4OlEx62kGuonN89iqJpNlP3Go
-	 /l1eqJY5YmJjSuPdW0iW/efWtebdzz43PFKlh9YBnZ+c49Jk3NRZgv2MaDx3RG53jwT87
-	 txqj2eFKxUQXsDBevNxp9hfp7YaveNvB2g6fXfiVvue7CvaWp4tyysBdfCagUPAsNdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785038;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=+FZE+XqxEl1ZgGwJKsJb/6Wy47aAsVJY7hbElSx35GA=;
+	b=RvSTQu5Ymw8Xg1sxi+R9TUeJeUIo+4WxkZzanghI30+x4bOLqgiloBYJKAlJtmBucJ6W
+	 pBa7vVGw8QEG25ubt7Gvazz+uR3ygW5QZhkVMqXu6IJSr1CUiVgCl+d7o8gZUD7SdOUz9
+	 rqIYgoKUGlbe8zbmjfDPpZlUelM6uXo8SDgPNCyRvC/bQ69iQ5q+z+dDEKCtlDHIkAQLx
+	 lawFg7t65gBfj5Y4i1gYKUp9la5UW+7Kjj3/NUDy4mwHB5AHgZFNK5axPPjKDGyTNmtw1
+	 YVAMD1zPo5bM9V1yx5OYUoLBP0pIFIvfsyRVTX7K8Ru/isYlXQPgQN0tRAqAhyNcwLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/s6EWLD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuiEmVxC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9963E606A31A;
-	Sun, 20 Dec 2026 16:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98917606A31A;
+	Sun, 20 Dec 2026 16:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/s6EWLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74CE1F000D9;
-	Sun, 20 Dec 2026 16:42:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuiEmVxC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B1281F000D9;
+	Sun, 20 Dec 2026 16:43:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797784974;
-	bh=CBFdTXLj7cKPgiBQBPJRggsW/sO5lM3jXYikKd3FG1A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y/s6EWLDKeMma+CcQEbMhgq5vBxP4UF1GGKP+tPT3aaB9AwpnLqq4mFpepCWJW1rn
-	 WTV3MRUjlx0BWUsmAMQWKAjtwxgcT2lORW+UeNasQeYTuOdA+6FdBZmGCD032hGUgu
-	 b2ubMFy8eI7998/zwmHc4fgoSn871ylCGHUVn0JXIG2sRn/cORVLI5Jon2agXd91E2
-	 LGmF3OrL/vf9hTbe2kkTLDUBagr8Q53hHBYCGq5LzMq5YaM4oSvMTLcV3f+R6ahMVH
-	 95UWGfequpSSwM4RTauUWgsUB9/TY/E5KShbUM2qQjekLqyEjZjqI3AyvIbKBDR6rs
-	 GVuHXmEnkqCxg==
-Date: Sun, 20 Dec 2026 08:42:53 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Chih Kai Hsu <hsu.chih.kai@realtek.com>
-Cc: <davem@davemloft.net>, <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
- <linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
- <edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
- <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: Re: [PATCH net-next v12 00/12] r8152: refactor and extend
- RTL8157/8159 support
-Message-ID: <20261220084253.259027ec@kernel.org>
-In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
-References: <20261218053749.45769-1-nic_swsd@realtek.com>
+	s=k20260515; t=1797785038;
+	bh=+FZE+XqxEl1ZgGwJKsJb/6Wy47aAsVJY7hbElSx35GA=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=VuiEmVxCb5gWEsdoaC2O3/6cM9LPC6p7rV+O/GC6+Bu3/++OQFaDpYUP/tswbaBZf
+	 bAvRGjmHlLryv8Y1ppz8lrNQtBZy62h96tJ8r8UMNF/G99/hsJG/GeINvE3AUBjj0Q
+	 qHXnqAtW3vHAbG5Iz/2XN6vEkD1b6LcOJJ+wrJffMj9wnE+Kf0BcR8RmTiCMBLlHQ+
+	 wpU782eKZU8DUTMuXRG6+i0j2c2nHhJ9jA6m0hAOw9CYGRx+z1PCwcqyJViz5TKAds
+	 jNP8WOJWDW0Fat3GgGPR+pd+iQxOE3w6L+1yhi0r0fKGoNVw13CFrrTsgsAiEEWtDj
+	 3uz3RVe7FQtZg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,20 +48,130 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 20 Dec 2026 17:43:55 +0100
+Message-Id: <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
+Subject: Re: linux-next: manual merge of the tty tree with the driver-core
+ tree
+Cc: "Greg KH" <greg@kroah.com>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Linux Kernel Mailing List"
+ <linux-kernel@vger.kernel.org>, "Linux Next Mailing List"
+ <linux-next@vger.kernel.org>, "Markus Probst" <markus.probst@posteo.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+To: "Mark Brown" <broonie@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <axwLU9vcC7BlIzTi@sirena.org.uk>
+In-Reply-To: <axwLU9vcC7BlIzTi@sirena.org.uk>
 
-On Fri, 18 Dec 2026 13:37:37 +0800 Chih Kai Hsu wrote:
-> RTL8157 and RTL8159 have different init, enable, up/down, hw_phy_cfg,
-> and PHY access sequences from RTL8156. This series first fixes the
-> up/down, unload, change_mtu and flow control settings that these chips
-> shared with RTL8156 but need to be different, then separates the shared
-> callbacks by chip generation and adds the missing RTL8157/RTL8159
-> functionality: TGPHY register access via phy_read/phy_write pointers in
-> struct rtl_ops, and UPS support via r8157_ups_en().
+On Fri Dec 11, 2026 at 3:40 PM CET, Mark Brown wrote:
+> Hi all,
+>
+> Today's linux-next merge of the tty tree got a conflict in:
+>
+>   rust/kernel/serdev.rs
+>
+> between commit:
+>
+>   f8b96c650fa2e ("rust: serdev: remove the unbind() callback")
+>
+> from the driver-core tree and commit:
+>
+>   055cd1f3e1b7d ("rust: serdev: Simplify callbacks")
+>
+> from the tty tree.
+>
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-Sorry but this series didn't make it to the tree in time for the 7.5
-pull request. Please resend in 3 weeks (after net-next reopens).
--- 
-pw-bot: defer
+This resolution seems incorrect, please see below.
+
+[...]
+
+> diff --combined rust/kernel/serdev.rs
+> index fd998b68b74f3,0cd10dedd171a..0000000000000
+> --- a/rust/kernel/serdev.rs
+> +++ b/rust/kernel/serdev.rs
+> @@@ -81,6 -76,7 +76,6 @@@ unsafe impl<T: Driver> driver::Registra
+>           unsafe {
+>               (*sdrv.get()).driver.name =3D name.as_char_ptr();
+>               (*sdrv.get()).probe =3D Some(Self::probe_callback);
+>  -            (*sdrv.get()).remove =3D Some(Self::remove_callback);
+>               (*sdrv.get()).driver.of_match_table =3D of_table;
+>               (*sdrv.get()).driver.acpi_match_table =3D acpi_table;
+>           }
+
+[...]
+
+>  -    extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+>  -        // SAFETY: The serial device bus only ever calls the remove cal=
+lback with a valid pointer
+>  -        // to a `struct serdev_device`.
+>  -        //
+>  -        // INVARIANT: `sdev` is valid for the duration of `remove_callb=
+ack()`.
+>  -        let sdev =3D unsafe { &*sdev.cast::<Device<device::CoreInternal=
+<'_>>>() };
+>  -
+>  -        // SAFETY: `remove_callback` is only ever called after a succes=
+sful call to
+>  -        // `probe_callback`, hence it's guaranteed that `Device::set_dr=
+vdata()` has been called
+>  -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+>  -        let private_data =3D unsafe { sdev.as_ref().drvdata_borrow::<Pr=
+ivateData<'_, T>>() };
+>  -
+>  -        T::unbind(sdev, private_data.driver_data());
+>  -
+>  -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer =
+to `serdev_device`.
+>  -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+>  -    }
+
+I think the correct resolution is to retain Self::remove_callback, so the
+resolution I came up with is:
+
+diff --cc rust/kernel/serdev.rs
+index fd998b68b74f,0cd10dedd171..c60a2e9d4738
+--- a/rust/kernel/serdev.rs
++++ b/rust/kernel/serdev.rs
+@@@ -209,6 -172,24 +172,11 @@@ impl<T: Driver> Adapter<T>
+          })
+      }
+
++     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+ -        // SAFETY: The serial device bus only ever calls the remove callb=
+ack with a valid pointer
+ -        // to a `struct serdev_device`.
+ -        //
+ -        // INVARIANT: `sdev` is valid for the duration of `remove_callbac=
+k()`.
+ -        let sdev =3D unsafe { &*sdev.cast::<Device<device::CoreInternal<'=
+_>>>() };
+ -
+ -        // SAFETY: `remove_callback` is only ever called after a successf=
+ul call to
+ -        // `probe_callback`, hence it's guaranteed that `Device::set_drvd=
+ata()` has been called
+ -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+ -        let private_data =3D unsafe { sdev.as_ref().drvdata_borrow::<Priv=
+ateData<'_, T>>() };
+ -
+ -        T::unbind(sdev, private_data.driver_data());
+ -
+ -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to=
+ `serdev_device`.
+ -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+++        // SAFETY: `sdev` is guaranteed to be a valid pointer to `serdev_=
+device`.
+++        unsafe { bindings::serdev_device_pause_rx(sdev) };
++     }
++
+      extern "C" fn receive_buf_callback(
+          sdev: *mut bindings::serdev_device,
+          buf: *const u8,
