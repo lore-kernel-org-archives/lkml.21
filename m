@@ -1,89 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758035;
-	b=U66jeVkreTkq7YDXo9JUJPJJysVyuHMClL1CehUjDvM9PjxMrTPWst0Xp+LcLl10a8r0
-	 T0C1KKIJnXh+h7X55KnzCP4LBCOFvaFqf2oDy0nrRtRt1oYywlKTEl0JkcPUKpE0RCsVm
-	 zEZlEBhb7n2Nb5vJnz+tpQOzw4wKekKmPsKxgQdMotPJPrmE536jrzJWb63EBCJCLoSPz
-	 zatVQU174epjpYm59Q4o053h6/ph3q6sJFC+kVarOgLuZO4lYqVA+GMg8BldVgMHtcYNj
-	 A7YyZb9ODU36xfoyDQDLCoWNEHV7ZJ+NfVAYONdBn5h1HpFUBzToQl2DabVqYuE9GSg==
+	t=1797758900;
+	b=ZF/G8oZlUCAs4rmafqmqwlKZCYSRO/tYMeySHOJCwhkCNyQs1NeRMLff6SjN0wqS5XKa
+	 Lv7NfSXk0IwLJQNUYy2s44suOZiJXH06BhzQ9mW8Y0lafdvC1VPPK740DNmpQ+qbRMrC/
+	 m9p/syrKBTDG0ScsXV/wB5sNynoRUNeSu/Zj7ZR1DrqA5EQmzyoMbiJ33W3cjMRx0bb2u
+	 Y0YKxmFbYEFUz67jy4NUwhMjxNqGV/2gH4Let/w7OW1tA6kf29SMUNtI3h8NasA3nQm+k
+	 iUw8y7ORSnLIX98gUMCSaLP07ioBtWLS+9IJaqq+C+g7hmkusnKc4A4neTX0Bb09FZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758035;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=kH8uh5SlKB6jMsQ5QPl+4DvfTJfeSB9kbOSLBorIAAg=;
-	b=1qoropZTeVt+H37qk8DW6iRUAVAmPs2rBBjXZ+3hG9kLGVo5UEfPOAlZo4cT0hQOTo/G
-	 nd0LYp7IrwKwWLDaL5V9NFscaYxRKu8KTmDsw976JCe24zgQrpUQcUBkZvN89Cycd5H6r
-	 v0ygu8OGYfAj0t6tDQ13Qls1l+EaIX+I8ugIJR7Yyyjd9z8FAeFrsPi6neqXhowfGpfI0
-	 0pznDQmoQ6WSr7m0KpsZpp53ZQzej8nnkwDw0+Eut1Rr5nb0Lx/RWHYDQVAIVPiH/6seS
-	 9eN+mj8GeW2a5Afnf7dbDNbKf+jiN8udxXecdIMozfUzFk5bxWqcpJuuacX4Y7p3/DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758900;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
+	b=DGhr1nIgSLRNFvBil/dISyeS0BE14HIwk8Emtu5t/JTbd4LH54bOiAuTMPOO2WBTdsmn
+	 bNbtJdvn36Zsj5GUOhlRDSeKyLGQykBP/aZifnwL6hGAaJ9vi6kkptm0CYMxjHOS7Ho4j
+	 S9j8CPT5NgOfAVpwelVLBPwLV+B48sC4wHS4/VYHjzUjqiaoAaU1wvQJohsCNlyYJ3mF+
+	 S0FAWQg+9s/9KJ2gwpjjNmihzN0rNdpDtkTB73inqxhMYHlQkoNjmqxJ6Vnzva8bmfvHo
+	 tPZ+imJ4xSwJTrFzrOPScNuQgIZc8o3FxkHjVjtbm10N6NkGu0OCOJLtPFC0/l0o4dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="Dgt/IAHE";
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB6D606A325;
-	Sun, 20 Dec 2026 09:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB6D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D65606A31A;
+	Sun, 20 Dec 2026 09:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Dgt/IAHE
-X-UUID: aa45e364fc5511f1a7aecdb2598be72c-20261220
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=kH8uh5SlKB6jMsQ5QPl+4DvfTJfeSB9kbOSLBorIAAg=;
-	b=Dgt/IAHE1iy4RIcIKK2KNsVZM3IIuOon22WzIrFyDPG5F0oe/X/T9mKoU3jPFkRaJF/3mfYa3qTr4yIKnbImJsQkyNz2XmkDRIFMqloidPL+Bie53koIttFPbWmmSKKUxt6pCQxXbMbhwebtnPQ+Vnz2C5ujrvGT6uOmCMQYV1g=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:ef00d76a-faed-4e89-abb2-e43ea74f59d0,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:faa39e5d-015b-4567-a751-877975c3a545,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: aa45e364fc5511f1a7aecdb2598be72c-20261220
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
-	(envelope-from <kyrie.wu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2135551658; Sun, 20 Dec 2026 17:13:48 +0800
-Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 17:13:47 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:45 +0800
-From: Kyrie Wu <kyrie.wu@mediatek.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
-	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
- Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
-	Hans Verkuil <hverkuil@xs4all.nl>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, Nathan Hebert <nhebert@chromium.org>, Arnd
- Bergmann <arnd@arndb.de>, Irui Wang <irui.wang@mediatek.com>, George Sun
-	<george.sun@mediatek.com>, <linux-media@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
-CC: Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Pietrasiewicz
-	<andrzejtp2010@gmail.com>, Yilong Zhou <yilong.zhou@mediatek.com>
-Subject: [PATCH v14 05/10] media: mediatek: vcodec: Add VP9 Probability Size Configuration
-Date: Sun, 20 Dec 2026 17:13:32 +0800
-Message-ID: <20261220091337.2622229-6-kyrie.wu@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
-References: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BA21F000D9;
+	Sun, 20 Dec 2026 09:28:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797758899;
+	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PYNhpow6PMLM6Zw3pJ+CKvUrkRYmd98UqOjsrEIN8xbh+9C9B5y1Jzapmfhj01aAM
+	 4IheAKl4CBDM+l7OlvCan6bwbor+myA0K2OBZ9flNdaYS/rNXfSO0mEWO+XVSmw0CH
+	 N621jAFQBTJWQf5MVohSKQAn9kAgzsppY1koy2TsAX0bmuLyAcjykgbMgSmni373b7
+	 8ENMBqNKz/lJlzZUEWdAPwQzBBI3Yk59eKPEN0HUD0vCnA3+ZOe0cmObZOYK32n5mV
+	 aM1p831bVncJqJXRD/TbbhoKs8hsGYZAuzdwZh03a5XcJEKn0gBe6HFGFgVOPeukAR
+	 CRp7G/uUCvwkg==
+Date: Sun, 20 Dec 2026 11:28:14 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Abhijit Gangurde <abhijit.gangurde@amd.com>
+Cc: jgg@ziepe.ca, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
+ IOVA page offset differs
+Message-ID: <20261220092814.GA21659@unreal>
+References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,144 +57,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 
-Introduce support for using different probability buffer sizes for
-different stateless decoders: in particular, the VP9 decoder can use
-a different size on different SoCs because of different
-hardware capabilities.
+On Wed, Dec 16, 2026 at 01:54:53PM +0530, Abhijit Gangurde wrote:
+> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
+> ib_umem_release() subtracts it again. Both take the number from
+> ib_umem_num_pages(), which is computed from umem->iova.
+> 
+> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
+> replaces it with the IOVA the driver asks for, and does so before it can
+> fail.
 
-Move the hardcoded single probability buffer size value to
-decoder params, introduce a new VP9_4K_PROB_BUF_SIZE and assign:
-  - VP9_PROB_BUF_SIZE (2560 lines) to legacy SoCs;
-  - VP9_4K_PROB_BUF_SIZE (3840 lines) to newer SoCs (MT8196, MT8189).
+I recall that we decided to set the IOVA there.
 
-Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
----
- .../mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h         | 2 ++
- .../mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c    | 1 +
- .../mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c   | 9 +++++++++
- .../mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c   | 4 ++--
- 4 files changed, 14 insertions(+), 2 deletions(-)
+> When that IOVA has a different offset into the page than the user
+> address, the range spans a different number of pages, and the number
+> subtracted at release is not the number that was added.
+> 
+> Drivers that need a user buffer to start on a page boundary ask for an
+> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
+> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
+> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
+> 0, the driver releases the umem, and one page is subtracted. Every such
+> call leaves one page in pinned_vm until the mm is destroyed, so a process
+> can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
+> when the call succeeds, if the device page size is smaller than
+> PAGE_SIZE, because only the offset into the device page has to match.
+> 
+> ib_umem_num_pages() is for callers that work on CPU pages, and the pages
+> that are pinned are those of the user address range, whichever IOVA the
+> driver picks later. Compute it from umem->address and umem->length
+> again, as it was before ib_umem_num_dma_blocks() was split out of it.
+> 
+> ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
+> a zero size. 
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
-index bbfa6954d..0bde1c5b5 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
-@@ -82,10 +82,12 @@ struct vdec_pic_info {
-  * struct mtk_vcodec_dec_params - decoder supported parameters
-  * @level: decoder supported vcodec level
-  * @profile: decoder supported vcodec profile
-+ * @prob_size: vp9 decoder probability size
-  */
- struct mtk_vcodec_dec_params {
- 	s64 level;
- 	s64 profile;
-+	size_t prob_size;
- };
- 
- /**
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
-index bf3569e6b..bfa62974b 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
-@@ -632,5 +632,6 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8173_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_4_0,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
-+		.prob_size = 2560,
- 	},
- };
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-index 5f2797971..7702c596d 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-@@ -10,6 +10,9 @@
- #include "mtk_vcodec_dec_pm.h"
- #include "vdec_drv_if.h"
- 
-+#define VP9_PROB_BUF_SIZE 2560
-+#define VP9_4K_PROB_BUF_SIZE 3840
-+
- /**
-  * struct mtk_stateless_control  - CID control type
-  * @cfg: control configuration
-@@ -892,6 +895,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_4_0,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
-+		.prob_size = VP9_PROB_BUF_SIZE,
- 	},
- };
- 
-@@ -945,6 +949,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8188_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_1,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
-+		.prob_size = VP9_PROB_BUF_SIZE,
- 	},
- };
- 
-@@ -965,6 +970,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8192_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_1,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
-+		.prob_size = VP9_PROB_BUF_SIZE,
- 	},
- };
- 
-@@ -985,6 +991,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8195_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_2,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
-+		.prob_size = VP9_PROB_BUF_SIZE,
- 	},
- };
- 
-@@ -1005,6 +1012,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8196_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_2,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
-+		.prob_size = VP9_4K_PROB_BUF_SIZE,
- 	},
- };
- 
-@@ -1042,5 +1050,6 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8186_pdata = {
- 	.vp9_params = {
- 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_4_1,
- 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
-+		.prob_size = VP9_PROB_BUF_SIZE,
- 	},
- };
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
-index e3c768b0d..bc21935b7 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
-@@ -22,7 +22,6 @@
- #define VP9_RESET_FRAME_CONTEXT_ALL 3
- 
- #define VP9_TILE_BUF_SIZE 4096
--#define VP9_PROB_BUF_SIZE 2560
- #define VP9_COUNTS_BUF_SIZE 16384
- 
- #define HDR_FLAG(x) (!!((hdr)->flags & V4L2_VP9_FRAME_FLAG_##x))
-@@ -551,6 +550,7 @@ static int vdec_vp9_slice_alloc_working_buffer(struct vdec_vp9_slice_instance *i
- 					       struct vdec_vp9_slice_vsi *vsi)
- {
- 	struct mtk_vcodec_dec_ctx *ctx = instance->ctx;
-+	struct mtk_vcodec_dec_dev *pdev = ctx->dev;
- 	enum vdec_vp9_slice_resolution_level level;
- 	/* super blocks */
- 	unsigned int max_sb_w;
-@@ -621,7 +621,7 @@ static int vdec_vp9_slice_alloc_working_buffer(struct vdec_vp9_slice_instance *i
- 	}
- 
- 	if (!instance->prob.va) {
--		instance->prob.size = VP9_PROB_BUF_SIZE;
-+		instance->prob.size = pdev->vdec_pdata->vp9_params.prob_size;
- 		if (mtk_vcodec_mem_alloc(ctx, &instance->prob))
- 			goto err;
- 	}
+Interesting where AI got this idea. It is not supposed to be true.
+
+> That only worked because umem->iova is still 0 there;
+> counted from the offset, a zero size at an unaligned offset is one page.
+> Check the size directly.
+
+Size must be valid from the beginning.
+
+> 
+> The remaining callers have an IOVA with the same page offset as the
+> address, for which the result does not change.
+> 
+> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
+
+Please rewrite the commit message to clearly explain what is broken. Include
+real-world examples showing what failed before this change and how it works
+afterward.
+
+Thanks
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> ---
+>  drivers/infiniband/core/umem_dmabuf.c | 5 +----
+>  include/rdma/ib_umem.h                | 8 +++++++-
+>  2 files changed, 8 insertions(+), 5 deletions(-)
