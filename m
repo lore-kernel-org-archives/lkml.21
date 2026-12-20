@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763654;
-	b=Z1Aa3ya6RXDf9bagDInNliEhxp4kCaIZ4Q3DdB8SPMX4W9iBpvWvarJ8VOzvFSBfTO/T
-	 qJy/JA/t+LZ7+p5UtLsl+z0K9zsba+XL38zghURMXk6SPjzQQo2MPKFLOBpcRVVjSXYse
-	 L8TJj2dWQ8VizAuuMQCdP3JFfMCFLcnGj4rZkE05LnxcXpQO+ygcIIqndCjSN8X2WPWNH
-	 z1OJbLApjCZqEnKhqE4YB9878xN0ZxvSbceKlRLRj3LQSA4wtqFMsBXBg2Yc5qkXfHgo6
-	 fOiBOP+tRcPXb1zl/ffnShn1U//eYAQMZPSull83m8gY4NBx81f5eDJdEfreAaN91qw==
+	t=1797763709;
+	b=SG2tZguqKm/O8VCBN2zghKu3pFD0mafd8J4F+9OPeiZGM1rKT0b6QAOeDS364PRil14W
+	 CfCd6idchYYk3b7JG8ReU4vmmX1lnF2sLuw+G6cRti+qoOLyX31NEXE5vL1CAuJcw2UxH
+	 i9V1/o58GVQLrJG9+Owqf5qsF7O3bUPHOaazMtx15MivI04q8FanVBSsNPVGR2xF81Vqg
+	 tMGThv5OaEp/wWLdp/sBDh6y3KNw9hltfn7EmCdV6japuBD5ubYIFK8rWxVINDALXy3lS
+	 6iywFihQEuA/kR90X94tmpOC+SMXs7zHK6QcbSDCDgAVxTByfBH7caydtuoAIP9QqlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763654;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=OJ2eV6VAk66kHCzElt00MSvJsKjZHjBLFuTpUhtbxRw=;
-	b=o77eJqtaDMivIPX6YgegEYwvkDa55tQqQts9AnBvJhYU7oLjMGDImC0tfAnF0tU/zUXG
-	 6OfDjRI6npYUhTacvHKPqDl0dtN5xEVC57iFjkFlUa+XXPp0p2QNo1lq5WubMlUbAkFJ3
-	 XIA8nIbxKDO/8KkOGya7w50YKVJBtx2TeaKvvImvAEYiZxx58zUYKxJkw4DVWRlJUBFW3
-	 H3GD3mLM3wWwETDvsDBltYcy3qQZ9alOwZf7F9GRK13sk0aRDN1Qj7kp3Qiu5Mw3L+2o7
-	 GwRkFwDm9P4O4rvPojTD/WwuU/JbfLIPZhs04dPYI4/Pm8azVpN1XaN1S7Y/vfHhsYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763709;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=ergJ3wvSXF/vClvsWgQe0ddEq03ko10CSxR7m2r1OP1l652IcOp1a2K0mR6cQuAQjg8y
+	 tyQMDy64MTggSYSeQDOHv5qUCVt+PRAqwMufvaj19uRlI7gJ+xGCOG/aXRagehg3+21fF
+	 Gr4dlr/dOTkqSLXOVuePcmzN92ygDltmpjeo0QQVbJhDJcZI47F8woGmsHvKCUjThCM6Z
+	 3Z5I2gZERrAWv6W3YRnjXy2E5jnpLJpBaIH2ete6UiQkOl30RtL0Y1tgaRYUk0vXkqJ2S
+	 7D+t01LFc2ELzudMIUbiSZk/PA6TJI6EzbiLa1ssa+pj/xZEB/4suRHdaxaJhlaWbYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=iKMumZ1S;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkrLtTQH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211BC606A31A;
-	Sun, 20 Dec 2026 10:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 211BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219ED606A31A;
+	Sun, 20 Dec 2026 10:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=iKMumZ1S
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=OJ2eV6VAk66kHCzElt00MSvJsKjZHjBLFuTpUhtbxRw=; b=iKMumZ1SzihoDYDBV+/IyaSZFP
-	ldORD1Q++jKY27g/or+H5L8/mSJMJyaDT5EmWxMy2VNVPHK++dj1lVLOfEO0fpy6i4yJr/YwWZWGj
-	7+n45H4EIorYNIuw4I7EW03VdMQGzAezZDb+Wg8AsUfYj8XcN9wKAmSnVediOFn7PwA0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfERr-006Dpt-8v; Sun, 20 Dec 2026 11:47:27 +0100
-Date: Sun, 20 Dec 2026 11:47:27 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Hanyang Zhou <justiceupholdyqm@gmail.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Luke Howard <lukeh@padl.com>
-Subject: Re: [PATCH net-next v3] net: dsa: mv88e6xxx: size ATU snapshot
- buffer and region by num_macs
-Message-ID: <1c3a3669-e791-4ba0-a084-1a604152b183@lunn.ch>
-References: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkrLtTQH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61E31F000D9;
+	Sun, 20 Dec 2026 10:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797763708;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lkrLtTQH06ohP/ZR56QalXtVcRImSQlJJnz9H/zNQSs027ovsAn9Rx1cRfvfVpnlw
+	 xL1YBKDqdrYl77ozJC4rkBsbHtspPwUXMAQk2q7SkLPqIiETSN9108mjLMrhYE3PXV
+	 WLQxjTyxAedtioGQ5sJ7/hPN8sV050fZ1gRjpf7iyHltEAvZhrhyFTTIMtGlF6ZL5V
+	 fO6SHSiIY83jAszpeWVUVyp0sOHANFpiZLXSdUnpg2Gx+vdfm1Ox5iJakz7d6GVSen
+	 TjNQ7qyxatcwiNN2vgv1ucjwXELlfFZoAldOHKowcKVGYnbQkw/dsL/D6pbfmAMhmo
+	 9yJOAF4yRm1Kg==
+From: netdev-bot+sinfo@kernel.org
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
+ Jacky Chou <jacky_chou@aspeedtech.com>,
+ Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated pause
+Date: Sun, 20 Dec 2026 10:48:27 +0000
+Message-ID: <179776370736.382735.12145547470517535074@kernel.org>
+In-Reply-To: <20261220104733.891104-1-william@wkennington.com>
+References: <20261220104733.891104-1-william@wkennington.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,37 +69,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
 
-On Sat, Dec 19, 2026 at 10:48:33PM -0600, Hanyang Zhou wrote:
-> From: Luke Howard <lukeh@padl.com>
-> 
-> The ATU devlink region and its snapshot buffer are both sized by the
-> number of forwarding databases, but the ATU can hold up to
-> mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
-> 
-> Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
-> Assisted-by: Claude:claude-opus-4-8
-> Signed-off-by: Luke Howard <lukeh@padl.com>
-> Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
-> ---
-> v3: regenerated so the patch survives mail transport intact (the v2 copy
->     arrived with the leading space stripped from blank context lines, which
->     is why it did not apply). The base blob is still 124f986 and the change
->     is byte-identical to v2; there is no code change in this revision.
->     Added the discovery/testing information requested by the patchwork bot.
+Hi!
 
-Still does not apply.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-https://patchwork.kernel.org/project/netdevbpf/patch/CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com/
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Please send it to yourself, and apply it using "git am", which is what
-we do.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-If you cannot figure out what is corrupting your emails,  maybe look at:
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-https://b4.docs.kernel.org/en/latest/contributor/send.html
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-	Andrew
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
