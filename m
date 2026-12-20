@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775718;
-	b=BehDF70wBBGonSbvcFa/WT5747f9/KSvMPu6I3dk5Xqx/d1V+Vh9Ns5C62Ojbq/esGhZ
-	 38/UJGZxeVSZNxxVYanw09q/ogDh47V/G+sBB0C0xc7KW16krRKdo4wSh8fWFmuAYlz4s
-	 cmR0eo6LEmjV5QwVJm8d3VlpzWfoR8oiLN+DijwA0n5Vl4xoqr2a3lit+6viw9GlBVMkW
-	 HHhXZRHVKUGzwg2tyZmglMaJSJ1PG/u5BEXc7h5jQZpyLFXxqJEfmGY2RO589m2sWyLCc
-	 ek9XbxzT0GdWf2uU73xr6CwvDOo85APsS7vxEDpijbyikQQc3K+YZ7oykL+OIJOc8kQ==
+	t=1797775806;
+	b=gp6Pe62PncYFKgj3129IneidIZ1oX237EfbGoAS4sr5TlXIGUtf8ARF7kkJ1T2eyXIMh
+	 IqGA7Vyi8s1qFaPU4oVm14fIQ7ciue52HEMGPYAEZp8lR+HJCbgOF/1CDYO5LMBAYBle7
+	 k5OWFcVG4m+V/W6QMB4DPfd8kSqFpQv7V48ZgEjmgwQEQZr4EeXhaC6ba4qqQLJWVfMFI
+	 UhrLSaW1o6jpjbixA13AAN+5VLg4D8wAAk/ogq3D6VAFHVROt+msnB1knkuI9WJOlAj+r
+	 LzJByDve5QLnh0Yfe+qNU1WFmqy5vQxJzLyYOIj5kgKq05te61YYnqVsWzy49NvuJvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775718;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:Received-SPF:Received:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
-	 X-CMAE-Envelope;
-	bh=C591jx3KhrfyM8xGSEBSH3oIQNIooUIsi6U0qsK1ZnM=;
-	b=Z0yhGIrMNNdQFUH74BuONy92fACMWN2xIzkj8/pLSRmXVXwZ9Wi/YDItP/oEHE+MDrJT
-	 QT/a184aUwJS4vgR0Uip4uR2Lev5JQNrilsTnhmTq5nziXoKOqOZdGPIDRW5a+RPXozLG
-	 /dpfrGpk6yL1RwZTYqD5ez2jqQ1eGAf9hPZ89cOKWllBSgr0YVYUiQDxj9D4Skz2Rd3et
-	 s6tsvLyTgIMD3xJb0knuXHMf/zWS5Nrg9UchZQlc4zp60FOpjxLE14ZCFOUC2LkkABSr3
-	 XjXszmOv3VT6DGpUbQv7mYZQCOVdeKCvpiLDQcbbQxBm4Bm/tZXzXseMEFktOG2wdVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775806;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=wXQfVzO76aAKATzDnA1VqwZ+0B2WWnuMovQK3zDI29M=;
+	b=vpGM3mPOWEOoN00ebtC02lD8fvZI7AlXa0ARqYYC3qbmMk8HdiEv8n5wnDz7IGMiYkbL
+	 L/twNhYw9df0VybAIdreDa/XwwHgTojhVJUHPYAa+hVvvEb2mPpe0WNP/ko6voGvSQ8sW
+	 +WUAmuEUalbdXl504O2oLeDgIiTCzvoF0cEahHe93eeUzQnU7dkiW+biQkauKhqzycrJt
+	 GqRBd8YjOYH6eMKbhQ3rFAjxZ8/OyxfHdhrXGz9bUbGsqONzFtB9jla4fbADdDgmj23oa
+	 inVwBIFESlnUwC6/EfHyZiQ/91Bo+UvC4jnm9968XO8Z7wFkHN5uFsM1Fbo9AFyMbnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ronetix.at;
-	spf=pass smtp.mailfrom=ronetix.at;
-	arc=none smtp.remote-ip=92.204.71.147
-Received: from sxb1nlsmtp02-01.prod.sxb1.secureserver.net (sxb1nlsmtp02-01.prod.sxb1.secureserver.net [92.204.71.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=m.fudan.edu.cn;
+	spf=pass smtp.mailfrom=m.fudan.edu.cn;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=JompFHhS;
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE154606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE154606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ronetix.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ronetix.at
-Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
-	by : HOSTING RELAY : with ESMTPS
-	id fHZQxxsJztq6lfHZQxYGpa; Sun, 20 Dec 2026 14:07:28 +0000
-X-SECURESERVER-ACCT: 92.205.29.231
-X-CMAE-Analysis: v=2.4 cv=Rp9QvymK c=1 sm=1 tr=0 ts=6b27e120
- a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
- a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=fkjSb1Irf7jxrpFrZMAA:9
-Received: from mailcow.ronetix.at (unknown [78.142.71.97])
-	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 1C519CD42A;
-	Sun, 20 Dec 2026 15:07:28 +0100 (CET)
-Authentication-Results: 231.29.205.92.host.secureserver.net;
-	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
-Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97A2812528;
-	Sun, 20 Dec 2026 15:07:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
-	t=1797775646; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=C591jx3KhrfyM8xGSEBSH3oIQNIooUIsi6U0qsK1ZnM=;
-	b=ErwCayUJjTVmvM/KP6WnukXyb5LgOmjJubrsG5ANsZOF1lwRvcruuiOBImhSipBgifLExU
-	GHj+mFCkxerCmNOdxrvRiD+nYrMcXDqAvyzynOk5EdUc+kT60XL0dchjrxnOIBY4ZYOhg8
-	WVyzIgIZaelPMgI7kDQvXIIcgs9Iw3NAW64Ac9Ns7tVT+WmeXHaxJG2v+cF+HTWbWIzjRc
-	3N6sWO1gaVuqXiCpFqDC56DhNqh4JvRMHQUckUXCSDM0xFB1a//vOgU4wy1TV+4w3nEbIe
-	i7G+m74tF/swpyWeTYdvh39aL9Vl+zmtGxLFWnGeWKLYwSAui0LXNfXEsj2vhg==
-From: Ilko Iliev <iliev@ronetix.at>
-To: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: Ilko Iliev <iliev@ronetix.at>,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-Date: Sun, 20 Dec 2026 15:07:19 +0100
-Message-ID: <20261220140720.2558190-1-iliev@ronetix.at>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218090155.931001-3-iliev@ronetix.at>
-References: <20261218090155.931001-1-iliev@ronetix.at> <20261218090155.931001-3-iliev@ronetix.at>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D15F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:10:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D15F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=JompFHhS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
+	s=sorc2401; t=1797775776;
+	bh=wXQfVzO76aAKATzDnA1VqwZ+0B2WWnuMovQK3zDI29M=;
+	h=Mime-Version:Subject:From:Date:Message-Id:To;
+	b=JompFHhSdvucMPcfNtHuW5JSe7PU5n0S/TljFzs600NbHc1gPMH/0o6iuKgYxhicd
+	 nMWgukc3/qhtCXoPAo+vXXB57gLkXWofWRjIlROzvPz/2yuQzmfn1vbcwbleYmNZpH
+	 qdtj5ACpwXwLf8TyaBoTegEvAE1x82CW2QsttiAk=
+X-QQ-mid: zesmtpgz6t1797775772tef6d9f83
+X-QQ-Originating-IP: suRt0nUZJlJ3X3gxH4VvNuYf3TUKQj564eGEe7eeSFc=
+Received: from smtpclient.apple ( [202.120.234.212])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 20 Dec 2026 22:09:31 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1433125459466163016
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,41 +59,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CMAE-Envelope: MS4xfFH2OgxtTU9pNq/OpW98Jh/iuDE7fbXvX6aLEdq0sb+hBmYxEU0r7o9HdA1mgTslfktIRDdBIWd+oIXkmSs3zmsl3XynnFKTId7yP+9fqijsJ0GoA75q
- 2crHDHqB+9ggqvaktb4fyfrFV19QxRWWvHLO8SBgvMQrWm7Qe70XzVFUoB2DlpJNO0Q5k7/0UuELdzRF+kEpIEKCKBeBU/smDJO57GL+PrF55NFFIQFuJ91X
- 45YQwTBA4qnvYLuftfPW1YK3uP5G7iqU6o9DZzvjlDvpAGDhBV4gm2gqTJVMBCL37z0kSy8qlbreKjAF8P4CsHSx43AakHo2vVMsRUAXADt+AxTrnMLVI4Ud
- nJvArGaSMlvWJVsrCvaYPJk30iDp6GK0GiwmNOrq+iUJNpniyZNTtd+nM/Jx0QWmUdkE0MXlAbMl8edcs9aPo9+3IlbLhXLn1+K0KY2QeG+157uBcvoPcVQf
- pSIsSmzgT8FK9TZJaU8S7O7HQPV/h5D6nitCDxliB9VC7VIKDuqpJXMt6J4KMU6+tBb80iaavw1av1K2CcJiNxI+ZX7ErkUJgylE+A==
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: Re: [BUG] orangefs: slab-out-of-bounds read in debug_string_to_mask()
+From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+In-Reply-To: <CAOg9mSQ7PUbOnDi9S7R0yUcuiTnXBiEgXMo-8TBVvnTg_7SP0A@mail.gmail.com>
+Date: Sun, 20 Dec 2026 22:09:20 +0800
+Cc: devel@lists.orangefs.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0E0BD594-F91A-4FB0-91A1-C67B32E7FA91@m.fudan.edu.cn>
+References: <72E52CB0-6860-424B-9DEE-23BA39235F2B@m.fudan.edu.cn>
+ <CAOg9mSQ7PUbOnDi9S7R0yUcuiTnXBiEgXMo-8TBVvnTg_7SP0A@mail.gmail.com>
+To: Mike Marshall <hubcap@omnibond.com>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: NYI3D8Z/EaQc5U1ia9Iy7Qdy/j0tySmU5v0RyPxqQoi83ktRoYkqxMhw
+	mnoj0U5uaKMgPPq3NzbS7zFD7JLKj637pG1xgvI8pZTg6jCDgW8iQm6CfVen/3ewqYgddio
+	tW6sYTjdGaUITj+NsBXDtgmBFnngQ8jQNXZQw0JH1v3IylAD4dBvvN/+tpmLA0LO7mbmPwc
+	6BMNtK2aE6xeAzFg4hQ9EITuMQSHqlzzrU4zOSFQnqXdjAOyC3C4N+RA5hAIgnDXa/jyrvc
+	+cv2QGEYqf7yu1slvrhtry7f8PhpOH0RhWGKK03vonMNqqBEzjlX9dAbzsEf31PcNffYhN3
+	ZGNH8h8B0AIHH4+8St8ie9KzHod7B+EG5ig+3vDyzZsQWgFciqRwKY54iH8MPWS78O76D+k
+	PWBMqj2nO+6qpNPzxs0+WV2Nj39qgTX8svdXM3XmE7blLSCUkhDcgs+2acS0DKRWDJ56su0
+	Hb29r2dFa4Jo3FyOuJoqpwoUs1p/GzhQxJY72+t28/zL3eBOZzMvtr7BKrUaddpdz/5+bDY
+	rZQ3yOSHqlXoVURAxCMy8Xa+By+liyT7bgxkE4Es9HlCBpjDSLQh0Tf8Tw7zTA/0zN19yvd
+	90UHU12Bk9HQGt547AJAJkj/ja5H5pzwljn+txRAkJAj6WJOecqSgjJ1yR6jOQ6tnfTkotl
+	p5gE7CvPiwJo1UKA7zT0B9Abhn+RApvSbqeWXMEfMwrQJebbh48X0cX3egdGvZiDt9ty9uK
+	838IcuPiO5eKCLis/HS6R6Z8aRXS0idpXMtcVIGJHj79IDuY32Jr0JQUEn/V+zI/ELsDb8Q
+	OS0EVRwhLmI09WVM3amQVjsbUk6vGlibIBD8DT7BpCbgnj4kOhHH4mcqps0k/6V5omHAtOl
+	XRK34aYH5ZFQuExnDg3Aj9eyGfJNZeonJu2uSbYeq8o3cH9kDthvZji1q93GGO50Q0jtwen
+	3BBG3rTTHbjqKqaDxUvpocgzOuSbnCZkuc2TGt+JoTjDxEE/PbhTvGcW357rn1HQP5nH3dI
+	ScoNCx+PpEDIRRFTKBvM0jR8kMJKap7znsGHjyzg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
-On Fri, Dec 18, 2026 at 10:01:55AM +0100, Ilko Iliev wrote:
-> +	pcal6416: gpio@20 {
-> +		compatible = "nxp,pcal6416";
+> Thanks for the bug report. I have generated
+> a patch and have added it to my
+> linux next and added you with "reported-by"=E2=80=A6
 
-[...]
 
-> +	pmic@25 {
-> +		compatible = "nxp,pca9451a";
-> +		reg = <0x25>;
-> +		interrupt-parent = <&pcal6416>;
-> +		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+Hi Mike,
 
-A second SoM variant showed that the PCAL6416 GPIO expander is not
-fitted on all RNX-iMX93-SMARC variants: the variant without WiFi has
-neither the expander nor the WiFi module. On that variant the PMIC
-never probes, because it waits for its interrupt parent, and
-imx93-lpm, which needs the BUCK1 regulator, stays unavailable as well.
+Thanks for the quick fix!=20
 
-The pca9450 driver works without an interrupt, so v3 will drop the
-PMIC interrupt, and with it the PCAL6416 node and its pinctrl group,
-which have no other user in this device tree. The SoM .dtsi then
-describes only what all variants have. The expander can come back
-together with the WiFi support.
+Best,
+Kun
 
-Frank, this removes the interrupt line you reviewed in v1, hence the
-heads-up. I will wait for further review of v2 before sending v3.
-
-Thanks,
-Ilko
