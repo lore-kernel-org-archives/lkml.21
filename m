@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797755959;
-	b=B+OTIjqCZilUYFPD2NzajStunB8dUVPqlHO3AMSdUqiQ2Hzcj8J6gA2MgWQR0QciPbXA
-	 FBc3847ds9otX0heUfQqdQExXa8ce9Evemt3nBdeFC32LyQuTTHxBwr9zs3PJ0eMJvKHC
-	 hpNM9K2SOrVwrgtalBfRl6KdUTJGrL8zAePdcYx4bV1CNynsmh74oRu1JU1wNpxrVs2f+
-	 W1qytq2nSD9ICX5td4YJLJmoiYlgdfMSH2ljG6+H6G93WjeZbmffvXcIef5uAonMaN8ni
-	 6WaMYOT6LmM9KON7nOJDOmGy3IiFW3Ezp3z47BT+MoqCZteG7hWhv+wNaNftJ7VDR8g==
+	t=1797755961;
+	b=uVyvdQ1S9xHt6j/5iJDQsz944eFYEvZGL24KlCe/+oBJzH2mM5AvkAoXdhmsAHQLqJpr
+	 Pug2nr2YY0rMmqzg7FWIXrXLzf3VFNAFvvU6qP5UC6RQQeNuJpl/Lgf79n6fhLx6zuUL1
+	 /xxDrJ0tl4PqwroTZnZ6ve0/Eqkc+b+YoNd8xCf3sw0Neg9xE0cYtaW6aHGv+n80M5DaU
+	 Fycrw5LB8OXVjb89fUOsJQNL+n6qHTBKWte9lqqRKI+oiDgx1FOaIqTr8IahBORNlArc0
+	 sPL3tIi4MjkJFE8XpEDG0YI2xOWCrdvWIcNqP/M8R0PGHu4hIE7HNuNFlzxVx1T3lKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755959;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hDIZd7YT2FcuGKhj/p85As/9/UORvFoNAcsoKwBbiW8=;
-	b=qIn4J1l6rvJlhOyMhUdZmOqZ24UVDY+b60r4Dle5V52iKhyNouYms45KI618KpusqzU8
-	 LaRzRaS6UW7ELO01gsIgkcz3j05tsZ8VIxswbKM90u9f4qFFspJ5kWh8vqiF2UlzCG9jB
-	 r0/tuKpLclg+m4Hahltcz34gVI5Vps4dptO3HwBAxc5Pc686b81NzNmABuqLnOazHyAVF
-	 HcywdPgkDTddSlkZhiiSH1thvUN9FhpB0zJgGlWwwnHPdVtx/4tXFtgPbAjXGsaEzSIa/
-	 GbrLQ9VlFDPwVmX6OmUdLqWUAtOWgPKMOdKFvFuzAzKiSiJoqCp/rnU9GhMIlDpGzIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755961;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
+	b=5lC+TjaF2fdaBqc7/Bb9pHi2xd9nDZKAZ8pdZ384JCfJje9SAjY6rBJ/+KiaOdQ2gZDo
+	 HcO9sWHcrIQ6+AhckvbpZpdaJvqrQFbcueVBB7KGMKpk61HalkFV+vb5KntDkfPKm4WDf
+	 QE8uhLQF3TL24FS9XOaJbEF3Dtk0WP/DvSvZOB40dpK7/3UXY/rMyrwc1454J8SaxZKzL
+	 70hpgiNn3NVgY1lwT+1yM9clO4PcqTCq0WzHINhgI31Bg3Xx1nhUHGTwpY2yv0UWQywkk
+	 U+Uw7eaODAwYj6t1gcwxqarEqapdnHEKlyua3dB1oSjUaq5ABDiJvnoOK3SiMZYrRUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn5eXX9A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZiPV/5zl";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69711606A325;
-	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43661606A6A9;
+	Sun, 20 Dec 2026 08:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn5eXX9A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiPV/5zl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755959;
-	b=R9Ea1FvYLswjr8I0owL/XuvqkPZt+fwfWxk7yVyAlyklabncfbngRYvn/yuJ+xsxhPc2
-	 MR3JooCkGbgiLKAoQ0AFJ+VAe+G3TJTmq1xc27kkShbFUmiQURNUdbhFmKHN64CFcl1I6
-	 5azM1XUebwCcQguzCRFOLDLleK0AeoXOO1+bFVwQwucZH1zXsgTL9u0DHJWzXJmulbafS
-	 bogp8cgTDtAEodWZ2nYxoObiu0hWH6ThuRib30WvcW40c5e0bpPrjVAmE0cWBC/21HWMb
-	 btkqJzIp7f7BZ9VpXjuI1+owYhw3EwQtA4S6/suHQfAEFTgGU+RsTuJqtp104V2EREA==
+	t=1797755960;
+	b=18jxvimEP7st7+1W6CCJsYs0VL5xs/VYFxDnUaXuPHDjyvwXnnQVSMJrPtiE/j9QLp+P
+	 XES4zvB8PFEGna2UUKwNz5JFbKngSpQ5UmzrTf06nMG8OmJWaZAhSgBrF8lJf2RKFW+SB
+	 uczV1n2sIsde4rp7s2NzV/h/6NchraVKHwvcW3G9C/5jONTghK31L1eEo5c8rjInDmqOR
+	 COhIAzuQeUngbvZ3cC/wn3THS7o1r6idD4mcbXXEkFGgLZAKRuLofdMdL6ziEPwYm84c5
+	 WvHKuJqCT1xDG5IXImsviQBQydhIrb6AHblxguy3AW/X33usIhlYGOpJiPTdzc1Qx9Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755959;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hDIZd7YT2FcuGKhj/p85As/9/UORvFoNAcsoKwBbiW8=;
-	b=nwqP8tLvOHhJAZX64psazHJmQMUYZ/JdXeZKleIVPB67usN5+ttjkvlvp7dzIvtKnH1y
-	 boBsR/q8IdT903qWZdnbhALdG2TCjk4n6JIk2MQDO8SEkEv/UjMy4ra54ogbSKi0rH9+U
-	 lC544ZNvHtKJPFVjbpTTlPJ9fNAGp5ec+7gTl5DZdCSzEvRrfMiDK9GVeC7QJo4YA0o6L
-	 ES0povsbNIArDpHPz/9ni/bpDonOBIVR8ovoNR7UE0We2NcyWrQjjZhP6sHzgXTN8NHgA
-	 AgBdSsfDGYRXKahks0aY8RD97a54eY6qS+6V+Lj05W/Q7QHGgOHvAKBx05h+nOzd9OQ==
+	c=relaxed/relaxed; t=1797755960;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
+	b=sF4jnYHWmBy267X7Wae4nKjjF5uE96Wi4iE84B0fl9bhI9Paysuj2MbNJSkAJGzL6EOJ
+	 Zuu6UlmEizHGjSulB99ElGGpl1vhz/DUZpaC5LmgwPr98Aemo2NUtmxju5di4bysBpQQv
+	 86P4Gpx2QQAzB4ugYcRU88VcEMiRhs9m90XIGemSDFWAplYTNDPin/D9lub6C08k1WtgX
+	 74lJSwIjq+BlxvV0YM0/J76rJmPazT2wfSwbxd+H1a8TwAqJF8gaf249g1pppELAEmuS5
+	 GiQzr13hBjmc0vHFZBFW0nwMFN5GVDVYilfPyfch101T34QXd7666eZT2szfBRxutkQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 139971F000D9;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 63F321F000E8;
+	Sun, 20 Dec 2026 08:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755959;
-	bh=hDIZd7YT2FcuGKhj/p85As/9/UORvFoNAcsoKwBbiW8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Yn5eXX9AxhPnrhWaJoPj84LfXiH5rxOaNpyR8180eWKH472MBV/eevfgZNqB00+S3
-	 XwrMCNxOux787a7sgLTV8/2itbPdiKEJCmv+mhQEcQjWXqbJaubw5Uy84WnDBMSDQr
-	 R4g+3Uy5E4H3arFab5wr3oibqcg3ZITlla1xyxkS7zE0RapF3b43YWgEgG1b1r/XS4
-	 OND7Ru4tmEGVgd8sHTrm7iA4soGpJBw81Ky5r/ac6Z2BfIqPaH/ZNO/nmRIs/OBKrI
-	 9quT+SlnhHuuv0+ZiHrXVaw8BuxL9o4qbCyOn3KBkTdVuC3RU08bHIq4Pitor8ix/G
-	 Jg+1ViUhEaBxQ==
+	s=k20260515; t=1797755960;
+	bh=QKkAYmCBX41j/UQ+2E5AiG/M3SWPFPsQ5KsvDjGYdA4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZiPV/5zlQyooVEIeHelGgCLwZdzy2ewm1XokLOvgyanUS26/F2WvLzEE7GfljSNQ9
+	 y65mkZm+gezAJWOaEr/MY/rbTzTryHhmSBOud4XaT75HkT+Nx+6NMdHFnYM0XFyMZ3
+	 mnOZurr5vSqAFOeWhp+aHFegQ8yvSsffuUzaODGm5DT7NBgxud2516qgEtle8KU5bi
+	 S0NX7OBhSwp93NYGLG90qg9CBSMz+xPEWbG6uNPQo0PdEAjVgUNzGrCJKdorl2PFug
+	 ftCMyXOuYsBWGFRxQ3ow7fyxtQX5msRc7l8+tW3t2XIR4iGmxSesRFOBHyLp22az/2
+	 1K4QBu1i9WIQg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6A8C355BB8;
-	Sun, 20 Dec 2026 08:39:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7789355BD2;
+	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH RFC net v6 00/10] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-Date: Sun, 20 Dec 2026 03:39:15 -0500
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
+Date: Sun, 20 Dec 2026 03:39:20 -0500
+Subject: [PATCH RFC net v6 05/10] net/iucv: factor out the HiperSockets
+ frame dispatch and state changes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oEYY4huhX6AW3GRx62Oi1iSK
- kLpv5vq8tzLOTNVFEGlYzdTwVuqPHMDu+ko3n2+gSU1Jq203WqtOBhOUkdOBs5Gv2PsA5wbDjD
- KU9PGgkE+v+SFzv1p3TImuv6/+goPxGlt0rJ8AQFLVTeAAAAA
-X-Change-ID: 20261220-b4-disp-d4e86ca3-e5be88f9e40a
+Message-Id: <20261220-b4-disp-d4e86ca3-v6-5-fdf21043a3b3@proton.me>
+References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
+In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
 To: Willem de Bruijn <willemb@google.com>, 
  Hidayath Khan <hidayath@linux.ibm.com>, 
  Alexandra Winter <wintera@linux.ibm.com>, 
@@ -99,229 +96,275 @@ Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
  Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
  linux-s390@vger.kernel.org, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=12198;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=7935;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=uxNy47KGTp3TGFcOa9bp6TXdKE362nQdCEacVwA4UUw=;
- b=OumOVed57DpAIPg4ceeRWeMH5KcQ4d75yzs0DPOKuPkb1be2HdKFx1VjjBO+GRh99eAh56o9O
- +0NcpeSHlOFBEEPMznoD6biiK0Bfi4h6zZhNACh8KUQfszEe8BH/7TG
+ bh=llMc6PLmH7RyWkqPvsAmsqybqvXoJY9ukT1Mt9aXjEU=;
+ b=1PS1IM6GHbl2s5DLMHATg9sJjQBAZ238mfBZ0WKETTLSFFDymNjY1KwkH4iqtTeB/ojhGZXnK
+ JTT+WIhpYFjD/gkH9wWZC8dn5Iwdukm70BeZOOFA3ZZq2OtBsakrkJk
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-v6 of stage 1 of the socket-locking rework [1]. It is v5 [2] with code
-changes to 4/10, 8/10 and 9/10 after Hidayath's review of v5 [3][4].
-The same ten patches, in the same order:
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-   1/10  a HiperSockets socket records that its SYN left; after that
-         SO_MSGLIMIT fails, connect() sends no other SYN, and a
-         SYN|ACK or SYN|FIN that answers no SYN is dropped
-   2/10  iucv_send_ctrl() leaves sk_shutdown alone
-   3/10  sendmsg() fails with -EPIPE when sending is shut down while
-         it waits for the window
-   4/10  recvmsg() under lock_sock()
-   5/10  the frame dispatch and three state changes moved into
-         functions of their own, no functional change
-   6/10  the HiperSockets rx path under the socket lock: a control
-         frame waits for the task that owns the socket
-   7/10  closes the race between shutdown(SHUT_RD) and a frame in
-         flight
-   8/10  EOF, not -ENOTCONN, for a reader parked when the peer closes
-   9/10  a frame that is reported as pending and then fails no longer
-         leaves a socket that cannot send
-  10/10  the socket forgets a SYN that the device reports
-         unreachable, so connect() can send one again
+Move the switch on the frame type out of afiucv_hs_rcv() into
+afiucv_hs_dispatch(), and the state changes a SYN|ACK, a SYN|FIN and a
+FIN make into afiucv_hs_synack(), afiucv_hs_synfin() and
+afiucv_hs_fin(). The three are still called under the bh_lock_sock() of
+their callbacks, which now test sk where they tested iucv_sk(sk), a
+cast of it. They are defined ahead of iucv_proto: the next patch
+reaches them from proto->release_cb. afiucv_hs_synfin() and
+afiucv_hs_fin() are the same for now and stay two: a later patch sets
+RCV_SHUTDOWN in the second only.
 
-1/10 to 3/10, 8/10 and 9/10 are fixes in their own right. 1/10 to 3/10
-and 9/10 each apply to net without the rest; 3/10 is complete only on
-top of 2/10. 8/10 is written on top of 6/10: its hunks are in functions
-that 4/10 and 5/10 add. 5/10 moves code and is there for 6/10. 10/10
-gives back a retry that 1/10 takes away: it needs 1/10 and, for a SYN
-the device first reports as pending, 9/10. 10/10 stays last and on its
-own, as in v5.
+No functional change. The next patch runs the dispatch from a second
+place and the three state changes from the task that owns the socket.
 
-Still RFC: Hidayath named a classic IUCV test between two z/VM guests
-as the condition for dropping the tag [3], since 4/10 changes code that
-the z/VM transport shares.
-
-Changes in v6:
-
-- 4/10: the receive wait ends on an skb that its last look at the queue
-  did not see, as __skb_wait_for_more_packets() does, not on a non-empty
-  queue (Hidayath [4], AI review of v5 [5]). In v5, a blocking MSG_PEEK
-  read looped in its wait without sleeping until a signal came, when its
-  queue held only a zero-length skb it had already peeked and
-  RCV_SHUTDOWN was lost
-- 8/10: a reader that finds the socket no longer connected first reads
-  an skb that came in since its last look, then returns EOF or
-  -ENOTCONN (Hidayath [3]). v5 returned -ENOTCONN with that skb queued.
-  The test is the one 4/10 now waits on, not "queue not empty", which
-  would keep the MSG_PEEK read above looping forever once the socket is
-  disconnected [6]. So the EOF test no longer looks at the receive
-  queue; it still asks for backlog_skb_q and message_q to be empty
-- 9/10: the two delayed error notifications wake a sender that waits
-  for the pending count, as TX_NOTIFY_DELAYED_OK does (Hidayath [4], AI
-  review of v5 [5]). The count goes down after the state change, not
-  before it, so that a woken sender does not send behind the failed
-  frame
-- 1/10: the first paragraph of the commit message in Alexandra's words
-  [7]; no code change
-- 2/10: a Closes: tag for the AI review of v3 that pointed at the code
-  2/10 fixes; no code change
-- the commit messages of 4/10, 8/10 and 10/10 are shorter, and 10/10's
-  now says that connect() waits "at least" until its timeout (notes of
-  10/10). What 4/10 and 8/10 no longer say is below their ---. 9/10's
-  now also says that the count-down wakes a sender and follows the
-  state change
-- Tested-by and Reviewed-by from Alexandra on 1/10 [7], and Tested-by
-  from Hidayath [8] on every patch but 4/10, 8/10 and 9/10, whose code
-  changed
-- Hidayath's question whether a connect() that times out should forget
-  its SYN [9]: no change, as Alexandra suggested [10]
-- the other points of the AI review of v5 [5] are not changed, as
-  Hidayath suggested [4]; two of them are under "Still open" below
-- on net 9287b6bb221d; net/iucv, include/net/iucv and drivers/s390/net
-  have not changed since v5's base
-
-Hidayath ran v5 on a z/VM guest with two HiperSockets devices and on
-two LPARs, each with and without the series [8]: no lost sk_shutdown
-bit, no backwards read, no data after shutdown(SHUT_RD), EOF for every
-parked reader, -EPIPE at once for a writer whose socket is shut down,
-the SO_MSGLIMIT cases of 1/10 gone, and 10/10's retry working for a
-user ID that does not exist. No KASAN report, and the only af_iucv
-KCSAN pair left was the one on hs_dev, which 1/2 of [11] covers.
-Alexandra tested the two SO_MSGLIMIT cases and reproduced the second
-SYN after a non-blocking connect(), and saw all three go away with 1/10
-[7]. For the seven patches whose code did not change, those runs tested
-the code in v6. 4/10, 8/10 and 9/10 have not run on hardware as they
-are in v6.
-
-The three changes were tested on an s390x guest under QEMU TCG, two
-vCPUs under -icount, with the real qeth and qdio drivers on an emulated
-HiperSockets adapter, and an emulated z/VM CP for the IUCV transport.
-The adapter and the CP are models, not the hardware: where they and the
-hardware disagree, the hardware is the reference. Kernels: net, v5, v6,
-and eight v6 kernels that each take out or change one piece of the
-three changes. For each change, a test fails on v5 or on net and passes
-on v6. Each of the eight kernels fails the test aimed at its piece, for
-the reason given in the patch's notes. Some tests hold a race window
-open with a delay added to the kernel, or stand in for a race with a
-test kernel; the notes say which.
-
-v6 also gives v5's result in the 53 default tests, the z/VM tests and
-26 opt-in tests of v5, the failing ones included. KASAN, PROVE_LOCKING
-and DEBUG_ATOMIC_SLEEP were on, and no KASAN, lockdep or atomic-sleep
-report came up in any of the 52 boots. The logs do show recvmsg()'s
-WARN_ON() for a frame counted past the message limit, on v5 and v6
-alike, and on net the WARN_ON() in iucv_sock_destruct() from the
-MSG_PEEK leak that 4/10 fixes. The tests and the logs are available to
-the maintainers on request.
-
-Not tested for v6:
-
-- 9/10's wake shows only on a test kernel that makes the notification
-  read the socket's state from before it connected. The real race needs
-  the notification to stall between its state test and the count-down.
-  The count-down itself runs on a real path, with no added delay
-- on HiperSockets nothing in the series loses RCV_SHUTDOWN (by
-  inspection), so for the MSG_PEEK cases of 4/10 and 8/10 a test kernel
-  does not set the bit there. Over z/VM the bit is lost for real
-- what 4/10 and 6/10 change when a peer sends past the message limit:
-  recvmsg()'s WARN_ON() and -EFAULT now run under the socket lock, and
-  6/10 limits the frames that wait in the backlog. No test here checks
-  what either changes there: the tests that reach that WARN_ON() show
-  only that v6 gives v5's result
-- each test holds one order of its race, and KCSAN was not run on v6
-
-Not in v6, as in v5 [2]: the rest of the iucv_send_ctrl() rewrite, the
-window update only while connected, and the credit reset. Without them,
-five of the 53 default tests fail, on v6 as on v5. shutdown(SHUT_WR)
-with the send memory used up sends no SHT (two tests), and the
-NETDEV_GOING_DOWN FIN does not go out. recvmsg() sends a window update
-after the peer's FIN. A window update that finds no room leaves its
-credit, so the SHT read next is counted past the window and hits
-recvmsg()'s WARN_ON() and -EFAULT. 2/2 of the two net fixes from
-28 Oct [11] covers the last two. That 2/2 and 4/10 touch the same lines
-of recvmsg(), so whichever is applied second needs a rebase.
-
-Still open, as in v5 unless marked:
-
-- afiucv_hs_callback_txnotify() and the z/VM callbacks change sk_state
-  without checking whether a task owns the socket, and so does
-  afiucv_netdev_event(), whose fix Nagamani is holding for this series
-  [12]. One effect, new in this list, from the AI review of v5 [5]: a
-  waiting reader can still return EOF while a frame that passed the
-  state test in afiucv_hs_callback_rx() is not queued yet, when the
-  device goes down or a transmit fails in between. By inspection; net
-  has the same window at the top of recvmsg()
-- backlog_skb_q stays unbounded for a peer that ignores its window
-- a listener with a full accept queue still leaks the child of the SYN
-  it refuses, and leaks one when the SYN|ACK fails to go out (by
-  inspection) [3][13]
-- connect() tests sk_state before lock_sock() [14]; since 1/10, a
-  HiperSockets socket that got connected in between sends no second SYN
-- on a z/VM socket, iucv_sock_shutdown() and recvmsg() update
-  sk_shutdown under lock_sock() while iucv_callback_shutdown() updates
-  it under bh_lock_sock(), so either side can lose its bit.
-  iucv_callback_rx() tests RCV_SHUTDOWN with no lock. 7/10 takes the
-  spinlock on the HiperSockets branch only
-- iucv_callback_connreq() answers a path request for a listener that
-  close() is emptying, the race 6/10 closes for a HiperSockets SYN
-- new in this list: __iucv_sock_wait() prepares its wait only once, so
-  after a first wake-up it no longer sleeps. A connect() whose SYN
-  fails is busy for most of its wait and comes back after its timeout,
-  on net too (Hidayath's report [15]; notes of 10/10)
-- new in this list: 4/10's wait wakes for EPOLLOUT too, while
-  skb_recv_datagram() filtered for EPOLLIN and EPOLLERR: a cost the AI
-  review of v5 [5] points at
-
-Seen in net too, and not touched, as in v5: a HiperSockets recv() that
-owes a window update while the send memory is full sets IUCV_DISCONN; a
-z/VM sendmsg() that waits for send memory does not return when the peer
-severs the path (by inspection); and afiucv_hs_send() passes
-NET_XMIT_DROP through, so a send() or connect() whose frame the qdisc
-dropped returns 1.
-
-[1] https://lore.kernel.org/all/20260724222917.134769-1-hexlabsecurity@proton.me/
-[2] https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me/
-[3] https://lore.kernel.org/netdev/b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com/
-[4] https://lore.kernel.org/netdev/bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com/
-[5] https://lore.kernel.org/all/sashiko-outbox-250972@kernel.org/
-[6] https://lore.kernel.org/netdev/20261219023536.3516158-1-hexlabsecurity@proton.me/
-[7] https://lore.kernel.org/netdev/02be7607-a3f9-4f99-a1ee-85a000939ec4@linux.ibm.com/
-[8] https://lore.kernel.org/netdev/859f6817-c7a5-414c-a394-62829c6666bc@linux.ibm.com/
-[9] https://lore.kernel.org/netdev/ac73a755-45d0-4ad7-aff4-936aa730511b@linux.ibm.com/
-[10] https://lore.kernel.org/netdev/572c7b2f-bed3-4391-aef5-ddbc9889340e@linux.ibm.com/
-[11] https://lore.kernel.org/netdev/20261028-b4-disp-dd3e4ebb-v2-0-3747658d59bd@proton.me/
-[12] https://lore.kernel.org/netdev/1d9d3cc1-24fb-40e0-a4c7-6fbfbcf4dc37@linux.ibm.com/
-[13] https://lore.kernel.org/netdev/5f88daf4-cd8e-4464-b132-ac45be205121@linux.ibm.com/
-[14] https://lore.kernel.org/all/sashiko-outbox-210383@kernel.org/
-[15] https://lore.kernel.org/netdev/82691101-92d7-4838-b16e-2e41a83f65d0@linux.ibm.com/
-
+Cc: stable@vger.kernel.org # 6.18.x, needed by the next patch
+Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Bryam Vargas (10):
-      net/iucv: record that a HiperSockets socket sent its SYN
-      net/iucv: do not clear SEND_SHUTDOWN to send a control frame
-      net/iucv: fail sendmsg() with EPIPE once sending is shut down
-      net/iucv: run recvmsg() under the socket lock
-      net/iucv: factor out the HiperSockets frame dispatch and state changes
-      net/iucv: serialize HiperSockets receive with the socket lock
-      net/iucv: set RCV_SHUTDOWN under the socket spinlock
-      net/iucv: return EOF to a reader parked when the peer closes
-      net/iucv: decrement pendings when a pending frame's transmit fails
-      net/iucv: forget a SYN that the device reports unreachable
+v6: no change; Tested-by from Hidayath [8].
+v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-5-0bce531e20d0@proton.me/
+v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-5-f96c506447ce@proton.me/
+v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-4-35677b68e697@proton.me/
 
- include/net/iucv/af_iucv.h |   8 +
- net/iucv/af_iucv.c         | 779 ++++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 669 insertions(+), 118 deletions(-)
+checkpatch asks for a Fixes: tag because of the stable line. There is
+none to give: the patch fixes nothing and is marked for stable only so
+that 6/10 applies there.
+
+No functional change, by inspection; v5's notes (link above) have the
+test of that on v5. v6 gives v5's result in v5's default, z/VM and
+opt-in tests (cover letter).
+
+[n]: the references of the cover letter.
 ---
-base-commit: 9287b6bb221d039c444faf4176187fcbf09e8bf8
-change-id: 20261220-b4-disp-d4e86ca3-e5be88f9e40a
+ net/iucv/af_iucv.c | 155 ++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 99 insertions(+), 56 deletions(-)
 
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+index 9a98d032e46c..541a1a4b94b3 100644
+--- a/net/iucv/af_iucv.c
++++ b/net/iucv/af_iucv.c
+@@ -39,6 +39,44 @@
+ 
+ static char iucv_userid[80];
+ 
++/**
++ * afiucv_hs_synack() - connect a socket, on the SYN|ACK to its SYN
++ * @sk:		the socket, in IUCV_BOUND
++ * @window:	the window in the SYN|ACK: the frames the peer takes from us
++ *
++ * Context: Softirq, under bh_lock_sock().
++ */
++static void afiucv_hs_synack(struct sock *sk, u16 window)
++{
++	iucv_sk(sk)->msglimit_peer = window;
++	sk->sk_state = IUCV_CONNECTED;
++	sk->sk_state_change(sk);
++}
++
++/**
++ * afiucv_hs_synfin() - refuse a socket, on the SYN|FIN to its SYN
++ * @sk:		the socket, in IUCV_BOUND
++ *
++ * Context: As afiucv_hs_synack().
++ */
++static void afiucv_hs_synfin(struct sock *sk)
++{
++	sk->sk_state = IUCV_DISCONN;
++	sk->sk_state_change(sk);
++}
++
++/**
++ * afiucv_hs_fin() - disconnect a socket, on the FIN of its peer
++ * @sk:		the socket, in IUCV_CONNECTED
++ *
++ * Context: As afiucv_hs_synack().
++ */
++static void afiucv_hs_fin(struct sock *sk)
++{
++	sk->sk_state = IUCV_DISCONN;
++	sk->sk_state_change(sk);
++}
++
+ static struct proto iucv_proto = {
+ 	.name		= "AF_IUCV",
+ 	.owner		= THIS_MODULE,
+@@ -2041,18 +2079,14 @@ static int afiucv_hs_callback_syn(struct sock *sk, struct sk_buff *skb)
+  */
+ static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
+ {
+-	struct iucv_sock *iucv = iucv_sk(sk);
+-
+-	if (!iucv || sk->sk_state != IUCV_BOUND ||
+-	    !READ_ONCE(iucv->syn_sent)) {
++	if (!sk || sk->sk_state != IUCV_BOUND ||
++	    !READ_ONCE(iucv_sk(sk)->syn_sent)) {
+ 		kfree_skb(skb);
+ 		return NET_RX_SUCCESS;
+ 	}
+ 
+ 	bh_lock_sock(sk);
+-	iucv->msglimit_peer = iucv_trans_hdr(skb)->window;
+-	sk->sk_state = IUCV_CONNECTED;
+-	sk->sk_state_change(sk);
++	afiucv_hs_synack(sk, iucv_trans_hdr(skb)->window);
+ 	bh_unlock_sock(sk);
+ 	consume_skb(skb);
+ 	return NET_RX_SUCCESS;
+@@ -2063,17 +2097,14 @@ static int afiucv_hs_callback_synack(struct sock *sk, struct sk_buff *skb)
+  */
+ static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
+ {
+-	struct iucv_sock *iucv = iucv_sk(sk);
+-
+-	if (!iucv || sk->sk_state != IUCV_BOUND ||
+-	    !READ_ONCE(iucv->syn_sent)) {
++	if (!sk || sk->sk_state != IUCV_BOUND ||
++	    !READ_ONCE(iucv_sk(sk)->syn_sent)) {
+ 		kfree_skb(skb);
+ 		return NET_RX_SUCCESS;
+ 	}
+ 
+ 	bh_lock_sock(sk);
+-	sk->sk_state = IUCV_DISCONN;
+-	sk->sk_state_change(sk);
++	afiucv_hs_synfin(sk);
+ 	bh_unlock_sock(sk);
+ 	consume_skb(skb);
+ 	return NET_RX_SUCCESS;
+@@ -2084,19 +2115,15 @@ static int afiucv_hs_callback_synfin(struct sock *sk, struct sk_buff *skb)
+  */
+ static int afiucv_hs_callback_fin(struct sock *sk, struct sk_buff *skb)
+ {
+-	struct iucv_sock *iucv = iucv_sk(sk);
+-
+ 	/* other end of connection closed */
+-	if (!iucv) {
++	if (!sk) {
+ 		kfree_skb(skb);
+ 		return NET_RX_SUCCESS;
+ 	}
+ 
+ 	bh_lock_sock(sk);
+-	if (sk->sk_state == IUCV_CONNECTED) {
+-		sk->sk_state = IUCV_DISCONN;
+-		sk->sk_state_change(sk);
+-	}
++	if (sk->sk_state == IUCV_CONNECTED)
++		afiucv_hs_fin(sk);
+ 	bh_unlock_sock(sk);
+ 	consume_skb(skb);
+ 	return NET_RX_SUCCESS;
+@@ -2164,6 +2191,57 @@ static int afiucv_hs_callback_rx(struct sock *sk, struct sk_buff *skb)
+ 	return NET_RX_SUCCESS;
+ }
+ 
++/**
++ * afiucv_hs_dispatch() - run the callback of a frame
++ * @sk:		the socket the frame is for, or NULL if there is none
++ * @skb:	the frame
++ *
++ * Context: Softirq.
++ * Return: NET_RX_SUCCESS.
++ */
++static int afiucv_hs_dispatch(struct sock *sk, struct sk_buff *skb)
++{
++	struct af_iucv_trans_hdr *trans_hdr = iucv_trans_hdr(skb);
++	int err = NET_RX_SUCCESS;
++
++	switch (trans_hdr->flags) {
++	case AF_IUCV_FLAG_SYN:
++		/* connect request */
++		err = afiucv_hs_callback_syn(sk, skb);
++		break;
++	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK):
++		/* connect request confirmed */
++		err = afiucv_hs_callback_synack(sk, skb);
++		break;
++	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN):
++		/* connect request refused */
++		err = afiucv_hs_callback_synfin(sk, skb);
++		break;
++	case (AF_IUCV_FLAG_FIN):
++		/* close request */
++		err = afiucv_hs_callback_fin(sk, skb);
++		break;
++	case (AF_IUCV_FLAG_WIN):
++		err = afiucv_hs_callback_win(sk, skb);
++		if (skb->len == sizeof(struct af_iucv_trans_hdr)) {
++			consume_skb(skb);
++			break;
++		}
++		fallthrough;	/* and receive non-zero length data */
++	case (AF_IUCV_FLAG_SHT):
++		/* shutdown request */
++		fallthrough;	/* and receive zero length data */
++	case 0:
++		/* plain data frame */
++		IUCV_SKB_CB(skb)->class = trans_hdr->iucv_hdr.class;
++		err = afiucv_hs_callback_rx(sk, skb);
++		break;
++	default:
++		kfree_skb(skb);
++	}
++	return err;
++}
++
+ /*
+  * afiucv_hs_rcv() - base function for arriving data through HiperSockets
+  *                   transport
+@@ -2244,42 +2322,7 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	 data -> send FIN
+ 	 SYN|ACK, SYN|FIN, FIN -> no action? */
+ 
+-	switch (trans_hdr->flags) {
+-	case AF_IUCV_FLAG_SYN:
+-		/* connect request */
+-		err = afiucv_hs_callback_syn(sk, skb);
+-		break;
+-	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_ACK):
+-		/* connect request confirmed */
+-		err = afiucv_hs_callback_synack(sk, skb);
+-		break;
+-	case (AF_IUCV_FLAG_SYN | AF_IUCV_FLAG_FIN):
+-		/* connect request refused */
+-		err = afiucv_hs_callback_synfin(sk, skb);
+-		break;
+-	case (AF_IUCV_FLAG_FIN):
+-		/* close request */
+-		err = afiucv_hs_callback_fin(sk, skb);
+-		break;
+-	case (AF_IUCV_FLAG_WIN):
+-		err = afiucv_hs_callback_win(sk, skb);
+-		if (skb->len == sizeof(struct af_iucv_trans_hdr)) {
+-			consume_skb(skb);
+-			break;
+-		}
+-		fallthrough;	/* and receive non-zero length data */
+-	case (AF_IUCV_FLAG_SHT):
+-		/* shutdown request */
+-		fallthrough;	/* and receive zero length data */
+-	case 0:
+-		/* plain data frame */
+-		IUCV_SKB_CB(skb)->class = trans_hdr->iucv_hdr.class;
+-		err = afiucv_hs_callback_rx(sk, skb);
+-		break;
+-	default:
+-		kfree_skb(skb);
+-	}
+-
++	err = afiucv_hs_dispatch(sk, skb);
+ 	if (sk)
+ 		sock_put(sk);
+ 	return err;
+
+-- 
+2.56.1
 
 
