@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727304;
-	b=lIdMdFRBtrDkHTaVndPDIc+J4b139ebgCIvPQg/zvz6RXsT0+dQIxID0ioT5+oz2Rhcs
-	 N/Hin6huoT/dVEec73obuW44Pv9SQhFcjZOc4iPKOQGJ5XhROWpCOsbGsR2aMQHTT7ZtW
-	 BEYX5w5xYt76AMMtYe6uXcjTuVRYHY1JFBChDj3zzRDYlYZfoC2NQrEnec0nAtofZgiwf
-	 bdQnl+xzhGijYzEDlR9XTpt3FkBTlN8CrTJVah1JnvJi5KtCoqlNl1QKKABdCu7Uu3TSA
-	 di3lqxKEt+NiinQN9uBSDYF3M3VReGvrQhb5v55h/FhwPjB4cQje+bSVKYp6eVmuG2A==
+	t=1797727306;
+	b=LZpdUJ3k7V874EaVRzufdF4aBtVziRZnXW+USzu/fY/yRJoHfIBk1bXiSVfkJKVt6Rn4
+	 gtgQvp36tHwOrdjIJX7QjyUxHMrmZqYRsMSdb18iDkrluKaeAZH9/HtgnIBcVkgnfvm5s
+	 E4oVoP2ifHx+YWD/CI2lAfTsHulhhYdVIobIBt+oWEMGPQH4OPMRi53LslMIZ1eXKJWEf
+	 ZVrzz1Bjuva/UNQdRifupCtKHxW5mCqFyCiqOPVgLad6ZT/ietF5Hv8ATLiACODk1uIKp
+	 po/MJBHJEXSdNd1HyhnMyN5RzPzEjcc2nQdztiAomNHgwVwROkwVXOGcs6uV59/FHeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727306;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hMnhVIuICtCt+EqJiXka5YfFC2XYIX4rlUaAivbrQuI=;
-	b=tf/X3fxkjqETSLY5xwu4CDk4yeP4Bdiwtqqgw/qOyQEgCLuR/ZUA3OOKHbdcr4OLTZVn
-	 WPUsoIZs8hhbbYn5V9ieNJJ+bnYOa76TmJ3IyaXaMpPZVVADsRKnaZYoT6fOHXRSdGQYW
-	 vu8/SgbvBzeIrbbbqZ47VJEqxk++HDD53mhL8HHNCRPnJIqvXjZhJsMvV3YlBxXvviP++
-	 +K/HKWmPzsgpfVCRCo6jKR5pflX7U7DiX9W1uYK/l3M7Pt/npwL0w352Uw17tfPlggJAv
-	 50hy2WyrlGFe5AxWuoZD/TJNqaUJluXJj9q8155Fo1hRCIsL9w+IQJmxnO7Z3LgYDCA==
+	bh=Ewd4BNLf2yj/okfuiETBlN1D1WyEwFoIeOoiNpVJrgg=;
+	b=HuhgAeizi8T5NhQWLySLGYU4GUY6v3CM5hKmHERHYEMNVJuyd8ULRlQHZFmvCD7Z5GzU
+	 fLIPQi+tMJny2AQa4T2VLKmKwUCW7pkAIRIUyPfXIPJox6Mxz3kFwdwz+i8Rlz6ozBKfx
+	 /ZkuZuHrTMD8kIgQ9/iqXe3N6hlzPO61A9jjmadE/425+eZmD/L52kzWDf5MxSXqQArpe
+	 z2KbvcLNPmBsuPJrOQmh7Wrf8xt0l98g0qkda4+Gjuswq55OSBZZI8I0g7KG9n7zoRiQd
+	 dyqosk8Ac4G7k0RESucY4FBwtLOzZ9u9yZTBmNrvHmeGFqMqjpLqueTGKvE0w6+awNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWVytMl+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2HaWLkc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC345606A332;
-	Sun, 20 Dec 2026 00:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E1E606A33C;
+	Sun, 20 Dec 2026 00:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWVytMl+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD671F000DA;
-	Sun, 20 Dec 2026 00:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2HaWLkc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3581F1F000D9;
+	Sun, 20 Dec 2026 00:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727304;
-	bh=hMnhVIuICtCt+EqJiXka5YfFC2XYIX4rlUaAivbrQuI=;
+	s=k20260515; t=1797727306;
+	bh=Ewd4BNLf2yj/okfuiETBlN1D1WyEwFoIeOoiNpVJrgg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MWVytMl+HcpzHl+Mtf8AD2PFvsjSYe/SfmZkzBpV0bQhOMIKtR1YGdHzmOS3Za4IQ
-	 Z6lA7b/y7YwpN4qHsd3y3zsawP6MJKAac4q3rJ6LMjomIzIhToHkieSQxx7BFEfhvU
-	 SPLMbNJGCo9V00jwbvlKYVmBZo0kh2Hf8qu1Z0umSQ2fDl5Nqh5u3FfAmzDevOpnKk
-	 cBxkCLxUuTKmnlMx2ghgEK6VE1qIVuhWAZWzGS2pOwBscKEusGnrv8Aw2nF5TG99Nq
-	 3AEvO0M5YHrDoYSCeLkS49SnJYkOelfcVZfGbP7GgbGGCm91NxR8QLvVZClO+lGASR
-	 0EZT9bwR0N9SA==
-Subject: Re: [PATCH net-next 2/3] net: hibmcge: use coherent TX pool to avoid
- swiotlb bounce
+	b=B2HaWLkc+dzyh8MxMPMscwBhK6WjknM06GYNJHNVNa0ldpx1lUMWgW4+dcc88qcTy
+	 RXff8MU7kCWkspl0PYT5mm+xdmr4EdQa82VdagSMZessh0gS3TqZRh5nCE3JOo/2xX
+	 9WR3t6CJWpaxHEh43XcXRixJm3pX31QBZr58aDTFFWOM9qkUFwzKY0pdCxqd63INAW
+	 OuSMRujDnXUv/n8RC6n41X3pstPC3R1FZhVqfLGFfAmFA4AMFJsWNC6MYl+MA+uoPU
+	 8YAmz8k1yakbLTLENlQn2J39wmFb1Gf+YGrpLH5t9gTRdDRc7pm6WChCfX3A4fAgAy
+	 l4uiOG3NxaXJw==
+Subject:
+ Re: [PATCH net-next 3/3] net: hibmcge: add RX recovery via RX_DROP interrupt
 From: netdev-bot+sashiko@kernel.org
 To: shaojijie@huawei.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -49,11 +49,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  liuyonglong@huawei.com, chenhao418@huawei.com, yangshuaisong@h-partners.com,
  ningwei15@huawei.com, fengzheng6@huawei.com, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:41:43 +0000
-Message-ID: <179772730337.3147.5112600276152791137@kernel.org>
-In-Reply-To: <20261216032654.2892229-3-shaojijie@huawei.com>
-References: <20261216032654.2892229-3-shaojijie@huawei.com>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 00:41:44 +0000
+Message-ID: <179772730472.3147.4282749215905339617@kernel.org>
+In-Reply-To: <20261216032654.2892229-4-shaojijie@huawei.com>
+References: <20261216032654.2892229-4-shaojijie@huawei.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,237 +77,220 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message's root cause ('the bounce pool exhausts and
-  TX stalls permanently') does not match the code, and the message…
-- [Low] By default every TX frame is copied into the coherent pool on
-  every platform, including ones where dma_map_single() never uses…
-- [Low] The commit describes a user-visible bug: on a 32-bit DMA device,
-  TX stops under high traffic because swiotlb is exhausted.
-- [Low] If hbg_ring_tx_bounce_init() fails during ndo_open, every
-  ring->queue[i].tx_bounce_buf stays NULL, so hbg_tx_use_bounce() is…
-- [Low] priv->tx_copybreak is written with a plain store in
-  hbg_ethtool_set_tunable() (ethtool context, RTNL held).
-- [Low] The new u64 counter priv->stats.tx_bounce_cnt is incremented with
-  a plain '++' in hbg_net_start_xmit() for every bounced frame, which by…
+- [High] net: hibmcge: unmasked RX_DROP IRQ and no OOM backoff cause IRQ
+  storm
+- [Medium] The recovery added by this patch depends on RX_DROP staying
+  unmasked in HBG_REG_CF_INTRPT_MSK_ADDR, but a race can mask it until…
+- [Medium] net: hibmcge: hbg_irq_handle_rx_drop() schedules NAPI without
+  masking RX IRQ
+- [Low] This patch fixes a real RX stall that already exists in released
+  kernels, but it is not marked as a fix.
 
 --
 
-net: hibmcge: use coherent TX pool to avoid swiotlb bounce
+net: hibmcge: add RX recovery via RX_DROP interrupt
 
-This patch adds a pre-allocated coherent TX buffer pool to hibmcge. Outgoing
-frames are copied into this pool instead of being passed to
-dma_map_single(), so the 32-bit DMA device does not use swiotlb. The copy
-threshold is set through the ETHTOOL_TX_COPYBREAK tunable, and a new
-tx_bounce_cnt counter shows up in ethtool -S.
+The RX_DROP interrupt used to be a log-only error entry. This patch gives
+it a handler that schedules RX NAPI and then unmasks the interrupt again.
+The goal is to retry RX buffer allocation after the hardware FIFO has been
+drained by sustained page allocation failures.
 
-> The hibmcge NIC is a 32-bit DMA device, so TX dma_map_single consumes
-> a swiotlb bounce buffer for every packet.  Under high traffic the
-> bounce pool exhausts and TX stalls permanently.
+> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
+> index 2d67c7557b72e..351e2660d4538 100644
+> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
+> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
+> @@ -35,6 +35,13 @@ static void hbg_irq_handle_rx_buf_val(struct hbg_priv *priv,
+>  	hbg_hw_irq_enable(priv, irq_info->mask, true);
+>  }
 >
-> Add a pre-mapped coherent TX buffer pool (one entry per TX ring,
-> sized for the maximum frame length) and memcpy each frame into it
-> instead of calling dma_map_single, avoiding swiotlb consumption for
-> bounced frames.  Expose the bounce count as tx_bounce_cnt via
-> ethtool -S.
+> +static void hbg_irq_handle_rx_drop(struct hbg_priv *priv,
+> +				   const struct hbg_irq_info *irq_info)
+> +{
+> +	hbg_irq_handle_rx(priv, irq_info);
+> +	hbg_hw_irq_enable(priv, irq_info->mask, true);
+> +}
 
-[ ... ]
+[Severity: High]
+Can this turn into an interrupt storm while the RX FIFO is empty?
 
-> If the pool cannot be allocated, fall back to dma_map_single and warn,
-> so the interface still works.
+hbg_irq_handle_rx_drop() unmasks HBG_INT_MSK_RX_DROP_B again from
+hardirq context, before NET_RX_SOFTIRQ has run hbg_napi_rx_poll().
+HBG_INT_MSK_RX_B stays masked until napi_complete_done(). Nothing
+holds RX_DROP off in the same way while NAPI is pending.
+
+In the condition this patch targets the FIFO is empty, so every frame
+the hardware receives is dropped and raises another RX_DROP. Each one
+costs a hardirq, several MMIO accesses in hbg_irq_handle(), and a
+napi_schedule() call. If it lands while the poll is running it sets
+NAPIF_STATE_MISSED, napi_complete_done() returns false, and NAPI is
+polled again.
+
+If memory is still short, hbg_rx_fill_buffers() at the top of
+hbg_napi_rx_poll() fails again in page_pool_dev_alloc_frag(). The
+error is ignored, and the poll completes with packet_done == 0. The
+next dropped frame repeats the whole hardirq, softirq and failing
+atomic allocation cycle, at whatever rate the link delivers frames.
+Nothing backs off, which can also starve the reclaim needed for the
+allocation to succeed.
+
+The frame rate is set by whoever sends traffic to the interface, so a
+remote peer can drive this without any local privilege.
+
+The rx and err interrupts set up in hbg_irq_init() are separate
+MSI/MSI-X vectors and can be affined to different CPUs. Repeated
+napi_schedule() calls from the err vector would also bounce the
+rx_ring.napi state between CPUs and move the poll onto the err CPU.
+
+Would it work to leave RX_DROP masked until the NAPI poll completes,
+and re-enable it next to HBG_INT_MSK_RX_B in hbg_napi_rx_poll()? Or
+could the retry after an allocation failure be rate limited, for
+example from the existing hbg_service_task() delayed work, instead of
+relying only on RX_DROP?
 
 [Severity: Medium]
-Is the "TX stalls permanently" description accurate? Before this patch, a
-failed mapping in hbg_net_start_xmit() dropped the packet and the queue
-kept running:
+Does the NAPI poll scheduled here run with the RX completion
+interrupt still unmasked?
 
-	if (unlikely(hbg_dma_map(buffer))) {
-		buffer->skb = NULL;
-		dev_kfree_skb_any(skb);
-		return NETDEV_TX_OK;
-	}
+hbg_irq_handle() only masks info->mask before calling the handler,
+and for RX_DROP that is HBG_INT_MSK_RX_DROP_B in
+HBG_REG_CF_INTRPT_MSK_ADDR. hbg_hw_irq_enable() handles
+HBG_INT_MSK_RX_B separately and writes it to
+HBG_REG_CF_IND_RXINT_MSK_ADDR. Masking RX_DROP therefore leaves the
+RX completion interrupt alone.
 
-TX swiotlb slots are also released on completion through
-hbg_napi_tx_recycle()->hbg_buffer_free()->hbg_dma_unmap(). So TX can hold
-at most ring->len slots at once.
+In the recovery case the previous hbg_napi_rx_poll() has already
+called napi_complete_done() and written 1 to
+HBG_REG_CF_IND_RXINT_MSK_ADDR. hbg_irq_handle_rx_drop() then calls
+napi_schedule() while RX_B is still unmasked, so the poll that
+refills the ring runs with RX completion interrupts enabled.
 
-A permanent exhaustion would need some other long-lived holder of swiotlb
-slots. hbg_ring_page_pool_init() creates the RX page_pool with
-PP_FLAG_DMA_MAP on the same 32-bit device. Its pages stay mapped while
-they sit in the pool or in socket queues.
+Once hbg_rx_fill_buffers() refills the FIFO, each received frame can
+raise the rx vector while the poll is still running. That means extra
+hardirqs and NAPIF_STATE_MISSED repolls, and napi_defer_hard_irqs and
+gro_flush_timeout can no longer keep RX interrupts quiet.
 
-Could the RX page_pool be the real consumer? If so, this patch leaves it
-unaddressed.
+There also seems to be a window at the end of hbg_napi_rx_poll():
 
-The fallback paragraph also seems to contradict that premise. If
-dma_map_single() is the path that stalls, how does falling back to it
-keep the interface working?
+	if (likely(packet_done < budget &&
+		   napi_complete_done(napi, packet_done)))
+		hbg_hw_irq_enable(priv, HBG_INT_MSK_RX_B, true);
 
-This fallback can be reached at runtime. hbg_ring_tx_bounce_init() runs
-from hbg_ring_init() on every ndo_open. It makes one contiguous
-dma_alloc_coherent() of ring->len * SKB_DATA_ALIGN(max_frame_len) bytes,
-which has to come from below 4 GiB. A failure only produces a dev_warn().
+If the rx hardirq fires after napi_complete_done() has cleared
+NAPIF_STATE_SCHED but before hbg_hw_irq_enable() runs, it masks RX_B
+and schedules a new poll. The old poll then writes 1 to
+HBG_REG_CF_IND_RXINT_MSK_ADDR, and the new poll also runs with RX_B
+unmasked. The hardirq can run on another CPU, or it can preempt
+NET_RX_SOFTIRQ on the same CPU. The normal RX path keeps RX_B masked
+during the poll, so this window does not exist there.
 
-Two smaller wording points:
+Should hbg_irq_handle_rx_drop() mask HBG_INT_MSK_RX_B before it
+schedules NAPI? For example, it could use napi_schedule_prep() and
+__napi_schedule() as described in Documentation/networking/napi.rst.
 
-- "consumes a swiotlb bounce buffer for every packet" is only true when
-  skb data is above 4 GiB and there is no IOMMU.
-- "one entry per TX ring" looks like it should say one entry per TX
-  descriptor.
+[Severity: Medium]
+The recovery only works if the RX_DROP bit stays unmasked in
+HBG_REG_CF_INTRPT_MSK_ADDR. Can a concurrent update lose that bit?
 
-> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
-> index 1d62ff913737c..fc2e99a21dbf1 100644
-> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
-> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
+hbg_hw_irq_enable() does an unlocked MMIO read-modify-write of the shared
+mask register:
 
-[ ... ]
+drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c:hbg_hw_irq_enable() {
+    ...
+	value = hbg_reg_read(priv, HBG_REG_CF_INTRPT_MSK_ADDR);
+	if (enable)
+		value |= mask;
+	else
+		value &= ~mask;
 
-> @@ -475,6 +476,38 @@ hbg_ethtool_get_rmon_stats(struct net_device *netdev,
->  	*ranges = hbg_rmon_ranges;
->  }
->
-> +static int hbg_ethtool_get_tunable(struct net_device *dev,
-> +				   const struct ethtool_tunable *tunable,
-> +				   void *data)
-> +{
-> +	struct hbg_priv *priv = netdev_priv(dev);
-> +
-> +	if (tunable->id != ETHTOOL_TX_COPYBREAK)
-> +		return -EOPNOTSUPP;
-> +
-> +	*(u32 *)data = priv->tx_copybreak;
+	hbg_reg_write(priv, HBG_REG_CF_INTRPT_MSK_ADDR, value);
+}
 
-[Severity: Low]
-If hbg_ring_tx_bounce_init() fails during ndo_open, every
-ring->queue[i].tx_bounce_buf stays NULL. hbg_tx_use_bounce() then returns
-false for every frame.
+hbg_irq_init() registers the same hbg_irq_handle() on the tx, rx and err
+vectors. Those vectors can run at the same time on different CPUs.
 
-Should hbg_ethtool_get_tunable() still report priv->tx_copybreak
-(max_frame_len by default) in that case?
+Each call to hbg_irq_handle() reads the combined status from
+hbg_hw_get_irq_status(). It then does disable and re-enable
+read-modify-writes for every set bit, whichever vector fired.
 
-hbg_ethtool_set_tunable() also accepts new values that have no effect.
-Apart from the one-time dev_warn(), userspace is told that bouncing is
-active when it is not.
+One possible interleaving when RX_DROP and RX_BUF_AVL are both pending in
+the low-FIFO condition:
 
-> +	return 0;
-> +}
-> +
-> +static int hbg_ethtool_set_tunable(struct net_device *dev,
-> +				   const struct ethtool_tunable *tunable,
-> +				   const void *data)
-> +{
+CPU A (err vector)                    CPU B (rx vector)
+hbg_hw_irq_enable(RX_DROP, false)
+                                      read mask (RX_DROP=0)
+hbg_irq_handle_rx_drop()
+  hbg_hw_irq_enable(RX_DROP, true)
+    read, set, write RX_DROP=1
+                                      write stale mask
+                                      (RX_DROP=0, RX_BUF_AVL=0)
+                                      ...
+                                      hbg_irq_handle_rx_buf_val()
+                                        re-enables only RX_BUF_AVL
 
-[Severity: Low]
-The commit message describes a user-visible bug, TX stopping under high
-traffic, but there is no Fixes: tag. The workaround also comes bundled
-with new user-visible interfaces: ETHTOOL_TX_COPYBREAK get/set_tunable
-support and the tx_bounce_cnt counter in ethtool -S.
+After that, hbg_irq_handle() skips the bit every time:
 
-Would it make sense to send the fix to net with a Fixes: tag, and the new
-ethtool interfaces to net-next separately?
+	if (!hbg_hw_irq_is_enabled(priv, info->mask))
+		continue;
 
-The series also carries "net: hibmcge: enable HW CRC stripping and add
-rx-fcs support", so it may be aimed at net-next. Even so, as posted the
-fix can't be backported cleanly to stable kernels that would hit the same
-stall.
+Nothing unmasks RX_DROP again until hbg_all_irq_enable() runs on the next
+open. The hbg_all_irq_enable() loop in hbg_net_open(), which runs in
+process context, appears to race with the hardirq handler in the same way.
 
-> +	struct hbg_priv *priv = netdev_priv(dev);
-> +
-> +	if (tunable->id != ETHTOOL_TX_COPYBREAK)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (*(u32 *)data > priv->dev_specs.max_frame_len) {
-> +		netdev_err(dev, "tx copybreak %u exceeds max %u\n",
-> +			   *(u32 *)data, priv->dev_specs.max_frame_len);
-> +		return -EINVAL;
-> +	}
-> +
-> +	priv->tx_copybreak = *(u32 *)data;
+Before this patch a lost RX_DROP bit only cost a debugfs counter. With
+this patch, would it silently disable the recovery path and let the RX
+stall described in the commit message come back?
+
+Would putting a spinlock_t, taken with spin_lock_irqsave(), around the
+INTRPT_MSK read-modify-write close this?
+
+>  #define HBG_IRQ_I(name, handle) \
+>  	{#name, HBG_INT_MSK_##name##_B, false, false, false, handle}
+>  #define HBG_ERR_IRQ_I(name, need_print, need_reset) \
+> @@ -56,7 +63,7 @@ static const struct hbg_irq_info hbg_irqs[] = {
+>  	HBG_ERR_IRQ_I(REL_BUF_ERR, true, false),
+>  	HBG_ERR_IRQ_I(TXCFG_AVL, false, false),
+>  	HBG_ERR_IRQ_I(TX_DROP, false, false),
+> -	HBG_ERR_IRQ_I(RX_DROP, false, false),
+> +	HBG_IRQ_I(RX_DROP, hbg_irq_handle_rx_drop),
 
 [Severity: Low]
-This plain store runs under RTNL. hbg_tx_use_bounce() reads
-priv->tx_copybreak from hbg_net_start_xmit() while holding only the TX
-queue lock.
+This change appears to fix an RX stall that already exists in released
+kernels. Should it carry a Fixes: tag and go to net instead of net-next?
 
-The commit message says tx_copybreak can be changed while the interface
-is running. Won't KCSAN report this as a data race?
+When page_pool allocation fails, hbg_rx_fill_one_buffer() in hbg_txrx.c
+returns early without advancing ntu:
 
-The per-packet decision is cached in buffer->tx_bounced, so map and unmap
-stay consistent. Still, should this be WRITE_ONCE() here, with READ_ONCE()
-in hbg_tx_use_bounce() and hbg_ethtool_get_tunable()?
+	ret = hbg_buffer_alloc_page(buffer);
+	if (unlikely(ret))
+		return ret;
 
-> +	return 0;
-> +}
+hbg_napi_rx_poll() then drains until hbg_queue_is_empty(ntc, ntu). After
+that it re-arms only the RX completion interrupt:
 
-[ ... ]
+	if (likely(packet_done < budget &&
+		   napi_complete_done(napi, packet_done)))
+		hbg_hw_irq_enable(priv, HBG_INT_MSK_RX_B, true);
 
-> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
-> index 536f74f0dd842..09289d29cfc47 100644
-> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
-> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
-> @@ -376,6 +376,7 @@ static void hbg_init_user_def(struct hbg_priv *priv)
->  	pause_param->autoneg = priv->mac.pause_autoneg;
->  	hbg_hw_get_pause_enable(priv, &pause_param->tx_pause,
->  				&pause_param->rx_pause);
-> +	priv->tx_copybreak = priv->dev_specs.max_frame_len;
+At that point the FIFO is empty, so no RX completion ever fires again.
+hbg_service_task() does not refill the ring, and RX_BUF_AVL only bumps a
+counter. The interface stays dead until it is brought down and up.
 
-[Severity: Low]
-hbg_net_start_xmit() already rejects frames with skb->len >
-max_frame_len. With this default, hbg_tx_use_bounce() is therefore true
-for every frame whenever the pool exists:
+The stall appears to date back to:
 
-	return buffer->tx_bounce_buf && len <= priv->tx_copybreak;
+f72e25594061 ("net: hibmcge: Implement rx_poll function to receive packets")
 
-Should bouncing depend on whether the platform needs it, for example via
-dma_addressing_limited() or is_swiotlb_active()?
+The RX_DROP entry reused here came from:
 
-As written, systems with an IOMMU, or with all RAM below 4 GiB, also pay
-for a full-frame memcpy on every packet. The commit message doesn't
-describe that trade-off.
+fd394a334b1c ("net: hibmcge: Add support for abnormal irq handling feature")
 
-This also turns ETHTOOL_TX_COPYBREAK, normally a small-packet threshold,
-into an on/off switch for avoiding swiotlb, with the maximum frame length
-as the default.
+The patch is titled "add RX recovery", has no Fixes: tag, and is the last
+patch of a series whose other two patches are features. Without a Fixes:
+tag it would go to net-next, so stable kernels that have the stall would
+not get the fix.
 
->  }
-
-> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
-> index 2ea025fd964fd..f6204cec684d8 100644
-> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
-> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
-
-[ ... ]
-
-> @@ -154,10 +160,17 @@ netdev_tx_t hbg_net_start_xmit(struct sk_buff *skb, struct net_device *netdev)
->  	buffer = &ring->queue[ntu];
->  	buffer->skb = skb;
->  	buffer->skb_len = skb->len;
-> -	if (unlikely(hbg_dma_map(buffer))) {
-> -		buffer->skb = NULL;
-> -		dev_kfree_skb_any(skb);
-> -		return NETDEV_TX_OK;
-> +	buffer->tx_bounced = hbg_tx_use_bounce(priv, buffer, skb->len);
-> +	if (buffer->tx_bounced) {
-> +		memcpy(buffer->tx_bounce_buf, skb->data, skb->len);
-> +		buffer->skb_dma = buffer->tx_bounce_buf_dma;
-> +		priv->stats.tx_bounce_cnt++;
-
-[Severity: Low]
-This u64 counter is incremented with a plain ++ on every bounced frame,
-which by default means every frame. hbg_ethtool_get_stats() reads it from
-process context without any u64_stats_sync.
-
-HIBMCGE only depends on PCI && PCI_MSI, so it can be built for 32-bit
-kernels. On those kernels, can an ethtool -S reader see a torn
-tx_bounce_cnt?
-
-Existing software counters such as tx_dma_err_cnt use the same pattern.
-This one is on the per-packet hot path, though, so it crosses 32-bit
-boundaries much sooner.
-
-Would u64_stats_t with u64_stats_update_begin()/u64_stats_update_end()
-and u64_stats_fetch_begin()/u64_stats_fetch_retry() be a better fit here?
-
-> +	} else {
+>  	HBG_ERR_IRQ_I(RX_AHB_ERR, true, false),
+>  	HBG_ERR_IRQ_I(MAC_FIFO_ERR, true, true),
+>  	HBG_ERR_IRQ_I(RBREQ_ERR, true, true),
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216032654.2892229-1-shaojijie%40huawei.com
