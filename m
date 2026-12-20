@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763289;
-	b=GImnF5aYPLn9+md8NMGlw3GoSmNUj240YjlKBE147rlbvWTbtglCNtcJI6aKx1YYc+PC
-	 XsxvH5VBcMNS4DQz+FYosZTnxO18c4vDmt7ZDi2twpC2273Xvzbw7DJvSpbTAxoHiA/hh
-	 6WX0+tK4hjgMAp8xpiLekFtTg0w2equsr6lj4ISXTuiMLIXsYlS/PhP1YWH3P/gH6jFgq
-	 N9hjzP7Xvo5R41U69+IllXyiC8ZkjPi7/t+O9Rb0x9I5zZ92GXndfVWuJ91FqjHU1tN0b
-	 2Y8b5RXwllqH+yTlejMh5NIcOoJM5KfaFEZq0Tq+Xc+nfZ6WxiKhbn7iekVpmNfkYyg==
+	t=1797763311;
+	b=msVPSt7r61hFi8WIMrJRpwTWgT9WjI3PSAXGXV5soOgZMOnPO5NjhZ5fkQYz6YWfCJ1E
+	 CSx5V4dLJTGDhLlmw2MqJNa4UKMfeKScMThEoI7etp+qzcER1raFO7jclTi2xJMYTiuWj
+	 ZB0/Kv+qNEzzIcb1hd/a6rb2UCdsL7L/DycjKy8pQ+G3IpgSRLVB4TSbVy/IZmCmYPT4u
+	 2QwqHIMyyHQtkaZmjxuNk2bPDy4SKjIbF3XMZeh2Hjv0qLaFKut3cBxlEtGSJSbS39JCw
+	 V0uyIJ/xuPydFNVa1KQQ8ze+20Szm/WZGZIFP0VJ3YS0atLA5Cpaib4i7y8tjRD8wbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763289;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=m61Mf+AMsDzjxREz9FOUWgw6nPOfvt6zni9owJ4A+Z8=;
-	b=1txJ9kYP+EADI9UIFAGMXa2URlnvyIR0Rk8F5j3ySa2TuldStlNO2FNrptvJvFN5gs6D
-	 aajH8cdmup22yu9Z3oZJUpv9MKTDooiq6I7p88NknXEi2b9/gTTarMKxbP3FZn5V9gjkZ
-	 iHGIWpD8HlW/vX9qXI7RkUt3jtX0qz6oln8OlEX9vm7hMjF1RkoBU1FoK7elPyFPiOUWu
-	 GmTWYgaz6tWM7wRjhSZIX32n+zgdSM7BwurUeUnmGFm8EfUyR3Du7apMjVtefsiKXrsZE
-	 6e4GMHJW08tVdNlQiCF8bBgFYYtvxQVtjz1z61pUN2VeaYhrNoMRqoBgKNv8FH4KWnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763311;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=mLIvemhyIPusSyYo5W/3ZhivUeTBhm4EbyaZnqVJw3c=;
+	b=jSe5IO88dEu2puxAXBnUXW/6iJfML8DwbzOCpwViCCJ9pgA82BiIESTJ+FPYCcU/+A02
+	 Xw90nFmkTm342SCmR9blx/jnMymOf0YFIDSx349m36ebFvv04UVqL1t7D8rQWUf2k0GEe
+	 V+dKoLUsXBNSdFZY8yRwfZrqYr4BYBWJgXWpcRdjbwB8jlyG3Pcn6i58Nv5KH+++BLUWD
+	 oiV38eAN8fdDhU/qrMo8eHuZSuobK2oRzXXcIa4vg3yLzw2mu09V2e4Hm3s88wenRRb8P
+	 MsBsu4Gp90UV2K+q3LaayE2AiLYFdhdg0IN0Q6o9sIsYVU9pqEbVTMos6QFo9K7x5nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=danielvonmitschke.com;
-	spf=pass smtp.mailfrom=em901383.danielvonmitschke.com;
-	dkim=pass header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=fIlWicLX;
-	arc=none smtp.remote-ip=158.120.85.99
-Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Tqza7y06;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C2C606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danielvonmitschke.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em901383.danielvonmitschke.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10224606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10224606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=fIlWicLX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=danielvonmitschke.com; i=@danielvonmitschke.com; q=dns/txt;
- s=s901383; t=1797763280; h=from : subject : to : message-id : date :
- list-unsubscribe : list-unsubscribe-post;
- bh=m61Mf+AMsDzjxREz9FOUWgw6nPOfvt6zni9owJ4A+Z8=;
- b=fIlWicLXfaQrncxDSMiwgCsYkBhGzqXCV+wxxPL1id/20x+YVAkAoztmQLIzHxjPbEN1T
- ztXV60Zat1RBIaDUCajcVPWxKaC3Erc7JCAVBre3snjdgJ/SltKP06CkDwgDo6aLj8cZsoI
- flHpYeQk/hbqtxPIcsvT0s236Fs1GYwHkzWAJJ6JkO5fvwbxtwDxR5PDAiVj43eVGTY2Y0m
- DMjT++UCjOzT9X4B7IpLCQelwuLIOiO+82YF2PAKnRBt5empBHWaNmtCS6kIh9O0A7N15b7
- tAgZyPlbwu5sF/BA4zhNH20IlZ1JTJP2eBT3RBJLlAgPCrV7To+ZUrbpRpeg==
-Received: from [10.27.245.57] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA512__CHACHA20_POLY1305:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <hello@danielvonmitschke.com>)
-	id 1xfELs-AIkwcC8sD2J-h72Q;
-	Sun, 20 Dec 2026 10:41:16 +0000
-From: Daniel von Mitschke <hello@danielvonmitschke.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: linux1394@lists.linux.dev,
-	linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Daniel von Mitschke <hello@danielvonmitschke.com>
-Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management ORB login response
-Date: Sun, 20 Dec 2026 11:41:08 +0100
-Message-ID: <20261220104108.61140-1-hello@danielvonmitschke.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220092817.GA312616@sakamocchi.jp>
-References: <20261220092817.GA312616@sakamocchi.jp>
+	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Tqza7y06
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797763301;
+	bh=xfjuO4/dO/5AzFM1ApoIqBbGTVUo6YsNXwnBEodT38Q=;
+	h=From:Date:Subject:To:Cc:From;
+	b=Tqza7y06ulqZKBKfIHxawM+7pK1UPG8XakYDGHI3GKsTfUAZ94Pu/TT5wr5mCb8Qv
+	 E2hCJjydwGyUfUATCxXL2R2qXczqBFtmcnPIEA90obX2Wn2C5zjNlc9m+dvc1uXkW6
+	 e0+5Y/Vf9sFRp3h72Sg6ZmbNcXQIppU8CEaUR6XI=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Sun, 20 Dec 2026 11:41:36 +0100
+Subject: [PATCH] selftests/nolibc: use 64-bit timestamps for libc-test
+ everywhere
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,47 +53,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 901383m:901383afVN8WO:901383sTsYH_mHSs
-X-smtpcorp-track: A7Dd3XYZlztz.Ts9buSL26xYI.ymkCkQx_-mp
+Message-Id: <20261220-nolibc-selftests-time64-v1-1-4420bec79138@weissschuh.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3YSWm7GVzEsoP3RMVhMpxgTw
+ rtbZfktztlIEQVKl2KjiLeoLCHDnApy9yHcwOKzyZa2NdaWHJZZRseKeUrQpJzkibbmCt50XYP
+ Kn2vK9Stiks//fO0P6zo+4NJvR/v+BTM6pbB7AAAA
+X-Change-ID: 20261220-nolibc-selftests-time64-3ed1775e3d84
+To: Willy Tarreau <w@1wt.eu>
+Cc: linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797763301; l=1071;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=xfjuO4/dO/5AzFM1ApoIqBbGTVUo6YsNXwnBEodT38Q=;
+ b=iuh0pkDlHWHli1dzbtoYKHiUUWrlaoAw73q+gdJD3qZp7jRc6QCpl2dT+Z52Pvr2pObN7ztvr
+ nOzN4mrlkIuDIfQtIf0Ac7TSlFTieAfr5Om+j7vOjzKadWnYv8tdUL8
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-Hi Takashi,
+nolibc always uses 64-bit timestamps. But glibc may be used for
+libc-test and that needs a special macro to enable 64-bit timestamps.
 
-On Sun, Dec 20, 2026 at 06:28:17PM +0900, Takashi Sakamoto wrote:
-> Oops. v6.18 is used in the Raspberry Pi 5 board, Please use the following
-> patch with the expanded macros:
+Make sure the selftests continue working after 2038.
 
-Thank you, I tested the expanded version on the Flextight X1 (Raspberry
-Pi 5, BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel). It was
-applied to the unmodified sbp2.c, without my coherent DMA change, so the
-response buffer is still mapped with dma_map_single().
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+Somehow my / has an atime in 2077, breaking the fstatat() in
+test_dirfd() on a 32-bit time glibc with EOVERFLOW.
+---
+ tools/testing/selftests/nolibc/nolibc-test.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-First, as a control, the unmodified driver:
+diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+index a924d53260fd..7f645f48e612 100644
+--- a/tools/testing/selftests/nolibc/nolibc-test.c
++++ b/tools/testing/selftests/nolibc/nolibc-test.c
+@@ -1,6 +1,7 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ 
+ #define _GNU_SOURCE
++#define _TIME_BITS 64
+ #define _LARGEFILE64_SOURCE
+ #define _FILE_OFFSET_BITS 64
+ 
 
-- insmod: "logged in to LUN 0000 (0 retries)", then "error status: 0:9",
-  no sg device, so the corrupted login response is reproduced
-- rmmod: "error status: 0:9" again, the logout fails
-- afterwards the X1 refused every login with "error status: 0:4" until I
-  power-cycled it, presumably because it still held the old login
+---
+base-commit: 7f77437e795bbaed6de60fa8b8bf1290eefaa5c9
+change-id: 20261220-nolibc-selftests-time64-3ed1775e3d84
 
-With your patch, after the power cycle, same procedure as for v1 and v2:
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
 
-- insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
-- three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
-  short): each time "ORB reply timed out, rcode 0x11" and "failed to
-  reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
-- rmmod and insmod again (logout, login): ok, INQUIRY ok
-
-No warnings in the kernel log. So the cache line sharing is enough to
-explain the corruption, and your layout fix resolves it on this hardware.
-
-For what it is worth, the Raspberry Pi 6.18 tree (rpi-6.18.y) already
-carries __dma_from_device_group_begin()/end() in dma-mapping.h, so your
-first version would have built there as well; I used the expanded one as
-you asked.
-
-Tested-by: Daniel von Mitschke <hello@danielvonmitschke.com>
-
-Thanks,
-Daniel
