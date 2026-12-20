@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771555;
-	b=xU/O+FtjGqpM9ioqYpntqZGMXa6ZxDFk/rNpLJnj2bYRpfmEuLI0EC8BTXCUvQBwrXL+
-	 /FV8gxeHiKIoAjyjxULDGzTnPjnwZBGXLcPlQhvS9gf4shn6QFNaNB40IV4pigkAMo2hQ
-	 jred/kYhcPzIWOspOEe3whlxVCLdGtQkUC6SjJu4t5celAp8CXEX/pku1Cg15g7/yZ+X3
-	 Tir2xN/MRj+zVgSQY0B5HsfMsut6NUc/cETtxL7E7IoDwrUX5kipTZlGBFEACt4T46m0h
-	 6oEn5NFh46sZAFAo4y3Dh8KJeh9EJ2u6ZEPb4pKZSfANH9Gpy7OquinsJBGLO4O84iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771555;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=iX1s0KXGMgLAe+OeO0YLN18z9ODN9CWiuzrn8iniX9YizZedKYiZDbNiuYHFuyTTUlTj
-	 ZKvGjHWg1uHLdr/T5VLDhjLYBNrGG3ZwcmwqXsWlMrIneBkCIqfjzpBdG5IUkI/X8ZEfY
-	 hp9FOXisRocwA9yjF0FnsVekkN7LgfzRAJPKwvCVG657Y0tMetyZ1jWywFm8dHzIQ5iqD
-	 S6lbbAAj5krdYHWhzSytvq5EXTQ3Qh2xs0OIJnvq4fRXGsUaCUcIg64P8/i4ATV5BsjeK
-	 /rBm3P3pM9UIL+fiVVmef/fFh0Z+Wg6rVWuGc8kNyLdLfQu5InF21GYDksJUrjGfzSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797771591;
+	b=H5rbo5MZ1hhs7vnQKm+Ji7dxF9/sJYTuIVdenoS1Q2cSQ7B8f/vQDEfNCWhYE5qrifg9
+	 1TOw8ZDeZAP2cGOyeayAutygFRbI5rGavOu3XhnTHAFCdAjiL7Oe5dECpoX2I+uLmAkSY
+	 1kv+cb4rVuFquoNixxmxvxHFbrmpNf5SGqyUKLb2bJ2IE/fSyxWuSQPajak9+qV7G3UcC
+	 dpLhzJwVOS0eyN9whgKglmjwPfUHtxKhf2Wlm1e0OQSWkBnVZoHIR2LITpBI5q3YcSSV8
+	 VSMX1gr937nAXn2lTpRQWn22tYRkqBxhoexklhQBO1DK2jtibtw47rTHu9VRM8ZVIKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771591;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BuOv5RkA12EZDyu+Agx1eL+Mv60oiFuxBvyxSO/LIOA=;
+	b=IAfZF88sonZxDGSxyvXsX00xzcToXXCTj8Ww6XqBJ/2obl/DpgGKTTauyPGtkgqzfv8Z
+	 ySiwWAaTAHSKxOgH2FHLqsfLrDYgnA71BfgWGscbq7OJVMAHe5WHBgZLvaOPC7B5iJBrp
+	 jhNBLKuB7b3gimp6gf+ifSlMGmk2dr+CfimwkHl8h3u0Uli2QNDU3SwezXPeH/3hp1ZTE
+	 YTcwDjtcpdzPhTxEtdJP0w+l3uYaKhziYRgLZSgbD6JBw0FToL/YXsMZkPTApuyBwWDBh
+	 vZCO+btCOcoPspYydBckJnmBPhXD/UWLVHEI50KHdlLgFzVTFUGyisI/U2ezANvTIDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MPsQSMHl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4832E606A31A;
-	Sun, 20 Dec 2026 12:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4832E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EF9606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 12:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EF9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B82C953402DF;
-	Sun, 20 Dec 2026 13:59:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797771543;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=nl7pUdvyFl8UE6mt7g6qVxj8rCTcH5qKAID5zxpCkJpByzj1LDYr5lxfs6SkukFustpRPA
-	H8wi8i+1jO0+VZL2v5Eb+QGl9Ulcn7Ln/d7laTV4mJFS48+aLBrn6d1fxANCSgJyNGs5qo
-	lJSrTef8kGn+cvVwxzOPvp5d4souTWQ=
-Message-ID: <c61636da-fc3e-430a-8846-a5f41b7cc7c8@ixit.cz>
-Date: Sun, 20 Dec 2026 13:59:03 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MPsQSMHl
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso33594421fa.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:59:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797771589; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Xclvm9agqPjzfwwUJ/CdhBn+kkL+92Wf64xDy1uegLWyl9o57zinsl0uekxQTHCpnA
+         We9Dmvt4EEje5v2uqwmnkWsagfdG43l0Tbv4874igzaIDDxbtGLjGjG3PqAVRQs3JFnO
+         wzk4YLQZo8eyz+JFd8Na11RvFTAhLD/ky2Wz5dqcCZNNyhbbtrbwL1mWCnr0EW3XRZxx
+         dmxO4sjmOelO24/EppEFLmd00RBHtnqClKPa+dLa1DqEbf6O4w2sQK1FeJxrv4c+Cgqs
+         nLY3diOsQ7atGIWQo+a2WF5IJg/+hitpXaTn0Zf+jL8a490owTXtRmbWmgN7mhKYxkNP
+         I+mA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BuOv5RkA12EZDyu+Agx1eL+Mv60oiFuxBvyxSO/LIOA=;
+        fh=Ph1u/9//luJ19lgb5y+lfv5T23ypH6GqYesLthHcKss=;
+        b=T7mjXFo1to2wrv90adSN1K2rsEkOPIZH3Hd/VfXUZF2N/OWkdAReJvVhCVYx8TxzKW
+         fz5CixIUl2QKa5eRmdCTEThML1QAwPqJXGqlZXwJVD/S5QZvdiNnvMISnOevdK6KmC83
+         BkIXgqtRWD3DbubnX46xu9zP1soCJbC6zZLaHWtQMMjV4s7I8bxfv0Nn6N3hR/62wUXU
+         q59qzvHsSvumcs4Ty9c8zJi2RcHoPtb6xPAxoEfyWVCjD9T5y20HHciQ1Hwsy9e2O2lM
+         snPqY/XJwIXHtUCih+LAw/bfhKfWU8Abdq/FFl1QpZNAFw/xG/T+1dmXhiCqriin4xpt
+         aAUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797771589; x=1798376389; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BuOv5RkA12EZDyu+Agx1eL+Mv60oiFuxBvyxSO/LIOA=;
+        b=MPsQSMHlU0N8RLb/EE5ZRCWw8ogqeRI3Szfgos6vA9sgJxPHL8nnccnUnQmo/TO8oC
+         vL09kmHGvItYrcgy9+HBImzNnq7xUChKT5ra6Xjfx+XVjgpClsc2Gg+eq2juMqRLcWG7
+         L5ONiYDt24V92YXf/wtjVIMU9FKQ7qDuBIE3XoO7thEVsnUSl2RMjTuCRQnfeWEqKspb
+         FjGajAyZFUEvwQRrg1F6+OGKsnpzPeMure9Sj2QfbQa1lJ17659KIyglGogtdxuzMPKA
+         J6Xp2L2jQQCrG4YNfr/zghvBqRYX7CnVmM8rn2PaNgte9KZ63P28yLYXdvOD4hCq4r+o
+         d4Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797771589; x=1798376389;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BuOv5RkA12EZDyu+Agx1eL+Mv60oiFuxBvyxSO/LIOA=;
+        b=B7ZsGMCvsdS7vPFse1P+nosMdy+4x/4+DSINB7rPrDuDZLaQD8hRglIS/mqk7X2OSx
+         JUds9oF0dSFQGT5jRMjx0DECZ7TE9jimORJsfkLTFol7UEyVSPv3/diq4ISiQrOMhe1H
+         nKXZ/yQC+RuHLinNSa5g7xVk8/L9/0SIF5VuRfNrPLpjnn5KNM20z76cP4QguzCgPKba
+         w9jonTRx0CRR+VDxiiuPzjeN665jyKADdVSZwbwOfn7FGRYeS4qdHO5UtQstPZY2OnYg
+         +hjUiFgNK/1AG6p9fRM4y1PY19jNfS8W6ZEuHRepuYd5W69VPDl/2GBGnnklE96SicNZ
+         bw+w==
+X-Forwarded-Encrypted: i=1; AL+hErFfIGUkpzoHYE3SjJAhjiuenY6x7ar7EquPEHZG5/pQHEMDeL49hmzbPojpfWTY7qYvxX6gLE8dNCn4K0g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEacL56GM5mRVQglSdOZTkHKsCxSF0MH2VKoDBU8jYI4e7Xe0jx
+	n+427E87WD46bJ3GebK6u4zv2LR7YNfadpjnp/vGOxss42t4wo3WAUUH1xPXpGn/yE8xroXW6Hp
+	AmqM0Mxi7d34BRfkyX2CW9ds0YMxx/22p1BuUCXFzVQ==
+X-Gm-Gg: AZFdTZeMUKMRLX8rmbj+wwoz0DWB/xVwRZ2g1abVYaEoWKJA4/O2KTDPYR8ODNg0Iym
+	yo8OEyV6lP3IkEAJ/HUMAa2Suy0M/ynD8BLtXdMo3RYABw6b4xPYiIs9uwhe1r4/CaZUeL8LwD4
+	J2ruHy5blweL89qjrM2yaWNJwmqdJJ3SrRwY2AMuhWVH0hgNtPVR/aQp+RGAG2BN/cLMecJNRd5
+	rsx2Id/x41m9xfov8DK5UH+I+nlKte6nCW/KWnG4JxeMF49EPC7blH/sY20x4tgonfcDVrf/ve2
+	zR8LAslJXn9lF160/EYi7xtyCbBMaMCLw4145UAXD9TnCVzT4G8EdQjY6EBrWvUDPmHqhm5WCpJ
+	LHbHK5IQE4RMyOsDyN0OyGTPM9V8af++nj5WAW22RdxWaiRLH5UJhuiiBo9w1LbnAM0bJEVfRmI
+	WAWp1VOPGxouFJm42x++CbTwXD7AN1JSxpMdElbwskVLdXGRgd/JMAr7/tARARjm0pmEfYyK8ME
+	907Lyf8dVrShqPJdZRh9emc0Kru0ys6UZXVrg==
+X-Received: by 2002:a05:651c:2205:b0:3b9:ccae:4284 with SMTP id
+ 38308e7fff4ca-3be72525c6amr9925511fa.7.1797771588538; Sun, 20 Dec 2026
+ 04:59:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,148 +106,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org, mfd@lists.linux.dev
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
- <20261220120557.3030322-1-gabin278@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261220120557.3030322-1-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam: Yes
+References: <20261208023702.3995197-1-christophm30@gmail.com>
+ <f68e62b8-a563-468c-905a-09fe5fa0cd7c@gmx.de> <CAHB2gtSXVHrjyxgXaeMUePfKmWNpLHR48APOCO9ROC3y3kWUJQ@mail.gmail.com>
+ <5e03b017-a0fc-4919-a49a-4b5f2dca0cbe@gmx.de>
+In-Reply-To: <5e03b017-a0fc-4919-a49a-4b5f2dca0cbe@gmx.de>
+From: =?UTF-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
+Date: Sun, 20 Dec 2026 13:59:37 +0100
+X-Gm-Features: Aa3M54qnjwZGalpKJeN-n-2rFhDFJYtzD0e8-GPVvkZUMxhBNYfpkzEi2YIBfWA
+Message-ID: <CAHB2gtTrmu5N55DfAW0V3DFv5x6UHXU_knggE06S+TZYS+xmYw@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: uniwill-laptop: Enable more SLIMBOOK
+ Executive features
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Werner Sembach <wse@tuxedocomputers.com>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 20/12/2026 13:05, Andrey Derkach wrote:
-> On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
->> VBUS support will be added in a follow-up series after this one is merged.
->> Supporting VBUS will likely require refactoring parts of the SMBX charger
->> support, which is why it is not included here.
-> 
-> With your PM660 VBUS regulator from linux-next (a56804a01dee and the
-> pm660_vbus node, 893c94f2df6b) on top of patches 1-7 and the
-> start_toggling change from my previous mail, the gen1 port also works as
-> a source and as a DRP on the Mi 9 SE (SDM712, PM660). The board DT has
-> pm660_vbus at 0.5-1.5 A and a connector with power-role "dual",
-> try-power-role "sink", vbus-supply = <&pm660_vbus>, one source PDO of
-> 5 V 1.5 A, and data-role "dual" with the dwc3 role switch.
-> 
-> - Two bus-powered USB-C hubs, one with an SR9900 and one with a CH397
->    Ethernet adapter: SRC_ATTACHED, VBUS on, the hub requests the 5 V
->    1.5 A PDO and Discover Identity, SVIDs and Modes complete. The phone
->    is the USB host and Ethernet runs without loss (the first hub in both
->    plug orientations). The second hub also shows Ra, and TCPM turned
->    VCONN on.
-> - A flash drive on a USB-C to USB-A adapter (no PD): Rp 1.5 A, 23 MB/s
->    reads.
-> - Unplugging while sourcing turns VBUS off at once, back to toggling.
-> - A charger plugged into the first hub while the phone powers it: the
->    hub detaches and comes back as a source with PD 5 V 3 A, the phone
->    becomes the sink and the hub's DR_Swap makes it the host again, in
->    under a second. With the charger removed from either hub, the phone
->    is the source again within 1.5 s.
-> - Booting with a bus-powered hub attached: SRC_ATTACHED 6.3 s into the
->    boot.
-> - A power-off while sourcing stays off, and the hub's charger coming
->    back powers the phone on (PON reason USB_CHG).
-> 
-> On the SMBX side nothing was needed here. While the OTG boost drives
-> VBUS, the USBIN plugin bit (INT_RT_STS bit 4) stays clear and
-> POWER_PATH_STATUS has no USE_USBIN, so qcom_smbx reports offline and
-> discharging and never reruns APSD. The regulator sets 1.5 A once at
-> probe. Downstream qpnp-smb2 on PM660 also starts the boost with a slow
-> soft start (DC_ENG_SSUPPLY_CFG2) and at 250 mA until
-> BOOST_SOFTSTART_DONE (OTG_WA), but neither hub nor the drive tripped
-> over-current without that.
+On Fri, Dec 18, 2026 at 8:11=E2=80=AFPM Armin Wolf <W_Armin@gmx.de> wrote:
+>
+> Am 16.12.26 um 00:30 schrieb Christoph M=C3=BCllner:
+> > On Tue, Dec 8, 2026 at 3:47=E2=80=AFPM Armin Wolf <W_Armin@gmx.de> wrot=
+e:
+> >>
+> >> Am 08.12.26 um 03:37 schrieb Christoph M=C3=BCllner:
+> >>> The initial support for the SLIMBOOK Executive (13th Gen Intel) only
+> >>> enabled the battery charge limit. Enable the following features as we=
+ll,
+> >>> which have now been verified on this machine:
+> >>>
+> >>> - CPU temperature and both fans (hwmon): the values match the EC
+> >>>     registers and follow coretemp under load; the machine has two fan=
+s
+> >>> - keyboard backlight: white only, three levels (off/dim/bright) cycle=
+d
+> >>>     by Fn+F6 with the KB_LED_LEVEL0/2/4 events, so the same settings =
+as on
+> >>>     the PHxPxxx devices are used (single color, maximum brightness 2)=
+;
+> >>>     sysfs writes, brightness_hw_changed, suspend/resume and the UPowe=
+r /
+> >>>     GNOME idle dimming work
+> >>> - super key lock: toggled by Fn+F2, sysfs and the hotkey stay in sync=
+,
+> >>>     the state is restored on resume
+> >>> - AC auto boot: with the option enabled the machine powers on when th=
+e
+> >>>     DC adapter is plugged in, with the option disabled it does not; t=
+he
+> >>>     setting is retained while powered off
+> >>> - USB power share: with the option enabled before power off, the left
+> >>>     USB-C port charges a phone while the machine is off and the USB-A
+> >>>     ports supply a small amount of power (the phone reports a chargin=
+g
+> >>>     problem); the right USB-C port supplies no power. With the option
+> >>>     disabled, no port supplies power. The EC clears the setting when =
+the
+> >>>     machine is powered on again.
+> >>>
+> >>> Fn lock (no such key on this keyboard), touchpad toggle (no touchpad
+> >>> toggle gesture), USB-C power priority (0x07CC has a different layout =
+on
+> >>> this EC: it reports the power source) and the charging profiles (the
+> >>> BIOS uses the charge limit register) are not enabled. The machine has
+> >>> no lightbar and no discrete GPU.
+> >>
+> >> Hi,
+> >>
+> >> this patch looks fine to me, but i am a bit surprised that your device
+> >> does not support FN lock. Does Fn + ESC work?
+> >
+> >    No, it doesn't. I logged the AT keyboard, the Uniwill WMI events and=
+ the
+> >    EC registers while pressing the keys:
+> >
+> >    - Fn+Esc does not toggle anything: there is no Fn lock event (0xB8),=
+ and
+> >      the Fn lock status bit (0x074E bit 4) stays 0. It never changed in=
+ any
+> >      of my EC dumps either.
+> >    - The F-keys are primary on this keyboard (F1-F12 without Fn, the me=
+dia
+> >      functions with Fn), and I found no key or combination that swaps t=
+hem.
+> >    - The only key with a lock icon is Fn+F2, and that is the super key =
+lock:
+> >      it sends the SUPER_KEY_ENABLE/DISABLE events (0x41/0x40) and toggl=
+es
+> >      0x0768 bit 0. That one is enabled by the patch.
+> >
+> >    Thanks,
+> >    Christoph
+>
+> I see, can you manually enable/disable FN lock thru the sysfs attribute
+> or has this attribute no effect?
 
-Generally if you can add this functionality and test, that would be great.
-I assume this won't get tripped by all combinations, but my guess would be some 
-devices + specific HW could cause an issue.
+It has an effect. I tested it with UNIWILL_FEATURE_FN_LOCK added to the
+descriptor:
 
-Also see [1], if you want to improve the PM660 support. I currently don't posses 
-any functional (sigh, bootloader locked xiaomi-lavender).
+- Writing 1 sets 0x074E bit 4, and the EC keeps it. F1 to F12 then give
+  their media functions without Fn and the F-keys with Fn. Writing 0
+  swaps them back. I checked all twelve keys in both states.
+- Fn+Esc still does nothing in either state: plain Esc, no event 0xB8,
+  no change of the bit.
+- The state is kept over suspend (s2idle and S3), also with the driver
+  unloaded.
+- The BIOS setup has an option "Fn Lock for F1 to F12", and it is the
+  same bit: the firmware sets 0x074E bit 4 from it at every restart and
+  power-on. So a value written through sysfs lasts until the next start,
+  and it doesn't change the option in the setup.
 
-[1] 
-https://lore.kernel.org/linux-arm-msm/f2362350-cead-4289-9a6a-80a1392c5ada@oss.qualcomm.com/
+So only the hotkey is missing. I'll send a v2 with Fn lock enabled.
 
-[...]
+Thanks,
+Christoph
 
-> No CC change reaches TCPM within SRC_TRYWAIT's 100 ms. I suspect the
-> gen1 attach debounce (get_cc waits for TYPEC_DEBOUNCE_DONE) is longer
-> than that. It's harmless here, but it may matter with hardware Try.SNK
-> also enabled in start_toggling.
-
-Please rather generate patches addressing the problem than the "sloppy" LLM output.
-
-Instead of transcribing the DT, pasting the whole snippet would be easier to 
-read too.
-
-Reading a patch generated with a help of review-prompts [2] would be easier than 
-this elaborate :wink:wink: (don't get discouraged by the review part of the 
-prompts, it's useful for general kernel work).
-
-David
-
-[2] https://github.com/masoncl/review-prompts
-
-> 
+>
 > Thanks,
-> Andrey
-
+> Armin Wolf
+>
+> >
+> >>
+> >> Thanks,
+> >> Armin Wolf
+> >>
+> >>> Tested on BIOS N.1.10GRU10 (04/29/2025), EC firmware 1.26.
+> >>>
+> >>> Signed-off-by: Christoph M=C3=BCllner <christophm30@gmail.com>
+> >>> ---
+> >>>    drivers/platform/x86/uniwill/uniwill-acpi.c | 11 ++++++++++-
+> >>>    1 file changed, 10 insertions(+), 1 deletion(-)
+> >>>
+> >>> diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/pl=
+atform/x86/uniwill/uniwill-acpi.c
+> >>> index 6403621ae899..c250794fb902 100644
+> >>> --- a/drivers/platform/x86/uniwill/uniwill-acpi.c
+> >>> +++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
+> >>> @@ -3150,7 +3150,16 @@ static struct uniwill_device_descriptor x4sp4n=
+al_descriptor __initdata =3D {
+> >>>    };
+> >>>
+> >>>    static struct uniwill_device_descriptor slimbook_executive_rpl_des=
+criptor __initdata =3D {
+> >>> -     .features =3D UNIWILL_FEATURE_BATTERY_CHARGE_LIMIT,
+> >>> +     .features =3D UNIWILL_FEATURE_SUPER_KEY |
+> >>> +                 UNIWILL_FEATURE_BATTERY_CHARGE_LIMIT |
+> >>> +                 UNIWILL_FEATURE_CPU_TEMP |
+> >>> +                 UNIWILL_FEATURE_PRIMARY_FAN |
+> >>> +                 UNIWILL_FEATURE_SECONDARY_FAN |
+> >>> +                 UNIWILL_FEATURE_KEYBOARD_BACKLIGHT |
+> >>> +                 UNIWILL_FEATURE_AC_AUTO_BOOT |
+> >>> +                 UNIWILL_FEATURE_USB_POWERSHARE,
+> >>> +     .kbd_led_single_color =3D true,
+> >>> +     .kbd_led_max_brightness =3D 2,
+> >>>    };
+> >>>
+> >>>    static const struct dmi_system_id uniwill_dmi_table[] __initconst =
+=3D {
+> >>
+> >
+>
