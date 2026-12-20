@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782845;
-	b=iJva37z4gI9tzYS/rlyHOW1diQBqYT024PWqb8h2U7bfsVJ8+NQCpHs34XEOX2/69SRK
-	 TJ8I/SkUTGXabJhksFi9luXMQOLYW7MLDsxeM3uWJzP40S4GNSDg6q+vxWQfa0+I6pSY0
-	 aqrbNMQnEveZOgSBcQJr9PKgly+7daklpI2VRfji97VlJRGpjAaVbX5cDSmRtj6nhKO8d
-	 hCcEM7BAyqLOK8kDhxOThswv+8mvZ19qgbKLN5rURbayf5wQagXvMjZX6t70aos+bz1gy
-	 HzS9nJAQvRDxvDwGlneI1EwpWgb+L/FoDVS2ldjkekPNzWtdiCYVywJ8/NIpAv9lU1w==
+	t=1797782858;
+	b=URh6PW/NdTiUyLW/y6/PUYdkUZ84w5zLneQh0I/aDbiY1/Npng1fVGtSomj8dQAKmS/W
+	 2hy0ar66d6k+0xyi1L5IEizw1d1aFpCF0A9ik0IcKj3k9Yzh/AgaL0yGbsw4IWli2I5oz
+	 BqZUcIbweC/2bo2ArQZYwSpNRlE71EhU1jWr3eJWq9EwB8toz9yztHymdtKogxJ4ybw8G
+	 XSuLGQTPyItgB9nbZ9k2Wq5GJWOeVNcnrzNXKZDsizngEr6Ne8/+k//5Vr4W/9jXdZ9rx
+	 IruHWSkpGJ6RXrYzuhXC5EMOcKPAs7YP8S/hRkp2WB9nWXQQSt+Yrl7JMxFZDtOGi/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782845;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z5w5XokQBMkuxSkaJB0Q2hPOL49uJtKXCycVasVMjHo=;
-	b=AQwR+IuKaNZ+upUNVAuYGMyIluy9cK3BvBsiJ3MUQ22fF6EWdlY6j55Mh0jm0suAAgR9
-	 qjh9x6vY54+dvRYWP5v6AXQciezmhQzhpBYOztBWwtEINHHuami4qZSMfERhrVGO/lz2d
-	 wFI8Vib4KX4IEFE5fEJcyvjUQyNAXHVlI/XEa+nRTdeKEKA4wsLdivvm8XEUR9B7gFXNs
-	 09jQTty33GjYJ+LeNKYYY+ND0zhlWB9T9XoQ+mzO8peOVNBDizZgxbo6NU5ILPjuW+x5P
-	 q/G4ZCkdyymsbPBt7zniDf6jycrPBKG8bHtikRa9b8zg5QTTFVgY9DJkMKd1FRBBm/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782858;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YvfXX5XG6VG3rYy20QH2TumAZvqKQFyrjU4wut7mvvY=;
+	b=RI/He9fz4rQwkQJWcZlggR50HcQtvhaaOGx/QkH3VIKgSAx/K4APK/AGM1dyTB9B2g1x
+	 Ij4CaN027XFPP7Tr7WJCdo+LpZW9x8JzDg1YJlOPcwMWfPmXLY65mO09NlFC2H58bXj5P
+	 /i5Zm5Mjg8WpZc+UpEZGTPvqWkKjNhjvMQUeuFn8v5Uy/yIOMXIkev8SFSLN9DgqQNg1p
+	 n871z3HGjHFXSiDE5su6licj8oAcVG2dq5DSaAY3a2hslB372qHL/GVLsP/b21ceULNJw
+	 5I6rNcV36Io+N5dGTT4WGOesu5B4Cf7aeJ5fPD5yrx283Seb7aJAdxX+HRxRVg7wuIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CQ0swxP/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQHExIke;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD075606A31A;
-	Sun, 20 Dec 2026 16:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B65606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B65606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ0swxP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802C71F000D9;
-	Sun, 20 Dec 2026 16:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782845;
-	bh=Z5w5XokQBMkuxSkaJB0Q2hPOL49uJtKXCycVasVMjHo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CQ0swxP/IQGuWvBPHqlzyg9Uj1w6bM2OKBElQFbZmIH8JlvZL2pMwWu1B7cV0dnPB
-	 EE/KGJL3MhVh3p5niXKOr7Xg5nj/lmEfP5/kHQlYlOmFbfA3TJZUSZerAT7LfvecyN
-	 +fYuKkZZ/+f9t+iZeZBfg9axGSFqo0mH5EUtutfvheJHkQ6EktQ4LDLWFrFHnDcSmG
-	 p5p7njB3QpX6RbuuztLuXw1p7vVzHGd/RbvcvAa3o4I8WGeKA7g6WSHRPoSSe9IZ0c
-	 iCio/UH1MnjJByDE7z9DTcnC/S2DUsQx1r+hR5ZtaGNZF9/iREBHrPys3yfFO0RVgF
-	 A2QMRuR4PLofA==
-Subject: Re: [PATCH net-next] bnge: preserve additional RSS context tables
-From: netdev-bot+sashiko@kernel.org
-To: vikas.gupta@broadcom.com
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sun, 20 Dec 2026 16:07:24 +0000
-Message-ID: <179778284403.3147.8181084084171599433@kernel.org>
-In-Reply-To: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
-References: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQHExIke
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so4891505e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:07:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797782857; x=1798387657; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YvfXX5XG6VG3rYy20QH2TumAZvqKQFyrjU4wut7mvvY=;
+        b=sQHExIkefIr/8AONFcSNLjAIyBsREO1ax+V2VAbBFA0L5HAtHJqTHppEsJyTw3XQYk
+         0l33EhI2CeH83lOnljOrqhMkOvgm2dZAnAJcVL+5HCA+9NJ9kfgxqvjx1dHvGDd4vsWd
+         ANMjQekHY0pKLPI/1MgA7dMygKy3xdKP3xaDJbD5pBbv5GDSXBmJL6l0NyupklnHphLl
+         twxPL1mXCWMimokUb1+XVHN/wAFbsC4Vr8ixAt5T3QQQiRFOUGMrsO94dK9J8B5OM0b9
+         XSc6N/1eIZx5dRM/ui96L73NqxMx+wOybs3lKe/K8XwDD8Vc0bgAtPZe4VpTb8PG7S/A
+         U+uA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782857; x=1798387657;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YvfXX5XG6VG3rYy20QH2TumAZvqKQFyrjU4wut7mvvY=;
+        b=dj0q+R1iK8ugxJSvEM1KmzP4fpNTBsJJD1KITX9wSHiY2DSYw+D3bdUpKymnW4L1y7
+         CmBxuVmhK7VFG0XO5GXrHrEIXyZije+UWB9qsasdovsoG64j7raP8jGjthb0f85syajM
+         qGQRMiBu7Hf2dZV7Sf3aqSANVzm3/7hM6f5bAGcA/j2LIMyGCuARiL3KoSRYK/VhWTKO
+         Pzt7Yzz6jLb2UbGVwyO86vc0mANf63bf4w1u8WnAAqfPimlASU5gDkA1xcs5vCR0PziO
+         hKlFK2kYXs6PB7hnPOVNKFmwXcsNDV+lY5xkPOvEZqilBkrQclDsVNLmIAPexhiemwP2
+         aMQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIcgd554YWYwBmny1Irc/BhIbKW9g5oZKj9QdRoi53t4fwY67GSwW204a8pgFF6J0XnaQUPjMAi+mZXEo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwOkJWOSFhHEVe8xUwnVdfV0oLdrNMTwu7iCeBl1t715w5D6NY
+	H0Td7VvsESayHHm0AIlhRTtfhxkXCWVCWwbFJok7VXX17LtdqsmB0eCQ
+X-Gm-Gg: AZFdTZdcpjC00mvuQ6W/0Br2yvrkh2pyvpefZtjMjP4yQe/9q+RixQpq75wvl9Oo/BW
+	7sOoJzHGBn61Zf8kHLRjXJZxRhGPfRToWHyZr29vpIUWCjM/1Q3WWAz4RWu84SCE41V5q2DCdJ9
+	B/T+aw+hhM6IXs+TV8kD1wtmzu1dCM5DRu0MwiUA5Ed2PrlFyoRBNV395srchXQuDmFxs9PadQv
+	cbhsRqaAKShhaw84UhgcCdvtQx/IFBKBaLdA/Ob8l4q4jrlVKHaZihMVWiVoFnlt7wupr0Cj/pw
+	/XAZZa2BWrVvd+yzrq7efqrnf+xU3q+cosccGjqvX8JqpU23U5XcuOXCQnWBI9vyzAsns2yBJ77
+	UnWqdHh06k/4yttVDrcB8yi0jrhGQ7kjI6wJWPzD89j/1jwDCiYXBmC/trf1CWIGvCengkhzpEo
+	Nl0wwkqNye/6EQdG8eTEJOToVTDPyseSOdaclk/4dyQbQfuYFtxdXsA7M0c+14fsiof4Je3y9Ts
+	pRg6b8SG3ptBTomAdvioYZhciwUTzYkYKYiS04Mq6rXbscB6tiQqct5CwwXQ/TBIZ5YoxJgAWgH
+	MnGO0WvReldite4nrLY2YZYZk6rDY908nmJGwnWbQSj8uPIVDpCIPi2KoJxG5jfYGCqjC/ve0jN
+	jFv7745CHLu+PaN6RzvrADAPS62Sd9+E+aN0=
+X-Received: by 2002:a05:600c:4e92:b0:4bd:9efd:c3a4 with SMTP id 5b1f17b1804b1-4bdb247b66dmr78282285e9.0.1797782856506;
+        Sun, 20 Dec 2026 08:07:36 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f45f82sm12590361f8f.15.2026.12.20.08.07.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:07:35 -0800 (PST)
+Message-ID: <4b0ebbbd-7417-41f7-bc83-cdfd227b5da2@gmail.com>
+Date: Sun, 20 Dec 2026 18:07:33 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,173 +93,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] pinctrl: qcom: Add Camano TLMM support
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Tested on a Motorola Edge 50 Pro (SM7550): camano-tlmm probes and the
+phone boots to userspace from UFS with it. I did not exercise individual
+pin functions.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] This patch makes ndo_open fail with -ENOSPC on any RX ring
-  reduction while at least one additional RSS context exists.
-
---
-
-bnge: preserve additional RSS context tables
-
-This commit replaces bnge_check_rss_ctxs_lost() and
-bnge_refill_dflt_rss_ctxs() with a new bnge_check_rss_ctxs_rings(). The new
-function checks the table size and queue indices of every additional RSS
-context against the new RX ring count. If any context does not fit,
-bnge_reserve_rings() returns -ENOSPC before the driver ring counts are
-updated, instead of resizing, regenerating or deleting contexts.
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> index 1fe2242df7388..e6d5096f4b238 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> @@ -401,11 +401,17 @@ int bnge_reserve_rings(struct bnge_dev *bd)
->  	if (!bnge_rings_ok(&hwr))
->  		return -ENOMEM;
->  
-> +	rx_changed = rx_rings != bd->rx_nr_rings;
-> +	if (rx_changed) {
-> +		rc = bnge_check_rss_ctxs_rings(bd, rx_rings);
-> +		if (rc)
-> +			return rc;
-> +	}
-> +
->  	bd->tx_nr_rings = hwr.tx;
->  	if (!bd->num_tc)
->  		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-> index a18a2be118cde..3e81c9e4d7558 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-
-[ ... ]
-
-> @@ -245,86 +245,40 @@ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
->  	mutex_unlock(&bn->netdev->ethtool->rss_lock);
->  }
->  
-> -void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings)
-> +int bnge_check_rss_ctxs_rings(struct bnge_dev *bd, u16 new_rx_rings)
->  {
-
-[ ... ]
-
-> -		if (!ctx->indir_user_size)
-> -			continue;
-> -
-
-[ ... ]
-
-> +		/* Hardware programming uses the table size of the active rings. */
->  		if (ctx->indir_size != tbl_size) {
-> -			resize = true;
-> -			break;
-> +			rc = -ENOSPC;
-> +			goto out;
->  		}
-
-[ ... ]
-
-> +		for (i = 0; i < ctx->indir_size; i++) {
-> +			if (indir[i] >= new_rx_rings) {
-> +				rc = -ENOSPC;
-> +				goto out;
-> +			}
->  		}
-
-[Severity: High]
-The "if (!ctx->indir_user_size) continue;" check is gone. Does this loop now
-reject every additional context on any RX ring reduction, including contexts
-that were created without a table?
-
-bnge_create_rxfh_context() always fills a new context with the default
-spread:
-
-	/* Populate defaults in the context */
-	bnge_set_dflt_rss_indir_tbl(bn->bd, ctx);
-
-That writes i % rx_nr_rings into a table with at least rx_nr_rings entries,
-so the table always contains rx_nr_rings - 1. Suppose firmware grants even
-one ring fewer, for example 7 instead of 8, where the table size stays the
-same. Then indir[i] >= new_rx_rings is true and this returns -ENOSPC.
-
-That error comes back through bnge_reserve_rings() into bnge_open_core():
-
-	rc = bnge_reserve_rings(bd);
-	if (rc) {
-		netdev_err(bn->netdev, "bnge_reserve_rings err: %d\n", rc);
-		goto err_if_change;
-	}
-
-So the interface fails to open. bd->rx_nr_rings keeps the old value while
-hw_resc already holds the reduced reservation. Won't
-bnge_need_reserve_rings() then re-reserve on every later open and fail the
-same way while the firmware shortfall lasts?
-
-Creating contexts also raises the VNIC/RSS demand through
-bnge_get_total_vnics() (vnics += bn->num_rss_ctx). The next open therefore
-re-reserves, and that is when a reduced RX grant can appear.
-
-Recovery looks hard as well. bnge_modify_rxfh_context() calls
-bnge_rxfh_context_check(), which refuses changes while the interface is
-down:
-
-	if (!netif_running(bn->netdev)) {
-		NL_SET_ERR_MSG_MOD(extack, "Unable to set RSS contexts when interface is down");
-		return -EAGAIN;
-	}
-
-bnge also has no set_channels op. The only way back seems to be deleting the
-ntuple filters that reference the contexts, and then the contexts
-themselves. Isn't that the loss of contexts and filters that the commit
-message says the patch avoids?
-
-The ethtool core treats a context with indir_user_size == 0 as not
-user-configured and always resizable. ethtool_rxfh_can_resize() in
-net/ethtool/common.c has:
-
-	if (!user_size)
-		return true;
-
-The indir_size != tbl_size check also rejects user tables that the core
-helpers could fold. Before this patch, the default-spread contexts were
-regenerated and the interface came up.
-
-Context 0 is handled differently in the same bnge_reserve_rings(). It is
-regenerated, or reset with ethtool_rxfh_indir_lost(), and the open
-continues.
-
-Could contexts with indir_user_size == 0 be regenerated instead, with the
-notification sent after hardware programming, rather than failing the open?
-
-The commit message says:
-
-    Reject an incompatible resource allocation with -ENOSPC, keeping the
-    contexts and their filters intact
-
-It does not mention that ndo_open then fails and keeps failing. Could the
-commit message say so?
-
-> +out:
-> +	if (rc)
-> +		dev_warn(bd->dev, "RSS context %lu does not fit %u RX rings\n",
-> +			 context, new_rx_rings);
->  	mutex_unlock(&bd->netdev->ethtool->rss_lock);
-> +	return rc;
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220034942.1530928-1-vikas.gupta%40broadcom.com
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
