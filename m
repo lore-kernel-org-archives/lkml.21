@@ -1,121 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797738355;
-	b=BtmOewB5JGT5fsVu+2mslZKTvvxUc7o0wBNyO9LpaCPU4Buzb9+54R2yLABu2jf59ct2
-	 z7KDyVWrKaZKV6zWMIqWIuaj68IssTWK3WwltbGQls9P65Z6iaW5PgWTolbF4RijNrgeA
-	 Wv0WcDNFTV+DIY89QOJCBqO22JcDSpdroBEn+tX69Hf8QPmsKSIcoRNLImgoWIKOetetX
-	 aIxruUNzrqP5JAmw48EwfgSk3ZSJIP0usRLvek1VVS0fbMT/jkYl2YN9oR9liaah73bFv
-	 5Jizsk0yw/+JPRJ4437Z42x9KyXkeuFGYZ0LcZO/bCSP6ct6gfrVo+PsKNXDd+q6FnQ==
+	t=1797738596;
+	b=bYQItCaZI/ek+FF3f2ALc7YN6ESiCh+uflI4vcO+nwC4p4Ozt8kUHRZBrd8AvaVhl+gl
+	 eGOeIWira7Hhkqt/DyWYP4M+lcbIoIc88tcRN14qgEXJf8xtyJXOw81m15FSWJHkh7Cyb
+	 iROUtQDLbVvnR5AHKBSxmw1e9/Bpud/VjAXpQl4uBp9mDax1Kf+sXi+ZN8cKo5ueIphkV
+	 y1OVLumcyfT/zBy4K7Ti9YSo3JwGiV0HAJcat4qakIdCDiQ+qLGMP+DgazAS5keCz5rhl
+	 uEXEsVWOO2IOBTDyJg5mn1iPqbIXQcMfJ3bVquBIts0uPVGvdpdHdQMKblLZT0yNclQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797738355;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mO+8R7zNwA1i5Jbxzo4hlG3ecP/fM2Qu9W4lIPzmqdo=;
-	b=FlpygOavUBuGwtkw/iXN6qIaIz/Uxzuhj2Gh4ordMOtzGUWlEeRohltpUKfSUlZF6rBi
-	 gHuZbQPVK7cnjt1B8qY7aMXeHKc7fL9mC0aOjxOtOBauqgyDnPtfdPjwDZVM2owM90kO9
-	 o4xOiMnbIaeg3ZoWNZBr4HZ5pJ2RVJi6rS7I704SDEWJNXnvGf3vPASvIcSHwg3BPj8s3
-	 nkS62IGKEbqDgDkzbTLo3YgveVBLRh4WSKAt6UkNLBWELEJJU57w6fooam/jIphARiKV0
-	 zxHlkOt4ujP0Ffuk3B5A2EDbhGYMOj1b48CqQghRY5zcQqcyKQ6vv5KSZIQLXKT7S3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797738596;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=7YhdMgLIYBSRFrH4zjSoHDjifUQN8GRDvO/mSPer8js=;
+	b=h8ihltS03OvOzlDllV/IBNcweSvNoSq7UIjNas2UgwXhaS8uP9fO7IZ/9s6sTxsI+YzA
+	 qIJ8kkwH2lnJ/iJMv7hU0pHE5RtAomWM3tFDV7bTGpNPUf46SsH9we/aJ3Sjgso2AorII
+	 z6CAvllZWfL5RtVllniyK7f0mLSVGmzZH1Rea0sPfM6IG8VXzagjRXQWe7f7PKexWZj2t
+	 hqAFt8zDkAxbRvV2WBM5bEKEYfNa59w5PexLegoKTwQlnzIbXMk50WmsrDTpeeMNDTZML
+	 1Za1ra3+PUqa+rRGIYXzC+hPMIP7c45B0WscySa19GkodqStDtBrWoUKAbYpGD64ufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mUFGhrY1;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G9uPHB6O;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cyuS2apm;
+	arc=none smtp.remote-ip=209.85.210.100
+Received: from mail-ot1-f100.google.com (mail-ot1-f100.google.com [209.85.210.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A23F606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A23F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB96606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:49:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB96606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mUFGhrY1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G9uPHB6O
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK2kcg53261693
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:45:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mO+8R7zNwA1i5Jbxzo4hlG3ecP/fM2Qu9W4lIPzmqdo=; b=mUFGhrY1EHC/4wVd
-	IX+aX38ur7pyrlwE/pOhZdgeoutYRdliJmm2HG++ZDg90cxteucEb2I0VjynhhJ5
-	tKEBUoDUnZODw9TUeWfOhnUHrXp1dolOHeZY/9N+rIeLf+DIkBCY7fKy8320oSqo
-	3Gkasw41SRRze0dmWMKAofBObsSqvuSMQ+xKagVZeHHfsQY0gOKVn/aTMLW1RqGZ
-	7TBtLfIPOdNv0BpI2Kc9LwOy5VhW3vA9BQELacSBlJKpE6YVXipqWW9aYRohrl26
-	XSc4WV7pJno9qM4JQwML7tk/nc7rxYNOMFd0tvuJxxtJYotAibsfgb1KlrFZm/f6
-	Ua7DQA==
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnfmetrun-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:45:54 +0000 (GMT)
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b8f15a023fso4885327b3.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 19:45:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797738354; x=1798343154; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mO+8R7zNwA1i5Jbxzo4hlG3ecP/fM2Qu9W4lIPzmqdo=;
-        b=G9uPHB6O4FaqUv1BdwmULStaK6O959rEiErpBK/HRSN1gpYQjm0VX43i6W7+wqssfu
-         iKFv9pAjCqhGq1klBmZI5i4MQREqM3efCVjqxVQctFd9GTeYkC1nYQ71A/rAv7fNAN6k
-         tszhTepL8i0WTtuDM6AgdzZ3Jmrf3CpZDPo0hcQKAAWNMDKZQCL4L5Fq7Ul15aeIcaPr
-         8LA85TlBSEpJWmgEe9GiN2Rp5Sefrj7Ct8bgYKNhDntlSrQZtkLY56OhR2D9Dfumk+yS
-         JiHDBKizL1dCAemhdBROLLtF99l3BUqA1Ia5qHtQmdujXd5QEPxaQAC7AHby/CxxCRoY
-         zkqQ==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cyuS2apm
+Received: by mail-ot1-f100.google.com with SMTP id 46e09a7af769-8633b750a12so1972699a34.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 19:49:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797738354; x=1798343154;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mO+8R7zNwA1i5Jbxzo4hlG3ecP/fM2Qu9W4lIPzmqdo=;
-        b=JpNa1Jqx1oBV7apjRrdwyPSMHTBIrkRUdiXKT/9xhsDfDMMRI3bQ2ldYE7mF+mknPp
-         DmA03IcOeMQTBQ/G3teL+1zbhR5mRMoXooCe1h+BQmppRvEXxdZzHlafpDGPPvrvcef5
-         MZU7kSY4x804+2RnabNhxX6ClBd04RbJUhvgMwXg/5hw6MRBE/rv5H7mMCyrgKbcITvU
-         6E9MCCx5O44Zk4fH5spipHZWH2b+YQVzBimy4zZ2oC9FOpIKRQmlyl0B44mTyMZEDOWX
-         o/0rsKEOLCUs4uXyZGspCSInrEpVJUTCUYB3AIqZpWRziisd+dO5s2stxOaib/rwoAA/
-         0yqA==
-X-Forwarded-Encrypted: i=1; AL+hErHjPwpBMUdBJHk0BbbOcJ3yBx9reuIzjoVdK7KWRNo7ZROTNEvpYLe3tre6hJLjsWtVOypvh2JISy51DVw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErIjoAjXQSyFGzXTLryolrbZRqCHy8GHa6rlL+t/GrrASPZlAf
-	xGpKyv5xw9PZ4q9VJcXOGu6XpVLB9CqQezE4XqRD1IplHvETgsY+441P/DOReJPxRF2BBODePb9
-	XgGmbXA2K8+Bzq8AGmcAefjRBOMoHY6osaKKcpNvKiDedZler0Db8jER8h+KANsz0z/g=
-X-Gm-Gg: AZFdTZeEpAmyXgbEY2xOufMc9eQkgEZZifaoCjh9yLcZth3f/9VU2nlDUsJ35A5JhT0
-	4i8nnBISGnOdv+bMugzA7Rjk1jTfE31I9a7JaVV7QshnH9JKgX1PrWW9ivsVSORcx4hoW7NyoFG
-	Ug498knhrLRzbLiDaBZoT4ptDNeY8kSAlTNtNzDhlEX/U8iDafKuBHsGkvb0P28pkqLkrsrkGF3
-	7SzbUiYgTOKSPVtPEBXnF797/R0+BIFsosQORkJZjriQYkb7uSNTQYtCDMc01wzosd2ASG3DZqN
-	3OUwhcUmJ2731aV6bk0R9oUyLsxJXtk4eS5hnLmAQqg3XlCnTX1A6mKM/lMCwXn4XMFRSx6TODC
-	ebVYdSA35b4FvO0XDhJTf+NsqEvhfnWGOiVkoWPnlhh7MCJTReSxOaRDYLkqD/vpGvl0djwTrnZ
-	pfy+y11zv6pWRGtJ0Z3+cPkf0bn5mQ4CVFZTnXQd1qxh3WgS97o1Ho/Do=
-X-Received: by 2002:a05:690e:4854:10b0:67d:b898:4b38 with SMTP id 956f58d0204a3-681d97264c2mr752062d50.9.1797738353253;
-        Sat, 19 Dec 2026 19:45:53 -0800 (PST)
-X-Received: by 2002:a05:690e:4854:10b0:67d:b898:4b38 with SMTP id 956f58d0204a3-681d97264c2mr752060d50.9.1797738352697;
-        Sat, 19 Dec 2026 19:45:52 -0800 (PST)
-Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e24219a8sm848905d50.21.2026.12.19.19.45.51
+        d=1e100.net; s=20260707; t=1797738594; x=1798343394;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7YhdMgLIYBSRFrH4zjSoHDjifUQN8GRDvO/mSPer8js=;
+        b=JzAPbbf/izWS3CTH5lw4l5AUj3JpSdruNldeYzzYLVuuhM2ungLuIzFUBVEQOKbMSt
+         /nxlCBKxzD4S/EYn1zwayXTkB3HZ49tJPdUf8zGNJOubdV1qEMuvTRcxlt3a8di7lDG8
+         WbuXvPhkrjVzq6hWgzagpucDkLzN5P1JZ6yb72YyHA8iotyVRz8AjGfWy2JWx7aaqrYH
+         THKzG64fJgc+S+DnSysBAU3y9+4ZtL89QGA2E8DA85KrUc4wbZddtMJmQg+ZvT8IMirA
+         f2BFhPWdwKEC5OewGWojgc89BwMASTm5qaXoZ4rNnAlbfuo82pHi4aexylfBqYEHy+Ij
+         tOcg==
+X-Forwarded-Encrypted: i=1; AL+hErFtesBs0A2La1ypkrjXK6/4NxJIbGbMIN1znz/jyKY6XSA8cbD1uYj5QcqJeeuF7i6nugXFRmJNrEOemCE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHy3US/ZtE3ObLGXG/nbWohxc9PBbZF5LFw0Ze4+UAsjEjoKs6L
+	8CoCDIXF1us0WRyMp0w1TKK4JzmpyUwLZZaUVhaYLFwPJycE/zm5U+q6rwGpa9CTPGMTpjiTcqM
+	Qtvb1uNb79law9wjid+nZR9OudszC6jB4d78AVf/yH7iTrPTPzZXhAzykdyeTZqfuTah0YvZJII
+	xlo8b7k9ziNU8oZbpUxGGG/GjISHq9Pc4czWxFV0CUy34CiF24629g2NWbNloDRRoChOIk4N5wU
+	3pE1kBv8gP1uEA4Xg==
+X-Gm-Gg: AZFdTZdN7xE5MkxkhqbYfyWS8WeZ3u9TtJ/kQXVSNVg+KjX42STuH81HRL5xWSgS3uB
+	7WrrN5Yo/T3bYL6mRQWpyySCKZNElnpimczYNZI9e2aEBMkl65Eztcs5m+2RwrB77HrccUbeSRn
+	grlmZxYzxhPbWhX+BreD4mvGUHF8E//3ot3ZPcWDTZW9ubdK5Pw3Cq+iIo51wICeu1DzUbhdSQ2
+	no486T6BPWw7iYCsvPxCQNIhQ6m5IDaQ3uKa67+ux/Me0A8NVAOIWzgD48NoiPzF4DGTlScL9qs
+	fLBm2cFD5LyBI/tWSdtClQgkdFa8ZdFGbfUE7wNDTXJM4JVytCIsldo/v2uoYshr3ouNrIs5Ru5
+	Kz7DM4VzkQI5Q5OdXEcZ0ef8tvLlhNPSedcJwdp5ZmzAmw+fVmIKacxLqP0wwDRTqBUvwqc27Uj
+	qiWNXDTm3ZtXjdiqtOdqupQxStfWxRKdgIWyBsK8PynQ==
+X-Received: by 2002:a05:6830:264a:b0:822:978:f7bd with SMTP id 46e09a7af769-8664bad2871mr2630637a34.28.1797738594206;
+        Sat, 19 Dec 2026 19:49:54 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 46e09a7af769-8664d1ab923sm105512a34.8.2026.12.19.19.49.53
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 19 Dec 2026 19:49:54 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f250928625so381705b3a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 19:49:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797738592; x=1798343392; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7YhdMgLIYBSRFrH4zjSoHDjifUQN8GRDvO/mSPer8js=;
+        b=cyuS2apm5Q27EKIhbbW3MCbRbmlCVg94m8sb8gVu4UL2QtytMbDkPLnd8/IxcVst3P
+         jEP8XleJLIZ6OYfh7ITGQaiet0Zm4MRJeDU2Q5oSc9YEcpoqtRryp1g4tSw/pJQafWbm
+         1HbFV6yencVcue/4+FfdNWZwdjbNNzRbp2p6M=
+X-Forwarded-Encrypted: i=1; AL+hErHVGwP6ZrtOR7JfrajbPIx2N+n2MfdLvCGiCGl7I/A+0qku1cvDtHq9dNMIi1beYZWoH0Q1OuFqTU0czOA=@vger.kernel.org
+X-Received: by 2002:a05:6a00:35ca:b0:8e9:3cca:a417 with SMTP id d2e1a72fcca58-8f2460c3167mr2433554b3a.38.1797738592502;
+        Sat, 19 Dec 2026 19:49:52 -0800 (PST)
+X-Received: by 2002:a05:6a00:35ca:b0:8e9:3cca:a417 with SMTP id d2e1a72fcca58-8f2460c3167mr2433542b3a.38.1797738592004;
+        Sat, 19 Dec 2026 19:49:52 -0800 (PST)
+Received: from H5-S1 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628eef4sm2261050b3a.46.2026.12.19.19.49.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 19:45:52 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        dmaengine@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] dmaengine: qcom: bam_dma: Fixes for unbind
-In-Reply-To: <20261209125839.203681-1-smostafa@google.com>
-References: <20261209125839.203681-1-smostafa@google.com>
-Date: Sun, 20 Dec 2026 03:45:50 -0000
-Message-ID: <179773835029.71086.3911224708996969881@oss.qualcomm.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        Sat, 19 Dec 2026 19:49:51 -0800 (PST)
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com,
+	vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com,
+	dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net-next] bnge: preserve additional RSS context tables
+Date: Sun, 20 Dec 2026 09:19:42 +0530
+Message-ID: <20261220034942.1530928-1-vikas.gupta@broadcom.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,41 +120,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-GUID: N8JyZYSZvwOuuRlwW0KhUk_T68H39sQs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAxMyBTYWx0ZWRfXyUab9vRaIdt2
- WC9AgOSA9dehIwk2Zt19LIuocgwCYrZBdsTrKkLMUOveZxw9iZovVtBeJJa1oWj4bS1umcnOP6s
- Vo7iw1f1/5vQ+9cxleVraOImGM0OVR67g90h4MtIzbjR/JBR+UA/2j1RduolyDphE5g6u5F+e69
- ZDobZ1biKv4ppQdJtSoMV68mZIQpespMIPA21Pt5BZtNbZPMpExb4eTd5XYUxjztG0gzVBdbgAN
- Vj0NJtqXkDnVFDDf+QBD3I9zFzqFTq0Du3mECijoIggqa7fHrBLplSSaPBkKzrB3qbclAjuxFS+
- oDV1qBOh2zZvgERNxrhi9iq1UDiXyxcp896pA7NyqGol4eMjG5OYHsWDqoMobAV4gd5RjN2KLiw
- GuOAqKJOOSArkzY4pKaFoh/wkuTZjvZWfRxdOVatgj0e4sdh71beeHe6HHqdBihoJ3Merul+l0J
- MVA1ykx1YcmjVuBXU5A==
-X-Authority-Analysis: v=2.4 cv=V9noQuni c=1 sm=1 tr=0 ts=6b274f72 cx=c_pps
- a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=FM8VKX9Q38XzqTfzZ1cA:9 a=iEaoyaKV8zrWfXJKMxShqVELOMo=:19
- a=QEXdDO2ut3YA:10 a=kLokIza1BN8a-hAJ3hfR:22
-X-Proofpoint-ORIG-GUID: N8JyZYSZvwOuuRlwW0KhUk_T68H39sQs
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAxMyBTYWx0ZWRfX4bkqj6JX4/vL
- Bc3PiM0Sq1EvmewEHG37J8a4zQ4T5alnfDnMDSBJ2t+ptLZpnq+bx/zWdw2qESWUciOU+cZdbM0
- aAXUYpHVWuhUtzYYzTH3wE97xLmnb0c=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-20_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015 impostorscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200013
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, Dec 09, 2026 at 12:58:37PM +0000, Mostafa Saleh wrote:
-> On Lenovo Mini-x Gen 10 (X1P42100 based) I am using VFIO-platform [1]
-> to assign the QCE/BAM to VMs.
+Additional RSS contexts own their indirection tables even when userspace
+creates them without an explicit table. Reopening the interface must not
+replace those tables with a spread based on a different RX ring count.
 
-Tested on a Qualcomm Nord Ride board with next-20261218. Without this
-series, unbinding the CRYPTO0 BAM after removing qce resets the SoC.
-With it the unbind completes, and rebinding the BAM and reloading qce
-brings the engine back.
+bnge_refill_dflt_rss_ctxs() currently resizes these contexts and then
+rebuilds their tables. The resize helper sends notifications before the
+rebuild, so userspace can receive a table which differs from the one
+subsequently programmed into hardware. A ring count change within the
+same table size silently replaces the table without a notification.
+The reservation path can also delete contexts with explicit tables when
+a smaller RX allocation is returned.
 
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Nord Ride Embedded
+Preserve all additional RSS context tables across reopen. Validate their
+existing table sizes and queue indices against the final RX ring count
+before updating the driver ring counts. Reject an incompatible resource
+allocation with -ENOSPC, keeping the contexts and their filters intact,
+instead of resizing, regenerating or deleting them. The existing hardware
+programming path requires each table size to match the active ring count.
+
+Leave initialization of a new context and the default context's table
+handling unchanged. Context loss reporting remains available for a
+firmware context that cannot be restored.
+
+Fixes: 9d73f8f487e9 ("bnge: add ethtool support to manage RSS contexts")
+Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
+Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
+---
+ .../net/ethernet/broadcom/bnge/bnge_resc.c    | 10 ++-
+ .../net/ethernet/broadcom/bnge/bnge_vnic.c    | 88 +++++--------------
+ .../net/ethernet/broadcom/bnge/bnge_vnic.h    |  3 +-
+ 3 files changed, 29 insertions(+), 72 deletions(-)
+
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+index 1fe2242df738..e6d5096f4b23 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+@@ -401,11 +401,17 @@ int bnge_reserve_rings(struct bnge_dev *bd)
+ 	if (!bnge_rings_ok(&hwr))
+ 		return -ENOMEM;
+ 
++	rx_changed = rx_rings != bd->rx_nr_rings;
++	if (rx_changed) {
++		rc = bnge_check_rss_ctxs_rings(bd, rx_rings);
++		if (rc)
++			return rc;
++	}
++
+ 	bd->tx_nr_rings = hwr.tx;
+ 	if (!bd->num_tc)
+ 		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
+ 
+-	rx_changed = rx_rings != bd->rx_nr_rings;
+ 	if (rx_changed) {
+ 		dev_warn(bd->dev, "RX rings resv reduced to %d than earlier %d requested\n",
+ 			 rx_rings, bd->rx_nr_rings);
+@@ -414,7 +420,6 @@ int bnge_reserve_rings(struct bnge_dev *bd)
+ 			     (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
+ 			      bnge_cal_nr_rss_ctxs(rx_rings) ||
+ 			      bnge_get_max_rss_ring(bd) >= rx_rings);
+-		bnge_check_rss_ctxs_lost(bd, rx_rings);
+ 	}
+ 
+ 	bd->rx_nr_rings = rx_rings;
+@@ -424,7 +429,6 @@ int bnge_reserve_rings(struct bnge_dev *bd)
+ 		if (!bd->netdev || indir_lost ||
+ 		    !netif_is_rxfh_configured(bd->netdev))
+ 			bnge_set_dflt_rss_indir_tbl(bd, NULL);
+-		bnge_refill_dflt_rss_ctxs(bd);
+ 	}
+ 
+ 	/* Notify only now, so the notification reports the new ring count
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+index a18a2be118cd..3e81c9e4d755 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+@@ -54,9 +54,9 @@ void bnge_fill_hw_rss_tbl(struct bnge_net *bn, struct bnge_vnic_info *vnic)
+ 		else
+ 			j = bd->rss_indir_tbl[i];
+ 
+-		/* Defensive fallback: custom contexts with stale indices are
+-		 * invalidated via ethtool_rxfh_context_lost() during ring
+-		 * reduction. Clamp here to prevent out-of-bounds array reads.
++		/* Ring reservation validates additional RSS contexts before
++		 * accepting a different RX ring count. Keep the index within
++		 * the allocated RX ring array here as well.
+ 		 */
+ 		if (j >= bd->rx_nr_rings)
+ 			j = ethtool_rxfh_indir_default(i, bd->rx_nr_rings);
+@@ -245,86 +245,40 @@ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
+ 	mutex_unlock(&bn->netdev->ethtool->rss_lock);
+ }
+ 
+-void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings)
++int bnge_check_rss_ctxs_rings(struct bnge_dev *bd, u16 new_rx_rings)
+ {
+ 	struct ethtool_rxfh_context *ctx;
+ 	unsigned long context;
+-	struct bnge_net *bn;
++	u32 tbl_size;
++	int rc = 0;
+ 
+ 	if (!bd->netdev)
+-		return;
++		return 0;
+ 
+-	bn = netdev_priv(bd->netdev);
++	tbl_size = bnge_cal_nr_rss_ctxs(new_rx_rings) * BNGE_RSS_TABLE_ENTRIES;
+ 	mutex_lock(&bd->netdev->ethtool->rss_lock);
+ 	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+-		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
+ 		u32 *indir = ethtool_rxfh_context_indir(ctx);
+-		bool lost = false;
+ 		u32 i;
+ 
+-		if (!ctx->indir_user_size)
+-			continue;
+-
+-		if (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
+-		    bnge_cal_nr_rss_ctxs(new_rx_rings)) {
+-			lost = true;
+-		} else {
+-			for (i = 0; i < ctx->indir_size; i++) {
+-				if (indir[i] >= new_rx_rings) {
+-					lost = true;
+-					break;
+-				}
+-			}
+-		}
+-
+-		if (lost) {
+-			bnge_del_one_rss_ctx(bn, rss_ctx, true);
+-			ethtool_rxfh_context_lost(bd->netdev, rss_ctx->index);
+-		}
+-	}
+-	mutex_unlock(&bd->netdev->ethtool->rss_lock);
+-}
+-
+-void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
+-{
+-	struct ethtool_rxfh_context *ctx;
+-	unsigned long context;
+-	bool resize = false;
+-	u32 tbl_size;
+-
+-	if (!bd->netdev)
+-		return;
+-
+-	tbl_size = bnge_get_rxfh_indir_size(bd);
+-	mutex_lock(&bd->netdev->ethtool->rss_lock);
+-	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
++		/* Hardware programming uses the table size of the active rings. */
+ 		if (ctx->indir_size != tbl_size) {
+-			resize = true;
+-			break;
++			rc = -ENOSPC;
++			goto out;
+ 		}
+-	}
+-	mutex_unlock(&bd->netdev->ethtool->rss_lock);
+-
+-	/* bnge_check_rss_ctxs_lost() already dropped every context with a
+-	 * user table when the table size changed, even if the table could
+-	 * have been folded. Only the default contexts are resized here.
+-	 */
+-	if (resize) {
+-		if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
+-			dev_warn(bd->dev,
+-				 "RSS contexts cannot be resized to %u entries\n",
+-				 tbl_size);
+-			return;
++		for (i = 0; i < ctx->indir_size; i++) {
++			if (indir[i] >= new_rx_rings) {
++				rc = -ENOSPC;
++				goto out;
++			}
+ 		}
+-		ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
+-	}
+-
+-	mutex_lock(&bd->netdev->ethtool->rss_lock);
+-	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+-		if (!ctx->indir_user_size)
+-			bnge_set_dflt_rss_indir_tbl(bd, ctx);
+ 	}
++out:
++	if (rc)
++		dev_warn(bd->dev, "RSS context %lu does not fit %u RX rings\n",
++			 context, new_rx_rings);
+ 	mutex_unlock(&bd->netdev->ethtool->rss_lock);
++	return rc;
+ }
+ 
+ void bnge_clear_rss_ctxs(struct bnge_net *bn)
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
+index e615690e6b93..3c468a830c9b 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
+@@ -88,8 +88,7 @@ void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
+ 		     const struct ethtool_rxfh_param *rxfh);
+ void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
+ 			  bool all);
+-void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings);
+-void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd);
++int bnge_check_rss_ctxs_rings(struct bnge_dev *bd, u16 new_rx_rings);
+ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn);
+ void bnge_clear_rss_ctxs(struct bnge_net *bn);
+ void bnge_init_vnic_mem(struct bnge_vnic_info *vnic);
+-- 
+2.52.0
+
