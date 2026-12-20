@@ -1,79 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797755960;
-	b=lAaZYENoOoI+vF1KrJVqIPLo+68ZXu2mcTj6ZSCs3lQjTW0dDW5ci8IlWf4AZzzbud03
-	 O+Brf7lkNA6QLE4rG7NPBOFc4nOZNN2rNFnVrKJb6m4tEtERkE/ina24jvJL3Qtg4pwcr
-	 nbD8WS9vC1oT+/VScgqe+PUEXAijS9AgSOFdgfD4fhUqMA6C3V+kTLSeEM4gOW1FYqCYv
-	 zwG9JcwiDZB0R/2SOO4wKUXlNq2VXuf/XLzzq79hYrCvDbIamhN0L9+JhdlghzQGHi18C
-	 lc9dJvCPbWtPtXC9ldqUkM3vq352RnCjfl2LEaMGcDn30lYaGzF8oU4mcDWZljw6fIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755960;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E4LIJ9QRskhq1q1O7boDzxpAETELmE26PtSupzb6OF4=;
-	b=C7dgLOH8qElrV7ztIkscIu7PuiH6b+boitkVCuV5NjpGhwD+dHhlIKAvNyN741wV9MNt
-	 yf6sZ95GFjVd8fR2dQ9aSZDy5R7u13ti1NUmS+vu5PcZc/vxCwiHeVeUqBY//6x8jr1Jw
-	 VhWCwxSRK6R4mbSZmdJT+9TXHYzHEwhoBG70RbzQbm1hE2Zlf98DoUHF648bWso7i1ipA
-	 CHAjPCLm6wlTHPHtTkpRYygRKK9L/uhNxk8c3kry/Dqp8qvvh9huG21M/FAA2uyurQi8g
-	 yXN0uXDV931tO6A/mzE6+cDdEDVcUX08nCGRnoLVtqypWjzu+CetxnljwHxWQCf6cpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtofRGFS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1780606A698;
-	Sun, 20 Dec 2026 08:39:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtofRGFS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797755960;
-	b=NAUxhIB0APzKau2SMktPyRWVhIaFQDqOEBie4+FYQYjO4Ka1W1YhJocoyYlPU4x2HlC0
-	 J9+aAzuvQYL9jrtj5trFfatC7gqLXGm79OWvNv67NX9Nt/POmGBrDFFKJUv2iIePtA3CK
-	 qHljSbG46a4CM0ErDPhVH70hPaUz+1znMoaJLgrkxdk9fU+JWndFbf9LjCo6apqBBbLH0
-	 WLqAwKTzSaRhDqS6jWBaoXRs+IXz8DFJMOjWqsTr0tr1jt9e6xuYABNm81iCCLPFxDZYX
-	 WsZ3ujNcUDnj78y5VGZZhl0mB5YL2MiGk07KHBaszRMObKJa/J7Uwc/94n8kaFoaZ3Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797755960;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E4LIJ9QRskhq1q1O7boDzxpAETELmE26PtSupzb6OF4=;
-	b=V1yYQsxbSClM1RoGaHWXH3T4J9BeQ70QPA2HLnTxDhEDOcDaM8Rxc1yOrGESw6USCpy7
-	 JgVExY3xYu57cOE+NELgtX+C/0QH8UBPUXKiId9zvMaIAR4kYXKF6SzHc76FgcsyOMkkh
-	 7skb6HGJKlGGjGbz8qijgdwlYzMoZVUOGFfnPfKf66ZwfgYeMhMThQL/CGJS1O0L13e64
-	 DV1PzSwmhSQNTd+pZHg8TCQBMUO7y9pOHlSklnOCrPEswiLNAjrlhzFSNYi/qmzTSDmUv
-	 L6Zbh4EXuo1KbpNBScDVhRST2X2c/pTiP/O/rKc4iJPVkZaqVmhyNT/R7SpxoVZvo5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797756163;
+	b=SwwOh2Rv10W+STZ/ksfOJLekU3/0qB1NUUc3itBsvkRsFKfUGOkkp8eAMyTLkrKttXko
+	 ilCCooiuuqy0jHiwz3flU5ml88KXKOkvt8MFQKTdxnwk+NBv7XVeJUE0NJhBZ1sqqTsbe
+	 lUBaMjZTqNMcPMITlXm+xUKePoTFc8cNV++zxBfg/ZtJDJcVUJ6rwvRIa6BE9SCpP9CEQ
+	 csIQYe+wluW2ghZi9PoF2I2sA803ibvqIgnCAtPrJquCVAR2Ab/6SRMPdZkDiPnH2+BCK
+	 czCJDuYQy5OdBWschrTbP6SKOh+imCxPAT9K7KVhHgUtIAo3xSWMHhcQMUy7XvDthGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756163;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=whq964dmU+MbKkdEUayOsZwDT5F0l+/1w0jlaxKy5H4=;
+	b=007EQ4oO6wYnR7/6arzfBzz47+XtPQrgWNqmUlInLsxzvJUFxhNOowoQcrQDb/+BzLLc
+	 +ZSMVqzLroyTryRkNAOwb4spEOuMKEuyX7GC0ns+iHHXRp+RvFRieGGmm9CvEFEWgWPtW
+	 s6sgYAMjbz9ehgiGnEVaKEWsjh6AGIqE3UP3b3tIpk6jaQGoWPokNCKlEsvmN8I+EppNU
+	 JpCK70Wx5sejsJBNYaE7vLMpoI1ck/kOnEbRqRjCJT9JRIs9Ql4zNkhJ/Afxxb2sCOhJS
+	 yYGsXDpgHvultVbfzHvHAacZ3LsSW0wBO2PyweyKigM9ZKY3Ito6iEvtwvySQubvgbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=jBWnWJ9k;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nl92yHyK;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B975C1F000DD;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797755960;
-	bh=E4LIJ9QRskhq1q1O7boDzxpAETELmE26PtSupzb6OF4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mtofRGFSpUwPxHk4IZYxGcYeKQSltUHcBKhIhoGpVGRBzNBTDFDMFQqDZCOjdL40j
-	 ANcv+yNFX4S8sg9CnPHBVEseEVxxUACu8lonfdatT41YKtzrzhsijeU5ujdp9aPqZo
-	 KL6yOXI2PQa1dXRTiErhJJRrDubwjj3yptnUc9QP8lGa0lsD6uSbPwjrcEPmsUGVg+
-	 kTbmg5ZAJkD6XSaPWrUsuSWNyeP4IfVr78rvgtU2GYITNqLsRc6UTfkCrcXuFE0lBl
-	 R0yj3CTc8rJWbZePN+ZsbmKEhUO+YHJ9wUXcExkFFIiHQxxW+1F2emnBNBwMbdk+T3
-	 1mzsmTGTND+gw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 455F155BCE;
-	Sun, 20 Dec 2026 08:39:18 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 20 Dec 2026 03:39:19 -0500
-Subject: [PATCH RFC net v6 04/10] net/iucv: run recvmsg() under the socket
- lock
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD3C606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:42:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD3C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=jBWnWJ9k;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nl92yHyK
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 897BCEC01D6
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:42:41 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Sun, 20 Dec 2026 03:42:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797756161; x=
+	1797842561; bh=whq964dmU+MbKkdEUayOsZwDT5F0l+/1w0jlaxKy5H4=; b=j
+	BWnWJ9kzv7wRuAbLjUq9fVSsnyLhCznFsCkvpZ43amcP6gf7CzATAA5LhxE1F9Ug
+	5dBXlun8SNxU6bwHT62GxP+K3dE+YUKMh7oddR2t6/+1NlENvc0Y5vx+JrvZvDcK
+	CdBepspQypskc5K/4mgNoajf9j7GpdO7JyimPkeD/qeM1ctFbP1Z8Za+LcfH4Vg7
+	G48Vq72co+qKs6WHJwuBRb6T+4mVJVh5S8i4SqpWKX7X4AI/q9qk4zXT5PXxB+KL
+	dqPy+fDvv85JqV2wX9oSIz5XWE5s+Z5oXJSzSxsynM6/Dlkxie1/xsxWNV8rax7y
+	8h8kGS8kv4XQ4T9ovu1cg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797756161; x=1797842561; bh=whq964dmU+MbKkdEUayOsZwDT5F0l+/1w0j
+	laxKy5H4=; b=Nl92yHyKRJKdS1niQmahkoJ/nh8rfIm0etpmpnL//ES0KLgqqq5
+	zwKbmB1LR/RDdwEzQMeP7NddQFg/dnhfMdvx0qyWR/PgGtUTQSG3uZJFPJdsdMFv
+	9MZJukQkgTyQX8CN35WNBnVTpenRRKuihoTau3ZQbCTPLBp6cWl8l2csi9Cuc5+N
+	Z9tP0MjoMR2jBvvBSJOXl1YytoDcymf7K64h38FIevIlJVm4LOG2sR1NmNu+kY9C
+	7plZDxscb46jOff6GlnL1kOEcOSpQ4JgHtxe7NySe0i49cWnxSYWJSOn17d3fWfm
+	NHFexOK/dyPJkvLwqwEGt8T8vAQPgH6gLqw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797756161; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:m9XJ29ug+qQeIrawKPbxYR+xBaBD6wd0XioazrkfLzAKmE1
+	bqAhevQkgOsZcxij69zUzf7ny95+iUNsUDEjodnrMOe2VLdniM0VR2NAR8cbVgSG
+	t1ohaxapEEIK++WjUKM2LR/sS3hdiC2Vo7sLW94DRSAu8GhetrZElPxxZcoT/3BB
+	KZY5WrhjIHJi+jjK6I0clp+ELYXnmWNxZS7r241+XBfD31aQiFEDW6PjC78Uiyka
+	nX5K71naakEOs/mdSgfZvWTv55dBbksJ10z5MOZ7iyK2KabMsbh9Hjo1n4hNuaxt
+	vRS/dJ8dYcEOK7ZYjsxdharDQRH7+wO4Ylc9MSw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:5MsSjWXwPqgQwzqjdqCeebuU0RFLU7jvm6fqdrI1fho=:VxAWD58zwKxc+XXRVdMGci6npn8tfbcnzMBnveul2gU=;
+X-ME-Sender: <xms:AZUna09tHB8jWVnGcElHct4p6GukIMDJINwJz48NcQmIu_2_pyI0wA>
+    <xme:AZUna4LSuV4BViDmZlc1wdQlPyeutG0BYh2UG89nsK_NPi6j4iA7CA9kRmRH0fmLK
+    gOX8jgHBLm_v4zISneCSj2DOu-UjlkBB14GHoWOJJqEtVPX6XcNVBQ>
+X-ME-Received: <xmr:AZUna9iAApwgIMlkmpMqxBnbG-STZqrA5oaXza6_ikqw6GhgRNXkdtfl86vdNw5fPYWi3WOuzQ3-TZPjqVkxSrE2aqwZoWI>
+X-ME-Proxy-Cause: dmFkZTE4MSoNoPKZjC7hjFneueJmqVa3SZE2tk5zwyiLwCfrjB7oCY+y5mX1FjJoPRMy/J
+    6ae5qgu58giWjaBL4SkOWxXIeFf0T7zwGZmb0/TbGwmSWpFFfur7T28ZPCaUdi3OyV+97b
+    9M8fOKD5yn32scku/C4x6s6qxdc1/kHQrBo0ir+xfr2KDzYdxrp9yW7FKb7ISw2KsXUtiY
+    bL/SphnTmSkHdt9k+GvMdNb0w3yAdR8dowpEfqh/14ON9luJPrS/IpiX306nI/gW5cuyU3
+    Q4XBdRMv/fWYU/40GeczUXmfXQuMvs0mCEPavfZSC/LLS4Yv9+vEbBRRBAMmMMnw4404Kt
+    voi77q+ZFH6jgntoFyF57pdch9PWYOv+RlXN2ncZJMoHZIOJF7kRns2oy86GEaPEYPlEt3
+    ffpEfy37JYk7e9aqs7PR98k9gMAWzXYNK2E3XCzOpKbAFKYXdD7j497I9mU4nX9kY3vNCf
+    rF8jsMNN6EHlE7v7n8ZX03rjoThVO1Fg8VQzMyhbnir9VKCCUIW3zXkz0W40MAs+s/NYTJ
+    RdTpBfA3v+wd8zPHqPFuMVOo8zj3RuR5n+1P9jXkNULiRHO1TgOVPi/JMlTGGE4ctTarya
+    XR/+J0zVF4LtUlPPYk9iZDFTZSlLfklp5fcTJR0kDNzisBbwlNkhk+6DY1OA
+X-ME-Proxy: <xmx:AZUna47SH9--B_yzBCNeOEWcV1sfBMEMzytE3EZdrctv-dldz4n1pw>
+    <xmx:AZUna1bNsnkiYlU-EC9u8hPE9COLibSRy52j3tvWVWwV2qCpvRoV9w>
+    <xmx:AZUna97bhdpnZp3nEBRejHTxT_rVELPYwb2G_1w2qOQPfcwjnHqbCw>
+    <xmx:AZUna4DORbhgpH0QvYMrptqSdBVJP8OYZC5Gx33AozGYxTwm8l_1Rw>
+    <xmx:AZUna8a3djEg9U6Khn-ylhvQ3ZkuOkHQK70Feh2qE3B8CiUaZAxwr7rZ>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 03:42:40 -0500 (EST)
+Date: Sun, 20 Dec 2026 17:42:37 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Daniel von Mitschke <hello@danielvonmitschke.com>
+Cc: linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management
+ ORB login response
+Message-ID: <20261220084237.GA311788@sakamocchi.jp>
+Mail-Followup-To: Daniel von Mitschke <hello@danielvonmitschke.com>,
+	linux1394@lists.linux.dev, linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+References: <20261218125708.GA218384@sakamocchi.jp>
+ <20261219083029.57895-1-hello@danielvonmitschke.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,278 +128,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-b4-disp-d4e86ca3-v6-4-fdf21043a3b3@proton.me>
-References: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
-In-Reply-To: <20261220-b4-disp-d4e86ca3-v6-0-fdf21043a3b3@proton.me>
-To: Willem de Bruijn <willemb@google.com>, 
- Hidayath Khan <hidayath@linux.ibm.com>, 
- Alexandra Winter <wintera@linux.ibm.com>, 
- "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, 
- Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
- linux-s390@vger.kernel.org, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797755956; l=9549;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=04uejfwkPKg7Vi+epUGJaP/564cbUg6iqcgnWs5DuT4=;
- b=Sybdp8UIlMwaabfD6ul2WcuOONibJWnDk+wOcj86VtiAUEoEyYjo12hd1MfFhqNSEXxpcfgoF
- eSwJyDQEFFoCK1YVvlvG5dPzP4yDYJrnwLH7d5dEqpFJUiDJh64ibbQ
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219083029.57895-1-hello@danielvonmitschke.com>
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Hi,
 
-recvmsg() takes no socket lock, on either transport. Two threads that
-read one socket get its data out of order. A read that finds the peer's
-SHT sets RCV_SHUTDOWN with a plain read-modify-write and can lose the
-SEND_SHUTDOWN of a concurrent shutdown(SHUT_WR). And when another reader
-consumes an skb that a MSG_PEEK read still holds, that read's reference
-is the last one: skb_unref() frees nothing, so the skb and its receive
-memory leak and iucv_sock_destruct() warns. No memory-safety report is
-known from any of them.
+On Sat, Dec 19, 2026 at 09:30:29AM +0100, Daniel von Mitschke wrote:
+> Hi Takashi,
+> 
+> On Fri, Dec 18, 2026 at 09:57:08PM +0900, Takashi Sakamoto wrote:
+> > Applied to for-linus branch.
+> 
+> Thank you. As promised, the v2 test on the Flextight X1 (Raspberry Pi 5,
+> BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel with the same
+> change using kzalloc()), same procedure as for v1:
+> 
+> - insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
+> - three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
+>   short): each time "ORB reply timed out, rcode 0x11" and "failed to
+>   reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
+> - rmmod and insmod again (logout, login): ok, INQUIRY ok
+> 
+> No warnings in the kernel log.
+> 
+> This also answers the open question from my v1 test: the X1 does not
+> answer the reconnect ORB even a few minutes after a power cycle, without
+> any prior activity, so that behaviour is the device's and older than the
+> patch.
+> 
+> I have not tested your core-transaction.c patch; I can build firewire-core
+> with it and run the same procedure if that is useful to you.
+> 
+> Thanks,
+> Daniel
 
-Take lock_sock() in recvmsg(). Wait for data in sk_wait_event(), which
-drops the lock while it sleeps. As __skb_wait_for_more_packets() does,
-end the wait on an skb that the last look at the queue did not see.
-Let sendmsg() wait for send memory without the lock too: over z/VM that
-memory comes back only when the peer reads, which may wait for our own
-reader. That wait is one more point at which shutdown(SHUT_WR) can find
-the memory used up: the writer returns -EPIPE, but no SHT goes out and
-the peer reads no EOF, as on net when shutdown() finds it used up.
-
-Fixes: eac3731bd04c ("[S390]: Add AF_IUCV socket support")
-Suggested-by: Alexandra Winter <wintera@linux.ibm.com>
-Link: https://lore.kernel.org/all/20260724222917.134769-1-hexlabsecurity@proton.me/
-Cc: stable@vger.kernel.org # 6.18.x: aa5ec571b93f: net/iucv: Add lock nesting annotation in iucv_sock_close()
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-v6:
-- the receive wait ends on an skb that its last look at the queue did
-  not see, as __skb_wait_for_more_packets() does, and no longer on a
-  non-empty queue. Hidayath asked for this [4] after the AI review of
-  v5. In v5, a blocking MSG_PEEK read looped in the wait without
-  sleeping until a signal came, when its queue held only a zero-length
-  skb it had already peeked and RCV_SHUTDOWN was lost
-- the commit message says so in one sentence, and is shorter: one
-  remark on the three bugs, one on the reader's wait and the reason for
-  the writer's -EPIPE are now below
-- Hidayath's Tested-by is not carried, since the code changed
-v5: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-4-0bce531e20d0@proton.me/
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-4-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-3-35677b68e697@proton.me/
-AI review of v5 4/10: https://lore.kernel.org/all/sashiko-outbox-250965@kernel.org/
-
-The change was tested on the emulated setup in the cover letter. A
-MSG_PEEK read returns the zero-length skb of the peer's SHT, and a
-second MSG_PEEK read follows with SO_RCVTIMEO 300 ms and RCV_SHUTDOWN
-not set. Over z/VM the bit is lost for real: iucv_callback_shutdown()
-overwrites it in the z/VM race under "Still open" in the cover letter.
-Delays added to recvmsg() and to the callback hold that race open. On
-HiperSockets nothing in the series loses the bit (by inspection), so a
-test kernel does not set it there. On both transports v5 spins until a
-signal ends the call, while net and v6 sleep and return -EAGAIN at the
-timeout. v6 with the old test of a non-empty queue spins again. When
-the first read does set the bit, the second returns 0 at once on every
+Thank you for functional testing. Your fix will be included in the v7.4
 kernel.
 
-The rest of the patch is unchanged from v5, and v5's notes (link above)
-have its tests: two readers on one socket, the MSG_PEEK leak, a reader
-held up by a writer, and shutdown(SHUT_WR) during the writer's wait. v6
-gives v5's result in v5's default, z/VM and opt-in tests (cover letter).
-Hidayath's runs of v5 were HiperSockets only [3]. This patch changes
-code that the z/VM transport shares, and on that transport it has not
-run on hardware.
+By the way, let us recall your comment on the v1 patch:
 
-Moved here from the commit message, both by inspection, not tested
-for v6: all three bugs need only a second thread at the wrong moment. A
-reader asleep in sk_wait_event() keeps no other call on the socket
-waiting, since the wait drops the lock.
+> On a non-coherent platform this is unsafe: &orb->response is not a
+> cache-line exclusive buffer, so the required cache maintenance can
+> corrupt the DMA'd-in response.
 
-The cost to shutdown(SHUT_WR) that the commit message names, and the
-writer's -EPIPE, are by inspection too, not tested for v6:
-iucv_send_ctrl() finds no room for the SHT (cover letter, "Not in v6").
-Since 2/10, nothing clears SEND_SHUTDOWN, so the writer's wait cannot
-miss the bit. v5's notes have a test of the writer's -EPIPE there, on
-v5.
+If the cache-line sharing is the cause of CPU read corruption, the
+following approach may be worth evaluating. Could you test it on your
+hardware instead and report the results?
 
-Not tested for v6: what this patch changes when the peer sends past
-the message limit. recvmsg()'s WARN_ON() and -EFAULT now run under the
-socket lock, and the socket is closed with __iucv_sock_close().
+```
+From 05af2afabefcffbc22783e060080a4ab066d1157 Mon Sep 17 00:00:00 2001
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Date: Sun, 20 Dec 2026 16:42:55 +0900
+Subject: [PATCH] firewire: sbp2: fix cache alignment of management ORB
+ response buffer
 
-The prerequisite on the stable line, aa5ec571b93f, brings in
-__iucv_sock_close(). recvmsg() now calls it, with the lock held, at the
-point where it used to close the socket on a peer that overran its
-window.
+The sbp2_management_orb structure contains buffers used for different
+purposes: DMA_TO_DEVICE, DMA_FROM_DEVICE, and CPU-only accesses. Mixing
+buffers with different DMA directions causes cache coherency issues,
+corrupting CPU reads from the DMA_FROM_DEVICE buffer on non-coherent DMA
+platforms.
 
-[n]: the references of the cover letter.
+As kmalloc() is known to return a pointer to a memory object aligned to
+ARCH_KMALLOC_MINALIGN, an appropriate structure layout can prevent this
+CPU read corruption.
+
+Linux kernel v7.0 and later provides utility macros for this purpose,
+introduced by commit ca085faabb42 ("dma-mapping: add
+__dma_from_device_group_begin()/end()"). These macros align the
+DMA_FOR_DEVICE buffer and the following member to ARCH_DMA_MINALIGN
+boundaries.
+
+Use these macros to prevent cache coherency issues.
+
+Fixes: 9ba136d0fe5a ("firewire: Add SBP-2 protocol driver for storage devices.")
+Reported-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+Closes: https://patch.msgid.link/20261207194510.2318-1-hello@danielvonmitschke.com/
+Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 ---
- net/iucv/af_iucv.c | 101 ++++++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 85 insertions(+), 16 deletions(-)
+ drivers/firewire/sbp2.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index c955ecd0c522..9a98d032e46c 100644
---- a/net/iucv/af_iucv.c
-+++ b/net/iucv/af_iucv.c
-@@ -1039,7 +1039,17 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
- 		}
- 	}
- 	skb = sock_alloc_send_pskb(sk, headroom + linear, len - linear,
--				   noblock, &err, 0);
-+				   1, &err, 0);
-+	if (!skb && err == -EAGAIN && !noblock) {
-+		/* Wait without the socket lock: recvmsg() takes it, and over
-+		 * z/VM the memory comes back only when the peer reads, which
-+		 * may wait for our own reader.
-+		 */
-+		release_sock(sk);
-+		skb = sock_alloc_send_pskb(sk, headroom + linear,
-+					   len - linear, 0, &err, 0);
-+		lock_sock(sk);
-+	}
- 	if (!skb)
- 		goto out;
- 	if (headroom)
-@@ -1266,6 +1276,61 @@ static void iucv_process_message_q(struct sock *sk)
- 	}
- }
- 
-+/**
-+ * iucv_sock_recv_skb() - get the next skb for recvmsg(), waiting for one
-+ * @sk:		the socket, locked by the caller
-+ * @flags:	recvmsg() flags; MSG_PEEK leaves the skb queued and returns
-+ *		it with a reference
-+ * @err:	set when no skb is returned
-+ *
-+ * skb_recv_datagram() would sleep with the socket lock held. This sleeps in
-+ * sk_wait_event(), which drops it.
-+ *
-+ * As in __skb_wait_for_more_packets(), the wait ends on an skb that the
-+ * last look at the queue did not see: a MSG_PEEK read skips a zero-length
-+ * skb that it has peeked, and that skb stays queued.
-+ *
-+ * Context: Process context, socket lock held; sleeps with it released.
-+ * Return: the skb, or NULL with @err set. At RCV_SHUTDOWN the caller
-+ * returns EOF whatever @err is.
-+ */
-+static struct sk_buff *iucv_sock_recv_skb(struct sock *sk, int flags, int *err)
-+{
-+	long timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
-+	struct sk_buff_head *queue = &sk->sk_receive_queue;
-+	DEFINE_WAIT_FUNC(wait, woken_wake_function);
-+	struct sk_buff *skb, *last;
-+	int off;
-+
-+	for (;;) {
-+		off = 0;
-+		skb = __skb_try_recv_datagram(sk, queue, flags | MSG_DONTWAIT,
-+					      &off, err, &last);
-+		if (skb || *err != -EAGAIN)
-+			break;
-+		if (sk->sk_shutdown & RCV_SHUTDOWN)
-+			break;
-+		if (!timeo)
-+			break;
-+		if (sk->sk_state != IUCV_CONNECTED) {
-+			*err = -ENOTCONN;
-+			break;
-+		}
-+		if (signal_pending(current)) {
-+			*err = sock_intr_errno(timeo);
-+			break;
-+		}
-+		add_wait_queue(sk_sleep(sk), &wait);
-+		sk_wait_event(sk, &timeo,
-+			      READ_ONCE(queue->prev) != last ||
-+			      READ_ONCE(sk->sk_err) ||
-+			      (READ_ONCE(sk->sk_shutdown) & RCV_SHUTDOWN) ||
-+			      sk->sk_state != IUCV_CONNECTED, &wait);
-+		remove_wait_queue(sk_sleep(sk), &wait);
-+	}
-+	return skb;
-+}
-+
- static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 			     size_t len, int flags)
- {
-@@ -1277,24 +1342,25 @@ static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 	int err = 0;
- 	u32 offset;
- 
-+	lock_sock(sk);
- 	if ((sk->sk_state == IUCV_DISCONN) &&
- 	    skb_queue_empty(&iucv->backlog_skb_q) &&
- 	    skb_queue_empty(&sk->sk_receive_queue) &&
--	    list_empty(&iucv->message_q.list))
--		return 0;
-+	    list_empty(&iucv->message_q.list)) {
-+		copied = 0;
-+		goto unlock;
-+	}
- 
--	if (flags & (MSG_OOB))
--		return -EOPNOTSUPP;
-+	if (flags & (MSG_OOB)) {
-+		err = -EOPNOTSUPP;
-+		goto err_unlock;
-+	}
- 
--	/* receive/dequeue next skb:
--	 * the function understands MSG_PEEK and, thus, does not dequeue skb
--	 * only refcount is increased.
--	 */
--	skb = skb_recv_datagram(sk, flags, &err);
-+	skb = iucv_sock_recv_skb(sk, flags, &err);
- 	if (!skb) {
- 		if (sk->sk_shutdown & RCV_SHUTDOWN)
--			return 0;
--		return err;
-+			err = 0;
-+		goto err_unlock;
- 	}
- 
- 	offset = IUCV_SKB_CB(skb)->offset;
-@@ -1343,8 +1409,9 @@ static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 			atomic_inc(&iucv->msg_recv);
- 			if (atomic_read(&iucv->msg_recv) > iucv->msglimit) {
- 				WARN_ON(1);
--				iucv_sock_close(sk);
--				return -EFAULT;
-+				__iucv_sock_close(sk);
-+				err = -EFAULT;
-+				goto err_unlock;
- 			}
- 		}
- 
-@@ -1386,7 +1453,8 @@ static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 		copied = rlen;
- 	if (flags & MSG_PEEK)
- 		skb_unref(skb);
--
-+unlock:
-+	release_sock(sk);
- 	return copied;
- 
- err_out:
-@@ -1394,7 +1462,8 @@ static int iucv_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 		skb_queue_head(&sk->sk_receive_queue, skb);
- 	else
- 		skb_unref(skb);
--
-+err_unlock:
-+	release_sock(sk);
- 	return err;
- }
- 
+diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+index 31ee94ecb892..4badabe0d95a 100644
+--- a/drivers/firewire/sbp2.c
++++ b/drivers/firewire/sbp2.c
+@@ -281,7 +281,9 @@ struct sbp2_management_orb {
+ 		__be32 length;
+ 		struct sbp2_pointer status_fifo;
+ 	} request;
++	__dma_from_device_group_begin();
+ 	__be32 response[4];
++	__dma_from_device_group_end();
+ 	dma_addr_t response_bus;
+ 	struct completion done;
+ 	struct sbp2_status status;
 
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.56.1
+2.55.0
+```
 
 
+Thanks
+
+Takashi Sakamoto
