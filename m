@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728028;
-	b=ORg0lqs1oK6kwV0DJlwUGrcUJ7n6ibY4+q5hu7dLoWeRFZKTNc+HwQXarqyx4Snf4bZj
-	 7r51t3Eay5/dFcqlSsEsmfOJxuBkwnlOyKvUEMaYjpEImqNmApVgtsh6eUUnHrHsrXxLv
-	 71Au/nQhRN7DEJLe7XH+caPZSSFnqge0H2lW92Xr8phv7Jn+yAIzOsx4qlEaxXA59IJGu
-	 h2rKW8nxhzC3ca+dMUzyeXX207PpNmIZKapsm/ot84vj5Tn/JDUJs3Kf3Q6A7yiMO7tYs
-	 8JsJ02nAaUvCvEuqbesqwU9s7g9PxwyuZGPNMTdDSoiQnDwQM/1jsgMzaMhwAe4GT2g==
+	t=1797728031;
+	b=ptBvrK8MeVeYN391uKUzEidDMAuFQWPun1A7DQnU/XkHm2rjHIC9Uo9S1JZ829JFIN+k
+	 nfs2iDh1fEwKQBxBKljCM+flTXo2/pvfYGFEMCgnuVCVfA9eVoyHQtSX5oJYqt2SfYL1+
+	 1jea8G0tO/4Rd0M1kHpjGPlKdorKn/o1Ev2d6/BD8FLrW20UlBJADFagGS5bHQpW98H/N
+	 r7jbesh5wgeP+mgt8KnTgIfG5I37c6tjoZJ9K+DJo5mxOL7ON+Wy/WWUIdUFPMZaD1AZg
+	 fvbHXOpmQM2rj8Gc+FeNjsz/jngI4TWhV+BtLnf18bx4QEyR7Kqgum8UO62VgFJCbnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728031;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5K9PyslZPkab5+Va03Fwb2wcY/Kq1ye02VrVhz82oEw=;
-	b=nBdEeUtA0+5E8zfl35hgpMqvw0ySCKsST2XNNncGvfYi0jbbKvdJpy/MuOTOsRTgxP1I
-	 +uLyUcHig6uJanFyJKL5IUO7XgjjOtCnf0Dvvc3mWwYh6YcYaE5uripkq8xnnZSz9i9r6
-	 6DBPu81OI5aLJmgQF0vt1PW1PhSC8sfOPQXGh9QplpmdyqxUSZxXPdxoTFsvtkLW3gx8/
-	 u1yqmXhO5/dYLf99M4ADUu5FTqgV4PQSM7iTncgIZaAwwJdk4poJ5jgRm+BlwuWJ5j2Sv
-	 8F5ZEllAC0U9zYl74tjH3d2JBjZc2FavHzE1uc1hHdkF2Hu3zIMHFzeIhbh0GEWKYrA==
+	bh=DwyQF6L7P6Mxd7Exy5wsJUByXFGpUMm9KIShKbEKpms=;
+	b=wi5N7KtyoIziVTGDskA/4Ch+Z5H6e871e+InS+Jr7lZgOcY5WzkX6Pf+TP3k0tjJUQHD
+	 7alcKuCfcvuRvEwls22hLUbHXJjLOUkD28sNbMysgrKAH10Ip9nWelJM1XZXtAQQIFBQ9
+	 X9kui/xiUBni+PLzMqn7X0mW53Z6Vn4UEgaigwPk1zrOD5IyqWecO3vI9Kkw9qxzX3rbT
+	 e8j1DF513XklN4oDJMHHyikvp0HXHDp96HyIHRtkMrj6xdV0UtUAO8cO2m13AyZGmt3rX
+	 9mbqWpZWe/qOnc+vOdu0mMoOz+r8lr/ABJsGEFTm1CfPOCE0o26TbnOsnmwRc7u3URA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ldSpKM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhKXjjeM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DEE606A33F;
-	Sun, 20 Dec 2026 00:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67670606A68C;
+	Sun, 20 Dec 2026 00:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ldSpKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01631F000DC;
-	Sun, 20 Dec 2026 00:53:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhKXjjeM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7DA1F000E7;
+	Sun, 20 Dec 2026 00:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728028;
-	bh=5K9PyslZPkab5+Va03Fwb2wcY/Kq1ye02VrVhz82oEw=;
+	s=k20260515; t=1797728031;
+	bh=DwyQF6L7P6Mxd7Exy5wsJUByXFGpUMm9KIShKbEKpms=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B7ldSpKM3QUIDwwEHmMQrLJC/NipAJ6Yta51bfPKNlAVg0kbC85StX1L6c3pYu2EN
-	 BRTvWYSzHu3Py848xSfknllGgaU7m1QRqg5Iwbv4pafMiXzyPi9nsDOYL1zY9AH9OI
-	 8gaQWshb+S4MySXIng1X00bAi5fD1fxMUdI3bK4Dewae+osoVCob/zFQLJEdJu1rHp
-	 IdQeaavZThEi6D/w0CMwbapHAEDhKB85naIihTn6t6zHeunthE6dQ4nPCjXOs2P+2k
-	 Z3EiUMA998eQ0ShAlSGrLILsMzH/7iWPUlB4yzZDsxuNomtE5B6Lmx8BjQrtxBy5Yc
-	 +WNpLnGuGRD0w==
-Subject: Re: [PATCH net-next v2 3/6] netxen_nic: inline P3 MMIO doorbell and
- status register accesses
+	b=RhKXjjeM3PRv8dc25v6FUUIMN9Wwy7x9NpgKfOmlrCnn8GXOQfxifoju1brObMV56
+	 QkmiH+a6VGrM3cWctBW7eD/7JEDjV4uv+8jmgw+PI14qJZNasSzRjmsyxoWgPI9vAq
+	 eeLrT3vL4JIwBQJ6g420IPIQbufHxjjUNzSN2Bkgm2LIAsX352igD3ywE0zi6WSzR2
+	 JVCGCmpCtvhuanmwj0UXREClS5dDa5oROG8ZAjm4N4jbslS8q/yLLe0dBUWS4EoGnV
+	 DJvwrHf7WVOCGLsYxUprPJxW2vn9n3T6WWwASBKtoLxu7vy502Xqf4op2zilj55zaX
+	 4zl2bB78pnQCQ==
+Subject: Re: [PATCH net-next v2 5/6] netxen_nic: fuse TX DMA mapping and
+ descriptor fill into a single pass
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Sun, 20 Dec 2026 00:53:47 +0000
-Message-ID: <179772802746.3147.12449294642000560935@kernel.org>
-In-Reply-To: <20261218032916.44339-4-GermanAizek@yandex.ru>
-References: <20261218032916.44339-4-GermanAizek@yandex.ru>
+Date: Sun, 20 Dec 2026 00:53:50 +0000
+Message-ID: <179772803011.3147.13948400558706759008@kernel.org>
+In-Reply-To: <20261218032916.44339-6-GermanAizek@yandex.ru>
+References: <20261218032916.44339-6-GermanAizek@yandex.ru>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,57 +71,71 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The benchmark in the commit message of "netxen_nic: inline P3
-  MMIO doorbell and status register accesses" does not support the…
-- [Low] The commit author email and the Signed-off-by email do not match.
+- [Low] The commit message presents benchmark numbers as the effect of
+  this patch: average ping drops 0.553 -> 0.396 ms (about 28%), TX4…
+- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
+  but the only Signed-off-by trailer is 'Herman Semenoff…
 
 --
 
-netxen_nic: inline P3 MMIO doorbell and status register accesses
+netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
 
-This commit turns the NXRDIO() and NXWRIO() macros in netxen_nic.h into
-static inline helpers. On P3 adapters the helpers call readl() and
-writel() directly instead of going through the adapter->io_read and
-adapter->io_write function pointers. P2 adapters keep the indirect path.
+This patch merges the DMA mapping loop from netxen_map_tx_skb() into the
+descriptor fill loop in netxen_nic_xmit_frame(). It also makes
+cmd_buf->skb != NULL the only marker of live TX DMA mappings. With that,
+netxen_release_tx_buffers() unmaps only when cmd_buf->skb is set, and
+netxen_process_cmd_ring() no longer zeroes frag->dma on completion.
 
 > Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (6s):
->   Before (Patch 2): PING avg 0.426 ms, RX1 620, RX4 613 Mbps
->   After  (Patch 3): PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
+> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS) at 192.168.5.1 (8s):
+>   Before: ping min/avg 0.334/0.553 ms, TX4 896 Mbps, RX4 639 Mbps
+>   After:  ping min/avg 0.277/0.396 ms, TX4 906 Mbps, RX4 647 Mbps
 
 [Severity: Low]
-Do these numbers show what this change gains? The two lines report
-different metrics. The before run has RX1 and RX4, and the after run has
-only TX4, so neither throughput direction has a before/after pair.
+Do these numbers show an effect of this patch?
 
-Average ping is the only figure on both lines. A 0.015 ms difference from
-one 6 second run could easily be noise.
+The only hot path change is the loop fusion in netxen_nic_xmit_frame().
+The dma_map_single() and skb_frag_dma_map() calls, the descriptor writes
+and the netxen_nic_update_cmd_producer() doorbell write are the same before
+and after.
 
-The most recent TX4 figure earlier in the series is 954 Mbps. It comes
-from "netxen_nic: use RX-only NAPI poll for secondary MSI-X rings" and is
-carried forward as "Before (Patch 1)" in "netxen_nic: allocate ring
-structures and buffer arrays on device NUMA node". If those runs are
-comparable, 935 Mbps here is a small drop.
+The other changes are in netxen_process_cmd_ring(), which no longer does
+the frag->dma = 0ULL stores, and in netxen_release_tx_buffers(), which now
+checks cmd_buf->skb before unmapping.
 
-Could the message give before/after numbers for the same metrics, or
-leave the figures out?
+Can those changes cut the average RTT by about 0.157 ms (0.553 -> 0.396
+ms)?
 
-The "Patch 2" and "Patch 3" labels refer to positions in the series. They
-won't mean anything once the commit is in git history.
+The next patch in the series, "netxen_nic: batch RX free-list removal under
+rds_ring lock", starts from a tree that already contains this patch. Its
+baseline is:
 
-The code change itself matches the description, since
-netxen_setup_hwops() installs netxen_nic_io_read_2M() and
-netxen_nic_io_write_2M() for non-P2 parts.
+  Before: ping min/avg 0.408/0.513 ms, TX4 909 Mbps, RX4 664 Mbps
+
+That is about 0.12 ms slower than the "After" ping reported here for the
+same code. So the noise between runs is about as large as the gain claimed
+here. The data also comes from a single 8 second run, with no repeat count
+or variance, and TX4/RX4 are not defined.
+
+Could the commit message describe this as a simplification instead? The
+other option is to back the numbers with repeated runs and variance, or
+with a cycle level measurement of the xmit path.
 
 > Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
 [Severity: Low]
-The author address (germanaizek0@gmail.com) doesn't match the
-Signed-off-by address (GermanAizek@yandex.ru). checkpatch.pl reports this
-as FROM_SIGN_OFF_MISMATCH.
+This isn't a bug, but the author address and the sign-off address don't
+match:
 
-Could the two addresses be made to match, or a From: line added? The
-other patches in this series have the same mismatch.
+  Author: Herman Semenoff <germanaizek0@gmail.com>
+  Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+
+checkpatch.pl warns about this From:/Signed-off-by: email address
+mismatch. If the patch is applied as is, the recorded author address has
+no sign-off. All six patches in the series have the same mismatch.
+
+Could the git author be set to the yandex address, or a Signed-off-by be
+added for the gmail address?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218032916.44339-1-GermanAizek%40yandex.ru
