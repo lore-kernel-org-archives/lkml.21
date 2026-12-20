@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792686;
-	b=m9LEMXfELXQJ+fZe3IykdZ4Law5o4AASJuBie8tR1Eh4NDZwP6ykoXDRA+E1Pa81PZNb
-	 3JSjnQC9QFKEvRrLoNhHVYd6bDiV6+kd2Jy1d/PBBlwp/tBAIcHJfLQ+crNbdb/qauX8v
-	 1tjMxSx2LhMg6LGK4ch9CU6lgLWXpvVky+WQ5XLzooQZlkleCRgFSRONm8RFPZhGtze8y
-	 hii0Izz7sPY6FSX03p7SaGWfhmFkeiCQbP8y3IbiY9/Tpk9TSdwzfQgh9vLbb+xpYMiMc
-	 3fH6vVD3O5245pTst7k90XpcQ70bXGtEOZZj02HvlhhzkdrtzkeRnid7ZzSbFPv0jLw==
+	t=1797792851;
+	b=KJmoPPnQCWXsk8XUPt3OurqTuMnhXgNw+Rzbjg4NO2DCADnUQ2z7RryxvHdOyOEN7CC+
+	 0/tRk6MkcJTQrGkCvJ/dF9fFTJN27TmxY0EEAQOUxvlOAnkojVDFy7DTB4wJP01SLKfT7
+	 if1ZsBna6N+qbFBIpRdvyVJNHTnynAHr43mKoiYDgsNjMUXUiPVSnQGoVuWtYv1b+8VpU
+	 5dH8jNuLhNZ2K3cEZ5XiaM/3nK+3KPJyyjA2GAciCCBYAdruaUtRYriIHDilreX42eMzh
+	 0c2FGASGHisnaMpR853ncLMGbYdETTvo0aEDx6YBYFcqlYqLdX++/Zm2z/s+qI5p1tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792686;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
-	b=KcYZV4tMQG6kt5O8TaiJsOk1z2pjzqpSxYSN0iW5lXmmgcHeZsp23BeRl6Nx4RAVzt7d
-	 nk7Mi7/38jqkjh8xN20y7Wd5GxQlztnqI2QGLxV/Sq69w3PaBfPc+NL1GGFhQRKGlMLlU
-	 ci7GUy2VdUnhZyXdKXVdD5zA2US+1DMC/O9c7/3RpYaZK9WR8n85Mzireco/iqzRbHxo+
-	 eXaGHUHkLu1L6AhOn8ralEJ/hFIeoCgtq/zUuYhRHilLRGdPBtXkZlnnjEenxdkYc7JBp
-	 2iQazeeE1n3rvjYCvMJkqdJuew2Kh1Jg88ffyS9xDf7gJ9K6cH1t4HU2GzqCrJ7UHAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BQHm5HxHehWUxZg2Z5Rssj1uQBslLI+Qr+iV7rYGSO8=;
+	b=C390LeCH8+Lp62Aj7FvgSzsog9IygdyLGNW6Gy30qYcjbkkW2ZInWAKjBmLYGwH/icyD
+	 foOyAHJe4lEtXTus9vX/JlmVmSkRP5kHXV+9X+naH7sJN5sjbRPpKX/Uv8huXGockQerC
+	 UsclxprduFg4f75SjZJ0/hRVc5CFYwMXgaujXFYFIKnKM0TuiwlSBq+aecFDoSRXQIAV3
+	 M2QBHYAJkaQtuuIXQHA10TJyAykfng41iMPZkyEuWUU1fOZ23mN0GrRrBta2coTlw8VXK
+	 vDwHJtg58n+2vnleDTEC4cWpkEhP+LPaS6I8aOsLuvFFesG/qBKnNlDQrTrlHIgIUYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="sfx/jd6v";
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H7O/+24o";
+	arc=none smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FA3606A31A;
-	Sun, 20 Dec 2026 18:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC36F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC36F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sfx/jd6v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797792683; x=1798051883;
-	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=sfx/jd6vAwDvsKNVtGqas21LMk4R0qlqer8o2Lo1ioQhOPPenH1JCHztjTf5ZMy3q
-	 UJt7YowLhLC98Hmq5krxp2wkcVprEBX93ciRdJi5MIk4YHMZtB9tDoWtm4RHV69dDf
-	 gH9lEGEXaYQiDwK8Tm0HFzew6+p5fWqsdI5SCTOv0VMRCttMhI9axYaH+sWXsB+fV/
-	 VYzPufh5dHMXDo2U/sxIUSSn7cjPCH7yRAkLvZ0zbB/UqVVwJEvO/bWdJVSt08ylqk
-	 ze9PsCbNeE2N1s54w4JrHuVaGhT06PO06WM1DHTuI22XcFwpP82PYZjOk4ssTEB8rx
-	 Rqh2uwJdA2VHQ==
-Date: Sun, 20 Dec 2026 18:51:13 +0000
-To: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-From: Gary Dotzler <geldot@protonmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>, =?utf-8?Q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, =?utf-8?Q?Tom=C3=A1=C5=A1_Hnyk?= <tomashnyk@gmail.com>, Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio endpoints
-Message-ID: <-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com>
-In-Reply-To: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com> <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-Feedback-ID: 219410145:user:proton
-X-Pm-Message-ID: 81b63b7af2e7c5c5c5f911b19a09acf58f92a30f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H7O/+24o
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-490d838b425so2126491fac.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:54:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797792850; x=1798397650; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BQHm5HxHehWUxZg2Z5Rssj1uQBslLI+Qr+iV7rYGSO8=;
+        b=H7O/+24ojHXlFCcvP4YJSGU+Mj3xIzdeovwoIVmpDJcIhjlWIOv0l9JFF6qWHfwlo5
+         pztqEgfkLom3Yb55g7p72gOd4q6OerM2I1xSXYsw84ANjA/1A7tExGdlbKl/Eu9RInnZ
+         JJ4fmfe0XsUK9SYzNqsgS9UMX9bkT10gN60jLdQAmcCybuOIzE1VoquBzCVV3KSVxHyg
+         h6q4eVtbnj/fUjNXALdG9NUwBjkWeDCxmKSxrGoyKd19vtOMfsu6k8Bq+3Slc66mFI6C
+         sknxK2zRabyK7oUkhcDijjnc4+K5qQHpwM0G0H7rucLnCbkKW5I6NGXD3H0znfJw0yJA
+         DC7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797792850; x=1798397650;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BQHm5HxHehWUxZg2Z5Rssj1uQBslLI+Qr+iV7rYGSO8=;
+        b=tQniO/GONZsR1pOkJt0i2RA7j4rpbsSlL/J86vXb7VyC0812Hy5tvSGjFjeJnmuT03
+         vW3INwlJoU18MSInSLJxdbTTtsv5Cw5ibJvSZgU1a1qq87FsFKnFn3OwU0eR5GvZ0s8X
+         1w0KmsFQHMsFo3C2KaxOgmnqkUeREelP4tDwUySW0Envs82/Fp4IXL2mptvLtpdT40xN
+         8pXVcxjXVdODja/9uN62ah5+PBAFU+KJX7dz6MujaXQp/KgkCYNbZ9YSx2YO6f/gUwmU
+         8O8eBvQXlY2zWKyoCsQkZA2fj2DB9h3YRPLZt0DLDDxLfD1L5fDECBesidPvYBLyAlQA
+         TJfw==
+X-Forwarded-Encrypted: i=1; AL+hErH3pVZwOzIjBDwjHYJ7w1WFDB3+nOkI0PL9mxxZXhsW7qOgYoyUnnEwspygSF5U9NU3cuSsogPSpFSldHk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7f8cJ3caK2l8S7gn0edsH3qjQgL60X/6TbjNyai3dOEFuuzjt
+	j9CGNhbOZi2Viu3xuc9ktVoTi0F/Cjja7EkcGWJ3XYqaSitwG7Q/gShn
+X-Gm-Gg: AZFdTZflsfgZSYzPkUJAfqYXgFVlYPmWRc2oxEscqYGRXbjaRJbusPt7mN5ix0cVXqX
+	4JpsIufz6BkT6fVuMDIz43R4uvO4H52iCjx+Qz+G9ffaWYcplCLqaxR3oQUBmGXshb3+J9Efz3P
+	4s0s9lgNmAb1x+GAWCaFJk8JSelxWGWCH3ki1aEU1I2PfsEwSr/mFhK1bodM5NcHyRSsq0VkEBO
+	SHeYv+ksXIIQzy5xN3zgdLNBYnEJ/ptZV1KKNZJdWI1+H1eDqqOJ0QPGGm8mDHL6UjVbgcEM2rw
+	LT8gNh+jTeux3u1PZwWTjzBT8hCIQFIdWiTkoSmPf2K3YWhJIFarqZC1puUlWEJaWobR/rIbAz1
+	9rPxst+578VW+3g3hPrv8GN//eylUIYX9+QtBJ45cEXqoUAonN7hOAqimRh3QqEjI+hWOnlqWn0
+	6F8D/uHnBE+FEO087pYci0/p8Gbjkk9XDGfXSaNrjfoF8+uwqgTqpOHGeFLvDGEXmQf5eQL55ZY
+	VunZjTy7zMXYP+z0j0aq8dVidA1wZPfcrRTPNtEv817DCHLMBzXjit3GZGIOrbRFmndHniMJ3rN
+	yOk43fyMJc6fVG/c/lmjo05X60lXikwOIECK3MvB3SWfxCdWxwbZkywPRehd897W9f0wGq2BSmr
+	ZimBiAwk3jhB/yS9aW29GJglichByzV+lfobTM6s=
+X-Received: by 2002:a05:6871:c017:b0:494:116a:b0f1 with SMTP id 586e51a60fabf-5126c7effdamr3861822fac.21.1797792849739;
+        Sun, 20 Dec 2026 10:54:09 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120a18a2dcsm4641972fac.9.2026.12.20.10.54.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 10:54:09 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Satish Kharat <satishkh@cisco.com>,
+	Sesidhar Baddela <sebaddel@cisco.com>,
+	Karan Tilak Kumar <kartilak@cisco.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Arulprabhu Ponnusamy <arulponn@cisco.com>,
+	Gian Carlo Boffa <gcboffa@cisco.com>,
+	Arun Easi <aeasi@cisco.com>,
+	Hannes Reinecke <hare@suse.de>,
+	Lee Duncan <lduncan@suse.com>
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: fnic: Fix error unwind order in fnic_init_module()
+Date: Sun, 20 Dec 2026 18:53:59 +0000
+Message-ID: <20261220185359.3912264-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,87 +104,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thursday, 17 December 2026 at 16:03, Kai Vehmanen <kai.vehmanen@linux.in=
-tel.com> wrote:
->=20
-> > Pipewire added support for "Port_ID" in merge request:
-> > https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
->=20
-> a friendly ping on this series. Patches 1-2 have reviews from=20
-> sound and xe/i915 maintainers. No comments from other GPU drivers.
->=20
-> Is the common bit ok for drm-misc?
->=20
-> To clarify the merge path: would drm-misc maintainers be okay with acking=
-=20
-> patch 1 so the whole series can go through drm-intel-next (or should I=20
-> split patch 1 out for drm-misc-next)?
->=20
+fnic_init_module() creates fdls_frame_recv_cache, fnic_event_queue,
+fnic_fip_queue, fnic_cmpl_queue and reset_fnic_work_queue in that
+order, but its error labels release them in a different order, so most
+failures release the wrong objects:
 
-Hi Kai,
+ - recv cache creation fails: destroy_workqueue() is called on the not
+   yet allocated fnic_event_queue, a NULL pointer dereference.
+ - event queue creation fails: fdls_frame_recv_cache is leaked.
+ - FIP or completion queue creation fails: with the default
+   pc_rscn_handling_feature_flag, destroy_workqueue() is called on the
+   not yet allocated reset_fnic_work_queue, a NULL pointer dereference.
+ - reset queue creation fails: fnic_fip_queue and fnic_cmpl_queue are
+   leaked.
 
-I've been running your patchset successfully on a Minisforum AI X1 Pro (Ryz=
-en AI 9 HX 370, Radeon 890M) under Fedora 45.
+Reorder the labels so that each one releases exactly the objects that
+were created before the failing step, in reverse order of creation.
 
-This is a single-iGPU multiseat multiuser setup. Users in other rooms now e=
-ach have their HDMI and DP audio routed to their respective seats via their=
- display cables, which allowed us to decommission ageing workstations with =
-a cheap mini PC (in conjunction with the DRM lease device-node RFC series).
+This was found with an experimental script that looks for error gotos
+whose cleanup chain releases something the function has not acquired
+yet. We wrote it for a research project that turns review feedback on
+earlier kernel patches into search rules. The hit was then checked by an
+AI code review agent, and I confirmed it by reading the code.
 
-Please feel free to fold this into your series. Codex/GPT-6.3-Astra helped =
-with the initial patch.
+The path needs no adapter, so I tested it in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c by loading fnic.ko with the N-th allocation
+of finit_module() made to fail (fail-nth), for N = 1, 2, ... Without
+this patch, the first load in which the recv cache cannot be created
+(N=389 in this run) ends in:
 
+  fnic fdls frame recv cach create failed
+  BUG: kernel NULL pointer dereference, address: 0000000000000128
+  RIP: 0010:destroy_workqueue+0xd/0x350
+  Call Trace:
+   fnic_init_module+0x46d/0xff0 [fnic]
+   do_one_initcall+0x67/0x2d0
+   do_init_module+0x5b/0x230
 
--- >8 --
-From: Gary Dotzler <geldot@protonmail.com>
-Subject: [PATCH] drm/amd/display: Populate ELD Port_ID for HDA
+With this patch, all 507 runs up to the first load that no longer
+reaches its fault complete without a crash. 258 of the loads fail, among
+them 8 at the recv cache, 27 at the event queue, 14 at the FIP queue, 14
+at the completion queue and 14 at the reset queue, and none of them
+leaves a slab cache or a workqueue thread of the driver behind. Not
+tested with an adapter.
 
-Populate ELD Port_ID to allow userspace to associate audio endpoints
-with their DRM connectors. Handle partial reads without modifying the
-cached ELD.
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
 
-Signed-off-by: Gary Dotzler <geldot@protonmail.com>
+Fixes: 8d26bfcf1d2e ("scsi: fnic: Add support to handle port channel RSCN")
+Fixes: 0e07baae55bc ("scsi: fnic: Use mempool for receive frames")
+Fixes: 5efdd5cf9281 ("scsi: fnic: Add the NVMe/FC transport path")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c | 14 ++++++++++++-=
--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/scsi/fnic/fnic_main.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-index 199f339839b2..c495b8182c49 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-@@ -47,7 +47,7 @@ static int amdgpu_dm_audio_component_get_eld(struct devic=
-e *kdev, int port,
- =09struct drm_connector *connector;
- =09struct drm_connector_list_iter conn_iter;
- =09struct amdgpu_dm_connector *aconnector;
--=09int ret =3D 0;
-+=09int len, ret =3D 0;
-=20
- =09*enabled =3D false;
-=20
-@@ -66,7 +66,17 @@ static int amdgpu_dm_audio_component_get_eld(struct devi=
-ce *kdev, int port,
- =09=09*enabled =3D true;
- =09=09mutex_lock(&connector->eld_mutex);
- =09=09ret =3D drm_eld_size(connector->eld);
--=09=09memcpy(buf, connector->eld, min(max_bytes, ret));
-+=09=09len =3D min(max_bytes, ret);
-+=09=09memcpy(buf, connector->eld, len);
-+=09=09if (ret >=3D DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN &&
-+=09=09    len > DRM_ELD_PORT_ID) {
-+=09=09=09u8 eld[DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN];
-+
-+=09=09=09/* A short read may end in the middle of Port_ID. */
-+=09=09=09drm_eld_set_port_id(eld, connector);
-+=09=09=09memcpy(buf + DRM_ELD_PORT_ID, eld + DRM_ELD_PORT_ID,
-+=09=09=09       min(len - DRM_ELD_PORT_ID, DRM_ELD_PORT_ID_LEN));
-+=09=09}
- =09=09mutex_unlock(&connector->eld_mutex);
-=20
- =09=09break;
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test program used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+While testing I noticed that fnic_cleanup_module() does not destroy
+fdls_frame_elem_cache and fdls_frame_recv_cache, so every load and
+unload of the module leaves these two caches behind. This patch does
+not change that; I can send a separate patch for it.
+
+diff --git a/drivers/scsi/fnic/fnic_main.c b/drivers/scsi/fnic/fnic_main.c
+index a19c0b0d812d..44a3978d2d20 100644
+--- a/drivers/scsi/fnic/fnic_main.c
++++ b/drivers/scsi/fnic/fnic_main.c
+@@ -1521,17 +1521,17 @@ static int __init fnic_init_module(void)
+ err_pci_register:
+ 	fc_release_transport(fnic_fc_transport);
+ err_fc_transport:
++	if (pc_rscn_handling_feature_flag == PC_RSCN_HANDLING_FEATURE_ON)
++		destroy_workqueue(reset_fnic_work_queue);
++err_create_reset_fnic_workq:
+ 	destroy_workqueue(fnic_cmpl_queue);
+ err_create_cmpl_workq:
+ 	destroy_workqueue(fnic_fip_queue);
+ err_create_fip_workq:
+-	if (pc_rscn_handling_feature_flag == PC_RSCN_HANDLING_FEATURE_ON)
+-		destroy_workqueue(reset_fnic_work_queue);
+-err_create_reset_fnic_workq:
+-	kmem_cache_destroy(fdls_frame_recv_cache);
+-err_create_fdls_frame_recv_cache:
+ 	destroy_workqueue(fnic_event_queue);
+ err_create_fnic_workq:
++	kmem_cache_destroy(fdls_frame_recv_cache);
++err_create_fdls_frame_recv_cache:
+ 	kmem_cache_destroy(fdls_frame_elem_cache);
+ err_create_fdls_frame_cache_elem:
+ 	kmem_cache_destroy(fdls_frame_cache);
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
 
