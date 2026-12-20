@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797742116;
-	b=niRALb73EHM3d7S7lNh0EmHVerbGxSd9tKMx1xapCQjhMriD6D0YduVs+rUd6in9mzz1
-	 /J/WV8/kh2x0CqJEZR7An+Tlw3R3Ryy3m2rx66NLoWZ0uwIsz+95UTKNo76X9+yPDGuaY
-	 7Ack0ikJ514NKNXkk3Egdp9HoN2PPMh9r4CyAbqv7wSRYlOgXTjdVlvtsP7hn5/VDzeDG
-	 qYUpv+iuQUiB+KWY98W1sR2C3esGbMUtLmdP4Uj9hgIKKW2AEBwyejGeQ3PvzA3PKtzXG
-	 iVpjhDCEPB7jrzHKb5hZVt7/4zUhit1MNLea5oWhx9qusq74AsLJVoXvPslGnR9GKQw==
+	t=1797742241;
+	b=ppTRotZ3LOWK96idiZNwEzqmwk2ZKKBP4uZ0q80cm09e3RmbBWnJLqCFbXqQw9yFzg2e
+	 HQIe63CCVZ6ZI5Z58Zf1rFMqp+O2B/qjC3dI/BI8tBBN0q5CiAmPLlThc1kac7QmAC/qm
+	 T9LCJf9pCk7MgpW72MRyR3mlJysM9xSU2MXzB9GUG7P2hzsoUa429Qvasnv6EPQ1xU9Ru
+	 Jg8GICK2hss8WM36KrTQHeg0YHKtkHshb22g5YMimHrTV3i/GVhfmboiQtA9yygee5Tt5
+	 Q+zqU4YHSPKiWnosjphvKf+gDYLW7m4MA2U4wtjS2FQDnHO87mFlC/Wb4fD/98d0Alw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797742116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742241;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-	b=lXhzsREqsv89uWJXVNoY6TH0bMayKmvL2bgpTnsn1+yE0AllL27qyWfQPvd1EvXj4x/g
-	 X9/OLH+EXDgPVnerZEsoLl50HKJ//BIWSpmif75qwxooLUnnXa5oIRmAn+8mBrhBEXiyQ
-	 uB6pGiIuO1wiNvjYywmoBY3dxIQpnIUl+opiexNiPSAXnpDTxzTcw7WTLYwVbeh/Ifnw/
-	 lev++80fA4vjhaU6kzw4v5IR3uNi/n9I2eQcMbYHTAXqFo+X14GOG6rI0az+mYLw/FGVH
-	 wDimUSq+oH4wDg7pm98RJGms2ak8XFjibeHL2f62LIP+RDgiFtzjGs7T+6zJcEdx0Pg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sPJgnHNdVG9Up6/efCheUnIbGX+e7ACNVljMVEIsNLo=;
+	b=nuGrTsDHPhWr5XsPgR1kGLVmBd5u8Q1KBaiJ8xgWu9PyuuFUyCbmLb0GJnRlNuWZ8AWg
+	 Z8DoX638LXuiVVQBUObTLOXd4JauviEtPdVhQNW/xLPuH/tH15kISig0eO/QA7XuobVWK
+	 PYvvDyL0WJYAsQttsmOJX8PMK6AX9S66siXP7xognPsm0OFIV7dlH3UbLYQ2K1XWmqQ68
+	 6Une027HJ4DhPucJY5yPNmvTQfi9jWVBx5pkA31qh/tGn/klpn+kR8BBR5vWKiy3G2Ni/
+	 lsAN+E9Z+KaBlYctxAkxyJzUvYrQMHxj89CbuNc+co6ar2PjEGfTdPIlO784s9ENmJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IOURroa/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6sQ4hUS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5252C606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5252C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FF2606A333
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 04:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FF2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOURroa/
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab5b0184aso197604eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:48:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797742114; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6sQ4hUS
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67da62357acso2924290d50.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:50:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797742239; cv=none;
         d=google.com; s=arc-20260327;
-        b=r7Tjjbz6tAws2EdWI7e1QSjNNxeVd4WD2L2YTlcE8W4TaswmQMNsPbRBmc23gTTu0J
-         XyINP+zQz8jNKWJ6ygsr5T8rl3C6TdrSrv2lgXx/h5Vg1+W/f8fPzQ0Da+JP+SnyDP6w
-         eXw0bgalk7fPnv7IY3S5Yqoxbo4vDnMXonWq38pmDnjgJGudKvkwYTYY9DOrk9WbkPA5
-         P2BUVJoi0E+DC2OzMk+j/peObfcbsHctPtuIVKyUY8x3fNhVZ1mSB7v9HmfsAt1rALls
-         RChOImUeXNdDPEYDYNa9dghwvpCIlA6NyVqR+wdu/hQAEZMGp6vuyqnWngcny++r0Fp9
-         m0uQ==
+        b=hVdTloz2/EGGaX8J8lnwApI16xSIHDpTL+bpX4Q4G6BuIrBAw1JKlR37vd1YXfFgxH
+         BObhMeI11LrmEKC/1HoRpK5ookXWtVPYBKi86PJGeniqMVjirWWiblIa+QMqh6HptpWN
+         MKNvgY3IbEjd7OmHZzCzblzCJMgie5phQA+TPfS7MEvemdkMLdAPTSMDRX0c7dSNxv/W
+         oEiQ6qU/AjeG7qJL7JgVFCro4Jw961xt5jDXHSpxaQDglvNry8ZI51tS0gCo5Xt+WiFL
+         1YDvmepagAetlZ2xMM8VRsmZJDbMv6eExkK1r7rkxy8O1seR0Jj5+qeLlBEiVkWjiBGw
+         W7pQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-        fh=n70hygrf/urLpkA2hzw6AuwpGRebCeZUTt1Sd6h7Psw=;
-        b=gCadEB8ssP5+0XwnCyMc7q07eWQrQLtrs5A0yXR63ryqW0K+EoxBHMa2yiMFZ17o/s
-         /ZjaYubaYbbuyiI2DofK3A3P7u/vYWp5lndAKPudhQO7/JxSn38D7oupLAR+kLIULFM+
-         vfrSMitR84ZsMsBsXEZC/n4ub7+C4defT8BAeCeWloRqL3suKNDmpciF+ccLRakiSaGU
-         sFxaPYLYrpRpj6EfSHnrieDQE48xSfVl3o+tFhHyaZ8z20oLdBiPcRAQHnEfOoL4noNk
-         JMAPC9O9KC3A9RPLvzdXBFKTkBc9RJBNoXHwfTuYnYoVLbhAyRc6D1yvKGykhR8agD2m
-         IzGg==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sPJgnHNdVG9Up6/efCheUnIbGX+e7ACNVljMVEIsNLo=;
+        fh=2SDe35v2rx2jpbwuazLYzLyjludcqmpccYbtFFygN0w=;
+        b=GlUCrYFO9X3hUjdXow8QBVv5WC7M5TyfQhNZl7jfGtak8PRJFTzRd+yures3d7ZT87
+         IksPeOnWrdGNATSyPASe1+zBmnqfzMeJs44i/oUIDOGbVFk/xvpeEtJWuAtXn3xw4Rlg
+         IKUS0B5P/CsEOPqtgvQ8hDi/5LUTVPNUkzH21RcKb4+2R79/zeSMIKf0jZci9BZ2Kvtz
+         IJuXaxySoPYRX9CwvImC+kj7n8GEz/aK/lVAaZvxdbHrH4SlQ0drP5EWOLvADvmyGDFV
+         PNGhZMYv6NZlkVNPd+XsCm9rUba685vLQ7YaM/PYglw0qDObd8QOxv937+0M2rgL7bM3
+         3siQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797742114; x=1798346914; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-        b=IOURroa/Q4tp+V+aSHpo9hAV3LPwKDMnaKk+YH9nRk81psy2sThMcl1kk9+f8xNA87
-         zpzXQL/vtVIzlfDdsob2l+3/2RU9+bSV/q3ZtAg1zhpzae0lWFOO312gXsdMgf5y1hHF
-         l9e2qAgO0YCmKj3hdVOJbjSLwzvv0CER54ongCxQgskdJY7OpXjERSxDC2FYYvyXE6E3
-         kRahxkmAqC244bQqCrzkmsUxihZT34cUSeH1B3IFqh6LQB6yvEVSSshx2+Cp2rHHredg
-         HfiuVW/yvhO1bC+xZOT+HLS7dv/V7vYxMKZH/ZgRfarA4Pmk6JFd2BaUIDNJdJ63dYkD
-         nt4g==
+        d=gmail.com; s=20260707; t=1797742239; x=1798347039; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sPJgnHNdVG9Up6/efCheUnIbGX+e7ACNVljMVEIsNLo=;
+        b=Z6sQ4hUSKzsX0abbJoG6Q8jH7585RyJf8UDEJHo3rDdhnCfMxWCcDwhl6Meoae5bE6
+         S8sek3WGCsQJaNmcbxCv8MGhHjlbJ9auvDlsAz3cXIqhBciTp4Ux0FAjOaNRGFJWLtRx
+         LgZ2BuLnHsFZ0U2W1yGUp0k/SUHgUbDVkZVsZYauk1LbsZYtpTszHT/VV45Nmuxpyhlr
+         /sSEg4E6cJR2hqIhUnK/1fwDE1S+Myn2SwYcg+UCA7AdQPDCj+t4MU1C+9MkqAZa3Qhz
+         RQT6mKpYFq1IBcUVv+W/qD6bFIWpCJF8vRK/cQkmCYu9tC44uZw92400/uAljnomTttm
+         tnPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797742114; x=1798346914;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mYXMoLx2ArENo9348hfL8k/5Fz+p43UwZatnmlH5ofI=;
-        b=dWprHs8Qc7Lf41+nm8tEcKb+u+j+M6/Ubl5cydZAidj6WTofajc3VBDW51UmJMblq3
-         QOhO5icMDkFRSWIV1/LvdFlWIAhb03vYbsy1n4QK0jYDXLg8u6PmlFeoJ/f+7DrjlAOP
-         jccSAbbnfakQ2/I38JaTI0ThJ0I2rDNe2XosZBK1apyEhskITEQx7b8qa2WqDfaP2uix
-         HdRFWuiD6xCKqNr9WUIDgE0JunM501Cqd3iqhWx+3MgKc6+4oG1kNT8ezU9B16OczoHM
-         LkcHFNhHhldDD66+RI8i8Wn64vK9j/XIuLHTVP3aDHwFldYRip4x17pUIgvJv3uRZc9I
-         wbxg==
-X-Forwarded-Encrypted: i=1; AL+hErECG48VCTS8DuaekmjDHP1PN7WYMBGKQz2keh9CI+9ByEGxSQuO1yPaYDm9IIhQqdu52IhoZZrBFErTAG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQLFx0zAqIIjxVBkEP19T1yEcy+kMhcWk02WDUEqTdyxENrLUu
-	d4Vwc+CwiWwc686JBBOel7sHbsivMu56KC/TR/XwgBRs8mcV7kzWJA97fr2W4u6jteAlGXWCJxR
-	PPFKVkcaOjwDwFO4zTxGjz6tNr2AVVpI=
-X-Gm-Gg: AZFdTZdUGdmuZo4QZQ4e0KOErBbuJ74Rc+zBZeZSRA+MYRry4rQ8Ga0WZfnB4K3IkRC
-	qGZ+MGxzuPOVlpU6efoBOcKkQKGs1OcfvCSRgxsvQNltBhRSKpC7sz0TMBsa7vG28KX1RFl8sg4
-	Ny8dAmSwF9LORqeCI9koZ7G4IMVZzsfwXdb5THbWjr3+JQCUbDxXbjlLCpFR9TDcdVgdiO5kqvb
-	9F/Mbqvq+5e0FxNT9ow1IvPW9D9GOYZDEY8cyHa8f2yqqx6xQmxGKWbscI1r1tmmMSDtatzSbE6
-	7gHPlKzcwHKGS4WcTdggdn1ZQ4IbxWsM64FqMBzT0oK1XT4c2hWyGLGmhc7ruFhAVZe6uijxtsy
-	nh9/5VuDj+jPPReakU4aGKtef4O6+J4F91mee4OOTVLJNP5PdDeLOjcoSDyA4/ljaROMxszZl5z
-	2Zf8ls
-X-Received: by 2002:a05:7301:2f9b:b0:387:1be3:2c1b with SMTP id
- 5a478bee46e88-38a9a04596dmr5149339eec.15.1797742114213; Sat, 19 Dec 2026
- 20:48:34 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 19 Dec 2026 22:48:33 -0600
-From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+        d=1e100.net; s=20260707; t=1797742239; x=1798347039;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sPJgnHNdVG9Up6/efCheUnIbGX+e7ACNVljMVEIsNLo=;
+        b=AXtEYFGjIlPlPX0zR//+A837HkacUfKJDitLbtg2UiR7E5kTD3+YA7lcH5ow86ZRjS
+         lswiuG0sryWRNqQCHibdg3ApeN8M+UIqLfDFtNTFsMM0wF1mx0JZpIkteEUJ8IpthOAu
+         2MkLDVYlbmginwTpkyaN12ITp+0RDo0/JxLFAMlXD4fmwUPfr826gT/cjER5E9SlIuvR
+         DkzUMyx4f7eVWWLcL4X807PHEcLY5NhkKkfOGcx5gFh/RNYyeNDJmbpcdbHmuWuzvCkN
+         LiYKkMk0E9WLie6iSACrZTd0QEyLxH5O+s7C+7DiMe/IxFbvaUAGg0GNoTjwSdBWqSy0
+         wuug==
+X-Forwarded-Encrypted: i=1; AL+hErE5LBYGtEby06kwNahM4Fj6P9XtlnuUzj5meuXeMk1bq5gsAkFeoQ3qW3sOr2av/uXJvk/bA+9/CHEMoSQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0sHlQP5dnlJLQ8Gk3noKfe820L2ta0ce9EsGtYTLwxkvtccje
+	YziaNUiUddGuuofHSTfeKqiWrkOQEOvPHxMU+UMoTMNwzw0JWYghj31iMGdrcihPQahEHfagxJW
+	m1x6sX5kzFZFsRiyXazd2d470xNtuJrM=
+X-Gm-Gg: AZFdTZcBv9GVDNYlAIRI0MYGUWdVWnV8xATFAdrVL4y3nnhbAyVF7+25Yg9n/+/vyJv
+	y+gQFtm2ytuUhVa/md1nbLDw41OoZhXtRVtlRO+NnyFe3rcCh3Xv1o4ckEnMR/atMCraI2pabhE
+	5AqihGj+wZCa76G7lLAKP65/xMddOKxTb/KjVATPMiwzRXAmt5xB8lmG6FGsrXnvkUZcVCoeH59
+	izihzI8s/oK/I5shgB+YIyA6JkJmRhcQ/43fPMTHoBQmq1clI1k2NL8bA/SK5FJ4mD7wwfaLotX
+	TFjaB/JArxtSBCdFNrav9jGGHwx2yGPouVMh6SB4gZcQXl05YYIfdoI0yWPp6Fz3+KW/ISitlyJ
+	cGYuQ1R5I+3NgcS3fsZpHMAH8lkKJaTQuaNWr6SZC4p67uf65W+nuLYk9B2emz9rXdH2QOsO6YH
+	c20chg+T3Vpu59t4D4AN37vb8Im8mTeiEhXh27YCrXcXeDXKSmO4s=
+X-Received: by 2002:a05:690e:814:20b0:679:ab08:5285 with SMTP id
+ 956f58d0204a3-681da904a03mr734010d50.82.1797742239540; Sat, 19 Dec 2026
+ 20:50:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,78 +105,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 22:48:33 -0600
-X-Gm-Features: Aa3M54pTFUa24UFCIUz_gwT_Uf_41KPMzTe-ttqFGmqhjXDrTk1lSVF3htkMy6I
-Message-ID: <CA+TLk-4gFjSZEWAb9qhrpc9G=eio+-io-CD+PCgdzU3AHe=k3Q@mail.gmail.com>
-Subject: [PATCH net-next v3] net: dsa: mv88e6xxx: size ATU snapshot buffer and
- region by num_macs
-To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Luke Howard <lukeh@padl.com>
+References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com> <20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+ <20261206235153.6fa0be86@jic23-hlaptop>
+In-Reply-To: <20261206235153.6fa0be86@jic23-hlaptop>
+From: Viral Patel <viral8854@gmail.com>
+Date: Sun, 20 Dec 2026 10:20:28 +0530
+X-Gm-Features: Aa3M54pUbzZWZftG68OwBfQUPwBMD3g-6ouowq4Kvrk_xKZuZr5vLaDUfoDNhDw
+Message-ID: <CAFkCdFz6-X9zJdpj0KtjbDL0HBDkx2A13iOy7-m3ZfB4eynYFw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6 driver
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dixit Parmar <dixitparmar19@gmail.com>, 
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Luke Howard <lukeh@padl.com>
+On Sun, 6 Dec 2026 23:51:53 +0000, Jonathan Cameron wrote:
+> Please take a look and reply here with a brief answer to each one so that
+> we have it for the record.
 
-The ATU devlink region and its snapshot buffer are both sized by the
-number of forwarding databases, but the ATU can hold up to
-mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
+Thanks Jonathan. Brief answers to the four Sashiko points:
 
-Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Luke Howard <lukeh@padl.com>
-Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
----
-v3: regenerated so the patch survives mail transport intact (the v2 copy
-    arrived with the leading space stripped from blank context lines, which
-    is why it did not apply). The base blob is still 124f986 and the change
-    is byte-identical to v2; there is no code change in this revision.
-    Added the discovery/testing information requested by the patchwork bot.
+1. [High] The broadcast reset in probe resets sibling sensors.
+   Valid. The user manual (section on reset) recommends the reset
+   sequence after each power-up before configuring the sensor, as spikes
+   during power-up can leave it in a wrong state, so probe sends it.
+   But the 0xff/0x00 frames are not addressed, so with more than one
+   TLE493D on a bus (up to four with the A0-A3 variants) probing one
+   puts the others back to their reset configuration. A single sensor
+   per bus is not affected, and that is the only setup I can test. I
+   plan to handle it in a follow-up together with power-loss recovery:
+   when a measurement times out, re-init the sensor instead of failing
+   until a rebind, which also covers a sibling that was reset.
 
-v2: repost of patch 16/17 of the July 2026 series
+2. [Medium] No I2C bus lock across the reset frames.
+   Valid. Fixed in v4: the four frames are sent with __i2c_smbus_xfer()
+   while holding the I2C_LOCK_SEGMENT lock.
 
-    https://lists.openwall.net/netdev/2026/07/03/134
+3. [Medium] A torn read is possible with clock stretching disabled.
+   Valid in principle. The driver waits out the typical conversion time
+   and then polls Diag, but a conversion that finishes during the 7-byte
+   read can mix old and new bytes, and the single parity bit only
+   catches some of them. The fix is to read the data once more after
+   Diag shows the new frame. I would like to do that as a follow-up once
+   I can test on hardware again, unless you would prefer it in this
+   series.
 
-    Rebased; no functional change. Reposted with the original author's
-    permission.
+4. [Medium] No power-up delay after enabling vdd.
+   Valid. On my board vdd is always on, so I did not hit it. I will add
+   a delay based on the datasheet's power-up time in the same follow-up.
 
-On discovery and testing (requested by netdev-bot):
+v4 has Andy's changes and the fix for point 2.
 
- - How found: manual code inspection of the mv88e6xxx devlink region code
-   while reviewing the July 2026 series. The fix was written by Luke
-   Howard; I helped with the rebase and repost.
- - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
-   a code-level fix. The mismatch is static: the region is created with
-   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
-   with the same count, while an ATU database can hold num_macs() entries,
-   so a region access beyond the FDB count walks past the allocation.
- - No stack traces or kernel messages to include.
+Thanks,
+Viral
 
- drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Mon, Dec 7, 2026 at 5:21=E2=80=AFAM Jonathan Cameron <jic23@kernel.org> =
+wrote:
+>
+> On Sat, 05 Dec 2026 12:51:25 +0530
+> Viral Patel <viral8854@gmail.com> wrote:
+>
+> > Add a driver for a 3-axis Hall effect magnetometer with 12-bit
+> > resolution and a built-in temperature sensor. Communication is via I2C.
+> >
+> > The driver runs the sensor in master-controlled mode. As /INT is
+> > combined with the SCL pin, the interrupt and clock stretching are
+> > turned off.
+> >
+> > Communication uses raw I2C transfers rather than regmap. Once the PR
+> > bit has been set, a plain read always begins at register 0x00, and the
+> > register address byte of a write also carries trigger bits.
+> >
+> > Channel data can be read through sysfs and through a triggered buffer.
+> >
+> > Datasheet: https://www.infineon.com/assets/row/public/documents/30/49/i=
+nfineon-tle493d-w2b6-datasheet-en.pdf
+> > Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-userman=
+ual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
+> > Signed-off-by: Viral Patel <viral8854@gmail.com>
+>
+> https://sashiko.dev/#/patchset/20261205-tle493d-v3-0-19fc44f81339%40gmail=
+.com
+>
+> Some interesting comments.  Not sure there is much we can do about all of=
+ them
+> though given the unusual nature of this device!
+>
+> Please take a look and reply here with a brief answer to each one so that
+> we have it for the record.
+>
+> Looked good to me btw, so with those minor tweaks Andy asked for v4 shoul=
+d
+> be ready to merge.
+>
+> Thanks,
+>
+> Jonathan
 
-diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
-b/drivers/net/dsa/mv88e6xxx/devlink.c
-index 124f986..add1811 100644
---- a/drivers/net/dsa/mv88e6xxx/devlink.c
-+++ b/drivers/net/dsa/mv88e6xxx/devlink.c
-@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
- 	int fid = -1, err = 0, count = 0;
 
- 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
--			     mv88e6xxx_num_databases(chip));
-+			     mv88e6xxx_num_macs(chip));
- 	if (!table)
- 		return -ENOMEM;
 
-@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
-dsa_switch *ds)
-
- 		switch (i) {
- 		case MV88E6XXX_REGION_ATU:
--			size = mv88e6xxx_num_databases(chip) *
-+			size = mv88e6xxx_num_macs(chip) *
- 				sizeof(struct mv88e6xxx_devlink_atu_entry);
- 			break;
- 		case MV88E6XXX_REGION_VTU:
+--=20
+Best Regards,
+Viral Patel
+Cell :+917359748089
+Email : viral8854@gmail.com
