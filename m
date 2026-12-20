@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.248.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776974;
-	b=nz/NaZZjsQVcN87cSNqvZzkaLv7r6/QzwWoGH0hWQXY3CPPjnmard9X7ZHR1amUWN48z
-	 xqcvW0yQ0E5p8k+pwBqSjeLuEbcpDbt6V0W7R39V3gfHysnVZ/z/mlMff2Fc7AxR1vOQY
-	 ecr+TlgkbZuuilC3BKeWDVwQq7fd4H2/gae/fJ6NtWs5qYIIUW36Xqzc8ZNdxmqaYjf4G
-	 BRwShFOXaaWNbtBZtGH4VpQPWkKNs5gvTGxyyg2zUtthC4ZXmNj8MXipXAQ/+ec5dhued
-	 UnA3MGz8Kss5U0aDGwWS+Fadt9TSsN5q8NZfUiKCNuHetjBj4hjgvRVCAUZuYw8OQ7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776974;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-gpg-fingerprint:X-gpg-key;
-	bh=toHxtV78/lsl9ZmLnQXm+Cd7Ly/3Zfvs5uMIe6CFxcc=;
-	b=2F4NKwTDzNPt+lfjHVNbSlF022f4HPxM2EEteAl5X6ffScXB5eaN4kydxnL7wjKcJPGU
-	 1fI2TgAYf7uesigrg9udgS2le0aEJ6yBahqj4OX6JX8yIdBw2p7mB1FRToPEqYg5QtCfx
-	 OhLBBop5WIjFYN7gJ0d1JSHC0H69UnLxTMzQlk1TEEEsdMNcjC6ex6wWEeb68Ls6VuQ8x
-	 q9pr8GSMp0VlQbG5V1YOwIX4238I4u2TpArBph9E38TC5aLogOdpjisUMj2FbbNof/XVa
-	 m0bh41HvYLuruzc00eZi52XDZ75dmljHehCmtljPQMUntiglo6j8Gf0QIFovcR5TrRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=miggy.org;
-	spf=pass smtp.mailfrom=miggy.org;
-	dkim=pass header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b="CIE/aqFm";
-	arc=none smtp.remote-ip=87.98.248.19
-Received: from river.fysh.org (river.fysh.org [87.98.248.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797777034;
+	b=HLhuzFf/KmKMNh2GskwrqodQkqr+jKvTb4HMkuWsURo8nj602FEGEvH2Lt37wRBdEXR0
+	 lfPr31Fh1itNnDXlZcvYFn/dJ+45BttMch+JVk3xxLhjL7CgBEIJfRccVrjfjmSpyBd+Y
+	 ZyXSS3nSwlT6PEcQEvILWKhY4zymGRPyVnf3MLRQQ5vHv6cSoWCg1r/9dVQBbRTWDujGK
+	 8nEw5ZV7t9jYX3fv9OJ2wA/zBuYUmwhCI36LEn/aBNbF0PQpPfuL1kudee4mL9RT3Y67k
+	 wzWpUU4iSwRQiFg6nL+1RbH20ExRdICauKl8wty+AOGjbH2dPBmF04uLaf7wdyhSWsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777034;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=A+5CK+wYSLMqOqhQEZlJeKgOnelO5w7HsbdauwR501Q=;
+	b=joS2aDG9Df/y1az3O15SEzjSImd5dGcNBaxg74xwtjbKVU+qjifE+24/V9nFVPMSQ9xM
+	 yOAQslsni/90+wKjac8bzWdWMJ6Z2ZNYsrVIjS8q4n+p7CcaH2oe6OymHhlIKSa+Y15CY
+	 SI/hGybrzOYSrp0Piiq5dpa9pl1RZJshu3voALpLBxIlE18tDW0a07s6WRpT9P1cqk5OM
+	 WoIfsTbPfMsPADVVFl8h1GOokGKvgrsX+7GDkAmN+0i/e9TPkCi1T6Dx9gpcVKK4ipbQp
+	 RiAt7MdA9qJ7/o4wf6XlrfGzUVo0TeuLZ6spe3FfbeLjkpFPMdjWOIpfaU5nCPoSJCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=znqcZxqc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80DD606A31A;
-	Sun, 20 Dec 2026 14:29:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E80DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=miggy.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=miggy.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A73606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 14:30:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A73606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=CIE/aqFm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=miggy.org;
-	s=20170316; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=toHxtV78/lsl9ZmLnQXm+Cd7Ly/3Zfvs5uMIe6CFxcc=; b=CIE/aqFm4KDq6Ja3ROQy2WD73w
-	6U9VI0aOMBCKKsbTDGd373RjFvwJEVbMugGFBnlZ14YIo8a3oXRIDLRsXPcO5Dv+Pc1RNCrwzhZAW
-	6uz7z7Cp6x+63HFg61PmPQB+dCTjoF3qgev4K/6lNZJ03KrPY6D5OtYTJwlfIsFI5uAs=;
-Received: from athan by river.fysh.org with local (Exim 4.98.2 #2 (Debian))
-	(envelope-from <link@miggy.org>)
-	id 1xfHum-00000000cmW-0wRe;
-	Sun, 20 Dec 2026 14:29:32 +0000
-Date: Sun, 20 Dec 2026 14:29:32 +0000
-From: Athanasius <link@miggy.org>
-To: linux-kernel <linux-kernel@vger.kernel.org>
-Cc: stable@vger.kernel.org, Eric Dumazet <edumazet@google.com>
-Subject: Re: 6.18.69 - ICMP ping often not working
-Message-ID: <ayfmTFw25UJr8kmh@fysh.org>
-References: <ayfMlkuF8_AEwBTu@fysh.org>
- <ayfTFa3GoLvawX9Q@fysh.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=znqcZxqc
+Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-5135716de3bso578372fac.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 06:30:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797777033; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s+YktjV38r38HrZD0AhY9+zbRcxiiWN+mOvQNRi1g786b8eyPKRlu/HaMe3Py52Lha
+         4cpfv76Xq1TE6eNHDn/0Pl4Q8hQP3HxI2Pew4tTvK7pjca6HHgxPoA2q25lEoUP6t3ql
+         j1+O4km8+nnP7ust2EhxSY3VN4RxoDdinFoMfBYXU/99E4tRB6tjhRvGlnJiKrYxJxgJ
+         n3A5AXMj+AWUQp9obtTJmHGMMpGZduLg2zbpwjML3y2zTIWBt46VCnC81JOrQUYwKyyP
+         QkizERfJl0u4UsGNt+rJbIJjwFIeBkYOAl5WZ8Cy/TpTQm3hhsjNfyvxAh4SnGeC+iCh
+         ls5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=A+5CK+wYSLMqOqhQEZlJeKgOnelO5w7HsbdauwR501Q=;
+        fh=qvicPtpWTcYRSbOClSfwgAACQbq4uEt0gHDbHccJPoU=;
+        b=nnT1VWVH4ECe5erNkOYufgJz6NCeXHHgu25H/UlnAcHlTkbeKz2BFXc7SEDtnybIQU
+         CwGpfZhNzul7Xl617A7rd0lRLuhmc3r0mGtQm55ojc2+dOddHiF5xtKZDWOMOp1CiNrV
+         QQzXPkttPghUfnmxlM2FVn2qOs4j9oKVJHozWSnJHAVtUdNhGTuRf8Xj6egdOHnr1LaS
+         bmec9DWKUJ6TDXCdFJWd6qAyJH7IjrvL4hvd6Nd3IZIuyzdlQ1YQPndDIdxfcSNDz+a1
+         VxSO+wvixybAcfeP6h5yj1EztlL0OE0KkmQmsYNp4joilNSlU6uTDCC80tXogkZ/NWhE
+         oPNQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797777033; x=1798381833; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A+5CK+wYSLMqOqhQEZlJeKgOnelO5w7HsbdauwR501Q=;
+        b=znqcZxqc4TEnjfFkmxSik/W4eOgFLXFyl9dyNBxmfFNlrixEuK8k9cvtShQMeEdplC
+         qkFBHAreFZrjjD9dJ2Obh6gslpw10jj0VzIP8ZqrWt8DEYPZdBJqE97OHY1PKiwCggE3
+         7TOJHLgL0s6RgQhiehr7r6ioqEBw9WomSk9eBjcUZx1jpcfbySoyDBZ04nIpBcUIy1gl
+         j/y4KJziyKU2idI8SVGCmY2Mk6RaNaYUUHYsYIp5FAWWgf3olyJyV+K6E2PSAqrtOnKQ
+         bJj0kg+tnhYi34LqJF9IpcKLR6bt6BE6qRoBRi4JgbdPmP6c9t67jMWngcKVj823S0OI
+         m/Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797777033; x=1798381833;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=A+5CK+wYSLMqOqhQEZlJeKgOnelO5w7HsbdauwR501Q=;
+        b=TNL2crc+vcZdA8UkvUXK73ipIrdYmlbhkzWgmaNe6JSd7hwGDlTDii/6EHpxO3O0gA
+         rFqhTPE+RjzEhb1Kj66wpWuk1OLh84QrvRKFgLn5uR1xp1kWAukEwFz48qTnC07B7DYp
+         ISr97Ff4buaKlUh67cizjRDPW9NB/ptNVHqVIRLW/6jkJ+nOueLznJhEBtsNBymWfmiE
+         q0Cd0pgujAORLzJHl6y+PwHY0VcoqWhi2oYoyVWx8XYKINArMVat8kNO2fcU8uMl3Anp
+         oPxaJHcCYdpggKYqfvrOqe+L6P4YsN+BG6jDUPH4OpWkRgJswxcRsuj7Xh4QPBup6ATj
+         y3Og==
+X-Gm-Message-State: AB4q+uEfd6Z1LbDRAYbGHLmghORUghtqH7SB2lxspkdsI9QoDy8hcK2d
+	a2TlLtDZjU2UKULHU6q8RS+2zhWRGsFbUSKPXdaFI9DfaG2iV/ik4wYmhNsmjdZVafnTPtvEp5d
+	xTThP1Cv5mA+B7LRVEI4RUcl8tLP+PCw=
+X-Gm-Gg: AZFdTZeMqwmS/NU14lJgCg9HqnByKANDcyI1goXreWXT1RhHDxncdMyyLcS1YqyBxUf
+	kHJHkPtwCNbofT10ljVFyRAB1FlO1MCT/rgqcp6SAuc556gelZ7lTfKhlQWqrBWMc3tdoaUkEos
+	vc7t//tfvvEyQJTEie5mfMZVKRn/TmQbemijsMxKeEDnx43IbUCIyR/zDypYZhE5BdZR1pULy6J
+	9ArJ0y88B/Ba2E5RwA+HH/BzZOpLhVAQnrwGQdAPPqtY73bTnwKfEiAN4D5gtW4lw5bZzAtU2r6
+	pgxAHsRItdJDhIwW5r9thbPkcMQqlDDzE2gfaWn7jvuCVQhNstl/EUR/DWtWEGGqP2CygueHuj8
+	XKpZqv1RoQxIAv9Yri+jKFYDAovoulOxhf/p1SB+UP8w+OHGkWXomf5mK
+X-Received: by 2002:a05:6870:c6a8:b0:4a7:2342:e65b with SMTP id
+ 586e51a60fabf-5126f3cc932mr3445703fac.60.1797777032831; Sun, 20 Dec 2026
+ 06:30:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 20 Dec 2026 09:30:32 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,36 +101,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayfTFa3GoLvawX9Q@fysh.org>
-X-gpg-fingerprint: E218CE1D
-X-gpg-key: http://www.fysh.org/~athan/gpg-key
+From: aakashyaduwanshi0470@gmail.com
+Date: Sun, 20 Dec 2026 09:30:32 -0500
+X-Gm-Features: Aa3M54p08IGsn8uYFAXJVzUwnfZe30xaZ-z8ChMj-awu_k4mAHcoQcEyvQZya1M
+Message-ID: <CA+RYKYS7j3X8oqw9KvTuwadEYm=81HLNVXrOL7WDzLt-JHsKqQ@mail.gmail.com>
+Subject: [RFC] Measuring base-delta page compression against zram
+To: Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 20, 2026 at 01:07:33PM +0000, Athanasius wrote:
-> On Sun, Dec 20, 2026 at 12:39:50PM +0000, Athanasius wrote:
-> >   I'm not currently subscribed to either list, so please CC.
-> > 
-> >   I rebooted a KVM host and its guests to 6.18.69 this morning.
-> > 
-> >   icinga2, running in one of the guests started complaining it couldn't
-> > ping various hosts, both remote and local.   Initially this appeared to
-> > only affect ICMPv6, but then IPv4 as also affected.
-> 
->   Initial testing with 6.18.68 shows the problem is not present.
+Hi Minchan and Sergey,
 
-  Git bisect points the finger at aef506d0978dba68206e2b167757ac44ad4ffd2a
+I'm looking for feedback on an experiment before proposing any zram
+changes. Stratum is an out-of-tree compressed-memory prototype.
+Its BaseZero path adapts Base-Delta-Immediate ideas to 4 KiB pages.
+It encodes zero words, repeated base values, signed 16-bit deltas and
+literals. The harness can disable that path without changing the
+other engine settings.
 
-  NB: Sometimes I got a *single* icmpv6 reply come through at the start
-of a ping then nothing more.  Also, the VM I used to quickly smoke test
-each bisection (because it's none user facing) occasionally couldn't
-ping an RFC 1918 IPv4 address *on itself*.
+In five userspace trials on a synthetic sparse, delta-friendly
+workload, median payload ratios were 5.02x with BaseZero, 2.20x in
+the same engine with BaseZero disabled, and 2.15x with standalone
+LZ4. Median random-read p50 values were 0.51, 3.05 and 4.34 us,
+respectively. On Canterbury Large, standalone LZ4 wrote at
+246 MB/s versus 219 MB/s for Stratum, with payload ratios of
+1.47x for both. These are userspace codec/engine measurements.
+A native zram comparison at equal total memory remains open.
 
-  I'm going to run up a modified 6.18.69 without the above patch now to
-double-check.
+For the next experiment I plan to use held-out anonymous-memory
+workloads and stock zram LZ4 and Zstd baselines on the same machine.
+I would measure the fraction of pages eligible for BaseZero beyond
+zram's existing same-filled path, total memory including allocator
+backing and metadata, CPU, swap traffic and application wall time.
 
--- 
-- Athanasius (he/him) = Athanasius(at)miggy.org / https://miggy.org/
-                  GPG/PGP Key: https://miggy.org/gpg-key
-	   "And it's me who is my enemy. Me who beats me up.
-Me who makes the monsters. Me who strips my confidence." Paula Cole - ME
+Which publicly reproducible workloads would you recommend? If that
+test shows an end-to-end benefit, would an opt-in zcomp prototype be
+a reasonable way to evaluate the idea upstream?
+
+Source and reproduction
+https://github.com/unshakensoul17/stratum/tree/3703b7c5f42e3b8fa96f046f58a2105ff297c30e/research
+
+Original Base-Delta-Immediate paper
+https://doi.org/10.1145/2370816.2370870
+
+Thanks,
+Aakash
