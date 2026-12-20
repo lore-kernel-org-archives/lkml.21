@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779409;
-	b=efoxHTCP1Oqy3d3+iG4d1SjqKLctkmjrQ56jVihKAZgjEAvTRAWwca3pHgf/WB0Myg+q
-	 vzRcIasHSxsMus+gZZaEKUwdi4Rh9SE31VDzHZZmsjlSUwfK+/n/pXQBk6tmgX/VCviZa
-	 +2R8PWO2WBOmrvfyTxBExE25d49hgO0/z7VgEEtqX6EXmqqoeIWdx6JgbHyPVJo9ukyt2
-	 E6PfRmG0blDm0OILyD2EgMSGS74dF2IRERbk0brX1viXqV3jMVndwfUlkh++gaParxlDu
-	 DMm7gdOq0oOWY7I5yRkn0FyPWgU7t+Jm7nxX8XlnUq1vdrlU9SbRTePcEE4AYw52iRg==
+	t=1797779422;
+	b=dhy4Mb3E6tZMigaixz6f82Fk2QZMhm1J9cYXd2x1FiM84PYMM26emFtWrGtxKTbVWGRb
+	 ds9dEn7j0XGXkVGvRkh1XNfu8c9DATZ1sFvk/oDmkqJjTWloOfTlldX9Cc9W6n4c4nMCa
+	 PMri/S3hUvIoLYb3LQZapY97NwNmHgxVEzSg1g8EDfARbGGpd/KPUWVcNSn6rs7jXjF6D
+	 tkj9QL4zelf1pPWMr/LvKkfwFMQVO9VkjDaZo7+kfoBzgxKIB4tcfTYn+DTNVGyW/ZnKV
+	 FnbYTPduRuXb0zgBVICQ++fQT4VfGsMkiiwm8VJkEhx6GNvK/kva2C3wBCyFRxQI4dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779422;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=vjrHOJekgIguebIN0qpwIXbBvBTqsu0gmMiehYEKFvA=;
-	b=FiEmP/KkWWlzVgTNBELKNKrS5otnZKgTKelaq4q26lJ73IzMG4/L2KC2tk6WufrsLg/2
-	 GufRmBtCpWvfQEK+T0jERPUv3BVF9wza6JAbibus0g0IBYMMYWIKerSYWkE6+mTMEYpZv
-	 i+IH+c7FY8pDDtEZ9Ujo0UEdvjKLTYN4kyNJUVcKSmerVw9IP8dhTB7DiOcbDKyjBFKWb
-	 5S7XIiUDZ0hMr7UzxZu8j66dep6T4UppKZSCm3Vjq9puhn6WRO//iLcxEvPbv/4BUebtj
-	 kh6qv77AEJnNF76i4+4bJZkv4DHimhUWYfNpENseyv9YY054B0R/v1Y0GvcVhxUZXEQ==
+	bh=GgMow4FHSvjl0UH8WrXitJIiwAKjrlHoEBot/7n09QU=;
+	b=oxAejSK9G/H5Yr2Ss4a8aQ/rcklu7d4slFk6P4DCV/zW7NGI9RoN/F918wppFY5vJFAk
+	 sEo7pW4CTfamjxgp5+xTAv7kKZ4v9sqRZtQaIgH1SFOPLyAISsFNTOfaQV93Rj6iUYhEY
+	 /jz961wY6//axnsAALuwKwyRWFrdNc9cblCTqsUz2rBauqf+OVBWlrQ/58mCA0fFZgT32
+	 k0I7tE0lKasAzryueuQ1H8YtoJXl3sbU4QNNfLUgVlQ5ooJ8Qq9HNwAOLi9CVMhGjGEiM
+	 utw0dUg+T3blkB+JrjXiKRLYkRgJyNJyK7NnGrlyksuNq2v2ofu8DIuB9ZEWls3s3hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MscTfMM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOrm+rU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FAB606A32F;
-	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21187606A33A;
+	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MscTfMM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F451F000DE;
-	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loOrm+rU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60781F000DB;
+	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779409;
-	bh=vjrHOJekgIguebIN0qpwIXbBvBTqsu0gmMiehYEKFvA=;
+	s=k20260515; t=1797779421;
+	bh=GgMow4FHSvjl0UH8WrXitJIiwAKjrlHoEBot/7n09QU=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MscTfMM6w0DVIdRXw9AQ0gdjek3uIYwYfGz0lSiF8xmeypGrrWH8E+gUVIcYTkjTn
-	 /usFxGRbKmF8wa1rkGYf9PFb8A8ZNP77TVv6SkIN8n4oXLcrK3DoLY2L1SDb7ey/6Y
-	 GfYJv9NU/KWnVXTXVjljOXP3pgFomdJaCZwhGK/pHNNRXDsGII62Au237c6GQxjQ7j
-	 x0JpaL8M4KUHlbbJwKP1zYi24OecmNUlMsECryGy3LXtew2CNyWCtysIx2yC3aCHEG
-	 CdywMuFaB0whLRIvEKopakQ+Z7Ce32asvvHc6t9/9apcX7jHbOSus8xdErz72DfVHx
-	 kgSDQC6t5FtVg==
+	b=loOrm+rUnOgkMa6hvlA/ljQr5BJ0OvBzDpEeQXW2fpyKZjzc8/WLFa/uR5tj0tDri
+	 3yRqkN3xWYFmRRnuxRqchO/DvW0u1X2FQ73e726eJixodcv9g3rVTCXZ6UeiXunice
+	 7lviXunvCiDZDxCto7dG5uHHjZYan3aqyPNyouCspP3Gw8Nd/B8WsDKmMsbeWoN1j2
+	 kkJQNhd41XmtJkfDSzJd/og9KAZr4a1xt73R9GaC8MpDnEmW/ZCdkZuEbgN4ZCF8xy
+	 MyHOSy9RQX5X5xF1mAYUysRTzs5WuGbOHtW1cHGiu45fpl++srdU8K1sCNpn3xsZWY
+	 AlRaQS8pdFI6g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 298A53809A18;
-	Sun, 20 Dec 2026 15:10:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBA13809A18;
+	Sun, 20 Dec 2026 15:10:21 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net RESEND v4] sctp: fix use-after-free after association
- migration
+Subject: Re: [PATCH net-next v12 0/4] net/sched: sch_fq_pie: add per-flow
+ class
+ statistics
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179777940781.2821431.15410908623879528485.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:10:07 +0000
-References: <20261217030320.1656545-1-pkfxxxing@gmail.com>
-In-Reply-To: <20261217030320.1656545-1-pkfxxxing@gmail.com>
-To: Yong Liu <pkfxxxing@gmail.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179777942024.2821431.4678420951514000181.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:10:20 +0000
+References: <20261215185434.389210-1-hemendranaik@gmail.com>
+In-Reply-To: <20261215185434.389210-1-hemendranaik@gmail.com>
+To: Hemendra M. Naik <hemendranaik@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
+ jhs@mojatatu.com, shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net,
+ toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ vishy0777@gmail.com, tahiliani@nitk.edu.in
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net-next.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 17 Dec 2026 11:03:17 +0800 you wrote:
-> SCTP timers and ICMP error handling can cache asoc->base.sk before
-> locking it. If accept or peeloff migrates the association in between,
-> processing under the old socket lock can race with an abort on the new
-> socket that frees the association's queues. Transport and association
-> references do not keep those queues alive. With mdelay() instrumentation
-> widening the race, KASAN reported a slab-use-after-free in
-> sctp_chunk_abandoned() from the T3 retransmit path.
+On Wed, 16 Dec 2026 00:24:30 +0530 you wrote:
+> FQ-PIE runs an independent PIE controller per flow but exposes no
+> per-flow statistics. This series wires up fq_pie_class_ops to expose
+> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+> 'tc -s class show', following a similar pattern as FQ-CoDel.
+> 
+> This patch series is accompanied by a companion iproute2 patch series that
+> will be posted on net-next as well.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,RESEND,v4] sctp: fix use-after-free after association migration
-    https://git.kernel.org/netdev/net/c/89bf6b8aabed
+  - [net-next,v12,1/4] net/sched: sch_fq_pie: add per-flow statistics via class ops
+    https://git.kernel.org/netdev/net-next/c/7fb20b4b417a
+  - [net-next,v12,2/4] selftests: tc-testing: add fq_pie per-flow class stats test
+    https://git.kernel.org/netdev/net-next/c/9a67a643d5a6
+  - [net-next,v12,3/4] net/sched: pie: correct tc_pie_xstats field documentation
+    https://git.kernel.org/netdev/net-next/c/49f99fe32c65
+  - [net-next,v12,4/4] Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+    https://git.kernel.org/netdev/net-next/c/8f76771cd797
 
 You are awesome, thank you!
 -- 
