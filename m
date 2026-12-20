@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797765042;
-	b=rsToRoQGaOxO8NHWQxT0nqe/98NFiI8RWCMSM7a3RoW0hLlfy0Y03/7MEQZdqmi7TuOw
-	 dT5oRGZwzgON5R84Q6GMZoJcsNO0HkDy/5hgm5bPcslYcMkrVGqoAHfwLyb0eLpOJWdlH
-	 45/bKtkiJ0EtBmA9b2W8NLVVOKR8QCjVK6CWGV+E8n8i3i7b+knE/Cb5Cg5w/QNPeesUG
-	 CdgiZ8B8iCzJGuy59rJXK/MKUr+flu4opYpUzoQ94jUdoo2jgQLkXp1qoVXOHJTeF0w0r
-	 wbWK8BlFBn1EjdrZc4ecoh6nm7uENAhhNf3QUSL0Et/fSUZi2LwwZ3PB5ZNOgPTqORA==
+	t=1797765221;
+	b=YzjP/iNXKcaMPufZao5nE1VclFRU7tkKYVHvG+mRvBhvFHyP4zydSUAmdEfvVRZqAvkD
+	 01ImN78wCMtVN4iYEBCgv9iSRlrmtBjdVRErsgwmEHN7PIMCExDR6Z2YxXHCG7pIiwFY4
+	 FF7/4DdAvCdSr4gwWcm4wafe69Wt/QLFCtDMbSeZiSZgaDMV9meF91u4Xm5z351h+pyPA
+	 T762QfwvkW4E8AYCPa2Lv3gZrVHkkSXhGe0YI9A51ozopAaH9PbDUBo0p9sFiJeDh7NgL
+	 Yp2UI8oHO+hUV86dVf0ia1CXxbTYjH5IQivBpwBWI3R35V24BnDZW1aETzEkhhao+Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797765042;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=S4EnA6PNlgzdNHK5nQhxaNyeuDT0oun7g6c4pUQhWO0=;
-	b=iUqHbxHy8nXrKPUliD/cRAmwgr3O+Yogg+5uCgFUrt8Ru0fVeWFxeDQJ4wUAN454cnpC
-	 JHmacSYSmNOT5jvNUPngddgPmlpxZD4pHSWYSLKMfKD3KtUz1r4zRyegUiQ7DUkf1pw7e
-	 ssMaOMl02H5/QAQzE8Z75AEei77hHmc8xwRTsRaSpRU9Et8ne6gWWiTcRqRzLlrSk6LNX
-	 Fq8fKNoBlKYAkj4WG2+qbj+MDRi+0n+lT77Jflzy84IgEFkZR/0Fi4arJ1kJ7dzsAJjrZ
-	 Mf5sVSIHmy2PTH9aCxLD0Z67XNU0NJBpsGgeN7WgNJ2KTg9mI5y1XnWCYFF35YHuN1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sHPKNTxHxAuKr5jEcrZFhSmgttFFuzIKgOvburPOYE0=;
+	b=lC/a0FyZBz3osjuTC+C1lCzXBEgr0NMgDShcVmKptxFDWudSKTqw0Vgy4AmAfxETx9fr
+	 Az1BJCNRIBhCGkkSSmSgvRFtKdswTvuVWYotYwsCTniWrT5ebvLbGXj4i7RAfGTOnPhDP
+	 jO6KIOtK8IMj1CknsUOfoQ+lDSHKElKulqfbWoU/WPYQYNz/WRKpkVE00iweyX5rzyApW
+	 RzusLPui+VkTUF5QZUCVstqVDYZbPaUGhtZcaG5coJ6SQpWDh9vCAtw2hIgGLUXp+Nkn4
+	 ZJA5NG81KaRyETnJtIn7zYdMZU08nE2Ko+3Io3WJgl/JOUCrWLbWJstc3ofGT5sPf9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCL3Jb5z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZCCuLqt;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D948606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C191D606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C191D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCL3Jb5z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243A91F000DA
-	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 11:10:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797765042;
-	bh=S4EnA6PNlgzdNHK5nQhxaNyeuDT0oun7g6c4pUQhWO0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aCL3Jb5zK4aZkz3RBtSNpNnCr/2xDiBuOsVh7RVeXqgXkzC/avplYoxFX7BeP950D
-	 hVlN8v54NDuiPSUQmFz4Hb3AQpD2f8tm2V/keQApl4nmPrb7Kg9mzbvoRzdwaaRBtd
-	 M/q1pyi+1X49eTUaGxFpsWeivxQcLwXFHGJ3u1MMmFO6ENT9UQ9uvIu6NepxT+qFhD
-	 Ut3rNO04k0oDtq4jw9x3fth8OvKOUOpqa7laWvjuJ+SnBL8jIES4ZfIZHumF/kynGm
-	 ueFB7dADnCNIQqbBwHGDiXZeq05n3JT841VWmGpFIa8BYnZuefA6IF9+LvOa2Dxbam
-	 VIazUofLFc9qQ==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c559930c761so450090766b.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:10:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFKZbcf7S+3q5+T53w8DU3CiJ81I1bA9ySa/8zijN6IDuxIEzUr94RM3sKoKQLOXb8xAYtKuAptXi68Oh4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrN5NOZJjl8VUX7wdpvH+ngtISJhy0zsC5UgmncTZTTMEq5kwD
-	k38YTc2Os0fBnR6BkjnS8Dt4Q9Bz0V7criiZbFnfJhCanwdtXbQ2CEq2wEn4bWRktT6ddJzTOAQ
-	RDe6Iw1IrgduzxMtFvzC8/4CXb5JG1y4=
-X-Received: by 2002:a17:907:1c93:b0:c59:890d:92bb with SMTP id
- a640c23a62f3a-c599c694ed3mr217757366b.27.1797765040821; Sun, 20 Dec 2026
- 03:10:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZCCuLqt
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f59df37e6bso2096895ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 03:13:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797765220; x=1798370020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sHPKNTxHxAuKr5jEcrZFhSmgttFFuzIKgOvburPOYE0=;
+        b=UZCCuLqtk8NtmK/viFLcb1kXnUE569SCHaKHSTaorbS0HfOfD44Gqz9yfpuK6/RBIT
+         rxcAKinxZrf4zoLbiic2kmHqK5BQIPLzk4Spnw0ASli76x1/HJ93vsd9nbCkGfQxtL+d
+         y2gYxKHbWQJei1u/HoFAg6ZbaRdEUOLFzsTVeBFJHNWSRFo50IfwCjj0uR8ejw/hNSHR
+         4FOD8q45uM1Z7l3d7h0zScXsGSdYxhlCAvS8uIFzxi4P62fgNLMSZKCdbPXlH2OXpyiF
+         bIfwt7jpVLwp7Xoep4oaJ2HRV+N45a4Qe4GogUrJmrp8XDq8kdDjQ63Sx8P4G55fIHxS
+         1Vhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797765220; x=1798370020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sHPKNTxHxAuKr5jEcrZFhSmgttFFuzIKgOvburPOYE0=;
+        b=KpgZCvzE85BJ/5pcS65TV7hbWokpaYE1vWi3AVEGsuRELoOhqNUvRdFhIGM3/5P7hL
+         YeRalIS4hhy9caBoPMp9CghTuVyUDrf9U11paEzAD5BQCKvcsm/qel4VGPaOsdE0+O5e
+         lN9R7vXCEY+kNlsJoyCBSD3Jw5RI1bNXl3r3kvYx/WqqUOFFbzKTTMFBufdxOTdkpzPr
+         FDO9EMSIwACAVq1jpZr2qVa+xBXV5Una+KIAPu1kptds+QLoWBZ3jzf37uMCLGBt6T6F
+         JjD6C3FXzGeCSSj9IUhfKS++BGBhNenIRenYc02szn/ZAkVIH57yIA9eHUQZ4/kN2vCf
+         N7Pw==
+X-Forwarded-Encrypted: i=1; AL+hErGGZwh9XX7Qpz3Z8DBRQrX3/lfeBY7/yBeFDicnkTveAq9UpICK3mUncB5L2ueiQaBFpSP9/3vtrcnLe/A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESav34kLGhInS8sqdY789UMKUFPFCl1p6QpupB3r47ikO1QjzC
+	AqiFWC4E/ZQ77Fx1C4XzZztSB2nf9BwSvu4ctlmmnDFm238RAHP4nbh7
+X-Gm-Gg: AZFdTZfRaqwu35B3Zuvf2JRre02kBqWemzfzsKOGQK/E7NTW1bC0eQiWI8BlvlehHQM
+	jQ12uHZfvOqhLjmJMd1I1VL/fPWnuyIza1cqMFReBEqdY60IvEMqO7J30NfB4tJ0HnBwfgXMBJ7
+	Qd5Js/syK4gKO0iZEC7Z7Y1clkqoUqxcKgz1OrVtF3Q838+Es6Lr4qcef0cRdZ6Ufea1mNn/p3Y
+	Y05WTi5/kgj2KOat6Wuxc6zaIq5mlcqmYGal9jALCGpuaV3i3TNqHGS30ieCGHJuJcfkqaL3+Ev
+	R61h8ICD/sur0oJVazag6MMMs0wURLQOlWM3ACndNymGhC6SQAYr8z1amRz8z8knQgdN1epx/pq
+	BpduOFQXtQv4ZfRPwzXj8hYDRJVtnDwn2JLOw782eDSeI5BF0f2S2FnYD3w58HfJk49jEo3Wax9
+	lxIZfb4v36i4Io0zT58z80ClLIMTvegtB8aZ7fAYLoj1O5KcECpt88MA9Oj8xP+RmrRyt0DNIGf
+	gRB81TwDb2t6e3z7I62C9hMCdegG4Wn+iHH9wFBXZOeaGFc5qahkaxErJrsyEtofyUWc9Bm2Mu9
+	GW+cWtvXnG+8WVqEObFFItVPSiEisrwCKKNV0ZMUxFwdzglw4XQqOlUKNCs=
+X-Received: by 2002:a17:90b:1641:b0:3b9:59cf:170 with SMTP id 98e67ed59e1d1-3b9b421bb65mr1938840a91.35.1797765219881;
+        Sun, 20 Dec 2026 03:13:39 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm2741177a91.17.2026.12.20.03.13.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 03:13:39 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: Jeremy Kerr <jk@ozlabs.org>,
+	Ard Biesheuvel <ardb@kernel.org>
+Cc: Anisse Astier <anisse@astier.eu>,
+	linux-efi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] efivarfs: initialize statfs ratelimit flags once
+Date: Sun, 20 Dec 2026 19:13:25 +0800
+Message-Id: <20261220111325.959067-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,49 +99,260 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130014448.2114125-1-dedemorow@gmail.com> <20261219114659.83985-1-dedemorow@gmail.com>
-In-Reply-To: <20261219114659.83985-1-dedemorow@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 20 Dec 2026 20:10:27 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9xD82vda8GYNrjX-=Ah898V7g=JQb_RboV1Qhh=Gr8nA@mail.gmail.com>
-X-Gm-Features: Aa3M54pgAJyaTBbmE6im4MsVL1de61nHhM0k3ZHKM6lBvxW-vFwuCqAgG5ZFe-Y
-Message-ID: <CAKYAXd9xD82vda8GYNrjX-=Ah898V7g=JQb_RboV1Qhh=Gr8nA@mail.gmail.com>
-Subject: Re: [PATCH] exfat: add KUnit tests for checksum and entry count helpers
-To: Andrey Zakharov <dedemorow@gmail.com>
-Cc: sj1557.seo@samsung.com, yuezhang.mo@sony.com, exfat@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 8:47=E2=80=AFPM Andrey Zakharov <dedemorow@gmail.co=
-m> wrote:
->
-> Hi Namjae, Sungjong,
->
-> > Add a small KUnit suite covering exfat_calc_chksum16(),
-> > exfat_calc_chksum32() and exfat_calc_num_entries(), which have no
-> > tests so far. The tests check that the skipped byte offsets depend on
-> > the checksum type, that a checksum carried over between two calls
-> > matches a single call, and the boundary values of the entry count.
-> >
-> > The three helpers are exported with EXPORT_SYMBOL_IF_KUNIT() so the
-> > test can be built as a separate module, as done for hfs and hfsplus.
->
-> A gentle ping on this one, in case it got lost in the traffic.
->
-> Is there anything you would like me to change or check? I'm happy to
-> respin it, split it up, or run it on another configuration if that
-> helps.
-I'm in favor of adding KUnit tests to exFAT, but I don't think the
-current test coverage is sufficient to justify the maintenance cost
-of a new test configuration and three additional symbol exports. Could
-you send a v2 with more meaningful test cases and a clearer rationale
-for introducing KUnit tests here, including what kinds of regressions
-these tests are intended to catch?
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-As for your questions, I'm fine with using EXPORT_SYMBOL_IF_KUNIT(),
-keeping the tests in fs/exfat/ as a separate module, and adding a
-.kunitconfig file. My main concern is the usefulness of the proposed
-test cases.
+Setting ratelimit flags after every rejected request clears the internal
+initialization flag and replenishes the budget on the next call. Set the
+message flag in the initializer to preserve the active rate window.
 
-Thanks.
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+v2:
+- No code changes from v1. Add the runtime validation summary and complete
+  reproducer below.
+
+Testing:
+Validated on Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU x86_64 guest booted with
+OVMF EFI firmware and CONFIG_EFIVAR_FS=y. The guest mounted efivarfs, checked
+that the firmware's QueryVariableInfo() was available, and created a new
+512-byte nonvolatile variable before each of 12 statfs() calls. The returned
+f_bfree drops when statfs() obtains fresh data from firmware and stays at the
+previous value when the rate limiter returns the cached value.
+
+In five fresh boots before the patch, f_bfree refreshed in 10 of the 12
+variable-creation samples, including six refreshes after the initial burst
+of five quota units had been consumed. All samples completed in under one
+second. With this patch applied, all ten fresh boots refreshed only the first
+four samples and returned the cached value for the remaining eight; there
+were no refreshes after the burst was consumed, and each run again completed
+in under one second. The reproducer below is self-contained and is not part
+of the commit.
+
+ fs/efivarfs/super.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
+--- a/fs/efivarfs/super.c
++++ b/fs/efivarfs/super.c
+@@ -96,12 +96,13 @@
+ 	storage_space = remaining_space = 0;
+ 	if (!sfi->mount_opts.nostatfs &&
+ 	    efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO)) {
+-		static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
++		static struct ratelimit_state _rs =
++			RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
++						   RATELIMIT_MSG_ON_RELEASE);
+ 		static u64 storage, remaining;
+ 		static DEFINE_SPINLOCK(lock);
+ 
+ 		if (!__ratelimit(&_rs)) {
+-			ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEASE);
+ 
+ 			spin_lock(&lock);
+ 			storage_space = storage;
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.51.0
+
+Reproducer (poc.c, complete and not part of the commit):
+
+/*
+ * efivarfs statfs() rate-limit reproducer.
+ *
+ * Runs as the static init process of a disposable EFI-booted guest.  A new
+ * non-volatile EFI variable is written before each statfs() call.  A fresh
+ * firmware query therefore returns a lower free-space value, while a denied
+ * statfs() call returns only the previously cached value.
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <inttypes.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/stat.h>
+#include <sys/vfs.h>
+#include <time.h>
+#include <unistd.h>
+
+#define EFIVARS "/efivars"
+#define VARIABLE_GUID "12345678-1234-5678-9abc-def012345678"
+#define VARIABLE_DATA_SIZE 512
+#define VARIABLE_SAMPLES 12
+
+static void say(const char *format, ...)
+{
+	char buffer[1024];
+	va_list args;
+	int length;
+
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length < 0)
+		return;
+	if ((size_t)length >= sizeof(buffer))
+		length = sizeof(buffer) - 1;
+	(void)write(STDOUT_FILENO, buffer, (size_t)length);
+}
+
+static void mount_filesystem(const char *source, const char *target,
+			     const char *type)
+{
+	int result;
+
+	(void)mkdir(target, 0755);
+	errno = 0;
+	result = mount(source, target, type, 0, NULL);
+	say("POC_MOUNT type=%s rc=%d errno=%d\n",
+	    type, result, result < 0 ? errno : 0);
+}
+
+static int64_t elapsed_ms(const struct timespec *start)
+{
+	struct timespec now;
+	int64_t seconds, nanoseconds;
+
+	(void)clock_gettime(CLOCK_MONOTONIC, &now);
+	seconds = (int64_t)now.tv_sec - start->tv_sec;
+	nanoseconds = (int64_t)now.tv_nsec - start->tv_nsec;
+	return (seconds * 1000000000LL + nanoseconds) / 1000000LL;
+}
+
+static int create_variable(unsigned int index)
+{
+	char path[512];
+	unsigned char value[4 + VARIABLE_DATA_SIZE];
+	uint32_t attributes = 0x7; /* NV | BS | RT */
+	int fd;
+	size_t done = 0;
+	size_t total = sizeof(value);
+
+	snprintf(path, sizeof(path), EFIVARS "/StatfsProbe_%02u-" VARIABLE_GUID,
+		 index);
+	memcpy(value, &attributes, sizeof(attributes));
+	memset(value + sizeof(attributes), 'A' + index, VARIABLE_DATA_SIZE);
+	fd = open(path, O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
+	if (fd < 0)
+		return -errno;
+	while (done < total) {
+		ssize_t result = write(fd, value + done, total - done);
+
+		if (result < 0) {
+			int saved = errno;
+
+			if (saved == EINTR)
+				continue;
+			close(fd);
+			return -saved;
+		}
+		if (result == 0) {
+			close(fd);
+			return -EIO;
+		}
+		done += (size_t)result;
+	}
+	if (close(fd) < 0)
+		return -errno;
+	return 0;
+}
+
+static void power_off(void)
+{
+	sync();
+	(void)reboot(RB_POWER_OFF);
+	for (;;)
+		pause();
+}
+
+int main(void)
+{
+	struct timespec start;
+	struct statfs st;
+	uint64_t previous_free = 0;
+	unsigned int refreshed = 0, cached = 0, invalid = 0;
+	unsigned int post_burst = 0;
+	int64_t sample_ms;
+	int result;
+	unsigned int index;
+
+	setvbuf(stdout, NULL, _IONBF, 0);
+	say("POC_BEGIN reproducer=efivarfs-statfs\n");
+	mount_filesystem("proc", "/proc", "proc");
+	mount_filesystem("sysfs", "/sys", "sysfs");
+	mount_filesystem("efivarfs", EFIVARS, "efivarfs");
+	(void)clock_gettime(CLOCK_MONOTONIC, &start);
+
+	errno = 0;
+	result = statfs(EFIVARS, &st);
+	sample_ms = elapsed_ms(&start);
+	say("POC_SAMPLE index=00 ms=%" PRId64 " rc=%d errno=%d blocks=%" PRIu64
+	    " free=%" PRIu64 "\n",
+	    sample_ms, result, result < 0 ? errno : 0,
+	    result == 0 ? (uint64_t)st.f_blocks : 0,
+	    result == 0 ? (uint64_t)st.f_bfree : 0);
+	if (result < 0)
+		goto out;
+	previous_free = (uint64_t)st.f_bfree;
+
+	for (index = 1; index <= VARIABLE_SAMPLES; index++) {
+		int create_result = create_variable(index);
+
+		errno = 0;
+		result = statfs(EFIVARS, &st);
+		sample_ms = elapsed_ms(&start);
+		if (create_result == 0 && result == 0) {
+			if ((uint64_t)st.f_bfree < previous_free) {
+				refreshed++;
+				if (index >= 6)
+					post_burst++;
+				previous_free = (uint64_t)st.f_bfree;
+			} else if ((uint64_t)st.f_bfree == previous_free) {
+				cached++;
+			} else {
+				invalid++;
+			}
+		} else {
+			invalid++;
+		}
+		say("POC_SAMPLE index=%02u ms=%" PRId64 " create=%d rc=%d errno=%d "
+		    "blocks=%" PRIu64 " free=%" PRIu64 "\n",
+		    index, sample_ms, create_result, result,
+		    result < 0 ? errno : 0,
+		    result == 0 ? (uint64_t)st.f_blocks : 0,
+		    result == 0 ? (uint64_t)st.f_bfree : 0);
+		if (result < 0)
+			goto out;
+	}
+	sample_ms = elapsed_ms(&start);
+	say("POC_SUMMARY samples=%u refreshed=%u cached=%u invalid=%u "
+	    "post_burst_refreshed=%u elapsed_ms=%" PRId64 " within_window=%d\n",
+	    VARIABLE_SAMPLES, refreshed, cached, invalid, post_burst, sample_ms,
+	    sample_ms >= 0 && sample_ms < 2000);
+	if (invalid || sample_ms < 0 || sample_ms >= 2000)
+		say("POC_RESULT=INCONCLUSIVE\n");
+	else if (post_burst)
+		say("POC_RESULT=RATE_LIMIT_BYPASS_OBSERVED "
+		    "refreshed=%u post_burst=%u\n", refreshed, post_burst);
+	else if (refreshed == 4 && cached == 8)
+		say("POC_RESULT=RATE_LIMITED refreshed=%u cached=%u\n",
+		    refreshed, cached);
+	else
+		say("POC_RESULT=INCONCLUSIVE\n");
+
+out:
+	say("POC_END\n");
+	power_off();
+	return 0;
+}
