@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783399;
-	b=1lSHNAFYNssdf4DMM9MesX+ub+pPfdL/SLX8s27Xc1JGRWCVXqu4QwKQ+tCAdd5HIwJh
-	 p/MQgkPwHJkmuy6rj1I1OqEjTvZq1t3gc09/CCYHoJb+px+sYCGxVbA/MHZVzeaZg67EH
-	 EzoFk7/m9cv4WDJesUviDxOlgtf/ZLSODJ2Faq9tQITXAU2QdRq/tlkEX2OXfy9Q95RDc
-	 bwcFxpdKvYhJBRMXg4rFe9wRsWFxihn2ZhuhufH0OtKkEALVuMAe/QxGmDKftZSH55CZg
-	 5FTNkTqcM434ItnBmIX8CalogrDY6SmXrSnMaJVkl6M3OYOCnco/q9osLlcDke/48Zw==
+	t=1797783658;
+	b=mhcYbQihY1NbSkXWekVEGDnNwBgsH/PKhPx83tsNjDBodwLnKpMj/es70zVUXx4Flocb
+	 Fbiz0Vq0yuCfAzDW/OhqTTomALAnzZkTmCL0Dty3lRubTG+skEY7uzoNzifJYoOpiRg9N
+	 YmYb87IiArY94v0mZzUgYtu546wGYYsM67+OnrOu7tB9g2NLstVgu99387bWtKBdTas0e
+	 YuVL5YmlJnmpNet+/zugD/sqw11vml2Kp4Meu9Rex2dAEhViMMLZNcrXGq18DkwVEmSNH
+	 MTXwGiIAnKU1y/2VNGHwtK6QTsTeuFQdcbUM6VSEV4Krz1l1YPgEQZI99X1j3XoTPUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ob6nfGLVj4sh+J/bbOA9+jjnndzrTplcXDAW43Q93AQ=;
-	b=Bl6NACIR6iF7pt0Nn2uqq6z9DUiPrhwmf2jHn6jD4uOcnQVYSi4eMAOOj84PWpepK8Mg
-	 GNc3Dk4XRDHusUI/JDcNg0pgchbeuKD0NE0OM0ALy0zuTiOh/F9F4C7l3F690GltNUfE7
-	 4MrlwLY9CORxf59sdtQbLs4nJQaGMDYByVyrTsnEgQ7MWuGpKk9eHGxbfJWBbDYVGpPFJ
-	 1TQda5W79dLO+Iwz9xoV9/5O57RhWPxpI/dgGf4pwP3YYPdtIRVsY529TGRdlKt2volzQ
-	 3n0ZR9pkoVptMHPT+K7/RwTr4V6hNQvFaImi/IE20SCs/qEmRFd1DgPDG+ELkBDnlig==
+	bh=cO5Lge5GLUh2nkcmOylCM04dm/HqrSs3WBXfJbc2kls=;
+	b=tA3QxfBphl7FDQMkgJ0YUWYMvgppS/blswvlZSX/C7c3XziqCz1LKzZnCJy5STToN2dL
+	 azMwHSkYNSKlw1On5NKjU7ThtXG7PYsqjxttBO7S3GPfAfVGMf72vuwp3RpIP7atbi2iC
+	 OJXEPTTiKFBTJQD/+OlO41ccTdF9n1ItIA8BDLk7AYNC8Dtwpay3TSZW4yQdoZlqgs4La
+	 j36Vylc8hpxGnoJEz5CeJrwTRRLgGSGl07P5553A6A80/yDLuIt9vrpEwwMrDfrmK7Avc
+	 T/D29OlQvML6Ws39eieLMubdUv23Q7tKjZFJa+s3lLrVFgjgwrrniNtEsms+iIxh7lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANFGgfKn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6GiQ8Uv;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7335B606A31A;
-	Sun, 20 Dec 2026 16:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37357606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37357606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANFGgfKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40C71F000D9;
-	Sun, 20 Dec 2026 16:16:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797783399;
-	bh=Ob6nfGLVj4sh+J/bbOA9+jjnndzrTplcXDAW43Q93AQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ANFGgfKn4O2UYrkAukzjxHXUf6QXGJHDZkrh+9d+84UQsD03M5zZzKOpkakLW6qeL
-	 ZUoplZaYZ/DaPyflg3gbuGloqK3rcS3jWaPd3AKurexVYR+swwPknjA2Go/1JxsulD
-	 7w7fq1b5WYogXiI+mvP+23FY4DghJOiuhioSGfHeSq9qom58BZw4Bm0xDGOUnE6I/R
-	 9WGRIXymWNiOQ19KLF8AouNtkvzilrNBQjszAnonKfAMTHY+0MGuQig2OF/GAMJGfq
-	 4KmJiB10MmzIIhlU8gzWyqoONtLZ/85St4PNjHbFdaUDN5J9Ol9XIyPNa7wjfN7prx
-	 FmWMLoiXNmc8g==
-Date: Sun, 20 Dec 2026 08:16:38 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Herman Semenoff <germanaizek0@gmail.com>
-Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
- GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, Herman Semenoff <GermanAizek@yandex.ru>
-Subject: Re: [PATCH net-next v2 0/6] netxen_nic: performance optimizations
- for NX3031 (HP NC375T)
-Message-ID: <20261220081638.4697060c@kernel.org>
-In-Reply-To: <20261218032916.44339-1-GermanAizek@yandex.ru>
-References: <20261218032916.44339-1-GermanAizek@yandex.ru>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6GiQ8Uv
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eade3d8aeaso423904f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 08:20:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797783656; x=1798388456; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cO5Lge5GLUh2nkcmOylCM04dm/HqrSs3WBXfJbc2kls=;
+        b=S6GiQ8UvFSjUnQ5Mcxnu3YUe0/oYgVh5D3jDdmYaGhr8T9TKP4iZqMa0+ACjkOzaqz
+         2gfeOJc+8r1T7JaRIgwT/QogIP3Sae8PTYJ7gRL3fBnOjpiybK4PxrFd2o4aQG1lo2oD
+         jDAZy7ChR1WwY+ABhN5WnHZ90SjAKeTCj3c3q/MTBKHKRw/YMTZGfeQDqTHJUO04dudg
+         ebHFqgVHB3xuunQZm1sBBY9MZeuvWgC7zFA/G29rS3yVcKH1XCrDxPbCsZ0pNjZLwR1g
+         15Md3WmCFZ2RKPqzEPHAeWcWA3Mi2/yAn9q5vEsU5WwHjuZy4oJQf7JSH0yZftzooPJT
+         cWUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797783656; x=1798388456;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cO5Lge5GLUh2nkcmOylCM04dm/HqrSs3WBXfJbc2kls=;
+        b=jpCtjHGB4hEx917aVXkgcoq064LisMT6M/9PHD7SEl4zp2m/NxKvqpkuOdqyMXm8EP
+         w89AsgQ/hm9qLQjown6nuiu/q498a5GzTe8fr9dp/sAJftBt4hdKrrfnXnaiIxZK+Yv3
+         kSmhDqaz6l8NIX+R7lmm8oI6FRmb17cS6di/gMgf9w2rNi5Dxf9NVOiBjkcIK4IeFnFq
+         3djaXf44wUSH7Y9VvdYoFd4XOYBZILo7h3xAfNEeSRTgAjaLWO1PCVbvDNGNzymdL8xT
+         5MlU6fLJJc0jwUnaKv8KmAWwJhrtjnn8lg+w++xL2RwyckYdITL6eFkaqHCk4z438XNp
+         LzgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdTH0vlhiN8G06qG2QKelf2IszdCFxnA6JLJYaC0DWIC8LB/njTAGnjdRrrdndjVAXajPP3EPVYkwNw04=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6juOtFwVRiKbf0zC3v2gFf8mDYhAmB/q/Fxk+0FJsgdpojDkM
+	n9rXgzjEzj/O5kP76zfVmduC1bhjoHXOWYyiWYvhWXymBe884qpbtFM2
+X-Gm-Gg: AZFdTZdZ0tXpRX4gb23aOECFQ0uO/CRA/FICzLU1TSSaiGMVk4SAwyukjdcLQiKhlK9
+	SDzj1rvzwcoW1CveU2PgEAeXmtdCYghQvD3qt9jLZfqGwbqFWJJCx92LvxHT5q/JRQpVc6W6osL
+	kGmo5URvRxaUrBxCPt+i80ZaxMGnTt5s42os4Pv1aiJ+Yt7rmzHGOSdoirPSf6R+JTu71nb1apI
+	R6xAcy3jyD++1sxMgfWX/QgO4X1EE+pJRhMyDy+dlj3kBCOhuyTcW94uQBLBIktJUBI+yLpU7qA
+	KW8JCjEmz2MhF/GK3aEFuPLxV++ToQo7JXL2Hk9CxGW8jig5VVjnkJTczF0aBIL4kIKUOmbheUJ
+	x17umVFgv8MMCvlQ/XIZpVGqXd5VQI6PRK7yfiOs2tGwDpPfo79T8eeI3dp82G+iBOmLyDtK8xT
+	xzPLPg/l/Aft41QHCrjP79b7XW8AP/VfldzlWuAzuoh0nhM1ZWJj8ypOUX1+lAivo5lFqUyPVws
+	dkxsERyDjC4flX4HHeFfpHSphUE1ZwInRF5aBU4osLLoEbzTZyQLBNhh7ZP+TyUDNH7t3yNQP3O
+	rQ0XCEVb1zO3XFeNZh8gQ7jnYG2zc2OfXvghWDc17uqzmCVCiJqLU26JepbAFU97kjaclCzXW5K
+	PCvb6Kus7HIAGQYEGLYR05tap91vZf07zIoc=
+X-Received: by 2002:a05:600c:a01:b0:4bd:8f6a:97ed with SMTP id 5b1f17b1804b1-4bdb24829ffmr79206115e9.0.1797783656579;
+        Sun, 20 Dec 2026 08:20:56 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm129622775e9.3.2026.12.20.08.20.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:20:56 -0800 (PST)
+Message-ID: <cfc6a50b-a906-4681-a1ff-cc019b08c7ff@gmail.com>
+Date: Sun, 20 Dec 2026 18:20:54 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,17 +93,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] interconnect: qcom: Add Camano interconnect
+ provider driver
+To: Aditya Choudhury <mail@inferno0230.in>, Georgi Djakov
+ <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 06:29:10 +0300 Herman Semenoff wrote:
-> This independent series optimizes TX/RX datapath CPU overhead, lock
-> contention, and NUMA/cache locality on QLogic/NetXen NX3031 adapters
-> (tested on a quad-port PCIe HP NC375T, PCI IDs 81:00.0-81:00.3,
-> firmware 4.0.596).
+Tested on a Motorola Edge 50 Pro (SM7550): all providers probe, and UFS,
+USB, the BWMONs and the remoteprocs place their votes (visible in
+interconnect_summary). The phone boots from UFS and suspends and resumes.
 
-Looks like we got no reviews in time for 7.5 please repost in 3 weeks.
-In the meantime you can extract the fix from patch 2 (per Sashiko)
-and post it for net.
--- 
-pw-bot: defer
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
