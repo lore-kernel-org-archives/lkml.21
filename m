@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728074;
-	b=DyocTvkYxrtIGBnbvxp2O7Ks/+cem19FVET1pM6712Ga/TfSfLcmlXZM0V5xjJ3UZQxp
-	 urtRxDNI+3QtungGf83LOKySCdQWfG3jDbE0rHhcjTeZtr8in8xleXX2rgPMa1N1oSOMK
-	 zRVl95o+PpPFV5g/CMbPFn3U1kFTY5ySETLYKvslURmpu0OUEoUs7ExMZFkImWk+B/yFv
-	 T2Pyz6EHtKnDveSox/LWIf1bSgRzQHq0h6QD/D1f+AAia6SJpR/yJ5L3A+a5/hKR976oH
-	 4yS8ihg7YIb8PxWAfaBT89LboKrcpGsOMU1UWRegd2x1lDoVmIUtVE5f7uyodkEKniA==
+	t=1797728081;
+	b=vD/PWpEw2U4WyL90W2Sww3K3c5P+zIA6ST69TBe+PSrZ5XACM0YPdjX9YwNvCC5O5u4A
+	 8DkIRHBU5am65VvJRm2UU/acWsA+buUD3+tqI7LfnHFvX9PZCttaq9tDu80SS5ipWjVLK
+	 wG4s5zFa6U0YfcEM1rUu4s5WaRHdE4dHSHMSLgjTRFKdrXQtWM8otKbdMyW54ZDIkUqHU
+	 QSIok51S39JRtutTuVcLBVT0miOLlzCHNBgZ/2th36GPk2SNK8/oclgX7Pl9B1DbXt1O5
+	 NCad2HX+AG4NZFVfK5CEg5uhBh9AY1LH/tVfodKoZyl3AfFMKVki4BvmW9Un60X6/Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728081;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=L8ndvepEOezulk26fTp37Fupvj2FkwUvZNmm5lhnx3Y=;
-	b=xFEOLFsLR9JOkI7tQVGTca3Wf136zXPj+rs7PuCMyGyO79VwtIzqXX0E7g/bv3IcUfsM
-	 cGmNC8VaXZb2KbNWOES0kgLGdoBV4+XnqXDSoWDqvYHjNYm83rK9ycP6Sp80WCiN2nOa8
-	 KOlVwx3F0e1qDvqO6S0HNqo65Yr0YkzeH+vu2nfY1YaAtX2OeIyG9FhTOMCCaz/vpH43l
-	 xioCHnWmT8KaoXMrqGOWhgNG/+A1rdlga878SaUBIlw9IO3rPHQdVxryV8J+r4RWhWnNz
-	 +ODIkQi1xqqhxL6rR+IZYYFviFsKqCLo4Rj1g+IvadTycCAYZdtjhm0uhqAA9ixnxpg==
+	bh=787F42E7wLkMn7dLB3CM93vsJb/LwkN//y+f1ILJ3fg=;
+	b=npKoKM/bX7eR0IgBCwpO1lacHqyG4k5ALpsGh6ECEdlRy5E4IFGs23f9NcIDM3RMnhkE
+	 mdZtFUrb6EazIbv/uMgvW731aBd4/y+whKu5jAKA47fKnrytjQj8kI659CdD35G+dgy6F
+	 APdkhEgf+N+hsM4+ofGZCvF10vwvWVv6PKxdq/OILEASQ9XcwWF8HGNnZOxHUUMnhLUk0
+	 SDly7tdMTuvsJMCpZ8ytOFcp+xMbcEfmgVLPO5KuZjpZwtqJn7+WsZ6rMEa0jaeCQis16
+	 bA4M9g1YyHFdhQodvQHOhAnttiOPAcMRcJg4fqmBn/vo5+6i4uMh/osdWdFYUgl2lEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxSQlsTX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vvim0LlS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16EF606A33F;
-	Sun, 20 Dec 2026 00:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060EF60A261A;
+	Sun, 20 Dec 2026 00:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxSQlsTX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075A31F000D9;
-	Sun, 20 Dec 2026 00:54:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vvim0LlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F17C1F000DD;
+	Sun, 20 Dec 2026 00:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728074;
-	bh=L8ndvepEOezulk26fTp37Fupvj2FkwUvZNmm5lhnx3Y=;
+	s=k20260515; t=1797728080;
+	bh=787F42E7wLkMn7dLB3CM93vsJb/LwkN//y+f1ILJ3fg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lxSQlsTXZH2Do5JaGQQoPxs3P3kSbEhGPetLHzivYTYWzzDtyOIsMUi2ZrVDM/hS+
-	 /toQ2Mbj5Sq0r/kIcjG0vQtWs7/ezCfF1fX08a4Ykzze1OSp7HcbwlKAf7MmA35jjk
-	 2Qutsb16D9iRkxOjhRDnNWxd2EOWF4ueTXy/ePL98E9kAk3iOy43M17lwU+9Lo2e83
-	 wxqGdjBRIqp5h2e+Uer/rLA9utruaqQwL/EayOlbVZFFz3rNHeNkvG1Gtjsb2ZAfzc
-	 26oy4dJHrd/BhV3G+MZY/hAsWszvxAhFnNhrOLHQeKMk9VkbwTC3FfmAwF/m5YFOEn
-	 fI/RAQeNgkg6w==
-Subject: Re: [PATCH net-next v12 03/12] r8152: add rtl8157_change_mtu() for
+	b=Vvim0LlSE8tppAfXERX/8vqxWJyl6rALrAKmrjE2iStAVvX3RG1HJ0QUnuR2Bm4Rj
+	 yokCQRIxqV5VCj98hllcKp7QE45biJygbwRoXm1tb1TW3Zn4/Yu4ncAdGNKb3RBcid
+	 wWNL0qc8g6DKWaZGcnTTDlx1pDOjb/NmOVtxs8++1GsUGIfpEFxAM1xQCTp9D+VB2K
+	 PymJUQB5sUqJ08ZInNJI+iS34TVb5Oo2J6JyqyElY6QoM6Cjew+qCq5jmjPFHrST9d
+	 Rp7mtGnIiK4hM9FiGti0Qa+HMsgIHKxlwOY+iuO28MEYnXTODB5DXy279XFw6j06AY
+	 G9KFso0TLZ7rw==
+Subject: Re: [PATCH net-next v12 11/12] r8152: add TGPHY register access for
  RTL8157 and RTL8159
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
@@ -48,11 +48,11 @@ Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Sun, 20 Dec 2026 00:54:33 +0000
-Message-ID: <179772807354.3147.11114002168345024205@kernel.org>
-In-Reply-To: <20261218053749.45769-4-nic_swsd@realtek.com>
-References: <20261218053749.45769-4-nic_swsd@realtek.com>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:54:39 +0000
+Message-ID: <179772807981.3147.3665300038342084800@kernel.org>
+In-Reply-To: <20261218053749.45769-12-nic_swsd@realtek.com>
+References: <20261218053749.45769-12-nic_swsd@realtek.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,70 +65,180 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] This patch carries two Fixes: tags (fd3c7d080df5, ad2a55b63b41),
-  so it is likely to go to stable, but the commit message never says…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In wait_tgphy_cmd_ready() (drivers/net/usb/r8152.c), one busy-
+  bit timeout on an ordinary PHY register access calls…
+- [Low] The commit message says that marking the device inaccessible on a
+  TGPHY busy timeout is done "as for the other hardware timeouts", and…
+- [Low] The commit message describes a functional bug on RTL8157/RTL8159:
+  the driver's OCP GPHY base switching…
 
 --
 
-r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
+r8152: add TGPHY register access for RTL8157 and RTL8159
 
-This patch adds rtl8157_change_mtu() for RTL8157 and RTL8159. The new
-helper sets PLA_MTPS from the configured MTU: max_pkt_size / 64, at
-least 10K and capped at 0xff. The old code used the fixed MTPS_JUMBO
-from rtl8156_change_mtu(). rtl8156_up() now calls
-tp->rtl_ops.change_mtu(), so each chip uses its own helper.
+This commit routes ocp_reg_read()/ocp_reg_write() through new per-chip
+rtl_ops.phy_read/phy_write hooks. RTL8157 and RTL8159 now use the TGPHY
+command channel instead of the OCP GPHY base switching, which can race
+with the firmware's own PHY accesses. A TGPHY busy-bit timeout marks the
+device inaccessible until it is reset or replugged.
 
-> RTL8157 and RTL8159 used rtl8156_change_mtu(), which programs a fixed
-> MTPS_JUMBO. Per the datasheet they need an MTPS scaled from the
-> configured MTU instead: max_pkt_size / 64, at least 10K and capped
-> at 0xff.
+> The legacy OCP GPHY
+> access goes through OCP base switching shared with the firmware's own
+> PHY accesses, and the two can race when the driver and the firmware
+> access the PHY at the same time.  Use the TGPHY channel for these
+> chips instead; older chips keep the OCP path.
+
+[Severity: Low]
+This describes a race in r8152_phy_read()/r8152_phy_write() on chips that
+already have support in the driver. Because tp->ocp_base is cached,
+PLA_OCP_GPHY_BASE is not rewritten, so the driver can access the wrong PHY
+page.
+
+Should this carry Fixes: tags for the commits that added these chips?
+
+Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
+
+Other fixes in this series use these tags, for example "r8152: add
+rtl8157_unload() for RTL8157 and RTL8159" and "r8152: add
+rtl8157_change_mtu() for RTL8157 and RTL8159". Without the tags, stable
+tooling will not pick up this race fix for kernels that already support
+these chips.
+
+> If the busy bit does not clear in time, the device is marked
+> inaccessible, as for the other hardware timeouts, so the remaining
+> accesses of a register stream end early instead of each waiting for the
+> timeout.
 
 [ ... ]
 
-> Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
-> Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
+> Marking the device inaccessible only latches the failure, as
+> r8159_wait_backup_restore() does: no reset is queued, and the device
+> stays unusable until it is reset or replugged.
 
 [Severity: Low]
-Could the commit message say what goes wrong with the fixed MTPS_JUMBO
-on these chips?
+Are these comparisons accurate?
 
-With two Fixes: tags this patch will likely go to stable. The message
-only says the chips "need" a scaled MTPS "per the datasheet". It does
-not give the user-visible symptom, such as dropped or truncated jumbo
-TX frames, a TX hang, or something else. It also does not say which
-MTU range is affected.
+The sibling command channel helper wait_cmd_ready() uses the same busy bit
+layout and the same 2000/20000 us poll. It only returns the error to
+ocp_adv_read()/ocp_adv_write():
 
-The change also reaches users who never set a jumbo MTU. The old value
-was 0xc0:
+static int wait_cmd_ready(struct r8152 *tp, u16 cmd)
+{
+	return poll_timeout_us(u16 ocp_data = ocp_read_word(tp, MCU_TYPE_USB, cmd),
+				!(ocp_data & ADV_CMD_BUSY), 2000, 20000, false);
+}
 
-drivers/net/usb/r8152.c:
-    #define MTPS_JUMBO		(12 * 1024 / 64)
+On timeout, wait_autoload_done() only calls dev_err(), and
+r8153_phy_status() gives up without latching anything.
 
-rtl8156_change_mtu() wrote that value for every MTU:
+r8159_wait_backup_restore() does not latch either. Its caller r8157_init()
+calls rtl_set_inaccessible() once during init:
 
-    ocp_write_byte(tp, MCU_TYPE_PLA, PLA_MTPS, MTPS_JUMBO);
+	if (r8159_wait_backup_restore(tp)) {
+		rtl_set_inaccessible(tp);
 
-The new rtl8157_change_mtu() does this:
+So latching on a single PHY register access timeout looks like a new
+policy, not existing practice. Could the commit message say so?
 
-    /* Use at least 10K for MTPS */
-    ocp_data = max_t(u32, max_pkt_size, 10 * 1024) / 64;
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index c00168f7145af..20402ab8d4caf 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
 
-When mtu_to_size(mtu) <= 10240, PLA_MTPS is now 0xa0. That includes
-the default MTU of 1500 (max_pkt_size = 1522). So the default-MTU
-value drops from 12K to 10K.
+[ ... ]
 
-At the top of the range, max_mtu for RTL_VER_16/17 is
-size_to_mtu(16 * 1024). That gives 0x100, which is capped to 0xff.
+> @@ -1672,6 +1681,60 @@ static void ocp_reg_write(struct r8152 *tp, u16 addr, u16 data)
+>  	ocp_write_word(tp, MCU_TYPE_PLA, ocp_index, data);
+>  }
+>  
+> +static int wait_tgphy_cmd_ready(struct r8152 *tp)
+> +{
+> +	u16 ocp_data;
+> +	int ret;
+> +
+> +	ret = read_poll_timeout(ocp_read_word, ocp_data,
+> +				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
+> +				!(ocp_data & TGPHY_CMD_BUSY),
+> +				2000, 20000, false, tp,
+> +				MCU_TYPE_USB, USB_TGPHY_CMD);
+> +	if (ret) {
+> +		rtl_set_inaccessible(tp);
+> +		dev_err(&tp->intf->dev, "TGPHY cmd busy timed out\n");
+> +		return ret;
+> +	}
 
-Could the commit message mention the symptom being fixed? Could it also
-note that the MTPS for the default MTU drops from 12K to 10K, so stable
-maintainers can judge the risk?
+[Severity: Medium]
+Can a single 20 ms TGPHY timeout leave an RTL8157/RTL8159 unusable until
+it is replugged?
+
+This branch only sets RTL8152_INACCESSIBLE. The existing register access
+failure path in r8152_control_msg() sets PROBE_SHOULD_RETRY during probe.
+After probe, it queues a bounded reset:
+
+	if (!test_bit(PROBED_WITH_NO_ERRORS, &tp->flags)) {
+		set_bit(PROBE_SHOULD_RETRY, &tp->flags);
+		return ret;
+	}
+	...
+	if (tp->reg_access_reset_count < REGISTER_ACCESS_MAX_RESETS) {
+		usb_queue_reset_device(tp->intf);
+		tp->reg_access_reset_count++;
+
+The flag is only cleared by rtl_set_accessible() in rtl8152_post_reset().
+Nothing on this path schedules a reset that would get there.
+
+During probe, a timeout can happen on this path:
+
+rtl8152_probe_once()
+  tp->rtl_ops.init() -> r8157_init()
+    r8153_phy_status()
+      ocp_reg_read()
+        r8157_phy_read()
+          wait_tgphy_cmd_ready()
+
+rtl8152_probe_once() only checks PROBE_SHOULD_RETRY before it sets
+PROBED_WITH_NO_ERRORS and returns 0. Would that register a netdev that
+cannot be used?
+
+The 20 ms budget is also much shorter than the time the driver allows the
+PHY to stay unready elsewhere. r8153_phy_status() polls up to 500 x 20 ms,
+rtl8152_set_speed() polls for BMCR_RESET to clear, and
+rtl_phy_patch_request() waits on patch mode.
+
+If one TGPHY command in those sequences is slow, the loop in
+r8153_phy_status() stops early:
+
+	for (i = 0; i < 500; i++) {
+		data = ocp_reg_read(tp, OCP_PHY_STATUS);
+		...
+		msleep(20);
+		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+			break;
+
+and the device stays marked inaccessible.
+
+The commit message says recovery is left to a separate series. The last
+patch in this series, "r8152: enable UPS for RTL8157 and RTL8159 QFN68",
+adds another latch-without-recovery path in r8157_ups_en(). No recovery is
+added there either, so this is still open at the end of the series.
+
+> +
+> +	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : 0;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218053749.45769-1-nic_swsd%40realtek.com
