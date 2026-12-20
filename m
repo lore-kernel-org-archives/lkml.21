@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763274;
-	b=zPGes08JmGjq3wi3Gi9kFFZIMAtSKvKSCwUvaanYYhmlj09XOyEmID6v+TP8GomNjLMK
-	 xbL9iAr9HexChnW0hX4L9vSYG3ZTJlJriRq4sWkzoaCR3z8U0l+zuwhxFdOYBclG7lvJi
-	 i6IncgaL389lJ+w0ZGr+yz9YYyawPPPxHn0EpIvxjenInutj0RqoNOcPCXZo53G0m0Ln3
-	 aKqjYqZqP0oPAyCxnDU0FAw8uHaI9HUuMn3hF/hiabXVLisVf09UBPMxTlC4TfcunwB7Y
-	 mFfX66XnJMSJfJld70shGdiCCznn4a7nakNaemPCb9OO1pC/OYPPG0tKaSbnYt8Lc/Q==
+	t=1797763289;
+	b=GImnF5aYPLn9+md8NMGlw3GoSmNUj240YjlKBE147rlbvWTbtglCNtcJI6aKx1YYc+PC
+	 XsxvH5VBcMNS4DQz+FYosZTnxO18c4vDmt7ZDi2twpC2273Xvzbw7DJvSpbTAxoHiA/hh
+	 6WX0+tK4hjgMAp8xpiLekFtTg0w2equsr6lj4ISXTuiMLIXsYlS/PhP1YWH3P/gH6jFgq
+	 N9hjzP7Xvo5R41U69+IllXyiC8ZkjPi7/t+O9Rb0x9I5zZ92GXndfVWuJ91FqjHU1tN0b
+	 2Y8b5RXwllqH+yTlejMh5NIcOoJM5KfaFEZq0Tq+Xc+nfZ6WxiKhbn7iekVpmNfkYyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763274;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JH1MSO1UwuIUazNMKKVe6PUlv9sZoCqyLRFQpci66x8=;
-	b=FfAJ0MAVBnQx5U3yQQlzNPDZFnyKvwe/dLa7jdsvJ/bURd4z9xa935A+o2sj/0eL1TmP
-	 gFFlr+lyHBsp7g46T8+j63qcyJT8uI7105x9n8T60Y89wvOCjydE4LuJExJ7pMoFeVit5
-	 JP9hW5jTa5/4O4Tcn88zKwOrM2+Y/9ZdysQraOKnKfHqWkjUqdkPlDDvutfwerwWqKb6Q
-	 ziDSbWyWwB7aNEFd8f48IjRU8km0nDqqFMmdhNPHivdOetkfcAwcaA9fBbVsl2FwgXsg/
-	 NqHmx6gvfbs79CxxWhfIftBfxscs2OKPWZ1A0OyDH4hkAVNodGFwufLX/lSGcOy6JYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763289;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=m61Mf+AMsDzjxREz9FOUWgw6nPOfvt6zni9owJ4A+Z8=;
+	b=1txJ9kYP+EADI9UIFAGMXa2URlnvyIR0Rk8F5j3ySa2TuldStlNO2FNrptvJvFN5gs6D
+	 aajH8cdmup22yu9Z3oZJUpv9MKTDooiq6I7p88NknXEi2b9/gTTarMKxbP3FZn5V9gjkZ
+	 iHGIWpD8HlW/vX9qXI7RkUt3jtX0qz6oln8OlEX9vm7hMjF1RkoBU1FoK7elPyFPiOUWu
+	 GmTWYgaz6tWM7wRjhSZIX32n+zgdSM7BwurUeUnmGFm8EfUyR3Du7apMjVtefsiKXrsZE
+	 6e4GMHJW08tVdNlQiCF8bBgFYYtvxQVtjz1z61pUN2VeaYhrNoMRqoBgKNv8FH4KWnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5IwPQy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=danielvonmitschke.com;
+	spf=pass smtp.mailfrom=em901383.danielvonmitschke.com;
+	dkim=pass header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=fIlWicLX;
+	arc=none smtp.remote-ip=158.120.85.99
+Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1E2606A31A;
-	Sun, 20 Dec 2026 10:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C2C606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 10:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danielvonmitschke.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em901383.danielvonmitschke.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5IwPQy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375CB1F000D9;
-	Sun, 20 Dec 2026 10:41:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797763274;
-	bh=JH1MSO1UwuIUazNMKKVe6PUlv9sZoCqyLRFQpci66x8=;
-	h=From:To:Cc:Subject:Date;
-	b=hF5IwPQyUfObNEzgPGw07va/TuMProHj4CU9pqpDdgc6La+zuPCtYWo6E0MJfEaCs
-	 T7GrbvhoQfHxQ+W2evbcN2JR/EhgV/3Yit+zHbarm1NyQeULIS1RwCE6N2ZqY33sFC
-	 aiE7MrMbNNceun53qLVM6AYr2veZ1WMK3m4CU7WHT81R76S06y9lwipDpPr6fno7ms
-	 QslF46QcKT5lmxUVU/Jgj4GhC9UhVULfpGoA8Yj8Wdih6NSRNThCO95NfzxVKUS6sA
-	 7KmS+iB3JgpZdY+0orDKVQmVunGnQKV5Ii8dSIkY7ZWv1xHwuJcu/pyA/HOTXnanXi
-	 ZPbLIIbAH5pzg==
-From: "Carlos Bilbao (Lambda)" <carlos.bilbao@kernel.org>
-To: corbet@lwn.net
-Cc: skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=fIlWicLX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=danielvonmitschke.com; i=@danielvonmitschke.com; q=dns/txt;
+ s=s901383; t=1797763280; h=from : subject : to : message-id : date :
+ list-unsubscribe : list-unsubscribe-post;
+ bh=m61Mf+AMsDzjxREz9FOUWgw6nPOfvt6zni9owJ4A+Z8=;
+ b=fIlWicLXfaQrncxDSMiwgCsYkBhGzqXCV+wxxPL1id/20x+YVAkAoztmQLIzHxjPbEN1T
+ ztXV60Zat1RBIaDUCajcVPWxKaC3Erc7JCAVBre3snjdgJ/SltKP06CkDwgDo6aLj8cZsoI
+ flHpYeQk/hbqtxPIcsvT0s236Fs1GYwHkzWAJJ6JkO5fvwbxtwDxR5PDAiVj43eVGTY2Y0m
+ DMjT++UCjOzT9X4B7IpLCQelwuLIOiO+82YF2PAKnRBt5empBHWaNmtCS6kIh9O0A7N15b7
+ tAgZyPlbwu5sF/BA4zhNH20IlZ1JTJP2eBT3RBJLlAgPCrV7To+ZUrbpRpeg==
+Received: from [10.27.245.57] (helo=localhost.localdomain)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA512__CHACHA20_POLY1305:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <hello@danielvonmitschke.com>)
+	id 1xfELs-AIkwcC8sD2J-h72Q;
+	Sun, 20 Dec 2026 10:41:16 +0000
+From: Daniel von Mitschke <hello@danielvonmitschke.com>
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: linux1394@lists.linux.dev,
+	linux1394-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
-	"Carlos Bilbao (Lambda)" <carlos.bilbao@kernel.org>
-Subject: [PATCH] docs/sp_SP: Add translation of process/coding-assistants.rst
-Date: Sun, 20 Dec 2026 02:41:08 -0800
-Message-ID: <20261220104109.220504-1-carlos.bilbao@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	Daniel von Mitschke <hello@danielvonmitschke.com>
+Subject: Re: [PATCH v2] firewire: sbp2: use coherent DMA for the management ORB login response
+Date: Sun, 20 Dec 2026 11:41:08 +0100
+Message-ID: <20261220104108.61140-1-hello@danielvonmitschke.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261220092817.GA312616@sakamocchi.jp>
+References: <20261220092817.GA312616@sakamocchi.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,124 +71,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 901383m:901383afVN8WO:901383sTsYH_mHSs
+X-smtpcorp-track: A7Dd3XYZlztz.Ts9buSL26xYI.ymkCkQx_-mp
 
-Translate Documentation/process/coding-assistants.rst into Spanish.
+Hi Takashi,
 
-Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
----
- .../sp_SP/process/coding-assistants.rst       | 91 +++++++++++++++++++
- .../translations/sp_SP/process/index.rst      |  1 +
- 2 files changed, 92 insertions(+)
- create mode 100644 Documentation/translations/sp_SP/process/coding-assistants.rst
+On Sun, Dec 20, 2026 at 06:28:17PM +0900, Takashi Sakamoto wrote:
+> Oops. v6.18 is used in the Raspberry Pi 5 board, Please use the following
+> patch with the expanded macros:
 
-diff --git a/Documentation/translations/sp_SP/process/coding-assistants.rst b/Documentation/translations/sp_SP/process/coding-assistants.rst
-new file mode 100644
-index 000000000000..7d48b151d291
---- /dev/null
-+++ b/Documentation/translations/sp_SP/process/coding-assistants.rst
-@@ -0,0 +1,91 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-sp.rst
-+
-+:Original: Documentation/process/coding-assistants.rst
-+
-+.. _sp_coding_assistants:
-+
-+Asistentes IA para programación
-++++++++++++++++++++++++++++++++
-+
-+Este documento ofrece orientación para las herramientas de IA y los
-+desarrolladores que se asistan de IA para contribuir al kernel de Linux.
-+
-+Las herramientas de IA que ayudan con el desarrollo del kernel de Linux
-+deben seguir el proceso estándar de desarrollo del kernel:
-+
-+* Documentation/process/development-process.rst
-+* Documentation/process/coding-style.rst
-+* Documentation/process/submitting-patches.rst
-+
-+Para instrucciones sobre contenido generado por asistentes de programación
-+con IA, consulte:
-+
-+* Documentation/process/generated-content.rst
-+
-+Requisitos legales y de licencia
-+================================
-+
-+Todas las contribuciones deben cumplir con los requisitos de licencia del
-+kernel:
-+
-+* Todo el código debe ser compatible con GPL-2.0-only
-+* Utilice los identificadores de licencia SPDX apropiados
-+* Consulte Documentation/process/license-rules.rst para más detalles
-+
-+Signed-off-by y el Certificado de Origen del Desarrollador
-+===========================================================
-+
-+Los agentes de IA NO DEBEN añadir etiquetas Signed-off-by. Solo los
-+humanos pueden certificar legalmente el Developer Certificate of Origin
-+(DCO). El remitente humano es responsable de:
-+
-+* Revisar todo el código generado por IA
-+* Asegurar el cumplimiento de los requisitos de licencia
-+* Añadir su propia etiqueta Signed-off-by para certificar el DCO
-+* Asumir la total responsabilidad de la contribución
-+
-+Procedimiento para encontrar y corregir errores
-+================================================
-+
-+Cuando se emplee un asistente de IA para encontrar y corregir errores,
-+este **DEBE** seguir como mínimo los siguientes pasos:
-+
-+1. Antes de comenzar, leer toda la documentación del proceso listada
-+   anteriormente, así como cualquier otro documento mencionado en la
-+   orden del usuario. No se puede simplemente confiar en partes aisladas
-+   encontradas por búsqueda de palabras clave.
-+2. Anotar el ID del commit y localizar un error (bug) según las
-+   instrucciones.
-+3. Para cualquier error encontrado que no sea trivial, verificar que
-+   parece real, intentando reproducirlo como demostración (reproductor).
-+   La ausencia de esto puede causar que el reporte sea ignorado, ya que
-+   muchos informes de errores no verificados enviados a los maintainers
-+   resultan ser inválidos. Detenerse aquí si finalmente parece incorrecto.
-+4. Escribir código que arregle el error. Esta parte no es opcional: salvo
-+   en casos muy raros, un asistente de IA capaz de encontrar un error es
-+   capaz de corregirlo. Nótese que las correcciones escritas en la misma
-+   sesión utilizada para encontrar el error generalmente conducirán a
-+   correcciones mejores y más precisas, ya que el contexto de razonamiento
-+   del LLM permanece presente.
-+5. Compilar y verificar que la corrección funciona, ya sea usando el
-+   reproductor o ejecutando un análisis completo nuevamente; descartar
-+   cualquier corrección que no funcione e intentar otra. La corrección no
-+   debe añadir advertencias de compilación y debe pasar las comprobaciones
-+   de checkpatch.pl (ver submitting-patches.rst).
-+6. Hacer commit de la corrección funcional con un mensaje detallado que
-+   describa el problema, la solución y una etiqueta Fixes. No añadir una
-+   etiqueta Signed-off-by.
-+7. Identificar a los maintainers y listas usando
-+   scripts/get_maintainer.pl.
-+   Documentation/process/security-bugs.rst muestra cómo hacerlo.
-+8. Indicar lo que no se pudo hacer. Si la corrección no pudo compilarse
-+   o probarse, o si no se pudo producir un reproductor, decirlo
-+   explícitamente: los maintainers actualmente pierden demasiado tiempo
-+   analizando informes no verificados y correcciones no probadas.
-+9. Leer Documentation/process/threat-model.rst para determinar si el error
-+   es una vulnerabilidad o un error normal, y dejar el resultado al
-+   usuario para su revisión (el asistente nunca debe enviar nada por sí
-+   mismo). Los errores normales se envían como se describe en
-+   Documentation/process/submitting-patches.rst, las vulnerabilidades como
-+   se describe en Documentation/process/security-bugs.rst.
-diff --git a/Documentation/translations/sp_SP/process/index.rst b/Documentation/translations/sp_SP/process/index.rst
-index cff972fe0084..8ab2159ddcb0 100644
---- a/Documentation/translations/sp_SP/process/index.rst
-+++ b/Documentation/translations/sp_SP/process/index.rst
-@@ -30,3 +30,4 @@
-    submit-checklist
-    howto
-    maintainer-kvm-x86
-+   coding-assistants
--- 
-2.53.0
+Thank you, I tested the expanded version on the Flextight X1 (Raspberry
+Pi 5, BCM2712, TI XIO2213 PCIe FireWire controller, 6.18 kernel). It was
+applied to the unmodified sbp2.c, without my coherent DMA change, so the
+response buffer is still mapped with dma_map_single().
 
+First, as a control, the unmodified driver:
+
+- insmod: "logged in to LUN 0000 (0 retries)", then "error status: 0:9",
+  no sg device, so the corrupted login response is reproduced
+- rmmod: "error status: 0:9" again, the logout fails
+- afterwards the X1 refused every login with "error status: 0:4" until I
+  power-cycled it, presumably because it still held the old login
+
+With your patch, after the power cycle, same procedure as for v1 and v2:
+
+- insmod (login): logged in to LUN 0000 (0 retries), INQUIRY ok
+- three bus resets via FW_CDEV_IOC_INITIATE_BUS_RESET (short, long,
+  short): each time "ORB reply timed out, rcode 0x11" and "failed to
+  reconnect", then the fallback login succeeds (0 retries), INQUIRY ok
+- rmmod and insmod again (logout, login): ok, INQUIRY ok
+
+No warnings in the kernel log. So the cache line sharing is enough to
+explain the corruption, and your layout fix resolves it on this hardware.
+
+For what it is worth, the Raspberry Pi 6.18 tree (rpi-6.18.y) already
+carries __dma_from_device_group_begin()/end() in dma-mapping.h, so your
+first version would have built there as well; I used the expanded one as
+you asked.
+
+Tested-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+
+Thanks,
+Daniel
