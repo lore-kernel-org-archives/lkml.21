@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873801;
-	b=VpKkyEq+MZSHgbG7DGohJagObOhqaDmfNv08zCl0w5y97u+Um71R+ykBUb2JfZz9CKJn
-	 UkmXr6WLvloejKo+l0L1FBJNXOTdmCJLDqKXVhb2Pw8R8rJmfC/wbjFZ4TxmLHPa1GPUt
-	 Rg+lK6LClcfkiXGjQkvtDDy1t+ljHhtXU1yLOR/Br+CbgpeudzFWMuhVGhi+VDi29CaZF
-	 oNvH0Xw+ziBKshX8i+HHLtZFdvDk/Dc7rPyZsqPyvVsy4Xd7lD2xHxFe/Xsiz2Q6/hMJI
-	 IS0rXFFaGsOkXSlviRohJcHBmNEJjYELyPqc1dvI13JD1LMyQSKtqsVmUv/WEZRfzdg==
+	t=1797873791;
+	b=rvZn0vDaZeJyiNpM3vkmLVJp+EChTNScCI1F44qkN5/TyWAmPQnRwVhLjcN2c1rAQEXK
+	 Tde3vZXwlYrEKk9IZX8V3yEfed9eRZLz9l2UDx5oEJzvp4yWyz0c/aZkbUMRu2QljMFZb
+	 13HT7M9am7HCLdiWiJb5cmVc5ak3+QqmQtZGDy4OPJTxmjQTo+i5KONYpP5FxOdqbzrgh
+	 qg1pULFIbmhcXPcHaKv7A1GtvzEP5tLMRtO4vF8ogJb+bR1X+dZ5EUgR0EWmeb/4klizm
+	 LnoU4DaJWzie5stNNlVJDM4DnTpSRa73exyZdu8DFi9ziE2vEnnYmVcTEIG7cpnAOXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
-	b=eqMT2DUZXJr99LHksj8jkIDpiL1rH6WdyF2735NtAPc5iik2vvqedkZ4BsEen0nht0Y4
-	 GpO13O9eOUs+IbUKvE6/xRPcQoVBDShtR4Q0Kh/Wm6uUO4BiqoKcHhownvqTUOV+efCiR
-	 Pn5I75l0iHMlOSCgYW3z3z7Vi4mkCPTLAWdD6ALmb9Z3aQmCuTuuUNXZYZOR/W8ptiqZs
-	 wicSuCDlg7VKgI3BancmL3QBfKW2t7877sBzRO/oKZJ/iNAksk9hxY8rkaV8y2iwe9Sa5
-	 ezncwkZYYlMQKu4UL4YR8PhekvIOg6SqTZs9Er85sEHIfnp50bFiLcr/iwGlai8zRUA==
+	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
+	b=D3Oxk1ltS/HgWuVK0z7lpvYpAeCwWgdB4EWaJzPmodbaxRtElBHuGAUXM+q8Wuy8NUk9
+	 eZtPZqmK7wW0PrzelpP/jZocOwW8zu3pCEaIY7YexnbxHqZlkaEuao/Tdpf5/OOZAdwgm
+	 cxzxkztdBFI4LMpmYSpdjbbwCS7H1ICBozYUMJ6CcR51O5Fo+KcUMySkWbOwHhk8hN3Sv
+	 44CT4tzakDN4/4tvKIqobNN7k6nGZs9A955KFEUjmnm05fzfpdj2ThAqghYOptLnle5e/
+	 7f/piIl/cdyxuaIvPmIhF8EajKrlz4QQFmt0agHB6l4dAJiemFO9HxcSv6/DkaHQ1Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VL/LlNbu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8839B606CB69;
-	Mon, 21 Dec 2026 17:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF799607204C;
+	Mon, 21 Dec 2026 17:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7869B1F000DC;
-	Mon, 21 Dec 2026 17:23:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL/LlNbu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9F11F000DA;
+	Mon, 21 Dec 2026 17:23:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873801;
-	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
+	s=k20260515; t=1797873791;
+	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P2u9wVgA5ybvXm5aboTXu84dcw3ro/2KzIdI1Q3FhW4/d7u7BobAZQE6/EHnlfqiI
-	 82qMeiilmysq2S+YrIQ5QAqPrPJw+Ype7hXazWuHGLDUPHDAx2BeYS7OToc8n5BISU
-	 k229K6MqRkL0r/sr70NlJtP79tTmW53trPLS8pSBH2X5GxGyXbX6qwdCOLtnKlNtga
-	 9+MBw1+lSr+RtJoXCdC/dsQLoMyQdmYs7W69ARG7lMLoWRiD6Tgy2rYMOMXzMcYOVQ
-	 YAnqTSC8BoaHBDv3PcVmLigDeXH+DMiDO5K9fVjg3p4GRs2cTmbK8CxIMy7YIONn84
-	 K1vctldPoYe6A==
+	b=VL/LlNbuey/KDMPI+7nxGHoVASDTR+x+Fes1xTYlsqL19nAHj+H5VWEakhbbKRX4K
+	 OZ4cNgaU/3l7fF5GLbAQ1F4YctJQqKcSi6/tAILTyjWbV9cN3Pjf+ORiKVS8pAekDb
+	 XSKy71vPkGtPz1n93FHF730t1LfH2fjMKoUVDO+6yvbM6gQGH/Gvl9ftmRCjzNHLGP
+	 rWQydue0qFIWuxclZPMEGsb6OIQLE0D+N/dpxQflr0oVtEkITKxanXKW4Dn0aifeXF
+	 7gQjP7C8pLknRP8lF4nPm9oRn7kbihGidmUITRmEipsQhjFbHEAFmRTp06a82DMeuU
+	 KXvUD3G99FjqA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Minseo Kim <neck3922@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Heyang Tan <thy15333007817@163.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] USB: gadgetfs: Fix races and locking in asynchronous I/O
-Date: Mon, 21 Dec 2026 11:54:04 -0500
-Message-ID: <20261221171316.1184659-329-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound histogram debugfs output
+Date: Mon, 21 Dec 2026 11:53:59 -0500
+Message-ID: <20261221171316.1184659-324-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,595 +75,379 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alan Stern <stern@rowland.harvard.edu>
+From: Heyang Tan <thy15333007817@163.com>
 
-[ Upstream commit 4ea75eeaf4e55ef0447037f552abbaba4af06144 ]
+[ Upstream commit 5033daff1534a586536ee6e7f70f6886122464c5 ]
 
-It has been known for a long time that the asynchronous I/O handling
-in the gadgetfs driver is subject to multiple races and locking
-issues.  Even the very first version of AIO support -- see:
+nxpwifi_histogram_read() writes histogram entries to a PAGE_SIZE buffer.
+Each entry is formatted with sprintf(), so enough populated buckets can
+write past the allocation.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/drivers/usb/gadget/inode.c?id=75787d943ab3770270c6c3f6e154ab8e59f693ef
+Use scnprintf() with the remaining buffer space when formatting the
+histogram.
 
--- had weird locking in ep_aio_cancel(), a tacit acknowledgment that
-it wasn't being done correctly.  (I vaguely recall some discussion
-about this on the linux-usb-devel mailing list, eventually concluding
-that the problem was too hard to solve then.  See for example these
-threads:
-
-	https://marc.info/?l=linux-usb-devel&m=118530826204776&w=2
-	https://marc.info/?l=linux-usb-devel&m=119129049420190&w=2
-
-Note: usbfs2 was an attempt to update the usbfs API.  It never went
-anywhere.)
-
-Regardless, it's well past time to fix all these issues.  Minseo Kim
-has done very thorough testing, and all the races he was able to find
-are fixed by this patch.  So are the lockdep violations.
-
-The key is keeping explicit track of the various stages of
-asynchronous URB submission/completion as well as of AIO cancellation,
-because bad interactions between those two are responsible for the
-races.  Doing this required adding a new spinlock to serialize access
-to the new state variables, as well as making local copies of values
-belonging to a private data structure that could be deallocated at
-unexpected times.
-
-Fixing the lockdep problems required moving the usb_unlink_urb()
-operation to a separate worker thread (see the comment added to
-ep_aio_cancel()).  Aside from that, the overall structure of the code
-was not changed very much, although there is quite a lot of churn in
-several of the AIO-handling subroutines.
-
-Reported-by: Minseo Kim <neck3922@gmail.com>
-Closes: https://lore.kernel.org/CAFmvuTWc880R=mw7=kixfx3Yb8u9thLHPA7D=rm6a8p9dYBBDA@mail.gmail.com/
-Tested-by: Minseo Kim <neck3922@gmail.com>
-Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/c06cb937-6872-401a-8c94-1944f2838007@rowland.harvard.edu
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Assisted-by: LLM
+Signed-off-by: Heyang Tan <thy15333007817@163.com>
+Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# USB: gadgetfs: Fix races and locking in asynchronous I/O — backport
-review for v7.3.6
+**Backport `5033daff1534a` to the checked-out Linux v7.3.6 tree.** Its
+histogram reader contains the exact nine unbounded writes the patch
+replaces. A sufficiently large report can overwrite kernel memory before
+the read returns. The patch applies cleanly, and I compiled the patched
+object against this checkout. The functional trade-off is that an
+oversized report ends at `PAGE_SIZE - 1` bytes and can stop partway
+through a line.
 
-**Recommendation: backport to this tree (v7.3.6).** The commit fixes a
-reproducible KASAN null-pointer dereference and use-after-free in
-`ep_aio_cancel()`, reachable through the `io_cancel()` syscall, plus a
-self-deadlock in the same cancel path. The buggy code dates from before
-git history (2005) and is present here. The patch applies cleanly to
-this tree. Upstream it is 4ea75eeaf4e55, in mainline since v7.4-rc1,
-with nothing in mainline marked as fixing it.
+### Phase 1 · Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: nxpwifi`. The verb is **bound**. The
+stated intent is to keep histogram output inside its allocated page. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Heyang Tan
+<thy15333007817@163.com>` · `Reviewed-by: Jeff Chen
+<jeff.chen_1@nxp.com>` · `Signed-off-by: Jeff Chen
+<jeff.chen_1@nxp.com>`. These are all the trailers. |
+| 1.3 Body | The author identifies a one-page allocation followed by
+repeated `sprintf()` calls. Enough populated buckets produce an out-of-
+bounds write. The message gives no affected version, crash trace, or
+observed failure. |
+| 1.4 Hidden fix | The message explicitly describes a memory-safety bug.
+“Bound” refers to enforcing the allocation limit on every append. |
 
-**Step 1.1 (subject).** Subsystem is "USB: gadgetfs:"
-(`drivers/usb/gadget/legacy/inode.c`). The verb is "Fix": it fixes races
-and lockdep-reported locking problems in the AIO submit, complete and
-cancel paths.
+### Phase 2 · Diff
 
-**Step 1.2 (tags).**
-- Reported-by and Tested-by: Minseo Kim.
-- Closes: a lore link to the KASAN bug report.
-- Author: Alan Stern. Committed by Greg Kroah-Hartman.
-- Link: patch.msgid.link/c06cb937-....
-- There is no Fixes: tag and no Cc: stable, which is expected for
-  candidates under review.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/wireless/nxp/nxpwifi/debugfs.c`, with 17 insertions and 12
+deletions in `nxpwifi_histogram_read()`. |
+| 2.2 Before and after | The single hunk converts nine append sites.
+Four print the sample count, rate legend, and either the 11ac legend or
+a newline. Five print the base rates, 11ac rates, SNR, noise floor, and
+signal strength. Each now supplies the remaining page capacity to
+`scnprintf()`. All are on the normal read path. |
+| 2.3 Mechanism | The reader formats the report **before**
+`simple_read_from_buffer()` applies the caller’s byte count. A short
+read therefore offers no protection. A static calculation from the local
+format string and array size gives 6,556 bytes for the signal-strength
+table alone if all its counters are one. The checkout’s configured page
+size is 4,096 bytes. This is a capacity calculation, not a hardware
+observation. |
+| 2.4 Quality | With `r` bytes remaining, the kernel’s `scnprintf()`
+advances the cursor by at most `r - 1`. Once only the terminator fits,
+subsequent calls advance by zero. This bounds both the writes and the
+length passed to the copy helper. Reports that fit retain their
+formatting. [Local reader](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193) · [Formatter
+implementation](/home/sasha/linux-cve/lib/vsprintf.c:3011) |
 
-**Step 1.3 (body).** The author says gadgetfs AIO has had races and
-locking problems since AIO support was first added. The fix tracks
-submit/complete state and cancel state under a new `aio_lock` spinlock.
-It takes local copies of fields whose owning struct can be freed early.
-It moves `usb_ep_dequeue()` out of the cancel callback into a work item,
-because a synchronous giveback there deadlocks on the aio context lock.
-All races the reporter found and all the lockdep violations are fixed.
+### Phase 3 · Git history
 
-**Step 1.4.** This is an explicit bug fix, not a disguised one.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Every original append and the page allocation trace to
+Jeff Chen’s `73b01e57ed3e3`, “wifi: nxp: add nxpwifi driver for IW61x.”
+Ancestry checks place its first mainline release in v7.3. It is present
+in local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the blame-identified commit confirms it added the driver
+and reader together. No later commit on the path to local `HEAD` changed
+this file. |
+| 3.3 File history | The local file history contains only the driver
+introduction. On the candidate’s upstream history, the histogram change
+is the next commit touching this file. It was submitted as patch 1 of 2.
+|
+| 3.4 Author | The NXP wireless path search found this candidate as
+Heyang Tan’s only commit through the candidate revision and no commits
+by Tan on local `HEAD`. `MAINTAINERS` lists reviewer Jeff Chen as the
+driver maintainer and Francesco Dolcini as a reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:19769) |
+| 3.5 Prerequisites | The patch needs only the existing reader and
+`scnprintf()`, which the same file already uses. It applies
+independently of patch 2. |
 
-## Phase 2: Diff analysis
+### Phase 4 · Mailing-list evidence
 
-**Step 2.1 (scope).** One file, +151/−33.
-- New: the `aio_lock` spinlock, two state enums, and
-  `ep_unlink_worker()`.
-- Rewritten: `ep_aio_cancel()`, `ep_aio_complete()`, `ep_aio()`.
-- Small change in `ep_user_copy_worker()`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
+patch ID to v3 1/2. It found v2 and v3, and the newer-revision check
+found no later submission. On v2, Dolcini requested separate fixes and
+clearer commit messages, and questioned the lack of runtime testing. On
+v3, Chen reviewed the bounded formatter and suggested `seq_file` as a
+longer-term option. I found no v3 objection or stable nomination in the
+thread. [v2 discussion](https://lore.kernel.org/linux-
+wireless/20260918131537.904-1-thy15333007817@163.com/) · [v3
+review](https://lore.kernel.org/linux-
+wireless/arDmCFfgOGThdGxX@nxpwireless-Inspiron-14-Plus-7440/) |
+| 4.2 Recipients | `b4 dig -w` identified Heyang Tan, Jeff Chen,
+Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`.
+Chen supplied the `Reviewed-by`. [Original
+patch](https://lore.kernel.org/linux-
+wireless/20260919040253.590-2-thy15333007817@163.com/) |
+| 4.3 Bug report and testing | There is no linked incident or named
+reporter. The author reported an x86-64 build with `CONFIG_NXPWIFI=m`,
+`CONFIG_CFG80211=m`, and `CONFIG_DEBUG_FS=y`. In v2 the author
+explicitly said they lacked hardware and had no KASAN reproduction. The
+number of affected users is unknown. [Testing
+record](https://lore.kernel.org/linux-
+wireless/20260919040253.590-1-thy15333007817@163.com/) · [Author’s
+runtime-test disclosure](https://lore.kernel.org/linux-
+wireless/20260918131537.904-1-thy15333007817@163.com/) |
+| 4.4 Series | Patch 2 bounds a separate debug-info formatter also used
+for firmware dumps. The histogram reader does not call that helper.
+[Companion patch](https://lore.kernel.org/linux-
+wireless/20260919044439.1042-1-thy15333007817@163.com/) |
+| 4.5 Stable discussion | Searches by subject and reader name yielded no
+matching stable-list discussion. Direct archive access failed, and the
+b4 archive searches returned 404. A separate stable discussion or
+objection remains unverified. |
 
-It is a single-file fix confined to the AIO path.
+### Phase 5 · Code semantics
 
-**Step 2.2 (before and after).**
-- **`ep_aio_cancel()`:**
-  - Before: it read `iocb->private` and `priv->epdata` with no lock that
-    `ep_aio_complete()` also took, then called `usb_ep_dequeue()`.
-    Meanwhile `ep_aio_complete()` could free `priv` before it cleared
-    `iocb->private`, giving either a NULL dereference or a use-after-
-    free.
-  - After: it checks `priv` and its state under `aio_lock`, and runs the
-    dequeue from a work item.
-- **`ep_aio_complete()`:** it now clears `iocb->private` under
-  `aio_lock` first. It frees `req`, `epdata` and `priv` only when no
-  unlink is in flight; otherwise the unlink worker frees them.
-- **`ep_aio()`:** it calls `kiocb_set_cancel_fn()` and `usb_ep_queue()`
-  outside `dev->lock`, with `udc_usage` raised so unbind waits. It
-  handles a cancel that arrives during submission by re-issuing it.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `nxpwifi_histogram_read()` is the sole
+function changed. |
+| 5.2 Callers | `NXPWIFI_DFS_FILE_OPS(histogram)` installs it as the
+file’s `.read` callback. `nxpwifi_add_virtual_intf()` calls
+`nxpwifi_dev_debugfs_init()` after network-device registration to create
+the per-interface file. [File operations and
+registration](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Interface
+setup](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:2516) |
+| 5.3 Callees | The reader calls `get_zeroed_page()`, reads atomic
+counters, formats them, calls `simple_read_from_buffer()`, and frees the
+page. The copy helper trusts the available length supplied by the
+reader. [Copy helper](/home/sasha/linux-cve/fs/libfs.c:1143) |
+| 5.4 Reachability | Receive processing feeds the counters through
+`nxpwifi_hist_data_add()` and `nxpwifi_hist_data_set()`. A userspace
+read of the accessible histogram file invokes the formatter through VFS
+and debugfs, in the reader’s process context. [Receive
+path](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:149) · [Counter
+updates](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/util.c:1080) |
+| 5.5 Similar patterns | The same file already uses remaining-capacity
+`scnprintf()` in `nxpwifi_rdeeprom_read()`. The neighboring
+`nxpwifi_debug_read()` uses the separate helper discussed in patch 2.
+[Existing bounded append](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:624) |
 
-**Step 2.3 (bug type).** Race causing use-after-free and NULL
-dereference, plus a deadlock caused by lock ordering. I confirmed the
-deadlock in this tree:
-1. `io_cancel()` and `free_ioctx_users()` call `->ki_cancel` while
-   holding `ctx->ctx_lock` with IRQs off (`fs/aio.c:715-723` and
-   `2263-2269`).
-2. The old cancel callback calls `usb_ep_dequeue()`. In
-   `dummy_dequeue()` that gives the request back synchronously
-   (`dummy_hcd.c:812`).
-3. The giveback calls `ep_aio_complete()`, which calls `ki_complete`,
-   which is `aio_complete_rw()`.
-4. `aio_complete_rw()` calls `aio_remove_iocb()`, which takes `ctx_lock`
-   again (`fs/aio.c:1550`). That is a self-deadlock with IRQs off.
+### Phase 6 · Local applicability
 
-**Step 2.4 (quality).** The state machine is careful and was exercised
-extensively by the reporter over about three months under KASAN and
-lockdep.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The local `debugfs.c` blob is `ccaf0eae37e3d`,
+identical to the upstream patch’s preimage. All nine unbounded sites are
+present. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` succeeded. I also compiled the patched `debugfs.o` against
+this checkout’s configured x86-64 headers in a temporary directory. No
+source adjustment was needed. |
+| 6.3 Equivalent fixes | The unchanged preimage, the local file history,
+and inspection of the reader confirm that this checkout has no
+equivalent bound. |
 
-Risk is moderate because of the size. One detail worth noting:
-`ep_aio_complete()` reads `priv->epdata` after queueing `copy_work`. The
-resulting code is identical to mainline, so this tree would get no extra
-residual risk.
+### Phase 7 · Subsystem
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
+affected code is a diagnostic read in the NXP IW61x wireless driver. |
+| 7.2 Activity | The last 20 local NXP wireless path commits include
+fixes to SDIO timeouts, beacon parsing, and error handling. The driver
+is actively maintained, while the histogram reader dates unchanged to
+its introduction. |
 
-**Step 3.1 (blame).** Most of `ep_aio_cancel()` and `ep_aio_complete()`
-is from ^1da177e4c3f41 (v2.6.12-rc2, 2005). The bug is present in every
-stable tree, including this one.
+### Phase 8 · Impact and risk
 
-**Step 3.2 (Fixes target).** None. This is a long-standing bug.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using the supported NXP hardware with
+`CONFIG_NXPWIFI` and `CONFIG_DEBUG_FS` can expose the file. The
+checkout’s `.config` enables debugfs and leaves NXPWIFI disabled. The
+verdict covers users who enable this supported driver in the same source
+tree. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:2) · [Build
+rule](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/Makefile:33) |
+| 8.2 Trigger and access | An authorized reader opens the histogram
+after enough counters have accumulated to produce an oversized report.
+The file is `0644`, but the debugfs root defaults to `0700`.
+Unprivileged reachability depends on mount and directory permissions.
+Trigger frequency on hardware is unknown. [Debugfs access
+rules](/home/sasha/linux-cve/Documentation/filesystems/debugfs.rst:25) |
+| 8.3 Severity | **CRITICAL consequence** under the supplied rubric.
+Exceeding the allocation writes into adjacent kernel memory. The
+evidence establishes the write mechanism. No observed panic or privilege
+escalation was verified. |
+| 8.4 Trade-off | **High benefit for affected systems, low backport
+risk.** The fix removes a kernel memory overwrite from a supported
+diagnostic operation. Its cost is truncation of oversized diagnostics,
+potentially mid-line. The diff introduces no locking, allocation, or
+interface change. |
 
-**Step 3.3 (related commits).** This is patch 1/3 of a series.
-- 2/3 is 6f41c4ff394f5, which adds `is_read`. It is an independent fix:
-  AIO reads through `ITER_UBUF` have `to_free == NULL` (confirmed in
-  `dup_iter()` in this tree), so their data is never copied back to
-  userspace.
-- 3/3 is dfb7052396e35, which adds a dedicated workqueue so module
-  unload waits for work items. It depends on 1/3.
-- The dummy_hcd companion b263ff9b0fc5c is already in this tree.
+### Phase 9 · Synthesis
 
-**Step 3.4 (author).** Alan Stern is the long-time USB core and gadget
-reviewer.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | The decisive evidence is the exact local
+preimage, a verifiable capacity mismatch, complete coverage of the
+append sites, maintainer review, and successful application and
+compilation. The limitations are restricted default access, loss of
+trailing diagnostic text, and absence of hardware runtime testing. |
+| 9.2 Stable rules | All six criteria pass as detailed below. [Local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as a kernel memory-
+corruption fix. |
+| 9.4 Decision | Backport the histogram patch independently to this
+checkout. |
 
-**Step 3.5 (dependencies).** The patch applies on its own. 2/3 and 3/3
-are not required for 1/3 to be correct.
+| Stable criterion | Assessment |
+|---|---|
+| Obviously correct and tested | **PASS.** The formatter’s return
+contract proves the cursor bound. The author reported a build, and the
+patched object compiled locally. Hardware runtime coverage remains
+unverified. |
+| Fixes a real user-facing bug | **PASS.** The registered read callback
+can format more text than its allocation holds. |
+| Fixes an important issue | **PASS.** The failure is an out-of-bounds
+kernel write. |
+| Small and contained | **PASS.** One function, one file, 17 insertions
+and 12 deletions. |
+| No new feature or API | **PASS.** The change bounds existing output. |
+| Applies to the local tree | **PASS.** Exact preimage match, clean
+apply check, successful object build. |
 
-## Phase 4: Mailing list
+### Verification
 
-**Step 4.1.**
-- `b4 dig` failed on the patch-id search ("Server returned an error").
-  Its author+subject fallback found the series (v1 1/3 at
-  patch.msgid.link/c06cb937-...).
-- `b4 dig -a` showed only v1; the applied version is v1.
-- I fetched the thread with lei: three patch messages, no replies, no
-  objections or NAKs.
-
-**Step 4.2 (reviewers).** None appear in the thread. I did not run `b4
-dig -w`. Greg applied the series.
-
-**Step 4.3 (bug report).** "[BUG] usb: gadgetfs: KASAN null-ptr-deref
-and intermittent UAF in ep_aio_cancel()", reported on v7.2-rc1, with the
-stack running from `io_cancel` into `ep_aio_cancel`. It is a 45-message
-thread with Alan, including about two months of reproduction and testing
-with each patch. Andrey Konovalov also took part.
-
-**Step 4.4.** The series context is as in Step 3.3. The final thread
-messages confirm the fixes work, with dummy_hcd plus the gadgetfs
-patches.
-
-**Step 4.5.** Grepping both mbox files for "stable" or "backport" found
-nothing; there is no stable-specific discussion.
-
-## Phase 5: Code reach
-
-**Steps 5.1–5.4 (functions and callers).**
-- `ep_aio()` is called from `ep_read_iter()` and `ep_write_iter()`
-  (lines 635 and 697) for async kiocbs submitted through `io_submit`.
-- `ep_aio_cancel()` is reached from the `io_cancel(2)` syscall, and from
-  `free_ioctx_users()` on `io_destroy` or process exit with AIO still
-  outstanding.
-- `ep_aio_complete()` runs from UDC giveback, usually in IRQ context.
-
-The bug is reachable from userspace by any process that can open
-gadgetfs endpoint files, which in practice usually means root or the
-gadget daemon.
-
-**Step 5.5.** There are no other instances of this pattern in the file.
-
-## Phase 6: This tree
-
-**Step 6.1.** The tree is v7.3.6. The pre-image code exists here
-unchanged. The only differences between 4ea75eeaf4e55^ and HEAD in this
-file are the `__GFP_NOWARN` and `get_dev` stable backports, which are
-unrelated.
-
-**Step 6.2.** `git apply --check` passes cleanly. The
-`kiocb_set_cancel_fn()` and `ki_cancel` aio API is the same as in
-mainline.
-
-**Step 6.3.** None of 4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35 is
-in HEAD, and mainline has no follow-up commit citing 4ea75eeaf4e55.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** USB gadget, legacy gadgetfs. It is peripheral but used on
-embedded and Android-style gadget setups.
-
-**Step 7.2.** Moderately active; several recent fixes in this file have
-been backported to stable.
-
-## Phase 8: Impact
-
-**Step 8.1.** Affects systems that use gadgetfs with AIO
-(`CONFIG_USB_GADGETFS`).
-
-**Step 8.2.** Triggered by AIO cancel or io_destroy racing with
-completion, or simply cancelling an in-flight AIO write. The reporter
-reproduced it repeatedly. It needs access to gadgetfs files.
-
-**Step 8.3.** Severity is HIGH to CRITICAL: NULL dereference or use-
-after-free oops, and a hard self-deadlock with IRQs off.
-
-**Step 8.4.** Benefit is high for gadgetfs users. Risk is moderate given
-the ~180 changed lines, but it is confined to the AIO path, heavily
-tested, and has been in mainline since v7.4-rc1 with no reported
-regressions.
-
-## Phase 9: Synthesis
-
-**Step 9.1 (evidence).**
-- For: a KASAN-confirmed use-after-free and NULL dereference reachable
-  from a syscall; a self-deadlock I confirmed in this tree; a 20-year-
-  old bug; the reporter's Tested-by after long testing; a maintainer-
-  level author; a clean apply; no follow-up fixes needed.
-- Against: the diff is fairly large; the hardware and config base is
-  niche.
-- Unresolved: no explicit reviewer acks are on list.
-
-**Step 9.2 (stable rules).**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS: thoroughly tested by the
-reporter, matches mainline |
-| 2 | Fixes a real bug | PASS: reproduced KASAN reports |
-| 3 | Important issue | PASS: use-after-free, oops, deadlock |
-| 4 | Small and contained | PASS, borderline: one file, AIO path only |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: clean |
-
-**Step 9.3.** No exception category applies.
-
-**Step 9.4 (decision).** Backport. Companions 6f41c4ff394f5 (AIO reads
-with a single buffer lose their data) and dfb7052396e35 (work items can
-outlive module unload) are worth taking alongside it as separate
-candidates.
-
-## Verification
-- [Phase 1] Read the full upstream message with `git show
-  4ea75eeaf4e55`; tags are as listed above.
-- [Phase 2] Compared the diff with the code in this tree (`sed -n
-  430,720p`). Confirmed the deadlock chain in `fs/aio.c` (lines 715-723,
-  2263-2269, 1550) and in `dummy_hcd.c:812`.
-- [Phase 3] `git blame`: the buggy lines come from ^1da177e4c3f41
-  (2005).
-- [Phase 3] `merge-base --is-ancestor`: none of the three series patches
-  is in HEAD. 4ea75eeaf4e55 is in v7.4-rc1.
-- [Phase 3] `git log --grep` on origin/master: nothing references
-  4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35.
-- [Phase 3] dummy_hcd companion b263ff9b0fc5c is present in HEAD.
-- [Phase 4] `b4 dig -a`: v1 only, 1/3 of a 3-patch series (patch-id
-  search failed; matched by author and subject). lei fetch: series
-  thread (3 messages, no replies); report thread (45 messages, testing
-  history, no stable mention).
-- [Phase 5] Callers checked in `inode.c` and `fs/aio.c`; the cancel
-  callback is reachable from `io_cancel` and `free_ioctx_users`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean. Diffed
-  4ea75eeaf4e55^ against HEAD for this file (only unrelated hunks).
-  `kiocb_set_cancel_fn` matches mainline. `dup_iter` returns NULL for
-  UBUF, confirming the separate is_read bug.
-- UNVERIFIED: I did not compile the patched file here. The pre-image is
-  byte-identical in the touched hunks and the patch applies without
-  fuzz, so build risk is minimal.
-- UNVERIFIED: I did not run `b4 dig -w`, so the full Cc list on the
-  submission is unchecked.
+- **Phase 1.** Located the exact subject in the path-limited upstream
+  history and read the full commit and trailers. Confirmed
+  `5033daff1534a` is an ancestor of `origin/master`.
+- **Phase 2.** Compared the pre- and post-change blobs, counted nine
+  formatter substitutions, and checked `get_zeroed_page()`,
+  `vscnprintf()`, and `simple_read_from_buffer()`. Calculated the
+  illustrative 6,556-byte output from the local format and array size.
+  Verified `CONFIG_PAGE_SHIFT=12`.
+- **Phase 3.** Ran line-range blame, inspected `73b01e57ed3e3`, and
+  checked release and `HEAD` ancestry. Read the file, function-name,
+  subsystem, and author histories with path limits. Compared the
+  maintainer entry with the review trailer.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the v2 and v3
+  mailboxes and checked for newer revisions. Direct web retrieval failed
+  and direct HTTP queries returned 403. The b4 retrieval succeeded for
+  the review threads. An initial archive API query failed to initialize;
+  the corrected stable-list queries returned 404.
+- **Phase 5.** Semcode was unavailable. Source searches and manual
+  inspection confirmed the file-operation macro expansion, interface
+  registration, VFS/debugfs read dispatch, RX counter updates, and
+  nearby formatting patterns.
+- **Phase 6.** Confirmed `v7.3.6` with `git describe HEAD`, `make
+  kernelversion`, and the Makefile. Compared blob IDs, checked the local
+  file history, and ran the apply and whitespace checks. Kbuild produced
+  an x86-64 `debugfs.o`; `nm` confirmed the histogram reader and
+  `scnprintf` reference. The driver source had no working-tree changes
+  afterward.
+- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
+  last 20 local NXP wireless commits to establish scope and activity.
+- **Phase 8.** Checked the local configuration, debugfs file and root
+  modes, histogram dimensions, and order of formatting and copying.
+  **Unverified** items are field incidence, hardware runtime behavior,
+  and any crash or exploit outcome.
+- **Phase 9.** Compared those results with the checked-out stable rules.
+  The decision rests on local code, verified formatter semantics, and
+  clean applicability.
 
 **YES**
 
- drivers/usb/gadget/legacy/inode.c | 184 ++++++++++++++++++++++++------
- 1 file changed, 151 insertions(+), 33 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/debugfs.c | 29 +++++++++++++---------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index 716c873233b28..46261bf4d0a07 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -236,6 +236,8 @@ static void put_ep (struct ep_data *data)
- static const char *CHIP;
- static DEFINE_MUTEX(sb_mutex);		/* Serialize superblock operations */
+diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+index 1ec4ab17b914c..cd6e73a215f0c 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
++++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+@@ -211,25 +211,26 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
  
-+static DEFINE_SPINLOCK(aio_lock);	/* Protect aio cancellation info */
-+
- /*----------------------------------------------------------------------*/
+ 	phist_data = priv->hist_data;
  
- /* NOTE:  don't use dev_printk calls before binding to the gadget
-@@ -433,40 +435,104 @@ static long ep_ioctl(struct file *fd, unsigned code, unsigned long value)
+-	p += sprintf(p, "\n"
++	p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n"
+ 		     "total samples = %d\n",
+ 		     atomic_read(&phist_data->num_samples));
  
- /* ASYNCHRONOUS ENDPOINT I/O OPERATIONS (bulk/intr/iso) */
+-	p += sprintf(p,
++	p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
+ 		     "rx rates (in Mbps): 0=1M   1=2M 2=5.5M  3=11M   4=6M   5=9M  6=12M\n"
+ 		     "7=18M  8=24M  9=36M  10=48M  11=54M 12-27=MCS0-15(BW20) 28-43=MCS0-15(BW40)\n");
  
-+enum aio_req_state {
-+	AIO_SUBMITTING,
-+	AIO_RUNNING,
-+	AIO_COMPLETED,
-+	AIO_GIVEN_BACK,
-+};
-+
-+enum aio_cancel_state {
-+	AIO_NOT_CANCELLED,
-+	AIO_UNLINKING,
-+	AIO_UNLINK_DONE,
-+};
-+
- struct kiocb_priv {
- 	struct usb_request	*req;
- 	struct ep_data		*epdata;
-+	struct usb_ep		*ep;
- 	struct kiocb		*iocb;
- 	struct mm_struct	*mm;
--	struct work_struct	work;
-+	struct work_struct	copy_work;
-+	struct work_struct	unlink_work;
- 	void			*buf;
- 	struct iov_iter		to;
- 	const void		*to_free;
- 	unsigned		actual;
-+	enum aio_req_state	req_state;
-+	enum aio_cancel_state	cancel_state;
- };
- 
--static int ep_aio_cancel(struct kiocb *iocb)
-+static void ep_unlink_worker(struct work_struct *work)
- {
--	struct kiocb_priv	*priv = iocb->private;
-+	struct kiocb_priv	*priv;
-+	struct usb_request	*req;
- 	struct ep_data		*epdata;
--	int			value;
-+	struct usb_ep		*ep;
-+	enum aio_req_state	req_state;
- 
--	local_irq_disable();
-+	priv = container_of(work, struct kiocb_priv, unlink_work);
-+	req = priv->req;
- 	epdata = priv->epdata;
--	// spin_lock(&epdata->dev->lock);
--	if (likely(epdata && epdata->ep && priv->req))
--		value = usb_ep_dequeue (epdata->ep, priv->req);
--	else
--		value = -EINVAL;
--	// spin_unlock(&epdata->dev->lock);
--	local_irq_enable();
-+	ep = priv->ep;
- 
--	return value;
-+	usb_ep_dequeue(ep, req);
-+
-+	spin_lock_irq(&aio_lock);
-+	req_state = priv->req_state;
-+	priv->cancel_state = AIO_UNLINK_DONE;
-+	spin_unlock_irq(&aio_lock);
-+
-+	/*
-+	 * req and epdata are freed after unlinking and completion are both done.
-+	 * priv is freed after unlinking and giveback are both done.
-+	 */
-+	if (req_state >= AIO_COMPLETED) {
-+		/* priv may have been freed already, depending on req_state */
-+		usb_ep_free_request(ep, req);
-+		put_ep(epdata);
-+		if (req_state == AIO_GIVEN_BACK)
-+			kfree(priv);
-+	}
-+}
-+
-+static int ep_aio_cancel(struct kiocb *iocb)
-+{
-+	struct kiocb_priv	*priv;
-+	unsigned long		flags;
-+
-+	spin_lock_irqsave(&aio_lock, flags);
-+	priv = iocb->private;
-+	if (!priv || priv->cancel_state != AIO_NOT_CANCELLED) {
-+		spin_unlock_irqrestore(&aio_lock, flags);
-+		return -EINVAL;		/* Already completed or cancelled */
-+	}
-+	if (priv->req_state == AIO_SUBMITTING) {
-+		priv->cancel_state = AIO_UNLINK_DONE;
-+		spin_unlock_irqrestore(&aio_lock, flags);
-+		return 0;	/* ep_aio() will call us again if needed */
-+	}
-+
-+	priv->cancel_state = AIO_UNLINKING;
-+	spin_unlock_irqrestore(&aio_lock, flags);
-+
-+	/*
-+	 * We are called with the aio core holding iocb's context lock.
-+	 * usb_ep_dequeue() is allowed to run synchronously, calling the
-+	 * completion handler ep_aio_complete() before it returns.
-+	 * But ep_aio_complete() may call iocb->io_complete(), which
-+	 * tries to acquire the context lock, leading to deadlock.
-+	 * For this reason, do the dequeue operation in a work routine.
-+	 */
-+	INIT_WORK(&priv->unlink_work, ep_unlink_worker);
-+	schedule_work(&priv->unlink_work);
-+	return 0;
- }
- 
- static void ep_user_copy_worker(struct work_struct *work)
- {
--	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, work);
-+	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, copy_work);
- 	struct mm_struct *mm = priv->mm;
- 	struct kiocb *iocb = priv->iocb;
- 	size_t ret;
-@@ -488,19 +554,25 @@ static void ep_user_copy_worker(struct work_struct *work)
- 
- 	kfree(priv->buf);
- 	kfree(priv->to_free);
--	kfree(priv);
-+
-+	spin_lock_irq(&aio_lock);
-+	priv->req_state = AIO_GIVEN_BACK;
-+	if (priv->cancel_state != AIO_UNLINKING)
-+		kfree(priv);
-+	spin_unlock_irq(&aio_lock);
- }
- 
- static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct kiocb		*iocb = req->context;
- 	struct kiocb_priv	*priv = iocb->private;
--	struct ep_data		*epdata = priv->epdata;
-+	enum aio_req_state	new_req_state;
-+	enum aio_cancel_state	cancel_state;
- 
--	/* lock against disconnect (and ideally, cancel) */
--	spin_lock(&epdata->dev->lock);
--	priv->req = NULL;
--	priv->epdata = NULL;
-+	/* Prevent future cancellation */
-+	spin_lock(&aio_lock);
-+	iocb->private = NULL;
-+	spin_unlock(&aio_lock);
- 
- 	/* if this was a write or a read returning no data then we
- 	 * don't need to copy anything to userspace, so we can
-@@ -510,25 +582,35 @@ static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
- 		mmdrop(priv->mm);
- 		kfree(req->buf);
- 		kfree(priv->to_free);
--		kfree(priv);
--		iocb->private = NULL;
- 		iocb->ki_complete(iocb,
- 				req->actual ? req->actual : (long)req->status);
-+		new_req_state = AIO_GIVEN_BACK;
+ 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
+-		p += sprintf(p,
++		p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
+ 			     "44-53=MCS0-9(VHT:BW20) 54-63=MCS0-9(VHT:BW40) 64-73=MCS0-9(VHT:BW80)\n\n");
  	} else {
- 		/* ep_copy_to_user() won't report both; we hide some faults */
- 		if (unlikely(0 != req->status))
--			DBG(epdata->dev, "%s fault %d len %d\n",
-+			DBG(priv->epdata->dev, "%s fault %d len %d\n",
- 				ep->name, req->status, req->actual);
- 
- 		priv->buf = req->buf;
- 		priv->actual = req->actual;
--		INIT_WORK(&priv->work, ep_user_copy_worker);
--		schedule_work(&priv->work);
-+		new_req_state = AIO_COMPLETED;
+-		p += sprintf(p, "\n");
++		p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n");
  	}
  
--	usb_ep_free_request(ep, req);
--	spin_unlock(&epdata->dev->lock);
--	put_ep(epdata);
-+	spin_lock(&aio_lock);
-+	priv->req_state = new_req_state;
-+	cancel_state = priv->cancel_state;
-+	spin_unlock(&aio_lock);
-+
-+	if (new_req_state == AIO_COMPLETED) {
-+		INIT_WORK(&priv->copy_work, ep_user_copy_worker);
-+		schedule_work(&priv->copy_work);
-+	}
-+	if (cancel_state != AIO_UNLINKING) {
-+		usb_ep_free_request(ep, req);
-+		put_ep(priv->epdata);
-+		if (new_req_state == AIO_GIVEN_BACK)
-+			kfree(priv);
-+	}
- }
- 
- static ssize_t ep_aio(struct kiocb *iocb,
-@@ -539,11 +621,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
- {
- 	struct usb_request *req;
- 	ssize_t value;
-+	struct usb_ep *ep;
-+	bool need_unlink = false;
- 
- 	iocb->private = priv;
- 	priv->iocb = iocb;
- 
--	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
- 	get_ep(epdata);
- 	priv->epdata = epdata;
- 	priv->actual = 0;
-@@ -555,10 +638,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
- 	 */
- 	spin_lock_irq(&epdata->dev->lock);
- 	value = -ENODEV;
--	if (unlikely(epdata->ep == NULL))
-+	ep = epdata->ep;
-+	if (unlikely(ep == NULL))
- 		goto fail;
-+	priv->ep = ep;
- 
--	req = usb_ep_alloc_request(epdata->ep, GFP_ATOMIC);
-+	req = usb_ep_alloc_request(ep, GFP_ATOMIC);
- 	value = -ENOMEM;
- 	if (unlikely(!req))
- 		goto fail;
-@@ -568,12 +653,45 @@ static ssize_t ep_aio(struct kiocb *iocb,
- 	req->length = len;
- 	req->complete = ep_aio_complete;
- 	req->context = iocb;
--	value = usb_ep_queue(epdata->ep, req, GFP_ATOMIC);
-+
-+	priv->req_state = AIO_SUBMITTING;
-+	priv->cancel_state = AIO_NOT_CANCELLED;
-+
-+	/* Not allowed to manipulate the aio context while holding dev->lock */
-+	++epdata->dev->udc_usage;
-+	spin_unlock_irq(&epdata->dev->lock);
-+
-+	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
-+	value = usb_ep_queue(ep, req, GFP_KERNEL);
-+
-+	spin_lock_irq(&epdata->dev->lock);
-+	--epdata->dev->udc_usage;
-+
- 	if (unlikely(0 != value)) {
--		usb_ep_free_request(epdata->ep, req);
-+		spin_lock(&aio_lock);
-+		iocb->private = NULL;
-+		spin_unlock(&aio_lock);
-+
-+		usb_ep_free_request(ep, req);
- 		goto fail;
+ 	for (i = 0; i < NXPWIFI_MAX_RX_RATES; i++) {
+ 		value = atomic_read(&phist_data->rx_rate[i]);
+ 		if (value)
+-			p += sprintf(p, "rx_rate[%02d] = %d\n", i, value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "rx_rate[%02d] = %d\n", i, value);
  	}
- 	spin_unlock_irq(&epdata->dev->lock);
-+
-+	spin_lock_irq(&aio_lock);
-+	if (iocb->private != NULL) {
-+		priv->req_state = AIO_RUNNING;
-+
-+		/* Cancelled before or just after submission? */
-+		if (priv->cancel_state == AIO_UNLINK_DONE) {
-+			priv->cancel_state = AIO_NOT_CANCELLED;
-+			need_unlink = true;
-+		}
-+	}			/* Otherwise already completed */
-+	spin_unlock_irq(&aio_lock);
-+
-+	if (need_unlink)	/* Redo cancel that was too early */
-+		ep_aio_cancel(iocb);
-+
- 	return -EIOCBQUEUED;
  
- fail:
+ 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
+@@ -237,27 +238,31 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
+ 		     i++) {
+ 			value = atomic_read(&phist_data->rx_rate[i]);
+ 			if (value)
+-				p += sprintf(p, "rx_rate[%02d] = %d\n",
+-					   i, value);
++				p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++					       "rx_rate[%02d] = %d\n",
++					       i, value);
+ 		}
+ 	}
+ 
+ 	for (i = 0; i < NXPWIFI_MAX_SNR; i++) {
+ 		value =  atomic_read(&phist_data->snr[i]);
+ 		if (value)
+-			p += sprintf(p, "snr[%02ddB] = %d\n", i, value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "snr[%02ddB] = %d\n", i, value);
+ 	}
+ 	for (i = 0; i < NXPWIFI_MAX_NOISE_FLR; i++) {
+ 		value = atomic_read(&phist_data->noise_flr[i]);
+ 		if (value)
+-			p += sprintf(p, "noise_flr[%02ddBm] = %d\n",
+-				     (int)(i - 128), value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "noise_flr[%02ddBm] = %d\n",
++				       (int)(i - 128), value);
+ 	}
+ 	for (i = 0; i < NXPWIFI_MAX_SIG_STRENGTH; i++) {
+ 		value = atomic_read(&phist_data->sig_str[i]);
+ 		if (value)
+-			p += sprintf(p, "sig_strength[-%02ddBm] = %d\n",
+-				i, value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "sig_strength[-%02ddBm] = %d\n",
++				       i, value);
+ 	}
+ 
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
 -- 
 2.53.0
 
