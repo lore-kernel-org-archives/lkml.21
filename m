@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865341;
-	b=A7wOD1q/IyDfgZz1jDS3r+s4EXVeO1q8jtJyWtTiDr3G7dNvp4LJj92y1eBxJVPbmJf0
-	 hFnGg4IKvVqnQpVHOUaLZngaFyS/RHqKEUYrxPzHXsPcdFLmxEh95al+3aBuml0DUECAd
-	 jg2ZVFIrQ7phKgQZv4PlchdiSxBl5hcN1Pgb6BnIZVltjHaOjbrCxohHJQ78pCx4MV4V4
-	 i3zDtv2KjHXLRIvz3QJTSm82kQE/eSAto7ZLGnr9KIfYo8GXaMCT5DrMdNxTp9CT0hAId
-	 2Gp2vZE68iYU4cBjse71B05lZW6rS6Pv9DXrMVEv0h4whBl0DtQuFZAulUYcy3ANUKQ==
+	t=1797865345;
+	b=sNC+yAJnyQS5l+sDoWV73bxBcZxO1/jPoMW6fbPKDQc1Ah6SA8ZaQfkSqi+sy7lkTEH0
+	 VLLzkxNHp+WUirU+nmxHdWaJM6fT5c9CCfo8/oUb9awEF3eyWatJENLzdLNQZJExM4xSw
+	 JfT1M16KF32fV6blUD4FXvpjK1mOIRqmzzQG5q9afyXMi6YFCWSCdv+MwHUy2Km8ZpM5h
+	 jSGKfJiLvpgWQxh2Mx/h8f6gvQJ6ML6cXhh8QQMH26giVYKWkJRDFQi84lmbuQMwQJLCY
+	 zsVdfo2r8zmf4I3PauDyw19yosqwJDDol9+TuRQ3YyRxoJJExWy8iQhQsWRfdfPsXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-	b=4CNI5sFnv/k7ofuoFiJT2PrQ/eiL8kb5udLGLLuZMoSSfZuNPKg1aEqFY9rhn63xuFq5
-	 SuOlfO9RuqsnnkvbQXOvVdJO1g/qCTbXlJqXX7Hpk/yJVotJy5h0UOy61/vYAYTxyK0OL
-	 eXiwWlK1yLaNNiij85vR28AFH918JI+xKs9LOQihz46IB02O1bmKq0vdac6H9ahJayk+p
-	 OuGiUHUhCtQZ5TxiPVAwkiADvppZUybThNq8xoutOpADJIPC/JIEQZ1EiR5078GCMpfce
-	 PBZbR0U6owoU1XtKujwuoNjxTWjZwUSSaJ0T7aT9HC6iTaADgPID+gzJBz7dT1phZ7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865345;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=bDyZhC6EpwIvIK3vLwlEWkXQ2WNRUsE5Icd6517lQ8Gbtd+Dt5gCm2vw8ACeat6u89mz
+	 bDaY+abl4v+nI1z0qBRZBG4KsVHRj/M1TGLX0ctxVZrbPNHTj42utJ/bvARnA5j14e37G
+	 z7BlblV6sKJsYKMNwT3TTckwKcToklKvfWJJvFH8SOjyk327rzSnneNCdEjbLOQmmU9f2
+	 7vCxCZzl4Q/Shae2vTHYd4YXjkh/VS3TnyGeuLXcwJoG1AyEjtabUwl8Wx+nFMcolj7gl
+	 YnskXMP3d0DfMxyTwN8LESngWZB07LTJHf3z+jjHzzhHi7HC11aSAtMal6z0p5bLFfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UhlXG4ep;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAFB606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAFB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4E9606A685;
+	Mon, 21 Dec 2026 15:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4E9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UhlXG4ep
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso1193932f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:02:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797865340; x=1798470140; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=UhlXG4epN8L3w9rPMQzd60YUlzJvQhMKiav/LOAef3EjoArpkx/XwXVOj25jS/Pkgh
-         OOeuK1rIektE/xeGFs77LaxUmHLIngUOy2FhtYkdQFSvv17g2pMZGQZKk3Uiheo2A47L
-         RMo6l9r5HBtWgtorh1l2X0567m71evXjXX3jg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865340; x=1798470140;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=JEJifG//P49Xh/pIRmjydEpifsemPd++/zJSiMVFMywrhZVRD8XzZGaTYQZDFVsKE2
-         rRqm+mCzSvkmu3Wd5gPQ0temBsYeuYRfFcSBnk6WlowLxhPXuXDtdV2/O9K9d6PVCsIL
-         Iu4moek8FK5cLmBJeT4T0hV1omZ01Su1B/AlEZ5n7OfajOXNeEOD1bXM5FTlY0p3HNj8
-         lCMWdp9e/zsmEZus9vfhLyzGRrFNXrBQKfqJ+OfyGosagHpiyEN17cFc9nYsefugpqec
-         ePsN4ypchi1A9aW1aL3kNCapIUdi8NoyxO1meBnfixycqzHTyw46em7Iqpu0Q8WwSyCV
-         HdVw==
-X-Forwarded-Encrypted: i=1; AL+hErGzYXiwL29tnp4mbM4MvwrM//FNFsNDAljA4NW01FGQ6yNtWB5DJUWwAUnzLfQUroAPylxs9byvVxj5alo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT5CGfY3FBMjA6PLdBZ2W5UPYkScwzv6g6HAHdz8Mum9AVvw2p
-	E2F7vITdNE0cDSApEj7aD81j97Fm2cTX79LFhGFAQN8kS10PFfEynitAlczv3AjLVUw=
-X-Gm-Gg: AZFdTZfo7gVB0/sls5cCd7XxGaH6pOWxNPE2SOCGkMqX2/BlWvO0KXp/NtC4O38fTWV
-	ivn59gsSr5PWfY2RvDUBAU/q1yKUHnuViDpHqL+opONknaH+rXZlYb9cpY3y5TihNYdM5TUkUjc
-	GVSVkDU0muiad5/z6aPxE4z0AklhT8RJCODeJAEr5FhGCefEqWrEkR78pmraFhZ92d8qvwZ/vqR
-	JjxOHuyxWmDEwZ5jXMPX0y1pHxXmH0HJVypaCN9H9A/67aAWT8PqSw27PYplNXZ9kTSCBrI3lzQ
-	7/A2ORxWaIMfPXSKYiGLugD45QGsIPS2eQzXFruJ0yi2t5urEgXWE8FfitTnaCB7JZijgNXJWob
-	DruMhZGnZz4pELaoWq6kdvRJ3Ijc1ExRchliiVg7atz9q8gtOgMyXTDtJ2Dv2De3Wzk1o5mIWu2
-	37DEActicTgYhcO8k21AH+T9QSMzTEqE60fAC/R0li87biH/nDpJjYinupdKljkM8cAlC0FyIz5
-	1tt3ZnmCIdqIH/pKqqL2ElsoziX9l+dY1eozJ2El862M6VWR7WWT4Os1gjFGWRNobtVvWhzc+h7
-	aYYjJX3w0srcVhmkRBthXx3BRnqP3hVjy9zfS/o8VyRGJwuEaMpVVd8yhNCqzye9AczUdK88W5r
-	hvA5sc0Fqxg7Wn11bWAaa7QHtE3pp/b2/iLjp8GELlLYoFdIuFE1OGOj1jjPQZDJtIRqvI6bPM9
-	B62TF+Bvdcf28GVjZoZ+vFgzFgpVx2ZzfqUWYRBygtUi1izj0bNoj7GONA/zy3Ru4JQR+ucmPea
-	F6OS2Lmvg==
-X-Received: by 2002:a05:6000:184b:b0:4ef:da14:d2a4 with SMTP id ffacd0b85a97d-4efda14d551mr5609080f8f.11.1797865339869;
-        Mon, 21 Dec 2026 07:02:19 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f46147sm17848209f8f.11.2026.12.21.07.02.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:02:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:02:15 +0000
-From: Chris Down <chris@chrisdown.name>
-To: kernel test robot <lkp@intel.com>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, oe-kbuild-all@lists.linux.dev,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <ayk_dwokAfDX6Mvf@chrisdown.name>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
- <20261221121842.6RpCe6Ib-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tppOUnBT;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7bO1AZeW
+Date: Mon, 21 Dec 2026 16:02:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797865342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=tppOUnBTHZDKvee+U8C4mHqUyDuCrEfhagOtYTDJjaZEPawC3a0LecsS6G/SALM2wen9wB
+	DH4E9O5hTIxRlO8tj7mm2eXhh+neicj0SdioM4K4/GMvxTkT5enZ2NBxn6oteOZ2vCB1R1
+	u/weIJUkM9Hl6TR+9g/CSdsVAZ4ymP9HoXITbQdaenWijHH0tH/9oaUCDJswnWTkyT/KSQ
+	HP+ridKGC8b/fOym9KnUNXwW4bJkP+7Rkp0e5rYfO/fwlVTKC4UUP4e3WP/B6/+Td9dgNU
+	uHArNUztlrQNpFZQ4qJTAW5MAKnvSUDgnvT+LAJ24Bh6gHy0Xwe9GGDoCOqsyQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797865342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/WWaw8VbQm0vt3oQUo4BqUDgJ2mhyZbCBZJK0qjZAPI=;
+	b=7bO1AZeWqyJCRGEvl0I3MajyUnc/SbOXrkQW1jzBwksbQe7YxJjQWocL148vxXJsQIL+FN
+	DAJ3i4yhiBLhxZDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 13/21] MIPS: Octeon: mark the PCI MSI demultiplexing
+ interrupts IRQF_NO_THREAD
+Message-ID: <20261221150220.TautEY8o@linutronix.de>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,14 +113,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221121842.6RpCe6Ib-lkp@intel.com>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-13-860f28dc63e9@bootlin.com>
 
-kernel test robot writes:
->   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->>> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+On 2026-12-21 14:03:38 [+0100], Th=C3=A9o Lebrun wrote:
+> octeon_msi_interrupt0-3() handlers demultiplex the MSI summary
+> interrupts: they read the pending MSIs, acknowledge the highest one and
+> call do_IRQ() on it. That type of irq demultiplexing was designed to be
+> done in hard irq context, which needs to be explicitly requested using
+> IRQF_NO_THREAD for PREEMPT_RT systems.
+>=20
+> While at it, fix typo "MSI[127:191]" -> "MSI[128:191]".
 
-Whoops, the list in sysfs-kernel-kho from patch 5 also has the same
-problem, so I'll fix both in v4.
+If it works. irqdomain and such might be the proper way to go. If you
+don't see any issues with threaded-interrupts.
+I would assume that __octeon_msi_do_interrupt() could report multiple
+interrupts in a while loop. This looks that if two are active it will
+return and fire again.
+
+> Fixes: e8635b484f64 ("MIPS: Add Cavium OCTEON PCI support.")
+> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+
+Sebastian
