@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847487;
-	b=1HdxNk4k8rY3zxoui5NfbDBreuFem0oLN78Oc6j9Hdx3JlibzLFDYSIFodChZDUiTIwl
-	 kpdmIRGFddskGsXZTjur5Kgr0CXc4Tm5z1Hq7xJ3X0i3dIv8PaBswsvF8cSZwIyEnwVbE
-	 d/RV86YueWjjjMlCWN9hJGOnjxalic3CkoXHldItJb9z2W/GEHMSb8/B4XLdyglTwwvgu
-	 anYMn3x27HK2lyHbCulTvt+tBaxLgEPAcI9bMgQCar8iOolH/vZRCler2S7kuOJ+uNSql
-	 p//zgmPDz6r+Hkfz84e9BQq49zttPeAvvgbc7G95/Q3IDpLJM7d9sK0qknmxnaw/sXg==
+	t=1797847501;
+	b=luMxTsdlDONBZlCdkns1MIlsD8mdAMxzO/369Smva2qUF8TfiW97QmNY7qYi1+mtSqI+
+	 JmIbGQW+IxSmyLBcXb9iuV0zTPmPzT1sdE3tCszTr31aruoLRW4lbJtEMA/EUZmgfAd6l
+	 5MxuC1MUPheoLR2uLiJPtIkxhJDf6To9bPG4zS3nAb7KtPQf9kra9QqQ8bV5003Nq3ZAE
+	 yYMNlgab0Xpv9YD8E/fXnnqL6QWJlgR/38ekB00/FW+ArxyWeC64fUXTVQ0463C5ePmz8
+	 hPm+Mp78eiyHngkf7tGfPXTo1J0Ssfzc8PjbgSm7bkho2XqWOgZES62mTEn1kMyQH9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847501;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=VRVFzlXB66XYXe/gW3ajz15PDr2P0XZUpDoejk/4cHg=;
-	b=l6JqELjI/upzyGntuo+tP7oIetgU/YtKR+wpVtS0xIPiGomFn66U60yiURwcx4RMQmWi
-	 1lCi60WEBw52oovhxMQUUHNCMvU3PACn392y5SyCggnUb5ZPkXVJtsUYptJ5zektxgb7d
-	 E6m7Ndv/dm7psyFf6zE3B4F2VNmyX+iFFmb9ZfUnlBV2RPLhWq5IiEy2D6WKjCFQ06CHk
-	 UD86ggW5uEeSTotDpaS0p0/Ioj/qtMKNh7WFKvLXB/3etvWqGaH9JXvGb9t8hjIwoOf8D
-	 hbXXcQdY56Y60HiWMrBZxZ9iMoqcjURx9IiMaj2a2XLz9MRdskZZmXwPxHVtr7iGy5Q==
+	bh=7n7Ai0L/3eyWN/lsuemHFDuAoMxhyC4NzAuvlAo1ckM=;
+	b=EJChkIHVaJdrNgyhGmmFejlO2e+IbqeSVK1zKpenBHJBNrQZq3RTY6Qet35317bwgklI
+	 DpXUQXea9QE5I43CfUtF123eS62bVpae1brEEk12Dt93zBocu/VspQYOulfBtjrf4K7pF
+	 J8F3Lt8VkEY9Wgo8iAXGkRInKyz3XwtW5DEZ3CAFpkEAsl3+h03u1l7Rgb7obI8qOlvj0
+	 Ri9QsOngjWPDfDKopAk/LwWhq7W8yW1PxCS2oEvg5pxXh+UWCDo/Z97PYDcNsmrtRmVVC
+	 lXEAa2m2ydJycHXr8gB49YrymBM4oem98ygo6ekKI2zFFjDD6nH5wM+TqnI1fOorQ8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="esrn2zu/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY8SNg7O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A911606A31A;
-	Mon, 21 Dec 2026 10:04:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA15606A31A;
+	Mon, 21 Dec 2026 10:05:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esrn2zu/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439651F000DA;
-	Mon, 21 Dec 2026 10:04:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY8SNg7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8ADC1F000DA;
+	Mon, 21 Dec 2026 10:04:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847486;
-	bh=VRVFzlXB66XYXe/gW3ajz15PDr2P0XZUpDoejk/4cHg=;
+	s=k20260515; t=1797847500;
+	bh=7n7Ai0L/3eyWN/lsuemHFDuAoMxhyC4NzAuvlAo1ckM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=esrn2zu/5Xv5MkbuPXZR52XsIrF+I3UfaeKe6NfSt2CzXYYfiEKeEbdg2KkesZc+n
-	 NyQ9TMC7ywtpiHDluHLIeZuXRPJH+LuZtOa9yrU96IpbCe0cv+Entq4ctdSloedItx
-	 xPpylRRPy0TFkSCwxFZX5kIGkHZBI6gY4KB+tX3Y3nZzGQG+owkozxMgu5ilmY29F6
-	 Q3jr4XRyKBboEO+8LWtT021yzJm+pLOJV8xnfkz3BpE4eVJSxUltwn6eTg4b+FEEpw
-	 M8NbHd0xh3PY8Dm6OYZ/2iR5xWASHS5zECT+Kkwy8xWz/3/+pApgG+xTugaKsyC5MF
-	 Uj7kfaK5xQfMg==
-Message-ID: <bd8be63c-ce75-4f8e-aa46-552168ecf0a9@kernel.org>
-Date: Mon, 21 Dec 2026 11:04:41 +0100
+	b=IY8SNg7O0gHS6ryYwdGSZea/QLuSLOjuDvtTdUcTTLoyzWfsZQ+vniSjuAEpRWUn2
+	 c9Slvn7GiPBQwj+yYCR0NV0puuSK+I3lnapPfsHn0pNkGHD/iOV+ycmSIvu/izbr0j
+	 LkLRgjGxgF/yuidvbXvKBpyu8sUW/Yt7AvOF4SqU5k9NkzcUNWdhGJZNNaIwiBDsh6
+	 8ovu84zl6Ctm1PvJ79fu0R1OGFP1K92232G88PRtr6g5IRuD9VaCiZdfTz0tAMRkaS
+	 gCkVbui+hQxdTXqAl9Aqvrv5d//hrKxMY0ddoIkCEgfq0nZ72tvfiG/qtLJwtRFPUo
+	 vXIwq0c6oOlCg==
+Message-ID: <f6e2500f-212d-4c57-a50b-4040888d89b4@kernel.org>
+Date: Mon, 21 Dec 2026 11:04:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,15 +52,16 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ARM: dts: qcom: msm8974-hammerhead: Link the fuel
- gauge to its charger
+Subject: Re: [PATCH v2] ARM: dts: qcom: msm8974-hammerhead: Fix the IMU mount
+ matrix
 To: emcp@enser.io, Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>
 Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221-b4-hammerhead-gauge-supply-v2-1-6dd427d1acd4@enser.io>
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Luca Weiss <luca@lucaweiss.eu>
+References: <20261221-b4-hammerhead-imu-mount-matrix-v2-1-36ae38048f22@enser.io>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,37 +107,33 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261221-b4-hammerhead-gauge-supply-v2-1-6dd427d1acd4@enser.io>
+In-Reply-To: <20261221-b4-hammerhead-imu-mount-matrix-v2-1-36ae38048f22@enser.io>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 08:48, Erik Peterson via B4 Relay wrote:
+On 21/12/2026 08:49, Erik Peterson via B4 Relay wrote:
 > From: Erik Peterson <emcp@enser.io>
 > 
-> The max17048 driver takes the battery status from the power supply
-> that feeds the gauge, but the gauge node does not name one, so the
-> status reads Unknown whatever the charger is doing. Point it at the
-> bq24192 charger with power-supplies.
+> The MPU6515 mount matrix is the negative of the axis mapping in LG's
+> hammerhead device tree:
 > 
-> The driver passes its fwnode to the power supply core, and so finds the
-> supplier, only since commit d7dc0a8b2467 ("power: supply: max17040:
-> pass the device fwnode to the power supply core"). Before that commit
-> the property has no effect.
+> 	axis_map_x = <1>; axis_map_y = <0>; axis_map_z = <2>;
+> 	negate_x = <0>;   negate_y = <0>;   negate_z = <1>;
 > 
-> Tested on a Nexus 5 running a 6.16-based kernel with that commit
+> that is x = y_raw, y = x_raw, z = -z_raw, while the current matrix
+> gives x = -y_raw, y = -x_raw, z = z_raw. With every axis inverted, a
+> phone lying face up reads -1 g on z, and one held upright in portrait
+> reads -1 g on y, so userspace rotates the screen to 180 degrees when
+> the phone is held normally.
+> 
+> The current matrix also has determinant -1, a reflection, which no
+> physical mounting can produce. The vendor mapping is a rotation and
+> gives +1 g out of the screen when lying face up, as
+> Documentation/devicetree/bindings/iio/mount-matrix.txt expects.
+> 
+> Tested on a Nexus 5 running a 6.16-based kernel with only the matrix
 
-No, you need to test on mainline, not some ancient downstream/vendor fork.
-
-> applied: with a charger attached the battery status reads Charging, as
-> the charger's does.
-> 
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
-> 
-
-AI is not an excuse not to read standard submission rules. Please
-organize your work in proper patchsets. Tools like b4 do that for you.
+So not tested, really.
 
 Best regards,
 Krzysztof
