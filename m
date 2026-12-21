@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875251;
-	b=n69nyHBEjvbcOpCYkLbkvR2ggOcvwACpoyzMt2DU4jPTn2VaEfoBDweD6VPfm0v/X6h3
-	 k5LRSeUSKg+DWT+v1+mAlxsWpFxYe8S8F4dz5PfyIiejuv++50mhXGliy2ygRA2gr9g7W
-	 zouTRzC94MaIKii7wdJb1B7+m31wwAuiDVDm5QUr4I/nHy+KalqvtawLjxtecrB7ga4Zm
-	 N12VkED885+2XPVapnWuRcudEcHSlZU0z83wyhiDuN/Onky2mHGkuZp+C4TnYN8psOMkX
-	 Jg9Qcsjr6zcy6MvLCquRO2qgyIqnhdtFO0UINuG4WItfNt5KQFBupRERhw19DuUH/PA==
+	t=1797875247;
+	b=AHbZLX16w5syontkNHM3kNVNhXD5MEPT0N5wKoEBdHhvLeVfyyMgeQAtpwclC7F8OtnJ
+	 /nm6a30BFJ/ferlm71dibdtIFYXOFkDWYQsg9vT8Gv2Ww+JZO/Y1MqNi3oP3nzsHS+gCC
+	 G3Ut5/HhutCvD3xZqHgCiq7OPhCcvTfB51Cc0yYEVeprcm+oo4/Ut+k3B9rG5QqbjvEr0
+	 3NGz7Pbb0sA5+VTa/OF62xr+QjBNF4oWKBuCbgzqSdxe63RunSI4YlRW0r4uD9O/sEyst
+	 AqVQ+TXWeFkHzBddxYKawxW6xrAeKQw3sJbodW7+EtnOR72RPtxUJHt3wwR59wnCBXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hGBOo3720OUwIUfRe2aVh0ut51I0xp3y0c1TskokgRc=;
-	b=F3pBi7O5EAxB0o67MnaEk8kuhnFCv0dJnLC95h8COVDvkqJQjNfTfVT3KJIdGFcT7KpA
-	 KkvL71T06i4v4bWJ+F56NhJ4IlVr+C9DDzoqhUOqg4NGvNmKpI9hmymLvHWd6jXE0LGCw
-	 aToUpPfjT/bnonbaQCALQacPj+GPnu0YUy7iCZgIbAa1r1BnGyEM55k+srtYSY9DTyNIR
-	 KGSZwLzjLlTDDf4OHRsNssL8/ujTjTQd5Fdy3v3hHg/kyv2Ww3vrA897yWk95uO/onvfv
-	 FrG16/EG+/fnWsOFfjXZLbHZndawyWl3hfnm01xX+YStgw0JxX9/JFgy80V/t0NuXNQ==
+	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
+	b=t57hEMDyHYIiADuA+wdxTyEeKRpbgrs8SyQKJvQBvLTzUeDyyxCZwU8UFXtCh67zznoe
+	 If8jpDes3nDPHjUcdDP/jfNkIk9R7Bx9cRKuh7yE8l91Rm7mzWwZYXY+I4bitHOztgxDf
+	 n7QTCk7NEPMskcIyBiiwNMoA952nF4Ck2a9/DzHpg6d0GJ6kbWpzH3e8X/ylUzxBQeO9q
+	 BnSfNgTd3UeKZAyK5kktlbAgz3FMYYRa+Hg8zQc/UWkexD8Zd7ycareozCC2SQSFYSoov
+	 r3xQaa/iCVr0QuXqrkp65yqU8EHE0N+t419/8Xwnhme0Gv2y23j5m2UxQ7yBy9f43RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuBJB0cs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBBA6074DA7;
-	Mon, 21 Dec 2026 17:47:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DA4608BA61;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuBJB0cs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FD2C1F000D9;
-	Mon, 21 Dec 2026 17:47:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D311F000D9;
+	Mon, 21 Dec 2026 17:47:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875251;
-	bh=hGBOo3720OUwIUfRe2aVh0ut51I0xp3y0c1TskokgRc=;
+	s=k20260515; t=1797875247;
+	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FuBJB0csU0Uujf/lfz1m55qNKzgq7c9GT96iOo94Qb5002cyuCI+y877cB1L723XO
-	 n/3+1auU37LsiaJVWITdo5GtfGx3j6jKIut+BKn2lXKMBSc5ofJFNP2q5HakpBo+0x
-	 QAfHRMRecIjOQDZA5rNgEwZZrTGrfprjszQ+NMqq6zKCL5NKfRKGP9ICICpJYYZc7D
-	 r7wBg0XaoM/reVDBlFLTR0j3hRpxOwA9QvbAjN9/byfdJdi+NfBmlANiRKWAQcmwm8
-	 m/8Vv9Ko3bjsXqJWqbUbLmpspAP6Dh2Nh/aGlpheU6esxa/mESkdOTv+ag7S6KNfeD
-	 /F3D7q45sfwMg==
+	b=c8pTrRmO+jnWpETOoCJ/0cwqx6y+1nKhTh1lz2HN+uM6ft8XC0SkuoRpj1FVZzm2I
+	 3e8Kyde1j36e9GelaBaoAck5WUi8/DQQHXq/sFuv9yFSmrbVlUpSp1ZnXc3RqLywaa
+	 ul+oJ9NipgDKRZ0kvkjk3ZuUBEswAF44NTmrArzufxc4VucuoxT1wqkyvvYp3t+6W4
+	 g7qEzUDyFoE2b8gB35zYVoV2tcvkL/0wWCcimO+uASTuZ63zSkfwg6z7E957yJDiBT
+	 LBvYDXO2KrMDuqgzObUTqEau4Fg5qkIZXbI7ygF+5xQymkJFuiaJ3eaycULxNOb6eq
+	 Y2OcF0VYQPWnA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alex Williamson <alex.williamson@nvidia.com>,
-	David Matlack <dmatlack@google.com>,
-	Alex Williamson <alex@shazbot.org>,
+Cc: Viktor Sharha <vsharha07@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] vfio: selftests: Extend timeout for runner executions
-Date: Mon, 21 Dec 2026 12:07:15 -0500
-Message-ID: <20261221171316.1184659-1120-sashal@kernel.org>
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: quirks: add ALWAYS_POLL quirk for Keychron Link receiver
+Date: Mon, 21 Dec 2026 12:07:13 -0500
+Message-ID: <20261221171316.1184659-1118-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,358 +71,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alex Williamson <alex.williamson@nvidia.com>
+From: Viktor Sharha <vsharha07@gmail.com>
 
-[ Upstream commit e281aa76bc22865052dc7b7250403ff1258856a0 ]
+[ Upstream commit 314f3a84a49480488e67fabbae70a2262ea2a33c ]
 
-When executed via the runner, ie. run_kselftest.sh, tests are subject
-to a default 45s timeout.  None of the igb, ioatdma, or nv_falcon
-drivers can run the vfio_pci_driver_test within this window.
+The Keychron Link 2.4 GHz receiver (3434:d030) exposes a joystick on an
+interface of its own. Keychron's Hall-effect keyboards, such as the
+K4 HE, send a burst of joystick reports on that interface every time
+the user switches actuation profile, even when no profile uses the
+joystick.
 
-The igb driver is the worst due to the device getting wedged from bad
-DMAs in mix_and_match and requiring the full transaction pending
-delay prior to FLR.
+Desktop environments do not open joystick devices, so usbhid does not
+poll that interface and the reports are never read. The receiver then
+stops delivering keyboard input on its other interfaces until the host
+re-enumerates it or the keyboard is switched to wired mode and back. A
+key held during the switch also keeps auto-repeating, because its
+release never arrives.
 
-This is even further exacerbated when the system implements
-firmware-first error handling and the transaction pending scheduled
-delays are preempted beyond expectations by SMIs.
+Holding the joystick device open, or booting with
+usbhid.quirks=0x3434:0xd030:0x00000400, avoids the problem. Windows is
+not affected, as it polls every HID interface.
 
-Worst case observed runtime for the whole vfio_pci_driver_test on
-such a setup is 450s.  Round up to 600s.
-
-Assisted-by: LLM
-Reviewed-by: David Matlack <dmatlack@google.com>
-Signed-off-by: Alex Williamson <alex.williamson@nvidia.com>
-Link: https://lore.kernel.org/r/20260911170429.1642480-5-alex.williamson@nvidia.com
-Signed-off-by: Alex Williamson <alex@shazbot.org>
+Link: https://github.com/Keychron/qmk_firmware/issues/532
+Signed-off-by: Viktor Sharha <vsharha07@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e281aa76bc228` to the checked-out **v7.3.6** tree. Its runner
-gives the entire `vfio_pci_driver_test` executable 45 seconds, while the
-VFIO maintainer observed a valid run taking about 450 seconds. I
-verified that the patch applies cleanly and that the local runner reads
-the proposed 600-second limit. The benefit is reliable VFIO test
-results. The trade-off is a longer wait for a genuinely hung VFIO test.
-[Runner implementation](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:84) · [Maintainer’s meas
-urements](https://lore.kernel.org/r/20260911170429.1642480-1-
-alex.williamson@nvidia.com)
+Backport `314f3a84a494` to the checked-out **Linux 7.3.6** tree. A K4 HE
+owner reproduced complete loss of wireless keyboard input on Linux 7.3
+and restored it by enabling the exact quirk this patch sets. The local
+driver implements that quirk, the receiver has no matching entry, and
+both patch hunks apply cleanly. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) · [Local
+polling implementation](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+core.c:1194)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `vfio: selftests:` is the subsystem prefix. “Extend”
-raises the deadline for executions through the kselftest runner. |
-| 1.2 Tags | `Assisted-by: LLM`, `Reviewed-by: David Matlack
-<dmatlack@google.com>`, `Signed-off-by: Alex Williamson
-<alex.williamson@nvidia.com>`, `Link:` to the v2 submission, and
-`Signed-off-by: Alex Williamson <alex@shazbot.org>`. The commit has no
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:` trailer.
-[Linked submission](https://lore.kernel.org/r/20260911170429.1642480-5-
-alex.williamson@nvidia.com) |
-| 1.3 Body | Williamson reports that igb, ioatdma, and nv_falcon all
-exceeded 45 seconds. On physical igb hardware, invalid DMA during
-`mix_and_match` wedged the device. Pending transactions delayed
-function-level reset, and firmware-first error handling added SMI
-delays. He observed about 450 seconds for the whole executable with both
-NIC ports under test in parallel. The message names no affected kernel
-release. [Series cover letter](https://lore.kernel.org/r/20260911170429.
-1642480-1-alex.williamson@nvidia.com) |
-| 1.4 Hidden fix | “Extend” fixes a false failure. When the outer
-deadline expires, the runner terminates the executable and records a
-failed TAP result before the executable can finish its own assertions.
-[Timeout handling](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:134) |
+| 1.1 Subject | Subsystem `HID: quirks`. Action `add`. The patch enables
+`ALWAYS_POLL` for the Keychron Link receiver. |
+| 1.2 Tags | `Signed-off-by: Viktor Sharha <vsharha07@gmail.com>` and
+`Signed-off-by: Jiri Kosina <jkosina@suse.com>`. No `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailer. The sole
+`Link` trailer points to [Keychron issue
+532](https://github.com/Keychron/qmk_firmware/issues/532). |
+| 1.3 Body | Switching actuation profiles sends joystick reports even
+with no joystick mapping. When that interface is unopened, keyboard
+reports stop arriving. A held key can repeat because its release never
+arrives. The author reports recovery by switching to wired mode and
+back, and prevention by opening the joystick or setting the quirk. The
+commit gives no kernel version or stack trace. [Original submission](htt
+ps://lore.kernel.org/all/20261028232945.20169-1-vsharha07@gmail.com/) |
+| 1.4 Hidden fix | The subject describes a table addition. Its purpose
+is explicit in the body: preserve keyboard input during a normal
+hardware operation. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `tools/testing/selftests/vfio/.gitignore` gains one
-line. The new `tools/testing/selftests/vfio/settings` gains five lines,
-four of them comments. Total `+6/−0`, with no function changes. |
-| 2.2 Hunk behavior | The first hunk adds `!settings` to the directory’s
-ignore exceptions. The second sets `timeout=600`. The runner reads that
-value for **each executable** in the VFIO collection. The existing
-install rule already copies `settings`. [Runner](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:84) · [Install
-rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:170) |
-| 2.3 Mechanism | The outer timer measures cumulative wall time across
-subtests. The local executable even gives one subtest, `memcpy_storm`, a
-60-second allowance of its own. The 45-second outer timer can cut that
-allowance short. [VFIO subtest](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:223) |
-| 2.4 Quality and risk | The patch uses the runner’s existing
-configuration mechanism. A local probe confirmed that it selects 600
-seconds for VFIO and still honors an explicit override. The collection-
-wide scope means another hung VFIO executable can also take longer to
-report failure. |
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains three lines, including
+one blank line. `drivers/hid/hid-quirks.c` gains two. Total **+5/−0**,
+confined to HID. No function changes. |
+| 2.2 Before and after | The header hunk names vendor `0x3434` and
+product `0xd030`. The table hunk makes that USB pair select
+`HID_QUIRK_ALWAYS_POLL` during device setup. Previously the joystick
+interface followed normal open-driven polling. |
+| 2.3 Mechanism | Hardware interoperability. Scheduling interrupt-IN
+transfers allows the host to consume pending joystick reports while the
+interface has no listener. The reporter verified that doing so preserves
+keyboard input. The precise reason the receiver blocks its sibling
+interface is an inference about its firmware. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 2.4 Quality | The exact USB ID bounds the change. The flag applies to
+the receiver’s matching HID interfaces, so an otherwise idle endpoint
+can remain polled while active. That is the behavior exercised by the
+boot-parameter test. [USB match definition](/home/sasha/linux-
+cve/include/linux/hid.h:818) · [Quirk lookup](/home/sasha/linux-
+cve/drivers/hid/hid-quirks.c:1349) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | `852c8cbf34d3b` introduced the generic
-45-second timeout. `fded8da4bc38d` added the VFIO executable and
-`mix_and_match`, first present in a final release in v6.18. The
-`.gitignore` lines trace to `292e9ee22b0ad` and `03e073bc4dbc3`. This
-dates the relevant code. The first release on which someone measured a
-timeout is unverified. |
-| 3.2 `Fixes:` target | No target was supplied. Independent ancestry
-checks confirmed that the generic deadline, the test, and all three
-reported driver implementations are present in local `HEAD`. |
-| 3.3 File history and series | The candidate is patch 4/4. The
-preceding commit, `24acae9894b96`, raises the **inner** `mix_and_match`
-deadline from 30 to 90 seconds. Local v7.3.6 still uses the 30-second
-harness default for that subtest. [Local subtest](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:193) · [Harness
-default](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:82) |
-| 3.4 Author | Alex Williamson is the listed VFIO maintainer. His
-related commits include the inner-timeout change and `aabaf84560e07`,
-which added selftest interrupt helpers. David Matlack, who reviewed this
-patch, is the listed VFIO selftests maintainer. [VFIO
-maintainership](/home/sasha/linux-cve/MAINTAINERS:28654) · [Selftest
-maintainership](/home/sasha/linux-cve/MAINTAINERS:28739) |
-| 3.5 Prerequisites | The outer-timeout fix works independently with
-this tree’s runner. The 90-second companion addresses a separate failure
-on slow firmware-first igb systems. Such a system can still fail the
-inner subtest after this candidate is applied. [Companion patch](https:/
-/lore.kernel.org/r/20260911170429.1642480-4-alex.williamson@nvidia.com)
-|
+| 3.1 Blame | Both target hunks are insertions. Blame identifies
+neighboring entries, including `2884e21b1861` for the AULA receiver.
+`0b750b3baa2d` introduced the polling workaround, first present in the
+v3.18 release. Neither commit dates the Keychron failure. Its first
+affected kernel is unknown. |
+| 3.2 Fixes target | No `Fixes` trailer or identified kernel regression
+to trace. The report establishes affected hardware on Linux 7.3. |
+| 3.3 File history | Local precedents include the AULA receiver
+(`2884e21b1861`), SDINNOVATION keyboard (`cdb669a3b8f8`) and Anne Pro 2
+(`eea6b9207e9a`). Each has its own match. No companion change is needed
+for Keychron. |
+| 3.4 Author | The path-limited author search found this patch alone in
+the candidate’s `drivers/hid/` history and no match in local `HEAD`.
+Sharha also filed the hardware report. Kosina, the second signatory, is
+a listed HID maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:11598) |
+| 3.5 Prerequisites | The table, USB match macro, quirk bit and polling
+implementation all exist locally. The submission is standalone. |
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing list and hardware evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the commit by patch
-ID. It found v1 and v2, with identical diffs for patch 4/4. V2 is the
-latest revision found and matches the commit. Matlack supplied
-`Reviewed-by` on v1. I found no objection or stable nomination for this
-timeout change in the retrieved threads. [V1
-review](https://lore.kernel.org/r/aqHU_nqICBENMI7B@google.com) · [V2 pat
-ch](https://lore.kernel.org/r/20260911170429.1642480-5-
-alex.williamson@nvidia.com) |
-| 4.2 Recipients | `b4 dig -w` listed Williamson, Matlack, Jason
-Gunthorpe, Kevin Tian, Yi Liu, `kvm`, and `linux-kernel`. Matlack’s
-reply establishes his review independently of the recipient list.
-[Review reply](https://lore.kernel.org/r/aqHU_nqICBENMI7B@google.com) |
-| 4.3 Bug report | The linked submission and cover letter contain the
-author’s firsthand measurements. They establish failures with three
-drivers. An independent reporter, additional affected-user count, and
-hardware retest on this exact checkout are unverified. [Author’s report]
-(https://lore.kernel.org/r/20260911170429.1642480-1-
-alex.williamson@nvidia.com) |
-| 4.4 Series context | Patches 1 and 2 address second-open device state
-and its validation. Patch 3 changes the subtest timer. Patch 4 changes
-the executable timer. Only patch 4 supplies the collection setting, and
-it applied and worked in isolation. [Series contents](https://lore.kerne
-l.org/r/20260911170429.1642480-1-alex.williamson@nvidia.com) |
-| 4.5 Stable discussion | The stable archive returned no exact-subject
-match. Broader results contained incidental references to
-`vfio_pci_driver_test`. I found no stable-specific nomination or
-objection for this change in those results. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
+found one revision, v1, posted October 28. The retrieved thread contains
+the patch and Kosina’s November 19 acceptance. It contains no objection,
+change request or stable nomination. [Patch thread](https://lore.kernel.
+org/all/20261028232945.20169-1-vsharha07@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Sharha, HID maintainers Jiri
+Kosina and Benjamin Tissoires, `linux-input`, and `linux-kernel`. Kosina
+replied. [Original submission](https://lists.openwall.net/linux-
+kernel/2026/10/28/2669) |
+| 4.3 Bug report | One firsthand reporter documented the K4 HE on
+CachyOS Linux 7.3 with KDE Plasma, using official keyboard firmware
+1.1.1 and 1.2.0. Both holding the joystick open and setting
+`usbhid.quirks=0x3434:0xd030:0x00000400` restored reliable profile
+switching. Those are two tests by the same person. [Keychron issue
+532](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 4.4 Series | The revision search and author search found one
+unnumbered patch. The receiver-and-joystick search returned the
+submission and maintainer reply. |
+| 4.5 Stable discussion | The stable archive search for `"Keychron Link"
+OR "3434:d030"` returned no results. The verdict rests on the hardware
+test and local code. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions changed | None. The behavior comes from existing shell
-functions that consume the new settings file. |
-| 5.2 Callers | `run_kselftest.sh` enters the selected collection and
-calls `run_many()`, which dispatches each executable to `run_one()` on
-the normal path. The selftest Makefile runner also calls `run_many()`.
-[Installed entry point](/home/sasha/linux-
-cve/tools/testing/selftests/run_kselftest.sh:154) · [Makefile entry
-point](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:103) |
-| 5.3 Callees | `run_one()` initializes the default, reads `settings`,
-applies any command-line override, then invokes `tap_timeout()`. When
-`/usr/bin/timeout` is available, exit status 124 produces a TAP
-`TIMEOUT` failure. [Timer invocation](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:39) · [Result
-handling](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:145) |
-| 5.4 Reachability | A user running the VFIO collection reaches this
-code through the normal installed runner. `vfio_pci_driver_test` selects
-the supplied PCI device, checks for a supported test driver, and enters
-`test_harness_run()`. The outer deadline covers that entire process.
-[Test entry point](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:267) |
-| 5.5 Similar settings | The local TPM2 and netdevsim selftest
-collections already use the same `timeout=600` setting.
-[TPM2](/home/sasha/linux-cve/tools/testing/selftests/tpm2/settings:1) ·
-[netdevsim](/home/sasha/linux-
-cve/tools/testing/selftests/drivers/net/netdevsim/settings:1) |
+| 5.1 Functions | The patch modifies only ID definitions and
+`hid_quirks[]`. Its direct consumer is `hid_gets_squirk()`. [Table
+lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1363) |
+| 5.2 Callers | `usbhid_probe()` creates a HID device per matching USB
+interface and copies the receiver’s VID/PID. `hid_add_device()` and
+`__hid_device_probe()` look up quirks. This makes the new row effective
+during enumeration and binding. [USB probe](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1371) · [HID probe](/home/sasha/linux-
+cve/drivers/hid/hid-core.c:2835) |
+| 5.3 Callees | `hid_generic_probe()` calls `hid_hw_start()`, which
+dispatches to `usbhid_start()`. With the quirk set, it marks input
+polling active and calls `hid_start_in()` to submit the interrupt-IN
+transfer. When the interface is unopened, `hid_irq_in()` skips input-
+event delivery and resubmits the successful transfer. `usbhid_close()`
+preserves quirked polling. [Start](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1194) ·
+[Completion](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:274) ·
+[Close](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:748) |
+| 5.4 Reachability | The physical profile switch reaches the failure
+during ordinary keyboard use. The alternative joystick-open workaround
+also agrees with the local call chain: `joydev_open()` →
+`input_open_device()` → input device open → `hidinput_open()` →
+`hid_hw_open()` → `usbhid_open()`. [Joystick open](/home/sasha/linux-
+cve/drivers/input/joydev.c:257) · [USB HID open](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:682) |
+| 5.5 Similar patterns | The adjacent AULA wireless keyboard receiver
+uses the same two-line table pattern and flag. [Local quirk
+table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:117) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Buggy configuration | `git describe HEAD` returned `v7.3.6`,
-commit `1a0388846138e`. The VFIO test is registered, its ioat,
-nv_falcon, and igb implementations exist, and the checkout has no
-`vfio/settings`. The effective default is 45 seconds. [Test
-registration](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/Makefile:14) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
-hunks. The two target paths match the candidate’s parent exactly. No
-adaptation is needed. |
-| 6.3 Equivalent fixes | Path-limited history and direct inspection
-found no equivalent VFIO timeout setting. The local runner selected 45
-seconds in the baseline probe, confirming the effective behavior. |
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The local open-driven path is
+present, and the quirk table has no entry for `3434:d030`. |
+| 6.2 Backport difficulty | `git apply --check` passed for both the
+ordinary upstream diff and the supplied 20-line-context form. Only line
+offsets differed. No adjustment is required. |
+| 6.3 Equivalent fix | Searches by receiver name, numeric IDs and local
+file history found no equivalent quirk. The upstream candidate is not an
+ancestor of local `HEAD`. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
-component is userspace validation for VFIO PCI devices. Both changed
-paths are under `tools/testing/selftests/vfio/`. |
-| 7.2 Activity | The latest 20 local commits affecting the VFIO
-selftests include device support, reset handling, SR-IOV validation, and
-build fixes. The target `.gitignore` has only two commits in local
-history. |
+| 7.1 Criticality | **PERIPHERAL** in scope. The USB HID driver serves
+keyboards generally, but this change selects one receiver ID. Loss of
+the affected keyboard’s input is significant to its user. |
+| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
+November keyboard, mouse, controller and transport fixes. The always-
+poll implementation predates this recent activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Affected users are developers and test systems
-running the VFIO kselftests with a supported device. |
-| 8.2 Trigger | With timeout enforcement available and the default in
-effect, an executable taking more than 45 seconds can receive a false
-failure. The author observed this with all three named drivers. The
-runner is userspace code. Exercising the hardware also requires access
-to the relevant VFIO device nodes, which the library opens read/write.
-Arbitrary unprivileged hardware access was not established. [Device
-open](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/lib/vfio_pci_device.c:294) |
-| 8.3 Severity | **MEDIUM for validation.** The runner terminates a
-legitimate execution, reports failure, and loses the remaining test
-coverage for that invocation. The evidence establishes a test failure.
-It gives no basis for attributing a production kernel crash or
-corruption to this timeout. |
-| 8.4 Risk–benefit | **Clear benefit for affected test users, low
-regression risk.** The new limit provides 150 seconds of headroom over
-the reported worst case. A genuinely hung VFIO executable can consume up
-to 555 additional seconds before the outer deadline. An operator can
-still override it. |
+| 8.1 Population | Users of the matching USB receiver with `usbhid`.
+Direct hardware evidence covers the K4 HE in 2.4 GHz mode. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 8.2 Trigger | The reporter observed the failure on every profile
+switch with the joystick interface unopened. A person using the keyboard
+can trigger it without kernel privileges. |
+| 8.3 Severity | **HIGH for the affected device.** Keyboard input stops,
+and a missed release can leave a key repeating. The documented impact is
+loss of keyboard control until recovery. |
+| 8.4 Trade-off | **High benefit, low regression risk.** The fix
+restores the keyboard after a routine user action. Its cost is polling
+otherwise idle interfaces on this receiver. The exact setting has
+hardware-test evidence. Its power impact was not measured. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** Evidence for backporting includes the maintainer’s
-measured failure, the same effective deadline in v7.3.6, review by the
-selftests maintainer, a clean dry application, and a successful runner
-probe. The costs are the collection-wide delay for a hung executable and
-the narrow population that benefits. The remaining uncertainties are the
-exact runtime on local hardware and how many other users have
-encountered it.
+**9.1 Record:** Evidence for backporting includes a same-series hardware
+report, two successful workaround tests, a verified local polling path,
+an exact USB match, maintainer acceptance, and a clean apply. The trade-
+off is extra polling on that receiver. The first affected kernel,
+internal receiver firmware behavior, and power cost remain unverified. I
+did not run a local build or a patched 7.3.6 hardware test.
 
-**9.2 Record:**
+**9.2 Record:** The six requested criteria evaluate as follows. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7)
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — the actual v7.3.6 runner
-selected 45 seconds before the setting and 600 afterward. The override
-and timeout-failure paths also worked. Hardware timing is author-
-reported. |
-| 2. Fixes a real user-affecting bug | **PASS** — the maintainer
-observed the runner cutting off valid tests on three drivers. |
-| 3. Important issue | **PASS** — repeatable loss of a hardware
-validation result qualifies under the local rules’ allowance for a real
-problem that bothers users. Severity is medium. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:14) |
-| 4. Small and contained | **PASS** — six added lines in two files in
-one selftest directory. |
-| 5. No new feature or API | **PASS** — uses an existing runner setting.
-|
-| 6. Applies to the local tree | **PASS** — both hunks passed `git apply
---check` against v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The reporter tested the exact ID
+and flag. Local static and parameter lookup feed that same bit to
+`usbhid_start()`. |
+| Real user bug | PASS | A K4 HE owner reproduced input loss and
+verified recovery. |
+| Important issue | PASS | Normal profile switching can disable the
+wireless keyboard. |
+| Small and contained | PASS | Five inserted lines in two HID files. |
+| No new feature or API | PASS | The change selects an existing quirk. |
+| Applies to this tree | PASS | Both patch-context checks succeeded
+against 7.3.6. |
 
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception is needed. The patch qualifies as a correction
-to an existing test.
+**9.3 Record:** This qualifies as a device-specific hardware workaround
+in an existing driver.
 
-**9.4 Record:** The outer deadline is independently wrong for measured
-workloads, and this candidate corrects it on the checked-out tree. The
-separate inner deadline limits what this single backport can fix on slow
-igb systems.
+**9.4 Record:** The tested workaround directly addresses the failure
+observed on this kernel series, and the checkout can take it without
+prerequisites or edits.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Verified the repository root, HEAD, top-level Makefile version,
-and release tag. The matching project directory had no memory index. A
-path-limited subject search located the candidate on `origin/master`.
-`git show` verified its message, author, and trailers. |
-| 2 | Inspected the full patch and numstat, both target paths, the
-runner parser, and the install rule. `git check-ignore -v` confirmed the
-existing `*` rule covers `vfio/settings`. |
-| 3 | Blamed `.gitignore`, test registration, `mix_and_match`, and the
-runner default. Checked path-limited file, function, and author history.
-`git merge-base --is-ancestor` confirmed the test and driver
-introductions in HEAD, placed the test introduction between v6.17 and
-v6.18-rc1, and showed the 90-second companion absent from HEAD. Read
-both timeout commits and their diffs. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read both
-revision threads and compared patch IDs. Both timeout diffs matched
-`a7513388131e`. Direct web archive searches were inaccessible, and
-direct HTTP search returned 403. The `liblore` archive query succeeded
-as a fallback. I checked broad stable-list hits for the candidate
-subject, message ID, and reported timing. |
-| 5 | Semcode was unavailable. Used source reads and `git grep` to trace
-both runner entry points, the timer and failure handling, test
-registration, device selection, and the inner harness deadline. Searched
-sibling `settings` files for the same value. |
-| 6 | Compared the target paths with the upstream parent, checked recent
-local history for an equivalent fix, and dry-applied the patch. Both
-hunks passed. The final working-tree check showed no changes under the
-VFIO selftests. |
-| 7 | Checked both VFIO entries in `MAINTAINERS`, the last 20 local VFIO
-selftest commits, and the history of the modified paths. |
-| 8 | Ran the checkout’s `run_kselftest.sh` in a temporary installed-
-layout fixture. The probe observed **45** seconds at baseline, **600**
-with the exact candidate file, and **45** for a control collection. A
-one-second override terminated a sleeping probe, emitted TAP `TIMEOUT`,
-and exited with failure. `/dev/vfio` and `/dev/iommu` were absent, so I
-could not independently repeat the physical-device timing. |
-| 9 | Checked the local stable rules and upstream ancestry. Weighed the
-observed test failure, verified scope, companion-patch limitation, and
-longer hang-detection interval for this tree. |
+| 1 | Checked the repository root, project-memory location, `HEAD`,
+release description and Makefile. No matching memory index was present.
+A path-limited subject search located the candidate on `origin/master`.
+`git show` confirmed its subject, body, author and three trailers. |
+| 2 | Inspected the complete upstream diff, blob IDs, statistics and
+both local insertion sites. Confirmed two ID definitions, one quirk
+entry and no function edits. |
+| 3 | Blamed both insertion neighborhoods and the USB HID start/open
+code. Read the original quirk and AULA commits. Ancestry checks
+established the polling implementation’s release boundary and presence
+in `HEAD`. Path-limited file, author and function-history searches plus
+`MAINTAINERS` established the precedents and roles above. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, then read both messages in
+the saved mailbox. Read the linked hardware report. Direct lore web
+requests failed, but the mailbox fetch succeeded. Public-inbox POST
+searches returned the original thread and reported no matching stable-
+list messages. |
+| 5 | Used `git grep`, `rg` and source reads to follow ID matching,
+static and parameter lookup, USB probe, generic HID start, joystick
+open, interrupt completion, close and stop. Confirmed
+`HID_QUIRK_ALWAYS_POLL` is `BIT(10)`, equal to the tested `0x400`. [Flag
+definition](/home/sasha/linux-cve/include/linux/hid.h:406) |
+| 6 | Checked the target files against `HEAD`, searched the local source
+and history for an equivalent match, checked candidate ancestry, and ran
+both apply checks. Both hunks passed without modifying the checkout. |
+| 7 | Read HID and USB HID `MAINTAINERS` and Kconfig entries and
+inspected the latest 20 local HID commits. |
+| 8 | Compared the reporter’s trigger, recovery and test results with
+the local polling and completion paths. Severity, benefit and risk are
+assessments of those observations. |
+| 9 | Checked the six criteria against the local stable rules, upstream
+diff, hardware report and apply results. Firmware internals, first
+affected release, power consumption and independent execution on patched
+7.3.6 remain unverified. |
 
 **YES**
 
- tools/testing/selftests/vfio/.gitignore | 1 +
- tools/testing/selftests/vfio/settings   | 5 +++++
- 2 files changed, 6 insertions(+)
- create mode 100644 tools/testing/selftests/vfio/settings
+ drivers/hid/hid-ids.h    | 3 +++
+ drivers/hid/hid-quirks.c | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/tools/testing/selftests/vfio/.gitignore b/tools/testing/selftests/vfio/.gitignore
-index 7fadc19d3bca4..fc14bc18bcd8d 100644
---- a/tools/testing/selftests/vfio/.gitignore
-+++ b/tools/testing/selftests/vfio/.gitignore
-@@ -8,3 +8,4 @@
- !*.mk
- !.gitignore
- !Makefile
-+!settings
-diff --git a/tools/testing/selftests/vfio/settings b/tools/testing/selftests/vfio/settings
-new file mode 100644
-index 0000000000000..c9abf1c19f195
---- /dev/null
-+++ b/tools/testing/selftests/vfio/settings
-@@ -0,0 +1,5 @@
-+# Extend kselftest default 45s timeout based on worst case test runtime,
-+# currently vfio:vfio_pci_driver_test running on physical NIC, battling
-+# SMIs due to invoked firmware-first error handling from bad DMAs and
-+# device wedging.  Observed worst case ~450s, extend to 600s.
-+timeout=600
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 97b972accac18..a60351d7475cf 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -798,6 +798,9 @@
+ #define USB_VENDOR_ID_KENSINGTON	0x047d
+ #define USB_DEVICE_ID_KS_SLIMBLADE	0x2041
+ 
++#define USB_VENDOR_ID_KEYCHRON		0x3434
++#define USB_DEVICE_ID_KEYCHRON_LINK	0xd030
++
+ #define USB_VENDOR_ID_KWORLD		0x1b80
+ #define USB_DEVICE_ID_KWORLD_RADIO_FM700	0xd700
+ 
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index 952e1aec1ab69..dbc40bb9c3adf 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -117,6 +117,8 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_INNOMEDIA, USB_DEVICE_ID_INNEX_GENESIS_ATARI), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_JESS, USB_DEVICE_ID_AULA_MINI_60_HE_PRO),
+ 		HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON, USB_DEVICE_ID_KEYCHRON_LINK),
++		HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M406), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M506), HID_QUIRK_MULTI_INPUT },
 -- 
 2.53.0
 
