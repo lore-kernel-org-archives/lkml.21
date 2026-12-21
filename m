@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877797;
-	b=n8ccbvd6J6lHhE5eu32MtFT+wvoqcevfFWReKzHk17OTR9pvyrfYyhpDVgbnfty0y7qy
-	 T3anXpcA4ptP+USGKUFRKTbPV1fECLfH83cHQspGi37/vbP3N1KK7UYmaHo5cv+08EVtL
-	 Ks/b3xoH26fshjsPLEjKLREdS9l7KIjHuKKq7pEWQZk4KJwkA+kStEHet1BJhm9ZfJf5r
-	 dUiJzFlyu11VK7ZZ/v2JBCcN+aGgHQt/Ed4dnI6dWqsDK0K4pFJJ2mNnyARo/I4BiE+iG
-	 yKDVAnJmUsvHJBKBEwxYI9u9+EFHoUslsVB2XGINy5VFlIRkeofouuF2UvCGeu/wY+A==
+	t=1797877807;
+	b=VPOWLvmk5mmjPbKXiH1djEvEMD65+3Nbl1KYjBsj3X/iVoFxqtVPmU4TtxBvmlhhilNz
+	 YQfZuYFz6Z/IjTgdR/ruqWf8seUkX9JLoDVxGofv3yzBxuhXbNNnBk02GK9RwcqeVwdji
+	 PxTT46nVE4guLD7iaWsDKxPJ/bNILxRabp6/RNPWJxMjtRtwfz3FLxTmywKxd0lQEKC/P
+	 KtMWk60z5E/jqgJkA2KI7SC7ypC1Uk6eFmi+VrwNahlv3RfErxGVqhgm4T807smv9v7bu
+	 +UOhGWM2do/J7Dtcd9B6X9YK3M7Ho97AWzOGpaQLnMOiy1aV/rnQdTdqrRpn+Vbud4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877797;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VL62tjtkbK0AtgbnGg5TrdLT3BYG/jAQYWLq6NnqUbM=;
-	b=MiovLAo2b0y8xIMqFYEjPVl9G8TuRPQ6miC6LspiY+rjCHWkgGw9koFEEvEswGybtEIQ
-	 I1SJznIo8petQhK2NoYi8etgolc7C85HEbA0x3kZnLgZw7rLjaQyXYIDKayKw+dAcGUdg
-	 Q4ZlVtALDlGqENWY1EChw9LMXBuoagIDDdq5AO1naP4rvkPHqO6ZBA+SHsSzgeZbhy0Rt
-	 QCqL1VQgs2wIT3BbXOgPTdYs+cNxumZHK/z6GdLSWhkOIEOeTJ9eKlsKcn30LPUwAJ3n3
-	 gJpxwmUDBlShKmqlZYnhEMp0R8QPdgDzL8/FNloUx16ONAlW9qb+51rj0VdzTzDP4ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877807;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qAk6gZyy65qI+A4THpJasgeHcnWMfFB1od55rvkb4SQ=;
+	b=dBIwk2la/9E0PYe/X7WDfmMwuVUnNOqTsJc4wzjJH/flwc2z+muNvLrDkBaYJvyduPIY
+	 5jCI5UI15W/rp8qsqbon+1ehh4rnU0c8ryb0Mic+lewhQ3EOXyUj/b0X8NOrzB6cEgJrG
+	 TpmVxK3qqnpunOxAXHlHPCoALCLYj/+d40tzCMuakT86AixTAn4lfErIQIR4kA6Akndno
+	 qClUMwIW9Z7EIuUC80rdxHrCLpgYRzLdFQSDp18Cs3ZncQcRxWAnqygulBJYHQZ5FZqBZ
+	 q2eI8PVhTrPhKaeAoNqtbII6P7ilvOspMjz8ZcTH/LtG3cqTIxDDiK7iTXXjtHwfrwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFoVCAwe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC60606B9B3;
-	Mon, 21 Dec 2026 18:29:57 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ivFoaT9A;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCBE9606CB57;
+	Mon, 21 Dec 2026 18:30:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCBE9606CB57
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFoVCAwe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B431F000D9;
-	Mon, 21 Dec 2026 18:29:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877797;
-	bh=VL62tjtkbK0AtgbnGg5TrdLT3BYG/jAQYWLq6NnqUbM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XFoVCAwe8zXiK9vT26X1dprpoT7RMvjHwpSKkOfpMOFff4XRHVRu7GKd7dN83jE04
-	 /Vi4qG0kmHKLjhK9OboZiJhlVgvTi074L5f14F+5epc1FOUTdLTINnj+uo73GFmWW2
-	 yhvtBLteaaTJOZei2Mpmn4qkXaHxvCaSrW7BjYDyRjh97mqkYU2Sr0YyntC3Sjftb9
-	 lovpCbmn5mUwioxB5X7to1OWVVOATA5etxQvB2SRIItzdT6cN0CWA6VOfOOfHKDPG/
-	 veX3z9ShPg3+jiYGRiZBLfxyFxTnjQBGG8x3KcVt/7m7vLtpj7+U5aDV6Grs5QlGP4
-	 gjuuLEYcKFf+g==
-Date: Mon, 21 Dec 2026 11:29:49 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>, Marco Elver <elver@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kasan-dev@googlegroups.com, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
-Message-ID: <20261221182949.GA2836682@ax162>
-References: <20261219013417.3965790-1-kees@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ivFoaT9A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=qAk6gZyy65qI+A4THpJasgeHcnWMfFB1od55rvkb4SQ=;
+	b=ivFoaT9AT1yBcHXCQytboZ9XJQA5qSB3d8yjvirr28lcWN5ubPdOBgj+pbFu5Y
+	Ghyv5tnlKooGVkstXW7rqiGspyP5eFfZt52EHFOPVrc1AreVoWRMUYkENqy0SQZJ
+	d04E1WyyiByaiAwhYzwTQ60YWsYMNXHsOaDtLRXhpbX0M=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgCn3xoocClrJqCLAA--.47255S2;
+	Tue, 22 Dec 2026 02:30:00 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wDnk1klcClrB5MyAQ--.47839S2;
+	Tue, 22 Dec 2026 02:29:59 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: "Toke Høiland-Jørgensen" <toke@toke.dk>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: ath9k: avoid timer_delete_sync() under sc_pm_lock
+Date: Tue, 22 Dec 2026 02:29:57 +0800
+Message-ID: <179787779719.243262.17052792706475944916@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,67 +60,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
+X-CM-TRANSID:Bw4BCgCn3xoocClrJqCLAA--.47255S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxJrW3XF4UXw1fXrW7Zw4DXFb_yoW8KF43pr
+	Z8uw13tr18XrW0yrWxZF4kAFyrJ3Z7XFy7uF1kAry8ZrnagF1UtF4ftF90qFWDtan2qFnF
+	qw40yrW3CFZYvFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGspRzUDywABs+
 
-On Fri, Dec 18, 2026 at 08:56:34PM -0800, Kees Cook wrote:
-> Enabling sanitizers for a given workload tends to be a progressive
-> effort across each kind of misbehavior, and have different coverage
-> properties. In particular, I'd like to have bounds checks trap without
-> losing the warnings about shifts, but the only choices are to trap on
-> shifts too, or not to enforce neither.
+ath9k_ps_restore() acquires sc->sc_pm_lock via spin_lock_irqsave() and
+calls ath9k_btcoex_stop_gen_timer(sc), which calls
+timer_delete_sync(&btcoex->no_stomp_timer).  However, the timer
+callback ath_btcoex_no_stomp_timer() itself calls ath9k_ps_wakeup(sc)
+(which acquires sc->sc_pm_lock) and ath9k_ps_restore(sc) at the end of
+the callback.
 
-Thanks, this is a much more succinct summary of the problem.
+This causes two deadlocks: a spinlock/timer deadlock if another CPU runs
+ath9k_ps_restore() while ath_btcoex_no_stomp_timer() is waiting on
+sc->sc_pm_lock in ath9k_ps_wakeup(), and a self-deadlock if
+ath_btcoex_no_stomp_timer() drops ps_usecount to zero in its own
+ath9k_ps_restore() call.
 
-> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
-> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
-> while the others keep warning:
-> 
-> 	# CONFIG_UBSAN_TRAP is not set
-> 	CONFIG_UBSAN_BOUNDS=y
-> 	CONFIG_UBSAN_BOUNDS_TRAP=y
-> 	CONFIG_UBSAN_SHIFT=y
-> 
-> UBSAN_TRAP=y still means that everything traps, and hides the new
-> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
-> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
-> need -fsanitize-trap=, which means Clang, or GCC 13 or later.
-> 
-> The other sanitizers get no such option: UBSAN_UNREACHABLE already
-> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
-> UBSAN_INTEGER_WRAP is still marked BROKEN.
-> 
-> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
+Use timer_delete() instead of timer_delete_sync() in
+ath9k_btcoex_stop_gen_timer(), which is only called from
+ath9k_ps_restore().  If ath_btcoex_no_stomp_timer() is already running
+on another CPU, it acquires sc->sc_pm_lock in ath9k_ps_wakeup(), wakes
+the hardware before touching registers, and restores power state when
+done; teardown paths continue to use timer_delete_sync() in
+ath9k_btcoex_timer_pause().
 
-This is definitely bike shedding but the ANY in the hidden symbol name
-reads a little weird to me. Maybe UBSAN_CAN_TRAP or UBSAN_MAY_TRAP would
-be a little clearer on first glance?
+Fixes: 168c6f89a27b ("ath9k_hw: use a software timer for btcoex no_stomp_timer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-> which enables the decoding of Clang's traps on x86 and arm64. Enable the
-> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
-> about that option, and keep debug.config from trapping.
-> 
-> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
-> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
-> a module that trips one sanitizer at a time. Each option makes only its
-> own sanitizer trap. (Only Clang emitted an enum check, and
-> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
-> from LKDTM.
-> 
-> Written with an LLM's help.
-> 
-> Suggested-by: Nathan Chancellor <nathan@kernel.org>
-> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
-> Signed-off-by: Kees Cook <kees@kernel.org>
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-Thanks, this feels much more idiomatic to me. From a high level
-and Kbuild perspective:
+Thank you very much for your time and review.
 
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Best regards,
+Keqin Zhang
 
-I assume with timing that this will be 7.6 material?
+ drivers/net/wireless/ath/ath9k/gpio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/net/wireless/ath/ath9k/gpio.c b/drivers/net/wireless/ath/ath9k/gpio.c
+index 2dbc7efdd637..d6e695cca5ce 100644
+--- a/drivers/net/wireless/ath/ath9k/gpio.c
++++ b/drivers/net/wireless/ath/ath9k/gpio.c
+@@ -338,7 +338,7 @@ void ath9k_btcoex_stop_gen_timer(struct ath_softc *sc)
+ {
+ 	struct ath_btcoex *btcoex = &sc->btcoex;
+ 
+-	timer_delete_sync(&btcoex->no_stomp_timer);
++	timer_delete(&btcoex->no_stomp_timer);
+ }
+ 
+ u16 ath9k_btcoex_aggr_limit(struct ath_softc *sc, u32 max_4ms_framelen)
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-heers,
-Nathan
+2.43.0
+
