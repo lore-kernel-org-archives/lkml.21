@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874691;
-	b=CvHLtmSUAds1mgXNxjphDIEkqtqH7GcZ3wN2jTyzSjZ9lJWm2PDsVAKy3S0ZfLxvp/x+
-	 yvEl+I4U/HXnySZjLggo/ddDr4XTlHI9sJ0gYj4oDgmnbBiE6Wn97BvbOMGJODclH8uIY
-	 gxXeFE6AfFQ5UtF69u616m3TX/+wmqcFe/6ZsH4pmSLu6eX1OdTQRmW3VBc/SBXyl3Kjt
-	 sXr6ugTIFDZjNlfwfGcbgNdY/TyASTgZv+EtvEOYTBnKfL3UEc5vSJPTLzvytOtX7spYl
-	 6ME+B196MphLw11xzGlBmCdUptC95qhte7XLES2sPMhsnTxqzclcmkdb5XKKsOEuYfw==
+	t=1797874697;
+	b=dJgnUrUvwbQe49JxG2gTke2YEVxZVhva3ZhOW43XAzVzsd98JzVLJkAPs9xh2M8Npj3n
+	 WW8hDCLE258lE61c2wZuW8q7Iap2QG1X00Sd7vPUJIV6MolnbQOc1TWTp9Ze0xyV64Dam
+	 89uV4pO4BKGkp0qziBBi/uTOR8jBef4MwzZkBtjelAk/nxdMrXn6RbeirYJgRAvH8dlVs
+	 d+j9DELvPrnI0J5lPk4btDpe2M2/KfJ8v8W7FUvat67LnBdj58RIfqIi5obBE+IfR0190
+	 s54ytkEq11gnPb5qLWuZN0Knvu0cdDdNvn7N7cH2VU/0h16rVerhxBlWNB7SVQXJThg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Poz5d5vSLqEnlk7+c1b0yMJ5XEfJvmDS8HC1XSFSrAU=;
-	b=eaK54LNvsp6fBnrcQT6v4xYR8MLQCr7NxEgOzLjWlivVcSYD4fo3oscavMJr9jSk/2ef
-	 dV2p6p2ZEV/kwfRm5UVJBh8MPMPzdSWFIRCFOfZ6q35ROGOQVMX+PS+LKaC2RmFQXrRUB
-	 PwG67NlhoxwWAznKCw3vG8VjDIyalwMpAPK8wXjEhbQpx9bjIcpUGpCjetkRNJqyft4HR
-	 g5HudclOdYaIjka2YpiWRqHg5+hAks4cPyDdCe/j/XTBHxlWCcgixX3TAkQlxUvmyXmP5
-	 gMFsGv+DmaMt+WoU9NPwF/SvJZKNc7jWXQPtqjBrE1GXduQRwWr/6FNm2CXDspSTChQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=qQZFKRy46HOamuuoNCku7TVF/gssjzg0NeYn1fIJBy0=;
+	b=yZycwS5Kr5ikXtn+mKl+h3tns37+NI+k7jGWAg0WiBpFpkxtutOOj/pORR4sWLG8abC2
+	 A/vMPCA4SqOoAaWTdYZLLvSEkiXtBDm1ucrLtlfPimSIE8bw7XT/vnDa7FMIWEqcaPyoA
+	 H5fMBdno2wrqhoY2sWhPDFzohZnjbWzONAOktT4Qyqni7qWxpDBrlG3Z8Q1RyujfIyYUq
+	 IvOmoclHOILGsEfG+pN29Ki/Ykvwawa0vm7VfpfSvIYM2tdgxfjmPsu6TzKzt2x0YfGVh
+	 cS1juS/jFR2d5BHufIZyij0qYyF52cmfl0EDvYe5rXB7WTMLGEyMwpqvvgztlWIgkIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRYXXA+c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R7V++/+n";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD9060B5070;
-	Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CDB613D2D5;
+	Mon, 21 Dec 2026 17:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRYXXA+c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28231F000DC;
-	Mon, 21 Dec 2026 17:38:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7V++/+n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50AC1F000DE;
+	Mon, 21 Dec 2026 17:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874691;
-	bh=Poz5d5vSLqEnlk7+c1b0yMJ5XEfJvmDS8HC1XSFSrAU=;
+	s=k20260515; t=1797874697;
+	bh=qQZFKRy46HOamuuoNCku7TVF/gssjzg0NeYn1fIJBy0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oRYXXA+cR8uEE8Lw5Y/B81Sp09rM5PArp8UbWb7/js3qJxfoSwe/aTXZoBmdzmTmP
-	 70ya8TEY0yf6MPonefCOv/AJ/Er2NuhLUMtLyk3FRrzhFWfVcHzYAi+njnMJwXNyXb
-	 kciVU5c557lY1vljjr8I4zABKv1dNhGgTWDK7UzrN2mFcyATuaFQiovBt7pZ5Xo2UI
-	 1SeTKmFcWv6kuBzWDIbsgGezXH+IuNqO7mU+WpO4Z/q8HC+SaGQ2iQrehrDIokq0Kz
-	 9ZgEDvOakauhYWsZvZsQKIRhc3nDInnrJkskUg7Nmd5/HDsfFY50+sxxUQOSosq076
-	 rhujeEcj/xkPQ==
+	b=R7V++/+n6x2BaaQk6VeK8noST6KhYbUx8/mtg8pKZ8YwPvptVQnHHPeS8sywj3R2M
+	 Onj4+Fe5/3kweE6L3GuedzgaPWAyaQE0VWXLaeD80204NG/OhUdrXgc6U1DPXDH6N1
+	 +8tcqQLe8A5FSR5VHVkLllAf6EqNuPjII/2bzQ9Fy+rYldrI02jfv7j8Y7FXt9i0//
+	 Dj9eOJ/0t+rjmMXt6xMjg+laygYoGMpet9RN9IrQptcACrVm6hwEaAa4DCbrdIEyz1
+	 M+wUcQbaqWgWRE/Qfkfnh827pMYEP4LXrBg733kn+JJRSrp8PIYXasi2KALaumhIzM
+	 x7Cyxa0MCpomA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	robdclark@gmail.com,
-	quic_abhinavk@quicinc.com,
-	dmitry.baryshkov@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	peter.ujfalusi@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/msm/gem: Mmap imported dma-bufs via the exporter
-Date: Mon, 21 Dec 2026 12:02:03 -0500
-Message-ID: <20261221171316.1184659-808-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: twl4030: Acquire board params and hs_extmute GPIO in the platform probe
+Date: Mon, 21 Dec 2026 12:02:06 -0500
+Message-ID: <20261221171316.1184659-811-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,376 +67,480 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 8eb4e2f0dd77e8a1b62702d1cf676e399689ddc0 ]
+[ Upstream commit 99fff20db8ded3003e4d525d8db34f731316ea92 ]
 
-This was always the way it was supposed to work, and when we drop the
-page array for imported dma-bufs our fault handling path will no longer
-work.
+The component .probe/.remove callbacks fire on ASoC card bind/unbind, but
+component->dev is the underlying platform device whose devres is only
+released on physical device removal. Resources allocated with
+devm_*(component->dev, ...) in the component probe are therefore never
+freed on card unbind, leaking one copy per bind/unbind cycle and leaking
+the hs_extmute GPIO descriptor (which can also fail to be re-acquired on
+re-bind).
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757703/
-Message-ID: <20261002152948.85308-3-robin.clark@oss.qualcomm.com>
+The board parameters and the hs_extmute GPIO are pure hardware/device
+level resources: they only depend on the physical device and the DT, not
+on the ASoC component. Acquire them (together with the driver context)
+in twl4030_codec_probe() using devm on the platform device, and hand the
+context to the component through drvdata. Their devres lifetime then
+correctly follows the device rather than the card bind/unbind, so no
+explicit component .remove is needed. The component probe keeps only the
+codec register initialisation that genuinely needs the component.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-5-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8eb4e2f0dd77` to the checked-out v7.3.6 tree.** With
-`CONFIG_DMABUF_DEBUG=y` on arm64, MSM can successfully import a dma-buf
-without obtaining valid page pointers for its CPU fault handler. The
-candidate fixes that existing mapping error independently of the later
-patch that removes the page array. It applies cleanly, and a Snapdragon
-hardware test verified that the exporter-backed mapping exposed the
-correct buffer contents. [Local import code](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_gem.c:1303) · [Hardware test report](https:/
-/lore.kernel.org/all/20260928053901.7270-1-liujianfeng1994@gmail.com/)
+**Backport `99fff20db8de` to the checked-out Linux v7.3.6 tree.** Each
+TWL4030 component probe allocates fresh private state and, when a DT
+`codec` node exists, fresh board parameters. Card unbind releases
+neither allocation while the codec platform driver stays bound. That
+establishes the leak even on boards without an external mute GPIO. Where
+the first bind acquires an exclusive mute GPIO, a second request can
+also prevent the sound card from registering again.
+
+The upstream patch applies without edits. I built the patched driver for
+ARM OMAP and ran seven focused tests with mocked hardware interfaces.
+Physical TWL4030 rebind remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/msm/gem`. Action `Mmap`. The stated
-  intent is to map imported buffers through their exporter.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rob Clark
-  <robin.clark@oss.qualcomm.com>`, `Reviewed-by: Christian König
-  <christian.koenig@amd.com>`, `Patchwork:
-  https://patchwork.freedesktop.org/patch/757703/`, and `Message-ID:
-  <20261002152948.85308-3-robin.clark@oss.qualcomm.com>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
-  trailers. [Original
-  patch](https://patchwork.freedesktop.org/patch/757703/)
-- **1.3 Record:** Clark explains that MSM's fault handler relies on an
-  import page array the series will remove. The message gives no
-  affected version, observed crash, or reproduction. [Patch submission](
-  https://lore.kernel.org/all/20261002152948.85308-3-
-  robin.clark@oss.qualcomm.com/)
-- **1.4 Record:** The patch also fixes a present-day correctness issue.
-  Allocating the array gives MSM no guarantee that the dma-buf
-  attachment supplied any page pointers to put in it. The local debug
-  wrapper deliberately withholds those pointers. [DMA-buf
-  wrapper](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:877) · [PRIME
-  conversion](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:1055)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: twl4030`. Verb `Acquire`. The
+stated intent is to acquire board parameters and the headset mute GPIO
+during platform probe. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260923061305.4041197-5-
+chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete trailers. There is no
+reporter, tester, reviewer, acknowledgment, `Fixes:`, or stable trailer.
+|
+| 1.3 Body | The author identifies two symptoms across card rebinds:
+retained allocations and possible failure to reacquire the GPIO. The
+root cause is the difference between card and platform-driver lifetimes.
+The message gives no affected version, crash trace, or hardware
+reproduction. |
+| 1.4 Hidden fix | The subject describes moving resource acquisition.
+The body and the local code establish a resource leak with standalone
+value as a fix. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/gpu/drm/msm/msm_gem.c`, with 24
-  additions and no deletions. Three hunks cover a module namespace
-  declaration, `msm_gem_fault()`, and `msm_gem_object_mmap()`. [Patch
-  diff](https://patchwork.freedesktop.org/patch/757703/)
-- **2.2 Record:** The first hunk imports the `DMA_BUF` symbol namespace.
-  The second makes an unexpected imported-object fault warn once and
-  return `VM_FAULT_SIGBUS`. The third clears MSM's VMA operations and
-  private pointer, calls `dma_buf_mmap()` at buffer offset zero, and
-  drops the mapping's GEM reference on success. On error, the callback
-  returns the errno and DRM core drops the reference. Native objects
-  continue through the existing MSM mapping code. [DRM reference
-  handling](/home/sasha/linux-cve/drivers/gpu/drm/drm_gem.c:1231) ·
-  [DMA-buf mmap](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:1603)
-- **2.3 Record:** The bug is use of invalid backing-page information. On
-  arm64 the debug wrapper supplies DMA lengths separately and leaves the
-  ordinary scatterlist lengths zero. The page iterator consequently
-  yields no pages. `drm_prime_sg_to_page_array()` can still return
-  success, and MSM's fault handler later uses an entry as a page
-  pointer. Delegating the mapping lets the exporter use its own backing
-  storage. [Debug wrapper](/home/sasha/linux-cve/drivers/dma-buf/dma-
-  buf.c:900) · [Page iterator](/home/sasha/linux-
-  cve/lib/scatterlist.c:739) · [MSM fault handler](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:356)
-- **2.4 Record:** The reference handling matches the local DRM shmem
-  helper. Clearing both VMA fields also handles exporters that leave
-  them untouched. The compatibility change is observable: an exporter
-  can reject a mapping, and an exporter without an mmap callback yields
-  `-EINVAL`. [Shmem precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_gem_shmem_helper.c:751) · [DMA-buf callback
-  check](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:1609)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/twl4030.c`, with 42
+insertions and 21 deletions. Four existing functions change and one
+static helper is added. |
+| 2.2 Hunk behavior | **1.** `twl4030_get_board_params()` takes a device
+and distinguishes an absent DT node from allocation failure (`-ENOMEM`).
+**2.** New `twl4030_get_hw_params()` parses the board data, checks the
+error, and requests the optional GPIO. **3.** The GPIO6 fallback logs
+against the platform device. **4.** The helper stores the board
+parameters, and `twl4030_init_chip()` reads them from private state.
+**5.** The old assignment during register initialization disappears.
+**6.** `twl4030_soc_probe()` reuses platform drvdata and runs chip
+initialization. **7.** `twl4030_codec_probe()` allocates the private
+state, reads the clock, acquires hardware resources, and publishes
+drvdata before registering the component. |
+| 2.3 Mechanism | The old component probe adds devres entries to the
+codec platform device every time it runs. The patch acquires them once
+per platform probe. GPIO errors, including deferral, propagate before
+component registration. |
+| 2.4 Quality and risk | The MFD parent initializes the clock and
+publishes its drvdata before creating the codec child, so the earlier
+clock read is valid. Register-cache initialization and offset
+cancellation still run at card bind. The material behavior changes are
+earlier GPIO6 mux programming and private state persisting across card
+binds. The component drvdata reassignment is redundant but harmless.
+[MFD probe ordering](/home/sasha/linux-
+cve/drivers/mfd/twl4030-audio.c:244) · [ASoC drvdata
+accessors](/home/sasha/linux-cve/include/sound/soc-component.h:362) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and release ancestry place MSM's import page-
-  array design in `05b849111c074` (“drm/msm: prime support”), first
-  released in v3.13. `510410bfc034c` introduced the object mmap callback
-  in v5.15. The specific debug-wrapper implementation examined here,
-  `51db5336e16de`, was present by v7.0 and is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. The history
-  above identifies the origin of the relevant behavior.
-- **3.3 Record:** This is patch 2 of 6. Patch 1, `fa0c0504e855`, adds a
-  residency helper. Patch 6, `245bfde850a83`, removes the imported page
-  array. Local fixes `e6863b085606f` and `df68029e639b4` concern import
-  error handling and reservation setup. Neither changes CPU mmap
-  dispatch. [Series cover letter](https://lore.kernel.org/all/2026100215
-  2948.85308-1-robin.clark@oss.qualcomm.com/)
-- **3.4 Record:** Rob Clark is the listed Qualcomm Adreno maintainer and
-  authored both local import fixes above. Christian König, the reviewer,
-  is a listed dma-buf maintainer. [Adreno
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:8278) · [DMA-buf
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:7682)
-- **3.5 Record:** The candidate uses no helper introduced by patch 1.
-  Its APIs and namespace exist locally. The dependency runs forward:
-  removing the page array requires replacing the old fault path.
-  Exporter mmap already works as a standalone change.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f2b1ce4949d6` converted private state to devm and removed
+its explicit free. `2d6d649a2e0f` added the devm-allocated DT data. Both
+first appeared in v3.7. `178c169a30b0`, first in v6.16, introduced the
+managed GPIO descriptor and removed the component callback that freed
+the previous GPIO. All three are ancestors of local `HEAD`. |
+| 3.2 `Fixes:` target | No such trailer. I inspected the introducing
+changes identified by blame and verified their ancestry directly. |
+| 3.3 Related history | `c68e7f5ba4fa` converted the driver to the
+component API. `7adadfb06b98` reworked board parameters when legacy boot
+support was dropped. The later upstream `80ffb82a72d8` removes the
+redundant drvdata assignment and folds the probe wrapper into chip
+initialization. It is optional cleanup. |
+| 3.4 Author | Chancel Liu has prior local ASoC contributions, including
+`d091132889c1` for FSL SAI resume and `9f86aea99256` for i.MX card
+shutdown. `MAINTAINERS` lists Liam Girdwood and Mark Brown for ASoC.
+Brown signed off on this change. |
+| 3.5 Dependencies | The candidate uses helpers already available in
+v7.3.6. The upstream DT property-type correction and DAI format changes
+account for differences in the surrounding file. Neither is needed to
+apply or compile this fix. |
 
-### Phase 4 — Mailing lists and testing
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
-  found v1 on September 26 and v2 on October 2, 2026. Both revisions of
-  patch 2 and the commit have the same patch ID. König reviewed patch 2
-  and acknowledged the rest of the series. I found no objection or
-  stable nomination for patch 2 in either submission thread. [Review rep
-  ly](https://lore.kernel.org/all/86ffe7f8-88f6-429f-bc4e-
-  468fba5ed668@amd.com/) · [v2 submission](https://lore.kernel.org/all/2
-  0261002152948.85308-3-robin.clark@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the recipients included König,
-  Sumit Semwal, Dmitry Baryshkov, Jianfeng Liu, and the `dri-devel`,
-  `linux-arm-msm`, `freedreno`, and `linux-media` lists. König supplied
-  the recorded review. [Submission
-  headers](https://patchwork.freedesktop.org/patch/757703/)
-- **4.3 Record:** Clark described limited foreign-import testing in v1.
-  In a separate thread, Liu reported a targeted test on one Snapdragon
-  X1E78100 with `DMABUF_DEBUG=y`: writes through the CMA-heap mapping
-  were visible through MSM's GEM mapping and vice versa. He tested the
-  series on a v7.3-rc4-based kernel. This verifies the changed CPU
-  mapping path on hardware. [Clark's testing note](https://lore.kernel.o
-  rg/all/20260926183051.25754-1-robin.clark@oss.qualcomm.com/) · [Liu's
-  test results](https://lore.kernel.org/all/20260928053901.7270-1-
-  liujianfeng1994@gmail.com/)
-- **4.4 Record:** Liu separately documented GPU translation faults and
-  IOMMU unmap warnings during video decode. Those involve device
-  mappings outside the candidate. His proposed IOMMU follow-up was
-  withdrawn after review. The CPU mmap change has no dependency on it.
-  [Test matrix](https://lore.kernel.org/all/20260928053901.7270-1-
-  liujianfeng1994@gmail.com/) · [Follow-up withdrawal](https://lore.kern
-  el.org/all/20260929032744.37269-1-liujianfeng1994@gmail.com/)
-- **4.5 Record:** Searches of the stable list by subject and underlying
-  debug issue found no relevant nomination or technical objection.
-  Direct archive searches had access failures, so this is limited to the
-  results recovered through `lei` and the retrieved threads.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It found v1 on September 21 and v2 on September 23, 2026. The commit
+matches v2, the latest revision found. The cover letter attributes the
+series-wide subject-prefix change to Cezary Rojewski. I found no
+TWL4030-specific objection or stable nomination in the retrieved thread.
+[Original patch](https://lists.openwall.net/linux-
+kernel/2026/09/21/1370) · [v2 patch](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-5-chancel.liu@oss.nxp.com/) |
+| 4.2 Review | `b4 dig -w` confirmed that both ASoC maintainers,
+Jaroslav Kysela, Takashi Iwai, Charles Keepax, Oder Chiou, Cezary
+Rojewski, `linux-sound`, and `linux-kernel` were included. Brown’s
+series reply identifies this exact commit. There is no individual
+`Reviewed-by:` for TWL4030. [Maintainer reply](https://lkml.rescloud.iu.
+edu/hypermail/linux/kernel/2609.2/21297.html) |
+| 4.3 Bug report | Liu explicitly says the TWL4030 finding came from
+code analysis. The hardware used to confirm the broader lifetime pattern
+was WM8962. No TWL4030 field report, hardware test, or affected-user
+count was verified. [Series cover
+letter](https://lkml.iu.edu/2609.2/19237.html) · [Earlier hardware
+report](https://lists.openwall.net/linux-kernel/2026/09/13/380) |
+| 4.4 Series | This is patch 4 of 21. The preceding patches address
+CPCAP, DA7218, and TLV320AIC32x4. The TWL4030 change calls no helper
+introduced by them and passed the standalone build. |
+| 4.5 Stable discussion | The direct stable archive search returned HTTP
+403, including on retry. A separate indexed search found no stable-
+specific discussion. The complete stable-list history is unverified and
+carries no weight in the verdict. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified functions are `msm_gem_object_mmap()` and
-  `msm_gem_fault()`. MSM registers them as its GEM mmap callback and VMA
-  fault callback respectively. [Callback tables](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1184)
-- **5.2 Record:** `drm_gem_mmap_obj()` invokes the object mmap callback
-  for a DRM-file mapping. The VM invokes `msm_gem_fault()` through
-  `vm_ops->fault` on an MSM-owned mapping. The PRIME export helper also
-  calls the object mmap callback for exported GEM objects. PRIME re-
-  export of a foreign import returns the original dma-buf. [DRM
-  mmap](/home/sasha/linux-cve/drivers/gpu/drm/drm_gem.c:1222) · [PRIME
-  mmap](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:761) · [Re-
-  export](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:451)
-- **5.3 Record:** The old fault path locks the object, obtains
-  `get_pages()`, and passes a page-derived PFN to `vmf_insert_pfn()`.
-  The new import path calls `dma_buf_mmap()`, which validates the range,
-  sets the VMA file and offset, and invokes the exporter's mmap
-  callback. The tested CMA exporter installs its own fault handler and
-  uses its own pages. [MSM fault](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:330) · [CMA
-  exporter](/home/sasha/linux-cve/drivers/dma-buf/heaps/cma_heap.c:168)
-- **5.4 Record:** The imported mapping is reachable from ordinary
-  userspace with access to the DRM render node and buffer. PRIME import
-  and MSM GEM info are render-allowed. MSM's `GET_OFFSET` accepts the
-  imported handle, and DRM mmap checks the caller's access to the
-  object. [MSM GEM info](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_drv.c:594) · [PRIME ioctl
-  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) ·
-  [DRM access check](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_gem.c:1304)
-- **5.5 Record:** Both the local shmem helper and Panthor already clear
-  the VMA state, delegate to the exporter, and drop the GEM reference on
-  success. The local PRIME helper documentation also warns against
-  servicing imported-buffer faults from its page array. [Panthor
-  precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/panthor/panthor_gem.c:743) · [PRIME
-  documentation](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:1048)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `twl4030_get_board_params`, `twl4030_get_hw_params`
+(new), `twl4030_init_chip`, `twl4030_soc_probe`, and
+`twl4030_codec_probe`. |
+| 5.2 Callers | The platform driver invokes `twl4030_codec_probe()`.
+After the patch, that calls `twl4030_get_hw_params()`, which calls
+`twl4030_get_board_params()`. ASoC separately invokes
+`twl4030_soc_probe()` through the component driver’s `.probe`, which
+calls `twl4030_init_chip()`. |
+| 5.3 Callees | The platform side uses managed allocation, DT node
+lookup and put, optional GPIO acquisition, and component registration.
+The card side initializes the register cache and programs the codec. In
+gpiolib, an already-requested exclusive line returns `-EBUSY`. The
+optional getter converts only `-ENOENT` to `NULL`, so it propagates
+`-EBUSY`. [GPIO request](/home/sasha/linux-
+cve/drivers/gpio/gpiolib.c:2595) · [Optional getter](/home/sasha/linux-
+cve/drivers/gpio/gpiolib-devres.c:181) |
+| 5.4 Reachability | The OMAP machine driver registers the card.
+`snd_soc_bind_card()` probes link components and propagates a codec
+probe failure. On unbind, ASoC shuts down DAPM and removes the component
+from the card. Codec-device devres is released when the **codec platform
+driver** detaches. The machine driver can therefore rebind while the
+codec allocations remain live. [Machine driver](/home/sasha/linux-
+cve/sound/soc/ti/omap-twl4030.c:261) · [Card
+teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [Driver
+detach](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.5 Similar patterns | The local TWL6040 component probe also
+allocates private state with `devm_kzalloc(component->dev, ...)`. Its
+implementation is independent of this patch. [TWL6040
+probe](/home/sasha/linux-cve/sound/soc/codecs/twl6040.c:1096) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The local `msm_gem_import()` allocates the array, and
-  `msm_gem_fault()` consumes it. Commit `5e0ed1108504d` reverted
-  enabling `DMABUF_DEBUG` by default on debug kernels. The option
-  remains selectable and the page-stripping wrapper remains active when
-  selected. [Local Kconfig](/home/sasha/linux-cve/drivers/dma-
-  buf/Kconfig:43) · [Local import](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1327)
-- **6.2 Record:** `git apply --check --verbose` succeeded against the
-  unmodified target file. No backport adjustment is needed.
-- **6.3 Record:** The default-setting revert reduces exposure. The local
-  object mmap callback still handles imports itself, and the later page-
-  array removal is outside `HEAD` ancestry. No equivalent CPU mapping
-  fix was found. [Local mmap callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1125)
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, commit
+`1a0388846138`. The checkout contains the per-bind private allocation,
+DT allocation, and managed GPIO request. [Private
+allocation](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:2155) ·
+[Board allocation](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:226)
+· [GPIO request](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:251) |
+| 6.2 Backport difficulty | Clean application. `git apply --check
+--verbose` accepted all seven hunks with line offsets only. I applied
+the original diff to a temporary copy of the local source and built
+`sound/soc/codecs/twl4030.o` with Clang for ARM `omap2plus_defconfig`,
+with `CONFIG_SND_SOC_TWL4030=m`. |
+| 6.3 Equivalent fixes | The local file history and current probe and
+teardown code show no equivalent lifetime fix. Reversing the patch on
+the compiled test source reproduced the `HEAD` file byte for byte. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** — Qualcomm MSM DRM/GEM buffer sharing.
-  The runtime change is confined to the driver's handling of imported
-  buffers. [Driver configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/Kconfig:3)
-- **7.2 Record:** The last 20 local MSM commits show active maintenance
-  across GPU power management, display, memory lifetime, and error
-  handling. The page-array assumption itself dates to the original PRIME
-  support.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The change affects one ASoC codec
+driver. A probe failure can still cost users of that codec their sound
+card. |
+| 7.2 Activity | The local `sound/soc/codecs/` history contains recent
+GPIO, power-management, and clock fixes. The latest change to
+`twl4030.c` itself before local `HEAD` was `00246ae603ef`, a DAPM API
+conversion. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is MSM users mapping foreign
-  dma-bufs through GEM. The verified missing-page-information case is
-  configuration-specific. Same-device MSM self-import can reuse the
-  native GEM object. [MSM PRIME import](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem_prime.c:65)
-- **8.2 Record:** The failure requires an imported CPU mapping whose
-  attachment supplies no usable page information. On arm64, enabling
-  `DMABUF_DEBUG` establishes that condition directly. It is independent
-  of timing. Deployment frequency is unknown.
-- **8.3 Record:** **HIGH** for mapping correctness. The fault handler
-  can derive its mapping from an array entry the import never populated
-  with a valid exporter page. The evidence establishes that defect. A
-  particular crash, disclosure, or corruption event on v7.3.6 remains
-  unverified.
-- **8.4 Record:** **High benefit for affected configurations, low-to-
-  moderate compatibility risk.** The patch restores the exporter's
-  control over CPU mappings and follows an existing DRM implementation.
-  Userspace will receive the exporter's mapping restrictions, including
-  refusal where applicable. The CMA exporter, for example, requires a
-  shareable mapping. [CMA mmap policy](/home/sasha/linux-
-  cve/drivers/dma-buf/heaps/cma_heap.c:184)
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of cards backed by `CONFIG_SND_SOC_TWL4030`.
+The local OMAP3 Beagle DT provides a concrete example with a `codec`
+node and no mute GPIO. Its board-data allocation alone is sufficient for
+the leak. [Beagle DT](/home/sasha/linux-
+cve/arch/arm/boot/dts/ti/omap/omap3-beagle.dts:271) |
+| 8.2 Trigger | A card binds again while the codec platform driver
+remains attached. The verified manual bind/unbind sysfs attributes have
+mode `0200`. No ordinary playback or unprivileged trigger was
+established. Field frequency is unknown. [Driver bind
+attributes](/home/sasha/linux-cve/drivers/base/bus.c:251) |
+| 8.3 Severity | **MEDIUM overall.** Repeated binds retain kernel memory
+until codec-driver detach. On a configuration that successfully acquires
+an exclusive GPIO, the next bind can fail and leave the card
+unavailable. The LogicPD DT declares `ti,hs_extmute_gpio`, but that
+declaration alone does not establish successful descriptor lookup on
+that board. The memory finding stands independently. [LogicPD
+DT](/home/sasha/linux-cve/arch/arm/boot/dts/ti/omap/logicpd-som-
+lv.dtsi:91) |
+| 8.4 Trade-off | **Favorable.** The benefit is repeatable resource
+ownership and reliable rebind where the GPIO is acquired. Regression
+risk is low but nonzero because GPIO setup moves earlier and private
+state survives rebind. Normal stream shutdown clears stream bookkeeping,
+and card teardown disconnects streams and shuts down DAPM. Full hardware
+behavior remains untested. [Codec shutdown](/home/sasha/linux-
+cve/sound/soc/codecs/twl4030.c:1670) · [ALSA
+disconnect](/home/sasha/linux-cve/sound/core/init.c:590) |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  defect, an independent hardware test of shared-buffer contents,
-  relevant maintainer review, and a clean standalone application. The
-  counterweights are the narrower exposure after the debug-default
-  revert and the user-visible change in exporter permissions. The
-  outstanding test limitation is that Liu exercised the series, and I
-  did not build or run the isolated candidate on v7.3.6 hardware.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+**9.1 Record:** The strongest evidence for backporting is the verified
+per-bind allocation with no corresponding card-unbind release. The
+conditional GPIO failure increases the user impact. The clean standalone
+ARM build and focused probe tests support the implementation. The
+limitations are the absence of a physical TWL4030 rebind test, the
+earlier mux programming, and the longer-lived runtime state. Hardware-
+specific GPIO behavior and field incidence remain unresolved.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches the established DRM
-  delegation and reference pattern. The identical mmap change was
-  exercised on Snapdragon hardware. |
-  | Fixes a real user-facing bug | PASS | Local MSM can accept an import
-  without valid pages for its userspace fault handler. |
-  | Important issue | PASS | Correct backing memory is essential to a
-  shared CPU mapping. |
-  | Small and contained | PASS | 24 added lines, one driver file, two
-  functions. |
-  | No new feature or API | PASS | Uses existing GEM and dma-buf
-  interfaces. |
-  | Applies to this tree | PASS | Clean `git apply --check` on v7.3.6. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The existing CPU mapping defect justifies taking the
-  candidate independently. Its benefit does not depend on also taking
-  the page-array removal or the GPU mapping work.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Ownership matches
+acquisition frequency. The patched OMAP object built, and seven mocked
+probe cases passed. Test coverage is limited to the build and probe
+logic. |
+| Fixes a real user-affecting bug | **PASS** | A second component probe
+allocates again while the earlier devres entries remain on the same
+platform device. |
+| Important issue | **PASS** | Retained kernel resources and a
+conditional failure to bring the sound card back after rebind. |
+| Small and contained | **PASS** | One driver, 63 changed lines. The
+standard three-line-context diff has 126 hunk-body lines, above the
+local rules document’s 100-line wording. With one context line it has
+92. |
+| No new features or APIs | **PASS** | One file-local helper and changes
+to existing probe responsibilities. |
+| Applies to this tree | **PASS** | All seven hunks applied without
+edits, and the resulting source compiled for the relevant ARM
+configuration. |
+
+**9.3 Record:** No exception category is needed. This is a resource-
+lifetime fix in an existing driver.
+
+**9.4 Record:** Backport the candidate as written to v7.3.6. The
+verified allocation leak, local applicability, and limited scope justify
+it independently of any mailing-list nomination or board-specific GPIO
+failure.
 
 ### Verification
 
-| Phase | Verification actions and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Located the commit on `origin/master` with a path-limited subject
-search. `git show` verified its author, body, and four trailers. Both
-supplied blob IDs matched the upstream commit. |
-| 2 | Compared the two blobs, inspected all three hunks, and checked
-`--numstat`. Read the local DRM reference success/error paths, dma-buf
-namespace export, callback checks, and VMA handoff. |
-| 3 | Ran line-limited `git blame`, inspected the introducing commits,
-and checked release and `HEAD` ancestry with `git merge-base --is-
-ancestor`. Reviewed path-limited file, author, and function history, the
-six series commits, and the relevant `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes. Read
-the v1/v2 threads, compared patch IDs, and checked Patchwork. Retrieved
-Liu's test and follow-up discussion with `lei`. Direct web requests
-encountered 403/503 or access errors, and the attempted Patchwork API
-URL returned 404. The Patchwork page and mailing-list messages were
-recovered. Targeted stable-list searches yielded no relevant discussion.
-|
-| 5 | Used source search and manual tracing for PRIME import/export, GEM
-mmap, render permissions, MSM fault dispatch, and CMA exporter
-callbacks. Cross-checked shmem and Panthor implementations and the PRIME
-helper's documented restrictions. |
-| 6 | Verified the release with `git describe HEAD` and the Makefile.
-Inspected the local Kconfig revert and compared the worktree file with
-`HEAD`. The upstream diff passed a read-only application check. |
-| 7 | Read MSM Kconfig and maintainer entries and inspected the last 20
-commits limited to `drivers/gpu/drm/msm`. |
-| 8 | Traced the debug attachment wrapper, arm64's separate DMA length,
-scatterlist page iteration, and PRIME conversion return value. Compared
-those results with MSM's fault code and Liu's hardware observations.
-Exact-tree runtime symptoms and prevalence remain unverified. |
-| 9 | Checked the local stable rules against the verified diff,
-applicability, runtime scope, review, and test evidence. No local build
-or hardware test was performed. |
+| 1 | Matched the subject in path-limited history and read `git show
+99fff20db8de`. Confirmed the message and all three trailers. |
+| 2 | Inspected all seven upstream hunks, counted changes and context,
+compared the preimage with local `HEAD`, and checked the MFD clock setup
+and component drvdata accessors. |
+| 3 | Ran targeted blame, inspected the introducing and follow-up
+commits, checked release boundaries with `merge-base --is-ancestor`, and
+searched path-limited file and author histories. Confirmed the release
+origins and independence of the later cleanup. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread,
+cover letter, maintainer reply, and archived submissions. Some lore
+requests returned 503, but the matched thread was retrieved. The direct
+stable search remained unavailable after retry. |
+| 5 | Traced registration, component probe, card teardown, device
+detach, GPIO exclusivity, and the sibling codec through local source.
+Confirmed the separate lifetimes and conditional `-EBUSY` propagation. |
+| 6 | Checked `git describe`, the Makefile, ancestry, file history, and
+a dry application. Built the patched ARM object in a temporary
+directory. Confirmed its source by reversing the diff and comparing
+against `HEAD`. The tracked checkout remained clean. |
+| 7 | Checked `MAINTAINERS`, codec Kconfig and Makefile, and the last 20
+local codec-subsystem commits. |
+| 8 | Checked machine-driver registration, board DTs, sysfs modes, and
+stream teardown. In a userspace harness using the patched probe bodies
+and mocked interfaces, two component probes reused one allocation set
+with an external GPIO, GPIO6 fallback, mute disabled, and no codec node.
+Private allocation failure, board allocation failure, and GPIO deferral
+each stopped registration with the expected error. |
+| 9 | Compared the findings with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7). Physical TWL4030 testing, field frequency, and exhaustive
+stable-list coverage remain unverified. |
 
 **YES**
 
- drivers/gpu/drm/msm/msm_gem.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ sound/soc/codecs/twl4030.c | 63 +++++++++++++++++++++++++-------------
+ 1 file changed, 42 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index c4cff3d53d81b..fb111b06c5457 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -23,6 +23,8 @@
- #include "msm_gpu.h"
- #include "msm_kms.h"
+diff --git a/sound/soc/codecs/twl4030.c b/sound/soc/codecs/twl4030.c
+index 9476cdfd4dde9..8c8be7f5112f7 100644
+--- a/sound/soc/codecs/twl4030.c
++++ b/sound/soc/codecs/twl4030.c
+@@ -215,21 +215,21 @@ twl4030_get_board_param_values(struct twl4030_board_params *board_params,
+ }
  
-+MODULE_IMPORT_NS("DMA_BUF");
-+
- static void update_device_mem(struct msm_drm_private *priv, ssize_t size)
+ static struct twl4030_board_params*
+-twl4030_get_board_params(struct snd_soc_component *component)
++twl4030_get_board_params(struct device *dev)
  {
- 	uint64_t total_mem = atomic64_add_return(size, &priv->total_mem);
-@@ -338,6 +340,9 @@ static vm_fault_t msm_gem_fault(struct vm_fault *vmf)
- 	int err;
- 	vm_fault_t ret;
+ 	struct twl4030_board_params *board_params = NULL;
+ 	struct device_node *twl4030_codec_node = NULL;
  
-+	if (drm_WARN_ON_ONCE(obj->dev, drm_gem_is_imported(obj)))
-+		return VM_FAULT_SIGBUS;
-+
- 	/*
- 	 * vm_ops.open/drm_gem_mmap_obj and close get and put
- 	 * a reference on obj. So, we dont need to hold one here.
-@@ -1126,6 +1131,25 @@ static int msm_gem_object_mmap(struct drm_gem_object *obj, struct vm_area_struct
+-	twl4030_codec_node = of_get_child_by_name(component->dev->parent->of_node,
++	twl4030_codec_node = of_get_child_by_name(dev->parent->of_node,
+ 						  "codec");
+ 
+ 	if (twl4030_codec_node) {
+-		board_params = devm_kzalloc(component->dev,
++		board_params = devm_kzalloc(dev,
+ 					    sizeof(struct twl4030_board_params),
+ 					    GFP_KERNEL);
+ 		if (!board_params) {
+ 			of_node_put(twl4030_codec_node);
+-			return NULL;
++			return ERR_PTR(-ENOMEM);
+ 		}
+ 		twl4030_get_board_param_values(board_params, twl4030_codec_node);
+ 		of_node_put(twl4030_codec_node);
+@@ -238,21 +238,22 @@ twl4030_get_board_params(struct snd_soc_component *component)
+ 	return board_params;
+ }
+ 
+-static int twl4030_init_chip(struct snd_soc_component *component)
++static int twl4030_get_hw_params(struct device *dev,
++				 struct twl4030_priv *twl4030)
  {
- 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
+ 	struct twl4030_board_params *board_params;
+-	struct twl4030_priv *twl4030 = snd_soc_component_get_drvdata(component);
+-	u8 reg, byte;
+-	int i = 0;
  
-+	if (drm_gem_is_imported(obj)) {
-+		int ret;
+-	board_params = twl4030_get_board_params(component);
++	board_params = twl4030_get_board_params(dev);
++	if (IS_ERR(board_params))
++		return PTR_ERR(board_params);
+ 
+ 	if (board_params && board_params->hs_extmute) {
+-		board_params->hs_extmute_gpio = devm_gpiod_get_optional(component->dev,
++		board_params->hs_extmute_gpio = devm_gpiod_get_optional(dev,
+ 									"ti,hs_extmute",
+ 									GPIOD_OUT_LOW);
+ 		if (IS_ERR(board_params->hs_extmute_gpio))
+-			return dev_err_probe(component->dev, PTR_ERR(board_params->hs_extmute_gpio),
++			return dev_err_probe(dev,
++					     PTR_ERR(board_params->hs_extmute_gpio),
+ 					     "Failed to get hs_extmute GPIO\n");
+ 
+ 		if (board_params->hs_extmute_gpio) {
+@@ -260,7 +261,7 @@ static int twl4030_init_chip(struct snd_soc_component *component)
+ 		} else {
+ 			u8 pin_mux;
+ 
+-			dev_info(component->dev, "use TWL4030 GPIO6\n");
++			dev_info(dev, "use TWL4030 GPIO6\n");
+ 
+ 			/* Set TWL4030 GPIO6 as EXTMUTE signal */
+ 			twl_i2c_read_u8(TWL4030_MODULE_INTBR, &pin_mux,
+@@ -272,6 +273,18 @@ static int twl4030_init_chip(struct snd_soc_component *component)
+ 		}
+ 	}
+ 
++	twl4030->board_params = board_params;
 +
-+		/* Reset both vm_ops and vm_private_data, so we don't end up with
-+		 * vm_ops pointing to our implementation if the dma-buf backend
-+		 * doesn't set those fields.
-+		 */
-+		vma->vm_private_data = NULL;
-+		vma->vm_ops = NULL;
++	return 0;
++}
 +
-+		ret = dma_buf_mmap(obj->dma_buf, vma, 0);
++static int twl4030_init_chip(struct snd_soc_component *component)
++{
++	struct twl4030_priv *twl4030 = snd_soc_component_get_drvdata(component);
++	struct twl4030_board_params *board_params = twl4030->board_params;
++	u8 reg, byte;
++	int i = 0;
 +
-+		/* Drop the reference drm_gem_mmap_obj() acquired.*/
-+		if (!ret)
-+			drm_gem_object_put(obj);
+ 	/* Initialize the local ctl register cache */
+ 	tw4030_init_ctl_cache(twl4030);
+ 
+@@ -291,8 +304,6 @@ static int twl4030_init_chip(struct snd_soc_component *component)
+ 	if (!board_params)
+ 		return 0;
+ 
+-	twl4030->board_params = board_params;
+-
+ 	reg = twl4030_read(component, TWL4030_REG_HS_POPN_SET);
+ 	reg &= ~TWL4030_RAMP_DELAY;
+ 	reg |= (board_params->ramp_delay_value << 2);
+@@ -2154,15 +2165,9 @@ static struct snd_soc_dai_driver twl4030_dai[] = {
+ 
+ static int twl4030_soc_probe(struct snd_soc_component *component)
+ {
+-	struct twl4030_priv *twl4030;
++	struct twl4030_priv *twl4030 = dev_get_drvdata(component->dev);
+ 
+-	twl4030 = devm_kzalloc(component->dev, sizeof(struct twl4030_priv),
+-			       GFP_KERNEL);
+-	if (!twl4030)
+-		return -ENOMEM;
+ 	snd_soc_component_set_drvdata(component, twl4030);
+-	/* Set the defaults, and power up the codec */
+-	twl4030->sysclk = twl4030_audio_get_mclk() / 1000;
+ 
+ 	return twl4030_init_chip(component);
+ }
+@@ -2184,6 +2189,22 @@ static const struct snd_soc_component_driver soc_component_dev_twl4030 = {
+ 
+ static int twl4030_codec_probe(struct platform_device *pdev)
+ {
++	struct twl4030_priv *twl4030;
++	int ret;
 +
++	twl4030 = devm_kzalloc(&pdev->dev, sizeof(*twl4030), GFP_KERNEL);
++	if (!twl4030)
++		return -ENOMEM;
++
++	/* Set the defaults, and power up the codec */
++	twl4030->sysclk = twl4030_audio_get_mclk() / 1000;
++
++	ret = twl4030_get_hw_params(&pdev->dev, twl4030);
++	if (ret)
 +		return ret;
-+	}
 +
- 	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
- 	vma->vm_page_prot = msm_gem_pgprot(msm_obj, vma_get_page_prot(vma));
- 
++	platform_set_drvdata(pdev, twl4030);
++
+ 	return devm_snd_soc_register_component(&pdev->dev,
+ 				      &soc_component_dev_twl4030,
+ 				      twl4030_dai, ARRAY_SIZE(twl4030_dai));
 -- 
 2.53.0
 
