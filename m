@@ -1,67 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875027;
-	b=eb5HqpzZUlMZ+TFtMdyaYbnPzxujfHIce93ceX9WL4mDTpi1ZsEDHWAwl7D3im/kfKrP
-	 ZYHg0y6RSHvjPHWpKxQ88oufpv3Z/jyBNeEA1KZzVk5WH8Fm6GojYhdEyur+vvfR2NBAi
-	 Bag5n1X/tU7AdIlppbcAjk4RXZM9p9rxAVP6L7bH/6pqOBVnZ42V3vuD+FLXk9vkdnlN6
-	 KXTHXRcYNtpSK1KEum+UG3mfTAqg4U9JdrQ6F7XT+RBA1AdgvraB31liqs+L7ZvcMZrQZ
-	 dY2XSS8nZEGK+8FjQ2v9A5N+kdRUQP6vrwktlc8+1pfLh0o+uf0aUDpXNctgmzNWEfA==
+	t=1797875030;
+	b=N4UHpLycYB/WKJWUcIL5MaeyNqnzbkWHvkpgViy0f2SY4SskJmm5kH32JVeE8dEe8O5e
+	 j9rxo6YFCKLUHxG6sgGu2NI+49zaQkLKh84UKs+NRohVjlmuRDr798iRywKM6Pk7p/IPM
+	 dPUF4w1kC3NYDyTKmmU59pJpnzZ6dpr5MdtmJUSOkgLYSD2eff6HkqW6kzzsuB0CcuZid
+	 a6Ip3HfQvGStmMRlbwFDg0qrHVYbqe/7WzwqBo/EOZgqbAl5Cxo6W6g34pI+61HStdhqt
+	 qiPYf3inkoFRfuRkXspcUO+6uu8hb3khpqDEkTgDP08fkHRQsNkkfg9guF2tUiMhSNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0K/Z5p6yUEzfRWf6HCOg7a/kWlFk8TAUnZt+Wwn0efU=;
-	b=kqjiog4PpYLZKJcOwYHWQPydRt22ZtSjLdaJX8SsE4XrMJLvgvsur5lsEu+PPCe+nkEX
-	 +4pbrgNEolpI0zqHkff+/v/Ux0qElxBVbz1HlrpUcxJwMgS1IT1kMvOjU6iLt9tpG6BTa
-	 8SqsWJBnmmFniXJS2PvYFVUywNHdRhl8CZ4kU9fgNC/GK16bdq/uPJs4V+woQ18R05dt7
-	 fdaCRBG0OdEKlj6YzLML03lRkjzQ4FPMw99NRfrJuOjMSM/buluYwvOegwwCc2ATAVq4a
-	 y9RvEOUWGXYCZD5RdSI46OzJasUiXlFkhJpeDVLaqtVepFfu+iFePQEUfHABNlXi+ww==
+	bh=/zAsblUQkXABj+Vywjnfuk7g4jioefabHbJ9Bh1Oo5k=;
+	b=cIlqrDxXg/RIg+ULh7u2k6RKATWRwuav+jz5tl2L+Z4KitdnACNBlb86ZMcK0jkbvJ6z
+	 oe1nE5TRggWcO2I0A4jiAjCHxlAXORWNVH1xvu0s5XgkmmFVao4Ewp7bew1fmyj4ftXOy
+	 9voOUX5JH3FffGz+49cRiWdrby4Moh6NJFKIn4qIMcXm4yxmg7N96aJeE/lQb2PLocJEO
+	 Z9Y6pNiQVyEDKEtVPAkFT+aPgCrDerQPDW91rTp9q8Ra5RjKdkg7dl1VnXfE4Uzpbf67u
+	 7jgtyGrOT4hsmHXRGF+b6+DLrpwAv4R/SLJhXgzKFnD4ZTXZ415r3D0GUd0FKWTIm/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M3tes0n/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTKSHlY4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDFF6170FA9;
-	Mon, 21 Dec 2026 17:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9337460C854D;
+	Mon, 21 Dec 2026 17:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3tes0n/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90B31F000DA;
-	Mon, 21 Dec 2026 17:43:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTKSHlY4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 434761F000E7;
+	Mon, 21 Dec 2026 17:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875026;
-	bh=0K/Z5p6yUEzfRWf6HCOg7a/kWlFk8TAUnZt+Wwn0efU=;
+	s=k20260515; t=1797875030;
+	bh=/zAsblUQkXABj+Vywjnfuk7g4jioefabHbJ9Bh1Oo5k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M3tes0n/aLjASKtITx4Qbti2eeG3cjlCwo2KjyX1xGuaZPaIjDsVlxz8nEACzdsq9
-	 Twbf4U7A6P+YkIyVdQabyCLxovFfRWi+BE6cigjVq9HQmb/c3BBnTYZfQvSsQOpSVb
-	 c4pPjXniPxba3JcndRFeuscALAQa0mfBuUS8KMovhKca9OUIFxFh3nCUBhmhf0zmUX
-	 LsOBC4oxr4zKBpMvFJOdH0NV3vVCAoP2t82ouOOP/UpXE62HhB6ORbafCScuYlh5OW
-	 K9M3190KeJ9lw7qCUC3f654ul00q4P/b3d7ENIEUdVUyO5Dwjo9j0i8YXiqotqhlG4
-	 bHENSpGZuopcA==
+	b=GTKSHlY4xNFHaHgl8LWbRpcuktDdG3tYy+XQteMaNU98GBjVwPMX0uzgrts8/be5G
+	 Y5LrF68ayTwvCLQyi6c1fvOXIRa3c/BnX/B01pK/VK2NwuiVX4EX2agnIoeP7OLPXK
+	 XIQ5ds1U5F4YJJ5NLEYAnc+U8BH5jOLSNUfZIos/MxM826mBET6AZCLWYF2x3Z9tdk
+	 YUCCUiJGNFVQDl43iNvnwmV+zj34jfvnftqHTB8ar12ONMzdHB7+Ohp3OMcXZaEA/y
+	 xShRFiMc04XdING6Cm8Cp1A5i/cgmdcnrMev4gj5h2Y8EhyGABSs3kizr8DNmWUURA
+	 2ybXpnyIF7rzw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
-	Roman Li <roman.li@amd.com>,
-	Chenyu Chen <chen-yu.chen@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Vincent Jardin <vjardin@free.fr>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	horia.geanta@nxp.com,
+	pankaj.gupta@nxp.com,
+	gaurav.jain@nxp.com,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] drm/amd/display: Force DSC to 8bpp for MST DP tunneling over USB4
-Date: Mon, 21 Dec 2026 12:05:14 -0500
-Message-ID: <20261221171316.1184659-999-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] crypto: caam/qi2 - reset the DPSECI at probe only when enabled
+Date: Mon, 21 Dec 2026 12:05:16 -0500
+Message-ID: <20261221171316.1184659-1001-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,352 +73,337 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Vincent Jardin <vjardin@free.fr>
 
-[ Upstream commit cd53dcd2a7d733162d8e23472d65995ca0b58902 ]
+[ Upstream commit 87bb7ce07a212ce4f81bf7bb56b87cfafcd34071 ]
 
-Commit "drm/amd/display: Force DSC to 8bpp for SST DP tunneling over USB4"
-forces DSC and caps the target to 8 bpp for SST streams on a USB4 DPIA
-link with bandwidth allocation enabled.  The MST DSC fairness path does
-not honor that policy: it derives the bpp range purely from the timing's
-DSC policy and picks the highest bpp the native DP link can carry, which
-overflows the smaller USB4 tunnel budget on a dock that fans out via an
-internal MST hub.
+Since the commit
+  060ce5037d5f ("crypto: caam/qi2 - add support for dpseci_reset()")
+probe resets every DPSECI.
 
-Apply the equivalent policy in compute_mst_dsc_configs_for_link(): when
-the link is a USB4 DPIA with BW allocation enabled, force DSC on
-(so the fairness pass does not leave a stream uncompressed just because
-the native link looks large enough) and pin the target to the minimum
-bpp (so the compressed stream fits the tunnel and reserves headroom for
-the other tunnels on the same host router).
+On a DPSECI the MC has just created from the DPL, never enabled,
+MC 10.40.x then logs for each of its queues:
 
-Reviewed-by: Roman Li <roman.li@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+  [E, qbman_rec_isr:396, QBMAN]  QBMAN recoverable event 0x1000000
+  [E, dpmng_dump_rerr_fqid:1335, QBMAN]  REL_FQ (FQ[0]) has 1 messages, dumping up to 16:
+  [W, DPSECI]  DPSECI ID[0]: Flush on queue 43 not confirmed
+
+That is 16 error lines for an 8-queue DPSECI, at every boot, although
+there is nothing to flush: a disabled DPSECI has no request in flight.
+
+The reset at remove is unchanged.
+
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `cd53dcd2a7d7` to the checked-out **Linux
-v7.3.6** tree. It fixes a specific failure in AMD’s DisplayPort Multi-
-Stream Transport (MST) allocator. When the native link already requires
-Display Stream Compression (DSC), the allocator can spend spare link
-capacity raising the bits per pixel beyond what the USB4 tunnel can
-carry. In a controlled two-stream test of the local allocator, the patch
-reduced both streams from 16 to 8 bpp.
-
-**The fix is partial.** When both streams fit the native link
-uncompressed, the allocator returns success before the new force setting
-takes effect. I reproduced that behavior before and after the patch. The
-recommendation rests on the verified improvement to the compressed path.
+**Backport `87bb7ce07a21` to the checked-out Linux v7.3.6 tree.** Its
+CAAM driver resets a newly created, disabled DPSECI during probe. On MC
+firmware 10.40.x, the author observed 16 spurious firmware errors at
+every boot for an eight-queue device. The patch avoids the operation
+that causes those errors, preserves the reset for enabled devices, and
+applies cleanly. Six control-flow tests passed with mocked firmware
+commands. Hardware verification remains outstanding.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `drm/amd/display`, action **Force**. The stated intent
-  is to enable DSC and limit its target bpp for MST streams on a USB4
-  DPIA link with bandwidth allocation enabled.
-- **1.2 Record:** `Reviewed-by: Roman Li <roman.li@amd.com>`, `Signed-
-  off-by: Fangzhi Zuo <jerry.zuo@amd.com>`, `Signed-off-by: Chenyu Chen
-  <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. These are all five trailers. The commit
-  has no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The author describes a dock with an internal MST hub.
-  The driver sizes streams against native DP capacity, which can exceed
-  the USB4 tunnel budget. The MST submission gives no affected release,
-  exact display mode, crash trace, or observed screen symptom. [Original
-  patch submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150910.html)
-- **1.4 Record:** This is an explicit hardware-interoperability fix. The
-  change reduces the bandwidth demanded by existing display modes.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `crypto: caam/qi2`. Action `reset`, qualified
+by `only when enabled`. The stated intent is to make the probe-time
+reset conditional on device state. |
+| 1.2 Tags | `Signed-off-by: Vincent Jardin <vjardin@free.fr>` and
+`Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>` are the
+complete trailers. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
+| 1.3 Body | Jardin reports that resetting a never-enabled DPSECI
+created from the DPL causes QBMan recoverable-event and unconfirmed-
+flush diagnostics on MC 10.40.x. He identifies `060ce5037d5f` as the
+origin of the reset and reports 16 error lines per boot for eight
+queues. The report documents firmware diagnostics. It gives no instance
+of failed probe, lost requests, or incorrect cryptographic output.
+[Original submission](https://lore.kernel.org/linux-crypto/20260928-for-
+upstream-caam-qi2-dpseci-reset-v1-1-042be6c05472@free.fr/) |
+| 1.4 Hidden fix | The subject omits the word “fix,” but the body
+identifies a specific driver operation, firmware version, and observed
+symptom. |
 
-### Phase 2 — Diff and control flow
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, one function, **8 insertions and 1
-  deletion** across two Git hunks. Both edit
-  `compute_mst_dsc_configs_for_link()`. [Local function](
-  /home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1308)
-- **2.2 Record:** The first hunk replaces the effective connector force
-  setting with `DSC_CLK_FORCE_ENABLE` for a DSC-capable sink on the
-  qualifying tunnel. The second passes the policy minimum as both bounds
-  of the DSC bandwidth calculation on that tunnel. Both changes run
-  during normal atomic display configuration.
-- **2.3 Record:** This is a bandwidth-selection error. After an initial
-  `-ENOSPC`, the allocator enables compression, tries to raise bpp, then
-  tries to disable compression on eligible streams. The equal bounds
-  remove the ordinary DP stream’s room to raise bpp. The force setting
-  excludes it from the final disable pass. The policy minimum is 8 bpp
-  for RGB and 6 for YCbCr 4:2:0. [Bpp policy](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:2100) · [Disable-pass
-  eligibility](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1160)
-- **2.4 Record:** The compressed-path change is small and verifiable.
-  Its principal limitation is the initial uncompressed trial. That trial
-  clears `dsc_enabled`, and its success path returns before the
-  compression pass. The patch also overrides an explicit debugfs force-
-  disable on matching links. An explicit debugfs bpp setting still takes
-  precedence when the driver programs DSC. [Early
-  return](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1407)
-  · [Final bpp selection](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:975)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/crypto/caam/caamalg_qi2.c`, **13
+insertions and 2 deletions**, entirely in `dpaa2_dpseci_setup()`. |
+| 2.2 Before and after | For DPSECI API versions above 5.3, probe
+formerly issued `dpseci_reset()` immediately after reading the API
+version. The patch first calls `dpseci_is_enabled()`. A disabled object
+proceeds to attribute discovery. An enabled object is reset first.
+Either command error takes the existing `err_get_vers` exit. API
+versions through 5.3 bypass the block. |
+| 2.3 Mechanism | This is a device-initialization logic fix. It avoids
+sending a reset that causes firmware to attempt a queue flush on a
+freshly created object. It changes no logging filter. |
+| 2.4 Quality and risk | The state helper writes its result on success,
+and the patch checks its return before reading that result. The existing
+exit closes the MC handle and frees the CPU mask. The concrete new
+failure mode is that a failed state query aborts probe. The guard also
+applies to *every* disabled object, a broader set than the fresh objects
+in the report. [State query implementation](/home/sasha/linux-
+cve/drivers/crypto/caam/dpseci.c:133) · [Setup
+cleanup](/home/sasha/linux-cve/drivers/crypto/caam/caamalg_qi2.c:5141) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and release-tag ancestry place the fairness
-  allocator, `8c20a1ed9b4f`, in v5.6 and the present bpp argument
-  scaling, `dad6bd779a6f`, in v5.13. USB4 bandwidth requests for MST
-  streams arrived in `5f3bce13266e` in v6.8. The local DCN4.2
-  enablement, `a6713b890c79`, first appears in v7.1. These establish the
-  component history. The first failing hardware configuration has no
-  independently verified release.
-- **3.2 Record:** There is no `Fixes` target to follow. I checked the
-  SST commit named in the body separately.
-- **3.3 Record:** Recent local file history includes HDMI FRL
-  integration, KUnit work, and MST validation fixes. Upstream
-  `0371432a8f0e` added per-link tests, including expectations for the
-  uncompressed early return and forced DSC after slot exhaustion. The
-  candidate uses no API introduced by those tests.
-- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
-  The path-limited author history includes DSC capability fixes and the
-  companion SST change. `MAINTAINERS` lists Harry Wentland and Leo Li
-  for AMD Display Core and Alex Deucher for AMDGPU. [Display
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112)
-- **3.5 Record:** The SST change, `c30b9813bce1`, is a **child** of the
-  MST candidate and modifies a different function. It supplies no
-  prerequisite. Later commit `0d7ee3341609` extends the cap to links
-  with bandwidth allocation unavailable. It retains the enabled-
-  allocation policy assessed here. [Follow-up patch](https://www.mail-
-  archive.com/amd-gfx@lists.freedesktop.org/msg153746.html)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame attributes the version gate and unconditional reset
+to Andrei Botila’s `060ce5037d5f`. Ancestry checks place its first
+mainline release in **v5.9**. It is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no formal `Fixes` trailer. I
+followed the body reference. `060ce5037d5f` added resets during both
+setup and teardown and documented broken firmware reset support below
+DPSECI API 5.4. This explains the version gate the candidate preserves.
+|
+| 3.3 File history | Later changes include `7d43252b3060` for a probe-
+time netdev leak and `e8752a2eb736` for a cipher descriptor key length.
+The blamed reset block survives intact. Neither change is a
+prerequisite. |
+| 3.4 Author | Jardin also authored the descriptor key-length fix
+present locally. The local `MAINTAINERS` file lists Horia Geantă, Pankaj
+Gupta, and Gaurav Jain for CAAM, and Herbert Xu as a Crypto API
+maintainer. [CAAM maintainers](/home/sasha/linux-cve/MAINTAINERS:10351)
+· [Crypto API maintainers](/home/sasha/linux-cve/MAINTAINERS:6961) |
+| 3.5 Dependencies | The local tree declares and implements both MC
+commands. This driver already calls `dpseci_is_enabled()` after disable.
+The candidate needs no companion patch or new firmware-command
+definition. [Existing caller](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5177) |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
-  recovered the original email and its 68-message thread from a lore
-  mirror. The posted diff and Git commit have the same patch ID,
-  `c14a6b4d376004a30b5bc794e0ee37b3ee94501e`. The AMD archive returned
-  one exact-subject posting, dated September 8, 2026. The thread
-  contained no direct reply to patch 35, NAK, or patch-specific stable
-  nomination. [Original posting](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150910.html)
-- **4.2 Record:** The raw headers confirm submission to `amd-gfx`, with
-  both Display Core maintainers, reviewer Roman Li, and tester Daniel
-  Wheeler copied. Wheeler’s series report covers four systems and
-  includes MST DSC configurations and two USB4 multi-display docks. It
-  does not record the negotiated bpp for this patch’s specific case.
-  [Series test report](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg151294.html)
-- **4.3 Record:** I found no independent MST bug report or affected-user
-  count. The companion SST report documents a dark 4K144 display. That
-  observation applies to SST. [Companion submission](https://mail-
-  archive.com/search?f=1&l=amd-
-  gfx%40lists.freedesktop.org&o=newest&q=date%3A20260908)
-- **4.4 Record:** MST was patch **35/66**, SST **36/66**. The posted
-  series and commit ordering agree. The MST change builds independently.
-  [Series cover letter](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150888.html)
-- **4.5 Record:** Indexed searches found no stable-specific technical
-  objection or nomination. Direct stable-archive queries were blocked or
-  timed out, so the stable-list history is incomplete.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1, posted September 28, 2026. Herbert Xu’s October
+8 reply confirmed upstream application. The retrieved two-message thread
+contains no objection, requested revision, or stable nomination.
+[Submission](https://lore.kernel.org/linux-crypto/20260928-for-upstream-
+caam-qi2-dpseci-reset-v1-1-042be6c05472@free.fr/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+crypto/asdQgEO3fZ0H3zfm@gondor.apana.org.au/) |
+| 4.2 Recipients | The recipients included CAAM maintainers Geantă and
+Gupta, Crypto API maintainers Xu and David S. Miller, Sahil Malhotra,
+`linux-crypto`, and `linux-kernel`. Xu supplied the sole reply. Receipt
+alone provides no review or test endorsement. |
+| 4.3 Bug report | The submission itself supplies the firmware log.
+Searching for the distinctive flush diagnostic and `DPSECI` retrieved
+the submission and reply. The number of affected users is unverified. |
+| 4.4 Series | The matching v1 was a single patch. The revision and
+author/subject searches found no companion change or later revision. |
+| 4.5 Stable history | Stable-archive searches for the subject and flush
+diagnostic found no matching discussion. A control query retrieved the
+v7.3.6 release thread from that archive. The decision rests on the
+driver behavior. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The sole modified function is
-  `compute_mst_dsc_configs_for_link()`.
-- **5.2 Record:** It has two direct local callers,
-  `pre_compute_mst_dsc_configs_for_state()` during DSC prevalidation and
-  `compute_mst_dsc_configs_for_state()` during atomic state validation.
-  Both check for MST, a usable connector and port, DSC support, and a
-  need to recompute. [State computation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1612)
-  · [Precomputation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1682)
-- **5.3 Record:** The function gets the timing policy and bandwidth
-  range, assigns MST time slots, checks topology capacity, then calls
-  `increase_dsc_bpp()`, `try_disable_dsc()`, and
-  `set_dsc_configs_from_fairness_vars()`. The local slot divider derives
-  from DP link capability. Separately, the USB4 request path sums MST
-  sink requirements and clamps an oversized request to estimated tunnel
-  bandwidth. [Slot divider](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:906) ·
-  [MST tunnel request](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2305) · [Request
-  clamp](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/link/proto
-  cols/link_dp_dpia_bw.c:205)
-- **5.4 Record:** A userspace atomic modeset reaches DRM atomic
-  checking, `amdgpu_dm_atomic_check()`, and the MST computation. The
-  ioctl requires DRM master access. A display server can exercise the
-  path during ordinary mode changes. [DRM ioctl
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) ·
-  [AMDGPU atomic check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6522)
-- **5.5 Record:** The closest sibling is the SST change, which sets a
-  literal 8-bpp ceiling and `force_dsc_when_not_needed`. MST uses its
-  own fairness passes and the timing-dependent minimum. The two
-  implementations have different force-on behavior.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `dpaa2_dpseci_setup()` is the sole function
+modified. |
+| 5.2 Caller | Its single direct caller is `dpaa2_caam_probe()`,
+registered as the FSL-MC driver’s probe callback for Freescale `dpseci`
+objects. [Call site](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5255) · [Device match and driver
+registration](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5544) |
+| 5.3 Callees | Setup opens the object and reads its API version before
+reaching the changed block. `dpseci_is_enabled()` and `dpseci_reset()`
+each send an MC command. Setup subsequently reads the device and queue
+attributes. [Setup](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5012) · [MC command
+implementations](/home/sasha/linux-cve/drivers/crypto/caam/dpseci.c:114)
+|
+| 5.4 Reachability | FSL-MC bus probe → `dpaa2_caam_probe()` →
+`dpaa2_dpseci_setup()`. The driver enables the DPSECI and registers
+crypto algorithms later. Normal device discovery reaches the changed
+block before any application crypto request. The generic manual driver-
+bind attribute has mode `0200`. I found no direct unprivileged crypto-
+request path to setup. [Bus dispatch](/home/sasha/linux-
+cve/drivers/bus/fsl-mc/fsl-mc-bus.c:157) · [Manual
+bind](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 Similar paths | The other CAAM call to `dpseci_reset()` is in
+`dpaa2_dpseci_free()`, used by remove and later probe-error cleanup. The
+candidate leaves that reset in place. [Teardown
+reset](/home/sasha/linux-cve/drivers/crypto/caam/caamalg_qi2.c:4813) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile agrees. This tree has the native-link bpp
-  calculation, the USB4 endpoint type, bandwidth-allocation enablement,
-  and the MST request path. [DCN4.2 enablement](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:605)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  an eight-line offset. I applied the patch to a temporary copy and
-  compiled the complete translation unit against the checkout’s headers
-  with AMDGPU and Display Core FP enabled. `nm` confirmed the affected
-  function was compiled. The checkout’s saved `.config` disables AMDGPU.
-  This was an isolated object build.
-- **6.3 Record:** Direct inspection and path-limited history found no
-  equivalent MST tunnel cap in `HEAD`. Both the uncapped maximum and the
-  default force handling are present in the target file.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Line 5046 issues the reset without querying device
+state. [Local probe block](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5045) |
+| 6.2 Apply check | `git apply --check --verbose` succeeded with a two-
+line offset. Applying the upstream diff to a temporary copy of the
+`HEAD` file also succeeded without edits. |
+| 6.3 Equivalent fix | The local source still issues the unconditional
+reset, and the path-limited history search found no alternative fix for
+the reported condition. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, AMDGPU Display Core. The affected
-  operation is display configuration for a specific graphics and dock
-  topology.
-- **7.2 Record:** The latest 20 local display-subsystem commits include
-  active work on DCN4.2, display timing, programming, and error
-  handling. The file history independently establishes the age of the
-  affected allocator.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The affected
+component is the QorIQ DPAA2 CAAM hardware driver selected by
+`CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM`. Its probe is specific to matching MC
+devices. [Driver configuration](/home/sasha/linux-
+cve/drivers/crypto/caam/Kconfig:169) |
+| 7.2 Activity | The latest 20 local CAAM commits show active
+maintenance, including November 2026 fixes for RSA key cleanup and
+cipher descriptor setup. Blame independently dates this particular reset
+behavior to 2020. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population uses AMD Display Core with
-  `CONFIG_DRM_AMD_DC_FP`, a DSC-capable MST display path, and a USB4
-  DPIA link with bandwidth allocation enabled.
-- **8.2 Record:** The verified benefit occurs when the first
-  uncompressed MST check exhausts capacity and the later fairness pass
-  would otherwise raise compressed bpp beyond the tunnel budget. It is a
-  deterministic allocation decision. Field frequency is unknown.
-- **8.3 Record:** **HIGH for an affected display configuration.** The
-  driver can configure a stream that requires more bandwidth than it can
-  request for the tunnel. The author identifies this mismatch on an MST
-  dock. The exact visible MST failure was not independently measured.
-  [MST submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150910.html)
-- **8.4 Record:** Benefit outweighs the localized risk. I exercised the
-  original and patched allocator with two modeled RGB streams, using the
-  actual fairness functions and mocked bandwidth, topology, and hardware
-  services. The results below are allocator outputs.
-
-| Controlled case | v7.3.6 | With candidate |
-|---|---:|---:|
-| Qualifying USB4 link, native capacity requires DSC | 16 bpp per stream
-| 8 bpp per stream |
-| Qualifying USB4 link, both streams fit uncompressed | Both
-uncompressed | Both uncompressed |
-| USB4 bandwidth allocation disabled | 16 bpp per stream | 16 bpp per
-stream |
-| Native DP | 16 bpp per stream | 16 bpp per stream |
-| Qualifying USB4 link, DSC required, debugfs forces DSC off | `-ENOSPC`
-| 8 bpp per stream |
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for inclusion is the verified bandwidth
-  reduction on an existing hardware path, clean application, successful
-  object build, subsystem review, and published dock testing. The
-  substantive concerns are the uncompressed early return and the debugfs
-  override. Exact MST field frequency, patch-specific hardware
-  measurements, and complete stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria are assessed against the
-  checked-out tree. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
-
-| Criterion | Assessment |
+| Step | Record: |
 |---|---|
-| Obviously correct and tested | **PASS** for the compressed-path
-correction. The controlled test verifies it, and AMD tested the series
-on docks. The unconditional force-on claim fails its control-flow check.
-|
-| Fixes a real user-affecting bug | **PASS**. Native-link and tunnel
-capacity are accounted for separately, and the MST submission identifies
-the resulting over-budget stream. |
-| Important issue | **PASS**. The bandwidth mismatch affects whether the
-requested display configuration can be carried. |
-| Small and contained | **PASS**. One function, +8/−1 lines. |
-| No new feature or API | **PASS**. It changes policy inputs to the
-existing allocator. |
-| Applies to this tree | **PASS**. Both hunks applied and the patched
-object compiled. |
+| 8.1 Population | Users of the DPAA2 CAAM driver on affected hardware.
+The firmware version specifically evidenced is **MC 10.40.x**. |
+| 8.2 Trigger | Probe of a freshly created, never-enabled DPSECI with
+object API above 5.3. The author observed the diagnostic on every boot
+of the reported configuration. No timing race or application workload is
+required. |
+| 8.3 Severity | **LOW** for the demonstrated failure. The firmware
+emits recoverable-event, queue-dump, and unconfirmed-flush diagnostics.
+The report establishes repeated false errors. It does not establish an
+outage, data loss, or security impact. |
+| 8.4 Trade-off | **Modest, recurring benefit and low risk.** Avoiding
+the unnecessary reset removes a concrete source of firmware errors. The
+additional query introduces one probe failure point. Its implementation
+and error handling already exist locally, and the changed code is
+outside request processing. |
 
-- **9.3 Record:** This qualifies as a hardware-interoperability
-  workaround for existing USB4 MST docks.
-- **9.4 Record:** Backport the candidate for its compressed-path
-  correction. A separate correction would be needed to enforce DSC when
-  the native link initially accepts an uncompressed configuration.
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a reported firmware quirk on every affected
+boot, exact local source match, existing command support, clean
+application, and passing branch tests. **Against:** the demonstrated
+impact is diagnostic, and the new query can abort probe. **Unverified:**
+patched behavior on physical MC 10.40.x hardware, behavior of previously
+used disabled objects on rebind, and affected-user count. |
+| 9.2 Stable rules | The six checks are recorded below against the
+[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7). |
+| 9.3 Exception | **Hardware/firmware workaround.** The local rules
+explicitly recognize hardware quirks. The patch avoids the command
+responsible for an observed firmware event. |
+| 9.4 Decision basis | The firmware workaround merits inclusion in
+v7.3.6. Its value is the correction of a repeatable initialization error
+with a small, independently applicable change. |
+
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** for the changed control
+flow. Six compiled cases with mocked MC commands passed. The scope of
+testing excludes physical firmware. |
+| 2. Fixes a real user-visible bug | **PASS** — the submission supplies
+the observed diagnostics and boot frequency. |
+| 3. Important issue or accepted equivalent | **PASS** under the
+documented hardware-quirk category. The demonstrated diagnostic severity
+is low. |
+| 4. Small and contained | **PASS** — one function, one hunk, +13/−2. |
+| 5. No new feature or API | **PASS** — both driver commands already
+exist. |
+| 6. Applies to this tree | **PASS** — the upstream patch applies
+without adjustment. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched subject and blob IDs to `cd53dcd2a7d7`. Read the full Git
-message and all five trailers. |
-| 2 | Checked `git show --numstat`, both diff hunks, the local early
-returns, policy minima, debugfs precedence, and the final DSC
-programming path. |
-| 3 | Used bounded blame, path-limited file and author logs, direct
-commit inspection, and `git merge-base --is-ancestor` against release
-tags and `HEAD`. Confirmed the relevant component history and SST
-parentage. |
-| 4 | Tried all three `b4 dig` forms against lore and a mirror.
-Recovered the raw email and thread separately, compared patch IDs,
-checked recipients, exact-subject results, series order, review, and
-AMD’s test report. Stable-archive coverage remained incomplete. |
-| 5 | Semcode was unavailable. Traced both callers, DRM access checks,
-MST slot accounting, DSC selection, and USB4 bandwidth requests with
-source searches and direct reads. |
-| 6 | Verified the tag, Makefile version, and original source in `HEAD`.
-Dry-ran the patch, compiled a patched temporary copy, confirmed the
-function symbol, and checked that the tracked source had no diff. |
-| 7 | Read the applicable `MAINTAINERS` entries, build guards, and 20
-most recent subsystem commits. |
-| 8 | Ran all five controlled cases against both source versions. All
-ten executions met their assertions. No local dock modeset or physical
-bandwidth measurement was performed. |
-| 9 | Compared the verified behavior, test coverage, scope, and
-limitations with the checkout’s stable rules. |
+- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
+  rev-parse`, and the Makefile version fields. A path-limited subject
+  lookup found `87bb7ce07a21`. `git show --format=fuller` verified the
+  author, committer, body, and two trailers. The exact project-memory
+  directory had no memory index.
+- **Phase 2.** `git show --numstat --patch` verified the one-file scope,
+  counts, gate, both error exits, and absence of teardown edits. Reading
+  `dpseci.c` and the setup cleanup labels verified the output-value and
+  resource-handling claims.
+- **Phase 3.** Line-limited `git blame`, `git show 060ce5037d5f`, and
+  `git merge-base --is-ancestor` verified introduction and presence. The
+  introducing commit is absent from v5.8 and present in v5.9-rc1, v5.9,
+  and `HEAD`. File-, function-, and author-limited histories, plus
+  `MAINTAINERS`, supplied the related commits and roles.
+- **Phase 4.** Ran `b4 dig -c 87bb7ce07a21` and its `-a`, `-w`, and `-m`
+  modes. Read both messages from the saved mbox. Direct web opens failed
+  and direct archive queries returned HTTP 403. The b4 archive client
+  retrieved the thread and search results after configuration
+  initialization. Stable-specific searches returned the archive’s no-
+  match 404, and the control query succeeded. Transient sandbox mount
+  failures were retried.
+- **Phase 5.** Semcode was unavailable. `git grep` and direct source
+  reads verified the caller, FSL-MC callback and match table, query and
+  reset commands, setup/enable ordering, manual-bind mode, and both
+  teardown call sites.
+- **Phase 6.** Inspected the `HEAD` source, recent file history, and
+  targeted fix history. Checked the diff against the working file and
+  applied it separately to a temporary `HEAD` copy. Both succeeded at
+  offset +2. The reviewed source had no local edits.
+- **Phase 7.** Read the CAAM Kconfig and Makefile, the matching
+  `MAINTAINERS` entries, and the latest 20 commits under
+  `drivers/crypto/caam/`.
+- **Phase 8.** Cross-checked the reported trigger and severity against
+  the original message and the probe call chain. Compiled the exact
+  patched conditional with the tree’s version macro and mocked MC
+  commands. All six cases passed: API 5.3 bypass, API 5.4 disabled, API
+  5.4 enabled, query failure, reset failure, and API 6.0 disabled. The
+  tests checked command counts, return values, and error-exit selection.
+- **Phase 9.** Read the checkout’s stable rules and applied their
+  hardware-quirk criterion. **Unverified:** a full target-kernel build,
+  a hardware boot or rebind with the patch, and the number of affected
+  systems. The review host exposed no FSL-MC device.
 
 **YES**
 
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c  | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/crypto/caam/caamalg_qi2.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-index 7261317d4c0f4..9804050043151 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-@@ -1367,6 +1367,10 @@ static int compute_mst_dsc_configs_for_link(struct drm_atomic_commit *state,
- 		params[count].num_slices_v = aconnector->dsc_settings.dsc_num_slices_v;
- 		params[count].bpp_overwrite = aconnector->dsc_settings.dsc_bits_per_pixel;
- 		params[count].compression_possible = stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported;
-+		if (params[count].compression_possible &&
-+		    dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+		    dc_link->dpia_bw_alloc_config.bw_alloc_enabled)
-+			params[count].clock_force_enable = DSC_CLK_FORCE_ENABLE;
- 		dc_dsc_get_policy_for_timing(params[count].timing, 0, &dsc_policy, dc_link_get_highest_encoding_format(stream->link));
- 		is_frl_endpoint_present = get_conv_frl_bw(aconnector, &frl_conv_bw_in_kbps, &frl_conv_dsc_bw_in_kbps);
- 		if (stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported &&
-@@ -1378,7 +1382,10 @@ static int compute_mst_dsc_configs_for_link(struct drm_atomic_commit *state,
- 				stream->sink->ctx->dc->res_pool->dscs[0],
- 				stream->sink->ctx->dc->debug.dsc_min_slice_height_override,
- 				dsc_policy.min_target_bpp * 16,
--				dsc_policy.max_target_bpp * 16,
-+				(dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+				 dc_link->dpia_bw_alloc_config.bw_alloc_enabled) ?
-+					dsc_policy.min_target_bpp * 16 :
-+					dsc_policy.max_target_bpp * 16,
- 				&stream->sink->dsc_caps.dsc_dec_caps,
- 				&stream->timing,
- 				dc_link_get_highest_encoding_format(dc_link),
+diff --git a/drivers/crypto/caam/caamalg_qi2.c b/drivers/crypto/caam/caamalg_qi2.c
+index d527069312851..959e7963f1615 100644
+--- a/drivers/crypto/caam/caamalg_qi2.c
++++ b/drivers/crypto/caam/caamalg_qi2.c
+@@ -5043,11 +5043,22 @@ static int __cold dpaa2_dpseci_setup(struct fsl_mc_device *ls_dev)
+ 	dev_info(dev, "dpseci v%d.%d\n", priv->major_ver, priv->minor_ver);
+ 
+ 	if (DPSECI_VER(priv->major_ver, priv->minor_ver) > DPSECI_VER(5, 3)) {
+-		err = dpseci_reset(priv->mc_io, 0, ls_dev->mc_handle);
++		int enabled;
++
++		err = dpseci_is_enabled(priv->mc_io, 0, ls_dev->mc_handle,
++					&enabled);
+ 		if (err) {
+-			dev_err(dev, "dpseci_reset() failed\n");
++			dev_err(dev, "dpseci_is_enabled() failed\n");
+ 			goto err_get_vers;
+ 		}
++
++		if (enabled) {
++			err = dpseci_reset(priv->mc_io, 0, ls_dev->mc_handle);
++			if (err) {
++				dev_err(dev, "dpseci_reset() failed\n");
++				goto err_get_vers;
++			}
++		}
+ 	}
+ 
+ 	err = dpseci_get_attributes(priv->mc_io, 0, ls_dev->mc_handle,
 -- 
 2.53.0
 
