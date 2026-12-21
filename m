@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873630;
-	b=x6HCzS330eZIqF29j7Sa0VL+pV4DDOsU8f3xB86kK+tBOxwIWSd2KWvjdx/PagKuDM11
-	 KTntpnngCsFfW6iRD8oKdG7KG7zXfAS7Xfc1j/uJaht+iGpsqsogp6AythRANr9JX2h2m
-	 v9xTtkPLOr1x8yQKaPt9YHJ3oIKFsNhqbws/i1sQ2BLffYaNrzDiEKGoe4NZVFoLaDeEa
-	 QwQ35iZLWUdEETIUmkxCsMQDHHEjPzl1jbPZ1hOHB2VRKwlwOFwvTfHr6Cw8s9ySFzsGa
-	 OYKUNxhzzn0wumJAcjPUu6ShhNSjlGRJkra3Zpe7Z4yEQVBAKkadfrLD2xNEYZQM90w==
+	t=1797873627;
+	b=eZqwFxhLQvdnanTAByHOj4nvyDKsMmA7AoXrbSpHHmfPDDrrm3KoUJQIQW61PCVEyNid
+	 9KAhDIDp/mZ9qG3Rx+Cll/GSq12mTZZPr6INH/KVDkBlmRWQ6oVv55QytewSPGrhA+VJk
+	 69obZh2qbEeRepdQVqJVmxCPgXdsZkyyTTOVod0y7OLSxilziUv9QabDDXmE6Bwj/lHWj
+	 0G+0dpPAWwhGL7tT1HfYgPUSLQk4M3HvfVppwMtcZIC3QzKYXR/d4e4UafDaQzD5RCJh2
+	 BQCEXFtBifMEbf3xHoYL3kpCf/Hms48D7u0MhvUtmEYMm+8CTx7yQ4AZV9RNOeGYkIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
-	b=IVkXwSL9+m+1xmtB40NCSyC44hWZSD/w8moB66o/POnSTYbbdko7uTs1XRBFukopiOrC
-	 MNVeyLxiBdA6w6sjYIgWv24ZpdGOxWzm4mzvlkDAHXGeqEQcKuFYAOokYtVAo4Zu3mvc2
-	 +GR+Ptz+tI+eP7pmH5cTzwROKHZn3wmPGc3MfUkzzbHV+QHA3c2Zzw+q/b+urrCFs4b+X
-	 w7l6iWUBGymfa/vsTRC+UE0acbpmPC54ya01bBmk5bkjjTmGSyWylzRXSZJfATp6AFHqk
-	 bE2cuSo5XNu/QDjEuC8SNRA5JIG/32k3duQL3KEPIN9tY91lJDFji92dWVR/0PEzIAw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=YpQTpQoH7Jd3uU+QJn6FUkWYL1yOK6xDVGZDDChHWos=;
+	b=wKyu7zAO5XPmEMooSJM0OcPdlp68OyNt9amJe6KeU/3ktsN6VJ4QP3BhxhaKKiNxUDrj
+	 2w5ZgHI2ImurSXr4u2L8mVFS5wR/5C+D3+WrNS+KtqfRyZzUGqM22hkPWJtJ09xA+s4nA
+	 u2j3hIVcuPoDslX82parcnLmFPgPL/3y46NkqfVxVJ379FB7/8Vw55S2RNW/rCB7YoFKB
+	 hJ3VMh4WevYGr08oeYIS/lc110C7pdI0evsMYs6PuPhgtvntAXCpPxuMTuz+FaeHuqdYQ
+	 ApZ5NUXRNmwc6wQRYo/8DAQ3Hx3VMxgwfgUaz1qLApUZHeC+2SrG6ZblmhbcXNw5Yfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmJ6AOX9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAE9606E119;
-	Mon, 21 Dec 2026 17:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C0D607A8C7;
+	Mon, 21 Dec 2026 17:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752C81F00AF0;
-	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmJ6AOX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9501F000D9;
+	Mon, 21 Dec 2026 17:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873630;
-	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
+	s=k20260515; t=1797873627;
+	bh=YpQTpQoH7Jd3uU+QJn6FUkWYL1yOK6xDVGZDDChHWos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ui5VLJEhARPgnfR1clU1H91TZhywaQMB3ST2pb55E9NbImjXQv43SF3GwVI9o82LL
-	 kvM2TO0zr85WlA1L5mGqwvF2oNJpr3B6yR4POS1BR/vglVjqQd8e7Zh8Zwr2m2oJPg
-	 7dabPQM4SjowTeDJxE3yMD0vC3xrj00d/OIJDXlJoIsDDQ0ZGwt3D3Gk0C77Vi04tt
-	 eRY2ReiU2J/s+zA59/VsyDv8LbipWp4iIFBYXSBRDhX2/eUshf4dn3ToBoqyeLT7oA
-	 BGDFoK2jwme8f2BSw3rUkjQGsW3CWU+U7eATGvugbF8jO+FAeV6zLL9vEi8i2g0Hyf
-	 09Ba7TrG40QGg==
+	b=dmJ6AOX9TlhA4Sz5z9fSDC6YS4FToJx809H672rQ4DbG9WrPgWGQmX8ZmfjqLE1qo
+	 LgDxN8Ub5M2+DpLG7exs2cty+HJ0KWUJfNUQVrCJFbjZ2Ejt/9/ryatn3CNfZMCCfP
+	 /+M4TbDOVAOngVJCmgTTwpaveDZYATDIQr1Oyda0G/bHQNI92cs3wgyqX5rKWUs/ta
+	 8mRUJxGNgUzvwv5eCrvTHfus75Mf8a+aDezWCdsE1l12lDzReFLL2DDSAJVBMxxZBl
+	 STAsrUHVDBM3edtPdqLLFUAxfHyT0Qc/Obczox43sYYEUS1l6iVrqijpQY5qTewyAS
+	 TJZjxWIZTElGQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Henrik Grimler <henrik.grimler@axis.com>,
-	Andrew Davis <afd@ti.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for bq27z746
-Date: Mon, 21 Dec 2026 11:52:30 -0500
-Message-ID: <20261221171316.1184659-235-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: Add XBOX ROG Ally X 20 Tunables
+Date: Mon, 21 Dec 2026 11:52:28 -0500
+Message-ID: <20261221171316.1184659-233-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,390 +65,280 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Henrik Grimler <henrik.grimler@axis.com>
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 
-[ Upstream commit abe09806ef8b76f47e6248c82abc1d1623e9f985 ]
+[ Upstream commit 148794d9f0d29e25283978302c41533b81b20b8c ]
 
-bq27z746 is similar to bq27z561, but has additional battery protection
-logic. The standard register map is a subset of the one found in
-bq27z561. There are some more differences among the ManufacturerAccess
-registers, but the ManufacturerAccess registers are currently not
-handled by the driver in any way. Therefore use the same regs and
-props for bq27z746 and bq27z561.
+Adds Tunable table for XBOX ROG Ally X 20.
 
-Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
-Acked-by: Andrew Davis <afd@ti.com>
-Link: https://patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Link: https://patch.msgid.link/20261018160603.65449-1-derekjohn.clark@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `abe09806ef8b7` to the checked-out Linux v7.3.6 tree.** A
-board that identifies its gauge as `ti,bq27z746` currently cannot bind
-it to the BQ27xxx driver. The patch supplies the missing I²C and Device
-Tree IDs and selects an existing gauge profile. It applies cleanly. I
-built both driver objects and verified that the new ID selects the
-intended profile and that all 31 existing I²C IDs retain theirs. This
-qualifies under the local stable rules’ explicit device-ID exception.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+# Should 148794d9f0d29 ("platform/x86: asus-armoury: Add XBOX ROG Ally X
+20 Tunables") go to the local v7.3.6 tree?
 
-### Phase 1 — Commit message
+**Short answer:** yes. It's a data-only DMI quirk entry for one device,
+the driver and code it relies on are already in v7.3.6, and it applies
+cleanly. One thing cuts the other way: no earlier asus-armoury power-
+limit entry has ever gone to stable.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `power: supply: bq27xxx`, verb `add`. The stated intent
-is to support the TI BQ27Z746 battery fuel gauge. |
-| 1.2 Tags | `Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>` ·
-`Acked-by: Andrew Davis <afd@ti.com>` · `Link:` [original patch](https:/
-/patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com) ·
-`Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>`.
-These are all the trailers. |
-| 1.3 Body | The author explains that the BQ27Z746 has additional
-battery protection logic and a subset of the BQ27Z561 standard register
-map. The driver uses the shared registers. The message gives no affected
-kernel version, crash trace, or reproduction report. |
-| 1.4 Hidden fix | This is explicit hardware enablement. The user-
-visible problem is missing driver binding for a device identified by its
-own name. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Record: subsystem `platform/x86: asus-armoury`. Verb
+  "Add". Adds the power-limit tunable table for the XBOX ROG Ally X 20
+  handheld.
+- **1.2 Tags.** Record:
+  - Author SoB: Derek J. Clark.
+  - `Link:` to the patch.msgid.link posting.
+  - `Reviewed-by` and SoB from Ilpo Järvinen, the pdx86 maintainer.
+  - No `Fixes:`, `Reported-by`, `Tested-by` or `Cc: stable`.
+- **1.3 Body.** Record: a single line, "Adds Tunable table for XBOX ROG
+  Ally X 20." It names no symptom, trace or affected version.
+- **1.4 Hidden fix?** Record: not a hidden bug fix. It is a per-device
+  DMI table entry, the same kind of entry upstream titles "Add power
+  limits quirk for …".
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/power/supply/bq27xxx_battery.c` **+6**,
-`drivers/power/supply/bq27xxx_battery_i2c.c` **+2**,
-`include/linux/power/bq27xxx_battery.h` **+1**. Nine insertions, zero
-deletions, zero function bodies changed. |
-| 2.2 Before and after | The five core-driver hunks add the product
-reference, alias the register map, alias the property list, set the
-data-memory table to `NULL`, and add a chip descriptor with a zero
-unseal key and `BQ27Z561_O_BITS`. Two bus-driver hunks add the I²C ID
-and OF compatible. The header hunk adds the chip enum used by the
-tables. Together they connect normal device enumeration to the existing
-battery setup path. |
-| 2.3 Mechanism | Before the patch, neither table matches the BQ27Z746’s
-own identifier. Afterward, the I²C entry supplies `BQ27Z746` as
-`driver_data`, and that index selects the shared profile. |
-| 2.4 Quality | The change is confined to device identification and
-profile selection. Inserting the enum shifts three later numeric values,
-so I checked the compiled mappings for every existing I²C ID. All
-retained their original profiles. One inherited measurement convention
-remains unverified on this chip, as recorded in Phase 8. |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Inventory.** Record: one file, `drivers/platform/x86/asus-
+  armoury.h`, +26/-0. It adds one entry before the `{}` terminator of
+  `power_limits[]`. Data only, no code.
+- **2.2 Flow.** Record: on a system whose `DMI_BOARD_NAME` contains
+  "RC74XA":
+  - **Before:** `init_rog_tunables()` finds no match, prints "No
+    matching power limits found for this system" and returns 0, leaving
+    `rog_tunables[AC/DC]` NULL.
+    - `asus_fw_attr_add()` still creates the `ppt_*` attribute groups,
+      because `ac_rog_tunables` is NULL and `should_create` stays true.
+    - Every show/store handler (`__ROG_TUNABLE_RW`,
+      `__ROG_TUNABLE_SHOW`, `__ROG_TUNABLE_SHOW_DEFAULT`) then returns
+      `-ENODEV`.
+  - **After:** the AC/DC tunables are allocated with bounded limits: PL1
+    7–35 W, PL2 13–45 W, PL3 19–55 W, with DC defaults 17/21/26.
+- **2.3 Mechanism.** Record: category (h), hardware workaround/DMI match
+  table entry. It enables an existing driver feature (TDP/PPT control)
+  on a new board.
+- **2.4 Quality.** Record:
+  - Init only sets in-memory defaults; nothing is written to firmware at
+    boot (checked in `init_rog_tunables()` and `asus_fw_init()`).
+  - The entry is appended last, so `dmi_first_match()` cannot pick it
+    over any existing entry.
+  - None of the existing strings ("RC71", "RC72", "RC73XA") is a
+    substring of "RC74XA", so no other board changes behaviour.
+  - Regression risk is essentially nil.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `6f24ff97e3231` introduced the BQ27Z561 profile, chip
-enum, and OF match. It first appeared in the v5.9 development cycle and
-is an ancestor of local `HEAD`. There is no identified bug-introducing
-commit for the BQ27Z746 omission. |
-| 3.2 `Fixes:` | The candidate has no `Fixes:` target to follow. |
-| 3.3 Nearby history | `2da28b059e0dd` corrected the BQ27Z561
-AverageEnergy register and is present locally. The checkout also has the
-recent suspend and removal polling fixes. The candidate was patch 3 of 3
-in v2. |
-| 3.4 Author | Henrik Grimler previously contributed register
-corrections for the BQ27Z561, BQ28Z610, and BQ27520G4. `MAINTAINERS`
-lists Sebastian Reichel as the power-supply maintainer. He signed the
-candidate. |
-| 3.5 Dependencies | No driver prerequisite is missing. The three
-touched files at local `HEAD` are byte-for-byte identical to the
-candidate’s parent. Companion commit `122e0246f5bd5` adds the compatible
-to the DT schema. It matters for schema validation and is independent of
-driver compilation and runtime matching. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list record
+- **3.1 Blame.** Record: the neighbouring Ally entries
+  (RC71/RC72/RC73XA) and the table infrastructure come from
+  39ae6c50e599a ("add ppt_* and nv_* tuning knobs", 2025-11) and
+  f99eb098090e4. Both are in v6.19, so they are present in 7.3.
+- **3.2 Fixes: tag.** Record: none, so there is nothing to follow.
+- **3.3 File history.** Record: since v6.19 the file has had dozens of
+  standalone per-model entries (FX517ZR, FA608WV, G635LX, …). In
+  v7.4-rc1 this commit sits among seven other standalone "power limits
+  quirk" entries. It is not part of a series and has no prerequisites.
+- **3.4 Author.** Record: Derek J. Clark is a regular contributor in the
+  handheld/OGC area. Applied by Ilpo Järvinen, the pdx86 maintainer.
+- **3.5 Dependencies.** Record: none. It uses only fields that already
+  exist in 7.3's `struct power_data` and `struct power_limits`. It is
+  standalone.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
-It was v1 2/5 on August 11 and v2 3/3 on August 18, 2026. V2 was the
-latest revision found. Krzysztof Kozlowski requested a clearer
-explanation of chip compatibility. The author identified six
-BQ27Z561-only registers outside the set this driver uses. Andrew Davis
-acknowledged the driver patch. An automated review raised the existing
-fallback-compatible probe issue discussed below. I found no human NAK or
-stable nomination in either thread. [V1 discussion](https://lore.kernel.
-org/all/20260811-bq27z746-v1-0-3a4fa38205cc@axis.com/) · [V2 discussion]
-(https://lore.kernel.org/all/20260818-bq27z746-v2-0-
-0371e206665f@axis.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Reichel, Davis, Pali
-Rohár, Dan Murphy, DT reviewers, `linux-pm`, `devicetree`, and LKML
-received the patch. Davis is also listed as a maintainer in the local
-binding. [Binding maintainers](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/power/supply/bq27xxx.yaml:10) |
-| 4.3 Bug report | The `Link:` leads to the submission. The threads
-contain no separate user incident, affected-user count, or BQ27Z746
-hardware test results. |
-| 4.4 Series | V2 patch 1 corrects the BQ27Z561 interrupt binding. Its
-equivalent is already in this checkout as `7763d28b0403d`. Patch 2
-documents `ti,bq27z746` and also passes a local clean-apply check. Patch
-3 independently enables runtime matching. |
-| 4.5 Stable archive | The stable-list search returned 23 messages
-concerning the sibling interrupt binding and three register corrections.
-I found no stable-specific endorsement or objection for this driver ID.
-[Stable archive search](https://lore.kernel.org/stable/?q=bq27z746) |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Thread.** Record: `b4 dig -a` finds only v1 (2026-10-18). The
+  thread has two messages: the patch, and Ilpo's "applied to review-
+  ilpo-next" reply. No review comments, no NAKs, no stable discussion.
+- **4.2 Recipients.** Record: Ilpo, Hans de Goede, Corentin Chary, Denis
+  Benato, platform-driver-x86, LKML and the OGC list.
+- **4.3 Bug report.** Record: none; there is no `Reported-by` or
+  bugzilla.
+- **4.4 Series.** Record: a standalone patch.
+- **4.5 Stable history.** Record: `~/stable-queue` has only ever carried
+  two asus-armoury patches: the mini-LED fix (7.0.11) and the dGPU fix
+  (7.3.6). None of the roughly 40 earlier per-model power-limit entries
+  went to any stable tree.
+  - The closest analog in the same subsystem, hp-wmi board-ID additions
+    for Omen thermal profiles (8D26, 8DD6, 8A17), was accepted into
+    7.1.y–7.3.y. Those carried `Cc: stable`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The relevant consumers are
-`bq27xxx_battery_i2c_probe()`, `bq27xxx_battery_setup()`, and
-`bq27xxx_battery_get_property()`. |
-| 5.2 Callers | I²C core calls the registered probe on device binding.
-The probe calls battery setup. Power-supply core invokes the property
-callback. Existing delayed work and the optional threaded IRQ refresh
-battery state. The separate HDQ caller selects `BQ27000`. |
-| 5.3 Callees | Probe calls `i2c_client_get_device_id()` and copies
-`id->driver_data` into `di->chip`. Setup selects the register map,
-options, and properties, then calls `devm_power_supply_register()`. The
-`NULL` data-memory table prevents the settings path from programming
-gauge data memory. [I²C probe](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery_i2c.c:151) · [Battery
-setup](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery.c:2228) |
-| 5.4 Reachability | For a DT node whose first compatible is
-`ti,bq27z746`, OF derives the client name `bq27z746`. The added I²C
-entry therefore satisfies probe’s exact-name lookup. Once registered,
-ordinary users can read advertised properties through power-supply
-sysfs. The automated warning concerns a different case: an *unknown
-first compatible* followed by a known fallback can match OF while
-failing the I²C name lookup. The unchecked dereference exists in local
-`HEAD`; the exact new identifier resolves successfully. [OF name
-derivation](/home/sasha/linux-cve/drivers/of/base.c:1254) · [I²C
-lookup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:2425) ·
-[Review warning](https://lore.kernel.org/all/20260818095739.7EBFF1F000E9
-@smtp.kernel.org/) |
-| 5.5 Similar patterns | The local driver already shares register and
-property arrays between BQ27530/BQ27531 and between BQ27541/BQ27542,
-among others. The candidate uses that same mechanism. |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Functions.** Record: none modified; only the data consumed by
+  `init_rog_tunables()` changes.
+- **5.2 Callers.** Record: `init_rog_tunables()` is called once, from
+  `asus_fw_init()` at module init.
+- **5.3 Callees.** Record: `dmi_first_match`, `kzalloc_obj`. There is no
+  hardware I/O at init.
+- **5.4 Reachability.** Record: userspace TDP tools read and write the
+  `/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*` files.
+  Without the entry they get `-ENODEV` on this device.
+- **5.5 Pattern.** Record: the same pattern exists for every model in
+  the table. The RC74XA values match RC73XA except the AC PL2 minimum
+  (13 here vs 14).
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and affected code | `git describe HEAD` returned
-**v7.3.6**, commit `1a0388846138e`. The Makefile agrees. The BQ27Z561
-profile exists; searches found no BQ27Z746 match in the local driver,
-binding, or architecture trees. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted every hunk. I also applied the patch to temporary
-copies of the three `HEAD` files and compiled the core and I²C objects
-with OF matching enabled. |
-| 6.3 Equivalent fix | No equivalent BQ27Z746 driver ID was found. The
-local AverageEnergy correction improves the profile being reused. The
-local interrupt-binding correction concerns the sibling chip. |
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem
+- **6.1 Code present?** Record: the tree is v7.3.6. The driver, the
+  `power_limits[]` table and the RC73XA neighbour entry are all present.
+  The RC74XA entry is absent.
+- **6.2 Apply.** Record: `git apply --check` of the upstream patch
+  succeeds, with hunk #1 at offset -147. The context lines are
+  identical.
+- **6.3 Already here?** Record: no RC74XA entry exists anywhere in the
+  tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, device-specific.** This changes the TI
-fuel-gauge driver under `drivers/power/supply`. |
-| 7.2 Activity | The last 20 local power-supply commits include active
-maintenance across multiple drivers. The BQ27xxx file history includes
-recent register corrections and polling fixes. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1 Criticality.** Record: `drivers/platform/x86`, ASUS-specific.
+  Peripheral, but handheld Linux gaming is a sizeable user group, and
+  TDP control is the main thing it needs from this driver.
+- **7.2 Activity.** Record: very active, with frequent per-model table
+  additions.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems with a BQ27Z746 described under its own
-ID, I²C support, and the BQ27xxx I²C driver enabled. The compiled
-comparison covered the other 31 I²C IDs. |
-| 8.2 Trigger | The missing match occurs deterministically at
-enumeration. No race or special workload is required. Unprivileged users
-can observe the absence of battery telemetry; normal triggering is
-device enumeration. |
-| 8.3 Severity | **Medium for an affected board.** The driver cannot
-expose that gauge’s battery status, capacity, voltage, or other readings
-under its proper ID. The review found no crash, corruption, or
-protection failure caused by the missing ID. |
-| 8.4 Benefit and risk | **High benefit on affected hardware, low
-regression risk for existing devices.** One uncertainty is `power_avg`:
-TI documents `AveragePower()` at `0x22` in mW, while the shared driver
-converts each count as 10 mW. Commit `c4d57c22ac65b` records a similar
-manual discrepancy verified on a different gauge. I found no measurement
-settling the BQ27Z746 scale, so a tenfold reporting error on this chip
-remains **unverified**. [TI technical reference,
-§15.1.15](https://www.ti.com/lit/ug/sluuca6/sluuca6.pdf#page=100) ·
-[Local conversion](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery.c:1973) |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected.** Record: only owners of RC74XA (XBOX ROG Ally
+  X 20) hardware.
+- **8.2 Trigger.** Record: every boot on that device. The power-limit
+  interface is unusable without the entry.
+- **8.3 Severity.** Record: MEDIUM-LOW. The interface fails with
+  `-ENODEV`; there is no crash and no data loss.
+- **8.4 Risk/benefit.** Record:
+  - **Benefit:** moderate, for one device class: working TDP control on
+    a handheld.
+  - **Risk:** close to zero: 26 lines of data, scoped by DMI, with no
+    runtime effect anywhere else.
 
-**9.1 Record:** The evidence for backporting is the missing exact match,
-an existing compatible driver profile, the TI acknowledgment, clean
-application, and the compiled-table comparison. The limits are the lack
-of an identified in-tree board or physical-gauge test, the average-power
-units question, and the separate schema entry needed to validate a DT
-using the new name.
+## Phase 9: Synthesis
 
-**9.2 Record:**
+### Evidence
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS for ID selection.** Both objects
-compiled. The new ID resolves to the same register and property
-pointers, flags, and 17-property count as BQ27Z561. Physical readings
-were not tested. |
-| Fixes a real user issue or adds a device ID | **PASS.** The missing
-identifier prevents binding on correctly described hardware. |
-| Fixes a serious crash, security, corruption, or deadlock issue |
-**FAIL.** The impact is loss of gauge support. The local rules
-independently admit device IDs. |
-| Small and contained | **PASS.** Nine added lines across one driver and
-its chip header. |
-| No new feature or API beyond device identification | **PASS.** The new
-match uses existing properties and operations. |
-| Applies to this tree | **PASS.** Exact source preimage, clean
-application, successful object builds. |
+**For backporting:**
+- It is a DMI quirk entry for one device, in a driver that already
+  exists in this tree.
+- It makes the existing PPT tunables work on that device; without it
+  they return `-ENODEV`.
+- It is data only and can't affect other machines.
+- It applies cleanly and needs nothing else.
+- The pdx86 maintainer reviewed it.
+- The same subsystem's board-ID additions (hp-wmi) are routinely taken
+  into these stable trees.
 
-**9.3 Record:** The applicable exception is a **new device ID for an
-existing driver**.
+**Against:**
+- It fixes no crash or corruption; the device runs fine on firmware-
+  default limits.
+- None of the ~40 sibling asus-armoury power-limit entries has gone to
+  stable.
+- 7.3.y is a short-lived non-LTS series.
 
-**9.4 Record:** The verified binding benefit and the limited change to
-existing devices support taking this commit in v7.3.6. The companion
-schema entry can be assessed separately.
+**Unresolved:** I could not verify how many 7.3.y users own this device,
+or that the limit values match ASUS's own (Armoury Crate) limits.
 
-### Verification
+### Stable rules checklist
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by path-limited subject search on
-`origin/master`. `git show -s` confirmed its full message, authorship,
-and four trailers. The matching project-memory location had no `memory/`
-directory. |
-| 2 | `git show --numstat` and the complete diff established the
-**+6/+2/+1** inventory, eight hunks, enum placement, and data-only
-scope. |
-| 3 | Range-limited `git blame`, `git show`, path-limited file and
-author logs, and `git merge-base --is-ancestor` established profile
-provenance, first release, local register correction, and series
-context. A three-file diff against the candidate’s parent returned
-empty. |
-| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read the v1 and
-v2 mailboxes, including the compatibility discussion, acknowledgment,
-and bot warning. Browser access and initial archive requests failed;
-lore’s mailbox endpoint succeeded. The stable inbox and the list-
-filtered global query both returned the same 23 sibling-patch messages.
-|
-| 5 | Semcode was unavailable. Traced the named functions through local
-OF, I²C, power-supply sysfs, core, I²C-driver, and HDQ sources. Checked
-exact-name matching, the fallback warning, the data-memory guard,
-property dispatch, IRQ and polling paths, and sibling aliases. |
-| 6 | `git describe`, `git rev-parse`, the Makefile, local source
-searches, and path-limited logs established target and applicability.
-Both the driver patch and companion binding passed separate dry runs.
-Built before/after x86-64 driver objects in `/tmp`. `nm`, `readelf`, and
-`objcopy` verified the compiled match tables and profiles. The
-checkout’s three source files remained unchanged. |
-| 7 | Read `MAINTAINERS`, the DT binding’s maintainer list, and the
-20-entry local subsystem history to verify responsibility and activity.
-|
-| 8 | Checked Kconfig dependencies, sysfs read permissions, TI’s command
-table and flag definitions, the local conversion function, and its
-originating commit. **Unverified:** BQ27Z746 readings on physical
-hardware, its actual average-power scale, and deployment count. |
-| 9 | Compared the verified scope and test results with the checked-out
-stable rules. The device-ID exception supplies the basis for the
-decision. |
+1. Obviously correct and tested: PASS. Data only, maintainer-reviewed,
+   mirrors the neighbouring RC73XA entry.
+2. Fixes a real issue for users: PASS. The PPT interface is unusable
+   (`-ENODEV`) on this device without it.
+3. Important issue: FAIL as a severity bug. It is covered instead by the
+   quirk/device-ID exception.
+4. Small and contained: PASS. +26 lines, one table.
+5. No new features or APIs: PASS. No new interface; an existing one
+   becomes usable on one more board.
+6. Applies to the local tree: PASS. Clean apply verified.
+
+**9.3 Exception category:** hardware quirk / DMI-table device entry for
+an existing driver.
+
+**9.4 Decision:** the only argument against is that past siblings were
+not taken, and that is about consistency, not risk. The stable rules
+explicitly allow device IDs and quirks, and the risk of this entry is
+essentially zero. On balance, yes.
+
+## Verification
+
+- [Phase 1] Read the full message (`git show 148794d9f0d29`). Tags: Ilpo
+  `Reviewed-by` and SoB, `Link:`. No `Fixes:`, `Reported-by` or `Cc:
+  stable`.
+- [Phase 2] Read `init_rog_tunables()` (asus-armoury.c ~1023–1142): with
+  no match it warns and returns 0, and init writes nothing to firmware.
+- [Phase 2] Read `asus_fw_attr_add()` (~968–985): attributes are still
+  created when `ac_rog_tunables` is NULL.
+- [Phase 2] Read the `__ROG_TUNABLE_*` macros (asus-armoury.h:222–282):
+  every handler returns `-ENODEV` when tunables are NULL.
+- [Phase 2] Checked existing DMI strings: only RC71, RC72 and RC73XA are
+  Ally entries, and none is a substring of RC74XA.
+- [Phase 3] `git log -S'"RC73XA"'`: the Ally entries came in
+  39ae6c50e599a (v6.19), so they are in this tree.
+- [Phase 3] `git log v7.3..origin/master`: found the upstream SHA
+  148794d9f0d29, standalone among other per-model entries.
+- [Phase 4] `b4 dig -a`: v1 only.
+- [Phase 4] `b4 dig -w`: recipient list as listed in 4.2.
+- [Phase 4] `b4 dig -m`: two-message thread with no review comments and
+  no stable mention.
+- [Phase 4] `~/stable-queue` history: only two asus-armoury patches ever
+  queued, and no power-limit entries. hp-wmi board-ID additions are in
+  releases 7.1.5, 7.2.4 and 7.3.6, all with `Cc: stable`.
+- [Phase 6] `git describe`: v7.3.6.
+- [Phase 6] `git apply --check`: succeeds at offset -147.
+- UNVERIFIED: the size of the RC74XA user base on 7.3.y, and whether the
+  limit values match ASUS's own (Armoury Crate) limits.
 
 **YES**
 
- drivers/power/supply/bq27xxx_battery.c     | 6 ++++++
- drivers/power/supply/bq27xxx_battery_i2c.c | 2 ++
- include/linux/power/bq27xxx_battery.h      | 1 +
- 3 files changed, 9 insertions(+)
+ drivers/platform/x86/asus-armoury.h | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
-index cd30993b8a89e..17f5b58609beb 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -37,6 +37,7 @@
-  * https://www.ti.com/product/bq27441-g1
-  * https://www.ti.com/product/bq27621-g1
-  * https://www.ti.com/product/bq27z561
-+ * https://www.ti.com/product/bq27z746
-  * https://www.ti.com/product/bq28z610
-  * https://www.ti.com/product/bq34z100-g1
-  * https://www.ti.com/product/bq78z100
-@@ -502,6 +503,7 @@ static u8
- 		[BQ27XXX_REG_AP] = 0x22,
- 		BQ27XXX_DM_REG_ROWS,
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 7134f80c0c427..c1e45adc718c8 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -2623,6 +2623,32 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
+ 		},
  	},
-+#define bq27z746_regs bq27z561_regs
- 	bq28z610_regs[BQ27XXX_REG_MAX] = {
- 		[BQ27XXX_REG_CTRL] = 0x00,
- 		[BQ27XXX_REG_TEMP] = 0x06,
-@@ -837,6 +839,8 @@ static enum power_supply_property bq27z561_props[] = {
- 	POWER_SUPPLY_PROP_MANUFACTURER,
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "RC74XA"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 7,
++				.ppt_pl1_spl_max = 35,
++				.ppt_pl2_sppt_min = 13,
++				.ppt_pl2_sppt_max = 45,
++				.ppt_pl3_fppt_min = 19,
++				.ppt_pl3_fppt_max = 55,
++			},
++			.dc_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 7,
++				.ppt_pl1_spl_def = 17,
++				.ppt_pl1_spl_max = 35,
++				.ppt_pl2_sppt_min = 13,
++				.ppt_pl2_sppt_def = 21,
++				.ppt_pl2_sppt_max = 45,
++				.ppt_pl3_fppt_min = 19,
++				.ppt_pl3_fppt_def = 26,
++				.ppt_pl3_fppt_max = 55,
++			},
++		},
++	},
+ 	{}
  };
  
-+#define bq27z746_props bq27z561_props
-+
- static enum power_supply_property bq28z610_props[] = {
- 	POWER_SUPPLY_PROP_STATUS,
- 	POWER_SUPPLY_PROP_PRESENT,
-@@ -995,6 +999,7 @@ static struct bq27xxx_dm_reg bq27621_dm_regs[] = {
- #endif
- 
- #define bq27z561_dm_regs NULL
-+#define bq27z746_dm_regs NULL
- #define bq28z610_dm_regs NULL
- #define bq34z100_dm_regs NULL
- #define bq78z100_dm_regs NULL
-@@ -1053,6 +1058,7 @@ static struct {
- 	[BQ27441]   = BQ27XXX_DATA(bq27441,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
- 	[BQ27621]   = BQ27XXX_DATA(bq27621,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
- 	[BQ27Z561]  = BQ27XXX_DATA(bq27z561,  0         , BQ27Z561_O_BITS),
-+	[BQ27Z746]  = BQ27XXX_DATA(bq27z746,  0         , BQ27Z561_O_BITS),
- 	[BQ28Z610]  = BQ27XXX_DATA(bq28z610,  0         , BQ27Z561_O_BITS),
- 	[BQ34Z100]  = BQ27XXX_DATA(bq34z100,  0         , BQ27XXX_O_OTDC | BQ27XXX_O_SOC_SI | \
- 							  BQ27XXX_O_HAS_CI | BQ27XXX_O_MUL_CHEM),
-diff --git a/drivers/power/supply/bq27xxx_battery_i2c.c b/drivers/power/supply/bq27xxx_battery_i2c.c
-index c4e7a9521d086..2a6b4534cb28a 100644
---- a/drivers/power/supply/bq27xxx_battery_i2c.c
-+++ b/drivers/power/supply/bq27xxx_battery_i2c.c
-@@ -253,6 +253,7 @@ static const struct i2c_device_id bq27xxx_i2c_id_table[] = {
- 	{ .name = "bq27441", .driver_data = BQ27441 },
- 	{ .name = "bq27621", .driver_data = BQ27621 },
- 	{ .name = "bq27z561", .driver_data = BQ27Z561 },
-+	{ .name = "bq27z746", .driver_data = BQ27Z746 },
- 	{ .name = "bq28z610", .driver_data = BQ28Z610 },
- 	{ .name = "bq34z100", .driver_data = BQ34Z100 },
- 	{ .name = "bq78z100", .driver_data = BQ78Z100 },
-@@ -290,6 +291,7 @@ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
- 	{ .compatible = "ti,bq27441" },
- 	{ .compatible = "ti,bq27621" },
- 	{ .compatible = "ti,bq27z561" },
-+	{ .compatible = "ti,bq27z746" },
- 	{ .compatible = "ti,bq28z610" },
- 	{ .compatible = "ti,bq34z100" },
- 	{ .compatible = "ti,bq78z100" },
-diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
-index d56e1276aafe5..0b833c4bb5839 100644
---- a/include/linux/power/bq27xxx_battery.h
-+++ b/include/linux/power/bq27xxx_battery.h
-@@ -33,6 +33,7 @@ enum bq27xxx_chip {
- 	BQ27441,
- 	BQ27621,
- 	BQ27Z561,
-+	BQ27Z746,
- 	BQ28Z610,
- 	BQ34Z100,
- 	BQ78Z100,
 -- 
 2.53.0
 
