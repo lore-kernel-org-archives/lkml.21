@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873278;
-	b=GmEEVubbwX1ulNJ2t91bE8hr3R/4tC+HGBEVSSbqlraddxZc14YcmFU7IlM8vUcBKJlw
-	 /4shaXQCBZwkUIR6yKD2HX/oozZixG6OqYpUEUw08/dRQ+P3L9tjQdRo32K60e9Gn/xCf
-	 BaIFssuW0zj2DslvGprSUeEYUtlzeFZARR4ldYMOeWP9kbHcuUFADZgcvGXoDcISUdR8Y
-	 e08j5j5JX9IInIrSJGnam8Lnkpi6ffGOKy8JGi+gXWRGTScG9cPC+FPk5SdzybDjNhleg
-	 8jWsx/ZGYjLTOfBs6Y1u8VqNnC6o9qmv4nAVRnHuXQ1wfR0zVo5XarPvH3mMoAxGxeg==
+	t=1797873274;
+	b=nJMUGrzaNNCxZJVPlyu3AVz5cQaaTZFdjUgpkjE9Uq0HZngVvHioPF4tLoT8xTB03T5t
+	 oT+DYsTy5/+frds4vZYrgka9dlj9uxxe/IDI9rcRrwlY1Dez4buhSG+NQos7Pa3wuLKhA
+	 fpXl3RQwutobcQ72BUJspVW+P79I6wEovkkWUruLSm7NtTKulLR1pM4bWkEHVQNT8DecM
+	 Zk0CEj05KbymkgrS5pHhHrm7LD2DD77pS8M7nErAToUKfGsco/y8XkClQa9mAaBFxQy/r
+	 V1zHNAYYq6kBdDGRDWKodwvGe4e2opeyEOuLIedwZr55njzgHbrTAArzAPPpEV07JDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sOtZTkJq/8mitkjZVX9O6qCS2rCF/oWCi3HLjnEihYk=;
-	b=0/q8qkEFxpuPKQZggoLoKCyxOrjY5OBkEEixTYCx+bgJDMAvZ41uu9NEP3wPYfDjilg+
-	 HM5kjMuKmv6R+IVqP6JIgUeP/QyRjosp1WQdnWVQOMiEtDP34k/xZhXOSyDTddMh7Gavb
-	 6hOaVwhk7aMlI+PLuwpzeDgHuJZrH+a3PtUlI1uJm3KROqgbwVPPojGjOeG5MOoJdSko4
-	 oVxAYJdqGZ3v8Li1NKY9RwHp4OViUTqyqVxrCavLlGKkBb/YT7Ob2FFhfBcN7YWtD0BGY
-	 z/wmffSfb6fnAjy2xfP1RblOncfwxQBK+sJUrVn62IpVHOEe/jUluJezf960O6Fb0Rw==
+	bh=FZ1KUDte8zGAfHsef5Bd6uWBAeAQm1OCbBaOGctfTaQ=;
+	b=OsySNeelZbPX/GZCKUYx92A+0M/7zP25d7Fzl0OZ/Z8DgJTMNvIUfCbrFF0BFo8socZ3
+	 0IErFw8tul3p4OS4v7NjODoaKDKAYty+B+/lQ0+7pFw+EzaAXJjNL25J4x/cw6kEizgFF
+	 y9QdmGgS2o7EFJKUFDgL/WSNeFycjyopHDIaJQjdshxsI8sgCV2SSxbp4qtreSNCQ9ys0
+	 wAMqbyzajLBCKkgwn66NiY03FwXtMvV22cfOJfZPFcZ4Hz1T/crjwTKVpVdImI6z72BuM
+	 z/CIWnwnifXQHPs1lmXr3WYEwAQH6zp31hFdWwU9acbCR49K/nF0CFVbCSF95w59Nxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXvrDA1T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGmNQLw8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074D560A3826;
-	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA7660A381D;
+	Mon, 21 Dec 2026 17:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXvrDA1T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44BB1F000DB;
-	Mon, 21 Dec 2026 17:14:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGmNQLw8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46691F000DA;
+	Mon, 21 Dec 2026 17:14:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873277;
-	bh=sOtZTkJq/8mitkjZVX9O6qCS2rCF/oWCi3HLjnEihYk=;
+	s=k20260515; t=1797873274;
+	bh=FZ1KUDte8zGAfHsef5Bd6uWBAeAQm1OCbBaOGctfTaQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cXvrDA1TO+ouXYPyJV1y3Ny71cy7Z7b65CZswjXPrYiqdUPsFCfoRW9IEAR/W1n4V
-	 mUGRnamD5FRtMQ5gtsGutlU9ZzQuyamJJwpDUj0g1DAl0GDEvRG97E3yQryA65V0Dg
-	 XfMg7JNUfcAaizGdnOWgIfGJP2/0Q8cWn6XfkfWxSVijzL99Etdez77nigN6pCZH33
-	 tX0qWkxA2oZSDRcJsY74Cf9vcsB+IrmZHl2w3typ68itQdhS/L4NuRMljfO5MD5+8f
-	 p/10p0+Kt4XxYwmfxSfxMmFsbTk3j6mspCrCbHfSKtAey3qTgh0J/7H5TpEv6V8SZo
-	 vzBmP7VeuI0BQ==
+	b=gGmNQLw8yNtZsWfs781U3CXUm7ZW9B1AUfnTxVhj3SiCoMF5VFo0ECEcM4771+hxt
+	 pdJv+AwxwENQ+T+31rOiNB/dszvRmrn/iXGKct/hS7XWHGTXbqcSh0uwWAILJ2HbjX
+	 U+SOOovMEe7tuskevZOiGd4sbKrWONKo6MoGULvnhrQI98Nj76B7dWxhK+J79JAVeW
+	 npypm2LqVcMzAdd1RCWnwmos5MrvOGpJL/jKSDTJj1O+iEY4fqRBPo/+LenLDKHq5t
+	 F+ru+p1+e0nm9YPHOgmD5UrNqEHX4RydhQDqWNnQ2g16ANJbfdiZi8gduk7ynzNqkE
+	 IrQ2LwEddvzRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mirela Rabulea <mirela.rabulea@nxp.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	corbet@lwn.net,
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] media: Improve enable_streams and disable_streams documentation
-Date: Mon, 21 Dec 2026 11:49:18 -0500
-Message-ID: <20261221171316.1184659-43-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: cgroup-v2: Describe effective CPUs of partition roots
+Date: Mon, 21 Dec 2026 11:49:16 -0500
+Message-ID: <20261221171316.1184659-41-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,318 +75,374 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
+From: Guopeng Zhang <zhangguopeng@kylinos.cn>
 
-[ Upstream commit 96298497e15ba96f93d02db5a7eb7a8d8210b072 ]
+[ Upstream commit aa4decd2d9ee506b9878c9c4617f29cc08fc41e9 ]
 
-Document that enable_streams may start additional streams and
-disable_streams may not disable requested streams if other related streams
-are still enabled.
+The cpuset.cpus.effective description says that the effective CPUs are
+granted by the parent and are normally a subset of cpuset.cpus. This
+does not always hold for a valid non-root partition root. Its effective
+CPUs are the active CPUs in cpuset.cpus.exclusive.effective after CPUs
+assigned to valid child partition roots are removed.
 
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Reviewed-by: Mirela Rabulea <mirela.rabulea@nxp.com>
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+If cpuset.cpus.exclusive differs from cpuset.cpus, the effective CPUs
+may therefore be outside cpuset.cpus. Remote partitions also do not
+necessarily get their CPUs from their immediate parent.
+
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Reviewed-by: Waiman Long <longman@redhat.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `96298497e15b` to the checked-out **v7.3.6**
-tree. Its Cadence CSI-2 driver starts all controller outputs on the
-first stream request and stops them on the last. The current V4L2
-callback documentation describes the requested mask but omits that
-hardware behavior. The patch closes that gap in eight comment lines,
-applies cleanly, and passes kernel-doc validation. [Local callback
-documentation](/home/sasha/linux-cve/include/media/v4l2-subdev.h:807) ·
-[Cadence controller implementation](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:394)
+Backport `aa4decd2d9ee5` to the checked-out **Linux v7.3.6** tree. Its
+guide gives administrators the wrong rule for interpreting
+`cpuset.cpus.effective` on a valid non-root partition. The local
+implementation supports the behavior described by the patch, both
+diagrams match the code, and the documentation change applies cleanly on
+its own.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `media`. Action verb `Improve`. The stated intent is
-to document how hardware constraints affect stream enable and disable
-requests. |
-| 1.2 | `Signed-off-by`: Sakari Ailus `<sakari.ailus@linux.intel.com>`.
-`Reviewed-by`: Jacopo Mondi `<jacopo.mondi@ideasonboard.com>`, Mirela
-Rabulea `<mirela.rabulea@nxp.com>`, Laurent Pinchart
-`<laurent.pinchart@ideasonboard.com>`. These are the complete trailers.
+| 1.1 Subject | `docs: cgroup-v2`, verb `Describe`. The commit corrects
+the description of effective CPUs for cpuset partition roots. |
+| 1.2 Tags | `Suggested-by: Ridong Chen <ridong.chen@linux.dev>` ·
+`Reviewed-by: Ridong Chen <ridong.chen@linux.dev>` · `Signed-off-by:
+Guopeng Zhang <zhangguopeng@kylinos.cn>` · `Reviewed-by: Waiman Long
+<longman@redhat.com>` · `Signed-off-by: Tejun Heo <tj@kernel.org>`.
+These are all five trailers. |
+| 1.3 Body | The old description says effective CPUs come from the
+parent and normally form a subset of `cpuset.cpus`. A valid non-root
+partition can have effective CPUs outside that request, and a remote
+partition can obtain CPUs from the top cpuset. The observable symptom is
+a control-file value the guide predicts incorrectly. The message
+identifies no affected version or runtime failure. |
+| 1.4 Hidden fix | `Describe` understates the change. The patch corrects
+a verifiably inaccurate statement about an existing userspace interface.
 |
-| 1.3 | The author says enabling one stream can start others, and
-disabling one can leave it running while another remains enabled. The
-message identifies hardware coupling as the cause. It cites no failure
-report, reproducer, or affected release. |
-| 1.4 | The documentation correction is explicit. Neither the message
-nor the diff contains a hidden runtime fix. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | `include/media/v4l2-subdev.h` is the only changed file, with **8
-additions and 0 deletions**. Both hunks are inside the kernel-doc for
-`struct v4l2_subdev_pad_ops`. No function body or declaration changes. |
-| 2.2 | The enable hunk adds five lines explaining that the driver can
-start additional streams and defining a *stream group*. The disable hunk
-adds three lines explaining that physical streaming can continue until
-the last group member is disabled. Previously, both entries described
-only the requested mask. |
-| 2.3 | The defect is an incomplete driver-facing contract. The mask
-identifies the caller’s requested streams. It does not guarantee
-independent hardware control of each stream. |
-| 2.4 | Both paragraphs match a local implementation and render under
-the intended callbacks. The disable paragraph has a minor grammatical
-error, “the requested stream are,” but its meaning is clear from the
-commit body and review. Runtime regression risk is negligible. |
+| 2.1 Inventory | One hunk in `Documentation/admin-guide/cgroup-v2.rst`,
+**49 insertions and 10 deletions**. It changes one control-file entry
+and no functions. |
+| 2.2 Before and after | The old entry applies the parent/subset rule
+generally. The replacement explains parent inheritance for members and
+invalid roots, then gives the separate calculation for valid non-root
+partitions. Two diagrams demonstrate the results. |
+| 2.3 Mechanism | For a valid non-root partition, the controller filters
+its effective exclusive allocation to active CPUs and removes CPUs
+assigned to valid child partitions. In the example, `cpuset.cpus=0-3`,
+the exclusive allocation is `2-5`, CPU 5 is offline, and no child has an
+allocation. The effective result is `2-4`. **CPU 4 is the concrete
+counterexample to the old subset rule.** |
+| 2.4 Quality | The wording matches the local mask calculations.
+Docutils parsed both diagrams, and independent set-arithmetic checks
+passed for all four illustrated outcomes. The patch changes only prose
+and examples, so its regression risk is confined to documentation
+accuracy. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the original callback descriptions to
-`d0749adb3070`. Ancestry checks place them first in v6.3. Commit
-`646aed96d510` later added the single-stream mask guidance. |
-| 3.2 | There is no `Fixes:` target to follow. The original callback
-commit and the later documentation update are both ancestors of local
-`HEAD`. |
-| 3.3 | The related header changes include `646aed96d510` on single-
-stream drivers and `fd0e579bc62c` on the mask passed to the public
-helpers. Neither covers grouped hardware. |
-| 3.4 | Sakari Ailus is listed as a V4L2 camera sensor and Media
-Controller Framework maintainer. His local path-limited history includes
-the earlier callback documentation and subdevice routing work. |
-| 3.5 | The candidate uses only callbacks and documentation context
-already present. Its neighboring sensor and client-capability patches
-are unnecessary for this backport. |
+| 3.1 Blame and introduction | Blame attributes the old paragraph to
+`4ec22e9c5a90e`, first present in the v5.0 release cycle. The wording
+predates the behavior that made it misleading. Remote partitions arrived
+with `181c8e091aae1` in the v6.7 cycle. The decisive change for the
+subset claim was `737bb142a00d5`, which made `cpuset.cpus.exclusive`
+independent of `cpuset.cpus` in the v6.11 cycle. All three are ancestors
+of local `HEAD`. |
+| 3.2 `Fixes` target | The commit has no `Fixes` trailer. Blame, the
+feature commits, and release-tag ancestry establish the relevant history
+independently. |
+| 3.3 Related changes | The preceding upstream commit, `7abedcd2ab797`,
+documents boot-isolated CPUs in `cpuset.cpus.isolated`. The local guide
+also includes `8c6412fecad0c`, concerning a child root under an isolated
+parent. Neither supplies text or behavior required by this hunk. |
+| 3.4 Author | Guopeng Zhang is a recurring cpuset contributor. Path-
+limited history includes the boot-isolation implementation
+`6c37d7e074a4b`, its selftest `87d347a8c8545`, and `024e82e1d39e2` in
+`update_prstate()`. `MAINTAINERS` identifies Waiman Long as cpuset
+maintainer and Ridong Chen as reviewer. |
+| 3.5 Prerequisites | The exclusive-mask interfaces, remote partitions,
+and independent exclusive CPU selection are present locally. The commit
+was submitted as patch 2/2 and applies independently of patch 1/2. |
 
 ### Phase 4 — Mailing-list review
 
 | Step | Record: |
 |---|---|
-| 4.1 | The metadata-preparation series ran from its initial posting
-through v8. In v4, Laurent Pinchart identified a contradiction about
-when a group stops. In v5, he explained that the wording could make
-callers think *they* had to request extra streams. Ailus adopted his
-wording in v6, and Pinchart reviewed it. The latest submission found,
-v8, has the same Git patch ID as the candidate. [v4
-discussion](https://lore.kernel.org/linux-
-media/20260416154914.GA1823068@killaraus.ideasonboard.com/) · [v5
-discussion](https://lore.kernel.org/linux-
-media/20260608092916.GC772117@killaraus.ideasonboard.com/) · [v6
-review](https://lore.kernel.org/linux-
-media/20260720063404.GC2208631@killaraus.ideasonboard.com/) |
-| 4.2 | The v8 email went to `linux-media` and copied all three credited
-reviewers, along with Hans Verkuil and other media developers. The
-review trailers establish who reviewed it independently of the recipient
-list. [v8 submission](https://lore.kernel.org/linux-
-media/20260914114145.574791-7-sakari.ailus@linux.intel.com/) |
-| 4.3 | The commit has no `Reported-by:` or bug-report link. The review
-documents an actual ambiguity encountered by a reader. A field failure
-and affected-user count remain unverified. |
-| 4.4 | This was patch 6 of 13 in v8 of *Metadata series preparation*.
-Jacopo Mondi had already suggested that the documentation could proceed
-independently. [v8 series](https://patchwork.linuxtv.org/project/linux-
-media/list/?series=30358) · [Mondi’s
-review](https://lore.kernel.org/linux-
-media/6cptynkjq6zujvzmgbl5lwphodd2opgnvrac4ql27ayw6y5x7r@6ddxkpcsahks/)
-|
-| 4.5 | Stable-archive searches for the subject and for `stream group`
-with `disable_streams` returned no matches on the accessible mirror. I
-found no stable-specific nomination, objection, or exclusion in the
-material reviewed. |
+| 4.1 Discussion and revisions | `b4 dig` matched the committed diff by
+patch ID to **v3 2/2**. In v1, Ridong Chen requested separate diagrams
+for valid roots and member/invalid roots. In v2, he requested an offline
+CPU to distinguish the two effective masks and offered his review tag.
+V3 incorporated both requests. Waiman Long reviewed the series. The
+retrieved discussions contained no outstanding objection or stable
+nomination. [v1 review](https://lore.kernel.org/r/8ecbc327-cd54-439c-
+8493-78ceb11645bb@linux.dev/) · [v2 review](https://lore.kernel.org/r/4c
+5c4ec8-ef44-47d7-99b5-355b5ffdfcf9@linux.dev/) · [v3 patch](https://lore
+.kernel.org/r/20260922092034.68840-3-guopeng.zhang@linux.dev/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Long, Chen, cgroup
+maintainers Tejun Heo, Johannes Weiner and Michal Koutný, Jonathan
+Corbet, and the cgroups, linux-doc and linux-kernel lists were included.
+Long’s series review is explicit. [Maintainer review](https://lore.kerne
+l.org/r/9fadb6a1-df92-4c8f-96f3-f5fdf43e68d4@redhat.com/) |
+| 4.3 Bug report | No `Reported-by` or `Link` trailer identifies a
+separate incident. Review establishes the documentation discrepancy. The
+number of affected users is unverified. |
+| 4.4 Series | Patch 1 describes `cpuset.cpus.isolated`. Patch 2
+describes `cpuset.cpus.effective`. The cover letter identifies them as
+separate corrections, and the local apply check confirms their
+independence. [Series cover letter](https://lore.kernel.org/r/2026092209
+2034.68840-1-guopeng.zhang@linux.dev/) |
+| 4.5 Stable discussion | Stable-list archive searches for the exact
+subject and related `cpuset.cpus.effective` documentation subjects
+returned no matches. This is a search result, not evidence of a
+maintainer decision. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | No functions are modified. The documented callback members are
-`enable_streams` and `disable_streams`. |
-| 5.2 | `v4l2_subdev_enable_streams()` and
-`v4l2_subdev_disable_streams()` dispatch the respective pad operations.
-The TI J721E capture driver calls these helpers during queue start and
-stop. [V4L2 dispatch](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-subdev.c:2372) · [TI capture
-callbacks](/home/sasha/linux-
-cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:962) |
-| 5.3 | For stream-aware devices, the core validates the requested mask,
-passes it to the driver, and updates the corresponding logical stream
-flags after success. Cadence separately tracks active requests and
-issues start and stop commands to its controller outputs. [Core mask
-accounting](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-subdev.c:2285) · [Cadence enable and
-disable callbacks](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:492) |
-| 5.4 | A concrete userspace path is `VIDIOC_STREAMON` or
-`VIDIOC_STREAMOFF` through videobuf2, the TI queue callback, and the
-subdevice helper to the pad operation. The TI wrapper also forwards the
-translated mask to its upstream subdevice. [TI ioctl
-registration](/home/sasha/linux-
-cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:420) ·
-[Upstream forwarding](/home/sasha/linux-
-cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:1192) |
-| 5.5 | Cadence explicitly documents the inability to control its
-outputs independently. Its start and stop routines loop over
-`max_streams`, and the disable callback invokes the stop routine when
-the request count reaches zero. This directly corroborates both
-paragraphs. [Start loop](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:394) · [Stop
-loop](/home/sasha/linux-cve/drivers/media/platform/cadence/cdns-
-csi2rx.c:421) · [Last-request check](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:559) |
+| 5.1 Functions | No function changes. The relevant local
+implementations are `compute_effective_cpumask()`,
+`compute_partition_effective_cpumask()`, `compute_excpus()`,
+`remote_partition_enable()`, and `cpuset_common_seq_show()`. |
+| 5.2 Callers | `update_cpumasks_hier()` selects the partition or
+ordinary calculation according to partition validity and remote state.
+`cpuset_hotplug_update_tasks()` also uses these helpers. The
+`cpus.effective` file registers `cpuset_common_seq_show()` as its read
+handler. |
+| 5.3 Callees | The ordinary calculation intersects the request with the
+parent’s effective mask and copies the parent mask if that intersection
+is empty on v2. The partition calculation calls `compute_excpus()`,
+intersects with `cpu_active_mask`, then subtracts each still-valid child
+partition’s `effective_xcpus`. Remote enablement calls
+`partition_xcpus_add()` with a null parent argument, which selects
+`top_cpuset`. |
+| 5.4 Reachability | A cpuset configuration write reaches
+`cpuset_write_resmask()`, a mask update, and hierarchy recomputation.
+Reading `cpuset.cpus.effective` prints the resulting
+`cs->effective_cpus`. The discrepancy is directly visible through the
+documented file. |
+| 5.5 Similar cases | The local partition selftest contains expected
+masks for a remote partition using CPUs `2-3` while its immediate parent
+has effective CPU `4`, and for a member inheriting its parent’s CPUs
+after its request is cleared. These expectations corroborate both sides
+of the distinction. [Mask calculation](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:2203) · [Read handler](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:3607) · [Selftest cases](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_cpuset_prs.sh:266) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-header contains the callback text originating in v6.3 and omits both
-group paragraphs. The Cadence pad callbacks are present in this
-checkout. |
-| 6.2 | The local header blob is `d256b7ec8f848`, exactly the
-candidate’s preimage. `git apply --check --verbose` succeeded. No
-adjustment is needed. |
-| 6.3 | The related local documentation explains single-stream masks and
-ordinary transmitter stopping. The header and driver-documentation
-searches found no equivalent group qualification. [Transmitter
-documentation](/home/sasha/linux-cve/Documentation/driver-api/media/tx-
-rx.rst:59) |
+| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The Makefile agrees. The misleading paragraph is
+present verbatim, alongside the implementation that contradicts it.
+[Local guide](/home/sasha/linux-cve/Documentation/admin-
+guide/cgroup-v2.rst:2539) |
+| 6.2 Backport difficulty | **Clean apply.** Both `git apply --check
+--verbose` against the working tree and `git apply --cached --check
+--verbose` against the index accepted the upstream diff. No adjustment
+is required. |
+| 6.3 Equivalent fixes | Local commits `641635cbb850e` and
+`bc6f75f16ceb8` address mask recomputation and partition validity.
+Inspection of the current guide confirms that the inaccurate paragraph
+remains. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **IMPORTANT** — the V4L2 media subdevice interface serves
-capture and bridge drivers. The specific documentation issue concerns
-devices with coupled streams. |
-| 7.2 | The local V4L2 core is active. Its 20 most recent path-limited
-commits include format, validation, and control fixes through November
-10, 2026. |
+| 7.1 Subsystem | **IMPORTANT** — the cgroup v2 cpuset controller’s
+administration guide. The affected interface reports CPU availability
+for cpuset-enabled cgroups. |
+| 7.2 Activity | The last 20 non-merge changes under `kernel/cgroup/`
+include work on effective CPU calculation, partition validity, and
+remote partition updates. The local implementation was therefore checked
+directly, including those changes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The direct beneficiaries are media driver authors and
-maintainers using this stable tree. The hardware behavior is device-
-specific, with `CONFIG_VIDEO_CADENCE_CSI2RX` providing a verified
-example. |
-| 8.2 | The distinction matters when starting part of a group or
-disabling one member while another remains requested. Capture
-applications with access to the device can exercise the streaming path.
-Trigger frequency and unprivileged device access were not measured. |
-| 8.3 | **LOW** severity. The verified failure is ambiguity about who
-starts additional streams and when physical stopping occurs. The
-evidence establishes no crash, corruption, or security incident. |
-| 8.4 | The benefit is accurate guidance for hardware already supported
-by v7.3.6. The cost is eight comment lines with negligible runtime risk.
-That trade-off favors inclusion under the requested documentation-fix
-exception. |
+| 8.1 Population | Administrators and readers interpreting cgroup v2
+cpuset partitions on `CONFIG_CPUSETS` systems. |
+| 8.2 Trigger | The subset error becomes visible when a valid partition
+has an active exclusive CPU outside `cpuset.cpus`. The parent-source
+error is visible with a remote partition. Observing either requires read
+access to the file. Remote partition creation checks `CAP_SYS_ADMIN`.
+Neither discrepancy depends on a race. Frequency in deployed systems is
+unverified. |
+| 8.3 Severity | **LOW.** The guide can lead a reader to misinterpret a
+correct CPU assignment. The identified defect is in the description. No
+crash, corruption, or scheduling failure was reported for this patch. |
+| 8.4 Risk and benefit | The benefit is specific and demonstrable: the
+corrected rule predicts the CPU list an administrator actually reads.
+Backport risk is very low because the patch changes one guide entry,
+applies cleanly, and has subsystem review. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes the local Cadence
-implementation, a reviewer’s demonstrated misreading, three independent
-reviews, an exact preimage match, and successful documentation
-generation. The limitation is low severity and no verified field
-incident. Actual hardware testing and the number of affected users
-remain unverified.
+**9.1 Record:** Evidence for backporting includes a concrete
+counterexample in the local implementation, reviewed wording, verified
+examples, and clean standalone application. The limiting factor is low
+severity. Deployment frequency and the number of readers affected remain
+unknown.
 
 **9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Local code corroborates both
-behaviors. Kernel-doc rendered both paragraphs with warnings treated as
-errors. |
-| Fixes a real bug affecting users | PASS | The existing driver-facing
-documentation omits behavior present in this tree. Review shows why the
-distinction matters to readers. |
-| Fixes an important runtime issue | FAIL | The established impact is
-documentation accuracy. |
-| Small and contained | PASS | Eight insertions in one comment block. |
-| No new feature or API | PASS | Both callback declarations and all
-executable code are unchanged. |
-| Applies to the local tree | PASS | Exact input blob and successful
-apply check. |
+| Obviously correct and tested | PASS | Checked both calculation paths,
+validated all example outcomes, and parsed both diagrams with Docutils.
+|
+| Fixes a real user-facing bug | PASS | The current guide predicts the
+wrong relationship between two readable CPU masks. |
+| Important runtime failure | FAIL | The demonstrated impact is
+incorrect administration guidance, with low severity. |
+| Small and contained | PASS | One hunk in one guide entry, `+49/−10`,
+including both diagrams. |
+| No new feature or API | PASS | The patch documents existing control
+files and changes no executable code. |
+| Applies to the local tree | PASS | Both working-tree and index dry
+runs succeeded. |
 
-**9.3 Record:** The applicable exception is a documentation fix. It
-corrects the meaning of an existing driver interface for hardware
-present in the target tree.
+**9.3 Record:** The requested documentation-fix exception applies. This
+corrects the meaning of a userspace-visible value and has a concrete
+benefit beyond editorial cleanup. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10)
 
-**9.4 Record:** The concrete local example establishes a stable-tree
-benefit sufficient to justify this low-risk correction.
+**9.4 Record:** The technical evidence supports taking this commit alone
+for v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by subject with a header-scoped Git search.
-Read the complete message and trailers with `git show`. The matching
-project directory had no `memory/` index. |
-| 2 | Inspected the full patch, blob IDs, and `--numstat`. Confirmed two
-comment hunks, eight insertions, and zero deletions. |
-| 3 | Ran line-limited blame, release-boundary ancestry checks, path-
-limited header and author histories, and related-subject searches. Read
-the two earlier documentation diffs and checked `MAINTAINERS`. |
-| 4 | `b4 dig` and its separate revision and recipient queries received
-server errors. Direct lore access returned HTTP 403. Recovered the
-submissions, headers, and reviews from Linux Media Patchwork and a lore
-mirror. Some archive endpoints timed out or returned HTTP 503. The v8
-raw email and Patchwork diff independently produced the candidate’s
-patch ID, `f368b365e7476a487d1d2825005d76d4ee2d72df`. Both stable-mirror
-searches returned no results. [Archived v8 email](https://lore-
-kernel.gnuweeb.org/linux-
-media/20260914114145.574791-7-sakari.ailus@linux.intel.com/) |
-| 5 | With semcode unavailable, searched call sites and read the V4L2
-ioctl dispatch, videobuf2 queue paths, TI forwarding, and Cadence
-callback bodies and register loops. |
-| 6 | Verified the tag, Makefile version, local header blob, related
-history, and clean apply. Ran `scripts/kernel-doc -Werror` on the
-original and candidate headers. Both exited successfully, and only the
-candidate output included both new paragraphs. |
-| 7 | Checked subsystem ownership with `MAINTAINERS` and
-`get_maintainer.pl`. Inspected the latest 20 local V4L2-core commits. |
-| 8 | Checked the Cadence and TI Kconfig entries and first-start/last-
-stop conditions. Hardware testing, field incidence, and device-node
-permissions were unverified and did not drive the decision. |
-| 9 | Compared the results with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) and the requested documentation exception. The checkout
-remained unmodified. |
+- **Phase 1** — Located the commit by a path-limited subject search on
+  `origin/master`. `git log` and `git show` confirmed its identity,
+  author, body, and five trailers.
+- **Phase 2** — Compared the supplied preimage and postimage blobs, raw
+  diff, and numstat. Confirmed one documentation hunk and its line
+  counts. Docutils parsed the changed subsection into two literal
+  diagrams. Four independent set-arithmetic checks passed.
+- **Phase 3** — Blamed the paragraph at both the candidate’s parent and
+  local `HEAD`. Read the feature commits and checked ancestry against
+  `HEAD` and bounding release tags. Path-limited file, author, and
+  function-name histories identified the companion patch and related
+  implementation changes. Checked reviewer roles in
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:6674).
+- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`, retrieved all three
+  revision threads with `b4 mbox`, and read the reviewer replies and
+  cover letters. Direct web access to lore failed, including HTTP 403
+  responses. The b4 archive supplied the messages and stable-list search
+  results. Initial temporary-file and b4 API attempts failed and were
+  superseded by successful in-memory retrieval.
+- **Phase 5** — No semcode tools were available. Source searches traced
+  cgroup file registration, write handlers, hierarchy and hotplug
+  calculations, remote allocation, and the read handler. Inspected the
+  matching selftest expectations.
+- **Phase 6** — Verified the checkout with `git describe`, `git rev-
+  parse`, and the Makefile. Confirmed the examined guide and
+  implementation matched `HEAD`. Checked the current paragraph, related
+  local commits, and both clean-apply results.
+- **Phase 7** — Read the cgroup and cpuset maintainer entries and the
+  last 20 non-merge subsystem commits.
+- **Phase 8** — Checked the Kconfig entry, remote enablement privilege
+  check, control-file read path, and patch scope. **Unverified:**
+  deployment frequency and affected-user count. No live partition or
+  CPU-hotplug selftest was run.
+- **Phase 9** — Compared the verified results with the checkout’s stable
+  rules and the requested documentation exception. Sandbox mount
+  failures interrupted several initial reads. The substantive checks
+  reported above completed on retry.
 
 **YES**
 
- include/media/v4l2-subdev.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ Documentation/admin-guide/cgroup-v2.rst | 59 ++++++++++++++++++++-----
+ 1 file changed, 49 insertions(+), 10 deletions(-)
 
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index d256b7ec8f848..d9dca6905b333 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -814,6 +814,11 @@ struct v4l2_subdev_state {
-  *	V4L2_SUBDEV_CAP_STREAMS sub-device capability flag can ignore the mask
-  *	argument.
-  *
-+ *	Due to device constraints, starting the requested streams may result in
-+ *	additional streams also being started by the driver. Streams that are
-+ *	started and stopped together due to the nature of the hardware are
-+ *	called a stream group.
-+ *
-  * @disable_streams: Disable the streams defined in streams_mask on the given
-  *	source pad. Subdevs that implement this operation must use the active
-  *	state management provided by the subdev core (enabled through a call to
-@@ -823,6 +828,9 @@ struct v4l2_subdev_state {
-  *	Drivers that support only a single stream without setting the
-  *	V4L2_SUBDEV_CAP_STREAMS sub-device capability flag can ignore the mask
-  *	argument.
-+ *
-+ *	When the requested stream are part of a stream group, they will be
-+ *	stopped once all streams in the group are stopped.
-  */
- struct v4l2_subdev_pad_ops {
- 	int (*enum_mbus_code)(struct v4l2_subdev *sd,
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 4afca41193adc..2c445829e24d2 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2536,16 +2536,55 @@ Cpuset Interface Files
+ 	A read-only multiple values file which exists on all
+ 	cpuset-enabled cgroups.
+ 
+-	It lists the onlined CPUs that are actually granted to this
+-	cgroup by its parent.  These CPUs are allowed to be used by
+-	tasks within the current cgroup.
+-
+-	If "cpuset.cpus" is empty, the "cpuset.cpus.effective" file shows
+-	all the CPUs from the parent cgroup that can be available to
+-	be used by this cgroup.  Otherwise, it should be a subset of
+-	"cpuset.cpus" unless none of the CPUs listed in "cpuset.cpus"
+-	can be granted.  In this case, it will be treated just like an
+-	empty "cpuset.cpus".
++	It lists the active CPUs available to tasks in this cgroup.
++
++	For a cgroup that is not a valid partition root, an empty
++	"cpuset.cpus" makes "cpuset.cpus.effective" show all CPUs
++	available from the parent cgroup. Otherwise, it is a subset
++	of "cpuset.cpus" unless none of the requested CPUs can be
++	granted. In that case, it is treated like an empty
++	"cpuset.cpus".
++
++	For example::
++
++	  P (cpuset.cpus.effective=0-3)
++	  |
++	  +-- C0 (member):       cpuset.cpus=1-2
++	  |                      cpuset.cpus.effective=1-2
++	  +-- C1 (invalid root): cpuset.cpus=4-5
++	  |                      cpuset.cpus.effective=0-3
++	  \-- C2 (member):       cpuset.cpus=<empty>
++	                         cpuset.cpus.effective=0-3
++
++	C0 gets CPUs 1-2 because they are available from P.
++	None of C1's requested CPUs 4-5 are available from P, so C1 uses P's
++	effective CPUs 0-3 instead.
++	C2 has an empty "cpuset.cpus" and therefore also uses P's effective
++	CPUs 0-3.
++
++	For a valid non-root partition root, "cpuset.cpus.effective" contains
++	the active CPUs from "cpuset.cpus.exclusive.effective" except
++	those granted to valid child partition roots. If
++	"cpuset.cpus.exclusive" is set to a value different from
++	"cpuset.cpus", the effective CPUs need not be a subset of
++	"cpuset.cpus".
++
++	For example, if CPUs 2-5 are allocated to P for exclusive use,
++	CPUs 2-4 are active, CPU 5 is offline, and none of CPUs 2-5 are
++	assigned to a valid child partition root::
++
++	  top (root)
++	  |
++	  \-- P (valid partition root)
++	      cpuset.cpus=0-3
++	      cpuset.cpus.exclusive=2-5
++	      cpuset.cpus.exclusive.effective=2-5
++	      cpuset.cpus.effective=2-4
++
++	P has 2-5 in "cpuset.cpus.exclusive.effective", including the
++	offline CPU 5. CPU 5 is excluded from "cpuset.cpus.effective",
++	leaving 2-4. The result also shows that "cpuset.cpus.effective"
++	need not be a subset of "cpuset.cpus", which is 0-3.
+ 
+ 	Its value will be affected by CPU hotplug events.
+ 
 -- 
 2.53.0
 
