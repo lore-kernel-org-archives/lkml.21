@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873813;
-	b=voVNNi+bKdg664YfsM5m7d01QDiR6VlU4vXvsVmnhdSnzrHyWuBuTCTbi1LtCJDr7+EV
-	 s7iTgDIvsd5byUNB8bDVSiZz0k7G3WRcc9icZFLnheFEfIPLDYKQ6c1h6CnOYX/6jh+mc
-	 T3EHLQN4aK8X1w5AwM/tR9ntKhl9DMsTx5j3NMghRyWyOI1TIeDc5Re3QCdUJSwoE7eRq
-	 P9pKe64wMqFg38nguksRUt8vyBZx0pCHppm71B3am/j/cDLte9XE4+XEOxIG66yIu3fq0
-	 BAzfQ1NK30NhnH7iS1KDDAyFeI2i2zp+jun81ILlTXDz58Gq5ehp8nARB7mZvSZ2OLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873813;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=kofXpb5ROsjVNLYkFsVvAgC7NC8H1nQ2hfiJ9Q1vwCQ=;
-	b=EO31zMniUQc6pM6DxeWgVqfXXegRFr5SuNEdGTQqvNp1zPN4DTu+Nz5uWvP0fZQPVc0I
-	 WPjTB6fbDhPcb5/QQYmdBWAoHvEKaCD5ptGdDPJj6Q285x6wPvirqrF0AjolAKtFopbER
-	 tE9pKAG6kzq85XrEP5ArxFUywxFITZBRuDO47Hvd4gaXYwwORw2a/IOhEdf0cFnHsDu0+
-	 uN3xnqq2bt18LKqobemPpEjBVU3mpJ9qx4LytNsJcgig53yTm/01tDXX1cHuVkwcMn9zb
-	 EVfpMa10E1bglhKui1lgzNKZ4TZuvvrWaoR3RsbcTJeoPN1/gnbqOnqnSkljc425Tcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3vVSwNk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797873817;
+	b=aX57dSSeb4CIxdhgy41GRnPrXVYVeT4f64wtpcUaDejXMAT8g0tbGfKVYR9QeGhShWUE
+	 tzsZCVi8ioRTkFZOI6c/nb70CVlZl/Bo93cj0CKiUiHsLzuj3I2GnYQlVDUb/o0itgIwO
+	 wuY8jNb0SNpmxUj9HO1oKlqVUAug4yqDVDKwtirA/v+rYxdp6cEejGXEx8MxfMwIsaHi4
+	 6aBhFdZBNHqZdZxkM884YUBKxdrYoxdje1gn58VfBTVglGAsjrwLhJ6i2sytUWCD4GFEK
+	 VJRjacwMXS3qbH63Vm/VYg98VBH61ARoR2I48w7fZzIm7aBxZisawXAuON3Sxu6UsMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+	b=EPjt11DhV6XUqSuJOu2g+spgzaWFJLUpDCeF6RML7NHLjE4tiyOBY80Bgc/z/EuANOei
+	 YiAWtvewnawtb9qParphL//ogsgOhmn6fois8ZAB3GV3gNJzdSBWXhNyGNgujbnsWWmvT
+	 2vEdSYjDE68Q4ujrGVIrQTGHBTIwfl957WxMblA/lBwvjzltvLRGx+3yM/q+NUDKUW1W2
+	 /gH8tbbxGwY3nXklld6WqLM+Oa9mbkVFOh86q0E1tYaBeyouYRw43pVeYneZfGj6QgSSI
+	 UdSoDlV3vigEQAGrtbZaG4AGRgLvKPZLafSo9ggBP6NNA90rOxuY30suqnymtQxQG5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188E960BAC27;
-	Mon, 21 Dec 2026 17:23:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F1A60BBC1B
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F1A60BBC1B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3vVSwNk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0E41F000E4;
-	Mon, 21 Dec 2026 17:23:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873812;
-	bh=kofXpb5ROsjVNLYkFsVvAgC7NC8H1nQ2hfiJ9Q1vwCQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J3vVSwNkXvVnOU9n3D32ZXARGiiTfpeiUecJOk68GACoUqkZxV+KBeHccZ3KvvlsR
-	 sDoKjE4Oy21twPCogpAeLEogEzARVDdaBuCXG3hHj5RYAEDTtnyNsUYv0N8bs2e9dd
-	 Eg6XDy/HH+/nWBWusZ501wr1PmkE8Acu6nNjgtz/YJpwfhdlpt0FKHlTZYeRuESY9L
-	 mPLSHGWKRak+UHn7ElLqyatl/b4WEWmUtQhndFDYNgzw9Q/2TTPasgoPt1kDQU4tkX
-	 YcgwihXICe3P0QOY2qV6ZO1q86JeeCA9xcQ9tdv2gAI1DlF9FRY1AGzgVABJFpZYK9
-	 Swp8Bj/ifshaQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Luis Vieira <luisflavieira@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] libbpf: Validate ELF symbol table entry size
-Date: Mon, 21 Dec 2026 11:54:10 -0500
-Message-ID: <20261221171316.1184659-335-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so12841fa.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QQUthFdky9lwvN7n+E/wtRRV4Xky0AeuidSwRwtOvMj2D4iBbttXZ+RLlR054wUTvc
+         iJRbbx/uzOhyZK+RkHOhq9BnzMWpV6/ipk8v5/49o2HC5zzaKrJsFa1bt3Iuct58F+gC
+         3DaKmbX1NXFRTmqJvvhCD1gGVyj7Lh+LOz4kt2X4fZDzE7MR9cCfv2LhB6i/SMu3mzHj
+         ToTbRZrHRNLKJ8J88LoAA5/c9k4McLROOFejNtCg1f6zq+qG/384N/SH9NJMVqte+/T9
+         Z0K0yIVTcNXMoErt+PSbln8ReOU1QEpKk0NRDaLNrp8j3fu4l9XcRtf7NuNfBz3wrlff
+         xR3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        fh=1gFtK+7aWnnxuaT5nM0w+6/PuDGq759CoKX+NxgLo6A=;
+        b=i3GIiLxP4PHvni1w3DcK282SbAwXN6uD5azwX7onZvb41fnjYDwHxXt8gaWX/MNM7s
+         DtQZskLLkomEpGWibsAa2jUMTq7zGHYXqwOiQa64K/aJufIEBkib6XGZ2n0Q1jeqf0Ww
+         n/IkSK8o2AUwISeyAsWmrOrsNgyAY3GrNYqEA7Ch0qs7sqvZQrhmek84hmBtUoYI7hhW
+         +pEqbNw8FBWznQqGa2CkRmygHsbcHcbyJfi3rC6/XR5FVBohpZ4ATtR7EpDWn2/zy2Lr
+         NJptf8gpKsM11ewmECpqtAMCA98huhwleBuTmaypmw9dai9ZEbdE63s28JZKczUlggGn
+         f79w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
+         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
+         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
+         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
+         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
+         EBEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        b=0RvqMe8sh2x2m83RnWjTgu1sIqRQiUPhnJs6EG+DY9YYeKOmj5/1JywfEa6++GO8H8
+         5a15HWQsb5F3VFYJTF5Z8E6ZtJ8gpLWJ8aXHcwYYlAUtVN+SUstQ6CLTIWuhP9R+0f2F
+         sDPd90m6YztWi2rcaeAc9riQ61QWQDSnu2cjlJJSvAIZQa1TxNE01InpIBPGyEnWh9QQ
+         bebykzpLTzXftK2LNGY1cARZBFI1WXBPYIScV9IjZy3BErfskCmZG3lxEzx05cKd64vO
+         sBZnlViZH+c5pSI3Csrhss96mrHUs0Sz1A5glbh+lZ1GcA1qO10kbniw5PO4DPao2Zp5
+         Yayw==
+X-Forwarded-Encrypted: i=1; AL+hErEQQieUlzAkDUhS4DsE8E52XNQtVo2YjprhVbjQMpx6j1HCKTfVStOfN5Bed4yU5b8PG0FkI8SQNdU6+SU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGp87A23PA3xUOorr1qwQ5iuX0gqtSannhF1bLeSV6XYagHwzNW
+	aQSorQnmEzBa7nHQ0dnwjJPbsDEEQlANUejBcerZpoh8LGgDDyp1lSmmlx1hOiqd7swUPUXdPkF
+	CIer1AMKMJD4g81+yR/bjijMer5c7jEX1uH/fOHDi
+X-Gm-Gg: AZFdTZfw82tAtM3vScUs2UNl25dgqyxBGxzqBOSUvpmqrieqeRz11TiR2s617W2C6WG
+	4/ERYKwKwJ3CzruooHFZ5wIb/mnoXjFibSX8sg1E0rzz5+PKIUZdFiUydbyRABRRMjLdpDkTPeg
+	4U76c50sNsnyXDBk5C2NHwfBlMUG6iUEUm8sYNuUAx4S7Rxk+Xbgxaj2HoZJx2aiUagUxPYXoFA
+	9eq2jLXwvtIVOw6VnAHkKx97gRgwFewmgrmTMwdZMHfXzMbdInmEOs9sSUPpD140E6YknwaLo7m
+	dh2KDdboyrBciROPO6zkUhsXv16D/2jxJdGoheWEHAIqP31rfIUiRIiBppyYwMnRuxXdFplOy3P
+	Q8ToxkguLFljyuklV+xuhj8O14mIYXVBRSPC2gSqK2GMZ67RtmppqX1M=
+X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
+ 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
+ 09:23:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,294 +104,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+ <ayiJ2TSMqSwcV6EK@hallyn.com>
+In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Mon, 21 Dec 2026 09:23:22 -0800
+X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
+Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
+	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Luis Vieira <luisflavieira@gmail.com>
+On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
+wrote:
+>
+> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
+ote:
+> > >
+> > > I think you're right about the hooks. NNP needs them because an LSM p=
+olicy
+> > > may rely on it, but nobody can rely on a new flag that's documented t=
+o
+> > > go away with the next user namespace.
+> > >
+> > > I'd want two things from it:
+> > >
+> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> > >   would keep reporting only NNP.
+> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
+k,
+> > >   and io_uring.
+> >
+> > I think this latter one may almost completely defeat the purpose.
+> >
+> > I thought about all this yesterday and overnight, and here's a sort of
+> > philosophical answer in the form of a counterfactual scenario:
+> >
+> > Suppose we we back in time (or had enormous staffing or, um, enormous
+> > LLM resources) and we designed a spiritually Linux-like system from
+> > scratch.  And we wanted to get the security model right, remembering
+> > all the lessons from the last few decades.  I bet we would settle on
+> > something where exec (or spawn) just starts a process and does nothing
+> > that that a process couldn't do itself.  The evolution of a task's
+>
+> I haven't read this thread in enough detail, but felt I should point out
+> that this idea flies in the face of "type enforcement" in systems like
+> selinux, a well thought out and studied system where the new execution
+> domain very much is dependant on what is being executed.  Exec is in
+> fact the main place where auto transitions happen.
+>
+> Can you be a bit more precise about what you do propose as the
+> credential or privilege switching mechanism?  It sounds like you are
+> suggesting that new privilege only comes in a VM or a container?  So
+> once init launches something, it can never change privilege again?
 
-[ Upstream commit 6892723c5eb612c37ad57f50efec54406569a9f1 ]
+No, that's not what I'm trying to say.
 
-elf_sym_iter_new() calculates the number of symbols by dividing the
-symbol table data size by sh_entsize. A malformed ELF file with a zero
-sh_entsize causes a division by zero.
+In my idealized model, processes/tasks would have a tree (just like in
+most OSes including Linux).  But there would be two rules that Linux
+does not have:
 
-Reject symbol table sections with a zero entry size before calculating
-the number of symbols.
+1. The ordinary spawn API never grants privilege: if task A directly
+spawns task B, then task B cannot do anything that task A could not
+have done.
 
-Signed-off-by: Luis Vieira <luisflavieira@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260916-libbpf-elf-entsize-fix-v1-1-cf181da33eab@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+2. The ordinary spawn API grants complete control over the child: if
+task A directly spawns task B, then task A may fully control task B.
 
-LLM Generated explanations, may be completely bogus:
+and there would be a couple features that Linux makes somewhat
+awkward.  First, there would be real capability passing.  Second, the
+process tree would be less entangled with terminals and such -- it
+should be completely non-awkward for task C to ask task I to spawn D
+where D lives in C's terminal.  And third, I'm fine with having tasks
+have types, labels, etc, and even a way to attest to their labels (but
+labels need to have an appropriately transitive definition here: a
+task should not be able to arbitrarily label its children).
 
-Backport `6892723c5eb6` to the checked-out **Linux v7.3.6** tree. Its
-userspace libbpf still divides by an unchecked ELF symbol-table entry
-size. The one-line fix applies cleanly. In a build of the patched tree,
-all three affected lookup paths resolved a valid symbol correctly and
-returned `-EINVAL` when given a zero entry size.
+In this model, no_new_privs is basically implicit.
 
-## Phase 1 — Commit message
+But I think that TE works even better than it does in Linux.  It just
+feels a little different.  Let's suppose that we want to use TE to
+make some rules: let's make it so that /home/user/.ssh can only be
+accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+tricky.
 
-- **1.1 Record:** Subsystem `libbpf`. Action `Validate`. The stated
-  intent is to reject a zero symbol-table entry size before calculating
-  the symbol count.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Luis Vieira
-  <luisflavieira@gmail.com>`, `Signed-off-by: Andrii Nakryiko
-  <andrii@kernel.org>`, and `Link:` to the original submission. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
-  or `Cc` trailers. [Original
-  submission](https://lore.kernel.org/bpf/20260916-libbpf-elf-entsize-
-  fix-v1-1-cf181da33eab@gmail.com/)
-- **1.3 Record:** The author identifies the divisor, its source in the
-  ELF section header, and the division-by-zero failure. The message
-  gives no affected version, crash trace, or field report. [Upstream com
-  mit](https://git.kernel.org/linus/6892723c5eb612c37ad57f50efec54406569
-  a9f1)
-- **1.4 Record:** This is an explicit correctness fix. The subject says
-  “Validate,” and the body identifies the arithmetic operation that
-  fails.
+In Linux, if I'm in bash and I do:
 
-## Phase 2 — Diff
+$ ssh host
 
-- **2.1 Record:** One file, one hunk, one line replaced (`+1/−1`). The
-  only modified function is `elf_sym_iter_new()` in
-  [tools/lib/bpf/elf.c](/home/sasha/linux-cve/tools/lib/bpf/elf.c:96).
-- **2.2 Record:** Previously, a successful `gelf_getshdr()` let iterator
-  initialization proceed to `elf_getdata()` and then to the division.
-  The replacement condition also returns `-EINVAL` when the header
-  reports zero entry size. It does so before reading section data.
-  [Local check and division](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:118)
-- **2.3 Record:** This is an input-validation bug with an arithmetic
-  consequence. In elfutils 0.196, `gelf_getshdr()` copies the section-
-  header field. For symbol tables, `elf_getdata()` checks the data
-  length using libelf’s own symbol size. A successful data read
-  therefore does not establish that libbpf’s divisor is nonzero.
-  [elfutils header reader](https://sourceware.org/git/?p=elfutils.git;a=
-  blob;f=libelf/gelf_getshdr.c;hb=elfutils-0.196) · [elfutils data reade
-  r](https://sourceware.org/git/?p=elfutils.git;a=blob;f=libelf/elf_getd
-  ata.c;hb=elfutils-0.196)
-- **2.4 Record:** The guard checks the exact field used in the division
-  and reuses the existing invalid-header return. It changes no
-  allocation, cleanup, locking, or public interface. The new error path
-  and the valid-input path both passed focused tests.
+then, with SELinux running, a transition rule gets evaluated
+implicitly as part of the execve() call and, if no_new_privs is not
+set, then ssh gets labeled ssh_t:user. [0]
 
-## Phase 3 — Git history
+In my hypothetical system, that doesn't work at all.  If bash is
+labeled user:user/bash, then at best ssh can get labeled
+user:user/bash/ssh, and user:user/bash/ssh can only do things that
+user:user/bash can do, which had better not include accessing
+/home/user/.ssh.
 
-- **3.1 Record:** Blame attributes the current division to
-  `3774705db171` (`libbpf: Add elf symbol iterator`), first released in
-  v6.6. Following the moved code back one step shows that `433966e3ae04`
-  introduced the same unchecked division for function-name uprobe
-  attachment, first released in v5.19. Both commits are ancestors of
-  local `HEAD`.
-- **3.2 Record:** The committed patch has no `Fixes:` trailer to follow.
-  I checked both historical commits directly. The distinction matters
-  because the iterator inherited the arithmetic from its predecessor.
-- **3.3 Record:** File history shows `7ace84c68929` added symbol-list
-  resolution, `e613d1d0f7d4` added pattern resolution, and
-  `137df1189d12` fixed a separate symbol-version issue. The candidate is
-  standalone.
-- **3.4 Record:** Luis Vieira also authored `8cca9a6bb681`, a separate
-  libbpf log-buffer validation fix. The local `MAINTAINERS` entry lists
-  signatory Andrii Nakryiko as a libbpf maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:5019)
-- **3.5 Record:** No prerequisite backport is needed. The condition uses
-  a field and error return already present in the local function. The
-  entire local `elf.c` matches the upstream patch’s input blob.
+So instead bash doesn't directly spawn ssh.  Bash observes that the
+user wants to run ssh and calls out to the user's service manager,
+which is part of the user's TCB.  So bash says:
 
-## Phase 4 — Mailing-list research
+"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+terminal.  Here's the capability to launch into my terminal."
 
-- **4.1 Record:** `b4 dig` found one posted revision, v1. It proposed a
-  separate check with a warning. Nakryiko’s reply shows his edit folding
-  the condition into the existing check and dropping the warning. The
-  resulting diff matches the commit. The three-message thread contains
-  no objection or stable nomination.
-  [Submission](https://lists.openwall.net/linux-kernel/2026/09/16/2998)
-  · [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/21/3049)
-- **4.2 Record:** Original recipients included libbpf maintainers Andrii
-  Nakryiko and Eduard Zingerman, listed reviewer Ihor Solodrai, and the
-  BPF and Linux kernel mailing lists. Nakryiko replied directly. The
-  automated reviewer suggested a `Fixes:` tag for `3774705db171`.
-  [Automated review](https://lists.openwall.net/linux-
-  kernel/2026/09/16/3078)
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  retrieved discussion contains no independent incident report or
-  affected-user count. The linked CI run was an AI code-review job
-  marked failed. It supplies no runtime test result. [CI
-  run](https://github.com/kernel-patches/bpf/actions/runs/35154126900)
-- **4.4 Record:** `b4 dig -a` identified one standalone patch. The
-  maintainer’s reply accounts for the difference between v1 and the
-  committed form.
-- **4.5 Record:** The stable-list mirror returned zero exact-subject
-  matches. Direct stable-list archive queries failed with HTTP 403/503,
-  so discussion under another subject remains unverified.
+the service manager runs its AAA code and decides that this is okay.
+It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+MAC policy grants the appopriate access.
 
-## Phase 5 — Code semantics
+sshd, in contrast, can probably get its label directly as
+systemd/service:sshd or something.
 
-- **5.1 Record:** `elf_sym_iter_new()` is the sole changed function.
-- **5.2 Record:** It has three direct callers. `elf_find_func_offset()`
-  resolves one function, `elf_resolve_syms_offsets()` resolves a list,
-  and `elf_resolve_pattern_offsets()` resolves a pattern. All three stop
-  on `-EINVAL`. [Single lookup](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:317) · [List lookup](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:440) · [Pattern lookup](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:521)
-- **5.3 Record:** The iterator reads the ELF header, finds the requested
-  section, reads its header, obtains its data, and computes the symbol
-  count. The new guard precedes both data access and division. [Iterator
-  initialization](/home/sasha/linux-cve/tools/lib/bpf/elf.c:106)
-- **5.4 Record:** `bpf_program__attach_uprobe_opts()` performs function-
-  name lookup for an ELF file or archive member before opening the probe
-  event. `bpf_program__attach_uprobe_multi()` reaches the list and
-  pattern resolvers after checking for a loaded program FD and before
-  creating the link. These are userspace call paths. [Single
-  attach](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13222) · [Multi-
-  attach](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13094)
-- **5.5 Record:** A comparable symbol-count calculation in
-  `bpf_object__collect_externs()` already checks that the entry size
-  equals `sizeof(Elf64_Sym)`. That check belongs to a separate parser
-  and does not protect the uprobe iterator. [Comparable
-  check](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4354)
+Notably, bash is free to set seccomp and io_uring task restrictions,
+but those restrictions are not inherited by ssh, because ssh is not
+actually bash's direct child.
 
-## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The unchecked division is present
-  at [elf.c line 128](/home/sasha/linux-cve/tools/lib/bpf/elf.c:128).
-- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
-  parent have the identical `elf.c` blob, `fe136d0259679`. `git apply
-  --check` passed. Applying the change to a temporary copy produced the
-  exact upstream result blob, `700c3911a0d54`.
-- **6.3 Record:** The candidate is not an ancestor of local `HEAD`. More
-  importantly, inspection of the iterator and its callers found no
-  equivalent guard. The path-limited history search also found no
-  intervening fix for this division.
+Now we run a Linux container.  Per #2 above, it's completely fine for
+a task (whatever unprivileged program decided to run the container) to
+start the container tasks under completely different rules, so long as
+the container itself can't do anything that the parent can't do.  If
+that means that no_new_privs=3D0 inside the container, that's fine --
+nothing in the container will ever gain a privilege that the parent
+didn't have unless the container convinces an outside service to grant
+a privilege.  (And the container can't even *talk to* outside services
+without permission from the manager.)
 
-## Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** for applications using libbpf’s uprobe
-  symbol resolution. The affected component is the userspace BPF library
-  shipped in the kernel source tree. [Subsystem
-  entry](/home/sasha/linux-cve/MAINTAINERS:5019)
-- **7.2 Record:** The subsystem is active. The local 20-entry libbpf
-  history includes recent fixes for BTF bounds checking, USDT
-  attachment, and log-level propagation. Blame independently establishes
-  the age of this particular division.
 
-## Phase 8 — Impact and risk
+[0] I'm pretending that ssh_t:user is the label for this particular
+user's ssh client.  I imagine that selinux can do this, possibly with
+extreme awkwardness.  I try to never write selinux policies.
 
-- **8.1 Record:** The affected population is applications using this
-  tree’s libbpf to resolve uprobe targets by name, list, or pattern. A
-  caller supplying explicit offsets bypasses these lookups. [Multi-
-  uprobe dispatch](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13171)
-- **8.2 Record:** The failure requires a selected symbol table with zero
-  entry size and a successful section-data read. The parser runs in the
-  calling process. I exercised the patched resolvers as UID 1000. Field
-  frequency and the ability to affect a separate process are unverified.
-- **8.3 Record:** **HIGH for the affected process.** Integer division by
-  zero can terminate the libbpf application during symbol resolution.
-  The evidence supports a userspace availability impact. There is no
-  evidence here of a kernel panic, privilege escalation, or data
-  corruption.
-- **8.4 Record:** Benefit is high for an application encountering this
-  input. Regression risk is very low. A single guard turns the failure
-  into an ordinary error, and each of the three lookup modes passed a
-  valid-input control.
+>
+> There's a strong push right now to use large centralized network
+> services to hand out credentials and resources (like user namespace
+> ranges) and ban setuid (or filecap) executables entirely.  I've also
+> previously submitted p9auth patches, but centralized services have
+> their downsides (for instance challenge in providing separation that
+> TE provides) and completely lose their advantage when they become
+> large, complicated, consolidated, and frequently updated.  So I'm
+> curious what you're envisioning.
 
-## Phase 9 — Stable criteria and synthesis
+Did the above answer the question?
 
-- **9.1 Record:** The evidence for backporting is the reachable
-  unchecked division, long-standing local code, maintainer-reviewed
-  change, clean application, and successful focused tests. The limiting
-  factors are the specialized input and unknown field incidence. No
-  technical dependency or local conflict surfaced.
-- **9.2 Record:** The six requested criteria give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+(FWIW, I really really dislike selinux, primarily because it does not
+work the way
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The guard checks the
-divisor. All three patched resolvers passed valid-input and mocked zero-
-size checks. |
-| Fixes a real user-visible bug | **PASS** | Userspace uprobe symbol
-resolution reaches the unchecked arithmetic. |
-| Important issue | **PASS** | A malformed target can terminate the
-application performing the lookup. |
-| Small and contained | **PASS** | One line replaced in one internal
-function. |
-| No new feature or API | **PASS** | Reuses the existing `-EINVAL` path.
-|
-| Applies to this checkout | **PASS** | Exact input-blob match, clean
-apply, and successful static libbpf build. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  correctness fix.
-- **9.4 Record:** The process-crash consequence and verified local
-  applicability justify taking the one-line change for v7.3.6.
+In any case, I'm not actually advocating that Linux fully implement my
+dream, although I think it would be nice.  But I am trying to argue
+that no_new_privs=3D1 is a bit like my dream, and this sort of
+interpretation of no_new_privs=3D1 is fully compatible with running a
+container that has no_new_privs=3D0 inside.  And Linux could spell that
+CLONE_CLEAR_NNP | CLONE_NEWUSER.
 
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a file-limited subject search. Read its
-full message and trailers with `git show`. |
-| 2 | Checked the complete diff, `--numstat`, local function body, and
-elfutils 0.196 header and data readers. Confirmed one changed condition
-and the source of the divisor. |
-| 3 | Ran line-limited blame on the iterator and predecessor, inspected
-both introducing commits, and checked release-tag and `HEAD` ancestry.
-Path-limited file, author, and function history established the related
-changes. |
-| 4 | Ran `b4 dig -c` and its separate `-a`, `-w`, and `-m` modes. Exact
-patch-ID lookup failed, but author/subject matching recovered the
-thread. A retry recovered the mbox after HTTP 503. Read all three
-messages, checked the CI run, and corroborated the discussion against
-public mirrors. The direct stable search failed, the local archive
-search timed out, and the stable mirror found no exact-subject match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-identified the three direct callers, public attach paths, error
-handling, and analogous validation. In-tree uprobe selftests also call
-the symbol-list resolver. |
-| 6 | Checked `git describe HEAD`, Makefile version fields, ancestry,
-local source, file history, input/output blob IDs, and `git apply
---check`. The checkout matches the patch input exactly. |
-| 7 | Read the libbpf `MAINTAINERS` entry and the 20 most recent path-
-limited subsystem commits. |
-| 8 | Built the patched static libbpf from a temporary copy of `HEAD`
-after correcting the build output path. As UID 1000, single, list, and
-pattern lookups resolved the same valid symbol offset. With a mocked
-zero entry size, all three returned `-EINVAL` before section-data
-access. The test exercised the patched error path. An unpatched process
-crash and production incidence were not independently measured. |
-| 9 | Compared the evidence with the checked-out stable rules, verified
-upstream ancestry, and ran `git diff --check` and `checkpatch.pl`. Both
-checks passed. |
-
-**YES**
-
- tools/lib/bpf/elf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/tools/lib/bpf/elf.c b/tools/lib/bpf/elf.c
-index fe136d0259679..700c3911a0d54 100644
---- a/tools/lib/bpf/elf.c
-+++ b/tools/lib/bpf/elf.c
-@@ -115,7 +115,7 @@ static int elf_sym_iter_new(struct elf_sym_iter *iter,
- 		return -ENOENT;
- 	}
- 
--	if (!gelf_getshdr(scn, &sh))
-+	if (!gelf_getshdr(scn, &sh) || !sh.sh_entsize)
- 		return -EINVAL;
- 
- 	iter->strtabidx = sh.sh_link;
--- 
-2.53.0
-
+--Andy
