@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873605;
-	b=32Mk2i1oPYIJ1zwejiiHXO2SJL9UjZ2ET4H1CX4ewIaGFhxXHbuPxv0dH24Ym8cd4l9O
-	 OJQJb8tQG2phnxg0nGsfWIT+UDKHki8WQcELqy48AkMIt77HEnzgNOyBCDzz/vFIyDnZn
-	 5UUHwrW6PqlOCROzH7nSjU02Hs/64kHu17ZbXGf8C3Yag76jQKGr8tvFjVgzlwYXQFlfD
-	 7qs56po9odaIRr2PB+8PFuShzOPJ6Gfn52weSsGCGvrk1oWE0u00vI9D7x+bFqji/eotJ
-	 7Brakg0PIJMfjOlATItqhca6FQzgY09ezDKF9fqhif+3Xg6KEvBQleqn1uau+kMA5tQ==
+	t=1797873595;
+	b=vfvez4HZ1aG7A+nL2f3QeAxMsaZxgckGfoZfMs7UH48u0fE12dHwbH6wDpBccsru6xRT
+	 mXJJnit25xQFSQkasmrlq0BerMXwTSKJQiicBNAajqeHBhPP5t+hofTT+2ZrV57m1XKuC
+	 tmJskcn1oAsJeu0j7cvc7YwoycO6b6EcEQdMEi4qhRHHc1bHGB2nkWuETDTg7Rh5+zwFg
+	 gCtZ2L3gaDu9gH4uV71vqPamgWMpb9VoOq0re1BbqusnXYIT4OXDXWgMSqpKI1m8zMIUv
+	 TKkHQQrkmnmBgYan7bA7DmOwWqJ735NAqDVu/OE+CPyzn0ZEk2kr8XxHz3BLrrb9nZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
-	b=OreYN/Fr0ff9tDeefJ+PTcyEXHnzSKLJMm7qNeRitL3sPqPKGv2zO65NkTpK+opa1hDV
-	 ydkME0oF1f3ZM+XViLkG1lVJQLbnoZQxu9AQag77MGHOggTt3rIuX0HUfzS5x6C9cEKgb
-	 vmCJW3tEyfK5rbUpO8kn10Yzp7l8f4rtpzvemKxq8qYFvZPRxamjny9Q2JfZiZ4ehmetN
-	 bJGL/t18CSAlzp4U+dsgLCHpX2d3Dkne+0uWw18vAhpk4zSnIedvjslwZvLwVPOLtmCMX
-	 xdTP/feU++luLRuQ0CZcHoFbYOj55ckMK+PJulG0KH9zmSrvjqN5HwwQeA1E8VK1fag==
+	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
+	b=r7xi+WzNkifAu8nRmSgZjxOTmcTKy/hcLBJIvq7z2bCFacRhPEeAM4HCga+a+S7RT8ZD
+	 FOf8y2q0R6ksoWO/d1uMoLv1HBOe+J5iDw0cJ6+ypz1vScyceK8kSQerQZBSSPjbO6bJJ
+	 AaCu3lORRhzPV5EFc6bofHft3HK6OD4aMBchPn4MpE1/tdOoG0T4oXAa/w5UWsD6im5QE
+	 H7tH+dQK7n4VfKwir8EwM0db570ST4yPj+MheiGP/PSnO0md7yt5V29nE9nhHARFDVmxL
+	 fGJXHug2XJ+yd61vzxzGYKSAV3WiE+Kd4N3M5hiWnpzVamyZRGD7cPT5cfXF9inLOaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="faJG/dmy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E449606A33D;
-	Mon, 21 Dec 2026 17:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4962606DA7C;
+	Mon, 21 Dec 2026 17:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EA51F000DE;
-	Mon, 21 Dec 2026 17:20:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faJG/dmy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD871F000D9;
+	Mon, 21 Dec 2026 17:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873604;
-	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
+	s=k20260515; t=1797873595;
+	bh=GElrI1zUj8RGUBOAs9LMjI0U9TNqgFttY1AAJYXwEc8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N03wdi6J14i0FWMcUQ22APzgsB/qScPyF6ECIOYRR1RWwEYteaD1uPsHT7LrLsNbS
-	 wh+b+DRf6NTIo/iwCH3VVIwpax8EOod63+rDLFW0GJUhDLZUPgaLka1CY9eWxf4dus
-	 nX550rKpucM0HcjhTmEZg88Ricc7IJzyB4gDzVUPoCS3j4j2GCh4FD0FtBCcjc54mm
-	 pCgha9V4McyO0mjenUqJWjnKPweoqk3l2Gksy1P1PYxQn4YEF4HMu7YbzGPHXKTx0r
-	 eQr9BJVpXrAMgViqVVj7biY1vwP7vGrlem2Yy8gDOMPAlDeP32LU1M/WWuyuscUVHL
-	 ZxQ6NDN0Vustg==
+	b=faJG/dmy0InwlK1klpFa5ZUaJCEfluCIHn0EC2yFBM5Jhnas2iQk4cQA3ifBfsj2k
+	 sHyoSFjB0b/I8wloUPbEvONMvOT0atAttry1Bugal5yQTtuIKZbA9+7llxLel/8TAO
+	 KRY0JMsBCuxH3i7ps6oQ1/S2xXD25SnaFRJbvM3P7FdSbU8BT9O5rusV1BMY+UjVZc
+	 MwVB8MH7fuYq/+ESTnGtbKEFwLW/VPEsNfnsTt3TV3iAjA2thg8320xkmhsLI++8N/
+	 mcX/2Py4sw1oV9sGJKR+d/6ZqnSUzEpzLlTGUktvlazhQ0OiogQSfQAd07TaZfFHL2
+	 VERtaKJO/2bcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+Cc: Dimitri Daskalakis <daskald@meta.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: do not clear MASTER_EN after a failed page select
-Date: Mon, 21 Dec 2026 11:52:15 -0500
-Message-ID: <20261221171316.1184659-220-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: drv-net: remove duplicate functions in hds.py
+Date: Mon, 21 Dec 2026 11:52:09 -0500
+Message-ID: <20261221171316.1184659-214-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,369 +70,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Dimitri Daskalakis <daskald@meta.com>
 
-[ Upstream commit 2fc23f832e30a7918ca3e97e03845ea2f863af45 ]
+[ Upstream commit 3661253d2253b92d30e3734aa46e5ad41df7043d ]
 
-qca8k_mdio_write() and qca8k_mdio_read() take the common exit path when
-selecting the page of QCA8K_MDIO_MASTER_CTRL fails. That path clears
-MASTER_CTRL[31:16] with a raw write to phy 0x10, reg 0x1f, which only
-addresses MASTER_CTRL while page 0 is selected. After a failed page
-select that did not reach the switch, the previous page remains selected.
-The write can then clear the upper half of an unrelated register at
-page * 0x200 + 0x3c.
+There were duplicate definitions of the enabled_set_xdp and set_xdp
+test methods. The two enabled_set_xdp copies were identical apart from
+a comment and whitespace.
 
-No MDIO master transaction has been started at that point, so there is
-nothing to clean up. Unlock and return the error directly.
+The set_xdp copies differed by a reset of the hds configuration.
+commit ee3ae27721fb ("selftests: drv-net: hds: restore hds settings")
+introduced the config reset, but this was shadowed by the copy.
 
-qca8k_set_page() also keeps the old cached page when the page write
-fails. If the write did reach the switch, a later access to the cached
-page skips the page select and reaches the wrong register. Invalidate
-the cache on failure so that the next access selects the page again.
-
-The Sashiko review of v1 identified the stray cleanup write. A userspace
-model of the driver's functions reproduces both problems by injecting
-page-select failures with and without a hardware page change; these cases
-pass after this change.
-
-The cleanup write comes from commit 759bafb8a322 ("net: dsa: qca8k: add
-support for internal phy and internal mdio"), and the stale page cache
-from commit ba5707ec58cf ("net: dsa: qca8k: handle qca8k_set_page
-errors").
-
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Link: https://patch.msgid.link/20260911224255.3675903-1-dimitri.daskalakis1@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2fc23f832e30` to the checked-out **Linux v7.3.6** tree. Both
-defects are present. A failed MDIO page selection can direct a cleanup
-write to an unrelated switch register, and the cached page can misdirect
-a later access. The upstream diff needs a small adjustment for this
-tree. I verified that the adjusted patch applies, builds for arm64 with
-`W=1`, and passes six local mock-bus checks. [Verified v7.3.6
-backport](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch)
-
-## Verification
+**Backport `3661253d2253` to the checked-out v7.3.6 tree.** The active
+`set_xdp()` can change a NIC’s TCP header/data split (HDS) setting and
+finish without restoring it. The candidate removes the duplicate
+definition that bypasses cleanup. It applies without adjustment. In a
+model using the local `ice` driver’s HDS semantics, the current test
+left HDS disabled after starting with it enabled. The patched test
+restored it after both XDP success and simulated failure. [Local
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:213) · [Driver
+semantics](/home/sasha/linux-
+cve/drivers/net/ethernet/intel/ice/ice_ethtool.c:3224)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `git show` identified `net: dsa: qca8k` as the subsystem
-and “do not clear” as the action. The intent is to skip MDIO master
-cleanup when page selection fails before the transaction begins. |
-| 1.2 Tags | The commit has four trailers. `Signed-off-by: Yongzhao Chen
-<yongzhao.derek@gmail.com>`, `Reviewed-by: Andrew Lunn
-<andrew@lunn.ch>`, `Link:
-https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com`,
-and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The mailed
-submission additionally carried `Assisted-by: LLM`. [Original submission
-](https://patch.msgid.link/20261003172405.342-3-
-yongzhao.derek@gmail.com) |
-| 1.3 Body | The author describes two possible hardware outcomes after
-the page write returns an error. If the switch retained its previous
-page, the immediate cleanup can write to the wrong register. If the
-switch changed pages, the old cache can make a later access skip a
-necessary page selection. The body reports model tests and identifies
-two historical commits. It gives no affected release or field incident.
-|
-| 1.4 Hidden fix | The cache defect is a second correctness fix beyond
-the subject. Skipping the immediate cleanup alone leaves later accesses
-exposed to a stale cache hit. |
+| 1.1 Subject | Subsystem `selftests: drv-net`. Action `remove`. The
+stated intent is to remove duplicate definitions of two HDS/XDP tests. |
+| 1.2 Tags | `Signed-off-by: Dimitri Daskalakis <daskald@meta.com>`,
+`Link: https://patch.msgid.link/20260911224255.3675903-1-
+dimitri.daskalakis1@gmail.com`, `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. These are the only trailers. |
+| 1.3 Body | The author identifies `ee3ae27721fb` as the change that
+added restoration to the first `set_xdp()`. Python binds the name to the
+later definition, so that restoration never runs. The message gives no
+affected version, crash trace, or hardware test result. |
+| 1.4 Hidden fix | Removing the duplicate `set_xdp()` changes the NIC
+state that the test leaves behind. Removing the duplicate
+`enabled_set_xdp()` preserves its behavior. |
 
-### Phase 2 — Diff and control flow
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `git show --numstat` reports **6 insertions and 2
-deletions** in `drivers/net/dsa/qca/qca8k-8xxx.c`. The three modified
-functions are `qca8k_set_page()`, `qca8k_mdio_write()`, and
-`qca8k_mdio_read()`. |
-| 2.2 Hunks | The first hunk invalidates `*cached_page` on a failed
-selector write. In each MDIO function, one hunk redirects the page-
-selection error to `unlock`, and a second places that label after the
-cleanup write. Once page selection succeeds, the existing transaction
-and cleanup paths still run. |
-| 2.3 Mechanism | `QCA8K_MDIO_MASTER_CTRL` is `0x3c`.
-`qca8k_split_addr()` maps its upper half to PHY `0x10`, register `0x1f`,
-on page zero. The cleanup writes zero there without selecting a page. On
-another page it instead addresses the upper half of `page * 0x200 +
-0x3c`. This is switch-register corruption on an I/O error. [Address
-split and write helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:28) · [Register
-definition](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k.h:76) |
-| 2.4 Quality | The page field is ten bits, so no valid page equals
-`0xffff`. The driver already initializes the cache to that value at
-probe. Both changed branches run under the existing bus mutex, release
-it once, and preserve the selector error in the low-level helper. [Page
-cache](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:142) ·
-[Probe initialization](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:2096) |
+| 2.1 Inventory | One file,
+`tools/testing/selftests/drivers/net/hds.py`. One deletion hunk, **0
+additions and 29 deletions**. It removes the later definitions of
+`set_xdp()` and `enabled_set_xdp()`. |
+| 2.2 Before and after | When the device reports `enabled`, both
+versions of `set_xdp()` request `unknown` before exercising XDP. The
+surviving version first calls `_defer_reset_hds()` to snapshot the
+reported settings and queue restoration. Both copies of
+`enabled_set_xdp()` have identical executable Python syntax. |
+| 2.3 Mechanism | This is a test-isolation bug. The runner invokes the
+later definition, which discards the opportunity to save the pre-test
+state. A subsequent test can therefore start with HDS in a different
+state. |
+| 2.4 Quality | The deletion restores the existing cleanup path without
+changing test registration, the XDP operations, or kernel code. The
+helper works from driver-reported state, which can differ from the
+configured policy. Its restoration is therefore best-effort. [Reset
+helper](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:64) |
 
-### Phase 3 — Git history and dependencies
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Range-limited `git blame` and the historical diffs confirm
-that `ba5707ec58cf` retained the previous cached page on error.
-`759bafb8a322` changed cleanup to a raw write on the selected page.
-Later, `a4165830ca23` narrowed that write to the upper half. Ancestry
-checks place both original defects in the v5.14 development cycle and in
-local `HEAD`. |
-| 3.2 Introducing commits | The candidate has no `Fixes:` trailer. I
-followed both SHAs named in its body. `git show` confirms the changes
-above, and `git merge-base --is-ancestor` succeeds for both against
-v7.3.6. |
-| 3.3 File history | The path-limited local history includes lock
-nesting, MDIO registration, and phylink changes. The upstream candidate
-immediately follows `d11306ac2689`, which propagates MDIO errors and
-changes the surrounding cleanup code. |
-| 3.4 Author | The path-limited author search found Yongzhao Chen’s
-three related qca8k commits upstream. Local `MAINTAINERS` lists
-Christian Marangi for qca8k and Andrew Lunn and Vladimir Oltean for DSA.
-Lunn reviewed this patch. [qca8k maintainership](/home/sasha/linux-
-cve/MAINTAINERS:22337) · [DSA maintainership](/home/sasha/linux-
-cve/MAINTAINERS:18963) |
-| 3.5 Prerequisites | `d11306ac2689` is absent from local `HEAD`. It
-explains the textual conflict. The standalone backport built and passed
-the checks below using v7.3.6’s existing helpers. Patch 3,
-`fe0811dd1a33`, changes management-Ethernet polling and is independent
-of this fix. |
+| 3.1 Blame | `29b036be1b0b` introduced both pairs of definitions. It
+first appears in v6.14-rc5. `ee3ae27721fb` later added the reset call to
+the first copy only. Both commits are ancestors of the checked-out
+`HEAD`. |
+| 3.2 Referenced fix | There is no `Fixes:` trailer. I followed the
+commit named in the body. `ee3ae27721fb` explicitly explains that
+residual HDS settings could cause later tests to pass or fail
+incorrectly. It is present by v6.18-rc1. [Original restoration patch](ht
+tps://patch.msgid.link/20250825175939.2249165-1-kuba@kernel.org) |
+| 3.3 File history | The only local change to `hds.py` after
+`ee3ae27721fb` was `b615879dbfea`, which changed the `random` import.
+The duplicate definitions survived it. |
+| 3.4 Author | Dimitri Daskalakis is a recurring driver-selftest
+contributor. The scoped history includes fixes for RSS test flakiness
+(`690043b95c18`) and error calculation (`f85db97bc5d4`). Jakub Kicinski,
+the final signatory, is a listed maintainer for this directory.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Dependencies | The functional prerequisite is the earlier
+definition containing `_defer_reset_hds()`, together with its helper.
+Both exist locally. The deletion stands alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion and revisions | `b4 dig -c 2fc23f832e30` matched **v3
-2/3** by patch ID. `-a` found v2 and v3. Reading the v1 thread confirmed
-that Sashiko identified the stray cleanup while reviewing an earlier
-patch. This candidate first appeared separately in v2. Lunn questioned
-field impact during v2 review and requested `net-next` routing in the
-absence of reports. He gave the v3 candidate his `Reviewed-by`. I found
-no later revision or technical objection to v3 in the retrieved threads.
-[v1 discussion](https://lore.kernel.org/netdev/20260928220858.1982-1-
-yongzhao.derek@gmail.com/) · [v2 feedback](https://lore.kernel.org/netde
-v/12875133-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [v3 review](https://l
-ore.kernel.org/netdev/6c5a59a0-a75e-4d0b-8231-9a126ed9fa9a@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Marangi, Lunn, Oltean,
-Jakub Kicinski, other networking maintainers, `netdev`, and `linux-
-kernel` received the patch. Lunn’s reply verifies his review
-independently of the recipient list. |
-| 4.3 Report and tests | Chen explicitly said he knew of no real MDIO
-failure reports. His model exercised both possible page-selection
-outcomes. He also reported normal connectivity checks on a QCA8337
-board, but that board used the SoC MDIO bus and did not exercise the
-internal-master failure path. The number of affected users is unknown.
-[Author’s reply](https://lore.kernel.org/netdev/20260930212323.1031-1-
-yongzhao.derek@gmail.com/) · [Test coverage](https://lore.kernel.org/net
-dev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.4 Series | The retrieved cover letter and commits identify three
-changes in order: MDIO error propagation, this page-selection fix, and
-management-Ethernet busy-wait handling. The local build and mock checks
-isolate the middle fix. [Series cover letter](https://lore.kernel.org/ne
-tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | I found no explicit stable nomination or
-stable-specific rejection in the retrieved review. Direct archive
-fetches failed, but `b4` retrieved the review threads. Separate stable-
-archive queries returned HTTP 404 and the web search returned no hits.
-**Unverified:** whether a separate stable-list discussion exists. |
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, a standalone `[PATCH net-next]` posted September 11, 2026. The
+thread contains the submission and a Patchwork bot reply. It records no
+objection, requested revision, test result, or reviewer nomination for
+stable. [Original
+submission](https://lists.openwall.net/netdev/2026/09/11/444) |
+| 4.2 Recipients | `b4 dig -w` identified David S. Miller, Andrew Lunn,
+Eric Dumazet, Jakub Kicinski, Paolo Abeni, Shuah Khan, `netdev`, and
+`linux-kselftest`. The thread supplies no individual `Reviewed-by` or
+`Tested-by` endorsement. |
+| 4.3 Bug report | The commit link leads to the patch. A netdev search
+for `shadowed` and `set_xdp` returned the same two messages. I found no
+independent incident report or affected-user count. |
+| 4.4 Related work | A later series addresses a limitation of
+`_hds_reset()` on drivers that report effective state and a separate
+missing reset in `ioctl_set_xdp()`. Its first patch starts from this
+candidate’s resulting file blob. Those are follow-ups, and this
+candidate has independent value for `set_xdp()`. [Later series](https://
+lore.kernel.org/netdev/20261106031208.465456-1-
+dimitri.daskalakis1@gmail.com/) |
+| 4.5 Stable discussion | A direct stable-archive subject search found
+the earlier HDS restoration patch. Searches for this candidate’s subject
+and for `hds.py` with `shadowed` returned no messages. I found no
+stable-specific technical objection or nomination for this candidate. |
 
-### Phase 5 — Callers, callees, and reachability
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Diff headers and local source confirm three existing
-functions changed and no function added. |
-| 5.2 Callers | `qca8k_set_page()` has five local callers: the two MDIO
-master functions, `qca8k_read_mii()`, `qca8k_write_mii()`, and
-`qca8k_regmap_update_bits_mii()`. The internal MDIO bus callbacks invoke
-the master functions when management Ethernet is unavailable or fails.
-The legacy callbacks delegate to the internal ones. [Register-access
-callers](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:429) ·
-[PHY callbacks and registration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
-| 5.3 Callees | The selector calls `bus->write()`. After selection, the
-master functions issue the command and poll for completion. The read
-path then reads the low half. Both use `qca8k_mii_write_hi()` for
-cleanup. On this checkout, the outer internal-read callback maps a
-negative low-level result to `0xffff`. The backport preserves that
-existing callback behavior. [Local MDIO
-implementation](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:816) |
-| 5.4 Reachability | On a DSA port with a PHY on this bus, a Clause 22
-MII register ioctl passes through the DSA and phylink handlers to
-`mdiobus_read()` or `mdiobus_write()`, then to the registered driver
-callback. The ioctl route requires `CAP_NET_ADMIN` in the relevant user
-namespace. I found no evidence that an unprivileged user can force the
-underlying bus error. [DSA ioctl](/home/sasha/linux-
-cve/net/dsa/user.c:579) · [Phylink dispatch](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:3541) · [Permission
-checks](/home/sasha/linux-cve/net/core/dev_ioctl.c:757) |
-| 5.5 Sibling paths | The three ordinary MII register helpers already
-jump directly to unlock on a selector error. All three benefit from
-invalidating the shared page cache. A source search found the raw high-
-half zero cleanup at the two master paths identified by the candidate. |
+| 5.1 Functions | The two affected names are `set_xdp()` and
+`enabled_set_xdp()`. Both remain registered after the deletion. |
+| 5.2 Callers | `hds.py` is listed in the driver-selftest Makefile. Its
+`main()` passes each function once to `ksft_run()`. The runner calls
+them as userspace test cases. [Registration](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:310) |
+| 5.3 Callees | `set_xdp()` reads HDS through ethtool netlink,
+conditionally changes it, and calls `_xdp_onoff()` to attach and detach
+the dummy XDP program. The surviving copy queues `_hds_reset()` before
+the change. `enabled_set_xdp()` sets HDS to enabled, queues a reset to
+`unknown`, and expects XDP installation to fail. |
+| 5.4 Reachability | Running the selftest on a device reporting HDS
+`enabled` reaches the affected branch. `ksft_run()` flushes deferred
+callbacks after each case, including after a caught exception. The ring-
+setting operation requires `CAP_NET_ADMIN` in the relevant namespace.
+[Runner](/home/sasha/linux-
+cve/tools/testing/selftests/net/lib/py/ksft.py:418) · [Ethtool
+permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1287) |
+| 5.5 Similar patterns | Other HDS tests already call
+`_defer_reset_hds()`. The local `ioctl_set_xdp()` also requests
+`unknown` without saving state. It is a distinct test and is the subject
+of the later follow-up. [Sibling test](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:280) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Tree and defects | `git describe --exact-match HEAD` returned
-`v7.3.6`, commit `1a0388846138`. The Makefile independently gives
-`7.3.6`. Direct inspection confirmed the stale-cache return and both
-jumps to raw cleanup. [Selector error](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:151) · [Write
-path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:835) ·
-[Read path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:872)
-|
-| 6.2 Backport adjustment | `git apply --check` rejected the upstream
-diff at the write path. The local version uses a `void` write helper and
-has one fewer branch to cleanup. I redirected both selector failures to
-unlock, invalidated the cache, and removed the write path’s now-unused
-`exit` label. The result is **+6/−3**. It passed `git apply --check
---whitespace=error` and built as `qca8k.o` with `ARCH=arm64`,
-`CONFIG_NET_DSA_QCA8K=m`, and `W=1` in an isolated source and build
-directory. [Adjusted
-patch](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch) |
-| 6.3 Equivalent fixes | The path-limited history search found the
-earlier cache relocation and master cleanup changes. Reading `HEAD`
-confirmed neither corrects these failure paths. The tracked checkout was
-clean after verification. |
+| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The local file has `set_xdp()` definitions at lines 213
+and 243. The first contains the reset at line 220. The active second
+definition omits it. [Active definition](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/hds.py:243) |
+| 6.2 Application | The working file and `HEAD` both hash to
+`c4fe049e9baaa…`, the candidate’s exact preimage. `git apply --check
+--verbose` succeeded. |
+| 6.3 Equivalent fix | The path-limited history and the active function
+body show that the earlier restoration is present but still shadowed.
+The before-and-after execution confirmed the difference. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** Kconfig and the
-device match table identify the QCA8327, QCA8328, QCA8334, and QCA8337
-switch driver. The affected code controls switch register and PHY
-access. [Driver configuration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/Kconfig:11) · [Device table](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:2214) |
-| 7.2 Activity | The latest 20 path-limited commits under
-`drivers/net/dsa/qca` include LED, fixed-link, phylink, locking, and
-bridge changes. The introducing-commit ancestry establishes that this
-particular defect predates those changes. |
+| 7.1 Criticality | **PERIPHERAL** in runtime scope. This is a
+networking driver selftest. Its practical significance is that it writes
+settings on the interface under test. |
+| 7.2 Activity | The latest 20 local commits under
+`tools/testing/selftests/drivers/net` include work on PSP, netdevsim,
+ethtool statistics, and traffic scheduling. The affected file itself has
+only seven commits in the local path history. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | QCA8K users whose switch registers are accessed over
-paged MDIO are exposed to the stale cache. The immediate stray cleanup
-specifically affects the internal PHY master’s MDIO path. |
-| 8.2 Trigger | The driver must need a page change and the selector
-write must return an error. The subsequent effect depends on whether the
-switch accepted that write. The code and reported model tests establish
-the mechanism. Its frequency on deployed hardware is unverified. |
-| 8.3 Severity | **HIGH for switch-register integrity.** An operation
-that already returned an error can also overwrite an unrelated register,
-or leave later accesses targeting the wrong page. The evidence
-establishes the register-level failure. A particular outage, kernel
-crash, or security impact remains unverified. |
-| 8.4 Benefit and risk | The benefit is preventing a second, unintended
-hardware operation during error handling. Regression risk is **low**. I
-compiled the adapted functions against a mock bus and ran six cases
-covering read and write, each with selector failure, busy timeout, and
-success. All passed. The checks verified unlock and error return, no
-transaction or cleanup after selector failure, reselection of the
-formerly cached page, and retained cleanup after a transaction starts. |
+| 8.1 Affected population | Operators and CI systems running this driver
+selftest on an HDS-capable interface. |
+| 8.2 Trigger | The device reports `enabled`, and the test successfully
+requests `unknown`. The omission is deterministic and requires no race.
+Whether the effective setting changes depends on the driver. |
+| 8.3 Severity | **MEDIUM for test reliability and device
+configuration.** The local `ice` driver treats `unknown` as header
+splitting off. In a model of that behavior, the unpatched test left an
+initially enabled interface disabled on both success and failure. The
+candidate restored the enabled state in both cases. No physical-NIC run
+was performed. |
+| 8.4 Trade-off | **Moderate, targeted benefit and low regression
+risk.** A test can otherwise pass while leaving a NIC setting changed.
+The patch corrects that side effect using an existing helper and removes
+only duplicate code. |
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Synthesis
 
-**9.1 Record:** The strongest evidence for inclusion is the pair of
-demonstrable register-addressing errors in local code, the narrow
-correction, and the standalone build and test results. The strongest
-evidence against inclusion is the absence of a known field incident, the
-reviewer’s explicit concern about real-world impact, and the lack of
-hardware fault-path coverage. The decision rests on the verified wrong-
-register operation. It does not require assuming a particular outage or
-trigger frequency.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | In favor are a verified state change, a working
+cleanup path, exact local applicability, and deletion-only scope. The
+limits are the narrow test population, driver-dependent readback, and
+the absence of physical-NIC validation or an independent incident count.
+|
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Executed both
+versions with the real deferred-cleanup framework and modeled NIC
+operations. **2. Real bug — PASS.** The active test can leave HDS
+changed. **3. Important issue — PASS.** Persistent device state can
+invalidate subsequent test results. **4. Contained — PASS.** One file,
+29 deletions. **5. No new feature or API — PASS.** Existing test names
+and operations are retained. **6. Applies locally — PASS.** Exact
+preimage and successful dry run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception is needed. This qualifies as a functional
+selftest fix. |
+| 9.4 Decision basis | The checked-out tree has both the bug and its
+prerequisite. Removing the shadowing definition restores the intended
+per-test cleanup without a backport adjustment. |
 
-**9.2 Record:** I checked the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+### Verification
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Correct and tested | PASS | Control-flow inspection, author’s fault
-model, local arm64 build, and six passing mock-bus cases. |
-| Real bug affecting users of the driver | PASS | The registered access
-paths can use the wrong hardware register after a selector error. Field
-incidence is unknown. |
-| Important issue | PASS | Unintended modification of switch-register
-state and misdirection of subsequent accesses. |
-| Small and contained | PASS | Three internal functions in one file. The
-adjusted diff is 49 lines including context. |
-| No new feature or API | PASS | The changes are confined to error
-branches and the existing cache field. |
-| Applies to this tree | PASS | The linked v7.3.6 adjustment applies
-cleanly and builds independently of the surrounding series. |
-
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
-
-**9.4 Record:** Use the verified standalone backport for v7.3.6. It
-fixes both failure modes while preserving cleanup whenever the local
-driver has attempted a transaction.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, and Makefile
+version fields. A path-limited subject search located `3661253d2253`.
+`git show` confirmed its message and trailers. The matching project
+directory had no memory index. |
+| 2 | Read the complete Git diff, `--numstat`, and both local function
+bodies. Python syntax-tree comparison confirmed the two
+`enabled_set_xdp()` definitions are equivalent and that the candidate
+retains the first copy of each function. |
+| 3 | Ran line-limited `git blame`, inspected `29b036be1b0b`,
+`ee3ae27721fb`, and `b615879dbfea`, and checked release boundaries with
+`git merge-base --is-ancestor`. File-, function-, and author-scoped logs
+established the history and prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read both thread messages,
+queried netdev and stable with `lei`, and read the later series. Direct
+web fetches of lore failed, and initial sandbox and mailbox operations
+hit `/tmp` inode exhaustion. The Git reads, thread retrieval, and
+archive searches subsequently completed. |
+| 5 | Semcode was unavailable. Used `git grep`, the selftest Makefile,
+`hds.py`, the Python runner and `defer` implementation, and the ethtool
+and generic-netlink permission checks to verify registration, call
+paths, teardown, and privileges. |
+| 6 | Compared the working-file and `HEAD` blob IDs with the candidate
+preimage, checked scoped history for another fix, and ran `git apply
+--check --verbose`. The target file matched `HEAD` after verification. |
+| 7 | Checked `MAINTAINERS`, the latest 20 driver-selftest commits, and
+the complete local `hds.py` history for ownership, activity, and scope.
+|
+| 8 | Ran 12 combinations across both blobs, three modeled starting
+modes, and XDP success or failure. Then ran four cases using `ice`-style
+readback. With HDS initially enabled, the latter ended **disabled
+before** and **enabled after** on both paths. Physical-hardware behavior
+and incident frequency remain unverified. |
+| 9 | Compared the measured scope, functional results, upstream
+ancestry, and local apply check with the checked-out stable rules. |
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ tools/testing/selftests/drivers/net/hds.py | 29 ----------------------
+ 1 file changed, 29 deletions(-)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 27c0f527bed90..c3170db8e662f 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -153,6 +153,8 @@ qca8k_set_page(struct qca8k_priv *priv, u16 page)
+diff --git a/tools/testing/selftests/drivers/net/hds.py b/tools/testing/selftests/drivers/net/hds.py
+index c4fe049e9baaa..606e26d75951f 100755
+--- a/tools/testing/selftests/drivers/net/hds.py
++++ b/tools/testing/selftests/drivers/net/hds.py
+@@ -240,35 +240,6 @@ def enabled_set_xdp(cfg, netnl) -> None:
+         _xdp_onoff(cfg)
  
- 	ret = bus->write(bus, 0x18, 0, page);
- 	if (ret < 0) {
-+		/* The switch may or may not have switched pages. */
-+		*cached_page = 0xffff;
- 		dev_err_ratelimited(&bus->dev,
- 				    "failed to set qca8k page\n");
- 		return ret;
-@@ -839,7 +841,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
  
- 	ret = qca8k_set_page(priv, page);
- 	if (ret)
--		goto exit;
-+		goto unlock;
- 
- 	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 	if (ret < 0)
-@@ -854,6 +856,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 	if (!ret)
- 		ret = ret1;
- 
-+unlock:
- 	mutex_unlock(&bus->mdio_lock);
- 
- 	return ret;
-@@ -880,7 +883,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 
- 	ret = qca8k_set_page(priv, page);
- 	if (ret)
--		goto exit;
-+		goto unlock;
- 
- 	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
- 	if (ret < 0)
-@@ -899,6 +902,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 	if (!ret)
- 		ret = ret1;
- 
-+unlock:
- 	mutex_unlock(&bus->mdio_lock);
- 
- 	if (ret >= 0)
+-def set_xdp(cfg, netnl) -> None:
+-    """
+-    Enable single-buffer XDP on the device.
+-    When HDS is in "auto" / UNKNOWN mode, XDP installation should work.
+-    """
+-    mode = _get_hds_mode(cfg, netnl)
+-    if mode == 'enabled':
+-        netnl.rings_set({'header': {'dev-index': cfg.ifindex},
+-                         'tcp-data-split': 'unknown'})
+-
+-    _xdp_onoff(cfg)
+-
+-
+-def enabled_set_xdp(cfg, netnl) -> None:
+-    """
+-    Enable single-buffer XDP on the device.
+-    When HDS is in "enabled" mode, XDP installation should not work.
+-    """
+-    _get_hds_mode(cfg, netnl)  # Trigger skip if not supported
+-
+-    netnl.rings_set({'header': {'dev-index': cfg.ifindex},
+-                     'tcp-data-split': 'enabled'})
+-    defer(netnl.rings_set, {'header': {'dev-index': cfg.ifindex},
+-                            'tcp-data-split': 'unknown'})
+-
+-    with ksft_raises(CmdExitFailure) as e:
+-        _xdp_onoff(cfg)
+-
+-
+ def ioctl(cfg, netnl) -> None:
+     mode1 = _get_hds_mode(cfg, netnl)
+     _ioctl_ringparam_modify(cfg, netnl)
 -- 
 2.53.0
 
