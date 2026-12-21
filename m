@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873296;
-	b=g5mJbJMHP+Xmg6wLl9AuLWIL4Vx8oW6jzf21Q0mQ6IWVour15S76UtT8B9zctLUCwRLm
-	 a5zsh6a3by1pb5ZEX13fWJDblpM0dV/eVK6/Sfi6tHzg71nqilUhoaMrTFc+nzWYsZnvH
-	 He5VmwzC69ngHLBLjg8L84GaOqC6bNDciV9SxZGincRHJ1qugXzdy0cjFaOSH/wYTSYfq
-	 Wa/3VoVkRyNFSsy0Z7eSz02a8vrFRVEPXKgx1NkOo1xNsU8JmtneshHGfr6SGyVibexmB
-	 /Zvl/7UUQpeg+avEHe5wnUeIBp1GSKL0Aiuwa/c2ycvbMkoRzJNZZHuJVAYNqkhqqmA==
+	t=1797873301;
+	b=WVgdIJnK4DZ6pvIz1227/rO9qmLk1L+YwD7omQx2Wok9zqyuT531ldxPZHvHbseizhWe
+	 0Loqw2JXfZ4W0I3j0Yvy1GZ98c5d+cnkzXAhBRg4FNi+Iab66+831eVDs0Ac7HC47VrZx
+	 6CnsnF+6Xk8Jc41EGQXLiZxcc7TI8JKOxkqZTeYcq8sa14m/zRZ1sik2iEA84VvPzT5Ao
+	 pHvl97ul+LKR5Iv0FTrkfZGR02NPyYYeYFcC7xGbVs+LIHyzU/Q4HkiTXPevS0OVobJ2S
+	 oX6dh+RDVmAckhAJCgF2S7zsvQMqiszHNNSqcxBX4rH+tEoAmNOUYdaVq5w9fES3sLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
-	b=1wpO8QtVTOoewm4RpTovI2DR7I5SWR2Srz2HboUhRfb+4LS7dYuXjulscHOqlDMuKZWN
-	 CuleqpROzSSz+Fzkr5KeVzGXxHTMOC0+oJRnHIEwtQMlIJAUOVpwvqGUVqeUakdFRPXAt
-	 38unFW+Vc/+nhwPT+ouAh2xDxYP8U7EDKP7EoryVjAQ4EBc+moc6lVM52jXtPtz1Vhtnu
-	 Q9I4HOfL2erxoDSo/vsUauVWhMgE3kKU7RYSc2msbpph/ggpxD30uPhPxNDWGEugpH0GO
-	 0d8kMVIWVKOu8ZV+YtOSMrM4DZqN/ybmz91LDVIbl37Rc1D/yd55ajzNq+M6OUe3Law==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=rHUiU80OS9hIAgNs9C+B3z8lqIbo3rwUk/7YlVRDHzU=;
+	b=k8osVuzuIW0Mo8u+4UIhso01o82yhD0b/UCJYxc/IY0i+eWphf2r2nC1orawTjAknMNF
+	 oSVULzxU0rkGhaWUUa8VtUZNTMQLuP6XHV7q+YnnCYzqmffpUzIVmpoa06QBseugT/hoZ
+	 SIRE3pfp1FdQYJO28ZT+DJ/rqlWJNz1wZQB92mf+3RBI5YC4tinraoujIQWOVghQuntwa
+	 sfHMleJsoiazDS+pwh+TWhhWsDZL9dZe6PuvNI5fhAXdj29lpuO4ZROYLZol7WSBN/rgc
+	 Vs0r17mC2VSFRbqgRZoTk85Jw5Jm9mha5kM+MLrdVKA0uhP62ddlpQHIimK/8e218HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZKeOcB+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE05606BA5A;
-	Mon, 21 Dec 2026 17:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2311A60A5BC2;
+	Mon, 21 Dec 2026 17:15:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58A61F000DB;
-	Mon, 21 Dec 2026 17:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZKeOcB+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B52A1F000DD;
+	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873295;
-	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
+	s=k20260515; t=1797873301;
+	bh=rHUiU80OS9hIAgNs9C+B3z8lqIbo3rwUk/7YlVRDHzU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IfK8m0reKyD4g6UTlK3PgrsKXgjXFKWtvMEOSRiVt/h7A3PMgCGAPob/3Vin4aHzp
-	 AmjFE8m4tajnLiz7zXBc2z2iWNRedmMVftDRFiP2JKu6cVVEthPTRreE0EzkLfUS1M
-	 J0MWLbzqZAgU6TZiLM/enQSIuOk9s1nomIc5QOpqMXeuK+3sgdT6HZ9bQDbeD4IXQd
-	 7oaTazXT9503qSACr0ySv/5N93k83amvCcNFlp9TJIvS0e8Zfr+WChIiTTQq4Wr2u5
-	 fVvMWZj9ABlWEfGNRG2SY7Y5cuKOaxD8fTEWacB6t+C/XuAKjYEMa9DhnI7qvo4hwb
-	 wQxjHA4y6jXdQ==
+	b=bZKeOcB+AGQV8u0F9bKN/P9naClknpSLZq5uxw5xPMm8jTbg5TrWrMrSvrjTzw8OL
+	 /Cme7DtTE7muQibnn9wUcHLanyJ7vc9NGSCDmA0uho7b31UoW1kY54+EWaQeX7YcKB
+	 7FtBSsK/6mu6+FnfmIGmNEL+7SpoapfXIzFq+fKyD0CFLjD+P/vj8wolLOEEJgUmul
+	 63dKptj9eLz2zl8TtPxh4EljB5TdIhm2Yj39YDWk5bnuupoCMseOoWapTz5ezmeZMF
+	 udQDvUYJEn/4yqsFIgjwgsOPQ4jDjmRG9OygNTi0mZZRnuHUvCfSYnSIJC/UBmK3zr
+	 trN6oQaPnopXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Guo Zihao <guozh23@xiaopeng.com>,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Richard Cheng <icheng@nvidia.com>,
+	Chen Yu <yu.c.chen@intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] media: saa7146: bound the page table build against its size
-Date: Mon, 21 Dec 2026 11:49:28 -0500
-Message-ID: <20261221171316.1184659-53-sashal@kernel.org>
+	fenghua.yu@intel.com,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/resctrl: Skip L3_CAT when no exclusive cache portion exists
+Date: Mon, 21 Dec 2026 11:49:31 -0500
+Message-ID: <20261221171316.1184659-56-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,356 +68,361 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Guo Zihao <guozh23@xiaopeng.com>
+From: Richard Cheng <icheng@nvidia.com>
 
-[ Upstream commit 07a721fe202f904f7b391c0675788a02ee8f1f1a ]
+[ Upstream commit 9793a67915f2191eb00d04d23d496d278c43ca02 ]
 
-saa7146_pgtable_build_single() writes one entry per page of the DMA
-buffer into the page table, without checking that the table has room for
-them:
+L3_CAT requires an exclusive cache portion to test cache allocation.
+This means that the cache portion used by the test can't overlap with
+cache portions into which other agents may allocate.
 
-        ptr = pt->cpu;
-        for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
-                *ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
-                nr_pages++;
-        }
+Some platforms legitimately report every cache portion as shareable,
+leaving no exclusive cache portion for the test and causing L3_CAT to
+fail.
 
-        /* safety; fill the page table up with the last valid page */
-        fill = *(ptr-1);
-        for (i = nr_pages; i < 1024; i++)
-                *ptr++ = fill;
+Skip the L3_CAT when the platform has no exclusive cache portion that
+the test can use.
 
-The table is allocated by saa7146_pgtable_alloc(), which asks
-dma_alloc_coherent() for exactly PAGE_SIZE bytes and records the same
-size in pt->size:
-
-        pt->size = PAGE_SIZE;
-
-That is 1024 __le32 entries, the number the fill loop already uses as a
-literal. Buffers larger than 1024 pages therefore write past the end of
-the coherent allocation, and the fill loop cannot compensate: by the
-time it runs, ptr has already moved past the end.
-
-The buffer size is reachable from userspace. vidioc_try_fmt_vid_cap()
-accepts any bytesperline below (2 * PAGE_SIZE * depth) / 8 and any height
-below the PAL/NTSC maximum, and derives sizeimage from them:
-
-        if (f->fmt.pix.bytesperline > (2 * PAGE_SIZE * fmt->depth) / 8)
-                f->fmt.pix.bytesperline = calc_bpl;
-
-        f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
-
-With BGR32 (depth 32), bytesperline 32768 and height 576, sizeimage is
-18874368 bytes, or 4608 pages. queue_setup() hands that size to vb2, so
-a 4608 page buffer is allocated and the page table build writes 3584
-entries past its end.
-
-Reject a page table build that would not fit, and reject formats whose
-sizeimage cannot fit in the tables, so the format is refused at
-VIDIOC_S_FMT time rather than during buffer setup.
-
-No Fixes tag. The page table layout and the 1024 entry literal come from
-the original saa7146 driver.
-
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Link: https://lore.kernel.org/r/20260821003908.12977-1-icheng@nvidia.com
+Tested-by: Chen Yu <yu.c.chen@intel.com>
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Richard Cheng <icheng@nvidia.com>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `07a721fe202f` to the checked-out Linux v7.3.6 tree with one
-arithmetic adjustment.** The tree contains a userspace-reachable kernel
-memory overwrite, and the candidate’s write-side check stops it. The
-format-side check needs a `u64` byte limit. As submitted, its
-multiplication wraps to zero on a supported 32-bit PowerPC configuration
-and rejects every nonempty capture format. I verified that the adjusted
-patch applies cleanly. [Checked backport
-diff](/tmp/saa7146-review.5CdQgXAy/wide.patch)
+Backport `9793a67915f2` to the checked-out **v7.3.6** tree. Its Arm MPAM
+driver can legitimately report every L3 cache bit as shareable. On that
+configuration, `L3_CAT` returns a failure before it measures cache
+allocation. The patch gives the correct kselftest result, `SKIP`. It
+applies cleanly, and an independent tester reported one skip and zero
+failures. [Local MPAM implementation](/home/sasha/linux-
+cve/drivers/resctrl/mpam_resctrl.c:1226) · [Tester’s results](https://lo
+re.kernel.org/r/c9bee1ad-10f8-4e69-8d90-609cdd72580e@intel.com)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `media: saa7146`, verb `bound`. The stated intent is
-  to keep DMA page-table writes within the allocated table and reject
-  oversized capture formats early.
-- **1.2 Record:** `Reviewed-by: Liu Chao <liuc63@xiaopeng.com>`.
-  `Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>`. `Signed-off-by:
-  Hans Verkuil <hverkuil+cisco@kernel.org>`. These are the complete
-  trailers. There is no reporter, test, or bug-report trailer.
-- **1.3 Record:** The author describes one 32-bit write per DMA page
-  into a one-page allocation. On a 4 KiB-page kernel the table holds
-  1,024 entries. Capture format negotiation can accept a buffer
-  requiring more. The fill loop runs after those writes and cannot
-  repair an overrun. The message gives a size calculation but no
-  affected release, crash trace, or hardware test result.
-- **1.4 Record:** This is an explicit memory-safety fix. The allocation,
-  unchecked write, and subsequent fill are all visible in the local
-  source. [Allocator and builder](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_core.c:221)
+- **1.1 Record:** Subsystem `selftests/resctrl`, action `Skip`. The
+  claimed intent is to skip `L3_CAT` when the platform provides no
+  exclusive cache portion for testing.
+- **1.2 Record:** The commit has six trailers, in order: `Link:` [v5 sub
+  mission](https://lore.kernel.org/r/20260821003908.12977-1-
+  icheng@nvidia.com), `Tested-by: Chen Yu <yu.c.chen@intel.com>`,
+  `Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`, `Signed-
+  off-by: Richard Cheng <icheng@nvidia.com>`, `Reviewed-by: Reinette
+  Chatre <reinette.chatre@intel.com>`, and `Signed-off-by: Shuah Khan
+  <skhan@linuxfoundation.org>`. There are no `Fixes:`, `Reported-by:`,
+  `Acked-by:`, or stable `Cc:` trailers.
+- **1.3 Record:** The test requires cache capacity into which other
+  agents cannot allocate. The author describes a false test failure on
+  platforms that expose no such capacity. The message gives no affected
+  release, crash trace, or separate bug-report link. [Submission](https:
+  //lore.kernel.org/r/20260821003908.12977-1-icheng@nvidia.com)
+- **1.4 Record:** This is an explicit test-result bug. The word “Skip”
+  describes the correction to an observable failure.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** `saa7146_core.c` adds 9 lines in
-  `saa7146_pgtable_build_single()`. `saa7146_video.c` adds 11 in
-  `vidioc_try_fmt_vid_cap()`. There are no deletions. Both hunks are
-  confined to this driver.
-- **2.2 Record:** The builder previously wrote every iterated entry. It
-  now returns `-EIO` before the first write beyond capacity. Format
-  negotiation previously accepted the computed `sizeimage`. It now
-  returns `-EINVAL` above the byte limit. `S_FMT` propagates that error
-  before storing the new format. [Format validation and
-  setter](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:404)
-- **2.3 Record:** The defect is an out-of-bounds CPU write into coherent
-  kernel memory. Counting entries at the write site protects the actual
-  allocation even when the mapped buffer size differs from the
-  negotiated image size.
-- **2.4 Record:** The write guard passed exact-fit and over-capacity
-  tests. The format guard has an independently verified regression. With
-  256 KiB pages its mathematical limit is 16 GiB, and the submitted
-  32-bit unsigned product evaluates to zero. The checked adjustment
-  computes `const u64 max_sizeimage = (u64)(PAGE_SIZE / sizeof(__le32))
-  * PAGE_SIZE` before comparing `sizeimage`. [Kernel page-size
-  definition](/home/sasha/linux-cve/include/vdso/page.h:15)
+- **2.1 Record:** One file,
+  `tools/testing/selftests/resctrl/cat_test.c`, with **22 insertions and
+  one deletion**. The single hunk adds `cat_feature_check()` and changes
+  the `l3_cat_test.feature_check` initializer.
+- **2.2 Record:** Previously, L3 resource presence admitted the test.
+  `cat_run_test()` then returned the mask helper’s error, which the
+  runner counted as a failure. The new callback retains the resource
+  check and tests for an exclusive mask before admitting `L3_CAT`. A
+  false callback result takes the runner’s existing skip-and-cleanup
+  path. [Original test](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/cat_test.c:224) ·
+  [Runner](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:152)
+- **2.3 Record:** The bug is a missing eligibility check.
+  `get_mask_no_shareable()` computes the longest contiguous run in
+  `full_mask & ~shareable_mask`. When that expression is zero, the
+  helper returns `-1`. The old failure therefore occurs before the
+  allocation measurement. [Mask calculation](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:499)
+- **2.4 Record:** The fix is narrow and correct for an all-shareable
+  mask. There is one diagnostic drawback: the helper also returns `-1`
+  for mask-file errors. The patch can therefore classify a missing or
+  malformed file as a skip and print that all bits are shareable. I
+  confirmed both cases. Eligible runs also read the masks again inside
+  `cat_run_test()`. [Mask reader](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:341)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** The initial Git import, `1da177e4c3f4`
-  (`v2.6.12-rc2`), already contains the one-page allocation, unchecked
-  builder, 1,024-entry fill, and stride-derived image size. This is the
-  earliest verified version. `b3b2dd372902` introduced the current DMA
-  iterator, first released in v6.4.
-- **3.2 Record:** There is no `Fixes:` target. Direct inspection of the
-  original source and ancestry checks establish that the defect predates
-  this checkout.
-- **3.3 Record:** Relevant local changes include `0b6e30bd37ae` for
-  videobuf2 conversion and `ff6dad2f95fb` for minimum format dimensions.
-  Neither enforces table capacity.
-- **3.4 Record:** Guo Zihao authored the patch. The scoped author search
-  found no earlier local SAA7146 commit by Guo. Hans Verkuil, the final
-  signatory, is the listed SAA7146 maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24253)
-- **3.5 Record:** No prerequisite commit is needed. Both affected files
-  at local `HEAD` are byte-for-byte identical to the candidate’s pre-
-  patch files.
+- **3.1 Record:** Blame and the introducing diff identify
+  `b6dfac9486867`, “Exclude shareable bits from schemata in CAT test,”
+  as the origin of the empty-mask failure path. Ancestry checks place it
+  in **v6.9-rc1**, outside v6.8, and in local `HEAD`. `c603ff5bb830b`
+  subsequently introduced the generic feature callback used here.
+- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
+  blame-identified introducing commit directly.
+- **3.3 Record:** Local file history includes `5339792bd64bd`, which
+  named `L3_CAT`, and `08d592641ed06`, which reduced L2 interference
+  during measurement. The latter is also the preceding change to this
+  file in the candidate’s history. Neither corrects empty-mask
+  classification.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Richard Cheng’s only matching resctrl selftest commit on
+  `origin/master`. The local `MAINTAINERS` lists reviewer Reinette
+  Chatre for resctrl and committer Shuah Khan for kselftest. Reviewer
+  Ilpo Järvinen authored the mask helper. [Resctrl
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22916) · [Kselftest
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:14225)
+- **3.5 Record:** The resource check, mask helper, and runner skip path
+  all exist at `HEAD`. The patch introduces no dependency on another
+  commit in the submission series.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
-  18, 2026 submission. `-a` found only v1. The retrieved thread
-  contained one message, with no reply raising an objection or
-  requesting stable inclusion. [Original
-  submission](https://lore.kernel.org/linux-
-  media/20260918071743.2421975-1-guozh23@xiaopeng.com/)
-- **4.2 Record:** `b4 dig -w` identified Guo Zihao, Mauro Carvalho
-  Chehab, Hans Verkuil, Liu Chao, `linux-media`, and `linux-kernel`.
-  Liu’s review trailer appears in the original submission.
-- **4.3 Record:** The submission supplies the author’s code analysis. It
-  identifies no separate bug report, affected-user count, or observed
-  crash.
-- **4.4 Record:** The archive identifies a standalone `[PATCH]`. The
-  revision and author searches found no companion patch.
-- **4.5 Record:** Exact-subject archive search returned the media
-  submission. I could not verify a separate stable-list discussion.
-  Direct stable-archive access returned HTTP 403, and stable-specific
-  exact queries produced no matching message.
+- **4.1 Record:** `b4 dig` matched the committed diff to **v5** by patch
+  ID and found v1 through v5. Ilpo reviewed v2. Reinette requested
+  platform-neutral wording and a standalone submission, reviewed v5, and
+  asked Shuah to take it into kselftest’s `next` tree. I found no NAK or
+  stable nomination in the retrieved review threads. [v2 review](https:/
+  /lore.kernel.org/r/caa75960-6f21-3ae8-cb29-
+  d5b08d89e74b@linux.intel.com) · [v4 feedback](https://lore.kernel.org/
+  r/1eb20140-66e6-4e2e-b6e9-5172cfa29bbc@intel.com) · [v5
+  discussion](https://lore-
+  kernel.gnuweeb.org/lkml/20260821003908.12977-1-icheng%40nvidia.com/T/)
+- **4.2 Record:** `b4 dig -w` confirmed that recipients included Tony
+  Luck, Reinette Chatre, the x86 maintainers, Shuah Khan, Chen Yu, Ilpo
+  Järvinen, `linux-kernel`, and `linux-kselftest`. The two recorded
+  reviewers were Ilpo and Reinette. [Original
+  recipients](https://lists.openwall.net/linux-kernel/2026/08/21/27)
+- **4.3 Record:** Richard reported the failure on arm64 MPAM. Chen
+  independently confirmed observing the issue and posted `resctrl_tests
+  -t L3_CAT` output with **one skip and zero failures** after the
+  change. The total affected population is unknown. [Author’s report](ht
+  tps://lore.kernel.org/r/20260526024251.7895-1-icheng@nvidia.com) ·
+  [Independent test](https://lore.kernel.org/r/c9bee1ad-10f8-4e69-8d90-
+  609cdd72580e@intel.com)
+- **4.4 Record:** In v2–v4 this was patch 1 of 3. Its siblings addressed
+  arm64 cache flushing and `L3_NONCONT_CAT` vendor detection. The author
+  split this fix out in v5 at Reinette’s request. The local build
+  confirms it stands alone. [Series](https://lore.kernel.org/r/202607220
+  35943.32337-1-icheng@nvidia.com) · [v5 changelog](https://lkml.indiana
+  .edu/hypermail/linux/kernel/2608.2/09169.html)
+- **4.5 Record:** Direct stable-archive searches returned HTTP 403/404,
+  and the fallback search produced no separate stable discussion I could
+  verify. Broader stable-list history remains **unverified** and carries
+  no weight in the decision.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The two modified functions are the single-table
-  builder and capture-format validator identified in Phase 2.
-- **5.2 Record:** The builder has three direct in-tree callers: packed-
-  video table construction, VBI buffer initialization, and
-  `saa7146_vmalloc_build_pgtable()`. The format validator serves the
-  `TRY_FMT` callback and is called by `S_FMT`.
-- **5.3 Record:** The builder iterates mapped DMA pages and stores
-  little-endian addresses. Video and VBI initialization free their page
-  tables on builder failure. The vmalloc caller unmaps and unwinds its
-  allocations. [Video cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:606) · [VBI
-  cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_vbi.c:263) · [Vmalloc
-  cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_core.c:186)
-- **5.4 Record:** V4L2 format dispatch reaches the setter. The capture
-  queue passes the saved `sizeimage` to videobuf2, whose buffer
-  initialization invokes the driver’s table builder. This establishes
-  reachability through ordinary capture-device operations. [Driver queue
-  setup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:556) · [Videobuf2
-  initialization](/home/sasha/linux-
-  cve/drivers/media/common/videobuf2/videobuf2-core.c:537)
-- **5.5 Record:** Planar video has a separate table-writing loop. The
-  format check covers negotiated planar `sizeimage`, but that loop does
-  not gain the per-write guard. The candidate therefore provides a
-  stronger guarantee for the shared single-table builder. [Planar
-  builder](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:137)
+- **5.1 Record:** `cat_feature_check()` is the only new function. The
+  only changed caller binding is `l3_cat_test.feature_check`.
+- **5.2 Record:** `main()` dispatches enabled tests to
+  `run_single_test()`, which calls the feature callback after
+  `test_prepare()` mounts resctrlfs. This runs in the userspace selftest
+  process. [Dispatch](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:355) ·
+  [Preparation and callback](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:96)
+- **5.3 Record:** The new callback calls
+  `test_resource_feature_check()`, `get_mask_no_shareable()`, and
+  `ksft_print_msg()`. The first checks resource presence. The second
+  reads `cbm_mask` and `shareable_bits` and computes the exclusive
+  portion. [Resource check](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:901) · [Mask
+  helper](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:499)
+- **5.4 Record:** A root invocation of `resctrl_tests -t L3_CAT`, or a
+  suite run including it, reaches this path when the setup checks pass.
+  The executable skips before dispatch for non-root users.
+  [Selection](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:280) · [Effective-
+  UID check](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:344)
+- **5.5 Record:** CMT and MBA already combine resource presence with
+  test-specific eligibility checks. The L2 and L3 non-contiguous CAT
+  tests have their own `sparse_masks` check. Only `L3_CAT` uses the
+  exclusive-mask helper in the local selftests. [CMT](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/cmt_test.c:206) ·
+  [MBA](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/mba_test.c:212) · [Non-contiguous
+  CAT](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/cat_test.c:352)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the unchecked write and the permissive format
-  calculation are present.
-- **6.2 Record:** `git apply --check` passed for both the submitted
-  patch and the width-corrected backport. No context adaptation was
-  required.
-- **6.3 Record:** Path-limited history and inspection of the current
-  function bodies found no equivalent capacity check.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The unchecked callback and failing run path are
+  present. The local MPAM driver explicitly sets `shareable_bits` to the
+  full default mask for L3, and resctrlfs exports those values. This
+  verifies the triggering configuration from the target tree itself.
+  [MPAM assignment](/home/sasha/linux-
+  cve/drivers/resctrl/mpam_resctrl.c:1226) · [Default
+  bitmap](/home/sasha/linux-cve/include/linux/resctrl.h:405) · [Mask
+  export](/home/sasha/linux-cve/fs/resctrl/rdtgroup.c:1015)
+- **6.2 Record:** **Clean apply.** The local file and candidate preimage
+  have the identical blob ID `371a2f26dc47b`. `git apply --check
+  --index` passed. Applying the patch to a temporary copy produced the
+  upstream postimage `0a417267dd744`, and the selftest built
+  successfully.
+- **6.3 Record:** The local file history and current callback show no
+  equivalent fix. In a controlled test of the unpatched callbacks, equal
+  masks still made `cat_run_test()` return `-1`.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, the SAA7146 PCI media driver. Capture
-  exposure requires the corresponding hardware and driver configuration.
-  [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/Kconfig:2)
-- **7.2 Record:** The last 20 driver-directory changes show continuing
-  maintenance, including IRQ initialization, allocation cleanup, and
-  V4L2 fixes. The table-capacity defect spans those changes.
+- **7.1 Record:** **PERIPHERAL** for runtime criticality. The changed
+  file belongs to the userspace resctrl validation suite. The kernel’s
+  cache-allocation implementation and ABI are outside the diff.
+- **7.2 Record:** The local subsystem history shows active maintenance,
+  including CAT measurement changes in May 2026 and Hygon fixes in
+  January 2026. The exclusive-mask failure path predates both groups of
+  changes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Users of enabled SAA7146 capture devices are affected.
-  The checkout’s existing x86 `.config` disables media support. I
-  separately verified a valid configuration enabling the driver, PCI,
-  and 256 KiB pages together.
-- **8.2 Record:** The overwrite requires a mapped capture buffer with
-  more pages than its table can hold. It is independent of timing. The
-  inspected capture path has no driver-specific privilege check beyond
-  access to the device. Real-world frequency is unverified.
-- **8.3 Record:** **CRITICAL** for kernel memory corruption. The
-  unchecked store establishes the failure mode directly. A hardware
-  crash or privilege escalation was not observed or used to reach the
-  verdict.
-- **8.4 Record:** Benefit is high for affected users. The unchanged
-  candidate carries a demonstrated format-negotiation regression on
-  PPC32. With the byte limit widened, the remaining backport risk is
-  low: the write-site change is bounded, existing callers handle its
-  error, and the format check preserves ordinary formats in the
-  configurations tested.
+- **8.1 Record:** Affected users are people validating kernels on
+  systems with L3 allocation support and no exclusive L3 portion. Arm
+  MPAM supplies a concrete example in this checkout.
+- **8.2 Record:** Once the test reaches the mask check, equal full and
+  shareable masks deterministically trigger the false failure. Timing
+  and load are irrelevant. An ordinary unprivileged invocation exits at
+  the root check.
+- **8.3 Record:** **MEDIUM for kernel validation.** A valid platform
+  receives a failed TAP result, and a failure affects the suite’s exit
+  status. The demonstrated impact is to testing. [Result
+  handling](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:157) · [Suite exit
+  accounting](/home/sasha/linux-
+  cve/tools/testing/selftests/kselftest.h:399)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  removes an independently observed false failure and preserves test
+  admission when an exclusive portion exists. The main cost is reduced
+  visibility of genuine mask-file errors in the TAP result, although the
+  reader still prints its error.
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** The case for backporting rests on the verified
-  overwrite, userspace reachability, existing cleanup paths, and exact
-  source match. The case against taking the patch unchanged is the PPC32
-  arithmetic regression. Remaining uncertainties are hardware behavior,
-  incident frequency, and the extent of protection on the separate
-  planar path.
-- **9.2 Record:** The checklist below applies to this checkout. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes a local driver that
+  produces the triggering masks, independent test output, subsystem
+  review, an exact preimage match, and successful local builds and
+  callback checks. Evidence against is confined to the overbroad skip on
+  mask-read errors and the test-only impact. A local hardware run and
+  exhaustive stable-list history remain unverified.
+- **9.2 Record:**
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **FAIL as submitted. PASS with the
-verified arithmetic adjustment** for the targeted bounds. Testing
-covered compilation and isolated boundary behavior. |
-| Fixes a real user-reachable bug | **PASS** — capture buffer
-initialization reaches the unchecked write. |
-| Fixes an important issue | **PASS** — kernel memory corruption. |
-| Small and contained | **PASS** — 20 added lines in two driver files
-upstream, plus one local declaration for the adjusted limit. |
-| No new feature or API | **PASS** — existing operations reject sizes
-that exceed capacity. |
-| Applies to this checkout | **PASS** — both apply checks succeeded. |
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Equal masks leave no usable
+  portion. Independent TAP output and local callback checks confirm the
+  skip. |
+  | Fixes a real user-visible bug | PASS | Two correspondents observed
+  the false failure. |
+  | Important issue | PASS | A valid hardware configuration fails kernel
+  validation. Severity is medium under the local rule covering real bugs
+  that bother users. |
+  | Small and contained | PASS | One selftest file, 22 insertions and
+  one deletion. |
+  | No new feature or API | PASS | Uses the existing eligibility
+  callback and skip mechanism. |
+  | Applies to this tree | PASS | Exact preimage, clean apply check,
+  matching postimage, successful build. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  memory-corruption fix.
-- **9.4 Record:** Take the width-corrected backport for v7.3.6. The
-  adjusted comparison preserves ordinary capture on the verified PPC32
-  configuration while retaining the entry bound.
+- **9.3 Record:** No special exception is needed. This qualifies as a
+  demonstrated correctness fix under the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9).
+- **9.4 Record:** The concrete improvement to v7.3.6 validation
+  outweighs the bounded diagnostic drawback. The upstream patch can be
+  used unchanged.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject on `origin/master`, read the commit
-body and trailers with Git, and verified upstream ancestry. |
-| 2 | Inspected both blob diffs, line counts, allocation, iterator,
-setter, and error returns. Both patched translation units compiled as
-x86-64 kernel objects. |
-| 3 | Ran line-limited blame, inspected the initial import and later
-commits, checked release ancestry with `merge-base --is-ancestor`, and
-searched path-limited file and author history. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Independently fetched the thread with `b4 mbox -c` and searched the
-archive by subject, author, and stable-list context. The direct web
-fetch failed; the `b4` thread retrieval succeeded. |
-| 5 | Traced V4L2 dispatch, driver queue registration, videobuf2
-allocation and initialization, all three shared-builder callers, their
-error handling, and the separate planar loop in local source. |
-| 6 | Verified the tag and Makefile version, compared the two pre-patch
-blob IDs, and ran both apply checks. The reviewed driver files remained
-unchanged in the checkout. |
-| 7 | Read `MAINTAINERS`, driver Kconfig, board configuration, and the
-last 20 driver-directory commits. |
-| 8 | Ran the patched builder with a mock DMA iterator at 1, 1,023,
-1,024, and 1,025 entries on 4 KiB pages. Return values, padding, and the
-end sentinel all passed. Resolved a PPC32/256 KiB/Hexium configuration
-with Kconfig. Compiler checks on the actual format function showed an
-ordinary 640×480 format returning `-EINVAL` with the submitted
-expression and success with the named `u64` limit. |
-| 9 | Checked the adjusted arithmetic on PPC32 with 64 KiB and 256 KiB
-pages and on x86-64 with 4 KiB pages. Compiled the adjusted video object
-and checked it against the local stable rules. Full hardware capture and
-independent runtime-test reports remain unverified. |
+| 1 | Located the commit with a path-limited subject search on
+`origin/master`. `git show` confirmed the SHA, subject, body, author,
+committer, and six trailers. |
+| 2 | Inspected the patch, `--numstat`, test body, mask readers, and
+runner. Confirmed one hunk, its exact scope, both result paths, and the
+shared error return. |
+| 3 | Ran bounded `git blame`, inspected `b6dfac9486867`, checked
+ancestry against release tags and `HEAD`, and searched the file and
+author histories by path. Verified the introducing release, callback
+origin, neighboring commits, and existing prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved all five revision
+threads and read the relevant reports and replies. The direct web view
+failed, but the downloaded mailboxes supplied the discussion. Stable-
+specific searches were inconclusive. |
+| 5 | Used `git grep` and source inspection to trace selection,
+privilege and mount checks, callback dispatch, helper calls, sibling
+callbacks, and TAP accounting. |
+| 6 | Checked the version with `git describe` and the Makefile. Compared
+Git blobs, ran the indexed apply check, applied the candidate in `/tmp`,
+and built the original and patched executables. Both listed `L3_CAT`.
+The reviewed checkout was unchanged. |
+| 7 | Read the relevant `MAINTAINERS` entries and the last 20 path-
+limited subsystem commits. Confirmed ownership, activity, and userspace
+scope. |
+| 8 | Exercised the real before-and-after callbacks with controlled
+resource presence and mask reads. Equal masks changed from `-1` during
+execution to skip during admission. A usable exclusive mask passed
+admission in both builds. Missing and malformed mask data also changed
+from failure to skip. A normal local invocation exited at the non-root
+check, so the local run did not exercise physical CAT hardware. |
+| 9 | Checked the evidence against `Documentation/process/stable-kernel-
+rules.rst`. The decision relies on verified local applicability,
+callback behavior, and the independent tester’s report. |
 
 **YES**
 
- drivers/media/common/saa7146/saa7146_core.c  |  9 +++++++++
- drivers/media/common/saa7146/saa7146_video.c | 11 +++++++++++
- 2 files changed, 20 insertions(+)
+ tools/testing/selftests/resctrl/cat_test.c | 23 +++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/common/saa7146/saa7146_core.c b/drivers/media/common/saa7146/saa7146_core.c
-index 70d6ca00513f8..b705c4bcaffa9 100644
---- a/drivers/media/common/saa7146/saa7146_core.c
-+++ b/drivers/media/common/saa7146/saa7146_core.c
-@@ -252,6 +252,15 @@ int saa7146_pgtable_build_single(struct pci_dev *pci, struct saa7146_pgtable *pt
+diff --git a/tools/testing/selftests/resctrl/cat_test.c b/tools/testing/selftests/resctrl/cat_test.c
+index 371a2f26dc47b..0a417267dd744 100644
+--- a/tools/testing/selftests/resctrl/cat_test.c
++++ b/tools/testing/selftests/resctrl/cat_test.c
+@@ -357,11 +357,32 @@ static bool noncont_cat_feature_check(const struct resctrl_test *test)
+ 	return resource_info_file_exists(test->resource, "sparse_masks");
+ }
  
- 	ptr = pt->cpu;
- 	for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
-+		/*
-+		 * The page table is exactly PAGE_SIZE large, i.e. it holds
-+		 * PAGE_SIZE / sizeof(__le32) entries. Buffers needing more
-+		 * pages would overflow it.
-+		 */
-+		if (nr_pages >= PAGE_SIZE / sizeof(__le32)) {
-+			pr_err("page table too small\n");
-+			return -EIO;
-+		}
- 		*ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
- 		nr_pages++;
- 	}
-diff --git a/drivers/media/common/saa7146/saa7146_video.c b/drivers/media/common/saa7146/saa7146_video.c
-index 733e18001d0d4..c895c90b13785 100644
---- a/drivers/media/common/saa7146/saa7146_video.c
-+++ b/drivers/media/common/saa7146/saa7146_video.c
-@@ -410,6 +410,17 @@ static int vidioc_try_fmt_vid_cap(struct file *file, void *fh, struct v4l2_forma
- 		f->fmt.pix.bytesperline = calc_bpl;
- 
- 	f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
++static bool cat_feature_check(const struct resctrl_test *test)
++{
++	unsigned long mask;
++
++	if (!test_resource_feature_check(test))
++		return false;
 +
 +	/*
-+	 * The DMA page tables hold one entry per page and are exactly
-+	 * PAGE_SIZE large. Reject formats whose buffer would need more
-+	 * entries than the tables can hold.
++	 * Test requires an exclusive cache portion. Some platforms may
++	 * legitimately report all bits as shareable, skip the test if that
++	 * is the case.
 +	 */
-+	if (f->fmt.pix.sizeimage > PAGE_SIZE / sizeof(__le32) * PAGE_SIZE) {
-+		DEB_D("sizeimage %d too large\n", f->fmt.pix.sizeimage);
-+		return -EINVAL;
++	if (get_mask_no_shareable(test->resource, &mask)) {
++		ksft_print_msg("All %s bits are shareable, test requires an exclusive cache portion\n",
++			       test->resource);
++		return false;
 +	}
 +
- 	DEB_D("w:%d, h:%d, bytesperline:%d, sizeimage:%d\n",
- 	      f->fmt.pix.width, f->fmt.pix.height,
- 	      f->fmt.pix.bytesperline, f->fmt.pix.sizeimage);
++	return true;
++}
++
+ struct resctrl_test l3_cat_test = {
+ 	.name = "L3_CAT",
+ 	.group = "CAT",
+ 	.resource = "L3",
+-	.feature_check = test_resource_feature_check,
++	.feature_check = cat_feature_check,
+ 	.run_test = cat_run_test,
+ 	.cleanup = cat_test_cleanup,
+ };
 -- 
 2.53.0
 
