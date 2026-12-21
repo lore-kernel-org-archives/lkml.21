@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857537;
-	b=t/2li0WT76rS4+OZ2tBnkfLk3c8Blm69aMNTp7rDMnjtSl0fo/YoP6XqnSxP/wEG2Rgh
-	 /MwvUnQ08FuDppMfDFW/okCU5ZP7TiDFmNS1JvUHRSZsPgVXmJblub9ra5njvsPXIad7G
-	 XsgoUkKKSPlOORCCxBrGIYApcmtA4UdEAN1FUWlvVlvE/5hdmA4KT/ik9SlIHHyVCYCM+
-	 rhX9432MyaUCg+aSAnT3UH5U8zVaG6lny3gI53s5+Om/coyNe0XHmLgvwyJelj8upEjgp
-	 Ilp9i6gwVXE17mcWZg/o2YZ53CqdwG64aP6Lo/mz217METe/T/mX/fkwpPCl6zEoF/g==
+	t=1797857612;
+	b=jcyNi8/u3236zqtsM2DqqILCUgSbPtBYgdfAyqqBy2gkEiiqpj+21oK3jKvQfzYqPqMp
+	 PMwG1w7zCVXxz2DA9C0INlIWri7JHH5P2lO5OD1yXyqsJZizxBWIxfKmEWrQbxe/n/ACy
+	 Y6piDVMfbjwRHxhjKECXq2/mi0rS3vmzG31LLm9k05ugANClqTNYy/XHrQZmUrnT5f2iB
+	 Gujto/R2ZDsrFnxQ73s22dNH/pUWvTh1F27f8KHTn+C0eUVLuB8q5MphwHIPlR3YuvK+d
+	 K8AF0Is+7RxAGrlsAiT2Cv7D0k200ZVSpQawDkdxJxInEWbrmRRJBY09jvX0Oha4nNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857537;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QK7XTkIZFkUdqalcUHfDr6bmrk5cxvOC/naEL0hBxto=;
-	b=ntNH44zaJeOUQ6J1DIfUKQ3nrVj9IIyIj9efmbAl8gLCTqgBqR2AI5CR1ZdZiRcdHP28
-	 VARKJolkCwWCTJHMTPMjP9sfRFHw7s+cUMJ4YS4frlr05vFk3KhiPiT/13U2o35TZeoqN
-	 GMuUTgOUVfEqsBTvbfPa2vfuaSkWv727yxk/PfxYBU2cCFXOPbiDLMcSqUhc1eWyNbqGu
-	 2GuIs0OSnHeqjme3OMpD+auywyqPJOD6V4B1AaChda7qYWhkk6NSmLAowKjyWe/D7sA2i
-	 evamUG8pDEI9JJW23ZL9Ft2McRbekqUfcmJfQWJsSHEGSDwXRSzSm69ogY5Qeqz+nuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857612;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
+	 In-Reply-To;
+	bh=x4QvF3sdkCG23lTe+l/Z1dE2VLFbUJRubNeJ3QGWrLc=;
+	b=JUWQjEYI6armHrAeUzaI1kd7kwnQK2NlWFy1YXGUjkHLJbIZFKZnDIKR4MHCr6EQtYdd
+	 ECol1bpq0fEbf5du+iXoKFUJ5bR2EO/pxFurucSdNQlrmaIj64tLoyg38Kz7p9pelnroe
+	 y7H7ww1WzpbPRpjyPwTs3lnRBwJYpZeHkl8dhm472cI4z3FDiICyra+hJLiuyPyauw3sf
+	 9zb3TrduaOz+jiNBTdAypaHp0H/fdItuuuKZ2ymyIYriNEQ0PFniPEmGBF+fWMgHrmioa
+	 /WWkB7pqNzlRICwHBMAEIEVYGHMq5mjegzKJ50sMlpCJGC4DtV56k1Xb1pYuZ213QJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VpDv92BO;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EE8606A31A;
-	Mon, 21 Dec 2026 12:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EE8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VpDv92BO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797857535;
-	bh=+rVVz+cizpHp+IG4g8+Bksmd4VKW6GGdjWQlGtRZPFU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VpDv92BOCbNc5zs8oKHo5rTDnyNaIPyp+xeuxVBgbU4BMwSjd58vUYkw5MnyM57CW
-	 E9q6re+I/TqjeWc2K0V4j09+pWmznUM3iWEU3ujdagWh42AVhBF/6O7T5IXCh9xzci
-	 LrW+UgtQwQhmMsr1lTk7xGy+TSH9wJUf6r0XUdOb/DZRLdnhf2JctI3MMAN3dZoZLj
-	 NJZAUcUxW24DEhv+fEw0aHt73C2xZMZ3ycc8q0YeE80i5qljNjT8efJo1DCqMUA5Tu
-	 7Pmb0ZDh8stBnQSZBY7mmn2zkhhe3b7BszZHpo9V07tGuDCtVqzOuax2aMvP8BH0+k
-	 WLVqEO99Sab5A==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=CskIItit;
+	arc=none smtp.remote-ip=95.215.58.102
+Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 162C317E0DBE;
-	Mon, 21 Dec 2026 13:52:15 +0100 (CET)
-Message-ID: <718d063d-9eb3-42f6-8a47-57b1a5d6f69c@collabora.com>
-Date: Mon, 21 Dec 2026 13:52:14 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3876A606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3876A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=CskIItit
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=D1JY8joYQAN2tCYgJeqcByKstlNYCiMa2bfhjEfXWeo=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797857609; v=1; x=1798462409;
+ b=CskIItitiPVqImAa+D0M792voixXLcN1ruilqjc6ytYJCX0r6R3vVh7uoMbCTlXOFeyH1GLF
+ hntrCdPFhZOqYzARs2QJgGUIEWhm3OijT00robu5PjYQ2GwBVay6+Xu533qfJtkYUcJUM1ZloxH
+ UnaTHmJ9Ighs1b0bD8g+bE/1w1iMsVyO2ddnxQjfPRZik5YNaUVB5nk3K8Q95sTMNHNzsANo52m
+ Tn+OuE7uTbiGBk1wXtQ86XqpDWLaWw5bbMo5obMjueljj/YIWBFR5wtG5dKckhFmAD7SoO2TkFi
+ p8nikIzof+ZE73Uf6wMKaBQv7keUiBT0soRKo5NSQa3qA==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8d1d5c89011f36d4;
+	Mon, 21 Dec 2026 12:53:29 +0000
+X-Mizu-Trace-ID: 8d1d5c89011f36d4
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,52 +57,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mmc: mtk-sd: add mt6572
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson
- <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- Wenbin Mei <wenbin.mei@mediatek.com>, linux-mmc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-References: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
- <54d000a0-8d5b-4b79-8c67-3310b59767bc@collabora.com>
- <z8H_7NNeeshPlh2dI_gORI8dGCSOq3YlBWwlNF7VGMEfz1OWFFzUAP95USwKzye8xPK53kA1k8Z59cLuqEfgOP58v9s4m4jKshEc-reDUcY=@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <z8H_7NNeeshPlh2dI_gORI8dGCSOq3YlBWwlNF7VGMEfz1OWFFzUAP95USwKzye8xPK53kA1k8Z59cLuqEfgOP58v9s4m4jKshEc-reDUcY=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 13:53:23 +0100
+Message-Id: <DNQFBWVX3GZF.2GZAL4CF43TBD@cknow-tech.com>
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Midgy BALON" <midgy971@gmail.com>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>
+Cc: "Heiko Stuebner" <heiko@sntech.de>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
+ <conor+dt@kernel.org>, "Chaoyi Chen" <chaoyi.chen@rock-chips.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>
+Subject: Re: [PATCH v11 05/05] arm64: dts: rockchip: rk3568: Use the
+ NPU-specific IOMMU compatible for the NPU MMU
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261221115714.99826-1-midgy971@gmail.com>
+ <20261221115714.99826-6-midgy971@gmail.com>
+In-Reply-To: <20261221115714.99826-6-midgy971@gmail.com>
 
-On 12/21/26 13:04, Roman Vivchar wrote:
-> Hi Angelo,
-> 
-> On Monday, December 21st, 2026 at 1:57 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
-> 
->> On 12/15/26 20:54, Roman Vivchar via B4 Relay wrote:
->>> From: Roman Vivchar <rva333@protonmail.com>
->>>
->>> Add compatible string for the mt6572 MMC that is compatible with the
->>> mt8135 IP, but doesn't have a source_cg clock input.
->>
->> I bet (and I'm 95% sure) that it does have one and that you did not find it yet :-)
-> 
-> I'm pretty sure it's correct and this SoC has no source_cg. Unlike
-> newer SoCs, topckgen muxes are pure muxes without gate. I have checked
-> a lot of downstream code, but I wasn't able to find any topckgen mux
-> with gate bit.
-> 
->> Please add it along with the other ones that have it as optional - you can thank
->> me later for that :-P
-> 
-> Do you mean add other SoCs in the same series instead of per-SoC patch?
+On Mon Dec 21, 2026 at 12:57 PM CET, Midgy BALON wrote:
+> The NPU's MMU is not the same revision as the other RK356x MMUs: per
+> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
+> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
+> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
+> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
+> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
+>
+> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu
+> (binding added in the previous patch), so the rockchip IOMMU driver
+> maps it to the constrained (GFP_DMA32 page tables, 32-bit DMA mask)
+> ops.  Leave rockchip,rk3568-iommu untouched: RK3576/RK3588 DT nodes
+> list it as a fallback compatible and must keep the plain v2 behavior.
 
-No, I mean that there's a big section containing lots of SoCs down there, and
-that has source_cg optional (as it has minItems: 2) - add it there.
+If a new version is made, add the following line/link?
+
+Link: https://lore.kernel.org/r/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-c=
+hips.com/
+
+(or to https://lore.kernel.org/r/fd4e087a-982e-414f-89b0-96505ca2878a@rock-=
+chips.com/)
+so that the commit documents where the reason is coming from.
 
 Cheers,
-Angelo
+  Diederik
+
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  arch/arm64/boot/dts/rockchip/rk3568.dtsi | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/d=
+ts/rockchip/rk3568.dtsi
+> index 7d16dbb27..2117ce4b7 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+> @@ -29,7 +29,7 @@ rknn_core_0: npu@fde40000 {
+>  	};
+> =20
+>  	rknn_mmu_0: iommu@fde4b000 {
+> -		compatible =3D "rockchip,iommu";
+> +		compatible =3D "rockchip,rk3568-npu-iommu";
+>  		reg =3D <0x0 0xfde4b000 0x0 0x40>;
+>  		interrupts =3D <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
+>  		clock-names =3D "aclk", "iface";
+
 
