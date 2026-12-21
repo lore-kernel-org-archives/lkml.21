@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890664;
-	b=OZHLt8RXGgVoNsfY97eXoy8gkXDNcnnX7hOPolVhGelwn8PVpnr3sonoSLxW/Iv00on0
-	 ujZJAb/d64T+DKFaNUFNAxNBw+PS/rmQD3qYaa2ULzajBJdh5O70q5l1E3vQXslhfWZg1
-	 Mpp8ruAVKLYVwFRsse8NFPiAzh6lx10syhpfFagVUnnfUGMg5Gij3ukss2MIgxzETBwZw
-	 Vu+jTfUjICwljoLZYcCr0b+IiiOc5hjClmV3yNpkH/mHOFigWO9Rb4CoMKZA3t7eQ/sei
-	 4UwVPCTFjiEBkhHOUXbvhlXOscGwKHZ7BHjLftjhWLWzHAfFXjwTF6hFGtTs+KUmIrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RmuIDIKHJeeMK4pAaViNOAVlyuJidx/+JtHPouvohbo=;
-	b=KAwr5+6508eojoyd8LLUjAK3/4/3KrhRwznRXsKmR+SCQL6L2Lzd4igl2LNKgJFHMC9g
-	 lRqmdjoZA8VQBeFuh7e6RjRPFr0G3gxFioNpj6fmcK1rp15929uM/KLAnhqQ9RtZh6iqM
-	 mSodZ5I4VCmb885BPKxTz+aDzRsAJaVWyhq7NpRhiAgeq4BsoWzIeb/b9JJ5ZZSEFx/EK
-	 y6dL2X+okdUjQAaGpa6D36Bg7uuotOogSSoomAMTQNQMbcUkqKz4fzzoxpCu4VtUdIbw5
-	 88Y7NTcJxpmamHPizY41Ekh7ahuvA1kEV2LcIdNLCRxhaRY8ZyAHyYajJtHRvfPwMmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kp0URLjp;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797890724;
+	b=rbFUThU+2rh7tgEWWMGjdmFXDUorh3sko3CZlEL9a36SttRPd86FfW9kzeTE1CewRym/
+	 6b98DhLkWJUjXkdUuKGs8ysUpGzcn5rNiUx465woMsOscq0oYXdUHyq8UzCep+kIiJXHK
+	 nghPtcqeNeJNTWv9WBdAQPS1jaLo45q5HAj402I9bwKOR3qnvcXbwu1rKb7hakSs1o3NX
+	 8Li1ZH34EMXWRAtfObxgjYw0iL4xuIXgIfkkgInQ4saTih3wD8yHtIpss2GY3XKQIh5Gc
+	 T4OeChYbFLgzeyLiJu5fRR5PMjwxOOLeXT6A6oadEHbq173cWkzUIlsBk1EyWV9ZM1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890724;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Content-Type:Content-Disposition:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CI4D/+MuihOifeotxuOPlbcVUV3mqPTzTLIfLmS+oNU=;
+	b=h2QPtyAFR8bMooG37P8ChifKjm+o9cwtKQVR/Bdx77zzgAXyyhtYYq76bCk0OhMKj9KD
+	 hecQJ4PH5NwrQ46vgSFCEJ4EcSJoKBbm0wDbcc+pueKgDUyFF/d8WulMoEHILkCZKIsS9
+	 EgOEh6Xk4ZHOW0l+3Ujc735viimWBp9rMcbj/75d064wxKsnunPPTFlKm4+mRLzlIZ2oy
+	 tFBfQmP3ZNRBXWwcmu2pLLk1kjEVM+BPRsbWYsIMb8Oh4t0asgVFbeiRiTBIHtmgxhMor
+	 /6LQYkGNm1iKmEpqIFGumb7GYEU+osNE7vmXh8qkkegCHkSOGbbSP4vgH7qlgLpDCWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fL1D36zr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.16
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013016.outbound.protection.outlook.com [40.93.201.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ED7606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6ED7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30275606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:05:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30275606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kp0URLjp
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso54737f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:04:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797890662; x=1798495462; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RmuIDIKHJeeMK4pAaViNOAVlyuJidx/+JtHPouvohbo=;
-        b=Kp0URLjpth8bso0mepDHmXlXQ3IbkyXuVsdjStfm9e3cQJnKGTMnVrfxZi/WIbvKi7
-         jPSkEmESFDH193gyzw1h9blqDxKqvdqpyw7daT2mAg1QAbh7cMR8pvpqCRalg6UAslmn
-         LwMb9wnhxKwqxf8oycvbibGC3lthaicQ9N/F9WwVf0ApccuarCrCD0FPcagBD8LK8zBl
-         EQ14Ih8g2WI/EL6IouFmNI0jKHDyGizJkujM+HEhxtnZrz174EmKxNi2GPw9KZCtNEMw
-         zzd90iVhcExt+TFINMVPq9cjvsZMHNoppFAjWtrqyl3JYZL0CA0fZaEWGjtmfcR2EwuX
-         qclg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890662; x=1798495462;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RmuIDIKHJeeMK4pAaViNOAVlyuJidx/+JtHPouvohbo=;
-        b=UV+5CeUe90h2tLSC/RX+wwXros5rmPvWv1e6P5hlvxdFovcA/xRnkSQey5X9jhNkrz
-         e+5lBw1cQ6lDJZXrAyRl6UbF86wShw5HKmMqh+UZAknG1l+lQy6aM0PfV7BFrrsj4rJH
-         0VWLuLgO+K+t3F/XcGA0QmT579sZVVVm3Ptka20lb6CDZtCosJ5Jp6uGozh2OUJXWr1K
-         u3nfynzclN+xSi/cNTZFc96W5Kzd0keyuNOFcoB5XFweXfPC6pPjFKsjeFIPArTEviDq
-         z2G9wb49O/xVOLtT5vh1J3rSjrGUZsVShN+Z50Zg3B719joxko08fmrODjuFQEUJKSwf
-         mqCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaNVuK/Pwl568Ghmg75nUDD95DJpJewqZHCDdg8vpiFEWAmsrnW0Bc2ksLcWt20KH1pk/kR6ZD0APtZEo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkKGjOQJ2s+a9uqGta/EW3k1bmmncdSJWbxJ/gvnQwqpBzqUj5
-	yVpoFALtIl/pdGFT9XpoECbQ5mbIOLw89w7pCwB7vZFMCTedWCvGe7KR
-X-Gm-Gg: AZFdTZceZgk9QeybI6l/hF9HUG6X5BfjejmMapg+jtSWuzpushB/85NwI0PzhKLOSWS
-	V34vIiAAxlrH0LO9vWXJ2Hg2onpxDbd49jEV7CgvKUJXehl5GYm8ud0Gl+dcLn7eU4N30yJLFUt
-	VPXww8FOjsseYeX4ShwvG431ROczQ0a3KDnCSoxOxwa2xRC41qTJj4R6lsmyCjUVbKQmEuDtVm/
-	ADRx1pYopmraz0VIZLNq9PQK4+nj1P00h5v7QAYy8W6TGn8O7rHDgFMWA45ZzeLlUdk0zrBDovO
-	fltt4qtdFcbgevsUnHfXgT52utPuvqERF6WPJKlycSadg1jRRFuQ/ivu9fJVV20ZyE4C5bbNuLT
-	1iOn5E6po7Ft3ad3BVXIDEBICxNs3qH0HR6H8aT0WHT6i2gji1M2DW/7glZccC/9csFMRtQGS0T
-	64iZ/uAJUq/RSoB+GE1pBeNyTe7ZR8JdaIw7RTlRP2t9iYQ0103rpY/co6TMf8rf/oKd83CZcAr
-	RvXDZbxJLrMVQx28PfMPyHpvu/2lYCX2O+3OC/8Fa3Wm0/LTA6yDt/r2CwYJMaC7oNLETwbT35V
-	uwrNxnD6gOp5/GZ5J/R3yEzmNS92F/asMrSKL0olaEjZExtoMOpIteDwh7pV0k/0dhXf4aM0Bzn
-	mVwQJUOj8ODt++3evLvW5fPic2cdUqUdwFd2r7fANRegr9NTxxngfrdXs3Zchs0deMVhF+NPvRd
-	AnsASgv1/n6rpbl4OHcD0ZBJee
-X-Received: by 2002:a05:600c:3ba1:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bdcf8c956cmr2272675e9.14.1797890661826;
-        Mon, 21 Dec 2026 14:04:21 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm251536695e9.12.2026.12.21.14.04.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 14:04:21 -0800 (PST)
-Message-ID: <8d905487-3c5b-48f6-af7c-f29695f35011@gmail.com>
-Date: Mon, 21 Dec 2026 22:04:18 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fL1D36zr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q7xqTEbFRVpC1uKjVlNM09LABN0N81iOqsf332re3EndShuo2mue+jL0pFofx9hwtlTRtFlluLJ8G8vR8IegfxNR07iDIoHwWqUcmVqCwSg7U3FR4FWDAu5eCLSFHD4DHuiGJ7tBnQOEy2RAbN7g74421USe1GlHVFSZ0b4J88oYpPY76xjwtE066ei1MClWgymAzPh42hgHdnu2EFMnw9mZ2pOdA7ZjuZTzc5cpwY7lRKNd9DlciJOn6VF50F0ApGlGWTh/vSASIBe0GO8Wn1iZmNRJOiL4usiMHU5Rp0zGBv+Fn+Vd2O4I6TCx+fplU+15Lcm5inZttKYLzi0SLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CI4D/+MuihOifeotxuOPlbcVUV3mqPTzTLIfLmS+oNU=;
+ b=qncFhBJVRbYsUp+Hq5gzwHzyY0LMB5hdzwnusTImZ7qYvrY4vDShomGeNIfDeNiSDRU0DmgondtFZiHDLqOjs4CDUWYVbjwUNiew956uqpW10vgEKCLAyo/DH+OKAOweyUoIycjjzkpBkwiBqmkRWQmWdUVdTr5m6RFXg1RSU6CcYZQNmt/XTJsnL1iviNM3rDod9ie07oTZbgXE5344zD7Bbnhta4Ff7/yTRYKXhzQkXFxG3oLh+F0Yh7XcZmiZKze56jcogdx6xAKqBV587vIKjKgG8A2GIyUVSXqkDN+1HJ2ttXXs6ngXjS10GgAnvqazRG3xoYmwD/mff4LMVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CI4D/+MuihOifeotxuOPlbcVUV3mqPTzTLIfLmS+oNU=;
+ b=fL1D36zrqbI7tK/mvh54t854HnNs/TrRVR2P8teklCq8/quCckquka8b+4s2WmpWJHwu+4pkMrERjvInCjbbFAhMjtQ79ne50XrupOP4qjTCoL8+tx3KQveXNLDBv5nE8H8oUwrX/H4ORnmOd3XILFMlqkciQGOC/uovdeTZe2Yby11hgUeakEX3nwrp5y9sMgw4BXiVflkFIParDq9R35fyZxsKuSFR7Tz7TsOMy9u4QOHdvzQXkbKhFLN6DhEKsXP9rgTxzaEder7M0v3aqaFWOcs37SWL7pp4DAJKyDYVjhUjp3MavuVyzQlFvJB9lwjStOylWHKq4nXMJS9+eg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
+ by IA1PR12MB6212.namprd12.prod.outlook.com (2603:10b6:208:3e4::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 22:05:20 +0000
+Received: from BL1PR12MB5705.namprd12.prod.outlook.com
+ ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
+ ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
+ 22:05:20 +0000
+Date: Mon, 21 Dec 2026 17:05:19 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-kernel@vger.kernel.org
+Cc: Yury Norov <yury.norov@gmail.com>, Masaharu Noguchi <nogunix@gmail.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Tzu-Ching Yang <shingekinocore@gmail.com>,
+	Hungyu Lin <dennylin0707@gmail.com>, ynorov@nvidia.com
+Subject: [GIT PULL] bitmap fixes for v7.5-rc1
+Message-ID: <aymfuHr9B1lOK0if@yury>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-ClientProxiedBy: IA1P220CA0020.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:208:464::13) To BL1PR12MB5705.namprd12.prod.outlook.com
+ (2603:10b6:208:384::5)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,107 +95,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] io_uring/zcrx: fix mmap offset collision for large
- ifq ids
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261218181023.118-1-ndokutovich@gmail.com>
- <20261220172759.35316-1-ndokutovich@gmail.com>
- <20261220172759.35316-2-ndokutovich@gmail.com>
-Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <20261220172759.35316-2-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|IA1PR12MB6212:EE_
+X-MS-Office365-Filtering-Correlation-Id: e51cc144-a9ad-426c-10da-08df5fae8111
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|23010399003|376014|366016|1800799024|56012099006|11063799006|6133799003|261009223027099003|18002099003|260925021311599003|260925022911599003|260925021911599003|261022113327099003|261022075727099003|261021121427099003|261028144727099003|261021123027099003|261022115727099003|261102123227099003|261022105027099003|261026130827099003|261021135927099003|261026140227099003|261026121527099003|261021130227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	tS8mBEwj89EpeIxOI3fT8Kl7JzL5DntAfHwY7BrBpPoTDEQuLudskNZhlA/il2K0ywsXVwhnjgEXO0kMmtL/q3pzot/KcMpgNdDfghboNYwCCEDoAp+K/OdCWlKSDdE0gRssJI8zNefihJ0Zr4TGItZyLyswPiFFykqzYw8++9IH7mhYGocvT01M/jc+cNtZNPQHeyxR+s2461i2TC+5FLki7AtY5ZAGOS85yzW0a9tlrIaZPfEQukQiZ+iIuegSEEZoxUzU5Kjc7czfBotAEX3t/tL9JIvMS8uyl3orWtT9feTSc6S83gEMBA5YDefjF6hoW/VI58+ht3W0O9aAOxMn7w8RDUk1K84lOAF6N0HqUpWbwXDXXQnYojrrOtKxIC+1kZhpktytM3IHr7O2sDOrQSWjqSs9aLZBBwEjH0t+07lJJbZpVv9UmMWvYzFJ2J1Cwa4Z2XfZXz085fnUodtfVh1eHutxdsE1dst+1PTSkCyw0AICd/MuQkHYcnxL6YetEu513gQ0VAht6IxC11x4oZ5Ln2zSnFkBKHdiaz+3zf6Mj6rHS2wEJ/0nVSJyJCoGAHQ3b1qkH3TK5Uw/f4RBHYFONTWCn+L1Xy561kLdSOKgo3hTdaOTHZ5RRfwougxojZRLFWtbtTN0KRAj5AUhDP1x2TU+K46GmnB/7AQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(376014)(366016)(1800799024)(56012099006)(11063799006)(6133799003)(261009223027099003)(18002099003)(260925021311599003)(260925022911599003)(260925021911599003)(261022113327099003)(261022075727099003)(261021121427099003)(261028144727099003)(261021123027099003)(261022115727099003)(261102123227099003)(261022105027099003)(261026130827099003)(261021135927099003)(261026140227099003)(261026121527099003)(261021130227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?/kbPADamsiNVtMfG7pu6QIrd9IVah9o2GVD192n+Hg6w1FAhw95xn3mI4UjX?=
+ =?us-ascii?Q?esRnW1gXM4JPW+sDLdxflXma7RjzaDRJT3p5I1uk0A3bgKRnO+OtxTMESAGU?=
+ =?us-ascii?Q?Gh2rYOs7qZz2IHhINxdPJJaq1rqEGQ1MhYdxX/HX9kjaE/ttGpxV42+Z9uZ9?=
+ =?us-ascii?Q?F5R95wSMH5AwcKFNjYMFTHPHxWClCeTJEFRBKjozIbskjmupibdey2upeio9?=
+ =?us-ascii?Q?JrzB58QWZEaSa+mUCorEyKFARcrrOAOoO6k36965wZ2ytowGZorBROE44HAA?=
+ =?us-ascii?Q?PXGoH2GHLdbE1Og8wFK1XzCrbeRVKn1P0qfAo73IOxKYkHrcqvmbMvpFVr+M?=
+ =?us-ascii?Q?G9h+hhX8iz/qAxlgo8ZN+bz6IbWHQavswPZ61AC55u2cTOFzNNWirajjj9Og?=
+ =?us-ascii?Q?XB1cueORR/uwD9SBvZqWd5DoQ8ZZ+uNAWDHjnDS0dG5SCnGJ2AfI3b3fvxm4?=
+ =?us-ascii?Q?syzI5siekhNMmFoC4r/fDjVc/euZVipbpAkc9VosGr4wrSvUJanc1k6HTVtv?=
+ =?us-ascii?Q?zROe7N6CFgOR3teqctPEuwPVcmSsVzb5NFbSNSaVu3G7tE70FK6PH9Wz5tBy?=
+ =?us-ascii?Q?tIXwFO+A/t3U6heZz7XPLLUfXzHMVRejHG0VtB/UrhTSUnkJ1rXCirZrgqny?=
+ =?us-ascii?Q?lKiC/KtuMy2nr8TA0ECAwNV5icrIupAK5NqF5BPALEwVRW2wFWwi9LzHwR0r?=
+ =?us-ascii?Q?47MINQF/PUBZulIP80sRXPVQrMaO5mZ9Nln0U+It2XkYoRcdtqsCLvJvQR6Q?=
+ =?us-ascii?Q?t6fwwXvSQx8q2GHyZV3tCw8Bs7PojFam+zD8YV080aWJyzGahDSqBMuWa4lf?=
+ =?us-ascii?Q?Z3e1+Zh4AcP6Vjl4ULm5c/oGAg3HVa1/gGKercE07ZpSTq2IRleJrVqfYD6T?=
+ =?us-ascii?Q?cx63LnBC4XSYnhHrmEO2RJBAkR2Gm5Auee5TzSaWOj7wj0A35llhTwZlbEah?=
+ =?us-ascii?Q?x6VHXb171Hr/DtMOIPbdLGYG9kn1XJA6MSGLOEr5SOaytDzS9lWyVq5rR7ms?=
+ =?us-ascii?Q?PR0zvPQutzhu5cvHSG+mKl1i1lRDdwZuCJH985ox2vsF6MtXEvKadFd4NNhd?=
+ =?us-ascii?Q?WD2qlLe0mtGNfdcOc5/w7tdIrCR2IOnXnKx+jOPITjb90xRiwZmpngDEAWPB?=
+ =?us-ascii?Q?n12fUfT8B3jUrXpE/Th4ie1J60XDAvMGT5hNbch1G+m/R2ZOTXMNK+O3xiFY?=
+ =?us-ascii?Q?xBBl2igWU32FQYqU6D+WbfLPjvasrVil9Dep5vow4z61+fWt70VK4Di+ceGF?=
+ =?us-ascii?Q?6W+aREeWLjIMyLBbNXl6V669PHdjZo7SHI09fW/fPTa9lL9mr4bKi1jmRAk0?=
+ =?us-ascii?Q?fgJPPOnnSXPhJGr4GyeMfKG+amTQvMv1dzAKXgTYKZm7u6K+XeO0yCnHGYGw?=
+ =?us-ascii?Q?84tdJNcRz8VUUVjOKkvKiZ4iyTo+ZtKc2xcw9w+f0BfSjvE9ChJPPmLsfRxL?=
+ =?us-ascii?Q?r54nc9p3hscBvZNSa3hJByJ2MubmXmPe4CvPYBh0wdB9VDZ2B8GqehTQUidB?=
+ =?us-ascii?Q?VMUlVHfEd1pq7PKJV/S7dzOsbIlxmXJOs0MIEZVxHZzpehUbRrhAEZPij6rF?=
+ =?us-ascii?Q?kBAlU3PvWApXK4/VlfGqgHdIWKfmNnbmTVJPsnMIykfwkZZfRzUAV/Kc58fs?=
+ =?us-ascii?Q?yIhQ4ozfjInsD2EKBTl7esicS8d1aL+jRk325IDnrEdTj3CK6XzvfqFZDq2B?=
+ =?us-ascii?Q?j/pJnA7MDSfbqxpZHeLPOK6xg5BB0PhVXrNs7F1ErYz/11bM3IZGOIXwDcdi?=
+ =?us-ascii?Q?KxFM9AZ8/XOFujhdAVwic78NZuUnmO/baXVX8sibrloyIGpDuNz8?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e51cc144-a9ad-426c-10da-08df5fae8111
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 22:05:20.5730
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zQZ284QysXcRc3h4M0lhdWU/jbHJpoRiU19gFsgur9wunUh2ll3DkKyCSm3oqhREBREmTbwYJxz2mnotkzTbsw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6212
 
-On 12/20/26 17:27, Nikolai Dokutovich wrote:
-> io_mmap_get_region() identifies the region type with IORING_OFF_MMAP_MASK
-> (0xf8000000).  zcrx ifq ids are encoded from bit 16, and ids whose bits
-> 11..15 are non-zero ((id & 0xf800) != 0) overlap that type mask, so
-> mmap() of the returned rd.mmap_offset fails with -EINVAL or decodes as
-> another region type (for example id 0x5000 yields offset 0x80000000,
-> classified as IORING_OFF_PBUF_RING).
-> 
-> Only kernel-allocated refill regions need a usable mmap offset;
-> IORING_MEM_REGION_TYPE_USER regions are pinned user memory and are
-> rejected by io_region_validate_mmap() anyway.  Limit the xa_alloc() range
-> to IORING_ZCRX_MMAP_MAX_ID, the largest id whose encoded offset fits
-> below IORING_OFF_MMAP_MASK, for kernel-allocated regions and for imported
-> kernel-backed regions (io_region_is_user_provided()), and keep the full
-> 31-bit range for user-backed regions.
-> 
-> Reproduced on x86-64 with ZCRX_REG_NODEV: registering 2050 ifqs succeeds;
-> ids 0, 1, 2046 and 2047 mmap their refill regions, while id 2048 returns
-> 0x38000000 and id 2049 returns 0x38010000, both failing mmap with
-> -EINVAL.  With this fix kernel-allocated ids stop at 2047, so the
-> allocator fails cleanly instead of handing out an unmappable id.
-> 
-> Fixes: 76f1cc98b23c ("io_uring/zcrx: add support for multiple ifqs")
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->   io_uring/memmap.c |  5 +++++
->   io_uring/memmap.h |  4 ++++
->   io_uring/zcrx.c   | 15 +++++++++++++--
->   3 files changed, 22 insertions(+), 2 deletions(-)
-> 
-> diff --git a/io_uring/memmap.c b/io_uring/memmap.c
-> index 8d88fc7221af..bee95ae8d401 100644
-> --- a/io_uring/memmap.c
-> +++ b/io_uring/memmap.c
-> @@ -299,6 +299,11 @@ static void *io_region_validate_mmap(struct io_ring_ctx *ctx,
->   	return io_region_get_ptr(mr);
->   }
->   
-> +bool io_region_is_user_provided(const struct io_mapped_region *mr)
-> +{
-> +	return mr->flags & IO_REGION_F_USER_PROVIDED;
-> +}
-> +
->   static void *io_uring_validate_mmap_request(struct file *file, loff_t pgoff)
->   {
->   	struct io_ring_ctx *ctx = file->private_data;
-> diff --git a/io_uring/memmap.h b/io_uring/memmap.h
-> index 0714bb5a9616..6c90cabb1a3a 100644
-> --- a/io_uring/memmap.h
-> +++ b/io_uring/memmap.h
-> @@ -6,6 +6,9 @@
->   #define IORING_MAP_OFF_ZCRX_REGION		0x30000000ULL
->   
->   #define IORING_OFF_ZCRX_SHIFT		16
-> +/* The id sits between IORING_OFF_ZCRX_SHIFT and IORING_OFF_MMAP_MASK. */
-> +#define IORING_ZCRX_MMAP_MAX_ID		\
-> +	((~IORING_OFF_MMAP_MASK & U32_MAX) >> IORING_OFF_ZCRX_SHIFT)
->   
->   struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages);
->   
-> @@ -18,6 +21,7 @@ unsigned long io_uring_get_unmapped_area(struct file *file, unsigned long addr,
->   int io_uring_mmap(struct file *file, struct vm_area_struct *vma);
->   
->   void io_free_region(struct user_struct *user, struct io_mapped_region *mr);
-> +bool io_region_is_user_provided(const struct io_mapped_region *mr);
->   int io_create_region(struct user_struct *user, struct io_mapped_region *mr,
->   		     struct io_uring_region_desc *reg,
->   		     unsigned long mmap_offset);
-> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-> index ed5e81434bd9..218814bc4c6f 100644
-> --- a/io_uring/zcrx.c
-> +++ b/io_uring/zcrx.c
-> @@ -863,7 +863,12 @@ static int import_zcrx(struct io_ring_ctx *ctx,
->   	refcount_inc(&ifq->user_refs);
->   
->   	scoped_guard(mutex, &ctx->mmap_lock) {
-> -		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
-> +		struct xa_limit limit = xa_limit_31b;
-> +
-> +		if (!io_region_is_user_provided(&ifq->rq_region))
-> +			limit.max = IORING_ZCRX_MMAP_MAX_ID;
+Hi Linus,
 
-I'd just unconditionally limit them, otherwise looks good to me. We can also
-freely move the value of IORING_MAP_OFF_ZCRX_REGION around in the space if that
-helps, but would need to take a look if there is a better spot.
+Please pull a usual set of fixes and optimizations for 7.5. The pathces
+spent in -next for at least 2 weeks with no issues and apply cleanly
+on top of master.
 
--- 
-Pavel Begunkov
+Thanks,
+Yury
 
+
+The following changes since commit 4405c18c95d2d0f99f6c581ef0ee8591a1aa6ccd:
+
+  Merge tag 'mm-nonmm-hotfixes-stable-2026-11-18-00-06' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm (2026-11-18 09:51:04 -0800)
+
+are available in the Git repository at:
+
+  https://github.com/norov/linux.git tags/bitmap-for-v7.5-rc1
+
+for you to fetch changes up to 4b343d44a4770125255ba99812343bc7e0f39175:
+
+  lib/tests: extend KUnit test for bitops with bitrev APIs (2026-12-08 14:00:28 -0500)
+
+----------------------------------------------------------------
+bitmap updates for v7.5
+
+ - switch some architectures to builtin ops (Tzu-Ching);
+ - cpumap_print_{list,bitmaps}_to_buf() fixes (Hungyu);
+ - bitmap_{read,write}() optimization (Yury);
+ - FIELD_FIT() fix (Arnav);
+ - tests for bitreverse() and hweight() (Masaharu);
+
+----------------------------------------------------------------
+Arnav Kapoor (2):
+      bitfield: make FIELD_FIT() check the value, not the shifted value
+      bitfield: kunit: test FIELD_FIT() with values that overflow the shift
+
+Hungyu Lin (1):
+      cpumask: Preserve short reads in cpumap printing helpers
+
+Masaharu Noguchi (2):
+      lib/tests: extend KUnit test for bitops with hweight APIs
+      lib/tests: extend KUnit test for bitops with bitrev APIs
+
+Tzu-Ching Yang (3):
+      csky: bitops: Use the compiler builtin for __fls()
+      hexagon: bitops: use the compiler builtins for ffs(), fls() and ffz()
+      xtensa: bitops: use the builtins for __ffs(), ffs(), ffz() and __fls()
+
+Yury Norov (1):
+      bitmap: optimize read and write bounds checks
+
+ arch/csky/include/asm/bitops.h    |   9 +-
+ arch/hexagon/include/asm/bitops.h | 100 +--------
+ arch/xtensa/include/asm/bitops.h  |  45 +----
+ include/linux/bitfield.h          |   2 +-
+ include/linux/bitmap.h            |   4 +-
+ include/linux/cpumask.h           |  20 +-
+ lib/tests/bitfield_kunit.c        |  25 +++
+ lib/tests/bitops_kunit.c          | 412 ++++++++++++++++++++++++++++++++++++++
+ 8 files changed, 466 insertions(+), 151 deletions(-)
