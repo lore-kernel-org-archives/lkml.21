@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841238;
-	b=4yYELGnGxl/dlD9X+U6sNeFq2ePYN7aSL+jXIiJX11GHLDTMCm+UVYEvg4hYUwkIzBUL
-	 K//ClVZOjdCl1PM7XrLlDGax0t6qDpcBstkdjNjraZG+JRbkYuWNjUn8K035u9L7GqwPD
-	 c5wpiudiE5cCFfuAfj+Vs98AqNw9The9tI8dDZlrcE0n3T7O0Y9GHLdxestZEu5X5UDFQ
-	 iNbnPWnuQB8V5puDjGHjYvmbzB9m6Qhu1rnScncooCrdHgqe/eViSMcNxO6Oidgvi0txP
-	 YQ6uPXfvFn96twSREfzoe3yTaQtRBtizwxKU4y9UZlS9uVNx5yjT4Yan1nqejFdRRyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841238;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+uXQCQpt4qxQrji3xIK8GhrNCssz8lYBC8hl3vu4owc=;
-	b=J3NRQDHJEgkkA2rqNSPOZ84Inq2Gx1v+up7349/Ut4d0GIHvrNnQBtTiqqSy4BmH39tQ
-	 4jLuTtCIXaBHPeSq51ATmp2NEZ6mPmX8YtKoUn0ayMY/a+mxWRZbWS/xTq84dXFa5lhha
-	 fn4SCauXrDOeM4RJIgpEDTye7Vm4oJeTV2Dw9smNKKqJqdMsuzw3/xv9JBgmMJ0JThykB
-	 Zq2XhGl4bOFD8MHt43QcbJcEHDHQA85xFNoNiXDs4YXPbEA4waaCm0nEe3P9UK6gr4JL6
-	 OiN0VhQy2VY3pkvjVo5SnZSpQxlmANa101Ik/PO28ECNrSqT0oicnCeWMAPFfuGUMlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl0wx+gV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BD160A381E;
-	Mon, 21 Dec 2026 08:20:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl0wx+gV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797841238;
-	b=ISJcOX/BzR9U/sbMhStvHyUq9h/GzAMMPR2sEIfxgNxJ8s/BK71xDdHoHoeeKTkiBCnv
-	 8QYShG9Ah3jsgFrU/jw5dvv9LokN45hTzmMaxQpkbIkOuwM+NKZg58HAleLgO3p83qkc1
-	 nE/3cOGjB3cj9SA9dxg7Qcwbp3TpNfSMX3Qz0AbkZF2GilGg+2HG2+IfwXV+XH2j09K0J
-	 lOv2rdCASggxpbxEXe/uXrurVo2v1oe3VkTue9J6erS7WLA1A47cqLUBGMVSt1/jVKxCC
-	 6opAyZWW3x5OlGGpLmRPmcUvO/xAKXgf4oDs9RvLObBPGGWwr9H7Vzs7mgDoS1zVoAA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797841238;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+uXQCQpt4qxQrji3xIK8GhrNCssz8lYBC8hl3vu4owc=;
-	b=SHzvl9gnhWF/ZOBY6ILZDe47mehRhtf35gK7S8UC+rTzsD/69t+JkGfGqcK2Lkf07QFK
-	 SiBt/ao7oFVoFd4q9V8IES60nkgRFVtK4Me3rcRVIuLDsOq8yeI33BJJuVw21w8WLSFNj
-	 LfgsfEKha55JS7l1KO8SWndxUxHaSFv2e60QspCIY8r9Z+STuwKe0mWZ3XLtFJQhUIAnI
-	 /zv4oqhBiP2Of2XQVk7CrlpeEpY+n2nLmshwWWkaw5n0+UBFVzPrAHJtgEiqg4nlquhac
-	 7gTYTIWJSOEsCG/uIq6GV4b3tMIuCmC7wnsgpTUcxSzvM0bKxpY1A2vKLkzD2ra8MZQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797841345;
+	b=URGna0YBAqTzC+WBnH/UzJheDAPVScUKw6Q028/LYDbwjHxOGieJ/2xOeHETdLE4q/BK
+	 MVk1wHN4N5lD+BLRJl9Y0PZD1jAT7NQALy/K0VEPZ6lo6p32lh1m7uqE/Jpn9E9tSCD+D
+	 hQc1A/Ckrvw5ZjD/MrGo3QciCKTf1C4VrR0EQnkSIkICqJspGQmtkGS4gTGP33+gOR+ia
+	 BvgiVv9S56mR6+9fXfEIQr2c45YL5n7QEMgZOkOmCkB7pNKAV0wyRbe3ieKAY6N6m7Sle
+	 tC+gjkMwL2E+sf/1CMWAzhBIRNZVfFxZhM/tRH3+Yn/4q02Jn7vQF3tg8N2Hi/oAzIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841345;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
+	b=rl9EP0ejdNPHisjg/tmzYG3Q7Ulp8wpXhyeY0Qn16iMri/zMFBA9OMWSrtv9s8zg5D2Q
+	 nMtSGIA1JvS4x/gyp4pGA7ZaPyzjli46ekWYR6TzJVF+wW4DQBMNjUDvcEty9Fn+OVHJF
+	 EJflaMwmsemKQ3148Q5ZAZvYdDT1qIyHkC4qrdmws6Em7/E0heKnvGSp+gAeaVMubmxIy
+	 UtsSabTfBVDvTseKprDumjTG0wgtAXalMrDBxnUk6FGLK3jPzfiBivQyNbYvn1LvjCHDI
+	 PY5mTjppeY8Nc501mEwtdUkeL5FUpQq0d/sxC8hGlHowruVOGAYi11AqtRpWHKgEqgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GtGdtx48;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBE401F00AC4;
-	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797841238;
-	bh=+uXQCQpt4qxQrji3xIK8GhrNCssz8lYBC8hl3vu4owc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kl0wx+gVepfbNKi99HC92YaOss1FInd/LhSOW6L+qSNnFd/mpBLcYZzhsBayPrY2K
-	 n4vK48smq+3KrLnROQXvonFJTgxVYtCA4DsS/ZEktq5ra0eCe6acJdjhq/mV9mpS6h
-	 Ui05kMRTH5fNpTM2g2pszkWm8vks5al1JlguldK4wBlHPEtWkm6XU7N8jbU5w/OXpz
-	 GA4u9zNTcr6HvNMwY3x1lO5R8GDVQEQN4Hw6NRLj/Jy2nN7i/uAjR6NtOPTlHalK+I
-	 1IXeUdxZYSrDm9E3uU6fIJdwsc4Kl4RKvM3uCmFH8azc3vn4UlqmZYrX/cJo5gDJTE
-	 ZsJKtn+2V2uuw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55367560D8;
-	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 09:20:38 +0100
-Subject: [PATCH v12 12/21] ntfs: do not subtract allocated delalloc
- clusters twice
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D877606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:22:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D877606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GtGdtx48
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so438167f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:22:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797841344; x=1798446144; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
+        b=GtGdtx48HotjseZ5/Jud4cm7HB2RP+yS7HaE5wWN5fw4B1/4uPGQQ1tQc2p8PgHyxF
+         gpP7wbtpxrM4fQt6kNhAyYTKZ3VagD1/8Osp9CddW8s+ol+8NUIbJBVXqygEgD99mXpJ
+         3BXpTl3W9vsFMJeKGksWE/HeZAQsxm9c9g4AZFzx5TLIhaeg/GrIW1DsP39IrhqSUi8t
+         Zai8VayH4rYpx36atL0rhT0jO1O4I4Dxgcsz/Tfv+gXE/KFTDSThw1bQoy6LRFd4Ham3
+         UdhzYKKHuDEamxUsHfRPd5nn3E/938pNCuAgoFSXql7/uodY+FIDOmEyggdxhyppqfbI
+         L/zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797841344; x=1798446144;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
+        b=eZWGhWkPr4L8ZGuVC6P3x1DIh0WKepRIlA968+/kayASd8/YMjbWxl+ZrOH98TFVqH
+         SZFufWe7OSMOQ6rCwIiCv18XHarEMPIfGNJw9E5fr18xXCRStF+SE2T2N1QUy2WP9vXc
+         lhIK6GJ7GQVy29Qdw3b4Xqdvjyn52c2U4wk4YvqFK2+pEywKvUGoIaFW6W3nRVK9iuH5
+         Hpbj/b0ulkT2Ms+LYEN4aQHrYqG+ep+CqQLRo6cDOzCNhgG0CjUvqu5lUdzhNxO1QzF/
+         cMTNaeSzZwHPDBXjw1nqWcEkcMBKqg3OzfYVvEFdd6naZ+pWH3i47G4hym+u2Uyb+5SX
+         GUpQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmm6/Vi4531bKjFVBmrHQFSS5xJCmFiRYtu4+gPj2tSGKI78ZyrmI2jzoxnQCzfPXNC66aSBK5OIwqi6Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNb2yWvFEuEDPz/FWOlQe2Ca8+FImaavXxlSk+mD6wHCxQ7Wu9
+	wIskXQj3ErH/hK/pXDagVrMVqFtYIQ2D1fgADrgdNulydI0j6vhNBjbgnxj9kmUSBcA=
+X-Gm-Gg: AZFdTZdnyu9O+uXEPgg/gnElIe7WgeSYhDHE36k61e1Ur/8a55Ln8xsPIP2MPuMNXSa
+	UnCExXuKbiNyt4aWcV3QWmODCvEXXho3c2KO7OvWJoL1kyHDzmZiz5vc6UVMEDsyEPrZLWRP/mr
+	Mt51GTSzt7d0/rqwR0kKwL0MdCOTUa6DcEW+dILoODYRfIw7S0Wdv6wPzSw4SmaKP8IGkDzfG7b
+	oT30EWTPfudpSceEOry6Ax94sO1IXwDQwvCMx6I/HKoHz7BMMH9j5C1m/tmer+qgTepsn7xEqdI
+	X4g1oo8RHQvOYnDiPJYblJkXyQmdjC+fUEOfjQcufbliy9b3HRSWgc94oswmcp7kAg82GGmV/Ay
+	+5JFj4KDDCiWyWXRvuOK4v3jfq1lqC8TLEDb3QJXLFlPuTuD5Ks5//xKre+hA6ezIMwo21WSGdB
+	IYC0bB5ry2ZiZrczY1EMsYzt5cDwhr5ZW43Cfkm1HLwxYUiFFA42UF4cq/cdDIkeTEKBugwwEYg
+	iCevA+rJCjI2PE1i3gcU35OKhTxYHFMkoOXVpiKyAZSzI+/D3oc2S86ek/LK63kdPkizOjGT/oC
+	i4V5qL6q8mNfXMQpiT+mxGJ5irq4svjrNRtX8xzCvzPerbs27Qo/wxhPWrlGfaYxgpodT67LCRk
+	ILR6b7EvZAjiewTfS33yFs5s4j+8=
+X-Received: by 2002:a5d:5f50:0:b0:4ec:a50f:faf6 with SMTP id ffacd0b85a97d-4eef4221518mr10337577f8f.6.1797841343469;
+        Mon, 21 Dec 2026 00:22:23 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14? ([2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4521088f8f.6.2026.12.21.00.22.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 00:22:23 -0800 (PST)
+Message-ID: <2dfa6750-b451-4989-960a-20e7958cc723@linaro.org>
+Date: Mon, 21 Dec 2026 09:22:22 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,133 +93,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-ntfs-delalloc-fixes-v12-12-a08e6c1855ee@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3800;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=gGt2R+0uI9o/oc+X5nQs4lewmL6eVs0NUdik1Qx7LaQ=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNhz6xu3VP/pB3XHpNLy9LefG60yV1k07dPDs/WlA2f
- WXKtvPFHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiI3T6Gf2osDUxb3FX4PzUI
- H/0ya9NBVZFNN6W9PD8wHl51f218ShYjQ8uh1ddy9t07cfH2i6pt9SZ3T1kHM7Naa2yZM0H5eF+
- 7LQMA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 1/2] soc: amlogic: meson-gx-socinfo: Add SC2 and S905X4
+To: msingh2127@gmail.com, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: Kevin Hilman <khilman@baylibre.com>, Jerome Brunet
+ <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
+ <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On 12/20/26 14:22, Mayank Raut via B4 Relay wrote:
+> From: Mayank Raut <msingh2127@gmail.com>
+> 
+> Add the SC2 SoC family (major id 0x32) and its S905X4 package
+> (package id 0x2), as reported by the chip: "Revision 32:d (2:a)".
+> 
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+> ---
+>   drivers/soc/amlogic/meson-gx-socinfo.c | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/soc/amlogic/meson-gx-socinfo.c b/drivers/soc/amlogic/meson-gx-socinfo.c
+> index c20f685e56f9..5e85690c60a6 100644
+> --- a/drivers/soc/amlogic/meson-gx-socinfo.c
+> +++ b/drivers/soc/amlogic/meson-gx-socinfo.c
+> @@ -41,6 +41,7 @@ static const struct meson_gx_soc_id {
+>   	{ "G12B", 0x29 },
+>   	{ "SM1", 0x2b },
+>   	{ "A1", 0x2c },
+> +	{ "SC2", 0x32 },
+>   	{ "T7", 0x36 },
+>   	{ "S4", 0x37 },
+>   	{ "A5", 0x3c },
+> @@ -84,6 +85,7 @@ static const struct meson_gx_package_id {
+>   	{ "S905X3", 0x2b, 0x10, 0x3f },
+>   	{ "S905D3", 0x2b, 0x30, 0x3f },
+>   	{ "A113L", 0x2c, 0x0, 0xf8 },
+> +	{ "S905X4", 0x32, 0x2, 0xf },
+>   	{ "S805X2", 0x37, 0x2, 0xf },
+>   	{ "S905Y4", 0x37, 0x3, 0xf },
+>   	{ "C308L", 0x3d, 0x1, 0xf },
+> 
 
-i_dealloc_clusters counts the delalloc clusters of an inode, and getattr
-adds it to st_blocks. When writeback allocates a delalloc run,
-ntfs_write_da_iomap_begin_non_resident() calls ntfs_attr_map_cluster()
-and then subtracts the allocated clusters from i_dealloc_clusters. But
-when ntfs_attr_map_cluster() rewrites the mapping pairs right away,
-__ntfs_attr_update_mapping_pairs() has already recounted
-i_dealloc_clusters from the runlist. That happens for named streams,
-system files, and any file once the volume has 5% or less free space
-(update_mp). The run is then subtracted a second time, and st_blocks
-drops by the size of the run while the rest of the delayed data is still
-not allocated. Also, when the allocation fails,
-ntfs_write_da_iomap_begin_non_resident() sets i_dealloc_clusters to 0,
-although every delalloc run of the inode is still there.
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-Reproducer: on a volume with 3% free space, write 1 MiB at offset 0 and
-1 MiB at offset 2 MiB of a new file, then call sync_file_range()
-on the first MiB. st_blocks drops from 4096 to 2048. It is 4096 again
-once the second run is written, and stays 4096 after a remount.
-
-Move the subtraction into ntfs_attr_map_cluster(), on the path that does
-not recount, and leave i_dealloc_clusters unchanged when the allocation
-fails.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/attrib.c | 18 ++++++++++++++++--
- fs/ntfs/iomap.c  |  9 +--------
- 2 files changed, 17 insertions(+), 10 deletions(-)
-
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 539f9ead1b4..06e5c79de57 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -5788,9 +5788,16 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
- 				ntfs_error(vol->sb,
- 					   "Failed to free cluster allocation. Leaving inconsistent metadata.\n");
- 				NVolSetErrors(vol);
--				/* The run keeps its clusters: drop the hold again. */
--				if (was_delalloc)
-+				/*
-+				 * The run keeps its clusters: drop the hold again,
-+				 * and they are no longer delalloc.
-+				 */
-+				if (was_delalloc) {
- 					ntfs_release_dirty_clusters(vol, clu_count);
-+					ni->i_dealloc_clusters -=
-+						min_t(s64, clu_count,
-+						      ni->i_dealloc_clusters);
-+				}
- 				goto out;
- 			}
- 
-@@ -5812,6 +5819,13 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
- 		}
- 	} else {
- 		VFS_I(ni)->i_blocks += clu_count << (vol->cluster_size_bits - 9);
-+		/*
-+		 * Rewriting the mapping pairs above recounts
-+		 * i_dealloc_clusters, so only this path takes the run out.
-+		 */
-+		if (was_delalloc)
-+			ni->i_dealloc_clusters -= min_t(s64, clu_count,
-+							ni->i_dealloc_clusters);
- 		NInoSetRunlistDirty(ni);
- 		mark_mft_record_dirty(base_ni);
- 	}
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index f376af343f7..693c275f6d3 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -655,10 +655,8 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK);
- 	up_write(&ni->runlist.lock);
- 	mutex_unlock(&mrec_ni->mrec_lock);
--	if (err) {
--		ni->i_dealloc_clusters = 0;
-+	if (err)
- 		return err;
--	}
- 
- 	iomap->bdev = inode->i_sb->s_bdev;
- 	iomap->offset = offset;
-@@ -696,11 +694,6 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 							  (start_lcn + lcn_count - 1) <<
- 							  vol->cluster_size_bits,
- 							  vol->cluster_size);
--		} else {
--			if (lcn_count > ni->i_dealloc_clusters)
--				ni->i_dealloc_clusters = 0;
--			else
--				ni->i_dealloc_clusters -= lcn_count;
- 		}
- 		if (err < 0)
- 			return err;
-
--- 
-2.56.1
-
-
+Thanks,
+Neil
