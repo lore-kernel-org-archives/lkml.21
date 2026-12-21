@@ -1,163 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.77
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841244;
-	b=reKj9TBekVCZPcRAXXIDsnwZKsq8LhRgGpfFLJU539uZVw8ltKdZKbJDTH1cZLnhpvoK
-	 KbPU+PeCEQDGZAiFe/+kZQY47YZ3sTPwz9S9VeIWn1hGSV8PgBsUb3M9ISZHQ7Ds9XS7X
-	 p1AhH8TBYo2HUrQFphtJQhSXiRxcktXMOy50CnMfEm5ZVUnioSToUQD/65/ako7wjYAs2
-	 ROhZzJa8/auPe+yW/h0gsc4QKYyW9MHcaoOa89MlIkKbCLbUpg/gbkRGx1OmbI0NJ4Vyl
-	 coPiq0CpLQmhnegbJ2Gy0wQYfecU9LACgipgnz3+na2ti6oPeAkHO2WkZGSzd6QjYRA==
+	t=1797841239;
+	b=tDINydnYr4uNHxFPfh9aSx8a7qGRacSJEzvR8oBvpRwSpLsr6FogURcPKVTAmCTTDFlk
+	 msR4y/PAWTAu8WiG6u/knGF44xQkPQ8ukVRn/Ut7foDyLkG0HTOGcx/Vd3OwUfqPGLiF9
+	 /AP4RdCatzfKRHxfmE6pe0Bh5n+DC9QGjdLRL2kgGQmzv+eL1GYnzcLwd8dEno4z+O3oA
+	 lpMFxd20LJ863zHwv6eIIyyXOQwsSB46a/u9sJT/Ar88/p0MiVpWxtzUWlM78A6IXGgaK
+	 W9l22S2d2ODu97/tqeJE0n7QtXfMqIp+wr9RULq27tbTiIxpy4lHEWSd3UoOR4lVEIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841244;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GlzvpcaHbQbFwQUd6bQdhSsQYNngVqTB1CxnzMQ4raQ=;
-	b=hZFhR6PzFpFNheLoqSCE8sgsUbrYYrwXWzKKiVbbRJXV8jszlHDkB/6j9RXjzzzxhEaV
-	 F8Aug8/EpSkCC9KWGnPdGVyTJuK/KCrUi1+82XEvQwW2OgFeS4ITw+ESROTwJpqW+fCw0
-	 4c76P7/gAbrd1HJDCUbaLubqPsL9VBm7q1pnTch0ZHR1UieyBOXWk65oOcE9gGvNYNPK8
-	 OQsN834f7tj81lDnkO9Q6jxfXq1xhGBD9zUPvKt/HaNfzx9x3NbXwQ6+g0jTnUEgtuKVD
-	 b2+1ZaAujrFvT/1xR/Xhm8ncoZcuqYv2zEF1Cko8BHS2iWS2+2kuKk2vnCQT5Xhbs1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841239;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=47jUSWOPTx/ivkFAGUqbHtKfFZxWItj4gHGbZuJauas=;
+	b=PQXLsMHSXjSZCpxq3HMgf0jmVpFPSV5dNc5+ol2/XrlZUwAGO5pV1uSqotmoqv+77NKw
+	 fXAfmCL6SKOotdG1DjTqx8q97OT8QPfOs86RfIL2CeksUpikd7jk5+H1YJXchkekNjDpd
+	 YgvlYAnqgGGNntb1xQ1M6iCFqvWeg/Sl/uwYlXuC6J2rXzfSxfo8FPOcESv90zfrhQUCs
+	 iJNjO1e5EQ5brRCh6X8CAfiIfqQcq+sO5Qg8Hrt1jq9hzzFrM7mwfDzce9WWgKRt3hI4G
+	 QDJyICVv3U1M/yxDcuEynUZzWlz6z5m0lqIsR7XqhZ3i6aABwUxMYvytle3lh41UaVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	dkim=pass header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=bFZhzC+C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.77
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023077.outbound.protection.outlook.com [52.101.127.77])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2XxLga4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F18F60A6F76;
-	Mon, 21 Dec 2026 08:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F18F60A6F76
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758AD606A33A;
+	Mon, 21 Dec 2026 08:20:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=bFZhzC+C
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PUFLZmyxPTNZnN3yiqYwuJPzVmhxuhAdpFVvojB4i/SgwI45bDujLC8nXoSHfJnMeGWZSrbXfB1xIuNSfAj0IYd7M2xczqiWQiSh1QU81g35tClya3JTKstzd4c3i36JZKAoifm744Dp7MtVAahBjcqQzJ/YZV6qMnXxaGyIs0FPdgVYaQptyNyPmoraPoSfzDe6SwBIWkZtgdtlha/f78Peh6/zokkCZgO+KzCdI02/JHSQ660hAZawXIZ1Ui0i79lo7Cpqbl4NXxqvOTCwkrD3EnHml7jy69w83f14M5yLCa/+Kq58/zUKTC/0rtDuil2GYZTfnQI/tJJ2OKlFtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GlzvpcaHbQbFwQUd6bQdhSsQYNngVqTB1CxnzMQ4raQ=;
- b=ZN/hTuYNAukT4Sghk/kwqnMKn2so22ISZXt+jreI2qgEm6W/5YjcdjAjQFFWTTfDiVH3Ej5DoKsLk3o3gWZKrEjXSO5LWIUwbc9BsHYErvYd2nDnRK2exCRaPqZOgOvR+Wi03f/xpYSvRaGtIIQMAPTMcP28hvQrk7vhb09nWjww/6dUJmbUdlJDAZmqrLqGytyORhUjYrbBmFEN4EE4/BNNpQR8e17/uwiwbBjb1nIFhEfpKofzBg8/rVl7o5FvwqKF0eqHRnNahPh0NPUkV4ktBmYsOZsFDRtJyIjnVQTQwcmVko9R8bIeXd317IttvjBL3/1EzL2AOx1Cht5UuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GlzvpcaHbQbFwQUd6bQdhSsQYNngVqTB1CxnzMQ4raQ=;
- b=bFZhzC+CzbShnvij+iSEBqNF8Wr53W9Dt0nVl2VWHWNAbwhmC0j3kV3LdCOeNdvIKj/vcb16TEy5+QEiVBxTjcja1OL3gsKeXC9MJox5Qt8kc8ez1woN6XKoecOeKwgXkaYSrhxV4cUNdaRyfzuvliTSftaR8YNxJrr5pjyph+p6COrqJgG9uX/sCG02iXDiAr425900O/2ZeDj6htQyt+JXvSjloouJcPVQOOvXBVg04KbZjcJl/OpWhH2jEVgboNoQSNt0enZiDTADXZoE8vtlMZK7wF77DxS79REZjh07Oq8iQlAZoUKt4dhQzW00ourWGt/6k/IjuuzUKUkG6Q==
-Received: from SEYPR06MB5134.apcprd06.prod.outlook.com (2603:1096:101:5a::12)
- by TYUPR06MB6122.apcprd06.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 08:20:39 +0000
-Received: from SEYPR06MB5134.apcprd06.prod.outlook.com
- ([fe80::f53d:547a:8c11:fc6c]) by SEYPR06MB5134.apcprd06.prod.outlook.com
- ([fe80::f53d:547a:8c11:fc6c%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 08:20:39 +0000
-From: Jacky Chou <jacky_chou@aspeedtech.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "ratbert@faraday-tech.com" <ratbert@faraday-tech.com>,
-	"edumazet@kernel.org" <edumazet@kernel.org>, "hkallweit1@gmail.com"
-	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"conor.dooley@microchip.com" <conor.dooley@microchip.com>
-Subject:
- =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggUkVTRU5EIG5ldC1uZXh0IHY3IDQvN10gbmV0OiBm?=
- =?utf-8?Q?tgmac100:_Enable_AST2700_RMII_support?=
-Thread-Topic: [PATCH RESEND net-next v7 4/7] net: ftgmac100: Enable AST2700
- RMII support
-Thread-Index: AQHdhreJpIlt9oAfNEmUWYQq1aI30LdY1w4AgA5i+4A=
-Date: Mon, 21 Dec 2026 08:20:39 +0000
-Message-ID:
- <SEYPR06MB51347F410C089E3971BD5E5B9D592@SEYPR06MB5134.apcprd06.prod.outlook.com>
-References: <20261208-support_ast2700-v7-4-02c08cf464e5@aspeedtech.com>
- <179705014233.3148.8597994851229648841@kernel.org>
-In-Reply-To: <179705014233.3148.8597994851229648841@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEYPR06MB5134:EE_|TYUPR06MB6122:EE_
-x-ms-publictraffictype: Email
-client-request-id: cb06ed66-abc3-4a81-949e-226838b38c4c
-request-id: 0674b370-9e08-476a-f81c-08df5f3b4c30
-x-ms-office365-filtering-correlation-id: 0674b370-9e08-476a-f81c-08df5f3b4c30
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|38070700021|22082099003|18002099003|10067099003|261009223027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261026121527099003|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- FGsnNkpYASv8MuqKnlpEoun8ti1K1ykbo2UxHfKMKshfzYQPvg10RZ/aGgQ34i7Smy2bYTRPoK8i97sgc9qQv4C6lebmYpKelASj/pa/LXzRi7UnU6CGZxVEbVybAfVjUlG498rhovDhLnK0aTDZnEIe12bf29OQqiwlSORc+vSaY5Lp3DFsvBEi5R4peKrH64YkMDUkHS8iC+s/o1F80xCUCg/qpKq9Kxc+NoXJttbT2yenfHIm3w1vvsWGLPjqBwfllphhhmdaxnJexqYtEnNVyP5d6j5U5SjKwFeLjckTqpbfDCJwhW4Gewl9Ud4og97OzUaST2QzDUq1RERrYj6k933y0a9sDeck1x5KSSJFVdFcdoX1nmQCJ8vCWAhofZYe+B/VMczDJ0IJojF1bxmACaJrtuq1sGRqdqLBqmwvoOBFJne/RzwPOhCDXJu2E7qQR31PMkoEfaqJ81ZroHlPeojmn+lVRoQmsg/gY7pjVOxRCGqcbO38cmwbBUO820mQK3TVhCa5HdSUV5YyoasfPtQeuZ/QHsvED34FxbAREYtvGhyPOeUTvDx/hen829gq0b5mpS99UQOmp/sH9sAZy4TBPAFzqmA676bcZbAoWQaSr8co4ZVndnCcQq1H2znxQvVydXmwsf1AhLLmMyo8tGH3djK4gg9WTXjhv4j6LdaTeWd9qzGQJNm7roJpERqj8Kfy9RwT/vDYnrzLl0OMDZuj3UYTMl/SLCoSg4Q=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(38070700021)(22082099003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026121527099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?dm1CQ1dtY0VVMVdBcTR5YnR6WFBZVUM2UW9ZMkdDS2QvbTY4cUhJUExlLzZY?=
- =?utf-8?B?ZFczVzhaeStYRzM5WE5DaVVMQktsSmEzRS9tUWVoOTFzZjFacVVGUERoSWlV?=
- =?utf-8?B?OGRMVEhEYmhmcVpSTnNZdWNWMnIzbkthYTZ6TjliaGVKcFNZYVNkbmdrUVV0?=
- =?utf-8?B?NGNmRVdrU0lNb3pPTGJCM01Rd1BRQzVYeHVvM1Z3N1RqTEFsM3Y1Y0gxMi9m?=
- =?utf-8?B?Vk9zd3QrSkFzdlB1TTFkNXltKzBVN2hodWRBOGw2cEphZDZoeUpQWjdRdFVU?=
- =?utf-8?B?UDBPUkp0bmhUNE5QTEpFKytNa0loYlhuWUQxaHdVQnVkQ2Q2UDFPYVlrTDUw?=
- =?utf-8?B?SGNZZHpYdE5yS0o0UU9GVlcyT1lJczhlSlJVcXU3WUZrZ2NKbW5lOHR3Q3c4?=
- =?utf-8?B?dnBGUkFrZE5DeFZoZTBZSy9MdVQrUXhuU0hLOEVXU3NFOThwOC9XR3g2Qmdu?=
- =?utf-8?B?SEhZS2IwV0NCa243N1NDa0lpbCt4Zm5YUzhRSGxkQ28yT2IwOGxmRVIvNmxo?=
- =?utf-8?B?RWZhaXZENTB2cWdBa1EzYjJXNFpzcjlub0NUb2xhUGFvR3ZIN3JDdGY4NC9P?=
- =?utf-8?B?T293MmtyRmw0cUl2Yy9KZmQyOTdRdU55UzFJNHdCczY4ZkVSUEd2MUJVbm4z?=
- =?utf-8?B?RG16bHIyNWVTNlVUZUZ1dlNURjFSNUwzOHdCa204eTJxRzNkcy9oL0lieFV3?=
- =?utf-8?B?RmVpTFpxa2hqczBRTkFYZ05FVFhqaDl6SFM1YkpSb1lHWWhpVk9oWmtOOC9J?=
- =?utf-8?B?aGwrT2t1V3BqMWV4WnMvQXFNcng0czN2RFhBNktUNWtsTkJudy9WMDlUZjRI?=
- =?utf-8?B?QStpcEdyTUNiUFA4cVc4c1ZNVmJGL2lieWtERHA0RXBFT3Qyc2htZXFVaW9a?=
- =?utf-8?B?QjRHQXlZdzAxeG9ZL0w5bkxTSi94NW1JazlUbWovUzRnRERYWnZYS1RoTHVI?=
- =?utf-8?B?OEE1ZWxVOFFqMktvQnlvZ3d6MWI4L2pXMXpXbXlGNmFjQW53MlRmRGc5elFy?=
- =?utf-8?B?c3h4dFduUTl3NnI3TVV3azh5dVp6L2g1YzE2WU9tK2NGbW9SQ04yT0JMTVFl?=
- =?utf-8?B?NWZ3cDM4V0lYNGp0aHQwVDNCaldhS1J2dnJiZ3lGa29jQlFkQlFQREpDcm9t?=
- =?utf-8?B?QUtVcUZ1VHQ5dUNkRWlWMDBJWUNwU0hSSEJ4akhvRW9UZVVXMEFYRXlHT1JQ?=
- =?utf-8?B?eEIxWU9JSGdPNm5oQmgyWXpUREYrZEhZbHBSYmtBUUlNVG9IeExzRzhxTjdG?=
- =?utf-8?B?d2lYbEdVZGlraFplcVUvZUVPZmd0b3RrejU0dVA2dGszcFZiVy9wS3k1a3RK?=
- =?utf-8?B?Wk1oMkFYY0tBQjRkMVE4Y1lteHZnZTJjUzRBd05TRnE5TzBIZWZCTHRLZlY1?=
- =?utf-8?B?NkVMakZCY0gvTGo1ZU5aYzlCS0JVR0RtaDdTM0FOZjhHd0VJNEtyUGNXRTM0?=
- =?utf-8?B?WGZ4dlZYSFlGV0NvbFB5WDVUVDFmZTJPWGpEYXpUQzIzaUFobnJaOHFwTnF3?=
- =?utf-8?B?N3dNRHdhZTNvV21JS0NOZThBYllML2xYVnFjVjFRVnA2N1hmWGpySzlEa255?=
- =?utf-8?B?NlFDdzFwR2liRjhyUVlidWd1M2dzMCtscW9zM2tvV1dkOC9wOHJ4SnN3djZL?=
- =?utf-8?B?L2NiSlJxV2VjM1FQZlMvRHgrSlNoQlhWbmhmTE9JbnZRMlVhVFdldWI5QVpZ?=
- =?utf-8?B?akxDYkgxTC9QREJSdjl3bENrYWVzYnRRSjVnWENxWGJtQmE1YUh1eXRDaklY?=
- =?utf-8?B?MnFyK0pHRUNydzJ1MTl6SHJDY0Vpb1FZRW0ydjVnalMwUG1MbWd1U1FMZXRZ?=
- =?utf-8?B?SW1PVUtLaG5aVlQ1TkovSTExaTk4d0xaaUwyVjd5YlA4L3ZtY2VqL2xoL280?=
- =?utf-8?B?MzJYcDdwbGpXL0czR1IxMnN2Z04xUzRqb0FKMkRyWk55ZVE3MjFsQ2tROGFE?=
- =?utf-8?B?Wml4SStBUnl6dG13clkxbUpxUWQ0bEd2aGNzY0doZjlzdXZSOTBoRm9kdVNx?=
- =?utf-8?B?QzNLVXloeDN5bVBqK2c1K2JzT3BQVkZmRFhEWnc1TWVUTzVXWlEzaDBwREhH?=
- =?utf-8?B?SGxBNVdyOE5nMHlXcXR1dklHRmZUaUVhQjdtR01lRW11cjh3ZEVVdHdvY1NP?=
- =?utf-8?B?cTI4OTN5TW5HeExNelhCUnBuZTRVSmRNNnpMeUtjQ0FCN3pwY0Z5TS8zc29W?=
- =?utf-8?B?WXBDZWJJWEhXWHR4UlNIYXNpeEFBZ2ZCRXJUZkIyVVk3azkycDVmcDB3ajBW?=
- =?utf-8?B?RUFmTjJuU0M5STRuN09lVjhjb0xZZHkzWnlGM1grbWUwS1RVbjhtTk9UNC84?=
- =?utf-8?B?SFlKOTMvLytGRjRJN3NNdUZTRXBSaWM0TG8zMjdySHZWNm94Tit0dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2XxLga4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797841239;
+	b=RTq596G6snkj6Lkh71aGDD26e+VHdVnDd1ODpZaCBktaNKFpggciQIdyYbknEklZSNdg
+	 NIqkff2YOt5BPsCg+JocXwTf0sUZNagEJr1fHpdAQSVc0GZKtgOMi4CVpnbPPOzEdUgQN
+	 Fwo4W4AReHq+wJGslV/4eY9JrSEqFhevdn2eoGmFscOqmv0mIAIu+rtfFzkgHzHrvlDOe
+	 0pnqzJHW+ZhGKiAh8Q8B4zt+ziYO4m3N21YPXSomHAAXkSBEmHBYTf8FboOoaaSb1Pd4g
+	 mU0MsM6kz1OiUg32NI5MRH5kQlLOzDImulmOxEanoAavpnxfj5FaZUqhJLHe0pu7iMQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797841239;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=47jUSWOPTx/ivkFAGUqbHtKfFZxWItj4gHGbZuJauas=;
+	b=rstIzlmqJrdqLYUPes5eg7yihfG2CBUSgtB1DfHEGfgDjRsNfWGRhembjNIeitaroFzn
+	 HkxOEoEp/c7B5Jq5G4oJDZImkS8CQzJCd3oGm1ASjsShumzDEAmioOeD8gx+1uvfHDrXt
+	 WbLc22dK8nJoeEf6gEqo9glA12OME80YdHCWAQPUdubY69Twf7of2AB2pcuK2wi0P/uvq
+	 JX2uNPnJMBchqvtqAB8W/WeiPcFevdwppTDz9gIxhLSPF7ECZnUzGSRwUefM14bXuscCf
+	 xsWLz5+TlE579N/lKC/+zhNtRdxXbJul43VG280i/ydevjBEnUgqUi9L2Kj0NoPiuYw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 913851F00AE9;
+	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797841239;
+	bh=47jUSWOPTx/ivkFAGUqbHtKfFZxWItj4gHGbZuJauas=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=H2XxLga415hX7y+AYhJBC+03FM6AkfLoAs94eQ+3IUptbYczgvcLpqe/i1gUMPkUw
+	 6BpVrgKQG/KBV51Zu+7i92y5lzpQtbyyMBl5Mnh07IF0ELfd20C1zixqrrYWgcBuWS
+	 1QBI7quUeebyzQO6YqumJ0IMuIcP20e7mO3tVXewpQl34Bi0Y/8XEnLDqzl37XD6kA
+	 HXfDXhBRRdL65X4Q/KkjUmhxCpXmHT3a8fFBgoCjD3wYe+mn518eJcYgmBETGwKXBw
+	 6i7ajejKWzX4q7/ahcmaf+MyScwBO9G2dsJYmce/ltg69gfwsLhKO6dh6uKfyy6sRX
+	 rvdPyUcJgIcLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1EC98560D6;
+	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Mon, 21 Dec 2026 09:20:37 +0100
+Subject: [PATCH v12 11/21] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -167,98 +83,246 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	KNxu1509haMi+PEZVuQYeinoqBx6l5UDNg7Z+ul9+avoVau92pzx2ECuq4JeK5mKEQeIpSfvMmotuwjqnGh0q2lQPvQTwtQ/s3RU4n5ovcYD69DXIP+PwXc/j6YE3+2SKX5gkUCPZOqmcbXfVU+J9NlOmXdGHYqX26ho/LyWHe4BIAe5vLPjsWHDQZQDLx46JZPpHagqSCK/DWShIrhl1F+2L5PKuxP6PQiqL+OzruNY36+0Dq6yXL6MrCmiRgHuYKk/Jd8009q092K9EkUgmjSn/CiyOBY/xtlaOS7icbGsSUR43e0FAFWRRMCEQzU8jMntwlVRaW5f51iPlkXXCA==
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SEYPR06MB5134.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0674b370-9e08-476a-f81c-08df5f3b4c30
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 08:20:39.5293
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: gFdoEJ8U2/tdJskllr4LrelA3HKDK8p+/4csEH+atSRIvS5CPoerbPKbvX+ql28wvBvtDZRbsy8u1ID/Z2qg5czyj6P9+29zXq93UpZPdZA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYUPR06MB6122
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-ntfs-delalloc-fixes-v12-11-a08e6c1855ee@proton.me>
+References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
+In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8056;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=nDHicb5xFHaa76BG+VWoRCXvh9hXI4YC+2UdCjEANJ0=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNhz6KXJ8uWz8Rq2C9fzJVXP5SR2jm+hdOQrMvnoiUE
+ Ja8sriuo5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABOZdoqR4Y/11t8TTO7XPD7t
+ nrtwh1sN4ylloUvzner+SG33aFivZcfIsOOHcgtv8ke/jX7vzu1OMvj5YUrBF+Es92c6XM17FX3
+ /8QAA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-PiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gSXMgdGhlIGludmFyaWFudCBpbiB0aGlzIGNvbW1lbnQg
-YW5kIGluIHRoZSBjb21taXQgbWVzc2FnZSBhY2N1cmF0ZT8gVGhlDQo+IGNvbW1pdCBtZXNzYWdl
-IHNheXM6DQo+IA0KPiAgIGZ0Z21hYzEwMF9wcm9iZV9kdCgpIGFsd2F5cyBhdHRhY2hlcyBhIHBo
-eV9kZXZpY2UgYmVmb3JlDQo+ICAgcmVnaXN0ZXJfbmV0ZGV2KCkgY2FuIHN1Y2NlZWQgLS0gdmlh
-IGEgZGlzY3JldGUgUEhZICgicGh5LWhhbmRsZSIpLCBhDQo+ICAgImZpeGVkLWxpbmsiIG5vZGUs
-IG9yIE5DLVNJJ3MgaW50ZXJuYWwgZml4ZWQgMTAwTWJpdCBQSFkNCj4gDQo+IGZ0Z21hYzEwMF9w
-cm9iZV9kdCgpIGFwcGVhcnMgdG8gcmV0dXJuIHN1Y2Nlc3Mgd2l0aG91dCBjb25uZWN0aW5nIGFu
-eSBQSFkNCj4gaW4gb25lIGNhc2UuIFRoYXQgaGFwcGVucyB3aGVuIHRoZSBub2RlIGhhcyBubyAi
-dXNlLW5jc2kiLCBubyAiZml4ZWQtbGluayIgYW5kDQo+IG5vICJwaHktaGFuZGxlIiwgYnV0IGRv
-ZXMgaGF2ZSBhbiAibWRpbyIgY2hpbGQ6DQo+IA0KPiBmdGdtYWMxMDBfcHJvYmVfZHQoKSB7DQo+
-ICAgICAuLi4NCj4gCWlmICghZnRnbWFjMTAwX2hhc19jaGlsZF9ub2RlKG5wLCAibWRpbyIpKSB7
-DQo+IAkJLi4uDQo+IAkJZXJyID0gZnRnbWFjMTAwX21paV9wcm9iZShuZXRkZXYpOw0KPiAJCS4u
-Lg0KPiAJfQ0KPiANCj4gCXJldHVybiAwOw0KPiB9DQo+IA0KPiBPbiBBU1QyNzAwLCBmdGdtYWMx
-MDBfc2V0dXBfbWRpbygpIGlzIG5vdCBjYWxsZWQgZWl0aGVyLg0KPiANCj4gVGhlIGFzcGVlZCxh
-c3QyNzAwLW1hYyBydWxlIGluIGZhcmFkYXksZnRnbWFjMTAwLnlhbWwgb25seSByZXF1aXJlcyBv
-bmUgb2YNCj4gcGh5LW1vZGUgb3IgdXNlLW5jc2kuIHBoeS1oYW5kbGUgaXMgb3B0aW9uYWwsIGFu
-ZCBhbiBtZGlvIGNoaWxkIGlzIGFsbG93ZWQuIFNvDQo+IGEgbm9kZSBsaWtlIHRoaXMgbG9va3Mg
-YmluZGluZy12YWxpZDoNCj4gDQo+ICAgY29tcGF0aWJsZSA9ICJhc3BlZWQsYXN0MjcwMC1tYWMi
-Ow0KPiAgIHBoeS1tb2RlID0gInJtaWkiOw0KPiAgIG1kaW8geyBldGhlcm5ldC1waHlAMCB7IC4u
-LiB9OyB9Ow0KPiANCj4gVGhhdCBub2RlIHdvdWxkIHJlZ2lzdGVyIHdpdGggbmV0ZGV2LT5waHlk
-ZXYgPT0gTlVMTC4NCj4gDQo+IEJyaW5naW5nIHN1Y2ggYW4gaW50ZXJmYWNlIHVwIHdvdWxkIG9v
-cHMgaW4NCj4gZnRnbWFjMTAwX29wZW4oKS0+ZnRnbWFjMTAwX3Jlc2V0X2FuZF9jb25maWdfbWFj
-KCksIG9uIHRoZSBleGlzdGluZw0KPiB1bmd1YXJkZWQgZGVyZWZlcmVuY2U6DQo+IA0KPiAJaWYg
-KHByaXYtPmlzX2FzcGVlZCAmJiBwcml2LT5uZXRkZXYtPnBoeWRldi0+aW50ZXJmYWNlID09DQo+
-IFBIWV9JTlRFUkZBQ0VfTU9ERV9STUlJKSB7DQo+IA0KPiBUaGF0IGRlcmVmZXJlbmNlIHByZWRh
-dGVzIHRoaXMgcGF0Y2guIEhvd2V2ZXIsIHRoZSBwaHlkZXYtPmludGVyZmFjZSByZWFkDQo+IGFk
-ZGVkIGJlbG93IGluIGZ0Z21hYzEwMF9zdGFydF9odygpIG1ha2VzIHRoZSBzYW1lIGFzc3VtcHRp
-b24gYSBzZWNvbmQNCj4gdGltZSwgYW5kIHRoaXMgY29tbWVudCBkb2N1bWVudHMgaXQgYXMgYW4g
-aW52YXJpYW50Lg0KPiANCj4gT3RoZXIgcGFydHMgb2YgdGhlIGRyaXZlciB0cmVhdCBwaHlkZXYg
-YXMgb3B0aW9uYWwuIGZ0Z21hYzEwMF9vcGVuKCkgY2hlY2tzDQo+IGZvciBpdDoNCj4gDQo+IAlp
-ZiAobmV0ZGV2LT5waHlkZXYpIHsNCj4gCQkvKiBJZiB3ZSBoYXZlIGEgUEhZLCBzdGFydCBwb2xs
-aW5nICovDQo+IAkJcGh5X3N0YXJ0KG5ldGRldi0+cGh5ZGV2KTsNCj4gCX0NCj4gDQo+IGZ0Z21h
-YzEwMF9waHlfZGlzY29ubmVjdCgpIGFsc28gY2hlY2tzIGZvciAhcGh5ZGV2Lg0KPiANCj4gVGhl
-IGxhdGVyICJuZXQ6IGZ0Z21hYzEwMDogUmVxdWlyZSBwaHktbW9kZSBmb3IgQVNUMjcwMCIgcGF0
-Y2ggaW4gdGhlIHNlcmllcw0KPiBvbmx5IGFkZHMgYSBjaGVjayBpbnNpZGUgZnRnbWFjMTAwX21p
-aV9wcm9iZSgpLiBUaGF0IGZ1bmN0aW9uIGlzIG5vdCByZWFjaGVkDQo+IHdoZW4gYW4gIm1kaW8i
-IGNoaWxkIGV4aXN0cy4NCj4gDQo+IFNob3VsZCBmdGdtYWMxMDBfcHJvYmVfZHQoKSByZWplY3Qg
-YW4gQVNUMjcwMCBub2RlIHRoYXQgZ2l2ZXMgbm8gd2F5IHRvDQo+IHJlYWNoIGEgUEhZPyBBbHRl
-cm5hdGl2ZWx5LCB0aGUgaW50ZXJmYWNlIGNvdWxkIGJlIGNhY2hlZCBmcm9tDQo+IG9mX2dldF9w
-aHlfbW9kZSgpIGF0IHByb2JlIGFuZCB1c2VkIGluIGJvdGggZnRnbWFjMTAwX3N0YXJ0X2h3KCkg
-YW5kDQo+IGZ0Z21hYzEwMF9yZXNldF9hbmRfY29uZmlnX21hYygpLg0KPiANCg0KV2lsbCBiZSBm
-aXhlZCBpbiB0aGUgbmV4dCByZXZpc2lvbidzIHBhdGNoIDMvNzogZnRnbWFjMTAwX3Byb2JlX2R0
-KCkNCndpbGwgcmVqZWN0IHRoYXQgY2FzZSAoLUVJTlZBTCkgaW5zdGVhZCBvZiBsZWF2aW5nIHBo
-eWRldiB1bnNldC4gVGhlDQppbnZhcmlhbnQgd2lsbCBob2xkIGFmdGVyIHRoYXQgZml4Lg0KDQo+
-ID4NCj4gPiAgCS8qIEtlZXAgdGhlIG9yaWdpbmFsIEdNQUMgYW5kIEZBU1QgYml0cyAqLw0KPiA+
-ICAJbWFjY3IgJj0gKEZUR01BQzEwMF9NQUNDUl9GQVNUX01PREUgfA0KPiBGVEdNQUMxMDBfTUFD
-Q1JfR0lHQV9NT0RFKTsgQEANCj4gPiAtMzgzLDYgKzM5MywxMSBAQCBzdGF0aWMgdm9pZCBmdGdt
-YWMxMDBfc3RhcnRfaHcoc3RydWN0IGZ0Z21hYzEwMCAqcHJpdikNCj4gPiAgCWlmIChwcml2LT5u
-ZXRkZXYtPmZlYXR1cmVzICYgTkVUSUZfRl9IV19WTEFOX0NUQUdfUlgpDQo+ID4gIAkJbWFjY3Ig
-fD0gRlRHTUFDMTAwX01BQ0NSX1JNX1ZMQU47DQo+ID4NCj4gPiArCWlmICgocHJpdi0+cXVpcmtz
-ICYgRlRHTUFDMTAwX1FVSVJLX1JNSUlfRU5BQkxFKSAmJg0KPiA+ICsJICAgIHBoeWRldi0+aW50
-ZXJmYWNlID09IFBIWV9JTlRFUkZBQ0VfTU9ERV9STUlJKSB7DQo+ID4gKwkJbWFjY3IgfD0gRlRH
-TUFDMTAwX01BQ0NSX1JNSUlfRU5BQkxFOw0KPiA+ICsJfQ0KPiA+ICsNCj4gPiAgCS8qIEhpdCB0
-aGUgSFcgKi8NCj4gPiAgCWlvd3JpdGUzMihtYWNjciwgcHJpdi0+YmFzZSArIEZUR01BQzEwMF9P
-RkZTRVRfTUFDQ1IpOyAgfQ0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IFRoaXMgaXMgdGhl
-IGZpcnN0IHBsYWNlIEZUR01BQzEwMF9NQUNDUl9STUlJX0VOQUJMRSBpcyBzZXQuIEl0IGhhcHBl
-bnMgaW4NCj4gdGhlIHNhbWUgd3JpdGUgdGhhdCBlbmFibGVzIFRYRE1BL1JYRE1BL1RYTUFDL1JY
-TUFDLg0KPiANCj4gRWFybGllciBpbiB0aGUgb3BlbiBwYXRoLCBmdGdtYWMxMDBfcmVzZXRfYW5k
-X2NvbmZpZ19tYWMoKSBidWlsZHMgdGhlDQo+IE1BQ0NSIHZhbHVlIHVzZWQgZm9yIGJvdGggc29m
-dCByZXNldHMgZnJvbSB0aGUgc3BlZWQgYml0cyBvbmx5Og0KPiANCj4gCWNhc2UgU1BFRURfMTAw
-Og0KPiAJCW1hY2NyIHw9IEZUR01BQzEwMF9NQUNDUl9GQVNUX01PREU7DQo+IAkJYnJlYWs7DQo+
-IAkuLi4NCj4gCS8qIFRoZSBkb2Mgc2F5cyByZXNldCB0d2ljZSB3aXRoIDEwdXMgaW50ZXJ2YWwg
-Ki8NCj4gCWlmIChmdGdtYWMxMDBfcmVzZXRfbWFjKHByaXYsIG1hY2NyKSkNCj4gCQlyZXR1cm4g
-LUVJTzsNCj4gCXVzbGVlcF9yYW5nZSgxMCwgMTAwMCk7DQo+IAlyZXR1cm4gZnRnbWFjMTAwX3Jl
-c2V0X21hYyhwcml2LCBtYWNjcik7DQo+IA0KPiBBcyBhIHJlc3VsdCwgZnRnbWFjMTAwX3Jlc2V0
-X21hYygpIGFzc2VydHMgRlRHTUFDMTAwX01BQ0NSX1NXX1JTVA0KPiB3aXRoIGJpdCAyMCBjbGVh
-ciBvbiBBU1QyNzAwIFJNSUkgcG9ydHMuIFRoYXQgaW5jbHVkZXMgTkMtU0ksIHdoaWNoIGNvbm5l
-Y3RzDQo+IHdpdGggUEhZX0lOVEVSRkFDRV9NT0RFX1JNSUkuDQo+IA0KPiBEb2VzIHRoZSBBU1Qy
-NzAwIE1BQyBuZWVkIHRoZSBSTUlJIHNlbGVjdCBiaXQgdG8gbWF0Y2ggdGhlIGJvYXJkIHdpcmlu
-Zw0KPiBkdXJpbmcgU1dfUlNULCBvciBiZWZvcmUgdGhlIFRYL1JYIGVuZ2luZXMgYXJlIGVuYWJs
-ZWQ/IElmIGl0IGRvZXMsIHRoZSByZXNldA0KPiBjb3VsZCBmYWlsIHRvIHNlbGYtY2xlYXIgKCJI
-YXJkd2FyZSByZXNldCBmYWlsZWQiKSwgb3IgdGhlIFJNSUkgZGF0YXBhdGggY291bGQNCj4gY29t
-ZSB1cCBpbiBhIGJhZCBzdGF0ZS4NCj4gDQo+IFRoaXMgZGVwZW5kcyBvbiBoYXJkd2FyZSBiZWhh
-dmlvdXIgdGhhdCB0aGUgY29kZSBhbG9uZSBkb2VzIG5vdCBzaG93Lg0KPiBUaGUgQVNUMjcwMCBk
-YXRhc2hlZXQncyByZXF1aXJlZCBvcmRlcmluZyB3b3VsZCBzZXR0bGUgaXQuDQo+IA0KPiBJZiB0
-aGUgb3JkZXJpbmcgbWF0dGVycywgdGhlIGJpdCBjb3VsZCBiZSBzZXQgbmV4dCB0byB0aGUgc3Bl
-ZWQgYml0cyBpbg0KPiBmdGdtYWMxMDBfcmVzZXRfYW5kX2NvbmZpZ19tYWMoKS4gSXQgY291bGQg
-YWxzbyBiZSBrZXB0IGluIHRoZSBrZWVwIG1hc2sgaW4NCj4gZnRnbWFjMTAwX3N0YXJ0X2h3KCku
-DQo+IA0KDQpDb25maXJtZWQgd2l0aCB0aGUgaGFyZHdhcmUgdGVhbTogb25seSB0aGUgZmluYWwg
-TUFDQ1IgdmFsdWUgdGhhdA0KZW5hYmxlcyBUWC9SWCBtYXR0ZXJzLCBub3QgdGhlIHN0YXRlIGR1
-cmluZyBTV19SU1QuIEN1cnJlbnQgb3JkZXJpbmcNCmlzIGZpbmUgYXMtaXMuDQoNCg==
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+
+A buffered write turns a hole into an LCN_DELALLOC run
+in ->iomap_begin() and copies into the page cache afterwards, with only
+the inode lock held. A write fault or writeback does not take that lock
+and can allocate the clusters in the meantime. If the folio the write
+has not reached yet is then written back and reclaimed,
+__iomap_write_begin() still sees IOMAP_DELALLOC and zeroes the parts
+of the block that the write does not cover instead of reading them, and
+data that a write through a shared mapping put there is lost.
+
+Reproducer: block the copy of a write into a hole on a userfaultfd page
+before its second page, store a byte through a shared mapping next
+to where the write ends, sync_file_range() the file and drop the page
+with POSIX_FADV_DONTNEED, then let the copy go on. The byte reads back
+as zero.
+
+Give the delalloc mapping of a buffered write a validity cookie.
+ntfs_attr_map_cluster() bumps a per-inode count whenever it allocates
+clusters, and ->iomap_valid() calls the mapping stale when the count
+moved and its clusters are no longer all delalloc. ->iomap_end() then
+releases what was not copied, as for a short write, and the rest
+of the write is mapped again. The lookup in ->iomap_valid() runs under
+the shared runlist lock, as writeback does,
+so __ntfs_attr_find_vcn_nolock() now reads and stores its lookup hint
+with READ_ONCE() and WRITE_ONCE().
+
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/ntfs/attrib.c | 14 ++++++++++----
+ fs/ntfs/inode.c  |  1 +
+ fs/ntfs/inode.h  |  3 +++
+ fs/ntfs/iomap.c  | 59 ++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 4 files changed, 71 insertions(+), 6 deletions(-)
+
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 8ecaecec2a3..539f9ead1b4 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -476,7 +476,11 @@ struct runlist_element *__ntfs_attr_find_vcn_nolock(struct runlist *runlist, con
+ {
+ 	size_t lower_idx, upper_idx, idx;
+ 	struct runlist_element *run;
+-	int rh = runlist->rl_hint;
++	/*
++	 * Callers that hold the runlist lock shared can look up at the
++	 * same time, and each may store a new hint.
++	 */
++	int rh = READ_ONCE(runlist->rl_hint);
+ 
+ 	if (runlist->count <= 1)
+ 		return ERR_PTR(-ENOENT);
+@@ -493,7 +497,7 @@ struct runlist_element *__ntfs_attr_find_vcn_nolock(struct runlist *runlist, con
+ 		if (vcn < run->vcn)
+ 			return ERR_PTR(-ENOENT);
+ 		else if (vcn < run->vcn + run->length) {
+-			runlist->rl_hint = 0;
++			WRITE_ONCE(runlist->rl_hint, 0);
+ 			return run;
+ 		}
+ 
+@@ -502,7 +506,7 @@ struct runlist_element *__ntfs_attr_find_vcn_nolock(struct runlist *runlist, con
+ 
+ 	run = &runlist->rl[runlist->count - 2];
+ 	if (vcn >= run->vcn && vcn < run->vcn + run->length) {
+-		runlist->rl_hint = runlist->count - 2;
++		WRITE_ONCE(runlist->rl_hint, runlist->count - 2);
+ 		return run;
+ 	}
+ 	if (vcn >= run->vcn + run->length)
+@@ -519,7 +523,7 @@ struct runlist_element *__ntfs_attr_find_vcn_nolock(struct runlist *runlist, con
+ 		else if (vcn >= run->vcn + run->length)
+ 			lower_idx = idx + 1;
+ 		else {
+-			runlist->rl_hint = idx;
++			WRITE_ONCE(runlist->rl_hint, idx);
+ 			return run;
+ 		}
+ 	}
+@@ -5761,6 +5765,8 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+ 	}
+ 	ni->runlist.rl = rl;
+ 	ni->runlist.count = new_rl_count;
++	/* Delalloc mappings of buffered writes in flight go stale. */
++	WRITE_ONCE(ni->alloc_seq, ni->alloc_seq + 1);
+ 
+ 	if (!update_mp) {
+ 		u64 free = atomic64_read(&vol->free_clusters) * 100;
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index c198780502c..937a1f48481 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -557,6 +557,7 @@ void __ntfs_init_inode(struct super_block *sb, struct ntfs_inode *ni)
+ 	ni->target = NULL;
+ 	ni->linuxflags = 0;
+ 	ni->i_dealloc_clusters = 0;
++	ni->alloc_seq = 0;
+ }
+ 
+ /*
+diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+index f8bb9037684..4467726df70 100644
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -94,6 +94,8 @@ enum ntfs_inode_mutex_lock_class {
+  *   record. For fake inodes, the real (base) inode to which the attribute
+  *   belongs.
+  * @i_dealloc_clusters: delayed allocated clusters.
++ * @alloc_seq: bumped under the runlist lock whenever clusters are allocated
++ *   for a hole or delalloc run; a buffered write's ->iomap_valid() uses it.
+  * @target: symlink buffer.
+  * @linuxflags: Linux-specific file attributes loaded from the $LINUXFLAGS EA.
+  */
+@@ -144,6 +146,7 @@ struct ntfs_inode {
+ 		struct ntfs_inode *base_ntfs_ino;
+ 	} ext;
+ 	unsigned int i_dealloc_clusters;
++	unsigned int alloc_seq;
+ 	__le32 reparse_tag;
+ 	__le32 reparse_flags;
+ 	char *target;
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 105898dfc66..f376af343f7 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, loff_t pos,
+ 	folio_put(folio);
+ }
+ 
++/* Never 0: a mapping with no cookie is not checked. */
++static u64 ntfs_alloc_cookie(struct ntfs_inode *ni)
++{
++	return (u64)READ_ONCE(ni->alloc_seq) + 1;
++}
++
++/*
++ * A buffered write maps a hole or delalloc run as delalloc and copies into
++ * the page cache afterwards, without the locks a write fault or writeback
++ * takes to allocate the clusters.  If one of them allocates them meanwhile
++ * and the folio is written back and reclaimed, __iomap_write_begin() would
++ * zero the parts of a block that the write does not cover instead of
++ * reading what a write through a mapping put there.  Every allocation
++ * bumps ni->alloc_seq; when it moved since the mapping was made, the
++ * mapping is still good only if its clusters are all still delalloc.
++ * A stale mapping ends like a short write (->iomap_end() releases what was
++ * not copied) and the rest of the write is mapped again.
++ */
++static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *iomap)
++{
++	struct ntfs_inode *ni = NTFS_I(inode);
++	struct ntfs_volume *vol = ni->vol;
++	struct runlist_element *rl;
++	s64 vcn, end;
++	bool valid = true;
++
++	if (!iomap->validity_cookie ||
++	    iomap->validity_cookie == ntfs_alloc_cookie(ni))
++		return true;
++
++	vcn = ntfs_bytes_to_cluster(vol, iomap->offset);
++	end = ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->length,
++						  vol->cluster_size));
++	down_read(&ni->runlist.lock);
++	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
++	if (IS_ERR(rl))
++		valid = false;
++	for (; valid && vcn < end; rl++) {
++		if (!rl->length || rl->lcn != LCN_DELALLOC)
++			valid = false;
++		vcn = rl->vcn + rl->length;
++	}
++	up_read(&ni->runlist.lock);
++	return valid;
++}
++
+ const struct iomap_write_ops ntfs_iomap_folio_ops = {
+ 	.put_folio = ntfs_iomap_put_folio,
++	.iomap_valid = ntfs_iomap_valid,
+ };
+ 
+ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, loff_t length,
+@@ -228,10 +275,17 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 	iomap->offset = offset;
+ 
+ 	if (lcn <= LCN_DELALLOC) {
+-		if (lcn == LCN_DELALLOC)
++		if (lcn == LCN_DELALLOC) {
+ 			iomap->type = IOMAP_DELALLOC;
+-		else
++			/*
++			 * iomap_zero_range() writes through this mapping with
++			 * ntfs_iomap_folio_ops: have ntfs_iomap_valid() catch
++			 * writeback allocating the run meanwhile.
++			 */
++			iomap->validity_cookie = ntfs_alloc_cookie(ni);
++		} else {
+ 			iomap->type = IOMAP_HOLE;
++		}
+ 		iomap->addr = IOMAP_NULL_ADDR;
+ 	} else {
+ 		if (need_unwritten && offset >= ni->initialized_size)
+@@ -511,6 +565,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			ni->runlist.count = new_rl_count;
+ 			ni->i_dealloc_clusters += max_clu_count;
+ 		}
++		iomap->validity_cookie = ntfs_alloc_cookie(ni);
+ 		up_write(&ni->runlist.lock);
+ 		mutex_unlock(&mrec_ni->mrec_lock);
+ 
+
+-- 
+2.56.1
+
+
