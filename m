@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882742;
-	b=Wk7EQsd2983c6CDUOI6C01bxAMsEfRkPlC10VIIN7KuVxxPeOTCtqFFPKFZvSWL4dm1t
-	 8tiQPghQnmu4QFq3lUUVxgSg8m02EAlt7ykTktv7via/ZBnaY0nPt1fdr+Ov77Jq+NrPv
-	 rFTLKDJGu66rZUTmifksVQQQFc2JJC9NvjU7kRRmKtw7JZ0xuciH3C406xnvjTFhLMd9W
-	 CUmdmBHVwFv8vtqIfrw9uRFJTFbcU1LZ7piLaNbMwp9GlFAp7d6R28x2/rECF5TIv+JWV
-	 mlcxs8CeOc1uALztb+hTZJBtqYOfJnGpBYwpVD/BTaH25VTFugcGvzfLhLHFY/WkZ+Q==
+	t=1797882745;
+	b=keZovjHr8JvpRJL7qoeCZYRiGU08LaVp016uOX2vY06vn2Kg5sbynt55D6qAmAeHqZe0
+	 zrksfkP+67oeLv8vxQ1cbwIhoBwMnNsNkeliQtG9WEKtM9fqKRqHI60XrHowkDt4D8zvx
+	 2Mv+Bza9G3oSfTZoyfBJbMqKe8t6Etu68tFPYN57RJLraLNn3w39H45AQz2hUDYPigiAu
+	 NUU3ywDZ2e+phFGjmV9fpp84ZFknNpuQADxBXA34FSRjXVW+RfzXbvHguOj6NmnX1n2kY
+	 YA+DatKv5QP32voZfpVrx3zJ9OhkqNlGa1hRM91cQ9FaJTCRGIt7Zk7XQqfutPoWL1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882745;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=km92p2jIvt2rSoGMWPTc6ZVqbhjXwWPRoyqbLzml/KQ=;
-	b=EOcCpianPE+r7RA7/4bFTfydJwpZ+3ZevPkXqAFCkyIvZGQ5A+cd9S/Gn+niNvTZVgZp
-	 X0cYUDL51raLjKsUwzYb1vqfH0ZyfSlKMY4BBGk6T1qjc7s0dS4iO7jG5NTNVlxg/St4s
-	 DjGWcDCjoEk2lo9KmgSjVTQd5xKTBcErHX5K7UAXWX9Va/4xGVjdu/BJNxYP1hBPRRONt
-	 3ANbiUiDERnBOf3SJdQYUzNOp9DMeDoBPuNyP2jzixiC8PfD0wNpETziFVi39IDNteCc+
-	 vrC/AttghQChlJfaOepJH9/cyxHsW0P8aTX/bR+Kt8x/5CKW+SR6RHIRFj1ZpyXJ4zQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XDPaazNj7GWWtrw7K9c2IIQwcM478uXkUGKmYw1kZBQ=;
+	b=4cxht5SjMYUuB8BtvjppCTYdCvaOZekkzEqIe+utVAPy3OlRqgyyLpRy+ypZ/mJSIpDo
+	 pQ8IFa9hmQtcJwmcZ0QEJEmkd6LPqbE2ZtV3SKLqS2CuDqhAXjgyEeaC35hduiBOx0Hqa
+	 XyJMiaHdY8oPzTwpALpZDy8Y5l4Vsiu7OCtAcBffMx4LRJDiuXt25q84kwJn7yHbjGF24
+	 S5sK8jKCedFUNNTymik3WlF9vuUt+IfeGguKNC3FdCMBymflyyqL0tT4gg9moC15/gDQo
+	 r4Y0pkHPZQbF3kxXGAXdop5gdf0reEP1R1snB7v3WO0sQJ2gPAPuBI9WNRrcTTmEk3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cB2zK8Ee;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5DadmfG;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C0B606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5C0B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EFF606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EFF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cB2zK8Ee
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso8455a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:52:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5DadmfG
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so13808a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:52:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797882741; x=1798487541; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=km92p2jIvt2rSoGMWPTc6ZVqbhjXwWPRoyqbLzml/KQ=;
-        b=cB2zK8Ee1yA4r+rdXqZmB5zinOG6sVmvnl8JmLeW9Nz0YROnBSPLyzYKTFFBB+c7Xf
-         skNre3qxTnXRD50EpsLMcouVXVscvxjyBHjDK+G4hXzA9YTZj1vQv05uyt60nH+dzYiF
-         mEZUsq+8DaTCtXcyLvqC8MAyXWhhYtBB7d6f/MMo2adysRzD8whT3/q5jXd9fdhXx4rp
-         3Ppbj1Vv5sDForar5QZNnQK6G24V9/DnoMtfsK7QaYKVSteYJ+WcxKunxHSPhEtGrlaO
-         2dV6wiDgF5JJYheRGqdembXBcSXGPYHCCpaNLrfrWvDO0tmm39dQhs2ap6sOfIqFR7kh
-         +cSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882741; x=1798487541;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797882745; x=1798487545; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=km92p2jIvt2rSoGMWPTc6ZVqbhjXwWPRoyqbLzml/KQ=;
-        b=PCJVnU8us4N4LyhaAu4y0n0ExCm6cW/xcij7hdSRSCi1vOWM8udpLTO6Tf5I4BBsu2
-         +/sA4F1Cypb+3xEUcgZvnnRwaEH17j5zhq3dDAf8bI51u/WoPNpegNib9mK2SYXEFt8+
-         9fy4GRb3PMlSlaR/LsH51G6Fzx8x954iR339QgqUO+4BNJR2Jl2TgGGtfLTQYOMxl+QC
-         Uidb8B7N5e5qnU5gxTEFGDFrU9HvBQpQSFb1IlSnQyj1+JQPUTVsExJigs4q5QTrP1Un
-         I+Y+9OlOaMAh/KpvhxhuB8PV4HGpGlgusqOD26yYoMPI/2R5currMiwxMEdgoki8uVkm
-         I+EQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvrveHNSiE2GbUl/epEu5EoiZGlE1yzsgTCmHHiYEd4z1Ul8Xd/QJnRrd47aEqlQjZtEWYAjchwrSYdjk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjYJC6KdmrkxnB2eN1g1makLHdky0L9ofhfZHWRor40T8XYUWY
-	Si8F+f5YVh+X8JJAHDkHmoeVWph8lOQMA/SE4usSYfhLG9Sm1/muzgWg
-X-Gm-Gg: AZFdTZd8eaurZIG87n7LYSlGlwXbipm+OHPX4FFh0m2BbO//2l+spi+5XiB4b0+NgGF
-	Xq1xIIdcnQ2nPvr+c/gQ1CuE4LMMOK8vZjMKhTwTki/O2szJD3XvxbGZhZnjjKtl6MNqAJoX20U
-	g0/GVDQ+ptzt4YYsFAWlXGU5mHjPOJNWKH6nX5+Uy+zbXWIcKYDSVUhuxfzqIGYunQKRgZAJtuo
-	Cn8fhGRweF5ixLKjCGRRHajbBm2aCNTVezsHlFe2HUtuQlyXEkOYjxy/R/tdHqplIyVB/AY7KdD
-	4JmyXEOC3IF7PwVoPDC1mziunsulth7JnQi7DAHQKClJK9QF1kogaujBSoEFs+9AOdy3OlflNsC
-	Q4hXKkcIz3LiS4xXY0leZndJ7e/mQ5TsFg4NkYMsDRSQJgUeloyR92zngvk+o5rkBkdvfWumUVs
-	sTAz1h0EAQIaulj8JVQ5uKQQizMWggysGxeJUo7nuA3R3ag8nycFA4GfOAZdlmxk+Qlt/e/3z1+
-	EonA7PyWRw1nuYcYsNYuJV6BSBX/+wlQPn/nfJqnuGwo4NhrbxEvh5ko1Pv5zXZpjJ4aTfiFOq9
-	r6q0xAOZD5a6WPGkoaLsVnSxkXkbq5wgcsuyVb+HhRLmBTy4sgF7LNn+rdaa1D02E+8KBcbqHup
-	u9A==
-X-Received: by 2002:a17:90a:e7cd:b0:3bb:af05:8b5a with SMTP id 98e67ed59e1d1-3bbaf058cb9mr704083a91.37.1797882740803;
-        Mon, 21 Dec 2026 11:52:20 -0800 (PST)
+        bh=XDPaazNj7GWWtrw7K9c2IIQwcM478uXkUGKmYw1kZBQ=;
+        b=f5DadmfG8BX4sBG6oD0USv80qN96sSZGwFPyLt7L73GxDKkOSjO7F/o7lJUFwW7Ewh
+         Wbond3BAOiY1itrw36OvrHkYZPadcLChQKOCdV0ZmcvwVQDhu8CRL+AvJdlT2lHFmjEs
+         Krg70Rnvchdd6a3TjrfsXblfKJcL4Mh4RjlHLir+kwlMjDsSCxvQJpn4VoRzveHPzvj7
+         kQJ4Q8Lk/62m5ZzJQZpz2osSwz37bJ7HCUHRwgcxWSMLbmOb0msOGaRliSfKenpg/ScQ
+         f3afmQs6UpXaYYYKfe5UQIXRIW2tOB38DQAED1RvA4dEfgCUALISR3KlhnVVuah48DTG
+         diGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797882745; x=1798487545;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XDPaazNj7GWWtrw7K9c2IIQwcM478uXkUGKmYw1kZBQ=;
+        b=bHMyynkjTju/e2h2uCKb/sVv/XP95wnNLjo4gXFOr3uqLjrLEgWoKzNm6nbj1mulQl
+         +XHnoJdMASeq9YelT66oBH9gj1nai9zGYFZdxGQ/NMHbUDIulVGXKNbzPUBncCXJUTXO
+         AVK8R69W+8bWHsjx9EXIvERKnVnB1OqN5QrbndIK9SOiAeZvF/dbhvdBmqDeDTCOWdyN
+         iZMnEX+cWmhu7QAH+mnwRAxFk79oJLtot905yyyOu3Yd0sfzD2s1RXledwErwxH3RYoB
+         QB3lDGNW2a5QMdYRFVxJydiX2dXEtz0iQerVVQOdPWHJItSUvcjPOTz4deVxZT6MXUJv
+         cXmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFL7NZ1Kpo71GPPGm69eqYUppsv9I1kwN5L182eCgA2W1BbxL+FKjk3ZjMrmmszkNRn7xfzd4mN12nl3vg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3DUcUHrybo02pC+0hWUmw5ar+aW5TVIc1o9iHGjxCg7GYQm0W
+	n4mSFDtS5ruOjhMogKeHmeasqme/TEpG47Fx7zu/mL2ZqNrAJJrA27yq
+X-Gm-Gg: AZFdTZeItgr0c43gypWqdghOVzLj7Z4j3EDxZE7kKyufnqwiSsjJjwPEi5snsgu09Uy
+	uZP8FwpjOU/KpNKeChI08xV7QXTEkx+d+BcSnVbV8IfaOa/u3qBjEvNYHMxX8GjbluuEM1og/5C
+	0UCjaWYZEfUfh7uMlt0BpxR2VxIQk3L+rS8AA35KaYTJXATElWoIjwORFmtKT5fe7Tm7zy1Rcs9
+	ABvKbipWXOYbDOxo672jVs3qTIVP4EJ6GL6lEUNQv24MCBVw+LWHwdq9fhchzZYjraU1k1jAb5j
+	+EIudX7JW88H51iP9IDJQ9+84CkJEFeLMvL47x3yFGd3rh4uj1898MUddjP1k9vzMsFviC52yCs
+	LeWal34PlR98x8u9Hfu+aakuGHQbxmSwFkrDjKcKJrFXKtdsj5bWEn7BiXSeyN7CEDYL+tFbx90
+	0oQodJuSYDNVZw4yBWE8PGX41YNtDb2sNYdoHngddZBCvvcd++L78o51uGvQytIp/k9LtJm2+dG
+	ulQB5TxRmT24sreKWpatbuLPonFlDVrm+VjiKr2yhgW6mh2AW3ahPmspMlqq1PnwRYc4xXcT2oy
+	PNQSJ+5PalUPPqo+Nv0vGOI+RL0uTOk+cg6w5Vh5iuVcexR72lEgEpVHqwxyjqu8D799F/3jUoQ
+	t
+X-Received: by 2002:a17:90b:48c6:b0:3b9:a4d7:aad8 with SMTP id 98e67ed59e1d1-3b9b6a8ce5cmr6179695a91.64.1797882744569;
+        Mon, 21 Dec 2026 11:52:24 -0800 (PST)
 Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm5318741a91.4.2026.12.21.11.52.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6848067asm5318741a91.4.2026.12.21.11.52.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:52:20 -0800 (PST)
+        Mon, 21 Dec 2026 11:52:24 -0800 (PST)
 From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Marco Elver <elver@google.com>,
@@ -88,10 +89,12 @@ Cc: Marco Elver <elver@google.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-kernel@vger.kernel.org,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: [RFC 00/10] powernv/memtrace, pseries/hvpipe: Annotate locks for Clang context analysis
-Date: Tue, 22 Dec 2026 01:21:10 +0530
-Message-Id: <cover.1797881986.git.ritesh.list@gmail.com>
+Subject: [RFC 01/10] powernv/memtrace: Fix error handling in memtrace_enable_set()
+Date: Tue, 22 Dec 2026 01:21:11 +0530
+Message-Id: <fef5b8e0cda2609a573822768729ccc41b415349.1797881986.git.ritesh.list@gmail.com>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <cover.1797881986.git.ritesh.list@gmail.com>
+References: <cover.1797881986.git.ritesh.list@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,43 +106,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In part-1 [1], we enabled Clang context analysis at directory level for
-arch/powerpc/{mm|pseries|powernv}. That work enabled the checking at the
-function level for these subsystems and had discovered few real unlocking
-bugs.
+A write to the "enable" file should either set up the trace memory or
+leave nothing behind. If it fails midway, the memory which was already
+taken from the kernel should be given back, so that the next write
+starts from a clean state.
 
-This series continues that work at a per-lock basis. This series starts
-with memtrace and hvpipe drivers and enable Clang context analysis for
-the locks it uses, by annotating those locks and the data they protect.
+memtrace_enable_set() does not do that today. The memory stays
+allocated after a failure. The next write then leaks it and can also
+write past the end of the newly allocated memtrace_array, because the
+entry count from the failed attempt is never reset.
 
-This work has also uncovered few other bugs in both drivers.
-Posting it for early review. Meanwhile, I will test it on real PowerPC
-hardware as well.
+Fix this by giving the memory back when enabling fails midway.
 
-Note: This series is based on powerpc's tree master branch.
+While at it:
+- Size the array by nr_node_ids, as a node can come online meanwhile.
+- Fail if no node could provide the memory.
+- Return -ENOMEM if the array allocation fails.
 
-[1] https://lore.kernel.org/all/cover.1795147055.git.ritesh.list@gmail.com/
+Fixes: d3da701d3308 ("powerpc/powernv: Allow memory that has been hot-removed to be hot-added")
+Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+---
+ arch/powerpc/platforms/powernv/memtrace.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-
-Ritesh Harjani (IBM) (10):
-  powernv/memtrace: Fix error handling in memtrace_enable_set()
-  powernv/memtrace: Fix cleanup order in memtrace_free_regions()
-  powernv/memtrace: Don't free the trace memory while it is in use
-  powernv/memtrace: Annotate memtrace_mutex for Clang context analysis
-  pseries/papr-hvpipe: Check for NULL return from get_pseries_errorlog()
-  pseries/papr-hvpipe: Fix hvpipe_status race between read() and IRQ handler
-  pseries/papr-hvpipe: Return -EFAULT from write() on a bad user buffer
-  pseries/papr-hvpipe: Hold the RTAS lock for ibm,receive-hvpipe-msg
-  pseries/papr-hvpipe: Remove dead code and a few misc cleanups
-  pseries/papr-hvpipe: Annotate locks for Clang context analysis
-
- Documentation/ABI/testing/ppc-memtrace       |  10 ++
- arch/powerpc/include/asm/rtas.h              |   1 +
- arch/powerpc/platforms/powernv/memtrace.c    |  81 ++++++---
- arch/powerpc/platforms/pseries/papr-hvpipe.c | 180 +++++++++++--------
- arch/powerpc/platforms/pseries/papr-hvpipe.h |  21 ---
- 5 files changed, 176 insertions(+), 117 deletions(-)
-
---
+diff --git a/arch/powerpc/platforms/powernv/memtrace.c b/arch/powerpc/platforms/powernv/memtrace.c
+index 6aa578e6348d..18fd3f03114e 100644
+--- a/arch/powerpc/platforms/powernv/memtrace.c
++++ b/arch/powerpc/platforms/powernv/memtrace.c
+@@ -133,10 +133,10 @@ static int memtrace_init_regions_runtime(u64 size)
+ 	u32 nid;
+ 	u64 m;
+ 
+-	memtrace_array = kzalloc_objs(struct memtrace_entry, num_online_nodes());
++	memtrace_array = kzalloc_objs(struct memtrace_entry, nr_node_ids);
+ 	if (!memtrace_array) {
+ 		pr_err("Failed to allocate memtrace_array\n");
+-		return -EINVAL;
++		return -ENOMEM;
+ 	}
+ 
+ 	for_each_online_node(nid) {
+@@ -159,6 +159,12 @@ static int memtrace_init_regions_runtime(u64 size)
+ 		memtrace_array_nr++;
+ 	}
+ 
++	if (!memtrace_array_nr) {
++		kfree(memtrace_array);
++		memtrace_array = NULL;
++		return -ENOMEM;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -279,7 +285,7 @@ static int memtrace_enable_set(void *data, u64 val)
+ 	mutex_lock(&memtrace_mutex);
+ 
+ 	/* Free all previously allocated memory. */
+-	if (memtrace_size && memtrace_free_regions())
++	if (memtrace_array && memtrace_free_regions())
+ 		goto out_unlock;
+ 
+ 	if (!val) {
+@@ -287,12 +293,11 @@ static int memtrace_enable_set(void *data, u64 val)
+ 		goto out_unlock;
+ 	}
+ 
+-	/* Allocate memory. */
+-	if (memtrace_init_regions_runtime(val))
+-		goto out_unlock;
+-
+-	if (memtrace_init_debugfs())
++	/* Allocate memory and give it back if that fails midway. */
++	if (memtrace_init_regions_runtime(val) || memtrace_init_debugfs()) {
++		memtrace_free_regions();
+ 		goto out_unlock;
++	}
+ 
+ 	memtrace_size = val;
+ 	rc = 0;
+-- 
 2.39.5
 
