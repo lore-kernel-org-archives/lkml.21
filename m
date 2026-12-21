@@ -1,71 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847833;
-	b=WQXAo+OWLRuuh6Bqpg6+qgNvM+zQgFVLLhWkB/VtKqEgTIeYWnP9U9hmjmEB06y9xBXR
-	 JIAYZ8mnAUTXYD0uDN9VPns/8TPxiTz9kJnsDY5QYrIkB6FhBNlCLwlYBs9tV4JYs1W/7
-	 ZM6fxR1zEo7AYZ01OHZLwIfbVHrjVkVvm97PxeMt2Puu3LL1k0YTko3ZeT8B9/rFlyb14
-	 vBPrUqIKnUVXgfQbB3ScZOZ+ZSuJgi76pQfXpDs0xkN2VXgtKJyo4+N6PYvjG8gfhi/9Y
-	 Wnojmq2/5hjnCq7cMfkGEfPZPRck+YYbvZxMz7UE7xQw1rnf5vQUr8bDp7H8ODySbcg==
+	t=1797847837;
+	b=wSYS0MKdf1Rl2jLLIgHs5ev3EfZmsRMd+k5dcp93i7ld9tJTns+zgEUBi1cHoxuMZSa9
+	 8HTzxfFWMSv9Tyo8jZdqPWzqi+ai2oavc95LmDexpD8NGs+d/q7QoyEoTMUfQDa+N4BTR
+	 hxllsFaFqAu8jlt6MJKQ8oI/u/YZqiyFwCXCvm/2O1pplJf+idcjQdRTmBbp2zSvLIBMc
+	 EjRKEzVqISQkYTG3ijfWWXJK/ZLgP0QytV9QLM7yZntV2XxkZ69KFFbSDOju3edMSx17s
+	 r00iwmRLQWrQ1VEPGF6LjV26wuwwHbGTF66Tz4ZLt/n1azIAE21xAOMlReVtQ6B2YmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847833;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vLu9m4OBCqg7fppfZN6RGvQ8vJa5KTnxF5a3x40k7LY=;
-	b=Y0SmhS93eHRUldDt0+dSUBTpvkVOVIvuaSYSjrfMk4rPgsXWs+m5uWe8mJhee6aR4fEC
-	 rsXqlzs0JuiKkhZwYQ8TF0k3SlOOTcLdbPJrpwgmkkMCJJ0Tz3KLhV30q0du5waukWN0t
-	 0F2br4TP2OemQn5i8lCyRu9pJYPXzGGSEmKmmEc6G9JNRumhcA9V+54dOZztYpoNGL8ID
-	 qpoJKHlHI5nbKxPoeydaIKrmsvpDZ/yOUumAfTxXemqq4JUCxbN39v6pPn6M16mtO4aU0
-	 O5EX9d5Oi49FH4yZo6iShR1mYUtn9WAY6FLiLJ/rrQTHiIBzbU0DPz0n18Bkfv7ECZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847837;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=QAVxCVAcvl8yddYwnEutEAd8lmTGBCaKOTnyz+Ty+WA=;
+	b=gI06VIsnDucQyvrQELPNtQpjMnhbjcjlOnYxKn2UI43Hn4SGdwuUFnZ4Z+w12FTZ0jvt
+	 W190lm8oUjBH7qOD0Z9LKf5e01RDQ6c6fSwGco06EggS4253AAGHUnYg7EgCnh6rsSIPV
+	 uNWi3wdY3n1MaYpx7Zu53KEJ/tBhWjUKezs/lGJtCUamjC23bEdHwc90+xc1uOE1r3g+8
+	 FDiBZy9bBIhsKdFJd6S8q6xr4JDE4XRqFbyGLgTZQNM8uF4cm7zfdq4v8V8FGQ8YVp1h0
+	 hmaE0uI9NuOg1UUbHxqtQx7XDPlL5iTvAPQdI90hUUwtkrNON0C4F68frWOJiFMu/fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hg3OLYV6;
+	arc=none smtp.remote-ip=210.79.60.197
+Received: from mail-m60197.netease.com (mail-m60197.netease.com [210.79.60.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3D4606A336;
-	Mon, 21 Dec 2026 10:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB3D4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: be163502fd2611f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:4bf453a7-2905-4f53-be9f-6a106d62dd40,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:b6b209c0fb7739dfddc557a8738860ca,BulkI
-	D:nil,BulkQuantity:0,SF:80|83|102|817|865|898,TC:nil,Content:-10|-8|-5|14|
-	50|99,EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
-	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: be163502fd2611f19a56ed5b684f684d-20261221
-X-User: aichao@kylinos.cn
-Received: from thinksys.. [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <aichao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 110168178; Mon, 21 Dec 2026 18:10:26 +0800
-From: Ai Chao <aichao@kylinos.cn>
-To: perex@perex.cz,
-	tiwai@suse.com,
-	zhangheng@kylinos.cn,
-	dnaim@cachyos.org,
-	damien.dagorn29@gmail.com,
-	kailang@realtek.com,
-	habilerenturker@hotmail.com,
-	sean@starlabs.systems,
-	songxiebing@kylinos.cn
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH] ALSA: hda/realtek: Use pin quirk match for Haier Boyue G42
-Date: Mon, 21 Dec 2026 18:10:23 +0800
-Message-Id: <20261221101023.2609389-1-aichao@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657D8606A682;
+	Mon, 21 Dec 2026 10:10:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657D8606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hg3OLYV6
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71af0ee20;
+	Mon, 21 Dec 2026 18:10:25 +0800 (GMT+08:00)
+Message-ID: <96700626-dd38-44f4-851d-925f31896762@rock-chips.com>
+Date: Mon, 21 Dec 2026 18:10:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,58 +48,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, Heiko Stuebner <heiko@sntech.de>,
+ Vasily Khoruzhick <anarsoul@gmail.com>, linux-mmc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] mmc: sdhci-of-dwcmshc: Fix the minimum clock on
+ Rockchip
+To: Li Ruijian <li.richking@gmail.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+ "yifeng.zhao" <yifeng.zhao@rock-chips.com>
+References: <20261221064624.129757-1-li.richking@gmail.com>
+ <20261221064624.129757-2-li.richking@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261221064624.129757-2-li.richking@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29814bd6603a4kunmcd95892e297030
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQxkfHlYYHxlDGEkZHk
+	hOTxhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=hg3OLYV6CLDc+sodWahvMzgGwlV2B4XL/AhW8AM+UuAthUqwP8OYJ3O1FqSxUKC+DnHBgMxU+bkCiiApvwEMwB/Yut/q1oQAOmXGUJlYQj/gfPKo9m8eL4z7CdDtmBzW5lAaqZgZwNnbBp8I+n2iH2uMJAPJ1ndl3rtTKR0IoS8=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=QAVxCVAcvl8yddYwnEutEAd8lmTGBCaKOTnyz+Ty+WA=;
+	h=date:mime-version:subject:message-id:from;
 
-> [Severity: Medium]
-> Was switching the fixup from ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS to
-> ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE intentional?
-> ...
-> wired there; otherwise, the commit message should explain the change.
++ Yifeng
 
-Intentional, not a regression.  The codec dump confirms NID 0x1a reads
-0x411111f0 (unconnected) on the G42 -- both init_pin_configs and the
-live Pin Default show it.  The previous fixup,
-ALC269VC_FIXUP_ACER_VCOPPERBOX_PINS, borrowed from the Acer vCopperbox,
-was over-applying: it forced a line-out onto an unconnected 0x1a (a
-phantom node) and redundantly overrode 0x14 (the BIOS default
-0x90170120 is already a valid internal speaker).
-ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE touches only 0x18, which is all this
-machine needs, and the 0x18 headset-mic-without-jack-detect behaviour is
-preserved (AC_DEFCFG_MISC_NO_PRESENCE is bit 0 of the misc field;
-0x01a11130 has misc=0x1, so is_jack_detectable() returns false as before).
+在 2026/12/21 星期一 14:46, Li Ruijian 写道:
+> The Rockchip driver reports the maximum rate of the external core
+> clock. Without a get_min_clock callback, SDHCI divides that rate by
+> 2046 to derive the minimum. On RK3588 the maximum can be 1.5 GHz,
+> giving a minimum of 733137 Hz.
+> 
+> The MMC core then raises the initial request to 733137 Hz, bypassing
+> the driver's special handling for identification at up to 400 kHz.
+> On a TL3588-EVM this selects the 24 MHz oscillator divided by 33
+> during CMD0 through CMD3, well above the 400 kHz limit.
+> 
+> Report the 375 kHz identification rate already used by the driver
+> as the minimum. This lets the core request 400 kHz and the driver
+> select the 24 MHz oscillator divided by 64.
+> 
 
-> [Severity: Medium]
-> Can matching subvendor 0x10ec in alc269_pin_fixup_tbl false-match unrelated
-> ALC269 laptops?
-> ...
-> Because alc269_pin_fixup_tbl runs before alc269_fixup_vendor_tbl in
-> alc269_probe(), a false match also preempts vendor-level fixups.
+Wow, surprised to see that since v6.4 most Rockchip eMMCs have been
+enumerated at 733 Hz, with no bug report ever filed in our internal
+tracking system...
 
-The concern is valid in principle, but on this hardware 0x10ec is
-unavoidable and the PCI SSID alternative is strictly worse.  From the
-alsa-info: the codec SSID is 0x10ec0000 (Realtek's default -- Haier did
-not program a custom codec SSID), so a pin quirk can only match on
-subvendor 0x10ec.  The PCI subsystem is 0x1d17:0x3288, the Zhaoxin
-KX-6000 HDA controller's default subsystem, which is not G42-specific
-either and is already false-matching in the field: another Zhaoxin
-machine (0x1d17:0x3288 + a non-G42 ALC269 codec) picks up the existing
-SND_PCI_QUIRK(0x1d17, 0x3288, ...) today.  Reverting to the PCI SSID
-quirk would preserve an observed false match, not remove one.
+Thanks for spotting this and for the fix. I'd like to see it merged
+ASAP, so FWIW:
 
-With both SSIDs generic, the pin configuration is the only G42-specific
-discriminator.  The pin quirk is registered with match_all_pins=true, so
-it requires all four connected pins (0x12/0x14/0x15/0x18) to match
-exactly (association and sequence ignored) and every other pin
-(0x17/0x19/0x1a/0x1b/0x1d/0x1e) to be unconnected (0x4xxxxxxx).  That is
-a much narrower signature than the Zhaoxin PCI SSID, and it does not
-match the non-G42 Zhaoxin machine noted above, whose codec/pin layout is
-not the G42 one.  The 0x10ec subvendor is the real codec SSID and cannot
-be narrowed further; the discrimination comes entirely from
-pin_config_match().
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
 
-Net: keeping the pin quirk with ALC269VC_FIXUP_ACER_MIC_NO_PRESENCE is
-the right fix -- it both corrects the G42 fixup and retires the PCI SSID
-quirk that is the actual in-field false-match source.
 
-Thanks,
-Ai Chao
+> Fixes: 49502408007b ("mmc: sdhci-of-dwcmshc: properly determine max clock on Rockchip")
+> Signed-off-by: Li Ruijian <li.richking@gmail.com>
+> ---
+> Tested on a TL3588-EVM with RK3588 and eMMC as the root device.
+> With the same DTB and temporary logging at the point of issuing
+> CMD0 through CMD3, CRU_CLKSEL_CON77 changed from 0xa090 to 0xbf90.
+> The mux selected xin24m in both cases. The divisor changed from
+> 33 to 64, and the clock framework reported 727273 Hz and 375000 Hz,
+> respectively. The card enumerated in HS400 enhanced strobe mode
+> with CQE enabled in both boots. No scope measurements were taken.
+> 
+> I used OpenAI Codex to help analyze the clock path, prepare this
+> patch and run the tests.
+> 
+>   drivers/mmc/host/sdhci-of-dwcmshc.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
+> index 1ec3256e2db1..66ce9d049ef0 100644
+> --- a/drivers/mmc/host/sdhci-of-dwcmshc.c
+> +++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
+> @@ -439,6 +439,12 @@ static unsigned int rk35xx_get_max_clock(struct sdhci_host *host)
+>   	return clk_round_rate(pltfm_host->clk, ULONG_MAX);
+>   }
+>   
+> +static unsigned int rk35xx_get_min_clock(struct sdhci_host *host)
+> +{
+> +	/* The external clock provider supplies 375 kHz for identification. */
+> +	return 375000;
+> +}
+> +
+>   static void dwcmshc_check_auto_cmd23(struct mmc_host *mmc,
+>   				     struct mmc_request *mrq)
+>   {
+> @@ -790,9 +796,8 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
+>   		return;
+>   	}
+>   
+> -	/* Rockchip platform only support 375KHz for identify mode */
+>   	if (clock <= 400000)
+> -		clock = 375000;
+> +		clock = rk35xx_get_min_clock(host);
+>   
+>   	err = clk_set_rate(pltfm_host->clk, clock);
+>   	if (err)
+> @@ -2060,6 +2065,7 @@ static const struct sdhci_ops sdhci_dwcmshc_rk35xx_ops = {
+>   	.set_bus_width		= sdhci_set_bus_width,
+>   	.set_uhs_signaling	= dwcmshc_set_uhs_signaling,
+>   	.get_max_clock		= rk35xx_get_max_clock,
+> +	.get_min_clock		= rk35xx_get_min_clock,
+>   	.reset			= rk35xx_sdhci_reset,
+>   	.adma_write_desc	= dwcmshc_adma_write_desc,
+>   	.irq			= dwcmshc_cqe_irq_handler,
+
