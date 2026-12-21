@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856714;
-	b=zNil7IEiPgaKcSuvuVFr8lvk+SsYTXyU8ZjdHC4LD4Kr1OQVWBrJp30YnG3Wgk3wjioR
-	 wVZPmrIXlBRZbWZiTJNCZKWorHk3yPtKHaUeu79B31MRX99F2yJ4LzJRPhuV/jO/IJCca
-	 OVMP1lZb+PvWMrg/Fow08K8vrr4plvC8glteLJbkuNgZJOnR8le1YWeVxCe0A6L4GGvii
-	 W05oLMHp2NHZGseVD0enzG21XHyt7AufSoI5GQzaj8Z7UVcXhQkLnAFqoNhtGCfJZcFOS
-	 NgxElGGUAEVNTC7CArgWHCEIVCxRKoSPWjDzweiscAYGzKfim4Ka/ke0JUnqjBsRYMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856714;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797856924;
+	b=5S2zhZS9VAWa+SmAYM9yTJgnrVleD0HCO0G/DB9RNd5xpgvCa1twGXa/VX/84wzRrQAw
+	 jsGZmoNy+8S4AtZZmIOEnPCvFkyoKqdGs0fK4cROasmYX4JFHFxFvAucReliUV8+6hRiO
+	 3a3gGN0nhmxxpgM1iCY79bqyxKx/sn7gGTkQ5a2JshniQJGQQKeJa+iqE5gXXk7GqOI9F
+	 EYgerds8+zAh/PFfwukhfyNZjEiGBljMVexfdyTCYbeLPGIWMNjvLDYEmEF8xxYhZg4PN
+	 VdV3AHPgKr/zgEg5/ZTuWO8RqRamNG5WvD9HdgFh4EdiBGLcozd/Tik6I2KrGTo/uqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1sdDuaxNW5U4MQQc3dj0sSnbXyKjbS4Hsc9yd28BhoA=;
-	b=RTzFw27q2+XZAyb1ks0xPBJCsFVKi06xu1ZDw5R5k2MQza5dgmnK7waWe3lGxEpB0lvo
-	 QZilfgMufzC2xlsdfz0VZ0j76UmQzsvKC480hQk5xnI+wnl3zA0MrkvOLb+6k6iGV9+qx
-	 MgMWcNQhZ2clEHtXlqZ8Z1hPOidLCPJ00ZLQrPq8YZYH2vdpNq961g1hG2TBiYhY3M8TK
-	 zOyT/Xel4KISiLrVH4kNNx+ftiukCaNe1DRYFhGpUn19yn1TyK2P5fPgWtKSXh/PpvwnZ
-	 yJF9NXvSG7LBcFoky07Eg0mVdtj9q4A8pVuauimfjk4mJpkUIYxIR2kiM0OkMJ1fLNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
+	b=l+2YdCLdAXuM+cZvXnnlTC6Gkikj3mEZS9GnoQdVRochcWFM3On1HQEPvvJ1vkYthoCv
+	 JPybsQh1fS+A70UPG3m+QN/E1Ou89pSZaBtYtZZMtWadmJe/uP1eAFINQQ+vSmqXHMvoS
+	 J1UBwWDzz7p2uQePndjXlTCa02yvcMhMsgAG0zoFubJRf5i/yfSX+09U3wyoIpl5LxlT0
+	 C/WMRhwcylhTErXHVKh7IHsPTBS24PuGnGPVI4yb2eysf4Idtpzm0hoYuO5mPI6lTHrs5
+	 TxX3ZeArORqZWOpchTKkrfui4qF6f3jZJ22DwXvZo2lavNMdpWdsXSWNUJ6/hE7HV6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v/4OfCXc";
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceM0Sfwb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523EB606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:38:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 523EB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3168606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3168606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v/4OfCXc
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1941518a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:38:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceM0Sfwb
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9247fef930aso2015406d6.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:42:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797856922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dkx2UlNaSxyP+eGRAG510T7yUzS2xtZRlXHtUq97y4voTYhMqNWUyfK4ZaeiUl+rsq
+         buGlTcTKVVGciZsUeifn1jZhrOJSCH5mFpXl/NptTHL0KW3CYAFqYOwRiuCuqryzheRy
+         1M++SHQ1wvakB62ETAOFwyZqw3x3eKrtVCJuyh0i1XGqkuEJtqTwP739/lwDvNNpA+FM
+         q21JJk2d2HDFqH1MjTCb/aYnhjqU6gmRxZjoCMkjlpWaYM1mFtd4GEKn1mTF485F2+47
+         owZhEPOH1tcK7WR0+d3EBaPfGG3j2n2CGq+OLgEVBX6GE2Es8rqOe0hSuISaPkP6FaEc
+         Oywg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
+        fh=1Vm3Iou5aJJrnG8ErREU9PPEFHAMDEXFrvzk9QqXUm8=;
+        b=O63Kua7onWPqEhPrbNErYseStWe0D5H7S/itAD+BMFLPotqjJ0orJa974j1nmNpNNp
+         C80ZB1WKtZe4xbB69DRj1wqUbomBG0GP1bVW5Hiu8YTSSgc7AOm7V5Lna6gpzTrr1WZv
+         mxKeNPshtUHtaxpQ5jeze3fWPPr2ojU4J3HdU7Bx6aHSGkQ4RQAEurbRH1IetmFKCpFl
+         5ktpEcGxfrdVBTPDnsXUel7d5q1MB0zdY2Tp32DeuIU2J2wGTndSZ6eJqLhjmPr79qXB
+         DBiE7AmhkYydKPrxQeZCB3/EyWwdKXqGvrt1ubb8tBv3yaKNs+Bt8aqN130U/mw1jryX
+         VQng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797856714; x=1798461514; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1sdDuaxNW5U4MQQc3dj0sSnbXyKjbS4Hsc9yd28BhoA=;
-        b=v/4OfCXcmw1C2le6AbgtZHXIlySE5cEag43QxZO09Y2MQiy7z7SKWAPwz4wmu6WidG
-         XXNpX/CwyXNjhBY2SojuuzwJ/RrEiQgv+dojwkYhdS6kvWHkITsWXbZUjYBvKI26huyt
-         resgom8cXQnkgRqo4Ybn7rMlyksqjeQ5WeCmzI8lHsf0BUHXhJxn23qiZPyYzLB2L4bZ
-         LKXnCfu8LL4+x+u0HP7RJPv0ChKfDboVbr6HS1teX/itM279QjKi78n/yneaXN7Hq7jc
-         Rc27ffHmhgEeUthY783wecPUJEjgy0JXuz/4QjxLls7iYrWpUPjxqzXLQ9XyvfFqMpp7
-         uf0Q==
+        d=gmail.com; s=20260707; t=1797856922; x=1798461722; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
+        b=ceM0SfwbrL0hmLeB4DzRbTtmLuTWNeyh+U5MqqW6LsueeLYNXQb3G9jbGMdtjVfVPY
+         Sci9ooQPEd2RYt+vPE2+JTQv/Hz3VqzywltscuM6/XUzjuxW1/6DtsmESgCj3cfE1CaY
+         gUsgAoyjv5n+POTrX867tBTLkmR2UoFslTU1XBM/e81srDheNVYzwvNY3AAyhndD/djN
+         jzQ9EJbT9VkWgf0VaNCcazueSkpbokmOROuakS7YlEQraJdfYFVmOREEmexbpPFx6eUA
+         LalvlAWRyT4BNKcfRXk1xzDh2/LsPBhJvuyFZVuTfnLQjjLiHb1p0K7sfiPHdFVyIqZS
+         GoEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797856714; x=1798461514;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1sdDuaxNW5U4MQQc3dj0sSnbXyKjbS4Hsc9yd28BhoA=;
-        b=xx5z/W4lQ+T3XF17gj9ViN6ypXCHNKb0tA3KRUtrjTJCNFs7DJazLrSS1kj2RHx0WR
-         NoY54eUthTGWyHbYsQDutxe5t34aZOdwrhs5QV++8JoEwP4kq5dowAeUlfmooqTBs7+1
-         v9WwaFNtIwwgfTvfieyhUdEhk6Nu+feNqdW0YbJ4e1REMrOq/1NNf4BOxnzNjChBoG/A
-         KrCU9KRVnp45bjAh2QSuJGmPSfnEgWnd1NhCwD5szT5a8WljUNvPb1vdwDOCw/QR9QuF
-         0dy3b4LNiSdObFYdBMeTp41VDJO8cnnwRrPt7RqhDOoqqomtTyPSNymXkuH8siBqYF06
-         JyLg==
-X-Forwarded-Encrypted: i=1; AL+hErF/Cbxtr+rlje9w78Nef1uP6YWYFD7yOxZzynjdH6WVYkjqF2Or92lGjSzzJU5oUzRCi9qJdEOMpy2LEdA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOdAriLyCuOCtbhu4c+4rptfeEBA2dIMkjWZNBONP64CWRlDJD
-	CZYZ+4vavG6I4Gx7ty/N3QM8usKHh6dtV8sye9kaZDAVcKTJSCymuFuF
-X-Gm-Gg: AZFdTZeB2eKlP8JbMRD0ZvOuDR3uT0+J5HSQp2zd9CzbbraVKvQ4HgLi/9cJhfO+lW0
-	AiljItAbNeFMM0jWPIpAVI8Adne0ywNbrPQM3JClX5tEksPBzXuf5qJGLfdyqWmh+BUfrC6Uvp3
-	yn0x2E3H48nfGDPZ507fKGgxG13QT/bJrTxPAAUPe+kx3pu/RGc9hMCL3+8jMTxg/TLIi9wtxkA
-	tuDxskPN1iU0grhNjqy7l871kCU5kdlN265+CatjH7eey3+ccP+Qm6XtFSJe0czzw+yzmYqt8s4
-	s4lmawsbVIXr3K9JgoRZp9fKu9Qabu72IQB0j0ajV83D0rv/r0OngGeT4IWN7U+d7PgX7tiRqHP
-	U5NbeLPdDbOz7IJcR1CLpWiCAJsLnc+B/X44pZeLTtYcYRJHozl2w9BWjeuE023YL/OoOHhM4zD
-	CoUnqnTglEwYIrq24WoUzAotju0tAw09P0hOfOqwL27TAwoniw9UW77loYnr8qxBwrBxYWXDBgR
-	adNvBNUEBf8esPtESnTZygd+D/HbroHfF1WGLAIwUQ8QL3S/qQo+KBFpOFQejfS6ekE3a36zWZD
-	R5whTr4GY6t1MwtliI2ekpN7Rw7X8aCwgSX1F1pTl5Zk4zB1KyB38dBByA9aRKBUhzcIfk8MolE
-	jxA0E97k=
-X-Received: by 2002:a17:90b:53cb:b0:3b9:58e1:d521 with SMTP id 98e67ed59e1d1-3b9b69312famr4804199a91.32.1797856713370;
-        Mon, 21 Dec 2026 04:38:33 -0800 (PST)
-Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:58e4:e0cb:40b2:55a1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm3744392a91.0.2026.12.21.04.38.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:38:32 -0800 (PST)
-From: Shigeaki Asai <asai.6265@gmail.com>
-To: kuldeep.singh@oss.qualcomm.com,
-	wenjia.zhang@oss.qualcomm.com
-Cc: andersson@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	neeraj.soni@oss.qualcomm.com,
-	robh@kernel.org,
-	sophon@radxa.com
-Subject: Re: [PATCH v9 1/2] arm64: dts: qcom: kodiak: enable inline crypto engine for SDHC
-Date: Mon, 21 Dec 2026 21:38:19 +0900
-Message-ID: <20261221123819.304339-1-asai.6265@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <dcedd3f7-5095-44ff-bad9-b18b3921971c@oss.qualcomm.com>
-References: <dcedd3f7-5095-44ff-bad9-b18b3921971c@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1797856922; x=1798461722;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kZsgPRVWyQ5lhGh+vrjSXkDJNgd8BpvA5umS/7UnnHE=;
+        b=NWQ4FeCUuMu6DXtF3YLrbjQYnZ13i61OLFXc39qa8VLMvjSJDGHmHewMT5YGtPvXLR
+         v4LmxxOZZf8sY2aJdmmqxppkTUHX1P68wfmAI2nGwbPl2FP8EAvBixuX2qnI3bHWZXRI
+         oaG2huSCUx0I3axNRFOHMJbsZMdLDJ81f8uqck9cYCnFm7bF633rVMRfY+05OeQAtDQm
+         B3QXt2ju7b4bcja8Q/blhlImemjPnMKk7deZ1X32M5fWwOv23HcRpZsniNlEHGSA+yKX
+         vX2K/is+T4WeL9mFR9Uc6BImX07+swvDXu8ddNYe7joMbinhxuuG50a7cSDr5Rp/R4s/
+         p5Nw==
+X-Forwarded-Encrypted: i=1; AL+hErF0k7dmI8eT+x4iwX/HmxW1KPh1744UBlhlN/NeLS9Lx/20RPM/40iKRqX8GzuXuaUdniKFdaliEg1UWRc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiBCvLzLCKgYAofgr3Uv/Im4hntZuww8kRsSIIhu/wFYRqHKn7
+	Nj7DO2kRQA55Mz7YhhTJ42m9pihwGsV/0CcpUvquakPVwpUC0Ys15wvDAscwKYsBlYNRITM24Bq
+	yWZnptk2exc/epEEdiq64VBK7aro1FjI=
+X-Gm-Gg: AZFdTZeIh+4z36w5mMnLQyKrWBxeneX56gW0XnQP828YK69OYf0iqprEPzPF2kKulVe
+	pywTcKt2A4LQM1V+YzCSzxPSG9NSdisszjyx92OtrYE/gKhaiSXFqdMQg0JRlMwKxsfQEWAgER4
+	OAs/1Equw+NnrSQICyjy9GTORMLwVKfofo4JkiTDOVtOei7BMVav+6+1TxzM1HEG50WjoWyDsf8
+	0GjvGYWHVcg1xNwG2n3fsWwJXon7hRE68ag5EPID5pu4dsoPvPoc2Xw1PAkiqJeRNyDDr6vfR8H
+	MoBMIjNr27noaX3xVV1sMLWOHGerda/eFbX/IGy6AmA1nFwBM58SQOpjy2PvzXiRZGQKg7IgwJy
+	AqklhWRwb3qZXqUbjtE8r//sSUTFHMrr/y1PskbqQlvUk397M1gzKYzlOOg+D9OhNAKwk57TE1t
+	ulTg==
+X-Received: by 2002:a05:6214:400e:b0:921:d284:4340 with SMTP id
+ 6a1803df08f44-92471bbf10dmr179632846d6.3.1797856922482; Mon, 21 Dec 2026
+ 04:42:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,54 +104,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com> <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
+ <CAEsGsFkTZiFM98McBHi2SJqmS_NOCCq=sDq-KZhAUSBYdEJi4A@mail.gmail.com> <e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com>
+In-Reply-To: <e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com>
+From: Mayank Raut <msingh2127@gmail.com>
+Date: Mon, 21 Dec 2026 18:11:51 +0530
+X-Gm-Features: Aa3M54qfZDU95bcczBQjJb5ElaHNudHy83JnWBO97H1mJjPYDZE6MS-h2YCT6JY
+Message-ID: <CAEsGsFnzw3VU_bUnrABpxLD3zD8zVYiPEz8YSh-TyP-jb4EafQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Kevin Hilman <khilman@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Yu Tu <yu.tu@amlogic.com>, 
+	linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 18-12-2026 12:22, Kuldeep Singh wrote:
-> I don't think I have a setup with spi-nor booting combination and having
-> sdhc_1 also enabled. Will it be possible to repro the issue so that we
-> can fix in firmware also if needed?
+Hi Jian, Jerome,
 
-The issue is reproducible every time; it also occurs on 7.4-rc7 with the
-same test build as before (your v13 1/6-4/6, sdhc_ice enabled,
-BLK_INLINE_ENCRYPTION=y and MMC_CRYPTO=y).
+> So the two controllers cannot just share one set of clock data; sc2
+> needs its own data while reusing the common code
 
-Setup: booting from SPI NOR, OS on a microSD card, sdhc_1 enabled in
-the DT, no eMMC module installed.
+Thanks, Jian, for comparing the two controllers. I'll keep separate
+SC2 match data for both controllers and reuse the common clock
+definitions where they match.
 
-> Also, can you please share TZ.XF version for your TZ bins?
-> strings tz.mbn | grep TZ.XF
+In particular, v1 incorrectly reuses the S4 HiFi PLL fractional base
+of 100000. I'll use 2^17 for SC2 and check the system gates against
+your list. I'll also drop the HDCP clocks from the SC2 table.
 
-TZ version: TZ.XF.5.11-00751-2.
+One detail I'd like to confirm: the SC2 vendor driver still lists an
+HDCP22 gate at CLKCTRL_SYS_CLK_EN0_REG2 bit 10 [1]. Is that bit
+unused on SC2, or does it gate a different block?
 
-> If yours device is non-secure, then we can have engineering tz.mbn also
-> for more details.
+[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/clk/meson/sc2.c#5432
 
-The XBL log shows "Secure Boot: Off" and
-"OEM ID @ 0x00786138 = 0x00000000", so I think I can test an
-engineering tz.mbn if you can share one.
-
-The Radxa UEFI has an "ICE" setting (default: Disabled).
-Enabling it does not change anything here: the test build still resets,
-and with the LibreELEC DTB the crypto nodes in /proc/device-tree stay
-disabled.
-
-Note: these TZ SMC failures appear on every boot in this log:
-  tz_armv8_smc_call failed, TzStatus = 0xFFFFFFFE,  SmcId = 0x32000403
-  Scm command failed to get RPMB provisioning State, Status: 0x00000007
-  tz_armv8_smc_call failed, TzStatus = 0xFFFFFFFE,  SmcId = 0x32000109
-  ActivateTzEmbeddedSecureImage Failed
-(the last two lines appear twice)
-
-Full serial log (UEFI ICE setting Enabled):
-https://gist.github.com/ShigeakiAsai/95579791d0c88bfefe7cca9756ef4987
-
-> For fetching TZ logs on device, I recently posted RFC series[1] which is
-> not complete but I am going to post v2 very soon(by today or coming
-> monday) and that can be used to dump the logs.
-
-I will test the RFC v2 once it is posted and provide the TZ logs.
-
-The problem was investigated with the help of Claude (AI).
-
-Thanks
-Shigeaki
+Thanks,
+Mayank
