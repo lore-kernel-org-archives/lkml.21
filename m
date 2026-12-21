@@ -1,112 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854155;
-	b=t42/9KB0uNtUuf69DRap2QlRV1dA3uj5toynnYVNwHolagwQWNIVp3AiAuQcCaaTJrZU
-	 DBndaMgzC3BmDDUIap0BxyfVpfXYvZp8PxtYOv9jigMvgEoBdHeqiKgPlKsYPTLXOMD3d
-	 psrPLHjmUZ11cnYlPZb/QAEOQXc3A1axwLSLNqTl7BIRj4GAb4yH9E3Hep1NnY29HyzZf
-	 WKkjAH+Nphel/12S3ys8QRDMzaWuw3S76QVNbmlMjg8GRjx0TWcufylBtVaAOpnBEFmc9
-	 Jb1nUGHuogmZtHnkBcz8X6DnZQjYkLEZOaVhVw7ZVqgFyVuzf3otkEAEOHcGGqctzCw==
+	t=1797854162;
+	b=U+SroOeZiSUJR1ecdeXuGsvIhaLYUxdi2EWy8B46XmBTyYwA+0yUflLZx6KT4D+s6LNz
+	 R0TCzkvskop0pjCNKHLxngKg6QmRjYFMZn2a7KhP+4qtWuKS5FSbw6M5AjHBJejOQ4FeM
+	 C35ProVWnw57mEI/wgZ9xk3uuKWzHMErz/GRDiHbOPO6UVX/J3v9oud+9YoEx422fqsz5
+	 2Wb1P0MLnVvZa9jTH3O8FWEd5uGXsoh132TZ418H10CX0kedRYNJXOFAFyt1/N+2tNMB3
+	 +zIy2A22/oQWDCLxu48CZBGuCVJqLt9akNoSbyoKemq4uYtb/avmPQRj3Zb2BvHAKGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854155;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
-	b=PBmakOyjfB0dHUMhzK4qLfh1yljRB4ZBxQ4Z4aikv+gAvwAIaMfZgQYrXqYaNeXCKQS4
-	 DL7QMD8ADYh7JowvPDkS0Reu77xC5Ja2xomA2AcNDphkkuEKVWtUJV053nV6XxoTfqPrK
-	 IYGEluw3XtzvzIYh9RuXGMSWvhdLid3CHCIeUCfRLD9CL8fLcCKT3xFFyrpF6vtN0lofF
-	 HXi8Rk85CTP/ME36K/nJFx0T0XXssHAAEk5GJpDVnMsHPU+2+CVcUfvXQMx/88ET/TrKH
-	 FX6qlVk3DLbi5bUHQdkyJDCK5rCGTdFBqQQb07O3pIgnhQ3tsGBZ+YH8i/ZZ36LjP1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854162;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
+	b=AuvivFiJCHVxVHPtNKW+fS36srX7eye5Z5XijwGSVRIk/fkmI+b6HYhlWfBuEs7Cnv3p
+	 sxZHqFUiQYrXvWuZ/D92/WUWK//yy9WUYkCQq1jTws++usub5uxHhPjWCq+8UD+f0zUXu
+	 zzYlNtwZOBVldzUDxwis8W5A+32/cAVFPY4MH7ZxCvN+xcKRlnkSKeMYmgNWlORHD6g4r
+	 oRMuLbw+6yIKu9Fj5QC3JmXvnp5lHjLJefrnnwkyQLX8thUzWtx3uB+/CHDHLZEb4Ure6
+	 8p1JDsqP9GGtNdeV3kihJpAUHv8fBdoNAugkYr0tUt1CM7vJECSv6DbYm0t60WI1asg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T3dyOxfb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fW0sYTxw;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30533606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30533606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078DC606A31A;
+	Mon, 21 Dec 2026 11:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 078DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T3dyOxfb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fW0sYTxw
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV3k23247341
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=; b=T3dyOxfbP38mEu+b
-	+Vj2BAh1e7I51egvuLwlcEnVnhH48vgj7XEjUAhuz0gs1cYBa8kL0McXJIyTAJ8C
-	jZj0TVK42hRLL+lpIIt8jhL9n83VwxWT/8Ws0enXmRo8B5R6YvmjMXyhi8/vHu74
-	r6KEQhFn2186SkJnKgn9nZnSJadipbdvqCSkxgKxiag31XtGjnPjOqEStVwsDBGp
-	Lz4P4lLIfCbg/K+5S7iDNZGLMYAxmPEWc9CnVjdlQCndz1k56VGZeA292WqRZWnx
-	37vQHodXAATHWDZ87WsTPM68KPXK2lTK9i8vbOh7Uk05YF6z7kmvR2Y4+Ffaaex3
-	M2TAeA==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy189388-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:55:54 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso3369324a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:55:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=KhiXoMh8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797854154; x=1798458954; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
-        b=fW0sYTxwMERqLPvOB7vwohz0MJoZjdCLL+W7xon4E7L79lzNdFbuRzrhPkT1Wci3LV
-         /hs7c3lTA3nlV9N2WccPaQfFyIGsp+LyGoYC8NE3JQDqWlvCIvEtJ/5SPyMqV8CYwZoZ
-         3KsRHkuKbGBHXGoEc7Mn54uveDT/ZCbBkK7dPIFn1Jk4s8Vn1O2d3f5RijCU5zWWqJL2
-         CVuTTHYvRqWxZE+/kqMFwEP4sT9qXUyDeUGVjrVYL5iGcCTVbN26X042WH019s7gdHDR
-         Ihonf8lOpylxUwgEoBt+C6qDhNld9QJWfgzxijIgCbf6D84FuMZEVTowwADd9EpLEcH6
-         /bHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854154; x=1798458954;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
-        b=IrE5uZn5KZ1es5hYPN6oT+8SWqK7R/DjozPi1+TweWbZNozGtAurLYS5+v9DAmXsOs
-         GT0debfxEoN7zt0t5/v+AVvc22FSmhMmEAMmv9XnjLMlrhKZrVEFycdTIFGf475tb+03
-         qNXJwd1H04jwZs6bu+wWryaTvG+HxGzsHh6U+KolmQlf0B5YPptwsuYgHB4Eaxl/vqgk
-         eIaC8TgDp4gkwg/1ucHV+KAXBANLo6vz3IExsJcAwBJejYI+blYhJGqkBug4Sr0A14UX
-         tFJHGjL5gOwpYxD7BRQQD7iPmwp8DszhW+k4d6yvcFq3/SqP+p/FuDUjpGZ5n+9dYz08
-         AQ1g==
-X-Forwarded-Encrypted: i=1; AL+hErEe0+rcQx7jGy3jIBmfIQb8w1ITWoSbHAVoaBSSwlBMQklgqz5J1KrXyPUrCGoq4AFLaCtv28vT8PVU4vU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUriFuJKHkX+zVKWtahO66faT3z5pWemV4J2xSq8VI3rR0VnUP
-	cew4toka/a5lElb6iPxgLJ1dTymx8zaUn2+h7eJnXfLcMMsvu9ibOdm370ULjD+y6+TSfm38blv
-	ZXPMrmDAAAjsqHJjUs0aP4O3s9ouSC0WE6l11dnshF+U9hxblleLUSLwP1r8hJ6beA4U=
-X-Gm-Gg: AZFdTZfNd8yKf3Ko9HAtLU0vqAOU+E97iGM3fuaBk6JubEbXLzaYtVi4QdjbAjFrGqb
-	oc+xw1LKbD8QWYO3npcMruapJoBEYzoKAsSOEOV8W6KK/BpoXTHXo0Xav9Ew9IatSPQq/J1ptot
-	1NkSMOremf3IgZn3aGf//yLNmE41kPv3atMgM7u4uHNfkUomJkUmLWi/NTbGjtLRwl7SJn9QA33
-	Ffald7P4NCutRTuyOD2UG+wX4xtkIBYxjksb5v5f6eli5Brd/TaCnFKudA2pp6Gp9XE/XTTdstI
-	PzSyBMZMQCdcNU5NyCKspCu33H66rIN4+awPT9mcz/a2KY7/H7Ab+rYcnpK4+MfkMG7y0/PS9JV
-	mSryQQWHGuw/Rj0alqsOSVv6rcMc0y1vRXrYJapenPMyneN/LcRvipFaNbpDhyCwKR8QkVvrGjK
-	sJvi22ib9CUbnx
-X-Received: by 2002:a17:90b:4f:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bba7c0078bmr328838a91.38.1797854153671;
-        Mon, 21 Dec 2026 03:55:53 -0800 (PST)
-X-Received: by 2002:a17:90b:4f:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bba7c0078bmr328808a91.38.1797854153076;
-        Mon, 21 Dec 2026 03:55:53 -0800 (PST)
-Received: from [10.206.111.19] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm4967216a91.1.2026.12.21.03.55.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 03:55:52 -0800 (PST)
-Message-ID: <12b050fe-5b7b-4910-9ccd-1dcfd99ccb5f@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 17:25:46 +0530
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797854162; x=1829390162;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=z7R/x3obZheX6No5YlHHGJmKCFIfKWyQvFZ/JEk/pSw=;
+  b=KhiXoMh8j/AyjnZ6XyTgKcRoc5Lt5hPusIpFm+eqBLx9gb2CCZmFu1cv
+   yemt3BLkks/8oomSPgA8KfeeOfqn9FYJZls9XMirqcQ+ltMUqAtCv61Hu
+   bRIlObNuHApVyyjZFkiqRm8jCI9KNGsNZefvD/+YflvW/f896HC95kcjf
+   v5m/q6o2VujgoZ4g8E0EcHspQ5MEXYiEu8m8TTqydJ6EkoUX8/Tfx/WGO
+   jj3Iaj94IkBQ1Bc9p6UZRGkKxk/WOJWz5ytqUsFaK2KE3usHzSwQllcv5
+   gOmtesajMIeZx+Mj1D6MGYVFpINgTackmaikdm8Bi9T915cjkeO1HEFtV
+   w==;
+X-CSE-ConnectionGUID: ATWL0XiaS0mh1CTuI1ICAw==
+X-CSE-MsgGUID: AhOnGOP2TiCF5BLEXHRz7Q==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37547585"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 11:55:59 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:31895]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id 50198270-eff8-40e2-b574-0c0dbefa3f54; Mon, 21 Dec 2026 11:55:58 +0000 (UTC)
+X-Farcaster-Flow-ID: 50198270-eff8-40e2-b574-0c0dbefa3f54
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:55:58 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 11:55:57 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: David Hildenbrand <david@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, Eric Dumazet <edumazet@google.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+	<linux-mm@kvack.org>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Bjoern Doebel <doebel@amazon.de>, "David S.
+ Miller" <davem@davemloft.net>
+Subject: [PATCH 6.6.y 0/6] Backport of the pagecache folio refcount limit series to 6.6.y
+Date: Mon, 21 Dec 2026 11:55:38 +0000
+Message-ID: <20261221115544.3245732-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,105 +87,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/9] arm64: dts: qcom: hawi-mtp: Enable camera subsystem
- for Hawi MTP
-To: Tyler Baker <tyler.baker@oss.qualcomm.com>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Suresh Vankadara <svankada@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Tony Jose <tjose@qti.qualcomm.com>
-References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
- <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
- <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
-Content-Language: en-US
-From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-In-Reply-To: <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: xudsEpNFg_eG1uksJ1oJm-6afuLpKubO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX0atgXiiFfw6c
- GdIWqtbB5KATeTw52aIW3j+8y2DELpIHIxXklRDV6RKyIl/qwX6vwxJZUMYVRo7DfYornvE6ymY
- lxyTiZVUPjPUGh/YfjLo5gInTNmYRa8=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b2913ca cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=cHuVoQywFmDqXmExK7AA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: xudsEpNFg_eG1uksJ1oJm-6afuLpKubO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfXy5crSiJhjk00
- dRTTXK6pHEjAgWVX5verpuQLgOP3w9rfTrKwC1sOovut/6RusfqTyreW0HstWC9UvOxj/crrg7x
- 8X+MCk3PEW04flnGinshoBH80qj8tuPnZmyldME2wllHgymJcc9qgdPqlMJvY5J9Xwd/KaHWqb9
- b7KiKYPN0ZD2fQmdnXFjOhQ1bhFA+99c/tL0Gdt5L1HbbpDJaJR3DnZSqCEV+vsMdUVa+M4zHMv
- iP8iP8TL4dY2dmibw5kIioYAKtDhyyqr0G8DHqNyADXpRbQeG0jZPcKKo7ZJHNt4BYfS73y43KW
- jYTc8r5N3cVViT0lDBbd4CBdR89YDu7+ultz25hIAEAYVx9JZFnw3aVwlKVgpf7HRNcKi6xMZf8
- jlcViv9UeNPmU10i0BlWp4eKU/Kvnv5vNCzinvg7bD/kGZP5okM/71EmbzTmhQxBt40UbKhpz3U
- TVYPh5KX9N9D1gyGAKQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210030
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi Tyler,
+Hi,
 
-On 19-12-2026 06:46, Tyler Baker wrote:
->> Enable the camera subsystem on the Hawi MTP along with the S5KJN5 sensor
->> connected to CSIPHY2 through I2C0 CCI1. Add the camera master clock and
-> The S5KJN5 on the Hawi MTP is not on CCI, so it fails to probe here.
-> It sits on QUP i2c9 (gpio4/gpio5).
-> 
+this backports the remaining pieces of the pagecache folio/page refcount
+limit series (David Hildenbrand) to linux-6.6.y, completing the series
+for this tree. 6.6.y already carries "mm/mmu_gather: flush pending
+references early before the folio limit" and "net: skbuff: limit folio
+refcount when splicing pages into skbs" in-tree, and 6.6.166 released
+"net: splice: Drop unused @pipe" and "net: skbuff: limit folio refcount
+when splicing from sockets".
 
-Yes, agreed.
+The series prevents folio refcount (and mapcount) overflows with large
+pagecache folios. The missing pieces for 6.6.y are the mapping/GUP/splice
+mm legs and the skb copy/rearrange legs:
 
-Hawi MTP has S5KJN5 on QUP i2c9 by default, not CCI. As mentioned in
-cover letter, Hawi needs rework w.r.t. to CCI.
-I will move the sensor node under &i2c9 and also keep CCI use as an 
-overlay path, similar to Kaanapali.
+  mm: limit pagecache folio refcount when mapping pages
+  filemap: Add folio_next_pos()                    [ prerequisite ]
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
 
->> +&cci0_i2c1 {
->> +	camera@10 {
-> This wants to move under &i2c9. At 1 MHz the bus also needs the TLMM
-> strong pull-up, "bias-pull-up = <2200>" on the i2c9 data pins, which
-> pinctrl-hawi does not describe yet:
-> 
-> https://lore.kernel.org/r/20261219011332.67049-1-tyler.baker@oss.qualcomm.com
-> 
+The net patches follow the rollback convention of Sasha Levin's queued
+6.12.y backport of the copying patch (ee5c8fcd0263): plain
+try_get_page() acquisition with plain-release rollbacks
+(__skb_frag_unref(..., false)) - the extra references do not own
+page-pool recycling, so they must not be released through the
+pp_recycle path.
 
-We did not hit the strong-pull issue in our testing. Could you share how
-you reproduced it?
+Testing: every commit compiles warning-free on its own with
+CONFIG_WERROR; the series was boot-tested natively on EC2: driving a
+folio's refcount towards the limit gets capped at FOLIO_REF_COUNT_LIMIT
+(SIGBUS plus the ratelimited "reached refcount limit" warning). The skb
+copy/rearrange paths were exercised under load
+(AF_PACKET trimmed clones); no reference-count regression was observed
+there, though those runs stayed on the healthy-refcount path and did
+not hit the new rollback paths at the limit.
 
-For the 1 MHz QUP i2c9 bus, I will add bias-pull-up = <2200> on the
-i2c9 pins in the next revision.
+David: patch 1 ("mm: limit pagecache folio refcount when mapping pages")
+is not a pure cherry-pick - the checks move into 6.6's pre-batching
+copy_present_pte() and pre-is_cow finish_fault() forms, as described in
+its backport note. I'd specifically appreciate your review of that one.
+Patches 5 and 6 also change the rollback release semantics (plain page
+references instead of the pp_recycle-forwarding skb_frag_unref()),
+matching the 6.12.y backport convention; the rest are mechanical.
 
-> With both, the sensor probes and streams RAW10 4096x3072 on
-> next-20261218.
-> 
->> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
-> Outside streaming, runtime resume of the sensor fails with MCLK2
-> stuck off. The MCLK branches need TITAN_TOP powered, but the
-> cambistmclkcc node only votes for MMCX and MX. Should it also take
-> the camcc TITAN_TOP GDSC as a power domain?
+David Hildenbrand (Arm) (5):
+  mm: limit pagecache folio refcount when mapping pages
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/gup: limit pagecache folio refcount when grabbing references
+  net: skbuff: limit folio refcount when copying skb frag references
+  net: skbuff: limit folio refcount when rearranging skb frags
 
-w.r.t. MCLK2, this will be handled as part of the QUP i2c9 patch.
-The issue is that CAM_BIST_MCLK_CC only votes MMCX/MX today, but it also
-needs the CAMCC/TITAN_TOP vote, similar to Maili.
+Matthew Wilcox (Oracle) (1):
+  filemap: Add folio_next_pos()
 
-This is not needed for the CCI use case, where the CCI path already
-has its own TITAN_TOP GDSC vote.
+---
+ fs/fuse/dev.c           |    4 +-
+ fs/ocfs2/alloc.c        |    2 +-
+ include/linux/mm.h      |   88 ++++++++++++++++-
+ include/linux/pagemap.h |   11 ++
+ include/linux/skbuff.h  |   43 ++++++++++
+ mm/filemap.c            |   29 +++---
+ mm/gup.c                |   28 +++--
+ mm/huge_memory.c        |   11 ++
+ mm/internal.h           |    4 +-
+ mm/memory.c             |   31 ++++-
+ mm/migrate.c            |   12 ++
+ mm/shmem.c              |    7 +-
+ mm/swap.c               |   26 ++++
+ mm/userfaultfd.c        |    4 +
+ net/core/skbuff.c       |   70 +++++++++---
+ net/ipv4/tcp_output.c   |    8 +-
+ 16 files changed, 311 insertions(+), 67 deletions(-)
 
--- 
-Regards,
-Nihal Kumar Gupta
+--
+2.48.1
 
