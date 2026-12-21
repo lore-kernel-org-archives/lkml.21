@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837780;
-	b=N/ki27dUw4MmeebToGe5wyGjZReqyrDx0fqC6DeLz5f45TPTBhyEPxNu+5DDgKebTiWQ
-	 gELrb8PPL696K8TkGX3b7/XprP1gF+SEIkrsaDKG1pyR2FnW7Dww80YbXe9Cfi3wVGYxt
-	 uoaBbkGx6XOZZ7M41RWUUZMOApIZen2yntFeW6INKvFVuMGfMBcmvT+E/3BHSxLkp0fik
-	 jr10XiiqUcIDKAF4M6ErPcGTVMoDNbeFOi0eNqYGCA6JIGMyla+1OfKQMZoLQTPkntppG
-	 OhSHfAExLJ6bGS5DUpKuh8ltsG3vbb677SbINkn0k6d5pvB7yTsDBBZrm+ZQbg71uLQ==
+	t=1797838048;
+	b=IC0wVxdp2IwiLohjhYlMkylP6quvUEYme/0YBdUgL2re+kZEGwqM/UEe6OV2GSriITI9
+	 tq0BRZnei1ql5kbFUG5ehAUttO3zFZAcS8UwyGNA8bJKm+MOodIfMpe/iAzHPHfU/bjsM
+	 zY+25pFActyIf4LFxesMpHGhPVODdpb5kn4UINRn4qeiFulwPA0inBcl8f9H1nL8zbV8C
+	 MPAVvu13+Fz/vpkcxmnFmaXbv5FHBG7ZE5HunvYdxGrSAzHhdkP/r9mj54aSI2WX4jk9p
+	 Mrzy+8mxL0mIlhj0upAtJ4jNX6kMzY1LPe32H5gqLkelhVocCl+hqvbuTH4blUKW9mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837780;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VQQ5Ef2HkJmpJ+CT7S4zfRXDnwSpHFgpStFkrBht6G0=;
-	b=ec0cpZHD09Yy2zr9TvFLGcC0ytlybb492OcDv/Bw42dnvqCbBlhOSwrA/G9TRROBRAgg
-	 xdFw0ziP5aTuj2aTqb5t/aJ2rl7xqdaiO9r0xqV8tJD0NnlHBKiPUPGiAWoUbXnrCO7Mm
-	 hJXsqfTvkqOeTrc31Y8AUWLDrnZhG7U/fmbzzp8vy4bk0qyQKcraVtebXJ378Ot4YjZtM
-	 UOL1HcedeZpQ1k/8O8edQtIYW/yu9dv2KAEnTZwQdn619t4YNW+qcvkh2RPsKMfOVGolt
-	 AsZk+eZpN92Q1sgLfIJGhaUrkKpJ1cigR9R1gI7a2GblBOzoSXOw4GUMq/DcXhgPonw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838048;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y1ab/Y4ZCk3zVAuUCQRDEZ3Wk3rdccnnjVdIEXc2r4g=;
+	b=ttt+8psZmLP6Sh5A7iJ//of90k+vHin9ZmofcEzZybPCTPcGuMpsTrNoUBynyx9rzYnH
+	 tVLM1cp6rb93Y0xwpXRoTadHYeHQ1gK1HgomzTPXLpWSRarOz9wYg0qeWBbCu8W7mbQ3n
+	 860X32uDKzEBJ/dKeSNVImrkQbvTz3/idhBSVXo+KnIMuRSpfjLkDqnoDbLWnSnQQgQZO
+	 +YBluYud6xjCsg4+HyBdgF3ZdfbZA1TiUZnOwd/cug+1Wa3QNh1a2lmwI4Fe8mUxhiFC1
+	 zzwRzZBeVX27wRlZCIVT/t2ugvpAlnu0VnySB5HcPynjJlcD7MD9Qp4+bIvfy3mJzqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ghoul.dev;
-	spf=pass smtp.mailfrom=ghoul.dev;
-	dkim=pass header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=pT6qjd5t;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SWOJU5gG;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F1C606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1F1C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ghoul.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghoul.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26A0606A31A;
+	Mon, 21 Dec 2026 07:27:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=pT6qjd5t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghoul.dev;
-	s=protonmail2; t=1797837775; x=1798096975;
-	bh=VQQ5Ef2HkJmpJ+CT7S4zfRXDnwSpHFgpStFkrBht6G0=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=pT6qjd5tztZHxrVD29IbG7/KKKxBUxTtSia7iO6Gvpe17WuABQOrdYnVMa4lYcpZm
-	 cPzo3VUiuUyZ6d3u6PiFd6A35p+JMF/wEM6DvzeCFfLy0LB2DChcRF6A9yGYhUFcIB
-	 mA0rqdCO2/IJ0UinScP9d7n9JV1npMHi2WqLKBieHQ52aX5kVOx2Qqd1y0WhU9MNs7
-	 y/zslz8M0ybTQBoyOYnRTB/7hE6iLHqytoVhK0Xj7IcxdnZk2JlMjWFAUhGLn4wZtY
-	 Tc4ZADSKzoqS5GZz7MdhTzhL8hTJ9HWXfT2VW6LIne+O5D0h22bOftemx6JCRjEzkT
-	 r+mBm2mRsSt7g==
-Date: Mon, 21 Dec 2026 07:22:50 +0000
-To: Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-From: Ahmed Yaseen <yaseen@ghoul.dev>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@lists.opengamingcollective.org, asusctl@lists.opengamingcollective.org, Ahmed Yaseen <yaseen@ghoul.dev>
-Subject: [PATCH] platform/x86: asus-armoury: add TGP limits for FA401UM
-Message-ID: <20261221-asus-armoury-fa401um-tgp-v1-1-b288fa32b9b0@ghoul.dev>
-Feedback-ID: 177610485:user:proton
-X-Pm-Message-ID: a7d076dc30b7e3bf3a9eea30a59091c27149c867
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SWOJU5gG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797838044; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Y1ab/Y4ZCk3zVAuUCQRDEZ3Wk3rdccnnjVdIEXc2r4g=;
+	b=SWOJU5gG2ANn6OAtkkMmu4f+uHQOUtoD9Vpkjbvk9ZQlTnTwIEimFpjlmm9mz6RX0JkkpuTyo8Xl7dVigcBTFCrt/rQt+w+7HSypE6X4KWO6hQTqzcdVfsI8Pc4RkvzkwX/c4K3m4tAGK3EKtwL/OBZTDkeMnTr2hkrqBZoUXK0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R241e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHnFmCF_1797838042;
+Received: from 30.221.146.12(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHnFmCF_1797838042 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 15:27:23 +0800
+Message-ID: <b84e244d-b4d2-4241-8d01-19b61bf0408a@linux.alibaba.com>
+Date: Mon, 21 Dec 2026 15:27:22 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,38 +53,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: reserve extend credits in
+ ocfs2_add_refcount_flag()
+To: Heming Zhao <heming.zhao@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Yifan Deng <cucdylandeng@gmail.com>, stable@vger.kernel.org
+References: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
+ <d1a2cc6e-be32-4181-86de-7eec1e199526@suse.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <d1a2cc6e-be32-4181-86de-7eec1e199526@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Add missing TGP limits for laptop model FA401UM.
+Hi Andrew,
 
-Fixes: c55b84fa567e ("platform/x86: asus-armoury: add support for FA401UM")
-Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
----
- drivers/platform/x86/asus-armoury.h | 2 ++
- 1 file changed, 2 insertions(+)
+Could you please pick this fix?
+Now it already has Heming's Reviewed-by.
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asu=
-s-armoury.h
-index 331c3bddf013..419ee41f1fca 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -491,6 +491,8 @@ static const struct dmi_system_id power_limits[] =3D {
- =09=09=09=09.nv_dynamic_boost_max =3D 15,
- =09=09=09=09.nv_temp_target_min =3D 75,
- =09=09=09=09.nv_temp_target_max =3D 87,
-+=09=09=09=09.nv_tgp_min =3D 55,
-+=09=09=09=09.nv_tgp_max =3D 95,
- =09=09=09},
- =09=09=09.dc_data =3D &(struct power_limits) {
- =09=09=09=09.ppt_pl1_spl_min =3D 25,
+Thanks,
+Joseph
 
----
-base-commit: 561661eadfca683c1d32746dbca951c60708cf75
-change-id: 20261221-asus-armoury-fa401um-tgp-9a88207a084a
-
-Best regards,
--- =20
-Ahmed Yaseen <yaseen@ghoul.dev>
-
+On 12/21/26 9:13 AM, Heming Zhao wrote:
+> On 12/19/26 21:39, Joseph Qi wrote:
+>> ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
+>> split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
+>> transaction with only credits = 1 plus the refcount-tree credits from
+>> ocfs2_calc_refcount_meta_credits().  It never adds
+>> ocfs2_calc_extend_credits() for data_et itself.
+>>
+>> ocfs2_mark_extent_refcounted() can split data_et and grow the tree
+>> (ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
+>> When the extent list is full, dirtying the root, the edge blocks, the new
+>> extent block and the suballocator bitmap consumes more credits than were
+>> reserved, so jbd2_journal_dirty_metadata() hits
+>> WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
+>> aborts the journal, forcing the filesystem read-only:
+>>
+>>    WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
+>>    ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
+>>    ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
+>>    ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
+>>    ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
+>>    ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
+>>    ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
+>>    ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
+>>    ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
+>>    vfs_copy_file_range (fs/read_write.c:1581)
+>>
+>> This is reachable on a clean refcount-enabled volume with no fault
+>> injection: a file whose inode extent list is full, reflinked in a way
+>> that splits an extent.
+>>
+>> Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
+>> instead of 1.  That already accounts for the root_el / dinode update plus
+>> the suballocator and extent-block updates, matching what
+>> ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
+>>
+>> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+>> Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
+>> Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> 
+> Looks good to me
+> Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+>> ---
+>>   fs/ocfs2/refcounttree.c | 3 ++-
+>>   1 file changed, 2 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+>> index 44a191f7e352..9aab4de178b3 100644
+>> --- a/fs/ocfs2/refcounttree.c
+>> +++ b/fs/ocfs2/refcounttree.c
+>> @@ -3768,12 +3768,13 @@ int ocfs2_add_refcount_flag(struct inode *inode,
+>>   {
+>>       int ret;
+>>       handle_t *handle;
+>> -    int credits = 1, ref_blocks = 0;
+>> +    int credits = 0, ref_blocks = 0;
+>>       struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+>>       struct ocfs2_alloc_context *meta_ac = NULL;
+>>         /* We need to be able to handle at least an extent tree split. */
+>>       ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
+>> +    credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
+>>         ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
+>>                              ref_ci, ref_root_bh,
 
