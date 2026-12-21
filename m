@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873337;
-	b=xDTHseOnSChI7Ob+wrahPqoIVkGru5o6zL0UF+fb5GvSP8WfrJiq5YbgC846pckoKMv9
-	 hX3+nqGF6RdnrBCwiPY3NG5sQ/TpgDyMNGjQoKx9syY4EKRi3gsG+ItirSEOlq7t1tM4j
-	 DpMgQii1BuWcjUK8k7+dlwbeu+EbMB6ZIQua+VvidCF1PEccQOY3nEYxzx+C5c8vsACqw
-	 WF/DJrGplc4OKv/T+AqFP02Do1TnQJFbLo1et8oBVUdzWCNZhZ7a07DgbyiGHVphRnFx5
-	 rumKEO1ECY0Vqyr2IXZOxeegbJlIXw4tvrIJ4BzoovhjAcb04NvNuwTzRa5dNxlTWMw==
+	t=1797873328;
+	b=Jylk+w48vboAbcGWQN1Ut7OSDVDi6GXzYMMSyS0JBBXKZaCcqCKvBUG5bboH8hPl7ct7
+	 yGE571GCZsIQN71ud6Q1t7RZgzPn8Q+NBenVxNfoCkHWNHE26/NFI+c9iOQW/Il7l4Mas
+	 ESo1OisbEV78thiv3tLhZojyXsUVzsgE5ABW5/9kkmZDzaYSRz3x50GF8uY57TnbfjKbw
+	 Et3ECOGO7tgERiEsKKa2kAXbgmPPYambSllnK5pcUW9T9H6a3QE/ofTBITT95UNvZ5pD9
+	 uY0hQEFSuZ3MbFSWyVuY7RyhwQN3Z5TrnVJw5YVianjasjweGE2ULnaY4czhjf/Nf+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SgG1glrI0F0j8DDmtg2+rmMvoxg+xoKQjwnQGo3A32E=;
-	b=vo+Zo80WYa1PRkLmpyqKa4XXizqzm6EnTtHuyXy8505fV2fXt2hGe9Z19IhxcXUQh+W8
-	 jcATH9bw4kKjSgUhkImYucfQ8LQ1juG6MMoITwnR25BNfuWdcITLMfcJ80G3O1GvRejSr
-	 DaBE1ZVGg5+bdfilNt/QPygqtacILh8yfWrYrv+3Tpv3dt628y1j9uuIQWfqOL7IA2B8L
-	 9m+J+r6DJb+599K9lELq803czHVrfqKSUIp9DN4PqqqJobPP0QLpGWzD9x7071dbl+ukc
-	 f6RCAKgQCtQ+eeq4UUiCmtaqu0xxx17KVdjK5DhbGCXNih4QobE9DHKsxNvI/Qbsf1g==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=49K/BD8YD00riaFBlytTVY0zUQ3zZhzOuFrqZZ07Qw8=;
+	b=5Lnyw6jpALZsA/1wduvMLR80fh94PjLbyydQYwLhGwpLTi1KzvScWFOkb2DpWAXXuh0B
+	 3MwNjEWBRtUnDmyT6Cp+KViGzqK94oFru/7z+EuwxG2gnMtE8qpY/A4IBQ0AKXUBlXfjn
+	 bQLFukjBGNRlYY/8PluRkq5zdU9gOGTgNGnSbTEFehICKcJzCqqSQp+dll+1ivTkdQ0K0
+	 n/moahXBYrmnsWhDfZ0grKvcANmPtq0y1B1OlwCQ5I7YB7Ib9TLD41CCZeYBH6iTqr+FS
+	 L912c7jwKutMsb/mXnJCCw+RV77MBYvzWyM3G5FoeR4T0YckRbRK1u6UImEEgti0iQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh0TZhab;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpH6auVy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BADE606A697;
-	Mon, 21 Dec 2026 17:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79CA606F9C9;
+	Mon, 21 Dec 2026 17:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh0TZhab
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F54D1F000DA;
-	Mon, 21 Dec 2026 17:15:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpH6auVy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989EC1F000DB;
+	Mon, 21 Dec 2026 17:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873337;
-	bh=SgG1glrI0F0j8DDmtg2+rmMvoxg+xoKQjwnQGo3A32E=;
+	s=k20260515; t=1797873328;
+	bh=49K/BD8YD00riaFBlytTVY0zUQ3zZhzOuFrqZZ07Qw8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wh0TZhab6HnsAFlCv7/sOJKX6pYEYu/N4D50P/Bfiaiiy6+ZEb4Z9T+VBfWYVvxzk
-	 8Tqnye91VngcjFuYHXNw2QErOhUghfvX+i2b1e7/UQsz1hWi3+L3vM2NFYn9rTGEe5
-	 ftY7wJXeGy99ZCYgA0mvQwniD9g10//b2RZhn4FSEpomfyNoAHVrMPDef8GRHHhLr5
-	 Cor2NLUvKDxLtGfm6HjBJpKnFsbrxR7NZzu60omPnshrtrQNXPYXg/rfvAGejRX3ey
-	 RcO9WFY+s+l5zM0GGTX9wnF/81PirOiAip57nvb/cdkrcoOw6NhBMyXSBqYWuRrbl2
-	 xuHlB42u2SyHg==
+	b=fpH6auVyH7oliE1f4iL90Adz1R3g7UPbMo+05+82Ewxj+zp7FiioPej8Jv5DAfQhC
+	 t/Tw+WuHc5UL5oMNdr0X8U+0uTPDen5/ihJuW4kMP9rhafiopYE0RlPv98pNfIeO5L
+	 khObMWkxYBnsCb3qm6H247pxYmKpltZShRSQYHKDg1+y5yJR7i55g0ecU42wiLkoJT
+	 llrxOarDwgQEWW5a+zPeCVZBGzR53PrY6EPdwLqe1ygLQXPIlou8qmphOKFZXo7/kx
+	 6T4e94yOnASOlksj+SxmT+RyFr0iP9Z/uvCNjMYZ56It1S7TdC18IFw6V/ndFdKlSs
+	 R1bFV1mtrYN2A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jack Wu <jackbb_wu@compal.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: opl3: Shut down the timer after draining sequencer ports
-Date: Mon, 21 Dec 2026 11:49:51 -0500
-Message-ID: <20261221171316.1184659-76-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: dell-dw5826e: Extend _DSM support to revision 0
+Date: Mon, 21 Dec 2026 11:49:47 -0500
+Message-ID: <20261221171316.1184659-72-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,254 +65,270 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Jack Wu <jackbb_wu@compal.com>
 
-[ Upstream commit 9194d8dd4196fa3fb457de2909df468d501c01c2 ]
+[ Upstream commit 8252a2da810f876b4145aae967b84b234809b4a5 ]
 
-The delayed-note timer is independent of the sequencer ports' use-locks
-and runs code in snd-opl3-synth. Deleting the client drains the event
-callbacks but does not cancel this timer. A direct fixed-duration NOTEON
-without a subscription can arm it without any unuse callback to stop it.
+The driver evaluates the PALC0001 _DSM with revision 1 only. Extend it
+to also support firmware implementing revision 0, as found on Slate PTL
+CS 14, Yukon PTL CSLW 14 and Yukon PTL 360 14.
 
-A shutdown in only the native port's private_free callback is too early
-to finish shared voice cleanup when the OSS port is enabled:
+The supported revision is detected once during probe. Revision 1 is
+checked first so that existing systems keep their current behaviour, and
+the accepted revision is then used for evaluating the reset _DSM.
 
-  Sequencer client deletion          In-flight OSS NOTEON
-  -------------------------          -------------------
-  drain native port
-    clear native voice aliases
-                                     snd_opl3_oss_event_input()
-                                       refill shared voice array
-  drain OSS port
-    clear voice aliases again
-    free OSS channel set
-  client deletion returns
-
-The per-port voice cleanup prevents the timer from dereferencing a freed
-channel during that sequence, but a queued or running timer can still
-outlive client deletion and the sequencer driver itself.
-
-Shut the timer down synchronously after snd_seq_delete_kernel_client()
-has drained both ports. No event can then start it again, and shutdown
-waits for a callback already running and prevents callback self-rearming.
-Do this outside voice_lock and sys_timer_lock, which the callback takes.
-The probe initializes timer state before publishing ports on rebind.
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-3@gmail.com
+Signed-off-by: Jack Wu <jackbb_wu@compal.com>
+Link: https://patch.msgid.link/20260904-dw5826e-acpi-reset-add-revision-v1-1-1be7153c3453@compal.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ALSA: opl3: Shut down the timer after draining sequencer
-ports (upstream 9194d8dd4196f, v7.4-rc1)
+## Analysis: platform/x86: dell-dw5826e: Extend _DSM support to revision
+0 (upstream 8252a2da810f8, in linux-next)
 
-The local tree is **v7.3.6** (`git describe HEAD`, Makefile 7/3/6). The
-commit is not in it (`merge-base --is-ancestor` fails).
+**Tree being decided:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6).
 
 ### Phase 1: Commit message
-- **1.1** Subsystem `ALSA: opl3`. Verb is "Shut down", which is a
-  teardown fix in practice. The claim is that the delayed-note timer
-  must stop before the sequencer driver goes away.
-- **1.2** Tags: `Assisted-by: LLM`, SoB from Cen Zhang (author), SoB
-  from Takashi Iwai (ALSA maintainer), and a Link to the v4 3/3 msgid.
-  There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3** The message says the timer (`opl3->tlist`) is independent of
-  the port use-locks. A direct, unsubscribed NOTEON on a fixed-duration
-  instrument can arm it, and then no `unuse` callback runs to stop it.
-  `snd_seq_delete_kernel_client()` drains the event callbacks but does
-  not cancel the timer, so a queued or running timer can outlive client
-  deletion and the `snd-opl3-synth` module.
-- **1.4** This is a real lifetime fix: a timer can run after its owner
-  or its code is gone.
+- **1.1** Subsystem `platform/x86: dell-dw5826e`. The verb is "Extend".
+  The intent is to make the driver work on firmware that implements
+  `_DSM` revision 0.
+- **1.2** Tags: Signed-off-by Jack Wu (the driver author, Compal), one
+  Link to the v1 submission, Reviewed-by and Signed-off-by from Ilpo
+  Järvinen (pdx86 maintainer). There is no Fixes:, Reported-by:, Tested-
+  by: or Cc: stable.
+- **1.3** The driver only checks and evaluates the PALC0001 `_DSM` at
+  revision 1. The BIOS on three Dell Panther Lake laptops (Slate PTL CS
+  14, Yukon PTL CSLW 14, Yukon PTL 360 14) implements only revision 0.
+  On those machines `acpi_check_dsm(..., 1, ...)` fails, probe returns
+  -ENODEV, and the `wwan_reset` sysfs node never appears. Users then
+  have no way to reset a frozen DW5826e modem.
+- **1.4** This is not a hidden memory-safety fix. It is hardware
+  enablement for an existing driver, closest in kind to a quirk or ID
+  addition: the driver does not bind on specific shipping hardware.
 
 ### Phase 2: Diff
-- **2.1** One file, +2 lines, in `snd_opl3_seq_remove()`. It is a single
-  surgical change.
-- **2.2** Before the patch, remove deleted the client and returned with
-  `tlist` possibly still pending. After it,
-  `timer_shutdown_sync(&opl3->tlist)` runs once both ports are drained.
-  That call waits for a running callback and makes any later
-  `mod_timer()` (including the callback re-arming itself) a no-op.
-- **2.3** The bug class is UAF / lifetime. `snd_opl3_timer_func()`
-  (opl3_midi.c:233) takes `opl3->voice_lock`, walks `opl3->voices[]` and
-  calls `snd_opl3_note_off_unsafe(…, vp->chan)`, which dereferences
-  `chan`. It re-arms every jiffy until the note's deadline
-  (`fix_dur*HZ/100`, opl3_midi.c:538-542). `snd_opl3_free()`
-  (opl3_lib.c:297) does `kfree(opl3)` and never touches the timer. The
-  only other place that deletes it is `snd_opl3_synth_cleanup()`, which
-  runs from `unuse`, and that needs a subscription.
-- **2.4** The fix is obviously correct. It is called in process context
-  with no locks held, so there is no deadlock with
-  `voice_lock`/`sys_timer_lock`. On this tree `remove` only runs after a
-  successful probe, and probe always calls `timer_setup()` before
-  returning 0, so the timer is always initialized when it is shut down.
-  A rebind re-runs `timer_setup()`, so the shutdown is not permanent.
-  Regression risk is very low.
+- **2.1** One file, +26/-4. It touches `trigger_palc_pldr()` and
+  `palc_probe()` and adds a 1-field `struct palc_data` and a
+  `palc_dsm_revs[] = {1, 0}` table.
+- **2.2** Probe:
+  - **Before:** it checks revision 1 only and returns -ENODEV otherwise.
+  - **After:** it checks revision 1, then revision 0, and stores the
+    first one that works in devm-allocated drvdata.
+
+  The reset path:
+  - **Before:** it hard-coded revision 1.
+  - **After:** it uses `data->dsm_rev`.
+- **2.3** Category (h), a hardware/firmware workaround: the driver now
+  accepts an alternate `_DSM` revision.
+- **2.4** The fix is correct and minimal.
+  - Revision 1 is tried first, so systems that work today keep exactly
+    the same behaviour.
+  - `dev_get_drvdata()` in the store path cannot be NULL.
+    `drivers/base/dd.c:707` runs probe before `device_add_groups(dev,
+    drv->dev_groups)` at `:726`, so the attribute only exists after
+    drvdata has been set.
+  - Regression risk is very low.
 
 ### Phase 3: Git history
-- **3.1** Blame on `snd_opl3_seq_remove()` shows it is essentially
-  `^1da177e4c3f41` (2.6.12) plus later cosmetic changes. The missing
-  timer cancel has been there since the start of git history. `git log
-  -S del_timer` finds only the treewide rename and the initial import.
-- **3.2** There is no Fixes: tag. The bug predates git.
-- **3.3** This is patch 3/3 of "Fix sequencer timer and channel
-  lifetimes":
-  - 1/3 `a71cef6f64115`: init the timer before publishing the port.
-  - 2/3 `02b1d5127f376`: clear voice `chan` pointers before freeing
-    channel sets.
-  - 3/3 is this commit.
-
-  Neither 1/3 nor 2/3 is in 7.3.6.
-- **3.4** The author is an external contributor with a run of ALSA
-  lifetime fixes (aloop, pcm, ump, jack), all merged by Takashi.
-- **3.5** Dependencies:
-  - The hunk context is only `snd_opl3_seq_remove()`, and `git apply
-    --check` succeeds here (offset -1).
-  - `timer_shutdown_sync()` exists in include/linux/timer.h:168.
-  - It is functionally independent of 1/3 and 2/3. Without 2/3, the
-    timer could still read a freed `chset` in the short window between
-    port free and this shutdown, but this patch still closes the "timer
-    outlives the opl3 object / module / re-init" part.
-  - Without 1/3, rebind is no worse; it is actually better, because the
-    old timer is no longer pending when `timer_setup()` re-initializes
-    it.
+- **3.1/3.2** The code under change comes from 1ab843135a779 ("Add reset
+  driver for DW5826e", in v7.2 via `platform-drivers-x86-v7.2-1`).
+  39490ec6063d9 (the function index/bitmask fix) is also in this tree.
+  There is no Fixes: tag to follow.
+- **3.3** The file history in v7.3.6 is just those two commits. In
+  linux-next the only later change is the treewide devm_kmalloc_obj
+  conversion (4dd10fbbeb9c3), which this patch does not need.
+- **3.4** The author wrote the driver and works for the platform vendor
+  (Compal).
+- **3.5** No prerequisites. `linux/array_size.h` and `linux/gfp_types.h`
+  both exist in this tree.
 
 ### Phase 4: Mailing list
-- **4.1** `b4 dig`: the history is v1 ("Stop delayed note-offs before
-  freeing the channel set", 2026-10-19), then v2, v3, v4 (2026-10-25).
-  The applied version is the latest. The v4 changelog says "Keep the
-  code in patches 1 and 3 unchanged."
-- **4.2** Takashi asked the author to address Sashiko findings on v1.
-  The series grew to three patches, and Takashi replied "Applied all
-  three patches now." Recipients were perex, tiwai, linux-sound and
-  LKML.
-- **4.3** The v1 message gives the concrete trigger: load a bank-127
-  instrument with nonzero `fix_dur` via the hwdep write, send a direct
-  NOTEON, then unbind the sequencer device through sysfs. There is no
-  syzbot report or reporter.
-- **4.4** Patches 1/3 and 2/3 are independent fixes that should be
-  evaluated separately.
-- **4.5** A lore search (`s:opl3`, since 2026-10-01) found no stable-
-  list discussion and no objections.
+- **4.1** `b4 dig -a` finds a single v1 at `20260904-dw5826e-acpi-reset-
+  add-revision-v1-1-1be7153c3453@compal.com`, so the applied version is
+  the only one.
+- **4.2** It went to Hans de Goede, Ilpo, platform-driver-x86 and LKML.
+  Ilpo applied it to review-ilpo-next with no objections. His reply says
+  fixes are now mostly routed through for-next too, so the for-next
+  routing says nothing either way.
+- **4.3** No separate bug report.
+- **4.4** Standalone single patch.
+- **4.5** `lei q` on lore/stable for "dw5826e" returned nothing.
 
-### Phase 5: Code semantics
-- **5.1** The only modified function is `snd_opl3_seq_remove()`.
-- **5.2** Its caller is `snd_seq_bus_remove()`
-  (sound/core/seq_device.c:63). That runs when the seq device is deleted
-  (card free or disconnect), when snd-opl3-synth is unloaded, or on a
-  sysfs unbind.
-- **5.3** The callee is `timer_shutdown_sync()`.
-- **5.4** Userspace arms the timer through /dev/snd/seq (direct NOTEON)
-  after loading a fixed-duration patch through the hwdep. Teardown needs
-  root (rmmod or unbind) or removal of the card. An unsubscribed NOTEON
-  takes no module reference, so `rmmod snd-opl3-synth` succeeds with the
-  timer still pending, and the callback then runs from freed module
-  text.
-- **5.5** The same author fixed similar timer-outlives-owner bugs in
-  aloop (`762ef425cf0ac`, `a7d4d780f34b9`), so this is a recurring
-  pattern in ALSA.
+### Phase 5: Semantics
+- `palc_probe()` runs on ACPI enumeration of PALC0001.
+- `trigger_palc_pldr()` is reached from `wwan_reset_store()`, which is a
+  root-writable sysfs file.
+- `acpi_check_dsm()` (`drivers/acpi/utils.c:862`) evaluates function 0
+  at the given revision and checks the mask, so probing revision 0 is a
+  harmless query.
+- I found no similar patterns elsewhere to compare against.
 
-### Phase 6: Local tree
-- **6.1** The buggy code is present: `snd_opl3_seq_remove()` at
-  opl3_seq.c:246-261 has no timer cancel.
-- **6.2** It applies cleanly (verified with `git apply --check`).
-- **6.3** No related fix is in this tree.
+### Phase 6: This tree
+- **6.1** The driver and the exact pre-image are present. The blob is
+  64e6e9b1d7a03, matching the patch's `index` line.
+- **6.2** `git apply --check` applies cleanly.
+- **6.3** No other revision-0 handling exists in this tree.
 
 ### Phase 7: Subsystem
-- **7.1** ALSA OPL3 FM synth. It is used by 29 card drivers in this tree
-  (ymfpci, cmipci, es1938, fm801, als4000, opl3sa2, sb, etc.).
-  Criticality is PERIPHERAL.
-- **7.2** The subsystem is mature and low-churn, so this is a long-
-  standing bug.
+Peripheral: a Dell/Compal x86 platform driver, active in pdx86, with
+`depends on ACPI`.
 
 ### Phase 8: Impact and risk
-- **8.1** Only users of OPL3-equipped (mostly legacy) cards with snd-
-  opl3-synth loaded are affected.
-- **8.2** Arming the timer needs seq/hwdep access, which is usually the
-  audio group. Teardown needs root or removal of the device. It is a
-  timing window of `fix_dur` duration.
-- **8.3** The failure mode is a timer callback running on a kfree'd
-  `opl3`, on freed module text, or a pending timer re-initialized by
-  `timer_setup()` on rebind (timer list corruption). These are UAF, oops
-  or corruption: HIGH severity, low likelihood.
-- **8.4** Benefit is moderate (it closes a teardown UAF). Risk is very
-  low: two lines, a standard API, a non-hot path.
+- **8.1** Owners of the three named Dell PTL laptops that have the
+  DW5826e WWAN module.
+- **8.2** The problem hits on every boot of those machines: the driver
+  never binds.
+- **8.3** It is a missing recovery mechanism, since a frozen modem needs
+  a reboot instead of a sysfs reset. Severity is MEDIUM, functional
+  only: no crash or corruption.
+- **8.4** The benefit is real hardware enablement for currently shipping
+  laptops. The risk is very low: 30 lines in one driver, and existing
+  systems keep the same behaviour.
 
 ### Phase 9: Synthesis
-- **For:** It is a real UAF and lifetime bug with a concrete reproducer,
-  present since 2.6.12. The fix is a one-call change, merged by the
-  subsystem maintainer after four review rounds. It applies cleanly and
-  has no hard dependency.
-- **Against:** Triggering it needs privileged teardown and rare
-  hardware, there is no crash report, and it is only part of the full
-  fix (2/3 closes the remaining `chset` window).
-- **Stable rules:**
+**For backporting:**
+- The driver exists in 7.3.y.
+- The patch makes it work on named shipping hardware whose firmware uses
+  revision 0, much like a quirk.
+- It is tiny, applies cleanly and has no dependencies.
+- It was reviewed by the maintainer.
+- It cannot change behaviour on already-working systems.
 
-  | Rule | Result |
-  |---|---|
-  | Obviously correct | PASS |
-  | Real bug | PASS |
-  | Important (UAF) | PASS |
-  | Small (+2 lines) | PASS |
-  | No new features | PASS |
-  | Applies cleanly | PASS |
+**Against backporting:**
+- It is not a crash or security fix.
+- In form it adds a capability rather than fixing broken logic.
 
-- **Exception category:** none.
+**Stable rules checklist:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS (review plus the probe/groups ordering I
+verified) |
+| 2 | Real bug | PASS (driver fails to bind on real machines) |
+| 3 | Important | Borderline, but this is a hardware-workaround class
+where stable accepts lower severity |
+| 4 | Small | PASS (+26/-4) |
+| 5 | No new API | PASS (same sysfs ABI) |
+| 6 | Applies | PASS |
+
+**Exception category:** hardware/firmware quirk for an existing driver.
+
+The benefit to users of those laptops is concrete, and the risk to
+anyone else is essentially zero.
 
 ### Verification
-- [Phase 1] Read the full commit message from `git show 9194d8dd4196f`;
-  the tags are as listed, with no Reported-by or Tested-by.
-- [Phase 2] Read `snd_opl3_timer_func()`, `snd_opl3_note_off_unsafe()`
-  (dereferences `chan`), `snd_opl3_free()` (`kfree(opl3)`, no timer
-  cancel) and `snd_opl3_synth_cleanup()` (the only `timer_delete`,
-  reached only through unuse).
-- [Phase 3] Blame shows the remove() body comes from 1da177e4c3f41
-  (2.6.12). Found the series 1/3 and 2/3 on origin/master; neither is an
-  ancestor of HEAD.
-- [Phase 3] `git describe --contains`: v7.4-rc1~7^2~11.
-- [Phase 4] Used `b4 dig -a`, `-m` and a lei query. Takashi applied the
-  series after asking about Sashiko findings on v1. There was no NAK and
-  no stable discussion.
-- [Phase 5] `snd_seq_bus_remove()` calls `sdrv->remove`.
-  `timer_shutdown_sync` is declared in include/linux/timer.h.
-- [Phase 6] `git apply --check` succeeds on v7.3.6 with a -1 line
-  offset.
-- UNVERIFIED: I did not reproduce the crash at runtime. Severity is
-  based on code reading and the author's described reproducer.
-
-This is a two-line, obviously correct fix that keeps a long-standing
-OPL3 delayed-note timer from outliving its object and module on
-teardown. It applies cleanly to 7.3.6 and stands on its own. Patches 1/3
-and 2/3 of the series are worth taking alongside it.
+- [Phase 1] Read the full upstream message of 8252a2da810f8 (`git
+  show`): the tags listed above and no Fixes:/Cc: stable.
+- [Phase 2] Read the current driver in the tree. Confirmed the store
+  attribute comes from `.dev_groups`, and that `dd.c` calls probe (line
+  707) before `device_add_groups` (line 726), so drvdata is set first.
+- [Phase 2] Read `acpi_check_dsm()` at `drivers/acpi/utils.c:862`: it
+  evaluates function 0 at the given revision.
+- [Phase 3] `git describe --contains`: 1ab843135a779 is in `platform-
+  drivers-x86-v7.2-1~66` and 39490ec6063d9 in `platform-
+  drivers-x86-v7.2-4`. Both are in v7.3.6.
+- [Phase 3] `git log linux-next/master -- file`: the only later change
+  is the treewide devm conversion, which is not needed.
+- [Phase 3] `ls include/linux/array_size.h include/linux/gfp_types.h`:
+  both present.
+- [Phase 4] `b4 dig -a`: single v1. `b4 dig -m`: the thread is the patch
+  plus Ilpo's b4-ty applying it to review-ilpo-next, with no concerns
+  raised.
+- [Phase 4] `lei q` on stable for "dw5826e": no results.
+- [Phase 6] `git rev-parse HEAD:file` gives 64e6e9b1d7a03, matching the
+  patch's pre-image. `git apply --check` is clean. `merge-base --is-
+  ancestor` confirms it is not already in the tree.
+- [Phase 7] Kconfig: `DELL_DW5826E_RESET`, tristate, `depends on ACPI`.
+- UNVERIFIED: that these three laptop models are actually running 7.3.y
+  kernels, and the commit message's claim about their firmware (I have
+  no DSDT to check).
 
 **YES**
 
- sound/drivers/opl3/opl3_seq.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../platform/x86/dell/dell-dw5826e-reset.c    | 30 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index b77d8e8f12fb9..d981c9067c217 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -258,6 +258,8 @@ static void snd_opl3_seq_remove(struct snd_seq_device *dev)
- 		snd_seq_delete_kernel_client(opl3->seq_client);
- 		opl3->seq_client = -1;
- 	}
-+	/* Stop the shared timer after all event callbacks have been drained. */
-+	timer_shutdown_sync(&opl3->tlist);
+diff --git a/drivers/platform/x86/dell/dell-dw5826e-reset.c b/drivers/platform/x86/dell/dell-dw5826e-reset.c
+index 64e6e9b1d7a03..c72c243b460ed 100644
+--- a/drivers/platform/x86/dell/dell-dw5826e-reset.c
++++ b/drivers/platform/x86/dell/dell-dw5826e-reset.c
+@@ -6,8 +6,10 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/array_size.h>
+ #include <linux/bits.h>
+ #include <linux/device.h>
++#include <linux/gfp_types.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/types.h>
+@@ -15,15 +17,23 @@
+ 
+ #define PALC_DSM_FN_TRIGGER_PLDR    1
+ 
++static const u64 palc_dsm_revs[] = { 1, 0 };
++
+ static guid_t palc_dsm_guid =
+ 	GUID_INIT(0x5a1a4bba, 0x8006, 0x487e, 0xbe, 0x0a, 0xac, 0xf5, 0xd8, 0xfd, 0xfe, 0x59);
+ 
++struct palc_data {
++	u64 dsm_rev;
++};
++
+ static int trigger_palc_pldr(struct device *dev, acpi_handle handle)
+ {
++	struct palc_data *data = dev_get_drvdata(dev);
+ 	union acpi_object *obj;
+ 	int ret = 0;
+ 
+-	obj = acpi_evaluate_dsm(handle, &palc_dsm_guid, 1, PALC_DSM_FN_TRIGGER_PLDR, NULL);
++	obj = acpi_evaluate_dsm(handle, &palc_dsm_guid, data->dsm_rev,
++				PALC_DSM_FN_TRIGGER_PLDR, NULL);
+ 	if (!obj) {
+ 		dev_err(dev, "Failed to evaluate _DSM\n");
+ 		return -EIO;
+@@ -60,16 +70,28 @@ ATTRIBUTE_GROUPS(palc);
+ 
+ static int palc_probe(struct platform_device *pdev)
+ {
++	struct palc_data *data;
+ 	acpi_handle handle;
++	unsigned int i;
+ 
+ 	handle = ACPI_HANDLE(&pdev->dev);
+ 	if (!handle)
+ 		return -ENODEV;
+ 
+-	if (!acpi_check_dsm(handle, &palc_dsm_guid, 1, BIT(PALC_DSM_FN_TRIGGER_PLDR)))
+-		return -ENODEV;
++	data = devm_kzalloc(&pdev->dev, sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	for (i = 0; i < ARRAY_SIZE(palc_dsm_revs); i++) {
++		if (acpi_check_dsm(handle, &palc_dsm_guid, palc_dsm_revs[i],
++				   BIT(PALC_DSM_FN_TRIGGER_PLDR))) {
++			data->dsm_rev = palc_dsm_revs[i];
++			platform_set_drvdata(pdev, data);
++			return 0;
++		}
++	}
+ 
+-	return 0;
++	return -ENODEV;
  }
  
- static struct snd_seq_driver opl3_seq_driver = {
+ static const struct acpi_device_id palc_acpi_ids[] = {
 -- 
 2.53.0
 
