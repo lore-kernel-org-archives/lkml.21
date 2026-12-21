@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873442;
-	b=JAEMvyX8YOaxNwVoiJdrdvzxno9qWToOK3JcAExwPBPwXVgjn+qcMX4319Utdil7PSVF
-	 J//iXjQ304kHPHfsik2O967KM/t00KVgkYXbW/qZfjiPIgCJo3CjMzuNbSHHRRB9bKCrI
-	 w3CzlzcSou8sDWImyH/PSeYfSNKYyOBc1ml1NqgCCL7e2vCaiOHprU6jHiFrG0IEccOEB
-	 2Z6dZyYEH2DFZKCgo+6JbVsu5WNBjOrxN20lB5xwfRp4htXiTYlnB2qAeenqdQLXYzA1m
-	 63T8CLRr8WuhW9cvb+3GFIRQpCevS2m/kUoVa1ZA0iUoY6URfZ0Q1LnjRBg9zBpNV5g==
+	t=1797873445;
+	b=IABw2IR0euo2IpOTFKAC8H5kcyr658UF3c4pqTQQbP0sscGXWaUVQLKMK9ueQQ3pBgdJ
+	 q+6QXByhFG6NfjsbeVgbfUNkzY5S4KLoqDYrsiE80fJN6Me7XnMMlGwKtw6rnYYwKmhxy
+	 Tvayq9wpe6qakW71kNUpmtxslskiLnyPKTfVZuq/sk+J7FqioHaa2hlSbBy1U/6wxZ5zA
+	 xYeUeZHix3POGOzzGdaj/HSi1CJE5XELUOg4e3kerQoqH2GTRGn8zJcq5zWN78HwNYoeI
+	 BonlKzShOx04ArT0ljElcE0jIzcVssikTYrzhyeOEeU5mz7H7Th2vhswbs6VX7MxY3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873445;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GKrKRlemyGtb4Q/kxDH0UnHLi4tEOboQSA8LrYOhrC8=;
-	b=kdVC8Nagp10ZwqpzPoPyXFPcoVf4FPsnMwvBezOLp9V6NBxav1RK2S2rtWQIoWH47dIW
-	 DpuC4EJed76q3dxzFtCRROQxorSDRRN9VFqClrypi1vzvNwZaV/y4fz9niYELqn48UAR2
-	 lYDFsUUhbDlpzjuLUbeljdlWcuYjn1ZcoeXboRYGNlVf0ERl7g2zA2WQO+TfTyoTMhxes
-	 CjYJEtQSmXbXzYEr1WxP0uEb9eEwkPKz3WZbJHfY6J0F1mJwEmzhz9Z6V+DKOxYYTvkHY
-	 pDFvWaGU4w7yfHjju83BqgZw7sunwZj7/R6VNY4yk7qyBajzK2j7ddC/BfWi9cR7mkg==
+	bh=xsvNBZmMqX2FWG8qOlhxESVGvZxdYxPRQ3qW1R2iebA=;
+	b=jzDSmyaPVo9RMwDK/ChVrcdzlD5iHhoka+7mkMhY4Uu73vbboJBlvRQN+PUaO5rukfUT
+	 oCIf958NFM4zgau1kOFAOE3y/Ki/tBVq9xdfGeAzvr26QNFxiPJgU9CDlXXtjSO6uTnAw
+	 fHwd+q5hSrJfuUYsY0N/LAVVX7igoRgn+d/5ZQUrr0Od+s5JXDdIAZ7glBKNa51ZDVLo5
+	 OASOdqJzqKyabX4XKbdXUEdGtGtq3ImweEhg7/i0kxtLv1U+2WVYLie/OIhaQF5a1V9vn
+	 +W4j87rfdGIxQr9TW6/fI4z77/Et8srzzIDPSbjvyI94Kk1IGUmjo+MMu/y5LIRy4+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcJ80PdN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4TXJPhK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6021C606A33F;
-	Mon, 21 Dec 2026 17:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7BA606A69B;
+	Mon, 21 Dec 2026 17:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcJ80PdN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B751F000DB;
-	Mon, 21 Dec 2026 17:17:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4TXJPhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16D291F000D9;
+	Mon, 21 Dec 2026 17:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873442;
-	bh=GKrKRlemyGtb4Q/kxDH0UnHLi4tEOboQSA8LrYOhrC8=;
+	s=k20260515; t=1797873445;
+	bh=xsvNBZmMqX2FWG8qOlhxESVGvZxdYxPRQ3qW1R2iebA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IcJ80PdNEu2A0fSvoTcRNzapi2s9ucf2mVQ/5rwBY6DmcVJYooiuO9+JksRpe/ak+
-	 dA5TW24lh5pMG6IPDIAlxwHEi/jM3GUCzAPKWOMXo2M/RkvInD+4Bd1WKlnPQKT3hh
-	 VoczmNH8y1IgTkafpwxo++VrU5aWQGNbB4CSedVjJn4m45PePKljRISiGNaugsbjjg
-	 w6QVq/vTGHB16URSLDul+5CaHAR1UGtU7WfmEM4K+PyoA3iDEpRQ4aIcQZcjhw81NI
-	 L+QMceNkCcnBmGL0VqDD/wJ7DwPCx7JPMkdA/7mOnkz4We7B7JBO1CcIK7qNqIwD4p
-	 x3Nk+IaJQ+Otw==
+	b=C4TXJPhKcOn+oIVsg1ptOcYICSI6MjM1sjaAzb3edtwT3sAUtlzegpntvxR92+L03
+	 yrRCCaUqcxMkMYiZ+UCsYtsBtt+RU0PXfP+bqZ5RYupo/3jv2sjBqAd279GPJF+/Ye
+	 /zIwNlp5oJ8F+PvTd0cn9hjTLgkUtuBQ9Y32swOhqvrgl1FElhR6VFLWFAcQQvPsFG
+	 P2Aaen6WDmtFFDIR4I7lNj1Svm0ElwuYx8G8od+TbpdbErcUG5rkJ+bdaqoY/0ttcT
+	 RnbPZKOk2QUi92WXv0eSjiY1aYEfn6kES3Ozk+AMvykCKW/RIhkTdRgcDSjIPAwih1
+	 hgFPIpv1RCQ2w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Samuel Leyva <samuelslg03idk@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Oleg Keri <okerixx@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: amd: acp: Add DMI quirk for Huawei MateBook D 14 (NBM-WXX9)
-Date: Mon, 21 Dec 2026 11:50:45 -0500
-Message-ID: <20261221171316.1184659-130-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on Yoga Slim 7x Gen11
+Date: Mon, 21 Dec 2026 11:50:47 -0500
+Message-ID: <20261221171316.1184659-132-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,366 +73,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Samuel Leyva <samuelslg03idk@gmail.com>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-[ Upstream commit fd10c1c1d506fc2db2f4a680d97fb024c635d447 ]
+[ Upstream commit 068ce7396a2253a88e162393adf625d450b34080 ]
 
-The Huawei MateBook D 14 AMD (NBM-WXX9, Lucienne) uses an Everest
-ES8336 codec connected to the ACP3x, like the already supported
-BOM-WXX9. Without a DMI match the ACP falls back to the DMIC-only
-driver, so the speakers and the headphone jack do not work.
+Allow the use of QSEECOM on the Glymur-based Lenovo Yoga Slim 7x Gen11,
+as there seem to be no issues with the firmware that would mandate
+disabling it.
 
-Add the system to the ACP config table and to the acp3x-es83xx quirk
-table, with the same quirks as BOM-WXX9 (internal DMIC and 48 MHz
-MCLK).
-
-Tested speakers and internal microphone; the headphone jack could not
-be tested.
-
-Signed-off-by: Samuel Leyva <samuelslg03idk@gmail.com>
-Link: https://patch.msgid.link/20261107232225.3838-2-samuelslg03idk@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Tested-by: Oleg Keri <okerixx@gmail.com>
+Link: https://lore.kernel.org/r/20260731-topic-yoga_submission-v2-3-f1887031da4f@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fd10c1c1d506` to the checked-out Linux v7.3.6 tree.** This
-Huawei MateBook falls back to a capture-only driver, leaving its built-
-in speakers unusable. The patch adds the two exact DMI matches needed to
-bind the existing ES8336 machine driver with the correct clock and
-microphone settings. It applies cleanly, and both patched source files
-compiled against this checkout. The author verified speakers and the
-internal microphone on the affected laptop. [Original patch](https://lor
-e.kernel.org/all/20261107232225.3838-2-samuelslg03idk@gmail.com/)
+**Backport `72961dcd01a2` to the checked-out Linux v7.3.6 tree.** Its
+Qualcomm SCM driver already supports QSEECOM on Glymur, but neither
+compatible string in the Yoga Slim 7x Gen11 device tree matches the
+local allowlist. I compiled the upstream board description against this
+checkout and verified that the candidate changes the result from zero
+matches to exactly one. The patch applies cleanly and qualifies under
+the stable rule for adding a device ID. [Local
+allowlist](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2312)
+· [Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: amd: acp`. Action `Add`. The stated
-  intent is to select the correct audio driver and board configuration
-  for the Huawei MateBook D 14 `NBM-WXX9`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Samuel Leyva
-  <samuelslg03idk@gmail.com>`, `Link: https://patch.msgid.link/202611072
-  32225.3838-2-samuelslg03idk@gmail.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The author
-  records hardware testing in the body.
-- **1.3 Record:** The author identifies an ES8336 codec attached to
-  ACP3x and reports that the missing DMI match leaves speakers and the
-  headphone jack unavailable. Speakers and the internal microphone
-  worked with the fix. The author could not test the jack. The message
-  gives no affected kernel version or crash trace. [Patch submission](ht
-  tps://lore.kernel.org/all/20261107232225.3838-2-
-  samuelslg03idk@gmail.com/)
-- **1.4 Record:** The subject says “Add,” but the body identifies a
-  concrete failure of an existing laptop audio function. Both additions
-  supply board data to drivers already in the checkout.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `firmware: qcom: scm`. Action **Allow**. The
+intent is to enable the existing QSEECOM interface on the Glymur-based
+Lenovo Yoga Slim 7x Gen11. |
+| 1.2 Tags | `Reviewed-by` Abel Vesa `<abel.vesa@oss.qualcomm.com>` and
+Dmitry Baryshkov `<dmitry.baryshkov@oss.qualcomm.com>`. `Signed-off-by`
+Konrad Dybcio `<konrad.dybcio@oss.qualcomm.com>` and Bjorn Andersson
+`<andersson@kernel.org>`. `Tested-by` Oleg Keri `<okerixx@gmail.com>`.
+The `Link` points to [v2 patch
+3/3](https://lore.kernel.org/r/20260731-topic-
+yoga_submission-v2-3-f1887031da4f@oss.qualcomm.com). No `Fixes`,
+`Reported-by`, `Acked-by`, or `Cc` trailer. |
+| 1.3 Body | The author reports no known firmware issue requiring
+QSEECOM to stay disabled on this model. The message gives no affected
+kernel version, crash, or reproduction procedure. The observable symptom
+comes from the local code: SCM can discover QSEECOM and still skip
+registering it. |
+| 1.4 Hidden fix | This is explicit hardware enablement. The diff
+contains no separate memory, synchronization, or error-handling fix. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `sound/soc/amd/acp-config.c` gains 14 lines in
-  `config_table[]`. `sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c`
-  gains 8 lines in `acp3x_es83xx_dmi_table[]`. Total **22 additions,
-  zero deletions, zero function bodies changed**.
-- **2.2 Record:** The first hunk makes ACP configuration lookup return
-  `FLAG_AMD_LEGACY` for `ACP_PCI_DEV_ID` and the exact `HUAWEI` / `NBM-
-  WXX9` / `M1010` tuple. Previously the lookup fell through to zero. The
-  second lets the ES83xx machine probe recognize that tuple and load
-  `ES83XX_ENABLE_DMIC | ES83XX_48_MHZ_MCLK`. An unrecognized machine
-  reaching that probe gets `-ENODEV`. Both hunks affect normal device
-  initialization. [ACP selector](/home/sasha/linux-
-  cve/sound/soc/amd/acp-config.c:275) · [ES83xx
-  probe](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c:414)
-- **2.3 Record:** This is a hardware-identification bug with two
-  separate checks. Passing the PCI driver-selection check alone would
-  still leave the machine driver unable to register the card. The second
-  entry also supplies the 48 MHz codec clock and internal digital-
-  microphone configuration.
-- **2.4 Record:** I compared the patched rows against the neighboring
-  `BOM-WXX9` rows. Each is byte-for-byte identical after substituting
-  the product name, and every pre-existing row is preserved. The three
-  exact DMI comparisons keep the regression surface narrow. [DMI
-  matching implementation](/home/sasha/linux-
-  cve/drivers/firmware/dmi_scan.c:864)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/firmware/qcom/qcom_scm.c`, **+1/−0**. One
+initializer in `qcom_scm_qseecom_allowlist[]`. No function changes. |
+| 2.2 Before and after | After a successful firmware version query,
+v7.3.6 checks the machine allowlist. With the Gen11 DT, it logs
+`qseecom: untested machine, skipping` and returns success without
+creating the child device. The added ID lets that board proceed to
+`platform_device_alloc()` and `platform_device_add()`. [Initialization
+path](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2376) |
+| 2.3 Mechanism | Missing machine ID. The Gen11 root advertises
+`lenovo,yoga-slim7x-gen11` and `qcom,glymur`. The existing entries
+`lenovo,yoga-slim7x` and `qcom,glymur-crd` name different machines. |
+| 2.4 Quality and risk | The added string exactly matches the board
+description. Risk is low and confined to this match. The driver
+documents a limitation around reentrant firmware calls, which explains
+why board-specific review and testing matter. [Driver
+comment](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2308) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the existing `BOM-WXX9` entries in
-  both files to `54fcd9dd44b2`, which introduced the ES8336 machine
-  driver. Release-tag ancestry places its first mainline release at
-  **v6.7** and confirms it is in local `HEAD`. That dates the driver and
-  its original coverage gap. The evidence does not identify a later
-  commit that broke previously working NBM audio.
-- **3.2 Record:** The candidate has no `Fixes:` target to follow. I
-  checked the driver-introduction commit directly.
-- **3.3 Record:** `5513c5d0fb3d5` documents a prior Huawei fix where
-  updating only the ACP table left machine-driver support incomplete.
-  Local commits `032bb633e0c34` and `c1a39c228acee` likewise add the two
-  entries for `HVY-WXX9/M1060`. The candidate includes both entries in
-  one commit.
-- **3.4 Record:** The path-limited author history shows Samuel Leyva
-  contributed this quirk and its companion amplifier fix. Local
-  `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC and Mark Brown among
-  the ASoC maintainers. Brown signed and committed the candidate. [AMD
-  ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:1047) · [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** Both tables, both quirk bits, the legacy selector, and
-  the ES8336 machine mapping exist locally. The companion `f392763d7335`
-  follows the candidate and changes amplifier power sequencing. The DMI
-  fix applies and compiles independently.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `00b1248606ba` introduced the QSEECOM machine gate, first
+released in v6.7. `f83b42705782` later converted it to
+`of_machine_device_match()`. `c6fa2834afc6` added the earlier Yoga Slim
+7x. These commits explain the gate and its neighboring entry. The
+candidate identifies no regression-introducing commit. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. |
+| 3.3 Related history | Local history contains the same type of addition
+for the Glymur CRD (`87a1698cb806`) and Asus Zenbook A16
+(`ca8c96d3187a`). The Gen11 change was submitted in a board-support
+series. |
+| 3.4 Author | Local `MAINTAINERS` lists Konrad Dybcio and Bjorn
+Andersson as Qualcomm maintainers. Dybcio also authored local QSEECOM
+entries for the Zenbook A16, X1P42100 CRD, Surface Laptop 7, and
+ThinkPad T14s. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:3432) |
+| 3.5 Prerequisites | No prerequisite driver change. The series supplies
+a binding and a board DTS. At runtime, the driver needs a matching DTB
+supplied at boot. The binding and DTS commits need not be in the kernel
+source used to build the driver. [Arm64 boot
+protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165) |
 
-### Phase 4 — Mailing list and hardware reports
+### Phase 4 — Mailing list and external evidence
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v2 1/2**.
-  It found v1 and v2, both posted November 7, 2026. The v2 cover letter
-  says patch 1 was unchanged. Review feedback about headphone
-  sequencing, braces, and a `Fixes:` tag concerned patch 2. Brown
-  acknowledged taking the series upstream. I found no technical
-  objection or stable nomination for patch 1 in the retrieved thread.
-  [v2 cover letter](https://lore.kernel.org/all/20261107232225.3838-1-
-  samuelslg03idk@gmail.com/) · [Maintainer reply](https://lore.kernel.or
-  g/all/179424320916.3711751.4073109130655151045.b4-ty@b4/)
-- **4.2 Record:** `b4 dig -w` identified Mark Brown, Vijendar Mukunda,
-  Venkata Prasad Potturu, Liam Girdwood, Jaroslav Kysela, Takashi Iwai,
-  `linux-sound`, and `linux-kernel` among the recipients. Brown’s reply
-  and sign-off establish maintainer involvement. The commit carries no
-  formal `Reviewed-by`.
-- **4.3 Record:** There are **two firsthand hardware accounts**. Leyva
-  tested speakers and the internal microphone using an out-of-tree DKMS
-  build on `NBM-WXX9`. Independently, Andres Ballesteros Gallegos
-  reported working speakers, headphones, and microphone with the same
-  flags on an `NBM-WXX9` running Fedora 43. His earlier patch matched
-  vendor and product only, so his headphone result corroborates the
-  settings without verifying the jack on Leyva’s exact `M1010`
-  configuration. Brown’s reply to the earlier patch addressed mail
-  formatting and sign-off placement. [Earlier hardware report](https://l
-  ore.kernel.org/all/CAOFJBMEqXqcwzUBNv0VJqw9eZ4vfbeXZBPJrKaUpyaL1-
-  VVsXQ@mail.gmail.com/) · [Reply](https://lore.kernel.org/all/3a076c9f-
-  14cd-467b-948b-c576c890cd7a@sirena.org.uk/)
-- **4.4 Record:** Patch 2 addresses an audible pop when the speaker
-  amplifier powers up. The cover letter explicitly identifies it as
-  independent, consistent with its diff. The DMI candidate fixes driver
-  binding on its own. [Companion patch](https://lore.kernel.org/all/2026
-  1107232225.3838-3-samuelslg03idk@gmail.com/)
-- **4.5 Record:** Stable-list searches for the model, commit ID, and
-  MateBook/ES8336 terms returned no matching discussion. This result
-  carries no weight in the technical decision.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified v1 patch 4/4 on
+June 4 and v2 patch 3/3 on July 31. V2 was the latest revision found.
+Dmitry reviewed the SCM line in v1. V2 retained it while revising the
+board description and dropping a merged panel patch. I found no
+objection to the SCM entry in the retrieved discussion. [V1
+review](https://lore.gitlab.freedesktop.org/drm-ai-reviews/review-
+patch1-20260604-topic-
+yoga_submission-v1-1-57c70c23d0d6%40oss.qualcomm.com/T/) · [V2 cover
+letter](https://lists.openwall.net/linux-kernel/2026/07/31/2071) |
+| 4.2 Recipients | `b4 dig -w` confirmed the Qualcomm maintainers, DT
+maintainers Rob Herring, Krzysztof Kozlowski and Conor Dooley, reviewers
+Abel Vesa and Dmitry Baryshkov, and the `linux-arm-msm`, `devicetree`
+and `linux-kernel` lists. [Archived submission](https://lore-
+kernel.gnuweeb.org/linux-devicetree/20260731-topic-
+yoga_submission-v2-3-f1887031da4f%40oss.qualcomm.com/t/) |
+| 4.3 Report and testing | The link is a patch thread. Oleg Keri
+reported several weeks of daily use on a real Gen11 with the series on
+`linux-next`. His report covers the features listed in the cover letter.
+It does not document a specific EFI-variable read/write test or a v7.3.6
+boot. [Tester’s reply](https://lore-kernel.gnuweeb.org/linux-
+devicetree/20260731-topic-
+yoga_submission-v2-3-f1887031da4f%40oss.qualcomm.com/t/) |
+| 4.4 Series | `966975fd7b0d` documents the board compatible,
+`a741ecde8949` adds the board DTS and build entry, and the candidate
+adds the SCM ID. A distribution kernel team also published the board
+description for downstream use. [Series
+cover](https://lists.openwall.net/linux-kernel/2026/07/31/2071) ·
+[Ubuntu kernel-team posting](https://lists.ubuntu.com/archives/kernel-
+team/2026-September/172089.html) |
+| 4.5 Stable discussion | Exact-subject and board-name searches of the
+stable-list mirror returned no results. Direct archive access was
+intermittent. I found no stable-specific nomination or objection to
+weigh. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No functions change. The direct table readers are
-  `snd_amd_acp_find_config()` and `acp3x_es83xx_probe()`.
-- **5.2 Record:** On the relevant Renoir-family path, the ACP PCI probe,
-  the Renoir DMIC PCI probe, and the SOF Renoir PCI probe consult the
-  shared selector. With a zero result, the full legacy ACP probe
-  declines the device and the DMIC driver can bind. With
-  `FLAG_AMD_LEGACY`, the full ACP probe accepts it and the DMIC-only
-  probe declines. The machine probe is called through `acp_ops_probe()`
-  during platform-device initialization. [Full ACP
-  probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:106) · [DMIC
-  probe](/home/sasha/linux-cve/sound/soc/amd/renoir/rn-pci-acp3x.c:205)
-  · [SOF probe](/home/sasha/linux-cve/sound/soc/sof/amd/pci-rn.c:66)
-- **5.3 Record:** The selector calls `dmi_check_system()`. Machine
-  selection maps ACPI ID `ESSX8336` to `acp3x-es83xx`. Its probe calls
-  `dmi_first_match()` and stores the quirk bits. Codec startup uses the
-  clock bit to request **48 MHz** through `snd_soc_dai_set_sysclk()`.
-  Microphone setup uses the DMIC bit to omit the analog internal-mic
-  route. [ACPI mapping](/home/sasha/linux-cve/sound/soc/amd/acp/amd-
-  acpi-mach.c:45) · [Clock selection](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c:82) · [Microphone
-  routing](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c:258)
-- **5.4 Record:** The chain is PCI probe → `acp_machine_select()` →
-  `acp3x-es83xx` platform device → `acp_asoc_probe()` → ES83xx DMI probe
-  → sound-card registration. Hardware enumeration triggers the failure.
-  A user encounters it through ordinary audio playback, without needing
-  to initiate a privileged operation. [Machine
-  selection](/home/sasha/linux-cve/sound/soc/amd/acp/acp-legacy-
-  common.c:467) · [Card registration path](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp-legacy-mach.c:164)
-- **5.5 Record:** `BOM-WXX9/M1010` supplies an existing example with
-  both identical flags. The `HVY-WXX9` history independently confirms
-  the need to update both tables.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The sole behavioral consumer of the
+changed table is `qcom_scm_qseecom_init()`. |
+| 5.2 Callers | `qcom_scm_probe()` calls that initializer during SCM
+platform-device probe. [Call site](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_scm.c:2945) |
+| 5.3 Callees | The initializer queries the firmware version, matches
+the root DT node, allocates and adds `qcom_qseecom`, then registers
+managed cleanup. An unsuccessful version query still exits before the
+machine check. [SCM initializer](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_scm.c:2359) · [Root-node
+matching](/home/sasha/linux-cve/drivers/of/base.c:488) |
+| 5.4 Reachability | The match runs during probe. If firmware exposes
+`qcom.tz.uefisecapp`, the QSEECOM driver can create its auxiliary device
+and the client can register EFI-variable operations used through
+`efivarfs`. Unprivileged userspace does not trigger the allowlist
+decision. [Client discovery](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_qseecom.c:87) · [EFI operations
+registration](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:831) |
+| 5.5 Similar patterns | The older Yoga, Glymur CRD and Zenbook A16 each
+have a separate machine ID in this same table. The candidate follows
+that pattern without enabling all Glymur machines. |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The local
-  sound tree contains the driver and sibling Huawei entries but has no
-  `NBM-WXX9` entry. [Local Makefile](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** Both hunks passed `git apply --check`. I then applied
-  the supplied-context diff to temporary copies from `HEAD` and verified
-  that both new rows landed beside `BOM-WXX9`. Both patched translation
-  units compiled as x86-64 kernel objects. **No backport adjustment is
-  needed.**
-- **6.3 Record:** A path-limited history search and direct inspection of
-  both tables found no alternate NBM fix. Recent local changes to codec-
-  device references leave the DMI requirement in place.
+| Step | Record: |
+|---|---|
+| 6.1 Local code and board | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The SCM driver, Glymur SCM node, QSEECOM client
+and EFI-variable client are present. This checkout ships an X1E80100
+Yoga DTS and two other Glymur board DTS files. It lacks the Gen11 board
+DTS and binding entry. [Glymur SCM node](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/glymur.dtsi:402) · [Earlier Yoga’s root
+compatible](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/x1e80100-lenovo-yoga-slim7x.dts:17) |
+| 6.2 Application | `git apply --check --index --verbose` succeeded with
+a nine-line offset and no edits. I also compiled the upstream Gen11 DTS
+using this checkout’s includes and `dtc`. Comparing the resulting DTB’s
+root strings with the local table gave zero matches before the addition
+and exactly `lenovo,yoga-slim7x-gen11` afterward. |
+| 6.3 Equivalent fix | Local source and path-limited history showed
+neither a Gen11 entry nor a generic `qcom,glymur` allowance. The QSEECOM
+and EFI client source files match the candidate’s parent. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in reach. This is AMD ASoC board
-  support, scoped by ACP device ID and specific laptop firmware
-  identifiers. The affected function is the laptop’s built-in audio
-  output.
-- **7.2 Record:** The subsystem is active. The last 20 local AMD ASoC
-  commits include November 2026 probe, codec-reference, PCM cleanup, and
-  board-quirk changes. The Huawei table pattern itself dates to the
-  original ES8336 driver.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The affected code is
+Qualcomm firmware integration, and the new match is specific to one
+laptop board. |
+| 7.2 Activity | The latest 20 local Qualcomm firmware commits include
+SCM probe and cleanup fixes, firmware-service work, and several model-
+specific QSEECOM additions. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is platform- and
-  configuration-specific: Huawei `NBM-WXX9/M1010` systems using the AMD
-  ACP3x/ES8336 audio stack. [Legacy driver build
-  configuration](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:128)
-- **8.2 Record:** Normal device probe is sufficient. The missing static
-  entry consistently selects the wrong audio path on the reported
-  hardware. A timing race, error injection, or unusual workload is
-  unnecessary.
-- **8.3 Record:** **HIGH functional impact on this model.** The capture-
-  only fallback cannot provide built-in speaker playback. The author
-  verified speaker recovery. Headphone recovery on the exact candidate
-  remains unverified.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** Three exact matches bound the change, and the patch reuses
-  tested settings. One configuration caveat follows directly from the
-  probe guards: a kernel shipping only the fallback DMIC driver can no
-  longer bind that driver on the matched laptop. The full legacy audio
-  stack must be available. The local `.config` disables ASoC, so the
-  local build verifies the two objects only.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Glymur-based Yoga Slim 7x Gen11 systems booted with
+the matching DTB and `CONFIG_QCOM_QSEECOM`. The local arm64 defconfig
+enables both QSEECOM and its EFI client. [Arm64
+defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:276) |
+| 8.2 Trigger | Deterministic at SCM probe when firmware answers the
+QSEECOM version query. The checkout’s own DTB build targets do not
+supply the Gen11 board identity. A separately supplied Gen11 DTB does. |
+| 8.3 Severity | **MEDIUM functional loss on the affected
+configuration.** The driver skips the QSEECOM child, which also prevents
+EFI-variable access through this provider. The evidence establishes no
+crash, corruption, hang, or security failure. |
+| 8.4 Balance | The benefit is narrow and concrete for systems supplied
+with the board DTB. Regression risk is low because the additional ID is
+board-specific and the existing firmware check still executes. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the verified coverage gap in
-  this checkout, the two necessary and tightly scoped entries, firsthand
-  speaker and microphone testing, independent corroboration, and clean
-  application and compilation. The remaining limitations are the driver
-  configuration requirement and the absence of an exact-candidate
-  headphone test or local hardware run.
-- **9.2 Record:** The checkout’s stable rules explicitly include
-  hardware quirks that fix real user problems. The candidate is also an
-  ancestor of the local mainline reference. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+**9.1 Record:** The case for backporting rests on the verified match
+failure, the existing local driver and clients, a clean one-line patch,
+two reviews, and board-level testing. The limiting factors are the
+absence of a bundled Gen11 DTB and the scope of the published test. A
+physical v7.3.6 boot and a Gen11 EFI-variable transaction remain
+unverified.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Existing board configuration
-reused exactly. Author tested speakers and internal microphone. Both
-local objects compiled. |
-| Fixes a real user bug | PASS | Missing matches produce the reported
-capture-only fallback. |
-| Important issue | PASS | Loss of built-in speaker playback on the
-affected laptop qualifies as a hardware quirk. |
-| Small and contained | PASS | 22 added lines across two static tables.
-The standard diff is 44 lines including context and headers. |
-| No new feature or API | PASS | Uses existing drivers, match fields,
-and quirk flags. |
-| Applies to the local tree | PASS | Both hunks applied to v7.3.6 and
-both resulting objects compiled. |
+**9.2 Record:**
 
-- **9.3 Record:** The stable exception is a **model-specific hardware
-  quirk for an existing driver**.
-- **9.4 Record:** Include this candidate on v7.3.6 as a standalone fix.
-  The confirmed speaker recovery is sufficient to justify it
-  independently of the headphone result or the separate amplifier
-  change.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — exact match verified with a
+compiled DTB, plus upstream board testing. |
+| Real user problem or device ID | **PASS** — the existing driver skips
+the published machine identity. The local rule expressly accepts device-
+ID additions. |
+| Important crash, security or integrity issue | **FAIL** — the
+demonstrated impact is loss of firmware functionality. The device-ID
+exception applies independently. |
+| Small and contained | **PASS** — one initializer, one file. |
+| No new feature or API | **PASS** — the patch selects an existing
+interface for one additional board. |
+| Applies to this tree | **PASS** — the original hunk passed the local
+apply check. |
+
+**9.3 Record:** The applicable exception is **a new hardware ID in an
+existing driver**. The companion board description is available
+separately, and the checked-out kernel already implements the entire
+driver path.
+
+**9.4 Record:** Backport the SCM entry to v7.3.6. The missing in-tree
+DTB limits who benefits, but the local driver can consume the tested
+board identity supplied at boot.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located `fd10c1c1d506` with a path-limited subject search. Read
-`git show` metadata, body, and trailers and matched the supplied blob
-IDs. |
-| 2 | Inspected both complete hunks, ran `--numstat` and `--check`, and
-compared the temporary patched files with `HEAD`. Confirmed 14 + 8
-additions, identical sibling settings, and preservation of every
-existing row. |
-| 3 | Blamed the neighboring lines in both files. Read the driver-
-introduction and later Huawei fixes. Checked release and `HEAD` ancestry
-with `git merge-base --is-ancestor`. Reviewed path-limited file,
-subject, and author histories. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-original series, cover letter, maintainer reply, and earlier two-message
-thread. Direct web views failed, some archive requests returned 503, and
-an initial programmatic `b4` lookup failed during initialization.
-Retried through `b4` and the archive’s mbox search, recovering both
-revisions, recipients, and hardware reports. The stable archive returned
-“No results found.” |
-| 5 | No semcode tool was available. Used `git grep` and source reads to
-trace the PCI probes, ACPI match, machine callback, registration, clock
-setup, microphone routing, exact-match implementation, and sibling board
-entries. |
-| 6 | Checked the tag, Makefile, local files, index, and relevant
-history. Ran working-tree and index apply checks. Applied the diff in
-temporary source copies, compiled both objects with local Kbuild, and
-confirmed both contain `NBM-WXX9`. Verified the tracked AMD sources were
-untouched. |
-| 7 | Read the relevant `MAINTAINERS` entries and inspected the latest
-20 local commits under `sound/soc/amd/`. |
-| 8 | Cross-checked the reported symptom against the fallback driver’s
-capture path, the two PCI probe guards, the Kconfig options, and the
-author’s test scope. **Unverified:** runtime behavior on a locally
-booted patched v7.3.6 and headphone operation with this exact candidate.
-|
-| 9 | Checked the local stable rules, mainline ancestry, patch size with
-context, and the companion commit’s parent and diff. The recommendation
-rests on the independently applicable DMI change and the tested speaker
-result. |
+| 1 | Matched the supplied diff blob IDs and subject to upstream commit
+`72961dcd01a2`. `git show` verified the author, body, trailers and
+linked submission. The older local `master` search had no hit. |
+| 2 | Compared the before/after blobs, diff statistics and complete
+hunk. Read the local initializer and allowlist comment. Confirmed one
+insertion, the skip path, the registration path and the stated firmware
+limitation. |
+| 3 | Ran line-limited `git blame`, commit inspection, release ancestry
+checks, path-limited file and author history, and a `MAINTAINERS`
+lookup. These established the gate’s origin, prior board IDs, series
+commits and maintainer roles. |
+| 4 | Ran `b4 dig -c`, `-a` and `-w`. Some initial lore requests
+returned HTTP 503, but `b4` resolved the submission, revisions and
+recipients. Read the archived v1 review, v2 cover, patch and tester
+reply. Searched the stable list and downstream board-support postings.
+Direct lore requests also encountered access errors, so the negative
+stable-list finding is limited to the searches that returned results. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg` and source
+inspection to trace the platform probe, root-node matcher, firmware
+checks, child registration, application lookup and EFI-variable
+registration. |
+| 6 | Checked the exact tag, Makefile, local DTS inventory, root
+compatibles, binding, DTB targets and companion-commit ancestry.
+Compared client sources, ran the patch dry run, then compiled and
+decoded the upstream Gen11 DTS using local includes. The compiled
+identity matched only after the proposed addition. |
+| 7 | Inspected the Qualcomm maintainer entry and the 20 most recent
+path-limited firmware commits to establish ownership and activity. |
+| 8 | Checked Kconfig, arm64 defconfig, probe return values and the
+documented arm64 DTB handoff. These establish the trigger and
+conditional impact. No physical boot or EFI-variable transaction was
+performed. |
+| 9 | Read the checked-out stable rules and applied the explicit device-
+ID alternative to the verified diff and local driver behavior. |
 
 **YES**
 
- sound/soc/amd/acp-config.c                    | 14 ++++++++++++++
- sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c |  8 ++++++++
- 2 files changed, 22 insertions(+)
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index b89e3e6172f2c..22ab20802f995 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -237,6 +237,20 @@ static const struct config_entry config_table[] = {
- 			{}
- 		},
- 	},
-+	{
-+		.flags = FLAG_AMD_LEGACY,
-+		.device = ACP_PCI_DEV_ID,
-+		.dmi_table = (const struct dmi_system_id []) {
-+			{
-+				.matches = {
-+					DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "HUAWEI"),
-+					DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "NBM-WXX9"),
-+					DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "M1010"),
-+				},
-+			},
-+			{}
-+		},
-+	},
- 	{
- 		.flags = FLAG_AMD_LEGACY,
- 		.device = ACP_PCI_DEV_ID,
-diff --git a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
-index 80985d044896c..66b0b3ffab5cd 100644
---- a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
-+++ b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
-@@ -366,6 +366,14 @@ static const struct dmi_system_id acp3x_es83xx_dmi_table[] = {
- 		},
- 		.driver_data = (void *)(ES83XX_ENABLE_DMIC|ES83XX_48_MHZ_MCLK),
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "HUAWEI"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "NBM-WXX9"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "M1010"),
-+		},
-+		.driver_data = (void *)(ES83XX_ENABLE_DMIC|ES83XX_48_MHZ_MCLK),
-+	},
- 	{
- 		.matches = {
- 			DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "HUAWEI"),
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index db23e88155e8b..af8400e956c3d 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2329,6 +2329,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "lenovo,thinkpad-t14s" },
+ 	{ .compatible = "lenovo,thinkpad-x13s", },
+ 	{ .compatible = "lenovo,yoga-slim7x" },
++	{ .compatible = "lenovo,yoga-slim7x-gen11" },
+ 	{ .compatible = "medion,sprchrgd14s1" },
+ 	{ .compatible = "microsoft,arcata", },
+ 	{ .compatible = "microsoft,surface-pro-12in", },
 -- 
 2.53.0
 
