@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861570;
-	b=TLBeZ0bRac7ojffOJIhm8PRrDzVyWKmH8l7Xk1xFDTLQFlyD4V+I2lbeGVJkPcwPedKM
-	 YFGfLTZcD7AG/kPYpknERvGdXgmZRQ4n5eq/2OPsjdtYg/WMjpssCAGohUNVRCaYRC80F
-	 f5gVzA9zDPtyFx32CwT+KjFzqvn1vs3t+X6zIdv9nXgfZXABrBftddMqGcMk57Y8mLq3z
-	 4JJsKJA4U7QcysYYoRQv3SpWTa5BBCxn99PmLi1mkipYiCVulUfbZidPogjp4O+bTGEEH
-	 OPMVL6XC0QW2vvFYP9sj+Pe0te3xhacmnZKoOgt+cj7lpL1SU98CGal/4i1ADz/h33w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861570;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
-	b=dZDLg7Swewlzy/DENAOXBb9a6+b3f4CLy76NO2KmiCVcQkgDzohpe9vSJGSRovUfhG1B
-	 dL+7BKzEWUCnTk+/65+uzGuwJoiz3u/7z/6qxJlOhtyA9NBYKcHpcDH9Yrp8Y3qgym8s1
-	 Yf1SQO/bu73o0sjjOGuiduZFvIT8zEl8sDuVWZMVgXsPAzQkwbb5IIcLuKufJIcxaicuY
-	 3XxasI0iL1tWRdgN23WPFDEDWTmQzAEJCUhlrmL8yC4WKHH5nWEnShAQNrS9dvrhci4rh
-	 Ms29km6U+eH8LTbKOIpWLT1ynNwSyAJXigJZGafv/2UA6qGE/iN4odeIgufyldvwR+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=WE2MK1E6;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797861587;
+	b=NwxMISEufKWTsQ5YS/ozSp0LD+luUZ5Yya+Gdy2xd6ngOadoQIDT5DxQdRJ6RJFXzy6d
+	 YRWlh93ClgL0S+IecYu3Ir75dfPyh+ByYw9l2ZanN5dXQrZtuSKo1KCFROBJe3KAuFT3W
+	 5l16Om4mPf2ipPuimjsRd1fusCxz6Dg3E+/UL+52x7NWIxd0cwAdl/Is44m7zt1qAD6FO
+	 8Z/w077F7lO5Bub1y0V87lG1wD6A32l/xp19ZMmLa+o/cjlni5R03FV3j1PhNhlEBzeGz
+	 Q2qsxDQladBBFWvfUXvrb7ZYf0UWchHmKqLPx4FbPngF/zJrMTQ96BC2JAT+R4knPHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861587;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
+	b=SVCrqs6FkcktLKwpXZyXHrJOrGiV1Je12Pl2BRZRgYsnKgC7FnJU71sOm79PDR4ZDpVs
+	 L+4Sk/SEKdX74aN1wiT1Q85YJVo8dnvOBWlHhn0L749xlLYzvIeQoc6esOGTCzryY3Ihr
+	 gUkQKcW2msEaV+Z+IgWZ6ZXUkZ6uDU6eV1o+YujpSqUw2h1T8fArLXukqrKbwV2KWUW3x
+	 3olZ1R+HHj02cwQnmkLe8nzNh1WrDXjhjuKWDgd+h47YXIpROEYe+M/SH54W5kkmnjsXd
+	 Mpy9RhpprPcgTLV0ts/vByTgMP98qv4u47jrObXcl9/6ixASZy2acdqvZtOSh3DAUng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="gPAvwYq/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D074A606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D074A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42A7606A333;
+	Mon, 21 Dec 2026 13:59:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A42A7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=WE2MK1E6
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so5804385a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:59:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1797861567; x=1798466367; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
-        b=WE2MK1E6eck03VcMUVce2Hgep4fkQeQHLQivmfEYvMe4Tf8/cebDYR5m/ifG32dGoe
-         8bYs+NW9vlnIoFx7N7ZUZgynAtwy8EyRABPmqmV6L3t+Cz2pXZa7Z6eTOuybxHo1V1zr
-         IieQ9AXiAMRm/srWFKDZmyuZsZmf8C2b/FrN7xotcsp7V5LrO91nqpcKDwcjF/VX5bik
-         xUD8t1lRTZ3eqFOPVQkb2SMEIc6hqbWmC722K5gqCBn2nScq+/RItuafT1jaqg0QrB+M
-         Mldw6bUrpYrAqqPRLWumYY3rlWSdvjBXOwSgZxX7zKW5vbKybl4Q/U2raxa6SjblGe80
-         A4bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861567; x=1798466367;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
-        b=1qq/rTuU/BQMZJwT4FiUdMRA+NZhB81xHRBxXs5PNn71R28JiC+MoB0c4aNF5Eay7/
-         pGGsdEQpsJNCeOJGYbqLxDbuH+Va714GO8hAfSwih/ekPtfBOAXAmi4qjSQb+LgWUOk0
-         Xw6Z2Al08o6qgJWHO/rPuJ8GMF8UzpWy7pv/L42/EPFV+1YkMqDOJGGyLqd/xyicG7pI
-         bEePW5W6QG/jGvXCeaRk6KkidrqnCSPszE5wsIi2ywBuQDX7Hze3x1cP/5QFal9TDv/q
-         G/FUghiT6tDySq22EpTzMYHdoiTsyJ9nXx895H0Ds/l/8Tigf796mCmgkegRe1ufrYqa
-         y2Ng==
-X-Forwarded-Encrypted: i=1; AL+hErGNoyVzKCDyFzsXX7N+CbuJ2+wCExsM+BxOcejfEyLJHEqT05BmjdgDShfsIkhPx2zj6i7Kg5k2EbyZsvA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIy5TBLjNHk1JE0SWQ1xO46bZxQPyOp7R6g7fvdeczQFkYLVe5
-	vqcvrkapUh4pvKRmjckNaw1DZ9SF5T2Yt87DPZV1mMpjW3GKy4QmCiegzXD39SpJCWE=
-X-Gm-Gg: AZFdTZf3Ezt1Hw8mt4IAZ9Z6LG4XPZ0v7aEy+BnBkXCmCx+NBXacNHJnOh1Z5b7M/L5
-	nUrpDM5s3gUGMYI03xeyNhml0wSks6JzScBxVmzBimczkc+kgdKCOuybe7Z3fcd6VZFgHMxZZ4x
-	jT0f0H1kO1f5AJdB7BLXf1oKORy0O02IEinc3V1VkrXrI3r1O2EpKVsOzr1eBsyBcUiCbsp/vtM
-	akvPrWGVxMI5E8gcZC3NgG1q7ZjEt9IRo8TF35x0hIGMMgUxNfXKRsGQ5k/bQnOIpiaawFAExrI
-	Ko7gOBOoWVfTcKaSy6EK6YAJWDZFGHs5M/EFQ+f8PIo/aJ/5EjFcysXmo8AmsfYwOZYYMuQDwEk
-	mxJR25Cb+q7wS5hWhyGOfPxglYT3FPCG7wtntLDQbn4/J3wtF5zdfTQvKpcuTV2JF5Ov2YuhJAO
-	M2gIyJxtW4o9jSObGtHOZN7YK1lQoHVHYgptZ+zSotbyH96QanDEQWspVMTkN3BGWBpYaLLtI3V
-	Y8+TztC5Y4YFhGIQllZyrGLBcXAixVrYo6mI/NFFrJ0VTYYJs+mvLPW2OS0uKfdtAypHrJ4r7Ei
-	J2eKBzNX70m33Y/3AiWnM6cEDKWLNdm/qwNTIiBIfokiRfCBUzI6HWVJrZycuUAjoxALXeRTYC1
-	pmXdQulNt+kX8os/wSxg=
-X-Received: by 2002:a05:6402:52d8:b0:6d2:3db4:130e with SMTP id 4fb4d7f45d1cf-6d23db470a0mr223172a12.20.1797861567182;
-        Mon, 21 Dec 2026 05:59:27 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60cd2sm1797648a12.11.2026.12.21.05.59.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:59:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gPAvwYq/
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A724201A3F;
+	Mon, 21 Dec 2026 14:59:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861584;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
+	b=gPAvwYq/Q6sz/0VibOCC+hjCXCda0TUVTcdDjin+5jJ+KCQ/500dcGiICdOWJSQlpo/drT
+	gPZW5l85oKLPjcemRWZ/NfdqdUTK+nEoTqBh3pP/dK/r9mW7eTXePXKkzeVEGupwO+DcEq
+	q1bAW/vsgd7OcLWrxRYroZgdakoHnAdCgt2bzdDwNdAtkLDRGJxFpbQ66dWO9thTaFU9nu
+	NJUOG2oIBRiRbVan2L83RsRkqRxc3qZ+nM2LYMKPp5NcZnnBN0uxk6IJwsCb8TYd0Bl8/h
+	yAWBXw0YICljW7xMf6tqHetNeHWe0iG8l053QrteIXFLe3iBfHpK4eKj5xlZag==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861584; a=rsa-sha256;
+	cv=none;
+	b=cCtMdrhAoGCIh1VkQfMkfGMzITOU8sterwktIVhkTSMsZ8T5JIqagOpBXt4RWZxGBZ7MKS
+	6Xupuj2iGPG4HHMWzy7J8YowaZbOYP/SAFP+ytLkZUTDmCeD+FoRt/iolbVsVOX2sTfQ4n
+	bD+TgCNMk47ALBvA4azFIYrJsLaC64xEeSKYQvjqzqiJIUjMMnXKfgrCNt863p0wUoSDB7
+	Rum6oKD1F/ZASBl9SFWrGb+gOpv5+lUe9TzZ18stleN4/vB614pOJoayqwixmrDe/NTIW8
+	7mu9g+93U/YskrcAf/RSyz49/GtzFAQHehbhMX7zryraI1ah3CQJ9JlPsXJfmg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861584;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
+	b=AZhpeGBtp11cJpEeaG6o0i4fN0oscPIFXQhldTR24WeoKf9O+5nbfV7Rwir8Qw7H9YmAMF
+	C2kX0NtKauJ7Jhgak8GunXInRHVnmIdqFi0RPGuYgpkhIv73qSmGwNz3nj9cmxEWv0VpNw
+	W6GfwIrqnlzOvn712phBhmfCLFhbcXftq3pevjk9BSNLR5snfRAJNYdVf2vTTwFwKv4vSL
+	NFiBjiL6YqS0s9CO4U36Qg47njfuWEuYtjxzG4clAdtyCPhDExsmpJkd6xlPw73xwf8ugz
+	YY7FcclYagt7ZQGSo403tlmJRxxfAp0GphO0+6j/g+Btt9sUXPpmStJRAlhLXg==
+Date: Mon, 21 Dec 2026 14:59:43 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: shun peng <pengshun2007@gmail.com>
+Cc: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>, 
+	Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
+Message-ID: <20261221-fantastic-discreet-alligator-58728a-mkl@pengutronix.de>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
+ <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,123 +94,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qempoajzorn6syyj"
+Content-Disposition: inline
+In-Reply-To: <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
+
+
+--qempoajzorn6syyj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 14:59:26 +0100
-Message-Id: <DNQGQHK24WB1.1R5DIY5NPPJLQ@fairphone.com>
-Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
- <luca.weiss@fairphone.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
- <lumag@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Robert
- Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-Cc: <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
- <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
- <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
- <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
- <DNQFJY8OHF50.3G4H13IE2ZM6M@fairphone.com>
- <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
-In-Reply-To: <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
+MIME-Version: 1.0
 
-On Mon Dec 21, 2026 at 2:54 PM CET, Konrad Dybcio wrote:
-> On 12/21/26 2:03 PM, Luca Weiss wrote:
->> On Mon Dec 21, 2026 at 1:35 PM CET, Konrad Dybcio wrote:
->>> On 12/21/26 1:32 PM, Luca Weiss wrote:
->>>> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
->>>>> On 12/18/26 5:39 PM, Luca Weiss wrote:
->>>>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
->>>>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (spec=
-ial
->>>>>> function 2).
->>>>>>
->>>>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
->>>>>> ---
->>>>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
->>>>>>  1 file changed, 10 insertions(+)
->>>>>>
->>>>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot=
-/dts/qcom/pmk8350.dtsi
->>>>>> index 565752af2204..b846af3f5ec3 100644
->>>>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
->>>>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
->>>>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
->>>>>>  			status =3D "disabled";
->>>>>>  		};
->>>>>> =20
->>>>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
->>>>>> +			compatible =3D "qcom,spmi-clkdiv";
->>>>>> +			reg =3D <0x5e00>;
->>>>>> +			#clock-cells =3D <1>;
->>>>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer =
-*/
->>>>>> +			clock-names =3D "xo";
->>>>>
->>>>> I think we can skip the -names here in bindings
->>>>>
->>>>>> +			qcom,num-clkdivs =3D <1>;
->>>>>
->>>>> This should be a hardware fact (# of instances of this block)
->>>>
->>>> Are you suggesting to update the bindings and driver? Both are a
->>>> requirement by bindings+driver currently.
->>>
->>> We can surely drop the -names requirement (as it doesn't impact
->>> anyone) and use index-based lookup (since there's only one input
->>> clk that's trivial)
->>>
->>> For the other property, it seems like there are no in-tree users
->>> of this anyway, so perhaps we should just add another compatible
->>> (pmk8350-spmi-clkdiv or what have you) and not require it there.
->>=20
->> Looking at the .FLAT file for pm8150 (which has DIV_CLK1 0x5b00 and
->> DIV_CLK2 0x5c00), I think it would even be reasonable to have two
->> devicetree nodes for it, as it's probably just hardware copy-paste. And
->> I'm guessing they're just completely indepent clocks with no need to
->> manage two clocks from within the same driver.
+On 21.12.2026 21:09:34, shun peng wrote:
+> Hi Marc,
 >
-> Indeed it seems like an exact copy
+> > When the CAN controller is not in loopback mode and connected to a bus,
+> > you should get first an error warning and then a error passive IRQ. What
+> > show the error counters when you start sending CAN frames?
 >
->> Or otherwise have it like the PMIC GPIO driver, a one-line compatible
->> entry that defines the number of GPIOs on a given PMIC. We could have
->> the same here.
+> Both error counters stayed at zero, and INT1 never triggered in my
+> previous test. However, I noticed that I hadn't configured pinctrl
+> to mux the CAN pins to the controller, so I muxed GPIO45 to
+> CAN0_RXD while leaving CAN0_TXD unmuxed and tried again.
+
+:)
+
+> Without an external CAN bus, I was able to trigger bit errors.
+> The TX error counter increased and INT1 fired.
+
+Nice!
+
+> > Maybe the busoff and error interrupts are wired to INT1.
 >
-> I can't really decide here.. maybe it's 51/49 for separate nodes..
-> unless someone else has some meaningful argument
-
-That's for the binding folks to decide then..?
-
+> You're right! I tested BOFF_MSK, ERR_MSK and TWRN_MSK individually.
+> Each triggered INT1, while INT0 remained quiet.
 >
->> Most PMICs seem to have DIV_CLK1 only also.
+> I then registered flexcan_irq() for INT1 as well. At 50 kbit/s,
+> I saw the TEC reach 96 and then 128, followed by bus-off. The
+> driver correctly reported all three state transitions. I also
+> reproduced them at 500 kbit/s.
 >
-> Yeah I was surprised to see that too
+> I'm planning to add support for this two-IRQ layout in v3. Would
+> a new quirk similar to FLEXCAN_QUIRK_NR_IRQ_3 make sense here,
+> or would you prefer a different approach?
 
-I dug around a bit more, and pm8998 has the most (where I have access),
-with DIV_CLK3!
+Can you re-base your patch to [1], which applied to current
+net-next/main. I think the K3 needs FLEXCAN_QUIRK_IRQ_BERR. However the
+series [1] still needs 1 or 2 tweaks.
 
-So even for those PMICs, it's just 3 nodes, so fairly limited impact.
-It's not like a PMIC will suddently have 20 DIV_CLKs I imagine.
+[1] https://lore.kernel.org/all/20261221-flexcan-s32-v8-0-8c9c843df9ea@peng=
+utronix.de/
 
-Regards
-Luca
+regards,
+Marc
 
->
-> Konrad
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
+--qempoajzorn6syyj
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwzQAKCRDMOmT6rpmt
+0lDAAP4kS8Kf+eWnkcD47CuaxcMLdUUgpmohx0S53k9fWZ0DjgEArl4FGNNFT20r
+L1anuXCnBRu5cqiZVhFnJf6AmxdrAgY=
+=A4nq
+-----END PGP SIGNATURE-----
+
+--qempoajzorn6syyj--
