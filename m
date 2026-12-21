@@ -1,45 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.96.110
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891405;
-	b=g2wWtiTCWUzX69K2zEF/cemgiAesRhRojl9LISmHWJ6WQovENXPbERlU/+e23zclx2S+
-	 VmiZcTJP6gFapsLpXYsXlcMa3uBlSVRyuUcB7tgmtSE1NmaIx1SmebLbA4tP2eEkW3auN
-	 vupDyi8a7/kc2krBGDOtlJ0CX4fgIDs3n9qJtBMx12zDtJFkOgxtoN1k3uLtxWXfcmhz3
-	 5XbbO0YBcjeMA5TlBOT9tWQ+/kAeHAogSzTaWAJqCHA/Cy0twCPWj2+ag+i/DzmN65JLs
-	 3U2LkOpfA2vBdQBf/YVIbMfmHnMvxyzpg1zk5Jkca2paeCHUoAvTuEk+LE+iO/aCyew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891405;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
-	 X-VR-SPAMCAUSE;
-	bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
-	b=yRi1yc8L51P4G3rIcBy8JvX5xsXqDwH5q8AIBr7vUBpHFjsvDP4zcXhfTUZEBsuVcOYl
-	 TqB0n0ZtN2h8sVtfB76L7Mrsh9sTFY2sbcouy0qLKfCBRkCqAujBCBKKNJ30RnPdLgpTZ
-	 eyTixmJkl8UHvckNsGk1VcDg/sqU3A6ohJ2tF6/0IuzI94lxOQl0UfbqTUSSrbP2QbVb8
-	 Ya8j93xEPtDNFXSYTehdznkMoJAB3OV7xAFbPe7gCj7DX3didqLIcsCFub0im64LxfeW1
-	 pexZCufEgXhwdsd37pmPtE4D17PPmTofZCMtLYGBiIEuARlwxqhCPAT8ZdX1+SnTB0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aliel.fr;
-	spf=pass smtp.mailfrom=aliel.fr;
-	dkim=pass header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b;
-	arc=none smtp.remote-ip=178.32.96.110
-Received: from 11.545.mail-out.ovh.net (11.545.mail-out.ovh.net [178.32.96.110])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797891430;
+	b=m0+6cI7bAXYlUb4BLCN68ZHJJL7Dm5WHwo7Ylwy8YAXhhzUDxQYXTHWuM8ZVMGW/YzyJ
+	 ii6xj5T5nKNXeHcR4V9f4Aahg4wOYTEgRqXWYIRE7QdczG3NvCZee3abdtpHDhL3kydGw
+	 8zMEqe5Ee825/UbY7RJWTsEfMG+zidvE5HbGqwezwShF2yPJCn8dKEhsieViRwWAGVYIk
+	 2CUPGz20gZp/GUkTAjQsUUbfleD1xNaOSUKE7psHNHxCwXIOwhKFwW5FKvbhWjqipShDq
+	 eEYT5CQ2+fZFkLn7UsC1+QvWheb9lTnFj+4/nNSY+ZX8zHUY7LGJTgf7SfrFKC2MOpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891430;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=;
+	b=xkh3F5uN354rGeXRZ2x2LIcqT5CAyvHP85JWMVf94t+l1StV4l9LOYFo4qURSTqggN26
+	 rH1Q4bD6EGjt+HH7dWNhNR6a7+PrWCt6rHsi0jhhD5Skr9wVftomLr3fr1ZE/KTh/2F0k
+	 fAJIykObbckOarNRBWQCQuD1RDnvlLc6QRx8vrzxkwKN5FpY4k2CVdwWZREjF3rF/mOAM
+	 qjLGj7DePbi4vtbkqmJJbKjImutKpPNKgXgshvcMT5RFZywYNT7yRsB3OZd4NXZLZfXAj
+	 kSDTlWYwHNNH3+t68157esNkY4jTqfLgOBGkuNeCHLdzfT+nzKNsFmnXor7TTEKAq7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EQNP1qzE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+Received: from sender6-pp-f119.zoho.com (sender6-pp-f119.zoho.com [165.173.180.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C3A606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:16:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C3A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E74606A31A;
+	Mon, 21 Dec 2026 22:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E74606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b
-Received: from ex.mail.ovh.net (unknown [10.108.54.185])
-	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jtXfW5qK7z9s3q;
-	Mon, 21 Dec 2026 22:16:35 +0000 (UTC)
-Message-ID: <d12c13f2-03a1-4958-a7f1-60462b7db9b7@aliel.fr>
-Date: Mon, 21 Dec 2026 23:16:34 +0100
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EQNP1qzE
+ARC-Seal: i=1; a=rsa-sha256; t=1797891365; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ZC+pTVOg3qb6mk4kcMkQQaE3Zxb6z0cl1hsD5pB0ocJnTE8zRYHA5dmXTnCQkFJSxBoFns15Wr1GwxIiyHB8cCndRZcVDsTPIChPqBZe9hPyTVL52jkq1WYdVvBWLrjrH7ytCjRwyd57P10dX2hM49TS4rCTTIbsigyL92Mq4Yc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797891365; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=; 
+	b=dsicGAjSJEeI6kcNgFLJgzbf+0293V6ehtey31o6kk3+9awcuA0H230gNjeRrKv+vHbBpq0nyOUH6r0QPq78nC2tFbtVy1OAcVUezIhxSRjX7rJcmc5UUhBdp7hGvtxi+9K82nZPfZAswEgaShGYi1XHG2QfdnPf4vs+NDkAwJo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=EQNP1qzE0x1Xp6sc11YpswHthm5Y0oPCvaseQr5QOeqcmbdnpLdU/PWXg80fhkxZPl3RT2WzV9KwKYBXRfqtDBqnOnuwC27poPVD/0NdgVq67nnJgo1VfDoLz4ZdsGeyQsetECc2OJNTBfm7sQIKNzNR9A85Oyp4RgY9f2J595A=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797891364623686.441061690848;
+	Mon, 21 Dec 2026 14:16:04 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	Brian Mak <brian@bmak.me>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/9] hwmon: (it87) Restore start pwm value when leaving manual mode
+Date: Mon, 21 Dec 2026 14:15:34 -0800
+Message-ID: <20261221221542.12374-2-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221221542.12374-1-brian@bmak.me>
+References: <20261221221542.12374-1-brian@bmak.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,90 +74,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [PATCH RFT v3 11/11] clk: meson: g12a: enable rate setting for
- vid_pll_div
-To: Lucas Tanure <tanure@linux.com>
-CC: Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet
-	<jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
-	<bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>, Jian Hu
-	<jian.hu@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>,
-	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr>
- <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
- <20261219092954.916158-1-tanure@linux.com>
-Content-Language: en-US
-In-Reply-To: <20261219092954.916158-1-tanure@linux.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CAS5.indiv.local (172.16.1.5) To DAG11EX2.indiv.local
- (172.16.2.112)
-DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
- c=relaxed/relaxed; t=1797891395; h=from:to:subject:date;
- bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
- b=is+Tcr7bG3ilJ63+BUE9lGe2eSUqIyTiGyrw8RHi8UX4cMBKalBBaDm6aZ9aZ9L/Uzq7Y5bVmLm4rP6a8DaB32xM256TrmcGxXYIs7imPmOWBwkkmc8vHVlFH+fwvIAUKl2v9rSD3oKkHJNJVD6dXbdtcYNaU+bnpm51ezy3ePPo9F8e/LB2oFfgYCi4YtsG9SKjSZMO9k3IGs+37Ty2Ono0RxGDF98DH12B08mU8ISXV8bz1K7qMEzLATIYDjFnwMxZffK50KMpk2uAYR4t9RmamTylrpx0E7/0ROsMtQij1YhQ3MSmvWztunWUUq4LDvieCnQbzV9N1wxeHfGlEQ==
-x-ovh-tracer-id: 11908643317420592444
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGRz0PNYoNm3cguc+ShDKDrxY2YGe6RMfku8LxGxvy0Sq+j8SjoIBPTy3/NnE+Ccl2A8S2q8Gjcd1i/CYaiHXAgUPj6KlkTz7WpAnP7/BkTiFmjYF3f3wPBZxJUqOTwS0gi1Szmap/E6Tb/76NN7WkMQHwBhhl2gkjUHPE6I2C/gsOte6E3A4f7ppjNW/imesXyinRS9I9u3IXQacX3kyl7kQOx6RZCQMhUDudp5lvYHhG0sYj2548ikkorn42R5l/dZ7LEwaEsDwex+xQhGViyQ2tMZCB/jvLDqtey9DL//SO+S45Z3YOI6gSa98SE0s+fc2YUeePJYhlj64TYuEShmcAKlZ/qyxzD5EVhsdooh1iemjYIlstiK6WlKnbyMXwUTvQ8orJXx3VkNKWneWcn26vxRq1rOaBiCIxaGuGvS6LjW1FYrveB+TmYtPC92VXBoTg0LqJTXLtsfvQgBQkhVgMREQUqUJn4tZzQLeR9KOCbXnspbWuQdURZ1yGeGDMTrFPbQ7oylDqUGeSmtxwMnHSUDHxcTNLDBBZMhiV7w9Hs+aR0OrnN9M4yNT2B1JAmoyQ6UH12tCvfh+jWbt6qt+yhCfAJWiAeqXEnR/NSOmdcPVOCbwUlXA9BI0s1dARcBAy5vOPtaYYiYxBuwaPJW/27SIP3FrmKle1UiHgTNQ
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On 12/19/26 10:29, Lucas Tanure wrote:
-> Hi Ronald,
-> 
-> On 17/12/26 19:24, Ronald Claveau wrote:
->> Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
->> disabled and its "hdmi_pll" parent is enabled.
-> 
-> I tested v3 on a Khadas VIM3 (G12B, A311D), on a4b9f7723cd9 with
-> Jian's meson_refactor_n v4. DRM_MESON is built in, and the monitor runs
-> 1920x1080@60 (pixel clock 154.19 MHz).
-> 
-> With this patch the screen goes black at boot. It is the High item
-> from sashiko: at "clk: Disabling unused clocks", CLK_OPS_PARENT_ENABLE
-> on vid_pll_div makes the core enable and then disable the hdmi_pll
-> chain. The enable does nothing, because the PLL already runs. The
-> disable drops the count to 0, and meson_clk_pll_disable() puts the PLL
-> in reset. CLK_IGNORE_UNUSED on hdmi_pll_dco does not stop this.
-> 
-> What I see:
-> - One second after the unused clocks are disabled:
->   "[CRTC:44:meson_crtc] vblank wait timed out", then "flip_done timed
->   out" every 10 s. User space comes up after about 9 minutes.
-> - clk-measure: encp, enci, hdmi_tx_pixel and vid_pll_div_out read 0 Hz.
-> - clk_summary: hdmi_pll_dco hardware enable is N.
-> 
-> With clk_ignore_unused, the picture stays. With only
-> CLK_OPS_PARENT_ENABLE removed from g12a_vid_pll_div, the picture also
-> stays, hdmi_pll_dco stays enabled, and encp measures 154.19 MHz.
-> 
-> I think it depends on the order. Here the DRM driver sets the mode
-> before the unused clocks are disabled. If meson-drm is a module, it
-> programs the PLL again after that, which may be why it works on your
-> VIM1. 06/11 adds the same flag to gxbb_vid_pll_div, so GXBB/GXL with
-> DRM_MESON=y may show the same. I have no GX board to check.
-> 
-> vid_pll_div has no gate, so the parent enable/disable during the
-> unused walk does nothing useful for it. If the flag is needed for the
-> set_rate sequence, maybe the parent can be enabled only there, until
-> the DRM driver holds a reference on the clock.
-> 
-> Also from sashiko: the commit message says gxbb_vid_pll_div, but this
-> patch changes g12a_vid_pll_div.
-> 
-> About the DRM part you dropped from v3: Neil suggested that my T7
-> display series should follow your work. Do you plan to post the
-> meson_vclk.c conversion as its own series? I would like to base on it,
-> and I can test it on the VIM3.
-> 
-> Thanks,
-> Lucas
+On chips with the newer automatic fan control, the start pwm value of the
+fan curve and the manual duty cycle share a register. Setting a manual duty
+cycle overwrites the start value. When switching back to automatic mode,
+the last manual duty cycle is then used as the start value of the curve.
 
-Thanks for your feedback Lucas, very interesting.
-I will send a new version of both series tomorrow.
+This was found while adding support for the IT8696E. A fan which was set to
+full speed in manual mode kept running at full speed after switching back
+to automatic mode.
 
+Remember the start value while the channel is in manual mode, and write it
+back when automatic mode is selected.
+
+For the same reason, writing pwmN_auto_start in manual mode changes the
+current fan speed, and reading it returns the manual duty cycle. Report the
+remembered value instead, and apply a new value when automatic mode is
+selected.
+
+If a channel has been in manual mode since the driver was loaded, the start
+value is not known, and the behavior does not change unless the user sets
+pwmN_auto_start.
+
+Fixes: 6229cdb23648 ("hwmon: (it87) Fix manual fan speed control on IT8721F")
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+Cc: stable@vger.kernel.org
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ drivers/hwmon/it87.c | 42 +++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e3fa08..e72271800f7f 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -735,6 +735,7 @@ struct it87_data {
+ 
+ 	/* Automatic fan speed control registers */
+ 	u8 auto_pwm[NUM_AUTO_PWM][4];	/* [nr][3] is hard-coded */
++	u8 has_auto_start;	/* Bitfield, auto_pwm[nr][0] is known */
+ 	s8 auto_temp[NUM_AUTO_PWM][5];	/* [nr][0] is point1_temp_hyst */
+ };
+ 
+@@ -1035,9 +1036,17 @@ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ 		/*
+ 		 * 0: start pwm value (base + 3)
+ 		 * 1: pwm slope (base + 4, 1/8th pwm)
++		 *
++		 * The start pwm value and the manual duty cycle share a
++		 * register. In manual mode, keep the last known start value.
+ 		 */
+-		data->auto_pwm[nr][0] =
+-			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 3));
++		if (data->pwm_ctrl[nr] & 0x80) {
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++			data->has_auto_start |= BIT(nr);
++		} else if (!(data->has_auto_start & BIT(nr))) {
++			/* Not known yet, use the manual duty cycle */
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++		}
+ 		data->auto_pwm[nr][1] =
+ 			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 4));
+ 	}
+@@ -1739,6 +1748,10 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
++	/* Get the start pwm value before it is overwritten in manual mode */
++	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
+ 	if (val == 0) {
+ 		if (nr < 3 && has_fanctl_onoff(data)) {
+ 			int tmp;
+@@ -1775,8 +1788,13 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 			ctrl = pwm_temp_map_set(data,
+ 						data->pwm_ctrl[nr] & ~0x80,
+ 						data->pwm_temp_map[nr]);
+-			if (val != 1)
++			if (val != 1) {
+ 				ctrl |= 0x80;
++				/* Replace manual duty cycle with start value */
++				data->pwm_duty[nr] = data->auto_pwm[nr][0];
++				it87_write_value(data, IT87_REG_PWM_DUTY[nr],
++						 data->pwm_duty[nr]);
++			}
+ 		} else {
+ 			ctrl = val == 1 ? data->pwm_duty[nr] :
+ 				pwm_temp_map_set(data, 0x80,
+@@ -1975,12 +1993,26 @@ static ssize_t set_auto_pwm(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
+-	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	/* Get the current mode, this can overwrite the start pwm value */
+ 	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
++	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	if (has_newer_autopwm(data)) {
++		data->has_auto_start |= BIT(nr);
++		/*
++		 * In manual mode, the register holds the duty cycle. Write
++		 * the start value when switching to automatic mode.
++		 */
++		if (!(data->pwm_ctrl[nr] & 0x80))
++			goto unlock;
++		data->pwm_duty[nr] = data->auto_pwm[nr][point];
+ 		regaddr = IT87_REG_AUTO_TEMP(nr, 3);
+-	else
++	} else {
+ 		regaddr = IT87_REG_AUTO_PWM(nr, point);
++	}
+ 	it87_write_value(data, regaddr, data->auto_pwm[nr][point]);
++unlock:
+ 	it87_unlock(data);
+ 	return count;
+ }
 -- 
-Best regards,
-Ronald
+2.56.1
+
