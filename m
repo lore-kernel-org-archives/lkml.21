@@ -1,112 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843549;
-	b=A54ESGeYPkFIb4PSLYlQzkOtEXe/7vCkVMET4Qe8bntkE+v5Wu7klls4GoMHRRDAb5DG
-	 LY0UIkJNB3YGRzUCPAuLGJWCx6nwoVfAZTnAe/7eQqigUkc0+I81DG1PXWjBtCVDZmfH6
-	 FJ5BiD7b4MdqyC2da/JfA0mNpN58xWlnx2OKNWQ+IedqakGgWH2dZ/ZatDkzyXCKCFD4P
-	 XNPySejtGrC8eU8tilDCBE1qzJux51Qms5KGXKjk1qhJB/BknUKGQ4uwLrwKEH21W+MnW
-	 njA3Iwg0TLr4PF2pKLO77ZUukpkNp09IQi2R7gq+MeFt/WBdGv8ms72yX++AT1OvfOQ==
+	t=1797843590;
+	b=4iFhxqIt4wj3+9zKByZnRpDGaJHyi1Dq3QndfjO6/t9KlLtNZFY3S7TyA4MA1nSD0k3d
+	 YKEG/BZoAoxmXL7le+30OIiHEcGPOpddjQgpCvYwWcHjsABBZ6nb2QKc1LJybtQ1OuYVO
+	 eA/OP0P6YnAnOIpu3zS/auC8aAe0IOkA3W+/nM2F+Loe5wEvAbYkBC2D5Q87o1+u7pyxv
+	 fgiEkbRZtlY1K173iNSexjIvtk7TiZ45d0977WRXeGm7aXpjvoeoLbL8rXl9XIGQ/AM5K
+	 yfXWvPANgi8a5LnUt0F60j6sWHJRaU6sb3RX984Da1/ImrmBYDGKMzYfxqhjVSJLrtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843549;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eytU7NEjK3f1PgQg0pordeuDqoCBfxGuitueNyEBCCE=;
-	b=d/m5AbtfG1/OkIyE9dqh8HCVW42cIYHnOrL7TJtB92vFJwGlqMwq3rLThcjGwOwescDX
-	 bLmni5BgedSLj5+fXd1rcFZmaHApDRQiZH31kDb7Reo1DDCcpojBCuNs8RcPKN3R1dupw
-	 OAe0FkwYdgxP7eFXQ0gKzYoKUWJJVPIzDUsRmVPj92T5KROa2EPYPZWSzp0vKaor8kgm4
-	 RR1HdACG3GPzR8w/MvsdJ7tAXREZHxVI5RHEW4oyWGWSvCscezm5nAWpDcxWoQL+/bN/h
-	 uoXonVAmW456X6yhlGjEAaBQQPufBuZ18LXzZ3bsP2IGNmOo6uipaZhigcfuAXoMnHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843590;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PLZ+9T2RDa6XJrFj5/QrMjxEq79hIj2e+8foIBhMbuw=;
+	b=svMVB7ZjEsiK09QA0+g4Vf0F3Y21mrj71hgJ7xj0MmCfVUQ5vPZoAnp1D51Tokvqx5+V
+	 mRPx1NYOhjTHWkw5CAiqtKAyWPaU8uPPLt9hYNnAHHWkpx+wIt/CGOyDP/VinvwTMF0jv
+	 yay30vskBnbr9vU56007iypxFQyu72sbuh/rvFcyWl3+Sj5KEdFdZWq94w7hFv6oHi4NE
+	 scxM8cXn1D3ONwStqymAnoQeSVfoMPKk8Q6kkRmndVYYQRBY2J/U9NyYljuuL7hyoGjvP
+	 85iTDuvOjq1XJ3EhyBneGpLV3SChpGKD6P0JArP+Uudo3xkzyHA9rgEtUo26rM+fTXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lPjkkr9o;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GTdxPWOZ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PxlnwppU;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F4A606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F4A606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC27A606A334;
+	Mon, 21 Dec 2026 08:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC27A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lPjkkr9o;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GTdxPWOZ
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL8jlIT911343
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:59:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	eytU7NEjK3f1PgQg0pordeuDqoCBfxGuitueNyEBCCE=; b=lPjkkr9oXwsUZe8h
-	B/KN8zU0tvpIRxF7umIbyzMP12q+hIczsnBSzTlD+1f3cENr83oCQKRfDvv+ngYV
-	/RvXTWlCuiDfABXANwTy05QtQJVOqiPuvnlQqTCgq0xTmBnzAiG9/yLJwly+PVIk
-	Zm2mkwUSBwMyI4ZVK6Xe1G6+0O/5PdD0kS0rwwkcgbgKvE8WYlN+6mwXgFxjheTb
-	hHu+eLcE3UPGx/RNE9w7SYPStngsoZYKIoztrYruSxBDGMGqJadzzlK2AYxZl4sS
-	85RhVfrbdhfJzwdFz9mxkemlifDplndE+hDLBFoGzk7dZ0kB6ZuHvJi0KECONNKH
-	9mxFnQ==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq0vx81ty-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:59:08 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923f587d5a2so7224996d6.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:59:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797843547; x=1798448347; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eytU7NEjK3f1PgQg0pordeuDqoCBfxGuitueNyEBCCE=;
-        b=GTdxPWOZwMQ7d68eSZnKteShmEIQp/ljtQYCGejkC8D1NOhC9fwKNkMUQ2taLhYLFH
-         x02PN5ntgq4XIRuL1YUMYsRrtUyz0aKAV9BMhxyV/z/IRRqLfhqQGFjrNxihfsk4hL0/
-         l5V4kzQvzfKJOqysCQRMtWFkj209Q30WuD6C+nGmkQYfy4sjEFubeh1VRZf7jM8P4g7m
-         C7mNJDLlQD9k0DdsSexAkuFMmoWmlvsW5mPJkADiHWot/flNHB2oMUOFYQQ71QcqfPZs
-         qIwOc0o3+Vq0z14jsLU3VwXFzsePKkGPSc8bATp5epZ5ONkbrWXkOvAol7RbFALggShI
-         751Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797843547; x=1798448347;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eytU7NEjK3f1PgQg0pordeuDqoCBfxGuitueNyEBCCE=;
-        b=Oodt+1JfIv41JdhuhmK+JkgPcXfotoOJcs+ICCwvlHMZHJQ9ax5nwu4TALm0NWkS91
-         Ax1OtHbe/Eh3n6ovVPQa2iXVKNE7i2sGE7wdMj9mu4JRV8bTD0t5HARy7EKCv4ykxwEX
-         J4QvrpKbU4hr/xaRdmmSm+mvmZbfpOF7cxm1GxO8DrgLM+Jry2nHHD4xihucKFMYKSi+
-         51hjrhRMw4SzvXu9cgiXuJ5/n9egz0iIJXas9+/WQD3m9CFbEWmFGFeGvGsLrJrNwagY
-         VlcjVGIjMajvqh59VeUtPeOciyAbNZSOnGMiN87hhr9E0nVgHWGLlIZqygY2uEDoilhj
-         qsEg==
-X-Forwarded-Encrypted: i=1; AL+hErHXBF6Y5IGaq1HTXRV5KxV72+npRS8+I2L0wiY9fc6rPk1l9IVgSZNhGuopuDQhjEMkvQTZYvi6iPi+jio=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJxvMYRSaEk/L5EKe87fBylemEj9WpE1wsGUIvhFdcJlkQG2/N
-	x+pyaR0vQXMkAU1Em8bqsB4wWklhlUwzLJNcq2PvYXzgu190YfylxQFgXcacIyLfsV3Fb1CZkv0
-	mKXloAUVKT2MyBW1ao1cDSVGKZccKC4FnE/Lzm/QLuA3fIThgvpypPWKICZoh5ViKTE4=
-X-Gm-Gg: AZFdTZegyhiVJUUhxMo9M7LDiabEaVULHUzD5RAXiIzZtd8yxxolsOjvBkAa8k5GI4+
-	vv9UQNhtv9DmIzSWE25ChzdCkF/BfW1qaRu4+fZGGVg1RNgEoWZYljvq7l619e09VspmSRmcT1T
-	nrDhq5MusHGGmAT4RhlLySZDXFZrp8knAx0itqpMunJqdCTRnzxDbcBVgo2GV+bAKg07Wc832UO
-	YhZW7ZCO8eQqvezsrQt1y7O+K9PNQAskMOv1fattWT9lELR8qAhJT6EHtjaQC3pPp1sW/gWbmiw
-	wVy/QMntwz6BaYXSzUEXTxvuompanMucfAzJLQ73HVhaEpROl53POuj5ZWh7cyIJK+NjMPjtbbE
-	kvmiwE7caX1E6mCdtq4JfS6p7nKfuY2O7y2eiv7CPm5LzSQfsx7ie5L3YptflTt3yxxMgSyRHLw
-	2j/O38iw==
-X-Received: by 2002:ac8:678f:0:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-5606a50b7c9mr125171641cf.3.1797843547443;
-        Mon, 21 Dec 2026 00:59:07 -0800 (PST)
-X-Received: by 2002:ac8:678f:0:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-5606a50b7c9mr125171301cf.3.1797843547006;
-        Mon, 21 Dec 2026 00:59:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de26sm160027666b.77.2026.12.21.00.59.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:59:06 -0800 (PST)
-Message-ID: <8843ed29-a5dc-4954-93e5-86ca96b6af42@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 09:59:00 +0100
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PxlnwppU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797843586; bh=PLZ+9T2RDa6XJrFj5/QrMjxEq79hIj2e+8foIBhMbuw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PxlnwppUSXqY2hVid1uGZd9or3qh6/K+pd+6hWR9D4bjnwJKs7oqHaJJHssXzDrE9
+	 S6ZC3Txw+6ug8lbQKaHwV5jTuJU+uDBWKSTiNkJpPgSH/zP17AY45H8hMki023SNXU
+	 qBhAOQlAWtAwWSCYiQORZM2xxqyhVGYBZT4pf8iI=
+Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id EE92E2D6; Mon, 21 Dec 2026 16:59:41 +0800
+X-QQ-mid: xmsmtpt1797843581tmyvm0k3g
+Message-ID: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJcREJkrvuUFBOlbwsvwsWGA2G+Qdh5fuY5IW19CakFzim1okYld
+	 f9Y9U9zidkghJmQzyZhDPTlugbkIgniOIKHripE+YMgwXX8+5scw7E9JE2flrjH/V1z4ZJAOGpca
+	 s8pxl2nW7NoPEdxsdb1YoxMGrwiW7wMHdaAPOeUU5pp+lrJ6IpE+Wn7QYY28Vf4YiEW4LIYAs5VU
+	 7O6gAt7PN14wiIalbMXVVvx6pXBrW6EYO/Hse8c0Ip1qhHqQdaVOfVtA3Ej0FE7HvoS15bl5690o
+	 2REx8J5NUnUasYGF+JHY3s2xwsqsmfYWVeSWBXwhBfenxZx8BO7T2S44sHFpEfipJgfy8Af7v7WS
+	 KP0TU0LiVt5n/CLdQczG2cEFm6qVyq1Vc8GCHiYh1MNoEA5Ap9n1VGTVbtat2CG37wsyaacU3gsO
+	 joM4UX7RurYLHffg4XW60chYMYKqbKRQzHR3AuAWlGPEFVKLWkHKZPZiBaQvUMLwrykRVBfpiMXP
+	 iwj9NnzrW9QaiTvxgSUvzcUkX9zJyaHLB8BXrCwWxsqsYpNP6qjld8c6cXHj+oIVS5isZuBEpa89
+	 +qtHI1kW8pNpimiXKVTxZYQkFh/tTA27/fVlHXbcbCJTldYGTwcrKVApozE/+K9919kwNvAYlsgU
+	 SJ6zRAMV39rl+nJdByF6IQtOfsY2gZm7M1WPn+6ifGc8l3Dtnd5CeJAbxZ4+/rroLv4ncjLqgNo6
+	 9jUagP4Tx4FW3m5oqBSVTLwoAmGhBD5qicfipK7ExcGiBaeaG+FBfojj9mzHRGjRuau8oge1JPtB
+	 K5FDx7pmq7hl1uz602otD+ccMrxvErAVkSNBJYvYH6LXmHPY4if4RV2Eph8P6vkChmJXrJn8D6rr
+	 YatNaPkK6ftYuCTvxhgOtLh9JXASGcNYrCHwQZk/++dqGKBzffw+r89TPTKYjdUxT4TJhWem6unc
+	 9KTgVFKqZawHwkBKPs+lxHt1foWtmXNL1yXhL7rDS53jfKS34957wG+UjFjVIOhn7oncEOmMW+KF
+	 8Pvgi2pp7/IXBTxrgAPDAlUcySu4aa8QSY5Z+mLjENJUdstxXNCpC6prSdujKgzhiUjnsVRg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Yunzhi Ke <1578597627@qq.com>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Stefano Salsano <stefano.salsano@uniroma2.it>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	bpf@vger.kernel.org
+Subject: [PATCH net v2 1/3] seg6: reject malformed SRH during decapsulation
+Date: Mon, 21 Dec 2026 16:59:37 +0800
+X-OQ-MSGID: <20261221085938.1055-1-1578597627@qq.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
+References: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,98 +102,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v16 54/70] arm64: dts: qcom: msm8996-oneplus3t: use the
- MSM8996 Pro SoC description
-To: dmitry.baryshkov@oss.qualcomm.com,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar
- <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Oleksij Rempel <o.rempel@pengutronix.de>,
-        Jon Hunter <jonathanh@nvidia.com>,
-        Romain Gantois <romain.gantois@bootlin.com>,
-        Robert Marko <robimarko@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-        Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
-        Yassine Oudjana <y.oudjana@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        mfd@lists.linux.dev, linux-clk@vger.kernel.org,
-        Krzysztof Kozlowski <krzk@kernel.org>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-54-34de6f321794@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261219-cpr3-gfx-v16-54-34de6f321794@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX5IYUid7UXybd
- AP0tGpRlfklTavONnLNHhjIBSEkUTVTUe6H8Mae1ZvFbXdzhianW1jGcJ136r4EAlC9+kPyTeZ9
- eArW4+mn7YSBWKRByp+OQCYhwUqGxAI=
-X-Authority-Analysis: v=2.4 cv=a6qlZkSF c=1 sm=1 tr=0 ts=6b28ea5c cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=9vQWrh8b_uGCweR4CpEA:9 a=QEXdDO2ut3YA:10
- a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-GUID: 8ng4go8MaCkEYBGjjZi-KabH7PLGdYio
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX83X3opeTgtZp
- kyggapgvGhGU3/JR1aoUgkKxWmCIOf6h5lnbAoB8q0WqzmiScVFs2DfWPfsd+mGgmj0MipZ+qPl
- P0MR3VsOduyv985+lkZo/mguM61TigVWcl14oi8i2bDkCFIii52qfA4wqTMp5Wi0QNRle+QnSdy
- 63NXcrkHUIUp5V2VQsUeVOEG0B3dsiMdfYH5AOBmzlff2SWqpPHYaT8wTo3J8iakcCg7xX7WZdD
- 6pBqG2/phSavHUWJmpHjz0Fq78BJY02DlbOf6pCOR6+xfgoFNNCRKmJo6+hmcOaJzHIRrwGyIYH
- 95qU385mfTOdFZOGYHYquJf76waowcw72QP820mmLTFz7ME5J9FEiO3Ed8Z/cP2AQR6tba9KY+I
- aEJZ5eLKCYVKyyNyAa1cuvjcpYu0r0ryAHNkKJEjyzvsFntwCFKnCu7yETZ3GrG663UDzwcIPvs
- bZH92HtaXonZehA3kdg==
-X-Proofpoint-ORIG-GUID: 8ng4go8MaCkEYBGjjZi-KabH7PLGdYio
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210024
+Content-Transfer-Encoding: 8bit
 
-On 12/19/26 12:12 AM, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The OnePlus 3T has an MSM8996 Pro (MSM8996SG), but both OnePlus boards
-> include msm8996.dtsi through the common file. On the SG SoC IDs
-> qcom-cpufreq-nvmem puts the speed bin in bits 4-6 of the supported
-> hardware mask, and no MSM8996 cluster OPP has those bits set, so the 3T
-> ends up with no CPU OPPs at all. The non-Pro CBF, GPU and CPR tables
-> are wrong for that silicon as well.
-> 
-> Include the SoC dtsi from the board files, as the Xiaomi boards do, and
-> have the 3T use msm8996pro.dtsi with the matching compatible. The
-> OnePlus 3 output is unchanged.
-> 
-> Fixes: 5a134c940cd3 ("arm64: dts: qcom: msm8996: add support for oneplus3(t)")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
+seg6_get_srh() returns NULL both when the packet carries no Routing Header
+and when a Routing Header is present but cannot be parsed or validated
+(truncated SRH, seg6_validate_srh() failure, ...).
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+decap_and_validate() treats NULL as "no SRH" and continues with the
+decapsulation, so a malformed SRH with Segments Left > Last Entry+1 is
+decapsulated instead of being dropped, bypassing both the Segments Left
+check and the HMAC validation required by seg6_require_hmac.
 
-Konrad
+Return an error pointer from seg6_get_srh() when a Routing Header was
+found but is invalid, while keeping NULL for:
+
+  - -ENOENT: no Routing Header at all;
+  - a Routing Header whose type is not 4 and whose Segments Left is 0:
+    RFC 8200 section 4.4 requires such an unrecognized Routing Type to be
+    ignored, so it is treated exactly like "no SRH".
+
+A non-type-4 Routing Header with a non-zero Segments Left, a truncated
+SRH and any seg6_validate_srh() failure return ERR_PTR(-EINVAL). Other
+negative ipv6_find_hdr() errors (for example -EBADMSG on a malformed
+extension header chain) are propagated as ERR_PTR(ret).
+
+Update the callers (decap_and_validate, get_and_validate_srh,
+end_flv8986_core, seg6_icmp_srh and the BPF LWT seg6 helper in
+net/core/filter.c) to drop or ignore error pointers. seg6_icmp_srh()
+still ignores a non-type-4 Routing Header because it treats an error
+pointer as "no valid SRH", preserving the previous behaviour.
+
+This fix was developed with AI assistance (DeepSeek
+deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
+reproducer and the initial patch, and the human submitter reviewed,
+built it and ran the A/B/C/D/E/F reproducer plus the SRv6 selftests on
+v7.4-rc7.  Reproducing the issue does not require any kernel modification.
+
+Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
+Signed-off-by: Yunzhi Ke <1578597627@qq.com>
+---
+ net/core/filter.c     |  2 ++
+ net/ipv6/seg6.c       | 21 +++++++++++++++------
+ net/ipv6/seg6_local.c |  8 +++++++-
+ 3 files changed, 24 insertions(+), 7 deletions(-)
+
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4e1e1b710..9d122366f 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -7128,6 +7128,8 @@ static void bpf_update_srh_state(struct sk_buff *skb)
+ 
+ 	/* Behind a decapsulation this is a header that nobody has looked at */
+ 	srh_state->srh = seg6_get_srh(skb, 0);
++	if (IS_ERR(srh_state->srh))
++		srh_state->srh = NULL;
+ 	if (srh_state->srh) {
+ 		srh_state->hdrlen = srh_state->srh->hdrlen << 3;
+ 		srh_state->valid = true;
+diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
+index 8c2b156c2..dd45a333f 100644
+--- a/net/ipv6/seg6.c
++++ b/net/ipv6/seg6.c
+@@ -79,28 +79,37 @@ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
+ struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags)
+ {
+ 	struct ipv6_sr_hdr *srh;
+-	int len, srhoff = 0;
++	int len, ret, srhoff = 0;
+ 
+-	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags) < 0)
++	ret = ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags);
++	if (ret == -ENOENT)
+ 		return NULL;
++	if (ret < 0)
++		return ERR_PTR(ret);
+ 
+ 	if (!pskb_may_pull(skb, srhoff + sizeof(*srh)))
+-		return NULL;
++		return ERR_PTR(-EINVAL);
+ 
+ 	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
+ 
+ 	len = (srh->hdrlen + 1) << 3;
+ 
+ 	if (!pskb_may_pull(skb, srhoff + len))
+-		return NULL;
++		return ERR_PTR(-EINVAL);
+ 
+ 	/* note that pskb_may_pull may change pointers in header;
+ 	 * for this reason it is necessary to reload them when needed.
+ 	 */
+ 	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
+ 
++	/* An unrecognized Routing Type with SL == 0 must be ignored
++	 * (RFC 8200 section 4.4); a non-zero SL is an error.
++	 */
++	if (srh->type != IPV6_SRCRT_TYPE_4)
++		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
++
+ 	if (!seg6_validate_srh(srh, len, true))
+-		return NULL;
++		return ERR_PTR(-EINVAL);
+ 
+ 	return srh;
+ }
+@@ -121,7 +130,7 @@ void seg6_icmp_srh(struct sk_buff *skb, struct inet6_skb_parm *opt)
+ 	skb_reset_network_header(skb);
+ 
+ 	srh = seg6_get_srh(skb, 0);
+-	if (!srh)
++	if (IS_ERR_OR_NULL(srh))
+ 		goto out;
+ 
+ 	if (srh->type != IPV6_SRCRT_TYPE_4)
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index 27157a445..b76e98eff 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -232,7 +232,7 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
+ 	struct ipv6_sr_hdr *srh;
+ 
+ 	srh = seg6_get_srh(skb, IP6_FH_F_SKIP_RH);
+-	if (!srh)
++	if (IS_ERR_OR_NULL(srh))
+ 		return NULL;
+ 
+ 	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
+@@ -256,6 +256,8 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+ 	unsigned int off = 0;
+ 
+ 	srh = seg6_get_srh(skb, 0);
++	if (IS_ERR(srh))
++		return false;
+ 	if (srh && srh->segments_left > 0)
+ 		return false;
+ 
+@@ -859,6 +861,10 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	int srhoff;
+ 
+ 	srh = seg6_get_srh(skb, 0);
++	if (IS_ERR(srh)) {
++		err = PTR_ERR(srh);
++		goto drop;
++	}
+ 	srhoff = srh ? ((unsigned char *)srh - skb->data) : 0;
+ 	pinfo = seg6_get_srh_pktinfo(srh);
+ #ifdef CONFIG_IPV6_SEG6_HMAC
+
