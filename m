@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874735;
-	b=hwkZtG8B1ZH4SVu4O78O+8UmZAyGxM1ynK0yM1k5LUX5rqkOccGFeeJ1TSeSD+B9ewNo
-	 a4xc6G0NNlj+EO3IKhTb0AvbLK6UpAuCYZnskwrktWzB8ds7R1bFEr2htTlnOQqG16a2z
-	 wiEo2DF6TQTLMwtLzYSOYY41+QwMu4gdj8P2kVo6uA7Iqn+iJSq9nzPgIToKeaI7il+eZ
-	 zRk+mtYHKWrCw921UI4TxFghA2oczxbQ3KPdU2wqjyGvVaFBevGJ5VW+Hq0GCFHiNrIQj
-	 uD1K+9SuxsxlG1QMYmbvjOqX4Am0Twidb2KDnuLvqhmofaWdIVjGIFXqBFDBBTeYDuA==
+	t=1797874732;
+	b=EtjUA2pJ41TyPSfSrHIX514U0YqkW2cRemoJGnFPv9StEUIvZF5x2lPXXdcBj3WTBd5H
+	 euPd+qdjx7pB15DCMdTiN5cmNS2dxX+bmrt9zYZbNGGJbof+liUSAD10rP8L7X9NOGPdO
+	 dFc7iIR+BvZJ3wKpm3wq+X86jpj2SDqu4PgDjqCVWufAdXnAUgxJ7AhCDJeT7JcNYWGiY
+	 tlRIiYE6boqzSnR/xvJ74oNdn1YS8lpecugTk6k48v/7ZReheDwPpj+c/ccHMwLvicwCW
+	 bGoZ3q92z56G/XOzNiIwVj7M9oOgaMvQ80xWo9nQ189mG4BMI+w/+6/LrV/gHCF7vAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=e1OUPnh+d/5vQDnCmS/T7xr/3plaGCU1P+KMIg4GEj8=;
-	b=yABCEwuE7U1tieze8es7/OFOnOAmSHcZm1NjJAUPjD/9nSmR5SSpp009R2AMsJyxqeN1
-	 MoP5lkt3dHWyb5rQJ50/es/nkr5GiWfVcyzQT1ajj6rpJsZN0gRg8HT0fHKAdmrGbayby
-	 U8WjR/OO05pdyjIAIWWSZW3LKIxOmE05cakt3qN+fzz+G40jfze5tCPhfPrLnoIFuY4BM
-	 cw+lORoU0c0zuHynkY2T2/TwcAkUn2F+y+2DRRfMd2nI4jAguoIqT4d/Us5MzJQqWqpNW
-	 +vPp5s2JyuJ4gKuKX6kqlmhDIbEP1tQBYL4YW51peUluyZjng2EZtODHB+fRR/ERQPw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=CkRBJFjybMd2JF9/OaBzUuPX3Uwv+IrQQqGGFQq/voY=;
+	b=vEkoElLiXbWVZKg22PxlWKIxlK4gq4uMxZZqVJzGefWb6TjJhZiC20s1wH9rnQOzDrYQ
+	 +3U/GkBpYwpZwNMEsEEd+dOuvxDjs7VrZ7gBBxcgjIv+EZ5XsW65JCnqBgQWOiZNV7xO1
+	 RtW41qJDDaWT+xvKXYR7stFfunscfolpUmWjXHCC0/VLUnHR8gAbd6qksrSIbr8UZNQ9r
+	 oz+pP47P/cdId1qpSscDresBpYyx7UWo8S5L13hhfTGs2KTSbqXKX0kT+0aR4+zV5SbgM
+	 J4A6Tr6fsifY7II9VaPMzKfq+PaMasnJsYQZYN9lp59UfTtTAaHlPWjmNLPDy0ENXWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeiBQsGc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4WDByaa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2619C6072040;
-	Mon, 21 Dec 2026 17:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664FC6142AD0;
+	Mon, 21 Dec 2026 17:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeiBQsGc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5357E1F000E7;
-	Mon, 21 Dec 2026 17:38:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4WDByaa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1951F000DC;
+	Mon, 21 Dec 2026 17:38:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874735;
-	bh=e1OUPnh+d/5vQDnCmS/T7xr/3plaGCU1P+KMIg4GEj8=;
+	s=k20260515; t=1797874731;
+	bh=CkRBJFjybMd2JF9/OaBzUuPX3Uwv+IrQQqGGFQq/voY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QeiBQsGcl3E86T5Z1fBOds5rFicSK7dH34D4wKiDGqxowUM18nNds8O9RNjrvbaWj
-	 eQ9po/AT5PQonPRN7hdmUT2soLxUoQRZvBRMT2DU2nOzlDBvoBI3BFLU+hg1DtnsRn
-	 L21+ouONjju2cZOhanHaJmfGk4fJZvQ82iFzGeiU08pOme0sTs/cKcSxqacGcSadEy
-	 RRGrFjtp9lXBQ+NmP8G9LZ9SGCRsAWTssKk1Z42D4inTEIXHafFzAW5nyDSiYEEegp
-	 t/xulXAiUltU2zeST4X9RD+31oHcVi0ahTbtvF0r6iAlaZFbDK2YrWSrUFYoUZ/GLp
-	 b1f3aRXzeMgWA==
+	b=Z4WDByaapKqGEwzotD3faCemmZHKYFkjcn9WsLueOk0W/7jzPsfD/+EYxZqenbd8z
+	 ihyOTpYsKM9broQp7JZv3Tp/cTJMC3rj7Wdy4a1WUFjfjkatzuAxHeKtTwA+dErnCJ
+	 XoYs61JiEwF1MCY/x56ZD3tHeiXNXqMwGXoyCjHmqjjNFrIusH8y8+bBHdIhz+5N30
+	 LlD2q/66j44ncWq1ZnDXLiKQG4H/dqyES3nmJfQRU7SFOR/vTXwm11X/XURxihDGsp
+	 qEXlPMoNhGURjW+g1+2ZMpqQbdjx924rGYYtnBE87h27YCoGqYJPsL4V8Ud7oh4a3p
+	 HfawiCrbArMAw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: zero newly allocated clusters when the request is smaller than the frame
-Date: Mon, 21 Dec 2026 12:02:26 -0500
-Message-ID: <20261221171316.1184659-831-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] libbpf: Fix debian kernel version information parsing
+Date: Mon, 21 Dec 2026 12:02:24 -0500
+Message-ID: <20261221171316.1184659-829-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,210 +68,377 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+From: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 
-[ Upstream commit 4ef75fe998262d129d623289f0b2992654caa575 ]
+[ Upstream commit 7bf591f26545f5776a4e42d08c06fd94469766dd ]
 
-For compressed attributes, allocation is rounded up to a whole
-compression frame, so a request covering only part of a frame still
-allocates clst_per_frame clusters. The clusters outside the requested
-range are then allocated but never written by the caller.
+Currently get_debian_kernel_version() expects the version to be in the
+form of x.y.z but the Debian kernels uploaded to experimental are not
+always LTS kernels. Like the current Debian kernel in experimental
+is 7.2~rc7-1~exp1 and uname -v reported "Debian 7.2~rc7-1~exp1".
 
-Until now 'zero' was set only when allocation had to start before the
-requested VCN. When it started at vcn0 but extended past the end of
-the request, the tail clusters were left holding whatever was
-previously on disk.
-
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Signed-off-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20260831134537.1227914-1-sudipm.mukherjee@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: fs/ntfs3: zero newly allocated clusters when the request is
-smaller than the frame
+The Debian version parser in this 7.3.6 tree rejects two-component
+kernel strings, so libbpf reports version 0 and refuses to load BPF
+objects that use `LINUX_KERNEL_VERSION`. The fix is small, matches this
+tree exactly, and should be backported.
 
-**Short version:** In v7.0 the iomap conversion stopped zeroing part of
-each newly allocated compression frame. This tree (v7.3.6) has that
-regression. Writing a few clusters into a hole of a Windows-created
-sparse file can leave the rest of the 16-cluster frame mapped to
-whatever was on disk before. Reading it back then returns old disk data,
-possibly from deleted files, where zeros belong. The fix is a one-line
-condition that brings back the pre-7.0 behaviour, and it applies cleanly
-here.
+## Phase 1: Commit message forensics
 
-### Phase 1: Commit message
-- **1.1** Subsystem `fs/ntfs3`. Verb "zero". Claimed intent: zero the
-  clusters at the end of a frame that get allocated but are never
-  written.
-- **1.2** Tags: only `Signed-off-by: Konstantin Komarov` (ntfs3
-  maintainer). No Reported-by, Link, Reviewed-by, Fixes or Cc: stable.
-- **1.3** Compressed and frame-based sparse attributes allocate whole
-  frames. Before this fix, `zero` was set only when the allocation
-  started before `vcn0`. When it started at `vcn0` but ran past the end
-  of the request, the tail clusters kept "whatever was previously on
-  disk".
-- **1.4** The message describes the bug plainly: allocated clusters are
-  exposed without being initialized.
+**Step 1.1.** Record: [libbpf] [Fix] [Debian kernel version parsing].
+The subject is a userspace libbpf bug fix, not a new feature.
 
-Record: an ntfs3 bug fix for stale disk contents showing up in newly
-allocated file clusters.
+**Step 1.2.** Tags present:
+- `Signed-off-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>` (author;
+  Debian libbpf maintainer)
+- `Signed-off-by: Andrii Nakryiko <andrii@kernel.org>` (libbpf
+  maintainer, applied the patch)
+- `Link: https://lore.kernel.org/bpf/20260831134537.1227914-1-
+  sudipm.mukherjee@gmail.com`
 
-### Phase 2: Diff
-- **2.1** `fs/ntfs3/attrib.c`, 1 line changed in
-  `attr_data_get_block_locked()`. A single-file surgical fix.
-- **2.2** Before: `if (vcn != vcn0) zero = true;`. After: `if (vcn !=
-  vcn0 || clen < to_alloc) zero = true;`. With `zero` set,
-  `attr_allocate_clusters()` gets `ALLOCATE_ZERO` instead of
-  `ALLOCATE_ONE_FR` and runs `blkdev_issue_zeroout()` over everything it
-  allocated (attrib.c:215-223).
-- **2.3** Category: uninitialized data reaching file contents
-  (information leak plus wrong data).
-- **2.4** Obviously correct. `clen` and `to_alloc` are locals already in
-  scope. The only cost is extra zeroing I/O when a write covers part of
-  a frame.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+or `Cc: stable`. That absence is expected for this review and is not a
+reason to reject the patch. Upstream commit is `7bf591f26545` on bpf-
+next (full hash `7bf591f26545f5776a4e42d08c06fd94469766dd`), applied
+2026-09-02. It is not in this tree.
 
-Record: a minimal, obviously correct condition fix with low regression
-risk.
+**Step 1.3.** Record: `get_debian_kernel_version()` only accepts
+`x.y.z`. Debian experimental kernels are not always LTS; `uname -v` for
+`7.2~rc7-1~exp1` is `Debian 7.2~rc7-1~exp1`. The message does not
+include a stack trace or a kernel oops. No version range is named.
 
-### Phase 3: Git history
-- **3.1** Blame: the frame logic comes from c380b52f6c570 (v6.2-rc1),
-  which set `zero = true;` unconditionally. Commit 099ef9ab9203d
-  ("fs/ntfs3: implement iomap-based file operations", v7.0-rc1) changed
-  that to `if (vcn != vcn0) zero = true;`. That change is the
-  regression.
-- **3.2** No Fixes: tag, but 099ef9ab9203d is plainly the cause, and
-  `git merge-base --is-ancestor` confirms it is in this tree.
-- **3.3** Upstream this is 4ef75fe998262 (v7.4-rc1). The commits around
-  it (de426c6554739, c9d3f5031aa91, ea25564bf0574, ec67e8d61eb40) are
-  separate changes, not prerequisites. The partial-allocation fix
-  ec67e8d61eb40 is already here as c16a49677579c.
-- **3.4** The author is the ntfs3 maintainer and wrote the original
-  code.
-- **3.5** No dependencies. `git apply --check` succeeds (hunk at offset
-  -11).
+**Step 1.4.** Record: This is an explicit bug fix, not a cleanup
+disguised as one. The verb is "Fix" and the body describes a failed
+parse.
 
-Record: a regression from v7.0 that exists in this tree; the fix stands
-alone.
+## Phase 2: Diff analysis
 
-### Phase 4: Mailing list
-`b4 dig -c 4ef75fe998262` failed with lore server errors. A direct lore
-query returned 403. The review thread, the reviewers, and any stable
-discussion are all **unverified**.
+**Step 2.1.** Record: One file, `tools/lib/bpf/libbpf_probes.c`,
+function `get_debian_kernel_version()`. About +7/−4. Single-file
+surgical change. The blob in this tree is `e40819465ddc7`, the same
+index the patch was written against.
 
-### Phase 5: Code semantics
-- **5.1** Function changed: `attr_data_get_block_locked()`.
-- **5.2** Callers with `new != NULL`:
-  - `ntfs_iomap_begin()` (inode.c:985) always passes `zero=false`. It is
-    used by buffered writes, direct-I/O writes and writeback.
-  - fallocate (file.c:673), mmap (file.c:433) and
-    `ni_allocate_da_blocks_locked` (frecord.c:3360) pass `zero=true`, so
-    they are not affected.
-  - `ni_decompress_file` (frecord.c:2065) passes `false` but writes
-    whole frames itself.
-- **5.3** It allocates through `attr_allocate_clusters()`.
-- **5.4** Reachability:
-  - Frame logic runs when `attr_b->nres.c_unit != 0`. ntfs3 creates its
-    own sparse files with `c_unit=0` (frecord.c:1769). Windows-created
-    sparse files can have 16-cluster frames, and `mi_enum_attr`
-    (record.c:370) only rejects `c_unit` on non-sparse, non-compressed
-    attributes, so those files load and use the iomap `ntfs_aops`.
-  - For `c_unit` files, delayed allocation is forced off (`da = false`),
-    so a `write()` into a hole allocates during `iomap_begin`.
-  - On read, `ntfs_iomap_begin` reports a mapped cluster below `i_valid`
-    as `IOMAP_MAPPED`. The never-written tail clusters are then read
-    straight from disk, with their old contents.
-  - Any user with write access to such a file can trigger this.
-- **5.5** The head-of-frame case already set `zero`; only the tail case
-  was missed.
+**Step 2.2.** Before: `patch` is uninitialized; `sscanf(...,
+"%u.%u.%u")` must return 3 or the function returns 0. After: `patch` is
+initialized to 0; a three-component match still returns
+`KERNEL_VERSION(major, minor, patch)`; otherwise a two-component match
+returns `KERNEL_VERSION(major, minor, 0)`; anything else returns 0. Only
+the Debian-version parse path changes. `get_kernel_version()` is
+untouched.
 
-### Phase 6: This tree
-- **6.1** v7.3.6 has 099ef9ab9203d and the buggy line at attrib.c:1156.
-- **6.2** Applies cleanly.
-- **6.3** No other fix for this is present.
+**Step 2.3.** Record: Logic/correctness bug. On the string from Debian
+bug #1144636, `#1 SMP PREEMPT_DYNAMIC Debian 7.2~rc7-1~exp1
+(2026-08-11)`, the old `sscanf` stops at `~` and returns 2, so the
+function returns 0. `uname -r` is `7.2-amd64`, so the fallback
+`sscanf(info.release, "%u.%u.%u")` also fails and `get_kernel_version()`
+returns 0. The new code returns `KERNEL_VERSION(7, 2, 0)` (`0x70200`).
+That matches `LINUX_VERSION_CODE` for a 7.2-rc kernel, where `SUBLEVEL`
+is 0. The three-component path is unchanged: `Debian 4.19.260-1` still
+yields `KERNEL_VERSION(4, 19, 260)`, and `Debian 7.3.6-1` still yields
+`KERNEL_VERSION(7, 3, 6)`.
 
-### Phase 7: Subsystem
-ntfs3 is a filesystem, so IMPORTANT criticality. It is actively
-developed, with many recent fixes after the iomap conversion.
+**Step 2.4.** Record: Obviously correct and minimal. The `x.y.z` path
+returns before the new `x.y` path. Regression risk is low: a two-
+component Debian string is a pre-release (`X.Y~rc…`), whose patch level
+is 0. A stable Debian point release such as `7.3.6-1` still takes the
+three-component path.
 
-### Phase 8: Impact and risk
-- **8.1** Affects ntfs3 users writing to sparse files that use
-  16-cluster frames, typically files created on Windows.
-- **8.2** Triggered by an ordinary write into a hole that starts on a
-  frame boundary and covers less than a whole frame. No privileges are
-  needed beyond write access to the file.
-- **8.3** Holes read back as old disk data instead of zeros. That is
-  both corruption of file contents and a cross-file information leak.
-  Severity HIGH.
-- **8.4** High benefit, very low risk. The fix brings back the
-  `ALLOCATE_ZERO` behaviour that this path had from v6.2 through v6.19.
+## Phase 3: Git history
 
-### Phase 9: Synthesis
-- **For:** it fixes a v7.0 regression present in this tree; the failure
-  is a real leak of disk contents into files; it is one line from the
-  maintainer; it applies cleanly; and it restores long-standing
-  behaviour.
-- **Against:** no reporter, and the review thread could not be checked.
-- **Stable rules:**
+**Step 3.1.** Record: `git blame` shows the whole Debian parser, lines
+53–101, coming from `d1d7730ff8756` ("libbpf: Correctly set the kernel
+code version in Debian kernel.", Hao Xiang, 2023-02-06). `git merge-base
+--is-ancestor d1d7730ff8756 HEAD` succeeds. That commit is in this tree.
+It first appeared in the 6.3 cycle.
 
-| Rule | Result |
-|---|---|
-| Obviously correct | PASS |
-| Fixes a real bug | PASS (stale data exposed) |
-| Important issue | PASS (info leak and data corruption) |
-| Small | PASS (1 line) |
-| No new feature | PASS |
-| Applies to this tree | PASS |
+**Step 3.2.** No `Fixes:` tag in the commit message. The introducing
+commit is `d1d7730ff8756`, and it is in this tree. That commit exists
+because Debian `utsname.release` is `X.Y.0-abi` while
+`LINUX_VERSION_CODE` is the version embedded in `utsname.version`. On
+old kernels a mismatch made kprobe programs fail to load. On this tree
+the UAPI field `kern_version` is marked `/* not used */`, so that
+particular failure mode is not the one here.
 
-- No exception category applies; it qualifies as a regular bug fix.
+**Step 3.3.** Record: Recent history of `tools/lib/bpf/libbpf_probes.c`
+is feature work (arena, struct_ops, netfilter, ringbuf). Nothing else
+touches `get_debian_kernel_version()`. Standalone patch, not `patch
+X/Y`.
 
-### Verification
-- [Phase 1] Read the upstream commit 4ef75fe998262: only the author's
-  SoB, no other tags.
-- [Phase 2] Read attrib.c:991-1330 in this tree: `zero` controls
-  `ALLOCATE_ZERO`, and `ALLOCATE_ZERO` calls `blkdev_issue_zeroout`
-  (attrib.c:215).
-- [Phase 3] `git blame`: the line comes from 099ef9ab9203d
-  (v7.0-rc1~55^2~10); `git show` confirms it replaced the unconditional
-  `zero = true;`.
-- [Phase 3] `git merge-base --is-ancestor 099ef9ab9203d HEAD`: it is in
-  this tree.
-- [Phase 3] `git describe --contains 4ef75fe998262`: v7.4-rc1~36^2~25.
-  No later commit in origin/master references it.
-- [Phase 4] `b4 dig` failed on lore server errors and a direct lore
-  query got 403: **unverified**.
-- [Phase 5] `git grep attr_data_get_block`: confirmed each caller's
-  `zero` argument. `ntfs_iomap_begin` sets `zero=false` (inode.c:956,
-  985).
-- [Phase 5] frecord.c:1769 and record.c:370: confirmed that sparse
-  attributes with non-zero `c_unit` are accepted, and that ntfs3's own
-  new sparse files use `c_unit=0`.
-- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` of the
-  upstream patch succeeded.
-- **Unverified:** that Windows typically creates sparse files with
-  `c_unit=4` (only the code comment says so). The patched file was not
-  compiled; the change only uses locals already in scope.
+**Step 3.4.** Record: Sudip Mukherjee has no other commits under
+`tools/lib/bpf/` in this tree. He maintains Debian's libbpf package and
+wrote this after a Debian bug. Andrii Nakryiko, the libbpf maintainer,
+applied it.
+
+**Step 3.5.** Record: No prerequisite commits. The patch uses only
+`sscanf`, `strstr`, and `KERNEL_VERSION`, all already present. It
+applies on its own.
+
+## Phase 4: Mailing list and external reports
+
+**Step 4.1.** Record: `b4 dig -c 7bf591f26545` found one revision only:
+https://patch.msgid.link/20260831134537.1227914-1-
+sudipm.mukherjee@gmail.com
+(v1, 2026-08-31, Sudip Mukherjee). The applied diff matches v1. Patchew
+shows a bpf CI bot suggesting `Fixes: d1d7730ff875`; no human NAK and no
+request for code changes. No reviewer added `Cc: stable`. Applied to
+bpf-next, not the bpf fixes tree:
+https://lkml.indiana.edu/2609.0/06065.html
+
+**Step 4.2.** Record: To/Cc includes Andrii Nakryiko, Alexei
+Starovoitov, Daniel Borkmann, Martin KaFai Lau, Song Liu, Yonghong Song,
+Jiri Olsa, Eduard Zingerman, and `bpf@vger.kernel.org`. The subsystem
+maintainers were on the submission. Andrii applied it.
+
+**Step 4.3.** Record: Debian bug #1144636, severity normal, filed
+2026-08-17 by richardn against `libbpf1` 1.7.0-1. Running kernel:
+`linux-image-7.2-amd64` from experimental.
+
+- `uname -v`: `#1 SMP PREEMPT_DYNAMIC Debian 7.2~rc7-1~exp1
+  (2026-08-11)`
+- `uname -r`: `7.2-amd64`
+
+Both parsers require three numbers, so both fail. Trace from the report:
+
+```
+bpftune: libbpf: extern (kcfg) 'LINUX_KERNEL_VERSION': failed to get
+kernel version
+bpftune: libbpf: failed to load BPF skeleton 'tcp_buffer_tuner_bpf':
+-EINVAL
+```
+
+The same failure was seen earlier with `Debian 7.1~rc2-1~exp1` /
+`7.1-amd64`. Closed in Debian libbpf 1.8.0-1~exp1 on 2026-11-07. One
+reporter; concrete and reproduced. Not a syzbot report.
+
+**Step 4.4.** Record: Single patch, not part of a series. No dependency
+patches.
+
+**Step 4.5.** Record: A lore search of the stable list for this subject
+did not find a nomination or a rejection thread. Results were unrelated
+stable-review announcements.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: Modified function is static
+`get_debian_kernel_version()`. Its only caller, `get_kernel_version()`,
+is unchanged.
+
+**Step 5.2.** Callers of `get_kernel_version()` in this tree:
+- `bpf_object__new()` (`tools/lib/bpf/libbpf.c:1570`) stores
+  `obj->kern_version`, later passed into `bpf_prog_load`. On this kernel
+  that attribute is ignored (`include/uapi/linux/bpf.h`: `kern_version`
+  is `/* not used */`). `kernel/bpf` does not read it.
+- `bpf_object__resolve_externs()` (`libbpf.c:8960`) fills the
+  `LINUX_KERNEL_VERSION` `__kconfig` extern. If the value is 0 it warns
+  and returns `-EINVAL`, so the whole object fails to load.
+- `probe_prog_load()` (`libbpf_probes.c:127`) sets `opts.kern_version`
+  only for `BPF_PROG_TYPE_KPROBE`. The kernel ignores that field here,
+  so feature probes are not the failure mode.
+
+In-tree BPF users of the extern include
+`tools/sched_ext/include/scx/common.bpf.h` and `compat.bpf.h`, plus BPF
+selftests. sched_ext objects that reference `LINUX_KERNEL_VERSION`
+cannot load when detection returns 0.
+
+**Step 5.3.** Callees: `strstr`, `sscanf`, `KERNEL_VERSION`. No
+allocation, locking, or I/O in the changed function.
+
+**Step 5.4.** Record: Userspace path only. Any libbpf caller that loads
+an object with `extern ... LINUX_KERNEL_VERSION __kconfig` hits it
+(bpftune, sched_ext). Not a kernel crash path. Loading BPF still needs
+`CAP_BPF` or root; the bug is a failed load, not privilege escalation.
+
+**Step 5.5.** Record: The Ubuntu helper `get_ubuntu_kernel_version()`
+still requires three components from `/proc/version_signature`. It runs
+first and is a different string format. No sibling bug in this diff.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy three-component-
+only parser is present at `tools/lib/bpf/libbpf_probes.c:63-78`. The bug
+has been in-tree since `d1d7730ff8756` (2023).
+
+**Step 6.2.** Record: Clean apply. The file blob is `e40819465ddc7`,
+identical to the patch's base index. No context drift.
+
+**Step 6.3.** Record: `git log --grep` on `tools/lib/bpf/` finds no
+other Debian version-parser fix. `7bf591f26545` is not an ancestor of
+HEAD.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `tools/lib/bpf` is userspace libbpf, shipped with
+the kernel and linked by bpftool and sched_ext. Criticality is IMPORTANT
+for BPF users, not core kernel.
+
+**Step 7.2.** Record: The file is actively developed (arena, struct_ops,
+token probing). The Debian parser itself has been stable since 2023;
+this bug is an incomplete format assumption in that old code, not a bug
+in code added after 7.3 branched.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Userspace, distro-specific. Affected when the
+running kernel's `utsname.version` contains `Debian X.Y` with no patch
+component and `utsname.release` is also not `X.Y.Z`. Confirmed for
+Debian experimental images `linux-image-7.2-amd64` (`7.2-amd64`) and
+`7.1-amd64`. Ubuntu is handled earlier via `/proc/version_signature`.
+Debian stable/backports point releases such as `Debian 7.3.6-1` already
+parse correctly and are not the broken case.
+
+**Step 8.2.** Record: Trigger is every BPF object load that needs
+`LINUX_KERNEL_VERSION`, on those Debian kernels. Not timing-dependent.
+An unprivileged user cannot crash the kernel with it; a user who can
+load BPF sees the load fail.
+
+**Step 8.3.** Record: Failure mode is userspace `-EINVAL` while
+resolving the extern, so BPF applications do not load (bpftune tuners,
+sched_ext schedulers that reference the symbol). The kernel does not
+oops. Severity is HIGH for those users (hard functional failure) and
+MEDIUM against the stable bar (not a panic, corruption, or security
+bug).
+
+**Step 8.4.** Record: Benefit is high for that Debian kernel format and
+zero for everyone else. Risk is very low (a few lines, old path
+preserved, patch context identical). Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**For backporting**
+- Confirmed user bug: both version strings fail to parse,
+  `get_kernel_version()` returns 0, and libbpf aborts the load with
+  `-EINVAL`.
+- The parser and the failing extern path both exist in 7.3.6.
+- The fix returns `KERNEL_VERSION(major, minor, 0)`, which is the real
+  `LINUX_VERSION_CODE` for these `X.Y~rc` kernels.
+- `x.y.z` Debian strings, including a 7.3.6-style string, keep the old
+  result.
+- The patch applies with no dependencies. The libbpf maintainer applied
+  the submitted v1.
+
+**Against**
+- Userspace only. This kernel does not consult `kern_version`.
+- Debian marked the bug severity normal. Only two-component Debian
+  versions are affected; a packaged 7.3.6 kernel whose version string is
+  `Debian 7.3.6-1` already works.
+- It landed in bpf-next rather than the bpf fixes tree, and nobody
+  nominated it for stable on the list.
+- Debian already shipped the same fix in standalone libbpf 1.8.0.
+  Backporting still matters for the copy inside this kernel tree
+  (bpftool, sched_ext, anything built from `tools/lib/bpf`).
+
+**Stable checklist**
+1. Obviously correct and tested? PASS. The parse logic matches the
+   reported strings; a local `sscanf` check reproduced old=0,
+   new=`0x70200`, and unchanged results for `4.19.260` and `7.3.6`.
+   Maintainer applied v1 unchanged. No formal `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Debian #1144636, bpftune
+   load failure.
+3. Important? PASS, as an "oh, that's not good" functional failure: BPF
+   objects that use a standard libbpf kconfig extern fail to load. Not a
+   crash, corruption, or security issue.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Blob `e40819465ddc7` matches.
+
+**Exception category:** none. This is a plain bug fix, not a device ID,
+quirk, DT update, build fix, or documentation fix.
+
+The 7.3.6 tree contains the broken parser. On Debian kernels such as
+`7.2-amd64`, libbpf cannot determine a kernel version and rejects BPF
+programs that depend on `LINUX_KERNEL_VERSION`. The correction is local,
+preserves existing three-component versions, and applies unchanged.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message; only two
+  `Signed-off-by` lines and one lore `Link`. No `Fixes:`, `Reported-by`,
+  or `Cc: stable`.
+- [Phase 2] Diff is `get_debian_kernel_version()` in
+  `tools/lib/bpf/libbpf_probes.c` only. Read the current function at
+  lines 63–101.
+- [Phase 2] Local `sscanf` test: `Debian 7.2~rc7-1~exp1` old=0
+  new=`0x70200`; release `7.2-amd64` fallback=0; `Debian 4.19.260-1`
+  stays `0x41404`; `Debian 7.3.6-1` stays `0x70306`.
+- [Phase 3] `git blame`: parser introduced by `d1d7730ff8756`
+  (2023-02-06). `git merge-base --is-ancestor` exit 0.
+- [Phase 3] `git show d1d7730ff8756`: Debian release `4.19.0-23-amd64`
+  vs version `4.19.269-1`; added because kprobe version checks failed on
+  old Debian kernels.
+- [Phase 3] `git log --oneline -30 -- tools/lib/bpf/libbpf_probes.c`: no
+  other Debian parser fix. No Sudip commits under `tools/lib/bpf/`.
+- [Phase 4] `b4 dig -c 7bf591f26545`: v1 only, https://patch.msgid.link/
+  20260831134537.1227914-1-sudipm.mukherjee@gmail.com
+- [Phase 4] `b4 dig -a`: single revision, 2026-08-31. `b4 dig -w`: BPF
+  maintainers and `bpf@vger.kernel.org` were recipients.
+- [Phase 4] Openwall copy of the submission matches the committed diff.
+  LKML archive: applied to bpf-next by Andrii Nakryiko. Patchew: CI bot
+  suggested a `Fixes:` tag; no NAK.
+- [Phase 4] Debian SOAP `get_bug_log` for bug 1144636: severity normal,
+  `uname -r` `7.2-amd64`, bpftune `-EINVAL` on `LINUX_KERNEL_VERSION`.
+  Closed in libbpf 1.8.0-1~exp1.
+- [Phase 4] lore stable search returned no thread about this patch.
+- [Phase 5] `git grep get_kernel_version`: callers at `libbpf.c:1570`,
+  `libbpf.c:8960`, `libbpf_probes.c:127`. `-EINVAL` on a zero version is
+  at `libbpf.c:8960-8964`.
+- [Phase 5] `include/uapi/linux/bpf.h:1616` says `kern_version` is not
+  used. No `kern_version` matches under `kernel/bpf`.
+- [Phase 5] `LINUX_KERNEL_VERSION` is used by
+  `tools/sched_ext/include/scx/common.bpf.h` and `compat.bpf.h`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. `git rev-
+  parse HEAD:tools/lib/bpf/libbpf_probes.c` = `e40819465ddc7…`, the
+  patch's index. `7bf591f26545` is not in HEAD.
+- [Phase 8] Failure mode verified from the Debian report and from
+  `bpf_object__resolve_externs()`, not inferred.
+- UNVERIFIED: No separate `Tested-by` beyond the Debian reporter's trace
+  and the maintainer applying the patch. No stable-list discussion
+  found.
 
 **YES**
 
- fs/ntfs3/attrib.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/lib/bpf/libbpf_probes.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 6ef84a290a3b1..c87b2ea605496 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1155,7 +1155,7 @@ int attr_data_get_block_locked(struct ntfs_inode *ni, CLST vcn, CLST clen,
- 		to_alloc = ((vcn0 + clen + clst_per_frame - 1) & cmask) - vcn;
- 		if (fr < clst_per_frame)
- 			fr = clst_per_frame;
--		if (vcn != vcn0)
-+		if (vcn != vcn0 || clen < to_alloc)
- 			zero = true;
+diff --git a/tools/lib/bpf/libbpf_probes.c b/tools/lib/bpf/libbpf_probes.c
+index e40819465ddc7..5acf0f84a40a1 100644
+--- a/tools/lib/bpf/libbpf_probes.c
++++ b/tools/lib/bpf/libbpf_probes.c
+@@ -62,7 +62,7 @@ static __u32 get_ubuntu_kernel_version(void)
+  */
+ static __u32 get_debian_kernel_version(struct utsname *info)
+ {
+-	__u32 major, minor, patch;
++	__u32 major, minor, patch = 0;
+ 	char *p;
  
- 		/* Check if 'vcn' and 'vcn0' in different attribute segments. */
+ 	p = strstr(info->version, "Debian ");
+@@ -71,10 +71,13 @@ static __u32 get_debian_kernel_version(struct utsname *info)
+ 		return 0;
+ 	}
+ 
+-	if (sscanf(p, "Debian %u.%u.%u", &major, &minor, &patch) != 3)
+-		return 0;
++	if (sscanf(p, "Debian %u.%u.%u", &major, &minor, &patch) == 3)
++		return KERNEL_VERSION(major, minor, patch);
+ 
+-	return KERNEL_VERSION(major, minor, patch);
++	if (sscanf(p, "Debian %u.%u", &major, &minor) == 2)
++		return KERNEL_VERSION(major, minor, patch);
++
++	return 0;
+ }
+ 
+ __u32 get_kernel_version(void)
 -- 
 2.53.0
 
