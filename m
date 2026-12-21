@@ -1,41 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818670;
-	b=H3obHDnEXVJmfGSxvTZI9k8ccBvMLBCP5z39sCOoaMOhYItt4zidQpe2SRMxmyEho2eA
-	 MrXZ8PaDh/AuJfAQYXrZasL69t6nDKNZcXoi8zyc7Z4nfYsVX/hUiY4DpSEHl6V52Eu0D
-	 4mVXEEEbw2ivuzGNe/PRBNFOhXPblVg3lMNTEJ4UbKWa+2r7oKdmgcAsbQONSh9GEkJuu
-	 EVrwN7H+WSF5uEPan7YQR7zHlCgttVoh0lB5COV1CC8Kpc2LQj6PBURz3qfvUCSXf5bcg
-	 Eq0oGlRBU8NgOI/xIl4/sH1mHAK3imudQfVsMChikFLyVqatrJYz7Su7RsrmkpJlhcw==
+	t=1797818851;
+	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
+	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
+	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
+	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
+	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818670;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nwCWYIk96ku9E6MdAhWsyNu72GoPHrGXyAvcMzqKuqE=;
-	b=MQ73a4RMGDxLEmJcKQpZk9VwO8M9MSvBkUNH7RhwNEc/H3jE6xDvxjlUL+dvEKQ2TIdo
-	 C1HLyJUasxdLsdHapzJICrESA4gXj9v7wbSv/a9QnuaDkU1o4DP9yKhO51syXRZixjIl0
-	 gHYvk1n1fBcbcX8Y89MuSiEVMqguyec2sEyXz9B6yzDyjnkS5AkMKR7p4RwlH2uaurB5f
-	 274MsC83/v5K/E8qbf7EnuMjHD8H4tdV3bpILK1awQNah1EpKn54CAldO942EK57A02ao
-	 JuVtpZqv7FBFJNZzC2cTGoAGjhYMedG+MI129dmkuieE/9gbGBskce4hJcA7VDJ4kVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
+	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
+	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
+	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
+	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
+	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49419606A31A;
-	Mon, 21 Dec 2026 02:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49419606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.171887|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0282697-0.000259195-0.971471;FP=12056994339786768207|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kSKlfEL_1797818655;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kSKlfEL_1797818655 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 10:04:19 +0800
-Message-ID: <3a973699-eacd-4562-be82-c070950e5421@motor-comm.com>
-Date: Mon, 21 Dec 2026 10:04:15 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
+	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
+	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
+	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
+	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
+	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
+	 fhRIsM188QZyQ==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
+Date: Sun, 20 Dec 2026 20:07:21 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,55 +91,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 1/6] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
-To: David Yang <mmyangfl@gmail.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- david.laight.linux@gmail.com, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
- wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
- willemb@google.com, mail@tioan.org
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
- <20261215064004.2133749-2-kyle.switch@motor-comm.com>
- <CAAXyoMMfu+z21JwE4UNW4NXfjgerjxfhpnhP5yRa1+cD37q4dQ@mail.gmail.com>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <CAAXyoMMfu+z21JwE4UNW4NXfjgerjxfhpnhP5yRa1+cD37q4dQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 
+On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+> >
+> > I think you're right about the hooks. NNP needs them because an LSM policy
+> > may rely on it, but nobody can rely on a new flag that's documented to
+> > go away with the next user namespace.
+> >
+> > I'd want two things from it:
+> >
+> > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> >   would keep reporting only NNP.
+> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+> >   and io_uring.
+> 
+> I think this latter one may almost completely defeat the purpose.
+> 
+> I thought about all this yesterday and overnight, and here's a sort of
+> philosophical answer in the form of a counterfactual scenario:
+> 
+> Suppose we we back in time (or had enormous staffing or, um, enormous
+> LLM resources) and we designed a spiritually Linux-like system from
+> scratch.  And we wanted to get the security model right, remembering
+> all the lessons from the last few decades.  I bet we would settle on
+> something where exec (or spawn) just starts a process and does nothing
+> that that a process couldn't do itself.  The evolution of a task's
 
-On 12/19/26 02:30, David Yang wrote:
-> On Tue, Dec 15, 2026 at 2:40 PM Kyle Switch <kyle.switch@motor-comm.com> wrote:
->> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
->> +{
->> +       if (major == YT9215_MAJOR || major == YT9218_MAJOR)
->> +               return &yt92xx_series_table[YT92XX_MODE_YT921X];
->> +       else
->> +               return NULL;
->> +}
-> I'd rather do
->
-> struct yt921x_info {
-> ...
->      u8 extmode;
->      u8 series;
-> ...
-> };
->
-> so you don't need to embed the lookup table in the code and eliminate
-> series_lookup().
-okay,will refactored in next version.
->
->> @@ -18,6 +18,7 @@
->>   #define  YT921X_SMI_READ                       YT921X_SMI_RW
->>
->>   #define YT921X_SWITCHID_NUM            4
->> +#define YT921X_AGEING_TIME_UNIT        5000U
-> Is AGEING_TIME_UNIT related to SWITCHID_NUM? Better to group it with
-> other constant macros.
-Okay. thank you.
+I haven't read this thread in enough detail, but felt I should point out
+that this idea flies in the face of "type enforcement" in systems like
+selinux, a well thought out and studied system where the new execution
+domain very much is dependant on what is being executed.  Exec is in
+fact the main place where auto transitions happen.
+
+Can you be a bit more precise about what you do propose as the
+credential or privilege switching mechanism?  It sounds like you are
+suggesting that new privilege only comes in a VM or a container?  So
+once init launches something, it can never change privilege again?
+
+There's a strong push right now to use large centralized network
+services to hand out credentials and resources (like user namespace
+ranges) and ban setuid (or filecap) executables entirely.  I've also
+previously submitted p9auth patches, but centralized services have
+their downsides (for instance challenge in providing separation that
+TE provides) and completely lose their advantage when they become
+large, complicated, consolidated, and frequently updated.  So I'm
+curious what you're envisioning.
+
+-serge
