@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874091;
-	b=i7VtFEC8xADfVGZnLlDk1yJQxf7TufNEAP5RhhcQ55js0+nP6r/kd3Hyxto8MOJ9q69s
-	 ngaSqpq9jcBr2RmbjmHyhul3D3pfT4S/kfMxq4llr0EmiARi6pjy+/nrm2jbyOHfMYWVN
-	 cR54efOStwgSIuDP/oxmsHxg5sKF6h7ilI1U8EHCE3X/2xYyOMeFfsz0PwjAcSDg9lUNm
-	 uSPd+8ACV668G1c2Hp6Jhz4E56ZJabCGtOoik6Dnn/Y4V5UDAvF9YVSiLW7WxGsqPvJSJ
-	 exAeZ+rDU2yg8tXTRwuHY9F55l6Y9gAf8AmtkXvzgixAFMLG1+35TPkLf62FcE6cUiQ==
+	t=1797874085;
+	b=LZRjFKty0Ignyr7IoCUvhlqMdQ5JBxONDJGiP0hLteKvL1K0o3Mw4ZvPGoBMUwM3PaK+
+	 f7QesD+G7knTMRSbUkndFCe8AvhrUwqfKPW/H868IVeKLnjnM3gVaNhatMGWXA0oC7quR
+	 +0s2nHvMUJhB8xIqgp0u7KWoezXPbSe1atq6myvx1dciTJeKYSOlnhpul38p1Kvv307RO
+	 SA3CbXPrLQb7J+m4kcgOS5xLVq6RmpAkddFWDRw9W8XnNM8HmZd5JENy5SgJnN08X9jeW
+	 cWVNlcufVtICpagylHzJt9wYuPgsA2uR93A1dCoRmOfsJ3gZvHKuSF1VaP8/XpDqm5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=j2+IWJvwMTBibr6yostd8HOawhL5s2q75koPu+L/uQ8=;
-	b=pbusDo0PK0A3+xtedXP4S9R5b/vZKcKmJ7FHtPS431DUJWMOy+01vSFIbbytiNX4YVlU
-	 LN/vsQlu+BmExJMzgOAZ+CaS+oAW2tjC6qvqYfc+7mvJEiwCkvkqJw1n7kIN8IXJsgkcw
-	 aKeJWXsz1SkeHQqZx7992AhakXFCdaWLkCBg4S7G26Y1kbFLWuzpqFeOSSbGx9udNRb2t
-	 LR/bz1P1m+WR3nkuclP8VKyqXrm61W3Gx2jo9FFAGkNndM0DReqa5CkUSKf29mONscZxg
-	 OPcu5VtQT8/CggYA+weHoQv+/jCr7dzYem3RfKRnFgeLDhRqgR1Z+ndsoM3b8YQO+vg==
+	bh=ic+f08utkK+InWJD09uQndPQakzMGibku9UXMt1jP5Y=;
+	b=J7lYC6t17JGolGDN+y0zSHKonwTCpZ6OCCbEd2aNEslQ3q1pieXovH21i4pgHUX8+lse
+	 R7FCGUdLu9rbk34D4Ne+eYY3/SRi353Rg7H/Dc0HyVTxdlYERCswON/RqkgpAeDXHIEaW
+	 TyWLp2415Hb4h67O/crTez02Cs7+O1C/ovmuqo1ydJ6O4qR7dKtSaYPvxeyPTS9b88Nc/
+	 0TypRRWqvqRIAMsEYz/pxQC43vCe9kQ16RH7IXt3I4ggx5xOHRXi/kezG7TU8KmuYpkW8
+	 MD7f/ZyqJK1/pm45cwdYx5NpYcZ00r9Sd6aTUjQpoiyDWcYiAG5DBWMphyJLw6uihgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIr2iONr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR7sOx62;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E971606C89E;
-	Mon, 21 Dec 2026 17:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0540A60E0E7E;
+	Mon, 21 Dec 2026 17:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIr2iONr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2ABF1F000DD;
-	Mon, 21 Dec 2026 17:28:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR7sOx62
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65B51F000DA;
+	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874091;
-	bh=j2+IWJvwMTBibr6yostd8HOawhL5s2q75koPu+L/uQ8=;
+	s=k20260515; t=1797874084;
+	bh=ic+f08utkK+InWJD09uQndPQakzMGibku9UXMt1jP5Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oIr2iONrup0JKrCsVx7nVL2xmm0b0ve7vAXf80pzzDplu7OVqrfJFC8ZBGmG9QxnL
-	 8NOvNl6ODVuEKQoDx5C2v1ZmyNtdN3zNZ057FJ0IcD01MMh1s/GcsH/vEx3+7UaRaU
-	 G2kNmRLFGY0MgISJu35ySmtQ02t8e8736kJ1wnqEWNGap6Cf5zxHj92bmAvou+fAnc
-	 r2vGP5onwrmA35AM8ZeRzHL9l7N/dsdXCpjAsp9ZRvfGGEXgW5KeNo7MJuBPzqKoBe
-	 mGA49fPzWSn6GjnNyF5FOAvx8Z4oUzchppu0vmsgl96SG7ZnH7k4+lL+1quEE5PmJV
-	 KadIeizRGm6gg==
+	b=RR7sOx62mPSJHWr3AOFqHAZ9pkgP6TA+dDDsJpQQJl1VnEenOWTWGUaNaAIkUe/nz
+	 Lz4n79Y+S5lXg895Mu0sLYNkV2Q3ykE3bqPSu0CuD/XciEwozDQpB6r5F2/6FQbEZv
+	 oTLdTK1CHMHCOXjmDy5zhn/rxwrsucJYs1KTHHGQkw5kvHNK3dcWezJXYm5A9lAuxX
+	 zPPToMyByjtyR5qtQBPIh4KorrzhSim+TxdfM+WR49HwvMivp7XQauFm37q/PcWs4x
+	 OsxEQmf/jjWN+4P09hLriTzysFOLtExmUzsI8iwbbg6EjcyT0i/TO9oywyAPun9OLh
+	 KBba+qP7t9Hcg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Mike Marshall <hubcap@omnibond.com>,
+	kernel test robot <lkp@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	devel@lists.orangefs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: fib_tests: use per-test return value in subtests
-Date: Mon, 21 Dec 2026 11:56:30 -0500
-Message-ID: <20261221171316.1184659-475-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] orangefs: use ssize_t instead of size_t for error codes...
+Date: Mon, 21 Dec 2026 11:56:26 -0500
+Message-ID: <20261221171316.1184659-471-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,378 +69,340 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+From: Mike Marshall <hubcap@omnibond.com>
 
-[ Upstream commit 4841fb8f557d090b37900f9179d3ff668f678b16 ]
+[ Upstream commit 57caacb0c123549fd87643753db1d932f675bf45 ]
 
-fib_tests mixes use of $ret for both per-test return value and global exit
-code. If an earlier subtest fails and a later function sets ret=0, the
-script will exit with status 0 even though [FAIL] lines were printed.
+strscpy can return size or errno.
 
-Use RET as the per-test return value, as already defined in lib.sh. The
-exit code ret will only be set in log_test().
-
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260930-self_fib_tests-v2-1-3053e649d341@kylinos.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202604071606.asPgJ8Fk-lkp@intel.com/
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# fib_tests return-value fix (mainline 4841fb8f557d) for v7.3.6:
-backport analysis
+**Backport commit `0129ac825a377` to the checked-out v7.3.6 tree.** Both
+OrangeFS debug initializers store a signed `strscpy()` result in
+`size_t` and then use a positive result as an array index. A truncation
+error therefore takes the branch that writes the newline and terminator.
+The patch corrects both sites, applies cleanly, and passed focused
+tests. The normal string builders leave enough room, so the evidence
+supports a memory-safety fix without establishing that a running system
+has suffered corruption.
 
-**Recommendation: backport, but it's borderline.** The change only
-touches a selftest script, so it carries no risk to the kernel itself,
-and it applies cleanly to v7.3.6. It fixes a real false-pass:
-`fib_tests.sh` can exit 0 even after printing `[FAIL]`. That matters for
-stable CI, which reads that exit code. Two points weigh against it. The
-reviewer, Ido Schimmel, moved it from net to net-next and had the Fixes:
-tag dropped. And it leaves one masking case in place.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** Subsystem `orangefs`, action `use`. The stated intent
+  is to use `ssize_t` for a result that can carry an error.
+- **1.2 Record:** The upstream object has five trailers, including two
+  omitted from the supplied message. In order, they are `Signed-off-by:
+  Mike Marshall <hubcap@omnibond.com>`, `Link:
+  https://patch.msgid.link/20260915163027.500798-1-hubcap@kernel.org`,
+  `Reported-by: kernel test robot <lkp@intel.com>`, `Closes:
+  https://lore.kernel.org/oe-kbuild-all/202604071606.asPgJ8Fk-
+  lkp@intel.com/`, and `Signed-off-by: Christian Brauner (Amutable)
+  <brauner@kernel.org>`. There are no `Fixes`, `Tested-by`, `Reviewed-
+  by`, `Acked-by`, or stable `Cc` trailers.
+  [Submission](https://lore.kernel.org/linux-
+  fsdevel/20260915163027.500798-1-hubcap@kernel.org/) · [Robot
+  report](https://lore.kernel.org/oe-kbuild-all/202604071606.asPgJ8Fk-
+  lkp@intel.com/)
+- **1.3 Record:** The body says `strscpy()` can return a size or an
+  errno. It gives no affected version, runtime symptom, crash trace, or
+  reproducer. The linked report identifies a static-analysis finding.
+- **1.4 Record:** The type correction is explicit. Its memory-safety
+  significance becomes clear in the diff, where the return value
+  controls two indexed writes.
 
-- **1.1 Record:** prefix `selftests: fib_tests:`, verb "use". The commit
-  stops the script's global exit code from being cleared by later
-  subtests.
-- **1.2 Record:** tags are SoB Hangbin Liu, Reviewed-by Ido Schimmel
-  (NVIDIA, author of much of this test), Link to the v2 msgid, and SoB
-  Jakub Kicinski. There is no Fixes:, Reported-by: or Cc: stable in the
-  applied version. v1 had `Fixes: 607bd2e502f5`, `Reported-by: Sashiko`
-  and a `Closes:`; all three were dropped at Ido's request.
-- **1.3 Record:** the script uses `$ret` both as the per-test value and
-  as the global exit code. If an early subtest fails and a later
-  function sets `ret=0`, the script exits 0 after printing `[FAIL]`
-  lines.
-- **1.4 Record:** this is a real fix to how the test reports results. It
-  is not a kernel bug fix.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+- **2.1 Record:** One file, `fs/orangefs/orangefs-debugfs.c`, with six
+  insertions and four deletions. Only `orangefs_kernel_debug_init()` and
+  `orangefs_client_debug_init()` change. [Kernel
+  initializer](/home/sasha/linux-cve/fs/orangefs/orangefs-debugfs.c:238)
+  · [Client initializer](/home/sasha/linux-cve/fs/orangefs/orangefs-
+  debugfs.c:337)
+- **2.2 Record:** The two edits in each initializer are parallel.
+  Changing `len` to `ssize_t` sends a negative result to the existing
+  `none\n` fallback. Guarding `pr_info()` with `len < 0` lets an empty
+  successful copy use the same fallback silently. Positive lengths still
+  get a newline and NUL.
+- **2.3 Record:** This is a signedness error with a conditional out-of-
+  bounds write. `strscpy()` returns `-E2BIG` on truncation. Conversion
+  to `size_t` makes that value positive, so the old `len > 0` check
+  accepts it for both `buffer[len]` and `buffer[len + 1]`. [API
+  contract](/home/sasha/linux-cve/include/linux/string.h:89) ·
+  [Implementation](/home/sasha/linux-cve/lib/string.c:98)
+- **2.4 Record:** With a 2,048-byte array and a copy count of 2,047, the
+  largest successful length is 2,046. Both stores then fit. The signed
+  local preserves this behavior and handles the documented error.
+  Regression risk is low. The only diagnostic change suppresses an
+  incorrect overflow message on a zero return.
 
-- **2.1 Record:** one file, `tools/testing/selftests/net/fib_tests.sh`,
-  +19/−21. Functions touched: `fib_carrier_unicast_test`,
-  `fib6_notify_test`, `fib_notify_test`, `check_rt_num`, `fib6_gc_test`
-  (5 `log_test` calls), `fib6_ra_to_static` (2 `log_test` calls) and
-  `fib6_temp_addr_renewal`. It is a surgical, test-only change.
-- **2.2 Record:**
-  - `fib_carrier_unicast_test`: the unconditional `ret=0` is removed. It
-    used to wipe out any failure from earlier subtests.
-  - The other helpers now set `RET` instead of `ret` and pass `"$RET"`
-    to `log_test`.
-  - Only `log_test()` writes `ret`, by setting it to 1 on failure.
-- **2.3 Record:** this is a logic fix, a variable-scoping mix-up that
-  hides failures in the exit status.
-- **2.4 Record:** the change is obviously correct. I applied it to a
-  copy of the v7.3.6 file and `bash -n` passed. Afterwards only `ret=0`
-  (line 7) and `ret=1` (inside `log_test`) remain, and every `log_test
-  "$RET"` comes after an assignment to `RET`.
-  - **It does not fix everything.** Sashiko found that `check_rt_num`
-    still resets `RET=0` when a check passes, so within one subtest a
-    later passing check can hide an earlier failed one. Ido called that
-    a separate, older issue and asked for a follow-up. There is none in
-    mainline yet.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+- **3.1 Record:** Blame attributes both unsigned assignments and both
+  `len > 0` checks to `30f5059dba163`, “debugfs: take better advantage
+  of strscpy.” It replaced `strlen()` and an explicit fit check. Release
+  ancestry places its first mainline release in v7.1. It is an ancestor
+  of this checkout.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  the blame-identified commit independently establishes the
+  introduction. The only subsequent file change through local `HEAD` was
+  `d410cd5303ec5`, which adjusted leading-space parsing in a different
+  function.
+- **3.3 Record:** Earlier file history includes `9e835108a9ae1`, which
+  introduced the newline and terminator assignments, and
+  `31720a2b109b3`, which supplied the static buffers. Both structures
+  are present locally. The candidate stands alone.
+- **3.4 Record:** `MAINTAINERS` lists author Mike Marshall as OrangeFS
+  maintainer. His scoped history includes the introducing change and
+  `dbd6a823057a7`, an earlier fix to kernel debug-keyword parsing.
+  [OrangeFS maintainer entry](/home/sasha/linux-cve/MAINTAINERS:20579)
+- **3.5 Record:** The patch calls no new helper and references no
+  prerequisite commit. The local file is byte-identical to its upstream
+  parent’s file, and the patch passes `git apply --check`.
 
-- **3.1 Record:** the `ret` resets come from 82e45b6fd292 (Ido, 2018),
-  44bd0394fe10 (2023), 3407df8dc2de (2024) and 2b9cceb061d6 (2026). All
-  of them are in v7.3.6.
-- **3.2 Record:** no Fixes: tag in the applied version. v1 named
-  607bd2e502f5, the original fib_tests commit.
-- **3.3 Record:** mainline order is ffa16b43078a ("move log_test to lib
-  file") → **4841fb8f557d** → d1b6b27005b4 ("Add carrier gateway test",
-  a new test that isn't needed). ffa16b43078a is **not** in this tree.
-  It only swaps the body of `log_test()` for a call into lib.sh and
-  doesn't touch any line this candidate changes.
-- **3.4 Record:** Hangbin Liu has written many net selftest patches,
-  including the prerequisite cleanup.
-- **3.5 Record:** no functional dependency. The candidate uses `RET`,
-  which v7.3.6's `lib.sh:29` already defines (`RET=0`), and v7.3.6's
-  local `log_test` already sets `ret=1` on failure. It applies on its
-  own, with a 24-line offset.
+### Phase 4 — Mailing lists
 
-## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` matched the patch by exact patch ID. It found
+  one revision, v1, posted September 15. The thread has two messages.
+  Christian Brauner’s September 25 reply records upstream acceptance.
+  Neither message contains a NAK, requested revision, stable nomination,
+  or test result. [Patch thread](https://lore.kernel.org/linux-
+  fsdevel/20260915163027.500798-1-hubcap@kernel.org/) · [Maintainer
+  reply](https://lore.kernel.org/linux-fsdevel/20260925-duldung-
+  klarzukommen-lunte-8eaf4302024f@brauner/)
+- **4.2 Record:** `b4 dig -w` and the original headers identify `linux-
+  fsdevel` as the destination, with Marshall and the kernel test robot
+  copied. The OrangeFS maintainer authored it and a listed VFS
+  maintainer accepted it. [VFS maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:10061)
+- **4.3 Record:** The linked LoongArch report and a second m68k report
+  flag both initializers. Both concern development commit
+  `30b7c30781f0`, whose unsigned `len >= 0` comparison was always true.
+  The local version uses `len > 0`. That changes the zero case, but a
+  converted negative errno still passes. Both reports came from the same
+  robot. Neither documents a runtime failure or an affected end user.
+  [LoongArch report](https://lore.kernel.org/oe-kbuild-
+  all/202604071606.asPgJ8Fk-lkp@intel.com/) · [m68k
+  report](https://lore.kernel.org/oe-kbuild-all/202604071457.uNO3HzCt-
+  lkp@intel.com/)
+- **4.4 Record:** Revision and subject searches found a single-patch
+  submission and its acceptance reply. The `1/6` in the robot report
+  identifies the earlier development change it analyzed.
+- **4.5 Record:** Targeted stable-archive searches by subject,
+  identifiers, and function names found no relevant stable nomination,
+  objection, or deferral.
 
-- **4.1 Record:** b4 dig found v1 `[PATCH net]` (2026-09-29) and v2
-  `[PATCH net-next v2]` (2026-09-30). v2 is what was applied. On v1, Ido
-  wrote: *"Please target the patch at net-next and drop the Fixes tag.
-  The patch doesn't fix a regression, nothing is failing (or passing
-  when it shouldn't) because of it and it cannot be backported cleanly
-  to old kernels anyway."*
-- **4.2 Record:** recipients were Ido, David Ahern, the netdev
-  maintainers, Shuah Khan, netdev and linux-kselftest. Ido reviewed both
-  versions.
-- **4.3 Record:** the bug was reported by Sashiko, an AI review bot;
-  v1's Closes: link pointed at its report.
-- **4.4 Record:** a single patch, not part of a series. The follow-up
-  for `check_rt_num` was requested but hasn't appeared.
-- **4.5 Record:** no stable discussion. A comparable fix, 1c7e736601bf
-  ("selftests: netfilter: fix return value in zone subtest", where
-  kselftest reported success despite a FAIL), is already in 7.3.y.
+### Phase 5 — Code semantics
 
-## Phase 5: Semantics
+- **5.1 Record:** The kernel and client debug initializers are the only
+  modified functions. Both prepare the initial contents of a debugfs
+  file.
+- **5.2 Record:** Each has one direct caller. `orangefs_debugfs_init()`
+  calls the kernel initializer during `orangefs_init()`.
+  `orangefs_debugfs_new_client_string()` calls the client initializer
+  when processing the client’s debug-keyword information. [Module
+  initialization](/home/sasha/linux-cve/fs/orangefs/orangefs-mod.c:133)
+  · [Client initialization](/home/sasha/linux-cve/fs/orangefs/orangefs-
+  debugfs.c:994)
+- **5.3 Record:** Both functions call `strscpy()`, conditionally call
+  `pr_info()`, and pass the prepared buffer to
+  `debugfs_create_file_aux_num()`. The patch changes which copy results
+  reach the writes and diagnostic.
+- **5.4 Record:** Userspace reaches the client initializer through the
+  OrangeFS device ioctl and `ORANGEFS_DEV_CLIENT_STRING`. The handler
+  copies into a separate keyword-table buffer and renders
+  `client_debug_string` from the mask before initializing the file. Thus
+  ioctl reachability is verified, while direct userspace control of the
+  initializer’s copy length is unverified. [Ioctl
+  dispatch](/home/sasha/linux-cve/fs/orangefs/devorangefs-req.c:688) ·
+  [Client string handler](/home/sasha/linux-cve/fs/orangefs/orangefs-
+  debugfs.c:952)
+- **5.5 Record:** The two initializers are the matching unsigned-index
+  pattern in `fs/orangefs`. A nearby symlink-copy path already checks
+  the signed result for `-E2BIG`. [Symlink error
+  handling](/home/sasha/linux-cve/fs/orangefs/orangefs-utils.c:338)
 
-- **5.1–5.4 Record:** the script runs the default `TESTS` order in this
-  tree: unregister, down, carrier, …, ipv6_notify, ipv4_notify, …,
-  fib6_gc_test, …. Two concrete masking paths:
-  - Any failure in "unregister" or "down" is wiped out by
-    `fib_carrier_unicast_test`'s `ret=0`.
-  - Any failure before `fib6_gc_test` is wiped out by the first passing
-    `check_rt_num`.
+### Phase 6 — Local applicability
 
-  CI systems that run the kselftest net target read the exit code.
-- **5.5 Record:** the same intra-subtest pattern is still in
-  `check_rt_num`, as noted in 2.4.
+- **6.1 Record:** `git describe HEAD` gives **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The unsigned assignments are
+  present at lines 241 and 340. The local build configuration has
+  OrangeFS disabled, so exposure requires a kernel built with
+  `CONFIG_ORANGEFS_FS`. [Version](/home/sasha/linux-cve/Makefile:2) ·
+  [OrangeFS configuration](/home/sasha/linux-cve/fs/orangefs/Kconfig:2)
+- **6.2 Record:** The local file and candidate preimage have the same
+  Git blob ID, `9f94919a6bc62`. The working copy matches `HEAD`. The
+  patch applies cleanly without adjustments.
+- **6.3 Record:** Scoped history and direct inspection found no
+  equivalent correction. The intervening parser fix leaves both unsigned
+  assignments intact.
 
-## Phase 6: This tree (v7.3.6)
+### Phase 7 — Subsystem
 
-- **6.1 Record:** all the code being changed is present.
-- **6.2 Record:** applies cleanly; `git apply --check` succeeds on all
-  13 hunks.
-- **6.3 Record:** no earlier fix for this in the tree.
+- **7.1 Record:** **IMPORTANT**, with filesystem-specific exposure. The
+  affected code belongs to OrangeFS debug support. Ordinary VFS reads
+  and writes do not call these initializers. [OrangeFS build
+  rules](/home/sasha/linux-cve/fs/orangefs/Makefile:6)
+- **7.2 Record:** The latest 20 scoped commits show active maintenance,
+  including debug-keyword parsing, directory error recovery, xattr
+  validation, and readahead bounds. Blame identifies the specific
+  regression independently of that activity.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1 Record:** net selftests (IPv4/IPv6 FIB). This is not kernel
-  code.
-- **7.2 Record:** actively developed; 12+ recent commits.
+- **8.1 Record:** The affected population is systems that build and
+  initialize OrangeFS. The client path additionally requires access to
+  its request device.
+- **8.2 Record:** The initializers run at filesystem-module
+  initialization and client debug setup. In ordinary sequential
+  formatting, the keyword builders keep the intermediate string below
+  2,048 bytes, then remove its trailing comma. The resulting string fits
+  the copy. Short fallback and aggregate names also fit. I did not
+  verify a live truncation or an unprivileged trigger. The device open
+  path checks the initial user namespace and enforces a single open.
+  [String builders](/home/sasha/linux-cve/fs/orangefs/orangefs-
+  debugfs.c:710) · [Device open](/home/sasha/linux-
+  cve/fs/orangefs/devorangefs-req.c:121)
+- **8.3 Record:** **HIGH conditional severity** for the invalid writes
+  if `strscpy()` returns `-E2BIG`. **LOW** for the false overflow
+  diagnostic on an empty successful copy. The archive establishes static
+  warnings. Runtime corruption, a crash, and exploitability remain
+  unverified.
+- **8.4 Record:** The benefit is correcting a definite error-handling
+  defect at two memory-write sites. The normal producer bounds limit the
+  expected frequency. The risk is low because the successful path,
+  buffer sizes, registration, and interfaces are identical. That balance
+  favors the backport.
 
-## Phase 8: Impact and risk
+### Phase 9 — Decision
 
-- **8.1 Record:** affects anyone running net selftests against 7.3.y,
-  which mainly means stable CI.
-- **8.2 Record:** triggers whenever a subtest fails before a later
-  subtest passes.
-- **8.3 Record:** a real failure gets reported as overall success.
-  Severity is MEDIUM for test infrastructure; there is no runtime impact
-  on the kernel.
-- **8.4 Record:** low-to-medium benefit (stable regressions in FIB can't
-  hide behind a 0 exit) against essentially zero risk (a shell script,
-  19/21 lines, clean apply).
+- **9.1 Record:** Evidence for backporting includes the documented
+  signed return, the invalid index on error, exact local applicability,
+  maintainer authorship, and passing boundary tests. The strongest
+  counterweight is that normal completed strings fit. End-to-end
+  truncation and field impact remain unresolved.
+- **9.2 Record:**
 
-## Phase 9: Synthesis
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Signedness matches the API.
+  Eight focused cases passed across the two patched functions. |
+  | Fixes a real bug | PASS | Both local initializers mishandle a
+  documented error and label an empty successful copy as overflow. |
+  | Important issue | PASS | The error-handling mistake admits an
+  invalid index at two kernel-buffer writes. Runtime incidence is
+  unverified. |
+  | Small and contained | PASS | One file, two functions, six insertions
+  and four deletions. |
+  | No new feature or API | PASS | Only local types and diagnostic
+  guards change. |
+  | Applies to this tree | PASS | Exact preimage and successful dry run.
+  |
 
-**For:**
-- A real false-pass in the kselftest exit status, which stable
-  validation relies on.
-- Zero runtime risk, clean apply, self-consistent on v7.3.6.
-- The same kind of fix is already in 7.3.y (1c7e736601bf).
+- **9.3 Record:** No exception category is needed. This is a type and
+  memory-safety correction. The robot reported static-analysis warnings,
+  and neither report establishes a build failure.
+- **9.4 Record:** The verified error-path behavior and low regression
+  risk justify taking the patch for v7.3.6.
 
-**Against:**
-- The reviewer had the Fixes: tag dropped and routed it to net-next as
-  "not a regression".
-- No kernel bug is fixed.
-- One masking case remains (`check_rt_num` within a single subtest).
+### Verification
 
-Ido's "cannot be backported cleanly" concern was about older kernels; it
-doesn't apply to 7.3.
-
-**Stable rules:**
-
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (reviewed; syntax-checked on
-the v7.3.6 file) |
-| 2. Fixes a real bug | PASS (exit status is wrong; test-only) |
-| 3. Important issue | FAIL in the strict sense, since it isn't a crash
-or corruption. Selftest reporting fixes are routinely accepted. |
-| 4. Small and contained | PASS (+19/−21, one script) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
-
-**Exception category:** none formally. It falls under the usual practice
-of taking selftest correctness fixes.
-
-## Verification
-
-- [Phase 1] Read the full commit message of 4841fb8f557d from
-  `origin/master`. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] `git format-patch -1 4841fb8f557d` applied to a copy of the
-  HEAD file: 13/13 hunks, offset 24, `bash -n` OK. The remaining `ret=`
-  lines are only line 7 and inside `log_test`; there are 11 `"$RET"`
-  uses.
-- [Phase 3] `git merge-base --is-ancestor ffa16b43078a HEAD` says
-  absent. Its fib_tests.sh diff only replaces the `log_test()` body, so
-  there's no overlap. `git blame` dates the reset lines to 2018–2026,
-  all in this tree.
-- [Phase 3] `grep RET lib.sh` shows `RET=0` at lib.sh:29, and this
-  tree's fib_tests.sh sources lib.sh at line 6.
-- [Phase 4] `b4 dig -c 4841fb8f557d -a` shows v1 for net and v2 for net-
-  next. I fetched both threads with `lei`: Ido's "target net-next, drop
-  Fixes" request, Sashiko's `check_rt_num` finding, and Ido's "pre-
-  existing, separate patch" reply.
-- [Phase 4] `git log 4841fb8f557d..origin/master` on fib_tests.sh and
-  lib.sh shows only d1b6b27005b4 (new test). No `check_rt_num` follow-up
-  yet.
-- [Phase 5] Read the `TESTS=` order and `fib_carrier_test()`, which
-  calls `fib_carrier_unicast_test` third, confirming the masking paths.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git log v7.3..HEAD --
-  tools/testing/selftests/net/` shows 1c7e736601bf, the similar
-  netfilter fix.
-- UNVERIFIED: whether any 7.3.y CI run actually hit a masked failure.
-- Not cleaned up: `/tmp/fibtests-chk` holds a patched copy of
-  `fib_tests.sh` I made for the syntax check. A safety check blocked
-  removing it because it's the current working directory, so you'll need
-  to delete it yourself. The other scratch files are removed.
+- **Phase 1.** Read the supplied message and `git show -s
+  --format=fuller 0129ac825a377`. Compared the upstream trailers with
+  the original archived submission.
+- **Phase 2.** Compared the preimage and postimage blobs, checked `git
+  show --numstat`, and read the local `strscpy()` contract and
+  `sized_strscpy()` implementation. Confirmed the copy bound, return
+  values, branch conditions, and two stores.
+- **Phase 3.** Blamed both changed ranges, inspected `30f5059dba163` and
+  `d410cd5303ec5`, checked release and `HEAD` ancestry, and searched the
+  file, author, and function histories. The initial lookup on local
+  `master` missed the candidate. A file-scoped lookup on a named
+  upstream tag found the exact object.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`, retrieved the submission
+  thread and both robot reports with `b4 mbox`, and searched the stable
+  and general archives through public-inbox. The web viewer failed and
+  direct HTTP requests returned 403. The b4 retrievals succeeded. Exact
+  stable searches returned no matches, and a broader search returned
+  unrelated older release announcements.
+- **Phase 5.** No semcode tool was available. Scoped `rg`, `git grep`,
+  and source reads established the callers, ioctl dispatch, callees,
+  shared string producers, and sibling error check.
+- **Phase 6.** Verified `HEAD`, the version, `.config`, both file blob
+  IDs, the working-copy comparison, file history, and `git apply
+  --check`. Initial sandbox startup failed because `/tmp` had exhausted
+  its inodes. The checkout checks succeeded on retry. The project-
+  specific memory directory had no `memory/` index.
+- **Phase 7.** Read `MAINTAINERS`, OrangeFS Kconfig and Makefiles, and
+  the latest 20 `fs/orangefs` history entries.
+- **Phase 8.** Traced the 2,048-byte limit, append checks, delimiter
+  removal, fallback strings, and device-open conditions. These establish
+  the sequential bound and the conditional failure mode. No runtime
+  crash or unprivileged trigger was verified.
+- **Phase 9.** Read the checkout’s stable rules and syntax-checked the
+  complete patched translation unit against its kernel headers. The
+  initial compile omitted the anonymous-structure compiler flag. The
+  corrected check passed. An isolated test then exercised the actual
+  patched initializer bodies and local `sized_strscpy()`, with logging
+  and debugfs registration stubbed. An initial link pulled in unrelated
+  `_ctype` references. Isolating the string routine resolved it. Both
+  functions passed empty, ordinary, maximum-fitting, and truncating
+  inputs, including output and log-count checks. No kernel was booted
+  for this review. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 **YES**
 
- tools/testing/selftests/net/fib_tests.sh | 40 +++++++++++-------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ fs/orangefs/orangefs-debugfs.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-index b338bfb196a27..47184d201d330 100755
---- a/tools/testing/selftests/net/fib_tests.sh
-+++ b/tools/testing/selftests/net/fib_tests.sh
-@@ -369,8 +369,6 @@ fib_carrier_local_test()
- 
- fib_carrier_unicast_test()
+diff --git a/fs/orangefs/orangefs-debugfs.c b/fs/orangefs/orangefs-debugfs.c
+index 9f94919a6bc62..fec7c1e864d2c 100644
+--- a/fs/orangefs/orangefs-debugfs.c
++++ b/fs/orangefs/orangefs-debugfs.c
+@@ -238,7 +238,7 @@ void orangefs_debugfs_init(int debug_mask)
+ static void orangefs_kernel_debug_init(void)
  {
--	ret=0
--
- 	echo
- 	echo "Single path route carrier test"
+ 	static char k_buffer[ORANGEFS_MAX_DEBUG_STRING_LEN] = { };
+-	size_t len =
++	ssize_t len =
+ 		strscpy(k_buffer, kernel_debug_string, sizeof(k_buffer) - 1);
  
-@@ -685,12 +683,12 @@ fib6_notify_test()
+ 	if (len > 0) {
+@@ -246,7 +246,8 @@ static void orangefs_kernel_debug_init(void)
+ 		k_buffer[len + 1] = '\0';
+ 	} else {
+ 		strscpy(k_buffer, "none\n");
+-		pr_info("%s: overflow 1!\n", __func__);
++		if (len <0)
++			pr_info("%s: overflow 1!\n", __func__);
+ 	}
  
- 	err=`cat errors.txt |grep "Message too long"`
- 	if [ -z "$err" ];then
--		ret=0
-+		RET=0
- 	else
--		ret=1
-+		RET=1
- 	fi
+ 	debugfs_create_file_aux_num(ORANGEFS_KMOD_DEBUG_FILE, 0444, debug_dir, k_buffer,
+@@ -337,7 +338,7 @@ static int help_show(struct seq_file *m, void *v)
+ static void orangefs_client_debug_init(void)
+ {
+ 	static char c_buffer[ORANGEFS_MAX_DEBUG_STRING_LEN] = { };
+-	size_t len =
++	ssize_t len =
+ 		strscpy(c_buffer, client_debug_string, sizeof(c_buffer) - 1);
  
--	log_test $ret 0 "ipv6 route add notify"
-+	log_test "$RET" 0 "ipv6 route add notify"
+ 	if (len > 0) {
+@@ -345,7 +346,8 @@ static void orangefs_client_debug_init(void)
+ 		c_buffer[len + 1] = '\0';
+ 	} else {
+ 		strscpy(c_buffer, "none\n");
+-		pr_info("%s: overflow! 2\n", __func__);
++		if (len <0)
++			pr_info("%s: overflow! 2\n", __func__);
+ 	}
  
- 	kill_process %%
- 
-@@ -732,12 +730,12 @@ fib_notify_test()
- 
- 	err=`cat errors.txt |grep "Message too long"`
- 	if [ -z "$err" ];then
--		ret=0
-+		RET=0
- 	else
--		ret=1
-+		RET=1
- 	fi
- 
--	log_test $ret 0 "ipv4 route add notify"
-+	log_test "$RET" 0 "ipv4 route add notify"
- 
- 	kill_process %%
- 
-@@ -763,9 +761,9 @@ check_rt_num()
- 
-     if [ $num -ne $expected ]; then
- 	echo "FAIL: Expected $expected routes, got $num"
--	ret=1
-+	RET=1
-     else
--	ret=0
-+	RET=0
-     fi
- }
- 
-@@ -812,7 +810,7 @@ fib6_gc_test()
- 	sleep $GC_WAIT_TIME
- 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection"
-+	log_test "$RET" 0 "ipv6 route garbage collection"
- 
- 	reset_dummy_10
- 
-@@ -830,7 +828,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (with permanent routes)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
- 
- 	reset_dummy_10
- 
-@@ -848,7 +846,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (replace with expires)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
- 
- 	reset_dummy_10
- 
-@@ -868,7 +866,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (replace with permanent)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
- 
- 	# Delete dummy_10 and remove all routes
- 	$IP link del dev dummy_10
-@@ -923,7 +921,7 @@ fib6_gc_test()
- 	# rt6_nh_dump_exceptions() just skips expired exceptions.
- 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
- 	check_rt_num 0 $($IP -6 route list cache | grep 2001:10:: | wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (promote to permanent routes)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (promote to permanent routes)"
- 
- 	$IP neigh del fe80:dead::3 lladdr 00:11:22:33:44:55 dev veth1 router
- 	$IP link del veth1
-@@ -960,7 +958,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (RA message)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
- 
- 	set +e
- 
-@@ -1589,7 +1587,7 @@ fib6_ra_to_static()
- 	# Expire is back, on-link route is now owned by RA again
- 	check_rt_num 2 $($IP -6 route list |grep expires|wc -l)
- 
--	log_test $ret 0 "ipv6 promote RA route to static"
-+	log_test "$RET" 0 "ipv6 promote RA route to static"
- 
- 	# Prepare for RA route with gateway
- 	$NS_EXEC sysctl -wq net.ipv6.conf.veth1.accept_ra_rt_info_max_plen=64
-@@ -1606,7 +1604,7 @@ fib6_ra_to_static()
- 
- 	check_rt_num 2 "$($IP -6 route list | grep -c "nexthop via")"
- 
--	log_test "$ret" 0 "ipv6 RA route with nexthop do not merge into ECMP with static"
-+	log_test "$RET" 0 "ipv6 RA route with nexthop do not merge into ECMP with static"
- 
- 	set +e
- 
-@@ -1651,18 +1649,18 @@ fib6_temp_addr_renewal() {
- 	# Restore it
- 	$NS_EXEC ra6 -i veth2 -s fe80::1 -d ff02::1 -P 2001:12::/64\#LA\#3600\#3600 -e
- 
--	ret=1
-+	RET=1
- 	for i in $(seq 1 25); do
- 		sleep 1
- 		num_dep="$($IP -6 addr | grep -c "temporary deprecated" || true)"
- 		num_tot="$($IP -6 addr | grep -c "temporary" || true)"
- 
- 		if [ "$num_dep" -eq 1 ] && [ "$num_tot" -ge 2 ]; then
--			ret=0
-+			RET=0
- 			break
- 		fi
- 	done
--	log_test "$ret" 0 "IPv6 temporary address cleanly deprecated and regenerated"
-+	log_test "$RET" 0 "IPv6 temporary address cleanly deprecated and regenerated"
- 
- 	set +e
- 
+ 	client_debug_dentry = debugfs_create_file_aux_num(
 -- 
 2.53.0
 
