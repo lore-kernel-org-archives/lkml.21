@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874821;
-	b=qpuNfJwC6lfitJsTq+XZU1ljMMpxHTQHH9CgeF+bpfuj4JCSDvqurG2S4Ycyw8hrGKQs
-	 0LCzktyByJcib34/GMV4qi+G34AP7xwauuZxSJGkVv862MQFS5pjZhbTd+WGTcXxsNMp5
-	 jciOOxqGHVL4wBTANAMj2OBx4/I5pgrZq3qaaAJZtSmqoZ/3nd1vAvty2dJFMKAraNV2j
-	 Q4a9JS2WytbXNSg8/g8x8DtvUpHfuQSwMOuNPk1bCKE+Z2JvhwB6BI86Am4TZlnIxPXa2
-	 1Sp4pp0b0t80HpcZ1u33JbPA4A6pK8eOfOAuXbe45IsJ3oJu7Uc6Ug/lvxXqwRUumig==
+	t=1797874813;
+	b=cFLe3210JFqaW6sx3BQyhemXywfyVuWiFRBbr+aqic+o4dgTEaeIzgea+zfZkdR60h/U
+	 g1htJM0bEuqv6Yp6yy4n4pxATq54YNuRN66umFWVleskBrEQ+0YZlI3k/5GFBzllmA//T
+	 ERfh9Rpemk2zkGysOHpQuvx0W+QZFTc4wMY3E7MpfOJd0kWNqVQ6j01YViCO3qW0gckwt
+	 JOVEyOemfl0/4gb9yvRpGCskBGT32XUN438TV+hanKJN7jkYn1kl6a86bAp79OqYXSvn3
+	 Np4HdTLVV6ZJqQwT7ryh2dy4OC1ZX+Jz97kfwOS6yfHPqElKhmJJell53Hw5CZballw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874813;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rpM+8cbj8gCPoTKWzW/RyGi0tDRgP+1xa8gsYRHlSxE=;
-	b=l8JUMWviVZ31Y3oLhzHhMAdVr+8YnnCX+UT0+N6KhGsmKnlqFk4smGql87Uyp0I3xkzx
-	 tmkcVp0SOWO3fxVX4ysWLUKnYaX/kshRVhCHp03jORpCiFweonIfuZuj53UzzCFwJ2j1A
-	 fmwmSj/ZgB26KRrzpQxzaR0RE0ZEjZdqlAmBExH5h7jw/8HvSo14dXlpEIEjw4vTwXoFR
-	 W5hqi9CIlydPHbHSD9zZGlT7WMI4Qzg8SKNUPQIg2cp9knQmLDfzctC4zp/EUYQunGmro
-	 YBJ9lcTB8lPm2xqRtNFFZl3MfQMBCwumG5oMKKwj0jxG7bmAFLPgLyKGv7HAVGnInQA==
+	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
+	b=04ZLI7MudGcBTeoFkohBhi0EfRMsE2bYqiw6g1xMih5HWN3nOCXK/VRZ3o/mjXz6UjWJ
+	 cjAtRBItl4b1UG/HEG1j4Wv7r0MAeg7zKtMRA9Ri++0cRVjD6FvJLYSm+UMB/IXKd93Zj
+	 +9Ztsr4ZwwbsEz91Z8apTyRlXmRDitlnhp5y/byiP3BQp7/9v/BWKrlN8UWdZUEBBbtq1
+	 PM9d3bBfHn7RmH09BaSuSjUNnbiQEVxsShruf0zweCW1pimdh84d10p680EwfgTyEVQpT
+	 VEn3XpYa5KnI1Z/epGxp99G/K1k0fDbJpegUuw/DKip54F9k5zPseJ2mMQoLPTj/4QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gn3i2veH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y20/isBU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C18614E72C;
-	Mon, 21 Dec 2026 17:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DB60839C8;
+	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gn3i2veH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17BFD1F000D9;
-	Mon, 21 Dec 2026 17:40:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
+	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874821;
-	bh=rpM+8cbj8gCPoTKWzW/RyGi0tDRgP+1xa8gsYRHlSxE=;
+	s=k20260515; t=1797874812;
+	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gn3i2veHSdXBcaz6ID1exz9V8XNmpcDPT5OlaYQ7ez5Jbs2AboxzLxrr8gjO4D4pg
-	 iu2niTSirN/pWVU7F+bkPIp7h1C8KBeB6V7XtfR6MWLO25M0ScfbQ1jf8TWp77CvWm
-	 PD8oz7R5QxTSlV193rYrWIxbN6GP2dE1aDFn4qcwzZtY8duvbMog/9W8tBSNFSKgtv
-	 VQa94QbTJhQsU69R0eILV7bCUTwFp9ry4VYB/vPy7TPGK6bWlXVf7t1RmnDytGgYOm
-	 UuDqDFfMdzlml0FvpLqTAoPu7sTPjX6H2LOPrkk49gmClKABMneki67+wMGAEc7ZPX
-	 FlSlSCuXSqtIg==
+	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
+	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
+	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
+	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
+	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
+	 bvh1VR9Q6opOQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+Cc: Thorsten Blum <blum@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	tudor.ambarus@microchip.com,
+	davem@davemloft.net,
+	nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@microchip.com,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] um: fix futex implementation
-Date: Mon, 21 Dec 2026 12:03:14 -0500
-Message-ID: <20261221171316.1184659-879-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
+Date: Mon, 21 Dec 2026 12:03:09 -0500
+Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,518 +75,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Thorsten Blum <blum@kernel.org>
 
-[ Upstream commit 4099191a6724e1c7a2e3ea0c9e9718b1c7face4e ]
+[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
 
-The futex operations are both now wrong, neither have proper
-atomic semantics, which are needed for SMP. Even if we don't
-have SMP across threads of a process yet, multiple processes
-can use futexes to synchronize.
+The driver already supports the ATECC508A and ATECC608B and uses only
+commands shared by these devices.
 
-Also remove the documentation that's duplicated (and wrong,
-as this implementation never returns -EAGAIN).
+Microchip documents the ATECC608B as a backwards-compatible, functional
+drop-in replacement for the ATECC608A, with the same device structure
+and command interface [1]. Therefore, add support for the ATECC608A.
 
-Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
-Link: https://patch.msgid.link/20260723113137.9f16fc4d0c83.I76c3b1c4de6591fa277db8da39e5a24a62361694@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+ATECC608A hardware was not available for testing.
+
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the atomicity fix to the checked-out v7.3.6 tree
-(`1a0388846138e`).** Its UML implementation can lose an update to a
-shared futex word or tell the futex core that a failed compare-and-
-exchange succeeded. Both results matter to guest applications. I
-verified a smaller equivalent backport that preserves the existing
-symbol exports and 32-bit mapping cleanup, applies cleanly, and builds
-for both i386 and x86-64 UML SMP.
+Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
+patch adds the two identifiers needed for an ATECC608A to match the
+existing driver. It applies cleanly, and a before-and-after build
+verified that it adds only the expected module aliases. The remaining
+uncertainty is whether probe and ECDH succeed on physical ATECC608A
+hardware.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `um` is User-Mode Linux. The action is `fix`. Commit
-  `4099191a6724e` restores atomic semantics to two existing futex
-  helpers.
-- **1.2 Record:** The complete trailers are `Acked-By: Anton Ivanov
-  <anton.ivanov@cambridgegreys.com>`, `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`, and the `Link` to the [July 23 submission]
-  (https://patch.msgid.link/20260723113137.9f16fc4d0c83.I76c3b1c4de6591f
-  a277db8da39e5a24a62361694@changeid).
-- **1.3 Record:** Berg identifies concurrent access by separate UML
-  processes as the reason atomicity matters even though userspace
-  threads of one process have limited SMP support. He also notes that
-  the helpers’ comments incorrectly advertise `-EAGAIN`. The message
-  gives no affected version, crash trace, reproducer, or observed
-  application failure.
-- **1.4 Record:** This is an explicit synchronization fix. Removing the
-  duplicated comments is secondary.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
+is to recognize the ATECC608A in the existing ECC driver. |
+| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
+<blum@kernel.org>`, `Link:
+https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
+ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
+Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
+|
+| 1.3 | The author identifies a missing device match and cites the
+shared command interface. The message gives no affected kernel version,
+crash, or user report. It explicitly says ATECC608A hardware was
+unavailable for testing. [Original
+submission](https://lore.kernel.org/linux-
+crypto/20260830220151.21469-4-blum@kernel.org/) |
+| 1.4 | The subject describes the change accurately. Its standalone
+value is enabling a device ID, an express category in the local stable
+rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file changes, `arch/um/kernel/skas/uaccess.c`,
-  with 51 insertions and 83 deletions. The two affected functions are
-  `arch_futex_atomic_op_inuser()` and `futex_atomic_cmpxchg_inatomic()`.
-  [Local implementation](/home/sasha/linux-
-  cve/arch/um/kernel/skas/uaccess.c:251)
-- **2.2 Record:** The first helper previously read the old value
-  separately, then used ordinary C stores or read-modify-write
-  operations for SET, ADD, OR, ANDN, and XOR. The candidate validates
-  the opcode before mapping, computes the new value, and retries
-  `try_cmpxchg()` until it succeeds. It returns the old value from the
-  successful attempt. Both helpers still return `-EFAULT` on a failed
-  mapping and restore preemption. In the second helper, the candidate
-  replaces the preliminary load and discarded exchange result with
-  `*uval = cmpxchg(...)`. It also removes both comments and both
-  `EXPORT_SYMBOL` declarations.
-- **2.3 Record:** The first defect breaks the atomic relationship
-  between the update and the value used for the wake comparison. The
-  second defect is subtler. The existing exchange instruction is atomic,
-  but the value reported to its caller comes from an earlier load. The
-  caller can therefore make the wrong success or retry decision. [Wake
-  comparison](/home/sasha/linux-cve/kernel/futex/waitwake.c:251) · [PI
-  retry decision](/home/sasha/linux-cve/kernel/futex/pi.c:549)
-- **2.4 Record:** The two atomic changes are sound. The upstream diff
-  also introduces a 32-bit cleanup mismatch. It stores the mapped
-  address in `p`, then passes the original user address `addr` to
-  `kunmap_atomic()`. In this tree, UML has neither `HIGHMEM` nor an
-  architecture unmap-flush hook, so its compiled unmap path ignores that
-  argument. The verified smaller form retains the mapped address for
-  cleanup, preserves both exports, and retains the existing error
-  ordering for invalid opcodes. [Unmap
-  implementation](/home/sasha/linux-cve/include/linux/highmem-
-  internal.h:238) · [Mapping contract](/home/sasha/linux-
-  cve/include/linux/highmem.h:165)
+| Step | Record: |
+|---|---|
+| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
+change. No function changes. `atmel_ecc_remove()` appears only as diff
+context. |
+| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
+`atecc608a`. Before the change, each table listed only the 508A and
+608B. Afterward, an A-only device description can match during normal
+driver binding. [Local match tables](/home/sasha/linux-
+cve/drivers/crypto/atmel-ecc.c:349) |
+| 2.3 | The mechanism is missing hardware identification. Neither new
+entry supplies model-specific data. Both lead to the existing probe and
+P-256 ECDH implementation. |
+| 2.4 | The change is surgical. Comparing generated aliases before and
+after confirmed that both existing models keep their aliases. The
+residual risk is hardware behavior on the newly matched model. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both faulty sequences to
-  `dd3035a21ba7c`, “um: add a UML specific futex implementation,” first
-  released in v5.14. The distinction that matters here is when cross-
-  process SMP became possible. `1e4ee5135d814` added UML SMP
-  infrastructure and `aa3e6faf620b1` enabled it on x86, first released
-  in v6.19. The implementation and the SMP enablement are both ancestors
-  of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the introducing commit confirms that it replaced separate user
-  mappings with one mapping. The ordinary updates and the separate pre-
-  exchange load were already in that implementation.
-- **3.3 Record:** The target file’s subsequent history includes
-  `3297481d688a5` removing runtime cmpxchg detection, `a8e75902f4d7d`
-  editing futex documentation, and `8aae2da6104ab` changing string-copy
-  code. The faulty operations remain intact.
-- **3.4 Record:** Johannes Berg and Anton Ivanov are both listed UML
-  maintainers. Ivanov authored the original implementation and
-  acknowledged this fix. Berg’s UML history also includes
-  `68025adfc13e6`, which fixed `_nofault` accesses. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite is missing. The local file is byte-
-  for-byte the upstream preimage, and both target builds resolved the
-  required atomic primitives. The separate NOMMU futex change
-  `282d0be41047f` concerns a different implementation.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and release-boundary checks trace the original 508A driver
+and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
+added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
+explain the current table formatting. The missing 608A entry is a
+longstanding support gap. |
+| 3.2 | No `Fixes` target to follow. The related 608B commit is an
+ancestor of local `HEAD`. Its message records successful hardware
+binding, sanity checks, key generation, and shared-secret computation
+**on the 608B**. |
+| 3.3 | The recent file history includes ECDH error handling and
+cleanup. The submitted series has two patches. Its companion,
+`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
+devices.yaml`. |
+| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
+Microchip ECC driver maintainer. He also authored the 608B enablement
+and subsequent changes to this driver. Herbert Xu is a listed Crypto API
+maintainer. [ECC maintainership](/home/sasha/linux-
+cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
+cve/MAINTAINERS:6961) |
+| 3.5 | No runtime prerequisite is missing. The local driver blob,
+`075f38a67935`, is identical to the candidate’s parent. The companion
+schema entry documents the compatible for DT validation and is
+independent of driver compilation and matching. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing list and vendor evidence
 
-- **4.1 Record:** `b4 dig` matched the July 23 submission by patch ID.
-  Its revision search found RFC v1 and RFC v2 on July 21. V1 read
-  `oldval` through the user pointer. V2 corrected the read to use the
-  mapped pointer `p`. The RFC v2, final submission, and committed
-  histogram diff have the same patch ID. Ivanov acknowledged v2. I found
-  no NAK, later technical revision, or stable nomination in the
-  retrieved threads. [RFC v1](https://lore.kernel.org/linux-um/202607211
-  03647.6389fa1c77b9.I0fd77a631c19219f79fd88788fa334437becafe9@changeid/
-  ) · [RFC v2](https://lore.kernel.org/linux-
-  um/20260721084356.290579-2-johannes@sipsolutions.net/) · [Maintainer
-  reply](https://lore.kernel.org/linux-um/abb41c3f-1fb7-45dd-
-  bd54-bbd340e45885@cambridgegreys.com/)
-- **4.2 Record:** `b4 dig -w` and the saved message headers identify
-  `linux-um@lists.infradead.org`, Ivanov, and Berg. The acknowledgement
-  contains no test report.
-- **4.3 Record:** The commit link leads to the patch submission. Neither
-  it nor the recovered RFC threads contains a separate user report,
-  sanitizer finding, or affected-user count.
-- **4.4 Record:** The final submission is a standalone `[PATCH]`. The
-  contemporary NOMMU series had its own SMP futex patch for
-  configurations where this MMU implementation is not built. [UML list
-  archive](https://lore-kernel.gnuweeb.org/linux-um/?t=20260818040059)
-- **4.5 Record:** Direct lore stable searches returned HTTP 403. The
-  stable list’s Mail Archive mirror returned zero matches for both the
-  exact subject and `"UML" "futex implementation"`. No stable-specific
-  objection or request was verified.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
+v1 only. Herbert Xu acknowledged applying the upstream series. An
+automated review raised a pre-existing removal-path concern. The diff
+confirms that the candidate does not modify that path. The retrieved
+thread contains no NAK or stable nomination. [Patch
+thread](https://lore.kernel.org/linux-
+crypto/20260830220151.21469-4-blum@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
+maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
+`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
+applies specifically to the **binding** patch. [Binding
+acknowledgement](https://lore.kernel.org/all/20260831-irritably-
+bacteria-e3ddad58fd80@spud/) |
+| 4.3 | The linked document is a Microchip migration note. It confirms
+shared device structure, commands, and command modes. It also documents
+a 608A-specific erratum involving an **idle** device on a shared I²C bus
+at **300 kHz or below**. The driver sends **Sleep** after a successful
+transaction. No 608A test result or affected-user count appeared in the
+submission thread. [Microchip AN2237,
+§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
+the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
+path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
+| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
+the runtime matches. The driver change can be backported independently.
+[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
+3-blum@kernel.org/) |
+| 4.5 | Targeted stable-archive searches returned no matching 608A
+discussion. No stable-specific endorsement or objection was verified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The two functions identified in Phase 2 are the only
-  modified functions. UML declares both in its architecture futex
-  header. [UML declarations](/home/sasha/linux-
-  cve/arch/um/include/asm/futex.h:10)
-- **5.2 Record:** `futex_atomic_op_inuser()` calls the arithmetic
-  helper. `futex_cmpxchg_value_locked()` calls the exchange helper on
-  behalf of PI lock acquisition, handoff, owner fixup, unlock, and
-  robust owner-death cleanup. The identified generic callers are built
-  into the futex core. [Exchange wrapper](/home/sasha/linux-
-  cve/kernel/futex/futex.h:290) · [Futex build rules](/home/sasha/linux-
-  cve/kernel/futex/Makefile)
-- **5.3 Record:** Both helpers check access, request a writable mapping
-  through `maybe_map()`, and operate on the mapped page. The candidate
-  uses `try_cmpxchg()` for arithmetic and `cmpxchg()` for conditional
-  exchange. Disassembly of both SMP builds confirmed a locked `cmpxchg`
-  instruction in each helper.
-- **5.4 Record:** The wake path is `futex()` → `do_futex()` →
-  `futex_wake_op()` → `futex_atomic_op_inuser()` → UML. The second wake
-  depends on the returned old value. The hash-bucket locks serialize
-  participating kernel operations, but a guest process updating its
-  shared word in userspace does not take those locks. On the PI path,
-  `lock_pi_update_atomic()` compares the reported value with the
-  expected value to decide whether to retry. Robust exit cleanup makes
-  the same comparison before proceeding past the owner-death update.
-  [Syscall dispatch](/home/sasha/linux-cve/kernel/futex/syscalls.c:143)
-  · [Conditional wake](/home/sasha/linux-
-  cve/kernel/futex/waitwake.c:340) · [Robust cleanup](/home/sasha/linux-
-  cve/kernel/futex/core.c:1095)
-- **5.5 Record:** Native x86 futex operations likewise obtain the old
-  value from the atomic operation, including a cmpxchg retry loop for
-  bitwise updates. UML’s nearby `do_op_one_page()` also demonstrates the
-  intended 32-bit cleanup by unmapping the mapped address. [Native x86
-  futexes](/home/sasha/linux-cve/arch/x86/include/asm/futex.h) · [UML
-  page operation](/home/sasha/linux-
-  cve/arch/um/kernel/skas/uaccess.c:66)
+| Step | Record: |
+|---|---|
+| 5.1 | No functions are added or modified. The two changed objects are
+`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
+| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
+`.id_table`. The I²C core consults those tables in `i2c_device_match()`
+and dispatches a successful match through `i2c_device_probe()`. [Driver
+registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
+[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
+| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
+adapter and reads the device configuration to verify the lock state. On
+success the ECC driver registers its existing `ecdh-nist-p256`
+implementation. The hardware paths use the existing GenKey and ECDH
+commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
+ecc.c:293) · [Device sanity check](/home/sasha/linux-
+cve/drivers/crypto/atmel-i2c.c:318) |
+| 5.4 | The normal path is adapter enumeration → I²C client registration
+→ bus match → driver probe. Administrative client creation through I²C
+sysfs also reaches matching. Its `new_device` attribute is owner-write-
+only by default. No unprivileged action is required for firmware-
+enumerated hardware to encounter the missing match. [OF
+enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
+[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:1265) |
+| 5.5 | The 608B enablement used the same two-table change. The
+neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The local file
-  contains the ordinary arithmetic update at lines 276–294 and the
-  separate load and discarded exchange result at lines 353–355. UML SMP
-  is configurable here and explicitly supports concurrent execution
-  across processes. [Arithmetic helper](/home/sasha/linux-
-  cve/arch/um/kernel/skas/uaccess.c:276) · [Exchange
-  helper](/home/sasha/linux-cve/arch/um/kernel/skas/uaccess.c:353) ·
-  [UML SMP configuration](/home/sasha/linux-cve/arch/um/Kconfig:92)
-- **6.2 Record:** The upstream patch passed `git apply --check`. The
-  smaller equivalent also passed. It changes 29 lines in each direction
-  and occupies 94 lines including unified-diff headers and context. Both
-  forms compiled as i386 and x86-64 UML SMP objects.
-- **6.3 Record:** The local file blob is `caef1deef795c`, identical to
-  the candidate’s parent. The source and path-limited history establish
-  that no equivalent atomic repair is present in this checkout.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The Makefile independently reports `7.3.6`. Both local match tables lack
+the A identifier. |
+| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
+the patch to a temporary copy of the local driver produced blob
+`0904bb47fd0a`, exactly matching the upstream result. |
+| 6.3 | The local tables and path-limited history show no equivalent
+runtime match. The companion schema entry is also absent from this
+checkout. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL by platform reach.** This is
-  architecture-specific UML code. Within an affected UML guest, it
-  implements a userspace synchronization primitive used by the generic
-  futex core.
-- **7.2 Record:** The 20 most recent `arch/um` history entries show
-  active maintenance, including scheduling, timing, and driver fixes.
-  Blame shows that the two futex sequences themselves persisted from
-  their introduction.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
+accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
+depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
+| 7.2 | The path-limited 20-commit logs show active maintenance in both
+`drivers/crypto` and this driver, including registration, error-
+handling, and ECDH fixes. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is UML guests using futexes
-  with concurrent execution on multiple virtual CPUs. PI operations
-  additionally depend on `CONFIG_FUTEX_PI`. UML SMP defaults off in this
-  checkout. [UML configuration](/home/sasha/linux-
-  cve/arch/um/Kconfig:92) · [Futex configuration](/home/sasha/linux-
-  cve/init/Kconfig:1881)
-- **8.2 Record:** The trigger is contention on a shared futex word while
-  another guest process can update it. Ordinary guest processes can use
-  the traced futex operations on their own shared writable memory. The
-  timing window is established by the code. Its production frequency is
-  unknown.
-- **8.3 Record:** **HIGH for application synchronization.** A lost
-  update or stale old value can select the wrong wake action. A stale
-  exchange result can make PI code accept an ownership update that did
-  not happen, or make robust cleanup skip a required retry. These
-  consequences follow from the callers. No guest-wide crash, security
-  compromise, or production hang was verified.
-- **8.4 Record:** **High benefit for affected workloads, low risk for
-  the smaller backport.** It restores the old-value contract in two
-  helpers while preserving the mapping lifetime, existing exports, and
-  syscall interface. The upstream diff’s additional cleanup provides no
-  synchronization benefit.
+| Step | Record: |
+|---|---|
+| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
+ATECC608A identified by its own compatible or device name. |
+| 8.2 | The omission is deterministic. An A-only description misses both
+existing tables whenever matching runs. The trigger requires neither a
+race nor unusual load. Deployment frequency is unverified. |
+| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
+named device from reaching this driver’s probe and supplying its
+hardware ECDH implementation. The candidate makes no crash, corruption,
+or security-fix claim. |
+| 8.4 | The benefit is direct for those systems. Regression risk is low
+because the change adds exact IDs and preserves the existing aliases and
+command paths. Physical 608A operation remains the material testing gap.
+|
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** The local SMP capability, faulty source, callers’
-  dependence on the returned value, maintainer acknowledgement, clean
-  application, successful object builds, and functional checks support
-  backporting. The upstream diff’s size, export removals, and 32-bit
-  unmap argument favor the smaller equivalent. Field incidence and end-
-  to-end guest behavior under contention remain unverified.
-- **9.2 Record:** The six stable criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** both IDs are missing locally, the patch
+applies exactly, the aliases were verified, and Microchip documents
+command compatibility. **Against:** there is no physical 608A test, and
+the vendor documents a model-specific I²C erratum. **Unresolved:**
+actual probe and ECDH results on the A, including on boards subject to
+that erratum. |
+| 9.2 | The six stable criteria are assessed below. |
+| 9.3 | **Exception applies:** new device IDs in an existing driver. The
+local rules expressly allow this as an independent ground for inclusion.
+[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15) |
+| 9.4 | The two-line match-table change qualifies for this checkout. The
+software test directly covers the changed behavior, and the hardware
+limitation remains explicit. |
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** for the smaller form | Both
-  word sizes compiled with SMP. Isolated helper tests passed. Testing
-  did not include a booted guest. |
-  | Fixes a real user-facing bug | **PASS** | The wake and PI callers
-  act on an old value that the local implementation can report
-  incorrectly. |
-  | Important issue | **PASS** | Incorrect wake and lock-ownership
-  decisions break application synchronization. |
-  | Small and contained | **FAIL** for the submitted diff; **PASS** for
-  the smaller equivalent | Upstream changes 134 lines before context.
-  The verified equivalent fits the documented 100-line limit in one
-  file. |
-  | No new features or APIs | **PASS** | The smaller form retains the
-  existing operations, signatures, and exported symbols. |
-  | Applies to this tree | **PASS** | Both forms passed the apply check
-  and compiled against v7.3.6. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  synchronization correctness fix.
-- **9.4 Record:** Backport both atomic corrections together in the
-  verified smaller form.
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS for device matching.** The
+patched object compiled, and before-and-after alias tests distinguished
+the 608A correctly. Hardware probe and ECDH remain unverified. |
+| 2. Real user-facing bug or device ID | **PASS.** A correctly named
+device gains a match under the explicit device-ID rule. |
+| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
+The demonstrated impact is hardware availability. The device-ID
+exception applies independently. |
+| 4. Small and contained | **PASS.** One file, two insertions, no
+executable code changed. |
+| 5. No new feature or API beyond the allowed ID addition | **PASS.**
+The new entries select the existing driver and algorithm. |
+| 6. Applies to the local tree | **PASS.** The apply check succeeded and
+the patched file matched the upstream blob. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `HEAD` with `git describe`, `git rev-parse`, and the
-Makefile version. Located the candidate by a file-limited subject search
-and checked its full message and trailers. The normal sandbox initially
-failed because `/tmp` had exhausted its inodes. The repository checks
-then completed outside that sandbox. |
-| 2 | Compared the preimage and postimage, read both complete helper
-bodies, and checked `--numstat` and `--check`. Inspected UML Kconfig,
-the highmem implementation, and the architecture flush-hook definitions
-to determine the actual effect of the 32-bit pointer mismatch. |
-| 3 | Ran line-limited blame, `git show`, release-tag ancestry checks,
-and file- and author-limited history. These established the v5.14
-implementation, v6.19 x86 UML SMP enablement, subsequent file changes,
-and maintainer roles. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`, then read the three archived
-submission threads with `b4 mbox`. The first patch-ID algorithm
-encountered a server error, and this b4 version required separate `-a`
-and `-w` calls. The histogram patch ID matched. Compared the RFC bodies,
-checked Ivanov’s reply, and searched the stable archive mirror after
-direct archive requests failed. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace syscall dispatch, wake decisions, PI callers, and
-exit/exec cleanup. Compared native x86 atomics, UML page handling, and
-generic futex build rules. |
-| 6 | Matched the local and upstream-parent blob IDs and dry-applied
-both diffs. Built both forms as SMP `uaccess.o` objects for i386 and
-x86-64 and disassembled all four objects. The first scratch archive
-attempt included a nonexistent optional filename. The first i386 compile
-lacked a host libc header. Correcting the file list and supplying
-checksum-verified headers in temporary storage resolved both. The
-checkout’s source file remained unchanged. |
-| 7 | Checked `MAINTAINERS`, the latest 20 path-limited UML history
-entries, and the target file’s history and blame. |
-| 8 | Checked UML SMP configuration and startup, shared-key handling,
-bucket locking, old-value comparisons, and robust-futex documentation.
-Ran both forms through the same isolated functional tests using a mock
-page mapping and compiler atomics. All five operations, unsigned
-wraparound, exchange match/mismatch, invalid opcode, access failure, and
-mapping failure passed. |
-| 9 | Compared the actual upstream diff and the 94-line equivalent with
-the local stable rules. **Unverified:** production incidence, out-of-
-tree consumers of the upstream-removed exports, and runtime contention
-in a booted UML guest. The recommendation rests on the checked-out code
-and verified caller contracts. |
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the complete commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected the patch, numstat, hunk context, local table
+  declarations, and driver registration. Confirmed two insertions and no
+  function changes.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, targeted commit searches, `git show` on the driver and 608B
+  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
+  lookup. Compared the local and upstream preimage hashes.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
+  all five messages in the retrieved mailbox and the vendor PDF. Direct
+  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
+  stable-list 608A queries returned no-match responses. Archive coverage
+  beyond those searches is unverified.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace enumeration, both matching paths,
+  probe, lock checks, crypto registration, command construction, and
+  Sleep. Checked the sysfs attribute mode and sibling driver tables.
+- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
+  clean indexed apply check, patched blob, and absence of an equivalent
+  local change.
+- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
+  entries, and the latest 20 path-limited history entries.
+- **Phase 8.** Compiled baseline and patched driver objects in temporary
+  directories against the prepared v7.3.6 tree. `modpost` generated
+  exactly one additional I²C alias and two OF alias forms. Matching
+  checks passed for the 608A, both existing IDs, and an unrelated
+  negative control. The checkout lacks `Module.symvers`, so this
+  verified object compilation and alias generation only. No module load
+  or hardware test was performed.
+- **Phase 9.** Compared those results with the checked-out stable rules,
+  including the explicit device-ID provision. The decision is limited to
+  v7.3.6.
 
 **YES**
 
- arch/um/kernel/skas/uaccess.c | 134 +++++++++++++---------------------
- 1 file changed, 51 insertions(+), 83 deletions(-)
+ drivers/crypto/atmel-ecc.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/um/kernel/skas/uaccess.c b/arch/um/kernel/skas/uaccess.c
-index caef1deef795c..f48f0e7c2497c 100644
---- a/arch/um/kernel/skas/uaccess.c
-+++ b/arch/um/kernel/skas/uaccess.c
-@@ -231,116 +231,90 @@ long strnlen_user(const char __user *str, long len)
- }
- EXPORT_SYMBOL(strnlen_user);
+diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
+index 075f38a67935c..0904bb47fd0a9 100644
+--- a/drivers/crypto/atmel-ecc.c
++++ b/drivers/crypto/atmel-ecc.c
+@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
  
--/**
-- * arch_futex_atomic_op_inuser() - Atomic arithmetic operation with constant
-- *			  argument and comparison of the previous
-- *			  futex value with another constant.
-- *
-- * @op:		operation to execute
-- * @oparg:	argument to operation
-- * @oval:	old value at uaddr
-- * @uaddr:	pointer to user space address
-- *
-- * Return:
-- * 0 - On success
-- * -EFAULT - User access resulted in a page fault
-- * -EAGAIN - Atomic operation was unable to complete due to contention
-- * -ENOSYS - Operation not supported
-- */
--
- int arch_futex_atomic_op_inuser(int op, u32 oparg, int *oval, u32 __user *uaddr)
- {
--	int oldval, ret;
--	struct page *page;
- 	unsigned long addr = (unsigned long) uaddr;
-+	u32 *p, oldval, newval;
-+	struct page *page;
- 	pte_t *pte;
+ static const struct of_device_id atmel_ecc_dt_ids[] = {
+ 	{ .compatible = "atmel,atecc508a", },
++	{ .compatible = "atmel,atecc608a", },
+ 	{ .compatible = "atmel,atecc608b", },
+ 	{ }
+ };
+@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
  
--	ret = -EFAULT;
- 	if (!access_ok(uaddr, sizeof(*uaddr)))
- 		return -EFAULT;
--	preempt_disable();
--	pte = maybe_map(addr, 1);
--	if (pte == NULL)
--		goto out_inuser;
--
--	page = pte_page(*pte);
--#ifdef CONFIG_64BIT
--	pagefault_disable();
--	addr = (unsigned long) page_address(page) +
--			(((unsigned long) addr) & ~PAGE_MASK);
--#else
--	addr = (unsigned long) kmap_atomic(page) +
--		((unsigned long) addr & ~PAGE_MASK);
--#endif
--	uaddr = (u32 *) addr;
--	oldval = *uaddr;
--
--	ret = 0;
- 
- 	switch (op) {
- 	case FUTEX_OP_SET:
--		*uaddr = oparg;
--		break;
- 	case FUTEX_OP_ADD:
--		*uaddr += oparg;
--		break;
- 	case FUTEX_OP_OR:
--		*uaddr |= oparg;
--		break;
- 	case FUTEX_OP_ANDN:
--		*uaddr &= ~oparg;
--		break;
- 	case FUTEX_OP_XOR:
--		*uaddr ^= oparg;
- 		break;
- 	default:
--		ret = -ENOSYS;
-+		return -ENOSYS;
-+	}
-+
-+	preempt_disable();
-+	pte = maybe_map(addr, 1);
-+	if (pte == NULL) {
-+		preempt_enable();
-+		return -EFAULT;
- 	}
-+
-+	page = pte_page(*pte);
- #ifdef CONFIG_64BIT
--	pagefault_enable();
-+	pagefault_disable();
-+	p = page_address(page) + (addr & ~PAGE_MASK);
- #else
--	kunmap_atomic((void *)addr);
-+	p = kmap_atomic(page) + (addr & ~PAGE_MASK);
- #endif
- 
--out_inuser:
--	preempt_enable();
-+	do {
-+		oldval = READ_ONCE(*p);
-+
-+		switch (op) {
-+		case FUTEX_OP_SET:
-+			newval = oparg;
-+			break;
-+		case FUTEX_OP_ADD:
-+			newval = oldval + oparg;
-+			break;
-+		case FUTEX_OP_OR:
-+			newval = oldval | oparg;
-+			break;
-+		case FUTEX_OP_ANDN:
-+			newval = oldval & ~oparg;
-+			break;
-+		case FUTEX_OP_XOR:
-+			newval = oldval ^ oparg;
-+			break;
-+		}
-+	} while (!try_cmpxchg(p, &oldval, newval));
- 
--	if (ret == 0)
--		*oval = oldval;
-+	*oval = oldval;
- 
--	return ret;
-+#ifdef CONFIG_64BIT
-+	pagefault_enable();
-+#else
-+	kunmap_atomic((void *)addr);
-+#endif
-+	preempt_enable();
-+	return 0;
- }
--EXPORT_SYMBOL(arch_futex_atomic_op_inuser);
--
--/**
-- * futex_atomic_cmpxchg_inatomic() - Compare and exchange the content of the
-- *				uaddr with newval if the current value is
-- *				oldval.
-- * @uval:	pointer to store content of @uaddr
-- * @uaddr:	pointer to user space address
-- * @oldval:	old value
-- * @newval:	new value to store to @uaddr
-- *
-- * Return:
-- * 0 - On success
-- * -EFAULT - User access resulted in a page fault
-- * -EAGAIN - Atomic operation was unable to complete due to contention
-- */
- 
- int futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
--			      u32 oldval, u32 newval)
-+				  u32 oldval, u32 newval)
- {
- 	struct page *page;
- 	pte_t *pte;
--	int ret = -EFAULT;
- 
- 	if (!access_ok(uaddr, sizeof(*uaddr)))
- 		return -EFAULT;
- 
- 	preempt_disable();
- 	pte = maybe_map((unsigned long) uaddr, 1);
--	if (pte == NULL)
--		goto out_inatomic;
-+	if (pte == NULL) {
-+		preempt_enable();
-+		return -EFAULT;
-+	}
- 
- 	page = pte_page(*pte);
- #ifdef CONFIG_64BIT
-@@ -350,19 +324,13 @@ int futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
- 	uaddr = kmap_atomic(page) + ((unsigned long) uaddr & ~PAGE_MASK);
- #endif
- 
--	*uval = *uaddr;
--
--	ret = cmpxchg(uaddr, oldval, newval);
-+	*uval = cmpxchg(uaddr, oldval, newval);
- 
- #ifdef CONFIG_64BIT
- 	pagefault_enable();
- #else
- 	kunmap_atomic(uaddr);
- #endif
--	ret = 0;
--
--out_inatomic:
- 	preempt_enable();
--	return ret;
-+	return 0;
- }
--EXPORT_SYMBOL(futex_atomic_cmpxchg_inatomic);
+ static const struct i2c_device_id atmel_ecc_id[] = {
+ 	{ .name = "atecc508a" },
++	{ .name = "atecc608a" },
+ 	{ .name = "atecc608b" },
+ 	{ }
+ };
 -- 
 2.53.0
 
