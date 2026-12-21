@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873425;
-	b=LT2nIglIgYeH4mKQ5nb8Dqzo1umBRtuRKgJoPDua0p9ilepW+V1tYruu3TdXzCNM2HnY
-	 3G8H2RZeCxl446WJuEdnD2dAMJRkRETSWY89s/6I81LhAUnONJ0XPuY8GQ2ext81oPHcJ
-	 VY6XR9++a9vovzaqhxLuy/TWFoE44htr4A9oUWMql5nBdTlbxSJ6UTSOOwqw1Xo9UKz0A
-	 jO6CEj+cjXjpWcxzBv8SNXVBp6wUoeygy9yEijjJZQHRTmC9BjUKC+lpqkIflXPziPXOd
-	 WUMx3df8VwFZzQQpF1GAwcB6c14Lnb1MpdW9NYx/VwvHtPSNQIwwtHbu528soIEfJtw==
+	t=1797873431;
+	b=ldBphsG/XN/Vdosys04s9JCMhHf2aplhlsdvMSpnQNJ//DKDjIkvD0HrcmWTgKjTtFqC
+	 LLPG+buAwq6+f3VeOg7vpqFbsQlhX37mOaRV2WhWh89pRUKvcK8xWZhVVEdJKLq+XkyWg
+	 hGvX6dLe3O0pWs7V9ODiIsjiQN5k1dwQS8H5t3iQAVc/HRgowTd9f4IP9seFJGMkGLMZ4
+	 FdT0+2MCG3vYFk5iQ0LIhiiHaOszczziSSfrFhg3eKvNLAtMdCfTadcOHBB6OZ9IQeUGp
+	 qU/wLtTPxP5EeB5z6PAf6TlvJA/sEQFa738RPI+EtRcO2ngURI4pqNt7KkyhWo1XdwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2dt8jdvvc4IudE7rudz6THaHx2bbRpcDNQcnmnBW9DU=;
-	b=PL/Yl10V9/kJpvt6yBwb6mdIzDvSVG71cHnHbyOkvSY42dUnmH+omFlTz7h1O9S4HsFR
-	 h1BHXi7rmggrYDh0J/ELUuF1OJzovjhonWnWnA7zeBqf6RzwnOjhKbja8APWifE7of+k6
-	 DbZc85iC/qsBpldBBAkr7ykn+I42sxCeX7VJQDpaBcD8HXw3thMFk4N0cdrP+4GJGM3kE
-	 cTnu43yBBAd40rQ8RLQEicA3eslwh0hWIjSAvO1xrnLFJEYO8sBxegkFtCrH/7YrrDXQv
-	 jsnnWbJuzNnTf+2WxKpFS/hsTt88IumSxvBqYg82qaSWwuZ0HDBkor5mkibGrebqtZQ==
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
+	b=iKDjjYVuytjbIqZ+QGymkJaKZVDTwPKcSfe1DQPx20MyqfTfqSduyXRq2zzvoP8ImH/k
+	 fFyZObO3rYrjxh/PolD7r63Y9uk1MuEl8B5TKSk4okX7GZSW/yqQlIw5NPdjniky1RIb8
+	 dWEWtf5D5CHv6dUG7MSHEXnuRXwg5Ih6n7m7JYIVmQYx61q7j5Rz+zKNdo/T/ey6hvGL+
+	 s0E3MBCKJnKzK1bmb1LOlOs6MXIAGdPz1wJHOegAQUjTKlZjptaKUe+3JAAAY1pI7YP9V
+	 u6Rlo3Nn/6ZMkv14dVpLhUPC5QeRo89gbWo7+iPj+MIpsaEP/NfCr8xLw10lz4Ud3fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1VHRdGi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E00606EB27;
-	Mon, 21 Dec 2026 17:17:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606F3AB;
+	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1VHRdGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9942D1F00AC4;
-	Mon, 21 Dec 2026 17:17:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002531F000DD;
+	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873424;
-	bh=2dt8jdvvc4IudE7rudz6THaHx2bbRpcDNQcnmnBW9DU=;
+	s=k20260515; t=1797873430;
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o1VHRdGiQ6k/IL1vAhv6JbdNT6PVu8TNJCxOPVHt56opGboVaY3WYinKrMa9/j9T6
-	 xKntLZNxP276k8+jmaVvjWKPIw8Rt0LxJ5O7l975V2gMhHO85vHz5zvTRJnJyrQGxb
-	 reRJWKOWx88K/Whir6B6NYEwmJ91A8Y2D9dzl6hz2Qv4bJjz9Iu8rbDvMSGc99LeaF
-	 nXUgC9pcRGRfGOZxK098xHgISmAKjSEqX/NtPJVE55fH2UcyKY9tgGENL0FPiu5NF6
-	 9XpVKLMfJ3pb98Mm/vyw9Lanp5p97rgbDXMRQvavy9dvE5yGk4n3zEXGdoibGOI99M
-	 ZF4/80KGYrYKQ==
+	b=fgQZzvLAYQESAJZ3Ws5/OK2WEGPV0E8YHCfFWXv6LU4eOCO1//qqP1PWCks+cSanj
+	 1o8nQUdNvfpIjPj97N4zW1657YxUZOM07zW4WhI+w4LzfjQj0echdPKJouox++zEfG
+	 XOIU2z6stI+k+t5rbEj+Za4fMfZF5KO4SCr6vtQ0jGTOKS1PdxlCM6gV+FB4n8EYo5
+	 ahOd3EuluVbeKs1akcsQqQ/1P38QRLLVUTwESO+bPo0TeFx+psKsqDh/tbsJvJyJM4
+	 4i33xV2BoRrMpV/6WUW8z6A/6Al1R82mZWBdw8haoKDX7fbRr/h7sFTLe2Al6HTY0d
+	 XYZOQCW3DPyBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Sean Young <sean@mess.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: Revert "scsi: target: iscsi: Fix hang for aborted WRITE_PENDING commands"
-Date: Mon, 21 Dec 2026 11:50:36 -0500
-Message-ID: <20261221171316.1184659-121-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: rc: Validate carrier range in LIRC_SET_REC_CARRIER ioctl
+Date: Mon, 21 Dec 2026 11:50:39 -0500
+Message-ID: <20261221171316.1184659-124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,317 +70,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Bogdanov <d.bogdanov@yadro.com>
+From: Sean Young <sean@mess.org>
 
-[ Upstream commit 94196cd3413fba6cf6d1f71d6de401e56caaf29b ]
+[ Upstream commit e252955466d7605921c7c99f97e5b4d234938a11 ]
 
-This reverts commit d5869dae5080e976d4b03cc33eb7ceb527f242bf as it
-introduces double completion of the command and other issues.
+Ensure that the low value of the carrier range is smaller than the
+high value. This fixes an underflow in ite_set_rx_carrier_range().
 
-Signed-off-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Tested-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261027180123.13163-2-d.bogdanov@yadro.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Sean Young <sean@mess.org>
+Acked-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `94196cd3413f` to the checked-out v7.3.6 tree together with
-its immediate follow-up, `cae8db99f395`, in that order.** This tree
-contains both paths that can complete the same aborted iSCSI WRITE. The
-revert removes the extra completion from Data-Out processing. The
-follow-up fixes the original LUN reset hang that the revert alone would
-restore. Both patches apply cleanly, and the reviewer reported 3,000
-successful reset cycles with the pair. [Series test
-report](https://lore.kernel.org/linux-
-scsi/7e08a1f08defd24b42722ce0ad52326ff59236cd.camel@redhat.com/)
+**Backport `e252955466d7` to the checked-out v7.3.6 tree.** Its LIRC
+ioctl accepts a reversed receive-carrier range, and the ITE driver
+returns success after using that range in an unsigned subtraction. The
+patch rejects the request before it changes receiver state. Both hunks
+apply cleanly, both patched files compile, and focused tests passed. The
+verified impact is incorrect receiver configuration. [Local ioctl
+handler](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490) · [ITE
+calculation](/home/sasha/linux-cve/drivers/media/rc/ite-cir.c:197)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `scsi:` is the prefix, `Revert` is the action, and the
-affected subsystem is the iSCSI target. The stated intent is to remove a
-command double completion introduced by `d5869dae5080`. |
-| 1.2 Tags | `Signed-off-by: Dmitry Bogdanov <d.bogdanov@yadro.com>` ·
-`Reviewed-by: Laurence Oberman <loberman@redhat.com>` · `Tested-by:
-Laurence Oberman <loberman@redhat.com>` · `Signed-off-by: Martin K.
-Petersen (Oracle) <mkp@kernel.org>`. The remaining trailer is `Link:` to
-the [original submission](https://patch.msgid.link/20261027180123.13163-
-2-d.bogdanov@yadro.com). |
-| 1.3 Body | The author names `d5869dae5080e976d4b03cc33eb7ceb527f242bf`
-and identifies double completion. The body gives no affected version,
-trace, or details for the additional issues it mentions. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The history
-explains why the code being removed also served a purpose: it unblocked
-a reset waiting for an aborted WRITE. |
+- **1.1 Record:** Subsystem `media: rc`. Action verb `Validate`. The
+  patch checks the ordering of the receive-carrier bounds in
+  `LIRC_SET_REC_CARRIER`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Sean Young
+  <sean@mess.org>` and `Acked-by: Hans Verkuil
+  <hverkuil+cisco@kernel.org>`. The commit carries no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Link`, or stable `Cc`
+  trailer.
+- **1.3 Record:** The author identifies an underflow on the
+  `ite_set_rx_carrier_range()` path. The subtraction itself is in its
+  callee, `ite_set_carrier_params()`. The message gives no affected
+  version, crash trace, or field report. Its wording says the low value
+  must be smaller, but the actual patch allows equal bounds.
+- **1.4 Record:** This is an explicit arithmetic correctness fix. The
+  loopback hunk also changes one observable case involving an unset
+  lower bound. [Submitted
+  patch]​(https://lkml.iu.edu/hypermail/linux/kernel/2609.1/18243.html)
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | One hunk, one function, one file, **+1/−3**. The only
-function changed is `__iscsit_check_dataout_hdr()` in
-[iscsi_target.c](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:1534). |
-| 2.2 Before → after | On solicited Data-Out for an aborted WRITE, a
-final PDU decrements `outstanding_r2ts`. When the count falls below one,
-the current tree stops the timer and calls `target_complete_cmd()`. The
-revert leaves the timer stop and payload discard in place and removes
-the completion call. |
-| 2.3 Mechanism | This is a command-lifetime bug. For an aborted
-command, target core queues abort work and returns before setting
-`TRANSPORT_COMPLETE` or `CMD_T_COMPLETE`. Connection teardown can
-consequently find that same command still `TRANSPORT_WRITE_PENDING` and
-call completion again. [Target-core abort handling](/home/sasha/linux-
-cve/drivers/target/target_core_transport.c:885) · [Connection
-teardown](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:4198) |
-| 2.4 Quality and risk | The diff is the exact inverse of the
-introducing change. It removes one source of duplicate completion
-without changing locking or interfaces. Its standalone risk is concrete:
-discarding the final payload can again leave the reset waiting for
-command release. |
+| 2.1 | **Record:** `drivers/media/rc/lirc_dev.c` adds two lines in
+`lirc_ioctl()`. `drivers/media/rc/rc-loopback.c` removes five in
+`loop_set_rx_carrier_range()`. Two hunks, both within RC. |
+| 2.2 | **Record:** The ioctl previously forwarded any positive upper
+bound to the callback. It now returns `-EINVAL` when the saved lower
+bound exceeds it. Loopback previously rejected both reversed ranges and
+a zero minimum. With the patch, the core rejects reversed ranges, while
+loopback accepts an unset minimum and stores zero. |
+| 2.3 | **Record:** The ITE callback stores both bounds and calls
+`ite_set_carrier_params()`. In receive mode with a nonzero lower bound,
+that helper computes `high_freq - low_freq` using unsigned operands.
+Reversed bounds wrap before the allowance is calculated and clamped. The
+driver then passes that allowance to its hardware programming callback
+and returns success. |
+| 2.4 | **Record:** The ordering check is correctly placed before the
+driver call. Equal positive bounds still work. An omitted lower bound
+still reaches ITE’s explicit zero-minimum branch, which disables
+demodulation. The loopback zero-minimum change is the concrete
+compatibility consideration. |
+
+The relevant local implementations are the [LIRC range
+cases](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490), [loopback
+setter and filter](/home/sasha/linux-cve/drivers/media/rc/rc-
+loopback.c:73), [ITE setter](/home/sasha/linux-cve/drivers/media/rc/ite-
+cir.c:285), and [ITE register writer](/home/sasha/linux-
+cve/drivers/media/rc/ite-cir.c:517).
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame assigns the completion call at line 1538 to Maurizio
-Lombardi’s `d5869dae5080`. Ancestry checks place its first mainline
-release candidate at **v7.3-rc2**. It is an ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed the
-explicit revert target. Its message and diff identify a worker blocked
-in `target_put_cmd_and_wait()` after the target discarded the remaining
-Data-Out. The path-limited history from that commit to `HEAD` contains
-no intervening change to this file. |
-| 3.3 Related history | `ea87981a0ee8` added the connection-close
-completion and is present locally. Upstream, `cae8db99f395` immediately
-follows the candidate and removes the early exits that strand aborted
-WRITEs. |
-| 3.4 Author | Dmitry Bogdanov is a repeat target contributor and
-authored `ea87981a0ee8`, the change on the other side of this
-interaction. The local maintainer entry names Martin K. Petersen, who
-signed the candidate. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:24617) |
-| 3.5 Dependencies | The revert has its required preimage in v7.3.6 and
-applies independently. The companion is needed to preserve progress on
-the original reset path. It is a direct child of the revert and also
-applies here. |
+- **3.1 Record:** Blame traces the ITE subtraction to `620a32bba4a2`,
+  the original driver, first released in v2.6.39. That release’s LIRC
+  handler already forwarded the bounds without comparing them. In v4.16,
+  `42e0442f8a23` moved the handler and `4957133fe32f` reworked its
+  locking. The loopback rejection traces to `801c73c04ad5`, first
+  released in v2.6.38.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
+  the original driver, historical ioctl, and release ancestry
+  independently establishes when the faulty path existed.
+- **3.3 Record:** Recent local changes to the touched files include
+  `b0ce89f6f6ed` for a LIRC-disabled build failure and `dccc0c3ddf8f`
+  for unregister synchronization. Neither supplies a carrier-order
+  check. The candidate was submitted in a series, but its two hunks
+  stand alone.
+- **3.4 Record:** Sean Young is the listed RC-CORE / LIRC maintainer.
+  His local subsystem history includes a related input-validation fix,
+  `926abc5ff330`, for the `ir_toy` transmit carrier. Hans Verkuil is
+  listed as a media subsystem maintainer. [RC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22836) · [Media
+  maintainer roles](/home/sasha/linux-cve/Documentation/driver-
+  api/media/maintainer-entry-profile.rst:384)
+- **3.5 Record:** The candidate uses an existing per-open field,
+  callback, and error code. Comparison with its upstream parent found
+  differences in LIRC unregister and ITE probe, outside the changed
+  path. Applying and compiling the candidate alone confirmed that it
+  needs no companion patch here.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to **v1,
-patch 1/2**, dated October 27. Oberman initially questioned whether
-target core should prevent repeated abort work. Bogdanov acknowledged a
-pre-existing race and explained why the added fabric completion
-increased exposure. After testing, Oberman endorsed the pair. Lombardi,
-author of the reverted commit, also endorsed it. `b4` found no later
-revision of Bogdanov’s series. [Review thread](https://lore-
-kernel.gnuweeb.org/linux-scsi/DMPRS0MF3KC3.1H1C97P5ES18@arkamax.eu/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Petersen, Lombardi, Oberman,
-Mike Christie, Bogdanov, `target-devel`, `linux-scsi`, and
-`linux@yadro.com`. The target maintainer and both lists named in
-`MAINTAINERS` were included. |
-| 4.3 Field evidence | Oberman reported customer vmcore evidence and
-described an Oracle RAC deployment using two iSCSI sessions. Reset
-stalls on that deployment led to hung-task panics. He later reported
-**3,000 reset loops passed** with Bogdanov’s series. The evidence
-identifies one customer environment. [Field
-report](https://lists.openwall.net/linux-kernel/2026/10/27/1484) · [Test
-result](https://lore.kernel.org/linux-
-scsi/7e08a1f08defd24b42722ce0ad52326ff59236cd.camel@redhat.com/) |
-| 4.4 Series | Patch 2/2, `cae8db99f395`, allows the remaining data to
-be processed and the aborted WRITE to reach target core. The reported
-test covered these two patches together. [Companion patch](https://patch
-.msgid.link/20261027180123.13163-3-d.bogdanov@yadro.com) |
-| 4.5 Stable discussion | The stable-archive search found discussion of
-the original hang fix. Searches by candidate hash and series subjects
-found no explicit stable nomination or objection for this revert.
-Oberman’s alternative proposal mentioned stable separately. [Alternative
-proposal](https://lists.openwall.net/linux-kernel/2026/10/27/1484) |
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  archive mirror yielded three submissions of this patch, v3 17/17, v4
+  17/19, and v5 18/20. All three have the same Git patch ID as the
+  commit. The v5 patch had zero direct replies. On September 22, Hans
+  Verkuil explicitly acknowledged the series. [v3
+  submission](https://lists.openwall.net/linux-kernel/2026/09/04/1685) ·
+  [v4 submission](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/0174
+  4.html) · [v5 submission](https://lkml.iu.edu/hypermail/linux/kernel/2
+  609.1/18243.html) · [Hans’s acknowledgement](https://lore-
+  kernel.gnuweeb.org/linux-
+  media/1885a637-54c9-4478-8ff1-6d01caaf603a@kernel.org/)
+- **4.2 Record:** The v5 message was addressed to `linux-media`, Sean
+  Young, and Mauro Carvalho Chehab, with Rik van Riel and `linux-kernel`
+  copied. The headers establish receipt, and Hans’s separate reply
+  establishes his acknowledgement. [Original v5 message](https://lore-
+  kernel.gnuweeb.org/linux-media/fbda0dc5a43e7430bdf5e7c1ce8648902876f97
+  6.1789460680.git.sean@mess.org/)
+- **4.3 Record:** There was no linked bug report. Searching the media
+  archive for the underflow and the ITE callback returned the three
+  patch revisions. No independent incident, affected-user count, or
+  hardware test was verified.
+- **4.4 Record:** The cover letter says patches 7–17 were new in v3,
+  which accounts for this patch first appearing as 17/17. It became
+  18/20 in v5 with the same diff. The other patches covered locking,
+  teardown, and separate driver fixes. [Series discussion](https://lore-
+  kernel.gnuweeb.org/linux-media/cover.1789460680.git.sean@mess.org/T/)
+- **4.5 Record:** The stable archive mirror returned no subject match.
+  Searching for the ITE callback returned older, unrelated timeout
+  discussions. I found no patch-specific stable nomination, objection,
+  or reason to exclude it in the records examined.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `__iscsit_check_dataout_hdr()` is the sole
-modified function. |
-| 5.2 Callers | Its direct callers are `iscsit_check_dataout_hdr()` and
-`cxgbit_handle_iscsi_dataout()`. The wrapper has callers in the software
-iSCSI, Chelsio offload, and iSER receive paths. A shared call site alone
-does not establish a failure on every transport. |
-| 5.3 Callees | In the affected branch, the relevant calls are
-`iscsit_stop_dataout_timer()`, `target_complete_cmd()`, and
-`iscsit_dump_data_payload()`. The middle call reaches
-`target_cmd_interrupted()` through `target_complete_cmd_with_sense()`.
-The aborted branch initializes and queues `target_abort_work`.
-[Completion path](/home/sasha/linux-
-cve/drivers/target/target_core_transport.c:953) |
-| 5.4 Reachability | On software iSCSI, the RX thread dispatches a Data-
-Out PDU to `iscsit_handle_data_out()`, then the wrapper and the modified
-helper. LUN reset marks affected commands aborted and waits for their
-release. This is reachable through an established initiator session. [RX
-dispatch](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:3939) · [Reset
-drain](/home/sasha/linux-cve/drivers/target/target_core_tmr.c:350) |
-| 5.5 Similar paths | The other explicit iSCSI completion is in
-`iscsit_release_commands_from_conn()`. The normal completed-payload path
-instead hands the command to `target_execute_cmd()`, which checks for an
-abort before backend execution. That is the path the companion allows
-completed data to reach. [Payload handling](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:1674) · [Target
-execution](/home/sasha/linux-
-cve/drivers/target/target_core_transport.c:2327) |
+- **5.1 Record:** The only modified functions are `lirc_ioctl()` and
+  `loop_set_rx_carrier_range()`.
+- **5.2 Record:** LIRC registers `lirc_ioctl()` as `.unlocked_ioctl`,
+  and its compat handler forwards to the same operation. The only
+  invocation of `s_rx_carrier_range` found in the local tree is in this
+  ioctl. ITE installs its implementation during probe, and loopback
+  installs its implementation during initialization. [LIRC file
+  operations](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:700) ·
+  [ITE registration](/home/sasha/linux-cve/drivers/media/rc/ite-
+  cir.c:1383) · [Loopback registration](/home/sasha/linux-
+  cve/drivers/media/rc/rc-loopback.c:236)
+- **5.3 Record:** `lirc_ioctl()` reads a `u32` from userspace, takes the
+  device mutex, checks registration, and dispatches. The ITE callback
+  takes its existing spinlock and calls the carrier-programming helper.
+  The loopback callback logs and stores the bounds used by
+  `loop_tx_ir()` to filter carriers. [Ioctl entry](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:362) · [Loopback
+  filter](/home/sasha/linux-cve/drivers/media/rc/rc-loopback.c:95)
+- **5.4 Record:** A process with access to the registered `/dev/lircN`
+  node can reach this path through `ioctl()` in process context. The
+  handle starts zero-initialized. The documented range operation saves
+  the lower bound on that handle and uses the carrier ioctl for the
+  upper bound. These cases contain no capability check. [VFS
+  dispatch](/home/sasha/linux-cve/fs/ioctl.c:583) · [LIRC
+  open](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:127) · [Range
+  API](/home/sasha/linux-cve/Documentation/userspace-api/media/rc/lirc-
+  set-rec-carrier-range.rst:40)
+- **5.5 Record:** ITE and loopback are the two local implementations of
+  the receive-range callback. Loopback already detected reversed bounds.
+  A nearby precedent for checking a hardware parameter in the core is
+  the send-duty-cycle ioctl. [Duty-cycle validation](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:480)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` reports **v7.3.6**, commit
-`1a0388846138`. The Makefile agrees. The local `iscsi_target.c` blob
-exactly matches the candidate’s preimage, including the completion at
-line 1538. |
-| 6.2 Apply check | `git apply --check` passed for the candidate. I then
-applied both commits in order to temporary copies of the two files from
-`HEAD`. Both applied cleanly, and both resulting file hashes exactly
-matched upstream after `cae8db99f395`. No backport adjustment is needed.
-|
-| 6.3 Equivalent fixes | Local ancestry, path history, and the actual
-function bodies confirm the extra completion and the early returns are
-present. I found no equivalent local fix. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. Both the
+  unchecked dispatch and the original ITE subtraction are present.
+  [Kernel version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. I
+  then applied the exact diff to temporary copies of the files from
+  `HEAD` and compiled both patched translation units against the
+  checkout. No adjustment was needed.
+- **6.3 Record:** Local path-limited history and direct source
+  inspection found no equivalent common check. Loopback’s existing
+  driver-specific rejection leaves ITE exposed to the arithmetic error.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — the SCSI target’s iSCSI fabric
-serves storage to initiators. The relevant configuration is
-`CONFIG_ISCSI_TARGET` under `CONFIG_TARGET_CORE`. [Target
-Kconfig](/home/sasha/linux-cve/drivers/target/Kconfig:3) · [iSCSI
-Kconfig](/home/sasha/linux-cve/drivers/target/iscsi/Kconfig:2) |
-| 7.2 Activity | The last 20 local `drivers/target/` commits include
-recent fixes to iSCSI login, authentication, and target-core locking.
-The narrower file history identifies `d5869dae5080` as the latest local
-change to `iscsi_target.c`. |
+- **7.1 Record:** **PERIPHERAL** for the verified hardware impact. The
+  shared code is the media remote-control subsystem’s LIRC interface.
+  ITE consumer infrared receivers are the affected hardware, and `rc-
+  loopback` is the software implementation affected by the second hunk.
+  [RC configuration](/home/sasha/linux-cve/drivers/media/rc/Kconfig:252)
+- **7.2 Record:** RC is active in this checkout. The latest 20 path-
+  limited commits include November fixes for carrier validation,
+  locking, teardown, and error handling. Blame nevertheless dates this
+  particular subtraction to the original ITE driver.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Configured iSCSI storage targets processing initiator
-WRITEs. The documented deployment used two sessions against the target.
-|
-| 8.2 Conditions | The relevant conditions are a pending WRITE, an abort
-during reset, and overlapping command cleanup. Ordinary initiator
-traffic reaches the receive path. Frequency across deployments and
-access by an arbitrary unprivileged user are unverified. |
-| 8.3 Severity | **HIGH** for duplicate command completion. The
-associated recovery failure is **CRITICAL** where a stalled reset
-triggers a hung-task panic, as reported in the customer deployment. The
-field report attributes list corruption and refcount underflow to an
-earlier attempted fix, so those outcomes cannot be assigned specifically
-to this call from that report. [Field
-diagnosis](https://lists.openwall.net/linux-kernel/2026/10/27/1484) |
-| 8.4 Trade-off | **High benefit, low integration risk for the tested
-pair.** The local files match upstream exactly after application. The
-material risk of taking only the revert is restoring the original hang.
-The residual core race raised during review limits any broader claim
-about all abort paths. |
+- **8.1 Record:** The hardware impact concerns kernels built with RC
+  core, LIRC, and `CONFIG_IR_ITE_CIR`, on a system with the
+  corresponding receiver. `CONFIG_RC_LOOPBACK` exposes the software-
+  driver behavior. The checkout’s existing `.config` disables RC core,
+  so I enabled the relevant definitions for the isolated object builds.
+  [RC build wiring](/home/sasha/linux-cve/drivers/media/rc/Makefile:6)
+- **8.2 Record:** The trigger is a reversed range on the same open
+  handle. It is deterministic and requires device access. An
+  unprivileged process can reach the handler if local permissions allow
+  that access. Deployment permissions and trigger frequency are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** The ioctl reports success for an
+  impossible interval, and the ITE receive path calculates a hardware
+  tolerance from a wrapped difference. The subsequent clamp limits the
+  programmed allowance. I found no evidence establishing a panic, memory
+  corruption, or privilege escalation.
+- **8.4 Record:** **Moderate benefit, low risk.** The guard prevents
+  incorrect receiver programming before any state change. The main
+  compatibility cost is specific and tested: setting only an upper bound
+  on a fresh loopback handle now succeeds and stores a zero minimum,
+  where it previously returned `-EINVAL`.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** In favor are the verified local regression, the second
-completion site, customer evidence, independent testing, and clean
-application. Against shipping the revert alone is the documented reset
-hang. The open limits are runtime validation on this exact build, wider
-incidence, and the extent of the residual core race.
-
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7).
+- **9.1 Record:** The evidence for backporting is the verified ioctl-to-
+  hardware path, the age of the bug, clean applicability, successful
+  compilation and boundary tests, and the maintainer acknowledgement.
+  The counterweights are the limited hardware population and the change
+  to loopback’s fresh-handle behavior. Physical receiver behavior and
+  field incidence remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exact reversal of the extra
-completion. Independent testing covered the intended two-patch backport.
-|
-| Fixes a real user bug | PASS | Local code confirms the duplicate path.
-The reviewer reported customer vmcore evidence. |
-| Important issue | PASS | Command double completion and a documented
-storage-reset hang with hung-task panics. |
-| Small and contained | PASS | One hunk, one function, +1/−3. |
-| No new feature or API | PASS | Removes a call and its braces. |
-| Applies to this tree | PASS | Clean apply for the candidate and
-companion, with matching upstream result hashes. |
+| Obviously correct and tested | PASS | Both patched objects compiled.
+Tests of the extracted patched branches and loopback setter passed,
+including rejection without changing stored bounds. |
+| Fixes a real user-facing bug | PASS | The local ioctl accepts reversed
+bounds and the ITE callback returns success after consuming them. |
+| Important issue | PASS | Silently programming receiver tolerance from
+wrapped arithmetic is a concrete device malfunction of moderate
+severity. |
+| Small and contained | PASS | Two inserted lines and five deleted lines
+across two RC files. |
+| No new feature or API | PASS | The patch validates existing ioctls and
+uses their existing error convention. |
+| Applies to the local tree | PASS | Both hunks applied verbatim to
+v7.3.6. |
 
-**9.3 Record:** No exception category is needed. This is a runtime
-regression fix.
-
-**9.4 Record:** Include `94196cd3413f` followed by `cae8db99f395` in the
-same v7.3.y update.
+- **9.3 Record:** No exception category is needed. This is a direct
+  correctness fix.
+- **9.4 Record:** Take the upstream patch as written for this checkout.
+  The verified receiver-programming error justifies the small, tested
+  change.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Used `git describe HEAD`, read the Makefile, located the candidate
-by path-limited subject search, and read its full Git message and
-trailers. The subject search matched on `origin/master`. |
-| 2 | Read `git show --numstat --patch` and the surrounding function at
-`HEAD`. Confirmed +1/−3, the final-PDU condition, timer handling,
-completion, and payload discard. |
-| 3 | Ran line-limited blame, inspected the original and companion diffs
-and parentage, checked ancestry against `HEAD` and release tags, and
-searched path-limited file, function, and author history. These
-established the introducing commit, first release candidate, teardown
-history, and patch order. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
-saved discussion, mirrored thread, and linked field report. Direct web
-access to lore failed, but `b4` retrieved the thread. Scoped stable-
-archive queries found the original fix and returned no matching
-candidate discussion. |
-| 5 | Used `git grep` and source reads in the iSCSI, Chelsio, iSER,
-target transport, and task-management code. Traced receive, abort-work,
-reset-wait, and connection-release paths. |
-| 6 | Compared Git blobs, checked local history and ancestry, dry-ran
-the revert, applied the pair to temporary `HEAD` files, and compared
-both output hashes. The checked-out source files were unchanged. |
-| 7 | Read `MAINTAINERS`, the target and iSCSI Kconfig files, the iSCSI
-Makefile, and the last 20 target-subsystem commits. |
-| 8 | Cross-checked trigger and severity against local control flow,
-Oberman’s customer diagnosis, and his series test result.
-**Unverified:** runtime behavior on this exact v7.3.6 build, population-
-wide frequency, and arbitrary unprivileged reachability. |
-| 9 | Read `Documentation/process/stable-kernel-rules.rst` and evaluated
-the six requested criteria using the local apply results and the
-published series test. |
+| 1 | Checked the repository root, `HEAD`, Makefile, and exact-subject
+path-limited history. Located `e252955466d7` on `origin/master` and read
+its full message and trailers. The project-specific memory directory had
+no memory index. |
+| 2 | Compared the supplied blob IDs, `git show --stat --patch`, and
+both local functions. Read the signedness, subtraction, clamp, hardware
+register write, loopback filter, and zero-minimum ITE branch. |
+| 3 | Ran line-limited blame on all three relevant files, inspected the
+introducing commits and historical sources, and checked adjacent release
+tags with `git merge-base --is-ancestor`. Examined recent file history,
+author history, function-name history, maintainer entries, and the diff
+against the upstream parent. |
+| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
+lore access returned archive errors, including HTTP 403. Retrieved the
+original mail from a mirror, read the v5 thread and acknowledgement, and
+computed patch ID `182de87de6f90df1948d3f6a9abf7a66e59caa09` for each of
+v3, v4, and v5. Searched the media and stable archives by subject and
+callback. |
+| 5 | Semcode was unavailable. Used source searches to trace native and
+compat dispatch, file-handle initialization, device registration, both
+callback assignments, callback invocation, and the two consumers.
+Checked the UAPI documentation and nearby validation. |
+| 6 | Confirmed the relevant working files matched `HEAD`, ran the
+clean-apply check, and applied the patch to temporary copies. Built
+`lirc_dev.o` and `rc-loopback.o` and verified that the objects contain
+the affected function symbols. |
+| 7 | Read RC Kconfig, Makefile, maintainer records, and the 20 most
+recent local RC commits to establish scope and activity. |
+| 8 | Compiled and ran isolated assertions against the patched ioctl
+cases and actual loopback setter. Ordered, equal, reversed, unset-
+minimum, zero-bound, and missing-callback cases all passed. Checked
+stored state after rejection. No live ITE receiver or end-to-end
+hardware test was verified. |
+| 9 | Checked mainline ancestry, the local stable rules, diff size, API
+scope, build results, and behavioral results against all six criteria.
+The decision relies on the verified configuration error and fix. |
 
 **YES**
 
- drivers/target/iscsi/iscsi_target.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/media/rc/lirc_dev.c    | 2 ++
+ drivers/media/rc/rc-loopback.c | 5 -----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 181d8b12b6c9b..26e53d69b77ab 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -1533,10 +1533,8 @@ __iscsit_check_dataout_hdr(struct iscsit_conn *conn, void *buf,
- 		 */
- 		if (se_cmd->transport_state & CMD_T_ABORTED) {
- 			if (hdr->flags & ISCSI_FLAG_CMD_FINAL &&
--			    --cmd->outstanding_r2ts < 1) {
-+			    --cmd->outstanding_r2ts < 1)
- 				iscsit_stop_dataout_timer(cmd);
--				target_complete_cmd(se_cmd, SAM_STAT_TASK_ABORTED);
--			}
+diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
+index 9a97383dd9b57..f7b8f1f66d9bc 100644
+--- a/drivers/media/rc/lirc_dev.c
++++ b/drivers/media/rc/lirc_dev.c
+@@ -492,6 +492,8 @@ static long lirc_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 			ret = -ENOTTY;
+ 		else if (val <= 0)
+ 			ret = -EINVAL;
++		else if (fh->carrier_low && fh->carrier_low > val)
++			ret = -EINVAL;
+ 		else
+ 			ret = dev->s_rx_carrier_range(dev, fh->carrier_low,
+ 						      val);
+diff --git a/drivers/media/rc/rc-loopback.c b/drivers/media/rc/rc-loopback.c
+index 53d0540717b36..9d56e77c9351f 100644
+--- a/drivers/media/rc/rc-loopback.c
++++ b/drivers/media/rc/rc-loopback.c
+@@ -74,11 +74,6 @@ static int loop_set_rx_carrier_range(struct rc_dev *dev, u32 min, u32 max)
+ {
+ 	struct loopback_dev *lodev = dev->priv;
  
- 			return iscsit_dump_data_payload(conn, payload_length, 1);
- 		}
+-	if (min < 1 || min > max) {
+-		dev_dbg(&dev->dev, "invalid rx carrier range %u to %u\n", min, max);
+-		return -EINVAL;
+-	}
+-
+ 	dev_dbg(&dev->dev, "setting rx carrier range %u to %u\n", min, max);
+ 	lodev->rxcarriermin = min;
+ 	lodev->rxcarriermax = max;
 -- 
 2.53.0
 
