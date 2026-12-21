@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874932;
-	b=OjiSvI6RTRbfB1IsUOqIj9f3mDQOHJdWZz0QqQD0me8nkVTgJvwPTFrnnBDyKjrtKQ5l
-	 PeIEp9AobvSkz18kuUntBvSU6yA3wl1hRff4E4IMQIM/i7ULKbSlcuulq+W2RgFeM+9XG
-	 bE4nrO0HywsIzvseoYEbMtuoenSaCRd/ruR97jkA9VF5G9+p9FVIWlPkGs/mR7pjrGWXt
-	 WSzbpU6O6Q31QO8y0Jx09xVzHN6Vjm5qPAfdlBTatR+NrycYJTWHzdmG8AyxgzB4yYLs6
-	 as7ASJwn6w2leNhBat4J4VFUeTFld2i2vGmjfh/PrLEiozmlcqqzQEToVj8pQkZo4JA==
+	t=1797874938;
+	b=GIIPjEdFf1Io9rtLTbWj45hZPcpWGNDehQ72axaF+yhHt5AMPuMqot/x+qxpiwMYg4Td
+	 FpAEpzXEQWFMM5yImJLxDr/4Bu6JrePBiEZ6rSLWAg4TFNyxGd9DeuG8Jl8g7GhoeVajq
+	 0OoLn85n7CE+kxU38Tjmp4Av18rGCLVaxFmgg2ceQ3UZtKCDKhuLwMT74DWTsnc6XNhW+
+	 IGVSPB9iU15K39bkuvFSM0VLsMi6ie7yiErTA8/s4zkKGIriWp7fVfQ00xKBjlfY8M7Q/
+	 Yy5V69xVd2Nhbi/l7Rau2r09jZLaz3xMxZV/GInPyak8PvADDBn/SR/btOm7jlpsMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=V4qHduf1qUBD6bVgbRhlFciQUN+927IZuNlCMVMkpLE=;
-	b=iCMxNqdOwP4sn6xS0FXdyl6Fc0zyUEoM7m+47juNa95tBOOA9VawEK3EfMIwA+KnmK+S
-	 hlVhJsBq8mcpJED2c0Msg0cwNpxSfAC9IUQfU9nrfm8YTzG1DrSoNd/+GyZOBJqW47I28
-	 p+VPvVOXX/U0itxaVEsFxWxXMYT5ddayYnAiic1nR0Axq0o+hF102+ASJq2ZNveodAywb
-	 rZOA25uFd9A1vxQfbVmR9lBDcD/eEOSZYwUsmARLb+e061ex8JcgbPftR5U+00sKmdBIA
-	 kdyEQjkWSCL93nPRO1bq6DcXkfLiCUJMTknFMf1w9lJu4UGrRYU9up1EWekN8oT0z/A==
+	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
+	b=1cr+R1uVAzDhz/m8iXlM7bXj/20s7YZdavz5AQxF3X1+xCoR2kxo+PKqLBOVkk4w5+qM
+	 XCbQT1GvQxQlFollY8PnKRjf4kH2bHNHZ/gktMYS9ygRJk9g5RO4YKu205rdCvLAzDkJj
+	 zaDsASW74kMcfEJ772+n7UIebZ/0nnSctGcTT8OLMRzPpOy13to4of+yaWs5UpWHY/E5J
+	 YYJP85NRuhDfLmDGRHzs+oBhBmfbg0A54/R5l5RDXexIzCoWDpB/11XL2VwQaY4UD6O+U
+	 mAKHoll9h4niulqDaGr40jmbA+6UIiHHCxGZGMRFn+64m/am6MEltOGngLSVOKiOU1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=finoR4Rm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDCF60730CB;
-	Mon, 21 Dec 2026 17:42:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD47E6085E0E;
+	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=finoR4Rm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB22A1F000DA;
-	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5lJDdE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337081F000DE;
+	Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874932;
-	bh=V4qHduf1qUBD6bVgbRhlFciQUN+927IZuNlCMVMkpLE=;
+	s=k20260515; t=1797874938;
+	bh=7sf/8MHq8h0yZfxv1Nh4p0/c2W2m4SWSqjuA4Q1JleE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=finoR4RmqR0seONhOV8QzSW0eGVZrh13wdhvVvlvE6CdnZJxqW8Edj4iyaXWl25qO
-	 0h4r4RBnzFGR6p8linKWTxzp5JkaLzlFBe9NjgxMgrVpNhsLd3Iy7Qsz3ZToARwFbd
-	 a3dz66B0fygsOfpdp1KdLRyC2qZ7lx5ANseZmZElD9d4g9v75uoTGsmXRZ3Vg+80tN
-	 PiK0ZvtPFbPuCpYDq7EQkGzWljapJXpyi4OyW4XCu22B7gpKA7BI9OhqPiCVVOlFZT
-	 hBYgG6Qq6ghH8DLMySuo5IiTwJdMPYBFm0gEguCa2ZUDSiHiilzBuo00ZWaVF61/GB
-	 yasCfwAHSQtKA==
+	b=ol5lJDdE5dSySVUijBcG6PqNNNURSNte87k43l2/eERoX66uLsX/NPXWklRmnTshj
+	 eY38fmZO4CO3iuyudN1OFiUFG70o30ufnhAzp506qS/8sRC8LYsck3vhKcsqysqkgA
+	 8pUM0epNMU4MVGJbS+Hbl4E2WQGaKFJ2n1KNs4OmxDz08MOIXvUlAa6z1rD/40FAzU
+	 H6cY6hzv7+aGjILvWk85Vsk/IrR6XYBJEnYQpbf+TNrWGAzGqooUZVDZveEVXS0MR1
+	 PVU2/AsUjlmQTcSLCvECC2nVb1XszNhT68u8uphX16f0AaKbe/Hqg5eIN/e99MQlnC
+	 Qcfr62jYrlciA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steve Kaznak <skaznak@protonmail.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Rouven Czerwinski <rouven.czerwinski@linaro.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	lxu@maxlinear.com,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] media: ipu-bridge: Add OV01A1B sensor config
-Date: Mon, 21 Dec 2026 12:04:20 -0500
-Message-ID: <20261221171316.1184659-945-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: phy: mxl-gpy: add 2.5G for MXL86211C
+Date: Mon, 21 Dec 2026 12:04:23 -0500
+Message-ID: <20261221171316.1184659-948-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,304 +75,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steve Kaznak <skaznak@protonmail.com>
+From: Rouven Czerwinski <rouven.czerwinski@linaro.org>
 
-[ Upstream commit df36316fdd9753799304395b69fc70ddbb45e1a9 ]
+[ Upstream commit 83cfac9d70cbc502c763f6ef259fb18f9d27081f ]
 
-Add the Omnivision OV01A1B (ACPI HID OVTI01AB) to the
-ipu_supported_sensors[] table, with the same single 400 MHz link
-frequency as the OV01A10 and OV01A1S entries it shares a comment with.
+The MXL86211C also supports 2.5G via 2500BASEX, switch the config init
+to indicate support for that mode. Datasheet checks indicate that the
+2.5G speed indication is the same between GPY211 & MXL86211C.
 
-The sensor is the IR camera in the Dell XPS 13 Plus 9320, behind an
-Intel Vision Sensing Controller (IVSC). Commit 36eab90d3f4f ("media:
-i2c: ov01a10: Add ov01a1b support") added driver support for it, but
-without a bridge entry no fwnode graph endpoint is created, so the
-driver never binds and the camera is not enumerated.
+The same should be true for MXL86252 & MXL86282, those are not modified
+for a lack of testing hardware.
 
-Tested on an XPS 13 Plus 9320: the sensor binds and streams 1296x816
-Y10 at 30 fps.
+With this change 2.5G negotiates correctly with a Mikrotik
+CRS310-8G+2S+IN.
 
-Signed-off-by: Steve Kaznak <skaznak@protonmail.com>
-Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Rouven Czerwinski <rouven.czerwinski@linaro.org>
+Link: https://patch.msgid.link/20260924-mainline-rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `df36316fdd97` to the checked-out v7.3.6 tree.** Its
-`ov01a10` driver already recognizes `OVTI01AB` and supports the required
-400 MHz link frequency. The IPU bridge omits that ID, so the Dell XPS 13
-Plus 9320 IR sensor waits for an endpoint the bridge never creates. The
-upstream patch applies unchanged and the patched bridge object compiles
-against this checkout. The author also verified capture on the affected
-laptop. [Local bridge table](/home/sasha/linux-
-cve/drivers/media/pci/intel/ipu-bridge.c:78) · [Local sensor probe
-check](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:943) ·
-[Hardware test](https://lore.kernel.org/linux-
-media/20260815022320.728925-1-skaznak@protonmail.com/)
+Backport `83cfac9d70cb` to the checked-out **v7.3.6** tree. Its
+MxL86211C driver already recognizes a negotiated 2.5 Gb/s link, but its
+initializer omits the MAC-facing interface mode needed for phylink to
+validate that speed. The one-line fix applies cleanly, and the author
+verified 2.5 Gb/s negotiation with a MikroTik CRS310-8G+2S+IN. [Local
+driver entry](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1405) ·
+[Hardware test report](https://lore.kernel.org/netdev/20260924-mainline-
+rouven-mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `media: ipu-bridge`. Action `Add`. The change supplies
-the bridge configuration for the OV01A1B IR sensor. |
-| 1.2 | `Signed-off-by: Steve Kaznak <skaznak@protonmail.com>` ·
-`Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>` · `Reviewed-by:
-Hans de Goede <johannes.goede@oss.qualcomm.com>` · `Signed-off-by:
-Sakari Ailus <sakari.ailus@linux.intel.com>`. These are the four
-trailers. The hardware test is in the body. |
-| 1.3 | The author identifies the missing firmware-node graph endpoint
-as the reason the sensor fails to bind. He names driver-support commit
-`36eab90d3f4f` and reports **1296×816 Y10 at 30 fps** after the change.
-The message gives no affected kernel version.
-[Submission](https://lore.kernel.org/linux-
-media/20260815022320.728925-1-skaznak@protonmail.com/) |
-| 1.4 | “Add” describes a functional fix. The sensor already has a
-matching driver, but users lose the entire IR camera on the reported
-system. |
+- **1.1 Record:** Subsystem `net: phy: mxl-gpy`, verb `add`. The stated
+  intent is to enable 2.5 Gb/s negotiation on an MxL86211C through
+  2500BASE-X.
+- **1.2 Record:** The committed trailers are `Reviewed-by: Andrew Lunn
+  <andrew@lunn.ch>`, `Signed-off-by: Rouven Czerwinski
+  <rouven.czerwinski@linaro.org>`, `Link:
+  https://patch.msgid.link/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org`, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. The original v2 email additionally
+  carries a `Fixes:` trailer. There is no independent `Tested-by` or
+  `Reported-by` in the commit.
+  [Commit](https://git.kernel.org/netdev/net-next/c/83cfac9d70cb) ·
+  [Posted v2](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **1.3 Record:** The author reports successful 2.5 Gb/s negotiation
+  after correcting the initializer. The message identifies the switch
+  and explains the compatible speed encoding. It gives neither an
+  affected kernel version nor the exact pre-fix link speed.
+- **1.4 Record:** Despite the verb `add`, this corrects incomplete
+  support for a PHY already bound to the driver. Both the silicon and
+  the existing driver status path support 2.5 Gb/s. [MaxLinear product s
+  pecification](https://www.maxlinear.com/product/interface/ethernet/eth
+  ernet-transceivers-phy/mxl86211c) · [Driver status
+  path](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:652)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/media/pci/intel/ipu-bridge.c`, **+2/−1**, one
-hunk in `ipu_supported_sensors[]`. No function changes. |
-| 2.2 | The hunk updates the family comment and inserts
-`IPU_SENSOR_CONFIG("OVTI01AB", 1, 400000000)` between `OVTI01A0` and
-`OVTI01AS`. During initialization, the bridge can now match this HID and
-publish its single link frequency. |
-| 2.3 | Hardware enumeration omission. On a system relying on the
-bridge, skipping the HID leaves the sensor without an endpoint.
-`ov01a10_check_hwcfg()` then returns `-EPROBE_DEFER` before V4L2 sensor
-registration. [Probe check](/home/sasha/linux-
-cve/drivers/media/i2c/ov01a10.c:943) · [Registration](/home/sasha/linux-
-cve/drivers/media/i2c/ov01a10.c:1061) |
-| 2.4 | The ID matches the local driver’s OV01A1B configuration, and 400
-MHz is the sole entry in its frequency menu. The patch uses the existing
-initializer and preserves HID ordering. Regression risk is low and
-concentrated on systems exposing the added ID. [ACPI
-match](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:1105) ·
-[Frequency menu](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:213)
-|
+- **2.1 Record:** One file, `drivers/net/phy/mxl-gpy.c`, with one
+  insertion and one deletion. The sole hunk changes `.config_init` in
+  the MxL86211C entry of `gpy_drivers[]`. No function body changes.
+- **2.2 Record:** Before the patch, `gpy_config_init()` programs the
+  receive-error counter. Afterward, `gpy21x_config_init()` sets the
+  `2500BASEX` and `SGMII` bits in `phydev->possible_interfaces`, then
+  calls `gpy_config_init()` and returns its result. This is the normal
+  PHY initialization path. [Both callbacks](/home/sasha/linux-
+  cve/drivers/net/phy/mxl-gpy.c:338)
+- **2.3 Record:** The bug is an incomplete declaration of MAC-facing
+  interfaces. The driver already decodes 2.5 Gb/s and selects 2500BASE-X
+  for that speed. The patch makes that information available earlier,
+  when phylink validates supported and advertised link modes. [Speed
+  handling](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:585) ·
+  [phylink validation](/home/sasha/linux-
+  cve/drivers/net/phy/phylink.c:2015)
+- **2.4 Record:** Regression risk is low. The wrapper preserves the
+  original register write and error return. The material behavior change
+  is that phylink now validates the intersection of the declared PHY
+  interfaces and the host interfaces. A host declaring neither mode
+  would fail that validation. [Interface check](/home/sasha/linux-
+  cve/drivers/net/phy/phylink.c:2025)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the adjacent bridge rows to `6fca71fac4c8` and
-`440de616e76e`. The omission became consequential when `36eab90d3f4f`
-added the `OVTI01AB` driver match. Ancestry and tagged source establish
-that the mismatch was present by **v7.0-rc1**, first released in
-**v7.0**. |
-| 3.2 | There is no `Fixes:` trailer. I followed the body reference
-instead. `36eab90d3f4f` added the ACPI match and
-`MEDIA_BUS_FMT_Y10_1X10` configuration. It is an ancestor of local
-`HEAD`. |
-| 3.3 | Local bridge history includes other sensor entries, such as
-OV5675 in `d6576b85d3fe`, and separate IVSC lookup and error-path fixes.
-The candidate is a standalone table change. |
-| 3.4 | Path-limited author history found this submission in Steve
-Kaznak’s upstream media history and no earlier media commit by him in
-local `HEAD`. Hans de Goede authored the prerequisite. Sakari Ailus is
-listed as a maintainer of both the sensor driver and IPU6. [Sensor
-maintainers](/home/sasha/linux-cve/MAINTAINERS:20136) · [IPU6
-maintainer](/home/sasha/linux-cve/MAINTAINERS:13238) |
-| 3.5 | The required sensor support, bridge macro, and graph-building
-code are present. Upstream changes to other sensors’ clock handling are
-unnecessary for this entry. The unchanged patch passed both an
-applicability check and object compilation. |
+- **3.1 Record:** `git blame` traces the callback assignment to
+  `9d844da693d6`, which introduced the MxL86211C driver entry. Ancestry
+  checks place it after v6.18 and in v6.19-rc1, v6.19, and local `HEAD`.
+  Its first mainline release was v6.19.
+- **3.2 Record:** Although the committed message has no `Fixes:`
+  trailer, posted v2 names `9d844da693d6` explicitly. Its diff confirms
+  that the model was registered with `gpy_config_init` from the start.
+  Subsequent local file history includes SGMII in-band configuration and
+  PHY statistics. The original assignment persists. [Introducing commit]
+  (https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co
+  mmit/?id=9d844da693d6d0813714d9b5b7a58ac05c4cf7f0)
+- **3.3 Record:** The relevant earlier change is `59f95f5da813`, which
+  introduced `gpy21x_config_init()` to populate the GPY21x interface
+  bitmap. The two posted revisions each contain one patch.
+- **3.4 Record:** Rouven Czerwinski authored the change and reported the
+  hardware result. A path-limited author search through the candidate
+  found only this commit under `drivers/net/phy/`. `MAINTAINERS` lists
+  Xu Liang for the MaxLinear driver and reviewer Andrew Lunn as an
+  Ethernet PHY Library maintainer. [Driver
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:16238) · [PHY
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:9760)
+- **3.5 Record:** Both the model entry and the helper are ancestors of
+  local `HEAD`. The candidate introduces no new symbol and requires no
+  companion patch.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list and hardware evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed diff to v2 by exact patch ID. It
-found v1 on August 5 and v2 on August 15, 2026. Mehdi requested HID sort
-order in v1. Steve corrected it in v2, and Hans reviewed v2. Neither
-retrieved thread contained a NAK or a stable nomination. [v1
-discussion](https://lore.kernel.org/linux-
-media/20260805021154.51404-1-skaznak@protonmail.com/) · [v2
-review](https://lore.kernel.org/linux-media/6d0b08b4-c786-46be-
-bf03-ed957d52bc72@oss.qualcomm.com/) |
-| 4.2 | `b4 dig -w` confirmed the recipients included Sakari Ailus, Hans
-de Goede, Mehdi Djait, Mauro Carvalho Chehab, Hans Verkuil, `linux-
-media`, and `linux-kernel`. Mehdi and Hans supplied the recorded
-reviews. |
-| 4.3 | An independent XPS 9320 report records `i2c-OVTI01AB:00` pending
-deferred probe while waiting for the graph endpoint. It also describes a
-separate camera-ownership timeout. The deferred-probe observation
-corroborates this fix. The author’s successful stream and this second
-user’s observation provide two firsthand accounts. [Independent hardware
-report](https://lore.kernel.org/all/bf3226bd-
-cf95-40c1-8440-47c8d622df16@gmail.com/) |
-| 4.4 | Both revisions were single-patch submissions. The archive search
-by author and bridge returned those two revisions. |
-| 4.5 | The stable-list archive returned “No results found” for `OV01A1B
-OR OVTI01AB`. That establishes the result of this search only. |
+- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its `-a` output
+  listed only v1, but retrieving the threads by message ID recovered
+  both v1 and v2. They have identical patch IDs. V2 corrected the part
+  and switch names and added the `Fixes:` trailer after automated
+  review. Andrew Lunn reviewed v1. The retrieved threads contain no code
+  objection or NAK. V2 was the latest revision found. [V1
+  discussion](https://lore.kernel.org/netdev/20260922-mainline-rouven-
+  mxl2g5-v1-1-a0ed53631a5f@linaro.org/) · [V2
+  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Xu Liang, Andrew Lunn,
+  Heiner Kallweit, Russell King, networking maintainers, `netdev`, and
+  `linux-kernel` were included. Andrew supplied the recorded review.
+  [Review reply](https://lore.kernel.org/netdev/b281721e-fcb3-4302-9bb8-
+  589333d9cda8@lunn.ch/)
+- **4.3 Record:** The author’s MikroTik test is the firsthand hardware
+  result I found. The MaxLinear datasheets independently confirm that
+  both chips encode 2.5 Gb/s as `0b100` in `PHY_MIISTAT.SPEED[2:0]`,
+  matching the local driver. The number of affected installations is
+  unknown. [MxL86211C datasheet](https://mm.digikey.com/Volume0/opasdata
+  /d220001/medias/docus/8880/MXL86211C-AQB-T.pdf) · [GPY211 datasheet](h
+  ttps://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8893/61781
+  0.pdf)
+- **4.4 Record:** This is a standalone change. The author explicitly
+  excluded MxL86252 and MxL86282 because testing hardware was
+  unavailable. [V2
+  submission](https://lore.kernel.org/netdev/20260924-mainline-rouven-
+  mxl2g5-v2-1-fc8367a4c3ad@linaro.org/)
+- **4.5 Record:** The automated netdev reviewer suggested identifying
+  the introducing commit so stable users could receive the fix. No human
+  reviewer explicitly nominated it in the retrieved discussion. A
+  broader archive search returned the submission and netdev replies.
+  Direct stable-list queries failed, so separate stable-list discussion
+  remains unverified. [Review discussion](https://lore.kernel.org/netdev
+  /179021686449.2160803.8908232708246171616@kernel.org/)
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only changed symbol is the static data table
-`ipu_supported_sensors[]`. |
-| 5.2 | Its two direct readers are `ipu_bridge_ivsc_is_ready()` and
-`ipu_bridge_connect_sensors()`, both called by `ipu_bridge_init()`. The
-affected platform reaches initialization from IPU6 PCI probe through
-`ipu6_isys_init()`, and the IVSC `mei_csi_probe()` also calls it.
-[Bridge initialization](/home/sasha/linux-
-cve/drivers/media/pci/intel/ipu-bridge.c:947) · [IPU6
-caller](/home/sasha/linux-cve/drivers/media/pci/intel/ipu6/ipu6.c:378) ·
-[IVSC caller](/home/sasha/linux-
-cve/drivers/media/pci/intel/ivsc/mei_csi.c:657) |
-| 5.3 | `ipu_bridge_connect_sensor()` matches enabled ACPI devices by
-HID, creates the firmware-node properties and connection nodes,
-registers the node group, and attaches the secondary firmware node. The
-table supplies the values for the endpoint’s `link-frequencies`
-property. [Connection path](/home/sasha/linux-
-cve/drivers/media/pci/intel/ipu-bridge.c:813) · [Property
-construction](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
-bridge.c:543) |
-| 5.4 | On the sensor side, `ov01a10_probe()` calls
-`ov01a10_check_hwcfg()` and propagates its error. A missing endpoint
-therefore stops probe before registration. This happens during device
-enumeration without a userspace capture request. [Probe error
-propagation](/home/sasha/linux-cve/drivers/media/i2c/ov01a10.c:1019) |
-| 5.5 | The two neighboring bridge entries use precisely the same one-
-frequency initializer. The OV5675 addition is another instance of
-supplying a missing bridge configuration for an existing sensor driver.
-|
+- **5.1 Record:** The changed object is `gpy_drivers[]`. The two
+  relevant existing functions are `gpy_config_init()` and
+  `gpy21x_config_init()`.
+- **5.2 Record:** `phy_init_hw()` clears `possible_interfaces`
+  immediately before invoking `phydev->drv->config_init()`.
+  Consequently, the old callback leaves the bitmap empty.
+  `phy_attach_direct()` calls `phy_init_hw()` during attachment.
+  [Callback dispatch](/home/sasha/linux-
+  cve/drivers/net/phy/phy_device.c:1364) ·
+  [Attachment](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1875)
+- **5.3 Record:** With the two bits set, `phylink_validate_phy()`
+  validates the modes common to the MAC and PHY. With an empty bitmap it
+  uses a fallback whose behavior depends on the starting interface,
+  Clause 45 status, and rate matching. The old code therefore does not
+  establish a universal 1 Gb/s ceiling on every board. [Validation and
+  fallback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2025)
+- **5.4 Record:** One verified administrative bring-up path is
+  `stmmac_open()` → `stmmac_init_phy()` → `phylink_fwnode_phy_connect()`
+  → `phy_attach_direct()` → `phy_init_hw()`. After attachment, phylink
+  calls `phylink_bringup_phy()` and validates the bitmap. This
+  establishes ordinary interface-open reachability. The author did not
+  identify the test system’s MAC driver. [MAC open](/home/sasha/linux-
+  cve/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:4225) · [Attach
+  and validate](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2337)
+- **5.5 Record:** The GPY211B/C, GPY212B/C, and GPY215B/C entries
+  already use the same wrapper. The candidate changes only the tested
+  MxL86211C entry. [Sibling entries](/home/sasha/linux-
+  cve/drivers/net/phy/mxl-gpy.c:1185)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138`.
-The bridge table skips `OVTI01AB`, while the local sensor driver
-explicitly matches it. |
-| 6.2 | `git apply --check --index --verbose` accepted the upstream hunk
-at line 75 with a 13-line offset. No edits were required. An isolated
-build of the patched `ipu-bridge.o` succeeded against the checkout’s
-generated 7.3.6 headers. |
-| 6.3 | Searching local driver, architecture, and include sources found
-`OVTI01AB` only in the sensor driver. Path-limited history and the
-current bridge table showed no equivalent bridge fix. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The Makefile agrees. The checked-out MxL86211C entry
+  still selects the generic initializer. [Local
+  assignment](/home/sasha/linux-cve/drivers/net/phy/mxl-gpy.c:1408)
+- **6.2 Record:** The entire local driver file has the same Git blob ID,
+  `0da2d4e9d8548…`, as the candidate’s parent. `git apply --check
+  --verbose` succeeded on the upstream diff. No backport adjustment is
+  needed.
+- **6.3 Record:** The path-limited history search found the earlier
+  GPY21x helper change. Inspection of the MxL86211C entry and the
+  bitmap-clearing call confirms the omission is still present in this
+  checkout.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** This is Intel camera bridge code with a
-hardware-specific impact. |
-| 7.2 | The recent Intel media and bridge histories show active
-maintenance, including sensor additions, IVSC corrections, and IPU6
-fixes. |
+- **7.1 Record:** **PERIPHERAL** for this decision. The changed line
+  selects a callback for one hardware model within the Ethernet PHY
+  subsystem.
+- **7.2 Record:** The local PHY subsystem is active. Its latest 20
+  commits include November fixes for Marvell, Realtek, and Qualcomm
+  PHYs. The latest local change to `mxl-gpy.c` was the March statistics
+  commit `05c1fc56d37b`.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is systems with an enabled `OVTI01AB`
-sensor that rely on the IPU bridge to construct the graph. The verified
-example is the Dell XPS 13 Plus 9320. Relevant configuration includes
-`CONFIG_IPU_BRIDGE` and `CONFIG_VIDEO_OV01A10`. [Bridge
-configuration](/home/sasha/linux-cve/drivers/media/pci/intel/Kconfig:7)
-· [Sensor configuration](/home/sasha/linux-
-cve/drivers/media/i2c/Kconfig:409) |
-| 8.2 | The trigger is ordinary device probe on that configuration. The
-missing table entry is deterministic and requires neither special timing
-nor an unprivileged user action. |
-| 8.3 | **MEDIUM system severity, complete loss of the affected
-camera.** The sensor cannot finish probing, so users cannot capture IR
-frames from it. The observed failure is sufficient to justify a
-hardware-specific stable fix. |
-| 8.4 | **High benefit on affected hardware, low regression risk.** The
-author demonstrated working capture. The only executable effect of the
-diff comes from the added HID being considered by the existing bridge
-logic. |
+- **8.1 Record:** Affected users have an MxL86211C bound to
+  `CONFIG_MAXLINEAR_GPHY` and a host and link partner capable of using
+  the 2.5 Gb/s path. [Driver build selection](/home/sasha/linux-
+  cve/drivers/net/phy/Makefile:75)
+- **8.2 Record:** The omission occurs during normal initialization of
+  this model. Its visible effect depends on the MAC interface
+  configuration and link partner. The traced userspace interface-up path
+  requires `CAP_NET_ADMIN` in the relevant network namespace. The
+  evidence establishes a hardware functionality issue. [Rtnetlink
+  capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **MEDIUM severity.** The user-visible failure is loss
+  of the PHY’s rated 2.5 Gb/s operation on the reported setup. The exact
+  fallback speed was not measured in the published report.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch restores a documented operating speed by reusing a
+  tested callback. The main verification limit is coverage of other MAC
+  and board configurations.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** confirmed local omission, prerequisite present,
-independently observed probe failure, successful hardware test, two
-reviews, clean application, and successful object compilation.
-**Limits:** the benefit is hardware-specific. I did not independently
-boot the patched checkout on an XPS 9320. |
-| 9.2 | **1. PASS** — ID and frequency verified, hardware test reported.
-**2. PASS** — independent deferred-probe report and matching local code.
-**3. PASS** — the omission disables the IR camera. **4. PASS** — one
-file, +2/−1. **5. PASS** — existing driver and API. **6. PASS** — exact
-upstream patch applies and compiles. |
-| 9.3 | **Device-ID exception.** The local stable rules explicitly admit
-a device-ID addition. The accompanying frequency is required by this
-bridge table’s format and matches the existing driver. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) · [Initializer](/home/sasha/linux-cve/include/media/ipu-
-bridge.h:20) |
-| 9.4 | Backport the upstream commit unchanged to this checkout. |
+- **9.1 Record:** Evidence for backporting includes the original faulty
+  assignment in `HEAD`, matching register documentation, a successful
+  hardware test, PHY maintainer review, existing use of the helper, and
+  a clean apply. The principal counterweight is that explicit interface
+  validation can reject a host with no common mode. No such regression
+  was reported in the retrieved threads. Wider hardware coverage and
+  separate stable-list discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Callback semantics and both
+  datasheets agree. The author tested negotiation on hardware. |
+  | Fixes a real user-visible bug | PASS | The existing driver omitted a
+  mode needed for 2.5 Gb/s operation on the reported setup. |
+  | Important issue | PASS | Loss of the device’s rated link speed is a
+  material hardware functionality failure. |
+  | Small and contained | PASS | One callback assignment in one model
+  entry, +1/−1. |
+  | No new feature or API | PASS | Reuses an existing driver path for a
+  documented capability of an already-supported PHY. |
+  | Applies to the local tree | PASS | Identical preimage and successful
+  `git apply --check`. |
+
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary rule for a real hardware bug affecting users.
+- **9.4 Record:** Recommend backporting the upstream change unchanged to
+  the checked-out v7.3.6 tree.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject and body to
-  `df36316fdd9753799304395b69fc70ddbb45e1a9` by path-limited history and
-  inspected its author, committer, message, and trailers with `git
-  show`.
-- **Phase 2.** Inspected the complete patch and `--numstat`. Compared
-  the initializer with the local ACPI ID, Y10 configuration, and
-  frequency menu.
-- **Phase 3.** Blamed the bridge rows and sensor match, inspected
-  `36eab90d3f4f`, and checked ancestry against `HEAD` and release tags.
-  Reviewed path-limited file, author, and prerequisite histories plus
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`; read both revision
-  threads and the independent hardware report. Direct web access to lore
-  failed, but `b4` and public-inbox mailbox queries supplied the
-  messages. A separate September report was available only through a
-  maintainer reply; its parent returned HTTP 404 and was excluded from
-  the firsthand evidence.
-- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
-  identified both table readers, bridge callers, graph construction,
-  frequency propagation, and the sensor’s early probe return.
-- **Phase 6.** Checked the tag, Makefile version, target-file status,
-  local HID occurrences, related history, and indexed patch
-  applicability. Applied the patch to a temporary copy and compiled
-  `ipu-bridge.o` with bridge support enabled for that object. The
-  resulting ELF object contains `OVTI01AB`. This was an object build;
-  the streaming result is the author’s hardware test.
-- **Phase 7.** Reviewed the latest 20 path-limited commits in the Intel
-  media directory and the bridge file.
-- **Phase 8.** Checked Kconfig, the enabled-ACPI-device filter, probe
-  error propagation, and both firsthand hardware accounts. Deployment-
-  wide prevalence remains unverified.
-- **Phase 9.** Compared the diff, hardware evidence, and local
-  applicability results with this checkout’s
-  `Documentation/process/stable-kernel-rules.rst`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. Located the candidate with a range- and path-limited subject
+search. Read its full message and trailers. |
+| 2 | Inspected `git show --numstat --patch`, the driver table, and both
+initializer bodies. Confirmed one changed assignment and preservation of
+the original register write and return value. |
+| 3 | Blamed the entry and wrapper, inspected both introducing commits,
+checked release and `HEAD` ancestry, and searched file history, callback
+history, author history, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`, retrieved both threads with `b4 mbox
+-c`, read the replies, and compared patch IDs. Searched by part number,
+switch, author, and stable list. Direct web archive reads failed,
+including HTTP 403 on retry. An initial uninitialized b4 library query
+was corrected. The broader search succeeded, while stable-only queries
+remained unavailable. Compared both vendor register tables with the
+driver constants. |
+| 5 | Semcode was unavailable. Used scoped source searches and function
+reads to trace callback dispatch, attachment, MAC open, phylink
+validation, speed handling, and the six sibling entries. |
+| 6 | Compared driver blob IDs, checked for local file changes,
+inspected targeted history, checked candidate ancestry, and dry-ran the
+upstream patch. The file matched the upstream preimage and the dry run
+passed. |
+| 7 | Read driver and PHY library maintainer entries and the latest 20
+path-limited subsystem commits. |
+| 8 | Checked Kconfig, Makefile selection, the rtnetlink privilege
+check, and the reported hardware result. I did not independently build
+the kernel or repeat the physical link test. |
+| 9 | Read the local stable rules and ran `checkpatch.pl` on the commit.
+It reported zero errors and zero warnings. The verdict relies on the
+verified code, hardware documentation, and reported test. |
 
 **YES**
 
- drivers/media/pci/intel/ipu-bridge.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/phy/mxl-gpy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index a88c05edbddcd..90aa67c5b9ab0 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -75,8 +75,9 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
- 	IPU_SENSOR_CONFIG("INT3537", 1, 437000000),
- 	/* Lontium lt6911uxe */
- 	IPU_SENSOR_CONFIG("INTC10C5", 0),
--	/* Omnivision OV01A10 / OV01A1S */
-+	/* Omnivision OV01A10 / OV01A1B / OV01A1S */
- 	IPU_SENSOR_CONFIG("OVTI01A0", 1, 400000000),
-+	IPU_SENSOR_CONFIG("OVTI01AB", 1, 400000000),
- 	IPU_SENSOR_CONFIG("OVTI01AS", 1, 400000000),
- 	/* Omnivision OV02C10 */
- 	IPU_SENSOR_CONFIG("OVTI02C1", 1, 400000000),
+diff --git a/drivers/net/phy/mxl-gpy.c b/drivers/net/phy/mxl-gpy.c
+index 0da2d4e9d8548..089a1a9e5bc61 100644
+--- a/drivers/net/phy/mxl-gpy.c
++++ b/drivers/net/phy/mxl-gpy.c
+@@ -1405,7 +1405,7 @@ static struct phy_driver gpy_drivers[] = {
+ 		PHY_ID_MATCH_MODEL(PHY_ID_MXL86211C),
+ 		.name		= "Maxlinear Ethernet MxL86211C",
+ 		.get_features	= genphy_c45_pma_read_abilities,
+-		.config_init	= gpy_config_init,
++		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
 -- 
 2.53.0
 
