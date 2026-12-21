@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874636;
-	b=rRs5wr6f9BF5d9XinLwDv+6OOPmhju9Duwg2HvyU0oaZONwmWibzSk/683d/Y6CiWxu5
-	 cZKF7HdWe8itWyh+EcNmzWIF/j5Stx7yDQXfkLVpgxVyO4GkKejeYWprSFJYxSv4vYgO5
-	 mET8KBodKUUuHpmQ03zHD/ay33kGLRGlvXa4q32nnaw+dizEN+BfVXpMJhMxaRz96PquA
-	 CPe/dYdSP+dLAwcDlDe8LmZ7GG/JskcYNm7rF45h4OtRggrEotj26BLNbJLyX5reQrAjv
-	 PBn780i/4sChG+kh87C8b0UarWYMUKSuyG4bYRfOT/U0rydIH/wHZvCpBHFAChct50A==
+	t=1797874633;
+	b=StSfrUWw/DU2flV6x/WKxddycFfWylWiS6fZqqKPRt6usyUGY0Qe4JusGPrfq8CbisCZ
+	 wt5meQIkDIAqVRd9TuoCjS5QIyPV3QxeOXrdD1twqjKcwgXU+aiQSY0mD1yOfbfxiP2Og
+	 kkybMlyjcsDMKkksFvwtDxi+AfyosUcHeKbKtc+KHMCX1FA2HXzV4imNTJN5CLoPHLQya
+	 h1miPXYZBjF5+2eVfBOx5HCP60aI25NL+f58H8EjF3aK7EwLOZuJgHxowDvaRW7lnY9Pv
+	 yYXneio49UacgZg0yLFPEUSkU9xpA48taChytI8kSqJaCZ57tUgmeeUUvYBUAr1LMMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874633;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
-	b=vU0N3pQMiBsu/Pm0uUtKzxIiOLN5/ZP+/y/Q2Hlluf4exu5Qzx9dd8PVShwnhaJoAsl6
-	 Pvrp0Kq1iAOMdLytETPon4WdEjgzpaz8OZS+/11KgYoHTG/s23G81DjYQu0NNHx5UZcVr
-	 go0FhOAX9KbzF8DVNOM9zLZv8SnBDIDrp7OdaiGS42JKkc9UP1MRbLmA/n/TFY/LAlj54
-	 urzEEHu+hMpVvhZJW5y8G657FJnTiG1r6s1gNMbYrnZNB0SxuzIkOCCphHqUPR5K7cpqD
-	 eJHR4hTrOJYHqKaZ8XS5XngrTYQA59oDtvFDZ4sdw9TBATIjYnsgfhz55JrfoApmxaw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=OslHLB2buXpxiPQwxLZ/hx3hMExBlS6XUuwIEt5/CJo=;
+	b=meB3O1r9+oYg7IsHMBYOO9fTqIeElDNnfj3HRBkazfNxtfON6YNlreEjQQI0yeenZarV
+	 IeZeH8vdFr9ki9jEhToVCQx0sA3lC05RA2tEnHmMFwNmR5ZuyTQ0r0lUnletTY9eAnPba
+	 2gAh6S16I0FHzEA/mvjyO+JKNtPB/3zvSs/nbo4vznMeoNz6ifpYe2pypvX7orLo1yCyn
+	 IWnodc3nQXOouS51QdsnkCYqmqXR/Ey/VAweNIP9AJYgP00kH6Po8NM4ROkXwnCdksI2m
+	 qf5NeI+maQuNg5NRfyEiJj6x0ZdcxGs0YkpeGD9lCX48cswuHH0af6jWvIIY1BL+h6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebZBz5iS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31F060B13B7;
-	Mon, 21 Dec 2026 17:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5156071445;
+	Mon, 21 Dec 2026 17:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937FD1F000D9;
-	Mon, 21 Dec 2026 17:37:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebZBz5iS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B9C1F000E7;
+	Mon, 21 Dec 2026 17:37:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874636;
-	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
+	s=k20260515; t=1797874633;
+	bh=OslHLB2buXpxiPQwxLZ/hx3hMExBlS6XUuwIEt5/CJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AB5TeVppmeDOVf3VsAzJnnMUzYtVs0P6XF9Q6q618Xia7QaC+oHWJ3bMR0O33tyNi
-	 gje+4yOG6C9E6HEkUhfsN+kScFMePhJN3k9w0TU6NwML8UynAQFwDiKImOZFh3BGva
-	 hkxcWqASXnJpnb0mnX+nZsTWjUqRVx5I8VYvvyZbbznZOv7xkV4qU7JeMj52Eukf3w
-	 +gM5lx5jO8eVLO4KSpSZEm55cD4w2DwkFu3ycXDxnEqd8zkVjM2UOaTnP6fY/rCj0y
-	 4jBrWt7jRDbzMyvUUWTJPuFBzYv+PE6ISIV7zeM0CVCx/9pnc53B6CrkKRE1UrSTiZ
-	 eubNls3sJcmaA==
+	b=ebZBz5iStOyS1qDtGfNnXs/5iCyrxZdBc6s/mOCvc5LannIRNwK8ZgCMZez3c8ay1
+	 7gN0GhVDet8Pv1fEFhpVJq0to11nEvwoePj/BDydLWEYxm+d2rAzN+8yR1cSYf+mGE
+	 H4oZk3YNFHIDrkk9vkvauHyX9BM0Lmd/AodzJlfpr2/lSRhvVyaH9WHhUzwbAc8XzE
+	 04wPYz53IOGSVpfD2d0K1QqzKFvrkV5lvChS07DfV1wGdPiTRZcBup46D4FfETUTbV
+	 eFtKOECq7xMOBk3lM9l+PtskYS9HnnoZyhUsQTTz10b068Vz4Aat2sydD/ft9OSRjq
+	 fS3qTF9qlfPsw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Farhad Alemi <farhad.alemi@berkeley.edu>,
-	David Sterba <dsterba@suse.com>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] affs: split hash-lock subclass and reject self-referencing dir entry
-Date: Mon, 21 Dec 2026 12:01:32 -0500
-Message-ID: <20261221171316.1184659-777-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] docs: TPMI: use literal block for commands
+Date: Mon, 21 Dec 2026 12:01:30 -0500
+Message-ID: <20261221171316.1184659-775-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,396 +62,270 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Farhad Alemi <farhad.alemi@berkeley.edu>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 194164a843397a4584c5fa682f9f3e5b2740132c ]
+[ Upstream commit c6ac4b226d44cc208987f3f8ec8a2ecc4d611268 ]
 
-affs_remove_header() acquires i_hash_lock on the parent directory at the
-top of the function and again on the child inode inside the ST_USERDIR
-arm, both via affs_lock_dir() which uses SINGLE_DEPTH_NESTING. Lockdep
-sees two acquisitions of the same lock class in the same task at the
-same subclass and warns:
+Use a literal block for 'echo' commands to separate them from
+the surrounding text. Otherwise the lines run together, without any
+clear break before or after the commands.
 
-  WARNING: possible recursive locking detected
-  syz.2.17/3573 is trying to acquire lock:
-  ffff888123db0778 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
-
-affs_remove_header+0x72f fs/affs/amigaffs.c:296
-  but task is already holding lock:
-  ffff888123db0100 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
-
-affs_remove_header+0x261 fs/affs/amigaffs.c:289
-  Call Trace:
-   affs_lock_dir fs/affs/affs.h:311 [inline]
-   affs_remove_header+0x72f/0x1ab0 fs/affs/amigaffs.c:296
-   vfs_rmdir+0x20b/0x6a0 fs/namei.c:4446
-   do_rmdir+0x2ed/0x3c0 fs/namei.c:4524
-   __x64_sys_unlinkat+0xf4/0x140 fs/namei.c:4692
-
-With panic_on_warn this terminates the kernel. The two lock instances in
-the report are distinct inodes (db0778 vs db0100), so what lockdep is
-reporting is two acquisitions of the same lock class at the same
-subclass -- a missing subclass distinction in the annotation. Trigger
-requires the ability to mount a crafted image (CAP_SYS_ADMIN or
-equivalent) and is reproduced by rmdir() of a subdirectory under a
-crafted AFFS image.
-
-The same locking pattern is also vulnerable to a strict self-deadlock
-on a crafted image whose on-disk hash table contains an entry with i_ino
-equal to its containing directory's own block number: affs_iget() would
-return the same in-memory inode for both d_inode(dentry) and
-d_inode(dentry->d_parent), and the two affs_lock_dir() calls would take
-the same mutex twice. No lockdep distinction would prevent this since
-the same lock instance is acquired twice.
-
-Address both by:
-
-  1. Adding affs_lock_subdir() that uses SINGLE_DEPTH_NESTING + 1, so
-     lockdep can prove the nested parent->child acquisition is safe.
-
-  2. Rejecting the case where the parsed child inode coincides with the
-     parent before taking the second lock, returning -EIO under the
-     existing done_unlock path so all previously-acquired locks are
-     released cleanly.
-
-Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Closes: https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-jax+ACo=EbGrJ6FVp55A@mail.gmail.com/
-Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260916054942.2054730-1-rdunlap@infradead.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `194164a843397` to the checked-out **Linux v7.3.6** tree.
-Ordinary AFFS directory removal can produce a false recursive-locking
-report that **disables further lockdep checking system-wide**. The patch
-corrects the annotation at the affected call site, applies without
-adjustment, and passed focused build and behavior checks. The reported
-panic and proposed self-deadlock are unnecessary to justify the
-backport. [AFFS removal path](/home/sasha/linux-
-cve/fs/affs/amigaffs.c:288) · [Lockdep reporting
-path](/home/sasha/linux-cve/kernel/locking/lockdep.c:3054)
+Backport `c6ac4b226d44` to the checked-out **Linux v7.3.6** tree. I
+reproduced the defect with the tree’s Sphinx ABI renderer. The current
+HTML puts both `mem_write` commands in the same paragraph as the
+instructions. With the patch, the HTML preserves both commands on
+separate lines in a literal block. The patch applies cleanly, and its
+only change is to the documentation.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `affs` is the subsystem. The verbs are “split” and
-  “reject.” The patch distinguishes parent and child hash-lock
-  acquisitions and rejects an identical parent and child inode before
-  the second acquisition.
-- **1.2 Record:** The complete trailers are `Reported-by: Farhad Alemi
-  <farhad.alemi@berkeley.edu>`, `Closes:` pointing to the linked report,
-  `Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>`, and
-  `Signed-off-by: David Sterba <dsterba@suse.com>`. Alemi is both
-  reporter and author. There are no `Fixes`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, `Link`, or stable `Cc` trailers. [Closes
-  report](https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-
-  jax+ACo=EbGrJ6FVp55A@mail.gmail.com/)
-- **1.3 Record:** The trace shows two **different** mutex addresses
-  labeled `i_ext_lock/1` during directory removal. The author attributes
-  the warning to both acquisitions using the same subclass and
-  separately proposes a same-inode deadlock. The commit gives no
-  affected release range. The original report identifies `6.17.8-dirty`
-  as the observed kernel and explicitly says the same-inode case was not
-  separately reproduced. [Original bug
-  report](https://lists.openwall.net/linux-kernel/2026/05/26/1989)
-- **1.4 Record:** This is an explicit bug fix. Its important consequence
-  is easy to miss from the subject alone. Once lockdep prints this
-  diagnostic, it turns off lock debugging, so subsequent acquisitions
-  lose coverage. [Lockdep report](/home/sasha/linux-
-  cve/kernel/locking/lockdep.c:3054) · [Global debug
-  switch](/home/sasha/linux-cve/lib/debug_locks.c:39)
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `docs: TPMI`. **Action** `use`. The stated intent
+is to separate two shell commands from the surrounding prose. |
+| 1.2 | **Signed-off-by** Randy Dunlap `<rdunlap@infradead.org>`.
+**Link** [original submission](https://patch.msgid.link/20260916054942.2
+054730-1-rdunlap@infradead.org). **Reviewed-by** Ilpo Järvinen
+`<ilpo.jarvinen@linux.intel.com>`. **Signed-off-by** Ilpo Järvinen
+`<ilpo.jarvinen@linux.intel.com>`. These are all four trailers. |
+| 1.3 | The author describes a visible symptom and its cause. Without
+literal-block markup, the rendered command lines run together with the
+text. The message specifies no affected kernel version and reports no
+runtime failure. |
+| 1.4 | This is an explicit documentation fix. The diff contains no
+hidden driver change. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `fs/affs/affs.h` adds 5 lines for
-  `affs_lock_subdir()`. `fs/affs/amigaffs.c` adds 5 and removes 1 in
-  `affs_remove_header()`. Total **+10/−1**, confined to AFFS.
-- **2.2 Record:** The header hunk adds a helper that takes the existing
-  hash mutex with subclass 2. The removal hunk uses it only for a
-  distinct `ST_USERDIR` child, with the parent already held at subclass
-  1. An identical inode takes the existing `done_unlock` path with
-  `-EIO` before the child lock or hash removal. That path releases the
-  parent hash lock, the inode link lock, and the buffer reference.
-  [Original function and cleanup](/home/sasha/linux-
-  cve/fs/affs/amigaffs.c:267) · [Submitted
-  patch](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
-- **2.3 Record:** The verified bug is a lockdep annotation error.
-  `i_hash_lock` aliases `i_ext_lock`, which explains the name in the
-  trace. AFFS initializes that mutex at one common site for its inodes.
-  Taking two instances at subclass 1 therefore looks recursive to
-  lockdep. The equality check separately prevents an actual second
-  acquisition if the function receives the same inode twice. [Lock
-  alias](/home/sasha/linux-cve/fs/affs/affs.h:45) · [Mutex
-  initialization](/home/sasha/linux-cve/fs/affs/super.c:124)
-- **2.4 Record:** Regression risk is low. The distinct-inode path keeps
-  the same mutex, acquisition order, emptiness check, and unlock.
-  Without lock allocation debugging, `mutex_lock_nested()` maps to
-  `mutex_lock()`. The only new error return is confined to the
-  identical-inode case. [Mutex definitions](/home/sasha/linux-
-  cve/include/linux/mutex.h:183)
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, **5 additions and 3 deletions**. The hunk
+changes the `mem_write` description. It modifies no function. [Local ABI
+entry](/home/sasha/linux-cve/Documentation/ABI/testing/debugfs-tpmi:20)
+|
+| 2.2 | Before, `Example:` and both unindented commands render in one
+`<p>` with the preceding instructions. After, `Example::`, a blank line,
+and indentation produce a `<pre>` containing the two commands. Their
+text and order match exactly. |
+| 2.3 | The defect is loss of command boundaries during reStructuredText
+rendering. Both versions build successfully, so a successful build alone
+would miss it. |
+| 2.4 | The fix is surgical. Both focused HTML builds passed with
+warnings treated as errors, and inspection of their output verified the
+intended effect. Runtime regression risk is negligible because the patch
+changes only the ABI document. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces both acquisition sites to
-  `1da177e4c3f41`, the initial Linux 2.6.12-rc2 Git import. Their
-  earlier origin is unknown. `6060c07d476e` converted the semaphores to
-  mutexes and introduced `SINGLE_DEPTH_NESTING` here. Ancestry checks
-  place that annotation in the v5.5 merge window and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
-  identified conversion independently established the origin of the
-  annotation.
-- **3.3 Record:** The recent two-file history includes metadata-buffer
-  changes and VFS operation-signature changes. The candidate parent and
-  local `HEAD` have byte-identical versions of both affected files. No
-  intervening change needs to be carried over.
-- **3.4 Record:** Alemi also authored `168eb0ff8d8de`, which handles
-  hash-insertion failure in `fs/affs/inode.c`. That is a separate
-  change. The listed AFFS maintainer is David Sterba, who signed off
-  this patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:699)
-- **3.5 Record:** The patch references no prerequisite commit. The mutex
-  API, subclass constant, cleanup label, and buffer release already
-  exist locally. The other Alemi commit is outside local `HEAD`, and the
-  candidate applies and builds independently.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes all three original example lines to
+`40e6c3956b15`, *doc: TPMI: Add debugfs documentation*. Ancestry checks
+place that commit in v6.6-rc1, v6.6, and local `HEAD`, and outside v6.5.
+The first released version containing the text was v6.6. |
+| 3.2 | There is no `Fixes:` trailer. I inspected the introducing commit
+directly and verified that it created the example in its present form. |
+| 3.3 | The only later change to this file in the local history was
+`0da7a954480c`. It appended the Performance Limit Reasons entry below
+`mem_write` and left the example intact. |
+| 3.4 | Randy Dunlap is a recurring ABI documentation contributor. The
+path-limited author history includes `a888754e51e9` and `72f4d6fca699`,
+both documentation-warning fixes. The tree names Srinivas Pandruvada as
+TPMI maintainer and Ilpo Järvinen as an x86 platform-drivers maintainer.
+[TPMI maintainers](/home/sasha/linux-cve/MAINTAINERS:13515) · [x86
+platform maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
+| 3.5 | The patch has no prerequisite. Its parent’s entire `debugfs-
+tpmi` file is byte-for-byte identical to the local `HEAD` version, and
+the change uses markup the local renderer already supports. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after the patch-ID lookup returned a server error. `b4 dig -a` found
-  one v1 dated May 26, 2026. Comparison with the archived diff showed
-  the same logic, with the submitted mutex call wrapped over two lines.
-  The retrieved thread contained the report and patch. It contained no
-  reviewer objection, change request, or stable nomination. [Patch submi
-  ssion](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
-- **4.2 Record:** `b4 dig -w` listed Alemi, Sterba, Christian Brauner,
-  Jan Kara, `linux-fsdevel`, and `linux-kernel`. Sterba’s sign-off is
-  recorded in the commit. Recipient status alone establishes no further
-  review.
-- **4.3 Record:** One named reporter described a syzkaller finding on
-  x86-64 QEMU. The attached console report confirms the warning,
-  distinct mutexes, and removal call chain. It ends after the stack
-  trace without a panic record. The reporter’s claim about
-  `panic_on_warn` is therefore unconfirmed for this checkout.
-  [Reporter’s account](https://lists.openwall.net/linux-
-  kernel/2026/05/26/1989)
-- **4.4 Record:** The submission was a standalone `[PATCH]`. Sterba
-  later grouped it with two other AFFS fixes and characterized the group
-  as low priority with limited expected real-world impact. That
-  assessment weighs against urgency. Neither neighboring fix is a
-  technical prerequisite. [Maintainer’s pull
-  request](https://lists.openwall.net/linux-kernel/2026/10/15/2590)
-- **4.5 Record:** Direct stable-list searches returned HTTP 403,
-  including on retry. An indexed search surfaced no stable-specific
-  technical discussion. The available evidence cannot establish whether
-  a separate nomination or objection exists.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` found the original submission by author and subject
+after its patch-ID search returned a server error. I compared the posted
+diff hunk with the commit and verified an exact match. `b4 dig -a` found
+one TPMI revision, v1. The retrieved thread contained the submission and
+Ilpo’s reply, with no objection, requested change, or stable nomination.
+[Original thread](https://lore.kernel.org/all/20260916054942.2054730-1-
+rdunlap@infradead.org/T/) |
+| 4.2 | `b4 dig -w` confirmed that Srinivas Pandruvada, Hans de Goede,
+Ilpo Järvinen, Jonathan Corbet, Shuah Khan, and the kernel, platform-
+driver-x86, and linux-doc lists were included. Ilpo supplied the
+recorded review. |
+| 4.3 | The `Link` points to the patch submission. The author describes
+the rendering defect there. The thread provides neither a separate bug
+report nor an affected-user count. |
+| 4.4 | The TPMI submission was standalone. Randy also posted a
+similarly titled IIO documentation patch. The v2 found by the archive
+search belongs to IIO. [IIO v2 submission](https://lore.kernel.org/all/2
+0260916180739.2296401-1-rdunlap@infradead.org/) |
+| 4.5 | Stable-archive searches by subject phrase and by `debugfs-tpmi`
+plus `literal block` both returned “No results found.” No stable-
+specific discussion was verified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed functions are `affs_remove_header()` and
-  the new inline `affs_lock_subdir()`.
-- **5.2 Record:** `affs_rmdir()`, `affs_unlink()`, and overwrite
-  handling in `affs_rename()` call `affs_remove_header()`. Only its
-  `ST_USERDIR` arm calls the new helper. These are filesystem operations
-  in task context. [Unlink](/home/sasha/linux-cve/fs/affs/namei.c:236) ·
-  [Directory removal](/home/sasha/linux-cve/fs/affs/namei.c:307) ·
-  [Rename overwrite](/home/sasha/linux-cve/fs/affs/namei.c:421)
-- **5.3 Record:** The removal function reads the entry header, locks the
-  inode link mutex and parent hash mutex, and calls `affs_empty_dir()`
-  under the child hash mutex. `affs_empty_dir()` reads the directory
-  block and returns `-ENOTEMPTY` for a populated hash table. Hash
-  removal follows a successful check. [Emptiness
-  check](/home/sasha/linux-cve/fs/affs/amigaffs.c:234)
-- **5.4 Record:** Both `rmdir()` and `unlinkat(..., AT_REMOVEDIR)` reach
-  `filename_rmdir()`, `vfs_rmdir()`, the AFFS `.rmdir` operation, and
-  `affs_remove_header()`. AFFS itself creates ordinary subdirectories as
-  `ST_USERDIR`, so the annotation defect requires no malformed metadata.
-  For the separate self-reference claim, `affs_lookup()` passes the
-  inode to `d_splice_alias()`, whose ancestor check returns `-ELOOP` for
-  the described parent alias. I could not establish a userspace path
-  that delivers that alias to the new guard. [VFS
-  removal](/home/sasha/linux-cve/fs/namei.c:5493) · [AFFS directory
-  creation](/home/sasha/linux-cve/fs/affs/namei.c:296) · [AFFS
-  lookup](/home/sasha/linux-cve/fs/affs/namei.c:226) · [VFS loop
-  check](/home/sasha/linux-cve/fs/dcache.c:3271)
-- **5.5 Record:** I checked the other AFFS directory-lock sites. Rename
-  and exchange release one directory hash lock before acquiring the
-  next. I found no sibling parent–child acquisition requiring the new
-  helper. [Rename locking](/home/sasha/linux-cve/fs/affs/namei.c:430)
+| Step | Record: |
+|---|---|
+| 5.1 | No kernel or documentation-tool function changes. |
+| 5.2 | The consumer is the admin guide’s `kernel-abi` directive for
+testing interfaces. There are no affected kernel callers. [Admin-guide
+directive](/home/sasha/linux-cve/Documentation/admin-guide/abi-
+testing.rst:21) |
+| 5.3 | The existing directive obtains the ABI parser, calls
+`AbiParser.doc()`, and passes the generated text to Sphinx’s nested
+parser. [Directive implementation](/home/sasha/linux-
+cve/Documentation/sphinx/kernel_abi.py:98) · [ABI
+generator](/home/sasha/linux-cve/tools/lib/python/abi/abi_parser.py:463)
+|
+| 5.4 | The affected path is ABI source → documentation build → reader.
+The separate debugfs write handler is outside the diff. Reading the
+affected page requires no TPMI access. [Driver file
+operations](/home/sasha/linux-
+cve/drivers/platform/x86/intel/vsec_tpmi.c:530) |
+| 5.5 | The adjacent AMD IOMMU debugfs documentation already uses
+`Example::` and indented shell commands for the same purpose.
+[Comparable example](/home/sasha/linux-
+cve/Documentation/ABI/testing/debugfs-amd-iommu:9) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
-  `1a0388846138`. The affected acquisitions are at lines 289 and 296,
-  both using the subclass-1 helper. [Local removal
-  code](/home/sasha/linux-cve/fs/affs/amigaffs.c:289) · [Local
-  helper](/home/sasha/linux-cve/fs/affs/affs.h:304)
-- **6.2 Record:** `git apply --check --index` passed. Applying the patch
-  to an isolated copy of the local files produced both candidate blobs
-  byte for byte. **Clean application, no adjustments.**
-- **6.3 Record:** Path-limited history and direct source inspection
-  found no equivalent annotation or same-inode guard in the checkout.
-  The VFS alias check addresses lookup loops and leaves the distinct-
-  inode lockdep warning exposed.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+defective example is present at lines 28–30. [Local
+example](/home/sasha/linux-cve/Documentation/ABI/testing/debugfs-
+tpmi:28) |
+| 6.2 | The candidate diff passed `git apply --check --verbose` against
+the checkout. No adjustment is needed. |
+| 6.3 | The file history and the before-patch HTML confirm that no
+equivalent correction is present locally. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT within AFFS.** The operation is ordinary
-  directory removal for users of the Amiga Fast File System. Exposure is
-  specific to that filesystem. AFFS is optional and depends on block-
-  device support. [AFFS configuration](/home/sasha/linux-
-  cve/fs/affs/Kconfig:2)
-- **7.2 Record:** The maintainer entry says “Odd Fixes.” The last 20
-  local AFFS history entries show ongoing maintenance, including block
-  validation, readdir bounds checking, and VFS updates. Blame
-  independently establishes the age of this locking code. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:699)
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this change. Its scope is one Intel TPMI
+debugfs documentation entry. |
+| 7.2 | The broader testing-ABI directory has recent changes. This
+particular file has only two commits in local history, its introduction
+and the later addition of a separate entry. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct diagnostic affects systems using AFFS with
-  lock proving enabled. Once emitted, its effect on lock debugging
-  extends beyond AFFS. The checkout’s existing `.config` disables AFFS
-  and lock proving. I enabled both in an isolated build to verify the
-  affected configuration.
-- **8.2 Record:** On a writable AFFS mount, an ordinary permitted
-  subdirectory removal can reach the nested locks. No timing race is
-  required. Mounting AFFS requires `CAP_SYS_ADMIN` in the initial user
-  namespace. A user who already has the necessary directory permissions
-  can reach removal on an existing mount. [Mount capability
-  check](/home/sasha/linux-cve/fs/super.c:771) · [AFFS mount
-  flags](/home/sasha/linux-cve/fs/affs/super.c:649) · [Deletion
-  permissions](/home/sasha/linux-cve/fs/namei.c:3684)
-- **8.3 Record:** **MEDIUM verified severity.** The false report
-  disables further lockdep checking. This report path uses `pr_warn()`
-  and `dump_stack()`. The local `panic_on_warn` check is in the kernel
-  warning-handler path, and the attached trace shows no panic. A system
-  crash and a userspace-reachable same-inode deadlock remain unverified.
-  [Lockdep diagnostic](/home/sasha/linux-
-  cve/kernel/locking/lockdep.c:3054) · [Warning
-  handler](/home/sasha/linux-cve/kernel/panic.c:1082)
-- **8.4 Record:** **Moderate benefit, low risk.** The fix preserves
-  system-wide diagnostic coverage on affected systems. Its narrow scope,
-  exact preimage match, and successful checks favor backporting even
-  with limited AFFS exposure.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is readers of the rendered TPMI
+`mem_write` instructions. The ABI entry identifies debugging and
+userspace test suites as its intended uses. |
+| 8.2 | The defect appears whenever the current entry is rendered as
+HTML. An ordinary reader encounters it without executing either command.
+|
+| 8.3 | **LOW severity.** The verified failure is loss of visible
+command boundaries. No failed hardware operation, incorrect write, or
+crash was reported or demonstrated. |
+| 8.4 | **Modest benefit, negligible regression risk.** Readers can
+distinguish two separate writes. The change preserves the commands,
+touches one document, and passed a direct rendering test. |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the recorded
-  warning, reachable local path, loss of lockdep coverage, maintainer
-  sign-off, exact application, and successful tests. Factors limiting
-  urgency are the optional filesystem and configuration, the
-  maintainer’s priority assessment, and the lack of a demonstrated crash
-  or reachable self-deadlock. A full patched-kernel boot test and
-  exhaustive stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Two build configurations and
-four isolated behavior checks passed. The debug object passes subclasses
-1 and 2 at the intended sites. |
-| Fixes a real bug affecting users | PASS | The console trace records
-the false recursive-lock report during directory removal. |
-| Important issue | PASS | The false report turns off system-wide lock
-debugging. |
-| Small and contained | PASS | +10/−1 across two AFFS files and one
-changed acquisition site. |
-| No new feature or public API | PASS | One private inline helper and
-one error branch. |
-| Applies to this tree | PASS | Exact source preimages and successful
-indexed apply check. |
-
-- **9.3 Record:** No exception category applies. This qualifies as a
-  correctness fix.
-- **9.4 Record:** The verified loss of lockdep coverage and low
-  regression risk justify backporting to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For** — reproduced reader-visible defect, verified correction,
+maintainer review, clean application, and no dependency. **Against** —
+narrow audience and low severity. **Unresolved** — the number of
+affected readers and whether anyone acted on the ambiguous rendering.
+Neither is needed to establish the defect. |
+| 9.2 | **1. Correct and tested — PASS** (before/after HTML). **2. Real
+user-facing bug — PASS** (command boundaries lost). **3. Serious failure
+— FAIL** (readability only). **4. Small and contained — PASS** (one
+hunk, +5/−3). **5. No new feature or API — PASS** (markup only). **6.
+Applies locally — PASS** (clean apply check). |
+| 9.3 | The applicable exception is **documentation correction** under
+the supplied review criteria. The local stable rules exclude trivial
+edits without user benefit. Here the rendered output demonstrates a
+concrete benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 | The verified documentation benefit and clean, dependency-free
+application justify backporting this commit to v7.3.6. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject to upstream `194164a843397`. Read the
-commit and parsed its four trailers with `git interpret-trailers`. |
-| 2 | Checked both blob diffs, `--numstat`, `--check`, mutex
-definitions, lock initialization, and cleanup labels. Confirmed the line
-counts, subclass values, and balanced error path. |
-| 3 | Ran line-limited blame, inspected the initial import and mutex
-conversion, checked ancestry against v5.4, v5.5-rc1, v5.5, and `HEAD`,
-and searched file and author history by path. Confirmed the historical
-boundary and standalone applicability. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The `-m` lookup failed with an
-archive error. Direct thread-mbox downloads succeeded. Compared the
-posted and committed hunks, inspected the console attachment, read the
-maintainer’s pull request, and checked indexed results after direct
-stable-list searches were denied. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-all AFFS callers, relevant callees, VFS operations, alias handling, and
-neighboring lock sites. |
-| 6 | Checked the release tag, Makefile, commit ancestry, both preimage
-blobs, file history, and indexed application. Compared the isolated
-patched files with the candidate and verified the checkout’s AFFS files
-remained clean. |
-| 7 | Read `MAINTAINERS`, AFFS Kconfig, and the latest 20 path-limited
-subsystem history entries. |
-| 8 | Inspected mount capabilities, deletion permissions, lockdep
-shutdown, and panic handling. Built the patched AFFS object with lock
-debugging off and the AFFS directory with `CONFIG_PROVE_LOCKING=y`.
-Disassembly confirmed the equality branch precedes the subclass-2
-acquisition. |
-| 9 | Ran the actual patched removal and locking functions in an
-isolated harness with mocked mutex and block-I/O operations. Empty-
-directory success, nonempty-directory rejection, identical-inode `-EIO`,
-and regular-file removal all passed, including lock balance, buffer
-references, and metadata-mutation checks. These were function-level
-tests. No patched kernel was booted. |
+- **Phase 1.** Located the exact subject on `origin/master` using a
+  file-limited history search. Read the commit body, author, and all
+  trailers with `git show`.
+- **Phase 2.** Inspected the complete diff and numstat. Built focused
+  before/after HTML pages with the local `kernel-abi` extension and
+  `sphinx-build -W`. Checked the HTML element types and asserted that
+  both command strings and their order matched.
+- **Phase 3.** Ran line-limited blame, inspected both historical file
+  changes, checked introduction ancestry against release tags and
+  `HEAD`, searched path-limited author history, and checked the relevant
+  `MAINTAINERS` entries.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read both archived messages and compared the submitted hunk
+  with Git. Direct web fetches failed, and one `lei` query timed out.
+  Direct archive POST searches subsequently returned explicit no-result
+  responses for both stable queries and matches for positive controls.
+- **Phase 5.** Inspected the admin-guide directive, local ABI parser,
+  Sphinx extension, driver file operations, and a sibling debugfs
+  example. These establish the rendering path and its separation from
+  kernel execution.
+- **Phase 6.** Checked the tag, Makefile version, local file contents,
+  file history, and Git blob IDs. The local blob and candidate-parent
+  blob both resolve to `c493a1403d2f`. The apply check exited
+  successfully.
+- **Phase 7.** Compared the last 20 testing-ABI history entries with the
+  complete local history of `debugfs-tpmi` and checked its subsystem
+  ownership.
+- **Phase 8.** Checked the entry’s `Users` field, the focused HTML
+  output, the patch scope, and the original thread. Actual readership
+  and operational incidents remain unverified.
+- **Phase 9.** Compared the verified scope, user benefit, rendering
+  test, and applicability with the checked-out stable rules and the
+  supplied documentation exception.
 
 **YES**
 
- fs/affs/affs.h     | 5 +++++
- fs/affs/amigaffs.c | 6 +++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ Documentation/ABI/testing/debugfs-tpmi | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/affs/affs.h b/fs/affs/affs.h
-index d1c506c1f3105..952c5b2059b14 100644
---- a/fs/affs/affs.h
-+++ b/fs/affs/affs.h
-@@ -306,6 +306,11 @@ affs_lock_dir(struct inode *inode)
- 	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING);
- }
- static inline void
-+affs_lock_subdir(struct inode *inode)
-+{
-+	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING + 1);
-+}
-+static inline void
- affs_unlock_dir(struct inode *inode)
- {
- 	mutex_unlock(&AFFS_I(inode)->i_hash_lock);
-diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
-index 6cc0fc9a4cbf9..affa20d2b73d0 100644
---- a/fs/affs/amigaffs.c
-+++ b/fs/affs/amigaffs.c
-@@ -293,7 +293,11 @@ affs_remove_header(struct dentry *dentry)
- 		 * i_hash_lock of the inode must only be
- 		 * taken after some checks
- 		 */
--		affs_lock_dir(inode);
-+		if (inode == dir) {
-+			retval = -EIO;
-+			goto done_unlock;
-+		}
-+		affs_lock_subdir(inode);
- 		retval = affs_empty_dir(inode);
- 		affs_unlock_dir(inode);
- 		if (retval)
+diff --git a/Documentation/ABI/testing/debugfs-tpmi b/Documentation/ABI/testing/debugfs-tpmi
+index c493a1403d2f3..09212978fc411 100644
+--- a/Documentation/ABI/testing/debugfs-tpmi
++++ b/Documentation/ABI/testing/debugfs-tpmi
+@@ -25,9 +25,11 @@ Description:
+ Allows to write at any offset. It doesn't check for Read/Write access
+ as hardware will not allow to write at read-only memory. This write is
+ at offset multiples of 4. The format is instance,offset,contents.
+-Example:
+-echo 0,0x20,0xff > mem_write
+-echo 1,64,64 > mem_write
++Example::
++
++  echo 0,0x20,0xff > mem_write
++  echo 1,64,64 > mem_write
++
+ Users:		Debugging, any user space test suite
+ 
+ What:		/sys/kernel/debug/tpmi-<n>/plr/domain<n>/status
 -- 
 2.53.0
 
