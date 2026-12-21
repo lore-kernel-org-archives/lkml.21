@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797822511;
-	b=MWDXl5GiXwe5Q5udRmwv/XDvDvUq/u0NbBUaFABLGdFVXMdarS34vQVQS4go81hYZavQ
-	 Ci6OIg2m68pMuOA7qW1Qv03CkDNzZCl2C9z989qLBF4jrt0SwNu/6kCl8Oe+z/zmGtuaQ
-	 1UrYb66Vy/rjdMek1i3+PrAHL77uKgF6xA/ENtyC+tw9oHB+GNd0H7f5ZO58oCEOLhMXZ
-	 fVspOENWJI/jYb9Rbovgoq1dUMhHs9kf/y9piZj+41S4WefBrtO5HjO9MRMRzGBWEMsyU
-	 y84T4U+ltGYjYHOtpCka/jQZBgQUqdX8oqXTL5PN7z5d2qbcgIVsdQBAyjx2JvEk6kw==
+	b=mzHPlpy/zB1/P6UgZGKn4qup/elRu6WhDuB/2wXWqS2wqCtSJL87GAfy59hO2PIcRekZ
+	 kvW4UXrRcQhbu8bt+L+9pkKu1rdl8jwIiHfn16LPCqxtEHWFg1/I+SAC+mL+KmXSLKLUi
+	 mX4fgU/6cY560ivFbSR/g2n2fKUeIpuUkPU4VrA/rjI4356aIiGulv6dS37DrAMiP2pA7
+	 SJhbkGvJ0n7zFUyLV9G5QG0WWQVBi0ligWs/nJ3Bx2X4SwsTxR0ulepIPfVKCmjtlEnEC
+	 FMjLbDa/6YV90m723BmWYBX9/jInkT+Ud1HRSEQZ4gGULdxWdHwTdmMSBzRMt438FXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797822511;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CL/4wjteNI0hyU1nlsWLiKN+74VCLGNS1KUs+J7lUDI=;
-	b=YOx40JvTK6JcCfTSPXQwkLxUtOnByM2v9q9rwMGknlqLxbI3WJeIWWN+OLaHHea8iXY2
-	 1KMtvjEoizC7X0ABnwIqK/X0PMq+TFngxwMBz1DOCB39RiEukUjjL60WB9lFl69OHFfRB
-	 PB4oA05m5MwU8jy6F4pYhXAZG34grUcYa+/1i8SUtlMTqrv89uGbnc7eX+j4botvoxZNN
-	 3yjc0LL+OM6FatY8HFdTl2ZCjlCgPAgJrJHWSnBMj6J7SVWjb87cAvtH98spI/I5OJlJo
-	 hwOPu5xhS2D0//zqN+aDG2UUvncZ0bnlINLXHq56QT6PV7IdaH0SidEZedvnZWT9MOw==
+	bh=YMBHIx43UK46w893PAzXDMMLxGuJ9Mx+RQYc0uldnq4=;
+	b=3VpDyCvkqmYY9uyv2wan4GryPOrry4A/wJHFQohUn09q9AH2zeCDN5lTQqtj5bTCaJL3
+	 6Ymcg/dbFrP+CyotTMOSXEQGHMi0ucfdgCqcbOEuJzzHIsVazyldHDUXhxwN05s3uN8ix
+	 Rqa86i5UNXFbnWpm2f+yFbT2DLj6ASwTARyaDqT9eR6qFeRGb89RxuX6BFBQglCUgnBMP
+	 HrX2Ht8Bfwpz+LEFjEPvYFbfjm+XXxwbbsNSfmVvcpY/agjSsbtHEeaO34UrlGmlIgDWj
+	 SllSxnSgugtb64kPzMLWUSmazZ0dCC/qecxcF+toNCcUcXLUYlnnCJ7oDNtpXlfbkqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dp0uRBSn;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy59PNEG;
+	arc=none smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A701F606A6A9
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A701F606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE8D606A69F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE8D606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dp0uRBSn
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7e7436bbeso26838717b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy59PNEG
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-681ff2aeaeaso48635d50.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:08:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797822510; x=1798427310; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CL/4wjteNI0hyU1nlsWLiKN+74VCLGNS1KUs+J7lUDI=;
-        b=dp0uRBSn+oxBhLczLKTYb/eFHHbSr/zA2e1iO8CtisMtQspkgzFSqAeeEe9TrGMOoA
-         L+MqksEk2uo02++QQ2gLYxEL3x3TFgTyYmr+wUbhe/TkE7D4GiZ8QBdWv68os5OCaACO
-         TfcLeZN5QF7eRvjz7wLHqQVWgB+EU9IcuLvgi1vnU6uJ4vy25xOGCAlTaGE2wlFCpTKZ
-         n1o4VwPCwcE6oSGn7abccbfmaxAX1hPTvSnq/IfcP57vhgGugTG+GzbsaQOpTOQ38m1P
-         Nmhg1KzFPbfzz4GhIznL4WNxjr19N86U33Q9nuUH1vq7CDATTSRmLAfheabyjZilRhgD
-         yrwg==
+        bh=YMBHIx43UK46w893PAzXDMMLxGuJ9Mx+RQYc0uldnq4=;
+        b=Xy59PNEG9NbtTLkeXzT+gW26Jwkfo5iZ0ZHznk/aVosAUHifQBYtndtLhn/4z677ng
+         hg4DBkaZmc8TT9uUsdzd5bbrZ5FKKdELSsCxgvQgMjQWXiXnCdf4FVc9v7crd19TitfS
+         zOCvLY1Z0eeHLwbqNsX58Xyl+BRDLG0oerjBbJemUrpWo6PETctyCdU8raRIWm6PlrPm
+         SHDoQtNMp7QP2v9g4d/b3I3bBCVaSbeyqQpdM8M/eI5lgk+ADREhZnaKVEDHduJzmac/
+         qlNUtzYlJDpHeR52kFZ4aS8tHisIpptUi7yE05B6X3fAgomn27ZXv26w1qJCOdrH1QwG
+         SFvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797822510; x=1798427310;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CL/4wjteNI0hyU1nlsWLiKN+74VCLGNS1KUs+J7lUDI=;
-        b=eh2qp1o4fLQYqTLMhlkhYHNAc+crzypGGNWlDAgJRe/L4/LIjMETgT05lMZqhYgfdD
-         6AH3470nfFm/8yAnJcH98kvuoLnn1SyxF1bjLtzfYGedX0/vnb7I8BvdU4FnBiON4tux
-         40UazVfh3Wx6/tgKN69GAlzRSh4jwUTWcSnkOeyjuGP5RfiDwPgiODX/p7gauU9eQN4Z
-         22wkeV0DnPgdxRuOT0NXkyyO4WVEWmUyJ7xK5gMPyPCjOpjyIfJAGIo+bfPkdHGhaKKw
-         6yhgobOenJ/8tU6EMxWFgZZBgRlW2byIcj2pmfJ3rWA7+eQ3lwUqG/gNPUp7uSRynycg
-         kb0w==
-X-Forwarded-Encrypted: i=1; AL+hErEr4Z/QM3LqPEA1BL7Em02X80YtUQnWzZhU6Uq1tlGeKtiWYAcoTXII6ivpjqYD/uXFZps5EEfzE/Gz6y4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHosHAfokb5TOctMLpanS8wlB8923LQc/Zfmoevt2YLI/fNRby0
-	PZzoG8uC30g4B6cV2spKEmdujdz9h6+i3f3cviZdY6rkfyutsOAVbPpJ
-X-Gm-Gg: AZFdTZeYaP1lGJJ4aI7SsziiZYYScMgoM6VM007r1hhoFoQQQ207HbDHx5Vu15dpqRm
-	9us9Pm8ekoiz4gNqbaObt2In9h0p80zqhpHKhHQQbcHZdhPBdZg5hv4mjWQ4LdnWqcWotMccLxK
-	PWHGry++/ALBhdrR1/AnlNawLjqKQ/z70z0UtUnUxErS+UXb73mw4hRPJEPXDchAMRxF+mlGxxr
-	Z9BqXWsw4e3LbHlHtjI9EfyEFBy4odl46n/w9Ejcf5oHJyaZZd/op3VsXCOp8RElyeJnbVXb7Y9
-	0zjH1Gvz8rxXxZAyuzQXirNnztFPTzsmNHtdviYdr+sG3hSCiKfUAnfoxxBE8bFtrhxRUp4r5x7
-	rOB8nmpeRSUaFtpudYqYFTqnkJGWvZP+EZm4AmjTDde7LwdLG+CBDHIk1XzMC85AKkmBnXHMDYH
-	OavG7drnZwIvuooQp+gV5KqFaSahmEmuHMeac8IQPL9mkV1/Y6XRObOQxr58F6rmyC14zkbRqzz
-	zjcr8JxT0RD1jrESy6PbgcEZ4tbNKvvDXHtXO5U2B3oXDc6Wk3LWp+hpE0mdBWYx99mcg8vuLok
-	LtUDDJnp1sdPQZTI3KNAclgU3E7QWxtmTdnlFoZVgLjPoRXsmGPSmYWp5jRNRNXY6HgBa1/58SI
-	cl1LjXQ==
-X-Received: by 2002:a05:690c:68e:b0:8b7:afc9:a319 with SMTP id 00721157ae682-8b8e341f1fbmr16909537b3.82.1797822509695;
-        Sun, 20 Dec 2026 19:08:29 -0800 (PST)
+        bh=YMBHIx43UK46w893PAzXDMMLxGuJ9Mx+RQYc0uldnq4=;
+        b=tedpnR8UzeEkE0rZg19i0elGSpeTA+5lFmXSYsmEnUWo4T6sO0G61shGdNv34hkS6S
+         QueQFn/oOWDuHumZ1KHzm3VQOk8kVsSceGF3Vvt4yaHooUVBBillbmzuX59BP1hhQ7K6
+         jv7KQRhndHvGNcL4Z4VoW9/8oL4W1iDwFEAQG6Sre9v0dTRYMKRQlLXEITmhJQCgafyJ
+         F34UU+wBYnJj6IpSt2Crq0Nkj5gCLNZA5OMwjyNMueECp2FN3FNleCJZAYvsoxmCrMIF
+         8j1Dn7ZgV5md7vSzEMbqBXD7xfyp0w48iHHEqVmR6BLYHmgltTRLq/ByjZRuDfP44CqT
+         d0KA==
+X-Forwarded-Encrypted: i=1; AL+hErEIDGiTQ9pNM2+izUzclC9r/PAZuijOnAYgZCHFKd3rD7AtwM+y4+C3DyMFomQSYgMoD7ABbKblJs+PDPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbY/8HcvGH7KZxEkMtKgr+CvIxE0/UPqiAT8fT5n++w32Gv66v
+	ZK2/v5dN2csYuqmCAvVs6Ir8FJhiRU2gzynYFqtqVQTvqerWUQ3fvcVf
+X-Gm-Gg: AZFdTZf6W54YXGYr3ZbyTYSUH6XZA8U6z6DsJIao9RgJ3X7AYsgWEPLF4UOnMOPTNsS
+	M55ImScryKFF6U6oT3lNVpW9Sw0zPUiYLqtQolR0w2gbIN7ySEA7bN+S3ZESWehPiAW/zZrYAjP
+	PLvJ28ynRzIbaUoM+LKZpcBy273ULX4l2SutqTfMMC2aKycLWo3HwCWFw80UqYvfG7n5hRKoMt+
+	Cx5F+Sdl4Nn244fYvg0oz8s7PJ/VKMA4FH4jroFBVyN9JiNtZT60PJ9rOzBnWDg0lvAWTmU2mIi
+	wcj3VxOCe2whnK5JM+xDZ2kgG4QQe0FsjERHm4tg9zfNWP/2TL85gtFjzncBU2rVC9wd7hXU+4G
+	79OEzDXAOERUSssE5lKYPOvQo9LgKHwIdnWSs+HEbHHQXuuGDWtttvDjvUqP1O7IEx7qceRiLrd
+	YiPq3xl/UyhAp2igfw7LYzeBTAu+cyZq/dGhNuSN+ZdC344rMIqv1W9LRtfeTZm+umQ7Fdsyq/7
+	UM8LG9C5EJUxCTRJmC4PB/E63jWo2Ab9Fit8Mj7sWlOg6sjjT9HZuhwuKdHtk6gFQamBwAVpU9n
+	TAfyHYYVe4GO5HrNT/TpTNSO6wrhwi5b9dZX+blgrYxiLXSLDLN5STyIaMGEYFiVa9GU6nGfuMk
+	5HVcC1Q==
+X-Received: by 2002:a05:690c:63ca:b0:8b8:f6eb:4f84 with SMTP id 00721157ae682-8b8f6eb50b3mr8515487b3.5.1797822510325;
+        Sun, 20 Dec 2026 19:08:30 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c522sm28532297b3.14.2026.12.20.19.08.28
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c522sm28532297b3.14.2026.12.20.19.08.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:28 -0800 (PST)
+        Sun, 20 Dec 2026 19:08:29 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
 To: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -88,9 +88,9 @@ Cc: qat-linux@intel.com,
 	linux-kernel@vger.kernel.org,
 	Michael Bommarito <michael.bommarito@gmail.com>,
 	Xin Zeng <xin.zeng@intel.com>
-Subject: [PATCH 1/5] crypto: qat - check the size of the ring bank state on import
-Date: Mon, 21 Dec 2026 03:08:22 +0000
-Message-ID: <20261221030826.2625330-2-jameswidner2@gmail.com>
+Subject: [PATCH 2/5] crypto: qat - reject a migration state too short for a preamble
+Date: Mon, 21 Dec 2026 03:08:23 +0000
+Message-ID: <20261221030826.2625330-3-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221030826.2625330-1-jameswidner2@gmail.com>
 References: <20261221030826.2625330-1-jameswidner2@gmail.com>
@@ -105,68 +105,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-adf_mstate_sect_lookup() calls adf_gen4_vfmig_load_etr_regs() with the
-payload of a "mregs" section of the remote migration state and its size.
-The function ignores the size and passes the payload to
-bank_state_restore() as a complete struct adf_bank_state, which is 472
-bytes.
+adf_mstate_mgr_init_from_remote() reads the magic, version and preh_len
+fields of the remote preamble without checking that the buffer it was
+given can hold a preamble.
 
-The section walk only guarantees that the bytes a section claims are
-inside the state buffer, so a shorter "mregs" section passes, including
-an empty one whose header ends at the end of the 4096-byte buffer. For
-that one adf_bank_state_restore() reads past the allocation: on the
-devices that use this code (4xxx, 420xx and 6xxx, two rings per bank)
-it reads fields from the first 132 bytes of the structure and writes the
-ring base, configuration, head and tail values and the interrupt
-settings taken from them to the CSRs of the bank. No debug option is
-involved.
+adf_gen4_vfmig_load_state() passes what is left of the state buffer after
+the remote setup data. The setup data may fill the buffer and leave fewer
+bytes than a preamble needs (0 to 15). With a 4096-byte setup the fields
+are read from the bytes that follow the state allocation and compared
+with the expected values; without KASAN the import is normally rejected
+because the magic does not match.
 
-Reject a bank state section that is smaller than struct adf_bank_state.
-adf_gen4_vfmig_save_etr_regs() always stores a complete structure, so
-streams produced by the driver are not affected.
+Return -EINVAL when the buffer is smaller than the preamble. This
+complements the section header check posted by Michael Bommarito [1],
+which bounds the section headers but not the preamble itself.
 
 This finding was researched and validated with substantial assistance
 from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
 Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
 and take responsibility for it.
 
+Link: https://lore.kernel.org/r/20260614130619.2519534-2-michael.bommarito@gmail.com [1]
 Fixes: f0bbfc391aa7 ("crypto: qat - implement interface for live migration")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Widner <jameswidner2@gmail.com>
 ---
 Not tested on QAT hardware or through the VFIO ioctl and write() path.
-Whether the owner of the VF can read back what is written to its ring
-CSRs was not checked. The cover letter lists the tests.
 
-Stable: applies as it is to 7.3.y and 6.18.y. 6.12.y has the bug but
-needs a backport, because the structure is named struct bank_state there.
+ drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Streams from older kernels: the save side has stored the whole structure
-since f0bbfc391aa7, and the structure is the same 472 bytes in 6.12.119
-(struct bank_state) and at this base, so their streams pass the new
-check. The layout in 6.10 and 6.11 was not checked.
-
- drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c b/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c
-index d8b961b2f..c79b916fd 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c
-+++ b/drivers/crypto/intel/qat/qat_common/adf_gen4_vf_mig.c
-@@ -357,6 +357,13 @@ static int adf_gen4_vfmig_load_etr_regs(struct adf_mstate_mgr *sub_mgr,
- 	u32 pf_bank_nr;
+diff --git a/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c b/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c
+index 32aeb795c..ca33e7166 100644
+--- a/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c
++++ b/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c
+@@ -265,6 +265,12 @@ int adf_mstate_mgr_init_from_remote(struct adf_mstate_mgr *mgr, u8 *buf, u32 siz
  	int ret;
  
-+	if (size < sizeof(struct adf_bank_state)) {
-+		dev_dbg(&GET_DEV(accel_dev),
-+			"Invalid size %u of regs for vf%d bank%d\n",
-+			size, vf_bank_info->vf_nr, vf_bank_info->bank_nr);
+ 	adf_mstate_mgr_init(mgr, buf, size);
++	if (size < sizeof(*pre)) {
++		pr_debug("QAT: LM - No room for a preamble in state_mgr (size=%u)\n",
++			 size);
 +		return -EINVAL;
 +	}
 +
- 	pf_bank_nr = vf_bank_info->bank_nr + vf_bank_info->vf_nr * hw_data->num_banks_per_vf;
- 	ret = hw_data->bank_state_restore(accel_dev, pf_bank_nr,
- 					  (struct adf_bank_state *)state);
+ 	pre = (struct adf_mstate_preh *)(mgr->buf);
+ 
+ 	pr_debug("QAT: LM - Dump state preambles\n");
 -- 
 2.43.0
 
