@@ -1,44 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847837;
-	b=wSYS0MKdf1Rl2jLLIgHs5ev3EfZmsRMd+k5dcp93i7ld9tJTns+zgEUBi1cHoxuMZSa9
-	 8HTzxfFWMSv9Tyo8jZdqPWzqi+ai2oavc95LmDexpD8NGs+d/q7QoyEoTMUfQDa+N4BTR
-	 hxllsFaFqAu8jlt6MJKQ8oI/u/YZqiyFwCXCvm/2O1pplJf+idcjQdRTmBbp2zSvLIBMc
-	 EjRKEzVqISQkYTG3ijfWWXJK/ZLgP0QytV9QLM7yZntV2XxkZ69KFFbSDOju3edMSx17s
-	 r00iwmRLQWrQ1VEPGF6LjV26wuwwHbGTF66Tz4ZLt/n1azIAE21xAOMlReVtQ6B2YmA==
+	t=1797847931;
+	b=pE4VXFYOrAPjyZdChdAJmrAk6bE7ZjwijJHilXcCjV9EAKEh5KH5XeIN0M0m+CkX/ypE
+	 iSZpj+qvH0+QLUZY8yhwJXK1K6/K5a/nEiDgXtcv8pzvb5PCf1rfJ3RfSTb3Rne3Ef7qe
+	 vKbFSHlWsskuSYRdAliuKNtfDeqX1A48DB1Qu/t+SWP8q+LH9oHpHEj7SJvPaFMkqvLet
+	 6ZHVDMJw5sed5OjLvem/SDW6YNjWk8ID+AVCY+TEKP9lLInOub6t8qfo/KT+2DjPea5rY
+	 m8Aw1pfVkqK0QrGUFxkPJ6oSmOAUP6M1qgkPqacFVCkgx2ZBN1wwORlpBPjQIgLyTXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847837;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=QAVxCVAcvl8yddYwnEutEAd8lmTGBCaKOTnyz+Ty+WA=;
-	b=gI06VIsnDucQyvrQELPNtQpjMnhbjcjlOnYxKn2UI43Hn4SGdwuUFnZ4Z+w12FTZ0jvt
-	 W190lm8oUjBH7qOD0Z9LKf5e01RDQ6c6fSwGco06EggS4253AAGHUnYg7EgCnh6rsSIPV
-	 uNWi3wdY3n1MaYpx7Zu53KEJ/tBhWjUKezs/lGJtCUamjC23bEdHwc90+xc1uOE1r3g+8
-	 FDiBZy9bBIhsKdFJd6S8q6xr4JDE4XRqFbyGLgTZQNM8uF4cm7zfdq4v8V8FGQ8YVp1h0
-	 hmaE0uI9NuOg1UUbHxqtQx7XDPlL5iTvAPQdI90hUUwtkrNON0C4F68frWOJiFMu/fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=PxMI7ruqaJNv0U2vxYMCOwckkaa+Nw5UWxZvbRW83V0=;
+	b=wmP6I5RP+MPbA3uSBw2uHbz/QoCyE7g3Cr4s2b4Sp4Yckn1tALBM0oQEiIaImOadPygR
+	 G7IMA0J5HgiPz9V8Pnk6NYzE54cooeJcD9S4q2H7nSBKowLZLN7wLXN8+drQHI4evjGgT
+	 3NyQkpsI4ukwWu8QhpRRaZFWveAd1I3AgasFWsOmnSRcLOn4xYIAXrfGx1ALgkVGPsFOQ
+	 li1HcDick9KmmOaqerM0AFXx4p9NaU7DcuJElYXItr7CJiRzUbqHFLHxO74bdXb3SRWkd
+	 KkKhyAGsQAZDrZum4TBdHgztVkCR/OShH2QwdgMxma6bspHmLjaakUo0zSO6l8VTd7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hg3OLYV6;
-	arc=none smtp.remote-ip=210.79.60.197
-Received: from mail-m60197.netease.com (mail-m60197.netease.com [210.79.60.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VQHTqdVS;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657D8606A682;
-	Mon, 21 Dec 2026 10:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657D8606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962C9606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962C9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hg3OLYV6
-Received: from [172.16.12.48] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71af0ee20;
-	Mon, 21 Dec 2026 18:10:25 +0800 (GMT+08:00)
-Message-ID: <96700626-dd38-44f4-851d-925f31896762@rock-chips.com>
-Date: Mon, 21 Dec 2026 18:10:24 +0800
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VQHTqdVS
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so517103f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:12:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797847929; x=1798452729; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PxMI7ruqaJNv0U2vxYMCOwckkaa+Nw5UWxZvbRW83V0=;
+        b=VQHTqdVSFZ4bdR3HvbOpMJKq4KkCKlQi6OqYWXi5pkY8GW2QAmsSj6jWIwN4UTZlKm
+         QxRQZSv4zpRkyRklSmk7dcHCo/kIckOSimGZubJ+rGZHcf3W+M137aF4ObUn2cb7e2hx
+         4iAYXZgTiJwafa76cPQWhfpFC7Ou62V2Dxr8U8Z9jlvnpBDaTw/RDDDYCOCrFXcQLu9k
+         +LvbMqMa9CbrwUJyKOCy0glVm98yJyd98+KakHBR7f1fUpX2TvlPHUG/J2PU9ewx3+Wy
+         pm+4nIojvcPiB0wm2l58eFtDGJpn1oaw+NgEDHEWSASL1Jw7l6HOXJ97OKilwRD8KzIA
+         rVwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797847929; x=1798452729;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PxMI7ruqaJNv0U2vxYMCOwckkaa+Nw5UWxZvbRW83V0=;
+        b=IGA5bIJH6sUUFINiTwrTzs7F/JyJP8L2ahETVktziOVNmbenIYIqa4sSZ7mqW6rvR/
+         7Q1OvxZ7S6QjDvvlPg4ZUmFDyxqwn445huUhRPUyO59WQqZOQnMmhb27Bx7oyOVv4Nho
+         GX8X4bwDAAfLJqEEEZq0ndk4sx2awW+Y5cD7PtdTHpLZUo5roVJrhxpTl9FxRQdL8QmI
+         qwbpCMXr4kYcA3kL7ip5Zv+wyWNd9Kkyz3ZaAEoZdR5cnlDbez6MimT3+1JgscTlwW7r
+         LEJsvrOj7OA/WUMQKdrlUX0nGuROdb86qr2tgtRKaoO4PjZ0G1bWgBlYdlpGbc5aYidz
+         /kaw==
+X-Gm-Message-State: AB4q+uGHW6LIH4vN8BMIp80C4O+F8p87Vjt7cUWpMAfJNv+MORSstKnw
+	fNj1B/pGiZlGeV01F8yZ2vzjuimcOUxf3SlOQDanxzkrhspi3D0osJ1oNa06UIOdk1/N9tcJFXO
+	a1irYU2g=
+X-Gm-Gg: AZFdTZensjOfj0ORynSPKxj5fVsofCq5FT5hFLDpJb/18zjvEUxV0p5qOywW5pzQOHn
+	5l+ogn3zeQujcYgleUj2ypwGcc9dJppnU9K3MteFYjD3nltNwZWIRHj/6mfL4Z7e/07vBW8vt9W
+	s6EA9dyKqwtbacaYuNyrz4856jSbvf793ptFQrR9MOoFA7DKac8M/PPTd7GxXk/SGowN4B16sUc
+	M6ez2e+jaFPCS5sAX10ujOt9UHi8fyFiUY/uHF8QQzgBFODdGbZSBA5otWdyRVD/e4VPgH2bZga
+	+XEIvUCr1d5X6hNbHnno7yPslW9L5zo2EwwCPF2K8boYvFcihW5BvxB0F2iJ0BMt655XrhtaIps
+	R0WJ3+dUc9YFOKhe5oAwSAK19RG5twhD/ZKWydgDTvVg2xO2wKiM/NxucSXz9gTLkvka9hE4b2g
+	JNeGwKvu0BLIVC+uHm0UXQP5t1XfXakojV3vXNr/QKvSV9pCuD9EsWN9nP+ws2eAsP+m4u5PUA/
+	EOjoT5HSoW0gbCdqOU0cJeusnp1wn+7kCOnNvSJqywVa1HOQlr92M4xRipEU6THaB1JowvE9heJ
+	/gxhI+eLQayXtJgCj41v3ccXa4aLLe7vzqMZtItTg0nHAhcnzo6nDQWrxEw=
+X-Received: by 2002:a05:600c:a307:b0:4bd:c9a2:a631 with SMTP id 5b1f17b1804b1-4bdc9a2abbdmr11306215e9.24.1797847928210;
+        Mon, 21 Dec 2026 02:12:08 -0800 (PST)
+Received: from localhost ([2a00:6d43:105:c401:e307:1a37:2e76:ce91])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccef4asm17309995f8f.47.2026.12.21.02.12.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 02:12:07 -0800 (PST)
+Date: Mon, 21 Dec 2026 11:12:07 +0100
+From: Marco Crivellari <marco.crivellari@suse.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Lai Jiangshan <jiangshanlai@gmail.com>, 
+	Frederic Weisbecker <frederic@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Michal Hocko <mhocko@suse.com>, Breno Leitao <leitao@debian.org>
+Subject: Re: [PATCH v2 2/3] workqueue: Avoid CPUs outside wq_unbound_cpumask
+ for WQ_PREFER_PERCPU
+Message-ID: <ayj2yURAK9xQFNHo@linux.fritz.box>
+References: <20261210170725.895691-1-marco.crivellari@suse.com>
+ <20261210170725.895691-3-marco.crivellari@suse.com>
+ <d582bf1a52a966559dc9b6968fda19bd@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,112 +100,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Heiko Stuebner <heiko@sntech.de>,
- Vasily Khoruzhick <anarsoul@gmail.com>, linux-mmc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] mmc: sdhci-of-dwcmshc: Fix the minimum clock on
- Rockchip
-To: Li Ruijian <li.richking@gmail.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
- "yifeng.zhao" <yifeng.zhao@rock-chips.com>
-References: <20261221064624.129757-1-li.richking@gmail.com>
- <20261221064624.129757-2-li.richking@gmail.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261221064624.129757-2-li.richking@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29814bd6603a4kunmcd95892e297030
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQxkfHlYYHxlDGEkZHk
-	hOTxhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=hg3OLYV6CLDc+sodWahvMzgGwlV2B4XL/AhW8AM+UuAthUqwP8OYJ3O1FqSxUKC+DnHBgMxU+bkCiiApvwEMwB/Yut/q1oQAOmXGUJlYQj/gfPKo9m8eL4z7CdDtmBzW5lAaqZgZwNnbBp8I+n2iH2uMJAPJ1ndl3rtTKR0IoS8=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=QAVxCVAcvl8yddYwnEutEAd8lmTGBCaKOTnyz+Ty+WA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d582bf1a52a966559dc9b6968fda19bd@kernel.org>
 
-+ Yifeng
+Hello Tejun,
 
-在 2026/12/21 星期一 14:46, Li Ruijian 写道:
-> The Rockchip driver reports the maximum rate of the external core
-> clock. Without a get_min_clock callback, SDHCI divides that rate by
-> 2046 to derive the minimum. On RK3588 the maximum can be 1.5 GHz,
-> giving a minimum of 733137 Hz.
+On Sat, Dec 19, 2026 at 05:56:29AM -1000, Tejun Heo wrote:
+> Hello, Marco.
 > 
-> The MMC core then raises the initial request to 733137 Hz, bypassing
-> the driver's special handling for identification at up to 400 kHz.
-> On a TL3588-EVM this selects the 24 MHz oscillator divided by 33
-> during CMD0 through CMD3, well above the 400 kHz limit.
+> On Thu, Dec 10, 2026 at 06:07:24PM +0100, Marco Crivellari wrote:
+> > +	new_cpu = cpumask_any_and_distribute(cpumask_of_node(cpu_to_node(cpu)),
+> > +					     wq_unbound_cpumask);
+> > +	if (new_cpu < nr_cpu_ids && cpu_online(new_cpu))
+> > +		return new_cpu;
+> > +
+> > +	new_cpu = cpumask_any_and_distribute(wq_unbound_cpumask, cpu_online_mask);
+> > +	return new_cpu < nr_cpu_ids ? new_cpu : cpu;
 > 
-> Report the 375 kHz identification rate already used by the driver
-> as the minimum. This lets the core request 400 kHz and the driver
-> select the 24 MHz oscillator divided by 64.
+> AFAICS, this doesn't select the CPU correctly. The first
+> cpumask_any_and_distribute() doesn't look at cpu_online_mask, so when it
+> picks an offline CPU, the selection falls back to the whole mask even when
+> the local node has other online CPUs in wq_unbound_cpumask.
+
+Mmh, right, thanks for pointing this out.
+
+> I don't think it makes sense to calculate the masks on each queueing
+> either. Maybe cache them? e.g. One cpumask per NUMA node which holds the
+> node's CPUs which are in wq_unbound_cpumask and online, or all such CPUs
+> when the node has none, updated on CPU hotplug and when wq_unbound_cpumask
+> changes.
 > 
+> Selecting at NUMA node granularity is fine for now. We can make it more
+> complicated in the future if needed.
 
-Wow, surprised to see that since v6.4 most Rockchip eMMCs have been
-enumerated at 733 Hz, with no bug report ever filed in our internal
-tracking system...
+Makes much more sense, yes.
 
-Thanks for spotting this and for the fix. I'd like to see it merged
-ASAP, so FWIW:
+So if I understand correctly, create eg a:
 
-Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+  static struct cpumask **wq_prefer_node_cpumask;
 
+Initialize this on:
 
-> Fixes: 49502408007b ("mmc: sdhci-of-dwcmshc: properly determine max clock on Rockchip")
-> Signed-off-by: Li Ruijian <li.richking@gmail.com>
-> ---
-> Tested on a TL3588-EVM with RK3588 and eMMC as the root device.
-> With the same DTB and temporary logging at the point of issuing
-> CMD0 through CMD3, CRU_CLKSEL_CON77 changed from 0xa090 to 0xbf90.
-> The mux selected xin24m in both cases. The divisor changed from
-> 33 to 64, and the clock framework reported 727273 Hz and 375000 Hz,
-> respectively. The card enumerated in HS400 enhanced strobe mode
-> with CQE enabled in both boots. No scope measurements were taken.
-> 
-> I used OpenAI Codex to help analyze the clock path, prepare this
-> patch and run the tests.
-> 
->   drivers/mmc/host/sdhci-of-dwcmshc.c | 10 ++++++++--
->   1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
-> index 1ec3256e2db1..66ce9d049ef0 100644
-> --- a/drivers/mmc/host/sdhci-of-dwcmshc.c
-> +++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
-> @@ -439,6 +439,12 @@ static unsigned int rk35xx_get_max_clock(struct sdhci_host *host)
->   	return clk_round_rate(pltfm_host->clk, ULONG_MAX);
->   }
->   
-> +static unsigned int rk35xx_get_min_clock(struct sdhci_host *host)
-> +{
-> +	/* The external clock provider supplies 375 kHz for identification. */
-> +	return 375000;
-> +}
-> +
->   static void dwcmshc_check_auto_cmd23(struct mmc_host *mmc,
->   				     struct mmc_request *mrq)
->   {
-> @@ -790,9 +796,8 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
->   		return;
->   	}
->   
-> -	/* Rockchip platform only support 375KHz for identify mode */
->   	if (clock <= 400000)
-> -		clock = 375000;
-> +		clock = rk35xx_get_min_clock(host);
->   
->   	err = clk_set_rate(pltfm_host->clk, clock);
->   	if (err)
-> @@ -2060,6 +2065,7 @@ static const struct sdhci_ops sdhci_dwcmshc_rk35xx_ops = {
->   	.set_bus_width		= sdhci_set_bus_width,
->   	.set_uhs_signaling	= dwcmshc_set_uhs_signaling,
->   	.get_max_clock		= rk35xx_get_max_clock,
-> +	.get_min_clock		= rk35xx_get_min_clock,
->   	.reset			= rk35xx_sdhci_reset,
->   	.adma_write_desc	= dwcmshc_adma_write_desc,
->   	.irq			= dwcmshc_cqe_irq_handler,
+  workqueue_init_early()
+
+And update the mask where needed (cpu online / offline and cgroup
+partition change). I will introduce a new function that will be called
+on these locations where the mask need to be refreshed.
+
+Thanks for your review!
+
+Marco
 
