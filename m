@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831865;
-	b=UE4GKXe4Nzq7C5aVU5Q9dYxJQ3HWlrSD5HErd7N3kPRydOo8iqlHDI4hUioVCHfNXjG5
-	 ZE5axgX/DtXdVOgV7ZmtUmr/WXHdisKRoLc7cEAAXO7tbuA6xoBtpueMBR1y7+HD8AJlq
-	 ALIlswGv3ST8NLGiCRM8dF8vhoCrymX4QvieWImGVu4SEZT8kK/Eo0bFFHKkOLpTDf17g
-	 6tZqNIX0JV/adEwRtbdgpmSvlK2BRB91UjwPDvfcmHMm0lQwEj8IZIQA6rx6AET2AREdw
-	 eYbGl44TxUlIwcFtilDfNRJC2QHSVC4+6xvvyCnt9vbmk2D/l7NNiapGOFmnLmDIHbg==
+	t=1797831877;
+	b=fyZRMJqs8bYfN1EmuhKcRCtwTgIH9xmnxVfA0t2r5DGpmMWuBssQgoXNfuVmOlgQ8UuM
+	 Ux0pEvfwTeOdi2XZQvmOhQ6Q2+4XAOVG/wPix0WGgtjCcA7DfmI/Qew8tAqVuNjoZHko7
+	 iFjApyX7iVWt/7ni9SNZ4TI3/ww+Hm1a02DD11d0lYHdljjDwwz0TYYwd+NKozi0zzo+S
+	 cTTmzzIel6+LBj+9GwCsAY7QbfIaiQ6VAZTVs90G0An3lQ40bwoJPJR0wSrHlwolsTkxk
+	 zQrJLBLaNomoX85PkbhN/I/aA1P3FW3D1Qm5iQ+J+gQVTLBsF5GWTx8NvFyoZQM1xmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831865;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=cWt3Vdkfx5W0opYRCK2sQK1XNF2ZPfXmySwwlMVCbrU=;
-	b=uYDFuoMXnxuc7M6+yErPjEVy9EZLCs4w8vDrga/tx3O6iNATEm63W3qj2STBUoQHGaaW
-	 YrLIjV4jETEvl3p40VZ8+7Pb1vdGBcVBrXWkpz2b4OVmPmJUYy5ZFcyakmHSylPjKE8R8
-	 3LQTZmqr+2WjYo5emPhJc3c3BSXmkedi2ZvDjflBxwJ0SweJgbkAlo24iw4xT4YFXtuU6
-	 JyfXvc/PnJsCAsevHTgUHAm/FixKy/RPrrDnP/IwgOxRJZTs+dO3gm1hdWAR3Zy4dfNv3
-	 YdbpzlPG7ZX5PKVIzDfC6nHwyACvhfda4VLQb5U6LlHulB2YN0DCp/eJKkmXtt59EgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831877;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m3gglHjXbUyvajRLY3EOlVWA6nEAtAjNXfb6bTZPCiQ=;
+	b=txQq7afrf5OjkTG2DOYlcgQ7ivIPr/WjRbOlyJ+2lMWp2fbq4qozlL3pM6NNmpWNasUz
+	 4yRGDeJrixtEVHbTzhGlwtWe3Xjne9FUa/GYZmApVrWGU+cQXEbWz3aAb/gUHO/xoGi4g
+	 opKXNNn+COsB8RDgXelethgiO4SS3K6pZ7owVR0Y31wfCrEI32vMjcYy4AZ/FyTnKmzcj
+	 gz3yaoxKJcLLicH0r1aat00F0HmR3Kx269LEs2cN5KCjo0StYTLJezyOJiAYHaiVFpSOh
+	 D+9ZeIAcgUtBRy9SXgi759Mag5lbmtv2k2XLb/oLYcJhseEa4zj0/e9CKpGHNzwCnKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6SNgNOn;
-	arc=none smtp.remote-ip=95.215.58.87
-Received: from mta1.migadu.com (out-87.mta1.migadu.com [95.215.58.87])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gY0aukrZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80736606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80736606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512C1606A333;
+	Mon, 21 Dec 2026 05:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K6SNgNOn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JmJFOCPAJffMtCBXg9UBBWkmX3Omi8e1RA5rS4+qBTk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797831862; v=1; x=1798436662;
- b=K6SNgNOnjVrgNJ4c4dty6GlOuy9MPDBo75kB15c20VsCt57xp5BbkDVtG5+LqiOV4amqu3OE
- qdrv92ZLeTc05HV8H2e7bzGAB1hU4yWD73AE5is7/abcHE+f4L7ZqS6FjrSPipdSKlrlTd8ncHH
- dlUiIqGXyMl6uvHbk6mc5TUo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id e0657a995e54173e;
-	Mon, 21 Dec 2026 05:44:22 +0000
-X-Mizu-Trace-ID: e0657a995e54173e
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 13:44:15 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Taiqi Ding <yinshibai114@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] selftests/run_kselftest.sh: Report failures for missing
- collections
-Message-ID: <ayi8r496HaRYyYbG@fedora>
-References: <179782863722.34224.13529767765107963232@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gY0aukrZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66ABF1F000D9;
+	Mon, 21 Dec 2026 05:44:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797831876;
+	bh=m3gglHjXbUyvajRLY3EOlVWA6nEAtAjNXfb6bTZPCiQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=gY0aukrZhkMGJzzQnJY5Z5ijindjY+BcWHaZpjYYPqa/4SZlTXwZhQxRrnyqtLeMy
+	 QlHo12KSOvQ8g8Qg2D6sYAfvaUlFXa5ZbqC6kVm9J8XGyr3w8G8fE3+h68xpULVQje
+	 5IidBeK6RQbraXu/cGR7Iq732Ete3VG4F5G3HvCo=
+Date: Sun, 20 Dec 2026 21:44:35 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan
+ Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner
+ <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
+ rw_semaphore
+Message-Id: <20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
+In-Reply-To: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,80 +61,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179782863722.34224.13529767765107963232@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Taiqi,
-On Mon, Dec 21, 2026 at 12:50:37PM +0800, Taiqi Ding wrote:
-> The KTAP plan counts every selected test in kselftest-list.txt. If the
-> runner cannot enter a collection directory, it skips run_many() without
-> reporting any results for that collection. The failure count stays at
-> zero, so a job can succeed without running a single test.
-> 
-> For example, in a temporary kselftest installation, move the
-> kselftest_harness directory aside and run:
+On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
 
-Why are you removing the test directly? Are you trying to simulate a
-scenario where the test directory gets removed? I’m not sure why this
-is happening. A test install failure should abort the installation process.
+> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+> concurrent cgwb_release_workfn() executions.
+> 
+> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+> writeback structures on the same bdi can execute concurrently across
+> CPUs.  Using a mutex serializes all of them: if one worker stalls in
+> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+> cgwb_release_workfn() workers on that bdi block behind it, delaying
+> memcg/blkcg teardown across the host.  We have observed this in
+> production, with multiple cgwb_release_workfn() workers blocked in
+> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+> 
+> All operations performed by cgwb_release_workfn() under the lock act on
+> per-wb state or are already synchronized internally (wb->work_lock is
+> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+> exclusive synchronization against in-flight cgwb_release_workfn()
+> workers.
 
-> 
->   ./run_kselftest.sh -c kselftest_harness
-> 
-> The runner prints a plan of 1..1, reports zero passes and zero failures
-> and exits with status 0.
-> 
-> Report a failure for each selected test in the inaccessible collection
-> and continue with the next one. This keeps the results in sync with the
-> plan and lets the usual exit status handling honor --no-error-on-fail.
-> 
-> Tested with dash and bash using installed kselftest_harness and size
-> tests, including partial installations, filtering and dry runs.
-> 
-> OpenAI Codex helped find and reproduce this runner bug, write the fix
-> and changelog, and test it in response to a request to check selftest
-> coverage and report a reproducible failure.
-> 
-> Fixes: 2964f6b816c2 ("selftests: Use ktap helpers for runner.sh")
+Looks like a decent change just for more-concurrency reasons, but what
+is causing workers to get stuck like this?
 
-I think this issue exists before this commit, no?
+> Convert cgwb_release_mutex to a rw_semaphore (cgwb_release_rwsem): take
+> the read lock in cgwb_release_workfn() and the write lock in
+> cgwb_bdi_unregister().
 
-> Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
-> ---
->  tools/testing/selftests/run_kselftest.sh | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/tools/testing/selftests/run_kselftest.sh b/tools/testing/selftests/run_kselftest.sh
-> index e11b0e93b..c5ec09d05 100755
-> --- a/tools/testing/selftests/run_kselftest.sh
-> +++ b/tools/testing/selftests/run_kselftest.sh
-> @@ -151,7 +151,13 @@ ktap_set_plan "$total"
->  for collection in $collections ; do
->  	[ -w /dev/kmsg ] && echo "kselftest: Running tests in $collection" >> /dev/kmsg
->  	tests=$(echo "$available" | grep "^$collection:" | cut -d: -f2)
-> -	$dryrun cd "$collection" && $dryrun run_many $tests
-> +	if ! $dryrun cd "$collection" ; then
-> +		for test in $tests ; do
-> +			ktap_test_fail "selftests: $collection: $test"
-> +		done
+Oh.  If a worker is stuck while holding the read_lock, doesn't everyone else
+continue to get stuck in cgwb_bdi_unregister()'s write_lock?
 
-Reporting only that the test failed does not provide the reason.
-A report stating that the collection directory is missing would be more
-accurate.
-
-Thanks
-Hangbin
-> +		continue
-> +	fi
-> +	$dryrun run_many $tests
->  	$dryrun cd "$curdir"
->  done
->  
-> 
-> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-> -- 
-> 2.47.3
-> 
