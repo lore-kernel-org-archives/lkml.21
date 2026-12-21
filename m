@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874745;
-	b=2eObrkYcPZVu1bKUs5bensoN8TZNHeCefDC0HgLAZzDJK6mlF63LRKiJF9lGcvzUDo+a
-	 4slcZ/o5zOwHfJor9sIJ587ONTGeiHPCNnkHieRbM3JrIWGDrymtzluwUtxXUciLGwln7
-	 GGAa/9KZNsQ1EMm0W5L4sES9oYHmf47zG4edgk0DnBWIiAKoMNsMtkxzwmFXgUKQIQsiN
-	 K5amrlQ3Fu5aKSxeZr/YvMoi40TWxAFvwzhCtpBT1kpLxOaSzZQDkDqaWW3ElMWXHxXl1
-	 BwMBh1zqwdbTuli7SnAuTgCXNODUVncf+kcnMhMStd4Qib3Siw02iNlQQP6MulWDVHA==
+	t=1797874751;
+	b=Hz4wOBNVOhCbnabUQ01w2WXwUi6WBD2soL4pgW3HQkmFBX5a4bdGi0ahFGYcZNle681z
+	 iybkV6L1N28edkT9AvgySqdVAPIqaFtVHa5lqn+m8KrXDqZMr5cfcvhB7HO2OKl/AiyQ0
+	 7idrWh7wtgXDdE3QzSttOc/BZAHAvDmlGDunngxuikPbDIzHVoweAWbyWbBYI9lLsnM+J
+	 KLBvbsUVyjJBw19LYGsSMKcIdChSWyT+KaVmKurCNvqUXyISoqIVl4o8hMAL+ZQESftzD
+	 EIln4B+AsR3AIc5I6rRoBL2ew+/vzQLLHQPSxO0RnJzXc5JUdLvAUpuO02EkZCsYIpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
-	b=VIBiZtF4+MnElW4WvI7G0LDFVSQZ2Q/8HGIC+8Apacr5lAb8et5P1nIzkJ4Ro1av5E/E
-	 qa03nEmjXvrfrrEejleMwaovBfTm4cDlAUDnpUoHrvV3yfPPtgiUjEdy1gH8spove+r5e
-	 0+GSaNzoE1BxrLkuUer2NEcSuK+VN3P4SMB8dCRtGOSzBQ+DgUw0mht5EH4cFkZJl48cY
-	 mCE03JiXGRx8kCztz+un4DxAXX0IF+Mu9we1bravxphnGYC7ktDKpZ5Ro131j0jPPN0fB
-	 h+zjCe10lXken/pQR5nx4cQkxR6Fwr/hy0bx0wFy5b6LrpFtVag0cYvEH1otA/mt7xw==
+	bh=BLLhNZrdU23ZBCZdgoWVOIElrv5wl4IOk3ZRrseUZwo=;
+	b=D5Poc0negHM1GqXsoc9PJLJvUvplt+LVw5d3Y0Cdj6tR9sk71eXRVmwrqEryquO5zOPC
+	 nDyDZmI5JYfOx1iBajVTd7z7iFj7fcF/BW+C6MrZUt5Q/Zr2eRV6g+ARx6HX1RQBFGeRO
+	 CstCNvRbz+R5Bjc81+3mil2Q9Lnw4kneoo2Ftv8wxjmW7vUrcElkzbI0+KVnyJ6lb1OfB
+	 50Y9/7cpIog6CqHJG+6OITDrMi8ODUW5JFVrWMg2bQE1lq0FvRlPm3H/xV/bPKmbA3zFR
+	 +EiDKxhAxLVxcmS4vuhgDaGYSUA9hE/aNyQOTk/facchMPx5YqTDwMIDUlG1/gXjCTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GQ/1bwBj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWUBiXAc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746A86072052;
-	Mon, 21 Dec 2026 17:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16528614492E;
+	Mon, 21 Dec 2026 17:39:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQ/1bwBj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB5D1F000DA;
-	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWUBiXAc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36DB1F008B3;
+	Mon, 21 Dec 2026 17:39:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874745;
-	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
+	s=k20260515; t=1797874750;
+	bh=BLLhNZrdU23ZBCZdgoWVOIElrv5wl4IOk3ZRrseUZwo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GQ/1bwBjgRC0hHufaCkcLiBx5A7y8Uyi+9Tsl8890f64SgONJGNLYlDXDKUIsrxrU
-	 9tt2nenK0eVt6meSzkONX/AXWKOk9aZu2gGM5/w6fLCpsIl9paRt5ICiFnHHvVrYmC
-	 189fXszAxkfPD5pQXfqHhyrMGaPr8Itm/oecYC5MZM0PlGEgIXmO2c+WQVZ1q2KkSl
-	 0FcltJ0d1zowY8LhcZnJ54+tTejtmVWSPNnWCNwTSxTTulSWnSYvPLl0nrpAMgEEQX
-	 3Ivq6qIyJD3QuvWtvZoy1TakxM8vZuzoAMABo7Ca1avcNT5sBumxskS3HhrJhDtIZs
-	 UdGAmQxnN7USw==
+	b=FWUBiXAc8N80Zzio687btARGtIWyMM1Ybps2QnbaGD13v6APUKv+JGKA4ptrv6/hr
+	 RXaPtftt0VAqjhUzJ1Hr6Y1y42PL3IFzZnIzC7lG/50DkpsYFjSS58pJo4Sh6ljXQd
+	 QzkJmqtWALwHh/mcpWpKYTPGF4KK8LsRlqeQguQVZreConxH7Oqd/rL2QQTEdUyy1w
+	 YfTcrHfMOLwTcPlLACGhCNYPUlSvZ7ercoG0MZJGUgWLHbRb20VjOGZ7VvOoRdyOh+
+	 YazVKbugmE/sEAD9vFz0Bodsw6tkWqQsf0k9e+Eizrw1ewG1t2tRJQ+AIeeO+LKKIU
+	 SZ02mDOiQxJ9Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chih-Kang Chang <gary.chang@realtek.com>,
-	Maxim Skokov <skokovmaksimevg@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: 8851b: avoid using CPUIO feature with old firmware
-Date: Mon, 21 Dec 2026 12:02:32 -0500
-Message-ID: <20261221171316.1184659-837-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ksmbd: use requested mode in POSIX creates
+Date: Mon, 21 Dec 2026 12:02:35 -0500
+Message-ID: <20261221171316.1184659-840-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,320 +69,243 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chih-Kang Chang <gary.chang@realtek.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit cb43c5421fb37c520b6a8bdb9dbf51a74e92ef46 ]
+[ Upstream commit 2cddef9fab171a76ab14dce7a05e95a9735213d6 ]
 
-The old firmware for RTL8851B doesn't support CPUIO feature. Add firmware
-feature check to avoid C2H register polling timeout.
+The share mode helpers treat a requested POSIX mode of zero as an
+unspecified mode, replacing it with the share's default permissions.
 
-Reported-by: Maxim Skokov <skokovmaksimevg@gmail.com>
-Closes: https://lore.kernel.org/linux-wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/
-Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Tested-by: Maxim Skokov <skokovmaksimevg@gmail.com>
-Link: https://patch.msgid.link/20260916074000.65960-1-pkshih@realtek.com
+Use the requested mode, including zero, before applying the share masks
+and forced modes. Pass an explicit default-mode sentinel for non-POSIX
+creates to keep their existing mode selection.
+
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `cb43c5421fb37` to the checked-out Linux `v7.3.6` tree.** Its
-RTL8851B driver sends a Wake-on-WLAN (WoWLAN) command that older
-firmware never acknowledges. On an RTL8851BE, the reporter measured
-**22.2 seconds from suspend entry to task restart before the patch and
-3.2 seconds afterward**. All six register timeouts disappeared. The one-
-line change applies cleanly and the patched `fw.o` builds against this
-checkout. [Reporter’s before-and-after test](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4)
+# ksmbd: use requested mode in POSIX creates — backport analysis for
+v7.3.6
 
-### Phase 1 — Commit message
+Upstream commit is 2cddef9fab171, merged in the v7.4 cycle. The local
+tree is v7.3.6. My recommendation is YES, with low confidence: the fix
+is small and correct, but the bug is mild, the trigger is uncommon, and
+I couldn't read the lore thread.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: rtw89: 8851b` · **avoid** · Skip unsupported
-CPUIO on older RTL8851B firmware. |
-| 1.2 Tags | `Reported-by` and `Tested-by` both name Maxim Skokov
-`<skokovmaksimevg@gmail.com>`. The two `Signed-off-by` entries are Chih-
-Kang Chang `<gary.chang@realtek.com>` and Ping-Ke Shih
-`<pkshih@realtek.com>`. `Closes` points to the [original
-report](https://lore.kernel.org/linux-
-wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/). `Link`
-points to the [patch submission](https://patch.msgid.link/20260916074000
-.65960-1-pkshih@realtek.com). The commit has no `Fixes`, `Reviewed-by`,
-`Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies a firmware capability mismatch. The
-driver waits for a controller-to-host (C2H) reply to an unsupported
-command until register polling times out. The body gives no kernel
-version, timings, or stack trace. The diff supplies the firmware cutoff
-and the reporter supplies the measurements. |
-| 1.4 Hidden fix | The subject and body describe the failure directly.
-The significant detail in the report is that the timeout recurs on both
-suspend and resume. [Original report](https://lists.openwall.net/linux-
-kernel/2026/09/12/786) |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1** Subsystem is `ksmbd` (fs/smb/server). The verb is "use",
+  meaning "use the requested mode". Intent: stop treating a requested
+  POSIX mode of 0 as "unspecified".
+- **1.2** The only tag is the author's Signed-off-by: (Namjae Jeon, the
+  ksmbd maintainer). There is no Fixes:, Reported-by:, Link:, Reviewed-
+  by: or Tested-by:.
+- **1.3** The bug: when an SMB3.1.1 POSIX client asks to create a file
+  or directory with mode 0, ksmbd uses the share's default
+  `create_mask`/`directory_mask` instead. The new object ends up with
+  wider permissions than the client asked for. Non-POSIX creates are
+  meant to keep their current behavior.
+- **1.4** This is a semantic fix for a permission-widening bug, though
+  the message doesn't say "fix".
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
-**+1/−0**. The sole hunk adds an initializer to `fw_feat_tbl[]`. No
-function changes. |
-| 2.2 Before and after | Before, the table lacked an RTL8851B rule for
-`NO_WOW_CPU_IO_RX`. After, firmware recognition sets that flag for
-RTL8851B versions **strictly below `0.29.57.0`**. At exactly
-`0.29.57.0`, the predicate is false. [Local feature table and
-comparator](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:841) |
-| 2.3 Mechanism | Without the flag, the driver sends `WOW_CPUIO_RX_CTRL`
-and waits for its acknowledgement. With the flag, the existing helper
-returns success before sending it. An existing second check also skips
-the WoWLAN readiness-register write on entry. The AX caller ignores the
-command’s return value, which explains why the reported cycle completes
-after the delays. [Local MAC implementation](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac.c:7328) |
-| 2.4 Quality and risk | The rule reuses the driver’s existing
-compatibility path and matches both chip and firmware version. The
-substantive risk is choosing the wrong firmware boundary. The Realtek
-maintainer supplied that boundary, and the reporter verified the fix on
-`0.29.41.5`. [Maintainer’s cutoff](https://lists.openwall.net/linux-
-kernel/2026/09/15/51) · [Hardware test](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4) |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1** 3 lines added and 3 removed across 2 files.
+  `share_config_create_mode()` and `share_config_directory_mode()` drop
+  `posix_mode ?: (umode_t)-1`. In `smb2_open()`, the `smb2_creat()` call
+  now passes `posix_ctxt ? posix_mode : (umode_t)-1`. It is a surgical
+  change.
+- **2.2** Before, mode 0 from either path became -1, so the share mask
+  decided the mode. After:
+  - POSIX creates use the requested mode, including 0, then the mask and
+    forced bits are applied.
+  - Non-POSIX creates pass -1. Since -1 & mask = mask, they behave
+    exactly as before.
+  - POSIX creates with a non-zero mode are unchanged.
+- **2.3** This is a logic fix: a "0 means unset" sentinel collides with
+  a valid POSIX mode value. The only behavior that changes is a POSIX
+  create context with Mode == 0.
+- **2.4** The fix is obviously correct. One narrow regression path,
+  covered in 5.4, comes from the Linux client sending Mode 0 when it
+  means "don't care".
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Blame traces the AX command and its
-suspend/resume calls to `6a03a349be1b2`, authored by Chih-Kang Chang.
-RTL8851B WoWLAN support already existed in `2273dd724a6c6`. Ancestry
-checks place the command’s first mainline release at **v6.11**. Both
-commits are ancestors of local `HEAD`. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. Inspection of
-`6a03a349be1b2` independently confirms that it added the command,
-acknowledgement check, and both AX call sites. |
-| 3.3 Related changes | `fc442560016d9` introduced the compatibility
-flag and guards for older RTL8852A/B firmware. `72dbc78594a19` added
-retries. Both are in this checkout. The candidate is a standalone table
-correction. |
-| 3.4 Author | Chang authored the original AX command change, RTL8851B
-WoWLAN support, and other rtw89 power-management changes. `MAINTAINERS`
-names co-signer Ping-Ke Shih as the rtw89 maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 Prerequisites | The posted patch carries `prerequisite-patch-id:
-a874231735fadfceb48a05d7f3b8e9c698976037`. I matched it to
-`3b68565ba7674`, a separate block-acknowledgement CAM change. Its `fw.c`
-hunks affect BA CAM helpers. The firmware table, flag, and consumers
-needed here already exist locally, and the candidate compiled without
-that commit. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists
+- **3.1** The `?: -1` form came from 65656f5242e50 ("fix force create
+  mode", v6.6, in this tree). The older code also treated `!posix_mode`
+  as unspecified, back to the original cifsd import (e2f34481b24db). So
+  the bug has existed since ksmbd was merged. The `posix_mode` parsing
+  in smb2_open was last touched by dc3e0f17f7455 (2025).
+- **3.2** There is no Fixes: tag. The relevant origin, 65656f5242e50, is
+  in the tree.
+- **3.3** Namjae sent this alongside other POSIX-extension fixes:
+  47fadce958a6f "validate POSIX create contexts" and 1b77c97c74beb
+  "enforce POSIX append-only writes". Neither is in this tree, and
+  neither is a prerequisite. In the local tree `posix_ctxt` is set under
+  the same `tcon->posix_extensions` condition the fix relies on.
+- **3.4** The author is the ksmbd maintainer.
+- **3.5** No dependencies. `git apply --check` of the upstream patch
+  succeeds on v7.3.6 (hunk at offset +162). The missing O_APPEND lines
+  from 1b77c97c74beb sit outside the hunk's context.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID. `b4 dig -a`
-found one revision, v1, dated September 16, 2026. The three-message
-thread contains the submission, Skokov’s hardware test, and Shih’s
-acknowledgement of application to `rtw-next`. It contains no objection,
-revision request, or stable nomination. [Original
-submission](https://marc.info/?l=linux-wireless&m=178954478313404&w=4) |
-| 4.2 Participants | `b4 dig -w` identified Shih, Chang, Skokov, and
-`linux-wireless@vger.kernel.org`. The maintainer submitted the patch and
-the reporter tested it independently of the author. |
-| 4.3 Bug report | One reporter reproduced the issue on RTL8851BE with
-firmware `0.29.41.3` and `0.29.41.5`. With WoWLAN armed, three of three
-cycles showed the problem. With it disabled, all three controls were
-quiet. The trace attributed all six waits to the same command. The
-patched comparison on `7.3.0-rc1` used `0.29.41.5`. [Original
-measurements](https://lists.openwall.net/linux-kernel/2026/09/12/786) ·
-[Patched comparison](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4) |
-| 4.4 Series | `b4` found a single, unnumbered patch. The submission’s
-prerequisite marker was resolved in step 3.5. |
-| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
-Searches of its public-inbox mirror for `8851b` with `CPUIO`, and for
-`WOW_CPUIO_RX_CTRL`, returned no matches. I found no stable-specific
-nomination or objection in the records searched. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- `b4 dig -c` failed because lore returned server errors. A direct lore
+  query returned 403, and a `lei q` attempt timed out with a bogus
+  result.
+- **UNVERIFIED:** review discussion, other revisions, and any stable
+  nomination.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed object is the static
-`fw_feat_tbl[]` array. |
-| 5.2 Callers | `rtw89_fw_iterate_feature_cfg()` reads the table. Both
-early firmware recognition and `rtw89_fw_recognize_features()` call it.
-The latter uses the normal firmware image’s version. [Local table
-consumers](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:988) |
-| 5.3 Callees and effects | The iterator checks the chip ID, calls the
-version predicate, and sets the feature bit. On the unguarded path,
-`rtw89_fw_msg_reg()` writes the host command and calls
-`rtw89_fw_read_c2h_reg()`, which polls the reply register and warns on
-timeout. [Register polling](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:9243) |
-| 5.4 Reachability | The mac80211 suspend/resume callbacks reach
-`rtw89_wow_suspend()` and `rtw89_wow_resume()`. WoWLAN entry calls
-`rtw89_wow_enable_trx_post()` and exit calls
-`rtw89_wow_disable_trx_pre()`. Both dispatch to the AX MAC configuration
-on RTL8851B and invoke `rtw89_mac_cpu_io_rx()`. Its retry limit is three
-per transition. [WoWLAN call sites](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/wow.c:1382) · [Retry
-limit](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac.h:20) |
-| 5.5 Similar patterns | This checkout already sets the same flag for
-RTL8852A below `0.13.37.0` and RTL8852B below `0.29.30.0`. Both use the
-same early return. [Sibling rules](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:901) |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1/5.2** The helpers have one caller, `smb2_creat()`, which is
+  called only from `smb2_open()` (smb2pdu.c:4915). That runs on every
+  SMB2 CREATE that creates a new object.
+- **5.3** `ksmbd_vfs_create()` and `ksmbd_vfs_mkdir()` OR in S_IFREG or
+  S_IFDIR and call `vfs_create()` or `vfs_mkdir()`.
+- **5.4** Reachability and interop with the Linux client (fs/smb/client,
+  same tree):
+  - Creates through `cifs_do_create`, mkdir and symlink send the real
+    mode or ACL_NO_MODE (0xFFFF), so they are unaffected.
+  - `cifs_nt_open()` (file.c:603) leaves `.mode` at 0 but may use
+    FILE_OPEN_IF, FILE_CREATE or FILE_OVERWRITE_IF. Under POSIX
+    extensions it therefore sends Mode 0 for an O_CREAT open on a
+    positive dentry.
+  - That only creates a file if the file was deleted on the server
+    between client revalidation and the open, which is a narrow race.
+    After the fix, that file would get mode 0 plus any forced bits
+    instead of create_mask. That is a narrow new risk.
+- **5.5** No sibling instances. Only these two helpers have the
+  sentinel.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The top-level Makefile agrees. The checkout contains
-RTL8851B WoWLAN support, the AX command, and the retry loop. Its feature
-table omits the RTL8851B exemption. |
-| 6.2 Backport difficulty | **Clean apply.** The local `fw.c` matches
-`HEAD` and `git apply --check --verbose` passed. I then applied the
-unmodified patch to a temporary copy of the driver from `HEAD` and
-compiled `fw.o` against the prepared `7.3.6` tree. |
-| 6.3 Equivalent fix | The path-limited history and a driver-wide search
-for the flag found the sibling-chip fix. Inspection of both AX call
-sites and the complete local table found no equivalent RTL8851B guard. |
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem
+- **6.1** The buggy code is present (share_config.h:48 and :57,
+  smb2pdu.c:4916). The tree is v7.3.6.
+- **6.2** Applies cleanly.
+- **6.3** No equivalent fix is in the tree (`git log --grep` on
+  fs/smb/server is empty). No upstream commit cites 2cddef9fab17 as a
+  Fixes: target.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The affected code
-is in the Realtek rtw89 wireless driver, with the new rule restricted to
-one chip’s firmware compatibility. |
-| 7.2 Activity | The last 20 local rtw89 commits show active
-maintenance, including November fixes to WoWLAN handling, firmware
-parsing, and RTL8851B calibration. The CPUIO command predates that
-recent work. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** fs/smb/server (ksmbd), an in-kernel SMB server. Importance:
+  IMPORTANT.
+- **7.2** Very active, with a stream of hardening fixes going to stable.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of RTL8851B with firmware below `0.29.57.0`
-who use WoWLAN. The local callbacks are built under `CONFIG_PM`.
-RTL8851BE PCIe is the hardware independently tested. [Chip
-capabilities](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8851b.c:2566) |
-| 8.2 Trigger | System suspend and resume with WoWLAN armed. The test
-used magic-packet and disconnect wake settings. Configuring WoWLAN
-through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in the
-relevant user namespace. Once configured, an ordinary system sleep cycle
-reaches the path. [Netlink operation](/home/sasha/linux-
-cve/net/wireless/nl80211.c:20284) · [Permission
-check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 Severity | **MEDIUM.** The verified failure is a recurring,
-roughly 19-second excess delay across a sleep/wake cycle. The reporter’s
-system resumed. The separate `Unknown wakeup reason 0` message appeared
-in both comparison runs. [Test results](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4) |
-| 8.4 Trade-off | **High benefit for affected users, very low backport
-risk.** One chip/version rule removes six failed transactions on the
-tested device. The patch changes no shared timeout, retry count,
-locking, or interface. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable rules and synthesis
+- **8.1** Affects ksmbd servers whose shares have POSIX extensions
+  enabled, accessed by SMB3.1.1 POSIX clients.
+- **8.2** Trigger: a client creates a file or directory with mode 0, for
+  example `open(O_CREAT, 0)`-style lock files or `mkdir(p, 0)`. An
+  authenticated client can trigger it; it is uncommon but legitimate.
+- **8.3** The created object gets the share default mask instead of 000.
+  A file the creator meant to be inaccessible can end up readable by
+  group or others on the server. I recall ksmbd-tools' default create
+  mask is 0744, but I didn't verify it. Severity: LOW to MEDIUM. This is
+  permission correctness with a mild information-exposure angle, not a
+  crash or corruption.
+- **8.4** Benefit is low to moderate. Risk is very low: 3 lines, non-
+  POSIX behavior provably identical, and only the client race above
+  changes outcome.
 
-**9.1 Record:** The evidence for backporting is the controlled hardware
-comparison, a matching local call path, an established workaround, a
-maintainer-supplied cutoff, and a successful standalone build. The
-evidence is limited to one reporter’s hardware. Runtime behavior at the
-exact firmware boundary and on this exact `v7.3.6` checkout was not
-independently tested.
+## Phase 9: Synthesis
 
-| 9.2 Record: stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — chip and version matching
-lead to an existing guard. The reporter verified all six timeouts
-disappeared. |
-| Fixes a real user-visible bug | **PASS** — the reporter reproduced the
-delay with WoWLAN armed and measured the improvement after patching. |
-| Important issue | **PASS** — a repeatable, roughly 19-second
-suspend/resume penalty from a firmware incompatibility qualifies as a
-consequential hardware quirk under the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:12). |
-| Small and contained | **PASS** — one initializer added to one driver
-file. |
-| No new feature or API | **PASS** — uses an existing internal
-compatibility flag. |
-| Applies to this tree | **PASS** — unmodified patch passed the apply
-check and the patched object compiled. |
+**For:**
+- Real permission-semantics bug present since ksmbd was merged.
+- Written by the maintainer.
+- Tiny and obviously correct; non-POSIX behavior is preserved exactly.
+- Applies cleanly with no dependencies.
 
-**9.3 Record:** Hardware/firmware compatibility workaround for an
-existing device.
+**Against:**
+- No report, no Fixes: tag, uncommon trigger, modest severity.
+- The narrow Linux-client race described in 5.4.
+- The lore review couldn't be checked.
 
-**9.4 Record:** Backport the single upstream commit to this checkout. No
-companion patch or adaptation is needed.
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Real bug: PASS (requested mode not honored).
+3. Important: borderline PASS. Wider permissions than requested on a
+   network file server have security relevance.
+4. Small: PASS (3 lines).
+5. No new features: PASS.
+6. Applies: PASS (verified).
 
-### Verification
+No exception category applies. On balance it is a net-positive
+correctness and permission fix at very low regression risk.
 
-- **Phase 1.** Checked the repository root, `HEAD`, release description,
-  and Makefile. The matching project directory had no memory index. A
-  date- and path-limited subject lookup found the upstream object on
-  `origin/master`. `git show` confirmed the message and all trailers.
-- **Phase 2.** `git show --numstat` and the unified diff confirmed one
-  insertion. Read the table macro, packed-version comparison, feature
-  iterator, and both MAC guards to verify the exact boundary and
-  effects.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  follow-up commits, and checked ancestry with `git merge-base --is-
-  ancestor`. Reviewed path-limited file and author histories and
-  `MAINTAINERS`. The posted preimage blob was unavailable by its
-  abbreviated ID. Computing the prerequisite patch ID from path-limited
-  history identified `3b68565ba7674`; inspecting its hunks established
-  what it changed.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  three-message thread, original bug report, maintainer’s reply, and
-  hardware test. Some direct archive requests returned 403/503 or a
-  cache miss. The saved thread and mailing-list mirrors supplied the
-  messages. The stable mirror searches returned no matches, while a
-  control query against its wireless archive returned all three patch-
-  thread messages.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace firmware recognition, mac80211
-  callbacks, WoWLAN entry/exit, AX dispatch, retries, and register
-  polling. Searched the full driver for other consumers of the flag.
-- **Phase 6.** Checked `fw.c` against `HEAD`, reviewed its recent
-  history, searched for equivalent fixes, ran the non-modifying apply
-  check, and built the patched `fw.o` from temporary sources. The build
-  produced an x86-64 relocatable object.
-- **Phase 7.** Checked the driver’s maintainer entry, Kconfig, chip
-  definition, and 20 most recent path-limited subsystem commits.
-- **Phase 8.** Checked `CONFIG_PM` guards, WoWLAN capabilities, the
-  nl80211 permission flag, and its generic-netlink capability check.
-  Severity and timing come from the reporter’s trace and before/after
-  logs.
-- **Phase 9.** Compared the verified findings with this checkout’s
-  `Documentation/process/stable-kernel-rules.rst`. **Unverified:** an
-  independent hardware run on `v7.3.6`, runtime behavior at exactly
-  `0.29.57.0`, and prevalence beyond the reported adapter.
+## Verification
+- [Phase 1] `git show 2cddef9fab171`: only the author's Signed-off-by:,
+  dated 2026-09-26, merged in the v7.4 cycle (`git describe
+  --contains`).
+- [Phase 2] Read the diff and the local `smb2_creat()`
+  (smb2pdu.c:3735-3771) and `smb2_open()` POSIX context parsing
+  (4440-4447). Confirmed -1 & mask == mask for the non-POSIX path.
+- [Phase 3] `git log -L` on share_config.h: the sentinel came from
+  65656f5242e50 (in tree, v6.6), with zero treated as unset back to
+  cifsd. `git blame` on smb2pdu.c lines 4915-4918 and 4445-4446 done.
+- [Phase 3] `git merge-base --is-ancestor`: 47fadce958a6f and
+  1b77c97c74beb are not in the tree and not required.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6:
+  success, offset 162.
+- [Phase 4] `b4 dig`: lore server errors. lore HTTP query: 403.
+  Discussion UNVERIFIED.
+- [Phase 5] `git grep`: the helpers' only caller is `smb2_creat()`,
+  whose only caller is `smb2_open()`.
+- [Phase 5] Read the client code (smb2pdu.c:3247-3270, file.c:553-612
+  and 1290-1375). `cifs_nt_open` sends Mode 0 with O_CREAT dispositions,
+  and `cifs_reopen_file` uses FILE_OPEN.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The buggy lines are
+  present. `git log --grep="requested mode in POSIX"` on fs/smb/server
+  is empty. No upstream follow-up cites the commit as a Fixes: target
+  (an/linus-next).
+- UNVERIFIED: ksmbd-tools' default create_mask value, Samba's handling
+  of a mode-0 POSIX context, and any real-world report of the bug.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/fw.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/smb/server/mgmt/share_config.h | 4 ++--
+ fs/smb/server/smb2pdu.c           | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
-index 41d43746c61d5..79bc788e08e44 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.c
-+++ b/drivers/net/wireless/realtek/rtw89/fw.c
-@@ -892,6 +892,7 @@ static const struct __fw_feat_cfg fw_feat_tbl[] = {
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, TX_WAKE),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, SCAN_OFFLOAD),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 41, 0, CRASH_TRIGGER_TYPE_0),
-+	__CFG_FW_FEAT(RTL8851B, lt, 0, 29, 57, 0, NO_WOW_CPU_IO_RX),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 127, 0, SER_L1_BY_EVENT),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 130, 0, SIM_SER_L0L1_BY_HALT_H2C),
- 	__CFG_FW_FEAT(RTL8852A, le, 0, 13, 29, 0, OLD_HT_RA_FORMAT),
+diff --git a/fs/smb/server/mgmt/share_config.h b/fs/smb/server/mgmt/share_config.h
+index 91691b525907d..390c966726f4e 100644
+--- a/fs/smb/server/mgmt/share_config.h
++++ b/fs/smb/server/mgmt/share_config.h
+@@ -45,7 +45,7 @@ static inline umode_t
+ share_config_create_mode(struct ksmbd_share_config *share,
+ 			 umode_t posix_mode)
+ {
+-	umode_t mode = (posix_mode ?: (umode_t)-1) & share->create_mask;
++	umode_t mode = posix_mode & share->create_mask;
+ 
+ 	return mode | share->force_create_mode;
+ }
+@@ -54,7 +54,7 @@ static inline umode_t
+ share_config_directory_mode(struct ksmbd_share_config *share,
+ 			    umode_t posix_mode)
+ {
+-	umode_t mode = (posix_mode ?: (umode_t)-1) & share->directory_mask;
++	umode_t mode = posix_mode & share->directory_mask;
+ 
+ 	return mode | share->force_directory_mode;
+ }
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index d8ad2b3514795..5c71093971fda 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -4927,7 +4927,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	/*create file if not present */
+ 	if (!file_present) {
+ 		rc = smb2_creat(work, &path, name, open_flags,
+-				posix_mode,
++				posix_ctxt ? posix_mode : (umode_t)-1,
+ 				req->CreateOptions & FILE_DIRECTORY_FILE_LE);
+ 		if (rc) {
+ 			if (rc == -ENOENT) {
 -- 
 2.53.0
 
