@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873365;
-	b=tVazNP7xEncLjVrWVqX2OKwwO0ln7/7n+w2Pbv7JG+EqMEjsqwvlc7NiX7/RpXsUwmV2
-	 bA8OsBKWLT9+finjcmtCNpKz8DTCUHAwvPMP7k9O1CWgOC12ocYn8abNcKXrgv88RjlkA
-	 TeQnE2Y3LAmEJWlWYFSQcXewwsWsm7CT1Zv8w8aWlmXva3bCtcmvdBQBhk3pWqRRYFA/d
-	 eaqoFjwNOSBYbdmLnLjqJDsyGD0bFt//nmAiB704ukK7iXphhYsg1OGJNTp4jrd0qGqaW
-	 VpEo1K7UCsPl43MnxMC5tL3YubvftYlNwBsu+D7wEE2xIs2f3GB6A0r5s6QesSVMPeQ==
+	t=1797873371;
+	b=kbDUDy20k7EK3jGt1yZTdMGVDJ2ZTm8z15cITV6WUEdMJfvXmaiNWl4zNVj8MSHLN6kk
+	 pPSiIWfcpvqMJAYIeh3gTP6aHSz04cpf1QDu0qf0+lc+oqEu783rsqnzjrfOHCrBTIVkS
+	 S3DMMyH2l1LHo3J2NCvWm8ZEDA14y9X41K7FmpMesCgglEcnMxOpFJWSvZw+w5jDYhmht
+	 vVfYPnKkZXplMgCx+SGq/S1cYSZDyzoLO/ccK1JZACyU56uBrnKrKz79Ytoe8ZM8UwrK1
+	 bYtKzhS73KytXODKB2c3IZqQiE4cLSvgnZeQrW+/sSwN4ofdVMQZZrU2TAtYooc1g2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Mv0WZkzj04L4W7cE0mY1ed6R/4c8bXnaujpQ2Z4HHS0=;
-	b=Z2b2mJMVnmqsQ2Yuv7pdq7OeknwIf0DTQpGpBGUpBi8Hm81mBdCJozKIHeZWSUIoOm3l
-	 f7aceY1C5Z95AcWfv7Fqv+yCxf7rCTW5fMCSBtCWknaKlqXUVubbmwQkgaVJkpb2+s0oh
-	 E+SgraJ5/qu+s4CUK7vToBwZu2gUo0IlHza8VpEpzHyCiGz20aHyhqEqwN4JxREv2UXDG
-	 P/q5nx+/Gx1dz6C41IUX8UKSHFSbJxXk3tt7crX60YOBJtMvpcfUOzQsFgVyJF4dv34gk
-	 /zkNcLfHCTeAsv6iKSwXv8V2ZJuvHNftJ27jp2xaT1uqJvxSfpPLlBsLnT3pWXQl4OQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=bd32lggLI+U2kdi475r5P/Ewfq9Po71BajfaAIMBpIg=;
+	b=AmSpxPRTESHhdLH9pWcqfvRd+/K5+wlyNHQxkDfRrDZ7m473rleZOwlbP1pmJN1Vl0/j
+	 lEtYFQxatgErOya5htS40rmtnRDTHCs4TxXpPXWup2KaubZhkklXab7SwsCXvQYkoh409
+	 sQibWggCHcsqGjkrdTfQ8v1zaFbXvWCsJSC9kpws5g9ufWZEL+c6BwTmGPh8+KPYeDAsw
+	 jp/ufEOomMoYJORax/g0YVxkFS+wCu9dgHdsCVJTZ2oE2GmfwD1htz88b/+tfAYBLOW58
+	 +t8kKLTpx4lnYOfJdn/j46Q08scQpzwVsRhRy/rIR3qz7LyJg3aE18NqDfW5a21gXcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Oyy/yud+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOfwGsUV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9DB606C8B2;
-	Mon, 21 Dec 2026 17:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9CD606A6B3;
+	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oyy/yud+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB6711F00AEA;
-	Mon, 21 Dec 2026 17:16:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOfwGsUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F63F1F000DB;
+	Mon, 21 Dec 2026 17:16:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873365;
-	bh=Mv0WZkzj04L4W7cE0mY1ed6R/4c8bXnaujpQ2Z4HHS0=;
+	s=k20260515; t=1797873371;
+	bh=bd32lggLI+U2kdi475r5P/Ewfq9Po71BajfaAIMBpIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oyy/yud+y4CAHQxh7Jy+vk8VaWjJJDSK1lytNpnXX0cYj1FKlhOLCAfyl6Q8sseEa
-	 HmST2gX3Sxb0ty2G7VOoS0lab0etFBZ3KW7Ff47td8aqVF0NNRmKDKfwuuRPYi0c+Y
-	 ++Js1K7z5B2Ra7NejO9B+PltBoXyEPAAo3GFAaQW3YjdGgd3lQrt+qRKutUa5xcLjg
-	 ka9aX4nbkYjOUkdl6jTIOVnlxtq6CTD+Skkut4B+Rkgc/9u3AZ6C1fubqyiPhOQmgi
-	 40FOoteutC9E9NeItGxu7YIODM9XwdmLye8KJYA0QQLRq3joMVk++fYsz5omRUOzQF
-	 I+KU0z/Y9QxuQ==
+	b=TOfwGsUVz4o5GKfcUI2ca4k01nDFoLEpNoQ1qCi75JH1gM++GlOKhEdbCXEwG9b4t
+	 YSV5w1S+R6glXiyE30Z7U4Ju8ecvY1owHVrZNbzfaTDd6PiUFtx7qWO3MgwxZwVxx0
+	 0fDFtwP0uw5P+OLGspfXqE55LLurAnVF869SqfBMf98hcXOPHeaYrsIrHJ+tQ/Wppe
+	 CIFfCak6xtPbUhAaezh6iWpTVF6McwMdhHEXpFYZ7IZPcsQiUXmyz4CgaiyG+zkLQJ
+	 ADe/XzLe3nfEP9lPFbeFRMGCE10nMqB5rVF53ZhnEf2+SY8i9+D1SiUtDXTXt/bz2K
+	 zh/n3kfMiPdaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Donald Hunter <donald.hunter@gmail.com>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: nlctrl: let getfamily take a family id
-Date: Mon, 21 Dec 2026 11:50:07 -0500
-Message-ID: <20261221171316.1184659-92-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: vduse: align documentation with current uapi and driver
+Date: Mon, 21 Dec 2026 11:50:10 -0500
+Message-ID: <20261221171316.1184659-95-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,284 +63,358 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit 7c6a3f0a8433c850200bc2b706a581b4d0e2c540 ]
+[ Upstream commit 61b8aea52f539ca5e6a9e20c226c5bdfa53df4b1 ]
 
-ctrl_policy_family[] accepts CTRL_ATTR_FAMILY_ID and ctrl_getfamily()
-looks the family up by it, but the spec lists only family-name in the
-request.  C YNL generates struct members and setters from that list, so
-struct nlctrl_getfamily_req has no way to carry an id and resolving a
-family id - the one a client gets handed in nlmsg_type - back to a name
-needs a full dump.
+Update supported device IDs (block, net, fs), all six read/write message
+types, the VDUSE_VQ_INJECT_IRQ ioctl name, and VQ_SETUP group vs asid
+usage per include/uapi/linux/vduse.h.
 
-Python YNL happens to encode any attribute of the op's attribute set,
-which is why this went unnoticed.
-
-Reviewed-by: Donald Hunter <donald.hunter@gmail.com>
-Link: https://patch.msgid.link/20260916021516.1701760-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260831143125.151360-6-ivanrwcm25@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7c6a3f0a8433c` to the checked-out v7.3.6 tree.** Its Generic
-Netlink controller already accepts a family ID, but its specification
-prevents a generated C client from using that lookup. The one-line
-correction applies cleanly. With bindings generated from the patched
-v7.3.6 source, I resolved ID `16` directly to `nlctrl` and verified that
-lookup by name still worked. [Local specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/nlctrl.yaml:172) · [Local
-controller](/home/sasha/linux-cve/net/netlink/genetlink.c:1422)
+Backport `61b8aea52f53` to the checked-out **Linux v7.3.6** tree. Its
+VDUSE guide names an ioctl and a structure member that both fail to
+compile against this tree’s UAPI. The replacements compile, the driver
+implements all six documented requests, and the patch applies cleanly
+without prerequisites or code changes.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `netlink: specs: nlctrl`. The action is “let
-  getfamily take a family id,” meaning declare the numeric selector in
-  the request specification.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Donald Hunter
-  <donald.hunter@gmail.com>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
-  ://patch.msgid.link/20260916021516.1701760-2-kuba@kernel.org).
-- **1.3 Record:** The author describes a client that knows the family ID
-  from `nlmsg_type` and wants its name. The generated C request cannot
-  express that lookup, so the client must dump families and find the
-  match. Python YNL can encode the ID from the operation’s attribute
-  set. The message gives no affected version, crash trace, or separate
-  user report.
-- **1.4 Record:** This is a correctness fix. The specification omitted
-  an input implemented by the kernel, and that omission has a
-  reproducible effect on generated code.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `docs: vduse`. Action verb `align`. The stated intent
+is to bring the userspace guide into agreement with the VDUSE UAPI and
+driver. |
+| 1.2 | The complete trailers are `Signed-off-by: Iván Ezequiel
+Rodriguez <ivanrwcm25@gmail.com>`, `Signed-off-by: Jonathan Corbet
+<corbet@lwn.net>`, and `Message-ID:
+<20260831143125.151360-6-ivanrwcm25@gmail.com>`. There are no reporter,
+tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable Cc
+trailers. |
+| 1.3 | The body identifies four discrepancies: supported device types,
+the message list, the interrupt ioctl, and the queue-setup field. It
+describes documentation drift and gives no crash, user incident, or
+affected version. The series cover letter says the author found the
+discrepancies while checking v7.3-rc1. [Cover letter](https://lore.kerne
+l.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/) |
+| 1.4 | The neutral verb understates a concrete defect. C code following
+either of two explicit instructions in the existing guide fails to
+compile. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `Documentation/netlink/specs/nlctrl.yaml`,
-  one insertion, zero deletions. No kernel function is modified.
-- **2.2 Record:** The sole hunk adds `family-id` alongside `family-name`
-  in `getfamily.do.request.attributes`. It affects construction of an
-  ordinary single-family request. The reply and dump definitions are
-  untouched.
-- **2.3 Record:** The bug is a mismatch between the specification and
-  the implementation. The local spec already defines `family-id` as
-  `u16`. The controller policy accepts `NLA_U16`, and `ctrl_getfamily()`
-  reads it with `nla_get_u16()`. [Attribute
-  definition](/home/sasha/linux-
-  cve/Documentation/netlink/specs/nlctrl.yaml:52) ·
-  [Handler](/home/sasha/linux-cve/net/netlink/genetlink.c:1434)
-- **2.4 Record:** The generated diff adds a request field, a presence
-  bit, a setter, and a conditional `ynl_attr_put_u16()`. The regression
-  consideration is the changed C request structure layout. I built the
-  generated header and implementation together and verified the existing
-  name-only request.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `Documentation/userspace-api/vduse.rst`, with 21
+insertions and 12 deletions. No function changes. |
+| 2.2 | The five Git hunks (1) expand the supported-device list from
+block to block, network, and filesystem, (2) replace the three-message
+count with a description of requests delivered by `read(2)`, (3) add
+group-ASID, queue-ready, and suspend requests with their conditions, (4)
+correct `VDUSE_INJECT_VQ_IRQ` to `VDUSE_VQ_INJECT_IRQ`, and (5) document
+`vduse_vq_config.group` for queue setup and the separate request that
+assigns an ASID to a group. |
+| 2.3 | This is a userspace documentation correctness bug. The old text
+gives an undefined ioctl, identifies a nonexistent setup member, and
+omits requests a backend can receive. |
+| 2.4 | The technical corrections agree with the local header and
+driver. Both revisions of the page parsed without Docutils diagnostics.
+The remaining concern is the clarity of the device-security paragraph,
+which Corbet raised in review. [Review
+reply](https://lore.kernel.org/all/87ik4670u4.fsf@trenco.lwn.net/) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
-  traced the name-only list to `768e044a5fd4c`, Donald Hunter’s original
-  `nlctrl` specification. Ancestry checks place its introduction in
-  v6.9, present by v6.9-rc1.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  `768e044a5fd4c` and an ancestry check independently confirmed the
-  origin and its presence in local `HEAD`.
-- **3.3 Record:** The three subsequent edits to this file in local
-  history changed indexed-array terminology, YAML document markers, and
-  spacing. Upstream patch 1/2, `0fa13b71c3303`, changes the numbering of
-  `mask` and `pad` in a different attribute set.
-- **3.4 Record:** Local `MAINTAINERS` lists both Jakub Kicinski and
-  Donald Hunter as YNL maintainers. The author’s path-limited history
-  also includes corrections to the devlink specification. [YNL
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
-- **3.5 Record:** No prerequisite was needed. Applying only this
-  candidate to a copy of the local spec was sufficient to generate,
-  compile, and exercise the corrected bindings.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the reversed ioctl name to `7bc7f61897b66`, the
+original v5.15 guide. The correct macro already existed then. The block-
+only statement became stale when network support landed in v6.10
+(`894452180d732`), followed by filesystem support in v6.15
+(`fc80842a2799f`). The erroneous `.asid` instruction came from
+`7a9dc249e7509` in v7.0. Group-ASID messaging also landed in v7.0, and
+queue-ready and suspend messaging landed in v7.3. |
+| 3.2 | No `Fixes` trailer to follow. Blame and release-tag ancestry
+independently establish the origins above. |
+| 3.3 | The local guide has three commits in its history: its
+introduction, an underline-warning fix, and the ASID section. The
+candidate was submitted as patch 5/7. The other six patches touch
+different files. |
+| 3.4 | Rodriguez’s path-limited history includes UAPI documentation
+corrections for ntsync, futex2, and DMA-BUF heaps. `MAINTAINERS`
+identifies Corbet as documentation maintainer and Jason Wang as a
+virtio-core maintainer. |
+| 3.5 | The implementation commits for group ASIDs (`079212f6877e5`),
+queue-ready (`4c318d91cc60a`), and suspend (`b282418bc3661`) are all
+ancestors of local `HEAD`. The documentation change stands alone here. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the submitted diff by patch ID. It
-  found v1 of a two-patch `net-next` series. Donald Hunter replied with
-  his review. The retrieved thread contains no objection, change
-  request, or stable nomination. [Submission](https://patch.msgid.link/2
-  0260916021516.1701760-2-kuba@kernel.org) ·
-  [Review](https://lore.kernel.org/netdev/m2wlskntmv.fsf@gmail.com/)
-- **4.2 Record:** The original recipients included `netdev`, Hunter,
-  David Miller, Eric Dumazet, Paolo Abeni, Andrew Lunn, and Simon
-  Horman. Hunter supplied the recorded review.
-- **4.3 Record:** The commit link leads to the patch. An archive search
-  for the request structure and family-ID symptom returned the five
-  series messages. I found no separate bug report or affected-user
-  count.
-- **4.4 Record:** Patch 1/2 concerns decoding policy dumps. Its diff
-  does not touch the `getfamily` request. The standalone test confirmed
-  independence. [Patch 1/2](https://patch.msgid.link/20260916021516.1701
-  760-1-kuba@kernel.org)
-- **4.5 Record:** Stable-list searches for the subject and
-  `nlctrl_getfamily_req` returned no matches. I found no stable-specific
-  technical objection or nomination.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch 5/7 by exact patch ID. Its revision
+search found v1 only. Corbet said the revised security paragraph was
+harder to understand and asked what “security implications” meant. His
+reply raised no objection to the UAPI corrections and made no stable
+nomination. [Original patch](https://lore.kernel.org/all/20260831143125.
+151360-6-ivanrwcm25@gmail.com/) · [Corbet’s
+reply](https://lore.kernel.org/all/87ik4670u4.fsf@trenco.lwn.net/) |
+| 4.2 | `b4 dig -w` identified Rodriguez, Corbet, Wang, Bartosz
+Golaszewski, Mickaël Salaün, Sumit Semwal, and the linux-doc, linux-
+kernel, and linux-gpio lists. Corbet replied directly. The recovered
+thread contains no VDUSE review or test endorsement from Wang. |
+| 4.3 | There is no linked bug report or `Reported-by` trailer. The
+cover letter attributes the finding to a source comparison. The number
+of affected users is unknown. |
+| 4.4 | The series covers futex2, Landlock, GPIO, DMA-BUF heaps, VDUSE,
+and the ioctl registry. The GPIO behavior change is independent of
+VDUSE. [Series cover letter](https://lore.kernel.org/all/20260831143125.
+151360-1-ivanrwcm25@gmail.com/) |
+| 4.5 | No stable-specific discussion appeared in the recovered thread.
+A wider stable-list search was inconclusive because direct archive
+requests returned HTTP 403 and fallback searches yielded no verifiable
+discussion. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The patch edits no handwritten function. Regeneration
-  adds `nlctrl_getfamily_req_set_family_id()` and changes the encoder in
-  `nlctrl_getfamily()`.
-- **5.2 Record:** The YNL build generates the C header and source from
-  the YAML. On the kernel side, `genl_ctrl_ops` registers
-  `ctrl_getfamily()` as the `CTRL_CMD_GETFAMILY` `doit` callback.
-  [Generation rules](/home/sasha/linux-
-  cve/tools/net/ynl/generated/Makefile:42) · [Operation
-  registration](/home/sasha/linux-cve/net/netlink/genetlink.c:1779)
-- **5.3 Record:** For an ID request, `ctrl_getfamily()` calls
-  `genl_family_find_byid()`, checks namespace visibility, builds a reply
-  with `ctrl_build_family_msg()`, and sends it with `genlmsg_reply()`.
-  The reply includes the family name and ID. The dump callback instead
-  iterates the family registry. [Reply fields](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1238) · [Dump
-  iteration](/home/sasha/linux-cve/net/netlink/genetlink.c:1352)
-- **5.4 Record:** A userspace Generic Netlink request reaches
-  `genl_rcv()`, then `genl_rcv_msg()`, `genl_family_rcv_msg()`, and the
-  `doit` dispatcher. This operation carries no admin-permission flag.
-  The direct lookup also succeeded in a process with UID 1000 and no
-  effective capabilities. [Dispatch and permission
-  checks](/home/sasha/linux-cve/net/netlink/genetlink.c:1177)
-- **5.5 Record:** The same local spec already lists both `family-name`
-  and `family-id` for `getpolicy`. Python YNL iterates the caller-
-  supplied values against the operation’s attribute set. Its unpatched
-  CLI successfully queried ID `16`. [Sibling
-  operation](/home/sasha/linux-
-  cve/Documentation/netlink/specs/nlctrl.yaml:193) · [Python
-  encoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1350)
+| Step | Record: |
+|---|---|
+| 5.1 | The patch modifies no functions. The relevant implementation is
+the VDUSE ioctl handler, vDPA callbacks, and per-device read/write
+handlers. |
+| 5.2 | The control-device ioctl dispatches `VDUSE_CREATE_DEV` through
+`vduse_validate_config()`, which checks the device allowlist. The per-
+device file operations dispatch queue setup and interrupt injection to
+`vduse_dev_ioctl()`. The vDPA operation tables register the group-ASID
+and queue-ready callbacks. The driver selects the suspend-capable table
+when `VDUSE_F_SUSPEND` is enabled. [VDUSE driver](/home/sasha/linux-
+cve/drivers/vdpa/vdpa_user/vduse_dev.c:2566) |
+| 5.3 | `VDUSE_VQ_SETUP` validates and stores `config.group`.
+`vduse_set_group_asid()` sends the group and ASID together and updates
+the mapping after a successful response. The queue-ready callback tests
+`VDUSE_F_QUEUE_READY` before sending its request. [Queue
+setup](/home/sasha/linux-cve/drivers/vdpa/vdpa_user/vduse_dev.c:1574) ·
+[Group-ASID callback](/home/sasha/linux-
+cve/drivers/vdpa/vdpa_user/vduse_dev.c:736) |
+| 5.4 | All six request types have driver producers. They use
+`vduse_dev_msg_sync()` to queue a request. The backend reads it through
+`vduse_dev_read_iter()` and writes a response matched by request ID
+through `vduse_dev_write_iter()`. These are userspace-facing operations
+on the per-device file. [Request enum](/home/sasha/linux-
+cve/include/uapi/linux/vduse.h:335) · [Message
+handling](/home/sasha/linux-cve/drivers/vdpa/vdpa_user/vduse_dev.c:258)
+|
+| 5.5 | A scoped search found the reversed IRQ spelling only in the
+guide. The UAPI definition and driver ioctl case agree on
+`VDUSE_VQ_INJECT_IRQ`. The nearby `VDUSE_IOTLB_GET_FD2` example
+legitimately uses `.asid` on a *different structure*, which explains why
+the field distinction matters. [Ioctl definition](/home/sasha/linux-
+cve/include/uapi/linux/vduse.h:245) · [IOTLB example](/home/sasha/linux-
+cve/Documentation/userspace-api/vduse.rst:258) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. The Makefile confirms `7.3.6`. The checked-out request
-  lists only `family-name`, and the checked-out handler accepts the ID.
-  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Request
-  list](/home/sasha/linux-
-  cve/Documentation/netlink/specs/nlctrl.yaml:176)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a 15-line
-  offset. The original hunk applied without editing.
-- **6.3 Record:** Local file history and the generated baseline header
-  confirmed the omission persists. Compiling a call to the ID setter
-  against that header failed because the setter was undeclared.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports `v7.3.6` at `1a0388846138`. The
+guide’s blob is `81479d47c8b91`, exactly the candidate’s preimage. All
+four discrepancies are present. |
+| 6.2 | `git apply --check --verbose` succeeded on the checkout. No
+context adjustment or prerequisite backport is needed. |
+| 6.3 | The local file history, exact blob match, and direct inspection
+confirm that no equivalent correction has reached this guide. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** for Generic Netlink discovery tooling.
-  The affected interface is the `nlctrl` specification and generated
-  client binding. Kernel packet processing is outside the patch.
-- **7.2 Record:** The last 20 commits under
-  `Documentation/netlink/specs` show active maintenance, including
-  corrections to devlink and conntrack attributes. The `nlctrl` request
-  list itself dates to the original specification.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT, subsystem-specific.** This is the userspace API
+guide for VDUSE backends. Runtime use of the driver is gated by
+`CONFIG_VDPA_USER`. [Kconfig](/home/sasha/linux-
+cve/drivers/vdpa/Kconfig:35) |
+| 7.2 | The last 20 local VDUSE driver commits include feature
+negotiation, queue-ready, suspend, alignment validation, and compat
+ioctl changes. The guide’s most recent local update covers ASIDs and
+predates the two newest message types. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is C YNL clients that need a
-  family name and know only its numeric ID. Readers of the generated
-  reference also see an incomplete request description.
-- **8.2 Record:** The limitation occurs whenever such a client tries to
-  construct the typed request. It requires neither unusual timing nor
-  privilege. Workload frequency is unverified.
-- **8.3 Record:** **LOW severity.** The lookup remains possible through
-  enumeration. In the baseline C test, the dump returned 23 families to
-  identify one match. The patched client retrieved that family directly.
-- **8.4 Record:** The benefit is narrow and demonstrated. Regression
-  risk is low with regenerated bindings built together. The numeric
-  attribute is emitted only when set, and both name and ID lookups
-  passed after regeneration.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is developers implementing VDUSE
+userspace backends, particularly those using queue groups or negotiating
+queue-ready or suspend support. |
+| 8.2 | Following either incorrect identifier in C triggers a
+deterministic compiler error. This requires no privilege, running VDUSE
+device, or timing condition. Receiving the optional messages at runtime
+requires the corresponding API version or feature. |
+| 8.3 | **LOW kernel severity, concrete userspace build impact.** The
+compiler rejected both `VDUSE_INJECT_VQ_IRQ` and `.asid` on `struct
+vduse_vq_config`. No kernel crash, corruption, security incident, or
+deployed backend failure was established. |
+| 8.4 | **Moderate benefit for affected developers, very low backport
+risk.** The change supplies usable names and a complete request list for
+this checkout. Its only identified drawback is the unclear security
+wording. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the verified local mismatch,
-  the failed baseline compile, successful patched lookups, maintainer
-  review, and clean standalone application. The limiting factors are low
-  severity, an available dump workaround, and the generated structure
-  layout change. Deployment prevalence is unknown.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules allow a real user-visible fix and exclude trivial changes
-  without user benefit. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The declared type matches the
-  handler. Generated C passed name and ID lookups. |
-  | Real user-visible bug | PASS | The baseline C request cannot express
-  a supported operation. |
-  | Important failure by severity | FAIL | Enumeration works. The
-  demonstrated impact is low. |
-  | Small and contained | PASS | One YAML insertion in one operation. |
-  | No new kernel feature or API | PASS | The command, attribute, and
-  handler exist in v7.3.6. The new C setter exposes them. |
-  | Applies to the local tree | PASS | Clean application and successful
-  regeneration from the local source. |
-
-- **9.3 Record:** The documentation-correction exception applies. The
-  generated reference gains the missing selector, and C clients gain a
-  tested way to use the documented behavior.
-- **9.4 Record:** The concrete client benefit and low backport risk
-  justify inclusion in this tree despite the low failure severity.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** two reproduced compilation errors, three omitted
+request types, verified device support, exact preimage, and a clean
+apply. **Against:** limited audience, low severity, and Corbet’s wording
+concern. **Unresolved:** independent stable-list discussion, field
+incidence, and end-to-end backend testing. None is needed to establish
+the two identifier errors. |
+| 9.2 | **1. Correct and tested — PASS.** UAPI compiler probes, driver
+inspection, and RST parsing verified the changes. **2. Real user-facing
+bug — PASS.** Two documented instructions fail against the shipped
+header. **3. Serious runtime issue — FAIL.** No crash, security failure,
+corruption, or deadlock was established. **4. Small and contained —
+PASS.** One RST file, +21/−12. **5. No new feature or API — PASS.** All
+documented interfaces exist locally. **6. Applies locally — PASS.**
+Direct apply check succeeded. |
+| 9.3 | The documentation-fix exception applies. The local stable rules
+exclude trivial edits without user benefit. Correcting two unusable
+programming instructions has a demonstrated benefit. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.4 | The technical corrections are accurate for v7.3.6 and
+independently useful. The wording concern does not undermine the device
+IDs, message conditions, ioctl name, or queue-group semantics. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited Git history and read the
-complete commit object. Its body and three trailers match the supplied
-candidate. |
-| 2 | Inspected the full diff, numstat, local attribute definition,
-controller policy, and handler. Compared generated headers, sources, and
-reference documentation before and after the insertion. |
-| 3 | Ran line-limited blame, inspected the introducing commit, checked
-release and `HEAD` ancestry, and searched file and author history. Read
-the adjacent policy changes and the YNL maintainer entry. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
-combined options were rejected. Read all five archived messages. Direct
-web fetches failed, but `b4` retrieved the thread. Stable-list searches
-through `liblore` returned its no-match response. |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace the generator, Python encoder, Netlink dispatch, handler, reply,
-and dump. Ran the stock Python ID lookup successfully. |
-| 6 | Checked `HEAD`, the Makefile, path-limited history, and the
-working-tree diff. Dry-ran the original patch, applied it to a temporary
-copy, and generated both sets of bindings. GCC reproduced the missing-
-setter failure against the original header. |
-| 7 | Read `MAINTAINERS` and the last 20 path-limited specification
-commits to verify ownership and activity. |
-| 8 | Compiled and ran baseline and patched C clients. The baseline
-passed name lookup and dump lookup. The patched client passed name and
-direct ID lookup. The temporary dump test initially lacked `<string.h>`
-and passed after including it. Live requests ran on host kernel
-`7.3.4+deb14-amd64`; the source, generator, and applicability checks
-used v7.3.6. An exact v7.3.6 boot and deployment frequency remain
-unverified. |
-| 9 | Compared the observed behavior, patch scope, and test results with
-the checked-out stable rules. |
+- **Phase 1.** Located the candidate by a path-limited subject search.
+  `git show -s` verified the author, committer, body, and complete
+  trailers.
+- **Phase 2.** `git show --numstat` and the full diff verified the file
+  count, line counts, and five hunks. `git diff --check` passed.
+  Docutils parsed both Git blobs without diagnostics.
+- **Phase 3.** Range-limited `git blame`, path-limited file and author
+  logs, historical header inspection, and `git merge-base --is-ancestor`
+  against release tags and `HEAD` verified the origins, release
+  boundaries, and local prerequisites.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact
+  patch, revision, recipients, and discussion. I read the recovered
+  12-message thread, including Corbet’s patch-specific reply. Direct web
+  access failed, mirror requests failed, and the `lei` retries timed out
+  or returned no messages. An independent stable-list discussion remains
+  **unverified**.
+- **Phase 5.** Semcode was unavailable. Scoped `git grep`, `rg`, and
+  direct reads verified the six request producers, feature checks,
+  callback tables, file operations, group storage, response matching,
+  and IRQ dispatch. I also checked the separate management-device class
+  table: it advertises block and net, while the actual VDUSE creation
+  allowlist accepts block, net, and filesystem.
+- **Phase 6.** `git describe HEAD`, the Makefile version, the guide’s
+  blob ID, a targeted worktree comparison, file history, and `git apply
+  --check --verbose` verified the exact target and clean applicability.
+- **Phase 7.** `MAINTAINERS`, VDUSE Kconfig, and path-limited driver and
+  guide histories verified ownership, configuration, and subsystem
+  activity.
+- **Phase 8.** Separate `cc -fsyntax-only` probes against the checkout’s
+  header rejected the old macro and old member. A probe using the
+  corrected ioctl, `.group`, all six request types, both feature bits,
+  and the group-ASID payload passed. No runtime backend or full kernel
+  documentation build was run.
+- **Phase 9.** Read the checkout’s stable rules and compared them with
+  the verified scope, compiler results, review concern, and apply
+  result. The initial shell sandbox failed because `/tmp` had exhausted
+  its inodes. The repository checks were rerun successfully, and all
+  verification commands finished.
 
 **YES**
 
- Documentation/netlink/specs/nlctrl.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/userspace-api/vduse.rst | 33 +++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/netlink/specs/nlctrl.yaml b/Documentation/netlink/specs/nlctrl.yaml
-index 8b4472a6aa36a..7d06359151a39 100644
---- a/Documentation/netlink/specs/nlctrl.yaml
-+++ b/Documentation/netlink/specs/nlctrl.yaml
-@@ -176,6 +176,7 @@ operations:
-         request:
-           value: 3
-           attributes:
-+            - family-id
-             - family-name
-         reply: &all-attrs
-           value: 1
+diff --git a/Documentation/userspace-api/vduse.rst b/Documentation/userspace-api/vduse.rst
+index 81479d47c8b91..d316857ca5bde 100644
+--- a/Documentation/userspace-api/vduse.rst
++++ b/Documentation/userspace-api/vduse.rst
+@@ -11,11 +11,10 @@ to make the device emulation more secure, the emulated vDPA device's
+ control path is handled in the kernel and only the data path is
+ implemented in the userspace.
+ 
+-Note that only virtio block device is supported by VDUSE framework now,
+-which can reduce security risks when the userspace process that implements
+-the data path is run by an unprivileged user. The support for other device
+-types can be added after the security issue of corresponding device driver
+-is clarified or fixed in the future.
++Note that virtio block, network, and filesystem device types are supported
++by the VDUSE framework. Other device types may be added after the security
++implications of the corresponding device driver are clarified or fixed in
++the future.
+ 
+ Create/Destroy VDUSE devices
+ ----------------------------
+@@ -135,7 +134,8 @@ module as follows:
+ 		return 0;
+ 	}
+ 
+-There are now three types of messages introduced by VDUSE framework:
++The following control message types may be delivered via read(2) on
++/dev/vduse/$NAME:
+ 
+ - VDUSE_GET_VQ_STATE: Get the state for virtqueue, userspace should return
+   avail index for split virtqueue or the device/driver ring wrap counters and
+@@ -151,6 +151,15 @@ There are now three types of messages introduced by VDUSE framework:
+   IOVA range, userspace should firstly remove the old mapping, then setup the new
+   mapping via the VDUSE_IOTLB_GET_FD ioctl.
+ 
++- VDUSE_SET_VQ_GROUP_ASID: Notify userspace to change the address space of a
++  virtqueue group (API version 1).
++
++- VDUSE_SET_VQ_READY: Notify userspace that a virtqueue should become ready or
++  not ready (when VDUSE_F_QUEUE_READY is negotiated).
++
++- VDUSE_SUSPEND: Notify userspace that the device is being suspended (when
++  VDUSE_F_SUSPEND is negotiated).
++
+ After DRIVER_OK status bit is set via the VDUSE_SET_STATUS message, userspace is
+ able to start the dataplane processing as follows:
+ 
+@@ -227,7 +236,7 @@ able to start the dataplane processing as follows:
+    described by the descriptors in the descriptor table should be also mapped into
+    userspace via the VDUSE_IOTLB_GET_FD ioctl before accessing.
+ 
+-5. Inject an interrupt for specific virtqueue with the VDUSE_INJECT_VQ_IRQ ioctl
++5. Inject an interrupt for specific virtqueue with the VDUSE_VQ_INJECT_IRQ ioctl
+    after the used ring is filled.
+ 
+ Enabling ASID (API version 1)
+@@ -238,11 +247,11 @@ version 1. Set it up with ioctl(VDUSE_SET_API_VERSION) on `/dev/vduse/control`
+ and pass `VDUSE_API_VERSION_1` before creating a new VDUSE instance with
+ ioctl(VDUSE_CREATE_DEV).
+ 
+-Afterwards, you can use the member asid of ioctl(VDUSE_VQ_SETUP) argument to
+-select the address space of the IOTLB you are querying.  The driver could
+-change the address space of any virtqueue group by using the
+-VDUSE_SET_VQ_GROUP_ASID VDUSE message type, and the VDUSE instance needs to
+-reply with VDUSE_REQ_RESULT_OK if it was possible to change it.
++Afterwards, ioctl(VDUSE_VQ_SETUP) takes a virtqueue group index in
++struct vduse_vq_config::group.  The driver can change the address space
++of any virtqueue group by using the VDUSE_SET_VQ_GROUP_ASID message type,
++and the VDUSE instance needs to reply with VDUSE_REQ_RESULT_OK if it was
++possible to change it.
+ 
+ Similarly, you can use ioctl(VDUSE_IOTLB_GET_FD2) to obtain the file descriptor
+ describing an IOVA region of a specific ASID. Example usage:
 -- 
 2.53.0
 
