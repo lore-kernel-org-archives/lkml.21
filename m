@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874467;
-	b=OKjREYzt39e2moUGU2wWoWlGCcoL3MBFeVBxVkn0sqLSFMy6OpLa19NP7K4GvtiFeNff
-	 kkilEvEBI3YnEIfNWOOZiu/W3KvrRtVU/GCc1AFKJNNZHaQd2q6v4UsdrEg/VI72avx+o
-	 4lL2B92c+NZ1vdhWGngzo1qVg/avna2z9GUt+MeSJlhZyQyIHwo/c8EfxqBTdd6FbPCnO
-	 9YXQD/zZ/aiGSh2j8XZYEb2E3wvnZiXGum2CBOHutumAUhb9ZUMgioAFJ7lLF+Q3Ohjjg
-	 AvijbOS44PmsaxCXaUH33N2G9FOvL0WW5lqizT3wBksXEBJuocIIwZNHLSISO20jCcg==
+	t=1797874472;
+	b=2CHaPHpROjWZk/EX9bzczSUM+8MTReJQPKDm6ZncOuAD+HJTxMrQ88soDhxB8gZHjwJ8
+	 YDM0MbeJdErwftZkk4dJyiW5br5F3ElhnF2Dkoc4fJjca7WvGsnggiA619kZCVOglcmJO
+	 JoEHoH+zelTz/SHJYom/eCqU/UrHmIgs1vtomzkbZwQ8dy6VIciQmd3ZfzmKiMPwN91K9
+	 Q/NUFJu93Cc7F4Ol6s0uvQiAN6O0tAY3jmAJ9I8CfRm0gtLQIOCK73/ClforPfLUkZqAH
+	 ueKTdmLFUU/PexWZ2Ye8+4/CT9+nHlT3R8JMjYoOsRfuLkLN+3b1PKe+pHTCijgRm8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F9YKKkEIybtA0wywAvZL5+xxa2XDZrztyf93CbNdgOY=;
-	b=RUcLOvUl+0jxEC08i09l32h/UEIb3PUW8cIXCI/Ai1mLzuGuxyJgeB3Gj+1hoKPEmKw3
-	 E5FaNY8Ytj1Fa+31+3cfXS5kwoiu3PeDG/qWG78iyauSVOxAKsxoDR4ETVFQXkuLpoWkD
-	 t7sbdANVZ13RnnCI7Ov8Yvfl6E/dvZp4MCUyYzGt2Paq8RJrTHAIpBiMvgjG1lM1qDGn7
-	 /37XDwDVn8yybNOq7ankYENSPG4UM2H3gA8Owq3w9a2cQWKzdj68cDPWN4h9eHZBFEIDH
-	 t7Cl9S7OrT5HywowF3O/IqAC8TgIgWaYfjB5v2uW2HIQJ6bRk4bhwNL/0EeoRe92qtA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
+	b=eOgt7Gu04C83HiXEjZUJEwe0lFTWCxJes9+o+Na/Eh3K9swQ0PKL3E4JQLYghOsai1j6
+	 eVRX1VktS6aJICBtqhg1YecElSJcriZxN+H18i9fAmZ0KH3Vm1Ax4oE/aH/5jh8ik5Xnb
+	 tJ4ZB0qTBafJANvOZcoI4Vy9Vq6jMWYfArBXRVH2c9G0YLrOmBrXEcegwnWoGX2HXwzHU
+	 M+JSXmDEmH4M2bLknLuEA3Qf9EjlmS8VdcLmkJ1MEh+T0kyd1pCqZspJbp/rwzP7qjiDy
+	 te6K8QvFoxE5/+U6bT/YIyK+tPvYgtnM+yy+gr3WWl8WdtS2SdnkeDhTuCyr8Xu+WlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxP8YPBK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C8E60A86D6;
-	Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2A360A8D22;
+	Mon, 21 Dec 2026 17:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxP8YPBK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EDE1F000DB;
-	Mon, 21 Dec 2026 17:34:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZfUKo3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7928F1F000DA;
+	Mon, 21 Dec 2026 17:34:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874466;
-	bh=F9YKKkEIybtA0wywAvZL5+xxa2XDZrztyf93CbNdgOY=;
+	s=k20260515; t=1797874472;
+	bh=uzk9w4WNOmRKtT5d01cC4tYXGhnZoKToCmgkT/W28nw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RxP8YPBKqYlmQwGZxQL/3CupHMqsAbxFuSFP5YJSCSFrXXNmxZRSt4ZPdFfKv2U7w
-	 4WtHiRZOFYyC4bQeak+zD0ynhJjLmNDSvaia27p72yiirjcTvPjGhjI5DMbQ6yq33j
-	 iKTM2BK10RailM7Q+4FXbuYKm97kaH3Jpclwb5VomoAVQB55nAfXhWKYeq4BYEexMs
-	 VGE/wDEaHddNcPy8UGLNsetGNCaN2uCRU73upJ4icVVQf3vdMBxMAqSHWxc8zUIFKg
-	 0o3gjqCEaP2ibqcwhlbPBrcDt1HSMFCClsO13KfHR4fLV2KNFOWJTTDKdVPypHHJu8
-	 z/T6xwB7+1DoQ==
+	b=YZfUKo3GSPbn/QIG2XUSLHF3QwwJf1mMyetn7F30Z+Aus3HnMTx3MNZl7hlapOmuu
+	 xF8ulqdbSJ8sVECJ7dMu8v8zGeyTSn42rkWJO0Ju1TXBJmRi046InDtXvh08vWsSTa
+	 y7ZQIJsXd/MXguOzFXk9lKlElFoN2i2mvdtKQ9GgwjwzV9A8maOJAixG8I9sXIU0Aq
+	 saFDL9y1afakUJaGMj4q6OPcTgqzRmvLA3rm07K96vPEcVUGBGMAWGTIHrqL8VgAiL
+	 FbsVtChh4MhjhkEb8lUhrPRhRYwdEx4wZ06Er82wb7E4zz2ahGySsBtWMKq1f9YzpE
+	 Ookq5WUxTediw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Link Mauve <linkmauve@linkmauve.fr>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	mpe@ellerman.id.au,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: boot: compressed: fix the vmlinuz link with ld.lld
-Date: Mon, 21 Dec 2026 11:59:56 -0500
-Message-ID: <20261221171316.1184659-681-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] =?UTF-8?q?powerpc/sstep:=20Don=E2=80=99t?= =?UTF-8?q?=20define=20variables=20we=20won=E2=80=99t=20be=20using?=
+Date: Mon, 21 Dec 2026 12:00:00 -0500
+Message-ID: <20261221171316.1184659-685-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,316 +65,311 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Link Mauve <linkmauve@linkmauve.fr>
 
-[ Upstream commit 960bb0eea66a5ce3828a83212357c17a430f432f ]
+[ Upstream commit 16736e0587530a2ad074ef716a6a2f1d45f63827 ]
 
-ld.lld cannot link a 32-bit executable at a sign-extended address. With
-a sign-extended ZBOOT_LOAD_ADDRESS, such as the BCM47XX default of
-0xffffffff80400000, the vmlinuz link fails:
+When compiling with W=1 on 32-bit PowerPC, -Wunused-but-set-variable was
+set, and alongside -Werror caused the build to fail with this error:
+```
+../arch/powerpc/lib/sstep.c: In function 'analyse_instr':
+../arch/powerpc/lib/sstep.c:1350:28: error: variable 'suffix' set but not used [-Werror=unused-but-set-variable]
+ 1350 |         unsigned int word, suffix;
+      |                            ^~~~~~
+../arch/powerpc/lib/sstep.c:1346:38: error: variable 'rc' set but not used [-Werror=unused-but-set-variable]
+ 1346 |         unsigned int opcode, ra, rb, rc, rd, spr, u;
+      |                                      ^~
+cc1: all warnings being treated as errors
+```
 
-  ld.lld: error: section .text at 0xffffffff80400000 of size 0x35a4
-  exceeds available address space
-
-arch/mips/Makefile already avoids this for vmlinux by linking at
-LINKER_LOAD_ADDRESS, which drops the upper 32 bits on 32-bit kernels.
-Do the same for vmlinuz. The address computed by calc_vmlinuz_load_addr
-is already derived from LINKER_LOAD_ADDRESS, which is why only an
-explicit ZBOOT_LOAD_ADDRESS is affected.
-
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260730065007.964703-3-linkmauve@linkmauve.fr
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `960bb0eea66a` to the checked-out **Linux v7.3.6** tree. I
-reproduced the BCM47XX compressed-image link failure with LLD 21.1.8.
-Applying only this patch made the same link succeed. The resulting MIPS
-ELF32 image had both its entry point and `.text` at the intended
-address, `0x80400000`.
+**Backport `16736e058753` to the checked-out v7.3.6 tree.** GCC 15.2
+reproduced both reported errors in `analyse_instr()` with
+`pmac32_defconfig` and `W=1`. The backport cleared both errors, and the
+PPC64 control build also passed. One line of surrounding context differs
+from upstream. I applied and tested the fix without its companion
+cleanup.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
+- **1.1 Record:** `powerpc/sstep` is the subsystem. “Don’t define” is
+  the action. The patch limits two decoder variables to the kernel
+  configuration that reads them.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Link Mauve
+  <linkmauve@linkmauve.fr>`, `Reviewed-by: Christophe Leroy (CS GROUP)
+  <chleroy@kernel.org>`, `Signed-off-by: Madhavan Srinivasan
+  <maddy@linux.ibm.com>`, and the `Link` to the original submission.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailers. [Original submission](https://patch.msgid.link/2
+  0260730065007.964703-3-linkmauve@linkmauve.fr)
+- **1.3 Record:** The author supplied GCC diagnostics for both `suffix`
+  and `rc`. On PPC32, `W=1` exposes the unused-but-set warning, and
+  `-Werror` stops compilation. The message names the architecture and
+  flags but gives no affected release range.
+- **1.4 Record:** The cleanup wording describes a build fix. Both
+  diagnostics reproduced at the reported lines in this checkout.
+
+## Phase 2 — Diff
+
+- **2.1 Record:** The patch changes one function, `analyse_instr()`, in
+  one file, with seven lines added and two removed across two hunks.
+  [Decoder source](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1340)
+- **2.2 Record:** The first hunk puts the `rc` and `suffix` declarations
+  and the `ppc_inst_suffix()` assignment under `CONFIG_PPC64`. The
+  second puts the extraction of `rc` from instruction bits 6–10 under
+  the same guard. Both affect normal decoder setup.
+- **2.3 Record:** Every read of `rc` is in 64-bit multiply-add handling.
+  Every read of `suffix` is in 64-bit prefixed-instruction handling. On
+  PPC32, `ppc_inst_suffix()` returns constant zero, and the `rc`
+  assignment is a shift and mask. Removing those evaluations discards no
+  side effect. [Instruction accessor](/home/sasha/linux-
+  cve/arch/powerpc/include/asm/inst.h:64)
+- **2.4 Record:** The guards cover exactly the two unused locals and
+  their assignments. The function signature, opcode cases, and return
+  paths are untouched. I assess regression risk as low.
+
+## Phase 3 — Git history
+
+- **3.1 Record:** `930d6288a267` introduced `rc` for multiply-add
+  decoding in the v5.1 development cycle. `650b55b707fd` introduced the
+  unconditional `suffix` assignment in the v5.8 cycle. Blame attributes
+  the current spelling of the `rc` assignment to `777e26f0edf8`, which
+  switched to the instruction accessor. All three commits are ancestors
+  of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  diffs and release ancestry independently establish the source history.
+  They do not date the first compiler failure.
+- **3.3 Record:** The candidate was patch 2/2. Its immediate parent,
+  `a3b88f816f1b`, converted bit-width guards throughout `sstep.c` and is
+  absent locally. The latest local file changes include `cd54714e938d`
+  for scoped user access and `a26c4dbb3d9c` for VSX helper linkage.
+- **3.4 Record:** Link Mauve has prior PowerPC work in local history,
+  including `73b741adb264`. The local `MAINTAINERS` entry lists
+  Christophe Leroy as a PowerPC reviewer and Madhavan Srinivasan as
+  maintainer. [PowerPC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15018)
+- **3.5 Record:** The companion patch accounts for one context mismatch.
+  `git apply -C2` applied both fix hunks to an isolated copy of v7.3.6,
+  and both word sizes compiled. The guard conversion is unnecessary for
+  this backport.
+
+## Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig` matched the patch by patch ID and found v1
+  and v2. On v1, Leroy independently observed the `W=1` condition and
+  requested `CONFIG_PPC64` and a shared declaration. V2 incorporated all
+  three points. He reviewed both patches. No NAK or stable nomination
+  appeared in the recovered discussion. [V1
+  review](https://lore.kernel.org/linuxppc-
+  dev/c48b748a-67d9-4fd4-b516-c54d2cf70704@kernel.org/) · [V2
+  review](https://lore.kernel.org/linuxppc-
+  dev/3c39b0e5-8265-4d39-ab39-196ccf560a05@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that Srinivasan, Leroy, Michael
+  Ellerman, Nicholas Piggin, `linuxppc-dev`, and LKML were among the
+  recipients. Leroy supplied the recorded review.
+- **4.3 Record:** The author supplied the compiler output, and Leroy
+  confirmed the warning condition on his build. The number of affected
+  users is unknown.
+- **4.4 Record:** Patch 1/2 changed 51 guard lines in each direction.
+  Patch 2/2 contains the build fix. The isolated build verified that the
+  smaller change suffices here. [Series cover
+  letter](https://lore.kernel.org/linuxppc-
+  dev/20260730065007.964703-1-linkmauve@linkmauve.fr/)
+- **4.5 Record:** The global archive search recovered the submission and
+  review threads. Stable-specific archive requests returned errors, so
+  any separate stable-list discussion remains **unverified** and carries
+  no weight in the decision.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** `analyse_instr()` is the only modified function.
+- **5.2 Record:** The direct PowerPC callers are `fix_alignment()`,
+  `wp_get_instr_detail()`, `mce_find_instr_ea_and_phys()`,
+  `can_optimize()`, `kvmppc_emulate_loadstore()`, `emulate_step()`, and
+  the test helper `emulate_compute_instr()`.
+- **5.3 Record:** The relevant helpers are `ppc_inst_val()`,
+  `ppc_inst_primary_opcode()`, and `ppc_inst_suffix()` for decoding, and
+  `mlsd_8lsd_ea()` for a 64-bit consumer of `suffix`. The multiply-add
+  cases read `regs->gpr[rc]`.
+- **5.4 Record:** One verified runtime chain is `alignment_exception()`
+  → `fix_alignment()` → `analyse_instr()`. It can decode a userspace
+  instruction. The reported failure occurs earlier, when Kbuild compiles
+  the unconditional `sstep.o` target. [Alignment
+  handler](/home/sasha/linux-cve/arch/powerpc/kernel/align.c:292) ·
+  [Kbuild target](/home/sasha/linux-cve/arch/powerpc/lib/Makefile:67)
+- **5.5 Record:** The neighboring `suffixopcode`, `prefixtype`, and
+  `prefix_r` declarations already use `CONFIG_PPC64`. The patch follows
+  that local pattern.
+
+## Phase 6 — Applicability to this checkout
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local declarations are at lines 1346 and 1350, and
+  the unconditional assignments are at lines 1354 and 1472. [Local
+  decoder](/home/sasha/linux-cve/arch/powerpc/lib/sstep.c:1346)
+- **6.2 Record:** Plain `git apply --check` failed on the second hunk
+  because the following context says `#ifdef __powerpc64__` locally and
+  `#ifdef CONFIG_PPC64` upstream. `git apply -C2 --check` succeeded. I
+  inspected the applied diff and verified that it retained the local
+  guard and made exactly the intended edits.
+- **6.3 Record:** File history and a warning-specific commit search
+  found no equivalent fix. The unmodified checkout reproduced both
+  errors.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL by architecture scope.** The affected
+  code is the PowerPC instruction decoder. Its object is built
+  unconditionally within the PowerPC library.
+- **7.2 Record:** The local PowerPC history is active. Its most recent
+  20 entries include interrupt, ftrace, BPF, and KASAN fixes. The unused
+  assignments have separate, older origins verified by blame.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is builders of 32-bit PowerPC
+  kernels with extra warnings and fatal warning handling.
+- **8.2 Record:** On `pmac32_defconfig`, `W=1` alone reproduced the
+  failure. That configuration enables `CONFIG_PPC_WERROR`, which adds
+  architecture-local `-Werror` even with global `CONFIG_WERROR`
+  disabled. No runtime action or timing condition is involved. [PowerPC
+  warning policy](/home/sasha/linux-cve/arch/powerpc/Kbuild:2) · [W=1
+  handling](/home/sasha/linux-cve/scripts/Makefile.warn:111)
+- **8.3 Record:** **MEDIUM severity overall.** The compiler cannot
+  produce a required object under the affected settings, blocking that
+  kernel build. The demonstrated impact is build availability.
+- **8.4 Record:** The benefit is high for affected builders and the
+  regression risk is low. Both patched object builds passed. PPC64
+  disassembly and relocations matched the baseline exactly. PPC32
+  disassembly differed even in a same-flags comparison, so the PPC32
+  correctness assessment rests on the verified dead assignments and
+  successful compilation. Runtime behavior was not tested.
+
+## Phase 9 — Decision
+
+- **9.1 Record:** The evidence for backporting is the independently
+  confirmed build condition, exact local reproduction, narrow source
+  change, subsystem review, and successful patched builds. The limiting
+  factors are the strict-warning trigger and the minor context
+  adjustment. Wider deployment impact and separate stable-list
+  discussion are unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All consumers are 64-bit-only.
+  Both patched object builds passed. |
+  | Real bug affecting users | PASS | GCC reproduced both reported
+  errors on local PPC32. |
+  | Important issue | PASS | A required object fails to build. The
+  stable rules explicitly include build errors. |
+  | Small and contained | PASS | One function, one file, +7/−2. |
+  | No new feature or API | PASS | Only local declarations and
+  assignments change. |
+  | Applicable to the local tree | PASS | Tested with a context-only
+  adjustment and no companion commit. |
+
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** Backport the two guard hunks to v7.3.6. The broader
+  guard conversion adds no required functionality for this fix.
+
+## Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1.1 | Subsystem `MIPS: boot: compressed`. Action `fix`. The patch
-corrects the address passed to `ld.lld` when linking `vmlinuz`. |
-| 1.2 | All trailers were `Assisted-by: LLM`, `Signed-off-by: Rosen
-Penev <rosenp@gmail.com>`, and `Signed-off-by: Thomas Bogendoerfer
-<tsbogend@alpha.franken.de>`. There were no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 | The author reports that a 32-bit link fails because the BCM47XX
-default supplies the sign-extended address `0xffffffff80400000`. LLD
-reports that `.text` exceeds the available address space. The body
-identifies the existing `vmlinux` workaround and gives no affected
-release range. |
-| 1.4 | This is an explicit build fix. The diagnostic identifies the
-failing target, address, and linker. |
-
-### Phase 2 — Diff analysis
-
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `arch/mips/boot/compressed/Makefile`, with 9
-insertions and 1 deletion. The changes add a make variable and edit
-`cmd_zld`. No C or assembly function changes. |
-| 2.2 | The first change derives `VMLINUZ_LINK_ADDRESS` from the load
-address. A 64-bit build passes the value through. A 32-bit build removes
-the literal `0xffffffff` prefix when present. The second change passes
-this value to `-Ttext` on the normal `vmlinuz` link. |
-| 2.3 | The bug is an address-width mismatch. The configured BCM47XX
-address reaches the ELF32 linker directly. The calculated-address path
-already starts from `LINKER_LOAD_ADDRESS`. |
-| 2.4 | The fix uses the same expression as the local `vmlinux` build
-and confines it to the linker argument. uImage and FIT metadata still
-use `VMLINUZ_LOAD_ADDRESS`. The before-and-after link test and address
-checks support a low regression risk. [Compressed-image
-rule](/home/sasha/linux-cve/arch/mips/boot/compressed/Makefile:87) ·
-[Existing MIPS conversion](/home/sasha/linux-cve/arch/mips/Makefile:311)
-|
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | `b76a4c1ae192` introduced the platform-supplied decompressor
-address in v4.1. `6507831f0e00` enabled BCM47XX ZBOOT with this exact
-sign-extended address in v4.16. `79876cc1d7b8` moved that value into
-Kconfig in v5.17. These dates establish the code history. The linker
-failure itself was verified on v7.3.6. |
-| 3.2 | The candidate has no `Fixes` target. Blame, commit diffs, and
-ancestry checks independently confirm that the fixed-address path and
-BCM47XX default are in this checkout. |
-| 3.3 | `ff487d410360` normalized the `vmlinux` link address and passed
-it to the compressed-image address calculator. The explicit-address
-branch bypasses that calculator. The candidate’s immediate parent,
-`07cd3ed41539`, changes orphan-section placement in `ld.script`. |
-| 3.4 | Rosen Penev has prior MIPS commits, including `aeaa898780a4` and
-`e5d64f868e48`, and authored the companion linker-script fix.
-`MAINTAINERS` lists Thomas Bogendoerfer, the candidate’s committer and
-second signatory, as the MIPS maintainer. [MIPS maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:18207) |
-| 3.5 | The companion commit is absent from local `HEAD`. The patched
-link succeeded with the original v7.3.6 `ld.script`, establishing that
-the companion is independent of this address fix. |
-
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one
-revision, v1, posted October 9, 2026. The sole reply was Bogendoerfer’s
-November 5 confirmation that he applied it to `mips-fixes`. The thread
-contained no objection, requested revision, or stable nomination.
-[Submission](https://lore.kernel.org/linux-
-mips/20261009232923.655907-1-rosenp@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-mips/auyfuLr4Vdc40uzt@alpha.franken.de/) |
-| 4.2 | `b4 dig -w` and the message headers show that Penev sent the
-patch to `linux-mips` and copied Bogendoerfer and `linux-kernel`. The
-maintainer replied. No independent testing or formal review trailer was
-recorded. |
-| 4.3 | An archive search for the configuration symbol and linker
-diagnostic returned the submission and reply. The author supplied the
-build failure. The number of affected users is unknown. |
-| 4.4 | The orphan-section fix was a separate, unnumbered submission. It
-addresses excess image size and section placement, a distinct issue also
-visible in the test image. [Companion
-submission](https://lore.kernel.org/linux-
-mips/20261009232857.655265-1-rosenp@gmail.com/) |
-| 4.5 | Searches of the stable archive for the patch subject and for
-`ZBOOT_LOAD_ADDRESS` with `ld.lld` returned no matches. A control query
-against the same archive returned results. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 | The affected executable rule is `cmd_zld`.
-`VMLINUZ_LINK_ADDRESS` is a make variable. The host helper
-`calc_vmlinuz_load_addr` is relevant to the alternative address path. |
-| 5.2 | The `$(objtree)/vmlinuz` recipe invokes `cmd_zld`. The
-architecture Makefile dispatches compressed-image targets to this
-directory and adds `vmlinuz` to the default build when
-`CONFIG_SYS_SUPPORTS_ZBOOT=y`. [Target selection](/home/sasha/linux-
-cve/arch/mips/Makefile:85) · [Build dispatch](/home/sasha/linux-
-cve/arch/mips/Makefile:408) |
-| 5.3 | `cmd_zld` invokes `$(LD)` with `-Ttext`, `ld.script`, and the
-decompressor objects, including `piggy.o`. A successful link is followed
-by `$(STRIP)`. On the calculated path, the host helper reads the payload
-size and computes the load address. [Link recipe](/home/sasha/linux-
-cve/arch/mips/boot/compressed/Makefile:103) · [Address
-calculator](/home/sasha/linux-
-cve/arch/mips/boot/compressed/calc_vmlinuz_load_addr.c:15) |
-| 5.4 | The verified path is `bcm47xx_defconfig` → 32-bit kernel with
-ZBOOT enabled → `make vmlinuz` → compressed-image link. It runs as part
-of an ordinary user’s build. There is no running-kernel call path
-involved. |
-| 5.5 | The sibling `vmlinux` path already uses the same substitution,
-and its linker script consumes `LINKER_LOAD_ADDRESS`. [MIPS linker
-script](/home/sasha/linux-cve/arch/mips/kernel/vmlinux.lds.S:60) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138e`. The
-local BCM47XX default is `0xffffffff80400000`, and local `cmd_zld`
-passes it directly to `-Ttext`. [Kconfig default](/home/sasha/linux-
-cve/arch/mips/Kconfig:2104) · [Affected command](/home/sasha/linux-
-cve/arch/mips/boot/compressed/Makefile:104) |
-| 6.2 | `git apply --check --verbose` passed. The only Makefile
-difference between local `HEAD` and the candidate’s parent was an
-unrelated `+` on the compression recipe. The patch needs no adjustment.
-|
-| 6.3 | The earlier `ff487d410360` fix is present. The direct-address
-branch still failed in the local before-test, confirming that the
-earlier change did not cover it. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral** in tree-wide scope. This is MIPS compressed boot-
-image construction. For the affected platform configuration, it is part
-of the default build. |
-| 7.2 | The last 20 path-limited `arch/mips` commits show active
-maintenance, including build, platform, and MM fixes. File-specific
-history and blame establish that this particular fixed-address path is
-longstanding. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users include people building 32-bit BCM47XX compressed
-kernels with LLD. The generated defconfig selected `CONFIG_32BIT=y`,
-`CONFIG_SYS_SUPPORTS_ZBOOT=y`, `CONFIG_LD_IS_LLD=y`, and the failing
-address. |
-| 8.2 | The failure occurs at the final compressed-image link with those
-settings. It requires neither special privileges nor a timing condition.
-|
-| 8.3 | **High for the affected build.** The unmodified linker exited
-with an error and could not produce `vmlinuz`. The observed failure is
-at build time. |
-| 8.4 | **High benefit for affected builders, low backport risk.** The
-same decompressor objects linked after the one-file fix. Make expansion
-also preserved the already-short 32-bit address, the calculated 32-bit
-address, and the tested 64-bit address. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is a reproducible failure
-on a shipped defconfig, a successful link after the isolated change, an
-existing same-tree precedent, and a clean application. The benefit is
-limited to affected builds. The companion section-layout issue remains
-relevant to image size. The test used a small ELF payload with the real
-kernel decompressor objects. Full-kernel bootability and hardware
-behavior were unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after link with LLD
-21.1.8. `llvm-readelf` confirmed ELF32, entry point, and `.text`
-address. |
-| Fixes a real user bug | PASS | The local BCM47XX configuration
-produces the failing linker argument. |
-| Important issue | PASS | The failure prevents production of the
-compressed image. The local stable rules explicitly include build
-errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| Small and contained | PASS | One Makefile, 9 insertions and 1
-deletion. |
-| No new feature or API | PASS | One internal make variable changes the
-existing linker invocation. |
-| Applies to this tree | PASS | Clean apply check and successful patched
-link against v7.3.6 sources. |
-
-**9.3 Record:** The build-fix exception applies.
-
-**9.4 Record:** The candidate independently fixes the demonstrated local
-link failure and meets the stable criteria.
-
-### Verification
-
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located `960bb0eea66a5ce3828a83212357c17a430f432f` by path-limited
-subject search. `git show` confirmed the message, author, committer, and
-complete trailer list. |
-| 2 | `git show --numstat` and the parent diff confirmed the line counts
-and both edits. Read the local Makefiles, Kconfig, calculator, and
-linker script to verify each address consumer. |
-| 3 | Ran line-limited `git blame`, inspected the historical diffs, and
-checked ancestry against `HEAD` and adjacent release tags. Path-limited
-file, author, and dependency searches identified the earlier
-normalization and the companion commit. |
-| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m` and read both archived
-messages. Direct web fetches were inaccessible. The b4/public-inbox
-interface recovered the thread, related submission, and search results.
-An initial archive API call needed configuration initialization and
-succeeded on retry. |
-| 5 | Semcode was unavailable. `git grep` and direct reads traced target
-selection, the sole `cmd_zld` invocation, the calculator, the metadata
-consumers, and the sibling linker rule. |
-| 6 | Checked the tag, Makefile version, local file history, preimage
-difference, and clean patch application. The first out-of-tree
-configuration attempt encountered existing build artifacts. A temporary
-source view allowed testing without cleaning the checkout. |
-| 7 | Read `MAINTAINERS` and the 20 most recent path-limited MIPS and
-compressed-Makefile history entries. |
-| 8 | Generated `bcm47xx_defconfig`, ran `prepare`, and built the
-compressed wrapper around the test payload. Before the patch, LLD
-rejected `.text` at `0xffffffff80400000`. Afterward, link and strip
-succeeded, and `llvm-readelf` showed `.text` and entry at `0x80400000`.
-Compared make expansion for explicit, calculated, and 64-bit addresses.
-|
-| 9 | Checked the results against the local stable rules. The source
-checkout’s affected files remained unchanged. No full kernel or hardware
-boot test was performed. |
+| 1 | Checked the project-memory location, checkout identity, Makefile
+version, and upstream commit message. The matching project had no memory
+directory. The initial sandbox launch failed because `/tmp` had
+exhausted its inodes. Subsequent checkout checks succeeded. |
+| 2 | Read the upstream diff and `--numstat`, mapped each variable use
+to its preprocessor guard, and inspected both accessor implementations.
+Confirmed two hunks and no PPC32 consumer. |
+| 3 | Ran bounded blame, inspected the introducing diffs, checked
+release and `HEAD` ancestry with `merge-base --is-ancestor`, and
+searched file, author, and function history by path. Confirmed both
+origins and the companion commit’s absence. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the recovered reviews,
+and searched by subject, author, and diagnostic. Direct web fetches
+failed, but `b4` recovered both revisions. The separate stable archive
+search remained inconclusive. |
+| 5 | Used source searches and manual call tracing because semcode was
+unavailable. Verified the seven direct PowerPC callers, representative
+runtime chain, helper behavior, sibling guards, and unconditional object
+selection. |
+| 6 | Matched the isolated source checksum to `HEAD`, checked default
+and reduced-context application, and inspected the resulting diff.
+Initial isolated builds lacked host-tool and preparation inputs.
+Supplying them from the same release allowed the tests to reach
+`sstep.c`. |
+| 7 | Read `MAINTAINERS` and the latest 20 path-limited PowerPC history
+entries to verify roles and subsystem activity. |
+| 8 | Cross-built `arch/powerpc/lib/sstep.o` with GCC 15.2 using
+`pmac32_defconfig` and `ppc64_defconfig`. Strict results before/after
+were **fail/pass on PPC32** and **pass/pass on PPC64**. Checked
+architecture warning flags, repeated the PPC32 control with only this
+diagnostic demoted, and compared `objdump -dr` output. |
+| 9 | Checked the local stable rules against the observed results.
+Removed the disposable build files and verified the checkout’s `sstep.c`
+still matched `HEAD`. Full kernel links and boots were outside the
+object-build test. |
 
 **YES**
 
- arch/mips/boot/compressed/Makefile | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ arch/powerpc/lib/sstep.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/arch/mips/boot/compressed/Makefile b/arch/mips/boot/compressed/Makefile
-index e0b8ec9a95162..ee554eaaa18f4 100644
---- a/arch/mips/boot/compressed/Makefile
-+++ b/arch/mips/boot/compressed/Makefile
-@@ -96,12 +96,20 @@ VMLINUZ_LOAD_ADDRESS = $(shell $(obj)/calc_vmlinuz_load_addr \
- endif
- UIMAGE_LOADADDR = $(VMLINUZ_LOAD_ADDRESS)
+diff --git a/arch/powerpc/lib/sstep.c b/arch/powerpc/lib/sstep.c
+index f0d6aa657c1ac..971a00d6a07f6 100644
+--- a/arch/powerpc/lib/sstep.c
++++ b/arch/powerpc/lib/sstep.c
+@@ -1342,16 +1342,19 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+ {
+ #ifdef CONFIG_PPC64
+ 	unsigned int suffixopcode, prefixtype, prefix_r;
++	unsigned int rc, suffix;
+ #endif
+-	unsigned int opcode, ra, rb, rc, rd, spr, u;
++	unsigned int opcode, ra, rb, rd, spr, u;
+ 	unsigned long int imm;
+ 	unsigned long int val, val2;
+ 	unsigned int mb, me, sh;
+-	unsigned int word, suffix;
++	unsigned int word;
+ 	long ival;
  
-+# Like LINKER_LOAD_ADDRESS in arch/mips/Makefile: ld.lld cannot link a
-+# 32-bit executable at a sign-extended address, so drop the upper 32 bits.
-+ifdef CONFIG_64BIT
-+VMLINUZ_LINK_ADDRESS = $(VMLINUZ_LOAD_ADDRESS)
-+else
-+VMLINUZ_LINK_ADDRESS = $(subst 0xffffffff,0x,$(VMLINUZ_LOAD_ADDRESS))
-+endif
-+
- vmlinuzobjs-y += $(obj)/piggy.o
+ 	word = ppc_inst_val(instr);
++#ifdef CONFIG_PPC64
+ 	suffix = ppc_inst_suffix(instr);
++#endif
  
- targets += ../../../../vmlinuz
+ 	op->type = COMPUTE;
  
- quiet_cmd_zld = LD      $@
--      cmd_zld = $(LD) $(KBUILD_LDFLAGS) -Ttext $(VMLINUZ_LOAD_ADDRESS) -T $< $(vmlinuzobjs-y) -o $@
-+      cmd_zld = $(LD) $(KBUILD_LDFLAGS) -Ttext $(VMLINUZ_LINK_ADDRESS) -T $< $(vmlinuzobjs-y) -o $@
- quiet_cmd_strip = STRIP   $@
-       cmd_strip = $(STRIP) -s $@
+@@ -1469,7 +1472,9 @@ int analyse_instr(struct instruction_op *op, const struct pt_regs *regs,
+ 	rd = (word >> 21) & 0x1f;
+ 	ra = (word >> 16) & 0x1f;
+ 	rb = (word >> 11) & 0x1f;
++#ifdef CONFIG_PPC64
+ 	rc = (word >> 6) & 0x1f;
++#endif
  
+ 	switch (opcode) {
+ #ifdef __powerpc64__
 -- 
 2.53.0
 
