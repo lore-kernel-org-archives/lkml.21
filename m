@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874913;
-	b=buHRRjpCaiuh4fxSUybmizxuUcfEGTyWFlhnsE/B6UqNrcf9a/XIGC/J4w54roVMcXy8
-	 pOd3n2HRdhWVS0rynwrM6YbeZkiqS7ShKkVYm7esrED0o4c5CWtlFk4XT2zPHWxp1/nqa
-	 12ExjAdfOMQc4BNVM3220EKPIvu03zGxaI7xr23XPi6Q484EiA5DkckESVouJZMx+9e2O
-	 jGMcjnlnTRYz2ybzWu9SJnCxJajcJmA/DQuKi8Km8rJdRkyR435nusLL6xGbpWtQv8/Fi
-	 LDkbLg4MZk8Qbf31vej/1d5XIg+7LTaqve/DT62U874aNu4eoVc/oM7/P8BmTbkTvNQ==
+	t=1797874918;
+	b=zrtlAQb63ZkGZ0E3847yaEbOoJMC1wyWqk7b0b0tj9lKa49P0YZ2hc7zqc2NshKE4Ew2
+	 ABM4It1Iq4JRIBrpjZmw7v48mXB1BX+B1/6r3EPrNZr/g2veF5Vip0/cJDuXwVlJZUUw2
+	 KUBegZ6GfG+15RM4ye330zgmP3fsLQ64NE/UV3BHAXByHGIuTMT3Ok5UsdtlCjAbEG7qc
+	 a/BbSGn/JOpP5ThcXjobZVvq7LwUe8tpkOP0ws/vRKSToXZ79SsmTAwxSohbF1t4eVwUa
+	 53priUXvJtdLWZcG6qeuzuKZz/W0yOa3fNAJMbMmrvHz2AMtbIOmTTZOI2kL2o0voaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9eNJAXLVH2tnlRjwbjvtfs09q/3e8BcM+0Vp+mrQf2Y=;
-	b=KTN7ckAbkrdeECORro4h4ieoquAxyL9v/r95SYkF8KhRHCEgRa2A9bFgQe97zIwJwEBW
-	 /CFlVr/JC3PDIi5p1udX50zwflVtZpqNhqH9ZZmGqNVnf9aT3SFGttneExmgSz2yVE2ib
-	 0w9DaIITPJWqTa0PwrpuohwaZHH4j0p1VhH0I/mW5oOMRlWa+Ek+faBOLG47NS0fBK6Wj
-	 m5P46gQ3TuXBpW9Lqzr4wGRUSBN5pdtrQH9Cq2vv5q0g86XFOktWWjDQi7pLTK+W+4abw
-	 /2O9Whuuo3KQuDIoc0R8sbRhQGieCwxGpX2BiVJZiGVAtvi5rqQwM5q8QflJfJZOZiQ==
+	bh=ovCfvCgelCq3HC1qTGcky+ZkmC8Q85iOGtlnxi21FtE=;
+	b=aztC1aT8CNjvu+988lxrAGLgTEQjv0QzoT01j9MGHma3VuocNczTDoz0z8bdmJD+r7wj
+	 3pBx9gZmxRobV+0hJ8RQyX0RSHalO/ZonPTZhnub748C1cQUhpb58JcVcJlSlYFhCtOgC
+	 NR/7pQUqk3sIRs8RuvV5FdjvrY4Z7eszDAiW+tqq33JMs/wwVkMFNud/dalq8cf8yS4H9
+	 MNOilsIfMhbz81i/oOUjuTt9QeBo9QnSezsvhHJEir93zV8eUg37AMwWKv1cHAH4OcofQ
+	 3txUhdLqezM5cbETJOnxsfgIAOj0OdcO6MbhzQv6s5aIB1sBY0UXhFoSBPhF1yqwWLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUpE8duK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuEFoDYH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9DD6085573;
-	Mon, 21 Dec 2026 17:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2BF6161B81;
+	Mon, 21 Dec 2026 17:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUpE8duK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DA91F000DC;
-	Mon, 21 Dec 2026 17:41:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuEFoDYH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D961F000DD;
+	Mon, 21 Dec 2026 17:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874913;
-	bh=9eNJAXLVH2tnlRjwbjvtfs09q/3e8BcM+0Vp+mrQf2Y=;
+	s=k20260515; t=1797874918;
+	bh=ovCfvCgelCq3HC1qTGcky+ZkmC8Q85iOGtlnxi21FtE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dUpE8duK8xJpiHkzNSUGntZbbsQaOF5cKHnD8Ilay0aqeamPvVq47GVX5zQI3Ap7D
-	 d0eac/ReQKe10f0Dqt64RiRUfKSxDlOCt7+QSPCgo2/lYHIgV2DnjOKah5GT5UOR9K
-	 yQMpwGq9uxQVEjtrAzylKqc4qnFWIJD5FU8GUuocpnLHI4+OhLESBR0MXusTc5Ti5j
-	 wOti6ZK7JgREKmGrliNrjO0LPADJ8esiNm7YP0xTaNu3dRfeyMfDpalJBdFhD+2YlA
-	 rdBjmcPwtBWGb8pUHSBaKCyF0VDLEVIsFYtIne8EG9w66ClW/jWquAYWMRJKLFJpnO
-	 5jzX6ppHsKWvg==
+	b=fuEFoDYHQBWPRuXuEUm25PTtkqXeJ0HwC0UrTDGamupscX5trnkvxIvNhaW+reWOi
+	 CglE4zV8S+9g8yXVlh0U65TH5ANPhZg9n0NJu1cFn9YXnEXI573ymO+ryis6JMKZxz
+	 hbB3BfRnWL2fwu6t6i4msqjnyy1A+KHYlRh/zF4gJBP9Vnr5rSguw3scadwDKuHvBU
+	 jh0/m/1uEJ9wSLxjBQAXz7NIZuH4Ameaw/2ahLzvYInfOqAPIYKBOpNzdtgDxu1dj7
+	 40CxKZsw6HoTeFi60/YjaYm7xXCcbNVQwOaqt90EQHdNkJlCWbXQxb9+mmZI1oWHcw
+	 862bssmXVNP2A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yang Siyuan <hsyysy@163.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Jiri Olsa <jolsa@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
-Date: Mon, 21 Dec 2026 12:04:09 -0500
-Message-ID: <20261221171316.1184659-934-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Resolve bpftool through bpftool_helpers in core_reloc
+Date: Mon, 21 Dec 2026 12:04:12 -0500
+Message-ID: <20261221171316.1184659-937-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,325 +74,366 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yang Siyuan <hsyysy@163.com>
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-[ Upstream commit 586a87701101ba11477c8b5cdc1528413318ab77 ]
+[ Upstream commit ce36e38beb6863664994f5676122359c8d323203 ]
 
-__fwnode_reset_control_get() honours RESET_CONTROL_FLAGS_BIT_OPTIONAL by
-returning NULL when the requested reset is not described in the device
-tree.  The reset-gpio fallback breaks this: when
-__reset_add_reset_gpio_device() fails with -ENOENT, the error is returned
-even for an optional reset.
+run_btfgen() shells out to a hardcoded "./bpftool". That path only
+exists in the build tree, where DEFINE_TEST_RUNNER_RULES symlinks
+bpftool next to each runner binary. After "make install" it is not
+there: commit 0b236ac75d04 ("selftests/bpf: Fix make install target")
+dropped bpftool from TEST_GEN_PROGS_EXTENDED, which used to flatten it
+into $(INSTALL_PATH), and installs it under $(INSTALL_PATH)/tools/sbin/
+instead, matching detect_bpftool_path().
 
-This is reachable on Allwinner SoCs, whose pinctrl uses three-cell GPIO
-specifiers.  The reset-gpio fallback only supports two cells, so it
-returns -ENOENT and a consumer asking for an optional reset fails to
-probe instead of falling back to its own GPIO handling.  mmc-pwrseq-simple
-on the Anbernic RG35XX family hits this: its wifi_pwrseq node has
-reset-gpios but no resets, so the SDIO WiFi adapter never probes.
+Running test_progs from the install tree therefore fails all 64
+core_reloc_btfgen subtests:
 
-Return NULL only for -ENOENT when the reset was requested as optional.
-A reset that is described but cannot be used is still an error, so
--EPROBE_DEFER and all other failures are propagated.
+  run_core_reloc_tests:FAIL:run_btfgen unexpected error: 32512 (errno 95)
+  sh: line 1: ./bpftool: No such file or directory
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+32512 is 127 << 8, i.e. the shell could not find the binary.
+
+Use run_bpftool_command() from bpftool_helpers.h, which locates bpftool
+via $BPFTOOL, ./tools/sbin/bpftool or ../tools/sbin/bpftool, the last of
+which also covers the test_progs flavors. bpftool_helpers.c is already
+in TRUNNER_EXTRA_SOURCES, so no build change is needed.
+
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://lore.kernel.org/bpf/20260824195746.3070450-1-memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `586a87701101` to the checked-out v7.3.6 tree.** On the
-Anbernic RG35XX Plus, v7.3.6 returns `-ENOENT` for an optional reset and
-stops the MMC power-sequence driver before it can request the GPIO that
-controls Wi-Fi. The two-line fix applies cleanly. A focused before-and-
-after test confirmed that the driver reaches its GPIO fallback with the
-patch and that genuine errors still propagate. [Reset
-lookup](/home/sasha/linux-cve/drivers/reset/core.c:1181) · [MMC
-probe](/home/sasha/linux-cve/drivers/mmc/core/pwrseq_simple.c:137) ·
-[Board device tree](/home/sasha/linux-
-cve/arch/arm64/boot/dts/allwinner/sun50i-h700-anbernic-rg35xx-
-plus.dts:12)
+This commit should be backported to the checked-out tree. It is Linux
+7.3.6 (`v7.3.6`), and the bug it fixes is already present here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | Subsystem `reset: core`. Action verb `honour`. The
-stated intent is to preserve optional-reset semantics when the GPIO
-fallback returns `-ENOENT`. |
-| 1.2 Tags | `Signed-off-by: Yang Siyuan <hsyysy@163.com>`; `Reviewed-
-by: Philipp Zabel <p.zabel@pengutronix.de>`; `Signed-off-by: Philipp
-Zabel <p.zabel@pengutronix.de>`. These are the complete committed
-trailers. There is no `Tested-by` or independent reporter trailer. |
-| 1.3 Body | The author reports that the Anbernic SDIO Wi-Fi adapter
-never probes. The fallback accepts two GPIO argument cells, while the
-board supplies three. The consumer receives an error pointer and exits.
-The message gives no affected kernel version or crash trace. |
-| 1.4 Hidden fix | The body explicitly identifies a functional
-regression, the affected device, and the erroneous return value. |
+**Step 1.1.** Record: [selftests/bpf] [Resolve] `run_btfgen()` stops
+calling a hardcoded `./bpftool` and uses `run_bpftool_command()` so
+`core_reloc` finds bpftool after `make install`.
 
-### Phase 2 — Diff
+**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
+by:`. `Acked-by: Jiri Olsa <jolsa@kernel.org>`. `Link:
+https://lore.kernel.org/bpf/20260824195746.3070450-1-memxor@gmail.com`.
+`Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>`. No `Cc:
+stable`. The author is a BPF maintainer; the ack is from a BPF reviewer.
+No syzbot report.
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | One file, `drivers/reset/core.c`, one hunk in
-`__fwnode_reset_control_get()`, two insertions, zero deletions. |
-| 2.2 Behavior | Previously every error from
-`__reset_add_reset_gpio_device()` became `ERR_PTR(ret)`. The new
-condition returns `NULL` for `optional && ret == -ENOENT`. The existing
-`fwnode_handle_put()` runs before either return. |
-| 2.3 Mechanism | This is an error-handling bug. The helper deliberately
-returns `-ENOENT` when `args->nargs != 2`. For an optional reset, the
-caller needs the documented `NULL` result to choose its alternative. |
-| 2.4 Quality | The predicate is narrow. Required requests still receive
-`-ENOENT`. Optional requests still receive `-EPROBE_DEFER`, `-EINVAL`,
-and `-ENOMEM` from the helper. The successful lookup path, locking, and
-reference handling are preserved. |
+**Step 1.3.** Record: `run_btfgen()` runs `./bpftool`. That symlink
+exists only in the build tree (`DEFINE_TEST_RUNNER_RULES`). Commit
+`0b236ac75d04` ("selftests/bpf: Fix make install target") removed
+bpftool from `TEST_GEN_PROGS_EXTENDED` and installs it at
+`$(INSTALL_PATH)/tools/sbin/bpftool`. Running `test_progs` from the
+install tree then fails every `core_reloc_btfgen` subtest with
+`unexpected error: 32512` and `./bpftool: No such file or directory`.
+32512 is `127 << 8` (shell command-not-found). The fix calls
+`run_bpftool_command()`, which searches `$BPFTOOL`,
+`./tools/sbin/bpftool`, and `../tools/sbin/bpftool`. `bpftool_helpers.c`
+is already in `TRUNNER_EXTRA_SOURCES`.
 
-[Two-cell check](/home/sasha/linux-cve/drivers/reset/core.c:1021) ·
-[Optional-reset contract](/home/sasha/linux-cve/Documentation/driver-
-api/reset.rst:135)
+**Step 1.4.** Record: Not a hidden bug fix. The subject and body
+describe a concrete test failure and the path that causes it.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame | `c721f189e89c` introduced both the two-cell restriction
-and unconditional error propagation. It first appeared in the v6.9
-development cycle. Blame attributes the present spelling of the return
-to `1f10008aff71`, which converted an equivalent `ERR_PTR(ret)` and
-cleanup jump into a direct return. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
-Inspection independently identified `c721f189e89c`, and ancestry
-confirms it is in this checkout. The MMC consumer adopted reset-control
-lookup in `73bf4b7381f7`, in the v6.13 development cycle. |
-| 3.3 Related changes | `3f31337cf2a5` made MMC use its GPIO path when
-reset lookup returns `NULL`. `9035073d0ef1` converted reset lookup to
-firmware nodes. Both are in local `HEAD`. The candidate is a standalone
-patch. |
-| 3.4 Author and reviewer | The author-name and email searches found
-only this commit by Yang Siyuan in upstream `drivers/reset/` history.
-Philipp Zabel is the listed reset framework maintainer and reviewed the
-final revision. |
-| 3.5 Dependencies | Both context changes cited during review,
-`1f10008aff71` and `9035073d0ef1`, are present. The candidate’s upstream
-parent changed controller unregistration in separate hunks. The backport
-needs no additional commit. |
+**Step 2.1.** Record: One file,
+`tools/testing/selftests/bpf/prog_tests/core_reloc.c`. About +5/−5 in
+the submitted patch (one include, `run_btfgen()` rewritten). Functions
+touched: `run_btfgen()` only. Scope: single-file, surgical, userspace
+selftest.
 
-[Reset framework maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:23404)
+**Step 2.2.** Record:
+- Include hunk: add `#include "bpftool_helpers.h"`.
+- `run_btfgen()` before: `snprintf` of `"./bpftool gen min_core_btf %s
+  %s %s"` into a 4096-byte buffer, then `system()`.
+- After: same arguments without the `./bpftool` prefix, then
+  `run_bpftool_command(args)`.
+- Path affected: `test_core_reloc_btfgen()` →
+  `run_core_reloc_tests(true)` → `run_btfgen()`, for every case that has
+  a BTF source and is not marked `run_btfgen_fails`. In-tree
+  `./test_progs` is unaffected in outcome; the install-tree path starts
+  working.
 
-### Phase 4 — Mailing-list investigation
+**Step 2.3.** Record: Logic/correctness fix in test infrastructure. The
+binary lookup was wrong after the install layout change. Not a kernel
+memory-safety, locking, or refcount bug. `run_bpftool_command()` already
+implements the layout `0b236ac75d04` installed (`tools/sbin/bpftool`),
+including the flavor subdirectory via `../tools/sbin/bpftool` after
+`cd_flavor_subdir()`.
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID, and
-`-a` listed v1 and v2. The full seven-message thread also contains v3.
-V2 and v3 have the same code and patch ID as the commit. Zabel objected
-to v1 suppressing other errors, proposed the exact `-ENOENT && optional`
-condition, and reviewed v3. [Initial review](https://lore.kernel.org/all
-/1c82364fad5948bc1154ce92f029324cc3cddf26.camel@pengutronix.de/) ·
-[Final revision](https://lore.kernel.org/all/20261117110812.20371-1-
-hsyysy@163.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Zabel, LKML, and the stable
-list on v2. V3 went to Zabel with LKML copied. His reply supplies the
-`Reviewed-by`. [Final review](https://lore.kernel.org/all/7e6e10acc08d15
-d193e9af69eba54bb2d93aadbc.camel@pengutronix.de/) |
-| 4.3 Bug report | Yang’s October submission and November revisions
-describe the Wi-Fi failure. The searches found the author’s report and
-review discussion. The number of affected users and an independent
-hardware retest remain unverified. [October report](https://lore.kernel.
-org/stable/20261026144809.1392806-1-hsyysy@163.com/) |
-| 4.4 Series | This was one patch revised several times. V3 explains the
-trailer changes. The maintainer’s final reply identifies the upstream
-commit as `586a87701101`. [Maintainer reply](https://lore.kernel.org/all
-/9f67320a8b2629ce9010ed597a925c3919f3ad7e.camel@pengutronix.de/) |
-| 4.5 Stable discussion | The author nominated the earlier revision.
-Zabel asked to drop the tags because the hunk would not apply directly
-atop the introducing commit and an older source layout would need
-adaptation. That was a concrete applicability concern. Both named
-refactors are in v7.3.6, and the exact hunk passes `git apply --check`
-here. [Stable-list discussion](https://lore.kernel.org/stable/b9ca3ed2df
-a418145eb84ca12889bb16540f4342.camel@pengutronix.de/) |
+**Step 2.4.** Record: Obviously correct and minimal. `ASSERT_OK` only
+requires a zero status; both `system()` and `pclose()` return 0 on
+success. Failure still fails the assertion. Stdout/stderr are discarded
+by the helper; this test does not parse them. No new API, no kernel
+code, no lock. Regression risk to the running kernel is none. Risk to
+the in-tree build workflow is low: native builds install bpftool at
+`$(OUTPUT)/tools/sbin/bpftool` (`DEFAULT_BPFTOOL`), which
+`detect_bpftool_path()` checks before giving up.
 
-### Phase 5 — Code semantics and reachability
+## Phase 3: Git history
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Function | The sole modified function is
-`__fwnode_reset_control_get()`. |
-| 5.2 Callers | Direct callers are `__reset_control_get()`,
-`fwnode_reset_control_array_get()`, and five OF wrappers for exclusive,
-optional-exclusive, shared, and indexed requests. The verified failing
-caller runs during platform-device probe. |
-| 5.3 Callees | Firmware-property lookup obtains the GPIO reference.
-`__reset_add_reset_gpio_device()` checks its argument count before
-allocating or registering a device. `fwnode_handle_put()` releases the
-caller’s reference on error. On success, lookup continues to
-`__reset_find_rcdev()`. |
-| 5.4 Failure chain | `mmc_pwrseq_simple_probe()` counts **one GPIO
-specifier**, so it calls `devm_reset_control_get_optional_shared()`. The
-managed getter reaches the modified function through
-`__reset_control_get()`. `ERR_PTR(-ENOENT)` exits probe before
-`mmc_pwrseq_register()`. The Sunxi MMC host then gets `-EPROBE_DEFER`
-from `mmc_pwrseq_alloc()` and exits before `mmc_add_host()`. Returning
-`NULL` lets the power-sequence driver call `devm_gpiod_get_array()`. |
-| 5.5 Similar handling | The same reset getter already returns `NULL` on
-an optional reset-name miss. The Sunxi GPIO driver has its own three-
-cell translator for bank, pin, and flags, so the MMC driver has an
-existing implementation for this board’s GPIO format. |
+**Step 3.1.** Record: `git blame` of `run_btfgen()`: the function is
+from `704c91e59fe04` (Mauricio Vásquez, 2022-02-15, "selftests/bpf: Test
+bpftool gen min_core_btf"); the `./bpftool` string is from
+`b03e19465b972` (Andrii Nakryiko, 2022-02-19, "selftests/bpf: Fix btfgen
+tests"). The install-tree breakage is newer.
 
-[Reset API wrappers](/home/sasha/linux-cve/include/linux/reset.h:889) ·
-[Managed getter](/home/sasha/linux-cve/drivers/reset/core.c:1329) · [MMC
-power-sequence lookup](/home/sasha/linux-
-cve/drivers/mmc/core/pwrseq.c:21) · [Sunxi host
-probe](/home/sasha/linux-cve/drivers/mmc/host/sunxi-mmc.c:1440) · [Sunxi
-GPIO translator](/home/sasha/linux-cve/drivers/pinctrl/sunxi/pinctrl-
-sunxi.c:1080)
+**Step 3.2.** Record: No `Fixes:` tag. The body names `0b236ac75d04`.
+That commit is an ancestor of `HEAD` and of `v7.3` (committed
+2026-07-21, before v7.3 on 2026-10-18). It is the change that moved the
+installed bpftool off `./bpftool` and onto `tools/sbin/`. The helper it
+matches, `detect_bpftool_path()`, came from `f21fae577446` (2026-01-26),
+also in this tree.
 
-### Phase 6 — Local applicability
+**Step 3.3.** Record: Recent `core_reloc.c` history is new CO-RE cases
+and compile fixes, not another bpftool-path fix. `bpftool_helpers.c` in
+this tree already has path detection, `$BPFTOOL`, `strscpy`, larger
+buffers (`7e2f40ef0a75f`), and NUL-terminated output (`7f738b9380334`).
+Standalone; not "patch X/Y".
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Target and presence | `git describe HEAD` returned `v7.3.6`, and
-`make -s kernelversion` returned `7.3.6`. `HEAD` is `1a0388846138`. The
-unsupported-width return is at line 1028 and the unconditional error
-propagation is at line 1184. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-35-line offset. It also succeeded with the supplied wider context. No
-edit, prerequisite cherry-pick, or conflict resolution is needed. |
-| 6.3 Equivalent fix | The live source still returns the error pointer.
-The path-limited history search found no equivalent correction, and a
-focused test of the unpatched code confirmed the old behavior. |
+**Step 3.4.** Record: Kumar Kartikeya Dwivedi is a regular BPF author
+and the committer of the install-target fix. Recent commits under
+`tools/testing/selftests/bpf` are BPF selftests, not one-off drive-by
+edits.
 
-### Phase 7 — Subsystem context
+**Step 3.5.** Record: Depends on `run_bpftool_command()` and on bpftool
+being installed at `tools/sbin/`. Both are in this tree
+(`bpftool_helpers.c`, `Makefile` `INSTALL_RULE` and
+`TRUNNER_EXTRA_SOURCES`). No later helper change is required. Can apply
+on its own.
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** The change is in the shared reset-
-controller framework. The verified impact is loss of a peripheral on a
-supported platform. |
-| 7.2 Activity | The latest 20 changes under `drivers/reset/` include
-driver additions, GPIO-related work, and hardware fixes. File history
-shows that the erroneous return survived the later reset-core refactors.
-|
+## Phase 4: Mailing list
 
-### Phase 8 — Impact and risk
+**Step 4.1.** Record: Lore web UI returned 403 (Anubis). `b4 mbox`
+retrieved the thread: one patch, sent 2026-08-24 to
+`bpf@vger.kernel.org` as `[PATCH bpf-next]`, and one reply. Jiri Olsa
+acked it the next day. No v2. The committed diff matches that
+submission. No NAK, no stable nomination in the thread.
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Platform- and configuration-specific. The RG35XX Plus
-device tree provides a verified example. The path requires the MMC
-simple power sequencer and GPIO reset fallback. The arm64 defconfig
-enables Sunxi MMC and configures `RESET_GPIO=m`. |
-| 8.2 Trigger | Ordinary driver probe is sufficient once it reaches
-reset lookup. The compiled board DTB contains one active-low PG18 reset
-GPIO with three argument cells, no `resets` property on the power
-sequencer, and an enabled MMC1 host referencing it. The failure requires
-no race or userspace action. |
-| 8.3 Severity | **HIGH for affected users.** The power sequencer fails
-to register, which blocks enumeration of the onboard SDIO Wi-Fi device.
-|
-| 8.4 Trade-off | **High benefit on affected boards, low regression
-risk.** The shared core gives the change broader reach, but behavior
-changes only for optional requests receiving this specific helper error.
-The focused test exercised required and optional requests, error
-propagation, and reference release. |
+**Step 4.2.** Record: To `bpf@vger.kernel.org`. Cc: Alexei Starovoitov,
+Andrii Nakryiko, Daniel Borkmann, Eduard Zingerman, Emil Tsalapatis,
+Ihor Solodrai, `kkd@meta.com`, `kernel-team@meta.com`. Ack from Jiri
+Olsa.
 
-### Phase 9 — Synthesis
+**Step 4.3.** Record: No separate bug tracker or syzbot report. The
+failure is reproduced in the patch: `run_btfgen unexpected error: 32512`
+and `sh: ./bpftool: No such file or directory`.
 
-**9.1 Record:** The local source, compiled board description, MMC probe
-chain, maintainer review, and before-and-after test support backporting.
-The main concern raised in review was source-layout compatibility, which
-the clean application check resolves for this checkout. Physical Wi-Fi
-operation after the patch and the affected-user count remain unverified.
+**Step 4.4.** Record: Single patch, not a series. No companion patch is
+required.
 
-**9.2 Record:** Stable criteria for this checkout are assessed below.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7)
+**Step 4.5.** Record: The thread does not mention stable. A web search
+of `lore.kernel.org/stable` was blocked by the same bot check, so a
+separate stable-list discussion was not retrieved. Nothing in the
+retrieved thread says the patch was rejected for stable.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Matches the documented
-contract and the maintainer’s proposed condition. A compiled, isolated
-regression test exercised the changed branches. |
-| Fixes a real user bug | **PASS** | The reported board configuration
-and probe failure chain both exist in v7.3.6. |
-| Important issue | **PASS** | An onboard network adapter cannot
-enumerate. |
-| Small and contained | **PASS** | Two added lines in one function. |
-| No new feature or API | **PASS** | Restores an existing optional-
-getter contract. |
-| Applies to the local tree | **PASS** | Exact upstream patch passes the
-local application check. |
+## Phase 5: Code semantics
 
-**9.3 Record:** No exception is needed. This is a generic correctness
-fix with a demonstrated hardware consequence.
+**Step 5.1.** Record: `run_btfgen()` modified. It calls
+`run_bpftool_command()` (already defined).
 
-**9.4 Record:** The technical evidence supports taking the upstream
-change as written for v7.3.6.
+**Step 5.2.** Record: `run_btfgen()` is static. Its only caller is
+`run_core_reloc_tests()` when `use_btfgen` is true. That is
+`test_core_reloc_btfgen()`, which `prog_tests/tests.h` generation picks
+up with `sed` on `void test_*` (`Makefile` around the `TEST-HDR` rule)
+and `test_progs.c` runs through `DEFINE_TEST`. Userspace test harness
+only. Not interrupt, syscall, or kernel context.
 
-### Verification
+**Step 5.3.** Record: After the change, `snprintf` plus
+`run_bpftool_command()` → `detect_bpftool_path()` → `popen()` of
+`bpftool gen min_core_btf`. `gen min_core_btf` is implemented in
+`tools/bpf/bpftool/gen.c` (`do_min_core_btf`) and is part of the bpftool
+that `install-bin` places in `tools/sbin`.
 
-- **Phase 1.** Matched the exact subject on `origin/master`. `git show`
-  verified the author, committer, message, trailers, and commit
-  identity.
-- **Phase 2.** Compared the supplied preimage and postimage Git blobs
-  and inspected the upstream diff, the local helper, the getter, and the
-  optional-reset documentation.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  and refactoring diffs, searched reset and MMC file histories and
-  author history, and checked `MAINTAINERS`. `git merge-base --is-
-  ancestor` verified the introduction boundaries and the presence of the
-  relevant commits in local `HEAD`.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
-  October submission and seven-message November thread, compared patch
-  IDs, and searched the general and stable archives with `lei`. Direct
-  web fetches failed, but `b4` and `lei` retrieved the messages. The
-  thread established v3 and its review beyond the revisions listed by
-  `b4 dig -a`.
-- **Phase 5.** Used `git grep` and source inspection to trace direct
-  callers, the managed getter, OF argument parsing, the power-sequence
-  probe and registration, host deferral, and the Sunxi three-cell
-  translator.
-- **Phase 6.** Checked the tag, Makefile version, source, and recent
-  file history. Ran application checks with standard and extended
-  context. The tracked source remained unmodified.
-- **Phase 7.** Inspected the latest 20 reset-subsystem commits, core-
-  file history, the maintainer entry, and reset and MMC Kconfig
-  definitions.
-- **Phase 8.** Compiled and decoded the RG35XX Plus DTB and checked both
-  phandle relationships. In a temporary copy, compiled the actual cell-
-  count check, fallback error branch, and MMC probe branch with
-  surrounding operations stubbed. All 20 lookup cases passed for each
-  version. For the board input, the direct GPIO request count went from
-  **zero to one**. This was an isolated branch test. The checkout’s
-  existing `.config` disables MMC and the reset controller, and no
-  physical board boot was performed.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  The verdict rests on the verified local failure path, tested return
-  behavior, and clean applicability.
+**Step 5.4.** Record: Reachable by running installed `test_progs` (or
+`test_progs-<flavor>`, which `cd_flavor_subdir()` chdirs into `no_alu32`
+/ `cpuv4` / `bpf_gcc`). Unprivileged in the sense that it is a userspace
+test binary; it does not run inside the kernel. Default in-tree runs
+keep working because `./tools/sbin/bpftool` exists under
+`$(OUTPUT)/tools`.
+
+**Step 5.5.** Record: `./bpftool` remains only in `core_reloc.c`. Other
+bpftool tests already use `run_bpftool_command()`. This is the leftover
+caller.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The buggy `system("./bpftool ...")` is
+still in `run_btfgen()` at lines 986–998. The install layout from
+`0b236ac75d04` is in `v7.3` and in `HEAD`. The bug was introduced in
+this series by that July 2026 commit, not after the branch point.
+
+**Step 6.2.** Record: Clean apply. The include block and `run_btfgen()`
+body match the patch context. `bpftool_helpers.h` declares
+`run_bpftool_command()`. No conflict expected.
+
+**Step 6.3.** Record: `git log --grep=core_reloc --
+prog_tests/core_reloc.c` shows older CO-RE fixes (`b03e19465b972`,
+`b75dacaac4650`) and no later replacement for this path lookup. The
+candidate itself is not in `HEAD`.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: BPF kselftests (`tools/testing/selftests/bpf`).
+Criticality for production kernels: peripheral. Criticality for
+validating BPF CO-RE on this stable tree: important, because
+`core_reloc_btfgen` is the installed-tree check that `bpftool gen
+min_core_btf` still works.
+
+**Step 7.2.** Record: Active. `v7.3..HEAD` already contains many
+`selftests/bpf` updates, including fixes to `bpftool_helpers.c` itself.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Not universal kernel users. Affected: anyone who
+installs BPF selftests and runs `test_progs` from the install directory.
+In-tree runs from the build directory still find the `./bpftool` symlink
+and pass.
+
+**Step 8.2.** Record: Trigger is deterministic, not a race: `make
+install` then `test_progs` / `test_core_reloc_btfgen`. Every non-skipped
+btfgen subtest hits `run_btfgen()` and fails before the CO-RE program
+runs. The patch states that is all 64 subtests; that count was not re-
+expanded from the case macros here. A normal user of the kernel does not
+trigger it. A kselftest install run does, every time.
+
+**Step 8.3.** Record: Failure mode is a false test failure (`ENOENT` on
+`./bpftool`), not an oops, hang, corruption, or privilege bug. Severity
+for the running kernel: none. Severity for stable validation of BPF CO-
+RE: high, because the whole btfgen group reports failure and never
+checks relocation.
+
+**Step 8.4.** Record: Benefit is restoring an existing test group broken
+by a commit already in 7.3.y. Risk is very low: five-line userspace
+change, helper already linked, same success code (`0`) that `ASSERT_OK`
+checks. Benefit outweighs risk for this tree.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real, deterministic failure; reproducing error in the
+changelog; bug introduced by `0b236ac75d04`, which is in v7.3; helper
+and install path already here; patch matches the file; ack from Jiri
+Olsa; BPF maintainers were on the submission; no kernel behavior change.
+
+Against: no production crash, leak, or security bug; in-tree
+`./test_progs` still works; no `Cc: stable` in the thread (expected, and
+not treated as a reason to reject).
+
+Unresolved: the literal "64" was not recounted by expanding every case
+macro. The stable mailing list search did not get past the lore bot
+check. Neither changes the verdict: the failing call is unconditional
+for non-skipped btfgen cases, and the patch thread itself has no
+objection.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The lookup helper is the one the
+   install rule already uses, and the ack is on this exact diff. Success
+   still returns 0.
+2. Fixes a real bug that affects users? PASS for kselftest users of this
+   tree. The installed `test_progs` cannot run this group.
+3. Important issue? PASS as an "oh, that's not good" test regression of
+   a fix already shipped in v7.3, not as a kernel oops. The stable rules
+   in this tree allow a real bug that bothers people, not only crashes.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Context matches; prerequisites are
+   present.
+
+**Step 9.3.** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport it. v7.3 changed where `make install` puts
+bpftool and left `core_reloc` looking at the old `./bpftool` path, so
+the installed CO-RE btfgen tests fail before they test anything. The
+replacement helper is already built into `test_progs` on this tree, and
+the patch does not touch the kernel.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message; only
+  Acked-by, Link, and the author's Signed-off-by.
+- [Phase 1] Body describes exit status 32512 and `./bpftool: No such
+  file or directory` after `0b236ac75d04`.
+- [Phase 2] Read `run_btfgen()` at `core_reloc.c:986-998`: still
+  `system("./bpftool gen min_core_btf ...")`.
+- [Phase 2] Read `bpftool_helpers.c`: search order is `$BPFTOOL`,
+  `./tools/sbin/bpftool`, `../tools/sbin/bpftool`;
+  `run_bpftool_command()` returns `pclose()` status.
+- [Phase 2] `ASSERT_OK` in `test_progs.h` requires the result `== 0`.
+- [Phase 3] `git blame -L 986,998`: `704c91e59fe04` and `b03e19465b972`.
+- [Phase 3] `git merge-base --is-ancestor 0b236ac75d04 HEAD` and `v7.3`:
+  both ancestors. Commit date 2026-07-21. `f21fae577446` is also an
+  ancestor (2026-01-26).
+- [Phase 3] `Makefile`: bpftool removed from `TEST_GEN_PROGS_EXTENDED`;
+  `INSTALL_RULE` copies `$(TRUNNER_BPFTOOL)` to
+  `$(INSTALL_PATH)/tools/sbin/`; `bpftool_helpers.c` is in
+  `TRUNNER_EXTRA_SOURCES`; symlink is still `$(OUTPUT)/.../bpftool` for
+  the build tree. `DEFAULT_BPFTOOL` is `$(OUTPUT)/tools/sbin/bpftool`
+  for native builds.
+- [Phase 3] `cd_flavor_subdir()` in `test_progs.c` chdirs into the
+  flavor name, so `../tools/sbin/bpftool` matches flavor runs.
+- [Phase 4] `b4 mbox` of `20260824195746.3070450-1-memxor@gmail.com`: 2
+  messages, single revision, Acked-by Jiri Olsa, Cc list is the BPF
+  maintainers, no NAK, no stable tag.
+- [Phase 4] WebFetch and curl of lore returned the Anubis challenge, not
+  the thread. UNVERIFIED: a separate stable-list thread, if any.
+- [Phase 5] Only caller of `run_btfgen()` is `run_core_reloc_tests()`;
+  entry point `test_core_reloc_btfgen()`; harness regex in the Makefile
+  emits `DEFINE_TEST`.
+- [Phase 5] `do_min_core_btf` is in `tools/bpf/bpftool/gen.c`.
+  `./bpftool` appears nowhere else under `tools/testing/selftests/bpf`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Candidate subject is absent
+  from `git log --grep` on this path.
+- [Phase 6] File context at the include and at `run_btfgen()` matches
+  the patch.
+- [Phase 8] Failure is a missed test binary, confirmed by the `system()`
+  command string and the install rule, not a kernel fault.
+- UNVERIFIED: exact subtest count of 64 was not recomputed by expanding
+  every case macro.
 
 **YES**
 
- drivers/reset/core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/bpf/prog_tests/core_reloc.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 4a582721782f4..1ae7ca1e8552f 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -1216,6 +1216,8 @@ __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int ind
- 		ret = __reset_add_reset_gpio_device(fwnode, &args);
- 		if (ret) {
- 			fwnode_handle_put(args.fwnode);
-+			if (ret == -ENOENT && optional)
-+				return NULL;
- 			return ERR_PTR(ret);
- 		}
- 	}
+diff --git a/tools/testing/selftests/bpf/prog_tests/core_reloc.c b/tools/testing/selftests/bpf/prog_tests/core_reloc.c
+index 08963c82f30ba..80432c4656b50 100644
+--- a/tools/testing/selftests/bpf/prog_tests/core_reloc.c
++++ b/tools/testing/selftests/bpf/prog_tests/core_reloc.c
+@@ -7,6 +7,7 @@
+ #include <sys/mman.h>
+ #include <sys/syscall.h>
+ #include <bpf/btf.h>
++#include "bpftool_helpers.h"
+ 
+ static int duration = 0;
+ 
+@@ -985,16 +986,15 @@ static size_t roundup_page(size_t sz)
+ 
+ static int run_btfgen(const char *src_btf, const char *dst_btf, const char *objpath)
+ {
+-	char command[4096];
++	char args[4096];
+ 	int n;
+ 
+-	n = snprintf(command, sizeof(command),
+-		     "./bpftool gen min_core_btf %s %s %s",
++	n = snprintf(args, sizeof(args), "gen min_core_btf %s %s %s",
+ 		     src_btf, dst_btf, objpath);
+-	if (n < 0 || n >= sizeof(command))
++	if (n < 0 || n >= sizeof(args))
+ 		return -1;
+ 
+-	return system(command);
++	return run_bpftool_command(args);
+ }
+ 
+ static void run_core_reloc_tests(bool use_btfgen)
 -- 
 2.53.0
 
