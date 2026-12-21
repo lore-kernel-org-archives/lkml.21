@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875306;
-	b=B+gv0cGSmongaM6xI+vD2nktBg6EoCPmVTrkZ+uRIdxmrVla2cA08zExXvwKyVD1KU09
-	 Eshzu6gjB3sdIBUcy7xsoCTVoeAAOtCzJfVYBIlwSPo1ezytuN9Ry41ZmgLl2Hk/ktwOV
-	 zRniSL3sFFDgNSiw6qfWhjs2SYhyyXoMC01KziDn8Jlz+1LJJbFcITKxA7fa6JR85XgT7
-	 GykSvbx4GSeBJR0jb5KVce6aiq2yPNrL/zXqVMjjh4mi6AsRHdyVkKgO2NQw92AHT11yQ
-	 4Tk0wWD5uHJUgV0WhCN2bDOStS3QvmtaBwMtqnzI7gABGZc7tyq6UyPVUUy0fnauNYg==
+	t=1797875313;
+	b=mqOye/sntbfz4gePcAyLD9tOdJWQ1kHk5VE/sX1vjo9p09vX3cg1zFuUIGOl3vFn1xn6
+	 tnHM3n8nilIj+TvsMX3+V1t+MjMvB0vmrhh/TpmVj6V3rLtdIL7bmJF9PRKC3q0dZLCVL
+	 qvw1UzG11Lpw4dEE4PMAe56OiXa9berwTIi3ojAYOmj/wkkmDJyN+4XnYH1fHq23EfIgt
+	 eA3FEUERrm+vcA8iXX59D6x5H5krpY2ylyLJc2BEEvlEVqGwWsZ2eh/jfrgFuExCiTlnr
+	 FtLJ6KnvvVr8mYA5Bv+k/TJZHWMPQ3cdjYsa7TPFCW0OLrc7YZ8KkGOtoD2DqT51Eqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pFwVsfHUQ1uTO67BWtv58adgVCmanoU5pen8VBhIqR0=;
-	b=BKDmI2IaCHaFnDzYn+Uvqng7KtmGtj+rLf3dKcX3OU3Xld7jwLSutyYXJbKTmTAQF42v
-	 ZbMg3tz+WdytbaN75u94xIRzoRuHN1tSCDfCMK1EBMHEK6ctHU4NcCkEarn4Y3uIXj/v+
-	 mnM15Q7SI1X/M4z9K9is2U85z3ahWqn9TvUMMxLs7JQRRWrzOF4Adbft0M9j71MD8EGjk
-	 bx3wygOHorRhbfSL/YWccdkrtS7J4aRJAyfrGzlTk9NvqQ3+XJWwkW6uP3U8pGWbsWpbk
-	 JxKtnMzTjhvvHC8hPbHa4HZL82S2FAtNs5PEhiWyyWgt3qU+XlJfAGJ6fesW4USwilw==
+	bh=vMEjQdRSyNRydir0jZjFaxQola55s5Jidl9HxywepXU=;
+	b=nZ+63h2RsWEG1pynT0W2Lb0K4TW2s10gmy14s9tqUpgLMlKNEsYuu7e06qvvK+zxaymx
+	 arG3BtGGKVuS51E9Hs7bgXYokZFyjbM+IkCB2ytz3uffJELq5BMOKNgetKvGepFv1OGv5
+	 LFXEMNY3eOlvu3qMDvzriqDgnl+5bP2/vqR2CmUzL0Dm3P8bSDVsFlgoMH1EkTr8/goMI
+	 fkPTfejKWAFTSWwo5ZygJUy1qmcoIqb3l1yXJ4NKIDHw/JeJq1wxIfOaVgbnyCWxaVqyZ
+	 t+7PVfQ9i0b0Hu6pzV7Csuzx8CuRXhO4DPiDTAWN/J5LDmm8JEnrAMsJcMIW/TpVYzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtkPFev;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TekO5ALF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C88619E498;
-	Mon, 21 Dec 2026 17:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2D9608D3C2;
+	Mon, 21 Dec 2026 17:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtkPFev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45E61F000D9;
-	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TekO5ALF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1A11F000DB;
+	Mon, 21 Dec 2026 17:48:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875306;
-	bh=pFwVsfHUQ1uTO67BWtv58adgVCmanoU5pen8VBhIqR0=;
+	s=k20260515; t=1797875312;
+	bh=vMEjQdRSyNRydir0jZjFaxQola55s5Jidl9HxywepXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QrtkPFev1en52I7bshqMaDwkNv1SHiVV++8zDkOfhO/owmcpF9upHkcETLCnz7HbG
-	 Zz4ZjqCgTOxd+EUU29JTxe1qsMESJhHVf3J18tMyV37BTSrxVXnJ/XQdlL9mkp7p6u
-	 t4CAmN5Eu/0N5rKixpofZKpg84IJzqJPBEBGcooLV0RSdzKgAeRATXubQrQ+jIeASo
-	 eDs+GJL+xG6HUpCY3p2t2YFH4fEMOAdiNceTovI3m4Zk4RGXbxSgEQ+AgtTwgfLnG/
-	 nKANilclN5U7lhgAUoGDr6EXEYUsAGDcjdw9yIxQexPc0gq+uHq4ZHL9G0jjJRaqxX
-	 BXtEpOqY7xDUw==
+	b=TekO5ALFVvcHo0LmF3NpmPSgfDBvy4G7Gk/ZL6NLOfqH/vOkudFKS+yEgyGAnCorn
+	 nLqdobSEMdK2gMm088xA1SasARCYyjLe5++wohwZV1Y6j+7HdpKL+UFb2ZS9VGj5Lk
+	 mSwDPF7Fmm1etm/2Yz4OxyA+K8VWuBmkwnzSCP5GGRgIcCAeUvGmoJJ1uy1Xc8jzif
+	 1n9pFSzN2Nc13BtgxT1cQBga+wpfG2O4dinhewExgW7atwee+5LsqyJ2Rtjjx+TQ76
+	 aXu6kLcYANhUpxS7ln4Xtp1kKdSwWMUNt2yxDRQElGfgXp5heCdUPvbDIyr24+TKUz
+	 2GTfM6NCE9gQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>,
+Cc: Zhiling Zou <zhilinz@nebusec.ai>,
+	Vega <vega@nebusec.ai>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	johannes@sipsolutions.net,
@@ -54,9 +55,9 @@ Cc: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: Guard FILS discovery and unsolicited broadcast probe response
-Date: Mon, 21 Dec 2026 12:07:42 -0500
-Message-ID: <20261221171316.1184659-1147-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: mac80211: serialize debugfs netdev rename with recreate
+Date: Mon, 21 Dec 2026 12:07:46 -0500
+Message-ID: <20261221171316.1184659-1151-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,345 +76,343 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-[ Upstream commit bded6f5803dcb83b7ba2153bf9f83535c4066f73 ]
+[ Upstream commit 1b60ed34f712e9f606d80951f1586f4274ebadf1 ]
 
-According to IEEE Std 802.11-2024, subclause 11.45.2.1 FILS Discovery
-frame transmission, only a transmitting BSS shall transmit a FILS
-Discovery frame. Currently, BSS_CHANGED_FILS_DISCOVERY is set
-unconditionally for all the BSSs. Hence, add a check to allow setting
-the FILS Discovery flag only for a transmitting BSS.
+ieee80211_debugfs_rename_netdev() renames sdata->vif.debugfs_dir
+without sharing synchronization with ieee80211_debugfs_recreate_netdev().
+When MLO link updates switch an interface to or from MLO, the recreate
+path can remove and rebuild that dentry while a concurrent netdev rename
+still uses the stale pointer.
 
-Similarly, IEEE Std 802.11-2024, subclause 26.17.2.3.2 AP behavior for
-fast passive scanning, mentions that unsolicited broadcast probe
-response frame shall be transmitted only by a transmitting BSS. Hence,
-add a check to allow setting the BSS_CHANGED_UNSOL_BCAST_PROBE_RESP only
-for a transmitting BSS.
+Serialize the rename helper with the same wiphy mutex that protects the
+recreate path so the dentry cannot be removed while debugfs_change_name()
+is operating on it.
 
-Currently in user-space there is no restriction on sending this for
-non-transmitting BSS, thus it may send these for those BSSs as well.
-While this is not a valid configuration, returning an error here could
-be fatal because failing 'start_ap' or 'update_ap' operation would result
-in failure of bringing up those BSSs. Thus, to maintain the compatibility
-with existing user-space, ignore the config for non-transmitting BSS silently.
-
-Signed-off-by: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261001-fils-v3-1-55c5628f9d1d@oss.qualcomm.com
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Link: https://patch.msgid.link/76eecaf74ca2d4e4aedf46c3ee7505917433468b.1785729184.git.zhilinz@nebusec.ai
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bded6f5803dc` to the checked-out v7.3.6 tree.** This tree
-accepts discovery-frame settings for a nontransmitting BSS, and its
-ath11k driver can pass the resulting template and interval to firmware
-for that BSS. The maintainer confirmed that hostapd sends these
-settings. The patch corrects the driver configuration while allowing the
-AP operation to succeed. Both hunks apply cleanly, the patched file
-compiles, and focused tests passed. [Maintainer’s
-review](https://lore.kernel.org/linux-wireless/a1a5fa095dabb37ef67137bf1
-fb3ce2eb7e8d84e.camel@sipsolutions.net/) · [ath11k firmware
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath11k/mac.c:3319)
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+It closes a real use-after-free of a mac80211 debugfs dentry, and the
+same code is already in v7.4-rc.
 
-## Verification
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+Step 1.1: Subject is `wifi: mac80211:` / `serialize`. It claims that
+debugfs netdev rename must be serialized with debugfs recreate.
 
-- **1.1 Record:** `git show` identified the subsystem as `wifi:
-  mac80211` and the action as “Guard.” The stated intent is to restrict
-  FILS Discovery and unsolicited broadcast Probe Response configuration
-  to a transmitting BSS.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Manish
-  Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>`, the `Link`
-  to the v3 submission, and `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Linked subm
-  ission](https://patch.msgid.link/20261001-fils-v3-1-
-  55c5628f9d1d@oss.qualcomm.com)
-- **1.3 Record:** The author cites IEEE 802.11-2024 clauses 11.45.2.1
-  and 26.17.2.3.2. The reported defect is that mac80211 accepts updates
-  without checking the BSS role. The AP-start failure described in the
-  message is the consequence of *returning an error* to existing
-  userspace. The author did not report an existing outage, crash, packet
-  capture, or affected kernel version. [Original
-  submission](https://lore.kernel.org/linux-
-  wireless/20261001-fils-v3-1-55c5628f9d1d@oss.qualcomm.com/)
-- **1.4 Record:** This is an explicit correctness fix. The two guards
-  change which settings reach a driver.
+Step 1.2: Tags in the applied commit `1b60ed34f712e` (not in this tree;
+it is in v7.4-rc4):
+- Reported-by: Vega \<vega@nebusec.ai\>
+- Signed-off-by: Zhiling Zou \<zhilinz@nebusec.ai\>
+- Link: https://patch.msgid.link/76eecaf74ca2d4e4aedf46c3ee7505917433468
+  b.1785729184.git.zhilinz@nebusec.ai
+- Signed-off-by: Johannes Berg \<johannes.berg@intel.com\> (mac80211
+  maintainer)
 
-### Phase 2 — Diff
+The applied message has no `Fixes:` or `Cc: stable` line. The original
+lore submission does:
 
-- **2.1 Record:** `git show --numstat` reports one file,
-  `net/mac80211/cfg.c`, with 18 insertions and 2 deletions. Sixteen
-  added lines are comments. The two executable changes extend existing
-  early-return conditions. [FILS helper](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1136) · [Probe-response
-  helper](/home/sasha/linux-cve/net/mac80211/cfg.c:1172)
-- **2.2 Record:** In `ieee80211_set_fils_discovery()`, an update
-  previously wrote the minimum and maximum intervals, replaced or
-  cleared the template, and set `BSS_CHANGED_FILS_DISCOVERY`. In
-  `ieee80211_set_unsol_bcast_probe_resp()`, it wrote the probe-response
-  interval, replaced or cleared its template, and set
-  `BSS_CHANGED_UNSOL_BCAST_PROBE_RESP`. With the patch, each helper
-  returns success before any of those operations when
-  `link_conf->nontransmitted` is set.
-- **2.3 Record:** The bug is a missing BSS-role check on the normal
-  configuration path. The existing `params->update` check tells the
-  helper whether userspace supplied an update. It cannot establish
-  whether that update belongs on this BSS.
-- **2.4 Record:** The guard uses an existing per-link field. AP start
-  assigns the role before calling either helper, and AP stop clears the
-  templates, intervals, and role. The patch adds no lock, allocation,
-  error return, or interface. These facts support a low regression-risk
-  assessment. [Role assignment](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:165) · [AP start](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1824) · [AP stop](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:2086)
+- `Fixes: c942398f95efb ("wifi: mac80211: handle debugfs when switching
+  to/from MLO")`
+- `Cc: stable@vger.kernel.org`
+- Subject prefix `[PATCH wireless 1/1]`
 
-### Phase 3 — Git history
+Step 1.3: Rename of `sdata->vif.debugfs_dir` does not share a lock with
+`ieee80211_debugfs_recreate_netdev()`. An MLO link update that switches
+an interface to or from MLO removes and rebuilds that dentry while a
+concurrent netdev rename still uses the old pointer. The failure mode is
+a use-after-free inside `debugfs_change_name()`.
 
-- **3.1 Record:** Targeted `git blame`, `git show`, and release-tag
-  ancestry checks date the two discovery helpers to `295b02c4be74` and
-  `632189a0180f` in v5.10. Commit `171964252189` added mac80211’s
-  nontransmitting AP role in v5.16. I checked the v5.16 source directly:
-  AP start could set both discovery flags from the requested intervals
-  without checking that role. That dates the combination underlying this
-  bug. The current `params->update` checks came later in `3b1c256eb4ae`.
-- **3.2 Record:** There is no `Fixes` target to follow. `git merge-base
-  --is-ancestor` confirmed that the feature and role-introduction
-  commits are ancestors of local `HEAD`.
-- **3.3 Record:** The path-limited file history showed related fixes for
-  template allocation failures (`286e52a799fa`, `1d067abcd370`) and AP-
-  stop interval cleanup (`607844761454`). They address different paths.
-  The candidate is a standalone patch.
-- **3.4 Record:** Author-filtered history showed prior ath12k
-  contributions by Manish Dharanenthiran, including `784f7dabf5d3` and
-  `aecb569d7fb6`. The candidate was his only `net/mac80211` commit found
-  through the candidate revision. `MAINTAINERS` identifies Johannes Berg
-  as the mac80211 maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:15661)
-- **3.5 Record:** Searches of the helper and flag history, followed by
-  inspection of their local declarations and callers, found every
-  required field and function in this checkout. The clean application
-  and compilation in phase 6 confirm that no prerequisite backport is
-  needed.
+Step 1.4: This is an explicit synchronization fix, not a cleanup
+disguised as one.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig -c bded6f5803dc` matched v3 by exact patch ID.
-  `b4 dig -a` found v1 on August 20, v2 on September 18, and v3 on
-  October 1, 2026. I read all three threads. Berg initially asked why
-  the kernel should accept the request. After the author explained the
-  compatibility issue, Berg asked for that rationale in the patch and
-  specifically identified hostapd as sending the erroneous settings. The
-  revisions clarified the comments and commit message. V3 was the latest
-  match. [V1 discussion](https://lore.kernel.org/linux-
-  wireless/20260820-fils-v1-1-56df490f5bb6@oss.qualcomm.com/) · [V2
-  discussion](https://lore.kernel.org/linux-
-  wireless/20260918-fils-v2-1-44e41f714f18@oss.qualcomm.com/) · [V3
-  submission](https://lore.kernel.org/linux-
-  wireless/20261001-fils-v3-1-55c5628f9d1d@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` identified Berg and `linux-
-  wireless@vger.kernel.org` among the recipients. His replies establish
-  direct review independently of his sign-off.
-- **4.3 Record:** The commit link leads to the patch. The archive search
-  found the hostapd discussion but no separate incident report,
-  affected-user count, or hardware test result. [Author’s compatibility
-  explanation](https://lore.kernel.org/linux-
-  wireless/ff91a2e3-fd29-46b8-ba63-7cfe0f8c8e26@oss.qualcomm.com/)
-- **4.4 Record:** Each revision was a single patch. The author mentioned
-  planned hostap changes. The kernel fix works with existing hostapd and
-  has no dependency on that work.
-- **4.5 Record:** Stable-list searches by subject and by the BSS-role
-  and discovery terms found no candidate-specific nomination, objection,
-  or reason to withhold the fix. Direct lore web fetches failed, but
-  `b4` retrieved the original messages and replies. I could not
-  independently verify the full IEEE clause text, so the clause
-  attribution above is to the submission.
+Step 2.1: One file, `net/mac80211/debugfs_netdev.c`, +7/−1. Only
+`ieee80211_debugfs_rename_netdev()` changes. Surgical, single-function.
 
-### Phase 5 — Code semantics and reachability
+Step 2.2: Before, the helper called
+`debugfs_change_name(sdata->vif.debugfs_dir, ...)` with no lock. After,
+it takes `wiphy_lock()`, snapshots `sdata->vif.debugfs_dir`, calls
+`debugfs_change_name()` only if that pointer is non-NULL, then unlocks.
+The affected path is `NETDEV_CHANGENAME`.
 
-- **5.1 Record:** Semcode was unavailable. I used the diff, `git grep`,
-  and direct source inspection to identify both setters and their
-  callers.
-- **5.2 Record:** Both setters are called by `ieee80211_start_ap()` and
-  `ieee80211_change_beacon()`. The probe-response setter also has
-  callers in `__ieee80211_channel_switch()` and
-  `ieee80211_color_change()`. The latter already rejects a
-  nontransmitting BSS before reaching the setter. These are
-  configuration operations. [AP start](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1905) · [Beacon update](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1998) · [Channel switch](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:4793) · [Color change](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:5774)
-- **5.3 Record:** The setters call `kzalloc()` and `memcpy()` for a
-  supplied template, publish or clear the RCU pointer, and retire the
-  old template with `kfree_rcu()`. The guards precede all of this work
-  and the change-bit assignment.
-- **5.4 Record:** I traced `NL80211_CMD_START_AP` and
-  `NL80211_CMD_SET_BEACON` through attribute parsing, the cfg80211
-  callbacks, the setters, and `ieee80211_link_info_change_notify()` to
-  the driver. In ath11k, either change bit invokes
-  `ath11k_mac_fils_discovery()`. Given a nonzero interval and a valid
-  template, it can upload the template and issue `WMI_ENABLE_FILS_CMDID`
-  using that virtual device’s ID. This verifies a concrete firmware-
-  command path. Actual transmission over the air remains unverified.
-  [nl80211 parsers](/home/sasha/linux-cve/net/wireless/nl80211.c:6895) ·
-  [Driver dispatch](/home/sasha/linux-cve/net/mac80211/driver-ops.c:493)
-  · [ath11k flag handling](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/mac.c:3863) · [WMI
-  command](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/wmi.c:4063)
-- **5.5 Record:** The mt7915 and mt7996 discovery-offload functions
-  already skip nontransmitting BSSes. That limits the benefit on those
-  drivers and corroborates the intended behavior. [mt7915
-  guard](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:1994) · [mt7996
-  guard](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:3290)
+Step 2.3: Race / use-after-free. `ieee80211_debugfs_remove_netdev()`
+calls `debugfs_remove_recursive()`, which reaches `d_make_discardable()`
+and `dput()`. `d_make_persistent()` had taken the extra reference that
+`d_make_discardable()` drops, so the dentry can be freed before
+`sdata->vif.debugfs_dir` is set to NULL. `debugfs_change_name()` then
+walks that freed dentry (`dget_parent`, `start_renaming_two_dentries`,
+`d_move`). The wiphy mutex is the lock `ieee80211_vif_update_links()`
+already asserts around recreate.
 
-### Phase 6 — Local applicability and tests
+Step 2.4: The change is obviously correct and minimal.
+`debugfs_change_name()` already treats `IS_ERR` dentries as a no-op, so
+the new `if (dir)` check does not change the error-pointer case. Lock
+order stays RTNL, then wiphy, which this tree already uses in
+`cfg80211_netdev_notifier_call()`, `ieee80211_restart_work()`, and
+`ieee80211_register_hw()`. mac80211 never takes `netdev_lock()`, so the
+ops lock held by `dev_change_name()` does not invert with the wiphy
+mutex here. Rename is only invoked from the netdev notifier, not from a
+wiphy-held path, so this is not a recursive lock.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138ed`. The Makefile independently reports 7.3.6. Both local
-  setters still test only `!params->update`. [Local
-  version](/home/sasha/linux-cve/Makefile:2) · [First
-  guard](/home/sasha/linux-cve/net/mac80211/cfg.c:1145) · [Second
-  guard](/home/sasha/linux-cve/net/mac80211/cfg.c:1180)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a 17-line offset and no edits. I applied the exact patch to a
-  temporary copy of the local file and compiled it to `cfg.o` against
-  this checkout. I also ran the actual extracted helper bodies through
-  16 cases before and 16 after the patch, varying helper, BSS role,
-  update bit, and template presence. All assertions passed for return
-  values, change flags, intervals, template state, and allocation/free
-  behavior. The harness used allocation and RCU stubs. The kernel object
-  was compiled but not booted.
-- **6.3 Record:** The path-limited history search and direct inspection
-  found no equivalent guard in local mac80211. The existing AP-stop
-  cleanup and driver-specific guards do not cover the ath11k
-  configuration path. A final `git diff` confirmed that the checkout’s
-  `cfg.c` was unchanged.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+Step 3.1: `ieee80211_debugfs_rename_netdev()` dates to `47846c9b0c1080`
+(2009) and is called only from `netdev_notify()` in
+`net/mac80211/iface.c`. The unsynchronized recreate was added by
+`c942398f95efb0` (2023-10-23), "wifi: mac80211: handle debugfs when
+switching to/from MLO". That commit is an ancestor of HEAD.
 
-- **7.1 Record:** **IMPORTANT** — mac80211 AP configuration is shared by
-  wireless drivers using mac80211. The affected behavior is specific to
-  multiple-BSSID AP operation with a supported discovery feature.
-  [mac80211 build configuration](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** `git log -20 -- net/mac80211` showed active
-  development, including beacon, channel, and AP fixes. The historical
-  source inspection in phase 3 establishes that this particular defect
-  is longstanding.
+Step 3.2: The applied commit dropped the `Fixes:` line. The submission’s
+`Fixes:` target is `c942398f95efb0`, which is in this tree. `git merge-
+base --is-ancestor c942398f95efb0 HEAD` succeeds. `git log
+v7.3..v7.4-rc4 -- net/mac80211/debugfs_netdev.c` shows no later fix or
+revert of `1b60ed34f712e`.
 
-### Phase 8 — Impact and risk
+Step 3.3: Recent history of this file is unrelated (TSF access, link-
+change guards, debugfs short fops). The fix is standalone, marked `1/1`.
 
-- **8.1 Record:** The affected population is operators of mac80211 APs
-  with a nontransmitting BSS and FILS Discovery or unsolicited broadcast
-  Probe Response support. For example, ath11k advertises both discovery
-  features on 6 GHz-capable radios and exposes multiple-BSSID
-  capability. [ath11k capability registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/mac.c:10623)
-- **8.2 Record:** An AP manager supplies the relevant update for a
-  nontransmitting profile. The path is configuration-dependent and
-  deterministic. The nl80211 operations require `CAP_NET_ADMIN` in the
-  relevant namespace. Deployment frequency is unverified. [nl80211
-  command permissions](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:19893) · [Capability
-  enforcement](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM** severity. The verified failure is that the
-  kernel accepts inappropriate per-BSS discovery state and can issue the
-  corresponding firmware command. I found no evidence of a crash,
-  security impact, client connectivity failure, or on-air transmission
-  attributable to this bug.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  prevents a concrete driver misconfiguration from a documented
-  userspace behavior. The tested change affects only updates for the
-  nontransmitting role and preserves the successful return that existing
-  AP managers depend on.
+Step 3.4: Zhiling Zou already has other mac80211 fixes in this tree
+(`2c51457d930f7`, `437f3727b4fd7`, `3412e9a800786`). None of them is a
+prerequisite. Johannes Berg applied `1b60ed34f712e`.
 
-### Phase 9 — Stable rules and decision
+Step 3.5: The patch uses `wiphy_lock()`, `debugfs_change_name()`, and
+`sdata->vif.debugfs_dir`, all present here. `git merge-base --is-
+ancestor 1b60ed34f712e HEAD` fails: the fix itself is not in 7.3.6. The
+pre-change function body in `1b60ed34f712e^` matches this tree.
 
-**9.1 Record:** The strongest evidence for backporting is the
-combination of a confirmed hostapd behavior, a reachable ath11k
-firmware-command path, and a two-condition fix that applies and builds
-locally. The limiting evidence is that some drivers already guard the
-operation and no hardware incident was documented. The decision does not
-depend on an assumed firmware response or client failure.
+## Phase 4: Mailing list
 
-**9.2 Record:** I checked the candidate against the local stable rules,
-which include concrete functional defects among eligible fixes. [Stable
-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7)
+Step 4.1: `b4 mbox` saved one message, dated Mon, 3 Aug 2026. No
+replies, no v2, no NAK. Lore HTML fetch returned 403; the mbox is the
+thread.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Role established before use,
-patched object compiled, focused before-and-after tests passed. |
-| Fixes a real bug affecting users | PASS | Hostapd supplies the
-settings, and local mac80211 passes them toward drivers for the wrong
-BSS role. |
-| Important issue | PASS | Medium-severity AP configuration defect with
-a verified path to firmware programming. |
-| Small and contained | PASS | One file, two changed conditions, 18
-insertions and 2 deletions including comments. |
-| No new feature or API | PASS | Uses an existing role field and the
-existing success return. |
-| Applies to the local tree | PASS | Both hunks applied without
-modification to v7.3.6. |
+Step 4.2: To `linux-wireless@vger.kernel.org`. Cc: Johannes Berg,
+Gregory Greenman, Miri Korenblit, and the reporter. Those are the
+mac80211 maintainers. Johannes’s Signed-off-by is on the applied commit.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-functional bug fix.
+Step 4.3: The report is from Vega at nebusec.ai. The thread itself
+contains no crash log or reproducer beyond the race description. The
+mechanism is confirmed in code (Phase 2 and 5), not from a public syzbot
+report.
 
-**9.4 Record:** Backport the commit as written to this checkout.
+Step 4.4: Single patch, not a series.
+
+Step 4.5: A lore stable search returned 403. The stable nomination that
+is verified is the `Cc: stable@vger.kernel.org` line on the original
+submission. No stable-list objection was retrieved.
+
+## Phase 5: Call paths
+
+Step 5.1: Modified function: `ieee80211_debugfs_rename_netdev()`.
+
+Step 5.2: One caller, `netdev_notify()` on `NETDEV_CHANGENAME`. That
+notifier runs from `netif_change_name()` (`net/core/dev.c`), which
+`ASSERT_RTNL_NET()`s. Callers are `dev_change_name()` (`SIOCSIFNAME`)
+and rtnetlink `do_setlink()` (`IFLA_IFNAME`). Both are process context,
+so a mutex is allowed. `CAP_NET_ADMIN` is required.
+
+Recreate/remove callers:
+- `ieee80211_vif_update_links()` (`net/mac80211/link.c`) asserts the
+  wiphy mutex and calls recreate when `old_links == 0` or `new_links ==
+  0`. It does not take RTNL. Callers in `net/mac80211/mlme.c` also
+  assert only the wiphy mutex (association and
+  `ieee80211_ml_reconf_work`).
+- `drv_remove_interface()` asserts the wiphy mutex.
+- `ieee80211_change_iface()` asserts the wiphy mutex before
+  `ieee80211_if_change_type()` → setup/teardown.
+- `ieee80211_if_add()` runs from cfg80211 ops (wiphy already held) and
+  from `ieee80211_register_hw()` under RTNL then wiphy.
+- `ieee80211_if_remove()` asserts both RTNL and the wiphy mutex.
+
+The race the patch describes is the MLO update path: wiphy held, RTNL
+not held, concurrent with a rename that holds RTNL and, before this fix,
+does not take the wiphy mutex.
+
+Step 5.3: Rename calls `debugfs_change_name()`. Recreate calls
+`debugfs_remove_recursive()` then `debugfs_create_dir()`.
+
+Step 5.4: Reachable from `ip link set <dev> name ...` or an rtnetlink
+rename, racing with an MLO transition to or from zero links. That
+transition runs from station MLME under the wiphy mutex.
+
+Step 5.5: cfg80211’s own netdev notifier already takes the wiphy mutex
+for `NETDEV_REGISTER`, `UNREGISTER`, `GOING_DOWN`, `DOWN`, and `UP`.
+`CHANGENAME` falls through to `default` and does not take it. This patch
+adds the same lock on the mac80211 rename path only.
+
+## Phase 6: This tree
+
+Step 6.1: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`. `ieee80211_debugfs_rename_netdev()` is
+still the unlocked call. The bug from `c942398f95efb0` (v6.6 era, 2023)
+is present. The fix exists in v7.4-rc4 as `1b60ed34f712e` and is absent
+here.
+
+Step 6.2: The hunk context matches this file. Expected to apply cleanly.
+With `CONFIG_MAC80211_DEBUGFS` unset, the header supplies an empty stub
+and this `.c` function is not built; the patch does not touch the stub.
+
+Step 6.3: `git log --grep='serialize debugfs netdev' --
+net/mac80211/debugfs_netdev.c` on this branch is empty. No alternate fix
+is present.
+
+## Phase 7: Subsystem
+
+Step 7.1: mac80211 debugfs, under wifi. Importance is driver/subsystem-
+specific, and only when `CONFIG_MAC80211_DEBUGFS=y`. In-tree defconfigs
+that set it include `ppc6xx_defconfig`, `ath25_defconfig`, and
+`ath79_defconfig`. The Kconfig help says to leave it off unless needed.
+The bug is still a kernel use-after-free on that config.
+
+Step 7.2: The file is actively maintained (MLO debugfs work from 2023
+through 2026). The missing lock has been there since recreate was added.
+
+## Phase 8: Impact and risk
+
+Step 8.1: Users of mac80211 with `CONFIG_MAC80211_DEBUGFS=y` who use MLO
+(switch to or from an MLD) and who rename the netdev at the same time.
+
+Step 8.2: The trigger is a concurrent privileged rename
+(`CAP_NET_ADMIN`) and an MLO link-set change that drops to zero links or
+adds the first link. Association and ML reconfiguration do that under
+the wiphy mutex without RTNL. Not a boot-time or per-packet path. An
+unprivileged user cannot rename the device.
+
+Step 8.3: Use-after-free of a debugfs dentry in `debugfs_change_name()`.
+That is a kernel oops or memory corruption. Severity is high for the
+enabled config: a crash, not a warning or a cosmetic rename failure.
+
+Step 8.4: Benefit is a crash fix on a real race, in code that has been
+in the tree since 2023, with a maintainer-applied upstream commit. Risk
+is low: seven lines, one existing mutex, same lock order the wireless
+notifier already uses. No new API, no behavior change except closing the
+race and skipping the rename when the directory is already gone.
+
+## Phase 9: Synthesis
+
+For backporting:
+- Real use-after-free, confirmed in `debugfs_remove` →
+  `d_make_discardable` / `dput` versus unlocked `debugfs_change_name()`.
+- The racing MLO path holds the wiphy mutex and not RTNL; rename holds
+  RTNL and not the wiphy mutex.
+- Fix is seven lines and matches this tree’s function body.
+- Upstream commit `1b60ed34f712e` is in v7.4-rc, applied by Johannes
+  Berg.
+- Original submission included `Fixes:` (target is in this tree) and
+  `Cc: stable@vger.kernel.org`.
+- Introduced by `c942398f95efb0`, which is an ancestor of v7.3.6.
+
+Against backporting:
+- Requires `CONFIG_MAC80211_DEBUGFS`, which is not the Kconfig default.
+- Needs `CAP_NET_ADMIN` plus a concurrent MLO to/from-zero-links
+  transition.
+- The applied commit message omits the stable tags that were on the
+  submission, and the patch went through wireless-next into v7.4 rather
+  than the v7.3 fixes tree.
+
+Those limits narrow who hits the bug. They do not remove it. The stable
+checklist still passes.
+
+Stable rules:
+1. Obviously correct and tested: PASS. Lock matches the recreate side;
+   maintainer applied it; it is in v7.4-rc with no follow-up revert.
+2. Fixes a real bug that affects users: PASS. Use-after-free on debugfs
+   rename versus MLO recreate.
+3. Important: PASS. Kernel use-after-free, high severity, config-gated
+   and privileged.
+4. Small and contained: PASS. One function, +7/−1.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Pre-change source matches v7.3.6.
+
+Exception category: none. It qualifies as a bug fix, not as a device-id,
+quirk, DT, build, or documentation exception.
+
+Verification:
+- [Phase 1] Parsed applied commit `1b60ed34f712e`: Reported-by Vega, SOB
+  Zhiling Zou and Johannes Berg, Link msgid `76eecaf74ca2d4e4aedf46c3ee7
+  505917433468b.1785729184.git.zhilinz@nebusec.ai`. No `Fixes:` or `Cc:
+  stable` in the applied message.
+- [Phase 1] `b4 mbox` of that msgid: original patch is `[PATCH wireless
+  1/1]`, with `Fixes: c942398f95efb` and `Cc: stable@vger.kernel.org`.
+  One message in the thread.
+- [Phase 2] Local `ieee80211_debugfs_rename_netdev()` is the unlocked
+  `debugfs_change_name()` call (`net/mac80211/debugfs_netdev.c` lines
+  1034–1037). Upstream diff is +7/−1 in that function only.
+- [Phase 2] `debugfs_remove()` → `simple_recursive_removal()` →
+  `d_make_discardable()` (drops `DCACHE_PERSISTENT` and the persistent
+  ref) then `dput()`. `debugfs_change_name()` uses the dentry with no
+  NULL/ERR check beyond `IS_ERR_OR_NULL` at entry.
+- [Phase 3] `git blame` on the rename call: `f7862dfef6612` (Al Viro,
+  `debugfs_change_name`). Recreate introduced by `c942398f95efb0`. `git
+  merge-base --is-ancestor c942398f95efb0 HEAD` exit 0. `git merge-base
+  --is-ancestor 1b60ed34f712e HEAD` exit 1.
+- [Phase 3] `git log --oneline --author='Zhiling Zou' -- net/mac80211`
+  shows three other mac80211 commits already in this tree; none touch
+  this helper.
+- [Phase 4] Recipients on the submission: linux-wireless, Johannes Berg,
+  Gregory Greenman, Miri Korenblit. No review replies in the saved mbox.
+- [Phase 4] Lore HTML and the stable-list query returned HTTP 403.
+  Stable discussion beyond the submission’s `Cc: stable` line is
+  UNVERIFIED.
+- [Phase 5] Only caller of rename: `netdev_notify()` (`iface.c`
+  2545–2556), `NETDEV_CHANGENAME` only. `netif_change_name()` asserts
+  RTNL. Callers: `dev_change_name()` and rtnetlink `do_setlink()`.
+- [Phase 5] `ieee80211_vif_update_links()` (`link.c` 305 and 352–385)
+  asserts wiphy and recreates debugfs when entering or leaving MLO.
+  `mlme.c` callers assert wiphy and do not assert RTNL.
+- [Phase 5] `drv_remove_interface()`, `ieee80211_change_iface()`, and
+  `ieee80211_if_remove()` assert the wiphy mutex. cfg80211’s notifier
+  takes that mutex for other netdev events, not for `CHANGENAME`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. v7.3 tag
+  date 2026-10-18. v7.4-rc4 contains the locked helper via
+  `1b60ed34f712e`. Pre-change body in `1b60ed34f712e^` matches this
+  file.
+- [Phase 6] `git log --grep='serialize debugfs netdev' --
+  net/mac80211/debugfs_netdev.c` on this branch: no hits.
+- [Phase 7] `MAC80211_DEBUGFS` help text says to say N. Enabled in
+  `arch/powerpc/configs/ppc6xx_defconfig`,
+  `arch/mips/configs/ath25_defconfig`,
+  `arch/mips/configs/ath79_defconfig`.
+- [Phase 8] Failure mode: dentry use-after-free in
+  `debugfs_change_name()` during MLO recreate versus netdev rename.
+  Trigger needs `CAP_NET_ADMIN` and `CONFIG_MAC80211_DEBUGFS`.
+- UNVERIFIED: No public crash log or syzbot report was retrieved. The
+  race is established from the code paths above.
 
 **YES**
 
- net/mac80211/cfg.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ net/mac80211/debugfs_netdev.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 50b1ab7cf3842..070c421a41974 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1158,7 +1158,15 @@ static int ieee80211_set_fils_discovery(struct ieee80211_sub_if_data *sdata,
- 	struct fils_discovery_data *new, *old = NULL;
- 	struct ieee80211_fils_discovery *fd;
+diff --git a/net/mac80211/debugfs_netdev.c b/net/mac80211/debugfs_netdev.c
+index 6aba224936708..81d18ab835435 100644
+--- a/net/mac80211/debugfs_netdev.c
++++ b/net/mac80211/debugfs_netdev.c
+@@ -1033,7 +1033,13 @@ void ieee80211_debugfs_remove_netdev(struct ieee80211_sub_if_data *sdata)
  
--	if (!params->update)
-+	/*
-+	 * This configuration is only applicable to transmitting BSSes.
-+	 *
-+	 * Current user-space version may also set this for non-transmitting
-+	 * BSSes. While this is not a valid configuration, to maintain the
-+	 * compatibility with the existing user-space ignore the configuration
-+	 * for non-transmitting BSS silently.
-+	 */
-+	if (!params->update || link_conf->nontransmitted)
- 		return 0;
- 
- 	fd = &link_conf->fils_discovery;
-@@ -1193,7 +1201,15 @@ ieee80211_set_unsol_bcast_probe_resp(struct ieee80211_sub_if_data *sdata,
+ void ieee80211_debugfs_rename_netdev(struct ieee80211_sub_if_data *sdata)
  {
- 	struct unsol_bcast_probe_resp_data *new, *old = NULL;
+-	debugfs_change_name(sdata->vif.debugfs_dir, "netdev:%s", sdata->name);
++	struct dentry *dir;
++
++	wiphy_lock(sdata->local->hw.wiphy);
++	dir = sdata->vif.debugfs_dir;
++	if (dir)
++		debugfs_change_name(dir, "netdev:%s", sdata->name);
++	wiphy_unlock(sdata->local->hw.wiphy);
+ }
  
--	if (!params->update)
-+	/*
-+	 * This configuration is only applicable to transmitting BSSes.
-+	 *
-+	 * Current user-space version may also set this for non-transmitting
-+	 * BSSes. While this is not a valid configuration, to maintain the
-+	 * compatibility with the existing user-space ignore the configuration
-+	 * for non-transmitting BSS silently.
-+	 */
-+	if (!params->update || link_conf->nontransmitted)
- 		return 0;
- 
- 	link_conf->unsol_bcast_probe_resp_interval = params->interval;
+ void ieee80211_debugfs_recreate_netdev(struct ieee80211_sub_if_data *sdata,
 -- 
 2.53.0
 
