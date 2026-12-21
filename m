@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874951;
-	b=b73PkhqXSn+oby8hG87IJVEGhNeS5GFiIS6qW1zHjDxkxsjjRngfXj53G2cJysrjXvt3
-	 xfMZGS2sZ+5rN5gOvTCzQsukw9VRovY+cbMOH+PMheJfmLA+nyOFSdYAxJneY9vSwgASF
-	 xEjh8S81XgaMB6R6K/7p2ilZPThtzVhkEmkQG8rwohd/TjB4Z4Pv5MwQFesweyuAk68A2
-	 /GH9dPwUpCvSGP8p/foUMFH1+/lP2LfZfUFbMsnfNGLofHJAMNmyBY1/HMSdqnon2eCMq
-	 PKFTPkb/PIz/OyaA0DKGVAAW9S8J8D+QbogZ7I720rgnRsDD1s0wkX00xNYsW2ciO7w==
+	t=1797874956;
+	b=Fz7yq8GFyZMHNIa4kmcO8VBF4NbVrYsuNdvDgcRTIjlrzYTnwQoIhtX79QsP0qSJO1xY
+	 CdUP+FHTJ//gK2ZvV0CmBeWwHIEcB5OUCSiXhDLi0Cmev6F/8PAOTAvNQOVU4IZxEtYR4
+	 ujzYX4N9F5D64Iy1cEu5CN6+1L7vJXngYE1z1iKHKvHIJW9Y5bGRHbbqZXdBctwzVhJT4
+	 ezzvpZmhuK+7U48Yl3AnioXXWLXZpUV8VWC9rsVRVvyLMj7GwbzQPAePujtWiJOxiesf2
+	 3uleX+sCvd3voklkrUUxvLJW0UOTqMZKTT/PXTp/L/zfoQ6fLK3a9s8O6ldjtC1tXCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
-	b=mN/3DC06sgALdWYADfE4U6u3Piq8w1BJtLQZiFzSyb6bDAbE8VUdd1QuGHyf/6TMqkMv
-	 8hgY6AXYlMF230sRBoNAhanbToZhBJwlDrdvcivNx5rWjXzbVHt+9chxAqWRLcqeJQzJ5
-	 jbRRvRLYNoI7xvY8Z0QOSlTD4RNlHtbek9d0nioHMs8SL02u16SaDFA7RlB1reHOVTDkR
-	 mSsebDInpWwLcX+QXXvF8ZjUdj3//rYDuL53HoPuvQAj/0CwgucJ6RwMxUnypaL3un1Yh
-	 6pMIWL3/8q3pJ8odDDQhxNIGGHsLG+AFvzZhdbiAtSgo6cdw2FnzcsVp9CMB9ROQHhg==
+	bh=ya9lCqbKJ0SEvh6NxygoCZTM35YHFslLHl6TNxCFnVs=;
+	b=UXyLfSH/yyrNTGw9+Uydn+NbnKw/jvzakYvKSTGQWZXTBTiSqKWbINLqK5gD8PG9g7UA
+	 EVVCE9uZwcreiU4ZI0yAiKHSlBg08sLU5cA1fEgWwqyPAhr5CtG7ZbUwbL2LOL11/o6yz
+	 oUofIZuST/LQtvj8K36IKvQHyf0qVq25mzo71H2e7up4MSigrIpuGRHpFnHAHz1f9n6Bz
+	 3agQAMekKw+wBQkdMZ2SOcGbaXJLEvEND0v1cnJyYVAOEXkm51eZrZNuhe5Of70A1BHDa
+	 c2xW0pA+fntW27fDap93sQYlICtds1EGenSLRf1YHpFMHCmjshMciedZJjfSmoeX39Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns9t0opT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1818F6166491;
-	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D072E61673D4;
+	Mon, 21 Dec 2026 17:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286F1F000DE;
-	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns9t0opT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B9E1F000DE;
+	Mon, 21 Dec 2026 17:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874950;
-	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
+	s=k20260515; t=1797874956;
+	bh=ya9lCqbKJ0SEvh6NxygoCZTM35YHFslLHl6TNxCFnVs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dVqhtYWYazIcayemS4Z2kLyY65AGLXVWSYOXt8zsux/q1M1x9Eo62BkWpTYjg2PGw
-	 OWEow1GUJsQ5XI0fegRQI42iaxsAVko/gPbC9E6W+OzrGtipo3XfFmTNM+AeY1K/60
-	 iMwb1ukzsIWYCe04NyvbKUFqxUyycJfBhFTqxOV34+9i1nHV5+XdsxEJ+TUp/fdF6g
-	 alRD4zlTfE8DjuYofapaCGY4jk8U1XseaZpoVzH5KpFTZrfOUuUD2fXgRB/Bj7hNW2
-	 BJwnlbbOki1G3JSK+rLCCI0/tBs9mhP5DYQsGMjPqZcLfztgZfFzP4GyKG95swSQzl
-	 NJ2WzTY9+Cj+Q==
+	b=Ns9t0opTAr3AStz/9FsoumW9q3b4I8zV/UMS0IduawwU37iIlpgqOqqmECqISrUS7
+	 Zf/SjgOh1k1kifKsu2Evi8SsGvWmhhrrwe55tUHg7e/dCizDhcMu0JhzHmBgwTBleg
+	 of9Pt8+hT6DSXGXRAeD3qdesQs/1/mKBqXmsX6oYezDQYJboMMxPBgdf2ET6Pd7iNw
+	 Irkvufun9jyYXH9ZBtXWgC+AEd+UbGavpjzYCfNdhrDGWRevtMXTOjqvCKRrmE0PHi
+	 swPkjkDOXMOPsFcGKgmRjV1WWwJzi252weTZlEtKJV5xUW8dFGhrCxqoumhX6YYy7K
+	 gqTA5cBiALP8g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
+Cc: Horatio Zhang <hongkun.zhang@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests/bpf: Don't cast a pointer to .bss in arena_htab_asm
-Date: Mon, 21 Dec 2026 12:04:31 -0500
-Message-ID: <20261221171316.1184659-956-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: skip IMU microcode request for GC 12.1
+Date: Mon, 21 Dec 2026 12:04:34 -0500
+Message-ID: <20261221171316.1184659-959-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,306 +76,407 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Horatio Zhang <hongkun.zhang@amd.com>
 
-[ Upstream commit fcda8096dc5d9cabe86a5bab7fa514d01b5011a7 ]
+[ Upstream commit 90e6b21e737d9c00b5df97e1a75aa53694276aea ]
 
-arena_htab_asm is arena_htab.c with BPF_ARENA_FORCE_ASM. In this variant
-__arena has no address space, so arr1 is in .bss, and cast_kern() is a real
-insn. cast_kern(arr) turns the pointer to .bss into an offset in the arena.
-Each of the 100000 stores to arr[i] faults, and the fault handler of the
-arena skips it.
+vBIOS has the support of IMU firmware. Requesting it now fails and
+aborts GPU init:
 
-Remove the cast. In the other variant it is a nop. The prog takes 67 ms in
-place of 950 ms on a kernel with lockdep.
+  amdgpu 0001:01:00.0: early_init of IP block <gfx_v12_1> failed -19
+  amdgpu 0001:01:00.0: Fatal error during GPU init
 
-With one time slice for all may_goto of a prog, may_goto stops the loops of
-the old prog after 250 ms. The test does not see that, because it looks at
-the first keys only.
+v2: drop the MODULE_FIRMWARE declaration.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261031215543.682284-3-alexei.starovoitov@gmail.com
+Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fcda8096dc5d9` to the checked-out v7.3.6 tree.** Its
-assembly-mode BPF selftest casts the address of a 100,000-byte `.bss`
-array into an arena offset. The test can pass while its array writes go
-to the wrong address because the harness checks only four hash keys. I
-compiled both variants before and after the patch. The fixed assembly
-variant writes directly to `arr1[i]`, and the native LLVM variant has
-identical instructions and relocations. The fix has value independently
-of the later `may_goto` timing change. [Local test
-program](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/arena_htab.c:37) · [Harness
-assertions](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:16)
+The local tree is v7.3.6. This commit fixes a fatal amdgpu init failure
+on GC 12.1 hardware that this tree already supports, and the change
+applies cleanly here.
 
-### Phase 1 · Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-| Record: | Finding |
-|---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`. Action “Don't cast.” The
-intent is to preserve the `.bss` pointer in `arena_htab_asm`. |
-| 1.2 Tags | The complete trailers are `Signed-off-by: Alexei
-Starovoitov <ast@kernel.org>` and `Link: https://patch.msgid.link/202610
-31215543.682284-3-alexei.starovoitov@gmail.com`. There are no reporter,
-tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
-| 1.3 Body | The author reports that the arena fault handler skipped the
-misdirected stores and that removing the cast reduced runtime from 950
-ms to 67 ms with lockdep. The reported 250 ms early exit concerns the
-series’ shared time slice. The message names no affected release.
-[Original submission](https://lore.kernel.org/bpf/20261031215543.682284-
-3-alexei.starovoitov@gmail.com/) |
-| 1.4 Hidden fix | The speedup has a correctness explanation. The
-compiled assembly-mode program uses an arena address for a store whose
-destination is a `.bss` symbol. |
+**Step 1.1**
+Record: [drm/amdgpu] [skip] [do not request a separate IMU microcode
+file for GC 12.1]. The verb is “skip”; the intent is to stop a firmware
+request that aborts GPU init.
 
-### Phase 2 · Diff
+**Step 1.2**
+Record: Tags present:
+- Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com> (author)
+- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+- Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  those tags is expected for this review and is not a negative signal.
+- Body note: “v2: drop the MODULE_FIRMWARE declaration.”
 
-| Record: | Finding |
-|---|---|
-| 2.1 Inventory | One hunk in
-`tools/testing/selftests/bpf/progs/arena_htab.c`, inside
-`arena_htab_llvm()`. Zero insertions and two deletions, comprising
-`cast_kern(arr);` and a blank line. |
-| 2.2 Control flow | Before the first insertion loop, the assembly
-variant converts `arr` to an arena pointer. After the patch, the store
-uses the `.bss` base plus `i`. The cast of the separately allocated
-`htab` remains in place. |
-| 2.3 Mechanism | Address-space error. In forced-assembly mode,
-`__arena` supplies a BTF type tag and `cast_kern()` emits an
-instruction. In native LLVM mode, `__arena` selects address space 1 and
-the explicit macro expands to nothing. [Macro
-definitions](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h:35)
-|
-| 2.4 Quality | The deletion matches the storage class in both builds.
-Disassembly confirms the intended assembly store and byte-identical
-native `syscall` code. Regression risk is very low and confined to the
-selftest. |
+**Step 1.3**
+Record: On a real device (`0001:01:00.0`), requesting IMU firmware fails
+and `gfx_v12_1` early init returns -19 (`-ENODEV`).
+`amdgpu_driver_load_kms()` then logs “Fatal error during GPU init”. The
+author states vBIOS already contains the IMU firmware, so the separate
+`amdgpu/gc_12_1_0_imu.bin` request is wrong on the production path. No
+kernel version range is named.
 
-### Phase 3 · Git history
+**Step 1.4**
+Record: This is an explicit bug fix, not a disguised cleanup. v2 only
+removes a firmware-module declaration that advertised a file the driver
+should not request.
 
-| Record: | Finding |
-|---|---|
-| 3.1 Blame | `dedf56d775c0b` introduced `arr1`, `cast_kern(arr)`, and
-the indexed store together. It first appeared in the v6.11 release cycle
-and is an ancestor of this checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
-blamed commit directly shows that it extended the existing arena hash-
-table test for verifier `add_const` coverage. |
-| 3.3 File history | The local file has four commits. `8df839ae23b8c`
-created the test, `10ebe835c937a` adjusted LLVM support, `6a8260147745f`
-changed kfunc prototype handling, and `dedf56d775c0b` added the affected
-loop. The candidate was submitted as patch 2 of 9. |
-| 3.4 Author | Alexei Starovoitov is listed as a BPF maintainer,
-authored the original test and the change introducing the cast, and
-authored the related `may_goto` work. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:4950) |
-| 3.5 Dependencies | The deletion needs no other series patch. The
-shared-budget commit `ec274bb4665c2` is outside `HEAD`. Local code still
-keeps the timed-loop count and timestamp in each subprogram’s stack
-frame. [Local loop implementation](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1879) |
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 4 · Mailing list
+**Step 2.1**
+Record: Two files, +2/−3.
+- `drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`: one condition in
+  `gfx_v12_1_init_microcode()`
+- `drivers/gpu/drm/amd/amdgpu/imu_v12_1.c`: delete
+  `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`
+Scope: single-subsystem, surgical.
 
-| Record: | Finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-v2, patch 2/9. The cover letter says patches 1–6 were added in v2, and
-the subject search found only this revision of the candidate. The
-retrieved 18-message thread had zero direct replies to patch 2. No
-objection or stable nomination for this hunk appeared in the thread. [Pa
-tch](https://lore.kernel.org/bpf/20261031215543.682284-3-
-alexei.starovoitov@gmail.com/) · [Cover letter](https://lore.kernel.org/
-bpf/20261031215543.682284-1-alexei.starovoitov@gmail.com/) |
-| 4.2 Recipients | The patch went to `bpf@vger.kernel.org`, with Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
-copied. Andrii and Eduard are listed as BPF selftest maintainers. The
-recipient list establishes delivery. Independent review of this hunk is
-unverified. [Selftest maintainers](/home/sasha/linux-
-cve/MAINTAINERS:5085) |
-| 4.3 Bug report | The commit link leads to the author’s submission and
-measurements. I found no separate user or fuzzer report. The number of
-affected users is unknown. |
-| 4.4 Series | The cover letter groups patches 2–4 as selftest changes
-and identifies patch 7 as the shared-budget implementation. It reports
-x86-64 selftest runs with no new failures, including a KASAN run. The
-wrong `.bss` cast is independently visible in v7.3.6. [Series testing
-and revision history](https://lore.kernel.org/bpf/20261031215543.682284-
-1-alexei.starovoitov@gmail.com/) |
-| 4.5 Stable archive | Two targeted lore searches returned “No results
-found” for the candidate subject and the combination `arena_htab_asm` /
-`cast_kern`. No stable-specific rationale surfaced in those searches. |
+The committed patch (90e6b21e737d) is:
 
-### Phase 5 · Code semantics
+```diff
+        if (adev->gfx.imu.funcs) {
+- if (adev->gfx.imu.funcs->init_microcode) {
++               if (adev->gfx.imu.funcs->init_microcode &&
++                   adev->firmware.load_type != AMDGPU_FW_LOAD_PSP) {
+                        err = adev->gfx.imu.funcs->init_microcode(adev);
+```
 
-| Record: | Finding |
-|---|---|
-| 5.1 Functions | The only edited definition is `arena_htab_llvm()`. The
-assembly wrapper defines `BPF_ARENA_FORCE_ASM`, renames that function
-`arena_htab_asm()`, and includes the same C file. [Assembly
-wrapper](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/arena_htab_asm.c:3) |
-| 5.2 Callers | `serial_test_arena_htab()` dispatches the two subtests.
-Each opens and loads its skeleton and invokes the corresponding BPF
-program through `bpf_prog_test_run_opts()`. [Test
-harness](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:33) |
-| 5.3 Callees | The program allocates and initializes the hash table,
-calls `htab_update_elem()` in both loops, and publishes the table
-pointer for userspace. The faulty byte store follows the first loop’s
-hash update. The verifier recognizes the cast result as `PTR_TO_ARENA`,
-and the x86 BPF exception handler advances past a faulting access.
-[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:16231) · [x86
-exception handler](/home/sasha/linux-
-cve/arch/x86/net/bpf_jit_comp.c:1513) |
-| 5.4 Reachability | The userspace runner issues `BPF_PROG_TEST_RUN`,
-which dispatches to `bpf_prog_test_run_syscall()` for this program type.
-The harness checks keys **0, 4, 8, and 12**. It never reads `arr1` or
-checks the final iteration. [Kernel test runner](/home/sasha/linux-
-cve/net/bpf/test_run.c:1683) · [Key checks](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:22) |
-| 5.5 Similar patterns | A selftest-tree search found only this
-`cast_kern(arr)`. Nearby casts operate on arena allocations or arena
-bucket pointers. Their operands have a different origin. [Arena
-allocator](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/bpf_arena_alloc.h:29) · [Bucket
-selection](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/bpf_arena_htab.h:19) |
+plus removal of the `MODULE_FIRMWARE` line.
 
-### Phase 6 · Local applicability
+**Step 2.2**
+Record:
+- Hunk 1 (normal probe path inside `gfx_v12_1_init_microcode`): before,
+  any non-NULL `init_microcode` hook was called. After, that hook runs
+  only when firmware load type is not PSP. PSP is the default for this
+  ASIC class (`amdgpu_fw_load_type` defaults to -1, and
+  `amdgpu_ucode_get_load_type()` maps that to `AMDGPU_FW_LOAD_PSP`).
+- Hunk 2: the module no longer declares `amdgpu/gc_12_1_0_imu.bin` to
+  userspace/initramfs tooling. `imu_v12_1_init_microcode()` still calls
+  `amdgpu_ucode_request()` for the non-PSP paths (direct and RLC
+  backdoor), which are the paths that actually program IMU RAM from that
+  blob.
 
-| Record: | Finding |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The affected cast is present at line 37. |
-| 6.2 Application | The local file and the candidate’s parent have the
-identical Git blob `81eaa94afeb01`. Both the worktree and index dry-run
-application checks passed. No adjustment is needed. |
-| 6.3 Equivalent fixes | The path history and current source show the
-original cast. The locally compiled assembly object still emits it
-immediately after loading the `arr1` address. |
+**Step 2.3**
+Record: Logic/correctness fix. `imu_v12_1_init_microcode()` requests
+`amdgpu/%s_imu.bin` with `AMDGPU_UCODE_REQUIRED`.
+`amdgpu_ucode_request()` turns a missing file into `-ENODEV`. That error
+is returned from `gfx_v12_1_init_microcode()`, so
+`gfx_v12_1_early_init()` fails. In `amdgpu_device.c`, a non-`-ENOENT`
+early-init error sets `total = false` and the function returns
+`-ENODEV`, which `amdgpu_driver_load_kms()` reports as a fatal GPU init
+error.
 
-### Phase 7 · Subsystem
+On the PSP path, `gfx_v12_1_hw_init()` does not call
+`imu.funcs->load_microcode`. That call exists only for
+`AMDGPU_FW_LOAD_DIRECT` and, via
+`gfx_v12_1_rlc_backdoor_autoload_enable()`, for
+`AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`. Skipping `init_microcode` on PSP
+therefore leaves `adev->gfx.imu_fw` NULL on a path that never
+dereferences it. PSP’s `fw_load_skip_check()` skips ucode slots whose
+`fw` pointer is NULL, so IMU_I/IMU_D are not uploaded from a missing
+file. vBIOS supplies that firmware instead.
 
-| Record: | Finding |
-|---|---|
-| 7.1 Criticality | **IMPORTANT for BPF validation.** The affected file
-is a selftest program. The patch changes no installed kernel execution
-path or public interface. |
-| 7.2 Activity | The latest 20 local BPF selftest commits include arena
-instruction tests, assertion corrections, and test-runner fixes. This
-particular source file’s most recent local change is the 2024 commit
-that introduced the cast. |
+**Step 2.4**
+Record: Obviously correct and minimal. Direct and backdoor loading still
+request and program the blob. The PSP path, which is what fails in the
+log, stops treating a vBIOS-resident image as a required linux-firmware
+file. Regression risk is low: no new lock, no API change, and the error
+path that currently kills init is the path being bypassed.
 
-### Phase 8 · Impact and risk
+## PHASE 3: GIT HISTORY
 
-| Record: | Finding |
-|---|---|
-| 8.1 Population | Developers, CI systems, and stable-tree testers
-running the assembly arena hash-table subtest on an arena-capable
-kernel. |
-| 8.2 Trigger | Running that subtest reaches the affected store during
-its normal insertion loop. Loading this program and creating its arena
-require BPF-capable credentials or delegated authority. The trigger
-requires no race. [Program-load check](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) · [Arena-map check](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:1523) |
-| 8.3 Severity | **MEDIUM for test correctness.** The test can report
-success despite skipped stores. The author observed substantial fault-
-handling overhead. A production crash, data loss, or security impact
-from this candidate was not demonstrated. |
-| 8.4 Trade-off | The benefit is restoring the intended memory operation
-in a test shipped with this tree. The cost is one executable-line
-deletion, with no native LLVM instruction change. That favors
-backporting even without assuming a particular runtime or fault count. |
+**Step 3.1**
+Record: `git blame` on `gfx_v12_1.c` lines 567–580 and `imu_v12_1.c`
+lines 35–55 attributes the request to `a0f8297068cf5` (“drm/amdgpu: add
+imu support for gc 12_1”, Likun Gao, committed 2025-12-08). The
+surrounding gfx microcode init came from `ad5f1ee0a9b03` (“drm/amdgpu:
+Add initial support for gfx v12_1”, same day). Both are ancestors of
+HEAD.
 
-### Phase 9 · Synthesis
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit is `a0f8297068cf5`, and
+`git merge-base --is-ancestor` confirms it is in this tree. The fix
+itself, `90e6b21e737d9c00b5df97e1a75aa53694276aea` (Horatio Zhang,
+2026-08-31, committed by Alex Deucher 2026-09-02), is not an ancestor of
+HEAD.
 
-| Record: | Finding |
-|---|---|
-| 9.1 Evidence | **For:** confirmed local address-space error,
-incomplete assertions, author-tested correction, clean application, and
-direct bytecode confirmation. **Against:** impact is confined to test
-runs, and the series’ shared 250 ms deadline is absent here.
-**Unresolved:** exact fault count and timing on a running v7.3.6 kernel.
-|
-| 9.2 Stable rules | **1 PASS** — correctness follows from the compiled
-code, with upstream runtime testing reported. **2 PASS** — a shipped
-test performs the wrong store. **3 PASS** — silent loss of intended test
-coverage is a concrete correctness issue, medium severity. **4 PASS** —
-one file, two deleted lines. **5 PASS** — no feature or API addition.
-**6 PASS** — clean application to the exact local source. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | No device ID, hardware quirk, DT, build, or
-documentation exception applies. The technical basis is the existing
-selftest bug. |
-| 9.4 Decision | Backport the candidate as a standalone change to
-v7.3.6. |
+**Step 3.3**
+Record: Recent history of these files is other GC 12.1 work
+(clockgating, IP dump, partition switch). None of it changes the
+unconditional IMU request. Standalone patch, not “patch X/Y”.
 
-### Verification
+**Step 3.4**
+Record: Horatio Zhang has other amdgpu fixes in this tree (RAS poison
+IRQs, a NULL deref in VRAM recovery). This IMU change was reviewed by
+Hawking Zhang and Lijo Lazar and committed by Alex Deucher.
 
-- **Phase 1.** Located the candidate through path-limited history and
-  read its full Git message and trailers. The timings and fault count
-  above are attributed to the author.
-- **Phase 2.** Checked `git show --numstat` and the full hunk. Compiled
-  both variants before and after with Clang 22 using checkout headers
-  and host BTF. `llvm-objdump` showed `arr1` in `.bss` for forced
-  assembly and `.addr_space.1` for native LLVM. Compared native
-  `syscall` section bytes, disassembly, and relocations. They matched.
-- **Phase 3.** Ran targeted blame, inspected the introducing diff,
-  searched file and author history, and checked ancestry.
-  `dedf56d775c0b` is outside v6.10, present by v6.11-rc1, and in `HEAD`.
-  `ec274bb4665c2` is outside `HEAD`. Read the local timer implementation
-  and maintainer entries.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the saved thread, cover letter, recipients, and replies. Direct web
-  fetches failed, and one revision lookup returned HTTP 503. Lore’s
-  mailbox search succeeded for the candidate and returned explicit no-
-  result responses for both stable queries.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for both
-  function names, the cast, and sibling uses. Traced the harness, libbpf
-  syscall wrapper, kernel dispatch, allocation helpers, verifier, and
-  x86 exception handling.
-- **Phase 6.** Verified the version with `git describe HEAD` and the
-  Makefile. Compared the local and parent blob IDs, searched for
-  equivalent fixes, and ran `git apply --check` and `git apply --check
-  --index`. Both passed.
-- **Phase 7.** Read the local BPF maintainer entries and inspected the
-  last 20 path-limited selftest commits.
-- **Phase 8.** Checked the map and program capability gates, the loop
-  bounds, and the exact userspace assertions. **Unverified locally:**
-  runtime fault count, elapsed time, and loop completion on v7.3.6. The
-  running host was `7.3.4+deb14-amd64` and the session had no effective
-  capabilities.
-- **Phase 9.** Compared the verified scope, mainline ancestry, upstream
-  testing, and local applicability with the checkout’s stable rules. The
-  decision rests on the incorrect store and the compiled correction.
+**Step 3.5**
+Record: No prerequisite commit. `gfx_v12_1_imu_funcs.init_microcode`,
+`AMDGPU_FW_LOAD_PSP`, and the `MODULE_FIRMWARE` line all exist here. The
+fix stands alone.
+
+## PHASE 4: MAILING LIST
+
+**Step 4.1**
+Record: `b4 dig -c 90e6b21e737d` found the series.
+- v1:
+  https://patch.msgid.link/20260831090909.30544-1-hongkun.zhang@amd.com
+  (2026-08-31)
+- v2 (applied):
+  https://patch.msgid.link/20260831133144.65852-1-hongkun.zhang@amd.com
+  (2026-08-31)
+
+v2 is what landed. The only stated change from v1 is dropping
+`MODULE_FIRMWARE`. Lijo Lazar replied to v2 with `Reviewed-by` and no
+objections. Hawking Zhang’s Reviewed-by was already on the v2
+submission. No NAK. No stable nomination in the thread. The patch was
+included in Alex Deucher’s amd-drm-next-7.4 pull (2026-09-10).
+
+**Step 4.2**
+Record: v2 recipients were amd-gfx, Hawking Zhang, and Shiwu Zhang. Lijo
+Lazar reviewed it on-list. Alex Deucher applied it.
+
+**Step 4.3**
+Record: No separate bugzilla or syzbot report. The commit itself quotes
+the failure from device `0001:01:00.0`: early_init of `gfx_v12_1` failed
+-19, then fatal GPU init. That matches `amdgpu_ucode_request()`
+returning `-ENODEV` and `amdgpu_device.c` / `amdgpu_kms.c`.
+
+**Step 4.4**
+Record: Single-patch series. The other Horatio Zhang commits in the 7.4
+pull (soc rev_id, 255 KFD queues) are unrelated and are not required for
+this fix.
+
+**Step 4.5**
+Record: No stable-list discussion of this fix turned up. That is
+expected; it does not argue against backporting.
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1**
+Record: Modified function: `gfx_v12_1_init_microcode()`. Declaration
+removed: `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`. The callee that
+fails is `imu_v12_1_init_microcode()`.
+
+**Step 5.2**
+Record: `gfx_v12_1_init_microcode()` is called only from
+`gfx_v12_1_early_init()` (`gfx_v12_1.c:3290`). `gfx_v12_1_early_init` is
+the IP block’s `.early_init`, invoked from the IP early-init loop in
+`amdgpu_device.c` during `amdgpu_driver_load_kms()` →
+`amdgpu_device_init()`. That is device probe, every boot.
+`imu_v12_1_init_microcode` is reached through `gfx_v12_1_imu_funcs`,
+installed by `gfx_v12_1_set_imu_funcs()` for non-SR-IOV functions.
+
+**Step 5.3**
+Record: `imu_v12_1_init_microcode()` calls `amdgpu_ucode_request(...,
+AMDGPU_UCODE_REQUIRED, "amdgpu/%s_imu.bin")`. On success and PSP load it
+would also register `AMDGPU_UCODE_ID_IMU_I` and `AMDGPU_UCODE_ID_IMU_D`.
+On failure it logs and returns the error. `imu_v12_1_load_microcode()`
+returns `-EINVAL` if `imu_fw` is NULL, but `gfx_v12_1_hw_init()` calls
+it only for direct load, and the backdoor path calls it only for
+`AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`.
+
+**Step 5.4**
+Record: Probe path: userspace opens the DRM device / the driver binds
+the PCI GPU → `amdgpu_driver_load_kms` → `amdgpu_device_init` →
+`gfx_v12_1_early_init` → `gfx_v12_1_init_microcode` →
+`imu_v12_1_init_microcode` → `request_firmware`. Default `fw_load_type`
+(-1) selects PSP, so every normal GC 12.1 boot hits the failing request.
+An unprivileged user does not invoke it through a syscall; the device
+simply fails to initialize.
+
+**Step 5.5**
+Record: GC 12.0 and GC 11 still request a real `*_imu.bin` and keep
+their `MODULE_FIRMWARE` lines. Those files are part of linux-firmware.
+GC 12.1 is the case where vBIOS owns the image. PSP already has a
+related skip for MP0 15.0.8 (“IMU ucode is part of IFWI”), which skips
+upload of an already-loaded blob; it does not stop the required
+`request_firmware` that fails here.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). Both files exist. The buggy condition is still at
+`gfx_v12_1.c:573-575`, and `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`
+is still at `imu_v12_1.c:35`. IP discovery registers
+`gfx_v12_1_ip_block` for `IP_VERSION(12, 1, 0)`. The bug has been in the
+tree since the December 2025 IMU enablement, which is contained in
+7.3.y.
+
+**Step 6.2**
+Record: Clean apply. The v2 hunk context (`adev->gfx.mec2_fw = NULL`
+plus the `init_microcode` if) matches this tree exactly. Line numbers
+differ (upstream hunk at 582, local code at 574) because of unrelated
+earlier lines, not because the changed code diverged.
+
+**Step 6.3**
+Record: `git log --grep="IMU" -- gfx_v12_1.c imu_v12_1.c` shows only the
+original enablement and a partition-switch commit. No alternate fix is
+present. `git merge-base --is-ancestor 90e6b21e737d HEAD` fails.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1**
+Record: DRM amdgpu. Criticality IMPORTANT: a production GPU driver. The
+failure is limited to GC 12.1 devices, which this tree already binds.
+
+**Step 7.2**
+Record: The GC 12.1 files are actively maintained in this tree
+(clockgating, IP dump, partition switch, golden settings). The IMU
+request itself has been unchanged since it was added.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1**
+Record: Driver-specific and hardware-specific. Users of AMD GPUs whose
+discovery IP is GC 12.1.0. SR-IOV VFs do not install `imu.funcs`, so
+they do not take this path. Bare-metal and PF loads do.
+
+**Step 8.2**
+Record: Trigger is every driver probe when `fw_load_type` is the default
+(-1 → PSP). That is the normal boot path, not an error-injection or
+debug path. Forcing direct (0) or RLC backdoor (3) still requests the
+file, which those paths need.
+
+**Step 8.3**
+Record: Failure mode is fatal GPU initialization: the device does not
+come up (`early_init ... failed -19`, then “Fatal error during GPU
+init”). Severity HIGH for owners of this GPU. It is a failed probe, not
+a kernel panic.
+
+**Step 8.4**
+Record: Benefit is high: supported hardware initializes instead of
+failing at probe. Risk is very low: two files, five lines, no new API,
+PSP path no longer depends on a file vBIOS already provides, and the
+paths that program IMU from a file are unchanged.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1**
+For: real probe failure with a captured log; `-ENODEV` matches
+`amdgpu_ucode_request()`; default load type is PSP; PSP init does not
+use `imu_fw`; introducing commit is in v7.3.6; fix is three lines,
+reviewed by Hawking Zhang and Lijo Lazar, applied by Alex Deucher; v2 is
+the latest revision and applies cleanly.
+
+Against: none that hold. It does not add a driver, an API, or a feature.
+It does not depend on other 7.4 commits.
+
+Unresolved: the full v1 review mail was not saved; the commit message
+and v2 thread already state that v2’s change was dropping
+`MODULE_FIRMWARE`. No stable-list thread was found.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Vendor log, two reviewers,
+   maintainer commit, and the PSP vs direct/backdoor split matches
+   `gfx_v12_1_hw_init()`.
+2. Fixes a real bug that affects users? PASS. GC 12.1 probe fails on the
+   default firmware path.
+3. Important issue? PASS. The GPU does not initialize.
+4. Small and contained? PASS. +2/−3 in two files, one function.
+5. No new features or APIs? PASS. Removes a bad required request and its
+   module firmware tag.
+6. Can apply to this tree? PASS. Context matches v7.3.6.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build, or documentation
+exception. It qualifies as an ordinary bug fix.
+
+**Step 9.4**
+v7.3.6 already contains GC 12.1 IMU support and still requires
+`amdgpu/gc_12_1_0_imu.bin` during early init. On the default PSP load
+path that file is not how this GPU gets IMU firmware, the request
+returns `-ENODEV`, and the driver aborts with a fatal init error.
+Skipping the request only for PSP, and dropping the matching
+`MODULE_FIRMWARE` line, is the fix that landed upstream. Direct and
+backdoor loads still load the blob. The patch is small, reviewed, and
+applies to this tree.
+
+Verification:
+- [Phase 1] Commit message: vBIOS has IMU firmware; log shows
+  `early_init of IP block <gfx_v12_1> failed -19` and `Fatal error
+  during GPU init`; v2 drops `MODULE_FIRMWARE`. Tags: SOB Horatio Zhang,
+  Reviewed-by Hawking Zhang and Lijo Lazar, SOB Alex Deucher.
+- [Phase 2] Upstream patch 90e6b21e737d is +2/−3. Condition added in
+  `gfx_v12_1_init_microcode`;
+  `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")` removed.
+- [Phase 2] `amdgpu_ucode_request()` returns `-ENODEV` when
+  `request_firmware` fails for `AMDGPU_UCODE_REQUIRED`
+  (`amdgpu_ucode.c`).
+- [Phase 2] `gfx_v12_1_hw_init()` calls `load_microcode` only for
+  `AMDGPU_FW_LOAD_DIRECT` and, through backdoor autoload,
+  `AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`. PSP waits for RLC autoload and
+  does not call it.
+- [Phase 2] `fw_load_skip_check()` returns true when `!ucode->fw`.
+- [Phase 3] `git blame`: request introduced by `a0f8297068cf5`
+  (2025-12-08). `git merge-base --is-ancestor a0f8297068cf5 HEAD`
+  succeeded. Same check for `90e6b21e737d` failed.
+- [Phase 3] `git log --grep=IMU` on the two files: no later fix of this
+  request.
+- [Phase 4] `b4 dig -c 90e6b21e737d`: v1 and v2 on 2026-08-31; applied
+  version is v2. `b4 dig -w`: amd-gfx, Hawking Zhang, Shiwu Zhang. Saved
+  thread: Lijo Lazar replied `Reviewed-by` with no objections. Included
+  in the 2026-09-10 drm-next-7.4 pull.
+- [Phase 5] Only caller of `gfx_v12_1_init_microcode` is
+  `gfx_v12_1_early_init`. That is the IP `.early_init` used from
+  `amdgpu_device.c` during driver load. `gfx_v12_1_set_imu_funcs()`
+  installs the hooks when not an SR-IOV VF.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Local lines
+  `gfx_v12_1.c:571-577` and `imu_v12_1.c:35` match the v2 hunk.
+  Discovery adds `gfx_v12_1_ip_block` for `IP_VERSION(12, 1, 0)`.
+- [Phase 6] `amdgpu_fw_load_type` default is -1;
+  `amdgpu_ucode_get_load_type()` default branch returns
+  `AMDGPU_FW_LOAD_PSP` for that value.
+- [Phase 8] `amdgpu_device.c` returns `-ENODEV` when early_init fails;
+  `amdgpu_kms.c` prints “Fatal error during GPU init”.
+- UNVERIFIED: full text of the v1 review comments. v2’s stated delta
+  (drop `MODULE_FIRMWARE`) is in the commit and the saved v2 mail.
 
 **YES**
 
- tools/testing/selftests/bpf/progs/arena_htab.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 3 ++-
+ drivers/gpu/drm/amd/amdgpu/imu_v12_1.c | 2 --
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
-index 81eaa94afeb01..80cc14bb1c0f9 100644
---- a/tools/testing/selftests/bpf/progs/arena_htab.c
-+++ b/tools/testing/selftests/bpf/progs/arena_htab.c
-@@ -34,8 +34,6 @@ int arena_htab_llvm(void *ctx)
- 	cast_kern(htab);
- 	htab_init(htab);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index d7ce1f6a73cd4..d10933d4de566 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -574,7 +574,8 @@ static int gfx_v12_1_init_microcode(struct amdgpu_device *adev)
+ 	adev->gfx.mec2_fw = NULL;
  
--	cast_kern(arr);
+ 	if (adev->gfx.imu.funcs) {
+-		if (adev->gfx.imu.funcs->init_microcode) {
++		if (adev->gfx.imu.funcs->init_microcode &&
++		    adev->firmware.load_type != AMDGPU_FW_LOAD_PSP) {
+ 			err = adev->gfx.imu.funcs->init_microcode(adev);
+ 			if (err)
+ 				dev_err(adev->dev, "Failed to load imu firmware!\n");
+diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c b/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
+index fe20cf2b94545..71765c6d2852c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
+@@ -32,8 +32,6 @@
+ #include "gc/gc_12_1_0_sh_mask.h"
+ #include "mmhub/mmhub_4_2_0_offset.h"
+ 
+-MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin");
 -
- 	/* first run. No old elems in the table */
- 	for (i = zero; i < 100000 && can_loop; i++) {
- 		htab_update_elem(htab, i, i);
+ #define TRANSFER_RAM_MASK	0x001c0000
+ 
+ static int imu_v12_1_init_microcode(struct amdgpu_device *adev)
 -- 
 2.53.0
 
