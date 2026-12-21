@@ -1,77 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859310;
-	b=Qe59RnlMPjDGR7woDllK9i5+kkHsKPDFZn61PFXqMBrSyMUQd1FeQPuvvFhMSJtUm6Mn
-	 MYsjUQsUB+6V6f7jPfoQlGb62kyt+ko9tLeQ+I39vqg5cl6RSQOn1tIZnmLDjjb1PSIk3
-	 Eeu5wNzRfAtUfo397wn4dcU8NdjKYhdkjWBg7YJbfc+bEtfBov1G0j54esfEv2RScc0hn
-	 QzbdBlYwz1plYfOsDpH8aS6AHjP60xXxv/dUq9FeorWjMgQiceaFDzAp01iMWKaEOrAew
-	 7T3SD9Yfo0ir799l6FS3X3MYO/e5+9NnhiQn3M4O4kFHtSwVEcOHtXC6VQFnPp0cJOg==
+	t=1797859339;
+	b=LgK63oT3Q91VtN6Ga+0w+IQhycnjzabGmA1cVYLZAG+dDjDTIfCAMtu4yabCN3s64buP
+	 SUvSoSjC5EmLEqvBOJRi1lSkpHGx/s7PNjpJFUwhu7HNOpBL37Prp371crRGwT4HU4bfa
+	 AzAqU5vqeTsQyPxXfVzXzDmmmb4cFTfxvE9rYORR+TIL1cBF+TLM2Sh38EwvvvppmQxfF
+	 nirPvGiYNigcy+lBg1naMfGGARhAM/HoTQQYiZmTOHkPRSFL4he2xn5ZYUKnvPSK5aWX8
+	 l6Vj3Qyaxeaggw969nwFna3hxxZah7tTMpWVE7CwpAhCGTMcDJCpoT9fYeMa5C6nhNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859310;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=B9N+PuhkmdFmYbB1GglxUaPBq5q3u/za7kMHJsUzt1Q=;
-	b=ou/++tGkmkTiw/zesQPkPvl0r92ur+fCTdu8Wz6qVNwbnts3LZBYNECClSu47eik5fR6
-	 Y3Cd6XUzMVdzFG+RKYAbtU9t1ZW/2w4atULxn8vIs+cehebe5x/M6KsUZmiy6Ny0pyoV9
-	 OKyqBfuvPBL/haFgH6gqT5WetfMi8oduxuLPl+zzY59RWxX/Mi2Hqr1R4m0Ee2ALqh6Wr
-	 GrYCsVbb1p4DfyU52wvRrYcytQwmgUrORHLp6FIoEJvMYF4EbScr7YwfVajAd0PNDK8CH
-	 Yc9xf2alsUdshPJvF8vTw6CS0tZNkgiGIFCgViifdJfoHZR4HNmBblmFZQuXnydETJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=CgfD9xQ4dZW8Z9pqw6QdFl/EUW+22lbWFx5EnTfV6Fc=;
+	b=ldK8mqDZ0qVb5HiwlqvG0z1lKcnKTWh1vUUz21V+ReYNySoWt8T3CzejoDZ1dP9nlYh/
+	 mhB2xW7iDZopmTdgrHdXdUs9y9HPyfaeX3zyF8ZEKfyhhi0ptPc/gEIGWONZZR1Id5rS2
+	 zeksi2c85fS2xLEJwadBdSlWq6sdkreOztYRL2CBh0jdHe347NEc0vJ7oQ1njKjb/2vhk
+	 6QibSF70jlgBsx7uqTat0UhOs8EtDe378V00Tgu73S9rcV7KBrscW2Y2zHjCSB2SQGlht
+	 ACFH5kGNJdIt+tBL3+zXBU9eZDB2M859lplyCczYkoneMObkFm8JhfHKBs59DIzwHtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="DT2hlSI/";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=z2dt49vS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=0jxVFnWb;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C2C606A333;
-	Mon, 21 Dec 2026 13:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C2C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDEA606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:22:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDEA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DT2hlSI/;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=z2dt49vS
-Date: Mon, 21 Dec 2026 14:21:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797859306;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B9N+PuhkmdFmYbB1GglxUaPBq5q3u/za7kMHJsUzt1Q=;
-	b=DT2hlSI/MyrahSJAYHOORjZtrOnqH9MKgKotOnw8G0BiC3uVGWn334Jn9562hZ3b4+b6SF
-	ul/Dq8SVV1iOZsCwK2d9YBricWd4fI6tNdN/64zpIPn7NFFmyRRPQ+E3/y8l8u+0+rGyjE
-	+jYBsqDmbrjeHjb5oUx+JmHxbalpb/SUZCSQ1bPoqqUJKZzOJDYZ+W+5Oy0wKFdWJY95Lk
-	QcY0+V9F2TBUNreRBDeEcqcdK6VEah0Fh05iaIzE2Psbnk78L2aiYQpmndUSKsJdOognR4
-	OfukoeDw399wKYtZuI+B5fRAvJFX/5IcbHYGhQ0VzSdXF9yDMR7K3UFqpJ1yug==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797859306;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B9N+PuhkmdFmYbB1GglxUaPBq5q3u/za7kMHJsUzt1Q=;
-	b=z2dt49vSGmojJQH1D1AD3Mu4kGj8O3Yw74gsg2euzjwV+lsA4LQh3bZ6FqWz7q2lkLuG/j
-	CGWJqxWf7hvE1ACQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-Message-ID: <20261221132144.SvCD0Gyu@linutronix.de>
-References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
- <20261221104157.h6xlZXrT@linutronix.de>
- <aykVh8J11xxxQ1zX@analog.com>
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=0jxVFnWb
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso14465875e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:22:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797859338; x=1798464138; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CgfD9xQ4dZW8Z9pqw6QdFl/EUW+22lbWFx5EnTfV6Fc=;
+        b=0jxVFnWbL3FGvnroEYOJ97u/dpRp8KIUpKTTowHbUr49o+Og6WnoQhXLkw7N1whZtb
+         i0srhLSotblLtMh1jkablx9MOKyzyS0qVaZhUi79LuHXSKjEOACWs1BSIO8hCbo5CLBc
+         fDz0IJHGvYciPIK7IuVrOLFooCZoKG+E/8F5F1sZMnYYu6MdSL7U/mq/JbJFX4TO8ULE
+         mB9KHbKAHd9t9QNUwpceSJJ/frBCQ1+7k4Vbb1jjRrYONoAquXvVqlDq/Dxt/uMzavNu
+         ZcXhMTU++I0VUyLt+44QJ3Iltakb8OmdOPJ1hWhz40RsImW5W5eb1NGMpU0gjQSFh3zA
+         9wrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797859338; x=1798464138;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=CgfD9xQ4dZW8Z9pqw6QdFl/EUW+22lbWFx5EnTfV6Fc=;
+        b=rT+d0mUkEliFRjSMBwnP645krpzKwl8TMeKWsMkNWP0sxHSOBQq7TIRZat4QxZsdZ0
+         h0asvOIR+AgJ/MWuBC/UmagB/S55m69iB6uA3cbwcyUsIe0BdQ0U3eiPt6wEYZnQs+cc
+         sjQOo93LokMfrzKJpKc+SyxjU9R19vpQFFBs5fy/Vxg7kWgwza20jjjiiS0KXohp+B2M
+         rIugtaC9AYqtSBaVfP6OzDDqobD+rR4I/FSH9OPK0QkLCP8Ku+zlS+YkBzDqb4uXYX1B
+         r9yLbU+Aj4YlNCKdsyow/wWo5Huo9UaCgfeMdTBNZgCWtEOE5lzPKL1Wkcs8Wceg0Y1J
+         E8Hw==
+X-Forwarded-Encrypted: i=1; AL+hErFdfljdEPcPw43dWtgFZQDJtioVJ88TUDSP5hr8iQvjUnxGQZEswxI+LKRJ+tShUdTT52YS65FBIm1vePY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCjbqM0jiC8hM6MlJBt3SYVjmbM8KpD3/4xjO5Y42nNzf7cvQB
+	CKosUV2SmjPAYqjhmbs4uSkooXwcfX8KyijTn6snz8k+qFmGIAuGUXfLJuU/5waCmYk=
+X-Gm-Gg: AZFdTZdKUoKTfNH++O8h4ilp5MA5XHOwXYpkXREWu3U7RfrFcDScm+GYDzLGWlweUTd
+	Z2RKYHdioLJiy9kD/OXPyd3jSPTyq7iTye3MVRnd2RlmpgTFmgXdpBu8O4wIkcfKCyK6UoZTw1U
+	xegPNVQO057EWkie15plQnXVNlT/EVlmdctiLBH7oOsi1tI1EcDEBZ5v0Lz9+p1n9zJGfYalTE1
+	QmAiK+yHgCFJNQjq/17drLspnYauu6C8YAUUn6INuktXTZKJnwp5safgMZsGN4hDuZAocuwmJgq
+	nYwHv8EX6ucEXlnwwAf29yB+oSJzf0kcxEaupOy1aecU/OEYCdwrpoAm3AEy4hnjsceZZDRKKAK
+	yZPf0O4asPbZVfPCNjb0tgDC9pWKdaQHOyrJxdzs3eQ/TN11M+zysfeDM2ZQFud4kvWQE7thyOz
+	sWFco2+cl1wQ5nLVER0hU5Ww50wLwO0OimAkPpvMGhx2U2xDhM4oS5QijfXygv5obL/u6tkRRFb
+	nOU20BahrL0JxFrplZGKz3EJPJnqwHqmyG93PklDuWayhp35vzPoosa4WvwRYJOigS1xyo6A9Ja
+	0OmxZKqpMF3DUtY3xqEDtDC4T55ea5aqHXJ+Mlz0ma52tkmd/1XU4rD0m+zNiZ4SLPOt/wMviBd
+	sv1GWojLp4ep59mSKyX5KvKhNmazwAV2cGVrpdg1ULesq5rQ9QJw=
+X-Received: by 2002:a05:600c:8716:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bdb28d173fmr108041195e9.31.1797859337727;
+        Mon, 21 Dec 2026 05:22:17 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm159086375e9.7.2026.12.21.05.22.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:22:17 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Mon, 21 Dec 2026 17:22:06 +0400
+Subject: [PATCH] drm/edid: Add a quirk for sinks with SCDC but no
+ SCDC_Present
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,65 +93,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <aykVh8J11xxxQ1zX@analog.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-edid-acer-v277u-scdc-v1-1-63b6c2a0ac48@flipper.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm1iG5DgVYyLodPRskAzFUJCu
+ DuDLN/i/xVcs6nDvVoh62xun7GALhXIO4wvRYvFwFe+ETOhRosYRDPO3LYTukTBlJq6awIrUQ0
+ l/WZNtvy3j+dpn/pB5Xe8YNt2/MzMPHgAAAA=
+X-Change-ID: 20261221-edid-acer-v277u-scdc-ff5495a2e114
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2551; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=2K+CGCJlEbeAgcVy9AtkTzlPXiVaNYxc39beUj43idU=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRrarC771MTYNF7xXe04Pbyewo7gxvVgnTNy5tWJ7qaM
+ 7DklMZ3TGRhEONisBRTZJn7bYntVCO+Wbs8PL7CzGFlAhkiLdLAAAQsDHy5iXmlRjpGeqbahnqG
+ RjrGOkYMXJwCMNXXmRj+ad3ObAxoFnt5yNbnTRkDZ+vLMzNFM0tP5ewUPD6vldf6ACPDHrbvDGf
+ CL2ZcaDjHbL3I0ZBtis+lNMvioC4HqZDg2y6MAA==
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-On 2026-12-21 13:16:17 [+0100], Alvin =C5=A0ipraga wrote:
-> On Mon, Dec 21, 2026 at 11:41:57AM +0100, Sebastian Andrzej Siewior wrote:
-> > On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
-> > > With a synthetic reproducer in QEMU, lockdep rightly complains with:
-> > >=20
-> > >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
-> > >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
-> > >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_at=
-omic+0x35/0xb0
-> > >   ...
-> > >   locks held by pwm-dl/0/64: 1, on CPU#0:
-> > >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_app=
-ly_might_sleep+0x46/0xb0
-> >=20
-> > So the intention is to have an atomic user without any sleeping locks.
-> > Why is there non_block_start()? It has been clearly demonstrated that
-> > lockdep would catch any of those.
->=20
-> Ah, indeed there is, but it's only toggled with CONFIG_PWM_DEBUG:
->=20
-> int pwm_apply_might_sleep(struct pwm_device *pwm, const struct pwm_state =
-*state)
-> {
-> 	...
->=20
-> 	if (IS_ENABLED(CONFIG_PWM_DEBUG) && chip->atomic) {
-> 		/*
-> 		 * Catch any drivers that have been marked as atomic but
-> 		 * that will sleep anyway.
-> 		 */
-> 		non_block_start();
-> 		err =3D __pwm_apply(pwm, state);
-> 		non_block_end();
-> 	} else {
-> 		err =3D __pwm_apply(pwm, state);
-> 	}
->=20
-> 	return err;
-> }
->=20
-> And this patch is about the _might_sleep() path not disabling IRQs at
-> the PWM core level, and getting preempted by the _atomic() path. The
-> non_block start/end section is for the PWM drivers' ops, which AFAICT
-> are well behaved and don't block. Or have I misunderstood your comment?
+The Acer V277U claims a Max_TMDS_Character_Rate of 600MHz in its HDMI
+Forum VSDB but leaves SCDC_Present clear, which bars the source from
+scrambling and caps the link at 340MHz. Its preferred 2560x1440@75Hz
+mode then fits only at 8 bpc.
 
-Yes. This patch looks fine.
-I question the purpose of non_block_start().
+The monitor does implement SCDC. With SCDC_Present set through an EDID
+override, 2560x1440@75Hz came up at 10 bpc (371MHz), scrambled at a
+1/40 clock ratio, with the sink reporting the scrambled stream detected,
+all three channels locked, no character errors, and a stable picture.
 
-non_block_start()/end() is probably to catch drivers which use a
-mutex_lock() (or something similar) while having chip->atomic set. This
-will only work if that lock is contended forcing a schedule.  lockdep on
-the other needs only to observe the lock chain in hardirq and will yell.
+Add a quirk that treats SCDC as present, and apply it to the V277U.
 
-> Kind regards,
-> Alvin
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+This is a companion to the HDMI state helper fix that rejects rates above
+340MHz on sinks without SCDC [1]. With that fix, the Acer V277U runs its
+preferred 2560x1440@75Hz mode at 8 bpc. This quirk lets it run that mode at
+10 bpc. The two patches are independent of each other.
 
-Sebastian
+Tested on a Rockchip RK3576 (dw-hdmi-qp) board.
+
+[1] https://lore.kernel.org/all/20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net/
+---
+ drivers/gpu/drm/drm_edid.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index cb1e9e522d28..d06a7b01feda 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -97,6 +97,8 @@ enum drm_edid_internal_quirk {
+ 	EDID_QUIRK_NON_DESKTOP,
+ 	/* Cap the DSC target bitrate to 15bpp */
+ 	EDID_QUIRK_CAP_DSC_15BPP,
++	/* SCDC works, though the HDMI Forum VSDB leaves SCDC_Present clear */
++	EDID_QUIRK_FORCE_SCDC,
+ };
+ 
+ #define MICROSOFT_IEEE_OUI	0xca125c
+@@ -184,6 +186,8 @@ static const struct edid_quirk {
+ } edid_quirk_list[] = {
+ 	/* Acer AL1706 */
+ 	EDID_QUIRK('A', 'C', 'R', 44358, BIT(EDID_QUIRK_PREFER_LARGE_60)),
++	/* Acer V277U */
++	EDID_QUIRK('A', 'C', 'R', 0x0669, BIT(EDID_QUIRK_FORCE_SCDC)),
+ 	/* Acer F51 */
+ 	EDID_QUIRK('A', 'P', 'I', 0x7602, BIT(EDID_QUIRK_PREFER_LARGE_60)),
+ 
+@@ -6334,7 +6338,8 @@ static void drm_parse_hdmi_forum_scds(struct drm_connector *connector,
+ 
+ 	info->has_hdmi_infoframe = true;
+ 
+-	if (hf_scds[6] & 0x80) {
++	if ((hf_scds[6] & 0x80) ||
++	    drm_edid_has_internal_quirk(connector, EDID_QUIRK_FORCE_SCDC)) {
+ 		hdmi->scdc.supported = true;
+ 		if (hf_scds[6] & 0x40)
+ 			hdmi->scdc.read_request = true;
+
+---
+base-commit: 69c77d089100a3016a24a3c58e3ec6accc5f5ba1
+change-id: 20261221-edid-acer-v277u-scdc-ff5495a2e114
+
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
+
