@@ -1,100 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880591;
-	b=s93Xp2J5PkTHr9rnHqy9at9wlTNKr9PleEWQXMNNfoR7Motuykw06P1AaAoxJwcEUbG1
-	 MR0j1oJslQ9AMdrN/znz0ULHfQ/rUFdbeIteOabLOXhvJ289qhDVhLWN44OBT9yKIcPYP
-	 n2F3+GZQXZ3noam2ezeBQO0ARdm3ObV8pSuEb7rBBoBnCAfT6jzqsx9fchnqtXPoZQeBp
-	 XYJAynO2N/HN+scey4obV1+87wNwPBKXWdpAo7DI2MxpZqhRIX8eXrdUAU6YA70Zc0lpH
-	 B7Vnx2Xi4MeCJzKbfi2vfkFHBbUmN6YgsKpnzNDCvnzYDXYbOyX6WaH5this/ShXaow==
+	t=1797880772;
+	b=v4MwrI71k6NQZ26oSG9/CZWE1HqCbLaxTIUDvops7sfT02ECbt1q2HCfVzMU7+PDQjnX
+	 k+g31HUSdecXrYBwavBnCBiCHVu0soFRoZVsiMM4/OWmaTTVNO6bzZlPZuQU/qrrTJ3HB
+	 lcAYkhTpg2jESiQpvDpxCAZrd307BnpwZPA1ytFQD2tVP2ktkEMNnwXJr46es7/EHNv1L
+	 Q35M9rKgU9lEXni93kwEAFByfPmQn1kt4K4JVLyJ55Ub9iPuRZbnag6vJhYivlSZEMrOZ
+	 GXnrL3M9trLLwrLdBY2mUmN4jT8lVKWo/Q17WPRB8gz/O/ROPIC0bhFuVwanjTX4caw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880591;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U/cggyZxbvpWpiNQutpnCX7/jpeVGKoVy9Mp3XH8PVc=;
-	b=GtHjNihueXqtDFEFXpWQJnQXxkcQqs1TtHHGdA7brzWRRBnrIl8TzdFiNglMoh/81PR/
-	 exEUp/14fqirgDi4f9lAMwzqogMaI6hon/5imiuRGOV17g2a5fw38vnGoHIHSgN55A+/k
-	 jogdbF5furo+g1HwjWmUkFAeqUFPvygCeu1SpqQ8EM+lBEZmheyxS6QZoCfYsw1IfRR2c
-	 OyIDS4TphOUsU4Gwyb/E+kWkBkCTORLn6nvZvLD/g9kDp4jHjzOQB2LlWlz+51gjDBDLn
-	 iVEJZmQ42rqeKuAO9HFmD7lz0dXWOvbbZJuRM0z/uHTKsneBJ6idQK6p5qv/6/tnMMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880772;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+	b=4p1FEE2P7CnqnPHnE8KXd2029WTPnW0ZHkgVXmnfDkTnupWiFaiCgHoAVTIOvQ76rBOo
+	 XLgmvkkdIcXCqKLkskmAjYMANjh5WuOTvFny47JaKZYBCP95W1BFUenewJhUjtNq5Uzds
+	 +bXA+IyCAUNiaG8PPBR8yGL3ux1GNkK+HsCnF4R5X2zuV2WWvnkezIZwqLGUZWfYIIhe1
+	 2XqFIgw+lZPpkSTFWue0dy2sdmhNe9uRv8aaXvKybYTjy1A02ZZSqF62sbn0Hf2O4YRhQ
+	 1tH9XAw2OF7bJDV75quJ+UIr5jTuKMEbewABTXUkP8gXY0AMxsFvvZqbncyDHA0COHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=saCL2Pzj;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f333r1jT;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WL5zOKUV;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCEE606A66E
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCEE606A66E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A28606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96A28606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=saCL2Pzj
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id AEB043F805
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:16:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797880588;
-	bh=U/cggyZxbvpWpiNQutpnCX7/jpeVGKoVy9Mp3XH8PVc=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type;
-	b=saCL2PzjNJOV00VayXwMcArRVfoDCHmd/Af3TaSQJPv6Kow/Jb7OSFE+jBORjikwX
-	 Mg/PDf8vaU8sosKHPq2Jf5UeqfpBfNnwud1dQ28j3FA3awExrOwU/a+9A0f+rMfHVK
-	 5IbiZTjAkMMAXUSgn2VfEP02EoQrca8V4zMu2LCKSVSUjE3YzFSXzDDee1AV8jKJxS
-	 rMxJwmLfnDbhG6l2T/lkrXN3ucE8GPq18mMnSMgcN3mvDdlLYYYfyxLAZA4jG4H9gl
-	 p8Ywr7YeKDtT9IDj259DXQmlGbJHR9cqujsJheSDWtF/P/i9IhFZPZ3KVFYjRwDiN4
-	 193ybnOgAXXLARxCCGIiLK2LYQn6131wBDiJf0u1zK6nIZ9AdLDcBvcaEQQAMYot1C
-	 /2WMOEiZHhttwlsX90YaNfLdtLq7VV5strrCZ4sqivxtcwpYYqITAnFIVU6mS/ywGW
-	 pbMG9kdp0YvOSmObp5aMuHKze1AJIaiGfF4YILKxwWerv0MfsEoS44qvMQsUQvLAG9
-	 ar4cQ4op4CosJsQqR/NW/0sKBXLOxQ54B6QoaWHODZnfRLwUqLl+/yaOG1Wilys8dq
-	 Wacl6YRLGkG/42XI26Ek+kkfzFUn3aDbxz9C3Exhy+/QjJb3P2jPQeX2G96QTeoFvW
-	 0x8qhkezO2QnHJDm/t2+yGFo=
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4beee84c431so280305f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:16:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797880588; x=1798485388;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f333r1jT;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WL5zOKUV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797880770;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+	b=f333r1jTLaZR3nspHrEI91mbB3RRljg2/UlTaPUVAU0doGUPT9mfxRk2vJIm8C6NKcdMfU
+	y1nUoivwJ+W2lIL+NIijVo7hhoJR0TvUTTLxeB2kTXSKfPJEN3fweAWDiP6QDAkzmeoANv
+	K08HT/SzlF3t6axlhVIR5AiKQOAa+tk=
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-611-uu_8gbkQN6aK3AvzwMd-OA-1; Mon, 21 Dec 2026 19:19:28 +0000
+X-MC-Unique: uu_8gbkQN6aK3AvzwMd-OA-1
+X-Mimecast-MFC-AGG-ID: uu_8gbkQN6aK3AvzwMd-OA_1797880768
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94c91069873so956378785a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:19:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797880768; x=1798485568; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U/cggyZxbvpWpiNQutpnCX7/jpeVGKoVy9Mp3XH8PVc=;
-        b=bsxzlI4J/Js3D2vz7EShsFa+auJ2C2dDZ167bJodH5SeiNA+uunqRRvWJ+bxONd0jk
-         Gqe4sD5CUO2xdH3B/3KLpAJJHHJhBof/etw198Km5APBqJ+dcHRmAqsX9Iu+SEwUjefA
-         f4Gt6ESptwTX1saIwTZU/Ix/1YwsH6+jIQIvD5kKLW7D8hqda2tWQvsIAiPqBOiLdyhT
-         EpwuK3Qm5nuAE9UPa8qs4YT16pdVPh8ehrcsZIlXEHEQdRnou+nP+31xXl3FFUqzBinQ
-         TCFBcGFwBBuWh38pMnOg+70pckA7DRIJnk8q0Xo3oG2H5t1IOmgRrX7JzOa4E8/NPoNW
-         94Fw==
-X-Forwarded-Encrypted: i=1; AL+hErHkzmhuaKl17pR/Kzi3yQqCNphwzQM5ADNXpzYtY6IqmWrluiQam5mlcwKkOo1NDCvdxsrxR8jNJe6JCp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/f8o9qqkgO8RnId8s64n2eLdCLsRa1dpRVs7o5zU0A0zPSxg9
-	NHYaerFxtCv8IrHg2LO/jeR0CpB2b/c32bn4W7zVUySYniev1ebHint7bgKxhpoawFAi/2aniBT
-	BCFi+QiUsVYqCycbSQ0R38RjOfQO9w8wi9Mx2Bu/o+5jSJDxpNjBdFVucqTMULEtM0bSX9fQpfV
-	YYOUM/ZA==
-X-Gm-Gg: AZFdTZdb5m1rUnmoG3gOMl0gachCE3snjEQs9LUSj+rBoi31oz1yHfpcgWote4ZRcHq
-	fBFao7bs41ljrDGeYhZxubzq/5T6ieyDHRtc91Gwh3yezl1ZS/QiwDnb8y4JyS2loxxry6UVqoa
-	0QZZ4OkNW9yNHEhzL5sHpuIgovA1dr6eHdjjWbq5Y6pMSFGzkKqBYGryXTFyhVEyVtfkotVW+E+
-	6flbsZUsT/je9PcGO3qrhzUUOMAua5JsggFu6Km96OSSg8hMj58abSGIMuQP7VBdBj3yvNUrcND
-	btVkuZ417VnW7ThL8qQMGrPl5fjJZ7brd+YVCrrQkvFSBGZcOHfWKEZuB/QFf9/+qLg5qVMX2kc
-	Q7KuNZ3P8bTb2sRHXDJAG87uc3oqhY2RujyNI3Ls01ZDnVsb9CSw9av7YJlVJBePA4jh1XEtAf7
-	mTM4a8SGIrf4Dc+WwnWilPUuj9AAnc4PtidzpHQ4jVnjXBwJyMcovhzUvHooIic9DCZrb06JZZt
-	ajQhHeEXv4b
-X-Received: by 2002:a05:6000:2f83:b0:4ef:ecf4:f6d4 with SMTP id ffacd0b85a97d-4eff799714dmr2013225f8f.7.1797880588120;
-        Mon, 21 Dec 2026 11:16:28 -0800 (PST)
-X-Received: by 2002:a05:6000:2f83:b0:4ef:ecf4:f6d4 with SMTP id ffacd0b85a97d-4eff799714dmr2013183f8f.7.1797880587589;
-        Mon, 21 Dec 2026 11:16:27 -0800 (PST)
-Received: from ?IPV6:2a02:908:1242:30e0:994b:2b8b:ccb5:21e6? ([2a02:908:1242:30e0:994b:2b8b:ccb5:21e6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm8366932f8f.6.2026.12.21.11.16.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 11:16:27 -0800 (PST)
-Message-ID: <14d4ca04-3ecc-41f9-bbf3-93a6331f343f@canonical.com>
-Date: Mon, 21 Dec 2026 20:16:25 +0100
+        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+        b=WL5zOKUVNEM/V3IsyqXR9YBlvm32oXrzICFe1YJxmCK091PTdUL0fnYTnEF+HJ/HCZ
+         cTwatlZOHV4x3dPadpvDFJQ1+qQ9jmyIWvlQvMAzG+rSLAVdsUOsIuGCDqO09ANXXaQi
+         vnPX/FKEk9DNlvedWY7UB9ODuHNEsbjoZdAYPgBiWLpAjbIvahh1z2Lqjrm08JREMPXF
+         LvZG6lQe6Fv/6DkCXjCm3lKsHPvFxyBibvcIkT5kwzHe1eXK1QdKJanjz3MOuJjjUda0
+         s8eFyY6BmoETCFcodF99sA2jqwuMaYflo6T/nm68ozB9tnYjodmUYoW6YKYVqOgKKVG2
+         Ldlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797880768; x=1798485568;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t9kcnjTN2P82/9LffSnHO+YySouivuJnZjAKDyGwOqo=;
+        b=yV2gK/+VYkIgyk5eNTPI+NdbbWpf5pN16COfq41SjuLvzgNgge1TwBpq42xowHaFSl
+         3wszfLOJcTomWCd3vmmOE8W3q76AFBKYISYM2HoFAS3us3N08ZdNqjkYjG0RP/JZZrEk
+         ABK5RXKpbMvL8CY79rfqTM/cnTLKy1SNIEfVf3sQrJZaz2ETchcyxEzUO0D53Bg4T50z
+         8tavnRAncTUUJdbslMJ/T7VCYbl02do5mVtPkLUze8wsREGH9+u8ninuEqcXhdqycF2o
+         9mnbNHjb9eewTu8yNcM7jeOGEnqZtM+D1+1EMPXI27Zy4Cbr6LaqCqbCXjfhIcyElMU4
+         UQwA==
+X-Forwarded-Encrypted: i=1; AL+hErEdbu484CykQpsqhPLBVVsBuJemBjo1aXQzjOZBZX9ni4KhyaEhoO2XbN+kji9MTPw93bShhQ4G4cmCgYU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1sYa1zRVzLb3D/NRrV9RzbqtoWGH09rx9VkRiGBPOz9bACdML
+	S+pGFfYaZxiBh0Rw1QbEpN0NsPFmY8IqPm3GG9EOVgGHM0naNx2jbKMh9BNQ668LKT6f4i/ZMjA
+	Z9nBPaGSs0GiWxZtedMJDwdPmo8JEDAUZfuWi/BUPeNnz1C8wAVi4Ky3bEq7rrpv5rw==
+X-Gm-Gg: AZFdTZdYlQRM5c+Bj4xx0mDYwqq1695puKrOT+roWPEULmTNUN2GJ1YkZkv20Y3DvXU
+	yTFdSJnoZDAvzDoTyiGexCKoJO5etSCkhkw507AW/k1SPqJGZ5D4LVuvjZIP2kUtEZMIUWRoL0m
+	VwXSBEAryMYxHC6ttuLo924MmgnqITru6PqKVWyaMQ1o0eyk4kZXiCfop/BkKUZ39qvoYPWQFdW
+	RcvKT0G0l/mczb7pGnJ+e2bsoK2aa9x+GUvrIGzu82FS3Q17k2T/NbcK1MRJGQ/fP2NQIcYthmd
+	uPjGFS2Ou43SeS5pNumwEpyFogjsgntUzXzfot9g8mNRNQG2VO08CBvp9I/jc9wsxhzjXK84a4n
+	klm2zGpcY4l0HNb0OlXJ1TN1ouRi37U6g1XaW/PUUm0arWqzL41pPGSP/OWOlchpPFklzJw0G0o
+	kooheb5gjSGWQ1
+X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490566485a.11.1797880767733;
+        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
+X-Received: by 2002:a05:620a:440c:b0:94c:b08a:29ec with SMTP id af79cd13be357-951d99afd7emr1490559485a.11.1797880767084;
+        Mon, 21 Dec 2026 11:19:27 -0800 (PST)
+Received: from luyang-thinkpadp1gen7.redhat.corp ([2607:fea8:9625:7700:a169:39fb:dc89:866])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfbf101csm631090785a.32.2026.12.21.11.19.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:19:26 -0800 (PST)
+From: Luke Yang <luyang@redhat.com>
+To: Ryan Roberts <ryan.roberts@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	David Hildenbrand <david@redhat.com>,
+	Dave Chinner <david@fromorbit.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Jirka Hladky <jhladky@redhat.com>,
+	Nico Pache <npache@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [RFC PATCH v4 1/5] mm/readahead: Honour new_order in page_cache_ra_order()
+Date: Mon, 21 Dec 2026 14:19:24 -0500
+Message-ID: <20261221191924.2189682-1-luyang@redhat.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
+References: <fab67b6d-59b5-496b-a25a-5da62f2f41dd@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,267 +133,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] LoongArch: Set NX compat flag in PE/COFF
- efi header
-To: Sasha Levin <sashal@kernel.org>
-Cc: Huacai Chen <chenhuacai@loongson.cn>, chenhuacai@kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, patches@lists.linux.dev,
- Ard Biesheuvel <ardb@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-77-sashal@kernel.org>
-Content-Language: en-US
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-In-Reply-To: <20261221171316.1184659-77-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/21/26 17:49, Sasha Levin wrote:
-> From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-> 
-> [ Upstream commit 21e3af1bc639c4bd2376d155def53fe0e9ea1264 ]
-> 
-> The flag IMAGE_DLLCHARACTERISTICS_NX_COMPAT informs the firmware that
-> the EFI stub binary does not rely on pages that are both executable and
-> writable.
-> 
-> As the Linux kernel neither has RWX sections nor needs RWX pages for
-> relocation we should set the flag.
-> 
-> Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-> Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+On 05/05/2025 14:00, Ryan Roberts wrote:
+> On 05/05/2025 11:09, Anshuman Khandual wrote:
+>> I guess performance wise this will be worse than earlier ?
+>
+> Maybe, maybe not. If higer order always gave better performance then we
+> would always surely use the highest order? Order-0 is a bit easier to
+> allocate than order-2. So if the file actually isn't being accessed
+> sequentially, allocating order-0 for the cold cache case might actually
+> be better over all?
 
-Hello Sasha,
+Testing the pread_t100k and unmap_rt128k libmicro benchmarks reveals a
+regression of 10-37% on x86_64, across five host types. Both tests
+re-access the same region (under 128KB) and never reach a readahead
+marker, so the page cache stays in order-0 folios.
 
-While the Linux as EFI binary conforms to NX compatible there are two 
-places in the 7.4 kernel that do not conform to the NX compatibility:
+pread_t100k, 1 thread, usecs/op (lower is better)
+unmap_rt128k, 1 thread, usecs/op (lower is better)
+good is the parent commit, bad is this commit
 
-* zboot alloc_preferred_address()
-* efi_relocate_kernel() in drivers/firmware/efi/libstub/loongarch-stub.c
+Host                    Subtest       good    bad     delta
+----------------------  ------------  ------  ------  ------
+AMD EPYC3 Milan-X       pread_t100k   1338    1840    +37.5%
+AMD EPYC5 Turin         pread_t100k   1338    1840    +37.5%
+Intel Xeon 8351N        pread_t100k   4025    4765    +18.4%
+Intel Sapphire Rapids   pread_t100k   3587    4206    +17.3%
+AMD EPYC3 Milan-X       unmap_rt128k  5411    6618    +22.3%
+Intel 2S Xeon           unmap_rt128k  9632    10622   +10.3%
 
-Both move the kernel to EFI_LOADER_DATA which with an enforcing firmware 
-will not be executable. This needs to be fixed, probably by calling the 
-EFI memory attribute protocol via efi_remap_image().
+Note that these are microbenchmarks of a very specific situation, so
+they amplify per-op overhead and likely overstate the impact on real
+workloads.
 
-Until then we should not backport this patch.
-
-Best regards
-
-Heinrich
-
-> ---
-> 
-> LLM Generated explanations, may be completely bogus:
-> 
-> I recommend **YES** for 7.3.6. It's a one-line PE/COFF header change
-> that applies cleanly and matches the same change already taken into
-> stable for arm64, RISC-V and zboot. The main caveat: no user has
-> reported a failure on LoongArch.
-> 
-> ## Phase 1: Commit message
-> 
-> - **1.1 Subject:** `LoongArch:` with the verb "Set". It sets the NX-
->    compatible flag in the EFI PE/COFF header.
-> - **1.2 Tags:** only two Signed-off-by lines (Heinrich Schuchardt of
->    Canonical, the author, and Huacai Chen, the LoongArch maintainer).
->    There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or
->    Cc: stable.
-> - **1.3 Body:** `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` tells the firmware
->    or loader that the image never needs memory that is both writable and
->    executable. The kernel has no RWX sections and needs no RWX pages to
->    relocate, so the flag should be set. No crash or reproducer is
->    described. The practical effect comes from the identical RISC-V commit
->    by the same author (d41373a4b9109): "The flag is used by some distro
->    versions of GRUB to decide if the EFI binary may be executed."
-> - **1.4 Hidden bug fix?** Partly. Leaving the flag at 0 under-declares
->    the image, so loaders or firmware that require NX compatibility (for
->    example under Secure Boot policies) can refuse to load it or relax
->    protections. Upstream treated the same omission as a stable-worthy bug
->    on RISC-V (Fixes: + Cc: stable) and on arm64 (Cc: stable).
-> 
-> ## Phase 2: Diff
-> 
-> - **2.1** One file, `arch/loongarch/kernel/efi-header.S`: one line
->    added, one removed. It changes data in the header macro only; no code.
-> - **2.2** Before, the DllCharacteristics field was `0`. After, it is
->    `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` (0x0100). Nothing changes in the
->    kernel at run time; only how the firmware or loader treats the image.
-> - **2.3** Category: firmware compatibility metadata, like a quirk. The
->    real question is whether the claim it makes is true. I checked:
->    - The PE `.text` section, from `.Lefi_header_end` to `__inittext_end`,
->      is marked CODE|READ|EXECUTE. It holds head, text and init/exit text.
->    - The PE `.data` section, from `__initdata_begin` to `_end`, is marked
->      DATA|READ|WRITE.
->    - The stub is built with `--prefix-alloc-sections=.init`. Its globals
->      land in `INIT_DATA_SECTION`/`.init.bss`, which sit in the RW region,
->      and `.got` is also in the RW region.
->    - So no section is RWX.
-> - **2.4** The change is trivially correct as written. The only possible
->    regression is firmware changing its policy because the flag is set;
->    Phase 8 covers that.
-> 
-> ## Phase 3: Git history
-> 
-> - **3.1 Blame:** the `.short 0` line comes from ead384d956345
->    ("efi/loongarch: Add efistub booting support", 2022, the v6.1 cycle).
->    It has never been changed since.
-> - **3.2 Fixes:** there is no Fixes: tag. The logical origin is
->    ead384d956345, which is in this tree.
-> - **3.3 File history:** 7b2afeafaf9c2, 46550e2b878d6 (which renamed the
->    macro to `IMAGE_DLLCHARACTERISTICS_NX_COMPAT`, v6.16 cycle),
->    414cefc798a30 and ead384d956345. The renamed macro exists in this tree
->    (`include/linux/pe.h:150`). The patch is standalone; it is not part of
->    a series.
-> - **3.4 Author:** Heinrich made the RISC-V equivalent and many other
->    RISC-V/EFI commits. The maintainer, Huacai Chen, applied this one.
-> - **3.5 Dependencies:** none beyond the macro, which is present.
-> 
-> ## Phase 4: Mailing list
-> 
-> - **4.1** `b4 dig` found a single version: "[PATCH 1/1] loongarch: efi:
->    Set NX compat flag in PE/COFF header", 2026-09-20,
->    <20260920091237.136637-1-heinrich.schuchardt@canonical.com>. The
->    thread is two messages. The only reply is Huacai's "Applied, thanks."
->    There were no objections and no stable discussion.
-> - **4.2** Huacai's reply was Cc'd to WANG Xuerui, Arnd Bergmann, Jiaxun
->    Yang, Ard Biesheuvel, loongarch@lists.linux.dev and LKML, so the EFI
->    maintainer (Ard) saw it.
-> - **4.3** No bug report is linked.
-> - **4.4** Siblings on other architectures, all upstream:
->    - x86: 24b72bb12e84c (2022)
->    - zboot: c7d9e628b8ff4, "Cc: stable # v6.2+"
->    - arm64: 3c66bb1918c26, Cc: stable
->    - riscv: d41373a4b9109, Cc: stable + Fixes:, acked by Ard
-> - **4.5** A `lei` search for NX_COMPAT + LoongArch found no stable
->    discussion.
-> 
-> ## Phase 5: Code semantics
-> 
-> - **5.1–5.3** The changed field is read by UEFI firmware and PE loaders
->    (GRUB, shim) when they load `vmlinux.efi`. The LoongArch stub then
->    copies the kernel into an `EFI_LOADER_DATA` allocation
->    (`efi_relocate_kernel`) and jumps to it after ExitBootServices
->    (`efi_boot_kernel`).
-> - **5.4** Both LoongArch defconfigs set `CONFIG_EFI_ZBOOT=y`, so the
->    default image is `vmlinuz.efi`. The zboot header
->    (`drivers/firmware/efi/libstub/zboot-header.S:66`) already sets
->    NX_COMPAT, and zboot reaches the same `efi_stub_common` →
->    `handle_kernel_image` → relocate-and-jump path. That path has been
->    booting with the flag declared since 2023. This patch only affects
->    users who boot the uncompressed `vmlinux.efi` (EFI_ZBOOT=n).
-> - **5.5** Every other EFI-stub architecture in this tree already sets
->    the flag: arm64, riscv, x86 and zboot. LoongArch was the only one
->    missing it.
-> 
-> ## Phase 6: This tree
-> 
-> - **6.1** The tree is v7.3.6. The buggy line exists here, unchanged
->    since v6.1.
-> - **6.2** The file blob here (6df56241cb95a) is identical to the
->    upstream parent's blob, and `git apply --check` passes. It applies
->    cleanly.
-> - **6.3** No other fix for this is present.
-> 
-> ## Phase 7: Subsystem
-> 
-> - **7.1** This is LoongArch EFI boot, which is architecture-specific:
->    important for LoongArch users, peripheral overall.
-> - **7.2** The file rarely changes (five commits since 2022).
-> 
-> ## Phase 8: Impact and risk
-> 
-> - **8.1 Who is affected:** LoongArch systems that boot `vmlinux.efi`
->    through UEFI.
-> - **8.2 Trigger:** a loader or firmware policy that requires or honours
->    NX_COMPAT. Without the flag, the image can be refused or loaded with
->    weaker protections. I did not verify which LoongArch distro GRUB or
->    shim builds enforce this.
-> - **8.3 Severity:** if a loader refuses the image, the kernel does not
->    boot (high, but only under that policy). Otherwise the effect is
->    reduced hardening (low/medium).
-> - **8.4 Benefit vs risk:** the benefit is moderate (bootability and
->    consistency with every other architecture). The risk is very low: a
->    one-line metadata change whose claim holds for the section layout, and
->    whose boot path is already exercised by zboot images that set the
->    flag.
-> 
-> ## Phase 9: Synthesis
-> 
-> **For backporting:**
-> - It's one line, applies cleanly and has no dependencies.
-> - The same change was taken as a stable fix on arm64, RISC-V (with
->    Fixes:) and zboot.
-> - The section layout shows no RWX.
-> - The default zboot images have run the same stub path with the flag
->    declared for years.
-> 
-> **Against backporting:**
-> - No reported failure.
-> - No stable tag from the maintainer.
-> - It only affects non-zboot images.
-> 
-> **Stable rules checklist:**
-> 
-> | # | Criterion | Result |
-> |---|---|---|
-> | 1 | Obviously correct | PASS (section flags checked) |
-> | 2 | Fixes a real problem | PASS, weak (wrong capability declaration;
-> enforcement by specific loaders not verified) |
-> | 3 | Important | PASS, borderline (bootability under NX-enforcing
-> loaders) |
-> | 4 | Small | PASS (1 line) |
-> | 5 | No new features | PASS (header metadata; the same class as the
-> stable-tagged siblings) |
-> | 6 | Applies | PASS |
-> 
-> **Exception category:** firmware compatibility workaround, similar to a
-> quirk.
-> 
-> ## Verification
-> 
-> - [Phase 1] Read the upstream commit 21e3af1bc639c (`git describe
->    --contains`: v7.4-rc1); its only tags are two SoBs.
-> - [Phase 2] `efi-header.S:70-96`: `.text` is CODE|READ|EXECUTE and
->    `.data` is DATA|READ|WRITE. `vmlinux.lds.S:44-112` puts
->    `.init.data`/`.init.bss`/`.got` after `__initdata_begin`. Stub section
->    prefixing is at `drivers/firmware/efi/libstub/Makefile:154`.
-> - [Phase 3] `git blame -L54`: the line comes from ead384d956345 (v6.1
->    cycle). The macro is at `include/linux/pe.h:150`.
-> - [Phase 3] `git show` of 3c66bb1918c26 (arm64), c7d9e628b8ff4 (zboot)
->    and d41373a4b9109 (riscv): all carry Cc: stable. 24b72bb12e84c (x86)
->    is in this tree.
-> - [Phase 4] `b4 dig -a`: v1 only. The mbox has two messages; the only
->    reply is Huacai's "Applied, thanks."
-> - [Phase 4] `lei` search: no stable-list discussion found.
-> - [Phase 5] `loongarch-stub.c:39-123` and `loongarch.c:60-104`:
->    relocation into `EFI_LOADER_DATA`, then a jump after ExitBootServices.
-> - [Phase 5] `zboot-header.S:66` sets NX_COMPAT;
->    `loongson32/64_defconfig` have `CONFIG_EFI_ZBOOT=y`.
-> - [Phase 6] `git describe`: v7.3.6. The file blob matches the upstream
->    parent exactly; `git apply --check` passes.
-> - UNVERIFIED: which LoongArch GRUB/shim/firmware builds actually refuse
->    images without NX_COMPAT. I also don't know whether LoongArch UEFI
->    firmware enforces NX on `EFI_LOADER_DATA` depending on this flag; that
->    risk is the same one the zboot path already carries.
-> 
-> **YES**
-> 
->   arch/loongarch/kernel/efi-header.S | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/loongarch/kernel/efi-header.S b/arch/loongarch/kernel/efi-header.S
-> index 6df56241cb95a..c041dad5bbb6c 100644
-> --- a/arch/loongarch/kernel/efi-header.S
-> +++ b/arch/loongarch/kernel/efi-header.S
-> @@ -51,7 +51,7 @@
->   	.long	.Lefi_header_end - _head		/* SizeOfHeaders */
->   	.long	0					/* CheckSum */
->   	.short	IMAGE_SUBSYSTEM_EFI_APPLICATION		/* Subsystem */
-> -	.short	0					/* DllCharacteristics */
-> +	.short	IMAGE_DLLCHARACTERISTICS_NX_COMPAT	/* DllCharacteristics */
->   	.quad	0					/* SizeOfStackReserve */
->   	.quad	0					/* SizeOfStackCommit */
->   	.quad	0					/* SizeOfHeapReserve */
-
+Luke Yang
+Red Hat
