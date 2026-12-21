@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830924;
-	b=uBs4DL5d2Ov9asbhR8+BuMPDmNrE9PRtA9am8OSdPdT+QJcGGhr+JxoxDWYCvLQneqjj
-	 FDuswrs9HvsoMt2Te4mqY7bJelksfpuKHYPnHrXuolU8VYMUHE+pVKs51tgzfk48tNCKR
-	 9lcYqt/M1C9L1VyTDCrC1AXeB6/K7BLXFkNIRnb6MGJblxOK2Vz1P2Wjjs1rDfL1PLJtT
-	 ouX59HltDXuA8FxJ1tYvgTiefAHF9U4jYyHB7lrUkm8vG9rSXmERfX5ZDKNv/eSP7FfVv
-	 vlSkrOMHgz8VD5JXmBnPSoheo2rS2XJQXNkvmME5rjBlGpxz3aZhxvPJDxWAwBqw8ew==
+	t=1797830929;
+	b=QwJlHhpmgqsgYrpQje8aeG61Rj4LnCarP0XrPg5BG9w4PMesun1qBfUG/PoB79KttkYZ
+	 5mzS+dPIsnj1kZISn7S5S7l7RBplgmkgKNbXv1I5RQ8Sg0JbYq2id8m6EYs21es3+woYp
+	 /2remqpnSkouGrilfUcHXL/mLSDdSX+apxrzwSxK28euUpomKuIdOqKjQxwdSfBAAHe5h
+	 oEpcnSJRGhe+boY2FPWaxb4WE9hLxcLvIADycXYi8ChhuTD6BIlkTzBCj/KWa5KTHT6fu
+	 7RGfnALpxXAobhD5UNI94sV4XSXP+Biem+SQ9zrJNfrTDa3GemilbVXQWgOyJPcweQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830929;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YU2KFQNdgadjYLU2i79OTZEWLRnr/ePxg+Y7i9S6oZU=;
-	b=QGCowLCqt0oCLEQLvvOAK3K2F4Gu1Zvw2nYu0Idl0eCcFOKDou9gGPeBtF65Bg/a39NQ
-	 U1mE7RJKkFN6R+KiKwqsdXAV03cWXzX5pOxqiMKqQqxhxH7ieTqDYUq1MPdwR6VGCL0b9
-	 Qp4Yw3zdn4M2niAD5wahD5yofSVaJsVZurdlclEGcCQhpgBjDlFD2RyiIAXSrZ8ESnhj3
-	 XfJp/WlVYMsKOj1/FVD2mMI7eNshapPJ6CdXIqcakh4dJh3fP5foUL9UreAP2Lo6hnNL1
-	 skIjleqMtmiz/EhhvXzP/TzKxPCZpfU5zvWhPue+7azJW69IBhQ5GLhnKnHCnQRINuA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O0zkduTOerM9bAC3sH5CEINaGq9YbpxIDflcYhtg9Zw=;
+	b=Ye2nNRMm2GXNfQtNXIDU1Ph/TmB8isb66/6j2uZHJQ3r5wCz+lQx/Yjwsz5OWcED7s88
+	 8qx0aANigZcGLqeVtBs4418otu0DKZAiOkQ6GYp6Tpu7xX5thbCl4BMozJaS7w+ws3y4x
+	 T1Xv5rcdgWm9fB1f2RVUyaQxWZSi6+1eQIXrJWrbpf/07uMVteqzAxb9ROl4YklCxT1Kd
+	 WDf0nv8mAzIzispF/TPaRmi4cYQGFZd0n0RSwcTqqBgR9TJy072WZs8YcLIfkzSGBZKZd
+	 j0G/33Cd1PgI+6RRbs32Km9ZuXAmrqYhaLnyuq70/k7P69BuAXJGNoGbkOkfLtOVhEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=UCFr9v6R;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ZfJ4liFZ;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E963A606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E963A606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79519606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79519606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=UCFr9v6R
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ZfJ4liFZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=YU2KFQNdgadjYLU2i79OTZEWLRnr/ePxg+Y7i9S6oZU=;
-	t=1797830923; x=2113190923; b=UCFr9v6Ry4bC/yshXrvLM4jhra+juCSryFvzWZJHj5AuPfd
-	dFUcGBN87K6UlsE/2CGmCOmFFbpZ7ZDK84RaqdYEKE7ACMB11alWLZqECoKieQHrHil40EEf9UbtR
-	XFsLj+Nk1NN9feVTDwRwlzbd/cEgkS+BPaGHYbJ/U3NVk0kMUdTGvtUEViZwAI8M6sHoVbi39fLNy
-	FLml+G3IIcm+Dv+e/BsuBHTZIghRhAnEfesofLpe7Wjzw7meB+Ka6PsVOoW/e/NUYDma+YbX5oJY8
-	7I1UedtMvP035maP8qw0SOnPENlPC2p59FGCFtHYXpW/ozzPCCqzjR+sCQtfAzyA==;
+	Cc:To:From:From:Reply-To; bh=O0zkduTOerM9bAC3sH5CEINaGq9YbpxIDflcYhtg9Zw=;
+	t=1797830928; x=2113190928; b=ZfJ4liFZ+zjnKohfHWE8O3UmnEDG0iAS+xo1vxbuK/iCAvO
+	L75+XSGI2dhDXT3UZe7nYkSgvYGRshXrWrgzit23ZOG53IUb9SW3ah9URipzgc1CxmDimoRiP6/31
+	gFrxR5DgjtI5Nu+ey0cdmLI7HCBOvpplWAy53gogelp/dFuqHCjG3bYqx93CN8834VChQvbySqxaG
+	oZ/BLlCAzXEG11Z+JMPCmKvWjURMg0EzoHe28iKYBJqkoFIyMMaquSP5uRRnFJ01YEoRMQpltpQRQ
+	GPD6HOoHsWeSHUEI6JKQcVxWayJkVS3d1O6knqAQGeuZwCipM5puURehhFwqJm1Q==;
 Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xfVwl-00000008Zqu-2DJp;
-	Mon, 21 Dec 2026 06:28:32 +0100
+	id 1xfVwx-00000008ZrR-3qHX;
+	Mon, 21 Dec 2026 06:28:44 +0100
 From: Changwoo Min <changwoo@igalia.com>
 To: tj@kernel.org,
 	void@manifault.com,
@@ -56,10 +57,12 @@ Cc: david.dai@linux.dev,
 	kernel-dev@igalia.com,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 0/7] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-Date: Mon, 21 Dec 2026 14:28:17 +0900
-Message-ID: <20261221052824.545151-1-changwoo@igalia.com>
+Subject: [PATCH v6 2/7] selftests/sched_ext: Share common test helpers in util.c
+Date: Mon, 21 Dec 2026 14:28:19 +0900
+Message-ID: <20261221052824.545151-3-changwoo@igalia.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221052824.545151-1-changwoo@igalia.com>
+References: <20261221052824.545151-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,194 +74,357 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF schedulers keep their per-task context in task local storage, or in
-an arena allocation reached through it, and look it up in nearly every
-callback. Each lookup is a bpf_task_storage_get() call.
+sub_core_caps.c and cgroup_nr_cpus.c each carry a cgroup id lookup, and
+sub_core_caps.c also has a monotonic clock read and a wait for a task to
+sleep. Move them into util.c, so that the two tests share the lookup and
+new tests can use all three.
 
-This series adds p->scx.bpf_priv, an opaque u64 of the scheduler that
-owns the task, typically an arena pointer to its task context. Any BPF
-program, tracing programs included, reads it with a plain load.
+Also add scx_test_set_policy(), which switches the calling task's
+scheduling policy, and scx_test_run_prog(), which runs a BPF program on
+the calling task with BPF_PROG_TEST_RUN and returns its result.
 
-ops.init_task() sets the value in scx_init_task_args, and
-ops.exit_task() gets it back in scx_exit_task_args. The kernel installs
-the value when the task switches to the scheduler and clears it before
-ops.exit_task(). If the task never switches, ops.exit_task() still gets
-the value back. So each scheduler gets back exactly what it set, and
-p->scx.bpf_priv always holds the owner's value.
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+---
+ tools/testing/selftests/sched_ext/Makefile    |  2 +-
+ .../selftests/sched_ext/cgroup_nr_cpus.c      | 26 +-----
+ .../selftests/sched_ext/sub_core_caps.c       | 69 ++--------------
+ tools/testing/selftests/sched_ext/util.c      | 82 +++++++++++++++++++
+ tools/testing/selftests/sched_ext/util.h      |  8 ++
+ 5 files changed, 101 insertions(+), 86 deletions(-)
 
-With sub-schedulers, a task that a scheduler reaches may belong to
-another scheduler. scx_bpf_sched_id() returns the calling scheduler's
-id, which is never reused, and scx_task_sched_id() in compat.bpf.h the
-id of the task's owner. A reader holding the task's locks compares the
-two, and a lockless one tags the value with its id.
-
-- Patch 1 adds scx_bpf_sched_id() and scx_task_sched_id().
-- Patch 2 moves common selftest helpers into util.c.
-- Patch 4 adds p->scx.bpf_priv.
-- Patch 5 converts scx_qmap as an example.
-- Patches 3, 6 and 7 add selftests.
-
-The scx side uses the field in its shared task data library and in
-scx_lavd:
-
-  https://github.com/multics69/scx/tree/changwoo/taskc-caching
-
-scx_lavd without and with that branch was compared on a 2-socket AMD
-EPYC 9R45 machine with 192 CPUs (SMT off), running 7.4-rc6 with this
-series. Under sysbench OLTP against MariaDB, at a fixed request rate of
-60% of the saturation throughput, bpf_stats shows ops.select_cpu() 12%
-and ops.running() 18% cheaper per call. The BPF programs of scx_lavd
-use 11% less of the total CPU time.
-
-The other workloads were MariaDB at a fixed rate of 80% and with one
-closed-loop connection per CPU, memcached under memtier, schbench,
-stress-ng futex, fork and exec, and rt-app. None got worse.
-
-The series is based on sched_ext/for-next (b9029d4fb8e6).
-
-ChangeLog v5 -> v6:
- - Drop scx_bpf_task_set_priv(). ops.init_task() sets the value in
-   scx_init_task_args, and ops.exit_task() gets it back in
-   scx_exit_task_args, also when the task never switched. A cancelled
-   init lost the value staged by the kfunc, and ops.exit_task() saw the
-   value of the scheduler the task was still on (Tejun).
- - Clear p->scx.bpf_priv before ops.exit_task() instead of after it, as
-   no BPF code can set it anymore.
- - With the kfunc gone, drop the task pinning helper and keep
-   rq->scx.in_select_cpu.
- - Leave out p->scx.bpf_priv and its init/exit args on 32-bit kernels,
-   where BPF schedulers can't run, so the compat helpers fall back.
- - compat.bpf.h: Replace scx_bpf_task_set_priv() with
-   scx_init_task_args_set_priv() and scx_exit_task_args_priv().
- - scx_qmap: Set the value in qmap_init_task()'s args, and stop clearing
-   it in qmap_exit_task().
- - Selftests: Check the values the kernel hands ops.init_task() and
-   ops.exit_task(). In sub_handoff, cancel an init with a sub-scheduler
-   whose ops.init_task() fails, and unload the root.
- - Drop Andrea's Reviewed-by from patches 4 to 7, which changed with the
-   design.
-
-ChangeLog v4 -> v5:
- - scx_bpf_task_set_priv(): Stage only a call from the ops.init_task()
-   program itself, identified by its struct_ops member. An op that ran
-   while ops.init_task() slept or was preempted saw the same current and
-   could stage its value for the new scheduler (Tejun, Sashiko).
- - Selftests: Take the runner off SCHED_EXT before task_bpf_priv loads
-   its scheduler (Tejun). Stop the sub_handoff target and wait for it
-   with waitpid() instead of reading /proc, which may belong to another
-   PID namespace (Tejun). Build util.o after libbpf installs its headers
-   (Sashiko). Skip task_bpf_priv on kernels without
-   scx_bpf_task_set_priv().
-
-ChangeLog v3 -> v4:
- - Maintain p->scx.sched also without CONFIG_EXT_SUB_SCHED, so that
-   scx_task_sched_id() is a single load under RCU. Drop the task state
-   check and the scx_set_task_state() change (Tejun, Andrea).
- - Let ops.init_task() set the value. It's staged in
-   p->scx.bpf_priv_oob and installed when p->scx.sched switches, which
-   also clears the old scheduler's value (Tejun).
- - scx_bpf_task_set_priv(): Check the ownership with p->scx.sched alone
-   and drop the fast path (Tejun). Pin the task with the op's lock or,
-   with no lock held, its pi_lock, and trigger an error elsewhere, with
-   a helper shared with select_cpu_from_kfunc() (Tejun). Publish the
-   value with smp_store_release() (Tejun). Provide the kfunc only on
-   64-bit kernels (Tejun, Andrea, Sashiko). Reject it from
-   ops.sub_caps_updated() (Tejun, Sashiko). Make scx_bpf_task_priv()
-   take a const pointer (Sashiko).
- - Drop rq->scx.in_select_cpu, which nothing reads anymore.
- - scx_qmap: Cache the value from qmap_init_task() and drop
-   qmap_enable(). Don't overstate what the tag guards against (Sashiko).
- - Selftests: Don't match every child of the runner (Tejun) or
-   dereference p->real_parent in ops.exit_task() (Sashiko). Test staging
-   from ops.init_task() when the scheduler loads, on fork and in the
-   sub-scheduler handoffs. Share common helpers in util.c (new
-   patch 2, Sashiko), avoid SCX_EQ() evaluating calls twice (Sashiko),
-   report why a scheduler exited when a check fails, and open the
-   skeletons before creating the sub cgroup.
-
-ChangeLog v2 -> v3:
- - Address all the review comments from Tejun, Andrea and Sashiko.
- - Drop "sched_ext: Reset task fields after ops.exit_task()", applied
-   as 82cd5232be43.
- - Drop "sched_ext: Mark a task enabled before ops.enable()" (Tejun).
- - The value belongs to the task's owner, from after ops.init_task()
-   until ops.exit_task(), and is cleared after ops.exit_task() (Tejun).
- - scx_bpf_task_set_priv() checks the ownership under the task's locks,
-   like scx_bpf_cpuperf_set(), and tracing programs can't call it
-   (Tejun). Publish the value with smp_wmb() and WRITE_ONCE().
- - Replace the scx_bpf_task_sched_id() kfunc with the CO-RE helper
-   scx_task_sched_id() (Andrea), which reports 0 for an unowned task
-   (Tejun). Set the task state in one store, as the helper reads it.
- - Document how a reader checks the owner: compare the ids under the
-   task's locks, or tag the value.
- - scx_qmap: Clear the value in qmap_exit_task(), use it in
-   qmap_dump_task() (Tejun), and read it with scx_bpf_task_priv().
- - Selftests: Test the new lifetime, the locking rules and
-   ops.init_task() in sub-scheduler handoffs. Count only the test's own
-   tasks and work in a PID namespace (Tejun). Associate the syscall
-   programs with the scheduler, use SCHED_OTHER instead of SCHED_FIFO,
-   fix the skeleton leaks and SCX_EQ() double evaluations, check that
-   the ops and writes the tests depend on actually ran, and skip where
-   sub-schedulers aren't supported (Sashiko).
-
-ChangeLog v1 -> v2:
- - Rename p->scx.bpf_data to p->scx.bpf_priv, scx_bpf_task_set_data() to
-   scx_bpf_task_set_priv() and the compat reader scx_bpf_task_data() to
-   scx_bpf_task_priv() (Andrea).
- - Reset the task fields after ops.exit_task() instead of before it
-   (new patch 1). ops.exit_task() could set a value that reached the
-   next scheduler in a sub-scheduler handoff (reported by Andrea).
- - Mark a task enabled before ops.enable() (new patch 2, suggested by
-   Andrea). scx_bpf_task_set_priv() now accepts only enabled tasks,
-   which drops v1's exception for ops.enable().
- - Add a selftest for the sub-scheduler handoffs (new patch 8).
-
-v1: https://lore.kernel.org/r/20261201054850.780664-1-changwoo@igalia.com
-v2: https://lore.kernel.org/r/20261203045618.982539-1-changwoo@igalia.com
-v3: https://lore.kernel.org/r/20261206053728.2026272-1-changwoo@igalia.com
-v4: https://lore.kernel.org/r/20261209154450.1281432-1-changwoo@igalia.com
-v5: https://lore.kernel.org/r/20261212014406.2730744-1-changwoo@igalia.com
-
-Changwoo Min (7):
-  sched_ext: Add scx_bpf_sched_id() and scx_task_sched_id()
-  selftests/sched_ext: Share common test helpers in util.c
-  selftests/sched_ext: Test scx_bpf_sched_id() and scx_task_sched_id()
-  sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-  sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-  selftests/sched_ext: Test p->scx.bpf_priv across class changes
-  selftests/sched_ext: Test task field reset across sub-scheduler
-    handoffs
-
- include/linux/sched/ext.h                     |  23 +-
- kernel/sched/ext/ext.c                        |  59 ++-
- kernel/sched/ext/internal.h                   |  11 +
- kernel/sched/ext/sub.c                        |   5 -
- kernel/sched/ext/sub.h                        |  21 +-
- tools/sched_ext/include/scx/compat.bpf.h      |  93 +++++
- tools/sched_ext/scx_qmap.bpf.c                |  58 ++-
- tools/testing/selftests/sched_ext/Makefile    |   5 +-
- .../selftests/sched_ext/cgroup_nr_cpus.c      |  26 +-
- .../selftests/sched_ext/sched_id.bpf.c        |  43 ++
- tools/testing/selftests/sched_ext/sched_id.c  | 119 ++++++
- .../selftests/sched_ext/sub_core_caps.c       |  69 +---
- .../selftests/sched_ext/sub_handoff.bpf.c     | 230 +++++++++++
- .../testing/selftests/sched_ext/sub_handoff.c | 370 ++++++++++++++++++
- .../selftests/sched_ext/task_bpf_priv.bpf.c   | 162 ++++++++
- .../selftests/sched_ext/task_bpf_priv.c       | 180 +++++++++
- .../selftests/sched_ext/task_bpf_priv.h       |  19 +
- tools/testing/selftests/sched_ext/util.c      |  82 ++++
- tools/testing/selftests/sched_ext/util.h      |   8 +
- 19 files changed, 1483 insertions(+), 100 deletions(-)
- create mode 100644 tools/testing/selftests/sched_ext/sched_id.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sched_id.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.c
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.c
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.h
-
-
-base-commit: b9029d4fb8e6c88085ed0cbc36c0db4bdaa43f1e
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index 5173a6229374..eda29a2ea6df 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -221,7 +221,7 @@ $(testcase-targets): $(SCXOBJ_DIR)/%.o: %.c $(SCXOBJ_DIR)/runner.o $(all_test_bp
+ 	$(eval test=$(patsubst %.o,%.c,$(notdir $@)))
+ 	$(CC) $(CFLAGS) -c $< -o $@
+ 
+-$(SCXOBJ_DIR)/util.o: util.c | $(SCXOBJ_DIR)
++$(SCXOBJ_DIR)/util.o: util.c | $(SCXOBJ_DIR) $(BPFOBJ)
+ 	$(CC) $(CFLAGS) -c $< -o $@
+ 
+ $(OUTPUT)/runner: $(SCXOBJ_DIR)/runner.o $(SCXOBJ_DIR)/util.o $(BPFOBJ) $(LIBCGROUP_O) $(testcase-targets)
+diff --git a/tools/testing/selftests/sched_ext/cgroup_nr_cpus.c b/tools/testing/selftests/sched_ext/cgroup_nr_cpus.c
+index 1475a8b3f05f..f760cf65600b 100644
+--- a/tools/testing/selftests/sched_ext/cgroup_nr_cpus.c
++++ b/tools/testing/selftests/sched_ext/cgroup_nr_cpus.c
+@@ -22,6 +22,7 @@
+ #include "cgroup_nr_cpus.bpf.skel.h"
+ #include "cgroup_util.h"
+ #include "scx_test.h"
++#include "util.h"
+ 
+ /*
+  * Hierarchy under the cgroup2 root, all with the cpu controller enabled so
+@@ -53,27 +54,6 @@ static int join_path(char *dst, size_t dst_size, const char *parent, const char
+ 	return 0;
+ }
+ 
+-static u64 cgroup_id(const char *path)
+-{
+-	union {
+-		u64 id;
+-		unsigned char bytes[8];
+-	} id = {};
+-	struct file_handle *handle;
+-	int mount_id, ret;
+-
+-	handle = calloc(1, sizeof(*handle) + sizeof(id));
+-	if (!handle)
+-		return 0;
+-	handle->handle_bytes = sizeof(id);
+-	ret = name_to_handle_at(AT_FDCWD, path, handle, &mount_id, 0);
+-	if (!ret && handle->handle_bytes == sizeof(id))
+-		memcpy(id.bytes, handle->f_handle, sizeof(id));
+-	free(handle);
+-
+-	return ret ? 0 : id.id;
+-}
+-
+ /*
+  * Parse a cpulist such as "0-3,8,10-11". Return the number of CPUs and the
+  * lowest and highest CPU in @first and @last, or -errno on failure.
+@@ -145,7 +125,7 @@ static int kfunc_nr_cpus(struct cgroup_nr_cpus_ctx *ctx, const char *path, s64 *
+ 	u64 cgid;
+ 	int err;
+ 
+-	cgid = cgroup_id(path);
++	cgid = scx_test_cgroup_id(path);
+ 	if (!cgid) {
+ 		SCX_ERR("Failed to read cgroup ID of %s", path);
+ 		return -ENOENT;
+@@ -334,7 +314,7 @@ static enum scx_test_status run(void *arg)
+ 		goto out;
+ 	}
+ 
+-	ctx.skel->bss->init_cgid = cgroup_id(ctx.leaf);
++	ctx.skel->bss->init_cgid = scx_test_cgroup_id(ctx.leaf);
+ 	if (!ctx.skel->bss->init_cgid) {
+ 		SCX_ERR("Failed to read cgroup ID of %s", ctx.leaf);
+ 		goto out;
+diff --git a/tools/testing/selftests/sched_ext/sub_core_caps.c b/tools/testing/selftests/sched_ext/sub_core_caps.c
+index ce0d17434447..faa1609c2626 100644
+--- a/tools/testing/selftests/sched_ext/sub_core_caps.c
++++ b/tools/testing/selftests/sched_ext/sub_core_caps.c
+@@ -27,6 +27,7 @@
+ 
+ #include "cgroup_util.h"
+ #include "scx_test.h"
++#include "util.h"
+ #include "sub_core_caps_root.bpf.skel.h"
+ #include "sub_core_caps_sub.bpf.skel.h"
+ 
+@@ -72,14 +73,6 @@ static pid_t gettid_sys(void)
+ 	return syscall(SYS_gettid);
+ }
+ 
+-static u64 now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return (u64)ts.tv_sec * 1000000000ULL + ts.tv_nsec;
+-}
+-
+ static int pin_current(int cpu)
+ {
+ 	cpu_set_t set;
+@@ -96,27 +89,6 @@ static int switch_pid_to_ext(pid_t pid)
+ 	return sched_setscheduler(pid, SCHED_EXT, &sp);
+ }
+ 
+-static u64 get_cgroup_id(const char *path)
+-{
+-	union {
+-		u64 id;
+-		unsigned char bytes[8];
+-	} id = {};
+-	struct file_handle *handle;
+-	int mount_id, ret;
+-
+-	handle = calloc(1, sizeof(*handle) + sizeof(id));
+-	if (!handle)
+-		return 0;
+-	handle->handle_bytes = sizeof(id);
+-	ret = name_to_handle_at(AT_FDCWD, path, handle, &mount_id, 0);
+-	if (!ret && handle->handle_bytes == sizeof(id))
+-		memcpy(id.bytes, handle->f_handle, sizeof(id));
+-	free(handle);
+-
+-	return ret ? 0 : id.id;
+-}
+-
+ static int find_smt_pair(const cpu_set_t *allowed, int *sib0, int *sib1,
+ 			 int *ctrl_cpu)
+ {
+@@ -182,33 +154,6 @@ static int find_smt_pair(const cpu_set_t *allowed, int *sib0, int *sib1,
+ 	return -ENOENT;
+ }
+ 
+-static bool wait_pid_sleeping(pid_t pid, u64 timeout_ms)
+-{
+-	char path[64], buf[256];
+-	u64 deadline = now_ns() + timeout_ms * 1000000ULL;
+-
+-	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
+-	while (now_ns() < deadline) {
+-		int fd = open(path, O_RDONLY);
+-
+-		if (fd >= 0) {
+-			ssize_t n = read(fd, buf, sizeof(buf) - 1);
+-
+-			close(fd);
+-			if (n > 0) {
+-				char *rp;
+-
+-				buf[n] = '\0';
+-				rp = strrchr(buf, ')');
+-				if (rp && rp[1] == ' ' && rp[2] == 'S')
+-					return true;
+-			}
+-		}
+-		usleep(500);
+-	}
+-	return false;
+-}
+-
+ static void *root_worker_fn(void *arg)
+ {
+ 	struct worker_arg *wa = arg;
+@@ -236,9 +181,9 @@ static void *root_worker_fn(void *arg)
+ 
+ static bool wait_u64_nonzero(u64 *ptr, u64 timeout_ms)
+ {
+-	u64 deadline = now_ns() + timeout_ms * 1000000ULL;
++	u64 deadline = scx_test_now_ns() + timeout_ms * 1000000ULL;
+ 
+-	while (now_ns() < deadline) {
++	while (scx_test_now_ns() < deadline) {
+ 		if (__atomic_load_n(ptr, __ATOMIC_ACQUIRE))
+ 			return true;
+ 		usleep(1000);
+@@ -248,9 +193,9 @@ static bool wait_u64_nonzero(u64 *ptr, u64 timeout_ms)
+ 
+ static bool wait_u32_nonzero(u32 *ptr, u64 timeout_ms)
+ {
+-	u64 deadline = now_ns() + timeout_ms * 1000000ULL;
++	u64 deadline = scx_test_now_ns() + timeout_ms * 1000000ULL;
+ 
+-	while (now_ns() < deadline) {
++	while (scx_test_now_ns() < deadline) {
+ 		if (__atomic_load_n(ptr, __ATOMIC_ACQUIRE))
+ 			return true;
+ 		usleep(1000);
+@@ -327,7 +272,7 @@ static enum scx_test_status setup(void **ctx_ptr)
+ 	}
+ 	ctx->cg_created = true;
+ 
+-	ctx->sub_cgid = get_cgroup_id(ctx->sub_cg);
++	ctx->sub_cgid = scx_test_cgroup_id(ctx->sub_cg);
+ 	if (!ctx->sub_cgid) {
+ 		cg_destroy(ctx->sub_cg);
+ 		sched_setaffinity(0, sizeof(ctx->orig_mask), &ctx->orig_mask);
+@@ -495,7 +440,7 @@ static enum scx_test_status run(void *ctx_ptr)
+ 		SCX_ERR("Sub worker handshake failed");
+ 		goto out;
+ 	}
+-	if (!wait_pid_sleeping(sub_pid, WAIT_TIMEOUT_MS)) {
++	if (!scx_test_wait_pid_sleeping(sub_pid, WAIT_TIMEOUT_MS)) {
+ 		SCX_ERR("Sub worker did not enter sleep");
+ 		goto out;
+ 	}
+diff --git a/tools/testing/selftests/sched_ext/util.c b/tools/testing/selftests/sched_ext/util.c
+index c93fc5df552d..fbcc1cf6894c 100644
+--- a/tools/testing/selftests/sched_ext/util.c
++++ b/tools/testing/selftests/sched_ext/util.c
+@@ -3,6 +3,8 @@
+  * Copyright (c) 2024 Meta Platforms, Inc. and affiliates.
+  * Copyright (c) 2024 David Vernet <dvernet@meta.com>
+  */
++#include <bpf/bpf.h>
++#include <bpf/libbpf.h>
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <sched.h>
+@@ -12,6 +14,7 @@
+ #include <string.h>
+ #include <sys/prctl.h>
+ #include <sys/wait.h>
++#include <time.h>
+ #include <unistd.h>
+ #include <zlib.h>
+ 
+@@ -212,3 +215,82 @@ int scx_test_preempt_lazy_mode(void)
+ 
+ 	return config_preempt_lazy_mode();
+ }
++
++/* Returns the cgroup id of @path, or 0 on failure */
++uint64_t scx_test_cgroup_id(const char *path)
++{
++	union {
++		uint64_t id;
++		unsigned char bytes[8];
++	} id = {};
++	struct file_handle *handle;
++	int mount_id, ret;
++
++	handle = calloc(1, sizeof(*handle) + sizeof(id));
++	if (!handle)
++		return 0;
++	handle->handle_bytes = sizeof(id);
++	ret = name_to_handle_at(AT_FDCWD, path, handle, &mount_id, 0);
++	if (!ret && handle->handle_bytes == sizeof(id))
++		memcpy(id.bytes, handle->f_handle, sizeof(id));
++	free(handle);
++
++	return ret ? 0 : id.id;
++}
++
++uint64_t scx_test_now_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (uint64_t)ts.tv_sec * 1000000000ULL + ts.tv_nsec;
++}
++
++/*
++ * Wait until @pid sleeps. /proc/PID/stat starts with "PID (COMM) STATE", and
++ * COMM may contain spaces and ')', so STATE follows the last ')'. 'S' means
++ * interruptible sleep.
++ */
++bool scx_test_wait_pid_sleeping(pid_t pid, uint64_t timeout_ms)
++{
++	char path[64], buf[256];
++	uint64_t deadline = scx_test_now_ns() + timeout_ms * 1000000ULL;
++
++	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
++	while (scx_test_now_ns() < deadline) {
++		int fd = open(path, O_RDONLY);
++
++		if (fd >= 0) {
++			ssize_t n = read(fd, buf, sizeof(buf) - 1);
++
++			close(fd);
++			if (n > 0) {
++				char *rp;
++
++				buf[n] = '\0';
++				rp = strrchr(buf, ')');
++				if (rp && rp[1] == ' ' && rp[2] == 'S')
++					return true;
++			}
++		}
++		usleep(500);
++	}
++	return false;
++}
++
++/* Switch the calling task to @policy at priority 0 */
++int scx_test_set_policy(int policy)
++{
++	struct sched_param param = {};
++
++	return sched_setscheduler(0, policy, &param);
++}
++
++/* Run @prog on the calling task, return its result or the run's error */
++int scx_test_run_prog(struct bpf_program *prog)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts);
++
++	return bpf_prog_test_run_opts(bpf_program__fd(prog), &topts) ?:
++	       topts.retval;
++}
+diff --git a/tools/testing/selftests/sched_ext/util.h b/tools/testing/selftests/sched_ext/util.h
+index aac34fc4ef71..c0da6de3742d 100644
+--- a/tools/testing/selftests/sched_ext/util.h
++++ b/tools/testing/selftests/sched_ext/util.h
+@@ -8,8 +8,11 @@
+ #define __SCX_TEST_UTIL_H__
+ 
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <sys/types.h>
+ 
++struct bpf_program;
++
+ struct scx_test_gated_worker {
+ 	pid_t pid;
+ 	int start_fd;
+@@ -21,5 +24,10 @@ struct scx_test_gated_worker scx_test_spawn_gated_worker(int cpu, bool set_sched
+ bool scx_test_start_gated_worker(struct scx_test_gated_worker *worker);
+ void scx_test_stop_gated_worker(struct scx_test_gated_worker *worker);
+ int scx_test_preempt_lazy_mode(void);
++uint64_t scx_test_cgroup_id(const char *path);
++uint64_t scx_test_now_ns(void);
++bool scx_test_wait_pid_sleeping(pid_t pid, uint64_t timeout_ms);
++int scx_test_set_policy(int policy);
++int scx_test_run_prog(struct bpf_program *prog);
+ 
+ #endif // __SCX_TEST_UTIL_H__
 -- 
 2.56.1
 
