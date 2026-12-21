@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797840648;
-	b=GXiQqDdsSeYTzx9QfQ6gtCS7e3LgCxiEPPwogIW7RC99XF+wzEeuHfX+EZ0lwK4usy5T
-	 UidY0uJiFAcZjosEnXkERwRYeLojiJi3WgxUs4sKdZrxDL7Qj4OKkhH4E/IGiA9TsMCta
-	 mejG/FoPa53g10CYSw9kmpnF3UloAIdBm0XNaqIsFcw7DqAUqfmrTlfwVeEH9xQ3sw8nn
-	 t2WOQe7/+OO+Aj7vOQv5H/H8Dil5wRaC/BFGJMiV0zzsEAL8MhnloNTdeC3bkmMQCwXur
-	 8/B4FNIn47vPav9lpqxoWa+daSewibw8JCgYf2wQmMLr3ZkN3DAuXwuKu5JED+VjwuQ==
+	t=1797840655;
+	b=rOgwxY75xYa6GgJZtKYjXmciIMfZbwumcB/6s7JIA5JaTAgZfNMX4W6lLLr2wILUfiks
+	 v6RDrJ5KXBCSRgqXW54tfxYLKQ/ureqvGPgS4JphboV7YfnqfHAvDThXK2nRiUt8V7yGJ
+	 WQzxMxgiLZLh5Skn8d9ljwLiv76xLQi268tV4iA+AtdxpS3rJHJtxcotE0IMOOVAhgUNe
+	 TfE6gGw6PUIgmp4uDTUEXwuEIsVZ87lRZuKpR4vf99Wuxy9BQ3LpI0y/R2bLm/oq6JQKV
+	 XZlSTAfA6Nt4ZKfRhem4uVR7zcOG+vQxHW0PZ/q11BPcewWMKw8w54mtDFwT/g2hheg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840655;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gT3vv5+1vfigzXQcKDZ4W46m27tUt+qYdodapTB4WhE=;
-	b=KHWMkNpf+qmtdGdsAXC0j+ri/VrMJedOI1e8atIFe4VvzGesciuyVcMMiGTVygufMQ4X
-	 9ZVH//dHQOLRPN+rRxR1orFPRj58SqmPwO7qRF2BUD71CdOlLUjj3vXWCDif1i7flYoN/
-	 zzfdizq4f+auK/UBj8umRip3jVDx4Nq4dNX72G5VHFWq/ArlYZ+5UWOsSutHySG+m5hk/
-	 /UPv3S0GZjCCCp9urdCDAiwhWb/1yMsR5Go80PGKeA9NbNAGqFIlh0vs7kMrF4XNHVMoz
-	 3b0Um73qsS5XZjZtBLlMpLz1CVuugng+bav+aYSO8SHPNpuzXLA+ZWxg8FSvJ8/xpQg==
+	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
+	b=O5zfdSupklAbXYd+eZ72ZbK2TV9sWVIuKXkcdL1QB4LFeF3rQDxOIhX3s/yp9M3BgsIO
+	 wRJTOp9YT0p0Fl1OmDOzKUGdLthfuFh84wp2GI9ofU4rwj8mHwWrfGO7UiInqVF0wKy+5
+	 g3TjRgaV2VlOkHBBP6Rb3KGqFUcfHebQojwP0gFRMkXBuwwivo+diiVH+LXcGo3ZkU6qN
+	 xs2MfmdaQEC7yyjRIr0waKgV+dhztccW9rylGJ6EHju6IvhmZIhBY8sPawGj6vnn0EjY1
+	 2az96iktfdlzne0V34Mmp4ayh8fglJRmuWClB5VFTVM+wzebDhFhkNPMg9Qj2H4MRDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAd2thRo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw1bFH9P;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93211606A31A;
-	Mon, 21 Dec 2026 08:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357EC606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAd2thRo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw1bFH9P
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797840648;
-	b=cCeuq+P1ENHMY8dbRxDeMpcLn+LUWUunSH6IM0OACjq4wZAZ7iZ7z434FSKz/NP7pYXt
-	 r7PdG01U8OJfZmfccvzX8fXyyCUNJaXJSjc8zruoMUIvWuHKdXgTVz2xin8aIRcnNZV3n
-	 PEr+5CWwphewDV2O5N381FFBrO/ni2DRljHNQWTFkpDmZU2837Gtgz2ZPQjHD/sNxhaet
-	 O4IL4oEy9yc/+2Gb6ujXMFQytXWvdzxI5rT91HfO0fGz7QSGn65DHcw7HJa1qGhTpYukz
-	 RJ8gkMX47ER15PYcDN/lxdYEYLrxPjyUxRpFx80Bm8XovabZuPk7w0OsdJPqzArfQiw==
+	t=1797840654;
+	b=c9FqvqcFqfxPCPp4nN0AEC7Gck2bg7GXPzratr04BecxU5KFNkR6n/1piD6XqA+goG/8
+	 oT2o+4+FSf0l/b9dvOHPhSu+IKJiMOChDtcFwOZwYHnt/jPbb6Dg6V7Cr1NNkL/dlIcp3
+	 /tujmLMYdxNmhV+sVF6+vbFxyfW4owbyO1tMy0VkiyuoUBsxrk7gdZonnjZ+20ttUZ/Lm
+	 xht4RdnNqcMWg54Ccev8XijKuLyb187MUm51ksaNkX8WlPd1kDkTyLnTEHVKEWb6pnKVS
+	 X+6BC6ht+ndo6WxzymFW9Km0w7tX4XAdzj7yCK4MFfSwkFzorMsnC2ja/CHIe3gu5tw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797840648;
+	c=relaxed/relaxed; t=1797840654;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gT3vv5+1vfigzXQcKDZ4W46m27tUt+qYdodapTB4WhE=;
-	b=TJJm0Ec4/holX2wX9KUVhMaw82or+oFq/1NSbE8IeiiWdU9khhiWNEnHqopJWIdyNIYB
-	 fEhxiSRJuiodpDMdvedAk4QBPuIcOBGg92rbkMjWCmCyqWyDmFpc4tkReOTGiTo2wH5sD
-	 izQOIuoEVfmS0YknZfPp7Ml4tec10m8L2//uKuEXCUtn62Qa90+cKUnSHVyjz9g+nPruQ
-	 WfsLqEMTEi7iT3xwuEpF84IJeXAnhAHYffrnC2ZE5QMcPiSUCqyqqMcDiB0ePQ0pm85cI
-	 LAu2Lq2KRLjJpiB6gKPi9Khbx+bQ9b865f5+sQXOZk8toKeMMs8WRFnbzj+5581ESOA==
+	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
+	b=hBU284V5Q41kaFc+m3QvMnkRl2OLM3dM6x5UpPZryMaZIUaTRGR96ExIIWLRtPgNy2Uc
+	 hS8AjE7vnvDAY2Y8mCGBOrqJxH1P4YfcdTwPxF/DZBTxW90vdjEMDDs6FAqQwIxEaPm9X
+	 MG/7msSSlc6dWCx24fdw413SuFPbMXpCZ91CwnHYCbH7imK647sE9n9Wk+XaNSLQZSrLp
+	 Bkf4oFvSfJKR6Z6ujUCo8wpUpKdAjZbVzGRD2EHHJCQX6PZAVlMwNGrWCGfArdAbCYkSO
+	 f9Gir+8VoSnciNI7OoDLMBn+R30etIyVaVuUcah8i3W2vecNTcVpg2fGi3aTL1pwVfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DEFF61F000D9;
-	Mon, 21 Dec 2026 08:10:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 44EA01F000E4;
+	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840648;
-	bh=gT3vv5+1vfigzXQcKDZ4W46m27tUt+qYdodapTB4WhE=;
+	s=k20260515; t=1797840654;
+	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YAd2thRo1TAS1OCqRkvisS2WFf/Bw9cwKpQtNx0fhSErixZjPNzyVUsL1044ZwtEK
-	 1ZGlTek0pmqsBZzAlBEJTNMhckSSUhPpY4+NfKtSR8c3WK5H4XBCUOrUajhejn2Y6s
-	 W+AqDzlyQnHS3XKvt8aby8NkVHlE4LsophXM4hvtKIWqt+TfDb0y5DKvgIM6uoqPdy
-	 rEfAna4z7BW0k3IqtLFPsX0AccWgy8HxaJfMhF2Oz6XkZLQtrhB740wtfBAZYcAb+T
-	 0UAY2fxrp/8J9RTV2jjmB3nXOrotNi33VDEYXGEbtnf8wCnUA0rJyGsdSbjWgydBQ5
-	 ZcA2BHQJuIyOA==
+	b=dw1bFH9PCdnpayluH54gsvq/ja7XQNCV/DoYn17/QRi+aAfj1Dzh3UX58xMvU1LYn
+	 Z+ae8wVBysWL1E3h6i+KjJvNgoDDKvYDYF6KfI4NWVkLbv72FCMa3PPZyBZPon2Jm9
+	 zGr6JBse2j1+/H2WrdV6zTvK9DingPMNdBiP1l9p9tDAK4hxRKknIqp3vQxf83rudq
+	 ThmMUVqAnWHkW1dMIruWrampm67fv1QrXt+MI907ps52a1xIr+q/53sPLA+XBQrSpm
+	 ttqMZJlgGaYcKI8RvgFdtnh8IINykm/AoLkKzH8ROJVyR4wmgo5DuGdL7ccmkusPqT
+	 P9FHEeHytZ+4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 754BC56065;
-	Mon, 21 Dec 2026 08:10:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CEB4656065;
+	Mon, 21 Dec 2026 08:10:53 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 08:10:43 +0000
-Subject: [PATCH] serial: 8250_mtk: clear the DMA enable when the port runs
- without DMA
+Date: Mon, 21 Dec 2026 08:10:53 +0000
+Subject: [PATCH] phy: mediatek: hdmi: Make the bias current properties
+ optional
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,25 +84,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-8250-mtk-dma-enable-v1-1-29fe5fa9d191@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw7CIBBFf6Vh7USKqNhfMS54jIJaahg0NQ3/L
- mhcnpv7WhhhCkhs6BaW8BUoTLFCv+qY9TpeEIKrzAQXu170CowEJbYcxnwDN2rAqM0dQRi52XM
- lD9JZVsOPhOcwf4uPpx/T01zR5tbWHEYTgkk6Wt+khuuIc4b/VDP5QHlK73avlPIBpzN64q4AA
- AA=
-X-Change-ID: 20261218-b4-8250-mtk-dma-enable-2b43708494dc
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
+Message-Id: <20261221-b4-mtk-hdmi-phy-bias-v1-1-0854a5a1a80e@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw6CMBBFf4V07URogIC/Ylz0MdjRUEinGgjpv
+ 9tqXJ6b+zoEYyBkcakOEfBNTIvP0JwqYZzydwSymYWsZd/IZgDdwhyf4OxMsLodNCmGXtV26Ka
+ x7UYrcnQNONH2rb3efswv/UATS1dxaMUIOihvXJEKnj1uEf5DxeSI4xL2ci6l9AFKbwIQrAAAA
+ A==
+X-Change-ID: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Erik Peterson <emcp@enser.io>
+Cc: dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840647; l=2381;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840653; l=1885;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=tFAT6Bx0bilm/ydTBzyGALoQJPvBehNA0DFmHGewEVU=;
- b=ltho5kA1d+2VJzG2qV6+amuFuDbyoVPQuPLXISQNzbCNWA2J6RLyHMRRWyFTDlscT7tV1pr0X
- 6kI0Hwx51ZjCRVrspetCZKpwclKOnx50joGU0Mg30kKTmuLCtyBEYiV
+ bh=G3Gs92+/1TlR3PBMGTNDxbMAtOlg9A+9eyvnwfYnDjk=;
+ b=SreJQoUVEBMWsMzf90Y5z8LRYccg8gvplxSCaGEwyH3OZQWf4kXpUxwrycokl2VjgaOJGC4Vk
+ XOXzyRP0/O1B1rCr0miyOxuqKZevgE3952Cl7/cCr8wC6ERL58lHn7Z
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -112,63 +115,51 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-MTK_UART_DMA_EN is only written when the driver sets the port up for DMA.
-A port that is used without DMA keeps the value a previous owner left
-there. If that value enables RX DMA, the UART raises no RX data or RX
-timeout interrupt, and received bytes stay in the FIFO.
-
-Clear the register at startup when the port has no DMA.
-
-Seen on an Amazon Fire HD 7 (2014, MT8135) after a kexec from the vendor
-3.10 kernel, which uses DMA on the UART of the Wi-Fi and Bluetooth chip:
-the first command to the chip timed out while its answer was waiting in
-the FIFO. With this patch the driver receives the answer.
+The binding lists mediatek,ibias and mediatek,ibias_up as optional, with
+defaults, but the driver fails to probe without them. Use the defaults.
 
 Prepared with help from an AI coding assistant.
 
-Fixes: 85b5c1dd0456 ("serial: 8250-mtk: add uart DMA support")
+Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
 Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
 further MT8135 patches that are not posted yet. The kernel was started by
-kexec from the vendor 3.10 kernel; a cold boot was not tested.
+kexec from the vendor 3.10 kernel; a cold boot was not tested. The
+PHY now probes without the two properties. HDMI output was not tested with
+a display.
 ---
- drivers/tty/serial/8250/8250_mtk.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/phy/mediatek/phy-mtk-hdmi.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
-index 3b6444f42221..91ba04bba437 100644
---- a/drivers/tty/serial/8250/8250_mtk.c
-+++ b/drivers/tty/serial/8250/8250_mtk.c
-@@ -191,8 +191,8 @@ static void mtk8250_dma_enable(struct uart_8250_port *up)
+diff --git a/drivers/phy/mediatek/phy-mtk-hdmi.c b/drivers/phy/mediatek/phy-mtk-hdmi.c
+index d063fc787c28..a5034e96d04c 100644
+--- a/drivers/phy/mediatek/phy-mtk-hdmi.c
++++ b/drivers/phy/mediatek/phy-mtk-hdmi.c
+@@ -142,14 +142,17 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(hdmi_phy->pll),
+ 				    "Failed to register PLL\n");
  
- static int mtk8250_startup(struct uart_port *port)
- {
--#ifdef CONFIG_SERIAL_8250_DMA
- 	struct uart_8250_port *up = up_to_u8250p(port);
-+#ifdef CONFIG_SERIAL_8250_DMA
- 	struct mtk8250_data *data = port->private_data;
++	/* Both are optional; these are the defaults in the binding */
++	hdmi_phy->ibias = 0xa;
+ 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias",
+ 				   &hdmi_phy->ibias);
+-	if (ret < 0)
++	if (ret < 0 && ret != -EINVAL)
+ 		return dev_err_probe(dev, ret, "Failed to get ibias\n");
  
- 	/* disable DMA for console */
-@@ -204,6 +204,14 @@ static int mtk8250_startup(struct uart_port *port)
- 		kfifo_reset(&port->state->port.xmit_fifo);
- 	}
- #endif
-+	/*
-+	 * A previous owner (bootloader, or the kernel before a kexec) may have
-+	 * left the port in DMA mode. Without DMA here the RX data and timeout
-+	 * interrupts are then never raised: received bytes only make DMA
-+	 * requests, and sit in the FIFO.
-+	 */
-+	if (!up->dma)
-+		serial_out(up, MTK_UART_DMA_EN, 0);
- 	memset(&port->icount, 0, sizeof(port->icount));
++	hdmi_phy->ibias_up = 0x1c;
+ 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias_up",
+ 				   &hdmi_phy->ibias_up);
+-	if (ret < 0)
++	if (ret < 0 && ret != -EINVAL)
+ 		return dev_err_probe(dev, ret, "Failed to get ibias_up\n");
  
- 	return serial8250_do_startup(port);
+ 	dev_info(dev, "Using default TX DRV impedance: 4.2k/36\n");
 
 ---
 base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261218-b4-8250-mtk-dma-enable-2b43708494dc
+change-id: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
 
 Best regards,
 --  
