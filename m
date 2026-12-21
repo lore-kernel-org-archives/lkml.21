@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851217;
-	b=GlFHhAnm+O8MtEbR+ZlBOeDR+yKfgH3cMNKLiOF4/6Z848AIp7ObsCwLFskLKB/wvfId
-	 F8uAWWigf2FBQWFVq2ZignYiZ7LcgJURVdvolGtXKJn30Fh681Os+JbzU6ZpBj2dMugW0
-	 qXutJVEmTjTfBMCrxofSXd6hEb5jA7hjbPtguFkrkOMIHDzPJnEeIdqiC1z73C5YOoqB9
-	 B9D/COKbemdIXjTFxJY91NqDb33Hjkg8Rw7OymsUazQGSvqhVgGLe/KqxQtG8CcuVAbR8
-	 mes8+BlM7c5slrRwEr6S3RsZ6qnxHObDlNgyvuZhuAIi84Ql798xVIWTXOCgYmOG/Vg==
+	t=1797851256;
+	b=msnlAlLCb2DxX12DOSgGXKF0rND7/C7YhRF0+fUMrPGJmbxYteujGpcmFkqRLu6qsT9L
+	 iz53kjSzX6LxozPoRrjux6QzyQ0bpZTKUuKkhVWUgvFyUDhPYUZJRKf4Efzv9p1j+YbFN
+	 1I3XXwyIYeQEUmW0YRONOPr2d8RMjIqQUNOwiInvdofwI6Rk88p4IjpvpR7aRWNOhh3xw
+	 Ug6bDEWy7NM0lxARbvbwgythcg5uk0QM2FkCFzsBuxKkKJBB8JPy6/xVUH76M0SRqvlGZ
+	 X/akSmsaUo6mVUIFEv4LgNC+c3/EFm9tBYqzTH1ZEssD4rIifGFfXcgGjmZr5xyKIig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851217;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Wlbns7DzDtStwY6L36oUXXo+5nvMRPDI//QxuxcuWGU=;
-	b=O5U7EnI0biYyOCBECGXI7vHScAdXUwI9/fLZGiYdX9yMJVofWfkhNxEZA3/Qn7HCZ9OL
-	 y5TG1Lg5rHlh19cBF8/j925Mjf7z00pS0F9Dfjol6vwexKGN2ciB2xl1Br+OGS60dGbVO
-	 vrZt5ePPTEwq7CjNELRsblBgJriW5eF6f8/sNAH+wPsktjm9vtri2oURVxBTHRDW2Yu/q
-	 Rzramd8LrGFkj1y5eCjCWWuu2HL8hE2oTaABjeRaDGGVLlLr1o5PkyvdDsSrX0OX61dns
-	 6cRCrNwOPHCxtrld9srBByhDnnnK+KdM+3hoymb2vhZLUo528kuGlS2j2XG5KDB9VCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=e+KinlLS8cm8RayWQ1PXudhfsKFiY6ZFm17SDaUtQzQ=;
+	b=uL3ZvaKILIchAQLQxRzZ920k/XM+5WHpy68ycBW8g6sPwoqqxVlXGYxqT3ACs3NHpGlJ
+	 bJKmkYNxtOtE4cB+4z/XDP/o9wL8NzCbreBZwsKLRGR1QQGiibEu7JxQ2Kfq0GpbCvTN0
+	 ZZaBaOTbRlLj01onNEecYdytbbRIBBDMfDKweO7B8dJfavBkMliTh5zvobPWkkJ1cHNuw
+	 oXTgZVgK6xi3KbKMdJ7/btiI0DxNlWJQlAAZ3DXieKTYadGf8wkmk2gIKb0/bG6bwhB0w
+	 1EuGpOf9UteFVrdOcP372x8u47+LGDXyVzAFk4tk0eeohhe7ipezsmhyBfdlEQHFwgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rOquxi7f;
-	arc=none smtp.remote-ip=203.205.221.235
-Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g5jwWkcP;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE603606A31A;
-	Mon, 21 Dec 2026 11:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE603606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29FD606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29FD606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rOquxi7f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797851206; bh=Wlbns7DzDtStwY6L36oUXXo+5nvMRPDI//QxuxcuWGU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=rOquxi7fFAGBu0UjVwCK6h334Fz3fn5VXo7FGBlv0Upa6a3xVJDMBhSggnRKEi8wr
-	 4Iiw3Dj0YrOhAw+QbgSwniEXgWpcwBIns6u1fkFXT/q5cAJFW20hIQQ+zXhO0osoga
-	 gr60nU+GILEcLc3JFjJMq6dXlxy4K2AHa5Mnh2OA=
-Received: from fedora ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 1AA9FA99; Mon, 21 Dec 2026 19:06:42 +0800
-X-QQ-mid: xmsmtpt1797851202tolsv8y3p
-Message-ID: <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XbZLRhQghWUrX8X9gqCzNnvc5TCeFmRIRkJqVYh5fjKEk9woXJy
-	 G3gAOTtLxVjIXMYdEgzWi8YSFzS4INWCATB2abYMzssLLnkS1mW1ZkjY43DO2ifoMQ1jA27hHUqT
-	 fbSz/0j3DAApUKV4WR2riw73mS/vO33n8I81PUQNz/WfBfSuGG1ZJHQG20fBZ+jTnzAogxzcxoi6
-	 IMKKx4yfs3ltFh6z8lH9f0u/TQVehFsFi0gCghlIhoMen/8mIOZ5k6N8z9uia2wHEccbsYpd7JAW
-	 QCY+OX36adr6C4HNC+NSDl6FxUhyOnx+ZaTUf8n7AMHmag568rQdIHiw1h7HMUfOIuoUt/QWqB8S
-	 t43dGZLIDbZxfbtKWhpgPMpXMLy+lWzLNO9YCcE6gDWQIn4uMmWkYH3vUcmtXC9GhbTCDrINmUes
-	 E2ILDVVmINNnr/z67QbtgekpDY7C1fPqgnb+L5YByBHinHNSH6cAuC3YD1fBvxo0+XRe+Ij0TAg3
-	 pI+MqC5QvvtqySi+SrGGiL1AQuwVSG0CgMNGAm6nz557vobt+JdZ4kLmjQKUNnhDqD3OQ+mA/Y6N
-	 xsp+CeV/Wv1Td7PjaWUxd2tcgYswF9V8Y8Zowly35jyBNGXHtifseYOt6Fz5oij1ofpWc+lEUDGO
-	 YHKftXgvkv5dCR7Nn+yzKL/TRfit3q5XNjpbCdqgf4R1/xnx0i81nMzLKUaqPMW/v6bZStuJK7Yn
-	 yFW+aRxhV5neGc5P3RuO18fc6KDdQe/E/s5Mev8nNVCWs6UsPYJpxkQeRnAPjIF/qi3JEDSDGGqE
-	 56UQpC7xhWMvMPG1ucboHU3DwJY0O3IFA7nlRHSfTLWD+Kmi2qmrbDir8v/ORv2CblpOI017F2oU
-	 naFkwFnz1gynmv+lU7Fsh9ar6Te7/wbm+ogAZ+b7l+vVRAGeUFN7CyAzI+M8cESxX0JQa+2oLFqI
-	 yotaJeAha3VIWIshcWGjyBh5fXcG9CayqBQvrybkHZqbkzY9v4yoJEqNnSWHDnRAfcxjCoD2f+c3
-	 A4SJjgen6paDdlH5xcyA8QFKksg7f796snJ8qQosTRQpqpN/WAfjvu9NnfiwpT+exTYsLQXmqmsY
-	 HzBYVv
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-Date: Mon, 21 Dec 2026 19:05:31 +0800
-From: NanamiKite <nanami@yosoro.hk>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, Uwe
- =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-X-OQ-MSGID: <20261221190531.33732525@fedora>
-In-Reply-To: <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
- <20261218-balcony-preachy-ce9fa28677f5@spud>
- <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
- <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g5jwWkcP
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so8329795e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:07:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797851254; x=1798456054; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e+KinlLS8cm8RayWQ1PXudhfsKFiY6ZFm17SDaUtQzQ=;
+        b=g5jwWkcPII+csfERJ8XrItdsZZDK+4if8pNA+enMDbk4Cv29PXMekPrSSyMF9p5ARJ
+         7lV7ELs7aG88fwro0klg11nt0SbVzpXSXea6JUYtozjUAXTEYBGHgH/wggprFTS0PAFs
+         UHdY2xCnfsUxQK1sLCFOciC2i1nLrk19ctVAeBIaBZRlM+5Sa4H3O59Z25aOKgCqJzZs
+         iB7PMCGIDl8RIuyVUnTBVRUV4hNJ7s7A8yqOVHJKo8WfEwMePyZgo3wqeVb8FzA+A/Nz
+         EoP0VC/9zy1JT4affhutsM0fpZWuvD5PBhtvz0rN65hYwh4g9++j33+SgT+Xto9e2qvQ
+         mFtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797851254; x=1798456054;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e+KinlLS8cm8RayWQ1PXudhfsKFiY6ZFm17SDaUtQzQ=;
+        b=kUyjWH2GkQ8SW6UiRUZfJHj72PuVMwT81LB9vGfnG1do0By1DzR2u8jEuXHahGf6u0
+         ehcxkGcoKk1JPQR0B2nIIb8Ls5d4INCEP3zDqF/OaathiIBVw/lWOPCVcU+C7GRAMXnf
+         cnwTr6M07HSiyoHxRHnGgStV0Ud4kHom5Lma03ErhKC8LkqEA0i6K9TVamoKjiOiw+ZE
+         Ttg1kSzHWvSPMBiKVyBnRsv1CYn/4XXTz+iaTab3inssftbVUNZJpwPM+xBE/FtNq/kR
+         X5m24l3LIqY5K/TWEKnUZSU1bhlD+rdQEbMdwi6CkRHK1RulzeMnDYdO8OJFcjtdBBXl
+         qRWw==
+X-Forwarded-Encrypted: i=1; AL+hErG/Xm0eTaiFPEMJunRaU+CCrdH9/L8LLWTjaa8PwrxDh8TkmIKMJ1oKVR+/+gqzcsmGPkd5WGoOqI1uQqk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8xbTDN9HgHf6yLh35roJrSKRDAqKvefqxxgR0fFUJxy/D8KrG
+	tiXGjmW2XMyWVzqJH797nzFL8De5M2UQ6lSlhATKTe5Gi7ovZDb8NC6vDLGNuMchjjgipf5ODhA
+	xVazxZb4=
+X-Gm-Gg: AZFdTZeL1K5YNWk25tDpeX0lxNsx5qqh1lHcN3C+bvBm7rb2pBL8XPs51RcFuP69JlQ
+	VUcCxE4naiJ9yJUhxaKwF7KfAigwLaKMiknWG8kCMmMP9P0zZJv2P3BoRbNgpwxLhel2Nd6CCRZ
+	TvtQTm+mFYgg9m+Z6kGide0wxdNRZitrJsG3ySyrkqOVz7FfrsFgAQMkCxRLjrzm/uwmPYplTCo
+	ya/kpGbt1hboOsPOvZtyLzRO2wYfj8IikQHkBgjGhXvKN+YJlOwUdG9sk923yjSPZbN070SlOQM
+	pn9mvCXSx/Rl//r7SxbBZATyhtuFxag9vRQSSNQSRrCGB6aKvF6JYail6zmolLBU4n9j7XqxnLy
+	3d/eR8dPkFamprtcWf164nkoZaTHNDKgqc5XqHgMHGsh9cbRQzaVjydA9useN8nul4JcMm0Bl5Z
+	VHFEMEDn9KKtDAjiNvlVN+jVuRUkg2vDufbrHap4+uvS61Lmc15+uzgv48Y0lRk7X7KcyxATGvm
+	DeIyYpHJLE5Te6Vv0utBoxqGDPGIOlZtSg7poAIh8ULYeMnOxJykwENo31cTGRWyqDoQqE7WJrV
+	rrbyeVmjoIXDSmaLKQ+beb+khLDHUvwlNn0ClhOppjehUmwd5kKzRP0=
+X-Received: by 2002:a05:600c:8b56:b0:4bd:46dd:e66e with SMTP id 5b1f17b1804b1-4bdb24f090dmr118093955e9.1.1797851254128;
+        Mon, 21 Dec 2026 03:07:34 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm206951895e9.11.2026.12.21.03.07.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:07:33 -0800 (PST)
+Message-ID: <154a721e48550437abf7d62ecb7706c161aebfc3.camel@linaro.org>
+Subject: Re: [PATCH 5/5] power: supply: max17042_battery: Read the
+ temperature from an io-channel
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: emcp@enser.io, Sebastian Reichel <sre@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+  Marek Szyprowski <m.szyprowski@samsung.com>, Sebastian Krzyszkowiak
+ <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, Rob
+ Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 21 Dec 2026 11:08:20 +0000
+In-Reply-To: <20261221-b4-max17042-v1-5-90ae61a26cc5@enser.io>
+References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+	 <20261221-b4-max17042-v1-5-90ae61a26cc5@enser.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,29 +107,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 10:44:33 +0100, Krzysztof Kozlowski
-<krzk@kernel.org> wrote:
-> Your message clearly suggests that it was some identity to be used,
-> not full name. Google seems to support that
+Hi Erik,
 
-Hi Krzysztof,
+On Mon, 2026-12-21 at 07:48 +0000, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
+>=20
+> When the gauge's CONFIG.TEX bit is set, the gauge does not measure
+> temperature, and its Temp register holds whatever the host last wrote.
 
-As a Google search shows, NanamiKite is a long-standing, traceable
-public identity that I consistently use across my open-source work.
+This is important. With TEX=3D=3D1, it actually relies on the host writing
+the temperature regularly. As-is, this leaves a mismatch between the
+MAX17042_TEMP and TEMP_ALERT_MIN/MAX registers as this patch only
+overrides reads of POWER_SUPPLY_PROP_TEMP and
+max17042_get_battery_health().
 
-It is also the same identity under which my Linux kernel patches are
-publicly tracked in subsystem development trees:
+* The hardware compares MAX17042_TALRT_Th against its internal
+  temperature register (MAX17042_TEMP)
+  POWER_SUPPLY_PROP_TEMP_ALERT_MIN / MAX are exposed and writable and
+  they program MAX17042_TALRT_Th.
 
-- i2c: i801: Add support for Intel Lunar Lake-M (i2c/i2c-2)
-- drivers/platform/x86/intel/hid.c (H3C MegaBook 14, review-ilpo-next)
+* ModelGauge's own internal temperature compensation (TempCo, FullCap,
+  RepCap, RepSOC) also relies on the host writing MAX17042_TEMP when
+  CONFIG.TEX is set.
 
-Per submitting-patches (commit d4563201f33a), a known identity is
-sufficient for the DCO, and I stand behind the certification under
-this identity.
 
-Best regards,
-NanamiKite
+Still supporting POWER_SUPPLY_PROP_TEMP_ALERT_MIN/MAX gives a false
+sense of safety with the patch as-is.
 
+At least, the commit message should state the limitation. Maybe
+a follow-up patch should write the temperature regularly when TEX=3D=3D1.
+Something like:
+
+* at probe (and after any POR init, which resets Temp)
+* on resume
+* on max17042_get_temperature() calls
+* on external_power_changed / SoC IRQ
+* periodically and more often than AvgTA
+
+Cheers,
+Andre'
