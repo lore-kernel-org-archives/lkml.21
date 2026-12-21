@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854742;
-	b=bm5MVnvo98WDrxqufeIKNiEuJldpAzyG7gJhMtfay8emQztUJv9SpZsj/UFNSSj5ReuF
-	 eKCk8TihhlUqFhq7OBcozIpP7b/yOFCNR6+/OAbKJ7tvYJAZx5ibDhf4OLyEHBeyordLC
-	 FszHt8acRu2ELMOt1NFo07Zo3asTCMP1DpLp6C+IDRryx6SDsquCiaQjBtBYLUtZ7Zk9g
-	 66Cuio5f9C2D+ENrZ5uUnSkbWORvCE/W6tsRQYgYGgfQFq2USKlV8LtRAdwOMspJmYA9q
-	 kVD9cd0A09fDFsWAEix/otbcaKchB2mg036pmuaj3lOqKErpNMn4PYFOd4iEe3J5FAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854742;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=;
-	b=40u/RI0EMImOiClAaQtNMOrCRKE1VG5ymD262uxjeGWUeS5SdB10OIGz78ctchBNWgVW
-	 HRdz+sBU86QZiwiH6VAKi2+W5/suxGG3Xo77CdEaPBUJU9zkw1QoxnKVM22BsopmL4bYs
-	 RJpDTiqsRIErGt1ADH/DeJgwKFD2bQE4u23Lji08BtyevxmJgxrSWOfGgez1qkA68WoXM
-	 pUeAryxfxxZqYYaseI1Xy5KtXPJfAk86eegvBfANcrb8M9xjFAyeTfsJQacLlZ4p74luI
-	 KOxauxi2dAzPTWP08EzYdiqFncVrEglJcl0SgJJklX1lIdKe2BTnhyiudhpgEdOA5PQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TgBPi7vN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="QGg/CxM5";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797854768;
+	b=oJgrXnT10P+2Yd45/VK+7qYNH48CCSnbNCe0nh+HVs0EaXfoKDaebhIvG1Dp9+91eDgd
+	 HEFTcVv2PqirjdHr3ViimrD0K3AF8MdD9mp0LdYO4i1eacMC+L5oNVqbtBBcVlxwYgW1c
+	 R7z2ymmp08rtQXDjUBaoSfRQ/QIowccBQ3wvx3d3dGlSIEOxCDjodPgUAIPF/KgvDi1Wn
+	 XGnLik6EaM0/4Hb6fR6OZwbPlMKMHNd1m5soWkzF7VM3NqJL+Qc8D9CZzW5e1iBJStTck
+	 NU+hAclktRVJb1a/qU8/0e1DPoikhgxkm0fPa+XCif+lnphPWZAh3f/cPqimyhFMacQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854768;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/LVlqu/fD1kwmGZkruRUo03Mx82Q76HlLZX1mn02NCc=;
+	b=euc6X/iR+M0uEm7pugxUYvRyXwALdASmyrx0gg+cXqdd4asAdkeKSZ3BnhJSI5NO1doS
+	 ASR3aEjHWqUhJZmXsrbt1FknLzZwV7/90qyVtYJnmYkujvkE54g+64RCft2M+k2rLGlTM
+	 2TxSM/V4FuorDDHccwjXAqg9mIDfjrFnmN7AA+hs8zQrEKXTDabNHl5eFSW7ePvGehPwU
+	 v9H1JGlB6ZInzmS0oWm1nfgnq9fdOxWEyTjZ4n9uZluOEWt3BHL7naTKA6DQ7Jg2bKS91
+	 rlLCxksmNWV6gPIjf1dT5mHjszf/yHGougAer8bWVy9SS/n7QDYKnvb2i3u0wDWtTtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAo7Rkvr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC812606A31A;
+	Mon, 21 Dec 2026 12:06:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAo7Rkvr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797854767;
+	b=STJG9B3bcIr/4+krlKhbCgF2XwEHqKUy0ozBCX0hSFKx4sb2OlEwhNnFfCLM1KHCNpjA
+	 YjRXC3eA/ejUwDrnyyQdDz4vOeGFCxoJuVUT9PuRO31b6Gd6jO6o2awF1GZcKuDPITaUj
+	 pmbN7ABBSKzzVMGLsNHKNOXy+lded31SPIRKkwX0KLIn4C4HaNst3DXVyg8eotqm2F7Ez
+	 jZB8U8dw9JRjwxzJxolHP+STLLADciNZBu4JuXrG56tiUjUG4e2bVeaI3/NAGYlQxxVpA
+	 S/D0NPGnDCPcXGVbovhh2UJ5pECZdiUNMGP4mt29nptj2t7dYwiOfJ5MqTPRd0b5pQg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797854767;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/LVlqu/fD1kwmGZkruRUo03Mx82Q76HlLZX1mn02NCc=;
+	b=H52bIPpnY+BBr9eITQ6WduN5pyE95SKUECsozy58fANRvwhTyA0oV78Tp3RwXLYQz5fa
+	 q52MiFDY9054XzCa2FS48feBtFZlHRVLwY/KcI/dpNG2WVinQUXrQ3+IHgczR2lfIM9RX
+	 ohKwklNStZFQaNv1VQgYOFydYGh8u1MQfOLQAsrzPZkfjDa6gEz1ZdMGN+frSuk4nVcBC
+	 Fbg5gbdhj+Hef5ZyTBBv2YdsrbXgH6lmC5JXSCHQhK7AG3lFRr4oPB+ysDgzS1WkCdRVo
+	 3iSA+l68YbuSQTXgokSlsjNKT1eYq/AwgH+6/C0ZhGSVXvc2p1tXtTqw0yyVbKbuLKQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C009C606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C009C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TgBPi7vN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QGg/CxM5
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVLCA1036905
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:05:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=; b=TgBPi7vN1P3+4i3T
-	u+OQmUiK7oXIoKCGL+r0HstuPRiEWkCEHcv4s1U8nUBaSo8wvNIPAMB9U4gBFPld
-	nRJJSDpwVA0HX7Likq1uLPdgjXmL3X9TasqTZg/Y03IhYLdysdyzwUGFicQ/WBj2
-	RDHb39WiXrLWYgttAieXba0VyfNI6LWWa1ZaFAcv3mQHSeE7CJ7AR7U8g7btX/lv
-	2wC7PvV9Mee2Hzm4v98r+XWpca8jZ7PquxXBgjekjxtaBLgx/Bwb5DtvHxjhpNBg
-	aOyLoH/JaIyvD4EfaQGanNnyDoXYxhfctmDZUA8w/lCFdeh3IuLte0Oogyx/3dUd
-	eEg73g==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh3pn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:05:41 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f24b84d7f3so1198866b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:05:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797854740; x=1798459540; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=;
-        b=QGg/CxM53RFLvnxzyuuuwRQmzTmuRqrYD0SKFInpRBkn0FARKXp2/riBPdy62LOTcN
-         YRfn3YTVQwSoOQKYotXDwOb6dDiBjbANdLyqe/N/gNtKAZnFq0S7J5Dh+LRictZKxyDC
-         duqltDEYURH985ALk7E5hhX1BJQiPq5yIksWggC9a7do1IMtPuqz5qSFoMnxfYk90KhQ
-         F7FB/YBa4t1is/zCRT5m/Lshn1ZjZ6pkNyipiulsp9pPaAO1JUhXwS95sb9iuK3hccDw
-         2t3f141uft4qYAnFWWy4WTEPwwmKsSDJlsLGI26qvWTXxW+39D5ginccM7mhNBpz+0/L
-         Lrtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854740; x=1798459540;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=;
-        b=ztoVI9rjPzBXcIaRmyWh7Rw9ZQKAdAlo8tz0K/eVBomzPJcIZ7EJOX049u8zva9Lbc
-         /b/ZB46S/YH5kNLmpTNLBceAYLD/LVXvhwus53Xaoyq8iKKBOaf4skahe5sfqS2qKS31
-         x6ngRULSEDhAKrFWYfK5w3Cyqkx3R72I0+0fXSvsWRiAsSJ++n2Ol2JRgWJXXRc8C4iF
-         7r94okPyecSPSTu26swT3aXzEYrKkmjRl2io/AXMLD8rdFbZVmCV6wZ21cyjdo/h8gpk
-         LvhTI1Dsg2H4u5o8dZpf2qrmMIg0uiLf1o17+6ItjmgA9zSpNDWjPvEbZLskQmHqkZf5
-         49rg==
-X-Forwarded-Encrypted: i=1; AL+hErEM4DPWZS5lj/mZ0fTug+z8X+b4hkcv3FJrSTlyU7/SKadSZLuh/HkQzzFpH5Ef4kHQy/Lo8diqqM1HUVQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8AgLWeBpSAChxvLpyKsT0vlF0MIN5SjN8MlPLuAcoHrtEqEnY
-	HdbRb9IYpwHJ6AAqay0MXks1iupmpDyMlLe9l04HOHVngZ0D9PGTenMNJ/L+B+ntW0a+h9vUiL2
-	dGQbdzCvILxtYVjiufO0omjsXPlh67NiXRYwRIomIKHiqKbG8OwgGup45OlNWGz6N8OM=
-X-Gm-Gg: AZFdTZfR60y5/ZoYGvNHEjGYbjAaG6TPamjzb9xQcdZDqrGowyO0Bnfic4OKLO0D/Ls
-	qSwkSyoPNA5DAAjXJanPWVFYsoDcw5SOnEfkkr4biy/YAIVsYnG7ICZXy2LjxZJZpg3oQnInWxY
-	3ClN84w8zoKTpL1ptfzJJdpwqpPQFAirROAT0eQFMUDEhTaAlNj86372++pppdTFV/i93XcJ87P
-	UWIqpQ2MRWZ7SwFfdoF+PstCaHooQ9+osA9siGE7VPmh/gQRPNIhTf/pewZGaKDXnxor0daAuJr
-	3IbxffYqKMqcobjsxLkZRhAcZDZMw2dU/WwPUS+UnYrU2iQEH270a5q2ENqcSPkJ0kTgbtIwNn5
-	f6XatosZqj1xVvTQSQKBT2b7+SDd5cINHWpNNdg6iw9iQ8AtuHm06lLBpEv16shaYYNXipxnyDA
-	zeHbKEsSKZjScljUBj2w==
-X-Received: by 2002:a05:6a00:4193:b0:8e0:9b97:67d2 with SMTP id d2e1a72fcca58-8f2460e33e7mr5691664b3a.50.1797854740049;
-        Mon, 21 Dec 2026 04:05:40 -0800 (PST)
-X-Received: by 2002:a05:6a00:4193:b0:8e0:9b97:67d2 with SMTP id d2e1a72fcca58-8f2460e33e7mr5691621b3a.50.1797854739525;
-        Mon, 21 Dec 2026 04:05:39 -0800 (PST)
-Received: from [10.204.79.28] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098690sm5429605b3a.2.2026.12.21.04.05.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 04:05:39 -0800 (PST)
-From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
-Message-ID: <a768dfee-fcd9-4c67-892b-19c4f73817ad@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 17:35:33 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 8E4D11F000D9;
+	Mon, 21 Dec 2026 12:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797854767;
+	bh=/LVlqu/fD1kwmGZkruRUo03Mx82Q76HlLZX1mn02NCc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UAo7RkvruYn/xHfu6UFJ0Pyod+dwZyCQxGbNkR6+poiVSHOEyjlxwH782aejP0qdQ
+	 bMU0jrJ7DbDid/cW3aAIL236BasU7gHymh+C4obXuFh+NkQp7uG5dtC7FT4Un3VLeO
+	 VfN3O4vU0TEhC88pkZFqHSDVWSSkWO35bC8UcMtjAfGOGw6VWmtSYr2uMwJuPT/G5w
+	 ZZ5Hug4lD3e8UWXAD5YWOa4Z0RKjQWDKnGb45ZSKhXHkl85c68bJN7huhQc9zwJm+J
+	 qyG+VTM38m7JWkLzLCos8smWabrfE6FFGIzBXqAtzQCIEYAUhjuCmE0M6/0SmSh0wy
+	 peXCfYNQe4uiw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1FED35621A;
+	Mon, 21 Dec 2026 12:06:06 +0000 (UTC)
+From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 13:06:03 +0100
+Subject: [PATCH] staging: media: atomisp: remove unnecessary return
+ statements
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,169 +83,447 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/6] drm/msm/dpu: rework layer mixer allocation and
- mode limits
-To: Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov
- <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Xilin Wu <sophon@radxa.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-References: <20261008-lm_fixes_final-v4-0-fa986071c3c1@oss.qualcomm.com>
- <396781e8-8115-4524-87a8-ec989330ce4f@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <396781e8-8115-4524-87a8-ec989330ce4f@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-kernel-fix-atomisp-remove-redumdamt-return-v1-1-a9c9fa1d67bf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACoWKWsC/yWNQQ7CMAwEv1L5jCVioVLxFcQhbQwYSFI5SYVU9
+ e8YOO3OYXdWKKzCBU7dCsqLFMnJwO06mO4+3RglGAPtqXdEDp+siV94lTf6mqOUGZVjXtgitBh
+ 8rNZq04Q8+AMNfBw99WCHs7LNfrLz5c+ljQ+e6tcA2/YBF3SqhI4AAAA=
+X-Change-ID: 20261221-kernel-fix-atomisp-remove-redumdamt-return-e8a428e7ba26
+To: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-staging@lists.linux.dev, 
+ =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854764; l=16198;
+ i=thedirtypanda001@gmail.com; h=from:subject:message-id;
+ bh=78BePSN2IuwtBqJgWs3UL+C99+DhzPAvz3DwinVEoXU=;
+ b=kymjeJXx66T+6yz1KpxQeCRixABKbk6uvanDaO7miagTDUJ6yy2BQL1iIgakK/OLnfQ2SWbqk
+ 7Tzexw6W0qaCYI2Cn/RBbKu5yg1rgISvwtUSRjrj54dXzcvjU5bSc3/
+X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
+ pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
+X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
+ with auth_id=1840
+X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
+Reply-To: thedirtypanda001@gmail.com
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX45EpSelpNS9d
- +tKIHupek7uZNMjDDgl3p2fOU8lOFpncO5vAf4f6vhntSMYpfBsbUXgyXAe9sTggHSMAtNlwzo9
- EeS80cilBynH22ytMaxdW61KhS22xXVqzepKLT0kF8UE6Y7/EIQvyntnsk0GkYxkVl21OfGpFuC
- rx8wzoNaGJpIDJu1NhQzY2Vj+8bpx93EgDJIK6b+q7EsvSdXddM1fZpX2Kc4fcSeaQPYMziiVgN
- YALQZibPIqn0dHZwKvV6euvFlong1CPfuihCFfI9DQ7UTo9nln0jHMFJG+gRUn7fCji0k4DQjO3
- 0TRhIUmC68uc0KyF5jPXbNPo67xFzL1SZzcdqckTQcw480DnJ0rfcPPQILIsiQDVgl8QZmwslkW
- i9bQpPzvSB99imGmsTdoMY6fZS/70PsT0EhHuBNoyI/K8qIkxmBVuoUz+ARuPw5tmSnA63XBGjs
- yp0U//aWoJA0oCPRRXQ==
-X-Proofpoint-GUID: 72EL0M8j96aF4cTF2Bo3vgOimwW8pIqr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfXz7xE8uve+LAm
- BQI+GRKbJoX5Tf7MTf44LfTPBkI3kWctE5sJBF5yG8I2QyJ+NZxuHj7tLBIZ99dcdsr+S6uKrUC
- xR0N6e4B8hy1c4YyMM2GFbatL1IZpcs=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b291615 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=tZXA9R64PLuooBCueccA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: 72EL0M8j96aF4cTF2Bo3vgOimwW8pIqr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210030
+
+From: Jessica Höck <thedirtypanda001@gmail.com>
+
+Remove redundant return statements at the end of void functions in
+frame.c, event_fifo_private.h and pci/hive_isp_css_common/host/.
+
+Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
+---
+ .../pci/hive_isp_css_common/host/event_fifo_private.h        |  1 -
+ .../atomisp/pci/hive_isp_css_common/host/fifo_monitor.c      |  5 -----
+ .../pci/hive_isp_css_common/host/fifo_monitor_private.h      |  3 ---
+ .../atomisp/pci/hive_isp_css_common/host/gp_device_private.h |  1 -
+ .../atomisp/pci/hive_isp_css_common/host/gpio_private.h      |  1 -
+ .../atomisp/pci/hive_isp_css_common/host/input_formatter.c   |  8 --------
+ .../pci/hive_isp_css_common/host/input_formatter_private.h   |  1 -
+ .../staging/media/atomisp/pci/hive_isp_css_common/host/irq.c | 12 ------------
+ .../media/atomisp/pci/hive_isp_css_common/host/irq_private.h |  1 -
+ .../staging/media/atomisp/pci/hive_isp_css_common/host/isp.c |  1 -
+ .../media/atomisp/pci/hive_isp_css_common/host/isp_private.h |  2 --
+ .../staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c |  2 --
+ .../media/atomisp/pci/hive_isp_css_common/host/sp_private.h  |  8 --------
+ drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c  |  4 ----
+ 14 files changed, 50 deletions(-)
+
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h
+index e77d7cf61356..f9823b9c2246 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h
+@@ -20,7 +20,6 @@ STORAGE_CLASS_EVENT_C void event_wait_for(const event_ID_t ID)
+ 	assert(ID < N_EVENT_ID);
+ 	assert(event_source_addr[ID] != ((hrt_address) - 1));
+ 	(void)ia_css_device_load_uint32(event_source_addr[ID]);
+-	return;
+ }
+ 
+ STORAGE_CLASS_EVENT_C void cnd_event_wait_for(const event_ID_t ID,
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c
+index f0de78815456..9aee5ebb2004 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c
+@@ -492,8 +492,6 @@ void fifo_channel_get_state(
+ 		assert(0);
+ 		break;
+ 	}
+-
+-	return;
+ }
+ 
+ void fifo_switch_get_state(
+@@ -514,8 +512,6 @@ void fifo_switch_get_state(
+ 	state->is_none = (data == HIVE_ISP_CSS_STREAM_SWITCH_NONE);
+ 	state->is_sp = (data == HIVE_ISP_CSS_STREAM_SWITCH_SP);
+ 	state->is_isp = (data == HIVE_ISP_CSS_STREAM_SWITCH_ISP);
+-
+-	return;
+ }
+ 
+ void fifo_monitor_get_state(
+@@ -537,7 +533,6 @@ void fifo_monitor_get_state(
+ 		fifo_switch_get_state(ID, sw_id,
+ 				      &state->fifo_switches[sw_id]);
+ 	}
+-	return;
+ }
+ 
+ static inline bool fifo_monitor_status_valid(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h
+index 53a3fb796aab..123cb89cf3ee 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h
+@@ -31,8 +31,6 @@ STORAGE_CLASS_FIFO_MONITOR_C void fifo_switch_set(
+ 	(void)ID;
+ 
+ 	gp_device_reg_store(GP_DEVICE0_ID, FIFO_SWITCH_ADDR[switch_id], sel);
+-
+-	return;
+ }
+ 
+ STORAGE_CLASS_FIFO_MONITOR_C hrt_data fifo_switch_get(
+@@ -56,7 +54,6 @@ STORAGE_CLASS_FIFO_MONITOR_C void fifo_monitor_reg_store(
+ 	assert(FIFO_MONITOR_BASE[ID] != (hrt_address) - 1);
+ 	ia_css_device_store_uint32(FIFO_MONITOR_BASE[ID] + reg * sizeof(hrt_data),
+ 				   value);
+-	return;
+ }
+ 
+ STORAGE_CLASS_FIFO_MONITOR_C hrt_data fifo_monitor_reg_load(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h
+index 71f20992ee98..f43e79a39f4d 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h
+@@ -22,7 +22,6 @@ STORAGE_CLASS_GP_DEVICE_C void gp_device_reg_store(
+ 	assert(GP_DEVICE_BASE[ID] != (hrt_address) - 1);
+ 	assert((reg_addr % sizeof(hrt_data)) == 0);
+ 	ia_css_device_store_uint32(GP_DEVICE_BASE[ID] + reg_addr, value);
+-	return;
+ }
+ 
+ STORAGE_CLASS_GP_DEVICE_C hrt_data gp_device_reg_load(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h
+index bcf6538ac0dc..27809117dde6 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h
+@@ -18,7 +18,6 @@ static inline void gpio_reg_store(
+ 	OP___assert(ID < N_GPIO_ID);
+ 	OP___assert(GPIO_BASE[ID] != (hrt_address) - 1);
+ 	ia_css_device_store_uint32(GPIO_BASE[ID] + reg * sizeof(hrt_data), value);
+-	return;
+ }
+ 
+ static inline hrt_data gpio_reg_load(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c
+index c353461dcdf2..d2ac87fdfb4a 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c
+@@ -64,8 +64,6 @@ void input_formatter_rst(
+ 	 */
+ 	if (!HIVE_IF_BIN_COPY[ID])
+ 		input_formatter_reg_store(ID, addr, rst);
+-
+-	return;
+ }
+ 
+ unsigned int input_formatter_get_alignment(
+@@ -87,7 +85,6 @@ void input_formatter_set_fifo_blocking_mode(
+ 		input_formatter_reg_store(ID,
+ 					  HIVE_IF_BLOCK_FIFO_NO_REQ_ADDRESS, enable);
+ 	}
+-	return;
+ }
+ 
+ void input_formatter_get_switch_state(
+@@ -120,8 +117,6 @@ void input_formatter_get_switch_state(
+ 					   _REG_GP_IFMT_input_switch_fsync_lut);
+ 	state->if_input_switch_ch_id_fmt_type = gp_device_reg_load(GP_DEVICE0_ID,
+ 						_REG_GP_IFMT_input_switch_ch_id_fmt_type);
+-
+-	return;
+ }
+ 
+ void input_formatter_get_state(
+@@ -201,8 +196,6 @@ void input_formatter_get_state(
+ 				HIVE_IF_FSM_VECTOR_SUPPORT);
+ 	state->sensor_data_lost = input_formatter_reg_load(ID,
+ 				  HIVE_IF_FIFO_SENSOR_STATUS);
+-
+-	return;
+ }
+ 
+ void input_formatter_bin_get_state(
+@@ -230,5 +223,4 @@ void input_formatter_bin_get_state(
+ 			 HIVE_STR2MEM_DUAL_BYTE_INPUTS_ENABLED_REG_ADDRESS);
+ 	state->en_status_update = input_formatter_reg_load(ID,
+ 				  HIVE_STR2MEM_EN_STAT_UPDATE_ADDRESS);
+-	return;
+ }
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h
+index 6b6ba49656e5..823861f2abe3 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h
+@@ -22,7 +22,6 @@ STORAGE_CLASS_INPUT_FORMATTER_C void input_formatter_reg_store(
+ 	assert(INPUT_FORMATTER_BASE[ID] != (hrt_address)-1);
+ 	assert((reg_addr % sizeof(hrt_data)) == 0);
+ 	ia_css_device_store_uint32(INPUT_FORMATTER_BASE[ID] + reg_addr, value);
+-	return;
+ }
+ 
+ STORAGE_CLASS_INPUT_FORMATTER_C hrt_data input_formatter_reg_load(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c
+index 61dea386361a..6ca8fcd61b36 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c
+@@ -60,7 +60,6 @@ void irq_clear_all(
+ 
+ 	irq_reg_store(ID,
+ 		      _HRT_IRQ_CONTROLLER_CLEAR_REG_IDX, mask);
+-	return;
+ }
+ 
+ /*
+@@ -104,8 +103,6 @@ void irq_enable_channel(
+ 		      _HRT_IRQ_CONTROLLER_MASK_REG_IDX, mask);
+ 
+ 	irq_wait_for_write_complete(ID);
+-
+-	return;
+ }
+ 
+ void irq_enable_pulse(
+@@ -120,7 +117,6 @@ void irq_enable_pulse(
+ 	/* output is given as edge, not pulse */
+ 	irq_reg_store(ID,
+ 		      _HRT_IRQ_CONTROLLER_EDGE_NOT_PULSE_REG_IDX, edge_out);
+-	return;
+ }
+ 
+ void irq_disable_channel(
+@@ -150,8 +146,6 @@ void irq_disable_channel(
+ 		      _HRT_IRQ_CONTROLLER_CLEAR_REG_IDX, me);
+ 
+ 	irq_wait_for_write_complete(ID);
+-
+-	return;
+ }
+ 
+ enum hrt_isp_css_irq_status irq_get_channel_id(
+@@ -212,7 +206,6 @@ void irq_raise(
+ 			    (unsigned int)addr, 1);
+ 	gp_device_reg_store(GP_DEVICE0_ID,
+ 			    (unsigned int)addr, 0);
+-	return;
+ }
+ 
+ bool any_virq_signal(void)
+@@ -251,7 +244,6 @@ void cnd_virq_enable_channel(
+ 			irq_disable_channel(IRQ0_ID, IRQ_NESTING_ID[ID]);
+ 		}
+ 	}
+-	return;
+ }
+ 
+ void virq_clear_all(void)
+@@ -260,8 +252,6 @@ void virq_clear_all(void)
+ 
+ 	for (irq_id = (irq_ID_t)0; irq_id < N_IRQ_ID; irq_id++)
+ 		irq_clear_all(irq_id);
+-
+-	return;
+ }
+ 
+ enum hrt_isp_css_irq_status
+@@ -302,8 +292,6 @@ void virq_clear_info(struct virq_info *irq_info)
+ 
+ 	for (ID = (irq_ID_t)0 ; ID < N_IRQ_ID; ID++)
+ 		irq_info->irq_status_reg[ID] = 0;
+-
+-	return;
+ }
+ 
+ enum hrt_isp_css_irq_status virq_get_channel_id(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h
+index ae0a8466a70a..5e27f053f00c 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h
+@@ -21,7 +21,6 @@ STORAGE_CLASS_IRQ_C void irq_reg_store(
+ 	assert(ID < N_IRQ_ID);
+ 	assert(IRQ_BASE[ID] != (hrt_address) - 1);
+ 	ia_css_device_store_uint32(IRQ_BASE[ID] + reg * sizeof(hrt_data), value);
+-	return;
+ }
+ 
+ STORAGE_CLASS_IRQ_C hrt_data irq_reg_load(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c
+index 39cccbfa3fca..17a04ac623ff 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c
+@@ -27,7 +27,6 @@ void cnd_isp_irq_enable(
+ 		isp_ctrl_clearbit(ID, ISP_IRQ_READY_REG,
+ 				  ISP_IRQ_READY_BIT);
+ 	}
+-	return;
+ }
+ 
+ /* ISP functions to control the ISP state from the host, even in crun. */
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h
+index 177770a9bc1d..13c1015d9f86 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h
+@@ -64,7 +64,6 @@ STORAGE_CLASS_ISP_C void isp_ctrl_setbit(
+ 	hrt_data	data = isp_ctrl_load(ID, reg);
+ 
+ 	isp_ctrl_store(ID, reg, (data | (1UL << bit)));
+-	return;
+ }
+ 
+ STORAGE_CLASS_ISP_C void isp_ctrl_clearbit(
+@@ -75,7 +74,6 @@ STORAGE_CLASS_ISP_C void isp_ctrl_clearbit(
+ 	hrt_data	data = isp_ctrl_load(ID, reg);
+ 
+ 	isp_ctrl_store(ID, reg, (data & ~(1UL << bit)));
+-	return;
+ }
+ 
+ STORAGE_CLASS_ISP_C void isp_dmem_store(
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c
+index 70d118fe1e70..87d89eab7f2c 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c
+@@ -12,7 +12,6 @@ void mmu_set_page_table_base_index(
+     const hrt_data		base_index)
+ {
+ 	mmu_reg_store(ID, _HRT_MMU_PAGE_TABLE_BASE_ADDRESS_REG_IDX, base_index);
+-	return;
+ }
+ 
+ hrt_data mmu_get_page_table_base_index(
+@@ -25,7 +24,6 @@ void mmu_invalidate_cache(
+     const mmu_ID_t		ID)
+ {
+ 	mmu_reg_store(ID, _HRT_MMU_INVALIDATE_TLB_REG_IDX, 1);
+-	return;
+ }
+ 
+ void mmu_invalidate_cache_all(void)
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h
+index c69778411f2f..b03ae6658df3 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h
+@@ -21,7 +21,6 @@ STORAGE_CLASS_SP_C void sp_ctrl_store(
+ 	assert(ID < N_SP_ID);
+ 	assert(SP_CTRL_BASE[ID] != (hrt_address)-1);
+ 	ia_css_device_store_uint32(SP_CTRL_BASE[ID] + reg * sizeof(hrt_data), value);
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C hrt_data sp_ctrl_load(
+@@ -51,7 +50,6 @@ STORAGE_CLASS_SP_C void sp_ctrl_setbit(
+ 	hrt_data	data = sp_ctrl_load(ID, reg);
+ 
+ 	sp_ctrl_store(ID, reg, (data | (1UL << bit)));
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C void sp_ctrl_clearbit(
+@@ -62,7 +60,6 @@ STORAGE_CLASS_SP_C void sp_ctrl_clearbit(
+ 	hrt_data	data = sp_ctrl_load(ID, reg);
+ 
+ 	sp_ctrl_store(ID, reg, (data & ~(1UL << bit)));
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C void sp_dmem_store(
+@@ -74,7 +71,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store(
+ 	assert(ID < N_SP_ID);
+ 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
+ 	ia_css_device_store(SP_DMEM_BASE[ID] + addr, data, size);
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C void sp_dmem_load(
+@@ -86,7 +82,6 @@ STORAGE_CLASS_SP_C void sp_dmem_load(
+ 	assert(ID < N_SP_ID);
+ 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
+ 	ia_css_device_load(SP_DMEM_BASE[ID] + addr, data, size);
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C void sp_dmem_store_uint8(
+@@ -98,7 +93,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store_uint8(
+ 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
+ 	(void)ID;
+ 	ia_css_device_store_uint8(SP_DMEM_BASE[SP0_ID] + addr, data);
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C void sp_dmem_store_uint16(
+@@ -110,7 +104,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store_uint16(
+ 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
+ 	(void)ID;
+ 	ia_css_device_store_uint16(SP_DMEM_BASE[SP0_ID] + addr, data);
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C void sp_dmem_store_uint32(
+@@ -122,7 +115,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store_uint32(
+ 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
+ 	(void)ID;
+ 	ia_css_device_store_uint32(SP_DMEM_BASE[SP0_ID] + addr, data);
+-	return;
+ }
+ 
+ STORAGE_CLASS_SP_C uint8_t sp_dmem_load_uint8(
+diff --git a/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c b/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c
+index 8614efc28b19..ae952df03cc6 100644
+--- a/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c
++++ b/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c
+@@ -525,7 +525,6 @@ static void frame_init_nv_planes(struct ia_css_frame *frame,
+ 	frame_init_plane(&frame->planes.nv.y, y_width, y_stride, y_height, 0);
+ 	frame_init_plane(&frame->planes.nv.uv, uv_width,
+ 			 uv_stride, uv_height, y_bytes);
+-	return;
+ }
+ 
+ static void frame_init_yuv_planes(struct ia_css_frame *frame,
+@@ -558,7 +557,6 @@ static void frame_init_yuv_planes(struct ia_css_frame *frame,
+ 		frame_init_plane(&frame->planes.yuv.v, uv_width, uv_stride,
+ 				 uv_height, y_bytes + uv_bytes);
+ 	}
+-	return;
+ }
+ 
+ static void frame_init_rgb_planes(struct ia_css_frame *frame,
+@@ -575,7 +573,6 @@ static void frame_init_rgb_planes(struct ia_css_frame *frame,
+ 			 width, stride, height, 1 * bytes);
+ 	frame_init_plane(&frame->planes.planar_rgb.b,
+ 			 width, stride, height, 2 * bytes);
+-	return;
+ }
+ 
+ static void frame_init_qplane6_planes(struct ia_css_frame *frame)
+@@ -599,7 +596,6 @@ static void frame_init_qplane6_planes(struct ia_css_frame *frame)
+ 			 width, stride, height, 4 * bytes);
+ 	frame_init_plane(&frame->planes.plane6.b_at_r,
+ 			 width, stride, height, 5 * bytes);
+-	return;
+ }
+ 
+ static int frame_allocate_buffer_data(struct ia_css_frame *frame)
+
+---
+base-commit: 56a798102047d888d67c291556c659daff140593
+change-id: 20261221-kernel-fix-atomisp-remove-redumdamt-return-e8a428e7ba26
+
+Best regards,
+--  
+Jessica Höck <thedirtypanda001@gmail.com>
 
 
-On 11-10-2026 01:22, Mahadevan P wrote:
-> On 10/8/2026 10:53 PM, Mahadevan P wrote:
->
->> Currently, the DPU driver bases LM reservation off of the maximum
->> supported width for the layer mixer and an arbitrary MAX_HDISPLAY_SPLIT.
->> However, these limits are not hardware limits meaning that a single LM
->> can support higher resolutions.
->>
->> Switch to basing LM reservation off of PINGPONG and DSC encoder hardware
->> limits.
->>
->> This revision also adds clock-based mixer selection and a source-pipe
->> width guard for mixers without source split.
-> Hi Dmitry,
->
-> I missed the ongoing quad-pipe changes 
-> (https://lore.kernel.org/all/20261003-dpu-quad-pipe-fixed-v1-0-6a6a00917b71@oss.qualcomm.com/#t) 
-> when preparing this v4.
-> I’ll rework my changes on top of your series, check the topology 
-> interactions, and resend an updated version.
->
-> Thanks, Mahadevan
->>
-
-Hi Mahadevan, Dmitry,
-
-I think the LM refactor series should go in first, since it removes 
-max_mixer_width.
-  The quad-pipe series currently uses max_mixer_width to calculate 
-num_mixers and num_dsc. That logic should be updated on top of the LM 
-refactor series, with the topology interactions checked.
-
-Thanks, Jayant
-
-
->> Assisted-by: LLM
->> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
->> ---
->> Changes in v4:
->> - Rebased on msm-next, resolving conflicts.
->> - Added clock-based mixer selection and reused the helper in mode
->>    validation.
->> - Added a source-pipe width guard for mixers without source split.
->> - Extended the catalog cleanup to newer platforms.
->> - Link to v3: 
->> https://lore.kernel.org/r/20260112-max-mixer-width-v3-0-f98063ea21f5@oss.qualcomm.com
->>
->> Changes in v3:
->> - Rebased on msm-next, fixing conflicts
->> - Updated commit messages to describe the actual issue.
->> - Link to v2: 
->> https://lore.kernel.org/r/20260103-max-mixer-width-v2-0-ef5d3d246709@oss.qualcomm.com
->>
->> Changes in v2:
->> - Dropped PP and DSC encoder width drop the catalog, they are now
->>    determined in the code by using the DPU programming
->> - Corrected DSC encoder width for DPUs < 8.x (2048 vs 2560)
->> - Link to v1: 
->> https://lore.kernel.org/r/20250514-max-mixer-width-v1-0-c8ba0d9bb858@oss.qualcomm.com
->>
->> ---
->> Jessica Zhang (3):
->>        drm/msm/dpu: check mode against PINGPONG or DSC max width
->>        drm/msm/dpu: filter writeback modes using writeback maxlinewidth
->>        drm/msm/dpu: remove max_mixer_width from catalog
->>
->> Mahadevan P (3):
->>        drm/msm/dpu: split modes a single layer mixer cannot clock
->>        drm/msm/dpu: do not assume a merged datapath when validating 
->> mode clock
->>        drm/msm/dpu: limit the mode width to a pipe if the LM has no 
->> source split
->>
->>   .../drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h    |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h    |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h    |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h   |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h   |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h   |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h    |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h    |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h    |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h    |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h   |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h    |  1 -
->>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h   |  1 -
->>   .../drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h   |  1 -
->>   drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c           | 82 
->> +++++++++++++++++++---
->>   drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |  9 ++-
->>   drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c      |  9 +--
->>   36 files changed, 79 insertions(+), 54 deletions(-)
->> ---
->> base-commit: aac26bee2287c88af5be5a5ff96d783b19a28790
->> change-id: 20261008-lm_fixes_final-9b9a8d0d9835
->>
->> Best regards,
