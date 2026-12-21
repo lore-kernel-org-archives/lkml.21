@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875143;
-	b=xPxtE80LDggevgoF+X/MszRcq4ldrA0fa20Nxo87uMlqyCI+S422+FhRpm4NUO7RDy3S
-	 pUwPvjH8aFG6yoe7V7+dHFGRDwDyL5CvhQ5bd65Up1YnnyvhqtCM1W4ynhAZsoTDTsrzA
-	 oo5fFLCl5g5T3jQi4NWUgF40uvWq9Sd4ey9Y38/L4OV+B4+jPIi7OYwLNzXpvxzD9gQza
-	 FHE7FoRP7kmv+sP1XkYSGMp54O1I8jwobZ3HLMvFaNzQzX9c4IJrvWeem+PVA4mTplyBr
-	 R4zR1Tk/iYJvKSnACgwJLalaKA0R+rcSGT64DInTYeRUUmhlYAMZd9gJ6OxVj+trCKA==
+	t=1797875139;
+	b=BO+dic3VFwXbNzzsgZm6RVEwPo+k16VjyV6o2oIqrSydNkAHkM8M9I+4Bn4yiFBtfzbp
+	 C/opW6rImcPbsWBglB/Dkbacz7eB309hcwoFKZjxlrU8VA46MhvitAb8qy5xo+wt9PKjT
+	 G83FDZIY0D7Lm9RcYhuR+a6wqxp9cuA++r0d/8TLHmj3NMdrEHPVih7sTnCGvLxW9Uk2k
+	 XIuLvMXXTV+q72Iwk0Fz4KBXblGmNspEUNOlERMlqxYjbiFG2BkQ4c3Ii+GhMCLwMd/EF
+	 B3Q1LJhlJE0Nw8gj1JuFQSoBz3YIGr0ZtTxSo5NBRSSepTtU5GpnkBesR1EBRD42WFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
-	b=Zfzr0dBqYEpML09qfvioyuZ3DCU+DFQH5y05kVayZ+mKHKe4JHirCl10xr1GcpfxwjpG
-	 13uzRWMhyX8EUAFqo9JUOES2SJkl7TzEU1V5nAErmg2LsL3HOoh0hSaR+Hh5r4JTnaJ0R
-	 l9ZZkrXgqIwVAVuJ3KEib1P3RW4pRDh1SlQ8/DMOpF5fonjrdbwKXQpLwgCJyD4K4DKHL
-	 EvBlaMAy4hMozTnVL4fTs9NNbi2vLvV7KpoW0tHxSyhB84otEMno+siFXTj9PTHlCqEQZ
-	 K210lGkD3ir4XkX/Gga3KkIlogbHjy4ObzHuyrpPF447pxdMLl5+tJv5f387vSKsnlA==
+	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
+	b=TAs2tKWF39oEWKXzTcrgAuo7rTR4ZEpkqmIYmH1RkimCz8xnbmWsEJtJveukdsnz93Ny
+	 6TMHMOSmgPy1NAcQxZAf7ZPnJq4bZlQlrikA8BYNmstF/otYRTkPJH9fuZO0RvflilFoE
+	 DkEGi6KCzsRDI0ocfzhm65UakIavbc/xBWA+a0olaJgRF57aDXcAmzpIiiGepmUAK9viN
+	 G1HKxgVgzHIWoTBamQK3+gOHgoSFUrgjQHVv4LoSTjPAjIFf/4Nq7bCSW2dAzpEsivpDp
+	 qSDOwYXiAkYJckd/QjlqfTTwhaKNnDCas6MofHsjJpsuPUur/+UlpiZ70Op61PhtFFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1ABA608A206;
-	Mon, 21 Dec 2026 17:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92423608A0E4;
+	Mon, 21 Dec 2026 17:45:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1E1F000DA;
-	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FE1F000DB;
+	Mon, 21 Dec 2026 17:45:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875142;
-	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
+	s=k20260515; t=1797875139;
+	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZaCyQDn6LX4KliPm99+bwnXHP6FLx81DBhbl/dpcnk3liKb4ibjwsq1xhyvV9SuTh
-	 9k5UUAz2q9mk5uPMzMC7GPQfBI4s2m9DW1uldps8+frVse3dHgR2UBsW4snqMD0ev4
-	 kb2aq3byLvDD12D2Uhpn9V3LarkzFn/wykL7EBrPDc8WTWcyPSo1nOyNUdznVnhjHG
-	 giZOscVBAo0u2w74Xosg77GjCpxe6TTkrqP237S9+nbX187CNs3MHIFOLsuKIKU5PW
-	 AMAcJT/I08Di7esoafK9NkIBJUbELgcStOgW8u87QO6NKovUJrg7Fs+WdDhAp1iT/N
-	 v4mLDLmWiedzA==
+	b=WJ0Nxdib2T04xcSIYa1RxmuPbOpq7V/4avC7E+sTXXAr4+1jyAF8edG59ViRZE8ox
+	 R/b55HFGL92XK7EJIlY6uRK1CMG1R2D6YUBHdIuytd/Qd0hu7TtXEBAReYQ0GYspNp
+	 O5+lKVsl9nW0Q82crrMjBaXPwb/7c2IkTavQ7s1p7gPn+kbIJ1ayUD/G60NLKU7rTB
+	 tGUo0mcwZM+2fWIUBf/+gl4ghP1oqIA1zOxs817uVzSg9K6jVB1yNDP2hor6T133wF
+	 7KEr5q84C1ZEwVeTIUwMtq+TQZrz0XV8za1mjpj4NduESEnkHrRzDBtmuZxLLa7uPF
+	 kVRACZUqk2SzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chunfa Zhang <zcf1810@163.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: fix zero-length scatterlist entries for vmalloc buffers
-Date: Mon, 21 Dec 2026 12:06:20 -0500
-Message-ID: <20261221171316.1184659-1065-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: 8852b: update default value for ANA SWR
+Date: Mon, 21 Dec 2026 12:06:18 -0500
+Message-ID: <20261221171316.1184659-1063-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,345 +74,326 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chunfa Zhang <zcf1810@163.com>
+From: Ping-Ke Shih <pkshih@realtek.com>
 
-[ Upstream commit daa9bdb942a6d90f6560f94f4a4804c66430b1dc ]
+[ Upstream commit 0bd0557aefe635e5ffaeca86631362818aa86098 ]
 
-spi_map_buf_attrs() sizes the sg table with
+The RTL8852BE randomly card drops on certain platforms. Adjust ANA_SWR
+behavior by compensation parameters to stabilize the switching regulator
+output to prevent unwanted drop.
 
-	DIV_ROUND_UP(len + offset_in_page(buf), desc_len)
-
-but fills the entries with
-
-	min(desc_len, min(len, PAGE_SIZE - offset_in_page(buf)))
-
-Those two expressions only agree when a page boundary coincides with a
-chunk boundary.  On 64K pages with a controller whose max_seg_size is
-smaller than PAGE_SIZE, a buffer that is not page aligned produces a
-table that is one or more entries too large, and the trailing entries are
-filled with length 0.
-
-dma_map_sgtable() maps every entry up to sgt->orig_nents, so such an
-entry reaches dma_direct_map_sg() -> dma_direct_map_page(size = 0).
-dma_capable() computes end = addr + size - 1, i.e. addr - 1 for a zero
-sized mapping, which is false for any buffer above the device DMA mask,
-and swiotlb_map() then calls swiotlb_tbl_map_single(size = 0) ->
-swiotlb_do_find_slots(), where
-
-	BUG_ON(!nslots);
-
-fires because nr_slots(0) is 0.  On 4K pages desc_len always equals
-PAGE_SIZE and the page boundary absorbs the offset, which is why this has
-only been observed after switching to 64K pages.
-
-Fix the entry count to match the way the loop consumes the buffer.
-
-Signed-off-by: Chunfa Zhang <zcf1810@163.com>
-Link: https://patch.msgid.link/179334613930.227576.16591083055909656623@163.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `daa9bdb942a6` to the checked-out `v7.3.6` tree.** Its SPI
-mapper contains the faulty scatterlist count, and the patch applies
-without modification. The change prevents a reported kernel `BUG()` by
-making the allocation agree with the loop that fills it. The corrected
-count passed independent arithmetic tests. Hardware validation of the
-fix remains unverified.
+I recommend backporting `0bd0557aefe6` to the checked-out **Linux
+v7.3.6** tree. The rtw89 maintainer reports intermittent loss of the
+RTL8852BE card on certain platforms. This tree contains the exact
+regulator-setting code the patch changes. The patch applies cleanly, and
+the patched driver object compiles. The main regression risk is that
+RTL8852BU shares the same power callbacks, while the report names only
+RTL8852BE. [Original submission](https://lore-kernel.gnuweeb.org/linux-
+wireless/20260909070004.35353-15-pkshih%40realtek.com/)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `spi` is the subsystem and `fix` is the action. The
-stated intent is to eliminate zero-length scatterlist entries when
-mapping vmalloc buffers. |
-| 1.2 Tags | `Signed-off-by: Chunfa Zhang <zcf1810@163.com>` and
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. The `Link` trailer
-points to the [v2 submission](https://patch.msgid.link/179334613930.2275
-76.16591083055909656623@163.com). These are the complete trailers. |
-| 1.3 Body | The author describes a crash observed after switching to 64
-KiB pages. The allocator counts the initial page offset as transfer
-data, while the fill loop consumes only actual bytes and restarts
-segmentation at each page boundary. An overcount can therefore send a
-zero-length entry to DMA mapping. The body identifies the SWIOTLB
-assertion but gives no kernel release or stack trace. |
-| 1.4 Hidden fix | This is an explicit correctness fix. Its scope also
-includes the `CONFIG_HIGHMEM` kmap case because that case shares the
-vmalloc counting branch. |
+- **1.1 Record:** `wifi: rtw89: 8852b` identifies the chip driver. The
+  action is “update,” and the stated purpose is to prevent card drops by
+  changing the analog switching regulator’s default compensation.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>` and `Link:
+  https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com`.
+  There is no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, or stable `Cc` trailer.
+- **1.3 Record:** The author attributes random RTL8852BE card drops on
+  certain platforms to regulator behavior. The message identifies
+  neither a platform model nor a kernel version and gives no reproducer,
+  trace, or measurements. [Patch message](https://patch.msgid.link/20260
+  909070004.35353-15-pkshih@realtek.com)
+- **1.4 Record:** This is a hardware reliability fix beneath a neutral
+  subject. The author explicitly identifies an existing user-visible
+  failure and the hardware setting intended to correct it.
 
-## Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/spi/spi.c`, 18 insertions and 2
-deletions, all in `spi_map_buf_attrs()`. |
-| 2.2 Before and after | The old code rounds up `(len + offset) /
-desc_len` once. The replacement counts the bytes in the first page, the
-chunks needed for each subsequent full page, and the chunks in the final
-partial page. This models the existing fill loop, which stops at either
-the segment limit or the page boundary. [Local count and fill
-loop](/home/sasha/linux-cve/drivers/spi/spi.c:1342) |
-| 2.3 Mechanism | This is a scatterlist sizing error on the normal DMA
-preparation path. An overcount can leave entries after all bytes have
-been consumed. Independent arithmetic tests also found undercounts when
-the segment size does not divide the page size. In that case the local
-loop can exhaust its entry count with bytes left over. |
-| 2.4 Quality | The fix changes only the count for page-backed buffers.
-The revised calculation matched the fill loop in 113,712 exhaustive
-reduced-page cases, 384 comparisons using 4 KiB and 64 KiB pages, and
-30,000 compiled C comparisons. The C checks included zero lengths and
-used the count and fill expressions extracted from the candidate. |
+- **2.1 Record:** `reg.h` changes by `+1/−1` and `rtw8852b.c` by
+  `+1/−4`, totaling **2 insertions and 5 deletions**.
+  `rtw8852b_pwr_sps_ana()` is the only function modified.
+- **2.2 Record:** The header hunk replaces `RTL8852B_RFE_05_SPS_ANA`
+  (`0x4A82`) with `RTL8852B_DEFAULT_SPS_ANA` (`0x4F42`). The function
+  hunk removes the efuse RFE-type check. Previously, type 5 received
+  `0x4A82` and other types skipped this write. Afterward, every
+  invocation writes `0x4F42` to `R_AX_SPS_ANA_ON_CTRL2` at `0x0228`.
+  [Local register definition](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/reg.h:267) · [Local
+  helper](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:356)
+- **2.3 Record:** The mechanism is hardware regulator compensation. The
+  driver uses its existing 16-bit register accessor at the existing
+  point in the power sequence.
+- **2.4 Record:** The implementation matches the stated intent and
+  introduces no allocation, locking, ABI, or error-path changes. Source
+  inspection establishes the address, width, value, and scope of the
+  write. Electrical behavior across board variants requires hardware
+  evidence.
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `65598c13fd66` introduced the offset
-formula in v4.3, when `desc_len` equalled `PAGE_SIZE`. `df88e91bbfd1`
-first allowed a smaller device segment size in v4.6 while retaining that
-formula. `ce99319a182f` supplied the present page-aware fill calculation
-in v4.17. All three are ancestors of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame, the
-historical diffs, and release-tag ancestry establish the sequence above
-independently. |
-| 3.3 Related history | Recent local changes address partial-map
-rollback, DMA-device bookkeeping, and KUnit coverage. They leave the
-count intact. The candidate was submitted as a standalone patch. |
-| 3.4 Author | A path-limited author search found this candidate as
-Chunfa Zhang’s only `drivers/spi/` commit in the inspected
-`origin/master` history. Mark Brown is the listed SPI maintainer and
-signed the commit. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25838) |
-| 3.5 Prerequisites | The patch uses existing local variables and
-arithmetic helpers. The complete local `spi_map_buf_attrs()` body
-matches the candidate’s parent. No prerequisite backport was identified.
-|
+- **3.1 Record:** Blame attributes the helper, type-5 guard, register
+  definition, and old value to `3ef60f44830a`, first present in mainline
+  v6.10. Commit `2c1fc7c24cd4`, first present in v6.11, put the calls at
+  their current power-on and power-off sites to restore the setting
+  across suspend/resume. Both are ancestors of local `HEAD`. This dates
+  the code. The first release to exhibit card drops is unknown.
+- **3.2 Record:** The candidate has no `Fixes` target. The original
+  type-5 change documents different external components on that module.
+  This is a concrete reason to account for board variation when
+  assessing the new default.
+- **3.3 Record:** The two-file history includes `baef3d5d96d2`, another
+  type-5 adjustment. Its diff changes the **digital** regulator at
+  `0x0400`. The candidate changes the **analog** regulator at `0x0228`.
+  The candidate was submitted in a series and can be applied
+  independently.
+- **3.4 Record:** The local `MAINTAINERS` file names Ping-Ke Shih as the
+  rtw89 maintainer. He also authored the original analog setting and its
+  resume correction. His neighboring September 9 commits concern other
+  changes, including RTL8851B calibration and firmware scan information.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
+- **3.5 Record:** No missing prerequisite was identified. The register,
+  write accessor, helper, and both power callbacks exist locally.
+  Applying and compiling this patch alone confirmed source-level
+  independence.
 
-## Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Revisions and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 21 and v2 on October 30, 2026. The additional v1 posting
-was a sign-off spelling resend. Brown objected to v1 returning success
-for a wholly zero-length transfer because callers and KUnit rely on an
-error. V2 dropped that early return. It was the latest revision found.
-[Maintainer review](https://lore.kernel.org/r/179304133837.199157.673055
-0891265304113.b4-review@b4) · [v2 submission](https://patch.msgid.link/1
-79334613930.227576.16591083055909656623@163.com) |
-| 4.2 Recipients | `b4 dig -w` identified Chunfa Zhang, Mark Brown,
-`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown
-reviewed v1 and acknowledged applying v2 to his SPI tree. [Maintainer re
-ply](https://lore.kernel.org/r/179357789840.1716893.13299052372879866631
-.b4-ty@b4) |
-| 4.3 Bug report and testing | The v2 submission says a reporter hit the
-`BUG()` on an arm64 board running 6.1.158 with 64 KiB pages. The author
-reported 20,000 randomized comparisons against the fill loop and
-explicitly said the fix had not been boot-tested on hardware. The number
-of affected systems is unknown. [Author’s test notes](https://patch.msgi
-d.link/179334613930.227576.16591083055909656623@163.com) |
-| 4.4 Series | The maintainer identified the patch as `[1/1]`. The
-review change concerned zero-length error handling. The sizing change
-carried forward from v1. |
-| 4.5 Stable discussion | Searches of the stable archive by exact
-subject and by `spi_map_buf_attrs` plus `nslots` returned no matches.
-Neither retrieved review thread contained a stable nomination or an
-objection to backporting. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1, patch
+  14/15**. `b4 dig -a` found only v1. The archived thread has zero
+  direct replies to patch 14. The series-level maintainer reply records
+  application to `rtw-next` and gives no hardware test result,
+  objection, or stable nomination. [Original posting](https://patch.msgi
+  d.link/20260909070004.35353-15-pkshih@realtek.com) ·
+  [Thread](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
+- **4.2 Record:** The maintainer sent the patch to `linux-
+  wireless@vger.kernel.org`, copying `dian_syuan0116@realtek.com`,
+  `echuang@realtek.com`, `phhuang@realtek.com`, and
+  `kevin_yang@realtek.com`. The thread provides no independent review or
+  test endorsement for patch 14.
+- **4.3 Record:** The `Link` points to the submission itself. The author
+  reports the card loss directly. I found no separate report
+  establishing affected models, user count, recovery procedure, or
+  frequency.
+- **4.4 Record:** The cover letter groups firmware and hardware updates
+  with unrelated MLO and Coverity changes. Patch 13 concerns RTL8851B
+  calibration and patch 15 concerns a PHY report register. Neither
+  supplies anything needed to apply or compile patch 14. [Series
+  thread](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
+- **4.5 Record:** Stable-list mirror searches for the exact subject and
+  for `8852be` with `switching regulator` returned no matches. The same
+  exact-subject search on the wireless list found the posting. I found
+  no stable-specific nomination, objection, or technical reason to omit
+  the fix.
 
-## Phase 5 — Call paths and impact surface
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `spi_map_buf_attrs()` is the sole modified function. |
-| 5.2 Callers | `__spi_map_msg()` calls it for TX and RX buffers on
-transfers accepted by the controller’s `can_dma()` callback. The other
-direct caller is `spi_map_buf()`, used by the SPI-memory DMA helper.
-[Message mapping](/home/sasha/linux-cve/drivers/spi/spi.c:1449) · [SPI-
-memory mapping](/home/sasha/linux-cve/drivers/spi/spi-mem.c:39) |
-| 5.3 Callees | The mapper allocates the table with `sg_alloc_table()`,
-resolves each page with `vmalloc_to_page()` or `kmap_to_page()`, fills
-entries with `sg_set_page()`, and calls `dma_map_sgtable()`. The DMA
-layer passes `sgt->orig_nents` to the backend. [SPI
-mapper](/home/sasha/linux-cve/drivers/spi/spi.c:1352) · [DMA
-mapping](/home/sasha/linux-cve/kernel/dma/mapping.c:331) |
-| 5.4 Reachability | The synchronous transfer path and SPI worker both
-reach the message pump, which invokes `spi_map_msg()`. Userspace
-`spidev` operations can reach the pump, but `spidev` allocates its
-transfer buffers with `kmalloc()`. That trace establishes ordinary SPI
-I/O reachability only. An unprivileged trigger for the affected buffer
-branch was not verified. [Message pump](/home/sasha/linux-
-cve/drivers/spi/spi.c:1990) · [spidev buffers](/home/sasha/linux-
-cve/drivers/spi/spidev.c:589) |
-| 5.5 Similar patterns | A search under `drivers/spi/` found the faulty
-offset-plus-length expression only in this mapper. TX, RX, and the SPI-
-memory wrapper share the correction. |
+- **5.1 Record:** The affected function is `rtw8852b_pwr_sps_ana()`. The
+  other hunk changes its constant.
+- **5.2 Record:** It has two direct callers, `rtw8852b_pwr_on_func()`
+  and `rtw8852b_pwr_off_func()`. Both call it at the start of the chip
+  power sequence. The 8852B operations table registers both callbacks.
+  [Power-on call](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:390) · [Power-off
+  call](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:519) · [Operations
+  table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:885)
+- **5.3 Record:** The helper’s sole callee is `rtw89_write16()`, which
+  dispatches through `rtwdev->io->write16`.
+  [Accessor](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:8120)
+- **5.4 Record:** RTL8852BE PCI probe calls `rtw89_chip_info_setup()` →
+  `rtw89_mac_pwr_on()` → `rtw89_mac_power_switch()` → chip power-on
+  callback. Normal mac80211 start also reaches it through
+  `rtw89_core_start()` → `rtw89_mac_preinit()`. Core stop reaches the
+  power-off path. The driver programs the regulator during ordinary
+  device operation. [PCI probe](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/pci.c:4817) · [Core
+  start](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:6658) · [MAC
+  dispatch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/mac.c:1521)
+- **5.5 Record:** A driver-wide search found this helper as the sole
+  writer using the `R_AX_SPS_ANA_ON_CTRL2` symbol. The adjacent digital-
+  regulator helper has its own RFE-specific settings. The RTL8852BE and
+  RTL8852BU bindings both select `rtw8852b_chip_info`, so the patch
+  changes behavior on both buses. [PCI binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852be.c:73) · [USB
+  binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8852bu.c:31)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The old count and page-limited fill loop are both
-present. [Local source](/home/sasha/linux-cve/drivers/spi/spi.c:1344) |
-| 6.2 Apply check | `git apply --check --index --verbose` succeeded. The
-sole hunk matched with a nine-line offset and required no edits. |
-| 6.3 Other fixes | Local history includes fixes for element size,
-integer types, and zero-length dummy transfers. None corrects this
-count. Comparing the function with the candidate parent also ruled out
-an equivalent local fix. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile independently gives `7.3.6`. The checked-
+  out helper still contains the type-5 guard and `0x4A82` write.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
+  local `rtw8852b.c` blob exactly matches the upstream preimage. The
+  header differs elsewhere, but its hunk applies without adjustment. I
+  applied the patch to temporary copies and compiled `rtw8852b.o`
+  against the checkout’s configured kernel headers.
+- **6.3 Record:** The local code and path-limited history show the
+  earlier resume and digital-regulator fixes. Neither implements the new
+  analog default. The two target files match `HEAD` after verification.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**. This is shared SPI core code used by
-DMA-capable controllers. Exposure depends on the transfer buffer and DMA
-device. |
-| 7.2 Activity | The latest 20 local `drivers/spi/` commits include DMA
-setup and mapping-error fixes in OMAP and Meson drivers. The core file
-also has recent DMA error-handling work. |
+- **7.1 Record:** **PERIPHERAL** by scope. This is chip-specific code in
+  the Realtek rtw89 wireless driver. The relevant local configurations
+  are `CONFIG_RTW89_8852BE` and `CONFIG_RTW89_8852BU`.
+  [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:91)
+- **7.2 Record:** The 20 most recent local rtw89 history entries include
+  active USB, firmware, coexistence, and power-management work. Line
+  blame separately establishes that the analog setting predates those
+  changes.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Exposed systems use SPI DMA with a vmalloc or
-qualifying highmem kmap buffer and a device segment limit smaller than
-the page. The workspace’s current `.config` disables SPI. That
-configuration cannot exercise the path, but the checked-out tree
-supports affected configurations. |
-| 8.2 Conditions | The mismatch depends on the page offset, length, and
-segment limit. It is deterministic. The 64 KiB observation is credible,
-but page size alone does not determine exposure. The local DMA helper
-accepts a device-specific segment limit and defaults to 64 KiB.
-Frequency and unprivileged reachability remain unverified. [DMA segment
-limit](/home/sasha/linux-cve/include/linux/dma-mapping.h:667) |
-| 8.3 Severity | **CRITICAL when the assertion fires.** The local
-direct-mapping backend passes each entry’s length to
-`dma_direct_map_phys()`. If an empty entry takes the bounce path and the
-resulting allocation size is zero, this tree reaches `BUG_ON(!nslots)`
-in `swiotlb_search_pool_area()`. These are the local function names
-corresponding to the reporter’s stack description. [Direct DMA
-mapping](/home/sasha/linux-cve/kernel/dma/direct.c:608) · [SWIOTLB
-sizing](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1586) ·
-[Assertion](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1174) |
-| 8.4 Trade-off | **High benefit for exposed systems, low regression
-risk.** The change prevents malformed DMA tables and a reported crash.
-Its scope is one calculation, its arithmetic was independently checked,
-and v2 addresses the maintainer’s error-handling concern. The main
-residual uncertainty is hardware validation. |
+- **8.1 Record:** The reported beneficiaries are RTL8852BE users on
+  affected platforms. The implementation also reaches RTL8852BU and all
+  RFE types using those callbacks. A corresponding USB failure or
+  benefit is unverified.
+- **8.2 Record:** The register programming runs on the verified probe
+  and power paths. The author describes the **drop** as intermittent.
+  Its precise trigger and rate are unknown. I found no evidence of an
+  unprivileged action that reliably induces it.
+- **8.3 Record:** **HIGH for affected users.** Losing the wireless card
+  interrupts use of that adapter. The report establishes a device-
+  availability failure and gives no evidence of a kernel crash,
+  corruption, or security impact.
+- **8.4 Record:** **High benefit on affected machines, low integration
+  risk, and residual hardware risk.** Two small hunks implement the
+  maintainer’s correction through an existing register write. The
+  material uncertainty is how the new default behaves on previously
+  unprogrammed RFE types and on USB hardware.
 
-## Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting rests on the reported hardware
-failure, the matching local defect and assertion, the tested correction,
-maintainer review, and a clean apply. The limits are the configuration-
-specific exposure, unknown incidence, and lack of a verified post-fix
-hardware run.
-
-**9.2 Record:** The candidate meets the requested stable criteria.
-[Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
+- **9.1 Record:** The case for inclusion is the maintainer-reported loss
+  of a working adapter, the matching local power sequence, the narrow
+  change, and successful standalone application and compilation. The
+  case for caution is the broader hardware scope and lack of published
+  before-and-after hardware results.
+- **9.2 Record:** The six requested checks are below. The local stable
+  rules explicitly include hardware quirks among qualifying user-visible
+  fixes. [Stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The count models the existing
-loop page by page. Both the author’s tests and independent comparisons
-passed. |
-| Fixes a real user-affecting bug | PASS | Reported arm64 board failure
-and independently verified local counting error. |
-| Important issue | PASS | A malformed DMA entry can reach a kernel
-`BUG()`. |
-| Small and contained | PASS | One function, one hunk, 18 additions and
-2 deletions. |
-| No new feature or API | PASS | Internal arithmetic change. |
-| Applies to the local tree | PASS | Index-aware dry run succeeded
-without adjustment. |
+| Obviously correct and tested | **FAIL** on hardware-test evidence |
+The register operation matches the maintainer’s description and
+compiles. No available result verifies card-drop prevention on hardware.
+|
+| Fixes a real user-visible bug | **PASS** | The rtw89 maintainer
+reports intermittent RTL8852BE card loss. |
+| Important issue | **PASS** | The affected user loses use of the Wi-Fi
+adapter. |
+| Small and contained | **PASS** | Two insertions and five deletions
+across one constant and one chip-specific helper. |
+| No new feature or API | **PASS** | Only the regulator value and the
+condition for writing it change. |
+| Applies to this checkout | **PASS** | Both hunks apply cleanly and the
+patched driver object builds. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-runtime crash fix.
+- **9.3 Record:** The qualifying category is a **hardware workaround**
+  for an existing supported device.
+- **9.4 Record:** The reported device loss warrants the localized power-
+  setting correction in v7.3.6. The recommendation rests on the
+  maintainer’s report, the verified local call paths, and the clean
+  backport. Hardware efficacy remains the qualification on that
+  recommendation.
 
-**9.4 Record:** Backport the reviewed v2 commit unchanged to `v7.3.6`.
-
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
-describe`. Scoped subject searches located the upstream object on
-`origin/master`. Read its full message and trailers. |
-| 2 | Read the patch, `--numstat`, and the local fill loop. Compared old
-and revised counts against loop consumption. All 113,712 reduced-page
-cases and 384 page-size checks passed for the revision. Compiled the
-extracted C expressions with undefined-behavior instrumentation and
-passed 30,000 further comparisons across 4, 16, and 64 KiB pages. |
-| 3 | Ran bounded line blame, inspected the introducing and intermediate
-diffs, checked ancestry against release tags and `HEAD`, and searched
-file and author history. Verified the count’s origin, the introduction
-of sub-page segment limits, the later fill-loop fix, and the SPI
-maintainer entry. |
-| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
-Read both review threads and the v1 resend. Direct web fetches failed,
-and one `lei` query timed out. `b4` and its archive client recovered the
-messages. Two scoped stable-archive searches returned the archive’s no-
-match response. |
-| 5 | With semcode unavailable, searched the source for direct callers,
-wrapper callers, sibling expressions, and `spidev` buffer allocation.
-Read the SPI pump, scatterlist allocator, DMA dispatch, direct mapper,
-and SWIOTLB allocation path. |
-| 6 | Compared the full local mapper with the candidate parent, searched
-local history for equivalent fixes, and ran the index-aware apply check.
-The function bodies matched, the patch applied, and the tracked worktree
-had no changes. |
-| 7 | Read `MAINTAINERS` and the latest 20 path-limited subsystem
-commits to verify ownership and activity. |
-| 8 | Checked `.config`, DMA segment defaults, bounce-buffer size and
-alignment handling, and the zero-slot assertion. **Unverified:** post-
-fix hardware behavior, incidence, and an unprivileged trigger. Kernel
-KUnit tests were inspected but not run. |
-| 9 | Compared the verified results with the checked-out stable rules.
-The technical decision requires neither a stable nomination nor an
-assumption about deployment prevalence. |
+| 1 | Located the exact subject on named upstream refs with file-limited
+Git searches. `git show` verified the author, commit body, and complete
+trailers. The matching project directory had no memory index. |
+| 2 | `git show --numstat --patch` verified both hunks and line counts.
+Local source searches confirmed the register address, old constant,
+guard, and write width. |
+| 3 | Range-limited `git blame`, historical `git show`, and `git merge-
+base --is-ancestor` dated the old setting and both call sites. Path-
+limited file, function-name, and author histories plus `MAINTAINERS`
+established the related changes and authorship. A subsequent upstream
+search of the two files found no correction to the new constant. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact posting,
+v1, recipients, cover letter, and replies. Direct lore web requests
+returned HTTP 403. The downloaded b4 thread and public mirror supplied
+the messages. A local `lei` attempt failed on temporary storage, and a
+direct stable archive query returned 404. The mirror explicitly reported
+no search results and returned the known wireless posting as a positive
+control. |
+| 5 | Semcode was unavailable. `rg` and direct source reads traced the
+helper, callers, MAC dispatch, probe/start/stop paths, I/O accessor, and
+PCI/USB bindings. An initial lookup included a nonexistent `hci.h` path.
+The accessor was verified in `core.h`. |
+| 6 | `git describe`, `git rev-parse`, Makefile inspection, blob
+comparison, `git diff`, and `git apply --check` verified the target and
+applicability. Sandbox startup and the first isolated build attempt
+encountered exhausted `/tmp` inodes. The retry used workspace temporary
+storage and produced an x86-64 relocatable `rtw8852b.o`. The checkout’s
+`.config` disables rtw89, so this was an explicit object build. |
+| 7–8 | Read the rtw89 Kconfig, Makefile, bindings, and 20-entry
+subsystem history. Compared the actual shared-code scope with the
+narrower device named in the submission to assess benefit and regression
+risk. |
+| 9 | Checked the local stable rules against the verified diff, history,
+archive, and build result. **Unverified:** affected platform models and
+user count, first occurrence of the drops, exact trigger, electrical
+measurements, and runtime results across PCI/USB and RFE variants. |
 
 **YES**
 
- drivers/spi/spi.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ drivers/net/wireless/realtek/rtw89/reg.h      | 2 +-
+ drivers/net/wireless/realtek/rtw89/rtw8852b.c | 5 +----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 17bf07182358f..bd4d7cdd0634b 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -1340,8 +1340,24 @@ static int spi_map_buf_attrs(struct spi_controller *ctlr, struct device *dev,
- 	int i, ret;
+diff --git a/drivers/net/wireless/realtek/rtw89/reg.h b/drivers/net/wireless/realtek/rtw89/reg.h
+index 53d0c8e92831d..43987b79cd5d3 100644
+--- a/drivers/net/wireless/realtek/rtw89/reg.h
++++ b/drivers/net/wireless/realtek/rtw89/reg.h
+@@ -265,7 +265,7 @@
+ #define R_AX_SPSANA_ON_CTRL1 0x0224
  
- 	if (vmalloced_buf || kmap_buf) {
--		desc_len = min_t(unsigned long, max_seg_size, PAGE_SIZE);
--		sgs = DIV_ROUND_UP(len + offset_in_page(buf), desc_len);
-+		size_t off = offset_in_page(buf);
-+		size_t first = min_t(size_t, len, PAGE_SIZE - off);
-+		size_t rest;
-+
-+		desc_len = min_t(size_t, max_seg_size, PAGE_SIZE);
-+		/*
-+		 * The buffer is first split at page boundaries, then every
-+		 * piece is split into desc_len chunks.  Sizing the table with
-+		 * DIV_ROUND_UP(len + off, desc_len) does not model that and
-+		 * leaves zero-length entries whenever a page boundary does
-+		 * not coincide with a chunk boundary (which trips
-+		 * BUG_ON(!nslots) in swiotlb on 64K pages).
-+		 */
-+		sgs = DIV_ROUND_UP(first, desc_len);
-+		rest = len - first;
-+		sgs += (rest / PAGE_SIZE) * DIV_ROUND_UP(PAGE_SIZE, desc_len);
-+		if (rest % PAGE_SIZE)
-+			sgs += DIV_ROUND_UP(rest % PAGE_SIZE, desc_len);
- 	} else if (virt_addr_valid(buf)) {
- 		desc_len = min_t(size_t, max_seg_size, ctlr->max_dma_len);
- 		sgs = DIV_ROUND_UP(len, desc_len);
+ #define R_AX_SPS_ANA_ON_CTRL2 0x0228
+-#define RTL8852B_RFE_05_SPS_ANA 0x4A82
++#define RTL8852B_DEFAULT_SPS_ANA 0x4F42
+ 
+ #define R_AX_WLAN_XTAL_SI_CTRL 0x0270
+ #define B_AX_WL_XTAL_SI_CMD_POLL BIT(31)
+diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b.c b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
+index 356623341f65f..c3c53a6b81191 100644
+--- a/drivers/net/wireless/realtek/rtw89/rtw8852b.c
++++ b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
+@@ -355,10 +355,7 @@ static const u8 rtw89_btc_8852b_bt_rssi_thres[BTC_BT_RSSI_THMAX] = {50, 40, 30,
+ 
+ static void rtw8852b_pwr_sps_ana(struct rtw89_dev *rtwdev)
+ {
+-	struct rtw89_efuse *efuse = &rtwdev->efuse;
+-
+-	if (efuse->rfe_type == 0x5)
+-		rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_RFE_05_SPS_ANA);
++	rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_DEFAULT_SPS_ANA);
+ }
+ 
+ static void rtw8852b_pwr_sps_dig_off(struct rtw89_dev *rtwdev)
 -- 
 2.53.0
 
