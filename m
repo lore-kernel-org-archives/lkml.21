@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873479;
-	b=J5UO23VPHMVF1lMn+3jy6Ww7Hc8g2OPN4er/iB4MY3xsNA+wKG96k9qB7HuLC3r+dPOt
-	 3DFTErqKO0BSxxSBmOxQLJ2Z+HeGjQ3WY5pXJ7pvzv+dYucApUlU0pnqORsOMSgqZHXED
-	 3rjaQHiiFPCfaPC+C9IOFEy4GyVWV8cvVWkX6SJ4+Y7z5L5gf4JDCg5rXeJTxJPkgt5dm
-	 kkfPq38Ig1+El5CL65FXcOamD1+LnBTWTSk3NVmekt3txl3m3ciT1zLTAQsaTEVzI+lwH
-	 n2iQjf+0nmrkC4ZrxoP3CgsQernFllMPLY/ZgqkzUXg6eA0Gd5luhSNff0nYFhYAdlg==
+	t=1797873484;
+	b=wQ8HUFN6OD4mfS0rI3tjaxoY5WjwqDNUELjkUoPncVEEoNobEpH2Bqf7uph+TPtL/sWi
+	 zOs1dsKdcqWf78PLB1ZaTGETh6rWYXiorAu3OK/z/Dt4vPMHBLXCF6qFz9VsXR8OOSg2y
+	 pw1WUa+nl+hxaEGZ0bGWFp8IP/Yi+M2u7yURTBoz2wH5GC2c3AonN6i3+uJCxGPxCWVCZ
+	 UUwyWehNtnYH4i2QZqeFvmV2eGlhrWFdSWOoVXYUExzgYBUpeu4L1tv2Mnye7DnuvzmVy
+	 wBsfUVbbsdUscaJBaC5R0w4HG7s2gTP/Gm8sc/TcBM/3Qd10byMZJmJVd0YFe+U+9bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hxjFRsd1o7yjPvYqFQLbD1abjp2yHZ1WHW70JooLqFI=;
-	b=ooYc1mo82lM6Jq8w6bzNXp0M77mKnV3Zr42FGqz15mDT7F4Ziempzo0C/eJBZhhzlC3c
-	 xGinojbvgxKmu5FwcQ1n4bMxcVYxNT9c6DV5GLEKzKk9EbjJmgefekeUqHy5w4PtyWVw4
-	 5TQ3dOxOv88YUYtKx3ze9FxzgIFG/lxOdZiAQoJmdcNAuxnjvCcP2QYDpcU0K7uMrtQQH
-	 xNdINmCXouUL3p25j0/TUzG1Z/cxymzeV+XHSBGD/QkOqIFHRhVAPd1pdp4MHiNcigO2Z
-	 w8vz63PGIPRg7rj9FulBKbeE5knKzBZXJscF7CGqHXJp0GylfvIKfYAi2MtRmPG7C/A==
+	bh=nubeu/TSS2C8uVXlit8Fc2dg6QEKCmtZaxVhYuP70mY=;
+	b=ftt7yE+HcqWRWvRz9PfSLc+RhxRFuLOeQIgcjq1dwUjqqz/en4qWd61c1nQaEbG+JiM7
+	 RtdMkvmVJcbz2mnwf6NJZlDt5Wr8UCgtW+K12QrPm2o6Qxsx9+0XiAICXwGY4Sh/T8LI6
+	 lGeSLCxGhZ7JNEzPhxNwpzWHawJ1IcLBE5ZOOZ1okav+EZN13fhgKDHHGu1NuHt2WlKhZ
+	 H3xeJhm/juNAkI+kZ88D9JkOpFeWirz9JhMImC1jNrnTKzVF0+yVdYWVcceGnR9u4IOoC
+	 WL6K/WNeU1L2P7yep/kEQjXjwHLz1LydILhmsdm6NINSmkDyfMg3uII3PGRxYqNY5XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN9PBSC1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVz4njVg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 518F96072A26;
-	Mon, 21 Dec 2026 17:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B433560726F5;
+	Mon, 21 Dec 2026 17:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN9PBSC1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0CD1F00AC4;
-	Mon, 21 Dec 2026 17:17:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVz4njVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E391F000D9;
+	Mon, 21 Dec 2026 17:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873479;
-	bh=hxjFRsd1o7yjPvYqFQLbD1abjp2yHZ1WHW70JooLqFI=;
+	s=k20260515; t=1797873484;
+	bh=nubeu/TSS2C8uVXlit8Fc2dg6QEKCmtZaxVhYuP70mY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GN9PBSC14DxKVOBI0vHe4Ct2l2UD1id/Mqn+Eg7byXqspHyXXm8Y25lcGqtVcd27g
-	 PqmymgVPn9kvjYvYbqjZMKIoxbdCGZjop+tpjuWcLu/3/mKKkYH0q8VmiJ0wQEJJxg
-	 4hSSlh+iyZNXqbPh+N8acSvumEx/k5ZaiG5uwSILsa0vYgNUzCR1BflivJa0/LMONd
-	 X3nbETYR2WpRk2qkiFg4l3G92d/45XPqhMZEkATfxM2n/m7a61QWoBX0Sxv9F0t9/2
-	 NBw4uFela/NmByZDv/SJLZJUWvJl7U5lm7cJABdm9foiqfnTAvJvg7+oW96NTYcOPF
-	 qkAhqeD+op9LA==
+	b=bVz4njVg0TAY3sjuZLBDt8tqy/lqt6O+qWKeNSpKD7X9qBlDovGDdnJLMNkZI9CxY
+	 LPewBR66ZOsD7mWZqk9V2eIkMSNYy3meJvGr6Dazuq17rhe2XH/bOya9zSFki3svCR
+	 kBwMgGANNcniQs4KjMGy56REvAsCbUkOuMiAclKCZhgIcOTLUrDEYXMOazlRAOryQ2
+	 O0zY8FGWxPEsJXGykN5PzUiLb0hCbtv2mgj856esFb7tWrTyj31TkG7hJDT5TKMTE/
+	 3J6J3kh1XXOwsQUrFMguyNo58B7zSUxmtNuY7rxBwT5RzzrUoGqsWf9mEzjTeRlz1X
+	 FCdHogApxA/gA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eli Billauer <eli.billauer@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: ZhaoJinming <zhaojinming@uniontech.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	matthias.bgg@gmail.com,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] char: xillybus: Remove duplicate error path code
-Date: Mon, 21 Dec 2026 11:51:06 -0500
-Message-ID: <20261221171316.1184659-151-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btmtksdio: fix deadlock in close and reset paths
+Date: Mon, 21 Dec 2026 11:51:09 -0500
+Message-ID: <20261221171316.1184659-154-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,220 +75,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eli Billauer <eli.billauer@gmail.com>
+From: ZhaoJinming <zhaojinming@uniontech.com>
 
-[ Upstream commit ca263d97a83cd6e2e646197e46396519ac57dcb6 ]
+[ Upstream commit 533d6d13d60509a260d86b7b1808bed19bec637b ]
 
-Remove dedicated code for the error path, which is both redundant and
-incorrect: It calls kref_put() before mutex_unlock(&chan->lock). As
-kref_put() may result in releasing the memory containing the mutex, this
-could lead to UAF.
+btmtksdio_close() and btmtksdio_reset() call cancel_work_sync() on
+bdev->txrx_work while holding the sdio host lock, which is also acquired
+by btmtksdio_txrx_work().  If txrx_work is queued when close/reset runs,
+a worker thread may start it after the host lock is taken and block in
+sdio_claim_host(), while cancel_work_sync() waits for the work to
+finish.  The host lock is only released after cancel_work_sync()
+returns, so both sides wait forever, deadlocking close/reset.
 
-Assisted-by: Deepseek:v4-pro Kimi:K2.6 ChatGPT:GPT-5.5 Claude:Sonnet-4.6
-Assisted-by: Sashiko-0.2.5:gemini-3.1-pro-preview
-Signed-off-by: Eli Billauer <eli.billauer@gmail.com>
-Link: https://patch.msgid.link/20261009074557.19996-3-eli.billauer@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fix this by releasing the sdio host lock before calling
+cancel_work_sync(), then re-acquiring it afterwards.
+
+In btmtksdio_close() the interrupt is already disabled by
+sdio_release_irq(), which also unregisters the IRQ handler, so no new
+work can be scheduled and cancel_work_sync() fully quiesces txrx_work.
+
+btmtksdio_reset() must additionally unregister the IRQ handler before
+dropping the host lock: btmtksdio_txrx_work() unconditionally re-enables
+the device interrupt (C_INT_EN_SET) when the handler is still registered,
+so an in-flight worker would re-enable interrupts and be rescheduled
+while the device is being reset, defeating the cancellation.  The IRQ is
+re-claimed by btmtksdio_open() when the HCI device is re-opened after
+the reset.
+
+This mirrors the pattern already used by btmtksdio_flush(), which
+cancels the work without holding the host lock.
+
+Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Analysis: char: xillybus: Remove duplicate error path code (upstream
-ca263d97a83cd)
+## Backport analysis: "Bluetooth: btmtksdio: fix deadlock in close and
+reset paths"
 
-The local tree is **v7.3.6**. The buggy error path is present here and
-the patch applies cleanly.
+The upstream commit is 533d6d13d6050 (in mainline, first seen in
+next-20261015). The local tree is **v7.3.6**.
 
-## Phase 1: Commit message forensics
-- **1.1** Record: subsystem is `char: xillybus` (the XillyUSB driver).
-  The verb is "Remove", which reads like a cleanup, but the body says it
-  is a UAF fix.
-- **1.2** Record: tags are two Assisted-by (LLM tools plus Sashiko), the
-  author's SoB (Eli Billauer, the driver author), Greg KH's SoB and a
-  Link to the v6 2/7 posting. There is no Fixes:, Reported-by:, Tested-
-  by: or Cc: stable.
-- **1.3** Record: in the `unmutex_fail` path, `kref_put(&xdev->kref,
-  cleanup_dev)` runs before `mutex_unlock(&chan->lock)`. If that put
-  drops the last reference, `cleanup_dev()` frees `xdev->channels`,
-  which holds the mutex. The unlock then writes to freed memory.
-- **1.4** Record: yes, this is a hidden bug fix. Up to v3 the author's
-  changelog said the ordering "makes no difference". Greg pointed to
-  Sashiko's review of v3, and from v4 on the changelog names the UAF.
+### Phase 1: Commit message forensics
+- **1.1** Subsystem is `Bluetooth: btmtksdio:`. The verb is "fix". It
+  claims to fix an ABBA-style deadlock between `cancel_work_sync()` and
+  `sdio_claim_host()` in close and reset.
+- **1.2** Tags:
+  - Signed-off-by from ZhaoJinming (author) and Luiz Augusto von Dentz
+    (Bluetooth maintainer, who applied it).
+  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by:. No Link:
+    either, though lore has the thread.
+- **1.3** The bug: close and reset take the SDIO host, then
+  `cancel_work_sync(&txrx_work)`. `txrx_work` also calls
+  `sdio_claim_host()`. If the worker has started and is waiting for the
+  host, `cancel_work_sync()` waits for the worker, and the worker waits
+  for a host that is only released after `cancel_work_sync()` returns.
+  Both block forever. The reset variant also has to drop the IRQ
+  handler, because the worker re-enables `C_INT_EN_SET` while the
+  handler is registered.
+- **1.4** This is an explicit deadlock fix, not a hidden one.
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `xillyusb.c`, +1/−5, all in
-  `xillyusb_open()`. Surgical.
-- **2.2** Record:
-  - Before: the early-failure gotos (device error, bad mode, O_NONBLOCK
-    rejection, -EBUSY) jump to `unmutex_fail`, which does kref_put and
-    then mutex_unlock.
-  - After: the `unmutex_fail` label moves in front of the existing
-    `mutex_unlock(); kref_put(); return rc;` tail, so the unlock comes
-    first.
-- **2.3** Record: the bug class is UAF from lock/refcount ordering. The
-  fix unlocks the mutex before the put that can free it.
-- **2.4** Record: obviously correct. The shared tail is the same
-  sequence the other error paths already use, and the fix adds no new
-  locking. Regression risk is close to zero.
+Record: Bluetooth / btmtksdio, "fix". The symptom is a permanent hang in
+HCI close (hciconfig down, rfkill, suspend, rmmod) or in the command-
+timeout reset path.
 
-## Phase 3: Git history
-- **3.1** Record: `git blame` shows the misordered `kref_put` came from
-  282a4b71816b6, "Prevent use-after-free due to race condition" (2022).
-  That commit moved `kref_get` to the top of open and added the put in
-  `unmutex_fail` in the wrong place. The label itself dates from
-  a53d1202aef12 (v5.14, driver introduction).
-- **3.2** Record: no Fixes: tag. The effective culprit, 282a4b71816b6,
-  is in this tree.
-- **3.3** Record: this is patch 2/7 of the "Harden driver" series. Patch
-  1/7 (305876de50cc6) touches `fifo_init()` and `setup_channels()`,
-  which are separate hunks. `git apply --check` on v7.3.6 succeeds with
-  only a 3-line offset, so the patch stands alone.
-- **3.4** Record: Eli Billauer wrote the driver and maintains it.
-- **3.5** Record: no dependencies.
+### Phase 2: Diff analysis
+- **2.1** One file, `drivers/bluetooth/btmtksdio.c`, +22/−0. It touches
+  `btmtksdio_close()` and `btmtksdio_reset()` and is a surgical single-
+  file change.
+- **2.2**
+  - In close, `sdio_release_host()` is added before `cancel_work_sync()`
+    and `sdio_claim_host()` after it. The IRQ has already been released
+    at that point.
+  - In reset, the patch adds `sdio_release_irq()` and then
+    `sdio_release_host()` before `cancel_work_sync()`, and
+    `sdio_claim_host()` after it.
+- **2.3** Category: deadlock / lock ordering. The work item waits on the
+  host lock while the lock holder waits on the work item.
+- **2.4** The fix is obviously correct.
+  - It copies `btmtksdio_flush()`, which already calls
+    `cancel_work_sync()` without holding the host.
+  - The extra `sdio_release_irq()` in reset is safe when close later
+    runs it again. I checked `drivers/mmc/core/sdio_irq.c:342`: the
+    handler teardown is guarded by `if (func->irq_handler)`, so the
+    second call only rewrites the IENx register.
+  - `sdio_card_irq_put()` has `WARN_ON(!host->claimed)`. The patch calls
+    `sdio_release_irq()` while still holding the host, so that is
+    satisfied.
+  - After the reset, `hci_reset_dev()` injects a hardware error event.
+    That runs `hci_error_reset()`, which calls `hci_dev_do_close()` and
+    then `hci_dev_do_open()`, and `btmtksdio_open()` calls
+    `sdio_claim_irq()` again. So the IRQ is restored.
+  - Regression risk is low. Between the reset and the reopen there is a
+    short window with no RX interrupt, but the device is being reset at
+    that point anyway.
 
-## Phase 4: Mailing list
-- **4.1** Record:
-  - `b4 dig -a` found v1 (2026-06-30), v3, v4, v5 and v6 (2026-10-09,
-    the applied version).
-  - Greg's reply to v3 2/7 said "some sashiko comments seem like this
-    might not be the correct changelog text". The changelog was
-    rewritten in v4 to describe the UAF.
-  - There were no NAKs. Greg's other comments were about a clang build
-    error in v1 (6/7) and guard()+goto in 1/7, neither of which touches
-    this patch.
-- **4.2** Record: Greg (char/misc maintainer) reviewed and applied the
-  series.
-- **4.3** Record: there is no external bug report. The bug was found by
-  AI-assisted review and Sashiko.
-- **4.4** Record: the series is 7 patches. The other six are hardening
-  and arithmetic changes and are not needed for this one.
-- **4.5** Record: a lei search of the stable list for xillybus since
-  2026-07 found nothing.
+### Phase 3: Git history
+- **3.1** Blame:
+  - `cancel_work_sync()` in close comes from 26270bc189ea4 ("move
+    interrupt service to work"), which landed in the 5.17 merge window.
+  - `cancel_work_sync()` in reset comes from 8fafe702253d50 (2022),
+    which landed in the 5.19 merge window.
+  - Both are in this tree, so the bug has been there for years.
+- **3.2** There is no Fixes: tag. By blame, the bug's origin is
+  26270bc189ea4 for close and 8fafe702253d50 for reset, and both are
+  present.
+- **3.3** Recent file history in this tree already includes several
+  neighbouring btmtksdio fixes:
+  - a257407e2bbbb, infinite loop in `txrx_work`
+  - b0c0b37940115
+  - 155e3003d1e61
+  - fa0ad2d277c7a
+  - 8879e3e0a84a8
+  - 7b60ee5f46f2e
+  - 5ded5ed32847c and bdcbed92b7b37, the backports of 8c947cd1c27d6 and
+    a2bb734c36876, which come after 533d6d13 in mainline
 
-## Phase 5: Code semantics
-- **5.1** Record: only `xillyusb_open()` is modified.
-- **5.2** Record: the only caller is `.open` in the driver's fops
-  (xillyusb.c:1897), so any `open()` of a /dev/xillyusb_* node reaches
-  it.
-- **5.3** Record: `cleanup_dev()` deallocates the endpoints, destroys
-  the workqueue, calls `usb_put_dev()`, then `kfree(xdev->channels)` and
-  `kfree(xdev)`. `chan->lock` lives inside `xdev->channels[]`.
-- **5.4** Record: the race goes like this:
-  1. `open()` takes its reference under `kref_mutex`, then gets
-     preempted before `mutex_lock(&chan->lock)`.
-  2. `xillyusb_disconnect()` runs to completion. It sets `xdev->error`
-     through `report_io_error()`, which takes an extra reference for the
-     work item. Its per-channel lock loop goes through uncontended, and
-     it drops its own reference.
-  3. `wakeup_all()` drops the work item's reference. The open's
-     reference is now the last one.
-  4. `open()` locks `chan->lock`, sees `xdev->error`, jumps to
-     `unmutex_fail`, and its `kref_put` calls `cleanup_dev`, which frees
-     the channels.
-  5. `mutex_unlock()` then runs on freed memory.
+  The patch is standalone, not part of a series.
+- **3.4** The author sends occasional fixes to many subsystems
+  (hci_serdev UAF, virtio_bt, stmmac and others). They are not the
+  maintainer, but the maintainer applied it.
+- **3.5** No dependencies. It uses only existing SDIO APIs.
 
-  The trigger is open() racing with USB unplug. Any user with access to
-the device node can hit it.
-- **5.5** Record: every other kref_put in the driver is already ordered
-  correctly (lines 609, 1421, 1772, 2262).
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` found two versions:
+  - v1, 2026-08-06. Luiz replied that "Sashiko found a problem". v1 only
+    dropped the host lock in reset.
+  - v2, 2026-08-10. It adds `sdio_release_irq()` in reset so an in-
+    flight worker cannot re-enable interrupts. The applied commit is v2,
+    and patchwork-bot confirmed it was applied to bluetooth-next
+    (fca8fe614904).
+- **4.2** Recipients were Marcel Holtmann, Luiz von Dentz, linux-
+  bluetooth, the MediaTek maintainers, linux-mediatek, linux-arm-kernel
+  and LKML.
+- **4.3** There is no external bug report. The fix comes from code
+  analysis.
+- **4.4** Standalone single patch. The v2 CI run passed checkpatch, the
+  32- and 64-bit builds, sparse and the incremental build.
+- **4.5** The lore search for stable discussion timed out, so this is
+  UNVERIFIED.
 
-## Phase 6: Local tree
-- **6.1** Record: the buggy code is at xillyusb.c:1425-1428 in v7.3.6
-  and has been there since 282a4b71816b6 (2022).
-- **6.2** Record: applies cleanly (offset 3).
-- **6.3** Record: no earlier fix for this is in the tree.
+### Phase 5: Semantic analysis
+- **5.1** Affected functions: `btmtksdio_close()` and
+  `btmtksdio_reset()`.
+- **5.2** Callers:
+  - `close` is called from `hci_dev_close_sync()`
+    (`net/bluetooth/hci_sync.c:5734`) and from `btmtksdio_remove()`.
+  - `reset` is called from `hci_cmd_timeout()` (`hci_core.c:1441`, a
+    delayed work on `hdev->workqueue`) and from the root-only sysfs
+    `reset_store` (`hci_sysfs.c:114`).
+- **5.3** `txrx_work` runs on system_wq via `schedule_work()`. It does
+  `pm_runtime_get_sync()` and then `sdio_claim_host()`. `mmc_claim_host`
+  is only re-entrant for the task that already holds it, so a worker
+  thread blocks.
+- **5.4** The race is reachable.
+  - `hci_dev_close_sync()` calls `->flush` (which cancels the work) and
+    only later calls `->close`. In between, the device IRQ is still
+    registered and can schedule `txrx_work` again.
+  - In reset, a command timeout is exactly when a late device interrupt
+    tends to arrive and schedule the work.
+  - A deadlock hangs the cmd_timeout worker and the system_wq worker.
+    Any later close then hangs on
+    `cancel_delayed_work_sync(&hdev->cmd_timer)`.
+- **5.5** `btmtksdio_flush()` already uses the correct pattern.
 
-## Phase 7: Subsystem
-- **7.1** Record: a peripheral driver, used only with XillyUSB FPGA
-  hardware.
-- **7.2** Record: mature, low-churn code, with occasional fixes from its
-  author.
+### Phase 6: Local tree
+- **6.1** The local code is identical to the patch's preimage (I read
+  lines 767–792 and 1300–1351).
+- **6.2** `git apply --check` of 533d6d13 succeeds. Hunk 2 applies at an
+  offset of −3 lines.
+- **6.3** No earlier or alternative fix for this is present.
 
-## Phase 8: Impact and risk
-- **8.1** Record: only users of XillyUSB hardware are affected.
-- **8.2** Record: needs open() racing with a device unplug. The window
-  is narrow but real, and it can be reached without privileges beyond
-  device node access.
-- **8.3** Record: UAF on a mutex in freed slab memory, which can corrupt
-  memory or oops. Severity HIGH.
-- **8.4** Record: benefit is moderate (a real UAF in a niche driver) and
-  risk is negligible (a 1-line label move), so the ratio is clearly
-  favorable.
+### Phase 7: Subsystem
+- **7.1** Bluetooth driver for MediaTek SDIO parts (MT7663, MT7668,
+  MT7921, MT7902). These are used in Chromebooks and ARM boards.
+  Criticality is PERIPHERAL to IMPORTANT.
+- **7.2** The driver is actively maintained, with many recent fixes
+  already taken into 7.3.y.
 
-## Phase 9: Synthesis
-- **For:** it fixes a real UAF, and the change is tiny and obviously
-  correct. It came from the driver author and was applied by Greg.
-  Sashiko and Greg's review confirmed the problem. It applies
-  standalone.
-- **Against:** a niche driver, a narrow race, and no in-the-field
-  report.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS. The race path was traced in code.
-  3. Important issue: PASS. It is a UAF.
-  4. Small and contained: PASS. +1/−5.
-  5. No new features: PASS.
-  6. Applies to the local tree: PASS.
-- **Exception category:** none applies.
+### Phase 8: Impact and risk
+- **8.1** Driver-specific: users of MediaTek SDIO Bluetooth.
+- **8.2** Triggers are close or power-off racing with RX/TX activity,
+  and the command-timeout reset path on MT7921 with a reset GPIO. The
+  race window is real. Unprivileged users cannot trigger it directly.
+- **8.3** Failure mode is a permanent deadlock with hung tasks;
+  Bluetooth becomes unusable, and suspend/shutdown/rmmod may hang.
+  Severity HIGH to CRITICAL.
+- **8.4** Benefit is medium-high and risk is low (22 lines, mirrors an
+  existing pattern, reviewed through two versions, maintainer-applied).
 
-## Verification
-- [Phase 1] Read the upstream commit ca263d97a83cd in linux-next/master:
-  the tags are as listed and there is no Fixes: tag.
-- [Phase 2] Read `xillyusb_open()` in v7.3.6: `unmutex_fail` does
-  kref_put and then mutex_unlock (lines 1425-1428).
-- [Phase 3] `git blame`: the put in `unmutex_fail` came from
-  282a4b71816b6 and the label from a53d1202aef12.
-- [Phase 3] `git show 305876de50cc6` (1/7): it changes different
-  functions, so it is not a prerequisite.
-- [Phase 3] `git apply --check`: succeeds on v7.3.6, Hunk #1 at offset
-  3.
-- [Phase 4] `b4 dig -a`: v1 through v6 found. Thread mboxes for v1, v3,
-  v4 and v6 were downloaded and the replies read. Greg's v3 2/7 reply
-  cited Sashiko on the changelog. No NAKs.
-- [Phase 4] `lei` search of the stable list: no prior discussion.
-- [Phase 5] Read `cleanup_dev()`: it frees `xdev->channels`, which
-  contains `chan->lock`.
-- [Phase 5] Read `xillyusb_disconnect()`, `report_io_error()` and
-  `wakeup_all()`: confirmed how the reference counts drop, which makes
-  the open's reference the last one in the race.
-- [Phase 5] Read `xillybus_find_inode()` and the fops wiring: open is
-  reachable from userspace.
-- [Phase 6] `git describe`: v7.3.6, and the buggy code is present.
-- UNVERIFIED: nobody has reproduced the race. The case rests on code
-  reading and on Sashiko's and the maintainer's confirmation.
+### Phase 9: Synthesis
+- **For:** real deadlock, verified by reading the code; the bug is years
+  old and present in this tree; the fix is small and copies an existing
+  pattern; the v1 issue was fixed in v2 and the maintainer applied it;
+  applies cleanly here; sibling btmtksdio fixes are already in 7.3.y.
+- **Against:** no reproducer or user report; driver-specific.
+- **Unresolved:** whether there was any stable-list discussion, because
+  the lore search timed out.
 
-This is a one-line reordering that fixes a real use-after-free in the
-XillyUSB open error path. It is self-contained, applies cleanly to
-v7.3.6 and carries essentially no regression risk.
+Stable rules checklist:
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS (deadlock).
+3. Important issue: PASS (hang).
+4. Small and contained: PASS (+22 lines, one file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS (clean apply with a −3 line offset).
+
+No exception category applies; it is a plain bug fix.
+
+### Verification
+- [Phase 1] Read the full message of 533d6d13d6050 with `git show`. Only
+  SoB tags; maintainer Luiz von Dentz applied it.
+- [Phase 2] Diff is +22/−0 in `btmtksdio_close()` and
+  `btmtksdio_reset()`. `drivers/mmc/core/sdio_irq.c:342-373` confirms a
+  second `sdio_release_irq()` is safe and that `sdio_card_irq_put()`
+  requires the host to be claimed.
+- [Phase 3] `git blame`: close's `cancel_work_sync()` comes from
+  26270bc189ea4 (5.17 merge window), reset's from 8fafe702253d50 (5.19
+  merge window); both are in v7.3.6.
+- [Phase 3] `git log 533d6d13..origin/master --grep=533d6d13` found no
+  follow-up fixes.
+- [Phase 3] The local file history shows the later mainline commits
+  8c947cd1c27d6 and a2bb734c36876 already backported, as 5ded5ed32847c
+  and bdcbed92b7b37.
+- [Phase 4] `b4 dig -a` found v1 (2026-08-06) and v2 (2026-08-10).
+- [Phase 4] The thread mbox shows Luiz pointing to a Sashiko finding on
+  v1, a CI pass on v2, and patchwork-bot confirming v2 was applied to
+  bluetooth-next.
+- [Phase 5] Confirmed `hdev->reset` is called from `hci_cmd_timeout`
+  (`hci_core.c:1441`) and sysfs (`hci_sysfs.c:114`), and that `->flush`
+  runs before `->close` in `hci_sync.c`.
+- [Phase 5] Confirmed `__hci_reset_dev` injects a hardware error event,
+  which queues `error_reset` and leads to close followed by open, so the
+  IRQ is claimed again.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds,
+  with hunk 2 at offset −3.
+- UNVERIFIED: whether stable@ discussed this fix (the lei query timed
+  out).
+- UNVERIFIED: whether anyone has actually hit the deadlock. The fix is
+  based on code analysis and no reporter is listed.
+
+The commit fixes a real deadlock in this tree's close and reset paths
+with a small change that follows an existing pattern, was reviewed
+through two versions, and applies cleanly here.
 
 **YES**
 
- drivers/char/xillybus/xillyusb.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ drivers/bluetooth/btmtksdio.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/char/xillybus/xillyusb.c b/drivers/char/xillybus/xillyusb.c
-index 34e7ad3bcab36..4215a936bc9e0 100644
---- a/drivers/char/xillybus/xillyusb.c
-+++ b/drivers/char/xillybus/xillyusb.c
-@@ -1416,16 +1416,12 @@ static int xillyusb_open(struct inode *inode, struct file *filp)
- 	if (filp->f_mode & FMODE_WRITE)
- 		chan->open_for_write = 0;
+diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
+index ba907845d8257..4d996d18652c0 100644
+--- a/drivers/bluetooth/btmtksdio.c
++++ b/drivers/bluetooth/btmtksdio.c
+@@ -779,8 +779,16 @@ static int btmtksdio_close(struct hci_dev *hdev)
  
-+unmutex_fail:
- 	mutex_unlock(&chan->lock);
+ 	sdio_release_irq(bdev->func);
  
- 	kref_put(&xdev->kref, cleanup_dev);
++	/* No new work can be scheduled after sdio_release_irq(), so cancel the
++	 * work outside the sdio host lock. btmtksdio_txrx_work() also claims
++	 * the host, so canceling it while holding the lock would deadlock.
++	 */
++	sdio_release_host(bdev->func);
++
+ 	cancel_work_sync(&bdev->txrx_work);
  
- 	return rc;
--
--unmutex_fail:
--	kref_put(&xdev->kref, cleanup_dev);
--	mutex_unlock(&chan->lock);
--	return rc;
- }
++	sdio_claim_host(bdev->func);
++
+ 	btmtksdio_fw_pmctrl(bdev);
  
- static ssize_t xillyusb_read(struct file *filp, char __user *userbuf,
+ 	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
+@@ -1321,8 +1329,22 @@ static void btmtksdio_reset(struct hci_dev *hdev)
+ 
+ 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
+ 	skb_queue_purge(&bdev->txq);
++
++	/* Unregister the IRQ before releasing the host lock so that a
++	 * concurrently running btmtksdio_txrx_work() cannot re-enable the
++	 * device interrupt (C_INT_EN_SET) and be rescheduled while the device
++	 * is being reset. btmtksdio_txrx_work() also claims the host, so the
++	 * work must be cancelled outside the sdio host lock to avoid a
++	 * deadlock. The IRQ is re-claimed by btmtksdio_open() when the HCI
++	 * device is re-opened after the reset.
++	 */
++	sdio_release_irq(bdev->func);
++	sdio_release_host(bdev->func);
++
+ 	cancel_work_sync(&bdev->txrx_work);
+ 
++	sdio_claim_host(bdev->func);
++
+ 	gpiod_set_value_cansleep(bdev->reset, 1);
+ 	msleep(100);
+ 	gpiod_set_value_cansleep(bdev->reset, 0);
 -- 
 2.53.0
 
