@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874540;
-	b=0XRsk4sVYdT9KoL6wjq+0rnddT19RfpopAgtSkbkl7dSWy9kYetSyCCDwU8fXlcT3zGM
-	 6iTkdnjXKf5oGH7lJ/LD0OBnhPzbkoEOU7mU+NVLlZ31DSklexljR0jnQVLQyXpVl1BI/
-	 g7IRFqH4xXFG+lLiUaw/dXqhATMSw+3sghfAbdZZ8OawFRjLFewbSuCCmcQZekqz+Y2Ad
-	 h/lWRcTlaUvjxfEXGd8MbbyyNCXH2WF0wflrCnAJHkahFJImpwBgKie28bxKHIfevkc5y
-	 knWtZSM1NVjLVNN1yzOZGoMVVAJUDEuIaXLiETFDau0fpafLICinWYyESnIKFD7u6YQ==
+	t=1797874555;
+	b=T3SaWbv0KzN9yGj+8LI1u42tvGnenyWBC2FtGGDmwwRuutWdF9ca96CW23cujZ5Z8CjU
+	 56AzA1sUeIGmDuPUuoBQ2WwxsYUQU97sivNOtluDWP/7/jWioQbRmnexLP3502sCgrKYa
+	 CayNHLPVhestApNEoRhozsCUd1kNRbjPhwmp/kwLe5tOAVQjUup+8F+9mJ0ORombw0scM
+	 AktIs03UV1woRJY+EYG0mjB3JQ3hnbUS4hXMUu08ShyzXyf6e4wmjJCaLDWfurlvkNQbW
+	 fLQsDt5UIiSxpBjEq8Y+n8U2cO3tCx38S9H5teuvPcw66DcbxZZRTbuH8ij/AMI/bfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YmpXk8KueG+UMz2pqkZHQwE4B8oHpYDQdYMfU9dgL0U=;
-	b=Pc+S6Po/+CDp17STlbrEDGgvAIM0UPhhIyiYkpYENZ7EnQ7v3HvliNcpflVyJmzucQEE
-	 9Jp7t3xcodvK7wXiCYBsN6D3Rb2tuVFN6WYVGN9APYH/jJBYrSqu8RWaCP5ULVQeQuEFr
-	 5zrzJbHLHRUoh80DhTltiBaeUkfY5eXsXFCIz6/uLo/ATfcpM3MIHaZGRmeEiZJAKPFIR
-	 clKvS3ci9VhR3+PUEv+ryS7SUC90IcGFPxh3RSc1OthRflVf+jdWnot52NWsyOQR6w+pB
-	 Jh1SFpAlJuWi6UgV8RO5Jqsf5eZrQinkAKkG7BgleMMUI09R+WbjMRbmNr3ueT9McLg==
+	bh=koHGyOL5U//wG7HFg+73pfjDhyqwoBUw5Vn0dlDTCZQ=;
+	b=RPTLnJfRsqKwMh9oGfiKAjcjhrki10h4jHbkBcx/3nC1xEdbgNdRsOS4TFdBxW2V1CkQ
+	 9G0iQT+2Bsb69Svz/GZngONtgTuew6vsXsvyYOq7niShLFhkwqLFImQF6wV9DYa+YXjWD
+	 f/e1L0JKByKm+issbyolke4KI06wgZOxqlDeE9JgcAKZunDCFZxguIQKrZH35UL31Qb2C
+	 s3ZiorB4r7gGieZFQcWshbssvlWVxVgJYSzQzROvt+pLlKxUjjyAH/6e+moVTbAPalmlu
+	 z46dTkOx5TvokNpgLPAmOLBoLkG5ynaNQiqyN2pJqzfKLmR1Oxp2MqXooNbQpJCdWoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5tVxAcM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsczy6FQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B66461273E3;
-	Mon, 21 Dec 2026 17:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90486606A624;
+	Mon, 21 Dec 2026 17:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5tVxAcM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB081F008B3;
-	Mon, 21 Dec 2026 17:35:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsczy6FQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439201F000D9;
+	Mon, 21 Dec 2026 17:35:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874539;
-	bh=YmpXk8KueG+UMz2pqkZHQwE4B8oHpYDQdYMfU9dgL0U=;
+	s=k20260515; t=1797874555;
+	bh=koHGyOL5U//wG7HFg+73pfjDhyqwoBUw5Vn0dlDTCZQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A5tVxAcMUv5Xm5pV98BeCxnyjOXu2vQ+yonTHe9I0Zzg77gGt1VP7XIFvCkyyISpZ
-	 7qPoq9nKDGnZFO6NjgwHnn/JMNTLtEZDzBnOHMPHtoPd1wdbDGRjI9d65DmR7zHMQM
-	 1Qw5g2FwFb+IQSTF6Vu1qJWuu0ByyDN9cb2AUfI1RwA72aBqtrMCjCqt2lIAq+ai1w
-	 T0QzDG2cw4Ztzps9JKAG8v0OcE2vvBd2TMm3O3YrT6erxHiPdZzCtxNX+xdkaIkE3r
-	 Y9vMwVCs/tYt7Fay8zEQP6oSeDQ5wDX4WJ4Bu2cjpmXzvFsIye4WyO7P1mbhOdKyvQ
-	 /bu9pRAyRUCxA==
+	b=gsczy6FQPf2SVpCJZaGQAqYl8mYlxWP/L2iTcIYZ81zRZkDQdl/kQHgjVjj6vYUlj
+	 XeqZqwKLBd7+NbHGGFXxPY1ac7dy+Xloaq6mAawzm8X90X5ERx9YZXP1NwcmegBqCR
+	 pcP5wBfchv5ZtOoQuBlLJ3eIh4dYH1A9t3/g38yLNOBjO8JDJ8OfwgJPV/BohkmEP+
+	 NkRdcIil9G6Q75mpGcf0OJqy0aJYkEQYKhGLYYVruIMfTkmm7MkyHTnKvLpy06kKfR
+	 /+g9bIbKzloIMfs71aimLONeRi6gp6oCiC4SAahqxTLZs51pMZ5TkCP30cDEsq1fHZ
+	 4xlZywPfihkVw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Branislav Klocok <branislav.klocok@orava.sk>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Yicong Yang <yang.yicong@picoheart.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tony0620emma@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	jirislaby@kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: add quirks to disable PCI ASPM and deep LPS for Dell Vostro 15 3530
-Date: Mon, 21 Dec 2026 12:00:40 -0500
-Message-ID: <20261221171316.1184659-725-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] serial: 8250_dw: Prefer SRBR in bogus RX timeout workaround if available
+Date: Mon, 21 Dec 2026 12:00:48 -0500
+Message-ID: <20261221171316.1184659-733-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,412 +72,421 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Branislav Klocok <branislav.klocok@orava.sk>
+From: Yicong Yang <yang.yicong@picoheart.com>
 
-[ Upstream commit ab468ac0156f0b6acab8fc60d4e975199a5e071e ]
+[ Upstream commit 7c08f3c4da9205fc64a9c99180f9cffc3e435f7f ]
 
-On a Dell Vostro 15 3530 with RTL8821CE [10ec:c821] the driver floods the
-kernel log with
+The DW uart could get into the cases where a bogus RX timeout
+interrupt is asserted but no available data. This could be
+workaround by doing a bogus read.
 
-  rtw88_8821ce 0000:03:00.0: failed to send h2c command
+Currently the driver's using the standard RBR (receive buffer
+register) for this bogus read. However the reading of RBR
+in this case is allowed to raise a hardware error if vendor
+choose to implement in this way (our platform). It's also
+allowed to do the bogus read using SRBR (shadow RBR) for
+workaround which won't raise the hardware error. So change
+to use the SRBR to workaround the issue if it's available.
 
-at roughly 220 messages per minute while the interface is associated. On
-this machine that amounted to 143704 of 167707 journal lines in a single
-day, or 86 percent of everything logged. The association also dropped
-its DHCP lease from time to time.
-
-Disabling PCI ASPM and deep LPS makes the messages disappear entirely.
-Measured over one continuous hour with the card as the only route out
-and 979 MB received / 341 MB transmitted: zero occurrences, against
-roughly 13000 per hour before the change. The only rtw88 lines left in
-the log for the whole boot are the interface rename, the firmware
-version and "enabling device".
-
-The measurement was taken with the rtw88_pci.disable_aspm=1 and
-rtw88_core.disable_lps_deep=1 module parameters, which set the same two
-variables that rtw_pci_disable_caps() sets for a quirk entry, so the
-result carries over unchanged.
-
-DMI on this machine:
-
-  sys_vendor:   Dell Inc.
-  product_name: Vostro 15 3530
-  product_sku:  0C32
-  board_name:   0RRJRM
-  BIOS:         1.3.0
-
-Signed-off-by: Branislav Klocok <branislav.klocok@orava.sk>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260823154228.129848-1-branislav.klocok@orava.sk
+Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
+Link: https://lore.kernel.org/linux-serial/20260907074035.77796-1-yang.yicong@picoheart.com/
+Link: https://lore.kernel.org/linux-serial/20260629075510.32854-1-yang.yicong@picoheart.com/
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20260908141524.20302-1-yang.yicong@picoheart.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the 7.3.6 tree. It adds one DMI
-quirk for the Dell Vostro 15 3530 so the existing rtw88 PCI driver turns
-off ASPM and deep LPS on that laptop, which stops a continuous host-to-
-firmware command failure and the DHCP drops that come with it.
+**Backport `7c08f3c4da92` to the checked-out v7.3.6 tree.** Its
+DesignWare UART driver still reads the ordinary Receive Buffer Register
+(RBR) to clear a timeout when the receive FIFO is empty. The author
+traced a boot-time system error to that read. The patch preserves the
+interrupt-clearing read and selects the hardware-documented shadow
+register when available. It applies cleanly, both modified C files
+compile against v7.3.6, and the author reported about 48,000 patched
+reboots without recurrence. [Hardware
+report](https://lore.kernel.org/linux-
+serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/) · [Test
+results](https://lore.kernel.org/linux-
+serial/20260908141524.20302-1-yang.yicong@picoheart.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [wifi: rtw88] [add] [DMI quirk disabling PCI ASPM
-and deep LPS on the Dell Vostro 15 3530]. The verb is “add”, and the
-payload is a hardware workaround, the same kind of entry already used
-for other laptops in this driver.
+- **1.1 Record:** Subsystem `serial: 8250_dw`, verb `Prefer`. Use the
+  Shadow Receive Buffer Register (SRBR) for the bogus RX timeout
+  workaround when the UART implements it.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Yicong Yang <yang.yicong@picoheart.com>`, `Link:` to v2, `Link:` to
+  v1, `Reviewed-by: Andy Shevchenko
+  <andriy.shevchenko@linux.intel.com>`, `Link:` to v3, and `Signed-off-
+  by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`. There is no
+  `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`
+  trailer. The author supplied the report and testing in the discussion.
+  [v2](https://lore.kernel.org/linux-
+  serial/20260907074035.77796-1-yang.yicong@picoheart.com/) ·
+  [v1](https://lore.kernel.org/linux-
+  serial/20260629075510.32854-1-yang.yicong@picoheart.com/) · [v3](https
+  ://patch.msgid.link/20260908141524.20302-1-yang.yicong@picoheart.com)
+- **1.3 Record:** The message describes a UART asserting RX timeout with
+  no data available. The existing workaround acknowledges it with a
+  dummy read. On the author’s platform an empty RBR read can raise a
+  hardware error. The body gives no kernel version, stack trace, or
+  reproduction instructions. [Commit](https://git.kernel.org/linus/7c08f
+  3c4da9205fc64a9c99180f9cffc3e435f7f)
+- **1.4 Record:** Despite the verb *prefer*, this is a hardware
+  correctness fix. The two register choices have different error
+  behavior under a condition the driver deliberately enters. [Author’s
+  explanation and vendor guidance](https://lore.kernel.org/linux-
+  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Branislav Klocok <branislav.klocok@orava.sk> (author)
-- Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer)
-- Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-- Link: https://patch.msgid.link/20260823154228.129848-1-
-  branislav.klocok@orava.sk
+### Phase 2 — Diff
 
-No Fixes:, Reported-by:, Tested-by:, Cc: stable, or syzbot tag. That
-absence is expected for a candidate under manual review. One user
-report, then a maintainer ack and apply.
+| Step | Record |
+|---|---|
+| **2.1 Record:** | `8250_dw.c` +8/−1 in `dw8250_handle_irq()`;
+`8250_dwlib.c` +5/−0 in `dw8250_setup_port()`; `8250_dwlib.h` +5/−0.
+Total **18 additions and one deletion**, contained within the DesignWare
+8250 driver and its private library. |
+| **2.2 Record:** | The IRQ hunk replaces the hard-coded `UART_RX`
+argument with the cached register index. The setup hunk chooses
+`DW_UART_SRBR_0` when the effective Component Parameter Register (CPR)
+advertises `DW_UART_CPR_SHADOW`, and `UART_RX` otherwise. The two header
+hunks define index `0x0c` and add the private `int srbr` field. |
+| **2.3 Record:** | Hardware workaround. The author quoted a Synopsys
+issue report specifying that either read clears this condition, but an
+empty RBR read can assert the peripheral bus error `PSLVERR` when
+`REG_TIMEOUT_WIDTH` is zero. SRBR avoids that error. [Vendor guidance
+quoted on-list](https://lore.kernel.org/linux-
+serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/) |
+| **2.4 Record:** | The fallback also works when setup is skipped or
+returns early because CPR is unavailable. Probe zero-allocates the
+private data, and `UART_RX` is register index zero. The MMIO accessors
+apply `regshift` to the index. The patch adds no access, lock, or branch
+to the IRQ path. [Port allocation]( /home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_dw.c:647) · [CPR
+fallback](/home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_dwlib.c:229) · [Register
+definition](/home/sasha/linux-cve/include/uapi/linux/serial_reg.h:21) |
 
-**Step 1.3.** Record: On a Dell Vostro 15 3530 with RTL8821CE
-`[10ec:c821]`, `rtw88_8821ce` logs `failed to send h2c command` about
-220 times a minute while associated (143704 of 167707 journal lines in
-one day, about 86%). The DHCP lease also drops. Setting
-`rtw88_pci.disable_aspm=1` and `rtw88_core.disable_lps_deep=1` removed
-the messages for a measured hour of real traffic (979 MB received, 341
-MB sent), versus about 13000 per hour before. DMI: Dell Inc., Vostro 15
-3530, SKU 0C32, board 0RRJRM, BIOS 1.3.0. No kernel version range is
-stated. Root cause, as the author frames it, is this platform’s ASPM
-plus deep LPS interaction with the 8821CE, not a logic bug in the quirk
-table.
+### Phase 3 — History
 
-**Step 1.4.** Record: This is a hardware quirk, not a hidden bug fix. It
-does not pretend to be cleanup. It wires a known-bad machine into an
-existing quirk callback.
+- **3.1 Record:** Blame and the original diff trace the empty RBR read
+  to Douglas Anderson’s `424d79183af0`. It first appeared in mainline
+  v4.11, was present by v4.11-rc1, and is an ancestor of this checkout.
+  `dbd26a886e94` later changed the accessor spelling. The original
+  report documented repeated interrupts and a soft lockup when the
+  timeout went uncleared. That establishes why this fix must preserve
+  the dummy read. [Original workaround](https://git.kernel.org/linus/424
+  d79183af07fbcb8059f9e86efc9ff8b346c75)
+- **3.2 Record:** There is no `Fixes:` target to follow. The original
+  workaround was identified directly from blame and verified by
+  ancestry.
+- **3.3 Record:** Recent file history includes `883c5a2bc934` for IRQ
+  locking and IIR handling, `2e211723953f` for SysRq dispatch, and
+  `6d7f4890bbb6` for moving register definitions into the shared header.
+  The timeout read survived those changes. The candidate was submitted
+  as one patch.
+- **3.4 Record:** Yicong Yang had a prior serial-core contribution,
+  `43066e32227e`, concerning suspension of a busy port. The local
+  `MAINTAINERS` entry names Ilpo Järvinen as DesignWare maintainer and
+  Andy Shevchenko as reviewer. Yang supplied the affected-platform
+  evidence. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:26500)
+- **3.5 Record:** The shadow capability bit, CPR fallback, private port
+  data, and register accessor all exist locally. No prerequisite
+  backport was identified. The clean application and object builds
+  independently confirm that the needed interfaces are present.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list investigation
 
-**Step 2.1.** Record: One file,
-`drivers/net/wireless/realtek/rtw88/pci.c`. The change adds one
-`dmi_system_id` entry (10 lines) to `rtw_pci_quirks[]`. No function body
-changes. Scope: single-file table addition.
+- **4.1 Record:** `b4 dig` matched v3 by exact patch ID. `-a` found v1
+  on June 29, v2 on September 7, and v3 on September 8, 2026. Ilpo
+  initially questioned whether SRBR was a documented workaround. Yang
+  supplied the vendor guidance. Andy proposed caching the register
+  offset at setup, then requested the field type and comment changes
+  included in v3. He explicitly reviewed v3. A bot flagged pre-existing
+  runtime-PM ordering, outside the diff. I found no NAK or stable
+  nomination in the retrieved threads. [v1
+  discussion](https://lore.kernel.org/linux-
+  serial/20260629075510.32854-1-yang.yicong@picoheart.com/) · [v2
+  feedback](https://lore.kernel.org/linux-
+  serial/ap_ik82SVnEGkBPU@ashevche-desk.local/) · [v3
+  review](https://lore.kernel.org/linux-
+  serial/aqAwmQpO_6e2oQZx@ashevche-desk.local/)
+- **4.2 Record:** `b4 dig -w` confirmed that Ilpo, Andy, Greg Kroah-
+  Hartman, Jiri Slaby, `linux-serial`, and `linux-kernel` were
+  recipients. Ilpo participated in technical review. Andy supplied the
+  `Reviewed-by`. [DesignWare maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:26500) · [TTY maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:27828)
+- **4.3 Record:** Yang reported one failure in several hundred reboots
+  and located the read from the system-error backtrace. The revised
+  submission reported about 48,000 patched reboots without recurrence.
+  This verifies one affected platform by author report. The exact number
+  of times the patched branch executed was not published. [Failure
+  report](https://lore.kernel.org/linux-
+  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/) ·
+  [Discussion of test coverage](https://lore.kernel.org/linux-
+  serial/ce31a5fe-8b6e-62af-038b-4e65cb94493d@linux.intel.com/) ·
+  [Reboot results](https://lore.kernel.org/linux-
+  serial/20260907074035.77796-1-yang.yicong@picoheart.com/)
+- **4.4 Record:** The three submissions are revisions of the same
+  standalone change. Udit Kumar also asked about empty reads during port
+  startup. Yang distinguished FIFO-disabled reads and cited the separate
+  startup fix `7f8fdd4dbffc`. A later TI-specific commit,
+  `3f4e6289053c`, skips the read entirely on TDA54 because that IP no
+  longer has the interrupt storm. It is a separate hardware case and
+  supplies no prerequisite for this candidate. [Startup
+  discussion](https://lore.kernel.org/linux-
+  serial/ab256e4a-a9cc-410e-b889-f75fb01e77c7@picoheart.com/) · [TDA54 c
+  hange](https://git.kernel.org/linus/3f4e6289053c72a22f058ec60478daa993
+  1fed53)
+- **4.5 Record:** The serial review threads contained no stable-specific
+  objection or request. A broader stable-list search remains
+  **unverified**. Direct archive queries returned HTTP errors and the
+  web index returned no matching result. This carries no weight in the
+  verdict.
 
-**Step 2.2.** Record: Before, `dmi_check_system(rtw_pci_quirks)` in
-`rtw_pci_probe()` matches only the HP P3S95EA#ACB and ASUS TUF FA506II
-entries already in this tree. After, a Vostro 15 3530 (`DMI_SYS_VENDOR`
-“Dell Inc.” and `DMI_PRODUCT_NAME` “Vostro 15 3530”) also matches and
-calls the same `rtw_pci_disable_caps()` with
-`BIT(QUIRK_DIS_CAP_PCI_ASPM) | BIT(QUIRK_DIS_CAP_LPS_DEEP)`. That runs
-at PCI probe, before the card is used. Every other machine is unchanged.
+### Phase 5 — Code semantics
 
-**Step 2.3.** Record: Hardware workaround. `rtw_pci_disable_caps()` sets
-`rtw_pci_disable_aspm` and `rtw_disable_lps_deep_mode`. Those are the
-same globals as the module parameters the reporter measured.
-`rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` return immediately when
-ASPM disable is set. `rtw_update_lps_deep_mode()` returns
-`LPS_DEEP_MODE_NONE` when deep LPS disable is set, so
-`__rtw_enter_lps_deep()` does not enter deep power save. The logged
-failure is the H2C mailbox timeout in `rtw_fw_send_h2c_command()` /
-`rtw_fw_send_h2c_command_register()`
-(`drivers/net/wireless/realtek/rtw88/fw.c`).
+- **5.1 Record:** The two modified functions are `dw8250_setup_port()`
+  and `dw8250_handle_irq()`. The header changes support those functions.
+  [Setup](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_dwlib.c:193) · [IRQ
+  handler](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:395)
+- **5.2 Record:** `dw8250_probe()` and `lpss8250_probe()` call the
+  shared setup function during enumeration. The DesignWare platform
+  probe installs the affected IRQ callback when platform data is present
+  and the `uart_16550_compatible` flag is clear. The 8250 core
+  dispatches it from `serial8250_interrupt()` or from
+  `serial8250_timeout()` during polling. [Platform
+  probe](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:748) ·
+  [LPSS probe](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_lpss.c:354) · [IRQ
+  dispatch](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_core.c:86) ·
+  [Polling](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_core.c:209)
+- **5.3 Record:** Setup reads CPR through `dw8250_readl_ext()` and uses
+  `pd->cpr_value` if the hardware returns zero. The handler reads the
+  interrupt ID, checks line status with `serial_lsr_in()`, performs the
+  dummy read through `serial_port_in()`, then calls
+  `serial8250_handle_irq_locked()`. Register selection occurs before
+  port registration. [CPR lookup](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_dwlib.c:229) ·
+  [Handler](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:395)
+- **5.4 Record:** The verified path is port registration → 8250 IRQ
+  dispatch → DesignWare handler → non-DMA RX timeout → neither data-
+  ready nor break indicated → dummy read. The author observed it at
+  boot. I found no evidence of a direct or reliable unprivileged
+  trigger. [Local timeout branch](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_dw.c:439) · [Boot
+  report](https://lore.kernel.org/linux-
+  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
+- **5.5 Record:** The nearby `dw8250_idle_enter()` reads `UART_RX` only
+  when data-ready is set. The candidate addresses a branch whose purpose
+  requires reading **when data-ready is clear**. History also contains
+  `4f4e670342b1` for the forced-idle path and `7f8fdd4dbffc` for
+  startup. Neither changes this timeout read. [Idle-path
+  check](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:173) ·
+  [Startup fix](https://git.kernel.org/linus/7f8fdd4dbffc)
 
-**Step 2.4.** Record: Obviously correct and minimal. It copies the two
-quirk entries already in this file. Regression risk is limited to Vostro
-15 3530 machines that bind `rtw88_pci`: ASPM and deep LPS stay off, so
-that laptop uses more power and does not hit the broken link/firmware
-state. The match is product name, not SKU, so every Vostro 15 3530 with
-an rtw88 PCI device is covered. That matches how the ASUS entry matches
-only the board name. No API, locking, or structure changes.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The affected branch still calls
+  `serial_port_in(p, UART_RX)`. [Makefile](/home/sasha/linux-
+  cve/Makefile:2) · [Affected read](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_dw.c:443)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  files. Comparing them with the candidate’s parent found one unrelated
+  ACPI ID line of divergence. I applied the patch to temporary copies
+  and compiled `8250_dw.o` and `8250_dwlib.o` against the checkout’s
+  v7.3.6 build headers. Both succeeded without a backport adjustment.
+- **6.3 Record:** The two earlier `PSLVERR` fixes address other paths.
+  Direct inspection confirms that v7.3.6 still lacks register selection
+  in this handler.
 
-**Step 3.1.** Record: `git blame -L 1757,1793
-drivers/net/wireless/realtek/rtw88/pci.c` shows the quirk callback and
-table from `b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16, HP P3S95EA#ACB)
-and the FA506II entry from `b0034a2e41560` (Mihail Dimoski, 2026-07-18).
-Both are ancestors of HEAD. The Dell row is not present. The underlying
-failure mode is older than the quirk table: the HP commit in this tree
-already documents the same `failed to send h2c command` line on
-RTL8821CE `10ec:c821`, plus ASPM link trouble, and fixes it the same
-way.
+### Phase 7 — Subsystem context
 
-**Step 3.2.** Record: No Fixes: tag. Not applicable. This does not
-repair one earlier commit; it opts one DMI product out of ASPM and deep
-LPS.
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The change is in
+  the Synopsys DesignWare 8250 serial driver. Its reliability matters on
+  affected machines, including during boot. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/Kconfig:395)
+- **7.2 Record:** The subsystem is active. The last 20 local 8250
+  commits include IRQ, initialization, console, and build fixes. The
+  specific empty-read behavior has nevertheless survived since the
+  original v4.11 workaround.
 
-**Step 3.3.** Record: Recent `pci.c` history in this tree includes the
-HP quirk, the FA506II quirk, an NAPI resource-leak fix, RX descriptor
-validation, and an AER `pci_get_drvdata` fix. There is no FA506IH entry
-and no Vostro entry (`git log --grep` on
-`drivers/net/wireless/realtek/rtw88` for both strings is empty). The
-candidate diff’s context shows an FA506IH row that this tree does not
-have. That row is a neighboring quirk, not a prerequisite: the Dell
-entry only needs `rtw_pci_disable_caps()` and the two quirk bits, which
-are already here. Standalone.
+### Phase 8 — Impact and risk
 
-**Step 3.4.** Record: `git log --author=Klocok --
-drivers/net/wireless/realtek/rtw88` is empty in this tree. The author is
-a reporter, not the maintainer. Ping-Ke Shih, who wrote the HP quirk and
-applied the ASUS one, acked this patch and applied it to his rtw-next
-branch.
+- **8.1 Record:** The affected population is hardware- and
+  configuration-specific. A kernel must use the DesignWare handler on a
+  UART whose empty RBR read can raise the error. The patch helps when
+  shadow registers are advertised. The checkout’s saved `.config` has
+  `CONFIG_SERIAL_8250_DW` disabled, so that particular configuration
+  does not exercise the handler. The source tree supports enabling it.
+  [Kconfig](/home/sasha/linux-cve/drivers/tty/serial/8250/Kconfig:395)
+- **8.2 Record:** The verified trigger requires a non-DMA RX timeout
+  with both `UART_LSR_DR` and `UART_LSR_BI` clear. It was rare in the
+  reporter’s reboot testing. Neither its fleet-wide frequency nor
+  unprivileged control is established. [Trigger](/home/sasha/linux-
+  cve/drivers/tty/serial/8250/8250_dw.c:439) · [Observed
+  frequency](https://lore.kernel.org/linux-
+  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
+- **8.3 Record:** **HIGH** for the reported platform. The author traced
+  a boot-time system error to a peripheral bus fault. The older
+  workaround’s soft lockup and the separate startup path’s panic have
+  their own evidence. The report for this candidate establishes a system
+  error without specifying a panic. [Incident
+  report](https://lore.kernel.org/linux-
+  serial/877fc902-7b8d-454c-8346-de1087edcdc4@picoheart.com/)
+- **8.4 Record:** **High benefit on affected hardware, low regression
+  risk.** The fix removes a documented bus-error source while retaining
+  the read that clears the interrupt. Exposure is bounded by the
+  existing timeout condition and the CPR capability check. Cross-
+  platform runtime coverage remains incomplete.
 
-**Step 3.5.** Record: No referenced prerequisite commit.
-`rtw_pci_probe()` already calls `dmi_check_system(rtw_pci_quirks)`
-before `rtw_pci_phy_cfg()` (which calls `rtw_pci_link_cfg()`) and long
-before `rtw_core_start()` sets `lps_conf.deep_mode`. The flags are set
-in time. The original lore patch applies to this file with `git apply
---check`. `ab468ac0156f` (the sha Ping-Ke cited when he applied it) is
-not an ancestor of HEAD.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is the observed hardware
+fault, its match to the vendor guidance, extensive author-reported
+reboot testing, review by the listed driver reviewer, and a clean local
+application and compilation. The limits are the narrow affected
+population, the absence of published branch-hit counts, and lack of a
+local hardware run. No technical dependency or conflict was found.
 
-**Step 4.1.** Record: `b4 mbox` on
-`20260823154228.129848-1-branislav.klocok@orava.sk` retrieved 3
-messages. No newer revision (`-c` did not find a v2).
-- 2026-08-23: author’s `[PATCH]`, To: pkshih@realtek.com, Cc: linux-
-  wireless. The body matches the candidate. Below the diff he notes it
-  was compile-tested on openSUSE Tumbleweed 7.1.8 with an equivalent
-  entry, because the ASUS quirk was not in that tree yet. The runtime
-  measurement was the two module parameters.
-- 2026-08-24: Ping-Ke Shih, Acked-by, no change requests.
-- 2026-09-02: Ping-Ke Shih applied it to rtw-next as `ab468ac0156f`.
+**9.2 Record:** Applying the requested criteria to this checkout gives
+the following results. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
 
-No NAK, no stable objection, no request to narrow the DMI match.
-WebFetch of the lore URL returned 403; the mbox from b4 is the thread.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Documented register
+behavior, verified fallback, reviewer approval, and about 48,000 author-
+reported patched reboots. |
+| Fixes a real user-affecting bug | **PASS** | The author traced an
+observed boot-time system error to the empty read. |
+| Important issue | **PASS** | A peripheral bus error during boot
+warrants a stable hardware workaround. |
+| Small and contained | **PASS** | +18/−1 across three private driver
+files, with one changed IRQ operation. |
+| No new feature or public API | **PASS** | The new constant and cached
+register index are internal to the existing workaround. |
+| Applies to the local tree | **PASS** | Clean apply and successful
+compilation of both changed translation units. |
 
-**Step 4.2.** Record: Sent to the rtw88 maintainer and linux-wireless.
-The maintainer both acked and applied it.
+**9.3 Record:** The applicable exception is a **hardware workaround** in
+an existing driver.
 
-**Step 4.3.** Record: The bug report is the patch itself: one machine,
-quantified log flood and intermittent DHCP loss, with a before/after
-traffic test. Not syzbot, not a multi-user bugzilla.
+**9.4 Record:** The observed fault, documented replacement read, and
+verified compatibility justify backporting this commit to v7.3.6.
 
-**Step 4.4.** Record: Single patch, not a series. The FA506IH entry
-visible in the candidate’s diff context is a separate quirk that landed
-beside it upstream; it is not part of this change and is not in 7.3.6.
+### Verification
 
-**Step 4.5.** Record: `https://lore.kernel.org/stable/?q=Vostro+3530`
-returned HTTP 404, so a stable-list thread was not retrieved that way.
-The linux-wireless thread contains no stable nomination and no reason to
-keep it out.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: No function added or edited. The only new object
-is a `rtw_pci_quirks[]` element whose callback is the existing
-`rtw_pci_disable_caps()`.
-
-**Step 5.2.** Record: `rtw_pci_quirks` is used only from
-`rtw_pci_probe()` via `dmi_check_system()`. Probe is the PCI driver’s
-`.probe` for `rtw_8821ce_driver` in `rtw8821ce.c`. That ID table
-includes `PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xC821)`, which is the
-`10ec:c821` device in the report (`0xB821` is also listed). Probe runs
-at device enumeration, not in interrupt context.
-
-**Step 5.3.** Record: The callback writes two bools. ASPM disable is
-honored in `rtw_pci_clkreq_set()` and `rtw_pci_aspm_set()`, reached from
-`rtw_pci_link_ps()` / `rtw_pci_link_cfg()` / `rtw_pci_phy_cfg()`. Deep-
-LPS disable is honored in `rtw_update_lps_deep_mode()` from
-`rtw_core_start()`, and deep entry is skipped in
-`__rtw_enter_lps_deep()` when the mode is `LPS_DEEP_MODE_NONE`. The
-symptom string is `rtw_err(..., "failed to send h2c command\n")` at
-`fw.c` lines 435 and 491. `rtw_fw_send_h2c_command(` appears 31 times in
-`fw.c`, so this is the normal host-to-firmware command path, not a
-debug-only path.
-
-**Step 5.4.** Record: Reachable on every boot of this laptop once the
-8821CE is probed and the interface associates. The reporter’s log rate
-is while associated, which is ordinary use. An unprivileged user does
-not need a special syscall; normal Wi-Fi use hits it. Config-gated by
-`CONFIG_RTW88_PCI` and `CONFIG_RTW88_8821CE`, both present
-(`rtw88_pci.o` from `pci.c`, `rtw88_8821ce.o` from `rtw8821ce.c`,
-`disable_lps_deep` on `rtw88_core` from `main.c`).
-
-**Step 5.5.** Record: The same two bits are already applied for “HP
-Notebook - P3S95EA#ACB” and “ASUS TUF Gaming A15 FA506II”. The HP commit
-text names the same 8821CE ID and the same h2c error. No second unfixed
-copy of this DMI match exists in the file.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is Linux 7.3.6 (`git describe HEAD`
-→ `v7.3.6`, Makefile `VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`, HEAD
-`1a0388846138e`, 2026-11-23). `v7.3` is 2026-10-18. The quirk mechanism
-and the 8821CE PCI ID are in this tree. “Vostro 15 3530” is not. The bug
-is therefore still present for that laptop on 7.3.y.
-
-**Step 6.2.** Record: The candidate hunk’s preimage includes an FA506IH
-entry that `grep` does not find in `pci.c`. A literal apply of that
-wider context does not match. The change itself is the 10 added lines.
-The lore submission, which inserts those lines in front of the `{}`
-sentinel after the same `driver_data` closing that this file has at
-lines 1789–1792, passes `git apply --check`. Backport difficulty: clean
-with the real insertion, or a trivial context edit if the FA506IH lines
-are kept in the hunk. No rework of logic.
-
-**Step 6.3.** Record: No earlier Vostro fix in this tree. Nothing else
-in `rtw88` mentions this product. Users can already pass the two module
-parameters by hand; this commit makes that automatic for the DMI match.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: Wi-Fi driver,
-`drivers/net/wireless/realtek/rtw88`. Criticality: IMPORTANT for owners
-of this laptop, PERIPHERAL for everyone else. The quirk cannot change
-behavior off this DMI match.
-
-**Step 7.2.** Record: `pci.c` is still receiving fixes in 2026 (quirks,
-NAPI leak, RX bounds, AER). The quirk table is the maintained way to
-handle broken ASPM/LPS platforms.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific and driver-specific. Affected
-users are Dell Vostro 15 3530 machines whose Wi-Fi is the RTL8821CE
-driven by rtw88. Other rtw88 users are unaffected.
-
-**Step 8.2.** Record: Trigger is normal associated operation,
-continuously, not a rare error path. About 220 log lines per minute and
-intermittent DHCP loss on the reporter’s machine. Not an unprivileged
-security trigger.
-
-**Step 8.3.** Record: Failure mode is a stuck H2C mailbox
-(`read_poll_timeout_atomic` on `REG_HMETFR` fails), so firmware commands
-are dropped, the journal is flooded, and the association loses its DHCP
-lease. That is a real connectivity failure plus a log storm large enough
-to dominate the journal (86% of one day’s lines). Severity: HIGH for
-that laptop (link unusable at times, operational log damage). It is not,
-on the evidence in this report, a panic. The same driver maintainer
-already treated the same h2c failure on this chip as worth a stable-
-bound quirk: the HP entry in this tree says missing H2C “might cause
-unpredictable results.”
-
-**Step 8.4.** Record: Benefit is high for those laptops and zero
-elsewhere. Risk is very low: 10 lines, existing callback, maintainer-
-acked, measured with the same two variables. Power-saving is disabled
-only on the matched product, which is the point of the workaround.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: measured user-visible failure on shipping hardware;
-same workaround already used for two other products in this file; 8821CE
-`0xC821` and the quirk infrastructure are in 7.3.6; maintainer acked and
-applied it; tiny and DMI-scoped; the lore form applies cleanly.
-
-Against: not a panic or CVE; one reporter; the candidate diff’s context
-mentions FA506IH, which this tree lacks; runtime proof was the module
-parameters rather than the DMI row itself. The callback that sets those
-parameters is already what the HP and ASUS rows use, so that gap does
-not leave an untested mechanism.
-
-Unresolved: stable-list search URL returned 404, so no separate stable
-discussion was read. Nothing in the wireless thread suggests the patch
-was rejected or superseded.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Identical to existing rows;
-   maintainer ack; hour-long before/after measurement of the two flags
-   this entry sets.
-2. Fixes a real bug that affects users? PASS. Continuous h2c failures
-   and DHCP drops on a specific laptop.
-3. Important issue? PASS. Connectivity loss and a severe log flood on
-   every association. Same class as quirks already kept in this tree.
-   Not a security bug.
-4. Small and contained? PASS. 10 lines, one table, one file.
-5. No new features or APIs? PASS. No new parameter, sysfs file, or
-   userspace ABI. It sets existing globals for one DMI match.
-6. Can apply to the local tree? PASS. Lore patch applies at the current
-   end of `rtw_pci_quirks[]`. The wider context that names FA506IH needs
-   that context dropped; the added code does not.
-
-**Step 9.3.** Record: Hardware quirk / workaround for a broken platform.
-That category is appropriate for stable when the driver is already
-present, which it is.
-
-**Step 9.4.** On 7.3.6 the 8821CE still probes through
-`rtw_pci_probe()`, still runs ASPM and deep LPS, and still has no Vostro
-match, so this laptop still hits the failure the reporter measured. The
-fix is the same 10-line DMI row the maintainer already took, and it
-drops onto the quirk table this tree already has.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the candidate message: Acked-by
-  and Signed-off-by Ping-Ke Shih, Link msgid
-  `20260823154228.129848-1-branislav.klocok@orava.sk`. No Fixes:,
-  Reported-by:, or Cc: stable.
-- [Phase 1] Body describes `failed to send h2c command` at ~220/min,
-  143704/167707 journal lines, DHCP drops, and a one-hour zero-count
-  test with `rtw88_pci.disable_aspm=1` and
-  `rtw88_core.disable_lps_deep=1`.
-- [Phase 2] `pci.c` `rtw_pci_quirks[]` in this tree has HP P3S95EA#ACB
-  and ASUS FA506II only. `rtw_pci_disable_caps()` sets
-  `rtw_pci_disable_aspm` and `rtw_disable_lps_deep_mode`.
-- [Phase 2] `rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` return when
-  `rtw_pci_disable_aspm` is set (`pci.c`). `rtw_update_lps_deep_mode()`
-  returns `LPS_DEEP_MODE_NONE` when `rtw_disable_lps_deep_mode` is set
-  (`main.c`). `__rtw_enter_lps_deep()` returns immediately in that case
-  (`ps.c`).
-- [Phase 2] Error string is `rtw_err(..., "failed to send h2c
-  command\n")` at `fw.c:435` and `fw.c:491` after
-  `read_poll_timeout_atomic` on `REG_HMETFR`.
-- [Phase 3] `git blame -L 1757,1793
-  drivers/net/wireless/realtek/rtw88/pci.c`: callback from
-  `b2bf9d61e14af` (2026-03-16), FA506II from `b0034a2e41560`
-  (2026-07-18). `git merge-base --is-ancestor` of both against HEAD
-  succeeded.
-- [Phase 3] `git show b2bf9d61e14af`: HP quirk for RTL8821CE `10ec:c821`
-  cites the same h2c line and disables the same two caps. `git show
-  b0034a2e41560`: FA506II uses the same callback and bits.
-- [Phase 3] `git log --grep=Vostro` and `--grep=FA506IH` under
-  `drivers/net/wireless/realtek/rtw88`: no matches. `git log
-  --author=Klocok` under that path: empty.
-- [Phase 3] `git merge-base --is-ancestor ab468ac0156f HEAD` failed
-  (exit 1): the applied upstream sha is not in this tree.
-- [Phase 4] `b4 mbox -C -c` saved 3 messages. Ack on 2026-08-24, applied
-  to rtw-next on 2026-09-02 as `ab468ac0156f`. No v2, no NAK.
-- [Phase 4] WebFetch of the lore URL returned 403. Stable-list query URL
-  returned HTTP 404.
-- [Phase 5] `rtw8821ce.c` ID table contains `PCI_DEVICE(..., 0xC821)`
-  and `.probe = rtw_pci_probe`. `dmi_check_system(rtw_pci_quirks)` is in
-  `rtw_pci_probe()` before `rtw_pci_phy_cfg()`. `rtw_core_start()`
-  assigns `lps_conf.deep_mode` from `rtw_update_lps_deep_mode()`.
-- [Phase 5] `rtw_fw_send_h2c_command(` count in `fw.c`: 31. Makefile:
-  `rtw88_pci-objs := pci.o`, `rtw88_core` includes `main.o`,
-  `rtw88_8821ce-objs := rtw8821ce.o`, matching the module parameter
-  names in the report.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6. `grep
-  Vostro` and `grep FA506IH` in `pci.c`: absent.
-- [Phase 6] `git apply --check` of the lore patch (the 10-line insertion
-  at `@@ -1789,6`) succeeded against this tree. The candidate hunk’s
-  FA506IH context is not in this file.
-- [Phase 8] Failure is dropped H2C commands, journal flood, and DHCP
-  loss during normal association, confined to the DMI match.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse`,
+and the Makefile. Located the upstream commit by a path-limited subject
+search and read its complete message and trailers with `git show`. |
+| 2 | Read the full diff and `--numstat`. Checked the local CPR bit,
+zero allocation, early return, `UART_RX` definition, and register-
+shifting accessors. |
+| 3 | Ran line-limited blame on all three files, inspected the original
+workaround and accessor conversion, and checked ancestry against v4.10,
+v4.11-rc1, v4.11, and `HEAD`. Reviewed path-limited file, function, and
+author history, plus `MAINTAINERS`. Initial sandbox mount failures were
+recovered by rerunning the read-only checks. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message v1,
+four-message v2, and six-message v3 threads. Direct web fetches failed,
+but `b4` recovered all three serial discussions. Read the subsequent TI
+quirk and the startup fix cited in review. **Unverified:** wider stable-
+list discussion, because stable archive searches returned HTTP errors. |
+| 5 | Used `git grep`, `rg`, and source inspection to trace both probe
+callers, callback installation, IRQ and timer dispatch, the MMIO
+accessor, and adjacent empty-FIFO handling. |
+| 6 | Compared the three preimage files, ran the clean-apply check,
+applied the patch to temporary copies, and built both x86-64 objects.
+Checked that the three checkout files had no modifications.
+**Unverified:** local runtime behavior on the affected UART. |
+| 7 | Checked Kconfig, Kbuild, `MAINTAINERS`, and the last 20 path-
+limited 8250 commits for scope, ownership, and activity. |
+| 8 | Cross-checked the actual timeout predicate, saved configuration,
+author’s fault report, and reboot results. **Unverified:** exact patched
+branch-hit count, broader incidence, and unprivileged triggerability.
+None was assumed in assessing severity. |
+| 9 | Compared the verified findings with the checkout’s stable-kernel
+rules and confirmed the candidate exists in mainline history. All six
+requested criteria pass for v7.3.6. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw88/pci.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/tty/serial/8250/8250_dw.c    | 9 ++++++++-
+ drivers/tty/serial/8250/8250_dwlib.c | 5 +++++
+ drivers/tty/serial/8250/8250_dwlib.h | 5 +++++
+ 3 files changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index fcb6f4c4cc2d0..04d751cef46a3 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1799,6 +1799,16 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
- 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
- 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
- 	},
-+	{
-+		.callback = rtw_pci_disable_caps,
-+		.ident = "Dell Vostro 15 3530",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Vostro 15 3530"),
-+		},
-+		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
-+					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
-+	},
- 	{}
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 4588e9cf0389d..964c268670eaf 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -439,8 +439,15 @@ static int dw8250_handle_irq(struct uart_port *p)
+ 	if (!up->dma && rx_timeout) {
+ 		status = serial_lsr_in(up);
+ 
++		/*
++		 * Do the bogus read from Shadow RBR (SRBR) if provided.
++		 * Both RBR and SRBR are supported ways to workaround
++		 * this problem. But read RBR can cause hardware error
++		 * (PSLVERR) if hardware choose to implement in this way
++		 * (implement REG_TIMEOUT_WIDTH to 0), whereas SRBR won't.
++		 */
+ 		if (!(status & (UART_LSR_DR | UART_LSR_BI)))
+-			serial_port_in(p, UART_RX);
++			serial_port_in(p, d->data.srbr);
+ 	}
+ 
+ 	/* Manually stop the Rx DMA transfer when acting as flow controller */
+diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
+index 8859e66d2d71c..9bb02a4ab11f6 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.c
++++ b/drivers/tty/serial/8250/8250_dwlib.c
+@@ -247,5 +247,10 @@ void dw8250_setup_port(struct uart_port *p)
+ 
+ 	if (reg & DW_UART_CPR_SIR_MODE)
+ 		up->capabilities |= UART_CAP_IRDA;
++
++	if (reg & DW_UART_CPR_SHADOW)
++		pd->srbr = DW_UART_SRBR_0;
++	else
++		pd->srbr = UART_RX;
+ }
+ EXPORT_SYMBOL_GPL(dw8250_setup_port);
+diff --git a/drivers/tty/serial/8250/8250_dwlib.h b/drivers/tty/serial/8250/8250_dwlib.h
+index 1fe52332e774b..ee7a07fac0f62 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.h
++++ b/drivers/tty/serial/8250/8250_dwlib.h
+@@ -13,6 +13,7 @@
+ #include "8250.h"
+ 
+ /* Offsets for the DesignWare specific registers */
++#define DW_UART_SRBR_0	0x0c /* Shadow Receive Buffer Register */
+ #define DW_UART_USR	0x1f /* UART Status Register */
+ #define DW_UART_DMASA	0xa8 /* DMA Software Ack */
+ #define DW_UART_TCR	0xac /* Transceiver Control Register (RS485) */
+@@ -90,6 +91,10 @@ struct dw8250_port_data {
+ 
+ 	/* RS485 variables */
+ 	bool			hw_rs485_support;
++
++	/* Register offsets */
++	/* Shadow RBR (if not defined RBR will be used) */
++	int		srbr;
  };
  
+ void dw8250_do_set_termios(struct uart_port *p, struct ktermios *termios, const struct ktermios *old);
 -- 
 2.53.0
 
