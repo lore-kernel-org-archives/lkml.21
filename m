@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849446;
-	b=bv6aNwuvfR9X+nGfilL1Zutq08YMm/UC3357U7uU0ra7Maw48d/8lFAz/7EX9F9E7GdT
-	 p3oRs4d3WrHld+Fe7ST29UTSKITH2iuC4JLLop4DXglYgaSasrUSdzvcBVPH8CsnQnwRN
-	 v3YG/lJ/NOkfLiHRoEQj5fAJr08RNW5STTtbOFFfeDk7ruOwXC3N9DzdASEnuW9n0AJwD
-	 8JQzJ2kdpAO97bcMKf80nxEkb6V05KDKt7tyrJtpsQUdGqJjSRLvFtinvugMX0Z2WpmQS
-	 8RSv7/vNOHlXyFaSMd5Q6hIXBmKPxkJ+QXNyZLwv6OiBYLV/LfxwgBo84x8Gps6JrRg==
+	t=1797849467;
+	b=eHEzn00+B6zFltQ9+RSD+NnyDjc0boJLwa8pxK9pa+k3MvNZTWF5C7+fyP+fjNqSAbCo
+	 7FbJJJb7bHJTB/UAnVESf2eqK8jgXmwnkovh2C6z3gEZgrgkS8fXqXQpiLPG6dQrbXsY5
+	 DXOjy71UZ/4EG0c0AaIbmuDZPDKew/nkGRDoqxhl36SE41h2lIKXmC2iMK1Es1tIEljT1
+	 jwneATDsfOIAyZeNytU6P89IG8hWN3sgnticEHDRr2malWd2i94qSu75a+LNP5kQg6KvP
+	 hdCQiavUjsQMpDA367GCnbjGlKm4JxQUofKxeTgC17gwOu4s78C4dqEDCcGaggChApQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849467;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XRKbUdeAJrA7K+ysYUqjwANo2v3x8yy9lw4TI1a3AsI=;
-	b=k6tMLLLFCI4NU1W7VS+bij9sqy8N7oFIvlc0FMs613jmQh1xXpP5XeJDVNFt3bSaOnDm
-	 /5+2UCJ4a8+/HF1dcQ+uurznDrL/ujBwWoMyaUa01sLsyw8skd2hUhjnhoIq1ZMSmJFbT
-	 LOOJjCqBur4UMUxnv62hEoHhxbgfr2UH5Jv8efdV5A2C6IssFHECN1Vj+tSbGDokpUeVR
-	 1ccKtSeGX//GAnHda/mkWKgKHiIjhaBbULTko5oNl9kMFa4HOhNKb4N5KkkOLrPjI+Wpi
-	 P/VhxQEIwfZIn2f2uHpkURtFABiP9z7FFgmglf/CpdrXH7DLw/OSxwcbXY1TEO9rlnQ==
+	bh=S6Hb//otCO2e9ATIGOYAhkfrOG4CroH4xkTi0kYJ+wQ=;
+	b=e+LUK7DRemVB719VmwVT3TaPWZ9lT2XqtqeWKDySe+dOP4kFLZbDoB4NfP85Z9PbXlIX
+	 A42FmyzwkpFCRhdpSZmUWvAClC5iYy6g/IbpHuF1q+/miA0kXeJk9yKt1u30Oyk9V07eT
+	 Hqqhsh6uaRUMOhyKOiAR3/iS8KynOaI1HEgQO3UuCf/jskcRdFRcbu+AHn2stB0aoa76W
+	 jt7aXLj0x3unV7KQlxwde2C4pxKPagVaytV4op07QaUJGf1F7AHrpdOjXzSdr6d/p8ruF
+	 9y40MNq5MnCzU3l4gg3wM7W1JuO996AUPV4puI0S9RUREV+bdvBxln0FWij+iBNiJKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyX5wXEt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cya9AFcW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD21606A31A;
-	Mon, 21 Dec 2026 10:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA89606A31A;
+	Mon, 21 Dec 2026 10:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyX5wXEt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD221F000D9;
-	Mon, 21 Dec 2026 10:37:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849446;
-	bh=XRKbUdeAJrA7K+ysYUqjwANo2v3x8yy9lw4TI1a3AsI=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cya9AFcW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4F01F000D9;
+	Mon, 21 Dec 2026 10:37:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797849467;
+	bh=S6Hb//otCO2e9ATIGOYAhkfrOG4CroH4xkTi0kYJ+wQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JyX5wXEtMF/MjGrt84rTMgrL7B9GAO/LW6tR7t1fMXpIn7blI30daNOgIYDqNnPQM
-	 hjFsqn75x6ISelh2vk5EZYyBHIux23ipdP133rDtLO0yQXbB6o+xk2g4CFnr8tBTfS
-	 i/EM1rg+YFh46Zyj2zw+ZI1Dtt77DXGtxX/547wUJWD7d9EMSSnqKcJRG2Aha45VZg
-	 q7+nmi16vAxAaVO0q0aQ2wc0XOS+2hhYTG3YiDZCec23Q8XWCN8zY4JYqQeK6W+7ZU
-	 zmf1lBLpuqQ8sZxeOKJNLyn3wFRtkEr1edrMc31mqgZYX+XxlsTsjHgDVBYcVUe46H
-	 pACVt5LeI3Klw==
-Date: Mon, 21 Dec 2026 11:37:23 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yu-Chien Peter Lin <peter.lin@sifive.com>
-Cc: devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com, zong.li@sifive.com, 
-	greentime.hu@sifive.com, robin.randhawa@sifive.com, raymond.mao@riscstar.com, 
-	anup@brainfault.org
-Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
- Checker
-Message-ID: <20261221-inescapable-bipedal-boar-af7c92@quoll>
-References: <20261209104031.190581-1-peter.lin@sifive.com>
+	b=cya9AFcWtjRucPtGKpUd0EPcOgQkSrFPumcJgA3/gS2FR7KJ1SL+CM55/WXm0uoEt
+	 dZp1dMwH8o1qJyengV9SLv+emmu5vVbhaO4ZjczJx8kqCHRZ4vfHLmbjYTJvmYyHE9
+	 1xSkKJPNWdvECgq1Xxf9QOUZ8/Y0zd8KQKQFEgIM=
+Date: Mon, 21 Dec 2026 11:38:23 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: 2509741240@qq.com
+Cc: jirislaby@kernel.org, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tty: pty: Handle flip buffer allocation failures
+Message-ID: <2026122142-circulate-unviable-5aec@gregkh>
+References: <20261221-ptyfix-v1-1-ee768ff319d1@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,35 +53,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209104031.190581-1-peter.lin@sifive.com>
+In-Reply-To: <20261221-ptyfix-v1-1-ee768ff319d1@qq.com>
 
-On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
-> Add binding for the SiFive wgChecker, a programmable access controller
-> integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+On Mon, Dec 21, 2026 at 04:45:50AM +0000, Zhuangzhuang Wang via B4 Relay wrote:
+> From: Zhuangzhuang Wang <2509741240@qq.com>
 > 
-> At this initial stage, the binding is designed for M-mode firmware
-> to configure wgChecker partitions during platform initialization.
-> Linux typically runs as an untrusted World and does not require a
-> wgChecker driver; instead, it operates within the constraints enforced
-> by firmware-configured partitions.
-> 
-> wgChecker acts as an access-controllers provider, with consumers
-> (protected devices) referencing it via the standard access-controllers
-> phandle to declare their access requirements.
-> 
-> Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
-> Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
-> ---
-> Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
-> bindings series v3 [1]. It is submitted separately so that the pending
-> RV-Worlds ISA DT bindings do not block the review and integration of this
-> SiFive wgChecker binding.
+> pty_write() queues the data for the other side with
+> tty_insert_flip_string_and_push_buffer() and returns the number of bytes
+> that were queued.  When tty_buffer_alloc() fails, the data cannot be
+> queued and 0 is returned, the same value as for a flip buffer that is
+> full.  The callers cannot tell the two apart.
 
-Also, you did not respond to existing feedback, so anyway dropping from
-DT patchwork.
+But that's something that can't really fail, AND as you are finding out,
+a very difficult thing to handle properly.
 
-Best regards,
-Krzysztof
+Please work on things that can actually be triggered by a user, don't
+worry about stuff that can not.
 
+now dropped.
+
+greg k-h
