@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857864;
-	b=oAZyXGuGJ33KE8cqcDFAH6Rax8iQ125o6j5X/BxsZXO4vk27gd8jAv/QDR3kHqToFMmH
-	 2WoWF4nZJDgALETncFbgz+dr3mS6csRMvhno4jd7QIh1sRlXmLqmsHY8bKRV1jkyVuT8U
-	 MTFWm9S4E8Nj9m3hJQOoGACJNC11FIFKK7ffEVLLWMpzwZnbIRGz1uIbl50rWmWBOrdJc
-	 tSWc11pA62fokCzPXtTSbP2i5vVVq8/8nRzY5fX2pQ7hpJj5Da5PNCjlV0wLdWyuSFM6Q
-	 fZi2d/FKrVq+Ms0+ZPxQgAlWay3KVJmVm8VTqLotBXC9n7QM53kVaNla5pMKtaiukMA==
+	t=1797857925;
+	b=o++WaMXgCx+WsMf7W5cz/AfvXg6ZxbEtCX3a6HojLOrli8j7scMRZnVSIbV+RXNND0K2
+	 VXU3QyqoQZs4OUOm+HP3KCGCdq1V61vk0R3IhnpPpKPrNvj6BaSlmTO1a8kwyAVnB/W+H
+	 TZci8GLra8SeCXp27EnIcpaVrtIRShCu5WV5a9vyuo3f4rk1mK1rcXwyirEN8NAGncrb7
+	 Pzl0wQr2gRaYyHRDdtq5IUDUTBw9zSuV9RIr+UUrfvSpOjoCaEkbRBs2hTduXf/FY3KkW
+	 39AV4Uh9oP9vKOnbEmzmTAZE9z+mjZVfOb84cWE5BKNcSrTN5Lze5siruT3LvPgyqmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0g7V7WUFDwHrdpIdA3KoLCMls3aKEl90eR7QitLMBdE=;
-	b=zHVkir/5/NvCkS/wxKsjeyBuYJmkZ3wGqPfBHWwgNT4SHp23nXj9BM5/JT+LmaAtGX/W
-	 AiwSLl+HhK5b5ojurbLzXDgZwJ/GhBQyTgE0N8nM37z5MujOGqdleUu0ddaTJdcVSDasS
-	 Qdkmd0h9V5jIJDs9ah7Z/ebYOUosYKNTr5AX9hGDl6wOQNfkc7Kwbqvf/xuAW+wgswvpG
-	 CoVS6bzNDJxudsqJRwltwXJDSVy/CDhICqVQ5WjBZT5vW8MhXdhrvtMf6cCKPV3dsg786
-	 0IVo3s/1y6yXwAIOJBCaUoiMHcIC28wuQv8ai3bAVgWst3oIpOkhGLRz1YPjkg24xoA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fNK2A6Di+55AhaeWWArJ/xATT8tfW7FiIEe4N22xm6A=;
+	b=2jSNgIn3staxIL0BhAEVucsK+ipdginG3dv5mYLMcsAJKuTA9+Bztj7wEzlFcZASYGO0
+	 KBsfGp5tLNt2sPNGLFC/fboddwDwwPjiZ75fvE86hzmUJ89FTMuDCzvBhUPGel6iVGoXV
+	 rQ5D51E8eSZRWTzvsmLCaCh44ZH+6uCG/8bJ2o/rqq052HpdEcVvGaKFoFZTqIiLMUqij
+	 97lieJi9fPtJwUnxHO18JlAvuYvl8IoloSp8dp7+GNLDsBj/+4FM/4M72az1Yx4EHWfYO
+	 rnO7l7qLnNeXWA+XSe4T8RsaBNnwf8+AIY0cIEsvFjWDRyNx0gYPpnTu9rUaB6tXNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=FgDiC49F;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aa7XHZm1;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA524606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA524606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78682606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78682606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=FgDiC49F
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so902630f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:57:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aa7XHZm1
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efce145bd7so606234f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:58:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797857861; x=1798462661; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0g7V7WUFDwHrdpIdA3KoLCMls3aKEl90eR7QitLMBdE=;
-        b=FgDiC49FdT1jucojb7eEhRW5BJQvXLjpnBzKv/bcNaipwlSC0jY+HfJ7ZvhWIZxFZ3
-         djCq0WHkeb7iT7247hBvQILV1FydATgE333blbZvJdpNQq7OSlob9uFr9e82CFevSmEi
-         yj5/eRXgk57nU4h5QMr94K+DCtPFZEL3THkUWe6lOougHUeX/pPSPwtJPfIawiVKRVqV
-         6wpSvEHsmP5aXabp501Tw6eZ9PmrSDl+wLkPpjxWfPjTyGQcyBLjJ9hDgRNpNUdztlhw
-         UozMYrh9/9D18/C4/jdkDhy+nLf42CIPl9a4DZFh4PGLYG0oeWywAOWTe53iPrEu198W
-         jW9Q==
+        d=google.com; s=20260707; t=1797857924; x=1798462724; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fNK2A6Di+55AhaeWWArJ/xATT8tfW7FiIEe4N22xm6A=;
+        b=aa7XHZm1pYAu51ka9cOLZU00IuFhajh1xYtt1OpAbHcZzRqN+RSW4T3uEXJhyAP9bs
+         WKPhc4wg/tKeqcRsw5ApWifJibk1XUAu0SxuHcjPKLoPUPy7EIhbtPHmKwpWFxUVVBy+
+         tLaUGWoZ+plquv4wrwI6ThYEGRikyoPPNdhdM2dCt/sr9j7X2U7ts1oZAlAbn2CE/3O5
+         DvE8vhV82yIgHa/k761ZR8T8bLMNNvg3WXn80BXJ4jaqtAbYiQVl20SWa/ZpcF+IpPP0
+         Kn5+9mBQMW2brKSWxqvAixCeXlVxL0XEaSyME50oJ2lxITib9FpGDbLYddxp+LQbP+X2
+         tW4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797857861; x=1798462661;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0g7V7WUFDwHrdpIdA3KoLCMls3aKEl90eR7QitLMBdE=;
-        b=ptGxrVMu+5+8iqn3oCwyPNWGxKSC6Z5o/k20PyKGdGnTtZYOJuQKJ97qAVLwZfq6ta
-         4amihWVxqhSnb5WhUyXjULJdqlT+/3Py3szytE8xH1sY9eumB+36zjfA+KWS19zPMTEd
-         9tj276o04VdoCyAEB6T3DKmm5ZulF7Ho0napBcxCKuONyDL+TFgeu5C6FvUMsCgS2Mc0
-         G87LwVCQDGZbRczpsnZ/Qa8XzfKCPCq7ggGdr5V6oJ+obovsglK0/QiME9KusSV0Hlbe
-         gbn/J9W9p04CJiSaa8mL6rE/b/S0dOSbhzzI0/oqNjMj3vddVaoMFilSM0a0s3ZUuuXc
-         ZioA==
-X-Forwarded-Encrypted: i=1; AL+hErG9PLbZOltwXt9FOyoidRXJXBogKA/rxL61o4apwPtoDCoSLBc1JM70XZ3M90mrnreLSuFZudqMIwgGaFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvkepAfK90A4MOhP3qwgHdvFLwKOs4GvioINI+ppobOPOd6lPO
-	caVADDiFDA3n0vybSFSxAT2W9Z9TiXGS1OKdECRNU/5l8Qb6aGrxnep/c/vuAbiiqLw=
-X-Gm-Gg: AZFdTZdoxwauviijmVN0Ip/1HVYLd4peGWZBpV/I9so5jvSAvdVXFvtvocJ9haB4g40
-	MehFbOcL3Xyn2dI0Irkcdn423VHyZN6X8biVSztZWdZNV7xDUs2UQpiawEhtmJnF32TTMYsuYt2
-	peWnJ7JmUGCkiOxMA3ajzSN8fpBLH0U5z1BZ8GqJHBLFxQApj3TIYpU2eXhOHhoo6t5pi5C8exG
-	JU7rGYCpeLiKdkCYq5hpMPKRNCc4zd3aExsI6Gdqfab/5qL51euxNDWHsZgXHmwASwznlqiRMQ+
-	HvFgFVySo4SykVfacr4AQX2FRfGrUhKxzFRX6Z/I8Ovp/ZkrQVvWuDMgaeE/SPWtEHwuMRHjuQb
-	2AKwuLAHR2jQQYL1mDoBGIApkSQo0VegMSdIZWOnTXxQSstjG2YrR1+E6HVaaXA8wEssfhWKPU1
-	WkWlFozdan0TRX2OvdTGcBm4v6OZ0vgm9KNwp+p+98tSBK5iDI5PIbS6wQzOw1yrO3wmhQ1k8dh
-	M8C3CfaMNSheAvnXe0DyUWMv+Muj2y6ZYBQs4QilIxq5QgxJdytTIplW+Ah3fZyhNmsXAu3Ne8q
-	SRtoxonSxOXtZWlIMXk50uVyF/j3+WIhds0C1qP+X+PdRJR+WE77myhdyBEpbJW8JNBIJXpk0Lt
-	6j5zy5nWbiEbVKJlxU3A0O+JwnnXf+x2/jCqujxLADzjXkf8qsuw=
-X-Received: by 2002:a5d:5f81:0:b0:4ef:deb3:1045 with SMTP id ffacd0b85a97d-4efdeb3134cmr3989199f8f.16.1797857861336;
-        Mon, 21 Dec 2026 04:57:41 -0800 (PST)
-Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm407464f8f.48.2026.12.21.04.57.40
+        d=1e100.net; s=20260707; t=1797857924; x=1798462724;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fNK2A6Di+55AhaeWWArJ/xATT8tfW7FiIEe4N22xm6A=;
+        b=bglaUMcvwPGybCd0NQ1fVXlCKOpedztu7pswCijDcTQSIiRTT1pp20fwPDfW8QNG2h
+         CSghZ7PoPJaMMeFGUf7QWrREFGmTmZHqlzeyxEFzNMRUZFQHEwarDynOJebcbS7gamdT
+         B8v8tnDLyXIk5Xj03rzOSoAn2RDRHnunKUzQ7iAmuHl7h2Xv3GzwNWbVUoMmJS+sjB1J
+         I0Xwpn26QL4+USJWzG6FkLE6ATj9hqMqeKG8aegNdwyTCo/+IYqkwvEsqjmWebF/LzUo
+         jV9d+vIM/9WVNttRjdlTEN4Nrs8TQaJlYUvHqwBvhoIq789Kk6Mvm3K5XGYf4Cj7Xh7Z
+         uqfA==
+X-Forwarded-Encrypted: i=1; AL+hErHF2X3y3zsgh64IwAv2vt9Suoo4FNdw4yESVh11TdalCJNS+JgIkMtDAEaV+shm+RrnjSJ1uPeAA7tK2hc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgIjC+fQlTrQvooToaX1asv6VtJE0trNgXqzgkUMvSYhLwBO13
+	h2ReNT/+ZKXadJIb01tCJOeiWR7OGehIMS5NFuXT2ucplOInOE8/Pk1KfK/52nXqvg==
+X-Gm-Gg: AZFdTZf0LNOQ6Ve5vHpOROHWWR3iFPe9Qsaruvs97C+2P+2eMJZHaFZVgqZE1m4Xu5V
+	gSar/anmsVoymSgXwmB2KIiprNU4YChS5jzGK2tGkrLkKFntjSjQ11+u70kznT+TcX+j4NXuKfu
+	/pulhEWBg5S00UwBpUrBMrcr+bVJgxf6FhZbWaIlD8TQHbu13YU8nGf+jqPWqDr8yP7GmGXII6H
+	79HeE09pKKFI+vy06e8Vx+uPr+dVRx9YRJeG0TZBGkZkvyCEozUCbeIaFnqwd6iAAYOXWwEnVeS
+	BzCdEntM4nCdd1xTXOFH3jcHLft+N2r6HuKGYD2r3kMeZJhiQdVnwWOVvjf9Ae3t044+8lOfvc9
+	DHLy5fbgpZCJWOp2g3V1G/VsNpHMSfeHU+BU+4UWWz7aSnfUwethNlDaWwFv0W5gR2Q68f4FOrY
+	vTRhmR1GhB8mmNypMQnlq141xA22cB5P8LJk+gKfT4T7zo/18EbhEjOriSWEbcevKIGtNj2izz8
+	iYfd95ZuDBl4YspnV5SAmNsQ9Vt9UjbwtWfkbp6YfvilTIaAopnCrtJGku043AAp58Dq/olYGWS
+	O4hnRlKjlt2qg390CjLcBrJDygDFyQe0ajWt1RO84bIOY/lajI7cak+ypqzbmQgbcM3fJ4frtVS
+	s/Zmjo0xx9zZXzrw0Sm0wLt4MdpMmxJm53wegCEz9+GOy
+X-Received: by 2002:a05:6000:2c0e:b0:4ee:6878:e2ea with SMTP id ffacd0b85a97d-4eee1cc0c1cmr12427018f8f.31.1797857923303;
+        Mon, 21 Dec 2026 04:58:43 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm15898855f8f.22.2026.12.21.04.58.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:57:41 -0800 (PST)
-From: Max Kellermann <max.kellermann@ionos.com>
-To: idryomov@gmail.com,
-	amarkuze@redhat.com,
-	xiubo.li@clyso.com,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Max Kellermann <max.kellermann@ionos.com>
-Subject: [PATCH v2] ceph: skip alias lookup when trimming non-directory caps
-Date: Mon, 21 Dec 2026 13:57:36 +0100
-Message-ID: <20261221125736.768025-1-max.kellermann@ionos.com>
-X-Mailer: git-send-email 2.53.0
+        Mon, 21 Dec 2026 04:58:42 -0800 (PST)
+Date: Mon, 21 Dec 2026 12:58:38 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing: Drop the grace period before resetting a ring
+ buffer
+Message-ID: <aykifpek-RwLlnNI@google.com>
+References: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,76 +100,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev>
 
-drop_negative_children() only does anything for directories; for
-other inodes it returns true unconditionally.  The d_find_any_alias()
-and dput() pair around it is therefore pure overhead for regular
-files: an extra `i_lock`, a dget()/dput(), and a ceph_d_delete()
-check for zero-refcount dentries.
+On Sun, Dec 20, 2026 at 09:35:15PM -0500, Qiliang Yuan wrote:
+> tracing_reset_cpu(), tracing_reset_online_cpus() and
+> tracing_reset_all_cpus() disable recording on the buffer and call
+> synchronize_rcu() before handing it to the ring buffer reset helpers.
+> Those helpers disable recording on each per-CPU buffer they reset and
+> call synchronize_rcu() themselves, so that in-flight commits finish
+> before the pages are reset.
+> 
+> Every reset therefore waits for two grace periods back to back. An
+> off-CPU profile of tracefs operations showed the time in both of
+> them, and clearing the trace file, switching trace_clock, changing
+> the tracer or removing a dynamic event that has been enabled all go
+> through these resets, some of them once for the main buffer and once
+> for the snapshot buffer.
+> 
+> Drop the outer synchronize_rcu(). The grace period in the ring buffer
+> helper comes after recording is disabled on every per-CPU buffer
+> being reset, so it already covers the writers the outer one waited
+> for.
+> 
+> On a 32-vCPU guest, tracefs writes take (median of three boots of
+> twenty runs each, range of the boot medians in parentheses; trace_clock
+> x2 switches the clock twice, the kprobe event cycle adds, enables,
+> disables and removes one event):
+> 
+>   operation                     before (ms)           after (ms)  change
+>   clear trace           16.92 (16.82-17.91)    9.93 (9.15-10.25)  -41.3%
+>   clear instance trace  16.94 (16.48-19.57)    9.98 (8.79-10.23)  -41.1%
+>   trace_clock x2        47.35 (47.02-47.62)  31.21 (30.47-31.37)  -34.1%
+>   kprobe event cycle    58.65 (53.78-60.76)  49.16 (48.94-50.14)  -16.2%
 
-Only look up aliases for directories and prune other inodes
-directly.  d_prune_aliases() kills the same dentries either way.
+Resetting the CPU is just slow path. Does saving a few ms really matter here?
 
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
----
-Link to v1: https://lore.kernel.org/ceph-devel/20260907212325.508739-1-max.kellermann@ionos.com/
+> 
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+>  kernel/trace/trace.c | 9 ---------
+>  1 file changed, 9 deletions(-)
+> 
+> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+> index f3d603b80a6e2..c7906943d382d 100644
+> --- a/kernel/trace/trace.c
+> +++ b/kernel/trace/trace.c
+> @@ -1553,9 +1553,6 @@ void tracing_reset_cpu(struct array_buffer *buf, int cpu)
+>  		return;
+>  
+>  	ring_buffer_record_disable(buffer);
+> -
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+>  	ring_buffer_reset_cpu(buffer, cpu);
+>  
+>  	ring_buffer_record_enable(buffer);
+> @@ -1570,9 +1567,6 @@ void tracing_reset_online_cpus(struct array_buffer *buf)
+>  
+>  	ring_buffer_record_disable(buffer);
+>  
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+>  	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
 
-v2:
-- rebased onto 6ce5143eea05 ("ceph: keep the inode, not the name, when
-  a dentry lease expires"), keeping its pruned flag and the
-  CEPH_I_EVICT_ON_FINAL_IPUT_BIT handling
-- a directory without an alias counts as pruned now, as everywhere
-  since that commit
-- dropped the "side effect" paragraph: since that commit, an inode
-  without an alias counts as trimmed anyway
----
- fs/ceph/mds_client.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+As pointed-out by Sashiko, we must make sure all commits are written before we
+sample time_start.
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 3a208accd422..86a031c6bd53 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -2372,26 +2372,26 @@ static int trim_caps_cb(struct inode *inode, int mds, void *arg)
- 		ceph_remove_cap(mdsc, cap, ci, true);
- 		(*remaining)--;
- 	} else {
--		struct dentry *dentry;
--		bool pruned = false;
-+		bool pruned = true;
- 
- 		/* try dropping referring dentries */
- 		spin_unlock(&ci->i_ceph_lock);
--		dentry = d_find_any_alias(inode);
--		if (!dentry) {
--			/* nothing refers to it in the first place */
--			pruned = true;
--		} else if (drop_negative_children(dentry)) {
--			dput(dentry);
--			d_prune_aliases(inode);
--			pruned = true;
--		} else {
--			dput(dentry);
-+		if (S_ISDIR(inode->i_mode)) {
-+			struct dentry *dentry = d_find_any_alias(inode);
-+
-+			/* without an alias, nothing refers to it */
-+			if (dentry) {
-+				pruned = drop_negative_children(dentry);
-+				dput(dentry);
-+			}
- 		}
- 
- 		if (pruned) {
- 			int count;
- 
-+			/* the iterator's reference is enough to prune aliases */
-+			d_prune_aliases(inode);
-+
- 			/*
- 			 * ceph_drop_inode() keeps a regular file's inode
- 			 * alive while it still has cached pages, so pruning
 -- 
-2.53.0
+Vincent
 
+>  
+>  	ring_buffer_reset_online_cpus(buffer);
+> @@ -1589,9 +1583,6 @@ static void tracing_reset_all_cpus(struct array_buffer *buf)
+>  
+>  	ring_buffer_record_disable(buffer);
+>  
+> -	/* Make sure all commits have finished */
+> -	synchronize_rcu();
+> -
+>  	buf->time_start = buffer_ftrace_now(buf, buf->cpu);
+>  
+>  	ring_buffer_reset(buffer);
+> 
+> ---
+> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+> change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
+> 
+> Best regards,
+> -- 
+> Qiliang Yuan <qiliang.yuan@linux.dev>
+> 
+> 
