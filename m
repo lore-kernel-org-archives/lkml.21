@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797823604;
-	b=3ku2h+BaoSW4XmYTtbWmd04LeMDnipwFBkFxNvvLrsDYrRl6yDeFapib0MwRQqBxWqJA
-	 YUd5IuQ3IR9UbPYmZLxThJny0lC+rQBanSZpZXcAv4H5eUP+Am9owQQnR/Oq4ulyHGsDw
-	 Xxij0MHcFgRRif8gRW6YhIVS6Rk3zM87ZmVhbODW0NT4mTXoOQSV3nPsOLtwtYU59xXj7
-	 sEu5dAcamhcjPsefTDCs+Hl0CIxcs+7XH2+XHecrOUl8IOWXZFB2gXFwMsjShbtzR8lOi
-	 m3K722BWslg/SmYbFIlV6xa6tcN7bD24qm65bMs1OBB35y+ryB8TLXUyYhy6YriVnVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
-	b=0i/HmoBMSCuUHUCFyFNJO57NuP2s3hIL2o4E717PUYqPzFafFeTeS6xxfLmDpF0CmFEk
-	 ieKiydoRI3b5Cal6iq6g6sLyVL5hooSKu5Rc3zMi21A7t0okPwe4pGww7K50Ugy9HpRDh
-	 L7XHH+a08U/THUPdWQEAEXXdqqI+uuYA0iGXOiOK/RVqGDPPQolH905lb44SM5oisL6GM
-	 ESw8XAm3L0hgbIsj8CQ3QuAZd6VhlibiPN2KK9mpqCmoXgsWjqFr/ZAF6ph8mvIoJ4Bkq
-	 MO6d8nos1f4SUwgPbaBCY3Mz/+tlh80L7GLb0rVq6mHuplabZF8xZ2a5/its0D7y8Bg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zov+W/1m";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797823662;
+	b=nfILByrQ4P9seAWKT9x/+h1ESIAMwWy0ayNNH8BsTN8D7WLyMOOglT4oMQhTvrEHuQj/
+	 E0ysd9u7i1T429LPoUMuDG8+u0FK4KLmin7dZMnOVsuKljluzdeUd+JaYATbl3jFxzlm0
+	 aOlEbLPsCaLa5n8UA19eWeC+DGsjivtF+wlQCw7pPXspUCSLSURs1EvKYp9OBnlf2iPbC
+	 ewSTzDUhN9saJNAxylP8J7Yg+YKyJTrCnYI311p2whcAq9M0Fr1WWYNtnkyBb4NAAJSWO
+	 hxhhncp2g/xkTHTztt+gwOaoXYz3kNWEJP2oEoicgxmSRc84bfhyfw1cQ/crNtgiGsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823662;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=klqcWsm1M2kkovcERJuy1aQ+33btXwC4K/Byn+tovx8=;
+	b=cJ9AzbBjNFe4xqg5oKrxFiKkxf8cIKsf0NIcOEw4KjXJg+z1q8flK2Vs1JLV4/0V8UNy
+	 dlH8Hm9EH/Ud6knKlNfXnGPeZBUgnBWfbJNfmmyMOlbMLeKxY2ELOkGAxPLywtrCuCg57
+	 CvU1RXm5GPBePyX9MUDpLyEAnBLk65SQnu2SPxudWOi7Pf0qFXc2mlKazFfQVD4A7gaom
+	 xojQgzDk3eMMa5wguQn85s2ARaRjTy1RNCB7d6tzMpCHqt5YlXkq8gJJpMEl+h5CKB+WH
+	 X3Yihul6eF5KbiAgD4lN73SFXHHJWK0ApybXyf4D3L6yKORT9zULhdzw6XMs6nsmDKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=linosanfilippo@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=EDP3A+Ci;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D21A606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:26:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D21A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF60606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF60606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zov+W/1m
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8665653f0b6so693594a34.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:26:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797823603; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XXtgBQcTj03d0LE4gIgMZTqshJEJzJQxza1iFK/7a9vPC6Gpu2fPVqh339mjVI71de
-         0ong62CO7mm8UgAzRgQmkab7fZSDsKvw2C4xr1/estz6hqir+OwZsbXU5inPuCRMb0nq
-         FNYjKIqs1asHabzPOqbJnwOO2ckKr1ebgrRaUc4r6u0yhl8WUEmCl4i2Ylia8445mSgd
-         5iQlIKrqYq3k01fO35Wm1lY3VKnlNSqEJthtRxlY0tHM4UAzgzi2M+5xDC8s60bKS7Iw
-         3qDw4Kg9qPjmN7sZkEl3sAU86tcmv4kDSA77ZEj5HnvGrlRq0ulDY4ZZAy1f/X4TxAOq
-         0hHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
-        fh=AG5xX5l+pJIgnqjOaEPxEQiqABDICvBbIiMviWDs5wo=;
-        b=jCLRdx4iMDZZwQcihwgfN/aFgszlSgHSn3xLPT4bpMOyrGXvYtoKdXmS+wT4Bu9JLm
-         1T6hnph3oSwnWSUUBFh7Q/8aicVquzqkiOM+72h2qkWuPcNvuuij5GUADsB4R8XO06+J
-         5bEfVjMMyl1jlhBV2nrNR+cA9bJmjeZ2SsxWpPNPCPFyAdfJRvW1hLJsvmGjyq8sVY1E
-         5bEtGJad64wl4vax2y90qrX9tJFw2p2zicJIku18TDE7kTEk3xs2M8wOik/vKBWpvO4+
-         ek7kYPB9Ihf8k79N4xofWAuhCrPR25naXSvKdBjQtqKDZwznQrq3Ykczq6qwciy6Fa9b
-         QRZA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797823603; x=1798428403; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
-        b=Zov+W/1mS1oaGEoOhMJMMKYx74QiQuwVldlj1+rRNsLqMzZHy/QbIPiGVF1z98pj6g
-         +xxJSiQn57ZH6tSITNeeT9NOextSisKp1I1xavJ0cSYtBAIm09BvebosMR987KQ86k2Z
-         AzJQQoFbrskNNJWP//lykz6CNEpmnHVh3hk78M7fgmweirgdymaAtEmtmLa/0fbKJ8we
-         u1arPCfz55b2V3e8hGSABnXpsgh+tOeBvzEroJCWo32n3QYnhPkZV5GpanIyx//FjITX
-         tW7LSF43OYpBbEDXGFcCv7BKS0lQzj7VgBsQZUHaU72uno9l8A07ZTmC+z9y+1cyHMxB
-         4/Xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797823603; x=1798428403;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E+ug7vpKnJveavgD5LOelrxS5OQZ2MZ1V7rP76PrLo0=;
-        b=We/9ZrIBWgA9ajDGxsJgZ0tLVfH9MmOIX4QHcZA9Pt4NbLP2JkOXYVy4gIn9yWx4NQ
-         Pp55e+3SVkFp0fWBxB58bWd3fU8TV7GoVraoqzzJyDUDe+KZhBCau1tHQklQhFztfZB0
-         6qfq6UkrnVOyOTzopcGmUwmt1Y0GWsQrQ5tI/jZPOs7caGzSxSclmnmOB6WqkRqD+p5R
-         7JTeuD5c7QXCZpJ0edxAZEp8lw8P+yfwo5g5jsY9Gv/7ekdZ4yPelhrypERItcjbryHh
-         B+O4cP+Kqpf4uQL4jJjfIP6myqLsqlCwJHbriC7FRPPni4VqnCino7izAaLktGfYR3ru
-         F3DA==
-X-Forwarded-Encrypted: i=1; AL+hErFYXRNCS59HIZQHIbj0QL0+9OuLqC8sbkGvMdkfijD/EfNGJMCKnKXN4/aD5C/xClEqt9oTlZyNaWkTeOk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEww7AxOLSI+Hf9lJekae4vNqA3CNFEU9eyaC9d9XlC1+emCLHO
-	8Mz4X4HVdQIGfCNm4z7QjAY8ejNBz2mv+QFvPLoCdO0UJQJw/EkFCLZFxqSt8VULXyIyUsQWJNd
-	MnR5PwqA7jIqdwilfhAq7R8bKGcSW/x+I0d1FyTR0bvwdZ78=
-X-Gm-Gg: AZFdTZc2t+ql8bMiQAQIoSSvEb9d+zprGR24zDwUcH9pbwe3pgJnp0f1Ntf+Lpqj7I2
-	qtSKeEhF8a3j3nlJsmiajgbu5746lIhQGANedWKDMZfBNeFvtu7w1LvnWQhdMvJsY8LKKWHMuZi
-	h6LnItcQZp9WksR2DK0DsXbrnNJdAQzWjyqQD8VWhFb4cQelG5V46LlUCUaPFWb/5eBJEHw+yQ3
-	1bYdd3QarYV3BMAM/AXTF5AHu+39L1FI+lromIRCNcT7XhH+OqNV+Nj4hhy4C3NAFdbSEYT9kOp
-	hLdEMVGQNFzHJA3CdQ+dih4Dmp+sSCGMfc/aY27lvr0u5PEVcQxjARgKD58Jv6T8L3+6hYQuT9D
-	SXLKGobn1V6+7vbZsAUS+ShBG2LVIr8tNk7P69HPiIvyiA9IyzK8iAQYC9GR7G98iumlvNR0bcw
-	XVXmBmXTxtWL9x0Wi7SmImc97Dchnbuyxl+YLpvIz3
-X-Received: by 2002:a05:6820:1899:b0:71a:fec1:da41 with SMTP id
- 006d021491bc7-72ecad222e9mr3831327eaf.37.1797823602763; Sun, 20 Dec 2026
- 19:26:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=linosanfilippo@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=EDP3A+Ci
+DKIM2-Signature:  i=1; m=1; t=1797823659;
+ mf=PExpbm9TYW5maWxpcHBvQGdteC5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:FEvhw3+wijH5/Lw1FuGhm85XxKIF
+   MqS9lz/LYzUbbTzzp2CnCvZ/igVlZADxJqNQof1K0v9D9bP3TxcOHaA8pPnsr0bV6FpSdU39VLU
+   fNtYFcaxFeKdiTz4d85KnXDpdFLZMdKw6wlIyuD1zaIYO5OZyu6wnFwf+K2IluQjxDwLe1nUMow
+   AaUpfQmZSavyogSkk0V/dX9VrOktqxswS2rdPpf2d/aqtlF0EgUquG9JZ8WnrkbUjDqVrqvrBi3
+   OAUum0fYnINmGge/ap0Ii6ly03xqjXQaebmlgwYZEdaPxz+G2tkDkIRS0hiBA+p0PAHQco+gGf7
+   QF+Aqb2znnmkVw==;
+Message-Instance:  m=1;
+ h=sha256:
+   xBJa+MP/dAindNbtWeTIVaCyJBwwIlfZouhZXo29yBo=:
+   wSujRIlvRU5Hco42FshHE2wFaX4IVsZyfChrCGkOIDc=,
+  sha512:
+   0kMWPGyEO74UlO5fDn+b/YF78he+VE96yBQNvkWZKp+dAf1kNJmPk11+Q3K2im2UWUOeaCAoopPhBMJaOGfUGA==:
+   1WJZ8fhdftGGh9Fx2tcEgtvMs9uoXwlO5fAZIzmXT6/LrRSf35WEN5HO6x+10C9F8v8tZNU6HHLHHhHeItF8UA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1797823643; x=1798428443; i=linosanfilippo@gmx.de;
+	bh=klqcWsm1M2kkovcERJuy1aQ+33btXwC4K/Byn+tovx8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=EDP3A+CiwEMNK1+5OU0v7nnJBDDgAfXc+LrVz1aqVMdtLa1rzTyiEBU5Kvj+m519
+	 uu6AmvNj2U3jgwIQnJtvXyXV73Vkt8hVtJJJuY5BFwOKnZm2WawTCTNtjSAs8XFra
+	 WuahQKMNmJpxGBPiD5ZJ0I7VZBotfdrJlMATsLX8T08pLCESvkcn5nU2UPR8SySoZ
+	 G4A02DYaCoPyJsv50NvFe1T53oU5rfM1n30ukZna8XevG58/m76zB0H/4J2lvmNR+
+	 XRg5AKQpx2QBb29UNwntsymdOEwpuNL8wc//C9nYFegCvi3YdL2cEH8yC6VGq2Ur/
+	 SVRl+P8H45BO5UXXlA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MpDJX-1y9sOa0wil-00nE5v; Mon, 21
+ Dec 2026 04:27:23 +0100
+Message-ID: <678053da-bddd-4334-b2b4-16ac5ece6d90@gmx.de>
+Date: Mon, 21 Dec 2026 04:27:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,73 +81,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220102128.1492541-1-wirsbf@gmail.com> <20261220102128.1492541-3-wirsbf@gmail.com>
-In-Reply-To: <20261220102128.1492541-3-wirsbf@gmail.com>
-From: Qiang Yu <yuq825@gmail.com>
-Date: Mon, 21 Dec 2026 11:26:31 +0800
-X-Gm-Features: Aa3M54rPo14CrxeJFCORn_bmsbmRjhWS0he1ZNnCj3L8LQZaq7LreO4ISN5nVp0
-Message-ID: <CAKGbVbvX6Wvz-V3-8HjfVRRrriyrxgcStRa4QXvd1F8cijGRrg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] drm/lima: fix integer overflow in error task dump
-To: Li Sheng <wirsbf@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
+ an invalid buffer
+To: Guo Zihao <guozh23@xiaopeng.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261217072118.2322030-1-guozh23@xiaopeng.com>
+Content-Language: en-US
+From: Lino Sanfilippo <LinoSanfilippo@gmx.de>
+In-Reply-To: <20261217072118.2322030-1-guozh23@xiaopeng.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:FIfeYL9/pId2aMbhGmpH3df4QxXssiK3IQgfl/UZYZpRG/Gp1Z9
+ r7b38TcCyTSLrAOFfqIDxmAHwgavWQ4kPjshv3UlXobh5Wyc2ePFbMHtaLqshQiHfaB9bkd
+ E4FTggwu9dAyU3GqbtNT3W7NGID6KF1YqFMlcADoqZGecUjNEBInUaolX/IzeZ18kkUdUns
+ 0c+KEe/PK1+IuJv/d9g3g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:Evx/0Gt95NI=;DGB23cMsaiz1JadKkgAjtI8usKE
+ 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
 
-On Sun, Dec 20, 2026 at 6:21=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
->
-> lima_sched_build_error_task_list() sums the size of all task BOs in a
-> u32, which can wrap with large BOs. kvmalloc() then returns an
-> undersized buffer that the following memcpy() calls overflow.
->
-> Compute the size in a u64 and skip the dump if the accumulated dump
-> size would exceed INT_MAX, the kvmalloc() limit. This also keeps the
-> u32 dev->dump.size from wrapping.
->
-> Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
+
+Hi Guo,
+
+Am 17.12.26 um 08:21 schrieb Guo Zihao:
+> slic_next_compl_idx() derives the transmit buffer index from the status
+> descriptor the device writes:
+>=20
+> 	idx =3D (le32_to_cpu(stat->hnd) & 0xffff) - 1;
+>=20
+> The value is only compared against SLIC_INVALID_STAT_DESC_IDX, so only a
+> low field of zero is rejected.  Every other result up to 65534 is return=
+ed
+> as an index into txq->txbuffs[], which holds SLIC_NUM_TX_DESCS entries, =
+and
+> slic_xmit_complete() then unmaps the DMA address stored there and frees =
+the
+> skb pointer stored there.
+>=20
+> Treat an index that does not describe a ring entry as an invalid
+> completion, the same way as the empty descriptor above.
+>=20
+> A userspace copy of slic_xmit_complete(), given a status descriptor with
+> hnd =3D 0x101, indexes txbuffs[256] and is reported by AddressSanitizer:
+>=20
+>   ERROR: AddressSanitizer: heap-buffer-overflow
+>   READ of size 8
+>   0 bytes to the right of 10240-byte region
+>=20
+> Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethern=
+et driver")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 > ---
->  drivers/gpu/drm/lima/lima_sched.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lim=
-a_sched.c
-> index 5e418ed39..2850f75bb 100644
-> --- a/drivers/gpu/drm/lima/lima_sched.c
-> +++ b/drivers/gpu/drm/lima/lima_sched.c
-> @@ -281,7 +281,8 @@ static void lima_sched_build_error_task_list(struct l=
-ima_sched_task *task)
->         struct lima_dump_chunk *chunk;
->         struct lima_dump_chunk_pid *pid_chunk;
->         struct lima_dump_chunk_buffer *buffer_chunk;
-> -       u32 size, task_size, mem_size;
-> +       u64 size;
-> +       u32 task_size, mem_size;
->         int i;
->         struct iosys_map map;
->         int ret;
-> @@ -308,6 +309,10 @@ static void lima_sched_build_error_task_list(struct =
-lima_sched_task *task)
->                 size +=3D bo->heap_size ? bo->heap_size : lima_bo_size(bo=
-);
->         }
->
-> +       if (dev->dump.size + size + sizeof(struct lima_dump_task) +
-> +           sizeof(*et) > INT_MAX)
-> +               goto out;
-> +
-Mali4xx GPU has VM space less than 4G. It's possible to exceed only
-when a task uses ~4G
-buffer and add some metainfo. If you're really afraid the overflow,
-just use u64 for task_size
-and mem_size too, so kvmalloc just fail by itself instead of check by us.
+>  drivers/net/ethernet/alacritech/slicoss.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/eth=
+ernet/alacritech/slicoss.c
+> index c1949ca060ca..15e4e7a1bc3f 100644
+> --- a/drivers/net/ethernet/alacritech/slicoss.c
+> +++ b/drivers/net/ethernet/alacritech/slicoss.c
+> @@ -90,6 +90,8 @@ static unsigned int slic_next_compl_idx(struct slic_de=
+vice *sdev)
+>  		return SLIC_INVALID_STAT_DESC_IDX;
+> =20
+>  	idx =3D (le32_to_cpu(stat->hnd) & 0xffff) - 1;
+> +	if (idx >=3D SLIC_NUM_TX_DESCS)
+> +		idx =3D SLIC_INVALID_STAT_DESC_IDX;
+>  	/* reset desc */
+>  	stat->hnd =3D 0;
+>  	stat->status =3D 0;
 
->         task_size =3D size + sizeof(struct lima_dump_task);
->         mem_size =3D task_size + sizeof(*et);
->         et =3D kvmalloc(mem_size, GFP_KERNEL);
-> --
-> 2.56.1
->
+Reviewed-by: Lino Sanfilippo <LinoSanfilippo@gmx.de>
+
+BR,
+Lino
+
+
