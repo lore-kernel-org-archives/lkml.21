@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849417;
-	b=q/0isXaCgvcgscGRT/xpwVsINzy7mWKZ3Se9VLfelY1+dGos7GzE2G0GxHL/PT8eTknM
-	 f7X4eDyAo5lf5Nm0snYMFDMqDpOB0W7xQ28ukchlP/c1O1n6Qpp+n1pF6hZlzMEe2V1WD
-	 OtpMBSE7lAoq+0I3d5eExQ1x6mu6+7Vr7LgUw9oo+t7P05An0UZFU6mBUUsTsG03CtCHf
-	 QZgJhvJ06qw8reaf1YggfQC4RkI8VJOWRyS3RcMHTRjTms73Igoj9M/uqi4DCc8YISPdA
-	 ltRAmuq8pk7yJUpU/irLmpz4LXwkE/Fe+mN5zSKoSJbvt2ZPzRSUeWRfgHmjEbscP2w==
+	t=1797849440;
+	b=xox4paZh5XZFs6w1aR5JiHM5MPeK0sAu4U+/LJ2hilyJpctAp0rnAN73icq+RpntcbYy
+	 dPluNpET1coiIKDX3fSt8MUGtFCDFj9R/4Nm6qKZVegzO3LukdyREmO7mt482T8zVZ7fK
+	 ZflBWo0YHXyARCiqwO6+bw9RAgkJ0TyeuNPfOLnWM3Uau7jJoDitvwM/KY4PVAkMzfIRo
+	 Q2l0IYCcKDB0ggUmQFWhLCDOgcScynZJs6tkER7ZlnTeugpLxx7laWg+BAzhIYz5iX8Lr
+	 cS8UXVP6sZruemw6F1vfr4saaLMmaUv7OZZgweZrfq2tTW99vcUl5DWc8c/XpiKajvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849417;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8X408YEaQcvsSGIqsydW21DO7cgvQkZy71zQW6rnPj8=;
-	b=0SAeh5rLsrN5LHF304n7FsmOqkq47xRz0dMKcrAsIKXQCJ4rvAUvHaD7/c5E+tDRxa7n
-	 /0diZTHyIO2gA4ypJMGoAwOtyW3/cmqiatayoBQS2cKihJqv94cbT5NtX/mc3hB62v4eM
-	 0SC/swnPKe5ljDmo62t22suuBlrfxnbz4VWawL0bFx3LLKWlHo6vtrREd0OLKFERv7/oJ
-	 AVrUrIv2lqgDwRsBM7I2Y8YUSIPYSGGQGhE7zWwb6z/Wsv1VekaT1f+TmEVYO/hEO09NZ
-	 7v0nX8wqKd4OkU4fipf+nE/F0A6TuCHiv+aAo3Xq9luKO/bjhs+fchPxZOpHBowLxKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849440;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8j90FeRuRKq4nWVQHPon5wBm3/S4ENvjr1DhnxJxkNY=;
+	b=nuMCpHXOhkYXirObAMiapR/dFC8SMioIXFrpZNzENOwfunjqiuKnuFSySdDQQmAg1fPa
+	 N7SPjmWTFJHzudV+eF8AsJWncwM6z/R3zxRA4N5EAs9m05Be4L8HXr0zVoPTZxKe8Kjct
+	 FmiMJc2Bz2Y+bs1dj/UHToJ7JwgLGdRTodi88Ka7x2YGuo7zKhpJdJlf9P6Ms1u59rBNo
+	 zrasQcTRvmCTk7PNMy03hiX933oF/1zJc2VAjtopjJ+H6+HxG/DHfcdSM+zDtITWWNDbf
+	 kDSwA2S8x4HCapTnwATprX6WX4z3p8glZaLsibXCFHbG9urTVQQX3LV09HxWvfv1eXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q+HLPi/o";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TO+q8Q7C;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F32606A31A;
-	Mon, 21 Dec 2026 10:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ACB606A31A;
+	Mon, 21 Dec 2026 10:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ACB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+HLPi/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5221F000D9;
-	Mon, 21 Dec 2026 10:36:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849416;
-	bh=8X408YEaQcvsSGIqsydW21DO7cgvQkZy71zQW6rnPj8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q+HLPi/oi/elpr8GKAlMF6jr3HJ5ggLOTJzfkc5RoyzOKOfxpVFeKZgCKcufPhmJ2
-	 vY3CGcK6dtYKI9Q8sXWDFfhKHKf4adAhcF6duTqxeBh/PiiQM0xgsDF1FdD/h8rR1S
-	 98fMyiPt1fj3XfHaypawQrk3I41KTQ6OgVlEzdsX4X9MgH9u7gA8OKs+DnG4ig9nB4
-	 Y7PRDE9wVy3rnGXbH/eFRAJlkfpConLahj1/XMxtJ3g+Ee2kBTnIkKjFCKtRFZRvrA
-	 vHsObZsUwbpOqn6knYIYfVi27eCbLKkQ6eN8rLRyRIOb1G1MG6z2oMb2Z6rIjWs2n/
-	 DAbHOk+GMKEeA==
-Date: Mon, 21 Dec 2026 11:36:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yu-Chien Peter Lin <peter.lin@sifive.com>
-Cc: devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com, zong.li@sifive.com, 
-	greentime.hu@sifive.com, robin.randhawa@sifive.com, raymond.mao@riscstar.com, 
-	anup@brainfault.org
-Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
- Checker
-Message-ID: <20261221-crazy-raven-of-gaiety-fabd6e@quoll>
-References: <20261209104031.190581-1-peter.lin@sifive.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TO+q8Q7C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797849432;
+	bh=7SSexROLgg/7IUD4DiqOK0ArlNxTu+pEdCx/mzkdlN8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TO+q8Q7CIDN35K5vpKG1oJMKpWVXvh+/1SzffhzaXlpvoHtxyAnxI6c1UtywWC1B+
+	 weNkPpGF4Eh6Ewu6hTQumhI2Aja64CX5h+I91Z0sjzNmvA8g3+EkwqfVCCl2mxsmvb
+	 i/8YQMumk+hq2GAOLLWVi3TYtV9QPNZw83kuXpjp+DoX+nhDUipEwQaKUPQvKmuv7x
+	 n5B2pSBaraPw98XAD8TItV1G4G9LgN+AWSSG0rHMZ684s9Xuaguo4mlsy1CeCbqqEF
+	 ygC1vhFY+GUaaqqf7zQwMQKSKIouSONuiq1o3rcpI8HcyhqUwNFJKBI/7Ca8yuLD7+
+	 /iz/rQ1RxaKBg==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 16DF017E04DD;
+	Mon, 21 Dec 2026 11:37:12 +0100 (CET)
+Message-ID: <356b7373-61ea-4a96-999d-6b0224f8516f@collabora.com>
+Date: Mon, 21 Dec 2026 11:37:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,175 +61,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209104031.190581-1-peter.lin@sifive.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: mediatek: disable OPPs above the SoC's Vproc
+ limit
+To: emcp@enser.io, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+References: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
-> Add binding for the SiFive wgChecker, a programmable access controller
-> integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+On 12/21/26 09:11, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
 > 
-> At this initial stage, the binding is designed for M-mode firmware
-> to configure wgChecker partitions during platform initialization.
-> Linux typically runs as an untrusted World and does not require a
-
-"world", or is it some proper noun?
-
-> wgChecker driver; instead, it operates within the constraints enforced
-> by firmware-configured partitions.
+> The driver limits every Vproc request to the SoC's proc_max_volt. For an
+> OPP with a higher voltage it asks the regulator core for min_uV > max_uV,
+> and regulator_check_voltage() answers with BUG_ON().
 > 
-> wgChecker acts as an access-controllers provider, with consumers
-> (protected devices) referencing it via the standard access-controllers
-> phandle to declare their access requirements.
-
-Yeah, but where is the user of this binding?
-
+> Such an OPP is a device tree mistake, but it should not crash the kernel.
+> Disable these OPPs when the table is loaded and print a warning for each,
+> so that the rest of the table stays usable.
 > 
-> Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
-> Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> No in-tree MediaTek OPP table has an entry above its SoC's limit, so
+> nothing changes for them.
+> 
+> Found while adding support for MT8135, which is not in mainline yet and
+> has a limit of 1.25 V. An OPP at 1.275 V crashed the kernel during boot.
+> With this patch the kernel boots and disables that OPP.
+> 
+> Prepared with help from an AI coding assistant.
+> 
+> Fixes: bffcd33313dc ("cpufreq: mediatek: Record previous target vproc value")
+
+That's not a fix, you can definitely remove that Fixes tag.
+
+I have some doubts, because you're talking about something that is not upstream,
+and that needs a wrong devicetree in order to actually crash the system... this
+looks like being defensive programming and nothing else, and this is really then
+a nested loop that goers through all OPPs for each CPU...
+
+I'm a bit undecided honestly, but still...
+
+I will leave the decision to the cpufreq maintainers: if you are okay with this,
+the code looks good to me.
+
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+
+> Signed-off-by: Erik Peterson <emcp@enser.io>
 > ---
-> Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
-> bindings series v3 [1]. It is submitted separately so that the pending
-> RV-Worlds ISA DT bindings do not block the review and integration of this
-> SiFive wgChecker binding.
-> 
-> [1] https://lore.kernel.org/linux-devicetree/20260812122131.1534906-1-peter.lin@sifive.com/
+> Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
+> further MT8135 patches that are not posted yet. The kernel was started by
+> kexec from the vendor 3.10 kernel; a cold boot was not tested.
 > ---
->  .../access-controllers/sifive,wgchecker2.yaml | 178 ++++++++++++++++++
->  1 file changed, 178 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+>   drivers/cpufreq/mediatek-cpufreq.c | 29 +++++++++++++++++++++++++++++
+>   1 file changed, 29 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
-> new file mode 100644
-> index 000000000000..a43dc737bfeb
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
-> @@ -0,0 +1,178 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +# Copyright (C) 2026 SiFive, Inc.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/access-controllers/sifive,wgchecker2.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> diff --git a/drivers/cpufreq/mediatek-cpufreq.c b/drivers/cpufreq/mediatek-cpufreq.c
+> index b3d059a2e42d..cefc644e7962 100644
+> --- a/drivers/cpufreq/mediatek-cpufreq.c
+> +++ b/drivers/cpufreq/mediatek-cpufreq.c
+> @@ -381,6 +381,33 @@ static struct device *of_get_cci(struct device *cpu_dev)
+>   	return &pdev->dev;
+>   }
+>   
+> +/*
+> + * Every Vproc request is bounded above by proc_max_volt, and the regulator core
+> + * treats a target above its bound as a bug, from the cpufreq governor's thread
+> + * with the regulator lock held. Refuse such an OPP when the table is loaded.
+> + */
+> +static void mtk_cpufreq_disable_overvolt_opps(struct mtk_cpu_dvfs_info *info)
+> +{
+> +	unsigned long max_uv = info->soc_data->proc_max_volt;
+> +	struct dev_pm_opp *opp;
+> +	unsigned long rate, uv;
 > +
-> +title: SiFive WorldGuard Checker
+> +	for (rate = 0;; rate++) {
+> +		opp = dev_pm_opp_find_freq_ceil(info->cpu_dev, &rate);
+> +		if (IS_ERR(opp))
+> +			break;
+> +		uv = dev_pm_opp_get_voltage(opp);
+> +		dev_pm_opp_put(opp);
 > +
-> +maintainers:
-> +  - Yu-Chien Peter Lin <peter.lin@sifive.com>
+> +		if (uv <= max_uv)
+> +			continue;
+> +		dev_warn(info->cpu_dev,
+> +			 "%lu Hz needs %lu uV, above the %lu uV limit: disabled\n",
+> +			 rate, uv, max_uv);
+> +		dev_pm_opp_disable(info->cpu_dev, rate);
+> +	}
+> +}
 > +
-> +description: |
-> +  The RISC-V Worlds ISA extension defines World IDs (WIDs) as architectural
-> +  identifiers that tag each system transaction with its originating context.
-> +  System integrators assign WIDs to execution contexts such as privilege
-> +  modes, trusted execution environments, or other isolation boundaries.
+>   static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+>   {
+>   	struct device *cpu_dev;
+> @@ -464,6 +491,8 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+>   		goto out_disable_sram_reg;
+>   	}
+>   
+> +	mtk_cpufreq_disable_overvolt_opps(info);
 > +
-> +  The SiFive WorldGuard Checker is a hardware firewall positioned in the
-> +  system interconnect fabric. It supports up to 32 WIDs and inspects every
-> +  transaction, evaluating the WID against access control policies encoded
-> +  in checker slots for each protected resource. Transactions from
-> +  unauthorized WIDs are blocked and reported as bus errors, interrupts, or
-> +  both.
-> +
-> +  This enables spatial partitioning of memory regions and memory-mapped
-> +  devices across execution contexts. Different address ranges can enforce
-> +  distinct policies, allowing isolated workloads to coexist with
-> +  hardware-enforced protection.
-> +
-> +  The wgChecker acts as an access-controller provider as defined in the
-> +  access-controllers framework. Protected devices are consumers that
-> +  declare their access policy via the access-controllers property.
-> +
-> +allOf:
-> +  - $ref: /schemas/access-controllers/access-controllers.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - qemu,wgchecker2
-> +      - const: sifive,wgchecker2
-
-Why isn't this SoC specific? And why QEMU implementation is compatible
-with sifive, not generic riscv one?
-
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description:
-> +      Interrupt line asserted when a WID access violation is detected and
-> +      interrupt reporting is enabled in the slot configuration (IR or IW
-> +      bits set).
-> +
-> +  "#access-controller-cells":
-> +    const: 1
-> +    description:
-> +      Specifies the partition identifier to reference a partition child
-> +      node that defines the access control region, WID permissions, and
-> +      access failure configuration. The special ID 0xFFFFFFFF indicates
-> +      that the consumer is not associated with any partition. No partition
-> +      applies to it and no access is granted.
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-> +
-> +patternProperties:
-> +  "^partition@[0-9a-f]+$":
-> +    type: object
-> +    additionalProperties: false
-> +
-> +    properties:
-> +      reg:
-> +        maximum: 0xFFFFFFFE
-> +        description:
-> +          Partition identifier. Must be unique within the wgChecker node.
-> +          The value 0xFFFFFFFF is reserved and must not be used.
-> +
-> +      sifive,wg-region:
-> +        $ref: /schemas/types.yaml#/definitions/uint32-array
-> +        description:
-> +          Protected memory region encoded as a base address and size.
-
-Memory region of what?
-
-> +        items:
-> +          - description: Upper 32 bits of the base address
-> +          - description: Lower 32 bits of the base address
-> +          - description: Upper 32 bits of the region size
-> +          - description: Lower 32 bits of the region size
-> +
-> +      sifive,slot-permissions:
-> +        $ref: /schemas/types.yaml#/definitions/uint64
-> +        description: |
-> +          64-bit WID permission bitmap. Each WID N uses two consecutive bits:
-> +            - bit[2*N]  : Read  permission for WID N
-> +            - bit[2*N+1]: Write permission for WID N
-> +          Set bits grant access.
-> +
-> +      sifive,slot-config:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 0x1F
-
-All numbers are lowercase hex
-
-> +        description: |
-> +          Access failure configuration flags for this slot:
-> +            bit[0] (ER): report read  violations as bus errors
-> +            bit[1] (EW): report write violations as bus errors
-> +            bit[2] (IR): report read  violations via interrupt
-> +            bit[3] (IW): report write violations via interrupt
-> +            bit[4] (L) : lock this slot against further modification
-> +          Bits[5:31] are reserved and must be zero.
-
-How binding can have reserved bits? For what and why would we even want
-to reserve something? Looks like you just put here hardware register
-stuff.
-
-Best regards,
-Krzysztof
-
+>   	ret = clk_prepare_enable(info->cpu_clk);
+>   	if (ret) {
+>   		dev_err_probe(cpu_dev, ret, "cpu%d: failed to enable cpu clk\n", cpu);
+> 
+> ---
+> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+> change-id: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
+> 
+> Best regards,
+> --
+> Erik Peterson <emcp@enser.io>
