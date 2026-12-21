@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841657;
-	b=nxXbI91ytC7S4KzJk1eZi4LIpabuAg1u+oZ/wTXPA55obaSXSXgBNjjGcYFAsvMFuyeG
-	 wEYlGLA85QGcKpeRFH9P9EHnALZS5KT+CLu7tFiQ4QCALvLjV2Gho9/x0IFXDf2Le5PkY
-	 IqnSzPiPOEon7tUpXqUkgDozxxgAKbczfwYRGZ3KbZUnXJ/EYEW3oo/SvhOBf2XuriZYV
-	 2zXi1RqfD2QeWKolJ0v6BaYImlXtxXVvtpSotr9ttFpWFnriUQOTmVztGcuIAejiO51Y8
-	 VSeMqXLsmS+Xa4v4NMFjeXqFpELbaPsUxbsAJnahdbVYkO3zPPFCrPKOmJDSz8QMIfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841657;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
-	b=f1uWTGhCfOHbpR5WshAgryKnAeHljnxpN6OFV9CEzumlzsDrp+AJKAR5iwapLsblmPm1
-	 CyXcfwbZgLybhw9I29CjTKVs3HmIBGmJZMa99eg4yNBXNH2CQ92TvCDm5nNY6cYqGHIdW
-	 KGvqAnEZJtDADDhRSwbOotOkfS9SeFYMH/jTWY32wx19pHUOO6xHN21ILvHy4FDpqHQ/6
-	 90YD2d8JfvXNTAl39NvNXuL2BuV6UqoTk3qdpY/mM5Euxvk7ZnWdrPhf5FJD7kPNwmQGS
-	 fmWHwdDk0gbkNEz+mJrdL89TEcsXNHtAxZRoEJ0VeDMy8GZuXYMfvp+5NMlhWOQxJGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797841658;
+	b=kx5pjLOn1OA3xBvwMa7WcOGu07K0ek2UndM8l7oK0WY/EDgH4RacBVr0oim9lMD8FK56
+	 pBhn8eum72NA63/ig9Kk28wIWuXAzbrhpRkjOCYZ8W/9WobWvJr87ws5FGVhkWhxYGej0
+	 p/tYNTofB0BXZeXVI20ydkA6h+z6EUhTWYMNoGC3zZINo4zqOZWuyFmHveqLRCb28u17b
+	 uK1z27xjo36orJvBy/g/hAh/6WD2KILqCAir1hOAhrCK4zqp6lRdUgeV/o5mzxZyMG3oL
+	 pu7LlahKZUCkEyU3LwPn/7oC4huQCNsZ0tUyG7ZMbKEP1HPtvaUfk1420Suoh7omrZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841658;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DYpySPE5F6cJzEBn1HJM2Ma5fCYD25m//tf8gHKtHS0=;
+	b=Cbs4P/iZdCNzpfeApQ9NrgkPDXuEAQMcSHm/vaQDi1fL0bm+pnIPVZj6n2GmaGkd8zH+
+	 M7WtwDqU4SerR66tSxx+vR9NLLs/esa++whiCi1S9GfB8TGYUjs00zCGkoDKuDizEIPVY
+	 eugSwoXFGlhhSKXMLU2dVBpNSv7s8zRCk/BZN/uy4ACLdizndnYVvNfXjA5JsTsJQcVpz
+	 nUHcc8In+DDsGj2us48gQJTXL2Qj9kCoTcJGxKHHYLuhw6hb8Ivp3FCC5Oc/Bv+Lsyb0L
+	 sZ530yi4VVBe53072OLJ7d1yXnff2vrhI9QJsD3NylUVzG3U25/MQBDgBv/2Fl2cGCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcZ6T1zB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39694606A334;
-	Mon, 21 Dec 2026 08:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39694606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EABE606A33E;
+	Mon, 21 Dec 2026 08:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ToKWlSP5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797841656; x=1829377656;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=wc5xPg/bMuah15NLU2wAOZDNFI0sv/Xm9826R4i9qrk=;
-  b=ToKWlSP5uR/Q6HzQwunTqU7XWVvJhT7jPeLHTronxTyzaYsUbI3SAL00
-   0AtClwq2jM8LehybHkaRtBjviBeZM0i/0YEQYT3bJBGIBkwgqgwDdCmLz
-   EBNxve13Unhr1zZ72ctLHvPmzyAzP4sCp/82Z88LKw68SJ2WSuV/2p/CA
-   uJshuqn7zQ1e3Eew6Bb4roy6Od2EyB3sTodrMj01afnNSAGZ/P0HsPlcx
-   pIa7qLOXoA8T2rStcO5ZKjHa5OPR6qPAkueIL8SWa4+XO//ohz3odU6F/
-   4L14plWpljVj1R+RnnESpBXM/3Ryp5Y0zf7iHZL07hsW+YbbJMkEphuka
-   g==;
-X-CSE-ConnectionGUID: 2ovbzuMGR9y0RYLHuSS3Ww==
-X-CSE-MsgGUID: 7ALsLc0MR9u67yaU8yKiPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6922588"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6922588"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:09 -0800
-X-CSE-ConnectionGUID: Bi51Ib7nRIesppeVVaEl+w==
-X-CSE-MsgGUID: jlZs4ozKQqm2CLXo60EWFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18383058"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:27:05 -0800
-Message-ID: <e9a7f359-5a15-4eca-80cb-d6ec28f02496@linux.intel.com>
-Date: Mon, 21 Dec 2026 16:27:02 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcZ6T1zB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797841658;
+	b=TduxCTu1LbeVKXY5E1SQy4jesvoHGg3VNTk/sCZTdUs3mT6F4TLV/GEQFGxALVo7RfWm
+	 ZbMfmt5L5kcLcxgBfKLDb1/zIm5v7K8LuPSsLPm5h3NNPGXJ24Bb7WrtJyo3sm/wGJOnL
+	 y1EkQScbsYnDMk4bL48ERZF7rahMLHeFCgBKm8G1OJl/+GPCV57NxuViEnUFGJ+jt+udW
+	 DZ112NdYiocZ6YULAm3D0nb50wEu0tPjpIo/GchqQ4ZdraS9cTZ6yk4AEwhRx/8rgO7UO
+	 3teQkm4UA2p3LEpLhKm8S97Xbk0r2mgI/opDfoKAJSMkx4lchhB+Rre7CeJ0Kw9M7rw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797841658;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=DYpySPE5F6cJzEBn1HJM2Ma5fCYD25m//tf8gHKtHS0=;
+	b=qS547dT94Hw4BeRuciR7vVe1DA857bK6XjtKulRWmUYyrbDtp2LHOR1aVO+IZzem8PR4
+	 nklU/j+/7uCu4MI5+pTsH0jdC5g4fsRLeSryBL4GToDYrapLaJueLdXrUpHK+aVVdGRuE
+	 /TSNbz4qWhkVmx9BmF1OVrphScWEU17qoUHLT93/1J86M+QFzb/j3ihaOKMkS3jKBJNzV
+	 Ez6ssN0obCGDPJrDlaBxR4Lz6P/9Uxh3CgUjLDdBXXleOmrWgGyJHdOR94ATfDRZHb7Lb
+	 cp9fQWNrB2LDjOLDS+TqL2EH2Hj/1eZLKRh/Prhb25OTKmVNfKTjQAYm7v4IG4mbTFg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 098311F000DA;
+	Mon, 21 Dec 2026 08:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797841657;
+	bh=DYpySPE5F6cJzEBn1HJM2Ma5fCYD25m//tf8gHKtHS0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lcZ6T1zBZZVe/wvr+zgwi4CROHd9DzJwnrx1SjdY1kKX6HZnX8pgv0+LVeYcHBu6W
+	 Av2BOqd6PxsaEGGCkVhFKiZsVe304JBOtb618YwJisjWL8A1xx3xOZNncc9RLXhlf6
+	 2dpYSbwmV+fnCjjGrnCQr3yBsoRiqIkK0mJ9Oltutwk/OXDiY2ctx+sSxHYe/3+wTg
+	 RGtk4ebj7ypJl5HgPe2KNgXG3YI1lHSBC35HblGQgxtR14SuX1qbEh7UCvUEjr60t0
+	 d+oMLEj+eTgOjqmdD4s5250S1zooQ6kTWfDTdAh1IgijqwFEMczGw3HNDscx7Scy4A
+	 +fZpi1faaKGKQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5EFF755A37;
+	Mon, 21 Dec 2026 08:27:36 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Mon, 21 Dec 2026 17:27:36 +0900
+Subject: [PATCH v2] xfs: punch delalloc blocks past EOF before mapping a
+ pNFS layout
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,182 +83,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kiryl Shutsemau <kas@kernel.org>,
- "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM
- connect
-To: "Tian, Kevin" <kevin.tian@intel.com>,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-7-baolu.lu@linux.intel.com>
- <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-xfs-pnfs-delalloc-eof-v2-1-a6448b23eb5d@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAPfiKGsC/4WNQQqDMBBFryKz7hSTkohd9R7FRYwTDWgimTZYx
+ Ls39QLdfHgf/vs7MCVPDPdqh0TZs4+hgLxUYCcTRkI/FAZZSy2E1Lg5xjWUGGg28xwtUnTYqP4
+ mdW3I9hbKdk3k/HZ6n13hyfMrps95k8Wv/WfMAgWquh2ob1ojlXqwWfgdxquNC3THcXwB8TTei
+ bwAAAA=
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
+ Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841655; l=3390;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=JsDPam6KvlaWJ30EOVIn/wJS6n26HTIVBJn4X+9JYKg=;
+ b=k4q18iFhZ5HqiCNFry7m8ZVRWZ/WtfqKmvV6Rs/xbiRA5Ds6cbvUZ1jcI+kNG1KcdpmHO86Vb
+ 7cKDJrI702fBF08muUc0kK6RnWsPfNpkPbI0pvOGVT6z67eNKh0GSA/
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 Content-Transfer-Encoding: 7bit
 
-On 12/18/2026 4:19 PM, Tian, Kevin wrote:
->> From: Lu Baolu <baolu.lu@linux.intel.com>
->> Sent: Saturday, December 12, 2026 12:00 PM
->>
->> Assigning a device to a TD for private memory access requires DMA from
->> that device to be translated by structures controlled by the TDX module.
->> An Intel IOMMU with trusted DMA support provides a parallel set of
->> translation and invalidation resources for this purpose, initialized
->> when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host
->> keeps
->> the regular translation path.
->>
->> Issue TDH.IOMMU.SETUP on demand when the first device behind an
->> IOMMU
->> connects through the TSM, rather than for every capable IOMMU at probe
->> time, to avoid paying the resource cost (TDX metadata pages and half
->> of the domain ID space) for unused IOMMUs. A mutex serializes setup so
->> concurrent connects behind the same IOMMU set it up only once.
->>
->> Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
->> TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
->> last device disconnect could let the host allocate from the upper domain
->> ID range before a reconnect (such as after a link error), causing a
->> subsequent TDH.IOMMU.SETUP to fail.
->>
->> The IOMMU_MT parameter page lists two contiguous buffers for the
->> trusted invalidation queue, followed by the metadata pages. The TDX
->> module reports how many metadata pages it needs in its global metadata.
->> All of them are allocated as one physically contiguous block to keep
->> the bookkeeping simple. The parameter page itself is only read by
->> TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
->>
->> If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
->> the IOMMU acquired in the VT-d driver since the TDX module may still
->> reference them; later setup attempts (including after module reload)
->> will fail with -EBUSY.
-> 
-> Patch3 describes the two commands related to I/O stack setup, but the
-> entire description here is only about IOMMU.
-> 
-> btw the subject line "Enable trusted DMA" is incorrect. trusted DMA is
-> only enabled after a complex sequence. Here is only about initialization
-> or preparation of the I/O stack.
+From: Daejun Park <daejun7.park@samsung.com>
 
-Agreed on both. The subject is now "coco/tdx-host: Initialize the TDX
-I/O stack on first TSM connect", and the description is reworked to be
-consistent with patch 3.
+Writeback on fragmented free space can leave speculative preallocation
+past EOF as delalloc. A LAYOUTGET over it warns in nfsd and fails. A
+LAYOUTCOMMIT beyond it moves EOF past it. Reclaiming the inode then
+leaks the reservation, and the free block count on disk stays too low
+after a clean unmount. XFS_DEBUG kernels assert in both cases.
 
-> 
->>
->> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
->> ---
->>   drivers/virt/coco/tdx-host/Kconfig    |   1 +
->>   drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
->>   2 files changed, 210 insertions(+)
->>
->> diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-
->> host/Kconfig
->> index f8c8cc29d46c..285c36e0c68e 100644
->> --- a/drivers/virt/coco/tdx-host/Kconfig
->> +++ b/drivers/virt/coco/tdx-host/Kconfig
->> @@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
->>   	tristate
->>   	depends on INTEL_TDX_HOST
->>   	depends on PCI
->> +	depends on INTEL_IOMMU
-> 
-> this means firmware update is disabled once CONFIG_INTEL_IOMMU=n.
-> 
-> consider splitting new changes to a new file and conditionally compiled
-> against CONFIG_INTEL_IOMMU?
+Wait for direct I/O to settle i_size, then punch these blocks before the
+lookup. Also clear the eofblocks tag of preallocated and append-only
+files, as xfs_free_eofblocks() does.
 
-I will drop the dependency. The intel-iommu tdx interface now has stubs
-for !CONFIG_INTEL_IOMMU, and tdx-host simply doesn't register the link
-tsm in that case, so firmware update keeps working.
+Fixes: 527851124d10 ("xfs: implement pNFS export operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+Changes in v2:
+ - Wait for direct I/O after taking the iolock (Christoph).
+ - Clear the eofblocks tag after the punch (Christoph), but only for
+   preallocated and append-only files. With the tag cleared for all
+   files, XFS_IOC_FREE_EOFBLOCKS left 512 KiB allocated past EOF.
+ - Rebase to for-next, and describe the effect without XFS_DEBUG.
 
-> 
->> +struct tdx_iommu {
->> +	struct list_head node;
->> +	struct dmar_tdx_params params;
->> +	u64 tdx_iommu_id;
-> 
-> s/tdx_iommu_id/id/
-> 
->> +
->> +/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
->> +static DEFINE_MUTEX(tdx_iommu_lock);
-> 
-> the tsm core already serializes concurrent connects via pci_tsm_rwsem
+Tested with pynfs on XFS_DEBUG: a LAYOUTGET over the delalloc blocks no
+longer asserts, and xfs_repair -n no longer finds sb_fdblocks 132 blocks
+too low after a LAYOUTCOMMIT past them. pynfs and fstests over pNFS show
+no new failures. generic/075, 112 and 127 fail with NFSv4.2 either way,
+and pass with two NFS client fixes that are not in this tree.
+---
+ fs/xfs/xfs_pnfs.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-I intend to keep this local lock for tdx_iommu_list. It's tdx-host's own
-internal state, and tdx_iommu_disable_all() walks this list outside of
-any tsm callback.
+diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
+index de7b8ac884f..e77c24ed69b 100644
+--- a/fs/xfs/xfs_pnfs.c
++++ b/fs/xfs/xfs_pnfs.c
+@@ -11,6 +11,8 @@
+ #include "xfs_inode.h"
+ #include "xfs_trans.h"
+ #include "xfs_bmap.h"
++#include "xfs_bmap_util.h"
++#include "xfs_icache.h"
+ #include "xfs_iomap.h"
+ #include "xfs_pnfs.h"
+ #include <linux/exportfs_block.h>
+@@ -159,6 +161,9 @@ xfs_fs_map_blocks(
+ 	 */
+ 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
+ 
++	/* Wait on dio to ensure i_size has settled. */
++	inode_dio_wait(inode);
++
+ 	/*
+ 	 * We can't export inodes residing on the realtime device.  The realtime
+ 	 * device doesn't have a UUID to identify it, so the client has no way
+@@ -192,6 +197,26 @@ xfs_fs_map_blocks(
+ 	if (WARN_ON_ONCE(error))
+ 		goto out_unlock;
+ 
++	/*
++	 * Writeback stops allocating a delalloc extent once the page it writes
++	 * is covered, so speculative preallocation past EOF can stay delalloc.
++	 * Delalloc past EOF never holds data. Punch all of it, as
++	 * xfs_free_eofblocks() does for preallocated files, so that neither a
++	 * layout nor the LAYOUTCOMMIT of its blocks has to deal with it.
++	 */
++	if (ip->i_delayed_blks)
++		xfs_bmap_punch_delalloc_range(ip, XFS_DATA_FORK,
++				round_up(XFS_ISIZE(ip), mp->m_sb.sb_blocksize),
++				LLONG_MAX, NULL);
++
++	/*
++	 * Preallocated and append-only files keep their allocated blocks past
++	 * EOF, so blockgc has nothing left to free in them. In other files it
++	 * may.
++	 */
++	if (ip->i_diflags & (XFS_DIFLAG_PREALLOC | XFS_DIFLAG_APPEND))
++		xfs_inode_clear_eofblocks_tag(ip);
++
+ 	end_fsb = XFS_B_TO_FSB(mp, (xfs_ufsize_t)offset + length);
+ 	offset_fsb = XFS_B_TO_FSBT(mp, offset);
+ 
 
-pci_tsm_rwsem is private to the pci tsm core, and tdx-host can't assert
-that it's held. Therefore, there is no guarantee that upcoming
-operations like bind and unbind will hold pci_tsm_rwsem for writing, and
-they'll probably also need to look up the per-iommu state.
+---
+base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
+change-id: 20261126-xfs-pnfs-delalloc-eof-75b3260aecbc
 
-I'll update the comment to clearly explain what this local lock
-protects.
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
 
-> 
->> +/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
->> +static int tdx_iommu_setup(struct tdx_iommu *tiommu)
->> +{
->> +	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
->> +	struct dmar_tdx_params *params = &tiommu->params;
->> +	struct tdx_iommu_mt_param *mt_param;
->> +	unsigned int nr_mt_pages;
->> +	unsigned int mt_order;
->> +	struct page *page;
->> +	void *mt_pages;
->> +	int ret;
->> +	u64 r;
->> +
->> +	if (!sysinfo)
->> +		return -ENXIO;
->> +
->> +	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
->> +	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
->> +		return -EINVAL;
->> +
->> +	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it.
->> */
-> 
-> what does it try to convey?
 
-The parameter page is only an input to TDH.IOMMU.SETUP and can be freed
-right after it.
-
-I reworded the comment to say that.
-
-> 
->> +	mt_param = kzalloc_obj(*mt_param);
->> +	if (!mt_param)
->> +		return -ENOMEM;
->> +
->> +	/* IOMMU_MT is only a few pages, so a single block is enough. */
->> +	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
->> +			     nr_mt_pages * SZ_4K);
->> +	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO,
->> mt_order);
-> 
-> probably give an example on the number of pages in the typical case
-
-Done. On the tested platform it's 4 IQ pages + 4 metadata pages, i.e. an
-order-3 allocation.
-
-Thanks,
-baolu
