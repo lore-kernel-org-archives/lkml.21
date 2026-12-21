@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873384;
-	b=suMuw6SKQslUvBFuvdBcGNpk6c7SMMjeV+NsHbQ9plfJiHsAY9zwZugXOoeWwDDpHPN4
-	 o5ccMthBrDFag3DHhOdNoDhS0dtdUmDHa29R9yIwiWqE3v9iDrB6+57OlenoD89nDI7/k
-	 yG80jBuBttkSkBXaBcSotKbi+1m/TzhBJPM3zTGjPuOaLvdeZkGs5oep+THB5Ge/PpAGV
-	 qbWx6KorLYU9BqZF3dLmu/GsSdmi7d1/M2R/flCmiDDH/fkYJVf8A/ukGWszW0gclDtNC
-	 8dVmPHEwYSJpIIGcmfOz4lPkRzhQttSruNbLmUSbmeTCIiAh9YZH9ZrzMQvc2ZXfNFw==
+	t=1797873380;
+	b=4DLu14J9vsKOqnMS1nSIGqQ/zC3PvnQCUjMgU+XoV7Z5DFrHULORo8sD45H6zmmIOe5L
+	 Sx8lDVYJD5Qa8AVl67pCRhx3tZHh4W8ILM+FMYvHuWWtrXHbSSF52PYBRDoJFWBWwhVF/
+	 G0O3ueKpNWGTmAK7UbRLqy58Uf/F68Q+62PUDP0YiGWoZSh6CDzSwm9OrQXQkLICNGQOf
+	 pR5taDWfg6UXDX9Z8EzKfz1GZofOj7eZfMUfaMNYkNflzZPgDAhsKHjVhko1esdVHkjji
+	 jlOaEenICU2Bhiw7mI1hoXUblBpX+BcKGv6OlNeFsw9yFb6VIJOHR4C6Famwov1rIJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LbGCViy8RDLoLOAsXdQxTIMqJhud+U70pvDGHg1eYNM=;
-	b=DETPgbAXrKh//7w683V8QAMD1DkKCUGw9qwxGBqgpVPyoMDnutDMgRH1Fm+ZaK1l+XPm
-	 7gGsDJ3YNSxy4WgllF8OQEPL34B9goHiZejMMjvtwsy8L8FyiAWUxCgenCn/dLSW5VMoF
-	 /cwImqMSd98rYtnsmJP7NaYo1QaBrNLKTZ3Om3Ok0H5EdVvXRAtqGFgVLHxHru+nA2JJs
-	 39edRtwlcJj+lOVbmevF3z4Q6G1ijj5FxfKGHbS/Qe03CNVSngxKd3rB18TG4BgA/6FIL
-	 SRgxJ4LuOXJY+Xf+i/QzLhN0t2VKA9aACzE7mN947hKSfVh41n1C1GiBLq+W0+W1Emg==
+	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
+	b=qr6bmF0l29ffj9OGB4OJE7OZtuixLl3bEdcwLGPPmfjUyTuFSEzwBMaQ5yu0JsTxYRPV
+	 pmLx+9sGu40ndbdflMAL7Bijaf0DvdrkStv+yfE7Bk0KDQsJURVdh9+M+Tb+BjgbBWWp6
+	 bWHkDY2HeKcyDh2M0v+aXBe+PGeFDhUbewDhZekSrM19/SSla5uMjU5M9OMymN3QnN8BL
+	 p3OjnVM3PUlxP+lC46Edwq/cLA1/J2cACB2qQlBHy3WEgWSJjoq6xz3f8uZBls5zah1YH
+	 EEphHuwBLv2ksRntAknLvaf9UN9wbQ9Kpp8h8Vyaz8QtKgBek77zAjt9J+ngZiaQGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3sSlXKx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F296606DA57;
-	Mon, 21 Dec 2026 17:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC97606CBB1;
+	Mon, 21 Dec 2026 17:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3sSlXKx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4AB1F00ACA;
-	Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F000D9;
+	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873384;
-	bh=LbGCViy8RDLoLOAsXdQxTIMqJhud+U70pvDGHg1eYNM=;
+	s=k20260515; t=1797873380;
+	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j3sSlXKx+M3PQSl+83L17Cn7ZeHA3c20Yn1peYTp+uvL+/hHvyqsypWwakk/mrDTr
-	 UinuTnyPku06M3IR8gHQwn/j/B0xUhnMw4S8WpZvVO3VX92NCJ8/QdxyIvpwQcnENy
-	 Z6Hqo5cQO/44EETe0t5wuiXScC0kT/bRAbWZSewHpADm8ZkdTpDqLupP6XMLpUMWCX
-	 QHJn5jfCYioSIVbQDeRFjV9cs8/IBsFG8BwhSQL9GTfQzxlHZ7m2T1+V78TeTPnHAw
-	 A2Pfl7SAhxL93HXfOdb8b5hy+gVMR1R8ijplEuejMBlPkcsmyYKQNIgosnGsBiFoh+
-	 H8L1vEE7nOfXg==
+	b=K+6WoRkz79MNKFqYhRiI693fBVwfeZMq2mMt9Q7n+JSpA71+Km0lOYU+RVsBMiCBN
+	 4QY5YG36UyNfXognnD1bcP4sQ0cRAp3TL4nbVUhHPCECrN9mIQJtoS1MA1iNKWmdzk
+	 EaLO/PrPBn0CVphPnEzCUxmdzmtfeqoH4ok9dcrSzoW64UVsuppOwi1ShPwYEIMhHu
+	 an6Qvboc0G9nOjM0w+OvWY5eb/kRkJVV+x5WFvNSovTREyOz5FGrfcSYctt4rrsT0S
+	 WKuHTCW0e0sLPpPtsBxGLo4VlTB27aYOthdQtTyQSbnKRqnoKbt9pZzWB56lWmpHMB
+	 O2C6XspwMHlog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Vladislav Leonov <vlad@zlab.su>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kadlec@netfilter.org,
-	fw@strlen.de,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
+	jic23@kernel.org,
+	heiko@sntech.de,
+	linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netfilter: nfnetlink: use GFP_KERNEL_ACCOUNT
-Date: Mon, 21 Dec 2026 11:50:17 -0500
-Message-ID: <20261221171316.1184659-102-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] iio: adc: rockchip_saradc: Add support for RV1106
+Date: Mon, 21 Dec 2026 11:50:15 -0500
+Message-ID: <20261221171316.1184659-100-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,391 +73,423 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Vladislav Leonov <vlad@zlab.su>
 
-[ Upstream commit ef2344e67c0cfa4add7edba89881e9ccddad31c0 ]
+[ Upstream commit 1c03ac89d78954799438935ccc3382e83ed9d34c ]
 
-GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
-GFP_KERNEL by GFP_KERNEL_ACCOUNT.
+The Successive Approximation ADC (SARADC) in RV1106 uses the v2
+controller and supports:
+- 10-bit resolution
+- Up to 1MS/s sampling rate
+- 2 single-ended input channels
 
-Use GFP_KERNEL_ACCOUNT for objects that are created from nfnetlink
-subsystems.
+"dt-bindings: iio: adc: rockchip-saradc: Add RV1106 compatible"
+documents "rockchip,rv1106-saradc" as falling back to
+"rockchip,rk3588-saradc" (see Link below). The two IP blocks are not
+equivalent, though: per the RV1106 TRM v0.3, chapter 20 (SAR-ADC),
+RV1106 only has 2 channels at 10-bit resolution, versus 8 channels
+at 12-bit on RK3588. Without a dedicated match entry, the driver
+binds via the fallback compatible and uses the RK3588 channel table,
+which reports 8 channels instead of 2, and an in_voltage_scale that
+is off by exactly 4x (4096 vs 1024 full-scale).
 
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Add a dedicated compatible/data pair for RV1106 with the correct
+2-channel, 10-bit layout.
+
+Tested on a custom RV1106-based board, with:
+
+  &saradc {
+	vref-supply = <&vcc_saradc>; /* 1.8V fixed regulator */
+	status = "okay";
+  };
+
+Before this patch:
+  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
+  8
+  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
+  0.439453125
+
+After this patch:
+  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
+  2
+  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
+  1.757812500
+
+Link: https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid/
+Signed-off-by: Vladislav Leonov <vlad@zlab.su>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ef2344e67c0c` to the checked-out Linux v7.3.6 tree.** A
-process can create persistent Netfilter objects whose slab memory
-escapes its memory cgroup’s accounting. On this tree, the patch adds the
-accounting flag at all six affected allocations, applies without
-adjustment, and compiles with all four affected subsystems enabled. The
-reason to backport is enforcement of an existing resource limit. I found
-no report of a host crash or OOM attributable to these sites.
+The 7.3.6 tree already documents `rockchip,rv1106-saradc`, but the
+SARADC driver still has no match entry for it. This patch supplies that
+entry so RV1106 boards stop inheriting the RK3588 channel table.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `netfilter: nfnetlink`. Action `use`. The
-  stated intent is to charge allocations made on behalf of nfnetlink
-  requests to the active memory cgroup.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
-  <pablo@netfilter.org>`. The commit has no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author describes a preference for
-  `GFP_KERNEL_ACCOUNT` and identifies the allocations to change. The
-  message gives no affected version, observed symptom, reproducer, or
-  test result.
-- **1.4 Record:** The understated wording covers a correctness fix. The
-  local allocator skips the cgroup charge for ordinary unaccounted slab
-  allocations. Several of these objects survive the request that created
-  them, so their memory stays outside the requesting cgroup’s limit.
-  [Allocation guidance](/home/sasha/linux-cve/Documentation/core-
-  api/memory-allocation.rst:53) · [Slab charge
-  decision](/home/sasha/linux-cve/mm/slub.c:2507)
+**Step 1.1.** Subject: `iio: adc: rockchip_saradc`. Action verb:
+**Add**. Claimed intent: give the RV1106 SARADC its own compatible and
+channel table.
 
-### Phase 2 — Diff
+**Step 1.2.** Tags present:
+- `Link:` https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b
+  836793c43fc26d1c6d817cf9b4@changeid/ (Simon Glass’s binding patch, not
+  a bug tracker)
+- `Signed-off-by: Vladislav Leonov <vlad@zlab.su>` (author)
+- `Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>`
+  (IIO maintainer, applied the patch)
+- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
+  by:`, or `Cc: stable`. Absence of stable tags is expected for this
+  review and is not treated as a negative signal.
 
-**2.1 Record:** Four files, five functions, six allocations, **9
-insertions and 6 deletions**. All changes are in Netfilter.
+**Step 1.3.** The binding that this tree already merged
+(`bdba14f6122cb`) documents `rockchip,rv1106-saradc` as falling back to
+`rockchip,rk3588-saradc`. The RV1106 TRM (v0.3, chapter 20) describes 2
+single-ended channels at 10-bit, 1 MS/s. RK3588 in this driver is 8
+channels at 12-bit. With only the fallback, sysfs shows 8
+`in_voltage*_raw` files and `in_voltage_scale` of `0.439453125` (1.8 V /
+4096). After the patch the same board shows 2 channels and `1.757812500`
+(1.8 V / 1024). The author reproduced that on a custom RV1106 board with
+a 1.8 V `vref-supply`.
 
-**2.2 Record:** Each hunk changes a normal control-plane allocation from
-explicit or default `GFP_KERNEL` to `GFP_KERNEL_ACCOUNT`.
+**Step 1.4.** The subject says “Add support,” but the body is a
+hardware-correctness fix: the existing fallback binds the wrong
+`rockchip_saradc_data`. It is a device-ID addition to a driver that
+already implements the v2 controller.
 
-| File | Function | Before → after |
-|---|---|---|
-| [nfnetlink_acct.c](/home/sasha/linux-
-cve/net/netfilter/nfnetlink_acct.c:115) `+1/−1` | `nfnl_acct_new` |
-Charges a newly created named counter, including its optional quota
-storage. The counter is linked into the network namespace’s list. |
-| [nfnetlink_cthelper.c](/home/sasha/linux-
-cve/net/netfilter/nfnetlink_cthelper.c:338) `+2/−1` |
-`nfnl_cthelper_update_policy_all` | Charges the temporary expectation-
-policy array. The handler validates entries before updating the helper
-and frees the array before returning. |
-| [nfnetlink_cttimeout.c](/home/sasha/linux-
-cve/net/netfilter/nfnetlink_cttimeout.c:74) `+5/−3` across both hunks |
-`ctnl_timeout_parse_policy` | Charges the temporary attribute table used
-to parse a timeout policy. The parser frees it before returning. |
-| Same file | `cttimeout_new_timeout` | Charges both the named timeout
-wrapper and its separately allocated protocol policy. Both survive
-successful creation. |
-| [nfnetlink_osf.c](/home/sasha/linux-
-cve/net/netfilter/nfnetlink_osf.c:328) `+1/−1` | `nfnl_osf_add_callback`
-| Charges the fingerprint allocation. The handler frees a duplicate and
-retains a new entry on the fingerprint list. |
+## Phase 2: Diff analysis
 
-- **2.3 Record:** The bug is missing resource accounting.
-  `GFP_KERNEL_ACCOUNT` adds exactly `__GFP_ACCOUNT`. With kernel-memory
-  accounting active, the allocator uses the current object cgroup and
-  charges non-root usage. [Flag definition](/home/sasha/linux-
-  cve/include/linux/gfp_types.h:372) · [Object
-  charge](/home/sasha/linux-cve/mm/memcontrol.c:3617)
-- **2.4 Record:** The fix is surgical. Sizes, zeroing, locking,
-  ownership and cleanup are preserved. A charge can now fail under
-  cgroup pressure, and every changed allocation already handles failure
-  with `-ENOMEM` or the appropriate unwind. A before-and-after
-  preprocessor check confirmed that the accounting bit was the only GFP
-  bit added at each site.
+**Step 2.1.** One file, `drivers/iio/adc/rockchip_saradc.c`, about +16
+lines. New symbols: `rockchip_rv1106_saradc_iio_channels[]`,
+`rv1106_saradc_data`, and one `of_device_id` row. Scope: single-file
+data-table addition.
 
-### Phase 3 — Git history
+**Step 2.2.** Before: a DT compatible list of `rockchip,rv1106-saradc`,
+`rockchip,rk3588-saradc` matches `rk3588_saradc_data` (8×12-bit, v2
+start/read, 1 MHz). A DT that lists only `rockchip,rv1106-saradc`
+matches nothing, and `rockchip_saradc_probe()` returns `-ENODEV` from
+`of_device_get_match_data()`. After: the rv1106 row is selected first
+and publishes 2×10-bit channels, still using `rockchip_saradc_start_v2`
+/ `rockchip_saradc_read_v2` at 1 MHz. Other compatibles are unchanged.
 
-- **3.1 Record:** Blame and originating diffs distinguish the age of the
-  allocations from the age of the accounting rule. The OS fingerprint
-  allocation originated in `11eeef41d5f6` (v2.6.31), the counter in
-  `9413902796f5` (v3.3), and the named timeout in `50978462300f` (v3.4).
-  The quota-sized counter dates to `683399eddb9f` (v3.16). Memcg adopted
-  opt-in `__GFP_ACCOUNT` in `a9bb7e620efd` (v4.5). The helper and
-  timeout scratch arrays moved from stack to heap in `1446385904ad` and
-  `8039ab43eeac` (both v4.17). The timeout wrapper and policy became
-  separate allocations in `7d6a9cdb8d3a` (v7.2). All these commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** No `Fixes` target was supplied. The originating diffs
-  above establish the relevant history independently.
-- **3.3 Record:** Recent changes include allocator spelling conversions,
-  a timeout module-unload fix (`fec9b1de0d02`), and a helper
-  expectation-limit fix (`278296b69fae`). The candidate was submitted in
-  a series, but its six flag changes stand alone.
-- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer and
-  a regular author in the local subsystem history. He also authored the
-  adjacent x_tables accounting change, `ba100f6f2a02`. [Netfilter
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:18837)
-- **3.5 Record:** No prerequisite backport is needed. The typed
-  allocators accept explicit GFP flags in this checkout, and the four
-  local file blobs exactly match the candidate’s parent.
+**Step 2.3.** Category: hardware ID / wrong platform data (logic
+correctness). `rockchip_saradc_read_raw()` reports scale as
+`IIO_VAL_FRACTIONAL_LOG2` with `*val2 = chan->scan_type.realbits`. For a
+1.8 V reference, `uv_vref/1000 = 1800`, so 12-bit is `1800/4096 =
+0.439453125` and 10-bit is `1800/1024 = 1.7578125`. Those are the
+numbers in the commit message. No locks, refcounts, or allocations
+change.
 
-### Phase 4 — Mailing lists
+**Step 2.4.** The new table follows the existing per-SoC pattern
+(`rk3528` is the closest: v2, 10-bit, 1 MHz, but 4 channels, so it
+cannot be reused). Regression risk is limited to boards that declare
+`rockchip,rv1106-saradc`. Every other match entry is untouched.
 
-- **4.1 Record:** `b4 dig` matched the September 11 net-next submission
-  by patch ID. `b4 dig -a` found that submission only. A broader archive
-  search found the earlier August 21, September 3 and September 7 nf-
-  next revisions. Those three have identical patch IDs. The final
-  submission adapts the timeout-wrapper hunk to the intervening
-  `kzalloc_obj()` conversion. I found no later revision or objection to
-  this patch in the retrieved threads. [First
-  posting](https://lore.kernel.org/netfilter-
-  devel/20260821143827.183963-2-pablo@netfilter.org/) ·
-  [v2](https://lore.kernel.org/netfilter-
-  devel/20260903113413.1122606-2-pablo@netfilter.org/) ·
-  [v3](https://lore.kernel.org/netfilter-
-  devel/20260907185552.1422008-2-pablo@netfilter.org/) · [Final
-  submission](https://lore.kernel.org/netfilter-
-  devel/20260911084437.1838161-4-pablo@netfilter.org/)
-- **4.2 Record:** `b4 dig -w` showed both `netfilter-devel` and
-  `netdev`, Netfilter co-maintainer Florian Westphal, and networking
-  maintainers among the recipients. The retrieved thread contains an
-  automated application notice. It supplies no independent review or
-  test endorsement for this patch.
-- **4.3 Record:** Neither the commit nor the retrieved discussions
-  identify a reporter, affected deployment, or incident count. The user
-  impact follows from the allocation and charging code.
-- **4.4 Record:** The final posting was patch 3/8. The cover letter
-  describes a broader memcg accounting effort across x_tables,
-  nfnetlink, nf_tables, synproxy, sysctl, NAT and conncount. The other
-  patches are unnecessary to charge these six allocations. [Series cover
-  letter](https://lore.kernel.org/netfilter-
-  devel/20260911084437.1838161-1-pablo@netfilter.org/)
-- **4.5 Record:** Stable-archive searches by subject and commit ID found
-  no nomination, objection, or reason to withhold the patch. An
-  independent query for the v7.3.6 release returned results from the
-  same archive.
+## Phase 3: Git history
 
-### Phase 5 — Code semantics
+**Step 3.1.** `rk3588_saradc_data` and its 8×12-bit table came from
+`757953f8ec6916` (Simon Xue, 2023-06-04). `rockchip_saradc_start_v2` /
+`read_v2` are the same commit. That code is in this tree. The wrong
+binding of RV1106 onto that table came later, from the compatible
+addition below.
 
-- **5.1 Record:** The five modified functions are listed in Phase 2. The
-  patch adds no function.
-- **5.2 Record:** The accounting, timeout-create and fingerprint-add
-  functions are registered Netfilter netlink callbacks. The helper
-  update reaches `nfnl_cthelper_update_policy_all` through
-  `nfnl_cthelper_new` → `nfnl_cthelper_update` →
-  `nfnl_cthelper_update_policy`. Both `cttimeout_new_timeout` and
-  `cttimeout_default_set` call the timeout parser. The affected
-  operations use `NFNL_CB_MUTEX` dispatch. [Netfilter
-  dispatcher](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:281)
-- **5.3 Record:** Counter, timeout and fingerprint creation publish
-  retained objects with `list_add_tail_rcu`. The helper update calls
-  `nfnl_cthelper_update_policy_one` before copying validated values. The
-  timeout parser calls `nla_parse_nested_deprecated` and the protocol’s
-  `nlattr_to_obj`. Both scratch allocations have matching `kfree` calls.
-- **5.4 Record:** Userspace netlink sends reach the kernel receiver
-  through `netlink_unicast_kernel`, then `nfnetlink_rcv` dispatches the
-  request. The receiver checks `CAP_NET_ADMIN` in the network
-  namespace’s owning user namespace. Helper updates and OS fingerprint
-  additions also require that capability in the initial user namespace.
-  Accounting and named timeouts are therefore relevant to delegated
-  network administrators. [Netlink capability check](/home/sasha/linux-
-  cve/net/netlink/af_netlink.c:899) · [Netfilter receive
-  gate](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650) · [Initial-
-  namespace check](/home/sasha/linux-cve/kernel/capability.c:413)
-- **5.5 Record:** The local helper-create path already uses
-  `GFP_KERNEL_ACCOUNT` for its two persistent allocations. This patch
-  extends charging to that helper’s temporary update array. [Existing
-  helper allocations](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:233)
+**Step 3.2.** This commit has no `Fixes:` tag. The related binding fix
+does: `da7c937e0abc8` fixes `bdba14f6122cb` (“dt-bindings: iio: adc:
+rockchip-saradc: Add RV1106 compatible”). Both are ancestors of HEAD.
+`bdba14f6122cb` (committed 2026-07-20) put `rockchip,rv1106-saradc` in
+the RK3588 fallback enum. `da7c937e0abc8` (committed 2026-09-01, merged
+in v7.3-rc6 via `iio-fixes-for-7.3a`) moved it to a standalone
+compatible and says that matches “the dedicated match table entry added
+by the driver patch.” That driver entry is not in this tree.
 
-### Phase 6 — Local applicability
+**Step 3.3.** Recent driver history is other SoC tables and unrelated
+IIO cleanups (`rk3528` in `8a9aa0bbd615c`, `rk3562` in `1e30116da036b`).
+None add RV1106. The patch is not labeled `X/Y`. The binding half is
+already applied; this commit is the missing driver half and does not
+need further prerequisites.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile confirms `7.3.6`. All six original
-  allocation expressions are present.
-- **6.2 Record:** The upstream diff passed `git apply --check` on the
-  checkout. In a temporary copy of local `HEAD`, the unmodified patch
-  applied and all four affected x86-64 objects compiled with
-  `CONFIG_MEMCG=y` and the four affected Netfilter options enabled.
-- **6.3 Record:** The original expressions, identical parent blobs and
-  scoped history show that this checkout has no equivalent fix at the
-  six sites.
+**Step 3.4.** Vladislav Leonov’s only commits reachable from HEAD are
+the binding fix and `df82be40ae086` (schema enum regrouping). Jonathan
+Cameron is the IIO maintainer and applied this patch. Heiko Stuebner
+acked the original (incorrect) fallback binding.
 
-### Phase 7 — Subsystem
+**Step 3.5.** The patch uses `SARADC_CHANNEL()`,
+`rockchip_saradc_start_v2`, `rockchip_saradc_read_v2`, and the existing
+`of_device_id` array. All of those are in this file. It applies on its
+own. `git merge-base --is-ancestor` confirms the driver change itself is
+not an ancestor of HEAD.
 
-- **7.1 Record:** **IMPORTANT**, configuration-specific networking code.
-  These allocations serve Netfilter administration. Packet processing
-  does not perform the six changed allocations.
-- **7.2 Record:** The subsystem is active. The 20 most recent local
-  `net/netfilter` history entries include November fixes to nfnetlink,
-  conntrack, flowtable and nftables. The allocation history in Phase 3
-  establishes that the accounting gap predates that activity.
+## Phase 4: Mailing list
 
-### Phase 8 — Impact and risk
+**Step 4.1.** `b4` retrieved the thread for
+`20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid`
+(8 messages). Simon Glass’s v2 binding claimed RV1106 is compatible with
+RK3588. Krzysztof Kozlowski acked it, Heiko Stuebner reviewed it, and
+Jonathan Cameron applied it on 2026-07-20. On 2026-08-10 Vladislav
+replied on that thread with this driver patch
+(`20260810090826.146758-1-vlad@zlab.su`). Jonathan’s 2026-08-15 reply:
+the DT binding should not claim the fallback, and “looks good to me.” No
+NAK. No newer revision of the driver diff; the committed text matches
+that submission. Jonathan later asked for the binding change and the
+driver change to be resent as one series. The binding fix went out as
+`20260816113636.33635-1-vlad@zlab.su` and is what landed as
+`da7c937e0abc8`.
 
-- **8.1 Record:** The affected population is workloads in memory cgroups
-  using one or more of `CONFIG_NETFILTER_NETLINK_ACCT`,
-  `CONFIG_NF_CT_NETLINK_HELPER`, `CONFIG_NF_CT_NETLINK_TIMEOUT`, or
-  `CONFIG_NETFILTER_NETLINK_OSF`. The checkout’s existing `.config`
-  disables `CONFIG_MEMCG`. I enabled it in the isolated test build
-  because the verdict covers configurations supported by the tree.
-  [Netfilter build mappings](/home/sasha/linux-
-  cve/net/netfilter/Makefile:27)
-- **8.2 Record:** The trigger is an authorized create, update, or
-  default-policy operation that reaches an affected allocation. It
-  requires no race. A caller lacking the applicable capability fails the
-  receive check. Deployment frequency is unverified.
-- **8.3 Record:** **HIGH for workloads relying on memory-limit
-  enforcement.** Persistent objects occupy kernel memory after the
-  request completes, while their allocation cost is excluded from the
-  requesting cgroup’s charge. The two temporary arrays have a smaller,
-  request-lifetime impact. A host OOM, crash, or privilege escalation is
-  unverified and carries no weight in the verdict. [Cgroup hard-limit
-  semantics](/home/sasha/linux-cve/Documentation/admin-
-  guide/cgroup-v2.rst:1403)
-- **8.4 Record:** The benefit outweighs the low regression risk. The
-  patch brings retained object memory under the configured limit. The
-  principal behavior change is that a request can encounter memory
-  pressure or fail when the cgroup cannot pay the charge. The handlers
-  already implement those failure paths.
+**Step 4.2.** Original binding recipients included Jonathan Cameron,
+Heiko Stuebner, the Rockchip, IIO, and devicetree lists, Krzysztof
+Kozlowski, Rob Herring, and Conor Dooley. The driver patch was reviewed
+by the IIO maintainer. The binding fix was reviewed by Joshua Crofts;
+the committed binding also carries `Acked-by: Conor Dooley` and
+`Suggested-by: Jonathan Cameron`.
 
-### Phase 9 — Stable decision
+**Step 4.3.** No syzbot, bugzilla, or multi-reporter thread. The bug
+report is the author’s before/after sysfs capture on one RV1106 board,
+and it matches the scale formula in `rockchip_saradc_read_raw()`.
 
-- **9.1 Record:** Evidence for backporting includes the verified charge
-  omission, persistent object lifetimes, namespace-delegated
-  reachability, exact applicability, and successful targeted build. The
-  qualifications are limited configuration scope, capability checks, and
-  the smaller benefit for scratch buffers. Runtime accounting
-  measurements, deployment incidence and independent testing remain
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**Step 4.4.** Two related patches: this driver change, and the binding
+fix already in 7.3.6. No third patch is required for the driver change
+to work. `of_match_device()` selects the first DT compatible that
+appears in `rockchip_saradc_match[]`, so a node that still lists the
+RK3588 fallback binds to the new 2×10-bit table once this entry exists.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All six preprocessed allocations
-gained only the accounting bit. All four patched objects compiled.
-Testing was compile-time. |
-| Fixes a real user-affecting bug | PASS | Persistent allocations are
-omitted from the requesting cgroup’s charge. |
-| Important issue | PASS | The omission weakens enforcement of a
-configured memory limit. |
-| Small and contained | PASS | Four related files, `+9/−6`, 72 diff
-lines with standard context and headers. |
-| No new feature or API | PASS | Uses the existing memory controller and
-allocation flag. |
-| Applies to the local tree | PASS | Exact preimage, clean application
-and successful object builds. |
+**Step 4.5.** A direct stable-list search returned HTTP 403. In the
+retrieved development thread nobody asked for `Cc: stable` and nobody
+objected to the driver change. The binding fix, which has an explicit
+`Fixes:` tag, was merged to v7.3-rc6 inside `iio-fixes-for-7.3a`. That
+pull does not touch `rockchip_saradc.c`. The runtime fix is what is
+missing from this tree.
 
-- **9.3 Record:** No exception category applies. This qualifies as a
-  resource-accounting fix.
-- **9.4 Record:** Backport the candidate as submitted to v7.3.6.
+## Phase 5: Code semantics
 
-### Verification
+**Step 5.1.** No new functions. New data is consumed by existing
+`rockchip_saradc_probe()` and `rockchip_saradc_read_raw()`.
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the candidate by exact subject in path-limited history.
-Read `git show -s --format=fuller` and checked its body and sole trailer
-against the submitted mail. |
-| 2 | Compared `git show --numstat`, the function-context diff and the
-standard-context diff. Read the GFP definitions, slab cache selection,
-charge failure handling and each allocation’s unwind path. |
-| 3 | Blamed all six sites, inspected originating and conversion diffs,
-and checked release boundaries and local ancestry with `git merge-base
---is-ancestor`. Inspected path-limited file, function and author
-histories and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient and mbox modes.
-Direct web fetches failed with HTTP 403. The `b4` and `liblore` archive
-queries recovered the threads. Compared the earlier patch IDs and diffed
-v3 against the final posting. Stable-list searches returned no match,
-and the release query verified the index answered. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-the netlink receiver, callback registrations, helper and parser callers,
-capability gates, list insertion, deletion and scratch frees. |
-| 6 | Checked `git describe HEAD`, the Makefile, all four Git blob IDs,
-the working-tree diff and `git apply --check`. Initial scratch-build
-attempts omitted build-support files. After adding those files from the
-same `HEAD`, the build succeeded. Confirmed all four outputs were x86-64
-ELF objects. |
-| 7 | Read Netfilter Kconfig and Makefile mappings and examined the 20
-most recent path-limited subsystem commits. |
-| 8 | Followed the slab charge through `current_obj_cgroup()` and
-`obj_cgroup_charge_pages()` to the memory counter. Compared the local
-cgroup documentation, capability checks, and persistent and temporary
-object lifetimes. |
-| 9 | Compared baseline and patched preprocessor output at each
-allocation, verified the six flag assertions, rebuilt the patched
-objects, and checked the local stable rules. No patched kernel was
-booted. |
+**Step 5.2.** `rockchip_saradc_probe` is the platform `probe` and runs
+when `of_match_table` hits. `read_raw` is registered as
+`rockchip_saradc_iio_info.read_raw`, so it serves sysfs
+`in_voltage*_raw` / `in_voltage_scale` and in-kernel IIO consumers
+(`#io-channel-cells = <1>`). Not an interrupt handler and not a core hot
+path. `CONFIG_ROCKCHIP_SARADC` is `m` in `arch/arm64/configs/defconfig`
+and `arch/arm/configs/multi_v7_defconfig`, and depends on `ARCH_ROCKCHIP
+|| COMPILE_TEST`.
+
+**Step 5.3.** Probe calls `of_device_get_match_data()`, then programs
+`indio_dev->channels` and `num_channels` from the matched table and sets
+the converter clock to `clk_rate`. Scale uses `scan_type.realbits` from
+that same table. v2 reads `SARADC2_DATA_BASE + channel * 4` (`0x120 +
+ch*4`). Channel 7 is offset `0x13c`. RK3588 maps a 64 KiB window
+(`rk3588-base.dtsi`), so that offset is inside an RK3588 mapping. There
+is no RV1106 dts in this tree, so an out-of-window MMIO fault on a
+smaller RV1106 `reg` is not established.
+
+**Step 5.4.** Reachable when a board DT enables the SARADC node and the
+module is loaded or built in. Userspace can read the resulting IIO sysfs
+files. There is no in-tree RV1106 `.dts` / `.dtsi`; the users are out-
+of-tree boards. The author did hit the path on real hardware.
+
+**Step 5.5.** The same per-SoC table pattern is how RK3528, RK3562,
+RK3568, and RK3588 are described. No second RV1106-shaped gap showed up
+in this file. `rockchip,rk3576-saradc` remains a documented fallback to
+RK3588 and has no private driver row; that is outside this patch.
+
+## Phase 6: This tree
+
+**Step 6.1.** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, commit `1a0388846138e`, 2026-11-23). `v7.3` is 2026-10-18.
+The driver file has the RK3588 table and no `rv1106` string. The binding
+file lists `rockchip,rv1106-saradc` as its own enum entry (the rc6 fix).
+From v7.3-rc1 through v7.3-rc5 the binding still had the RK3588
+fallback. So both behaviors this patch corrects are relevant here:
+fallback DTs still bind to 8×12-bit data, and standalone DTs that follow
+the current binding do not bind at all.
+
+**Step 6.2.** The insertion context (`rk3588_saradc_data` and the end of
+`rockchip_saradc_match[]`) matches the patch hunks exactly. Expected
+result: clean apply.
+
+**Step 6.3.** `git log --grep=RV1106 --
+drivers/iio/adc/rockchip_saradc.c` is empty. No earlier driver fix for
+this compatible is present. The binding-only fix does not change which
+`of_device_id` the driver selects.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** IIO ADC driver under `drivers/iio/adc/`. Criticality:
+peripheral, one vendor SARADC. Wrong readings matter on boards that use
+those channels for voltage sensing (in-tree RK3588 boards already
+consume SARADC channels).
+
+**Step 7.2.** The file is actively extended (several SoC tables in 2025,
+plus buffer and clock fixes). The v2 ops this patch reuses have been in
+the tree since 2023.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affected users: RV1106 boards with this SARADC described
+in DT, when `CONFIG_ROCKCHIP_SARADC` is built. Not a universal kernel
+path. No in-tree board DTS turns the node on.
+
+**Step 8.2.** Trigger is device probe plus any read of the IIO channel.
+The author’s board did this at boot with the node `status = "okay"`. An
+unprivileged process that can open the IIO sysfs files sees the wrong
+scale and the extra channels. It is not a timing race.
+
+**Step 8.3.** Failure mode is wrong voltage data: 4× low scale, and six
+channels the hardware does not have. `SARADC_TIMEOUT` is 100 ms, so a
+conversion that never completes returns `-ETIMEDOUT` rather than hanging
+the system; that timeout-on-a-missing-channel outcome was not reproduced
+here and is not the basis of the decision. The demonstrated failure is
+the channel count and the scale. Severity: **HIGH** for those boards
+(systematic measurement error), not a kernel oops.
+
+**Step 8.4.** Benefit: RV1106 readings match the 2×10-bit converter, and
+the compatible that v7.3.6 already documents actually probes. Risk: very
+low. Sixteen lines of constant data, same callbacks the driver already
+uses for other v2 parts, no change to other SoCs, no new userspace API,
+no locking. The maintainer accepted the patch and the author tested it
+on hardware.
+
+## Phase 9: Synthesis
+
+**For backporting**
+- Real, hardware-tested bug in this tree: fallback match uses the RK3588
+  8×12-bit table, so scale is off by 4× and six phantom channels are
+  advertised.
+- v7.3-rc6 already dropped that fallback in the binding and points at a
+  driver match entry that was never merged here. Standalone
+  `rockchip,rv1106-saradc` nodes currently fail probe with `-ENODEV`.
+- Existing driver, new OF id plus the smallest table that makes that id
+  correct. That is the device-ID exception, not a new driver.
+- Obvious, contained, and the surrounding code matches, so it applies
+  cleanly. v2 helpers it calls are already present.
+
+**Against backporting**
+- The subject is “Add support,” and there is no in-tree RV1106 board
+  DTS. Only boards that carry this compatible are affected.
+- The 7.3 fixes pull took the binding change and not this driver hunk.
+  That is a routing fact, not evidence that the measurements are correct
+  today.
+- No crash, deadlock, or security impact was shown.
+
+**Unresolved**
+- The RV1106 TRM text was not checked independently. The sysfs numbers
+  follow from `realbits` and were measured by the author; they were not
+  re-run here.
+- Stable-list search was blocked (HTTP 403). The development thread
+  contains no stable nomination and no objection.
+
+**Stable-rules checklist**
+1. Obviously correct and tested: **PASS**. Same pattern as the other v2
+   tables; maintainer applied it; author measured before/after on
+   hardware; scale arithmetic matches `read_raw`.
+2. Fixes a real bug that affects users: **PASS**. Wrong channel count
+   and 4× scale on RV1106, and no probe at all for the compatible this
+   tree’s binding now requires.
+3. Important issue: **PASS**. Persistent wrong ADC data on that SoC, and
+   a documented compatible that does not bind. Not a crash.
+4. Small and contained: **PASS**. One file, about 16 added lines, no
+   other SoC behavior changes.
+5. No new features or APIs: **PASS**. New compatible and static channel
+   data for hardware the binding already describes. No new syscall,
+   attribute, or module parameter.
+6. Applies to this tree: **PASS**. Context matches; v2 ops and the match
+   table are present.
+
+**Exception category:** OF device-ID addition to an existing driver,
+required because the fallback id selects the wrong converter geometry.
+
+This should be backported to the checked-out 7.3.6 tree. The binding
+half of the fix is already in v7.3-rc6; without this driver entry,
+RV1106 SARADC nodes either report RK3588’s 8×12-bit results or do not
+bind.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the given message. Tags: Link
+  to the Glass binding msgid, SOB Leonov, SOB Jonathan Cameron. No
+  Fixes/Reported-by/Cc stable.
+- [Phase 1] Scale numbers checked against `rockchip_saradc_read_raw()`:
+  1800/4096 = 0.439453125, 1800/1024 = 1.7578125.
+- [Phase 2] Diff is +16 lines in `drivers/iio/adc/rockchip_saradc.c`:
+  2×10-bit `SARADC_CHANNEL` table, `rv1106_saradc_data` using v2 ops at
+  1 MHz, one `of_device_id`.
+- [Phase 2] Current `rk3588` table is 8 channels at 12-bit (lines
+  332–349). No existing 2×10-bit v2 table (`rk3528` is 4×10-bit).
+- [Phase 3] `git blame`: RK3588 data from `757953f8ec6916`. Binding add
+  `bdba14f6122cb` and binding fix `da7c937e0abc8` are ancestors of HEAD.
+  Driver file has no rv1106 commit.
+- [Phase 3] `git merge-base --is-ancestor da7c937e0abc8 v7.3-rc6` is
+  true; it is not an ancestor of v7.3-rc5. Entered via merge
+  `049094c887806` (`iio-fixes-for-7.3a`). That pull’s saradc paths are
+  only the two binding commits.
+- [Phase 3] `git log --author='Vladislav Leonov'` shows only the two
+  binding commits. `git log --grep=RV1106 --
+  drivers/iio/adc/rockchip_saradc.c` is empty.
+- [Phase 4] `b4 mbox` on `20260714131631.v2.1.0b846080833e4b836793c43fc2
+  6d1c6d817cf9b4@changeid`: 8-message thread; driver patch is the
+  2026-08-10 reply; Jonathan wrote “looks good to me” and asked for a
+  binding fix. No NAK.
+- [Phase 4] `b4 mbox` on `20260816113636.33635-1-vlad@zlab.su`: binding-
+  fix thread, Joshua Crofts reviewed it. Direct lore stable search
+  returned HTTP 403.
+- [Phase 5] `of_match_table = rockchip_saradc_match` and `probe =
+  rockchip_saradc_probe`. Probe returns `-ENODEV` when match data is
+  NULL (lines 474–476). `read_raw` uses `realbits` for scale (lines
+  187–190).
+- [Phase 5] `CONFIG_ROCKCHIP_SARADC` present in arm64 and multi_v7
+  defconfigs as `=m`. No `rv1106` string under `arch/**/*.dts*`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Python check: patch context is
+  present and `rv1106` is absent from the driver.
+- [Phase 6] RK3588 `reg` size in `rk3588-base.dtsi` is `0x10000`.
+  Channel-7 data offset `0x13c` sits inside that window. No RV1106 reg
+  size is in-tree.
+- [Phase 8] `SARADC_TIMEOUT` is `msecs_to_jiffies(100)` at line 38.
+  Timeout-on-missing-channel behavior was not executed.
+- UNVERIFIED: RV1106 TRM chapter 20 was not opened. Stable mailing-list
+  archive search failed with HTTP 403. No claim that a missing channel
+  oopses or times out is used in the verdict.
 
 **YES**
 
- net/netfilter/nfnetlink_acct.c      | 2 +-
- net/netfilter/nfnetlink_cthelper.c  | 3 ++-
- net/netfilter/nfnetlink_cttimeout.c | 8 +++++---
- net/netfilter/nfnetlink_osf.c       | 2 +-
- 4 files changed, 9 insertions(+), 6 deletions(-)
+ drivers/iio/adc/rockchip_saradc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/net/netfilter/nfnetlink_acct.c b/net/netfilter/nfnetlink_acct.c
-index 8ff1e0ad5cb0d..1a366fbd81332 100644
---- a/net/netfilter/nfnetlink_acct.c
-+++ b/net/netfilter/nfnetlink_acct.c
-@@ -112,7 +112,7 @@ static int nfnl_acct_new(struct sk_buff *skb, const struct nfnl_info *info,
- 		size += sizeof(u64);
- 	}
+diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
+index 0f0bf2906af03..5c45fae118901 100644
+--- a/drivers/iio/adc/rockchip_saradc.c
++++ b/drivers/iio/adc/rockchip_saradc.c
+@@ -348,6 +348,19 @@ static const struct rockchip_saradc_data rk3588_saradc_data = {
+ 	.read = rockchip_saradc_read_v2,
+ };
  
--	nfacct = kzalloc(sizeof(struct nf_acct) + size, GFP_KERNEL);
-+	nfacct = kzalloc(sizeof(struct nf_acct) + size, GFP_KERNEL_ACCOUNT);
- 	if (nfacct == NULL)
- 		return -ENOMEM;
- 
-diff --git a/net/netfilter/nfnetlink_cthelper.c b/net/netfilter/nfnetlink_cthelper.c
-index 5b6a09f46903f..a09b2fdbf9b4e 100644
---- a/net/netfilter/nfnetlink_cthelper.c
-+++ b/net/netfilter/nfnetlink_cthelper.c
-@@ -335,7 +335,8 @@ static int nfnl_cthelper_update_policy_all(struct nlattr *tb[],
- 	struct nf_conntrack_expect_policy *policy;
- 	int i, ret = 0;
- 
--	new_policy = kmalloc_objs(*new_policy, helper->expect_class_max + 1);
-+	new_policy = kmalloc_objs(*new_policy, helper->expect_class_max + 1,
-+				  GFP_KERNEL_ACCOUNT);
- 	if (!new_policy)
- 		return -ENOMEM;
- 
-diff --git a/net/netfilter/nfnetlink_cttimeout.c b/net/netfilter/nfnetlink_cttimeout.c
-index e751f2b9c51d4..c667a29d92f1d 100644
---- a/net/netfilter/nfnetlink_cttimeout.c
-+++ b/net/netfilter/nfnetlink_cttimeout.c
-@@ -71,7 +71,8 @@ ctnl_timeout_parse_policy(void *timeout,
- 	struct nlattr **tb;
- 	int ret = 0;
- 
--	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1);
-+	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1,
-+			  GFP_KERNEL_ACCOUNT);
- 
- 	if (!tb)
- 		return -ENOMEM;
-@@ -150,14 +151,15 @@ static int cttimeout_new_timeout(struct sk_buff *skb,
- 		goto err_proto_put;
- 	}
- 
--	timeout = kzalloc_obj(*timeout);
-+	timeout = kzalloc_obj(*timeout, GFP_KERNEL_ACCOUNT);
- 	if (timeout == NULL) {
- 		ret = -ENOMEM;
- 		goto err_proto_put;
- 	}
- 
- 	timeout->timeout = kzalloc(sizeof(*timeout->timeout) +
--				   l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
-+				   l4proto->ctnl_timeout.obj_size,
-+				   GFP_KERNEL_ACCOUNT);
- 	if (!timeout->timeout) {
- 		ret = -ENOMEM;
- 		goto err;
-diff --git a/net/netfilter/nfnetlink_osf.c b/net/netfilter/nfnetlink_osf.c
-index 92002079f8eab..e4835b0f4bb1a 100644
---- a/net/netfilter/nfnetlink_osf.c
-+++ b/net/netfilter/nfnetlink_osf.c
-@@ -325,7 +325,7 @@ static int nfnl_osf_add_callback(struct sk_buff *skb,
- 	    !memchr(f->version, 0, MAXGENRELEN))
- 		return -EINVAL;
- 
--	kf = kmalloc_obj(struct nf_osf_finger);
-+	kf = kmalloc_obj(struct nf_osf_finger, GFP_KERNEL_ACCOUNT);
- 	if (!kf)
- 		return -ENOMEM;
- 
++static const struct iio_chan_spec rockchip_rv1106_saradc_iio_channels[] = {
++	SARADC_CHANNEL(0, "adc0", 10),
++	SARADC_CHANNEL(1, "adc1", 10),
++};
++
++static const struct rockchip_saradc_data rv1106_saradc_data = {
++	.channels = rockchip_rv1106_saradc_iio_channels,
++	.num_channels = ARRAY_SIZE(rockchip_rv1106_saradc_iio_channels),
++	.clk_rate = 1000000,
++	.start = rockchip_saradc_start_v2,
++	.read = rockchip_saradc_read_v2,
++};
++
+ static const struct of_device_id rockchip_saradc_match[] = {
+ 	{
+ 		.compatible = "rockchip,saradc",
+@@ -370,6 +383,9 @@ static const struct of_device_id rockchip_saradc_match[] = {
+ 	}, {
+ 		.compatible = "rockchip,rk3588-saradc",
+ 		.data = &rk3588_saradc_data,
++	}, {
++		.compatible = "rockchip,rv1106-saradc",
++		.data = &rv1106_saradc_data,
+ 	},
+ 	{ }
+ };
 -- 
 2.53.0
 
