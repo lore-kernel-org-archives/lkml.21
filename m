@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875322;
-	b=gQLHISCKjzT9jA2Q4K5qJSNasoDt4P2RV8YpLCjdRilLFFuealJBm2G3XuiqOdLLNFua
-	 WBS+WnyEBlM5l9rfmHFC3CENaodm9nHXGY4LsMxDYOnEjOFiApnJ1Se1GUQ8/ETR8N5R6
-	 fzLUAhxA3rk9ZHCcoBiHBDGMWAKPPzt7vmD4CuocmOkyEbbR+M0nOTJN4PpQV0TWq/9gm
-	 lu5AnCO/5c9MrlKadHdVZhZXa+TAtaf6wgZChCAplkD2Rkf7ZQynUrTJHiN/XSIaow6oD
-	 ejxFABdAUz+b/0Z4TJAYLte4z4YwMLx0E66DhfzSg6F0i61yeJaBlZpDK8C/DUiEIIQ==
+	t=1797875318;
+	b=Z10mt9IwvFiyJI/fy8b4FV+fE2fw2uJs2eujHktcd7P+Hbzp3q9OzmaS8ZdqLm49/7U0
+	 s7BtG12STc3fES6GOb4VqKEbPrq+0Xl/0nTJrVtmdPcTHdVwRQEnitztl6GCvYnehUKTY
+	 myaSmyK7Os2dOIJLC3338xcrtprnwa718Nz4xqHb8Os87H5sU2GB5kD0k52u4HVa4JJ9c
+	 OtsQ1H8+N0VoQ+1JkQpqzo6hJThlQt7gKJ1tDCPYzgL9gKJMHefMzCPPkUm37X3BEsxZ5
+	 CNdpWzd7RBo2LqVN2fXEa01BzG+Mx7s9rBNGNTmkMQxyeG4U6L4fr/eci02z2GJRf+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875318;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=o3G2FSMhn3GvZ85p94Tb3/U6BDIFKPvoUwguKbWz3rc=;
-	b=ZBpARMrJ+ObZNR1FJO2asIOiIKUKt6xDAliMSD6b14PyS/qZNP2m58GkJkhZgCuLMydZ
-	 PqNCauKMkIRC1UUClZyfKgQ7v1xQglw3JP593P0IbjV8McDY3cB8qQ5h+JnG8cnxIXpd4
-	 JZMTECZCBUa7iF3xvrM9o1k9pnysXIg2cDdZZvSPfy/32eyl9MlghHiyGtuC0Vdbd9KjC
-	 bajImPXjqN/dCwPwcsW73TD8Szk8F2RkH68FQXQNnfiS4XWL0lA+IhFdFk71NZYe8MBGb
-	 6hF2dtUK8o6nH4/GvkdleEqMwMmaEhW91Wf1q6ai4iNwT4JWekbtx2JUy0lz6fDW/lQ==
+	bh=O6Uw6nLgADUv/d8+t9UnAoj+AKFRzKpp8FYyzmsFbfg=;
+	b=TDisjYJaH4+Dl671EWM2DGpm+qE/aNO2PGbwjcio83/IFnb0jGKWs3iRVpcxLqVBf4yE
+	 ej8bl9OZcpbp0NQEf4Qo2KX6FYCFaq3c9zYZzGwNFtkgmE48PwJ85pb0ofBnon/dNJ3im
+	 SN23rq0MS+7qH+nioZSL7gZOOqI9RO7ymPcY3Qtxa7lOiby5GMzey2eB5NF9uKrNFKXOE
+	 nZM44JPntzUHsbuNzfGMVMefAuApnRjRGO8bsj4e5Um15edJtzo8klD1C3l+lIUx8pHVn
+	 87/f0CxDcUmUs0gJbCQE/mh/7bNFuSWzPiHR1NlYUko0oXF3tiAsmTZpN2fRwWK6Onw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYLqM0Kx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsnOIHgg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B416761A1ACC;
-	Mon, 21 Dec 2026 17:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5BB608D3D0;
+	Mon, 21 Dec 2026 17:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYLqM0Kx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264B41F000DA;
-	Mon, 21 Dec 2026 17:48:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsnOIHgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313F51F000DE;
+	Mon, 21 Dec 2026 17:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875322;
-	bh=o3G2FSMhn3GvZ85p94Tb3/U6BDIFKPvoUwguKbWz3rc=;
+	s=k20260515; t=1797875318;
+	bh=O6Uw6nLgADUv/d8+t9UnAoj+AKFRzKpp8FYyzmsFbfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DYLqM0Kx3Ahfme3924u7CaewgrDStHSd3ZXWc+SNJYCbmJ+EcAh0wGB3NTETtPYlf
-	 RAdOnk3h4o37XYfh1J5NBHBAkB/1EPHocYgGF/IVSjKYY8lVarwLLkE1qQ5IdvMdc9
-	 KB9ouGD9gjzr9oqUJOcdwQeljeOO4XJvnbcg+bakLUosE3qSB/JvU6Os2gsxAoDQF/
-	 YZKLid5gVxtiWg1FwAaLohWgixRwhNns+wSk+/NLns0T6fvMn+R4jx26qDxOvxNWTM
-	 c+Ak/sWCvGiK3YAi0Zfr4veeTpCGJaCMzB4OiQhSGFLfnsvb3Bhxw1IgBm6Ss2YwaP
-	 pQEdGNZZ3GOJA==
+	b=GsnOIHggjgPUcaZ/s/P66QqGrwkLZCSVoJP6t9LZznYXLHdnEspA9xGwhHcvD9+xY
+	 Uml3QoahEV3oaVZ9HHoNAIBMDD6q+lgqCjubo+YBuAhvpIxfpB7yW+9EKpAwpKh5uJ
+	 v3J93zTue9z804dUoL6z7pXyI7fxVKcaM/ls0e42y3VHfGPjHxjYALLpEDBLgeN/lu
+	 HfmqE8oWADATim8i2krRbZ7ZYnW9DQO+p3bHedol9LOkhXAP5mEb9+PUx4DZzlztO8
+	 GUdVTMXKt6h1AUyrZDNGnMW3qz1GKLo7PQdF3CWIuRNrNmwNbgEHa5G1/x3blL9Buc
+	 kBM9mEKJf4YBg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	shuah@kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/cgroup: don't crash on a truncated mount entry in cg_find_root()
-Date: Mon, 21 Dec 2026 12:07:51 -0500
-Message-ID: <20261221171316.1184659-1156-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5677-spi: Free the DSP context on component remove
+Date: Mon, 21 Dec 2026 12:07:49 -0500
+Message-ID: <20261221171316.1184659-1154-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,300 +73,361 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaojie Sun <sunshaojie@kylinos.cn>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 94e32742e8199f650e9456c4a92dfe5cefb59ba5 ]
+[ Upstream commit 57d1e55c7b5a66a8642e3c944d46e3d3bafb28c8 ]
 
-cg_find_root() parses /proc/self/mounts with strtok() and assumes that
-every field group it walks over is a complete "device mountpoint type
-options freq passno" tuple.  That only holds while the buffer is big
-enough for the whole file: if the buffer is too small, the last tuple is
-cut short, strtok() returns NULL for the missing fields, and the
-strcmp(type, ...) and strstr(options, ...) calls that follow dereference
-it.
+component->dev is the underlying SPI bus device, whose devres lifetime
+follows the physical devices probe/remove rather than the ASoC cards
+bind/unbind. The rt5677_dsp context allocated in the component probe with
+devm_kzalloc(component->dev, ...) therefore leaks on every card
+bind/unbind cycle, and the delayed work initialised there is never
+cancelled on unbind.
 
-The current buffer is 10 * BUF_SIZE, so reaching this needs a mount table
-over 40K, but the crash is easy to hit in a sandbox: with BUF_SIZE
-overridden to 6, which leaves a 60-byte buffer, cg_find_unified_root()
-segfaults instead of failing.
+Allocate the context with kzalloc() and add a component .remove callback
+that cancels the copy work, destroys the mutex and frees the context.
 
-Stop parsing as soon as a field is missing.  Nothing follows a truncated
-entry, so there is nothing to parse after it either.
+The exported rt5677_spi_hotword_detected(), called from the rt5677 codec
+interrupt path, fetches the context via dev_get_drvdata(&g_spi->dev) and
+dereferences it. Freeing the context on remove would let that callback
+run concurrently and touch freed memory. Add a dsp_lock that serializes
+the fetch/use in rt5677_spi_hotword_detected() against clearing the
+drvdata in the remove callback, so once remove has cleared the pointer
+the callback either observes NULL and bails out or has already finished.
 
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-19-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `94e32742e8199` to the checked-out v7.3.6 tree.** Its cgroup
-selftests contain the unchecked mount parser. The patch applies cleanly
-and prevents a userspace test process from segfaulting during root
-discovery. I tested the guard with v7.3.6’s own `read_text()`
-implementation, including valid cgroup v1 and v2 entries and reads that
-ended partway through an entry. [Local parser](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) · [Original su
-bmission](https://lore.kernel.org/all/20260921131556.444661-3-
-sunshaojie@kylinos.cn/)
+Backport `57d1e55c7b5a` to the checked-out **v7.3.6** tree. Each
+successful RT5677 component probe allocates a DSP context that survives
+card unbind until the SPI driver detaches. The patch frees that context
+at the matching component removal and closes the hotword callback’s
+opportunity to queue work during teardown. It applies unchanged and
+builds. The main limitation is that neither the author nor this review
+verified it on RT5677 hardware.
 
-### Phase 1 — Commit message
+### Phase 1. Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `selftests/cgroup`. The action is “don't
-crash” when `cg_find_root()` encounters a truncated mount entry. |
-| 1.2 Tags | `Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>` and
-`Signed-off-by: Tejun Heo <tj@kernel.org>`. These are the only trailers.
+| 1.1 Subject | Subsystem `ASoC: codecs: rt5677-spi`. Action `Free`. The
+stated intent is to release the DSP context when ASoC removes the
+component. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`,
+`Signed-off-by: Mark Brown <broonie@kernel.org>`, and one `Link:` to the
+[v2 submission](https://patch.msgid.link/20260923061305.4041197-19-
+chancel.liu@oss.nxp.com). These are the complete trailers. |
+| 1.3 Body | The author identifies two different lifetimes. Card bind
+allocates the context, but SPI device teardown releases its devres. Card
+unbind also lacks a driver callback that drains the context’s delayed
+work. The body gives no affected version, crash trace, or RT5677 field
+report. |
+| 1.4 Hidden fix | This is an explicit resource-leak fix. The
+synchronization also addresses a hazard that freeing the context would
+otherwise introduce. The message does not establish an existing crash on
+ordinary card unbind. |
+
+### Phase 2. Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/rt5677-spi.c`, with **19
+additions and 2 deletions**. Two functions change, one remove function
+is added, and the component driver gains its `.remove` entry. |
+| 2.2 Hunk behavior | **1.** Adds a dedicated `dsp_lock`. **2.** Probe
+switches from SPI-device-managed allocation to `kzalloc_obj()`,
+preserving zero initialization and `-ENOMEM`. **3.** The new remove
+callback clears drvdata under `dsp_lock`, releases that lock,
+synchronously cancels work, destroys `dma_lock`, and frees the context.
+**4.** The hotword callback holds `dsp_lock` from before its drvdata
+lookup through its final work enqueue. |
+| 2.3 Mechanism | The allocation now has a matching release. If a
+hotword callback obtained the old context, its enqueue finishes before
+remove can clear the pointer. If remove clears it first, the callback
+takes the existing NULL return. This makes synchronous cancellation
+effective against both previously queued work and the worker’s own
+requeue. |
+| 2.4 Quality | The lock covers the enqueue itself. Protecting only the
+pointer lookup would leave a gap. Remove waits for work **after
+releasing** `dsp_lock` and without holding the worker’s `dma_lock`. The
+codec invokes the callback from sleepable contexts. I found no new
+reverse lock acquisition in the changed paths. |
+
+### Phase 3. Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `a0e0d135427c`, “ASoC: rt5677: Add a PCM device for
+streaming hotword via SPI,” introduced the managed allocation, work
+initialization, and hotword enqueue in 2019. It is an ancestor of local
+`HEAD`, absent from `v5.4`, and present by `v5.5-rc1`. |
+| 3.2 Fixes trailer | None to follow. Blame and the introducing diff
+independently identify the origin. |
+| 3.3 File history | `f8a60435703b` added the allocation-failure check.
+`9558ad215509` made component registration managed. `be03bd5c4c34`
+converted existing mutex operations to guards. The local file retains
+the original allocation lifetime through all three changes. |
+| 3.4 Author | Chancel Liu has prior codec work in this checkout,
+including `3ca507bf9961` on WM8962. The submission history shows related
+lifetime fixes for several codecs. Mark Brown, the committer and second
+signatory, is a listed ASoC maintainer. |
+| 3.5 Prerequisites | The allocation helper, mutex guards, workqueue
+API, and component remove hook all exist locally. No companion patch is
+needed to apply or compile this change. |
+
+### Phase 4. Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **v2 18/21** by patch
+ID. The archived v1 cleared drvdata and freed the context without
+serializing the hotword callback. The v2 cover credits Sashiko with
+identifying that risk. The committed patch matches v2, the latest
+revision found. No outstanding objection to 18/21 appeared in the
+retrieved thread. [v1 patch](https://lore.kernel.org/linux-
+sound/20260921104640.1941554-19-chancel.liu@oss.nxp.com/) · [v2 cover
+and changelog](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.2 Review | Original recipients included ASoC maintainers Mark Brown
+and Liam Girdwood, Realtek’s Oder Chiou, and the `linux-sound` and
+`linux-kernel` lists. Brown acknowledged applying the series upstream.
+The RT5677 patch carries no individual `Reviewed-by` or `Tested-by`
+endorsement. [Maintainer reply](https://lore.kernel.org/linux-
+sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.3 Bug report | The author explicitly says the series came from code
+inspection after confirming the lifetime pattern on **WM8962**. The
+author lacked hardware to test the individual fixes. I found no
+RT5677-specific reproduction, affected-user count, or measured memory
+growth. [Author’s testing statement](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The 21 patches address separate codec resources. Patch 21
+handles the similar RT5514 SPI context. Patch 18 changes only RT5677 and
+builds independently. [Series index](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.5 Stable discussion | Stable-archive searches using the subject and
+the probe/hotword terms returned no matches. I found no stable-specific
+nomination or technical objection in the retrieved material. |
+
+### Phase 5. Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Modified `rt5677_spi_pcm_probe()` and
+`rt5677_spi_hotword_detected()`. Added `rt5677_spi_pcm_remove()`. |
+| 5.2 Callers | ASoC dispatches the component `.probe` and `.remove`
+during card setup and cleanup. The direct caller of the exported hotword
+function is `rt5677_check_hotword()`, reached from `rt5677_irq()`. That
+handler runs as a threaded IRQ and is also called by resume work. |
+| 5.3 Callees | Probe initializes the context, mutex, and delayed work
+before storing drvdata. The hotword callback reads the same SPI drvdata,
+sets `new_hotword` under `dma_lock`, then queues the work. Remove clears
+that pointer and drains the work before freeing its containing object. |
+| 5.4 Reachability | The Broadwell RT5677 machine driver registers a
+card with a wake-on-voice link to the SPI component. Machine-driver
+unbind can unregister that card while the SPI device stays bound. ASoC
+calls `snd_card_disconnect_sync()` before component removal, waiting for
+open ALSA files to close. Its generic delayed-work flush handles
+`rtd->delayed_work`, a different object from the driver’s `copy_work`. |
+| 5.5 Similar patterns | Local RT5514 SPI code also allocates a DSP
+context with `devm_kzalloc(component->dev, ...)` and initializes private
+delayed work. Its separate series patch corroborates the pattern. |
+
+### Phase 6. Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned **`v7.3.6`**, at
+`1a0388846138`. Its driver still allocates at component probe and has no
+component `.remove`. [Local probe and callback table](/home/sasha/linux-
+cve/sound/soc/codecs/rt5677-spi.c:379) |
+| 6.2 Backport difficulty | **Clean apply.** The local driver blob
+matches the upstream preimage `ebc527115ea5`. `git apply --check`
+passed. Applying the patch to an isolated copy produced the expected
+`0b2166082437` postimage, and Kbuild compiled `rt5677-spi.o` with
+`CONFIG_SND_SOC_RT5677_SPI=y`. |
+| 6.3 Equivalent fixes | No equivalent component cleanup was present.
+PCM `.close` already cancels work for a closing stream, but it cannot
+release a context allocated at card bind, including a bind where no
+stream ever opens. [Local PCM close](/home/sasha/linux-
+cve/sound/soc/codecs/rt5677-spi.c:112) |
+
+### Phase 7. Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its runtime scope is
+the Realtek RT5677 SPI audio component. |
+| 7.2 Activity | The latest 20 local `sound/soc/codecs` commits include
+power-down, unbind, clock, and control fixes. Blame establishes that
+this particular allocation predates that recent activity. |
+
+### Phase 8. Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Hardware- and configuration-specific. The local
+Broadwell RT5677 machine configuration selects `SND_SOC_RT5677_SPI` and
+uses the affected component. |
+| 8.2 Trigger | A successful component probe followed by card unbind
+while the SPI driver remains attached leaves one context retained.
+Rebinding repeats the allocation. Ordinary PCM open/close does not drive
+that cycle. The verified manual driver bind/unbind interfaces have mode
+`0200`. No unprivileged rebind path or field frequency was established.
 |
-| 1.3 Body | The author reports that `cg_find_unified_root()` segfaulted
-with `BUF_SIZE=6`, which leaves a 60-byte buffer. The parser assumes
-each entry supplies the pointers it passes to `strcmp()` and `strstr()`.
-The message identifies no affected release. |
-| 1.4 Hidden fix | The fix is explicit. The subject names the crash, and
-the body identifies both the missing fields and the operations that
-consume them. |
+| 8.3 Severity | **MEDIUM.** Retained kernel memory grows with
+successful bind/unbind cycles, and component teardown lacks a guarantee
+that private work has drained. The evidence does not establish an RT5677
+panic, OOM, or security incident. |
+| 8.4 Balance | **Moderate benefit, low regression risk.** The fix
+reclaims a repeatable leak and establishes a teardown guarantee for the
+affected hardware. The added lock is private to the driver and covers
+the hotword path and pointer withdrawal. Hardware timing remains the
+principal validation gap. |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/cgroup/lib/cgroup_util.c`. One hunk in
-`cg_find_root()`, 10 insertions and 0 deletions. Two added lines
-implement the guard. |
-| 2.2 Flow | Previously, after extracting tokens, the loop immediately
-compared `type`. It now breaks if `mount`, `type`, or `options` is
-missing and reaches the existing `return -1`. Earlier matching entries
-still return success. |
-| 2.3 Mechanism | A missing `type` reaches `strcmp()`. Missing `options`
-can reach `strstr()` during v1 controller matching or the v2
-`nsdelegate` check. The guard precedes both uses. |
-| 2.4 Quality | The fix is narrowly correct. It checks the pointers the
-parser consumes. A nonempty but shortened options token can still be
-accepted, as can an entry missing only the unused numeric fields. I
-verified both limits. |
-
-### Phase 3 — Git history
+### Phase 9. Synthesis
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `84092dbcf9017` introduced the unchecked token parsing in
-the v4.18 development cycle. The original comparison was conditional on
-the device name. `b59b1baab789e` later removed that condition.
-`4793cb599b1bd` added the options lookup, and `38e1dd578142b` introduced
-the shared controller-aware helper present here. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame, the
-introducing diff, and ancestry checks independently establish the
-history. |
-| 3.3 File history | The local history includes the move into `lib/`,
-the controller helper, and the `PAGE_SIZE` to `BUF_SIZE` rename.
-Upstream, the candidate immediately follows `47f4cdbc14247`, which
-changed `read_text()` to perform multiple reads. |
-| 3.4 Author | Shaojie Sun is a prior contributor to the cgroup
-selftests. The local history includes three earlier changes by Sun
-involving cgroup core, cpuset, and CPU tests. Tejun Heo is a listed
-cgroup maintainer and the candidate’s committer. |
-| 3.5 Prerequisites | `47f4cdbc14247` is absent from local `HEAD`. It
-changes a separate function. Clean application and tests with the local
-single-read implementation establish that the guard works independently.
-|
-
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
-revision, v1. The four-message thread contains the cover letter, both
-patches, and Tejun Heo’s reply accepting the series upstream. It
-contains no objection, requested revision, or stable nomination.
-[Maintainer reply](https://lore.kernel.org/all/150a0e69f95d9271881d840ad
-309f944@kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed inclusion of cgroup maintainers
-Tejun Heo, Johannes Weiner, and Michal Koutný, selftest maintainer Shuah
-Khan, and the cgroups, linux-kselftest, and linux-kernel lists. The
-record establishes inclusion and Tejun’s reply. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/21/1810) |
-| 4.3 Bug report | There is no separate reporter or bug link. The cover
-letter records the author’s before-and-after result with the reduced
-buffer: the old helper segfaulted and the patched helper returned `-1`.
-The number of affected users is unknown. [Author’s test
-results](https://lists.openwall.net/linux-kernel/2026/09/21/1837) |
-| 4.4 Series | This is patch 2/2. Patch 1 addresses false skips when a
-single read ends before the cgroup mount. Patch 2 addresses a missing
-field in the bytes actually returned. The report that `test_kill`
-started running again belongs to the series and is not evidence for that
-outcome from patch 2 alone. [Patch 1](https://lists.openwall.net/linux-
-kernel/2026/09/21/1749) |
-| 4.5 Stable history | Targeted stable-archive searches for the subject,
-function, and truncation wording returned no matches. A release-subject
-control query succeeded on the same archive. I found no stable-specific
-rationale in either direction. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `cg_find_root()` is the only changed function.
-|
-| 5.2 Callers | Its two direct callers are `cg_find_unified_root()` and
-`cg_find_controller_root()`. Ten cgroup test programs use the unified
-wrapper. KVM’s `access_tracking_perf_test` uses the controller wrapper
-to find the memory controller when its `lru_gen` path is active. |
-| 5.3 Callees | `read_text()` opens and reads `/proc/self/mounts`. The
-parser tokenizes it, compares the type and options, optionally checks
-`cgroup.controllers`, and copies a matching mountpoint into `root`.
-[Helper implementation](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) |
-| 5.4 Reachability | `test_kill` calls the unified wrapper from `main()`
-before setting its test plan. A lookup failure reaches
-`ksft_exit_skip()`. `test_core` instead attempts its named-v1 fallback.
-The guard lets each caller handle lookup failure as designed.
-[test_kill](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/test_kill.c:330) ·
-[test_core](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/test_core.c:922) |
-| 5.5 Similar code | The nearby `proc_mount_contains()` searches a
-terminated buffer directly. `cg_read_lc()` checks each token in its loop
-condition. Neither repeats the unchecked mount-tuple pattern. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Its parser passes `type` directly to `strcmp()` after
-tokenization. [Unchecked comparison](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:282) |
-| 6.2 Application | `git apply --check --verbose` succeeded at line 279
-with a 23-line offset. The exact patch then applied to a temporary copy
-of the local source and compiled without adjustment. |
-| 6.3 Equivalent fixes | Inspection of `HEAD` and path-limited history
-found no equivalent guard. The local reader makes one `read()` of at
-most `max_len - 1` bytes and NUL-terminates the result. [Local
-reader](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:25) |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL to kernel runtime.** The changed code
-is a userspace selftest library shared by cgroup and KVM tests. Its
-failure affects test execution. |
-| 7.2 Activity | The latest 20 path-limited commits show active
-maintenance, including cpuset, zswap, and cgroup test-harness fixes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users running the affected selftests, including
-stable-kernel test infrastructure. |
-| 8.2 Trigger | Root discovery must reach a final entry missing a
-required token before finding a match. A large mount table alone is
-insufficient. On this host, the default-size single read ended on a
-complete entry. The lookup itself ran as UID 1000. Field frequency with
-default builds is unverified. |
-| 8.3 Severity | **MEDIUM.** The documented failure is `SIGSEGV` in a
-test executable during setup. It aborts that executable’s test run. The
-traced path provides no evidence of a kernel oops or data loss. |
-| 8.4 Trade-off | The benefit is a reliable lookup result on a
-demonstrated crash path used by multiple tests. Regression risk is low:
-one local guard, an existing failure return, and successful checks of
-both valid and incomplete input. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the faulty code exists locally, the author
-demonstrated the crash, the exact patch applies, and local tests
-verified the guard without patch 1. **Limiting factors:** impact is
-confined to selftests, default-build incidence is unknown, and a mount
-beyond the read boundary can still be missed. |
-| 9.2 Stable criteria | **1 PASS** — code inspection, author testing,
-and local regression checks. **2 PASS** — demonstrated userspace crash.
-**3 PASS** — aborting an entire test executable during setup is a
-material failure under the local stable rules. **4 PASS** — one
-function, +10/−0. **5 PASS** — no feature or API addition. **6 PASS** —
-clean application and compilation against v7.3.6. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. This is a directly tested bug
-fix. |
-| 9.4 Decision basis | The verified standalone fix prevents a selftest
-crash at low regression risk. Its value does not depend on crediting it
-with patch 1’s improvement in mount discovery. |
+| 9.1 Evidence | **For backport:** confirmed local lifetime mismatch, a
+self-requeueing worker, correct ordering against its external producer,
+exact source match, successful build, and a passing callback smoke test.
+**Against:** narrow hardware population and a trigger tied to card
+lifecycle. **Unresolved:** physical RT5677 behavior, field frequency,
+and a concurrent in-kernel stress test. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS** at source,
+build, and mocked callback level. Hardware validation remains open. **2.
+Real bug — PASS** because each completed cycle retains a context. **3.
+Important issue — PASS** for the repeatable kernel-resource leak and
+missing work teardown. **4. Small and contained — PASS**, one driver,
++19/−2. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
+exact preimage and successful compilation. |
+| 9.3 Exceptions | None needed. This is an ordinary driver resource-
+lifetime fix. |
+| 9.4 Decision | The verified leak and teardown ordering justify taking
+the upstream patch unchanged for this checkout. |
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, release, Makefile, and
-  `HEAD`. The matching project directory had no memory index. A path-
-  limited `origin/master` search located the exact commit, and `git
-  show` confirmed its subject, body, author, committer, and trailers.
-- **Phase 2.** Compared the supplied blob IDs, upstream diff,
-  `--numstat`, and local function body. Confirmed the single hunk, its
-  two executable lines, and the existing failure return.
-- **Phase 3.** Used line-limited `git blame`, path-limited file and
-  author histories, `git show`, `MAINTAINERS`, and `git merge-base --is-
-  ancestor`. Verified the original parser is absent from v4.17, present
-  in v4.18-rc1 and local `HEAD`, and that the companion reader change is
-  absent locally.
-- **Phase 4.** The initial `b4` lookup returned HTTP 503. A retry
-  matched by patch ID. Read the mailbox saved by `b4 dig -m`, checked
-  revisions with `-a` and recipients with `-w`, and cross-checked the
-  archived submission and cover letter. Direct web access to lore
-  failed. The archive’s mailbox search subsequently returned no matching
-  stable discussion and answered the control query.
-- **Phase 5.** No semcode tool was available. `git grep`, the cgroup
-  selftests Makefile, and inspection of the wrapper, caller, and sibling
-  function bodies confirmed the call paths and failure handling.
-- **Phase 6.** Verified the tracked source matched `HEAD` and ran the
-  clean-apply check. Built the patched local helper in a temporary
-  directory at both buffer sizes. An intermediate probe build lacked a
-  header for `useconds_t`; adding `<unistd.h>` to the temporary probe
-  resolved it. The checkout remained unchanged.
-- **Phase 7.** Checked subsystem ownership in `MAINTAINERS`, library
-  linkage in the selftests build files, and the latest 20 commits under
-  `tools/testing/selftests/cgroup`.
-- **Phase 8.** Ran the patched lookup unprivileged against live
-  `/proc/self/mounts`. The default build found `/sys/fs/cgroup`; the
-  reduced-buffer build returned `-1`. Thirteen fixture checks passed
-  across missing fields, valid v1/v2 matches, earlier matches, both read
-  boundaries, and the limits of the guard. The unpatched crash is
-  author-verified. Its frequency on default deployments remains
-  unverified.
-- **Phase 9.** Checked the local stable rules against the diff, clean
-  application, verified call paths, and test results. The verdict uses
-  only the checked-out v7.3.6 tree.
+- **Phase 1.** Read the full upstream commit with `git log` and `git
+  show`, checking its subject, body, author, committer, and all
+  trailers.
+- **Phase 2.** Inspected `git show --numstat --patch` and the complete
+  local probe, PCM close, worker, and hotword functions. Checked the
+  self-requeue contract against [workqueue
+  cancellation](/home/sasha/linux-cve/kernel/workqueue.c:4586).
+- **Phase 3.** Ran range-limited `git blame`, read the introducing diff,
+  and checked ancestry with `git merge-base --is-ancestor`. Examined
+  path-limited file, author, and function history and the [ASoC
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25662).
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Read the v1 and v2
+  archive mailboxes, including the 28-message v2 thread. Some web
+  requests returned access errors and some `b4` searches returned HTTP
+  503. Direct mailbox downloads recovered both revisions. The successful
+  public-inbox subject search returned v1 and v2, and both targeted
+  stable searches returned “No results found.” The older WM8962 report
+  could not be fetched separately, so its testing evidence is attributed
+  to the v2 author.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace [IRQ and resume
+  handling](/home/sasha/linux-cve/sound/soc/codecs/rt5677.c:5297), [card
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944), [ALSA file
+  draining](/home/sasha/linux-cve/sound/core/init.c:590), [drvdata
+  accessors](/home/sasha/linux-cve/include/sound/soc-component.h:362),
+  and the [RT5514 sibling](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5514-spi.c:255).
+- **Phase 6.** Confirmed the tag and Makefile version, compared blob
+  IDs, checked patch applicability, and searched local history for an
+  equivalent fix. Initial isolated-build attempts lacked host-tool and
+  scheduler inputs. After restoring those inputs from `HEAD`, Kbuild
+  succeeded and `nm` confirmed the new remove function in the object.
+  The working driver file stayed unchanged.
+- **Phase 7.** Read the latest 20 path-limited codec commits, the [codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1898),
+  and the [Broadwell machine-driver selection](/home/sasha/linux-
+  cve/sound/soc/intel/boards/Kconfig:81).
+- **Phase 8.** Cross-checked [SPI component
+  registration](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5677-spi.c:597), the [machine driver’s DSP
+  link](/home/sasha/linux-cve/sound/soc/intel/boards/bdw-rt5677.c:315),
+  [driver unbind permissions](/home/sasha/linux-
+  cve/drivers/base/bus.c:235), and [device-resource
+  release](/home/sasha/linux-cve/drivers/base/dd.c:594). No RT5677
+  device was available locally.
+- **Phase 9.** Read the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7). A host test
+  executed the three patched callback bodies with mocked allocation,
+  locking, drvdata, and workqueue services. It passed allocation failure
+  and 64 bind/remove cycles, including 32 bound hotword notifications,
+  64 post-remove notifications, and zero live contexts at completion.
+  This was a sequential lifecycle test. Hardware IRQ timing and
+  concurrent kernel execution remain unverified.
 
 **YES**
 
- tools/testing/selftests/cgroup/lib/cgroup_util.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ sound/soc/codecs/rt5677-spi.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/lib/cgroup_util.c b/tools/testing/selftests/cgroup/lib/cgroup_util.c
-index 65cd85c467bb5..cd73471e13d78 100644
---- a/tools/testing/selftests/cgroup/lib/cgroup_util.c
-+++ b/tools/testing/selftests/cgroup/lib/cgroup_util.c
-@@ -302,6 +302,16 @@ static int cg_find_root(char *root, size_t len, const char *controller,
- 		options = strtok(NULL, delim);
- 		strtok(NULL, delim);
- 		strtok(NULL, delim);
+diff --git a/sound/soc/codecs/rt5677-spi.c b/sound/soc/codecs/rt5677-spi.c
+index ebc527115ea50..0b2166082437d 100644
+--- a/sound/soc/codecs/rt5677-spi.c
++++ b/sound/soc/codecs/rt5677-spi.c
+@@ -58,6 +58,8 @@
+ 
+ static struct spi_device *g_spi;
+ static DEFINE_MUTEX(spi_mutex);
++/* Serializes access to the DSP context against the exported hotword callback */
++static DEFINE_MUTEX(dsp_lock);
+ 
+ struct rt5677_dsp {
+ 	struct device *dev;
+@@ -380,8 +382,7 @@ static int rt5677_spi_pcm_probe(struct snd_soc_component *component)
+ {
+ 	struct rt5677_dsp *rt5677_dsp;
+ 
+-	rt5677_dsp = devm_kzalloc(component->dev, sizeof(*rt5677_dsp),
+-			GFP_KERNEL);
++	rt5677_dsp = kzalloc_obj(*rt5677_dsp);
+ 	if (!rt5677_dsp)
+ 		return -ENOMEM;
+ 	rt5677_dsp->dev = &g_spi->dev;
+@@ -392,9 +393,23 @@ static int rt5677_spi_pcm_probe(struct snd_soc_component *component)
+ 	return 0;
+ }
+ 
++static void rt5677_spi_pcm_remove(struct snd_soc_component *component)
++{
++	struct rt5677_dsp *rt5677_dsp =
++			snd_soc_component_get_drvdata(component);
 +
-+		/*
-+		 * A mount entry is "device mountpoint type options freq
-+		 * passno".  A field can only be missing if the last entry was
-+		 * cut short by the buffer being too small for the file, and
-+		 * there is no complete entry left to look at.
-+		 */
-+		if (!mount || !type || !options)
-+			break;
++	scoped_guard(mutex, &dsp_lock)
++		snd_soc_component_set_drvdata(component, NULL);
 +
- 		if (strcmp(type, "cgroup") == 0) {
- 			if (!controller || !strstr(options, controller))
- 				continue;
++	cancel_delayed_work_sync(&rt5677_dsp->copy_work);
++	mutex_destroy(&rt5677_dsp->dma_lock);
++	kfree(rt5677_dsp);
++}
++
+ static const struct snd_soc_component_driver rt5677_spi_dai_component = {
+ 	.name			= DRV_NAME,
+ 	.probe			= rt5677_spi_pcm_probe,
++	.remove			= rt5677_spi_pcm_remove,
+ 	.open			= rt5677_spi_pcm_open,
+ 	.close			= rt5677_spi_pcm_close,
+ 	.hw_params		= rt5677_spi_hw_params,
+@@ -579,6 +594,8 @@ void rt5677_spi_hotword_detected(void)
+ 	if (!g_spi)
+ 		return;
+ 
++	guard(mutex)(&dsp_lock);
++
+ 	rt5677_dsp = dev_get_drvdata(&g_spi->dev);
+ 	if (!rt5677_dsp) {
+ 		dev_err(&g_spi->dev, "Can't get rt5677_dsp\n");
 -- 
 2.53.0
 
