@@ -1,69 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845726;
-	b=Awit/Uu4HKE68rk0VoJ9R5quup0ELyU8bpNy3IMQAGeWlKmEt1lvsfvHj4SQtz/IXnkQ
-	 fgOxYjIQLWBL0l8ZOImLRcknPg9hxZ5dUuUS/UGN5oh4chzOleW4gBpBG9x2IGsepUc6a
-	 6yc5f4duH8OMDXJ97C5LGvtyz9kaTde3xv1xZMcDT1MACN/uhusuTXgd4ct4lJgTtQt1e
-	 b0ZrfjkSiR6FdLHBSE/DJf5mHHWjb+Q5uQA2QS64NEFQxnZHzBtHgNpsUyf5e+hJRl298
-	 hTrfiEMjBh30G7C607HSB5FP+7LgmALjDp6tETImnBWx/cxJNohpApmOMYC6y4Tb50Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845726;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=pkUdCFb2Wzj9ApXSNYxQZmVO+iXh4V4cLa7Lp3goeIY=;
-	b=oBezIugSjjBbXFtg2lonlE4hT8HzTRKHFf/pT+V9v1KeS0PksPOaiqICmO09mLWS7kQS
-	 LzVJ3wDAiK91HMmZd8yX7R5ASSey5+e/bpN/Y2NQWkCDgbx6+efDRS0lNSuwtSE2Q+yQz
-	 W2nLznqaMTppcvnpH9AUpcJJUFFdQFVOmqO1h1xh4b7gaJRMtNlp8xquPEHbtxK1XYI/d
-	 xu0uzB7qHtY1bXYdzgewmvnNVp1TG8dueCzcjM835REnuxbow1Y+YvQb//dkz/MJnOAIP
-	 WTStjqo23GiJGPbXQRWXAjY3p9YOA10v7mZIyp27nfYaMhc2y/t8Y0MKpjk+KwrwCXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=LcwTMXVq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797845734;
+	b=rysTjmAX6USzDWGBakJMiXiuEmX1P8qpad4CWJkFqaKoBEMkEcQCPckdHaveJL3uLnkZ
+	 VI1ZAIdul6ihHcryMxVvZSfco4d+FAwehx6i05pKEeKRjNr3TyadhxF2qkWa0KZzLsmrE
+	 XJvWMeILAG0278H1DiKd5z5pT7AuO/SsaR3+qAjDsjyoOLg982ncPIQb7S1G69utEIc94
+	 eORXQByuA9vgxeLTShBJuyZGiGezD4xAOBDmMFYo2Ds9niquS/F4O5rLywdr8N+/LucAX
+	 +v8L3RU1M0iHsvYy7x+j/OVQSLzSDwqUXtY8ZFnNNkrcfZWIskHpf6f76sfd14XGn2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845734;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RvwY819Cwj3m+rfHI24hogzywyohuLLoE4K1m2icghI=;
+	b=cXpH6BTK0MwzqARcXr7emEgrtL3KJlml5zniRJO/wuR9dd94wb7qHY60T9rgshtW3kDO
+	 cei1ICA+e5Aojg5nM5zLgisK6Ymmo2D7PFnsaANVbh4uMhohMhBYy7nINpM2cW5MZ4vZx
+	 mkh+v14Y4qultvoN/gFiyId4oz5owOTJk7pycnJ3jnVeN4CYfxrxfM4FP5jXrsfz+P5I1
+	 UI8DJ5yAjDBdc8iYiSzr+uLcFWXWkXbMEnnA31sk+nc59N/OcAdmkUtUQaoW0tavARjuT
+	 01qS2InupzJOi4+6GxJIQKF9BwV/p8NTDIb6hcXX05A9QEi7YQFIAI3NMcbqd+9CL4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLUndYoG;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95CD606A31A;
-	Mon, 21 Dec 2026 09:35:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C95CD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D70D606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:35:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D70D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=LcwTMXVq
-ARC-Seal: i=1; a=rsa-sha256; t=1797845385; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bBPLQzRruZpOb8OjdmvboEzZrDaAPzQqdbgRo6h6SSxdSdJ6+hqNQMsqdW67G9l2yGRR+U7Poqtw7MkbbpsbvVle+0eyIBKH1r8MEx6SlPcbYC23WPM6Ay12b7JZsAy3RT+hxktVt14v+KEecSt4NHfwUatzyN9c/S+iTcoCAhk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797845385; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=pkUdCFb2Wzj9ApXSNYxQZmVO+iXh4V4cLa7Lp3goeIY=; 
-	b=Nvd4I1lAXf5KZRhDctnK9VfThGGSZrsxYyfzvJJNrLit9vqIepAx6gHLtBX5szxNmA96c6c+aR7bGjso8Ox/+PgaUk0ck4/353nCa5XwA27M35KFR08j+wJjPfhy2pCLORLJB9QaUbLh7QJcaxTPhJeEo3eSC3CvDxnuY0uOddk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=LcwTMXVqqlte11lvo5NYNvaIOyWAMaizS88aFLY3Ycmo+nzNnukwk5/fdtVnY7idgpEWnof0tRmT2DiaqTDOclYUAUAStX6a+I9X0DB4Xsu87LnRwoyWdhAR5U/V0JgMdrVqvlga1KbRiJGNE2ujNdZwXllXaqlvtLVDply1sCI=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=pkUdCFb2Wzj9ApXSNYxQZmVO+iXh4V4cLa7Lp3goeIY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797845384147740.9468234851181;
-	Mon, 21 Dec 2026 01:29:44 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLUndYoG
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso2509700e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:35:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797845732; x=1798450532; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RvwY819Cwj3m+rfHI24hogzywyohuLLoE4K1m2icghI=;
+        b=YLUndYoGaTbS57bJ+TGBhiCg+gtvhAKOVHiZWS4It3Q8ISFSKW7t4MszX5az5B7joF
+         6Ho77lRW3S3dEHxYuAblahRm9+0WcYSneJOl9X69iCl5GkDYGE6kSV25iK6X5uvO8Rol
+         iE5XSn/bmq4kUIsqdyNEcWVcKHVkGDbNe+lAcoDAlQ88GcyZpwY76ldC/bxh3imp/H0G
+         QYW4qkk+zkKgUbuk3N5pc1oBlVosJ1QRJYWm9V0cqHucvCx0VisXTb+RTH2P536SZiR4
+         vUFP09VWQJfaiG3ZqoKXnCnbmrpvjM+DgLIVD60U/1HHGomHwM1em5baGyfvGdxv03Xk
+         XH/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797845732; x=1798450532;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RvwY819Cwj3m+rfHI24hogzywyohuLLoE4K1m2icghI=;
+        b=ryQZKlUL1nyPS78a7Jg3M7qL287Qh/x5iPLXGFOoRzOcTnNDqec5thoJyMTn0aKGKs
+         vH7Aum6ecvMFLfXL1REza7niUo8tZUTTrrYp7ElMCB1mU8qakYtXkhob8MFFUYPvkEmx
+         dTLuepxF4IJj9w1sk0Nw0XHVOphv4nQ0PLEeInSzb0pUif3F6cuxj/LEvDcmVBxwB8hg
+         ld7rvc6Bvh8eNW/IQGq1egjTv7OynWBBMyGNki4HYSechHZewniLhrINhSMqKLveEwwa
+         sKdnWZaIx6W+xb4BHf5X3OfDI41lfWB2ciM54ZonNYYNMCTTjBnKLrhy/fn7KQ80VTwf
+         f2Nw==
+X-Forwarded-Encrypted: i=1; AL+hErHduKvaCjw2D9jYS/CdtEbHefAyxiyoqd0b7t+m+1SkhWinjJnTnIhgvDHZaWKjnMZlNOZ+X8HW5F6vzoc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGk4B+mVpTbcU4Ogl1jYWVAse57Z80na7bKLfu9r+Dznur03BgH
+	75QrVYOe6bDhEqBrXo3qAHm6LDKBzAm4ovEPZlGJ7niIB3Xbx1IzMYFMFHehb7KV+3s=
+X-Gm-Gg: AZFdTZcEBRU27ScFFq4RWB6TsPKyLzyl43Xtn48C2gyOuEoYGOSFIK80uTUEvbolVy3
+	xaKVTJNtJ923zUY5yneob1a4MAO6sIalaGdk0n/5DB47X5HiUXs8eYI8tYL5P5IuX/cNqR5tYux
+	qNHqD4GCn/5R8UWlzJ4oGBrYm6VDev7V2IlU9A+HOBATULNcIFW94K7aQTnorhdvFaTceKNuM7G
+	lHECYtd9pxRLcU55+5x1uYDpl4UWq3S9aZnNHyZJvCMUsmy+aEv63UgdOgWtyM/HSyGVxEH3tEQ
+	HSbGJlIaGCMFu54Zag182jL8Y5cZ8GGgrWZ6ch5wDKC2sejv5IM+6bWPT+2ia+qGfOSzNTSNioo
+	2eRkHjVb9HwQjbBT+c76CDHrCkDuZeok19FcmPG0mbYNEJnmVfy5eawf4kc2IEWPSAzCLVTV36r
+	j4ltnhhXJ0zss6uSThT3fTUM7pstIb/O/jVPfW4UTmmtpA5oGxypa5ImW7H4DY7BdelS1rbYwwP
+	e/GPa6pOCfMKW9QpAXVSP7UIPUy3kc0HKVyQe+1iOZgXCRPxoa6lK0lEKk6qSB96qi8YmSkWDhd
+	xGaCxJBRJvZx5WR/E4HGCWs32MOEtLUyuvyRbhhB8plUw6ywrPROUlpveOHecLzKDW5uswtLNiU
+	fof+WtvjsjJdlbfYkzCM4VhWVJvuBA/VqNfMmUN1ruanwC/jHmCA9J6eSKFdbOgRzDG3itV8S1j
+	nrlZ3puBkZkvpGTsHm501jjfug9HnADnjR2OQJxmHaasQPmQ9pDPQOjQ==
+X-Received: by 2002:ac2:5f02:0:b0:5c5:80ab:f508 with SMTP id 2adb3069b0e04-5c580abf564mr1104464e87.30.1797845731888;
+        Mon, 21 Dec 2026 01:35:31 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm17744891fa.7.2026.12.21.01.35.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 01:35:31 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Lee Jones <lee@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH 6/9] hwmon: (it87) Take ACPI global lock on resource conflicts
-Date: Mon, 21 Dec 2026 01:28:26 -0800
-Message-ID: <20261221092829.1053733-7-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
-References: <20261221092829.1053733-1-brian@bmak.me>
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: [PATCH 1/3] usb: typec: qcom: gen1: Report a partner attached before toggling
+Date: Mon, 21 Dec 2026 11:35:18 +0200
+Message-ID: <20261221093520.3310571-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
+References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,252 +119,65 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-If ACPI claims the I/O ports of the chip, the driver only uses them if the
-user sets ignore_resource_conflict=1. The ports are an index/data register
-pair. Nothing prevents ACPI from changing the index register between the
-two port accesses of the driver, or the other way around, and either side
-can end up accessing the wrong register.
+gen1_typec_start_toggling() disables the Type-C block and enables it
+again, but a PM660 that sees a partner across that keeps CC_ATTACHED and
+raises no interrupt. If TCPM already saw that CC while it was not
+toggling, it then waits in TOGGLING for an event that never comes: no
+partner and no PD contract until the cable is replugged.
 
-ACPI tables can request that the ACPI global lock is held while a field is
-accessed. The tables of the Gigabyte Z890 AORUS ELITE WIFI7 do this for the
-fields behind the index/data register pair:
+This happens when the port is registered with a cable plugged in and
+the CC comes back during the port reset, for example because the
+charger driver, which probes right after the port, rewrites the power
+role command bits. On a Mi 9 SE it happened on both reloads of the
+driver with a USB cable attached.
 
-  Field (SIO1, ByteAcc, Lock, WriteAsZeros)
-  IndexField (SIO2, SIO3, ByteAcc, Lock, Preserve)
+Read TYPEC_STATUS_4 after enabling the block and call tcpm_cc_change()
+when a partner is already attached.
 
-Take the ACPI global lock while accessing the chip if there is a conflict
-on the I/O ports. Hold it for a complete update or attribute write, which
-also covers read-modify-write sequences in the driver. Return an error if
-the lock cannot be acquired.
-
-This was tested on the board above by reading the chip through this driver
-and through gigabyte-wmi at the same time for 30 seconds, with the update
-interval of this driver reduced to 5 ms to provoke collisions. There were
-more than 77,000 wrong values without the lock, and none with it. When
-writing limits, offsets, and beep settings through this driver instead,
-there were more than 92,000 wrong values without the lock, and none with
-it.
-
-This does not help if the ACPI code does not take the lock, so continue not
-to use the I/O ports by default if there is a conflict.
-
-Signed-off-by: Brian Mak <brian@bmak.me>
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
 ---
- Documentation/hwmon/it87.rst |  3 ++
- drivers/hwmon/it87.c         | 84 +++++++++++++++++++++++++++++++-----
- 2 files changed, 77 insertions(+), 10 deletions(-)
+The change from my 19 Dec reply to 06/12, as a patch.
 
-diff --git a/Documentation/hwmon/it87.rst b/Documentation/hwmon/it87.rst
-index e309ed288801..28fec9f24d7a 100644
---- a/Documentation/hwmon/it87.rst
-+++ b/Documentation/hwmon/it87.rst
-@@ -251,6 +251,9 @@ Module Parameters
-   Note: This is inherently risky since it means that both ACPI and this driver
-   may access the chip at the same time. This can result in race conditions and,
-   worst case, result in unexpected system reboots.
-+  If there is a conflict on the I/O ports, the driver takes the ACPI global lock
-+  while it accesses the chip. This only prevents race conditions if the ACPI
-+  code takes the lock as well, which depends on the system.
+ .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
+index b4e3e49664f9..84059abe44a0 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
+@@ -399,6 +399,7 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
+ 	unsigned int role;
+ 	unsigned int try_src = 0;
+ 	unsigned int try_snk = 0;
++	unsigned int status4 = 0;
+ 	int ret;
  
- * mmio int
+ 	switch (port_type) {
+@@ -440,9 +441,23 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
+ 		goto out;
  
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index 2593f86be676..1defe216e7e2 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -225,6 +225,9 @@ static bool fix_pwm_polarity;
- /* Offset of EC registers from ISA base address */
- #define IT87_EC_OFFSET 5
- 
-+/* Maximum time to wait for the ACPI global lock */
-+#define IT87_ACPI_LOCK_TIMEOUT_MS	800
+ 	ret = gen1_typec_set_power_role(port, role);
++	if (ret)
++		goto out;
 +
- /* Size of the MMIO register window */
- #define IT87_MMIO_EXTENT 0x400
++	ret = regmap_read(port->regmap, port->base + TYPEC_STATUS_4_REG,
++			  &status4);
  
-@@ -698,6 +701,7 @@ struct it87_sio_data {
- 	u8 skip_temp;
- 	u8 smbus_bitmap;
- 	u8 ec_special_config;
-+	bool acpi_lock;	/* I/O ports are shared with ACPI */
- };
- 
- /*
-@@ -716,6 +720,8 @@ struct it87_data {
- 
- 	u8 smbus_bitmap;	/* !=0 if SMBus needs to be disabled */
- 	u8 ec_special_config;	/* EC special config register restore value */
-+	bool acpi_lock;		/* Take ACPI global lock to access the chip */
-+	u32 acpi_lock_handle;	/* Handle from acpi_acquire_global_lock() */
- 
- 	unsigned short addr;
- 	void __iomem *mmio;	/* Remapped MMIO address if used */
-@@ -1005,9 +1011,62 @@ static int smbus_enable(struct it87_data *data)
- 	return 0;
+ out:
+ 	mutex_unlock(&port->lock);
++
++	/*
++	 * A partner that stays attached across the disable, such as a cable
++	 * plugged in before TCPM's port reset, raises no interrupt: tell TCPM
++	 * to read the CC state.
++	 */
++	if (!ret && (status4 & CC_ATTACHED) && port->tcpm_port)
++		tcpm_cc_change(port->tcpm_port);
++
+ 	return ret;
  }
  
-+#ifdef CONFIG_ACPI
-+static int it87_acpi_lock(struct it87_data *data)
-+{
-+	acpi_status status;
-+
-+	if (!data->acpi_lock)
-+		return 0;
-+
-+	status = acpi_acquire_global_lock(IT87_ACPI_LOCK_TIMEOUT_MS,
-+					  &data->acpi_lock_handle);
-+	return ACPI_FAILURE(status) ? -EBUSY : 0;
-+}
-+
-+static void it87_acpi_unlock(struct it87_data *data)
-+{
-+	if (data->acpi_lock)
-+		acpi_release_global_lock(data->acpi_lock_handle);
-+}
-+#else
-+static int it87_acpi_lock(struct it87_data *data)
-+{
-+	return 0;
-+}
-+
-+static void it87_acpi_unlock(struct it87_data *data)
-+{
-+}
-+#endif
-+
- /*
-+ * Prevent ACPI and SMBus from accessing the chip.
-  * Must be called with data->update_lock held, except during initialization.
-- * Must be called with SMBus accesses disabled.
-+ */
-+static int it87_start_access(struct it87_data *data)
-+{
-+	int err;
-+
-+	err = it87_acpi_lock(data);
-+	if (err)
-+		return err;
-+
-+	err = smbus_disable(data);
-+	if (err)
-+		it87_acpi_unlock(data);
-+	return err;
-+}
-+
-+static void it87_end_access(struct it87_data *data)
-+{
-+	smbus_enable(data);
-+	it87_acpi_unlock(data);
-+}
-+
-+/*
-+ * Must be called with data->update_lock held, except during initialization.
-+ * Must be called between it87_start_access() and it87_end_access().
-  * We ignore the IT87 BUSY flag at this moment - it could lead to deadlocks,
-  * would slow down the IT87 access and should not be necessary.
-  */
-@@ -1022,7 +1081,7 @@ static int it87_read_value(struct it87_data *data, u8 reg)
- 
- /*
-  * Must be called with data->update_lock held, except during initialization.
-- * Must be called with SMBus accesses disabled.
-+ * Must be called between it87_start_access() and it87_end_access().
-  * We ignore the IT87 BUSY flag at this moment - it could lead to deadlocks,
-  * would slow down the IT87 access and should not be necessary.
-  */
-@@ -1108,7 +1167,7 @@ static int it87_lock(struct it87_data *data)
- 	int err;
- 
- 	mutex_lock(&data->update_lock);
--	err = smbus_disable(data);
-+	err = it87_start_access(data);
- 	if (err)
- 		mutex_unlock(&data->update_lock);
- 	return err;
-@@ -1116,7 +1175,7 @@ static int it87_lock(struct it87_data *data)
- 
- static void it87_unlock(struct it87_data *data)
- {
--	smbus_enable(data);
-+	it87_end_access(data);
- 	mutex_unlock(&data->update_lock);
- }
- 
-@@ -1131,7 +1190,7 @@ static struct it87_data *it87_update_device(struct device *dev)
- 
- 	if (time_after64(get_jiffies_64(), data->last_updated + HZ + HZ / 2) ||
- 	    !data->valid) {
--		err = smbus_disable(data);
-+		err = it87_start_access(data);
- 		if (err) {
- 			ret = ERR_PTR(err);
- 			goto unlock;
-@@ -1238,7 +1297,7 @@ static struct it87_data *it87_update_device(struct device *dev)
- 		}
- 		data->last_updated = get_jiffies_64();
- 		data->valid = true;
--		smbus_enable(data);
-+		it87_end_access(data);
- 	}
- unlock:
- 	mutex_unlock(&data->update_lock);
-@@ -3886,6 +3945,7 @@ static int it87_probe(struct platform_device *pdev)
- 	data->type = sio_data->type;
- 	data->smbus_bitmap = sio_data->smbus_bitmap;
- 	data->ec_special_config = sio_data->ec_special_config;
-+	data->acpi_lock = sio_data->acpi_lock;
- 	chip = &it87_devices[sio_data->type];
- 	data->features = chip->features;
- 	data->reg_pwm = chip->reg_pwm;
-@@ -3926,7 +3986,7 @@ static int it87_probe(struct platform_device *pdev)
- 
- 	mutex_init(&data->update_lock);
- 
--	err = smbus_disable(data);
-+	err = it87_start_access(data);
- 	if (err)
- 		return err;
- 
-@@ -3935,7 +3995,7 @@ static int it87_probe(struct platform_device *pdev)
- 	    it87_read_value(data, IT87_REG_CHIPID) != 0x90) {
- 		if (data->mmio)
- 			dev_err(dev, "Chip not accessible through MMIO\n");
--		smbus_enable(data);
-+		it87_end_access(data);
- 		return -ENODEV;
- 	}
- 
-@@ -4007,7 +4067,7 @@ static int it87_probe(struct platform_device *pdev)
- 			data->has_temp_type |= BIT(i);
- 	}
- 
--	smbus_enable(data);
-+	it87_end_access(data);
- 
- 	if (!sio_data->skip_vid) {
- 		data->has_vid = true;
-@@ -4111,7 +4171,7 @@ static struct platform_driver it87_driver = {
- 
- static int __init it87_device_add(int index, unsigned short address,
- 				  phys_addr_t mmio_address,
--				  const struct it87_sio_data *sio_data)
-+				  struct it87_sio_data *sio_data)
- {
- 	struct platform_device *pdev;
- 	struct resource res = {
-@@ -4133,6 +4193,10 @@ static int __init it87_device_add(int index, unsigned short address,
- 	if (err) {
- 		if (!ignore_resource_conflict)
- 			return err;
-+		if (!mmio_address) {
-+			pr_info("Using ACPI global lock to access I/O ports\n");
-+			sio_data->acpi_lock = true;
-+		}
- 	}
- 
- 	pdev = platform_device_alloc(DRVNAME, address);
 -- 
-2.56.1
+2.53.0
 
