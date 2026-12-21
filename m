@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873704;
-	b=2MvSUg4HOXkwFeuDDhIukisEg2gyR8n6/r4ADRkyX8aOjhfRCEh+8/zldPRNnB0OqNA0
-	 xJXEE3VKd4RbyWS0vXpF6YZnD/jaY5bHM2EdKrXw3R35SJsfZg6xJEc4mHNdyLt6N1six
-	 aHpIiOIOe9A9OPuRv/RenL/1AZP7uHSqIekoqmXMsmE8nOjiTYLM8mGle3WpS2T/CznTd
-	 tYC38wVJQ5g+Q0bxE74GaVCzDFOiu0E7x0ArE7TNGBC9dvLuG8TKij6GJ2aDTAp7eIP/j
-	 Nc/JRNI64ZfnEwttbKFqaqpWqOEYsaZmlBkHzvnlhpMf93bOSJEU8SBvSwTXxzTp5rw==
+	t=1797873699;
+	b=aTG3ytB46epLwbEFxPqxLJHazSSasjtWmlJhU0mu05XPSxcT3sFYT29+He5XlBbfYEZx
+	 oHkmLy1POyMYpT6RK9r+3NHQ9utBPHnd+CtdZf32QsHG+oJsHZ5wSlvcwujqyoEYjmGn/
+	 lExnp0aJUZh2ViPali6RnUmhSkSClXvZI05+x/5bPdf5e834vjxej6QjGGz/ZjIC5GbD3
+	 hvbR3Rya2R1O9p+fhl8AEgfTJ/GEG/ui9Ux9wVPwZvQR2tfYjwFBlH+QkZUPlGv+zw8c1
+	 WfVxDHebK0lKUSUkQfzs/aSx9stMzUzTq51tasyJs4DnboL+adHQMDGXkcYE5O7BS7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
-	b=Q3Apb3fOgUBudsRh5PtXYZ4ZDiMIpVDmeFAqmZ55PqRWKFXwJgdrs7FREDblmu3IeG2h
-	 C1OOFLKpYQlxFB8H3nwXXWtyLluEuQQIgXCl4Sdp4Vt+lHYqhnpMTdkB3QbKBzSRPV5wy
-	 HS2KPKT7fOjvU/xM0VduaZfOPCL9I5By/QPydzu1GF/tAXOixRIM2ajTe2Z8rRrJHqw4v
-	 cGrGklwIzwXSZSFsvvP145ZJQ+vPrfMqtnxmiN5HNGr8+MawtQT105jVrVmHFe4ql5Fdf
-	 4o920Unm6Enmq9f52e6dzH3VloTH/tIk2dKTrA4KNyn60HBlzZfeGoYNru5VkmwSeqw==
+	bh=PlsYN+rkpTbzrIFVqZ0He1w/AjmWyvfBr6n/kin7yVM=;
+	b=Gtv1pyau8EkH7QWgnM1g+KeH8Vy8MjuMPZnjYEhtRrY3zNpP8auVK+tAVbhCX2PkTw/N
+	 T3+sAC0OUGNO0/GZA6EGkVmcMHvuqCRqQRc2LII7Vbf/fBAlt9njH91NDAhK9AdE3lahI
+	 bItjCna6Vs6EgRpT16Lxv+52LNjM/axKPQCtvPQFhZxhmh2T7WdTkUF71qxBRejLJtevv
+	 ggKYvS9ep7KKHsqcfXK65jDpBFy22MfjvbIZYgjAiEhnMDbuzTXFdANJIGvjRK3q+u4kQ
+	 DAgBCndiF1ZYl+H40YCS1jZ74IMLHZoxzG4xPbRqAwvbHIdUYwrSXGP/OE+moGMvY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ViM6/vp/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9299606EB3F;
-	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8C1606F3AE;
+	Mon, 21 Dec 2026 17:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBB81F00ACA;
-	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViM6/vp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2121F000D9;
+	Mon, 21 Dec 2026 17:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873704;
-	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
+	s=k20260515; t=1797873699;
+	bh=PlsYN+rkpTbzrIFVqZ0He1w/AjmWyvfBr6n/kin7yVM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XSLKqu8NDoFK1esooaVg4VAHHUuc1lHo8kpnZo2NnuVz22UUoQbVww1RLMo21IhSO
-	 DM5rUeTxkVVaSZzERG9iAw1kYD2fnUgxI712KW+7uHmXBKsub9Evqylgk7OVl80E+o
-	 E1+J7wfeUBjO+1JEvFzg2a19vhvmREH66UcYihKMePVPOavirRQ3tEf+e4/v7UWE43
-	 4/v9aP6NReXJB/Umys4/5boRHTZoy7XicOV/gcsoyTAz4GduVnitBnnQG4YeNcF5UC
-	 J2h6wwee10D84J2T+N06P1ZVoFXX+ER4ysZFGqD+fEkjFEmJsC4m+Kl7DRhM1D4Gas
-	 WlKFcu4e+fLZg==
+	b=ViM6/vp/wL4lD0CRzonX2Dj9d74rx6+U6Prgf7PfE1lZtXDQwp0Of503Nl0tjh+aF
+	 AyLBBvPiUEUoMtWg7zGNqWVUDDhnC1lP+lur/fG2Kq5R1DgdQ7MsMXwoftfdwLph/L
+	 o9jF85rAglZBTI3akVBhWzPLUZ3Rquck0FflKJ8+7aRPgh2vtE9qi5O/rx5V22OJWH
+	 wcPnqhzMa66oBEvFvuu6ME2zWotGM2/MZQOFQ0eMdUhidGZhRwk/j0lHBl0WRTnPpb
+	 6Rd0i5aMRCIG4IBd9w+rCe2It+EvmQundnt6+BYPY1iGW8idMV5PZFWaSahI26/JJh
+	 T2S7ljXeFeF1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dirga Yuza <dirgayuza123@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	sathya.prakash@broadcom.com,
+	kashyap.desai@broadcom.com,
+	sumit.saxena@broadcom.com,
+	sreekanth.reddy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ACPI: video: add backlight=native DMI quirk on Acer Nitro AN515-58
-Date: Mon, 21 Dec 2026 11:53:10 -0500
-Message-ID: <20261221171316.1184659-275-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: mpi3mr: Fix performance regression caused by extended IRQ poll sleep
+Date: Mon, 21 Dec 2026 11:53:07 -0500
+Message-ID: <20261221171316.1184659-272-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,309 +78,632 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dirga Yuza <dirgayuza123@gmail.com>
+From: Ranjan Kumar <ranjan.kumar@broadcom.com>
 
-[ Upstream commit efed63bc78ede446f8bdc3b7b1730882016d332d ]
+[ Upstream commit 7342b9f0e3065c086605f075a204972d270b267b ]
 
-The Acer Nitro AN515-58 requires the same quirk entry as AN515-46, since
-its firmware also advertises the NVIDIA WMI EC backlight GUID. However,
-on this hybrid graphics setup, the internal display is wired to the
-Integrated GPU (Intel Iris Xe Graphics).
+Commit 24d7071d9645 ("scsi: mpi3mr: A performance fix") increased the
+threaded IRQ poll sleep range from 2-20 us to 20-21 us to work around a
+timer slack issue.
 
-As a result, the nvidia_wmi_ec_backlight driver fails to probe, leaving
-no backlight device registered and rendering the brightness keys and
-desktop brightness slider non-functional.
+On kernels unaffected by the timer slack issue, the longer sleep interval
+reduces reply queue processing efficiency and causes an approximately 7%
+throughput regression on NVMe direct-attached RAID10 configurations.
 
-Setting acpi_backlight=native allows intel_backlight to register its
-backlight interface and restoring brightness control. Add a DMI
-quirk entry so this model uses the native backlight by default.
+Restore the IRQ poll sleep base to 2 us (widening the usleep_range() upper
+bound to 10x the base instead of a fixed +1 us) to recover the lost
+throughput, and skip the sleep entirely once pend_ios reaches 0 so the poll
+loop exits immediately at the tail of a completion burst.
 
-Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>
-Link: https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Additionally, resolve the following issues in the reply queue processing
+and polling logic:
+
+ 1. Add missing dma_rmb() memory barriers in the admin and operational
+    reply queue processing loops. This ensures that the descriptor payload
+    is only read after the phase bit check is complete, preventing weakly
+    ordered architectures from speculatively processing stale data.
+
+ 2. Add bounds checking for `request_queue_id` in
+    mpi3mr_process_op_reply_q(). An out-of-range id is now logged and the
+    descriptor is retired (consumer index advanced, phase toggled on
+    wraparound) rather than aborting the loop in place, which previously
+    left the same corrupted descriptor at the head of the ring forever and
+    stalled polling indefinitely. It is not counted toward pend_ios, since
+    no real completion was processed for it.
+
+ 3. Recheck for a late-arriving descriptor via dma_rmb() while still
+    holding op_reply_q->in_use, instead of releasing it and reclaiming it
+    afterward, which could race and reprocess a descriptor with stale
+    indices or double-decrement in_use.
+
+ 4. Replace a direct panic() call with a safe ioc_err() log and abort in
+    mpi3mr_process_op_reply_desc() when mpi3mr_get_reply_virt_addr()
+    returns NULL. This prevents a single malformed DMA reply address from
+    crashing the entire host OS. The reply_dma output parameter is also
+    cleared before returning, since it was already populated with the
+    unvalidated address before the NULL check. Leaving it set would make
+    the caller repost that unvalidated address back to the hardware.
+
+Note: The unbounded busy-wait loop (usleep_range) in mpi3mr_isr_poll()
+flagged by automated review is intentionally retained. This short sleep
+polling mechanism is critical for batching completions and achieving the
+target throughput on high-performance NVMe configurations.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=5
+Closes: https://sashiko.dev/#/patchset/20260805110634.346670-1-ranjan.kumar@broadcom.com?part=5
+Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Link: https://patch.msgid.link/20260916082705.44712-6-ranjan.kumar@broadcom.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `efed63bc78ede` to the checked-out v7.3.6 tree.** On the
-reported Acer Nitro AN515-58, the default backlight selection leaves the
-user unable to adjust panel brightness. The author reports that
-`acpi_backlight=native` restores it. This eight-line quirk selects that
-same setting automatically for the matching laptop. The patch applies
-cleanly, and the patched source compiles against the local kernel
-configuration. [Original hardware report](https://lore-
-kernel.gnuweeb.org/linux-
-acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/)
+I recommend backporting `7342b9f0e306` to the checked-out **v7.3.6**
+tree. Its `mpi3mr` driver uses a firmware-supplied queue ID for an
+unchecked array write and explicitly panics when an operational reply-
+frame address fails validation. The candidate fixes both paths. The
+timing change also fits this tree: its timer implementation honors the
+requested sleep range, so the original reason for enforcing a 20 µs
+minimum no longer applies. The patch applies without edits, builds, and
+passes a focused polling test. The reported 7% throughput loss was not
+independently measured in this review. [Local queue
+processing](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:591) ·
+[Local panic path](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3510) · [Local timer
+implementation](/home/sasha/linux-cve/kernel/time/sleep_timeout.c:189)
 
-### Phase 1 — Commit message forensics
+## Verification
 
-| Step | Record: |
+### Phase 1 — Commit message
+
+**1.1 Record:** `git describe HEAD` returned `v7.3.6`, HEAD was
+`1a0388846138`, and the Makefile reported 7.3.6. A path-limited subject
+search identified the candidate as `7342b9f0e306`. Its subsystem is
+`scsi: mpi3mr`, its action is **Fix**, and its stated purpose is to
+recover throughput lost to extended threaded-IRQ sleeps.
+
+**1.2 Record:** `git show` gave the following complete trailer
+inventory. The four `Closes` entries refer to successive reviews by the
+same automated reviewer. The final commit has no `Fixes`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
+
+| Trailer | Value |
 |---|---|
-| 1.1 Subject | Subsystem `ACPI: video`. Action `add`. The stated intent
-is to select native backlight control by default on the Acer Nitro
-AN515-58. |
-| 1.2 Tags | `Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com`
-· `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`. These
-are the complete commit trailers. |
-| 1.3 Body | The author reports an Intel Iris Xe–wired internal panel,
-an unsuccessful NVIDIA WMI EC backlight probe, and no registered
-backlight device. Both the brightness keys and desktop slider stop
-working. Forcing native control restores `intel_backlight` and
-brightness adjustment. The message gives no affected kernel version,
-probe error code, or firmware trace. |
-| 1.4 Hidden fix | The subject says “add,” but the body documents a
-failure and a working override on existing hardware. The addition makes
-that workaround the default. |
-
-### Phase 2 — Diff analysis
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/acpi/video_detect.c`, with 8
-additions and 0 deletions. One hunk adds an initializer to
-`video_detect_dmi_table[]`. No function body changes. |
-| 2.2 Before and after | Previously the AN515-58 had no entry in this
-table and proceeded to autodetection by default. The new entry invokes
-`video_detect_force_native()` when both vendor and product match. During
-normal initialization, the selector then returns `acpi_backlight_native`
-ahead of the NVIDIA EC choice. An explicit command-line choice still has
-higher priority. |
-| 2.3 Mechanism | This is a firmware-selection quirk. The local detector
-queries the NVIDIA WMI brightness **source** and recognizes EC ownership
-only when the query succeeds and returns `WMI_BRIGHTNESS_SOURCE_EC`. The
-report establishes the failed probe and working override. It does not
-provide the raw source-query result from the laptop. |
-| 2.4 Quality | The callback sets the same backlight type as the working
-boot option. The entry follows the neighboring Acer quirk and changes no
-shared algorithm. The scope caveat is that `DMI_MATCH` uses substrings,
-so product-name suffix variants also match. [Selection
-order](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1037) · [DMI
-matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `fe7aebb40d42b` introduced NVIDIA EC detection. Ancestry
-places it after v6.0 and in v6.1-rc1. `3bd6bce36975f` introduced the
-native callback, and `525ba51157ac6` added the neighboring AN515-46
-entry. All three are ancestors of local `HEAD`. This dates the selection
-mechanism. The first release affected on the AN515-58 itself is
-unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. |
-| 3.3 File history | The local history includes analogous Acer, HP and
-Dell native-backlight quirks. The more recent `3d7ed9b8ef47b` fixes PCI
-reference handling in the same file. The candidate changes only the
-table entry. |
-| 3.4 Author | A path-limited author search through the candidate found
-only this commit by Dirga Yuza under `drivers/acpi`. Local `MAINTAINERS`
-lists Rafael J. Wysocki as ACPI maintainer and Len Brown as reviewer.
-Wysocki signed off the commit. [ACPI maintainers](/home/sasha/linux-
-cve/MAINTAINERS:278) |
-| 3.5 Prerequisites | The DMI table, callback, native enum value,
-selection logic, and neighboring context all exist locally. No
-prerequisite patch or adaptation is needed. |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch ID. Its revision
-search found one v1 dated September 11, 2026. The retrieved mailbox and
-archive mirror contain the submission with zero replies. There was no
-NAK, requested revision, or reviewer stable nomination in that thread.
-[Original thread](https://lore-kernel.gnuweeb.org/linux-
-acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` and the mail headers identify Rafael J.
-Wysocki and Len Brown as direct recipients. The author copied `linux-
-acpi` and `linux-kernel`. The commit has the maintainer’s sign-off and
-no independent `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The submission itself records the symptoms and
-successful boot-option workaround. It links no separate bug tracker or
-sanitizer report. The number of affected users is unknown. |
-| 4.4 Series | The archive and `b4` identify a standalone `[PATCH]`. An
-author-and-subject search found one matching ACPI submission. |
-| 4.5 Stable discussion | A stable-list message about the AN515-46
-mentions the AN515-58 as a sibling with the same failure mode. The
-search found no separate nomination or objection specific to this
-candidate. [Stable-list message](https://lore-
-kernel.gnuweeb.org/stable/20261019135441.1420968-190-sashal@kernel.org/)
+| Reported-by | Sashiko `<sashiko-bot@kernel.org>` |
+| Closes | [June 26 review](https://sashiko.dev/#/patchset/2026062611410
+9.43685-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [July 8 review](https://sashiko.dev/#/patchset/20260708183305
+.244485-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [July 24 review](https://sashiko.dev/#/patchset/2026072410250
+5.115136-1-ranjan.kumar@broadcom.com?part=5) |
+| Closes | [August 5 review](https://sashiko.dev/#/patchset/202608051106
+34.346670-1-ranjan.kumar@broadcom.com?part=5) |
+| Co-developed-by | Chandrakanth Patil
+`<chandrakanth.patil@broadcom.com>` |
+| Signed-off-by | Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`
 |
+| Signed-off-by | Ranjan Kumar `<ranjan.kumar@broadcom.com>` |
+| Link | [September 16 submission](https://patch.msgid.link/202609160827
+05.44712-6-ranjan.kumar@broadcom.com) |
+| Signed-off-by | Martin K. Petersen (Oracle) `<mkp@kernel.org>` |
+
+**1.3 Record:** The author reports approximately 7% lower throughput on
+direct-attached NVMe RAID10 with the 20–21 µs sleep. The message gives
+the configuration and the earlier driver commit, but no benchmark
+output, exact tested kernel release, crash trace, or count of affected
+users. It separately describes DMA ordering, queue-ID validation, an
+ownership recheck, and invalid-address handling. [Original performance r
+eport](https://lore.kernel.org/r/20260626114109.43685-6-
+ranjan.kumar@broadcom.com)
+
+**1.4 Record:** The subject understates the correctness fixes. Two
+statements in the body need qualification for this checkout. The local
+invalid-ID path indexes the array and writes through it. The local
+empty-ring path drops `in_use` and returns. The stalled-index and
+release/reclaim defects described in the message were findings against
+**v3** of the patch. I excluded both from the evidence of existing local
+failures. [Local operational loop](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:574) · [v3 review](https://lore.kern
+el.org/r/20260724105000.F135F1F000E9@smtp.kernel.org)
+
+### Phase 2 — Diff and fix quality
+
+**2.1 Record:** `git show --numstat` reported **56 insertions and 8
+deletions** across three files. The change stays inside one driver.
+
+| File | Added/deleted | Modified code |
+|---|---:|---|
+| `mpi3mr.h` | +1/−1 | `MPI3MR_IRQ_POLL_SLEEP` |
+| `mpi3mr_fw.c` | +49/−5 | `mpi3mr_process_admin_reply_q()`,
+`mpi3mr_process_op_reply_q()`, `mpi3mr_isr_poll()` |
+| `mpi3mr_os.c` | +6/−2 | `mpi3mr_process_op_reply_desc()` |
+
+**2.2 Record:** I compared every hunk with the local function and
+checked the surrounding accounting and return paths.
+
+| Path | Before | After |
+|---|---|---|
+| Admin ring, first and subsequent descriptors | A matching phase bit
+leads directly to payload reads. | Both successful phase checks order
+payload reads with `dma_rmb()`. |
+| Operational ring, first and subsequent descriptors | A phase mismatch
+returns or ends the drain. A match leads directly to payload access. | A
+mismatch gets one recheck while `in_use` is held. A successful check is
+followed by `dma_rmb()` before consuming the payload. |
+| Operational request-queue lookup | `request_queue_id - 1` indexes
+`req_qinfo`, then the driver writes the request consumer index. | An
+out-of-range index logs an error and skips that write. The driver
+advances the reply ring and toggles phase on wrap. |
+| Operational accounting | Each processed entry increments both the
+returned descriptor count and the count subtracted from `pend_ios`. | An
+invalid queue ID increments only the returned descriptor count. It
+contributes nothing to the `pend_ios` subtraction. |
+| Threaded IRQ polling | The thread requests 20–21 µs of sleep before
+checking whether the queue drained. | The thread checks `pend_ios`
+first. If work remains, it requests 2–20 µs. |
+| Operational address reply | A failed address lookup calls `panic()`. |
+The driver logs the error, clears `*reply_dma`, and exits the handler.
+The caller’s existing nonzero check suppresses reposting. |
+
+**2.3 Record:** The verified bug classes are an unchecked firmware-
+derived array index, missing DMA read ordering, a host panic on a
+rejected reply address, and a polling delay after the last completion.
+The local request-queue allocation and `num_op_req_q` assignment support
+the new bound. The kernel’s DMA documentation describes this ownership-
+check-then-barrier pattern for coherent descriptors. [Queue
+allocation](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:2500)
+· [DMA ordering documentation](/home/sasha/linux-
+cve/Documentation/memory-barriers.txt:1927)
+
+**2.4 Record:** The bounds check precedes the first indexed write. The
+ring still advances on the error path, and the output address is cleared
+before control returns to the reposting caller. Two limits remain. A
+malformed operational address exits before `scsi_done()`, and the
+polling loop still has no elapsed-time limit if pending work makes no
+progress. The patch improves host survivability without establishing
+recovery of the affected command. [Completion and exit
+paths](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3727) ·
+[Submitted polling change](https://lore.kernel.org/r/20260916082705.4471
+2-6-ranjan.kumar@broadcom.com)
+
+### Phase 3 — Git history and prerequisites
+
+**3.1 Record:** Range-limited `git blame`, commit inspection, and
+release-tag ancestry checks traced the admin phase checks to
+`824a156633df`, the operational index and panic to `023ab2a9b4ed`, and
+the threaded poller to `463429f8dd5c`. All three first appear in the
+v5.14 mainline release. The 20 µs minimum traces to `24d7071d9645`,
+first in v6.12. These are introduction points for the code present in
+this checkout.
+
+**3.2 Record:** The final candidate has no `Fixes` trailer. I followed
+`24d7071d9645` from the body and confirmed that v1 explicitly named it
+in `Fixes`. `git merge-base --is-ancestor` confirmed it is in HEAD. Its
+author reported about a 30% loss in certain tests when RT timer handling
+reduced the sleep to 2 µs. That earlier result makes the local timer
+check important. [Original workaround discussion](https://lore.kernel.or
+g/r/20240903144729.37218-1-thenzl@redhat.com) · [Candidate v1](https://l
+ore.kernel.org/r/20260626114109.43685-6-ranjan.kumar@broadcom.com)
+
+**3.3 Record:** Path-limited file history identified two relevant
+intervening fixes. `d5a68ed207f5` strengthened reply-frame bounds and
+alignment validation. `31693fbbfa21` initiates recovery when a
+completion cannot be associated with a SCSI command. The invalid-address
+panic occurs before that command lookup. Neither intervening change
+fixes the candidate’s queue-ID or panic path. [Local address
+validator](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:124) ·
+[Local command lookup](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3548)
+
+**3.4 Record:** The author-filtered driver log shows Ranjan Kumar also
+implemented queue-full tracking, invalid-completion recovery, and
+shutdown handling. He is a regular driver contributor. Local
+`MAINTAINERS` lists Sathya Prakash Veerichetty among the driver
+maintainers and Martin K. Petersen as a SCSI subsystem maintainer.
+[Driver maintainers](/home/sasha/linux-cve/MAINTAINERS:5514) · [SCSI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:24586)
+
+**3.5 Record:** I checked both timer commits and the live call path.
+`0c52310f2600` introduced the RT override that motivated the workaround.
+`ed4fb6d7ef68`, also an ancestor of HEAD, removed that override. Here
+`usleep_range_state()` computes `max - min`, and
+`schedule_hrtimeout_range_clock()` passes it to the hrtimer. The local
+source already supplies the queue fields, helpers, and accounting used
+by the patch. No sibling series patch was needed to apply or compile it.
+[Sleep-range calculation](/home/sasha/linux-
+cve/kernel/time/sleep_timeout.c:362) · [Timer setup](/home/sasha/linux-
+cve/kernel/time/sleep_timeout.c:210)
+
+### Phase 4 — Mailing-list and report investigation
+
+**4.1 Record:** `b4 dig -c 7342b9f0e306` found an exact patch-ID match
+for **v5 05/10**. `b4 dig -a` conflated unrelated, similarly titled
+older series. I resolved the revision history using the v5 cover letter,
+the message IDs in the four `Closes` links, and the archived review
+replies. They establish v1 through v5. The v5 thread retrieved by `b4
+dig -m` contained the cover letter and ten patches. I found no later
+revision, v5 NAK, or patch-specific stable nomination in the retrieved
+material. [v5 patch](https://lore.kernel.org/r/20260916082705.44712-6-
+ranjan.kumar@broadcom.com) · [v5 cover letter and revision history](http
+s://lore.kernel.org/r/20260916082705.44712-1-ranjan.kumar@broadcom.com)
+
+**4.2 Record:** `b4 dig -w` listed `linux-scsi`, Martin Petersen, Sathya
+Prakash, Chandrakanth Patil, Ranjan Kumar, `vishakhavc@google.com`,
+`ipylypiv@google.com`, and Sashiko. The appropriate subsystem and driver
+maintainers received the submission. Petersen signed the commit. I found
+no independent hardware-test endorsement in the retrieved thread.
+[Original submission](https://lore.kernel.org/r/20260916082705.44712-6-
+ranjan.kumar@broadcom.com)
+
+**4.3 Record:** I checked the four Sashiko records and read their
+archived review emails. The v1 review identified DMA ordering. The v2
+review flagged queue-ID validation, invalid-address panic, and polling
+concerns. The v3 review identified errors in the proposed retry and
+invalid-descriptor handling. The v4 review flagged incorrect pending-I/O
+accounting and raised separate concerns about the admin reply address
+and queue unlock ordering. These are automated code-review findings. The
+throughput figure comes from the author. I found no sanitizer trace,
+field crash count, or independent RAID10 benchmark. [v1 review](https://
+lore.kernel.org/r/20260626120254.B17191F000E9@smtp.kernel.org) · [v2 rev
+iew](https://lore.kernel.org/r/20260708193030.5E7511F000E9@smtp.kernel.o
+rg) · [v3 review](https://lore.kernel.org/r/20260724105000.F135F1F000E9@
+smtp.kernel.org) · [v4 review](https://lore.kernel.org/r/20260805113238.
+427781F00A3E@smtp.kernel.org)
+
+**4.4 Record:** The cover letter identifies the neighboring patches as
+shutdown policy, MPI headers, timestamp synchronization, NVMe page-size
+handling, resource cleanup, and a driver-version update. It specifically
+identifies excluding corrupt queue IDs from `pend_ios` accounting as the
+v5 change to patch 5. The isolated apply and compile checks confirmed
+patch 5 can stand alone here. [Series cover letter](https://lore.kernel.
+org/r/20260916082705.44712-1-ranjan.kumar@broadcom.com)
+
+**4.5 Record:** Direct lore web requests returned HTTP 403, and the
+stable-list query through `b4` returned an error. I repeated the exact-
+subject and `mpi3mr`/`timer slack` searches against a public-inbox
+mirror. Both returned “No results found.” I found no stable-specific
+technical objection or nomination in those searches. [Stable archive
+search](https://lore-
+kernel.gnuweeb.org/stable/?q=%22extended+IRQ+poll+sleep%22)
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The existing functions that give the new
-table entry its effect are `video_detect_force_native()` and
-`__acpi_video_get_backlight_type()`. |
-| 5.2 Callers | On the first backlight-type query, the selector calls
-`dmi_check_system(video_detect_dmi_table)`. The DMI walker invokes the
-callback on a match. Both Intel backlight registration and NVIDIA WMI
-probe consult this selector. [Detector
-initialization](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1013)
-|
-| 5.3 Callees | The quirk callback assigns `acpi_backlight_native` and
-returns zero. The Intel driver checks
-`acpi_video_backlight_use_native()` before calling
-`backlight_device_register()`. The NVIDIA probe checks the selected type
-and can return on a brightness-level query error before registering its
-device. [Intel registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_backlight.c:946) · [NVIDIA
-probe](/home/sasha/linux-cve/drivers/platform/x86/nvidia-wmi-ec-
-backlight.c:90) |
-| 5.4 Reachability | Intel connector registration calls
-`intel_panel_register()`, which calls
-`intel_backlight_device_register()`. Provider selection happens during
-device registration. An ordinary desktop user encounters the consequence
-afterward when trying to adjust brightness. [Connector
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_connector.c:154) · [Panel
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_panel.c:607) |
-| 5.5 Similar patterns | The local table already groups native overrides
-for machines with unsuitable NVIDIA EC backlight selection, including
-the Dell G15 5515, HP OMEN 16-n0xxx, and Acer Nitro AN515-46. [Existing
-quirk group](/home/sasha/linux-cve/drivers/acpi/video_detect.c:887) |
+**5.1 Record:** Semcode was unavailable. I used the diff hunk headers,
+`git grep`, and local function bodies to identify the four modified
+functions listed in Phase 2.
 
-### Phase 6 — Applicability to the checkout
+**5.2 Record:** The direct callers establish the execution contexts.
 
-| Step | Record: |
+| Modified function | Verified callers or registration |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. Its ACPI video detector contains the relevant selection
-path and has no AN515-58 entry. |
-| 6.2 Application | The local file and the candidate’s parent have the
-identical Git blob `e3b69f876d247`. `git apply --check --index` passed.
-A temporary copy of the patched file compiled to an x86-64
-`video_detect.o` against the local configuration, and the object
-contains the new model string. |
-| 6.3 Equivalent fix | The model-specific ACPI video history search
-found none. There is an AN515-58 entry in `acer-wmi.c`, but its data
-sets `predator_v4` and `pwm`. It does not select the ACPI backlight
-provider. [Existing Acer platform quirk](/home/sasha/linux-
-cve/drivers/platform/x86/acer-wmi.c:458) |
+| `mpi3mr_process_admin_reply_q()` | Primary ISR, threaded poller,
+watchdog work, and task-management completion handling |
+| `mpi3mr_process_op_reply_q()` | Primary ISR, threaded poller, block
+multiqueue poll callback, request submission when the queue is full, and
+the pending-I/O drain helper |
+| `mpi3mr_isr_poll()` | Registered as the secondary IRQ handler on
+non-`PREEMPT_RT` builds |
+| `mpi3mr_process_op_reply_desc()` | Called by
+`mpi3mr_process_op_reply_q()` |
+
+**5.3 Record:** The queue drain reads descriptors, invokes the
+descriptor handler, conditionally reposts a reply buffer, writes the
+hardware consumer index, and accounts for pending I/O. The normal
+operational descriptor path resolves a SCSI command and calls
+`scsi_done()`. The poller drains queues, conditionally sleeps, and re-
+enables the IRQ. These uses explain why ring progress, command
+completion, and pending-I/O accounting must be examined separately.
+[Operational drain](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:561) · [IRQ
+registration](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:798)
+· [SCSI completion](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3734)
+
+**5.4 Record:** I traced normal I/O from `scsi_queue_rq()` through
+`scsi_dispatch_cmd()`, the host template’s `mpi3mr_qcmd()`, and
+`mpi3mr_op_request_post()`. Completion returns through the IRQ handlers
+or the SCSI multiqueue poll callback. Ordinary I/O on a device using
+this driver therefore exercises the affected code. I found no evidence
+that an unprivileged process controls the firmware reply fields. [SCSI
+dispatch](/home/sasha/linux-cve/drivers/scsi/scsi_lib.c:1929) · [Driver
+host template](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5410) · [Block poll
+callback](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:653)
+
+**5.5 Record:** The NVMe PCI completion loop uses `dma_rmb()` between
+its phase test and completion processing, providing a local comparison
+for the ordering fix. I also checked the sibling `mpi3mr` admin
+descriptor handler. On a failed lookup it can return with a nonzero
+`reply_dma` still set. The candidate’s address-clearing fix covers
+operational replies only. [NVMe completion ordering](/home/sasha/linux-
+cve/drivers/nvme/host/pci.c:1628) · [Admin address
+handling](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:402)
+
+### Phase 6 — Applicability to v7.3.6
+
+**6.1 Record:** All three files exist and matched HEAD before the check.
+Direct inspection found the 20 µs constant, the sleep before the
+pending-count check, the unchecked queue lookup, phase checks without
+DMA barriers, and the explicit panic. [Sleep
+constant](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr.h:180) ·
+[Local poll loop](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:751)
+
+**6.2 Record:** `git apply --check --verbose` passed. The header hunk
+moved by −2 lines and the OS hunk by +17 lines. I applied the patch with
+zero fuzz to a temporary driver copy and compiled it against this
+checkout’s prepared 7.3.6 headers, enabling the driver for that build.
+Both changed translation units compiled, and Kbuild linked `mpi3mr.o`.
+
+I also exercised the patched `mpi3mr_isr_poll()` body with simulated
+normal completions. One completion produced zero sleeps. Two successive
+completions produced one sleep request with arguments `(2, 20)`. Both
+cases drained the queue and re-enabled the IRQ exactly once. This
+verifies the polling control flow. Hardware timing, DMA behavior, and
+RAID throughput were not exercised. The initial sandbox and patch-tool
+attempts failed because `/tmp` had exhausted its inodes. The retries
+completed using temporary workspace storage. The tracked driver sources
+were unchanged.
+
+**6.3 Record:** Path-limited history searches and direct code comparison
+found no equivalent local fix. The reply-frame validator already rejects
+malformed addresses, which makes the still-present operational `panic()`
+particularly relevant to this tree. [Validator](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:124) · [Caller](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3510)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** ACPI video selects the system’s
-backlight provider. This change affects that decision only for matching
-DMI strings. |
-| 7.2 Activity | The latest 20 local `drivers/acpi` commits include
-active fixes to video, platform profiles, PCI, and ACPICA. The video
-detector’s own history shows repeated use of this model-specific quirk
-mechanism. |
+**7.1 Record:** **IMPORTANT, driver-specific.** Kconfig identifies
+`CONFIG_SCSI_MPI3MR` as the Broadcom MPI3 storage and RAID controller
+driver and requires PCI and SCSI. The sampled local build configuration
+had the driver disabled, so I enabled it for the isolated compile check.
+The verdict concerns the checked-out kernel source available to users
+who enable that driver. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/Kconfig:3)
+
+**7.2 Record:** The latest 20 path-limited driver and SCSI history
+entries show active maintenance, including fixes to reply-frame access,
+sense-buffer access, PCI error recovery, and firmware-event lifetime.
+Blame establishes that the specific unchecked write and panic predate
+this recent work.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of matching Acer Nitro AN515-58 systems with
-the reported Intel-driven panel and ACPI video/backlight support. |
-| 8.2 Trigger | Normal device initialization with default provider
-selection is sufficient on the reported configuration. No privileged
-user action or timing race is required. Frequency across firmware and
-hardware variants is unverified. |
-| 8.3 Severity | **MEDIUM.** The reported failure removes both ordinary
-ways to adjust internal panel brightness. The author demonstrated the
-functional impact and recovery with the native override. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The quirk restores a routine laptop function without
-a boot parameter. The main residual uncertainty is coverage of variants
-sharing the product-name substring. An explicit boot override remains
-available. |
+**8.1 Record:** The completion fixes affect systems using an MPI3
+controller with `CONFIG_SCSI_MPI3MR` enabled. The sleep change has
+narrower scope: the dedicated poll handler is registered on
+non-`PREEMPT_RT` builds, and the ISR checks `threaded_isr_poll`, which
+defaults to true. The reported throughput impact is specific to the
+author’s direct-attached NVMe RAID10 configuration. [Polling
+switch](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:25) · [IRQ
+selection](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:798)
+
+**8.2 Record:** Normal I/O can activate threaded polling when the driver
+requests it and work is pending. The unchecked write and panic
+additionally require an invalid firmware reply field. Their production
+frequency and unprivileged triggerability are unverified. [Poll
+activation](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:716) ·
+[Submission-side pending count](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:2649)
+
+**8.3 Record:** **CRITICAL conditional failure severity.** A rejected
+operational address reaches an explicit host panic. An invalid queue ID
+can direct a write outside the request-queue array. Those consequences
+follow from the local code. The approximately 7% throughput regression
+is a separate, author-reported performance impact. [Unchecked
+write](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:591) ·
+[Panic](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3512)
+
+**8.4 Record:** **High benefit, moderate regression risk.** The patch
+removes two severe failure paths and restores a sleep range compatible
+with this tree’s timers. Risk comes from changing a storage completion
+hot path, adding DMA barriers, and altering poll timing. The clean build
+and normal-path test reduce implementation uncertainty. CPU cost, real-
+device throughput, and recovery of the individual malformed completion
+remain unmeasured.
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a concrete hardware failure, a reported
-working override, matching local code, an established callback, a clean
-application, and a successful object build. **Residual risk:** hardware
-coverage beyond the reported configuration is unknown. I did not boot
-the patched kernel on an AN515-58. |
-| 9.2 Stable checklist | **1. Correct and tested — PASS.** The quirk
-selects the author-tested setting, and the patched object builds. **2.
-Real user bug — PASS.** Keys and slider lose brightness control. **3.
-Important issue — PASS.** Complete loss of panel brightness adjustment
-qualifies as a hardware quirk under the local rules. **4. Small and
-contained — PASS.** Eight added lines in one table. **5. No new feature
-or API — PASS.** The existing provider and callback are reused. **6.
-Applies locally — PASS.** Identical preimage and successful apply check.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exception | Model-specific hardware workaround for an existing
-driver. The local stable rules explicitly include hardware quirks. |
-| 9.4 Decision | Include the commit unchanged in the checked-out v7.3.6
-tree. |
+**9.1 Record:** The strongest evidence for backporting is the locally
+verified unchecked write and panic, supported by the DMA ordering check,
+timer history, clean application, and successful build. The evidence
+against is the breadth of behavior changed in one hot path, the retained
+unbounded polling condition, and the lack of independent hardware
+testing. I did not give decision weight to a claimed local double-
+decrement, a claimed existing stuck-descriptor loop, a specific field
+failure rate, or an unverified 7% improvement on v7.3.6.
 
-### Verification
+**9.2 Record:** I checked the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6)
 
-- **Phase 1:** Established the checkout from `git describe`, `HEAD`, and
-  the Makefile. Located the candidate by its exact subject in
-  `drivers/acpi/video_detect.c` and read its full commit message and
-  trailers.
-- **Phase 2:** Inspected the complete diff, `--numstat`, the parent’s
-  table and callback, the selector precedence, and the DMI matcher.
-  Confirmed one initializer, two substring matches, and no function
-  changes.
-- **Phase 3:** Ran line-limited blame, inspected the originating and
-  neighboring commits, checked ancestry with `git merge-base --is-
-  ancestor`, and searched path-limited file, function, and author
-  history. Checked the ACPI maintainer listing.
-- **Phase 4:** The initial `b4 dig` request returned HTTP 503. The retry
-  and `-a`, `-w`, and mailbox retrieval succeeded. Direct lore web
-  requests were blocked; the archive mirror independently confirmed the
-  message, recipient list, zero replies, and stable-list cross-
-  reference.
-- **Phase 5:** Semcode was unavailable. Used source searches and
-  function bodies to trace DMI dispatch, Intel connector-to-backlight
-  registration, NVIDIA probe exits, and the existing userspace
-  brightness attribute.
-- **Phase 6:** Compared Git blob IDs, checked the patch against the
-  index, searched for an equivalent model fix, compiled the candidate
-  source with local Kbuild, and inspected the resulting object.
-- **Phase 7:** Read `MAINTAINERS` and the latest 20 path-limited
-  subsystem and file commits to verify ownership, activity, and
-  comparable quirks.
-- **Phase 8:** Cross-checked the author’s hardware report against
-  Kconfig, the registration paths, and DMI matching semantics. The
-  laptop’s raw WMI response, exact probe error, and behavior across all
-  matching variants remain unverified.
-- **Phase 9:** Read the checkout’s stable rules and confirmed the
-  candidate is in mainline history. Hardware validation rests on the
-  author’s reported native-override result. Local validation covered
-  application and compilation.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS, with limited test coverage |
+Verified the bounds, ordering, counter split, and error exit by
+inspection. The patched driver built and the normal poll-exit test
+passed. Hardware behavior remains unverified. |
+| Fixes a real user-affecting bug | PASS | A rejected operational reply
+address currently panics the host. The author also identifies a concrete
+storage configuration with a throughput loss. |
+| Important issue | PASS | Host panic and potential out-of-bounds kernel
+write. |
+| Small and contained | PASS on functional scope | +56/−8 in one driver.
+The local document’s 100-line size guideline is a caveat: the default
+diff has 125 hunk lines including context, or 88 with one context line.
+|
+| No new features or APIs | PASS | The changes are internal to existing
+queue processing and IRQ polling. |
+| Applies to this checkout | PASS | Clean `git apply --check`, zero-fuzz
+application, successful compilation and object link. |
+
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build-fix, or
+documentation exception is needed. This qualifies on storage-driver
+correctness.
+
+**9.4 Record:** Backport the commit to **v7.3.6**. The locally verified
+prevention of a host panic and an unchecked kernel write justifies the
+change even without relying on the reported throughput percentage.
 
 **YES**
 
- drivers/acpi/video_detect.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/scsi/mpi3mr/mpi3mr.h    |  2 +-
+ drivers/scsi/mpi3mr/mpi3mr_fw.c | 54 ++++++++++++++++++++++++++++++---
+ drivers/scsi/mpi3mr/mpi3mr_os.c |  8 +++--
+ 3 files changed, 56 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-index e3b69f876d247..3037fd18d4206 100644
---- a/drivers/acpi/video_detect.c
-+++ b/drivers/acpi/video_detect.c
-@@ -929,6 +929,14 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
- 		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
- 		},
- 	},
-+	{
-+	 .callback = video_detect_force_native,
-+	 /* Acer Nitro AN515-58 */
-+	 .matches = {
-+		DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-58"),
-+		},
-+	},
+diff --git a/drivers/scsi/mpi3mr/mpi3mr.h b/drivers/scsi/mpi3mr/mpi3mr.h
+index 29c1f137e2fe6..f4d604c36ebc6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr.h
++++ b/drivers/scsi/mpi3mr/mpi3mr.h
+@@ -179,7 +179,7 @@ extern atomic64_t event_counter;
+ #define MPI3MR_DEFAULT_SDEV_QD	32
  
- 	/*
- 	 * x86 android tablets which directly control the backlight through
+ /* Definitions for Threaded IRQ poll*/
+-#define MPI3MR_IRQ_POLL_SLEEP			20
++#define MPI3MR_IRQ_POLL_SLEEP			2
+ #define MPI3MR_IRQ_POLL_TRIGGER_IOCOUNT		8
+ 
+ /* Definitions for the controller security status*/
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_fw.c b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+index 3fb2a797ed766..80603d84a8f47 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_fw.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_fw.c
+@@ -489,6 +489,12 @@ int mpi3mr_process_admin_reply_q(struct mpi3mr_ioc *mrioc)
+ 		return 0;
+ 	}
+ 
++	/*
++	 * Ensure that the descriptor payload is read only after
++	 * the phase bit check is complete.
++	 */
++	dma_rmb();
++
+ 	do {
+ 		if (mrioc->unrecoverable || mrioc->io_admin_reset_sync)
+ 			break;
+@@ -509,6 +515,13 @@ int mpi3mr_process_admin_reply_q(struct mpi3mr_ioc *mrioc)
+ 		if ((le16_to_cpu(reply_desc->reply_flags) &
+ 		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase)
+ 			break;
++
++		/*
++		 * Ensure that the descriptor payload is read only after
++		 * the phase bit check is complete.
++		 */
++		dma_rmb();
++
+ 		if (threshold_comps == MPI3MR_THRESHOLD_REPLY_COUNT) {
+ 			writel(admin_reply_ci,
+ 			    &mrioc->sysif_regs->admin_reply_queue_ci);
+@@ -580,15 +593,33 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 	reply_desc = mpi3mr_get_reply_desc(op_reply_q, reply_ci);
+ 	if ((le16_to_cpu(reply_desc->reply_flags) &
+ 	    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase) {
++		/* Recheck under in_use before releasing, to avoid a reclaim race */
++		dma_rmb();
++		if ((le16_to_cpu(reply_desc->reply_flags) &
++		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) == exp_phase)
++			goto process_desc;
+ 		atomic_dec(&op_reply_q->in_use);
+ 		return 0;
+ 	}
++process_desc:
++	/*
++	 * Ensure that the descriptor payload is read only after
++	 * the phase bit check is complete.
++	 */
++	dma_rmb();
+ 
+ 	do {
+ 		if (mrioc->unrecoverable || mrioc->io_admin_reset_sync)
+ 			break;
+ 
+ 		req_q_idx = le16_to_cpu(reply_desc->request_queue_id) - 1;
++
++		if (unlikely(req_q_idx >= mrioc->num_op_req_q)) {
++			ioc_err(mrioc, "Invalid request queue id %d, skipping reply\n",
++			    req_q_idx + 1);
++			goto next_reply;
++		}
++
+ 		op_req_q = &mrioc->req_qinfo[req_q_idx];
+ 
+ 		WRITE_ONCE(op_req_q->ci, le16_to_cpu(reply_desc->request_queue_ci));
+@@ -597,8 +628,9 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 
+ 		if (reply_dma)
+ 			mpi3mr_repost_reply_buf(mrioc, reply_dma);
+-		num_op_reply++;
+ 		threshold_comps++;
++next_reply:
++		num_op_reply++;
+ 
+ 		if (++reply_ci == op_reply_q->num_replies) {
+ 			reply_ci = 0;
+@@ -608,8 +640,19 @@ int mpi3mr_process_op_reply_q(struct mpi3mr_ioc *mrioc,
+ 		reply_desc = mpi3mr_get_reply_desc(op_reply_q, reply_ci);
+ 
+ 		if ((le16_to_cpu(reply_desc->reply_flags) &
+-		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase)
++		    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) != exp_phase) {
++			dma_rmb();
++			if ((le16_to_cpu(reply_desc->reply_flags) &
++			    MPI3_REPLY_DESCRIPT_FLAGS_PHASE_MASK) == exp_phase)
++				goto reply_ready;
+ 			break;
++		}
++reply_ready:
++		/*
++		 * Ensure that the descriptor payload is read only after
++		 * the phase bit check is complete.
++		 */
++		dma_rmb();
+ #ifndef CONFIG_PREEMPT_RT
+ 		/*
+ 		 * Exit completion loop to avoid CPU lockup
+@@ -759,11 +802,12 @@ static irqreturn_t mpi3mr_isr_poll(int irq, void *privdata)
+ 			num_op_reply +=
+ 			    mpi3mr_process_op_reply_q(mrioc,
+ 				intr_info->op_reply_q);
++		if (!atomic_read(&intr_info->op_reply_q->pend_ios))
++			break;
+ 
+-		usleep_range(MPI3MR_IRQ_POLL_SLEEP, MPI3MR_IRQ_POLL_SLEEP + 1);
++		usleep_range(MPI3MR_IRQ_POLL_SLEEP, 10 * MPI3MR_IRQ_POLL_SLEEP);
+ 
+-	} while (atomic_read(&intr_info->op_reply_q->pend_ios) &&
+-	    (num_op_reply < mrioc->max_host_ios));
++	} while (num_op_reply < mrioc->max_host_ios);
+ 
+ 	intr_info->op_reply_q->enable_irq_poll = false;
+ 	enable_irq(intr_info->os_irq);
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
+index 36102e12489ac..eefd7cf48dcc6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_os.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
+@@ -3562,8 +3562,12 @@ void mpi3mr_process_op_reply_desc(struct mpi3mr_ioc *mrioc,
+ 		scsi_reply = mpi3mr_get_reply_virt_addr(mrioc,
+ 		    *reply_dma);
+ 		if (!scsi_reply) {
+-			panic("%s: scsi_reply is NULL, this shouldn't happen\n",
+-			    mrioc->name);
++			ioc_err(mrioc, "scsi_reply is NULL, invalid reply_frame_address\n");
++			/*
++			 * Do not let the caller repost an address that
++			 * failed virt-addr lookup back to the hardware.
++			 */
++			*reply_dma = 0;
+ 			goto out;
+ 		}
+ 		host_tag = le16_to_cpu(scsi_reply->host_tag);
 -- 
 2.53.0
 
