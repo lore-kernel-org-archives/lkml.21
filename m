@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873281;
-	b=tIPpSnH4FktK13+c1SIeo7L2fvQC8QmtftHpAKSC6LpiMZRzhyx5Ba/Dr9SMtbHEEhXF
-	 itDkhufCZuze4kjPewImOmHdNfD8FR0Vq0lI+b2B/YQK42rnDKtCHmB39+irB3fLUHM6S
-	 x4En2IBIREd1McAO/IlprzD38UuIjZEI7Kpkdoq/9gvtGMGyD6pWmrMlYWqh0a4AzpR2W
-	 YfRqatI3M3XuecYIAdaCojnniPAS8AmWEOocMJSKD/yg1zI0XZJFTDbLgLXwNXKAOqaPp
-	 Vb/4sY2G1xSjm4sTDsQ8vTY5kswMbDD8h0xKpugKA6oiufA4uFmVvw2FHa1KGKr9wyQ==
+	t=1797873292;
+	b=LyJbpcEUiP/3nYGc/9m/a/DV7I0eWhc2B9pUZKdEgDV4BarrX+l3i1MsPtfJbqqFWATA
+	 LR0cGghQXIYBVGD53ceYON/F9KR49DCO3FQcs6EXPZqQl0GuLKq4/r6zIQOZzfJQw2ea9
+	 /SopPfo4+IQ/N0Ex/2+hO5sPp8N/++dxNkY7tx84CIvI63pTA9g3Hcx/uMlgKyWkSFSnP
+	 1h9Fy+8vACnon7TNU1A1zdbSAs4j2j38wKZVHUI1kTURl1onKIDf5xqWU3cL4iEzoQ1Zu
+	 XHOnLEbO8P+hxoxiGeJiT7BRRq+eUQ6Y6nEy5vBzyjPOwhJ3GAHvKcXq7o+2Sy9oWvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
-	b=RmFkIMK9LOZME8H8EDnhJYzZRC14oWJgZVs90e0LRTj/XTxSin5S9o8KUi1IjCuO9QG+
-	 X8X2+/IJC8Znr8h5incd5DKLL1G2bl9Jsmd0c2EJZVH91ypiUoKRqgkbVHJKclzDCtsJ4
-	 4X3ObT8a/NQ2mcQJv9h/VaklX0e2jmdxcG592d8VeXMjJhHVa/hQgdYAX7qivqiVeBkfx
-	 Pcg/zSsUBgZ7ye+UBYUOTKFkh9C4OqnOHeWI4CmB0EIriOLGPWdvTAxVvbGafyptnWYNc
-	 AgLgvksuxP1Hv3QNvicKGC3UMZLEnEqG9sKs102/U2SgN++smZdP3WmBYChd0vPDuEw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=OGGzlsWwIEF6f7SQ21Dp4G94uHymFTbUyF+y9ngWSbM=;
+	b=bzfLL3cJkgeLSE06ERrbxQxT7VQ356RXmoeSOUWTy0hEpa+bsAsjiqQwMKYGhC7WLvoY
+	 l7r0SqKqfD7kVPjlC59xfhDc87fnRbYN8NoRz2ltLJ7cYkg2g9BuTUon8Wc2J5aXEQ4jA
+	 uI2nKVWr5JujARD/A34vlp5mk8FK92Xtgx1IQh4nvd6gXwYRdKBDeGg9KzoEYViTG0jQw
+	 8rsIFH2shZFtqZFWGI77v0glTESdoTxkqh4pA6iqbRNlx/ZFMgujbVkSzUUDRCpyIEdL0
+	 KnID0cmYHO5PuKKXDS3FHwBykzmo9MxCa/S91lQ3OZX18Njo9s/WpS05VaxFxm04S3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuuT6i9o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911BB60A261C;
-	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEC060A2635;
+	Mon, 21 Dec 2026 17:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8501F008B3;
-	Mon, 21 Dec 2026 17:14:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuuT6i9o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD1E11F000E7;
+	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873281;
-	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
+	s=k20260515; t=1797873292;
+	bh=OGGzlsWwIEF6f7SQ21Dp4G94uHymFTbUyF+y9ngWSbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m6w8ac1GXBgSr5O7dvxtOt+4QkCMWGN36Kw/XgbjAUfZSTdjb3FlizEreX0iQ1aut
-	 CL7hY9YS88eTcKwZuzkN5mlzEi/XjvDotgtSRvzEu6jy2NiszeY/IKEZKzb2qjBQ6K
-	 Mrm6/toK8l6NtNtF2bUfot6K9NNhTcEpSw24AT4OqcpAYgc/SUM51qFIMjL7AB0Bci
-	 ALGEzTYT4zjckFPeRYDpp+FW4sGg7YQmILN7PUJGA9X4oagPiMmh1NcOrUkREK+/9W
-	 y7BwBChyYap9NDwfL6OnUou8hcod1e+Lj6hFff+FlXzLtUzP4KHk2IpMZiRs0T16tE
-	 kWu83v5R05Vzg==
+	b=CuuT6i9o2njfW8/egGOPbD0muC4yMTxpD4dDA3OGwPeA1PJ5yXhPxENmC7Uf3rB8F
+	 0uu/o1zSadMll3fA9UYk5/Q1V5Fx743ppwjZdXhViqfD/z83k8OhOLllf0hGTnWETJ
+	 4q4JixLt3oETecQ9A5x9IdWnQcsPssi25Fp8kSCiAsF7xI3Hco+psnHLRdyQm8PTlK
+	 OKpbEdDX2S0a7YqifTbJXtxlQsT89+O1HOjdP50sQo+TtUZLxtasLbyjs170eFmU59
+	 diHJ809cYcmQfYaNt7C1hPYdlE6OU0J1Qd41Z6b7+K38UDbcN11hGFCMIElaWqDgGi
+	 pgcazcU9wnA3Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kaixuan Li <kaixuanli0131@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Xi Pardee <xi.pardee@linux.intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	adilger.kernel@dilger.ca,
-	linux-ext4@vger.kernel.org,
+	irenic.rajneesh@gmail.com,
+	david.e.box@intel.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ext4: stop verify_reserved_gdb() one entry short of the block
-Date: Mon, 21 Dec 2026 11:49:20 -0500
-Message-ID: <20261221171316.1184659-45-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86/intel/pmc: Add rugged Panther Lake support to intel_pmc_core
+Date: Mon, 21 Dec 2026 11:49:26 -0500
+Message-ID: <20261221171316.1184659-51-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,323 +68,299 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kaixuan Li <kaixuanli0131@gmail.com>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit eb63eca72747d85cc0ac3e7d8044bba77080a3f1 ]
+[ Upstream commit 62df6f88a76727af69f5f9b4543539b1854fdb7d ]
 
-verify_reserved_gdb() walks the backup group list, reading one __le32 from
-the reserved GDT block per iteration, and bounds the walk after the read:
+Add rugged Panther Lake support to intel_pmc_core driver.
 
-	if (le32_to_cpu(*p++) !=
-	    grp * EXT4_BLOCKS_PER_GROUP(sb) + blk){
-		...
-		return -EINVAL;
-	}
-	if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
-		return -EFBIG;
-
-The block holds exactly EXT4_ADDR_PER_BLOCK(sb) entries, so when gdbackups
-reaches that value the test is false, the loop runs once more, and *p++
-reads one entry past the block before -EFBIG is returned. The same value is
-also the largest gdbackups the function can return, and
-reserve_backup_gdb() then uses it as an index into a block of exactly that
-many entries:
-
-	data = (__le32 *)primary[i]->b_data;
-	data[gdbackups] = cpu_to_le32(blk + primary[i]->b_blocknr);
-
-which writes one entry past. Comparing with >= stops the walk before the
-read and caps the return value one lower, which closes both.
-
-The walk enumerates the groups ext4_list_backups() produces -- the powers
-of 3, 5 and 7 below the group being added -- so EXT4_ADDR_PER_BLOCK of
-them, 256 at a 1K block size and 1024 at 4K, cannot occur within a 32-bit
-group number. The entry the old bound went on to read was therefore never a
-real backup.
-
-Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260919113940.1823559-1-kaixuanli0131@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Reviewed-by: Xi Pardee <xi.pardee@linux.intel.com>
+Link: https://patch.msgid.link/20260819173804.1184250-1-sathyanarayanan.kuppuswamy@linux.intel.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `eb63eca72747` to the checked-out **Linux v7.3.6** tree. The
-original submission reports a KASAN-detected out-of-bounds write during
-an ext4 resize that returned success. The patch rejected that resize
-with `-EFBIG`, also prevented a separately observed out-of-bounds read,
-and passed an ordinary resize control. The three relevant functions in
-this checkout are byte-identical to the versions in the author’s tested
-kernel. The one-line fix applies cleanly and compiles locally. [Original
-submission and test results](https://patch.msgid.link/20260919113940.182
-3559-1-kaixuanli0131@gmail.com)
+**Backport `62df6f88a767` to the checked-out v7.3.6 tree.** On rugged
+Panther Lake, the current PMC probe returns `-ENODEV` at the CPU-model
+check. The patch adds the one missing ID and selects the Panther Lake
+implementation already in this tree. It applies cleanly. I built the
+driver object before and after the change and verified that the compiled
+table gained exactly the intended entry. The local stable rules
+explicitly accept device-ID additions. [Probe code](/home/sasha/linux-
+cve/drivers/platform/x86/intel/pmc/core.c:1946) · [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-## Verification
+### Phase 1 — Commit message
 
-### Phase 1 — Commit message forensics
-
-- **1.1 Record:** `git show` identified the subsystem as `ext4`, the
-  action as *stop*, and the intent as keeping reserved group descriptor
-  table (GDT) verification within one block.
-- **1.2 Record:** The complete commit trailers, in order, are `Signed-
-  off-by: Kaixuan Li <kaixuanli0131@gmail.com>`, `Reviewed-by: Jan Kara
-  <jack@suse.cz>`, `Link: https://patch.msgid.link/20260919113940.182355
-  9-1-kaixuanli0131@gmail.com`, and `Signed-off-by: Theodore Ts'o
-  <tytso@mit.edu>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailers. The author’s test results appear
-  in the submission below the commit-message separator. [Upstream commit
-  ](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/eb6
-  3eca72747d85cc0ac3e7d8044bba77080a3f1)
-- **1.3 Record:** The body describes two consequences of accepting a
-  full block. The verifier can read one more entry, and its caller can
-  use the full count as an array index. The body gives no affected
-  release or crash trace. Its powers-of-3/5/7 argument covers the sparse
-  layout. The local iterator also has a branch that returns every
-  consecutive group. [Backup-group iterator](/home/sasha/linux-
-  cve/fs/ext4/resize.c:732)
-- **1.4 Record:** This is an explicit memory-safety fix. The commit
-  identifies both the invalid read and the subsequent use of the count
-  for a write.
+- **1.1 Record:** Subsystem `platform/x86/intel/pmc`. Action `Add`. The
+  stated intent is to support rugged Panther Lake in `intel_pmc_core`.
+- **1.2 Record:** The five trailers, in order, are `Signed-off-by:
+  Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>`, `Reviewed-
+  by: Xi Pardee <xi.pardee@linux.intel.com>`, the `Link` to the original
+  submission, `Reviewed-by: Ilpo Järvinen
+  <ilpo.jarvinen@linux.intel.com>`, and `Signed-off-by: Ilpo Järvinen
+  <ilpo.jarvinen@linux.intel.com>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Original submission]
+  (https://patch.msgid.link/20260819173804.1184250-1-
+  sathyanarayanan.kuppuswamy@linux.intel.com)
+- **1.3 Record:** The body states the hardware-enablement intent. It
+  gives no affected version, failure report, trace, or root-cause
+  explanation. The probe failure is independently verifiable in the
+  local source.
+- **1.4 Record:** This is an explicit hardware-ID addition. The diff
+  contains no hidden cleanup or secondary fix.
 
 ### Phase 2 — Diff analysis
 
-- **2.1 Record:** `git show --numstat --patch` found one hunk, one
-  insertion, and one deletion, all in `verify_reserved_gdb()` in
-  `fs/ext4/resize.c`. The only edit is `>` to `>=`. [Local
-  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
-- **2.2 Record:** Let `N` be `EXT4_ADDR_PER_BLOCK(sb)`, the block size
-  divided by four. After validating entry `N - 1`, the old code
-  increments the count to `N` and continues. If iteration ends there, it
-  returns `N`. If another group follows, it first reads entry `N`. The
-  patch returns `-EFBIG` immediately after validating entry `N - 1`.
-  Every successful return is therefore a valid append index. [Capacity
-  definition](/home/sasha/linux-cve/fs/ext4/ext4.h:343) · [Verification
-  loop](/home/sasha/linux-cve/fs/ext4/resize.c:788)
-- **2.3 Record:** `reserve_backup_gdb()` propagates a negative result
-  before requesting journal write access. On success, it writes one
-  `__le32` at `data[gdbackups]`. That connects the old equality case
-  directly to a four-byte write past the block. [Error
-  handling](/home/sasha/linux-cve/fs/ext4/resize.c:1066) · [Append
-  operation](/home/sasha/linux-cve/fs/ext4/resize.c:1094)
-- **2.4 Record:** The fix is surgical and introduces no API, allocation,
-  locking, or disk-format change. Its behavioral cost is precise. Both
-  callers now reject a completely full list, including `add_new_gdb()`,
-  which uses the count for accounting. The author’s ordinary resize
-  control succeeded with the same resulting size before and after the
-  change. [Second caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) ·
-  [Test results](https://patch.msgid.link/20260919113940.1823559-1-
-  kaixuanli0131@gmail.com)
+- **2.1 Record:** One file, `drivers/platform/x86/intel/pmc/core.c`,
+  **+1/−0**. The sole hunk changes the static `intel_pmc_core_ids[]`
+  table. It modifies no function.
+- **2.2 Record:** Before the change, Intel family 6 model `0xCC` selects
+  `ptl_pmc_dev`, while model `0xE5` misses the table. The added row
+  makes `0xE5` select the same descriptor during probe. [CPU
+  definitions](/home/sasha/linux-cve/arch/x86/include/asm/intel-
+  family.h:154) · [Match table](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1851)
+- **2.3 Record:** The mechanism is a missing hardware match.
+  `x86_match_cpu()` checks vendor, family and model. On a miss,
+  `pmc_core_probe()` returns `-ENODEV` before Panther Lake
+  initialization and registration of PMC diagnostics. [CPU
+  matcher](/home/sasha/linux-cve/arch/x86/kernel/cpu/match.c:36) ·
+  [Probe](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1946)
+- **2.4 Record:** The exact-model match limits regression exposure. The
+  meaningful hardware risk is that the existing register map and D3
+  power-state handling now run on the rugged variant. I verified the
+  descriptor and callbacks in source. Runtime behavior on that hardware
+  remains unverified. [Panther Lake implementation](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/ptl.c:548)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Range-limited `git blame` attributed the current
-  comparison to `617ba13b31fb`, the 2006 ext4 symbol rename. Inspecting
-  `ac27a0ec112a`, the initial ext3-to-ext4 copy, found both the same `>`
-  comparison and the indexed write. `fs/ext4` is absent from `v2.6.18`,
-  and both lines are present in `v2.6.19`. The initial ext4 commit is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** No `Fixes` trailer was present to follow. The blame
-  and historical file checks independently established the origin in
-  ext4.
-- **3.3 Record:** The path-limited file history identified
-  `c72df9f928efd`, which passed the group limit into the verifier, and
-  `b1489186cc839`, which rejects online resize with `sparse_super2`.
-  Both changes are reflected in the local source. Neither corrects the
-  full-block comparison. The candidate is a standalone patch.
-- **3.4 Record:** Author-filtered `fs/ext4` history identified another
-  resize-related contribution by Kaixuan Li, `46b2ccfab37b4`, concerning
-  the `GROUP_ADD` userspace structure. `MAINTAINERS` lists Theodore Ts’o
-  as ext4 maintainer and Jan Kara as an ext4 reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:9852)
-- **3.5 Record:** Comparing the candidate’s parent with local `HEAD`
-  found differences elsewhere in `resize.c`. Hashing the complete bodies
-  of `ext4_list_backups()`, `verify_reserved_gdb()`, and
-  `reserve_backup_gdb()` found all three identical across local `HEAD`,
-  the candidate’s parent, and the author’s tested `v7.2.4` source. No
-  prerequisite is needed.
+- **3.1 Record:** Blame traces the Panther Lake-L PMC entry and
+  descriptor to `d31feed799c1a`, first present in v6.15-rc1. Commit
+  `dedcf8e104414` introduced the rugged CPU model definition, first
+  present in v7.2-rc1. Both are ancestors of local `HEAD`. This
+  establishes when the two prerequisites became available.
+- **3.2 Record:** There is no `Fixes` target to follow. The two
+  prerequisite commits were checked directly.
+- **3.3 Record:** The local file history includes Nova Lake support
+  (`41354f4c8a791`) and a PMT read-result fix (`408b87a481e3a`). The
+  local `core.c` is byte-for-byte identical to the candidate’s parent,
+  so neither change creates a backport conflict.
+- **3.4 Record:** Srinivas Pandruvada has multiple commits in the Intel
+  x86 platform subsystem, including ISST fixes. The PMC-specific author
+  search found no earlier commit by him under that path in `HEAD`.
+  Reviewer Xi Pardee is a listed PMC maintainer and authored the
+  existing Panther Lake table entry. Ilpo Järvinen is a listed x86
+  platform maintainer. [PMC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:13382) · [x86 platform maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:29629)
+- **3.5 Record:** The added row needs `X86_MATCH_VFM`,
+  `INTEL_PANTHERLAKE_R`, and `ptl_pmc_dev`. All three resolve locally.
+  The candidate stands alone.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig -c eb63eca72747` recovered the original thread
-  by author and subject after its patch-ID lookup returned a server
-  error. `b4 dig -a` found one revision, v1. Applying the posted and
-  committed patches separately to copies of the local file produced
-  byte-identical results. Jan Kara gave his review on October 21. The
-  five-message thread contained no NAK, requested code change, or
-  explicit stable nomination. [Original
-  thread](https://lore.kernel.org/linux-
-  ext4/20260919113940.1823559-1-kaixuanli0131@gmail.com/T/) · [Jan
-  Kara’s review](https://lore.kernel.org/linux-
-  ext4/mlx7il3nok35qeppdkafrqgztvazj3fc44xrp2umziye5ox24m@xwg43blfi3jn/)
-- **4.2 Record:** `b4 dig -w` and the original mail headers confirmed
-  that Theodore Ts’o and Andreas Dilger were addressed. Jan Kara, Baokun
-  Li, Ojaswin Mujoo, Ritesh Harjani, Zhang Yi, `linux-ext4`, and `linux-
-  kernel` were copied.
-- **4.3 Record:** Reading the mbox from `b4 dig -m` verified the
-  author’s stock-versus-patched results. The stock kernel reported a
-  KASAN fault on the write while returning resize success. A separate
-  test reported a KASAN fault on the read. The patched kernel returned
-  `-EFBIG` in both cases, and the ordinary control resize succeeded. The
-  report came from the author. Separately, Syzbot CI recorded successful
-  patched build, boot, and fuzz checks. The number of affected
-  production users is unknown. [Author’s
-  report](https://lists.openwall.net/linux-ext4/2026/09/19/1) · [CI resu
-  lts](https://ci.syzbot.org/series/043bbdcc-18aa-452f-a389-
-  f14aa2d58ca5)
-- **4.4 Record:** The submission and maintainer reply identify a single
-  patch. The November follow-up was a reminder referring to the existing
-  reviewed change. No companion patch was requested. [Author follow-
-  up](https://lists.openwall.net/linux-kernel/2026/11/16/917)
-- **4.5 Record:** Direct stable-archive requests returned HTTP 403,
-  including on retry. The archive mirror returned “No results found” for
-  the subject and for the verifier name over the submission-to-review
-  period. A control search on the mirror found the five ext4 messages.
-  No separate stable discussion was verified.
+- **4.1 Record:** `b4 dig` matched the committed diff by patch ID. It
+  found one revision, v1, posted August 19, 2026. Xi Pardee supplied a
+  review on August 24. Ilpo Järvinen acknowledged taking the patch on
+  September 17. The three-message thread contains no objection,
+  requested revision, hardware-test result, or stable nomination.
+  [Mailing-list thread](https://lore.kernel.org/platform-driver-
+  x86/20260819173804.1184250-1-
+  sathyanarayanan.kuppuswamy@linux.intel.com/T/)
+- **4.2 Record:** `b4 dig -w` identified submitter Kuppuswamy
+  Sathyanarayanan, author Srinivas Pandruvada, Rajneesh Bhardwaj, David
+  E Box, Hans de Goede, Ilpo Järvinen, and the `platform-driver-x86` and
+  `linux-kernel` lists. Xi Pardee’s review is independently visible in
+  the reply. [Review
+  reply](https://lore.kernel.org/r/459275dc-64ab-4bf8-b6ef-
+  acf2d33d760d@linux.intel.com)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  thread and targeted archive search yielded no separate bug report. The
+  number of affected users is unknown.
+- **4.4 Record:** The maintainer reply identifies the patch as `1/1`.
+  The revision and submitter searches found no companion patch for this
+  PMC change.
+- **4.5 Record:** Stable-list searches by subject terms and by CPU-
+  ID/driver name returned no matches. I found no stable-specific
+  technical objection or nomination in those searches.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The diff modifies only `verify_reserved_gdb()`.
-  Semcode was unavailable, so I used scoped `git grep` and read the
-  function bodies.
-- **5.2 Record:** The helper has two direct callers. `add_new_gdb()`
-  verifies a reserved block before consuming it as a descriptor block.
-  `reserve_backup_gdb()` verifies reserved blocks before appending
-  backup addresses. Both run during online group addition. [Descriptor-
-  block caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) · [Append
-  caller](/home/sasha/linux-cve/fs/ext4/resize.c:1066)
-- **5.3 Record:** The verifier calls `ext4_list_backups()`, reads and
-  endian-converts each stored address, and calls `ext4_warning()` on
-  mismatch. Its error results distinguish an address mismatch
-  (`-EINVAL`) from exhausting capacity (`-EFBIG`). [Verifier
-  body](/home/sasha/linux-cve/fs/ext4/resize.c:776)
-- **5.4 Record:** Tracing the resize and group-add ioctls showed that
-  both routes reach `ext4_flex_group_add()` and `ext4_add_new_descs()`,
-  which selects the appropriate caller. Both ioctl routes require a
-  writable mount and pass through `ext4_resize_begin()`, which enforces
-  `CAP_SYS_RESOURCE`. This is a privileged userspace operation. [Ioctl
-  entry](/home/sasha/linux-cve/fs/ext4/ioctl.c:1736) · [Capability
-  check](/home/sasha/linux-cve/fs/ext4/resize.c:46) · [Caller
-  selection](/home/sasha/linux-cve/fs/ext4/resize.c:1252)
-- **5.5 Record:** A scoped search found one `data[gdbackups]` append in
-  `resize.c`. The nearby double-indirect pointer walk already wraps on
-  `++data >= end`. That check bounds a different pointer and does not
-  protect the append. [Adjacent boundary check](/home/sasha/linux-
-  cve/fs/ext4/resize.c:1072)
+- **5.1 Record:** The only changed object is `intel_pmc_core_ids[]`.
+- **5.2 Record:** `pmc_core_probe()` is its runtime consumer.
+  `MODULE_DEVICE_TABLE(x86cpu, intel_pmc_core_ids)` also exposes the
+  table for module matching. [Table declaration and
+  export](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1824)
+- **5.3 Record:** After a successful match, probe reads
+  `cpu_id->driver_data` and calls the descriptor’s initializer. For
+  `ptl_pmc_dev`, `ptl_core_init()` runs `ptl_d3_fixup()` and then
+  `generic_core_init()`. Successful probe reaches
+  `pmc_core_dbgfs_register()`, which creates `slp_s0_residency_usec`.
+  [Initializer](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/ptl.c:567) · [Diagnostic
+  registration](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1446)
+- **5.4 Record:** For a firmware-enumerated `INT33A1` device, the
+  platform bus invokes `pmc_core_probe()`, which checks the boot CPU.
+  The missing match is encountered during device binding, before
+  userspace can read the driver’s residency diagnostic. No userspace
+  action is required to encounter it. [Driver
+  registration](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:2140) · [Platform probe
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1506)
+- **5.5 Record:** Arrow Lake-H and Arrow Lake-U also share one
+  descriptor in this table. The separate legacy platform-device table
+  explicitly reserves itself for older systems that may lack ACPI
+  enumeration. It needs no rugged Panther Lake entry. [Sibling
+  entries](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1848) · [Legacy enumeration
+  rationale](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/pltdrv.c:8)
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile independently identifies version 7.3.6.
-  The checked-out source contains both the old comparison and the
-  append. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
-  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a one-
-  line offset and no edits required. I also applied the actual diff to a
-  temporary copy of the local file and compiled it with this checkout’s
-  Kbuild configuration. It produced an x86-64 `resize.o`. I did not boot
-  or runtime-test the patched v7.3.6 kernel.
-- **6.3 Record:** Scoped history searches and source inspection found no
-  equivalent fix. The related `b55c3cd102a6` check rejects reserved GDT
-  blocks when the resize-inode feature is missing. It does not bound the
-  count returned by the verifier. [Existing guard](/home/sasha/linux-
-  cve/fs/ext4/resize.c:54)
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. This checkout defines rugged model `0xE5` and builds
+  `ptl.o` into the PMC driver, but its match table omits `0xE5`. [CPU
+  ID](/home/sasha/linux-cve/arch/x86/include/asm/intel-family.h:155) ·
+  [Driver Makefile](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/Makefile:6)
+- **6.2 Record:** The original diff passed `git apply --check`. I
+  applied it to a temporary copy of the local sources and built
+  `intel_pmc_core.o`. No adjustment was required.
+- **6.3 Record:** The full local table and its compiled entries contain
+  no equivalent match. A path-limited history search also found no
+  alternate rugged-PMC fix.
 
-### Phase 7 — Subsystem and maintainer context
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
-  is ext4 online resize. The ext4 Makefile includes `resize.o`, and the
-  local configuration enables `CONFIG_EXT4_FS=y`. [Build
-  definition](/home/sasha/linux-cve/fs/ext4/Makefile:6)
-- **7.2 Record:** The last 20 local `fs/ext4` commits show active
-  maintenance, including bounds, locking, and mount fixes. The narrower
-  `resize.c` history and blame establish that this particular comparison
-  dates to ext4’s introduction.
+- **7.1 Record:** **PERIPHERAL**, under the requested classification.
+  This is an Intel x86 platform power-management driver, with the change
+  scoped to one CPU model.
+- **7.2 Record:** The subsystem is active. Its 20 most recent local
+  changes include telemetry discovery work and a November 23 Nova Lake
+  S0ix telemetry correction, `082745c54e43b`.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to privileged online growth of an
-  ext4 filesystem using reserved GDT blocks. The author demonstrated the
-  fault with a specially prepared non-sparse layout. The `mke2fs` source
-  rejects enabling the resize inode without sparse superblocks, which
-  explains why an ordinary newly formatted filesystem is unlikely to
-  encounter it. [Formatter check](https://github.com/tytso/e2fsprogs/blo
-  b/master/misc/mke2fs.c#L2775-L2781)
-- **8.2 Record:** The trigger is a full backup-address list during
-  growth. The local non-sparse iterator enumerates consecutive groups,
-  so the commit body’s sparse-layout argument cannot establish
-  unreachability. The author observed the fault through privileged
-  resize. No timing race is required. [Iterator](/home/sasha/linux-
-  cve/fs/ext4/resize.c:750) · [Author’s
-  report](https://lists.openwall.net/linux-ext4/2026/09/19/1)
-- **8.3 Record:** **High severity.** The evidence establishes an invalid
-  kernel-memory read and write. The write case matters particularly
-  because the operation reported success. Production data loss and
-  privilege escalation are unverified and do not factor into the
-  recommendation.
-- **8.4 Record:** The benefit is preventing demonstrated kernel-memory
-  corruption in a narrow administrative path. Regression risk is low.
-  The change affects the full-block boundary, both callers already
-  propagate the error, and the ordinary resize control passed.
+- **8.1 Record:** The affected population is rugged Panther Lake systems
+  with `CONFIG_INTEL_PMC_CORE` enabled and a PMC platform device
+  available to probe. [Driver configuration](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/Kconfig:6)
+- **8.2 Record:** Every probe that reaches the CPU lookup on Intel
+  family 6 model `0xE5` encounters the omission. The model comparison is
+  deterministic. It requires neither a race nor an unprivileged trigger.
+- **8.3 Record:** **MEDIUM** functional severity. The driver cannot bind
+  and provide its PMC diagnostics on this model. The evidence
+  establishes that failure. It does not establish a crash, data loss, or
+  failure to enter low-power states.
+- **8.4 Record:** Benefit is high for the affected hardware. Regression
+  risk is low: the compiled-table comparison preserved all 30 original
+  entries in order and found one additional entry pointing to
+  `ptl_pmc_dev`. Physical-hardware validation is the remaining
+  uncertainty.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the author’s KASAN
-  results, identical relevant code in this checkout, subsystem review,
-  clean application, and successful local compilation. The limiting
-  factors are the unusual filesystem layout and the lack of a local
-  runtime test. Production incidence remains unknown.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6):
+- **9.1 Record:** Evidence for backporting includes the deterministic
+  probe failure, both prerequisites in `HEAD`, two maintainer reviews,
+  clean application, and successful object and table checks. The
+  evidence limits are the absence of a rugged-hardware runtime result
+  and an affected-user count.
+- **9.2 Record:**
 
-  | Criterion | Result | Evidence |
+  | Stable criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | The bound preserves a valid
-  append index. The author tested both failures and a successful
-  control. |
-  | Fixes a real bug affecting users | PASS | A privileged userspace
-  resize completed after an invalid kernel write. |
-  | Fixes an important issue | PASS | KASAN independently identified the
-  read and write cases in the author’s tests. |
-  | Small and contained | PASS | One comparison in one private helper,
-  `+1/-1`. |
-  | No new feature or API | PASS | The existing error return handles the
-  full-block case. |
-  | Applies to this tree | PASS | Clean dry run and successful build of
-  the patched local translation unit. |
+  | Obviously correct and tested | PASS | Built before and after.
+  Verified the exact model, flags, and descriptor in the compiled table.
+  Hardware operation remains unverified. |
+  | Real user impact or device ID | PASS | The missing ID prevents the
+  PMC driver from binding on this model. |
+  | Serious crash, security, corruption, or deadlock | FAIL | The
+  verified impact is loss of driver functionality. The device-ID rule
+  independently qualifies the change. |
+  | Small and contained | PASS | One insertion in one existing table. |
+  | No new feature implementation or API | PASS | The row reuses the
+  existing Panther Lake implementation and interfaces. |
+  | Applies to the local tree | PASS | The original diff applies cleanly
+  and the patched driver object builds. |
 
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a tested memory-safety correction.
-- **9.4 Record:** The demonstrated write past the block, including a
-  successful return to userspace, warrants the one-line correction in
-  v7.3.6.
+- **9.3 Record:** The applicable exception is **a new hardware ID in an
+  existing driver**. The local rules explicitly allow this. [Stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:15)
+- **9.4 Record:** Include the original one-line change in v7.3.6. It
+  resolves the model-specific probe rejection without a prerequisite
+  backport.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master` and read `git show
+--format=fuller`. The author, body, and five trailers match the supplied
+candidate. |
+| 2 | Inspected the patch and `--numstat`, both CPU definitions, the
+complete match table, and `x86_match_cpu()`. Confirmed one added row and
+the unmatched-model return path. |
+| 3 | Used line-limited `git blame` on `core.c`, `ptl.c`, and `intel-
+family.h`. Read both prerequisite commits and checked ancestry against
+`HEAD` and adjacent release tags. Reviewed file, author, and subject
+histories with path limits. Checked reviewer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read all three
+messages. Direct web fetches failed. Targeted `lei` queries recovered
+the thread from lore and returned no stable-list match. |
+| 5 | Used `git grep` and source inspection for table consumers,
+platform probe dispatch, ACPI IDs, descriptor callbacks, debugfs
+registration, and sibling entries. Semcode was unavailable. |
+| 6 | Checked `git describe HEAD`, the Makefile version, ancestry,
+recent file history, and blob identity. Local `core.c` and the upstream
+parent both resolve to `9f77c0716e598`. The clean-apply check and
+temporary-source build passed. |
+| 7 | Read the PMC Kconfig, Makefile, maintainer records, and 20 most
+recent commits under the PMC directory. |
+| 8 | Built the unpatched and patched `intel_pmc_core.o` with the driver
+selected for the object build. Used `objdump`, `objcopy`, and `nm` to
+verify the table grew from 30 to 31 entries, only `06:E5` was added, and
+it resolves to the same descriptor as `06:CC`. No rugged-hardware probe
+or suspend/resume test was performed. |
+| 9 | Checked the six criteria against the local stable rules and
+confirmed the candidate is in mainline history. The decision rests on
+the verified device-ID addition and its applicability to this checkout.
+|
 
 **YES**
 
- fs/ext4/resize.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/x86/intel/pmc/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-index 2c5b851c552a6..229623eb6092a 100644
---- a/fs/ext4/resize.c
-+++ b/fs/ext4/resize.c
-@@ -796,7 +796,7 @@ static int verify_reserved_gdb(struct super_block *sb,
- 				     blk);
- 			return -EINVAL;
- 		}
--		if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
-+		if (++gdbackups >= EXT4_ADDR_PER_BLOCK(sb))
- 			return -EFBIG;
- 	}
- 
+diff --git a/drivers/platform/x86/intel/pmc/core.c b/drivers/platform/x86/intel/pmc/core.c
+index 9f77c0716e598..71be313bdf0e1 100644
+--- a/drivers/platform/x86/intel/pmc/core.c
++++ b/drivers/platform/x86/intel/pmc/core.c
+@@ -1849,6 +1849,7 @@ static const struct x86_cpu_id intel_pmc_core_ids[] = {
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_U,	&arl_h_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_LUNARLAKE_M,	&lnl_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,	&ptl_pmc_dev),
++	X86_MATCH_VFM(INTEL_PANTHERLAKE_R,	&ptl_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,	&wcl_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE,		&nvl_s_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE_L,		&nvl_h_pmc_dev),
 -- 
 2.53.0
 
