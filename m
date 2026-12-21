@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845948;
-	b=ta0dvmbthjhPEm2R1uAvsvoj7mTWMH9OR73NXsC8gZujMQ4TnG4FCYQsruwEfD90EAZO
-	 DBzr6TqJUoZz4XxqAVPaGSss3v2RwUztdnsgoCxqCth0wGVeU/o8egv1p7+HjYcXcYzFL
-	 9qkkLJ4VkeCW7S72IfmrmXPcqAf19CKIy0M4cw5IVV4K3TIVs4a/aFJ/b9QgWVACL5Jxj
-	 ga5ZMschhjGRDyJ2i3eORLhz2wO6ccGxgru4MS/WOYNnI+YFr9eG2jEolzSaZrFliRsDH
-	 /UxxlCBULTNRcMcGDmPyGmHNQ8gcm65PSl1DDSR5x4IAd3wmXpYLxy/gw+xfBJX3Ncw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845948;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=;
-	b=xU+ay7egErJ6E+KihQye13EaQXQiF6ilbwchs3cSlnqa7nh6zXx73S5kWbbRSlZqd1T9
-	 YTG+TJubVylbSspvBUprQudDo+qp98oNcjA816HFdd6qMh38Y134p7xtrhPPuqwE68Aaz
-	 ToqFd0ozYp6Kl0vY4TePJ5uvScNNot49Fex+224/XANtydrB8KzqKCOL4LBRIn7sCSE/Q
-	 NpBOod8LfYkAxSzmxvmNx7tzBF5QIeSq+/S0qfNlE5OVsEZYtQIXxyduBDGnXsrtWtZId
-	 RLESqkEa2xxNr75xy8oLDjhdTTU570ZCnIogOFVDSsWJKTE3Xnf5MDkG2wVVlyzw6yw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b="NIY/J0qk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
-Received: from sender5-pp-e108.zoho.com (sender5-pp-e108.zoho.com [165.173.182.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797846073;
+	b=LSVnEAgBkO39AfItQijW67/MQC917qpXo68uYhFhAxw3gWFzAIohXCwPoWOYHCX7VHf1
+	 UiLXynA+BYs3VHNs9NWRKUAJEO24l7WCqCxNkD10mA1daw0GbRA7o8rPmghjUN26g+Uyz
+	 CDddc8MrbTzHBuQ2gE56VFQZFCghudgp8Js6HbJ837GepulDCBKBayRrxMKBZC4xJx7qE
+	 BC+brUiS42QdBHLThNyByGmz9CYO47oKLgOMaanIDJsAhcYVv/1CyHJUxWP+RzlZGP5K8
+	 QhPjKhSdsc4Ccuk5rVMfDIPJfU7b+xSfarpAWwlLStR9K9hwcnf/H3eyn3ikuaqPJTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846073;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lmaXj0fbCTFFI5fAQEO4wQPMOEBfQgPP9zord3WJCjk=;
+	b=Kj8EIgpssq1+8CanyH4kwY0L/KoGA4LbT0/TqOdupYsUP1c2bTsxnEzWzOKCaL1CcqfN
+	 tc8UVdxiveO3GBvHrPHLlje1SaS2ERzruPgNgACBoHEsP7rVkx8qEq+YQm4UqsayA3Uu+
+	 NtZZysaPr5JYgiciFrFbnAvuQb4/kdts/QYmoL8rIe1W0Rk7M3IYuACYyYd5NSbjrmr3b
+	 5JSwPNK46W5WSmEQjjdQ4Oqq3bpBff8JN7Ww6e3NEQmBxqJlPFpAwy3/8h7/mBSG+0+OB
+	 GTEc6zqHH4jH6MoDce1qzRZfQ+IQ+ICBC7QYn9aULcWmD9NFUm2XRK15FramhRXhn0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjaKw38z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717FE606A31A;
-	Mon, 21 Dec 2026 09:39:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED6D606A31A;
+	Mon, 21 Dec 2026 09:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NIY/J0qk
-ARC-Seal: i=1; a=rsa-sha256; t=1797845387; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=F9BzRDHivcty+azzPWxNKVYJeNHQNRBpSW9wIaHqdMX/TfefTjs6Erh0kZ/J6iBN9S1XhnXU2IjwwLscYPKri7pcRFVV1uyf2rLDkwAOkag2ikn3v6ipcylb30JeaXDk924vCSVwRn1965oeBIAyFtNoqIIHQQs1rmYlIpQm41s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797845387; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; 
-	b=ezV6dBv0OxHp5Y3CRdieZ+7DmlDCUhVqPuisL/iPr/r9KpvHUJw3GtXK9vbNK4qtDkne5upPZfIql2MXVWXUmBS1VlgKUIr18cEtUCGahnYWFBiAwzG3qwWSd3JoLKG2UtxmXszFycOXthOS3+nlDXlLBU1qtSpWSKw2sNs37lQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=NIY/J0qkfUZMsllQXM3h5+vSQOp6vk3bz1bCqyMoCU/0AW2q4s9vCnELNgz6i9aOFkPtRiT2gprTFyR23E9IRcjAktKjOtz/6vUqTLvxIDGY/6qyik+t7aE1Bdg8M6Ma2+B9iFJpB2G56rqGcPBoYvqhBU/epAXyrkeONwIiCjY=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17978453865131007.189795171161;
-	Mon, 21 Dec 2026 01:29:46 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH 9/9] hwmon: (it87) Restore limits and settings after resume
-Date: Mon, 21 Dec 2026 01:28:29 -0800
-Message-ID: <20261221092829.1053733-10-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
-References: <20261221092829.1053733-1-brian@bmak.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjaKw38z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE8B1F000D9;
+	Mon, 21 Dec 2026 09:41:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797846072;
+	bh=lmaXj0fbCTFFI5fAQEO4wQPMOEBfQgPP9zord3WJCjk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=JjaKw38zO7CPmL2n8+ohbCJxebdD21FL5UtowXFoj3XVaZXKBt4xKsFjMf8LiYiqY
+	 JLMFA+l+dPVoEVossmbksIPll9rqkyuHpcKIn13tOptxB0HwYTn1aeUGSwZDIxBNaY
+	 to+eAJh5h+z4qvQxPubQeh09eINZNYM0BDBWyUPw83qEaMgDN81kwwyX8TO1IijPeW
+	 Bl4TYpq7eMl9ezful854gNPxWTpx9i5m23scPgfsVQBZQL/400acHeM835S6VZscXN
+	 kbKMDdekH1ZKC95vpeLTTEWXBEcwBFiJrzlOk6J44vo7De45UmOjELrnLL/6GHlhQc
+	 qnsz6qhCmPaCQ==
+Message-ID: <1202461f-3e8a-456d-8103-5b5528aac203@kernel.org>
+Date: Mon, 21 Dec 2026 10:41:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,168 +51,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: maxim,max77843: Describe the
+ charger child
+To: jiangtianyou189@gmail.com, cw00.choi@samsung.com, sre@kernel.org,
+ lee@kernel.org, robh@kernel.org, conor+dt@kernel.org
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, mfd@lists.linux.dev,
+ linux-samsung-soc@vger.kernel.org
+References: <20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com>
+ <20261220-power-supply-max77843-charger-v2-1-d84ae3806cad@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261220-power-supply-max77843-charger-v2-1-d84ae3806cad@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Some systems reset the chip during suspend, which loses the limits and beep
-settings set by the user. This was seen with IT8696E on a Gigabyte Z890
-AORUS ELITE WIFI7, where the limits and beep settings are back at their
-defaults after resume from S3.
+On 20/12/2026 15:54, Jiang Tianyou via B4 Relay wrote:
+> +
+>    extcon:
+>      $ref: /schemas/extcon/maxim,max77843.yaml
+>  
+> @@ -72,6 +86,10 @@ examples:
+>              interrupts = <5 IRQ_TYPE_EDGE_FALLING>;
+>              reg = <0x66>;
+>  
+> +            charger {
+> +                compatible = "maxim,max77843-charger";
 
-Refresh the cached register values before suspend, and write the voltage,
-fan, and temperature limits, the temperature offsets, and the beep settings
-back on resume. On chips with fan clock dividers, restore those as well,
-since the fan limits depend on them.
+There are no resources here, so can't it be folded into the parent node?
 
-Do not restore the fan control settings, since the BIOS can set its own
-values. On this board, it sets its own fan curves again before the driver
-resumes. The nct6775 and w83627ehf drivers do not restore fan control
-either.
+For the record, the original work from 2015 was apparently never merged.
 
-This applies to all chips supported by the driver, but has only been tested
-on IT8696E. If the chip was not reset, the same values are written again.
-
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- drivers/hwmon/it87.c | 83 ++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 73 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index ecb22f9b0f52..097bf02afb9c 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -1827,6 +1827,18 @@ static ssize_t set_fan(struct device *dev, struct device_attribute *attr,
- 	return count;
- }
- 
-+static void it87_write_fan_div(struct it87_data *data)
-+{
-+	u8 val;
-+
-+	val = it87_read_value(data, IT87_REG_FAN_DIV) & 0x80;
-+	val |= (data->fan_div[0] & 0x07);
-+	val |= (data->fan_div[1] & 0x07) << 3;
-+	if (data->fan_div[2] == 3)
-+		val |= 0x1 << 6;
-+	it87_write_value(data, IT87_REG_FAN_DIV, val);
-+}
-+
- static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 			   const char *buf, size_t count)
- {
-@@ -1835,7 +1847,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 	int nr = sensor_attr->index;
- 	unsigned long val;
- 	int min, err;
--	u8 old;
- 
- 	if (kstrtoul(buf, 10, &val) < 0)
- 		return -EINVAL;
-@@ -1844,8 +1855,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 	if (err)
- 		return err;
- 
--	old = it87_read_value(data, IT87_REG_FAN_DIV);
--
- 	/* Save fan min limit */
- 	min = FAN_FROM_REG(data->fan[nr][1], DIV_FROM_REG(data->fan_div[nr]));
- 
-@@ -1860,12 +1869,7 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 		else
- 			data->fan_div[nr] = 3;
- 	}
--	val = old & 0x80;
--	val |= (data->fan_div[0] & 0x07);
--	val |= (data->fan_div[1] & 0x07) << 3;
--	if (data->fan_div[2] == 3)
--		val |= 0x1 << 6;
--	it87_write_value(data, IT87_REG_FAN_DIV, val);
-+	it87_write_fan_div(data);
- 
- 	/* Restore fan min limit */
- 	data->fan[nr][1] = FAN_TO_REG(min, DIV_FROM_REG(data->fan_div[nr]));
-@@ -4256,6 +4260,61 @@ static void it87_resume_sio(struct platform_device *pdev)
- 	superio_exit(data->sioaddr, has_noconf(data));
- }
- 
-+/*
-+ * The chip can be reset during suspend. Restore the limits, temperature
-+ * offsets, and beep settings from before. Do not restore the fan control
-+ * settings, since the BIOS can set its own values before the driver resumes.
-+ */
-+static void it87_restore_settings(struct it87_data *data)
-+{
-+	int i;
-+	u8 reg;
-+
-+	for (i = 0; i < NUM_VIN_LIMIT; i++) {
-+		if (!(data->has_in & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_VIN_MIN(i), data->in[i][1]);
-+		it87_write_value(data, IT87_REG_VIN_MAX(i), data->in[i][2]);
-+	}
-+
-+	/* The fan limits depend on the clock dividers of older chips */
-+	if ((data->has_fan & 0x07) && !has_16bit_fans(data))
-+		it87_write_fan_div(data);
-+
-+	for (i = 0; i < NUM_FAN; i++) {
-+		if (!(data->has_fan & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_FAN_MIN[i],
-+				 data->fan[i][1] & 0xff);
-+		if (has_16bit_fans(data))
-+			it87_write_value(data, IT87_REG_FANX_MIN[i],
-+					 data->fan[i][1] >> 8);
-+	}
-+
-+	/* Bit 7 enables writing the temperature offsets */
-+	reg = it87_read_value(data, IT87_REG_BEEP_ENABLE) & ~0x87;
-+	it87_write_value(data, IT87_REG_BEEP_ENABLE,
-+			 reg | (data->beeps & 0x87));
-+
-+	for (i = 0; i < data->num_temp_limit; i++) {
-+		if (!(data->has_temp & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_TEMP_LOW[i], data->temp[i][1]);
-+		it87_write_value(data, IT87_REG_TEMP_HIGH[i], data->temp[i][2]);
-+		if (has_temp_offset(data) && (data->beeps & 0x80))
-+			it87_write_value(data, IT87_REG_TEMP_OFFSET[i],
-+					 data->temp[i][3]);
-+	}
-+}
-+
-+static int it87_suspend(struct device *dev)
-+{
-+	/* Update the settings to restore on resume, see it87_resume() */
-+	it87_update_device(dev);
-+
-+	return 0;
-+}
-+
- static int it87_resume(struct device *dev)
- {
- 	struct platform_device *pdev = to_platform_device(dev);
-@@ -4275,6 +4334,10 @@ static int it87_resume(struct device *dev)
- 	it87_check_tachometers_reset(pdev);
- 	it87_check_tachometers_16bit_mode(pdev);
- 
-+	/* Without valid data, there is nothing to restore */
-+	if (data->valid)
-+		it87_restore_settings(data);
-+
- 	it87_start_monitoring(data);
- 
- 	/* force update */
-@@ -4287,7 +4350,7 @@ static int it87_resume(struct device *dev)
- 	return 0;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, NULL, it87_resume);
-+static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, it87_suspend, it87_resume);
- 
- static struct platform_driver it87_driver = {
- 	.driver = {
--- 
-2.56.1
-
+Best regards,
+Krzysztof
