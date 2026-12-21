@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854652;
-	b=ugsUc1aUnUd8ZPnqA4r1eLVhtnTyXC4C8QF6c0znZsBS3VEkG6fxtN5XjNAsuUI0UI4k
-	 jCfOwapfUx/3e2ZBSAHrnpJJiXwop2ebIubHIlfD5QYyEZn5ZWv2FEnbckWkYPmSmSq73
-	 jjWEse0qbsiCnHoFtKnvfctwSEu59DjUdGMwp0K3GLEAkYccwX8HPVPv1+eVCCF25wo5/
-	 SnzO+z9fsCpxx1ZgFaUWgahN35kB1avKI3peKVLk6pBkxo7XKnoU8LMOjLmpffHr0R5AK
-	 dCyR1mX22cALyhRb6O9vlNxVjGcA87pRmyHyH/AtDTsns5ft7fyKjqSxA9HAZWfCK+g==
+	t=1797854654;
+	b=qODkKO6VAl62anacMBZeSUTyhtRgcYFp9dN5QCyw3V/K0OocRzNFjAqYN9kfHEEc05zj
+	 PYqVqGXI8Dk5oPt6SJl1Zugnq4EQxFmC/5ZwIfwYOoxem+feNXqZ1HkLW8pnE9vFghutN
+	 A1Z0LWzW+7+SHBZX9xowVEUCSpHdqS9YQABAdEYAW25cPlWejq6wFE3b8KSUbfjJ4pIFt
+	 XGBj32Rw7WqfKauiMrnCwmE7gPMBBU+F06QHIT0yDCh8RScOF/TgdTDgLfL6Q8MLRr4Zs
+	 uhjl3/COfT/EbegcfdTAI4lDVWDfOayTLNYfoJLdz1Y2FYMAE04VAezYcoUNskBjQFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854654;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=H3G6xe/RoaItbPRrSt+sQq1XkcJB/s2lDpgoYcbUuRM=;
-	b=MfuzZJyvsvmUHa/A3Z2LX1oAQJxUO6u2tNiHGuKpH+xyRaSfy9Kz8NTf/QlBCNPWrs2U
-	 fwmTPOr/8Bxpr4EfQ8tVD+1iMofgVU3tg7crBmsczbEpQxX6DfC/bf/bGUJaoLk9Au32P
-	 IjBWiaBhe2uBToLHEuejyRH3KKO0+9MmN5IqXwstBlitDF3/XrqKOGfBEZoDWOnkDxPqv
-	 iLEB7rxnTL9mvS8GVxbleblzpj8KBQQdeeHv1rjB3AQ37j3+9uyoPRrXtizaQUv+K6nwH
-	 Xd7APJwB3cIFMQkHcViU6fjuz8wX5Sl5RaXaXdGxTiux07mPWPI7wRvgyw+toqp1fhg==
+	bh=66oCQE4jXGKYwCw2zLlbklsCdraEky5yuSE//MJC+0Y=;
+	b=uEVsSoEOR/28ocWUi1P/lc4rXfs/KLuaVpoUmK2kr/kFMIDXa0bMuE2JiZZNamdhydWE
+	 vUujBkqA0JzLmXMIGzEwAMIvI1kvf42Npl3Y6eqd9Jjq9IQCwvmeKddD2MbhyQ4az3805
+	 D8nYdUlXo6YnYNsBpixbM4PuikFhHScr0X65X69DSsI9noiK8mtH5QD3FOCksmIIEHX0X
+	 Rz0tSYVavyYhOlz2Byidquvzfv3ukQDrgZJXfMpsl45AtmYVgUZKeHHHdtFpUVvXRZwA7
+	 1Xmml4m8lK8y+7Jcp2x6pTf5tehTSs5YlDgVxGRxpcOT1qUdsn/K8ulaIV0fk0DeUHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=E+PxYgSK;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l3Tiloj5;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20804606A31A;
-	Mon, 21 Dec 2026 12:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20804606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4380A606A339;
+	Mon, 21 Dec 2026 12:04:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4380A606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=E+PxYgSK
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l3Tiloj5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797854650;
-	bh=L7DDMP4NLakaI3HhYrDNx9odBi23UhAXgl313kpTfuA=;
+	s=mail; t=1797854652;
+	bh=caEEf8clZD3RASejT0zfmb6H5YwZY6Z/ZK4cV8/5Mig=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=E+PxYgSKP9rSd//lJ/+9i4gxvYEdtX2obKQ2spS6Nx3xBDVUMUk/DmnZnwxMTz6Ow
-	 EV8kya59QgwE6dqIYx/5gtyecrkYNv1cDc9U0af+QUAI1S4ufbrO1Yh+anci3P2rVS
-	 BoLXVnaautqcN8S8PD6MuhQubQHMzsJeGOVPxzKNCwRFIh3V1U+QwUVjaEyNLMa4X8
-	 XwPJ5OWKx6Sxm9eop8CIhsugrlqqNr22w+cE8jV6bXRarmItekNl9ddtEdMvwZkB8x
-	 caVYeUF3MgP8QS69u9ei3JUNnFKMeDQsLd3CZqcfbe5J037HGD+dOId2lGOOzrNz51
-	 35ZWjaE9xqIsw==
+	b=l3Tiloj5HWoGujD0eXACZc/Ikdy14w8yCu+2iMri2qp37nhH4+iv45ka5y9eFCyzb
+	 pZPpU4dRrgLLy7V8uMl3B6vYlJCoPsP7fzEalicY3zRK9gh4ZBYmDepZvtdlYFo3yZ
+	 jpPcuQgqYZdR94YecoMZeYFayMoSFXHrSBQCDVb1X3chOG2+fkeuPQOAupswDZ7S8N
+	 rPWOgaqPowL3TPMqk+0xoQ0H4GU40ovNp6xB3uqP0wJwV3zh+kbQu5j1w6Do0T2n1u
+	 QJODIlB3XVPjTgOfvKx3IP4/nFawQkc3GBcu9zOUNaMSnOxVxid/f47dgBpfiBw7/w
+	 WD2SwK05mBS1Q==
 Received: from [100.64.1.21] (unknown [100.64.1.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0AFD217E0EE1;
-	Mon, 21 Dec 2026 13:04:10 +0100 (CET)
-Message-ID: <613593a1-d38b-4f0e-9f38-c74dec81694a@collabora.com>
-Date: Mon, 21 Dec 2026 13:04:09 +0100
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5CD1A17E101E;
+	Mon, 21 Dec 2026 13:04:12 +0100 (CET)
+Message-ID: <d747d7f7-7f7f-4ff1-80db-b51c9d81833e@collabora.com>
+Date: Mon, 21 Dec 2026 13:04:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,26 +62,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] memory: mtk-smi: add mt6797 SMI common support
+Subject: Re: [PATCH 1/3] dt-bindings: memory-controllers: mediatek,smi-larb:
+ add mt6797
 To: rva333@protonmail.com, Yong Wu <yong.wu@mediatek.com>,
  Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>
 Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
 References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
- <20261202-6797-smi-v1-3-993ac3c36b8e@protonmail.com>
+ <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
 From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Content-Language: en-US
-In-Reply-To: <20261202-6797-smi-v1-3-993ac3c36b8e@protonmail.com>
+In-Reply-To: <20261202-6797-smi-v1-1-993ac3c36b8e@protonmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/2/26 19:11, Roman Vivchar via B4 Relay wrote:
 > From: Roman Vivchar <rva333@protonmail.com>
 > 
-> Add platform data and initialization settings for the mt6797 SMI common.
+> Add compatible string for the mt6797 SMI LARB that is compatible with
+> the mt8167.
 > 
 > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
+> ---
+>   .../devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml     | 4 ++++
+>   1 file changed, 4 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+> index 79ef73e52c5d..fbccb1bea277 100644
+> --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+> +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.yaml
+> @@ -31,6 +31,10 @@ properties:
+>             - mediatek,mt8192-smi-larb
+>             - mediatek,mt8195-smi-larb
+>   
+> +      - items:
+> +          - const: mediatek,mt6797-smi-larb
+> +          - const: mediatek,mt8167-smi-larb
+> +
+>         - description: for mt7623
+>           items:
+>             - const: mediatek,mt7623-smi-larb
+> 
