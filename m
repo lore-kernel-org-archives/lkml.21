@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883145;
-	b=xHvDILq3SR80Ckgv6p+8sns13kUeTCTfa0+PG3mNqf//bIuIq3UwufNeCXLmNm28yhz+
-	 HoYM4PWwrJbtCPLdew+JeChMHCBrXtLW4DTpPGXHHy11VpcTk0SfitA6Ui3QfWLvy5eLx
-	 UA5x+mX6fJZGx9IRLYE0xHuDEr82tvS+AIrr6EhUUejIeH/pzsig0TSj21RkgeyMXYsgf
-	 dzWDRNx8w3XVqg/M/rJTe/2AeWUXI6A+oxgKj8WJmYu10X0J628RtSUKNeu205JkyehAw
-	 OmtZ6o18CRCrd2JW80jJ+BR0r3yM2ZNcB5yO4XI+hR7WzQ8JVnZmRI+LCzDSUBxN1uw==
+	t=1797883242;
+	b=CvP7G+4tzZDp8+aR/7nJO/HVbTM3kLr4NduntWBnPgjGvvpbE5ZzAgcxmWvomM89fu6S
+	 ug5CH1/3uYTCJYWC2nYqYOUdzPy7U+3PqNDnV1HQLm0QEyahkWnd+aqSY3kgF6P9A5mlB
+	 7U8vA69kRBZJHE/SytSgMZgsVpuTeH1GUTKH/WpAPW1udna3d8lA1jmgH00Smst1HsshK
+	 BvCpvqyOdBSFxSf6Bbj21NEno5rSwK2MJfWXZrADLT80ReLxu11HHzo5EhAv2IdCfvLis
+	 14YlteeZV1AXhKDBreJBrIyFS/jcplaYdw9knsWSvA4LdWNcn7ufI3bkoLBUC4CDMng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883145;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tAHF+TITZ35IGaejvm50PMqt3Yg/bRRKhoqQPSvCUwA=;
-	b=NeNXFG4s60uIQIu/b2/CiCtvQA9Ms9xKMLAhdMuOvwnmjvhwF2OE5pwK8U3edtMQkQvy
-	 bY6Tr5kT1bk6PKhk6BJ8zylXzg1xX6omwKSmCPSLIdLWxz+AzL/pFJGLNiDML6j+MFvH/
-	 1jmxgWrTK7jfTGgwdUTxC30hJevZA1mQX2KDfamD9LezjFUMBDSRaD7q9isLVbriQvsvx
-	 jDP7LXBm7AxTl5rYenhrIKEC32J39QU1gwxWRijCNRlRNcFSeRR3VPAxACO5HvyKIg9m1
-	 XihU3AapcZflkJ1dIYDtg3KGTrmgL68ob916Vsi2669uibvXVmUrxFUhWUg6A5BCH0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JIA2RAbg8rpvqdDDlnDzDX7NbHweQ+3jXaIBmiCKkeE=;
+	b=clRyaVvDNset7aZIMo00q+ttMnFtLmTbzn7uMyHpbXESX+w5Lh0DATrnGQNf6Fm2XKpv
+	 LBSJT9UqC+4h4jDOe2c+3MIfsRmjRB5CxgnYyWc8flj9aZu8OsEluDVPa1NLglAtbz+W9
+	 WrKFwxemTmYuUM5qqF5ITCzYlf3AfvdF+/BhBMaVVqffVMpMnMQKh5vdiXTqbyfRA84lF
+	 LvFovEJMQ7H88K8gSJ4pW/75vTvP8w0OlhiA2voTsdqyISZD2lAG5K/SFuuZQbT5bFQsn
+	 /0OtIUnyBZeMwyjx/YBxqImTPdJI3USwMzlQNb4Qe6hvV/S5kRtQvOfR1hs0FtC1FVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee8XwZeh;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPDPIunS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA44606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA44606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A5C606A330;
+	Mon, 21 Dec 2026 20:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee8XwZeh
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso3585a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797883144; x=1798487944; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tAHF+TITZ35IGaejvm50PMqt3Yg/bRRKhoqQPSvCUwA=;
-        b=Ee8XwZehDcbKDP3MrD8Jc9GhaOcCo8cmA5846mmFfdwqLPACh2XHCFCcF9REANhYtJ
-         9qotHyyoKmDquhcFQbpENq9zF7uOAnZ91zsKrdY6HNamm+0aOGc2ApIqDRUXoGBP8MAJ
-         5kxqEQ06y2KLbL54VWHM0gZiMy1ISyN+5C0eYzrjigkldqna6Vhm2LelbLMpxIE9Rx5I
-         MIusIXa9D432XgoSBw/vzcnPMwDrxPFWZIzP6Axj6ypsPCEQTdJ/ZqlKELw7YyhO9i6z
-         Phi9EBt35/U+ZkGAXEedEIAoNfo7k+/t7Krbwptny7bMdY/NaWH6eatOikDQ2j0B93FL
-         cW1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883144; x=1798487944;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tAHF+TITZ35IGaejvm50PMqt3Yg/bRRKhoqQPSvCUwA=;
-        b=H3XhkTcbhiPxz60zOu0hM0mQ7rzPjj2U915BnnDVKVy6ZCGPyc3qjT0WyZRdsJPAQC
-         QOCh8bJZT/1EFgM2r8lLNz/fc+sraUv9XeZ629QLuNwbdShLyO27H5xROJ8vDH2Ngnf2
-         LGFvPxxEcvrbeSEQBY5+aIfT7D9H48VqR5Ny2sHr2wMc9mIi20IXRs/2/o6iHDM/Q7NP
-         mDnEjPAxKP9ZZYbE27dL7N9xwl7VSKvcNLc7VIOOq1LTCeQPyboMVy8uJxKLLC4ZdHEF
-         3vS0tEjWNvxdqmQFmUa+TQQwl8rijt/WZS5vPBwcSWPSLstSdxisDEEwh6VMdMyVFTpN
-         XwLg==
-X-Forwarded-Encrypted: i=1; AL+hErGQFhmNmkP8BufmcIDFurO3NLNg5tOQ+NpYonP60gxv3fyvFlun5MuXu8tH1whPvP6ZIq6l4zxnnyuquOw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6fC30tOY+GM8Ffebj5kMUpxip9YvZdw5i/N9Yzr8Iwx7njdiU
-	HJL49w7YsvFLR6uXnYZI1F/H8lpZVBLJUiMXBPCri/HSzLyKHvAF5YrJ
-X-Gm-Gg: AZFdTZf+GhK8EJJTlx9523WAdOrx3leHyy7TAiu3uVGKMQB522kWo3yF4XBrZTcoX1E
-	F5HYX96SsPRCYYBUBZ2LAks03MpLXBqZecnO7asGMwjjdbkPjQgFe6M5Zh7cLIBxzZ3I/a2z3f4
-	RwmSMZxurd2tb2DY1iQBupI1QaY89AQLva8/GDgJFoimVpZrkqLckcn5MxRZ/3/nj2XhuarIxtw
-	lDasb3JON/tVbsM91MZGL6itQ/PFlFy5zaArwK3Yux3e9Rd2XlBTcUILgrAFoNOCgmuIltAqWVS
-	oHQajz6acJgXzqcKk6SozxnYx3P50nyOjuKpPJ0f6Q5xHu2pGn4fn0QOgRm4CXMLx+OP5JElEET
-	GrCd+uVeuIv5SicauvyTFPAxNv4eS7QBMClYvqC52pymMxA4kPQBChVJi9i8aIAHOLrm6wwShp7
-	NT5MjM0g5GZQV4/st/QbvCxlVlxnPKQCtr2EFdyHWGzHSiVf18FDaiTFfTvyb602AwLwzkOmbNa
-	1OTq36IEyewP47ejak19J5QHuJ6v2NJt/fBumi4zYDTlyUTZAk4XMHvcQC+M/dT9xxrgzz9Rghg
-	rIiLeVWIwem92rui1EXNe96bm7cItDcbdLjjN1cLGYhIEWaCVPGEdDKmlH2LYLJuFg==
-X-Received: by 2002:a17:90b:57c7:b0:3bb:7a8b:5374 with SMTP id 98e67ed59e1d1-3bb7a8b5544mr3821519a91.54.1797883144121;
-        Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-Received: from [192.168.0.107] ([103.127.20.45])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm7612788a91.14.2026.12.21.11.59.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 11:59:03 -0800 (PST)
-Message-ID: <5ebc32a7-88bf-41a1-8b62-f83b2971c33e@gmail.com>
-Date: Tue, 22 Dec 2026 01:29:00 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPDPIunS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C041F000D9;
+	Mon, 21 Dec 2026 20:00:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797883241;
+	bh=JIA2RAbg8rpvqdDDlnDzDX7NbHweQ+3jXaIBmiCKkeE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UPDPIunSNqnZWFQg8mSVowJL6rX1Owkox4ntDJ1pO7sThp6RZAjEFNX7UoBAkC7y9
+	 B8Zik4vArYWpVuBZ8Scr/FS0/NuckBNwQc/Dskzbd58EJnT27eQ1W1llzvCYL8vaxg
+	 tnTPZFpb5dsWGPaJqte96tZlGsHl5k3wDyVOsfno+dzLVWI5tI72+BCkyvg9jcP7Vo
+	 85Rm1GtrRRewuqQsLQGtvuZm8Tv7LdBHGReoMqy4MPEdXOwOHGqgMYONS1sr6LtLJ6
+	 NPXkZFTvTpbLwA5zE7OWO6fahU140yJrIPA6IKuicHNTEqT7HoCGkjho7KllLPgqaw
+	 5ZPaWT5MoiSdA==
+Date: Mon, 21 Dec 2026 20:00:37 +0000
+From: Conor Dooley <conor@kernel.org>
+To: emcp@enser.io
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808
+ and supplies
+Message-ID: <20261221-heavily-these-7de89b53e4b8@spud>
+References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
+ <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,93 +64,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] HID: add ALWAYS_POLL quirk for YJX-CHIP EWEADN wireless
- receivers
-To: Liang Haowen <nbg2974@gmail.com>, linux-input@vger.kernel.org
-Cc: jikos@kernel.org, bentiss@kernel.org, linux-kernel@vger.kernel.org
-References: <20261012154240.33221-1-nbg2974@gmail.com>
-Content-Language: en-US
-From: sudu <delicious.rice1234@gmail.com>
-In-Reply-To: <20261012154240.33221-1-nbg2974@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="0/iVoOwmrVSOnFph"
+Content-Disposition: inline
+In-Reply-To: <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
 
-Hello, Liang,
+--0/iVoOwmrVSOnFph
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I came across your patch while investigating another issue with the same 
-chip--YJX a8a5:2255 receiver. For me, it exposes three HID interfaces 
-and one of them declares the vendor-defined HID usage page as 0xff01. On 
-detecting this in drivers/hid/hid-input.c, the kernel seems to be 
-mapping this device input which is meant for HP keyboards incorrectly to 
-KEY_MICMUTE, KEY_BRIGHTNESSDOWN, KEY_BRIGHTNESSUP. When the device is 
-initialized on my fedora KDE machine, the brightness goes up and stays 
-locked. The microphone is also muted. This bug report by Vn Vx describes 
-the exact same behavior: 
-https://lore.kernel.org/all/CA+WLfv-aeXTO_AUot5jF+YOTv7ZxKowhmcWTrx=e+3CUFXFDzw@mail.gmail.com.
+On Mon, Dec 21, 2026 at 07:48:45AM +0000, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
+>=20
+> The DW9808 is a lens driver with the DW9807 register interface plus a
+> ring (SAC) drive mode. The driver has to know which part it is talking
+> to, so give it its own compatible rather than a fallback.
+>=20
+> Also document the optional core and I/O supplies. On the Samsung Galaxy
+> Tab S6 they are switched, and they are off whenever the camera sensor
+> they are shared with is powered down.
 
-Now, I see that you have added a quirk for this chip separately in 
-drivers/hid/hid-quirks.c related to a polling issue. I was wondering 
-whether you encountered anything similar while investigating this 
-receiver further. I'm trying to investigate whether an additional 
-device-specific quirk could prevent these inappropiate mappings, 
-potentially alongside your existing HID_QUIRK_ALWAYS_POLL quirk.
+Are they actually optional? Doubt the part works without supplies?
 
-Regards,
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
 
-sudu
+Bin this. The signoff conveys this info.
 
+pw-bot: changes-requested
 
-P.S. I'm new in Kernel programming and mailing lists overall. This is my 
-first post in the mailing list. Please excuse any errors that I may have 
-made and guide me for the same. Thanks again.
-
-On 10/12/26 9:12 PM, Liang Haowen wrote:
-> The 2.4 GHz receiver in EWEADN G5 wireless mice (YJX-CHIP A8A5:2255)
-> presents its mouse data on a standard interrupt IN endpoint. usbhid
-> only submits read URBs for an input device while a userspace consumer
-> holds it open, so on boot or replug the mouse pointer stays dead until
-> something opens the node.
->
-> The same receiver ships with a number of other EWEADN models (A6, A7,
-> E7, E9, E11, G2SE A, GS02 Pro, S7, S9SE, X23), so the quirk covers
-> the whole family.
->
-> Cc: Jiri Kosina <jikos@kernel.org>
-> Cc: Benjamin Tissoires <bentiss@kernel.org>
-> Cc: linux-input@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
->
-> Signed-off-by: Liang Haowen <nbg2974@gmail.com>
+>=20
+> Signed-off-by: Erik Peterson <emcp@enser.io>
 > ---
->   drivers/hid/hid-ids.h    | 3 +++
->   drivers/hid/hid-quirks.c | 2 ++
->   2 files changed, 5 insertions(+)
->
-> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> index cb7f16d..1ccdfa5 100644
-> --- a/drivers/hid/hid-ids.h
-> +++ b/drivers/hid/hid-ids.h
-> @@ -1633,6 +1633,9 @@
->   #define USB_VENDOR_ID_YEALINK		0x6993
->   #define USB_DEVICE_ID_YEALINK_P1K_P4K_B2K	0xb001
->   
-> +#define USB_VENDOR_ID_YJXCHIP		0xa8a5
-> +#define USB_DEVICE_ID_YJXCHIP_MOUSE	0x2255
+>  .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    | 22 ++++++++++++++++=
++++---
+>  1 file changed, 19 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-=
+vcm.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.=
+yaml
+> index aae246ca3fcf..44665a70fa81 100644
+> --- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
+> @@ -5,22 +5,31 @@
+>  $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9807-vcm.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+> =20
+> -title: Dongwoon Anatech DW9807 voice coil lens driver
+> +title: Dongwoon Anatech DW9807 and DW9808 voice coil lens drivers
+> =20
+>  maintainers:
+>    - Sakari Ailus <sakari.ailus@linux.intel.com>
+> =20
+>  description: |
+>    DW9807 is a 10-bit DAC with current sink capability. It is intended for
+> -  controlling voice coil lenses.
+> +  controlling voice coil lenses. DW9808 has the same register interface =
+and
+> +  adds a ring (SAC) drive mode.
+> =20
+>  properties:
+>    compatible:
+> -    const: dongwoon,dw9807-vcm
+> +    enum:
+> +      - dongwoon,dw9807-vcm
+> +      - dongwoon,dw9808
+> =20
+>    reg:
+>      maxItems: 1
+> =20
+> +  vdd-supply:
+> +    description: Core supply.
 > +
->   #define USB_VENDOR_ID_ZEROPLUS		0x0c12
->   
->   #define USB_VENDOR_ID_ZYDACRON	0x13EC
-> diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-> index 96a36c5..92bd84e 100644
-> --- a/drivers/hid/hid-quirks.c
-> +++ b/drivers/hid/hid-quirks.c
-> @@ -222,6 +222,8 @@ static const struct hid_device_id hid_quirks[] = {
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_WISEGROUP_LTD2, USB_DEVICE_ID_SMARTJOY_DUAL_PLUS), HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_WISEGROUP, USB_DEVICE_ID_QUAD_USB_JOYPAD), HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_XIN_MO, USB_DEVICE_ID_XIN_MO_DUAL_ARCADE), HID_QUIRK_MULTI_INPUT },
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_YJXCHIP, USB_DEVICE_ID_YJXCHIP_MOUSE),
-> +		HID_QUIRK_ALWAYS_POLL },
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_GROUP_AUDIO), HID_QUIRK_NOGET },
->   
->   	{ 0 }
+> +  vio-supply:
+> +    description: I2C I/O supply.
+> +
+>  required:
+>    - compatible
+>    - reg
+> @@ -37,5 +46,12 @@ examples:
+>              compatible =3D "dongwoon,dw9807-vcm";
+>              reg =3D <0x0e>;
+>          };
+> +
+> +        lens@c {
+> +            compatible =3D "dongwoon,dw9808";
+> +            reg =3D <0x0c>;
+> +            vdd-supply =3D <&vreg_cam_vana>;
+> +            vio-supply =3D <&vreg_cam_vio>;
+> +        };
+>      };
+>  ...
+>=20
+> --=20
+> 2.56.1
+>=20
+>=20
+
+--0/iVoOwmrVSOnFph
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymFZQAKCRB4tDGHoIJi
+0m15AP9ATCsLqtkGoa+fSorEW7BnRP3A/C2eDo4vAyQy7BOsFAEA5lyRC/LjAJXV
+3aMFveCZqKG22/Lk45EVPLEtTFlyMgk=
+=sgeH
+-----END PGP SIGNATURE-----
+
+--0/iVoOwmrVSOnFph--
