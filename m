@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873346;
-	b=YZhqeFS0Pma+uKVSZc7nWggWETK609QkAGLPZtbGM940IuO0ZM7oy6gdmk3SKuf1RJl0
-	 KfyHRxgx6/8YPktdnH4hX1UCh7urFDxI6GB/z4+F4YDK9K6NlPD4/7x3ZGWRTE7YrP4iT
-	 rjHSAl3IppDPSJFq+ulCTrKeIBm0QsPgDzJuI780sUOa8pSiNRtk8dUCnX9tN6GIUDwoF
-	 e8gvqIDDeegUSoT0Dyz/QNTF8vPjWJsHZk7YmCVAPR/V+VqC/kHBBXx0lRjotGJMqu3J3
-	 mYeOsc7zHDsKidng59t+xKbVbhUxS/qzucBWRfPp0z1s5KDeASNs2rF3O9MkLLnKf1Q==
+	t=1797873348;
+	b=wsFog43qovQgPTyKUXsJUfq8Dzh3cTILjsdtfPYxnpHnu0LOwZ7vQSQvfpAsK/08ukED
+	 H/h2XQnE+PmWG+WDjM8dLElOn8hi8SC7AO65YRVGF5eRPgrjpJ3fz5N7ENxeuGYBwDvLP
+	 HUBsAs92+LudXXpf5/tMa+8+KBc6zv7p/CPjH2y1W0UXIAJVYaz5/7muKWwJjeygpA10X
+	 r5zNLOio3pbQELxelCnqJwDrBa3Bq2AxmOWcp6pIhlLXdiG7BWk7EGH4Umww2IBVNc8LX
+	 o7MNsp8m6bZmNtJXG//8kUTbf0QPYc5MEZ8SB6vDH7P1BgwiMvVdNmZHNER09OlzCcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873346;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=B6yRZgLUQ7cYu+tlV4zPM+r2p01lNyA6AOrcfTje+70=;
-	b=JUmc4d2ao242h5DlXzr5bAkdeb55HzvxGQpLJ3dtu7XFTyCHvochmMIPBkPMPhr1oV+F
-	 XR9J4+LJDuifLL6sP0GW7u0XtOSCem47ozyTLrJj2F6D3aG1DoWWFIEolMemBeUVSkSph
-	 u1AEfpLeai/R71CEyeYH6RHfmCCCbCjvh6uZXb53DZ9lDZnlZ98HAxIcSzLoAg69ffbSU
-	 TixgYVO13tpgla8uGJqnLO2IeLGo1bbpWGgHHnHAn7R89lRm/Gb6FGHzwz38pisQJQPL/
-	 R2MQgOI6iHre7aZIKlHppt+YUG25Jfj6j6kMRTl2NBHuQCKtQoKZ+doU06jBCMGVdVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873348;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=fNiUolvw6rxEhJUgjE1UikS6jtNb+xHkHgVShGSFEz4=;
+	b=uirJyjE3mw9ZQuoD2aVVtGW0qqkMaezRxzvqbEztR9HVFKmRBZZ6C6YtNBxIaG+JMJb6
+	 bqtH12GYb2ivlIZKcxk9tcQ5gkzV9LYq7YbA+Wu/Ikh1dTDZ17gFONh9zOuUNbKQGoAqt
+	 ja9/GWT8zpComzbe8CqttGQrO7Zj5gXn/FQ9Mqo7GnAfxUdO/HHYxGj2UN/Brn64tyYnR
+	 0M37qj8UURs9khzUEkMM38WW8x3ppc2NcRPxGK52xZvrGH1ioRhT6n33PDzE3KMfGzLxI
+	 gw7IQVa7r3LUNOtOn2ESBE/juENpEZUxtYUDfXc/N13J5DMzKpt7x8rgo3XCaOhhn0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BA0aBEfx;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8PGjfQt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B35160A261A;
-	Mon, 21 Dec 2026 17:15:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B35160A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7545C6073535;
+	Mon, 21 Dec 2026 17:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BA0aBEfx
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUYlG1981169;
-	Mon, 21 Dec 2026 17:15:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=B6yRZg
-	LUQ7cYu+tlV4zPM+r2p01lNyA6AOrcfTje+70=; b=BA0aBEfxBvTVEKe8uy3Ae1
-	fVv5Ash/v7lTxJV5R04Mc+en/9noWyuPC08BUTqqJp1jzLzpISRmLVRz9ilqSh7F
-	3lINljxg4+95jw1fgXQMB4lLJMzt2mTByo0joa1pHjzAhU9YI3ig4rGtrE3N5P12
-	tuhzy8F1KY9a1VsDz2ajOce3AtuWfWQyVJKdFax+ORYLUdWKX6Mewnd+6WsU1cPB
-	rf6pWQp0cBRiBGXg6+H5T0CdA/eHGfnIuhn1ZlW4m6sg9QlJ7jADHohACYmeS3R4
-	AkdbdbWxT5MmvhOA/MODnGNGcABTLslijl72VhJKQgt6433/DObLYUfHaZ/K9P9g
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk9s54-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:15:44 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYHS7911974;
-	Mon, 21 Dec 2026 17:15:43 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jwqhy-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:15:43 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHFg5o62718446
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 17:15:42 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4451558063;
-	Mon, 21 Dec 2026 17:15:42 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 470C058058;
-	Mon, 21 Dec 2026 17:15:41 +0000 (GMT)
-Received: from [9.61.7.166] (unknown [9.61.7.166])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 17:15:41 +0000 (GMT)
-Message-ID: <a30cfd01-a5e9-43e1-a0f7-50d396434839@linux.ibm.com>
-Date: Mon, 21 Dec 2026 12:15:40 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8PGjfQt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399221F000DB;
+	Mon, 21 Dec 2026 17:15:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873348;
+	bh=fNiUolvw6rxEhJUgjE1UikS6jtNb+xHkHgVShGSFEz4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=e8PGjfQtyiQXUt46c37L94n6CmVQGuq3NRhH8kTQg99b2T2HKHgmyPYeY8Yi7p6zz
+	 iTN3MoZ3u7u9b71rVpYkDEwDP1/f36gMwqjh/HYLdx4hWvnTry5+hfqeOQ7JGOP2x+
+	 VphXG3fjHwRbruiiZl/eKz9L5dQflj/TuM6FWqn6aihrhZxUEcEWBsy6DeblzuRMeh
+	 w3gvTkwwTSP6suoiaOpGObUuGt5KdDoLZwVH3kY9xYyxX9O/l5+/BSD1GWNzWpFbxD
+	 DWsn4MeaU3coDpSC421Mraoach+fbLXG0Gx6oCSH9bZNP78aE4tKB9e/OT9VT7ZGCz
+	 MDr3bpSPNEtHw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Sasha Levin <sashal@kernel.org>,
+	thierry.reding@gmail.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add Sharp LQ138P1JX61 (Surface Laptop 8th Ed.)
+Date: Mon, 21 Dec 2026 11:49:58 -0500
+Message-ID: <20261221171316.1184659-83-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,438 +66,358 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/7] s390/vfio-ap: Hold a private NIB page reference
- when a reset is unconfirmed
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261221141358.48320-1-jjherne@linux.ibm.com>
- <20261221141358.48320-5-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261221141358.48320-5-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: UP277HUfFrb8JILdlGLQixDoWWhH2v3D
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX2YC4OU+2a+gZ
- qLt9m8zuanAlf/1rbdsK+MX8U5ZwgXoHrzv55XG4e4G3+DlkPNHIStc4kNHtqfEeR/+CD3zXAbL
- kK8nldCMPOwow5heT0DSn/JE/pskPMQ=
-X-Proofpoint-ORIG-GUID: UP277HUfFrb8JILdlGLQixDoWWhH2v3D
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b295ec0 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=ghLLZXqYut7JkC8pheQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXxNa49yUVH5WZ
- nhI8od+5hjYPwHftYZ9BGtIVmFLhNYlJFsiBeBRBkXTicySu9cGn8tAA2caF/D0OeEy52EquYjc
- 96BetVP/yAh9t0CM0iEF+tv5BcRXlMAauKTLUBjeOsaLgSYbGskWpN6hQGytzfscNqyk8QZmgj9
- x/Y1xC9wBrmsrdacrUl2/ir8sCxHFtyXN4UVzJcg2FxIllVaNxJiebeBZeTlBgglkgyUc8iNq83
- i93nrLKPnvuBjggBhkzrzBj9EF2mmfbxp9QUM4u6NGLHU3gYRBtTzZArAdGXnucLMU5ij9o7oEX
- QyFMrrH6PDFMWcDjD4psYklq/HCJ/1z2QY/4TR4rD1oZEfKQtiESm6vigqHOWg3yK+oItmLjH35
- +i4A7NXQqDu1DGHNhZXToADqoJl6bGGvPt2ga26UVeMmmGcv77TbwFaEZuQp0SNppcUyWnhb+nY
- G5CibXlQ0zLIK4uvCrw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 
+[ Upstream commit 7cf88d0a3f5324eb44c2ae9840568adb2374ec10 ]
 
-On 12/21/26 9:13 AM, Jason J. Herne wrote:
-> When a queue reset times out or returns an unrecognized TAPQ or ZAPQ
-> response, the hardware may still write to the NIB. Previous behavior
-> left the NIB pinned in VFIO to protect the page, but VFIO requires
-> drivers to unpin on a DMA unmap callback. The pin is also orphaned when
-> the queue is freed. A later VFIO_IOMMU_UNMAP_DMA of that range then makes
-> type1 loop until BUG_ON(++retries > 10), which panics the host if
-> panic_on_oops is set or hangs the container otherwise.
-> 
-> Take a reference of our own on the NIB page before unpinning it from
-> VFIO, and never drop it. VFIO gets its unpin, and the page cannot be
-> freed and reused while the hardware might still write to it. The cost is a
-> leaked page (the whole folio if the page is part of a large one) per
-> distinct NIB on an unconfirmed reset.
-> 
-> Use this in apq_reset_check() for the timeout and invalid-TAPQ-response
-> cases that previously skipped the free. Also use it in
-> vfio_ap_mdev_reset_queue() for an invalid ZAPQ response. That case queues
-> no reset work and previously left the NIB pinned, so the pin was orphaned
-> when vfio_ap_mdev_remove_queue() freed the queue.
-> 
-> Also use it in vfio_ap_irq_disable() when AQIC still returns BUSY or
-> RESET_IN_PROGRESS after the last retry, returns an unrecognized response,
-> or succeeds but TAPQ still shows the IR bit set, but only when called from
-> unmap_iova(). That path used to free the resources, including the unpin,
-> even though interruption may still be enabled, and it cannot return busy
-> because VFIO requires the unpin.
-> 
-> Do not leak when vfio_ap_irq_disable() is called from handle_pqap() for a
-> guest PQAP(AQIC) with IR clear. A guest can issue PQAP(RAPQ) and
-> PQAP(ZAPQ) without interception, so it could keep the queue busy or
-> resetting across the retries and repeat this to leak host memory, since
-> the leak releases the pin and its RLIMIT_MEMLOCK accounting. Instead keep
-> the pin and the saved NIB state and return the busy status so the guest
-> can retry. The resources are released later by the reset, unassign and
-> remove paths, or when the guest enables the interrupt again.
-> 
-> The guest chooses the NIB, so repeated leaks could exhaust host memory.
-> Bound them by fencing a queue the first time it leaks a NIB page.
-> handle_pqap() then rejects all PQAP(AQIC) requests for that queue, so no
-> new NIB can be pinned. A queue leaks at most one page until an
-> administrator unbinds and rebinds it, which clears the fence.
-> 
-> Fixes: ec89b55e3bce ("s390: ap: implement PAPQ AQIC interception in kernel")
-> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
-> Cc: stable@vger.kernel.org # 6.6.x
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c     | 145 +++++++++++++++++++-------
->   drivers/s390/crypto/vfio_ap_private.h |   6 ++
->   2 files changed, 114 insertions(+), 37 deletions(-)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index f4cd58be0368..e436078a3145 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -227,16 +227,18 @@ static struct vfio_ap_queue *vfio_ap_mdev_get_queue(
->   }
->   
->   /**
-> - * vfio_ap_wait_for_irqclear - clears the IR bit or gives up after 5 tries
-> + * vfio_ap_wait_for_irqclear - Waits for IR bit clear or gives up after 5 tries
->    * @apqn: The AP Queue number
->    *
->    * Checks the IRQ bit for the status of this APQN using ap_tapq.
-> - * Returns if the ap_tapq function succeeded and the bit is clear.
-> - * Returns if ap_tapq function failed with invalid, deconfigured or
-> - * checkstopped AP.
-> - * Otherwise retries up to 5 times after waiting 20ms.
-> + * Retries up to 5 times after waiting 20ms.
-> + *
-> + * Return: true if the IRQ is clear, or the queue is not operational
-> + *	   (deconfigured, checkstopped or not available) and so cannot raise an
-> + *	   interrupt or store to the NIB; false if the IRQ state could not be
-> + *	   confirmed clear.
->    */
-> -static void vfio_ap_wait_for_irqclear(int apqn)
-> +static bool vfio_ap_wait_for_irqclear(int apqn)
->   {
->   	struct ap_queue_status status;
->   	int retry = 5;
-> @@ -247,7 +249,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
->   		case AP_RESPONSE_NORMAL:
->   		case AP_RESPONSE_RESET_IN_PROGRESS:
->   			if (!status.irq_enabled)
-> -				return;
-> +				return true;
+The internal eDP panel of the Microsoft Surface Laptop 13.8" 8th Edition
+is not in edp_panels[], so panel-edp falls back to conservative timings.
 
-I don't recall whether I've mentioned this before, but when
-response code 02 (AP_RESPONSE_RESET_IN_PROGRESS) is returned,
-all fields, except the response-code field, in the AP-queue-
-status word are set to zeros. Consequently, the check for
-!status.irq_enabled will be true and vfio_ap_wait_for_irqclear()
-will return true without verifying whether interrupts have been
-disabled. Subsequently in vfio_ap_irq_disable(), the AQIC
-resources will be cleared which could cause the memory corruption
-problem you are trying to resolve here.
+EDID, read over the panel's DP AUX DDC bus:
 
-This is easily fixed by treating RESET_IN_PROGRESS the same as
-BUSY (fallthrough).
+  00 ff ff ff ff ff ff 00 4d 10 72 15 a1 31 05 54
+  31 23 01 04 b5 1d 13 78 03 7d 77 ad 50 46 ad 26
+  0f 50 53 00 00 00 01 01 01 01 01 01 01 01 01 01
+  01 01 01 01 01 01 60 b6 00 a0 90 00 2b 60 30 20
+  3a 00 23 c2 10 00 00 18 60 b6 00 a0 90 00 56 66
+  30 20 3a 00 23 c2 10 00 00 18 00 00 00 fd 00 18
+  78 be be 2f 01 00 00 00 00 00 00 00 00 00 00 fc
+  00 4c 51 31 33 38 50 31 4a 58 36 31 0a 20 01 4e
 
-With this fixed:
-Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+  02 03 0f 00 e3 05 80 00 e6 06 05 01 73 6a 0b 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 aa
 
+  Manufacturer: SHP
+  Model: 0x1572
+  Made in: week 49 of 2025
+  Display Product Name: 'LQ138P1JX61'
+  DTD 1: 2304x1536 120.000329 Hz 3:2 (291 mm x 194 mm)
+  DTD 2: 2304x1536  60.000164 Hz 3:2 (291 mm x 194 mm)
 
->   			fallthrough;
->   		case AP_RESPONSE_BUSY:
->   			msleep(20);
-> @@ -255,15 +257,17 @@ static void vfio_ap_wait_for_irqclear(int apqn)
->   		case AP_RESPONSE_Q_NOT_AVAIL:
->   		case AP_RESPONSE_DECONFIGURED:
->   		case AP_RESPONSE_CHECKSTOPPED:
-> +			return true;
->   		default:
->   			WARN_ONCE(1, "%s: tapq rc %02x: %04x\n", __func__,
->   				  status.response_code, apqn);
-> -			return;
-> +			return false;
->   		}
->   	} while (--retry);
->   
->   	WARN_ONCE(1, "%s: tapq rc %02x: %04x could not clear IR bit\n",
->   		  __func__, status.response_code, apqn);
-> +	return false;
->   }
->   
->   /**
-> @@ -272,7 +276,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
->    *
->    * Unregisters the ISC in the GIB when the saved ISC not invalid.
->    * Unpins the guest's page holding the NIB when it exists.
-> - * Resets the saved_iova and saved_isc to invalid values.
-> + * Resets saved_iova, saved_isc, saved_page.
->    */
->   static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->   {
-> @@ -286,28 +290,69 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->   	if (q->saved_iova && !WARN_ON(!q->matrix_mdev)) {
->   		vfio_unpin_pages(&q->matrix_mdev->vdev, q->saved_iova, 1);
->   		q->saved_iova = 0;
-> +		q->saved_page = NULL;
->   	}
->   }
->   
->   /**
-> - * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
-> + * vfio_ap_leak_aqic_resources - release the AQIC resources of a queue that may
-> + *				 still be able to store to the NIB
->    * @q: The vfio_ap_queue
->    *
-> - * Uses ap_aqic to disable the interruption and in case of success, reset
-> - * in progress or IRQ disable command already proceeded: calls
-> - * vfio_ap_wait_for_irqclear() to check for the IRQ bit to be clear
-> - * and calls vfio_ap_free_aqic_resources() to free the resources associated
-> - * with the AP interrupt handling.
-> - *
-> - * In the case the AP is busy, or a reset is in progress,
-> - * retries after 20ms, up to 5 times.
-> - *
-> - * Returns if ap_aqic function failed with invalid, deconfigured or
-> - * checkstopped AP.
-> - *
-> - * Return: &struct ap_queue_status
-> + * VFIO requires the driver to unpin pages when it is told to invalidate a DMA
-> + * mapping, so the NIB page cannot stay pinned by VFIO. Take a reference of our
-> + * own on the page before it is unpinned and never drop it. The page can then
-> + * not be freed and reused for something else while the queue may still write
-> + * to it. This leaks the page (the whole folio if it is a large one).
-> + *
-> + * Every leak is a permanent loss of host memory, and the guest controls the
-> + * NIB it supplies with PQAP(AQIC). To keep a guest from causing repeated
-> + * leaks, fence the queue: handle_pqap() refuses all PQAP(AQIC) requests to a
-> + * fenced queue, so no new NIB can be pinned and the queue leaks at most once.
-> + * The fence is cleared only when the queue device is unbound and rebound,
-> + * which requires administrator action.
-> + */
-> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
-> +{
-> +	if (q->saved_page) {
-> +		pr_warn("vfio_ap: APQN %02x.%04x: leaking NIB page to prevent reuse while the queue may still write to it; queue fenced until unbound and rebound\n",
-> +			AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
-> +		get_page(q->saved_page);
-> +		q->saved_page = NULL;
-> +		q->fenced = true;
-> +	}
-> +	vfio_ap_free_aqic_resources(q);
-> +}
-> +
-> +/**
-> + * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
-> + * @q: The vfio_ap_queue
-> + * @must_unpin: true if the NIB page must be released even if the interrupt
-> + *		could not be disabled (DMA unmap), false if the caller can
-> + *		retry (guest PQAP(AQIC)).
-> + *
-> + * Uses ap_aqic to disable the interruption. In the case the AP is busy, or a
-> + * reset is in progress, retries after 20ms, up to 5 times.
-> + *
-> + * If the disable command succeeded, or the IRQ disable command already
-> + * proceeded, vfio_ap_wait_for_irqclear() is called to check for the IRQ bit to
-> + * be clear. If it is clear, or ap_aqic reported the queue as not available,
-> + * deconfigured or checkstopped (the queue cannot raise an interrupt or store to
-> + * the NIB), vfio_ap_free_aqic_resources() is called to free the resources
-> + * associated with the AP interrupt handling.
-> + *
-> + * If the queue is still busy or resetting after the last retry, ap_aqic
-> + * returned an unrecognized response, or the IR bit could not be confirmed
-> + * clear, the interrupt may still be enabled. If @must_unpin is set, the NIB
-> + * page is leaked by vfio_ap_leak_aqic_resources() instead of being released.
-> + * Otherwise the resources are kept so that the guest can retry; this keeps a
-> + * guest from leaking host memory.
-> + *
-> + * Return: &struct ap_queue_status. If the IR bit could not be confirmed clear,
-> + *	   the response code is set to AP_RESPONSE_BUSY.
->    */
-> -static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
-> +static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q,
-> +						  bool must_unpin)
->   {
->   	union ap_qirq_ctrl aqic_gisa = { .value = 0 };
->   	struct ap_queue_status status;
-> @@ -318,7 +363,11 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
->   		switch (status.response_code) {
->   		case AP_RESPONSE_OTHERWISE_CHANGED:
->   		case AP_RESPONSE_NORMAL:
-> -			vfio_ap_wait_for_irqclear(q->apqn);
-> +			if (!vfio_ap_wait_for_irqclear(q->apqn)) {
-> +				/* IRQ disable could not be confirmed */
-> +				status.response_code = AP_RESPONSE_BUSY;
-> +				goto end_unconfirmed;
-> +			}
->   			goto end_free;
->   		case AP_RESPONSE_RESET_IN_PROGRESS:
->   		case AP_RESPONSE_BUSY:
-> @@ -327,17 +376,22 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
->   		case AP_RESPONSE_Q_NOT_AVAIL:
->   		case AP_RESPONSE_DECONFIGURED:
->   		case AP_RESPONSE_CHECKSTOPPED:
-> -		case AP_RESPONSE_INVALID_ADDRESS:
-> +			/* Queue is not operational, it cannot store to the NIB */
-> +			goto end_free;
->   		default:
-> -			/* All cases in default means AP not operational */
-> +			/* Unknown whether the interrupt was disabled */
->   			WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
->   				  status.response_code);
-> -			goto end_free;
-> +			goto end_unconfirmed;
->   		}
->   	} while (retries--);
->   
->   	WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
->   		  status.response_code);
-> +end_unconfirmed:
-> +	if (must_unpin)
-> +		vfio_ap_leak_aqic_resources(q);
-> +	return status;
->   end_free:
->   	vfio_ap_free_aqic_resources(q);
->   	return status;
-> @@ -493,6 +547,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
->   		/* See if we did clear older IRQ configuration */
->   		vfio_ap_free_aqic_resources(q);
->   		q->saved_iova = nib;
-> +		q->saved_page = h_page;
->   		q->saved_isc = isc;
->   		break;
->   	case AP_RESPONSE_OTHERWISE_CHANGED:
-> @@ -506,7 +561,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
->   	default:
->   		pr_warn("%s: apqn %04x: response: %02x\n", __func__, q->apqn,
->   			status.response_code);
-> -		vfio_ap_irq_disable(q);
-> +		vfio_ap_irq_disable(q, true);
->   		break;
->   	}
->   
-> @@ -635,13 +690,25 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
->   		goto out_unlock;
->   	}
->   
-> +	/*
-> +	 * A fenced queue has leaked host memory on behalf of the guest; refuse
-> +	 * both enable and disable so the guest cannot cause further leaks.
-> +	 * See vfio_ap_leak_aqic_resources().
-> +	 */
-> +	if (q->fenced) {
-> +		VFIO_AP_DBF_WARN("%s: Queue %02x.%04x is fenced\n",
-> +				 __func__, AP_QID_CARD(apqn),
-> +				 AP_QID_QUEUE(apqn));
-> +		goto out_unlock;
-> +	}vfio_ap_wait_for_irqclear
-> +
->   	status = vcpu->run->s.regs.gprs[1];
->   
->   	/* If IR bit(16) is set we enable the interrupt */
->   	if ((status >> (63 - 16)) & 0x01)
->   		qstatus = vfio_ap_irq_enable(q, status & 0x07, vcpu);
->   	else
-> -		qstatus = vfio_ap_irq_disable(q);
-> +		qstatus = vfio_ap_irq_disable(q, false);
->   
->   out_unlock:
->   	memcpy(&vcpu->run->s.regs.gprs[1], &qstatus, sizeof(qstatus));
-> @@ -1874,7 +1941,7 @@ static void unmap_iova(struct ap_matrix_mdev *matrix_mdev, u64 iova, u64 length)
->   
->   	hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
->   		if (q->saved_iova >= iova && q->saved_iova < iova + length)
-> -			vfio_ap_irq_disable(q);
-> +			vfio_ap_irq_disable(q, true);
->   	}
->   }
->   
-> @@ -2000,6 +2067,8 @@ static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
->   		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
->   		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
->   		     status.response_code);
-> +		/* Unknown whether queue was reset, it may still write the NIB */
-> +		vfio_ap_leak_aqic_resources(q);
->   		return false;
->   	}
->   }
-> @@ -2022,11 +2091,12 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		if (ret == -EIO) {
->   			/*
->   			 * Invalid TAPQ response code. It is unknown whether the
-> -			 * queue can still write to the NIB, so leak the AQIC
-> -			 * resources rather than let the NIB page be reused.
-> +			 * queue can still write to the NIB, so leak the NIB page
-> +			 * rather than let it be reused.
->   			 * Record the status so the queue is not passable.
->   			 */
->   			memcpy(&q->reset_status, &status, sizeof(status));
-> +			vfio_ap_leak_aqic_resources(q);
->   			return;
->   		}
->   		if (ret == -ENODEV) {
-> @@ -2039,22 +2109,23 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		    q->reset_status.response_code == AP_RESPONSE_NORMAL) {
->   			/* Tapq rc is 0, and the last zapq was accepted. */
->   			memcpy(&q->reset_status, &status, sizeof(status));
-> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
-> -				vfio_ap_free_aqic_resources(q);
-> +			vfio_ap_free_aqic_resources(q);
->   			return;
->   		}
->   		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
->   			/*
->   			 * Reset timed out. The queue could still be active so
-> -			 * leak AQIC resources rather than risk wild DMA write.
-> +			 * leak the NIB page rather than risk a write to memory
-> +			 * that has been reused.
->   			 */
-> -			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
-> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x\n",
->   					    AP_QID_CARD(q->apqn),
->   					    AP_QID_QUEUE(q->apqn));
->   			memcpy(&q->reset_status, &status, sizeof(status));
->   			if (!q->reset_status.response_code)
->   				/* Record BUSY status so queue is not passable. */
->   				q->reset_status.response_code = AP_RESPONSE_BUSY;
-> +			vfio_ap_leak_aqic_resources(q);
->   			return;
->   		}
->   		if (ret == -EBUSY) {
-> diff --git a/drivers/s390/crypto/vfio_ap_private.h b/drivers/s390/crypto/vfio_ap_private.h
-> index 9bff666b0b35..29731b454e6d 100644
-> --- a/drivers/s390/crypto/vfio_ap_private.h
-> +++ b/drivers/s390/crypto/vfio_ap_private.h
-> @@ -132,6 +132,10 @@ struct ap_matrix_mdev {
->    *			  vfio_ap device driver
->    * @matrix_mdev: the matrix mediated device
->    * @saved_iova: the notification indicator byte (nib) address
-> + * @saved_page: the host page holding the nib while it is pinned by VFIO
-> + * @fenced: set when a NIB page had to be leaked for this queue. The guest may
-> + *	    no longer issue PQAP(AQIC) to it, so the leak cannot be repeated.
-> + *	    Only cleared by unbinding and rebinding the queue device.
->    * @apqn: the APQN of the AP queue device
->    * @saved_isc: the guest ISC registered with the GIB interface
->    * @mdev_qnode: allows the vfio_ap_queue struct to be added to a hashtable
-> @@ -143,6 +147,8 @@ struct ap_matrix_mdev {
->   struct vfio_ap_queue {
->   	struct ap_matrix_mdev *matrix_mdev;
->   	dma_addr_t saved_iova;
-> +	struct page *saved_page;
-> +	bool fenced;
->   	int	apqn;
->   #define VFIO_AP_ISC_INVALID 0xff
->   	unsigned char saved_isc;
+No datasheet is available, so use delay_200_500_e200: it keeps the
+200 ms enable delay of the conservative fallback, but uses the 500 ms
+unprepare delay of the real panels in the table. This matches the entry
+for the closely related Sharp LQ120P1JX51 (SHP 0x15a7).
+
+Assisted-by: LLM
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20261006-mahua-surface-laptop-v1-4-406fc042162a@oss.qualcomm.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Backport `7cf88d0a3f53` to the checked-out Linux v7.3.6 tree.** Its
+existing eDP driver warns when it reads this Sharp panel’s EDID and
+falls back to a 2,000 ms minimum power-off interval. The candidate adds
+one verified device ID, selects an existing 500 ms profile, and applies
+cleanly. The laptop’s board device tree is absent from v7.3.6, so the
+benefit on that machine requires a separately supplied device tree that
+exposes the panel. The driver change itself stands alone. [Local probe
+and fallback](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+edp.c:755) · [Stable device-ID rule](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+## Verification
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `drm/panel-
+  edp`, the action as **Add**, and the intent as recognizing the Sharp
+  LQ138P1JX61 in the 13.8-inch Surface Laptop 8th Edition.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>`,
+  `Reviewed-by: Douglas Anderson <dianders@chromium.org>`, `Signed-off-
+  by: Douglas Anderson <dianders@chromium.org>`, and the `Link:` to the
+  submission. There are no `Fixes:`, `Reported-by:`, `Tested-by:`,
+  `Acked-by:`, or stable `Cc:` trailers. [Submission and Link
+  trailer](https://patch.msgid.link/20261006-mahua-surface-
+  laptop-v1-4-406fc042162a@oss.qualcomm.com)
+- **1.3 Record:** I independently decoded the 256 supplied EDID bytes.
+  Both 128-byte blocks pass checksum. The base block identifies `SHP`,
+  product `0x1572`, name `LQ138P1JX61`, and 2304×1536 modes at
+  approximately 120 and 60 Hz. The author reports fallback timings and
+  explains that the profile was chosen by analogy because a datasheet
+  was unavailable. The message specifies no affected kernel version or
+  measured delay. [Original
+  patch](https://patch.msgid.link/20261006-mahua-surface-
+  laptop-v1-4-406fc042162a@oss.qualcomm.com)
+- **1.4 Record:** This is a device-ID addition with a concrete
+  corrective effect. The local probe explicitly executes
+  `WARN_ON(!panel->detected_panel)` after successfully reading an
+  unrecognized EDID. The new entry resolves that condition for this ID.
+  [Warning branch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:820)
+
+### Phase 2 — Diff and behavior
+
+- **2.1 Record:** `git show --stat --patch` found **one insertion, zero
+  deletions**, in `drivers/gpu/drm/panel/panel-edp.c`. The sole hunk
+  adds a row to `edp_panels[]`. It changes no function.
+- **2.2 Record:** Before the change, the successful EDID read leads to a
+  lookup miss, warning, and fallback values of 2,000 ms unprepare and
+  200 ms enable. With the row, the probe copies `delay_200_500_e200`,
+  which sets 500 ms unprepare, 200 ms enable, and 200 ms `hpd_absent`.
+  The row supplies no display-mode override. [Probe](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:774) · [Delay
+  profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:1840)
+  · [Mode selection](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:595)
+- **2.3 Record:** The mechanism is missing hardware identification.
+  `panel_edp_suspend()` records when power was removed.
+  `panel_edp_prepare_once()` waits for the remaining minimum interval
+  before restoring it. The change can therefore remove **up to 1,500 ms
+  of enforced waiting** during a quick power cycle. Once the panel has
+  been off for two seconds, both profiles have satisfied that minimum.
+  [Elapsed-time check](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:388) · [Power-on
+  path](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:454)
+- **2.4 Record:** The EDID verifies the match, and the adjacent Sharp
+  `0x15a7` entry uses the same profile. The residual risk is specific to
+  power sequencing on matching hardware. In particular, the driver
+  copies the whole delay structure, and `hpd_absent` can determine the
+  hot-plug-detect timeout. The EDID alone cannot validate those limits.
+  [Sharp entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:2192) · [HPD handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:475)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Range-limited `git blame`, `git show`, and ancestry
+  checks traced generic EDID detection, the warning, and the 2,000 ms
+  fallback to `5540cf8f3e8d`, first released in v5.16. The reused
+  profile came from `f6ff4570e567`, and the sibling Sharp entry from
+  `6ed8d820cea9`. All three are ancestors of local `HEAD`. The history
+  dates the fallback mechanism. It does not establish when this
+  particular laptop first encountered it.
+- **3.2 Record:** There is no `Fixes:` target to follow. The original
+  detection commit deliberately chose a conservative fallback for
+  unknown hardware.
+- **3.3 Record:** Path-limited file logs showed earlier panel-ID
+  additions, including the sibling Sharp panel, and a separate
+  `pre_unprepare` change. The candidate references no symbol introduced
+  by another patch in the Surface series.
+- **3.4 Record:** The path-limited author log through the candidate
+  found this as Gopikrishna Garmidi’s only commit under
+  `drivers/gpu/drm/panel` in that history. He submitted the board
+  series. Local `MAINTAINERS` names Douglas Anderson as the reviewer for
+  this exact driver. [Reviewer entry](/home/sasha/linux-
+  cve/MAINTAINERS:8139)
+- **3.5 Record:** The function-name history search and direct source
+  inspection confirmed that v7.3.6 provides the entry macro, lookup
+  implementation, and delay object. The driver patch needs no
+  prerequisite commit. [Entry macro](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:1929) ·
+  [Lookup](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2211)
+
+### Phase 4 — Mailing-list investigation
+
+- **4.1 Record:** `b4 dig -c` found an exact patch-ID match for v1 patch
+  4/5. `b4 dig -a` found v1 for the panel patch. A separate archive
+  search found a v2 **board series** whose cover letter explicitly drops
+  the panel patch. The saved thread contains Anderson’s review with no
+  requested changes, objection, or stable nomination for this row.
+  Direct web retrieval failed and the Atom endpoint returned HTTP 403.
+  `b4 dig -m` and `lei` successfully retrieved the evidence. [Panel
+  review](https://lore.kernel.org/all/CAD=FV=Vh-
+  GRYtuGM+By9BfpO4X7skp9QOYeHRj7Rzc_tgQ0KEA@mail.gmail.com/) · [v2 cover
+  letter](https://lore.kernel.org/all/20261027-mahua-surface-
+  laptop-v2-0-7dd903a12d22@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Anderson, panel maintainer
+  Neil Armstrong, panel reviewer Jessica Zhang, and `dri-devel` received
+  the patch. Anderson supplied the recorded review. [Panel
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:9082) · [Review
+  reply](https://lore.kernel.org/all/CAD=FV=Vh-
+  GRYtuGM+By9BfpO4X7skp9QOYeHRj7Rzc_tgQ0KEA@mail.gmail.com/)
+- **4.3 Record:** The linked mail is the submission. The author reports
+  booting the series to a desktop with the internal panel enabled. A
+  subsequent reply describes link-training tests on the named Sharp
+  panel and a separate HBR2 limitation. I found no independent user
+  report, measured power-cycle latency, or repeated suspend/resume test
+  of the 500 ms interval. The number of affected users is unverified.
+  [Hardware bring-up report](https://lore.kernel.org/all/20261006-mahua-
+  surface-laptop-v1-0-406fc042162a@oss.qualcomm.com/) · [Link-training r
+  esults](https://lore.kernel.org/all/a60bc242-e132-4d92-9f04-
+  5d234ba4979e@oss.qualcomm.com/)
+- **4.4 Record:** The other v1 patches cover the board binding, QSEECOM,
+  Surface Aggregator registry, and board DTS. The author explicitly
+  identifies the panel change as independently mergeable. The submitted
+  DTS places an `edp-panel` node on the AUX bus, which explains how the
+  laptop reaches the existing driver. [Series
+  cover](https://lore.kernel.org/all/20261006-mahua-surface-
+  laptop-v1-0-406fc042162a@oss.qualcomm.com/) · [Board DTS
+  submission](https://lore.kernel.org/all/20261006-mahua-surface-
+  laptop-v1-5-406fc042162a@oss.qualcomm.com/)
+- **4.5 Record:** Stable-archive searches with `lei` for `LQ138P1JX61`,
+  `0x1572` with `SHP`, and the Surface Laptop 8th Edition subject
+  returned no matching discussion. I found no stable-specific technical
+  objection or nomination.
+
+### Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** No function is modified. Semcode was unavailable, so I
+  traced the array and its consumers with `git grep` and source reads.
+- **5.2 Record:** `find_edp_panel()` reads the table. Its caller is
+  `generic_edp_panel_probe()`, reached from
+  `panel_edp_dp_aux_ep_probe()` through `panel_edp_probe()` for an `edp-
+  panel` device. This is device-enumeration code. [AUX
+  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2274) ·
+  [Generic-probe dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:931)
+- **5.3 Record:** The generic probe runtime-resumes the device, reads
+  its EDID base block, extracts the ID, and calls the lookup. The lookup
+  first tries the ID and display name together, then the numeric ID
+  alone. The scope therefore follows `SHP 0x1572` wherever this driver
+  sees it. [Lookup implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:2211) · [EDID identity
+  comparison](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:5580)
+- **5.4 Record:** Ordinary display power transitions consume the
+  selected delays. The DRM panel bridge calls `drm_panel_prepare()`, the
+  panel callback requests runtime resume, and `panel_edp_resume()` calls
+  `panel_edp_prepare_once()`. Userspace modesetting can exercise that
+  path with DRM modesetting authority. The unknown-ID warning itself
+  occurs at probe. [Bridge callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/panel.c:113) · [Runtime
+  resume](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:524) ·
+  [Atomic ioctl permissions](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **5.5 Record:** A search of neighboring entries found the same profile
+  on Sharp `LQ120P1JX51` and several other identified panels. The new
+  row follows the table’s vendor/product sort order. [Table and sorting
+  rule](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:1950)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The driver, warning, fallback,
+  and profile are present. Searches of the local table found neither
+  `0x1572` nor `LQ138P1JX61`. `git ls-files` and a Qualcomm DTS search
+  also confirmed that this checkout lacks the Surface Laptop 8 board
+  DTS. A matching device description is a runtime requirement for the
+  laptop. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Driver’s
+  generic binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/display/panel/panel-edp.yaml:87)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff at a five-line offset. I applied it to a temporary copy of the
+  v7.3.6 source and compiled `panel-edp.o` against the checkout’s
+  headers. An x86-64 compile with OF enabled for the object retained
+  `edp_panels`, `delay_200_500_e200`, and the new panel name, verified
+  with `nm` and `strings`. This was a compile check. I did not boot the
+  patched stable kernel on the laptop.
+- **6.3 Record:** The local table and path-limited history showed no
+  equivalent entry or alternate fix. The nearby Surface Pro entry has a
+  different product ID, `0x15a7`, and cannot match the submitted EDID.
+  [Local Sharp table](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:2192)
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** for this change. The subsystem is DRM’s
+  generic eDP panel driver, and the changed behavior is scoped to one
+  manufacturer/product ID. `CONFIG_DRM_PANEL_EDP` depends on OF,
+  backlight support, and power management. [Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/Kconfig:1248)
+- **7.2 Record:** The last 20 local commits under
+  `drivers/gpu/drm/panel` show active maintenance, including device IDs,
+  timing adjustments, dependency corrections, and probe fixes. The exact
+  file’s recent history includes the comparable Sharp addition
+  `6ed8d820cea9`.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is systems using this panel ID
+  through the generic eDP driver. The author verified the panel’s
+  identity on the 13.8-inch Surface. I could not verify how many v7.3.6
+  installations supply the required board description. [Hardware
+  identification](https://patch.msgid.link/20261006-mahua-surface-
+  laptop-v1-4-406fc042162a@oss.qualcomm.com)
+- **8.2 Record:** A successful EDID read on the matching hardware
+  reaches the warning on each generic probe. The delay difference
+  matters on sufficiently quick power cycles. I found no timing race or
+  unrestricted userspace operation that selects the ID. [Probe
+  condition](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:810) · [Power-cycle wait](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:462)
+- **8.3 Record:** **MEDIUM** for affected hardware. The verified
+  consequences are a kernel warning and a longer enforced power-off
+  interval. The submission and review provide no evidence of a crash,
+  corruption, or security failure caused by the missing entry.
+- **8.4 Record:** **Modest benefit, low regression risk.** The warning
+  disappears and short power cycles can complete sooner for a verified
+  ID. The material uncertainty is whether every unit tolerates the
+  inferred power-off and HPD limits. The same-vendor precedent and the
+  author’s successful desktop bring-up support the choice. [Existing
+  profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:1840)
+  · [Bring-up report](https://lore.kernel.org/all/20261006-mahua-
+  surface-laptop-v1-0-406fc042162a@oss.qualcomm.com/)
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** Evidence for backporting is the checked EDID, the
+  reproducible-by-inspection lookup miss and warning, the existing
+  timing profile, hardware bring-up, driver review, clean application,
+  and successful object build. The case is limited by the missing in-
+  tree board DTS, absence of a datasheet, and lack of a dedicated rapid-
+  cycle test. Measured latency and field prevalence remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local stable rules explicitly allow a device-ID addition as an
+  independent qualification. [Stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | EDID verifies the row, the
+author reports desktop operation with the series, and the patched object
+compiles. Timing stress coverage remains unverified. |
+| Fixes a real user-facing issue | PASS | A recognized physical panel
+otherwise takes the warning and conservative-delay path. |
+| Important failure under the crash/security/corruption/deadlock
+criterion | FAIL | The verified impact is a warning and conditional
+latency. |
+| Small and contained | PASS | One initializer, one file, zero
+deletions. |
+| No new feature or API | PASS | Uses the existing ID table, matching
+code, and delay profile. |
+| Applies to this tree | PASS | The upstream hunk applies cleanly to
+v7.3.6 and the patched driver object compiles. |
+
+- **9.3 Record:** The applicable exception is **a new device ID in an
+  existing driver**.
+- **9.4 Record:** The verified hardware ID, concrete probe behavior, and
+  standalone one-line change justify backporting to this checkout. The
+  recommendation covers the panel entry alone.
+
+**YES**
+
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index 5d7d696b7725b..3d002d75ad73f 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2198,6 +2198,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1523, &delay_80_500_e50, "LQ140M1JW46"),
+ 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x153a, &delay_200_500_e50, "LQ140T1JH01"),
+ 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10"),
++	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1572, &delay_200_500_e200, "LQ138P1JX61"),
+ 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x158f, &delay_200_500_p2e100, "LQ134Z1"),
+ 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1593, &delay_200_500_p2e100, "LQ134N1"),
+ 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x15a7, &delay_200_500_e200, "LQ120P1JX51"),
+-- 
+2.53.0
 
