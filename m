@@ -1,50 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839877;
-	b=ZinS+jJSobX/fQF55i21Ccf/HlhyxcrKxFTMeOut0XNT0o/rBa49g30v+mtMwBZCmdch
-	 NBrtcDg13fAmuqgwTLRruQBQW3CS2s3jUYfQESJ9qCJ8kaHNApcxhxHypJ4NUNfHfPqPJ
-	 RUAxqIehVnWCJ0Uj1VtX00t/F4Bbkd4RDuv6CxVlRDHPVjjYCs2o8jHuTmkXytXsdy0QJ
-	 S3i1gV/kJ5APNNYzjYRGfXXS3gDq/uuGxHHwX3FP0Sjwu0lHQT7EhxKhyfHtuqWRjxHuT
-	 blDH+Pe+/XPricxCk8aQ8CFsoipTWECZK3/sEOY7eZZmiGsQpG0/ldRzDX4GnZMCFRQ==
+	t=1797839891;
+	b=EuDqOgn5BBvfc4NjI9uf4qfqDyc5ea7bd+XjH6EZWtf1CfPG7ZmCNomux3TF8nj4uRXP
+	 on4GJf3ZoDcWlNRREdmkBNP21s6nTgaXDZZlnKxQmOK9hZR9h7yUBp29+27T5Ep3sbxPl
+	 VpRv8A/6e+XrBq1CxdI8WWS+a9JY0qrvAD46G7hT7JpZ73NLLepBd7mkC7WDPocJi9H7L
+	 MqVqZnIoslzBGjuGc0HnZ59Uy5uRXN3szVxOyS8XE5s6wSDu2f9lmv+oB7EukO+CAC2+O
+	 119H17nPtjRbdhk9779ZG5xGjhAjV8bFZpzbhfpLVekYgRDYpURx0/IbUboHPDxnUKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839877;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=/UN8OAsfGHg/LnnILzW0oqs4o/Ai+AKg2Hl9j7mYqeI=;
-	b=I71hQ8dyDOKrGc6mYEBid8m4akN7CJkeYMAAtVsvX4qWkeOS2fwZuQmVwAVU6yy56HOF
-	 it6t0YAUxCplMs2uYLc5tDNwd2MormTV4CsKoMGXD1GwFvANJII/5ZCONJuVa6oaTIXY3
-	 LQQigaBfCmnuU8mpm3YVa/Hs3yRMvqYYQtSOLsuxx7Gb4GiRGiAFrMTQQDhAeFEpj+/ba
-	 d0PR0YoWJWMslsRheRmvbEpRXUJEUaIWyf0Y8UoOmU3YP7tM9M9ykOWSx1nFJyzkHQZL/
-	 iVcMbLy+USYz+e2QmafMwhgMF2duec3Rc52Po562UG6cNa8Tm8VmZ/4F82mbDynTe7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839891;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ba81qljUfuvJTz919v86vmXzBIJ6jYMnn+bVbM+GB6Y=;
+	b=E5fZ6DasIiCYmJJSHHLn3YP+yX0AibxaPs/wfvTfgtGuaiYm9VeazW/KfNCgOz0UO0T1
+	 VMCJmCGZHf++bfe9WUMP5lh7RNswFxc7EQrTmR2hsREsFuoQpxJU6KXft5yBE0U3ADh98
+	 1TYGkxxJRBsrhBOCmAPuzsbkqWj7hMCpWCrhNbhVSukS/LfoFfgT0cqfaz3kI4bUxJOYC
+	 SuRYyz4QWXV8Asg0A/ilE1xwAN1XYFs6ls+NXgZZ0qG4LISTBWGZolsr5yWu5Hj8fBZQu
+	 /01E/ycKr2BlcakZfJSSYHpsyYcpOCbF4TYWTM33dhnNTOyiYZUG/y8ydEEIUqrC1TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C9Qiodqq;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i849BKF8;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2C4606A336;
-	Mon, 21 Dec 2026 07:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2C4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9CC606A697;
+	Mon, 21 Dec 2026 07:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9CC606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=C9Qiodqq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=/UN8OAsfGHg/LnnILzW0oqs4o/Ai+AKg2Hl9j7mYqeI=;
-	b=C9QiodqqCEzmp8s9lNdFh71qRghqeTviP9vq1Yg3T7rr9meUDEnTu+wBap88nX
-	jUgQATxj1Uc1ny5KYJvcJoYNPSQ9CF97A0QacHVHDnRxbLVasFe8fRO3SPwyqrmS
-	tKre8bNFoQFMQNLghmNlfZ98o/p7qvUagK01giY6tat6g=
-Received: from [IPV6:2409:8950:745:64f:c722:fed7:18c4:a3] (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3fwrh2yhrhmvzQA--.59289S2;
-	Mon, 21 Dec 2026 15:57:22 +0800 (CST)
-Message-ID: <788aeedf-7e4e-4d88-84f2-b37a1581f973@163.com>
-Date: Mon, 21 Dec 2026 15:57:21 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i849BKF8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797839891; x=1829375891;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Ba81qljUfuvJTz919v86vmXzBIJ6jYMnn+bVbM+GB6Y=;
+  b=i849BKF8ErwVXKicvbiCh9sSos/4Wtsm7dNJsC++u0YQSgxQ/qPNb7aI
+   ffyKAI6/FanNb61qE31V4nCKdH3V17/RqB4pKDJt+PPia2LpDMoU4WRl5
+   fx/gszeSdq4jSDoabp76Ov/nPRd2AUKUhfVb7IGQ0okSWZ+HH4BYfCMzN
+   45LYJZYL8/cJDoLlw1cRXv+kxWcLrHzrzdK3SPDXiEnFltQZ3if1l7Im3
+   g6gqEF1+bEhxk+dkcdMZ7DsKsd5bM+g47BfJ5XmczKSTDqYBvjYqeXcvy
+   fNnNlRIbB4BEeGIkc7w1cAHHzaxbJdaoH/LvsbMvPYxk2HpfccDgjQYcG
+   w==;
+X-CSE-ConnectionGUID: 8dR1/zc2SaKYAszKtHjInA==
+X-CSE-MsgGUID: I88JLiWYQ0CWKX6D84CqGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6882111"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6882111"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 23:58:11 -0800
+X-CSE-ConnectionGUID: t7E/qDpWRMWnaeH7/HzU7A==
+X-CSE-MsgGUID: umF7NSSVSvyzJB7brr4b6Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18557449"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 20 Dec 2026 23:58:07 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfYHU-000000000M7-2jyJ;
+	Mon, 21 Dec 2026 07:58:04 +0000
+Date: Mon, 21 Dec 2026 08:57:13 +0100
+From: kernel test robot <lkp@intel.com>
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>, seanjc@google.com,
+	pbonzini@redhat.com, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
+	joro@8bytes.org, vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com, will@kernel.org,
+	robin.murphy@arm.com
+Cc: oe-kbuild-all@lists.linux.dev, x86@kernel.org, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Subject: Re: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log
+ overflows
+Message-ID: <20261221084717.BuFCDnXS-lkp@intel.com>
+References: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,93 +89,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: check the new name of a hard link against
- windows_names
-To: Yifan Feng <evanfengff@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261221012820.74133-1-evanfengff@gmail.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261221012820.74133-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fwrh2yhrhmvzQA--.59289S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr15XF4fAry8Cw1rKF48WFg_yoW5JrWrpF
-	W7GFnrCFyIyry2qws2qF4rAF13Zw1xJay5JrykWwnFy3ZYq3Z0qFsYq3Wjvw1fA34rXr4j
-	qF4IvFW7Xa1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UxgAcUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QIU3mso2+L02AAA33
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
 
+Hi Guanghui,
 
+kernel test robot noticed the following build warnings:
 
-在 2026/12/21 09:28, Yifan Feng 写道:
-> With the mount option windows_names, creating or renaming a file with a
-> name that Windows cannot use fails with -EINVAL.  ntfs_link() does not
-> call ntfs_check_bad_windows_name(), so a hard link can still get such a
-> name.  ntfs_unlink() does call it, so the name cannot be removed again
-> on that mount:
-> 
->    # mount -t ntfs -o windows_names /dev/vda /mnt
->    # touch /mnt/PRN
->    touch: cannot touch '/mnt/PRN': Invalid argument
->    # touch /mnt/good
->    # ln /mnt/good /mnt/PRN
->    # ls /mnt
->    PRN
->    good
->    # rm /mnt/PRN
->    rm: cannot remove '/mnt/PRN': Invalid argument
-> 
-> Check the new name in ntfs_link() as well.
-> 
-> Fixes: af0db57d4293 ("ntfs: update inode operations")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-> ---
-> On ntfs-next (edf49e2d1190). Tested in QEMU (arm64) on a volume made by
-> mkntfs, mounted with windows_names: ln (link(2)) of a file, and
-> linkat(2) of an O_TMPFILE file through /proc/self/fd, to eight names
-> that the option refuses (PRN, con.txt, COM1, a:b, x|y, q?, "end." and a
-> name with a trailing space), in the root directory and in a
-> subdirectory, and to six names it allows.
-> Without the option the same links work as before. Also on a kernel
-> with KASAN and lockdep: no report.
-> Not changed here: with windows_names, ntfs_unlink() and ntfs_rmdir()
-> refuse to remove an existing file or directory that has such a name
-> (made on a mount without the option, or by another driver).
-> Found and written with the help of an AI coding assistant.
-> 
->   fs/ntfs/namei.c | 6 ++++++
->   1 file changed, 6 insertions(+)
-> 
-> diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
-> index ca2d3baefcfd..db283f6917cf 100644
-> --- a/fs/ntfs/namei.c
-> +++ b/fs/ntfs/namei.c
-> @@ -1797,6 +1797,12 @@ static int ntfs_link(struct dentry *old_dentry, struct inode *dir,
->   		return -ENOMEM;
->   	}
->   
-> +	err = ntfs_check_bad_windows_name(vol, uname, uname_len);
-> +	if (err) {
-> +		kmem_cache_free(ntfs_name_cache, uname);
-> +		return err;
-> +	}
-> +
->   	ntfs_set_volume_flags(vol, VOLUME_IS_DIRTY);
->   
->   	ihold(vi);
-> 
-> base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
+[auto build test WARNING on d74658b96e25068f71203c4be3d2c2c827f8b10c]
 
-Looks good to me, thanks.
+url:    https://github.com/intel-lab-lkp/linux/commits/Guanghui-Feng/iommu-amd-Notify-KVM-when-the-guest-APIC-log-overflows/20261217-224343
+base:   d74658b96e25068f71203c4be3d2c2c827f8b10c
+patch link:    https://lore.kernel.org/r/20261217144344.508071-2-guanghuifeng%40linux.alibaba.com
+patch subject: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log overflows
+config: x86_64-randconfig-2300-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221084717.BuFCDnXS-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221084717.BuFCDnXS-lkp@intel.com/reproduce)
 
-Tested on ntfs-next with windows_names: link(2) and linkat(2) now fail
-with EINVAL for names such as PRN and Con.txt, while names the option
-allows still work; without the option nothing changes.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221084717.BuFCDnXS-lkp@intel.com/
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+sparse warnings: (new ones prefixed by >>)
+>> drivers/iommu/amd/iommu.c:1061:9: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   drivers/iommu/amd/iommu.c:1061:9: sparse:    void ( [noderef] __rcu * )( ... )
+   drivers/iommu/amd/iommu.c:1061:9: sparse:    void ( * )( ... )
+>> drivers/iommu/amd/iommu.c:1072:20: sparse: sparse: cast removes address space '__rcu' of expression
+   drivers/iommu/amd/iommu.c:1072:20: sparse: sparse: incompatible types in comparison expression (different address spaces):
+   drivers/iommu/amd/iommu.c:1072:20: sparse:    void ( [noderef] __rcu * )( ... )
+   drivers/iommu/amd/iommu.c:1072:20: sparse:    void ( * )( ... )
 
+vim +1061 drivers/iommu/amd/iommu.c
+
+  1058	
+  1059	void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void))
+  1060	{
+> 1061		rcu_assign_pointer(iommu_ga_log_overflow_notifier, notifier);
+  1062		if (!notifier)
+  1063			synchronize_rcu();
+  1064	}
+  1065	EXPORT_SYMBOL_GPL(amd_iommu_register_ga_log_overflow_notifier);
+  1066	
+  1067	static void iommu_notify_ga_log_overflow(void)
+  1068	{
+  1069		void (*notifier)(void);
+  1070	
+  1071		rcu_read_lock();
+> 1072		notifier = rcu_dereference(iommu_ga_log_overflow_notifier);
+  1073		if (notifier)
+  1074			notifier();
+  1075		rcu_read_unlock();
+  1076	}
+  1077	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
