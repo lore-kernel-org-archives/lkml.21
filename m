@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880785;
-	b=1482JT1ylT51olC05f03PjX0T4yrsTgAP/Sx/gXsyQeBlubRrcEKAPG85bhiyott1BbL
-	 lUseK2FalAXy4FhXgc+f3hbLmljo32lAR2MXyy470rDHZw+tnH+6CpKgQLJbZX9EJuYff
-	 apE92gN/nkG+FEXtEW8eto/ZM+zlczHm1CZ3PBJiuMIh/fX7mgr0z50zBWERJ1rQQXTKk
-	 wnnrHASBVG16TWr4kbL2W84cUNmolUqWUk356Z35NDbDdlHRr4IrbrN5z/VhlcaXxbYH2
-	 aQRof0rMK+l0yZFP0u6fkAakYwR4XUDkwkv+H9QNTxRmSVVJv1lx3epfbDcOAtOjKFg==
+	t=1797880863;
+	b=O7vbcFdMzNaNARdj5SVUHhvEGPN0MJGqKmY0DJwkA7g9YrDkBMtza7IT342dCMTNgoPm
+	 tf8+KZrZpFmOr4qaRqGtgwoUUBpaWf1pT7uoRwaO+vbNZ4ocqi6PVb5evHd8WznuyPdHU
+	 6W7VW7OtQnmULyPa++8ZRczO5CdKQJKSBrerBay1VCkI95eyBjh/7lMRHwZu/hTfRu0Wm
+	 X0EAWfMMJAsNNN9j79UPgLs3ZdwurQ4P4jwaSKKarbD2DCr15gCdcw4anic9IMD3+MGdp
+	 ex7kUMOxDDhm1Gf8zThcUzMkOBNxHJjzopCOca72u2tjGkZQP02nX2ZOdRnl225Ij4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880785;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jj4CGbu4hmuUZER5ih+M7JBFr6LIItjB8lb5fIiM4jA=;
-	b=Cfn1PpS0Z1WVesDblqqCQ0cidF9Q+yip5SbegljGW52Q/YVl/IpkjvPtK0K8k+PliAZr
-	 JiecrAyYU71duc9OaqOsR3UKPV5mQwrXZWs1H5of79Eygb8Cz4AlI7/c9Q2xB+iT3uK93
-	 4sRZ6g7TILH3m5PjtpdvxcFc/xtaQqO3QjNihi2m6BaoCkFYM9RvK4D5F2iwm23GKIHp3
-	 gOLxaAyBFA6GkzsXovdgyljaITVo1jzJNIkDU8zSURPYt2kqIYeiZAjbypgTA0IEHcNWG
-	 shhUTxhs6N/KMq14HCU9pTgQVS8BqwgnlexeG1bcNXbe8Scz2FA6cqAeb3g+R8jwUfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880863;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=taVlQ4CqSDOMz3heoZf8KxqD1bnJPIufDE6yC7z8/z4=;
+	b=3UwW1s/Pv/DanI+s08wZHyVr/0OOQjKE9YfumRCDjmxUN2mwKzknVMywnBI3w0iDEl2r
+	 Zy39WxDXTwFHxR2xiHTSr95Z88sgoOKEV6gXqnVhMxZK+IqF1gHMSOdzKtsPXUTj8KLdX
+	 QNBM34eM9/2YlNXrm9IawjVkvv6lQqQQ6xDuCVgtbvmICX37LRUzy1CVdzCfTdfmfV3ZG
+	 0j2COhvwKos9rZDvbhQS0irTV7AOF0kjHOOLlvQG8HN5K/Y9xKxP2cOnzykTosy9MFwfA
+	 5G6OQ+9M+NhHnThJ+FsOepgZqa3dgViOt9lJD3LDg7EkRhhYx8zPMTzx3jwn78eWeOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="I3ngL8/G";
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY0mCG39;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675FD606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:19:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F0F606A330;
+	Mon, 21 Dec 2026 19:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=I3ngL8/G
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9545d18b1bdso121913285a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:19:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797880784; x=1798485584; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jj4CGbu4hmuUZER5ih+M7JBFr6LIItjB8lb5fIiM4jA=;
-        b=I3ngL8/GlOau0YH+WXsNLQ+JoMgJ9xuc5N7WMDgcQiiRyqv3yyjq6BtEVvpbLlgQ1x
-         pUOb6CUiivs8Hw5Alkv8XU1ySZi+orEfG40vq2lfbZR7REBbQ+D2n6xg/FIgLcQe/6tf
-         YyibDxzMHhzJxvi2if1qcL05WothR+Z81naVpMTLytgVDBuqhN847F8pqq9MZNv+1rGz
-         Sb0SaYWcBoH4/3ydLtTVNbV14uwnN7OOJ/K4z22g4LRR/nLPlf2TyZ0/+DU60aH/+h0F
-         dgwgMOxF+fTeWx1i4d2SYqYdi33X61vwEIisQLuzANfm9/2PrEbdT9NZLXkCXxUaHm7h
-         Z1gA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797880784; x=1798485584;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jj4CGbu4hmuUZER5ih+M7JBFr6LIItjB8lb5fIiM4jA=;
-        b=SVYbLyjLySTbQprapTcG8QuSiY2PoSuCHPSZ2sKF3X67YfKglU0PdPDQWP7r+QN0sI
-         2FXHoOlcQRDK9zF+WWeuy3cuIoroJdefS32k3ZsDJrqF/rcqxYPAhlB75MIZ74FxXVLh
-         GUMJbQx7OUl+n09RNpHAcYG2kMk6V4dFbefGHHOsvmg6kClPvsZR5DZsdhTySs0R9jPj
-         QHhyrrCZSRj3ALn31CasEJDOyXAxz12QhJnwSZHz1BoM+ffWbLHSJ8RV0sp4XSKAZ8g4
-         JaBCtcg4FqljFM1ntfvrB+5LZQboWAJDodIjXnOaA0PGkPJpoRrIekOlFPbTIOzuDnxl
-         J/pg==
-X-Forwarded-Encrypted: i=1; AL+hErGWPHMEnA7z0ohnCFZcV0eMvTH5x47/SGFsDdR4uEM8IzhNM44gVfmA2rlaIFGTxhWKEzzLigsT/G8lLZs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHZ/1NupEmvZ2ufHeG6uLSLp437Z9+rVdBtOYMwmfMUlZQ2+lx
-	r+nAYkGH/+gnSAqZPWwwkqWLg2HU19H/c14LHeDrLvsLm+NrnDtTC0ZLTZIETQ/3mQ==
-X-Gm-Gg: AZFdTZelEhYAJn49Z3f3e7RWEGe3GAr/NezgMvI+hQBUQ5rWVBrTQxjlKdMfshZeht1
-	2Yxmn+p04Pdm3nrtMmaDZ5MH6EiOUKb+k5MxulG9Qr8qAz3okfBfZKLaIuXTcY4XwMYhL3LdaOb
-	ZRREujymNCE5MK9pUMfvfWGUha277pFzFuqnljKnIp6/hP0zgXvwUcPbpZfO8teSn4DnEzTcyKW
-	9G8tGrxRDipjLv5fZStGklXrtocajSQEsq6QSohxG5/haoslaIfQTUODpkTzb9g81MtfHrW1agD
-	nRnuNkD+1KKwCWLgsrNcL+aBiwrp2hBDopbnNdPdrcihUFeLVCkWLSSc8n+WeiVpNWPZo07Pyvl
-	F3zghG6KfmBjoT+C9rMj2eXj+n9z9waxxx2ZwIQ5TStXbRnDHLdFnttv+woPHcl3E+yGq7he/CG
-	pkF/V/w2ogZE9NLU0rXj1ok5C5TrfNauhPBB3QOU4or1wB0Q24G4IcP2diuMAXMYKYlx1Lxrwhb
-	OinUT4yY8B5FTmCmNUuNvVawpTlLbm74OifDl1xqKKCHTyoBoshPVKydWG/BDD+gj1qAGcoA1B2
-	RBV8OblMd0I5zva7kYZ7nMmiYwrT0jzGHDZzSkazni2crpJQ9sjOue0jhrRqR1MmIt6UKaOOLul
-	nqdpyxhqLoqRL4Stwaxs/48g8gUMOWRDJ49d051c=
-X-Received: by 2002:a05:620a:230a:20b0:93f:5ab9:fda7 with SMTP id af79cd13be357-951de08a300mr1133123985a.42.1797880784183;
-        Mon, 21 Dec 2026 11:19:44 -0800 (PST)
-Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm614293985a.24.2026.12.21.11.19.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:19:43 -0800 (PST)
-Date: Mon, 21 Dec 2026 14:19:41 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 2/6] usb: gadget: gadgetfs: isolate ep0_write()
- buffer and reduce setup race
-Message-ID: <2a014be7-e345-4eef-a15a-52f339589aa1@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY0mCG39
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159721F000D9;
+	Mon, 21 Dec 2026 19:21:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797880863;
+	bh=taVlQ4CqSDOMz3heoZf8KxqD1bnJPIufDE6yC7z8/z4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iY0mCG39rgFG3pALngBkqVrGeiaLEf/GHRs9x3//IPP8xfZvZbIdIIwYZnlAc/Wa9
+	 RlNKHYYToBCBkEpUmLCulcAeiNHXUqLwuWu/5q0E5j9Z/hKKV7w5aj/XMU8bRaWWs3
+	 bgkvQrgKKCgrj6UclBqNUnJmWJWgAGewjTfO32rX7wQLYbfYX41ed4O8GqBQFgCBt3
+	 VOeZm3NSs636bx2bu7brKum/FVodSxvUn9s0hHNpk9TVfLwTmZhUJkrVf51r/sEfgw
+	 hKT7BP4k5WabwNuFItaL/cMD4Tmh/5rz0dvYH0K5pA1tGdfjyrkyyecKFjk3IBerrY
+	 7Jl9tTh9HqFzg==
+Date: Mon, 21 Dec 2026 19:21:01 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
+	bgeffon@google.com, stevensd@chromium.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3] dm-verity: clarify try_verify_in_tasklet description
+Message-ID: <20261221192101.GB16085@google.com>
+References: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,182 +60,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
+In-Reply-To: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
 
-On Sat, Dec 12, 2026 at 11:41:16PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
+On Mon, Dec 21, 2026 at 10:07:01PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
 > 
-> For a delegated control-IN request, ep0_write() prepares dev->req and
-> copies the response from userspace with copy_from_user() after dropping
-> dev->lock.  A control request that arrives during that unlocked copy can
-> point req->buf at dev->dev or dev->config, letting copy_from_user()
-> overwrite a descriptor buffer, or supersede the transfer that userspace
-> is responding to.
+> The description of try_verify_in_tasklet implies that small reads with
+> cached hashes are always verified in a bottom half. Verification can
+> also run inline at I/O completion or go directly to the target's
+> workqueue if the CPU needs to reschedule.
 > 
-> Copy non-empty control-IN payloads from userspace into a private buffer
-> with memdup_user() before calling setup_req() or leaving STATE_DEV_SETUP,
-> and count setup callbacks in dev->setup_generation so ep0_write() can
-> discard a superseded response after retaking dev->lock.  This eliminates
-> the copy_from_user() race window, leaving only the unavoidable window
-> after dev->lock is dropped to call usb_ep_queue().
+> Describe both ways dm-verity can verify data blocks without sleeping.
+> Explain why a cache miss or a hash mismatch can force a retry on the
+> target's workqueue.
 > 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 > ---
-
-A few comments...
-
->  drivers/usb/gadget/legacy/inode.c | 69 +++++++++++++++++++++++++++++----------
->  1 file changed, 51 insertions(+), 18 deletions(-)
+> Changes in v3:
+> - Drop the Workqueue tuning section.
+> - Explain why verification falls back to the target's workqueue on
+>   a hash cache miss or when error handling (including FEC) may sleep.
 > 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-> index f2047e9c0..024bae89f 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
-> @@ -143,6 +143,7 @@ struct dev_data {
->  					ep0_req_queued : 1;
->  	unsigned			setup_wLength;
->  	void				*ep0_req_buf;
-> +	unsigned int			setup_generation;
->  
->  	/* the rest is basically write-once */
->  	struct usb_config_descriptor	*config, *hs_config;
-> @@ -1299,27 +1300,55 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
->  
->  		len = min_t(size_t, len, dev->setup_wLength);
->  		if (dev->setup_in) {
-> -			retval = setup_req (dev->gadget->ep0, dev->req, len);
-> -			if (retval == 0) {
-> -				dev->state = STATE_DEV_CONNECTED;
-> -				++dev->udc_usage;
-> -				spin_unlock_irq (&dev->lock);
-> -				if (copy_from_user (dev->req->buf, buf, len))
-> -					retval = -EFAULT;
-> +			unsigned int	generation = dev->setup_generation;
-> +			void		*kbuf = NULL;
-> +
-> +			if (len > 0) {
-> +				spin_unlock_irq(&dev->lock);
-> +				kbuf = memdup_user(buf, len);
->  				spin_lock_irq(&dev->lock);
-> -				--dev->udc_usage;
-
-You should keep the increment and decrement of dev->udc_usage around 
-this memdup_user() call, just like the code does for the copy_to_user() 
-call in ep0_read().
-
-Also, add a comment explaining that we need to allocate kbuf separately 
-in order to prevent interference from a new setup request arriving 
-during the memdup_user() call.
-
-> -				if (retval < 0) {
-> -					clean_req(dev->req);
-> -				} else {
-> -					if (len < dev->setup_wLength)
-> -						dev->req->zero = 1;
-> -					retval = queue_ep0_req(dev, true);
-> -					if (retval == 0)
-> -						retval = len;
-> +				if (IS_ERR(kbuf))
-> +					return PTR_ERR(kbuf);
-> +
-> +				/*
-> +				 * Reject the write if a new control request
-> +				 * arrived while dev->lock was dropped.
-> +				 */
-> +				if (dev->setup_generation != generation) {
-> +					kfree(kbuf);
-> +					dev->setup_abort = 0;
-> +					/*
-> +					 * Do not overwrite STATE_DEV_UNCONNECTED
-> +					 * or STATE_DEV_UNBOUND.
-> +					 */
-> +					if (dev->state == STATE_DEV_SETUP)
-> +						dev->state = STATE_DEV_CONNECTED;
-> +					return -EIDRM;
-
-It's not entirely clear when dev->state should change to 
-STATE_DEV_CONNECTED, and the driver doesn't say much about this.
-
-My feeling is that if the memdup_user() or the queue_ep0_req() call 
-fails, the user program isn't going to retry the transfer.  It'll just 
-wait for the next ep0 event.  So dev->state should be changed before 
-either of those things happens, right at the start of this hunk, rather 
-than here.  That's approximately what the original code does.
-
-Also, I don't really see any benefit to clearing dev->setup_abort here.  
-That flag means a new setup packet has arrived since the user program 
-read the one it's responding to, and this fact remains true even after 
-the -EIDRM code is returned.  (Of course, the same reasoning applies to 
-the code at the start of this function, and the two places should behave 
-the same way.)  In the end, the only difference it makes is whether we 
-return -EIDRM or -ESRCH if the user tries writing to ep0 again before 
-reading the next setup packet, so it's not a big deal.
-
-The rest of the patch looks okay.
-
-As for Sashiko's complaint, I think we can agree that this driver is 
-meant to work properly only if the user program doesn't make multiple 
-concurrent accesses to the ep0 file.  If you want, you can add a comment 
-to that effect at an appropriate spot.
-
-Alan Stern
-
->  				}
-> +				if (dev->state != STATE_DEV_SETUP) {
-> +					kfree(kbuf);
-> +					return -ECANCELED;
-> +				}
-> +			}
->  
-> -				return retval;
-> +			/* Pass 0 so setup_req() does not allocate a buffer */
-> +			retval = setup_req(dev->gadget->ep0, dev->req, 0);
-> +			if (retval == 0) {
-> +				dev->state = STATE_DEV_CONNECTED;
-> +				if (kbuf) {
-> +					dev->ep0_req_buf = kbuf;
-> +					dev->req->buf = kbuf;
-> +					dev->req->length = len;
-> +				}
-> +				if (len < dev->setup_wLength)
-> +					dev->req->zero = 1;
-> +				retval = queue_ep0_req(dev, true);
-> +				if (retval == 0)
-> +					retval = len;
-> +			} else {
-> +				kfree(kbuf);
->  			}
-> +			return retval;
->  
->  		/* can stall some OUT transfers */
->  		} else if (dev->setup_can_stall) {
-> @@ -1500,6 +1529,10 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
->  	u16				w_value = le16_to_cpu(ctrl->wValue);
->  	u16				w_length = le16_to_cpu(ctrl->wLength);
->  
-> +	spin_lock(&dev->lock);
-> +	/* invalidate userspace copies started for an older control request */
-> +	dev->setup_generation++;
-> +
->  	if (w_length > RBUF_SIZE) {
->  		if (ctrl->bRequestType & USB_DIR_IN) {
->  			/* Cast away the const, we are going to overwrite on purpose. */
-> @@ -1508,11 +1541,11 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
->  			*temp = cpu_to_le16(RBUF_SIZE);
->  			w_length = RBUF_SIZE;
->  		} else {
-> +			spin_unlock(&dev->lock);
->  			return value;
->  		}
->  	}
->  
-> -	spin_lock (&dev->lock);
->  	if (dev->ep0_req_queued) {
->  		/*
->  		 * An earlier ep0 request is still being submitted or
+> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
+> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
 > 
-> -- 
-> Git-155)
+> Documentation only. Checked the described fallback paths in
+> drivers/md/dm-verity-target.c on next-20261204 and rendered verity.rst
+> with rst2html --halt=warning.
+> 
+> OpenAI Codex helped check the review comments against the source,
+> revise the documentation and commit message, and run the checks.
+> 
+>  Documentation/admin-guide/device-mapper/verity.rst | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+> index 9e9d4b8157c0..70e6efa9209b 100644
+> --- a/Documentation/admin-guide/device-mapper/verity.rst
+> +++ b/Documentation/admin-guide/device-mapper/verity.rst
+> @@ -169,9 +169,15 @@ root_hash_sig_key_desc <key_description>
+>      can no longer be turned off.
+>  
+>  try_verify_in_tasklet
+> -    If verity hashes are in cache and the IO size does not exceed the limit,
+> -    verify data blocks in bottom half instead of workqueue. This option can
+> -    reduce IO latency. The size limits can be configured via
+> +    For I/O within the size limit for its priority class, dm-verity may
+> +    verify data blocks inline at I/O completion or in softirq context.
+> +    This can reduce latency when the required hash blocks are cached.
+> +
+> +    If verification cannot complete without sleeping, dm-verity retries
+> +    it on the target's workqueue. For example, it may need to read an
+> +    uncached hash block or handle a hash mismatch, possibly using FEC.
+> +
+
+Maybe "on a kworker" instead of "on the target's workqueue".  The latter
+conflates the concept of workqueues (which includes the BH workqueue)
+with the kworker execution context, and it commits to a one-to-one
+mapping between targets and workqueues (which could change in the
+future).
+
+The new wording also isn't clear whether the described behavior is with
+the option or without the option.  The first sentence should either
+continue to use the imperative tense ("For I/O within the size limit for
+its priority class, try to verify ..."), or it should have the option as
+the subject of the sentence ("For I/O within the size limit for its
+priority class, this option causes dm-verity to try to verify ...").
+
+Note that inline verification is also intentionally conditional
+!need_resched(), i.e. it isn't done if the scheduler wants to switch
+away from current.  The proposal still misleadingly implies that "If
+verification cannot complete without sleeping" is the only condition.
+
+There are likely to be some other conditions in the future too, as we
+work to find the optimal conditions for it.
+https://lore.kernel.org/linux-block/20261214022608.72385-5-ebiggers@kernel.org/
+for example adds inline verification for blk-crypto-fallback decryption
+with slightly different conditions.  The conditions it uses are likely a
+bit better than what dm-verity uses and should be adopted there too.
+
+So please try to avoid over-documenting implementation details, as they
+can and will change in the future.
+
+- Eric
