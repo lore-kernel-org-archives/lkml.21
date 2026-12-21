@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797823772;
-	b=qqYeig1OwcREAxwmYjZUR4iNiWnUlxEfjq/uuUPejy6nWkqQNtiTT09Nb1eMm24CoFOl
-	 6GVm192VFpOg3X2nDqKvbiqbVmQEeTruDUrU9srwb3v73/hQpcChF52iO1A711X+tfoxB
-	 cDV+3GPWHLOYD5E3uQJDM6zPGND+s+ThwgeSr6KAKgOeppsKg3ZRSqnON7rCCZ/N9kYrb
-	 pmzMa2osBkVJtyvVaNRhzGje0dv0wkYelBPytmBfmVNIbxQEkNdK6oeIe3qCW95JIF2nC
-	 QHxGAUlz4aYX3b8D1X3osQfWEw+CUijs2mZIhymlAxMyE28kuSv+FySMOcRGz2sJevQ==
+	t=1797823800;
+	b=3ZwaXGVD3+7FGlBZEWvBLdFZ4R2XWRgE6/A2yaOPZmBrv7EG50H2InTXLRSQ0miR1Txc
+	 SIWEjU52K8vwgrMzV9UodLFHlcx23NAc6xT0fV2gAnWCy/Lqv/x43UhAytHXqlX8RRgxn
+	 fq5KxCXtwwpdhtVBKvkhXV3ZmNRKC0FWIpQNCJn0MSylIcvsSzy83RGG1hA5KCGEBv1Ip
+	 QvVRk36A9SXbkmrK2dEQCxVw5SHC4e6hRcn6as6NfLfjWZwF4j007WhJ08kfDsPJOptVz
+	 t5xYyX2OzqrXo06N4S6/72TgMXyw9tnVry0CdF1h/5NG8bbIMgP9r0E3o/RWFPNqpog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823772;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=;
-	b=kdR4INP93uUPPr4Sqz+1r8jsHXsoVJ7llQPvFOz/89Iq6lw9Xx2RBMdASgSVNd7xHKY4
-	 LUiCIJRVcN01nQpSJYHhPPB+iVauuYcoYIL2iESqYKSIxtxCqYXNcTETDV7bWYtuJuEnD
-	 hFVm1IRk8rBdGzTUsTjMp1wEcF9BRy7NK5cvO4r4KNeKFwb2hlNCcdky0ZkHNdWySKTK1
-	 0aTJIrgOva4Aq7md2OD77I9OiQHa67ZnIeo3bWRItf1sW2wVtaE2XgSinuHChfsHMBaPF
-	 I+MPUhLAXQIi5y3nesjNmw1Vqj6ElScxi7S0FdZaxF17zLSdMaTaV7kcJSoWnD/RDsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823800;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=/SYJwazIjQYS3FNmT7CWzuJDaoyoaiMWUllBtmy8Xso=;
+	b=Ad2H338xeVUB1VoeFHdMcT9pg/1JsD9BZzXn154aQSwZ2Ore8aYyX2ITjXO/pecFAw/S
+	 XG8+Z/umlPvJsLQmCa3LB1T+KemfuQHeTsUj0eGWtS979rZJd42+UixB7QIkZ/rsVXrBW
+	 AVEeZvkXp9ghIRYF9EKu5MJS9OGlKbUV4ICWMvOMXDpmGqDe0WQ91o/wd5PzEWH90HAw0
+	 M8dbe9Vvk6yy+4GQCZa0jLhxpoNX7JyxOvLnbM4AosC3HDAf5gf09cvuq4Uh0QqwLPecK
+	 CkIu3TriG2WHoGLUbDtUmIrESb5z4cIPjx63VUhL/Io2/1zrhWXdURvGawOF64Djt3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lf1FEDj+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SNHB5FIl;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n+a8KB8Z;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07DD606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07DD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3201C606A332;
+	Mon, 21 Dec 2026 03:29:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3201C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lf1FEDj+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SNHB5FIl
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0wKe31883134
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:29:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=; b=Lf1FEDj+2qclMp0K
-	52KMLKXOCXR86swf+7ncyL+bts64ZYimfvAyd0NggIbB7HgC/36Ohci9RhhVmPU3
-	YPB3XPh+lGMa8OAwg3rMUgC4Rn4EWpf0lSPFZkHY8gTFa2mhBxgEJjK/ABt4EEVH
-	F7C4zab2kWHiw3CFbwJkh7dwSMlzmgHuB6h8Od+kf8/8+DbV5Ak/LieREztgtSd5
-	QxKt8kzWUB8lMGbC9MkvpMKtJPEHYWr/nTwMiTTTdilMr0fYSqdOlDcaBwbnhrVV
-	bX15vtshnCaHBQexjiBLyh7PjlpUD69eX2tfKRp0Sh5gX2vz5XQpRc4QPsS8Z2rf
-	DaTg5g==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6mkpm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:29:30 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41b099809so2893475a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:29:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n+a8KB8Z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797823769; x=1798428569; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=;
-        b=SNHB5FIl95b0dnIX+VlOUeTCokVqIcAMmAoqbCwPzTJCHXpPkCVMDcr4i7cehRPGNs
-         Zu6YTT2tUxCGE8Mn7g80KhfpOLmfIDdPxBWmGsKVzpfNSYeGmmurhdTwsZxzEJi9GQra
-         DiQ0EZY81XGNStENpndasgSesdCq4x8uBDneTLMepF2mNa7/x0tDcduYyxz8g1sAlJAS
-         tr7RxiD43+K7EqK+O2Hyu/v2WRuMOorCF5V3jHOokTwFTj/hyPokOBxPS6cMbxqlNa/V
-         AvtqRE8D2TEs+sxyNXzDkzbf8Ct8jnvaSyLBJpFT51eMQE0s6Ig7jpxK9+8jDCQQrWli
-         j0/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797823769; x=1798428569;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=;
-        b=VkQ63coKcShKExFkdh7TDcDRUXm3PwXmDhZYiK/VI/3eD8UNNy5QxNy8/CbH3uT+86
-         yeJyF5x9vzvNNbn5sWbVSP78+Q1DxLzR5Qp4h6Y6dYM/jiOOipN9umP0Tu1bhhWQwlXg
-         86FqjXUGGmmoS7up9PndlQ+vaI21KU2JIwOeniPal8QGlNRkOKuC4FrNmqtTg2uMHZEm
-         Rxfj1Hcl/gssk5qKpll46TdP6wXCmyUyz4cIov4ae7XRo1WhCbPcKtJxfLfx8bXKvm3i
-         yGJ00NUWKqTaGgWuEN2MjZqiaqMw+YRw3OMfc0VqMjhDgxGikuSHEBDai0ssLrF1b8VS
-         /bNw==
-X-Forwarded-Encrypted: i=1; AL+hErGv9Ap70uPZe4EhySJ2N/mubsKPDB+a8fMHpG69JebR0GRyg/fWta3Py+PCtAhk+sgsRFl4+342mmY4qAc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGksYtRIboQqpROUFxZbmdnPyO/pgyK/18xVKsU6jfhrHiGRssF
-	8u6ug27g2nDL4LuWg5EgK15Ze0JQ9oS6pIL9fIKPzuei6SHEFstMW6X0QxmhdM6bkuo6JP0qrRc
-	JDQFlvRB3+UOdNYmJkM7b4+YFieAd36a1VjvRQ90VOwYpKOl/FcpoEeQM4Guq4XXUu+0=
-X-Gm-Gg: AZFdTZek17qLsQ51JdV/gxtGQnAD0q3l1Kjwe0V2fqBksaWQJUnvLsJwU519BIQ+ZJ2
-	9BuD6IUmCtpi0KlOkQjCfm6gEZkGC2ZWJGjMMa8SoB2k+7WX7NodzrR/wNj1ZkDL7f8vMCpA+rV
-	8YGXLCqQgPX9kHJj0iWH+Yj41fBj8jTmQyELjSX7iq8Gy9MYemrU5GyPocKQ2K+5iSMngaDOec7
-	gVP9R1Qig+as6L7R16EYJGiBcsgPx+58igFOBFeDeVFT84yOdcBnQG3l3K68tKK2ebYPwga7r1S
-	qUtH+IhsfdMpWMoTitb9uAvP8tVS+6U0EB4FwuEfxReYJio27S6HODQ6WKF9imGZ586+yS905VT
-	tYmkj3q4Y8FD/i2eK1/RAXswssMA8qzHWz8BpobjD7RHT/61cHBOe2oL14/g8MyCDkXJBneS/qS
-	YDKwfEaQdZizELXUqj0Q==
-X-Received: by 2002:a17:90b:5107:b0:3b5:32db:12d with SMTP id 98e67ed59e1d1-3b9b3a97c09mr4021520a91.16.1797823769385;
-        Sun, 20 Dec 2026 19:29:29 -0800 (PST)
-X-Received: by 2002:a17:90b:5107:b0:3b5:32db:12d with SMTP id 98e67ed59e1d1-3b9b3a97c09mr4021496a91.16.1797823768884;
-        Sun, 20 Dec 2026 19:29:28 -0800 (PST)
-Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm1136009a91.3.2026.12.20.19.29.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 19:29:28 -0800 (PST)
-Message-ID: <35fcb7ae-a480-4f6e-af10-d6a0838f9df4@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 08:59:21 +0530
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797823799; x=1829359799;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=/SYJwazIjQYS3FNmT7CWzuJDaoyoaiMWUllBtmy8Xso=;
+  b=n+a8KB8Zy5s3Y/hR7s1HnOs/BRNzcEHrTy+HBAUywyPOT0cJzvy/tL96
+   OkgqtiM4IWozz4mPppnzoFLgI0wYdy27rGPigjC6AT37RUpR7lYEgqgVa
+   kMRgniI7UzmAqSW3cM4SXNyyFsUksFDOfb+F14PtmYiHeJp0QVsaPI7Av
+   2L8j9hqx8vd22zcIy9Sqvf1wMMU1qSZPDpMCnnAP4KrPMe51srgAYTm+R
+   3Nts6N3FDMTMfrMrxX9bZBcMMLDFhtYANf9saU71ofBSuHb6W2X6bi4Bd
+   +z3xmI2gK54BD0n2YZJ2EAjq+0RXeIxk2vIDqaLrpLZgvpYML1bmHYDtQ
+   w==;
+X-CSE-ConnectionGUID: T8xQ1z4bSn+iz6KMMnmabg==
+X-CSE-MsgGUID: 3Twm9c7uShOldHvfIpgDFg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6781401"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6781401"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:29:58 -0800
+X-CSE-ConnectionGUID: OqzbZzTxR+2T5V9hcbvRTg==
+X-CSE-MsgGUID: CbyDSq5CSsWjL2n1v9g98A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18473668"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 20 Dec 2026 19:29:55 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfU5w-000000000JP-2W3j;
+	Mon, 21 Dec 2026 03:29:52 +0000
+Date: Mon, 21 Dec 2026 04:29:38 +0100
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
+	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Atish Patra <atish.patra@linux.dev>,
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
+Message-ID: <20261221042227.pI3Gf3B0-lkp@intel.com>
+References: <20261220140727.1258131-8-clement.leger@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,103 +89,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
-To: Ryan Brue <ryanbrue.dev@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Priyank Rathod <rathodpriyank@google.com>
-Cc: Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>,
-        Lyude Paul <lyude.paul@maintainer.cc>,
-        "Derek J. Clark" <derekjohn.clark@gmail.com>,
-        Mark Pearson <mpearson-lenovo@squebb.ca>,
-        Timur Tabi <ttabi@nvidia.com>, John Hubbard <jhubbard@nvidia.com>,
-        linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-        linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
-        stable@vger.kernel.org
-References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
- <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
-Content-Language: en-US
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwOSBTYWx0ZWRfX5xjpAucJQESJ
- I4nQWUu5af0rTml1EXJ/HwNxbU8BOKQdhePUEwlEkvsIU3B29Fzqm3+eohMWHZeYzXP9rRArrpR
- WIOrJM69qa/rKvAn6qgTYEXUurNuzIjVDPH7ZsXvOH3Eu4KwOrLLpLGowE+RrRae8P7mNoBp13K
- YuuSjcIoYI+990jMNtLQ62wyjOhWfmeQxjb8hYjRqUD8jsIMKqnR3gPVnkPfxsUWtKGoge65MVB
- uZhBvnQvF4urMGuNa5gvJRQQsf5J38doIisEXaAtY3ulufewf1Mn0+B/MT2Nkl6fueP5ajGfPPE
- fM5PlQJtcYAjl/7Q3k6zFOHXHW1EuqdOpnbmE9/8HxJu9Q60EDYe0RC1wznfsXt2whN2kKSPRjw
- wdRBFjOw5Ra0Q8L0f0ImGtfJ59A+xSb+rzj/YH0ql49kklZxUFPQWiaT+1FAbnT3EaQYc8xfIjQ
- aKF+Fadf7N/Y4Op/LDg==
-X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b289d1a cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=yoSAFr9Fk3RZ6z5cpnEA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-GUID: LpR6e9YVNANzOZjjigdB6PD12qyTTbyF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwOSBTYWx0ZWRfX4D9NAs9wIY62
- b/Hk7ttVwndjTkzKP7EUYRa3h04hqlPrzU8B1sRuShQYGjomMaZNuyJdLcDhjal75xSUdaL+gyn
- 086nDGvZZ8XZQAe48vft0hJq/dMLr1c=
-X-Proofpoint-ORIG-GUID: LpR6e9YVNANzOZjjigdB6PD12qyTTbyF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210009
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
+
+Hi Clément,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on kvm/next]
+[also build test ERROR on linus/master v7.4 next-20261218]
+[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kvm/linux-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
+base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
+patch link:    https://lore.kernel.org/r/20261220140727.1258131-8-clement.leger%40linux.dev
+patch subject: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
+config: riscv-randconfig-2007-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221042227.pI3Gf3B0-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 10.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221042227.pI3Gf3B0-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221042227.pI3Gf3B0-lkp@intel.com/
+
+All error/warnings (new ones prefixed by >>):
+
+   arch/riscv/kvm/vcpu_pmu.c: In function 'kvm_riscv_pmu_overflow':
+>> arch/riscv/kvm/vcpu_pmu.c:333:46: error: 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW' undeclared (first use in this function)
+     333 |  if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
+         |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   arch/riscv/kvm/vcpu_pmu.c:333:46: note: each undeclared identifier is reported only once for each function it appears in
+   arch/riscv/kvm/vcpu_pmu.c: In function 'kvm_riscv_pmu_sse_register_overflow_event':
+   arch/riscv/kvm/vcpu_pmu.c:954:31: error: 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW' undeclared (first use in this function)
+     954 |  return kvm_sbi_sse_add_event(SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW,
+         |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> arch/riscv/kvm/vcpu_pmu.c:956:1: warning: control reaches end of non-void function [-Wreturn-type]
+     956 | }
+         | ^
 
 
+vim +/SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW +333 arch/riscv/kvm/vcpu_pmu.c
 
-On 12/18/2026 11:07 PM, Ryan Brue wrote:
-> Hi Krishna and Priyank,
->
-> Thank you both for the reviews. Since you're suggesting different
-> directions, I'm not sure which one to take. I'd like to hear the
-> maintainers' preference before sending a v3.
->
-> I tried Krishna's suggestion, and added a DECLARE_PCI_FIXUP_RESUME quirk for
-> the AMD Phoenix GPP Bridge [1022:14ed]. It clears PMEs that have the port's
-> Requester ID, and waits while PME Pending is set (bounded), and leaves any
-> other PME to the PME driver. On my 16APH8 this does fix the problem, the
-> dGPU stays in D3cold, including across s2idle. When the fixup runs, Root
-> Status already reads 00030009 (the stale PME plus another one pending), and
-> it clears both.
->
-> Priyank's concerns about the quirk are fair. It would apply to every system
-> with that Root Port, and it doesn't synchronize with data->lock. The port
-> only uses its own Requester ID for its own PMEs, and it's resuming anyway.
-> So on other systems, clearing one costs at most that wakeup's accounting.
-> The race would have to have a real PME queued behind a stale one at the
-> moment of resume, and that PME would only be delayed until the device sends
-> it again.
-If we do it on the PME driver, then you are adding this code for all the PCIe
-vendors, if you find some problem in quirks logic try to fix that.
->
-> The alternative is to fix it in the PME driver under data->lock and give
-> anything other than the stale PME to the work item, as Priyank suggested.
-> That's close to what v1 did, and covering the suspend interactions there (a
-> runtime PM reference, flushing on system suspend) made it noticeably more
-> complex.
->
-> The alternative is to fix it in the PME driver under data->lock
->
-> I'd like Bjorn and Rafael's input if possible. Would you prefer the quirk or
-> a fix in the PME driver?
-If this is generic problem it should be in the PME driver, but it is a problem
-to your specific platform, so it should go to quirks only.
+   296	
+   297	static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
+   298					   struct perf_sample_data *data,
+   299					   struct pt_regs *regs)
+   300	{
+   301		struct kvm_pmc *pmc = perf_event->overflow_handler_context;
+   302		struct kvm_vcpu *vcpu = pmc->vcpu;
+   303		struct kvm_pmu *kvpmu = vcpu_to_pmu(vcpu);
+   304		struct riscv_pmu *rpmu = to_riscv_pmu(perf_event->pmu);
+   305		u64 period;
+   306	
+   307		/*
+   308		 * Stop the event counting by directly accessing the perf_event.
+   309		 * Otherwise, this needs to deferred via a workqueue.
+   310		 * That will introduce skew in the counter value because the actual
+   311		 * physical counter would start after returning from this function.
+   312		 * It will be stopped again once the workqueue is scheduled
+   313		 */
+   314		rpmu->pmu.stop(perf_event, PERF_EF_UPDATE);
+   315	
+   316		/*
+   317		 * The hw counter would start automatically when this function returns.
+   318		 * Thus, the host may continue to interrupt and inject it to the guest
+   319		 * even without the guest configuring the next event. Depending on the hardware
+   320		 * the host may have some sluggishness only if privilege mode filtering is not
+   321		 * available. In an ideal world, where qemu is not the only capable hardware,
+   322		 * this can be removed.
+   323		 * FYI: ARM64 does this way while x86 doesn't do anything as such.
+   324		 * TODO: Should we keep it for RISC-V ?
+   325		 */
+   326		period = -(local64_read(&perf_event->count));
+   327	
+   328		local64_set(&perf_event->hw.period_left, 0);
+   329		perf_event->attr.sample_period = period;
+   330		perf_event->hw.sample_period = period;
+   331	
+   332		set_bit(pmc->idx, kvpmu->pmc_overflown);
+ > 333		if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
+   334			kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
+   335	
+   336		rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
+   337	}
+   338	
 
-- Krishna Chaitanya.
->
-> On the pme_poll: as Priyank said, it polls the PMCSR of the devices below
-> the port, so it wouldn't clear Root Status.
-what is stopping us to clear root status with the help of quirk
->
-> Thanks for the probe() note Priyank, I'll fix it if the fix ends up in the
-> PME driver.
->
-> Best Regards,
-> Ryan Brue
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
