@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897415;
-	b=4goKzGiouQ1r4/tJO4qxt+faWwDwN+AkguM+ACLYZDGjMhRbN6R6aUGawhzz9gmwjLlH
-	 TRh76PYEuB3MVg2r3oBuzoqlJyDRGfoSPIxDRdFhxQAEl8b1HbP+yeNCTrXXJaMvntnoz
-	 pnhr0Wd6PBbdaMuPwIINOn75KvOrNMaIgOFF3fSXoio8w+8WbCWo9C6g1LiC/QB5GSFMl
-	 49T+/YFwP14Lv3BuhNicsmPSMRB+IDcXfYfipsSnde/5GsKXtQ6Bq4cbNZI0MOph13D4V
-	 u6pdcKGqwjpXAhZaxGt8j81tr6CmUO0dUMcCWP4YyWsFI+5GKgukTajbwbTaOmDNqaA==
+	t=1797897418;
+	b=1IsHfqOS2J+hiLNG06urWuGnV+yZocsUgDMY9vwasGOOl0pMe524WOLTxcQ1xlYi3zXt
+	 vN+RUz8qATohOrHFOr3ZIaNlWdg0uVbUOKQGYEd9JSP4FQfb+gCh/AuhSDfp576kUzH23
+	 lK2SEi49n6VnMEl8gSWKspCTzAbzcLdx22TS9Xg210OY8tbMKnEOAKce7lj5chuoB7yBR
+	 0XqLhKparzcm365Aitf+LRzX2nXB8efTncwiIVl9y0WNFKoUMjcA5WpYLZuezCHfKISIF
+	 JucG9hYgQXGl/BzfvmbM1XrExOQBEKB3DT0amXpcUiXuRYT/5sTZQFQNI4yZISgNp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bU8A0xeizFVmchr/emCj4/tlaFoHnySgXO8v/OkWVMM=;
-	b=AWWl9Tn06VMOXmSUrenCYnn7QS+dYu3NwuSOmMxYUHqxuNK/lxZK+AVJfoLOoFWtHJud
-	 XAJYWCAgjhH9/P7uKnA0g9M1em4kiwQH12n3nxTQs0yzANdSMZmu3jr+Ch+O6vZew/RrY
-	 yjH9AG/72RwzUN0B/IZxxtvr3xBN4Ahjh4yyobjNvvUOm8ZjTGvXp6UcnYjCnaQMbHaA0
-	 2yxGZ2oyX9m2+YLOdGRHaSstEpdMpZqq/IMMpY4pqg28a7bbrNQo2LjQcXYF7XEnx12ix
-	 4suiwntDJeJA8bz5rY0AmH1lGO6IOI6ztIKHfou8NH1etPKjgT9lGBoxRiRVZXI9GtA==
+	bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
+	b=mdihmgbTv1b5R1t4Bo5O9WoT5dzfnVINmBCK6SJ9Vl8iNbyM7IjoI8KJTViLRq53uc6W
+	 B2QbUziGy+V0r5CyYdAYss3mL1QmJsi4Qbq9EU3Fmm7Li6c2PdX/Q0BcIdgKAy6Js0/xS
+	 RIOlIBboXIvsLcbI94RQuo6CxVDL1Ix+0vHaSEO74O6kyjuYRdpjK0AJWqW7mBc9vetLz
+	 dEXvepfxt3B4NrNOHg4y4/94768uhrYg+uQdQ5Nl/1/nboYyXwT8LcrVx+8/TAk6xrO2q
+	 GR1MiVqp3uByJmdkuHQqPOiZnAYvNz67O2ESuhsOIq7qZT3lR6yfzVuuAfXaER24+bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4S7Irov;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4qP70kD;
+	arc=none smtp.remote-ip=209.85.167.178
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E49C606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E49C606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8397F606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8397F606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4S7Irov
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-702fd86d674so297780eaf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4qP70kD
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-580417d2c44so120236b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897414; x=1798502214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797897417; x=1798502217; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bU8A0xeizFVmchr/emCj4/tlaFoHnySgXO8v/OkWVMM=;
-        b=V4S7IrovFLXqEjJ9fmEDf6A2OjE76KhLKlE9MVbQ/5vqfgICNa88NVzoN29Qocp9zL
-         LETEz9h3dqfcisp1aN2OXv0uK8SAnLI8oDfcSlDij7uRIG1gcqsk5AjOoHC+QBXoihM0
-         Il5JlDyhloVZfY3gePz1Ew+ZQ6+gNJ1RFSDktQLGvxMF1BMCPI0Rj15L1crOKBupxpqo
-         mVQHReObJ7xs8frAJmHi5IKBDuMkEnWV1Fx8sLD1cCZYLhkp+easM82RIzCqzqlgYEQE
-         63VeAERVpU5tIGNFzsrcoLNLNzzAzz/bH3EYnCkwqkPC3jZe8m8eZlBoScxGf4+rHpn3
-         hTGg==
+        bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
+        b=i4qP70kDRpWyE3tLfFyRf9eyEWAPiADcuxJrU5pe0/bR2Zt6ML9etn1ycTw6YzxCpm
+         Bp9ExYqtACf87q7vJEBbeqx8/2Pa9YMBsi2kVKy5xIr2lXC4dFJZv11oGd2mQ0/I5iYh
+         IL6miQ/9hhEUznnM9ptv9hsKPC9NX4P/ZPaYvmBWD5qlRiSzfD+H+T99UDicJzBd66+J
+         mOKKUyDdRBwpywjFirRn3VrhihzHCRqQUOmGQR/9LjbUc2TvgsnlL2/ECDygPoV0t0Zs
+         dcEvsi7xrYR8P25w03qZZqOMBSr+vwUy3qa/Y5NomrGt9V0NVVDPraZNsELz/6xkJxVz
+         x8mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897414; x=1798502214;
+        d=1e100.net; s=20260707; t=1797897417; x=1798502217;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bU8A0xeizFVmchr/emCj4/tlaFoHnySgXO8v/OkWVMM=;
-        b=Vai+vSYB3t0ZyCqiUCsVOx9PQdbW1wLobuFPHHVGb5zkA8bR5PHjVNICrJgsSNTnxj
-         Z6/WPBmV3Jmat46B+3J0rCtxBbr7NSRpDWfZS1hRJZIqNaTN1Z/pizCfVup2nCGCWDTi
-         JNW9V2WNMrK9WNc+NHaUJ6tBX1OKUJGpcF0oBGAlZ1Armk7VAJgXQmakR1kZGqkkGcuT
-         1sWu+pT0Gx7oby+fANzv7gqHuUDnx+ZCvYRj2cHmOdFDqgmjNGU+/i/gxy1VyjAgVK/J
-         /GqeUJCBR37TNaz6KkSOBWNJOU+TOT3e1VbTNyfdwzNLP8Zo27cWQGeVRSmYDZWhG3a4
-         GKIg==
-X-Forwarded-Encrypted: i=1; AL+hErFs8wevbLe9SeZ9caeXPMo4jSyxinjwKpK7G2LAOpbn4/B8g0JVtLLra3zyP8EH+k0atG6a9s0E/9/A4M0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsb3HM7OqTFGC8g/Kb1RaVAIVdmlp5SJ0IjuwjqA7iI/0rqIh8
-	lhzy5Cu4xtvE7G41zdCBakJgF+78ObL/Jr9pYh7tOA/3CEUBC2Zi/M6I
-X-Gm-Gg: AZFdTZfhAf3qpvNsERx9gnLfX1pwP7MMjQxD9eiEb0NzqReq1G3YTlzaGKYTtukd9bm
-	+eBKkg6aN9UmONy3wlmZMRuLTDu9Cceyko+TvaghQNMDwfsp1ij+FJ2dgdT7TluZTFOpErrbuH0
-	Yl0i7nHebt6f0TK+/+VBE1ELKglAebdOCMXLmwpSGfi9KZ04I36xoPOYgChfATYev2i1NtpPt4Y
-	K2bhOSs+NaJoh7gs0PO1geL5rwBKuhWhfmy7qa3HqYz5OW4hJIA7A9jiZ5r8i8gaSQlXOGZXvqR
-	DaqMjjVcz9zW4QxHM9WieVbRIxpdhx5NUK6LCebEWhbWOIOQAZAwqcrZrwnKxqc3GTEZ/z9JiJm
-	x2uPu+rTydxTolrumzfwxKoWvDznrhMp7RZpn/+6g1v//rudvTFO8bcGor4ztuNoc8mj26B5fDR
-	hOa1ilovJSXyxsu3cUnW0g6LC0EvRGunR1uEoz8/g3c0L3TcFEkAqGLJwGgQvOBlUDTuHjRvHXv
-	mdtE7VHW8G/eIA20oF5kv4+kRK+qs6/O+tK2YxhFjd7fhHUGs7Tt54F0vZxM4TRYMGhC8pZMprG
-	j8shoS9rKchO/4XPRsIw0ujqJuB4kjk/Hc/voVY3UGp8M5mKE4BYVF1vHnQV5rQ9Ey1WdxYPDKg
-	yfWXWxR6Cgg3j2/vxdEv2nlLSm+0mPnDokRF4lVY=
-X-Received: by 2002:a05:6820:1893:b0:73a:5d51:51e with SMTP id 006d021491bc7-73ac49a4f1bmr289483eaf.33.1797897413997;
-        Mon, 21 Dec 2026 15:56:53 -0800 (PST)
+        bh=zxpaZvmLR7GvuOSSxi0Hey9kanb426omwgVfjsCvp74=;
+        b=i1qk+uoND2kOz1vGewxXCzjuuB7wbRaeK9TbjjxoLzEcbKPwAfqE+Te8hTobQ+qnnj
+         ++Nu8BnKVeF4dfDmfLkPjM6kpBdj9PAWfv5ebtpLs04iK8mi0nv1w3hx4Z9htFJYq06p
+         8iG9nwuQtOdYZRhfHI14E9DTUZlhUBbsjJYl/Cvq1Pm7bplcr5JYhgnyt72DtCTHzWX7
+         OeGFOoCeRpGZwgJSF7oGtIjxqQIWD6uFxtmwdeOr6CEDQ11n3ljGw8G4GdeLUnF1zQni
+         WVWoEVYaJtm3bO3xuatL3/5/YewSRZvXEJkOSjXcg3fKoSTL+nfD283AwK31V9XBJw04
+         biMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNF95lju8N6POTghoy8PzVttQpgee0Fm4oCDKFkuWDZUSssYdOoCp6Qsmsfg5IBFGoidShAuruRAh4RF0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdz3gXzAVEIBLXazT0Q0S+KbIVLZUvbUFznZg8AjSMFasK6GOt
+	KGouSoxKOU66MomsjAEcaZBA4+jYt3bg9ZBPWpFs0zz5Sb2f6uegeK7L
+X-Gm-Gg: AZFdTZdkMHefo24CtalRhh3/Ui5UF9S9HiaSLJ7ECsFhsPqJxlqZpL0ks7RgZvyT4bC
+	Vbu7zCbFlJ2L0ZrvR4WzB2tL83dM/+UVevy7+YLv84OaCngVTeWFaMxbDu0hdnjFwp1gKFvzb5E
+	UZBN0JJgpnbFpv+lpBHTgpycMPwPiqW5q2RXs/J337tbkSORRhZdapwYof9Swy8Zcr+Zk6zkfja
+	xu5+Oz7eNISdAcohGQGCcFD8ksnOIVPF5kHG5vpelYFKZQME+iCIGeEl32zUYo5kg/7f3rjZ0wY
+	pSA9gaTnZ8AVBawMKy+q/3WgmeRu95AWQPcPaQjbsH1jiX31RyrnqrbinyYh7K1fr5S5kg+0EE4
+	hwHM00Wrm/Vwj2KZOAwupIHrBND67BgiWjEH2yqyhx2KtLWkjvPsdV82reRAZZnOfU9xiRUWIlg
+	7mCTXz1i4Re/fNUCDvMpgV46sv0rJF2Ns2oE7nnRGVT4HfkK6VlHfodQy5EgUbkINQVjV686FQl
+	7+SsYvkr1TO+s525NSDuogC2V7b7rVeSke4dVZ9s48LVEn4CflacQZfagjevpIZq5UKtcMzwECe
+	1xGBFeCLPtcvLPPHDZ6nEMRw2J8Cj1Ixo1ef7ZwoduT3i2Y0zesbI/63FOvOwpzgzlO3xzuRUH+
+	tbNyEP84dg+VF48O8tgB7qxz5RwiFRVjO9K0TB58=
+X-Received: by 2002:a05:6808:1a0a:b0:4d5:295c:a82f with SMTP id 5614622812f47-589a3976294mr288243b6e.60.1797897417569;
+        Mon, 21 Dec 2026 15:56:57 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm6567013eaf.2.2026.12.21.15.56.53
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm5898489b6e.0.2026.12.21.15.56.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:56:53 -0800 (PST)
+        Mon, 21 Dec 2026 15:56:57 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Michael Wu <flamingice@sourmilk.net>
-Cc: linux-wireless@vger.kernel.org,
+To: David Sterba <dsterba@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Boris Burkov <boris@bur.io>
+Cc: Chris Mason <mason@kernel.org>,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: adm8211: disable the PCI device if requesting regions fails
-Date: Mon, 21 Dec 2026 23:56:48 +0000
-Message-ID: <20261221235648.1021172-1-bailuyao1997@gmail.com>
+Subject: [PATCH] btrfs: tests: fix return value of merge_tests() when no ref head is found
+Date: Mon, 21 Dec 2026 23:56:54 +0000
+Message-ID: <20261221235654.1021226-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,45 +100,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-adm8211_probe() enables the PCI device and then requests its regions.
-Every other failure after pci_enable_device() ends at err_disable_pdev,
-but a failure of pci_request_regions() returns directly, with the
-comment "someone else grabbed it? don't disable it". pci_enable_device()
-and pci_disable_device() are reference counted, so disabling here only
-drops the count this probe took, and the two checks just before this
-one already do that without asking who else uses the device. Returning
-without it leaves the enable count raised: when a driver is bound to
-the device later and unbound again, the device is not disabled any more
-and stays a bus master.
+In the first three blocks of merge_tests() (add then drop, double add,
+double drop), the check after btrfs_select_ref_head() prints an error
+and jumps to out when the call fails or finds no delayed ref head, but
+does not set ret. At that point ret still holds 0 from the preceding
+btrfs_add_delayed_{tree,data}_ref() call, so merge_tests() returns 0
+and the sanity tests report success although the test has just printed
+a failure.
 
-Go to err_disable_pdev like the other error paths.
+The later blocks of merge_tests() set ret = -EINVAL in the same branch,
+and the other tests in this file return -EINVAL there. Do the same in
+the three blocks that miss it.
 
-This was found with an experimental script that looks for error returns
-in the middle of a function that skip the cleanup label used by earlier
-failures. We wrote it for a research project that turns review feedback
-on earlier kernel patches into search rules. The hit was then checked by
-an AI code review agent, and I confirmed it by reading the code.
+This was found with an experimental script that looks for error
+branches that jump to the exit label while the return variable still
+holds the 0 of an earlier successful call. We wrote it for a research
+project that turns review feedback on earlier kernel patches into
+search rules. The hit was then checked by an AI code review agent, and
+I confirmed it by reading the code.
 
-I have no ADM8211 card. I tested in a QEMU guest on
-v7.4-rc7-58-gdb76e4b3b62c by binding the unmodified driver through
-new_id to an emulated PCI device whose BAR 0 and BAR 1 are 4 KiB memory
-BARs (QEMU's vmxnet3), with a test module that answers the signature
-read at configuration offset 0x80 and holds BAR 1 with
-request_mem_region(), so that pci_request_regions() fails with -EBUSY.
-Without this patch the enable count of the device is 1 after the failed
-probe; after the region is released and the driver is bound and unbound,
-it is still 1 and the bus master bit is still set. With this patch the
-count is 0 after the failed probe and after the unbind, and the bus
-master bit is clear. Not tested on real hardware.
+I tested in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c with
+CONFIG_BTRFS_FS_RUN_SANITY_TESTS=y and a test module that puts a kprobe
+on btrfs_select_ref_head() while btrfs.ko is being loaded and makes one
+call from merge_tests() return NULL. I did that for each of the 12
+calls of the first test round in turn (6 call sites, run for metadata
+and for data refs). Without this patch, in 6 of the 12 loads the test
+prints "failed to find delayed ref head" (delayed-refs-tests.c lines
+408, 458 and 521) and the module loads anyway. With this patch all 12
+loads fail with -EINVAL.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: cc0b88cf5ecf ("[PATCH] Add adm8211 802.11b wireless driver")
+Fixes: 2b34879d97e2 ("btrfs: selftests: add delayed ref self test cases")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/net/wireless/admtek/adm8211.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/btrfs/tests/delayed-refs-tests.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 The fix and this changelog were drafted with an AI coding assistant and
 checked by a separate AI review pass; I reviewed the analysis and the
@@ -145,19 +145,34 @@ change before sending.
 The test module used for the reproduction above is not part of this
 patch; I can send it if that is useful.
 
-diff --git a/drivers/net/wireless/admtek/adm8211.c b/drivers/net/wireless/admtek/adm8211.c
-index e94a6b180314..cbcfaa23c522 100644
---- a/drivers/net/wireless/admtek/adm8211.c
-+++ b/drivers/net/wireless/admtek/adm8211.c
-@@ -1818,7 +1818,7 @@ static int adm8211_probe(struct pci_dev *pdev,
- 	if (err) {
- 		printk(KERN_ERR "%s (adm8211): Cannot obtain PCI resources\n",
- 		       pci_name(pdev));
--		return err; /* someone else grabbed it? don't disable it */
-+		goto err_disable_pdev;
+diff --git a/fs/btrfs/tests/delayed-refs-tests.c b/fs/btrfs/tests/delayed-refs-tests.c
+index ccab45d849bb..c3b9b8a8e40e 100644
+--- a/fs/btrfs/tests/delayed-refs-tests.c
++++ b/fs/btrfs/tests/delayed-refs-tests.c
+@@ -406,6 +406,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
+ 				 PTR_ERR(head));
+ 		else
+ 			test_err("failed to find delayed ref head");
++		ret = -EINVAL;
+ 		goto out;
  	}
  
- 	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+@@ -456,6 +457,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
+ 				 PTR_ERR(head));
+ 		else
+ 			test_err("failed to find delayed ref head");
++		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
+@@ -519,6 +521,7 @@ static int merge_tests(struct btrfs_trans_handle *trans,
+ 				 PTR_ERR(head));
+ 		else
+ 			test_err("failed to find delayed ref head");
++		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
 
 base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
