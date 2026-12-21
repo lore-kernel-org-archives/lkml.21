@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864259;
-	b=tH8EF3+D1N4Bs43ku0miGXY4x1GzAUe08hKI7FMxRy0G+0m2bFpyTnIuqsQd/lGc7q87
-	 hS9nvhN1WeC8p4w1nP2Bs0MuZUI675kjPAPvsiQz94obd71WxLgJXV+rHfjvS/Ci0DiNO
-	 iNNgD3+Fp6BgWBSmH2Lm0etzA5ZCx9MkjbABVv7KnUel3X9xV3ahK206o9Tt2M1uGfQXb
-	 /YemEDngUp0fXWZ32QIC2YYa9KQJsRFUEKa/FU5Jo/2XYCDI6n2pbNOLLWaZThYedHezB
-	 /3m3PUZ9aAoD7q/fo1pc1G5urSvNoWmruQnW6JkU29cj+3ibnVmQiZkwJa/Rs2RurAg==
+	t=1797864271;
+	b=miUHSmGkfoVicMTCbjVrJwh6Dm4wASAnbhzV2ShQdBIuzxzNfTj+r6TvJflePVOSelxX
+	 nZ6GTvbznmOR13xWT6cXvASbn0avNbx43uCXHFKNoggqdn5WC7Mr3Yp5BsFjtL+hgkaiZ
+	 4okYTEM/qheV/DLx4J78RpoRHFnL9CRYt01V1EKBy+BGcmPvHhAr1E0Ppuf/yJAy4gRwB
+	 rcdtwPS96aBflQGJ7KETDSa6fKrSs1xdX5tHwXXj4i97BvZ/jbvyerNh02gtY+hx3ZHOv
+	 q/CEpcJEygmJB4PMHhrTYzEeOBpsIhVtWIiw5lY7lHJzWAnr1CPycplRXk4FVJhaQcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864259;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=8X937bl7edt5kjfrghnO91r+6FwQpptG5rHIZ/Pf5Q8=;
-	b=5N5mDN4Kl32z1p7fCuil/CZqb/EUzhcXDdKKyGBCYqmvB/zTpdgZmgYOStR9OEUZp3Tq
-	 uGZ27+IXsd+eW3Nj3xpU8yALgAW0k+J+FQbG/MRsgb9sLEs3Fa6N44a7+rkWmPi76h/EP
-	 ojj8pDEd9k3JSvVED7p3+MJiG79EXa52jI4knM8WL4OjA0qkxzRivfQGffko/KapFfPyc
-	 yBfXF7PVgDoTkseD9i7R7NdmwczgL67vqxF3tEfkwt2+1dNfHlm+UQHELwMiVCJlxFtIo
-	 ARs8uAMphPFwv1iT8zZxTLTsYvUhp21b4dcwE8WMyfmIUGrYxqY4YK41WfivRr1xTEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864271;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Stat-Signature:X-Spam-Status:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=Af/5RAJ7m7dNqMSMlDkWaYKVML+JHD1+0aB4WWNxTkg=;
+	b=m66v98XW8asqbKUVR6Bc1f6M0I+1lQHP6FN+7VMe09MhhVcLgs95TBcs6cIRKu16woX+
+	 ik6FEpRrVoIyOKL7H7gdiXVeo2jlaXBBQhrSs2pO3pTyrckGd0ymgpgpBFBq2rd67gMO4
+	 Z/hltPyf4Q1xoNJoO4/Ve5bsnMZN7hpIZ5RcX2OqNopIAR7HgQ1KWDjLOSMuILZU2wkG0
+	 +1LTCsLXHJ+ynUp4l2C3/zUC9TdfInvzTDRuonIhjEHp6tzuNB1XE9BttnzEL57pu+/ne
+	 5zfZyfB9KYym50ozZgPcj8xqqsqJNK79HdVhi7Ke6R3fpjoZcA+6MELXpk8UEOQ3NVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Bp/1BEEq";
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5467D606A31A;
-	Mon, 21 Dec 2026 14:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5467D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rua+Cdrm;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7467606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:44:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7467606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Bp/1BEEq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=8X937bl7edt5kjfrghnO91r+6FwQpptG5rHIZ/Pf5Q8=;
-	b=Bp/1BEEqWl3kP5Seinzp4HlotGO1HXf0yL9RE+9D2ZIL5UaBpYCGuSEyPEyGTe
-	P6Lt1gh/Y18HwXvKJsDTravGtW5QFzrO6VXsgSQy1juovMAQ2bSLq29A5nc5jV3Y
-	U8J9pUNSweQfEy3+m0mHhmmWIwC7ownHSv6sAS6gZybCY=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDXhR09Oylri8m+AA--.35907S2;
-	Mon, 21 Dec 2026 22:44:13 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wBH9Fk6OylrWtYxAQ--.47081S2;
-	Mon, 21 Dec 2026 22:44:11 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>,
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] ksmbd: avoid cancelling ipc_timer_work synchronously under
- startup_lock
-Date: Mon, 21 Dec 2026 22:44:10 +0800
-Message-ID: <179786425054.243262.1650776070432167337@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rua+Cdrm
+Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5C1C6121531;
+	Mon, 21 Dec 2026 14:44:23 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id 3616420025;
+	Mon, 21 Dec 2026 14:44:21 +0000 (UTC)
+Date: Mon, 21 Dec 2026 09:44:19 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Tomas Glozar <tglozar@redhat.com>,
+ John Kacur <jkacur@redhat.com>, Chaosheng Qu
+ <chaosheng.qu.linux@gmail.com>, Daniel Wagner <wagi@monom.org>
+Subject: [GIT PULL] tracing tools RTLA: Updates for 7.5
+Message-ID: <20261221094419.10b28231@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,79 +57,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDXhR09Oylri8m+AA--.35907S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7WF45Cw18urWxtr15Zr48Xrb_yoW8uFy5pr
-	W3Wry5CFyrXFZaqFyDWFWUZa48uasYg3WUtrW8Jan7ZFs5Jw15tr4xtF4FgFWDJF4DJrya
-	vw40v34S93W8XFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07U7hLnUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGsn9bQ9-AABsI
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 3616420025
+X-Rspamd-Server: rspamout08
+X-Stat-Signature: b7yhwjk4q67j3egijycsxbwsmyku4xjr
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+xd/p7kwWcoR88VAMNlgSXaAHqNCNcv2M=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Af/5RAJ7m7dNqMSMlDkWaYKVML+JHD1+0aB4WWNxTkg=; b=Rua+Cdrm/hrStl8EbajnFNfm1b2FlX+ojf49s1lqis/qt8JinSqL7El0ODNMhnPsPedHrtalkl2JN7J72h7IQXYe/LVuRxUUnA362ZzUB5A28GujFhs+/mjXJfcOIzCBp9l5Vb2qOoFMOuEV4bJmBAJqOQW+IEigySh8PKmyZIg=
+X-HE-Tag: 1797864261-79902
+X-HE-Meta: U2FsdGVkX1+mGqN1rmX6FEThA+zVS8GK3YlWVOdQYj//SrD81jyjo6/c/XGbHGE2v5dnp65hKojkXcjNiF+z6FDjl7pLNwT2m8OR3EhalWOBQHUQvlaFdWBobrdcAJKpW8lCBquScrifFJCF4DdjXFKTLR9Y9YDcpCSdEV2y052RzXjQRbHQ4FtSr349d5jU8En6ImN3Tqeql3c1JCS2mk+fsZxY/dkLHVajiN129RvMXyCyOHExacYX1+fgV/jbHuU/64Q5TJb8fsB/RXgnZEOnaGRCB/BgTO+6+XIMS0PnL5OXVs78rUXdqeJC569qC+2aKYNwTlbf4OcD95sMYmXekzCgHw7j
 
-ksmbd_ipc_soft_reset() acquires startup_lock and calls
-cancel_delayed_work_sync(&ipc_timer_work) while still holding it.
-Meanwhile, ipc_timer_heartbeat() -> __ipc_heartbeat() acquires
-startup_lock when heartbeat checks fail.  If ipc_timer_heartbeat() is
-running and waiting on startup_lock when ksmbd_ipc_soft_reset() enters
-cancel_delayed_work_sync(&ipc_timer_work), both deadlock.
 
-Ensure server_conf.state is moved to SERVER_STATE_RESETTING (if still
-configurable) and reset ksmbd_tools_pid under startup_lock, then release
-startup_lock before calling cancel_delayed_work_sync(&ipc_timer_work).
-Keeping SERVER_STATE_RESETTING prevents handle_startup_event() from
-re-arming ipc_timer_work until server_ctrl_handle_reset() completes.
+Linus,
 
-Fixes: 0626e6641f6b ("cifsd: add server handler for central processing and tranport layers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+RTLA updates for 7.5:
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+- Fix tests reading rtla PID incorrectly on some systems
 
-Thank you very much for your time and review.
+  Several rtla runtime tests get the rtla process PID in a way that only
+  works if the system shell is bash.
 
-Best regards,
-Keqin Zhang
+  Pass the parent PID of the system shell used for the test script invocation
+  explicitly to get rid of false negatives when the former is not bash.
 
- fs/smb/server/transport_ipc.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+- Lock the memory of rtla timerlat user mode threads
 
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index e8dfc42a1d08..f7c485187485 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -1028,9 +1028,12 @@ void ksmbd_ipc_release(void)
- void ksmbd_ipc_soft_reset(void)
- {
- 	mutex_lock(&startup_lock);
-+	if (ksmbd_server_configurable())
-+		WRITE_ONCE(server_conf.state, SERVER_STATE_RESETTING);
- 	ksmbd_tools_pid = 0;
--	cancel_delayed_work_sync(&ipc_timer_work);
- 	mutex_unlock(&startup_lock);
-+
-+	cancel_delayed_work_sync(&ipc_timer_work);
- }
- 
- int ksmbd_ipc_init(void)
+  When running rtla timerlat in user mode, the memory of the workload
+  thread may get swapped out.
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+  Fault in and lock all memory before the thread switches to a real-time
+  priority, so that page faults don't show up as latency.
 
+- Clean up tracer state after SIGTERM
+
+  rtla only exits gracefully SIGINT and SIGALRM. When receiving SIGTERM,
+  the tracefs instances stay in place and osnoise options are not reset.
+
+  Attach the common signal handler to SIGTERM, too. As rtla runtime tests
+  use timeout which uses SIGTERM, this also makes sure tracefs is cleaned
+  up when the last test times out.
+
+- Run actions for rtla timerlat top --aa-only in BPF mode
+
+  When using rtla timerlat top with --aa-only option in BPF mode, actions
+  were skipped by mistake.
+
+  Restore the expected behavior shared by tracefs mode.
+
+- Always reset stop tracing before starting instances
+
+  rtla may stop tracing prematurely because of a pre-set osnoise option.
+
+  Reset the option to zero early so that the race does not occur.
+
+
+Please pull the latest trace-tools-v7.5 tree, which can be found at:
+
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
+trace-tools-v7.5
+
+Tag SHA1: 985485b59fe787c429c30f1b98d39b77b5508390
+Head SHA1: a3b0ecd75b4be7f21b68b1f87a8a856a361b701c
+
+
+Chaosheng Qu (1):
+      rtla: Handle SIGTERM during a run
+
+Daniel Wagner (1):
+      rtla/timerlat: Lock the memory of the user-space threads
+
+Tomas Glozar (6):
+      rtla/tests: Get rtla PID correctly when system shell is not bash
+      rtla/timerlat_top: Trigger actions with --aa-only in BPF mode
+      rtla/tests: Test --aa-only with actions
+      rtla: Always reset stop tracing before starting instances
+      rtla/tests: Pass non-match argument in check_with_osnoise_options()
+      rtla/tests: Test reset of osnoise stop tracing options
+
+----
+ tools/tracing/rtla/src/common.c                    | 18 +++++++++++---
+ tools/tracing/rtla/src/common.h                    |  2 +-
+ tools/tracing/rtla/src/osnoise.c                   |  2 +-
+ tools/tracing/rtla/src/timerlat.c                  |  2 +-
+ tools/tracing/rtla/src/timerlat_top.c              | 24 ++++++++++---------
+ tools/tracing/rtla/src/timerlat_u.c                |  8 +++++++
+ tools/tracing/rtla/tests/engine.sh                 |  7 +++---
+ tools/tracing/rtla/tests/osnoise.t                 | 22 ++++++++++-------
+ .../rtla/tests/scripts/check-cgroup-match.sh       |  6 +++--
+ tools/tracing/rtla/tests/scripts/check-cpus.sh     |  4 +++-
+ .../rtla/tests/scripts/check-housekeeping-cpus.sh  |  5 ++--
+ tools/tracing/rtla/tests/scripts/check-priority.sh | 10 +++++---
+ .../tests/scripts/check-user-kernel-threads.sh     |  5 +++-
+ .../rtla/tests/scripts/lib/get_workload_pids.sh    | 12 ++++++----
+ tools/tracing/rtla/tests/timerlat.t                | 28 +++++++++++++---------
+ 15 files changed, 102 insertions(+), 53 deletions(-)
+---------------------------
