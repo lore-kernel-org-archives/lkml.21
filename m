@@ -1,92 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897379;
-	b=aC02dkQ5lC5aX3a+A5YpALzE+wsmtDOw83YfN6amQvBcCse3aMblUesBPqObyjCpb/RP
-	 snrAKXaCr396tK0Tjy8QhGRTNaYkdrwbzAo1pl9fnDC4X7CxsVRrrZM7roWMHl/phypBH
-	 IgMN7aXtIZo9bwTuwTeHDjHWUqcP1p6og/ANbE57dPQgfdKJFHZEnpwE+WwD4WbJ/u7sv
-	 5hRkBtDCL/eoyEM5IJck0Q7O/jz8aJN0ydfrxhgz/nZkjzdozxYqdlq2EGxLhTH/+p16n
-	 CPKxKTH4Niv7dth2zmflyxIkZppHd6aSE3xn/oRwe1SihxWcJEb18pI2E/cugJyVHJA==
+	t=1797897383;
+	b=gEz471mJNqd70O+V7UGGlHdFCVY4Blxq7yJRSBdyvNV6ecZfVVLyhFdKTEIvrMhYg8U9
+	 B8dcdYMeqXEHlqTweh++aTsdNd7VS7bu7FPVaR6RpejUUkEkF3IJc18N+K5kU1xxYm+us
+	 UjWsV1BvgwX+8zV9NSUILqf0vYLcPyXePtlXRab93dmNPovIOwltWrIoFTzIDOaB9GvcJ
+	 UTy9GhFlKJm38RTqkrh/z6Y+7PvKWPGkz9vYsbhamVeyoW2CRtqWysMb1h0YDWjCkAjXo
+	 X+fMs4pruNx+ydVEatvWGnJS8STF43Kcq4bGuWUrGNJvZzH8Lwm2cmchazr8cB+B3lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897383;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cen7euwG7DNQYtzRCQNBtweUDBIn/yEeca4pkqSxsuY=;
-	b=FXWMoqSu6CQ+h+4bR9+1s5v7Eh4el1yxW5MVnoT7IRJ6TLktVYItZP8fjAh0KU5vhnJK
-	 ScECTnv2hCDQ4ecMS8nPQ20dnOoETFukrXQKAUJB2z2LKTdg8psp3C2te5sDu2AXqQlI6
-	 46GlAMjn6v1Mbw7eJIf/8mGkIEmB2UvrBzIE9EE72KrFcx5gtOXdDBIsNzP6zPNI2iZxe
-	 UqH1kbRs6FjLLxsJXukzrFD7EtCs3kmg0QSMM/ciWL+jA5IfXNsxTFYX+J7uxhUG645rF
-	 euwAymcZImX9xwYXlOJQNNIGldB2vlFAnqIwbvwnAN5vPQx/RTCK4xTPyBDPvyfO6fw==
+	bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
+	b=ofWP/s5ffEyi286lzMyubotmiVmFJWiHNCwu7UOsgD0KbbKiF+ccu511NflhWYz9xknB
+	 45Q3Dy6iytAZXY9RVkU+mbV2zvbi1gbPaEPO4Bc2UkkDWy5TMo/AbFRPJUSLO9sMBrPaB
+	 Hlw96WBlEAwjUgi348GBWX2UkpGdaMDlP/IhQtmFzZtgmHrqZHBCU4winanIOKEMcKDPv
+	 kf3JXfKtK67VkeRjB7WdMUlvFQ5l8fwqYnupSq3ea7HuTPqsl4ajM5e5nQfSMYdUEuoMj
+	 X5wR209NfQgNRkraIqmIBn/kasnMZoqQniePHlzxvpEOE4C/VnPMwARow0PQdtws/6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvRJAPDT;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t3mgKen/";
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4679D606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4679D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CB0606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CB0606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvRJAPDT
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-85a5455bd3cso137600a34.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3mgKen/
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-6df5e315bd1so304159eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797897378; x=1798502178; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797897382; x=1798502182; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cen7euwG7DNQYtzRCQNBtweUDBIn/yEeca4pkqSxsuY=;
-        b=pvRJAPDT6o5fNiFnRH491fMK5XdEwtvMws+IJeKga/gAq9puKwO1BitpUdjHzEFRJR
-         qNSbs8Fql9MTqBsctpbG6ZxN/XsDQY3c1YYMzsHlJuXpIjogc8vZP7/WZUufK2bbv2ds
-         iegasxAo3/oNb+09oRnhdS7R+OiHq9AXKBshoQwa0hQ9a4P/n0kv1lrNnU3TWNPjw2e4
-         txza/1cIwEXRH996Sfq5lS1RhID90JdeU1spSzQOm7K9dQIA836caU9B9EATz6CROevd
-         2bQOnirh1nvYXFRqTGA7Vyk2f/qCIW119aIo28VMPNmokn1HTLtLF2/fgaqERbsa05vs
-         imow==
+        bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
+        b=t3mgKen/Ag+xdpPLF5Zd7dxFDwT3AzQT8JICxCjbPEHsuH5CkKR0HsUFEOJniwJELK
+         ZSMIFMDj5silR3Y2ceBMf9Giiai4xo0i13rvMIS6sBQ2Gv2JR0dy2O2daxiqjO53e5Yt
+         N9bhegNup5J2SmgJRYfOb0k3GLegXkzriQdQU2+w6Ji5FSqVlnytyimn+nf733QDpRXo
+         rYVxVjqFUM2W64gHm+dE9bkrv+aAbkWrXQp7+/aODQCou0Xw4/jm0Ti8ZfF86sEYy4Dm
+         Tlos28TpY0sierp+OD1d6woYpsrj0+gtIOV+fU1K++6s3f1f6MEcH8maKupz4GN0G5EQ
+         N/8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897378; x=1798502178;
+        d=1e100.net; s=20260707; t=1797897382; x=1798502182;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cen7euwG7DNQYtzRCQNBtweUDBIn/yEeca4pkqSxsuY=;
-        b=GUmaLIgyUsvCdGZotIxiYC5nhTUn1YAxwD7Yi2kQmogGkeTLllPHr+CN1eb077W0ul
-         OkEC82FFJihEldBLjknDoJpIPnIXBAZdJjsxzKjSb1320taVzDaFvTUrBP8Wm6ZeUrCb
-         MuOv6KLOf1/wHPEOJr6dsW3glyjCrEjOSyOYZmekIGPTWg75NyQjxPPC6WIWVOaiY2LJ
-         8FwydQkMsO7ShJ2GI6e7I1n2wHX+CI/n26EfHFUZIjTbzh7sfqzqnI2gaNMNVAt9OJjh
-         oPFkHxK/WsfbqQ5qhwCg66F/Pb6B6/cCRQ/fQQGzTdjytaeLV3AtxmRtk2yQifWccN5m
-         kbGQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGtXDN9ZT2e8UQu6TwkBvoZliGDxIhAH312xVM4V2JAwY6w0TfY/TpWjaN+lsHNNqwYKQMruLz/K4pDYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTB2FQaek/14EA2ExjWt9ikczvMELOQggh54fpnTTTDvTHs/ef
-	7E2RNv1uRIBYTp+4kg3sANORAh9Sr+L/fveeWTXE2hG86ZF56TBYn8cj
-X-Gm-Gg: AZFdTZc0YnL9W3OBAqEFq42n5wfrLwFqlbU7AD2ejYRN3kSR/LmM3mHKVPkM9OGhayv
-	wISwb5q+ukwDVe/W354zzDW8UqeLXKKeJwcoHfJxyZHzCDoEbUzgGevNwxAyZOcXIQmq78R9AEM
-	F4jaBUL+DSzWIzhn6AG9voadSgc3Qx58eURV6nYpLssGPMw6tyw8lBwN/kMnw4k4S8DJn63bv7T
-	1Ny6uwFWtnJetRg79jyBYVA2ox/3Dxn0+aXsOVE5GAKLbT2yVuKHsU9VHkQyV6Ab6WLYqjnBtlu
-	NCCIHDSNCxXOwgTIFQJiqanUFnxCfj+xtq+Z4NRBZ6VeytPeCxi+isLFNnkx821H3DSxnUYOLUc
-	N3P5F3f5DnZbRsyxGE7JSP9zDbKZIVNcSV2nsCGB1RkPerCROXrKlEkwyxZNYbMMkmWegrAkxKM
-	S4L4pu9MyrgstaCX1ubl6wfUc5Vh6ZMCmjmteBe1Azhfqq3gV45HtW5d5KYpgNLap3VdZqurICZ
-	+coG3LRAzuUAAqqZYARRf1HcP0NGI2ShmaxMw4LObhUbChDgATfyQru5p1PAuXqGELY+elvp61l
-	9NHEcq1ddpS7n0tMFilwtloZ+tzwH60OCEjFauvmy+bPekGXaYWcG4qUckZ3GMxdKgQKsF86tx3
-	FWvCkO+CPOg6CikIZX23M1gGAgG66HJMu4x6octY=
-X-Received: by 2002:a05:6820:607:b0:6f7:c0ec:1a66 with SMTP id 006d021491bc7-73ac45c5cf5mr291322eaf.29.1797897378162;
-        Mon, 21 Dec 2026 15:56:18 -0800 (PST)
+        bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
+        b=avNVzpTMwHNrma16fmFukYrJRf7zou3cT96qJiiUoP3Klt6nGPVSI64A3LJDE4jrFY
+         cm6Xb5p1y4AmDSsJKCZTrC15cTFQJSJ37wzQhuJJDHUrmnAxEefUgi4OJXARZKTWVHwl
+         R/V+Z6gRGyXczsLs3nOzKXjXwbklfvWAgD+w7nIKltDw2DvdGYSOX0RZgZqBFEXAu7/2
+         q1mDRcz8Fgj1ZC146UnrhZWJbdLwHMiUokUk24hgLrnqkIrhi3EbOMnbx2MY0L4iV4Is
+         eIHub51dBxBUMQEh/2VKg5IwlxAO/MWPZXusxl1p0uZJa9w7NREjKu1Jl3kN0+2Mka4W
+         L1hA==
+X-Forwarded-Encrypted: i=1; AL+hErF3ciBPvG1Pmfb46H8PSOeAYZvYqMyXSev+UHXOS6UrAiNjL44TA6IqgNphcOYHTjzeQbdhyY6GL+d5XSc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwjzaOcoEkaMfpQi9VuZoMcZAclEFtb8y95aCXoP/lNndX1yJb
+	cJt9WrTz+ZTZQ2Lbq1B4Jt2IcAN8n9fVfxhJQzcu3sQ3kZKBJwwcdrd8
+X-Gm-Gg: AZFdTZeZmow+cHEZ15Gotni6wjsKni8ELq4ZJntQL5bRgfqqAQXvXJGiTfC1kqqEVAo
+	BPmsZ3zP3d6PHVDfSmZH3REOO/iXsWbma2JnH7QiCVmnRST5RWTY93eOGvedBE/TbGDup1xkVLF
+	VrZmSTpMMckZYve2E5XZ8cwVsoKlEiXqZ03QDOjQKv4bsQILIWHxUUoTt7Ny8/ICPVCq/iLT125
+	BzuMxsedeWI9GK+Cvvl0Ceu6wMnxAEzxtVScVfWhma+ehVxpmkDyoVtLCK4OesCUDlUQVSdT7cS
+	wEI0clF3PGZsNkTNHw0SvtYW8HC4U6A1w8iHUZlVdPVmyvQwM1BGkxKixSm0TIpjr6IN/IS3scc
+	mgC2JjJFJk27UD8M7gm98phaIwOVKNyMCky77LRSZgeL9jGpSHx2UQOPrzUvAJrssNYb2HHN7hG
+	xeCEzcERq5RqWNqZZLcPaAsTYdrEpe74aN6rr1JmEaQeTV5fXNj9msW0qeyOCVmONZ4xJ2LGhje
+	Kw+gtt1XqVMiY3vwVuosPTZ9Dg8Qz0RzVnbsxVPT5z2lrOYwZiHFlnQDWxef/0fToU2dnQ9sZ/W
+	Io14mYat959YDducvNId21WWrgpdLFFHRA8e8jnPwflZoTrcYeGh84fkqWnOIsv8gQYnt+gawCV
+	C0eGoHJkBnCXlAeFHYzZjuSB3McsSJhYgxwzrAU0=
+X-Received: by 2002:a05:6820:55da:20b0:6f3:61a3:9b46 with SMTP id 006d021491bc7-73ac8266bd7mr205229eaf.75.1797897381738;
+        Mon, 21 Dec 2026 15:56:21 -0800 (PST)
 Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm6565976eaf.2.2026.12.21.15.56.17
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-73788b39dd2sm2227304eaf.11.2026.12.21.15.56.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:56:17 -0800 (PST)
+        Mon, 21 Dec 2026 15:56:21 -0800 (PST)
 From: Luyao Bai <bailuyao1997@gmail.com>
-To: Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-integrity@vger.kernel.org,
+To: Vinod Koul <vkoul@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Colin Foster <colin.foster@in-advantage.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] tpm: tpm_i2c_infineon: Fix locality leak on registration failure
-Date: Mon, 21 Dec 2026 23:56:09 +0000
-Message-ID: <20261221235609.1020626-1-bailuyao1997@gmail.com>
+Subject: [PATCH] phy: ocelot-serdes: Fail probe when the parent has no hsio regmap
+Date: Mon, 21 Dec 2026 23:56:18 +0000
+Message-ID: <20261221235618.1020782-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -99,69 +101,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tpm_tis_i2c_init() claims locality 0 with request_locality() and gives
-it up again on the out_release path when a later step fails. The result
-of tpm_chip_register() is returned directly, though. If the
-registration fails, for example because the TPM does not accept the
-first command, the probe fails with locality 0 still active in the TPM.
-It stays active until some later probe of the device: the driver has
-no relinquish_locality callback that the TPM core could call, and
-remove() does not run after a failed probe.
+When the SerDes block is not behind a syscon (VSC7512 controlled over
+SPI), serdes_probe() falls back to dev_get_regmap() on the parent
+device. dev_get_regmap() returns NULL, not an ERR_PTR, when the parent
+has no regmap of that name, but the result is only checked with
+IS_ERR(). The probe then succeeds with ctrl->regs == NULL and registers
+the PHY provider, and the first phy_set_mode() that selects a mux
+setting on one of the SerDes PHYs dereferences the NULL regmap in
+regmap_update_bits().
 
-Go to out_release when tpm_chip_register() fails.
+The parent MFD driver creates the "hsio" regmap in
+ocelot_core_try_add_regmap() and does not check the result, so a
+failure there leaves the parent without it.
 
-This was found with an experimental script that looks for probe
-functions that return the result of their last registration call
-directly although an earlier failure path in the same function releases
-a resource. We wrote it for a research project that turns review
-feedback on earlier kernel patches into search rules. The hit was then
-checked by an AI code review agent, and I confirmed it by reading the
-code.
+Fail the probe with -ENODEV and a message when the fallback finds no
+regmap.
 
-I have no Infineon I2C TPM. I tested in a QEMU guest on
-v7.4-rc7-58-gdb76e4b3b62c with a test module that registers an I2C
-adapter without hardware. The device on it answers TPM_ACCESS and
-TPM_DID_VID like an SLB 9645 but never reports commandReady in TPM_STS,
-so the unmodified driver claims the locality, recognises the chip, and
-tpm_chip_register() fails ("A TPM error (-62) occurred attempting to
-determine the timeouts"). Without this patch the driver does not write
-activeLocality to TPM_ACCESS, and locality 0 is still active after the
-failed probe. With this patch it is given up before the probe returns.
-Not tested on real hardware.
+This was found with an experimental script that looks for IS_ERR()
+checks on the result of functions that return NULL on failure. We wrote
+it for a research project that turns review feedback on earlier kernel
+patches into search rules. The hit was then checked by an AI code review
+agent, and I confirmed it by reading the code.
+
+I have no VSC7512. I tested in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c
+with a test module that adds two "mscc,ocelot-serdes" platform devices
+(matched by name) with the "hsio" register resource, one under a parent
+that has a regmap named "hsio" with registers in memory and one under a
+parent that has none. It then does what a port does with its SerDes: it
+takes the PHY for <0 SERDES1G(0)> from the driver's xlate function,
+called directly because the guest has no device tree, and calls
+phy_set_mode_ext(PHY_MODE_ETHERNET, PHY_INTERFACE_MODE_SGMII). Without
+this patch both devices probe, and the call on the second one oopses:
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000090
+  RIP: 0010:regmap_update_bits_base+0x20/0xa0
+   serdes_set_mode+0x86/0x590 [phy_ocelot_serdes]
+   phy_set_mode_ext+0x4b/0x80
+
+With this patch the second probe fails with "error -ENODEV: no hsio
+regmap on the parent", and the first device probes and takes the mode
+call as before. Not tested on real hardware.
 
 Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
 warnings.
 
-Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Fixes: 672faa7bbf60 ("phy: phy-ocelot-serdes: add ability to be used in a non-syscon configuration")
 Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/char/tpm/tpm_i2c_infineon.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/phy/mscc/phy-ocelot-serdes.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 The fix and this changelog were drafted with an AI coding assistant and
 checked by a separate AI review pass; I reviewed the analysis and the
 change before sending.
 
+drivers/mfd/ocelot-core.c is not changed by this patch: it still goes
+on when the regmap cannot be created, and the SerDes driver now refuses
+to probe in that case.
+
 The test module used for the reproduction above is not part of this
 patch; I can send it if that is useful.
 
-diff --git a/drivers/char/tpm/tpm_i2c_infineon.c b/drivers/char/tpm/tpm_i2c_infineon.c
-index fffa235068df..55b9e52059d5 100644
---- a/drivers/char/tpm/tpm_i2c_infineon.c
-+++ b/drivers/char/tpm/tpm_i2c_infineon.c
-@@ -655,7 +655,11 @@ static int tpm_tis_i2c_init(struct device *dev)
+diff --git a/drivers/phy/mscc/phy-ocelot-serdes.c b/drivers/phy/mscc/phy-ocelot-serdes.c
+index 36bb5468158a..41a8bd04a9f4 100644
+--- a/drivers/phy/mscc/phy-ocelot-serdes.c
++++ b/drivers/phy/mscc/phy-ocelot-serdes.c
+@@ -507,9 +507,14 @@ static int serdes_probe(struct platform_device *pdev)
+ 	if (IS_ERR(ctrl->regs)) {
+ 		/* Fall back to using IORESOURCE_REG, if possible */
+ 		res = platform_get_resource(pdev, IORESOURCE_REG, 0);
+-		if (res)
++		if (res) {
+ 			ctrl->regs = dev_get_regmap(ctrl->dev->parent,
+ 						    res->name);
++			if (!ctrl->regs)
++				return dev_err_probe(&pdev->dev, -ENODEV,
++						     "no %s regmap on the parent\n",
++						     res->name);
++		}
+ 	}
  
- 	tpm_dev.chip = chip;
- 
--	return tpm_chip_register(chip);
-+	rc = tpm_chip_register(chip);
-+	if (rc)
-+		goto out_release;
-+
-+	return 0;
- out_release:
- 	release_locality(chip, tpm_dev.locality, 1);
- 	tpm_dev.client = NULL;
+ 	if (IS_ERR(ctrl->regs))
 
 base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
