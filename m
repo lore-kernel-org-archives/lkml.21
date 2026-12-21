@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873214;
-	b=1MOHYUfg4FzNzl+dzjQbVIXduRmAUZu9KaqTFQyydwDo4yvldBY4R1mDMaUox3AAhl1Z
-	 mpcmr5fiRZ48qiQ0CbushhE1OgAERFngRaMsvPQG4SJ5tmbKcMNG+buYI2smerH6UmZYJ
-	 E6nFqiCbNjZnaydu390JsSZgrYpkE5T/ODHBbm+VmC3CMBo+ypJ+zRfYAlDf5wjrYcSOI
-	 eMsu3yFst2Ls5Af8qzXyTqhG+5NIN44N9YpRC4CY+/rg7klCVF4IWgvtYAp38jGl3flVb
-	 F8cIcJJffUYhYMrMX4Neoibz8HOU67ndD2OXm24Zgrk30mwaF75o7+6ctMsXDj9JVkw==
+	t=1797873222;
+	b=phVK5EsELaea7cv28zJBmAfV8WW2smsIGEt9X8ss8FzCe3gDZNBRt1uSbW7kIaJtVYov
+	 VQGsgXV5PE4UilLZ4mUIMUNkxZ54GnHOeqYgljueXgFg0peAQN0ugtCXNI4BmUxtQy1g5
+	 GvwJLIJQOcwPMWZOKOcF+bw5fxAsX0OM6wbjSlM3leufVCinqtNyDPblBmlKDwY7W5lfx
+	 fjwdtkmxMbELWmv+nYeExilKx7JeBP2NTGAPyJj6wkH+PZsKUfK4nR6NMp3SKRZKSFMMR
+	 gI/bGyBQ3gkqz+6Kbyl1r1KGK4NAp01/TIlpnTRY9x4+TNEWCDJAemhaafJwpXMQMQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
-	b=FINks9w9EWqPMGxnbjzZ+M8KrDmOF9+kymr07TOvKjsBOZvUoUymVifofbvpy3Nq5QQI
-	 NwIVuRWAl625E9xtlSUZibkfEufivJx9BSTtqE3jWG+EEm9pmpZhPK+388wW9aYTXG3pH
-	 HDMb2VLmaTULzOO6Dg89VZw98FVPiZ7+jb308f5FcwNzh8PAg28tUbfcK9vGsV50N4+Ym
-	 RPfalIG/fm29lMl83W5fmO5PM/MTT5/LT6PxZ+tqdKDcr1WHjsP6RQ/LoI8ZtGOs5nqcG
-	 FcJMZ1n/E3MA8qqx08QVNpt6L3sf9Yvge46iOxhlqlCNMRK21FedOwREQPpY1pJ7ABw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
+	b=Iem0OoCxZm9Iv9oHaI+ndZPD7rZ1lXvsTkeOZyl1fJ8gktvdr6swbR/DGP1nNapQNpJw
+	 mpzlyTkPBYYDnISb/BGOyOpROYlH832lkENd4XpeQZQZ+U3tKiuR7gZHw1PzPEJz83UtM
+	 8GE4Pj0cgmbWlV9Q0gYi/iFV0uKDY6sTTP0OOGwWijRIupq5jKKkpLq5D05ncCbAzSezv
+	 bjRu9QoDrNq9WwiTF/23Z49UUbnScSUJ/4gCT16nzc0zuWqK6QjYuBSMM1qDS6rV+IpqM
+	 RfRZK+M77fRMROp1FSlZ/inp2Mga45/FR9l/ssldXXMEhHGs4JLgPgV+lIW2jZfUA7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdR/qdr6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83686606A689;
-	Mon, 21 Dec 2026 17:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F658606A68A;
+	Mon, 21 Dec 2026 17:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566B21F000DA;
-	Mon, 21 Dec 2026 17:13:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdR/qdr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749491F000DC;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873214;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
+	s=k20260515; t=1797873222;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGURx4MfbLXLR59y3ZF/f/QIz8bsTuMv7crH5RBMvrL8Dp4EkRqCLRryhmPrCGtkw
-	 v11XWhnbEi0X2xVGy5qsOLBWihGs/ymUEFQT1l5vWXlYxsznxtspiRAHv8z0smHNdl
-	 GsdSJDdnW2vLtFxu7sZchP0aqbZRxqavq2xYOLnsha652rm5W3n3232vf4v0dO95pr
-	 yrz4Fgm/Og5l18EdEklOmzXs5eKbx/daJePXiT3PiGp0JdBjfnefIco0RA1E2YvXoA
-	 97Z2Avq7zZ2UPueKmmIosFggKMV7QugkJvmpPR6KCKO6dRaS3lc9FZdV5Ns6vvEA19
-	 FB6pbiECt49vA==
+	b=kdR/qdr67cNfyrQdV2UIDekzmUnnLJO9LkHZJlKgEYbIUrw4+EccsOvqBBOSfAUOH
+	 ezWxjjnZm9QMKCTvUFDKI+YzsNuseh3QYcMMF7b+sfVnme0C4lVu+V5ycTMHNK9Nz6
+	 EMSbo6bSuBAEacULVkfLuYY5ntAwdjXglJ/ndYMdpK+bgFibhxhouFiBVZbadqN/hy
+	 WILuotTrIoBnE0lVVBdwbYlm4HBMDV6dAY2vGCsf6AzTCRryKRmZKvMqGKqZ2jOyu4
+	 EtJUcroV+/Me2vpWpd8X/e/3VOenDo6dtOigFvfIITXZljaUUpcmToeFQiV8WSenuA
+	 WhaFfdkjqT+KA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yilin Chen <1479826151@qq.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	wedsonaf@gmail.com,
-	rust-for-linux@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] rust: configfs: fix release safety documentation
-Date: Mon, 21 Dec 2026 11:48:46 -0500
-Message-ID: <20261221171316.1184659-11-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: breakpoints: Skip step_after_suspend_test on systems without a wakeup capable RTC
+Date: Mon, 21 Dec 2026 11:48:50 -0500
+Message-ID: <20261221171316.1184659-15-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,295 +67,232 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yilin Chen <1479826151@qq.com>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-[ Upstream commit 17ca0bc06bb246d9488556f3f16ad6f37a4fc5ad ]
+[ Upstream commit 368e5d4d12a802ee3708800319cd13904721286f ]
 
-ItemOperationsVTable<Group<Data>, Data>::release() receives a pointer
-to a config_item, not a config_group.
+This test puts a system into suspend state and uses CLOCK_BOOTTIME_ALARM
+to wake the system up. This alarm can only wake up systems that have a
+wakeup capable RTC source. On systems without such an RTC (for example,
+most RISC-V boards), this test puts the system into suspend and just
+hangs, requiring power cycling.
 
-The old Safety docs described the pointer as a config_group embedded in
-Group<Parent>. Update them to state that the pointer must be the cg_item
-field of a config_group embedded in a valid Group<Data>.
+clock_getres(CLOCK_BOOTTIME_ALARM) fails with EINVAL on such systems,
+so add a check based on that to skip this test on systems without a
+wakeup capable RTC source.
 
-Assisted-by: Codex:GPT-5
-Signed-off-by: Yilin Chen <1479826151@qq.com>
-Link: https://msgid.link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Link: https://lore.kernel.org/r/20261002-breakpoints_rtc-v1-1-a3b6542a0fdf@oss.tenstorrent.com
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `17ca0bc06bb24` to the checked-out **Linux
-v7.3.6** tree. Its safety documentation gives the wrong pointer type and
-names `Group<Parent>` in a callback parameterized by `Data`. The
-correction matches both the C caller and the Rust implementation. The
-upstream commit applies cleanly, and I verified that it changes only the
-two documentation lines. [Local callback](/home/sasha/linux-
-cve/rust/kernel/configfs.rs:469)
+## Analysis: selftests: breakpoints: Skip step_after_suspend_test on
+systems without a wakeup capable RTC
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6**. Upstream this is commit `368e5d4d12a80`,
+merged for 7.4 (`next-20261021~27^2`), and it is not in this tree.
 
-- **1.1 Record:** Subsystem `rust: configfs`. Action `fix`. The subject
-  identifies the release callback’s safety documentation as the target.
-- **1.2 Record:** The four trailers are `Assisted-by: Codex:GPT-5`,
-  `Signed-off-by: Yilin Chen <1479826151@qq.com>`, `Link: https://msgid.
-  link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com`, and
-  `Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>`. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailers. [Original submission](https://msgid.link/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com)
-- **1.3 Record:** The author identifies two errors in the precondition.
-  The argument points to the `cg_item` field of a C `config_group`, and
-  that group belongs to a Rust `Group<Data>`. The message gives no
-  affected version, crash, reproducer, or runtime symptom.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden change to pointer arithmetic, ownership, or
-  teardown.
+### Phase 1: Commit message
+- **1.1** Subsystem is `selftests: breakpoints:`. The verb is "Skip".
+  The intent is to stop the test from hanging machines that have no
+  wakeup-capable RTC.
+- **1.2** Tags: a Link to the v1 posting, a Signed-off-by from the
+  author (Anirudh Srinivasan, Tenstorrent) and one from Shuah Khan, the
+  kselftest maintainer, who applied it. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
+- **1.3** The bug: the test arms a `CLOCK_BOOTTIME_ALARM` timerfd and
+  then writes `mem` to `/sys/power/state`. If no RTC can wake the
+  system, nothing ever resumes it. The machine stays suspended and needs
+  a power cycle. The author names most RISC-V boards as affected.
+- **1.4** This is an openly described fix for a test-induced hang, not a
+  hidden fix.
 
-### Phase 2 — Diff
+Record: a selftest hang fix that is clearly labelled.
 
-- **2.1 Record:** One file, `rust/kernel/configfs.rs`, one hunk, two
-  lines added and two removed. The only affected declaration is
-  `ItemOperationsVTable<Group<Data>, Data>::release()`.
-- **2.2 Record:** Before, the comment required a pointer to a
-  `config_group` embedded in `Group<Parent>`. After, it requires a
-  pointer to that C group’s `cg_item` field inside a valid
-  `Group<Data>`. The callback body is identical.
-- **2.3 Record:** The defect is an incorrect unsafe-callback contract. C
-  declares `release(struct config_item *)`, and `struct config_group`
-  declares `cg_item` as a `struct config_item`. Rust recovers the C
-  group through `cg_item`, then recovers `Group<Data>` through its
-  embedded group. The new wording describes both operations. [C group
-  layout](/home/sasha/linux-cve/include/linux/configfs.h:77) · [C
-  callback type](/home/sasha/linux-cve/include/linux/configfs.h:213) ·
-  [Rust projections](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **2.4 Record:** The change is surgical and verifiable from both sides
-  of the interface. Applying it to a copy of the target file preserved
-  every non-rustdoc line. The extracted safety section also rendered
-  correctly with `rustdoc`.
+### Phase 2: Diff
+- **2.1** One file, +11/-0. It adds `#include <time.h>`, a `struct
+  timespec res`, and a `clock_getres()` check in `suspend()`. Surgical.
+- **2.2** Before: `suspend()` always armed the alarm and suspended.
+  After: if `clock_getres(CLOCK_BOOTTIME_ALARM)` fails, the test exits
+  with `ksft_exit_skip`. This happens before any timer is created and
+  before `ksft_set_plan()`, so the skip/plan ordering problem fixed
+  earlier by `f000a39c27cc5` does not come back.
+- **2.3** Category: logic fix, a missing precondition check. I verified
+  the mechanism in this tree:
+  - `alarm_clock_getres()` returns `-EINVAL` when
+    `!alarmtimer_get_rtcdev()` (`kernel/time/alarmtimer.c:600-603`).
+  - `timerfd_create()` checks only the clockid and `CAP_WAKE_ALARM`,
+    never the RTC (`fs/timerfd.c:433-444`). So the old code's
+    `timerfd_create` succeeded even with no RTC.
+  - `alarmtimer_suspend()` returns 0 without programming anything when
+    there is no rtcdev (`alarmtimer.c:232-235`). Suspend therefore
+    proceeds with no wake source, which is the hang.
+- **2.4** Obviously correct. When an RTC is present, `getres` returns 0
+  and behaviour is unchanged. It touches only test code, so kernel
+  regression risk is zero.
 
-### Phase 3 — Git history
+### Phase 3: Git history
+- **3.1** `suspend()` dates from `bfd092b8c2728` (2016, v4.6 era). The
+  success check comes from `07b7c2b4eca3f` (2025). The hang has existed
+  as long as the test has.
+- **3.2** No Fixes: tag. The underlying assumption goes back to the
+  original 2016 test.
+- **3.3** The file's index in the patch is `ca2aaab9e4caa`, the same
+  blob as
+  `HEAD:tools/testing/selftests/breakpoints/step_after_suspend_test.c`.
+  The patch is standalone, not part of a series.
+- **3.4** The author is an occasional contributor (a RISC-V platform
+  vendor). The maintainer applied it.
+- **3.5** No dependencies.
 
-- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
-  attributes the erroneous lines to `446cafc295bfc`, Andreas Hindborg’s
-  original Rust configfs implementation. Ancestry checks place its first
-  mainline release in v6.16. It is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  introducing commit identified by blame instead.
-- **3.3 Record:** Local file history includes `b91e8d8c2ed97`, which
-  corrected subsystem callback data offsets, and `30b2dd20a4d89`, which
-  added thread-safety bounds. Both address separate implementation
-  issues. The upstream merge `6c1fa55e287a6` likewise distinguishes the
-  safety-comment correction from the two functional fixes.
-- **3.4 Record:** Yilin Chen is a contributor to this code. The path-
-  limited author history includes the configfs thread-safety fix and
-  safety-documentation corrections for Rust miscdevice and DRM.
-  `MAINTAINERS` lists Andreas Hindborg as the Rust configfs maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **3.5 Record:** The candidate introduces no symbol or type dependency.
-  The required callback, field, Rust container, and raw `Arc` conversion
-  all exist in this checkout. The clean application test confirms it
-  stands alone.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1 (2026-10-02). The thread has one
+  other message, the author's "Gentle ping" (2026-10-16). There is no
+  other review, no NAK and no stable discussion.
+- **4.2** It went to Shuah Khan, linux-kselftest and LKML. The
+  maintainer applied it.
+- **4.3** No external bug report. The symptom is described by the
+  author, a platform vendor.
+- **4.4** Single patch.
+- **4.5** A `lei` search finds no stable-list discussion. There is
+  precedent: two earlier fixes to this same test went to stable.
+  `c66be905cda24` shipped in 6.1.113, 6.6.55, 6.10.14 and 6.11.3.
+  `07b7c2b4eca3f` shipped in 6.12.42, 6.15.10 and 6.16.1.
 
-### Phase 4 — Mailing list
+### Phase 5: Code semantics
+- **5.1-5.3** Only `suspend()` changes. It is called from `main()` only
+  when `-n` is not given.
+- **5.4** `step_after_suspend_test` is in `TEST_GEN_PROGS` for every
+  architecture (breakpoints Makefile line 6). So a full kselftest run on
+  a RISC-V board, or any other platform without a wakeup RTC, hits it.
+- **5.5** No other kselftest has the same pattern that needs fixing
+  here.
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID. It
-  found v1 on July 7, 2026, and v2 on July 8. Hindborg proposed the
-  exact field-and-container wording during v1 review. Chen adopted it in
-  v2. The six archived messages contain no NAK, outstanding technical
-  objection, or stable nomination. [Maintainer’s
-  review](https://lore.kernel.org/all/87se5ugeuq.fsf@t14s.mail-host-
-  address-is-not-set/) · [v2 thread](https://lore.kernel.org/all/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com/T/)
-- **4.2 Record:** `b4 dig -w` listed Yilin Chen, Andreas Hindborg, Breno
-  Leitao, Miguel Ojeda, `rust-for-linux`, and `linux-kernel`. Hindborg
-  provided the substantive review. The recipient list alone establishes
-  no review by the other recipients.
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  thread documents the contract mismatch. It contains no separate bug
-  report, sanitizer finding, or affected-user count.
-- **4.4 Record:** Both revisions were single-patch submissions. The
-  maintainer’s upstream acknowledgment identifies v2 as `[1/1]` and
-  names `17ca0bc06bb24`. [Upstream acknowledgment](https://lore.kernel.o
-  rg/all/179067728847.2045768.15220224494391872700.b4-ty@b4/)
-- **4.5 Record:** Stable-archive searches for the subject and commit ID
-  found no candidate-specific discussion. A broader search returned
-  release messages without an exact candidate match. This search result
-  carries no weight in the verdict.
+### Phase 6: Local tree
+- **6.1** The buggy code is present in v7.3.6.
+- **6.2** `git apply --check` of the upstream patch succeeds, and the
+  pre-image blob is identical. Clean apply.
+- **6.3** This tree has no other fix for the same hang.
 
-### Phase 5 — Code semantics
+### Phase 7: Subsystem
+- **7.1** kselftest, test code only. It is peripheral to the kernel, but
+  it matters to stable validation: CI labs run kselftests against stable
+  RCs.
+- **7.2** The file changes rarely, about once a year.
 
-- **5.1 Record:** `release()` is the sole function whose documentation
-  changes. No function is added or modified.
-- **5.2 Record:** The Rust group item-operations table installs
-  `Some(Self::release)`. The direct C caller is `config_item_cleanup()`,
-  which passes `item` to `ct_item_ops->release(item)`. The Rust
-  subsystem-root table has `release: None`. [Rust
-  vtables](/home/sasha/linux-cve/rust/kernel/configfs.rs:489) · [C
-  dispatch](/home/sasha/linux-cve/fs/configfs/item.c:117)
-- **5.3 Record:** `release()` uses `container_of!` on `cg_item`, calls
-  `Group::<Data>::container_of`, rebuilds the owning reference with
-  `Arc::from_raw`, and drops it. The corresponding `make_group()` path
-  calls `into_raw()` before returning the embedded C group.
-  [Creation](/home/sasha/linux-cve/rust/kernel/configfs.rs:385) ·
-  [Release](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **5.4 Record:** A permitted userspace `rmdir()` can reach
-  `configfs_rmdir()`. Teardown puts the item reference. On the final
-  put, `config_item_release()` calls `config_item_cleanup()`, which
-  dispatches to the Rust callback. This establishes reachability of the
-  callback. The documentation error itself has no runtime trigger.
-  [Directory teardown](/home/sasha/linux-cve/fs/configfs/dir.c:1576) ·
-  [Final reference handling](/home/sasha/linux-
-  cve/fs/configfs/item.c:135)
-- **5.5 Record:** The neighboring `drop_item()` documents its child
-  argument as an item within a C group within `Group<Child>` and
-  performs the same two projections. Its `Group<Parent>` wording
-  concerns a separate argument that actually has type `config_group *`.
-  [Sibling callback](/home/sasha/linux-cve/rust/kernel/configfs.rs:401)
+### Phase 8: Impact and risk
+- **8.1** Affected: anyone running kselftests as root on hardware
+  without a wakeup-capable RTC, which includes many RISC-V and some
+  embedded boards.
+- **8.2** Triggered deterministically on every run on such hardware. It
+  needs root.
+- **8.3** The test machine hangs in suspend until someone power-cycles
+  it. For CI labs that means a lost board and a stalled test run.
+  Severity is MEDIUM-HIGH for test infrastructure and none for
+  production kernels.
+- **8.4** Benefit is moderate. Stable-kernel CI on these boards stops
+  hanging. Risk is close to zero: 11 lines, userspace test only, and
+  unchanged behaviour where an RTC exists.
 
-### Phase 6 — Local applicability
+### Phase 9: Synthesis
+**For:**
+- It fixes a deterministic test-induced hang that needs a power cycle.
+- The kernel mechanism is verified in this tree.
+- It is tiny, test-only, and applies cleanly.
+- The maintainer applied it.
+- Earlier fixes to this exact test went to stable.
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  at `1a0388846138e`. The Makefile agrees. The incorrect contract is
-  present at lines 469–470 of the target file. [Target
-  source](/home/sasha/linux-cve/rust/kernel/configfs.rs:469)
-- **6.2 Record:** The standard upstream diff passed `git apply --check`,
-  with a 29-line offset. The longer hunk pasted in the request failed
-  because its context includes lines changed by the local thread-safety
-  fix. Using the upstream commit’s standard diff requires no manual
-  adjustment.
-- **6.3 Record:** The two related functional fixes are in the checkout.
-  Inspection of `HEAD` confirms that neither corrected these
-  documentation lines.
+**Against:**
+- No kernel runtime bug is fixed.
+- No external reports or reviews beyond the maintainer applying it.
 
-### Phase 7 — Subsystem
+**Unresolved:** none that affect the decision.
 
-- **7.1 Record:** **IMPORTANT**, with a narrow affected audience. The
-  file implements Rust bindings for configfs. The contract applies to
-  release of Rust-backed groups. [Rust configfs maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **7.2 Record:** The subsystem is active. The last 20 path-limited
-  commits include changes to C directory handling and Rust callback
-  correctness. Blame shows that the reviewed wording predates those
-  changes.
+**Stable rules:**
+1. Obviously correct: PASS. The kernel `-EINVAL` path is verified.
+2. Real bug: PASS. The test hangs the system.
+3. Important: PASS for test infrastructure; it is a hang.
+4. Small: PASS, +11 lines in one file.
+5. No new features: PASS.
+6. Applies to this tree: PASS, verified.
 
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The direct beneficiaries are developers auditing or
-  maintaining Rust configfs groups on this stable tree. The Rust module
-  is gated on `CONFIG_CONFIGFS_FS`, and the in-tree Rust configfs sample
-  provides a concrete group implementation. [Module
-  gate](/home/sasha/linux-cve/rust/kernel/lib.rs:58) · [Sample
-  group](/home/sasha/linux-cve/samples/rust/rust_configfs.rs:73)
-- **8.2 Record:** A developer encounters the error when reading the
-  unsafe precondition. Ordinary group teardown can invoke the callback
-  subject to filesystem permissions. Neither privileged nor unprivileged
-  execution can trigger a failure attributable to these comment lines.
-- **8.3 Record:** **LOW runtime severity.** The verified consequence is
-  misleading guidance about which object the callback may recover. No
-  crash, corruption, leak, or security impact was established.
-- **8.4 Record:** The benefit is modest and concrete: a reviewer can
-  check both unsafe pointer conversions against the stated precondition.
-  Runtime regression risk is negligible because every executable line is
-  preserved.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting is the demonstrably incorrect
-  local contract, maintainer-reviewed replacement wording, standalone
-  scope, and clean application. The limiting factor is the narrow
-  developer audience and absence of a runtime repair. Downstream
-  incidents and independent runtime testing remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Checked both C types and Rust
-  projections, applied the patch to a target-file copy, and tested
-  rendering of the corrected section. |
-  | Fixes a real bug affecting users | PASS | Developers reading the
-  local unsafe contract are given the wrong argument and enclosing type.
-  |
-  | Fixes an important runtime issue | FAIL | Documentation severity is
-  low. No runtime failure was established. |
-  | Small and contained | PASS | One file, one hunk, two documentation
-  lines replaced. |
-  | No new feature or API | PASS | All non-rustdoc lines compare
-  identical. |
-  | Applies to this tree | PASS | The standard upstream patch applies
-  directly to v7.3.6. |
-
-- **9.3 Record:** The **documentation-fix exception** in the requested
-  rubric applies. The checkout’s stable rules exclude trivial edits
-  without user benefit. Correctly identifying the object required by an
-  unsafe callback gives this change a specific technical benefit. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on that
-  documentation benefit and its verified applicability.
+**Exception category:** a selftest fix. These are routinely taken, and
+this file has precedent.
 
 ### Verification
+- [Phase 1] Read the full commit (`368e5d4d12a80`). Tags are Link plus
+  two Signed-off-by (author, Shuah Khan). No Reported-by or Tested-by.
+- [Phase 2] `alarmtimer.c:600-603`: `alarm_clock_getres` returns
+  `-EINVAL` without rtcdev. `timerfd.c:433-444`: no RTC check in
+  `timerfd_create`. `alarmtimer.c:232-235`: suspend returns 0 and
+  programs nothing without rtcdev. That is the hang mechanism.
+- [Phase 3] `git blame`: `suspend()` comes from `bfd092b8c2728` (2016),
+  with check lines from `07b7c2b4eca3f`/`c66be905cda24`. `git log` on
+  the file shows no dependent changes.
+- [Phase 3] `git merge-base --is-ancestor 368e5d4d12a80 HEAD`: not in
+  this tree. `git describe --contains` gives `next-20261021~27^2`.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread has 2
+  messages (patch plus the author's ping). No review, NAK or stable
+  discussion.
+- [Phase 4] `lei q` on lore: no other discussion since 2026-10-01.
+- [Phase 4] stable-queue releases: `c66be905cda24` and `07b7c2b4eca3f`
+  (same test) shipped in 6.1/6.6/6.10/6.11 and 6.12/6.15/6.16 stable.
+- [Phase 5] Breakpoints Makefile: `step_after_suspend_test` is built for
+  every ARCH.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The `HEAD` blob
+  `ca2aaab9e4caa` matches the patch's pre-image, and `git apply --check`
+  succeeds.
+- UNVERIFIED: how many specific RISC-V boards lack a wakeup RTC (taken
+  from the author's statement; it does not drive the decision).
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Verified the repository root, `HEAD`, tag, and Makefile version. A
-path-limited exact-subject search located the upstream non-merge commit.
-Its body and trailers matched the submission supplied here. |
-| 2 | `git show`, `git diff-tree --numstat`, and inspection of the
-parent and result confirmed the single `+2/−2` rustdoc hunk. `git show
---check` and `checkpatch.pl` passed. |
-| 3 | Blamed the lines at `HEAD` and the upstream parent, inspected
-`446cafc295bfc`, and tested ancestry against v6.15, v6.16-rc1, v6.16,
-and `HEAD`. Checked file history, author history, related commit
-messages, function-name searches, the upstream merge, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Direct web
-fetches failed. `b4` and `lei` retrieved the six archived messages,
-including the review and acknowledgment. Separate author, subject, and
-stable-archive searches produced the results recorded above. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to trace item-type construction, the C callback, Rust
-projections, `Arc` ownership, VFS removal, final-reference dispatch, and
-sibling callbacks. |
-| 6 | Compared the working file to `HEAD`, inspected the exact target
-lines, checked candidate ancestry, and searched the target file’s
-history. Tested both standard and expanded diff context. Applied the
-standard diff to an isolated copy and asserted that all non-rustdoc
-lines remained identical. |
-| 7 | Read the configfs maintainer entries and the last 20 commits
-scoped to configfs and its Rust bindings. |
-| 8 | Checked the configuration gate, sample, VFS permission checks, and
-group teardown. The impact assessment is limited to the documented
-mismatch. |
-| 9 | Read the checkout’s stable rules and rendered the extracted,
-patched safety section with `rustdoc`. The output contained `cg_item`
-and `Group<Data>`. No full kernel build or runtime test was performed. |
+This small, verified-correct, test-only fix stops a selftest from
+hanging machines without a wakeup-capable RTC. It applies cleanly to
+v7.3.6 and matches earlier stable backports of fixes to this same test.
 
 **YES**
 
- rust/kernel/configfs.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../selftests/breakpoints/step_after_suspend_test.c   | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
-index ff53b3fb31c2d..0f506d3a3cf54 100644
---- a/rust/kernel/configfs.rs
-+++ b/rust/kernel/configfs.rs
-@@ -466,8 +466,8 @@ where
- {
-     /// # Safety
-     ///
--    /// `this` must be a pointer to a `bindings::config_group` embedded in a
--    /// `Group<Parent>`.
-+    /// `this` must be a pointer to the `cg_item` field of a `bindings::config_group` embedded in a
-+    /// valid `Group<Data>`.
-     ///
-     /// This function will destroy the pointee of `this`. The pointee of `this`
-     /// must not be accessed after the function returns.
+diff --git a/tools/testing/selftests/breakpoints/step_after_suspend_test.c b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+index ca2aaab9e4caa..727790259429a 100644
+--- a/tools/testing/selftests/breakpoints/step_after_suspend_test.c
++++ b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+@@ -18,6 +18,7 @@
+ #include <sys/timerfd.h>
+ #include <sys/types.h>
+ #include <sys/wait.h>
++#include <time.h>
+ 
+ #include "kselftest.h"
+ 
+@@ -158,11 +159,21 @@ void suspend(void)
+ 	int err;
+ 	int count_before;
+ 	int count_after;
++	struct timespec res;
+ 	struct itimerspec spec = {};
+ 
+ 	if (getuid() != 0)
+ 		ksft_exit_skip("Please run the test as root - Exiting.\n");
+ 
++	/*
++	 * CLOCK_BOOTTIME_ALARM cannot wake up systems that don't have a
++	 * wakeup capable RTC from suspend. Check if we have a wakeup-capable
++	 * RTC to prevent this test from causing the system to hang after
++	 * it suspends.
++	 */
++	if (clock_getres(CLOCK_BOOTTIME_ALARM, &res) != 0)
++		ksft_exit_skip("No wakeup-capable RTC for CLOCK_BOOTTIME_ALARM\n");
++
+ 	timerfd = timerfd_create(CLOCK_BOOTTIME_ALARM, 0);
+ 	if (timerfd < 0)
+ 		ksft_exit_fail_msg("timerfd_create() failed\n");
 -- 
 2.53.0
 
