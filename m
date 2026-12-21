@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864513;
-	b=Jp6SvN2NY+lmaTEwpz//1q0wIMs55AIOk2tJCAp5sodl10nbtIBaU01WiC0KOwW4Onrr
-	 MubiSNbfUPDmscMtAMqJFGz/LD6j/lbyUp2p95icDzDk534y18B/i+KhADjqXU5IJJ+8k
-	 wX5l9XTV2xnCZgijdPWDh/HCcyvVrvIif5NPIO0CH4vw0pVSrzNtnU+INYPNky/lTWaoN
-	 5hlgMQaba+/oEOx79WIgKP+vs8NAWZoms25EJoUTKKgZhj6/LQ8YcVs2Oy2kwAvWCE2rz
-	 uoi22KJt6+N5HJ0UgfjMBoAFyB+OuTSH8wyQ9Q/k3K80hLmVdkd7jIfQRqHFrcjPnpA==
+	t=1797864519;
+	b=0xCG3I/235Gspt+GAYdqY0K4ucLjSL/Qbfns6nsJvqZ4ZQkaXRYb7hHjuuRWEcRKp2kP
+	 8N9BWlgMIZ5aCFs/eq9FLau6XXdHPSwgTzRvwWe9Ve7fW8rQcatvKV2dvn7zBWQ6ymIyy
+	 lOo8chYvRRAYiKNfa7WbOWJ6TbtEOJXFjjDIs/WmqV+c6efSMaA3sIf5WcK5bsfn9/A2h
+	 4SabZKGgmnGZ563Pjiyh41MQZjFCyay/nOvOrQ7/3dfCeDru5qeRUiRQTq0EOmn05/dLW
+	 l5orQmCAsre32MyJCmvopRyuk2IQQ1NJP98LQgxe0c96kXDcEMf0HJiThqcCeX5trhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864513;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TS2+YnoSAIGrVw0OgIXGui8Gy08zib9TxQ3hJ5Yqi9A=;
-	b=pKKvbJvXlQ9M55KL4jDuo1f7I7L7WrwBuXml3Qkc4hWshiQgOPs6yXiaPT7fDa+hRexh
-	 dXjafT/Z60ComX/vtJsW3yaTdkcCM0RQWbf6/4L3BkqlvmHhd+esM9CVuOOpgRZnvOo2Y
-	 CgIA7RbBri381x+GDHbDYE4UhmG+GzqyZGJND41Fj1un2H0lO+g5+EN9vxWZ3/LwawrpC
-	 7N/VPweJ+JypzyxuGDu5guPqko6EO1WJTlhPuet0A0c6eHFJMxeezMPRgSqaALLDIJFvp
-	 +2+tw+Vecy0/DvqeqicctMeqWtu1iRmjJwsfmhKRv3+s4VAWG4g7W2UcaHOI1Lg46rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+	b=hVKJjWv8r5oVi/T1MpTeazXbfK4nhyReH/cSWXNgTeNPnxmzQIE/9WkT0ODVC8Il2AAn
+	 2AejVl7maBLPAje0fCC3H3J/ykEx9Fqfl2snmh6eBZgMel+oxwtk3A7uh8W7R6SODxZkS
+	 Mnwjt5fDSNGcRGGOKywu96191lgtyf4JUn4fqC2SlXPpbGGWzfp4jaZZ0/GVILoQg25S8
+	 kjuUsadut3YdXjBVFmbIZJa6vsdrk2gWdEwMrKSWZsjavYZfoMxmu79EsFQ//ZORXgYli
+	 m4TfpvhntBrd2KuMs0JnjByefAPsqP/uXPKaFLxrp9lTHsljEF3av1TuUzi8LZF7EyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw+q7tC+;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="MRK/1aSI";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F23606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:48:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F23606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863B3606A338
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 863B3606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw+q7tC+
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUUYk174328;
-	Mon, 21 Dec 2026 14:47:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=TS2+Yn
-	oSAIGrVw0OgIXGui8Gy08zib9TxQ3hJ5Yqi9A=; b=mw+q7tC+id+xpjl3p/lqOE
-	PrPcuemOBka3fJ+edsproAOincILXWMIpOzhX2brJGlz83I3Nxg4iLENMd+xGak/
-	E4UFQF7FTh/IiOPFQQz6AyaQgJ4dQ8q0AyjPF2a78gZufrPGitYm0e25bO8SQ4wJ
-	cd1p/pOE11uSHkHRUIm/XrxkaTzAc8WRz8GNwAU3LinesdY/yphxltthPALjIJs1
-	m4Ge08U9Yce3jfYDwY2dvJD4G5S5gIHlaqB/3uCvKYeHMQZlu2ZrbhUftAZCxGUK
-	/AmHLY9OLZc0wSnTBd+9/uo2FuxyBZipJriE20CDZ419D52SIZkNOA8DqYae+Krw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpche-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:47:42 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYNPe3214373;
-	Mon, 21 Dec 2026 14:47:41 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pwbdu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:47:41 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLElct551249552
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:47:38 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2AFDE20043;
-	Mon, 21 Dec 2026 14:47:38 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9888720040;
-	Mon, 21 Dec 2026 14:47:19 +0000 (GMT)
-Received: from [9.39.19.157] (unknown [9.39.19.157])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:47:19 +0000 (GMT)
-Message-ID: <36f41eb1-c9c1-4189-b0bf-ef56b15d3eca@linux.ibm.com>
-Date: Mon, 21 Dec 2026 20:17:18 +0530
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MRK/1aSI
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so6121425e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:48:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797864518; x=1798469318; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+        b=MRK/1aSIHAOLT+3hvFwIqdG1L0EHMNrhb8UpHg6R7qP0+utP3KBKlDkau58NfukvcF
+         wYYtdigZxX04r418JCorkWe/ggzKucAMYT738H9J8kBEvIWcovEwsaLiAfzwisY6Jqt8
+         z/2m/0psWm7p+LucLcvKByW5MGUP/FgbLomdU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797864518; x=1798469318;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
+        b=S/Jv1RtITz8wPp6EGZYk1lkjakkouVfXkUhl8arCM8169qsOgn6ruUn43dBl2WVnKa
+         i7KxPBpS1NX4IDYMzf8CDGEtzKS10vjvoKWKmx/6137cVAzfjhVXnuNl9WGOztOcNENy
+         BdbN0C6n5KYRNJ89NlGCBcJ8IueBKn32OtmcA8jyXbEQ6JuagqIXlfFjbBYJIyCPZhO/
+         ajWUZhbXoS9KeOUO8dULoERfsXxNl3ShRp7j+YSAaYk+kpKXTXdFSVuGw8pNUEiV8GoX
+         dQGBqxzmWYDrRtVdF802eHC+ujE1Fuca4GD6wj7QA1ZdPG6mfCen+Od0DQQmmTs62dU2
+         lDkA==
+X-Forwarded-Encrypted: i=1; AL+hErGFSIRyh6DySWSch1ZWZQnJYFI2DvMya3uQoKR8Ea6TRz6vB+sdd8xMUs/+KwUiowb9r3ZPJlxSxDV8lyw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXz5HsWG/dmMUMQeFpBjReoPaqXw+HbmMPJRpFa9MyU3I8nHCu
+	vrI9FIW0hzhOUm2XCxct/tp5R7ii83pJWH6yZUps3f7Xh6gJEuKPo99QGuuyTWmu5LE=
+X-Gm-Gg: AZFdTZfwQyU2i1KNVQWvpMKZC3R3zXycspxhLsjU41Vj+quyVdyjdn0aT/0V3ecX/3Z
+	SPjUXHtsxagd7mmjr5429pC8/yorm7ZYU7h5EWU+Yol1Fcctcd5YazvdMKwpq+iQFBVXr+Elq8V
+	3YlRUWAJvbXR0cT8E94jRqWKs3O1bMphgU9nERfmzqGOepEfZagSWbobGus8h0bMBPyAGvfm6R2
+	TAFuYWCNdlLg1PCqoQjSU/68Gydp8HcCiWUFSUJHJndQw/gc3h1Ke5fpQXaTP98NjMM5Te/YXgZ
+	yPE/pYnakP7pEjsE0u17Y1PZ73lziOFo3LqMCiU9Mtl8NvlaaUuDpVs8QWI018z4GonOWvZBthT
+	nOMs5ZqYUzEQsTxVSrOLvdpHyRl/GRWcU6zfxNgVZ59BU1jgWD3/7zghERhcyUYJasuOYcrJdwk
+	uaTjE94ohiGW4WNy9uiLQcfq66ba28y/eYQA9tuu7Fz0UsCQhsWE4iiLh1BTA3v3Ugsyqut6ePa
+	iu4dG3cf9QrQp0bogczh/N0SVXw2KQLGhp5r+oi3Jlo3kvEtDDq7XnhYz6mblp7rvbjSj4eA2bt
+	jtZexribwe2AFrpmZLtnmXjUIRmDnHhkTfDRLn2CqOje6F0nvqGQizEPx00Uc/6TYEZZMEqKH+J
+	JnXmyGHVdMvAMQVtDknbdVDRy5Ddu86eD0L8T1noS100N1qK3UtIzCiAAnpFlaGBSZd1ifwaTFV
+	mjWNOsKnpLqEibO2zqJWw7HzP7ByK1E5+F5fru4WClwjdHW+7ikX3T/VW0Zx+zeQZHIe3othGUM
+	ZNc9xPYefZFCjh7okLFc6UYMcl0k7I=
+X-Received: by 2002:a05:600c:8716:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdb256b3b7mr115031125e9.28.1797864517875;
+        Mon, 21 Dec 2026 06:48:37 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm173220215e9.0.2026.12.21.06.48.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:48:35 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:48:32 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
+ sends a FORGET
+Message-ID: <ayk8QPrCeYOV1PZn@chrisdown.name>
+References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+ <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,148 +104,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Erhard Furtner <erhard_f@mailbox.org>
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
-        kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
-        samir@linux.ibm.com, Matt Turner <mattst88@gmail.com>,
-        Christian Zigotzky
- <chzigotzky@xenosoft.de>,
-        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
-        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
-        chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
- <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
- <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
- <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
- <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: iqq0Cinq2L_O5s4psQ3He2PrnymHbVd0
-X-Proofpoint-GUID: DfRiN-msVvgsd5tP44y_gjL2NPSAxBjg
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b293c0f cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=5N12bR9IeXOzZwhgTJsA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXyAWvK4ueLxji
- yrIGDtnUrIySzaAq5JbiuHpErW8KFzIrMCNX6km36lkKsuUx04oiskcXkpv3SG5KyAPiUZ3tG+r
- 6urRASwDozuytLXLD4AmTdBN6lnakhY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX20NoCyiPkUIg
- 1N5Gha3CF26pUH4kakxISQD3M9DuGiLcbFftO2E4iwPeLRa7helvWwmRjzm0mIFmROb3FyTfsp7
- Duav1aPWc32QQ4oCiTh8tmIL6q8Il22A2ecBMi9s9Lf4Ah50Z+W8sFuirQaXBuQC/yt/DMtkZwp
- JOYkyCtEY3QdRXsJT6DMUGUQf/64cPRg/w3Px9dyYmJeN77zb1qKRAYeDgDTZiPCRcv3vrdj9Qk
- CWsTvbTSMz3VPMz+KUT7SoeTX42f7xTB4AmNXOgMJWwCXfs+lBN71Di8RzN6+gSUweoVulvCM2t
- YZv2hm2anOoYk71Q0gUSlguBZRnTCqqBMywV83Q+HTYHnudlpiFlrJStgFaEneWf3sLI7ONE03K
- OKAQBjyHTCGjvrH36ST64rTNDc2RnvYQ90ZOreMY4/+3YX//Y1eM61NLW44YMOTXeVY+njofMYI
- tdWloOTQgWcv7v+piOQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210035
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Hi Erhard.
+Hi Li,
 
-On 12/21/26 6:36 PM, Erhard Furtner wrote:
-> On 12/21/26 06:27, Shrikanth Hegde wrote:
->> Hi Erhard. Thanks for testing.
-> 
-> Now tested also on my Talos II (Gentoo Linux, ppc64):
-> 
+Thanks for the review!
 
-Thanks again!
+Li Wang writes:
+>The worker allocates all virtio_fs_forget structures from deferred_forgets
+>up front before sending them. For the test case mentioned in the patch, that
+>could mean allocating up to 200,000 virtio_fs_forget entries at once.
+>Under memory pressure, the worker could end up waiting for a long time.
+>Instead, we could allocate and submit one at a time, since the existing
+>logic already handles retrying when the vring is full via the completion
+>callback.
 
->   # lscpu
-> Architecture:                ppc64
->    CPU op-mode(s):            32-bit, 64-bit
->    Byte Order:                Big Endian
-> CPU(s):                      128
->    On-line CPU(s) list:       0-127
-> Model name:                  POWER9, altivec supported
->    Model:                     2.2 (pvr 004e 1202)
->    Thread(s) per core:        4
->    Core(s) per socket:        16
->    Socket(s):                 2
->    Frequency boost:           disabled
->    CPU(s) scaling MHz:        87%
->    CPU max MHz:               2503.0000
->    CPU min MHz:               2154.0000
-> Caches (sum of all):
->    L1d:                       1 MiB (32 instances)
->    L1i:                       1 MiB (32 instances)
->    L2:                        8 MiB (16 instances)
->    L3:                        160 MiB (16 instances)
-> NUMA:
->    NUMA node(s):              2
->    NUMA node0 CPU(s):         0-63
->    NUMA node8 CPU(s):         64-127
-> 
-> Most of the scripts tests were fine, but lscpu-extended.txt differed to a greater extent, so I thought better to report it.
-> 
-> Both lscpu-extended.txt attached.
-> 
+Agreed, that's better. I'll do that in v2.
 
-This is expected.
+>During unmount, virtio_fs_conn_destroy() sets connected to false on the
+>hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits
+>on in_flight requests, while the worker would still try to allocate all
+>those FORGETs that are going to be dropped anyway. Under low memory,
+>unmount could end up stalling unnecessarily while waiting for allocations.
 
-cacheinfo_get_arch_id likely returned -ENOENT and hence the ID is
-derived from firmware hardware CPU numbering.
+Yep, good point. I'll make the worker free the links without allocating
+anything once the queue is disconnected.
 
-Looking at those big numbers, hex version makes it quite clear.
+>Inserting new forgets at the head of the list reverses the order
+>compared to eviction; preserving the eviction order might be better.
 
-2048 = 0x800
-2064 = 0x810
-2072 = 0x818
-2088 = 0x828
-2096 = 0x830
+Will do :-)
 
-lscpu puts continous values if id value is absent. Since id values are
-present with generic cacheinfo, extended version will differ.
+Thanks!
 
->> Script was written for powerVM. It may need more modification for
->> PowerNV. As jirka mentioned ways_of_associativity might be populated
->> as 0 in addition.
-> 
-> As on this machine:
-> 
-> [...]
-> @@ -3576,9 +3830,11 @@
->   127    index2    shared_cpu_map    ff000000,00000000,00000000,00000000
->   127    index2    size    512K
->   127    index2    type    Unified
-> +127    index2    ways_of_associativity    0
->   127    index3    level    3
->   127    index3    number_of_sets    8
->   127    index3    shared_cpu_list    120-127
->   127    index3    shared_cpu_map    ff000000,00000000,00000000,00000000
->   127    index3    size    10240K
->   127    index3    type    Unified
-> +127    index3    ways_of_associativity    0
-> cache sysfs values excluding id and uevent: FAILED
-> 
-
-Yes. I had observed this and jirka had pointed out it too. Will see
-to it post this series if it turns out be an concern.
-
-> 
-> Happy Holidays!
-> Erhard
-
+Chris
