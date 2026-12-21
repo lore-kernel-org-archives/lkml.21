@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874111;
-	b=H9x3QO6fsMKygvU75CYCNYJO/enDaQZhAAo9GxmTG/qWqMIcc0p27fIcu3DvmrVZqUZ8
-	 zMfXZLCpGqcSzEBV+SEItRTgUMrJqw82QB8ROMcgUStvty4wmEY7B4MHJUcDEj6Nx35Gf
-	 orYAzYEkTizuNu5hHn3wtBeiyTK1ET/v9dL7R3IYggRuCeDLeh2EMMAJLAWuUB9Qo5Pno
-	 HcdSSd1isQzd+KJYstidc0dLdRLRObAhz1RdSyNklgSFgAgZfuhhJaRL27IdwtP66IWXi
-	 QURnldg9wMRNyk5UHJtYMqhoSVybZqAFEsLAQTyk70qop1Db7ImXAWkJHhvdzGACe5w==
+	t=1797874118;
+	b=f/eZIQeDsmLlKVXP+uREBNLaxZRkLzUq5s1ZR2joIhuMQ+R5BVYGz8ipKOe7QCJ/5Mc1
+	 CFbiEoZohTZ5RE9dr/rzDqqm0ENJsHt94OabFyXXLlTU4aCmqHtAYCRxL4hiGSCZRof55
+	 3vFrmfYijCOeWxmk1gGFR8Ckzl+nrI8xY24n9FL0Ls65rS9ioPtWEl5FDcx5cLLpYvaXK
+	 7CPPg0iFN9gTWDluVhIy/2qeIHF6rUrkxKuExRiTzClprYYcjQPbzRR54w270pIXnBDxn
+	 StXQBUUvIBycmdtSM40Jc7GvSKO2RRsd7gbywmrYRyb5GLjAbx5n/bJDkh57hLhjiuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874118;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
-	b=iWjftu1E9OoDu2qafBMh1rY7yFfxOveNYvssm6gG4FZ5GNxnp6GJOxOR+Vi7w/sicygg
-	 g157Dyz+FeLUOXSk5jVuMoHTevXzzLrMfhCTGEbbD2KmWFABY2y0xZZGkZOYr6NKC9cVY
-	 9xmiIPsr8kL5hzFZ0gBms/+X4wy4Axb4Bd6Zk2epcbK+81xglA91r+3hBROsf+TYlSQTZ
-	 TblQJ6VPQRIaibXQDF7eUaklqgAOQjeWIPgkAlRKOd/TGLwzWmNxRcS8s+NrrzREd+Q6H
-	 V/0UNwTKjifXKGI/RvciPgx1RMdfaDkmaeJU+130pnKMAIn8ezUeE52WAxG5MWk7vCg==
+	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
+	b=mhY4iN7AeAweznJzlmHCm/sX4yUblSLViQMZ1wZqsnLHdf5ZlTjcU89S41RGyrsGS2uE
+	 vRG3EpRUJCSnwFlK5JSuvFsNmktLSFyzFSf1N2DMpxDxAdLN12ntfDNviUuVlPK52SjA7
+	 ud8v7ilcQsg3PFSuX573/E+gMgQzeuyLmBU8I1jZ9caAzE9rjbOPzsh/rAN2MaWuGVhMf
+	 iANIW9wJ7le5TFnryTFXwtzW5kfvGXGyS1Kr5TEjCQ3f5uT0OK+KaQyILMHWeR6vh8Uiu
+	 qFB6NL7HsOG8+S++RYmohg1+6XtJYWWebIvv5nfCs9Pa1vXaQVC0CiYl/zPsg6nwtrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9/gymU3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jILyRMR/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BC60A44FE;
-	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870ED60929D7;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9/gymU3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F171F000DC;
-	Mon, 21 Dec 2026 17:28:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jILyRMR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA231F000DC;
+	Mon, 21 Dec 2026 17:28:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874111;
-	bh=QS0QY0/RmkF8qTrDNnGBc7mcONvTeeK2Om0tykQlXwU=;
+	s=k20260515; t=1797874118;
+	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b9/gymU3A0MAS1EKolMbioKImX/7IElLM3l3eramyQWNUp6Wq7iXx8d6Ut36/KP+H
-	 nPfSYkDringQjAaHtr3YPYC5tF+Z/QLnU2FqZa2pY0R69F9kiQljq0HaqSeDLjcwK2
-	 fb8DNtQOw1zvW3xBgzeYuSZO9YkA/4QOG6x99O1BUruJPQWSV+iwjSRk9Vnd4V4lg6
-	 9OgOt0cHc+BUvha7wHOW/UAfR/CyIIo/Xop2Xs1u3PlENU7TJzlVlkyhkd0/HuEGdi
-	 aqJjr0c0R0Hc+8qNCUGgJO/9p/X02UYLwGAgVzcsNAL2rZQvSP4mJRqxpfVXyrEL9Z
-	 yxGjtMDFsXTkQ==
+	b=jILyRMR/ewE2raUJkpwWCZ7V2iSO7LHElxQo/c0DQn3OG+wg4iz0F7eImHztOwVvk
+	 flNkoAIRSKcndEE22UuCKvfuVs/B93L5x+JJHrWyQsrZkV6GccmteF4qo3yrp6ovdP
+	 EfSwfZn8JbJXxksmoNMsL1B9tvwb440WB4W5/C/1gFMMN2gIhcFDzjREMT2dkdNAD9
+	 g0DKrBV6LbIpPI5KmUnuJm4N1v/pnj4EI5yqbIV45TeFkv99JoBwp7/qCTAAPfcmf4
+	 kt31MobmO5wt5HqSUxKvvmswUp7T6T2aTQGP9dNpiCgDLRU8GtC7E229x3vIqDV2kP
+	 ek6laHhloXgFg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pauli Virtanen <pav@iki.fi>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-bluetooth@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: L2CAP: make concurrent l2cap_set_timer() refcounting safe
-Date: Mon, 21 Dec 2026 11:56:41 -0500
-Message-ID: <20261221171316.1184659-486-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: document wiphy mutex for radar/CAC events
+Date: Mon, 21 Dec 2026 11:56:45 -0500
+Message-ID: <20261221171316.1184659-490-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,263 +74,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pauli Virtanen <pav@iki.fi>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit aba67d585b993a5a2d6c93181bd2ec50a25cf4c7 ]
+[ Upstream commit d35dec0124b787a480d31f7afa41d5b81fc43b12 ]
 
-Since l2cap_set_timer() does not check return value of
-schedule_delayed_work(), two concurrent calls may result to l2cap_chan
-refcount leak.
+The DFS state of channels and the CAC state of the wdev is
+protected by the wiphy mutex, so the radar and CAC events
+must be reported by drivers with the wiphy mutex held. In
+mac80211 we do this, but some drivers don't yet:
+ - mwifiex/nxpwifi have an event handling worker,
+ - qtnfmac also does it from event processing, and
+ - mt7915 and mt7996 don't acquire a mutex for background
+   radar events.
 
-Change the refcounting by using mod_delayed_work() and checking its
-return value.
+Document the requirement.
 
-Code paths aside from l2cap_chan_busy() hold chan->lock, so this has
-little correctness impact.
-
-Signed-off-by: Pauli Virtanen <pav@iki.fi>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Link: https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2ac4613eb0cb0e6d17bedccf0cbd@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES for 7.3.y.** It fixes a real but narrow refcount
-leak in a path userspace can reach. The change is four lines, applies
-cleanly to v7.3.6 with no prerequisites, and the rest of its series is
-already here.
+Backport `d35dec0124b7` to the checked-out **Linux v7.3.6** tree. Its
+driver documentation omits a locking requirement that already matters
+here. `nl80211_start_radar_detection()` holds the wiphy mutex while
+checking channel DFS state and recording that CAC has started. The two
+event helpers access the same state without acquiring that mutex
+themselves. Both documentation hunks apply unchanged and pass kernel-doc
+validation. [CAC start path](/home/sasha/linux-
+cve/net/wireless/nl80211.c:12057) · [Event handlers](/home/sasha/linux-
+cve/net/wireless/mlme.c:1155)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** "Bluetooth: L2CAP:", verb "make … safe". It hardens
-  timer refcounting against concurrent callers.
-- **1.2 Tags.** Author SoB is Pauli Virtanen. Committer SoB is Luiz
-  Augusto von Dentz, the Bluetooth maintainer. There are no Reported-by,
-  Tested-by, Reviewed-by, Fixes, Link or Cc: stable tags.
-- **1.3 Body.** `l2cap_set_timer()` ignores the return value of
-  `schedule_delayed_work()`. Two concurrent calls can each take a
-  channel reference while only one work item ends up queued, so one
-  reference leaks. The author says every caller except
-  `l2cap_chan_busy()` holds `chan->lock`, so the impact is small. No
-  symptom, stack trace or version is mentioned.
-- **1.4 Hidden fix?** Yes. This is a refcount-leak fix written up as a
-  safety improvement.
-
-## Phase 2: Diff
-
-- **2.1 Scope.** One file, `include/net/bluetooth/l2cap.h`, +4/−5, only
-  in the inline `l2cap_set_timer()`. A single-function surgical change.
-- **2.2 Before and after.**
-  - Before: `if (!cancel_delayed_work(work)) hold(chan);
-    schedule_delayed_work(work, timeout);`. Cancel and schedule are two
-    separate steps.
-    - If two callers both see "not pending", both take a reference, but
-      the second `schedule_delayed_work()` returns false. That leaves 2
-      references for 1 queued work, which is a leak.
-    - The same happens if one caller's cancel succeeds (it keeps the old
-      reference) while the other's cancel fails (it takes a new one).
-  - After: take the reference first, then call `mod_delayed_work()`. If
-    it returns true, the work was already pending and already owned a
-    reference, so the new one is dropped. `mod_delayed_work()` grabs the
-    pending bit and requeues as one step (`work_grab_pending` with
-    interrupts disabled), so concurrent callers keep exactly one
-    reference per queued work.
-- **2.3 Bug class.** Reference counting: an extra `l2cap_chan_hold()`
-  with no matching put, so the channel is never freed.
-- **2.4 Fix quality.** Obviously correct. `l2cap_clear_timer()` already
-  uses the same "hold per queued instance" rule.
-  - The workqueue is unchanged: in this tree `schedule_delayed_work()`
-    already queues on `system_percpu_wq`.
-  - Disabled work behaves the same as before. Channel timers are never
-    disabled anyway; `disable_delayed_work_sync` is only used on the
-    conn timers, at l2cap_core.c:1886-1887.
-  - No new locking. Regression risk is very low.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** The hold/cancel/schedule logic comes from c2ec9c1bbd17,
-  371fd8356325, 17cd3f374be6 and 6f74b6f36fc0 (2011-2012, around v3.3).
-  The pattern has been in every tree since.
-- **3.2 Fixes tag.** None, so there is nothing to follow.
-- **3.3 Series.** This is patch 14/16 of "Bluetooth: L2CAP: fix and
-  annotate l2cap_conn::chan_l locking". Upstream it is aba67d585b993.
-  - Nine series members are already in v7.3.6: patches 01–04, 06, 07
-    (878dd63b2828), 08, 11 and 16.
-  - Patches 10 and 15 are absent, and 05/09/12/13 were not checked.
-    Patch 14 does not depend on any of them; it only touches the inline
-    helper.
-- **3.4 Author.** Regular Bluetooth contributor with many L2CAP locking
-  fixes in this cycle; the maintainer applied it.
-- **3.5 Dependencies.** `system_percpu_wq` exists in this tree
-  (workqueue.h:466). `git apply --check` succeeds cleanly on v7.3.6.
-
-## Phase 4: Mailing list
-
-- **4.1 Thread.** `b4 dig` finds https://patch.msgid.link/c7b6bea07c6617
-  1e17ead1faeec6a9b07d307e00.1788013041.git.pav@iki.fi. There is a
-  single revision (v1).
-  - The only replies are BlueZ CI (build, sparse and l2cap-tester pass;
-    checkpatch notes are on other patches), the patchwork applied
-    notice, and a maintainer note about conflicts in other patches.
-  - No NAKs and no comments on patch 14.
-- **4.2 Reviewers.** Sent to linux-bluetooth and applied by the
-  maintainer. No explicit Reviewed-by.
-- **4.3 Bug report.** None. The cover letter says the bugs were found by
-  adding context-analysis lock annotations.
-- **4.4 Series.** See 3.3. Patch 14 stands alone.
-- **4.5 Stable list.** A `lei` search for `l2cap_set_timer` finds only
-  this patch and a 2012 jiffies fix. No stable discussion.
-
-## Phase 5: Code semantics
-
-- **5.1 Function.** `l2cap_set_timer()`, reached through
-  `__set_chan_timer`, `__set_ack_timer`, `__set_retrans_timer` and
-  `__set_monitor_timer`. About 30 call sites in l2cap_core.c, plus
-  l2cap_sock.c:1605.
-- **5.2 Unlocked caller.** Verified: `l2cap_sock_recvmsg()` holds only
-  `lock_sock` and calls `l2cap_chan_busy(pi->chan, 0)` at
-  l2cap_sock.c:1347.
-  - That calls `l2cap_tx(LOCAL_BUSY_CLEAR)`. If `CONN_RNR_SENT` is set,
-    it calls `__set_monitor_timer()` without `chan->lock`
-    (l2cap_core.c:2917-2933 and 2985-2998).
-  - Mainline still has this unlocked call.
-- **5.3 Racing callers.** These hold `chan->lock` and can set the same
-  timers concurrently:
-  - `l2cap_monitor_timeout()` takes the lock and drives `MONITOR_TO`,
-    which calls `__set_monitor_timer`.
-  - Receive-path `RECV_FBIT` handling calls `__set_retrans_timer`.
-- **5.4 Reachability.** Requires an ERTM channel, the local-busy state
-  (socket receive buffer was full), a userspace `recvmsg()`, and
-  incoming frames or a timer expiring at the same moment. A local
-  process can trigger it; the timing window is narrow.
-- **5.5 Similar patterns.** `l2cap_clear_timer()` already conditions its
-  put on the `cancel_delayed_work()` return value. Only the set side was
-  unsafe.
-
-## Phase 6: This tree
-
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is present
-  at l2cap.h:844-856.
-- **6.2** Clean apply verified. Mainline's version is identical to the
-  patch, with no later changes.
-- **6.3** No other fix for this race is present, and mainline has no
-  follow-up fixing aba67d585b993.
-
-## Phase 7: Subsystem
-
-- **7.1** Bluetooth L2CAP is IMPORTANT: it is used widely on laptops,
-  phones and embedded devices. ERTM users include classic profiles such
-  as OBEX/GOEP over L2CAP; that profile list is from memory, not
-  verified.
-- **7.2** The subsystem is very active, with heavy locking-fix churn
-  this cycle, much of it already in 7.3.y.
-
-## Phase 8: Impact and risk
-
-- **8.1 Affected users.** Bluetooth users with ERTM channels.
-- **8.2 Trigger.** A race between userspace `recvmsg()` clearing local
-  busy and the locked receive or timer paths. It is rare, can be driven
-  by an unprivileged local socket user, and depends on timing.
-- **8.3 Failure mode.** An `l2cap_chan` reference leaks and the channel
-  is never released. That is a memory/resource leak per hit, not a
-  crash. Severity is LOW-MEDIUM.
-- **8.4 Risk vs. benefit.** Benefit is low-moderate: it closes a real
-  refcount leak on a userspace-reachable path. Risk is very low: a four-
-  line inline change using standard workqueue semantics. The balance
-  favours backporting.
-
-## Phase 9: Synthesis
-
-**For:**
-- A verified unlocked concurrent caller exists in this tree, so the
-  refcount bug is real.
-- The fix is tiny, obviously correct, maintainer-applied and CI-tested.
-- No dependencies, clean apply, and the code has been there since around
-  v3.3.
-- The rest of the series is already in 7.3.6.
-
-**Against:**
-- The author says it has "little correctness impact".
-- There is no report or reproducer.
-- The worst outcome is a leak, not a crash.
-
-**Unresolved:** how often this happens in practice is unknown.
-
-**Stable rules:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (CI l2cap-tester; in mainline
-since Sept 2026) |
-| 2. Fixes a real bug | PASS (verified unlocked caller) |
-| 3. Important issue | PASS, marginally (refcount leak) |
-| 4. Small and contained | PASS (+4/−5, one function) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (`git apply --check`) |
+| 1.1 Subject | `wifi: cfg80211:` is the subsystem prefix. The action is
+**document**. Drivers must hold the wiphy mutex when reporting radar
+detection or a channel availability check (CAC) event. |
+| 1.2 Tags | The complete trailers are `Link:` to the [original submissi
+on](https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2a
+c4613eb0cb0e6d17bedccf0cbd@changeid) and `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. |
+| 1.3 Body | Berg identifies asynchronous reporting paths in mwifiex,
+nxpwifi and qtnfmac, and background radar reporting in mt7915 and
+mt7996. The stated problem is unsynchronized access to channel DFS and
+wireless-device CAC state. The message gives no affected version, crash,
+reproducer or observed user symptom. |
+| 1.4 Hidden fix | The omission is a driver API documentation bug. The
+commit makes the caller’s obligation explicit. Existing drivers execute
+the same code after it is applied. |
 
-**Exception categories:** none.
+### Phase 2 — Diff
 
-**Decision:** the fix is small and safe, has no dependencies, and closes
-a real refcount leak in a path userspace can reach. It also keeps 7.3.y
-consistent with the rest of this series, which is already here.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `include/net/cfg80211.h`, with **2
+insertions and 1 deletion**. Both hunks edit kernel-doc. No function
+body or declaration changes. |
+| 2.2 Before and after | The radar comment described when to report
+detection. It now also specifies the required mutex. The CAC comment
+already instructed full-MAC drivers to report completion or abort. It
+now specifies the same mutex. [Radar entry](/home/sasha/linux-
+cve/include/net/cfg80211.h:9772) · [CAC entry](/home/sasha/linux-
+cve/include/net/cfg80211.h:9815) |
+| 2.3 Mechanism | This is a synchronization-contract correction. The
+event handlers write shared state directly. The patch tells callers
+which lock to hold across the call. |
+| 2.4 Quality | Both statements agree with the local CAC start path and
+with mac80211’s explicit lock assertions. The diff introduces no lock
+acquisition, lock-order change or runtime regression path. [CAC
+start](/home/sasha/linux-cve/net/wireless/nl80211.c:12083) · [mac80211
+radar worker](/home/sasha/linux-cve/net/mac80211/util.c:3728) |
 
-## Verification
+### Phase 3 — Git history
 
-- [Phase 1] Read the upstream commit aba67d585b993 via `git show`: tags
-  are the two SoBs only.
-- [Phase 2] Diff is +4/−5 in `l2cap_set_timer()`. Confirmed
-  `schedule_delayed_work()` uses `system_percpu_wq` in this tree
-  (workqueue.h:857).
-- [Phase 3] `git blame` puts the code in 2011-2012 (c2ec9c1bbd17,
-  17cd3f374be6, 371fd8356325, 6f74b6f36fc0).
-- [Phase 3] Subject search over v7.3..HEAD: nine of the eleven series
-  patches checked are present (07/16 is 878dd63b2828). Patches 10 and 15
-  are absent.
-- [Phase 3] `git apply --check` of the format-patch succeeds on v7.3.6.
-- [Phase 4] `b4 dig` and the saved thread: single v1, patch 14/16, no
-  reviewer comments or NAKs, CI passed (including l2cap-tester), applied
-  to bluetooth-next by Luiz.
-- [Phase 4] `lei` lore search for `l2cap_set_timer`: no stable requests
-  or related reports.
-- [Phase 5] Verified `l2cap_sock_recvmsg()` calls `l2cap_chan_busy(…,
-  0)` under `lock_sock` only. Verified `l2cap_tx` LOCAL_BUSY_CLEAR calls
-  `__set_monitor_timer()`. Verified `l2cap_monitor_timeout()` takes
-  `chan->lock`.
-- [Phase 5] Channel timers are never disabled; only the conn timers use
-  `disable_delayed_work_sync`.
-- [Phase 6] Mainline `l2cap_set_timer()` matches the patch, and there is
-  no follow-up fix.
-- UNVERIFIED: what else a leaked `l2cap_chan` keeps alive (for example
-  its membership in the global channel list).
-- UNVERIFIED: how often the race happens in practice; no reports were
-  found.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `04f39047af2a6` introduced radar/CAC reporting
+and the original comments in v3.9. `5b97f49d653d3` later moved the
+comments. The present-day mutex contract evolved afterward. In
+particular, `5435af6e6ac0` added the mac80211 radar worker’s wiphy
+assertion in v6.7. The precise first commit requiring this mutex for
+both helpers is unverified. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer exists. The history above
+comes from blame, the introducing diffs and release ancestry. |
+| 3.3 Related history | Upstream series patch 8, `18b54e7928b47`,
+changed DFS expiry and propagation locking. Patch 9, `666a90322677f`,
+acquired the mutex in an hwsim caller. The candidate is patch 10.
+Neither functional change is present in local `HEAD`. |
+| 3.4 Author | `MAINTAINERS` names Johannes Berg as maintainer for
+cfg80211/nl80211. The author-filtered history also shows his local
+regulatory and RTNL locking work, including `f4e72e3758072`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | The comment needs neither patch 8 nor patch 9. A
+v7.3.6 driver already needs to serialize with the wiphy-locked nl80211
+path. Patch 8 extends that protection to other DFS writers. Patch 9
+makes one caller comply. Neither establishes the caller’s obligation for
+the first time. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
+The documentation diff was identical in v1 and v2, both 9/18, and v3,
+10/19. In v2, Brian Norris identified an unlocked mwifiex caller and
+asked about a lockdep assertion. Berg described the race as longstanding
+and deliberately deferred the assertion. Norris supported documenting
+the contract first and raised a possible worker-teardown lock inversion
+if drivers simply added a mutex. [Norris’s
+review](https://lore.kernel.org/linux-
+wireless/asPiiI6-JpMd3vKr@google.com/) · [Berg’s
+reply](https://lore.kernel.org/linux-wireless/c5990e315e83eb6014d6ab02f9
+846a9d10a901f8.camel@sipsolutions.net/) · [Norris’s follow-
+up](https://lore.kernel.org/linux-wireless/asPuIvquaejUkaLE@google.com/)
+|
+| 4.2 Recipients | `b4 dig -w` identified `linux-
+wireless@vger.kernel.org` and Berg’s submission and Intel addresses.
+Norris’s feedback appears in the v2 discussion. The commit carries no
+formal review trailer. |
+| 4.3 Bug report | The linked message is a patch submission. Norris
+identified the mwifiex issue by inspection. The series cover letter
+mentions syzbot RTNL hangs in the broader wireless stack. It supplies no
+radar/CAC incident attributable to this documentation change. [Series
+cover letter](https://lore.kernel.org/linux-
+wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
+| 4.4 Series | The v3 cover reports that the series passed internal CI.
+The archived series distinguishes the functional DFS and hwsim changes
+from the documentation patch. [DFS locking patch](https://patch.msgid.li
+nk/20261006120655.e90b467f7739.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf
+@changeid) · [hwsim patch](https://patch.msgid.link/20261006120655.34c6c
+d54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid) |
+| 4.5 Stable discussion | Stable-archive searches for the documentation
+subject, the DFS locking subject and radar/wiphy-mutex subject terms
+returned no matches. The retrieved patch discussion contained no stable
+nomination or objection to backporting. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The documented functions are
+`__cfg80211_radar_event()` and `cfg80211_cac_event()`. The ordinary and
+background radar wrappers call the former with `offchan` set to `false`
+and `true`, respectively. [Wrappers](/home/sasha/linux-
+cve/include/net/cfg80211.h:9784) |
+| 5.2 Callers | **Radar:** mac80211 radar work and IBSS/mesh channel-
+switch handling, mwifiex and nxpwifi radar handling, nxpwifi debugfs,
+and qtnfmac event processing. **Background radar:** mt7915, mt7996 and
+hwsim. **CAC:** mac80211 timer, cancellation and AP/interface/link stop
+paths, mwifiex and nxpwifi CAC work and event handling, nxpwifi debugfs,
+and qtnfmac event processing. |
+| 5.3 Callees and state | Radar detection calls
+`cfg80211_set_dfs_state()` to mark radar channels unavailable, schedules
+DFS work and sends an nl80211 notification. CAC completion marks
+channels available. CAC start, finish and abort update per-link
+`cac_started` and channel CAC state. Neither event helper acquires the
+wiphy mutex. [Event implementations](/home/sasha/linux-
+cve/net/wireless/mlme.c:1155) · [Channel state
+writes](/home/sasha/linux-cve/net/wireless/chan.c:867) |
+| 5.4 Reachability | An administrator can initiate CAC through
+`NL80211_CMD_RADAR_DETECT`. The handler takes the wiphy mutex, checks
+DFS usability, calls the driver and records CAC state. The mwifiex start
+callback queues delayed work whose completion handler calls
+`cfg80211_cac_event()` without taking the mutex. This is a concrete
+driver path using the documented API. [nl80211
+handler](/home/sasha/linux-cve/net/wireless/nl80211.c:12057) · [mwifiex
+scheduling](/home/sasha/linux-
+cve/drivers/net/wireless/marvell/mwifiex/cfg80211.c:4238) · [mwifiex
+completion](/home/sasha/linux-
+cve/drivers/net/wireless/marvell/mwifiex/11h.c:111) |
+| 5.5 Similar patterns | The mac80211 radar worker and CAC completion
+worker explicitly assert the wiphy mutex. cfg80211’s internal background
+CAC event helper asserts it too. The qtnfmac event dispatcher instead
+takes RTNL around event parsing. [mac80211 CAC
+worker](/home/sasha/linux-cve/net/mac80211/mlme.c:3978) · [Background
+CAC helper](/home/sasha/linux-cve/net/wireless/mlme.c:1231) · [qtnfmac
+dispatcher](/home/sasha/linux-
+cve/drivers/net/wireless/quantenna/qtnfmac/event.c:779) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` reports `v7.3.6`, commit
+`1a0388846138e`. The Makefile agrees. Both APIs, the missing
+documentation, the wiphy-locked CAC start path and the unlocked mwifiex
+completion path exist in this checkout. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+upstream hunks with a −32-line offset. No edits were needed. A temporary
+patched copy rendered both mutex requirements with `scripts/kernel-doc
+-Werror`. |
+| 6.3 Other fixes | The local DFS expiry worker and regulatory
+propagation still update DFS state under RTNL. Holding the wiphy mutex
+in a driver therefore does not serialize **every** DFS writer in v7.3.6.
+It does serialize that driver with CAC start and other wiphy-locked
+users. The earlier local mwifiex fix `0d7c2194f17c` covers association
+and management-frame processing; the CAC worker still lacks the lock.
+[DFS expiry](/home/sasha/linux-cve/net/wireless/mlme.c:1073) ·
+[Regulatory propagation](/home/sasha/linux-cve/net/wireless/reg.c:4290)
+|
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Important.** cfg80211 provides the shared
+interface used by the wireless drivers above. This contract concerns DFS
+radar and CAC reporting on supported devices. |
+| 7.2 Activity | The latest 20 local `net/wireless` commits include
+regulatory, namespace and validation fixes. The radar/CAC APIs and the
+mwifiex completion path substantially predate this recent work. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | The direct beneficiaries are driver authors and
+maintainers working against the v7.3.6 cfg80211 API. The relevant
+runtime population uses DFS-capable wireless configurations. |
+| 8.2 Trigger | Drivers report radar detection or a CAC state
+transition. The traced nl80211 start command requires `CAP_NET_ADMIN` in
+the network namespace’s owning user namespace. Event frequency and a
+trigger available to an ordinary unprivileged user were not established.
+[Operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:20426) ·
+[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **Low for the documentation omission.** The unlocked
+shared-state access is concrete. No crash, deadlock, corruption,
+security impact or affected-user count was established for these calls.
+|
+| 8.4 Balance | **Modest benefit, negligible runtime risk.** The patch
+gives stable driver maintainers the correct precondition for two
+existing calls. Repairing the identified drivers requires separate
+changes and lock-order review. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** an existing local caller obligation, an actual
+unlocked driver path, maintainer confirmation, clean application and
+successful documentation validation. **Against:** the patch alone gives
+deployed drivers no runtime relief, and local DFS locking is incomplete.
+**Unresolved:** incident frequency, user-visible severity and the exact
+historical onset of the full locking contract. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Local code
+supports the wording, both entries passed kernel-doc, and upstream
+reported series CI. **2. Real bug — PASS** for the omitted driver
+precondition. **3. Important runtime issue fixed — FAIL.** This change
+repairs documentation. **4. Small and contained — PASS**, one header,
++2/−1. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
+both hunks checked. |
+| 9.3 Exception | **Documentation correction**, under the review
+criteria supplied. It conveys a synchronization requirement with a
+demonstrated local use case. |
+| 9.4 Decision basis | The caller requirement is accurate on v7.3.6
+independently of the rest of the RTNL series. Its value is giving driver
+maintainers that information at the API declaration. |
+
+### Verification
+
+- **Phase 1:** Located the upstream commit by a path-limited subject
+  search. Read the full commit object, message and trailers. Checked the
+  repository root and project-memory location; the matching project had
+  no memory directory.
+- **Phase 2:** Inspected both hunks, `--numstat`, the local
+  declarations, function bodies and whitespace check. Confirmed one
+  header changed and only comments differed.
+- **Phase 3:** Ran line-limited blame on the header, event
+  implementations, nl80211, mac80211 and mwifiex. Inspected the
+  introducing and neighboring commits, path-limited file and author
+  histories, `MAINTAINERS`, and release ancestry.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
+  modes. Compared patch IDs across all three submissions, read the v3
+  cover and all four patch-specific v2 replies, and queried the stable
+  archive. Direct web access failed; b4 and its lore client recovered
+  the messages. Stable searches returned the archive’s no-match
+  response.
+- **Phase 5:** With no semcode tool available, searched the local
+  callers and read the wrappers, event bodies, state setters, work
+  registration, driver callbacks, netlink operation and capability
+  check.
+- **Phase 6:** Verified the tag, Makefile version and tracked wireless
+  sources against `HEAD`. Checked relevant commit ancestry, inspected
+  equivalent local code, and dry-ran the upstream diff. Kernel-doc
+  rejected `/dev/stdin` as an input file, then passed on a temporary
+  patched header. Temporary sandbox inode exhaustion interrupted some
+  read-only commands; the checks completed on retry.
+- **Phases 7–9:** Read the subsystem ownership, Kconfig, recent
+  subsystem history and [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8). Assessed
+  severity against the code and review discussion. No hardware run,
+  crash reproduction or patch-specific runtime outcome was verified or
+  used to justify the decision.
 
 **YES**
 
- include/net/bluetooth/l2cap.h | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ include/net/cfg80211.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index 9dc7fc5b2a275..84d024900385d 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -853,12 +853,11 @@ static inline void l2cap_set_timer(struct l2cap_chan *chan,
- 	BT_DBG("chan %p state %s timeout %ld", chan,
- 	       state_to_string(chan->state), timeout);
- 
--	/* If delayed work cancelled do not hold(chan)
--	   since it is already done with previous set_timer */
--	if (!cancel_delayed_work(work))
--		l2cap_chan_hold(chan);
-+	l2cap_chan_hold(chan);
- 
--	schedule_delayed_work(work, timeout);
-+	/* put(chan) if timer was already queued so it already has a ref */
-+	if (mod_delayed_work(system_percpu_wq, work, timeout))
-+		l2cap_chan_put(chan);
- }
- 
- static inline bool l2cap_clear_timer(struct l2cap_chan *chan,
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index f72595af35ad2..9ce70fe4bc3cd 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -9778,6 +9778,7 @@ void cfg80211_cqm_beacon_loss_notify(struct net_device *dev, gfp_t gfp);
+  * @gfp: context flags
+  *
+  * This function is called when a radar is detected on the current chanenl.
++ * Must be called with the wiphy mutex held.
+  */
+ void __cfg80211_radar_event(struct wiphy *wiphy,
+ 			    struct cfg80211_chan_def *chandef,
+@@ -9823,7 +9824,7 @@ void cfg80211_sta_opmode_change_notify(struct net_device *dev, const u8 *mac,
+  *
+  * This function is called when a Channel availability check (CAC) is finished
+  * or aborted. This must be called to notify the completion of a CAC process,
+- * also by full-MAC drivers.
++ * also by full-MAC drivers. Must be called with the wiphy mutex held.
+  */
+ void cfg80211_cac_event(struct net_device *netdev,
+ 			const struct cfg80211_chan_def *chandef,
 -- 
 2.53.0
 
