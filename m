@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873706;
-	b=W8iWvrLyw8HaWQ3H5fInLGSUwpfmuuXHWpe9MgCCNI4xHHcJ4/pUbeJ+9dcCUVXQcCcC
-	 dPEXvBncTAs4TjtEo+ULwzvnEMtxzk7yPvKgcgpD/pYE1+VIdh5VzHdV7fkpDJhBUiALz
-	 7JagNpFUIKjbIr/eo+eGF1O9YTr6yni6tRwk3VK7UsgTWrd0A2PM3TX+NXiA0QjEHD0ww
-	 Lq5wjzci4L3N5ng1HB2z82VkgumDD7/q6pM3yQ7CbgrDOkm9aLnaM5Y3+HMT2IphM+jTm
-	 4xh9EU/1moG+nZjIN8wXEtp6f1+25ehMObLnKEHqImWWQx4FfsVOYIlfruaRbu6VJQw==
+	t=1797873711;
+	b=4x0Zv6DN/T6LOryTLDx+iNRBWPyB4XNYiPG+2l54D0I3ivGDjsyLN/1FHYGPUxT1Rehz
+	 w5e5nmPnwDJetfcP/4nzj/pwxGh78LbpnwjMsHNfs9ZyaIeofX362ZPMM5AG/TpXAIdN/
+	 UAJ0AXYdu6eDJbg+Vql7ZSXRjNSseVv60v7XJ9hro79D76gbGiSso3XZXMfQUdcYco8Wl
+	 ZkqMuwc8HzZDTkFpWGk/bDZT0bkrrY5++BpLqN86amRamN2HqWJiTP/gpy187lLUySmFO
+	 nWrMdpobzCz/AErWR7z5RnVtMzbTf7NCxwAWIABWh9/5Pmh1iHIzdAGU2wgkhAsr3Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
-	b=uw7kUyhha6iTWZy3IvbUOa6LcRvB3YqAgtpy7MYq+RKxSesX5XlyFTdZAxyF1gDDuekh
-	 zR9Svw7Is5XreYsFVa8ixbZ5dcVpyjsLKPv/7bZSOwf1h7JuN52h6yNcytCUw1kDzIZ9y
-	 sKlxfpoyxUW/0NGt9HoHaOMpZXziZl3aISIeAj00C/u/xg4qYnxlRi/i34qYFwb3Q0oBt
-	 CGjXrhRNbOf8P9a9B8gAbi7Ui9GZ8bJAwEATLlmhtdKGUvMkHI0S5GC/OtKIGrevdAlpT
-	 gjUhvP7k2ynUFDp6rp5g0+A0du14rSj3LBbMbt1NTFJwEu46owp/ylH8D3uZWPsL1Rg==
+	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
+	b=F5RBdyH7fHMVpZ4lP8t0R+cU5tlVWi7jWmynGV6KhfZH561hkosGuQRwNXUo2BpHsZM1
+	 xa88Ek78sE3yBgdYp0ry1q6L7zL8riWZNMImtSMGu81Yaeje8nan4PlQiTPc7SPASAdfK
+	 VQNoSTOhL08KD42ku5LQtXUqaqjyQ7sgzeihU416COgGqEMmpu9Vt7Y6q4CrLlYq52f7N
+	 F0gf6GfsiOsgOybedw3G0gsBfc8K87ZEAqozoSBWDwl1VM1FdiTFxGhcUjFD42v/TioJd
+	 fKtNEK/Tvx4EN4DlRGPCgZ32/LYNz2yxdq19aaZTJjg1tKWAZ+tGqIYiGRlt9mDeRvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F054607EB04;
-	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE0A606F3AB;
+	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086F01F000DD;
-	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E231F000DB;
+	Mon, 21 Dec 2026 17:21:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873706;
-	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
+	s=k20260515; t=1797873711;
+	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a4CLQZWuffac361Ak5wzCu8hGavfZgc3b5uAt6znbHKah9iBON3RkMc7wNy54cczt
-	 40abpNWRYleUjrvW9R/0PT0ivaxwQu+AOdJOQ5/T6Tke5tecvALmfaSeg6o7FTPhB6
-	 N+BNteseazief+70ViiYBP4GwieT7sxzNKUoEjwnuNtoexcA8sM2f++c9ysba8IQKt
-	 gJYNoNhmSEH93pj4QBM6c6iJbqyWmFOhgZxtahPJNzDUnZfZG32NNqBrGRuobMmvIp
-	 EsfcT/eImrU9XQuyQq0xmgfEGYVSxHzxnTZQ8E3RIQuHGkQgQVhZc+KM/7HWVD8fHe
-	 i+gNn3IRD4zwQ==
+	b=SoKDYoiKqEkRXUtqA7VmmVMaTfkB94TXnzLMwgScbvCooWS6LeaQa6chPVs++LR3g
+	 A80Jzi2ic8U6OfJkNN0OLsJjFFetHchiIxTIArJCTkgFjcHZsd2bL8af6GVaN7I4qJ
+	 CaynFd2uDGgdYLXGbOdJzFUVtZP5je2HYAokBR+uCVrJ+8W0Nt1zYQaF7jOwql0EYm
+	 6OnCKhsz2cgCKbQlNqgxEyDXpxR/UKaSJUYZsrTViHpp2txlERZ68nwVrMwk6LHXJF
+	 1Ya35bGWN4THXLp2hZZ8ava8sXk96QiJhWUm0qWEiHUUQnsc/FlLWNedspfZSLvX3Z
+	 yDAW7Ic2QVvBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: fix potential requested_regd leak
-Date: Mon, 21 Dec 2026 11:53:11 -0500
-Message-ID: <20261221171316.1184659-276-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5616: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:53:14 -0500
+Message-ID: <20261221171316.1184659-279-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,209 +73,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit a4190accbf7e05496754004bb701fb3e7d04e57f ]
+[ Upstream commit b5c9df40ca561ac61df68834c667400640a24f75 ]
 
-If a custom regdomain is registered by a driver by
-calling regulatory_set_wiphy_regd() (the async one)
-before the wiphy is registered, and then registration
-fails or it's unregistered before the worker ran, we
-leak the regdomain. Free it on wiphy free.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-Link: https://patch.msgid.link/20261013151817.9c197c4779d4.I983cf65a625fbc99e13b0a2710167157c34b6cd9@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Move the devm_clk_get_optional() to rt5616_i2c_probe() so the clk
+reference is tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-11-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for v7.3.6. It's a one-line fix for a small memory
-leak that has existed since v4.0, it applies cleanly, and it carries
-essentially no regression risk. The benefit is low, though: the leak
-only happens on a failed registration or in a narrow teardown race.
+**Backport `b5c9df40ca56` to the checked-out v7.3.6 tree.** Each time an
+ASoC card binds while its RT5616 codec stays attached, the current
+driver acquires another managed clock handle. Card unbind leaves that
+handle on the I²C device’s resource list. The patch moves acquisition to
+the callback that owns the resource, applies without modification, and
+passed a driver-object build and a targeted callback test. RT5616
+hardware testing remains unverified.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `wifi: cfg80211:`, verb "fix". It frees a pending
-  driver regdomain request that would otherwise leak.
-- **1.2 Tags:** one Link: (patch.msgid.link) and the author's Signed-
-  off-by (Johannes Berg, the wireless maintainer). There is no Reported-
-  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body:** a driver calls the async `regulatory_set_wiphy_regd()`
-  before the wiphy is registered. If registration then fails, or the
-  wiphy is unregistered before the regulatory worker runs, the copied
-  regdomain stays in `rdev->requested_regd` and leaks. The symptom is a
-  memory leak; no version is mentioned.
-- **1.4 Hidden fix?** No. It is an explicit leak fix.
+- **1.1 Record:** Subsystem `ASoC: codecs: rt5616`. Action `Move`. The
+  stated intent is to acquire the optional master clock once per I²C
+  driver binding.
+- **1.2 Record:** The three trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link:` to the submission below, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers. [Original submission](https://patch.msgid.link/2026092306130
+  5.4041197-11-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes a clock reference retained across
+  card unbind because `component->dev` is the codec’s I²C device. The
+  message identifies repeated binding as the trigger and gives no
+  affected version, crash trace, or observed audio failure.
+- **1.4 Record:** The subject describes a code move, but the body
+  explicitly identifies a resource leak. The local allocation and
+  teardown paths confirm it.
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1** One file, `net/wireless/core.c`, +1/-0, in
-  `cfg80211_dev_free()`. A surgical change.
-- **2.2** Before, `cfg80211_dev_free()` freed `wiphy.regd` and `rdev`
-  but not `rdev->requested_regd`. After, it also does
-  `kfree(rdev->requested_regd)`.
-- **2.3** Bug category: a resource leak on the error and teardown path.
-  - `__regulatory_set_wiphy_regd()` (`reg.c:4087-4093`) stores a
-    `reg_copy_regd()` copy in `rdev->requested_regd`.
-  - Only `reg_process_self_managed_hint()` (`reg.c:3203-3206`) consumes
-    it. It runs for rdevs on `cfg80211_rdev_list` (reg_todo, or
-    `wiphy_regulatory_register()` at `reg.c:4151`).
-  - An rdev that is never registered, or was removed from the list
-    first, never has the pointer consumed.
-- **2.4 Quality:** obviously correct, and `kfree(NULL)` is safe.
-  - There is no double-free path. The pointer is only ever replaced (the
-    old value is freed) or set to NULL when consumed, both under
-    `reg_requests_lock`.
-  - There is no concurrency issue either. `wiphy_unregister()` does
-    `list_del_rcu()` plus `synchronize_rcu()` under RTNL (`core.c`
-    around 1376-1378). `reg_todo` walks the list under RTNL, so nothing
-    can reach the rdev when `cfg80211_dev_free()` runs.
+- **2.1 Record:** One file, `sound/soc/codecs/rt5616.c`, with five
+  insertions and five deletions across two probe callbacks. This is a
+  single-driver change.
+- **2.2 Record:** The first hunk removes the clock lookup and error
+  return from `rt5616_probe()`, which still stores the component
+  pointer. The second inserts the lookup and the same error check in
+  `rt5616_i2c_probe()`, after private data is installed and before
+  regmap setup or hardware access. [Component probe](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1221) · [I²C probe](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1336)
+- **2.3 Record:** This is a resource-lifetime bug. With a supplied
+  clock, each successful lookup allocates a clock consumer, takes a
+  clock-core reference, and registers a managed release. A later bind
+  overwrites `rt5616->mclk` while the earlier acquisition remains on the
+  device’s list. With the real managed-clock helper, even an absent
+  optional clock can leave a devres record containing `NULL`. [Clock
+  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
+  lookup and release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22)
+- **2.4 Record:** The lookup uses the same device and clock name. Its
+  meaningful behavior change is timing: a provider error, including
+  `-EPROBE_DEFER`, now exits I²C probe before component registration. An
+  absent optional clock still succeeds. Clock enable and disable remain
+  in the bias callback. [Optional-clock semantics](/home/sasha/linux-
+  cve/include/linux/clk.h:1251) · [Bias handling](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1178)
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** the producer code comes from b0d7aa59592b ("cfg80211:
-  allow wiphy specific regdomain management", Dec 2014, v4.0). The
-  consumer was reshaped in a05829a7222e (2021). The leak has existed
-  since v4.0.
-- **3.2** No Fixes: tag. b0d7aa59592b is the real origin and it is in
-  this tree.
-- **3.3** Recent `core.c` churn is unrelated (NAN, netns, RTNL
-  reduction). This is a standalone patch, not part of a series.
-- **3.4** The author is the cfg80211/mac80211 maintainer.
-- **3.5** No prerequisites. It only uses an existing field.
+- **3.1 Record:** `76d3204eaa93` introduced managed MCLK acquisition in
+  the codec probe, first released in v4.6. `01f8902fe451` carried it
+  into the component probe. Blame attributes the current optional-get
+  lines to `f76de61ad1eb`, first released in v6.9. That change preserved
+  the original lifetime mismatch. Both clock changes are ancestors of
+  local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target to follow. Blame, the
+  introducing diffs, and release ancestry establish provenance
+  independently.
+- **3.3 Record:** Recent local driver history includes `83a32d22b509`,
+  which propagates a resume cache-sync error, and `910714d4e79b`, which
+  changes I²C ID initializers. Neither changes clock ownership. The
+  submission belongs to a series of codec fixes.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `4c51a83a4fe8` on machine-driver MCLK management, and
+  upstream history includes the corresponding RT5640 fix `e68e66353b8e`.
+  `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown and
+  Liam Girdwood for ASoC. [Realtek maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:22991) · [ASoC maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate uses an existing private field, helper,
+  and I²C callback. The neighboring series patches modify other codecs.
+  The RT5616 change builds on this checkout independently.
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing lists
 
-- **4.1** `b4 dig -a` finds a single v1, "[PATCH wireless-next] …",
-  dated 2026-10-13. The saved mbox holds just the patch, with no
-  replies, NAKs or stable nominations.
-- **4.2** `b4 dig -w`: sent to linux-wireless only, by the maintainer,
-  and applied by himself.
-- **4.3** No bug report and no Reported-by.
-- **4.4** It went through wireless-next into net-next. The "Networking
-  for 7.4" pull lists it. `git describe --contains` gives
-  v7.4-rc1~136^2~117^2.
-- **4.5** A `lei` search for "requested_regd" finds only that pull and
-  the pr-tracker reply. There is no stable discussion.
+- **4.1 Record:** `b4 dig` matched v2 patch 10/21 by patch ID. It found
+  v1 on September 21 and v2 on September 23, 2026. The v1 RT5616 diff
+  has the same patch ID as the commit. The cover letter credits Cezary
+  Rojewski with requesting the subject-prefix change. Mark Brown
+  confirmed upstream application. I found no RT5616-specific objection,
+  stable nomination, or newer revision in the retrieved discussion. [v1
+  patch](https://patch.msgid.link/20260921104640.1941554-11-
+  chancel.liu@oss.nxp.com) · [v2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Brown,
+  Girdwood, Chiou, Rojewski, `linux-sound`, and `linux-kernel`. Rojewski
+  reviewed neighboring codec patches. I found no individual review tag
+  for RT5616. [Submission](https://patch.msgid.link/20260923061305.40411
+  97-11-chancel.liu@oss.nxp.com)
+- **4.3 Record:** The author explicitly says the series came from code
+  inspection after observing the pattern during repeated WM8962 card
+  binding. The author did not hardware-test the individual codecs. I
+  found no RT5616-specific user report, affected-user count, or measured
+  memory loss. [Testing account in cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The 21-patch series addresses resources retained
+  across card unbind in several codecs. RT5616 needs no shared
+  infrastructure or sibling fix. [Series](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.5 Record:** Stable-list searches produced no matching discussion
+  in the retrieved subjects. Direct archive access and narrower queries
+  returned HTTP errors, so a separate stable discussion remains
+  unverified. This carries no weight in the verdict.
 
-## Phase 5: Semantics
+### Phase 5 — Code semantics
 
-- **5.1** Modified function: `cfg80211_dev_free()`. It is called from
-  the wiphy device release path (`wiphy_free()` → `put_device()`).
-- **5.2 Producers of the leaked object:** async
-  `regulatory_set_wiphy_regd()` callers are ath11k, ath12k, iwlwifi
-  mvm/mld (chub MCC update notifications), mt7921/mt7925 and qtnfmac.
-  - qtnfmac calls it right after `wiphy_register()`, so a teardown
-    before reg_work runs hits the leak window.
-  - iwlwifi mld handles firmware notifications during op-mode start,
-    before `iwl_mld_register_hw()`, so the pre-registration window is
-    plausible there. I did not confirm that a chub notification actually
-    arrives then.
-- **5.3/5.4** The trigger is a driver probe failure after an async regd
-  set, or unregister racing the reg_work. It is not reachable on demand
-  by an unprivileged user.
-- **5.5** It mirrors the existing
-  `kfree(rcu_dereference_raw(rdev->wiphy.regd))` cleanup just above it.
+- **5.1 Record:** The two modified functions are `rt5616_probe()` and
+  `rt5616_i2c_probe()`. Both already exist locally.
+- **5.2 Record:** `snd_soc_bind_card()` probes link components through
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()`, which dispatches to `rt5616_probe()`. The
+  I²C core separately dispatches to `rt5616_i2c_probe()` through the I²C
+  driver’s `.probe`. [ASoC dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-core.c:1582) · [Component
+  callback](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [I²C
+  dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:592)
+- **5.3 Record:** RT5616 registers its component using `&i2c->dev`, and
+  `snd_soc_component_alloc()` stores that device in `component->dev`.
+  Card teardown clears `component->card`. RT5616 provides no component
+  `.remove` callback to put the clock. The I²C core releases the
+  client’s managed resources on driver removal or failed probe.
+  [Registration](/home/sasha/linux-cve/sound/soc/codecs/rt5616.c:1383) ·
+  [Device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
+  core.c:1425) · [I²C cleanup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:598)
+- **5.4 Record:** The RK3036 Kylin board describes a `simple-audio-card`
+  linked to an RT5616 with a named `mclk`. Its machine driver registers
+  the card on a separate platform device. Driver bind and unbind are
+  reachable through owner-writable sysfs attributes, so an
+  administrative machine-driver rebind can exercise the path while the
+  codec stays attached. [Board wiring](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [Machine
+  driver](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732) ·
+  [Bind permissions](/home/sasha/linux-cve/drivers/base/bus.c:251)
+- **5.5 Record:** Local `rt5640_probe()` has the same component-device
+  clock lookup. Its separate upstream fix confirms that the series
+  handled the two drivers independently. [RT5640
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2671)
 
-## Phase 6: This tree
+### Phase 6 — Local applicability
 
-- **6.1** `git describe` gives v7.3.6. The buggy code is present:
-  `requested_regd` at `core.h:62`, and `cfg80211_dev_free()` lacks the
-  free.
-- **6.2** `git apply --check` succeeds, hunk at offset -16. The context
-  is identical.
-- **6.3** The commit is not in this tree and there is no other fix for
-  this leak.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`; the Makefile independently reports 7.3.6. The affected
+  lookup is present at line 1226. [Local version](/home/sasha/linux-
+  cve/Makefile:2) · [Local lookup](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1226)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The second
+  hunk had an 11-line offset and required no edit. I applied the exact
+  diff to a temporary copy and built `sound/soc/codecs/rt5616.o` with
+  RT5616, ASoC, I²C, and the common clock framework enabled.
+- **6.3 Record:** Comparison with the candidate’s parent showed local
+  differences in resume handling and DAI format declarations. Neither
+  changes either probe’s clock handling. Path-limited history and the
+  current code show no equivalent repair.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-- **7.1** `net/wireless` (cfg80211) is IMPORTANT: it is used by every
-  Wi-Fi device.
-- **7.2** The subsystem is very active, but this code has been unchanged
-  since 2014.
+- **7.1 Record:** **PERIPHERAL** under the requested classification. The
+  patch changes only the Realtek RT5616 ASoC codec driver, behind
+  `CONFIG_SND_SOC_RT5616`, which depends on I²C.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1854)
+- **7.2 Record:** The local codec subsystem is active. Its last 20
+  commits include clock, power, and unbind fixes across several drivers.
+  The RT5616 acquisition itself is long-standing, as established by
+  blame and release ancestry.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1** Affects users of drivers with self-managed regulatory (Intel,
-  Qualcomm ath11k/12k, MediaTek mt792x, Quantenna).
-- **8.2** Triggers only on a registration failure or a teardown race. It
-  is uncommon and not attacker-controllable.
-- **8.3** The failure mode is a leak of one regdomain struct (tens to a
-  few hundred bytes) per occurrence. Severity is LOW.
-- **8.4** Benefit is low and risk is close to zero (one `kfree` on a
-  teardown path, ownership verified). Net positive.
+- **8.1 Record:** Affected users are owners of RT5616-equipped systems
+  whose sound card rebinds while the codec driver remains attached. The
+  Kylin and NanoPC T6 device trees both describe the relevant hardware
+  and clock. [Kylin](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [NanoPC
+  T6](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtsi:561)
+- **8.2 Record:** Each fresh component probe can add another
+  acquisition. Ordinary audio playback does not call that probe. The
+  verified manual trigger requires write access to the driver’s bind
+  controls. Deployment frequency and an unprivileged trigger remain
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Retained resources grow with
+  successive binds and are reclaimed at codec-driver detach. The code
+  establishes the leak; the available evidence establishes no crash,
+  data loss, or playback failure.
+- **8.4 Record:** **Moderate, targeted benefit and low regression
+  risk.** The fix stops cumulative retention using the same device,
+  clock name, and error handling. Earlier provider lookup is the
+  material change. A userspace harness exercised the patched probe
+  bodies with mocked hardware and provider calls. Present, absent,
+  deferred, and hard-error cases passed. The successful cases made one
+  lookup across three component probes and released the managed state at
+  simulated device teardown.
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-- **For:** a real leak since v4.0 in core cfg80211, fixed with a one-
-  line, obviously correct change by the subsystem maintainer. It is in
-  mainline v7.4-rc1 and applies cleanly here.
-- **Against:** low severity, a rare trigger, no reported user hit, and
-  the maintainer queued it for -next rather than the fixes tree.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: weak PASS (a memory leak on probe failure or teardown).
-  4. Small: PASS (+1).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none applies.
-- **Decision:** the fix cannot hurt anything and closes a real leak that
-  kmemleak would flag on probe failure. That passes the "keep real fixes
-  that are net positive" bar.
+- **9.1 Record:** Evidence for backporting includes a demonstrable
+  lifetime mismatch, real board wiring, a clean standalone application,
+  and passing build and callback checks. The limitations are the driver-
+  specific rebind trigger, earlier error timing, and lack of RT5616
+  hardware testing. Field frequency and measured impact remain unknown.
+- **9.2 Record:** The six requested checks give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-## Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Device ownership and release
+order verified. Patched driver compiled and callback tests passed.
+Hardware coverage remains unverified. |
+| Fixes a real bug | PASS | A card rebind acquires a new handle while
+the previous acquisition remains attached to the I²C device. |
+| Important issue | PASS | Repeatable cumulative kernel resource
+retention on supported hardware. |
+| Small and contained | PASS | Five lines moved within one driver. |
+| No new feature or API | PASS | Existing clock helper, field,
+callbacks, and clock name. |
+| Applies to this tree | PASS | Exact diff passed the applicability
+check and compiled against v7.3.6. |
 
-- [Phase 1] `git show a4190accbf7e0`: tags are a Link: and the author's
-  Signed-off-by only.
-- [Phase 2] Diff is one added `kfree(rdev->requested_regd)` in
-  `cfg80211_dev_free()`.
-- [Phase 2] Read `reg.c:3192-3228` (consumer) and `reg.c:4061-4095`
-  (producer). Grep confirms the field is written and freed only there.
-- [Phase 2] Read `wiphy_unregister()`: `list_del_rcu()` plus
-  `synchronize_rcu()` under RTNL, and no flush of reg_work. So the
-  "unregistered before worker ran" leak is real and the new `kfree`
-  cannot race.
-- [Phase 2] Read `wiphy_register()`: many early `return -EINVAL` paths
-  come before `wiphy_regulatory_register()`, which is the only
-  synchronous consumer on registration.
-- [Phase 3] `git blame` traces the producer to b0d7aa59592b (2014). `git
-  log -S requested_regd -- net/wireless/core.h` shows the same origin.
-- [Phase 3] `git log -- net/wireless/core.c`: no prerequisite found.
-- [Phase 4] `b4 dig -a`: single v1, to wireless-next. `b4 dig -m`: the
-  thread has no replies. `b4 dig -w`: linux-wireless only.
-- [Phase 4] `lei q` for requested_regd: only the "Networking for 7.4"
-  pull mentions it.
-- [Phase 4] `git describe --contains`: v7.4-rc1~136^2~117^2.
-- [Phase 5] `git grep regulatory_set_wiphy_regd`: 6 drivers. Read the
-  qtnfmac (async set right after `wiphy_register()`), ath11k (after
-  `ieee80211_register_hw`) and iwlwifi mld (op-mode start before
-  `register_hw`) call sites.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  applies cleanly at offset -16.
-- UNVERIFIED: whether any driver actually hits the pre-registration
-  async path in practice. I did not confirm that iwlwifi mld gets chub
-  MCC notifications during start. No user report exists.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified leak and low-risk, independently
+  applicable fix justify backporting to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked project-memory discovery; the matching project has no
+`memory/` directory. Read the upstream commit with `git show` and
+matched its subject, full message, and trailers to the submission. |
+| 2 | Inspected both diff hunks, blob IDs, diffstat, and whitespace
+check. Read the clock getter, managed cleanup, optional-clock semantics,
+and bias callback. |
+| 3 | Ran line-limited blame on both probes, inspected the three
+historical diffs, checked release and `HEAD` ancestry, and searched
+path-limited file and author histories. Cross-checked contributor roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved v2 thread,
+checked the v1 patch ID, and searched stable-list results. Direct web
+fetches failed, some lore requests returned 503, and an initial
+uninitialized `b4` library query was rerun successfully. The core
+submission, cover letter, and maintainer reply were recovered. |
+| 5 | Semcode was unavailable. Traced the callbacks and registration,
+allocation, teardown, and sysfs paths in local source. Checked the
+sibling codec and board descriptions. |
+| 6 | Checked `HEAD`, Makefile version, recent driver history,
+candidate-parent differences, and exact patch application. Built the
+patched object in a temporary tree and verified that it references
+`devm_clk_get_optional`. The checkout has no tracked changes. |
+| 7 | Checked driver Kconfig and Makefile selection, subsystem
+ownership, and the 20 most recent local codec changes. |
+| 8 | Checked board clock declarations, bind permissions, reference
+acquisition and release, and probe error handling. Ran all four
+callback-harness cases. No RT5616 device was available for a hardware
+run. |
+| 9 | Compared the verified scope, behavior, applicability, and test
+coverage with the checked-out stable rules. The decision does not depend
+on selection markers, an inferred crash, or a presumed user report. |
 
 **YES**
 
- net/wireless/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/rt5616.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index 625cb2c2a05a5..ecfcfa7e8697c 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -1445,6 +1445,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
- 	 * can just free it here.
- 	 */
- 	kfree(rcu_dereference_raw(rdev->wiphy.regd));
-+	kfree(rdev->requested_regd);
+diff --git a/sound/soc/codecs/rt5616.c b/sound/soc/codecs/rt5616.c
+index 73a3d1d008f41..6242deed25c6f 100644
+--- a/sound/soc/codecs/rt5616.c
++++ b/sound/soc/codecs/rt5616.c
+@@ -1222,11 +1222,6 @@ static int rt5616_probe(struct snd_soc_component *component)
+ {
+ 	struct rt5616_priv *rt5616 = snd_soc_component_get_drvdata(component);
  
- 	kfree(rdev);
- }
+-	/* Check if MCLK provided */
+-	rt5616->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5616->mclk))
+-		return PTR_ERR(rt5616->mclk);
+-
+ 	rt5616->component = component;
+ 
+ 	return 0;
+@@ -1346,6 +1341,11 @@ static int rt5616_i2c_probe(struct i2c_client *i2c)
+ 
+ 	i2c_set_clientdata(i2c, rt5616);
+ 
++	/* Check if MCLK provided */
++	rt5616->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5616->mclk))
++		return PTR_ERR(rt5616->mclk);
++
+ 	rt5616->regmap = devm_regmap_init_i2c(i2c, &rt5616_regmap);
+ 	if (IS_ERR(rt5616->regmap)) {
+ 		ret = PTR_ERR(rt5616->regmap);
 -- 
 2.53.0
 
