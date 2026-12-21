@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861888;
-	b=xE5RWRbU1zg40c1QaWCLCtecEIR33LKdgehDb47W8BjFADU0D2H7ooWAD6ofN4MwkMph
-	 baz2a0Zqb8s0L1lM492AlSuaV4Pziv5s5VfvvGF1mI1LANMUJByeHXEXt+CMF1HJ2yJ5X
-	 NvK2qMUpvQoJvEYlAGbQtQIybrmmg0oK6yQKeZ8/MqWNovQc6L+c46Hb9dI63XvBS5NwD
-	 nKzNX2wiI8K+zgkn3MvpKfBeYCxLE4JKE9uJQxfGI24zp1pZpQgTncPILc65miEIgFB+r
-	 JHnvMvnqwu/heWuTGfZHID5WGkYZkhryhbnmz3oudbTcEF1RRhBflCV4glXI5DYZ8IQ==
+	t=1797861893;
+	b=LKBcTvakyzRzF4mX43cZmEScJnZYgP1VH42/85Fix7nEQT1aU2snbrdkejMD+VJO4Oj6
+	 +m0E+Vr8tIQEx0RXyL3OrtoqumeJCnp0Aay6x8LwoRjOqzyHvpAVcBCfbQpaw+z6flh/5
+	 iVJUeBwbE49nJYp7VaSv5UKrBIsFTQ8avTa7Oh+opGhp8zGMJfbMS6b2n0oj80fU4xyDQ
+	 BkHHUh57j4Uf8N6sBL9S31Ob5yuFaxZ6QbKma+R8WWrsLYrxzd0JT7lvgAO2CUG/2qOEb
+	 p409NFZBRl9VTFAh3O9j6Wa4RpeiR7FjqYT16iCsKen3YxkNxCelJMjMqMYgSad5kMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861893;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GcvpuWZJkzqIAXojuYxLIDpXfNEQAI5TBa0uDu9PJqQ=;
-	b=ZpmXGT9h7PhKL5ebuj2V1G02spou2cmHVG7irAekIsYtiiHK8/MCWPYvQQaAFqulclA3
-	 lfd7UT2wVnQ86bUK4fPDRWO88Hbk4udW7bWnesJd6Ycuw5IgqMiwuMPoRlWBpkN+EB5hp
-	 fyYMNLtt4P3XWExbjXLa4KcfX2a+InonmuTGFzlvnVNkbD0kyHsm4Mz9Ckfy9BFWet9Td
-	 oeJkgnYxFnxdCHCtbEcC8S9dpkWmn4H0b5Vt17orYXnatX84KUPXzOgg1XGq9JGI7GOhB
-	 L0r6fD1S/cn/z+gt15bsAwFYfpKKKL06uL8xbHhnsCiVrQCN6mlj5y4D5DjG5BL2ezw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=p0ztX9f1/BlPOoLqqYQ9yhRIygYGkzu6QZe/ChJ8aQk=;
+	b=cstVu9Xm15rYAMYt1W8C2qM8QcD+bZGxFhc1u50zOOLl8SwQwTfpZ0aqi2OHT+xT0Ajs
+	 pGWx/hBlM/B5Pvu6Zm1W9laH7IIszOzLDbJC04bZHHsaRhopTNCs+DOCIm3JffIcPjzqg
+	 iHN443c5UYZOusQ1I6War64Qr4LEx1NjZFgWkGb8cOSSJK9EU1yLSmf1YKNoftYz8fTOE
+	 IOPuhhAzb+aGE/7KmLwxzB2Cu6EHOGsI7Qwwfq+2iMe/bXZJ/OFp2cQzgRh14ak7W6xKj
+	 WNPpd2CDfJ/daJSYOgMMPw0GCsiusoiEo2z2owQFy/2n/xb7KQ/3+FnPBwKerWI2+cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjIHgN3R;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EqvFV+oS;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF5C606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDF5C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16192606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16192606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjIHgN3R
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso9425955e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:04:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EqvFV+oS
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd84544573so31969565e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:04:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797861886; x=1798466686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GcvpuWZJkzqIAXojuYxLIDpXfNEQAI5TBa0uDu9PJqQ=;
-        b=fjIHgN3RybEwOHg+DmF0ae5+SKj2qggEtaQ2n9SlpWBGLs0DWMYf0oCbdQfKCo3wII
-         oHLcc0Pehs8lfn58yt0wX1IaEBa3m6StPEQuIoSzb0hRYPmH8e0etdrZnY4+QM0CyxTi
-         GX6aGEovJsXhwVya/fxLxpm6ZTVy9p7V9XI9VRedtx8hnpul1MvOsD+/b8b5JIhh5zfb
-         6SGBFEYpX3bg9pSc92RIIxF0yHxcbZnSArHGfuur4ts1f1tGXyOyHlvoO5FryOBWz+lz
-         7EDLLpaxYrvy9BobosyHTtTV7jHmMgqCCp0sEclcNjn7kNKNRadGDmmqVI+mA5Yl4GsF
-         lb+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861886; x=1798466686;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797861891; x=1798466691; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GcvpuWZJkzqIAXojuYxLIDpXfNEQAI5TBa0uDu9PJqQ=;
-        b=EMJz0GaWi60WkmVXSY4BUu9vjzCMIx/LYjvPDehhSJLYKxk9M6Q3xzl+jHkSNxKOTs
-         RDO2mWBkJXySSf0H8Ex0mAa+vBlJE5fCJseLw2u6rAS/sWYVRyhGzRP7VGKnjHtVecSW
-         QcMvsz/uAslrrsM7g3eFEv3+AKTKwCcu1vpsfjuByS9qGH/vQykwLFKyDxiuJ7EZZMHd
-         QVIxNViau74M1b9zmouw8Gsg5kTyxTYZoXmMq2jlSlApXBH4FmtzvOn/pt3zUaOXLYE+
-         MrRn2zu+64IB/uO4UjCek8WPqEaRSPpa/IZrUeOwIXsd9CgW8CLaQQQN3gKiGvk+uUYX
-         cpCg==
-X-Forwarded-Encrypted: i=1; AL+hErGa/0tkPuvM/zyxhmClrXPtBtm3cbtinpdhLqfqzsm8eBNpaCFq/O1pkgdn7TKgxpnqISx/RulbTOTLJhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXeloi04829/ksNeg62PazWcYAgfp/LSY9Q6EMbgjOpL/zfU4I
-	30qkmDUpFFAL+OKfzIYJwTc9KHCl6XsFWdL4kPcaf9HOpqF+E56jWnz74HfMdA==
-X-Gm-Gg: AZFdTZeCen+nEDYo90VyBOEk6v5RAr6EgdghrrpBw+763WDE2rXpCFWDOoRMqM0mXNA
-	plkowlC7AVFhQySgapzUlAve3EY0Pq9ThbkkLzEzLC0tu9RP5XiIvcNBRZ5haE8NGuCKLjXjDAF
-	cejHHevxWZr+MaswOCr//PCvyDDzhykO+R4HRHBzvLqDtxripuFoo3VLy1ibHrmjGL4aXkUmPID
-	myWNseMaPwtERkDhXVIP0xPpxPdjbk+YSC2aOSIrlDUXJAsnt89sGVArB4Ae+zNwdnPI3JNLqB6
-	BVbWm0nbr8UWTwGVxE6L0B+emg/2ZKFV5AWpTqPLTZDEW5MiQjSN3hU/JinQEXaidHtldggBWVy
-	mSCixncrVPCb/u128If3pgD5O96E80Flimm4N9YyGHVFqv5Zkko+8HUtcq4B3PCsYInDXQ7dDjN
-	jmF4Ph9pu/xJ3jZEip1MzQMu3qQbjjdWyHRfDvUpPmycUfVblUPHgale9ljtWpDObw/We51E+pw
-	VHll2RCX6Xl/6I2ejYPdDB3visn2Jqn8akaZrsytVBR55v2yp4UzBjaLoozgirxeYrJasnEc8Tg
-	rfJGhmk6uKVVU3ZGHkGSWzkhRD2CFcs43tvRGOdfJB4xe6+VVLDn2UMeamz+wIW4QoYWkxLLUbH
-	2KqhTyUw36g==
-X-Received: by 2002:a05:600c:4f45:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bdb257a0edmr122486975e9.33.1797861885994;
-        Mon, 21 Dec 2026 06:04:45 -0800 (PST)
+        bh=p0ztX9f1/BlPOoLqqYQ9yhRIygYGkzu6QZe/ChJ8aQk=;
+        b=EqvFV+oSGYxFl/81GnDyq7zl4SMuwVRsWR+X7QjfIQQxj/MPjGSpi2IJgPn95ZKj5q
+         LWrSvSZLBJkSvL28E78RuxV5fFo475BgmMj/+REyb3hl8/+UnBDq96v8FTTZL5zXPlcl
+         BuY7NOxorydGVoRLBd+mbNWwEroPlDOcZ7ty+ziDE+Zq5PhJfqGaBAT6gdjGKiJqvL9B
+         MnBXHDAJ5V24y5gPeOxfrYtohRaty1Q4//O5dfVLaTtkNcspk5A5AhDM+8vUywDte8b3
+         JKZQJZNEtB0gisIpytxNMbymTywaEJW+9cA3IqYwPbY21T9xIepbL0HLplKYGq5tIrQQ
+         Sqjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797861891; x=1798466691;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p0ztX9f1/BlPOoLqqYQ9yhRIygYGkzu6QZe/ChJ8aQk=;
+        b=W0VAdv575TF2cPZscHA2H5PhcWOh3uLFSW+cJloKUe/uqE7/jrIQuUVY+209B7gHew
+         noNYSzpg49JFy5JPsV4CWUMgjLRn7SuYiMJzi7i52hZeHtJ1EpI5eaVyCIrR/Q3z3yoc
+         NjQAyHerAkL01tvDTGRcS0NuMiy7967wasYIfw/xPR1y8PIJGdD2CBXtZJmLhGhWCLC2
+         QPt12L+9W2d9EvRUfBpr5ark1cWqbi8azs4s1VRAPLJWDLdWnucIhh389434BoHy/pf9
+         j9GTxg9ewIxj324EEyRgsXzJf4Qv7v7Ia0Qwe7WsbsJRmC21yOyJOeOCetXUgX7sb/1G
+         alvg==
+X-Forwarded-Encrypted: i=1; AL+hErEYXtIrcO911lFJuhfDu8KXyu0khjRiV3it/WqaWuHPN3BfRHTuPnXQRPyke6Ck2EE+YLJUE2BxmD68qus=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGue6D76uG7ZyjC9Es7mknKAKtYlMFV/aUS2Ky5I7samBpZxGhV
+	ka9aEExh3/9kctOaVBo/VCCOL5p2txTW2q+YEVmyQ8Gcv3A8CndIQ7DNuKH84Q==
+X-Gm-Gg: AZFdTZfvxmasyY93p2bg4yyMvUmPb+figBeULIRuFhVQW3JRIDk8Ronk4OSDr+Bpvxs
+	EFlFRHhVAEmTM1ukQ8UtX7b1nI6Je2tkXGYnCAA4Sd/HcCYJwrv2/IKpINoB7WglrYabc0j0l0i
+	U6PnTI322KsS8Av78LaOPZzY+5wfb/6nCaLDNQSzXZM2JXjCRG1PKHQNZTSR/kPby3Q7lVmKrBq
+	oXc6YyrABL3wRr8mcK+ZOY1Trktp3oQfneT8tPINPeGouiABkJOKm4eBWkjQEuKwX24ZVH544JH
+	1GNtMufNduJyGBFrwrPofYKDNT8peWXX5gnY3u04YdkqYKfdUFVfwmv/7I1KUwjJvJ5xGPGI6co
+	3TrBVjdw/DVLouWGSx0eXGHM+xGf/L8pm6HkfxE2xRMjEca+0wbIGyZAL04SMSH0IkbYuPTML9y
+	dPmsy3nkN0j4pEVfFwpg1ge8IDUu5yKyZAwisXqd3SZLteSZ9s9msqpe/XB29Fz6EBQ4qvaUbkz
+	/qiET/MXUCvUHCqfRnaJj+HlhYBr6Kf6ZR9eGczMDAEKJxhct5YZJEiz4m2Zzo755/SKs0ttP+U
+	Ju2Qcc8hJGkSxo6fMaA0XWFkR6+8UmlHturhwj1yKzUw0OS7+O1hVnHcQpVsK9v22T3vDMtvsvZ
+	A/4obINdj084=
+X-Received: by 2002:a05:600c:3ba8:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bdb253d6c3mr113510855e9.5.1797861891209;
+        Mon, 21 Dec 2026 06:04:51 -0800 (PST)
 Received: from michalis-linux (adsl-75.176.58.251.tellas.gr. [176.58.251.75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm217970035e9.6.2026.12.21.06.04.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm280968145e9.8.2026.12.21.06.04.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:04:45 -0800 (PST)
+        Mon, 21 Dec 2026 06:04:49 -0800 (PST)
 From: Michail Tatas <michail.tatas@gmail.com>
 To: Icenowy Zheng <icenowy@aosc.io>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -91,10 +92,12 @@ Cc: Michail Tatas <michail.tatas@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] drm/panel: feixin-k101-im2ba02: Convert to _multi
-Date: Mon, 21 Dec 2026 16:04:35 +0200
-Message-ID: <20261221140439.916486-1-michail.tatas@gmail.com>
+Subject: [PATCH 1/3] drm/panel: feixin-k101-im2ba02: Return init error
+Date: Mon, 21 Dec 2026 16:04:36 +0200
+Message-ID: <20261221140439.916486-2-michail.tatas@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221140439.916486-1-michail.tatas@gmail.com>
+References: <20261221140439.916486-1-michail.tatas@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,26 +109,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes an error path in panel-feixin-k101-im2ba02 and then
-converts the driver to the mipi_dsi_*_multi helpers.
+If sending the init sequence fails, prepare powers the panel off but
+returns the result of regulator_bulk_disable(), which is normally 0, so
+the failure is reported as success. Return the DSI error instead.
 
-Patch 1 makes prepare return the error when the init sequence fails.
-Patch 2 converts the DSI calls to the _multi variants.
-Patch 3 replaces the init command table with an init function.
+Fixes: fac47b1ebeda ("drm/panel: Add Feixin K101 IM2BA02 panel")
+Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
+---
+ drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The changes are compile tested only. I ran checkpatch.pl --strict,
-sparse, smatch, gcc W=1, clang W=1 and coccinelle.
-
-Michail Tatas (3):
-  drm/panel: feixin-k101-im2ba02: Return init error
-  drm/panel: feixin-k101-im2ba02: Use _multi variants
-  drm/panel: feixin-k101-im2ba02: Inline init sequence
-
- .../gpu/drm/panel/panel-feixin-k101-im2ba02.c | 521 +++++++++---------
- 1 file changed, 253 insertions(+), 268 deletions(-)
-
-
-base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
+diff --git a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
+index c58d8fe0c384..ff92cecf65ed 100644
+--- a/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
++++ b/drivers/gpu/drm/panel/panel-feixin-k101-im2ba02.c
+@@ -336,8 +336,9 @@ static int k101_im2ba02_prepare(struct drm_panel *panel)
+ powerdown:
+ 	gpiod_set_value(ctx->reset, 0);
+ 	msleep(50);
++	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
+ 
+-	return regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
++	return ret;
+ }
+ 
+ static int k101_im2ba02_enable(struct drm_panel *panel)
 -- 
 2.43.0
 
