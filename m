@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875139;
-	b=BO+dic3VFwXbNzzsgZm6RVEwPo+k16VjyV6o2oIqrSydNkAHkM8M9I+4Bn4yiFBtfzbp
-	 C/opW6rImcPbsWBglB/Dkbacz7eB309hcwoFKZjxlrU8VA46MhvitAb8qy5xo+wt9PKjT
-	 G83FDZIY0D7Lm9RcYhuR+a6wqxp9cuA++r0d/8TLHmj3NMdrEHPVih7sTnCGvLxW9Uk2k
-	 XIuLvMXXTV+q72Iwk0Fz4KBXblGmNspEUNOlERMlqxYjbiFG2BkQ4c3Ii+GhMCLwMd/EF
-	 B3Q1LJhlJE0Nw8gj1JuFQSoBz3YIGr0ZtTxSo5NBRSSepTtU5GpnkBesR1EBRD42WFA==
+	t=1797875144;
+	b=kNWBVcrAM67yEfuvfuEyJ6lf/gyE8ChWY5p3UVu2U+XSPFAhgMCQ91WsL0bJjVUTfORl
+	 8d5Uplw4vWfwinAIc9nMN2hISD+rJJmcUylmb5CryGQwCq2yWLT24UI2iAUs5LQNEZm5y
+	 yRoHVzCsDKOLwsAlxG3rZ0JYL/UoEIcZuo6njDdTDuGWbp6Ry/ocaVRxlL3gRKrCcydrC
+	 nAnqmkD/ajnBaY15XdL3XULF8YtZ/2TKl6aA5MjibFzbN8oYFbU643ls0IHtSaHl0XwTk
+	 mah+xW3AEWLWwTqZ8hqA8/XNuLDXOvQSZeaBySupat+cla910rOJT+YfIC5ZP0McGHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875144;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
-	b=TAs2tKWF39oEWKXzTcrgAuo7rTR4ZEpkqmIYmH1RkimCz8xnbmWsEJtJveukdsnz93Ny
-	 6TMHMOSmgPy1NAcQxZAf7ZPnJq4bZlQlrikA8BYNmstF/otYRTkPJH9fuZO0RvflilFoE
-	 DkEGi6KCzsRDI0ocfzhm65UakIavbc/xBWA+a0olaJgRF57aDXcAmzpIiiGepmUAK9viN
-	 G1HKxgVgzHIWoTBamQK3+gOHgoSFUrgjQHVv4LoSTjPAjIFf/4Nq7bCSW2dAzpEsivpDp
-	 qSDOwYXiAkYJckd/QjlqfTTwhaKNnDCas6MofHsjJpsuPUur/+UlpiZ70Op61PhtFFw==
+	bh=q/ke+Az2AKZ62JMxusK3x0VyGqZ9ZyopN2i4pdSwOAs=;
+	b=zGVroiBwnShthwAaYXLP3gAXbx5NYi9nqyrowcUrBGhPE+4pcxXcDT5cMvJW/GlnTiaF
+	 yDPrbS9mRY65NCHZ4/BLgOpmMYjqxnOkDShk1tL9T5ShzshJ5OxaQRHFceYRT7bIDgFii
+	 XdlJH+S5dFDMEv3bz0Dx5M75XVKiUxkR2VX8e1A2ICiCwhIMoPx1ddX0va37/x5SLD3jK
+	 HC8ruKfxTuYiBcR3B8UO1x5Ib3lexnVAwt0G8ztAtRNdhLhu8Az5RtM6xLvNo0cB2C5m5
+	 ppz/ULuivaDCIXehy4qB4x9TzgGqeQp9qTAiskepwOcyY8OnChjAzjMrhSbpL6YTgrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xl/qE7cJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92423608A0E4;
-	Mon, 21 Dec 2026 17:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C726D608A24D;
+	Mon, 21 Dec 2026 17:45:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FE1F000DB;
-	Mon, 21 Dec 2026 17:45:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xl/qE7cJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06781F000DA;
+	Mon, 21 Dec 2026 17:45:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875139;
-	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
+	s=k20260515; t=1797875144;
+	bh=q/ke+Az2AKZ62JMxusK3x0VyGqZ9ZyopN2i4pdSwOAs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJ0Nxdib2T04xcSIYa1RxmuPbOpq7V/4avC7E+sTXXAr4+1jyAF8edG59ViRZE8ox
-	 R/b55HFGL92XK7EJIlY6uRK1CMG1R2D6YUBHdIuytd/Qd0hu7TtXEBAReYQ0GYspNp
-	 O5+lKVsl9nW0Q82crrMjBaXPwb/7c2IkTavQ7s1p7gPn+kbIJ1ayUD/G60NLKU7rTB
-	 tGUo0mcwZM+2fWIUBf/+gl4ghP1oqIA1zOxs817uVzSg9K6jVB1yNDP2hor6T133wF
-	 7KEr5q84C1ZEwVeTIUwMtq+TQZrz0XV8za1mjpj4NduESEnkHrRzDBtmuZxLLa7uPF
-	 kVRACZUqk2SzA==
+	b=Xl/qE7cJb+TgW9xnosD1lR2odPOe2Mt/Ya8P0YamZdKKF06rvgSek8TC61VSJstah
+	 KdgW2lzEayaCnKQWDq8DEcNKtZR+MkpS/bPi+0i+C8/k3YX8M5CqzMIk1q+bYU6oe7
+	 YepZvzzV48bKS/CSx7HrtyQ1/IhII2U1cEWmSBkOvmG8HifKsQ6sI3+gPElWYXwGXN
+	 hbj5lft6t1v0f3DLDdxBfdymKG+4Y2ZZGVCzSFwBrJXo8AaZJ1FlxlqeXFk9Ng4uXw
+	 yPKJlYbSDlD3efMJD+/qxyJ0k5nZMiquSFyDw1wcdR/5KHx06TTrDyoH0FsEbS+oNa
+	 fV226GetrGGfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	naveen.n.rao@linux.ibm.com,
+	anil.s.keshavamurthy@intel.com,
 	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: 8852b: update default value for ANA SWR
-Date: Mon, 21 Dec 2026 12:06:18 -0500
-Message-ID: <20261221171316.1184659-1063-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] samples/kprobes: Use trace_printk() in probe handlers
+Date: Mon, 21 Dec 2026 12:06:21 -0500
+Message-ID: <20261221171316.1184659-1066-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,326 +71,491 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ping-Ke Shih <pkshih@realtek.com>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 0bd0557aefe635e5ffaeca86631362818aa86098 ]
+[ Upstream commit 07038c33e791e80c6422c26211fcb9c751439f34 ]
 
-The RTL8852BE randomly card drops on certain platforms. Adjust ANA_SWR
-behavior by compensation parameters to stabilize the switching regulator
-output to prevent unwanted drop.
+Probe handlers execute in atomic/non-preemptible contexts. Furthermore,
+unless hit via an unoptimized breakpoint on certain architectures,
+they do not run with in_nmi() set (e.g. jump-optimized kprobes,
+ftrace-based kprobes, or kretprobe return handlers). Calling printk()
+from probe handlers can directly attempt to acquire console and
+scheduler locks (via console_unlock()), risking a deadlock if the
+probed context or interrupted code already holds one of those locks.
 
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com
+Replace printk() (pr_info) in handler_pre(), handler_post(), and
+ret_handler() with trace_printk(), and update the comments to direct
+users to /sys/kernel/tracing/trace. Also update the stack backtrace
+comment in kprobe_example to reference trace_dump_stack(0).
+
+Also fix a minor format string typo ("p->addr," -> "p->addr =") in the
+S390 pre and post handlers while touching those lines.
+
+Additionally, update CONFIG_SAMPLE_KPROBES in samples/Kconfig to
+depend on EVENT_TRACING so that the tracing subsystem is enabled
+when building the samples.
+
+Link: https://lore.kernel.org/all/179360346488.115681.12990812332058260390.stgit@devnote2/
+
+Reported-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Closes: https://lore.kernel.org/all/d179086d-78d8-d0e3-e113-9072cffa55f4@loongson.cn/
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `0bd0557aefe6` to the checked-out **Linux
-v7.3.6** tree. The rtw89 maintainer reports intermittent loss of the
-RTL8852BE card on certain platforms. This tree contains the exact
-regulator-setting code the patch changes. The patch applies cleanly, and
-the patched driver object compiles. The main regression risk is that
-RTL8852BU shares the same power callbacks, while the report names only
-RTL8852BE. [Original submission](https://lore-kernel.gnuweeb.org/linux-
-wireless/20260909070004.35353-15-pkshih%40realtek.com/)
+**Backport `07038c33e791` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** With a legacy console registered, a sample probe
+handler can enter synchronous console printing while the probed context
+holds a lock that printing needs. The patch removes that deadlock path
+from all three handlers. It applies cleanly, and both patched x86-64
+sample objects compiled. Disassembly confirmed that each handler calls
+the tracing backend.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `wifi: rtw89: 8852b` identifies the chip driver. The
-  action is “update,” and the stated purpose is to prevent card drops by
-  changing the analog switching regulator’s default compensation.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>` and `Link:
-  https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com`.
-  There is no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, or stable `Cc` trailer.
-- **1.3 Record:** The author attributes random RTL8852BE card drops on
-  certain platforms to regulator behavior. The message identifies
-  neither a platform model nor a kernel version and gives no reproducer,
-  trace, or measurements. [Patch message](https://patch.msgid.link/20260
-  909070004.35353-15-pkshih@realtek.com)
-- **1.4 Record:** This is a hardware reliability fix beneath a neutral
-  subject. The author explicitly identifies an existing user-visible
-  failure and the hardware setting intended to correct it.
+- **1.1 Record:** Subsystem `samples/kprobes`. Action verb `Use`. The
+  stated intent is to send probe-handler diagnostics to the tracing ring
+  buffer.
+- **1.2 Record:** The four trailers are `Link:` to the patch submission,
+  `Reported-by: Tiezhu Yang <yangtiezhu@loongson.cn>`, `Closes:` to
+  Yang’s report, and `Signed-off-by: Masami Hiramatsu (Google)
+  <mhiramat@kernel.org>`. The commit has no `Fixes:`, `Tested-by:`,
+  `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailer. [Patch submissio
+  n](https://lore.kernel.org/all/179360346488.115681.1299081233205826039
+  0.stgit@devnote2/) · [Original report](https://lore.kernel.org/all/d17
+  9086d-78d8-d0e3-e113-9072cffa55f4@loongson.cn/)
+- **1.3 Record:** The stated failure is a possible kernel deadlock.
+  Disabling preemption in a handler does not by itself defer legacy
+  console printing. The commit gives no affected kernel version, crash
+  trace, or frequency estimate.
+- **1.4 Record:** This is an explicit locking fix despite the neutral
+  subject verb. The changed output destination is how the fix removes
+  synchronous console work from the handlers.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `reg.h` changes by `+1/−1` and `rtw8852b.c` by
-  `+1/−4`, totaling **2 insertions and 5 deletions**.
-  `rtw8852b_pwr_sps_ana()` is the only function modified.
-- **2.2 Record:** The header hunk replaces `RTL8852B_RFE_05_SPS_ANA`
-  (`0x4A82`) with `RTL8852B_DEFAULT_SPS_ANA` (`0x4F42`). The function
-  hunk removes the efuse RFE-type check. Previously, type 5 received
-  `0x4A82` and other types skipped this write. Afterward, every
-  invocation writes `0x4F42` to `R_AX_SPS_ANA_ON_CTRL2` at `0x0228`.
-  [Local register definition](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/reg.h:267) · [Local
-  helper](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:356)
-- **2.3 Record:** The mechanism is hardware regulator compensation. The
-  driver uses its existing 16-bit register accessor at the existing
-  point in the power sequence.
-- **2.4 Record:** The implementation matches the stated intent and
-  introduces no allocation, locking, ABI, or error-path changes. Source
-  inspection establishes the address, width, value, and scope of the
-  write. Electrical behavior across board variants requires hardware
-  evidence.
+| Step | Record |
+|---|---|
+| 2.1 | `samples/Kconfig` +1/−1, `kprobe_example.c` +35/−34,
+`kretprobe_example.c` +5/−5. Total +41/−40 across three files. The three
+modified functions are `handler_pre()`, `handler_post()`, and
+`ret_handler()`. |
+| 2.2 | Kconfig adds `EVENT_TRACING` to `SAMPLE_KPROBES`.
+`SAMPLE_KRETPROBES` inherits it. Both C files include
+`linux/trace_printk.h` and direct readers to
+`/sys/kernel/tracing/trace`. The pre- and post-handlers switch all eight
+architecture branches to `trace_printk()`. The return handler switches
+its result-and-duration message. The s390 labels and the commented
+stack-dump suggestion are corrected. |
+| 2.3 | The bug category is lock recursion or lock-order deadlock in a
+normal probe-hit path. The patch records the diagnostic through the
+tracing backend, removing the handler’s call into legacy console
+flushing. |
+| 2.4 | The fix preserves the register arguments, return value, and
+duration calculation. The observable changes are the tracefs output
+destination and the tracing requirement to build the samples.
+Registration and teardown still use ordinary kernel logging. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the helper, type-5 guard, register
-  definition, and old value to `3ef60f44830a`, first present in mainline
-  v6.10. Commit `2c1fc7c24cd4`, first present in v6.11, put the calls at
-  their current power-on and power-off sites to restore the setting
-  across suspend/resume. Both are ancestors of local `HEAD`. This dates
-  the code. The first release to exhibit card drops is unknown.
-- **3.2 Record:** The candidate has no `Fixes` target. The original
-  type-5 change documents different external components on that module.
-  This is a concrete reason to account for board variation when
-  assessing the new default.
-- **3.3 Record:** The two-file history includes `baef3d5d96d2`, another
-  type-5 adjustment. Its diff changes the **digital** regulator at
-  `0x0400`. The candidate changes the **analog** regulator at `0x0228`.
-  The candidate was submitted in a series and can be applied
-  independently.
-- **3.4 Record:** The local `MAINTAINERS` file names Ping-Ke Shih as the
-  rtw89 maintainer. He also authored the original analog setting and its
-  resume correction. His neighboring September 9 commits concern other
-  changes, including RTL8851B calibration and firmware scan information.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
-- **3.5 Record:** No missing prerequisite was identified. The register,
-  write accessor, helper, and both power callbacks exist locally.
-  Applying and compiling this patch alone confirmed source-level
-  independence.
+- **3.1 Record:** Commit `804defea1c02` introduced the buildable modules
+  under `samples/kprobes` with `printk()` in the handlers. They are
+  present in v2.6.25. Blame attributes most current pre/post format
+  lines to `db1ea668843e`, the LoongArch lines to `a6484baa3b02`, and
+  the return-format line to `57c24b214043`. The underlying logging
+  pattern predates those edits.
+- **3.2 Record:** There is no `Fixes:` target. Ancestry checks confirmed
+  that all four commits identified above are in the local target.
+- **3.3 Record:** Recent sample history includes module descriptions, a
+  typo fix, LoongArch support, and a registration-error fix. None
+  replaced handler logging. The candidate is patch 1 of 3.
+- **3.4 Record:** `MAINTAINERS` lists Hiramatsu as a kprobes and tracing
+  maintainer. His local history includes kprobe optimizer, blacklist,
+  and registration fixes. His two companion commits address the fprobe
+  sample and documentation.
+- **3.5 Record:** The trace header, GPL-exported backend, and Kconfig
+  symbol exist in v7.3.6. Neither companion patch supplies a
+  prerequisite.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1, patch
-  14/15**. `b4 dig -a` found only v1. The archived thread has zero
-  direct replies to patch 14. The series-level maintainer reply records
-  application to `rtw-next` and gives no hardware test result,
-  objection, or stable nomination. [Original posting](https://patch.msgi
-  d.link/20260909070004.35353-15-pkshih@realtek.com) ·
-  [Thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
-- **4.2 Record:** The maintainer sent the patch to `linux-
-  wireless@vger.kernel.org`, copying `dian_syuan0116@realtek.com`,
-  `echuang@realtek.com`, `phhuang@realtek.com`, and
-  `kevin_yang@realtek.com`. The thread provides no independent review or
-  test endorsement for patch 14.
-- **4.3 Record:** The `Link` points to the submission itself. The author
-  reports the card loss directly. I found no separate report
-  establishing affected models, user count, recovery procedure, or
-  frequency.
-- **4.4 Record:** The cover letter groups firmware and hardware updates
-  with unrelated MLO and Coverity changes. Patch 13 concerns RTL8851B
-  calibration and patch 15 concerns a PHY report register. Neither
-  supplies anything needed to apply or compile patch 14. [Series
-  thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
-- **4.5 Record:** Stable-list mirror searches for the exact subject and
-  for `8852be` with `switching regulator` returned no matches. The same
-  exact-subject search on the wireless list found the posting. I found
-  no stable-specific nomination, objection, or technical reason to omit
-  the fix.
+- **4.1 Record:** `b4 dig` matched the committed patch by patch ID. It
+  found one revision, v1, posted November 2, 2026. Steven Rostedt
+  questioned whether modern `printk()` still posed a risk. John Ogness
+  confirmed that the risk remains with a registered legacy console. Petr
+  Mladek raised a tracing-recursion concern and accepted that the series
+  addressed real problems. Rostedt explained the ring buffer’s recursion
+  protection. The retrieved thread contains no NAK or stable nomination
+  for this patch. [Ogness’s confirmation](https://lore.kernel.org/all/87
+  1p9251ve.fsf@jogness.linutronix.de/) · [Mladek’s
+  review](https://lore.kernel.org/all/aunBcxXXNhXDd-U5@pathway.suse.cz/)
+  · [Rostedt’s reply](https://lore.kernel.org/all/20261103090901.0b5957e
+  9@gandalf.local.home/)
+- **4.2 Record:** `b4 dig -w` confirmed the original distribution
+  included kprobes maintainers Naveen N. Rao and David S. Miller,
+  tracing maintainer Rostedt, reporter Yang, and the kernel, tracing,
+  and documentation lists. No formal review or test trailer resulted. [S
+  ubmission](https://lore.kernel.org/all/179360346488.115681.12990812332
+  058260390.stgit@devnote2/)
+- **4.3 Record:** Yang reported an actual x86-64 hang involving `memcpy`
+  on Linux 5.7. In the local tree, x86-64 `memcpy` is in
+  `.noinstr.text`, which kprobes blacklists. Hiramatsu also
+  distinguished the old report from his legacy-console analysis. The
+  report establishes one affected reporter for the historical hang. A
+  v7.3.6 occurrence of the candidate’s exact deadlock remains
+  unverified. [Original report](https://lore.kernel.org/all/d179086d-
+  78d8-d0e3-e113-9072cffa55f4@loongson.cn/) · [Hiramatsu’s cover letter]
+  (https://lore.kernel.org/all/179360345418.115681.193455787480210412.st
+  git@devnote2/)
+- **4.4 Record:** Patch 2 changes `samples/fprobe`. Patch 3 documents
+  safe logging in probe handlers. Patch 1 builds independently. [Series
+  overview](https://lore.kernel.org/all/179360345418.115681.193455787480
+  210412.stgit@devnote2/)
+- **4.5 Record:** Targeted stable-archive searches found no nomination
+  or objection specific to this change. The older report thread
+  discussed backporting protection for `memcpy`, a different change.
+  [Historical stable discussion](https://lore.kernel.org/all/20230114224
+  558.63bc010f06f67e2e534db9fe@kernel.org/)
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The affected function is `rtw8852b_pwr_sps_ana()`. The
-  other hunk changes its constant.
-- **5.2 Record:** It has two direct callers, `rtw8852b_pwr_on_func()`
-  and `rtw8852b_pwr_off_func()`. Both call it at the start of the chip
-  power sequence. The 8852B operations table registers both callbacks.
-  [Power-on call](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:390) · [Power-off
-  call](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:519) · [Operations
-  table](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:885)
-- **5.3 Record:** The helper’s sole callee is `rtw89_write16()`, which
-  dispatches through `rtwdev->io->write16`.
-  [Accessor](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:8120)
-- **5.4 Record:** RTL8852BE PCI probe calls `rtw89_chip_info_setup()` →
-  `rtw89_mac_pwr_on()` → `rtw89_mac_power_switch()` → chip power-on
-  callback. Normal mac80211 start also reaches it through
-  `rtw89_core_start()` → `rtw89_mac_preinit()`. Core stop reaches the
-  power-off path. The driver programs the regulator during ordinary
-  device operation. [PCI probe](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/pci.c:4817) · [Core
-  start](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:6658) · [MAC
-  dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac.c:1521)
-- **5.5 Record:** A driver-wide search found this helper as the sole
-  writer using the `R_AX_SPS_ANA_ON_CTRL2` symbol. The adjacent digital-
-  regulator helper has its own RFE-specific settings. The RTL8852BE and
-  RTL8852BU bindings both select `rtw8852b_chip_info`, so the patch
-  changes behavior on both buses. [PCI binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852be.c:73) · [USB
-  binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852bu.c:31)
+- **5.1 Record:** The affected callbacks are `handler_pre()`,
+  `handler_post()`, and `ret_handler()`.
+- **5.2 Record:** `kprobe_init()` registers the pre/post pair. The x86
+  ftrace backend can dispatch both with preemption disabled. The
+  sample’s post-handler rules out **jump** optimization. The x86 kernel-
+  mode INT3 path enters NMI context, where legacy printing is deferred.
+  For return probes, the rethook and kretprobe trampoline
+  implementations dispatch `rp->handler`. [x86 ftrace
+  dispatch](/home/sasha/linux-cve/arch/x86/kernel/kprobes/ftrace.c:16) ·
+  [Optimization check](/home/sasha/linux-cve/kernel/kprobes.c:764)
+- **5.3 Record:** In v7.3.6, ordinary `pr_info()` can reach
+  `vprintk_emit()`, `console_trylock_spinning()`, and `console_unlock()`
+  when direct legacy flushing is active. Releasing the console semaphore
+  can wake a waiter and enter scheduler locking. The patched constant-
+  format calls reach `__trace_bprintk()` and the tracing buffer.
+  [Console selection](/home/sasha/linux-
+  cve/kernel/printk/internal.h:194) · [Direct flush](/home/sasha/linux-
+  cve/kernel/printk/printk.c:2463) · [Tracing
+  backend](/home/sasha/linux-cve/kernel/trace/trace_printk.c:607)
+- **5.4 Record:** Both samples default to `kernel_clone`. Ordinary
+  process creation reaches that function after a privileged user loads
+  the module. This verifies handler reachability. A deadlock
+  additionally requires the relevant console mode and conflicting lock
+  context. [Process creation](/home/sasha/linux-cve/kernel/fork.c:2884)
+  · [Module-load permission check](/home/sasha/linux-
+  cve/kernel/module/main.c:3223)
+- **5.5 Record:** The sibling fprobe sample already offers
+  `trace_printk()` for callback output alongside `pr_info()`. Its
+  separate series patch converts that sample. [Local fprobe
+  example](/home/sasha/linux-cve/samples/fprobe/fprobe_example.c:58)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile independently gives `7.3.6`. The checked-
-  out helper still contains the type-5 guard and `0x4A82` write.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
-  local `rtw8852b.c` blob exactly matches the upstream preimage. The
-  header differs elsewhere, but its hunk applies without adjustment. I
-  applied the patch to temporary copies and compiled `rtw8852b.o`
-  against the checkout’s configured kernel headers.
-- **6.3 Record:** The local code and path-limited history show the
-  earlier resume and digital-regulator fixes. Neither implements the new
-  analog default. The two target files match `HEAD` after verification.
+- **6.1 Record:** Both local sample C files match the candidate’s parent
+  blobs exactly. All 17 source-level handler logging sites are present.
+  The checkout briefly moved during the investigation, so I repeated the
+  applicability check against an index pinned to `1a0388846138`. The
+  checkout returned to v7.3.6 before the final build.
+- **6.2 Record:** The complete upstream diff passed `git apply --check`
+  against that pinned index. The Kconfig divergence concerns an
+  unrelated Landlock sample. No backport edits are needed. Kbuild
+  compiled both patched x86-64 objects, and disassembly showed
+  `__trace_bprintk` in all three callbacks.
+- **6.3 Record:** The target still has the original `pr_info()` calls.
+  The existing `.noinstr.text` blacklist addresses the historical x86
+  `memcpy` case. It leaves the legacy-console path available at
+  permitted probe sites.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by scope. This is chip-specific code in
-  the Realtek rtw89 wireless driver. The relevant local configurations
-  are `CONFIG_RTW89_8852BE` and `CONFIG_RTW89_8852BU`.
-  [Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:91)
-- **7.2 Record:** The 20 most recent local rtw89 history entries include
-  active USB, firmware, coexistence, and power-management work. Line
-  blame separately establishes that the analog setting predates those
-  changes.
+- **7.1 Record:** **PERIPHERAL** for this patch’s exposure. It changes
+  two optional sample modules and their build dependency. The console
+  and scheduler are involved in the failure path.
+- **7.2 Record:** The most recent local change under `samples/kprobes`
+  was a June 2024 module-description update. Core kprobes continued
+  receiving fixes in 2026, including optimizer and blacklist changes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The reported beneficiaries are RTL8852BE users on
-  affected platforms. The implementation also reaches RTL8852BU and all
-  RFE types using those callbacks. A corresponding USB failure or
-  benefit is unverified.
-- **8.2 Record:** The register programming runs on the verified probe
-  and power paths. The author describes the **drop** as intermittent.
-  Its precise trigger and rate are unknown. I found no evidence of an
-  unprivileged action that reliably induces it.
-- **8.3 Record:** **HIGH for affected users.** Losing the wireless card
-  interrupts use of that adapter. The report establishes a device-
-  availability failure and gives no evidence of a kernel crash,
-  corruption, or security impact.
-- **8.4 Record:** **High benefit on affected machines, low integration
-  risk, and residual hardware risk.** Two small hunks implement the
-  maintainer’s correction through an existing register write. The
-  material uncertainty is how the new default behaves on previously
-  unprogrammed RFE types and on USB hardware.
+- **8.1 Record:** Exposure is configuration-specific. It requires sample
+  support and a loaded affected module. The workspace build
+  configuration has `CONFIG_SAMPLES` disabled, so I explicitly requested
+  both sample object targets for compile verification.
+- **8.2 Record:** A hang requires a probe hit in a context where legacy
+  printing can run directly and encounter a conflicting lock. An
+  unprivileged process can hit the default probe after an administrator
+  loads it. The frequency of the dangerous lock overlap is unknown.
+- **8.3 Record:** **CRITICAL if triggered.** The potential outcome is a
+  kernel deadlock. The maintainer discussion and local lock path
+  establish the hazard. No runtime hang on v7.3.6 was verified.
+- **8.4 Record:** Benefit is high for the exposed configurations.
+  Regression risk is low and concentrated in how sample users collect
+  output. Users relying on kernel-log capture must read tracefs, and
+  configurations without event tracing lose these sample build options.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The case for inclusion is the maintainer-reported loss
-  of a working adapter, the matching local power sequence, the narrow
-  change, and successful standalone application and compilation. The
-  case for caution is the broader hardware scope and lack of published
-  before-and-after hardware results.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly include hardware quirks among qualifying user-visible
-  fixes. [Stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** The evidence for backporting is the confirmed legacy-
+  console hazard, the matching local call path, clean applicability,
+  independent build, and verified callback call targets. The
+  counterweights are limited exposure, a diagnostic destination change,
+  and patch length. Runtime effectiveness on v7.3.6, trigger frequency,
+  and non-x86 builds remain unverified.
+- **9.2 Record:** The six requested stable checks are below. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **FAIL** on hardware-test evidence |
-The register operation matches the maintainer’s description and
-compiles. No available result verifies card-drop prevention on hardware.
-|
-| Fixes a real user-visible bug | **PASS** | The rtw89 maintainer
-reports intermittent RTL8852BE card loss. |
-| Important issue | **PASS** | The affected user loses use of the Wi-Fi
-adapter. |
-| Small and contained | **PASS** | Two insertions and five deletions
-across one constant and one chip-specific helper. |
-| No new feature or API | **PASS** | Only the regulator value and the
-condition for writing it change. |
-| Applies to this checkout | **PASS** | Both hunks apply cleanly and the
-patched driver object builds. |
+| Obviously correct and tested | PASS | Source inspection, x86-64
+compilation, and object-code checks verify removal of the console call
+from each handler. Testing was build-level. |
+| Fixes a real user-affecting bug | PASS | A registered legacy console
+permits synchronous printing from these callbacks. The review confirms
+the resulting lock hazard. |
+| Important issue | PASS | A conflicting lock can hang the kernel. |
+| Small and contained | FAIL on literal length | The three files contain
+81 changed lines and 159 hunk-body lines with standard context,
+exceeding the documented 100-line limit with context. Most of the diff
+repeats the same change across architecture branches. |
+| No new features or APIs | PASS | Uses an existing tracing API and an
+existing configuration symbol. |
+| Applies to the local tree | PASS | The full patch passed the pinned-
+index applicability check, and both patched sample objects compiled. |
 
-- **9.3 Record:** The qualifying category is a **hardware workaround**
-  for an existing supported device.
-- **9.4 Record:** The reported device loss warrants the localized power-
-  setting correction in v7.3.6. The recommendation rests on the
-  maintainer’s report, the verified local call paths, and the clean
-  backport. Hardware efficacy remains the qualification on that
-  recommendation.
+- **9.3 Record:** No device-ID, quirk, device-tree, build-fix, or
+  documentation-only exception applies.
+- **9.4 Record:** The deadlock risk warrants the backport on technical
+  merit. The repeated architecture-specific edits account for the
+  length, and the fix is confined to the sample modules.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject on named upstream refs with file-limited
-Git searches. `git show` verified the author, commit body, and complete
-trailers. The matching project directory had no memory index. |
-| 2 | `git show --numstat --patch` verified both hunks and line counts.
-Local source searches confirmed the register address, old constant,
-guard, and write width. |
-| 3 | Range-limited `git blame`, historical `git show`, and `git merge-
-base --is-ancestor` dated the old setting and both call sites. Path-
-limited file, function-name, and author histories plus `MAINTAINERS`
-established the related changes and authorship. A subsequent upstream
-search of the two files found no correction to the new constant. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact posting,
-v1, recipients, cover letter, and replies. Direct lore web requests
-returned HTTP 403. The downloaded b4 thread and public mirror supplied
-the messages. A local `lei` attempt failed on temporary storage, and a
-direct stable archive query returned 404. The mirror explicitly reported
-no search results and returned the known wireless posting as a positive
-control. |
-| 5 | Semcode was unavailable. `rg` and direct source reads traced the
-helper, callers, MAC dispatch, probe/start/stop paths, I/O accessor, and
-PCI/USB bindings. An initial lookup included a nonexistent `hci.h` path.
-The accessor was verified in `core.h`. |
-| 6 | `git describe`, `git rev-parse`, Makefile inspection, blob
-comparison, `git diff`, and `git apply --check` verified the target and
-applicability. Sandbox startup and the first isolated build attempt
-encountered exhausted `/tmp` inodes. The retry used workspace temporary
-storage and produced an x86-64 relocatable `rtw8852b.o`. The checkout’s
-`.config` disables rtw89, so this was an explicit object build. |
-| 7–8 | Read the rtw89 Kconfig, Makefile, bindings, and 20-entry
-subsystem history. Compared the actual shared-code scope with the
-narrower device named in the submission to assess benefit and regression
-risk. |
-| 9 | Checked the local stable rules against the verified diff, history,
-archive, and build result. **Unverified:** affected platform models and
-user count, first occurrence of the drops, exact trigger, electrical
-measurements, and runtime results across PCI/USB and RFE variants. |
+| 1 | Checked `git describe HEAD`, the Makefile version, and the commit
+object. A path-limited search of `origin/master` located `07038c33e791`.
+Read its complete message and trailers. The matching project directory
+had no memory index. |
+| 2 | Used `git show --numstat`, read all diff hunks and both complete
+sample files, and counted standard-context hunk lines. Confirmed
++41/−40, three callbacks, and 159 lines including context. |
+| 3 | Ran targeted blame, path-limited file and author histories,
+historical tag inspection, and `merge-base --is-ancestor` checks.
+Confirmed the origin of the sample logging, subsequent edits, and
+maintainer attribution. |
+| 4 | Ran `b4 dig` with its default, `-a`, `-w`, and `-m` forms. Read
+the 11-message series and the 10-message reporter thread. Direct web
+fetches failed, including HTTP 403 responses. `b4` recovered both
+threads. Stable-specific archive queries returned no relevant match. |
+| 5 | Semcode was unavailable. Used source search and function-body
+inspection to trace registration, dispatch, process creation, console
+flushing, semaphore wakeup, and trace recording. Checked the x86
+breakpoint and ftrace distinction and the sibling fprobe sample. |
+| 6 | Compared local and upstream-parent blobs, checked the reflog, and
+ran `git apply --cached --check` on the pinned target. Applied the patch
+to temporary copies, built both objects with v7.3.6 checked before and
+after, and inspected relocations with `objdump -dr`. The reviewed
+workspace files were clean afterward. |
+| 7 | Checked `MAINTAINERS` and the last 20 path-limited commits for the
+samples and kprobe core. |
+| 8 | Checked the sample Kconfig and Makefile, workspace configuration,
+module permission gate, `kernel_clone` callers, NMI deferral checks, and
+direct legacy-console branch. These establish conditional reachability
+and severity. |
+| 9 | Compared the evidence with the checked-out stable rules. No
+matching runnable v7.3.6 image was present in the checkout or `/boot`.
+Runtime behavior, incidence, and non-x86 builds remain unverified. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/reg.h      | 2 +-
- drivers/net/wireless/realtek/rtw89/rtw8852b.c | 5 +----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ samples/Kconfig                     |  2 +-
+ samples/kprobes/kprobe_example.c    | 69 +++++++++++++++--------------
+ samples/kprobes/kretprobe_example.c | 10 ++---
+ 3 files changed, 41 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/reg.h b/drivers/net/wireless/realtek/rtw89/reg.h
-index 53d0c8e92831d..43987b79cd5d3 100644
---- a/drivers/net/wireless/realtek/rtw89/reg.h
-+++ b/drivers/net/wireless/realtek/rtw89/reg.h
-@@ -265,7 +265,7 @@
- #define R_AX_SPSANA_ON_CTRL1 0x0224
+diff --git a/samples/Kconfig b/samples/Kconfig
+index 347eaceb158e2..cd140dc1981b1 100644
+--- a/samples/Kconfig
++++ b/samples/Kconfig
+@@ -71,7 +71,7 @@ config SAMPLE_KOBJECT
  
- #define R_AX_SPS_ANA_ON_CTRL2 0x0228
--#define RTL8852B_RFE_05_SPS_ANA 0x4A82
-+#define RTL8852B_DEFAULT_SPS_ANA 0x4F42
+ config SAMPLE_KPROBES
+ 	tristate "Build kprobes examples -- loadable modules only"
+-	depends on KPROBES && m
++	depends on KPROBES && EVENT_TRACING && m
+ 	help
+ 	  This build several kprobes example modules.
  
- #define R_AX_WLAN_XTAL_SI_CTRL 0x0270
- #define B_AX_WL_XTAL_SI_CMD_POLL BIT(31)
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b.c b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-index 356623341f65f..c3c53a6b81191 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-@@ -355,10 +355,7 @@ static const u8 rtw89_btc_8852b_bt_rssi_thres[BTC_BT_RSSI_THMAX] = {50, 40, 30,
+diff --git a/samples/kprobes/kprobe_example.c b/samples/kprobes/kprobe_example.c
+index 53ec6c8b8c40d..0f516a2b04be0 100644
+--- a/samples/kprobes/kprobe_example.c
++++ b/samples/kprobes/kprobe_example.c
+@@ -6,7 +6,7 @@
+  * For more information on theory of operation of kprobes, see
+  * Documentation/trace/kprobes.rst
+  *
+- * You will see the trace data in /var/log/messages and on the console
++ * You will see the trace data in /sys/kernel/tracing/trace
+  * whenever kernel_clone() is invoked to create a new process.
+  */
  
- static void rtw8852b_pwr_sps_ana(struct rtw89_dev *rtwdev)
+@@ -15,6 +15,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/kprobes.h>
++#include <linux/trace_printk.h>
+ 
+ static char symbol[KSYM_NAME_LEN] = "kernel_clone";
+ module_param_string(symbol, symbol, KSYM_NAME_LEN, 0644);
+@@ -28,39 +29,39 @@ static struct kprobe kp = {
+ static int __kprobes handler_pre(struct kprobe *p, struct pt_regs *regs)
  {
--	struct rtw89_efuse *efuse = &rtwdev->efuse;
--
--	if (efuse->rfe_type == 0x5)
--		rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_RFE_05_SPS_ANA);
-+	rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_DEFAULT_SPS_ANA);
+ #ifdef CONFIG_X86
+-	pr_info("<%s> p->addr = 0x%p, ip = %lx, flags = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->ip, regs->flags);
++	trace_printk("<%s> p->addr = 0x%p, ip = %lx, flags = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->ip, regs->flags);
+ #endif
+ #ifdef CONFIG_PPC
+-	pr_info("<%s> p->addr = 0x%p, nip = 0x%lx, msr = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->nip, regs->msr);
++	trace_printk("<%s> p->addr = 0x%p, nip = 0x%lx, msr = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->nip, regs->msr);
+ #endif
+ #ifdef CONFIG_MIPS
+-	pr_info("<%s> p->addr = 0x%p, epc = 0x%lx, status = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->cp0_epc, regs->cp0_status);
++	trace_printk("<%s> p->addr = 0x%p, epc = 0x%lx, status = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->cp0_epc, regs->cp0_status);
+ #endif
+ #ifdef CONFIG_ARM64
+-	pr_info("<%s> p->addr = 0x%p, pc = 0x%lx, pstate = 0x%lx\n",
+-		p->symbol_name, p->addr, (long)regs->pc, (long)regs->pstate);
++	trace_printk("<%s> p->addr = 0x%p, pc = 0x%lx, pstate = 0x%lx\n",
++		     p->symbol_name, p->addr, (long)regs->pc, (long)regs->pstate);
+ #endif
+ #ifdef CONFIG_ARM
+-	pr_info("<%s> p->addr = 0x%p, pc = 0x%lx, cpsr = 0x%lx\n",
+-		p->symbol_name, p->addr, (long)regs->ARM_pc, (long)regs->ARM_cpsr);
++	trace_printk("<%s> p->addr = 0x%p, pc = 0x%lx, cpsr = 0x%lx\n",
++		     p->symbol_name, p->addr, (long)regs->ARM_pc, (long)regs->ARM_cpsr);
+ #endif
+ #ifdef CONFIG_RISCV
+-	pr_info("<%s> p->addr = 0x%p, pc = 0x%lx, status = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->epc, regs->status);
++	trace_printk("<%s> p->addr = 0x%p, pc = 0x%lx, status = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->epc, regs->status);
+ #endif
+ #ifdef CONFIG_S390
+-	pr_info("<%s> p->addr, 0x%p, ip = 0x%lx, flags = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->psw.addr, regs->flags);
++	trace_printk("<%s> p->addr = 0x%p, ip = 0x%lx, flags = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->psw.addr, regs->flags);
+ #endif
+ #ifdef CONFIG_LOONGARCH
+-	pr_info("<%s> p->addr = 0x%p, era = 0x%lx, estat = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->csr_era, regs->csr_estat);
++	trace_printk("<%s> p->addr = 0x%p, era = 0x%lx, estat = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->csr_era, regs->csr_estat);
+ #endif
+ 
+-	/* A dump_stack() here will give a stack backtrace */
++	/* A trace_dump_stack(0) here will give a stack backtrace */
+ 	return 0;
  }
  
- static void rtw8852b_pwr_sps_dig_off(struct rtw89_dev *rtwdev)
+@@ -69,36 +70,36 @@ static void __kprobes handler_post(struct kprobe *p, struct pt_regs *regs,
+ 				unsigned long flags)
+ {
+ #ifdef CONFIG_X86
+-	pr_info("<%s> p->addr = 0x%p, flags = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->flags);
++	trace_printk("<%s> p->addr = 0x%p, flags = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->flags);
+ #endif
+ #ifdef CONFIG_PPC
+-	pr_info("<%s> p->addr = 0x%p, msr = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->msr);
++	trace_printk("<%s> p->addr = 0x%p, msr = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->msr);
+ #endif
+ #ifdef CONFIG_MIPS
+-	pr_info("<%s> p->addr = 0x%p, status = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->cp0_status);
++	trace_printk("<%s> p->addr = 0x%p, status = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->cp0_status);
+ #endif
+ #ifdef CONFIG_ARM64
+-	pr_info("<%s> p->addr = 0x%p, pstate = 0x%lx\n",
+-		p->symbol_name, p->addr, (long)regs->pstate);
++	trace_printk("<%s> p->addr = 0x%p, pstate = 0x%lx\n",
++		     p->symbol_name, p->addr, (long)regs->pstate);
+ #endif
+ #ifdef CONFIG_ARM
+-	pr_info("<%s> p->addr = 0x%p, cpsr = 0x%lx\n",
+-		p->symbol_name, p->addr, (long)regs->ARM_cpsr);
++	trace_printk("<%s> p->addr = 0x%p, cpsr = 0x%lx\n",
++		     p->symbol_name, p->addr, (long)regs->ARM_cpsr);
+ #endif
+ #ifdef CONFIG_RISCV
+-	pr_info("<%s> p->addr = 0x%p, status = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->status);
++	trace_printk("<%s> p->addr = 0x%p, status = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->status);
+ #endif
+ #ifdef CONFIG_S390
+-	pr_info("<%s> p->addr, 0x%p, flags = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->flags);
++	trace_printk("<%s> p->addr = 0x%p, flags = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->flags);
+ #endif
+ #ifdef CONFIG_LOONGARCH
+-	pr_info("<%s> p->addr = 0x%p, estat = 0x%lx\n",
+-		p->symbol_name, p->addr, regs->csr_estat);
++	trace_printk("<%s> p->addr = 0x%p, estat = 0x%lx\n",
++		     p->symbol_name, p->addr, regs->csr_estat);
+ #endif
+ }
+ 
+diff --git a/samples/kprobes/kretprobe_example.c b/samples/kprobes/kretprobe_example.c
+index 65d6dcafd742e..9dd5cf9a7432b 100644
+--- a/samples/kprobes/kretprobe_example.c
++++ b/samples/kprobes/kretprobe_example.c
+@@ -14,9 +14,8 @@
+  * Documentation/trace/kprobes.rst
+  *
+  * Build and insert the kernel module as done in the kprobe example.
+- * You will see the trace data in /var/log/messages and on the console
+- * whenever the probed function returns. (Some messages may be suppressed
+- * if syslogd is configured to eliminate duplicate messages.)
++ * You will see the trace data in /sys/kernel/tracing/trace
++ * whenever the probed function returns.
+  */
+ 
+ #include <linux/kernel.h>
+@@ -24,6 +23,7 @@
+ #include <linux/kprobes.h>
+ #include <linux/ktime.h>
+ #include <linux/sched.h>
++#include <linux/trace_printk.h>
+ 
+ static char func_name[KSYM_NAME_LEN] = "kernel_clone";
+ module_param_string(func, func_name, KSYM_NAME_LEN, 0644);
+@@ -63,8 +63,8 @@ static int ret_handler(struct kretprobe_instance *ri, struct pt_regs *regs)
+ 
+ 	now = ktime_get();
+ 	delta = ktime_to_ns(ktime_sub(now, data->entry_stamp));
+-	pr_info("%s returned %lu and took %lld ns to execute\n",
+-			func_name, retval, (long long)delta);
++	trace_printk("%s returned %lu and took %lld ns to execute\n",
++		     func_name, retval, (long long)delta);
+ 	return 0;
+ }
+ NOKPROBE_SYMBOL(ret_handler);
 -- 
 2.53.0
 
