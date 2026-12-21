@@ -1,63 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828538;
-	b=ZYkvKn68MrENnGRhlvNAtrEmpRHWh3JLOiaP/khYzGOsooEDrwFSq2K0bty3XIDBDkb2
-	 iqa0S+qwQ+N2xw8DtgIi1OQuuUrgwb0E+7mL0xRkovHQI5nWjNUm6fWsZ9GDKkXzot6M0
-	 vcgS3gQiku4dDTyr4BXxp6cCzXSmYoJl4cnm7r+FwroQvzjH5qCIKgD8UXJpNAhHaaGEW
-	 c7woRUCTnsDwHY2YjOVm2rJhVer2Nv9WATbglFmMJPinMJls67vnXbYjpBLBI+gfawgD9
-	 RQuZzJWMN+rt5gHyU2HFa5JnxzgOSAOo/DqTPiyyCczKONse6TluWEMOIEpaBklmHIg==
+	t=1797828621;
+	b=jHShP4qdDcG+Bzp3PbMZZTf+2qcVwqY1D+Y3NtFTOuF07uDDS0cUdy1ZLzQW34BOfrdn
+	 jFT1w9W0n98gPzjTpliwnG2gE6BE0j6j8IbXax50G9WtriBiFJopTOpATuF0mjWt86TCo
+	 L1I7ibqDx+vLlaB5kH7I+xkkkv8tqSx6ZfWWerIMqgOYbGcxzaVEb5PTDxwFbonYe1c1H
+	 6xiLsMKsGa3XyrSHIfXgXlxs58cUl/G3KR9kIvVJxyHpBJRyfwEbb4owhcAF7YndfL7P8
+	 qV4aYFHp2wuL5W1CKk++CH8dChmbF0XrypDkJwpEbSFDUeiwG3hwkYJmpeCsogNAFiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828538;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tfsxMxhHXaavZPuYrz6x1ntIhG2nec84Ysx5l/xk0Dk=;
-	b=dO3Hqw/FlT9IXMBeubhccH5f2RoQuN6u3DzS4tsUtH4CG9T67405fQxXAclcPvf+1oqd
-	 XkM3vjZX4b9PmHBHR0YDanpFIDHjLBLUHS2X2H9mFbBLuFS8qSOlvy/tI7rrjZI/Do9u7
-	 uz3eJElranWvaVMOiwbMlPURQ1vNC6ZwM3Xut0j+mC//29xv3SziKFB2J4csEDoubkEdk
-	 6uwQ4i03EE/d97OCjLKAk+tQOPKP9NUBa4mzC2sp6PyzGWUpEG0lzFJvMAUlie70T49cq
-	 UY42Q2RPkTOrT0pL24ePtIEZaNk+zT2RGRqr6E5vit14l4gL4EU+VhfOKcp4bGKsxGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V8OZ8gcj3LhHhl3xe7IADPBFdGbcLNijzIxp3Pyo9GA=;
+	b=ifvdlmRie8R3Fdgmxdk3GMobNIIqrKhulgw0+6GHbE+evorA+2bLnDn5Ke2VmJp88ab7
+	 1YrLHv9cxIIGonMcHngJ0gc7LH6ZbKiclqnwZ+Qpf3zVMpxOywVy2Gqy/4d14MY6The7C
+	 QPVE2Vq4zm9oUOorXSIJEpmjCf7jXJp9dWB1fsrgPZ4QJPputL44xya2m2YTBqwENGJI4
+	 TrPfC2fnSsnFbwhj7kAYeFPrJxvRdnHuydMLJ84J0JKh7V99KXY9AjO1OdgYBZEIYb1Ad
+	 lZTyx9aNeCyTo9jkDumUoFnCj8u5rSPz79s6ZnuZJRC6KBwUYFS/GE3HNLW3Q+USoNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RBwG2+Um;
-	arc=none smtp.remote-ip=95.215.58.211
-Received: from mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwKhBvFz;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE183606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE183606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 470EE606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 470EE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RBwG2+Um
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3k6NoD5CR0ZmRZuK4u2ltr3CEZ93rrcrwmf9BodFpj8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797828535; v=1; x=1798433335;
- b=RBwG2+Um3iIg0dCZRYOKfgRK3wchH1EuoW0/isXaLtO2GS1yVaVRZu9T3IlRiKGBkWNXvMOX
- WxjzxWmv+2eQqux4P68k1BsWkjSlBpyZ+0QAxbajovqaW0nNuiRVOYG84+i4vWloM9pS1GIxZjI
- rVvLOSlnTXYgD9zCROvXJds0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ac7d483fb2c534cf;
-	Mon, 21 Dec 2026 04:48:54 +0000
-X-Mizu-Trace-ID: ac7d483fb2c534cf
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 04:48:46 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
-	siratul.islam@linux.dev, maxwell@maxwelld.cc
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v5 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-Message-ID: <f75ef280ee53306d084f19822934211c19e59518.1797825470.git.akhilesh.patil@linux.dev>
-References: <cover.1797825470.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwKhBvFz
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cd69954c755so2926580a12.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:50:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797828621; x=1798433421; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V8OZ8gcj3LhHhl3xe7IADPBFdGbcLNijzIxp3Pyo9GA=;
+        b=CwKhBvFz+38xQYqTkeLo/KGSA56xHn025N2h9JSFE1+ss1HZhcVczm3+v849G0oEyy
+         TnCAUA+bw2LjExvWwazmD3P67aygfCeWIysLzKNTm6c0adyvW+LnpRik3UWCaf4u/Tso
+         qQT5yXHMlkdNHrBmlhP98DZpe0D8FAyIGvKDiprfOsiXw4Ga2Bc+0aXdu82+cWOi2Mbt
+         VV51GtIG3VQcJf2MNKTXbDtbNA7BLQv7Y6AIb8q4F6uH4tBFm5YyjJMc0tmBQ6pBwydM
+         huLJ/uCVFhDZNytoE0LweLJJNa6lzJdwlDRHqtU7I1hUF+zLan2Bi7XdWi/Gsri7phTE
+         mFBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797828621; x=1798433421;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V8OZ8gcj3LhHhl3xe7IADPBFdGbcLNijzIxp3Pyo9GA=;
+        b=uF3s97e2wZKGzTkIS+YIlLhaJgtKWb5RuAIseIWz6viglYqBSUub6T4ZDASti0Chab
+         zoYUxOCJ1z4bV3cErSllIJEGX4qXCO9a6+4rVTrQNTOLYgg1orwHsi05gMV7h4M9m7am
+         mCGdesvYoTHAfEySe5+JrH70zJgcG1eWDHbAK/X7A00YzKxe2abheM92txsRaCus4Mt8
+         8YqWArrxXd2jcelQVI9IXmduHeYr2zEjoqlCSOWT7VWdDLYzIlPOVLNm4yvY7TrhiHQ8
+         D025JmA2ub6oRBNGsbSJUQ+TUUoubrg1K9eiSOwSHuejdjeajctCQLRT1LHVWUnYvANu
+         QK/g==
+X-Forwarded-Encrypted: i=1; AL+hErGRryDnzKSx0Zciw9Mpqa6/X/lNRYV6yIVTV2USnojGqgXwdzUSqAKpgy+Bz4fC9SEZOxXDL0/4K+y2La4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKv9or1wXzbbHp0snQaUZaAUGQyi82pe/puh8+uAEwa3hQoxkL
+	MNlSC4+cU23FPqP6km+iabGAMGVBw3MwGuJkKl0ApyKIJsUx6VSVss3h
+X-Gm-Gg: AZFdTZeD1kmQAPeCTRrexLUrAb2O8rEJSi4Moczabd1KG9wAi4kf8ulUSvJVSNnpsge
+	p1t68A/n0GvIX0MP/aMu4AaRhSYHLUsLDznVlPkNEUUFAbSfEL/rTqDn9mMM2Kd6ix71yaLVdCG
+	OJ6j001CWzJgqANijc5FNm91SWxC6GpKwZ09xt4nEsJuPFGBs4D4t2Ncg8fb87GVWVXfmpGZ7fS
+	/nahslnFy9t18BftMKgE5RfBSQ/9r/HnzUqWLp3msObDoRD9geyKRANwZHCd2C7es1p4nIyS2gq
+	hne9LkTS6ZaYyNuTzUMImuaGd6sFL1c0A6SwbkKQbTkRzkFDp7jnbGucuUZ5rv/6GL22xaXPENb
+	BzjLR01lvVKsJXVlFXgls5szaTkzjsaRSjZW21xErGV2Nsr63/4MUOgHTbcOxfnhjwwQ32ceS3g
+	LTMUTv2JRGXzJ9rWjUkwAgGRumoqvC8ZOxmiXwbt0DyRSrf1OuOVEia7M5QIhdvrR0trDk5lvYD
+	jQyAeQzkkn69UPxcupv937F8BKigSzQqFHxCcNq+RrYZ3pqIcEbevWtxoKUF4E+vC8nT6acQTKo
+	+A0M/PP+xbbwvLoLhgFarXljWseqMi095/bCbhx5FiYuTC3JPqteeXlDCbp+c44BTmPLgErw3HG
+	Uy0jEef8mPsvzBel6WFUGBqMcEx+5z22fmqM=
+X-Received: by 2002:a05:6a20:a10a:b0:42f:cdd0:a023 with SMTP id adf61e73a8af0-42fcdd0af1amr232474637.19.1797828620491;
+        Sun, 20 Dec 2026 20:50:20 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143adcsm4322261a12.14.2026.12.20.20.50.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 20:50:20 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: coda: Check the payload size in coda_jpeg_check_buffer()
+Date: Mon, 21 Dec 2026 13:50:06 +0900
+Message-Id: <20261221045006.47263-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,465 +97,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797825470.git.akhilesh.patil@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-Use serdev interface to communicate with sensor over UART.
-Implement read co2, get software revision, get instrument number
-commands.
+coda_jpeg_check_buffer() looks for the EOI marker by reading backwards
+from the end of the payload, up to 33 bytes from it, without checking
+how large the payload is.
 
-Tested on TI am62x sk board on UART5 with 1200 baud rate.
+The OUTPUT queue sets allow_zero_bytesused and coda_buf_prepare() does
+not check the payload, so userspace can queue a buffer with a payload
+of 0 to 32 bytes. If the buffer starts with an SOI marker, the search
+then reads up to 33 bytes before the start of the buffer. If those bytes
+happen to match the EOI marker, the payload is also set to a value
+derived from a negative length.
 
-Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+Reject payloads that are too short to hold both markers, and stop the
+search before it reaches the SOI marker.
+
+Fixes: edc16cb1159c ("[media] coda: drop JPEG buffers not framed by SOI and EOI markers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 ---
- MAINTAINERS                   |   1 +
- drivers/iio/chemical/Kconfig  |  10 +
- drivers/iio/chemical/Makefile |   3 +
- drivers/iio/chemical/acd10.c  | 385 ++++++++++++++++++++++++++++++++++
- 4 files changed, 399 insertions(+)
- create mode 100644 drivers/iio/chemical/acd10.c
+I do not have CODA hardware, so this is not tested on a device. The
+function is only reached from the BIT processor JPEG decoder, which as
+far as I can see is registered for CODA7541 only.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3c8018002a72..d4ee3df0a61f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3747,6 +3747,7 @@ AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
- M:	Akhilesh Patil <akhilesh.patil@linux.dev>
- S:	Maintained
- F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-+F:	drivers/iio/chemical/acd10.c
+What I did check:
+- A userspace model built from the unchanged function body with ASan
+  reports a read before the start of the buffer for payloads of 0, 2, 3
+  and 20 bytes, and none with this patch. Buffers that end with an EOI
+  marker, with or without trailing bytes, give the same result before
+  and after.
+- Compile-tested on arm64 with COMPILE_TEST and W=1.
+
+Found and fixed with the help of an LLM (Claude) while reading how media
+drivers use the OUTPUT buffers they get from userspace. I went through
+the code and the results myself before sending.
+
+ drivers/media/platform/chips-media/coda/coda-jpeg.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/chips-media/coda/coda-jpeg.c b/drivers/media/platform/chips-media/coda/coda-jpeg.c
+index 835225383aa1..9d97f8bcd43e 100644
+--- a/drivers/media/platform/chips-media/coda/coda-jpeg.c
++++ b/drivers/media/platform/chips-media/coda/coda-jpeg.c
+@@ -244,13 +244,17 @@ bool coda_jpeg_check_buffer(struct coda_ctx *ctx, struct vb2_buffer *vb)
+ 	u16 soi, eoi;
+ 	int len, i;
  
- AOSONG AGS02MA TVOC SENSOR DRIVER
- M:	Anshul Dalal <anshulusr@gmail.com>
-diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-index b22afa1f6d59..c6010210eb09 100644
---- a/drivers/iio/chemical/Kconfig
-+++ b/drivers/iio/chemical/Kconfig
-@@ -5,6 +5,16 @@
++	len = vb2_get_plane_payload(vb, 0);
++	/* The buffer must at least hold the SOI and EOI markers */
++	if (len < 4)
++		return false;
++
+ 	soi = be16_to_cpup((__be16 *)vaddr);
+ 	if (soi != SOI_MARKER)
+ 		return false;
  
- menu "Chemical Sensors"
- 
-+config ACD10
-+	tristate "Aosong ACD10 CO2 gas sensor driver"
-+	depends on SERIAL_DEV_BUS
-+	help
-+	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-+	  sensor driver.
-+
-+	  To compile this ACD10 driver as a loadable kernel module,
-+	  choose M here: the module will be called acd10
-+
- config AOSONG_AGS02MA
- 	tristate "Aosong AGS02MA TVOC sensor driver"
- 	depends on I2C
-diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-index 2287a00a6b75..2187f596728c 100644
---- a/drivers/iio/chemical/Makefile
-+++ b/drivers/iio/chemical/Makefile
-@@ -3,7 +3,10 @@
- # Makefile for IIO chemical sensors
- #
- 
-+CONTEXT_ANALYSIS_acd10.o := y
-+
- # When adding new entries keep the list in alphabetical order
-+obj-$(CONFIG_ACD10)	+= acd10.o
- obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
- obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
- obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
-diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-new file mode 100644
-index 000000000000..4670a66ebea0
---- /dev/null
-+++ b/drivers/iio/chemical/acd10.c
-@@ -0,0 +1,385 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Aosong ACD10 CO2 gas sensor driver
-+ *
-+ * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-+ *
-+ * Datasheet:
-+ * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-+ *
-+ * TODO additional features:
-+ *	1) single-point calibration feature.
-+ *	2) Sensor preheat wait feature.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/completion.h>
-+#include <linux/dev_printk.h>
-+#include <linux/errno.h>
-+#include <linux/jiffies.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/serdev.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+
-+#include <linux/iio/iio.h>
-+#include <linux/iio/sysfs.h>
-+
-+#define ACD10_SERIAL_BAUDRATE		1200
-+#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
-+#define ACD10_FRAME_START		0xFE
-+#define ACD10_FRAME_FIXED_CODE		0xA6
-+#define ACD10_FRAME_START_IDX		0U
-+#define ACD10_FRAME_FIXED_CODE_IDX	1U
-+#define ACD10_FRAME_DATA_LEN_IDX	2U
-+#define ACD10_FRAME_CMD_CODE_IDX	3U
-+#define ACD10_FRAME_DATA_START_IDX	4U
-+#define ACD10_FRAME_DATA_LEN_MAX	11U
-+
-+struct acd10_state {
-+	struct serdev_device *serdev;
-+
-+	/* Lock to acquire during CMD/RESP sequence */
-+	struct mutex lock;
-+	struct completion buf_ready;
-+
-+	/* Single buffer to hold tx and rx data */
-+	u8 buf[16];
-+	u8 buf_idx;
-+	u8 rx_expected_len;
-+
-+	u8 inst_num[10] __nonstring;
-+};
-+
-+enum acd10_cmds {
-+	ACD10_CMD_READ_CO2 = 0,
-+	ACD10_CMD_CAL = 1,
-+	ACD10_CMD_READ_SWREV = 2,
-+	ACD10_CMD_READ_INS_NUM = 3,
-+};
-+
-+struct acd10_cmd_info {
-+	u8 cmd_code;
-+	u8 tx_frame_len;
-+	u8 tx_data_len;
-+	u8 rx_frame_len;
-+};
-+
-+static const struct acd10_cmd_info cmd_info[] = {
-+	[ACD10_CMD_READ_CO2] = {
-+		.cmd_code = 0x01,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		.rx_frame_len = 9,
-+	},
-+
-+	[ACD10_CMD_CAL] = {
-+		.cmd_code = 0x03,
-+		.tx_frame_len = 7,
-+		.tx_data_len = 2,
-+		.rx_frame_len = 5,
-+	},
-+
-+	[ACD10_CMD_READ_SWREV] = {
-+		.cmd_code = 0x1E,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		/*
-+		 * Note: datasheet says SW rev response is D1-D11 with D11 reserved.
-+		 * However, sensor actually sends only D1-D10 (10 bytes).
-+		 * Hence, rx_frame_len is 15 and not 16.
-+		 */
-+		.rx_frame_len = 15,
-+	},
-+
-+	[ACD10_CMD_READ_INS_NUM] = {
-+		.cmd_code = 0x1F,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		.rx_frame_len = 15,
-+	}
-+};
-+
-+static u8 acd10_get_checksum(u8 *buf, u8 len)
-+{
-+	u8 checksum = 0;
-+
-+	for (u8 i = ACD10_FRAME_FIXED_CODE_IDX; i < len - 1; i += 1)
-+		checksum += buf[i];
-+
-+	return checksum;
-+}
-+
-+/*
-+ * Do transfer based on command and fill acd10->buf with received data.
-+ * Caller of this function should use mutex acd10->lock.
-+ */
-+static int acd10_serdev_transfer(struct acd10_state *acd10, enum acd10_cmds cmd)
-+				 __must_hold(&acd10->lock)
-+{
-+	struct serdev_device *serdev = acd10->serdev;
-+	struct device *dev = &serdev->dev;
-+	int ret;
-+
-+	/* Prepare transmit buffer along with checksum and send over serial */
-+	acd10->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
-+	acd10->buf[ACD10_FRAME_FIXED_CODE_IDX] = ACD10_FRAME_FIXED_CODE;
-+	acd10->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
-+	acd10->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
-+	acd10->buf[cmd_info[cmd].tx_frame_len - 1] =
-+		acd10_get_checksum(acd10->buf, cmd_info[cmd].tx_frame_len);
-+	acd10->buf_idx = 0;
-+	acd10->rx_expected_len = cmd_info[cmd].rx_frame_len;
-+	reinit_completion(&acd10->buf_ready);
-+
-+	ret = serdev_device_write(serdev, acd10->buf, cmd_info[cmd].tx_frame_len,
-+				  ACD10_SERDEV_TIMEOUT);
-+	if (ret < 0)
-+		return ret;
-+	if (ret != cmd_info[cmd].tx_frame_len)
-+		return -EIO;
-+
-+	/* Wait till we receive expected number of bytes for sent cmd */
-+	ret = wait_for_completion_interruptible_timeout(&acd10->buf_ready,
-+							ACD10_SERDEV_TIMEOUT);
-+	if (ret < 0)
-+		return ret;
-+	if (!ret)
-+		return -ETIMEDOUT;
-+
-+	if (acd10->buf[ACD10_FRAME_START_IDX] != ACD10_FRAME_START ||
-+	    acd10->buf[ACD10_FRAME_FIXED_CODE_IDX] != ACD10_FRAME_FIXED_CODE) {
-+		dev_err(dev, "RX frame invalid\n");
-+		return -EIO;
-+	}
-+
-+	if (acd10->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
-+		return -EIO;
-+
-+	/* Validate command echo in the frame received from the sensor */
-+	if (acd10->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
-+		return -EIO;
-+
-+	if (acd10->buf[cmd_info[cmd].rx_frame_len - 1] !=
-+	    acd10_get_checksum(acd10->buf, cmd_info[cmd].rx_frame_len)) {
-+		dev_err(dev, "Checksum error\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int acd10_get_sw_rev(struct iio_dev *indio_dev)
-+{
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+	struct device *dev = &indio_dev->dev;
-+	int ret;
-+
-+	guard(mutex)(&acd10->lock);
-+
-+	ret = acd10_serdev_transfer(acd10, ACD10_CMD_READ_SWREV);
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(dev, "Software revision: %.10s\n", &acd10->buf[ACD10_FRAME_DATA_START_IDX]);
-+
-+	return 0;
-+}
-+
-+static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-+{
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+	struct device *dev = &indio_dev->dev;
-+	int ret;
-+
-+	guard(mutex)(&acd10->lock);
-+
-+	ret = acd10_serdev_transfer(acd10, ACD10_CMD_READ_INS_NUM);
-+	if (ret)
-+		return ret;
-+
-+	memcpy(acd10->inst_num, &acd10->buf[ACD10_FRAME_DATA_START_IDX],
-+	       sizeof(acd10->inst_num));
-+
-+	dev_dbg(dev, "Instrument number: %.*s\n", (int)sizeof(acd10->inst_num),
-+		acd10->inst_num);
-+
-+	return 0;
-+}
-+
-+static size_t acd10_receive_buf(struct serdev_device *serdev,
-+				const u8 *data, size_t len)
-+{
-+	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+	size_t consume;
-+
-+	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-+	for (unsigned int i = 0; i < consume; i++)
-+		acd10->buf[acd10->buf_idx++] = data[i];
-+
-+	acd10->rx_expected_len -= consume;
-+
-+	if (acd10->rx_expected_len == 0) {
-+		acd10->buf_idx = 0;
-+		complete(&acd10->buf_ready);
-+	}
-+
-+	return len;
-+}
-+
-+static int acd10_read_raw(struct iio_dev *indio_dev,
-+			  struct iio_chan_spec const *chan,
-+			  int *val, int *val2, long mask)
-+{
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		int ret;
-+
-+		guard(mutex)(&acd10->lock);
-+
-+		ret = acd10_serdev_transfer(acd10, ACD10_CMD_READ_CO2);
-+		if (ret)
-+			return ret;
-+
-+		*val = get_unaligned_be16(&acd10->buf[ACD10_FRAME_DATA_START_IDX]);
-+
-+		return IIO_VAL_INT;
-+	}
-+
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = 0;
-+		*val2 = 100;
-+		return IIO_VAL_INT_PLUS_MICRO;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static ssize_t serialnumber_show(struct device *dev,
-+				 struct device_attribute *attr,
-+				 char *buf)
-+{
-+	struct acd10_state *acd10 = iio_priv(dev_to_iio_dev(dev));
-+
-+	return sysfs_emit(buf, "%.*s\n", (int)sizeof(acd10->inst_num),
-+			  acd10->inst_num);
-+}
-+
-+static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-+
-+static struct attribute *acd10_attrs[] = {
-+	&iio_dev_attr_serialnumber.dev_attr.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group acd10_attrs_group = {
-+	.attrs = acd10_attrs,
-+};
-+
-+static const struct iio_info acd10_info = {
-+	.attrs	  = &acd10_attrs_group,
-+	.read_raw = &acd10_read_raw,
-+};
-+
-+static const struct iio_chan_spec acd10_channels[] = {
-+	{
-+		.type = IIO_CONCENTRATION,
-+		.channel2 = IIO_MOD_CO2,
-+		.modified = 1,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE),
-+	},
-+};
-+
-+static const struct serdev_device_ops acd10_ser_ops = {
-+	.receive_buf = &acd10_receive_buf,
-+	.write_wakeup = serdev_device_write_wakeup,
-+};
-+
-+static int acd10_probe(struct serdev_device *serdev)
-+{
-+	struct device *dev = &serdev->dev;
-+	struct acd10_state *acd10;
-+	struct iio_dev *indio_dev;
-+	unsigned int baudrate;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*acd10));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	indio_dev->name = "acd10";
-+	indio_dev->channels = acd10_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
-+	indio_dev->info = &acd10_info;
-+
-+	serdev_device_set_drvdata(serdev, indio_dev);
-+
-+	acd10 = iio_priv(indio_dev);
-+	acd10->serdev = serdev;
-+
-+	init_completion(&acd10->buf_ready);
-+
-+	ret = devm_mutex_init(dev, &acd10->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_get_enable(dev, "vcc");
-+	if (ret)
-+		return ret;
-+
-+	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
-+	ret = devm_serdev_device_open(dev, serdev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "ACD10: serial device open failed\n");
-+
-+	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
-+	if (baudrate != ACD10_SERIAL_BAUDRATE)
-+		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
-+				     ACD10_SERIAL_BAUDRATE, baudrate);
-+
-+	serdev_device_set_flow_control(serdev, false);
-+	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
-+	if (ret)
-+		return ret;
-+
-+	ret = acd10_get_sw_rev(indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = acd10_get_instrument_num(indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id acd10_of_match_table[] = {
-+	{ .compatible = "aosong,acd10" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, acd10_of_match_table);
-+
-+static struct serdev_device_driver acd10_driver = {
-+	.driver = {
-+		.name = "acd10",
-+		.of_match_table = acd10_of_match_table,
-+	},
-+	.probe = acd10_probe,
-+};
-+module_serdev_device_driver(acd10_driver);
-+
-+MODULE_AUTHOR("Akhilesh Patil");
-+MODULE_DESCRIPTION("Aosong ACD10 CO2 gas sensor driver");
-+MODULE_LICENSE("GPL");
+-	len = vb2_get_plane_payload(vb, 0);
+ 	vaddr += len - 2;
+-	for (i = 0; i < 32; i++) {
++	for (i = 0; i < 32 && i <= len - 4; i++) {
+ 		eoi = be16_to_cpup((__be16 *)(vaddr - i));
+ 		if (eoi == EOI_MARKER) {
+ 			if (i > 0)
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.47.3
+2.34.1
 
