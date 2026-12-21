@@ -1,90 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858522;
-	b=bNr86TU6/csKXaDI5MxtUIBN3frLJqxG29iZZ/4Te+064Mucl9ViMxXTjoRF0bXQkkpd
-	 4ctkeD8YuJH4/3p7PvEA+Pblur5oD71/9bn/QcXwNe1kmPA0HEtOkNEohJ8QS6KJ+Qo82
-	 lHAK7KDOjjZD0RoPepp+qVHWCbKPdhBSaXzilQPM9hL6530wsTSAd7UBkeB260KFbMFJ6
-	 rlzzMoj7yK+Ir+o+AM8U8Uy5g8QaCiEtgXfseDRjtmMbNlWr00bfOVnuMV8eYc60zuil0
-	 aSyEZUzabraIPVsWwhqFtY9p2dua6Ct5qecHW3+cShEg0o8UIAabrZ0ZPeIb9cS/LIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
-	b=ep4XHDrqLenWVYfwT1TwdIV0Y+yJv4OTPFvBIXcAT2qoax/VriQ6IRQFiqVMpongLwy5
-	 2x3YhB1UAUc+ELbgQ6pTeeQo0Ys7L0i5qir9q/Wro+4NpCDNERNNk774Zlk+a5JZjryzr
-	 8dKsZDXK3PJ5GLFjC6W8xhquUrfIAbrB632lCPvGO3gMDa1xdslEVmvtMykHjGHl1p68q
-	 a7sMKt5tg32Udws5XkVhIaKUjwJPlyEWbgKTSDQljPyYQITNjAujCr5vL97dE/0Hdi1mu
-	 7ny34MA+Mbo2GpRT3yBw6m4oe70V84rgw7iX40cuZmctT4szlMQD+q+HoDle2upJMZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=YCgtZABJ;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797858559;
+	b=e01Pb4D7jxCNThFpbOFLhmTIdfDLe1hqrhs/g9JTWSvWUgoWxFro8RZinglNCrXTBLVL
+	 hS8nQ5eHNwdD33paqbmZPmHCtSOOyM6Wbc6hj/1I3pa0Bf6mwsSv9r6Mcl2T4WNe1btrr
+	 bv0cCSRDdpzJpoyv4U+IMEStqPI6vecfdIOOfLkSjQP8F9vWpXFwssECefQUudYS8rUXT
+	 fIjYWbuDTCB1WG9lqc8p8uuGC5f8r1rLe8IEp7RGltwc8CO0HZ3phTxHTlUNsNmij3rp0
+	 rWwXA+mM1hpKpnDm5hjViFUiEqifLld+lrPNf244chmCtHPHnVUlO0IIqTc94QeijwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858559;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Cmi3u2fruxG+4TWTxcTSuk167TSW7sVW7dDKl1aYGCA=;
+	b=rFnoq+Gc9t/C4OmkpDK0z8vo39uPwubIsGNzm3v11FBWCLORbw2VO2Scx/1R+BORqgs4
+	 AU4iRcOczoNGudtB+7YxrSyThEFylGkPxYVUPWYG5UsQrH8+PFe9pkIQSnUOGCbhgDltY
+	 N3DeBMzHSrvdyvqIdJrAPNaG+6jbw/fvdDItjFMYfVi9+sgOYxcb5oIy+Y1fiS416Gje+
+	 adpEXM8MTBZY3DNWKM0/lt3LSm2bTADp39AYFpzU27PqLNi3SuxXSeLu5hLs4c9+Pp4b8
+	 hUg/9IF6lrwszDPQHvNbqEuKhkV6r9Nr5/Il5gZzUXiY33LggbFgvMhOke+0PoZ8IoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bjGGLwFH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.46
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011046.outbound.protection.outlook.com [52.101.57.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B47606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B47606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1218E606A31A;
+	Mon, 21 Dec 2026 13:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1218E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=YCgtZABJ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so25425495e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:08:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797858520; x=1798463320; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
-        b=YCgtZABJIWGLI39z2wIdMzBRL9VFOVZS1iUx+Yx+wdotQg2zMkGBO0Q72zQz3LM9wW
-         /AdLotvW4NG5m2d8wZm+Y43+424rw6nxEmAZ1gj55+ukpgMq2zt6ZljyEEiJ/3FM+WsA
-         f9ImtwJwFFh3UtwCJgoRZlOzXO8K+ez7msrFdDzHrWujZ8JCzvPwmPsBysdqw1RNY0Ph
-         IRNT8mo74SmsJeX/beOswFSw353Z+6Tz0RRWBKe5E0v9bI21+jfVCcavw86p/DuUe6BS
-         oyXjBEN53A0slLTjSBaYAA5teU6RdGMzsErSZP80x83DVkXP4po9KptQTPuplAXNNx0v
-         weqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797858520; x=1798463320;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
-        b=JsQsP1MjbvUs+2I9sLiQNiVGNU56drfwWyBNhX856/u0qtdNfWEHX73dLkh7guAyvu
-         oSCZpG4IGIafW4q1alc8mC/9inb/cYm5tkIcJuaTBMmKBaOGPwOgYRm20gs1zA8rSV57
-         HoonMtJOridWtsBoS6s6VIsPVUSAYlW/mpW08vWV0Y1tvif1ALSvR2DGV7mu8Fv1K7F0
-         3JE40YNRsEc4s/erfIO7lkFf5wie3FIpr+rz2r5WyhwMuiLXpp69wL5cgttnEoWGpbJm
-         TJb2k4MZvAYsW6LcxFBL0kz7CD+NE0cwfXZ1HMQDpTC5PjMhFSTg58KwQDe0NbFnJFu4
-         B2Sg==
-X-Forwarded-Encrypted: i=1; AL+hErHJ8c4wUcm2zWXB/m7UwpYLScI8hajtNYUxJgHCgrGxvBnJTHhsDZ7uUvGUOE68fxvV1jCpbGG/Gsgfa4Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkz+hDjBlnSAXQ+eBf1rdudqonHLXT02QCiCJTz3y1Vr8/jMv4
-	dYsUCR2dRC8+b4Lfab3ds/qgBUK0SzpgL2i/wz+bfo6f1a+8mjb6Vr2MCTRZCWlF4fo=
-X-Gm-Gg: AZFdTZfvSvLlipg9GNpP5XhAuhlAMmyaxYOw+bGVXMj/MLb9Usjgu77gWgTOOzCszB5
-	ZNDEQJSRAcTKUKU48ygKrlMb7g4i+1Ab/zJ2hmlJ4dbLx41KCq30Ylkf4TROMDwxn+AaTix8cCK
-	GiLBgEpjan3DgHfn5G32Wk6hAoqUYqCqmGYQrraUD3oOc+p0a4m6OzSp1Cr5eXK6DlrCwV0bi3X
-	nKbjBKmwA7OqOgKtJBPl+RgpGkXMbEWubUs0iaRL/45qy9sigXihRFOLLXz0RuNkXtoxyfuzdYW
-	+UR5GMRRa0cjX1p7u4iRQnRfhwpGNUfQ9k8iLKvfEZE3R6e55KdfDXg3zDaUS5bLXQFwPgxTaCe
-	+oEsYdCItAaaApGXmJG2NCQE7xZWT5C42ZjzZyZex4wceSnOvazTYA8TBuV1EqrwxDdjQuVecVX
-	0WJyF/kai7lErnZPCg5K+7lxS29C4opjLQljW0g7I4Unz7MuKEWZX9QA6JdnSYMRafLCDHTqZDt
-	tjlTbrxB11g4zMmjry2kkPXbvug3LqPUAxQ1Vgc4iUUsX8djttKZLuCwId8l1g+ZE1nqR0FYZnx
-	fGkuZ0QMP0u+vex9ZcSYcYfMuL9cmDMo+gfLE0+coiv9fbz9fJzcf5ehKYiEBZJCLTwc/Ttofe5
-	Tg6v6bz4paXR9r7TyTzVwln+WcEAI5QAnepbBOzdnlSrcaN6nB0jn+qy4TZ1jsrBze+P7UQH/3H
-	HXDLiuy4I=
-X-Received: by 2002:a05:600c:c088:b0:4bd:b54d:318e with SMTP id 5b1f17b1804b1-4bdb54d367amr88297365e9.21.1797858520054;
-        Mon, 21 Dec 2026 05:08:40 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm46191985ad.32.2026.12.21.05.08.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:08:37 -0800 (PST)
-Message-ID: <57c614be-21e0-4f39-abb3-1aa9942734c4@clyso.com>
-Date: Mon, 21 Dec 2026 14:08:27 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bjGGLwFH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ABKUOZztXrUhHw+9x8UIMKlKnPoyOhkfPGh8urqIkZ7J9ucx2ZLTN3N+XDY/C9GaixT7K76p+B/qRiWhXqVBa28eElm4Y0eL/Drxi1CukxuxT3qnhirpa7ztNPAc7ix3IQiTwqTIL8mipBwTrYh8MG1PmfgNhhM9F3LaBk49VyAElyXba+6qaAaxmKB4YhVAWLm2bUf3b8JFmezES5akRsYxu2cy1mwBCpzD4WUWeYsmJH4bivQItYxD6rCzmpmWDO039hvaNNtNRz0ZklqddslwfWHlh4sBLfp1RSxpR00hGJ7EYXra4ogpZonBjHgcpwzonfuTV+XZo/nTlvco9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Cmi3u2fruxG+4TWTxcTSuk167TSW7sVW7dDKl1aYGCA=;
+ b=y+Kyk+OU/XryzS5RghfxTcmQbzubZiE0+3pLFqvqme9Z5TBcCCLrnsXuCOaIofg2VCX7xP71nd9cVG2CEUQIkl1Qgj91rh2u78jYxwr/9vVo6L0trjtpFKIQLYWbh29Mc7UlfJGbRgD7j5UzKQCE/WjVyjdaxMYaKMcr4589AtkyDLjrNim/OVBEZtVfyw0v5zxSV8JeNSBJEC8dBRYVpjaAPJ119SZJMuoMp88Amrj/+W5RZ3xq0/tLVYzEvV3HQ8UQk8zYg5CgMAqVRz9QSoUUUyG48FzOxgFoBl6k/CVtUHwx2JV7fx9Ws1E+1E8+FgEhf1Z4AuyAqg+nmiW+jA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=nxp.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Cmi3u2fruxG+4TWTxcTSuk167TSW7sVW7dDKl1aYGCA=;
+ b=bjGGLwFHrxHcvT53v7PQEsjejJvLETNtdrADWP/bCcxtzOSsQRDIdUtf8isxKKLl+JkSkO2WVAdhXS14i6rDQH8mcGh6XwY/h4oocMf5fUQKQX0KvTEb5pPV2A2L1HcHxVIG3P1h9koIp0u2xYukE9Q3n32kTDHXLbZ2CYAsvf0=
+Received: from CH5PR02CA0022.namprd02.prod.outlook.com (2603:10b6:610:1ed::8)
+ by CY8PR12MB8411.namprd12.prod.outlook.com (2603:10b6:930:6e::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 13:09:15 +0000
+Received: from CH2PEPF000166C9.namprd04.prod.outlook.com
+ (2603:10b6:610:1ed:cafe::39) by CH5PR02CA0022.outlook.office365.com
+ (2603:10b6:610:1ed::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 13:09:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH2PEPF000166C9.mail.protection.outlook.com (10.167.244.232) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 13:09:15 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 07:09:11 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Mon, 21 Dec
+ 2026 05:09:09 -0800
+Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 07:09:06 -0600
+From: Shubham Patil <shubhamsanjay.patil@amd.com>
+Subject: [PATCH 0/2] i3c: dw: handle responses that do not belong to the
+ current transfer
+Date: Mon, 21 Dec 2026 18:39:02 +0530
+Message-ID: <20261221-msft_tid_crash-v1-0-a1a62a0a3c2d@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,96 +108,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
- permitted context check
-To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
- Eric Biggers <ebiggers@kernel.org>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, linux-mtd@lists.infradead.org,
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261218120533.2866891-3-chao@kernel.org>
- <20261218120533.2866891-4-chao@kernel.org>
- <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
- <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO4kKWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3dzitJL4ksyU+OSixOIMXVMzixSLVJOkZINkMyWgpoKi1LTMCrC
+ B0bG1tQCmGyJWYAAAAA==
+X-Change-ID: 20261216-msft_tid_crash-568d8e4bc0c6
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
+	<Frank.Li@nxp.com>
+CC: <linux-i3c@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, Maoyi Xie <maoyixie.tju@gmail.com>, Vitor Soares
+	<vitor.soares@synopsys.com>, <meaganlloyd@linux.microsoft.com>,
+	<git@amd.com>, Shubham Patil <shubhamsanjay.patil@amd.com>
+X-Mailer: b4 0.14.2
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C9:EE_|CY8PR12MB8411:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9dfea565-ae74-4b6a-a866-08df5f639d31
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|18002099003|261102123227099003|261026121527099003|261028144727099003|261021123027099003|261009221727099003|261009223027099003|261022105027099003|261021121427099003|261009220027099003|261009221227099003|261009223327099003|10067099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	rCXFQ30XnjAmhGOpD1gEEkVuVSNZe9wMDMT1wi8wc8UvV5MISmIbthWXVZSqPV+8XMoDJQ8Z3o0JEieIROz69dXdsw42158kdxBiQJrO0hCCr1Oz46g7C/rOQVaetM/aMGNINEmwDETa3FMKvbvbM9TOIEtuZk5yDzX5ugmgixnxONa8jv5SmTGfBEnOrUsg0bXf+m3GsbjYUa8A7y7BOF5oy5gvyhks2gtDMLo9rByBi0Z9aFXtdy84o4MX0uI1iRJtEkzt1uqxLYpdWQP+dxJ1UKbXch3QtIQs4BfSWaqlpuP2LP4y41IY0h5VRVMRTHCETp9rjLJcfvU19dtUMhnbqf5Pc9vhCUGQ43Lohf7gfi+DmJQR7Oa+WLL5tjOwNmkOJ3qvLwUIGXBtZRTURMP4YTTWMljtD7gTqTN+DW0nFb6YgHlk1xykn1lT5hRwivs6yjKh2P5ixOLkajbd7cefMItIXV9GPGtCxtMH6i9HzcH+bhGxB6u48fsecERiFMc9GAbIPnMr8WAxgYbXVfH26ZXxy5tCM+nVeR82LBH9CpqpReImhtMVv6/wUmImM2L7bdG//qp+M3Qd9S3/qMJ53H5jvpgis6XE+H2s8M1YrpU2RT5Muv+qBcpNQjgnLWICIxb+6BT0mvK0JTg+pg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261009221727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261009220027099003)(261009221227099003)(261009223327099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	vNeotA+aJSsXAQ6+XtskOMvJz9Ce0fWrZSaFUZNE4wV1Kl5Ku5FeVAp/HXFNeerY7EbNVOPGbttIFpL14jgIoWdqw/T5FDQjiJmH3XmNe8/8+zS+Ys/nLbd8gm2vpVogH7Q5chXa5LQL/tWrR2G8t8xTwkq5VPEFYhlTyVD7NNP2qGe3GnbDm4XSMj1R/vQlWTB+PkSzbt0+fI/t2d3ga5bxxUtnlkhHH9kJdYqGcd0upfoKB7CcupnUY+P6xhF0A6vTloNux6V2oxbbkwpuJG10M8YTHf8CUjAXoOJY8Y42y7nKyMru8fh2Tn82NlmKz7pGgD0wvfFsPw1F/Eb4a6lIXEtOQ63Gc+/Bn8xIDplTLY5IxoEkLDwa5XasbTjpfw0ahnBvgK7z9yI/nlBQlQEmL2mAeztvPovW6mtzTq78+2xwKFu8sR+G1OtIJlml
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 13:09:15.3263
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9dfea565-ae74-4b6a-a866-08df5f639d31
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166C9.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8411
 
-On Mon, Dec 21, 2026 at 08:15:07PM +0800, Chao Yu wrote:
- > Seems even w/o patch 2/2, previously, open() may return ENOBUFS when 
-dentry
- > cache exists, then after patch 2/2, it becomes more consistent for 
-all error
- > paths now.
+The DesignWare I3C master driver uses the TID of each response to find
+the command it belongs to. A transfer abandoned by the timeout path can
+leave a response behind, and the driver then handles that response as
+part of a later transfer. On an affected system this caused an
+out-of-bounds access in the interrupt handler.
 
-Yes.  -ENOBUFS has been there since 2d332d5bc424 ("ceph: fscrypt_auth
-handling for ceph"), it is not something this series adds.  2/2 only
-lets it reach the first open(), link() and rename() too.
+Maoyi Xie's recent fixes reject responses with an out-of-range TID or
+length. This series builds on commit c117307d6000 ("i3c: dw: check the
+response TID against the command count") [1] and commit 054cf01295ea
+("i3c: dw: check the response data length against the receive buffer") [2].
 
-One small note: the cached open() gives -ENOBUFS for regular files
-only.  ceph_open() calls fscrypt_file_open() only for S_ISREG, so a
-cached open() of a directory with a broken context still succeeds.
-That is the separate ceph issue from the end of my last mail.
+Patch 1 discards the RX FIFO data of a rejected out-of-range response,
+so the next response in the same batch does not read it as its own.
 
- > For the log, we can return -EPERM from ceph_crypt_get_context() to 
-keep caller
- > to print "Inconsistent encryption context" message, or maybe we can 
-print more
- > details in below error path inside ceph_crypt_get_context()? Do you 
-have any
- > suggestion on this? :)
+Patch 2 handles responses left by an abandoned transfer. It discards
+responses already queued when a transfer starts, and responses that
+arrive while no transfer is running. Without the second part, the
+response-ready interrupt stays asserted and the handler runs in a loop.
+It also resumes the controller after the queue reset on the timeout
+path, as the interrupt error path already does.
 
-I would do neither, and leave ceph_crypt_get_context() alone in this
-series.
+[1]
+https://lore.kernel.org/all/20261124081839.3890375-1-maoyixie.tju@gmail.com/
 
--EPERM from ->get_context() does not look right to me:
+[2]
+https://lore.kernel.org/all/20261124081839.3890375-2-maoyixie.tju@gmail.com/
 
-- ->get_context() is not only called for the permitted context check.
-   Every fscrypt_get_encryption_info() caller gets its return value, so
-   open() and truncate (through fscrypt_require_key()), readdir() and
-   so on would fail with -EPERM, with no "Inconsistent encryption
-   context" message there.
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.Li@nxp.com>
+Cc: linux-i3c@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: Vitor Soares <vitor.soares@synopsys.com>
+Cc: meaganlloyd@linux.microsoft.com
+Cc: git@amd.com
 
-- After 2/2, -EPERM from fscrypt_check_permitted_context() means "the
-   two policies differ".  If a filesystem returns -EPERM for a context
-   it cannot read, the two cases are mixed again, only one level down,
-   and link/rename map it back to -EXDEV.
+Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
+---
+Shubham Patil (2):
+      i3c: dw: drain RX FIFO data for out-of-range response TIDs
+      i3c: dw: discard stale responses left by an abandoned transfer
 
-The ceph case is the same question as the ext4 one in 2): the inode is
-marked encrypted, but there is no context that can be read.  ext4
-reports it as -ENODATA, ceph as -ENOBUFS.  The MDS stores fscrypt_auth
-as an opaque blob and does not check it, so for ceph this is the
-"somebody else wrote a bad context" case as well.  I think both should
-get the same answer.  If Eric wants them to stay a policy violation,
-the place for that is fscrypt_check_permitted_context(), which can map
-the ->get_context() error for every filesystem, not ceph's
-->get_context().  If the error is returned as is, as Eric suggested to
-you before, that is fine for ceph too.
+ drivers/i3c/master/dw-i3c-master.c | 64 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 54 insertions(+), 10 deletions(-)
+---
+base-commit: 4fdd9e7d00509d3916f005f1d465763627a60ec2
+change-id: 20261216-msft_tid_crash-568d8e4bc0c6
 
-For the log, I don't think ceph needs more. 
-fscrypt_get_encryption_info() already prints
+Best regards,
+-- 
+Shubham Patil <shubhamsanjay.patil@amd.com>
 
-   fscrypt (ceph, inode ...): Error -105 getting encryption context
-
-which has the inode and the reason, and it is rate limited.  Losing the
-"Inconsistent encryption context" line for this case is OK, since that
-message is now for a real policy mismatch only.
-
--ENOBUFS itself is an odd errno to return to userspace, I agree, but
-that is for ceph to sort out and not for a fix that goes to fs/crypto.
-If we change it, I will send it as a separate ceph patch.
-
-
- > Either way, I'll update the commit message table to not imply only
- > transient errors will be propagated.
-
-Thanks.  Maybe name the two cases there, a missing context (-ENODATA,
-seen on ext4) and a context that ceph cannot parse (-ENOBUFS), so the
-errno change is easy to find later.
-
-Thanks,
-- Xiubo
