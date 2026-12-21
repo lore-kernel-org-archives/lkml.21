@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863668;
-	b=AqsMPMhBuklYH7qFivrhhc364/F74aY01fnn217WJzb5ODmWktKz2AJ8TcH9C510IOdE
-	 wd9UVV8SP/aVSdOO181alwQf6vdVmD3B8wnqehPdg/qejTtIOAo/gmqI00eB4GKjlUcw5
-	 zRPx0rSXh59Rpir1fVZ31N28aAifyb4D4ege/lGZ8pkLRlAz8keCQ+vr0PtPYgWrtpODL
-	 OfP8O3Zo1+osBfr6E7PfsTpK6YIXfXOb5gaoWbuEGc3rXmm6udMerDTkc1rgv3AYMVX2t
-	 OWNYegKRwiSJiCSVGPUaDuRCUE9gunb7UF/5jL4o2iFSRLJRJVviddZeyE1vO6q5eBw==
+	t=1797863673;
+	b=ICA437qSwwSqmI+PL522HuNllNFrOXgUodBcv9dJssn8NDSQLg9bfUYncQ6vS9aq08MC
+	 4UJB6L49FalMTeuPQYJd1mxRFx9/QJWieWfGZfk7Z33d47OVkfjffOmksIe5jdcJb6D2h
+	 49BEbJvwY9WK29Y9RAbE2gAjvbdkB20PS7D+cTjnRE1HCyr6exkYxzEkUeGdMpqfXwNGe
+	 RuI21qEu85ZGSuD0SY/1NjUnMMKuH8HHkt1Ppl86oVwL6xxVkpbaqfkzWFN1xnyng84Jx
+	 1ngHf8gxSFDsZJUXGCSrn/RZsuW2g68Dnvs3ktMM0oStSoXTDvYHYfiQuAAWSZa9mOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863668;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YXvNu/hCaRoGAY6re9DpBdrgU0CPCUcH1qf+2axAe7E=;
-	b=Ige94EQc5x9tapPiuxZeP1SiuzOHpqpIzGMeRCNQkFtNGuhJur5oNFJvYWqzDVpMwJC6
-	 tMiCtB0jrMnwm4VxFLEK6ctIuLqLiY/87vOU3xSep1figBf666QfjGBU+G+fgwTF97qTK
-	 pV5MgEB8wc/9JQFVNKOfhI1Z8SMWZDlMGjk9FsOQLOsR2OiyJ+RuYZjH27tJWFRJaNvKr
-	 GntAOoAUHR676dF8Byi47bTIzll7Jg+oD+FZfV5H70moYV18NDRs2kHlVhOBFUEUW7mEE
-	 blVzUGgfGZVZ6fiS6yvIR0xqDXL7zEaw3x3YR1MZqySp5aq5GPWS/RLTRhB70vkdeCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863673;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ngTu3qzaMkfxNktd0lVDGN5NWTlbM7PJDnyaPInN9GU=;
+	b=JkAbmXrE1nog7mumiVT70b4541LUij7J/V7Zr7pWE5Pa+ERDDN40zLBloBNwqkhz1Kif
+	 O1PUnPO8yQDD8Fot9g06C3J64G1oFmmUEdQO7wssMlqYYAS+piIaWCJpGW4Vylapva6Qg
+	 rSaoLrxsEBQ29kTCNaCtb1cUXBj1Ol1j8UbtF5s3HhoeEjq3J7VUV4Va2q8NySopjlUdD
+	 QP83XXaxtjz9ToEy/LAgDWylxVrtZeL3rj13oOQaEFcbWXPxN0Fa7FoNwzosAtlapjr0+
+	 d5IuEfMajRvmijvmnSxmUjsUd0Lpgo9KFE/qIQcXlBvCkwHNrKA+IldLRJGa04QwYdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ipFtKbxG;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz;
+	arc=none smtp.remote-ip=91.218.175.252
+Received: from mta0.migadu.com (out-252.mta0.migadu.com [91.218.175.252])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B34606A31A;
-	Mon, 21 Dec 2026 14:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C96606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C96606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ipFtKbxG
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUGSC174184;
-	Mon, 21 Dec 2026 14:34:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=YXvNu/hCaRoGAY6re
-	9DpBdrgU0CPCUcH1qf+2axAe7E=; b=ipFtKbxGtHoOGAPITiueQXAbp+KfNZWx+
-	SqnvzQf6TJ9GfT+SzEIkt3OcmycCnhoUahj1z0vAV3H/eMPECO2WJJ00h0yHjKBo
-	PgPzbSnaColno0z3ng46AejsV0VW7eWyCT+X/ZWtl2nXxuogX0XtryfMcBnjzsCP
-	jRSrJvWd+kotaKphr1N/vfNk4Z9i2sL0hUW1R79NdKLroMssrZ8QCByz25kRymkH
-	WAnpNtQF37q2R+WijCjDt1VGIamx4ueeuAz0d6nWKtDtxnTCurPYSRnrrTwCnN3g
-	sXXdyTW45yEN59RKX7p3POjnOiaZDUn4LK74Pm8x57AMQjJOc/pjA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpar8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:34:07 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYEon3326929;
-	Mon, 21 Dec 2026 14:34:06 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xycwb6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:34:06 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEY5WX31719948
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:34:05 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5021958064;
-	Mon, 21 Dec 2026 14:34:05 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D224258052;
-	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Vipin Sharma <vipinsh@google.com>,
-        Raghavendra Rao Ananta <rananta@google.com>,
-        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
-        Josh Hilke <jrhilke@google.com>,
-        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
-        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
-        linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 15/15] vfio: selftests: Test sPAPR DMA window failures
-Date: Mon, 21 Dec 2026 20:01:09 +0530
-Message-ID: <20261221143109.90438-16-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aZjfpx0HYX0Tsy0HOoZ9ZtGeVFxs66BBZ76MvkumiyU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797863670; v=1; x=1798468470;
+ b=bMd8FUbzkdjwfyfELXU+ONKl/eaC0tjvxWMJnPkKdLWK71zaa6fp7Yu+jsH0009kJ74m5aAn
+ uvc+4iea2nl6BE3OvSpkPPfl9dfYQzSImO4IsCAfn2wLzXbBM9rV0CS2J9EDpw/GVBcJL68Z5+1
+ GBvSKbi8TtAMKQCXOn1LJ6DI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b0df192249c8a99a;
+	Mon, 21 Dec 2026 14:34:29 +0000
+X-Mizu-Trace-ID: b0df192249c8a99a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
+Date: Mon, 21 Dec 2026 22:34:18 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,203 +58,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: Nvw0nD8oRBGvjnqAr7au_ypyO6g2HhpP
-X-Proofpoint-GUID: 1SwBG7NwhzJ4P7A6sdvtD-KIMjUQ4VZT
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2938df cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=KStT5h2BCY5t2cmy8UYA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1Lnr9nBIRsXV
- VUIA46X2ap7q+U/7w3/iN5kw2RdlSGUToYh9g2NB+COB83Qdg1NX2P/WYbyhSzHiD55OrbwGz3N
- egaxhctS0pbSyt6iny1gl0FDbVAMqsU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX54y+pGPkSiOW
- hkMpiuK/6bbVwrlFPza9ma+3P5zU+V5O6ejKXrslb6S8YiJVUPwj5+sKxq7QZZffPzimWRihDmc
- yaON43Ems7fzkasptVfuQ6XzFi8wbX8HXpboDCisvhUgDZCYCucGpGU1l+v3vb7c1yosssXYbiL
- kRn5n2L5jru69T42OcpJnzPQOxCqqjc8BKhhh3K28X+b2lnozC8fm6jhJnZN/DY03Vg+Ej3E+ri
- Ed9oqTdpnrkayxi4hblItND0BTI9ryCdH/uO++Kjixxd/kX1Z/7AFqOTFPru3yuiK7JH6xN6ECE
- fe5IJFUFLJN2gu+bzIEZZqpxSy+LFIsCutOT8J4TY+xbTcyD7MWrkOIcsjievNYEdNMx2cz+UdK
- nz6okPDThzj37AsdVfeoc43BmbQoYgC5C/QdZWeBI6cxTP6tDFBB1GzAxBYCEhotsn+QlGVi/pj
- XG2qeudr2NU8cQIM8PQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210035
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
+ Erratum E#030003
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
+ Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+Content-Language: en-US
+From: Zenghui Yu <zenghui.yu@linux.dev>
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Exercise failed dynamic DMA window creation and removal.
+On 11/27/26 1:36 PM, Tomohiro Misono wrote:
+> From: Kohei Enju <enju.kohei@fujitsu.com>
+> 
+> On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
+> generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
+> if the operation races with CPU interface processing triggered by the
+> arrival of a higher-priority interrupt, an update to a pending
+> interrupt, or a transition of the PE to the Sleep state. When the
+> erratum occurs, the SGI is lost and the system register write does not
+> complete, causing the issuing core to hang.
+> 
+> Guest accesses to these registers are not affected by this erratum, as
+> they are trapped to EL2 and handled without issuing the affected system
+> register write.
+> 
+> Work around the erratum by writing 1 to the bit corresponding to the
+> target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
+> instead of writing to the affected system registers.
+> 
+> Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
+> have been discovered. Affected platforms conform to SBBR, which requires
+> PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
+> protocol, which sends an IPI before the secondary CPU has initialized
+> its Redistributor. With PSCI, a secondary CPU discovers its
+> Redistributor before becoming an IPI target.
+> 
+> Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
+> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+> ---
+> Changes in v4:
+> - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
+> 
+> Changes in v3:
+> - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
+> - Fix build issue when CONFIG_ARM=y.
+> - Add an SoB of Tomohiro.
+> 
+> Changes in v2:
+> - Clarify the erratum description and document that virtual accesses are
+>   unaffected.
+> - Remove the gic_send_sgi_via_rdist() helper.
+> - Remove the write-count rationale.
+> - Use the CPU MIDR instead of the SoC ID for filtering.
+> ---
+>  Documentation/arch/arm64/silicon-errata.rst |  2 ++
+>  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
+>  2 files changed, 37 insertions(+)
+> 
+> diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+> index 01db1b906ba4..e6bbc54208b1 100644
+> --- a/Documentation/arch/arm64/silicon-errata.rst
+> +++ b/Documentation/arch/arm64/silicon-errata.rst
+> @@ -403,6 +403,8 @@ stable kernels.
+>  +----------------+-----------------+-----------------+-----------------------------+
+>  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
+>  +----------------+-----------------+-----------------+-----------------------------+
+> +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
+> ++----------------+-----------------+-----------------+-----------------------------+
+>  +----------------+-----------------+-----------------+-----------------------------+
+>  | ASR            | ASR8601         | #8601001        | N/A                         |
+>  +----------------+-----------------+-----------------+-----------------------------+
+> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+> index 94873646d46f..c28447966158 100644
+> --- a/drivers/irqchip/irq-gic-v3.c
+> +++ b/drivers/irqchip/irq-gic-v3.c
+> @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
+>  
+>  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
+>  
+> +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
+> +
+>  static struct gic_chip_data gic_data __read_mostly;
+>  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
+>  
+> @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
+>  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
+>  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
+>  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
+> +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
+> +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
+> +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
 
-  remove_failure_keeps_ownership
-                   the kernel refuses to remove a window at an
-                   address outside of all windows
-  failed_create_keeps_active_window
-                   a window size that is not a power of two is
-                   refused
+Nitpick: these macros can be better aligned if you write them as:
 
-Verify that the unsuccessful operations preserve window ownership and
-the active window, and that the platform default window is untouched.
+#define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
+#define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
+#define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
 
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- .../selftests/vfio/vfio_spapr_ddw_test.c      | 139 ++++++++++++++++++
- 1 file changed, 139 insertions(+)
+#define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
+#define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
+#define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
 
-diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-index 316f37e4c4e0..afdb051ae2b7 100644
---- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-+++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-@@ -1164,6 +1164,145 @@ TEST_F(vfio_spapr_ddw_test, map_tracked_region_rejected)
- 	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
- }
- 
-+/*
-+ * Pick an address that no window of the container contains, for a removal
-+ * that the kernel must refuse. The kernel removes the window that contains the
-+ * address, whichever it is, so the address must not lie in the default window
-+ * either, which the platform may allow to be removed. Address 0 is left out as
-+ * well: with a pending default window the kernel takes it for a request for
-+ * that window and returns success. Returns false if there is no such address.
-+ */
-+static bool ddw_outside_address(const struct iommu_spapr *spapr, u64 *addr)
-+{
-+	const struct iommu_spapr_window *ddw = &spapr->ddw;
-+	u64 cand[2];
-+	int i;
-+
-+	/*
-+	 * Just above the window, and one window size below its start, unless
-+	 * that wraps around.
-+	 */
-+	if (check_add_overflow(ddw->start, ddw->size, &cand[0]))
-+		cand[0] = 0;
-+	cand[1] = ddw->start >= ddw->size ? ddw->start - ddw->size : 0;
-+
-+	for (i = 0; i < ARRAY_SIZE(cand); i++) {
-+		if (!cand[i] ||
-+		    iommu_spapr_iova_inside_window(&spapr->default_window, cand[i], 1) ||
-+		    iommu_spapr_iova_inside_window(ddw, cand[i], 1))
-+			continue;
-+
-+		*addr = cand[i];
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, remove_failure_keeps_ownership)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	struct iommu_spapr_window saved, current;
-+	u32 page_shift;
-+	u64 bogus;
-+	int ret;
-+
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
-+					    ddw_size(page_shift),
-+					    spapr->levels ?: 1));
-+	saved = spapr->ddw;
-+
-+	if (!ddw_outside_address(spapr, &bogus)) {
-+		ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+		SKIP(return, "No address outside of both windows\n");
-+	}
-+
-+	/*
-+	 * Make the library ask the kernel to remove a window that does not
-+	 * exist, which fails, by pointing it at the wrong address. Put the
-+	 * address back before anything is asserted, so that a failing
-+	 * assertion leaves the teardown with the real window. If the kernel
-+	 * did remove something, the library has dropped its own bookkeeping
-+	 * and there is nothing to put back.
-+	 */
-+	spapr->ddw.start = bogus;
-+	ret = iommu_spapr_ddw_remove(self->iommu);
-+	if (ret)
-+		spapr->ddw.start = saved.start;
-+
-+	ASSERT_EQ(-EINVAL, ret);
-+
-+	/* The window is still live, so it stays owned and active. */
-+	ASSERT_TRUE(spapr->ddw.valid);
-+	ASSERT_TRUE(spapr->ddw.owned);
-+	ASSERT_EQ(saved.start, spapr->ddw.start);
-+	ASSERT_EQ(saved.size, spapr->ddw.size);
-+	ASSERT_EQ(saved.page_shift, spapr->ddw.page_shift);
-+	ASSERT_EQ(spapr->active, &spapr->ddw);
-+	ASSERT_TRUE(spapr->default_window.valid);
-+	ASSERT_FALSE(spapr->default_window.owned);
-+
-+	/* The kernel still reports the platform default window unchanged. */
-+	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &current));
-+	ASSERT_EQ(spapr->default_window.start, current.start);
-+	ASSERT_EQ(spapr->default_window.size, current.size);
-+
-+	/* The removal works with the right address, and only once. */
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+	ASSERT_FALSE(spapr->ddw.valid);
-+	ASSERT_EQ(spapr->active, &spapr->default_window);
-+	ASSERT_EQ(-EINVAL, vfio_iommu_spapr_tce_remove_window(self->iommu, saved.start));
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, failed_create_keeps_active_window)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	struct iommu_spapr_window current;
-+	struct iommu_iova_range *ranges;
-+	u32 page_shift, nranges;
-+	u64 size;
-+
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	size = ddw_size(page_shift);
-+
-+	/*
-+	 * A window size that is not a power of two. The library passes it on,
-+	 * and the PowerNV and pseries window code of the kernel both reject it
-+	 * with -EINVAL. The request stays small, unlike an unsupported size.
-+	 */
-+	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, page_shift,
-+						  size + (1ULL << page_shift),
-+						  spapr->levels ?: 1));
-+
-+	ASSERT_FALSE(spapr->ddw.valid);
-+	ASSERT_FALSE(spapr->ddw.owned);
-+	ASSERT_EQ(spapr->active, &spapr->default_window);
-+
-+	/* The kernel still reports the platform default window unchanged. */
-+	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &current));
-+	ASSERT_EQ(spapr->default_window.start, current.start);
-+	ASSERT_EQ(spapr->default_window.size, current.size);
-+
-+	/* IOVA allocation still comes from the default window. */
-+	ranges = iommu_iova_ranges(self->iommu, &nranges);
-+	ASSERT_NE(NULL, ranges);
-+	ASSERT_EQ(1, nranges);
-+	ASSERT_EQ(ranges[0].start, spapr->default_window.start);
-+	ASSERT_EQ(ranges[0].last,
-+		  spapr->default_window.start + spapr->default_window.size - 1);
-+	free(ranges);
-+
-+	/* The platform is unharmed: a valid request still works. */
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
-+					    spapr->levels ?: 1));
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+}
-+
- static bool is_bdf_str(const char *str)
- {
- 	unsigned int s, b, d, f;
--- 
-2.54.0
+>  
+>  /* Our default, arbitrary priority value. Linux only uses one anyway. */
+>  #define DEFAULT_PMR_VALUE	0xf0
+> @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
+>  	 */
+>  	dsb(ishst);
+>  
+> +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
+> +		for_each_cpu(cpu, mask) {
+> +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
+> +
+> +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
+> +		}
+> +
+> +		return;
+> +	}
+> +
+>  	for_each_cpu(cpu, mask) {
+>  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
+>  		u16 tlist;
+> @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
+>  	return false;
+>  }
+>  
+> +#ifdef CONFIG_ARM64
+> +static bool gic_enable_quirk_fujitsu_030003(void *data)
+> +{
+> +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
+> +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
+> +		return false;
+> +
+> +	static_branch_enable(&gic_fujitsu_030003_erratum);
+> +	return true;
+> +}
+> +#endif
+> +
+>  static bool rd_set_non_coherent(void *data)
+>  {
+>  	struct gic_chip_data *d = data;
+> @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
+>  		.mask	= 0xff000fff,
+>  		.init	= gic_enable_quirk_rk3399,
+>  	},
+> +#ifdef CONFIG_ARM64
+> +	{
+> +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
+> +		.iidr	= 0x0403043b,
+> +		.mask	= 0xffffffff,
+> +		.init	= gic_enable_quirk_fujitsu_030003,
+> +	},
+> +#endif
+>  	{
+>  	}
+>  };
 
+Otherwise this looks good,
+
+Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
+
+Thanks,
+Zenghui
