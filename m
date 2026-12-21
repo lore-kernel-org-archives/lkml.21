@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873918;
-	b=IMqk2e/5nMYOXmqzSt0XdsH3i/9xUq9p7FJx4DBNLl+JG7cD/IMfLpT0ufyS8VEv2mZd
-	 KRLj04hTwbHkPY8E72mCwADTmjJOsbvXn8oRAhClZ6Ed03LFOeWMTMbhriFr2xpJjv/o4
-	 l5CbYVK5gZIKcL6BucQnhWQdI8ST26FLsjEZvBoRIapKWbhbzealYOwUB3kN0tcFmXXrQ
-	 svWspX4mENtt7zm2kBYLW9GsF9xJJegRhO7p7/0JVzG3DzwsF+zX/AUuF8a7p9AnXl9N/
-	 CcYQUxdrHZWEt5fTEXxJpSwd9DEjVlZEjBjnbaxfvBh3hTJDAJu1Zdi92to5REi939w==
+	t=1797873927;
+	b=dt/0+C5qw1nTkbAhCv9oU2uAvIaaAkQ7frhu+hXnPPyXq87huZKxcQpHHk1+VnWZ2lYm
+	 EenrvHoSQB8sCgxZbCZmWr2k9sBvUMujD9Iy/9PQLxOsHhwLLWrgM728Dgauom7L5EYdU
+	 QtdQpZ0E16pz5PJ/ay8L6l6IGHtlkx8LkFm6fEM9itEE3Du5dyggCHbtEO2HhUm2hvxNs
+	 BhotWv7WN1sqXBt54aNtAzPAPLJrFNsnrGnqsE+3h566MCT3gO3b01LtzHb/cAAph+9Gm
+	 XBaLPrQceiVqDXJOesxbM/abSDnEdD52/hpvZ+JLNo4xyi+dsfTfSVu/FBMPu1IAMsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qklFzOeiDpE3t594pMYnmMJFqQzmDKTWE/kXyq9jJrY=;
-	b=nWy1YEskabGrL+1MKSrwEmZNige38YIKISMUZkJ9RGfc/FHfGQ4Idjd9yFFXk+2mn+y2
-	 sGB8BgQk1HfsNeyEWgtaIISronx8n6nfVnjvn+K9K0ob94V2H7mSjFp1UCPbO6L+/jZ7F
-	 DrB6ErB17C8KdTilcY8fp1dGQT1AzMfCsb+mFVxYKCX53H/A3U1LIPA09CcGSpLSIwUmk
-	 +oxcDQ4OfDK1fpnbDyluI14tURI5J4BJzSS+nG4e/AxW8EJRqVQBqxdzu/pN+0cw0vYxs
-	 lb61kg24h9k13bFDoAQwI7DgXXk2ZUBtLyGPKvOf4u4AmWuPLj0mbXfrVvQiClNwcVg==
+	bh=yzXRoW3hEZTZ2VFn5f5DxfWpP36ml4fW02y8wTTW0sk=;
+	b=GhKSXA54PmjolPqdnyqCaJhX7X8j5vmODpR89X6PiTqTBNOkVambh6eD/Orz4xhn6TvK
+	 j3+70NfIWxkTm19c3bkuAmR0S1dB7ZKV77F/2kbF1zeDHoYbS3yKZ/G0G23XuqSBv8HVo
+	 QX6f9ImX4OYqVvzYc5HJHsGUMPbQ+Ua7UqjexMCT5U2g+Erjm0ogybXlmI9FPtqa62tDW
+	 MplQQ6d+Wx2pxtXZDl0PkpJSJltmr24CxwFdZPZQO1cHAN1bMp5dfW0c7n6YAf6z7XGjK
+	 S7AZTcWnq/DaEXZv53FM1Zha7OIia7/NbfIiQejgEKgWBsh9KqUo0DsTAjS8fQHSA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIA7zd1F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOFvUpyf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCC2608903C;
-	Mon, 21 Dec 2026 17:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5810606AB00;
+	Mon, 21 Dec 2026 17:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIA7zd1F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D171A1F000E7;
-	Mon, 21 Dec 2026 17:25:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOFvUpyf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592FC1F000DE;
+	Mon, 21 Dec 2026 17:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873917;
-	bh=qklFzOeiDpE3t594pMYnmMJFqQzmDKTWE/kXyq9jJrY=;
+	s=k20260515; t=1797873927;
+	bh=yzXRoW3hEZTZ2VFn5f5DxfWpP36ml4fW02y8wTTW0sk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dIA7zd1FOm0vMibzOq6xypZQZruE15Lt5FxoTmh7l+6vmPIqatyNDHzAePm7gzl22
-	 KeKJuCAhYD7U7zdu5aux6dw2vTo+t2Q4Jfbrgyl2ZCf3Gkt9H+Yojyex/iY0FqM9/c
-	 9N5GS2LJ4AJmXMILNzoabejvZDOqKxVVtphBGlESn4Mgrxx9QgsC65RzpWjLYtLTbg
-	 5pF20/CbcrKDOhsnJ/uHxhggPFQKb7v5FspwZ/SZY1oeX5Ae74ljZGzdg+VnzzUT/V
-	 +fEGuIWos+tn68PXJTDPjsaHXev1+Ce8F/DNUDD1GO5yZvCCQJPdDiitYyL4HD+GTb
-	 gUK391l34g/9w==
+	b=aOFvUpyfuZdAV2Mi4d4DtYU9wtIppVlC51uXdIlJWN9HMkWC7ztTo7yrcli9qhzlo
+	 iupHaxj1VWV3ZIT411pn7oi+7xaDG8gVfuBp/urn4BiKT+TqAe4bpkbQtmpdvF6ekb
+	 IJwCuSD6Oi7ThnDYnMKFuFMViGqzZz9BXxpX3jkp81T4VLVRHl3A7Bu9MvgcZZs/i0
+	 tuB4dLffCJvSi/rj/H/aVfAdV9sQmlxaTfctGjWwFm+0rZgUp2P7gerfJoJ+ciOhV0
+	 lvBUvZNAkT2CB2JlH0JWbWJfgiSTNb0Y/tQACnQ4FNFOmrNE1m8WnWj9g8hPUom2wc
+	 Vc/LxTY/8K2AQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	ming.lei@redhat.com,
+	corbet@lwn.net,
+	linux-block@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: netdevsim: Add FIB notification tests for nexthop objects
-Date: Mon, 21 Dec 2026 11:55:03 -0500
-Message-ID: <20261221171316.1184659-388-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ublk: refuse to go live after an io command was canceled
+Date: Mon, 21 Dec 2026 11:55:08 -0500
+Message-ID: <20261221171316.1184659-393-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,280 +73,424 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit b5dc3fde8b92286a0cb06bf08e2ec0141cf867bb ]
+[ Upstream commit 7bf71ecab1c225d4f7d0717ec482638a03527be2 ]
 
-Add IPv4 and IPv6 test cases that program a route that uses a nexthop
-object and check that two notifications are emitted for it, with the
-second one carrying the RTM_F_TRAP flag.
+Since commit "ublk: keep a canceled FETCH round canceling until the
+server is gone", a device whose FETCH round saw a cancel keeps its
+queues canceling until the server goes away, but START_DEV and
+END_USER_RECOVERY still bring it up. Without UBLK_F_USER_RECOVERY, or
+with UBLK_F_USER_RECOVERY_FAIL_IO, every request of the new disk fails.
+With UBLK_F_USER_RECOVERY, requests are requeued and never kicked: after
+START_DEV the partition scan hangs under disk->open_mutex, and after
+END_USER_RECOVERY every read parks while the command returned 0. The
+server cannot fetch the canceled commands again, so the device can't
+serve I/O until it restarts anyway.
 
-The new route_nexthop_check() helper follows the same pattern as the
-existing route_{addition,deletion,replacement}_check() helpers.
+Return -EBUSY from START_DEV and END_USER_RECOVERY while ub->canceling
+is set. In ublk_ctrl_start_dev() check it and publish ub->ub_disk in one
+cancel_mutex section, and have ublk_start_cancel() read the disk in its
+cancel_mutex section. Today ublk_start_cancel() samples the disk before
+taking the mutex, so a server dying during its own START_DEV can mark
+the queues without quiescing a disk START_DEV published in between, with
+its first I/O past the canceling check. Now either START_DEV sees the
+cancel, or the cancel sees the disk and quiesces it before marking. The
+END_USER_RECOVERY check is best effort: the disk exists there, and a
+cancel after it is the ordinary death of the new server, which
+ublk_start_cancel() handles by quiescing and marking.
 
-Without "ipv6: Hold RCU when emitting route hardware flags
-notification", the IPv6 test case passes, but triggers suspicious RCU
-usage splats. The IPv4 test case is added for completeness.
-
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Link: https://patch.msgid.link/20261019140337.2886875-3-idosch@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261011063555.1142277-9-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking: the companion IPv6 fix is in this tree, the
-selftest applies cleanly, and the netdevsim code path it exercises is
-present. My verdict is YES: this is the regression test for a fix this
-tree already carries.
+# Backport review: "ublk: refuse to go live after an io command was
+canceled" for v7.3.6
+
+**Recommendation: backport.** It is the missing patch from a series
+whose other driver fixes are already in this tree. The tree is v7.3.6
+(Makefile 7.3.6, HEAD `1a0388846138e`). The commit is upstream as
+`7bf71ecab1c22`, merged through `for-7.4/block-20261021`.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Record: `selftests: netdevsim:`, verb "Add". Adds
-  IPv4/IPv6 tests for FIB hardware-flag notifications on routes that use
-  nexthop objects.
-- **1.2 Tags.** Record: SoB Ido Schimmel (author); Reviewed-by Eric
-  Dumazet and David Ahern; Link to the patch.msgid of patch 3 in the
-  thread (2/2 of the series); SoB Jakub Kicinski (net maintainer). It
-  has no Fixes:, Reported-by: or Cc: stable tag, which is expected for
-  this review.
-- **1.3 Body.** Record: the test adds a route with `nhid` and checks for
-  two notifications, the second carrying RTM_F_TRAP. The author says
-  that without "ipv6: Hold RCU when emitting route hardware flags
-  notification" the IPv6 case still passes but triggers suspicious RCU
-  usage splats. The IPv4 case is there for completeness.
-- **1.4 Hidden fix?** Record: no. It is a test only and changes no
-  kernel code. Its value is regression coverage for its companion fix
-  (patch 1/2).
+**1.1 Subject.**
+- Subsystem: `ublk:` (drivers/block/ublk_drv.c and
+  Documentation/block/ublk.rst).
+- Verb: "refuse".
+- Claimed intent: don't let START_DEV or END_USER_RECOVERY bring a
+  device up after one of its io commands was canceled.
+
+**1.2 Tags.**
+- `Assisted-by: LLM`
+- `Reviewed-by: Ming Lei` (the ublk maintainer, per MAINTAINERS)
+- `Signed-off-by`: Josef Bacik, Ming Lei, Jens Axboe
+- `Link:` msgid `...-9-tom.leiming@gmail.com`
+- No Fixes:, Cc: stable, Reported-by or Tested-by on this commit. The
+  series cover letter records Josef's Tested-by in v2.
+
+**1.3 Body.**
+- Since "keep a canceled FETCH round canceling until the server is
+  gone", a device whose FETCH round saw a cancel keeps its queues
+  canceling. START_DEV and END_USER_RECOVERY still bring it up anyway.
+- Without USER_RECOVERY, or with RECOVERY_FAIL_IO, every request fails.
+- With USER_RECOVERY, requests are requeued and never kicked:
+  - after START_DEV, the partition scan hangs under `disk->open_mutex`;
+  - after END_USER_RECOVERY, every read parks while the command returned
+    0.
+- It also fixes a race: `ublk_start_cancel()` samples the disk before
+  taking `cancel_mutex`. A server dying during START_DEV can then mark
+  the queues without quiescing, and the first I/O slips past the
+  canceling check.
+
+**1.4 Hidden fix?** No, it is an explicit fix. It finishes the job of
+the earlier series patch, which on its own turned an oops into a hang or
+a dead device.
 
 ## Phase 2: Diff
 
-- **2.1 Scope.** Record: one file,
-  `tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh`,
-  +66/-0. It adds `route_nexthop_check()`, `ipv4_route_nexthop_test()`
-  and `ipv6_route_nexthop_test()`, and puts both tests in ALL_TESTS.
-- **2.2 Flow.** Record: the tests create a nexthop on dummy1, start `ip
-  monitor route`, add a route with `nhid`, kill the monitor, count
-  notifications with the existing `route_notify_check`, then clean up.
-- **2.3 Bug category.** Record: none. It is test coverage for the fix in
-  7c9cb1edaf8fd.
-- **2.4 Quality and risk.** Record: it follows the existing
-  `route_{addition,deletion,replacement}_check` pattern. It cannot cause
-  a kernel runtime regression.
+**2.1 Scope.** In ublk_drv.c, about 34 lines added and 2 removed. The
+rest is 8 lines of documentation. Three functions change:
+`ublk_start_cancel()`, `ublk_ctrl_start_dev()` and
+`ublk_ctrl_end_recovery()`. It is a single-driver, surgical change.
+
+**2.2 Hunk by hunk.**
+- **`ublk_start_cancel()`:** `ublk_get_disk()` moves inside
+  `cancel_mutex`.
+- **`ublk_ctrl_start_dev()`:** under `cancel_mutex` it reads
+  `ub->canceling`.
+  - If it is set: `put_disk()` and return -EBUSY.
+  - If not: publish `ub->ub_disk` atomically with that check.
+- **`ublk_ctrl_end_recovery()`:** returns -EBUSY if `ub->canceling` is
+  set.
+
+**2.3 Bug mechanism.**
+- Primary: a logic/state error that produces a hang (requeue forever,
+  partition scan stuck under `open_mutex`) or a dead device.
+- Secondary: a race where `ublk_queue_rq` passes the canceling check
+  (`ublk_prep_req`) while `ublk_cancel_cmd` sees the request not yet
+  started and takes `io->cmd`.
+  - `ublk_queue_cmd()` (local line 2096) then calls
+    `ublk_get_uring_cmd_pdu(NULL)` and writes `pdu->req`, which is a
+    NULL-based oops.
+
+**2.4 Quality.**
+- The lock order `ub->mutex` → `cancel_mutex` already exists in this
+  tree:
+  - `ublk_ctrl_quiesce_dev()` (local ~5389/5403);
+  - `ublk_queue_reset_io_flags()` under `__must_hold(ub->mutex)`.
+- `ublk_get_disk()` only takes the `ub->lock` spinlock, so calling it
+  under `cancel_mutex` is safe.
+- The error path frees the not-yet-published disk correctly: no
+  `get_device`, state not LIVE.
+- False -EBUSY is not possible: `ub->canceling` is cleared only in
+  `ublk_reset_ch_dev()`, when the server releases. The flag can only be
+  set by the current server's own cancel. QUIESCE_DEV is not a concern,
+  because it requires the LIVE state.
+- Regression risk is low.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: the file comes from 19d36d2971e67 ("Add
-  fib_notifications test"), extended by 9ee53e37532f0 and 46f6569cf0754
-  (`kill_process`), all in this tree.
-- **3.2 Fixes tag.** Record: N/A for this commit. The companion
-  7c9cb1edaf8fd has `Fixes: 907eea486888` and Reported-by Sashiko.
-- **3.3 Related commits.** Record: the upstream parent b5dc3fde8b922~1
-  is 7c9cb1edaf8fd (patch 1/2). Its stable backport, 2c7d4e38337de, is
-  in this tree: `merge-base --is-ancestor` passed, so it shipped in
-  v7.3.6 or earlier.
-- **3.4 Author.** Record: Ido Schimmel wrote the netdevsim FIB offload
-  and notification code and this selftest.
-- **3.5 Dependencies.** Record: it uses `route_notify_check`,
-  `kill_process` (from `net/lib.sh`, sourced through
-  `forwarding/lib.sh:132`), `$IP` and dummy1, all present here. It
-  stands alone.
+**3.1 Blame.**
+- The disk sampled before the mutex comes from `82a8a30c581bb` (v6.15)
+  and `2fa9c93035e17` (v6.17, cancel_mutex).
+- The END_USER_RECOVERY path dates from 2022.
+
+**3.2 Fixes:** not present. The logical predecessor is upstream
+`4c454b5b2634d`, which is in this tree as `1f866a06b65ec`. It shipped in
+7.3.4 (and 6.18.64).
+
+**3.3 Series state in this tree.** Every other driver patch of the
+series is already in 7.3.6:
+
+| Series patch | Local commit |
+|---|---|
+| 01/12 | `1f866a06b65ec` |
+| 02/12 | `9a735ee97f7f3` |
+| 03/12 | `de0967c9aa6bb` |
+| 04/12 | `30638a05c1639` |
+| 05/12 | `f6dca20655bf1` |
+| 06/12 | `dc13a3396e505` |
+| 07/12 | `301e34ccf9a63` |
+| 12/12 | `829563900c2f7` |
+
+Only 08/12 (this patch) and the selftests (09–11) are missing.
+
+**3.4 Authors.** Josef Bacik is an established block/btrfs developer and
+reported the original bugs. Ming Lei is the ublk maintainer; he reviewed
+this patch and carried it in his series.
+
+**3.5 Dependencies.** All of them are present. `git apply --check`
+succeeds on 7.3.6, with line offsets of +3 and -2 only. The
+documentation hunk's STOP_DEV context from patch 07 is already in the
+tree.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** Record: `b4 dig` found "[PATCH net 0/2] ipv6: Fix
-  suspicious RCU usage in route hardware flags notification", a v1 only,
-  sent to `net` (the fixes tree). Eric Dumazet and David Ahern reviewed
-  both patches, and patchwork-bot shows it applied.
-- **4.2 Reviewers.** Record: the net maintainers and the IPv6 and
-  nexthop experts reviewed it.
-- **4.3 Bug report.** Record: no bug report applies to this patch
-  itself. The fix's report came from Sashiko.
-- **4.4 Series.** Record: 2/2. Patch 1/2, the kernel fix, is already in
-  this tree.
-- **4.5 Stable discussion.** Record: grepping the thread for stable, NAK
-  or backport found nothing. No objections were raised.
+**4.1 Thread.** b4 dig finds "[PATCH v3 00/12] ublk: don't dispatch to
+canceled io commands". Revisions: Josef's standalone v1 and v2 on
+2026-10-05, then Ming's series v2 and v3. The applied version is the
+latest.
 
-## Phase 5: Code semantics
+The cover letter says:
+- Josef reported three paths that oops on NULL `io->cmd` in
+  `ublk_queue_cmd()`.
+- Patch 8 makes routes 2 (partial FETCH) and 3 (user recovery) return
+  -EBUSY "instead of a live device failing every request".
+- Patch 8 is also why Josef's "point 4" (release work deciding "no disk"
+  before `ub->mutex`) gets no separate fix. The series relies on this
+  patch to close that hole.
+- The series was tested with all ublk selftests under lockdep; v1 was
+  also tested under KASAN.
 
-- **5.1–5.4 Paths exercised.** Record: `nsim_fib6_rt_add` calls
-  `fib6_info_hw_flags_set` (`drivers/net/netdevsim/fib.c:671`) from the
-  `nsim_fib_event_work` workqueue. That is the exact path the fix's
-  splat came from, and it is present in this tree.
-- **5.5 Similar patterns.** Record: the IPv4 equivalent
-  (`fib_alias_hw_flags_set`) already holds RCU. The IPv4 test only adds
-  coverage.
+**4.2 Review.** Recipients were linux-block, Jens, Caleb Sander Mateos,
+Josef and Li RongQing. Jens replied "Applied, thanks!" to all 12. There
+were no NAKs or objections.
 
-## Phase 6: This tree
+**4.3 Bug report.** Josef's report is referenced in the cover letter
+(oopses). I did not fetch it separately.
 
-- **6.1 Tree.** Record: `v7.3.6`. The test file exists, is listed in the
-  netdevsim Makefile, and the fix it covers is present.
-- **6.2 Apply.** Record: `git show b5dc3fde8b922 | git apply --check`
-  returned rc=0, so it applies cleanly.
-- **6.3 Existing coverage.** Record: the tree has no nexthop
-  notification test today.
+**4.4 Siblings.** Patches 01–07 carry Fixes: tags and most carry Cc:
+stable. 06/12 has a Fixes: tag but no Cc: stable. This patch has
+neither.
+
+**4.5 Stable list.** `~/stable-queue` has only patch 01 in
+releases/7.3.4 and 6.18.64. lore.kernel.org returned 403 and `lei` timed
+out, so I could not check the stable list itself.
+
+## Phase 5: Semantics
+
+- **Changed functions:** `ublk_start_cancel()` is reached from
+  `ublk_uring_cmd_cancel_fn()` and `ublk_batch_cancel_fn()`, which are
+  io_uring cancel callbacks on server ring teardown or exit. The other
+  two functions are control commands issued via `/dev/ublk-control`.
+- **Reachability:** userspace can trigger this with a ublk server whose
+  task exits partway through a FETCH round, or a recovery where one
+  queue's task dies before all queues are ready. With
+  `UBLK_F_UNPRIVILEGED_DEV`, an unprivileged server can do it.
+- **Related pattern:** the same check-and-mark-under-`cancel_mutex`
+  pattern already exists in `ublk_queue_reset_io_flags()` (from series
+  patch 01).
+
+## Phase 6: Local tree
+
+- **6.1** All the affected code is present. The local
+  `ublk_start_cancel()` still samples the disk outside the mutex (local
+  line 2765). START_DEV publishes `ub_disk` without any canceling check
+  (local 4671–4672). END_USER_RECOVERY kicks the requeue list
+  unconditionally.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this problem is in the tree.
 
 ## Phase 7: Subsystem
 
-- **7.1–7.2.** Record: networking selftests (netdevsim). Only test
-  infrastructure is affected, so criticality is PERIPHERAL. The area is
-  actively maintained.
+- ublk is block-driver infrastructure used by userspace block servers.
+  It is under active development.
+- Importance: IMPORTANT, a commonly deployed driver rather than core.
 
-## Phase 8: Impact and risk
+## Phase 8: Impact
 
-- **8.1–8.3.** Record: only kselftest and CI users are affected. It adds
-  regression coverage for an RCU fix already shipped in this tree, so
-  with lockdep/RCU debugging enabled, a regression of that fix would
-  show up.
-- **8.4.** Record: the benefit is modest (test coverage that matches a
-  backported fix). The kernel risk is zero. That trade-off favours
-  taking it.
+- **Who:** ublk users, especially those with USER_RECOVERY enabled.
+- **Trigger:** a server task exits during a FETCH round or before all
+  queues are ready. That is a crash or restart scenario, exactly what
+  recovery mode exists for.
+- **Severity:**
+  - On 7.3.6 without this patch: a hung partition scan holding
+    `disk->open_mutex`, reads parked forever after a "successful"
+    END_USER_RECOVERY, or a disk that fails every I/O. That is HIGH.
+  - The narrow START_DEV/death race can oops on NULL `io->cmd`. That is
+    CRITICAL but rare.
+- **Benefit:** high, because it completes a fix series that is already
+  partly in the tree.
+- **Risk:** low. The change is small, uses an existing lock order, and
+  returns -EBUSY only in states that are already broken.
 
 ## Phase 9: Synthesis
 
-- **For:**
-  - It is the companion test (2/2) of a fix already in 7.3.6.
-  - It applies cleanly and needs no other commits.
-  - It went through net (the fixes tree) and was reviewed by Eric
-    Dumazet and David Ahern.
-  - It cannot affect kernel runtime.
-- **Against:** it fixes no bug itself, and the IPv6 case passes even
-  without the fix; the regression only shows as splats in dmesg.
-- **Stable checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: FAIL on its own, but it is the test for a real fix
-     already backported.
-  3. Important issue: N/A (test only).
-  4. Small and contained: PASS (+66 lines).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **Exception category:** selftests that accompany a fix already in the
-  stable tree, which stable routinely takes.
-- **Decision:** keeping the tree's selftests in step with the fix it
-  carries is worthwhile and carries no risk.
+**For:**
+- It completes the in-tree series. Patch 01, shipped in 7.3.4, is what
+  causes the hang described here.
+- It closes a NULL-deref race.
+- The upstream series' design relies on it (Josef's point 4).
+- Reviewed by the maintainer, tested with selftests under lockdep,
+  applies cleanly, small.
+
+**Against:**
+- It adds an -EBUSY return from two control commands, which is a
+  userspace-visible change. Those states never produced a working device
+  anyway, so this is a corrected error, not a new API.
+
+**Stable rules:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (maintainer review, selftests,
+lockdep) |
+| 2. Fixes a real bug | PASS |
+| 3. Important issue | PASS (hang or dead device, plus a NULL-deref
+race) |
+| 4. Small and contained | PASS (~34 code lines) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS |
+
+No exception category applies.
 
 ## Verification
-- [Phase 1] Read the commit message and tags; confirmed it is patch 2/2
-  of a net series.
-- [Phase 3] `git describe HEAD` gave v7.3.6. `git log` on the test file
-  found 19d36d2971e67, 9ee53e37532f0 and 46f6569cf0754.
-- [Phase 3] Found upstream commit b5dc3fde8b922; its parent is
-  7c9cb1edaf8fd. The backport 2c7d4e38337de is an ancestor of HEAD, and
-  its message carries `Fixes: 907eea486888` and Reported-by Sashiko.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m` produced the
-  thread, which has review replies from Eric Dumazet and David Ahern and
-  the patchwork-bot "applied" mail. No stable, NAK or backport remarks.
-- [Phase 5] `fib6_info_hw_flags_set` is called at
-  `drivers/net/netdevsim/fib.c:671` in this tree.
-- [Phase 6] `git apply --check` returned rc=0. `kill_process` is defined
-  at `tools/testing/selftests/net/lib.sh:555` and reachable via
-  `forwarding/lib.sh:132`. `fib_notifications.sh` is in the netdevsim
-  Makefile.
-- Not run: I did not execute the test in a VM on this tree.
+
+- [Phase 1] Read the commit message of `7bf71ecab1c22` in linux-
+  next/master. It has no Fixes:, Cc: stable or Reported-by tags.
+- [Phase 2] Read the local `ublk_start_cancel` (2763),
+  `ublk_ctrl_start_dev` (4583–4723) and `ublk_ctrl_end_recovery`
+  (~5243–5276) to confirm the pre-patch behavior.
+- [Phase 2] Read `__ublk_abort_rq` (1661): it requeues with RECOVERY and
+  no FAIL_IO, otherwise it fails the request.
+- [Phase 2] Read `ublk_queue_cmd` (2096): it dereferences `io->cmd`
+  without a NULL check.
+- [Phase 2] Read `ublk_cancel_cmd` (2792): it skips tags whose requests
+  are started, otherwise it takes `io->cmd`.
+- [Phase 2] Lock order `ub->mutex` → `cancel_mutex` confirmed in
+  `ublk_ctrl_quiesce_dev` and `ublk_queue_reset_io_flags`.
+- [Phase 3] Series patches 01–07 and 12 are present in 7.3.6, confirmed
+  by searching for their subjects.
+- [Phase 3] `~/stable-queue/releases/7.3.4/` contains patch 01.
+- [Phase 3] Blame: `82a8a30c581bb` (block-6.15) and `2fa9c93035e17`
+  (for-6.17).
+- [Phase 3] `git apply --check` on 7.3.6 succeeds with offsets only.
+- [Phase 4] `b4 dig -a` and `-m`: v3 00/12 thread, cover-letter
+  rationale, Jens applied all 12, no objections in the thread.
+- [Phase 5] Callers of `ublk_start_cancel`: `ublk_uring_cmd_cancel_fn`
+  and `ublk_batch_cancel_fn`.
+- [Phase 6] `ublk_reset_ch_dev` clears `ub->canceling`; QUIESCE_DEV
+  requires LIVE.
+- **UNVERIFIED:** stable-list discussion (lore returned 403, lei timed
+  out).
+- **UNVERIFIED:** I did not compile the patched tree. Every symbol it
+  uses was confirmed to exist locally.
+- **UNVERIFIED:** I did not reproduce the hang or the race. The NULL-
+  deref claim comes from reading the code plus the cover letter's
+  report.
 
 **YES**
 
- .../net/netdevsim/fib_notifications.sh        | 66 +++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ Documentation/block/ublk.rst | 10 ++++++++--
+ drivers/block/ublk_drv.c     | 38 ++++++++++++++++++++++++++++++++++--
+ 2 files changed, 44 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh b/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh
-index 9896580c3d858..c49d6deb621a0 100755
---- a/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh
-+++ b/tools/testing/selftests/drivers/net/netdevsim/fib_notifications.sh
-@@ -8,10 +8,12 @@ ALL_TESTS="
- 	ipv4_route_deletion_test
- 	ipv4_route_replacement_test
- 	ipv4_route_offload_failed_test
-+	ipv4_route_nexthop_test
- 	ipv6_route_addition_test
- 	ipv6_route_deletion_test
- 	ipv6_route_replacement_test
- 	ipv6_route_offload_failed_test
-+	ipv6_route_nexthop_test
- "
+diff --git a/Documentation/block/ublk.rst b/Documentation/block/ublk.rst
+index ed3285e361ad5..f07611b0d4895 100644
+--- a/Documentation/block/ublk.rst
++++ b/Documentation/block/ublk.rst
+@@ -118,7 +118,11 @@ managing and controlling ublk devices with help of several control commands:
+   After the server prepares userspace resources (such as creating I/O handler
+   threads & io_uring for handling ublk IO), this command is sent to the
+   driver for allocating & exposing ``/dev/ublkb*``. Parameters set via
+-  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device.
++  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device. The command
++  fails with ``-EBUSY`` if an I/O command fetched by the current server
++  was canceled, because its io_uring is gone. The server can't fetch it
++  again, and the device can be started again once the server has closed
++  ``/dev/ublkc*``.
  
- NETDEVSIM_PATH=/sys/bus/netdevsim/
-@@ -269,6 +271,50 @@ ipv4_route_offload_failed_test()
- 	log_test "IPv4 route offload failed"
- }
+ - ``UBLK_CMD_STOP_DEV``
  
-+route_nexthop_check()
-+{
-+	local ip=$1; shift
-+	local route=$1; shift
-+	local nhid=$1; shift
-+	local expected_num_notifications=$1; shift
-+	local outfile
-+
-+	ip netns exec testns1 sysctl -qw net.$ip.fib_notify_on_flag_change=1
-+
-+	outfile=$(mktemp)
-+
-+	$IP monitor route &> $outfile &
-+	sleep 1
-+	$IP route add $route nhid $nhid
-+	sleep 1
-+	kill_process %%
-+
-+	route_notify_check $outfile $expected_num_notifications
-+	rm -f $outfile
-+
-+	$IP route del $route nhid $nhid
-+}
-+
-+ipv4_route_nexthop_test()
-+{
-+	RET=0
-+
-+	local ip="ipv4"
-+	local route=192.0.2.0/24
-+	local nhid=1
-+
-+	$IP -4 nexthop add id $nhid dev dummy1
-+
-+	# Make sure two notifications will be emitted for a programmed route
-+	# that uses a nexthop object.
-+	local expected_num_notifications=2
-+	route_nexthop_check $ip $route $nhid $expected_num_notifications
-+
-+	$IP nexthop del id $nhid
-+
-+	log_test "IPv4 route with nexthop object"
-+}
-+
- ipv6_route_addition_test()
+@@ -202,7 +206,9 @@ managing and controlling ublk devices with help of several control commands:
+   command is accepted after ublk device is quiesced and a new process has
+   opened ``/dev/ublkc*`` and get all ublk queues be ready. When this command
+   returns, ublk device is unquiesced and new I/O requests are passed to the
+-  new process.
++  new process. It fails with ``-EBUSY`` if an I/O command of the new
++  process was canceled already. The recovery can be started over once the
++  new process has closed ``/dev/ublkc*``.
+ 
+ - user recovery feature description
+ 
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 9a9b701e32ccb..b2a79735bd310 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -2773,9 +2773,11 @@ static void ublk_abort_queue(struct ublk_device *ub, struct ublk_queue *ubq)
+ 
+ static void ublk_start_cancel(struct ublk_device *ub)
  {
- 	RET=0
-@@ -385,6 +431,26 @@ ipv6_route_offload_failed_test()
- 	log_test "IPv6 route offload failed"
- }
+-	struct gendisk *disk = ublk_get_disk(ub);
++	struct gendisk *disk;
  
-+ipv6_route_nexthop_test()
-+{
-+	RET=0
-+
-+	local ip="ipv6"
-+	local route=2001:db8:1::/64
-+	local nhid=1
-+
-+	$IP -6 nexthop add id $nhid dev dummy1
-+
-+	# Make sure two notifications will be emitted for a programmed route
-+	# that uses a nexthop object.
-+	local expected_num_notifications=2
-+	route_nexthop_check $ip $route $nhid $expected_num_notifications
-+
-+	$IP nexthop del id $nhid
-+
-+	log_test "IPv6 route with nexthop object"
-+}
-+
- setup_prepare()
++	/* sync with ublk_ctrl_start_dev() publishing the disk */
+ 	mutex_lock(&ub->cancel_mutex);
++	disk = ublk_get_disk(ub);
+ 	if (ub->canceling)
+ 		goto out;
+ 
+@@ -4606,6 +4608,7 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
+ 		.dma_alignment		= 3,
+ 	};
+ 	struct gendisk *disk;
++	bool canceled;
+ 	int ret = -EINVAL;
+ 
+ 	if (ublksrv_pid <= 0)
+@@ -4696,8 +4699,24 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
+ 	disk->fops = &ub_fops;
+ 	disk->private_data = ub;
+ 
++	/*
++	 * A command of this FETCH round was canceled and can't be fetched
++	 * again, don't bring up a disk over it.  Check and publish the disk
++	 * in one cancel_mutex section: either this sees ub->canceling, or
++	 * ublk_start_cancel() sees the disk and quiesces it before marking
++	 * the queues.
++	 */
++	mutex_lock(&ub->cancel_mutex);
++	canceled = ub->canceling;
++	if (!canceled)
++		ub->ub_disk = disk;
++	mutex_unlock(&ub->cancel_mutex);
++	if (canceled) {
++		put_disk(disk);
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ub->ublksrv_tgid;
+-	ub->ub_disk = disk;
+ 
+ 	ublk_apply_params(ub);
+ 
+@@ -5271,6 +5290,7 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		const struct ublksrv_ctrl_cmd *header)
  {
- 	modprobe netdevsim &> /dev/null
+ 	int ublksrv_pid = (int)header->data[0];
++	bool canceled;
+ 	int ret = -EINVAL;
+ 
+ 	pr_devel("%s: Waiting for all FETCH_REQs, dev id %d...\n", __func__,
+@@ -5294,6 +5314,20 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		ret = -EBUSY;
+ 		goto out_unlock;
+ 	}
++
++	/*
++	 * As in ublk_ctrl_start_dev(), a canceled command can't be fetched
++	 * again.  Best effort: the disk exists here, and a cancel after this
++	 * check is the ordinary death of the new server, which
++	 * ublk_start_cancel() handles by quiescing and marking.
++	 */
++	mutex_lock(&ub->cancel_mutex);
++	canceled = ub->canceling;
++	mutex_unlock(&ub->cancel_mutex);
++	if (canceled) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ub->ublksrv_tgid;
+ 	ub->dev_info.state = UBLK_S_DEV_LIVE;
+ 	pr_devel("%s: new ublksrv_pid %d, dev id %d\n",
 -- 
 2.53.0
 
