@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849876;
-	b=JTJT1Ame+XjuuPusCxoT+QdMaNsPxK5O6MEMzGMrdg6/vTKEsi3LMshfr6Sdsqj0wurO
-	 h30iXaL0cBcBbU2wJQSwepnVgGVjm5RIK3RhbxFCmk6elxs14YLpVBLpIUsyKQCcrVmUg
-	 jp4Q8+LGflowamNhZ67K/As1Ys9S9xU9XZcLpHiYyniFwl8WBhE2lMZ3G1T9UHRKnWiDo
-	 Mgi2V06EwUIDgb2MyFff1hrJxd9FF6C3fGFRLEdx0CR2jE2TIui1CfyovwarNy6BEuWqg
-	 jdh0Jr7a31I8kB5S+EdJ+4ZScKQ4/uefNeGyU9XRKhW0IuZN/rJjiGJ3BEukWzDjQlw==
+	t=1797849887;
+	b=Rk5EACRYsd2zwVH88pBMZlJdJykcoYDDbvhByKxQrpscoXy4TJoudR1R/x8xZz50Qqik
+	 w6Zha+ZYUf/yr0YBG8i0fU2u3xEB+Ad/VLDemABNcNNlvH/V4njrulVvjVvXPM60yuVRC
+	 tz1l2EWKEnbwX8ZNuL/HGqDoPTwj9LoU6QRCCDnv5sQ5EasJFnqLRSsJB2E8NezAf8WEC
+	 uzLCEhK03hsKoBwyXR4cl5QtcTNWjjYq0t18hmpT2hvFta5bzZSF59o/QlbPCSfcylKqN
+	 La+iaXKAp92Ev7tkMq4o6c9rRzgqvEL0C1ejaN69SHo3KiIG3LacH5H0a7DHgpEkWOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849876;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Gu0hPbiQXIrAdQHlFAq8SB2hSarU9c/hLtGr9mn1ky4=;
-	b=mzjMcbJAsBXANd0xGmPTGiAWokFUskBVK3Kqc3Ch+46RZhKKsIEPOEBdci7yHZ147jML
-	 RCldPagNAwsmWrMir5SsnFHPz/+4CkMK/6YpkpxparnNBIW2FCABD8uV+Bod6Tqbkbzb6
-	 L94DCY6xj1EpoHu0mJ7DtwKoys2rFkxe75nWk+UDiIOxTWzU36FZrf+NHbzxNSxSgD8k2
-	 rXBJr8vLYRorlIVZ0dyiXgdI+ozmeOnRzlEkgk28tjdb+9LF51CXDyvzb7N1l72uKKfOr
-	 3QU25lbLEsZ47Oif8aaEGByjM6m2wMjWy20O9UNQospzpF2M6hMP2tNVpHEyDMnRgwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849887;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NQfoRRT9tFHECBrIATztWxZ1bBREUZ2UN/yfArQX4rU=;
+	b=YhNyUCSWDdX1GBUoL3Zt/+bzRzosRUUniES8hlGiD4brVsuiIkbUPvjp3KlAsR6Uih7x
+	 vbFUNeoCLd6JpUS2fnWdSUca9RYMFbg4TzSENLflwaWsaqtyp1r+l36vKi2b2UdqrmYqL
+	 GwasKfQTGCeyK22aiDSaerRlehDhJNNR7bstA0cKH9gzzrGjZk/vMakrHoJ9BwnMJ5lxg
+	 Bg5WpKLCJgsICcjrrEd/G3PTxThq1aXBwnxhYALwppS/j2PdBunHDkRXtLdbV2eLlUMRl
+	 pibz213NRF5ieO/IZ2cF/FSn5jYwAQ2X9tU2gKK5G4zU4sDdYm6a2lw/tLGlkb0IF/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="FGNhVk1/";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASqA2ySv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54ED606A332;
-	Mon, 21 Dec 2026 10:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54ED606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1629C606A31A;
+	Mon, 21 Dec 2026 10:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGNhVk1/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797849876; x=1829385876;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Gu0hPbiQXIrAdQHlFAq8SB2hSarU9c/hLtGr9mn1ky4=;
-  b=FGNhVk1/4A58hykgR2bxaRpFFfAx5rjJKpb106FGX95rGrHkvP2VjDyg
-   Qvr4JUH9j5hVm+AMFveftRoouVJ7BeFaVkCPUyhra2oNQZNk0ERrv35XE
-   9H2iRj4CrtqTfQeKyUWgmSPaUqyfDgKAWhFVC6iLu4fauD0iLA2+h6B3g
-   Jns9MA9zTc6hB4aOqdUGohx3MdnCNnWa7CZ5awLngma1QBV/b4paJR9+a
-   i4vWRV1RV+M6Ckgppb3q8F8XqnHzL5+wYyEvdIAm7CXV8zrKa6bzw3pqu
-   IlZHLeZJliP6SWz9O/ZVhJ0Tlw6M/SQ3w2iyMj4opnjx07W0IWwH+cVZO
-   w==;
-X-CSE-ConnectionGUID: zWd98PgNQLG+cn7pAsUmPA==
-X-CSE-MsgGUID: 6I7y/dirTeOwNkQao5QQqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6814275"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6814275"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:44:35 -0800
-X-CSE-ConnectionGUID: Y8KeJUJKQDqZuVA/0hM2MA==
-X-CSE-MsgGUID: W6C1rXIzRlCxCI6ZrslPhg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18926474"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:44:32 -0800
-Date: Mon, 21 Dec 2026 12:44:28 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siratul Islam <siratul.islam@linux.dev>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
-Message-ID: <aykDDBYFBlZQEbrU@ashevche-desk.local>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
- <ayW4OmfHo2NAMdKc@ashevche-desk.local>
- <tencent_33D0154E10450E94AF4C884E060EA77E020A@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASqA2ySv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75DD1F000D9;
+	Mon, 21 Dec 2026 10:44:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797849886;
+	bh=NQfoRRT9tFHECBrIATztWxZ1bBREUZ2UN/yfArQX4rU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ASqA2ySvvBkL0n4/dYT+rmWhJo0K9Hx38xpPm3g5+gluqv2W+kv0FJUJzDCKW7G3G
+	 Y6FQAo3XYiXlyIMTQ1e0WS3USbZnx5fjJTgAvjoTSFxRW04cM21KMenkZDRjEqWVWS
+	 6j6Fpajl2m50unXJJSBHqGhkw7pXM4ZeaxXEZdzty+Xj3wxzTrAJ9ArUZIrPS/lVBs
+	 Ehv8zk8z5jQv03TM1yPreAKLoPSw+jSH4fVLygACSqtlm868Xs/3pj7s9WFNTIXXd9
+	 y7a0lt9yord3QXhlyjRx0D3Ob0zuhAL807VAtwUZjJ+N8Md7pX16rrddv4HWVaY9A0
+	 FhvCK9JfPnrPw==
+Date: Mon, 21 Dec 2026 11:44:43 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Devon Openheim <devopenm@proton.me>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: display: panel: Add Renesas
+ R63350-based panels
+Message-ID: <20261221-light-tactful-tarsier-4a1691@quoll>
+References: <20261209-renesas-r63350-panel-v1-0-7b15fc57c50d@proton.me>
+ <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,38 +63,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <tencent_33D0154E10450E94AF4C884E060EA77E020A@qq.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261209-renesas-r63350-panel-v1-1-7b15fc57c50d@proton.me>
 
-On Mon, Dec 21, 2026 at 01:11:35PM +0800, NanamiKite wrote:
-> On Sat, 19 Dec 2026 00:48:26 +0200, Andy Shevchenko wrote:
+On Wed, Dec 09, 2026 at 04:54:40PM +0100, Devon Openheim wrote:
+> +title: Renesas R63350 based MIPI-DSI panels
+> +
+> +maintainers:
+> +  - Devon Openheim <devopenm@proton.me>
+> +
+> +description:
+> +  The Renesas R63350 is a MIPI-DSI LCD DDIC used in 1080p video-mode
+> +  panels, including the 5.2-inch Tianma panel in the Motorola Moto G5S
+> +  (whose exact Tianma module model number is undocumented).
+> +
+> +allOf:
+> +  - $ref: panel-common.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - motorola,montana-r63350-tianma
 
-...
+Usually this is followed by IC compatible.
 
-> > > +	.reg_bits = 8,
-> > > +	.val_bits = 8,
-> > > +	.max_register = QMI8658C_REG_RESET,
-> > > +	.rd_table = &qmi8658c_rd_table,
-> > > +	.wr_table = &qmi8658c_wr_table,
-> > > +	.precious_table = &qmi8658c_precious_table,
-> >
-> > No cache? Why?
-> 
-> v2 used REGCACHE_MAPLE, and I dropped it in v3 following Siratul's
-> review since this initial driver does not use regcache_sync() or
-> runtime PM. Active scale and ODR indices are kept in struct
-> qmi8658c_data and CTRL2/CTRL3 are always written as full bytes
-> without read-back; runtime reads only touch volatile data registers
-> and STATUS0 (CTRL1 is only accessed during init/teardown). Adding a
-> cache makes more sense when runtime PM is added later.
+> +
+> +  reg:
+> +    maxItems: 1
 
-Then add a comment explaining this in a summary.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+Krzysztof
 
