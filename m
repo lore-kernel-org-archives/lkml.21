@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797893581;
-	b=4azJiiyx39ZfJTbwVdh15oHk+lxdEkUXq7XBZHhCj4lUDl544uApQlhUhVM/VpuhcihS
-	 IvPHDiC+tW0Eeim/VPWzYnEk1NUt6LuYIP3QnaDFN2Gse8DweLYzhK7/nNheQ4inAn4U3
-	 Gk2PJZyDVFyJy5AL3NqaM/tzjstRMSSYxyBzU4fOpxCdGWY7fA/5OYugbzuLsQVnt7RbP
-	 +tpqHugYbVcGLV7wVI4fIDCEtWNyuuSOTU9POhezeHRzqzFtdYT8Kw6vG9Ve/PIlAlPV1
-	 ZVgvf14BZh2GBoT8kv/CHsNCTy+Pt0eTFdId1ZxtxkURxfnf4bp5VbtN45avTvydQLw==
+	t=1797893583;
+	b=UxpNZskDCTVCRqShHYkbJOduRKvP+uq5maNnzRSPznCnbro/x8XMhp9EGZ8/eCAZJ1ye
+	 /DZuxMF6ICDosUq0Viuve3av6CkWKs4aHPXjfl6rpoeVPQIXrRpg4CS8s0o/i8YhHy6ia
+	 v6XBz3YUAwXFxjW33+Uq3OdPrcSlWMuZY8yTHojaq/riRTXvKpxpHP1QGkabQmhuVbq9v
+	 D1Pi2duf4ggH1i34oOC1bKiImi4WMuSTPOgiyVFXP8Pj0iqD5/eGjEuc4+v2GkAiYTu5H
+	 4neQh4PxVlknBl7G2IQWQfmWGO9Px/kmtEZDWoE5KKVcdpUYzFecdeqnB84IdG50fPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797893581;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dYZDHhInYHuSUkLZAhj2DwFSfer8Sm0p2bvmdPV+gw4=;
-	b=A8rfreG0WV7KSsHPWz+Pv0IPF88aKjNojRhUk/EGpW/oMI2jy+piDVXd+s3zCGey7eL1
-	 Nf1BAjlbEQDyiHVstxfnTBl6jiw7EWvOfT5vPkOM0WmdSDG7cFe7qF4k8VRIw0lsGSAVM
-	 wn+zwzbfn4mPcNM+5RDlmt6yPfyT6cR0S5VM7quNZW8Z3SWiV/pkd3RM6UvfndI12jNNf
-	 m2sczzwPUa80sqR7UIZ1QPkeMAN8H/iRlAS7o3vBpbYFhDfWzKe5XpPxc7KSyme+6zcov
-	 ep6DzhE3WTDcWt+Ur/upuU5ZZ57skKjhlgtrnez6CJd1L58Q+9HaGHf+39lxh1drhuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797893583;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=KO9pd4GOx3cWCR4nd3NVR/mLd0n+nuUahNnueLpxAYw=;
+	b=ppBjnjj0VH8YynMwDhBJszQVdy3C2ejp7BSIauWvtBJrJxnJBOerIASeqarQ1ey/G04M
+	 HyW6xGuxaKSYTeMRbrfVqo/DGwZOJjiyvdq26N0iOBk20wI7bAX9/BcLbyt8kEWwFwWWx
+	 wR1EbMDOyf3Ft2vtEQxHPXr+CqkZX5DJXqpOzDxe7XAi3yY9bJ0h6y1TOx+gPeH6/5FZC
+	 WtNUwPXfsAstKAUyFqvafwViSgFz29ufbCAOgXCtsX3ZbirTdvB8h/ZezjbS81p24Kqxe
+	 J3ZVn+wwdKVUtrV0HFmjdiRDEbSymYLaj33SSCe8QCiLWy3nihsoGXuwIUGLttxzJRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PZgvdGhM;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1760A606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:52:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1760A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=FPBkbofE;
+	arc=none smtp.remote-ip=84.16.66.170
+Received: from smtp-42aa.mail.infomaniak.ch (smtp-42aa.mail.infomaniak.ch [84.16.66.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F053606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:53:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F053606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PZgvdGhM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=dYZDHhInYHuSUkLZAhj2DwFSfer8Sm0p2bvmdPV+gw4=;
-	b=PZgvdGhMwAPHZuXvq/b/nQoNlmf9pbqW24PznU0yoGy3hc8frksEnBdQGggHaw
-	QCIGwz1O4j5vZ560L+EjjDMQIeawOrT5kFFwgJ0NK8Fudzar5WFZ+1J73oxJMdnk
-	qmVkfgDt//cbMzRNXLTRnGjOKAB/MsMNy/aEUO8a/Os+s=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgAnGSHIrSlryGq_AA--.65171S2;
-	Tue, 22 Dec 2026 06:52:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAH8unGrSlrTkYzAQ--.49981S2;
-	Tue, 22 Dec 2026 06:52:56 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Dave Penkler <dpenkler@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [BUG] gpib: deadlock between board->big_gpib_mutex / user_mutex and
- kthread_stop(autospoll_task) in iboffline()
-Date: Tue, 22 Dec 2026 06:52:55 +0800
-Message-ID: <179789357509.243262.8411818569422571828@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=FPBkbofE
+Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtYSR0LyBzf4M;
+	Mon, 21 Dec 2026 23:52:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797893574;
+	bh=KO9pd4GOx3cWCR4nd3NVR/mLd0n+nuUahNnueLpxAYw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=FPBkbofEJ22HT5GAFiMhHTpBhcuJhbZJxlLgLGSVROX2AK6DJ0ix3LWudPd9F53B5
+	 OcDFKP52RpmFkTTzcZhJBEFeOCcrv7gPKCORlEs+FQXYLv3ekdd1Y2I/7W5Ed3m0se
+	 WMf77H7FjaZ+13BRYoEvbT8jhEJeofrflJ5Wz9Lw=
+Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtYSP19s4zNvv;
+	Mon, 21 Dec 2026 23:52:53 +0100 (CET)
+Date: Mon, 21 Dec 2026 23:52:52 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
+	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+Message-ID: <20261221.laivaiW7eid0@digikod.net>
+References: <20261117101845.2523770-1-mic@digikod.net>
+ <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com>
+ <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+ <20261219.phepheiYa2ih@digikod.net>
+ <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+ <20261221.Gie0aere7fiz@digikod.net>
+ <CAHC9VhTQ9kW=x0aW21nBO-ARHD28Lq+bQdUk_q7AA=w=aMzzYw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,107 +79,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgAnGSHIrSlryGq_AA--.65171S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrykXrW8WF4xtr4rJr15XFb_yoWrZFWrpF
-	W3WF13Jr1UKr92vFWjq3W3ZrW09anrGFWUJ3s7Ca4rGF1q9Fy0vayqqa4rAryrArWUA3Wj
-	yr18urW0gF4kZw7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij
-	64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
-	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_
-	JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IUejZX7UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGspRmUHWwAAs7
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHC9VhTQ9kW=x0aW21nBO-ARHD28Lq+bQdUk_q7AA=w=aMzzYw@mail.gmail.com>
+X-Infomaniak-Routing: alpha
 
-Hi,
+On Mon, Dec 21, 2026 at 01:07:17PM -0500, Paul Moore wrote:
+> On Mon, Dec 21, 2026 at 9:34 AM Mickaël Salaün <mic@digikod.net> wrote:
+> > On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
+> > > On Sat, Dec 19, 2026 at 5:34 PM Mickaël Salaün <mic@digikod.net> wrote:
+> > > > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> > > > > On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
+> > > > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > > > > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
+> > > > > > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
+> > > > > > > > >
+> > > > > > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
+> > > > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> > > > > > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
+> > > > > > > > > internal check.  They use cap_capable() instead of capable() on purpose:
+> > > > > > > > > other stacked LSMs should not have to authorize these capabilities,
+> > > > > > > > > which may mean something else for their security model.  This also hides
+> > > > > > > > > these capability uses from LSMs that restrict capability use in general:
+> > > > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
+> > > > > > > > > from managing AppArmor policy.
+> > > > > > > > >
+> > > > > > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
+> > > > > > > > > it calls after cap_capable().  Only LSMs that implement this new hook
+> > > > > > > > > see these checks, so LSMs that only implement the capable hook are still
+> > > > > > > > > not asked about another LSM's policy, and the calling LSM's own capable
+> > > > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
+> > > > > > > > > the capability guards, so that BPF LSM programs can tell these checks
+> > > > > > > > > apart, and so that an LSM calling the helper can recognize its own
+> > > > > > > > > checks.  Landlock implements this hook in the next commit.
+> > > > > > > > >
+> > > > > > > > > The new hook changes nothing for current users of the capable hook, and
+> > > > > > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
+> > > > > > > > > the caller's would not keep this property: BPF LSM programs attached to
+> > > > > > > > > the capable hook would start seeing, and could deny, these checks after
+> > > > > > > > > a kernel update, and the other MAC LSMs would be asked about another
+> > > > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
+> > > > > > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
+> > > > > > > > > explicitly ignore the flagged checks.
+> > > > > > > > >
+> > > > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > > > > > Cc: Günther Noack <gnoack@google.com>
+> > > > > > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> > > > > > > > > ---
+> > > > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > > > > > >  include/linux/security.h      |  9 +++++++
+> > > > > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
+> > > > > > > > >  3 files changed, 58 insertions(+)
+> > > > > > > >
+> > > > > > > > My apologies, you had a couple of patchsets in flight with similar
+> > > > > > > > names and when I was clearing out my review queue I mistakenly thought
+> > > > > > > > this was superseeded by the patchset below (based solely on the name).
+> > > > > > > > I'll try to get to this today, this weekend, or early next week.
+> > > > > > > >
+> > > > > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
+> > > > > > >
+> > > > > > > I'm quickly skimming the code and descriptions and I thought I would
+> > > > > > > put this out for a quick sanity check: this patchset allows any LSM
+> > > > > > > that registers a security_capable_lsm() to enforce policy on other
+> > > > > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+> > > > > >
+> > > > > > Yes.
+> > > > > >
+> > > > > > I was wondering whether there would be objections on those grounds.  But
+> > > > > > it's what landmark needs (well, wants).
+> > > > >
+> > > > > Yeah, to be honest I'm kinda surprised this was even proposed, but I
+> > > > > guess it doesn't hurt to toss an idea out to see if there is any
+> > > > > interest.  However, in this particular case I'm not convinced the new
+> > > > > security_capable_lsm() hook has much value as it is currently
+> > > > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
+> > > > > behavior in SELinux at this moment (patch 5/6).
+> > > > >
+> > > > > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
+> > > > > is being introduced as a way of enforcing a capability check on a
+> > > > > specific LSM.  Unfortunately, the only LSM to register a callback in
+> > > > > this patchset is Landlock, and it ignores the LSM parameter, removing
+> > > > > the only thing that makes this hook unique, effectively turning this
+> > > > > into another security_capable() hook.  This is not a very convincing
+> > > > > argument for the new hook.
+> > > >
+> > > > The reason for the separate hook is to preserve what the existing
+> > > > capable hook sees. These call sites deliberately use cap_capable() so
+> > > > that existing capable consumers aren't asked to authorize capability
+> > > > checks that guard another LSM's policy. Changing the call sites to
+> > > > security_capable() would expose these checks to those consumers,
+> > > > including existing BPF LSM programs. The separate hook keeps the
+> > > > commoncap check and lets interested consumers opt in.
+> > > >
+> > > > Landlock applies the same restriction in both hooks, but the distinction
+> > > > is which consumers are called, not how Landlock decides. Landlock
+> > > > doesn't need the LSM ID, and I'd leave it out unless there's a concrete
+> > > > use for it.
+> > >
+> > > There is no practical distinction in this patchset, and the argument
+> > > that this new hook is different from the existing security_capable()
+> > > hook simply because no other LSMs (currently) provide a callback
+> > > implementation is tenuous at best.
+> >
+> > Does that mean that you're ok to just use the security_capable() hook?
+> 
+> Please re-read my response from December 13th where I said the following:
+> 
+> "If Landlock wants to enforce [spello fixed] capability restrictions
+> on other LSMs, LSMs that have explicitly avoided this in the past, I
+> think Landlock first needs to convince those other LSMs to use
+> security_capable()."
+> 
+> > How would current LSMs handle their own capability checks?
+> 
+> That is up to the individual LSMs.
+> 
+> > > > > Even if Landlock incorporated the specified LSM into the capability
+> > > > > check, I'm not convinced this is a good idea, or even in keeping with
+> > > > > the basic concept of capabilities.  If Landlock wants to enfoce
+> > > > > capability restrictions on other LSMs, LSMs that have explicitly
+> > > > > avoided this in the past, I think Landlock first needs to convince
+> > > > > those other LSMs to use security_capable().
+> > > >
+> > > > Wherever the kernel checks a task's capability to authorize an
+> > > > operation, that check should be subject to LSM mediation. That includes
+> > > > checks made by SELinux. A direct call to cap_capable() checks the
+> > > > capability without invoking the LSM capability hooks, so other stacked
+> > > > LSMs cannot deny that capability use at this call site.
+> > > >
+> > > > In the SELinux case, Landlock would enforce the task's restriction on
+> > > > using CAP_MAC_ADMIN, not decide what a security context means or
+> > > > whether SELinux policy allows the operation. SELinux would still make
+> > > > its own policy decision. I'd keep SELinux in scope for the design
+> > > > discussion: the goal is to mediate the task's use of the capability
+> > > > without changing what existing capable consumers see or how SELinux
+> > > > makes its own policy decision.
+> > >
+> > > As I mentioned in my last response, I see no reason to change the
+> > > existing SELinux behavior.
+> >
+> > Do you think SELinux is special wrt capability checks?
+> 
+> I think every LSM is allowed its own security model.
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-deadlock in the GPIB core when iboffline() stops board->autospoll_task
-while board->big_gpib_mutex is held (as well as a related lock-ordering
-hazard involving board->user_mutex).
+Agreed. SELinux decides what its policy allows, and Landlock's model is
+to let a sandbox restrict the use of any capability, regardless of where
+in the kernel it's checked. The question is whether Landlock (or any
+other LSM) should also be able to deny a task's use of CAP_MAC_ADMIN
+when SELinux makes the check, just as it could when the check comes from
+elsewhere in the kernel. That wouldn't let Landlock (or any other LSM)
+grant the capability or override a SELinux denial.
 
-I am sending this as a bug report rather than a patch because simply
-dropping board->big_gpib_mutex around kthread_stop() does not resolve
-the interaction with board->user_mutex or concurrent ioctl / driver
-unregister paths.
+If some capability checks bypass the LSM hooks, a stacked LSM cannot
+enforce a restriction on every use of a capability.
 
-1. Deadlock between ibioctl(IBONL) and autospoll_thread()
-----------------------------------------------------------
-In drivers/gpib/common/gpib_os.c:605, ibioctl() acquires
-board->big_gpib_mutex at line 618 via mutex_lock_interruptible(), and
-under case IBONL: (lines 631-633) calls online_ioctl() (gpib_os.c:1407),
-which calls iboffline(board) at line 1442 while still holding
-board->big_gpib_mutex:
+Is your objection to that additional denial, regardless of which hook
+provides it?
 
-  ibioctl() (drivers/gpib/common/gpib_os.c:618, acquires board->big_gpib_mutex)
-  -> online_ioctl() (drivers/gpib/common/gpib_os.c:632, :1442)
-  -> iboffline() (drivers/gpib/common/iblib.c:240)
-  -> kthread_stop(board->autospoll_task) (drivers/gpib/common/iblib.c:250)
-
-Meanwhile, autospoll_thread() (drivers/gpib/common/iblib.c:165) acquires
-board->big_gpib_mutex in three places before checking
-kthread_should_stop() or completing an iteration:
-
-  - autospoll_wait_should_wake_up() (drivers/gpib/common/iblib.c:151-163),
-    called from the wait_event_interruptible() condition at line 175,
-    which calls mutex_lock(&board->big_gpib_mutex) at line 155;
-  - the active-check after waking up (drivers/gpib/common/iblib.c:180);
-  - autopoll_all_devices() (drivers/gpib/common/gpib_os.c:278-309), called
-    at iblib.c:189, which acquires board->user_mutex (line 282) and then
-    board->big_gpib_mutex (line 284).
-
-If autospoll_thread() blocks on board->big_gpib_mutex while iboffline()
-holds it and waits in kthread_stop(board->autospoll_task), both threads
-deadlock.
-
-2. Why simply dropping big_gpib_mutex is insufficient
------------------------------------------------------
-1) board->user_mutex vs. kthread_stop() deadlock:
-   Userspace can acquire and retain board->user_mutex across ioctls via
-   IBMUTEX -> mutex_ioctl() (drivers/gpib/common/gpib_os.c:672-673,
-   :1701).  If a task holds board->user_mutex and issues IBONL (offline),
-   iboffline() calls kthread_stop(board->autospoll_task) while
-   autospoll_thread() may be blocked in autopoll_all_devices() at
-   mutex_lock_interruptible(&board->user_mutex) (gpib_os.c:282).  Because
-   kthread_stop() does not deliver a signal to wake an interruptible
-   mutex wait, autospoll_thread() remains blocked on board->user_mutex
-   while the holder waits in kthread_stop().  Introducing a separate
-   online serialization mutex above big_gpib_mutex also creates a
-   user_mutex -> online_mutex -> kthread_stop() -> user_mutex cycle.
-
-2) Unsynchronized callers across IBONL and gpib_unregister_driver():
-   Unlocking board->big_gpib_mutex for IBONL requires coordinating
-   online_ioctl() (including board->config.init_data at gpib_os.c:1422-
-   1446), gpib_unregister_driver() (gpib_os.c:2110-2111, which calls
-   iboffline() and clears board->interface without big_gpib_mutex), and
-   long-running I/O ioctls (IBCMD/IBRD/IBWRT/IBWAIT) that also drop
-   board->big_gpib_mutex (gpib_os.c:744, :769, :800; iblib.c:652).
-
-3. Possible fix directions
---------------------------
-1) Signal or check a board-offline / stopping state before waiting on
-   board->user_mutex in autopoll_all_devices() (or avoid holding
-   user_mutex across IBONL offline transitions / use
-   mutex_trylock(&board->user_mutex) when kthread_should_stop() is
-   checked, or wake/interrupt the kthread cleanly).
-2) Define a clear lock hierarchy between online/offline teardown
-   (including drivers/gpib/include/gpib_types.h struct gpib_board),
-   gpib_unregister_driver(), and board->big_gpib_mutex so kthread_stop()
-   and board->interface->detach() are serialized without holding locks
-   needed by autospoll_thread().
-
-I have not reproduced this on hardware; it was found by code inspection
-against v7.4-rc4.  Maintainer guidance on the preferred locking design
-would be appreciated.
-
-Thanks.
-
+> 
+> > Why do you think SELinux behavior would be changed with this series?
+> 
+> I read the patchset.
+> 
+> -- 
+> paul-moore.com
+> 
