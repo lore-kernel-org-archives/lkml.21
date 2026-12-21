@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875304;
-	b=JpaoxcOFptoMlb7YsZg+rrxriyJ5Wmi+q4y0boWdxnZhcXPuyZnPkRSkM7qu6kxr46OB
-	 rF7PLp/6HyglwmZqScjd3S/GVY1fhW7SrEYbg1Cj3bQGb4smK7HuO/wyAEjCEeGMpz/wa
-	 bqmkJRMYey3vKAG7WORxdSjw7xsxlaVl+RhVFi4jotF/Dul29MoIhSfvhyXCzF5sN4eFl
-	 E54NebnTyALQVMLNbX/mKVknhNlQks/7ZSV5zGpADbfZOSSyWG8Yu8aEIl9bAFdZXay5a
-	 MSiV/6IVUBXnL4pbiZxvd36yF2vR3UXonUAdlYzZ5F2Niibu3VItnROqaO7adDynZHQ==
+	t=1797875308;
+	b=RooncCjLhpQFIkAAbPXTHxV2bjNBXX9JCDiXvIGFLFzNZDpV8LSZZ5ROyNAP0TeCOIUI
+	 AUSpFRAZ/0bruzf9a4jTFKltsT82RlefrpSZmj2xFSVy1NMZT48wDZt3X82mlmy0c75rB
+	 jrGciSHZg75FfNfkjyE30bgxc4E7EgIxPfrjQcAb9tWFRzIGgz7bb5IV2s7Aurcfeo+3S
+	 roh1D+ohg9HuwxMwv8+3NWG2uZtUxQRvS9tvEf+TNEZOO71hQhdUuzA+gnwgAqdynaxWi
+	 E4BbKUBoyQ9W2GfrF/IAS+qdEFVMBHFkOt779OdmCC0jP4avnMdmbXhjrWxmpP8UtHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
-	b=GD5DjubXi39Y9O00IczF4izHeHYz8YInwmxeCgyQpQPcyMy8KmuPlTnlxGjUE3F0sX4V
-	 aZbj+d1V4J61Kc3PUytOdobIxvDgBqZf2Mvtvze0skH7/4Y0m2ssV95D4Af3GLDOPVms2
-	 4YOmvCBSm77DDwFtsdPWYYUEaNmwF++MNQoh05WtzIN+3d7W62+00S5uuy7uu0pFGv/hA
-	 SQ8lFJ6Ro9Z2ZQhFbvIVOfawQuqBJfBA/biARlu74cYlQi6tYFV2s82M8sfIf0zP0+iSZ
-	 wPvn+PIoGzoy6znbQKRmTHByKkFcCyGyww+bdrL52pCchaP+P70wox8Sb+z/JEdX5/g==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=qBc4Kj//RN8mXKdXGAW1qB31ZqCHWNgB1MGPXT2j8MY=;
+	b=iLukSCdoq1knPVeOdGDcqPmFL5nfvh1XeCg0zhVZW1vD3vv/1M/PAJQu8+/5G8uiW4Q1
+	 hGVExaKjymyr0uQxKoud10qDY3/f662KgpYleicwFvKmsnHda01ur9Zc9vhu2Cwy2DmP8
+	 JJJ03z1Pe5NuMRUSKGbuF/WqmQfUS1Rg1oO2tJ3okdpU5VWCOcT0Yi8H6X9v15D3j71ml
+	 yJMQEp48qZj2itOyWvaY6daMC6FuAP5rHcWgY7LGp7CP9Nn1qChOnCKueA8f/JlGyF82m
+	 U9Bz8GTzobHLW4jDQVO3z195K2vHWacZL0ZzPXz497bHVYeLavQMNonGIBScXqXsutw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fErE0FAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F06074FAE;
-	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D1F60D51F1;
+	Mon, 21 Dec 2026 17:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB771F000D9;
-	Mon, 21 Dec 2026 17:48:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fErE0FAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70BEC1F000DA;
+	Mon, 21 Dec 2026 17:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875304;
-	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
+	s=k20260515; t=1797875307;
+	bh=qBc4Kj//RN8mXKdXGAW1qB31ZqCHWNgB1MGPXT2j8MY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1623aWWEftHJE1cMunyeZkg4p/yzhOr2M2rD1y7s/2euyY4T37V+mhvGovGXzF/5
-	 qJsiX9BaQn4N2hx8VNjmaQhVVmWYizt8Am/vDh/h2hlF96IjqpAZ8rWQoPer3HYAO3
-	 sZ9W2NLQVHyRYGBBRUum7jqcqvr+2XlYGpa1xlKCoxUKCstcpEGXtwASQIcqyq0mJi
-	 r+shWMg7IhT6ENLXTOghv+s9xY5kp5xyzSmij0QZ3WAkiwW5m56W3PdHcLjBca6zQi
-	 7XUdUQiF5eDCMSHbVJxmGaynLm/xVTZlUcXNsPE+1EdNVwQDXZmsdmApGTGCKM3DjL
-	 rGb+3W6wzgMPw==
+	b=fErE0FALJ1eDwvQ8zdW19i6Vgw6HWq2O6X7GSpNum0GfnkqfdUTRNZwX2t68aM30X
+	 aP+EsC2WpW6b4J/ZiAlU9dwx+k17G7Gc/XQcw6aJAodwSGeNmzVmFNfx7s97Qi1fZY
+	 vRIYTPkrCKA+YSpKVcN3vZQo6cMGQoWNgkdbKB3dSCcqhqy+Bcll/+E7uhjTjFLAvN
+	 8n4rVqgYymwlOiBolZlgnSO/06V6kJH8K9O9Pr5k89fwHks2uMQl1fnEW7qekmShvu
+	 z5+nF1EeuysNdt28rt0xcq91bWs2CmFdCDd9GqJUOPYy0rPDKiQNylk2/33i4eqhZo
+	 2PvMk0gzvb4UA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	christopher.lee@cspi.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix the per-CPU stats reply
-Date: Mon, 21 Dec 2026 12:07:41 -0500
-Message-ID: <20261221171316.1184659-1146-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] myri10ge: fix arm64 build error
+Date: Mon, 21 Dec 2026 12:07:43 -0500
+Message-ID: <20261221171316.1184659-1148-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,313 +67,422 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit f869aa4ceaa2daeb4320a0d83fa212dad3709785 ]
+[ Upstream commit 36727e33dc6a7655d52370afb22696a0b418d70c ]
 
-ctnetlink_ct_stat_cpu_fill_info() emits CTA_STATS_INVALID but
-does not emit CTA_STATS_SEARCHED. Update the attr list, and
-remove the false annotation of invalid as obsolete.
+On arm64, I see this
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-7-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+    In function ‘__const_memcpy_toio_aligned64’,
+        inlined from ‘__iowrite64_copy’ at ./arch/arm64/include/asm/io.h:260:3,
+        inlined from ‘myri10ge_dummy_rdma’ at drivers/net/ethernet/myricom/myri10ge/myri10ge.c:535:2:
+    ./arch/arm64/include/asm/io.h:217:17: error: ‘*(const u64 *)(&buf[6])’ is used uninitialized [-Werror=uninitialized]
+      217 |                 asm volatile("str %x0, [%8, #8 * 0]\n"
+          |                 ^~~
+    drivers/net/ethernet/myricom/myri10ge/myri10ge.c: In function ‘myri10ge_dummy_rdma’:
+    drivers/net/ethernet/myricom/myri10ge/myri10ge.c:511:16: note: ‘*(const u64 *)(&buf[6])’ was declared here
+      511 |         __be32 buf[16] __attribute__ ((__aligned__(8)));
+          |                ^~~
+
+and the fix would appear to just be to use an initializer here and
+move the code that initializes the first six fields up into it.
+
+This doesn't seem to be arm64-specific, it's just triggered on my arm64
+build by random compiler and/or header differences.
+
+[ This driver is orphaned, and I'm spending the day going through random
+  details I want fixed before a 7.4 release. This seems to have been
+  around for a while, and I just haven't done my arm64 builds as
+  religiously as I should have.
+
+  "Bad Linus! Where's my rolled-up newspaper?" ]
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f869aa4ceaa2` to the checked-out **Linux v7.3.6** tree. Its
-generated `get-stats` documentation advertises `searched` and omits
-`invalid`. The local kernel emits `invalid` in every successful per-CPU
-stats record. I applied the candidate by itself to a copy of the v7.3.6
-specification and verified that the corrected reply lists all ten
-attributes emitted by the kernel, in order. [Local
-specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:638) · [Kernel reply
-encoder](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:2499)
+The arm64 build break is real on this 7.3.6 tree, and the change fixes
+it without altering the six command words the firmware already used.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `netlink: specs: conntrack`, verb `fix`. The
-stated intent is to correct the per-CPU statistics reply specification.
-|
-| 1.2 Tags | `Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The only other
-trailer is the [Link to the submission](https://patch.msgid.link/2026091
-0003852.2184031-7-kuba@kernel.org). |
-| 1.3 Body | The author identifies two errors. The reply list
-substitutes `searched` for `invalid`, and the attribute definition
-labels `invalid` obsolete. The message gives no affected version, crash
-trace, or user incident. |
-| 1.4 Hidden fix | The subject and body describe the bug directly. The
-observable symptom is an incorrect published description of the reply. |
+**Step 1.1**
+Record: [net/myri10ge] [fix] arm64 `-Werror=uninitialized` build failure
+in `myri10ge_dummy_rdma`.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:,
+Link:, or Cc: stable tag. Author Signed-off-by: Linus Torvalds. Upstream
+commit recorded in the message is `36727e33dc6a`. Sasha Levin's Signed-
+off-by is pipeline metadata and is ignored.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`Documentation/netlink/specs/conntrack.yaml`, with two insertions and
-two deletions in two hunks. No function changes. |
-| 2.2 Before and after | The first hunk replaces the `obsolete`
-description of `invalid` with “packets which could not be tracked.” The
-second removes `searched` from the `get-stats` dump reply and lists
-`invalid` immediately after `found`. |
-| 2.3 Mechanism | The machine-readable reply list disagrees with the
-encoder. The local UAPI header also marks `CTA_STATS_SEARCHED` as
-unused, and conntrack increments `invalid` when it cannot associate a
-packet with a connection. [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:246) · [Counter
-update](/home/sasha/linux-cve/net/netfilter/nf_conntrack_core.c:2050) |
-| 2.4 Quality | The corrected list matches every `nla_put_be32()` in the
-encoder. Local YNL parsing confirmed identical attribute IDs, types,
-byte orders, and operation IDs before and after. Regression risk is very
-low. |
+**Step 1.3**
+Record: GCC reports `*(const u64 *)(&buf[6])` used uninitialized inside
+`__const_memcpy_toio_aligned64`, inlined from `__iowrite64_copy` at
+`arch/arm64/include/asm/io.h:260`, inlined from `myri10ge_dummy_rdma`.
+The author says the buffer should be initialized at declaration, and
+that the warning showed up on arm64 because of compiler and header
+differences. The driver is orphaned. No stack trace beyond the compiler
+diagnostic. No version range is named.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit build fix, not a disguised cleanup. The
+initializer also stops the 64-byte MMIO copy from reading the
+uninitialized tail of `buf`.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both errors originated in `23fc9311a526a`, Florian
-Westphal’s addition of the conntrack dump specification. Its first
-mainline release was v6.15, and it is an ancestor of local `HEAD`. The
-encoder history predates the specification. `392025f87a510` added the
-`invalid` output, and `8e8118f893138` later removed `searched` from the
-output. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the commit identified by blame independently confirmed
-that it introduced both incorrect YAML entries. |
-| 3.3 File history | Local commits `2a004bfb62bdb` and `8b348496cbec0`
-corrected the filter type and dump masks. Both incorrect stats entries
-survived those edits. The candidate belongs to a seven-patch series. |
-| 3.4 Author | Jakub Kicinski is listed as a YNL and networking
-maintainer. His adjacent conntrack changes cover timestamps, reply
-lists, SCTP names, NAT IDs, and helper information. [YNL
-maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
-| 3.5 Prerequisites | The patch uses attributes and an operation already
-defined in v7.3.6. Applying and validating patch 6 alone confirmed it
-has no prerequisite from the series. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists
+**Step 2.1**
+Record: One file, `drivers/net/ethernet/myricom/myri10ge/myri10ge.c`,
+about +10/−13. Only `myri10ge_dummy_rdma` changes. Single-function
+surgical fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the exact patch ID to
-`[PATCH net-next 6/7]` and found one revision, v1. Hangbin Liu reviewed
-the series and confirmed that the changes matched the conntrack code.
-The retrieved thread contained no objection or stable nomination. [Submi
-ssion](https://lore.kernel.org/netdev/20260910003852.2184031-7-
-kuba@kernel.org/) ·
-[Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/) |
-| 4.2 Recipients | `b4 dig -w` confirmed the recipients included YNL
-maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso and
-Florian Westphal, and the `netdev` and `netfilter-devel` lists. Hangbin
-supplied the recorded review. [Cover thread](https://lore.kernel.org/net
-dev/20260910003852.2184031-1-kuba@kernel.org/T/) |
-| 4.3 Bug report | The commit link leads to the patch. The cover letter
-describes issues found during review. An archive search for both
-attribute names found the submission and historical patches. I found no
-separate incident report or affected-user count. |
-| 4.4 Series | Patches 1–5 cover other conntrack definitions. Patch 7
-adjusts other obsolete attributes. The isolated apply and validation
-establish that patch 6 can travel independently. [Series](https://lore.k
-ernel.org/netdev/20260910003852.2184031-1-kuba@kernel.org/T/) |
-| 4.5 Stable discussion | Two stable-list archive searches, one for the
-subject and one for both constants plus `conntrack`, returned “No
-results found.” The verdict rests on the local implementation and tests.
-|
+**Step 2.2**
+Record: Before, `buf[16]` was uninitialized and only `buf[0]`..`buf[5]`
+were assigned, then `myri10ge_pio_copy()` copied all 64 bytes. After,
+`dma_low`/`dma_high` are initialized first and those same six words are
+designated initializers. C zero-fills `buf[6]`..`buf[15]`. The copy, the
+wait loop, and the error message are unchanged. This is the normal
+command-submit path, not an error path.
 
-### Phase 5 — Code semantics
+**Step 2.3**
+Record: Initialization / build-correctness fix. `myri10ge_pio_copy()` is
+`__iowrite64_copy(to, from, size/8)`. `sizeof(buf)` is 64, so the count
+is the constant 8. On arm64 that inlines `__const_memcpy_toio_aligned64`
+case 8, which reads eight `u64`s. `buf[0]`..`buf[5]` are three `u64`s;
+the next `u64` starts at `&buf[6]` and was never written. The six
+command fields keep the same values.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch modifies YAML only. The corresponding kernel
-function is `ctnetlink_ct_stat_cpu_fill_info()`. |
-| 5.2 Callers | Its sole direct caller is
-`ctnetlink_ct_stat_cpu_dump()`, which iterates possible CPUs and obtains
-each CPU’s statistics for the network namespace. [Dump
-callback](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:2525) |
-| 5.3 Callees | The encoder builds the header with `nfnl_msg_put()`,
-emits ten big-endian counters with `nla_put_be32()`, and finishes with
-`nlmsg_end()`. It cancels an incomplete record on failure.
-[Encoder](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:2486) |
-| 5.4 Reachability | A userspace `IPCTNL_MSG_CT_GET_STATS_CPU` dump
-reaches `ctnetlink_stat_ct_cpu()`, which starts the dump callback.
-`nfnetlink_rcv()` requires `CAP_NET_ADMIN` in the user namespace
-governing the socket’s network namespace. [Dispatch](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:3791) · [Permission
-check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) · [Namespace
-lookup](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
-| 5.5 Similar patterns | A search of `include`, `net`, and `tools` found
-`CTA_STATS_SEARCHED` only in the UAPI enum. The separate proc statistics
-output also reads `st->invalid`, corroborating that the counter is
-active. [Proc statistics](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_standalone.c:456) |
+**Step 2.4**
+Record: Obviously correct. `__aligned(8)` is
+`__attribute__((__aligned__(8)))`. No new API, no locking, no extra
+control flow. Regression risk is low: the defined words are unchanged,
+and the tail was previously stack contents. With
+`CONFIG_INIT_STACK_ALL_ZERO` the tail was often already zero; the
+warning still fired.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agreed. The false `obsolete` annotation is
-at line 513 and the erroneous reply list starts at line 648.
-[Annotation](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:513) · [Reply
-list](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:648) |
-| 6.2 Apply check | `git apply --check --verbose` accepted both upstream
-hunks with line offsets only. Applying the exact patch to a temporary
-copy of the `HEAD` file also succeeded. No backport adjustment is
-needed. |
-| 6.3 Equivalent fix | Path-limited history and direct inspection
-confirmed that both errors remain at `HEAD`. Generating the reference
-documentation from the unpatched file reproduced both. |
+**Step 3.1**
+Record: On `v7.3.6`, `git blame` shows `myri10ge_dummy_rdma` from
+`0da34b6dfe55` (Brice Goglin, 2006-05-23) and the aligned `buf[16]` from
+`f8fd57c11159` (2008-05-13, "myri10ge: properly align scratch buffers").
+Both are ancestors of `v7.3.6`. The warning itself comes from arm64's
+inlined `__iowrite64_copy`, added in `ead79118dae6f` (Jason Gunthorpe,
+2024-04-22, "arm64/io: Provide a WC friendly __iowriteXX_copy()"), also
+an ancestor of `v7.3.6`.
 
-### Phase 7 — Subsystem
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The alignment commit Mark
+Nicholson later cited, `f8fd57c11159`, is in this tree. It did not
+introduce the missing stores; it only forced 8-byte alignment, which is
+what lets the arm64 `u64` copy inline.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the Netfilter conntrack
-statistics interface and its Netlink specification. |
-| 7.2 Activity | The last 20 commits touching
-`Documentation/netlink/specs` include active interface corrections,
-including the two local conntrack fixes identified in Phase 3. |
+**Step 3.3**
+Record: Recent history on this file includes `fd24173439c03` ("myri10ge:
+avoid uninitialized variable use", Arnd Bergmann, 2026-02-05), which is
+already in `v7.3.6` and fixes a different uninitialized `struct
+myri10ge_cmd` in `myri10ge_send_cmd`. No prerequisite refactor is
+required. This commit is standalone, not "patch X/Y".
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Author is Linus Torvalds. MAINTAINERS lists MYRI10GE as Orphan
+(`netdev@vger.kernel.org`). `git log -S "= {}"` on this file shows
+Arnd's earlier `= {}` form never landed. The uninitialized declaration
+is still in `v7.3.6`.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Readers of the conntrack reference and consumers
-relying on its reply list receive the incorrect description. Access to
-the running kernel’s interface depends on `CONFIG_NF_CT_NETLINK`.
-[Kconfig](/home/sasha/linux-cve/net/netfilter/Kconfig:366) |
-| 8.2 Trigger | Generating the reference from the shipped YAML
-reproduces the error deterministically. On the wire, every successful
-per-CPU record includes `invalid`, even when its value is zero. Reading
-the specification requires no privilege. Issuing the dump requires the
-capability identified in Phase 5. |
-| 8.3 Severity | **LOW** for kernel runtime. The demonstrated failure is
-an incorrect interface reference. A deployed application failure, data
-loss, or security impact is unverified. |
-| 8.4 Trade-off | The benefit is concrete and narrowly scoped. Stable
-users get an accurate definition of a counter the kernel already
-exposes. The two YAML edits carry very low regression risk and require
-no runtime change. |
+**Step 3.5**
+Record: The fix uses only symbols already in this file
+(`MYRI10GE_LOWPART_TO_U32`, `htonl`, `MYRI10GE_NO_CONFIRM_DATA`,
+`__aligned`). `git diff v7.3.6 53e9912c9476d --
+drivers/net/ethernet/myricom/myri10ge/myri10ge.c` is exactly this hunk.
+It applies to `v7.3.6` as written.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list and external research
 
-**9.1 Record:** The case for backporting is the reproduced documentation
-error, exact agreement with the local encoder after patching,
-independent review, and clean standalone application. The limiting
-factor is severity. The number of affected users and any deployed client
-failure remain unknown.
+**Step 4.1**
+Record: `b4 dig -c 53e9912c9476d` failed: lore returned a server error
+for patch-id, author, and subject searches. WebFetch of lore.kernel.org
+returned 403. Upstream commit `36727e33dc6a` matches this diff (GitHub,
+2026-12-07). No series revisions were available from lore. No NAK was
+found in the sources that could be fetched.
 
-**9.2 Record:** The stable criteria evaluate as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10)
+**Step 4.2**
+Record: `b4 dig -w` did not run to completion because the lookup failed.
+The commit has only Linus's Signed-off-by. Two earlier netdev
+submissions describe the same diagnostic: Arnd Bergmann, 2026-02-04,
+"[PATCH 1/2] myri10ge: avoid passing uninitialized data to inline asm"
+(`= {}` on `dummy_rdma` only), and Mark Nicholson, 2026-11-09, "[PATCH]
+myri10ge: correct uninitialized variable use" (`= { 0 }` on both
+`dummy_rdma` and `myri10ge_load_firmware`). Neither form is in `v7.3.6`.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local schema validation, YNL
-parsing, before-and-after documentation generation, and exact comparison
-with the encoder. |
-| Fixes a real user-facing bug | PASS | The generated reference
-demonstrably lists the wrong field and mislabels a live counter. |
-| Important crash, security, corruption, or deadlock issue | FAIL | The
-verified impact is documentation accuracy, with low runtime severity. |
-| Small and contained | PASS | Two insertions and two deletions in one
-specification. |
-| No new feature or API | PASS | Existing counters, IDs, types, and
-message encoding are preserved. |
-| Applies to this tree | PASS | Both original hunks apply cleanly to
-v7.3.6. |
+**Step 4.3**
+Record: No syzbot or bugzilla report. The bug report is the compiler
+diagnostic, reproduced independently by Arnd (gcc-16.0.1), Mark
+Nicholson (GCC 16.2.1, aarch64), and Linus. Reproduced here as well
+(Verification).
 
-**9.3 Record:** This qualifies under the requested documentation-fix
-exception. It corrects the meaning and contents of a machine-readable
-interface used to generate the reference.
+**Step 4.4**
+Record: Linus's commit is a single patch. Arnd's mail was 1/2, but that
+series is not what landed; `v7.3.6` still has the uninitialized `buf`.
+Mark's patch also zeroed `myri10ge_load_firmware`. A real arm64
+`-Werror` build of the pre-fix `v7.3.6` file emits only the
+`myri10ge_dummy_rdma` error, so the sibling does not need to be part of
+this fix for the build to succeed.
 
-**9.4 Record:** Backport the candidate independently to this checkout.
+**Step 4.5**
+Record: No stable-list discussion could be retrieved. lore searches
+failed. Absence of a stable tag is expected for this review and is not
+evidence against the fix.
 
-### Verification
+## Phase 5: Code semantic analysis
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
-and the Makefile. A path-limited subject search found the exact upstream
-commit on `origin/master`. `git show` confirmed the author, body, and
-three trailers. The optional `v7.4` final-tag lookup was unavailable and
-was unnecessary for identifying the candidate. |
-| 2 | `git show --numstat` and the two diff hunks established the scope.
-Read the local UAPI enum, the complete encoder, and the `invalid`
-increment paths. |
-| 3 | Ran line-limited blame on both YAML regions and the encoder.
-Inspected the introducing commits, checked ancestry against `HEAD` and
-the release boundaries, and examined path-limited file, author, and
-function-name history. Checked maintainer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
-11-message thread. Direct archive HTML access returned HTTP 403. The
-archive’s mailbox endpoint supplied the thread and search results,
-including explicit empty results for both stable-list queries. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to verify the caller, dispatch table, dump registration,
-encoder, capability check, namespace lookup, UAPI constants, and proc
-counter. |
-| 6 | Checked local file history and searched for an equivalent
-correction. Ran a clean-apply check and applied the exact diff to a
-temporary copy. Validated both YAML versions against `netlink-raw.yaml`.
-YNL parsed all 15 attribute definitions with the same IDs and types and
-retained `0x104` for the request and reply. The patched reply matched
-all ten encoder fields in order. |
-| 7 | Read the YNL, Netfilter, and networking maintainer entries and
-examined the last 20 path-limited specification commits. |
-| 8 | Checked the Kconfig and Makefile wiring. Ran the in-tree RST
-generator before and after patching. Its output changed in exactly the
-reply list and the `invalid` description. No live kernel dump was run,
-and no deployed client failure was verified. |
-| 9 | Compared those results with the checked-out stable rules and the
-requested documentation exception. Verified that the tracked
-specification was untouched by the tests. |
+**Step 5.1**
+Record: Function modified: `myri10ge_dummy_rdma`.
+
+**Step 5.2**
+Record: Callers in this tree, all in the same file:
+- `myri10ge_load_firmware` (lines 749 and 793), itself called from
+  reset, `myri10ge_probe_slices`, and `myri10ge_probe`
+- `myri10ge_suspend` (3306) and `myri10ge_resume` (3331), wired through
+  `myri10ge_pm_ops`
+- `myri10ge_probe` error path (3935)
+- `myri10ge_remove` (3981)
+
+The build failure does not need any of these to run. Compiling the file
+is enough. At runtime the path is PCI probe, suspend/resume, and remove.
+
+**Step 5.3**
+Record: Callees that matter: `MYRI10GE_LOWPART_TO_U32` /
+`HIGHPART_TO_U32`, `htonl`, `myri10ge_pio_copy` → `__iowrite64_copy` →
+`__const_memcpy_toio_aligned64`, then `msleep` and `dev_err`.
+
+**Step 5.4**
+Record: Reachable from driver probe and power management when
+`CONFIG_MYRI10GE` is enabled (`depends on PCI && INET`, not
+`CONFIG_BROKEN`). The failing path is the compile of that object on
+arm64. Unprivileged users cannot hit it unless the driver is loaded and
+the device is present; the stable issue is the build error.
+
+**Step 5.5**
+Record: `myri10ge_load_firmware` has the same `buf[16]` and also copies
+`sizeof(buf)`, but it initializes `buf[0]`..`buf[6]`. A kernel build of
+the pre-fix file with this tree's flags produced one error, only in
+`myri10ge_dummy_rdma`. The post-fix object build was clean. A reduced
+standalone repro warned for both functions; that does not match the real
+kernel compile, so it is not used as evidence that the fix is
+incomplete.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. `v7.3.6:myri10ge.c` still has
+the uninitialized `buf[16]` and the six later stores.
+`arch/arm64/include/asm/io.h` in `v7.3.6` already has
+`__const_memcpy_toio_aligned64` and the `__iowrite64_copy` inline at the
+lines in the diagnostic. The bug is in this tree. The fix commit is not
+an ancestor of `v7.3.6`.
+
+**Step 6.2**
+Record: Clean apply. The only difference between `v7.3.6` and the fix,
+for this file, is this hunk. `__aligned` exists in
+`include/linux/compiler_attributes.h`.
+
+**Step 6.3**
+Record: No earlier initializer fix is in `v7.3.6`. `fd24173439c03` is a
+different uninitialized-variable fix and is already in the tag.
+
+## Phase 7: Subsystem context
+
+**Step 7.1**
+Record: Ethernet driver, orphaned Myricom Myri-10G. Peripheral hardware,
+but the failure is a build error of an in-tree driver that is not marked
+broken.
+
+**Step 7.2**
+Record: The driver is old and quiet. The arm64 header that makes the old
+code fail the build has been in the tree since 2024 and is part of
+7.3.6. The same class of uninitialized-use fix (`fd24173439c03`) is
+already in this release.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Anyone building `CONFIG_MYRI10GE` for arm64 with warnings-as-
+errors. `CONFIG_WERROR` defaults to `COMPILE_TEST` (`init/Kconfig`) and
+adds `-Werror` via `scripts/Makefile.warn`. The driver is optional (`PCI
+&& INET`). Not a universal runtime bug.
+
+**Step 8.2**
+Record: Trigger is compilation, not a race and not a specific NIC.
+Reproduced with GCC 16.2.0, `ARCH=arm64`, this tree's `defconfig` flags
+including `-O2 -Wall -Werror -ftrivial-auto-var-init=zero`
+(`CONFIG_INIT_STACK_ALL_ZERO=y`). Pre-fix `v7.3.6` source fails. Current
+fixed source produces `myri10ge.o` with exit status 0.
+
+**Step 8.3**
+Record: Failure mode is a hard build error (`-Werror=uninitialized`),
+which `Documentation/process/stable-kernel-rules.rst` lists alongside
+oops, hang, corruption, and security issues. Severity for the build is
+high for that config. Runtime severity is lower: the undefined bytes are
+command padding copied to NIC SRAM. Default arm64 defconfig already
+zero-inits stack locals, and the warning still fires.
+
+**Step 8.4**
+Record: Benefit is high for arm64 builds that enable this driver or
+`COMPILE_TEST`/`WERROR`. Risk is very low: one function, same six
+command words, tail explicitly zero, no API change. The fixed object
+actually compiles here.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: exact diagnostic reproduced on `v7.3.6` sources against this tree's
+arm64 `io.h`; fix makes that object build; small and obvious; same bug
+reported by Arnd, Mark Nicholson, and Linus; stable rules explicitly
+accept build errors for drivers that are not `CONFIG_BROKEN`; the
+triggering arm64 inline has been in this tree since v7.3's history, not
+added after the branch point.
+
+Against: orphaned, uncommon NIC; `CONFIG_WERROR` is not on for every
+config, so some builds only warn; no Cc: stable tag (expected, not used
+as a negative). The sibling buffer in `myri10ge_load_firmware` does not
+fail this compiler.
+
+Unresolved: lore thread for Linus's direct commit could not be read
+(`b4` server error, lore 403). No evidence of a NAK in the openwall
+copies of the earlier patches.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Field values are unchanged; pre-
+   fix fails and post-fix builds with this tree's arm64 flags.
+2. Fixes a real bug that affects users? PASS. arm64 build error,
+   reproduced.
+3. Important issue? PASS. Stable rules call out a build error. Not a
+   crash.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Can apply to the local tree? PASS. The hunk is the entire `v7.3.6`
+   delta for this file.
+
+**Step 9.3**
+Record: Build fix. Not a device ID, quirk, DT, or documentation patch.
+
+**Step 9.4**
+This 7.3.6 tree contains both the uninitialized `myri10ge_dummy_rdma`
+buffer and the arm64 `__iowrite64_copy` inline that turns it into
+`-Werror=uninitialized`. The patch is the upstream fix, applies cleanly,
+and is sufficient for the object to build.
+
+## Verification
+
+- [Phase 1] Commit `53e9912c9476d` body matches the supplied message.
+  Tags: Linus Signed-off-by only, plus the upstream marker
+  `36727e33dc6a`. No Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is only `myri10ge_dummy_rdma`. `myri10ge_pio_copy` is
+  `#define myri10ge_pio_copy(to,from,size)
+  __iowrite64_copy(to,from,size/8)` at line 355. `buf[16]` is 64 bytes,
+  so the copy count is 8.
+- [Phase 2] `__const_memcpy_toio_aligned64` case 8 reads
+  `from[0]`..`from[7]` (`arch/arm64/include/asm/io.h` lines 216–228).
+  `__aligned` is defined in `include/linux/compiler_attributes.h`.
+- [Phase 3] `git blame v7.3.6 -- myri10ge.c` for the function:
+  `0da34b6dfe55` (2006) and `f8fd57c11159` (2008). `git merge-base --is-
+  ancestor f8fd57c11159d v7.3.6` exit 0. `ead79118dae6f` and
+  `5c40e428aea644` are ancestors of `v7.3.6`.
+- [Phase 3] `fd24173439c03` is an ancestor of `v7.3.6` and fixes
+  `cmd.data0`/`data1`/`data2`, not this buffer. `git log -S "= {}"` on
+  this file is empty.
+- [Phase 3] `git diff v7.3.6 53e9912c9476d --
+  drivers/net/ethernet/myricom/myri10ge/myri10ge.c` is only this change.
+  `git merge-base --is-ancestor 53e9912c9476d v7.3.6` exit 1.
+- [Phase 4] `b4 dig -c 53e9912c9476d` failed with lore server errors.
+  WebFetch of the Nicholson lore URL returned 403.
+- [Phase 4] Web search found upstream `36727e33dc6a` and the same diff.
+  WebFetch of openwall got Arnd's 2026-02-04 patch and Nicholson's
+  2026-11-09 patch; both cite this same diagnostic. Neither patch is in
+  `v7.3.6`.
+- [Phase 5] Call sites confirmed by search: `myri10ge_load_firmware`,
+  suspend, resume, probe error path, remove. `MYRI10GE` in
+  `drivers/net/ethernet/myricom/Kconfig` depends on `PCI && INET`.
+  MAINTAINERS status is Orphan.
+- [Phase 6] `git describe HEAD` → `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. `v7.3.6` `io.h` contains `__const_memcpy_toio_aligned64` at
+  the lines in the error.
+- [Phase 6] `CONFIG_WERROR` defaults to `COMPILE_TEST` (`init/Kconfig`).
+  `scripts/Makefile.warn` adds `-Werror` when `CONFIG_WERROR` is set.
+  `scripts/Makefile.warn` also always adds `-Wall` and, for GCC, `-Wno-
+  maybe-uninitialized`. This diagnostic is `-Wuninitialized`, not maybe-
+  uninitialized.
+- [Phase 8] arm64 defconfig build in `/tmp/myribuild` with
+  `CONFIG_WERROR=y` and `CONFIG_INIT_STACK_ALL_ZERO=y` (`-ftrivial-auto-
+  var-init=zero`). Fixed `myri10ge.o` built, exit 0.
+- [Phase 8] Same command line on `git show v7.3.6:.../myri10ge.c`, plus
+  `-I` for `myri10ge_mcp.h`: one error, text matches Linus's message
+  exactly (`&buf[6]`, line 511, inlined from line 535). Exit 1.
+- UNVERIFIED: Full lore review thread for Linus's commit (direct commit;
+  lore blocked). No evidence found that the tail bytes are interpreted
+  by firmware; zeroing them matches what Arnd and Nicholson proposed and
+  what stack auto-init already did on arm64 defconfig.
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../net/ethernet/myricom/myri10ge/myri10ge.c  | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index df19026243852..1357a34b88831 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -530,7 +530,7 @@ attribute-sets:
-         name: invalid
-         type: u32
-         byte-order: big-endian
--        doc: obsolete
-+        doc: packets which could not be tracked
-       -
-         name: ignore
-         type: u32
-@@ -665,8 +665,8 @@ operations:
-         reply:
-           value: 0x104
-           attributes:
--            - searched
-             - found
-+            - invalid
-             - insert
-             - insert-failed
-             - drop
+diff --git a/drivers/net/ethernet/myricom/myri10ge/myri10ge.c b/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
+index e5e51d021b2c0..932821db24648 100644
+--- a/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
++++ b/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
+@@ -504,12 +504,19 @@ static int myri10ge_read_mac_addr(struct myri10ge_priv *mgp)
+  * Enable or disable periodic RDMAs from the host to make certain
+  * chipsets resend dropped PCIe messages
+  */
+-
+ static void myri10ge_dummy_rdma(struct myri10ge_priv *mgp, int enable)
+ {
+ 	char __iomem *submit;
+-	__be32 buf[16] __attribute__ ((__aligned__(8)));
+-	u32 dma_low, dma_high;
++	u32 dma_low = MYRI10GE_LOWPART_TO_U32(mgp->cmd_bus);
++	u32 dma_high = MYRI10GE_HIGHPART_TO_U32(mgp->cmd_bus);
++	__be32 buf[16] __aligned(8) = {
++		[0] = htonl(dma_high),			/* confirm addr MSW */
++		[1] = htonl(dma_low),			/* confirm addr LSW */
++		[2] = MYRI10GE_NO_CONFIRM_DATA,		/* confirm data */
++		[3] = htonl(dma_high),			/* dummy addr MSW */
++		[4] = htonl(dma_low),			/* dummy addr LSW */
++		[5] = htonl(enable),			/* enable? */
++	};
+ 	int i;
+ 
+ 	/* clear confirmation addr */
+@@ -520,16 +527,6 @@ static void myri10ge_dummy_rdma(struct myri10ge_priv *mgp, int enable)
+ 	 * response in the confirmation address.  The firmware should
+ 	 * write a -1 there to indicate it is alive and well
+ 	 */
+-	dma_low = MYRI10GE_LOWPART_TO_U32(mgp->cmd_bus);
+-	dma_high = MYRI10GE_HIGHPART_TO_U32(mgp->cmd_bus);
+-
+-	buf[0] = htonl(dma_high);	/* confirm addr MSW */
+-	buf[1] = htonl(dma_low);	/* confirm addr LSW */
+-	buf[2] = MYRI10GE_NO_CONFIRM_DATA;	/* confirm data */
+-	buf[3] = htonl(dma_high);	/* dummy addr MSW */
+-	buf[4] = htonl(dma_low);	/* dummy addr LSW */
+-	buf[5] = htonl(enable);	/* enable? */
+-
+ 	submit = mgp->sram + MXGEFW_BOOT_DUMMY_RDMA;
+ 
+ 	myri10ge_pio_copy(submit, &buf, sizeof(buf));
 -- 
 2.53.0
 
