@@ -1,88 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859887;
-	b=rYZDRgr91VCVzO7/QAorkUM0QYdvg9Ale5XhiNzgSjVVHV0sTrNhgG7AnTDH2dg6jEq6
-	 iJrL0XH79zECZ2CrjFIBYhYPm/TESESAuQX/ZeTe3D8nFpM8tIstBnek/w2m3oQk8TBK7
-	 WeRl27CAwzUvb0UoBSGWRwpTZHjgwPhd8M+YRVO8NHfieBSlo+FxRP3QgkET/udTibT14
-	 qf4XofHUT7m7RQglWWoV12gFVINW0+7bUzJFpkJagfRKHf9ry9ssMxYzZvRqU9PG0zDP+
-	 HWcJcbANll5eCKvp53+d55xjusxpBMCsPtwzsSuYGXhk1UeSXQXMN9ngkP4Dlo/9r9Q==
+	t=1797859943;
+	b=vOwqyLYJFgWILvrT9dn3clnyXkjd6MEQgP2eYBM3icFlENnsnOpVTkPDnmKK0Bj0ZAUD
+	 5nkD1Y2iSEIDRdmYSjn9eMo1Aq7HQ599N0bC+CtgJRQOT0F10y3NiqWYlhBtvboM76ipD
+	 jEgPx9EhwA5V/qiwBf+mU3i1Zuqne6ce9nJ9hnfubPBVySAiEG+9YZcRHUfWq4tVPKCyr
+	 Xl5aaKV9j6ziYDnuuJ0sFqdgFZYvwS1tZs1AIu1KYJUyNdf+HY3GEHrRgoHm60N+JGAxr
+	 0BCRxcX7fZ+7OSz7xOsEIYZsHONQVc7mqp5OpG3UsuTAxLw5m4loq1EovCWLOnNonKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=q6NLy7zHqaHLz9+EubaKEyimJHFxeN6f/nUjcqHblC0=;
-	b=qK8pG+K++hHUBUiCrjrVTcehfeyZloS5mFDRVfIGICJ43OR0n8H91uTRNK0cMwt3K9Db
-	 9X6h8ZVtEueaPPmPrCOOO3Uu+R2u//cn4pTeTp4geL7OgZnvr4dDloNw+jVzdSDUQPqaq
-	 1b1VPkMrj5oZk38w15Jf4+KGoMjkYRc5yCTuICh3KpnrbyTbvwUFKPp68lFBiVtHGf6W6
-	 oRWX77cvD8z0ISugFg0E0PDP/EgtUQqLnUvf9ruwsvSbwCZSp4u8ujzQEme+bvqyHRD5m
-	 nHvY951TBgu2C1bNqrq64tQW5H0iB+XuW6OnmG+ov/DamMUssno0YI5ezQgLwhVJaqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859943;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Rg6GFmZdwot8p+NM/tkVQDYaCAsYqwJGzK06djMD2WI=;
+	b=zRzv+RHymDKEr9pxpPWh0Hk9zW/HRCOmsodYku/TCZ8jgZveWIG7s4nZRA1S/EaYmfWu
+	 Kez+8DrYbCrqo7HATMpQrYXqXobwgaI12gxh36mVo/v3mbzbYf51uatUOe1XOIUjOUl8O
+	 S+onkyoXY2xNvPqo7ni+x4K96wRODJV7pw4GgO7W0AoR4Be/N0/KYLKbBxV7LFdG6niwq
+	 pkRJbnqgSuLVde1kwb7DAqk9swyuiK9tRzMS8ji4ChrQBK17x1pyyTkf784gTBKcGfyrD
+	 L9hcchovmX9/rH17OcPUMFlRa9NiB/LOOa4mXJXCjlAdh1UvaRLvIvRSikmSmDORq4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3MkiMHX;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=kXqS0xD3;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53408606A680
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53408606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3129606A31A;
+	Mon, 21 Dec 2026 13:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3129606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3MkiMHX
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c565597922so365711e87.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:31:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797859884; x=1798464684; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q6NLy7zHqaHLz9+EubaKEyimJHFxeN6f/nUjcqHblC0=;
-        b=o3MkiMHXk+WY4/SndDw3pO5K0b2plqyaeRzdDGJS2RCdW1PCMfODwJLsoVWON2BpLG
-         kY4GndL01pLS5a/QTAEGmtNaXacIt3iPXFgC1+ru7ho7nWNNglnydf9EVHPLTjYZ0l0A
-         cq1RbfBqwA6B1bGtDN0fB9DTZaF9/KXeAQHO/yPjSodx7Sw7UUdOIuuv2v6GAIOvhMil
-         48nKWn+M9xi4E+D/kSW5rTGybvoJFmTgD9xXH11OG0XVRIPnR7tFv46OLidux4I9HJS1
-         s48UGPbFdY4dhttZpljvBjvZOiBKASVwkwHSDWbtrPkhEcl/JTTwbh9GrzDNeI1R6bK8
-         lXKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859884; x=1798464684;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=q6NLy7zHqaHLz9+EubaKEyimJHFxeN6f/nUjcqHblC0=;
-        b=WsZVCoctCP+nJrpW+p07ZB8rFugEz7uOK6IkbjbchmilEEP3OCKFisaxH0ooQpY070
-         YDsh85kBxgfSzTsQ36AcYJxjmdzTJCjNdmiKg/ABuFqHOhaVmiMXhYfdal+CAjWySwsb
-         kW1N31+uDlO6PDbdOw5gqH4t0AclTJJDUFh6Ju7Mh+8k9hpqw2BcxMVWCore+dS08n5x
-         R/OY53+iNxuoDIf2sHWPI67/xD9iTd140MboNUbVDlBtp/Q+oXsnEztx3tqiN3RChCvC
-         J7SotpEJzoC5L9cTJJqIL91UdTthLB6N2JH5zYTSh2cJ9olKMSo5aI2iBLV6/xozhxce
-         eXyA==
-X-Forwarded-Encrypted: i=1; AL+hErFRTXO8yKESPfBAkL/fhBNtrTq6iPpcdyRrPjzix3O8CxEcMqOB0QJxS0uGdgNS+mrxQDw3oV8LIbZLyRc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZixakwwSz+LYfRaVyKKkbdXxItn3zgwcIKoyYAARbnd6DNdHd
-	d6Es3g4ao5OiSyqmmQKki0IuJDTNfAMQhSZXA1RGUd9/5r73yp5vh6Nx
-X-Gm-Gg: AZFdTZc/rlqIOS5EAgqTI4Xb+KDj1WHy2BloFz326YetTTiSOPFvCRWVl2q81BEYQKw
-	6yr0chqC/M81GG0BCn+C22N8PLWFWKwxIrEuHzXAglddIwnAajfAlcZWBY/IoTS+whmzeewEnPp
-	mTkK4UsLSaz4ABSrz/4aXivYAlk7SWjUPNHyj3ppANwErjHKXWjoomANldM45AS0SzLOdrkCbRU
-	/kxxGG4wW414eeFW3HEo6YQJzPHFfQWrnDsl2JuHKiIixvjoLQAqiVDtGK4sdJ2hlGsw86Xebj4
-	75U80MpEYH5p3heTXjUVdbZRweZENiLQPxczXLO1+/ZmRmpT6HPZID90h+g7dun3YLIOf0M0cE2
-	PBfWeDRRiAYW49aVk6fk8PlYW7yMsoep3b7sk4aXorWAHjBw913T664cduB3st8yFC+ImToiyJ9
-	1CGqipecpbgtzWvIXTA4QU5Vg53PL+QEZZE2yul95NHb/XfLZDEnfrR9YSAYnfhCg8eta7sRTsW
-	Xngc3HQ9WjRgk525F+yAjchaqWVnHk8ZTJO8BmxbYF3e0qblN/BChXYQ0MypQSuS0/sAHxTR86b
-	hf+lZ24XOTEGu1QxyPjHNnxosrX+LHuxT2PiiBBHFfG5DHC3S+PL2GTLsyA=
-X-Received: by 2002:a05:6512:39d1:b0:5c5:7e7d:a8fc with SMTP id 2adb3069b0e04-5c580a7f76emr1281732e87.50.1797859884170;
-        Mon, 21 Dec 2026 05:31:24 -0800 (PST)
-Received: from [127.0.1.1] ([195.136.82.49])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5869dfe4csm1113931e87.39.2026.12.21.05.31.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:31:23 -0800 (PST)
-From: =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
-Date: Mon, 21 Dec 2026 14:31:02 +0100
-Subject: [PATCH net] r8152: use 32 KiB rx buffers for RTL8156 below
- SuperSpeed
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=kXqS0xD3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797859939; bh=qceE7kFlTR5bXbJlYI0qylkqgT2RHYhhMB6/8ECnSvI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=kXqS0xD3sezpDf95KrOgdnGCjrFMSMgKEGV9Kaj1UV88KaOUkW7D1tsFgnVxnZtLG
+	 5iq8iIJYT0hWZJBaUhlVBLZjZnZ8/zQ3PC9RXYiLwz+2ZadV+BYUPkrBF+JWTrBNMk
+	 WJuAIeE7zMUuqhGAw9RAog3Etl//stjCM3praU1omQp+vnqMd2ERQN6i1sG8Q7Is6r
+	 6PFOpSFyrodinNHJmpnl2xI8vE9CYcCyIKZ8L9rVY0tg/WB5EqvMG9JpdEV1lr5W1k
+	 Jabl9xqMcVXBg1WjFlImAFbAaG0wnadlAcI4676drn/0d5GhcbN0JfZKnLkGYywoRE
+	 5/sm6HL2UgV1w==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 6C8A5D92; Mon, 21 Dec 2026 07:32:19 -0600 (CST)
+Date: Mon, 21 Dec 2026 07:32:19 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Christian Brauner <christian@brauner.io>
+Cc: Josef Bacik <josef@bacik.io>, Micah Morton <mortonm@chromium.org>,
+	Paul Moore <paul@paul-moore.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Mimi Zohar <zohar@linux.ibm.com>
+Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
+Message-ID: <aykqY1Sxh2uERIjo@hallyn.com>
+References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+ <ayMGEE8umU+y4T4s@hallyn.com>
+ <ayMG6nruT+JAv70w@hallyn.com>
+ <1797520657.2b5adf290519e3b8@bacik.io>
+ <ayQO+N8BCxSszTEG@hallyn.com>
+ <1797527289.bdf261c5d0c570de@bacik.io>
+ <20261219-gerne-grabbeigaben-pyjama-ea6152d27298@brauner>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,89 +70,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UCThaJXKS7i96lfaCqJSkG8e
- 6NdzjDMgcSoTGiKA5G7Jv2EDPZRQCYfRhrtM8M9XWmds+btNRihVOLp+6qskdMlctDvvXkhcEX
- 7l2nrZsp6DXCeP9DAwThtAAAA
-X-Change-ID: 20261221-main-cec7caead769
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Hayes Wang <hayeswang@realtek.com>, netdev@vger.kernel.org, 
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859883; l=2564;
- i=krzysiek.sokolowski@gmail.com; s=20261028; h=from:subject:message-id;
- bh=OOcC3ULX7nXCOkXGAIKqr+gw2FZ+Jk2iiHIzWEvF0Co=;
- b=44ytRmpIuP1TJzoJyNrbVtVlxMmVLtXWl+r5uhDA8yDlkbG1jXbm/RzbM/UKnRPWOllOudPuL
- x/xPF09Dtp+A766iq0N49/TuPPOx2IXzsaPWFtMA/ApBSc+1qpq/oKx
-X-Developer-Key: i=krzysiek.sokolowski@gmail.com; a=ed25519;
- pk=qeeCHf+lXP5Q+6LakjbiVVxxcDVYb7Op1WMfhoaK2T0=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219-gerne-grabbeigaben-pyjama-ea6152d27298@brauner>
 
-rtl8152_open() allocates RTL8152_MAX_RX receive aggregation buffers of
-rx_buf_sz each. For the RTL8156 and RTL8156B that is 48 KiB, an order-4
-allocation, above PAGE_ALLOC_COSTLY_ORDER. On a small system with
-fragmented memory it fails quickly, open returns -ENOMEM and the link
-never comes up.
+On Sat, Dec 19, 2026 at 11:56:13PM +0100, Christian Brauner wrote:
+> On Thu, Dec 17, 2026 at 12:15:54PM -0500, Josef Bacik wrote:
+> > On Thu, Dec 17, 2026 at 10:34:00AM -0600, Serge E. Hallyn wrote:
+> > > Is there a mailing list or git tree where the changes for 'isolated user
+> > > namespaces' have been posted for review?
+> > 
+> > Not yet, Alex is still working on them, they're a required pre-requisite
+> > to the cells work. You'll for sure be cc'ed on it when he sends it out.
+> > We were hoping to get it out before the holidays but there's weird
+> > corner cases that we need to get nailed down, so it may not be until
+> > after the holidays. Getting these random silly fixes out first helps
+> > keep that series limited to just the feature and not all this prep work
+> > + the feature. Thanks,
+> 
+> Plus, it's really wonky to just get at the raw value instead of using
+> the proper helpers.
 
-Behind a USB 2.0 host the larger aggregation buffer brings nothing, and
-commit f91a50d8b51b ("r8152: limit the RX buffer size of RTL8153A for
-USB 2.0") already uses a smaller buffer there for the RTL8153A. Use
-32 KiB for the RTL8156 family below SuperSpeed. That is order 3, which
-the page allocator does not treat as costly, and it still holds a
-full-size jumbo frame (the RTL8156B accepts an MTU of up to 16362).
+It's wonky to use the api and pass in &init_user_ns when you know what
+you want is the raw value in all cases.  The thing is not really opaque,
+that was done to ensure that the original conversion to kuid_t was
+complete using the compiler (as you know).
 
-Found on a Powkiddy A12 (RK3128, 256 MiB, EHCI only) with an RTL8156B
-on 7.1: after a system update NetworkManager failed to bring eth0 up
-with "Cannot allocate memory", and the link stayed down until the
-adapter was replugged. Fragmenting memory from userspace triggered the
-same failure there. On 7.3 I could not trigger it that way, so the
-32 KiB size was tested for normal operation only: link up, repeated
-down/up with memory fragmented, and traffic at MTU 16362.
+So that's why I was asking for the rationale.  If this was just an
+exercise in changing the text and adding churn, I'd be against it.  If
+it helped static analysis finding future bugs, I'd have been in favor.
 
-Fixes: 195aae321c82 ("r8152: support new chips")
-Signed-off-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
----
- drivers/net/usb/r8152.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+And as it will help with a future feature, I'm also good with it,
 
-diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index d3bb7ee9c..6409b6be9 100644
---- a/drivers/net/usb/r8152.c
-+++ b/drivers/net/usb/r8152.c
-@@ -9801,7 +9801,10 @@ static int rtl_ops_init(struct r8152 *tp)
- 		ops->hw_phy_cfg		= r8156_hw_phy_cfg;
- 		ops->autosuspend_en	= rtl8156_runtime_enable;
- 		ops->change_mtu		= rtl8156_change_mtu;
--		tp->rx_buf_sz		= 48 * 1024;
-+		if (tp->udev->speed < USB_SPEED_SUPER)
-+			tp->rx_buf_sz	= 32 * 1024;
-+		else
-+			tp->rx_buf_sz	= 48 * 1024;
- 		tp->support_2500full	= 1;
- 		r8152_desc_init(tp);
- 		break;
-@@ -9826,7 +9829,10 @@ static int rtl_ops_init(struct r8152 *tp)
- 		ops->hw_phy_cfg		= r8156b_hw_phy_cfg;
- 		ops->autosuspend_en	= rtl8156_runtime_enable;
- 		ops->change_mtu		= rtl8156_change_mtu;
--		tp->rx_buf_sz		= 48 * 1024;
-+		if (tp->udev->speed < USB_SPEED_SUPER)
-+			tp->rx_buf_sz	= 32 * 1024;
-+		else
-+			tp->rx_buf_sz	= 48 * 1024;
- 		r8152_desc_init(tp);
- 		break;
- 
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
 
----
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
-change-id: 20261221-main-cec7caead769
-
-Best regards,
---  
-Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
-
+thanks,
+-serge
