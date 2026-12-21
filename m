@@ -1,112 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853848;
-	b=DYzjtWKLyJHRl1XFclPZjpNKbW17sTr6QKjBAXnpBjWaFPHKPvHtrRojp7oPTElL4Br9
-	 terosT7LOfwPQErd1A6hTzfInnOC1FChtEM0dRW+036WcfdfjtamFY9uBV+yEJxe/sLgk
-	 n0d1e5kcEyL+2e0YWtLAadiqe9bSV/twexjf5RZGAQ/FYieHhQlEnvV5NFo/FbLjsTK7z
-	 FtTaxXMc/3KBFILd3UPXbhCbJc7MAa+t0xen39QVHo8ILjGx40GjhfSzxD3mNcmBGy2J/
-	 LkZhxoeNomWYMkJKtaZwdKVfddGIXyhGtMuIf+m7zhPilahzc+KP/oB1qPgsYKIYohw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853848;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9CxIH+t2tjC4CicLplRP9Sw6HlnFeecDEMyAmwNmJHo=;
-	b=MEuz9J+/4ybxFOEzSE3GcDgbRQ4Znqg7kyQH03QdTcIAzGYsIHocIBmFmW5akVMHrZ7z
-	 l4j6jZa4uwBc7jDH2S+1b2N9V5VFHW252AV0pUTCca4BqSbYrwiBC712hKpu3hIlvDSW5
-	 jkrRi8+GxnPAIohUbz0hRyBheNz3LtrmSrK8Z7T2uSD/00mxyhNE4OBP+O2h1y4poPNGf
-	 MjA+FJbzq4TfXOZaUkJXK+SHK3FwyVolxmqm9lv6cn/wfx8eZt1SZ/wbP59uASO0SldqI
-	 L0O334a8Dk/5L8aQq9E3glAbr7ID8RArSHuSB3MpocUXKjPvyQSNIhzxYIQqTwCiEtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lmrWR3ad;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hyFkjVRn;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.94
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797854010;
+	b=AG1ymjmH6A6tSihDWG2i8s3/4cBwwq5kBhh63YMdiiZDigpUrxl7bEAY0WnJTg714Dfo
+	 eXmkqqGuSdTDWQznMCKyd4szvZJd8hrEZVEVIlr1aSRq52stnWFDsZIA50DW+dR0pxmRN
+	 Bq4xx+mNp4if5zj6LLUUKnXHb53KYk6UQ8Yeo4mvpXctBUg9Tdvs+Wm+byjbymq9fMlyT
+	 /ZIbwSiW8i2rY4nJTWKMx/uv4iN4sLt9Y3Xuq9KlcpGLhAoTEW6cugE57opDzci/AInUS
+	 thcyAVG0tR7+jn5qTETnAMLzIabX+0p5mBC1KNTbQ7vzdWQLHDgnU+WofB1CWbtjvEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854010;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
+	b=XjoGAd6kyG6BHdlaNKE/5hKumYEBTUG0aAnPvrFvwyAly99lCLZ1MFlwd1BIcNjQ3nI6
+	 T3R8rLxt9QKu14DjYSyOAyXx7kPpOYh+yUTaweY5HGwSqAUgVtVDVNewKsle2YjN2DR/E
+	 FTXWcjtn3i8zyk0nVOBIB69beMmjYAVboQd/McqD3K8lfaeu0yRyE69AbTCA8OmTsdBEv
+	 6ItnGdS5Z+pkHNXTd4uvD/keg0v9j8b7K0V+YpP9T6UcBqbu8BGsfHaDClU3gATmS5tlN
+	 16OwpEe5l0OwTae81KyMaGq0l2zxiGszXTt6KVU5tfZasTmKC8m99rD989GUr4AXm6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ZJX2tkd5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.94
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022094.outbound.protection.outlook.com [52.101.126.94])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9BDC606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9BDC606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD818606A31A;
+	Mon, 21 Dec 2026 11:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD818606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lmrWR3ad;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hyFkjVRn
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVCIs4068192
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:50:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9CxIH+t2tjC4CicLplRP9Sw6HlnFeecDEMyAmwNmJHo=; b=lmrWR3adB2JCL2g9
-	zBanT5ieOpHd3kI8Rff3PaHJL5NSRFTg4iQw9p8LKFpYgIxk+/d3q2PWkWIYLo3y
-	5Zg2eOl9Ha3vcYOgeB2NJ2UXJTQiJC5NJOeztThlwtGvfSkjxK+hBuKSK/Fo2i2a
-	mQAWJEKmH+omi9DFeCh9o6HPwS7sDBI2pG8vCptGJ6sSzsb/UalsnPOipq4/1l8g
-	pTGZmVzPcUGISKVmmY/SfTZECSLUtRTlbQpO/97DjDXLYAKdGSlZYcZ7WPSD3xoS
-	nr2NGslPQtba+9BwmM6gZSyQc5ewHAuEUfHkE6zS74kFDmxvISvEdEBk54DfcXVj
-	AVOdxQ==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpxg6s6bm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:50:46 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92492f10849so1199576d6.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:50:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797853846; x=1798458646; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9CxIH+t2tjC4CicLplRP9Sw6HlnFeecDEMyAmwNmJHo=;
-        b=hyFkjVRnWdJ6cKyeagg7DK9AH577CoNOQjcLHsE/RsykAtFjoytr4z1ZCEE5AjdZoV
-         lc3SUbCdBQQsOIYdglhhpXX7ulNH/ryP6tS7/Yqpp3xgIE9l9g5ZWwoTqpKq9HpqPfXs
-         CipBkilIxhkSYazGzee7/dEYcV5Mloe9jGkutuQW16rj/TJ4H/4MAUo8v7Gt75QaU9Tp
-         FSboqG3jmTkwaAQGL8JgRQrl/0Az/fKOv0OjdkLlh4GU8U0Z1mTh9rOQcRmAEmyv/+On
-         MNBZ8FnGbYKnjfnWFUgZYawYZhQtDcSRrP/Spui4yfI8YSTGsQMLOyhwGW6o3P20EbTr
-         OQ8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797853846; x=1798458646;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9CxIH+t2tjC4CicLplRP9Sw6HlnFeecDEMyAmwNmJHo=;
-        b=zde2CeLk27Ny4WsLmCsDGcuLjk011cdv0aO31idizNB6WJcT0DSo+T8L+zr8ugDumR
-         Rzt2xCX/AcDQPBtAxIgMpCeZPWvMWfd2TYaJJVY16oheoRJxcBC1zpg5CEXoxzXWqW2S
-         Dj5XttCnPHSA2y0kBsBLx6rfvV4ECn4ug71Nm8KpaO/bw0ngCi9azdSr0XUVwQNRz8c6
-         c8lS1Uk7WwGfRsNKQSEs1wL6hipOFauMYRtPUAd3kg86cUw7SpnQf05E8psiSoqLLh14
-         edP1GgWASsKNwDtHtLrviibknfq1vjm5pdVX/LmQVl9ritCAo9pWDvuLYsu8LpuFzCH8
-         Ya8w==
-X-Forwarded-Encrypted: i=1; AL+hErF372vcznlJCp5KDdTQLq1gLyc2H4cDihtjGHRXH/qK0+K1AA4pkTno1dQDvUCP5keT6vjzRBzRb4iQj/U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnOIcqAX5ojTxi0WQ+v78QC3ea4PgR6j44f/V2CO6WmftZ5GFg
-	hZ46Pdae/Ocb7LXBMhDFeIPgmP3mQdTJWkZ4RJypCUfF/VAV5eUHvkkSNFS6nIhDxVibwd+dvYY
-	1LXjQhtoDrP6oX8u0EZ9ohnM18R+WQX9e6MCf7e/B2U5qd5RXzTufl10eEpcrHOA1PEc=
-X-Gm-Gg: AZFdTZfcfXw2I/goOXtGlbiyZ0Z0WHe5jaTh8XUQuoVCnutJ/rI+xqlDAJ3IlZPIEpy
-	lqj00b06BQHsFkajn+xdn/GCwAoQWHmFTdms+d8zTzzSjaQY5KTjzPBXr7wdPP9OG2dxJjmDFmx
-	+ZEeLoNx4/ccRIIEsBaZ+T3sbtBMT7mU/dBTLc7PHKfXbCVG/GU32B84QMrfJf0JZlw493ZjEeA
-	oAyMNyAT/EUuu6+0wS7iBgMPWu2uT6H9PyLl6bFGNXrd/QoztvW8qoPpgCQXAzZ0Xv8hsBDuXfR
-	fZhw7T6X04xUhVyO6OBG9pQfTSxBPum5RqYMPWwMazOdlwwruU0RzSukMx4QEzn6rd4/yX65gRy
-	og4nIhZ8k5RK3AFOqAZpr9007qwh011xTLipUHO4LJ3BeI9pw5iDnm0rXddHGJ08HmY83RnelXg
-	9Zc7LQBw==
-X-Received: by 2002:a05:622a:4259:b0:560:7c8b:23a5 with SMTP id d75a77b69052e-5607c8b252fmr57304761cf.5.1797853845882;
-        Mon, 21 Dec 2026 03:50:45 -0800 (PST)
-X-Received: by 2002:a05:622a:4259:b0:560:7c8b:23a5 with SMTP id d75a77b69052e-5607c8b252fmr57304471cf.5.1797853845431;
-        Mon, 21 Dec 2026 03:50:45 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a660d0asm164675766b.83.2026.12.21.03.50.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 03:50:44 -0800 (PST)
-Message-ID: <fae6c7a3-c438-45a5-a941-e7bdf3155be9@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 12:50:42 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ZJX2tkd5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EhBXTArUy0aOEbupD7TeQ4cG9MNHgnUzhkqbKTcJdFHiIKnW2+FGjD/rFIa3Ky8pjhCyc1/94PnM4EMejcy+leOmnpAomm2LQ0k6hFNk46eU4iPrB97X4iEwchjdZLFT3Y90TgoQSY/ROaQ4v9uqcnynIDZRXxO6sUsghYy+B8e79vQr9ghV6yjDir3JV1gIpD8ovUoa4T04VURGPbdm4ZN81X+HiFZG5qAi3XEQpQ4cM9BggXeZ2X5Q7scd+jIRgAI3rNDaPo8xLgJSQljGVYlMNWPrdKMOoI5CbYfMfUJtsvrO3v4IzjlEvvga1VmDPiowSXkTmPscHuuFhGRM0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
+ b=q1ooxklgqlGVYaWVNKzKMWgehp3K587tAkizz6hfjheqPFBxBRMoktjF2sp9sCFmBXQjTFUklnavv5mzTEkQi/d47SQim0vYd1WCBX9/tNjWvwAaUW/U3Yd7LRisX3PlqfaQ/cYcUqia4JSyxM/Osyf+4+N51RXT4gMCe5iUiVIiOQE2UM85fNAPDQY60Uskg747gB7NlpKEcnqsy+To0YT8CZ1gNGidDzWL9O3/iBu9PBG+hnpFZfglbSbEZwHfeLeTso+gm7VIyGImXQlNZXgQAk094GrpoJV66fzFAmYc6VK6PIW6LQo2EO3sjQFUNFLiQ/JZtT922b+5ORWZjQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
+ b=ZJX2tkd5zlagy2jGYTnTFTjQlfNaP+NODlYe3LvZzyHbi1QmVRPFV+D/PF/tLbp0SJ1MO5BmSGBBTCOm8DMS/1RDjrhGVYNawaF08IQeYcisHAJ8c8SLBCFp4jtBN9vUh6olkcb3Vs/YtrD6KTF6cMrs3JFIYxLNmVkQlvSoXZ1noNKqnok2BdRJ4ARdVXPdHcDUQr2UigywPOlHN0uc566g4aaIDcDWNp7Whbbu27l2EtYUPuzTzQZHV/2LDX2mjTiVxIolh64iMmDIgJqTD7ts9HpFcAKfhdpg6gbnmEKrRZMJZrZM5oU+Z7bh8bxNf04j7HXAjyvYLaDht+Nuow==
+Received: from TYZPR03MB7396.apcprd03.prod.outlook.com (2603:1096:400:426::11)
+ by TY0PR03MB6449.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 11:53:27 +0000
+Received: from TYZPR03MB7396.apcprd03.prod.outlook.com
+ ([fe80::40a1:563f:b017:5fb0]) by TYZPR03MB7396.apcprd03.prod.outlook.com
+ ([fe80::40a1:563f:b017:5fb0%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 11:53:27 +0000
+Message-ID: <fadefc03-9cd9-44c4-a952-474e8b81f370@amlogic.com>
+Date: Mon, 21 Dec 2026 19:53:23 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/20] (no cover subject)
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+ <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
+From: Ao Xu <ao.xu@amlogic.com>
+In-Reply-To: <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SG2PR04CA0210.apcprd04.prod.outlook.com
+ (2603:1096:4:187::7) To TYZPR03MB7396.apcprd03.prod.outlook.com
+ (2603:1096:400:426::11)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,66 +101,258 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/a6xx: clear initial bandwidth vote on GMU resume
- failure
-To: Nicola Nicodemo <nicola084@gmail.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-        Jie Zhang <jie.zhang@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org
-References: <20261221111526.12324-1-nicola084@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261221111526.12324-1-nicola084@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfXzqWUmVJMnAn9
- +yFodCnZS7jvApo93A0qT5WGOFzgXdBy8LYjWIo+QNCYJFzSbTtsD36r2NnOXInQZrsxp12JeCP
- hHAq4ExJ0k0tjC58/8wwby09Ad9Psp8=
-X-Authority-Analysis: v=2.4 cv=Ev5HPicA c=1 sm=1 tr=0 ts=6b291296 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=KWrv1P_FxH310fcWyUIA:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22
-X-Proofpoint-ORIG-GUID: RsrQx2PMmZWbNq0h7zSZ_ND2wmYOc6Vp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX7TJLhk9LuRKw
- KrpCm89g2fyyHqeOpedq3X+hxMnxtecn7x9fhCKn1tgRRSOpmjFP7IUhbiFkGAAqnj1Ybo3q/7x
- 4/shstTVQ91E0WQv2g0o+nc/vmYhQ7UxJpRE4WsMpfKFWjMTZzUpQabq5qWzuJyZLLStEKL4qDd
- kbon1cPE2f7mwXJdfwcxVaj0plLaQCb547QvgdLkS6HOVBREfGN5O5OlOYgmIsQH/mcmbquZ9zA
- rD2qI9Q9hM4hNFcpo/atRhRMJLPoKRUdVlhjhFx36DwNqYHDtmr7fOcf+pPZBtkx/w7PwRDYq//
- 6pcjatQ0ss18sGevsJn+0+9TEUK95bgPhOY1fXV93YHZlUxaHYStNg7IQfK1KhNeEEu2RHc9hCy
- RlyjZq4v8cniL/wBH/WJzoVa9PbKzCL4ppqEMiSFnVkswALEn+c0QaLZiYu0cR1E0TCD31eXHTO
- t3w5eO2KWU3r3r3Yjlw==
-X-Proofpoint-GUID: RsrQx2PMmZWbNq0h7zSZ_ND2wmYOc6Vp
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
- adultscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210029
+X-MS-TrafficTypeDiagnostic: TYZPR03MB7396:EE_|TY0PR03MB6449:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d9e13fef-358a-473f-bbbd-c2f139f3e989
+request-id: 819ba864-a9d8-405b-2b26-08df5f590657
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|42112799006|1800799024|18002099003|22082099003|921020|10067099003|56012099006|261028144727099003|261102123227099003|261102124527099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261021123027099003|261026121527099003|261026140227099003|6133799003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	WublpEBiq9+LaAEYaQtZ5UCTB52yXQgFlCnrMM+pudn+qZJ6vM0grWzpLLSAAO+2yxDzMRC4lXpHyFQibTkDIjMeaI1P9kiNL678aPYpV6DXmwNPGZs8ZD84dcaSO9smfGnk/m9H9SPMrgJOs9MiKV7Hvm0FlcMRDBi3gNA6OeQ3A9KW4jCB+xC5h3X05TLYzBYrkqzutf94g5Pf/g8AIrNAyK+gJ0vh+AJUVqojpRjVGG99VNXI+7GuDlTNGo1fxB3Q2+PMrQ9+X2Ada420cLP6qMgjx9TnPem1y3zgu7Pw0lpa/0+X92FPDTY30hAhKYuSs49GI5EyiAq54vg+Q67fLFrxk17ZkGnmlp0/UVT3bDBLkdtd3JPlcQoUekNX9ylJ+0ny8ZyCjcJen+9JKff5CY2U3MYrJMUQUfgMmO0YbFpiMJO2ado3vSItlUvrlaS7r0AVNXT1gKr5mayWUZurKzGbECqrcaqRTx9wW8VrPQErsMIIiZf/rbNA+oR0CFs+W3T3eYkWckonIAq7YJwsJc+QzzpUSZMZGnEVDvEiiMm9Suo6Lu5ovnneY3O6onhRg15xu4yh7Y7S6JjT+oxCwBvOwOqlNwuaTn0lbjwzfaOzKee00inUsYYyzGIxDax0b4QsSFnF7/6qBCL5szhOkgnMXkVLRjl4JEAzEefI8sGBkT468B43Z3IH4Yqx2WbGy54462hjimrKsR2F7g==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(42112799006)(1800799024)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261102124527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261026121527099003)(261026140227099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MHFkNlM4VHFmc2RBQkJiVHZLZ01IK3ozSnhhYmIwbzNoWmQvc3ZNVGhrcVJo?=
+ =?utf-8?B?QktmeHJyKzNYSTVINldMM1dOSmVvOU10YytJOTMyVkFrSmN2dlJEbHVuS28w?=
+ =?utf-8?B?eDJBR1hidlVKTFZ3Q2xkd0YxcFQ3WDROQXZiZFJQaHFuT29jaXJsaTkzc0RY?=
+ =?utf-8?B?c3V5OC9XcFV0OTJFdHMrZWN3WDFySHFyUHhkZ2pDSjdrdzZSS3ZJYXJ1ZVpU?=
+ =?utf-8?B?L2tGb2xqRXlrSHBUcVRyNHRLUllWbUEvM25yQ0NQdEVxZDh5cCthK3oyN3c3?=
+ =?utf-8?B?WUtzazNRa1d0dFdCWVp4NXcyNWVPZ0g2MUtGMUloK0t4YUFrdGNSRWlTTkdC?=
+ =?utf-8?B?Z04zL05kZmRDK3M3RHVUTllXMHRLQW5MQXFSeDNld2JMdVo4NCtnWlQ2L0d5?=
+ =?utf-8?B?VFM3a1BMT0VRSU11OFZPODR3YjJoeTNScjF5cWFOZElTQWZxN3E4QjBXOC9M?=
+ =?utf-8?B?OWkwdEExc1hvNDViaHFHK0p1ZkVINDNpU3d4NVRMdEwvalJJdUc3cDZRQURR?=
+ =?utf-8?B?Y21KWHYzZk1MYUdTY29DR3NlSlltZUVoRG9WOHkvZ1VpZmJYT2VUb2hYUDl2?=
+ =?utf-8?B?NnJJWTdrcjdjRXdLTWxUWG5TZE4rWHZTUUpxeG5lWnljTU9SOFI3bjNzSENH?=
+ =?utf-8?B?M044RXRibXZvMU5VVm9tRG1YM3dPblNnUy9JRGFGSGRvdzVIQm5lTTM1VDRo?=
+ =?utf-8?B?V3dIakFNKzRwdTlOZUp4NXhFcWZxcnFCem02NnRzT0xsQWw0dnpXRmVtZ01u?=
+ =?utf-8?B?WG1DZVJhZ0FmaEJneW5pUVpFZVNEK09uVjFPenR0Mk51dzNuUGxhSkVRUVJo?=
+ =?utf-8?B?VHRxc3RxREdkWDRnbVo5TjAxS0EvL2dKRlYvZUxpVTI3VWJHUmdPSHVIbUJE?=
+ =?utf-8?B?Sk9zcUF2RkNVY2NoVmFGbUR5N1RqbGRVbUFyZGtnUE40UzIyTFBMRHhTbUlR?=
+ =?utf-8?B?aEhFaVlaY21FQmpNa3l6dEJsYzhwaFM5bG9hTXdJTXlVdkFaUzVyOTlpTSt6?=
+ =?utf-8?B?OWFhVWlYTVErUW05YjFyL1pXNDZYZUpCYzBGU01rMWZkS0xqNjMzdnRtQnVm?=
+ =?utf-8?B?RmtIcHdXbjgwRHU0TFAyRnNFNDg1ZmgrNERTZFVPWFZPbU9INlZHUGZqbE1u?=
+ =?utf-8?B?UG5tOEpZZC95Q3VUUnNIWUxBZE82bW9BQ0ZjQ3Q0QUZ4eVhlYW1sTTJjM1ps?=
+ =?utf-8?B?eW1zcmhjSm9GK2lJblBnWndQYzlvbFNUeTBtR0RjRFowY2tlRHlJSUw1bUYy?=
+ =?utf-8?B?eDNlU0pLUkFLY0Iwdi9GbGZwZVJ4c1NIMHZnL0hqTjFtYXhZU1pUWkxFSTdy?=
+ =?utf-8?B?UWNJNE9CZHpaWExNN1ZQYy8wNjI5R0V6UWUyd2lXTlZIYXp5UGlJTE9UYVNj?=
+ =?utf-8?B?VUxGUXZ1R2lFUWREY0QydjBNcElDYm9wSlJVZWYvK3kzeHFpYkxqbG5HVk81?=
+ =?utf-8?B?N2dNbllrQXBRM1E1blJ4SU5ER0E5VWVHdG9CcjdBL0VzcjZyVG9FZHdlcy9y?=
+ =?utf-8?B?ek14Q2tIdXhac2s3M3BUV1VldGdmT3lUaXRaS041Q0ZCS1F3eEpGMnRKMDY2?=
+ =?utf-8?B?U1JBNGNOSDVhM1lhbWZVdFRTY0lMYy9YekNuQzJLUm9JaEtRN0NSam84WXJ4?=
+ =?utf-8?B?RDVBMko0WVdHTXBvd0RuMDBUNkU5bGlkMmd2czF6d1VkWTJseUdKb3kwZXU1?=
+ =?utf-8?B?V3pLYndKdStMeWJJSnlycCtxMVFUaXFLZFBLeGpqVDZ1UDlqVkRrYytGdnlK?=
+ =?utf-8?B?R3JxakNneEhHZkJVRGszTGFzU3Z3WHRacjFBaFNKYkt4cFdxblFsWkZZSDZC?=
+ =?utf-8?B?R0R1Ry9zbXVLUEZVZjNrVk9qdFhoakxBazdNa2RxbzJ6cjQ0UjltN0JJaDhh?=
+ =?utf-8?B?Qm85ZnlhZ24vM2RQeTk5WjUwQlJ3Y1EwL1FUdTAxVUlLL2JCRkxNTGhWMVlo?=
+ =?utf-8?B?aW5UN3k5TkZ1OVpFM3NxdHZIdjVBVFZHdmZEQllYNTJoVk5EQmd1aWpaUTFK?=
+ =?utf-8?B?U0RIbE43bEVKd010SWdDaXNLLy8wSGpjNU5TZVVsc2FzT2RDQjd4ajlRMjZI?=
+ =?utf-8?B?VjBNaXpuMHVFZ1FuZjlqVWlsWWxVWVJQNE1YMlFaYkZMYjZyUVFRSzk1ZmMx?=
+ =?utf-8?B?R21meDNqdUx4UEU5dkhlNllsYmRwSXU3UGhNUklqQm91Q2lVNnE0VkE2aFRX?=
+ =?utf-8?B?SldNS3lQME9FUWpWckh5QzlnTkRMUFlWaVkxamZTRHFjdDNkUzhkR2w1Nyt3?=
+ =?utf-8?B?bGU2UXZmVVlXVFVvaFB1RjJSb1FSSVZOZUtoaGFOK0pLcjByRUt3QlZSMjlq?=
+ =?utf-8?B?MkxUZEN4KzZxc0R0ekZKWmc4bUJleXlURlJsQXlkcngrbTl3TzlEQT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 819ba864-a9d8-405b-2b26-08df5f590657
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB7396.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:53:27.4332
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FvZILVfu5QGTfsUC60HmC+N5NRn7h/lGxBM9wuhqwk846zlTQHU7tsVDobwbLE5Y/nX2duzXt4kTQl5A8j3DdQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR03MB6449
 
-On 12/21/26 12:15 PM, Nicola Nicodemo wrote:
-> a6xx_gmu_resume() calls a6xx_gmu_set_initial_bw() to place an APSS
-> interconnect vote via dev_pm_opp_set_opp() before booting the GMU
-> firmware. If a6xx_gmu_fw_start() or a6xx_hfi_start() subsequently
-> fails and jumps to disable_irq, a6xx_gmu_pm_resume() returns the error
-> directly without calling a6xx_gmu_stop(), leaving the boot bandwidth
-> vote pinned.
-> 
-> Clear the vote with dev_pm_opp_set_opp(&gpu->pdev->dev, NULL) in the
-> disable_irq error path of a6xx_gmu_resume(), matching a6xx_gmu_stop().
-> 
-> Fixes: fcf9d0b7d2f5 ("drm/msm/a6xx: Add support for an interconnect path")
-> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
-> ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+在 2026/12/18 22:22, Neil Armstrong 写道:
+> [ EXTERNAL EMAIL ]
+>
+> Hi,
+>
+> On 12/18/26 14:47, Ao Xu via B4 Relay wrote:
+>> This series refactors the Amlogic Meson DRM driver to introduce a
+>> block-based VPU pipeline framework.
+>>
+>> The existing driver handles VPU hardware configuration across several
+>> large source files, including meson_plane.c, meson_overlay.c,
+>> meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
+>> variations are spread across these files, making the driver increasingly
+>> difficult to maintain and extend to newer SoCs.
+>>
+>> The goal of this series is to separate hardware block implementations
+>> from pipeline management and SoC-specific hardware descriptions,
+>> while preserving the existing DRM atomic interfaces.
+>>
+>> Design overview
+>>
+>> The new framework introduces four main components:
+>>
+>> 1. RDMA
+>>     The RDMA implementation is refactored to provide a more generic and
+>>     maintainable register update mechanism.
+>>
+>>     RDMA provides the register update mechanism used by the VPU pipeline
+>>     to synchronize hardware configuration changes with vblank.
+>>
+>> 2. VPU blocks
+>>
+>>     Each hardware block is represented by a common descriptor and
+>>     operation interface.
+>>
+>>     Individual blocks implement their own initialization, atomic
+>>     checking, configuration, enable and disable operations.
+>>
+>>     The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
+>>     OSD blend, Video MIF, Video AFBC, Video scaler and VPP
+>>     preblend/postblend.
+>>
+>> 3. VPU pipeline
+>>
+>>     A pipeline describes how hardware blocks are organized and
+>>     coordinated for a display pipeline.
+>>
+>>     The framework manages block initialization, pipeline state,
+>>     atomic checking and hardware updates.
+>>
+>>     Block configuration is performed according to the pipeline
+>>     topology, keeping the hardware programming sequence independent
+>>     of the DRM plane and CRTC implementations.
+>>
+>> 4. SoC-specific descriptions
+>>
+>>     Hardware capabilities, register offsets and pipeline topology
+>>     are described through SoC-specific data structures.
+>>
+>>     This separates SoC variations from common block implementations
+>>     and provides a foundation for supporting additional Meson SoCs.
+>>
+>> DRM integration
+>>
+>> The final patches integrate the framework into the existing DRM driver.
+>>
+>> Plane atomic operations populate the pipeline state with framebuffer,
+>> source/destination geometry and blending information.
+>>
+>> The CRTC manages the pipeline state through its atomic state lifecycle
+>> and triggers pipeline atomic checking and hardware updates during
+>> atomic commits.
+>>
+>> The legacy plane and overlay hardware programming paths are replaced
+>> by the corresponding VPU block implementations.
+>>
+>> This refactoring aims to improve code organization, reduce
+>> SoC-specific conditionals in common hardware paths and make future
+>> hardware extensions easier to maintain.
+>>
+>> Comments and suggestions are welcome.
+>
+> I need to more closer review, but due to the end of the year vacation,
+> I won't be able to do a complete review until early January.
+>
+> But I have some initial comments:
+> - I just merged an OSD2 plane feature on drm-misc-next, so always base 
+> your work on drm-misc-next
+> - I don't see the current RDMA code removed, so I'm puzzled here
+> - The "old" DT should still work, so in this case you may need to still
+> workaround and add a irq-less version for currently shipped DTs.
+> - You didn't indicate if you actually tested this implementation on 
+> GXBB, GXL, GXM, G12A, G12B and SM1 SoCs
+> and you found some regressions, or lacking features.
+>
+> Neil
 
-Konrad
+Hi Neil,
+
+Thanks for your feedback.
+
+I'll include the recently merged OSD2 support in the next revision and 
+rebase the series on drm-misc-next.
+
+The existing RDMA implementation was accidentally left in the series. 
+I'll remove the obsolete code in the next revision.
+
+The RDMA interrupt only indicates that an RDMA operation has completed. 
+In theory, it should also be possible to determine completion by polling 
+the corresponding status register. I'll look into this to maintain 
+compatibility with older DTBs that don't provide the RDMA interrupt.
+
+Regarding testing, I've tested the OSD and video MIF, AFBC, scaler, and 
+blend functionality on GXL, G12B, and SM1 using modetest and an AFBC 
+test tool. However, these tests were limited to single-frame scenarios. 
+I haven't tested the implementation in a full Linux desktop environment 
+such as Armbian yet.
+
+I'll perform additional testing on GXBB, GXM, and G12A, as well as more 
+comprehensive testing in a Linux desktop environment, and include the 
+results in the next revision.
+
+Thanks, Ao
+
+
+>
+>>
+>> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+>> ---
+>> Ao Xu (20):
+>>        dt-bindings: display: meson-vpu: allow RDMA interrupt
+>>        drm/meson: Add RDMA channel management
+>>        drm/meson: Add RDMA register buffer management
+>>        drm/meson: Add RDMA channel hardware configuration
+>>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+>>        drm/meson: introduce VPU block definitions
+>>        drm/meson: introduce VPU pipeline definitions
+>>        drm/meson: add common VPU block definitions
+>>        drm/meson: introduce VPU pipeline framework
+>>        drm/meson: add OSD MIF block
+>>        drm/meson: add OSD AFBC block
+>>        drm/meson: add OSD scaler block
+>>        drm/meson: add OSD blend block
+>>        drm/meson: add video MIF block
+>>        drm/meson: add video AFBC block
+>>        drm/meson: add video scaler block
+>>        drm/meson: add VPP blend blocks
+>>        drm/meson: describe SoC-specific VPU pipelines
+>>        drm/meson: integrate VPU pipeline with planes
+>>        drm/meson: integrate VPU pipeline with CRTC
+>>
+>>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+>>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+>>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+>>   drivers/gpu/drm/meson/Makefile                     |  10 +-
+>>   drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
+>>   drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
+>>   drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
+>>   drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
+>>   drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
+>>   drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
+>>   drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
+>>   drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
+>>   drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
+>>   drivers/gpu/drm/meson/meson_block.h                | 135 ++++
+>>   drivers/gpu/drm/meson/meson_crtc.c                 | 736 
+>> ++++----------------
+>>   drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
+>>   drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
+>>   drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
+>>   drivers/gpu/drm/meson/meson_overlay.c              | 738 
+>> ++-------------------
+>>   drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
+>>   drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
+>>   drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
+>>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 
+>> +++++++++++++++++
+>>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+>>   drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
+>>   drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
+>>   26 files changed, 3906 insertions(+), 1915 deletions(-)
+>> ---
+>> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+>> change-id: 20261218-meson-vpu-pipeline-38ded32cc133
+>>
+>> Best regards,
+>> -- 
+>> Ao Xu <ao.xu@amlogic.com>
+>
