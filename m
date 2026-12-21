@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873743;
-	b=zhlzDincXYNCBEQyx97vTu4QrWgWlZSO+TJocgmOqGfWUUKlznXtamUo/ZLAQYXQqnqM
-	 iZa42z0s+NHja3lwkjY5x5pbUItm/4ElodIIAfuR8gzujZ3NN0XVPE1RWBrcWXDVVmaGu
-	 gtYSDz2YxhL7O32+yRvLI3EEVp5wtiXDXBu5gtKJIvPMCtDeqgOlnl6BgttZuttZ28rs5
-	 KTLuDMEymXyHkVugI2teDJKRcTE5CLnf/HQVDX+yOdJZWjILEfNfmg1yMfrVUAZ2dcJaA
-	 CVmKAfcMpsm8vkjp9fGiEp4Rou7boz4TwBP1xGLP/wB0WiqQSiiuNbu+k/s14bBKxYQ==
+	t=1797873734;
+	b=enhTTFe1ZipjgARAY9af222Vc3wjnzshBqNs2W1B9lIxP9pdRxMXaqmEznXDc9IRy7hR
+	 n7DqYwBGb7c95McZv4BYLfnCZVWPlMVJXJm9LdxVqnXft5Z6U6u69AXBSjXIjzapP8p4k
+	 bFm0X63STvhNtZ67xx7psbQbiG/uxVdNnml393KXrx9S2YMQg+qxsjzqhC0O1DV3lJN0x
+	 KWwHfZ6xtLwxijeGh2WrLpgVdSIVcBPez21pEV/AD8AQgApj7QNFHo6mA1n7jm5bUReng
+	 3ARHSSNfSv9QpeTozfVsSlZnFjo2fjBYTINeuUAKaDJXgbC/+NdqCL2EBDztfqryKtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873734;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=exv3fOTKGVe2kvycQFEK/kO5E1sLH2ISnkEQ4kcvGQg=;
-	b=XePJrwBMQM5tAsk2TdGwTuxMlYMHEBdq5thtwNQIipk4bpEDK3JS2QHGWmaHbgj/MPcl
-	 0NufQVQhrM2zB5rLO8yZhNJb2K6hu/TCiETy5YOuozFn3oCAzatMZWYi2ZuRVBffXRfdH
-	 ubJyU1Cyr4fH8czW4uhsI7d+FrS81IRAiamAamJ2vGYWcs6Pus+tV6nzL7oKA/jluAZKE
-	 ZKGZHdVrPTyFGb/0UyhcSt/xkygbggcf25J5nSQ43s88KJ1lj/zYen54JHvpGyERhR0Dc
-	 bf/2rfbx3ACqUwXhWYKu2ibsssEznEfxzgpe9h1u97Z+DRY0C5zej4zKOvRGCjtiNnQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=jWfVOJ3Xp7+Isku2elxHjIJugBDcBbvLgeGwWmF4iYg=;
+	b=hNPZWWgfiZpnrhzO5h+NRp9zUvwvt4iiPCSVr/eKX28dxzJ+JBdEiVhcExlVhnIED1+5
+	 uJfCbV7R1m4dSZaRnJ7+gYKsHXBJeHfQ5pjPawzztkz3dVw4hMWwycfdCLFmGu0ekx3Js
+	 DnkSIvJ4Y23B/cZkLDgxiJyI0z87T1fKuq7ytmxnqbUHyOiEiyTck+ito01hkydyuS/cn
+	 i9Xik1fnQ80o2hh1eY/XcZnX9IFUe94bFGSNmeNVOwwK6aSSmKppMsrphw8VkFzdI23VK
+	 33jcyaZRTIbgX6/2NdacA1WJQRzXrdXbtYKqMrgzgX8OFBJk9Jcbl+YIASza/hY8Y0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9Dx5+nV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l52KIu+a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B31360B0267;
-	Mon, 21 Dec 2026 17:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D2260AE6FE;
+	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9Dx5+nV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5831F000DB;
-	Mon, 21 Dec 2026 17:22:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l52KIu+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3EB1F00AE8;
+	Mon, 21 Dec 2026 17:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873742;
-	bh=exv3fOTKGVe2kvycQFEK/kO5E1sLH2ISnkEQ4kcvGQg=;
+	s=k20260515; t=1797873733;
+	bh=jWfVOJ3Xp7+Isku2elxHjIJugBDcBbvLgeGwWmF4iYg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i9Dx5+nVoVoni5+p9+ztEgjYoRis9buefYoQH6VGXSH9yLxGMGjq7VtOpVdfNpUXl
-	 PuTHaPcIs7vpWBhqLsDEeXr4sSESvPA2si4Xhkb3ZSlF4E/aaCX+qhnfSOI8JqWWHB
-	 9NQwYQ3m2JgqWEhcEdcpfELRB+m2tqWfXY7LCiO47MuRI5TkC4DmwHM2BIeWl0Gx4K
-	 CwcxDzR5SYAZlax9QsmRT7C8c/TMKhciuQCHrFk/N7iUl9Dh4KrXVeAeIqFYos94eZ
-	 1e6+VsBxwpGQNaJWbZS51A8R5a36bTFzofiiEX85JxiDbSfNjEqR2A1YDGigKOH2jE
-	 BSLWGedpKq2Qg==
+	b=l52KIu+autW4PsC3ZObZJSLg3LV7QJkYz1wuYUOImPkpMsVBhlK7A+DboSXb+TR56
+	 ovHH4F79AR/TrGqWaRPfVu0sE9cF6YeyIm7xXY7rO6+r+usmnskZqGBexSpiRNge92
+	 mR1GhFi57/gpj5qUiGkffJT82v/27jzhmpnG1BqkSqN5Mp1TfwdP1t6iUaVlgA1w77
+	 e3zs9A0po84/v2NxpUwDdNK93Wf+slpo2OZ4qwHQzNR1m/aH/3L/tW34THd60JawBz
+	 mMUcxE1xMRMzVM1pmEjoMiz4P/7lWdxCAy01LT6VTcojNYqjBnchww7L2Yzx/TSZFg
+	 QMthx4+KXK0vQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Beleswar Padhi <b-padhi@ti.com>,
+	Andrew Davis <afd@ti.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: ath9k: refuse spectral scan control while the hardware is disabled
-Date: Mon, 21 Dec 2026 11:53:33 -0500
-Message-ID: <20261221171316.1184659-298-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] mailbox: ti-msgmgr: Do not report rx poll timeout as a send failure
+Date: Mon, 21 Dec 2026 11:53:28 -0500
+Message-ID: <20261221171316.1184659-293-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,328 +63,341 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
+From: Beleswar Padhi <b-padhi@ti.com>
 
-[ Upstream commit 59411703660919197234fa0ec80ee1a5bcbe4276 ]
+[ Upstream commit bbf7f0d6162fc68af1fc0c7ad1c5e35a3e64010a ]
 
-The spectral_scan_ctl debugfs file drives PHY register writes, and
-nothing checks whether the hardware is up. While the interface is down
-the chip is asleep, and on the AR9271 those writes go over WMI to a
-sleeping target and hang the firmware until the device is re-enumerated.
+In polled rx mode, used from system suspend until resume,
+ti_msgmgr_send_data() writes the message to the tx queue and then
+waits for the response. If no response arrives in time it returns
+the poll error.
 
-Refuse the write with -EBUSY while ATH_OP_INVALID is set. The reset
-control already refuses on the same flag.
+The mailbox core treats a ->send_data() error as a send failure.
+So, it leaves the message queued without making it the active request,
+and mbox_send_message() still returns success. The message is then
+submitted again on the next tx_tick() or mbox_send_message(), after the
+client has probably timed out and moved on. So, the firmware receives
+the same message twice, and later requests are sent late and can have
+responses matched to the wrong request.
 
-Assisted-by: LLM
-Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20260908180308.788642-1-nerijus.bendziunas@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+The message has already been transmitted at this point, so return 0
+and only log the missing response. The client detects this case with
+its own response timeout anyways.
+
+Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
+Acked-by: Andrew Davis <afd@ti.com>
+Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5941170366091` to the checked-out v7.3.6 tree.** The local
-driver accepts spectral-control writes after the AR9271 has entered full
-sleep. The author reports that this can hang the adapter firmware until
-USB re-enumeration. The patch applies cleanly and rejects the write
-before it reaches either hardware callback. The patched object compiled,
-and all 48 isolated handler checks passed. Hardware recovery was not
-independently tested. [Original report and patch](https://patch.msgid.li
-nk/20260908180308.788642-1-nerijus.bendziunas@gmail.com)
+# Backport analysis: "mailbox: ti-msgmgr: Do not report rx poll timeout
+as a send failure" for v7.3.6
 
-### Phase 1 — Commit message
+The answer is YES. The fix is small and applies cleanly to v7.3.6, and
+it closes a real bug in the TI K3/Keystone mailbox that has been present
+since v5.18. Before the fix, a single missed firmware response during
+suspend could leave every later TI SCI request permanently one message
+behind.
 
-- **1.1 Record:** The subsystem is `wifi: ath9k`. The action is “refuse”
-  spectral-scan control writes while the hardware is disabled.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>`, `Acked-by:
-  Toke Høiland-Jørgensen <toke@toke.dk>`, the `Link` to the original
-  posting, and `Signed-off-by: Jeff Johnson
-  <jeff.johnson@oss.qualcomm.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Original posting
-  ](https://patch.msgid.link/20260908180308.788642-1-
-  nerijus.bendziunas@gmail.com)
-- **1.3 Record:** The author identifies the failure as PHY register
-  traffic sent over WMI to a sleeping AR9271. The reported symptom is a
-  firmware hang requiring re-enumeration. The message identifies the
-  chipset and device state, but gives no affected kernel version, trace,
-  or test log.
-- **1.4 Record:** This is an explicit bug fix. The subject describes the
-  rejected operation, and the body identifies the hardware failure that
-  rejection prevents.
+## Phase 1: Commit message
 
-### Phase 2 — Diff and fix quality
+**Step 1.1.** The subsystem is `mailbox: ti-msgmgr:`. The action is "Do
+not report…", which means it stops wrong error reporting. The stated
+intent is that an rx poll timeout should no longer be reported as a send
+failure, because that causes the message to be sent again.
+Record: [mailbox/ti-msgmgr] [do not report] [poll timeout causes re-send
+and a desynced queue]
 
-- **2.1 Record:** One file, one hunk, nine insertions, zero deletions.
-  The only modified function is `write_file_spec_scan_ctl()` in [common-
-  spectral.c](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:790).
-- **2.2 Record:** Before the patch, a successful user-buffer copy led
-  directly to command parsing. The patch tests `ATH_OP_INVALID`
-  immediately before parsing and returns `-EBUSY` when set. This also
-  changes an unrecognized command in that state from `-EINVAL` to
-  `-EBUSY`. The earlier TX99 and copy-fault checks retain precedence.
-- **2.3 Record:** The defect is a missing device-state check. HTC
-  initialization sets the flag, start clears it, and stop sets it after
-  requesting `ATH9K_PM_FULL_SLEEP`. The new check covers a write made
-  after stop completes. [HTC initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_init.c:642) · [HTC
-  start](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_main.c:957) · [HTC
-  stop](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_main.c:1026)
-- **2.4 Record:** The guard uses the same flag and errno as the existing
-  reset control. One limitation matters: reset holds the driver mutex,
-  while the proposed spectral check samples the flag once. A write that
-  passes the check before stop sets the flag can still proceed. The
-  reported case of a write to already-disabled hardware needs no
-  concurrent stop. [Reset control](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/debug.c:790)
+**Step 1.2.** Tags:
+- Signed-off-by: Beleswar Padhi (TI)
+- Acked-by: Andrew Davis (TI, a regular reviewer of TI K3 code)
+- Signed-off-by: Jassi Brar (mailbox maintainer)
+- There is no Fixes:, Reported-by:, Tested-by: or Link: tag.
 
-### Phase 3 — Git history
+Record: maintainer-applied and acked by a TI reviewer; no reporter, so
+it was found by code inspection.
 
-- **3.1 Record:** `e93d083f42a12` introduced the unguarded ath9k control
-  in v3.9. Blame traces the current parser through `f65c0825512b7` and
-  its shared helper calls through `67dc74f15f147`. The relevant
-  introduction for the AR9271 is `3f2aa13f6d16a`, which exposed the
-  shared debug interface through ath9k_htc in v3.19. That commit is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The HTC
-  introduction was identified independently from the history of
-  `ath9k_cmn_spectral_init_debug()`.
-- **3.3 Record:** Two earlier fixes have similar titles. `45c3d550b0684`
-  skips a trigger when scanning is disabled in software, while
-  `221b6ec69ed9c` fixes FFT relay-buffer handling. Neither guards mode
-  configuration after hardware shutdown.
-- **3.4 Record:** The path-limited author history returned only the
-  candidate through the upstream commit and no earlier ath9k commit by
-  Bendžiūnas. The local `MAINTAINERS` file identifies Toke Høiland-
-  Jørgensen, who acknowledged the patch, as the ath9k maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22328)
-- **3.5 Record:** No prerequisite was identified. The handler already
-  has `common`, the flag exists in this tree, and the local file is
-  byte-identical to the candidate’s parent version.
+**Step 1.3.** The commit describes this sequence:
+1. In polled rx mode (from suspend until resume), `send_data()` returns
+   the poll error.
+2. The mailbox core treats that as a failed send. The message stays
+   queued, but `mbox_send_message()` still returns success.
+3. The message is sent again on the next `tx_tick()`.
+4. The firmware sees duplicates, later requests go out late, and
+   responses can be matched to the wrong request.
 
-### Phase 4 — Mailing list and external evidence
+Record: a duplicate transmit plus a queue that stays one message behind,
+leading to responses landing on the wrong request.
 
-- **4.1 Record:** `b4 dig` recovered the original September 8 posting.
-  Its revision search found a single v1. Comparing the posted and
-  committed diffs showed that the extra line in the commit comes from
-  reformatting the opening comment. The executable change is identical.
-  The three-message thread contains the submission, Toke’s
-  acknowledgment, and Jeff Johnson’s application reply. It contains no
-  objection, requested revision, or stable nomination. [Original
-  discussion](https://lore.kernel.org/linux-
-  wireless/20260908180308.788642-1-nerijus.bendziunas@gmail.com/) ·
-  [Maintainer acknowledgment](https://lore.kernel.org/linux-
-  wireless/878q5ag00v.fsf@toke.dk/)
-- **4.2 Record:** `b4 dig -w` and the archived headers confirm the patch
-  went to Toke and `linux-wireless`, with `linux-kernel` copied. Toke
-  supplied an explicit acknowledgment.
-- **4.3 Record:** The linked submission is the source of the AR9271
-  failure report. The thread provides no independent hardware test or
-  count of affected users.
-- **4.4 Record:** The candidate was submitted as a standalone patch.
-  Searches also found a later eight-patch series by the author on HTC
-  register access and spectral filter handling. The candidate uses no
-  change from that series. [Later series](https://lore.kernel.org/linux-
-  wireless/20260916173429.403889-1-nerijus.bendziunas@gmail.com/)
-- **4.5 Record:** The stable archive’s exact-subject search found no
-  match. A broader AR9271/spectral-control search returned the separate
-  register/filter series and replies. I found no stable-specific
-  nomination or objection for this guard.
+**Step 1.4.** This is an explicit bug fix, not hidden.
+Record: a real fix with a clear mechanism.
 
-### Phase 5 — Code semantics and reachability
+## Phase 2: Diff analysis
 
-- **5.1 Record:** `write_file_spec_scan_ctl()` is the only changed
-  function.
-- **5.2 Record:** Its caller is the `.write` operation of
-  `fops_spec_scan_ctl`. Both ath9k and ath9k_htc register the shared
-  control through their debug initialization. The affected entry point
-  runs on a file write. [File operations](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:829) · [ath9k
-  registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/debug.c:1392) · [HTC
-  registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_debug.c:490)
-- **5.3 Record:** The handler calls either
-  `ath9k_cmn_spectral_scan_trigger()` or
-  `ath9k_cmn_spectral_scan_config()`. Configuration calls the power and
-  PHY operations even for the disable mode on supported hardware.
-  Trigger can return early when scanning is disabled in software. Thus
-  the patch comment slightly overstates the old behavior: a recognized
-  command *can* drive register I/O. [Trigger and configuration
-  helpers](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/common-
-  spectral.c:715)
-- **5.4 Record:** The userspace path leads from the mode-`0600` debugfs
-  file to the handler, the AR9002 PHY operations used by AR9271, and the
-  HTC register backend, which issues WMI commands. This verifies the
-  host-side path described by the author. [Debugfs
-  creation](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/common-
-  spectral.c:1064) · [PHY operations](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9002_phy.c:477) · [HTC register
-  backend](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_init.c:489)
-- **5.5 Record:** The reset control provides a local precedent.
-  Neighboring spectral count, period, FFT-period, and short-repeat
-  writes update stored configuration. Other callers of the trigger
-  helper, including channel-change paths, bypass the modified debugfs
-  handler and retain their existing behavior.
+**Step 2.1.** One file changes, `drivers/mailbox/ti-msgmgr.c`, with 15
+lines added and 3 removed. Most of the added lines are a comment. The
+only function touched is `ti_msgmgr_send_data()`.
+Record: single-file, surgical.
 
-### Phase 6 — Applicability to this checkout
+**Step 2.2.**
+- **Before:** in polled mode, the poll result (`-ETIMEDOUT`) was
+  returned from `send_data`.
+- **After:** a timeout is only logged with `dev_err`, and the function
+  returns 0. Only the polled-mode exit path changes. Earlier returns
+  (`-EINVAL`, the error-queue return) are untouched.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local handler dispatches commands without testing
-  `ATH_OP_INVALID`. The saved `.config` has both drivers disabled, but
-  the affected configurations are supported by the checked-out source.
-  [Local dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:808) · [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/Kconfig:206)
-- **6.2 Record:** The local file and the upstream parent both have blob
-  ID `ca01a07f6630c`. `git apply --check --index` passed. No backport
-  adjustment is needed.
-- **6.3 Record:** Inspection of the current handler, both helpers, and
-  path-limited history found no equivalent hardware-state guard on this
-  write path.
+**Step 2.3.** This is a logic fix in how the driver talks to the mailbox
+core.
 
-### Phase 7 — Subsystem context
+I verified the core behaviour in this tree:
+- In `msg_submit()` (`drivers/mailbox/mailbox.c:70-74`), only `!err`
+  sets `active_req` and decrements `msg_count`.
+- `mbox_send_message()` returns `t` (the queue index), not the
+  `send_data` error (`mailbox.c:281-307`).
+- TI SCI sets `cl->tx_block = false` and `knows_txdone = true`
+  (`ti_sci.c:4152-4154`). It waits on its own completion and then calls
+  `mbox_client_txdone()` (`ti_sci.c:458`).
 
-- **7.1 Record:** This is the Qualcomm Atheros ath9k wireless driver.
-  For this defect, criticality is **PERIPHERAL**: the reported hang is
-  specific to an adapter and an optional diagnostic control.
-- **7.2 Record:** The driver remains maintained. Local history since
-  v7.3 includes channel-context timer teardown and an RCU access fix.
-  Neither touches this handler.
+That `txdone` call runs `tx_tick()`, which calls `msg_submit()` again
+and re-sends the stale message A. A then becomes `active_req`, and
+because the `tx_tick` caller had captured `MBOX_NO_MSG`, nothing ever
+clears it.
 
-### Phase 8 — Impact and risk
+Each later request B is queued behind A and is only sent after B's own
+timeout. The pattern is permanent: every request after that sees the
+previous request's response.
 
-- **8.1 Record:** The reported failure affects AR9271 users with
-  ath9k_htc debugfs and common spectral support enabled. The guard also
-  applies to native ath9k users of the shared file. The evidence
-  establishes the firmware hang only for AR9271.
-- **8.2 Record:** The reported condition is a spectral-control write
-  while the device is already down. It requires write access to the
-  owner-only control and does not require a timing race. Ordinary
-  unprivileged users lack that access under default debugfs permissions.
-  Trigger frequency is unquantified. [Control
-  permissions](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:1064) · [Debugfs
-  defaults](/home/sasha/linux-cve/fs/debugfs/inode.c:33)
-- **8.3 Record:** **HIGH for the affected adapter.** The author reports
-  loss of firmware operation until the device is re-enumerated. The
-  report supplies no evidence of a host crash, data corruption, or
-  privilege escalation. [Failure report](https://patch.msgid.link/202609
-  08180308.788642-1-nerijus.bendziunas@gmail.com)
-- **8.4 Record:** Benefit is high for affected users and regression risk
-  is low. Two executable lines prevent dispatch in a known disabled
-  state. The observable compatibility cost is that writes in that state
-  return `-EBUSY`, including malformed commands and triggers that
-  previously could have been no-ops.
+TI SCI reuses xfer slots through `find_first_zero_bit()`
+(`ti_sci.c:344`) and matches responses only by `hdr->seq`
+(`ti_sci.c:262-273`). So a late response can complete a different
+request that reused the same slot. That confirms the "wrong request"
+claim.
 
-### Phase 9 — Stable decision
+**Step 2.4.** The fix is obviously correct, because the message really
+was written to the hardware before the poll. TI SCI still detects the
+missing response through its own timeout (`ti_sci.c:432-450`). The only
+behaviour change is that the core now accepts the message as sent, which
+is the truth. Regression risk is very low.
 
-- **9.1 Record:** Evidence for backporting includes the documented
-  device hang, verified local hardware path, maintainer acknowledgment,
-  exact preimage match, and successful handler tests. The limited
-  population, changed errno while down, and lack of serialization with
-  concurrent shutdown narrow the benefit. Independent hardware
-  confirmation and the number of affected users remain unknown.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+## Phase 3: Git history
 
-| Criterion | Result | Evidence |
+**Step 3.1.** `git blame` shows the polled-mode return lines (`ti-
+msgmgr.c:454-459`) come from df227dc8a68d8, "Operate mailbox in polled
+mode during system suspend" (Dave Gerlach, 2022). That commit merged for
+v5.18.
+Record: the bug has been present since v5.18 and is in this tree.
+
+**Step 3.2.** There is no Fixes: tag. The effective origin is
+df227dc8a68d8, which is present here.
+
+**Step 3.3.** This is patch 1/2 of the series "Fixes for polled rx and
+trailing bytes". Patch 2/2 (645ae2edd5597) is already in this tree as
+3a443fe1b9814, backported to 7.3.y. The cover letter says the two are
+independent.
+
+**Step 3.4.** The author is a TI engineer and found this while
+refactoring the TI SCI client. The patch went through the mailbox
+maintainer.
+
+**Step 3.5.** There are no dependencies. Every symbol it uses (`dev`,
+`qinst->name`, `ti_msgmgr_queue_rx_poll_timeout`) exists in this tree.
+
+## Phase 4: Mailing list
+
+**Step 4.1.** `b4 dig -a` shows v1 (Sep 30) and v3 (Oct 1), message ID
+20260930200158.174118-2-b-padhi@ti.com. Patch 1/2 is identical in v1 and
+v3; the revisions only changed patch 2/2 (memcpy for endianness, then
+adding the Fixes: tag). The applied version is the latest.
+
+**Step 4.2.** Andrew Davis acked both patches. Jassi Brar applied them
+to mailbox/for-next on Oct 11. The patches were boot-tested on all TI K3
+SoCs and K2G EVMs.
+
+**Step 4.3.** There is no bug report; the problem was found by code
+inspection.
+
+**Step 4.4.** The companion patch is already backported, and the series
+is stated to be independent.
+
+**Step 4.5.** Two lei searches of lore for stable-list discussion found
+nothing. These searches look unreliable, since they also missed the
+known patch posting. Treat this as UNVERIFIED.
+
+## Phase 5: Semantics
+
+**Step 5.1.** The only function changed is `ti_msgmgr_send_data()`.
+
+**Step 5.2.** It is called as `->send_data` through `msg_submit()`, from
+both `mbox_send_message()` and `tx_tick()`. The only client of
+`ti_msgmgr_message` is `drivers/firmware/ti_sci.c`.
+
+**Step 5.3.** Callees are `ti_msgmgr_queue_rx_poll_timeout()` (a
+`readl_poll_timeout_atomic` on queue state, then rx dispatch) and
+`dev_err`.
+
+**Step 5.4.** The path runs: system suspend → `ti_msgmgr_suspend` sets
+polled mode → TI SCI calls from late suspend, noirq, genpd, or clock
+code → `ti_sci_do_xfer` → `mbox_send_message` → `send_data`. Every K3
+suspend/resume cycle goes through this. A timeout needs the firmware to
+stay silent for `max_rx_timeout_ms` (1 s on K2G, 10 s on AM654-class).
+
+**Step 5.5.** The idle-mode path already returns 0 after the write, so
+this change makes the polled path consistent with it.
+
+## Phase 6: Local tree
+
+**Step 6.1.** The tree is v7.3.6, and the buggy code is present at `ti-
+msgmgr.c:454-459`.
+
+**Step 6.2.** `git apply --check` succeeds with a 6-line offset. The
+offset comes from the trailing-bytes backport already in the tree.
+
+**Step 6.3.** Since v7.3, the only related change to `ti-msgmgr.c`,
+`mailbox.c` or `ti_sci.c` is 3a443fe1b9814 (patch 2/2). There is no
+earlier fix for this bug.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** The subsystem is a platform mailbox driver used by TI K3
+and Keystone SoCs (AM62x, AM64x, J7 family, K2G). TI SCI drives clocks,
+power domains and resources through it, so on those platforms it is
+critical to system function.
+Record: PERIPHERAL in user population, IMPORTANT on those platforms.
+
+**Step 7.2.** The driver itself is mature and sees little churn.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affected users are those on TI K3/Keystone SoCs who use
+system suspend. These are embedded and industrial systems that commonly
+run stable kernels.
+
+**Step 8.2.** The trigger is a single firmware response timeout while in
+polled mode. It is uncommon, but once it happens the corruption lasts
+until reboot. It cannot be triggered by an unprivileged user.
+
+**Step 8.3.** The failure mode is that the firmware gets duplicate
+commands. After that, every later TI SCI request is delayed by one
+message and can be completed with the previous request's response data.
+The result is wrong clock and power state and failed device operations
+after resume.
+Record: severity HIGH. A transient timeout becomes permanent breakage of
+firmware communication.
+
+**Step 8.4.** Benefit is moderate to high for affected users. Risk is
+very low: a return-value change on one error path, with a log line
+added.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- The bug mechanism is real and I checked it against this tree's
+  `mailbox.c` and `ti_sci.c`.
+- A one-off error turns into a lasting request/response mismatch with
+  the firmware.
+- The fix is tiny, obviously correct, acked, applied by the maintainer,
+  and tested on K3 and K2G.
+- It applies cleanly, the bug is present since v5.18, and patch 2/2 of
+  the same series is already in this tree.
+
+**Against backporting:**
+- No user report; it was found by code inspection.
+- The trigger needs a firmware timeout during suspend, which is
+  uncommon.
+
+**Unresolved:** whether the stable list discussed it (the lore search
+was inconclusive).
+
+**Stable rules:**
+
+| # | Criterion | Result |
 |---|---|---|
-| Obviously correct and tested | PASS | The patched object compiled. All
-48 isolated handler cases returned the expected result and dispatch
-count. These tests cover software behavior. |
-| Fixes a real user-visible bug | PASS | The author reports a wedged
-adapter, and the local code confirms register access is reachable in the
-reported state. |
-| Important issue | PASS | Recovering the affected adapter requires USB
-re-enumeration according to the report. |
-| Small and contained | PASS | One file, one function, nine added lines.
-|
-| No new feature or API | PASS | The change adds an error return to an
-existing debugfs write operation. |
-| Applies to the local tree | PASS | Identical preimage and successful
-indexed apply check. |
+| 1 | Obviously correct and tested | PASS (code check, K3/K2G testing) |
+| 2 | Fixes a real bug | PASS (verified mechanism) |
+| 3 | Important issue | PASS (lasting firmware-communication corruption,
+wrong responses) |
+| 4 | Small and contained | PASS (3 functional lines plus a comment) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS (`git apply --check` succeeds,
+offset 6) |
 
-- **9.3 Record:** This qualifies under the ordinary hang-fix rule. It
-  needs no device-ID, quirk, build, device-tree, or documentation
-  exception.
-- **9.4 Record:** Backport the commit as written to v7.3.6. The guard
-  directly covers the reported stopped-device case.
+**Step 9.3.** No exception category applies; it qualifies as an ordinary
+bug fix.
 
-### Verification
-
-| Phase | Verification action and result |
-|---|---|
-| 1 | Read the full upstream commit object and compared its subject,
-body, and trailers with the supplied candidate. They match. |
-| 2 | Inspected `git show --numstat --patch`, the handler, both helpers,
-start/stop, and reset. Confirmed the insertion point, error precedence,
-and mutex distinction. |
-| 3 | Used line-limited blame, path-limited history and author searches,
-historical diffs, and ancestry checks. Verified the original ath9k
-control first appeared in v3.9 and the HTC exposure in v3.19. The
-candidate is in Torvalds’ `origin/master`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. The
-patch-ID lookup returned a server error, but the author/subject lookup
-recovered the thread. Compared the mailed diff with the commit and read
-all three messages. Direct web access failed, so stable and related-
-series searches were checked through the lore archive client. |
-| 5 | Traced file operations, registration, helper callers, PHY
-selection, register operations, and WMI dispatch in local source.
-Checked neighboring spectral setters and the reset precedent. |
-| 6 | Checked `HEAD`, the Makefile, `.config`, preimage hashes, local
-history, and `git apply --check --index`. The patch applies to v7.3.6
-without modification. |
-| 7 | Read `MAINTAINERS` and the last 20 path-limited ath9k history
-entries, including changes since v7.3. |
-| 8 | Checked Kconfig, file permissions, debugfs defaults, and HTC
-power-state transitions. The firmware failure and recovery requirement
-are attributed to the original report. |
-| 9 | Built the committed `common-spectral.o` against the local prepared
-tree with spectral support enabled for the object. Exercised the exact
-patched handler with stubbed hardware callbacks across five commands,
-malformed input, device state, copy faults, and TX99. All 48 cases
-passed. No AR9271 hardware test was performed. |
+## Verification
+- [Phase 1] Parsed tags: Acked-by Andrew Davis, SoB Jassi Brar; no
+  Fixes:, Reported-by: or Link:.
+- [Phase 2] Read `ti_msgmgr_send_data()` in the tree; the poll result is
+  returned at line 459.
+- [Phase 2] `mailbox.c:70-74`: `send_data` error leaves the message
+  queued and `active_req` unset. `mbox_send_message` returns `t` (lines
+  281-307). `tx_tick` calls `msg_submit` (lines 84-104).
+- [Phase 2] `ti_sci.c:4152-4154` (`tx_block=false`, `knows_txdone`),
+  `426-458` (own timeout plus `mbox_client_txdone`), `262-273` (seq-only
+  matching), `344` (`find_first_zero_bit` slot reuse).
+- [Phase 3] `git blame`: lines from df227dc8a68d8 (2022); `git describe
+  --contains` gives core-urgent-2022-04-03, so v5.18.
+- [Phase 3] The upstream commit is bbf7f0d6162fc in `linux-next/stable`
+  (v7.4-rc2); 645ae2edd5597 is already in the tree as 3a443fe1b9814.
+- [Phase 3] `git log v7.3..HEAD` on the three files shows only
+  3a443fe1b9814. No follow-up that references bbf7f0d6162f is in linux-
+  next.
+- [Phase 4] `b4 dig -a`: v1 and v3, patch 1/2 unchanged. Thread read via
+  lei: Andrew Davis acked v3, Jassi applied it Oct 11, no objections, no
+  stable nomination.
+- [Phase 5] `git grep`: `ti_sci.c` is the only `ti_msgmgr_message` user.
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
+  (hunk at 451, offset 6).
+- UNVERIFIED: stable-list discussion (the lore searches returned no
+  matches, even for the known patch).
+- UNVERIFIED: how often firmware timeouts really happen during suspend
+  in the field.
 
 **YES**
 
- drivers/net/wireless/ath/ath9k/common-spectral.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/mailbox/ti-msgmgr.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
-index ca01a07f6630c..beedabee7d478 100644
---- a/drivers/net/wireless/ath/ath9k/common-spectral.c
-+++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
-@@ -805,6 +805,15 @@ static ssize_t write_file_spec_scan_ctl(struct file *file,
+diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
+index fb3f7e41ac36b..e04b7f721ac8e 100644
+--- a/drivers/mailbox/ti-msgmgr.c
++++ b/drivers/mailbox/ti-msgmgr.c
+@@ -451,12 +451,24 @@ static int ti_msgmgr_send_data(struct mbox_chan *chan, void *data)
+ 		data_reg += sizeof(u32);
+ 	}
  
- 	buf[len] = '\0';
- 
+-	/* If we are in polled mode, wait for a response before proceeding */
+-	if (ti_msgmgr_chan_has_polled_queue_rx(message->chan_rx))
 +	/*
-+	 * Every command below drives PHY register writes. Refuse them while
-+	 * the hardware is disabled (the interface is down): on the AR9271
-+	 * that traffic hangs the firmware until the device is re-enumerated.
-+	 * The reset control refuses on the same flag.
++	 * If we are in polled mode, wait for a response before proceeding.
++	 *
++	 * The message has already been transmitted at this point, so do not
++	 * report a missing response as a send failure. Doing so would make
++	 * the mailbox core keep the message queued and submit it again later,
++	 * after the client has possibly given up on it. The client detects the
++	 * missing response by itself timing out.
 +	 */
-+	if (test_bit(ATH_OP_INVALID, &common->op_flags))
-+		return -EBUSY;
-+
- 	if (strncmp("trigger", buf, 7) == 0) {
- 		ath9k_cmn_spectral_scan_trigger(common, spec_priv);
- 	} else if (strncmp("background", buf, 10) == 0) {
++	if (ti_msgmgr_chan_has_polled_queue_rx(message->chan_rx)) {
+ 		ret = ti_msgmgr_queue_rx_poll_timeout(message->chan_rx,
+ 						      message->timeout_rx_ms * 1000);
++		if (ret)
++			dev_err(dev, "Queue %s timed out waiting for response: %d\n",
++				qinst->name, ret);
++	}
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ /**
 -- 
 2.53.0
 
