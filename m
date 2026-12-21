@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874203;
-	b=1tjY54QlzzM7TMJAgtC6shLte90od3Lkg4mJv0WCwQvbYMMkEtiV9thPiL2My4Rw/Sr2
-	 2FuJi8Yw1OSKyZYReDZA0+cvg/JRWCBgfuQju/N1ekVYHmSzg0A071SIxa7P664vw5liy
-	 pYeeUnSAt1lIfUxle/dr0dvLyfvotffT36kNFLUlM7dyMQsY1+Wpx624dbeBDLeCfTjIa
-	 sHiFRVkKTf0JCOk0xAO2Al5DzkYSuG4o3c4EyaU7H8+MQjGBZZwKCuXA0ZvXUVfgIn/p8
-	 UUJnAchtmYRhSZQpECjW5M4I8Xlxc+wt5SjdeShbZDZ3SEYCtjT09tUB/QPGVM7BWIA==
+	t=1797874200;
+	b=sDn15/cLJGYSfpd9FFWwl0brOu3he1vnHy56n1YvFnsN9zL9yx3D5PTgA9XAuqCUn4Xl
+	 p6vBhxAzHjQWzFunLBGJ+iN5e15Gafg54TVLq4l/kllw7jokJfa5taRqTPo3iZ4fXH+4H
+	 KKAlJyqJbYCB3W/xDqYdqvyYtmJdG8HS+tFKDiRGP5a2WbS+kvrwf8HZyE0bHR6z5ec0/
+	 Z0CnkSJ9pUxMMsSh4ltsGdh5wH19lkavM0J33GS6Q9EMZS4t9iTHO6YnP6Q8rGDjEQteC
+	 EeDpNxruM0Of/CUQvQqBDXCzGzwvqfVXRTsDITZM/nr8ZgHlLwY9wFmREAFPsrKJwTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874200;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IKhe4aGLqu9sWqhAq2Rhbigw86rLyAekpVjgupOk/5E=;
-	b=EDVuUkexOGIJkz6uB37AFH/S2npnJGfWyHdv2VO+n8RQrMsGE841voZHjO7dwzqZbjiP
-	 QePa9s3jTwXU3kP3at2bAB+7cskJy8CKeun/UtDcxsZrAABK/DubWid9BpOG4ILGXKLJ2
-	 ZYgZGtb7xrZM+kL4WjyvQ9wT1BgB4fNKw/uyRTOC3lBGnGwummczmMaunyIY06e4BY0kH
-	 IWmRO+wo/U3d9d3LvObFMaMw6T7BbHgq3ok1/QKtn/tCMUYtuSDZ+PFPGPT8/U8fif/Tt
-	 vnDdyauNEj8toMXs73gP3AmWfm6aw5SPqhGkcR7iW0ar4/ZqaEQ9Rfn19VdLvkLGCHg==
+	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
+	b=tjHGU4pq9dU1W5WMrCAvLNCzAVKFJ0I5kRKsHSZT6RQZLY2lRyXp3FOvYzW3recf1aB9
+	 gh1oqiiNpuME7L1f9Ay3p9gjCDQ94sMy9aVoqOTU6unaBgkVXYvdw1ABkGMYayiYO5rJO
+	 OM9pYNEGip6+QE89qBU/IJeKQP+ylvyPLk0+wTUpZ0friIvO5f1PlLN9Pg6dnNcCFwS6q
+	 asvzIPqq1mpi4q3EWEKm6uz1KiZSBBVZUV9qAroltk/aQdnGlhBeMz67EmPDdxiIcyLvS
+	 4AFFCXQaiYA9QRWBs8LntMgKY8nbpW9FMDX1vBT/tJeObcjrUwAQb7NIvI+SjUQT1aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDt5hon0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05F560F5663;
-	Mon, 21 Dec 2026 17:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF91760F4438;
+	Mon, 21 Dec 2026 17:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDt5hon0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533311F000DA;
-	Mon, 21 Dec 2026 17:30:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077531F000DA;
+	Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874203;
-	bh=IKhe4aGLqu9sWqhAq2Rhbigw86rLyAekpVjgupOk/5E=;
+	s=k20260515; t=1797874199;
+	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dDt5hon0D5fZfrWAGiFzFD9yILEejhJlVNgi6FspQ2xJsFv1WcgK6K47zDngLT1sa
-	 un/FgOYZs6tdmu9HNq464DiYFyyPnmOAELVoKURWDQUhkHwDECNQSwKRFGQnF/Ar3C
-	 P3MYuRW+SeNgaql3g0Z+RCP0ABDwH6wkDnPLP5b9Yv/nAIN3NN+z/t37hRV2EtUkN/
-	 Wao+u9gl/zZigk0AS1lbWPz7wmjseVZaD1LT3eJ8dEGCmZxP8aGbrEt+kzCPxs9KmG
-	 fD8kI1RZmWl9lcqJDFEvXZE7aitRc4rhUxwlJpcsh6BekEfhHCMel5T/WzKWN+HQMi
-	 zrYp2Jmq4738Q==
+	b=P6h+t7FzTmDeMInvi6lwTyUkjHjVFi4UOEBRiIQ8x2jWbe4dVUNDlZQ67WfIAoKF1
+	 I32bD1ClAgcjlJ9fuuMbc3Q+9g2D6Xg6dO6au40JQ5g6sy7tUy77kAsAjpWQHBkj1h
+	 1/WDoC2L0OncUKM/GAIeVBFBEodymGHHCXcVowugCq2+gtE5T0yVYLqZyNaD/m/gR6
+	 rpLnTqVq9lrj+ujAamKTzjQJwj8UlQtc61lMvjXjzN9/CMrck/IyuNq2RlzdTGkIwj
+	 juJ7l0NBjFDKiZggEZMdCXEiIW8EXcQ2KDyv6aCax/rOWUMbXjH6hV+hA38aJSyli7
+	 szNGAX97DKZ1A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Marco Giunta <marco_giunta@outlook.it>,
+Cc: Orgad Shaneh <orgads@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda: aw88399: Switch to use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:57:30 -0500
-Message-ID: <20261221171316.1184659-535-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: add the CN66XX L2 geometry
+Date: Mon, 21 Dec 2026 11:57:28 -0500
+Message-ID: <20261221171316.1184659-533-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,319 +69,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Orgad Shaneh <orgads@gmail.com>
 
-[ Upstream commit 7df0f9ee9c5a1aa70b9b34ec719324d2961cb7a7 ]
+[ Upstream commit 2d1d4f443975acc64d81f0ededd44864542dbd08 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+cvmx_l2c_get_set_bits() and cvmx_l2c_get_num_assoc() know the CN63XX as
+the only OCTEON II part, so on a CN6635 both fell through to their
+"Unsupported OCTEON Model" defaults: 2048 sets, and 8 ways which the
+CN3XXX/CN5XXX fuse path - a read of L2D_FUS3, which is not a register
+on OCTEON II - then shifted down to 2.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+The CN66XX L2 has the CN63XX geometry, 16 ways and 1024 sets, and
+reports its fused-off ways in MIO_FUS_DAT3[l2c_crip] like the rest of
+OCTEON II, so name it in those three branches. With this the board
+reports assoc 16, sets 1024, and cvmx_l2c_lock_line() computes the tag
+alias from the right associativity.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Marco Giunta <marco_giunta@outlook.it>
-Link: https://patch.msgid.link/2568518.jE0xQCEvom@rafael.j.wysocki
+The CN68XX and CN61XX are deliberately left alone: their L2 geometry
+differs from the CN63XX, and the CN68XX also uses bit <2> of
+MIO_FUS_DAT3[l2c_crip], which the decoding here does not handle. I have
+no such board to test on.
+
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7df0f9ee9c5a` to the checked-out **v7.3.6** tree. Its AW88399
-driver takes a device reference after the ACPI lookup has released the
-lock protecting that device. The replacement helper already exists in
-v7.3.6 and takes the reference while holding the lock. The upstream
-patch applies cleanly, and I compiled the patched driver object. Runtime
-behavior on affected hardware remains unverified.
+Backport `2d1d4f443975` to the checked-out **Linux v7.3.6** tree. On the
+author’s CN6635, the existing helpers returned **2,048 sets and 2
+ways**. The patch selects the correct fuse register and returns **1,024
+sets and 16 ways** on that board. It applies cleanly, and the patched
+source cross-compiles for MIPS64. The separate register-selection fix
+`9a486d67423e` is needed for CN66XX to use the OCTEON II cache-locking
+path. The geometry correction has value independently. [Original
+submission](https://lore.kernel.org/linux-
+mips/20260915071306.15006-2-orgads@gmail.com/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `ALSA: hda: aw88399`, verb **Switch**. The stated intent
-is to use the reference-taking ACPI lookup in the amplifier probe. |
-| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>` · `Acked-by: Marco Giunta
-<marco_giunta@outlook.it>` · `Link:
-https://patch.msgid.link/2568518.jE0xQCEvom@rafael.j.wysocki`. No other
-trailers are present. |
-| 1.3 Body | The author describes a potential use-after-free if the
-physical device is removed after lookup releases `physical_node_lock`.
-The message gives no observed crash, reproducer, or affected version. |
-| 1.4 Hidden fix | The subject reads like an API migration. The body
-identifies a separate reason to take it for stable: the existing caller
-has a gap between finding the device and acquiring its reference.
-[Original submission](https://patch.msgid.link/2568518.jE0xQCEvom@rafael
-.j.wysocki) |
+| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. The verb is **add**. The
+stated intent is to describe the L2 geometry of an existing processor
+family. |
+| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
+`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
+Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or `Cc` trailers. |
+| 1.3 | The author reports before-and-after results on a CN6635. Both
+helpers missed the model. One defaulted to 2,048 sets. The other
+defaulted to 8 ways and then read `L2D_FUS3`, a register for earlier
+OCTEON families. The value read on this board reduced 8 to 2. The
+message gives no affected kernel version or crash report. |
+| 1.4 | This is a hardware correctness fix under an additive subject.
+The tree already recognizes CN66XX. The omission is in the cache
+helpers. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, one hunk, one function, **+1/−2**. The
-change is confined to `aw88399_hda_acpi_probe()`. [Driver source](
-/home/sasha/linux-cve/sound/hda/codecs/side-codecs/aw88399_hda.c:212) |
-| 2.2 Before and after | On the normal probe path,
-`get_device(acpi_get_first_physical_node(adev))` acquires the reference
-after the inner call returns. `acpi_bus_get_primary_device(adev)`
-selects the same first node and calls `get_device()` before its mutex
-guard goes out of scope. [Both helper
-implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:777) |
-| 2.3 Mechanism | This is a reference-acquisition race.
-`acpi_bind_one()` holds a reference for the physical-node association.
-`acpi_unbind_one()` removes the entry under the same mutex, then drops
-that reference. The old lookup returns a pointer without acquiring a
-reference of its own. [ACPI binding and unbinding](/home/sasha/linux-
-cve/drivers/acpi/glue.c:324) |
-| 2.4 Quality | The new helper returns one owned reference or `NULL`.
-The existing `__free(put_device)` balances that reference across all
-returns, and the existing `-ENODEV` path handles `NULL`. The patch adds
-no lock acquisition order or driver error path. [Cleanup
-definition](/home/sasha/linux-cve/include/linux/device.h:1369) |
+| 2.1 | One file, `arch/mips/cavium-octeon/executive/cvmx-l2c.c`,
+**+6/−3**. Three hunks modify two existing functions. |
+| 2.2 | Hunk 1 gives CN66XX 10 set bits instead of the fallback 11. Hunk
+2 gives it 16 ways before fuse adjustment instead of 8. Hunk 3 reads
+`MIO_FUS_DAT3.l2c_crip` instead of `L2D_FUS3`. All three affect normal
+geometry queries. |
+| 2.3 | The defect is model selection. The corrected decoder returns 16,
+12, 8, or 4 ways for fuse values 0, 1, 2, or 3. Cavium’s SDK
+independently confirms the 1,024-set geometry, OCTEON II base
+associativity, and fuse-register choice. [Cavium SDK cache
+implementation](https://github.com/HighW4y2H3ll/OCTEON-
+im8724-SDK/blob/master/executive/cvmx-l2c.c#L1218) |
+| 2.4 | Regression risk is low. Each edit adds the same CN66XX predicate
+to an existing branch. The patch changes no interface or register write.
+CN61XX and CN68XX retain their existing behavior. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | Blame points to `5713fea91f18`, which
-converted the release to automatic cleanup. Reading its parent history
-shows that **`de7027c9149f` introduced the two-step lookup with the
-driver**. Both commits are ancestors of `v7.3-rc1` and local `HEAD`, and
-neither is an ancestor of `v7.2`. The first release series carrying this
-driver bug was v7.3. |
-| 3.2 `Fixes:` | No `Fixes:` trailer to follow. Inspection of the
-driver-creation and cleanup diffs independently establishes the origin.
+| 3.1 | Blame traces the fallbacks to `58f07778ce9d` and the CN63XX
+geometry and fuse branches to `b8db85b5b5c2`, first released in v2.6.37.
+`751c9f684963` added the CN66XX model definition, first released in
+v3.3, without adding it to these branches. Both relevant changes are
+ancestors of local `HEAD`. This dates the identifiable omission, rather
+than the first successful boot on this board. |
+| 3.2 | No `Fixes:` target to follow. The introducing changes above were
+identified from blame, model-header history, and release ancestry. |
+| 3.3 | Local file history includes bitfield, type, and comment changes.
+The upstream file history places `9a486d67423e` immediately before the
+candidate. That companion broadens register-model checks across the L2
+implementation. |
+| 3.4 | Orgad Shaneh is a recurring OCTEON contributor. Local history
+includes his USB and swiotlb fixes. `MAINTAINERS` names Thomas
+Bogendoerfer, the committer and second signatory, as MIPS maintainer. |
+| 3.5 | The geometry helpers have no missing prerequisite. The claimed
+locking benefit has one. In v7.3.6, `cvmx_l2c_lock_line()` enters the
+OCTEON II way-search branch only for CN63XX. `9a486d67423e` extends that
+branch to CN66XX and is absent from `HEAD`. [Local locking
+branch](/home/sasha/linux-cve/arch/mips/cavium-
+octeon/executive/cvmx-l2c.c:314) |
+
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the patch by exact patch ID. It found one
+revision, v1, submitted September 15, 2026 as patch 2/5. Bogendoerfer
+replied on September 26 that he had applied it to `mips-next`. The
+retrieved thread contains no objection, requested revision, or stable
+nomination. [Patch](https://lore.kernel.org/linux-
+mips/20260915071306.15006-2-orgads@gmail.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+mips/areRvL0ywRZ76NWZ@alpha.franken.de/) |
+| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-mips`, and
+`linux-kernel`. The maintainer’s reply confirms acceptance. There is no
+independent review or testing trailer. |
+| 4.3 | The submission documents one CN6635 board. Cavium’s product
+brief lists a 2 MB L2 for that model, consistent with 1,024 sets × 16
+ways × 128 bytes. I found no independent board report or affected-user
+count. [Cavium CN66XX product brief, p.
+2](https://datasheet.octopart.com/CN6640-210SV-G-Cavium-Networks-
+datasheet-25352748.pdf) |
+| 4.4 | Patch 1 changes the register model used by locking and other L2
+operations. Patch 3 fixes a separate fuse read in `prom_init()`. Patches
+4 and 5 address packet-I/O arbitration and a prefetch workaround. The
+severe boot-memory loss described in patch 1 cannot be credited to patch
+2 alone. [Patch 1](https://lore.kernel.org/linux-
+mips/20260915071306.15006-1-orgads@gmail.com/) · [Patch
+3](https://lore.kernel.org/linux-
+mips/20260915071306.15006-3-orgads@gmail.com/) |
+| 4.5 | No stable-specific discussion was verified. Direct archive
+access and stable-list searches returned access or server errors. The
+original MIPS thread was retrievable through `b4`. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The modified functions are `cvmx_l2c_get_set_bits()` and
+`cvmx_l2c_get_num_assoc()`. [Local geometry helpers](/home/sasha/linux-
+cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:770) |
+| 5.2 | Set bits feed `cvmx_l2c_get_num_sets()` and the index and tag-
+address macros. Associativity feeds the core and hardware way-partition
+setters, cache-size calculation, flush, tag validation, lock, and unlock
+code. In `lock_line()`, **set bits determine the tag shift**, while
+**associativity bounds the way search**. [Macro
+definitions](/home/sasha/linux-
+cve/arch/mips/include/asm/octeon/cvmx-l2c.h:38) |
+| 5.3 | The helpers use `OCTEON_IS_MODEL()`. The associativity helper
+reads one CSR and decodes its fuse bits. Neither helper allocates memory
+or takes a lock. |
+| 5.4 | The verified external path is `setup_arch()` → `prom_init()` →
+`cvmx_l2c_lock_mem_region()` → `cvmx_l2c_lock_line()`, conditional on
+the L2-lock configuration and boot fuse test. The local CN66XX legacy
+branch can use set bits for aliasing. The OCTEON II way search requires
+patch 1. No direct userspace trigger was found. [Boot call
+sites](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) |
+| 5.5 | Local `octeon-model.c` already restricts its `L2D_FUS3` read to
+CN3XXX/CN5XXX. Also, `cvmx_l2c_flush()` already selects its indexed
+flush loop for CN6XXX and uses both geometry helpers. Correct geometry
+therefore fixes that loop’s bounds independently, although the tree-wide
+search found no external caller of this flush routine. [Model
+detection](/home/sasha/linux-cve/arch/mips/cavium-
+octeon/executive/octeon-model.c:74) · [Flush loop](/home/sasha/linux-
+cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:431) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The local file contains all three faulty decisions, and the local
+headers define the model and register used by the fix. |
+| 6.2 | `git apply --check --verbose` passed against the checkout. The
+exact patch also applied to an isolated copy of the local source, and
+the patched object cross-compiled for big-endian MIPS64. No backport
+edit was required. |
+| 6.3 | Path-limited history and direct inspection found no equivalent
+geometry correction. The companion register-model commit is also absent.
 |
-| 3.3 File history | The four local file commits cover driver creation,
-two Lenovo enablement changes, and automatic cleanup. The cleanup
-retained the same lookup expression. Upstream submitted this fix as
-patch 11/17. |
-| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
-His related commits include `72530e1f72b0`, introducing the helper, and
-`a9ba4dd2f18b` and `87ee7d704f69`, using it in ACPI platform and scan
-code. Marco Giunta authored the original driver and acknowledged this
-conversion. [ACPI maintainership](/home/sasha/linux-cve/MAINTAINERS:278)
-|
-| 3.5 Prerequisites | The functional prerequisite, `72530e1f72b0`, is an
-ancestor of local `HEAD`. Series patch 1, `e7280ab196ba`, exposes the
-header to builds without ACPI. The AW88399 I²C configuration requires
-ACPI, and its existing include path already declares the helper. Patch
-11 can stand alone here. [Driver Kconfig](/home/sasha/linux-
-cve/sound/hda/codecs/side-codecs/Kconfig:20) · [Header
-inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30) |
 
-### Phase 4 — Mailing-list evidence
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
-patch ID to **v1 11/17**. `b4 dig -a` found only v1. The saved thread
-contains Giunta’s acknowledgement and no objection or stable nomination
-for this patch. [Patch and discussion](https://lore.kernel.org/all/25685
-18.jE0xQCEvom@rafael.j.wysocki/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that the recipients included
-sound maintainers Jaroslav Kysela and Takashi Iwai, `linux-sound`,
-`linux-acpi`, and LKML. The patch-specific acknowledgement came from
-Giunta. [Archived reply](https://lore.kernel.org/all/SN6PR19MB23030375FC
-66A5E8F4296C9AFC832@SN6PR19MB2303.namprd19.prod.outlook.com/) |
-| 4.3 Bug report | The commit link leads to the patch. Neither the patch
-nor its reply reports a hardware failure or sanitizer finding. A
-targeted archive search found no separate AW88399 crash report for this
-issue. The number of affected users is unknown. |
-| 4.4 Series | The cover letter calls out header visibility. Patches 10
-and 12 convert CS35L41 and TAS2781, and patch 17 removes the old helper.
-Those sibling conversions and the removal are unnecessary for this
-driver change. [Series cover letter](https://lore.kernel.org/all/7995179
-.EvYhyI6sBW@rafael.j.wysocki/) |
-| 4.5 Stable discussion | Direct lore web requests returned HTTP 403.
-The fallback archive search found no AW88399-specific stable discussion
-mentioning this helper or lock. A later hardware-enablement thread
-mentions the candidate because it shifts source lines. [Later
-discussion](https://lists.openwall.net/linux-kernel/2026/10/10/376) |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `aw88399_hda_acpi_probe()` is the sole changed
-function. |
-| 5.2 Callers | Its sole direct caller is `aw88399_hda_probe()`, reached
-from the registered `aw88399_hda_i2c_probe()` callback during device
-binding. [Common probe](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/aw88399_hda.c:260) · [I²C callback](/home/sasha/linux-
-cve/sound/hda/codecs/side-codecs/aw88399_hda_i2c.c:14) |
-| 5.3 Callees | The probe finds the first ACPI device matching
-`AWDZ8399`, obtains its first physical device, releases the ACPI-device
-reference, and uses the physical device’s handle to read `_SUB`. The
-ACPI-device reference and the physical-device reference have distinct
-lifetimes. [Probe body](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/aw88399_hda.c:196) |
-| 5.4 Reachability | I²C device binding reaches the lookup. Device
-deletion reaches `device_platform_notify_remove()`,
-`acpi_device_notify_remove()`, and `acpi_unbind_one()`. The probe
-performs a first-match lookup by hardware ID, so it cannot assume the
-returned physical device is the I²C client already being probed.
-Administrative driver binding is exposed through an owner-write-only
-attribute. An unprivileged trigger was not established. [ACPI
-lookup](/home/sasha/linux-cve/drivers/acpi/utils.c:1059) · [Device
-deletion](/home/sasha/linux-cve/drivers/base/core.c:3970) · [Binding
-attribute](/home/sasha/linux-cve/drivers/base/bus.c:277) |
-| 5.5 Similar patterns | The local CS35L41 and TAS2781 I²C/SPI drivers
-also use the two-step expression. Local ACPI platform code already pairs
-the replacement helper with `__free(put_device)`, as proposed here.
-[Existing use of the replacement](/home/sasha/linux-
-cve/drivers/acpi/acpi_platform.c:148) |
-
-### Phase 6 — Local-tree applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. The Makefile agrees. Both `HEAD` and the working file
-have the exact upstream preimage blob, `11cef49230242`. [Affected
-line](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/aw88399_hda.c:213) |
-| 6.2 Backport difficulty | `git apply --check --index` passed. Applying
-the patch to a temporary copy produced the exact upstream result blob,
-`439ad45557a4d`. Kbuild compiled the patched x86-64 driver object, and
-`nm` confirmed references to `acpi_bus_get_primary_device` and
-`put_device`. No source adjustment was needed. |
-| 6.3 Equivalent fix | Path-limited history found the earlier cleanup.
-Reading the current caller and both helper implementations confirms that
-the reference-acquisition gap is still present. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in reach. The changed code is the
-ALSA HDA side-codec driver for the AW88399 amplifier. The shared ACPI
-implementation is outside the diff. |
-| 7.2 Activity | The 20 most recent local side-codec commits include
-November fixes for CS35L41 ACPI reference handling and TAS2781
-calibration. The narrower AW88399 file history contains four commits. |
+| 7.1 | **PERIPHERAL** by population. This is architecture-specific L2
+cache code for Cavium OCTEON. It handles cache operations important to
+the affected platform. |
+| 7.2 | The latest 20 changes under `arch/mips/cavium-octeon/` show
+ongoing platform maintenance. The narrower L2 file history shows the
+CN63XX-only geometry decisions surviving across that work. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Systems that bind the AW88399 HDA I²C driver to
-matching hardware. The tree includes Lenovo Legion models and an
-`AWDZ8399` platform entry describing two amplifier instances. The driver
-configuration depends on I²C, ACPI, and ASoC. [Platform
-entry](/home/sasha/linux-cve/drivers/platform/x86/serial-multi-
-instantiate.c:310) · [Lenovo model entries](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:8445) |
-| 8.2 Trigger | Probe must overlap removal of the physical device
-returned by the lookup, with its final reference released before the old
-caller obtains one. The code establishes the ownership gap. Its
-frequency on shipping hardware is unknown. |
-| 8.3 Severity | **HIGH if triggered.** `get_device()` accesses the
-device’s embedded kobject, so a stale pointer is a kernel memory-safety
-failure. An actual crash, privilege escalation, or other observed
-outcome is unverified. [Device reference
-implementation](/home/sasha/linux-cve/drivers/base/core.c:3872) |
-| 8.4 Trade-off | High consequence for the affected driver, narrow
-exposure, and low backport risk. The patch closes the lifetime gap using
-an existing exported helper, preserves the caller’s reference balance,
-and compiled against the target tree. |
+| 8.1 | The change affects CN66XX systems using the OCTEON executive
+cache helpers. The hardware observation is specifically from a CN6635. |
+| 8.2 | A geometry query on this model takes the wrong branches
+deterministically. The observed two-way result depends on the value read
+from the unsupported register. Boot locking has additional configuration
+and fuse gates. No race or unprivileged trigger was established. |
+| 8.3 | **MEDIUM** verified severity. The kernel reads an unsupported
+register and computes wrong hardware geometry. With the author’s
+reported values, the cache-size helper computes 512 KiB for a 2 MiB
+cache. A crash, corruption event, or boot-memory loss caused by this
+geometry error alone is unverified. |
+| 8.4 | **Meaningful platform benefit, low regression risk.** Three
+model checks correct the register read, set count, and way count. The
+benefit is established on hardware, and the scope is narrow enough for
+this tree. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the exact vulnerable
-expression in v7.3.6, the verified teardown and reference semantics, the
-available helper, the driver author’s acknowledgement, and the clean
-application and compilation. The limits are the hardware-specific reach,
-unknown incidence, and absence of a runtime test on an affected machine.
+**9.1 — Record:** Evidence for backporting includes the board
+observation, the SDK implementation, the incorrect local CSR path, clean
+application, cross-compilation, and fuse-decoder tests. The limiting
+evidence is one reported board, no independent hardware retest, and the
+separate dependency for boot locking.
 
-**9.2 Record:** Assessment against the [local stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+**9.2 — Record:** The six requested stable criteria evaluate as follows.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Lock and ownership semantics
-verified in source. Patched-object build passed. Test coverage was
-compile-only. |
-| Fixes a real bug affecting users | **PASS** | A supported hardware
-probe performs a reference acquisition outside the lock protecting the
-lookup. |
-| Important issue | **PASS** | Potential kernel use-after-free on device
-removal. |
-| Small and contained | **PASS** | One driver function, +1/−2. |
-| No new feature or API | **PASS** | Calls an existing GPL-exported
-helper. |
-| Applies to this tree | **PASS** | Exact preimage, successful
-application check, exact result blob, and successful object build. |
+| Obviously correct and tested | PASS | Author’s CN6635 result, SDK
+corroboration, MIPS64 object build, and four tested fuse values. |
+| Fixes a real user-affecting bug | PASS | The board returned the wrong
+number of sets and ways. |
+| Important issue | PASS | Confirmed unsupported hardware register
+access and incorrect cache-operation parameters. Severity is medium. |
+| Small and contained | PASS | One file, two helpers, +6/−3. |
+| No new feature or API | PASS | Only existing model predicates change.
+|
+| Applies to this tree | PASS | Exact diff applied and compiled without
+adjustment. |
 
-**9.3 Record:** No exception category applies. This qualifies as a
-driver memory-safety fix.
-
-**9.4 Record:** The reference-lifetime correction has standalone value
-for v7.3.6. The rest of the API migration is unnecessary for this
-backport.
+**9.3 — Record:** This fits the hardware-specific correction exception
+for an already supported processor.
+**9.4 — Record:** The standalone geometry defect warrants the backport
+to v7.3.6. The boot-locking dependency limits which symptoms this commit
+resolves.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the commit body, author, and three trailers against the
-supplied candidate. |
-| 2 | Compared both Git blobs and checked `--numstat`. Read both ACPI
-lookup helpers, physical-node bind/unbind, `get_device()`, and the
-cleanup definition to verify selection, locking, and reference balance.
-|
-| 3 | Used line-limited blame, read the original driver and cleanup
-diffs, checked bounded file and author histories, and used `merge-base
---is-ancestor` to establish introduction and prerequisite availability.
-Checked maintainer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with plain, `-a`, `-w`, and `-m` modes. Read the
-cover letter, patch, acknowledgement, and sibling subjects. Direct web
-fetches failed, so I checked archive mirrors and retried the targeted
-queries through `b4`’s archive backend. The resulting searches
-established no separate incident or stable-specific objection. |
-| 5 | Semcode was unavailable. Source searches and direct reads located
-the I²C caller, HID lookup, `_SUB` consumer, device-deletion callbacks,
-binding permissions, and sibling lookup patterns. |
-| 6 | Compared `git describe`, Makefile version, `HEAD` blob, and
-working-file hash. Checked application against the index, applied the
-diff in `/tmp`, verified the resulting hash, compiled the object with
-Kbuild, and inspected its symbols with `nm`. The checked-out driver file
-still matches `HEAD`. |
-| 7 | Checked the file location, Kconfig, `MAINTAINERS`, and the latest
-20 path-limited side-codec commits to establish scope and activity. |
-| 8 | Checked the platform instance table, Lenovo model entries, and
-driver-core lifetime paths. **Unverified:** real-world trigger
-frequency, an unprivileged route, an observed crash, and runtime
-behavior on AW88399 hardware. No matching ACPI device appeared on the
-test host. |
-| 9 | Read the local stable rules and checked the candidate’s upstream
-ancestry. The recommendation rests on the target-tree code and build
-evidence. |
+- **Phase 1.** Checked the repository root, Makefile and `HEAD`. Located
+  the exact upstream subject with path-limited `git log` and read the
+  complete commit with `git show`.
+- **Phase 2.** Checked `--numstat`, all three hunks, the local helper
+  bodies, model definitions, CSR layout, and Cavium SDK source. The SDK
+  register definition restricts `L2D_FUS3` to the older families. [SDK
+  register definition](https://github.com/HighW4y2H3ll/OCTEON-
+  im8724-SDK/blob/master/executive/cvmx-l2d-defs.h)
+- **Phase 3.** Ran line-range blame on the helpers and model header,
+  inspected the introducing commits, checked release boundaries and
+  local ancestry with `git merge-base --is-ancestor`, and searched file
+  and author history. Inspected the full companion diff to identify the
+  locking dependency.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
+  ten-message thread. The recipient and mbox options required separate
+  invocations. Direct web retrieval failed, but the mbox supplied the
+  submission and replies. Stable-specific archive results remain
+  **unverified**.
+- **Phase 5.** Semcode was unavailable. Used `rg`, tree-wide `git grep`
+  at `HEAD`, macro expansion, and function-body inspection to verify
+  callers, CSR reads, the boot chain, configuration gates, tag shift,
+  way-search bound, and flush bounds.
+- **Phase 6.** Checked the local file against its history and upstream
+  parent, ran the clean-application check, then applied the patch in a
+  temporary source tree. The first build setup encountered generated
+  files from the checkout. After isolating them, Clang rejected the
+  default CN63XX pass-1 assembler option. With `CONFIG_CAVIUM_CN63XXP1`
+  disabled, the patched object built successfully. `file` and `llvm-nm`
+  confirmed big-endian MIPS64 output containing both helpers.
+- **Phase 7.** Checked `MAINTAINERS`, the OCTEON build rules, and the
+  latest 20 path-limited subsystem commits.
+- **Phase 8.** Compiled the actual local helper bodies before and after
+  patching with mocked model and CSR inputs. A legacy-register value
+  with bit 35 set reproduced 2,048 sets and 2 ways. The patched code
+  selected `MIO_FUS_DAT3` and returned 1,024 sets with 16/12/8/4 ways.
+  All 40 comparisons across ten other model inputs were unchanged. This
+  test verifies software behavior. Physical fuse variants and a local
+  hardware boot remain **unverified**.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  The verdict relies on the verified hardware-description defect. It
+  takes no credit for the separate boot-memory failure.
 
 **YES**
 
- sound/hda/codecs/side-codecs/aw88399_hda.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ arch/mips/cavium-octeon/executive/cvmx-l2c.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/sound/hda/codecs/side-codecs/aw88399_hda.c b/sound/hda/codecs/side-codecs/aw88399_hda.c
-index 11cef49230242..439ad45557a4d 100644
---- a/sound/hda/codecs/side-codecs/aw88399_hda.c
-+++ b/sound/hda/codecs/side-codecs/aw88399_hda.c
-@@ -209,8 +209,7 @@ static int aw88399_hda_acpi_probe(struct aw88399_hda *aw88399)
- 		return -ENODEV;
+diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
+index 33b303691bc2c..d7ce276e6fbc9 100644
+--- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
++++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
+@@ -773,7 +773,9 @@ int cvmx_l2c_get_set_bits(void)
+ 
+ 	if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN58XX))
+ 		l2_set_bits = 11;	/* 2048 sets */
+-	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
++	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) ||
++		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
++		 OCTEON_IS_MODEL(OCTEON_CN66XX))
+ 		l2_set_bits = 10;	/* 1024 sets */
+ 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) || OCTEON_IS_MODEL(OCTEON_CN52XX))
+ 		l2_set_bits = 9;	/* 512 sets */
+@@ -805,7 +807,8 @@ int cvmx_l2c_get_num_assoc(void)
+ 	    OCTEON_IS_MODEL(OCTEON_CN50XX) ||
+ 	    OCTEON_IS_MODEL(OCTEON_CN38XX))
+ 		l2_assoc = 8;
+-	else if (OCTEON_IS_MODEL(OCTEON_CN63XX))
++	else if (OCTEON_IS_MODEL(OCTEON_CN63XX) ||
++		 OCTEON_IS_MODEL(OCTEON_CN66XX))
+ 		l2_assoc = 16;
+ 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) ||
+ 		 OCTEON_IS_MODEL(OCTEON_CN30XX))
+@@ -816,7 +819,7 @@ int cvmx_l2c_get_num_assoc(void)
  	}
  
--	struct device *physdev __free(put_device) =
--		get_device(acpi_get_first_physical_node(adev));
-+	struct device *physdev __free(put_device) = acpi_bus_get_primary_device(adev);
- 	acpi_dev_put(adev);
- 	if (!physdev)
- 		return -ENODEV;
+ 	/* Check to see if part of the cache is disabled */
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN63XX) || OCTEON_IS_MODEL(OCTEON_CN66XX)) {
+ 		union cvmx_mio_fus_dat3 mio_fus_dat3;
+ 
+ 		mio_fus_dat3.u64 = cvmx_read_csr(CVMX_MIO_FUS_DAT3);
 -- 
 2.53.0
 
