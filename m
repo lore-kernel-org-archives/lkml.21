@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797836253;
-	b=SdmZG/0L4pz5bvzIKlI6JVjPRspzDFNX568pYWcokoTfeR8wCWe5QTXLsvEDVQgCB5ir
-	 Ca3cIC084PnPhx1+n8PoiNZXfA5ZAlRmCZOS6aqx2B/HkUPhlyse7F30qb/YV5Riu907f
-	 ekAe8dJGwj2AypeuV1DRWODLWCNWdWUo7Ek00vykSyWZwdBRsyMaq++jmMsU+1Cvywy8B
-	 ajA5HMMLpo6WJnnVRfriKgYyyZ1paRQL72XiSoy+zGkEqy0QZQg03xJ8jJLBFgT+v02cJ
-	 pliAdZm9BKPT1WG3FXo58uMPY36LN4Mveg7DnhGMIDyNQSHYdgIHYorSNnsaHTXEQGA==
+	t=1797836260;
+	b=0PrZSkaqZ1pdJQo9kFSXY9zljkwguDtpeYlMx5bbl7qvcbYhy5yODAc3cnwhVSSJBhf3
+	 G7U2sDv9AzNGGmUrHO6x9LB+Hiay6MutiWULHVDIBFdc71URkjFgJU12q3mJ9gAnJyS+V
+	 xpqtcsM6FME4KBXyE7DtBQAVyoWTiIABDcOPNyf+A5OS9deG3hcqouSJ1YuBXcjKzsPXs
+	 nV2BtU/xJERcFIR57YiNQIRlcFu/PN/OgdsZbDa8E1Rr+JlBwJj6TTeIaziDK98+y0ZDo
+	 7mSiK0DGCbEvorkHnMDF4pwJWMO4t2uVhQc+c+xjO5+s2EN5gb/6xnXZ5nlHdwY+jfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797836253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836260;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ftB5Fbn6A1lXsopLwNyx7l1hMOVPnl+AMeUz7M15/Z0=;
-	b=bByI4jYzMIIGqSJqoT9doczfDsZbuGWWbypTafc7ypo8mORU5H2EkkAbZfAyO64YxU/Q
-	 yNMgE87K4MUJJJjJ0kpL3c0MKXBY/Taw+tIO+RC8eeAAw1pSRNwePoEBNGPKtnO/A0z2c
-	 4IjzCIUSnInvXBFdWoGImzfWtzxMAi+yl9KDa4doNqHz1TVUHBrToMnWGBEF6Ho8lD7XL
-	 H+EJT3gTb91MDFDVx+/YbrNEGGu3plbQvOVyP1dQkFod/Ee6gBzcTlCfawTFvdyai7lu0
-	 TrdRBTbqblxwl+8w7g1vWLUn6JdaIgxeDJ+J9wfOvozgrV3DCK5IsR/SbZYThGQpc8w==
+	bh=nVdcpijhrqF03Nx7HY5al9EKJ4uF1p16SwI0eQc6M/4=;
+	b=SM8dbZ+4B/I/pwqZvh/+CBNH7dnNgVfQOdFIcymDuNsnrldNRVrIqDEJMY9hYd4L499O
+	 B3beYHeFjAbpC1nS8P4bLjrlX6Tr71GaHrrxECiy60FCw2rTY+kEclNjWCMdAfwfVk8Bf
+	 HK8Ynp1iau7adiuysIWAjUQheUEWeR+C65AEZrOtfKqGU73Qaic4ScnBmg+jtSAkLKjJs
+	 5TmGI6fLYfYcM/kMTbxfhX5iC/BX2vsKIvt9fPHQ5l5aMBvyDDUz3wVkYbQWp2ZDo8YUc
+	 1UdQmZDYzxX/3WlVybtc2LdwYk+ZOQiiu+Jo+MTaLy00juXrIP3E3riqG1Pwzsob1EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BCGAZ6A7;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yi1wHGK+;
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E176C606A31A;
-	Mon, 21 Dec 2026 06:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E176C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E248E606A334;
+	Mon, 21 Dec 2026 06:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E248E606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BCGAZ6A7
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yi1wHGK+
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797836249; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ftB5Fbn6A1lXsopLwNyx7l1hMOVPnl+AMeUz7M15/Z0=;
-	b=BCGAZ6A7VVvH+2aFrPN+4AOvueimKG4gP7p7zbyf3hLNsupcP/y8KN0ULo/VvAdWBQB1QO+X7CLXvJJYMHsS7YYLWkuCi2SVHB0JlbTtzBBYGpYHCeavP5Bo2JgbJLYurG9o9puN7R0398NwkJkDhMHnN7NMXXBQCPrim4ix7IU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHnHUHV_1797836247;
-Received: from banye.tbsite.net(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XHnHUHV_1797836247 cluster:ay36)
+	t=1797836250; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=nVdcpijhrqF03Nx7HY5al9EKJ4uF1p16SwI0eQc6M/4=;
+	b=yi1wHGK+BvqeU413XGC7dk7+4+EJglUTJvHnquf6pEQ0Er3M0xrXqm+c49aH71UkkECy23vst3JdQR6q3gIZTz1aNNE3PdBxY/kZ5F2Z44g7mVLH/pkei3arM3WkOAoWYBIDE2UyOD0t9nW8jrzeG3TLRMkl1zNYprdf2lCcBIM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHnHUIK_1797836249;
+Received: from banye.tbsite.net(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XHnHUIK_1797836249 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 14:57:28 +0800
+          Mon, 21 Dec 2026 14:57:30 +0800
 From: Qinyun Tan <qinyuntan@linux.alibaba.com>
 To: lenb@kernel.org
 Cc: rui.zhang@intel.com,
@@ -52,10 +52,12 @@ Cc: rui.zhang@intel.com,
 	linux-kernel@vger.kernel.org,
 	xlpang@linux.alibaba.com,
 	qinyuntan@linux.alibaba.com
-Subject: [PATCH v2 0/4] tools/power turbostat: Fix counter summaries, u32 output and --cpu docs
-Date: Mon, 21 Dec 2026 14:57:20 +0800
-Message-ID: <20261221065724.620430-1-qinyuntan@linux.alibaba.com>
+Subject: [PATCH v2 2/4] tools/power turbostat: Fix average format for perf and PMT counters
+Date: Mon, 21 Dec 2026 14:57:22 +0800
+Message-ID: <20261221065724.620430-3-qinyuntan@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261221065724.620430-1-qinyuntan@linux.alibaba.com>
+References: <20261221065724.620430-1-qinyuntan@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,34 +69,188 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+The average format uses the latest reading for each counter and
+averages those readings in the summary. CPU and core perf counters
+and raw PMT fields at all three scopes use the interval delta instead.
 
-This series fixes PMT summary clearing and average readings for added
-perf and PMT counters, restores u32 truncation for raw output, and
-clarifies how --cpu affects the system summary.
+Use a common helper to preserve raw and average readings for added
+MSR, perf and PMT counters. Keep taking the delta for PMT residency
+counters with format=average, since the percentage calculation needs
+the ticks elapsed during the sampling interval.
 
-Changes in v2:
-  - Clear all PMT counters between intervals (new patch 1).
-  - Share the delta logic and extend the average fix to raw PMT fields.
-    Keep interval deltas for PMT residency and document both cases.
-  - Add Rui's Acked-by to the unchanged u32 fix.
-  - Clarify numeric --cpu selection and the scope of CPU summaries.
+Fixes: dcd1c379b0f1 ("tools/power turbostat: add format "average" for external attributes")
+Suggested-by: Zhang Rui <rui.zhang@intel.com>
+Link: https://lore.kernel.org/r/766176a7044fcb1886bf65b3a908c7f0a354fd6a.camel@intel.com
+Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
+---
+ tools/power/x86/turbostat/turbostat.8 |  12 ++--
+ tools/power/x86/turbostat/turbostat.c | 100 +++++++++++---------------
+ 2 files changed, 50 insertions(+), 62 deletions(-)
 
-v1: https://lore.kernel.org/lkml/20261124032723.157254-1-qinyuntan@linux.alibaba.com/
-
-Thanks,
-Qinyun Tan
-
-Qinyun Tan (4):
-  tools/power turbostat: Fix clearing of PMT counters
-  tools/power turbostat: Fix average format for perf and PMT counters
-  tools/power turbostat: Restore u32 truncation for raw counters
-  tools/power turbostat: Fix --cpu summary description
-
- tools/power/x86/turbostat/turbostat.8 |  18 +++--
- tools/power/x86/turbostat/turbostat.c | 108 +++++++++++---------------
- 2 files changed, 57 insertions(+), 69 deletions(-)
-
+diff --git a/tools/power/x86/turbostat/turbostat.8 b/tools/power/x86/turbostat/turbostat.8
+index c905198d0501..3242b5f817f5 100644
+--- a/tools/power/x86/turbostat/turbostat.8
++++ b/tools/power/x86/turbostat/turbostat.8
+@@ -64,13 +64,17 @@ name as necessary to disambiguate it from others is necessary.  Note that option
+ 	name="name_string"
+ 		For column header.
+ 
+-	type={\fBraw\fP}
++	type={\fBraw\fP | \fBtxtal_time\fP | \fBtcore_clock\fP}
+ 		'raw' shows the counter contents in hex.
++		'txtal_time' and 'tcore_clock' show percent residency.
+ 		default: raw
+ 
+-	format={\fBraw\fP | \fBdelta\fP}
+-		'raw' shows the counter contents in hex.
+-		'delta' shows the difference in values during the measurement interval.
++	format={\fBraw\fP | \fBdelta\fP | \fBaverage\fP}
++		'raw' uses the latest reading.
++		'delta' uses the change over the measurement interval.
++		'average' shows the latest reading for type=raw and the
++		mean across domains in the summary.  For residency
++		counters, it uses the interval delta.
+ 		default: raw
+ 
+ 	domain={\fBcpu%u\fP | \fBcore%u\fP | \fBpackage%u\fP}
+diff --git a/tools/power/x86/turbostat/turbostat.c b/tools/power/x86/turbostat/turbostat.c
+index c9221d5985be..f93ff1caae42 100644
+--- a/tools/power/x86/turbostat/turbostat.c
++++ b/tools/power/x86/turbostat/turbostat.c
+@@ -3847,6 +3847,24 @@ void format_all_counters(PER_THREAD_PARAMS)
+ #define DELTA_WRAP32(new, old)			\
+ 	old = ((((unsigned long long)new << 32) - ((unsigned long long)old << 32)) >> 32);
+ 
++static unsigned long long delta_counter(unsigned long long new, unsigned long long old,
++					enum counter_format format)
++{
++	if (format == FORMAT_RAW || format == FORMAT_AVERAGE)
++		return new;
++
++	return new - old;
++}
++
++static enum counter_format pmt_delta_format(const struct pmt_counter *pmt)
++{
++	/* Residency percentages use the ticks elapsed during the interval. */
++	if (pmt->type != PMT_TYPE_RAW && pmt->format == FORMAT_AVERAGE)
++		return FORMAT_DELTA;
++
++	return pmt->format;
++}
++
+ int delta_package(struct pkg_data *new, struct pkg_data *old)
+ {
+ 	int i;
+@@ -3904,30 +3922,16 @@ int delta_package(struct pkg_data *new, struct pkg_data *old)
+ 	old->rapl_pkg_perf_status.raw_value = new->rapl_pkg_perf_status.raw_value - old->rapl_pkg_perf_status.raw_value;
+ 	old->rapl_dram_perf_status.raw_value = new->rapl_dram_perf_status.raw_value - old->rapl_dram_perf_status.raw_value;
+ 
+-	for (i = 0, mp = sys.pp; mp; i++, mp = mp->next) {
+-		if (mp->format == FORMAT_RAW)
+-			old->counter[i] = new->counter[i];
+-		else if (mp->format == FORMAT_AVERAGE)
+-			old->counter[i] = new->counter[i];
+-		else
+-			old->counter[i] = new->counter[i] - old->counter[i];
+-	}
++	for (i = 0, mp = sys.pp; mp; i++, mp = mp->next)
++		old->counter[i] = delta_counter(new->counter[i], old->counter[i], mp->format);
+ 
+-	for (i = 0, pp = sys.perf_pp; pp; i++, pp = pp->next) {
+-		if (pp->format == FORMAT_RAW)
+-			old->perf_counter[i] = new->perf_counter[i];
+-		else if (pp->format == FORMAT_AVERAGE)
+-			old->perf_counter[i] = new->perf_counter[i];
+-		else
+-			old->perf_counter[i] = new->perf_counter[i] - old->perf_counter[i];
+-	}
++	for (i = 0, pp = sys.perf_pp; pp; i++, pp = pp->next)
++		old->perf_counter[i] = delta_counter(new->perf_counter[i], old->perf_counter[i],
++						     pp->format);
+ 
+-	for (i = 0, ppmt = sys.pmt_pp; ppmt; i++, ppmt = ppmt->next) {
+-		if (ppmt->format == FORMAT_RAW)
+-			old->pmt_counter[i] = new->pmt_counter[i];
+-		else
+-			old->pmt_counter[i] = new->pmt_counter[i] - old->pmt_counter[i];
+-	}
++	for (i = 0, ppmt = sys.pmt_pp; ppmt; i++, ppmt = ppmt->next)
++		old->pmt_counter[i] = delta_counter(new->pmt_counter[i], old->pmt_counter[i],
++						    pmt_delta_format(ppmt));
+ 
+ 	return 0;
+ }
+@@ -3948,26 +3952,16 @@ void delta_core(struct core_data *new, struct core_data *old)
+ 
+ 	DELTA_WRAP32(new->core_energy.raw_value, old->core_energy.raw_value);
+ 
+-	for (i = 0, mp = sys.cp; mp; i++, mp = mp->next) {
+-		if (mp->format == FORMAT_RAW || mp->format == FORMAT_AVERAGE)
+-			old->counter[i] = new->counter[i];
+-		else
+-			old->counter[i] = new->counter[i] - old->counter[i];
+-	}
++	for (i = 0, mp = sys.cp; mp; i++, mp = mp->next)
++		old->counter[i] = delta_counter(new->counter[i], old->counter[i], mp->format);
+ 
+-	for (i = 0, pp = sys.perf_cp; pp; i++, pp = pp->next) {
+-		if (pp->format == FORMAT_RAW)
+-			old->perf_counter[i] = new->perf_counter[i];
+-		else
+-			old->perf_counter[i] = new->perf_counter[i] - old->perf_counter[i];
+-	}
++	for (i = 0, pp = sys.perf_cp; pp; i++, pp = pp->next)
++		old->perf_counter[i] = delta_counter(new->perf_counter[i], old->perf_counter[i],
++						     pp->format);
+ 
+-	for (i = 0, ppmt = sys.pmt_cp; ppmt; i++, ppmt = ppmt->next) {
+-		if (ppmt->format == FORMAT_RAW)
+-			old->pmt_counter[i] = new->pmt_counter[i];
+-		else
+-			old->pmt_counter[i] = new->pmt_counter[i] - old->pmt_counter[i];
+-	}
++	for (i = 0, ppmt = sys.pmt_cp; ppmt; i++, ppmt = ppmt->next)
++		old->pmt_counter[i] = delta_counter(new->pmt_counter[i], old->pmt_counter[i],
++						    pmt_delta_format(ppmt));
+ }
+ 
+ int soft_c1_residency_display(int bic)
+@@ -4071,26 +4065,16 @@ int delta_thread(struct thread_data *new, struct thread_data *old, struct core_d
+ 	if (DO_BIC(BIC_L2_HIT))
+ 		old->l2.hits = new->l2.hits - old->l2.hits;
+ 
+-	for (i = 0, mp = sys.tp; mp; i++, mp = mp->next) {
+-		if (mp->format == FORMAT_RAW || mp->format == FORMAT_AVERAGE)
+-			old->counter[i] = new->counter[i];
+-		else
+-			old->counter[i] = new->counter[i] - old->counter[i];
+-	}
++	for (i = 0, mp = sys.tp; mp; i++, mp = mp->next)
++		old->counter[i] = delta_counter(new->counter[i], old->counter[i], mp->format);
+ 
+-	for (i = 0, pp = sys.perf_tp; pp; i++, pp = pp->next) {
+-		if (pp->format == FORMAT_RAW)
+-			old->perf_counter[i] = new->perf_counter[i];
+-		else
+-			old->perf_counter[i] = new->perf_counter[i] - old->perf_counter[i];
+-	}
++	for (i = 0, pp = sys.perf_tp; pp; i++, pp = pp->next)
++		old->perf_counter[i] = delta_counter(new->perf_counter[i], old->perf_counter[i],
++						     pp->format);
+ 
+-	for (i = 0, ppmt = sys.pmt_tp; ppmt; i++, ppmt = ppmt->next) {
+-		if (ppmt->format == FORMAT_RAW)
+-			old->pmt_counter[i] = new->pmt_counter[i];
+-		else
+-			old->pmt_counter[i] = new->pmt_counter[i] - old->pmt_counter[i];
+-	}
++	for (i = 0, ppmt = sys.pmt_tp; ppmt; i++, ppmt = ppmt->next)
++		old->pmt_counter[i] = delta_counter(new->pmt_counter[i], old->pmt_counter[i],
++						    pmt_delta_format(ppmt));
+ 
+ 	return 0;
+ }
 -- 
 2.55.0
 
