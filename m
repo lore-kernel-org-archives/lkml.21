@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892391;
-	b=w2yZUZhxsJknsHYuXa+p02ICQRAWVZwyFx8Fb41mKmjomTWM8N1AhrJf3U0dRwl8uwPM
-	 VoII5yVFZs5XxKyIiC6IkEOLmr5/Vin+OzE7p4LiLPQhcNPO6h+S3bbt1qsMHv9qrUk+/
-	 LpRvj6xIL7ElxxwtmoDRqe0EPUvry9QyzDswLQVf6ui/lyyaiuERvLcsnoyi12ZlJ7n8z
-	 FshYErNjj9pTLPu7G5gwJ25X8U/tS4SvIeEyEhDZItv+YN2StH+3hEkZQP9K2X3dJJhT/
-	 +H/p/0XbRmstqUqFKrTO4WT2AuxxiKkCFGTS6ZZX409Fh+P792nf5lhbceIMVLbm49g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892391;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797892454;
+	b=ixXMn6mj0ogVOPUrKaKeeF23H/jqwKoXJnlA82oghJdFWRkhpLq1aWwu+05+o1bxrrrq
+	 lEClK2LMzYBQ2vGBrBI8n0AKH367N924luz+IXUhehK5ZiIMowKhlltWb/lRSsFatKZqJ
+	 zH5b+PvEeSU4BUb8YcszgjCKnD356vbukaWLZ6dbEBNWiTfhuTyjxr9zHVYyWrMs1FusV
+	 j45Ylh1xJFQnzss10aqbYXIR9hfFL7LusXUdKB7eSenV5Gk4lHvnsbBA6cLIya1ew0DWW
+	 VvtUMojCjxNEh3iKveLD98I2TqiB/h4bZLq95dG1M9JLH9kxgDV5vyaX9lF1YNW20nA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892454;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QIUC1+MSdLbXCNoyClFVI5uUVSBEn8uFTfyBue8GbIw=;
-	b=lnhyFG0HKD57SfD4RyVGcVsaAFuZzyz+sGvPcEGnJBv8JrHR7Dq8BlkFlmtZaISTEXJS
-	 /utW/ju8nlEwyrP9z/t0XzBp8RIF/EjhNgmhnCRoKZY6GN80xGNkd/ciIDV/ygPWGAKi8
-	 P1zQyMqQjzpG+WHlAuVi3kBzH6f+Jc5OFkW04CNF6+U+LbpVJhDLOKwwo58lzf6+4YsgA
-	 y5plC/TATSoEdS5g0+ZuoZokUMYmM61jXz0fnpKyIj0QMbuAbP4mLnZNPqKZCIEcdtx2a
-	 5oWKL+eYZ2iyjEbI8IcPr/T4e0hsAN9tYFEDL11h/HViS+61+VO+87j5L/UQaNKr53g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6fyhxId;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x3/eud6y/Vf8yN4AzT7eynHDZQA44xOb5ohpM4EKjHM=;
+	b=OAX8wujmy6NHgBz9XQFnwsGEI16Wq2kBCCeauYeYoioe9LmKIXvE8lXDmHLvDbYlRrDK
+	 pFUkK01i5zjw5MKDe5AvLziaL57BsSQXnxKBof2hMmlXKLrboSC9t6MG97oLezBLt7l5r
+	 361PzAzIoRJB0eUGQ00H3F25/tCoGfH3+ueGoVRveJrKTR1jzPsZijNqyCJtUWD4GKVn9
+	 nyDi+0jv0gctfJomArqKQnJVmaljaW4W+8sXsmdi9YVRLTWs0J/gcZWujtiMpkDYJQbAm
+	 wePl1Q+5dAw4BL4mJm2fMUYoqOsPnVMl7mZVj9nAY3K6jhA6FWtGumLtXxjN1QANd4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mkGyVSGZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5864606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5864606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815B0606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6fyhxId
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so98692f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:33:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mkGyVSGZ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so1917115e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:34:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797892452; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Kp00VeMf6XZeHpUJz2rzBD5Evwn1Mjfrx8HRpWW4g3v4t1m/ZFpIeuUUBPLWoDpVOT
+         Nu1P0QdcHSdGgc2YYxQDbkTGNH5RKy1ulKTTLW79eihqZnIcnRHOSe09lgX6F/Xqar5X
+         YbBFuMPXj6s/EjBE/FTQqN5zEb8DV3CmdcSeJ1jWgZYkHr8ZGB8+SJidwGVVXKf1Aaap
+         wp+mW4H/JrOWTI8hnb4/4tGsI9FL/Sq1OJCnveqq0IxBgWAj0Mjw1Q1R9euF4e3kw5sn
+         +AUkSSGzYjN4J40y/pC5XMqf/kqHyWXAZxXqgRJMW4Brd3OBE0nlrzJ3gAT69VBrGE43
+         X9Qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x3/eud6y/Vf8yN4AzT7eynHDZQA44xOb5ohpM4EKjHM=;
+        fh=PQkCbGs0Ntn9kc0u3l1jY/YRkEk09IRBEdlTCh+CFvQ=;
+        b=nXfuyTDbzZpXqO/MXCBVfeGZWk7vw8v+UGRogGlnlV7E+voipxB3WMJm7YEg0UXB+q
+         iuIEg8O7p6fdqFGC+y1CsJPNs5uLbqLbIdpdcBXEL8er5t704uwX4EE3N5s58AfwdMr7
+         KaSiV5ItrFRAB1GVVvj67uwt/AKQ9sDveFEez9aHkKXQQRufNNiq3unumyj3vE2dsYwn
+         I+qg7YLI/aBn0xW/jJ2fYyGTmbUvDm33r3dDjk5OJ1p5a6XHZ8LtLRTucE0i6alRcuOZ
+         nAPeHB4Fjud6ZHVGK3luxx425OrtefNdtIP7FCVSRB58W+Ecw4E8ZEB5Wo0qmvZjc3Gx
+         WwIQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797892389; x=1798497189; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QIUC1+MSdLbXCNoyClFVI5uUVSBEn8uFTfyBue8GbIw=;
-        b=K6fyhxIdWNCTEgzswF0U+KwP0HpmkqGAZIqiS9ePbZ/d2UPpfDveqghLjSCezNcEbE
-         abiPMYFn5CAwP3/lUQIdlDtvfJlUXiBMs7nEk4m6yO7sO6zHv0PUcxhZy1qpOnoztcvV
-         RUD55D2pFNBtCX7ZXFYlBB2CpfLt4IsftpJDPnaRzUbR6sG6TlWHR/906qoAlykZhFrS
-         dgkdGaX6PxOxCLykWxYGDcW/phDx4bFum+sjKcDSVVcuaSNndD2eH3/Xv8yuUcnauLUl
-         ewDqHV9U+0taGKhORRS0q6GBwtL5vgee7l9vrDWvErvlXI3AR6/4EwViCqKNsSMF9Glp
-         hMSw==
+        d=google.com; s=20260707; t=1797892452; x=1798497252; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x3/eud6y/Vf8yN4AzT7eynHDZQA44xOb5ohpM4EKjHM=;
+        b=mkGyVSGZ+OE9U5iO572ukzviFmxV3h1yWviDKfEk8bQU99JjS51PBG95lC6JrSNUF7
+         DOagpwW/LStLDOEBBAKAdxofgzM/vqw3MWhq+khqW3M4TV50hkhcqe0BQwsseNl4lCHE
+         7FlK1oDlRGVkGn8tM2BOlw/Rq2WFjJ71EP5rsaVEAwlm4yxaLNJ6spBYdqW0guYD+iXI
+         DsFDvRGIlG0GTQlYqbJHypQai7ISz5A4hXZXYcW3RLVE0EehcfLuvgoDcn876hPdO7hj
+         4f25Pmo3ua25TkOxzLDNDwlWM4cH3M7aI3elkZwraUwNciLi228Fsb3E+FixrPRs35Ur
+         Fbvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797892389; x=1798497189;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QIUC1+MSdLbXCNoyClFVI5uUVSBEn8uFTfyBue8GbIw=;
-        b=VCNXAmIGsiFTiwrRZDTOmL9zPD4Kw1Jsh3H6a0D7j/5C+L5TwZUZmHgjf9GaOXYZVl
-         DNMugzq5PMmCi+p9yNIbj0fWRHCGh3SFm/T5UUL35BsSNULo7UYU8pEBIvBjnn5R67vs
-         HzgNB7BUfmRlJZoBSdtFilbnMlt+mTmBui2Su808k9aBbBQa98DkzdIZfIRCJvShuf0v
-         PPyU76SK7iDgo/mPVxJVR+2x7mYluZFvi+Sf4kSGD+I5vFpx8CP7BhugoXkBErf2cG0N
-         JoUC0KKJPLPPhQaZutku6vv3YdgZAVN5mElskUSBnhkqdg1ExVZLtTmKktZ54TrdYxWE
-         4v8g==
-X-Forwarded-Encrypted: i=1; AL+hErHAi60FQz52mRUHBxvOsgcQbHcVaJAxymRDaNnUvzFuycOtlSrC6iEXrEO1hSIuKYtwDUbZ+HEIrhfxXB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET5euDszIXyiaNzGblq2eWJZHXhjYnDKiPm6/Hdaq+qFvPAZG1
-	Ciy6H3ht11HK2oCwKSfy5T3cMYpaNMqhunRSE+K97OI/FR2s7/qGZU9o
-X-Gm-Gg: AZFdTZdyXh/25fOpOYG7PtI03eQ2ITMWYkulYuaTfWenm/2ZRGOmRAjLSBAwVpSmRvu
-	faLNLQ4o0P6xY6Pjnw0lBWIHjRAwPepn9ZIf2LLucAvYDkk38Fu2vdWivWXZstHXvuizWvlElhy
-	AkimT69Ggkko4SKg8CmdEmCu2SDbLt7hvAv3ar7HuiUnxmHbvEL+VcYT9RFFZj1rtpMDUq9URD4
-	fi38wSQUAgeIzvRWFdTxY1+EqbaRMzK/a1b3pSvPWVJ0MxeowFKgHKFYEAt/ThZ5TP9GVzNTFuU
-	tNzHs1pr2Ip5dfNOWeTaqwjW3+U1hb7QjBso9dtKaOfV8ESa49+I5mqdg0BdLxqNray9uObv0vJ
-	ZxDJaI8xS1f/hwEXVVXOmtcz7bnX07nZGyyf8vpc5oPxqlyeivjx2KvSQBRmDHbUmXEVVxgDrP+
-	2oIlHlZkdBil9wraBbXmNNU3pmGUfXXXKSP1B3igqQdxG69mqQ7+eMbYML3SsMYBMyhvpW32+5k
-	pCVVOn2ZDN22afERjWiV3t3jDeOLA9uDtUbNgbQ6cx443H2wYyf7PnQCRhvQ+xQn9kWG3RI/PoB
-	70snXy1edflMaECR1rXn1vmJWWy1UGogSxHAoHtr1xRpTdIVO8DH0yTRzso9BguElo+jCsRQeTu
-	1+gkRdDqeKAmlwN9CZC5zR1gq9iiuGas5CpCCFj6ZzpluZ+3y6zy2GkdZY8MbLqoDK6ONLYRqBG
-	p3Z+x0hkiWqOgEVaz7hjw/MYbj
-X-Received: by 2002:a05:6000:4516:b0:4ec:c9bb:383d with SMTP id ffacd0b85a97d-4f00dc0263cmr86312f8f.26.1797892389009;
-        Mon, 21 Dec 2026 14:33:09 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm20136340f8f.16.2026.12.21.14.33.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 14:33:08 -0800 (PST)
-Message-ID: <926da849-702c-4664-83e5-e7c176e9706c@gmail.com>
-Date: Mon, 21 Dec 2026 22:33:05 +0000
+        d=1e100.net; s=20260707; t=1797892452; x=1798497252;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x3/eud6y/Vf8yN4AzT7eynHDZQA44xOb5ohpM4EKjHM=;
+        b=J3A28m+4goRt8J5aswL0gQzp7RuknmRe0Q3cuiA5DtVxyIOcDFHC20M4aMJ4M2tZtb
+         sz4slKqcpsrqAOkNLplQQp6yWAa+PeKWYpB6lUVbcYOjMPEkxRIxA1EOw1e0u/jbIIGh
+         qd/Sax2lbjOptIaqBov/s0aBbPMWNyf3+0gCmApc4bRRM44AterGjvHckZMiu/q/AY6B
+         +c3bbkvKNDQa1CXI4hSNrM5R55cjeJW4Jdjd0C1Y3uNAHTI2V40a8EMG364BXDI++x0L
+         pBucplO824JgTxcLvYIBnVQdmaAPTQUpm8bIioSFloGPoASpJin6kLxvzm5eHYG194d8
+         52SQ==
+X-Forwarded-Encrypted: i=1; AL+hErGuXly6wVNRC2lmiOnbq2InsiByKXekJCCtMNqBkGKfILpxbKZkcRBnHRN0lcUvT/unL/L26k6WbXceFVQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTTbQ/CJzGNrikGfV4sUEh7wBLIcHPgbso0JfjnkoKN9kWcBOX
+	5+KXwYbiE4N8EW4eW3XU+APpLZZmqtxac1ZVF46llPr126AAdntj5Vb+f8YuJFdD9RvSH40qsT+
+	f5tuvKkJlHo+PwWvBh4gxM07TAsyl2vseJFq1eR8KQPR6TB93MXNqNFBxLgY=
+X-Gm-Gg: AZFdTZex49GGex99RWGc21jsKz2SNZSiqZI6mzdM6AJu1xR+FcMOVY1BbsFYk4Jxunt
+	SFSr6qLSQz92Mfr/t4ER+RFwp+3kuYOt9dOrQasLPJYyPxyA/RBclNidvl1b3HFRUAxmyTWXUI8
+	ai9KR+zkdUce3RKDlPUDTH69koe6qvDXygh2PQYOVhfD82RfKa37DsUZ9u1GZj7zdwxsucy1MYL
+	dXsBLDVNXPsp7/ltlxp4qH0Po+ZE1JcM9hlnfHHYzkplnM/CvRAx+0M2suY/q+v3puAzQxeATOS
+	7ZQzpG3FZ20hNeDm41EVCYPhJ0+Hb2tSuuW3DmwBuhJqSeSA37fr4bHkuqsxVOuvo3adAvp2RBp
+	IFLZAtsGKgBwZl/nYCJLSxiFliK5yv/6coTAYefbsB+wwbnInOzrx2YGMUcWpxKnF4LhjngR0jj
+	vVDPe5kSFwsH68UOYMMSSAt/r19/cav2/apsMySs+A5smQzQxt
+X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id
+ 5b1f17b1804b1-4bdcf8b1971mr3710455e9.22.1797892451533; Mon, 21 Dec 2026
+ 14:34:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,123 +105,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] io_uring: defer fput for bpf_link files
-To: Yun Wang <arsenova@a7snv.com>, Jens Axboe <axboe@kernel.dk>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261219034738.2729132-1-arsenova@a7snv.com>
- <20261219034738.2729132-4-arsenova@a7snv.com>
-Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <20261219034738.2729132-4-arsenova@a7snv.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261209223459.3959288-1-weihsu@google.com> <CAAaw+0XPrRagpm0uHx=Lo5hL9VK6kYpnyt=-3_BDeXvLe5jJDQ@mail.gmail.com>
+ <1797546499.250ce2131ecbbea3@kernel.org>
+In-Reply-To: <1797546499.250ce2131ecbbea3@kernel.org>
+From: Wei-chung Hsu <weihsu@google.com>
+Date: Mon, 21 Dec 2026 14:33:59 -0800
+X-Gm-Features: Aa3M54ot49eKJYazMDnvF8pKuEtNFOpBySI5kUj5oWkHca-52woPyVpDvayRbeA
+Message-ID: <CAAaw+0U6ZYn-nNKs7juOE71UMzq16rQ6BnUtzs1TN7BMUnj+tw@mail.gmail.com>
+Subject: Re: [PATCH] ARM: ptrace: return -ENOSYS for user-issued syscall(-1)
+ when traced
+To: Kees Cook <kees@kernel.org>
+Cc: Russell King <linux@armlinux.org.uk>, Oleg Nesterov <oleg@redhat.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	arnd@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/19/26 03:48, Yun Wang wrote:
-> Commit aa001b5a2660 ("io_uring: put request files before posting the
-> completions") changed __io_submit_flush_completions() to drop normal
-> (non-fixed) request files of non-shared, non-reissued requests with
-> __fput_sync() while holding ctx->uring_lock, keeping io_uring files
-> deferred because releasing one takes its uring_lock.
-> 
-> Releasing a BPF_LINK_TYPE_STRUCT_OPS link attached to an io_uring
-> context has the same problem. In io_uring/bpf-ops.c, the established
-> lock ordering is io_bpf_ctrl_mutex -> ctx->uring_lock (enforced by
-> bpf_io_reg(), bpf_io_unreg(), and io_unregister_bpf_ops()). When
-> io_req_put_file(req, true) drops the last reference to such a bpf_link
-> file under ctx->uring_lock, __fput_sync() synchronously runs:
-> 
->    bpf_link_release()
->      bpf_link_put_direct()
->        bpf_link_free()
->          bpf_link_dealloc()
->            bpf_struct_ops_map_link_dealloc()
->              bpf_io_unreg()
->                mutex_lock(&io_bpf_ctrl_mutex)
->                io_eject_bpf(target_ctx)
->                  mutex_lock(&target_ctx->uring_lock)
-> 
-> This inverts the lock order to ctx->uring_lock -> io_bpf_ctrl_mutex ->
-> target_ctx->uring_lock:
-> - On a single ring inside io_run_loop(), submitting a batch that drops
->    the last reference to the ring's own bpf_link fd immediately
->    self-deadlocks on ctx->uring_lock while holding the global
->    io_bpf_ctrl_mutex. Because io_bpf_ctrl_mutex is never released, any
->    subsequent bpf_io_reg(), bpf_io_unreg(), or teardown of another ring
->    with bpf_ops attached (io_ring_ctx_free() -> io_unregister_bpf_ops()
->    running on a kworker) also blocks permanently in D-state.
-> - Across two rings, it triggers an AB-BA lock inversion and same-class
->    uring_lock nesting against concurrent bpf_io_reg()/bpf_io_unreg()/
->    io_unregister_bpf_ops().
-> 
-> This was found while experimenting with io_uring BPF ops: closing a
-> bpf_link fd with IORING_OP_CLOSE while another request still held a
-> reference to it made lockdep report a deadlock. The reproducers for
-> the cases above were then written with the help of an LLM.
-> 
-> When CONFIG_IO_URING_BPF_OPS is enabled, also release bpf_link files
-> with fput() as is already done for io_uring files, so ____fput() runs
-> from task_work after ctx->uring_lock has been dropped and loop_step()
-> has returned.
-> 
-> Deferring the eject inside bpf_io_unreg() instead doesn't work: its
-> callers treat the ops as detached once ->unreg() returns. Both
-> bpf_struct_ops_map_link_dealloc() and bpf_struct_ops_map_link_detach()
-> (BPF_LINK_DETACH) put the map immediately afterwards, and the latter
-> then wakes up pollers of the link fd with EPOLLHUP. With a deferred
-> eject, user space would be told the link is detached while the ring may
-> still run its programs.
-> 
-> This defers every bpf_link file, not just io_uring_bpf_ops links.
-> Telling those apart would mean inspecting file->private_data, and the
-> others only go back to the deferred release they had in 7.3; bpf_link
-> files can't be executed, so the ETXTBSY problem that the synchronous
-> put was added for doesn't apply to them.
-> 
-> Fixes: aa001b5a2660 ("io_uring: put request files before posting the completions")
-> Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
-> Signed-off-by: Yun Wang <arsenova@a7snv.com>
-> ---
->   io_uring/io_uring.c | 9 +++++++--
->   1 file changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-> index e04c8690157a..e1f984b6d97b 100644
-> --- a/io_uring/io_uring.c
-> +++ b/io_uring/io_uring.c
-> @@ -60,6 +60,7 @@
->   #include <linux/security.h>
->   #include <linux/jump_label.h>
->   #include <linux/kcov.h>
-> +#include <linux/bpf.h>
->   
->   #define CREATE_TRACE_POINTS
->   #include <trace/events/io_uring.h>
-> @@ -990,8 +991,12 @@ static void io_req_put_file(struct io_kiocb *req, bool sync)
->   		return;
->   
->   	WRITE_ONCE(req->file, NULL);
-> -	/* releasing a ring may wait on other rings, keep that deferred */
-> -	if (sync && !io_is_uring_fops(file))
-> +	/*
-> +	 * Releasing a ring or a bpf link may acquire uring_lock on this or
-> +	 * another ring, keep that deferred.
-> +	 */
-> +	if (sync && !io_is_uring_fops(file) &&
-> +	    !(IS_ENABLED(CONFIG_IO_URING_BPF_OPS) && is_bpf_link_file(file)))
->   		__fput_sync(file);
+On Fri, Dec 18, 2026 at 9:37=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
+>
+> On Thu, Dec 17, 2026 at 02:13:41PM -0800, Wei-chung Hsu wrote:
+> > Gentle ping on this patch (+Cc Kees and Arnd since they were missed on
+> > the original send):
+>
+> Thanks for the Cc! This looks right to me, it's what arm64 does in
+> el0_svc_common(). And I think it was me who broke this:
+>
+> Fixes: ad75b51459ae ("ARM: 7579/1: arch/allow a scno of -1 to not cause a=
+ SIGILL")
+>
+> I had an LLM try it on mainline, with an emulated i.MX6 board. Without th=
+e
+> patch, syscall(-1, 42) returns 42, both with a seccomp filter that allows
+> it and under a tracer that only looks. With the patch, it's -ENOSYS.
+> Filters that return an errno or kill, and tracers that skip an ordinary
+> syscall, work as before.
+>
+> One more change that's maybe worth a line in the commit log: a tracer tha=
+t
+> turns a syscall(-1) into a real syscall now has to set r0 itself, since
+> the first argument is gone. arm64 is like that too, so that's fine with m=
+e.
+>
+> No need to resend for me. You can add the Fixes tag and a Cc: stable when
+> you put it into the patch tracker.
+>
+> -Kees
+>
+> --
+> Kees Cook
 
-That's some nasty __fput_sync crawled in here. It's probably fine as
-a quick fix unless the bpf folks are against the helper.
+Hi Kees, Oleg,
 
--- 
-Pavel Begunkov
+Thanks for checking and testing this!
 
+I've added the Fixes tag, Cc: stable@vger.kernel.org, and the note about
+tracers turning syscall(-1) into a real syscall needing to set r0, and
+submitted it to Russell's ARM patch tracker as patch 9537/1:
+https://www.armlinux.org.uk/developer/patches/viewpatch.php?id=3D9537/1
+
+Thanks,
+Wei-chung
