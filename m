@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873807;
-	b=p30oRr588l8SvhRMMJQ5dwISJFdVraTcX7M9cKux32p1kt6pcSLQz1JS7tab+LJIpKVL
-	 bqC7GEK031po1w6eVGeFtaOn4WumayH1JTd/lW13tWgNvoVWlkurP8Ekv0hDO15D9X0+Q
-	 D6Xxfj9Op3Bm2qXmtbG0kJSmR2ZcH/bXePWoEYmJ7p6dQLvKFLN2mPArrb1L0ah3wqual
-	 UVYR9ueqBHsr6EIYHeHNlKT2B6mXXAC14sVPlzYbeAkiK5PU8sEgAqIS21chZcx9W/0L2
-	 wmTvpglfTiPHA8E0N0t7wPZ75tDCHkB2lvwxJp/jfvV3N5UUaJB9LjeRSgUt2jM02cg==
+	t=1797873813;
+	b=voVNNi+bKdg664YfsM5m7d01QDiR6VlU4vXvsVmnhdSnzrHyWuBuTCTbi1LtCJDr7+EV
+	 s7iTgDIvsd5byUNB8bDVSiZz0k7G3WRcc9icZFLnheFEfIPLDYKQ6c1h6CnOYX/6jh+mc
+	 T3EHLQN4aK8X1w5AwM/tR9ntKhl9DMsTx5j3NMghRyWyOI1TIeDc5Re3QCdUJSwoE7eRq
+	 P9pKe64wMqFg38nguksRUt8vyBZx0pCHppm71B3am/j/cDLte9XE4+XEOxIG66yIu3fq0
+	 BAzfQ1NK30NhnH7iS1KDDAyFeI2i2zp+jun81ILlTXDz58Gq5ehp8nARB7mZvSZ2OLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873813;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
-	b=UPqMwuIYiFOC9EVnU2a5U7A5at0xsk1Us2asF1rhZzNllrjnkWkjylaiOwQ33UJlFSiD
-	 sYg4d1uxfsVvgkkWh9AReln4+HoaAvgrMSl2rWAnp1jvZmXwQKM8IRVqflUI26Hq2kb16
-	 rp1Gsf+CvwsFgxl8rlX1h01pgHaB7CFNS0yFKHIKTo0ynEYypoUxVvuYHAdg7sCRmjHAK
-	 Hf2+P1lB1f6BDbkrtLfCg53vaUiqpfDNy8JlubqC9Lj88N5AcaQTFIgFgdPf0EUA0n7da
-	 JtSoC25hqN3XgwZ7pgNN+4KvjQxcvCZCVU6t9OeYTrFhi4db+T7IfXwwsOsPEWgBlUQ==
+	bh=kofXpb5ROsjVNLYkFsVvAgC7NC8H1nQ2hfiJ9Q1vwCQ=;
+	b=EO31zMniUQc6pM6DxeWgVqfXXegRFr5SuNEdGTQqvNp1zPN4DTu+Nz5uWvP0fZQPVc0I
+	 WPjTB6fbDhPcb5/QQYmdBWAoHvEKaCD5ptGdDPJj6Q285x6wPvirqrF0AjolAKtFopbER
+	 tE9pKAG6kzq85XrEP5ArxFUywxFITZBRuDO47Hvd4gaXYwwORw2a/IOhEdf0cFnHsDu0+
+	 uN3xnqq2bt18LKqobemPpEjBVU3mpJ9qx4LytNsJcgig53yTm/01tDXX1cHuVkwcMn9zb
+	 EVfpMa10E1bglhKui1lgzNKZ4TZuvvrWaoR3RsbcTJeoPN1/gnbqOnqnSkljc425Tcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3vVSwNk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AA2607207D;
-	Mon, 21 Dec 2026 17:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188E960BAC27;
+	Mon, 21 Dec 2026 17:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D48C1F000DC;
-	Mon, 21 Dec 2026 17:23:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3vVSwNk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0E41F000E4;
+	Mon, 21 Dec 2026 17:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873807;
-	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
+	s=k20260515; t=1797873812;
+	bh=kofXpb5ROsjVNLYkFsVvAgC7NC8H1nQ2hfiJ9Q1vwCQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DcdPKCJLgqsuv2NClqoFl7ExS6gT1qscJL9qBPWI0wXgso+cgHROeIrd/emtznf77
-	 xtywQCkL+QpfRGuCeGKF+K8kfcnMxflj4fvvEZgvxZa+6TEi6wPWXaykZ+G/UlbQY0
-	 7DZqcZTBcrSzs9yEAm3p8JZ8nzhleZNxvfejACaiqMWwKMg9lOHzoQ1TDI1qJ/iZbV
-	 UsHustgGElqU1nP6uZjsGIRGNaEfDwdir0IBlDpn+3xqZn/mRRNwU379tRIAg3e/5Y
-	 gjNeRGmFnxVhCIbZ+rVO5oacZScQ8RmrM0dzh8fdn93+HiiJ4lgl6to5FVZKDTo5qM
-	 qCvKH3DjIjsWg==
+	b=J3vVSwNkXvVnOU9n3D32ZXARGiiTfpeiUecJOk68GACoUqkZxV+KBeHccZ3KvvlsR
+	 sDoKjE4Oy21twPCogpAeLEogEzARVDdaBuCXG3hHj5RYAEDTtnyNsUYv0N8bs2e9dd
+	 Eg6XDy/HH+/nWBWusZ501wr1PmkE8Acu6nNjgtz/YJpwfhdlpt0FKHlTZYeRuESY9L
+	 mPLSHGWKRak+UHn7ElLqyatl/b4WEWmUtQhndFDYNgzw9Q/2TTPasgoPt1kDQU4tkX
+	 YcgwihXICe3P0QOY2qV6ZO1q86JeeCA9xcQ9tdv2gAI1DlF9FRY1AGzgVABJFpZYK9
+	 Swp8Bj/ifshaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shengyu Qu <wiagn@4d2.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Luis Vieira <luisflavieira@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add native DSD support for NiceHCK Octave
-Date: Mon, 21 Dec 2026 11:54:07 -0500
-Message-ID: <20261221171316.1184659-332-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] libbpf: Validate ELF symbol table entry size
+Date: Mon, 21 Dec 2026 11:54:10 -0500
+Message-ID: <20261221171316.1184659-335-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,317 +71,288 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shengyu Qu <wiagn@4d2.org>
+From: Luis Vieira <luisflavieira@gmail.com>
 
-[ Upstream commit d2636407bf8c056619e0d975f49bd27778e0dca6 ]
+[ Upstream commit 6892723c5eb612c37ad57f50efec54406569a9f1 ]
 
-NiceHCK Octave is an OEM of TTGK TT39039F01-PROMAX[1] and supports DSD64/
-DSD128/DSD256/DSD512[2].
+elf_sym_iter_new() calculates the number of symbols by dividing the
+symbol table data size by sh_entsize. A malformed ELF file with a zero
+sh_entsize causes a division by zero.
 
-It advertises the UAC2 RAW_DATA format on altsetting 4 of its playback
-interface, but without the DSD_RAW quirk flag the driver exposes it only as
-a SPECIAL format that cannot be used.
+Reject symbol table sections with a zero entry size before calculating
+the number of symbols.
 
-Add QUIRK_FLAG_DSD_RAW for the device (USB ID 3302:39c3), so the altsetting
-is exposed as DSD_U32_BE, enabling native DSD playback.
-
-[1] https://www.audiosciencereview.com/forum/index.php?threads/nicehck-octave-dongle-dac.65535/post-2390027
-[2] https://szttgk.com/product/HIFIAUDIOMODULE/846.html
-
-Signed-off-by: Shengyu Qu <wiagn@4d2.org>
-Link: https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Luis Vieira <luisflavieira@gmail.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20260916-libbpf-elf-entsize-fix-v1-1-cf181da33eab@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d2636407bf8c` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** The driver already knows how to expose native DSD.
-It is missing the NiceHCK Octave’s USB ID. I tested the reported
-descriptor against the local parser before and after applying the two-
-line change. The Octave’s format changed from `SPECIAL` to `DSD_U32_BE`,
-and all three control cases passed. The patched kernel object also
-compiled. Physical playback remains unverified.
+Backport `6892723c5eb6` to the checked-out **Linux v7.3.6** tree. Its
+userspace libbpf still divides by an unchecked ELF symbol-table entry
+size. The one-line fix applies cleanly. In a build of the patched tree,
+all three affected lookup paths resolved a valid symbol correctly and
+returned `-EINVAL` when given a zero entry size.
 
-### Phase 1 — Commit message forensics
+## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
-intent is to enable native DSD playback on the NiceHCK Octave. |
-| 1.2 Tags | `Signed-off-by: Shengyu Qu <wiagn@4d2.org>` · `Link:
-https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. |
-| 1.3 Body | The author reports that playback altsetting 4 advertises
-UAC2 `RAW_DATA`. Without the device quirk, ALSA exposes only `SPECIAL`
-for that setting, so an application cannot select native DSD. The
-message gives the USB ID `3302:39c3`, identifies the OEM module, and
-cites its supported rates. It gives no affected kernel version or crash
-report. [Original submission](https://patch.msgid.link/20261112173131.86
-655-1-wiagn@4d2.org) |
-| 1.4 Hidden fix | The word *Add* describes the table edit. The user-
-visible problem is a missing format on an already-supported USB DAC. The
-local before-and-after test reproduced that distinction. |
+- **1.1 Record:** Subsystem `libbpf`. Action `Validate`. The stated
+  intent is to reject a zero symbol-table entry size before calculating
+  the symbol count.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Luis Vieira
+  <luisflavieira@gmail.com>`, `Signed-off-by: Andrii Nakryiko
+  <andrii@kernel.org>`, and `Link:` to the original submission. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
+  or `Cc` trailers. [Original
+  submission](https://lore.kernel.org/bpf/20260916-libbpf-elf-entsize-
+  fix-v1-1-cf181da33eab@gmail.com/)
+- **1.3 Record:** The author identifies the divisor, its source in the
+  ELF section header, and the division-by-zero failure. The message
+  gives no affected version, crash trace, or field report. [Upstream com
+  mit](https://git.kernel.org/linus/6892723c5eb612c37ad57f50efec54406569
+  a9f1)
+- **1.4 Record:** This is an explicit correctness fix. The subject says
+  “Validate,” and the body identifies the arithmetic operation that
+  fails.
 
-### Phase 2 — Diff analysis
+## Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/usb/quirks.c`, **+2/−0**, one hunk in the
-static `quirk_flags_table[]` initializer. No function body changes.
-[Upstream commit](https://linux.googlesource.com/linux/kernel/git/torval
-ds/linux/+/d2636407bf8c056619e0d975f49bd27778e0dca6) |
-| 2.2 Behavior | Before the change, the default table lookup supplies no
-DSD flag for `3302:39c3`. Afterward, that exact ID receives
-`QUIRK_FLAG_DSD_RAW`. During format discovery, the existing helper
-returns `DSD_U32_BE` when the parsed altsetting also has `fp->dsd_raw`.
-|
-| 2.3 Mechanism | Device identification and format classification. The
-parser already recognizes `RAW_DATA` and records it as potentially DSD-
-capable. The missing table entry prevents the second half of that check
-from succeeding. [UAC2 parser](/home/sasha/linux-
-cve/sound/usb/format.c:60) · [DSD quirk check](/home/sasha/linux-
-cve/sound/usb/quirks.c:2113) |
-| 2.4 Quality | The patch follows an existing exact-ID pattern. The flag
-applies to raw-marked settings on that device. It adds no rate, transfer
-operation, lock, or allocation. Regression risk is very low. The
-physical device’s interpretation of the selected wire format is the
-remaining hardware assumption. |
+- **2.1 Record:** One file, one hunk, one line replaced (`+1/−1`). The
+  only modified function is `elf_sym_iter_new()` in
+  [tools/lib/bpf/elf.c](/home/sasha/linux-cve/tools/lib/bpf/elf.c:96).
+- **2.2 Record:** Previously, a successful `gelf_getshdr()` let iterator
+  initialization proceed to `elf_getdata()` and then to the division.
+  The replacement condition also returns `-EINVAL` when the header
+  reports zero entry size. It does so before reading section data.
+  [Local check and division](/home/sasha/linux-
+  cve/tools/lib/bpf/elf.c:118)
+- **2.3 Record:** This is an input-validation bug with an arithmetic
+  consequence. In elfutils 0.196, `gelf_getshdr()` copies the section-
+  header field. For symbol tables, `elf_getdata()` checks the data
+  length using libelf’s own symbol size. A successful data read
+  therefore does not establish that libbpf’s divisor is nonzero.
+  [elfutils header reader](https://sourceware.org/git/?p=elfutils.git;a=
+  blob;f=libelf/gelf_getshdr.c;hb=elfutils-0.196) · [elfutils data reade
+  r](https://sourceware.org/git/?p=elfutils.git;a=blob;f=libelf/elf_getd
+  ata.c;hb=elfutils-0.196)
+- **2.4 Record:** The guard checks the exact field used in the division
+  and reuses the existing invalid-header return. It changes no
+  allocation, cleanup, locking, or public interface. The new error path
+  and the valid-input path both passed focused tests.
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `3a572d94bcff` introduced the UAC2 raw-DSD marker, first
-present in v4.18. `68e851ee4cfd` moved recognition into
-`QUIRK_FLAG_DSD_RAW`, first present in v5.15. Both are ancestors of
-local HEAD. These date the mechanism. An omitted device ID has no
-identifiable introducing line or first affected release. |
-| 3.2 Fixes target | No `Fixes:` trailer, so there is no claimed
-regression commit to follow. Blame and ancestry independently establish
-that the necessary code is local. |
-| 3.3 File history | Local commit `d24b03248ac6` added the adjacent HiBy
-FC4 DSD quirk. `2149c011510c` added reset and delay flags for the
-different TTGK product `3302:17c2`. Neither supplies a DSD match for the
-Octave. |
-| 3.4 Author | The path-limited author search found this submission in
-its upstream history and no earlier `sound/usb` commit by Shengyu Qu in
-local HEAD. `MAINTAINERS` lists Jaroslav Kysela and Takashi Iwai for
-sound. Iwai signed off and replied to the submission. |
-| 3.5 Prerequisites | The device-entry macro, flag, parser, and format-
-mask replacement are all present locally. The commit references no
-prerequisite patch. Applying and compiling it standalone confirmed that
-no accompanying table edits are needed. |
+- **3.1 Record:** Blame attributes the current division to
+  `3774705db171` (`libbpf: Add elf symbol iterator`), first released in
+  v6.6. Following the moved code back one step shows that `433966e3ae04`
+  introduced the same unchecked division for function-name uprobe
+  attachment, first released in v5.19. Both commits are ancestors of
+  local `HEAD`.
+- **3.2 Record:** The committed patch has no `Fixes:` trailer to follow.
+  I checked both historical commits directly. The distinction matters
+  because the iterator inherited the arithmetic from its predecessor.
+- **3.3 Record:** File history shows `7ace84c68929` added symbol-list
+  resolution, `e613d1d0f7d4` added pattern resolution, and
+  `137df1189d12` fixed a separate symbol-version issue. The candidate is
+  standalone.
+- **3.4 Record:** Luis Vieira also authored `8cca9a6bb681`, a separate
+  libbpf log-buffer validation fix. The local `MAINTAINERS` entry lists
+  signatory Andrii Nakryiko as a libbpf maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:5019)
+- **3.5 Record:** No prerequisite backport is needed. The condition uses
+  a field and error return already present in the local function. The
+  entire local `elf.c` matches the upstream patch’s input blob.
 
-### Phase 4 — Mailing list and hardware evidence
+## Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the submission by patch ID. Its
-revision search found only **v1**. The complete thread contains the
-patch and Iwai’s acceptance. Neither message raises an objection,
-requests a revision, nominates it for stable, or reports a playback
-test. [Submission](https://patch.msgid.link/20261112173131.86655-1-
-wiagn@4d2.org) · [Maintainer reply](https://lore.kernel.org/linux-
-sound/87h5hlrj16.wl-tiwai@suse.de/) |
-| 4.2 Review coverage | `b4 dig -w` and the message headers confirm both
-sound maintainers were addressed and `linux-sound` and `linux-kernel`
-were copied. Iwai is the maintainer who replied. |
-| 4.3 Report and specifications | The author documents the Linux
-symptom. An owner identifies the OEM module, and an independent device
-table corroborates the exact USB ID. NiceHCK lists **DSD64, DSD128, and
-DSD256** for the retail Octave. TTGK also lists **DSD512** for its
-module. DSD512 on the retail unit is unverified. The patch adds no
-sample rates, so that discrepancy does not affect applicability. No
-affected-user count was established. [Owner’s post](https://www.audiosci
-encereview.com/forum/index.php?threads/nicehck-octave-dongle-
-dac.65535/post-2390027) · [Device ID
-table](https://github.com/Mooling0602/nicehck-linux) · [NiceHCK
-specifications](https://www.nicehck.cn/en/store/octave) · [TTGK
-specifications](https://szttgk.com/product/HIFIAUDIOMODULE/846.html) |
-| 4.4 Series | The archive and `b4` identify one standalone patch. The
-author-and-DSD search on `linux-sound` returned that submission alone. |
-| 4.5 Stable discussion | Targeted stable-list searches for the product
-name and `3302:39c3` returned no matches. The technical assessment rests
-on the local code and tests. |
+- **4.1 Record:** `b4 dig` found one posted revision, v1. It proposed a
+  separate check with a warning. Nakryiko’s reply shows his edit folding
+  the condition into the existing check and dropping the warning. The
+  resulting diff matches the commit. The three-message thread contains
+  no objection or stable nomination.
+  [Submission](https://lists.openwall.net/linux-kernel/2026/09/16/2998)
+  · [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/09/21/3049)
+- **4.2 Record:** Original recipients included libbpf maintainers Andrii
+  Nakryiko and Eduard Zingerman, listed reviewer Ihor Solodrai, and the
+  BPF and Linux kernel mailing lists. Nakryiko replied directly. The
+  automated reviewer suggested a `Fixes:` tag for `3774705db171`.
+  [Automated review](https://lists.openwall.net/linux-
+  kernel/2026/09/16/3078)
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  retrieved discussion contains no independent incident report or
+  affected-user count. The linked CI run was an AI code-review job
+  marked failed. It supplies no runtime test result. [CI
+  run](https://github.com/kernel-patches/bpf/actions/runs/35154126900)
+- **4.4 Record:** `b4 dig -a` identified one standalone patch. The
+  maintainer’s reply accounts for the difference between v1 and the
+  committed form.
+- **4.5 Record:** The stable-list mirror returned zero exact-subject
+  matches. Direct stable-list archive queries failed with HTTP 403/503,
+  so discussion under another subject remains unverified.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Only table data changes. The relevant functions are
-`snd_usb_init_quirk_flags_table()`, `parse_audio_format_i_type()`, and
-`snd_usb_interface_dsd_format_quirks()`. |
-| 5.2 Callers | During USB probe, `snd_usb_audio_create()` calls
-`snd_usb_init_quirk_flags()`, which reads the built-in table on the
-default path. USB stream discovery later reaches the type-I parser,
-which calls the DSD helper. [Card initialization](/home/sasha/linux-
-cve/sound/usb/card.c:724) · [Format parser](/home/sasha/linux-
-cve/sound/usb/format.c:158) |
-| 5.3 Callees and results | The table lookup ORs the matching flags into
-`chip->quirk_flags`. The parser sets `fp->dsd_raw` from the descriptor.
-For this combination, the helper returns `SNDRV_PCM_FMTBIT_DSD_U32_BE`,
-and the parser uses it as the setting’s format mask. A separate function
-discovers supported rates. [Table lookup](/home/sasha/linux-
-cve/sound/usb/quirks.c:2739) · [Rate discovery](/home/sasha/linux-
-cve/sound/usb/format.c:790) |
-| 5.4 Userspace reachability | Probe creates the streams, the UAC2 path
-reads `bmFormats`, and `snd_usb_add_audio_stream()` accumulates the
-format bits. On PCM open, `setup_hw_info()` exposes that mask to
-applications. Local ALSA defines a 32-bit physical width for
-`DSD_U32_BE`. `SPECIAL` has no defined physical width. [Stream
-registration](/home/sasha/linux-cve/sound/usb/stream.c:520) · [PCM
-hardware capabilities](/home/sasha/linux-cve/sound/usb/pcm.c:1119) ·
-[ALSA format definitions](/home/sasha/linux-
-cve/sound/core/pcm_misc.c:149) |
-| 5.5 Similar patterns | The local HiBy FC4 entry uses the same single
-flag. It served as a positive control. The neighboring TTGK product
-served as a same-vendor negative control. |
+- **5.1 Record:** `elf_sym_iter_new()` is the sole changed function.
+- **5.2 Record:** It has three direct callers. `elf_find_func_offset()`
+  resolves one function, `elf_resolve_syms_offsets()` resolves a list,
+  and `elf_resolve_pattern_offsets()` resolves a pattern. All three stop
+  on `-EINVAL`. [Single lookup](/home/sasha/linux-
+  cve/tools/lib/bpf/elf.c:317) · [List lookup](/home/sasha/linux-
+  cve/tools/lib/bpf/elf.c:440) · [Pattern lookup](/home/sasha/linux-
+  cve/tools/lib/bpf/elf.c:521)
+- **5.3 Record:** The iterator reads the ELF header, finds the requested
+  section, reads its header, obtains its data, and computes the symbol
+  count. The new guard precedes both data access and division. [Iterator
+  initialization](/home/sasha/linux-cve/tools/lib/bpf/elf.c:106)
+- **5.4 Record:** `bpf_program__attach_uprobe_opts()` performs function-
+  name lookup for an ELF file or archive member before opening the probe
+  event. `bpf_program__attach_uprobe_multi()` reaches the list and
+  pattern resolvers after checking for a loaded program FD and before
+  creating the link. These are userspace call paths. [Single
+  attach](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13222) · [Multi-
+  attach](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13094)
+- **5.5 Record:** A comparable symbol-count calculation in
+  `bpf_object__collect_externs()` already checks that the entry size
+  equals `sizeof(Elf64_Sym)`. That check belongs to a separate parser
+  and does not protect the uprobe iterator. [Comparable
+  check](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4354)
 
-### Phase 6 — Applicability to the local tree
+## Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. The local driver has the reported default behavior.
-Searches found neither `3302:39c3` nor a vendor-wide `0x3302` DSD match.
-|
-| 6.2 Application | The upstream commit’s ordinary diff passes `git
-apply --check` at a line offset of −272 and applies cleanly to a copy of
-the local file. The expanded 20-line-context diff in the question fails
-strict matching because surrounding entries differ. It passes with
-`-C3`. **Use the upstream commit as-is.** |
-| 6.3 Equivalent fixes | Local ID, product-name, and path-history
-searches found no equivalent built-in fix. The unpatched test returned
-exactly `SPECIAL` for the reported raw descriptor. |
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The unchecked division is present
+  at [elf.c line 128](/home/sasha/linux-cve/tools/lib/bpf/elf.c:128).
+- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
+  parent have the identical `elf.c` blob, `fe136d0259679`. `git apply
+  --check` passed. Applying the change to a temporary copy produced the
+  exact upstream result blob, `700c3911a0d54`.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`. More
+  importantly, inspection of the iterator and its callers found no
+  equivalent guard. The path-limited history search also found no
+  intervening fix for this division.
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The code belongs
-to the maintained ALSA USB-audio driver, while the changed behavior is
-scoped to one DAC ID. |
-| 7.2 Activity | The last 20 local `sound/usb` changes include ongoing
-device quirks, descriptor handling, and mixer fixes. The local quirk-
-file history includes comparable native-DSD additions. |
+- **7.1 Record:** **IMPORTANT** for applications using libbpf’s uprobe
+  symbol resolution. The affected component is the userspace BPF library
+  shipped in the kernel source tree. [Subsystem
+  entry](/home/sasha/linux-cve/MAINTAINERS:5019)
+- **7.2 Record:** The subsystem is active. The local 20-entry libbpf
+  history includes recent fixes for BTF bounds checking, USDT
+  attachment, and log-level propagation. Blame independently establishes
+  the age of this particular division.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Owners of USB device `3302:39c3` using
-`CONFIG_SND_USB_AUDIO` and native DSD playback. |
-| 8.2 Trigger | With default quirks, enumeration classifies the reported
-raw setting as `SPECIAL`. An application with access to the playback PCM
-encounters the missing format when requesting native DSD. The tested
-result is deterministic and requires no timing race. |
-| 8.3 Severity | **MEDIUM**, a complete loss of a documented playback
-mode for affected users. The reported symptom is confined to that
-function. |
-| 8.4 Risk–benefit | **High benefit for affected owners, very low
-regression risk.** In the test, the two-line entry corrected the Octave
-raw setting. Ordinary PCM on the Octave, raw data on the other TTGK
-product, and native DSD on the HiBy all retained their expected results.
-|
+- **8.1 Record:** The affected population is applications using this
+  tree’s libbpf to resolve uprobe targets by name, list, or pattern. A
+  caller supplying explicit offsets bypasses these lookups. [Multi-
+  uprobe dispatch](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13171)
+- **8.2 Record:** The failure requires a selected symbol table with zero
+  entry size and a successful section-data read. The parser runs in the
+  calling process. I exercised the patched resolvers as UID 1000. Field
+  frequency and the ability to affect a separate process are unverified.
+- **8.3 Record:** **HIGH for the affected process.** Integer division by
+  zero can terminate the libbpf application during symbol resolution.
+  The evidence supports a userspace availability impact. There is no
+  evidence here of a kernel panic, privilege escalation, or data
+  corruption.
+- **8.4 Record:** Benefit is high for an application encountering this
+  input. Regression risk is very low. A single guard turns the failure
+  into an ordinary error, and each of the three lookup modes passed a
+  valid-input control.
 
-### Phase 9 — Synthesis
+## Phase 9 — Stable criteria and synthesis
 
-**9.1 Record:** Evidence for backporting includes a documented hardware
-capability, a confirmed local format mismatch, an exact-ID fix, an
-existing driver precedent, a successful object build, and a passing
-behavioral test. The main limitation is the absence of end-to-end
-playback evidence. The retail DSD512 claim and the first affected
-release remain unresolved. Neither is required for this format fix.
-
-**9.2 Record:** The local stable rules expressly include device IDs and
-hardware quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.1 Record:** The evidence for backporting is the reachable
+  unchecked division, long-standing local code, maintainer-reviewed
+  change, clean application, and successful focused tests. The limiting
+  factors are the specialized input and unknown field incidence. No
+  technical dependency or local conflict surfaced.
+- **9.2 Record:** The six requested criteria give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Patched `quirks.o`
-compiled. Before-and-after parser tests passed for the target and three
-controls. Test coverage ends at format selection. |
-| 2. Real user-visible bug | **PASS** | The local parser lacks the
-native DSD format bit for the author-reported descriptor on a DAC sold
-with DSD support. |
-| 3. Important issue | **PASS** | Device-specific loss of native DSD
-qualifies under the documented hardware-quirk rule. |
-| 4. Small and contained | **PASS** | Two added lines in one existing
-table. |
-| 5. No new feature or API | **PASS** | The driver flag, native DSD
-implementation, and userspace format already exist. |
-| 6. Applies to this tree | **PASS** | The upstream commit applies
-directly to v7.3.6 and the patched object builds. |
+| Obviously correct and tested | **PASS** | The guard checks the
+divisor. All three patched resolvers passed valid-input and mocked zero-
+size checks. |
+| Fixes a real user-visible bug | **PASS** | Userspace uprobe symbol
+resolution reaches the unchecked arithmetic. |
+| Important issue | **PASS** | A malformed target can terminate the
+application performing the lookup. |
+| Small and contained | **PASS** | One line replaced in one internal
+function. |
+| No new feature or API | **PASS** | Reuses the existing `-EINVAL` path.
+|
+| Applies to this checkout | **PASS** | Exact input-blob match, clean
+apply, and successful static libbpf build. |
 
-**9.3 Record:** The applicable exception is an exact device ID enabling
-an existing hardware quirk.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  correctness fix.
+- **9.4 Record:** The process-crash consequence and verified local
+  applicability justify taking the one-line change for v7.3.6.
 
-**9.4 Record:** Backport the upstream commit without modification to
-this checkout.
-
-### Verification
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the repository and version with `git rev-parse`, `git
-describe HEAD`, and the Makefile. Located the candidate with a path-
-limited subject search on `origin/master`. Read its full message and
-trailers with `git show`. |
-| 2 | Inspected the complete diff, stat, table initializer, flag lookup,
-and parser branches. Confirmed one file, one hunk, +2/−0. `git diff
---check` passed. |
-| 3 | Ran targeted blame on the table neighbors, raw marker, flag
-predicate, and mask replacement. Rechecked against the pinned checkout
-SHA. Compared release-tag source for the historical first appearances,
-checked ancestry with `git merge-base --is-ancestor`, and searched file,
-author, and function history with paths restricted to USB audio. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages.
-Initial web and Atom archive requests did not return the thread or
-search results. The `b4` mailbox and archive mailbox searches succeeded.
-Retrieved the cited owner post and OEM page directly, and checked the
-retail specifications and independent USB ID listing. |
-| 5 | Semcode was unavailable. Used `git grep` and pinned source reads
-to trace probe, descriptor parsing, stream registration, PCM open,
-hardware-parameter handling, physical widths, and separate rate
-discovery. |
-| 6 | Compared the working file’s blob hash to pinned HEAD. Checked the
-ordinary and expanded diffs, applied the ordinary diff to a temporary
-copy, and searched local code and history for the ID or an equivalent
-match. The checkout’s source file remained clean. |
-| 7 | Read the sound entry in `MAINTAINERS`, USB-audio `Kconfig`, and
-the last 20 path-limited subsystem and quirk-file commits. |
-| 8 | Built the patched `quirks.o` with Kbuild. Compiled and ran an
-isolated host test using the local quirk table, lookup, and parser
-function bodies with synthetic descriptors. The Octave raw mask changed
-from `0x80000000` (`SPECIAL`) to `0x10000000000000` (`DSD_U32_BE`). All
-three controls passed before and after. |
-| 9 | Checked the six criteria against the local stable rules.
-**Unverified:** physical USB descriptors, audible playback, retail
-DSD512 operation, and affected-user count. No Octave was attached to the
-test host. |
+| 1 | Located the commit with a file-limited subject search. Read its
+full message and trailers with `git show`. |
+| 2 | Checked the complete diff, `--numstat`, local function body, and
+elfutils 0.196 header and data readers. Confirmed one changed condition
+and the source of the divisor. |
+| 3 | Ran line-limited blame on the iterator and predecessor, inspected
+both introducing commits, and checked release-tag and `HEAD` ancestry.
+Path-limited file, author, and function history established the related
+changes. |
+| 4 | Ran `b4 dig -c` and its separate `-a`, `-w`, and `-m` modes. Exact
+patch-ID lookup failed, but author/subject matching recovered the
+thread. A retry recovered the mbox after HTTP 503. Read all three
+messages, checked the CI run, and corroborated the discussion against
+public mirrors. The direct stable search failed, the local archive
+search timed out, and the stable mirror found no exact-subject match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+identified the three direct callers, public attach paths, error
+handling, and analogous validation. In-tree uprobe selftests also call
+the symbol-list resolver. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, ancestry,
+local source, file history, input/output blob IDs, and `git apply
+--check`. The checkout matches the patch input exactly. |
+| 7 | Read the libbpf `MAINTAINERS` entry and the 20 most recent path-
+limited subsystem commits. |
+| 8 | Built the patched static libbpf from a temporary copy of `HEAD`
+after correcting the build output path. As UID 1000, single, list, and
+pattern lookups resolved the same valid symbol offset. With a mocked
+zero entry size, all three returned `-EINVAL` before section-data
+access. The test exercised the patched error path. An unpatched process
+crash and production incidence were not independently measured. |
+| 9 | Compared the evidence with the checked-out stable rules, verified
+upstream ancestry, and ran `git diff --check` and `checkpatch.pl`. Both
+checks passed. |
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/lib/bpf/elf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index d94422e1b424f..1ed7e84ae7474 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2751,6 +2751,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
-+		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
+diff --git a/tools/lib/bpf/elf.c b/tools/lib/bpf/elf.c
+index fe136d0259679..700c3911a0d54 100644
+--- a/tools/lib/bpf/elf.c
++++ b/tools/lib/bpf/elf.c
+@@ -115,7 +115,7 @@ static int elf_sym_iter_new(struct elf_sym_iter *iter,
+ 		return -ENOENT;
+ 	}
+ 
+-	if (!gelf_getshdr(scn, &sh))
++	if (!gelf_getshdr(scn, &sh) || !sh.sh_entsize)
+ 		return -EINVAL;
+ 
+ 	iter->strtabidx = sh.sh_link;
 -- 
 2.53.0
 
