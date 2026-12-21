@@ -1,56 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873326;
-	b=0QXdhfSlUQtAn1ZH+XHdXifjWISaIT1abTO5BNuvPyiPMfqv7Y1lOzqtVvJycm+HKVtU
-	 VTiWofjDGr8mLMieqj78MIGG+gjoBupZZKWd/YjnykGa3vXF06lBmQCB/wsFSwnA6Lb1I
-	 pcA0MtJpka4ELMR5nPndnbePGCl1aAUExfTAu59IZP6As2Zccon44N1GR0ftc6wlsTOrl
-	 6jvEDx2EZCz2d7wrnZWmFKEtgIxmY7TYyJ93nUTsbyYMUXucXYYCjcYL50KRnn7yMp0J6
-	 1lpi6gCNqy/W5fMs56Tc4hXiEoUIoZ3aQsIG1RZoVPoyCoIAyVrOViFCusTBv7WKF/Q==
+	t=1797873331;
+	b=ql+gsXWgz9gS8wsenVH+2sWz04F/EP2yp8KFQghd28Mwa2DqUuxjAyDr2vokD42NIhUQ
+	 Ly5TRjjjVW3lxgRIVg+DBr4qVXpMLyGoXfCpED4kNzwMn9oqCjbCD1Pa551Owc1EeyBd9
+	 rOD0XMK99vYcQ3feOaPH7QplEbFBCp69q4aLQPK29vhsBOpcMJk75W9WZJNaFs22aqpwz
+	 C5vgITmBB0eQgPs/1KfrDXB9Acs78+3IrLEGs6AxtPKXsKBUC15gX/gCyMyDYae+hIACk
+	 uKkSMxfGidvMEPCraHSNfIBbY7Pj1lRhdtrI7YMdN7OFeDcNVmhSPB5ODYPRvX41kpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873331;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mqOU3WMjByde/APvqcMjd2BkFUSaB3AzsLnjfgmxPuc=;
-	b=O5t2KYWKObajz3WQkMmKWBjifoW+cXf/Z3lQFDhKcw4Xpau9qlio814rsr7lmUUKVHdv
-	 nErY1NAFZZ5CK90/WumHTKBBJIlURUgHByg8PLDccD3xcGMh9OO13+um69Cp4hcEvjBww
-	 vI7NMpIAaVwfsKA24NAs0x25Cj8hkrIFPBZ/VBrnC0y7EDwXcY0Y1wTk2xVs8cv51VO1V
-	 7wMMFkXtJRuGuqk3ePh0Q9G6/yP2g90kR97fnd7BJ0H4BjTn3RIaPXsej2zNoBCb2+adS
-	 /+F8ca4sRdNXZJ8N58Cn9NsFDNh4MYo7eVidOQAEAQO+BkMxv3FdTc1qFukT+xPUn7g==
+	bh=Y3yqyT6/tCxnhbTX838CSONUiGzMz8IC2ZX9aCVb1aI=;
+	b=4wZVCeRwMdaKKxmZMhAOSdPguZjc9mcJUvzrJyunnmmUh9Kv51lk4qrQVoEHbJck9X63
+	 nmOB1lbSt3jO7k2vgQezLig7rXh0vhu5tf1ODQG4m0rjhzxsfR4+JN5FgRZzOEBz+pnLz
+	 F2F9pZhBElHfhoL2lFQJ5KqBMxi7jXEJKildI88ABd8qGjeqCRg6F2gX2F8ZBl7I4zU/R
+	 FEAKM6SuwqP6KGFLBrt4YjQwJOTAgt5jIAe/PwL3PbkV4h6CZ4Uhg7UeDJ9bbHAB9VIMK
+	 ruPfNA+615UfjTTv5vt+NOhgMKBQngu0jHc7ilAc8TBuvoX9PSglwibb4fvmoelSc8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTLxkSim;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOcwSR2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2066660A260E;
-	Mon, 21 Dec 2026 17:15:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92330606F661;
+	Mon, 21 Dec 2026 17:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTLxkSim
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335B51F000DA;
-	Mon, 21 Dec 2026 17:15:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOcwSR2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8471C1F000D9;
+	Mon, 21 Dec 2026 17:15:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873326;
-	bh=mqOU3WMjByde/APvqcMjd2BkFUSaB3AzsLnjfgmxPuc=;
+	s=k20260515; t=1797873331;
+	bh=Y3yqyT6/tCxnhbTX838CSONUiGzMz8IC2ZX9aCVb1aI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MTLxkSimzakTzjGP4lny3Pqgd0Bsn04p2E2pFAUuR+wwE/ypsUbAAL6ydvJ8v1F/j
-	 HvvY/xyDNfh1iBGTLSrEBB8tMeYZwVheLxtFDaVS21Sce077t8r9QeltqkLaHhoztR
-	 BylOgRdoDPN5K0Te6EdRgAX6IY0Ev/scSrC2mBpk8te5kzMGuJem9+sSDkimwcaEz1
-	 jzhzRtnQqAEQ1llD7kP7K/VLsgAB6z0Ewb81uqhGnnTmC11BcYc5q0k5QdTHc3kULC
-	 Hb1khOd0X/Kgh+lMLKA69p1cOejNtXyf47/rZqfoQMfUMjKJT8o0KsXcqv4mE6Rgvf
-	 hSl+jwWR+3fLw==
+	b=KOcwSR2WS00Bk4aS3JDap3jboTCCaKQuLWGp7zGMJRZb8AnGOcbkfjzsCRkzlUHbx
+	 3ANTwOiaqCpbhK1vPyhP/26HiRrA51m3VXCrNi/soOfe3mtZwvs11hoh5W1byNKvu/
+	 K3pBlQuy3LWpAbGpei7BS/BQqX8F4CK92u2pB79W4gHETHeb8vkcRly3oF9kt2n9jR
+	 gXarMxcAqoXCKkWqy+OMsegFy4tn9vl55Q3pptvC7jS842IiJhrM0LNnqDjM8gpl4t
+	 d47qsgvEPf8/HrrGMJjXgMD0QF6UbIxJ+i5QmhDq9n7H+6vJDWczpHlsQlucBBEsew
+	 mPSDCcYTlbuWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Haoran Wang <haoranwangsec@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Dillon Varone <Dillon.Varone@amd.com>,
+	Austin Zheng <austin.zheng@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mhiramat@kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] tracing: Guard trace_event_get_offsets() against an empty fields list
-Date: Mon, 21 Dec 2026 11:49:45 -0500
-Message-ID: <20261221171316.1184659-70-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix mismatch number of OPP/DPP accounting
+Date: Mon, 21 Dec 2026 11:49:48 -0500
+Message-ID: <20261221171316.1184659-73-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,258 +80,552 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haoran Wang <haoranwangsec@gmail.com>
+From: Dillon Varone <Dillon.Varone@amd.com>
 
-[ Upstream commit c0c7c3f9d2e7d9ecc44e536d6f39f44b1faf6044 ]
+[ Upstream commit 875d9edba63daaff064d8f9d9c3dbbed077b56ff ]
 
-trace_event_get_offsets() dereferences the first entry of the fields list
-returned by trace_get_fields() via list_first_entry().  list_first_entry()
-then returns the list head itself, and tail->offset + tail->size reads past
-it.  The corrupted result is used as the BPF context-size bound in
-__perf_event_set_bpf_prog():
+[WHY&HOW]
+For cases where number of OPP/DPP mismatch, like 4 planes, 1 stream on
+a 3 OPP ASIC, mode support would previously fail citing lack of OPP's.
+This is incorrect, as the configuration only needs 1 OPP but 4 DPP's.
 
-    int off = trace_event_get_offsets(event->tp_event);
-    if (prog->aux->max_ctx_offset > off)
-            return -EACCES;
-
-so a context-reading BPF program that ought to be rejected can instead be
-attached to a zero-field tracepoint (which still carries
-TRACE_EVENT_FL_TRACEPOINT) and read adjacent kernel memory when the
-tracepoint fires, bypassing the verifier's context-size confinement.
-
-This is reachable through user_events: a user can register an event with no
-fields (e.g. `echo u:my_event > dynamic_events`), which leaves user->fields
-empty while the event remains a BPF-attachable tracepoint,
-trace_get_fields() then routes through user_event_get_fields() to that
-empty list. The corrupted
-result after list_first_entry is then used as the BPF context-size bound in
-__perf_event_set_bpf_prog(), which lets context-reading BPF programs attach
-to a zero-field tracepoint when they should be rejected with -EACCES.
-
-Add list empty check to fix this bug.
-
-Link: https://patch.msgid.link/6ad1f2ca.6048f038.32d739.a530@mx.google.com
-Signed-off-by: Haoran Wang <haoranwangsec@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Reviewed-by: Austin Zheng <austin.zheng@amd.com>
+Signed-off-by: Dillon Varone <Dillon.Varone@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a 4-line, standalone fix for
-a real bug, and it applies cleanly to v7.3.6. The security impact is
-smaller than the commit message claims (details in Phase 8).
+The local tree is Linux 7.3.6. This commit should be backported. It
+fixes a real modeset failure on DCN42B, which this tree already
+supports: four planes on one stream are rejected even though that ASIC
+has four DPPs and only needs one OPP.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject:** `tracing:`, verb "Guard". It adds an `list_empty()`
-  check before `list_first_entry()` in `trace_event_get_offsets()`.
-- **1.2 Tags:** one `Link:` to the original posting, the author's SoB
-  (Haoran Wang) and the maintainer's SoB (Steven Rostedt). There is no
-  `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Fixes:` or `Cc:
-  stable`.
-- **1.3 Body:**
-  - When the fields list is empty, `list_first_entry()` returns the list
-    head itself, so the code reads `tail->offset` and `tail->size` from
-    unrelated memory.
-  - That result is the BPF context-size bound in
-    `__perf_event_set_bpf_prog()`. A BPF program that should get
-    `-EACCES` can attach instead.
-  - The empty list is reachable with `echo u:my_event > dynamic_events`.
-- **1.4 Hidden fix?** No. It is openly a missing-check fix.
+Record: [drm/amd/display] [Fix] Correct OPP versus DPP accounting in DML
+mode support so a configuration that needs more DPPs than OPPs is not
+rejected.
 
-## Phase 2: Diff
+Tags present:
+- Reviewed-by: Austin Zheng
+- Signed-off-by: Dillon Varone (author), Ivan Lipski, Alex Deucher
+  (amdgpu maintainer)
+- Tested-by: Dan Wheeler (AMD display validation)
+- No Fixes:, Reported-by:, Cc: stable, or Link: tag. Absence of those
+  tags is expected for this review.
 
-- **2.1 Scope:** one file, `kernel/trace/trace_events.c`, 4 lines added,
-  one function (`trace_event_get_offsets()`).
-- **2.2 Before/after:**
-  - Before: with an empty list, the function returns `offset + size`
-    read from bytes 36 and 40 past `&user->fields`.
-  - After: it returns `sizeof(struct trace_entry)` (8). That bound
-    allows no field reads at all.
-- **2.3 Bug class:** memory safety and logic. An entry is read from an
-  empty list, and the garbage becomes a security bound.
-- **2.4 Quality:** obviously correct. The change only affects the empty-
-  list case, which was undefined behaviour before. Regression risk is
-  close to zero.
+The body describes a concrete failure: 4 planes and 1 stream on a 3-OPP
+ASIC fail mode support for lack of OPPs. The configuration only needs 1
+OPP and 4 DPPs. No stack trace and no version range. This is a direct
+bug fix, not cleanup language.
+
+## Phase 2: Diff analysis
+
+Files:
+- `dcn42b_soc_bb.h` — designated-initializer reorder, and upstream adds
+  `urgent_out_of_order_return_per_channel_pixel_only_bytes = 4096`
+- `dml2_core_dcn4_calcs.c` — drop the OPP half of the ODM pipe check;
+  count OPPs per stream instead of per plane
+- `dml2_core_dcn5_funcs_initialize.c` — `max_num_opp` from `otg_count`
+  rather than `pipe_count`
+- `dml2_core_dcn5_funcs_mode_support.c` — set `NoOfOPP` from ODM mode
+  and enforce the OPP limit
+- `dml2_core_dcn6_funcs_initialize.c` — same `max_num_opp = otg_count`,
+  plus a base value of 4
+- `dml2_core_dcn6_funcs_mode_support.c` — same per-stream OPP accounting
+  as DCN5
+
+Scope: one logic correction copied across the DCN4, DCN5, and DCN6 mode-
+support paths. The diff is larger than 100 lines with context because of
+signature plumbing and a large header hunk.
+
+Before, DCN4 sums `NoOfOPP[k]` over every plane, and `NoOfOPP` is 1 even
+when several planes share a stream. After, OPP count for a stream is the
+max `NoOfOPP` among planes on that stream, then those per-stream values
+are summed. DPP count stays a sum over planes. `ValidateODMMode` stops
+comparing `NumberOfDPPRequired` against the OPP budget. During the per-
+plane loop `TotalNumberOfActiveOPP` is never incremented (it stays 0),
+so that clause was only `NumberOfDPPRequired > MaxNumOPP` for the
+current surface. The final check still rejects ODM 4:1 on a 3-OPP part
+because `NoOfOPP` is set from the same ODM mode.
+
+Category: logic/correctness. `NoOfOPP` is 1 per plane unless ODM combine
+sets it to 2, 3, or 4, and MPC combine raises DPP count without raising
+OPP count. Summing OPPs per plane over-counts whenever more than one
+plane feeds a stream.
+
+Quality: the model matches the hardware (OPPs belong to the stream/OTG,
+DPPs belong to planes). It allows configs the old check rejected. A
+single surface that needs more OPPs than the ASIC has is still rejected
+later. Regression risk is low on DCN4. The header reorder does not
+change values under designated initializers. This tree already sets
+`urgent_out_of_order_return_per_channel_pixel_only_bytes` to 4096, so
+that hunk is not a behavior fix here.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the whole function comes from 32bbe0078afe86 (Alexei
-  Starovoitov, 2016, v4.7). The empty-list path became reachable once
-  user_events existed (7f5a08c79df35). Both are in this tree.
-- **3.2 Fixes: tag:** none, so there was nothing to follow.
-- **3.3 Related commits:** in mainline the fix is c0c7c3f9d2e7d, merged
-  for v7.4-rc1 as patch 2/3 of a "Last minute updates for 7.4" for-next
-  batch. It does not depend on the other two patches in that batch.
-  - A sibling patch from the same period, "tracing: reject trace events
-    with an empty TP_STRUCT__entry", is not in mainline. It is not a
-    prerequisite.
-- **3.4 Author:** Haoran Wang has several recent tracing and user_events
-  fixes in mainline (dacbba76c2d0d, 761a77e09577b, 0fbdc293697a5,
-  097fd0050089d). The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies:** none. It uses only `list_empty()` and `struct
-  trace_entry`.
+The bad sum was added by `610cf76e9453b7` ("drm/amd/display: Add opp
+count validation to dml2.1", Dmytro Laktyushkin, 2025-10-28). `git
+merge-base --is-ancestor` confirms it is in HEAD. DCN4 already sets
+`max_num_opp = ip_caps->otg_count` (`2c5f15ee2c7605`, also in HEAD).
+DCN42B resource and bounding box are in HEAD (`a3d3758b2ee1`,
+`eb778d928b7b6`, 2026-06-03).
+
+No Fixes: tag. There is no intermediate fix of this accounting in this
+tree: `git log --grep` on `drivers/gpu/drm/amd/display` does not contain
+this subject, and the current DCN4 code still sums `NoOfOPP` per plane.
+
+Dillon Varone is a regular DML contributor in this tree (fill-latency
+fix, DWB validation, and others). The change is standalone. It was patch
+70/82 of the 17 Aug 2026 DC weekly bundle, not patch N of a dependent
+series. `dml_core_mode_support` already declares `unsigned int k, m, n`,
+so the new loop compiles. `num_planes`, `num_streams`, `NoOfOPP`, and
+`TotalNumberOfActiveOPP` already exist.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` found a single revision (v1) at
-  https://patch.msgid.link/6ad1f2ca.6048f038.32d739.a530@mx.google.com,
-  and it is the applied version. In the thread:
-  - Steven Rostedt asked Beau Belgrave whether user events with empty
-    fields are a real thing.
-  - Beau, the user_events author, said yes: field-less "signal" events
-    are a valid use case.
-  - There were no NAKs and no explicit stable nomination.
-- **4.2 Recipients:** rostedt, mhiramat, mathieu.desnoyers, linux-trace-
-  kernel and LKML; Steve added Beau. All the right maintainers saw it.
-- **4.3 Bug report:** none. There is no reporter or syzbot link.
-- **4.4 Series:** standalone v1.
-- **4.5 Stable list:** a lore search on the function name found only the
-  original thread, the for-next posting and the v7.4 pull. There was no
-  stable discussion.
+No commit SHA in this checkout, so `b4 dig` was not run. The submission
+is the 18 Aug 2026 amd-gfx mail, later pulled for drm-next-7.4 and
+present in linux-yocto-dev history dated 2026-08-25. Later history of
+`dml2_core_dcn4_calcs.c` through 2026-10-27 does not revert it. Review
+tags match the commit message. No NAK and no stable nomination were
+visible in the fetched thread text.
 
-## Phase 5: Code semantics
+## Phase 5: Call chain
 
-- **5.1 Functions changed:** `trace_event_get_offsets()`.
-- **5.2 Callers:** one, `kernel/events/core.c:11742` in
-  `__perf_event_set_bpf_prog()`, for tracepoint and syscall-tracepoint
-  perf events. This is the attach path for `PERF_EVENT_IOC_SET_BPF` and
-  links.
-- **5.3 Callees:** `trace_get_fields()` → `class->get_fields`. For
-  user_events that is `user_event_get_fields()`, which returns
-  `&user->fields`.
-- **5.4 Reachability:**
-  - `user_event_parse()` → `user_event_parse_fields(user, NULL)` returns
-    0 and leaves `user->fields` empty, while `call.flags =
-    TRACE_EVENT_FL_TRACEPOINT`.
-  - Registering a non-persistent event needs no capability, but by
-    default the tracefs files are root-only.
-  - Attaching a tracepoint BPF program needs CAP_BPF and CAP_PERFMON.
-- **5.5 Similar patterns:** no static `TRACE_EVENT` has an empty
-  `TP_STRUCT__entry` (grep turned up none). Syscall events always have
-  `__syscall_nr`, so user_events is the only empty-list source.
+Functions touched: `ValidateODMMode`, `CalculateODMMode`,
+`dml_core_mode_support`, `patch_ip_params_with_ip_caps` (DCN5 and DCN6),
+`dcn5_ms_calculate_num_of_dpp_required`,
+`dcn5_ms_check_total_available_pipes_support`,
+`dcn6_ms_calculate_num_of_dpp_required`,
+`dcn6_ms_check_total_available_pipes_support`.
 
-## Phase 6: This tree (v7.3.6)
+`dml2_project_dcn42` (DCN 4.2 and 4.2B) uses `core_dcn4_mode_support`,
+which calls `dml_core_mode_support`. `TotalAvailablePipesSupport` is
+required for `ModeSupport` (`dml2_core_dcn4_calcs.c` around line 9695).
+A false result fails the mode. That path is the atomic modeset check for
+those GPUs. Cursor is a field on the plane, not an extra DML plane, so
+the trigger is real overlay/MPO planes, not the cursor.
 
-- **6.1** The buggy function is in this tree unchanged, at
-  `kernel/trace/trace_events.c:238-250`. user_events is present
-  (`CONFIG_USER_EVENTS`, no `BROKEN` dependency).
-- **6.2** `git apply --check` of the upstream patch applies cleanly.
-- **6.3** No other fix for this bug is in the tree.
+## Phase 6: This tree
+
+`git describe HEAD` is v7.3.6 (`VERSION = 7`, `PATCHLEVEL = 3`,
+`SUBLEVEL = 6`). The buggy DCN4 sum is present. DCN42B caps in this tree
+are `pipe_count = 4`, `otg_count = 3`, and `res_cap_dcn42b` is `num_dpp
+= 4`, `num_opp = 3`. `dcn42b_get_ip_caps` copies those caps, and DCN4
+init sets `max_num_opp = otg_count`, so the limit is 3. Four planes at
+`NoOfOPP = 1` sum to 4 and fail. The driver still advertises `max_planes
+= pipe_count` (4).
+
+DCN42 and DCN401 have equal DPP and OPP counts, so the OPP sum cannot
+fail unless the DPP sum also fails (`NoOfOPP[k] <= NoOfDPP[k]`). The
+user-visible extra failure is DCN42B. DCN 6.0 is mapped to the DCN6
+mode-support path, but `dcn6_test_initialize_ip_caps` zeroes the caps,
+so `max_num_dpp` is already taken from `pipe_count == 0` before this
+patch. The new OPP check does not newly break a working DCN6 path. No
+DCE version in `dml21_dcn_revision_to_dml2_project_id` selects DCN5.
+
+The C hunks match this tree. The `dcn42b_soc_bb.h` hunk does not: this
+file already initializes `pixel_only_bytes` to 4096, and the rest is
+field order. Drop that hunk. No other fix for this accounting is in the
+tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** `kernel/trace`: tracing core, with BPF attach-time bound
-  checking. IMPORTANT tier.
-- **7.2** Actively maintained, with frequent fixes.
+AMD display DML, inside drm/amd. Important for users of that GPU, not
+core kernel. The DML files are actively changing on this branch.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** systems with `CONFIG_USER_EVENTS=y` that
-  attach BPF programs to user events.
-- **8.2 Trigger:** register a field-less user event, then attach a
-  tracepoint BPF program to it. That needs privileged BPF and perf
-  capabilities.
-- **8.3 What the bogus read hits.** I compiled a small struct-layout
-  check on x86-64:
-  - `tail->offset` and `tail->size` land on `user->put_work`: the upper
-    half of `work.data` and the low 32 bits of `work.entry.next`.
-  - On a freshly allocated event (`kzalloc`) both are 0. The bound is
-    then 0, which wrongly rejects programs; this direction is safe.
-  - `user_event_put()` calls `INIT_WORK(&user->put_work, ...)` when
-    auto-delete starts. If the event is registered again before the work
-    runs, it survives with `entry.next` pointing at itself. The "size"
-    then becomes the low 32 bits of a kernel heap pointer, often a large
-    positive number, and the bound check effectively stops working.
-  - The damage is limited. `tp_prog_is_valid_access()` caps context
-    reads below `PERF_MAX_TRACE_SIZE` (8192), and the context is the 8
-    KB per-CPU `perf_trace_buf`. So the realistic result is leaking
-    stale data from earlier trace records in that buffer, not arbitrary
-    memory. And the attacker already holds BPF and perf capabilities.
-  - Severity: MEDIUM. It bypasses a verifier bound and leaks data, but
-    needs privilege.
-- **8.4 Risk vs benefit:** the benefit is moderate (correct,
-  deterministic bound; no garbage memory read). The risk is very low (4
-  lines, only the empty-list case changes).
+Affected users: DCN42B (`AMDGPU_FAMILY_GC_11_5_0` with
+`ASICREV_IS_DCN4A_SOC_VAR_B`), which this tree already probes. Trigger:
+a modeset whose plane count on one stream makes the per-plane OPP sum
+exceed 3 while the DPP sum still fits. The stated case is 4 planes, 1
+stream. Same failure for two planes in ODM 2:1 (4 DPPs, OPP sum 4, real
+OPP need 2). Reachable by a user who can modeset. Not an unprivileged
+security bug.
 
-## Phase 9: Decision
+Failure: `ModeSupport` is false, so the atomic commit is rejected. The
+4th plane the driver advertises cannot be used on one display. Severity
+is HIGH for that hardware (broken advertised capability), not a panic or
+corruption.
 
-- **9.1 Evidence:**
-  - For: a real bug that reads unrelated struct memory as a list entry
-    and uses the garbage as a security bound. The code path is present
-    in this tree. The fix is trivial and standalone, applies cleanly,
-    was applied by the maintainer, and the user_events author confirmed
-    the trigger is a valid use case.
-  - Against: no reported crash or user report; exploiting it needs
-    privilege; the leak stays inside the perf buffer.
-  - Unresolved: which distributions enable `CONFIG_USER_EVENTS`.
-- **9.2 Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS. A garbage bound comes from list misuse, and I
-     checked the layout.
-  3. Important: PASS, borderline. It bypasses a BPF verifier context
-     bound.
-  4. Small: PASS, 4 lines.
-  5. No new features: PASS.
-  6. Applies here: PASS, clean.
-- **9.3 Exception category:** none applies.
-- **9.4 Verdict:** YES. The commit fixes undefined behaviour feeding a
-  BPF security bound, at essentially no regression risk.
+Benefit is high for DCN42B. Risk is low: the accounting matches OPP-per-
+stream, the stricter single-surface ODM limit remains, and the header
+change should not be applied here.
 
-## Verification
+## Phase 9: Synthesis
 
-- [Phase 1] Read the upstream commit c0c7c3f9d2e7d message and tags:
-  only `Link:` and the two SoBs.
-- [Phase 2] Read the diff: 4 lines added to `trace_event_get_offsets()`.
-- [Phase 3] `git blame`: the function comes from 32bbe0078afe86 (2016).
-- [Phase 3] `git describe --contains`: the fix was merged for v7.4-rc1
-  via the trace-v7.4 pull.
-- [Phase 3] `git log --author`: author's other tracing and user_events
-  fixes are in mainline.
-- [Phase 3] Sibling patch "reject trace events with an empty
-  TP_STRUCT__entry": not in origin/master.
-- [Phase 4] `b4 dig -a`: single v1.
-- [Phase 4] `b4 dig -m`: read the 4-message thread. Beau confirmed
-  empty-field events are valid; no NAK, no stable request.
-- [Phase 4] `lei` search on the function name: no stable-list
-  discussion.
-- [Phase 5] Callers: only `kernel/events/core.c:11742`.
-- [Phase 5] `user_event_parse()` and `user_event_parse_fields()`: empty
-  fields plus `TRACE_EVENT_FL_TRACEPOINT` confirmed.
-- [Phase 5] `tp_prog_is_valid_access()`: context reads are capped at
-  `PERF_MAX_TRACE_SIZE`.
-- [Phase 5] Grep for an empty `TP_STRUCT__entry` in static events: none.
-- [Phase 6] `git describe`: v7.3.6. The code is present unchanged and
-  the patch applies cleanly (`git apply --check`).
-- [Phase 8] Compiled layout check: `field.offset` at 36 and `field.size`
-  at 40 map onto `put_work` (at 32) and `put_work.entry` (at 40).
-- [Phase 8] `INIT_WORK` happens only in `user_event_put()`, so on a
-  fresh event the values are 0.
-- UNVERIFIED: 32-bit layout effects (reasoned, not compiled).
-- UNVERIFIED: whether common distributions enable `CONFIG_USER_EVENTS`.
-- UNVERIFIED: no runtime reproduction was done.
+For: real modeset failure on hardware this tree supports; fix matches
+the hardware; tested and reviewed; buggy commit and DCN42B support are
+both in 7.3.6; C changes apply to the current functions.
+
+Against: diff is over the 100-line-with-context guideline because the
+same change is repeated for DCN5 and DCN6 and the header hunk is bulky;
+header hunk conflicts and is unnecessary here; not a crash, leak, or
+CVE; DCN6 caps in this tree are still the zeroed test initializer.
+
+Stable checklist:
+1. Obviously correct and tested? PASS. Accounting matches stream OPPs
+   versus plane DPPs, and Dan Wheeler tested it.
+2. Fixes a real bug that affects users? PASS. DCN42B mode support
+   rejects a valid 4-plane, 1-stream config.
+3. Important? PASS as an "oh, that's not good" hardware failure (modeset
+   rejected). Not a crash or security bug.
+4. Small and contained? FAIL on the strict 100-line-with-context count.
+   The logic itself is one contained correction, not a refactor.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS for the C files. The bounding-box hunk
+   should be dropped.
+
+Not a device-ID, quirk, DT, build, or docs exception. It is a display
+validation bugfix for hardware already enabled in this tree.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message. No
+  Fixes:, Reported-by:, or Cc: stable.
+- [Phase 2] Compared each hunk with the checked-out functions. DCN4
+  still sums `NoOfOPP` per plane at `dml2_core_dcn4_calcs.c` lines
+  8683–8692 and fails `ModeSupport` when `TotalAvailablePipesSupport` is
+  false (line 9695).
+- [Phase 2] Confirmed `TotalNumberOfActiveOPP` is zeroed before the
+  plane loop and not incremented inside it, so the removed ODM clause is
+  not a running OPP total.
+- [Phase 3] `git blame` on that sum: `610cf76e9453b7`. `git merge-base
+  --is-ancestor 610cf76e9453b7 HEAD` succeeded. Same for
+  `2c5f15ee2c7605` and `eb778d928b7b6`.
+- [Phase 3] `git log --grep='mismatch number of OPP'` and
+  `--grep='OPP/DPP'` under `drivers/gpu/drm/amd/display` returned
+  nothing.
+- [Phase 4] Web search found the 18 Aug 2026 amd-gfx submission and the
+  drm-next-7.4 pull. linux-yocto-dev log (page generated 2026-11-14)
+  shows the commit on 2026-08-25 and no revert of it through 2026-10-27.
+  `b4 dig` not run: commit is not in this checkout.
+- [Phase 5] `dml2_core_factory.c`: `dml2_project_dcn42` uses
+  `core_dcn4_mode_support`. `dml21_translation_helper.c` maps
+  `DCN_VERSION_4_2` and `DCN_VERSION_4_2B` to that project.
+- [Phase 6] `git describe HEAD` is v7.3.6. `res_cap_dcn42b` is 4 DPP / 3
+  OPP. `dml2_dcn42b_max_ip_caps` is `pipe_count = 4`, `otg_count = 3`.
+  Header already has `pixel_only_bytes = 4096`.
+- [Phase 6] DCN6 `dcn6_test_initialize_ip_caps` memsets caps to zero.
+  DCN5 is not selected by any `dce_version` in the translation helper.
+- [Phase 8] `dc->caps.max_planes = pool->base.pipe_count` in
+  `dcn42b_resource.c`, so 4 planes are advertised.
+- UNVERIFIED: exact upstream SHA. UNVERIFIED: whether any commit after
+  2026-11-14 reverted the fix. Neither changes the 7.3.6 decision; the
+  bug is present in this checkout and the fix matches it.
 
 **YES**
 
- kernel/trace/trace_events.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../dml21/inc/bounding_boxes/dcn42b_soc_bb.h  | 10 +++----
+ .../src/dml2_core/dml2_core_dcn4_calcs.c      | 30 ++++++++++---------
+ .../dml2_core_dcn5_funcs_initialize.c         |  2 +-
+ .../dml2_core_dcn5_funcs_mode_support.c       | 23 ++++++++++++--
+ .../dml2_core_dcn6_funcs_initialize.c         |  2 ++
+ .../dml2_core_dcn6_funcs_mode_support.c       | 24 +++++++++++++--
+ 6 files changed, 67 insertions(+), 24 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index ba8b96c2a5107..4fe0543957b9b 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -241,6 +241,10 @@ int trace_event_get_offsets(struct trace_event_call *call)
- 	struct list_head *head;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h
+index c21563888beab..46455e59069c4 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h
+@@ -53,7 +53,6 @@ static const struct dml2_soc_qos_parameters dml_dcn42b_variant_a_soc_qos_params
+ 	},
+ 	.qos_params = {
+ 		.dcn32x = {
+-			.loaded_round_trip_latency_fclk_cycles = 106,
+ 			.urgent_latency_us = {
+ 				.base_latency_us = 4,
+ 				.base_latency_pixel_vm_us = 4,
+@@ -61,8 +60,9 @@ static const struct dml2_soc_qos_parameters dml_dcn42b_variant_a_soc_qos_params
+ 				.scaling_factor_fclk_us = 0,
+ 				.scaling_factor_mhz = 0,
+ 			},
+-			.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
++			.loaded_round_trip_latency_fclk_cycles = 106,
+ 			.urgent_out_of_order_return_per_channel_pixel_only_bytes = 4096,
++			.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
+ 			.urgent_out_of_order_return_per_channel_vm_only_bytes = 4096,
+ 		},
+ 	},
+@@ -170,7 +170,6 @@ static const struct dml2_soc_bb dml2_socbb_dcn42b = {
+ 		},
+ 		.qos_params = {
+ 			.dcn32x = {
+-				.loaded_round_trip_latency_fclk_cycles = 106,
+ 				.urgent_latency_us = {
+ 					.base_latency_us = 4,
+ 					.base_latency_pixel_vm_us = 4,
+@@ -178,8 +177,9 @@ static const struct dml2_soc_bb dml2_socbb_dcn42b = {
+ 					.scaling_factor_fclk_us = 0,
+ 					.scaling_factor_mhz = 0,
+ 				},
+-				.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
++				.loaded_round_trip_latency_fclk_cycles = 106,
+ 				.urgent_out_of_order_return_per_channel_pixel_only_bytes = 4096,
++				.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
+ 				.urgent_out_of_order_return_per_channel_vm_only_bytes = 4096,
+ 			},
+ 		},
+@@ -211,8 +211,8 @@ static const struct dml2_soc_bb dml2_socbb_dcn42b = {
+ 	.return_bus_width_bytes = 64,
+ 	.hostvm_min_page_size_kbytes = 4,
+ 	.gpuvm_min_page_size_kbytes = 4,
+-	.gpuvm_max_page_table_levels = 1,
+ 	.hostvm_max_non_cached_page_table_levels = 2,
++	.gpuvm_max_page_table_levels = 1,
+ 	.phy_downspread_percent = 0.38,
+ 	.dcn_downspread_percent = 0.38,
+ 	.dispclk_dppclk_vco_speed_mhz = 3000,
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+index 0ee385e8ba5f5..25aeb2de9bf1e 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+@@ -4117,9 +4117,7 @@ static bool ValidateODMMode(enum dml2_odm_mode ODMMode,
+ 	bool UseDSC,
+ 	unsigned int NumberOfDSCSlices,
+ 	unsigned int TotalNumberOfActiveDPP,
+-	unsigned int TotalNumberOfActiveOPP,
+ 	unsigned int MaxNumDPP,
+-	unsigned int MaxNumOPP,
+ 	double DISPCLKRequired,
+ 	unsigned int NumberOfDPPRequired,
+ 	unsigned int MaxHActiveForDSC,
+@@ -4135,7 +4133,7 @@ static bool ValidateODMMode(enum dml2_odm_mode ODMMode,
  
- 	head = trace_get_fields(call);
+ 	if (DISPCLKRequired > MaxDispclk)
+ 		return false;
+-	if ((TotalNumberOfActiveDPP + NumberOfDPPRequired) > MaxNumDPP || (TotalNumberOfActiveOPP + NumberOfDPPRequired) > MaxNumOPP)
++	if ((TotalNumberOfActiveDPP + NumberOfDPPRequired) > MaxNumDPP)
+ 		return false;
+ 	if (are_odm_segments_symmetrical) {
+ 		if (HActive % (NumberOfDPPRequired * pixels_per_clock_cycle))
+@@ -4181,9 +4179,7 @@ static noinline_for_stack void CalculateODMMode(
+ 	double MaxDispclk,
+ 	bool DSCEnable,
+ 	unsigned int TotalNumberOfActiveDPP,
+-	unsigned int TotalNumberOfActiveOPP,
+ 	unsigned int MaxNumDPP,
+-	unsigned int MaxNumOPP,
+ 	double PixelClock,
+ 	unsigned int NumberOfDSCSlices,
+ 
+@@ -4253,9 +4249,7 @@ static noinline_for_stack void CalculateODMMode(
+ 			UseDSC,
+ 			NumberOfDSCSlices,
+ 			TotalNumberOfActiveDPP,
+-			TotalNumberOfActiveOPP,
+ 			MaxNumDPP,
+-			MaxNumOPP,
+ 			DISPCLKRequired,
+ 			NumberOfDPPRequired,
+ 			MaxHActiveForDSC,
+@@ -8483,7 +8477,6 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ 	CalculateSwathAndDETConfiguration(&mode_lib->scratch, CalculateSwathAndDETConfiguration_params);
+ 
+ 	mode_lib->ms.TotalNumberOfActiveDPP = 0;
+-	mode_lib->ms.TotalNumberOfActiveOPP = 0;
+ 	mode_lib->ms.support.TotalAvailablePipesSupport = true;
+ 
+ 	for (k = 0; k < mode_lib->ms.num_active_planes; ++k) {
+@@ -8519,9 +8512,7 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ 			mode_lib->ms.max_dispclk_freq_mhz,
+ 			false, // DSCEnable
+ 			mode_lib->ms.TotalNumberOfActiveDPP,
+-			mode_lib->ms.TotalNumberOfActiveOPP,
+ 			mode_lib->ip.max_num_dpp,
+-			mode_lib->ip.max_num_opp,
+ 			((double)display_cfg->stream_descriptors[display_cfg->plane_descriptors[k].stream_index].timing.pixel_clock_khz / 1000),
+ 			mode_lib->ms.support.NumberOfDSCSlices[k],
+ 
+@@ -8540,9 +8531,7 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ 			mode_lib->ms.max_dispclk_freq_mhz,
+ 			true, // DSCEnable
+ 			mode_lib->ms.TotalNumberOfActiveDPP,
+-			mode_lib->ms.TotalNumberOfActiveOPP,
+ 			mode_lib->ip.max_num_dpp,
+-			mode_lib->ip.max_num_opp,
+ 			((double)display_cfg->stream_descriptors[display_cfg->plane_descriptors[k].stream_index].timing.pixel_clock_khz / 1000),
+ 			mode_lib->ms.support.NumberOfDSCSlices[k],
+ 
+@@ -8680,12 +8669,25 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ #endif
+ 	}
+ 
++	// TotalNumberOfActiveDPP is the sum of all planes
+ 	mode_lib->ms.TotalNumberOfActiveDPP = 0;
+-	mode_lib->ms.TotalNumberOfActiveOPP = 0;
+ 	for (k = 0; k < mode_lib->ms.num_active_planes; ++k) {
+ 		mode_lib->ms.TotalNumberOfActiveDPP += mode_lib->ms.NoOfDPP[k];
+-		mode_lib->ms.TotalNumberOfActiveOPP += mode_lib->ms.NoOfOPP[k];
+ 	}
 +
-+	if (list_empty(head))
-+		return sizeof(struct trace_entry);
++	// TotalNumberOfActiveOPP is the sum of the per stream max of all planes
++	mode_lib->ms.TotalNumberOfActiveOPP = 0;
++	for (k = 0; k < display_cfg->num_streams; ++k) {
++		unsigned int NoOfOppPerStream = 0;
++		for (m = 0; m < display_cfg->num_planes; ++m) {
++			if (display_cfg->plane_descriptors[m].stream_index == k) {
++				NoOfOppPerStream = NoOfOppPerStream < mode_lib->ms.NoOfOPP[m] ? mode_lib->ms.NoOfOPP[m] : NoOfOppPerStream;
++			}
++		}
 +
- 	/*
- 	 * head->next points to the last field with the largest offset,
- 	 * since it was added last by trace_define_field()
++		mode_lib->ms.TotalNumberOfActiveOPP += NoOfOppPerStream;
++	}
++
+ 	if (mode_lib->ms.TotalNumberOfActiveDPP > (unsigned int)mode_lib->ip.max_num_dpp)
+ 		mode_lib->ms.support.TotalAvailablePipesSupport = false;
+ 	if (mode_lib->ms.TotalNumberOfActiveOPP > (unsigned int)mode_lib->ip.max_num_opp)
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c
+index 31681c7f655e9..5907cc155505a 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c
+@@ -33,7 +33,7 @@ static void patch_ip_caps_with_explicit_ip_params(struct dml2_ip_capabilities *i
+ static void patch_ip_params_with_ip_caps(struct dml2_core_ip_params *ip_params, const struct dml2_ip_capabilities *ip_caps)
+ {
+ 	ip_params->max_num_dpp = ip_caps->pipe_count;
+-	ip_params->max_num_opp = ip_caps->pipe_count;
++	ip_params->max_num_opp = ip_caps->otg_count;
+ 	ip_params->max_num_otg = ip_caps->otg_count;
+ 	ip_params->num_dsc = ip_caps->num_dsc;
+ 	ip_params->max_num_dp2p0_streams = ip_caps->max_num_dp2p0_streams;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c
+index 9d68c9dd0a1de..2e86a134e074e 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c
+@@ -795,22 +795,26 @@ static void dcn5_ms_calculate_num_of_dpp_required(
+ 		const struct dml2_display_cfg *display_cfg,
+ 		struct dml2_core_internal_display_mode_lib *mode_lib)
+ {
+-	unsigned int k;
++	unsigned int k, m;
+ 	const struct dml2_plane_parameters *plane;
+ 
+ 	for (k = 0; k < mode_lib->ms.num_active_planes; ++k) {
+ 		plane = &display_cfg->plane_descriptors[k];
+ 		mode_lib->ms.MPCCombine[k] = false;
+ 		mode_lib->ms.NoOfDPP[k] = 1;
++		mode_lib->ms.NoOfOPP[k] = 1;
+ 		if (mode_lib->ms.ODMMode[k] == dml2_odm_mode_combine_4to1) {
+ 			mode_lib->ms.MPCCombine[k] = false;
+ 			mode_lib->ms.NoOfDPP[k] = 4;
++			mode_lib->ms.NoOfOPP[k] = 4;
+ 		} else if (mode_lib->ms.ODMMode[k] == dml2_odm_mode_combine_3to1) {
+ 			mode_lib->ms.MPCCombine[k] = false;
+ 			mode_lib->ms.NoOfDPP[k] = 3;
++			mode_lib->ms.NoOfOPP[k] = 3;
+ 		} else if (mode_lib->ms.ODMMode[k] == dml2_odm_mode_combine_2to1) {
+ 			mode_lib->ms.MPCCombine[k] = false;
+ 			mode_lib->ms.NoOfDPP[k] = 2;
++			mode_lib->ms.NoOfOPP[k] = 2;
+ 		} else if (plane->overrides.mpcc_combine_factor == 2) {
+ 			mode_lib->ms.MPCCombine[k] = true;
+ 			mode_lib->ms.NoOfDPP[k] = 2;
+@@ -832,12 +836,27 @@ static void dcn5_ms_calculate_num_of_dpp_required(
+ 		DML_LOG_VERBOSE("DML::%s: k=%d, NoOfDPP = %d\n", __func__, k,
+ 				mode_lib->ms.NoOfDPP[k]);
+ 	}
++
++
++	// TotalNumberOfActiveOPP is the sum of the per stream max NoOfOPP of all planes driving that stream
++	mode_lib->ms.TotalNumberOfActiveOPP = 0;
++	for (k = 0; k < display_cfg->num_streams; ++k) {
++		unsigned int NoOfOppPerStream = 0;
++
++		for (m = 0; m < mode_lib->ms.num_active_planes; ++m) {
++			if (display_cfg->plane_descriptors[m].stream_index == k)
++				NoOfOppPerStream = NoOfOppPerStream < mode_lib->ms.NoOfOPP[m] ? mode_lib->ms.NoOfOPP[m] : NoOfOppPerStream;
++		}
++
++		mode_lib->ms.TotalNumberOfActiveOPP += NoOfOppPerStream;
++	}
+ }
+ 
+ static bool dcn5_ms_check_total_available_pipes_support(
+ 		struct dml2_core_internal_display_mode_lib *mode_lib)
+ {
+-	return mode_lib->ms.TotalNumberOfActiveDPP <= (unsigned int) mode_lib->ip.max_num_dpp;
++	return mode_lib->ms.TotalNumberOfActiveDPP <= (unsigned int) mode_lib->ip.max_num_dpp
++			&& mode_lib->ms.TotalNumberOfActiveOPP <= (unsigned int) mode_lib->ip.max_num_opp;
+ }
+ 
+ static void dcn5_ms_calculate_total_num_of_single_dpp_surfaces(
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
+index 23fd6edeb0cf2..5abce647da0a1 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
+@@ -24,6 +24,7 @@ struct dml2_core_ip_params core_dcn6_ip_caps_base = {
+ 	.writeback_interface_buffer_size_kbytes = 90,
+ 	//Number of pipes after DCN Pipe harvesting
+ 	.max_num_dpp = 4,
++	.max_num_opp = 4,
+ 	.max_num_otg = 4,
+ 	.max_num_wb = 1,
+ 	.zero_size_buffer_entries = 512,
+@@ -111,6 +112,7 @@ static void patch_ip_caps_with_explicit_ip_params(struct dml2_ip_capabilities *i
+ static void patch_ip_params_with_ip_caps(struct dml2_core_ip_params *ip_params, const struct dml2_ip_capabilities *ip_caps)
+ {
+ 	ip_params->max_num_dpp = ip_caps->pipe_count;
++	ip_params->max_num_opp = ip_caps->otg_count;
+ 	ip_params->max_num_otg = ip_caps->otg_count;
+ 	ip_params->TDLUT_33cube_count = ip_caps->TDLUT_33cube_count;
+ 	ip_params->num_dsc = ip_caps->num_dsc;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+index d83c7eea462b7..e9e22a3c8702b 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+@@ -988,12 +988,16 @@ static void dcn6_ms_calculate_num_of_dpp_required(
+ 	for (k = 0; k < display_cfg->num_planes; k++) {
+ 		plane = &display_cfg->plane_descriptors[k];
+ 		outputs->NoOfDPP[k] = 1;
++		outputs->NoOfOPP[k] = 1;
+ 		if (inputs->ODMMode[k] == dml2_odm_mode_combine_4to1) {
+ 			outputs->NoOfDPP[k] = 4;
++			outputs->NoOfOPP[k] = 4;
+ 		} else if (inputs->ODMMode[k] == dml2_odm_mode_combine_3to1) {
+ 			outputs->NoOfDPP[k] = 3;
++			outputs->NoOfOPP[k] = 3;
+ 		} else if (inputs->ODMMode[k] == dml2_odm_mode_combine_2to1) {
+ 			outputs->NoOfDPP[k] = 2;
++			outputs->NoOfOPP[k] = 2;
+ 		} else if (plane->overrides.mpcc_combine_factor == 2) {
+ 			outputs->MPCCombine[k] = true;
+ 			outputs->NoOfDPP[k] = 2;
+@@ -1027,12 +1031,28 @@ static bool dcn6_ms_check_total_available_pipes_support(
+ 	struct dml2_core_internal_mode_support *inputs = states;
+ 	struct dml2_core_internal_mode_support *outputs = states;
+ 	unsigned int totalNumOfActiveDPP = 0;
+-	unsigned int k;
++	unsigned int k, m;
+ 
+ 	DML_LOG_FUNC_ENTER();
+ 	for (k = 0; k < display_cfg->num_planes; k++)
+ 		totalNumOfActiveDPP += inputs->NoOfDPP[k];
+-	outputs->support.TotalAvailablePipesSupport = totalNumOfActiveDPP <= (unsigned int)ip->max_num_dpp;
++
++
++	// TotalNumberOfActiveOPP is the sum of the per stream max NoOfOPP of all planes driving that stream
++	outputs->TotalNumberOfActiveOPP = 0;
++	for (k = 0; k < display_cfg->num_streams; k++) {
++		unsigned int NoOfOppPerStream = 0;
++
++		for (m = 0; m < display_cfg->num_planes; m++) {
++			if (display_cfg->plane_descriptors[m].stream_index == k)
++				NoOfOppPerStream = NoOfOppPerStream < inputs->NoOfOPP[m] ? inputs->NoOfOPP[m] : NoOfOppPerStream;
++		}
++
++		outputs->TotalNumberOfActiveOPP += NoOfOppPerStream;
++	}
++
++	outputs->support.TotalAvailablePipesSupport = totalNumOfActiveDPP <= (unsigned int)ip->max_num_dpp
++			&& outputs->TotalNumberOfActiveOPP <= (unsigned int)ip->max_num_opp;
+ 
+ 	DML_LOG_DEBUG_BOOL(outputs->support.TotalAvailablePipesSupport);
+ 	DML_LOG_FUNC_EXIT();
 -- 
 2.53.0
 
