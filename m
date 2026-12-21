@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873784;
-	b=ezbQSdmnWBSrKsmrX29V44k7xViKcO32E7/6iaq7X3sazDLxqf22GSM7hcfBo2YhAnhF
-	 rQuZhgliK0I/XkfsrLZCE2UqR1G8gL4WmgenzREk2rRKMC5t3dLujHVJknrR4d+kcucOZ
-	 NSSkzA0SzV3P3aZyVDQDs3yiNnm3Cswy1vZ/noOeJA7xTxyumVfbiBuLEZ6X5AVTmH+rJ
-	 99x6YizHEfN9x9Ww/NxKu0/6f9ggdNN9/Wm1z3d/S5Vy3B+rj2GKN+1ukQV3vnOnPDtus
-	 lYsYmiv2phy/BbHK4RP6xXiK37osUWXz6cPpBa9U2mZigw29iAyf7DgJaYoo56r+28g==
+	t=1797873788;
+	b=L9eUQnVDz22+B30E2BHDBvbszBCTSBNlGSvtkiLL2iqXUWSlslAFkmk5UtBwkn5kFTEb
+	 dYlQlKnoTL7ESECyDxIGUf++MxRuJHO2SzGJ4GePuTugyOSfI0TRUIkW7ZIHybJ1P7CBv
+	 LiVq7W6o3CrauNN8Big6Frmz7Y+aTZGMgGtyspM0vkdGqWCqbXFrkIVTcDXjwEx05Re+e
+	 1AFlMfpwKMwnFnK8DH4XzucxOBRzBx1wSX32LURy7lY4KnvDeSdTyNu1bmE4B2y/NsUAk
+	 dejpwmUdKBALWGlq0KeAVRbigHvTlFbm/DZhpvSDfwgetpX0ylSveqYgNqSdUAz8ObA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ss4hji17TLlUWSN6JDNmhETaoWo15+ooG5PuuN28Jq0=;
-	b=A0CI0tfJkGr+Sm6S95whXiM1Z/EF4yP+goRg4oVdqfsXMUfK/nVAWEP+FAPStFQbXvOV
-	 DHIrpyagWabsX4/T0sHt9P+/g9QUzje/FvULqNtjjmxXgvBKfUqSjA8HyCWSQRDqUMx/3
-	 2rtJaJ6DLVq2zGNVyT4tbMcwg9jTojzfyIyX1Fi7ZFWxqgQAfyzQ6CgiMXFrDng8qct24
-	 1z8PShzU3Ckpl0h4aLuKOkePFYrU+NjToBAY/tDF94PojXM3k6rCARcoQ8c2b8bPPzVCG
-	 sdo0+ekN3Xn0Vah+rIppzmZvpjr+0unzwMJjJj4OR/HuVURyD321g2QLJP3xBvPgjhQ==
+	bh=ydxdRP4X9VlS/DIAG9cNgf0y5E2dTexug9ZiqB7iMvc=;
+	b=ZgPPK3zFK6c7di00zc0U4bS4abdSEGK7kK3u6knTtgmdpk+7p1fICx0UemxjADoGYOGg
+	 s5uT76I88lgfzDkvm6YPANTh7Ty0DZEQs5fVs5BX/Db/7VR3x30TK3XEghcLQxWTQfNoN
+	 AXSbc6oFHC1v8Sn+pLWsK9G+978YZqotcCN5E47dJfQ+lu6xqnm4nhncgj7+48Eaha/Yn
+	 QtVaIqv8dCUo4sasFhudAWrWzhTmo5/JIjLAlnzoGvbBr03+N1Ldqz/jgIMf/FVdKP8jw
+	 fwcMKKMvOvSU5zUp+HhqtDHP6zcxhMdfMoPhW/vxT36/V8Hcxh9hgvOOdQ2djxLEZnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYwIvX45;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3qVZse;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006226081B9B;
-	Mon, 21 Dec 2026 17:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C106081BBD;
+	Mon, 21 Dec 2026 17:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYwIvX45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0EB1F000DA;
-	Mon, 21 Dec 2026 17:23:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3qVZse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063A51F00AE8;
+	Mon, 21 Dec 2026 17:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873783;
-	bh=ss4hji17TLlUWSN6JDNmhETaoWo15+ooG5PuuN28Jq0=;
+	s=k20260515; t=1797873787;
+	bh=ydxdRP4X9VlS/DIAG9cNgf0y5E2dTexug9ZiqB7iMvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fYwIvX45NrgoMbjmYBBORbZaCuZvm1V9rXdtcpzd1q1KTkPtmu4LQiAoUkuVjodsq
-	 I9JUv/CE8aMsbHut5wURvT0voiDT6FzPHZKAIViymdxcY6JxAahhuguC1pB5zZIQKt
-	 w+uGblXVstOgeAO3SEa0CEeN8Wfld2yrVw/fttIlYBJaBidvmQiGDD5dWnY8gJ2+PZ
-	 o6B7mA1pBoh+wF34AbogBA9LmnxoyU0IVCaeke2k8YIaMyXTJERf8X1dllPmipZ6SF
-	 81K4b7HDsQQlNJNZUq+dtMVVFD53Qlhygf5L9yfKuaigUu94n8nfomp5+Xa0EQl4gi
-	 jEE52KQyuNM8w==
+	b=ZL3qVZseSxpOqSmAXPnXJxO3xjGNm9crY5KtfREfepqNPOv1v7gQG6VLRiUcNuW0S
+	 k3svO/rGytXQCNWs4fwpKZk0A84UGq/ZBdpwhYCZM0DYi/gzQxmpGBOkPkSuBEkFGb
+	 Wetgjr1A/aApxVepxHbNZOpS/z2WL53zgndIpkuo6mTt8yGkpFemIlt2DUQyKot8j2
+	 HqUAQyL+QbG2mfaWGeBl6mTUDlwiCX9B/vOYAm2sZW3rrDEV4k8DQi2oDtdp7R+Nz7
+	 5mwDqJZBwYWl/VcWZ93j+crpwC+w9739JkUSfrUNY3rzPngOztsDDqPchKGEK4LnFi
+	 MOxH810cntQXg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kishon@kernel.org,
-	linux-phy@lists.infradead.org,
+	hawk@kernel.org,
+	ilias.apalodimas@linaro.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	corbet@lwn.net,
+	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] phy: starfive: jh7110-dphy: fail init when the PLL does not lock
-Date: Mon, 21 Dec 2026 11:53:55 -0500
-Message-ID: <20261221171316.1184659-320-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: networking: page_pool: Use page_pool_put_netmem_bulk() in the kernel-doc directive
+Date: Mon, 21 Dec 2026 11:53:57 -0500
+Message-ID: <20261221171316.1184659-322-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,332 +77,282 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 516764ad1b553bb54555a3c38a3a90ae12085991 ]
+[ Upstream commit bcf03907c5ec714f7b4fa0662b01be81f2919a17 ]
 
-stf_dphy_hw_reset() polls the DPHY PLL unlock bit when bringing the PHY
-out of reset, but only logs a timeout. stf_dphy_init() then continues
-and returns success even though the PHY lock condition was not observed.
+page_pool.rst asks net/core/page_pool.c for page_pool_put_page_bulk().
+Commit 024bfd2e9d80 ("page_pool: make page_pool_put_page_bulk() handle
+array of netmems") renamed the function to page_pool_put_netmem_bulk().
+Since then the directive finds nothing and the bulk release helper is
+missing from the rendered page.
 
-Return the poll error from the reset helper and propagate it from the PHY
-init path. Also make the timeout message describe the failed lock
-condition.
+Use the current name.
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260624143911.58472-1-pengpeng@iscas.ac.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `516764ad1b55` to the checked-out **v7.3.6** tree
-(`1a0388846138`). With the PLL unlock bit held high in a mocked-register
-test, the local driver returned success, enabled the escape clock, and
-deasserted the system reset. The patched driver returned `-ETIMEDOUT`
-before either operation. The patch applies cleanly and the driver
-compiles for RISC-V. The remaining uncertainty is how physical hardware
-behaves on a retry after timeout.
+Backport `bcf03907c5ec` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). I rendered its Page Pool API page before and after the
+one-line change. The current page omits the bulk-release helper. The
+corrected page includes its signature, both parameters, and the warning
+that the function overwrites the caller’s input array. The patch applies
+cleanly.
 
-## Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** The subsystem is `phy: starfive: jh7110-dphy`. The
-  action is “fail init” when the driver cannot confirm PLL lock.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Pengpeng Hou
-  <pengpeng@iscas.ac.cn>`, `Link:` to the original submission, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no reporter,
-  tester, reviewer, acknowledgement, `Fixes`, or stable trailers.
-  [Original submission](https://patch.msgid.link/20260624143911.58472-1-
-  pengpeng@iscas.ac.cn)
-- **1.3 Record:** The author identifies a discarded poll result. After a
-  timeout, initialization can still return zero if the later clock and
-  reset operations succeed. The message gives no affected version, board
-  report, crash trace, or reproducer.
-- **1.4 Record:** This is an explicit error-propagation fix. The
-  corrected diagnostic is secondary to changing the initialization
-  result.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `docs: networking: page_pool`, action verb `Use`. The
+patch updates a kernel-doc directive to use the helper’s current name. |
+| 1.2 Tags | In commit order: `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`, `Acked-by: Randy Dunlap
+<rdunlap@infradead.org>`, `Link:
+https://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com`,
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc`
+trailer. |
+| 1.3 Body | The author identifies `024bfd2e9d80` as the rename that
+left the directive pointing at `page_pool_put_page_bulk()`. The reported
+symptom is a missing entry in the rendered page. The message gives no
+affected version or crash report. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+changes only the identifier used to extract the entry. |
 
-## Phase 2 — Diff analysis
+### Phase 2 · Diff
 
-- **2.1 Record:** One file changes, with 12 insertions and 4 deletions
-  across three private functions. [StarFive D-PHY TX
-  driver](/home/sasha/linux-cve/drivers/phy/starfive/phy-jh7110-dphy-
-  tx.c:212)
-- **2.2 Record:** `stf_dphy_hw_reset()` gains an integer return value.
-  When releasing reset, it returns the existing poll result and logs a
-  lock failure on timeout. When asserting reset, it returns zero without
-  polling. `stf_dphy_init()` now stops on error before two further
-  register writes, escape-clock enable, and system-reset deassertion.
-  `stf_dphy_exit()` checks the helper result, although its argument of
-  zero always takes the successful branch.
-- **2.3 Record:** The bug is false success after a hardware-readiness
-  check fails. The poll waits for `STF_DPHY_RGS_CDTX_PLL_UNLOCK` to
-  clear, with a 200 µs delay and a 5,000 µs timeout budget. The polling
-  API returns `-ETIMEDOUT` on expiry. [Driver
-  constants](/home/sasha/linux-cve/drivers/phy/starfive/phy-jh7110-dphy-
-  tx.c:81) · [Atomic polling implementation](/home/sasha/linux-
-  cve/include/linux/iopoll.h:85)
-- **2.4 Record:** The fix preserves successful initialization and avoids
-  acquiring the escape clock on the new error path. One hardware write
-  precedes the timeout: the driver sets `RESETB` to one and leaves it
-  there. The exit-side check is redundant but harmless with the present
-  helper.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, `+1/−1`. The only changed line is
+the identifier in [page_pool.rst](/home/sasha/linux-
+cve/Documentation/networking/page_pool.rst:86). No function is modified.
+|
+| 2.2 Before and after | With `net/core/page_pool.c` as input, the old
+identifier produces zero bytes of kernel-doc output.
+`page_pool_put_netmem_bulk` produces the documented function and its
+parameters. |
+| 2.3 Mechanism | A stale symbol name causes the documentation extractor
+to silently omit an entry. The extractor exits successfully in both
+cases. |
+| 2.4 Quality | The replacement matches both the kernel-doc comment and
+the function definition. The one-line change restores the entry in HTML
+and has no runtime regression surface. [Helper documentation and
+definition](/home/sasha/linux-cve/net/core/page_pool.c:969) |
 
-## Phase 3 — Git history
+### Phase 3 · Git history
 
-- **3.1 Record:** Blame attributes the helper, ignored timeout, and both
-  callers to `d3ab795533084` (“phy: starfive: Add mipi dphy tx
-  support”). The first release containing it was v6.11. Ancestry checks
-  place it in v6.11-rc1 and local `HEAD`, and outside v6.10.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the
-  introducing commit and the local file history independently
-  establishes the origin.
-- **3.3 Record:** The two subsequent local changes were `8d2a3539517db`,
-  in bitrate configuration, and `f40b0241f3a38`, in probe-time runtime-
-  PM cleanup. Neither changed the PLL timeout path.
-- **3.4 Record:** Pengpeng Hou has contributed other PHY fixes,
-  including GS101 lock-error propagation. The local maintainer entries
-  name Keith Zhao for this driver and Vinod Koul for the generic PHY
-  framework. [Driver maintainer](/home/sasha/linux-
-  cve/MAINTAINERS:26103) · [PHY framework maintainer](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **3.5 Record:** No prerequisite was identified. The helper, poll, and
-  error-returning PHY callbacks already exist locally. The local driver
-  file matches the candidate’s parent blob byte for byte.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `82e896d992fa` introduced the directive
+in 2023, when the old name was correct. `024bfd2e9d80` renamed the
+helper and its kernel-doc comment in December 2024, leaving the RST
+reference stale. The mismatch first shipped in **v6.14**, as confirmed
+by ancestry against `v6.13`, `v6.14-rc1`, and `v6.14`. |
+| 3.2 Introducing commit | The commit body names `024bfd2e9d80`, and the
+original email carries it as a `Fixes` trailer. Its diff confirms the
+rename. It is an ancestor of local `HEAD`. The three subsequent changes
+to this RST file before `HEAD` left the obsolete name in place. |
+| 3.3 File history | Blame attributes today’s line to `ac0056e4f14b`
+because that commit removed the adjacent `page_pool_get_stats`
+identifier. It retained the stale bulk-helper name. The candidate is
+standalone. |
+| 3.4 Author | Karl Mehltretter also authored networking documentation
+corrections for MCTP and a separate page-pool kernel-doc correction,
+`47dbcfdf942a`. The local `MAINTAINERS` file lists Jesper Dangaard
+Brouer and Ilias Apalodimas as page-pool maintainers. |
+| 3.5 Prerequisites | The renamed, documented helper exists locally. The
+directive selects it by name and extracts its local signature, so no
+implementation or signature change needs backporting. |
 
-## Phase 4 — Mailing list
+### Phase 4 · Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID and found
-  only v1. Sashiko’s automated review asked whether a retry needs a
-  fresh reset edge. The code confirms that the timeout path leaves reset
-  released. The thread contains no hardware evidence that a retry fails.
-  Vinod Koul acknowledged application upstream. There was no NAK or
-  stable nomination in the retrieved thread. [Review concern](https://lo
-  re.kernel.org/all/20260624144835.23B2F1F000E9@smtp.kernel.org/) ·
-  [Maintainer reply](https://lore.kernel.org/all/178929701777.215437.153
-  62163764964323086.b4-ty@kernel.org/)
-- **4.2 Record:** `b4 dig -w` listed Pengpeng Hou, Keith Zhao, Vinod
-  Koul, Neil Armstrong, `linux-phy`, and `linux-kernel`. The driver and
-  framework maintainers were included. The thread contains no
-  independent test result.
-- **4.3 Record:** The commit link identifies the patch submission. A
-  search for the helper and timeout found the candidate discussion and
-  original driver development, with no separate field report or
-  affected-user count.
-- **4.4 Record:** The submission was a single patch, identified as
-  `[1/1]` in the maintainer reply. The revision and author searches
-  found no companion patch.
-- **4.5 Record:** No stable-specific rationale was verified. The stable
-  archive searches returned HTTP 404 or 503, so the broader stable-list
-  history is inconclusive.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, a standalone `[PATCH net-next]` dated September 5,
+2026. The three-message thread contains the submission, Randy Dunlap’s
+acknowledgment, and a patchwork notification. It contains no objection,
+requested revision, or stable nomination. The posted patch also carried
+`Fixes: 024bfd2e9d80` and `Assisted-by: LLM`. [Original submission](http
+s://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com) |
+| 4.2 Recipients | Both page-pool maintainers, networking maintainers
+including Jakub Kicinski, documentation maintainer Jonathan Corbet, and
+the `netdev` and `linux-doc` lists received the patch. Randy Dunlap, a
+listed documentation reviewer, explicitly acknowledged it. [Reviewer rep
+ly](https://lore.kernel.org/netdev/a9eb3030-3f51-45ef-a675-
+94c1b2389555@infradead.org/) |
+| 4.3 Bug report | The commit link leads to the author’s report of the
+omission. A search for the symptom returned the same thread. A separate
+affected-user count is unverified. |
+| 4.4 Related patches | The author’s later `page_pool_alloc_va()`
+documentation correction concerns a different identifier. The submission
+and revision history show no companion patch required here. |
+| 4.5 Stable discussion | Stable-archive searches for the helper in the
+subject and for the reported symptom returned no matches. A positive-
+control lookup confirmed the stable archive answered queries. |
 
-## Phase 5 — Code semantics and reachability
+### Phase 5 · Code semantics
 
-- **5.1 Record:** The affected functions are `stf_dphy_hw_reset()`,
-  `stf_dphy_init()`, and `stf_dphy_exit()`.
-- **5.2 Record:** Init and exit are the helper’s only callers. They are
-  registered as `phy_ops` callbacks. The PHY core calls init with
-  `init_count == 0` and exit with `init_count == 1`, under the PHY
-  mutex. [Driver callbacks](/home/sasha/linux-
-  cve/drivers/phy/starfive/phy-jh7110-dphy-tx.c:381) · [PHY
-  core](/home/sasha/linux-cve/drivers/phy/phy-core.c:225)
-- **5.3 Record:** The helper writes the reset register and conditionally
-  polls status. Init then programs registers, enables `txesc_clk`, and
-  deasserts `sys_rst`. Exit asserts `sys_rst`, disables the clock, and
-  asserts hardware reset. [Init and exit](/home/sasha/linux-
-  cve/drivers/phy/starfive/phy-jh7110-dphy-tx.c:311)
-- **5.4 Record:** The verified chain is consumer `phy_init()` → provider
-  `.init` → reset helper → PLL poll. The practical effect is in the
-  core: a provider timeout now skips `++phy->init_count` and returns the
-  error to the consumer. I found no TX-compatible node in the checked-in
-  RISC-V board descriptions, so a board-specific userspace trigger
-  remains unverified. The generic Cadence DSI driver also ignores its
-  own `phy_init()` result. Its use with this particular provider was not
-  established. [PHY core error path](/home/sasha/linux-
-  cve/drivers/phy/phy-core.c:241) · [Cadence DSI call
-  site](/home/sasha/linux-cve/drivers/gpu/drm/bridge/cadence/cdns-dsi-
-  core.c:649)
-- **5.5 Record:** A search of `drivers/phy/starfive/` found no sibling
-  polling the same unlock bit. Local commit `176faa35b76a9` separately
-  propagates a lock failure in the Samsung GS101 PHY driver.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is added or modified.
+`page_pool_put_netmem_bulk()` is the documentation target. |
+| 5.2 Callers | The relevant consumer is Sphinx’s `kernel-doc`
+directive. A runtime caller, `xdp_flush_frame_bulk()`, already uses the
+current name. [XDP call site](/home/sasha/linux-
+cve/include/net/xdp.h:461) |
+| 5.3 Callees | The directive passes the requested identifier into
+`KernelFiles.msg()` after parsing the C file. The helper itself writes
+into `data[]`, confirming the practical value of restoring its caller
+warning. [Sphinx directive](/home/sasha/linux-
+cve/Documentation/sphinx/kerneldoc.py:154) · [Helper
+implementation](/home/sasha/linux-cve/net/core/page_pool.c:983) |
+| 5.4 Reachability | Building the Page Pool API page processes the stale
+directive and reproduces the omission. No syscall, device, privilege, or
+timing condition is needed. |
+| 5.5 Similar patterns | The obsolete name appears once under
+`Documentation/networking`. The neighboring `page_pool_create` directive
+selects from the same C file and produced one HTML entry in both builds.
+|
 
-## Phase 6 — Local applicability
+### Phase 6 · Local applicability
 
-- **6.1 Record:** Both `git describe HEAD` and the Makefile identify
-  v7.3.6. The faulty void helper and unchecked init call are present.
-  [Local helper](/home/sasha/linux-cve/drivers/phy/starfive/phy-
-  jh7110-dphy-tx.c:212)
-- **6.2 Record:** `HEAD`, the working file, and the candidate parent all
-  have blob `181491a938079`. `git apply --check` passed. The patched
-  file in the isolated build matched the upstream result,
-  `e9ffd0f811d2b`. No adjustment is needed.
-- **6.3 Record:** The local history and current function bodies show no
-  equivalent fix. The earlier runtime-PM fix affects probe cleanup.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`. This checkout
+has the old identifier at RST line 86 and the renamed helper at C line
+983. |
+| 6.2 Backport difficulty | Clean application. The local RST file and
+the upstream patch’s preimage have identical Git blob IDs. `git apply
+--check` passed without adjustment. |
+| 6.3 Equivalent fix | The local file history and the before-build both
+confirm that the entry is still missing. |
 
-## Phase 7 — Subsystem context
+### Phase 7 · Subsystem context
 
-- **7.1 Record:** **PERIPHERAL.** This is the StarFive JH7110 MIPI D-PHY
-  transmitter used for DSI data. The change is confined to its provider
-  driver. [Device binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/phy/starfive,jh7110-dphy-
-  tx.yaml:13)
-- **7.2 Record:** The StarFive PHY directory has 13 commits in local
-  path history and the TX file has three. The broader PHY subsystem has
-  recent activity, while these particular functions still trace to the
-  driver’s introduction.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem: networking page-pool API
+documentation, maintained under `PAGE POOL`. The affected artifact is
+the developer reference. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:20661) |
+| 7.2 Activity | Path-limited history shows ongoing networking
+documentation changes. Recent edits to this page covered statistics,
+NAPI consumer requirements, and a removed flag. |
 
-## Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-- **8.1 Record:** The affected population is systems using the
-  `starfive,jh7110-dphy-tx` provider with
-  `CONFIG_PHY_STARFIVE_JH7110_DPHY_TX` enabled.
-  [Kconfig](/home/sasha/linux-cve/drivers/phy/starfive/Kconfig:18) ·
-  [Driver match table](/home/sasha/linux-cve/drivers/phy/starfive/phy-
-  jh7110-dphy-tx.c:443)
-- **8.2 Record:** The trigger is an initialization attempt during which
-  the unlock bit stays set through the poll deadline. Its frequency on
-  physical hardware and reachability by an unprivileged user remain
-  unverified.
-- **8.3 Record:** **MEDIUM.** The verified failure is that the driver
-  and PHY core can record successful hardware initialization after the
-  readiness check failed. No crash, data loss, or observed display
-  outage was established.
-- **8.4 Record:** **Moderate benefit, low regression risk.** Consumers
-  can receive the real error, and the core keeps the PHY eligible for
-  another init attempt. Immediate and delayed lock both passed the
-  mocked test. Physical recovery after a timeout remains the material
-  uncertainty.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers of the v7.3.6 Page Pool API reference,
+including driver developers consulting the bulk-release contract. |
+| 8.2 Trigger | Rendering this page deterministically omits the entry.
+The build succeeds, so checking only its exit status misses the defect.
+|
+| 8.3 Severity | **LOW.** Readers lose the signature, parameter
+descriptions, and input-array warning. The verified failure is confined
+to documentation. |
+| 8.4 Trade-off | Modest, demonstrated benefit at very low risk. One RST
+substitution restores the existing API contract with no change to
+compiled code. |
 
-## Phase 9 — Synthesis
+### Phase 9 · Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the demonstrated
-  false success, incorrect core initialization count, exact local
-  applicability, bounded scope, and passing build and control-flow
-  tests. Evidence limiting confidence is the missing board-level test,
-  the unresolved reset-edge question, and the absence of a verified end-
-  to-end display symptom.
-- **9.2 Record:** The six requested checks are below.
+**9.1 Record:** The reproduced omission, restored caller warning, exact
+preimage match, and documentation reviewer’s acknowledgment favor
+backporting. The limited severity weighs against prioritizing it. The
+number of affected readers is unknown and does not drive the decision.
 
-| Stable criterion | Result | Evidence |
+**9.2 Record:** The six requested stable criteria give the following
+results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | RISC-V object build and
-before/after mocked tests of immediate lock, delayed lock, timeout, and
-normal exit. Hardware retry remains untested. |
-| Fixes a real bug | PASS | Holding the unlock bit high produced `0`
-locally and `-ETIMEDOUT` with the patch. |
-| Important issue | PASS | A failed hardware-readiness check was
-recorded as successful PHY initialization. Severity is medium. |
-| Small and contained | PASS | One driver, three private functions, 12
-insertions and 4 deletions. |
-| No new features or APIs | PASS | The existing PHY callback returns the
-existing poll error. |
-| Applies to this tree | PASS | Exact parent blob, clean apply check,
-and successful target-architecture compilation. |
+| Obviously correct and tested | PASS | Before-and-after extraction and
+HTML rendering verified the change. |
+| Fixes a real user-visible bug | PASS | The existing helper’s entire
+API entry is missing from the local page. |
+| Important crash, security, corruption, or deadlock issue | FAIL |
+Severity is low and confined to documentation. |
+| Small and contained | PASS | One identifier replaced in one RST file.
+|
+| No new feature or API | PASS | The helper and its documented contract
+already exist locally. |
+| Applies to the local tree | PASS | Identical preimage and successful
+apply check. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The verified error at the PHY API boundary justifies
-  backporting to v7.3.6. That judgment requires neither an assumed
-  display outage nor an assumption about hardware retry behavior.
+**9.3 Record:** The requested documentation-fix exception applies.
+Restoring a missing API entry provides a concrete benefit to readers.
 
-## Verification
+**9.4 Record:** Backport the one-line change as written to v7.3.6.
+
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located `516764ad1b55` by path-limited subject search and read the
-complete commit object. Its subject, body, and trailers match the
-supplied candidate. |
-| 2 | Inspected `git show`, `--numstat`, driver constants, and
-`iopoll.h`. Confirmed the three functions, line counts, poll polarity,
-timeout errno, and order of register, clock, and reset operations. `git
-diff --check` passed. |
-| 3 | Ran range-limited blame, inspected the introducing and intervening
-commits, checked ancestry at the release boundary and `HEAD`, and
-searched path-limited file, function, and author history. Checked
-maintainer roles against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the three-message
-thread and searched the archive for related submissions and bug reports.
-Direct web and Atom fetches failed, but `b4` recovered the original
-discussion. Stable-specific searches remained inconclusive. |
-| 5 | Semcode was unavailable. Source searches and function-body
-inspection verified helper callers, callback registration, core
-accounting, provider matching, and the sibling comparison. Searches of
-RISC-V DT sources found no matching TX node. |
-| 6 | Checked `HEAD`, Makefile version, file history, blob identities,
-and clean patch application. Built the patched driver as a 64-bit RISC-V
-object with `CONFIG_ARCH_STARFIVE=y` and
-`CONFIG_PHY_STARFIVE_JH7110_DPHY_TX=y`. Initial build staging hit
-temporary-filesystem and missing-input errors. The completed isolated
-build passed, and the reviewed working file was unchanged. |
-| 7 | Read the driver binding, Kconfig, match table, and path-limited
-histories for the file, StarFive directory, and wider PHY subsystem. |
-| 8 | Compiled the original and patched function bodies with the local
-atomic polling macros and mocked MMIO, clocks, and reset controls. On
-timeout, the original made three register writes and enabled the clock.
-The patch made one write, skipped clock enable and system-reset
-deassertion, and returned `-110`. Both left `RESETB` high at init
-return. Successful init and normal exit checks passed. |
-| 9 | Compared those results with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). Physical retry behavior, field incidence, and an end-to-
-end userspace symptom remain unverified and were excluded from the
-decision. |
+| 1 | Checked repository root, `HEAD`, `git describe`, and the Makefile
+version. Located the upstream commit by path-limited subject search and
+read its complete message and trailers. The matching project directory
+had no `memory/` index. |
+| 2 | Inspected `git show`, `--numstat`, the C comment and definition,
+and the directive implementation. Ran `scripts/kernel-doc` for both
+names: zero bytes for the old name, 761 bytes for the new one. |
+| 3 | Ran line-limited blame on the RST and C files, inspected the
+introducing and intervening diffs, tested release and `HEAD` ancestry,
+and searched path-limited file, author, and helper history. These checks
+distinguish the 2024 rename from the later edit that owns the RST line
+in blame. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three messages. Direct archive HTML requests returned HTTP 403, so I
+used the archive’s mbox interface for the author, symptom, and stable-
+list searches. The original-thread search and stable positive control
+succeeded. |
+| 5 | Inspected the Sphinx parser, XDP caller, helper body, networking
+index, and neighboring directives. Searched networking documentation for
+the old name. The neighboring `page_pool_create` entry served as a
+rendering control. |
+| 6 | Compared the local and upstream-parent RST blobs, checked local
+file history, and ran `git apply --check`. The tracked RST and C files
+were clean after verification. |
+| 7 | Read the `PAGE POOL`, `DOCUMENTATION`, and `NETWORKING [GENERAL]`
+maintainer entries and inspected the latest 20 path-limited networking
+documentation commits. |
+| 8 | Built the single page twice with Sphinx and the checkout’s kernel-
+doc extension. Both builds succeeded and emitted the same two unrelated
+`page_pool_params` warnings. The helper’s HTML anchor count went from
+zero to one, and its parameter descriptions and overwrite warning
+appeared. [Before build](/tmp/page-pool-doc-
+review.XMi3h5/before/html/page_pool.html) · [After build](/tmp/page-
+pool-doc-review.XMi3h5/after/html/page_pool.html) |
+| 9 | Compared the observed rendering failure, diff scope, test results,
+and applicability against the local stable rules and the requested
+documentation exception. The test covered the affected page only. |
 
 **YES**
 
- drivers/phy/starfive/phy-jh7110-dphy-tx.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ Documentation/networking/page_pool.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/phy/starfive/phy-jh7110-dphy-tx.c b/drivers/phy/starfive/phy-jh7110-dphy-tx.c
-index 181491a938079..e9ffd0f811d2b 100644
---- a/drivers/phy/starfive/phy-jh7110-dphy-tx.c
-+++ b/drivers/phy/starfive/phy-jh7110-dphy-tx.c
-@@ -209,7 +209,7 @@ static u32 stf_dphy_get_config_index(u32 bitrate)
- 	return 0;
- }
+diff --git a/Documentation/networking/page_pool.rst b/Documentation/networking/page_pool.rst
+index 817f8b78d2460..d0be2b800a060 100644
+--- a/Documentation/networking/page_pool.rst
++++ b/Documentation/networking/page_pool.rst
+@@ -83,7 +83,7 @@ that NAPI context, the page pool may safely access consumer-side resources
+ 		 page_pool_get_dma_addr page_pool_get_dma_dir
  
--static void stf_dphy_hw_reset(struct stf_dphy *dphy, int assert)
-+static int stf_dphy_hw_reset(struct stf_dphy *dphy, int assert)
- {
- 	int rc;
- 	u32 status = 0;
-@@ -224,8 +224,12 @@ static void stf_dphy_hw_reset(struct stf_dphy *dphy, int assert)
- 					       !(FIELD_GET(STF_DPHY_RGS_CDTX_PLL_UNLOCK, status)),
- 					       STF_DPHY_HW_DELAY_US, STF_DPHY_HW_TIMEOUT_US);
- 		if (rc)
--			dev_err(dphy->dev, "MIPI dphy-tx # PLL Locked\n");
-+			dev_err(dphy->dev, "MIPI dphy-tx PLL failed to lock\n");
-+
-+		return rc;
- 	}
-+
-+	return 0;
- }
+ .. kernel-doc:: net/core/page_pool.c
+-   :identifiers: page_pool_put_page_bulk
++   :identifiers: page_pool_put_netmem_bulk
  
- static int stf_dphy_configure(struct phy *phy, union phy_configure_opts *opts)
-@@ -313,7 +317,9 @@ static int stf_dphy_init(struct phy *phy)
- 	struct stf_dphy *dphy = phy_get_drvdata(phy);
- 	int ret;
- 
--	stf_dphy_hw_reset(dphy, 1);
-+	ret = stf_dphy_hw_reset(dphy, 1);
-+	if (ret)
-+		return ret;
- 
- 	writel(FIELD_PREP(STF_DPHY_SCFG_PPI_C_READY_SEL, 0) |
- 	       FIELD_PREP(STF_DPHY_SCFG_DSI_TXREADY_ESC_SEL, 0),
-@@ -350,7 +356,9 @@ static int stf_dphy_exit(struct phy *phy)
- 
- 	clk_disable_unprepare(dphy->txesc_clk);
- 
--	stf_dphy_hw_reset(dphy, 0);
-+	ret = stf_dphy_hw_reset(dphy, 0);
-+	if (ret)
-+		return ret;
- 
- 	return 0;
- }
+ DMA sync
+ --------
 -- 
 2.53.0
 
