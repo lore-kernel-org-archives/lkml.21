@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873721;
-	b=2RgR3J/POi8rf6UwBx9mk2dgtQqpAk9vuk0PBFYQ7VSOisltLO69klCRJ4fv+OSfHvJF
-	 JdKegpTJn2WuqnMjJNalIeufQqWsp8DuxMxo7wiv70vJFjjt9psuBNWeMlSdoPPz/zx+z
-	 qWsO5eLhPiLL6AoXjo0tz0IUKWPwCwheu9o9/eCfV6AwIpcKkaQ7P4Afwjb3Eh5CVdQEx
-	 NSbayxCkQhAJIH/VIrE9UDTyLWhxyUTu8g8wtc5XPbfmI3VWXHzzEHuO0MnmC+ipNht1f
-	 AqT358MbNgMo/yOMkchENj+X6UBc7LkZTO5jXbDYWF415mZuk8Qaco7VaENQyV5hzKQ==
+	t=1797873713;
+	b=EjafmlcdtAZVklweDR3ao75upLBl4WJvGIqqOeQdyD6zGJ1OyEtb3fI2IKQuzm+8IEh4
+	 idlsNCW16ocfhQA2gqOTYqbuyr3OglAgjxNuix+JqvHd9batwrBpC1uGnE42tQiYh8Nyx
+	 lTqPFYBFMVo/lCm4USUmBnYjR559RA+poABeIj8Uyb3JMU4FTQVp/hO+WlhAo7AoZtYiQ
+	 IvUEaWznSCpLF7C6COIafUMNuPayU8TXre/Jq3vHfRcxm5MxI4wKHlSqPlw4kFH6OPOqx
+	 HFhjDtTRAlAsiT7ltmvBT40NXTiqPPwb1J88AUrxy8NgJkhXsXcRD5uCI44qSgBJlzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873713;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h31gKrcxoTkr1rP7WMQCOEZjJm6PLviSZan7a583+iA=;
-	b=e98aZVgiwcrCh9SKxquThwTDD+U35bsfsjT4IMmaLgXIAiITg0WL3HQLH4VuquXkQnCI
-	 mDT8hcuGun43aRCoji1yljO+7opxCKtvPU5W7pLIbGEiDqb/kujITEDb7NqO1ai4qi14x
-	 y9JLfKZ+NbBAO7tQdFO2bjsuU2If9CEGZ8dGKkMFmrDFtlYcfQRyzS1d+D97EYU1kjUsH
-	 cIFra45ULVz/atDAOlK/gUUlLFM3G24OCAJe8FMqT0QcSsRVvyJm/FhN33SgX4zPs4B2h
-	 n5j7UBxpTAC5Xgqw746RjVWnZwgL6dJYfdxp+7QmJrFuCU7kQdw2RvABXt82NC4Jvfg==
+	bh=IcNJCV2UMkd8+pVGTrqsS6v7m5TCBSsOBracK+3kH2E=;
+	b=eChb8oMIw2JI3tz2sYNpawPjEjdkml/RiORFM3Ztm/VVxPK9z7p3/2n8++u9OkhGEa3J
+	 tddhCx9UZX61/XP+bVZ4ZwqfxHhL7XcmP74BYi6NI3Hh8IkY9lVgnUQh1YxU9biD3HL+O
+	 6s+HLIrcIUfQH2CwD9U3PKlm+tOhl6luOcGo72YpmmkY47llGlIZwlJVZr/3AMqLUcSST
+	 QuFDA0/W+8r4xo6xWQz+VYT8O2b/VpXU9mBZrnDFy1fjyVT1zJt1SEB0qkN0idbqCQl3d
+	 Uw3kwg++3OqSOv4k6FdQGliEcxgGx45yBaM0eKAArkSwKelBtWN40oTEYYh3ia9fhTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk5QJNux;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaVl42QL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A256060AC570;
-	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AA560AB5C5;
+	Mon, 21 Dec 2026 17:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk5QJNux
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2951F000DA;
-	Mon, 21 Dec 2026 17:22:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaVl42QL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC68C1F000DB;
+	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873721;
-	bh=h31gKrcxoTkr1rP7WMQCOEZjJm6PLviSZan7a583+iA=;
+	s=k20260515; t=1797873712;
+	bh=IcNJCV2UMkd8+pVGTrqsS6v7m5TCBSsOBracK+3kH2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bk5QJNuxgfPsZ8BHNH7ri89nAU8l4LCBBmntnMZCJluQN6uiErBCMfZ88trueem8m
-	 2YdDwscE4uOUpW4rqiBokbnWDypqn4O+dLGHSdTOckeJzMsTdLwgpUJFJ/o+op20iD
-	 X9sxpMdjQlrT5287KmOYbMUaH2AtS/C2meDLrLH4W6GIemq/dBuzU89EdE3Rr2dlZs
-	 1uosJbeBGh83PNe+2e3+89K32fg1oBGQ4eFeyIhBUoNNH+OJGKmSZxOGzxir+c23Pe
-	 43l33dPK1d/086bNMgtCNzY14U5/5sWQ611XlMIjBI1+hcAzHNqbBWH4ZJBxmZSuoy
-	 C2yA4p0QOYWTQ==
+	b=jaVl42QLrJh5l2HCpoIDOV+1I8mt7GPv6ZfePbF7Lqf9XksjSx8RwK3ul13pyzA4e
+	 bMPpB10EHDEpYpMEIkZZq+jikET+So0XrTjl/vVcuzQaDMSH3MXrUacCZsD15uH0X2
+	 YSJ/ZySqXZlxECgXFJANEbI1PDZ+FJjtWnATvLFInFDpsDvgp/1uity6GaBxqn0DmD
+	 3X5g1IPGRbTkbaqFikE1Iew6L2I2tbbK5mVc7oeZ8GmMBVcnzm2jSquXr8wvyEpWkS
+	 ySfWF4ZtpzvKIBA0joW3scIRVcLcierASoPrXkSgqqGZyGIUuILTwH43ZBrAUsnIW7
+	 k/r98RC6+Fw4g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	David Howells <dhowells@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] netlink: specs: devlink: drop the stale port dump reply value
-Date: Mon, 21 Dec 2026 11:53:20 -0500
-Message-ID: <20261221171316.1184659-285-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] assoc_array: correct the documentation of get_key_chunk()'s level argument
+Date: Mon, 21 Dec 2026 11:53:15 -0500
+Message-ID: <20261221171316.1184659-280-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,303 +70,221 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit b8ffb7e5b9a1b1ff27b2529b41573d0960df2968 ]
+[ Upstream commit d36e0b560483991bc63b7b766f82396e1bf7ec33 ]
 
-The bug the comment describes was fixed by
-commit 61c43780e944 ("devlink: fix port dump cmd type") two years ago.
-devlink_nl_port_get_dump_one() fills DEVLINK_CMD_PORT_NEW (7), not
-DEVLINK_CMD_NEW (3) now.
+assoc_array.rst says the level passed to get_key_chunk() will be a
+multiple of ASSOC_ARRAY_KEY_CHUNK_SIZE, and asks for the chunk starting
+at that bit.  assoc_array_walk() after a shortcut, and both insertion
+paths, pass the level of a node, which is any multiple of
+ASSOC_ARRAY_LEVEL_STEP.  Each then shifts the chunk it gets back right
+by level & ASSOC_ARRAY_KEY_CHUNK_MASK, so what it wants is the chunk
+that contains that bit.
 
-Note that this change is likely a noop. _dictify_ops_directional()
-picks the "do" section's value when an op has both "do" and "dump".
+The keyring code copes, because keyring_get_key_chunk() divides the
+level by ASSOC_ARRAY_KEY_CHUNK_SIZE before using it.  An implementation
+written to the documentation does not: one that returns a one-word key
+for level 0 and nothing for any other level files leaves under the
+wrong slot the first time a node is split, and a later insertion hits
+the BUG_ON() after found_slot_for_multiple_occupancy in
+assoc_array_insert_into_terminal_node().
 
-Link: https://patch.msgid.link/20260915161341.1053476-3-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Say what the code expects.  get_object_key_chunk() is documented as
+"the previous function", so this covers it too.
+
+Assisted-by: LLM
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Tested-by: David Howells <dhowells@redhat.com>
+Reviewed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b8ffb7e5b9a1` to the checked-out **v7.3.6** tree. Its
-installable devlink specification explicitly says a port dump returns
-command `3`. The local kernel sends `DEVLINK_CMD_PORT_NEW` (`7`), and
-the specification already gives `7` as the shared reply ID. The
-candidate deletes the contradictory line. Both versions passed schema
-validation and produced byte-identical kernel and userspace C sources
-and headers. The benefit is accuracy for readers of the published YAML,
-with very low regression risk.
+Lore search came back empty, so I'm finishing the analysis from the tree
+evidence alone.
 
-### Phase 1 — Commit message
+# Backport analysis: "assoc_array: correct the documentation of
+get_key_chunk()'s level argument" (local tree v7.3.6)
 
-- **1.1 Record:** Subsystem `netlink: specs: devlink`, action `drop`.
-  The stated intent is to remove an obsolete reply value from the `port-
-  get` dump specification.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>` and `Link:
-  https://patch.msgid.link/20260915161341.1053476-3-kuba@kernel.org`.
-  There are no other trailers. [Original submission](https://patch.msgid
-  .link/20260915161341.1053476-3-kuba@kernel.org)
-- **1.3 Record:** The body identifies `61c43780e944` as the earlier
-  kernel fix and explains that YNL takes the reply ID from `do` when an
-  operation supports both `do` and `dump`. It gives an elapsed time of
-  two years, but names no affected release and reports no crash,
-  reproducer, or failed port dump.
-- **1.4 Record:** This is an explicit specification fix. The kernel
-  behavior that made the old comment accurate had already changed. I
-  found no hidden runtime fix in the candidate.
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject:** The subsystem is `assoc_array` (Documentation/core-
+  api) and the verb is "correct". It fixes a wrong description of what
+  `get_key_chunk()` receives in its `level` argument.
+- **1.2 Tags:**
+  - Signed-off-by: Linus Torvalds.
+  - Tested-by and Reviewed-by: David Howells, who wrote assoc_array and
+    the keyring code.
+  - Assisted-by: LLM.
+  - There is no Fixes:, Reported-by:, Link: or Cc: stable tag.
+- **1.3 Body:** The doc says `level` is a multiple of
+  `ASSOC_ARRAY_KEY_CHUNK_SIZE` and asks for the chunk that starts at
+  that bit. In practice the callers pass node levels, which are
+  multiples of `ASSOC_ARRAY_LEVEL_STEP`, and they want the chunk that
+  contains that bit. An ops implementation written to the documented
+  contract files leaves under the wrong slot the first time a node
+  splits. A later insert then hits the `BUG_ON()` after
+  `found_slot_for_multiple_occupancy` in
+  `assoc_array_insert_into_terminal_node()`. The only in-tree
+  implementer, the keyring code, avoids this because it divides `level`
+  by `ASSOC_ARRAY_KEY_CHUNK_SIZE`.
+- **1.4 Hidden fix?** No. It is openly a documentation fix with no
+  runtime change.
 
-- **2.1 Record:** One file, one hunk, zero additions, one deletion. The
-  only file is `Documentation/netlink/specs/devlink.yaml`. No function
-  changes.
-- **2.2 Record:** Before the edit, `port-get.do.reply.value` is `7` and
-  `port-get.dump.reply.value` explicitly says `3`. After the edit,
-  `do.reply.value` supplies the shared ID. The dump reply retains its
-  full attribute list. [Local
-  YAML](./Documentation/netlink/specs/devlink.yaml)
-- **2.3 Record:** The defect is a contradiction in a machine-readable
-  protocol specification. The local directional-ID documentation says
-  that `do` and `dump` share IDs and directs authors to put the value in
-  `do`. Deleting the override follows that rule. [Directional ID
-  rules](/home/sasha/linux-cve/Documentation/userspace-
-  api/netlink/genetlink-legacy.rst:138)
-- **2.4 Record:** The fix is minimal. I tested the exact deletion
-  against the local schema, parser, and generators. All 57 parsed
-  message-ID pairs matched before and after, including `port-get`
-  request `5`, reply `7`. Both generated C sources and both headers
-  matched byte for byte.
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1:** One file, `Documentation/core-api/assoc_array.rst`, changes
+  by +6/−4 inside the description of operation 1 (`get_key_chunk`).
+- **2.2:** The text changes from "chunk starting at bit `level`, level
+  is a multiple of CHUNK_SIZE" to "chunk containing bit `level`,
+  starting at `round_down(level, CHUNK_SIZE)`; level is often a multiple
+  of LEVEL_STEP, so the implementation must round".
+- **2.3:** Category: documentation correctness. It describes an API
+  contract that, if followed as written, gives a kernel BUG.
+- **2.4:** The new text matches the code (verified in Phase 5). No code
+  changes, so the regression risk is zero.
 
-- **3.1 Record:** `git blame` attributes the `3` and its comment to
-  `7199c86247e9`, which first appeared in v6.6. The line originally
-  described the implementation correctly. It became stale when
-  `61c43780e944` changed the dump handler from `DEVLINK_CMD_NEW` to
-  `DEVLINK_CMD_PORT_NEW`, first present in v6.8-rc6.
-- **3.2 Record:** The candidate has no `Fixes:` trailer. I followed the
-  body reference instead. `git show` confirmed the one-line runtime
-  correction, and `git merge-base --is-ancestor 61c43780e944 HEAD`
-  succeeded. The local handler still uses the corrected command. [Dump
-  handler](/home/sasha/linux-cve/net/devlink/port.c:628)
-- **3.3 Record:** File history shows later changes to nested devlink
-  attributes and network namespace IDs. `78a2f5e6c15d` fixed the
-  separate port-*creation* reply. None removed the stale port-*dump*
-  value.
-- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski for both general
-  networking and YAML Netlink. His nearby commits include the devlink
-  reload-limit enum correction and other devlink specification work.
-  [YNL maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
-- **3.5 Record:** The immediately preceding series patch,
-  `6c53effab88d`, changes reload-limit metadata. The candidate applies
-  and passes the local checks independently. Its relevant prerequisite
-  is the corrected port-dump behavior, which is present in `HEAD`.
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists
+- **3.1:** The wrong text is long-standing and present in this tree
+  verbatim. Lines 126–129 of the local rst match the patch's pre-image
+  exactly. The last changes to the file are formatting-only
+  (`22605d257bcfc`, `54ff675c2b957`, `806654a9667c6`).
+- **3.2:** There is no Fixes: tag. The doc goes back to the original
+  assoc_array introduction.
+- **3.3:** A standalone single patch. The only related grep hit is
+  `8d4a2ec1e0b41` ("don't call compare_object() on a node"), which is
+  unrelated.
+- **3.4:** The author is Linus, and the patch is reviewed and tested by
+  the subsystem author, David Howells.
+- **3.5:** No dependencies. The context lines are identical in this
+  tree, so it applies cleanly.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. The first
-  submission was patch 2/8 on September 10, 2026. The matching revision
-  was patch 2/9 on September 15. Its revision note says the patch was
-  unchanged. The recovered threads contain no objection, review tag, or
-  stable nomination directed at this patch. [v1](https://patch.msgid.lin
-  k/20260910200312.2665792-3-kuba@kernel.org) · [v2](https://patch.msgid
-  .link/20260915161341.1053476-3-kuba@kernel.org)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that
-  `netdev`, devlink maintainer Jiri Pirko, and YNL maintainer Donald
-  Hunter were among the recipients. The commit records Jakub’s sign-off.
-  Recipient status alone does not establish independent review.
-- **4.3 Record:** The `Link:` identifies the patch submission. Neither
-  submission contains a separate bug report, a reporter count, or an
-  example of a client failing on this YAML entry.
-- **4.4 Record:** The v2 cover letter groups nine devlink changes. The
-  neighboring patches address reload limits, nested attributes, policy
-  generation, and validation. The isolated application and generator
-  tests establish that this deletion can stand alone. [Series cover lett
-  er](https://patch.msgid.link/20260915161341.1053476-1-kuba@kernel.org)
-- **4.5 Record:** The locally indexed stable mail had zero exact-subject
-  matches for this candidate and two February 2024 postings for the
-  earlier runtime fix. Direct stable-archive searches returned HTTP 403,
-  so wider stable discussion remains unverified. [Earlier runtime-fix po
-  sting](https://lore.kernel.org/stable/20240227131634.663948444@linuxfo
-  undation.org/)
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- `lei q` on lore for the subject and for `get_key_chunk` returned no
+  results. The thread may not be indexed yet. UNVERIFIED: the review
+  discussion and any stable nomination.
 
-- **5.1 Record:** No function is added or modified. The relevant
-  existing functions are `SpecFamily._dictify_ops_directional()` for
-  interpreting the YAML and `devlink_nl_port_get_dump_one()` for
-  constructing the reply.
-- **5.2 Record:** `SpecFamily.resolve()` selects the directional parser
-  for this specification. On the kernel side, the `DEVLINK_CMD_PORT_GET`
-  dump entry selects `devlink_nl_port_get_dumpit()`, which passes
-  `devlink_nl_port_get_dump_one()` to `devlink_nl_dumpit()`. [Parser
-  dispatch](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:630)
-  · [Kernel operation table](/home/sasha/linux-
-  cve/net/devlink/netlink_gen.c:730)
-- **5.3 Record:** The parser reads `do.reply.value` and passes the
-  resulting ID to `new_operation()`. The dump handler passes
-  `DEVLINK_CMD_PORT_NEW` to `devlink_nl_port_fill()`, which passes that
-  command to `genlmsg_put()` for the message header. The UAPI enum gives
-  `DEVLINK_CMD_NEW` value `3` and `DEVLINK_CMD_PORT_NEW` value `7`.
-  [Parser](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:570)
-  · [Header construction](/home/sasha/linux-cve/net/devlink/port.c:497)
-  · [UAPI enum](/home/sasha/linux-cve/include/uapi/linux/devlink.h:26)
-- **5.4 Record:** A userspace Generic Netlink port-dump request can
-  reach this handler. The dump operation carries `GENL_CMD_CAP_DUMP`
-  with no administrative-permission flag. For each returned port, the
-  existing handler supplies command `7`. [Permission checks and
-  dispatch](/home/sasha/linux-cve/net/netlink/genetlink.c:1177)
-- **5.5 Record:** The single-port `doit` handler also supplies
-  `DEVLINK_CMD_PORT_NEW`. The neighboring `rate-get` and `linecard-get`
-  YAML operations share reply definitions across `do` and `dump`. The
-  obsolete “port dump returns” comment occurs once in the devlink
-  specification. [Single-port reply](/home/sasha/linux-
-  cve/net/devlink/port.c:607) · [Sibling
-  specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:2347)
+## Phase 5: Code semantics, checked in this tree
 
-### Phase 6 — Local applicability
+- **Callers:**
+  - `lib/assoc_array.c:199`: `get_key_chunk(index_key, level)` inside
+    the `jumped:` walk, where `level` is a node level.
+  - `lib/assoc_array.c:557-559`: `get_object_key_chunk(leaf, level)`
+    followed by `base_seg >>= level & ASSOC_ARRAY_KEY_CHUNK_MASK`.
+  - `lib/assoc_array.c:766-767`: the same pattern on the insertion path.
+- This confirms the commit's claim: callers pass non-chunk-aligned
+  levels and shift by the low bits. The shortcut path at :253 only calls
+  when the level is chunk-aligned, and :754 passes `i * CHUNK_SIZE`.
+- **Implementers:** `git grep assoc_array_ops` finds only
+  `security/keys/keyring.c`. Its `keyring_get_key_chunk()` does `level
+  /= ASSOC_ARRAY_KEY_CHUNK_SIZE` at line 288, so the in-tree user is
+  correct.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`, consistent with the Makefile. This checkout contains
-  both the stale YAML line and the runtime correction that makes it
-  wrong. [Local stale entry](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:1441)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The hunk
-  located its context with a 37-line offset and required no edits. I
-  applied the patch to a temporary copy of the `HEAD` specification for
-  testing.
-- **6.3 Record:** The local history contains the runtime fix and the
-  separate port-creation fix. Inspection of `HEAD` confirms that the
-  specification still explicitly advertises dump reply `3`.
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem
+- `git describe` = v7.3.6.
+- The wrong documentation is present and the patch applies cleanly.
+- No earlier fix for this is in the tree.
 
-- **7.1 Record:** **IMPORTANT** under the requested classification. This
-  is the devlink networking management interface. The affected artifact
-  is also distributed separately from the kernel binary: YNL’s `install-
-  specs` target installs the raw YAML files. [Installation
-  rule](/home/sasha/linux-cve/tools/net/ynl/generated/Makefile:77)
-- **7.2 Record:** The local 20-commit `net/devlink/` history shows
-  active development, including port attributes, rate management, and
-  reference-leak fixes. Blame and release ancestry establish the age of
-  this specific discrepancy.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+Core-api documentation for a library used by keyrings. Low churn.
 
-- **8.1 Record:** The directly affected audience is people reading the
-  source or installed devlink YAML to determine the reply command.
-  Kernel port enumeration itself is specific to `CONFIG_NET_DEVLINK` and
-  visible devlink ports. [Build selection](/home/sasha/linux-
-  cve/net/Makefile:26)
-- **8.2 Record:** The discrepancy is visible whenever someone consults
-  the raw `port-get.dump.reply` declaration. It requires no race,
-  unusual state, or privilege to read. Although the dump operation is
-  available without an administrative flag, the local kernel and tested
-  YNL code already agree on `7`.
-- **8.3 Record:** **LOW severity.** The verified failure is incorrect
-  protocol information in the distributed YAML. I found no concrete
-  third-party client failure. Generated reference text also matched
-  before and after once source-line annotations were excluded.
-- **8.4 Record:** **Modest benefit, very low risk.** The patch removes a
-  specific, demonstrably false command ID from a published interface
-  description. The exact backport passed validation without changing the
-  command map or generated C code.
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **Affected:** Developers writing new or out-of-tree `assoc_array_ops`
+  implementations against this tree. No runtime user is affected,
+  because the only in-tree implementer is correct.
+- **Failure mode if the wrong doc is followed:** a kernel `BUG_ON()` on
+  node split or insertion. The doc is not just vague; following it
+  produces a crash.
+- **Risk:** None. Documentation only.
+- **Benefit:** Small but real.
 
-- **9.1 Record:** Evidence for backporting is the local spec/kernel
-  contradiction, the documented shared-ID rule, clean application, and
-  identical generated code. The limiting consideration is impact: the
-  bundled parser already handles the operation correctly. Third-party
-  failures, the number of affected readers, and exhaustive stable-list
-  history remain unverified and do not drive the decision.
-- **9.2 Record:** Stable criteria applied to this checkout:
+## Phase 9: Synthesis
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | 1. Obviously correct and tested | PASS | Matches the kernel and
-  directional-ID rule. Both schema and generation tests passed. |
-  | 2. Fixes a real user-facing bug | PASS | The installable raw
-  specification explicitly gives the wrong wire command. |
-  | 3. Fixes an important runtime issue | FAIL | Low-severity
-  documentation defect. No runtime failure established. |
-  | 4. Small and contained | PASS | One deleted line in one YAML file. |
-  | 5. No new feature or API | PASS | The wire command, attributes, and
-  generated interfaces are preserved. |
-  | 6. Applies to this tree | PASS | Exact patch applied to the v7.3.6
-  specification without adjustment. |
+**For:**
+- It corrects documentation that is demonstrably wrong (verified against
+  the callers in this tree).
+- Following the wrong contract produces a kernel BUG.
+- Zero regression risk, applies cleanly, and was reviewed and tested by
+  the subsystem author.
+- Documentation fixes are an explicit stable exception category.
 
-- **9.3 Record:** The requested **documentation correction** exception
-  applies. The checkout’s stable rules also distinguish changes with a
-  user benefit from trivial edits. Correcting an explicit protocol
-  number gives readers a concrete benefit. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** Include the one-line correction in this tree. The
-  stale declaration is present, the kernel behavior supporting its
-  removal is present, and the patch works independently.
+**Against:**
+- No runtime behaviour changes, and the in-tree implementer is already
+  correct, so no stable user hits a bug today.
 
-### Verification
+**Stable rules:**
+1. Obviously correct: PASS (matches the code at
+   assoc_array.c:199/557/766).
+2. Real bug: PASS for the documentation (factually wrong API contract).
+3. Important: FAIL on runtime severity, but it falls under the doc-fix
+   exception.
+4. Small: PASS (+6/−4).
+5. No new features: PASS.
+6. Applies: PASS (pre-image is byte-identical).
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited history and read the
-full commit with `git show`. Confirmed author, body, reference, and both
-trailers. |
-| 2 | Inspected the complete hunk and `--numstat`. Confirmed `+0/−1`,
-retained reply attributes, and the shared-ID rule in the local
-documentation. |
-| 3 | Blamed the affected lines in `HEAD` and the candidate parent.
-Inspected both historical commits, checked release-tag and `HEAD`
-ancestry, and ran path-limited file, subject, and author histories.
-Checked maintainer roles against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and retrieved v1 with `b4
-mbox`. The installed `b4` requires separate `-a` and `-w` invocations.
-Read the 15-message v1 and 21-message v2 mailboxes, including headers,
-revision notes, cover letter, and replies. Some `b4` lookups returned
-503, but both mailboxes were recovered. Direct archive requests returned
-403, including a retry outside the sandbox. A web search returned no
-results. A separate subject search of the local stable-mail index found
-the two earlier runtime-fix postings. |
-| 5 | Semcode was unavailable. Traced parser dispatch, operation
-registration, permission checks, dump callbacks, message-header
-construction, and enum values directly in source. Compared sibling
-handlers and specifications. |
-| 6 | Checked `git describe HEAD`, the Makefile version, target-file
-history, and the actual YAML in `HEAD`. Ran `git apply --check`, applied
-the exact diff to a temporary copy, and verified the checkout’s target
-file remained untouched. |
-| 7 | Read the devlink build selection, YNL installation rule,
-maintainer entries, and the 20 most recent local subsystem commits. |
-| 8 | Validated both specifications with the local `SpecFamily`.
-Compared all 57 message-ID pairs, kernel and userspace generated `.c`
-and `.h` files, and generated RST. The only RST differences were 126
-source-line annotations shifting by one. No live hardware dump or third-
-party client test was performed. |
-| 9 | Checked the local stable rules against the verified scope,
-applicability, and user benefit, and applied the documentation exception
-specified in the request. |
+**Exception category:** documentation fix.
+
+**Decision:** This is a zero-risk correction of an API contract that, as
+written, leads implementers into a `BUG_ON()`. It fits the
+documentation-fix exception. Its value is low, since there is no runtime
+impact on existing users, but there is no cost either.
+
+## Verification
+- [Phase 1] Parsed tags: Tested-by and Reviewed-by from David Howells;
+  no Fixes:, Reported-by: or Link:.
+- [Phase 2] Diff: one rst file, +6/−4, text only.
+- [Phase 3] `git log -- Documentation/core-api/assoc_array.rst`: only
+  formatting commits; the wrong paragraph is present verbatim in v7.3.6
+  (`sed -n 120,140p`).
+- [Phase 5] `lib/assoc_array.c:199,253,557-559,754,766-767`: callers
+  pass node levels and shift by `level & ASSOC_ARRAY_KEY_CHUNK_MASK`, as
+  the commit says.
+- [Phase 5] `include/linux/assoc_array_priv.h:19`:
+  `ASSOC_ARRAY_LEVEL_STEP = ilog2(FAN_OUT)`.
+- [Phase 5] `git grep assoc_array_ops`: the only implementer is
+  `security/keys/keyring.c`, and `keyring_get_key_chunk()` divides
+  `level` by `CHUNK_SIZE` (line 288).
+- [Phase 6] `git describe HEAD` = v7.3.6; the patch pre-image matches,
+  so it applies cleanly.
+- [Phase 4] `lei q` on lore returned nothing. UNVERIFIED: review thread
+  and stable discussion.
+- UNVERIFIED: that following the old documentation actually triggers the
+  `BUG_ON()`. That claim comes from the commit message (tested by
+  Howells) and I did not reproduce it.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ Documentation/core-api/assoc_array.rst | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 7a7b6208c78ff..d61b6bf14a9c5 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -1459,7 +1459,6 @@ operations:
-         request:
-           attributes: *dev-id-attrs
-         reply:
--          value: 3  # due to a bug, port dump returns DEVLINK_CMD_NEW
-           attributes: *port-id-attrs
+diff --git a/Documentation/core-api/assoc_array.rst b/Documentation/core-api/assoc_array.rst
+index 19d89f92bf8da..c5ada1bff06fa 100644
+--- a/Documentation/core-api/assoc_array.rst
++++ b/Documentation/core-api/assoc_array.rst
+@@ -123,10 +123,12 @@ This points to a number of methods, all of which need to be provided:
  
-     -
+     unsigned long (*get_key_chunk)(const void *index_key, int level);
+ 
+-   This should return a chunk of caller-supplied index key starting at the
+-   *bit* position given by the level argument.  The level argument will be a
+-   multiple of ``ASSOC_ARRAY_KEY_CHUNK_SIZE`` and the function should return
+-   ``ASSOC_ARRAY_KEY_CHUNK_SIZE bits``.  No error is possible.
++   This should return the ``ASSOC_ARRAY_KEY_CHUNK_SIZE`` bits of
++   caller-supplied index key that contain the *bit* position given by the
++   level argument, starting at level rounded down to a multiple of
++   ``ASSOC_ARRAY_KEY_CHUNK_SIZE``.  The level is often that of a node, which
++   is a multiple of ``ASSOC_ARRAY_LEVEL_STEP``, so the function has to do the
++   rounding.  No error is possible.
+ 
+ 
+ 2. Get a chunk of an object's index key::
 -- 
 2.53.0
 
