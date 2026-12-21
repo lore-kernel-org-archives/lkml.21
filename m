@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873833;
-	b=0yzqtYvUzkalXAzGbI8D/39Nx0Jsze0lDY2HH/hF7JdrEbv2fw6oWpcOGXJYdUaFdqGB
-	 /iH7HkcJ6Srn2rLi1KoAcJXmjcik9LIEyiCxPBo6bIhxxSgepQFkjVJ8n7wsJO9N0Si68
-	 h/pf4MsMn1i1pLLWE+zgW+0h0/Th3jLUtqK6wYkHvWAlGs6XiTTUzXPCGn12hoYrgDRNI
-	 RCzCE9FTxAZIqG320Sszybn142zaIWsA/5//3KkuhdaC9CGBWT0mHqb2iYNtvlkWXHQCJ
-	 F5WZT4hClsyDtq2AvfYCFcvTBwDPL80unb1GWNlLGR6WHYCAXKoEvLntLrKknNKhfWA==
+	t=1797873846;
+	b=UcKmCfTkxqkj8PDwcEk2sTIBMkNlRaLFA51sVMIfsXlKqfG2NDPWt0CcJEzGhgSoOd73
+	 gLoPcnVlSZghxHheLAl9z/nIT1AALhYeqjSRWe4rIBYr+OhV+IarBhgyHMONlbpHhWVtb
+	 0qRIkVvQdWssDT++92OSXS98yVL33Uod+exuUyC99kY9I2JWhw/PYzAU07B+t5gCB3rRU
+	 GKY/paHVY2eP/htkXrVa1+UppCiWVd9Zwdb0mrpRcx4FKA2wGOxfigXa5D9rTNyymjJD8
+	 +d2dhecqX1bCuUB9py6IIjiMOaaGuVf37eTDvAQ4uRs4YRaTVqRu4lAy8harqO7gtDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
-	b=oIvzTPZo3l4x61/oP5Qxo+5IBrJaBfa8W9wh/wi0cRbjtiYN+0uTE0jnYykIWkuhdMIy
-	 BIJiMRsO1RVly8HGU0zP3lqbScHQHRoznC2o84fJfK5uiaPOtsHKD4YiigXdypM32ZMWj
-	 FSw9bXFwGDp2kc7ZnRWveyYAzR+QwbfTH3sFekaGPXzZyflp4yJE4RK79OCo9fnheBm5q
-	 neKvPtOQu0gwUTbNWARDgr4nu1T5Q67G9iHU5eEh9RPBYuuBdU5rNCbTYbqDGDNz7xAKF
-	 XJEjlZnwcQKLYyQTPuHNolO73JwWwSVHY62c4uc9Fdj6gmvw/II5an748LPJu4B35Xg==
+	bh=0xslL5qgDzLV3epc/7z23NY/nLGfacFMk2e2znoDAY0=;
+	b=oOMYGgP5/6GqpYM+QXj/T634oMSLHEJnhlHOq+7MV6BvzzB6L4aDhkV2cIuGHUVEqCRl
+	 CDpY5EkCHbPJ3Gc162Nj6EzFAgYzOdyMC7NCNcGtBd1OJTdjYYJqg0Tyvbo/ux6r/62M0
+	 a79ARERLl0GpcS/KAWKnGFFNKUvOj+kgz5yyMUS1SGvQ4UlDfSED7fHxpgTvQU/SCftql
+	 LYDvxhZ/U3+QGAsJd27JuErbnN1OiALN2Fu4gxqGrmN0Jqh7tOCepCuEnZS0EHoLuIMHG
+	 oe4QBQ0or2KoZCBZ3xGUbFJWlI4uHkWcK7BEyNa+iGvYhjCNwpSRcbzSn24EuGLsweA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJa7TRWN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DAF6081BBC;
-	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D757E60C047F;
+	Mon, 21 Dec 2026 17:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72F71F000E7;
-	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJa7TRWN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA43E1F000E4;
+	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873833;
-	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
+	s=k20260515; t=1797873846;
+	bh=0xslL5qgDzLV3epc/7z23NY/nLGfacFMk2e2znoDAY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dg11bfYuR2adELWpT9GhXxzgEoDPEnGfdC3qjLj7mQSHikGqwP6Akjo/DaM0SXaTq
-	 OJ1SAwV3fRgkZkie3wMkHnq4ZwAbg+cVTuORlBENZJQUBSWN94eBXYNCntupsEejMX
-	 AT23Xv1B5MsIJu1vnEHcqprNNbhs2d7sgxYxhwAJI9sOtvU+rIAGQYZKR7Ntth1ppK
-	 Phyv9i9JK8IL4Kezm96oP5KoIL98J3o+gdiflG3pNJvOHiyqqsALR6/lcaSgZhNwxg
-	 jU50RSTuM7RbMTvNpBMXHiOnV07JtTMGJjLQeSoYhijLYnAu+r0i09SJ8WLLXX/5+X
-	 /FaMQU26oEaxg==
+	b=TJa7TRWNBcWXJK7+5OcRN++BZ/wtV+3DjchZgXHkPyNAQh8rusEEpBZcQktjkZjBn
+	 +sW1qbXxDFdq/bgUOpTH/ET6fKh4HW5rA9LZ8QJo7AP4S6mPIBzSUDIUZnrls/V54o
+	 wnVuebC1Ouwy0yShEtynAs9LZDT7hEZ2hlJ6ZdpYKaFK4g5I9TizdLtMzfoTJZkI3U
+	 ML3AHy8qAy/lxg6Kkfk/njyxEm97buL4ArPSvjGVOnvhkL6RGBa7KK+G6A+8wgzprz
+	 TuZ7Gu5yoFxv4J9suRMvKrx0pApQfd4wmu8w+Yi7FrlzI49Dh33edeVjJPD71OyJpv
+	 OuzmX02xivYZg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Dennis Rijsdijk <hello@dennis.gg>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: reg: update channels under wiphy mutex
-Date: Mon, 21 Dec 2026 11:54:21 -0500
-Message-ID: <20261221171316.1184659-346-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit feedback quirk for Elgato Wave:3
+Date: Mon, 21 Dec 2026 11:54:30 -0500
+Message-ID: <20261221171316.1184659-355-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,459 +71,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Dennis Rijsdijk <hello@dennis.gg>
 
-[ Upstream commit e44b2bf77d7c409a9903e085d4c7867e9e574feb ]
+[ Upstream commit 8871f7433d225c24b27c00a0a6130977b8b4c61e ]
 
-Regulatory code updates channels holding only RTNL. Since
-I removed RTNL everywhere, most reading code doesn't take
-it, so it races with the updates.
+The Elgato Wave:3 (0fd9:0070) records digital silence from its
+microphone when capture is started while playback to its headphone
+jack is already running. Starting capture first works. With PipeWire
+this makes the microphone go silent when an application starts
+recording while audio is playing.
 
-Update the relevant regulatory data under wiphy mutex to
-avoid (most of?) those races.
+The Elgato XLR Dock had the same problem and was fixed by enforcing the
+generic implicit feedback mode. The same flag fixes the Wave:3: with it,
+capture returns audio in both start orders. One case remains at 96 kHz,
+which the device advertises but Elgato's specifications do not list
+(only 48 kHz): when playback starts first right after the device ran at
+48 kHz, capture is still occasionally silent (2 of 10 tries, against
+every try without the flag). At a steady rate, and at 48 kHz in all
+cases tried, it did not happen.
 
-Some drivers acquire the wiphy mutex, so don't cover the
-calls to the regulatory notifiers.
+Add a quirk entry for the device.
 
-For beacon hints the order of operation changes, and the
-driver notifier will be called only once later, but that
-seems acceptable (even better) to drivers as I see it.
+The patch and this description were prepared with an AI coding
+assistant (Claude Code, Claude Opus 5.5); I reproduced the problem and
+tested the fix on the device.
 
-Link: https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://lore.kernel.org/all/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-ByMudzZ_6E0wQ@mail.gmail.com/
+Signed-off-by: Dennis Rijsdijk <hello@dennis.gg>
+Link: https://patch.msgid.link/20261124-b4-implicit-fb-v1-1-99c0526a01f0@dennis.gg
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e44b2bf77d7c4` to the checked-out Linux v7.3.6 tree.** A
-regulatory update can change a channel’s flags and power while an
-unprivileged `GET_WIPHY` request reads those fields under a different
-lock. The same mismatch affects scan channel selection. The patch makes
-the writer take the mutex those readers already hold. All seven hunks
-apply cleanly, and the patched `reg.c` compiled against this checkout.
-[Regulatory writer](/home/sasha/linux-cve/net/wireless/reg.c:2531) ·
-[Netlink locking](/home/sasha/linux-cve/net/wireless/nl80211.c:19548) ·
-[Channel reporting](/home/sasha/linux-cve/net/wireless/nl80211.c:1380)
+**Backport `8871f7433d225` to the checked-out v7.3.6 tree.** With
+headphone playback already running, the Wave:3 recorded silence in every
+unquirked 48 kHz trial. Enabling the existing implicit-feedback mode
+produced audio in more than 60 consecutive playback-first starts. The
+local backport needs only the two upstream lines with adjusted context.
+It passes `git apply --check`, and the patched `quirks.o` compiles.
+[Hardware test results](https://patch.msgid.link/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg) · [Verified v7.3.6
+backport](/tmp/wave3-review.jNRLTYQh/wave3-v7.3.6.patch)
+
+**One correction matters for stable users.** Elgato lists both 48 and 96
+kHz for the original Wave:3. The remaining silence in 2 of 10 playback-
+first trials immediately after switching from 48 to 96 kHz is therefore
+a limitation at a supported rate. The quirk still improved that case and
+passed all 30 steady-rate 96 kHz trials. [Elgato
+specifications](https://help.elgato.com/hc/en-
+us/articles/360044557692-Elgato-Wave-3-MK-1-Technical-Specifications) ·
+[Author’s test matrix](https://patch.msgid.link/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: cfg80211: reg:` · **update** · Protect regulatory
-channel updates with the per-radio wiphy mutex. |
-| 1.2 Tags | `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`
-and `Link:` to the original submission. These are the only trailers.
-[Patch submission](https://patch.msgid.link/20261006120655.8c614b6d2f40.
-Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) |
-| 1.3 Body | Berg identifies RTNL-only writers racing with readers that
-have dropped RTNL. He limits the claim to the covered races and
-explicitly calls out the change in beacon-notifier timing. The message
-gives no affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The neutral verb “update” describes a synchronization
-fix. The body identifies the conflicting accesses, and both paths exist
-locally. |
+- **1.1 Record:** `ALSA: usb-audio` · `Add` · select generic implicit
+  feedback for Elgato Wave:3, USB ID `0fd9:0070`.
+- **1.2 Record:** The four trailers, in order, are `Link:` to the [XLR
+  Dock report](https://lore.kernel.org/all/CAOUQ8cqoTYm-
+  0xeh1jk6bPo7Qd81+rFBz+my-ByMudzZ_6E0wQ@mail.gmail.com/), `Signed-off-
+  by: Dennis Rijsdijk <hello@dennis.gg>`, `Link:` to the [Wave:3
+  submission](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg), and `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>`. There are no other trailers. The author reports
+  personal hardware testing in the body.
+- **1.3 Record:** Applications receive all-zero microphone samples when
+  capture starts after headphone playback. Capture-first works. The
+  author identifies stream order and feedback selection as the
+  conditions that change the result. The internal device cause and first
+  affected kernel are unknown. The submission identifies the test kernel
+  as v7.4-rc4 and the device release as `bcdDevice 1.24`.
+- **1.4 Record:** The subject says “Add,” but the body documents a
+  reproducible recording failure and measures the effect of the
+  workaround.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `net/wireless/reg.c`, **34 additions and 21
-deletions**, across five static functions. |
-| 2.2 Hunks 1–2 | `handle_reg_beacon()` now asserts the wiphy mutex and
-returns whether it cleared `IEEE80211_CHAN_NO_IR`. It still sends the
-per-channel netlink event. The driver callback moves to the caller. |
-| 2.2 Hunk 3 | `wiphy_update_new_beacon()` holds the mutex for the
-channel walk, collects changes across the entire walk, then calls an
-opted-in driver once after unlocking if a channel changed. |
-| 2.2 Hunk 4 | `wiphy_update_regulatory()` holds one mutex across band
-updates, saved-beacon replay, and HT flag calculation. Its existing
-final callback runs after unlock, so replay no longer produces
-intermediate driver callbacks. |
-| 2.2 Hunks 5–6 | `reg_process_pending_beacon_hints()` detaches the
-pending list under `spin_lock_bh()` and releases that lock before
-processing devices. This permits the worker to acquire the sleepable
-wiphy mutex. |
-| 2.2 Hunk 7 | `restore_regulatory_settings()` takes the mutex while
-restoring a custom-regulatory device’s original flags, antenna gain,
-power, and beacon state. |
-| 2.3 Mechanism | The old writer and reader can access the same
-`ieee80211_channel` concurrently. For example,
-`handle_channel_single_rule()` assigns flags and power separately, while
-`nl80211_msg_put_channel()` reads both into one reply. The mutex makes
-those operations mutually exclusive for the covered paths.
-[Writer](/home/sasha/linux-cve/net/wireless/reg.c:1792) ·
-[Reader](/home/sasha/linux-cve/net/wireless/nl80211.c:1380) |
-| 2.4 Quality | The lock boundaries address two concrete hazards. Beacon
-processing releases its spinlock before taking the mutex, and driver
-callbacks run outside the new critical sections. The local rtw89
-notifier takes that same mutex itself. Callback timing is the principal
-behavior change. [rtw89 notifier](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/regd.c:899) |
+- **2.1 Record:** One hunk in `sound/usb/quirks.c`, two lines added,
+  zero removed. It changes the static `quirk_flags_table[]` initializer.
+  No function changes.
+- **2.2 Record:** Before the change, the default table lookup has no
+  Wave:3 match. Afterward, a match for `0fd9:0070` sets
+  `QUIRK_FLAG_GENERIC_IMPLICIT_FB` during card creation. Playback format
+  setup can then select a suitable capture endpoint as its feedback
+  source. [Table lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739)
+  · [Flag consumer](/home/sasha/linux-cve/sound/usb/implicit.c:352)
+- **2.3 Record:** This is a hardware workaround for order-dependent
+  silent capture. The driver already implements the endpoint handling.
+  The patch supplies the missing device-specific default.
+- **2.4 Record:** The match uses an exact vendor and product ID. The
+  regression surface is the Wave:3’s duplex behavior. The author also
+  tested capture-first, restarting playback during capture, and
+  headphone output. The principal qualification is the remaining rate-
+  transition failure.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `e38f8a7a8bebb` introduced the beacon-hint machinery in
-the v2.6.30 development cycle. The relevant reader-side locking
-transition came later: `a05829a7222e9` released RTNL for ordinary
-nl80211 commands while retaining the wiphy mutex. Ancestry places that
-transition between v5.11 and v5.12-rc1 and confirms it is in this
-checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
-`a05829a7222e9` independently establishes the locking change for the
-scan path. |
-| 3.3 File history | Local commit `f4e72e3758072` also moved ordinary
-regulatory enforcement to wiphy work. `9863f60feffbc` protects the
-regulatory database pointer with RCU. Neither serializes the channel-
-field writes examined here. |
-| 3.4 Author | `MAINTAINERS` lists Johannes Berg for cfg80211/nl80211.
-The path-limited author history includes both local changes above.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
-| 3.5 Prerequisites | The local tree contains the wiphy guard from
-`f42d22d3f7963`. The candidate compiles independently. Later series
-patches cover intersected regulatory domains, DFS state, and removal of
-regulatory RTNL usage. None is required for the verified reader/writer
-pair. |
+- **3.1 Record:** Blame attributes the neighboring Hauppauge entry to
+  `ce47d47e5cc8` and the generic-feedback flag check to `0f1f7a666139`.
+  Ancestry checks place the flag in v5.19-rc1 and in local `HEAD`.
+  Neither commit establishes when the Wave:3 first exhibited silent
+  capture.
+- **3.2 Record:** No `Fixes:` target exists to investigate. The XLR Dock
+  commit mentioned in the body is a precedent for the workaround.
+- **3.3 Record:** Local file history includes independent quirks for
+  PreSonus and Logitech devices. Upstream `84ea739fa99f` added the
+  adjacent XLR Dock row for `0fd9:00a6`. It is absent locally and
+  accounts for the patch-context conflict.
+- **3.4 Record:** The path-limited author search through the candidate
+  found only this `sound/usb` commit by Dennis Rijsdijk. He supplied the
+  hardware tests. Takashi Iwai, listed as a SOUND maintainer, committed
+  the change. [Local MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:25610)
+- **3.5 Record:** The local tree contains the table macro, flag, parser
+  and endpoint implementation. The Wave:3 row has no dependency on the
+  XLR Dock row. The one-patch submission stands alone.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and external evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v3 **06/19** by patch
-ID. The candidate was **05/18** in v1 and v2. All three posted diffs
-have the same stable patch ID. The v3 cover letter reports that the
-series passed internal CI. The retrieved replies concern other patches.
-[Candidate](https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777
-e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) · [CI report and revision
-notes](https://lore.kernel.org/linux-
-wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
-| 4.2 Review | `b4 dig -w` identified Berg’s submission and author
-addresses and `linux-wireless@vger.kernel.org`. The retrieved threads
-contained no independent review, objection, or stable nomination
-specific to this patch. |
-| 4.3 Bug report | The `Link:` resolves to the patch submission. I found
-no candidate-specific crash report, sanitizer result, or affected-user
-count. The cover letter’s RTNL hang reports concern the wider series. |
-| 4.4 Series | Earlier patches change nl80211 lookup and dispatch. The
-local handler already releases RTNL before reading channels, which gives
-this patch standalone value even with the local dispatch code. |
-| 4.5 Stable discussion | The exact-subject archive results contained
-the three wireless submissions. Stable-scoped candidate queries returned
-HTTP 404, while a control search found stable-list messages. I could
-verify neither a separate stable request nor a reason for exclusion. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, v1, dated November 24. Iwai’s reply confirmed acceptance.
+  The retrieved thread contains no objection, revision request, or
+  stable nomination.
+  [Submission](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg) · [Maintainer
+  reply](https://lore.kernel.org/all/87v75l8ks1.wl-tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` listed Dennis Rijsdijk, SOUND maintainers
+  Jaroslav Kysela and Takashi Iwai, `linux-sound`, and `linux-kernel`.
+  Iwai replied. The thread supplies no formal `Reviewed-by:` or
+  independent `Tested-by:`.
+- **4.3 Record:** Rijsdijk’s Wave:3 tests used direct ALSA playback and
+  capture as well as PipeWire 1.6.10. With the flag, PipeWire captured
+  audio in 6/6 trials at 48 kHz and 8/8 at forced 96 kHz. The linked
+  report from James Barnette concerns the **XLR Dock**. A separate
+  Wave:3 report concerns mixer probing. Neither supplies a second
+  reporter for this Wave:3 start-order failure. [Wave:3
+  tests](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg) · [Dock report](https://lore.kernel.or
+  g/all/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+  ByMudzZ_6E0wQ@mail.gmail.com/) · [Separate mixer
+  report](https://lore.kernel.org/all/CAPDzCUta6FOAVR1rVJjYrsTdqNKvU-
+  OTh=1UnjC1vn4vJu2rXA@mail.gmail.com/)
+- **4.4 Record:** The archive identifies the Wave:3 change as a single
+  patch. The XLR Dock patch had its own submission and revision history.
+  [XLR Dock submission](https://patch.msgid.link/20261123081549.2237366-
+  1-calmasacow@gmail.com)
+- **4.5 Record:** Stable-list and stable-recipient searches for the
+  product name and USB ID returned no matches. I found no stable-
+  specific technical objection or nomination.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `handle_reg_beacon()`, `wiphy_update_new_beacon()`,
-`wiphy_update_regulatory()`, `reg_process_pending_beacon_hints()`, and
-`restore_regulatory_settings()`. |
-| 5.2 Callers | `handle_reg_beacon()` serves both new hints and saved-
-hint replay. The pending-hint worker calls `wiphy_update_new_beacon()`
-from `reg_todo()`. `wiphy_update_regulatory()` serves all-device
-updates, strict-device hint processing, and registration. Restore
-callers cover disconnect, firmware-database recovery, CRDA timeout, and
-`set_regdom()` error recovery. |
-| 5.3 Callees and lock ownership | `handle_band()` calls
-`handle_channel()` for each channel. Saved-beacon and HT processing also
-operate on those channel objects. The registration caller explicitly
-unlocks the wiphy before calling `wiphy_regulatory_register()`, so the
-new guard can acquire it there. [Band walk](/home/sasha/linux-
-cve/net/wireless/reg.c:2027) · [Registration](/home/sasha/linux-
-cve/net/wireless/core.c:1247) |
-| 5.4 Reachability | The writer path includes `reg_regdb_apply()` →
-`set_regdom()` → `update_all_wiphy_regulatory()` →
-`wiphy_update_regulatory()`. On the read side, `nl80211_pre_doit()`
-takes the wiphy mutex and drops RTNL for single-device `GET_WIPHY`; the
-handler then serializes channel flags and maximum power. `TRIGGER_SCAN`
-likewise tests `IEEE80211_CHAN_DISABLED` after dropping RTNL.
-[Regulatory worker](/home/sasha/linux-cve/net/wireless/reg.c:474) ·
-[Unprivileged query](/home/sasha/linux-cve/net/wireless/nl80211.c:19801)
-· [Scan filter](/home/sasha/linux-cve/net/wireless/nl80211.c:11374) |
-| 5.5 Similar patterns | The self-managed regulatory worker already
-takes the wiphy mutex for channel updates. Conversely, the beacon
-producer reads `beacon_found` before its pending-list spinlock. The
-candidate does not change that read, which limits the scope of the fix.
-[Self-managed path](/home/sasha/linux-cve/net/wireless/reg.c:3193) ·
-[Beacon producer](/home/sasha/linux-cve/net/wireless/reg.c:3697) |
+- **5.1 Record:** No function is added or modified. The direct reader of
+  the changed table is `snd_usb_init_quirk_flags_table()`.
+- **5.2 Record:** The initialization path is `usb_audio_probe()` →
+  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` →
+  `snd_usb_init_quirk_flags_table()`. The lookup occurs during USB
+  device setup. [Card creation](/home/sasha/linux-
+  cve/sound/usb/card.c:792) · [Default lookup](/home/sasha/linux-
+  cve/sound/usb/card.c:724)
+- **5.3 Record:** During stream parsing,
+  `snd_usb_audioformat_set_sync_ep()` calls
+  `snd_usb_parse_implicit_fb_quirk()`. For asynchronous playback, the
+  generic helper checks adjacent interfaces for an asynchronous
+  isochronous IN endpoint. A match records the endpoint and sets
+  `fmt->implicit_fb`. [Endpoint selection](/home/sasha/linux-
+  cve/sound/usb/implicit.c:237) · [Format update](/home/sasha/linux-
+  cve/sound/usb/implicit.c:84)
+- **5.4 Record:** PCM hardware setup finds the matching capture format,
+  opens the sync endpoint and associates it with playback. In implicit-
+  feedback mode, playback can queue outgoing transfers from returning
+  capture transfers. Normal ALSA PCM operations reach this path, as the
+  direct ALSA and PipeWire tests confirm. [PCM setup](/home/sasha/linux-
+  cve/sound/usb/pcm.c:506) · [Transfer startup](/home/sasha/linux-
+  cve/sound/usb/endpoint.c:1603)
+- **5.5 Record:** Local Yamaha THR5, Steinberg UR22 and M-Audio Fast
+  Track entries already select this flag by device ID. [Yamaha and
+  Steinberg entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) ·
+  [M-Audio entries](/home/sasha/linux-cve/sound/usb/quirks.c:2362)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. The Makefile agrees. The checkout contains both the
-unguarded writers and the wiphy-locked readers. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-seven hunks with line offsets only. I applied the patch to a temporary
-copy of the local source and compiled it into an x86-64 `reg.o` with the
-checkout’s generated configuration and kernel compiler flags. |
-| 6.3 Equivalent fix | Local source and path-limited history show no
-equivalent guard on these paths. The nearby RCU and enforcement fixes
-protect different operations. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The local default table lacks `0fd9:0070`. Local
+  `sound/usb/implicit.c` is byte-identical to that of the author’s test
+  kernel. The missing default is verified locally. Physical reproduction
+  on v7.3.6 was unavailable.
+- **6.2 Record:** The upstream diff fails `git apply --check`, and a
+  three-way file merge conflicts at the missing XLR Dock row. Inserting
+  the exact two upstream lines between the local Hauppauge and
+  SteelSeries entries passes `git apply --check`. The adapted
+  translation unit compiled with local Kbuild. [Local insertion
+  point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) · [Checked
+  patch](/tmp/wave3-review.jNRLTYQh/wave3-v7.3.6.patch)
+- **6.3 Record:** Searches of local USB-audio code and path-limited
+  history found no equivalent Wave:3 default. The existing `implicit_fb`
+  option can select the behavior manually. [Local option
+  documentation](/home/sasha/linux-cve/Documentation/sound/alsa-
+  configuration.rst:2269)
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** cfg80211 supplies shared wireless
-configuration and regulatory handling. `reg.o` is part of cfg80211, and
-this checkout has `CONFIG_CFG80211=y`. [Kconfig](/home/sasha/linux-
-cve/net/wireless/Kconfig:17) · [Build rules](/home/sasha/linux-
-cve/net/wireless/Makefile:9) |
-| 7.2 Activity | The latest 20 local `net/wireless/` commits include
-regulatory, nl80211, scan, and interface-lifecycle fixes. The history
-shows active maintenance of the affected subsystem. |
+- **7.1 Record:** ALSA USB audio is an **IMPORTANT** device-driver
+  subsystem. This change affects one product in `snd-usb-audio`, built
+  under `CONFIG_SND_USB_AUDIO`. [Driver Makefile](/home/sasha/linux-
+  cve/sound/usb/Makefile:32)
+- **7.2 Record:** The latest 20 local `sound/usb` commits show active
+  maintenance, including device quirks, mixer fixes and transfer
+  handling. That history establishes subsystem activity. It does not
+  date the hardware issue.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of cfg80211 radios whose channel data is
-updated by the affected paths. Self-managed devices bypass the ordinary
-`wiphy_update_regulatory()` band update. |
-| 8.2 Trigger | A channel query, scan, or enforcement check must overlap
-a regulatory update on the same radio. An unprivileged user can issue
-the query. The scan command has `GENL_UNS_ADMIN_PERM`. Field frequency
-is unverified. |
-| 8.3 Severity | **MEDIUM** on the evidence available. A query can
-report flags and power from different stages of an update, and scan
-construction can evaluate a partially updated channel list. Channel
-validity also feeds interface enforcement. I found no verified crash,
-incorrect transmission, or field disconnect attributable to this race. |
-| 8.4 Trade-off | The benefit is coherent channel reporting and
-decisions during updates. Regression risk is moderate because the mutex
-spans a band walk and driver notification timing changes. Existing lock
-order, the bounded callback scope, and the series CI result favor
-backporting. |
+- **8.1 Record:** The affected population is users of USB ID `0fd9:0070`
+  who record through the microphone while playing through its headphone
+  output.
+- **8.2 Record:** Starting capture during playback triggers the failure
+  through ordinary audio operations. A user with access to the PCM
+  device or desktop audio session can encounter it. The unquirked 48 kHz
+  failure occurred on every reported playback-first attempt.
+- **8.3 Record:** **HIGH for the affected recording.** Capture delivers
+  all-zero samples, so the application misses the microphone audio for
+  that take. The report describes a device-function failure with no
+  kernel crash or system hang.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The exact-ID quirk eliminated observed 48 kHz failures and
+  improved 96 kHz behavior. The residual failures after a rate change
+  limit the benefit at 96 kHz. The baseline failed every trial in that
+  case. [Test matrix](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg)
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The strongest evidence for backporting is a demonstrable
-local race on user-visible fields, a matching mutex already held by
-readers, and a clean application and compile. The evidence against is
-the broader critical section, changed callback timing, and the default
-diff’s size with context. Runtime behavior on v7.3.6 hardware and field
-incidence remain unverified.
+- **9.1 Record:** Evidence for backporting includes repeatable hardware
+  results, a single-device match, mature local feedback code, maintainer
+  acceptance and a compile-checked adaptation. The qualifications are
+  incomplete recovery after a 48→96 kHz transition and a minor context
+  conflict. The first affected release, internal device cause and
+  physical behavior on this exact checkout remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local rules explicitly include hardware quirks among qualifying fixes.
+  [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact flag and ID, hardware A/B
+tests, local object compiled |
+| Fixes a real user-visible bug | PASS | Direct ALSA and PipeWire
+recordings contained silence |
+| Important issue | PASS | Loss of the device’s primary recording
+function |
+| Small and contained | PASS | One table entry, two added lines |
+| No new feature or API | PASS | Selects existing feedback behavior |
+| Applies to this tree | PASS | Context-adjusted patch passes `git apply
+--check` |
 
-| Stable criterion | Result |
-|---|---|
-| 1. Correct and tested | **PASS.** Verified lock pairing and callback
-placement, author-reported v3 series CI, and successful local
-compilation. Testing evidence is series-level for runtime behavior. |
-| 2. Real user-affecting bug | **PASS.** The local writer and
-unprivileged channel-query handler access the same flags and power
-fields without a shared lock. |
-| 3. Important issue | **PASS.** Channel availability and transmit-power
-reporting are operating data, and the disabled flag governs scan
-selection. Severity is medium. |
-| 4. Small and contained | **PASS on technical scope.** Five static
-functions in one file, 55 changed lines. The local rules specify 100
-lines including context. The default three-context rendering exceeds
-that at 129 hunk lines. The same edit has 87 with one context line and
-also passes the applicability check. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 5. No new feature or API | **PASS.** The changed return type belongs
-to a static helper. The existing events, commands, and driver callback
-interface remain in use. |
-| 6. Applies to this tree | **PASS.** All hunks apply without source
-edits, and the patched translation unit compiles. |
-
-**9.3 Record:** No device-ID, quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** Backport the standalone channel-locking change. The
-v7.3.6 reader paths establish its value independently of the wider RTNL
-series.
+- **9.3 Record:** The qualifying exception is a device-specific hardware
+  workaround in an existing driver.
+- **9.4 Record:** Backport the Wave:3 entry to v7.3.6 with the verified
+  context adjustment. The XLR Dock commit is unnecessary for this fix.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject and blob IDs to
-  `e44b2bf77d7c409a9903e085d4c7867e9e574feb`. Read the complete Git
-  message and trailers.
-- **Phase 2.** Inspected `git show`, `--numstat`, all seven unified-diff
-  hunks, the local notifier implementation, and the pending-list
-  operations. Counted additions, deletions, and context separately.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, and `git merge-base --is-ancestor` checks. Inspected the
-  RTNL transition, wiphy guard, enforcement change, and maintainer
-  entry.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all three
-  revision mailboxes and compared patch IDs. Direct web reads failed or
-  returned HTTP 403. b4 retrieved the threads. Its archive backend
-  supplied the subject results and stable-list control, with the
-  candidate-specific search limitations recorded above.
-- **Phase 5.** Semcode was unavailable. Traced callers, callees, command
-  permissions, mutex acquisition and release, channel serialization,
-  scan filtering, registration, notifier re-entry, and enforcement work
-  directly in the checkout.
-- **Phase 6.** Verified the release through Git and the Makefile,
-  compared the local file with the candidate parent, and checked patch
-  application. The first temporary-copy attempt used an absolute path
-  rejected by Git. The repository-relative retry applied and compiled
-  successfully. The reviewed source file was unchanged afterward.
-- **Phases 7–8.** Checked the local Kconfig, build rules, active
-  configuration, subsystem history, self-managed-device exclusion,
-  netlink command flags, and channel validity consumers. Severity and
-  risk are judgments based on those paths.
-- **Phase 9.** Compared the result with the checkout’s stable rules and
-  verified both diff-context counts and applicability. **Unverified:**
-  hardware runtime results on v7.3.6, race frequency, and any field
-  failure or stable discussion outside the retrieved records. The
-  initial sandbox mount failed, so the checkout checks used escalated
-  command execution. All commands finished.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by a subject search restricted to
+`sound/usb/quirks.c`. `git show` confirmed the author, committer, body
+and all four trailers. |
+| 2 | `git show --numstat` and the full hunk confirmed `+2/−0`.
+Inspected `DEVICE_FLG`, the table reader and the flag consumer. |
+| 3 | Used line-limited `git blame`, path-limited file and author
+history, `git show` on the flag and Dock commits, and `git merge-base
+--is-ancestor` against release tags and `HEAD`. Checked maintainer
+identities in `MAINTAINERS`. |
+| 4 | `b4 dig -c`, `-a`, `-w`, `-m` and `b4 mbox` recovered the exact
+submission, revision, recipients, reply and linked report. Direct web
+access to lore failed, and an initial Python b4 query failed to
+initialize its cache. The archive queries succeeded through liblore. A
+positive-control query confirmed stable-list search was working. Checked
+the sample rates against Elgato’s official specifications. |
+| 5 | Semcode was unavailable. Searched and read the probe, format
+parser, PCM callbacks, endpoint startup and sibling device entries.
+Traced PCM operation dispatch in `sound/core/pcm_native.c`. |
+| 6 | `git describe`, the Makefile and `git rev-parse` established the
+target. Compared parser blob IDs, searched for equivalent defaults,
+tested the upstream patch and three-way merge, then checked the adapted
+diff and compiled `quirks.o` in `/tmp`. |
+| 7 | Read USB-audio Kconfig and Makefile entries and the latest 20
+path-limited subsystem commits. |
+| 8 | Checked the reported outcomes by rate, start order and audio
+stack. Local USB enumeration showed no Wave:3, so hardware results are
+attributed to the author. |
+| 9 | Read the checked-out stable rules, verified upstream ancestry and
+evaluated all six criteria against the hardware report and local
+applicability checks. |
 
 **YES**
 
- net/wireless/reg.c | 55 ++++++++++++++++++++++++++++------------------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 96d63898af798..439d7a5cd5419 100644
---- a/net/wireless/reg.c
-+++ b/net/wireless/reg.c
-@@ -2154,31 +2154,32 @@ static void reg_call_notifier(struct wiphy *wiphy,
- 		wiphy->reg_notifier(wiphy, request);
- }
- 
--static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
-+static bool handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
- 			      struct reg_beacon *reg_beacon)
- {
- 	struct ieee80211_supported_band *sband;
- 	struct ieee80211_channel *chan;
- 	bool channel_changed = false;
- 	struct ieee80211_channel chan_before;
--	struct regulatory_request *lr = get_last_request();
-+
-+	lockdep_assert_wiphy(wiphy);
- 
- 	sband = wiphy->bands[reg_beacon->chan.band];
- 	chan = &sband->channels[chan_idx];
- 
- 	if (likely(!ieee80211_channel_equal(chan, &reg_beacon->chan)))
--		return;
-+		return false;
- 
- 	if (chan->beacon_found)
--		return;
-+		return false;
- 
- 	chan->beacon_found = true;
- 
- 	if (!reg_is_world_roaming(wiphy))
--		return;
-+		return false;
- 
- 	if (wiphy->regulatory_flags & REGULATORY_DISABLE_BEACON_HINTS)
--		return;
-+		return false;
- 
- 	chan_before = *chan;
- 
-@@ -2187,11 +2188,10 @@ static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
- 		channel_changed = true;
- 	}
- 
--	if (channel_changed) {
-+	if (channel_changed)
- 		nl80211_send_beacon_hint_event(wiphy, &chan_before, chan);
--		if (wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
--			reg_call_notifier(wiphy, lr);
--	}
-+
-+	return channel_changed;
- }
- 
- /*
-@@ -2203,14 +2203,20 @@ static void wiphy_update_new_beacon(struct wiphy *wiphy,
- {
- 	unsigned int i;
- 	struct ieee80211_supported_band *sband;
-+	bool changed = false;
- 
- 	if (!wiphy->bands[reg_beacon->chan.band])
- 		return;
- 
- 	sband = wiphy->bands[reg_beacon->chan.band];
- 
--	for (i = 0; i < sband->n_channels; i++)
--		handle_reg_beacon(wiphy, i, reg_beacon);
-+	scoped_guard(wiphy, wiphy) {
-+		for (i = 0; i < sband->n_channels; i++)
-+			changed |= handle_reg_beacon(wiphy, i, reg_beacon);
-+	}
-+
-+	if (changed && wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
-+		reg_call_notifier(wiphy, get_last_request());
- }
- 
- /*
-@@ -2555,11 +2561,15 @@ static void wiphy_update_regulatory(struct wiphy *wiphy,
- 
- 	lr->dfs_region = get_cfg80211_regdom()->dfs_region;
- 
--	for (band = 0; band < NUM_NL80211_BANDS; band++)
--		handle_band(wiphy, initiator, wiphy->bands[band]);
-+	/* the notifier is called below, so ignore beacon hint changes */
-+	scoped_guard(wiphy, wiphy) {
-+		for (band = 0; band < NUM_NL80211_BANDS; band++)
-+			handle_band(wiphy, initiator, wiphy->bands[band]);
-+
-+		reg_process_beacons(wiphy);
-+		reg_process_ht_flags(wiphy);
-+	}
- 
--	reg_process_beacons(wiphy);
--	reg_process_ht_flags(wiphy);
- 	reg_call_notifier(wiphy, lr);
- }
- 
-@@ -3175,12 +3185,14 @@ static void reg_process_pending_beacon_hints(void)
- {
- 	struct cfg80211_registered_device *rdev;
- 	struct reg_beacon *pending_beacon, *tmp;
-+	LIST_HEAD(pending);
- 
- 	/* This goes through the _pending_ beacon list */
- 	spin_lock_bh(&reg_pending_beacons_lock);
-+	list_splice_tail_init(&reg_pending_beacons, &pending);
-+	spin_unlock_bh(&reg_pending_beacons_lock);
- 
--	list_for_each_entry_safe(pending_beacon, tmp,
--				 &reg_pending_beacons, list) {
-+	list_for_each_entry_safe(pending_beacon, tmp, &pending, list) {
- 		list_del_init(&pending_beacon->list);
- 
- 		/* Applies the beacon hint to current wiphys */
-@@ -3190,8 +3202,6 @@ static void reg_process_pending_beacon_hints(void)
- 		/* Remembers the beacon hint for new wiphys or reg changes */
- 		list_add_tail(&pending_beacon->list, &reg_beacon_list);
- 	}
--
--	spin_unlock_bh(&reg_pending_beacons_lock);
- }
- 
- static void reg_process_self_managed_hint(struct wiphy *wiphy)
-@@ -3580,8 +3590,11 @@ static void restore_regulatory_settings(bool reset_user, bool cached)
- 	for_each_rdev(rdev) {
- 		if (rdev->wiphy.regulatory_flags & REGULATORY_WIPHY_SELF_MANAGED)
- 			continue;
--		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG)
-+		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG) {
-+			guard(wiphy)(&rdev->wiphy);
-+
- 			restore_custom_reg_settings(&rdev->wiphy);
-+		}
- 	}
- 
- 	if (cached && (!is_an_alpha2(alpha2) ||
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 735e114962676..9e79f833122b2 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_FIXED_RATE),
+ 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
+ 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
++	DEVICE_FLG(0x0fd9, 0x0070, /* Elgato Wave:3 */
++		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
+ 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
 -- 
 2.53.0
 
