@@ -1,80 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859632;
-	b=SehZpjHqYLtMIAyT99VKhLaVm8QUTQljpiT+7h0hJPo+/io1GDRLQj6c9qCkZ73AdoFn
-	 9Wlap9WhricXWDvchUt4u5NsZwbhUlNvkttkdsLicjRIKl3vXEXE/968mNy5FGUPVb/K/
-	 EusBQuGWWu6efAvsWqV+nwJuydPBJnhMaXgj8OCUovkSUkDyusyYoDxfd2yyrJYWnpyMD
-	 dB7Hi5ZEivSaOwZe9GKi9CmhqKsDv8Oscqhu2PAyrcw/qtmkYG2XLckAN1mdOPgfnFCYk
-	 6gdIZWnDTl0Jrvv6C+XRtpHwqIb9ly5XgihBoIhqbqqCZ1G2+HYvYrKBPDNyc3DhvaQ==
+	t=1797859644;
+	b=1tnRWJDkE7zKDnj2+ozDH8j/Ngqa+CWjiF9dcpceqjdTTjcFqyd3XdRraK+IcLk7+XwA
+	 9IG9jLqw6fVmatVYLDwBF/mpA+sBqPdxbga2mxylkmnfOudopV7rABvB0shinDNw7yucq
+	 cAaFkv2NGvbifBlXG2aWNzXv4E4weZ33zK+fA75YYPzK0Bm3z+ONz1cqNLZnNmNKaf3DU
+	 ZFEBuNWu4xivnpkpiG4pfP5LMjkMH/TFVi7WN9dDSIWD3lc8yFQrDgqwfbYR7hvjokaZF
+	 Y8xiUfM6gNUZGQOjmM5hASbmwioOIT3U3ynnbiq+HAp8dWgxcIAOcM4qSxd6HXtQIFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859632;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=x3vGb5bLOTMOF1RYFvwfFuTOV00Y5dXAMNSMsivsAbQ=;
-	b=TXoE1z7fUjd5tCyyfORygD8881GRz0ijeaz+trdFnypp1FF+6NovrdEPdprWoC4YGVn4
-	 od5rw4tNflgRdjP3w8Tz79LEbOJmPvsjCodD/p6iTM8NXqJShA2xHad2Tro8wYbwS0cTu
-	 JEMAIrJgxiURz0vSfQjqEpdc5rleh3pDDrkW6ewquvMINK0Eei5+zjvcUoJs9AGwKaijK
-	 cNGDHdDOUH/I+SEo8Dm3URrxetZxBTIj+TdgJFDDO2HtmcGS8JkHFqPheJ+paUOFSUTr+
-	 IkOhClijfRgYLcBY7LFgeo++lD8YMTAwxNzEbsineXOrc3Gl5hDdInkBgUF+nN2ldWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859644;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7q+/dK4LNoYDviVHompKt/Zi/f32053DmeXqjJsL0ks=;
+	b=DOqYsXsy2tDdkYoTpe2pG3lU1nvJ/EkQCD6vgqL+CVv4g60f9yXJ6LFVCBa79GlEddnk
+	 YH+a+zaOnoXRrxu7qsYfIEkend70DMnEhzsK005LEeyR2yAwLfiEvqO+VnQpcm+Jt8g1L
+	 6f9oS68lvGMLrhNG4w1PYInAH3q84ciquoWvH64zCIY8g33ImdaqeGnplDKpKuL0e2kgs
+	 j4Lck6S75ek6wOMUNsdgC1WfiZ8IfyyDo70zXV+4LtOmTqfri5EzxhobJ5jYdE4q3utHI
+	 KZ5dlYz9vUTS2P+si2tZaFR187xsQ5ODa8Sae75SjCwIzh6j2hvsSisNVZrUxbB0d2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n9WH74pn;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZCUh5d6g;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4DF606A333;
-	Mon, 21 Dec 2026 13:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4DF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1087D606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1087D606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n9WH74pn
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZCUh5d6g
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso182876a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:27:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797859632; x=1829395632;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=x3vGb5bLOTMOF1RYFvwfFuTOV00Y5dXAMNSMsivsAbQ=;
-  b=n9WH74pnMNWJwQKdd9YpwvOf3PSqJdYcNRq9n1mY1BhfH2kfgeCF80Sl
-   Ys+jzKrm32aESTT8s32bIMjth3B7Zc4XRTQz3lWsN2679Wh4kxJgGYn14
-   VAP/crV8+8fe3IWuufLB5l+KA/Y1qyj4B/dcN4M3eDo/g24I3lZS3rpKZ
-   0s+x4zoCy6ar730qqeuBOgqd0z4q3uovMv26RH5iaRGXtdlTB2+0EhgmW
-   5/oJeDkBVLc5rKcQRfgbW0Y6Z6VMPYNdTQffgcNWsfQm0rTrz2R/Cc7yO
-   5lsvihp7odK+pLv24v3iiOquMLgKUKa/FsZt36E9d2AMQr/pskLNoZl4v
-   Q==;
-X-CSE-ConnectionGUID: zOn7bHxNQqKJMQjFGCq0Tw==
-X-CSE-MsgGUID: +bZRRyRgSwOvoUSN5hLYuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6828284"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6828284"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:27:11 -0800
-X-CSE-ConnectionGUID: b81kjdM5R76YeCWNxbVWkA==
-X-CSE-MsgGUID: Fy6ECZI4RB2HxZ9FleKLpA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18626358"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa003.jf.intel.com with ESMTP; 21 Dec 2026 05:27:09 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id C26D899; Mon, 21 Dec 2026 14:27:07 +0100 (CET)
-Date: Mon, 21 Dec 2026 14:27:07 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Josh Pozzolo <sweatshopking@gmail.com>, linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: typec: mux: ps883x: Clear the connection status
- after power-up
-Message-ID: <aykpKweg8E9AuAZw@black.igk.intel.com>
-References: <20261212211059.95984-1-ramonjesusmiranda@gmail.com>
+        d=gmail.com; s=20260707; t=1797859643; x=1798464443; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7q+/dK4LNoYDviVHompKt/Zi/f32053DmeXqjJsL0ks=;
+        b=ZCUh5d6gEP9R+4pUnJK8LZcbACldc6rR+kYjoPzu+yDO7H1lCRjV5z6JiVg8dc31hF
+         YlQPesxxwC2XHtLZP6PpRZDNvUK69i4VDEBmQW/1vsj6yajGCZrqflaxGenl8VRsTn1E
+         SXV4NidadxahtgOr3mmbXbTXNtjdOMfjPILvdxFL4FXRZi1DMGz+2p7uHyTVuNsacns1
+         PBl08VzZyDmegpKY58qChv/BCnDxsCmPosWar54WkXOW6X1SNX3Ft7vusgFEMNSAO1Uy
+         6OcKrHtI+yHF/28sXpW81AXWt7esW2H4H7aN/FZsYUGrMDMxDK5b+rrS7ZVEIrd6YT0Y
+         ccww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797859643; x=1798464443;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7q+/dK4LNoYDviVHompKt/Zi/f32053DmeXqjJsL0ks=;
+        b=Bbey964hRKsIZHs+1lEGAAiegEk8jm6PXDZogXiZ5mrmDrm1xsDoRQMdvLJtcucqwH
+         1CVHEIgfElOKBVUKwQu0AWnszET8w4LGJnlbOw5az6/ny0jUSHcL0gnZgiedHa3lV9dn
+         xWouAz8zCgComFaMYc0HuI67fzN7CdJ8b98bDvgtuQ3VVUWIiw6ys4smE3y8eshVVyZ8
+         UWcHW23cJxGhgsLYD+eaCSRlCWJrMAoI4NO5uSLeg5YhanVfwWUgHufTCHfGahmN/Wwz
+         LHUyajoDP/bQ5YJYGAUYuL3nysY/XAbgdIpXFVEvhjHxcfB41upjV3g/3h1OQiRP6ZO9
+         gj/w==
+X-Forwarded-Encrypted: i=1; AL+hErGBtEYnYseiwucvkH3ILNDDdrHx6iuMGF9/0o5W4UBnW7im0r1uN4x2y4vy3eH/LScozo367/TO8DUkBdU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOvCCKQzXRnmU7lIw27Dfilln18RL1W3G9z5KdJNOGOWEtXBXh
+	9tgXIrFRnDeDWCyJ1i8xEEAzqHH74Trr1MqFwMxjtmH06B9XBxXKAbdX
+X-Gm-Gg: AZFdTZeuoNuKj2BXL6vwc80Vop+Hu5nhhHkfaLZCgydZNvN4KZDSMykBHHGV7Xq1dDh
+	KFM27FQndUDCd+5QvPszvkoBLZeuWM624LuOiRqF+JNgNlhLEv38yNJwSiul2XwYzQxVXVoubs8
+	Gy6STo998drP21J6lTMN0N0pjmSDpsOH5XfGgog8jkD5pG+QgVKDPB2kQYewH7M1iZ2RYAbSK3u
+	9IJ8qFR+S2M2ODcfkinPdTAgjRm/BkJas3PbToKUcYt4R0HVXBlKQj8u7ytvkVm4TF7orO7W9tF
+	IDKq42x2/VyKk1gAJ+QqLIkmeEYuNQEOjewudL1z8beCGUJsW/4O5XPLQaGpOT7esFFcuSR8i5g
+	RXal4R8KE3iTXufdxQJ/NcZK30NXk9CS1wwn6cKRmIwEAaAz7plZICXTv/EhTvJrRhu6m+OxSXM
+	mGOlQKHUNjrjq5QGf6rfTCdG4CQW4riLK1/fM3XWlLjXkldXT7sl/7S0dxJEz6R16X1ELUMbazt
+	Kr/W3Z6QVaF7xDqL8msZcSxV5T3HYZxvtkHs6buhh3KaqIP6Ype1K3xkCL6cnqXC5meomQ2BaOR
+	kX7jngShaCrXrd6B2TACLnYUilK5t1bKkt4Z+F82dEAfJwvzsp6wOgTIgnxHP3vq5T3BsvHYeOA
+	b6jI=
+X-Received: by 2002:a17:90b:4a48:b0:3bb:76fa:c3de with SMTP id 98e67ed59e1d1-3bb76fad270mr3231751a91.34.1797859643011;
+        Mon, 21 Dec 2026 05:27:23 -0800 (PST)
+Received: from localhost ([2.27.148.108])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7d64c49dsm3484141a91.3.2026.12.21.05.27.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:27:22 -0800 (PST)
+From: Han Gao <rabenda.cn@gmail.com>
+To: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
+Cc: Han Gao <rabenda.cn@gmail.com>,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	guoren@kernel.org,
+	qingfang.deng@linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the C908
+Date: Mon, 21 Dec 2026 21:27:11 +0800
+Message-ID: <20261221132715.34498-1-rabenda.cn@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261221121140.36526-1-matjss3346@gmail.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,94 +106,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261212211059.95984-1-ramonjesusmiranda@gmail.com>
 
-On Sat, Dec 12, 2026 at 09:10:59PM +0000, RamÛn Jes˙s Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> 
-> Since the retimer is powered off while nothing is connected, it gets its
-> final configuration right after power-up. On a Surface Pro 11, a USB 3
-> device plugged in with the reversed orientation is then not detected at
-> all. The normal orientation works.
-> 
-> Write a disconnected state and wait 10 ms before the real configuration.
-> 
-> sweatshopking reported the problem on the same machine and proposed a
-> similar fix.
-> 
-> Written with the help of an AI coding assistant (Claude).
-> 
-> Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
-> Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off when not in use")
-> Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-> Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> ---
-> 
-> Notes:
->     Applies on top of Jens' "usb: typec: mux: ps883x: add VDDIO
->     stabilizing delay on power-up". The tests below already had his delay:
->     it does not fix the reversed case on its own.
->     
->     Changes in v2:
->     - Rebased on top of Jens' patch.
->     - Put the retimer back in reset if clearing fails (sashiko).
->     - Added Jens' Tested-by.
->     - v1: https://lore.kernel.org/all/20261212091405.4182165-1-ramonjesusmiranda@gmail.com/
->     
->     Tested on a Surface Pro 11 (X1E80100), 7.3.8 based kernel, USB 3 SSD
->     at 10 Gbps, with the delay as a module parameter:
->     - reversed, port 1: 0/3 without the change; 5/5 with 100 ms, 1/1 with
->       10 ms, 1/1 with 1 ms
->     - reversed, port 0: 0/1 without, 1/1 with
->     - normal orientation: works with and without
-> 
->  drivers/usb/typec/mux/ps883x.c | 17 +++++++++++++++++
->  1 file changed, 17 insertions(+)
+On Mon, 21 Dec 2026 13:11:40 +0100 Mateusz Trzesi≈Ñski <matjss3346@gmail.com> wrote:
 
-I can't apply this. Can you please rebase.
+> The C908 implements Zicbom, so the kernel uses cbo.clean and friends for
+> devices that do not snoop the caches. But on this core the data of a
+> clean can still be on its way to the memory after a fence, and even
+> after the write to a device register that follows it. The device then
+> reads what was in the memory before.
+> 
+> On a Siflower SF21H8898 about one of 140,000 packets sent by the CPU
+> left the Ethernet port with 16 to 200 bytes of old memory contents.
+
+This issue does not occur during testing on the Zhihe A210/Canaan K230.
 
 Thanks,
+Han
 
-> diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-> index 9c0a78e19546..988c7a6b259e 100644
-> --- a/drivers/usb/typec/mux/ps883x.c
-> +++ b/drivers/usb/typec/mux/ps883x.c
-> @@ -190,6 +190,7 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
->  			    int cfg1, int cfg2, bool reset)
+> 
+> In floods of 200-byte packets, with this between dma_map_single() and
+> the write of the descriptor:
+> 
+>   nothing     23 bad packets of 3.4 million
+>   dma_wmb()   13 of 1.4 million
+>   mb()         8 of 1.4 million
+>   th.sync.s    0 of 2.0 million
+> 
+> The cache operations for the older T-Head cores end with th.sync.s. The
+> C908 has the same instructions, so use these operations there too. They
+> take precedence over the Zicbom ones. With this patch there was no bad
+> packet in 3.5 million.
+> 
+> An AI assistant (Claude) helped to find the bug, write the patch and
+> test it.
+> 
+> Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
+> Signed-off-by: Mateusz Trzesi≈Ñski <matjss3346@gmail.com>
+> ---
+> v3:
+> - write the id of the C908 so that it fits into unsigned long on 32-bit
+>   kernels too, no other change (warning from the kernel test robot).
+> - v2: https://lore.kernel.org/linux-riscv/20261219133601.1600094-1-matjss3346@gmail.com/
+> 
+> v2:
+> - use the existing T-Head cache operations instead of a new erratum that
+>   adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
+> - v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss3346@gmail.com/
+> 
+> I found this with IPsec: the bad packets failed the integrity check, and
+> a capture showed old plaintext, or parts of older packets, where the
+> ciphertext should be.
+> 
+> Tested on 6.18.68 on a Banana Pi BPI-RV2, with CONFIG_RISCV_ISA_ZICBOM
+> enabled too. The speed of NAT and IPsec did not change. On for-next I
+> only built it, because the SoC is not supported in mainline. I have no
+> other board with a C908 (such as the K230) and no errata document from
+> T-Head, so the description is based on the tests.
+> 
+>  arch/riscv/errata/thead/errata.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/errata.c
+> index 6f1c683f0ec0..5e5984b8225b 100644
+> --- a/arch/riscv/errata/thead/errata.c
+> +++ b/arch/riscv/errata/thead/errata.c
+> @@ -24,6 +24,8 @@
+>  #define CSR_TH_SXSTATUS		0x5c0
+>  #define SXSTATUS_MAEE		_AC(0x200000, UL)
+>  
+> +#define THEAD_C908_ARCH_ID	(BIT(BITS_PER_LONG - 1) | 0x09140d00)
+> +
+>  static bool errata_probe_mae(unsigned int stage,
+>  			     unsigned long arch_id, unsigned long impid)
 >  {
->  	struct device *dev = &retimer->client->dev;
-> +	unsigned int reg;
->  	int ret;
+> @@ -112,7 +114,11 @@ static bool errata_probe_cmo(unsigned int stage,
+>  	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
+>  		return false;
 >  
->  	if (reset) {
-> @@ -204,6 +205,22 @@ static int ps883x_configure(struct ps883x_retimer *retimer, int cfg0,
->  		ps883x_release_reset(retimer);
+> -	if (arch_id != 0 || impid != 0)
+> +	/*
+> +	 * The C908 also has Zicbom, but a fence does not wait until the data
+> +	 * of a cache clean has reached the memory. th.sync.s does.
+> +	 */
+> +	if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
+>  		return false;
 >  
->  		retimer->in_reset = false;
-> +
-> +		/*
-> +		 * Start from a disconnected state. Without it, a USB 3
-> +		 * device plugged in with the reversed orientation is not
-> +		 * detected.
-> +		 */
-> +		for (reg = REG_USB_PORT_CONN_STATUS_0; reg <= REG_USB_PORT_CONN_STATUS_2; reg++) {
-> +			ret = regmap_write(retimer->regmap, reg, 0);
-> +			if (ret) {
-> +				dev_err(dev, "failed to clear conn_status_%u: %d\n", reg, ret);
-> +				ps883x_reset(retimer);
-> +				return ret;
-> +			}
-> +		}
-> +
-> +		fsleep(10000);
->  	}
->  
->  	ret = regmap_write(retimer->regmap, REG_USB_PORT_CONN_STATUS_0, cfg0);
+>  	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
+> 
+> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
 > -- 
-> 2.43.0
+> 2.47.3
+> 
+> 
+> _______________________________________________
+> linux-riscv mailing list
+> linux-riscv@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-riscv
+> 
 
--- 
-heikki
+Sent using hkml (https://github.com/sjp38/hackermail)
