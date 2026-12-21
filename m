@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875013;
-	b=jOz0PlIBgr3X+yBpW5CpB5mluYNipxjyx7T/IMnRJMK6SYHAjMB/YN29WtuGmIQZfZk1
-	 /1s59bGB7UB00uIazsAm1vXclk7bL+OoAuXULmFlcyj+19KTt0VHw0Jc5g7AeMsNEijCD
-	 c5oIlLaGIg1hiJIYBLfXzQInkgvsL9BvBKK4XNyxpXsvqWQxPg21caH1nkOozE5mFyFTg
-	 WwajzFzaDyzbmTE/LpvfYMm/VUPT05pJPzoitr5+F1WPkKbyPVp2lhDoDmNfzFEAvnO0k
-	 PuqTYzTuWDcUfKaSsET94oJ6JLf9Ei85qjyuKfs56buCvH0jFrhcKMeoX4tacluBweQ==
+	t=1797875020;
+	b=bQhaD8Xv/nIncyNydxiF/vENKCQOrbggQ3bpWc/Y6AbzQQS450l1ese0kNorYyF8BPlw
+	 bCaLO1UwFiHOvLRRJPzGuXpetZBjrOhaqOXgUKs8IDq4DuPSsljW/zL8l+i0dUY+Xz2wL
+	 jKP7kAutZvXAf4RRKnKsbzN8ssPRWOGnhtrMHKgS469GPAB0og3Uyv+r5WJqw+SqiStgv
+	 JBTwHqUKzyYIl7XfefLqsn4wjiyxOI+VfvHhR/aANY865xSJ/wpYswuHAWdR4WLYH9JPv
+	 CBEV7mAD8qx2f9MI8BBHNC6pDTp2xPt4rrI00w8y649/BimO0Rx4dbDZAcvT7VzDdvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875020;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mqoN+Pg7ZGUVWaZAQsMvQPRo5YTDtBiaZm4QhShW71o=;
-	b=2ev7ryqeRZVDC0qNHNFoctJb67BSkfh7/GmA/mKyUua68lco5tctFSBC7Xs5yUn7WvWW
-	 F/uPo15Mq5e9LAMsKBiyLnS0rVCGDQQzu8InQOoLMnxN3G7d00xJiWKJg2jKpemT6n+Xh
-	 5vzqPu4yD1DPeRQ0cGbgx9JFUYNqae21l3/TpjOiqMnyfE20hrgkS4gyTcimBWImlCXCg
-	 Pc6Dl5MU9uPc4Vz3QonLh1vMZ2ChsFCAAi8q5pZgnM4Y+QE4OeJ0iyNoG1V/g2QR9Ue1E
-	 5JzV9fCbPFrkOBQtaP/RPt8vkQYlVPl5QoxebzFneYvPyC899jVQnfNyksCa5GQgfwg==
+	bh=tdKIErGMjY2V6Y+PwyegABxjj9ztNWlzcvqE0kAdxL0=;
+	b=oC6wvlqRxqb6W62HnO9FdLZqI8W5e5xo07iukn4lVAFXsp0dHtxrFzAtk46rvZhs3hTw
+	 WZpdHYXlCLiapgi/hecBCNhnl5mhl9p/pdYARffJMDS+oLLf6DKW+EIym2/7LH5geYwvQ
+	 obsGXqCnOWT3KHYj2/zg4IgU+8uLvHbpll5sDo7PZjJIN0kpEEnzRcLXw54Yut+60m6Kr
+	 qI3b4Xxvc/dfO6y2tw787QYPUnCr5kNQLKrs/gVHWTUgy0FoSDsdRg5HSYvBhDE3u+9Rf
+	 dbCjGhEa1rrhnZ3pd2AIsZnYBtMMjY8fqvttIJ4g5pfhPxaCdCG6yW1XfOc9UQCOFeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4YOXpmP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXgaEnJj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A6D60C7B8C;
-	Mon, 21 Dec 2026 17:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E34F608792C;
+	Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4YOXpmP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5371F00AE9;
-	Mon, 21 Dec 2026 17:43:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXgaEnJj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330A11F008B5;
+	Mon, 21 Dec 2026 17:43:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875013;
-	bh=mqoN+Pg7ZGUVWaZAQsMvQPRo5YTDtBiaZm4QhShW71o=;
+	s=k20260515; t=1797875020;
+	bh=tdKIErGMjY2V6Y+PwyegABxjj9ztNWlzcvqE0kAdxL0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C4YOXpmPXTaHDTH3wu+b8vPelxhunTXZnCrseY2goGDynDr386wlCCuTgRKJb4PuN
-	 Sf0yEumYA3M33sV7bVyNJh9YuKtW0DEB8C447u3HlNddUUIzhjUdsAG2QYOPTvn0Da
-	 OOgbeYuwAlHwC0EKnuZ8uL6W6O+cKoW1CWKkUNcg1D85CrFvD3ysn9H+KqiA9MzRxu
-	 BBv7uG20+wz61Qnfa+RKeIFLZM8mEGqf5KASgHBK9LVYis+k69fpyoJ938zLVs9q/X
-	 jNJjkY2SjY/qHlN5mnKZhdPPS9hm4utDRW4ROKIZ8T94UawvuEqk/FUkjtGagv+o11
-	 B4auQMCPZBGCQ==
+	b=BXgaEnJjBARRSlxAII3brhBCdrZTVT9pcus4x7pve9O8MsURrBJtN4QILsI/8misE
+	 Osu3x36BGzTtiRXLd+mLEqTF3HTw7ZE5XZeBbDsZ2PS4kbfsMyYjM07RqQJO+uIP6o
+	 k3iACQAiLQLb4nE7CytFnSr9S61dD6CO/JeYEOTyDvfJ5SdVh3Q8HAxN9tjDwsG+Pe
+	 Fp3+HENt1Kt84TWMLg2BtEDIfbq5e9VGmGkhSKIOmFS8gb+w+Skv2g8NsEUJlRnUZz
+	 mTs6pSCPol+k495qdao6rK0ZcdGJhed1O4jlJNfIwM9hFsT7WDubeEoNYBCUN/i+EL
+	 cuGH2NC623JqA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ian Rogers <irogers@google.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+Cc: Mark Brown <broonie@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] tools build: Fix timerfd feature detection with clang
-Date: Mon, 21 Dec 2026 12:05:07 -0500
-Message-ID: <20261221171316.1184659-992-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: lib.mk: Don't fail install if no modules were built
+Date: Mon, 21 Dec 2026 12:05:11 -0500
+Message-ID: <20261221171316.1184659-996-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,287 +70,226 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ian Rogers <irogers@google.com>
+From: Mark Brown <broonie@kernel.org>
 
-[ Upstream commit c5429ac2d1f03b91dcb3dd8ba0a970eac433414f ]
+[ Upstream commit 62d432038329456b71643f77ae586165fb1c2c35 ]
 
-Clang's uninitialized-const-pointer warning causes a feature test to
-fail when building perf with clang. This disables support for 'perf
-kvm stat live'. Add default initialization to new_value as a
-workaround.
+The install rule for TEST_GEN_MODS_DIR copies *.ko from the directory
+with rsync which fails if there are no modules, for example because the
+directory's Makefile skipped building them. Only run rsync if there is
+something to install. This currently affects the livepatch suite but it
+seems sensible to fix here for added robstness.
 
-  test-timerfd.c:15:30: error: variable 'new_value' is uninitialized when passed
-			       as a const pointer argument here
-			       [-Werror,-Wuninitialized-const-pointer]
-     15 |         if (timerfd_settime(fd, 0, &new_value, NULL) != 0)
-        |                                     ^~~~~~~~~
-  1 error generated.
-
-Signed-off-by: Ian Rogers <irogers@google.com>
-Link: https://lore.kernel.org/r/20260910213907.3206529-1-irogers@google.com
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Link: https://lore.kernel.org/r/20261014-kselftest-lib-no-modules-v1-1-e4f7208dcb56@kernel.org
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c5429ac2d1f0` to the checked-out Linux v7.3.6 tree.** With
-Clang 22, perf’s `feature-dump` reported `feature-timerfd=0` and warned
-that `perf kvm stat live` was disabled. Applying the one-line
-initializer changed that result to `1`. Every other feature result
-stayed the same, including `feature-libtraceevent=1`, the other
-requirement for live mode.
+I recommend backporting this to 7.3.6 (YES). It is a one-line fix to the
+selftests install rule; it makes no kernel runtime change and applies
+cleanly to this tree.
 
-### Phase 1 — Commit message
+**The bug, confirmed in this tree.** The module install rule in
+`tools/testing/selftests/lib.mk:158` runs `rsync test_modules/*.ko`
+unconditionally. In this tree the livepatch `test_modules/Makefile`
+deliberately skips building when `KDIR` (`/lib/modules/$(uname
+-r)/build`) is missing. That skip arrived with 54ee3526796f5 in v6.9. In
+that case the glob matches nothing and rsync exits with code 23. That
+aborts the livepatch install partway: `config` and the include headers
+are never installed. With `FORCE_TARGETS=1` the whole `kselftest-
+install` fails. I reproduced the old and new rules with a small makefile
+and the results matched.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `tools build` is the subsystem prefix. `Fix` is the
-action verb. The stated intent is to restore timerfd detection when
-building perf with Clang. |
-| 1.2 Tags | `Signed-off-by: Ian Rogers <irogers@google.com>`; `Link:
-https://lore.kernel.org/r/20260910213907.3206529-1-irogers@google.com`;
-`Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>`. These are
-the complete trailers. |
-| 1.3 Body | The author supplies the compiler diagnostic. The probe
-passes uninitialized `new_value` to `timerfd_settime()` as a const
-input. Clang diagnoses it, `-Werror` makes compilation fail, and perf
-drops live KVM statistics. The message specifies no affected kernel or
-compiler version. |
-| 1.4 Hidden fix | The fix is explicit. The visible symptom is loss of a
-documented perf command when the underlying timerfd API is available. |
+**Verdict: YES**
 
-### Phase 2 — Diff
+## Phase 1: Commit message
+- **1.1 Subject:** `selftests: lib.mk:`, verb "Don't fail". It fixes a
+  failing install when no modules were built.
+- **1.2 Tags:**
+  - `Link:` points to the lore submission.
+  - Author SoB: Mark Brown (broonie@kernel.org).
+  - Committer SoB: Shuah Khan, the kselftest maintainer.
+  - There is no Fixes:, Reported-by:, Tested-by: or Reviewed-by: tag.
+- **1.3 Body:**
+  - Root cause: the `TEST_GEN_MODS_DIR` install rule copies `*.ko` with
+    rsync, and rsync fails when no modules exist, for example when the
+    directory's Makefile skipped building them.
+  - Symptom: `make install` fails.
+  - Currently affected suite: livepatch.
+  - The fix only runs rsync if there is something to install.
+- **1.4 Hidden fix?** No, it is an explicit build/install fix.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, one hunk, one insertion and one deletion.
-The only modified function is `main()` in [test-
-timerfd.c](/home/sasha/linux-cve/tools/build/feature/test-timerfd.c:7).
-|
-| 2.2 Before and after | `struct itimerspec new_value;` becomes `struct
-itimerspec new_value = {};`. The normal probe path now passes zeroed
-`it_value` and `it_interval` to `timerfd_settime()`. It still compiles
-and links calls to both timerfd functions. |
-| 2.3 Mechanism | This is an initialization bug in a compile-and-link
-feature test. Perf derives the feature flag from the compiler’s exit
-status. It can therefore misidentify a compiler warning as missing
-timerfd support. [Feature-check rule](/home/sasha/linux-
-cve/tools/build/Makefile.feature:9) |
-| 2.4 Quality | The initializer supplies valid input and preserves the
-API checks. All four tested compilers built the corrected probe, and all
-four resulting binaries exited successfully. Regression risk is very
-low. |
+## Phase 2: Diff
+- **2.1 Scope:** one file, +1/−1, in the `INSTALL_MODS_RULE` macro.
+  Surgical.
+- **2.2 Before and after:**
+  - Before: rsync ran whenever `INSTALL_LIST` (the module dir name) was
+    non-empty.
+  - After: rsync runs only if `$(wildcard $(INSTALL_LIST)/*.ko)` is non-
+    empty.
+  - The `mkdir` of the destination directory is unchanged.
+- **2.3 Category:** build fix (selftests install), a logic fix for an
+  empty-glob case.
+- **2.4 Quality:**
+  - The wildcard is evaluated relative to the same working directory as
+    the rsync glob. The install rule depends on `all`, which depends on
+    `gen_mods_dir` (lib.mk:100-101), so modules are built before the
+    check runs.
+  - When modules exist, behaviour is identical; I verified this.
+  - No kernel code is touched.
 
-### Phase 3 — Git history
+## Phase 3: Git history
+- **3.1 Blame:** the rsync line comes from 6727980b67852d (Marcos Paulo
+  de Souza, 2024-01). The livepatch KDIR skip comes from 54ee3526796f5.
+  `git describe --contains` puts both in the v6.9 merge window, so the
+  bug has existed since v6.9.
+- **3.2 Fixes: tag:** none. The effective culprits above are both in
+  this tree.
+- **3.3 File history:** recent lib.mk changes are unrelated (header
+  centralisation, clang warnings). The commit is standalone, not part of
+  a series.
+- **3.4 Author:** Mark Brown is a frequent kselftest contributor and
+  runs CI-facing selftest fixes. It was picked up by the kselftest
+  maintainer.
+- **3.5 Dependencies:** none. It uses only GNU make `$(wildcard)`.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` traces the declaration and call to David
-Ahern’s `87419c9afff1`, “perf kvm: Disable live command if timerfd is
-not supported.” The declaration first shipped in v3.13. It was present
-by v3.13-rc1 and is an ancestor of this checkout. That dates the source
-defect, not the Clang diagnostic. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. Inspecting
-`87419c9afff1` independently confirmed that it introduced the probe with
-the uninitialized declaration. |
-| 3.3 File history | The local history at the current path contains the
-move to `tools/build` (`e6c76d620379`) and an SPDX edit
-(`b24413180f56`). Neither changed the declaration. The candidate is a
-standalone patch. |
-| 3.4 Author | `MAINTAINERS` lists Ian Rogers as a performance-events
-reviewer and Arnaldo Carvalho de Melo as a maintainer. Rogers also
-authored `7e1f74bbbed7`, a fix to the feature-check build rules.
-[Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:21389) |
-| 3.5 Prerequisites | The patch references no prerequisite commit. The
-local probe is byte-identical to the candidate’s parent, and the one-
-line patch passed the build checks on its own. |
+## Phase 4: Mailing list
+- **4.1** `b4 dig -c 62d4320383294 -a` finds a single revision, v1
+  (2026-10-14). The only reply is Shuah: "Thanks. I picked this up for
+  7.4-rc1". There were no NAKs or concerns.
+- **4.2** It was sent To Shuah Khan, Cc linux-kselftest and LKML, so the
+  maintainer reviewed and applied it.
+- **4.3** No bug report link; the trigger is described in the commit
+  message.
+- **4.4** Standalone patch.
+- **4.5** The lore subject search for stable discussion timed out, so
+  stable-list discussion is unverified.
 
-### Phase 4 — Mailing list
+## Phase 5: Semantic analysis
+- **5.1** The only change is in the `INSTALL_MODS_RULE` macro.
+- **5.2 Users:** the macro is used by `INSTALL_RULE`, which runs from
+  `install:` in every selftest that sets `TEST_GEN_MODS_DIR`:
+  - livepatch (`test_modules`)
+  - mm (`page_frag`)
+  - net/bench (`page_pool`)
+- **5.3** The callees are `mkdir` and `rsync` only.
+- **5.4 Reachability:** `make kselftest-install` or `make -C
+  tools/testing/selftests install` on a build host without
+  `/lib/modules/$(uname -r)/build`, which is typical for CI and cross
+  builds. The top-level loop (Makefile:293-303) hides a per-target
+  failure unless `FORCE_TARGETS` is set; with it, the whole install
+  exits.
+- **5.5 Similar patterns:** the mm/page_frag and net/bench Makefiles
+  have no skip logic, so they fail at build time rather than install
+  time. Livepatch is the one currently hit, as the commit says.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the submission by patch
-ID. `-a` found only v1. The retrieved thread contains the submission, an
-automated review reporting no issues, and Arnaldo’s reply accepting it
-into `perf-tools-next`. Neither reply raised an objection or nominated
-it for stable. [Submission](https://lore.kernel.org/r/20260910213907.320
-6529-1-irogers@google.com) · [Maintainer
-reply](https://lore.kernel.org/r/aqWyyC4n0XvAFvux@x2) |
-| 4.2 Recipients | `b4 dig -w` confirmed that perf maintainers,
-Clang/LLVM maintainer Nathan Chancellor, and the `linux-perf-users`,
-`linux-kernel`, and `llvm` lists were included. The thread establishes
-Arnaldo’s response. Recipient status alone establishes no review or
-testing. |
-| 4.3 Bug report | The commit links to the author’s submission, which
-includes the diagnostic. An archive search for the diagnostic and
-`timerfd_settime` returned the same three messages. The number of
-affected users is unknown. |
-| 4.4 Series | The matching submission is a single patch. The revision
-and subject searches found no companion patch or later revision. |
-| 4.5 Stable discussion | The original thread contains no stable-
-specific discussion. Direct stable-archive searches returned HTTP 403 or
-404, and the web search found no indexed result. Wider stable-list
-discussion remains unverified. |
+## Phase 6: Local tree
+- **6.1** v7.3.6. The buggy line is present at lib.mk:158, and the
+  livepatch skip logic is present.
+- **6.2** `git apply --check` succeeds with "Hunk #1 succeeded at 155
+  (offset -1 lines)".
+- **6.3** No earlier or alternative fix is in the tree.
 
-### Phase 5 — Code semantics
+## Phase 7: Subsystem
+- **7.1** `tools/testing/selftests`. This is test infrastructure:
+  peripheral for kernel runtime, but important for stable validation CI.
+- **7.2** Active; lib.mk changes regularly.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only the feature probe’s `main()` changes. |
-| 5.2 Callers | The build compiles the probe individually as `test-
-timerfd.bin`. The aggregate test also includes the same source as
-`main_test_timerfd()` and references it from its own `main()`. Feature
-detection uses compilation and linking. [Individual
-target](/home/sasha/linux-cve/tools/build/feature/Makefile:303) ·
-[Aggregate test](/home/sasha/linux-cve/tools/build/feature/test-
-all.c:73) |
-| 5.3 Callees | The probe calls `timerfd_create(CLOCK_MONOTONIC,
-TFD_NONBLOCK)` and `timerfd_settime(fd, 0, &new_value, NULL)`. A zero
-initial expiration leaves the timer disarmed. [Probe](/home/sasha/linux-
-cve/tools/build/feature/test-timerfd.c:9) · [Timer
-setup](/home/sasha/linux-cve/fs/timerfd.c:231) |
-| 5.4 Reachability | A successful check defines `HAVE_TIMERFD_SUPPORT`.
-`cmd_kvm()` dispatches `stat` to `kvm_cmd_stat()`, whose `live` branch
-calls `kvm_events_live()` only when timerfd and libtraceevent support
-are both compiled in. This connects the build failure directly to the
-missing command. [Build condition](/home/sasha/linux-
-cve/tools/perf/Makefile.config:823) · [Command
-dispatch](/home/sasha/linux-cve/tools/perf/builtin-kvm.c:1984) |
-| 5.5 Similar code | The runtime helper `perf_kvm__timerfd_create()`
-already assigns all four seconds and nanoseconds fields before calling
-`timerfd_settime()`. The defect is confined to the probe in this
-comparison. [Runtime helper](/home/sasha/linux-cve/tools/perf/builtin-
-kvm.c:1317) |
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** anyone installing kselftests (livepatch
+  target) without kernel-devel headers, mainly CI farms and distro test
+  packaging.
+- **8.2 Trigger:** deterministic whenever `KDIR` is absent. This is not
+  a security issue.
+- **8.3 Severity:**
+  - The selftest install fails and the livepatch install is left
+    incomplete (`config` and includes are missing).
+  - With `FORCE_TARGETS`, the entire install aborts.
+  - Kernel runtime is unaffected, so this is MEDIUM for test
+    infrastructure.
+- **8.4 Benefit vs risk:** moderate benefit (stable trees are validated
+  with kselftests, and this removes a spurious install failure). Risk is
+  essentially zero: one makefile line, identical behaviour when modules
+  exist, no kernel code.
 
-### Phase 6 — Local applicability
+## Phase 9: Synthesis
+- **For:**
+  - It fixes a real, deterministic install failure present since v6.9
+    and in this tree.
+  - It is a one-line build/install fix in an exception category stable
+    routinely takes.
+  - The maintainer applied it with no objections.
+  - It applies cleanly, and I checked its behaviour directly.
+- **Against:** it affects only selftests and has no kernel runtime
+  impact.
+- **Unresolved:** whether it was discussed on the stable list (the
+  search timed out).
+- **Stable rules checklist:**
+  1. Obviously correct: PASS (verified by a standalone make
+     reproduction).
+  2. Real bug: PASS (rsync error 23 when no `.ko` exists).
+  3. Important: PASS under the build-fix exception (the selftest install
+     breaks).
+  4. Small: PASS (+1/−1).
+  5. No new features: PASS.
+  6. Applies: PASS (clean, offset −1).
+- **Exception category:** build fix (selftests install).
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. The checkout contains the uninitialized declaration at
-[line 9](/home/sasha/linux-cve/tools/build/feature/test-timerfd.c:9). |
-| 6.2 Backport difficulty | Clean apply. The checkout and the candidate
-parent both have probe blob `9c72c697a9df`. `git apply --check`
-succeeded with the upstream diff. |
-| 6.3 Equivalent fix | The local source still contains the defect, and
-the unmodified local build reproduced the false negative. There is no
-effective alternative fix in this checkout. |
+## Verification
+- [Phase 1] Read the commit message and tags; there are no Fixes:,
+  Reported-by: or Tested-by: tags.
+- [Phase 2] Read the diff: one line in `INSTALL_MODS_RULE`, rsync now
+  guarded by `$(wildcard ...)`.
+- [Phase 2] Reproduction with a standalone makefile:
+  - Old rule on an empty module dir gives `rsync ... link_stat ...
+    failed`, code 23, and `make` fails, so later recipe lines never run.
+  - New rule returns 0 and continues.
+  - New rule with an `a.ko` present still copies it.
+- [Phase 2] lib.mk:100-101 confirms `all` depends on `gen_mods_dir`, so
+  modules are built before install runs.
+- [Phase 3] `git blame` shows the line came from 6727980b67852d. `git
+  describe --contains` puts it and 54ee3526796f5 (livepatch KDIR skip)
+  in the v6.9 merge window, and both are in this tree.
+- [Phase 3] Located upstream as 62d4320383294 (next-20261016); no
+  follow-up commits referencing it in master for selftests.
+- [Phase 4] `b4 dig -a` found v1 only. A lei fetch of the thread shows
+  Shuah's "picked this up for 7.4-rc1" and no objections.
+- [Phase 4] The lore stable-discussion search timed out: UNVERIFIED.
+- [Phase 5] `git grep TEST_GEN_MODS_DIR` found livepatch, mm/page_frag
+  and net/bench. Only livepatch's Makefile has a skip-build path.
+- [Phase 5] The top-level selftests Makefile install loop (lines
+  293-303) ignores per-target failure unless `FORCE_TARGETS` is set.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch succeeds with offset −1.
+- UNVERIFIED: how often CI hits this in practice, since there is no
+  external report.
 
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to userspace perf tooling. The
-affected command provides live KVM event statistics. [perf-kvm
-documentation](/home/sasha/linux-cve/tools/perf/Documentation/perf-
-kvm.txt:63) |
-| 7.2 Activity | The latest 20 local `tools/build` history entries
-include feature-test corrections and removals. The timerfd probe itself
-has retained this declaration since its introduction. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of perf binaries built with an affected Clang
-configuration who need `perf kvm stat live`. The command also requires
-libtraceevent, which was detected in both full feature-dump runs. |
-| 8.2 Trigger | Building perf as an ordinary user reproduced the
-failure. Clang 21.1.8, 22.1.8, and 24.0.0git each rejected the original
-probe under the tree’s flags. No VM workload or timing condition was
-needed. |
-| 8.3 Severity | **MEDIUM**. The build continues and produces a
-configuration that omits live KVM statistics. The observed impact is a
-functional loss in perf. |
-| 8.4 Trade-off | The benefit is concrete for affected builds. The risk
-is very low given the single local initializer, successful probes, and
-identical full feature dumps apart from timerfd. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproduced failure and recovery, a documented
-command affected, exact source match, clean application, and independent
-local compiler checks. **Against:** the impact is limited to one
-optional command and affected builds. **Unresolved:** wider stable-list
-discussion, user count, and end-to-end operation against a running VM. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** The diagnostic
-disappears and the corrected probes run. **2. Real user bug — PASS.**
-The failed check removes the live dispatcher. **3. Important issue —
-PASS.** A build error disables documented functionality. **4. Small and
-contained — PASS.** One declaration in one probe. **5. No new feature or
-API — PASS.** The command and timerfd calls already exist. **6. Applies
-locally — PASS.** The upstream patch applies verbatim. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | **Build fix.** The local stable rules explicitly
-include build errors. |
-| 9.4 Decision | Take the upstream change as written for v7.3.6. |
-
-### Verification
-
-- **Phase 1.** Read the full commit object, checked the subject, body,
-  diagnostic, and all trailers against the supplied candidate.
-- **Phase 2.** `git show --numstat` and the full diff established the
-  `+1/−1` scope. Read the probe, timerfd prototype, `itimerspec`
-  definition, and compiler recipe. `git diff --check` passed.
-- **Phase 3.** Used line-range blame, inspected the introducing commit,
-  and checked ancestry against v3.12, v3.13-rc1, v3.13, and `HEAD`.
-  Path-limited file, function, subsystem, and author history established
-  the move, SPDX edit, and related author work. An ancestry check also
-  confirmed the candidate is in mainline history.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all
-  three messages. Direct HTML access failed, but the saved mbox supplied
-  the thread. The first programmatic archive query required b4
-  configuration initialization. After correction, the subject and
-  diagnostic searches recovered the same thread. Stable-list search
-  limitations are recorded in step 4.5.
-- **Phase 5.** With no semcode tool available, searched and read the
-  individual and aggregate probes, make rules, feature flag, command
-  dispatcher, runtime helper, and timer setup. Located the live-mode
-  documentation in `perf-kvm.txt`.
-- **Phase 6.** Confirmed the release from the tag and Makefile, matched
-  the checkout and parent blobs, ran `git apply --check`, and searched
-  local history for an equivalent fix. The checkout’s tracked perf and
-  build sources remained clean.
-- **Phase 7.** Checked the performance-events and Clang/LLVM
-  `MAINTAINERS` entries and the latest 20 path-limited `tools/build`
-  history entries.
-- **Phase 8.** Built before-and-after copies with the local feature
-  rules. Clang 21, 22, and 24git each changed from `0` to `1`. GCC 16.2
-  returned `1` both times. All four patched binaries exited `0` under
-  UID 1000.
-- **Phase 9.** An initial perf wrapper run used the original probe for
-  both builds because the wrapper drops command-line overrides. Repeated
-  the comparison through `Makefile.perf` with explicit probe directories
-  and fresh outputs. Both targets completed successfully. Comparing the
-  [original feature dump](/tmp/timerfd-review.hOLaWqCM/before/perf-
-  direct/FEATURE-DUMP) and [patched feature dump](/tmp/timerfd-
-  review.hOLaWqCM/after/perf-direct/FEATURE-DUMP) showed exactly one
-  difference, `feature-timerfd=0` becoming `1`. Testing covered feature
-  detection and the probe executables. Live collection against a VM was
-  not exercised.
+Cleanup: I couldn't delete the scratch makefile test dir `/tmp/mk-62d43`
+because it had become my working directory and the safety check blocked
+removing it. It's small and safe to remove: `rm -rf /tmp/mk-62d43`. The
+lore scratch dir `/tmp/lei-62d43` was removed.
 
 **YES**
 
- tools/build/feature/test-timerfd.c | 2 +-
+ tools/testing/selftests/lib.mk | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/build/feature/test-timerfd.c b/tools/build/feature/test-timerfd.c
-index 9c72c697a9df1..f88e8cc63ef3d 100644
---- a/tools/build/feature/test-timerfd.c
-+++ b/tools/build/feature/test-timerfd.c
-@@ -6,7 +6,7 @@
+diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
+index 79f3a509da494..87733beedf587 100644
+--- a/tools/testing/selftests/lib.mk
++++ b/tools/testing/selftests/lib.mk
+@@ -155,7 +155,7 @@ endef
  
- int main(void)
- {
--	struct itimerspec new_value;
-+	struct itimerspec new_value = {};
+ define INSTALL_MODS_RULE
+ 	$(if $(INSTALL_LIST),@mkdir -p $(INSTALL_PATH)/$(INSTALL_LIST))
+-	$(if $(INSTALL_LIST),rsync -a --copy-unsafe-links $(INSTALL_LIST)/*.ko $(INSTALL_PATH)/$(INSTALL_LIST))
++	$(if $(wildcard $(INSTALL_LIST)/*.ko),rsync -a --copy-unsafe-links $(INSTALL_LIST)/*.ko $(INSTALL_PATH)/$(INSTALL_LIST))
+ endef
  
- 	int fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);
- 	if (fd < 0)
+ define INSTALL_RULE
 -- 
 2.53.0
 
