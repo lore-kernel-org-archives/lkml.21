@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797860611;
-	b=P9ptjV6nwCPhy2doLjAGFe+s4xpIqdTwdeN1J5j7/64x6hIYydpw6QAbLmyZq7LhOEcC
-	 l1mtgTevY66poYVCbB7AnE9OolDDVNWgu81LGSXUMA/E2Sed3qpZZ7R9mi74ImJxXndsC
-	 Yie3O/pO+btJpWctkWhbKkhskoRtUtnAi2F0AV+s+WSKfGlahdTMIiApjZmLN86gcSaH5
-	 PrIQEGCf2zn1PXp0fTJ3W2lKENspxKb4/E4czSClymKXhTCAhfp4KaW/XQ/UcWVV4rY9A
-	 w/rslIQbWCbqhmBNs7I8QopixNB1q71EF/SK3IJfQOSY9kgaMHwprieD9tb/ozA0EjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860611;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797860665;
+	b=b+ULTXSO5ZOnlTzDZbFDcG9ILDgZCSyClAqPX+kx0dumr1nGMtBKrbuil4xCYpWgyzu2
+	 tW4DEi1ihTfNYiOGZvj79cvKhKxD6Eez28cSLZtsE2Z0ZgBWq6iH2+E8xTIl4TjufgWBc
+	 glDFivAyueauzoP2azfG0MWSpdaW/noKC3bBPU1f1RWZrmb/KTRNel/x1F4uBBpC/SYO+
+	 ABJkkKjtqZ+AAeW4/OQG41cMyXSIxxr+10Gx2aeC/mkDXMPH0lpO5H1Jsep7TEp+Zi/pB
+	 okRhNzEwYPJagIXluBtpP0M4nxgEtu6LvWjGLiniMFg1eeHB2FajKI0BWJ92/6ofgRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nj/un18nOWXeQRj+FaV/wFrFNz8lxxDvf2xzlxE/FHE=;
-	b=1wJffmM6007xIAM07nSLzPQcXDVhbP8gDNuuPLVnlbDwrP3q3cey38k2aFJEqRgp1c6w
-	 8d04Bt4vWG/fHtcG61J7fSNI3w6Qt+QpZl5DRNmMiroupJOcp/Gp6M0R8u/VR9yv2YLRT
-	 w/tEW09lNoLMVDXDLBlZjEHG3g/EH2rU3bvcjKfj7k+SLRESBdkVGXXLpKiEi0Kg+gCW5
-	 v3AhVcEp7NQf4Cqk/fd3afRLFDpVbx1TkuqgZOsmwot0bmLdLk2XB9PO8I64S2nuBu+rc
-	 OrqryD9RgLLThMzWFvWa2cScZAQ8ieNl+0Jbq4lMp7P0w8grNtK2hLJ3eq/QeKJmS+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=fireburn.co.uk;
-	spf=none smtp.mailfrom=fireburn.co.uk;
-	dkim=pass header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=j9nLOqB5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
+	b=jY1eLq1f+grs0EwPrZBKH5y0tVG90vkT4urb/B2sldEXyv+mFIUnVv0x30Tqfgy8IYG9
+	 dyWQv4HheRm7EpoIcgHZ348SKZvYC+DfXZNYIRKWseLJV8+Inbu1Z77RbiYd4lbh8MyWi
+	 jDpHQivE1X5oL+E01UFPIl4YVJBk1XOp2xDToDB5KrDayHtSBjtpuMXgqVHezBzheiizI
+	 DC8k/sr43OnY3gc1zRQJcJGKEtwpe8N7WtLLpVpVew3IMwf0slxjsCYATMvYViD2qbnLd
+	 jwhf80tCJye1nKfgX9J7GbTeWMsSmcXwFniLlEi+qAB6BqUFSeEyKDTjEKUrCCeYptA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gagEwNz5;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648F9606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fireburn.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=fireburn.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E08606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E08606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=j9nLOqB5
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso1984192a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:43:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797860611; cv=none;
-        d=google.com; s=arc-20260327;
-        b=azpLkl9E1b0XWMS4CIeXo+JcTsBCIScziBwnHfA19DGoGXVj2g55J3eIq67VRBn4J7
-         M+Hpq/J5O8AUbndYKI8OEmXEin3jBMIDHSNeNhE6pokqeix9SGl/tiMn1J+NyBsHP/1z
-         409mFqI8wGOyIlQMkGzpZ2PzuDnqqQ7IXpYh4YJXFalhw/u3Wm/UUUJfmpJGf4jgJJ6/
-         mXin4UrKkSt2DXxugdxg9nMJDAGSfbOe80ecvj9p58un3HtZM8ebe0UM1OvKB2BebTUb
-         YiiOTKTAosTR5PJjiSQr6vk7AOhV3m5KdFZeSWHkjRjcjECJt5sLbeNGBOeADX3jVwqD
-         pAug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nj/un18nOWXeQRj+FaV/wFrFNz8lxxDvf2xzlxE/FHE=;
-        fh=7oW3lb1Dw05TR2YPURScUq4mrWqMjpYdvyllXneqL+U=;
-        b=jO3SuhnJqgMB1E9udbEOnecYuj3Hvra/2JE12gWDMpZ1VTWocToM7pMkUQjJO7EtHb
-         dzLraxT0SiOq6c4cclgLiVn4sj3fPYEk0K1XMF6fd3llC6wRXqv634uwnea09Je6Z9wQ
-         aSWfvub52uBubk0+MUbWXzUKAF+aRMAhdQufJIWbsv4j2ssdPkyT38IVq6rVEjQLUmo9
-         N0mVW029R145VosuXgrHyZUb6f2BlyN2slTtnp7xRw7TmFqmljGX4dvcBZTylbG/viVH
-         tRXKbC+/ITMs4h9kg1CBISww94oIlnvvQRBJLGD9kJQOBfaoFE3wUAy4OomsFpNlwtEu
-         1TWQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gagEwNz5
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ac0618b8fso1588413eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:44:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fireburn-co-uk.20260707.gappssmtp.com; s=20260707; t=1797860611; x=1798465411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nj/un18nOWXeQRj+FaV/wFrFNz8lxxDvf2xzlxE/FHE=;
-        b=j9nLOqB5h0g8EJDx3PUqn7p02GICZFXiWtY0BE4Gt4MVrmcSszUnHeGTmuitKFBVVy
-         sReW6ANsGUK30C8oygVLQvsAcZvKZcxUXHKHwNIMR3vmSFeXaDENXjDGnk18mgWZIIbi
-         d3KqhYy92r82pPo2iQA+KydeTMNVe2GFC3FwjDdKz3YKb7ZL0zCJcHcgpVVlOfnml+v5
-         Dk7407GkRTmodL/1RM04KYWbrKPUdJxT4eHFxAEvqFvOYJkCqUqS9EGubjsY4Uc2jTFB
-         ERfHYW45t97JkOCSKMSkUHRjgEXx1bfqIV7phtB0jitA7xJyEpHZNvOx82aAhD42l/3Q
-         b4Cw==
+        d=gmail.com; s=20260707; t=1797860663; x=1798465463; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
+        b=gagEwNz5ul6VVV/VOmhB1eoti8SAIWnHPOYtMvJxgSpOF4512KtTUeSfZ+3zfKP9um
+         9KjDws/yWT/rYj1EZotnBoixIy4+F/H4WNujI9lplQxQacxg2cpghDwBdzfmSgkqztc9
+         2uwkPbPxL9XXFbgQ6GztKHgOdg2PQNA8q5PMCWLaG4ZLyi7qnRZGbPB8/hPPwCcG4vYG
+         bgYOuGY3WaXIe72tPdAHk23Abfm6d4ldm5s40edFO2vz328ebFOK65o+mMDcvwHMDCNN
+         bAWH4jcgg8WP+i5iMkLam1+n7IIofhLvkJ5l+1mnRfvos0THx3GWJDiS1f+jPPnbQUL4
+         0f7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860611; x=1798465411;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nj/un18nOWXeQRj+FaV/wFrFNz8lxxDvf2xzlxE/FHE=;
-        b=HgqecEetCmwqbpAXFs2aQDAhz+n8Wko6FoMXGvPL6EZ9L4yZPPH3UVuJkgt8i/IJhP
-         4ILgK4k/7rH5OeufShrP+HNtxxCS5NKwitjbz0AhEnzektMmZnj7vOsadajYQWnhFTfB
-         /k4dWFUtcw3ARxOASQmL+NzWGksuQCJbj+vagjwFBVh9VoeWt96Zewms+dQ74BSkLnXf
-         wSJSqeKkR0tBIUd4A+g2hTJ2ZolMJNXosixgUz7jUD/5pTekW+hbqCrZhSriJbRs9+LR
-         6Kvupz1ldY80V9/PjLSqT/V/uws30BTr5uYSqOvJEkH4lYNgjTIJCPPub1Fx/4Wrowxi
-         DS6g==
-X-Forwarded-Encrypted: i=1; AL+hErGIHxI3jIS7hHk73KyRUIci3mspi/g28B0bph7fh964cbODAEa5ykkA1/5zxPVLyjeZqBYTDOImP6zR4Lk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnCxr743xtOLFctm3e6K/BcblNfeyGBLQ2Zf1bv5U1EaBd36yB
-	sZDra8T1Dkl9D0tw12QDE/y0LWxrEY0KG7F4694Cyx0fBhJXsVrlGNOmfB3GaupDPeOxxQbwYJM
-	n/C1ieyYceK9RG7hf1yhGj0tr5DBioZ45JN7BhE2U
-X-Gm-Gg: AZFdTZdJ541jZo9uKJHJRaVFeouPEtfYXpO8QCymAjQDgib8P4lwsGAM25iwwrakEZz
-	WRbMHQXhgszhy7lWVFowPNGvrf2S7E6nlv3s+0Q6lsREYgWzvjUkTok3ns/m/E6jZW1U4Uddfnb
-	5v+lhGN1I7Q6dAPtdEqen83+XySF2mErek+HP0I7Rzr4ThEK2LPEG+KCk11o1hqkcA+V3Oa8qIr
-	F00V32I23I8LEqDZeqWCGf8huXG4jGAqUOcrwqfCdjm7tchED7pL8MfSvwZGVaX7JVH1IBWhAkc
-	xyynt/tmdoFECQGH0KNY/dY2XT+KrH/v8zOUUMn8mVlkK8QhoGeKZu/3GwbBm3o8Ny7tMG1+1g4
-	iujBjLkzLtza9sSvCfblJ29/6WILuuxESZkXZX9lKyLp8cOAzJmyX5tyrRXYCPQiTYtN/2j6FST
-	BJi/wqRZShdDjD7suvEF8wMvGOUh3LyFeGAQwoURs/AWYYfr3I
-X-Received: by 2002:a17:90b:4c8e:b0:3b9:ba40:2815 with SMTP id
- 98e67ed59e1d1-3b9ba402881mr5551624a91.53.1797860609967; Mon, 21 Dec 2026
- 05:43:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797860663; x=1798465463;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
+        b=YS52d01GTXiGiH84/qBvvqTkWaspMqskja2ozATNeFC1qVJxMSieqyRQzGP1AbMIH+
+         c+IMGfxOcGxNeb3HJquDjUaKzwKh26p4zxn34SF6KQhG7Qy1ZhsR6uqwHcs19SyaAYfw
+         aPZp/jlWXpgImrNXX61hnbJzTzsk+7dnpTX8kjIfGnZxveKs94CFWNNC8xMf2DGeCi+B
+         kSoCshqnz5pukYatOF4neqeRPQA4aK2hIohpp+EXrptgIXO5ZZliejCrjZni+yQbV6xC
+         hpwInipmGUfNlepbRNka0f/h2x7u3ej3zYBLxKUrcDQkDk++mwQnklCBBLzkmUj9XFhz
+         YTaw==
+X-Forwarded-Encrypted: i=1; AL+hErECtplilQ4BKF2DLoSom3oDom3Y+zVSIk7opQooukJuu4Ye1BOG5GF+qtqBV64OjND0Mh6sCVieg07cttk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAofhg26MWtykCmpfqgBhTjEpN6KjUX4iLTgRhU5bmDo9pLeHV
+	nhqHiUBQjmNNTCw494iCECec1gi04CRUwqyHPol81BMOSMRQImdZlcow
+X-Gm-Gg: AZFdTZepQfjIjOLL7ayXTBRQ4cPmvVQsKFU2c6Zk+34VoT2L3RssPCQDkuN3+X7Vux/
+	3qeC8Bh/V9EUiS2cqXR8Vnj49JHCmnh3QsriBKYv5yN2HlzMgizSyv1K3xZV98Bo+Ir1fY3xABo
+	GxF+DxJWS+PYzyGy+TcgsmYvQbSqWCWf0o65GpFyRajba2hEDJZQ+CaZVKoC9Tqa6Tc5EzadtH9
+	Moy8BfIdgq+Hg6x9k6kVH/f/SxEhPicRBOykd6lS0JZXCDx3q2Fa7mcCVVVhyrBBpX8xxEXiV3P
+	21kR0MsGXG3lJIwL5Gwi6YFCPtoq3mH4TJdsNcBkHdABM1MQdaaHKJzR3Ao1mJYNzvJ5Yjf46l7
+	0gkbsOm/BtLyDWNZWCDDwTDbNe90pLM7JDwb49lV++G5A1sWWIauRYLEs1gfJMZrOU99otCqOy0
+	TqxQJNZSmOpxdzXC0N3aR+chU1iAHgVO0fBq4c9bAWwaVhQzxdczkSEsj3MZnsd0KT9Q5E+fMIq
+	GzoM0tyv48qZvCVU5mfZb4/JOG+WIqbn5LkoP+5MkI5EiOg1xlvpD92mEsW0qanVNicsJ0LNJ+d
+	wtiMjKzhs9VVeytlDx50Sndj254EFaBFPvysa+XFNSWaqTAknQ703M6tT0eaBFw=
+X-Received: by 2002:a05:7300:372c:b0:389:f2a8:c1d0 with SMTP id 5a478bee46e88-38a9d048cedmr9108307eec.23.1797860663341;
+        Mon, 21 Dec 2026 05:44:23 -0800 (PST)
+Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:44:22 -0800 (PST)
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
+	Akari Tsuyukusa <akkun11.open@gmail.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Jianhui Zhao <zhaojh329@gmail.com>,
+	Ryder Lee <ryder.lee@kernel.org>,
+	Sam Shih <sam.shih@mediatek.com>,
+	Miles Chen <miles.chen@mediatek.com>,
+	linux-clk@vger.kernel.org (open list:MEDIATEK CLOCK DRIVERS),
+	linux-mediatek@lists.infradead.org (moderated list:MEDIATEK CLOCK DRIVERS),
+	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+Subject: [PATCH v2 00/18] clk: mediatek: Fix regressions and pre-existing bugs
+Date: Mon, 21 Dec 2026 22:43:44 +0900
+Message-ID: <20261221134402.3672780-1-akkun11.open@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,324 +112,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <bab6715232584f339b9bebc635bc139f@jakemp.com> <4f52a2b91dce45d7854230807cc67ed2@jakemp.com>
- <CAHbf0-E5pRA0b_ryB8rHAdMO7oFbQ2NLcd=fpMJisK1Cy39iJg@mail.gmail.com>
- <d342a123950f4510bb06c583678066ea@jakemp.com> <CAHbf0-HH+r47O_FY2-5+pGn4y+SCM=B0xnqEUEK4-+YZ4eMb8Q@mail.gmail.com>
-In-Reply-To: <CAHbf0-HH+r47O_FY2-5+pGn4y+SCM=B0xnqEUEK4-+YZ4eMb8Q@mail.gmail.com>
-From: Mike Lothian <mike@fireburn.co.uk>
-Date: Mon, 21 Dec 2026 13:43:18 +0000
-X-Gm-Features: Aa3M54qeMZfnCG45XCmEOfvnxLDq1qufAscog_bS_du99snBCtrK5TEWirL7k0Y
-Message-ID: <CAHbf0-F=v3P5XdutjGynovMSYd569idfAqLSnyoz==ADW+BZ-Q@mail.gmail.com>
-Subject: Re: Vino Driver - J A Kemp Ref: K41139GB JGL/CKS [JAK-DMS.FID7490692]
-To: Andrew.Bateman@synaptics.com, rahul.patel@synaptics.com, 
-	eric.stauffer@synaptics.com, neeta.shenoy@synaptics.com, 
-	munjal.shah@synaptics.com
-Cc: Michal.Lukaszek@synaptics.com, yiming.shen@synaptics.com, 
-	chiaki.ishii@jp.synaptics.com, ipdocs@synaptics.com, cso@jakemp.com, 
-	JLeeming@jakemp.com, hassane.el-khoury@onsemi.com, Krystal.Heaton@onsemi.com, 
-	investor@onsemi.com, jzb@lwn.net, gregkh@linuxfoundation.org, 
-	airlied@gmail.com, emeintzer@openinventionnetwork.com, 
-	kbergelt@openinventionnetwork.com, rgostanian@openinventionnetwork.com, 
-	raffi@openinventionnetwork.com, rebeccarumbul@rustfoundation.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi all
+When converting from _NR macros to ARRAY_SIZE() in previous series [1],
+my oversight caused clock ID mismatches (similar to [2]) and premature
+descriptor frees in several drivers. In addition, sashiko-bot reported
+pre-existing bugs in the common helpers and SoC drivers.
+This series fixes both.
 
-I'm disappointed to have heard nothing in response to my email of 4
-December. The deadline of Friday 18 December has now passed
+This series splits the work into bug fixes (PATCH 1-17) and cleanup of
+now-unused _NR definitions (PATCH 18):
 
-I've noted that the IPO register shows DisplayLink (UK) Limited's
-address for service on both GB2484736 and GB2485613 was changed to J A
-Kemp LLP on 17 December, notified on 11 December
+PATCH 1,4: Fix my mistakes in common helpers
+PATCH 2,3,5: Fix pre-existing bugs in common helpers
+PATCH 6-11: Fix descriptor lifetime bugs in SoC drivers
+PATCH 12-17: Fix onecell ID bugs in SoC drivers
+PATCH 18: Drop unused _NR macros from dt-bindings
 
-As I said I would, I've filed requests today with the UK Intellectual
-Property Office for opinions under section 74A of the Patents Act 1977
-on the validity of both patents, on novelty and inventive step
+PATCH 12 and PATCH 13 are separated to ease backporting:
+PATCH 12 fixes pre-existing missing MT2701 audsys clock IDs OOB,
+and PATCH 13 fixes the new regressions introduced by the migration.
 
-The offer in my last email still stands. A written commitment not to
-pursue Vino, or the people who develop and use it, under these two
-patents would let me withdraw both requests and get back to improving
-the driver
+Some patches add dummy gates to the pll-only apmixedsys drivers,
+generating extra regmaps, but I don't have a good way to avoid this.
 
-I'll publish the redacted filings at https://vino.fireburn.co.uk
+Based on linux-next 20261215.
 
-Cheers
+Part of this series was assisted by LLM.
 
-Mike
+Changes in v2:
+- Gave up adding support for populate_children for pdev probe
+  There were more things to consider than I had imagined.
+  The struct being passed is different, OF_DYNAMIC, etc...
+- Added MT7981, MT7986, MT7988, MT8167 lifetime bug fixes
+- Completed the fix for MT8516 descriptor lifetime bugs [3]
+- Squashed dt-bindings patches
+- Picked up Tested-by tag from Ryan Brue [4]
+- Drop "linux-next" subject prefix
 
+Link to v1:
+https://lore.kernel.org/all/20261129014745.3375923-1-akkun11.open@gmail.com/
 
-On Fri, 4 Dec 2026 at 18:38, Mike Lothian <mike@fireburn.co.uk> wrote:
->
-> Hi Synaptics
->
-> I'm writing to ask you to reconsider your position on Vino before I start=
- challenging your patents
->
-> You've made it clear you won't license GB2484736 and GB2485613, the two p=
-atents you say Vino infringes. I don't believe either of them are valid, an=
-d I'm preparing to challenge both at the UK Intellectual Property Office
->
-> Before I do that, I'm giving you one final chance to let Vino go ahead in=
- full
->
-> In my opinion Vino adds value to your products. It lets people use the Di=
-splayLink docks they've already bought on Linux, natively, without an out-o=
-f-tree driver. That sells your hardware, it doesn't compete with it
->
-> It doesn't give your competitors anything they couldn't get for themselve=
-s. Anyone with a dock and a USB analyser could do what I've done, and Vino =
-only talks to your hardware
->
-> It would also stop the damage being done to your reputation in the open-s=
-ource world, which judging by the coverage on LWN and Phoronix, and their c=
-omments, it's already been considerable
->
-> Please think about what's at stake. If the two patents are revoked, they'=
-re gone for everyone, not just for me. In my view that alone would "eviscer=
-ate" the competitive edge they're meant to protect. Letting a hobbyist's op=
-en-source driver go ahead costs you far less
->
-> As for your demands for $25,000, rising by $25,000 every week, I don't be=
-lieve they would be legal or enforceable here in the UK. But I'd much rathe=
-r get back to improving Vino than spend my time on a court case, and I expe=
-ct you'd rather not have one either
->
-> With onsemi's acquisition due to complete next year, this seems like a go=
-od moment to reset your relationship with the Linux community
->
-> All I'm asking for is a written commitment that Synaptics won't pursue Vi=
-no, or the people who develop and use it, under these two patents, for exam=
-ple a royalty-free licence or a covenant not to sue
->
-> If I haven't heard from you by Friday 18 December, I'll go ahead with the=
- challenge
->
-> The story so far is at https://vino.fireburn.co.uk. The code is back up a=
-t https://github.com/FireBurn/Vino, with a full kernel tree on the vino bra=
-nch at https://github.com/FireBurn/linux/tree/vino. Most of the driver is t=
-here. The only parts I've held back are the bits you've taken issue with
->
-> Cheers
->
-> Mike
->
-> On Wed, Oct 14, 2026 03:58 PM, Clive So <cso@jakemp.com> wrote:
->>
->> Dear Mr Lothian
->>
->> Thank you for your prompt reply.
->>
->> Yours sincerely
->>
->> Clive So
->>
->>
->> Clive So
->> Partner, European and UK Patent Attorney
->> UPC Representative
->> For J A Kemp LLP
->>
->> DD:+44 20 3077 8659
->> T: +44 20 3077 8600
->> E: cso@jakemp.com
->> W: jakemp.com
->>
->> J A Kemp LLP
->> 80 Turnmill Street
->> London
->> EC1M 5QU
->>
->>
->>
->> -----Original Message-----
->> From: Mike Lothian <mike@fireburn.co.uk>
->> Sent: 14 October 2026 12:20
->> To: Clive So <cso@jakemp.com>
->> Cc: chiaki.ishii@jp.synaptics.com; ipdocs@synaptics.com; yiming.shen@syn=
-aptics.com; Andrew.Bateman@synaptics.com; John Leeming <JLeeming@jakemp.com=
->; dri-devel@lists.freedesktop.org; gregkh@linuxfoundation.org; emeintzer@o=
-peninventionnetwork.com; kbergelt@openinventionnetwork.com; rgostanian@open=
-inventionnetwork.com; raffi@openinventionnetwork.com; airlied@gmail.com; Li=
-nux Kernel Mailing List <linux-kernel@vger.kernel.org>
->> Subject: RE: Vino Driver - J A Kemp Ref: K41139GB JGL/CKS [JAK-DMS.FID74=
-90692]
->>
->> Dear Mr So
->>
->> Vino Driver - Your Ref: K41139GB JGL/CKS
->>
->> I acknowledge receipt of your letter of 14 October 2026 and the copies
->> of GB2484736 and GB2485613.
->>
->> I am an individual hobbyist developer and I am not legally
->> represented. I set out my position briefly below. I do not accept that
->> any act of mine infringes either patent, and all my rights are
->> reserved
->>
->> 1. Domicile
->>
->> I am domiciled in Scotland, not England and Wales. Under Schedule 4 to
->> the Civil Jurisdiction and Judgments Act 1982, a person domiciled in
->> Scotland is to be sued in Scotland. I would therefore expect any
->> proceedings your client may contemplate against me to be brought in
->> the Court of Session, and I would contest any attempt to bring them
->> elsewhere
->>
->> 2. Validity
->>
->> Your letter states that it is irrelevant whether the inventions are
->> "easy" or familiar so long as the patents remain in force. I do not
->> agree. Invalidity is a complete defence to an infringement claim
->> (section 74(1)(a) of the Patents Act 1977), and any claim would be met
->> with a counterclaim for revocation under section 72
->>
->> The UK IPO's own Section 17 search reports are instructive:
->>
->> - GB1017882.0 (GB2484736), search dated 22 February 2011: seven
->> documents (EP1975916, US2009/074052, EP0653727, WO99/57908,
->> JP2002135593, US7197190 and US2008/049041) were each cited as category
->> X against claims 1-4 and 6-9 as filed.
->>
->> - GB1019766.3 (GB2485613), search dated 22 March 2011: six documents
->> (EP0847203, US2006/0130103, WO98/26606, EP0782345, US2008/0298463 and
->> US6088395) were each cited as category X against every claim as filed,
->> claims 1-10.
->>
->> In both cases the independent claims as filed contained no network or
->> transport limitation. The claims were granted only after being amended
->> to add delivery of the display data over a "general-purpose data
->> network" (and, for GB2485613, a "transport protocol" with an
->> "unpackaging" step). That added feature was not new. The patents' own
->> description admits that connecting an additional display to a computer
->> over USB was already common practice. It was also disclosed well
->> before the 2010 filing dates, for example in the RFB/VNC protocol
->> specification (January 1998), which delivers position-tagged
->> rectangular framebuffer updates over "any reliable transport". Prior
->> art not considered during prosecution also discloses the
->> compressed-frame-buffer and Haar-coded tile features, including
->> US5835082 (priority 1994) and US6272180 (priority 1997). I have a
->> fuller analysis and will rely on it if necessary
->>
->> I would add that the methods claimed are performed by the display
->> control device itself, i.e. your client's own DisplayLink hardware,
->> purchased lawfully by its users
->>
->> 3. Open Invention Network
->>
->> Synaptics Incorporated is an OIN licensee, and I am also an OIN
->> licensee (since 17/08/2026). I understand your client takes the
->> position that the OIN licence does not extend to the DisplayLink
->> patents. The OIN licence defines "Affiliate" as any person that "now
->> or in the future" is a Subsidiary of the licensee, and "Your Patents"
->> as patents under which the licensee "or any of Your Affiliates" has at
->> any time during the Capture Period the right to grant licences.
->> DisplayLink became part of Synaptics in July 2020. Please identify the
->> specific provision, or any Limitation Election made by your client
->> (with its date), on which your client relies to exclude these patents
->>
->> Finally, I note your letter makes no specific request of me other than
->> acknowledgment of receipt. If your client has a specific proposal, I
->> remain open to discussing a sensible resolution, as I have said to
->> your client previously
->>
->> Yours sincerely
->>
->> Mike Lothian
->>
->>
->> On Wed, 14 Oct 2026 at 11:22, Clive So <cso@jakemp.com> wrote:
->> >
->> > Dear Mr Lothian
->> >
->> >
->> >
->> > Copies of the two patents mentioned in my letter below were missing =
-=E2=80=93 these are now attached.
->> >
->> >
->> >
->> > Yours sincerely
->> >
->> >
->> >
->> > Clive So
->> >
->> >
->> >
->> > Clive So
->> > Partner, European and UK Patent Attorney
->> > UPC Representative
->> > For J A Kemp LLP
->> >
->> >
->> >
->> > DD: +44 20 3077 8659
->> > T: +44 20 3077 8600
->> > E: cso@jakemp.com
->> > W:jakemp.com J A Kemp LLP
->> > 80 Turnmill Street
->> > London
->> > EC1M 5QU
->> >
->> >
->> >
->> >
->> > From: Clive So
->> > Sent: 14 October 2026 11:16
->> > To: 'mike@fireburn.co.uk' <mike@fireburn.co.uk>
->> > Cc: 'chiaki.ishii@jp.synaptics.com' <chiaki.ishii@jp.synaptics.com>; '=
-ipdocs@synaptics.com' <ipdocs@synaptics.com>; 'yiming.shen@synaptics.com' <=
-yiming.shen@synaptics.com>; 'Andrew.Bateman@synaptics.com' <Andrew.Bateman@=
-synaptics.com>; John Leeming <jleeming@jakemp.com>
->> > Subject: Vino Driver - J A Kemp Ref: K41139GB JGL/CKS [JAK-DMS.FID7490=
-692]
->> >
->> >
->> >
->> > Dear Mr Lothian
->> >
->> >
->> >
->> > Vino Driver
->> >
->> > Our Ref: K41139GB JGL/CKS
->> >
->> > Please find attached our letter concerning your Vino Driver project.
->> >
->> >
->> >
->> > Kindly acknowledge receipt.
->> >
->> >
->> > Yours sincerely
->> >
->> >
->> >
->> > Clive So
->> >
->> > J A Kemp LLP is a Limited Liability Partnership, registered in England=
- and Wales (registered number OC427581) and regulated by IPReg. Our registe=
-red office is at 80 Turnmill Street, London EC1M 5QU, UK. Our use of the wo=
-rd =E2=80=98partner=E2=80=99 refers to a member of J A Kemp LLP. This email=
- and any earlier email in this chain, including any attachments, are confid=
-ential and may be subject to legal professional privilege. We do not author=
-ise reading, copying or use by anyone other than the intended recipient. If=
- you have received any emails from J A Kemp in error, please do not copy or=
- disclose them but email us immediately at mail@jakemp.com or telephone us =
-on + 44 20 3077 8600.
->> >
->> >
->> J A Kemp LLP is a Limited Liability Partnership, registered in England a=
-nd Wales (registered number OC427581) and regulated by IPReg. Our registere=
-d office is at 80 Turnmill Street, London EC1M 5QU, UK. Our use of the word=
- =E2=80=98partner=E2=80=99 refers to a member of J A Kemp LLP. This email a=
-nd any earlier email in this chain, including any attachments, are confiden=
-tial and may be subject to legal professional privilege. We do not authoris=
-e reading, copying or use by anyone other than the intended recipient. If y=
-ou have received any emails from J A Kemp in error, please do not copy or d=
-isclose them but email us immediately at mail@jakemp.com or telephone us on=
- + 44 20 3077 8600.
->>
->>
+[1] [PATCH v2 00/35] clk: mediatek: Migrate to common probe/remove helpers and fix memory leaks
+https://lore.kernel.org/all/20261013151734.3177690-1-akkun11.open@gmail.com/T/
+[2] [PATCH 0/6] clk: mediatek: Fix descriptor clock ID allocation
+https://lore.kernel.org/all/20260921102522.1640072-1-akkun11.open@gmail.com/T/
+[3] Re: [PATCH linux-next 08/33] clk: mediatek: mt8516: Keep clock descriptors alive (kernel test robot)
+https://lore.kernel.org/all/20261207051001.H1yP06Ol-lkp@intel.com/
+[4] Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs after common probe migration (Ryan Brue)
+https://lore.kernel.org/all/f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com/
+
+Akari Tsuyukusa (18):
+  clk: mediatek: Skip common MMIO mapping for PLL-only controllers
+  clk: mediatek: Fix NULL pointer dereference in pdev remove
+  clk: mediatek: Drop unused shared_io flag
+  clk: mediatek: Document populate_children limitation with pdev probe
+  clk: mediatek: Fix MFG mux notifier use-after-free
+  clk: mediatek: mt2701: Keep CPU mux descriptors alive
+  clk: mediatek: mt7981: Keep mux parent arrays alive
+  clk: mediatek: mt7986: Keep mux parent arrays alive
+  clk: mediatek: mt7988: Keep mux parent arrays alive
+  clk: mediatek: mt8167: Keep muxes descriptors alive
+  clk: mediatek: mt8516: Keep clock descriptors and mux parent arrays
+    alive
+  clk: mediatek: Reserve missing MT2701 audsys clock IDs
+  clk: mediatek: Fix MT2701 onecell IDs after common probe migration
+  clk: mediatek: Fix MT6779 onecell IDs after common probe migration
+  clk: mediatek: Fix MT6797 onecell IDs after common probe migration
+  clk: mediatek: Fix MT8135 onecell IDs after common probe migration
+  clk: mediatek: Fix MT8173 onecell IDs after common probe migration
+  dt-bindings: clock: Drop unused _NR macros from MediaTek headers
+
+ drivers/clk/mediatek/clk-mt2701-aud.c         |   2 +
+ drivers/clk/mediatek/clk-mt2701.c             |  11 +-
+ drivers/clk/mediatek/clk-mt6779.c             |  10 ++
+ drivers/clk/mediatek/clk-mt6797.c             |  14 ++
+ drivers/clk/mediatek/clk-mt7981-infracfg.c    |  15 +--
+ drivers/clk/mediatek/clk-mt7981-topckgen.c    |  58 ++++----
+ drivers/clk/mediatek/clk-mt7986-infracfg.c    |  10 +-
+ drivers/clk/mediatek/clk-mt7986-topckgen.c    | 124 ++++++++++--------
+ drivers/clk/mediatek/clk-mt7988-infracfg.c    |  37 +++---
+ drivers/clk/mediatek/clk-mt8135-apmixedsys.c  |   7 +
+ drivers/clk/mediatek/clk-mt8167.c             |   2 +-
+ drivers/clk/mediatek/clk-mt8173-infracfg.c    |   1 +
+ drivers/clk/mediatek/clk-mt8516.c             |  70 +++++-----
+ drivers/clk/mediatek/clk-mtk.c                |  73 +++++++----
+ drivers/clk/mediatek/clk-mtk.h                |   3 +-
+ .../dt-bindings/clock/mediatek,mt6795-clk.h   |   7 -
+ .../dt-bindings/clock/mediatek,mt7988-clk.h   |   4 -
+ .../dt-bindings/clock/mediatek,mt8188-clk.h   |  29 ----
+ .../dt-bindings/clock/mediatek,mt8365-clk.h   |  18 ---
+ include/dt-bindings/clock/mt2701-clk.h        |  13 --
+ include/dt-bindings/clock/mt2712-clk.h        |  12 --
+ include/dt-bindings/clock/mt6765-clk.h        |   6 -
+ include/dt-bindings/clock/mt6779-clk.h        |  11 --
+ include/dt-bindings/clock/mt6797-clk.h        |   7 -
+ include/dt-bindings/clock/mt7622-clk.h        |   8 --
+ include/dt-bindings/clock/mt7629-clk.h        |   2 -
+ include/dt-bindings/clock/mt8135-clk.h        |   4 -
+ include/dt-bindings/clock/mt8167-clk.h        |   6 -
+ include/dt-bindings/clock/mt8173-clk.h        |   8 --
+ include/dt-bindings/clock/mt8183-clk.h        |  16 ---
+ include/dt-bindings/clock/mt8186-clk.h        |  16 ---
+ include/dt-bindings/clock/mt8192-clk.h        |  26 ----
+ include/dt-bindings/clock/mt8195-clk.h        |  30 -----
+ include/dt-bindings/clock/mt8516-clk.h        |   2 -
+ 34 files changed, 257 insertions(+), 405 deletions(-)
+
+-- 
+2.56.1
+
