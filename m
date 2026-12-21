@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874645;
-	b=Vi2DouuVL6U6y/5DYo8QFqw0kKjGaa0Tk3DXHWZjdmDG+I37lhz9XtA1hZzYpcWpGJSl
-	 HTgRgcBKBWvkp1pX6W0kYI8WhQ3Aaewx0QfnGSD8O4fy3ehL6/HvuNybSwRNFHZJ2KbBZ
-	 ILoqgjqRlmONcFCYqMMIv8CW2HZlE9hqBqqT41d0XXIj7SiwHFLya5NioLwj6USSuMUi9
-	 WYdYjrdh7ZfZULVMIBdzuVThLj9beURMzjCUmrnCwwgaTMOjrRVieCL+YV+ExZs0kxWrU
-	 CT/GLwXhHRywRUiG/lLZUHy3fbHJCGdv0gDEjyx/hJg44bL+qMyWliQ3t3gzW9sokNg==
+	t=1797874642;
+	b=CzadTZabe9dCpwN6bT3CnZIeGnUPJqwO2CMQnL9yuL7KjsDkrUOCJ+k399OWta2ZZfhS
+	 RBdXBuPYXhuMFERAABwP8BPEujSv12HfJd+zcvHQk7NmeUCgNATuLKUySqsSfBkR4TTeV
+	 SyUJhm4vawCyUtXlji9cXeSRW6F5FpGENmYIhRtU3WlXhVq84HBJblWAPLuy7ooMPeRRk
+	 VHvNWHSV4Bdhms6qtQiRmr4TNCN3ETZSjqx+8vNeB5tGXcSnJb9ri7X+ZeoRPVjz84X1X
+	 gqrH+XL/HW8dOk7uBUA5+bOyfKD4I4vcNmq8+8VRCO2/mgKhl9W1EjyieaUFFcGT/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
-	b=PUcT3ZAdVBthkVcBow2wDQltwQvrkjw/2uw9hKDp6JW/rF49Jns/C6Lbx8XbhUT/1lfZ
-	 oK9QhDdo41uatTFRh7ZVCMXRDovSs5uDSc/ImgUNACL5HIgOjyyLI1TykQWdVmS1iRqyg
-	 0XoZi8KnpKUb9gF2BN8FUhrJGXOYwbsB1JRiWJEz8WsGYe4t9dbjeENU3PQ+UCzO6xbZN
-	 4QgPDdHirkg/g9OBpWSPlpWr7isaMqMxxJyDOEw9NwFFw29xvHhv5qIqMmjR2cRnRYxJ4
-	 bUVXCmoLy0l0dXZhO6H5eMJIY/Dz8nsLkP7ChGiw7NDu9nb/bhwj/12QzSOEttEJ3Sw==
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
+	b=ozdK9H6mG588WyjeduO9pSblIxNBIcoHQLfhK7/gNrKG2kc2vozZwy2lJnt5u7VFOr1k
+	 TkzkYU50pca8NLuFaBH5jmT3By0Vfi+SjltpARAisKa3YUa6E+CIQXTw6dkgS/Tjsl0Uz
+	 RVdl9A1mPGwtW4WTKO/0y47hYmiVfpYTDyn23bMzG0uCM1MBLS4npmpEI5jpgGrEIuwu2
+	 VlMUh0sxv6gwE7VLtPUJvToaBteUxXUJ9ZsdlKsti/32ySNXVJ97e66cdhkgytWUEy6Zt
+	 OLE1lu3iCKX8voUd7d+3uWbMYtf57nlkTGbbyclLvFs8vc5ooHXoNoFYjuA9VMolLNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F80960B2E8D;
-	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34896135D3A;
+	Mon, 21 Dec 2026 17:37:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237131F000DC;
-	Mon, 21 Dec 2026 17:37:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F000E8;
+	Mon, 21 Dec 2026 17:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874645;
-	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
+	s=k20260515; t=1797874641;
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QRAp2XtqfNYy75UfDDvqb8CS2E9fnowRqf1FGqnl2MoehSUKjdD9HnRDa1ZcvGDco
-	 e+1IvRCVn1myJJvE9yn9PyWIKEcxjo+LpGHUv6NgoHUHH884x3RF5rS0hd1eMpG6ot
-	 3IhK7G9Ut84Lr7a1v9OA+zbC+MZ4dcd9KruoUosBu3jUICc8gbk7dnWnBLyt6dffRc
-	 5LRBMc3l3lTCQi84mIxsV8x6UPzuxbIWoK7yq/RzACQMdWLrRie5ZaccD8P/cEel9P
-	 pMpbC7t76HsWEgDpMAngFOtZWCZNZgRqWtVtvtKAFAtkKQPQNqrDBP51bQOmhmUrrI
-	 dorPCii41T+IA==
+	b=GIvBDbAFymIUpYEUOmCPRpT+rcNLjyRQq420L4QGCVn3azTw/sDX+SsH66wQP39pI
+	 GCFbYJtVluLMIyD1AOMLOFiBNDl1MPo81WeaQGK3m3x2Xcz1AGU+pfWYQHMoV9yaBd
+	 bwJtOGh5cw7DcpKOYDHhQKQMk1PsA62aRg2m7bR/8ts/4tKWRJ48qkD6w9Lw5VubBI
+	 9m9Cd9IIldhhxv7/m0H4QO8O1F6ZojkKPO061yTOZuXs+FGbo06GJLdfHcjR6Mf7bD
+	 jLBUYOvCxJNTia4xOuWTbM8EqC6O2cFd3Dcwy9vbOw16kUIbJlZ1xM28XbTHLiEEzQ
+	 RNsaaW55M/ZHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	bbrezillon@kernel.org,
-	arno@natisbad.org,
-	schalla@marvell.com,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	yung-chuan.liao@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] crypto: octeontx2 - use crypto_memneq() to check HMAC for cipher_null authenc
-Date: Mon, 21 Dec 2026 12:01:37 -0500
-Message-ID: <20261221171316.1184659-782-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: qcom: cache SCP_ADDRPAGE1/2 to preserve MBQ atomicity
+Date: Mon, 21 Dec 2026 12:01:35 -0500
+Message-ID: <20261221171316.1184659-780-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,385 +74,428 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-[ Upstream commit aaab22844300556823474f57aa7622e87606afb0 ]
+[ Upstream commit eb9ea1a0fa28abe7a511cb67363a0cc835a02f04 ]
 
-validate_hmac_cipher_null() compares the computed and received HMAC
-with memcmp(), which short-circuits on the first differing byte and
-leaks tag-match length via timing. Use crypto_memneq() instead.
+qcom_swrm_xfer_msg() reprograms SCP_ADDRPAGE1/2 before every paged
+transfer, even when the paging window hasn't changed. Besides the
+wasted bus transactions, this breaks the atomicity that SoundWire
+Classic Multi-Byte Quantity (MBQ) writes rely on: the kernel's MBQ
+regmap emits an MBQ pair as two sdw_write_no_pm() calls to bit-13
+aliases sharing the same page, and the intervening PAGE writes
+invalidate the MBQ high-byte staging on Peripherals that observe
+them.  On WCD9378 FU42 Q7.8 Channel Volume this drops the MSB byte
+silently.
 
-Because for cipher_null the validated payload is un-encrypted, this
-valid prefix leak allows for authenticated message forgery.
+Per SDCA v1.1 sections 12.2.5 and 12.2.8.2.1, MBQ pairs are expected
+to be atomic on the wire.  Cache the last-programmed page values per
+Slave, skip the FIFO write when they match, and invalidate on
+re-attach since SCP_ADDRPAGE1/2 reset to defaults on re-enumeration.
 
-Assisted-by: gregkh_clanker_t1000
-Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The OcteonTX2 cipher-null HMAC check in this tree still uses `memcmp()`.
-That leaks how much of the tag matched and, because the payload is not
-encrypted, lets an attacker forge an authenticated message. The
-replacement is a four-line switch to `crypto_memneq()` and applies
-cleanly here.
+The Qualcomm SoundWire paging path in this 7.3.6 tree rewrites
+`SCP_ADDRPAGE1/2` on every paged transfer. That inserts bus writes
+between the two halves of a Multi-Byte Quantity (MBQ) update and drops
+the high byte. The cache fix is already the form Vinod Koul applied
+upstream, and it applies cleanly here.
 
-## Phase 1: Commit message forensics
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-**Step 1.1:** Record: [crypto: octeontx2] [use] [constant-time HMAC
-compare in `validate_hmac_cipher_null()` for
-`authenc(hmac(sha*),ecb(cipher_null))`]. The verb is “use”, but the body
-is a security fix.
+**Step 1.1:** Record: [soundwire: qcom] [cache] [keep SCP_ADDRPAGE1/2
+programmed only when the page changes, so MBQ pairs stay atomic on the
+wire]
 
-**Step 1.2:** Tags present:
-- `Assisted-by: gregkh_clanker_t1000` (same tag is on this author’s
-  other AEAD `crypto_memneq` commits already in this tree)
-- `Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>`
-- `Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>` (crypto
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Srinivas Kandagatla
+  <srinivas.kandagatla@oss.qualcomm.com> (author; Qualcomm SoundWire
   maintainer)
+- Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20260902112838.1369446-1-
+  srinivas.kandagatla@oss.qualcomm.com
+- Signed-off-by: Vinod Koul <vkoul@kernel.org> (SoundWire maintainer,
+  applied the patch)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of Fixes/Cc stable is expected for this review.
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-`Link:`, or `Cc: stable@`. That absence is expected for this review and
-is not a reason to reject the patch.
+**Step 1.3:** Record: `qcom_swrm_xfer_msg()` programs `SCP_ADDRPAGE1`
+and `SCP_ADDRPAGE2` before every paged message. The MBQ regmap sends one
+logical multi-byte write as two `sdw_write_no_pm()` calls to the same
+page (the data register and its bit-13 alias). The page writes that the
+second call emits land between those two bytes. Peripherals that treat
+an MBQ pair as atomic drop the staged high byte. On WCD9378 function
+unit 42, control Q7.8 Channel Volume, the MSB disappears with no error.
+SDCA v1.1 §§12.2.5 and 12.2.8.2.1 require that pair to be atomic on the
+wire. The fix caches the last page per slave, skips the FIFO write when
+it matches, and clears the cache on re-attach because those registers
+return to their defaults on re-enumeration.
 
-**Step 1.3:** Record: `validate_hmac_cipher_null()` compares the
-computed and received HMAC with `memcmp()`, which returns on the first
-differing byte and leaks the matching-prefix length through timing. With
-`ecb(cipher_null)` the payload is plaintext, so that leak is an oracle
-for forging a valid authentication tag. Symptom: authenticated-message
-forgery. No kernel version range is named. Root cause, as stated by the
-author: short-circuiting tag compare on the null-cipher path.
+**Step 1.4:** Record: This is an explicit protocol bug fix, not a
+cleanup. The "wasted bus transactions" sentence is secondary. The
+failure is a silent wrong register value.
 
-**Step 1.4:** Record: This is not a disguised cleanup. The message
-states the bug, the leak, and the forgery consequence directly.
+## PHASE 2: DIFF ANALYSIS
 
-## Phase 2: Diff analysis
+**Step 2.1:** Record: `drivers/soundwire/qcom.c` only. Lore patch:
++28/−10. Functions touched: `qcom_swrm_ctrl` (two `s16` cache arrays),
+`qcom_swrm_set_slave_dev_num()`, `qcom_swrm_xfer_msg()`,
+`qcom_swrm_probe()`. Single-file surgical change.
 
-**Step 2.1:** Record: One file,
-`drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` (+4/−3). Adds
-`#include <crypto/utils.h>` and changes the compare in
-`validate_hmac_cipher_null()`. Single-file surgical fix.
+**Step 2.2:** Record:
+- Struct: add `page1_cache[]` / `page2_cache[]`, indexed like the
+  existing `status[]` (`SDW_MAX_DEVICES + 1`), sentinel −1 = unknown.
+- Probe: after `devm_kzalloc()`, `memset` both arrays to `0xff` so each
+  `s16` is −1. `kzalloc` would leave 0, which is a valid page and would
+  skip the first program of page 0.
+- `qcom_swrm_xfer_msg()`: when `msg->page` is set, write `SCP_ADDRPAGE1`
+  only if `page1_cache[dev_num] != addr_page1`, then store the new
+  value; same for page 2. A failed FIFO write returns before the cache
+  update.
+- `qcom_swrm_set_slave_dev_num()`: on `SDW_SLAVE_ATTACHED`, set both
+  cache slots for that device number to −1.
 
-**Step 2.2:** Record: Before, a successful null-cipher decrypt compared
-`hmac_calc` and `hmac_recv` with `memcmp()` over
-`crypto_aead_authsize()` and returned `-EBADMSG` on mismatch. After, the
-same compare uses `crypto_memneq()`, which returns 1 on mismatch and 0
-on match, so the `-EBADMSG` / success result is unchanged. Affected
-path: AEAD decrypt completion when `req_type ==
-OTX2_CPT_AEAD_ENC_DEC_NULL_REQ` and `is_enc` is false. Encrypt and non-
-null ciphers do not call this function.
+**Step 2.3:** Record: Logic/correctness fix on the bus command path. MBQ
+high and low bytes share page bits. `SDW_SDCA_MBQ_CTL(reg)` is `reg |
+BIT(13)`. Page 1 is bits 30:23 and page 2 is bits 22:15
+(`SDW_SCP_ADDRPAGE1_MASK` / `SDW_SCP_ADDRPAGE2_MASK`), so bit 13 does
+not change the page. Both `sdw_write_no_pm()` calls still set
+`msg->page`. Today each call pushes both page registers onto the command
+FIFO before the payload, so the second call's page writes sit between
+the MSB and the LSB. Skipping them when the page is unchanged leaves the
+pair as two data bytes back to back.
 
-**Step 2.3:** Record: [memory-safety / cryptographic side channel].
-`memcmp()` stops at the first mismatch. `crypto_memneq()`
-(`lib/crypto/memneq.c`) XORs the whole tag and uses `OPTIMIZER_HIDE_VAR`
-so the compiler cannot restore an early exit. Tag length is public
-(`authsize`); only the tag bytes are secret. Buffers are `u8
-hmac_calc[64]` and `u8 hmac_recv[64]`. The AEAD core rejects `authsize >
-maxauthsize`, and these algorithms’ max is at most `SHA512_DIGEST_SIZE`
-(64), so the length is in range for both the old and new compare.
+**Step 2.4:** Record: The fix matches the failure. Cache is updated only
+after a successful FIFO write, so a failed page-2 program is retried and
+a successful page-1 program is not repeated. `addr_page1`/`addr_page2`
+are `u8`; the `s16` sentinel −1 matches no page value. Scope is the
+paged branch only. Non-paged transfers never read the cache. Regression
+risk is low: a stale cache would mis-direct later paged accesses, and
+the only invalidation is re-attach. That matches the author's reset
+claim, and the attach path is the one this driver already uses to assign
+device numbers.
 
-**Step 2.4:** Record: Obviously correct and semantics-preserving. No new
-API, no lock, no change to the error code. Extra work is a full scan of
-at most 64 bytes. Regression risk is negligible. `__crypto_memneq` is
-`EXPORT_SYMBOL`, and the driver is `tristate`, so a modular build can
-call it.
+## PHASE 3: GIT HISTORY
 
-## Phase 3: Git history
+**Step 3.1:** Record: `git blame` on `qcom_swrm_xfer_msg()` lines
+978–990 attributes the unconditional page writes to `999f80904763f`
+("soundwire: qcom: add SCP address paging support", Jorijn van der
+Graaf, committed 2026-07-14). The function itself dates to
+`02efb49aa805c` (2020). The bug appeared with paging support, which is
+in this tree (`git merge-base --is-ancestor` exit 0). `name-rev` places
+that commit in `next-20260715`, and it is contained in v7.3
+(2026-10-18).
 
-**Step 3.1:** Record: `git blame` shows the `memcmp` lines come from
-`6f03f0e8b6c8` (Srujana Challa, 2021-01-22), “crypto: octeontx2 -
-register with linux crypto framework”. `aead_request_ctx_dma()` on the
-line above is from `d887dec105cd` (Herbert Xu, 2022-12-09). Both commits
-are ancestors of `HEAD`. The compare itself has not changed since the
-driver registered these algorithms.
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`999f80904763f`. Its message says pages are programmed on every paged
+message "rather than cached per device" and calls a cache a possible
+follow-up. It also says no mainline peripheral on a Qualcomm bus set
+`paging_support` yet, and names WCD9378 as the first user, verified on a
+Fairphone 6. That follow-up is this patch, and it is a correctness fix,
+not only a traffic cut.
 
-**Step 3.2:** No `Fixes:` tag. The introducing commit is the one in step
-3.1, and it is in this tree.
+**Step 3.3:** Record: Recent history of `drivers/soundwire/qcom.c` is
+unrelated (mclk property, dynamic `sruntime`, port-exhaustion fix, v3.1
+support). No "patch X/Y". Standalone.
 
-**Step 3.3:** Record: Recent history of this file is unrelated (engine-
-group lookup, authenc setkey, DMA alignment, `request_complete`
-helpers). Nothing in that history replaces this compare. Standalone
-patch, not “patch X/Y”.
+**Step 3.4:** Record: Srinivas Kandagatla wrote `qcom_swrm_xfer_msg()`
+and is the Qualcomm SoundWire author. Nearby commits from him on this
+driver are controller fixes and version support. Vinod Koul applied this
+patch.
 
-**Step 3.4:** Record: David C.C.M. Gall is not the OcteonTX2 maintainer.
-Three earlier commits by the same author are already in this tree, all
-committed 2026-08-15 and signed off by Herbert Xu:
-- `7064af16d2b41` crypto: sa2ul - use `crypto_memneq()` to compare AEAD
-  tag
-- `353b3a85136f2` crypto: keembay - use `crypto_memneq()` to compare GCM
-  AEAD tags
-- `ff2ac77a034e0` crypto: keembay - use `crypto_memneq()` to compare CCM
-  AEAD tags
+**Step 3.5:** Record: Depends only on the paging block from
+`999f80904763f`, which is already in this checkout. `msg->page`,
+`addr_page1`, and `addr_page2` exist. No other commit is required.
+Upstream commit `eb9ea1a0fa28` is not an ancestor of HEAD.
 
-This OcteonTX2 change is the same fix pattern. It is not in this tree:
-`git log --grep=crypto_memneq -- drivers/crypto/marvell/octeontx2/` is
-empty, and the file still calls `memcmp()`.
+## PHASE 4: MAILING LIST
 
-**Step 3.5:** Record: No prerequisite series. `crypto_memneq()` has been
-in `lib/crypto/memneq.c` since `6bf37e5aa90f` and is what
-`crypto/authenc.c` already uses for the generic decrypt check
-(`crypto_memneq(ihash, ahreq->result, authsize)`). The patch applies to
-the blob that is checked out:
-`HEAD:drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` is
-`8d9f394d6b50e…`, the same index as the diff.
+**Step 4.1:** Record: Lore thread https://lore.kernel.org/all/2026090211
+2838.1369446-1-srinivas.kandagatla@oss.qualcomm.com/ (linux-sound,
+2026-09-02). One revision. The author noted the same reprogram-every-
+time pattern in the Cadence and AMD masters and deferred a core-wide
+cache. Vinod Koul replied "Applied, thanks!" and recorded commit
+`eb9ea1a0fa28abe7a511cb67363a0cc835a02f04`. No NAK, no requested
+changes, no Cc: stable from reviewers.
 
-The older `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` still has
-the same `memcmp` in its own `validate_hmac_cipher_null()`. This commit
-does not touch that driver. That leftover is not a dependency and does
-not make this fix incorrect.
+**Step 4.2:** Record: To: Vinod Koul. Cc: Srini, Yung-Chuan Liao,
+Pierre-Louis Bossart, linux-arm-msm, linux-sound, linux-kernel, Faiz
+Nabi Kuchay. The SoundWire maintainer both received and applied it.
 
-## Phase 4: Mailing list
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reproduction is in the commit text: WCD9378 FU42 Q7.8 Channel Volume
+loses its MSB.
 
-**Step 4.1:** Record: Submitted Sat, 15 Aug 2026, Message-ID `<aoCdBZ-
-kLQ0rciFi@david.gall>`, archived at https://lists.openwall.net/linux-
-kernel/2026/08/15/570 and https://patchew.org/linux/aoCdBZ-
-kLQ0rciFi@david.gall/. Herbert Xu replied Fri, 4 Sep 2026: “Patch
-applied. Thanks.” (https://lists.openwall.net/linux-
-kernel/2026/09/04/1024). One revision only. No NAK, no requested
-changes, no `Cc: stable` line in the body. `lore.kernel.org` returned
-403, so the lore URL itself was not fetched; the openwall copy is the
-full thread.
+**Step 4.4:** Record: Single patch, not a series. The Cadence/AMD remark
+is explicitly out of scope.
 
-`b4 dig -c` was not run: this commit is not in the local repository, so
-there is no hash to pass. The openwall thread is the original
-submission.
+**Step 4.5:** Record: The thread has no stable discussion. No reason is
+given for keeping it out of stable.
 
-**Step 4.2:** Record: To: Srujana Challa, Bharat Bhushan (Marvell),
-Herbert Xu, David S. Miller, `linux-crypto`, `linux-kernel`. Cc:
-`gregkh@linuxfoundation.org`. The crypto maintainer applied it. No other
-review mail is in the thread.
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-**Step 4.3:** No `Reported-by:` and no bug-tracker link. The report is
-the patch itself (code inspection), consistent with the author’s other
-tag-compare fixes.
+**Step 5.1:** Record: `qcom_swrm_xfer_msg`,
+`qcom_swrm_set_slave_dev_num`, `qcom_swrm_probe`.
 
-**Step 4.4:** Record: Not a multi-patch series. The Aug 2026
-keembay/sa2ul commits are the same class of fix and are already in 7.3;
-this one was applied on 4 Sep 2026, after that batch, and missed v7.3
-(tagged 2026-10-18).
+**Step 5.2:** Record: `qcom_swrm_xfer_msg` is `sdw_master_ops.xfer_msg`.
+Callers reach it through `sdw_transfer()` / `sdw_transfer_unlocked()` in
+`drivers/soundwire/bus.c`. Normal slave I/O, including
+`sdw_write_no_pm()`, takes `bus->msg_lock` first.
+`qcom_swrm_set_slave_dev_num()` runs from `qcom_swrm_enumerate()`, which
+the IRQ handler calls on `NEW_SLAVE_ATTACHED` and
+`CHANGE_ENUM_SLAVE_STATUS`.
 
-**Step 4.5:** Record: No stable-list discussion found. A lore stable
-search returned 403. Nothing in the openwall thread says the patch was
-rejected for stable.
+**Step 5.3:** Record: The paged branch calls
+`qcom_swrm_cmd_fifo_wr_cmd()` (`u8` data, device number,
+`SDW_SCP_ADDRPAGE1` 0x48 / `SDW_SCP_ADDRPAGE2` 0x49). MBQ regmap
+(`regmap_sdw_mbq_write_impl`) issues two separate `sdw_write_no_pm()`
+calls, so each takes and drops `msg_lock`. The page commands of the
+second call are what break the pair. The cache removes those commands
+when the page is unchanged. It does not add a lock across the pair; the
+breakage fixed here is the controller's own inserted writes, which
+happen on every MBQ update, not only under concurrency.
 
-## Phase 5: Code semantic analysis
+**Step 5.4:** Record: Reachable from any slave register write whose
+address is paged. `sdw_fill_msg()` sets `msg->page` for addresses at or
+above `SDW_REG_OPTIONAL_PAGE` (0x10000) when `paging_support` is set.
+SDCA space extends to `SDW_SDCA_MAX_REGISTER` (0x47FFFFFF). Userspace
+volume and mixer controls on such a codec hit this on every MBQ write.
+In this tree, no Qualcomm codec driver sets `paging_support`
+(`wcd937x`/`wcd938x`/`wcd939x` use `devm_regmap_init_sdw` and do not).
+Paging-capable MBQ codecs that do exist (Realtek SDCA, es9356, and
+others) are not wired to `qcom,soundwire` in `arch/arm64/boot/dts/qcom`.
+The reported WCD9378 driver is not in this tree. The controller path is
+live; the in-tree board DTs do not exercise it. Downstream Qualcomm
+codec drivers on this controller do.
 
-**Step 5.1:** Record: `validate_hmac_cipher_null()` only. The include is
-file-scope.
+**Step 5.5:** Record: Cadence (`cdns_program_scp_addr`) and AMD
+(`amd_program_scp_addr`) also program the page on every paged message.
+This patch does not change them. Group device numbers 12–14 are not used
+as transfer targets anywhere in the tree. `sdw_fill_msg()` rejects
+paging for device 0 and 15. Slave numbers used here are
+1..`SDW_MAX_DEVICES` (11), which fits `page1_cache[SDW_MAX_DEVICES +
+1]`.
 
-**Step 5.2:** Record: Sole caller is `otx2_cpt_aead_callback()`, and
-only when the CPT completion status is 0, `req_type ==
-OTX2_CPT_AEAD_ENC_DEC_NULL_REQ`, and the request is a decrypt. That
-callback is installed by `cpt_aead_enc_dec()`. Null decrypt entry points
-are `otx2_cpt_aead_null_decrypt()`, wired as `.decrypt` for:
-- `authenc(hmac(sha1),ecb(cipher_null))` (`cpt_hmac_sha1_ecb_null`)
-- `authenc(hmac(sha256),ecb(cipher_null))`
-- `authenc(hmac(sha384),ecb(cipher_null))`
-- `authenc(hmac(sha512),ecb(cipher_null))`
+## PHASE 6: THIS TREE
 
-Priority is 4001, so once the CPT VF probes and `cpt_register_algs()`
-runs, these names prefer this driver over generic `authenc`. Call
-context is the async completion path, then `crypto_request_complete()`.
+**Step 6.1:** Record: Tree is Linux 7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe` → `v7.3.6`, HEAD
+`1a0388846138e`, 2026-11-23). The buggy block is present at
+`drivers/soundwire/qcom.c` lines 978–990. Introduced 2026-07-14, inside
+the 7.3 series (v7.3 tagged 2026-10-18). `page1_cache` is absent.
 
-**Step 5.3:** Record: The function reads the request transform and DMA
-request context and compares the two HMAC buffers. On decrypt,
-`create_aead_null_output_list()` copies the received tag from the source
-scatterlist into `hmac_recv` and points the CPT output at `hmac_calc`.
-The hardware produces the tag; software decides accept or `-EBADMSG`.
-Non-null AEAD leaves that check to the hardware and does not use this
-function.
+**Step 6.2:** Record: Clean apply. The blob of
+`drivers/soundwire/qcom.c` at HEAD is
+`55678a30cd4a1eeea7439ee403d236f0f74eb109`, the patch's preimage. `git
+apply --check` on the lore mbox succeeded.
 
-**Step 5.4:** Record: Reachable from any crypto-API user of those four
-names after the OcteonTX2 CPT VF has registered them
-(`otx2_cpt_crypto_init()` from the VF probe). That includes in-kernel
-IPsec (ESP-NULL + HMAC) and `AF_ALG`. An unprivileged local `AF_ALG`
-user picks the key, so forging against that key is meaningless. The
-security-relevant oracle is verification under a key the attacker does
-not know, typically ESP-NULL on this offload. A remote sender can submit
-packets; whether the few-nanosecond `memcmp` gap is visible through CPT
-plus interrupt jitter is not demonstrated in the thread. The leak is
-still the one the generic stack already closed: `crypto/authenc.c` uses
-`crypto_memneq` for the same check, and this driver replaces that
-implementation at priority 4001.
+**Step 6.3:** Record: `git log --grep` on this file finds no earlier
+page-cache or MBQ-atomicity fix. Upstream `eb9ea1a0fa28` is not in HEAD.
 
-**Step 5.5:** Record: The same `memcmp` remains in
-`drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` (OcteonTX v1,
-introduced by `10b4f09491bf` in 2020). No other `memcmp` of these HMAC
-fields exists in the OcteonTX2 driver.
+## PHASE 7: SUBSYSTEM
 
-## Phase 6: This tree
+**Step 7.1:** Record: `drivers/soundwire/` — Qualcomm SoundWire master.
+Criticality IMPORTANT for Snapdragon audio (every recent qcom
+laptop/phone with this controller), PERIPHERAL relative to the whole
+kernel. The bug is confined to paged transactions.
 
-**Step 6.1:** Record: Local tree is v7.3.6 (`git describe HEAD`,
-`Makefile` `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`, tag date of
-v7.3 is 2026-10-18). The buggy `memcmp` is present at
-`otx2_cptvf_algs.c:93`. The bug has been in the driver since it gained
-these algorithms in 2021.
+**Step 7.2:** Record: The file is actively maintained through 2026 (v3.1
+support, paging, port allocation fixes). Paging itself is new in this
+series, which is why the MBQ interaction showed up now.
 
-**Step 6.2:** Record: Clean apply. The checked-out blob hash matches the
-patch index `8d9f394d6b50e`, and the surrounding lines match the hunk.
-`include/crypto/utils.h` provides `crypto_memneq()`.
+## PHASE 8: IMPACT AND RISK
 
-**Step 6.3:** Record: No earlier fix for this compare in this file. The
-generic `authenc` path is already constant-time; this hardware path is
-not.
+**Step 8.1:** Record: Driver-specific. Qualcomm SoundWire masters, and
+only slaves that both advertise paging and issue MBQ (or any other back-
+to-back paged pair that must be atomic). Current in-tree qcom codecs do
+not set `paging_support`, so their traffic does not enter the changed
+branch.
 
-## Phase 7: Subsystem
+**Step 8.2:** Record: Every MBQ write to a paged register. That is the
+normal path for an SDCA volume/gain control, not an error path. An
+unprivileged user who can change the mixer can hit it. It is not timing-
+dependent: the page writes are inserted on every second half of the
+pair.
 
-**Step 7.1:** Record: [drivers/crypto, Marvell OcteonTX2 CPT]
-[PERIPHERAL hardware, IMPORTANT for machines that offload IPsec to it].
-`CRYPTO_DEV_OCTEONTX2_CPT` depends on `ARCH_THUNDER2 || COMPILE_TEST`,
-`PCI_MSI`, `64BIT`, and `NET_VENDOR_MARVELL`. `COMPILE_TEST` only builds
-it; the algorithms register when a CPT device probes.
+**Step 8.3:** Record: Silent wrong peripheral register value (high byte
+discarded). No oops, hang, or host-memory corruption. For a channel-
+volume control that is a mis-programmed gain. Severity HIGH for machines
+that actually do paged MBQ on this controller, and not user-visible on
+the in-tree qcom codecs that never page.
 
-**Step 7.2:** Record: The file is still actively maintained (engine-
-group rework and an authenc setkey fix are among the last 20 commits),
-but this compare has been stable since 2021.
+**Step 8.4:** Record: Benefit is high on the paging path this series
+just added: volume and other multi-byte SDCA controls keep both bytes.
+Benefit is nil for non-paging codecs, and their behavior stays the same
+because `msg->page` stays false. Risk is low: about 20 lines, no new
+API, no lock-order change, error returns unchanged, clean apply onto
+this exact file. A stale cache after a reset that did not go through
+`qcom_swrm_set_slave_dev_num()` would be worse than the original bug.
+The attach IRQ and the `clock_stop_not_supported` resume path both run
+`qcom_swrm_enumerate()` (resume waits on `ctrl->enumeration`, which that
+function completes). Clock-stop that keeps the slave context leaves the
+page registers intact, so the cache stays valid.
 
-## Phase 8: Impact and risk
+## PHASE 9: SYNTHESIS
 
-**Step 8.1:** Record: Driver-specific and config-specific. Users of
-OcteonTX2 CPT who decrypt with `authenc(hmac(sha*),ecb(cipher_null))`.
-That is the standard ESP-NULL integrity suite, and the driver registers
-it on purpose. Everyone else is unaffected.
+**Step 9.1:** Record:
+- For: reproduced silent MSB loss; mechanism matches
+  `regmap_sdw_mbq_write_impl()` plus `qcom_swrm_xfer_msg()`; small;
+  maintainer-applied; paging support that introduced it is in 7.3.6;
+  patch applies with no fuzz; non-paging codecs do not execute the new
+  branch.
+- Against: no in-tree qcom codec sets `paging_support`, and WCD9378
+  itself is not in this tree, so a stock 7.3.6 userspace on in-tree DTs
+  does not hit it. No Fixes: or stable tag (not a reason to reject).
+  Cadence/AMD are left unchanged on purpose.
+- Unresolved: none that affect the verdict. The SDCA section citations
+  were not re-read from the MIPI PDF; the kernel MBQ sequence and the
+  qcom page writes were.
 
-**Step 8.2:** Record: Trigger is a null-cipher AEAD decrypt whose CPT
-completion status is success. Common on hosts that use this offload for
-ESP-NULL; absent otherwise. A remote packet sender can hit the IPsec
-path. A local user can hit `AF_ALG` only with a key they chose. The
-timing window is real in the CPU compare, and small next to hardware
-completion latency. No public reproducer is attached to the patch.
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The control flow is local and
+   matches the stated wire sequence. The author hit it on WCD9378
+   volume. Vinod Koul applied it unchanged.
+2. Fixes a real bug that affects users? PASS. Paged MBQ writes on this
+   controller lose the high byte. The paging feature those writes need
+   was merged into this tree for that class of codec.
+3. Important? PASS. Silent corruption of codec control values (channel
+   volume), not a crash. Serious for any device that uses the path;
+   harmless when paging is off.
+4. Small and contained? PASS. One file, +28/−10.
+5. No new features or APIs? PASS. Same `xfer_msg` behavior, fewer FIFO
+   commands when the page is unchanged.
+6. Applies to this tree? PASS. `git apply --check` succeeded; preimage
+   blob matches.
 
-**Step 8.3:** Record: [authenticated-message forgery via a tag-prefix
-timing oracle] [HIGH]. Not a crash or a memory-corruption bug. If the
-oracle is usable, tag recovery is linear in the tag length (256 tries
-per byte) instead of exponential, and the recovered tag authenticates
-attacker-chosen plaintext. Failure result stays `-EBADMSG`.
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a contained correctness fix.
 
-**Step 8.4:** Record: Benefit is high for those platforms because
-loading this driver currently replaces a constant-time generic verify
-with a short-circuit one. Risk is very low: same result, at most 64
-extra bytes of compare, no API or locking change. Benefit outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real MAC-verify side channel; forgery is explained
-and is specific to unencrypted cipher-null; generic `authenc` already
-uses `crypto_memneq`; crypto maintainer applied the patch; same
-author/maintainer pattern is already in 7.3 for other drivers; bug
-present since 2021; patch matches this blob exactly; no functional
-behavior change.
-
-Against: no `Reported-by`, no measured exploit, and CPT completion
-jitter may hide a remote timing signal; only four algorithms on one
-vendor’s CPT; the v1 OcteonTX driver keeps the same bug. None of that
-makes this patch unsafe or unnecessary.
-
-Unresolved: lore.kernel.org fetches returned 403, so the lore copy of
-the thread was not read (openwall has the same messages). No proof the
-timing delta is observable over CPT latency. Upstream commit hash was
-not in this repository, so `b4 dig -c` was not run.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Boolean result matches `memcmp()
-   != 0`. Maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Null-cipher decrypt on
-   this offload accepts or rejects the tag with a leaking compare. Users
-   of that offload lose the guarantee generic `authenc` already
-   provides.
-3. Important issue? PASS. Security: tag forgery on unencrypted
-   authenticated data. Severity HIGH, not a panic.
-4. Small and contained? PASS. One function, +4/−3, well under 100 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Blob `8d9f394d6b50e` is the file in
-   v7.3.6, and `crypto_memneq()` is already exported.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal security bugfix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The null-cipher HMAC check
-is the software substitute for what generic `authenc` does with
-`crypto_memneq`, it has been wrong since the driver was added, and the
-fix does not change success or failure results.
+**Step 9.4:** Backport it to this 7.3.6 tree. The broken page
+reprogramming is already shipped here, the repair does not depend on
+anything missing, and devices that never page keep the old command
+stream.
 
 ## Verification
 
-- [Phase 1] Parsed subject and body: timing leak in
-  `validate_hmac_cipher_null()`, forgery because cipher-null leaves the
-  payload unencrypted. Tags: two Sign-offs plus `Assisted-by:
-  gregkh_clanker_t1000`. No `Fixes:`, `Reported-by:`, `Cc: stable`, or
-  `Link:`.
-- [Phase 2] Diff matches the tree: `memcmp` at `otx2_cptvf_algs.c:93-95`
-  becomes `crypto_memneq`; include `crypto/utils.h`. `crypto_memneq()`
-  returns 1 if unequal (`include/crypto/utils.h`). `__crypto_memneq()`
-  does not early-exit (`lib/crypto/memneq.c`). HMAC buffers are 64 bytes
-  (`otx2_cptvf_algs.h:110-111`). `crypto_aead_setauthsize()` rejects
-  `authsize > maxauthsize` (`crypto/aead.c:69-70`).
-- [Phase 3] `git blame -L 84,99`: `memcmp` from `6f03f0e8b6c8`
-  (2021-01-22). `git merge-base --is-ancestor` confirms that commit and
-  `d887dec105cd` are in `HEAD`. `git log --grep=crypto_memneq --
-  drivers/crypto/marvell/octeontx2/` is empty. Same author’s
-  sa2ul/keembay commits `7064af16d2b41`, `353b3a85136f2`,
-  `ff2ac77a034e0` are in this tree. Identical `memcmp` still in
-  `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c:108`.
-- [Phase 3] Generic compare already constant-time:
-  `crypto/authenc.c:246`.
-- [Phase 4] Openwall: patch `<aoCdBZ-kLQ0rciFi@david.gall>` (15 Aug
-  2026); Herbert Xu “Patch applied” (4 Sep 2026). Single version, no
-  NAK. Recipients include Marvell authors, Herbert Xu, David Miller,
-  linux-crypto; Cc gregkh. lore.kernel.org fetch: 403. No stable-list
-  thread found.
-- [Phase 5] Call chain from the file: `otx2_cpt_aead_null_decrypt` →
-  `cpt_aead_enc_dec(NULL_REQ, decrypt)` → callback →
-  `validate_hmac_cipher_null`. Algorithms registered in
-  `cpt_register_algs()` at priority 4001, from VF probe via
-  `otx2_cpt_crypto_init()`. Received tag copied in
-  `create_aead_null_output_list()`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; v7.3
-  tagged 2026-10-18. File blob
-  `8d9f394d6b50ea0680653ff44423adb249672625` matches the patch index.
-  Kconfig: `CRYPTO_DEV_OCTEONTX2_CPT`.
-- [Phase 8] Failure mode is tag forgery on plaintext, not an oops.
-  Timing exploitability across CPT latency is UNVERIFIED (no reproducer
-  in the thread). That uncertainty does not change the result: the fix
-  is the same primitive the generic path already requires, and it cannot
-  change accept/reject behavior.
-- UNVERIFIED: upstream git SHA (commit is not in this clone).
-  UNVERIFIED: a measured end-to-end timing exploit. UNVERIFIED:
-  lore.kernel.org HTML (403); openwall was used instead.
+- [Phase 1] Parsed the supplied message and the lore original: subject,
+  SOB Kandagatla, Cc Kuchay, Link msgid
+  `20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com`, SOB
+  Vinod Koul. No Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is one file. Confirmed `SDW_SDCA_MBQ_CTL` is `reg |
+  BIT(13)` (`sdw_registers.h:352`), page masks are bits 30:23 and 22:15,
+  and `regmap_sdw_mbq_write_impl()` is two `sdw_write_no_pm()` calls
+  (`regmap-sdw-mbq.c:82-91`). Current `qcom_swrm_xfer_msg()` always
+  writes both page registers when `msg->page` is set (lines 978–990).
+- [Phase 3] `git blame -L 972,990 -- drivers/soundwire/qcom.c` →
+  `999f80904763f`. `git merge-base --is-ancestor 999f80904763f HEAD`
+  exit 0. `git merge-base --is-ancestor eb9ea1a0fa28 HEAD` exit 1. `git
+  show 999f80904763f` describes the uncached page program and names
+  WCD9378 as not yet in mainline.
+- [Phase 4] `curl` of the lore raw message and `t.mbox.gz`: single v1,
+  Vinod Koul "Applied" as `eb9ea1a0fa28`. No other replies.
+- [Phase 5] `xfer_msg` is the only qcom master op (`qcom.c:1148`).
+  `sdw_transfer()` holds `msg_lock` (`bus.c:298`). `paging_support`
+  grep: set by non-qcom codecs and by DisCo `mipi-sdw-paging-supported`;
+  not set in `wcd937x-sdw.c`, `wcd938x-sdw.c`, or `wcd939x-sdw.c`. No
+  `wcd9378` / `WCD9378` driver in the tree. `SDW_MAX_DEVICES` is 11.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `VERSION = 7`,
+  `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git rev-parse
+  HEAD:drivers/soundwire/qcom.c` → `55678a30cd4a1…`, matching the patch
+  index. `git apply --check` on the mbox printed `Checking patch
+  drivers/soundwire/qcom.c` and exited 0.
+- [Phase 7] Subsystem path `drivers/soundwire/qcom.c`; recent log
+  includes paging, v3.1, and port fixes.
+- [Phase 8] Failure mode taken from the commit and matched to the two-
+  write MBQ sequence. Attach invalidation is in the enumerate path used
+  by the slave-status IRQ (`qcom.c:745-754`) and by the reset resume
+  path that waits on `enumeration`.
+- UNVERIFIED: MIPI SDCA PDF text for §§12.2.5 and 12.2.8.2.1 was not
+  fetched. The kernel sequence that inserts page writes between the MBQ
+  bytes was verified in-tree.
 
 **YES**
 
- drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/soundwire/qcom.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
-index 8d9f394d6b50e..3ccf17d031c68 100644
---- a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
-+++ b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
-@@ -11,6 +11,7 @@
- #include <crypto/xts.h>
- #include <crypto/gcm.h>
- #include <crypto/scatterwalk.h>
-+#include <crypto/utils.h>
- #include <linux/sort.h>
- #include <linux/module.h>
- #include "otx2_cptvf.h"
-@@ -90,9 +91,9 @@ static inline int validate_hmac_cipher_null(struct otx2_cpt_req_info *cpt_req)
- 	req = container_of(cpt_req->areq, struct aead_request, base);
- 	tfm = crypto_aead_reqtfm(req);
- 	rctx = aead_request_ctx_dma(req);
--	if (memcmp(rctx->fctx.hmac.s.hmac_calc,
--		   rctx->fctx.hmac.s.hmac_recv,
--		   crypto_aead_authsize(tfm)) != 0)
-+	if (crypto_memneq(rctx->fctx.hmac.s.hmac_calc,
-+			  rctx->fctx.hmac.s.hmac_recv,
-+			  crypto_aead_authsize(tfm)))
- 		return -EBADMSG;
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index c5e48e8a84429..3ee64a7496364 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -221,6 +221,9 @@ struct qcom_swrm_ctrl {
+ 	u32 slave_status;
+ 	u32 wr_fifo_depth;
+ 	bool clock_stop_not_supported;
++	/* Per-Slave SCP_ADDRPAGE1/2 shadow; -1 = unknown. */
++	s16 page1_cache[SDW_MAX_DEVICES + 1];
++	s16 page2_cache[SDW_MAX_DEVICES + 1];
+ };
  
- 	return 0;
+ struct qcom_swrm_data {
+@@ -630,6 +633,10 @@ static void qcom_swrm_set_slave_dev_num(struct sdw_bus *bus,
+ 		mutex_lock(&bus->bus_lock);
+ 		set_bit(devnum, bus->assigned);
+ 		mutex_unlock(&bus->bus_lock);
++
++		/* Re-attach resets SCP_ADDRPAGE1/2 to defaults; invalidate. */
++		ctrl->page1_cache[devnum] = -1;
++		ctrl->page2_cache[devnum] = -1;
+ 	}
+ }
+ 
+@@ -976,17 +983,25 @@ static enum sdw_command_response qcom_swrm_xfer_msg(struct sdw_bus *bus,
+ 	int ret, i, len;
+ 
+ 	if (msg->page) {
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE1);
+-		if (ret)
+-			return ret;
++		if (ctrl->page1_cache[msg->dev_num] != msg->addr_page1) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE1);
++			if (ret)
++				return ret;
+ 
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE2);
+-		if (ret)
+-			return ret;
++			ctrl->page1_cache[msg->dev_num] = msg->addr_page1;
++		}
++
++		if (ctrl->page2_cache[msg->dev_num] != msg->addr_page2) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE2);
++			if (ret)
++				return ret;
++
++			ctrl->page2_cache[msg->dev_num] = msg->addr_page2;
++		}
+ 	}
+ 
+ 	if (msg->flags == SDW_MSG_FLAG_READ) {
+@@ -1561,6 +1576,9 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+ 	if (!ctrl)
+ 		return -ENOMEM;
+ 
++	memset(ctrl->page1_cache, 0xff, sizeof(ctrl->page1_cache));
++	memset(ctrl->page2_cache, 0xff, sizeof(ctrl->page2_cache));
++
+ 	data = of_device_get_match_data(dev);
+ 	ctrl->max_reg = data->max_reg;
+ 	ctrl->reg_layout = data->reg_layout;
 -- 
 2.53.0
 
