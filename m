@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874722;
-	b=MMKtrSW5DRbffXHAPZ3vCPNK7izd2Yv3dIBEbJr8x/EKgVe/dPqvJ9jnmY9oeRHFnmAf
-	 rZmqzyI7vqPIAxnykogS1RoP5lodlLK2JY5ijKa92lfE3BRjoLIgDKwTGG7M3XWktA4oh
-	 SbPAwIgFmSQqaPJEH1wk60eViw4kEg5ZjppP1MLewXaNRUA5TFNvBgpi6w5LTwuSC4vGf
-	 yDyRei7e1oNk7eGVrgvrLZfh6g0nafLTYpJCfjEN1h2SynLJcdQE0xbeK2Oy6bgp4co89
-	 Rdgg6ludg0jWP1o9hIAiXrhk1Pb/F+65eEBtR5VBrrONmcdrirlJ5hN1m/WIuqqUobw==
+	t=1797874718;
+	b=0I+igyPcL7PR9w8VvLkMdotmMaOUPZczfIsWtv68GXpSB7t2CQHxK8oSxHzEyU93xrOZ
+	 lJ/UQFpfemiV3OBHUdqG1TZhIBGPkR27VilwBRVxKU80EGP5Wb8GxsM6qi8bdT39yqhY6
+	 zz4MIg1BKeiBmNO/cKoXhZl2cGxzCOufepddaOlPJndmoFeY/Cc7cSoRPc2t+cKwUWfb3
+	 Q8p+rN7lk+GyASnhWvIvqdz8ziFZBcVNPpgyh6qSAsJhm+p/q7YgREShmi0lJvIOpnpZu
+	 lQbZlL7/gNipBzkHzTtpWFIabjjaHubpmSpyfe6709HQ8dZs4YB7o+ggdwL/2sX3h+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
-	b=kYpaiqh9arbFTTE3PUBx1H+/D0VWjMoEc+3vUZh3SG5GHVPxaunx20jU1O8pF5EdZrWw
-	 X06hKob60FsEDzXVxDWZ9P5z2pgEjBa4swF7dHPXAR8iDIG2HqHAuW5v7mTHsQKX2aFfo
-	 zUpm2PRa042md9RokT7jyO/05/6XN14sqe4HB/pvct8zEwa1t9RUMJiqE5rGIE4YaX2CN
-	 z1xwsXa3v38VPLd1ODPx24S0PSy9Z/E46z8jg655urDavPy3HVOdQ2Ba/MBjMYiID4Wv7
-	 FBRDjSNb9M9dY2zkaPR+TqQHTrscMzo9PCUNfKnnGOtEyBAhd5wS38LZXcN6RzaQ6Fg==
+	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
+	b=FtJy/isuVjnfaIHT1VOI6tSG3erwjfZRHsVRRaFt3oKTZWEW4HWvVC770oqAq/NOzMRl
+	 Y0U1OacbspRYvm4kQx39TFhptOyt63GF9t+bI5y4eUCCSWj7HLz8z4p5TzxOR07xqhuUj
+	 hTmBv1Am1tuuzlZEToBL8YCJLijxIJZ4n/ED2avCjoZGI5ekFbWT2usSsaNJPwdlLD4vD
+	 CEMAE19sb1p/xQTBDrymstvqAE8vV8G92ZJXwCuYHF/Ho4U5yXSFK1DfUVeHYY0+5AW2C
+	 +8OGuICiQEpb2R14xDEWx8s9rpqP7ad375W2N6AoTKbB7wWYoB56hYj34iu/5iW4V8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B1660B7020;
-	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C8B6081BA1;
+	Mon, 21 Dec 2026 17:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D15BB1F00ACA;
-	Mon, 21 Dec 2026 17:38:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFD81F000D9;
+	Mon, 21 Dec 2026 17:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874722;
-	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
+	s=k20260515; t=1797874718;
+	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=anOilQY+7f8D0PsZsUNxZ6iLAGRrocyNVchmgbeEzh71Q9fDaTFQfmY35MEaNe/kq
-	 p7fZfihffJhC39/dqD8YO3PYwTAur74lPUgavVsNUur83MctijHW23k0at3MLyvBEg
-	 f8rvnEiqA2pHDYBiRmf+WSmjAE+OiZn3ffGTzqoKhm+A5bZNC7yZWpZPyVwXHfY7s2
-	 eMg8n4IoyP8RZ84ZFHqKsP29EHNq4/7L+lKGIg1ejOykxdJYFyftl77Q/ie+pUOEjx
-	 1X3joHUy9EPiibEQbRuRrzDaHhHwuj0rYJphf8XlOC8JlUd3wPmiTfnNC77OpX5rFG
-	 /T1vmWkktwGlA==
+	b=Be13H8xTBIIVRiXfP4QWSgCQXRBTLkLtBj0gQ/pR3LAL1Jq2wqG0nzFdheg9IywJL
+	 XZwaWmRhuU5j2kr/s3k+/T4lJDGILuhTxr4oIlk73pQk/DZ5nRucRTZEOp7Ckc7M23
+	 j6W95Q3rfGVrilIXmwaMFDabfk9mzwK1+S3jaou9vP4SzK1HTHJ5FmPsmDXwXuQkJN
+	 lza629UgGcXHuEF1ClzYbfaeeni6BJciIoYdQ/uKB4hlzQ15xZRAygvKi671YJoj0l
+	 n75cHMjzpvBl/Ac967Gqi0f/k/BZgYkbilYLDVG54DMFNtMGlkoW8S3jCnPU/gjWga
+	 U2wNBDXOZd66Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Umang Pokhriyal <umangpokhriyall@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] tap: report IFF_DETACH_QUEUE in TUNGETIFF
-Date: Mon, 21 Dec 2026 12:02:19 -0500
-Message-ID: <20261221171316.1184659-824-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: qgroup: abort transaction on failure to add qgroup relation
+Date: Mon, 21 Dec 2026 12:02:17 -0500
+Message-ID: <20261221171316.1184659-822-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,330 +72,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Umang Pokhriyal <umangpokhriyall@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 60b5268444a1e684785ee4dec8226338a1b54919 ]
+[ Upstream commit ba35b470084d97d729da87e6d2a1e55571a9aada ]
 
-tun sets IFF_DETACH_QUEUE in the flags returned by TUNGETIFF when the
-queue is detached, since commit 3d407a80b62f ("tun: Report whether the
-queue is attached or not"). tap does not, so userspace cannot tell a
-detached macvtap or ipvtap queue from an attached one.
+When adding a qgroup relation, if we fail to add the relation item from
+"dst" to "src", we attempt to delete the relation item from "src" to "dst"
+that we added just before, however we ignore the deletion result and if we
+failed to delete we leave an inconsistency in the quota root. So check the
+result of the deletion and if it fails, abort the transaction to avoid
+persisting an inconsistent state.
 
-Cloud Hypervisor ran into this when checking queue state on macvtap.
-
-Report the flag from q->enabled, as tun does. Unlike tun, tap accepts
-TUNSETIFF on a bound fd, so ignore IFF_DETACH_QUEUE there to keep
-writing the TUNGETIFF flags back working.
-
-Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261004174739.36179-1-umangpokhriyall@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `60b5268444a1` to the checked-out Linux v7.3.6 tree.** Its
-TAP driver returns identical `TUNGETIFF` flags for an attached queue and
-a detached queue. Cloud Hypervisor documented a macvtap test failure
-after guest reboot and removed its queue-state check to work around the
-result. The five-line patch corrects the query, preserves flag write-
-back, and applies cleanly. [Cloud Hypervisor failure
-report](https://github.com/cloud-hypervisor/cloud-
-hypervisor/pull/8772#issuecomment-5662689245) · [Local TAP
-ioctl](</home/sasha/linux-cve/drivers/net/tap.c:930>)
+# btrfs: qgroup: abort transaction on failure to add qgroup relation
+(upstream ba35b470084d9, in v7.4-rc1)
 
-### Phase 1 — Commit message
+**Local tree:** v7.3.6 (`git describe HEAD`; Makefile shows 7.3.6).
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `tap`. Action `report`. Return
-`IFF_DETACH_QUEUE` when userspace queries a detached queue with
-`TUNGETIFF`. |
-| 1.2 Tags | `Signed-off-by: Umang Pokhriyal
-<umangpokhriyall@gmail.com>` · `Reviewed-by: Willem de Bruijn
-<willemb@google.com>` · `Link: https://patch.msgid.link/20261004174739.3
-6179-1-umangpokhriyall@gmail.com` · `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. These are all the committed trailers. |
-| 1.3 Body | The author identifies a macvtap failure in Cloud Hypervisor
-and the same omission in ipvtap. TAP stores attachment state separately
-from the flags it returns. The body cites `3d407a80b62f` as the TUN
-precedent and specifies no affected release. |
-| 1.4 Hidden fix | The verb “report” describes an observable correctness
-fix. An application checking the existing detach bit gets the wrong
-answer after a successful detach. |
+**Short answer:** this should go into 7.3.y. It is a 5-line, reviewed
+change to a rarely reached error path. Without it, a half-written qgroup
+relation can be committed to disk, and after the next mount the quota
+numbers are silently wrong. It applies cleanly and has no prerequisites.
 
-### Phase 2 — Diff
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/net/tap.c`, **+5/−0**, one function,
-`tap_ioctl()`. Three executable lines, one comment, one blank line. |
-| 2.2 Before and after | **`TUNSETIFF`** previously rejected an
-otherwise valid flag word containing `IFF_DETACH_QUEUE` with `EINVAL`.
-It now masks that bit before validating and storing flags.
-**`TUNGETIFF`** previously copied `q->flags` alone. It now adds the
-detach bit to the returned copy when `q->enabled` is false. Both changes
-are in the normal ioctl path. |
-| 2.3 Mechanism | This is a state-reporting error. `TUNSETQUEUE` updates
-`q->enabled` on successful detach and reattach. The getter omitted that
-field. |
-| 2.4 Quality and risk | The getter reads `q->enabled` under the same
-RTNL lock used for queue transitions. The setter mask preserves a read-
-modify-write on a bound fd without changing attachment state. The
-observable compatibility change is narrow: a setter input whose only
-invalid bit was `IFF_DETACH_QUEUE` now succeeds. [Queue
-transitions](</home/sasha/linux-cve/drivers/net/tap.c:81>) · [Candidate
-diff](https://git.kernel.org/netdev/net-next/c/60b5268444a1) |
+**1.1 Subject.**
+- Record: [btrfs: qgroup] [abort] [stop an inconsistent quota tree from
+  being committed when the rollback inside `btrfs_add_qgroup_relation()`
+  fails]
 
-### Phase 3 — Git history
+**1.2 Tags.**
+- Record: Reviewed-by Qu Wenruo and Reviewed-by David Sterba (btrfs
+  maintainer). Signed-off-by Filipe Manana (author) and David Sterba.
+- Record: no Reported-by, Link, Fixes or Cc: stable tags.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `815f236d6227` added macvtap
-`TUNSETQUEUE`, including `q->enabled = false`, while leaving `TUNGETIFF`
-to return `q->flags`. This omission dates to **v3.11**, verified against
-release ancestry and the source at that commit. Blame attributes the
-later `u = q->flags` spelling to `39ec7de7092b`. |
-| 3.2 Referenced commit | There is no `Fixes:` trailer. I inspected the
-body’s `3d407a80b62f` reference and verified it is an ancestor of HEAD.
-It added the detach bit to `drivers/net/tun.c`; the macvtap getter at
-that revision still omitted it. |
-| 3.3 File history | Recent TAP fixes include VLAN transport-header
-handling, USO validation, and `SIOCGIFHWADDR` handling. The candidate’s
-parent and local HEAD have the identical `tap.c` blob, so none of that
-history creates a context conflict. |
-| 3.4 Author | The path-limited author search from January 2024 through
-the candidate found this one `drivers/net` commit by Umang Pokhriyal.
-The local `MAINTAINERS` lists Willem de Bruijn and Jason Wang for
-TUN/TAP. Willem reviewed the revised patch. [TUN/TAP
-maintainers](</home/sasha/linux-cve/MAINTAINERS:27862>) |
-| 3.5 Dependencies | The queue-state field, flag definition, ioctl
-handlers, and locking are present locally. The submitted patch stands
-alone. |
+**1.3 Body.**
+- Record: the function adds the relation item "src→dst", then "dst→src".
+  If the second insert fails it tries to delete the first one, but it
+  ignores what that delete returns. If the delete also fails, the quota
+  root is left with only one of the two relation items.
+- Record: the symptom is an inconsistent on-disk quota tree. No kernel
+  versions are mentioned.
 
-### Phase 4 — Mailing list and external evidence
+**1.4 Hidden fix?**
+- Record: this is an outright fix for an error path that does not check
+  a return value.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
-patch ID. V1, September 29, changed only the getter. Review identified
-the write-back regression. V2, October 4, added the setter mask and is
-the latest revision found. Willem asked whether applications already
-used this query, received confirmation, and renewed his review. No
-outstanding NAK appeared in either thread. [V1 discussion](https://lore.
-kernel.org/netdev/20260929142238.41742-1-umangpokhriyall@gmail.com/T/) ·
-[V2 discussion](https://lore.kernel.org/netdev/20261004174739.36179-1-
-umangpokhriyall@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` identified both TUN/TAP maintainers,
-networking maintainers including Jakub Kicinski, and the `netdev` and
-`linux-kernel` lists. Willem supplied the review and Jakub signed off. |
-| 4.3 Bug report and tests | Cloud Hypervisor PR 8772 records that
-`test_macvtap` failed after guest reboot. Its author removed
-`is_attached()` and handled an already-requested queue state through
-`TUNSETQUEUE` instead. That establishes one affected project. V2 also
-passed the published KASAN build, boot, and fuzz jobs. [Project
-report](https://github.com/cloud-hypervisor/cloud-
-hypervisor/pull/8772#issuecomment-5662689245) · [V2 CI
-results](https://ci.syzbot.org/series/401ed8e8-d69c-4bbe-
-ad08-f7a1ee5a17e2) |
-| 4.4 Series | V1 and v2 were revisions of a single patch. No companion
-patch is required. |
-| 4.5 Stable discussion | The automated v1 review raised stable
-conditionally. The author explicitly described the submission as parity
-with TUN for `net-next`. I found no explicit reviewer nomination or
-objection to a backport, and the stable-list searches returned no
-matching discussion. The documented application failure is the technical
-reason to backport it. [Author’s clarification](https://lore.kernel.org/
-netdev/20261004173224.33809-1-umangpokhriyall@gmail.com/) |
+## Phase 2: Diff
 
-### Phase 5 — Code semantics
+**2.1 Inventory.**
+- Record: `fs/btrfs/qgroup.c`, +5/−1 lines, one function
+  (`btrfs_add_qgroup_relation`). Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `tap_ioctl()` is the sole modified function. |
-| 5.2 Callers | `tap_fops.unlocked_ioctl` points to `tap_ioctl`;
-`compat_ptr_ioctl` forwards compatible calls there. Both macvtap and
-ipvtap register character devices through `tap_create_cdev()` with those
-file operations. [File operations](</home/sasha/linux-
-cve/drivers/net/tap.c:1033>) · [Character-device
-registration](</home/sasha/linux-cve/drivers/net/tap.c:1241>) |
-| 5.3 Callees | The getter takes RTNL, calls `tap_get_tap_dev()`, copies
-the name and flags to userspace, drops the device reference, and
-unlocks. A missing device returns `ENOLINK`. The setter reads userspace
-flags, validates them, and updates `q->flags`. [Getter and
-setter](</home/sasha/linux-cve/drivers/net/tap.c:930>) |
-| 5.4 Reachability | A process holding an accessible TAP fd can call
-`ioctl()` through VFS. `TUNSETQUEUE` reaches `tap_ioctl_set_queue()` and
-then `tap_disable_queue()`. Detaching leaves the fd bound, so a
-subsequent `TUNGETIFF` reaches the affected getter. [VFS
-dispatch](</home/sasha/linux-cve/fs/ioctl.c:583>) · [Queue
-ioctl](</home/sasha/linux-cve/drivers/net/tap.c:839>) |
-| 5.5 Similar code | Local TUN already returns `IFF_DETACH_QUEUE` when
-`tfile->detached` is set. Local TUN also rejects `TUNSETIFF` on an
-already-bound fd, which explains why TAP needs its own setter handling.
-[TUN ioctl implementation](</home/sasha/linux-
-cve/drivers/net/tun.c:3249>) |
+**2.2 Code flow.**
+- Record: before, the result of `del_qgroup_relation_item(trans, src,
+  dst)` was thrown away.
+- Record: after, if that delete returns < 0,
+  `btrfs_abort_transaction(trans, ret)` runs. Both before and after, the
+  function then returns the original error.
 
-### Phase 6 — Applicability to this checkout
+**2.3 Bug mechanism.**
+- Record: category (a)/(g), a missing check on an error path.
+- Record: the caller `btrfs_ioctl_qgroup_assign()`
+  (`fs/btrfs/ioctl.c:3706-3720`) always ends with
+  `btrfs_end_transaction()`, even when an error comes back. So the
+  leftover src→dst item gets committed.
+- Record: at the next mount, `btrfs_read_qgroup_config()`
+  (`qgroup.c:581-593`) builds relations only from items whose objectid
+  is lower than their offset. That is exactly the leftover member→parent
+  item, so it is loaded as a real relation.
+- Record: `quick_update_accounting()` never ran for that relation, and
+  nothing marks quotas inconsistent. The parent qgroup's usage and
+  limits are therefore silently wrong until a rescan.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, HEAD
-`1a0388846138`. Its getter copies `q->flags` without consulting
-`q->enabled`. [Local getter](</home/sasha/linux-
-cve/drivers/net/tap.c:943>) |
-| 6.2 Backport difficulty | **Clean apply.** Local HEAD and the upstream
-parent both identify `drivers/net/tap.c` as blob
-`ff67d99deb39ec528c30400efff19c38797a44d3`. `git apply --check
---verbose` succeeded without adjustments. |
-| 6.3 Equivalent fix | The local getter still has the omission. The
-path-limited stable history search found no alternative correction, and
-the candidate is not an ancestor of HEAD. |
+**2.4 Fix quality.**
+- Record: obviously correct, and it follows the usual btrfs rule of
+  aborting when a metadata update fails halfway.
+- Record: the only new behaviour is an abort (filesystem goes read-only)
+  in a path that requires two failures in a row. Regression risk is
+  essentially zero.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — shared virtual-network driver code
-used by macvtap and ipvtap. Both select `CONFIG_TAP`. [Driver
-configuration](</home/sasha/linux-cve/drivers/net/Kconfig:179>) |
-| 7.2 Activity | The recent 20-commit histories for networking drivers
-and the TUN/TAP files show active fixes, including queue handling and
-offloads. The specific getter omission is longstanding, as established
-by the historical source. |
+**3.1 Blame.**
+- Record: the rollback call that ignores its result comes from
+  99d7f09ac01cbe (Lu Fengqi, 2018, about v4.19). The underlying
+  structure dates back to bed92eae26ccf2 (2012).
+- Record: the bug has been in every tree since then, including this one.
 
-### Phase 8 — Impact and risk
+**3.2 Fixes: tag.**
+- Record: none present, so there was nothing to follow.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Applications querying a macvtap or ipvtap queue. The
-confirmed application report concerns macvtap; ipvtap exposure follows
-from its registration of the same handler. |
-| 8.2 Trigger | Query a detached queue while its fd remains bound to a
-live device. The wrong result is deterministic. The ioctl cases contain
-no capability check of their own, so an unprivileged process with an
-accessible fd can reach them, subject to ordinary access and security
-policy. Deployment frequency is unknown. |
-| 8.3 Severity | **MEDIUM** — incorrect queue state returned to
-userspace, with a documented application test failure and workaround.
-The evidence establishes an interoperability failure; it does not
-establish a kernel crash, corruption, or security impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
-makes a query reliable for existing callers. The attached result is
-preserved, detached flags can be written back, and queue transitions
-remain under `TUNSETQUEUE`. A focused test checked both states, all four
-TAP feature combinations, and every 16-bit setter input. |
+**3.3 File history.**
+- Record: this is patch 2/6 of Filipe's v2 series "btrfs: some qgroup
+  fixes and cleanups". Of that series, only 1/6 (the swapped-blocks fix)
+  is in this tree, as fbf5826ca9ccd.
+- Record: 2/6 does not depend on any of the other patches.
 
-### Phase 9 — Synthesis
+**3.4 Author.**
+- Record: Filipe Manana is a long-time core btrfs developer. Several of
+  his qgroup fixes landed in the same window.
 
-**9.1 Record:** Evidence for backporting includes the downstream
-failure, the observable error in this checkout, maintainer review,
-passing v2 CI, focused flag tests, and an exact source match. The
-considerations against are the author’s `net-next` parity framing, the
-available application workaround, and the small but visible change to
-setter input acceptance. Production incidence and a live-device test on
-patched v7.3.6 remain unverified.
+**3.5 Dependencies.**
+- Record: none. `git apply --check` of the upstream patch succeeds on
+  v7.3.6 with only a −11 line offset.
 
-**9.2 Record:** The local stable rules include real bugs that bother
-users. The documented failure meets that standard. [Local stable
-rules](</home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9>)
+## Phase 4: Mailing list
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — the authoritative state is
-read under RTNL. V2 passed build, boot, and fuzz CI. The focused test
-verified getter and setter semantics. |
-| Fixes a real user bug | **PASS** — Cloud Hypervisor documented the
-failed macvtap test and workaround. |
-| Important issue | **PASS** — medium-severity interoperability failure.
-An existing ioctl gives applications the wrong answer about a queue they
-manage. |
-| Small and contained | **PASS** — five added lines in one driver
-function. |
-| No new feature or API | **PASS** — uses an existing ioctl and the
-existing UAPI bit for detached state. |
-| Applies to the local tree | **PASS** — identical source blob and
-successful dry run. |
+**4.1 Original thread.**
+- Record: `b4 dig` found v1 (2026-10-02) and v2 (2026-10-03). v2 only
+  changed a comment in 1/6 and added review tags. The applied version is
+  v2.
+- Record: Qu Wenruo replied with a plain Reviewed-by and no concerns.
+  There were no NAKs.
 
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies.
+**4.2 Reviewers.**
+- Record: Qu Wenruo reviewed the patch, and David Sterba (maintainer)
+  reviewed and applied it.
 
-**9.4 Record:** The demonstrated application failure and exact fit to
-v7.3.6 justify the small compatibility change.
+**4.3 Bug report.**
+- Record: none. The bug was found by code inspection.
 
-### Verification
+**4.4 Series.**
+- Record: the other patches are independent fixes or cleanups. This one
+  stands alone.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream object with a path-limited subject search.
-Read its complete message, author, and trailers with `git log` and `git
-show`. Confirmed the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile version fields. |
-| 2 | Inspected the diff and `--numstat`, then read the surrounding
-ioctl cases, flag validation, and queue transitions. Confirmed +5/−0 and
-the two behavior changes. |
-| 3 | Blamed the getter, setter, and detach lines. Read the historical
-macvtap source at `815f236d6227` and the TUN diff at `3d407a80b62f`.
-Release ancestry placed macvtap detach support after v3.10 and in
-v3.11-rc1. Checked path-limited file, author, and function histories and
-the local maintainer entries. |
-| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
-Read both review threads, the downstream PR discussion, and v2 CI
-results. Direct web retrieval failed for several archive URLs, and one
-`b4` lookup returned HTTP 503. The mbox, `lei`, and direct CI and GitHub
-responses supplied the evidence. An initial compound stable query
-failed; simpler subject and body searches completed with zero matches. |
-| 5 | Semcode was unavailable. Source searches traced VFS dispatch,
-native and compat file operations, both driver registrations, queue
-state changes, and TUN’s corresponding ioctl. |
-| 6 | Compared blob IDs, checked ancestry, searched local path history,
-ran `git apply --check --verbose`, and confirmed `drivers/net/tap.c`
-matched HEAD after the check. |
-| 7 | Read the common `drivers/net/Kconfig` and `MAINTAINERS` entries
-and inspected the last 20 relevant commits. An initial lookup also named
-a nonexistent per-driver Kconfig; the common Kconfig contains both
-selections. |
-| 8 | Compiled the actual before-and-after ioctl case bodies in a
-userspace harness with kernel service calls stubbed. All eight queue-
-state/feature combinations passed the getter and write-back checks.
-Across all 65,536 input words per combination, the revised setter
-matched the old setter with only the detach bit masked. This verifies
-flag logic. A live-device run on patched v7.3.6 and the number of
-affected deployments remain unverified. |
-| 9 | Compared the verified failure, diff, test results, and dry run
-against the checked-out stable rules and the six requested criteria. |
+**4.5 Stable list.**
+- Record: the patch thread contains no stable nomination. A lore phrase
+  search returned only unrelated matches.
+- Record: there is precedent. A similar Filipe patch, "btrfs: abort
+  transaction on failure to update inode for hole punching and
+  reflinking", shipped in 7.2.8.
+
+## Phase 5: Code semantics
+
+**5.1 Functions modified.**
+- Record: `btrfs_add_qgroup_relation()`.
+
+**5.2 Callers.**
+- Record: its only caller is `btrfs_ioctl_qgroup_assign()`
+  (BTRFS_IOC_QGROUP_ASSIGN). That ioctl requires CAP_SYS_ADMIN.
+
+**5.3 Callees.**
+- Record: `add_qgroup_relation_item()` and `del_qgroup_relation_item()`.
+  Both can fail with -ENOMEM (path allocation) or with errors from
+  `btrfs_search_slot()`, `btrfs_insert_empty_item()` or
+  `btrfs_del_item()`, such as I/O errors.
+
+**5.4 Reachability.**
+- Record: path is ioctl → add relation → second insert fails → rollback
+  delete fails. A privileged user can reach it, but only under error
+  conditions.
+
+**5.5 Similar patterns.**
+- Record: `__del_qgroup_relation()` also returns early after a partial
+  deletion without aborting. This patch does not touch it.
+
+## Phase 6: Local tree
+
+**6.1 Is the bug here?**
+- Record: yes. The ignoring call is at `fs/btrfs/qgroup.c:1608`.
+
+**6.2 Backport difficulty.**
+- Record: clean apply.
+
+**6.3 Related fixes already here?**
+- Record: none.
+
+## Phase 7: Subsystem
+
+**7.1 Subsystem and criticality.**
+- Record: btrfs qgroups (fs/), IMPORTANT. Quotas are used by snapper-
+  style setups and container hosts.
+
+**7.2 Activity.**
+- Record: the subsystem is very active, with many qgroup fixes in
+  7.4-rc1. The specific bug is old.
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.**
+- Record: btrfs users with quotas enabled.
+
+**8.2 Trigger.**
+- Record: a relation-insert failure followed by a failed rollback
+  delete, for example from ENOMEM or I/O errors. This is rare and needs
+  a privileged caller.
+
+**8.3 Failure mode.**
+- Record: an inconsistent quota tree is persisted, leaving a phantom
+  relation with wrong accounting and limits that the kernel does not
+  flag. Severity is MEDIUM: metadata inconsistency, but no data loss.
+
+**8.4 Risk and benefit.**
+- Record: benefit is low to medium. Risk is very low: five lines, active
+  only in a double-failure path.
+- Record: the ratio is favourable.
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- It prevents committing inconsistent filesystem metadata.
+- It is tiny, reviewed by Qu and by the maintainer, and applies cleanly.
+- The buggy code is in this tree.
+- Btrfs abort-on-failure fixes of the same kind have shipped in stable
+  before (7.2.8).
+
+**Evidence against:**
+- The trigger is rare and needs root.
+- The consequence is wrong quota accounting rather than a crash or data
+  loss.
+
+**Unresolved:**
+- Whether `btrfs check` reports the orphaned half-relation. I did not
+  test this.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. It is trivially verifiable and
+   was reviewed by two btrfs developers.
+2. Fixes a real bug: PASS. The ignored rollback failure leaves a
+   committed half-relation.
+3. Important issue: PASS, at the margin. It is metadata inconsistency,
+   the class btrfs routinely backports aborts for.
+4. Small and contained: PASS. +5/−1 lines in one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. Clean apply.
+
+**Exception category:** none.
+
+**Decision:** the benefit is modest, but the risk is close to zero and
+it matches btrfs fixes that stable has taken before.
+
+## Verification
+- [Phase 1] Read the upstream commit ba35b470084d9 (`git show`). Its
+  tags are only Reviewed-by Qu Wenruo and David Sterba plus sign-offs.
+  `git describe --contains` places it in the 7.4-rc1 merge window.
+- [Phase 2] Read the diff and confirmed it only adds the return-value
+  check and the abort.
+- [Phase 2] Confirmed `btrfs_ioctl_qgroup_assign()` calls
+  `btrfs_end_transaction()` on error (`ioctl.c:3712-3723`).
+- [Phase 2] Confirmed `btrfs_read_qgroup_config()` loads objectid<offset
+  relation items as real relations (`qgroup.c:581-593`).
+- [Phase 3] `git blame` shows line 1608 comes from 99d7f09ac01cbe (2018)
+  and the surrounding code from bed92eae26ccf2 (2012).
+- [Phase 3] Checked the series siblings by subject. Only the swapped-
+  blocks fix is in HEAD (fbf5826ca9ccd).
+- [Phase 3] `git apply --check` succeeds with a −11 line offset.
+- [Phase 4] `b4 dig -a` showed v1 and v2. `b4 dig -m` saved the thread;
+  I read the cover letter, the v2 2/6 patch and Qu's Reviewed-by reply.
+  There were no objections and no stable nomination.
+- [Phase 4] The lei phrase search returned no relevant stable
+  discussion.
+- [Phase 4] Found the precedent `btrfs-abort-transaction-on-failure-to-
+  update-inode-f.patch` in `stable-queue/releases/7.2.8`.
+- [Phase 5] `git grep` shows `btrfs_add_qgroup_relation` has one caller,
+  which is gated by CAP_SYS_ADMIN.
+- [Phase 5] Read `add_qgroup_relation_item()` and
+  `del_qgroup_relation_item()` to establish their failure modes.
+- [Phase 6] Confirmed the buggy call is at `qgroup.c:1608` in v7.3.6.
+- UNVERIFIED: whether `btrfs check` flags the orphan half-relation, and
+  how often the double-failure happens in practice.
 
 **YES**
 
- drivers/net/tap.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/btrfs/qgroup.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/tap.c b/drivers/net/tap.c
-index f22c45a76b80a..bd5c061082f61 100644
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -938,6 +938,9 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
- 		if (get_user(u, &ifr->ifr_flags))
- 			return -EFAULT;
+diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+index 5fd0292765082..8fe2b2c93f7a4 100644
+--- a/fs/btrfs/qgroup.c
++++ b/fs/btrfs/qgroup.c
+@@ -1605,7 +1605,11 @@ int btrfs_add_qgroup_relation(struct btrfs_trans_handle *trans, u64 src, u64 dst
  
-+		/* TUNGETIFF may report IFF_DETACH_QUEUE, ignore it here */
-+		u &= ~IFF_DETACH_QUEUE;
+ 	ret = add_qgroup_relation_item(trans, dst, src);
+ 	if (ret) {
+-		del_qgroup_relation_item(trans, src, dst);
++		int ret2;
 +
- 		ret = 0;
- 		if ((u & ~TAP_IFFEATURES) != (IFF_NO_PI | IFF_TAP))
- 			ret = -EINVAL;
-@@ -956,6 +959,8 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
++		ret2 = del_qgroup_relation_item(trans, src, dst);
++		if (ret2 < 0)
++			btrfs_abort_transaction(trans, ret);
+ 		goto out;
+ 	}
  
- 		ret = 0;
- 		u = q->flags;
-+		if (!q->enabled)
-+			u |= IFF_DETACH_QUEUE;
- 		if (copy_to_user(&ifr->ifr_name, tap->dev->name, IFNAMSIZ) ||
- 		    put_user(u, &ifr->ifr_flags))
- 			ret = -EFAULT;
 -- 
 2.53.0
 
