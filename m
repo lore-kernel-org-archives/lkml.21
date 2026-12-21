@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874499;
-	b=niE+wxvVqbp97aHK3aapn5CR8lLttsffmVHgGB6WgIDDmF2qGCVINHEHxsC92ukDeiaa
-	 r/XpVJ56Hil+hp/fp7TzqmTIux40y86B759hZOR3/5EH8K/chmWkNqsWa57KUtpztulXQ
-	 p84IVRmARRPYjNzJWOTOFyY9BCoUug+bEAJxu8PqPPibs/innFPM/kegGZQsD/neaa80+
-	 pFAYf1m0Levj0/BwQKEV4o0CmzjBmdEs0qO9WjHSB3C/W62TLEHxZYrJlLUzosgIVt40f
-	 yibNMjKnvsilnXX8yHQRFSQ1zMhLefjpPpK5AgnTZl8107eQcCgZhswq9cY7IDcPMPA==
+	t=1797874509;
+	b=BD+fH2OsJFZh31yuojSzdWqxB3OH0T/Dttu2xDWykimtC5Z+vrqGEmm2Ts0Yn/wPxJ22
+	 rnRxibE3idU3WX6KQ7eiRTZFuTFz+zefjecti0+8RjGLJJyaF7gM5TX00si2oEBUUXNW0
+	 CDCvNd6vAZSLCK9EXul2eujFxLKKSOTElVBcncJAmjF6WQX/YuZ3UDkXso+Nb+z0GYoCu
+	 9TJmJCr6CtIyFkWW6NWXd+rQPlhfHhkqZGghy9GKQjA9EAb2J20rVciezSKHn9FMjJ5He
+	 F1GJ6dfDDpHk4gTJDiXMoU1FmPd2siqc8aqhlkMlhzCCJoV9l4sq4C1GMhuYQAms8kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
-	b=q44db9SIV1Wrg1+aLUdB45s8qOm4wx8mO85ZNORpmUKn9ETjrEARCLIaSVu7brLgshQy
-	 K/aiiBiQiuQbaJFVcn9dBJKAe3NO+2Op5UgLE3/vu1Oble+f3/sHIsXmuMCmXplJwWqaB
-	 +iPTKZKYCL47Wzj1zWim+sRniwMOQfaC7wDbSICKrEbPKk8imGJFvO7TLs2nRjgWfY03g
-	 T6ubPnnTavcuP6P3DQYayMZRcRlm+McvgQlf/mV1Pg+weI9L6CCpO/PNj4j1gZl1/VbbC
-	 gwtePdJFnQY5YByADjMH7LHDStJMiPNRKvvH+CddgTivY2v6eCogG+PSfluN9KalycQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=QeCPNLz+UBd5AaJQy6BIegPTaiF4HrLsNwsnLYDSm9U=;
+	b=REbwEq16SZbbSr/8Y5zhFoVcHXaX1gg662eVmvpwAnmU0scfnzxo8D0Yvo1hDFNwh97t
+	 KNCdcxIgkvIHwpG+HQnoxIL6woQykCcNdpESkwHHRWx0ZUAVcU+/q9u4WAs4INeAz+V2k
+	 5g1UYJkmXoWNDUAlK5GkpQ9NaPzUTpSHJF9uqOlWylpVTkVGnv6/OQyk2XBFSoTz6vgT6
+	 fT3GodR4K0TpXuz6+BtHvP7FT8U4De2LuCYt4F80NR4/MscRspEApAJ6vV9t/WCLHXtqt
+	 xiWXYoZmMipXyLbfjaIuJ2QbJacfKNhaYQLqDncT2ea9JqiQjFyf/EGuDU6r0hsSZrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZS2UKUn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8435D60AA817;
-	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31697607EABE;
+	Mon, 21 Dec 2026 17:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2521F000DA;
-	Mon, 21 Dec 2026 17:34:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZS2UKUn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980C51F000E7;
+	Mon, 21 Dec 2026 17:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874499;
-	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
+	s=k20260515; t=1797874508;
+	bh=QeCPNLz+UBd5AaJQy6BIegPTaiF4HrLsNwsnLYDSm9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P+clIbFszKzy8vF8TJ9KRhwj18cvEbDUFKcTQ9RhwAJh//DZFXKoUmslsfRUOXTb8
-	 FhQiR542FU3vR3tmICxyRDRgN8QsBEVHpmFQAsqNfj6X3lz79aWrs5MXYMx/5Z6sX4
-	 27P7ZXNz+csuHRfyZaV726RPOQnUye1BPMiM9/CbPo6jUil3Gwm8VUmpijEhfh+7Cx
-	 KOhvb2m2i8UD+n1mlCKhvmAQlmwLEh5+1etCq4JhMyD3yuobxL5R4ARJDz81olwOiM
-	 lHa3MT3ZWcDLIW3FLUcBsg68C3jpI+0BXhU4ttBI88CtQggGCKHc42RVqv095w1oDX
-	 cfneEYwaTEDJQ==
+	b=lZS2UKUn5FzEBak8wRdG+Xg2ZkhMo6ujhbZ6Ti7XJr/BoFhL05ouBVQONArRknRfi
+	 qxrzS9j84ewH+wRxIKhOdTyqTKIj77/2Uuf0FC8wH11WZXqu4hqj1cXXsNfLLza5GN
+	 wwnd7NS6qTickv9CEeEKc40PiwpmNY8muLPzu2ptCCKGv0IUEyLvq1HRJ3EKhFu0AW
+	 zX1xZP/4fxg9RHX0TsWq0d2fJVYQsveI8qPtBpes+1tpz6RKZsELIiYm/3Ddp380uj
+	 3Da2f3CFq/cZVP9GVIWYDmnya9YzRREHhgfJcEVOpMHvdDQVF6os+tnyYOQlcnyVrj
+	 FkoXuaDxdYbNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Vin=C3=ADcius=20Ramon=20Fontanela?= <vfontanela@gmail.com>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Kivan <vaknins33@gmail.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	aspriel@gmail.com,
-	franky.lin@broadcom.com,
-	hante.meuleman@broadcom.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	SHA-cyfmac-dev-list@infineon.com,
-	netdev@vger.kernel.org,
+	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: brcmfmac: allow ISO3166 fallback for BCM4350
-Date: Mon, 21 Dec 2026 12:00:17 -0500
-Message-ID: <20261221171316.1184659-702-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Add ignore_wake quirk for ASUS ZenBook UX425UA_UM425UA
+Date: Mon, 21 Dec 2026 12:00:23 -0500
+Message-ID: <20261221171316.1184659-708-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +66,412 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vinícius Ramon Fontanela <vfontanela@gmail.com>
+From: Kivan <vaknins33@gmail.com>
 
-[ Upstream commit c56821fb3eeec2a8fbf30086b85fdb836cf4e781 ]
+[ Upstream commit 1900b5a41493e7050c68c1e62780d6fb9a209457 ]
 
-BCM4350 devices using brcmfmac on x86/PCIe may have no platform-provided
-country code map. In that case brcmf_translate_country_code() falls back to
-ISO3166 codes only for chips accepted by
-brmcf_use_iso3166_ccode_fallback().
+The ASUS ZenBook UX425UA_UM425UA (with AMD Ryzen 7 5700U SoC) fails
+to stay suspended in s2idle (Modern Standby), prematurely waking
+after 1-3 seconds with 0% hardware sleep achieved.
 
-BCM4350 is currently missing from that list, despite the adjacent BCM4345
-and BCM4356 being present. Add BCM4350 so these devices can use the ISO3166
-country code with revision 0.
+In the laptop's ACPI SSDT tables (SSDT15), GPIO Pin 24 (hex 0x18) is
+defined in _AEI as ExclusiveAndWake targeting the PCIe bridge device
+\_SB.PCI0.GPP3:
 
-Signed-off-by: Vinícius Ramon Fontanela <vfontanela@gmail.com>
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Link: https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+    GpioInt (Edge, ActiveLow, ExclusiveAndWake, PullNone, 0x0000,
+             "\\_SB.GPIO", ...) { 0x0018 }
+
+When the SoC powers down PCIe root ports into low-power states during
+s2idle, an electrical edge transition triggers a spurious wake interrupt
+on GPIO Pin 24. This signals the AMD GPIO controller (AMDI0030:00 / IRQ 7
+via pinctrl_amd), aborting sleep across the system.
+
+Booting with kernel parameter "gpiolib_acpi.ignore_wake=AMDI0030:00@24"
+completely resolves the issue: amd_gpio reports ignoring the wakeup on
+pin 24, and interrupt counts in /proc/interrupts remain at 0 during sleep
+cycles, allowing uninterrupted s2idle until intentionally woken by the
+user.
+
+Add a DMI quirk entry to ignore wake events on AMDI0030:00@24 for this
+system.
+
+Signed-off-by: Kivan <vaknins33@gmail.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Link: https://patch.msgid.link/20260821070651.39763-1-vaknins33@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c56821fb3eee` to the checked-out v7.3.6 tree
-(`1a0388846138`).** Its brcmfmac driver drops a country update on a
-BCM4350 with no platform map or fallback override. The author tested the
-one-line fix on a MacBookPro14,1: a channel-116 access point missing
-from scans became visible, and NetworkManager connected. The patch
-applies cleanly to this checkout. [Hardware test and review
-thread](https://lore-kernel.gnuweeb.org/linux-wireless/CAKuTqBQoU9sSN7Az
-OQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.com/T/)
+The ASUS ZenBook UX425UA_UM425UA s2idle wake quirk belongs in this 7.3.6
+tree. The GPIO ACPI DMI table and `ignore_wake` path are already here,
+and the new entry only changes that one product.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `wifi: brcmfmac`. The verb is *allow*. The
-  stated intent is to let BCM4350 use the existing ISO 3166 country-code
-  fallback.
-- **1.2 Record:** The four trailers, in order, are `Signed-off-by:
-  Vinícius Ramon Fontanela <vfontanela@gmail.com>`, `Acked-by: Arend van
-  Spriel <arend.vanspriel@broadcom.com>`, `Link:
-  https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com`,
-  and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable
-  `Cc` trailers.
-- **1.3 Record:** The body identifies the missing BCM4350 switch case
-  and the x86/PCIe configuration in which a platform map may be absent.
-  It specifies revision 0 for the fallback. The body gives no kernel
-  version, scan symptom, or test result. Those details come from v1.
-- **1.4 Record:** *Allow* describes a hardware fix. The original
-  submission documents loss of connectivity to an existing network and a
-  successful before-and-after test. [Original submission](https://lore.k
-  ernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8GwocBn1dOEVdVNA@mail.g
-  mail.com)
+**Step 1.1.** Record: [gpiolib: acpi] [Add] [DMI `ignore_wake` quirk for
+ASUS ZenBook UX425UA_UM425UA]. The verb is “Add”, and the change is a
+hardware suspend quirk, the same class as the existing entries in this
+file.
 
-### Phase 2 — Diff
+**Step 1.2.** Tags in the commit message:
 
-- **2.1 Record:** One file, one hunk, **+1/−0**. The sole edit adds
-  `case BRCM_CC_4350_CHIP_ID:` to `brmcf_use_iso3166_ccode_fallback()`.
-  [Local switch](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:7973>)
-- **2.2 Record:** For a changed country on an affected device, the
-  current helper returns false, translation returns `-EINVAL`, and the
-  notifier exits before writing to firmware. With the new case,
-  translation zeroes the request, copies the two country letters into
-  `country_abbrev` and `ccode`, and succeeds. Zeroing sets `rev` to 0.
-  [Translation](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8003>)
-  · [Notifier](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8293>)
-- **2.3 Record:** The defect is chip-specific regulatory configuration.
-  An explicit country table takes precedence. A device with
-  `trivial_ccode_map` already takes the fallback.
-- **2.4 Record:** The line selects an existing, tested translation path.
-  The material risk is firmware variation: the switch matches the
-  BCM4350 chip ID across revisions, while the published hardware test
-  covers one machine. The notifier checks the firmware write result
-  before refreshing the bands.
+- Signed-off-by: Kivan \<vaknins33@gmail.com\> (author)
+- Reviewed-by: Mario Limonciello (AMD) \<superm1@kernel.org\>
+- Link:
+  https://patch.msgid.link/20260821070651.39763-1-vaknins33@gmail.com
+- Signed-off-by: Bartosz Golaszewski
+  \<bartosz.golaszewski@oss.qualcomm.com\> (GPIO maintainer;
+  `MAINTAINERS` lists him on GPIO SUBSYSTEM)
+- No `Fixes:` tag (expected for this review)
+- No `Cc: stable`
+- No `Reported-by:` / syzbot
+- No `Tested-by:` tag, but the body describes a successful test of the
+  existing module parameter
+- Sasha Levin’s pipeline `Signed-off-by` is not present
 
-### Phase 3 — Git history
+**Step 1.3.** Record: On the UX425UA_UM425UA (Ryzen 7 5700U, BIOS
+UX425UA.301), s2idle wakes itself after 1–3 seconds and reports 0%
+hardware sleep. SSDT15 lists GPIO pin 24 (`0x18`) as `ExclusiveAndWake`
+on `\_SB.GPIO` for `\_SB.PCI0.GPP3`. Powering down that PCIe root port
+during s2idle produces a spurious edge on AMD GPIO `AMDI0030:00` IRQ 7.
+Booting with `gpiolib_acpi.ignore_wake=AMDI0030:00@24` stops the wake;
+`/proc/interrupts` stays at 0 for that line across sleep, and the
+machine stays in s2idle until the user wakes it. The patch puts that
+same string into the DMI table.
 
-- **3.1 Record:** `73345fd21298` introduced the missing-map `-EINVAL`
-  path in v4.6. `a21bf90e927f` introduced the current per-chip fallback
-  in v5.18, initially for BCM4345. Blame attributes the switch and its
-  default rejection to that commit. These dates establish the code
-  history. The BCM4350 hardware report establishes the symptom.
-- **3.2 Record:** There is no `Fixes` target to follow. The relevant
-  earlier revert, `151a7c12c4fc`, records that a blanket fallback broke
-  access-point mode on BCM4359/9. That history explains why the
-  candidate names one chip.
-- **3.3 Record:** Local file history shows the same mechanism extended
-  individually to BCM43602 (`21947f3a74d6`), BCM43430 (`d173d0207bda`),
-  and BCM4356 (`659fda7f35f0`). The last 20 file changes reveal no
-  prerequisite for the proposed case.
-- **3.4 Record:** Author-filtered brcmfmac history found only this patch
-  through the candidate and no prior match at local `HEAD`. The listed
-  Broadcom driver maintainer is Arend van Spriel, who acknowledged it.
-  Johannes Berg is listed for wireless networking drivers. [Broadcom
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:5369>) · [Wireless
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:18935>)
-- **3.5 Record:** The helper, chip constant, PCIe device match, and
-  firmware entries all exist locally. The patch requires no companion
-  commit. [Chip ID](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h:37>)
-  · [PCIe firmware entries](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:88>)
+**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
+machine quirk for a reproduced suspend failure.
 
-### Phase 4 — Mailing list and hardware report
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
-  September 1 and v2 on September 15, 2026. Arend said the change looked
-  good and requested a resend because line wrapping prevented `git am`
-  from applying v1. He acknowledged v2 on October 4. The four-message
-  thread contains no technical objection or stable nomination.
-  [Submission and replies](https://lore-kernel.gnuweeb.org/linux-wireles
-  s/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.c
-  om/T/)
-- **4.2 Record:** `b4 dig -w` identified the author, Arend, `linux-
-  wireless@vger.kernel.org`, `brcm80211@lists.linux.dev`, and
-  `brcm80211-dev-list.pdl@broadcom.com`. Arend replied personally.
-  [Maintainer acknowledgment](https://lore.kernel.org/r/20261004094519.1
-  323940-1-arend.vanspriel@broadcom.com)
-- **4.3 Record:** One reporter tested a 2017 13-inch MacBook Pro, PCI ID
-  `14e4:43a3`, running Fedora 44 with kernel 7.1.12. The concrete test
-  used an access point on channel 116 at 5580 MHz. The author observed
-  it missing before the patch and connected afterward. [Author’s test re
-  port](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8Gw
-  ocBn1dOEVdVNA@mail.gmail.com)
-- **4.4 Record:** Both submissions contain the same single case
-  addition. The archive search by author and chip returned those two
-  revisions. There is no companion patch in the thread.
-- **4.5 Record:** Searches for `BCM4350 ISO3166` in the stable archive
-  and with a stable-list filter found no matching discussion. This
-  search result carries no weight in the technical verdict.
+**Step 2.1.** Record: One file, `drivers/gpio/gpiolib-acpi-quirks.c`.
+About +13 lines, one new `dmi_system_id` element inserted before the
+table terminator. No function bodies change. Scope: single-file,
+surgical.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.2.** Record: Before, `gpiolib_acpi_quirks[]` ends with the Dell
+Precision 7780 `VEN_0488:00@355` entry (this tree, lines 373–394) and
+`{}`. After, an ASUS match is added:
 
-- **5.1 Record:** `brmcf_use_iso3166_ccode_fallback()` is the only
-  modified function.
-- **5.2 Record:** Its sole caller is `brcmf_translate_country_code()`,
-  whose sole caller is `brcmf_cfg80211_reg_notifier()`. The driver
-  registers that function as `wiphy->reg_notifier`. [Callback
-  registration](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8403>)
-- **5.3 Record:** The helper calls no functions. The notifier reads the
-  firmware `country` value, translates the requested country, writes
-  `country` on success, then calls `brcmf_setup_wiphybands()` if
-  firmware accepts the write. [Notifier
-  implementation](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8268>)
-- **5.4 Record:** A userspace `NL80211_CMD_REQ_SET_REG` request can
-  queue a regulatory hint. When cfg80211 establishes the new domain, it
-  updates registered radios and invokes their notifier. The explicit
-  request requires `CAP_NET_ADMIN`. The user-visible consequence is a
-  missing network during ordinary Wi-Fi use. [Netlink
-  operation](</home/sasha/linux-cve/net/wireless/nl80211.c:20002>) ·
-  [Capability check](</home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182>) · [Regulatory
-  dispatch](</home/sasha/linux-cve/net/wireless/reg.c:2531>)
-- **5.5 Record:** The four existing chip cases share the same fallback.
-  The nearby code also supports a platform opt-in through `brcm,ccode-
-  map-trivial`. [Platform handling](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:25>)
+- `DMI_SYS_VENDOR` = `ASUSTeK COMPUTER INC.`
+- `DMI_PRODUCT_NAME` = `ZenBook UX425UA_UM425UA`
+- `.ignore_wake` = `AMDI0030:00@24`
 
-### Phase 6 — Local applicability
+`acpi_gpio_setup_params()` is unchanged. It already copies
+`quirk->ignore_wake` into the `ignore_wake` module parameter when the
+user did not set one (`postcore_initcall`, lines 398–424).
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**. The local
-  switch omits BCM4350, and the no-map path returns `-EINVAL`. An
-  isolated test of the local translation functions reproduced that
-  return value.
-- **6.2 Record:** `git apply --check --verbose` succeeded at local line
-  7978. The 101-line offset required no edit to the patch.
-- **6.3 Record:** The local code and path-limited history showed no
-  equivalent BCM4350 fix. Applying the candidate to a temporary copy
-  changed the observed translation result from `-EINVAL` to the
-  requested two-letter code with revision 0.
+**Step 2.3.** Record: Hardware workaround. Category (h).
+`acpi_gpio_irq_is_wake()` (`drivers/gpio/gpiolib-acpi-core.c`) returns
+false when `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_WAKE,
+dev_name(parent), pin)` matches, and logs `Ignoring wakeup on pin %u`.
+`acpi_gpiochip_request_irq()` then skips `enable_irq_wake()`. The IRQ
+handler is still registered; only the wakeup arming is dropped. Pin 24
+decimal is `0x18`, which matches the SSDT pin in the commit message. The
+parser in `acpi_gpio_in_ignore_list()` uses base-10 `simple_strtoul`, so
+`@24` is the right encoding. The same controller string is already used
+in this file (`AMDI0030:00@18`, `@11`, `@8`).
 
-### Phase 7 — Subsystem context
+**Step 2.4.** Record: The fix is the same pattern as every other
+`ignore_wake` row. It does not touch locking, allocation, or shared
+behavior. A wrong DMI string means the quirk does not match and the bug
+stays. A correct match only affects this product name. Regression risk
+for other machines is very low. `dmi_first_match()` returns only the
+first hit; none of the earlier rows match this vendor plus product name
+(the UX325UAZ row is a different product name; ProArt PX13 matches a
+different family).
 
-- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
-  in Broadcom’s FullMAC Wi-Fi driver. The reported PCIe configuration
-  uses `CONFIG_BRCMFMAC` and `CONFIG_BRCMFMAC_PCIE`. [Driver
-  Kconfig](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig:40>)
-- **7.2 Record:** The driver is active. Its last 20 local commits
-  include fixes for receive DMA handling, P2P removal, and transmit
-  completion. Blame shows that the specific fallback mechanism predates
-  this recent work.
+## Phase 3: Git history
 
-### Phase 8 — Impact and risk
+**Step 3.1.** Record: The insertion point is the Dell Precision 7780
+entry from `2d967310c49ed` (Askar Safin, 2025-12-06) and the terminator
+from `92dc572852ddc` (Andy Shevchenko, 2025-05-13, “gpiolib: acpi: Move
+quirks to a separate file”). There is no buggy line to blame. The
+failure is firmware: a wake-capable GPIO that fires when the PCIe root
+port powers down. The mechanism that honors `ignore_wake` has been in
+this tree since `2ccb21f5516af` (2020-03-11, “Rework honor_wakeup option
+into an ignore_wake option”); `git merge-base --is-ancestor
+2ccb21f5516af HEAD` succeeds.
 
-- **8.1 Record:** The affected population is BCM4350 users whose
-  platform supplies neither an explicit country table nor the trivial-
-  map override. The switch itself has no x86 or Mac model restriction.
-- **8.2 Record:** The affected path runs when the driver receives a
-  valid, different country and successfully reads the current firmware
-  setting. It skips the boot default `00` and short-circuits an already-
-  set country. The failure is deterministic under those conditions. Its
-  population-wide frequency is unverified.
-- **8.3 Record:** **MEDIUM severity.** The demonstrated failure prevents
-  discovery of and connection to an affected access point. One machine
-  and one channel have a documented before-and-after result. [Hardware r
-  eport](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8G
-  wocBn1dOEVdVNA@mail.gmail.com)
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The fix restores connectivity with one chip case. The
-  historical BCM4359/9 regression makes firmware compatibility a real
-  consideration. The candidate keeps that chip outside the fallback, and
-  the BCM4350 reporter tested the behavior being enabled.
+**Step 3.2.** Record: No `Fixes:` tag. Not applicable. This is not a
+regression from a single commit.
 
-### Phase 9 — Stable-rule assessment
+**Step 3.3.** Record: Recent history of `drivers/gpio/gpiolib-acpi-
+quirks.c` is a series of the same kind of quirk: Dell Precision 7780,
+GPD G1619-05, ASUS ProArt PX13 (`23800ad1265f1`), Acer Nitro V15. No
+prerequisite refactor is missing. The subject is not “patch X/Y”. The
+message id ends in `-1`; nothing in the diff depends on a sibling patch.
+Standalone.
 
-- **9.1 Record:** The evidence for backporting is the hardware result,
-  maintainer acknowledgment, locally reproduced translation failure, and
-  clean application. The limitation is test coverage across BCM4350
-  firmware revisions and operating modes. I did not run a full kernel
-  build or an on-device v7.3.6 test.
-- **9.2 Record:** The six requested criteria are assessed against the
-  [local stable-kernel rules](</home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10>).
+**Step 3.4.** Record: `git log --author=Kivan -- drivers/gpio/` is empty
+in this tree, so this is that author’s first GPIO change here. Bartosz
+Golaszewski is a GPIO maintainer (`MAINTAINERS` GPIO SUBSYSTEM). Mario
+Limonciello (AMD) is a maintainer of several AMD platform drivers in
+this tree; the Reviewed-by address `superm1@kernel.org` matches the AMD
+HALO LED entry. GPIO ACPI itself is maintained by Mika Westerberg and
+Andy Shevchenko.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The author tested the one-line
-change on hardware. Local before-and-after translation checks passed. |
-| Real user-affecting bug | PASS | The reporter could see and join the
-channel-116 network after applying the fix. |
-| Important issue | PASS | Loss of connectivity to an affected network
-is a functional hardware failure. The local rules explicitly include
-hardware quirks. |
-| Small and contained | PASS | One added line in one driver function. |
-| No new feature or API | PASS | The patch selects an existing firmware
-country-code format for an already-supported chip. |
-| Applies to the local tree | PASS | The exact candidate diff passed
-`git apply --check`. |
+**Step 3.5.** Record: No referenced prerequisite commits. `struct
+acpi_gpiolib_dmi_quirk` already has `ignore_wake`. The string format is
+already parsed. The patch can apply on its own. `git log --grep=UX425 --
+drivers/gpio/` finds nothing.
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  workaround**. The PCI device ID and driver support already exist.
-- **9.4 Record:** The demonstrated connectivity benefit and narrow scope
-  justify backporting the candidate unchanged to v7.3.6.
+## Phase 4: Mailing list and external research
 
-### Verification
+**Step 4.1.** Record: Lore, msgid.link, lkml.org, and yhbt.net all
+returned an Anubis challenge or an error. `b4 dig` needs a commit
+object, and this commit is not in the checkout, so there is no hash to
+pass. Patchwork’s API for message id
+`20260821070651.39763-1-vaknins33@gmail.com` returned `[]`. The review
+thread, series revisions, and any stable nomination on the list are
+**UNVERIFIED**. The tags that are in the commit message itself still
+stand: Mario reviewed it, and Bartosz applied it.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
-Located the candidate by a file-scoped subject search and read its full
-Git message and trailers. The matching project directory had no memory
-index. |
-| 2 | Read `git show --numstat --patch`, the candidate’s parent switch,
-and the local helper, translator, and notifier. Confirmed one insertion
-and the error path before the firmware write. |
-| 3 | Ran range-limited `git blame`, inspected the historical patches
-and revert, and checked introduction-release boundaries with `git merge-
-base --is-ancestor`. Searched file history, author history, related
-function names, local chip definitions, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the four-message thread. Direct web access to lore search pages failed,
-but the mbox and archive mirror supplied the discussion. Public-inbox
-searches recovered both author submissions and returned no stable-list
-match. |
-| 5 | Semcode was unavailable. Scoped `git grep` and source reads
-verified direct callers, firmware operations, notifier registration,
-regulatory dispatch, netlink permissions, and sibling cases. |
-| 6 | Confirmed inspected files matched `HEAD`. Dry-ran the exact patch
-and applied it to a temporary source copy. Compiled the local helper and
-translator before and after with a standalone harness. All seven cases
-passed in both versions: BCM4350 without a map, already-set country,
-explicit map hit and miss, excluded BCM4359, included BCM4356, and the
-trivial-map override. |
-| 7 | Read driver Kconfig and the last 20 brcmfmac commits to check
-configuration scope and subsystem activity. |
-| 8 | Cross-checked trigger conditions against local source and the
-reported symptom against v1. Broader firmware coverage and prevalence
-remain unverified. |
-| 9 | Checked each criterion against the checkout’s stable rules, exact
-diff, applicability result, and available test evidence. |
+**Step 4.2.** Record: `b4 dig -w` could not be run (no local commit).
+Recipients are **UNVERIFIED**. From `MAINTAINERS`, the relevant lists
+are `linux-gpio` and `linux-acpi`.
+
+**Step 4.3.** Record: No bugzilla, syzbot, or GitLab link in the
+message. The reproduction is the author’s: s2idle aborts in 1–3 seconds,
+and the existing `ignore_wake` parameter fixes it. User count beyond
+that report is **UNVERIFIED**.
+
+**Step 4.4.** Record: No series context could be fetched. The diff is
+one table row and does not need another patch.
+
+**Step 4.5.** Record: The stable-list search could not be fetched (same
+Anubis block). No local evidence that stable rejected this quirk.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: No function is modified or added. The only new
+data is one `gpiolib_acpi_quirks[]` element, consumed by the existing
+`acpi_gpio_setup_params()`.
+
+**Step 5.2.** Callers of the affected behavior:
+
+- `acpi_gpio_setup_params()` is a `postcore_initcall`, immediately after
+  `dmi_setup()`.
+- `acpi_gpio_irq_is_wake()` is called from `acpi_gpiochip_alloc_event()`
+  (the `_AEI` path, `chip->parent` is the GPIO controller) and from
+  `acpi_populate_gpio_lookup()` (consumer GPIO lookup; that parent is
+  the consumer device, so `AMDI0030:00@24` does not match it).
+- `acpi_gpiochip_request_interrupts()` is called from
+  `gpiochip_add_irqchip()` in `drivers/gpio/gpiolib.c`.
+- `pinctrl-amd` reaches that path through `gpiochip_add_data()`
+  (`drivers/pinctrl/pinctrl-amd.c` around line 1240).
+
+The `_AEI` registration path is the one this string targets. It runs
+when the AMD GPIO controller is probed, which is a normal boot path on
+this laptop.
+
+**Step 5.3.** Record: On a match, `acpi_gpio_in_ignore_list()` returns
+true, `acpi_gpio_irq_is_wake()` returns false, and
+`acpi_gpiochip_request_irq()` does not call `enable_irq_wake()`. The
+threaded IRQ is still requested. Freeing still checks `irq_is_wake`
+before `disable_irq_wake()`, so the flag stays consistent.
+
+**Step 5.4.** Record: Reachable on every boot of this DMI product when
+`CONFIG_GPIO_ACPI` is built (`drivers/gpio/Makefile`: `gpiolib-acpi-y :=
+gpiolib-acpi-core.o gpiolib-acpi-quirks.o`). The trigger during use is
+s2idle: `pinctrl-amd` registers `acpi_s2idle_dev_ops`. An unprivileged
+user can enter suspend if the system policy allows it. The wake itself
+is firmware/hardware, not a userspace memory-safety bug.
+
+**Step 5.5.** Record: The same table already ignores wake or interrupt
+on other AMD and ASUS machines (ZenBook UX325UAZ `AMDI0030:00@18` is
+`ignore_interrupt` for a storm; ProArt PX13, GPD, Acer Nitro, Dell, HP).
+No second copy of `ZenBook UX425UA_UM425UA` exists.
+`drivers/input/serio/i8042-acpipnpio.h` has a different i8042 reset
+quirk for product names `Zenbook UX425QA_UM425QA` and `ZenBook UX425`.
+Those strings do not match this GPIO entry, and they do not share code
+with it.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `drivers/gpio/gpiolib-
+acpi-quirks.c` exists. `ignore_wake` and the DMI table exist. The
+UX425UA_UM425UA row is not in the file. The suspend bug is present for
+that laptop on this tree because the wake-capable `_AEI` handler is
+still armed.
+
+**Step 6.2.** Record: Clean apply. The hunk context is the Dell
+Precision 7780 block that this file already has at lines 373–394, then
+the terminator. No conflicting local edit.
+
+**Step 6.3.** Record: `git log --grep` on `drivers/gpio/` does not
+contain this product. No earlier fix for the same wake pin is in this
+tree.
+
+## Phase 7: Subsystem context
+
+**Step 7.1.** Record: GPIO ACPI (`drivers/gpio/gpiolib-acpi-quirks.c`),
+used by x86 ACPI laptops including AMD `pinctrl-amd`. Criticality:
+IMPORTANT for suspend on the matched laptop, PERIPHERAL for everyone
+else because the match is one DMI product.
+
+**Step 7.2.** Record: The quirk file is actively extended (five quirk
+commits in the recent history listed above). The table is the maintained
+place for this kind of fix.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Only systems whose DMI vendor
+is `ASUSTeK COMPUTER INC.` and whose product name is exactly `ZenBook
+UX425UA_UM425UA`. Requires `CONFIG_GPIO_ACPI`, which is how this machine
+describes the pin.
+
+**Step 8.2.** Record: Every s2idle cycle on that laptop, as reported:
+wake after 1–3 seconds when the PCIe root port drops power. Not a race.
+The author states that the module parameter, which writes the same
+`ignore_wake` string this quirk installs, stops it.
+
+**Step 8.3.** Record: Failure mode is failed suspend (immediate resume,
+no hardware sleep, battery drain). Severity HIGH for owners of this
+laptop. It is not an oops, UAF, or data corruption.
+`Documentation/process/stable-kernel-rules.rst` lists a hardware quirk
+as a problem that bothers people and is eligible for stable.
+
+**Step 8.4.** Record: Benefit is high for that model (s2idle works).
+Risk is very low: one DMI row, existing mechanism, no API change, no
+effect on other DMI ids. The tested workaround and the quirk are the
+same assignment.
+
+## Phase 9: Synthesis
+
+Evidence for backporting:
+
+- Reproduced s2idle failure on shipping hardware, with a tested
+  workaround that this tree already implements as
+  `gpiolib_acpi.ignore_wake`.
+- Stable rules explicitly accept hardware quirks. This tree already
+  carries the same kind of GPIO ACPI wake/interrupt quirks.
+- About 13 lines, one file, obviously correct, no new API, clean context
+  match against v7.3.6.
+- Reviewed by an AMD platform maintainer and applied by a GPIO
+  maintainer, according to the commit tags.
+- Wake is dropped only for pin 24 on that DMI id. The IRQ is still
+  requested, so runtime ACPI events on that pin are unchanged. The
+  author reports intentional wake still works.
+
+Evidence against:
+
+- Not a crash, leak, or security bug. Impact is one laptop model.
+- The lore thread could not be fetched, so list discussion, NAKs, and an
+  explicit stable nomination were not confirmed.
+- If pin 24 were also a required wake source, this would drop it. The
+  commit describes it as the GPP3 bridge `ExclusiveAndWake` line, and
+  the parameter test is reported to leave user-initiated wake working.
+
+Unresolved: mailing-list thread body; how many users beyond the author;
+the SSDT bytes themselves (taken from the commit message).
+
+Stable checklist:
+
+1. Obviously correct and tested? **PASS** — same string the author
+   already booted with; identical to neighboring quirk entries.
+2. Fixes a real bug that affects users? **PASS** — s2idle does not stay
+   down on this ZenBook.
+3. Important issue? **PASS** — hardware quirk / broken suspend, which
+   the stable rules name directly. Severity HIGH for that platform, not
+   a universal crash.
+4. Small and contained? **PASS** — one table element, well under 100
+   lines.
+5. No new features or APIs? **PASS** — no new parameter, struct field,
+   or exported symbol.
+6. Applies to this tree? **PASS** — the table, `ignore_wake`, and the
+   Dell 7780 context are in v7.3.6; the new row is not.
+
+Exception category: hardware quirk / workaround for broken suspend on a
+specific DMI id.
+
+This should be backported to the checked-out 7.3.6 tree.
+
+Verification:
+
+- [Phase 1] Parsed subject and tags from the supplied commit message:
+  author Kivan, Reviewed-by Mario Limonciello (AMD), Link msgid
+  `20260821070651.39763-1-vaknins33@gmail.com`, SOB Bartosz Golaszewski.
+  No `Fixes:`, no syzbot, no `Cc: stable`.
+- [Phase 2] Read `drivers/gpio/gpiolib-acpi-quirks.c` lines 24–28,
+  73–117, 133–137, 373–424. The new row is absent;
+  `acpi_gpio_setup_params()` already applies `.ignore_wake`.
+- [Phase 2] Read `acpi_gpio_irq_is_wake()` (lines 340–358) and
+  `acpi_gpiochip_request_irq()` (lines 214–228): a match logs `Ignoring
+  wakeup on pin %u` and skips `enable_irq_wake()`.
+- [Phase 3] `git blame -L 373,424 -- drivers/gpio/gpiolib-acpi-
+  quirks.c`: Dell entry `2d967310c49ed`, setup function `92dc572852ddc`
+  (2025-05-21). `git merge-base --is-ancestor 2ccb21f5516af HEAD` exit
+  0. `git merge-base --is-ancestor 0e3b175f07924 HEAD` exit 0.
+- [Phase 3] `git log --oneline -30 -- drivers/gpio/gpiolib-acpi-
+  quirks.c`: quirk-only history, no UX425 commit. `git log
+  --author=Kivan -- drivers/gpio/` empty.
+- [Phase 4] WebFetch and curl of lore, msgid.link, and lkml returned
+  Anubis HTTP 200 challenge pages. yhbt.net HTTP 503. Patchwork mbox
+  HTTP 404. Patchwork API `[]`. `b4` is installed but `b4 dig` requires
+  a commitish that is not in this repo.
+- [Phase 5] `gpiochip_add_data()` calls `gpiochip_add_irqchip()`
+  (`gpiolib.c` 1346), which calls `acpi_gpiochip_request_interrupts()`
+  (`gpiolib.c` 2294). `pinctrl-amd.c` 1240 calls `gpiochip_add_data()`.
+  Second caller `acpi_populate_gpio_lookup()` line 742 uses the consumer
+  device, not `AMDI0030:00`.
+- [Phase 5] `drivers/gpio/Makefile` builds the quirk file under
+  `CONFIG_GPIO_ACPI`. Tree grep for `UX425` / `UM425` hits only
+  `i8042-acpipnpio.h` product names `Zenbook UX425QA_UM425QA` and
+  `ZenBook UX425`, which are different strings and a different
+  subsystem.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `make kernelversion` =
+  `7.3.6`. HEAD commit `1a0388846138e` “Linux 7.3.6”. Quirk row not
+  present. Diff context matches lines 375–395.
+- [Phase 7] `MAINTAINERS`: GPIO SUBSYSTEM maintainers include Bartosz
+  Golaszewski \<brgl@kernel.org\>; GPIO ACPI maintainers Mika Westerberg
+  and Andy Shevchenko; Mario Limonciello (AMD) \<superm1@kernel.org\> is
+  a listed AMD driver maintainer.
+- [Phase 8] `Documentation/process/stable-kernel-rules.rst` lines 9–20:
+  patches must exist upstream, be obviously correct and tested, stay
+  within 100 lines, and may fix a hardware quirk.
+- UNVERIFIED: lore review comments, whether anyone else hit the bug, and
+  the raw SSDT bytes. Those gaps do not change the code match in this
+  tree.
 
 **YES**
 
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpio/gpiolib-acpi-quirks.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 62d072b6369ef..24f8c78e2671f 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -7978,6 +7978,7 @@ static bool brmcf_use_iso3166_ccode_fallback(struct brcmf_pub *drvr)
- 	switch (drvr->bus_if->chip) {
- 	case BRCM_CC_43430_CHIP_ID:
- 	case BRCM_CC_4345_CHIP_ID:
-+	case BRCM_CC_4350_CHIP_ID:
- 	case BRCM_CC_4356_CHIP_ID:
- 	case BRCM_CC_43602_CHIP_ID:
- 		return true;
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index a0116f004975a..dd4db58d36ad0 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -392,6 +392,19 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_wake = "VEN_0488:00@355",
+ 		},
+ 	},
++	{
++		/*
++		 * Spurious wakeups from GPP3 PCIe bridge interrupt
++		 * Found in BIOS UX425UA.301
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "ZenBook UX425UA_UM425UA"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_wake = "AMDI0030:00@24",
++		},
++	},
+ 	{} /* Terminating entry */
+ };
+ 
 -- 
 2.53.0
 
