@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873714;
-	b=uyLdj1ZzWUYfjFk23+OBjmcwC6DqZ+3P0tAu7S/2xD3xUfiuLW8+tJtoUJvj2cnF+ZVa
-	 O00Kh5r0wdO092t18F1teoiBiyVb2QHxfqcD7FJrRhQDxueFxyPwa9pGjka++peozFbXk
-	 7HlptLInQHkwRMOqf3cT9bBodcK94gk908pjspiXTWmaNvUN4fYoHcRa+saECOV1dj73t
-	 mgm7hZV98Y/Xg9h8s+MMhprupLCywA+CRhuAbdZ7FS5Smqt+j+2sbEsukDgfp7iG/h0ow
-	 aPRfgFP6AHpBcIqFs6fQi0wXyiuCH5eSdpaiwf9oS2HNGIe7fIKfuTfALElONyzfHDQ==
+	t=1797873710;
+	b=IuFpNzRO2c+/35X6SCRrJ59rMQ/k2rR3g/Gj9WfvwzAf3XTVJe+c3W+0H8PyQs3PdfSD
+	 rE7diE5ltvtfEHRlPDaWkq6bO0LKcwDDQO5hV3dtGJ0Fdeiv8RLYNkbkiWabYeVqIJpLX
+	 1l2D6er3GAfw8rAyEIoNDm3fzkztYt92aD0G+GnbDOrTHMWrXYxYyVo/FlW98ooY0GnwT
+	 oI5uWXy671fhb4f6Yuz/HUv1IIBvVuYVi0TrAPefDKhc1LDKZZsELR4JR/43IFrsqOtzd
+	 gpz2jrl2ru8z1c0m1BJurPp6T/6XLW4Po7eI4UNCOy6E8hN5xVG5h812xP/wQhYmAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Y/c8ZXL5/8bnlrfz7wuMBtGMkkB+cZ9DiesLSKrsUT8=;
-	b=msooWzrT4iyckwTBWmlop8D5vu1RlD1jirJQFQkzqhj1iuBUEcdVvDPTCQoGc3ENzXi6
-	 qi17eHgGTH1VwzCDrDm0aAUwnZSTWL0UaxCaqMZwbp+8/KQuH8dXQhNyCbtyU/TlnaWVM
-	 gqHYSGLIRYIzQasIw3E2LSJ9PMX55x84/oZklUf2YCq20RufMq1gvVY56Plc8KAe5yqA8
-	 U7vJZMeikYMegiWTYlLKr+0UZZjzOgIDk9+NQX5xM/PiYM0kfGjw4caRf675SQFM88Uqs
-	 QAmhWbCVUpSyfEMBlQICb+I9B7Q7IebyQ1HRHeX0pu4EpnU4NCJAQYkk/pAL4qhtr8Q==
+	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
+	b=lPhf/QBSKDIVtsPA6+NdDsb/2T5omxT54qsa7NPj/yPVWK6vG2zr9GZIR5DV2nQrf7JQ
+	 EoFx3m6jPPu9aJ5ZnxSGJ+Ewprj3pyPtIdM4YjHiuMLD34X6v0VijTOJwCn9RRnIU4lLr
+	 SiixyrmALHjqVCKl1EkinaMGwSYq2OwVmLlioAIYBnODSFQnkp11fmshzBiQ0ptIkdyKN
+	 75DU2CjisONDg1uuDkbS8ErJ59bttm4ddp92/Dz0m+6fRd+JACBqA8MKqSCeP6HEby2uN
+	 KExWR9LrvHdO5TM1LpueE5Yg63ykdGaEOgcXhdM1Mcd6GwJwcaomdF1XiLr1uBWWn9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzvmnxzS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BE3607EB29;
-	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2977C607EABC;
+	Mon, 21 Dec 2026 17:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzvmnxzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F99F1F000D9;
-	Mon, 21 Dec 2026 17:21:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5491F000DA;
+	Mon, 21 Dec 2026 17:21:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873714;
-	bh=Y/c8ZXL5/8bnlrfz7wuMBtGMkkB+cZ9DiesLSKrsUT8=;
+	s=k20260515; t=1797873709;
+	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fzvmnxzS27HB6hI6coRJUGkYBSdOzL01yZQuqn5glxvTgL14apNbDxQJQhfHbXlKf
-	 bum2tSbcfE85gPTdbWs++XaCn/DfyUMg+w00n7TaED+gOJ4956KCFlA5zlTrpuhAI9
-	 UoUt77kwjXBvsp31Rn74MSqlHDJt61CprxtSMvxbJJYkQ/plSjt6pMajQgfkPrY1da
-	 FL5fbS5bimNqNoem7fCixdRWJT4UfQbVuSgo+SMnJQaQaRaqc4VF4zFgACuAaQKtF9
-	 66VDjaUVDWY9HgfDMyBmVt3r2KPpcnoJ0qchk3wRqFIauVmAomScadRY4QVgK97VRW
-	 DNipD8iEFHEGg==
+	b=OylU4XirJmkiz7FyFhDfyUsVSbHCb2UClIFstPjMZic+YZPqJ5VCAlxZTmG1WDOzh
+	 /wIVAgLxGCtlkmHRkP3L7n+ep4uVcwyveNdKAL1U50udVQN/JlH/uoy16pj8JiH5Sk
+	 bmULwPw84VxA7wCCLPIWif1gVvYCaP7NkFNWGP9HsAtjjRCQL2NpyOALK0t8cVgEsl
+	 9yXS7OgKxeC/YXOhBFUHOwmNT21TD7O7ecf0ETfI/SvUzWioqE4HuFiUKAaGiMx+0u
+	 YUZwTZK85ZjVFtxcYwC635FUuRCXyMFIV/mjXipt5Md4una0mg5xLLM6n3d9DUOCGj
+	 t9RKDmvT6drNw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Cassel <cassel@kernel.org>,
-	syzbot+891c7b195b408052e519@syzkaller.appspotmail.com,
-	Damien Le Moal <dlemoal@kernel.org>,
+Cc: Julian Braha <julianbraha@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	damien.lemoal@opensource.wdc.com,
-	linux-ide@vger.kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ata: ata_generic: Do not bind to devices that are not IDE controllers
-Date: Mon, 21 Dec 2026 11:53:16 -0500
-Message-ID: <20261221171316.1184659-281-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] tee: remove TZMEM_MODE_GENERIC
+Date: Mon, 21 Dec 2026 11:53:13 -0500
+Message-ID: <20261221171316.1184659-278-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,448 +73,381 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Julian Braha <julianbraha@gmail.com>
 
-[ Upstream commit 29b8602629661391a7586503b71628faade45e30 ]
+[ Upstream commit 35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055 ]
 
-syzbot force-bound ata_generic to 0000:00:03.0 on a QEMU arm64 virt
-machine. That device is a virtio-blk-pci device holding the root file
-system, and it reports PCI class 0x010000, i.e. PCI_CLASS_STORAGE_SCSI.
+'select' does not work on config options in a 'choice', so currently it is
+possible to enable QCOMTEE without QCOM_TZMEM_MODE_SHMBRIDGE, even though
+this is needed at runtime.
 
-QEMU gives the virtio-blk-pci device a legacy virtio I/O BAR0 and a 4 KiB
-MSI-X BAR1, so both resources are non-empty, the port is not discarded,
-and the device control register ends up in the middle of the MSI-X table.
+There are no users of the generic allocator option,
+QCOM_TZMEM_MODE_GENERIC, so let's remove it. Then, we can remove the
+containing choice..endchoice, which allows the 'select' to work as
+intended.
 
-The emulated device rejects the byte write, and arm64 reports the
-resulting bus error as a fatal synchronous external abort:
-
-  Internal error: synchronous external abort: 0000000096000050 [#1]  SMP
-  pc : ata_sff_freeze+0x7c/0x90 drivers/ata/libata-sff.c:1606
-  Call trace:
-   ata_sff_freeze+0x7c/0x90
-   ata_eh_freeze_port+0x34/0x5c
-   ata_host_start+0x13c/0x228
-   ata_pci_sff_activate_host+0x50/0x340
-   ata_pci_init_one+0x19c/0x1d8
-   ata_pci_bmdma_init_one+0x14/0x20
-   ata_generic_init_one+0xc4/0x1ac
-   local_pci_probe+0x40/0xa8
-   pci_device_probe+0xd8/0x288
-   really_probe+0xbc/0x2bc
-   device_driver_attach+0x48/0xb4
-   bind_store+0x7c/0xd8
-
-Refuse devices which neither report the IDE class nor appear in our ID
-table. Table entries keep binding as before, because some of the listed
-controllers cannot be assumed to report the IDE class. A controller which
-needs ata_generic but does not report the IDE class should get an ID table
-entry, which is what the table is for.
-
-Binding a driver to unrelated hardware requires root and is what
-driver_override is meant to do, so this does not fix a privilege boundary.
-
-This change only stops ata_generic from binding to a PCI device which it
-has no reason to believe to be an IDE controller.
-
-Reported-by: syzbot+891c7b195b408052e519@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/linux-ide/6a82bc54.10853dc7.22f513.001b.GAE@google.com/
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20260818094205.2672967-2-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Suggested-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260807175041.3299349-1-julianbraha@gmail.com
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is Linux 7.3.6. The fatal `ata_generic` misbind is present
-here, and the upstream fix applies to this file as-is.
+Backport `35abc3cd8ab6` to the checked-out **v7.3.6** tree. I reproduced
+a configuration in which QCOMTEE builds successfully but its shared-
+memory registration callback compiles to an immediate return of zero.
+With the patch, the same configuration builds a callback that calls
+`qcom_tzmem_shm_bridge_create()`. That distinction matters on firmware
+that requires buffers to be registered before QTEE will use them.
+[QCOMTEE maintainer’s explanation](https://lore.kernel.org/all/4da5a8eb-
+3d22-4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 · Commit message
 
-**Step 1.1**
-Record: [ata] [Do not bind] Stop `ata_generic` from probing a PCI device
-that is neither an IDE-class device nor one of its own ID-table entries.
+- **1.1 Record:** Subsystem `tee`, action `remove`. The subject names
+  the deleted configuration symbol. The intent is to make QCOMTEE’s
+  existing SHM Bridge dependency effective.
+- **1.2 Record:** `Suggested-by` Arnd Bergmann `<arnd@arndb.de>`.
+  `Signed-off-by` Julian Braha `<julianbraha@gmail.com>`. `Reviewed-by`
+  Arnd Bergmann `<arnd@arndb.de>`, Nathan Chancellor
+  `<nathan@kernel.org>`, and Bartosz Golaszewski
+  `<bartosz.golaszewski@oss.qualcomm.com>`. Final `Signed-off-by` Nathan
+  Chancellor `<nathan@kernel.org>`. The commit has one `Link` trailer
+  and no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Link trailer](https://patch.msgid.link/20260807175041.329934
+  9-1-julianbraha@gmail.com)
+- **1.3 Record:** The author identifies a Kconfig `select` targeting a
+  member of a `choice`. Kconfig can retain the generic default while
+  enabling QCOMTEE. The message describes a runtime dependency and gives
+  no affected release, crash trace, or hardware test result.
+- **1.4 Record:** This is a functional fix behind a removal subject. It
+  changes which implementation a valid QCOMTEE configuration compiles.
+  Generic allocation remains available when SHM Bridge is disabled.
 
-**Step 1.2**
-Record: Tags present:
-- Reported-by: syzbot+891c7b195b408052e519@syzkaller.appspotmail.com
-- Closes: https://lore.kernel.org/linux-
-  ide/6a82bc54.10853dc7.22f513.001b.GAE@google.com/
-- Reviewed-by: Damien Le Moal <dlemoal@kernel.org> (LIBATA maintainer)
-- Link:
-  https://lore.kernel.org/r/20260818094205.2672967-2-cassel@kernel.org
-- Signed-off-by: Niklas Cassel <cassel@kernel.org> (LIBATA maintainer)
-- No Fixes: tag and no Cc: stable tag (expected for this review; not
-  treated as a negative signal)
+### Phase 2 · Diff
 
-The syzbot report is the only reporter. Upstream commit is
-`29b8602629661391a7586503b71628faade45e30` (not in this tree).
+- **2.1 Record:** `drivers/firmware/qcom/Kconfig` changes by +5/−21 and
+  `drivers/firmware/qcom/qcom_tzmem.c` by +2/−2. Total +7/−23 across two
+  files. No function body changes.
+- **2.2 Record:** The Kconfig hunk replaces the generic-default choice
+  with a standalone SHM Bridge boolean depending on `QCOM_TZMEM`. The
+  first C hunk compiles the generic stubs whenever that boolean is off.
+  The second makes the existing bridge implementation the other branch.
+- **2.3 Record:** This is a configuration correctness bug. The old
+  choice can override the driver’s intended selection. The standalone
+  boolean honors it for both built-in and modular QCOMTEE.
+- **2.4 Record:** The patch is narrow and preserves the allocator’s
+  existing runtime checks for unsupported firmware and listed platforms.
+  Its material regression risk is on configurations that previously
+  compiled generic mode and will now attempt bridge initialization at
+  SCM probe. The SM7125 case is detailed in phase 8.
 
-**Step 1.3**
-Record: syzbot set `driver_override` and wrote the device into
-`ata_generic`'s `bind` attribute, attaching the driver to QEMU virtio-
-blk-pci `0000:00:03.0` (class `0x010000`, `PCI_CLASS_STORAGE_SCSI`),
-which held the root filesystem. Probe mapped BAR0/BAR1 as ATA command
-and control blocks. The control-register write landed in the device's
-MSI-X BAR. QEMU rejected the byte write, and arm64 turned that into a
-fatal synchronous external abort in `ata_sff_freeze`. The author states
-that binding unrelated hardware this way requires root and does not
-cross a privilege boundary. The fix only refuses devices the driver has
-no reason to treat as IDE controllers. Listed ID-table devices still
-bind, including ones that do not report the IDE class.
+### Phase 3 · History
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject and body describe a reproduced fatal abort and the probe
-rejection that stops it.
+- **3.1 Record:** Blame dates the allocator choice to `84f5a7b67b61` and
+  its bridge member to `f86c61498a57`, both first present in v6.11. The
+  invalid selection began with `d6e290837e50` (“tee: add Qualcomm TEE
+  driver”), first present in v6.18. All three are ancestors of this
+  checkout.
+- **3.2 Record:** There is no `Fixes` trailer. I independently traced
+  the selecting line to `d6e290837e50` and verified the original driver
+  commit.
+- **3.3 Record:** Relevant local history includes `8aa1e3a6f0ff`, which
+  exported bridge create/delete, `9941fe8a04f3`, which fixed probe
+  retry, and `efa67bcf1a14`, which changed one-time initialization. The
+  current source still contains the original choice and selector.
+- **3.4 Record:** `MAINTAINERS` lists Julian Braha as a Kconfig
+  reviewer, Nathan Chancellor as a Kconfig maintainer, and Bartosz
+  Golaszewski as the Qualcomm TrustZone allocator maintainer. The path-
+  limited author search found this candidate as Braha’s only matching
+  commit in the searched Qualcomm firmware and TEE directories.
+- **3.5 Record:** The candidate uses the driver, allocator, and bridge
+  helpers already present locally. It applies and builds independently.
+  The later Kconfig diagnostic discussed during review is a consumer of
+  this cleanup, not a prerequisite. [Review discussion](https://lore.ker
+  nel.org/all/20260831235305.GA2963642@ax162/)
 
-## Phase 2: Diff analysis
+### Phase 4 · Mailing lists
 
-**Step 2.1**
-Record: One file, `drivers/ata/ata_generic.c`, +16/−0. Functions
-touched: a forward declaration of `ata_generic[]`, and a new guard at
-the start of `ata_generic_init_one()`. Single-file surgical fix.
+- **4.1 Record:** `b4 dig` matched v3 by patch ID. `b4 dig -a` returned
+  v2 and v3, and v3 linked the differently titled v1. V1 removed the
+  ineffective `select`. V2 removed the choice but lost the intended
+  compile-time fallback. At Arnd’s request, v3 restored that fallback.
+  Nathan’s remaining comment concerned readability of the negative
+  preprocessor condition. I found no v4 or unresolved objection in the
+  retrieved threads. [V1](https://lore.kernel.org/all/20260715092539.183
+  84-1-julianbraha@gmail.com/) · [V2 review](https://lore.kernel.org/all
+  /a2c4c420-d7df-4fad-a952-e77192e1822b@app.fastmail.com/) · [V3
+  review](https://lists.trustedfirmware.org/archives/list/op-tee%40lists
+  .trustedfirmware.org/thread/K2WCS752MNDS4PU3JA5EXH2J25H5TI27/)
+- **4.2 Record:** `b4 dig -w` showed QCOMTEE maintainer Amirreza
+  Zarrabi, TEE maintainer Jens Wiklander, Bartosz, Arnd, Nathan, and the
+  OP-TEE and Linux kernel lists among the recipients. Arnd, Nathan, and
+  Bartosz supplied the final reviews. [V3 thread](https://lore.kernel.or
+  g/all/20260807175041.3299349-1-julianbraha@gmail.com/)
+- **4.3 Record:** The author found the issue with the Kconfig analyzer
+  `kconfirm`. Harshal Dev confirmed that TrustZone can refuse the
+  unregistered memory. Amirreza identified the precise failing
+  combination: firmware has SHM Bridge enabled while Linux has compiled
+  it out. The thread establishes the failure mechanism but gives no
+  affected-user count. [Harshal’s confirmation](https://lore.kernel.org/
+  all/6600d003-709e-4186-98c4-a9ac263d7d6b@oss.qualcomm.com/) ·
+  [Amirreza’s clarification](https://lore.kernel.org/all/4da5a8eb-3d22-
+  4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
+- **4.4 Record:** V3 was a single patch. The Kbuild discussion concerned
+  a subsequent diagnostic for selecting choice members. [Kbuild follow-
+  up](https://lore.kernel.org/all/20260917234456.GA1570097@ax162/)
+- **4.5 Record:** The retrieved threads contain no explicit stable-
+  backport request or objection. Direct stable-archive searches returned
+  HTTP 403/503, so separate stable-list discussion remains unverified.
 
-**Step 2.2**
-Record: Before, `ata_generic_init_one()` trusted the `pci_device_id` the
-PCI core passed in. A `driver_override` or `new_id` match supplies a
-synthetic ID with `driver_data == 0`, so the later `ATA_GEN_CLASS_MATCH`
-/ `ATA_GEN_INTEL_IDER` checks do not reject it, and the function
-continues into `ata_pci_bmdma_init_one()`. After, if `pci_match_id()`
-does not find the device in the static table and `(dev->class >> 8) !=
-PCI_CLASS_STORAGE_IDE` (`0x0101`), probe returns `-ENODEV` before any
-BAR mapping or register write. Normal ID-table and IDE-class matches are
-unchanged, because `pci_match_id()` hits the static table (specific IDs,
-the Intel IDE-R entry, or the final `PCI_DEVICE_CLASS` IDE catch-all).
+### Phase 5 · Code semantics
 
-**Step 2.3**
-Record: Logic / correctness fix on the probe path. Category: fatal MMIO
-write to a non-ATA device during probe (synchronous external abort).
-`pci_match_id()` is used on purpose: it ignores dynamic IDs, which is
-what the comment in `drivers/pci/pci-driver.c` documents, and that is
-the behavior this guard wants.
+- **5.1 Record:** The changed guards select implementations of
+  `qcom_tzmem_init()`, `qcom_tzmem_init_area()`, and
+  `qcom_tzmem_cleanup_area()`. They also enclose the exported bridge
+  create/delete implementations. [Allocator source](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_tzmem.c:53)
+- **5.2 Record:** SCM probe reaches allocator initialization through
+  `qcom_tzmem_enable()` and `qcom_tzmem_do_init()`. Pool allocation or
+  growth calls the area initializer. Pool destruction calls area
+  cleanup. QCOMTEE’s shared-memory registration and unregistration
+  callbacks use the exported bridge helpers. [SCM
+  probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) ·
+  [QCOMTEE callbacks](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/shm.c:102)
+- **5.3 Record:** Bridge initialization checks the platform list and
+  calls `qcom_scm_shm_bridge_enable()`. When the bridge is active,
+  create/delete issue SCM operations. With bridge support compiled out,
+  the public header supplies a create stub returning zero and an empty
+  delete stub. [Allocator implementation](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [Header
+  stubs](/home/sasha/linux-
+  cve/include/linux/firmware/qcom/qcom_tzmem.h:65)
+- **5.4 Record:** A userspace QTEE object invocation reaches
+  `qcomtee_object_do_invoke_internal()`, which allocates message buffers
+  from the TEE pool. The pool calls `qcomtee_shm_register()` before the
+  invocation passes buffer addresses to SCM. The defect therefore
+  affects ordinary service calls from a process with access to the
+  device. [Invocation](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/core.c:743) · [Buffer
+  registration](/home/sasha/linux-cve/drivers/tee/qcomtee/shm.c:102)
+- **5.5 Record:** A repository-wide symbol search found QCOMTEE as the
+  only selector of this bridge symbol. The generic symbol occurs only in
+  the choice and allocator guard. The arm64 defconfig explicitly sets
+  `QCOMTEE=m` and SHM Bridge `y`, so it already avoids the mismatch.
+  [arm64 defconfig](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:275)
 
-**Step 2.4**
-Record: The guard is obviously correct against the ID table and
-`pci_match_device()` in this tree. It does not take locks, does not
-change the success path for table matches, and returns the same
-`-ENODEV` the function already uses for devices it declines. Regression
-surface: a root user who `new_id`s or `driver_override`s a controller
-that is not in the table and does not report the IDE class will now get
-`-ENODEV` instead of a probe. That is the fix. Real IDE-class devices
-and every static table entry still bind under the existing checks.
+### Phase 6 · Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both the ineffective selector and the generic-default
+  choice are present. [Selector](/home/sasha/linux-
+  cve/drivers/tee/qcomtee/Kconfig:8) · [Choice](/home/sasha/linux-
+  cve/drivers/firmware/qcom/Kconfig:37)
+- **6.2 Record:** `git apply --check` passed against this checkout. The
+  exact diff also applied to an isolated copy of the target files
+  without adjustment. Local allocator changes do not conflict with
+  either C hunk.
+- **6.3 Record:** There is no equivalent local fix. Six paired arm64
+  `olddefconfig` runs produced the following results.
 
-**Step 3.1**
-Record: `ata_generic_init_one()` has been the probe hook since
-`669a5db411d85` (Jeff Garzik, 2006). The class-match gate is from
-`1529c69adce1e` (2010). `is_intel_ider()` is from `60039a5295b3d` (Alan
-Cox, 2010). The current `return ata_pci_bmdma_init_one(..., (void
-*)id->driver_data, 0)` is from `4f3075f629077` (Gary Guo, 2026-07-28),
-which is in this tree. The missing rejection of non-IDE, non-table
-devices has been the behavior of this probe for as long as
-`driver_override` could force a match.
+| Configuration input | SHM Bridge on v7.3.6 | SHM Bridge after patch |
+|---|---:|---:|
+| QCOMTEE built in, allocator mode unspecified | `n` | `y` |
+| QCOMTEE built in, existing generic selection | `n` | `y` |
+| QCOMTEE modular, existing generic selection | `n` | `y` |
+| QCOMTEE, SCM, and TZMEM all modular | `n` | `y` |
+| QCOMTEE disabled, generic selected | `n` | `n` |
+| QCOMTEE disabled, bridge explicitly selected | `y` | `y` |
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The bug is the absence of a
-class/table check, not a single later commit.
+### Phase 7 · Subsystem context
 
-**Step 3.3**
-Record: Recent history of this file in this tree ends at `4f3075f629077`
-("Don't store pci_device_id"), then `9986ce65bebb9` (constify the ID
-table). Upstream `ata_generic.c` log shows `29b860262966` as the newest
-commit on that file, with no follow-up. The submitted patch was a single
-`[PATCH]`, applied as `[1/1]`. Message-id `...-1-cassel@kernel.org` does
-not exist (404). Standalone, not a series that needs another patch
-first.
+- **7.1 Record:** **IMPORTANT**, platform-specific. The affected paths
+  implement Qualcomm trusted-firmware communication and shared memory
+  for QTEE clients.
+- **7.2 Record:** The last 20 local subsystem commits show active
+  maintenance, including SCM probe handling, TZMEM initialization, PAS
+  services, and QCOMTEE fixes. File history distinguishes those changes
+  from this configuration defect.
 
-**Step 3.4**
-Record: Niklas Cassel is a LIBATA maintainer (`MAINTAINERS`). Recent
-commits in `drivers/ata/` from him in this tree are real libata fixes
-(NO_FUA quirk shadowing, SFF IRQ/PIO race, probe error-path cleanup).
-Damien Le Moal, the other LIBATA maintainer, reviewed this patch.
+### Phase 8 · Impact and risk
 
-**Step 3.5**
-Record: No prerequisite commit. `pci_match_id()` is exported in this
-tree. The static `ata_generic[]` table, the `PCI_CLASS_STORAGE_IDE`
-catch-all, and `ata_generic_init_one()` all exist in the form the patch
-edits. `git hash-object drivers/ata/ata_generic.c` is
-`18ea740ca582938a257615720d813683245eb0b7`, the same blob the committed
-diff indexes as `18ea740ca5829`.
+- **8.1 Record:** The affected population is users of a kernel
+  configured with QCOMTEE and generic TZMEM on a platform whose secure
+  firmware requires bridge registration.
+- **8.2 Record:** The configuration mismatch is deterministic. An
+  ordinary QTEE request can encounter it once such a kernel is deployed.
+  Access depends on device permissions. Field prevalence and
+  unrestricted unprivileged access are unverified.
+- **8.3 Record:** **High functional severity for affected users.** QTEE
+  services that need registered message buffers can fail even though
+  Linux reports registration success. The evidence establishes loss of
+  driver functionality. It supplies no observed security breach,
+  corruption, or kernel panic from this defect.
+- **8.4 Record:** The benefit is restoring a required driver operation.
+  The implementation risk is generally low, with one concrete platform
+  caveat. Upstream `e2467151dcab0` documents boot-time RCU stalls with
+  SHM Bridge on SM7125. This checkout supports SM7125 and lacks that
+  platform exclusion. A custom kernel switching from generic mode could
+  newly encounter that issue. The one-line SM7125 workaround also
+  applies cleanly alongside the candidate and merits consideration for
+  those deployments. [SM7125 fix](https://git.kernel.org/linus/e2467151d
+  cab02a7b134eac32b74fb8267bc2a24)
 
-## Phase 4: Mailing list and external research
+### Phase 9 · Synthesis
 
-**Step 4.1**
-Record: Thread saved with `b4 mbox` for
-`20260818094205.2672967-2-cassel@kernel.org` (7 messages). Lore HTML
-itself is behind Anubis and was not fetched directly. One revision only;
-the committed diff matches the submitted diff (16 lines). Damien Le
-Moal: "Looks sensible to me" and Reviewed-by. He preferred the
-class/table check over a suggested alternative that rejected non-I/O
-BARs in `ata_resources_present()`. Niklas noted that a syzbot
-`driver_override` of a completely unrelated device is a blunt test, and
-that the patch is small enough to take so those reports stop. No NAK. No
-reviewer asked for Cc: stable. Applied to libata `for-7.4` on
-2026-08-31.
+- **9.1 Record:** The case for backporting rests on a reproduced invalid
+  configuration, compiled-object proof of skipped registration,
+  maintainer confirmation of the firmware consequence, and a clean two-
+  file fix. The main counterweight is SM7125 exposure when changing
+  allocator mode. The stock arm64 defconfig already enables the bridge.
+  Hardware execution, affected-user count, and separate stable-list
+  discussion remain unverified.
+- **9.2 Record:** The stable criteria apply as follows.
 
-An automated review mentioned a pre-existing use-after-free if the
-`pci_device_id` pointer were stored and later freed by `remove_id`. That
-does not apply to the committed patch or to this tree: `4f3075f629077`
-already stores `id->driver_data`, not the ID pointer.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Six before/after Kconfig pairs,
+targeted arm64 builds, and object-code inspection |
+| Fixes a real user-affecting bug | PASS | The old callback returns
+success without registering memory that firmware requires |
+| Important issue | PASS | Affected configurations lose QTEE service
+functionality |
+| Small and contained | PASS | +7/−23 across two files, with two C guard
+edits |
+| No new feature or API | PASS | Uses existing allocator implementations
+and driver interfaces |
+| Applies to this tree | PASS | Exact patch passes the apply check and
+builds against v7.3.6 |
 
-**Step 4.2**
-Record: Author and reviewer are the two LIBATA maintainers. The patch
-went to linux-ide and was applied by Niklas Cassel.
+- **9.3 Record:** No exception is needed. This is a runtime dependency
+  fix. The affected configuration can compile successfully before the
+  change.
+- **9.4 Record:** The verified loss of QTEE functionality warrants
+  backporting the candidate to this checkout.
 
-**Step 4.3**
-Record: syzbot bug "Internal error in ata_sff_freeze", extid
-`891c7b195b408052e519`. Status: reported with a C reproducer on
-2026-08-17. Label `prio:high`. Subsystem: ide. Fix commit recorded by
-syzbot: `29b860262966`. Stack ends in `bind_store`. First crash ~105
-days before the dashboard fetch, last ~92 days (stopped after the fix).
-No human bugzilla reporter.
+### Verification
 
-**Step 4.4**
-Record: Not a multi-patch series. The BAR-type idea was discussion only
-and was not applied. This patch stands alone.
-
-**Step 4.5**
-Record: No stable-list discussion retrieved. The thread does not
-nominate or reject stable backport.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Modified function: `ata_generic_init_one()`. Added declaration
-of the existing `ata_generic` ID table.
-
-**Step 5.2**
-Record: Only caller is the PCI driver probe. Chain in this tree:
-`bind_store()` (`drivers/base/bus.c`, mode `0200`) →
-`device_driver_attach()` → `pci_device_probe()` → `__pci_device_probe()`
-→ `pci_match_device()` → `pci_call_probe()` → `local_pci_probe()` →
-`pci_drv->probe()`, which is `ata_generic_init_one()`. `driver_override`
-is `DEVICE_ATTR_RW` on the PCI device. Both writes are root-owned sysfs.
-Normal PCI enumeration also calls this probe, but only after
-`pci_match_device()` hits the static table or a dynamic ID.
-
-**Step 5.3**
-Record: On the buggy path the function calls `ata_pci_bmdma_init_one()`
-→ `ata_pci_init_one()` → `ata_host_start()` → `ata_eh_freeze_port()` →
-`ata_sff_freeze()` → `ata_sff_set_devctl()` → `iowrite8()` at
-`ap->ioaddr.ctl_addr`. That address is set in `ata_pci_sff_init_host()`
-to `iomap[BAR1] | ATA_PCI_CTL_OFS` with `ATA_PCI_CTL_OFS = 2`.
-`ata_resources_present()` only checks that BAR0 and BAR1 are non-empty,
-which is true for the virtio legacy I/O BAR plus 4 KiB MSI-X BAR
-described in the report. The byte write therefore hits that MSI-X BAR.
-
-**Step 5.4**
-Record: Reachable from root sysfs (`driver_override` + `bind`), which is
-what syzbot did. Not reachable from an unprivileged syscall. Not on the
-normal boot path for a virtio-blk root disk, because that device does
-not match the ID table. `CONFIG_ATA_GENERIC` is tristate, "If unsure,
-say N", and depends on `PCI && ATA_BMDMA`.
-
-**Step 5.5**
-Record: The same "non-empty BARs are treated as an ATA taskfile" pattern
-lives in the shared helper `ata_pci_sff_init_host()`, used by other SFF
-PCI drivers. This patch only guards `ata_generic`, which is the driver
-whose table contains a class catch-all and which syzbot bound. No
-sibling change is required for this fix to work.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `drivers/ata/ata_generic.c` has the unfixed
-`ata_generic_init_one()`: no `pci_match_id()` guard. `git merge-base
---is-ancestor 29b8602629661391a7586503b71628faade45e30 HEAD` exits 1.
-The crash functions (`ata_sff_freeze`, `ata_eh_freeze_port`,
-`ata_host_start`, `ata_pci_bmdma_init_one`, `bind_store`,
-`pci_match_id`) are all present. `dev->class` is the 24-bit class code,
-so `class >> 8` is the base/subclass comparison the patch uses. The
-vulnerable code predates 7.3 by many releases.
-
-**Step 6.2**
-Record: Clean apply. The committed diff's preimage blob is the file in
-this checkout. No context drift.
-
-**Step 6.3**
-Record: `git log --grep="not IDE" -- drivers/ata/ata_generic.c` is
-empty. No other fix for this misbind is in this tree.
-
-## Phase 7: Subsystem context
-
-**Step 7.1**
-Record: libata / parallel ATA, `drivers/ata/ata_generic.c`. Criticality:
-PERIPHERAL. It claims a short list of old PCI IDE controllers, and only
-claims every IDE-class device when `all_generic_ide` is set. The
-failure, when triggered, is a kernel oops in the ATA helper path and can
-touch another PCI device's BAR (in the report, the root virtio-blk
-device).
-
-**Step 7.2**
-Record: libata is actively maintained (several Cassel fixes already in
-this tree). `ata_generic.c` itself is quiet: two commits in 2024–2026
-before this fix, both mechanical, after a long gap.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific (`CONFIG_ATA_GENERIC`) and trigger-specific.
-Users who never force-bind the driver are unaffected. The machines that
-hit it lose the kernel.
-
-**Step 8.2**
-Record: Trigger is root writing `driver_override` and then `bind`.
-Syzbot has a C reproducer. An unprivileged user cannot write those
-files. It is not a boot-time or normal I/O path.
-
-**Step 8.3**
-Record: Failure mode is a fatal synchronous external abort (oops,
-`[#1]`) while probing. The write is into another device's MMIO.
-Severity: CRITICAL when triggered, with a narrow trigger.
-
-**Step 8.4**
-Record: Benefit is stopping a reproducible fatal oops and an MMIO write
-into whatever device root bound. Risk is low: 16 lines, one early
-`-ENODEV`, success path for real table entries unchanged, maintainer-
-reviewed, still present unchanged on mainline. Benefit outweighs risk
-for a stable tree that already contains this driver.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: reproduced syzbot oops with a stack and a C reproducer;
-`prio:high`; fatal arm64 external abort; MMIO write into a non-ATA BAR
-(the root disk in the report); 16-line probe guard; reviewed by Damien
-Le Moal and written by the other LIBATA maintainer; no follow-up fix
-needed; preimage matches this tree exactly; normal IDE binding
-preserved.
-
-Against: requires root `driver_override`/`bind`; the author describes
-the syzbot case as a blunt misbind and says it is not a privilege-
-boundary fix; `CONFIG_ATA_GENERIC` is off by default;
-`new_id`/`driver_override` of a non-IDE device that is not in the static
-table will start returning `-ENODEV`.
-
-Unresolved: the full syzbot C reproducer source was not downloaded. The
-stack and the code path are enough to confirm the mechanism. No stable-
-list thread was found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The condition matches the ID
-   table and `pci_match_device()` behavior; maintainer reviewed; syzbot
-   had a reproducer; mainline still has this exact check.
-2. Fixes a real bug that affects users? PASS. Root can oops the kernel
-   through the driver's bind interface. Stable rules list an oops as a
-   qualifying bug. The trigger is privileged, and the bug is still real.
-3. Important issue? PASS. Fatal oops / external abort, severity CRITICAL
-   on that path.
-4. Small and contained? PASS. +16 lines, one function, one file.
-5. No new features or APIs? PASS. Probe refuses devices it cannot
-   identify. No new sysfs, ioctl, or parameter.
-6. Can apply to this tree? PASS. Same blob, same helpers, dependency
-   `4f3075f629077` is already here.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as an oops fix.
-
-**Step 9.4**
-This tree has the unfixed probe. Force-binding `ata_generic` to a non-
-IDE PCI device maps that device's BARs as an ATA taskfile and writes the
-control register, which on the reported virtio-blk device is a fatal
-abort. The fix returns `-ENODEV` before that write, leaves every static
-ID-table and IDE-class probe alone, and drops onto this file without
-edits. That is a stable backport.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message and from
-  the upstream patch at `29b860262966`; syzbot Reported-by, Closes,
-  Reviewed-by Damien Le Moal, Link to the lore message-id.
-- [Phase 2] Diff is +16 in `ata_generic_init_one()`: forward declaration
-  plus `pci_match_id()` / IDE-class `-ENODEV` guard. Local file has no
-  such guard.
-- [Phase 2] `pci_match_id()` walks only the static table
-  (`drivers/pci/pci-driver.c`); `pci_match_device()` returns
-  `pci_device_id_any` when `driver_override` matches and the table does
-  not.
-- [Phase 2] ID table in this tree ends with the Intel IDE-R entry and
-  `PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_IDE << 8, ...)`, then `{ 0, }`.
-  `PCI_CLASS_STORAGE_IDE` is `0x0101`, `PCI_CLASS_STORAGE_SCSI` is
-  `0x0100`. `pci_dev.class` is the 24-bit class.
-- [Phase 3] `git blame` on `ata_generic_init_one()`: probe from 2006,
-  class-match check from 2010, `id->driver_data` store from
-  `4f3075f629077` (2026-07-28), present in this tree.
-- [Phase 3] `git log --oneline -30 -- drivers/ata/ata_generic.c` shows
-  no later fix. Upstream log of that file lists `29b860262966` as the
-  tip, still the same check in master's `ata_generic.c`.
-- [Phase 3] `git merge-base --is-ancestor 29b860262966 HEAD` exit 1.
-  `git hash-object` of the local file is `18ea740ca5829…`, the committed
-  diff's index.
-- [Phase 3] `b4` lookup of `…-1-cassel@kernel.org` returned 404. Applied
-  mail says `[1/1]`.
-- [Phase 4] `b4 mbox` retrieved 7 messages. Damien Reviewed-by; Niklas
-  applied it to libata for-7.4 on 2026-08-31. No NAK.
-- [Phase 4] syzkaller dashboard: "Internal error in ata_sff_freeze", C
-  repro, `prio:high`, fix commit `29b860262966`.
-- [Phase 5] `ata_sff_freeze()` calls `ata_sff_set_devctl()` which
-  `iowrite8`s `ctl_addr`. `ata_pci_sff_init_host()` sets `ctl_addr` from
-  BAR1 `| ATA_PCI_CTL_OFS` (`2`) when both BARs are non-empty.
-  `local_pci_probe()` calls `pci_drv->probe()`. `bind` is mode `0200`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy probe is in this tree;
-  patch preimage matches.
-- [Phase 7] `MAINTAINERS` lists Damien Le Moal and Niklas Cassel for
-  `drivers/ata/`. `CONFIG_ATA_GENERIC` help text says "If unsure, say
-  N".
-- [Phase 8] Failure mode taken from the commit's oops trace and matched
-  to the local call chain. Trigger is root sysfs, not an unprivileged
-  syscall.
-- UNVERIFIED: Full syzbot C source and a stable@ mailing-list thread
-  were not retrieved. Neither changes the code-level conclusion.
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the full Git message and trailers for
+  `35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055`.
+- **Phase 2.** Checked `git show --numstat --patch`, `git diff --check`,
+  the local Kconfig choice evaluator, both allocator branches, and the
+  public header. The counts, selection logic, and stub behavior match
+  the analysis.
+- **Phase 3.** Ran line-limited blame on both changed files and the
+  QCOMTEE selector. Checked the introduction commits against release
+  tags and `HEAD` with `git merge-base --is-ancestor`. Reviewed path-
+  limited file, author, and related-commit histories and the relevant
+  `MAINTAINERS` entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
+  messages in each of the v1 and v2 threads and all six in v3. The
+  revision search had intermittent HTTP 503 responses. Direct web access
+  to lore also failed, but the retrieved mailboxes and OP-TEE archive
+  supplied the original discussion. The separate stable-list search
+  remained inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace SCM probe, pool allocation and cleanup, TEE
+  ioctl dispatch, QTEE message allocation, bridge registration, and the
+  firmware call. Searched tracked sources and defconfigs for both mode
+  symbols.
+- **Phase 6.** Verified the release using `git describe HEAD` and the
+  Makefile. Compared the target blobs, checked and applied the exact
+  patch in isolation, and ran all twelve `olddefconfig` evaluations.
+  Built the arm64 allocator and QCOMTEE objects before and after the
+  fix, plus the patched generic allocator.
+- **Phase 7.** Read the subsystem documentation, maintainer entries, and
+  20 most recent local commits under Qualcomm firmware and QCOMTEE.
+- **Phase 8.** `llvm-objdump` showed the original
+  `qcomtee_shm_register()` returning zero immediately and the patched
+  callback calling `qcom_tzmem_shm_bridge_create()`. `llvm-nm` confirmed
+  the patched allocator exports the corresponding helpers. Checked the
+  SM7125 commit, local device trees and exclusion list, and verified
+  that its quirk applies alongside the candidate.
+- **Phase 9.** Compared the findings with the checkout’s stable rules
+  and verified upstream ancestry. Testing covered configuration and
+  targeted compilation. No physical Qualcomm hardware test or full-
+  kernel boot was performed. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
 **YES**
 
- drivers/ata/ata_generic.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/firmware/qcom/Kconfig      | 26 +++++---------------------
+ drivers/firmware/qcom/qcom_tzmem.c |  4 ++--
+ 2 files changed, 7 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/ata/ata_generic.c b/drivers/ata/ata_generic.c
-index 18ea740ca5829..2858aed4a648c 100644
---- a/drivers/ata/ata_generic.c
-+++ b/drivers/ata/ata_generic.c
-@@ -150,6 +150,9 @@ static int is_intel_ider(struct pci_dev *dev)
- 	return 1;
+diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
+index c7f8413ab996c..95b968d88dc39 100644
+--- a/drivers/firmware/qcom/Kconfig
++++ b/drivers/firmware/qcom/Kconfig
+@@ -34,33 +34,17 @@ config QCOM_TZMEM
+ 	tristate
+ 	select GENERIC_ALLOCATOR
+ 
+-choice
+-	prompt "TrustZone interface memory allocator mode"
+-	depends on QCOM_TZMEM
+-	default QCOM_TZMEM_MODE_GENERIC
+-	help
+-	  Selects the mode of the memory allocator providing memory buffers of
+-	  suitable format for sharing with the TrustZone. If in doubt, select
+-	  'Generic'.
+-
+-config QCOM_TZMEM_MODE_GENERIC
+-	bool "Generic"
+-	help
+-	  Use the generic allocator mode. The memory is page-aligned, non-cachable
+-	  and physically contiguous.
+-
+ config QCOM_TZMEM_MODE_SHMBRIDGE
+-	bool "SHM Bridge"
++	bool "TrustZone interface memory allocator: SHM Bridge"
++	depends on QCOM_TZMEM
+ 	help
+-	  Use Qualcomm Shared Memory Bridge. The memory has the same alignment as
+-	  in the 'Generic' allocator but is also explicitly marked as an SHM Bridge
+-	  buffer.
++	  Use Qualcomm Shared Memory Bridge as memory allocator. The memory has the
++	  same alignment as in the 'Generic' allocator, which is used when this option
++	  is disabled, but is also explicitly marked as an SHM Bridge buffer.
+ 
+ 	  With this selected, all buffers passed to the TrustZone must be allocated
+ 	  using the TZMem allocator or else the TrustZone will refuse to use them.
+ 
+-endchoice
+-
+ config QCOM_QSEECOM
+ 	bool "Qualcomm QSEECOM interface driver"
+ 	depends on QCOM_SCM=y
+diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
+index 9fca7d3029433..4ba798fe01af1 100644
+--- a/drivers/firmware/qcom/qcom_tzmem.c
++++ b/drivers/firmware/qcom/qcom_tzmem.c
+@@ -50,7 +50,7 @@ static struct device *qcom_tzmem_dev;
+ static RADIX_TREE(qcom_tzmem_chunks, GFP_ATOMIC);
+ static DEFINE_SPINLOCK(qcom_tzmem_chunks_lock);
+ 
+-#if IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_GENERIC)
++#ifndef CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE
+ 
+ static int qcom_tzmem_init(void)
+ {
+@@ -67,7 +67,7 @@ static void qcom_tzmem_cleanup_area(struct qcom_tzmem_area *area)
+ 
  }
  
-+/* Forward declaration for the pci_match_id() call in ata_generic_init_one() */
-+static const struct pci_device_id ata_generic[];
-+
- /**
-  *	ata_generic_init_one		-	attach generic IDE
-  *	@dev: PCI device found
-@@ -172,6 +175,19 @@ static int ata_generic_init_one(struct pci_dev *dev, const struct pci_device_id
- 	};
- 	const struct ata_port_info *ppi[] = { &info, NULL };
+-#elif IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE)
++#else
  
-+	/*
-+	 * A device matched through driver_override or through an ID added
-+	 * with new_id does not come from our ID table, so pci_match_device()
-+	 * hands us a synthetic ID with no driver_data and none of the checks
-+	 * below apply. Probing maps BAR0 and BAR1 as the ATA command and
-+	 * control blocks and writes to the device control register, so only
-+	 * continue for devices which report the IDE class or which we list
-+	 * ourselves.
-+	 */
-+	if (!pci_match_id(ata_generic, dev) &&
-+	    (dev->class >> 8) != PCI_CLASS_STORAGE_IDE)
-+		return -ENODEV;
-+
- 	/* Don't use the generic entry unless instructed to do so */
- 	if ((id->driver_data & ATA_GEN_CLASS_MATCH) && all_generic_ide == 0)
- 		return -ENODEV;
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <linux/of.h>
 -- 
 2.53.0
 
