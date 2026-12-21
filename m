@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874893;
-	b=B9tFw0zrs9IzQgqvYLrTuCSbLJUgK2LuWY6xWtC05OMT/hpKVnOp1prOJK/9dYzPzlcU
-	 JX5d4VQ5hypvfSTOH0+qZ7dMmBcPw5jVeaQjcMd/4C/AvdJwoU3GfKRobHMueHsehWnRx
-	 aJkGpxGdA0yZbKVajNd+k0WHsGjVLl/tN0dvdA012/qknEAM73fGJmA5SdwmKBy98/adW
-	 vZJDSnNEs26iZbtd/ucDBEZJLZ97Ht2PsWc40s8POACMQqtC6klDHbdT+it1rJaWcxO+1
-	 FdDeDQVV0op6I8Z6kfa5ywcUJxhrj2a1rhobqVQ/OMyKwU8OV3MbSZOY4EI/k+QlBxw==
+	t=1797874898;
+	b=q/WxYrPfeQtxdF8XkVs0nHknatxBRJeePGqsqCUz8X25gvcGKxGQH+uMMArKkVEvTHsG
+	 JUB/9QM+tAiiFLeEdE4KdOEfElSiBmkAhqA1/nyH9HFeYwEjC5oqIIHiVfcMSvHxiED5x
+	 aEt5DfEiCgyeXlJHLrdnUOyI3Xv6Y1BmimlZIIZjaKRSXpJmoxGERv1c/wlUhQLHm5dPV
+	 ACSs7MizTibBhwUElJw0Ay6bwMT1IZuuIfiJzhQxyn7kfgmlOAWwqiY2Tb2cLN20LVeU1
+	 vfohNXXba7TZvBwNUbj2yxBrSoNJXRxJa3pohZsMlqgZn1/p6LDx798XzNwFoJNM2fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874898;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
-	b=bhc/jzdEGnZ+1TMbFDgy9N6PWSlnD+j6gZUitWtClUML69scMXg3D0uoQK2q9K1lJk9w
-	 544nymrgxHN+y/ZED31CwcVhzRkusVbR/sRYjPe9hHA4nCQmQM9nqsJZMuB9HpnAonej8
-	 8qGiwIkLNBB8BbGGXZpvwl9T9MRjxoXNjjj0nKjiUN19GHa2sm21xK25MDABAmJAG8fXu
-	 TfpsfPnJMFIf0g7Gw4bOKfwt7JJO+qMHydh6dYIriYXO2VDgvAOdZ0lE6NTTOVP4bEE31
-	 sdW1/1pwUsTSzooSguuJUInOLMohG9/y0Fhvke1hv0g/yKvJVaw4VjR15jSEQ0MWB+w==
+	bh=hvlUGKZJ3xopD73e66fACQcG4G/Rbp5ixi/6P9AgBO0=;
+	b=3dbfG3ash53jFniFz0K8nriA3IjG5vh1W/a/7JiFMSz8w3GGEVn6f1IeAN4+IZHadwh3
+	 HfLquB4C9vQ6mPZ/1x/Kuk0ZoukmN5ikyVLm5mFJSS+ZdSQihOUdt0N9ONIn4eQUTwPOg
+	 270tCecnMLXskOD614ZMPhiOWIhpMnVaMaOsg4XMOMvsp6Bja6ep7A5l+DP6IjrnUaOGv
+	 f8TRpHqt1LZX6RokZiVReXnIB5qKMPtPXxwOgJJhcWaORhIyHzze/p+piTYl+rM8yTSqh
+	 L8bzG+encSTWkJKn1yAzMbnLGVy43xYLCBaN/y5pNdueYNSNSLIZQa2+mYmU9bJZN7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTZxap9C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBDB60C07BB;
-	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8E960C0479;
+	Mon, 21 Dec 2026 17:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CAE1F008B4;
-	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTZxap9C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25211F000DD;
+	Mon, 21 Dec 2026 17:41:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874893;
-	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
+	s=k20260515; t=1797874898;
+	bh=hvlUGKZJ3xopD73e66fACQcG4G/Rbp5ixi/6P9AgBO0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nFhDJ28QTxhlnQWJwpDCLmpj+hFhDkN5piRmNnLAT6oGM0/EH4ZI26S2hQZkgm6ur
-	 9oHSuX79W/Mv2qraGXNl13mrlEIZa1F+snjiDiEUxJrxy2m8x9eAPuWOYSZ6amuZUv
-	 3XQ1YQrApFV9twpbDw6IX6fj9bt9dnapcTdIq0X2nTjUFEQKAkCMwDVvT1o7r7oKul
-	 GvfW9JMaVYZ16AuCrjYJXsaiJsNnYB4qMWLZ0kmtTCGNtG0W54+eIGDQxnLc+FCtXl
-	 bf0GsoXdBpeBeVMj6anGqumCI0BrIeFOBxqbQH9uJG4+jmjL7yO5jhSplbIKbdRTNb
-	 V2FOv6TcPCL2g==
+	b=oTZxap9Cr2oIUbx2QT05LsqO2Z4UCW5x+4nK9L2eg7mtZlxV4KhymbYR6KiClzV/F
+	 grGS/k/Dio3hGx2Jf8rFC1eDYWANb4MJeyA9MuBESJD9hfGXl9183WWEd8rma8BKss
+	 vTjCKcCZw5s/PJvTqjQB+QAfFhfX+6M1Etx0nyLKxzqBefyrNNJyZD7QAshiLHmVbd
+	 YEn0oNDp5928iUGAuGXBF09lkeU+/GQvqeXMFmiqVbIrtG8jldmp/nnH/m2ecxu5ob
+	 5MSi65ybLCnXbJ+ZZUO2Ciwje+GZTtCge7DJU6QC/vLTMUJejUsKjxNq+s1npa0VGe
+	 bbG+EvuJxhj8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Waiman Long <longman@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Philipp Stanner <phasta@kernel.org>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	corbet@lwn.net,
-	cgroups@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	andrey.grodzovsky@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs: cgroup-v2: Describe boot-isolated CPUs in cpuset.cpus.isolated
-Date: Mon, 21 Dec 2026 12:03:57 -0500
-Message-ID: <20261221171316.1184659-922-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/sched: Lock drm_sched_entity_is_idle()
+Date: Mon, 21 Dec 2026 12:04:00 -0500
+Message-ID: <20261221171316.1184659-925-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,311 +72,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Guopeng Zhang <zhangguopeng@kylinos.cn>
+From: Philipp Stanner <phasta@kernel.org>
 
-[ Upstream commit 7abedcd2ab797d9e4ae739402250c2d8a88a95e7 ]
+[ Upstream commit 0e118b936dc5904cf0d9859882a40c96057b083d ]
 
-cpuset.cpus.isolated is documented as empty when no isolated partition
-exists. This is not true when CPUs are isolated at boot with
-isolcpus=domain. cpuset_init() adds those CPUs to the isolated mask,
-and isolcpus=<cpu-list> uses domain isolation by default. They remain
-listed after a partition using them is released.
+drm_sched_entity_is_idle() contains a badly documented memory barrier
+and an invalid lockless access to entity->stopped. Moreover, it also
+accesses entity->list which is at all other places protected by
+entity->lock.
 
-Document the boot-isolated CPUs as well.
+This function is in no way performance critical, so it is safer, more
+readable and more maintainable to take the spinlock.
 
-Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Signed-off-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Reviewed-by: Waiman Long <longman@redhat.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Add locking to drm_sched_entity_is_idle().
+
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Link: https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7abedcd2ab797` to the checked-out **v7.3.6** tree. Its guide
-says `cpuset.cpus.isolated` will be empty when no isolated partition
-exists. On this kernel, a CPU isolated at boot with `isolcpus=domain,15`
-can appear in that file before any partition is created and remain there
-after a partition releases it. Both behaviors are implemented in this
-checkout. The patch corrects one paragraph and applies unchanged. [Local
-guide](/home/sasha/linux-cve/Documentation/admin-
-guide/cgroup-v2.rst:2656) · [Boot initialization](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:4055) · [Release guard](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:1299)
+The idle check in this tree still samples the entity without
+`entity->lock`. That race sits on the GPU-scheduler teardown path, and
+the fix is small enough to take.
 
-### Phase 1 — Commit message
+This tree is v7.3.6 (`VERSION`/`PATCHLEVEL`/`SUBLEVEL` in the Makefile,
+tag `v7.3.6`). The buggy `drm_sched_entity_is_idle()` is present and the
+lock fix is not.
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `docs: cgroup-v2`. The verb is **Describe**. The intent
-is to explain why the root cpuset file can list boot-isolated CPUs. |
-| 1.2 Tags | `Suggested-by: Ridong Chen <ridong.chen@linux.dev>` ·
-`Reviewed-by: Ridong Chen <ridong.chen@linux.dev>` · `Signed-off-by:
-Guopeng Zhang <zhangguopeng@kylinos.cn>` · `Reviewed-by: Waiman Long
-<longman@redhat.com>` · `Signed-off-by: Tejun Heo <tj@kernel.org>`. No
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable Cc
-trailer appears. |
-| 1.3 Body | The author identifies `cpuset_init()` as the source of the
-boot-time entries, explains that `isolcpus=<cpu-list>` defaults to
-domain isolation, and describes the observable result after partition
-release. The message gives no affected version, crash trace, or user
-count. |
-| 1.4 Hidden fix | This is an explicit documentation correction. It
-fixes a verifiably false prediction about what a user will read. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+**Record:** [drm/sched] [Lock] [take `entity->lock` inside
+`drm_sched_entity_is_idle()`]
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | `Documentation/admin-guide/cgroup-v2.rst`, **+3/−2**,
-one hunk under *Cpuset Interface Files*. No function changes. |
-| 2.2 Before and after | The old paragraph promises an empty file in the
-absence of isolated partitions. The replacement includes CPUs isolated
-by the boot-time `domain` flag and explains their persistence after
-release. |
-| 2.3 Mechanism | The guide accounts for only one of the two sources of
-CPUs in the mask. The kernel read handler prints the mask directly. |
-| 2.4 Quality | The change is confined to the inaccurate sentences. The
-`domain` qualification matters because `isolcpus` also accepts `nohz`
-and `managed_irq`, which individually select different flags. Both the
-original and revised RST entries parsed successfully. [Boot-option
-parser](/home/sasha/linux-cve/kernel/sched/isolation.c:328) |
+Tags present:
+- Reviewed-by: Tvrtko Ursulin \<tvrtko.ursulin@igalia.com\>
+- Signed-off-by: Philipp Stanner \<phasta@kernel.org\>
+- Link:
+  https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org
 
-### Phase 3 — Git history
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
+absence is expected for a candidate and is not treated as a negative
+signal.
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame and introduction | `877c737db935` introduced the public file
-and the original wording in the v6.8 development cycle. The wording
-became stale in the v6.12 cycle when `c188f33c864e` added boot-isolated
-CPUs to the reported mask. `0f4dfdc17b3c` later converted that
-initialization to `HK_TYPE_DOMAIN_BOOT`. |
-| 3.2 `Fixes` target | The candidate has no `Fixes` trailer. Blame and
-the historical diffs independently identify when the documentation
-diverged from the implementation. |
-| 3.3 Related changes | `6c37d7e074a4` fixed partition release clearing
-a boot-isolated CPU. It entered mainline between v7.3-rc1 and v7.3-rc2.
-This is the prerequisite for the proposed paragraph’s last sentence. |
-| 3.4 Author | Guopeng Zhang also authored `6c37d7e074a4`, its
-regression test `87d347a8c854`, and other cpuset fixes. `MAINTAINERS`
-lists Waiman Long as cpuset maintainer and Ridong Chen as reviewer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6674) |
-| 3.5 Dependencies | Ancestry checks place the interface, boot
-accounting, mask conversion, and release fix in local `HEAD`. The
-documentation patch therefore stands alone here. |
+The body says the helper has a badly documented `rmb()`, an invalid
+lockless read of `entity->stopped`, and a read of `entity->list` that
+every other site takes `entity->lock` for. It argues the helper is not
+performance-critical, so the spinlock is safer. No stack trace,
+reproducer, or version range is given.
 
-### Phase 4 — Mailing list research
+**Record:** Hidden bug fix: yes. The wording is “safer / more readable,”
+but the mechanism is a data race on fields that are otherwise lock-
+protected. The July draft of the same diff also said the lock would
+enable later cleanup; the applied August patch drops that and stands by
+itself.
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v3 1/2**. It found v1, v2, and v3. Ridong suggested clearer wording in
-v1. The author retained the `domain` qualification in v2, and patch 1
-was unchanged in v3. An automated review questioned persistence on
-release. The author identified the older code behind that objection and
-pointed to `6c37d7e074a4`. I found no outstanding NAK or stable
-nomination in those threads. [v3 patch](https://lore.kernel.org/all/2026
-0922092034.68840-2-guopeng.zhang@linux.dev/) · [Author’s response](https
-://lore.kernel.org/all/ac00f803-bc13-40f7-8493-1d7b24010c75@linux.dev/)
-|
-| 4.2 Review | `b4 dig -w` confirmed that the cpuset and cgroup
-maintainers and the `cgroups`, `linux-doc`, and `linux-kernel` lists
-received the patch. Ridong reviewed the wording, Waiman reviewed the
-series, and Tejun signed the commit. [Ridong’s review](https://lore.kern
-el.org/all/ae7daed1-8fc6-408f-8201-756efc8c5c7d@linux.dev/) · [Waiman’s
-review](https://lore.kernel.org/all/9fadb6a1-df92-4c8f-96f3-
-f5fdf43e68d4@redhat.com/) |
-| 4.3 Bug report | No separate reporter or linked incident appears in
-the documentation commit. The earlier runtime submission gives a
-concrete CPU 15 example and describes the old release behavior. The
-number of affected users is unknown. [Runtime fix discussion](https://lo
-re.kernel.org/all/20260824020140.21130-3-guopeng.zhang@linux.dev/) |
-| 4.4 Series | Patch 2 documents `cpuset.cpus.effective` for partition
-roots. It changes a different entry and supplies no prerequisite for
-patch 1. [Series cover letter](https://lore.kernel.org/all/2026092209203
-4.68840-1-guopeng.zhang@linux.dev/) |
-| 4.5 Stable history | The stable archive search found discussion of the
-underlying runtime fix. I found no stable-specific request or objection
-for this documentation change in the returned results. [Runtime fix on
-the stable list](https://lore.kernel.org/stable/20260917151351.560072032
-@linuxfoundation.org/) |
+## Phase 2: Diff
 
-### Phase 5 — Code semantics
+**Record:** One file, `drivers/gpu/drm/scheduler/sched_entity.c`. One
+function, `drm_sched_entity_is_idle()`. About +7/−3. Single-function
+change.
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Functions | The patch modifies no functions. The relevant
-implementation is `housekeeping_isolcpus_setup()`, `cpuset_init()`,
-`isolated_cpu_update()`, and `cpuset_common_seq_show()`. |
-| 5.2 Callers | Boot initialization calls `cpuset_init()`. A write of
-`member` reaches `update_prstate()` through `cpuset_partition_write()`.
-Removing a valid partition also reaches `update_prstate(...,
-PRS_MEMBER)` through `cpuset_css_killed()`. [Boot
-call](/home/sasha/linux-cve/init/main.c:1179) · [Partition
-write](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3679) ·
-[Removal](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3868) |
-| 5.3 Callees and mask operations | `cpuset_init()` seeds
-`isolated_cpus` with possible CPUs outside the boot-domain housekeeping
-mask. On release, `isolated_cpus_update()` calls `isolated_cpu_update()`
-for each affected CPU. The latter returns before clearing a CPU outside
-that housekeeping mask. [Initialization](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:4055) · [Per-CPU update](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:1287) |
-| 5.4 User reachability | The root-only `cpus.isolated` entry selects
-`FILE_ISOLATED_CPULIST`. Its read handler prints `isolated_cpus` without
-filtering by current partitions. Reading the root file is sufficient to
-observe the discrepancy. [File registration](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:3775) · [Read handler](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:3637) |
-| 5.5 Corroboration | The boot-parameter guide identifies `domain` as
-the default. The in-tree `test_boot_isolated()` puts a boot-isolated CPU
-in an isolated partition, switches it back to `member`, and checks the
-reported mask against the boot baseline. [Parameter
-guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.txt:2785) · [Regression test](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/test_cpuset_prs.sh:1224) |
+Before: `rmb()`, then return true if `list_empty(&entity->list)` or
+`spsc_queue_count() == 0` or `entity->stopped`. After: the same
+predicate under `spin_lock(&entity->lock)`, with the result stored so
+the lock is dropped on every return.
 
-### Phase 6 — Local applicability
+**Record:** Category is a synchronization / data-race fix.
+`entity->stopped` is a plain `bool` written under `entity->lock` in
+`drm_sched_entity_kill()` and read here with no `READ_ONCE`.
+`entity->list` is inserted and deleted only from
+`drm_sched_rq_add_entity()` / `drm_sched_rq_remove_entity()`, both of
+which `lockdep_assert_held(&entity->lock)` and also hold `rq->lock`.
+`list_empty()` only compares `next` to the head, so it does not crash by
+itself, but the lone `rmb()` is not paired with the writer’s
+`spin_unlock()`. Because the three checks are OR-ed, a transient
+`list_empty()` makes the helper return idle even when
+`spsc_queue_push()` has already bumped the job count and has not yet
+linked the entity. That window is inside `drm_sched_entity_push_job()`,
+which in this tree holds `entity->lock` across the push and the run-
+queue add.
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The old empty-file promise is present at line 2660
-alongside both runtime behaviors described by the patch. [Local
-paragraph](/home/sasha/linux-cve/Documentation/admin-
-guide/cgroup-v2.rst:2660) |
-| 6.2 Application | The exact upstream diff passed `git apply --check
---whitespace=error`. No context adjustment or companion patch is
-required. |
-| 6.3 Equivalent fix | Local file history and the current text confirm
-that the guide still needs the correction. The related runtime fixes
-already supply the documented behavior. |
+The fix is obviously correct for that snapshot: the lock is the one the
+writers already take, and it is released before return.
+`spsc_queue_count()` stays an atomic read. No new API, no unrelated
+edits. Regression risk is a deadlock if a caller already held
+`entity->lock`, or if the wait-queue lock were held across this
+spinlock. Neither is true here (Phase 5).
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, cgroup v2 cpuset administration. The
-affected interface is specific to users inspecting CPU isolation. |
-| 7.2 Activity | The last 20 local `kernel/cgroup` commits include
-several changes to partition invalidation and isolated-CPU accounting,
-including `439b2fa8a24b` and `7784be974273`. The read and release paths
-above were checked against local `HEAD`. |
+**Record:** `git blame` attributes the helper and the `rmb()` to
+Christian König, 2018-08-06 (`620e762f9a984f`) and the “cleanup entity
+coding style” commit `7b10574eac0b44` (2018-08-27). The `stopped` / job-
+count terms were added by Andrey Grodzovsky in `c61cdbdbffc169`
+(2021-05-19), “drm/scheduler: Fix hang when sched_entity released,” so a
+scheduler that had already stopped would not leave
+`drm_sched_entity_flush()` waiting forever. Both commits are ancestors
+of HEAD. There is no Fixes: tag on this patch. `git log
+--grep='entity_is_idle' -- drivers/gpu/drm/scheduler/` shows only that
+2021 hang fix; the lock change is not in this history.
 
-### Phase 8 — Impact and risk
+Recent history of the same file in this tree includes the fair-policy
+run-queue work and Philipp Stanner’s `d25e3a610bae0` (“drm/sched: Fix
+race in drm_sched_entity_select_rq()”), which is the same class of bug
+(entity fields read without `entity->lock`, called a data race and
+potential UB) and was marked Cc: stable. In this tree,
+`drm_sched_entity_push_job()` and `drm_sched_entity_pop_job()` already
+take `entity->lock` around the queue and run-queue updates, so the new
+lock in the idle helper pairs with those writers. The patch does not
+depend on another commit in its series. The August mail is a standalone
+`[PATCH]`, not `[PATCH n/m]`.
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Readers of the cgroup v2 root cpuset interface on SMP
-systems with `CONFIG_CPUSETS` and boot-time domain isolation.
-[Configuration](/home/sasha/linux-cve/init/Kconfig:1314) |
-| 8.2 Trigger | Boot with a valid domain-isolated CPU, including through
-the default `isolcpus=<cpu-list>` form, and inspect the root file before
-creating a partition or after releasing it. The result is deterministic.
-An unprivileged reader with access to the mounted file can observe it.
-[File permissions](/home/sasha/linux-cve/kernel/cgroup/cgroup.c:1597) |
-| 8.3 Severity | **LOW.** The guide gives an administrator the wrong
-expectation about a visible CPU list. The candidate changes no runtime
-behavior. |
-| 8.4 Trade-off | The benefit is an accurate interpretation of a
-nonempty mask after teardown. Regression risk is very low: the complete
-diff is five changed lines of prose, and the replacement agrees with the
-local implementation. |
+Philipp Stanner is a drm/sched maintainer in this tree (the `select_rq`
+race, the `drm_sched_fini()` lifetime cleanup, making
+`drm_sched_entity_kill()` public).
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the direct contradiction
-in the local guide, the presence of both runtime prerequisites,
-subsystem review, regression-test coverage, and clean application. The
-limiting factor is severity. I did not boot this checkout to rerun the
-cpuset selftest, and the number of users who encountered the misleading
-wording is unverified.
+**Record:** `b4 dig` matched
+https://patch.msgid.link/20260813094539.2407911-2-phasta@kernel.org (13
+Aug 2026). An earlier form was `[PATCH 4/5] drm/sched: Lock
+drm_sched_entity_is_idle()` in
+https://patch.msgid.link/20260701085920.3253248-6-phasta@kernel.org,
+part of “Introduce the miracle of locking to entity” (1 Jul 2026). The
+cover letter’s goal was to replace barriers, RCU, and `entity_idle` with
+the entity spinlock. Tvrtko Ursulin replied to 4/5 on 1 Jul 2026: “I
+think this is fine and indeed not performance critical,” and gave
+Reviewed-by. The rest of that series (protect `last_scheduled`, lock the
+spsc queue in `pop_job`, break a lock cycle, delete `entity_idle`) was
+not what got applied. On 13 Aug the idle-helper change was resent alone.
+Tvrtko noted he had already given R-b. Stanner replied on 18 Aug 2026:
+“Applied to misc-next with your r-b.” No NAK, no stable nomination, no
+bugzilla or syzbot link.
 
-**9.2 Record:** The six requested stable criteria evaluate as follows.
-The local rules exclude trivial edits without user benefit. This change
-corrects the meaning of a user-visible value. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+Recipients on the applied submission: Matthew Brost, Danilo Krummrich,
+Christian König, Maarten Lankhorst, Maxime Ripard, Thomas Zimmermann,
+David Airlie, Simona Vetter, dri-devel, linux-kernel.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both claims match the local
-source. The revised RST parsed successfully, and the tree contains a
-regression test for release persistence. |
-| Fixes a real user-facing bug | PASS | The old guide predicts an empty
-file in a configuration where the read handler returns boot-isolated
-CPUs. |
-| Important runtime issue | FAIL | Low-severity documentation defect. No
-crash, corruption, deadlock, or security failure is claimed. |
-| Small and contained | PASS | One paragraph, +3/−2. |
-| No new feature or API | PASS | The file, its permissions, and its
-behavior already exist. |
-| Applies to this tree | PASS | Exact patch passed the local apply
-check. |
+The patch’s `base-commit` `c9a2c8ddcd65` is in the object store (13 Aug
+2026) but `git merge-base --is-ancestor` says it is not an ancestor of
+this HEAD. The idle helper at that commit is byte-for-byte the helper in
+v7.3.6.
 
-**9.3 Record:** The requested documentation-fix exception applies. The
-incorrect statement concerns observable behavior.
+## Phase 5: Call paths
 
-**9.4 Record:** Backport the paragraph unchanged to this checkout.
+**Record:** Only `drm_sched_entity_is_idle()` is modified. It is static.
+The only callers are the `wait_event_timeout` and `wait_event_killable`
+conditions in `drm_sched_entity_flush()` (`sched_entity.c`).
 
-### Verification
+Those waits are reached from:
+- `drm_sched_entity_destroy()` → flush, then `drm_sched_entity_fini()` →
+  `drm_sched_entity_kill()`
+- amdgpu file `flush` (`amdgpu_ctx_mgr_entity_flush`,
+  `amdgpu_vm_wait_idle`)
+- msm `msm_submitqueue_close()`
+- direct `drm_sched_entity_destroy()` in amdgpu, msm, panfrost, panthor,
+  etnaviv, lima, v3d, imagination, and the amdxdna / ethosu / rocket
+  accel drivers
 
-- **Phase 1:** Matched the subject in path-limited history and read the
-  original commit with `git show`. Its author, message, and five
-  trailers match the supplied candidate.
-- **Phase 2:** Inspected the complete patch and `--numstat`. Docutils
-  parsed both revisions as the same `cpuset.cpus.isolated` definition-
-  list entry with the intended change in text.
-- **Phase 3:** Blamed the guide, initializer, and release guard.
-  Inspected the introducing commits, recent file history, author
-  history, and `MAINTAINERS`. `git merge-base --is-ancestor` verified
-  the release boundaries and all four relevant implementation/interface
-  commits against `HEAD`.
-- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the three
-  revision threads and searched the stable archive by subject and
-  interface name. Direct web and Atom fetches failed, but the mailing-
-  list messages were retrieved through `b4`, lore mboxes, and `lei`. A
-  temporary-space error saving the separate regression-test thread was
-  recovered by reading it as a stream.
-- **Phase 5:** Used scoped Git and source searches to trace boot
-  parsing, partition writes and removal, mask updates, root-file
-  registration, and reads. Cross-checked the parameter guide and the
-  selftest’s expected boot mask.
-- **Phase 6:** Verified the tag, Makefile version, unchanged local
-  source files, and stale paragraph. The exact upstream patch passed the
-  apply and whitespace checks. Temporary sandbox-space failures on
-  source and history reads were retried successfully.
-- **Phase 7:** Read the cgroup and cpuset maintainer entries and the
-  latest 20 local `kernel/cgroup` commits.
-- **Phase 8:** Checked Kconfig, cgroup file-mode generation, and the
-  isolation parser. Severity and risk are assessments based on the
-  observed interface discrepancy and the prose-only diff.
-- **Phase 9:** Compared the findings with the checkout’s stable rules
-  and the requested documentation exception. No live-boot test result or
-  affected-user count is assumed.
+`prepare_to_wait_event()` drops the wait-queue lock before the condition
+runs, and the new spinlock is dropped before `schedule()`.
+`drm_sched_run_job_work()` calls `wake_up(&sched->job_scheduled)` only
+after `drm_sched_entity_pop_job()` has released `entity->lock`. Writers
+take `entity->lock` and then `rq->lock`; the idle helper takes only
+`entity->lock`. Every existing `entity->lock` user in the scheduler uses
+`spin_lock`, not the irqsave variant, and flush is process context
+(`wait_event` may sleep). The path is reachable from ordinary fd close
+and context teardown.
+
+`spsc_queue_count()` is also used locklessly from
+`drm_sched_entity_is_ready()` and `drm_sched_entity_select_rq()`. This
+patch does not change those.
+
+## Phase 6: This tree
+
+**Record:** v7.3.6 still has the `rmb()` and the unlocked predicate at
+`sched_entity.c:205`. The bug dates from 2018, with the `stopped` term
+from 2021. The file has moved on since the patch’s base (per-priority
+run queues, fair policy, `entity->rq->sched` instead of `container_of`
+on an embedded rq), so a patch generated against `c51101ec70c1` needs a
+line offset. The function body the hunk replaces is identical, and
+`entity->lock` is already a `spinlock_t` initialized in
+`drm_sched_entity_init()`. No other commit in this tree fixes this
+helper.
+
+## Phase 7: Subsystem
+
+**Record:** DRM GPU scheduler, `drivers/gpu/drm/scheduler/`. Criticality
+is IMPORTANT: not core mm/vfs, but it is the job submission and teardown
+path for amdgpu and the other drivers listed above. The subsystem is
+actively changing in this tree (fair scheduling, fini lifetime fixes).
+
+## Phase 8: Impact and risk
+
+**Record:** Affected users are anyone whose driver uses the DRM
+scheduler. The trigger is `drm_sched_entity_flush()` running while
+another thread is in `drm_sched_entity_push_job()` or
+`drm_sched_entity_kill()`. That happens on process exit and on entity
+destroy, including an unprivileged close of a DRM fd. The window is
+short (the push/kill critical section), but a single true return ends
+`wait_event`. The failure mode is a false idle: flush stops waiting, and
+`drm_sched_entity_fini()` then kills whatever is still queued (`-ESRCH`
+fences) instead of letting the queue drain. Missing a concurrent
+`stopped = true` plus list removal has the same shape as the 2021 hang,
+if the scheduler will not wake `job_scheduled` again. Severity is HIGH
+for a teardown race (canceled GPU work, possible hang in
+`wait_event_killable`), not a demonstrated oops.
+
+Benefit is a consistent snapshot of the idle predicate on a real
+teardown path. Risk is low: the critical section is three reads and the
+lock is not held across the sleep. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+For backporting: real lockless read of `entity->stopped` and
+`entity->list`; false idle can finish `drm_sched_entity_flush()` while a
+job is still being queued; used by amdgpu fd close and by
+`drm_sched_entity_destroy()` across several GPU drivers; the same
+maintainer’s similar entity-lock race was accepted as a stable fix; the
+patch is tiny, reviewed by Tvrtko Ursulin, and applied on its own; the
+code it changes is in v7.3.6.
+
+Against: no syzbot or user report; the author also described it as
+readability and as enabling later cleanup; the race window is a few
+instructions; `drm_sched_entity_kill()` still cleans up jobs if flush
+returns early, so this is not a proven panic.
+
+Unresolved: lore’s web UI is behind Anubis, so the thread was read via
+`b4`’s cached mbox rather than a browser fetch. No stable-list
+discussion of this subject turned up in that thread.
+
+Stable-rules checklist:
+1. Obviously correct and tested? PASS. The lock matches the writers;
+   unit tests were mentioned for the July series; Tvrtko reviewed this
+   hunk. No separate Tested-by on the August mail.
+2. Fixes a real bug that affects users? PASS. Unlocked idle state on
+   entity flush/destroy.
+3. Important? PASS. Teardown race that can cancel in-flight scheduler
+   jobs or leave flush waiting; severity HIGH, not a cosmetic cleanup.
+4. Small and contained? PASS. One static function, about ten lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Same function body; line offset only
+   because the rest of the file moved.
+
+Not a device-id, quirk, DT, build, or documentation exception. It
+qualifies as a normal bug fix.
+
+`drm_sched_entity_is_idle()` is what `drm_sched_entity_flush()` polls
+before an entity is destroyed. In v7.3.6 it still does that with an
+`rmb()` and unlocked reads, while `push_job`, `pop_job`, and `kill`
+update those fields under `entity->lock`. Taking that lock makes the
+idle result match a real critical section, which is what the flush wait
+is for. The change does not add an API, does not depend on the
+unfinished July cleanup series, and does not nest with the wait-queue
+lock.
+
+Verification:
+- [Phase 1] Parsed subject `drm/sched: Lock drm_sched_entity_is_idle()`
+  and tags: Reviewed-by Tvrtko Ursulin, SOB Philipp Stanner, Link msgid
+  `20260813094539.2407911-2`. No Fixes, Reported-by, syzbot, or Cc:
+  stable.
+- [Phase 2] Diff is only `drm_sched_entity_is_idle()`: drop `rmb()`,
+  take `entity->lock`, keep the same OR predicate, unlock before return.
+- [Phase 3] `git blame`: `rmb()` from `7b10574eac0b44` (2018), `stopped`
+  from `c61cdbdbffc169` (2021). Both are ancestors. `git merge-base
+  --is-ancestor` used for those; no `--all`.
+- [Phase 3] `git log --oneline --grep='entity_is_idle' --
+  drivers/gpu/drm/scheduler/` found only the 2021 hang fix. The lock
+  commit is not in this history.
+- [Phase 3] `d25e3a610bae0` in this tree is the same author’s entity-
+  lock data-race fix and carries Cc: stable.
+- [Phase 4] `b4 dig` found the 13 Aug 2026 standalone patch and the 1
+  Jul 2026 `[PATCH 4/5]` revision. Tvrtko R-b on 1 Jul; “Applied to
+  misc-next with your r-b” on 18 Aug. No NAK.
+- [Phase 4] `b4 dig -w`: DRM maintainers and dri-devel were on the
+  August mail. No stable nomination in the thread.
+- [Phase 5] Grep: only callers are the two waits in
+  `drm_sched_entity_flush()`. `prepare_to_wait_event()` unlocks the wait
+  queue before the condition. `wake_up(&sched->job_scheduled)` in
+  `sched_main.c` runs after `pop_job` drops `entity->lock`.
+- [Phase 6] `git describe HEAD` / Makefile: v7.3.6. Idle helper at line
+  205 still has the `rmb()`. Patch base `c9a2c8ddcd65` is not an
+  ancestor; its copy of this function matches HEAD.
+- [Phase 6] `git diff` of `sched_entity.c` from that base to HEAD shows
+  run-queue refactor and new `entity->lock` around push/pop, not a
+  change to `drm_sched_entity_is_idle()`.
+- [Phase 8] Failure mode: false idle in flush during push/kill, then
+  entity teardown. Not a traced oops. Unverified as a field crash: no
+  Reported-by.
+- UNVERIFIED: direct browser fetch of lore returned 403 (Anubis). Thread
+  text came from `b4 dig -m`.
 
 **YES**
 
- Documentation/admin-guide/cgroup-v2.rst | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/scheduler/sched_entity.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index f8bc721ec408f..4afca41193adc 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2657,8 +2657,9 @@ Cpuset Interface Files
- 	A read-only and root cgroup only multiple values file.
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index 0206bbad2ce09..80a52f0232508 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -204,14 +204,18 @@ EXPORT_SYMBOL(drm_sched_entity_modify_sched);
  
- 	This file shows the set of all isolated CPUs used in existing
--	isolated partitions. It will be empty if no isolated partition
--	is created.
-+	isolated partitions or isolated at boot time via the "domain"
-+	flag of "isolcpus". The latter remain listed even after any
-+	partition using them is released.
+ static bool drm_sched_entity_is_idle(struct drm_sched_entity *entity)
+ {
+-	rmb(); /* for list_empty to work without lock */
++	bool idle = false;
++
++	spin_lock(&entity->lock);
  
-   cpuset.cpus.partition
- 	A read-write single value file which exists on non-root
+ 	if (list_empty(&entity->list) ||
+ 	    spsc_queue_count(&entity->job_queue) == 0 ||
+ 	    entity->stopped)
+-		return true;
++		idle = true;
+ 
+-	return false;
++	spin_unlock(&entity->lock);
++
++	return idle;
+ }
+ 
+ /**
 -- 
 2.53.0
 
