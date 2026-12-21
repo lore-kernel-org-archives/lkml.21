@@ -1,45 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872503;
-	b=DDGn6mBIXO+ljpUSgTr17p8QHRYzHUD0Ij+wFD/rUm8kS2yihTmRQTgOiSXbPMmcLxTn
-	 jLfs2uLRRofGWa2AvrTzavAmUPlqKrwVOhscWtScoZ1IuPL1JBlB1dnTYH2VNKVu6xGJY
-	 m4JbdVy195IfeqKhdFkBcc+fgzGzaiwigi2PcXt2NXIu9blJEIS7rW7no3igJQwEVrlfQ
-	 pdndzpFKMEeJvyqG+PN5NBMeKRKGc4cOokX2BR/77lGsmr4qH5lmqDGE0u/4Lu0ypeIEd
-	 P8Rp+4jVDAnUmHuooRpsDUHB1QkRZNhX14zSqukUbAlUTg1vwBRKQUaXFDAp9cbRjTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872503;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=NB8XKp3B/NhCt+9KceToJ7TQokXd5LM+ttvb/2pdf3A=;
-	b=troQFDKpvIK/Zs01VzDY/V5npp17JY5Ocssz8mToH+yQcuKxdMwXVqkuoXS1wYdbFp4V
-	 xWcDiVTWPwzxgmf9dwv9dpeJ1csSopgpp/f6WiwwPZ02VNAd0cxjTxEnpfLWEhZv29nJc
-	 HxztWsonTZ9t5lts7j4tkMtQoIXLNkF2RfZbk9Psc86VSIf+VXsiKpHbvS2UbDkULJGlP
-	 C9CZC84k9kUY0ohkGIi82tpay2H/pF5s7M/AbTD64FJd3XsuOpRcbTt/rAMcbXjr2WuMh
-	 FrRFc0eGF6bKMy3sGR2eDq5LRe68fyNLmm5IJiMcNabWxeMO7cGV8lQSsN9jpL++ThQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzWoKXJv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797872523;
+	b=BVc+d2AjgYpFDt+175366efHWAVStTwbYl3oaU9S4Zb1q7u2E9c/2+WkEAod00umZn53
+	 nngW/OgT+qzClXHqrHp2IvMkG2lXz8AGGAmo7FKjINFYB8hvetiAwtzrxkrPQlb/MZoRM
+	 +/uCYG+1fYY9975WPdTwWf24zfCrBhZyYy/jFUHPgzYYvXmWByd6hUMW92hue1n1H6oNp
+	 wTwuYHUK8ykDIhNIyPHlm+kYicYOas7Ca6CRqLHtpf9SOgk2qmBEzZGUHIaq4LFADHnwF
+	 hQh+Ro8eza8OaS4SnVt6WiXtL7svj5L++ZviDnqVVmM20VRneT14/E/7iqknifd89oA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872523;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Vc3ZuBzMVrD8fM41tDK+v/AyR25pFbilcVD2Puh2IPA=;
+	b=Ip6LjvIFA+1Nvv64fNzUGzNuR2xJ7kYH5hqzGjoJO3FJJq15AD79AA/XyjQOx7mQ0e2B
+	 ++URB+uhYhSv5uEySnUVrpzo+WczkxeJwIVD4xLFbXB13Tf/xKioqdjR4y/4IwTowfpVT
+	 dRb4TMl02d1xm2dYinrfHTuZiqjouPHzdvHJbGc9S4W6J9W7bfjCbwlKrvSbIHKf2vsOK
+	 BOYBv9WVhB0aXmQQIjg7V8lLgdKI9RoUUE3fyrWz5rhalC+XRxX/ghpcvO0ffaXw2t7xd
+	 PI+p7YgTT7KvcyWe1rxvfUh4sH+D+NUVnX640FkQVlZoiJkCcLh2VtP97KaP7GXc0Og==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7TpPPPI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C89E606A31A;
-	Mon, 21 Dec 2026 17:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F7B606A31A;
+	Mon, 21 Dec 2026 17:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzWoKXJv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 517801F000D9;
-	Mon, 21 Dec 2026 17:01:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7TpPPPI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797872522;
+	b=Md+xa6Qlp/hUvvfiaIU7FK3bt+k+VNz3IOniwZ+LhxocSClnc3OcsMfP2b5HVeTDgwDE
+	 aRLaQ7PDKwG5ZE911leLE4xaHq8JOy6j4CX8nzZrx0dbPMvsyr6+3mCT/WFHelz3FCWgm
+	 37qEOWlbGboxtWywCPIgDOfiTTWHO3q1XD495CE2VeJEtO4MtDbxmxtgARFVbGli60k0R
+	 O4peGm3wupVKvm85EDkn5D2lxvC8jhIbFUg2yx2lIW6GZMxx/f4u+VE7OoFYSibZavi/L
+	 qK52lXy/d0CYutuP/Q0B+S77TSMoAOqugb6ROMeCECxBWo76n60oQ0ee8z2bD+E7Wvw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797872522;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Vc3ZuBzMVrD8fM41tDK+v/AyR25pFbilcVD2Puh2IPA=;
+	b=xyhqa/ZCz3V2Pd58ruuCuIbV4EYG5LyAcr11o5Prl8DOVb9Z16cWXkmkyLx9bj3y7iK2
+	 bobXhkjQ68OkdbmcevW/biK8va0GQggTQytoRlXBFg0wF/rDBzDetFyJZ0QKd+6LLDzoJ
+	 L74dDKMVaO7bX9DNHo2xB+7f5HLvocdRswYnPQRiqj2AVvkY1KqEaFcN8NA/tUw+tfpd0
+	 Hb/Olxpt5sbbVAPqWhJ50l8id1+oa6tIjbfVte5X1QM8oAiUemLeX7xTJJt4lCS2bgFfH
+	 iALiJrZEYsf2XMm51XL61W6QDIulXswe8WMMIbkdJaNvt4vxAWBW548DR1OQBkJHvzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4DCA31F000D9;
+	Mon, 21 Dec 2026 17:02:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872503;
-	bh=NB8XKp3B/NhCt+9KceToJ7TQokXd5LM+ttvb/2pdf3A=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=bzWoKXJvzR41rDIn9o1iBPVyfnDtQCHYsCNu37BoBwQO6vu5BHclCOarMHLApWWHB
-	 0c5Qtabj3lTUqA5wE4ag+/N7HZ1+Z0tMkkDENWQkaqEx8RRdVMjNiVN6Yxek228LC4
-	 ya0RPzBW39usnEVL4H59P+6XoDHeM1Q61aF7551conl+MJd07zG2A+wdQ7gkKWOVeD
-	 DlHMizsjSoJEfCdP3GKY6utGV6TvJ2HD2M/W/jORCo9pNm51oGFzgRowVeIghN6YwV
-	 It3N0UylyhpBhxOuGpCnmvgzA3LtKs8M2ounIj0RQrRGGPFDXjUQKJzriDDaQ7rQuX
-	 bUZic9KfhF0RQ==
+	s=k20260515; t=1797872522;
+	bh=Vc3ZuBzMVrD8fM41tDK+v/AyR25pFbilcVD2Puh2IPA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f7TpPPPIMakjMwWiD7PR93oER8vWsoEpYpGnJBHVfEZH9FUMY3jFU3vLHbCiAtQbM
+	 MCiahhy8kA5WGa/8jgO5QlrUKxnKLfpQ9ipejN5+jPZOIn1NPMCvk+R6yRcrpGJbMH
+	 dD9TIOvO4os91Is4Spf1ri+QH+X8cbgv9hRaS1AAWnCiLoMfuWWdOUkFh/OatWyotm
+	 ZH/fF5WjZtwlK/qpr5ktmG5dtgGLME7dNTgFqo/6ikhwzD4JAyCjgoaAKfS9TDk6Ex
+	 2++dbzJ3Ea38Ywj77L/VG7YTC5z00SuI75W9bG7kpry2u+2eDXZ2hsoeAL8aIvSI4v
+	 KfxnJsh+SWHGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C25315638A;
+	Mon, 21 Dec 2026 17:02:01 +0000 (UTC)
+From: Efe Can Kara via B4 Relay <devnull+kr.efecan.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 20:01:47 +0300
+Subject: [PATCH] platform/x86: acer-wmi: Add quirk for Nitro AN515-45
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,160 +81,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 18:01:38 +0100
-Message-Id: <DNQKLZW0FEC0.1PDDR4AUKJDUQ@kernel.org>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Cc: "Johan Hovold" <johan@kernel.org>, "Tzung-Bi Shih" <tzungbi@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <linux-gpio@vger.kernel.org>, "Laurent Pinchart"
- <laurent.pinchart@ideasonboard.com>
-To: "Jason Gunthorpe" <jgg@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <ayKqpChUiPuq5_1e@tzungbi-laptop>
- <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
- <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
- <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
- <ayOc2m3w74jJvnFE@hovoldconsulting.com>
- <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
- <ayVBwFveJMcD--Ws@hovoldconsulting.com>
- <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
- <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
- <DNO0J0IX2G5W.186F5CEEXNFS7@kernel.org>
- <20261221145933.GB130723@nvidia.com>
-In-Reply-To: <20261221145933.GB130723@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-an515-45-quirk-v1-1-cdf08f119d03@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf52BJDVCchVxEXVah0KqCUpBv
+ Huh7wDvQpOq0pDoQpVTm34KEjlDmNdcXsK6IBG89b3z3nEuwQXuAu+H1jfHR+zmSaKdlgxD2Ko
+ 89fsPh/G+f5Gs9zBgAAAA
+X-Change-ID: 20261221-an515-45-quirk-9394cbe90bda
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Chun-Yi Lee <jlee@suse.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Efe Can Kara <kr.efecan@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797872521; l=1835;
+ i=kr.efecan@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=FyyCu5Vcc6wKbHRB5/uAn+EDf3Qw+RnDbcGulPMMH0g=;
+ b=8vJEYuy9/iDoMjdTYE2GM64q74OJRlPpVZdHn6256b1E1zN57XjXZnyDtexQO1OYx8+HfiQJ8
+ 271Eu500CeiBb3ugjOOEnHvLysyWXoeQLzl4VV6lurinagRDKSxamTk
+X-Developer-Key: i=kr.efecan@gmail.com; a=ed25519;
+ pk=Wl2762+Joj+qQ6GngOZLSvr+Xe/7I4VIgpqEf3gKJoA=
+X-Endpoint-Received: by B4 Relay for kr.efecan@gmail.com/20261221 with
+ auth_id=1949
+X-Original-From: Efe Can Kara <kr.efecan@gmail.com>
+Reply-To: kr.efecan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon Dec 21, 2026 at 3:59 PM CET, Jason Gunthorpe wrote:
+From: Efe Can Kara <kr.efecan@gmail.com>
 
-> Every series so far I looked at has included abuses of this mechanism.
-> Using it in places where driver bound is already guaranteed, or trying
-> to use it to make a spaghetti mess.
+Add a DMI quirk for the Acer Nitro AN515-45 (Scala_CAS) to enable hwmon
+temperature and fan speed readings as well as PWM fan control.
 
-[...]
+Do not enable platform_profile because GetGamingMiscSetting queries for
+supported profiles (0x0A) and platform profile (0x0B) return status 0x01
+on BIOS V1.13, causing -EIO errors on profile reads. The model also does
+not use the WMI turbo button/LED interface.
 
-> Making the driver bound contexts clear in C, with assertions/etc would
-> be a nicer thing to work on than ignoring the concept and trying to
-> push data-bound revocable, then taking SRCU in places we already know
-> are drvier bound just to follow some idiomatic 'safe' pattern.
+Tested on an Acer Nitro AN515-45 (BIOS V1.13) with CPU/GPU temperature
+and fan RPM readings and auto, custom, and turbo PWM fan control on both
+fans.
 
-Yeah, that should not be done; in all previous replies I made it very clear=
- that
-the intended use is to simplify cdev synchronization in subsystems.
+Signed-off-by: Efe Can Kara <kr.efecan@gmail.com>
+---
+ drivers/platform/x86/acer-wmi.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-In a previous mail [1] I gave this example, in foo_device_unregister() one =
-can
-call
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 59badc0b3..354767980 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -473,6 +473,11 @@ static struct quirk_entry quirk_acer_travelmate_2490 = {
+ 	.mailled = 1,
+ };
+ 
++static struct quirk_entry quirk_acer_nitro_an515_45 = {
++	.hwmon = true,
++	.pwm = true,
++};
++
+ static struct quirk_entry quirk_acer_nitro_an515_58 = {
+ 	.hwmon = true,
+ 	.platform_profile = true,
+@@ -736,6 +741,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_nitro_an515_58,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Nitro AN515-45",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-45"),
++		},
++		.driver_data = &quirk_acer_nitro_an515_45,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Nitro AN515-58",
 
-	revocable_revoke(&fdev->revocable)
+---
+base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
+change-id: 20261221-an515-45-quirk-9394cbe90bda
 
-and all struct foo_device_ops callbacks can be guarded using revocable, for
-instance:
+Best regards,
+-- 
+Efe Can Kara <kr.efecan@gmail.com>
 
-	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long a=
-rg)
-	{
-		struct foo_file *ffile =3D file->private_data;
-		struct foo_device_data *foo;
 
-		revocable_try_access_or_return(&ffile->fdev->revocable, foo);
-		if (!foo->ops->ioctl)
-			return -ENOTTY;
-
-		return foo->ops->ioctl(foo, ffile, cmd, arg);
-	}
-
-What I like about this is that it makes it explicit what we are synchronizi=
-ng
-against from a data point of view:
-
-The contract is that the driver's private data is only guaranteed to be val=
-id
-between foo_register() and foo_unregister().
-
-Now, in C the private data is often stored in the allocation of the class d=
-evice
-itself, so allocation wise it might live (much) longer. But, the contained
-structures and pointers are cleaned up after foo_unregister().
-
-> This is my fear, the mechanism and marketing encourage people to just
-> use this *everywhere* without any thought to what they are even
-> doing.
-
-I also said that if we are concerned about the name calling for abuse for
-individual resources, we can rename it to something that more specifically
-points at synchronizing cdev fops in class device implementations.
-
-> For the basic concept of data-bound revocable, I think you broadly
-> discovered with Rust that in a properly designed environment almost
-> everything is already in a driver-bound context already. The places
-> that aren't point to some other misdesign, like missing cdev locking
-> :(
-
-I fully agree, and I'd even go further and drop the "almost". In Rust all s=
-copes
-(i.e. registrations of work, workqueus, IRQs, bus and class device
-registrations, etc.) provide this guarantee at compile time.
-
-Technically, anything can provide a new lifetime scope that is simply bound=
- to
-the driver-bound lifetime, where the scope synchronizes the entry points in=
-to
-the driver.
-
-The only case where this doesn't work without limitations is where drivers =
-have
-no direct lifetime relationship (like through the auxiliary bus or PCI PF/V=
-F),
-but still share resources. Or IOW, where a driver's own driver-bound lifeti=
-me is
-is completely unrelated to the resource lifetime.
-
-We've recently discussed DMA buffer sharing, which is an example for this. =
-I.e.
-the DMA buffer lifetime is completely unrelated, whereas a mapping an impor=
-ter
-creates from the DMA buffer would be constrained by both, the external life=
-time
-and the the own driver-bound lifetime.
-
-The reason I say "without limitations" is that for instance one could actua=
-lly
-come up with a lifetime scope for importers that can be revoked by the expo=
-rter
-when the exporter unbinds. Now, an importer could restrict the lifetime of =
-its
-own, say class device registration, to the importer lifetime scope. This wo=
-uld
-provide the guarantee that all the class device callbacks will always see v=
-alid
-imported buffers. But it would also be a rather pointless, as effectively i=
-t
-would pretty much mean "importer shuts down when exporter unbinds", so ther=
-e has
-to be some driver visible revocation semantics of some kind.
-
-(And to clarify, it was never about discovering this fact, it was about fin=
-ding
-ways how to express it language-wise such that the API still guarantees tha=
-t
-safe code can't produce undefined behavior. It wasn't trivial to get to whe=
-re we
-are today, we had to come up with rather complicated Rust core primitives t=
-o be
-able to express this, and there are still a few more minor things left to
-polish. For instance, it was just recently confirmed that upstream Rust wil=
-l
-provide a langugage feature that will allow use to prevent leaking registra=
-tion
-types from safe code, which is the reason why registration constructors
-currently have to be unsafe.)
-
-[1] https://lore.kernel.org/driver-core/DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.o=
-rg/
