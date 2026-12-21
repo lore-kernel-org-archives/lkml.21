@@ -1,85 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852158;
-	b=LtpMebQ2w8j1ydAoEtJHVYH+K0UJcap1ptKMSql1r9L6WW+YO/dN+F6W7kiXX8kEcGH6
-	 t+un73UsWhaZxBYya00WmUCpMZ5UhfrcCDyijt0aSuyzuA6pI4y0VfGEMAnA1xkm9O3Xg
-	 2KfhIje4P7QtIr+yQcjLgg33f5mZLxkIVGm7JpZZ0dOSshDonfbzzTBOWuc3bp4UhfyTD
-	 xqyz02FO50NJ4WTLuCsvC6KRDKj1A8OfH1TKrHag3ZrQ270FMYmjEecdpfCoT4acb43mv
-	 sVOjp/U9Q1nbucVWxYpCjutB7jvBsK5mId2b57BBjPr+lCJ2U+rhRlOJxZKzJdzwRnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852158;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-	b=w+39HG7ztA0iT+7xU6bnkdGMxgpxE8LHtNrkKaeQBEMUIH+e26sZCqmYxOXY1c/hhd+m
-	 AVdIyvD92VWK7NVQcesHJIQmT0VQi4XUyjopK1OT4rfKTwpQeMlRM9C5/DupgyZRJpitc
-	 i6yWG8TJyDL4YQArDKC6avFd3wKeCiN/dkgPNUeHd5PoUbUjhyklqg1uhEUJcRxUfRZoY
-	 nLGzwmfS4w1HNe4JqRM5DeG0rrqVuiJor53eyZ6enNzWLfKy6SwMZNEP71F7KwLbdWBQk
-	 bemSNcXT185HnX2Jj6Jico+QJxLo5L8tzWT0QnXfc4vPvxEpw6pUnw8eIfNm3s/A+RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797852212;
+	b=FMZeVecv7d3+oezuD5e1KnEMTIrRTyr7wdyOF/zUDKVtNbj7lV2UMr+dSmdCG8YeiIan
+	 Eb/iAezuBzzqe9lfkcvaTSdl7HsjjinN84iA193ZKaDT0SlLwWq0U8kBp6tByZsWVRwp/
+	 BhforyqhhGc39D4bBRW8B+x5Ak8LD/hXyEig8GzdUx85cJOmgkmw5xG3wlUuscIcgZeyH
+	 RWTUIn1axgdcc6/vTiu9JtDt+cCZgr4S+kCWVyrjChBcafbEoZguf4tVOO94P2zjOORaT
+	 TtsJYWHDC1GtHw4U+uutLNxsKuce9O2Odt6fThwjRzJ6OkDE+jjfH0frtTjnppsWBvQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852212;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+	b=o8OQkU4ebVvSzlpxwWe1baJo4oktaBJ8RpdVwNstl7LjT0Vumap/WnKq86E5gIhFmkvg
+	 iS8Ms14uqqAPB1+fZ5oKCN2g6EjbuRjueacqZ6va6Q6TulO17RyvSZq6l29IZiW66aHOd
+	 eH9p9jzeXwMglGZKWxRKoncQKN91SRi0HQGH6oGYD5IZeVSq+WbhgpcNVEc8esfd6XUpy
+	 ayl3rYDn1ndz6+oDmUaVn8LyvQMHV7Bi7g6aMX/Zd/e3bwaetxrCI6nfkfNdijKLMqmaJ
+	 Ua+5SiyNud8/kDNRj0lpZIl3A12CvDjQOK8L7AXh52czlplaTuLv50vcXGRurmutqlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HysbmJzv;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PTOthHx8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663AC606A334;
-	Mon, 21 Dec 2026 11:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663AC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55297606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55297606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HysbmJzv;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PTOthHx8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797852211;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+	b=HysbmJzvrOB4nKw+oxwv7IkbOlPPDJu2CvaWdmFDbs/K8ptgUjiV7p6LbLbMrlj3JyJskl
+	1mJGXQRTeXtnh6s/vErwQ42pGB3tMiWs9MDFgJGE6xXz5WRATjb5xzO37NZgoskii5Cm4X
+	Rn72ThMGhuAGiIMjJ8KdyBk+0fkm4tE=
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
+ [209.85.221.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-615-hyoyxNXZOLG2iOBWLsCTZw-1; Mon, 21 Dec 2026 11:23:29 +0000
+X-MC-Unique: hyoyxNXZOLG2iOBWLsCTZw-1
+X-Mimecast-MFC-AGG-ID: hyoyxNXZOLG2iOBWLsCTZw_1797852209
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1dabc0cceso1880707e0c.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:23:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797852209; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gl46CSxXy0RWJkZw6pK7xWhrB/7w6cCPzZKpf0JK3LsM7XyFYY/KcdaewCsQLwXMIx
+         dKfaIddYy9mc6ZV3z+JD3tL2NX8aXsrDNUZbTAoap3Jm86YeoFjWeRQ9rMDCt4VsSyz8
+         ByFSktVaFu/7qitzU2zyzikJig9lKwgYPBGUZs9GDKZC12+2Htdxmf+f6WVmKpUcRLMA
+         +NXHA/xKpkBAn3MCT05PuqC6O6zieU2rACYBav8i30eMzJ19eltLC38tckHkkR8w1e7k
+         gJG7/9Me2UhQiEknSipnLwlyI/5tfDUeuu3xwiqSP4YXLuBuioT4fSUIfxHCnbPRJGDd
+         T7MA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+        fh=A1Du3bmnozG22D7zF6Nz1Fcw9joWzDQ3EKnfGm1xuxw=;
+        b=OOmn20/MF6RTAzzxciBMgBMlFYUeODrrheTFikUKWT0qDN/Cz0dckpMZCN1vz+wjIG
+         a5sV57WuVZOMz2xqJ8bdNIoQeMSMavGWg8MmgsYzcfvolNYA4RUJZD7g5IrwZ7oelmJm
+         tlVSx7+mAESvwzFMK4fVkFOEeOMYo2wABgNQV8xrMjFxCD80rKhrCO/SronUlZXu6Jcm
+         tXxEizlTgEVi+gXDJl3+eLWEi21n7/vhxhfjElMBDQF7L1/CFi63Fyxu6OyuXRQDZt20
+         EYI8YZtvl+Ukaeoi903HRitVQh32p+VtJ7uCprmnjugJPKXXj8/+rqaiMjQ0MaQCYXIT
+         5Bsw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797852158; x=1829388158;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-  b=avZ7SrsOu4ZY497SNgKoeyeq77BK7nfQYE8nr8EzUj10HRReYYkhDWa+
-   DnZohhZv8oSuxAyvfuVWOVy/mCoh/pTaZ31P6O1yOAeQLrjMrf43pAgEo
-   Y7tBrkJCFpvXAPwnxG9qRswzvwhyUX9tP0NDvsQTR4wisO4BrD0oxo2JD
-   3ctTABwhFlXLX6VbXB6OuhExFESyOGtD89wLSmpCwLhdTXcHrqiVCjXdi
-   CkvpDxtkvYtbhSZz1n3/x/0Zjlfik+i3e8XNgNPVT1+4Xb1bu2Mbfbe6A
-   HmLNYVHczgh8Ni9tZmNw6Us/lEsqRHigVQeFvjngTc4jYUuiQvjxJGg2o
-   Q==;
-X-CSE-ConnectionGUID: NH55cUAPS0aCmgoDBksz6w==
-X-CSE-MsgGUID: M2iZ2fMHQNaqjbBN4L4qkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6817578"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6817578"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:22:37 -0800
-X-CSE-ConnectionGUID: nvoWnDAuQse0IU9Elnv65w==
-X-CSE-MsgGUID: /mTJgE1eT/CLvbkfKqXxhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20361773"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 03:22:33 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfbTH-000000000Nv-0Sl8;
-	Mon, 21 Dec 2026 11:22:27 +0000
-Date: Mon, 21 Dec 2026 12:21:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <20261221121842.6RpCe6Ib-lkp@intel.com>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+        d=redhat.com; s=google; t=1797852209; x=1798457009; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+        b=PTOthHx873E244keOok4tUPRol2BJyqK09GHLlrckp3sli41QDEwt499aFC84WtddQ
+         yVICiZedAfTDGKyAPdzzhYgtNee/qzDnKASRNPB73OdBJpTn4i/74u4xnG5ByuENdSih
+         a1xGV+vyQFwjrOIUa1VnKgyTCLq4Qz8Z6DQA7E+2xTt9SAAUHG6AquALXU0PSL4d2FUM
+         nOnYpHemDXzwWVXaTcsDY6cCmptVHXpmbaqnXswCISQCONa852q62T9URtpn88lG9Ve5
+         hoo77T9gawZACr0/jLW5fQNUrs3oidOPZ/g/LtrtK/aoDc+u/7fmL/LAwp3PNPJglLbH
+         gwJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797852209; x=1798457009;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+        b=teQhkyWXMU6Hxetu90ibxdwYdR+kFBMAZl7EFA0Yz7AlxGzmwFiS3fkA8TOxNssVRi
+         IdcTO5bBPHEJ7cgKFHMSyFnBWY7AHeTI8JdFMDq13t0pSOU3OKaF9t3WEEvlNGkG16UH
+         8yhMovabFrffJ8xhSP82gJOtQGE7Bbgh/rUo3/pLHSMQFk2vQQMnSqTgkFBftcnFuNpl
+         VTDn88s0kdb9apjwcDgXKAWvJScDFeBvMPv9+a64zC8RWIRxuuLUrJC2CVnni5xHtDDH
+         xEv9+Oyqc9B/ahq58JdOm8q+gH3rBG4iAGlDdwjpukHl1wKZ7j+1YbN95rCW1SaAb+IB
+         Ugtw==
+X-Forwarded-Encrypted: i=1; AL+hErEX/ytnKmkNBL1B4aSUT0fsZMb0V9Hl/Hkft3fYtQrFwoydbMn8Laml3dVY4z50d/WenIjeouStSMuzokE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp0OVBxCsqq7ZCaElGVwo5zDTmBunO+vEwMassOiA7+6SRiIYr
+	Xem2WpAWU7oWdXA/klW0C/grcHg+ci4hGIz+miccahp4jMupw3tbXh4MN8VnjvSxEZE167x6ZRq
+	iQwvkxYKLRA00u6zmwuFniim1Y6KFpu6gcsAW+og1T+b/gtqUG8CcRsZb6lq9/tDyFw5TcRUbZs
+	q/FrJcMGfMh2+ySx1DLjPHNGS37hGjKSOPEiaJPbxV
+X-Gm-Gg: AZFdTZeXVOKvfbq1dkOyQyGcUhCZRhSOyc+8DeY6uQs/4sW+7B9FhDSMaqjy3UP9RV4
+	2TY4Ujs8lgZ/ChUb3XLrexE6k7Ms6R/Q5sYATvTgRpkmrKF/51Tx5W/GvXQdlj549dubC/yt6AH
+	QkGu/U/31i6sFz4PgDPnpf4o+HOaVCducsgv7CJcxgTgnhv45kqJpV+8ujZ9cJOnyN6ug=
+X-Received: by 2002:a05:6122:330e:b0:5f1:a6df:44a6 with SMTP id 71dfb90a1353d-5f1d896c7admr2124281e0c.17.1797852209046;
+        Mon, 21 Dec 2026 03:23:29 -0800 (PST)
+X-Received: by 2002:a05:6122:330e:b0:5f1:a6df:44a6 with SMTP id
+ 71dfb90a1353d-5f1d896c7admr2124258e0c.17.1797852208634; Mon, 21 Dec 2026
+ 03:23:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,50 +124,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAE4VaGD_J1Dqkg-Z4B7mko1yB9GsPmSN+GemKxvOHPwmNBqfmA@mail.gmail.com> <def64c7d-2dfd-4d06-a952-e0537355b46b@linux.ibm.com>
+In-Reply-To: <def64c7d-2dfd-4d06-a952-e0537355b46b@linux.ibm.com>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Mon, 21 Dec 2026 12:23:16 +0100
+X-Gm-Features: Aa3M54pGc-VP-iCsphSubGy7M3oDp0TEttSlFe7hcsthRGpwTeulmJpRxNNQepo
+Message-ID: <CAE4VaGDCkEzvQP5FqUcRjDt+fbJtgVe6SKZD5OR83ZO4gEN3Kg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
+	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
+	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
+	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
+	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
+	ritesh.list@gmail.com, blum@kernel.org, mattst88@gmail.com, 
+	venkat88@linux.ibm.com, samir@linux.ibm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Chris,
+Hi Shrikanth,
 
-kernel test robot noticed the following build warnings:
+On Mon, Dec 21, 2026 at 5:58=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
+com> wrote:
+> It could skiboot missing the corresponding entry or it is absent HW wise.
+>
+> will look into it post the series.
+A data point for when you get to it: on the IC922 the device tree has
+no line or block size for L2 and L3. The cache nodes
+(l2-cache@20000000, l3-cache@30000000) carry only cache-unified,
+d/i-cache-size (512 KiB and 10 MiB) and d/i-cache-sets (8), while the
+CPU node has d-cache-block-size =3D 128 for L1. So the associativity
+cannot be derived for L2/L3: the old powerpc code did not create the
+file in that case, the generic code shows 0.
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+Collected with skiboot v6.5.3-35-g1851b2a06-p6584b0f on two identical
+IC922s: the device tree and the generic-cacheinfo sysfs on a RHEL 9
+kernel (5.14.0-774) with your v4 series backported, the old sysfs on a
+stock RHEL 9 kernel (5.14.0-780.el9).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris%40chrisdown.name
-patch subject: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221121842.6RpCe6Ib-lkp@intel.com/reproduce)
+Happy holidays!
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221121842.6RpCe6Ib-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:410: WARNING: Duplicate C declaration, also defined at driver-api/basics:453.
-   Declaration is '.. c:function:: unsigned int jiffies_to_usecs (const unsigned long j)'. [duplicate_declaration.c]
-
-
-vim +10 Documentation/ABI/testing/sysfs-kernel-liveupdate
-
-     9	
-  > 10	What:		/sys/kernel/liveupdate/incoming/state
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Jirka
