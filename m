@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797814359;
-	b=JRQWfS4qFENxoMxDBpS24GAXY4qAaivrbxf3eZGtpen4zV/OkVrA6tNGWQ0ncXBThoLf
-	 ghRm2K1yTA0+6v+p+vpatYl46hEEe36S8fA1eJRc+eDUZVhMTycqk5LjXM21DqQjKLcHJ
-	 DhNibKzDK8GYLRRM2DZjHDKes1Np2ynTiFJ/2pJcZSL8hV6ui06bL7d3b422scK9QfELW
-	 vTrxsjU5X0Lu4ynWNy5f6oWZ4s6S0O2yqwGstrTCJiCF7VUiznJ4szP+m6WfiOznZoZ2b
-	 XQCdofY82Pkoskeuu/ZX5wXkQunP+7X025p9weAQd9Fa/9wRAvYtyRtv/jekJjHmReA==
+	t=1797814800;
+	b=Ce+TPq+01UBvZICWY/UeQ6prFoxhglrlLRZ+Qd3wO8K/yBaHaZCzFs1kgHNoqXeelxqo
+	 zwsKVKP/bFHDL53OUPjmHmr0wzoytck0S8O8nP/kdbC3cks12r1VivRSdSJjl5I4kY6Wy
+	 I0jAvaynq429AS4k2+D6Z2dpcaxxNBXx8+2G9Ib9HjdP90nuqkrpNLClWfwrvj0XIMGkn
+	 xshA9dI7r+zvy8xLYCgjtqXooSdhshHlNJeWCQ5ijmV6O+B778Qawr5qAJ4hmUNQ3xJo3
+	 ceyXA5ovXyYQHdDp9zX+IcFVoInuKz9SLt9QzPIzqKlOln9RyIY3P5pYR4X6o7ZTebg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797814359;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=c2sbW8RyQ9ZvxjwdQNOf+JJwqnYnwxtP1pk954RkuTY=;
-	b=N8V4ePao5U/Cv2A8T/LMP+XhnjrFYHcP8BkG28uWLZeRVg2ES4DcV+tz+oMdhtVbPh0k
-	 VG/SSpha0d0JOcNVbkbxMNNyAJCnl7f/OvYq4FDhJeBMyj9Ob0iIEMrT+3sBLMSt0Bd+z
-	 E5s1oPo0u7tgkoNmSpLZpKY89/skGxSdSTLSUeDf+K4b36rp57Dk3XeyGWX6nkpi/3NdS
-	 a5FMIAmeX0+CP1jepz3A4qv5qRs9LImAyb+R/n9jN91nvDyt5wUUlLCF457a3CSKfklEd
-	 AhOKI3OtkFe3114JWuVuciCVNYvvJX8Yj5NQCR27cMYe7C0kkPgCAzVOL4QnZ1of4XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797814800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EX5hy82LkKYD2ijZWDPH3hz4oBvkGjxWm3xRjj6EFn4=;
+	b=NTAa9IJwCNxBtFkhpjW2JX6PfJId5zNGAJtG4QfvkXFlktQGJFoIorNHWzf07WeHiWqS
+	 ngub+h1sf5ghItqoTR+cwOR2cVhy3PrVpHT3JS7dDAbPC/xk+6vG+2di+waE3iKp3Fi9k
+	 8s4evwy+k3kbU3eMR4vYLFIRXrUOiLDGOgvKGAq2Lv2QTpX9D0qJCuOcClkC2IZhm0I0+
+	 8FSuKkFR4nO4rFVWWBHS9p5YE+xNztW9SHnalBPNQwzqzBx48ZT/9/ZtMgzpFFyLsP6zT
+	 R8LOn4aj9J/4OhraAS9eHggvk6QwUXQ6NOy1pcv9wCLE6n50MX2R30vcDRdILfQvtpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaKMx5pJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FXMDl91O;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77ACE606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAF4606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CAF4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaKMx5pJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BA61F000DC
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:52:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797814359;
-	bh=c2sbW8RyQ9ZvxjwdQNOf+JJwqnYnwxtP1pk954RkuTY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KaKMx5pJuDQT0dxZW6Sx1Pmo0eFvQB5JUr8iKxlmoGQLY8OLODqCGNG4xfeNazF8e
-	 +loaFNENELaMSuDp6812dKPqgCho8Bz7kE+cKKzQ7P8+YhGajL7BAuOhryvirBlCEt
-	 ahw9riHRHxKBp121tUlJsrN4H708Sd1h6YFS+ekEvk4pai9upKAYFCO+vi599Q+0TA
-	 gYNy8nM8lv5xve04nObT37YKQob32a3go/x+WeTK1YFa7eBQLq9Cn0talNUJ46+sHr
-	 6tysLLQJHb1UscQbW9FKt0Ucquncym6d8EuzaY1uy/bKKpfsjk8/nk+ZCSNPuWHxkX
-	 aAi1BJkomRwHw==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c525b413cceso663991466b.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:52:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFo2U5f+mDixddRfaoqKshaQf/C6Ooztq7/io8L+3rvtUi5hkaB5PDpHyuzM2rxF5Euj/FGAfNJBe1tOFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkQwiMv99CnbwX2FCCarRRu99x70t7oK0aU6bmTC0oUlc7D4QA
-	wD8pJswEdNWkb652JC7aZqYgdqTz06nvZXmnxHNxc2MwNRdRgbcdnDFvui1AtO9mpCWa5KAllBj
-	N2O8KS6ebhXD+mNDNmMd6HxuOY9MGZI0=
-X-Received: by 2002:a17:907:a0c9:b0:c55:7bd0:6418 with SMTP id
- a640c23a62f3a-c599c6566cfmr307299166b.22.1797814358003; Sun, 20 Dec 2026
- 16:52:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FXMDl91O
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ebd4ef7f83so533043f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:00:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797814798; x=1798419598; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EX5hy82LkKYD2ijZWDPH3hz4oBvkGjxWm3xRjj6EFn4=;
+        b=FXMDl91OeFXEufTrw79epfv+HqTbWxaXMMl+khQF8tw6PV665KxIBZeyaLOc49dH0A
+         rCZ0AmYnhMxyDG/e3CuXkGBB8KyQEqBJR/DBwtPsuzuwFAbDAJgkp6iQMSkDmaM4JFzr
+         Hd6KXdA8dRsN2+rleeyXsXzBo4bbf8wtJevx/hFDglWAE172jMULifTXA4sDytkzubrO
+         fyC+WHBOcgE3RIOZw9lSrg2aBn2ACni5M+lzdOk+bD3yRLfyKEB1XUolwjm+JcNe91+O
+         g5ZnBADz7BOYxU0DVwvctnHJLSDFjFgGvNR1/dJRMIOtlpdYJKhkh2d0QUhljoXwOLGe
+         /T+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797814798; x=1798419598;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EX5hy82LkKYD2ijZWDPH3hz4oBvkGjxWm3xRjj6EFn4=;
+        b=JURFcLVn/SnbABdEFI6kcZ2T/pNsUZ1j3/yPH9+m0WESuRc1uVJPYPZLtR3aEMcQ1k
+         3eAzuQIqDJf12dV3gdwyfEO30f9eeI+5/KzWyJgRazNxMMczjXkxYzM/K9MV/q64qsIG
+         9stVvSZ/KQCfCW42//Z+uemq7TNh79UgUiFtyUoh1HuKQXky6nPiC1nyMGTKQ5HKjyjD
+         E8epV/mUDUc34Dl+ch7D+Bu8+2iMGOvsJUcwxfP3ksWmGg6kJOFhNVlySi1ayTzP2q5J
+         9zt08Dnu2n+TiNw7E0minZagHy7VSFCpQ4S69A3c0K9j5IApRWNfyCyTNXz6A4bepAqh
+         VwoA==
+X-Forwarded-Encrypted: i=1; AL+hErEx/5zTr0t0C0FrFKBElzC+ZAU9wfI7xnko7UlwbV+rKkIVKh/kqo3E+GL28dDunju9wmVh+6PtZfOiqrA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHT/FX7+uB5a2a8K00ML2neXQShJJDiV9CtSHfoBwxTbMTfkeA
+	6JP9XHe47ZMihvo/Vtc0OvBT1LyL5adnnlGLw3HUV7au0WbCxl+yxXo7viefiKlyKQM=
+X-Gm-Gg: AZFdTZfhK4YZashSWOZCPP0CdrLF0wpBseTYv6ci0MZ8rRG1VkpfXEdsRxtROaTWQfP
+	6f0W3FePsYxChkJzp7x3xj0810jMWGnPanY9A9mNhDbIxLRMYsbE+6l5wzC6zTbBs+vtVvo4h1i
+	QUmt63QtWQTmD/fLLOxTP8VTTGA9nBty5Cg/yXRtyBu/1Z4j7ubiKWuQI+O5scimrBxrLVR+0Rm
+	3ayuWz2KP/Oc6md/B1oYDE1CORukHypB9ZDpkOO/TuCqzdR2IKxze3nVlI63YZWu0PTTJAG19+S
+	OX8pxFj1UKptzNP48xCrncEewYic+RJjNiBxLK1HNALjr03w0/357TsoKpOqJ5YKORSaEDSO1Eg
+	nchcsiKbJeInMLXDDTtlOtxOI7RzutlCr5pVPvZGJRR4j7njJI1kksgu1vwJRroTS6tUn1Z4644
+	HdxRQ+gfq+W0ETYgxG8DoBp56quGIVfQAtMX3U7AxNGvMet888R9GcB2ff+k7ZgyZUwlSyBUtoN
+	FFU6ED5z6LyLj8MKKMqt+GzPe/+XV3QcVzld1c2F/+niJmSZc8U5kf4iRxVeL4KmzUDW1LMtuv7
+	Cw9ekexA0EKpWDdUmxnYiCr9LMzhcqil7PpJ7F7uhoJH7aqeq4FIQwEg
+X-Received: by 2002:a05:600d:82c6:b0:4bd:bc2e:8baf with SMTP id 5b1f17b1804b1-4bdbc3dd068mr44772025e9.2.1797814798616;
+        Sun, 20 Dec 2026 16:59:58 -0800 (PST)
+Received: from [10.202.112.30] ([202.127.77.110])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm28385895ad.46.2026.12.20.16.59.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 16:59:57 -0800 (PST)
+Message-ID: <8cf2462f-7c18-4608-8827-58b2d6881653@suse.com>
+Date: Mon, 21 Dec 2026 08:59:52 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,100 +90,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
-In-Reply-To: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 21 Dec 2026 09:52:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-+iezgU0NBcGmxwKZV6tmKiwa3B_VL4UtFyqnrgKxHsQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qsbV9KLEnlFzZ0AU8eOG3TXjnLGCKFpQUXPlcQnlVDLC3hUO9uV2WICIU
-Message-ID: <CAKYAXd-+iezgU0NBcGmxwKZV6tmKiwa3B_VL4UtFyqnrgKxHsQ@mail.gmail.com>
-Subject: Re: [PATCH v7] ksmbd: build a response when the connection state
- stops a request
-To: andreas@aclaesson.com
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, linux-cifs@vger.kernel.org, 
-	Tom Talpey <tom@talpey.com>, Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: fix unlock of unheld dir lock in ocfs2_symlink()
+ error path
+To: Luyao Bai <bailuyao1997@gmail.com>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, Joseph Qi <joseph.qi@linux.alibaba.com>,
+ Jan Kara <jack@suse.com>, Junxiao Bi <junxiao.bi@oracle.com>
+Cc: ocfs2-devel@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ linux-kernel@vger.kernel.org
+References: <20261220165959.3834244-1-bailuyao1997@gmail.com>
+From: Heming Zhao <heming.zhao@suse.com>
+Content-Language: en-US
+In-Reply-To: <20261220165959.3834244-1-bailuyao1997@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> +/*
-> + * The connection state stops this request before it is validated. Answer
-> + * it with STATUS_CONNECTION_DISCONNECTED.
-> + *
-> + * A request that is signed or encrypted is validated, and a signed one has
-> + * its signature checked, against its session, which must be valid and the
-> + * one named in the request. Then the request has used its MessageId, so it
-> + * is charged and granted credits like any other request, and the response
-> + * is signed, or encrypted by the caller.
-> + *
-> + * Any other request is not validated and not charged, and its response is
-> + * not signed. The response ends the work, so it carries the credits that
-> + * the earlier commands of a compound were granted.
-> + *
-> + * A single request that is signed or encrypted, or whose session requires
-> + * signing or encryption, gets no response if it could not be verified. This includes a
-> + * SESSION_SETUP, which has no session here. A later command of a compound
-> + * is still answered: the previous response already points to a next one,
-> + * and dropping the message would also drop the responses to the commands
-> + * before it.
-> + */
-> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-> +{
-> +       struct ksmbd_conn *conn = work->conn;
-> +       struct ksmbd_session *sess = work->sess;
-> +       bool signed_req = false, charged = false, verified = false;
-> +       struct smb2_hdr *hdr;
-> +
-> +       if (conn->ops->is_sign_req)
-> +               signed_req = conn->ops->is_sign_req(work,
-> +                                                   conn->ops->get_cmd_val(work));
-> +
-> +       /*
-> +        * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
-> +        * set before the session becomes valid.
-> +        */
-> +       if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
-> +           (work->encrypted ? sess->enc : signed_req)) {
-> +               u64 sess_id;
-> +
-> +               hdr = ksmbd_req_buf_next(work);
-> +               sess_id = le64_to_cpu(hdr->SessionId);
-> +               if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
-> +                   !ksmbd_verify_smb_message(work)) {
-> +                       charged = true;
-> +                       verified = work->encrypted ||
-> +                                  conn->ops->check_sign_req(work);
-> +               }
-> +       }
-> +
-> +       if (!verified && !work->next_smb2_rcv_hdr_off &&
-> +           (signed_req || work->encrypted ||
-> +            (sess && smb2_sess_needs_protection(sess))))
-> +               work->send_no_response = 1;
-> +       else
-> +               conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-SMB2 CANCEL must not be answered. This path bypasses smb2_cancel() and
-pins a reply. Please suppress the response for a standalone CANCEL
-here.
-> +
-> +       if (verified && !work->send_no_response) {
-> +               if (!ksmbd_set_failed_rsp_credits(work)) {
-> +                       charged = false;
-> +               } else {
-> +                       verified = false;
-> +                       if (!work->next_smb2_rcv_hdr_off)
-> +                               work->send_no_response = 1;
-> +               }
-> +       }
-> +       if (charged)
-> +               ksmbd_charge_req_credits(work);
-> +
-> +       if (work->send_no_response || !conn->ops->set_rsp_credits)
-> +               return;
-> +
-> +       smb2_end_compound_rsp(work);
-> +       hdr = ksmbd_resp_buf_curr(work);
-> +       hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-> +       if (verified && !work->encrypted)
-> +               conn->ops->set_sign_rsp(work);
-> +}
-> +
+On 12/21/26 00:59, Luyao Bai wrote:
+> When dquot_initialize(dir) fails, ocfs2_symlink() jumps to bail. The
+> bail path always calls ocfs2_inode_unlock(dir, 1), but the parent
+> directory cluster lock is only taken later with ocfs2_inode_lock().
+> 
+> On a cluster mount this drops an EX holder that was never taken: it
+> hits BUG_ON(!lockres->l_ex_holders) in ocfs2_dec_holders(), or, if
+> another task holds the lock, steals its holder count.
+> 
+> Return the error directly, as ocfs2_mknod(), ocfs2_link() and
+> ocfs2_unlink() do for the same failure, and as ocfs2_symlink() itself
+> does when taking the lock fails.
+> 
+> This was found with an experimental script that looks for error gotos
+> whose cleanup chain releases something the function has not acquired
+> yet. We wrote it for a research project that turns review feedback on
+> earlier kernel patches into search rules. The hit was then checked by an
+> AI code review agent, and I confirmed it by reading the code.
+> 
+> The bug was then reproduced in a QEMU guest on
+> v7.4-rc7-58-gdb76e4b3b62c: an ocfs2 volume with usrquota and grpquota on
+> a one-node o2cb cluster, and symlink(2) in a directory whose owner has
+> no quota structure in memory yet, with the allocation in
+> dquot_initialize() made to fail by fault injection (fail-nth):
+> 
+>    (p43_symlink,514,1):ocfs2_symlink:1846 ERROR: status = -12
+>    kernel BUG at fs/ocfs2/dlmglue.c:857!
+>    RIP: 0010:__ocfs2_cluster_unlock+0x108/0x110 [ocfs2]
+>    Call Trace:
+>     ocfs2_symlink+0x174/0x1910 [ocfs2]
+>     vfs_symlink+0x86/0x180
+> 
+> With this patch the same test gets -ENOMEM from symlink(2) each time
+> the allocation fails there, and the kernel keeps running.
+> 
+> Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+> warnings.
+> 
+> Fixes: 9c89fe0af826 ("ocfs2: Handle error from dquot_initialize()")
+> Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+
+Looks good to me
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+
+> ---
+>   fs/ocfs2/namei.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> The fix and this changelog were drafted with an AI coding assistant and
+> checked by a separate AI review pass; I reviewed the analysis and the
+> change before sending.
+> 
+> The test program and guest setup used for the reproduction above are not
+> part of this patch; I can send them if that is useful.
+> 
+> diff --git a/fs/ocfs2/namei.c b/fs/ocfs2/namei.c
+> index d8759605786c..a2f3a6a40f60 100644
+> --- a/fs/ocfs2/namei.c
+> +++ b/fs/ocfs2/namei.c
+> @@ -1844,7 +1844,7 @@ static int ocfs2_symlink(const struct mnt_idmap *idmap,
+>   	status = dquot_initialize(dir);
+>   	if (status) {
+>   		mlog_errno(status);
+> -		goto bail;
+> +		return status;
+>   	}
+>   
+>   	sb = dir->i_sb;
+> 
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+
