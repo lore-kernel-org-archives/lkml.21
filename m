@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797826143;
-	b=y1HmjPFF2oV0I6lcK6S8pEc2OnBa6CHPKrKpxrRJtIGfMLBzIaMs8PaGb2A8c5Hn3nbn
-	 zwFganqHCTfHvZw2oofdlx/quOqcTx7ciRT2wA+XNVz7BV4sa11uqyp0DY31tCB+qOKm6
-	 gPJHnl6Pk209mxaS6iamitVcKyHCZVdSjpGfT7N4KLT5AbzZPRwR4NcBFJz4VaHaQxY/J
-	 eAgfX6OIHqFfOxXCwF5Cj+j8rIwYKD3tOR5S5gFRBGuW2PwkgaNhQED/9lax0NUyMTuF+
-	 Q/ISludPtg1lsaZcf5VpEQ+EbRa5ccdxoRnZOwBGVE+i8aOaR6oGgHospZZ4fBExjDw==
+	t=1797826245;
+	b=O9DgfetNnjO7bE/94+lCAGEsJqUlZRs0LuP1rFqeshux584IjenUhrSsSaQK7YJM2s+y
+	 fxjuNprIS8zH27lkMB5cQOVUNO06tvJ7YGxlpEE/rRJj+JGE8+ttCXNP6xWUqlRsxn69H
+	 k2qHyuzJ0zu15I+ubM+GAFieVbKvN/juXzMbVczgtuIWMh+clSrqUEK3xiEiGmLYGW3jA
+	 TPddgWYeClgJ+9foTATxM4uMyfflKjOwng4+TjKIhi+MiuBhGoEVhtdK//uazYYPl/2oU
+	 dof2yZgJhCVh3R+olAaspTMNVNtKjmnh2OC1ZtQ83vjBXJ5B12G1/RsnMnPqxCEHEbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797826143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797826245;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:To:Cc:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3wET+f1s1YjS0ZpIvNPi/f68FTJzhtPa1TraMU8Q/38=;
-	b=us14CfqsbbuUWNST/16Ml3KlR8Pp1GqDvLxqA1bxjCw8N7yFMl3tm2In+9whus63L8RS
-	 S/567SPcOc0yUxbJq31mZeP7xiijKOW2PYEZ/QMpCz7Cba3QpSXA3poAhLEqz+2kz6NDB
-	 0qYLKK5xPs/DuHqncxicoHX0DKToGE1X/tbBsItCY7iBhLbdCzFCHDM+3S/VdCEKVxyQE
-	 ZaiX16ZSquVMq7OfWIl8UozMcwujFr37UarQfHNUSZHiY87/4WLrG3JVBJ7R9/YMUUmZ+
-	 5vKbOOeUG4BfRPMStFUDZyFHbk0dzNAbpqIXrrsBWyihRqlwv4nJa9c6DGO47VaKsPg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Zd9CivhZxI1JEJcGVeAieOOCymYZrTLmONn4uqeHmfE=;
+	b=eueMsOhW7SW1uKZAJMYi2R/ujD+TrHoxRU6iMYK3678gOTZ2MnNtpGF5mB+J/INidIVH
+	 TdRfRtoSfkGJv1N6L2wb+AVJK+si63hgupEtxxN6bHUOjN9lApTX4D9vVvAjzeED8F0KQ
+	 B2b7VhBTVvbj/jKC5yNtHD3eYKvhuh/v3o03PWyQWz6jfGSqObMiCg/G3clWYT6Xzl91/
+	 WNX2fVuKus0aAJHhuODdVk2+0RACLISJ9tpZ/PVrO6Z760qw3S5jZW8NDjYCe5ce7dPH/
+	 N4c6tSsizu7z2kVWV+CUtxxSPDMMoxn5R2ttVrsMwwxmDGdXRgijry0z/JoBy+Jff0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VxYfhkPz;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0kZ6JCa;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087F0606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 087F0606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B20C606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B20C606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VxYfhkPz
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso1536044a12.3
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:09:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0kZ6JCa
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-952c36154ceso115705385a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:10:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797826142; x=1798430942; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:cc
-         :to:subject:date:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3wET+f1s1YjS0ZpIvNPi/f68FTJzhtPa1TraMU8Q/38=;
-        b=VxYfhkPzzcIXu74lNUFN+kFqSzyT0lIChW5yGY4JynjkuwKVifWtq6uB1+f/qTW3Ux
-         kBOVxBE7dGBUCt8jSgw8Rjkem9A+9sm4FExvCWffs1LNAQXknHt4lhtteFExKrLxFJT8
-         05yzHWTRk6a1/ybaqTaSMOzHycRuhVyvWC3IKIeHw1uIrLu0GjZHkusE++tkPv1r6CFW
-         wYD322tFRsPF4GQtqhHJJSDWj3StxI2rjvJxbkmobZke6u/V7lvvt287mY51KCdnh3Y3
-         CxrZvJvzR6pfO8YVk6HQ+5VcckN3IltAd59Ffox7zbeg7cuDjJ4T2Z7ZISyqALwSBmU3
-         6Vpg==
+        d=gmail.com; s=20260707; t=1797826244; x=1798431044; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zd9CivhZxI1JEJcGVeAieOOCymYZrTLmONn4uqeHmfE=;
+        b=N0kZ6JCaFGa9vU097LPu/sZ3xXZRTl/rfsBgClg8XdXQM8kXWAVKRlrmbI3hs+aQF7
+         gak/pg/F/5fzuMHWEYVkIas1AWAZZZaciaKYxES2RSDPQb4Ko9VYwIbRgUBd8hyb0wpP
+         fL0r0A5tQkm1FLXcrDePWX2+8WgdWbOkQVesBZrKyRz02ukXg3Zpi86kQRgwzLQaF3xv
+         PzE14o1ejTEZl89YqoXo/icFe6Yo33h0GFmW8kP0r4HP5JEyX34lnEhrzHINzkcjgb3Y
+         mVzH/zqFML/ci5SOgkk1VfMUzuXltg07aC8W8LZerzpbRqR6iBdzeAZVW8LcAsv7qglU
+         cOgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797826142; x=1798430942;
-        h=mime-version:content-transfer-encoding:content-type:message-id:cc
-         :to:subject:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3wET+f1s1YjS0ZpIvNPi/f68FTJzhtPa1TraMU8Q/38=;
-        b=pdTxVFsdgeb8vNnJBK3nm9xrf/bE3x+JD4SLEL6YztJNxRFjZf63oME1pf0jgzR8Px
-         C51gDRa2LrIZ7M0OW4hJEFE4hWJ0imk3lbaV3mtFNeYHuVRRbCJt5viPN7OLK612IFmg
-         YoMduk0OkaKGfZg1Is88kRMI5H7Oju7AuE9Mf6cRwnYO6pvv+MX0srN874p7Y++lISdY
-         5ZIshii49Yj09LI6e/TnnTg0ZrCuUUjW0dSM+eNURw0q0vzfxGwKZa57IEvHLS38Fznb
-         Z+ypp4jjxq5h6Dgr6WEL1OfLVHydIaQCt+GBA2kch60STAy+tLiMhSrOkG7288f2xwdG
-         lfrw==
-X-Forwarded-Encrypted: i=1; AL+hErEPvoSeQVDFsmoeKgLJtPOGChqT7VZUdwbfz6cfHxnKFZlxOWJTbV4eGhymkluEYn4M6n4jYz/t0LelL68=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvWCYGTFOmCzH8sAuyBPoZb2MJM9CTGSKSBMDBI/wP24vchLYp
-	jWS6uBLypRNxBVVBgOaHB/bBpIbSjL7ca0EBB1Fy+64ABvjIkCu+2ijk
-X-Gm-Gg: AZFdTZcHca5UdJTAJFh7XLE2/vGBDMR9VR+LEeQzoXZkH3/DaEsPfznEmZ0Qb5Rm5Wv
-	KdBm+T9OTd33yGVz7cENSC8Hl0sw8EwE6YagEiG0F6PXIosAhislXy/WqgyBgMOs+jsWr3N+8Sf
-	No0frriOO5WRwoiYF47KOyt7pmnfhwGBkIm0NfJ0AfmANK03UZ20lEUNTV8+ZjtimV15h7Vx3Go
-	J1nmVGFCYA7R+7qRItbzBaNga24gM0aT4xJeYRguK5WpWC6dLQ4/XGvJTTwxJgOrk6yIZsy+bF0
-	XxR9yJ5bh+qeRD2il+s1QAiqnaazVXorK/tvdTePNMypuPsaR6rClxEB9TfUiMxk60WD9C3Y1Yb
-	+rYOQzUg/3Grsbq3M23VOB5x42paKBSSkXL2en6TMAOICosnRPMFFKzuTKqjiD/R/6RaCDlrhKp
-	e25qqHNtctsgAbJBDEfHgWiQ6LccnyYSuaSegmbiUfjEcmGF+AFWObnMqboPRYsSu8grRRvoNxF
-	Xki5dpf8OEau/WYjlH4MGwdPkMFLzzd2xOyS9fKBp69PGE4+BtbLRNBb1i5dBDxh7HtTsbZhjbf
-	7P2xjRPg1QAw+AAvpCIC811poY/R8+TJwuYJfa96cBEFxYjFMWdsaCdDaBF4KN9po03SdzB4mj3
-	doLGfCGjzA6hlGZ66b39r3grBNb5BOQ==
-X-Received: by 2002:a05:6a21:8b0a:b0:3f9:da1e:970b with SMTP id adf61e73a8af0-42cb778741dmr5103087637.52.1797826141703;
-        Sun, 20 Dec 2026 20:09:01 -0800 (PST)
-Received: from espodesktop-pop.fin-pleco.ts.net ([103.187.6.94])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34aec5sm4402220a12.22.2026.12.20.20.08.59
+        d=1e100.net; s=20260707; t=1797826244; x=1798431044;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zd9CivhZxI1JEJcGVeAieOOCymYZrTLmONn4uqeHmfE=;
+        b=xh3481HV2mWlDyC2Lf7tFzvQDVLRpn7Gf9QqTQvy0mxL0i81sNJeHdqNg/kpvLlnuY
+         3zp+IZ3Jqqvy0dQEQX+vkcl1yRrPmW1ipQNpXb8FAGLoJ0vuPcpO5zn44ZlPpq2PK3Wt
+         MbDk6LL02PDG0bNVWwtQ4KFB8ebw7PzUHF2qE34PXQd1FvLZbRIV6ikjGCE1I151xvNW
+         mtZF3YmqgZWov3az5LgsJBuAxEq3lnzjQKJBnesCLb+lnXKPrKlu+IWuAzTBYzq8L4EO
+         HWu79y/WVy3uZOCG2znqYLhxF96a6MBAR66mtxcdeGSIF5qMsbw7lbPVMwDYsmRzF3Jo
+         p9Ug==
+X-Forwarded-Encrypted: i=1; AL+hErGtVy4+9T34A+UpKnnk+ubJ5ApOgr3WKdlPrMJajL01Xj8AfBsN31Kzt3MdmxBTQXVwOV/tN1LjvIdm9+8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0ks9DLQ1Rh9ijtrZVQZIIfwvHK58n0/R99F2NPxO60CIzQsFa
+	RK+jrOqLlU5JexUnE04CDlK/D5uenxHh9sev9Ub/OcDmHfm4aVGtV8hp
+X-Gm-Gg: AZFdTZcqwJN3HQDHYGpAZBAt+hviKZROtCamQTApn+0CRWiKGJIS8nC24MGrgce5JoS
+	no78sLAMbx6hbu2J+0YE4TfL5BoU3eZx0z2yKancZg/rfPkjfmKUwnnliWIV5BLYovmnFx78QTj
+	RgY6J3gPmHC5vrBsUTQQTMf50BL2K6J9utMM959Ygswa5xshKqNmn/bd4D5Y++p3b/MAfwjrI6/
+	1tSpQs0xPu8Xi9rnB/1X2AlUCbCE2pk6YfCd26xn9GTI7BiRMm2yf63EJc8EeMvNI2/fpPlg45j
+	t2ZHWLHAjVxGE6nfBIeIXmzf2GbBpZ1bd9FObpvTyaKzBseZhMsHhyaD//byRHDaPn7KamUB506
+	IerVKfM6ctzpoihM8sWeBen1glrtHIa3sb+UoDccok/cxryVhBrHD94zNMYBNod25+/zjmfCu6L
+	aL2V93D2BOtMUyfSCdR7kA27gY62gpupEH0ctKfy9KKfNHwx3xigVMR+9l4egVLXT2U/i9sqhnS
+	Su6Wb04URNwFs27CseDVq8F6sTerprZjzUiuF0x5ZDmD7bmsCo9BPx3WS3Gikfyi5EbF8iI1/mE
+	rRcWiY+cFKP53gtYDaYVYrsJGbFccA7aiFjkCgWWXI18m/NIR4OhKHUranUuxOeEILRAw6PcTd1
+	igPBbdlIqsKyZCpxIpACnEMf5dldhlNnqidhwghznsSu+dLWuOZw=
+X-Received: by 2002:a05:620a:448c:b0:94c:993a:82d9 with SMTP id af79cd13be357-951da0ba345mr1160876385a.5.1797826243947;
+        Sun, 20 Dec 2026 20:10:43 -0800 (PST)
+Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm393161285a.31.2026.12.20.20.10.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:09:01 -0800 (PST)
-From: Jed Esposito <jed.espo@gmail.com>
-Date: Mon, 21 Dec 2026 17:04:03 +1300
-Subject: [PATCH] platform/x86: hp-wmi: Set the EC thermal profile offset for
- 8C99
-To: Hans de Goede <hansg@kernel.org>,
-    Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Message-ID: <179782613696.775071.13370808290913032013@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
+        Sun, 20 Dec 2026 20:10:43 -0800 (PST)
+From: J Sangster <jdsangster24@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: Add native DSD support for Creative Sound Blaster AE-X
+Date: Mon, 21 Dec 2026 00:10:22 -0400
+Message-ID: <20261221041022.685287-1-jdsangster24@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210135337.567806-1-jdsangster24@gmail.com>
+References: <20261210135337.567806-1-jdsangster24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,67 +99,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Board 8C99 (Victus 16-r1xxx) uses victus_s_board_params, whose EC thermal
-profile offset is unknown. So the driver warns "Unknown EC layout" at boot,
-cannot read the profile back from hardware, and forces balanced at load.
+Hi Takashi,
 
-On this board the firmware's thermal-profile WMI method writes EC 0x59
-(OGHM), and EC 0x59 reads 0x01 in performance and 0x00 in balanced and
-low-power. Those are the bytes victus_s already sends. Add params that
-keep them and set the offset to 0x59, and use them for 8C99.
+Gentle ping on this v2, in case it got buried in the merge window.
+No rush with the holidays. Happy to rebase it onto the current
+for-next or change anything you'd like.
 
-Tested with the same change on v7.2, on a Victus 16-r1xxx (8C99) with
-BIOS F.20: no boot warning; EC 0x59 follows every profile change; after
-reloading the module, performance, balanced and low-power each read back
-correctly. Compile-tested on for-next.
-
-Signed-off-by: Jed Esposito <jed.espo@gmail.com>
----
- drivers/platform/x86/hp/hp-wmi.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index d4b840bf8..6c6e69ff1 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -139,6 +139,13 @@ static const struct thermal_profile_params victus_s_ec_thermal_params = {
- 	.restore_on_resume = true,
- };
- 
-+static const struct thermal_profile_params victus_s_ec59_thermal_params = {
-+	.performance	= HP_VICTUS_S_THERMAL_PROFILE_PERFORMANCE,
-+	.balanced	= HP_VICTUS_S_THERMAL_PROFILE_DEFAULT,
-+	.low_power	= HP_VICTUS_S_THERMAL_PROFILE_DEFAULT,
-+	.ec_tp_offset	= HP_VICTUS_S_EC_THERMAL_PROFILE_OFFSET,
-+};
-+
- static const struct thermal_profile_params omen_v1_thermal_params = {
- 	.performance	= HP_OMEN_V1_THERMAL_PROFILE_PERFORMANCE,
- 	.balanced	= HP_OMEN_V1_THERMAL_PROFILE_DEFAULT,
-@@ -200,6 +207,11 @@ static const struct hp_wmi_board_params victus_s_ec_board_params = {
- 	.fan_profile		= &victus_s_ec_fan_profile_params,
- };
- 
-+static const struct hp_wmi_board_params victus_s_ec59_board_params = {
-+	.thermal_profile	= &victus_s_ec59_thermal_params,
-+	.fan_profile		= &victus_s_fan_profile_params,
-+};
-+
- static const struct hp_wmi_board_params omen_v1_board_params = {
- 	.thermal_profile	= &omen_v1_thermal_params,
- 	.fan_profile		= &victus_s_fan_profile_params,
-@@ -372,7 +384,7 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
- 	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8C99") },
--		.driver_data = (void *)&victus_s_board_params,
-+		.driver_data = (void *)&victus_s_ec59_board_params,
- 	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8C9A") },
-
-base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
--- 
-2.43.0
-
+Thanks,
+J Sangster
