@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870784;
-	b=RBDqEag9F1ue+XibG9BawyY9A/eZ+3+eqBjfnhTYr6WjJNKFYWabc5+tW2RYGB4WxzA8
-	 c2ZGbs5Tx9XVl5nRuiwZyRyQrtuunlYWygn8f92SiWOJdMoQ3uT+QxCrTl1pRRzpP9BoW
-	 Bk67V2FsRzA3ACrJEKQShvWq3D9jYaUaDOwwU1oNS/AH3aNtNPvC8Jc8tWp3EO/hunnzP
-	 EjCkoM124LLtkc1rR0RHAzBIW+/w6/2gP6ClXGRL2+i8VoBnKiWATLUiwtKeFQDsMTJom
-	 P+favYqQCos5BsGY4ppRWfadTr3fnnqCwobtuwnGiTT9wwXM+x61h+g+RyNoq80UbnA==
+	t=1797870888;
+	b=rhZJJet0e/UQ9/e8qab4DuDq0LE1rQbOR1/cugtYYGB8qPo8/GrjB+tRs+UxKBpQHxIu
+	 8gTBT9t5kCbHlvjV76d2hjnT/2Nlu/dEIn1YFo/OZ/OS6itt+KLg3Km+vjchofUhFhygU
+	 3ymXiRi+Sszw34u/yxv/3MkRtGYxgGa6YY7wHZayg6Uefg39N0xoLIUEQeix3hGxNRwCf
+	 MFx8IBRO4s7d19fsy+J/pqHjGCgTggM7aW2INogZmBaOimKp5W68TCnl9jBo/tTN7VTdM
+	 3L9gfzeFmx1eL83Ux/biJhcODuviu51aWKHkOzgi85y+r1XaV4STipxmhDeEf4yWw5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870784;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HmVaIOaCWUv/+lqRrfe1g0LVImDu96I+ER0lbM/+E/Q=;
-	b=t47eoYfgpDntspQIAv2JqVm31KlvAA+e/JjH5p82MsxXag6x8xxPbmL080UfnrOWPus6
-	 mFDmaTMhhK2KhdMp9eEAbloB7Icqtxtt6Hnemf0YLofiCBGdaQZN7HWwPwAY30NNoOsUE
-	 ospNnkChUBx+w9CFq0pfj0uglquZ6akbGh02BoabUcTKYUwla4f5OAcpn5y4RNKwglQsY
-	 Jayy+xHEvaIpPiBxRY/i7Sdi3Wljc85tXtWBKu7M0vK/jefGHoZyVtQk32WtQoUHwz07+
-	 HIPGsikTRgF/yCC49SEC+RpClgwgdfK8Q4KMfb7BDS9sgbPOv8Ih6WHpDLOm8nDRd4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870888;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YhSQFbG4Sm6DxoW70nSchiY8w+7FGcR8Y4eBZrsOBrc=;
+	b=YoCIEfkuktsFgwENyzRlZ6Z3HOuuDPMzkmMhGjMSoBEn8zbnhb2sLY77G1I7Z/QlfHoO
+	 /b2ZfPl1J9jdF5qdS/gH4RIHZgEyD7B2VnmNUljBoBFqFfsbxgJwsTPrUn+bDxHMOx0JV
+	 XfJik5pB0HekFxskOyNAx6jbZsJXTondtE6nUM7eZH0K0ey0tzSbdqMfS9fU0ocCiFFUc
+	 o1vdYKuMBOLKMMGI29aq+rtzVwfwnjjS9bEOtwdD4o6lOHRSGI3nz612z9IOvalj5BwCv
+	 8tuR4Iqk0GizAOUlDIQdtHCHbUceiKoZzqGzH8HH3BLb1yoghdXu88mu/wXy8pNQz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqqnyA4f;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A400F606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A400F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p7zH/Nn/";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE8D606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 16:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE8D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqqnyA4f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7zH/Nn/
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso223990f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:34:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=HmVaIOaCWUv/+lqRrfe1g0LVImDu96I+ER0lbM/+E/Q=;
-	b=UqqnyA4fVCx31i3AEKyG1YEMfc/4vvUAfIZDiXbMEP4dgykA1pJ3Jkl3T4xRD0
-	rh8WpboApQvf6/aoHMLnAG4+1mqUis23qq0fMPQcXJoGyPVQ8ATl4NXBaCNPysOa
-	7+dLKUkKhYrsYlyf65ZGTdLrV8/evCVR5y51cRFvGr710=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgD36xa6VClrOYKLAA--.52756S2;
-	Tue, 22 Dec 2026 00:32:58 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.153])
-	by mtasvr (Coremail) with SMTP id _____wDHz1u3VClreTQyAQ--.47131S2;
-	Tue, 22 Dec 2026 00:32:57 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Matthew Brost <matthew.brost@intel.com>,
- "Thomas Hellström" <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject:
- [BUG] drm/xe: lock inversion and g2h_worker deadlock on pf master_lock
-Date: Tue, 22 Dec 2026 00:32:56 +0800
-Message-ID: <179787077604.243262.4858162840456206693@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797870886; x=1798475686; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YhSQFbG4Sm6DxoW70nSchiY8w+7FGcR8Y4eBZrsOBrc=;
+        b=p7zH/Nn/XtDoXPRF1nviwlck6rJ+xXmHzN0z1NnppL4c6tOi76wRqQK4dJRN8dN+FP
+         0pdWAXq6DZABiPqLCr9jorjtGKZ25Bb6PzDPBEv4FI/V8lEKE5alWAEl0NFmMlwvIM7i
+         04688dbBbPwQiLU4ev4Otk+iNu5EFlhrCGSaxYgqt8+vEuUizjNIPUFKHiccw13e4aqk
+         mrhLWg6ZCA7TXMMw8YW/+wD+uO9UDfChxtoVD/MtAmEvLEvtZ7/mi/tDiroMnSKlk3JD
+         EMb2EdVH51oPgpHZJOlU5JRltzulOT8qY7EvG2IjYuw3MR+V+M1VDh5prdjn2cHDfQc6
+         ZRwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797870886; x=1798475686;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YhSQFbG4Sm6DxoW70nSchiY8w+7FGcR8Y4eBZrsOBrc=;
+        b=K1YLjcrQta06av+RP5pJsDo3RsL4HMRrjNqF2Mw712M1Q4u9/ACO3zqcMaSLOJShwa
+         lH6s1ygrLsF+LCOOMkMNxcz8ssEJ9Mcuqlg4a+0JAraBVW5G7ECWSKuK1FolKuHOuvbr
+         39PrtPU4EqmGqMleZ8Tn/vwHi3ewLCb/F5gQ5YYlpb1w+ms7iQ/8M4i45Z3A3QmtuEv9
+         xCT3YJTQRBU5DsASmClEI8SsGtFvPHtoMy8qD3LT0onfK/t6pU+JCx5oAU0QFkSHLlO+
+         SLZqR4qPzn5bUSYzqjggQ2Rj1ptB7Grgyp0Kxda/zAXFgy5KqNRaFyvYQzMgY4dlBvnc
+         qS5Q==
+X-Forwarded-Encrypted: i=1; AL+hErF8pgGgfk36ugzDdBcFOV9CdnAEohrPdQvOIOB1ZzxU7YuUSr2uldUGfInE7mjZcXQE6yy9z4Hk81EDGo4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkVd7Zaex2awJPILcM1hVbuIwwsyv5ylZV2YGtDAvXJ5HmO1Qf
+	PONjB9OHTRJxK7Yj1D0lZdtiJZGzDoGkLRuF/u3LwBDL2yY1QorLkTui
+X-Gm-Gg: AZFdTZebxID/jAkjlir7I7xOdzPyOhbKr4jsh0kq6CqHxoR5FWGgPRr+si6B6GAFAUL
+	h79qwl94gU4zX7ye5+bipdr7Byf9mNMGvym3A7Lzvt0b7jUN28RlHxquSLQyTiCSZUr2ByB+ben
+	OkXUazNvXS0Uw/EsVgEifGXrT764QPiE3cXViZRQKy3hWi9E+2NXQqQ6j4O5FGmcBW+Hbb0LNWG
+	VQcrUqksFcq3fgfQP4E0c6XjF8XQJ9PHu/OsY7Io2cEpbq0t49znJo4vkfBLu22iwVutydUB+wh
+	GkUCm3YyIi8cU7Ala/oLQnq2t+Qa8j0GbKSBUCb4AqWe3uG39mgRoR3HQtpf0ZjMb7KWlsbmZkZ
+	yzagJ+0l2benbuzN3UNCifJufvDToQjV2LkiOZvFBfe6J0hlQjna9oae28O0E5RCE8XVecFEtNb
+	Qam2IyQgmBwkIs7WgcrPqKIXBzzauh7SWWwKash+pXKccHUC+5CEHxKYvBIC/9pP812Wlgc7mm9
+	PnhwmdTT9IZWSnPWEXunNG0UJ/uOQfnqqgbERe/OeMC2zfq1809cd/Y9QsN09FZ/NIyLNprBKI6
+	VG8lGXUx2IA3AObK7QUpEakghgg9GzfGnJz2LcUpkxmLoZSOx3MeU5CqPiBJaWE30UwhrNTN6SF
+	gKi6Cij+dah+tyFGazlvA1NZPCsoRgYsFDPGI/iZyl8Gfjv3YfejFxHed/M91
+X-Received: by 2002:a05:600d:650f:10b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcce39365mr7983985e9.14.1797870885466;
+        Mon, 21 Dec 2026 08:34:45 -0800 (PST)
+Received: from salem.tailf58dcc.ts.net ([2a02:2f0d:d408:6400:496d:f2a2:f82:e7fc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de514sm17762483f8f.35.2026.12.21.08.34.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:34:45 -0800 (PST)
+From: Lorena Tanase <tanaselorena3@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	daniel.baluta@nxp.com,
+	Lorena Tanase <tanaselorena3@gmail.com>
+Subject: [PATCH] dt-bindings: thermal: marvell,kirkwood-thermal: Convert to DT schema
+Date: Mon, 21 Dec 2026 18:36:40 +0200
+Message-ID: <20261221163640.15639-1-tanaselorena3@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,128 +104,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgD36xa6VClrOYKLAA--.52756S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxtryftrWktFW3AF17uF4kJFb_yoW7GF1kpF
-	4SgrnxGr48XFnrXFW7Z3WUZrWDuw1rtrZxXrs3tryxCryqyF1UtFZ8Jw4Fyry7ur9ruF4q
-	qr4UWa1jvr1DA3JanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
-	0_JF0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
-	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
-	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
-	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jJxhJUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGspRzUB1gAAsg
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Convert the Marvell Kirkwood thermal sensor binding from txt to
+DT schema. Also fix the SoC's name typo (88F8262 -> 88F6282).
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-lock-ordering inversion between xe_gt_sriov_pf_master_mutex(gt)
-(xe->sriov.pf.master_lock) and ct->lock, as well as a potential
-workqueue-flush deadlock on ct->g2h_worker.
+Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+---
+ .../bindings/thermal/kirkwood-thermal.txt     | 15 ---------
+ .../thermal/marvell,kirkwood-thermal.yaml     | 33 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 15 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt
+ create mode 100644 Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml
 
-I am reporting this for design feedback rather than sending a patch
-directly because resolving it cleanly depends on whether G2H adverse
-event handling can avoid taking master_lock or run outside ct->lock
-and g2h_worker.
-
-1. Lock order A: master_lock -> ct->lock and LNL_FLUSH_WORK(g2h_worker)
------------------------------------------------------------------------
-SR-IOV PF configuration helpers hold xe_gt_sriov_pf_master_mutex(gt)
-across blocking GuC CT requests:
-
-  xe_gt_sriov_pf_config_restore()
-      (drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:3312)
-  -> mutex_lock(xe_gt_sriov_pf_master_mutex(gt))
-      (xe_gt_sriov_pf_config.c:3333)
-  -> pf_send_vf_cfg_reset() (xe_gt_sriov_pf_config.c:61, :3334)
-  -> guc_action_update_vf_cfg() (xe_gt_sriov_pf_config.c:44, :66)
-  -> xe_guc_ct_send_block() (xe_gt_sriov_pf_config.c:55)
-  -> xe_guc_ct_send_recv() (drivers/gpu/drm/xe/xe_guc_ct.c:1527)
-  -> guc_ct_send_recv() (xe_guc_ct.c:1400, :1531)
-    -> guc_ct_send() (xe_guc_ct.c:1231, :1418)
-      -> mutex_lock(&ct->lock) (xe_guc_ct.c:1238)
-    -> wait_event_timeout(ct->g2h_fence_wq, ..., HZ) (xe_guc_ct.c:1444)
-      -> [on timeout] LNL_FLUSH_WORK(&ct->g2h_worker) (xe_guc_ct.c:1446)
-         (defined as flush_work(wrk__) in xe_device.h:300)
-    -> mutex_lock(&ct->lock) (xe_guc_ct.c:1460)
-
-The same master_lock -> guc_ct_send_block() pattern occurs in
-xe_gt_sriov_pf_config_release() (xe_gt_sriov_pf_config.c:2994 -> :2969),
-xe_gt_sriov_pf_config_push() (:3096 -> :430), and other PF provisioning
-paths.
-
-2. Lock order B: ct->lock (in g2h_worker_func) -> master_lock
--------------------------------------------------------------
-In the reverse direction, the G2H worker holds ct->lock while
-processing GUC_ACTION_GUC2PF_ADVERSE_EVENT, which calls
-xe_gt_sriov_pf_config_get_threshold() to format a debug log line and
-acquires master_lock:
-
-  g2h_worker_func() (drivers/gpu/drm/xe/xe_guc_ct.c:2108)
-  -> receive_g2h() (xe_guc_ct.c:2060, :2112)
-    -> mutex_lock(&ct->lock) (xe_guc_ct.c:2093)
-    -> dequeue_one_g2h() (xe_guc_ct.c:2036, :2094)
-      -> process_g2h_msg() (xe_guc_ct.c:2053)
-        -> [GUC_ACTION_GUC2PF_ADVERSE_EVENT]
-           xe_gt_sriov_pf_monitor_process_guc2pf()
-            (xe_guc_ct.c:1787;
-             drivers/gpu/drm/xe/xe_gt_sriov_pf_monitor.c:78)
-          -> pf_handle_vf_threshold_event()
-              (xe_gt_sriov_pf_monitor.c:44, :105)
-            -> xe_gt_sriov_pf_config_get_threshold()
-                (xe_gt_sriov_pf_monitor.c:60)
-              -> mutex_lock(xe_gt_sriov_pf_master_mutex(gt))
-                  (xe_gt_sriov_pf_config.c:2912)
-
-Notice that xe_gt_sriov_pf_config_get_threshold() is evaluated
-unconditionally as an argument to xe_gt_sriov_dbg() at
-xe_gt_sriov_pf_monitor.c:59-61, even when dynamic debug is disabled.
-
-3. Why this deadlocks
----------------------
-1) AB-BA lock inversion: Path A holds master_lock and acquires ct->lock,
-   while Path B (g2h_worker_func) holds ct->lock and acquires
-   master_lock. Because master_lock is device-wide across all GTs
-   (xe_sriov_pf_master_mutex(gt_to_xe(gt))), this can also invert
-   against any GT's ct->lock.
-2) Workqueue flush deadlock: If wait_event_timeout() in
-   guc_ct_send_recv() times out while Path A holds master_lock,
-   LNL_FLUSH_WORK(&ct->g2h_worker) synchronously waits for
-   g2h_worker_func() to complete. If g2h_worker_func() is processing
-   or dequeues a GUC_ACTION_GUC2PF_ADVERSE_EVENT, it blocks on
-   master_lock held by Path A, preventing ct->g2h_worker from draining
-   and stalling the PF config operation indefinitely.
-
-4. Questions and possible fix directions
-----------------------------------------
-Could maintainers advise on the preferred boundary between CT/G2H
-processing and PF config locking?
-
-Possible directions:
-1) Avoid taking master_lock inside pf_handle_vf_threshold_event()
-   (e.g., maintain a lockless/atomic or separate-lock mirror of the
-   configured threshold values for event reporting, or defer the
-   xe_gt_sriov_pf_config_get_threshold() lookup and logging to a
-   dedicated work item queued by pf_handle_vf_threshold_event()).
-2) Evaluate whether process_g2h_msg() in dequeue_one_g2h() needs to be
-   executed while holding ct->lock, or if releasing ct->lock around
-   event dispatch is safe (note that even if ct->lock were released,
-   LNL_FLUSH_WORK(&ct->g2h_worker) in guc_ct_send_recv() would still
-   deadlock if g2h_worker_func() acquires master_lock synchronously, so
-   decoupling threshold lookup from master_lock or deferring it off
-   g2h_worker seems safer).
-
-I have not reproduced this on hardware; it was found by code
-inspection against v7.4-rc4.
-
-Thanks.
+diff --git a/Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt b/Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt
+deleted file mode 100644
+index 8c0f5eb86da7..000000000000
+--- a/Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt
++++ /dev/null
+@@ -1,15 +0,0 @@
+-* Kirkwood Thermal
+-
+-This version is for Kirkwood 88F8262 & 88F6283 SoCs. Other kirkwoods
+-don't contain a thermal sensor.
+-
+-Required properties:
+-- compatible : "marvell,kirkwood-thermal"
+-- reg : Address range of the thermal registers
+-
+-Example:
+-
+-	thermal@10078 {
+-		compatible = "marvell,kirkwood-thermal";
+-		reg = <0x10078 0x4>;
+-	};
+diff --git a/Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml b/Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml
+new file mode 100644
+index 000000000000..4e8e439f89d7
+--- /dev/null
++++ b/Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml
+@@ -0,0 +1,33 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/thermal/marvell,kirkwood-thermal.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Kirkwood thermal sensor
++
++maintainers:
++  - Lorena Tanase <tanaselorena3@gmail.com>
++
++description: Thermal sensor found in Kirkwood 88F8262 & 88F6283 SoCs.
++
++properties:
++  compatible:
++    const: marvell,kirkwood-thermal
++
++  reg:
++    maxItems: 1
++    description: Address range of the thermal registers
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    thermal@10078 {
++      compatible = "marvell,kirkwood-thermal";
++      reg = <0x10078 0x4>;
++    };
+-- 
+2.43.0
 
