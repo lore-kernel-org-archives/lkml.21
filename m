@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797891513;
-	b=xOw95PeyLk2euwVlXROtxiIaJMCFgm8aZw3PZU5w8x13C8Y+8Koh5lunsd1NsJOBqo9X
-	 NrY3KVf2rw8Xw0PA82SA8VvCNUz4EFF8q+iTaWIBbYmSFdNTKW2DWph1DA87zhiEo3f8i
-	 dW2dP7rH+RoIL7kHl2JpOvQ4+Mxa9ydpPfcBJLcY+MTC+tuifs1wufN5rZtOXJJyx41aj
-	 lb8jfKRftEP7QVcor5/UTM+rvLB4w8Vqtkb227Ba8t7cY4Bn5rDwAABvXldhphPMmrZdW
-	 5N4b5kfKBQI5UVI11AR6b2iTEq6cnm8TLAN1RwuCV5qWeJvDReIRTOvQIrCoJkJCd5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891513;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=jTzjTMK0zBk9D/kIDgAzS9fVQBKcniDx5PVBMtEHCJk=;
-	b=UX08lyJVFtyQHY41srxikOjCw2z9Kg41vvqwcaEWuiHQL9pOvfhBuUYg4xefL4bvetbp
-	 VoBqOs/akhDpU1HqQmczV3AEus4dnCVIgJznKhtXZzGtrXV4LDqWHSjHP4kO10xSFRHru
-	 PtBQZfZNOqlgZQx6h4KwvxIA8dxwB/IU53mWuOr91ClC8fh82BTuBn+B9zbAacG0odYvT
-	 YDP300cJBmMagUO3Lq7ZptiwQxgRgX8hD3JRiJLWsPVjMmxVDOSj4VE6weTFJxafqhXnl
-	 rGW7fTjZsZ830SRntFeaJQAA6uzkjDjvwhEoyAaqdlUxTgo2PiVMRHzEl66unIOwzOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b="Q/Sy8ZBt";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797891533;
+	b=SW9y2MQkRIPx0qt4onw97I2W35u76dHRElfyPJI0tVY7MXOLor11fYF7P30ZT3gUd9JJ
+	 VDNOjqTqXzEWig07kbRFPFZN3wDUGtprziY5JSESdWhh9T4mvDGRo3oU+09E1y89ksdeH
+	 Lm9iD28VLbjawNVj0xB02VwgVHd47J1Qmutw0pz9bTIN6vYQYLiJoc2T24KUCaibIzPLd
+	 ZWKZ28zUSvaejudMTxl9TQNNpL9ANNBKrLtBiTxmbyy+ikRl9inXLvwMYDPMatxwH5LON
+	 VuFgZJvilUj6Tq5ybYblflB+zIVpzHHTKnHVqcA35tx94WY12F7DZqxATofDCFMgsfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891533;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Sw429RBA+P+Rx4VmpvBylCHJEgLfC32D7JyuA4Vgb4I=;
+	b=IcANlPPiRXueYkS501O1dIdChkNBTZt2Zf/xLS4ZR9CpX2O9eMcLRcXWhEa0d1ju0OMc
+	 8j94DZ3Dn+pVhYRs+fFtn6+AAbjbPPh9MEac5SxWgDTDJLCXzD4KcSGynoqJXIsvVKiug
+	 C9LnJyNoOxkb8T5zLZOAZJMSODeHOOUzcuJO9cDe08gJ8zdIij3FFib6tVAD2pXLz3oJ/
+	 OEmXpfmBn5tjXsI4jl9uzeO3R2bizbz8cgk70vV5g6V10LgS4nt2Bu/1IjCl841uAdZx+
+	 aG8ULRU2UkfnaR5LgWVMwHjAey3YhP05WlypkBsRJhZ2/aiktYeXL5OzbKs6LEW8fqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEDC606A31A;
-	Mon, 21 Dec 2026 22:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAEDC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Q/Sy8ZBt
-ARC-Seal: i=1; a=rsa-sha256; t=1797891367; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=A2VtNkPXQosXUoKvSuVbjehEmp/ILICNvSD4QBYyEEqEH/wCFfz/NJdN3kx11NF4reMnLuswqIO4mqPCIfj5+5UKXO4atXXtb7fGoBRa6co7/uFBiOQrUDVw7DPbR6eReLwo7lyZuan+4s9mYctmIGvHxKEzOD53wbIw6wK/aes=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797891367; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=jTzjTMK0zBk9D/kIDgAzS9fVQBKcniDx5PVBMtEHCJk=; 
-	b=OajwhpkyZ09eV7eCrqiSgIEtNwh9MuoP9NXJCVAG1evLiTAZppNutq8vBc2tftt0yFRb2YGXjWXRvzGoD92bCcWz5w+cK3jysKiTyCRHpYzyHY9RFzJPqS4KFpU9myR8/Duz1vx8exvk88Viys5TXU2pPOgESsswZH6F3gPLgNM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=Q/Sy8ZBtaiNpyfMLyHYRQJSO2NIZTeaLYMtCUzJtpRrMWs7+R7So36CPDp+0y2CLhniAOqQPFHvyNu/ttYh6LCKWKFT03T8n0meWV/bu5Yrf2fPJaTKF1ppRZRvlwI+5IIYL22TCWsQZgRGIpMyad5FlVui1+iNJDQqWzPCRom0=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=jTzjTMK0zBk9D/kIDgAzS9fVQBKcniDx5PVBMtEHCJk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797891365912907.5250875485739;
-	Mon, 21 Dec 2026 14:16:05 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH v2 3/9] hwmon: (it87) Add support for IT8696E
-Date: Mon, 21 Dec 2026 14:15:36 -0800
-Message-ID: <20261221221542.12374-4-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221221542.12374-1-brian@bmak.me>
-References: <20261221221542.12374-1-brian@bmak.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AC6606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AC6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5848dfa446eso104515b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:18:52 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797891532; x=1798496332;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sw429RBA+P+Rx4VmpvBylCHJEgLfC32D7JyuA4Vgb4I=;
+        b=myMoh8oGS84aaIHeyp1HOOSC+OUzEVVpElCOT/P9KFrVJCdbK6GR4unzJW5xY8htQB
+         /42GLBa6dHMIMOF4rcKpm8emjCQWXhD/LuI0FxKK6F4M6xSFYrKSjzjaPcKFfX3djiLw
+         mmMHfdMfrPNF0U7vAUXhb0qHIcMDHoPbTCSJLtcgsUK25hnnV+5PY8GYtf+AKoPNiNv0
+         3IDOX9hjbuyUhM6gwAVUQasB0/FDrcyWu9TuwMI9KY8/CwCYfDU0cwc7V5lIU1abnAMo
+         ZCNguoWbssrzCi1bXRMfb1pdRFYN1BUrpmr4817IGrxPdB44C5BpriBNqZ4F62A8LJ2z
+         QS8w==
+X-Forwarded-Encrypted: i=1; AL+hErEmd7LO0k5bPYCnJk++daw652vhMJoqb+qfKJAghnzdHRbQArMkab7R5Xwe1QqvLCTnKOhsK0DwfCYl9II=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJT8pYk6WhyXnT2aV5B/QOk3fl6vzyZEHCjSuqJ9lqAZbt7JJ7
+	JFpH7/6Lx/6c1bbEYV+8oUEklg38N62+P+HDcYt+hy0O0e9+2j0XYOpQb/iK9jhLIsTKwT3iekm
+	Yl7gP/rb1nIRnWjhCAOIdWZFAl7EbZn2v79FewmIX20rrUaKiSoiT7bpG4DQ=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,210 +58,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+X-Received: by 2002:a05:6808:c1fb:b0:57f:870e:faf4 with SMTP id
+ 5614622812f47-5899e8b1f2amr174882b6e.64.1797891531884; Mon, 21 Dec 2026
+ 14:18:51 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:18:51 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b29a5cb.17e21be8.380889.02ca.GAE@google.com>
+Subject: [syzbot] [jffs2?] kernel BUG in jffs2_garbage_collect_live
+From: syzbot <syzbot+6751ba7484ee88502b59@syzkaller.appspotmail.com>
+To: dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
+	linux-mtd@lists.infradead.org, richard@nod.at, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Add support for the ITE IT8696E Super I/O chip, which is used on recent
-Gigabyte boards. Its hardware monitoring registers are close to those of
-the IT8689E, with a 12mV ADC, 16-bit fans, six fans, six PWM channels, six
-temperature inputs, and AVCC3 on in9. It uses the extended PWM temperature
-map, with seven temperature sources.
+Hello,
 
-No datasheet is available. The chip parameters match those used by the
-out-of-tree it87 driver [1].
+syzbot found the following issue on:
 
-The location of the temperature sensor type configuration is not known, so
-do not report or allow changing the sensor types.
+HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=12829f9b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=6f08896d5db00402
+dashboard link: https://syzkaller.appspot.com/bug?extid=6751ba7484ee88502b59
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=169b88ed580000
 
-One step of the fan curve slope is 1 pwm per degree C on this chip, not
-1/8 pwm as on some other chips. The driver only passes on the register
-value, so just mention this in a comment.
+AI-generated root cause summary:
+JFFS2 hits `BUG()` at `fs/jffs2/gc.c:582` in `jffs2_garbage_collect_live()` when
+a non-obsolete raw node on `f->inocache->nodes` (`0x0001f31c` for ino #2) is
+absent from `f->metadata`, `f->fragtree`, and `f->dents`. Three callers of
+`jffs2_add_full_dnode_to_inode()` fail to mark `raw` obsolete and free the newly
+written `jffs2_full_dnode` when insertion into `f->fragtree` fails (e.g.,
+`-ENOMEM` in `new_fragment()`, reachable under memory pressure or
+`CONFIG_FAILSLAB=y`): `jffs2_garbage_collect_dnode()` (`fs/jffs2/gc.c:1394`),
+`jffs2_garbage_collect_hole()` (`fs/jffs2/gc.c:1115`), and `jffs2_do_setattr()`
+(`fs/jffs2/fs.c:164`). Once `jffs2_write_dnode()` links `new_fn->raw` onto
+`f->inocache->nodes`, an unchecked failure leaves that raw node live on flash
+and in `f->inocache->nodes` without adding it to `f->fragtree`, so a later GC
+pass over its eraseblock triggers `BUG()`. The exact pre-crash allocation
+failure is not preserved in the truncated report header (and the attached C
+reproducer targets a separate `INO_STATE_CLEARING` race at `fs/jffs2/gc.c:226`),
+so these unchecked error paths are the verified mechanism capable of producing
+this invariant violation on the write/GC path.
 
-The chip uses the generic pin configuration code path in it87_find(). AVCC3
-is always reported on in9, so do not label in3 as AVCC as well.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6751ba7484ee88502b59
 
-On Gigabyte boards such as the Z890 AORUS ELITE WIFI7, the ACPI tables
-claim the I/O ports of the chip, and the driver only loads with
-ignore_resource_conflict=1.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+6751ba7484ee88502b59@syzkaller.appspotmail.com
 
-[1] https://github.com/frankcrawford/it87
+RAX: ffffffffffffffda RBX: 00007ff385a35fa0 RCX: 00007ff3857a9c99
+RDX: 00000000fffffdab RSI: 0000200000004a00 RDI: 0000000000000004
+RBP: 00007ff38583c203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff385a36038 R14: 00007ff385a35fa0 R15: 00007ffc1ccd7b18
+ </TASK>
+jffs2: Raw node at 0x0001f31c wasn't in node lists for ino #2
+------------[ cut here ]------------
+kernel BUG at fs/jffs2/gc.c:582!
+Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+CPU: 1 UID: 0 PID: 7152 Comm: syz.1.227 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:jffs2_garbage_collect_live+0x3496/0x34d0 fs/jffs2/gc.c:582
+Code: 00 9a aa 8c e8 5b 47 ba fd 90 0f 0b e8 23 01 5d fe 90 0f 0b e8 1b 01 5d fe 90 0f 0b e8 13 01 5d fe 90 0f 0b e8 0b 01 5d fe 90 <0f> 0b e8 03 01 5d fe 48 c7 c7 60 98 aa 8c 48 c7 c6 15 16 e2 8e e8
+RSP: 0018:ffffc9000bb87120 EFLAGS: 00010293
+RAX: ffff888025870000 RBX: 0000000000000002 RCX: 0000000000000000
+RDX: ffff888025870000 RSI: 0000000000000002 RDI: 0000000000000001
+RBP: ffffc9000bb87470 R08: ffffc9000bb86ea7 R09: 1ffff92001770dd4
+R10: dffffc0000000000 R11: fffff52001770dd5 R12: fffff52001770e40
+R13: 0000000000000000 R14: ffff88805a217900 R15: dffffc0000000000
+FS:  00007ff3866f66c0(0000) GS:ffff888122d70000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00002000000c6000 CR3: 000000007d1d4000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ jffs2_garbage_collect_pass+0x1ab0/0x2170 fs/jffs2/gc.c:464
+ jffs2_reserve_space+0x4d8/0xd10 fs/jffs2/nodemgmt.c:171
+ jffs2_write_inode_range+0x201/0xe50 fs/jffs2/write.c:362
+ jffs2_write_end+0x667/0xf60 fs/jffs2/file.c:299
+ generic_perform_write+0x69d/0x9e0 mm/filemap.c:4447
+ generic_file_write_iter+0xae/0x330 mm/filemap.c:4569
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:672
+ ksys_write+0x150/0x270 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007ff3857a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ff3866f6028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007ff385a35fa0 RCX: 00007ff3857a9c99
+RDX: 00000000fffffdab RSI: 0000200000004a00 RDI: 0000000000000004
+RBP: 00007ff38583c203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff385a36038 R14: 00007ff385a35fa0 R15: 00007ffc1ccd7b18
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:jffs2_garbage_collect_live+0x3496/0x34d0 fs/jffs2/gc.c:582
+Code: 00 9a aa 8c e8 5b 47 ba fd 90 0f 0b e8 23 01 5d fe 90 0f 0b e8 1b 01 5d fe 90 0f 0b e8 13 01 5d fe 90 0f 0b e8 0b 01 5d fe 90 <0f> 0b e8 03 01 5d fe 48 c7 c7 60 98 aa 8c 48 c7 c6 15 16 e2 8e e8
+RSP: 0018:ffffc9000bb87120 EFLAGS: 00010293
+RAX: ffff888025870000 RBX: 0000000000000002 RCX: 0000000000000000
+RDX: ffff888025870000 RSI: 0000000000000002 RDI: 0000000000000001
+RBP: ffffc9000bb87470 R08: ffffc9000bb86ea7 R09: 1ffff92001770dd4
+R10: dffffc0000000000 R11: fffff52001770dd5 R12: fffff52001770e40
+R13: 0000000000000000 R14: ffff88805a217900 R15: dffffc0000000000
+FS:  00007ff3866f66c0(0000) GS:ffff888122c70000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fd74f759ff8 CR3: 000000007d1d4000 CR4: 00000000003526f0
 
-Signed-off-by: Brian Mak <brian@bmak.me>
+
 ---
- Documentation/hwmon/it87.rst | 30 ++++++++++++++++++++----------
- drivers/hwmon/Kconfig        |  4 ++--
- drivers/hwmon/it87.c         | 28 +++++++++++++++++++++++++---
- 3 files changed, 47 insertions(+), 15 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/Documentation/hwmon/it87.rst b/Documentation/hwmon/it87.rst
-index defbcff4d5b8..8539dc66793a 100644
---- a/Documentation/hwmon/it87.rst
-+++ b/Documentation/hwmon/it87.rst
-@@ -57,6 +57,14 @@ Supported chips:
- 
-     Datasheet: Not publicly available
- 
-+  * IT8696E
-+
-+    Prefix: 'it8696'
-+
-+    Addresses scanned: from Super I/O config space (8 I/O ports)
-+
-+    Datasheet: Not publicly available
-+
-   * IT8705F
- 
-     Prefix: 'it87'
-@@ -259,10 +267,11 @@ motherboard models.
- Description
- -----------
- 
--This driver implements support for the IT8603E, IT8607E, IT8620E, IT8623E, IT8628E,
--IT8686E, IT8689E, IT8705F, IT8712F, IT8716F, IT8718F, IT8720F, IT8721F, IT8726F,
--IT8728F, IT8732F, IT8758E, IT8771E, IT8772E, IT8781F, IT8782F, IT8783E/F,
--IT8786E, IT8790E, IT8792E/IT8795E, IT87952E and SiS950 chips.
-+This driver implements support for the IT8603E, IT8607E, IT8620E, IT8623E,
-+IT8628E, IT8686E, IT8689E, IT8696E, IT8705F, IT8712F, IT8716F, IT8718F,
-+IT8720F, IT8721F, IT8726F, IT8728F, IT8732F, IT8758E, IT8771E, IT8772E,
-+IT8781F, IT8782F, IT8783E/F, IT8786E, IT8790E, IT8792E/IT8795E, IT87952E,
-+and SiS950 chips.
- 
- These chips are 'Super I/O chips', supporting floppy disks, infrared ports,
- joysticks and other miscellaneous stuff. For hardware monitoring, they
-@@ -312,8 +321,9 @@ with ``ignore_resource_conflict=1``.
- The IT8620E and IT8628E are custom designs, hardware monitoring part is similar
- to IT8728F. It only supports 16-bit fan mode. Both chips support up to 6 fans.
- 
--The IT8686E and IT8689E support newer autopwm, 12mV ADC, 16-bit fans, six fans, six PWM
--channels, PWM frequency 2, six temperature inputs, and AVCC3 (in9).
-+The IT8686E, IT8689E, and IT8696E support newer autopwm, 12mV ADC, 16-bit fans,
-+six fans, six PWM channels, PWM frequency 2, six temperature inputs, and AVCC3
-+(in9). The temperature sensor types are not reported for the IT8696E.
- 
- The IT8790E, IT8792E/IT8795E and IT87952E support up to 3 fans. 16-bit fan
- mode is always enabled.
-@@ -342,14 +352,14 @@ of 0.016 volt.  IT8603E, IT8721F/IT8758E and IT8728F can measure between 0 and
- 2.8 volts with a resolution of 0.0109 volt.  The battery voltage in8 does not
- have limit registers.
- 
--On the IT8603E, IT8620E, IT8628E, IT8686E, IT8689E, IT8721F/IT8758E, IT8732F, IT8781F,
--IT8782F, and IT8783E/F, some voltage inputs are internal and scaled inside the
--chip:
-+On the IT8603E, IT8620E, IT8628E, IT8686E, IT8689E, IT8696E, IT8721F/IT8758E,
-+IT8732F, IT8781F, IT8782F, and IT8783E/F, some voltage inputs are internal and
-+scaled inside the chip:
- 
- * in3 (optional)
- * in7 (optional for IT8781F, IT8782F, and IT8783E/F)
- * in8 (always)
--* in9 (IT8603E, IT8622E, and IT8689E: always AVCC3;
-+* in9 (IT8603E, IT8622E, IT8689E, and IT8696E: always AVCC3;
-   IT8686E: AVCC3 if enabled; others: optional)
- 
- The driver handles this transparently so user-space doesn't have to care.
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 2513ad19b0f5..bd2c80bdeb0e 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -963,8 +963,8 @@ config SENSORS_IT87
- 	  If you say yes here you get support for ITE IT8705F, IT8712F, IT8716F,
- 	  IT8718F, IT8720F, IT8721F, IT8726F, IT8728F, IT8732F, IT8758E,
- 	  IT8771E, IT8772E, IT8781F, IT8782F, IT8783E/F, IT8786E, IT8790E,
--	  IT8603E, IT8607E, IT8620E, IT8623E, IT8628E, IT8686E, and IT8689E
--	  sensor chips, and the SiS950 clone.
-+	  IT8603E, IT8607E, IT8620E, IT8623E, IT8628E, IT8686E, IT8689E,
-+	  and IT8696E sensor chips, and the SiS950 clone.
- 
- 	  This driver can also be built as a module. If so, the module
- 	  will be called it87.
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index c205353b8bd1..3590a85fb397 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -19,6 +19,7 @@
-  *            IT8628E  Super I/O chip w/LPC interface
-  *            IT8686E  Super I/O chip w/LPC interface
-  *            IT8689E  Super I/O chip w/LPC interface
-+ *            IT8696E  Super I/O chip w/LPC interface
-  *            IT8705F  Super I/O chip w/LPC interface
-  *            IT8712F  Super I/O chip w/LPC interface
-  *            IT8716F  Super I/O chip w/LPC interface
-@@ -68,7 +69,8 @@
- 
- enum chips { it87, it8712, it8716, it8718, it8720, it8721, it8728, it8732,
- 	     it8771, it8772, it8781, it8782, it8783, it8786, it8790,
--	     it8792, it8603, it8607, it8613, it8620, it8622, it8628, it8686, it8689, it87952 };
-+	     it8792, it8603, it8607, it8613, it8620, it8622, it8628, it8686,
-+	     it8689, it8696, it87952 };
- 
- static struct platform_device *it87_pdev[2];
- 
-@@ -170,6 +172,7 @@ static inline void superio_exit(int ioreg, bool noexit)
- #define IT8628E_DEVID 0x8628
- #define IT8686E_DEVID 0x8686
- #define IT8689E_DEVID 0x8689
-+#define IT8696E_DEVID 0x8696
- #define IT87952E_DEVID 0x8695
- 
- /* Logical device 4 (Environmental Monitor) registers */
-@@ -600,6 +603,17 @@ static const struct it87_devices it87_devices[] = {
- 		.num_temp_map = 3,
- 		.smbus_bitmap = BIT(1) | BIT(2),
- 	},
-+	[it8696] = {
-+		.name = "it8696",
-+		.model = "IT8696E",
-+		.features = FEAT_NEWER_AUTOPWM | FEAT_12MV_ADC | FEAT_16BIT_FANS
-+		  | FEAT_TEMP_OFFSET | FEAT_SIX_FANS | FEAT_IN7_INTERNAL
-+		  | FEAT_SIX_PWM | FEAT_PWM_FREQ2 | FEAT_SIX_TEMP | FEAT_AVCC3
-+		  | FEAT_NEW_TEMPMAP,
-+		.reg_pwm = IT87_REG_PWM,
-+		.num_temp_map = 7,
-+		.smbus_bitmap = BIT(1) | BIT(2),
-+	},
- 	[it87952] = {
- 		.name = "it87952",
- 		.model = "IT87952E",
-@@ -1036,7 +1050,8 @@ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
- 						IT87_REG_AUTO_TEMP(nr, i));
- 		/*
- 		 * 0: start pwm value (base + 3)
--		 * 1: pwm slope (base + 4, 1/8th pwm)
-+		 * 1: pwm slope (base + 4), 1 pwm per degree C on IT8696E,
-+		 *    1/8 pwm per degree C on some other chips
- 		 *
- 		 * The start pwm value and the manual duty cycle share a
- 		 * register. In manual mode, keep the last known start value.
-@@ -1402,6 +1417,9 @@ static int get_temp_type(struct it87_data *data, int index)
- 		if (!(reg & 0xc0) && index == 3)
- 			type = ttype;
- 		break;
-+	case it8696:
-+		/* Sensor type configuration is unknown, do not report it */
-+		return 0;
- 	default:
- 		break;
- 	}
-@@ -3027,6 +3045,9 @@ static int __init it87_find(int sioaddr, unsigned short *address,
- 	case IT8689E_DEVID:
- 		sio_data->type = it8689;
- 		break;
-+	case IT8696E_DEVID:
-+		sio_data->type = it8696;
-+		break;
- 	case IT87952E_DEVID:
- 		sio_data->type = it87952;
- 		break;
-@@ -3481,7 +3502,8 @@ static int __init it87_find(int sioaddr, unsigned short *address,
- 			sio_data->need_in7_reroute = true;
- 			pr_notice("Routing internal VCCH5V to in7\n");
- 		}
--		if (reg & BIT(0))
-+		/* in3 is not AVCC if AVCC3 is always reported on in9 */
-+		if ((reg & BIT(0)) && !has_avcc3(config))
- 			sio_data->internal |= BIT(0);
- 		if (reg & BIT(1))
- 			sio_data->internal |= BIT(1);
--- 
-2.56.1
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
