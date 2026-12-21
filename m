@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878058;
-	b=HR31XkIkKb1rfquvjrXu3TzysvYqJrBDOU0gykPrK1IIMRqGyOJ7PBrvoXL1aPR8ShrO
-	 cU8IkagVrZUkC0hdtlX60N/uZ2Xz99mPpteNypAm0okXzm7h6L/ADvmxXiKRQwMrpH3rS
-	 boDAinvl+zBR7GuXVsrYFZN8PBqnKiZkkAXH+/1FMSkWVoDKPx7j2IMf9lma0nBJZE+GI
-	 /Ll8gOBRab7NeDCaX+1mFaQ5SSuT6LybicKX7TkrQ9nfFrQK0Km9u1hswDnWYzbvyWw4J
-	 PL8RtfnqbRQX67ZmnWA4FBfpuGDeHj5veNY68yfQYes26NhvHIWqn7TscYe12FSrQ3A==
+	t=1797878095;
+	b=lZDTAehFrAeqOZkcRbANwxozFuPF2SPV6VZ7FCGVWMZTGI1PMv8YUm4Xq/6lrdozadVp
+	 C65Cos9F1sjW5AO30R4nD9T627cdrPmOIG21TKVxGrbjTFFr1j8ioJuAk3vDiG/wqVf+s
+	 6k9PQuFCWQMzCYEFfWQ0R5ycv0ewA8Y051EMh/Xspt4nx5zJ9Rij0ppiXK/Dx97GYvLFw
+	 PhYsQgpECRGJmkgs9BpHQZ79W/KBmV9d8SM0qxrteRCTvaUvO3ymnhbyOOEMN2grtACRl
+	 yMLnmoroWT/8zswsv+W8ceC7069t+i7ZtTML9geptHN4DHyBA8NNJNdxP0W9F45hZMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878058;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=F4jVTc3GVWO+vph9nyk9lC9kxiwanHHAbiNXEwpIAjM=;
-	b=ZakpM8wcE2MzdNJNfkmGPprrvTgQMEvPhH+Xjo16GKOGpwr6IO+QmsmrU5QjwXokBT7f
-	 XSBVK7goyI8pt4aDOmymT4bHdyTssia/gieJuBEMZRT/TuI5Jp/JRlw7SFc8EAJNQqE1u
-	 pzpUayUqpKWlJb/t5VOBMP0otmqm/1uf3Bo75MgGso6uDUcsoASAuaMnZ1uUVSfV9PnDO
-	 AFJVT7WCiHmy8FV/SirIHSCg2evn4IFQMf6hBfUzpestb2akEWP1kO0XNTDxMfoF4HGnj
-	 D2IzpCqSXJ3InLHun67FCc7P/W8SvPqy0Ydfoc0VouMoPNPdqcKpmvaiRrdiL/l9sZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878095;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JsLjRtYx8DXl/DVUXK0yBs0xng2002UqNVoAsnvaiYk=;
+	b=qvEg8YfNJwwsD0L7OXx8E2hGRzdSxDzrNp5jwS+jwvQpbqIAgZ+7TBbZj0IPO7M0wSSU
+	 e6cOgjB104N0JHp1OMBSkX6/gAtfwpMbVWI9I046IsiwuFkfDBugDv8AYqpD8fmAPOHnn
+	 idVxS89z0wIoaqFHymGfuFbVEcEGzxu45NYbdWDztWBDiYOe6W+ZM9fXM7hVc44AbL7xx
+	 fbE+VBR7QginToUIUxcpRqmFoRQ+IuMcnAwp9TRahkvlfQwnW4Y636ZA+W1iR9/6ZvYJn
+	 +wQM7XJNHs7svq7gCOFK5GJZolfn+qkjNbbVOwV6fYEVcrUO83KA8cnMu1TPugh5/3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=std2JQpK;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GY54y77B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA506072073
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA506072073
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39974606B9AE;
+	Mon, 21 Dec 2026 18:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=std2JQpK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 581851A1B00
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:34:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2DACC60360;
-	Mon, 21 Dec 2026 18:34:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6CD9B103C1963;
-	Mon, 21 Dec 2026 19:34:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797878050; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=F4jVTc3GVWO+vph9nyk9lC9kxiwanHHAbiNXEwpIAjM=;
-	b=std2JQpK70uwvPuCnn/yBnoTC+ki9pZYOkGk9YYLOpwTqQyg2WW0YthxqGKvYmo59hv8tk
-	94rGg2iSY9xWOax/hPd4pVMKdngBm9jajLtscvkyHhKGi7JWfes/YMPQ3Mt03hEAdXT0DV
-	QOnXDIGYr24hDE8F2UHQlOivBVHkjHujzevrV8qx0WZOcusuBTSNpYHb2XzB/A205SmSFQ
-	bkcjaJu6c7IrQGeyEAqVCI5c/ozdpCVlr/ugicucUe6od/JItMbBCYtY+ALyouDJwANJx8
-	DRWlr+faq+/lqZxX2UpvvLn/49CH1IYxQFMjBdbgxwsYqr3D7jzdm2+MMbs38g==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GY54y77B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4F5B1F000D9;
+	Mon, 21 Dec 2026 18:34:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878094;
+	bh=JsLjRtYx8DXl/DVUXK0yBs0xng2002UqNVoAsnvaiYk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GY54y77BAuwJqMgLrjRyK8aOiRfSFP0zKMo+pXZYKGchb8Esafzq4L3sBfNLP5cyq
+	 5FdTxBG0cQ5GRarFQfjiOhHpFnilu8UbnBlWvHS7csIYZqomEPsKEtVZF0Q7DXA1PK
+	 N/fuKUcTLKN95bF/R/gdldX0rULpMNcqV73c9b/HU5MeiEIqKiem32mgGGan8tCiPg
+	 Sy7/YRgeZDFtd88BBJsXRtwNBth60ppkAuEuUut8S6JpFvgPWvfRVoUxXdBym7pbnB
+	 bSXfSyDj02i+5kzI5EYJ5/ilqN1JLD9tTwgwY+Ttol8h6tMorp07c+xLr88e0oRgYQ
+	 f8YroXsy4rGmA==
+Date: Mon, 21 Dec 2026 13:34:51 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Michael Kelley <mhklinux@outlook.com>
+Cc: Linux on Hyper-V List <linux-hyperv@vger.kernel.org>,
+	"wei.liu@kernel.org" <wei.liu@kernel.org>,
+	"mukeshrathor@linux.microsoft.com" <mukeshrathor@linux.microsoft.com>,
+	"magnuskulke@linux.microsoft.com" <magnuskulke@linux.microsoft.com>,
+	"dblanzeanu@linux.microsoft.com" <dblanzeanu@linux.microsoft.com>,
+	John Starks <jostarks@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Nuno Das Neves <nunodasneves@linux.microsoft.com>,
+	Muminul Islam <muislam@microsoft.com>,
+	Anatol Belski <anbelski@linux.microsoft.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] mshv: Add an ioctl to scrub partition state
+Message-ID: <e9c517cc-2f82-4228-8cb4-1bbf7a5c4f98-hamza@kernel.org>
+References: <20261029062801.28598-2-wei.liu@kernel.org>
+ <179727275739.991049.2509511357597618007.b4-ty@b4>
+ <MN2PR02MB68634F033D66E07FAB3BFAF9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,133 +68,22 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 19:34:08 +0100
-Message-Id: <DNQMKTCBB9AW.3C7QM2F5XJZ3D@bootlin.com>
-Subject: Re: [PATCH 14/21] MIPS: SNI: fix the ISA cascade interrupts with
- forced threading
-Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: <sashiko-reviews@lists.linux.dev>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-14-860f28dc63e9@bootlin.com>
- <sashiko-outbox-281680@kernel.org>
-In-Reply-To: <sashiko-outbox-281680@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <MN2PR02MB68634F033D66E07FAB3BFAF9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
 
-Hello sashiko-bot,
+On Sat, Dec 19, 2026 at 08:50:20PM +0000, Michael Kelley wrote:
+> I'm confused about the status of this patch. What got applied to 
+> hyperv-next was v1 of the patch. But there's a v2 RESEND [1] that
+> seems to be the latest version, with additional Sashiko comments on
+> that v2 RESEND. Should be v1 be un-applied until v2 (or a v3) is ready?
+> 
 
-On Mon Dec 21, 2026 at 2:20 PM CET,  wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] mips/sni: i8259A_lock taken with IRQs enabled in
->   sni_isa_irq_handler()
-> - [Medium] mips/sni: threaded ISA cascade breaks i8259 IRQF_TIMER and
->   get_irq_regs()
-> --
->
-> commit 68a8ead0eb285595f8c5ec1353deda509178eb5c
-> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
->
-> MIPS: SNI: fix the ISA cascade interrupts with forced threading
->
-> This commit marks the SNI PCIT and RM200 ISA cascade interrupt handlers
-> IRQF_NO_THREAD, while keeping the shared A20R ISA cascade handler
-> force-threaded and switching sni_isa_irq_handler() to
-> generic_handle_irq_safe().
->
->> diff --git a/arch/mips/sni/a20r.c b/arch/mips/sni/a20r.c
->> index eeeec18c420a6..fa1de0cac66b5 100644
->> --- a/arch/mips/sni/a20r.c
->> +++ b/arch/mips/sni/a20r.c
->> @@ -227,6 +227,10 @@ void __init sni_a20r_irq_init(void)
->>  		irq_set_chip_and_handler(i, &a20r_irq_type, handle_level_irq);
->>  	sni_hwint =3D a20r_hwint;
->>  	change_c0_status(ST0_IM, IE_IRQ0);
->> +	/*
->> +	 * This line is shared with the 53c710 SCSI controller. IRQF_NO_THREAD
->> +	 * would prevent sharing it with a handler that is force-threaded.
->> +	 */
->>  	if (request_irq(SNI_A20R_IRQ_BASE + 3, sni_isa_irq_handler,
->>  			IRQF_SHARED, "ISA", sni_isa_irq_handler))
->>  		pr_err("Failed to register ISA interrupt\n");
->
-> [Severity: Medium]
-> Can keeping the A20R ISA cascade force-threaded cause a NULL pointer
-> dereference when the i8253 PIT timer fires?
->
-> plat_time_init() registers timer_interrupt() on i8259 IRQ 0 with
-> IRQF_TIMER via setup_pit_timer().  generic_handle_irq_safe() only disable=
-s
-> local IRQs without calling irq_enter() or populating irq_regs, so child
-> handlers run in the IRQ thread with get_irq_regs() returning NULL.
->
-> When the PIT clockevent runs in periodic mode, timer_interrupt() ->
-> tick_handle_periodic() -> tick_periodic() passes get_irq_regs() to
-> user_mode(), which on MIPS dereferences regs->cp0_status.  In oneshot
-> mode, tick_nohz_handler() sees NULL regs and skips tick_sched_handle().
->
-> Demultiplexing the i8259 cascade in hardirq context, as in pcimt_hwint1()=
-,
-> would preserve hardirq context and get_irq_regs() for child interrupts.
+As it turns out, the issue Sashiko reported on v1 isn't actually
+reproducible, so the extra code from v2 isn't actually nessacary (and
+that is why v1 was applied as is).
 
-OK this looks correct. This is all pretty old code and migrating to
-threaded interrupts sounds complex.
-
-Instead let's do as sashiko recommends: we route to SCSI or ISA from
-a20r_hwint() using i8259_irq() to check for an ISA irq.
-
->> diff --git a/arch/mips/sni/irq.c b/arch/mips/sni/irq.c
->> index dec89afc98863..8f4385ccfdc91 100644
->> --- a/arch/mips/sni/irq.c
->> +++ b/arch/mips/sni/irq.c
->> @@ -35,7 +35,8 @@ irqreturn_t sni_isa_irq_handler(int dummy, void *p)
->>  	if (unlikely(irq < 0))
->>  		return IRQ_NONE;
->> =20
->> -	generic_handle_irq(irq);
->> +	/* Force-threaded on A20R, see sni_a20r_irq_init() */
->> +	generic_handle_irq_safe(irq);
->>  	return IRQ_HANDLED;
->>  }
->
-> [Severity: High]
-> Does i8259_irq() acquire i8259A_lock with local IRQs enabled on A20R unde=
-r
-> CONFIG_PREEMPT_RT?
->
-> irq_forced_thread_fn() leaves local IRQs enabled on CONFIG_PREEMPT_RT, an=
-d
-> sni_isa_irq_handler() calls i8259_irq() before generic_handle_irq_safe()
-> disables them.  i8259_irq() takes raw_spin_lock(&i8259A_lock) without
-> disabling IRQs, whereas i8259A_chip callbacks take it in hardirq context:
->
-> irq_forced_thread_fn()
->   sni_isa_irq_handler()
->     i8259_irq()
->       raw_spin_lock(&i8259A_lock)
->       <hardirq>
->         ...
->           disable_irq_nosync()
->             disable_8259A_irq()
->               raw_spin_lock_irqsave(&i8259A_lock, ...)  <-- spins forever
->
-> This triggers a lockdep hardirq-safe to hardirq-unsafe warning on every
-> A20R ISA interrupt and can deadlock the CPU.  Disabling local IRQs around
-> both i8259_irq() and generic_handle_irq(), or using
-> raw_spin_lock_irqsave() in i8259_irq(), would avoid this.
-
-Yes that report is correct. By moving the i8259_irq() to a20r_hwint() we
-also fix this part.
-
-Thanks,
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+> Michael
+> 
+> [1] https://lore.kernel.org/linux-hyperv/20261214164858.861149-1-hamza@kernel.org/
