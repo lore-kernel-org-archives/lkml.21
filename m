@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873729;
-	b=VZRvH2vul1A0cQvX7i0jiuG3PlspqS3wfQtwQtjOuQtu/CIrw4ecWavBYY9fWrz/Z7YA
-	 TIfm9ZtPFjclWaWiEPXdGQiw+rZtmPKAYEvLcQNmA+FOoS+bKBMQckmeHWWrrTa+Wlng5
-	 +/TBI22zRGrnXGGXW2/L6h6bxkrbBthA9bvG2HirYwxuaUJeyeNbntN5/MUTXhi7dZqmK
-	 1V4naTIp9t5oljSHzfGitI95K6neHsf62TEJf+4nJ6y5uwO+R/9ubxU0Y/DQxvE8Irsck
-	 fOuAfN1jNA2VdIaSjbH/6pJnjl+ybVe3vNL2sJkHb7AlWtkitvyYW4GsMSdy8nZQ96Q==
+	t=1797873735;
+	b=xuTVa6Aaa9sbHpDHtEz+lJcFye8VfVlvHCY1ZcAEFyJ2vFK04dnhYJNWjfuGCCUPfdcj
+	 I9IKQ6AFlTG69V1i1OcF2KDuJcZ0MhsmhLEDgHKa8Qq7tVBjZkLeZmhlTwIDgr3wGC5g/
+	 QlURpHH1BDQzX1goIrSALZ5lN2N9E9o3Em5BYtx786rSh21X+ZMOGB2E8TXhnQYOfN5tg
+	 eomazek7pcIc1Z7BuxhS6lR9/JXpyQPwITAR+wLWAGgcDnm6De70ayMTpRj5w2CW3tdZi
+	 AoPqWJoFipN2LS1WVHtu3+VxeSVzg/pdfG586beO55jwcmaKIvqJzS+hN0dXY5S20KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
-	b=kzl2MgBQNchCtFpkDd1UXW4WzUU5sOvgimNcjOIZM6D8oGwVtZTrq1Xs9J4LWxFOMQmq
-	 fDudiEo21KSll7G5xhkZeTKqK53mdE5m6dU6qyFujSMTmeMK7DE2YoO/5ZusuFSwKhLk/
-	 PLGCYmlFMa58h3axJEtV9P5lYz219L97UHfZufAyKNCdnAkqQwR/96DbOXWxbFWX3cFu9
-	 6KHpowAUXWaUb6+9FaarV+vpjNltun05odKhxJWulesY7qrKnkR0gJcAGu4w+wRW+6cff
-	 wX80XjlSOuXcLLUN/srn58MQUsc3UfG0C2x/tpvo8tgNMTtQrhqWsF3SNSscoK1Vnng==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=PcA8FrvED8SBj5ReTJoQVxjuz1yAbCISdsj7S0jAoT0=;
+	b=mZCVtMaWkydWznGhbUL3uP3+7c8Dfl8R9cHElcwzUe4loEsThyjJoGzauQ1N8cd1KEEQ
+	 6NwsTPkCPFeSLBBEokJBLQLAjJcYwKlhZwgqXffNOAGGFIc7GvfJBvC9Qs9qENaeDdz0y
+	 Hf05JJWPjazjQjspEBRd5afZp9nqKVUNIz+blhXJZYc6qC4qNmKZVl+H1okrQsR9tRq2K
+	 Fg/WYcF5YVIgBWd1bDSWGRg9ZpJXvK7fyGn5TfgfQYccmuQOt40P/KAT/XVCXkOeSyUD9
+	 oGUsXhLSWX3ohnFrYVf/8TfEnAqZRWQ6o4YlSH3ixPs4JjaJZeL4DAPU2xrGppE6cjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRnqSifb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D8760AE6C2;
-	Mon, 21 Dec 2026 17:22:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24C1607FD64;
+	Mon, 21 Dec 2026 17:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D911D1F00AC4;
-	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRnqSifb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519661F00AE8;
+	Mon, 21 Dec 2026 17:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873728;
-	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
+	s=k20260515; t=1797873735;
+	bh=PcA8FrvED8SBj5ReTJoQVxjuz1yAbCISdsj7S0jAoT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mA1ZTQBYa8L5z2jcESCJb9XX8uS2sP1AjMDP2f72g6NEpk78/PEZLLtCXjhTms24u
-	 gFYJQY8Zx8Ejp6rGChbu8eU979GmK0D84At+IietvlXvA0Lf++UOuxcR18o2cmGFog
-	 T1IhwuX1x9GINXghfIQoDZEMlodMuFtfSnYJhn6m7EFdkxnaZmA0P0UCjqEyaCsovs
-	 dmK8D6Y0gN+/QYq9vmydEohFpJoICJOrRU+XyHuVGAx1OeEpkFvkt3ouXOrK4v6Uwp
-	 CnmCYXs5UvSnjuvI7BRlChOI+RedMu0Rc+fuqrmXpcC7QJ66NvQ5ERiDZB4ts76BEn
-	 3U8l+WkrseYTA==
+	b=eRnqSifbuegeB7RRTO1ANv3nT5d9sRFCKPAiW9W/5qNfknL7HRCG1HrmK4o7atiBu
+	 Zt7BMeSXv31DIqPlbELQ2KdqMmWGeKeM9KB6NK8+uPAtGe3v8oTIsD7pXni21KJp8J
+	 VDWV+v2KZmomqh4CEdEhrrUhdf2hYbo4QnH6+q/GaQEOgK7oLdPcaage5Me83B/zoc
+	 Yw+rLpSItyPuMaB4JlNemoXPnoC39Inmwfdaxx7yxvOG9vetjwSIYybwZHERISGHYs
+	 KhmUlNUvPJQNSVA9Nj2xXR5Dos4GLq1lrLSgYXW+g8NeCHcdDls0pW/CoS51oXSknA
+	 2togrFPiGtzhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: Candice Li <candice.li@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] power: supply: restore hwmon if extension update fails
-Date: Mon, 21 Dec 2026 11:53:25 -0500
-Message-ID: <20261221171316.1184659-290-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: declare MEC_1 and RLC firmware in gfx_v12_1
+Date: Mon, 21 Dec 2026 11:53:29 -0500
+Message-ID: <20261221171316.1184659-294-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,332 +69,347 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: Candice Li <candice.li@amd.com>
 
-[ Upstream commit c996fa11ce8616aa3e8f5ebc34aa31a73dafac60 ]
+[ Upstream commit 27098e6d31bc8d5fdab50007b4acb51a92c4ff2f ]
 
-power_supply_update_sysfs_and_hwmon() removes the existing hwmon group
-before recreating it. If recreation fails, register_extension() rolled
-back the extension but left hwmon absent.
+Declare MEC_1 and RLC firmware in gfx_v12_1 with MODULE_FIRMWARE()
+so modinfo and distro firmware packaging pick them up.
 
-After tearing down the failed extension, best-effort recreate hwmon so
-the supply keeps its previous monitoring attributes when possible.
-
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Link: https://patch.msgid.link/20260831155339.181487-3-ivanrwcm25@gmail.com
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Candice Li <candice.li@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c996fa11ce861` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). A failed extension registration can remove a working
-battery’s entire hwmon interface, including voltage readings the battery
-provided before the extension was attempted. The patch restores those
-readings when a retry succeeds and preserves the original registration
-error. It applies cleanly, and the patched code compiled against this
-checkout. [Registration and rollback](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_core.c:1556) · [ACPI battery
-voltage property](/home/sasha/linux-cve/drivers/acpi/battery.c:350) ·
-[hwmon voltage mapping](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_hwmon.c:31)
+The local tree is Linux 7.3.6. This commit should be backported here: it
+puts `amdgpu/gc_12_1_0_rlc.bin` back into the module firmware list after
+an earlier change dropped it, while this tree still loads that file for
+GFX 12.1 silicon other than revision 0.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `power: supply:`. Action `restore`. The intent is to
-recover the supply’s previous hwmon attributes after extension
-registration fails. |
-| 1.2 | The complete trailer list is `Signed-off-by: Iván Ezequiel
-Rodriguez <ivanrwcm25@gmail.com>`, the `Link:` below, and `Signed-off-
-by: Sebastian Reichel <sebastian.reichel@collabora.com>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
-trailers. [Patch submission](https://patch.msgid.link/20260831155339.181
-487-3-ivanrwcm25@gmail.com) |
-| 1.3 | The author identifies a specific failure sequence. The update
-removes hwmon, recreation fails, and registration rolls back only the
-extension. The commit supplies no crash trace, affected-version range,
-or field reproducer. |
-| 1.4 | This is an explicit error-recovery fix. The user-visible symptom
-is the disappearance of monitoring attributes that worked before the
-failed operation. |
+**Step 1.1**
+Record: [drm/amdgpu] [declare] Add `MODULE_FIRMWARE()` entries for MEC_1
+and RLC in `gfx_v12_1` so modinfo and distro packaging see them.
 
-### Phase 2 — Diff and correctness
+**Step 1.2**
+Record: Reviewed-by: Hawking Zhang. Signed-off-by: Candice Li (author),
+Alex Deucher (amdgpu maintainer). No Fixes:, Reported-by:, Tested-by:,
+Link:, or Cc: stable tag. Absence of those tags is expected for this
+review.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/power/supply/power_supply_core.c`,
-**+10/−0**. One hunk changes `power_supply_register_extension()`. |
-| 2.2 | Previously, `sysfs_hwmon_failed` removed the extension link and
-fell through to unlink, free, and return. The new branch removes the
-link, unlinks and frees the registration, calls
-`power_supply_add_hwmon_sysfs()` once, warns if that fails, and returns
-the original `ret`. An earlier failure to create the extension link
-still takes the original cleanup path. |
-| 2.3 | The bug is incomplete rollback. The update helper removes hwmon
-before its only error-returning operation, the rebuild. The deferred
-power-supply sysfs update does not recreate the separate hwmon device.
-[Update helper](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_core.c:1556) · [Deferred
-work](/home/sasha/linux-cve/drivers/power/supply/power_supply_core.c:78)
-|
-| 2.4 | The ordering is correct. Registration holds `extensions_sem` for
-writing. After unlinking the attempted extension, the rebuild discovers
-properties from the base supply, battery info, and remaining extensions.
-The hwmon helper releases partial allocations on error. The added work
-is bounded to one retry on this failure path. [Property
-lookup](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_core.c:1373) · [hwmon rebuild and
-cleanup](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_hwmon.c:372) |
+**Step 1.3**
+Record: The body states the declarations exist so modinfo and distro
+firmware packaging pick the files up. No stack trace or version range.
+The failure mode is implicit: tools that build an initramfs from
+`MODULE_FIRMWARE()` omit a file the driver then requests.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is a hidden bug fix. `MODULE_FIRMWARE()` is module metadata
+(`MODULE_INFO(firmware, ...)`), and missing entries are a known initrd
+failure in this driver. The same tree already has `drm/amdgpu: Add
+missing firmware entry for HAINAN` (`8d4d7c5899475`, Cc: stable, initrd
+breakage) and `drm/amdgpu: declare ta firmware for navy_flounder`
+(`24b763d0fb05e`, dracut omits the file and boot-time `request_firmware`
+fails).
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the introducing diff identify `6037802bbae8` (`power:
-supply: core: implement extension API`). It introduced both remove-
-before-rebuild and the incomplete rollback. Ancestry checks place its
-first mainline release in v6.14 and confirm it is an ancestor of this
-checkout. |
-| 3.2 | There is no `Fixes:` target. I inspected the blame-identified
-commit directly. Later commits `288a2cabcf6b` and `21096800c5ac` added
-extension discovery and adjusted sysfs handling. The local rollback
-still lacks the hwmon retry. |
-| 3.3 | Recent changes to this file include callback lifetime protection
-(`5b4bd13e0552`) and supply discovery (`8d9c49185c1f`). The preceding
-series patch, `2648e3d4ca08`, changes an OCV-table allocation error in
-another function. |
-| 3.4 | The author search found this patch and the OCV fix in the
-upstream candidate’s history. `MAINTAINERS` identifies signer Sebastian
-Reichel as the power-supply maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:21775) |
-| 3.5 | All required helpers, labels, and locking exist in v7.3.6. The
-candidate applied and compiled independently of the other series
-patches. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`, +2 lines. No
+function body changes. Scope: single-file metadata fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 2/5**. Its
-revision search found only v1. Reichel’s reply confirms upstream
-acceptance. The retrieved thread contains no objection or stable
-nomination for patch 2. [Original patch](https://patch.msgid.link/202608
-31155339.181487-3-ivanrwcm25@gmail.com) · [Maintainer reply](https://pat
-ch.msgid.link/179113599816.190565.6789295553108719903.b4-ty@b4) |
-| 4.2 | `b4 dig -w` identified Reichel, Rafael J. Wysocki, `linux-pm`,
-`linux-kernel`, and the author as recipients. Reichel’s maintainer
-action is documented. The thread supplies no separate `Reviewed-by:`
-endorsement. |
-| 4.3 | The commit link leads to the patch submission. The bug-text
-search found the series thread. I could not verify an independent
-incident report or an affected-user count. |
-| 4.4 | The cover letter reports a successful `power_supply_core.o`
-build with `CONFIG_POWER_SUPPLY=y` and a clean checkpatch run. The
-companion patches concern the OCV errno, documentation, and whitespace.
-The review comment on patch 4 concerns its ABI documentation. [Series
-cover letter](https://patch.msgid.link/20260831155339.181487-1-
-ivanrwcm25@gmail.com) |
-| 4.5 | Stable-archive searches by subject and helper name produced no
-matching discussion through the lore client. Direct web access to the
-archive failed. An exhaustive stable-discussion history is unverified. |
+**Step 2.2**
+Before, the file declares `gc_12_1_0_mec.bin` and `gc_12_1_0_rlc_1.bin`.
+After, it also declares `gc_12_1_0_rlc.bin` and `gc_12_1_0_mec_1.bin`.
+Execution of firmware loading is unchanged. Only the module info section
+grows.
 
-### Phase 5 — Call paths and reachability
+**Step 2.3**
+Record: Hardware firmware-list fix. In this tree,
+`gfx_v12_1_init_microcode()` requests `amdgpu/%s_rlc.bin` whenever the
+device is not GC 12.1.0 revision 0, and that path is required
+(`AMDGPU_UCODE_REQUIRED`). `amdgpu_ucode_request()` maps a failed
+`request_firmware()` to `-ENODEV`. `gfx_v12_1_early_init()` returns that
+error, `amdgpu_device_ip_early_init()` logs `early_init of IP block
+failed` and returns `-ENODEV`, and GPU init stops. The `rlc.bin` line
+restores the name that commit `524a85491660a` removed while leaving the
+request in the `else` branch. The `mec_1.bin` line matches a filename
+this tree never requests.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified function is
-`power_supply_register_extension()`. |
-| 5.2 | Direct callers are the battery-add callbacks in ChromeOS charge
-control, AYANEO EC, Dell WMI DDV, Lenovo IdeaPad, Lenovo WMI Other, OXP
-EC, Samsung Galaxy Book, Samsung Laptop, and Uniwill ACPI, plus
-`test_power_configure_battery_extension()`. Uniwill has two registration
-call sites. |
-| 5.3 | Registration validates properties, allocates and links the
-extension, adds its sysfs link, then updates hwmon. The rebuild
-allocates managed resources, gathers supported properties, and calls
-`devm_hwmon_device_register_with_info()`. Releasing the old group
-unregisters the old hwmon device. [Registration](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_core.c:1570) · [Managed hwmon
-release](/home/sasha/linux-cve/drivers/hwmon/hwmon.c:1149) |
-| 5.4 | A concrete hardware path is ACPI battery registration →
-`battery_hook_add_battery()` → `ideapad_battery_add()` → extension
-registration. ACPI battery descriptors advertise `VOLTAGE_NOW`, which
-hwmon exposes as a voltage input. The test driver also reaches
-registration at initialization and through its owner-writable `0644`
-module parameter. I found no direct unprivileged registration trigger.
-[ACPI registration](/home/sasha/linux-cve/drivers/acpi/battery.c:949) ·
-[IdeaPad callback](/home/sasha/linux-
-cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2152) · [Test
-parameter](/home/sasha/linux-cve/drivers/power/supply/test_power.c:755)
-|
-| 5.5 | The sibling unregister path also refreshes hwmon and ignores its
-return value. This patch addresses failed **registration**, where the
-previous extension set can be reconstructed exactly. [Unregister
-path](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_core.c:1618) |
+**Step 2.4**
+Record: The two lines are obviously correct and match the macro already
+used beside them. No locks, no API, no behavior change on the request
+path. Regression risk is limited to an extra modinfo string. `mec_1.bin`
+is unused metadata on 7.3.6; it does not cause a load of that file.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
-Makefile. The checkout contains both the destructive refresh and the
-rollback that returns with hwmon absent. [Local failure
-path](/home/sasha/linux-
-cve/drivers/power/supply/power_supply_core.c:1603) |
-| 6.2 | `git apply --check --verbose` succeeded at a 13-line offset. The
-original hunk also applied to a temporary copy with zero fuzz. Kbuild
-compiled the patched core and hwmon objects against this checkout with
-`CONFIG_POWER_SUPPLY_HWMON=y`. |
-| 6.3 | Path-limited history and direct source inspection found no
-equivalent restoration. The local deferred worker updates the power-
-supply device’s attribute groups, so it does not repair the missing
-hwmon child. |
+**Step 3.1**
+Record: `MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec.bin")` comes from
+`ad5f1ee0a9b03` (Likun Gao, 2025-02-17), the initial GFX 12.1 driver,
+which also declared and requested `gc_12_1_0_rlc.bin`. `524a85491660a`
+(Likun Gao, committed 2026-04-17, ancestor of HEAD) replaced the
+`rlc.bin` declaration with `rlc_1.bin` and requests `rlc_1.bin` only
+when `IP_VERSION(12, 1, 0) && rev_id == 0`. The `else` branch still
+requests `rlc.bin`.
 
-### Phase 7 — Subsystem context
+**Step 3.2**
+Record: No Fixes: tag. The regression is `524a85491660a` ("drm/amdgpu:
+support rlc_1 fw load for gc 12_1"), which is in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** — the change is in the shared power-supply class
-used by multiple hardware drivers. Exposure requires extension
-registration and enabled power-supply hwmon support.
-[Kconfig](/home/sasha/linux-cve/drivers/power/supply/Kconfig:18) |
-| 7.2 | The subsystem is actively maintained. Its latest 20 non-merge
-commits in this checkout include charger error handling, battery
-reporting, and power-supply driver fixes. The specific rollback predates
-that recent activity, as established by blame. |
+**Step 3.3**
+Record: Recent `gfx_v12_1.c` history is GFX 12.1 enablement and fixes.
+This declaration patch is standalone. A sibling in the same mailing-list
+series, "drm/amdgpu: add mec FW support for silicon rev 0", teaches the
+loader to request `mec_1.bin` for revision 0. That loader change is
+absent here (`git log -S mec_1.bin` is empty; the tree has no `mec_1`
+string).
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Candice Li has other amdgpu commits in this tree (GEM/RAS
+validation). This patch was reviewed by Hawking Zhang and applied by
+Alex Deucher.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are those monitoring an existing hwmon-capable
-supply whose extension registration reaches the rebuild. With power-
-supply hwmon disabled, the add helper is a success stub. [Configuration
-stubs](/home/sasha/linux-cve/drivers/power/supply/power_supply.h:80) |
-| 8.2 | The trigger is a rebuild error after removal of the old device.
-A failed allocation is a verified example. The code establishes
-reachability without a timing race. Field frequency is unknown. |
-| 8.3 | **MEDIUM severity.** Monitoring software can lose the entire
-hwmon interface for that supply after a single transient failure. The
-ACPI voltage input is a concrete example. The evidence establishes loss
-of monitoring, with no demonstrated crash, corruption, or security
-impact. [hwmon userspace interface](/home/sasha/linux-
-cve/Documentation/hwmon/sysfs-interface.rst:33) |
-| 8.4 | **Moderate benefit, low regression risk.** One retry can restore
-all previously exposed readings. A persistent error can still leave
-hwmon absent, but the caller receives its original error and the kernel
-warns about the failed restoration. |
+**Step 3.5**
+Record: The `rlc.bin` declaration needs no prerequisite. The request has
+been in `gfx_v12_1_init_microcode()` since the file was added. The patch
+context is the two existing `MODULE_FIRMWARE()` lines, which match this
+tree, so it applies on its own. The `mec_1.bin` string becomes
+meaningful only after the separate revision-0 MEC loader patch, which is
+not required for the `rlc.bin` fix.
 
-### Phase 9 — Synthesis and stable rules
+## Phase 4: Mailing list
 
-**9.1 Record:** The case for inclusion is the verified loss of an
-existing userspace interface, real hardware callers, a ten-line fix,
-clean applicability, and successful build and control-flow checks. The
-limits are the conditional trigger and best-effort recovery. Field
-incidence and an on-hardware failure-path test remain unverified.
+`b4 dig` needs a commit hash, and this commit is not in the checkout.
+The August 2026 amd-gfx archive has the submission.
 
-**9.2 Record:**
+**Step 4.1**
+Record: Sent by Alex Deucher on 21 Aug 2026 as `[PATCH 13/15]`, Message-
+ID `20260821160710.752459-13-alexander.deucher@amd.com`, from Candice
+Li. The diff is identical to the candidate (+2 `MODULE_FIRMWARE` lines,
+index `beb7d55e14771`). No NAK and no review replies on that message id
+in the August or September archives. It is listed in the 10 Sep 2026
+`amd-drm-next-7.4` pull. No stable nomination in the mail.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Correct rollback order,
-author-reported build, local Kbuild, and the focused before/after test
-below. |
-| Fixes a real user-visible bug | **PASS** | A failed extension can
-remove readings supplied by the original battery. |
-| Important issue | **PASS** | Loss of an existing monitoring interface
-is a functional regression of medium severity under the local stable
-rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| Small and contained | **PASS** | Ten added lines in one registration
-error path. |
-| No new feature or API | **PASS** | The change restores existing
-attributes using an existing internal helper. |
-| Applies to this tree | **PASS** | Zero-fuzz application and successful
-object builds against v7.3.6. |
+**Step 4.2**
+Record: The series went out from Alex Deucher to amd-gfx, with Hawking
+Zhang's Reviewed-by already on the patch.
 
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary functional bug fix.
+**Step 4.3**
+Record: No bugzilla or syzbot report on this patch. The failure mode is
+the same one documented by the HAINAN and navy_flounder commits already
+in this tree.
 
-**9.4 Record:** The loss of pre-existing monitoring after a recoverable
-registration failure warrants the bounded retry in this tree.
+**Step 4.4**
+Record: Patch 13/15 sits in a 15-patch GFX 12.1 series. Patch 09/15
+("add mec FW support for silicon rev 0") adds the `mec_1.bin` request
+for `rev_id == 0`. The two patches do not touch the same lines. Patch 13
+applies without patch 09.
 
-### Verification
+**Step 4.5**
+Record: No stable-list discussion found. Lore search was blocked by the
+site's bot check. Upstream presence was checked on torvalds/linux
+`master` instead: both new `MODULE_FIRMWARE()` lines are there, and
+master also requests `mec_1.bin` for revision 0. Linux 7.3 was tagged
+2026-10-18, so this landed in the 7.4 cycle after this branch.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, HEAD, release description, and Makefile.
-Matched the supplied subject and blob IDs to `c996fa11ce861`. Read the
-full commit and trailers. |
-| 2 | Inspected the parent source, candidate diff, `--numstat`, local
-rollback, hwmon allocation and release paths, and property lookup. `git
-diff --check` passed. Checkpatch reported zero errors and warnings. |
-| 3 | Ran line-limited blame, inspected the introducing diff, and used
-`merge-base --is-ancestor` against release tags and HEAD. Searched path-
-limited file, function, series, and author history. Confirmed the
-introducing commit and the independent OCV change. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
-eight archived messages. Direct web and Atom lookups failed. The b4
-archive client recovered the original thread and bug-text results.
-Stable-scoped queries returned the client’s no-match response. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-identified the callers, ACPI dispatch, test-driver parameter
-permissions, hwmon property mapping, and sibling unregister behavior. |
-| 6 | Verified the local file was unmodified, searched its history for
-alternative fixes, checked patch application, applied the hunk to a
-temporary copy, and compiled both objects. The reviewed source file
-remained unmodified. |
-| 7 | Read the power-supply `MAINTAINERS` and Kconfig entries and the
-latest 20 path-limited non-merge subsystem commits. |
-| 8 | Ran the original and patched registration and update functions in
-a userspace harness with stubbed kernel services. Both passed the
-success and early sysfs-link-error cases. On a one-shot `-ENOMEM`, the
-original lost the modeled base and prior-extension readings, while the
-patched version restored both and returned `-ENOMEM`. When the retry
-also failed with `-EIO`, the patched version warned once and still
-returned the original `-ENOMEM`. This tested control flow; live kernel
-and hardware behavior were not exercised. |
-| 9 | Compared the verified user impact, test scope, patch size,
-dependencies, and application result with the checked-out stable rules.
-The decision does not rely on field frequency or a stable nomination. |
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: No function is modified. The affected code is the file-scope
+firmware list read by `gfx_v12_1_init_microcode()`.
+
+**Step 5.2**
+Record: `gfx_v12_1_init_microcode()` is called only from
+`gfx_v12_1_early_init()` (`gfx_v12_1.c:3290`). That is the `.early_init`
+hook of `gfx_v12_1_ip_block`. `amdgpu_discovery_set_gc_ip_blocks()`
+registers that block only for `IP_VERSION(12, 1, 0)`.
+
+**Step 5.3**
+Record: The loader calls `amdgpu_ucode_ip_version_decode()` (prefix
+`gc_12_1_0` for this IP) and `amdgpu_ucode_request()`. For a non-VF,
+revision 0 requests `gc_12_1_0_rlc_1.bin`; every other revision requests
+`gc_12_1_0_rlc.bin`. MEC is always `gc_12_1_0_mec.bin` in this tree. SR-
+IOV VFs skip the RLC request.
+
+**Step 5.4**
+Record: Reachable on bare-metal probe of a GC 12.1.0 GPU.
+`amdgpu_device_ip_early_init()` is called from device init. A failed
+required firmware request fails early init and returns `-ENODEV`, so the
+GPU does not come up. This is not a userspace syscall. GFX 12.1 B0 is a
+real stepping in this tree: `amdgpu_gmc_noretry_set()` special-cases
+`rev_id & 0xf == 0x1` (commit `bfeb7b28e9f8`, 2025-12-09). That stepping
+takes the `rlc.bin` branch.
+
+**Step 5.5**
+Record: `gfx_v12_0.c` and `gfx_v11_0.c` declare every `rlc.bin` /
+`rlc_1.bin` name they request. GFX 12.1 is the file that dropped
+`rlc.bin` while still requesting it.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (Makefile `7.3.6`).
+`gfx_v12_1.c` exists. It declares `mec.bin` and `rlc_1.bin` and still
+requests `rlc.bin` for `rev_id != 0`. The bug introduced by
+`524a85491660a` is present. The original driver landed in 2025, well
+before 7.3 (tagged 2026-10-18).
+
+**Step 6.2**
+Record: Clean apply. The pre-image context in the submitted patch
+matches lines 63–64 of this file.
+
+**Step 6.3**
+Record: No later commit in this file restores `gc_12_1_0_rlc.bin`.
+Nothing in the tree references `mec_1.bin`.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: DRM amdgpu, a production GPU driver. Criticality IMPORTANT for
+GC 12.1.0 owners, peripheral for everyone else.
+
+**Step 7.2**
+Record: `gfx_v12_1.c` is actively fixed on this branch (clockgating,
+MQD, interrupt, firmware selection). The firmware split is recent (April
+2026) and the missing declaration is a leftover of that change.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. Bare-metal GC 12.1.0 with `rev_id != 0`,
+including the B0 stepping this tree already handles. Revision 0 already
+has `rlc_1.bin` declared. SR-IOV VFs do not request RLC firmware.
+
+**Step 8.2**
+Record: Trigger is driver probe when the initramfs was built from
+modinfo and `gc_12_1_0_rlc.bin` was left out. That is every boot of an
+affected GPU when amdgpu is in the initramfs. An unprivileged user
+cannot trigger it.
+
+**Step 8.3**
+Record: `request_firmware()` failure becomes `-ENODEV` from GFX early
+init, and device init fails. The GPU does not initialize. Severity HIGH
+for that hardware. The same class was accepted to stable for HAINAN.
+
+**Step 8.4**
+Record: Benefit is high for GFX 12.1 non-rev0 systems: the firmware name
+the driver requires is visible to dracut and distro packaging again.
+Risk is very low: two metadata lines, no control-flow change. The extra
+`mec_1.bin` string is unused until a loader patch that is not in 7.3.6;
+it does not change what this kernel requests.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: `524a85491660a` is in 7.3.6 and deleted the `rlc.bin` declaration
+while the non-rev0 path still requires that file. B0 (`rev_id` 1) is
+explicitly supported. Missing `MODULE_FIRMWARE()` is an established
+initrd failure, with an in-tree stable precedent. The patch is two
+lines, maintainer-applied, already in mainline, and matches this file.
+Against: `mec_1.bin` is not requested on 7.3.6, so half of the patch is
+inert here. No user report is attached to this specific commit.
+Unresolved: Lore itself could not be fetched through the bot wall; the
+freedesktop archive and torvalds `master` were used instead.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Two macros next to the existing
+   ones; Reviewed-by and maintainer sign-off; present on mainline.
+2. Fixes a real bug that affects users? PASS. Non-rev0 GC 12.1 still
+   requests `gc_12_1_0_rlc.bin`, and initramfs tools will not ship it
+   without the tag.
+3. Important? PASS. Required firmware missing at probe fails GFX early
+   init with `-ENODEV` and the GPU does not come up. Same bar as the
+   HAINAN stable fix.
+4. Small and contained? PASS. +2 lines, one file.
+5. No new features or APIs? PASS. Metadata only.
+6. Applies to this tree? PASS. Context matches `gfx_v12_1.c` in 7.3.6.
+
+**Step 9.3**
+Record: Not a device ID, quirk table, DT, or build fix. It is the
+firmware-list equivalent of those hardware-enablement exceptions: the
+driver already supports the chip and already requests the file.
+
+**Step 9.4**
+Backport it. On 7.3.6 the `rlc.bin` line repairs a real packaging hole
+for GFX 12.1 revision other than 0, including B0. The `mec_1.bin` line
+is idle metadata until the separate revision-0 MEC loader is backported,
+and it does not change runtime behavior.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message: declare
+  MEC_1 and RLC via `MODULE_FIRMWARE()`; Reviewed-by Hawking Zhang; SOB
+  Candice Li and Alex Deucher; no Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is +2 lines in `gfx_v12_1.c`. Local file lines 63–64
+  are `mec.bin` and `rlc_1.bin` only.
+- [Phase 2] `gfx_v12_1_init_microcode()` requests `rlc_1.bin` for GC
+  12.1.0 `rev_id == 0` and `rlc.bin` otherwise; MEC request is always
+  `mec.bin`.
+- [Phase 2] `MODULE_FIRMWARE` is `MODULE_INFO(firmware, ...)` in
+  `include/linux/module.h`. `amdgpu_ucode_request()` returns `-ENODEV`
+  when a required firmware load fails.
+- [Phase 3] `git blame` and `git show 524a85491660a`: that commit
+  replaced the `rlc.bin` declaration with `rlc_1.bin` and left the
+  `else` request. `git merge-base --is-ancestor 524a85491660a HEAD`
+  succeeded.
+- [Phase 3] `git log -S mec_1.bin --
+  drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c` is empty. Tree-wide search
+  found no `mec_1.bin`.
+- [Phase 4] August 2026 amd-gfx archive: patch 13/15, Message-ID
+  `20260821160710.752459-13-alexander.deucher@amd.com`, diff identical
+  to the candidate. Patch 09/15 adds the `mec_1.bin` request and is not
+  in this tree. September pull `amd-drm-next-7.4` lists the commit. No
+  reply to the patch message id.
+- [Phase 4] `b4 dig` not run: the commit is not in this checkout, so
+  there is no local hash. Lore HTML search returned the site's bot
+  challenge.
+- [Phase 4]
+  `raw.githubusercontent.com/torvalds/linux/master/.../gfx_v12_1.c` has
+  all four `MODULE_FIRMWARE` lines and requests `mec_1.bin` for `rev_id
+  == 0`.
+- [Phase 5] Caller is `gfx_v12_1_early_init` only. IP block is added
+  solely for `IP_VERSION(12, 1, 0)` in `amdgpu_discovery.c`.
+  `early_init` failure sets `total = false` and
+  `amdgpu_device_ip_early_init()` returns `-ENODEV`.
+- [Phase 5] B0 is `rev_id & 0xf == 1` in `amdgpu_gmc_noretry_set()`
+  (`bfeb7b28e9f8`).
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Linux 7.3 tag date is
+  2026-10-18. Patch context matches this file.
+- [Phase 8] Precedent: `8d4d7c5899475` (Cc: stable, initrd) and
+  `24b763d0fb05e` (dracut / boot-time firmware failure) are in this
+  tree.
+- UNVERIFIED: No bugzilla count for this exact GC 12.1 omission. The
+  initrd failure mode is taken from the same driver's documented
+  `MODULE_FIRMWARE` fixes, not from a new report on this patch.
 
 **YES**
 
- drivers/power/supply/power_supply_core.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
-index c8e17e1d9a154..a0a3d878bf743 100644
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -1614,6 +1614,16 @@ int power_supply_register_extension(struct power_supply *psy, const struct power
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index 1fd4db3116051..d7ce1f6a73cd4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -61,6 +61,8 @@
+ #define regCP_HQD_IB_CONTROL_DEFAULT                                              0x00100000
  
- sysfs_hwmon_failed:
- 	power_supply_sysfs_remove_extension(psy, ext);
-+	list_del(&reg->list_head);
-+	kfree(reg);
-+	/*
-+	 * update_sysfs_and_hwmon() may have already torn down hwmon before
-+	 * failing to recreate it. Recreate without the failed extension.
-+	 */
-+	if (power_supply_add_hwmon_sysfs(psy))
-+		dev_warn(&psy->dev, "failed to restore hwmon after extension error\n");
-+	return ret;
-+
- sysfs_add_failed:
- 	list_del(&reg->list_head);
- 	kfree(reg);
+ MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec.bin");
++MODULE_FIRMWARE("amdgpu/gc_12_1_0_rlc.bin");
++MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec_1.bin");
+ MODULE_FIRMWARE("amdgpu/gc_12_1_0_rlc_1.bin");
+ 
+ #define SH_MEM_ALIGNMENT_MODE_UNALIGNED_GFX12_1_0	0x00000001
 -- 
 2.53.0
 
