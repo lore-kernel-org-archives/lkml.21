@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875258;
-	b=T4pzx6CsMUEXTedyI8sOU3PBB4CwBR/49D79DZt+pwNscNyM4taSxW0b0LDMgJYnhso7
-	 fykqpDH3Sv+GcrSU5bAzoDuEfMXKFgBCkR4XfQ1r+YgtbbBqWkrxQHxc0+BKT9SxjCvH7
-	 BogdI7+zzKER+7cWcwQn9+66zzLyc09sMcItQo+DmnvIkBhpCmWNfAnfCjTfgembI0SfO
-	 BmkoafPPDPlzllm0BRap8pBYKDCaJJoXax7iOP7QLb8xqW7B5/TW72yrU0itwGvfTcoFG
-	 L5T3LTeK2DqtqRDffMrTFh6prNU+zGgDD2GwNC9rpbWeK6gPZrj02emfzDMcHzVUsYw==
+	t=1797875253;
+	b=FyIZbhq9zdFxFSZNwVzSbRd4B+1aKGRdLQ7c3b17uPHsN4zvTrOYd72RnhxIXf/4FJy6
+	 54wjp32giNDYM7ILSWs+ud1ZQvu5RqfeoQrCEVQU0J8IqTHUXEeZpGB1UVMnOIWNw4FOY
+	 gcrDZ/yK1HhTTyzHqsF8TXFdUxO35DSOJ/5rDaU/7CftB8IHYYXwWUhKpPXpBwc45Qd1s
+	 q65iPHTwdvtWZaHMa/6JpVp3o/qgsqR5tfoNy2VdghNHzYqsbzufM2ZJBxZSspd6mqmxR
+	 7neSM2b+Acz3DIUIDc70ezAZY7hUxksMOiwlsweB1gUpQ5ztDxyCQzgYcs80IcG2Png==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875253;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=k8PrhsTkNAGBELILHFbMrSjRu49g+VTPRnqs8W3oV/k=;
-	b=xgG/9MUQPmNbqcIdwyAfj2zz/w0Bp4a1Lsp8i+KcZkh6Bsn+nFJCYuofVEoWHa7sXYPs
-	 oufxAbXsWtBifWUkqwxUcxo2E/kzJVabkf2fep5Fc5D/ZMFp8JYSI9IIBCaeblSS9Luig
-	 QgLoGysWnP5+ZH5YG2Bq2ialbaCaBWqVJOpUulko9Gs21bCP/UEkjmg74HJRHqryo3lKs
-	 SBbvRGX5rlCdVlyA/dNNbThVkacN6FuMsL3XPujlPZE8dm4CyVEDKQ/Xn/0NTvslta4ug
-	 64JnsGP2RJoyNVlYa21U8wWQuLXJF09RCKgN2RAoQlHG+1a9vX6aercBS4WbGTwezYg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
+	b=xgyY+ZvJXLutzAEOexFRJn48wda0++x84kllvq9rVFOspck5OtP7hSSAcYl8VxanRLeS
+	 hWHW6ymD8loAwJqPbU2ejlTK5mfaXpnS0IfCkZV5PsLuyixBcMzujmF65KE7XFm9wswyP
+	 /qc/aGVN+wh0g2qHT+AAbs7B9qQk4YkpR3HuPpJ0eGil5VibdMbAK8jJBXrN+gp8+IxLG
+	 DOxhL9OfjKf4CJQERjgE0mbmoRYXmPGm1mw+YZ4ahDnq4LBFauZSjcnlKe+fxULjuxs8c
+	 N5Aevixpt4k0iZA28tqHH5iIjc1DVLU4xlRiR9gAY0ld5/BMjzHE17WyPJBGJWasWqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lov5LYVX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E6606BA4E;
-	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B3B60D31C8;
+	Mon, 21 Dec 2026 17:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lov5LYVX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4871E1F000DB;
-	Mon, 21 Dec 2026 17:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC8D1F000E4;
+	Mon, 21 Dec 2026 17:47:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875258;
-	bh=k8PrhsTkNAGBELILHFbMrSjRu49g+VTPRnqs8W3oV/k=;
+	s=k20260515; t=1797875253;
+	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lov5LYVXhVI1ZIt2JgoxTyBUAw/klmgPO1X/r38NIlKkXffqdF5iJdkpLnA8tR3Gz
-	 sMDYodvJfpYtrp3F+Ib07a/huPlemHkvnvWmLrGuuhRVwvsRI2mGJHiNYV9wRJuFfw
-	 ZVUWbhFB+P9pqcXSb82aizwaCeVBG0DssE2ARHLkKWQZoPkIqjAUtF4aj/5FKJ29zi
-	 B9Fds6sjKxNG3v+9pCttiER7zE8ruX+V9BYvswLTzQhn21Jt2XPi/Rz50DnsSxn3/Y
-	 rrPnYQ+4YSGSyG17TvnabAkt13njt6z8geTVwGf/n4+/nBKQ8wsZoqKCnnR963w9RR
-	 kjFdcASRS2RXA==
+	b=mP+ywTPvBi60LymtK6hAP9BjEHyF9kFnfqSlNVKF4pvKx338fICtqDtIVzN3CsFx/
+	 j7pL7llCXmgXn44bcd/j7G8aDlmABveTtq4U4Hf0OOnvivwFKiRhMyp3jmAGO/wBKe
+	 WUbhbxxrJAAdqIs4PHQfRg+nbgrmn3mtiGuzwqi89/Btxahgn3Fdo6c7YmewDzYpRW
+	 MJrxyEMVECVkvP2GdPMsl5K86BLUJXeqHZqHCcyzbi3sbLJFCQ30zaZyTAhmuuX+B+
+	 PzfgNEP4KztTrEfDpDqNEvgIVBMwuxdoeq4+OwUl1EwPmBbyzJkyoOBdch37V+lxpc
+	 m7p4R4KUbz3yw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yichong Chen <chenyichong@uniontech.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Patryk Pilichowski <pat.pilichowski@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	djakov@kernel.org,
-	linux-pm@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] interconnect: debugfs: replace writable string helper
-Date: Mon, 21 Dec 2026 12:07:18 -0500
-Message-ID: <20261221171316.1184659-1123-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: msi-ec: Add MSI Katana 15 B13VFK EC firmware
+Date: Mon, 21 Dec 2026 12:07:16 -0500
+Message-ID: <20261221171316.1184659-1121-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,367 +65,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yichong Chen <chenyichong@uniontech.com>
+From: Patryk Pilichowski <pat.pilichowski@gmail.com>
 
-[ Upstream commit 493daf5bf2b9e931c93ef9223c840b0a6bb35474 ]
+[ Upstream commit c61adb22fef8a6ba16fa2c040ca45479877ff124 ]
 
-debugfs_create_str() is being made read-only because its generic write
-path is hard to make safe without adding more locking to the helper.
+Add the EC firmware string '1585EMS1.115' to ALLOWED_FW_10. This
+enables battery charge thresholds on the MSI Katana 15 B13VFK
+(MS-1585).
 
-Convert the interconnect debugfs client src_node and dst_node entries to
-local file operations before removing writable string support from
-debugfs_create_str().  Protect the string replacement and path lookup with
-the existing debugfs_lock.
+The out-of-tree msi-ec driver groups this firmware with 1582EMS1.107
+and 1583EMS1.109, which are already in ALLOWED_FW_10. An independent
+report for the same model and firmware confirms the same charge
+control encoding.
 
-The old code duplicated the strings under rcu_read_lock(), so it had to use
-GFP_ATOMIC.  The local file operations protect src_node and dst_node with
-debugfs_lock instead, so the allocation can use GFP_KERNEL.
+Tested on MSI Katana 15 B13VFK with EC firmware 1585EMS1.115:
+writing charge_control_end_threshold updates EC register 0xd7 as
+expected (80 -> 0xd0, 100 -> 0xe4). With AC connected and the
+battery at 87%, the battery was charging with the threshold at 100;
+writing 80 stopped charging ("Not charging"). Charging resumes 10%
+below the end threshold, which matches charge_control_start_threshold.
+Keyboard backlight (0xd3) and cooler boost (0x98) also match this
+configuration.
 
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
-Link: https://patch.msgid.link/20260807100053.1089834-2-chenyichong@uniontech.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://github.com/BeardOverflow/msi-ec/issues/185
+Signed-off-by: Patryk Pilichowski <pat.pilichowski@gmail.com>
+Link: https://patch.msgid.link/20260925125628.69826-1-pat.pilichowski@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Investigation done. Here is the analysis.
+## Should c61adb22fef8a ("platform/x86: msi-ec: Add MSI Katana 15 B13VFK
+EC firmware") go into 7.3.6?
 
-## Phase 1: Commit message
+Yes. It adds one firmware string to an existing match list, which works
+like a new device ID. It applies cleanly here, and two earlier msi-ec
+firmware additions of the same kind already went to stable.
 
-- **1.1 Subject:** `interconnect: debugfs:`, verb "replace". It converts
-  the test-client `src_node`/`dst_node` entries away from writable
-  `debugfs_create_str()`.
-- **1.2 Tags:** Author SoB from Yichong Chen, `Link:` to
-  patch.msgid.link/20260807100053.1089834-2, Greg KH SoB. There are no
-  Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
-- **1.3 Body:** This is patch 1 of a 3-patch series. Patch 3 makes
-  `debugfs_create_str()` read-only, because concurrent writers on its
-  generic write path could free the same old string twice. This patch
-  moves interconnect to local fops guarded by `debugfs_lock`, so the
-  allocation can be GFP_KERNEL instead of GFP_ATOMIC under RCU.
-- **1.4 Hidden fix?** It is a prerequisite and conversion patch. On its
-  own it removes this file's use of the racy generic string writer.
+### Phase 1: Commit message
+- **1.1** Subsystem `platform/x86: msi-ec`, verb "Add". It adds an EC
+  firmware ID so the Katana 15 B13VFK is supported.
+- **1.2** Tags: `Link:` to the out-of-tree msi-ec GitHub issue #185,
+  author SoB (Patryk Pilichowski), `Link:` to the patch.msgid,
+  `Reviewed-by:` and SoB from Ilpo Järvinen (pdx86 maintainer). There is
+  no Reported-by, Tested-by, Fixes or Cc: stable.
+- **1.3** The driver refuses to load for unknown EC firmware. This
+  laptop's string `1585EMS1.115` is missing, so it gets no battery
+  charge thresholds, keyboard backlight or cooler boost. The author
+  tested it on the hardware: register 0xd7 encoding (80 -> 0xd0, 100 ->
+  0xe4), charging stops at the threshold, and keyboard backlight (0xd3)
+  and cooler boost (0x98) match CONF10.
+- **1.4** This is not a hidden fix. It is the "new device ID for an
+  existing driver" exception.
 
-## Phase 2: Diff
+### Phase 2: Diff
+- **2.1** One line added to `ALLOWED_FW_10[]` in
+  `drivers/platform/x86/msi-ec.c`. No function changes.
+- **2.2** Before: `load_configuration()` finds no match, prints
+  "Firmware version is not supported", and `msi_ec_init()` returns
+  -EOPNOTSUPP. After: CONF10 is used and the battery hook is registered.
+- **2.3** Category: hardware enablement (ID/allowlist entry).
+- **2.4** The change is obviously correct. The string appears in no
+  other list in this tree, so it cannot steal a match from another
+  config. Only machines that report exactly this firmware string see any
+  change.
 
-- **2.1** One file, `drivers/interconnect/debugfs-client.c`, 81 lines
-  changed. It adds `icc_node_read()`, `icc_node_write()` and
-  `icc_node_fops`, and modifies `icc_get_set()`, `icc_commit_set()` and
-  `icc_debugfs_client_init()`.
-- **2.2**
-  - Read side: it copies the string under the mutex and returns it with
-    a trailing newline.
-  - Write side: it uses `memdup_user_nul` and `strim`, swaps the pointer
-    under the mutex, then frees the old string.
-  - `icc_get_set()` drops RCU in favour of `guard(mutex)`. GFP_ATOMIC
-    becomes GFP_KERNEL.
-  - `icc_commit_set()` converts to `guard(mutex)` with no behaviour
-    change.
-  - Init uses `debugfs_create_file(..., &icc_node_fops)` instead of
-    `debugfs_create_str(..., 0600, ...)`.
-- **2.3** Category: API migration plus synchronization. Writes and
-  lookups on `src_node`/`dst_node` are now serialized by the existing
-  `debugfs_lock`.
-- **2.4** The change is straightforward. The `goto out` paths are fine
-  with `guard()` because nothing after `out:` needs the unlock any more.
-  The regression risk is effectively nil, because the whole block sits
-  under `#undef INTERCONNECT_ALLOW_WRITE_DEBUGFS`.
+### Phase 3: Git history
+- **3.1** The match logic (`match_string()` over
+  `CONFIGS[i]->allowed_fw`) dates from the driver's introduction,
+  392cacf2aa10d. CONF10 is in the `CONFIGS[]` array at line 1225 here.
+- **3.2** No Fixes: tag to follow.
+- **3.3** Since v7.3, mainline has three sibling firmware additions
+  (81eb2b361ebf8 GL65, c61adb22fef8a, 68f1b80d34d3a Creator Z16) and
+  a102207eaf4a1. That last one is already here as df9025ae12811. This
+  commit stands alone.
+- **3.4** The author is a one-off contributor. The pdx86 maintainer
+  reviewed and applied it.
+- **3.5** No prerequisites.
 
-## Phase 3: Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1, which is the version applied. The
+  thread has the patch plus Ilpo's b4-ty "applied" reply. There were no
+  objections and no stable discussion.
+- **4.2** Sent to teackot (msi-ec author), Hans de Goede and Ilpo, with
+  platform-driver-x86 and LKML on Cc.
+- **4.3** I did not fetch the GitHub issue.
+- **4.4** Single patch, not part of a series.
+- **4.5** Stable history: ~/stable-queue `releases/` shows earlier msi-
+  ec firmware additions shipped in stable:
+  - "Add support for MSI Pulse GL66" went into 6.12.111 and 6.18.53.
+  - "Add MSI Katana GF76 11UEK EC firmware" went into 6.12.117 and
+    6.18.61.
 
-- **3.1 Blame:** The `debugfs_create_str("src_node", 0600, ...)` calls
-  and the `#undef` gate come from 770c69f037c18 ("interconnect: Add
-  debugfs test client"), merged for v6.7 per `git describe --contains`.
-  The code is present in this tree.
-- **3.2 Fixes:** There is no Fixes: tag. The series' patch 3
-  (5ec78be95520) carries `Fixes: 86b5488121db`.
-- **3.3 Series status in this tree:**
-  - Patch 3, the debugfs read-only change, is **already in v7.3.6** as
-    ff52a51ea732c.
-  - Patch 2, soundwire, is **already in v7.3.6** as 11a90a27a13ff.
-  - Patch 1, this commit (mainline 493daf5bf2b9e), is **missing**.
-- **3.4 Author:** Yichong Chen also wrote the two siblings above. Not
-  the subsystem maintainer.
-- **3.5 Dependencies:** None missing. `git apply --check` of
-  493daf5bf2b9e on v7.3.6 succeeds. `kzalloc_obj` is already in the
-  context lines, and `guard`, `scoped_guard` and `memdup_user_nul` exist
-  in this tree.
+### Phase 5: Semantics
+- **5.1–5.4** The only affected code is the `__init` path
+  `msi_ec_init()` -> `load_configuration()` -> `match_string()`. It runs
+  at module load, and only on machines whose EC reports this exact
+  string.
+- **5.5** The pattern is the same as every other `ALLOWED_FW_*` entry.
 
-## Phase 4: Mailing list
+### Phase 6: This tree
+- **6.1** The tree is v7.3.6. `ALLOWED_FW_10` has `1582EMS1.107` and
+  `1583EMS1.109` but not `1585EMS1.115`.
+- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
+- **6.3** No other fix for this model is present.
 
-- **4.1** `b4 dig -a` shows v2 (2026-08-06) and v3 (2026-08-07). The
-  applied version is v3 1/3, the latest.
-- **4.2** The interconnect maintainer (djakov) and the original author
-  of this code (quic_mdtipton) were on Cc.
-- **4.3** Greg replied "now applied" on 2026-10-01. Danilo Krummrich
-  said he had reported the same issue and agreed that read-only is the
-  best fix for now; he wants a shared helper later.
-- **4.4** Applying patch 3 is only safe once all writable users are
-  converted, which is what patches 1 and 2 do.
-- **4.5** There were no NAKs and no stable discussion in the thread.
+### Phase 7: Subsystem
+- PERIPHERAL: one x86 laptop platform driver. It is actively maintained
+  and regularly gets firmware ID additions.
 
-## Phase 5: Code semantics
+### Phase 8: Impact and risk
+- **8.1–8.2** Affects owners of the MSI Katana 15 B13VFK (MS-1585) with
+  this EC firmware, every time the module loads.
+- **8.3** Today the driver refuses to load on this laptop, so there is
+  no charge-threshold control (battery longevity), keyboard backlight
+  control or cooler boost. That is a hardware-enablement gap, not a
+  crash.
+- **8.4** Benefit is moderate for affected users. Risk is close to zero:
+  one string, inert on all other machines, and the register layout was
+  confirmed on hardware.
 
-- **5.1–5.3** `icc_debugfs_client_init()` is called from interconnect
-  core debugfs setup. The new fops are reached only through debugfs
-  files.
-- **5.4** The whole block is compiled only if someone edits the source
-  to define `INTERCONNECT_ALLOW_WRITE_DEBUGFS`. No Kconfig enables it.
-  When it is enabled, the files are root-only (0600).
-- **5.5** The other `debugfs_create_str` users I grepped (arm_scmi, opp,
-  sof, plus an i915 generic wrapper) pass read-only modes in the visible
-  calls. I did not check the i915 parameter table modes. Interconnect is
-  the remaining 0600 caller.
+### Phase 9: Synthesis
+- **For:** device-ID-style exception, a one-line addition to an existing
+  driver, tested on real hardware, maintainer-reviewed, clean apply, and
+  stable has taken the same kind of change before.
+- **Against:** it fixes no crash or corruption.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS
+  2. Real user issue: PASS (the driver does nothing on this model)
+  3. Important issue: PASS under the ID/quirk exception
+  4. Small and contained: PASS (+1 line)
+  5. No new features or APIs: PASS (no new interfaces, only a new
+     matched firmware)
+  6. Applies to this tree: PASS
+- **Exception category:** device ID / hardware allowlist entry for an
+  existing driver.
 
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** The code exists here. The important point is that
-  ff52a51ea732c in this tree now does `WARN(mode & 0222, ...)` and
-  returns without creating the file. With the source gate enabled, the
-  interconnect test client therefore:
-  - fires two WARNs at init;
-  - has no `src_node`/`dst_node` files;
-  - can never get a path, so it is unusable.
-
-  This regression was introduced in this stable series by taking patch 3
-without patch 1. The ff52a51ea732c commit message's claim that "All
-writable in-tree users have been converted" is false in v7.3.6.
-- **6.2** It applies cleanly.
-- **6.3** No equivalent fix is present.
-
-## Phase 7: Subsystem
-
-Interconnect debugfs test client: peripheral, developer-only (mainly
-Qualcomm interconnect bring-up), and low churn.
-
-## Phase 8: Impact and risk
-
-- **8.1** Only developers who enable the test client by editing the
-  source are affected.
-- **8.2** In such a build the trigger is deterministic at boot.
-- **8.3** The failure is two WARN splats and a test client that does not
-  work. Severity is low-medium, but it is a regression this tree already
-  ships.
-- **8.4** Benefit is small but concrete: it completes a partially
-  backported series and removes a stable-introduced WARN and breakage.
-  Risk is about zero, since default builds do not compile the code at
-  all.
-
-## Phase 9: Synthesis
-
-**For:**
-- It is the prerequisite (1/3) of a series whose 2/3 and 3/3 are already
-  in v7.3.6.
-- Without it, the read-only change breaks this file and WARNs when the
-  client is enabled.
-- It applies cleanly, it is self-contained, the maintainer applied the
-  series, and there were no objections.
-- Default builds carry no risk.
-
-**Against:**
-- The code is compiled out by default, so few users are affected.
-- It is described as an API conversion rather than a fix.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug in this tree: PASS (regression from the partial backport of
-   ff52a51ea732c).
-3. Important issue: FAIL on raw severity alone (developer-only), but it
-   is mitigated by being a stable-introduced regression.
-4. Small: PASS (81 lines, one file).
-5. No new features or APIs: PASS (file-local fops only).
-6. Applies: PASS (clean apply verified).
-
-**Exception category:** none. This is a series-completion and regression
-fix for an already-backported commit.
-
-## Verification
-
-- [Phase 1] Read the commit message (mainline 493daf5bf2b9e): only
-  author/Greg SoBs and `Link:`.
-- [Phase 2] Read the diff: one file, new local fops, `guard(mutex)`
-  conversion, GFP_ATOMIC to GFP_KERNEL.
-- [Phase 3] `git describe HEAD` = v7.3.6.
-- [Phase 3] `git blame`: the 0600 `debugfs_create_str` calls and
-  `#undef` gate come from 770c69f037c18, in v6.7 per `git describe
-  --contains`.
-- [Phase 3] `git merge-base --is-ancestor ff52a51ea732c HEAD`: in tree.
-  `git show` confirms the WARN on write bits and the early return.
-- [Phase 3] `git log v7.3..HEAD`: soundwire sibling 11a90a27a13ff is in
-  tree. The interconnect patch is absent; the file is unchanged here.
-- [Phase 3] `git format-patch -1 493daf5bf2b9e | git apply --check`:
-  clean, rc=0.
-- [Phase 4] `b4 dig -a`: v2 then v3; the applied version is v3 1/3.
-- [Phase 4] Thread mbox: Greg "now applied"; Danilo agrees read-only is
-  the right fix; djakov and quic_mdtipton on Cc; no NAKs.
-- [Phase 5] `grep debugfs_create_str`: interconnect is the remaining
-  0600 caller in the calls checked; the i915 parameter table modes were
-  not checked.
-- [Phase 6] Confirmed `src_node`/`dst_node` still use
-  `debugfs_create_str(..., 0600, ...)` at lines 165-166 of the local
-  file.
-- UNVERIFIED: Whether anyone has hit the WARN in v7.3.6. No report was
-  found, and the code is source-gated.
-
-This patch is the missing first part of a series whose other two patches
-are already in v7.3.6. Without it, the read-only change already in this
-tree breaks the interconnect test client and makes it WARN. The patch
-applies cleanly and cannot affect default builds.
+### Verification
+- [Phase 1] Parsed tags: Reviewed-by and SoB from Ilpo Järvinen, two
+  Link: tags, no Fixes or Reported-by.
+- [Phase 2] Diff is +1 line in `ALLOWED_FW_10[]`. `grep` shows
+  `1585EMS1.115` appears nowhere else in msi-ec.c here.
+- [Phase 3] Read `load_configuration()` and `msi_ec_init()` (lines
+  1399–1442): an unmatched firmware returns -EOPNOTSUPP and the battery
+  hook is not registered. `&CONF10` is in `CONFIGS[]`.
+- [Phase 3] `git log origin/master` gives upstream c61adb22fef8a, first
+  in next-20261016. The siblings are independent.
+- [Phase 4] `b4 dig -a`: only v1, at patch.msgid
+  20260925125628.69826-1-pat.pilichowski@gmail.com. Read the mbox: the
+  only reply is the maintainer's "applied". Recipients include the msi-
+  ec author and the pdx86 maintainers.
+- [Phase 4] ~/stable-queue releases contain the earlier msi-ec firmware
+  additions in 6.12.111/117 and 6.18.53/61.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds cleanly.
+- UNVERIFIED: the contents of GitHub issue #185 (not fetched). The
+  decision does not depend on it.
 
 **YES**
 
- drivers/interconnect/debugfs-client.c | 81 +++++++++++++++++++++------
- 1 file changed, 64 insertions(+), 17 deletions(-)
+ drivers/platform/x86/msi-ec.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/interconnect/debugfs-client.c b/drivers/interconnect/debugfs-client.c
-index 91f86d9237a68..238d282303ffa 100644
---- a/drivers/interconnect/debugfs-client.c
-+++ b/drivers/interconnect/debugfs-client.c
-@@ -5,6 +5,7 @@
- #include <linux/debugfs.h>
- #include <linux/interconnect.h>
- #include <linux/platform_device.h>
-+#include <linux/slab.h>
- 
- #include "internal.h"
- 
-@@ -36,6 +37,59 @@ struct debugfs_path {
- 	struct list_head list;
+diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
+index 268b24c781c9d..86d4880474ad6 100644
+--- a/drivers/platform/x86/msi-ec.c
++++ b/drivers/platform/x86/msi-ec.c
+@@ -826,6 +826,7 @@ static struct msi_ec_conf CONF9 __initdata = {
+ static const char * const ALLOWED_FW_10[] __initconst = {
+ 	"1582EMS1.107", // GF66 11UC
+ 	"1583EMS1.109", // Pulse GL66 12UEK
++	"1585EMS1.115", // Katana 15 B13VFK
+ 	NULL
  };
  
-+static ssize_t icc_node_read(struct file *file, char __user *user_buf,
-+			     size_t count, loff_t *ppos)
-+{
-+	char **node = file->private_data;
-+	char *copy;
-+	size_t len;
-+	ssize_t ret;
-+
-+	scoped_guard(mutex, &debugfs_lock) {
-+		copy = kstrdup(*node ?: "", GFP_KERNEL);
-+	}
-+	if (!copy)
-+		return -ENOMEM;
-+
-+	len = strlen(copy);
-+	copy[len++] = '\n';
-+	ret = simple_read_from_buffer(user_buf, count, ppos, copy, len);
-+	kfree(copy);
-+	return ret;
-+}
-+
-+static ssize_t icc_node_write(struct file *file, const char __user *user_buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	char **node = file->private_data;
-+	char *old, *new;
-+
-+	if (*ppos)
-+		return -EINVAL;
-+	if (count + 1 > PAGE_SIZE)
-+		return -E2BIG;
-+
-+	new = memdup_user_nul(user_buf, count);
-+	if (IS_ERR(new))
-+		return PTR_ERR(new);
-+	strim(new);
-+
-+	scoped_guard(mutex, &debugfs_lock) {
-+		old = *node;
-+		*node = new;
-+	}
-+
-+	kfree(old);
-+	return count;
-+}
-+
-+static const struct file_operations icc_node_fops = {
-+	.open = simple_open,
-+	.read = icc_node_read,
-+	.write = icc_node_write,
-+	.llseek = default_llseek,
-+};
-+
- static struct icc_path *get_path(const char *src, const char *dst)
- {
- 	struct debugfs_path *path;
-@@ -54,26 +108,19 @@ static int icc_get_set(void *data, u64 val)
- 	char *src, *dst;
- 	int ret = 0;
- 
--	mutex_lock(&debugfs_lock);
--
--	rcu_read_lock();
--	src = rcu_dereference(src_node);
--	dst = rcu_dereference(dst_node);
-+	guard(mutex)(&debugfs_lock);
- 
- 	/*
- 	 * If we've already looked up a path, then use the existing one instead
- 	 * of calling icc_get() again. This allows for updating previous BW
- 	 * votes when "get" is written to multiple times for multiple paths.
- 	 */
--	cur_path = get_path(src, dst);
--	if (cur_path) {
--		rcu_read_unlock();
-+	cur_path = get_path(src_node, dst_node);
-+	if (cur_path)
- 		goto out;
--	}
- 
--	src = kstrdup(src, GFP_ATOMIC);
--	dst = kstrdup(dst, GFP_ATOMIC);
--	rcu_read_unlock();
-+	src = kstrdup(src_node, GFP_KERNEL);
-+	dst = kstrdup(dst_node, GFP_KERNEL);
- 
- 	if (!src || !dst) {
- 		ret = -ENOMEM;
-@@ -105,7 +152,6 @@ static int icc_get_set(void *data, u64 val)
- 	kfree(src);
- 	kfree(dst);
- out:
--	mutex_unlock(&debugfs_lock);
- 	return ret;
- }
- 
-@@ -115,7 +161,7 @@ static int icc_commit_set(void *data, u64 val)
- {
- 	int ret;
- 
--	mutex_lock(&debugfs_lock);
-+	guard(mutex)(&debugfs_lock);
- 
- 	if (!cur_path) {
- 		ret = -EINVAL;
-@@ -130,7 +176,6 @@ static int icc_commit_set(void *data, u64 val)
- 	icc_set_tag(cur_path, tag);
- 	ret = icc_set_bw(cur_path, avg_bw, peak_bw);
- out:
--	mutex_unlock(&debugfs_lock);
- 	return ret;
- }
- 
-@@ -162,8 +207,10 @@ int icc_debugfs_client_init(struct dentry *icc_dir)
- 
- 	client_dir = debugfs_create_dir("test_client", icc_dir);
- 
--	debugfs_create_str("src_node", 0600, client_dir, &src_node);
--	debugfs_create_str("dst_node", 0600, client_dir, &dst_node);
-+	debugfs_create_file("src_node", 0600, client_dir, &src_node,
-+			    &icc_node_fops);
-+	debugfs_create_file("dst_node", 0600, client_dir, &dst_node,
-+			    &icc_node_fops);
- 	debugfs_create_file("get", 0200, client_dir, NULL, &icc_get_fops);
- 	debugfs_create_u32("avg_bw", 0600, client_dir, &avg_bw);
- 	debugfs_create_u32("peak_bw", 0600, client_dir, &peak_bw);
 -- 
 2.53.0
 
