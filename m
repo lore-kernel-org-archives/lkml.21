@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862028;
-	b=OVFIKV0PBchGwfX2W7P+h0JHJ+mPBAZhJFlf4NZyeXLfSJZ9Cvky8uMvh2XlBJk6mtUr
-	 1r/CIw1udQusP23gE7D1SVQMjYvDqGNa3rJ9AtikDZEhXsTw49kBDFGPwhQJy33E0ywf4
-	 rMuHh3N2HDVKkfLOPNpiHL+1L83p33mmVo1NHT70qJBMr2hMeHAZG016ouIdWYoWYfCO7
-	 kub4mJlTNl1lTv/jaVIftFlLK6XefzLWHiEe37hZPH1FdXXNiaWWWvK6hQ9QholOxNtb4
-	 mrlt3CDJUGEA9dNfpuov5D8TLtUhaQ1y4Arp4LE6eLGnJcqG2+evyvyhB+tT61N6uKA==
+	t=1797862047;
+	b=VWyToNh+LY5rHEsIUSadEFieEJLfTFwI4bXyZbbu4/OTHd30BxsMB0Qerw9+SRO4GaOv
+	 f+5m635kuKQqN/J+xk14nqH+skwCTzXMIyOV/+xMDaMK/flfrQqTlJpU1oU20Mnhe9yAn
+	 frYW2SDMYLCsLfbBdFtrj4fka8j5Ws9YT7qclVCEBo5PFyCbj2Q5NQepW6yccahIzFskS
+	 zLZLlYVLUsPB6tbLo03Y2pNW4gs4wYF3XhShM6d42jtN0bcrDa2eCKJrtz7kGhMQMj0Pc
+	 CPGeqztqfgxquFKrzK9vgCOEOl0ftulbUwhmtMXQo/taJM9HyC6XvKPIXv7kGBmnYsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862028;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=i2KDO3MXqiabZoFzfzAgn3E+KxQbygbrUSVLbalasU4=;
-	b=HtQpttMaLS39JudmEsc2mheOBTrm+JVv1UOXzeOykRzMGLSQmmXbhLq/wbPwpztPbeg6
-	 VAW1kEVhMFvRRlRj44/R2W7xmhtdZdKUsZMMPVaSLKQUJaL195lkYIJ1ZSD8rPRojliZc
-	 2mGnzU4Eufo9g53mTMZLzBnT108ENVgHX2wLIkE5sSXTap+gfV0xw2Dfiglvh/4a6A7Gr
-	 Wdt/nIuP1YUNrzNKh3+2At/5UR3i8wQdJrR+Hkxvu3n2aYTWio/FgCbibDoo57+0+sL4O
-	 pOTANcr5a2/cXi5bes17It9E4s8i50Ya2/S9Ug4hxRegk3WtgEBmgtPspMO/5bOfsRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862047;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=/ejNnboMD9hbAanmgD7dXcXB+cC/Vs8dlRZy29VjjNw=;
+	b=SjlCOOs+7AbSoSbD/0VrEqLzitqiH0qAtJ2IjozfV2gVdbdoCGVXys7F6ZWWsQVnqsWz
+	 ExafaY3+XthpyhwMvK8i4ju0d3GMR59lt1CGKVJqGKc5aJwW0gew+6X+cZz+FSX8nxZqs
+	 nTqaZwtovwFhSGGsgT2cyXzObT2jMqnORj+gkTlr5B/tXU8YBz71hquXdzxtuc/Rup5F3
+	 Frg/ck5Dd27TlCA+NSezMDvdf0MdsATyXICR7fl6qkREjL/cXiiQ6DScznsRhhMxFLRAT
+	 BWIQw5VONPrMz7riEQGF5aiDDjQwQGXxql1yvwJLuEkaNdx+Jvf2YT+7hxeU6mUT4lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeolKGES;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OA2saYaJ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="kHwhHf/G";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A3606A33B;
-	Mon, 21 Dec 2026 14:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525A3606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BA1606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BA1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeolKGES
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797862028; x=1829398028;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=i2KDO3MXqiabZoFzfzAgn3E+KxQbygbrUSVLbalasU4=;
-  b=CeolKGESN4vhe/8lDolOsfJmHEZz8ELB/e/fipikIjJu8HsWsTM/iYC7
-   tr0Tk2Jg8Zyikgj6pIuyHipYJys/z1IdKHkS6DjTHfCpHo5svtcGfTp8x
-   2OVRr/G8Hoggu3M+ogr28suMYbjex/UGXCN0isd0XlceGPGOuIkC3VW9u
-   3muhQ6inqfg/PlePl1o93uhdTDMLlQFxHvxkPonw7jyL9k1n/bsK/fVQu
-   fwAeAKpTh14gGi58mL7DnaD3WRWYRukR3armM1VzyOSkRcy9mD6FhZVJm
-   M9rXYRpI+iDCuLn5k9DwWpOc7OqzUiM6Lcl5aeglZ8qOeymuoNmFbXvzh
-   A==;
-X-CSE-ConnectionGUID: djAph9iFQJWghI3naleobw==
-X-CSE-MsgGUID: JbUDEqZESOCxpSJhwqeoNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6883877"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6883877"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:07:07 -0800
-X-CSE-ConnectionGUID: vT58NTsCQ9+3TfUOKPlkUA==
-X-CSE-MsgGUID: BbZwhPrhQrCZm2QV0C3llQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19009714"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 21 Dec 2026 06:07:06 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id B4CB399; Mon, 21 Dec 2026 15:07:04 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:07:04 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: matti.paksula@gmail.com
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: typec: ucsi: Limit ucsi_run_command() return
- value to buffer size
-Message-ID: <aykyiKewe5EaTpsn@black.igk.intel.com>
-References: <20261206100349.15-1-matti.paksula@gmail.com>
- <ax_IN3a8rwffYnWP@black.igk.intel.com>
- <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OA2saYaJ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kHwhHf/G
+Date: Mon, 21 Dec 2026 15:07:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797862044;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/ejNnboMD9hbAanmgD7dXcXB+cC/Vs8dlRZy29VjjNw=;
+	b=OA2saYaJBuvBXsNY6mT5AiXij4caekW32HLvdAbwlKng2IUURzbS0dNmBLgOiUabIvBIMS
+	9cwM2PHHsC79pd8bNyzMg+bUS9ipUJG6jZDpeRyLBogX5S2Eo8AEICLWb4ptKB2/kaA2RH
+	GEBw0CmuW+7xmW5cT7uh/1FXm/bP4I1sWSvJ0271lyE7+amie8qTfNKCyxFBMV2WnoPkCC
+	coQvISVZaNDAez7EFjE4tCBwxPqKwTqs3/ZsXi1jlgwXe//prEnSoiI+QuU63vM1KbevWh
+	eaQfoC9stFZKT+lM4kWmL+Z2YixQ6I4Gs4bjQ0FK2KXUl5uNTZc8f4fdz3Llvw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797862044;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/ejNnboMD9hbAanmgD7dXcXB+cC/Vs8dlRZy29VjjNw=;
+	b=kHwhHf/GJUoHCneDiaVuwdoFlGHshpT0YQypa+Btd+nd+H/MtGZkm3jjsS/oUvU3e7D2jZ
+	5pu6/GYsLYWQZPBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Ben Segall <bsegall@google.com>, Boqun Feng <boqun@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Mel Gorman <mgorman@suse.de>, Michal Hocko <mhocko@suse.com>,
+	Sean Young <sean@mess.org>, Steven Rostedt <rostedt@goodmis.org>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Waiman Long <longman@redhat.com>, Will Deacon <will@kernel.org>
+Subject: [PATCH REPOST v4] sched: Allow sleeping spinlocks on PREEMPT_RT
+ within non_block_start()/end block.
+Message-ID: <20261221140722.zfIeQLQN@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,54 +82,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CABE=HBkcYoWQqs_h3emTqEhAQeP0-n=4LrGbptt6BcNoVeBhmg@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 09:36:27AM -0800, matti.paksula@gmail.com wrote:
-> From: Matti Paksula <matti.paksula@gmail.com>
-> 
-> On a ThinkPad X1 Carbon Gen 14, the PPM reports 24 bytes in response to
-> UCSI_GET_PDOS even though ucsi_get_pdos() asks for four PDOs into a
-> 16-byte buffer. Because ->read_message_in() only reads size bytes,
-> ucsi_run_command() ends up returning a length larger than the data
-> actually read into the caller's buffer.
-> 
-> ucsi_get_pdos() then counts six PDOs from the first request. If the
-> second request returns two more, con->num_pdos becomes 8 on the 7-entry
-> con->src_pdos array and the power supply driver reads past the end:
-> 
->   UBSAN: array-index-out-of-bounds in drivers/usb/typec/ucsi/psy.c:122:23
->   index 7 is out of range for type 'u32 [7]'
-> 
-> ucsi_register_altmodes() trusts the return value the same way over its
-> 2-entry alt array.
-> 
-> Limit the length returned by ucsi_run_command() to size when a buffer
-> was passed, and log a debug message when the CCI length is larger. Use
-> dev_dbg() rather than a warning because a longer reply is not always a
-> firmware bug: UCSI_GET_ERROR_STATUS returns 16 bytes while
-> ucsi_read_error() intentionally reads only the first 2.
-> 
-> Fixes: 1f4642b72be7 ("usb: typec: ucsi: Retrieve all the PDOs instead
-> of just the first 4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
-> ---
-> Changes in v2:
-> Use dev_dbg() in ucsi_run_command() when a reply is larger than the
-> buffer (since UCSI_GET_ERROR_STATUS legitimately returns 16 bytes into a
-> 2-byte buffer), drop the unrelated psy.c check, name ucsi_run_command()
-> in the subject, and rewrite the commit message more plainly without the
-> incorrect EPR > 7 claim.
-> 
->  drivers/usb/typec/ucsi/ucsi.c | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
+Commit 312364f3534cc ("kernel.h: Add non_block_start/end()") added
+non_block_star()/end(). The intention was to catch any callbacks which
+depend on locks or sleep able conditionals in order to ensure forward
+progress. According to the commit message spinlocks were excluded
+"because spinlocks can't have an indirect dependency upon the page
+allocator=E2=80=A6".
+On PREEMPT_RT this leads to a splat because spinlock_t and rwlock_t are
+turned into a sleeping spinlock which have a might_sleep() as they could
+schedule() on lock contention.
 
-This does not apply on top of Greg's usb-next. Please rebase and
-resend.
+Besids mm, the other used of non_block_start() is pwm. Here the hrtimer
+can acnqure a spinlock_t on RT and I can't tell other user but I assume
+it is not atomic on RT since it wouldn't be able to acquire its own
+(spinlock_t) lock.
 
-Thanks,
+Since spinlock_t (and rwlock_t) are not problem, add a sleeping_lock
+argument to __might_resched() signaling if this is scheduling request
+is from a sleeping lock (true) or regular scheduling request (false).
+Add the `true' argument to rtlock_might_resched() which is used on
+PREEMPT_RT for both sleeping lock types.
 
--- 
-heikki
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Sean Young <sean@mess.org>
+Cc: Thierry Reding <thierry.reding@gmail.com>
+Acked-by: David Woodhouse <dwmw@amazon.co.uk>
+Fixes: 312364f3534c ("kernel.h: Add non_block_start/end()")
+Reported-by: syzbot+c3178b6b512446632bac@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3Dc3178b6b512446632bac
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+v3=E2=80=A6v4: https://lore.kernel.org/all/20261012101704.gZyF2O9M@linutron=
+ix.de
+  - Repost.
+
+v2=E2=80=A6v3: https://lore.kernel.org/all/20260916155105.qDi2MiYW@linutron=
+ix.de/
+  - Repost.
+
+v1=E2=80=A6v2: https://lore.kernel.org/all/20260821095755.am1-Segb@linutron=
+ix.de/
+ - repost with collected tags
+ - Add Reported-by for syzbot
+
+ include/linux/kernel.h       |  5 +++--
+ include/linux/sched.h        | 24 ++++++++++++------------
+ kernel/locking/spinlock_rt.c |  2 +-
+ kernel/sched/core.c          |  7 ++++---
+ 4 files changed, 20 insertions(+), 18 deletions(-)
+
+diff --git a/include/linux/kernel.h b/include/linux/kernel.h
+index 24414c79e59ab..c3937e081f18f 100644
+--- a/include/linux/kernel.h
++++ b/include/linux/kernel.h
+@@ -70,7 +70,8 @@ extern int dynamic_might_resched(void);
+ #endif /* CONFIG_PREEMPT_* */
+=20
+ #ifdef CONFIG_DEBUG_ATOMIC_SLEEP
+-extern void __might_resched(const char *file, int line, unsigned int offse=
+ts);
++extern void __might_resched(const char *file, int line, unsigned int offse=
+ts,
++			    bool rt_sleeping_lock);
+ extern void __might_sleep(const char *file, int line);
+ extern void __cant_sleep(const char *file, int line);
+ extern void __cant_migrate(const char *file, int line);
+@@ -128,7 +129,7 @@ extern void __cant_migrate(const char *file, int line);
+ # define non_block_end() WARN_ON(current->non_block_count-- =3D=3D 0)
+ #else
+   static inline void __might_resched(const char *file, int line,
+-				     unsigned int offsets) { }
++				     unsigned int offsets, bool rt_sleeping_lock) { }
+ static inline void __might_sleep(const char *file, int line) { }
+ # define might_sleep() do { might_resched(); } while (0)
+ # define cant_sleep() do { } while (0)
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index d35ae49a991f7..b758476cf8ae3 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2174,9 +2174,9 @@ static inline int _cond_resched(void)
+=20
+ #endif /* !CONFIG_PREEMPTION || CONFIG_PREEMPT_DYNAMIC */
+=20
+-#define cond_resched() ({			\
+-	__might_resched(__FILE__, __LINE__, 0);	\
+-	_cond_resched();			\
++#define cond_resched() ({				\
++	__might_resched(__FILE__, __LINE__, 0, false);	\
++	_cond_resched();				\
+ })
+=20
+ extern int __cond_resched_lock(spinlock_t *lock) __must_hold(lock);
+@@ -2202,19 +2202,19 @@ extern int __cond_resched_rwlock_write(rwlock_t *lo=
+ck) __must_hold(lock);
+ 	(PREEMPT_LOCK_OFFSET + (1U << MIGHT_RESCHED_RCU_SHIFT))
+ #endif
+=20
+-#define cond_resched_lock(lock) ({						\
+-	__might_resched(__FILE__, __LINE__, PREEMPT_LOCK_RESCHED_OFFSETS);	\
+-	__cond_resched_lock(lock);						\
++#define cond_resched_lock(lock) ({							\
++	__might_resched(__FILE__, __LINE__, PREEMPT_LOCK_RESCHED_OFFSETS, false);=
+	\
++	__cond_resched_lock(lock);							\
+ })
+=20
+-#define cond_resched_rwlock_read(lock) ({					\
+-	__might_resched(__FILE__, __LINE__, PREEMPT_LOCK_RESCHED_OFFSETS);	\
+-	__cond_resched_rwlock_read(lock);					\
++#define cond_resched_rwlock_read(lock) ({						\
++	__might_resched(__FILE__, __LINE__, PREEMPT_LOCK_RESCHED_OFFSETS, false);=
+	\
++	__cond_resched_rwlock_read(lock);						\
+ })
+=20
+-#define cond_resched_rwlock_write(lock) ({					\
+-	__might_resched(__FILE__, __LINE__, PREEMPT_LOCK_RESCHED_OFFSETS);	\
+-	__cond_resched_rwlock_write(lock);					\
++#define cond_resched_rwlock_write(lock) ({						\
++	__might_resched(__FILE__, __LINE__, PREEMPT_LOCK_RESCHED_OFFSETS, false);=
+	\
++	__cond_resched_rwlock_write(lock);						\
+ })
+=20
+ #ifndef CONFIG_PREEMPT_RT
+diff --git a/kernel/locking/spinlock_rt.c b/kernel/locking/spinlock_rt.c
+index 1d5e1b3c60bfa..0a89e7f10af18 100644
+--- a/kernel/locking/spinlock_rt.c
++++ b/kernel/locking/spinlock_rt.c
+@@ -33,7 +33,7 @@
+ 	(rcu_preempt_depth() << MIGHT_RESCHED_RCU_SHIFT)
+=20
+ #define rtlock_might_resched()						\
+-	__might_resched(__FILE__, __LINE__, RTLOCK_RESCHED_OFFSETS)
++	__might_resched(__FILE__, __LINE__, RTLOCK_RESCHED_OFFSETS, true)
+=20
+ static __always_inline void rtlock_lock(struct rt_mutex_base *rtm)
+ {
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 1fe40de6ebe3c..0135822afdd1d 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -9190,7 +9190,7 @@ void __might_sleep(const char *file, int line)
+ 			(void *)current->task_state_change,
+ 			(void *)current->task_state_change);
+=20
+-	__might_resched(file, line, 0);
++	__might_resched(file, line, 0, false);
+ }
+ EXPORT_SYMBOL(__might_sleep);
+=20
+@@ -9215,7 +9215,8 @@ static inline bool resched_offsets_ok(unsigned int of=
+fsets)
+ 	return nested =3D=3D offsets;
+ }
+=20
+-void __might_resched(const char *file, int line, unsigned int offsets)
++void __might_resched(const char *file, int line, unsigned int offsets,
++		     bool rt_sleeping_lock)
+ {
+ 	/* Ratelimiting timestamp: */
+ 	static unsigned long prev_jiffy;
+@@ -9226,7 +9227,7 @@ void __might_resched(const char *file, int line, unsi=
+gned int offsets)
+ 	rcu_sleep_check();
+=20
+ 	if ((resched_offsets_ok(offsets) && !irqs_disabled() &&
+-	     !is_idle_task(current) && !current->non_block_count) ||
++	     !is_idle_task(current) && (rt_sleeping_lock || !current->non_block_c=
+ount)) ||
+ 	    system_state =3D=3D SYSTEM_BOOTING || system_state > SYSTEM_RUNNING ||
+ 	    oops_in_progress)
+ 		return;
+--=20
+2.55.0
+
