@@ -1,114 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828282;
-	b=XMFZ0k2boNfGppTVZ8dBGoqkM2sQ8rXOqn7p6GEZuFXdx0oGigKQ6rZjYSMbbEmT4Ucu
-	 LQpomv9A64tRyFBYB+2NbPFCqbZKf5TEN6aeEJOqmB6e9ALx8wY17V1DXL+BZPQnOypZ3
-	 ux/DuPMKbehqZa8jxQ2Ne0mm9CbAlsWL0KfkdQ4u+YpDI9S3S0MF4gdIiz5v95trf8qyG
-	 HdKQ170gRHQDU7l+z64sGhm2NqihrCLDU0fzcDRrj6nI7r0sPKFF+u+xU+KxNFw23ZnFf
-	 NyKOCg0/OCnTKuHr1uJvcJL+n8GQXaISyOffOtjlVneJ5fmWF9q8zvNgGlUNm1bU5WA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828282;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
-	b=2ON4kofXJoiQyUooK1Z0aZryT69QeC5I2Dmz/28XTrD+lmdZ5a6QMOI/ogxAPLiqvVP/
-	 WyRszhrU3kXa5UwrLqI1EKkxPBYwK2xuIQwjgQFL/J2Cb1WQhQf0o7VAHn2XfIf35fnUc
-	 ctZSlbzkwY1gygPJB7SIu630wUqhH4BJo0oUYz7IP0L9n6haU62M2WLnV3p1vHrK6tb7d
-	 YpPValFfOZebzs3WDAMrPvPsXNwIFtjXb1zwSTYxk+rYVVJmJJ2b0lACK1IeAFObq6sSf
-	 5OQMm5XMeyT9wCxjP0JKUKIP6kbmQfqb6BpALsSPI39ZRRmUf7gGIcoc38VJK64hQaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="o7wnW/hC";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797828309;
+	b=fMMJrWVQpYuyMCUTX3yJjFuJpVNtzyxrUrixtglW+p6UMYrVMOenUdaza7V2WZN57yKE
+	 wFpKh1p2qeXnH+GkO+3f0ffX3+CQWaCeiMnHM73FKxzrnQzIwYAR6/sOk/1qW/ZLOX21O
+	 9vock0P8QCYnzH9Ka9XphUqTmUAfat2cjSDiZ21qsOFcLhyVMpT/rA3qG+O5elbv7eOrb
+	 k9iWvgm+GlVtsJHJqHrc6yBVoFkn5cJz9uT2zm6Ew0ZACDJ0Y+G0rLrTfOKLSCFcbbC+o
+	 32bVkxBJzT2wwpkn58SU1djCm2XY0K86Mj2nusnbbGTAqeN2AMUGAjq2MLERxbvKtjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828309;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	b=XY2p+AR2bCyg2W0iXDRgcAYSdNO/y9h25Mb7R+0/1aOKw9JD0Y4fUUPuokrsUNhEYz1B
+	 6dK6xfnTPfiISu3ikvKY4MmpOKefc/aIOsJrveHiZRaXxvzoWr29BRJaeGioCw48lMYqI
+	 6fc8nFmRdV1CsV5Yu8dE+qRRQBp+Qmiv2Jr1DRZ6zc7FsivKj0SYYk8Q4QxtQFyIauXYF
+	 2UMVjv7gdfyXzEGtQ9n/GuAAQ71djSXxqmf0AHatojBI6nD8JNrkgBWDR2XTW+Pxolw7C
+	 g1gcsS3jQLeH8nkYo5PaWqVHjdmC8RtBAICnHKQLg6/SERY4Q3pn3NuwE1trdDkSFfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E6A606A31A;
+	Mon, 21 Dec 2026 04:45:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvJknLbp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797828309;
+	b=w1OG56NHzbrfyPuqgoNJXl5BKwzPa0cESSvSFWYs0VfoLBYSSLGeXbF5BqSWv5ZWTMeJ
+	 zH8qR1dVuqwjX34nx4Yj2ppHZwq1eqFH7J0oBkYIDEdnFFohT8Td4aSC1j79InJWGgkkU
+	 IohhKBclWpYmZpyT7YwxKc82P5Bf6V2qJu5MObCxIi7a6sj7PZ6A7IIXMLVEwW6HP2yuq
+	 v4GJeFq8SHHtSozBaSJeeXErY2udPO8Q/YPe3RQ9SqrBEMfnYwafxhlWAVHUZOQpc2BhW
+	 I8F5IdIoq5r/KUW+VecgDmNGVaFfaY74yiIy48mxeTnJQXwpZXcn05hxyeUkwVO0oGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797828309;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	b=YvNblSKIqHoTseXq+ZfofGBmWRZrmf16hsze3gurGz6SsumBOGZI5vZVt7FTXdy9f0z7
+	 67Qv9y/biK7XpkR0MuMXEiKCzku7XaCD4SoaZJ7jvbde3SCEwLPXNL7dMX7gbiioI95OI
+	 MFWR+0B4DUHNZu9w+bQqb+2LpgkjYsQ9ninJIn/gbc4EF+mAZLtul2oglMm9SaFaDcW7d
+	 e56W2DmI3cUIdEmpHXWKJ7nUXjA+B/H10+PEcLkROKz/00KqZ9/4vMl0cgRFIB/dcOkxw
+	 SXr0+5ph4gfrJQqMRpvdLOHI3YVoBb1Ugiis/7NZU6FbcMAIx4DTBpb3+OuH2HPRaSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D177606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D177606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7wnW/hC
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aa699ce1cso2282137eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 20:44:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797828282; x=1798433082; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
-        b=o7wnW/hCWOv/b9+qaDO6x2Z40hFYKTB65aGR6Vce6k9TZljlshC33HDpTgJaUyBUGT
-         ruzvOvlvvnTl87gObv2cMdYgBv0POVMZaixMZx0ql1fKc/NKf9psQttvOkiyJJgaU0sF
-         thlG/8qhmaKRej08YuOFEYNaaXXGi4Bqbz7BvCaGzYGQcFxQqPtDcdn3fCleOZiczOgr
-         5Vv7hvejtfzq+wISGoXmsIYHCvDNZUkYO70kxtJGQlJEaARztJDPsSq+bdyINB09VM1z
-         AcWY9jtldSDMWwwIXOcwc6zCnEJg+fQP6ijaXd5k8RoP7bJqEosUV0PUoSzfvdXvtx0X
-         66qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828282; x=1798433082;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
-        b=Cjm2tlINTSAaIS9dfX6SvlhTyj7fMwA4sCD0ToVLyWBiogtM9W5pbyQHWd0z3BgmOc
-         eyYya9sAYVEhmS2rc8jlpHZvapxuc/kADi/qfPbgfdLtQvNqQ5EM35QxSNpVKCgTFrlM
-         F3r3dqxMPLqhyZe40/V6DAdegwJGnDpgFIQWgynVcnWgYdNaA4VbztkroIoptFhICfB5
-         51M+yfg6IyFDafBjX7J0rCGMcRsO89UKORvjGA4QDOeJvqrq3m6C/OlH/mRNHVdG364h
-         HTb/g2j0oLV0pRIS0BWWk3s0NC6Xy+HL7qjDc9tsXYHqekKz+R3eMbrQ6D/DMuCb8ytz
-         fNiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmO01OUBMQGq43qk6EsIi6ULRv3gOcjD7C1WFjHts5YCZ5tQ7wuq+mGXf/iB1bK5TfrUWIQHqVltjTD4s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxA6ZwLXrI+lK+kyi3ze33cfdytAK2lfTzqmHlo9YhrDPinHnk
-	vDefLIOEy0FM81nlx4JtFGpAtAPC8kFf3FGiRNOUAHpwTq4jZioDCRFElA935iGiRSg=
-X-Gm-Gg: AZFdTZf7DZyZDysQhPrTRhFGT+YKGSdRucr8F8vxBQ7QVV40MJC3nmRYvHc9Dt97Nd6
-	OYUFZtWhMRvk/PTioAaJfexDfmwFfU0G+A6NvRPe2ITmHzTje1P2tFhg31KMzkXhmPj21UG+Hig
-	riQ7keyh+J76L6pF14KBsWcXdaYHyRwA7L0B38jJ2QPRC3cem2BgXrVAfEESsje5Cxb7sAkuV7h
-	zLr9DzpomM4bipyWdOJ1/6wBPB3IYwerefpuB1zp+oA/PtxhGSlST2zznDEOAu6RhhW3NLUE8wM
-	bDo64i/pfAh9sTfQe0ig4iOSK8o84fkSd3vPISxONlmstm6sOCNFAcmu9/XJRtAbSTWOe1Lor/i
-	7zmS77yhj5z/bS+oVkUddgLe4MAxDKAOkqUEGjQSCy8UtYAtOYdBs3cQ4sggRd8wybH2A552pcT
-	hZDEeUKI/lT5k6j7UNL8m70c6wUX4AtpEh9O3Q97UgUfd/QfLwe4l+yIvOTxaTIX9PEpwMU4wef
-	4GQubkVYfktseM992iNiqmSWQkcqRO59HLpyu2Ricu/xVL/9OGg7C5d/iy7Jn0rKAkNvsEwifmL
-	h80y7SvF1PCyQox9hElwqlwXbgHW58mPF7zu0QwllxUqKMiFy5x4ti6UwKkAwbLuwD0LI4kESAM
-	rXEz+jJxY1rosebX/wHOmmjH3jWUM8wbCXbD2Y3Uz42XV
-X-Received: by 2002:a05:693c:894b:20b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38ab3243e10mr2869278eec.11.1797828281612;
-        Sun, 20 Dec 2026 20:44:41 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm20745270eec.27.2026.12.20.20.44.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:44:41 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+c4bff1ab7d214997@bugs.sh,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>
-Subject: [PATCH bpf v2] bpf, lsm: Reject sk_storage helpers on untrusted hooks
-Date: Sun, 20 Dec 2026 20:40:19 -0800
-Message-ID: <20261221044017.2504294-3-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 912E41F000D9;
+	Mon, 21 Dec 2026 04:45:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797828309;
+	bh=NfFAyQ8NwJieKQKt2Rp8KASFpe+Bhqxxq/JLNLKTALk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CvJknLbpa/a/K8Ym9ddwi1ZEZ9VUwCh8ExHtxFfhPJd6xCobHO89mrpAvm5Ys+QE7
+	 NJ61biccjWmVSpRwlWdrJdeRy6LCOZGVUnkiLOAssUwcIRKGWrpVfE795133gutowN
+	 dP9S5E90kFe56zmaxMhPQWnuEnR0XQiRIURkSq9qX+bzI+5Y6NSgcUhgnUORbLFfKC
+	 /YwGi4W2oE5mol2pGNJTdn17ABnJJ2ORhrTcnYzeqRMFYADQc5BJ88q8lu8mDzQwS1
+	 WM8j6xHaqZcVLiZv5glNta/cjc8p2Eol9Ku5Dx6pQADYjDVAk6rw65hdiflNFGMtXe
+	 dkaeosYWbg6Jg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E19D555F1B;
+	Mon, 21 Dec 2026 04:45:07 +0000 (UTC)
+From: Zhuangzhuang Wang via B4 Relay <devnull+2509741240.qq.com@kernel.org>
+Date: Mon, 21 Dec 2026 04:45:07 +0000
+Subject: [PATCH] locks: skip the blocked list walk when no conflict is
+ possible
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,78 +83,266 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-lockq-v1-1-71cb19b31e84@qq.com>
+X-B4-Tracking: v=1; b=H4sIANKuKGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3Zz85OxCXQvDJENjs7TUtMTUZCWg2oKi1LTMCrA50bEQfnFpUlZ
+ qcglIs1JtLQBW0uE+aQAAAA==
+X-Change-ID: 20261220-lockq-81b136fefaec
+To: viro@zeniv.linux.org.uk, cel@kernel.org, jlayton@kernel.org, 
+ alex.aring@gmail.com, brauner@kernel.org, jack@suse.cz
+Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ NeilBrown <neil@brown.name>, Zhuangzhuang Wang <2509741240@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797828307; l=8996;
+ i=2509741240@qq.com; s=20261220; h=from:subject:message-id;
+ bh=G7l/MTpMsFHqR6k9Xm1dTUAvhd7Q0+s7BQeQ7UDcmjY=;
+ b=yCgI/SMz7bMiQyuMSCgqPNGoBlNXv4T7x2wZod90vlqe0Y7QUlaR/bAO2/ScuJ3ImIRcHc1ap
+ xOx6FrtEr5SD4c2k9r+vZ4/T39I/2nzCDIEgAmUes3vzocRBiLvV9Ls
+X-Developer-Key: i=2509741240@qq.com; a=ed25519;
+ pk=TOp+GjtaDk2Y9UhlGweNV+/YgF4nwjd0NJyI74uYls0=
+X-Endpoint-Received: by B4 Relay for 2509741240@qq.com/20261220 with
+ auth_id=1940
+X-Original-From: Zhuangzhuang Wang <2509741240@qq.com>
+Reply-To: 2509741240@qq.com
+Content-Transfer-Encoding: 7bit
 
-sk_clone() runs security_sk_alloc() and security_sk_clone() before
-clearing newsk->sk_bpf_storage or initializing newsk->sk_refcnt, and
-sk_prot_free() runs security_sk_free() after bpf_sk_storage_free().
-bpf_lsm_func_proto() exposes bpf_sk_storage_get() and
-bpf_sk_storage_delete() to all LSM hooks, and
-ARG_PTR_TO_BTF_ID_SOCK_COMMON accepts plain PTR_TO_BTF_ID without
-PTR_TRUSTED, so calling them from those hooks hits uninitialized or
-freed socket state:
+From: Zhuangzhuang Wang <2509741240@qq.com>
 
-  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
-  Read of size 8 at addr ffff88800ee8e500 by task python3/127
-  Call Trace:
-   <IRQ>
-   bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
-   bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
-   bpf_trampoline_6442563747+0x65/0xfd
-   security_sk_alloc (security/security.c:4577)
-   sk_prot_alloc (net/core/sock.c:2284)
-   sk_clone (net/core/sock.c:2517)
-   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
-   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
-   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
-   ...
+__locks_insert_block() walks the blocked list of a lock to find the first
+request on it that conflicts with the new waiter, and queues the new
+waiter behind that request. Requests that do not conflict with each
+other all end up on the same list, so the walk gets longer with every
+one of them: when N such requests wait for the same lock, the i-th of
+them walks i-1 entries, N^2/2 conflict checks in total, all under the
+global blocked_lock_lock.
 
-Add bpf_lsm_sk_clone_security alongside sk_alloc_security and
-sk_free_security in untrusted_lsm_hooks, and reject sk_storage helpers
-on untrusted LSM hooks.
+This is what happens when the threads of one process wait for a POSIX
+lock held by another process, since locks of the same owner do not
+conflict, and when readers wait for a writer to give up its lock, no
+matter who owns the read requests.
 
-Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
-Fixes: c0c852dd1876 ("bpf: Do not mark certain LSM hook arguments as trusted")
-Reported-by: <co+c4bff1ab7d214997@bugs.sh>
-Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Keep a summary of each blocked list in the lock that owns it, in two
+bits of a new ->flc_blocked_flags field: whether a write lock was
+requested and whether requests of different owners were queued. Both
+are only ever set and are cleared when the list becomes empty, so they
+are cheap to maintain and can only be stale in a way that causes a walk
+that was not needed. A new waiter that asks for a read lock while no
+write lock was requested, or that owns every request on the list,
+cannot conflict with anything on it and is appended without a walk.
+
+A waiter that may conflict is queued exactly as before, so the
+resulting queue is the same in every case. Chains of conflicting
+requests, where each list holds a single entry, gain nothing from this.
+
+Measured in a QEMU TCG guest, so only the comparison within a column
+is meaningful. N threads of one process block in F_SETLKW on a range
+locked by another process; the table gives the time from the first
+pthread_create() until all of them sleep on the lock (two runs, median
+of 3 repetitions each, averaged):
+
+			before		after		pipe instead of the lock
+	N =  6400		 1.44 s		 1.27 s		 1.22 s
+	N = 12800		 4.41 s		 2.65 s		 2.74 s
+	N = 25600		15.7 s		 5.18 s		 4.79 s
+
+system time:
+
+	N =  6400		 3.17 s		 2.23 s		 2.18 s
+	N = 12800		 9.04 s		 4.92 s		 4.77 s
+	N = 25600		30.5 s		 9.72 s		 8.44 s
+
+The last column is the same program with the threads blocking in
+read() on a pipe instead of on the lock: with the patch, queueing on
+the lock costs about as much as blocking on a pipe.
+
+Tested with a program that queues POSIX, OFD and flock requests from
+threads and processes behind a held lock, checking the order of the
+grants, that no two conflicting locks are ever held, and that nothing
+is left waiting. The queue built for a fixed insertion order is
+identical before and after the patch.
+
+Signed-off-by: Zhuangzhuang Wang <2509741240@qq.com>
 ---
-v2:
-  - Drop dead prog->aux->dst_prog checks and freplace mention, since
-    commit f44d0e6a1d68 ("bpf: Check that an extension fits the hook of
-    its target") already disallows freplace on BPF_PROG_TYPE_LSM.
-v1: https://lore.kernel.org/bpf/20261219192910.1142731-5-bestswngs@gmail.com/
-  - Context from prior netdev discussion:
-    https://lore.kernel.org/netdev/20261207171102.3101477-1-bestswngs@gmail.com/
+ fs/locks.c               | 99 ++++++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/filelock.h |  9 +++++
+ 2 files changed, 108 insertions(+)
 
- kernel/bpf/bpf_lsm.c | 5 +++++
- 1 file changed, 5 insertions(+)
+diff --git a/fs/locks.c b/fs/locks.c
+index 6e4ff7fce..f5b634c6d 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -465,6 +465,9 @@ static void locks_move_blocks(struct file_lock *new, struct file_lock *fl)
+ 	list_for_each_entry(f, &new->c.flc_blocked_requests,
+ 			    c.flc_blocked_member)
+ 		f->c.flc_blocker = &new->c;
++	/* The summary of the list moves along with it. */
++	new->c.flc_blocked_flags = fl->c.flc_blocked_flags;
++	fl->c.flc_blocked_flags = 0;
+ 	spin_unlock(&blocked_lock_lock);
+ }
+ 
+@@ -752,8 +755,12 @@ static void locks_delete_global_blocked(struct file_lock_core *waiter)
+  */
+ static void __locks_unlink_block(struct file_lock_core *waiter)
+ {
++	struct file_lock_core *blocker = waiter->flc_blocker;
++
+ 	locks_delete_global_blocked(waiter);
+ 	list_del_init(&waiter->flc_blocked_member);
++	if (blocker && list_empty(&blocker->flc_blocked_requests))
++		blocker->flc_blocked_flags = 0;
+ }
+ 
+ static void __locks_wake_up_blocks(struct file_lock_core *blocker)
+@@ -838,6 +845,87 @@ int locks_delete_block(struct file_lock *waiter)
+ }
+ EXPORT_SYMBOL(locks_delete_block);
+ 
++/*
++ * ->flc_blocked_flags summarises the requests on ->flc_blocked_requests while
++ * that list is not empty:
++ *
++ *   FLC_BLOCKED_WRITER  a request for a write lock was queued
++ *   FLC_BLOCKED_MIXED   requests with more than one owner were queued
++ *
++ * The flags are only ever set, and are cleared when the list becomes empty, so
++ * they may describe requests that are gone again. They are protected by
++ * blocked_lock_lock.
++ */
++
++/*
++ * Whether a conflict between @flc1 and @flc2 is ruled out because they have the
++ * same owner: POSIX and OFD locks with the same ->flc_owner never conflict,
++ * and so flock locks on the same file. This does not apply to leases.
++ */
++static bool locks_same_owner(struct file_lock_core *flc1,
++			     struct file_lock_core *flc2)
++{
++	if (flc1->flc_flags & FL_FLOCK)
++		return flc1->flc_file == flc2->flc_file;
++	if (flc1->flc_flags & (FL_POSIX | FL_OFDLCK))
++		return flc1->flc_owner == flc2->flc_owner;
++	return false;
++}
++
++/*
++ * Whether @waiter may conflict with a request on the non-empty
++ * ->flc_blocked_requests list of @blocker. False is exact, true only means
++ * that the list has to be walked.
++ *
++ * Must be called with blocked_lock_lock held.
++ */
++static bool locks_may_be_blocked(struct file_lock_core *blocker,
++				 struct file_lock_core *waiter)
++{
++	struct file_lock_core *flc;
++	unsigned char flags = blocker->flc_blocked_flags;
++
++	lockdep_assert_held(&blocked_lock_lock);
++
++	/* Two read locks never conflict. */
++	if (waiter->flc_type != F_WRLCK && !(flags & FLC_BLOCKED_WRITER))
++		return false;
++
++	if (flags & FLC_BLOCKED_MIXED)
++		return true;
++
++	/* Every request on the list has the owner of the first one. */
++	flc = list_first_entry(&blocker->flc_blocked_requests,
++			       struct file_lock_core, flc_blocked_member);
++	return !locks_same_owner(flc, waiter);
++}
++
++/*
++ * Record @waiter, which was just added to the ->flc_blocked_requests list of
++ * @blocker, in the summary of that list.
++ *
++ * Must be called with blocked_lock_lock held.
++ */
++static void locks_note_blocked(struct file_lock_core *blocker,
++			       struct file_lock_core *waiter)
++{
++	struct file_lock_core *flc;
++
++	lockdep_assert_held(&blocked_lock_lock);
++
++	if (waiter->flc_type == F_WRLCK)
++		blocker->flc_blocked_flags |= FLC_BLOCKED_WRITER;
++
++	if (blocker->flc_blocked_flags & FLC_BLOCKED_MIXED)
++		return;
++
++	/* @waiter is the only request on the list: start the summary anew. */
++	flc = list_first_entry(&blocker->flc_blocked_requests,
++			       struct file_lock_core, flc_blocked_member);
++	if (flc != waiter && !locks_same_owner(flc, waiter))
++		blocker->flc_blocked_flags |= FLC_BLOCKED_MIXED;
++}
++
+ /* Insert waiter into blocker's block list.
+  * We use a circular list so that processes can be easily woken up in
+  * the order they blocked. The documentation doesn't require this but
+@@ -862,14 +950,25 @@ static void __locks_insert_block(struct file_lock_core *blocker,
+ 
+ 	BUG_ON(!list_empty(&waiter->flc_blocked_member));
+ new_blocker:
++	/*
++	 * Requests that don't conflict with each other all end up on the same
++	 * list, so walking it for each of them is quadratic once many of them
++	 * queue up behind the same lock. Walk it only when the new waiter may
++	 * conflict with something on it.
++	 */
++	if (list_empty(&blocker->flc_blocked_requests) ||
++	    !locks_may_be_blocked(blocker, waiter))
++		goto add;
+ 	list_for_each_entry(flc, &blocker->flc_blocked_requests, flc_blocked_member)
+ 		if (conflict(flc, waiter)) {
+ 			blocker =  flc;
+ 			goto new_blocker;
+ 		}
++add:
+ 	waiter->flc_blocker = blocker;
+ 	list_add_tail(&waiter->flc_blocked_member,
+ 		      &blocker->flc_blocked_requests);
++	locks_note_blocked(blocker, waiter);
+ 
+ 	if ((blocker->flc_flags & (FL_POSIX|FL_OFDLCK)) == FL_POSIX)
+ 		locks_insert_global_blocked(waiter);
+diff --git a/include/linux/filelock.h b/include/linux/filelock.h
+index e909db319..ffac9846d 100644
+--- a/include/linux/filelock.h
++++ b/include/linux/filelock.h
+@@ -23,6 +23,14 @@
+ 
+ #define FL_CLOSE_POSIX (FL_POSIX | FL_CLOSE)
+ 
++/*
++ * Flags for file_lock_core::flc_blocked_flags, a summary of the requests on
++ * ->flc_blocked_requests that lets locks.c skip walking that list when a new
++ * waiter cannot conflict with any of them.
++ */
++#define FLC_BLOCKED_WRITER	BIT(0)	/* a write lock was requested */
++#define FLC_BLOCKED_MIXED	BIT(1)	/* requests of several owners */
++
+ /*
+  * Special return value from posix_lock_file() and vfs_lock_file() for
+  * asynchronous locking.
+@@ -117,6 +125,7 @@ struct file_lock_core {
+ 	fl_owner_t flc_owner;
+ 	unsigned int flc_flags;
+ 	unsigned char flc_type;
++	unsigned char flc_blocked_flags;	/* FLC_BLOCKED_* */
+ 	pid_t flc_pid;
+ 	int flc_link_cpu;		/* what cpu's list is this on? */
+ 	wait_queue_head_t flc_wait;
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index ae23511fd811..d02afa7805b1 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -262,8 +262,12 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- 		return &bpf_inode_storage_delete_proto;
- #ifdef CONFIG_NET
- 	case BPF_FUNC_sk_storage_get:
-+		if (!bpf_lsm_is_trusted(prog))
-+			return NULL;
- 		return &bpf_sk_storage_get_proto;
- 	case BPF_FUNC_sk_storage_delete:
-+		if (!bpf_lsm_is_trusted(prog))
-+			return NULL;
- 		return &bpf_sk_storage_delete_proto;
- #endif /* CONFIG_NET */
- 	case BPF_FUNC_spin_lock:
-@@ -417,6 +421,7 @@ BTF_ID(func, bpf_lsm_namespace_init)
- BTF_ID(func, bpf_lsm_namespace_free)
- #ifdef CONFIG_SECURITY_NETWORK
- BTF_ID(func, bpf_lsm_sk_alloc_security)
-+BTF_ID(func, bpf_lsm_sk_clone_security)
- BTF_ID(func, bpf_lsm_sk_free_security)
- #endif /* CONFIG_SECURITY_NETWORK */
- BTF_ID(func, bpf_lsm_task_free)
--- 
-2.56.1
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261220-lockq-81b136fefaec
+
+Best regards,
+--  
+Zhuangzhuang Wang <2509741240@qq.com>
+
 
