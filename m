@@ -1,125 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865160;
-	b=NAaHSRL1P1L8osl75rHy9KAa2874Hbq+5M9SMkgOIBhUuaWwID6uriV594d6dvlMk25+
-	 ILOCMGL4adgXesy7PP3xvcNsotbzb9/MsjCNTpHhlkeq5fCDKhERPLZkapTcFch4iH7lm
-	 G4PUjQE0mSOSGEq+ftfsJAgvQ0g116McalCpPzTPvUSRqAR+XfFZZB8PYUvZppLY7Qok/
-	 oYJw2sKVxefoFylIS8IPvEijEUX8+3JEG0xruVEXqGsWalMCQZincvrwyvuvacQCKgMmK
-	 tY3ZceMJsnByX1TVzhw9KjdNWlJ7TOHGYj5MeykCl9L8w57zYpny7fNKQDJjGK4LLrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865160;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=VeO9gcQJrZUISQTbYxW+XaBpCtE7IYOIzofTiHdOIpE=;
-	b=iG4t8zC01d+W1gGUVfoqCR7e3PmlEjwLe3p/XdQJdsBGPX77e9P+ZvdpGFXToUmnRpWh
-	 4s+09yIKIt8RHdU/A/fsjmM4zdNPTeXsFhDUPKyj6weBknTsmhLQHPGBsCHBxN5hkp4cx
-	 6uV92W8phw7apK1A6ukKrVgC10QgQOIpUfs+aIfOrlcBLFY5dcJZP1dMShp4em4j1+V3O
-	 LZjtKue59PzEEZOJC77DOubWYIhE0PPIhsrnY2zfkFBUHaqPEVX5Cj1u66K7DJoFBZBE6
-	 4USmKvqUgRQRI+Dlnxqh+yYVWk2yTxv52dYSh2ZqbKbgLUXdQUs1No88l12KPVYJYwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XgCbxKs0;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ORHry2DV;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797865179;
+	b=I6ldJkie/F8eXWZjUznxgMqYZK/IMEaMzkWNVgSIyHs5RacOUWaEB6aiCxTT7A4zLSQr
+	 HYBvzJ2ibxYsvMnogQ5XLxsQobBlNthopHFUIZ/WHgKNPGYXnJNFMsJ3FuNudGCiZJOr+
+	 YuMF0TwhpShvRuBV6wZiyupwOSaWNFJjS/swhr2a8tAcJUmHGxlZIdzlEtTOKObN4zGer
+	 J+QYIDoZKoIK9sPlZ5cbqvCSPLpKptRWqnTnT7Egzy1z91bL9HahjMOt/fngl9QKSUCHm
+	 cLg3qdIx9Fers+JlVTb600DAessPrqWxEedk0Jf7X1420z7KnIsoHRBnoA5ortXc4jQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865179;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WlOzOG5WbUL4ISkyu+/12qw+wl2bT5ed7LP0OHP7yNM=;
+	b=f8lw8sflL5iG3IuSkQVxjSTdnFFoxxHC0kN90BlWPMAeKPfREnPSzftCCUTRu5E1MZjd
+	 0Y/UDcJyt3zd0cltovuzP3GdRPqgj11k2FsOdgwpAFFT3fDhNtrj7wUuYVTtHnyOpV/dB
+	 O5D82tvfMLcAXNgx3N1vDK1Ll7/G2NBEaqnWjugEYI+tjfkp8x3ji0FKYCoF7yFyGhNC9
+	 Qr/4IWWoB31DZER84YN5wVeYGIQTVAy2HuyyTFwG8oTSOBz5HyLvzlDgqcFp/yxc1un1i
+	 LVMGTIQ0bPf/ouIkDZz2Fp6nXA+a4uVKgYWe0jbaq3iaS5+yQC5SyrSmsi7OTx0zeqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DoT5MR8H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.61
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010061.outbound.protection.outlook.com [52.101.201.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1A1606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1A1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC80606A31A;
+	Mon, 21 Dec 2026 14:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC80606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XgCbxKs0;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ORHry2DV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797865159;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VeO9gcQJrZUISQTbYxW+XaBpCtE7IYOIzofTiHdOIpE=;
-	b=XgCbxKs00UKlGupkslNiMvBWSNDy4gQ5i+heFET0kJqDE5VbAGnTRmpVVL3gUcJp33B14q
-	pyFtEhzh8tuih8Ni7IzvTnyT8ErWpUCvkRjuKwiUzKdQWvDFY7jfByjN/cJ1g5ROZN1YCi
-	ud52tiNzuZs2hOYt4G7vsXnSeDGtOwI=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-696-pVsTNLWBOzOqvmae2Wr7Og-1; Mon, 21 Dec 2026 14:59:17 +0000
-X-MC-Unique: pVsTNLWBOzOqvmae2Wr7Og-1
-X-Mimecast-MFC-AGG-ID: pVsTNLWBOzOqvmae2Wr7Og_1797865157
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95370f75f10so242152885a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:59:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797865157; x=1798469957; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=VeO9gcQJrZUISQTbYxW+XaBpCtE7IYOIzofTiHdOIpE=;
-        b=ORHry2DVZIyoJc0OHXNjsI92elf2L/2hnB02pm3p2lKU2Um/YJBSHk+ICIrBOat1cJ
-         ecFH+jzYfbJFJeGSAwBIZfwr57D0IeqdvjzByPBk74VGmzN3tUzoc6tScUTOtoxarsPr
-         dFa50fmjfvIhPNSxYPex2vWGkv20ww+L4Vv8GGwU8bdSlLOU2THypBzbUq7lZBwkId28
-         /B2lRHeguPXkQhYJldGWZMNe1X7Zp0ibtshTX7DsM29/cdVTcX1GZGlf6/PvfG4TL38m
-         hOjKkrQgPjktoZ25AFxtBq9G1UyMuU9HhDnLsbnz7Rm8g55X0JCY3qD/Zw/ZrYdvfqtW
-         md+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865157; x=1798469957;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VeO9gcQJrZUISQTbYxW+XaBpCtE7IYOIzofTiHdOIpE=;
-        b=UksqcxVKBu1RRNs516afwrUcM9k1g1aCJvOgJyJVGsLrOpqIT84+mYzpQqtSuwUaOk
-         KxwxD1O4+IoQDfvxsHQLa23oAamO2JLmww8e9jMKS/g0tK5UfEWKBQSpk6gNC5wFyVfa
-         7KDXoTsnwLqWHg3dxFAmj97nDlX4g06lVOSvrSPJksG3cKV8FekDxlxK9gUjsUtBeuOD
-         NkZ2bMwrXm5pac7zQuTwes026Y1qngt4hBqmBU3Vu36QBdrRrJ63kRErGR8tD46thX25
-         F2nW9ZccUNPSb65sJidQZfOp/e6rYFEbV0jXAZ+eQ+4d1HkTcJw163MFP+Y6M8FvuIWm
-         B8cA==
-X-Forwarded-Encrypted: i=1; AL+hErFo7a7dPovfkCGunbW4V2ajlotobAwUDyvlKnu21XRo1+p7or8wXb3fTWKPlRoQqyDvzBMwMR5dKzmTYWg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAwgo9jgidJbuBY+PizXsYbjpPwWyoF4SsAq7ejvIHqA//2AgA
-	Ex7I9qmEqCPCr0SEPf7/dlX/re0IxgKhas3Os6P8YvAJwRLzqYFWHPICRkyyFVbNP85TiwjavQt
-	i29q2hf8p7AAZ+TYstRonzWroO2qJ/lU6pU7SWNDGO9FTSHGJi2/sWLjhIKg+MpDPrA==
-X-Gm-Gg: AZFdTZcLu8YOs+ASO+XdK2SGkUrzhDEo4jdLs4G9irZYLsXrRonims0KrehWOsxzSRn
-	x/3wPZJ7Zue5yVBurqui+0x149A0ZMN8+EnxigxaUdlVhr3QedRq/bS7MeJP91QpgwBwfRvwJiT
-	TxhIDVhHEkm9Y+HkZ39t/lM0OdeZ5g5GY2vbrQgQxJ/Ef9pFHJISzUMBRQ56J5ecidOQC8TDnjm
-	hv2vdkQV4lI80yQL8Q4c+fY/WGfFL6RVf0xDvPI9gBGWfeqNAN9ei3XaReIaOdjbvJRZclxKVQy
-	pM6VmIodqEGJwnAEz+eZT6T+OIX9baW6tqyC4Exc1MCRooNv+IQDlt1G2atTVq67y5wDOm1MUWy
-	qzXo4Sp8PMJnxerU4dwyNmNBhPWktITOUA4BPGjhjylN43nKtMlUVNFUSjhRTFbMoQf2+Xv3jr2
-	ymzNCtsruzHQfu6D0/8fOW7QqXPd69f6F3FyZhPhTidpYNVrJ8Odei3w2WLxHjuLmS5k0Hgz7ro
-	sZCekHx1g==
-X-Received: by 2002:a05:620a:a409:20b0:947:b201:faba with SMTP id af79cd13be357-951ddf94b63mr950201285a.66.1797865156874;
-        Mon, 21 Dec 2026 06:59:16 -0800 (PST)
-X-Received: by 2002:a05:620a:a409:20b0:947:b201:faba with SMTP id af79cd13be357-951ddf94b63mr950198285a.66.1797865156376;
-        Mon, 21 Dec 2026 06:59:16 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm573978085a.30.2026.12.21.06.59.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:59:15 -0800 (PST)
-Message-ID: <f8c05147857a8696b2f3d633e6eb533f48f682cc.camel@redhat.com>
-Subject: Re: [PATCH] scsi: mpt3sas: Fix use-after-free when dead IOC removal
- races with hotplug
-From: Laurence Oberman <loberman@redhat.com>
-To: Jia Zhu <zhujia.zj@bytedance.com>, Sathya Prakash	
- <sathya.prakash@broadcom.com>, Sreekanth Reddy
- <sreekanth.reddy@broadcom.com>,  Suganath Prabu Subramani
- <suganath-prabu.subramani@broadcom.com>, Ranjan Kumar
- <ranjan.kumar@broadcom.com>, "James E . J . Bottomley"
- <James.Bottomley@HansenPartnership.com>, "Martin K . Petersen"
- <mkp@kernel.org>
-Cc: MPT-FusionLinux.pdl@broadcom.com, linux-scsi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 09:59:14 -0500
-In-Reply-To: <20261221140344.4310-1-zhujia.zj@bytedance.com>
-References: <20261221140344.4310-1-zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DoT5MR8H
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jKXLmHRrEsA0FQ9DjHSMERakUmabxiEkauhpMRTjAAHg0Uap1V59fknHOMv8Jh77aq9GIIgQVPRzo5jJepad2otaQKu2tZuuZSqMbdQj/QT35hrVSVotxDoaslxNuAkeYOYXKNXKwOn98OIuPHWe4dE18eqJzHjCiS/ntuXoNv/UM7xfDgPk1ZGmtLNHWSOfJeOBZabsOiyEXDPNxrk96eA8YYwongud3tiJA65Nr5irTc1Lrv5N3rByylqTLJJspz7khUi4I8dQJ/Gj4ioGsYQ07rbMnDiufHNOMvMjzhgoxqJmzk0Xy/BB5B9xWYnRKRJaC7MbUcnn6srDdl+RtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WlOzOG5WbUL4ISkyu+/12qw+wl2bT5ed7LP0OHP7yNM=;
+ b=W16NPZqCREYrKqvWstOFj2k6X1bFBmTeiFIM/C8IJ6BlSqAgtxNZgsUHGm9TtVd99pkUxJyq2t5NY1Nc5KHoB2bqcE/4XT9C72XUHsiHWd3GPIW/FZZOXtxzuDAdzkE0wUsNg26R4xaRtW+P8ERbgrPNr2LFBCxbYdbtC3FF3YsJJF+cr6S+nM63zaCSC3vzNClNXzRcm96QskReqSjkIXo0TlpZd7fJ7jL3k8sysCrBvLbIW4MbAoWNu//Fd7IJJAgsOEkYfABrzxrVw/vBsBmzswo2m6O33KDVRPAdKUZh9cMtBAHtMiUnTabwCdYkHaJ43XOcHXKYHsc3ikpELw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WlOzOG5WbUL4ISkyu+/12qw+wl2bT5ed7LP0OHP7yNM=;
+ b=DoT5MR8HCYUfv86Jgey9j5KLTXRYB6bLRJPVDztqlsV28hCkDSRuTz/Q+xpZQ48UQZCtAA7Q+1sf1mLt3goxzFSGAbxo4BBX2ceWiU4RxdsJxigYURdvRQCEiwQK1Udz7DTDi/7pqSu/NsDy7/UO5zR2Tv+KRu6tuInj4o4zR8cbkUIAFI8aBDuuVcxTOfjzmJ5tklcq7wd5wAXZbPfrGJSWXTWNtjxSmCkVxNP+mybj8mdOlRPfZ7Dgyl8/WG0OEoDvY3menGDRoF+Lo9jRnHgDUhlr9oBiKynEcWDLYAfXS+L5ObW7u4SAmdV90Vzm4vfKBu/Mu9L8oUachbmjww==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by IA1PR12MB7711.namprd12.prod.outlook.com
+ (2603:10b6:208:421::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 14:59:34 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 14:59:34 +0000
+Date: Mon, 21 Dec 2026 10:59:33 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <20261221145933.GB130723@nvidia.com>
+References: <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+ <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+ <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+ <ayOc2m3w74jJvnFE@hovoldconsulting.com>
+ <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
+ <ayVBwFveJMcD--Ws@hovoldconsulting.com>
+ <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+ <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
+ <DNO0J0IX2G5W.186F5CEEXNFS7@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNO0J0IX2G5W.186F5CEEXNFS7@kernel.org>
+X-ClientProxiedBy: YT4PR01CA0408.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:108::13) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,247 +113,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA1PR12MB7711:EE_
+X-MS-Office365-Filtering-Correlation-Id: ed5e2110-48ec-4464-4684-08df5f730689
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|4143699003|11063799006|5023799004|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261021135927099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	vgP/lIhCknGn/Gdaxu9SvjcOErf534mvXU1CLOH76MNSYvenuxIbztPUgifYwnvYCu9OR0NTDmqOGmuot/eiVO5yCd4U0IiRf3d9NhEfF8PehyzGECXFSPQHSEKYE2Isk+9IE6pApfCepscZoELCca8KArBFTR7z2QUfufmdabBA9BFH7XJowhN93bW6EwvEFuJO8HBTvr5G7iXW9mHEcA6s1TE0vBX0cS1Z5k5Qsqa5ummJ1ZFn88kQ4tZttUPkv/Lz5kNARAKP3YGYnVW0wTTSnkN0YB9BbGhJ45dAc2ZmPg4ghWh3VGvgxn1zk54KSTv3yIDIfBWg6EmkK2TZNzRvKLPn0VrVNbJXaPpT4NA6KvrfQ44IS+OwzMAtf2mwhb/EQ7buSH3UKnVNipu4XWO6SbwEs9euZFN0g0TIp4KHheQkX6M2Q6ay6QwKEiQ5HlCAjm9ISxSCJ62ePGL0sECg+JOZJYm02MvhFSOiivCLdLS6PR+cQBcOgYJBkhcZTzxGol5QLld4b9uTefBzDEwxT31U06k7+nPD7V74UqGRzp1XcyGwtUB5Nm2qnt8IGzDJti8Xx793kaaFZYDvcsxcVQ9K1C81c5QTBpOQBBElciw9Am/79EZfXzaiLDHqg8BrKTNEMHmLXjammzclI8SaNePJyEkS64QRM8zWOUI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261021135927099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?45iC27WJSx+2/GrvyYK2ecwsyaOjJKtMTfJgzI/OqTD6vNVJkTRw8KqExpCP?=
+ =?us-ascii?Q?si9Cs7LpAbhxkPdASnr57Wg/9ZaDB+/QxSrl5UQt/5sKANoknwY5zu/KWaeY?=
+ =?us-ascii?Q?RGRfY/CyG+8c2Ww1TjC2uUio4rL4E2BSJUPxfdfhxtV0CW7JiiQKVSww4dl3?=
+ =?us-ascii?Q?+GbuhrejzLjas5sftTJKRut9nerQyrxjXMjIXpfxr4843cmjIiXr+JhZjgga?=
+ =?us-ascii?Q?ITtJ2igewrRl0OECGjtYAlF7As9Qs8W11TZrspuLO2fqs8j4AUIrpuWiQu3S?=
+ =?us-ascii?Q?dB5er3ErV8nGoy+7TEnIQQyhyTuJqHmOFSPzj4vjF64ijkkBh8puHOGSXE6H?=
+ =?us-ascii?Q?dlqPkxfMgF6w+74NwoQV75g0Xd4sKpMUiDB1ns/PHrKsz/0l8KB1GlWGzg7R?=
+ =?us-ascii?Q?Q68wE4UCOD9iL7Gya1kOSXct6/oMmBB/bOK8DngPRhO2/Quh0E37uxjogis6?=
+ =?us-ascii?Q?0U27/lirNGbGQNdrWjRZRjKRhGHyEhylF8Ji55eYpHRDEEcBvI6QkM/4Wjao?=
+ =?us-ascii?Q?mQIiNfy9cktoOgnLWA7DvJyG5bLU5UebGp20+/3Secfg7XA1jQenvugJVXWY?=
+ =?us-ascii?Q?+I8wR9wJ7bAqk25YAiu8yV8Zajs5VwFeDUGX0li2k7LOQMes0Yev0ImYeJ1A?=
+ =?us-ascii?Q?dHN1AgN3pEyfdFUF6INukI+sWqSvr/u/5c5i0Es6Zhj8Lmd3oSEJOz4Ttl9X?=
+ =?us-ascii?Q?21ErYaM0oZGi5WkWTw7Y8eU7GVKbH11lcKCHWm4+CgjkCrLYEqD7N6nAEp+Q?=
+ =?us-ascii?Q?tsUErsRVteewulWqcEKCCI0/8nFH3yEtADBdVjj2P45scRJR7pfv8v7IZt7k?=
+ =?us-ascii?Q?d5TKbYlbR2MbBSs5e7RBCmSUL1WAa+tOjIYXKuvEvmU6o8UXLbIwsYtNqvsi?=
+ =?us-ascii?Q?WevQ0rWWjKI1/8GJMcc4xbZqrynyOPFdM2erTJDkP9ETUes8bvOrscezmb38?=
+ =?us-ascii?Q?RrDZx6R1ebJltQvMNhtVgprTnRwVkCDuVhLbZtnXHuUTG5kJBI9kFi4hYIhr?=
+ =?us-ascii?Q?akCv+W3BO67SrBf2jps2H+uYYGB5gA4MWAvEp0UJxU635xvglbdG+WzhcnA4?=
+ =?us-ascii?Q?yZxcJhuCYE9cxHjmY/9LNw4qK/N2amabjzISMwZIDljrI0kO2Ek15HqzEu+R?=
+ =?us-ascii?Q?48vp7BvUjtJlkOTzW0W0Wj4eY0dZtljTZcui9a4PqaTVQCChiaNQtNdYcbfn?=
+ =?us-ascii?Q?USWX7Ozet0euBoAaSpE4lJGtjDtKGjljUliLjJcwwkyg+migsdSElCg2tJcg?=
+ =?us-ascii?Q?KVH/QT2SoNDgqSu4WqvhkRhSNv5h83ABZoIOAaRzWqC7lLRhNPp461bX6vrB?=
+ =?us-ascii?Q?xmd4iUDlh47HbCQm7sjSJlxl651j2PLTtwaIeYiH6R45QZxWkpQi1t/jCn2C?=
+ =?us-ascii?Q?ZtipAcgIjbBYXpmueO0Hi++T8uKkByJ1pY43lxRH13TfoV//efboGba8EKhm?=
+ =?us-ascii?Q?0jpxmEZ1vAt7usMeqJ54bnkCJSseBaMa4hIL+j/SufAWMLrrvrojK1H4Sf4d?=
+ =?us-ascii?Q?Af9WFNKNQ0CILbRak5IZGOPbPJbxbolyFd+BEnwR9Y4P900kPl3PUGXPBQnA?=
+ =?us-ascii?Q?bJ8bGpFde0pKRcbLuSkFGA2/mRqxlXmcuf1S4rU9u2ejdXcqgEThANlFz86l?=
+ =?us-ascii?Q?DIft2tveUVImVEpoeOeDDjS15KTJgHPv0qyy5XwZTziz0L/Vt1HElqPVrl8T?=
+ =?us-ascii?Q?tppeLOWIQjKrHQsg6pCBOxWnjvES88j6VYmjnbZh11p1rTU9?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed5e2110-48ec-4464-4684-08df5f730689
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 14:59:34.6568
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zjqE5Zw98FojOSBlF7seH+CInsOIUfCkq+dp0h7fN4RMJK/BNiolZlVrVckNEdw2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7711
 
-On Mon, 2026-12-21 at 22:03 +0800, Jia Zhu wrote:
-> When an HBA drops off the PCIe bus, PCIe hotplug removal (pciehp) and
-> the driver's fault watchdog (_base_fault_reset_work()) trigger at the
-> same time:
->=20
-> =C2=A0 pciehp=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 fault_reset_work / dead_ioc kthread
-> =C2=A0 ------=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 -----------------------------------
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 _base_fault_reset_work(=
-)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* doorbell=
- =3D=3D 0xffffffff */
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kthread_run=
-(..., ioc, ...)
-> =C2=A0 pciehp_unconfigure_device()
-> =C2=A0=C2=A0=C2=A0 pci_lock_rescan_remove()
-> =C2=A0=C2=A0=C2=A0 pci_stop_and_remove_bus_device()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 scsih_remove()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* watchdog still active */
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 scsi_host_put()=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mpt3sas_remove_dead_ioc_func(=
-ioc)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* ioc freed */=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pdev =3D ioc->pde=
-v; /* UAF */
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_destroy_dev()=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0
-> pci_stop_and_remove_bus_device_locked()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* pdev freed */=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* UAF o=
-n pdev */
-> =C2=A0=C2=A0=C2=A0 pci_unlock_rescan_remove()
->=20
-> If mpt3sas is unloaded right after removal, the detached kthread can
-> also still be executing freed module text.
->=20
-> Pin pci_dev and THIS_MODULE before spawning the removal kthread, pass
-> pdev instead of ioc, and check device_is_registered() under
-> pci_rescan_remove_lock before removing the device. Also stop the
-> fault
-> watchdog at the start of scsih_remove() and scsih_shutdown().
->=20
-> Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB
-> SAS")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
-> ---
-> Testing:
-> Verified in QEMU (CONFIG_KASAN=3Dy, CONFIG_PROVE_LOCKING=3Dy) with an
-> out-of-tree virtual SAS2008 harness injecting doorbell 0xffffffff
-> while
-> racing sysfs PCI removal and rmmod against mpt3sas_dead_ioc:
-> - Unpatched: deterministically triggers KASAN use-after-free in
-> =C2=A0 mpt3sas_remove_dead_ioc_func+0x59/0x70 reading freed ioc->pdev, an=
-d
-> =C2=A0 kernel panic (Oops: int3) if rmmod completes before the kthread
-> exits.
-> - Patched: 10/10 concurrent remove + rmmod/insmod cycles pass with
-> zero
-> =C2=A0 KASAN, lockdep, or oops warnings.
->=20
-> =C2=A0drivers/scsi/mpt3sas/mpt3sas_base.c=C2=A0 | 47 ++++++++++++++++++--=
-------
-> --
-> =C2=A0drivers/scsi/mpt3sas/mpt3sas_scsih.c |=C2=A0 3 +-
-> =C2=A02 files changed, 32 insertions(+), 18 deletions(-)
->=20
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c
-> b/drivers/scsi/mpt3sas/mpt3sas_base.c
-> index b33a3e49608dd..ee4716bd2fa90 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-> @@ -599,24 +599,21 @@ static void _clone_sg_entries(struct
-> MPT3SAS_ADAPTER *ioc,
-> =C2=A0
-> =C2=A0/**
-> =C2=A0 *=C2=A0 mpt3sas_remove_dead_ioc_func - kthread context to remove d=
-ead
-> ioc
-> - * @arg: input argument, used to derive ioc
-> + * @arg: input argument, used to derive pci_dev
-> =C2=A0 *
-> - * Return:
-> - * 0 if controller is removed from pci subsystem.
-> - * -1 for other case.
-> + * Return: 0 on exit.
-> =C2=A0 */
-> =C2=A0static int mpt3sas_remove_dead_ioc_func(void *arg)
-> =C2=A0{
-> -	struct MPT3SAS_ADAPTER *ioc =3D (struct MPT3SAS_ADAPTER *)arg;
-> -	struct pci_dev *pdev;
-> +	struct pci_dev *pdev =3D arg;
-> =C2=A0
-> -	if (!ioc)
-> -		return -1;
-> +	pci_lock_rescan_remove();
-> +	if (device_is_registered(&pdev->dev))
-> +		pci_stop_and_remove_bus_device(pdev);
-> +	pci_unlock_rescan_remove();
-> =C2=A0
-> -	pdev =3D ioc->pdev;
-> -	if (!pdev)
-> -		return -1;
-> -	pci_stop_and_remove_bus_device_locked(pdev);
-> +	pci_dev_put(pdev);
-> +	module_put_and_kthread_exit(0);
-> =C2=A0	return 0;
-> =C2=A0}
-> =C2=A0
-> @@ -703,6 +700,10 @@ _base_fault_reset_work(struct work_struct *work)
-> =C2=A0
-> =C2=A0
-> =C2=A0	spin_lock_irqsave(&ioc->ioc_reset_in_progress_lock, flags);
-> +	if (ioc->remove_host) {
-> +		spin_unlock_irqrestore(&ioc-
-> >ioc_reset_in_progress_lock, flags);
-> +		return;
-> +	}
-> =C2=A0	if ((ioc->shost_recovery && (ioc->ioc_coredump_loop =3D=3D 0))
-> ||
-> =C2=A0			ioc->pci_error_recovery)
-> =C2=A0		goto rearm_timer;
-> @@ -710,6 +711,8 @@ _base_fault_reset_work(struct work_struct *work)
-> =C2=A0
-> =C2=A0	doorbell =3D mpt3sas_base_get_iocstate(ioc, 0);
-> =C2=A0	if ((doorbell & MPI2_IOC_STATE_MASK) =3D=3D MPI2_IOC_STATE_MASK)
-> {
-> +		struct pci_dev *pdev;
-> +
-> =C2=A0		ioc_err(ioc, "SAS host is non-operational !!!!\n");
-> =C2=A0
-> =C2=A0		/* It may be possible that EEH recovery can resolve
-> some of
-> @@ -740,15 +743,25 @@ _base_fault_reset_work(struct work_struct
-> *work)
-> =C2=A0		 * take some time to execute.
-> =C2=A0		 */
-> =C2=A0		ioc->remove_host =3D 1;
-> -		/*Remove the Dead Host */
-> -		p =3D kthread_run(mpt3sas_remove_dead_ioc_func, ioc,
-> -		=C2=A0=C2=A0=C2=A0 "%s_dead_ioc_%d", ioc->driver_name, ioc->id);
-> -		if (IS_ERR(p))
-> +		/* Remove the Dead Host */
-> +		pdev =3D pci_dev_get(ioc->pdev);
-> +		if (!pdev)
-> +			return;
-> +		if (!try_module_get(THIS_MODULE)) {
-> +			pci_dev_put(pdev);
-> +			return;
-> +		}
-> +		p =3D kthread_run(mpt3sas_remove_dead_ioc_func, pdev,
-> +				"%s_dead_ioc_%d", ioc->driver_name,
-> ioc->id);
-> +		if (IS_ERR(p)) {
-> +			module_put(THIS_MODULE);
-> +			pci_dev_put(pdev);
-> =C2=A0			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc
-> thread failed !!!!\n",
-> =C2=A0				__func__);
-> -		else
-> +		} else {
-> =C2=A0			ioc_err(ioc, "%s: Running mpt3sas_dead_ioc
-> thread success !!!!\n",
-> =C2=A0				__func__);
-> +		}
-> =C2=A0		return; /* don't rearm timer */
-> =C2=A0	}
-> =C2=A0
-> diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> index 04255286a2a69..43d0183abe68c 100644
-> --- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> +++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-> @@ -12559,6 +12559,7 @@ static void scsih_remove(struct pci_dev
-> *pdev)
-> =C2=A0		return;
-> =C2=A0
-> =C2=A0	ioc->remove_host =3D 1;
-> +	mpt3sas_base_stop_watchdog(ioc);
-> =C2=A0
-> =C2=A0	if (!pci_device_is_present(pdev)) {
-> =C2=A0		mpt3sas_base_pause_mq_polling(ioc);
-> @@ -12659,6 +12660,7 @@ scsih_shutdown(struct pci_dev *pdev)
-> =C2=A0		return;
-> =C2=A0
-> =C2=A0	ioc->remove_host =3D 1;
-> +	mpt3sas_base_stop_watchdog(ioc);
-> =C2=A0
-> =C2=A0	if (!pci_device_is_present(pdev)) {
-> =C2=A0		mpt3sas_base_pause_mq_polling(ioc);
-> @@ -12684,7 +12686,6 @@ scsih_shutdown(struct pci_dev *pdev)
-> =C2=A0	_scsih_ir_shutdown(ioc);
-> =C2=A0	_scsih_nvme_shutdown(ioc);
-> =C2=A0	mpt3sas_base_mask_interrupts(ioc);
-> -	mpt3sas_base_stop_watchdog(ioc);
-> =C2=A0	ioc->shost_recovery =3D 1;
-> =C2=A0	mpt3sas_base_make_ioc_ready(ioc, SOFT_RESET);
-> =C2=A0	ioc->shost_recovery =3D 0;
+On Fri, Dec 18, 2026 at 05:52:03PM +0100, Danilo Krummrich wrote:
+> > It sure seems to have been driven by that (gpio, reset) even if
+> > revocable started out as a way to solve the chardev issue (for misc
+> > devices because of an implementation detail with those).
+> 
+> I don't see how you get to this conclusion.  Anyway, my point is,
+> the fact that subsystems need to implement this kind of
+> synchronization doesn't go away regardless and is completely
+> independent of sysfs unbind.
 
+FWIW I still largely dislike this, we already have locks, and
+cleanup.h even makes the locks basically as easy to use. I don't see
+much positive value in wrappering locks like this.
 
-Hi Jia,
+Every series so far I looked at has included abuses of this mechanism.
+Using it in places where driver bound is already guaranteed, or trying
+to use it to make a spaghetti mess.
 
-I was sceptical of this one at first, but I can reproduce it on real
-hardware, without QEMU or doorbell injection.
+This is my fear, the mechanism and marketing encourage people to just
+use this *everywhere* without any thought to what they are even
+doing.
 
-7.4.0-rc5+ with KASAN, SAS3224 HBA, one disk with write cache enabled.
-I set Link Disable on the root port, then removed the HBA via sysfs:
+The cdev issue is not hard to deal with. The primary issue is people
+are not aware of it. This is because 90% of a world a driver lives in
+is guarenteed driver bound contexts already. That has been our locking
+model for ever. The fs ops has always been a gap, people who know
+about it correct it at right at the fops. sysfs, debugfs, etc all do
+this for their users. So driver authors naturally just assume every
+API they use is safe to work that way.
 
-  BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x126/0x140
-  Read of size 8 by task mpt3sas_dead_io/948392
-   pci_stop_and_remove_bus_device_locked+0x4a/0x80
-   mpt3sas_remove_dead_ioc_func+0x3d/0x60 [mpt3sas]
-  Freed by task 948197:
-   pci_stop_and_remove_bus_device_locked+0x52/0x80
-   remove_store+0xcd/0xe0
+Creating a new abstraction isn't going to solve the awareness
+issue. To really solve this we need a 'unregister sync' for cdevs and
+other fops that the driver can use to establish a driver bound region
+for their fops, like everything else a driver typically uses. Lacking
+that it has to be open coded, but it is handful of lines and really
+not a burden.
 
-The window is not small. scsih_remove() sat in sd_sync_cache() for
-about
-3 minutes with pci_rescan_remove_lock held, while the dead_ioc kthread
-waited on that lock with no reference on pdev.
+For the basic concept of data-bound revocable, I think you broadly
+discovered with Rust that in a properly designed environment almost
+everything is already in a driver-bound context already. The places
+that aren't point to some other misdesign, like missing cdev locking
+:(
 
-So I agree with the pci_dev and module references, and with passing
-pdev to the kthread. I don't think the watchdog and remove_host changes
-are needed. mpt3sas_base_detach() already stops the watchdog and waits
-for the work before ioc is freed. Stopping it early means a removal
-during a firmware coredump can leave shost_recovery set, and
-SYNCHRONIZE CACHE then gets HOST_BUSY indefinitely. Dropping the later
-stop in scsih_shutdown() also lets _scsih_complete_devices_scanning()
-restart the watchdog.
+Making the driver bound contexts clear in C, with assertions/etc would
+be a nicer thing to work on than ignoring the concept and trying to
+push data-bound revocable, then taking SRCU in places we already know
+are drvier bound just to follow some idiomatic 'safe' pattern.
 
-Could you send a v2 without those parts? I will test it here.
+I also don't see any reason to rush this, nobody should be waiting for
+it. Just code a lock in your cdevs like we have always done the past
+20 years :(
 
-Thanks
-Laurence
+Jason
