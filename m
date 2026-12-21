@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874344;
-	b=Zzhz5XYwkmL0yXV62aOYdco6vTlN/sq89mG/DbpjLjYjQ5+TXkcmbjSCz5z8AGjZFKeO
-	 xvu1pgOhDMC2gM2BdSWwf2kqrrIs7IEhrlngO+V/tg3Yld9qDa+/MzCtObXEGwmgqXMPd
-	 nHKrd0UZOsV7psL6wKdAJ1KfLd0fN4S97S/UjUfArdhYDA4aLbCuJCKEiYph6D4VdYDAf
-	 iQfnZNOAFq6UMt0UNx4l5osbJuako/1m4muT36/cKB2RkeewsNm/IaTn7D0CP/Xvfd7iq
-	 Qlcf3y9cWXMFm5wg5oDOHhsoTT1evFIQCwyIlzrAHI436RhBQZKW0nl/3B09rWAXBDg==
+	t=1797874352;
+	b=fyDYzOqQMi8H5snPfLkG5zE0PDAIfVeokioWOW0lEOt3oIivkYyuSgiDIUe2amik2SOI
+	 rCbhkLfRQ9wbp4Y+M7RHOqHVxPf7Wn/0GuiT1lFBkWNmoHupdlW8FCUP9M2r0uootAkRD
+	 kAAo3yYhIq91Ovg9Wcm2bNfKJpKNwBCBn97b0W0JE3yp7tmRNR1OTNNiLj2GA+LbBP8Wn
+	 HKxz/RqmSkCrtltnBiUJoGnJJTLXAWhcqROwnuMpQmPdeNmd2pZlG/1Sz6BBagXvHPdWV
+	 A9sNA30PnOnO2/LsBvBg6JQx2J1vHP1f5E94n/CnbnrgYCOV0/H4J04lnIkMwWMxZcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874352;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ddSq+Km3oSe5aNUrAaIkwlbj1wsLWzNIfgKR2OO2fs8=;
-	b=xamK88/tHhAa/wr9IgLjwFg6mESxkVPMXCbQislgmczMSN8VrypkK8ENoOlB8O0Fvwkb
-	 3VFJMkH8FRUBrUmjcfIWmc96X6KQQxAC2Ku96uMm8e6X3wL+aPt2W1l7OIwDp4UfgpjoJ
-	 jSigfrkMwPIIV+ZWSymQXVYUfe/kQ2YIQBLkPs1HuN7bc4qDFu3P9XlKYueEbuW5EDo5B
-	 fkaIX88GCIFPAA1uu3mkNcfmYgjSY5MA7rMG9Euoe0u6jLuxVcchAzw/K5asB0zeuxgdl
-	 AtDjpmBXTC0wNzZl7XRt4Pp+jZXt1xwldCIfG/5dduypLQ7p+caYB8BwWvTWU2LLCfQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
+	b=gt7B3howl8epgA/Y5UtaKjlxCErBraipajSM+4SjY9Xni5yFNDb7zO0G6LFayd9dh/Ab
+	 +dLT2KPMS/S91GKjo2sXdc09gbqoJaBjNHupBAqdbv+/uR36OgmotHEBc2Dv9bCxDgYut
+	 XPxcc5Q1PToqqv/UsaXbU3ImgFBYCLeP5yTXGTxlcHZOj4T+O6wfoR+HLiWlayTO7c2QP
+	 DXEmUpr27QDOMf7r6vHlyir9Xysr8UzrLAf7KcwC2vwks1XjrzEaMk1n0z1ihe16BOlmx
+	 mtkLIzelMDdo1iKd9sDiALm8mJRKnnqR/UuaKzr5UfafBriE4rnTLiw4C+KunqugNMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzEMeaVg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8E3609CB1E;
-	Mon, 21 Dec 2026 17:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41752610BD52;
+	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzEMeaVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5AF1F000DD;
-	Mon, 21 Dec 2026 17:32:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E451F000E7;
+	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874344;
-	bh=ddSq+Km3oSe5aNUrAaIkwlbj1wsLWzNIfgKR2OO2fs8=;
+	s=k20260515; t=1797874351;
+	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EzEMeaVg+/pY8zQ/lFDoysUv59qI/JBUfAE3pvzxjg1MKRjy4uxwgqQ8+HOASIMlD
-	 aApDU/6FJxIqpBo2L2aVM3E+8acBQahTNFZv92eNDbr2sKTQ4rsldOcX39JKY4q8yH
-	 F1Vdrc1KeG82HRDxs42M4xUhLvUZcrW4r+6eIOxoJNb04EsnznoZDrZaQFP6ve3m9Y
-	 v4e5+XM7XgEPNTQn7NKz+9p4P8P1qtOIDLj0R2BHHsujiTiB6wsMs9mET4J1p5LhBn
-	 Lt8Li9gA3TQsyHXL96sHmb7/b5md6me/ROcznoHOm2GvH99J+W889xduW5qgYwz/IG
-	 omvsJe0WHdPBw==
+	b=FBqMHwgpm1HddQMV9kLdFGZANKD9bxCs8TGfv9INUfpfxNh6v3WxdbzOnvnDTb35B
+	 Gh+2iwJOvDknlJFSpqLT5iT5oGarKDHgdwNWNJ4DBLgsJQuBxJYugq8j7FTTo9pmr8
+	 7KqTBKiNRG42dKq0M9Y3egh4wwPQMsVK1s5aIruxIWDR7PtpaDveMFU7QKB+R004lh
+	 amMa8fk36r36PP6nfm9N/GnwjHRqAU4wixvRSLqYY/mgxfkp/wBmhRqFNkTNZWRuu3
+	 3QLbE5oqnETniADz6hSi4ANpafG5ulZDZGGKMFqRWleuIkIWzcSlQ1hYO6/QxM4jE2
+	 kJM6uIexOTSgQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aaron Kling <webgeek1234@gmail.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Zak Brighton Knight <zakbrightonknight@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Enable DMA Support on Tegra194 QSPI
-Date: Mon, 21 Dec 2026 11:58:45 -0500
-Message-ID: <20261221171316.1184659-610-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Skip probe-time interface setup for MSI MAG X570S ALC4080
+Date: Mon, 21 Dec 2026 11:58:49 -0500
+Message-ID: <20261221171316.1184659-614-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,406 +68,237 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aaron Kling <webgeek1234@gmail.com>
+From: Zak Brighton Knight <zakbrightonknight@gmail.com>
 
-[ Upstream commit 9263ab9369b26dd8b8f210e114084640bf9bf5b1 ]
+[ Upstream commit 379ba557f555245eb9cb6c2a9d7a1eef704c786f ]
 
-Without dma enabled pio mode is used and flash storage such as the one
-on the p3668 module times out and cannot complete any transfers. In some
-cases, these timeouts cause hangs and cbb faults.
+The Realtek ALC4080 USB audio on the MSI MAG X570S Tomahawk Max WiFi
+(USB ID 0db0:a073, the same ID as the MAG X570S Torpedo Max mixer map)
+has six streaming interfaces with 68 altsettings in total. For each of
+them, __snd_usb_parse_audio_interface() switches the interface to alt 0,
+initialises pitch and the sample rate and switches back, which costs
+about 64 ms per altsetting here, mostly spent inside usb_set_interface().
+Probing the card therefore takes about 6.4 seconds, on every boot.
 
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+That setup is redundant with snd_usb_endpoint_prepare() at stream-open
+time, so set QUIRK_FLAG_SKIP_IFACE_SETUP for this device.
+
+Tested on 7.2.11 with the equivalent quirk_flags=0db0:a073:skip_iface_setup
+module option, re-probing the device via its sysfs "authorized"
+attribute: probe time went from 6.45 s to 0.57 s, all 68 altsettings
+are still listed in /proc/asound/cardX/stream*, and playback and
+capture work.
+
+Assisted-by: LLM
+Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
+Link: https://patch.msgid.link/20261026140934.3575940-1-zakbrightonknight@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Tegra194 QSPI nodes in this 7.3.6 tree still have no DMA channels,
-so the SPI NOR on the Jetson Xavier NX board stays in PIO and times out.
-The driver change this device-tree update depends on is already present,
-and the four-line addition matches the hardware description that landed
-upstream.
+# Should "ALSA: usb-audio: Skip probe-time interface setup for MSI MAG
+X570S ALC4080" go to v7.3.6?
 
-## Phase 1: Commit message forensics
+**Short answer:** yes. It is a two-line quirk-table entry that uses a
+quirk flag this tree already has, and it applies cleanly. It cuts a
+6.4-second sound-card probe on every boot to 0.57 seconds for one MSI
+motherboard audio device. The risk is limited to that one USB ID.
 
-**Step 1.1**
-Record: [arm64: tegra / device tree] [Enable] [DMA on both Tegra194 QSPI
-controllers]. The verb is “enable,” but the body describes a hardware
-failure, not a new feature.
+## Phase 1: Commit message
 
-**Step 1.2**
-Tags present:
-- `Signed-off-by: Aaron Kling <webgeek1234@gmail.com>` (author)
-- `Signed-off-by: Thierry Reding <treding@nvidia.com>` (Tegra
-  maintainer, applied the patch)
-
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-`Link:`, or `Cc: stable`. Absence of `Fixes:` and `Cc: stable` is
-expected for this review. No syzbot report.
-
-**Step 1.3**
-Record: Without `dmas` / `dma-names`, the controller stays in PIO. SPI
-NOR on the p3668 module (Jetson Xavier NX) cannot finish transfers: they
-time out, and some timeouts hang the machine with CBB (control-backbone)
-faults. Root cause given by the author: PIO is used because DMA was
-never described in the SoC dtsi. No kernel version range is stated in
-the message.
-
-The v2 cover letter (25 May 2026) adds that this is specifically the SPI
-NOR on Xavier NX, that reads and writes work once DMA is enabled, and
-that the companion driver change is required because enabling DMA
-against the SPI device’s address space produces MMU faults.
-
-**Step 1.4**
-Record: This is a device-tree bug fix written as “enable.” The DMA
-engine and the `rx`/`tx` names already exist in the driver and in the
-binding. The patch only fills in the missing hardware description.
+- **1.1 Record:** Subsystem `ALSA: usb-audio`. Verb "Skip". Intent: set
+  QUIRK_FLAG_SKIP_IFACE_SETUP for USB ID 0db0:a073 (Realtek ALC4080 on
+  MSI X570S boards).
+- **1.2 Record:** Tags present:
+  - `Assisted-by: LLM`
+  - `Signed-off-by:` Zak Brighton Knight (author) and Takashi Iwai (ALSA
+    maintainer)
+  - `Link: https://patch.msgid.link/20261026140934.3575940-1-
+    zakbrightonknight@gmail.com`
+  - No Reported-by, Tested-by, Fixes or Cc: stable. The author tested it
+    themselves (described in the body).
+- **1.3 Record:** The device has 6 streaming interfaces with 68
+  altsettings. For each altsetting, `__snd_usb_parse_audio_interface()`
+  calls `usb_set_interface()` and initialises pitch and sample rate, at
+  about 64 ms each. Card probe takes about 6.4 s on every boot. The
+  author tested on 7.2.11 using the
+  `quirk_flags=0db0:a073:skip_iface_setup` module option:
+  - probe time dropped from 6.45 s to 0.57 s
+  - all 68 altsettings still listed
+  - playback and capture work
+- **1.4 Record:** Not a disguised fix. It is an openly described
+  hardware workaround for a device-specific probe delay.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: One file, `arch/arm64/boot/dts/nvidia/tegra194.dtsi`, +4/−0. Two
-hunks, both in `spi@3270000` (QSPI0) and `spi@3300000` (QSPI1). Scope:
-single-file device-tree property addition.
-
-**Step 2.2**
-Before: each QSPI node has clocks, resets, and `status = "disabled"`,
-and no DMA. After: both nodes also have
-
-- QSPI0: `dmas = <&gpcdma 5>, <&gpcdma 5>;` `dma-names = "rx", "tx";`
-- QSPI1: `dmas = <&gpcdma 6>, <&gpcdma 6>;` `dma-names = "rx", "tx";`
-
-Same channel for rx and tx, which is the pattern already used by the I2C
-and UART nodes in this file. Nodes stay disabled until a board enables
-them.
-
-**Step 2.3**
-Record: [Device-tree hardware description fix] [missing DMA request
-lines force PIO]. Category (h): hardware description, not a lock,
-refcount, or memory-safety change in C.
-
-**Step 2.4**
-The change is four lines and matches
-`Documentation/devicetree/bindings/spi/nvidia,tegra210-quad.yaml`:
-`dmas` is optional, `dma-names` must be `"rx", "tx"`, and `iommus` is
-forbidden on `nvidia,tegra194-qspi`. v1 had also added `iommus` and
-`dma-coherent` on the QSPI nodes; v2 dropped those, which is what the
-binding requires. Channels 5 and 6 are not used by any other `gpcdma`
-client in this dtsi, and `dma-channel-mask = <0xfffffffe>` on `gpcdma`
-only excludes channel 0. Regression risk is limited to Tegra194 boards
-that enable QSPI and then issue transfers larger than the 64-word FIFO;
-those transfers move from PIO to GPCDMA. The in-tree board that enables
-QSPI is the one the patch fixes.
+- **2.1 Record:** `sound/usb/quirks.c`, +2 lines, one `DEVICE_FLG()`
+  entry in `quirk_flags_table[]`. Single-file, surgical.
+- **2.2 Record:**
+  - Before: the device gets the per-altsetting probe-time setup.
+  - After: `stream.c` hits `if (chip->quirk_flags &
+    QUIRK_FLAG_SKIP_IFACE_SETUP) continue;` and skips it.
+  - Stream-open setup in `snd_usb_endpoint_prepare()` is unchanged.
+- **2.3 Record:** Category (h), hardware quirk-table entry.
+- **2.4 Record:** Obviously correct: a table entry for a flag that
+  already exists. The entry is placed in sorted order (between 0x0d8c
+  and 0x0e0b). Any regression would be limited to devices with USB ID
+  0db0:a073.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: QSPI0 was added without DMA by `96ded827a2e8da` (“arm64: tegra:
-Add QSPI nodes on Tegra194”, 27 Jan 2021) and is an ancestor of HEAD.
-QSPI1’s current node text is from the 2022 sort commit `79ed18d9ece474`.
-The missing properties have been absent since the nodes were introduced.
-
-**Step 3.2**
-No `Fixes:` tag. Not applicable. The omission dates to the node addition
-above, not to a later regression.
-
-**Step 3.3**
-Recent `tegra194.dtsi` history is unrelated (SMMU, PCIe ASPM, UART DMA,
-GIC cells). `git log --grep='Tegra194 QSPI' --` those paths is empty:
-this fix is not already in the tree. It is patch 2/2 of “Enable DMA
-Support on Tegra194 QSPI.” Patch 1/2 is already here (next step).
-
-**Step 3.4**
-Aaron Kling is a recurring Tegra device-tree contributor in this tree
-(display SMMU, Tegra210 OPP/NVDEC, Jetson Nano), not the subsystem
-maintainer. Thierry Reding is the binding maintainer and applied this
-patch on 18 Aug 2026 (“Applied now, thanks”).
-
-**Step 3.5**
-Dependency: `f469138a77ac5` (“spi: tegra210-quad: Allocate DMA memory
-for DMA engine”, author date 25 May 2026, committed 1 Jun 2026) is an
-ancestor of HEAD. It is the same series’ patch 1/2 (`Suggested-by:
-Thierry Reding`). It points `dma_alloc_coherent()` / map / unmap at
-`dmaengine_get_dma_device()` so mappings use the GPCDMA device, which
-already has `iommus = <&smmu TEGRA194_SID_GPCDMA_0>` and `dma-coherent`.
-The cover letter states that enabling DMA without that change causes MMU
-faults. That prerequisite is already in this tree, so the device-tree
-patch stands alone here.
-
-`nvidia,tegra194-qspi` uses `tegra186_qspi_soc_data`, where `has_ext_dma
-= true`. `tegra_qspi_init_dma()` calls `dma_request_chan(dev, "rx")` and
-`"tx"`. With no `dmas` property that returns an error other than
-`-EPROBE_DEFER`, the driver logs “falling back to PIO” and leaves
-`use_dma` false. Transfers then take
-`tegra_qspi_start_cpu_based_transfer()`. Timeouts hit
-`wait_for_completion_timeout()`, `WARN_ON_ONCE`, “transfer timeout”, a
-PIO stop, and `tegra_qspi_reset()`.
+- **3.1 Record:** The flag and its `stream.c` check came from
+  38c322068a26a ("ALSA: usb-audio: Add QUIRK_FLAG_SKIP_IFACE_SETUP"),
+  contained in v7.0-rc2. That commit also enabled the flag for all
+  Focusrite devices. A second user, af79b081ce332 (SMSL USB DAC), is
+  also in this tree.
+- **3.2 Record:** No Fixes: tag. 38c322068a26a is the prerequisite, and
+  it is present.
+- **3.3 Record:** Upstream is 379ba557f5552 in linux-next/master, a
+  standalone v1. Recent quirks.c history in v7.3.y already includes
+  similar quirk-only entries, for example b732d57875d8f (PreSonus
+  sample-rate read-back) and 658109ba39303 (Logitech C200).
+- **3.4 Record:** The author is an occasional contributor. The
+  maintainer, Takashi Iwai, applied it.
+- **3.5 Record:** No further dependencies. linux-next has no later
+  change to the flag's semantics: the `-G SKIP_IFACE_SETUP` search shows
+  only the three commits above.
 
 ## Phase 4: Mailing list
 
-`b4 dig` was not run: this commit is not in the local history and the
-review packet did not include a SHA. Lore returned HTTP 403. The thread
-was read from the openwall archive.
+- **4.1 Record:** `b4 dig -a` finds only v1 (2026-10-26). The thread has
+  two messages: the patch, and Takashi's "Applied now. Thanks." on
+  2026-10-27. No objections and no stable discussion.
+- **4.2 Record:** Sent to Takashi Iwai, with Cc to Jaroslav Kysela and
+  linux-sound. The right maintainers.
+- **4.3 Record:** There is no separate bug report. The author is also
+  the reporter and tester.
+- **4.4 Record:** Not part of a series.
+- **4.5 Record:** A lei search for the subject found only the original
+  patch and Takashi's reply; the other hits were unrelated. Nothing on
+  stable.
 
-**Step 4.1**
-Record: v2 cover https://lists.openwall.net/linux-kernel/2026/05/25/310,
-patch 2/2 at `.../309`, message id `20260525-tegra194-qspi-
-iommu-v2-2-a11c53f804b2@gmail.com`. v1 (15 May 2026) was a 3-patch
-series that also added `iommus` and `dma-coherent` on the QSPI nodes. v2
-dropped the binding patches and those properties and added the driver
-change. Thierry applied v2 unchanged on 18 Aug 2026. No NAK on v2. The
-applied text matches v2 and current mainline `tegra194.dtsi` (QSPI0 has
-`dmas = <&gpcdma 5>, <&gpcdma 5>`). No reviewer `Cc: stable` was found
-in the messages that were retrieved.
+## Phase 5: Code semantics
 
-**Step 4.2**
-To/Cc included Thierry Reding, Jonathan Hunter (Tegra maintainers), the
-original QSPI driver author Sowjanya Komatineni, Mark Brown (SPI), and
-the devicetree, linux-tegra, and linux-spi lists.
-
-**Step 4.3**
-No separate bugzilla or syzbot report. The cover letter is the bug
-report: every SPI NOR transfer on Xavier NX times out, and some CBB
-faults lock the unit. The author says the same series was tested on
-Tegra194 (cover letter says p3518; the patch text says p3668) and on
-Tegra210 / p3450. p3518 is not a board file in this tree. The in-tree
-Xavier NX devkit is `tegra194-p3509-0000+p3668-0000.dts`, which includes
-`tegra194-p3509-0000.dtsi` and sets `spi@3270000` okay with a
-`jedec,spi-nor` flash at 102 MHz, quad width.
-
-**Step 4.4**
-The series is two patches. Patch 1 is already in 7.3.6. Patch 2 is the
-change under review. v1’s extra IOMMU properties were intentionally not
-part of what was applied.
-
-**Step 4.5**
-No stable-list discussion was retrieved (lore 403). Nothing in the
-thread says the patch was rejected for stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-No C function is modified. The properties are consumed by
-`tegra_qspi_init_dma()` and, once `use_dma` is set, by
-`tegra_qspi_start_transfer_one()` (`use_dma && total_fifo_words >
-QSPI_FIFO_DEPTH`, FIFO depth 64).
-
-**Step 5.2**
-`tegra_qspi_init_dma()` is called only from probe. QSPI0 is enabled by
-the p3509 carrier dtsi, which the Xavier NX developer-kit dts includes.
-QSPI1 is not enabled by any Tegra194 board dts in this tree. Both
-controllers are `status = "disabled"` in the SoC dtsi, so other Tegra194
-boards are unaffected until they enable the node.
-
-**Step 5.3**
-Probe requests the `"rx"` and `"tx"` channels from `&gpcdma`. The GPCDMA
-node is `dma-coherent` and sits on `TEGRA194_SID_GPCDMA_0`. After the
-driver fix already in this tree, coherent allocations and maps use that
-DMA engine device.
-
-**Step 5.4**
-Reachable whenever the QSPI driver probes and a SPI NOR (or other
-client) transfers. On the Xavier NX devkit that is normal boot and any
-flash access, not a debug-only path. An unprivileged user who can read
-that MTD/block device can exercise it; the failure also happens during
-normal system use of the module flash.
-
-**Step 5.5**
-Other Tegra194 peripherals in the same dtsi already use `dmas = <&gpcdma
-N>, <&gpcdma N>` with `dma-names = "rx", "tx"`. Tegra234 QSPI is a
-different design (`has_ext_dma = false`, internal DMA, `iommus` on the
-controller) and is out of scope. No second Tegra194 QSPI node was left
-without the same properties; both controllers are updated.
+- **5.1 Record:** No functions are modified. It is table data, read when
+  the card is probed.
+- **5.2 / 5.3 Record:**
+  - The flag is checked in `__snd_usb_parse_audio_interface()`
+    (`stream.c:1258`), which runs when the card is probed.
+  - I confirmed in this tree that `snd_usb_endpoint_prepare()`
+    (`endpoint.c:1473`) does the same work at stream open:
+    `endpoint_set_interface`, `snd_usb_init_pitch` and
+    `init_sample_rate`. So the setup being skipped is redundant, as the
+    commit says.
+- **5.4 Record:** The delay hits every boot and every re-plug for anyone
+  with this board.
+- **5.5 Record:** The same flag is used for Focusrite (vendor-wide) and
+  the SMSL DAC. The same ID already has a mixer map in `mixer_maps.c`
+  ("MSI MAG X570S Torpedo Max"), so the ID is known and in use in this
+  driver.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`). Both QSPI nodes exist and still have no `dmas` /
-`dma-names` (QSPI0 at lines 916–927, QSPI1 at 1006–1017). The bug is
-present. The nodes have been in the tree since the 5.12 era.
-
-**Step 6.2**
-The surrounding properties (`resets = <&bpmp TEGRA194_RESET_QSPI0/1>;`
-then `status = "disabled";`) match the patch context. Expected to apply
-cleanly with a line-number offset. `gpcdma` exists with `#dma-cells =
-<1>`.
-
-**Step 6.3**
-No earlier “Enable DMA Support on Tegra194 QSPI” commit on these files.
-The driver half, `f469138a77ac5`, is already an ancestor. Upstream
-master already contains these four lines; 7.3.6 does not.
+- **6.1 Record:** `git describe` is v7.3.6. The flag, its `stream.c`
+  check and its quirk_flags name string are all present.
+- **6.2 Record:** `git apply --check` passes (Hunk #1 at offset -262
+  lines). Clean apply.
+- **6.3 Record:** There is no existing entry for 0db0:a073 in
+  `quirk_flags_table`.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: [arm64 Tegra device tree / SPI] [platform-specific, but the
-affected board’s on-module flash does not work]. Not core mm/vfs, and
-not a staging driver.
-
-**Step 7.2**
-`tegra194.dtsi` is still actively updated in this tree (SMMU, PCIe, UART
-DMA, GIC). The QSPI description itself has been stable and incomplete
-since 2021.
+- **7.1 Record:** USB audio driver, peripheral but widely used. Onboard
+  ALC4080 is common on AMD X570S boards.
+- **7.2 Record:** The quirk table is actively maintained, and quirk
+  entries regularly go to stable.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: [platform-specific] Tegra194 boards that enable QSPI. In this
-tree that is the Jetson Xavier NX developer kit (p3668 module + p3509
-carrier) SPI NOR on QSPI0.
-
-**Step 8.2**
-Trigger: any transfer while the driver is stuck in PIO because channel
-request failed. The author reports every flash transfer times out, not
-only a rare race. Not a privilege boundary; it breaks the storage device
-and can lock the machine.
-
-**Step 8.3**
-Record: [SPI transfer timeouts, controller reset, and CBB faults that
-lock the unit] [CRITICAL for that board: storage unusable and occasional
-full-system hang]. Severity is not a universal kernel oops, but it is a
-real hang and a dead storage device on a supported devkit.
-
-**Step 8.4**
-Benefit: restores the on-module flash and removes the hang on a
-supported board, using DMA the driver has implemented for years. Risk:
-four device-tree lines, channels free, binding-legal, and the MMU fix
-they depend on is already in 7.3.6. Benefit outweighs risk.
+- **8.1 Record:** Only owners of MSI X570S boards that report USB ID
+  0db0:a073.
+- **8.2 Record:** Happens on every boot and every re-probe. No user
+  action needed.
+- **8.3 Record:** About 6 s of extra probe time on every boot. No crash
+  or corruption. Severity is low to medium: a real, user-visible
+  hardware misbehaviour.
+- **8.4 Record:**
+  - Benefit: moderate, about 6 s saved per boot for affected users.
+  - Risk: very low. Two lines, one device ID, a flag that is already
+    used elsewhere, and author-tested for playback and capture.
 
 ## Phase 9: Synthesis
 
-**For backporting**
-- Real failure: flash timeouts, hangs, and CBB faults on Xavier NX.
-- Device-tree correction for hardware the driver already supports.
-  Stable rules allow this class of DT fix.
-- Four lines, no new API, no new driver, nodes remain disabled by
-  default.
-- Maintainer applied it; v2 addressed the v1 IOMMU mistake; mainline has
-  the same change.
-- The companion driver patch that prevents MMU faults is already in this
-  tree.
-- Channel IDs do not collide, and the GPCDMA mask allows them.
+- **9.1 Evidence for:**
+  - Hardware quirk using an existing flag.
+  - Applies cleanly.
+  - Maintainer applied it.
+  - Measured, large improvement, tested by the author.
+  - The same kind of change has been taken before.
 
-**Against**
-- Only Tegra194 QSPI users are affected, and only one in-tree board
-  enables the controller.
-- No `Fixes:` or stable tag, and no independent syzbot report. Those are
-  not reasons to reject.
-- Cover-letter test board name p3518 does not exist in this tree; the
-  patch text and the in-tree dts both point at p3668, which is the board
-  that enables this flash.
+  **Evidence against:**
+  - The issue is a delay, not a crash.
+  - Only one tester, on one board.
 
-**Unresolved**
-- Could not read lore directly (HTTP 403), so review comments beyond the
-  v2 changelog, the applied reply, and v1’s diff were not read in full.
-- DMA request IDs 5 and 6 were not checked against a Tegra194 TRM. They
-  are the IDs the maintainer applied and that mainline carries, and they
-  are free in this dtsi.
+  **Unresolved:** whether other boards sharing this ID behave
+differently.
+- **9.2 Stable rules:**
 
-**Stable rules**
-1. Obviously correct and tested? **PASS** — matches the binding and
-   existing GPCDMA clients; author tested Tegra194 flash; maintainer
-   applied it.
-2. Fixes a real bug that affects users? **PASS** — Xavier NX SPI NOR
-   timeouts in this tree’s p3509 dtsi.
-3. Important? **PASS** — storage does not work; some failures lock the
-   machine (CBB).
-4. Small and contained? **PASS** — +4 lines, one file.
-5. No new features or APIs? **PASS** — describes DMA the driver already
-   requests.
-6. Applies to this tree? **PASS** — nodes and context match;
-   prerequisite `f469138a77ac5` is already present. Backporting the DT
-   change onto a tree that lacks that driver commit would fault; that is
-   not this tree.
+  | # | Criterion | Result |
+  |---|---|---|
+  | 1 | Obviously correct and tested | PASS (author-tested; trivial
+  table entry) |
+  | 2 | Fixes a real bug | PASS (measured 6.4 s probe stall) |
+  | 3 | Important issue | Not a crash, but covered by the quirk
+  exception below |
+  | 4 | Small and contained | PASS (+2 lines) |
+  | 5 | No new features or APIs | PASS (the flag already exists) |
+  | 6 | Applies to this tree | PASS |
 
-**Exception category:** device-tree fix for existing hardware.
+- **9.3 Record:** Exception category: hardware quirk/workaround in a
+  quirk table.
+- **9.4 Record:** Backport.
 
-This should be backported to 7.3.6. It makes the QSPI flash on the
-Jetson Xavier NX usable and removes the PIO timeouts and CBB hangs, and
-the driver change required for those DMA mappings is already in this
-tree.
-
-Verification:
-- [Phase 1] Parsed subject and body; tags are only the author and
-  Thierry Reding sign-offs. No Fixes, Cc stable, or Reported-by.
-- [Phase 1] Cover letter at https://lists.openwall.net/linux-
-  kernel/2026/05/25/310: Xavier NX SPI NOR times out and can CBB-fault;
-  v2 dropped IOMMU properties and added the driver patch because DMA
-  without it causes MMU faults.
-- [Phase 2] Diff is +4 lines in `tegra194.dtsi`: QSPI0 GPCDMA 5, QSPI1
-  GPCDMA 6, names `rx`/`tx`.
-- [Phase 2] Binding `nvidia,tegra210-quad.yaml` allows those
-  `dmas`/`dma-names` and sets `iommus: false` for non-Tegra234
-  compatibles, including `nvidia,tegra194-qspi`.
-- [Phase 2] Grep of `tegra194.dtsi`: channels 5 and 6 are unused;
-  `gpcdma` `dma-channel-mask = <0xfffffffe>` excludes only channel 0;
-  the node has `iommus = <&smmu TEGRA194_SID_GPCDMA_0>` and `dma-
-  coherent`.
-- [Phase 3] `git blame`: QSPI0 added by `96ded827a2e8da` (2021-01-27)
-  without DMA; ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor f469138a77ac5 HEAD` succeeded.
-  That commit switches DMA allocations to `dmaengine_get_dma_device()`
-  and links to the v2 patch 1/2 message id.
-- [Phase 3] `tegra194-qspi` uses `tegra186_qspi_soc_data.has_ext_dma =
-  true`. `tegra_qspi_init_dma()` falls back to PIO when
-  `dma_request_chan()` fails. `tegra_qspi_start_transfer_one()` uses DMA
-  only when `use_dma` is set and the transfer exceeds `QSPI_FIFO_DEPTH`
-  (64). Timeout path logs “transfer timeout”, warns, stops PIO/DMA, and
-  resets the controller.
-- [Phase 4] v2 patch 2/2 text matches the commit under review. Thierry’s
-  18 Aug 2026 reply: “Applied now, thanks.” v1 patch 3/3 had extra
-  `iommus` and `dma-coherent` that v2 removed.
-- [Phase 4] Mainline `tegra194.dtsi` (fetched from torvalds/linux
-  master) contains `dmas = <&gpcdma 5>, <&gpcdma 5>` on `spi@3270000`.
-  This tree does not.
-- [Phase 5] `spi@3270000` is enabled with `jedec,spi-nor` in
-  `tegra194-p3509-0000.dtsi`, included by
-  `tegra194-p3509-0000+p3668-0000.dts` (Jetson Xavier NX Developer Kit).
-  No other Tegra194 board dts enables these nodes.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Local QSPI nodes at the
-  cited lines have no DMA properties. `git log --grep='Tegra194 QSPI'`
-  on the touched paths is empty.
-- [Phase 6] p3518 does not appear under `arch/arm64/boot/dts/nvidia`.
-- [Phase 8] Failure mode is from the commit message and cover letter
-  (timeouts, hangs, CBB lockups), consistent with the PIO fallback and
-  timeout handler in `spi-tegra210-quad.c`.
-- UNVERIFIED: full lore thread (HTTP 403) and a TRM citation for GPCDMA
-  request IDs 5 and 6. Neither changes the result: the applied v2 text,
-  the binding, the free channels, and the in-tree prerequisite were
-  checked directly.
+## Verification
+- [Phase 1] Read the commit message of upstream 379ba557f5552 (linux-
+  next/master).
+- [Phase 2] `git show --stat`: `sound/usb/quirks.c` only, +2 lines.
+- [Phase 3] `git log -S SKIP_IFACE_SETUP`: flag added by 38c322068a26a
+  (in v7.0-rc2); SMSL user af79b081ce332 is in HEAD.
+- [Phase 3] `git log HEAD..linux-next/master` on `stream.c`,
+  `usbaudio.h` and `endpoint.c`: no change to the flag's semantics.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages, Takashi
+  applied it, no objections.
+- [Phase 4] lei subject search: no stable-list discussion.
+- [Phase 5] `stream.c:1258` skip check confirmed. `endpoint.c`
+  `snd_usb_endpoint_prepare()` does the interface, pitch and rate setup.
+- [Phase 5] `mixer_maps.c:749` already maps 0db0:a073 (MSI MAG X570S
+  Torpedo Max).
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds.
+- UNVERIFIED: that every board using 0db0:a073 behaves like the tested
+  Tomahawk Max WiFi. Same chip and ID, so this is likely but not tested.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194.dtsi b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-index c8d754e60729b..d713d67f2611e 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-@@ -926,6 +926,8 @@ spi@3270000 {
- 				 <&bpmp TEGRA194_CLK_QSPI0_PM>;
- 			clock-names = "qspi", "qspi_out";
- 			resets = <&bpmp TEGRA194_RESET_QSPI0>;
-+			dmas = <&gpcdma 5>, <&gpcdma 5>;
-+			dma-names = "rx", "tx";
- 			status = "disabled";
- 		};
- 
-@@ -1016,6 +1018,8 @@ spi@3300000 {
- 				 <&bpmp TEGRA194_CLK_QSPI1_PM>;
- 			clock-names = "qspi", "qspi_out";
- 			resets = <&bpmp TEGRA194_RESET_QSPI1>;
-+			dmas = <&gpcdma 6>, <&gpcdma 6>;
-+			dma-names = "rx", "tx";
- 			status = "disabled";
- 		};
- 
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 799dc45b8c053..7ce242ba0461d 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2577,6 +2577,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x0d8c, 0x0102, /* C-Media CM6206 */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x0db0, 0xa073, /* MSI MAG X570S Tomahawk/Torpedo Max (ALC4080) */
++		   QUIRK_FLAG_SKIP_IFACE_SETUP),
+ 	DEVICE_FLG(0x0e0b, 0xfa01, /* Feaulle Rainbow */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x0ecb, 0x205c, /* JBL Quantum610 Wireless */
 -- 
 2.53.0
 
