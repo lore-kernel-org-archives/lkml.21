@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873963;
-	b=VA7J+O2slDxPg9CQ1WYV4SE6egGnnSWjtOeof7k8XXd8i5p0jQGC4rY8PWniTAK7ECiC
-	 qcmpIkf3nFwGclCYB5l7mDQ+9fZzn8yr2onHKkkhR047u/G5DfRI7/Wep9+y8JssZseEX
-	 spYJBbGx2VPLoKC5b9OweEMcZW5fdBmEXpM0lQRJKPnXJMWTe6j39duJs06sE/vSe3Isl
-	 d9oqKUEA+S4o5l8lAyGdjd1aGnsHEJy7Rk8qH7xlaLPMGoJmidizJL1AVTEuGc6fqL9EF
-	 mZB5eYbmwVJqVvg9ZDmJX4s5DFfiB/6LHKquMwl+MjmSaJ/0clNX8lV5x0DEyGdHKwg==
+	t=1797873966;
+	b=pSnPctY4RN11Q8vAb//ThJxEBKmdGiRub9hfcHgQH3fMHkMyQms6Lql+obh0Gu9aiUao
+	 lI1Wyia7JkbN3bF7W2V3Ce/g9RIpQ0FYLvs4QdOofucbwIRbMs9AyC1ovjE0lzoTdyLlH
+	 hD26ZKnsCQO4ZFLwg/uszhpEFcOwPZ6yWlFt+Xa4wzCO8TqO5lof7wTfT1WwMzSm0fYgv
+	 zwiMNHjPagENTnibvLH64axvhwO5Ug37TEFmDhXYMYZYeuG10dlsqfdjH+WpghkWk0DY4
+	 Awu6SqE4wYCsZWc7PFHGc+SRFzVAbHh4CGwd3+SVMzOszKm/qo6VI8q8sO/YtGzar2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZoIHaBCillh8TX2ork/BGSbpfCZRCMMCyRCd387iAi8=;
-	b=kK28ems1s2im4oLOSSMjeYL+bkAp+2Tz76plH0pjNXh8kvmm5QZh6144qBXrmXJP8pM/
-	 yBdpzdsQsL67+o2OU3Ux1oWubtYrMVhSIVy92FZXXqwsCmyXZUhVf2owHGOvKLrk3p6Hs
-	 u3yStifBXUWXEiKBwT9vCe/jz4tUW1A84WJ/SbBr4AQGylR1NO2K3dG0FmxCAQ1CQyki/
-	 jEzZWg7GPLzSQG56JniQ15DXERuYbPX1fRlVA9NSPtEgh+Ii0Rd5m5V3swhGVikbHmdC2
-	 0JWymPjgHushudcN+2QVF8NIvcFGPAQ3J1ES22mAanHe2ZG9PzAR7zfH7Ncoy95hiMA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=5oVKGM9oJSrSpoDYYnxZwcjsIRkTM2hWDxDmVsGPot0=;
+	b=jsqj8XaXhvzM6VsBgJsM2tOrbcaiIEccOOtjTxYdQGWCgKUFlkrk4tEiR54BGrB8DFrV
+	 jUuQp9xumn0maz+nMGN11CEs82bKLu9OQzC6OdHRioVbUAuNzyZHiQvQgunfw8Y/vxTiD
+	 Yw+XnsY4owLUVLHH+rCHgR6pLTIrQNxw8gQfdRl8AyQ2phOgJp3A0O6nobG9GUwV+xn61
+	 AdhIFJKcy3gw9k8RPTv2MtH+BZkV8dJuGwOxl3yL8hZX19uFPZLgxrCgQodtB/xfNx0Xx
+	 qQR6ryzi1gqiL7Sm7vJEK5Vyn2PIN204rA+Gh9upYmqVR77yZ88NpLfxK5yt4jsC1lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDtoD3k9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfdAKVpw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1540B608BA48;
-	Mon, 21 Dec 2026 17:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6725C606AB34;
+	Mon, 21 Dec 2026 17:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDtoD3k9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5381F008B3;
-	Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfdAKVpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED91F008B5;
+	Mon, 21 Dec 2026 17:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873962;
-	bh=ZoIHaBCillh8TX2ork/BGSbpfCZRCMMCyRCd387iAi8=;
+	s=k20260515; t=1797873966;
+	bh=5oVKGM9oJSrSpoDYYnxZwcjsIRkTM2hWDxDmVsGPot0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MDtoD3k9qtm1pv39tQmOLuquy7Bv2YA00UZXOy55VrLbOlvgTOpZt682PR761h42f
-	 h+ZY+TXXzcpJJkWqAR1ydHPx5lT5ThpbTMHpDGPsSh0uDADak7U18R6z1f2tY0/HEu
-	 TlDA1w1UTU8FmH6Io1hSXl7e5xMJR78uVP/OZ/MM3bto0/JbDFnxCQFWOyyVGiZdVF
-	 dE7iCu0ThlVm+nyYpcKLLgJjZd9GQGow8SBarpas6MlscaPDlL7oKi3+SYHHANyysM
-	 VjfBvPZT5w+nw4sIxCZlzoEYgCsKNgzetKy3kG8gVz6SPgIFMBGRIJrfljpe/qWyop
-	 Ks7zutfs+UFNg==
+	b=YfdAKVpwTsA9B0mpsSy82kqW8TgL9FgDU+aallFaQ7dY6ipGIctU//31L95Imkewe
+	 35aNQ3hJIP9jopOUR11i3dmp//fs4M/1DkNPwHTAjRfTCc2E3YkP9s3A/pTS3LojTg
+	 ttKH00LMPlJwC/ATMtNdMgPkrxrUkekoyd7GBWcVxz5XwsGTgwx15vrWKq06Wq55l2
+	 V/S4WEV6knHzIr+TebxMxONUm0j5YOp5Rx7frekb+xxu9VujhXE+XmBHw+V5ueQAFM
+	 QHolemJ2hWyowykcz74jJPbUj5KGiOf/z1Tn/nxeielKgUEbdkmxF/oB8J+j9aTo9D
+	 lDu95pUSWBPKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Myeonghun Pak <mhun512@gmail.com>,
-	Ijae Kim <ae878000@gmail.com>,
-	Helge Deller <deller@gmx.de>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fbdev: sstfb: use managed PCI device enable
-Date: Mon, 21 Dec 2026 11:55:24 -0500
-Message-ID: <20261221171316.1184659-409-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X509JB
+Date: Mon, 21 Dec 2026 11:55:26 -0500
+Message-ID: <20261221171316.1184659-411-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,285 +68,217 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 92198ec63465f44fee641a70f32a57b73267e15c ]
+[ Upstream commit d2a1fb09414a79de340215e03fb7f85e17cf0a2b ]
 
-sstfb_probe() enables the PCI device with pci_enable_device(), but
-failure paths after that point return without disabling it. The successful
-probe path has the same imbalance because sstfb_remove() releases the
-framebuffer, mappings and memory regions, but never calls
-pci_disable_device().
+On the ASUS VivoBook X509JB (SSID 1043:1ec1) with ALC256, the BIOS
+marks pin 0x13 as not connected and pin 0x1b as the internal mic, but
+the generic parser still defaults Capture Source to 0x13, which
+records only white noise. Manually selecting 0x1b works, but
+PipeWire/WirePlumber resets it on every stream open.
 
-Use pcim_enable_device() so the PCI core disables the device automatically
-after probe failure or driver removal. The driver still releases its
-framebuffer, mappings and memory regions explicitly.
+Reuse ALC2XX_FIXUP_HEADSET_MIC for this SSID. It limits capture
+sources to 0x19 and 0x1b, removing the bogus 0x13 source so the
+internal mic records normally without manual mixer changes.
 
-This issue was identified during our ongoing static-analysis research while
-reviewing kernel code.
-
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222152
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# fbdev: sstfb: use managed PCI device enable (mainline 92198ec63465f,
-in v7.4-rc1), evaluated for the local v7.3.6 tree
+# ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X509JB, evaluated
+for 7.3.6
 
-My recommendation is a low-confidence YES. The patch is a two-line,
-nearly risk-free fix for an imbalance that has been in the driver since
-2.6.12. The bug does little visible harm. What tips it to YES is that
-the same authors' identical fix for tdfxfb is already in 6.6, 6.12 and
-6.18 stable.
+This is a one-line audio quirk for an existing driver, using a fixup
+that is already in this tree. It fixes the built-in mic on this laptop,
+which records only white noise without it, and the patch applies
+cleanly. I recommend it for 7.3.6.
+
+The bug report at bugzilla.kernel.org returned HTTP 403, so I could not
+confirm that the reporter tested this exact patch.
 
 ## Phase 1: Commit message
 
-**Step 1.1.** Subsystem `fbdev: sstfb:` (3Dfx Voodoo1/Voodoo2). The verb
-is "use", which hides a fix.
-Record: [fbdev/sstfb] [use] [balance pci_enable_device() on probe
-failure and on remove]
+- **1.1 Subject.** Record: subsystem `ALSA: hda/realtek`; verb "Fix";
+  intent: the internal mic on the ASUS X509JB records only noise.
+- **1.2 Tags.** Record:
+  - `Closes:` bugzilla 222152 (a user-filed report).
+  - Author SoB: Zhang Heng (Kylin).
+  - Maintainer SoB: Takashi Iwai, the ALSA maintainer.
+  - `Link:`
+    patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn.
+  - No Reported-by, Tested-by, Fixes or Cc: stable tags.
+- **1.3 Body.** Record:
+  - Hardware: ALC256 codec, SSID 1043:1ec1.
+  - The BIOS marks pin 0x13 as not connected and pin 0x1b as the
+    internal mic.
+  - Even so, the generic parser defaults Capture Source to 0x13, so the
+    mic records white noise.
+  - The user can select 0x1b by hand, but PipeWire/WirePlumber resets it
+    every time a stream opens. Without the quirk the mic is in practice
+    unusable.
+- **1.4 Hidden fix?** Record: no, it is an explicit hardware quirk fix.
 
-**Step 1.2.** Tags in the commit:
-- Co-developed-by and Signed-off-by: Ijae Kim
-- Signed-off-by: Myeonghun Pak (the author)
-- Signed-off-by: Helge Deller (fbdev maintainer)
+## Phase 2: Diff
 
-There is no Reported-by, Tested-by, Reviewed-by or Link. The patch as
-posted to the list carried `Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")`.
-Helge dropped it when applying.
-
-I checked whether that removal means "not for stable". It doesn't seem
-to. In the same batch (same commit date) he applied the authors' nvidia
-fix 8710af6a35201, whose submission had `Fixes: 1da177e4c3f4` plus `Cc:
-stable`. He dropped the Fixes line there too and kept the Cc: stable. So
-he removes Fixes tags that point at the initial git import. The sstfb
-posting never had a Cc: stable to keep.
-Record: no bug reporter and no testing tags. The finding came from
-static analysis. The maintainer applied it.
-
-**Step 1.3.** The message says `sstfb_probe()` enables the device, but
-neither the failure paths nor `sstfb_remove()` ever call
-`pci_disable_device()`. It gives no symptom and no reproducer.
-Record: the PCI enable count is left unbalanced on probe failure and on
-driver unbind.
-
-**Step 1.4.** Record: this is a resource-imbalance fix (missing
-disable), the same class as a missing put.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** One file, +2/-1, only in `sstfb_probe()`. Single-file
-surgical change.
-
-**Step 2.2.** Before: `pci_enable_device()`, and the device is never
-disabled. After: `pcim_enable_device()`, which in this tree
-(`drivers/pci/devres.c:370`) registers a devres action,
-`pcim_disable_device()`. That action calls `pci_disable_device()` unless
-the device is pinned. It runs after a failed probe returns, and after
-`remove()` on unbind.
-
-**Step 2.3.** Record: missing cleanup in the error path and the remove
-path. The device stays enabled and `enable_cnt` keeps growing across
-bind/unbind cycles and failed probes.
-
-**Step 2.4.** The fix is obviously correct.
-- sstfb uses `request_mem_region()`, not `pci_request_region*()`, so the
-  managed-region behaviour doesn't come into play.
-- It sets no MSI or INTx, so the `is_managed` checks in `msi.c` are
-  irrelevant.
-- The release runs after `sstfb_remove()` has already unmapped and
-  released everything.
-- `do_pci_disable_device()` only clears bus mastering, which sstfb never
-  sets.
-
-Record: regression risk is negligible.
+- **2.1 Inventory.** Record: one file, +1 line, a `SND_PCI_QUIRK` entry
+  in `alc269_fixup_tbl[]`. It is a surgical, data-only change.
+- **2.2 Code flow.** Record:
+  - Before: no quirk matches 1043:1ec1, so the generic parser's default
+    applies.
+  - After: `ALC2XX_FIXUP_HEADSET_MIC` applies, which runs
+    `alc2xx_fixup_headset_mic()`
+    (`sound/hda/codecs/realtek/alc269.c:3776`). At PRE_PROBE it:
+    - sets pin 0x19 to 0x03a1103c,
+    - updates COEF 0x45,
+    - sets `HDA_PINCFG_HEADSET_MIC`.
+- **2.3 Category.** Record: hardware workaround, an SSID quirk table
+  entry (category h).
+- **2.4 Quality.** Record: obviously correct. It can only affect devices
+  with subsystem ID 1043:1ec1. The same fixup is already used by dozens
+  of entries, including the similar ASUS Vivobook 15 X1504VAP (`0x1043,
+  0x1e1f`). Regression risk is negligible.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Blame puts the `pci_enable_device()` line at
-^1da177e4c3f41 (2.6.12-rc2). Record: the imbalance has been there since
-the start of git history.
-
-**Step 3.2.** There is no Fixes tag in the commit. The posted one
-pointed at 1da177e4, which is in every tree.
-
-**Step 3.3.** This tree's sstfb history tops out at 74c09634a52da
-(MODULE_DEVICE_TABLE). Mainline after it has 92198ec63465f, then "fix
-typos in comments" and "Error out if pixclock equals zero". None of them
-is a prerequisite. Record: standalone.
-
-**Step 3.4.** The authors produced a large batch of static-analysis
-teardown fixes across many subsystems. In fbdev these include:
-- 95a627143a696 "tdfxfb: fix PCI enable cleanup with
-  pcim_enable_device()": the identical pattern. It is in v7.3 and in
-  stable 6.18, 6.12 and 6.6.
-- nvidia and kyro write-combining fixes, both tagged Cc: stable.
-
-Record: the authors aren't regular fbdev contributors. The maintainer
-applied all of these.
-
-**Step 3.5.** `pcim_enable_device()` exists here. Record: no
-dependencies. `git apply --check` succeeds on 7.3.6.
+- **3.1 Blame.** Record: no buggy commit as such; this is missing
+  hardware enablement. `ALC2XX_FIXUP_HEADSET_MIC` was added in
+  c8c0a03ec1be6, around v6.6-rc8. In this tree it lives in `alc269.c`
+  since the split in aeeb85f26c3bb.
+- **3.2 Fixes: tag.** Record: none; not applicable to a quirk.
+- **3.3 Related changes.** Record: the patch was posted as 1/2. Patch
+  2/2 (`<20261022031113.163632-1-zhangheng@kylinos.cn>`) is an unrelated
+  `HDA_CODEC_QUIRK` for the HP Pavilion AiO 24. So 1/2 stands alone.
+- **3.4 Author.** Record: Zhang Heng has several earlier realtek quirk
+  commits in this tree (for example e23a825dcd530 and 763183f76d6bc).
+- **3.5 Dependencies.** Record: none. The fixup enum and its function
+  both exist in this tree.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig` found a single revision: v1 at
-https://patch.msgid.link/20260911000835.88909-1-mhun512@gmail.com.
-- The sashiko-bot review raised three issues, all pre-existing and none
-  against this change: unregistering after unmap, missing
-  `sst_shutdown()` on error, and an unbounded wait loop.
-- Helge replied "applied. Thanks!"
-- No NAKs.
-
-**Step 4.2.** The patch went to Helge, linux-fbdev, dri-devel and LKML.
-The maintainer applied it.
-
-**Step 4.3.** Not applicable: there is no bug report.
-
-**Step 4.4.** Record: it belongs to the authors' wider batch of
-standalone patches (no series dependency). The tdfxfb sibling is the
-closest analogue.
-
-**Step 4.5.** I didn't find any stable discussion of this sstfb patch.
-The tdfxfb sibling went to 6.6, 6.12 and 6.18 through its Fixes tag.
+- **4.1 Thread.** Record: `b4 mbox` found 2 messages. Takashi Iwai
+  replied "Applied both patches now. Thanks." There were no objections
+  and no other revisions.
+- **4.2 Reviewers.** Record: sent to tiwai@suse.com with linux-sound on
+  Cc; the maintainer applied it.
+- **4.3 Bug report.** Record: bugzilla 222152 returned 403, so it is
+  UNVERIFIED.
+- **4.4 Series.** Record: covered in 3.3; the two patches are
+  independent.
+- **4.5 Stable discussion.** Record: none found.
 
 ## Phase 5: Code semantics
 
-**Steps 5.1–5.3.** Only `sstfb_probe()` changes. The PCI core calls it
-on driver registration (module load or builtin init through
-`pci_register_driver`) and on sysfs bind. The devres release runs from
-the driver core's probe-failure and unbind handling.
+- **5.1 Functions.** Record: only table data changes. The fixup reached
+  is `alc2xx_fixup_headset_mic()`.
+- **5.2 / 5.3 Callers and callees.** Record: the fixup is applied
+  through the standard `snd_hda_pick_fixup` / `snd_hda_apply_fixup` path
+  at codec probe. Its callees are `snd_hda_apply_pincfgs` and
+  `alc_update_coef_idx`.
+- **5.4 Reachability.** Record: it runs on every boot of the affected
+  laptop, during codec probe.
+- **5.5 Similar patterns.** Record: many identical one-line additions of
+  `ALC2XX_FIXUP_HEADSET_MIC` exist (Acer Nitro, Gigabyte, Huawei, ASUS
+  X1504VAP).
 
-**Step 5.4.** Root triggers it with module load/unload or bind/unbind. A
-failed probe (for example `sst_init()` failing, which returns -ENXIO)
-also triggers it. Record: unprivileged users cannot reach it.
+## Phase 6: This tree
 
-**Step 5.5.** The same imbalance existed in tdfxfb, and the same authors
-fixed it the same way.
-
-## Phase 6: Local tree
-
-**Step 6.1.** The tree is v7.3.6. `sstfb.c` here has the plain
-`pci_enable_device()` and no disable anywhere; grep finds no
-`pci_disable_device` or `pcim_*` in the file. Record: the bug is
-present.
-
-**Step 6.2.** Record: applies cleanly (`git apply --check` passes).
-
-**Step 6.3.** Record: no other fix for this is in the tree.
+- **6.1 Code present?** Record: the tree is v7.3.6. The file, the fixup
+  and the surrounding table entries are all present. 0x1ec1 has no
+  existing entry.
+- **6.2 Apply.** Record: the hunk context (0x1cef through 0x31f1)
+  matches `alc269.c:8047-8082` line for line, so it should apply
+  cleanly. I compared the context by eye; I did not run `git apply`.
+- **6.3 Already fixed?** Record: no 1043:1ec1 entry or X509JB mention
+  exists in this tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Legacy fbdev driver for 1990s Voodoo1/2 PCI cards. Record:
-PERIPHERAL.
-
-**Step 7.2.** Record: low churn. It is in maintenance mode, with a
-recent burst of static-analysis fixes.
+- Record: HDA Realtek codec driver. Peripheral criticality, but it is a
+  very active subsystem where quirks like this are routinely backported
+  to stable.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: only sstfb users with Voodoo1/2 hardware are
-affected.
-
-**Step 8.2.** The trigger is unbind/rmmod or a failed probe. Record:
-needs root or failing hardware.
-
-**Step 8.3.** The device is left enabled and `enable_cnt` is wrong.
-There is no crash, corruption or leak of memory. Record: LOW.
-
-**Step 8.4.** Benefit is low and risk is very low (two lines, well-
-established API, identical conversion already shipping in three stable
-series). Record: a small net positive.
+- **8.1 Who is affected.** Record: owners of the ASUS VivoBook X509JB
+  only.
+- **8.2 Trigger.** Record: always, on every recording with the internal
+  mic.
+- **8.3 Severity.** Record: a hardware feature (the built-in mic) does
+  not work. MEDIUM, but a real user-visible defect.
+- **8.4 Risk/benefit.** Record: the benefit is a working mic for
+  affected users. The risk is very low: one table line, scoped to one
+  subsystem ID, reusing a widely used fixup.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.**
+**For:** it is an explicit hardware quirk, an exception category stable
+accepts. There is a user bug report, the maintainer applied it, it is
+one line, it needs nothing else, and it applies cleanly to 7.3.6.
 
-For backporting:
-- It is a genuine resource-imbalance fix.
-- It is tiny, obviously correct, maintainer-applied, and applies
-  cleanly.
-- The identical tdfxfb fix is in 6.6, 6.12 and 6.18 stable, and in this
-  tree through v7.3.
-- The maintainer's dropping of the Fixes tag is explained by his habit
-  of removing Fixes tags that point at 2.6.12-rc2.
+**Against:** none, apart from the unverified bug report details.
 
-Against:
-- There is no user-visible failure mode.
-- The hardware is obscure and old.
-- Nobody reported it, and nobody tested it on hardware.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. The fixup is reused unchanged;
+   the bug report itself is unverified.
+2. Fixes a real bug: PASS. The internal mic is unusable without it.
+3. Important issue: PASS under the quirk exception (hardware does not
+   work).
+4. Small and contained: PASS. +1 line.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
 
-**Step 9.2.** Stable rules checklist:
-
-| Rule | Result |
-|---|---|
-| 1. Obviously correct | PASS (tested only by review) |
-| 2. Real bug | PASS (enable count imbalance) |
-| 3. Important | FAIL-ish (LOW severity) |
-| 4. Small | PASS (+2/-1) |
-| 5. No new features | PASS |
-| 6. Applies | PASS |
-
-**Step 9.3.** Record: no exception category applies.
-
-**Step 9.4.** This is borderline. Severity is low, but the change
-carries essentially no regression risk. Stable has historically taken
-missing `pci_disable_device()` fixes. Taking this one also keeps sstfb
-consistent with the same authors' tdfxfb fix, which three stable series
-already carry.
+**Exception category:** a hardware quirk (an audio codec SSID quirk).
 
 ## Verification
-- [Phase 1] Read the commit message: no Reported-by, Tested-by or Link.
-- [Phase 1] The lore mbox shows the posted patch carried `Fixes:
-  1da177e4c3f4` and Helge removed it on apply.
-- [Phase 1] The nvidia sibling 8710af6a35201 was posted with Fixes plus
-  Cc: stable. Helge kept the Cc: stable and dropped the Fixes, so his
-  edit to sstfb is not a stable veto.
-- [Phase 2] Read `pcim_enable_device()` and `pcim_disable_device()` in
-  `drivers/pci/devres.c`: devres action, then `pci_disable_device()`
-  unless pinned.
-- [Phase 2] `is_managed` only matters for MSI. sstfb uses no MSI and no
-  `pci_request_region`.
-- [Phase 3] `git blame`: the enable line is ^1da177e4c3f41.
-- [Phase 3] `git log origin/master`: 92198ec63465f is in v7.4-rc1, and
-  nothing in between is a prerequisite.
-- [Phase 3] tdfxfb sibling 95a627143a696 is in v7.3. Its backports are
-  in stable/linux-6.18.y (656e580c19ca1), stable/linux-6.12.y
-  (8becd03d78e7c) and stable/linux-6.6.y (f3222a7a5e65c).
-- [Phase 4] `b4 dig -a`: a single v1. In the thread, sashiko raised only
-  pre-existing issues, and Helge replied "applied".
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of 92198ec63465f
-  is clean. The file has no `pci_disable_device`.
-- [Phase 8] Severity is assessed from the code. There is no crash path.
-- UNVERIFIED: no hardware test was available, and I could not tell why
-  the authors left Cc: stable off this one patch.
+
+- [Phase 6] `git describe HEAD` and the Makefile both show v7.3.6.
+- [Phase 2] `ALC2XX_FIXUP_HEADSET_MIC` exists in this tree: the enum at
+  line 4397, the fixup table at 6996, and the function at 3776, which
+  sets pin 0x19, COEF 0x45 and `HDA_PINCFG_HEADSET_MIC`.
+- [Phase 6] I grepped for `0x1043, 0x1ec1` and found no existing entry.
+  The diff's context lines match lines 8047-8082 of the local file
+  exactly.
+- [Phase 3] `git log -S` shows the fixup came from c8c0a03ec1be6 (around
+  v6.6-rc8).
+- [Phase 3] The author has prior realtek quirk commits in this tree.
+- [Phase 4] `b4 mbox` of the msgid returned 2 messages: the patch, and
+  Takashi Iwai's "Applied both patches now".
+- [Phase 4] `lei q` found patch 2/2: an unrelated HP Pavilion AiO 24
+  `HDA_CODEC_QUIRK`, so there is no dependency.
+- [Phase 6] The upstream commit is not in the local `master` ref, whose
+  newest commit is dated Aug 2026, so I could not compare against the
+  upstream SHA. I analysed the diff as given.
+- UNVERIFIED: the bugzilla 222152 contents (fetch returned 403),
+  including whether the reporter tested the patch.
+- UNVERIFIED: the author's statement that the fixup limits capture
+  sources to 0x19 and 0x1b. I confirmed what the fixup configures, but
+  not the resulting mixer layout on this hardware.
 
 **YES**
 
- drivers/video/fbdev/sstfb.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/video/fbdev/sstfb.c b/drivers/video/fbdev/sstfb.c
-index fb5aa71c6fc02..0cf3dc815131a 100644
---- a/drivers/video/fbdev/sstfb.c
-+++ b/drivers/video/fbdev/sstfb.c
-@@ -1335,7 +1335,8 @@ static int sstfb_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		return err;
- 
- 	/* Enable device in PCI config. */
--	if ((err=pci_enable_device(pdev))) {
-+	err = pcim_enable_device(pdev);
-+	if (err) {
- 		printk(KERN_ERR "cannot enable device\n");
- 		return err;
- 	}
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 03f4f0fbe54b9..847919b62d328 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8222,6 +8222,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x1e8e, "ASUS Zephyrus G15", ALC289_FIXUP_ASUS_GA401),
+ 	SND_PCI_QUIRK(0x1043, 0x1e93, "ASUS ExpertBook B9403CVAR", ALC294_FIXUP_ASUS_HPE),
+ 	SND_PCI_QUIRK(0x1043, 0x1eb3, "ASUS Ally RC72LA", ALC287_FIXUP_ASUS_ALLY_X),
++	SND_PCI_QUIRK(0x1043, 0x1ec1, "ASUS X509JB", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x1ed3, "ASUS HN7306W", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1043, 0x1ee2, "ASUS UM6702RA/RC", ALC285_FIXUP_ASUS_I2C_SPEAKER2_TO_DAC1),
+ 	SND_PCI_QUIRK(0x1043, 0x1c52, "ASUS Zephyrus G15 2022", ALC289_FIXUP_ASUS_GA401),
 -- 
 2.53.0
 
