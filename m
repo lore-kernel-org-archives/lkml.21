@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797855143;
-	b=G8JF1h1MoqE6Rat2my4rYzHFCl1jPtkS527nc+FV4jwFB0R3em6Jz0FYuha6Fg+AOvJH
-	 R1YFaJvR3yi1GmWoib8n38NJuIutIOdCiZSmqjF8ZmtKOqbtvT0oxCOER3spvmW9Xne8k
-	 lqhQyfQk5Uj+NHr+0YKnn5U1f5g3Roqd64R6Cajp34RN+ncqeXTqD6GttxkSryQS5iB1e
-	 DfDNyuz0ysY91Z7Ez7LrrFbCITBOTK2u7G94tz+rvpE7gB6alMHGlhJYEOwUUsJebrAjj
-	 5CNl83yTJrrkeoq8UO3SJerszMRaYjHhsbAscYcGIRrjyKbqth6PKGmju56LCNLcV5g==
+	t=1797855226;
+	b=1w2/WOb/6cqfWpiHFHVDStJY6nrshHQr4rOwroUfvA25IkkhEDNRZK/XlhKJ/WiP4gv/
+	 5KRb8LglTx246cY0TqbjJQM+iToAktHgSkqmD1G97y/q/v51vmvCvAy7/90FPW5OeBdpK
+	 8M+fB1Pce9ggmijWA6IQ4hzwV1LVgRRFA7BKsq6DOWiQttnD/FRO2nvRtlJ14ZWsdbzr6
+	 b0uhUiYmQmej0jNbHvIjAltFF5zBowL9GVo1DVcbb6RL4t9a332MEiBLUep2dO34F6Kl9
+	 nwASkTx74pJYscgjlL3jw5IiOExpc7wOiMfLVUzA1rcjKzUSd7rV5qLk6fELRGWmFAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855143;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-	b=Za8S1kVXtiLPJD2ZMiCtPCBNfkQhdxGUjD6mSvFJH85yz2QNDgI7LJZED0rf0UxaoHqt
-	 RfVIrlLI+TeRbMUhjAF7RAEAT9csjBo4CpPltQ1zK6d/uH8EUogMguj/VRsDoCdyHDFwy
-	 wE2PysCrtxA3wAy9yoWhtUqb94i/ITbnRrnhguoeudUMKd2FBAm8XjgH54a56/MagaCF+
-	 jAJbqwIADTAn8LppuvhMY4uHU26qK/K01v2PJ8f0Iz14HrKeiYmXoLR4MZSK7dcZEEXsr
-	 e92+FvM0cs8+/mHQJCbwZ82s/hXEwkFDAjmlIS/CKI9b2hX0ZpLxelRv4F6dKX0lT/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855226;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KnYVpbWVtRSCuVWXb2QfU/pWQbggSFp67u3aDRYalNo=;
+	b=iQGGaBnzaa5i9uRXq0WTHr1sB5bF2Plb7MlygJLzhQIG9hLz+l5BU/zxHx4VRx68zBgc
+	 /gZ+yrLuGD93uRo2bv3GDriq13HCWgHJbpibPGMfMzCYOGRatevbnOEtoFWMtDgoacM5o
+	 3sHBivsos7FbJnJ4vlUpxG+QA4TwUdQzSu5RWJ4mkyOSMfXxo0Jn8UjKN5mi1rbHFDwEs
+	 tjrhzcNbg6NK3ZyL2wphM1rgcKU2ivcrhR2Uuc0bgTcV4J62OkF5Jl8xxzO2DCnfjjjZL
+	 3mMwVZilHacuUHsDJDFWJcQcCxfM+8L1QyUcAELedFVnBq15OFu99bE3E6fl0esjiiw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It7DZgxP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erNid5rq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B3A606A332;
+	Mon, 21 Dec 2026 12:13:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erNid5rq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797855225;
+	b=EysWZybnV8F0pT6IjOJhR9/sQASgYIBoBQdwaaAnHWoclIXTzZQyaYJJYFqEPfeTrlOU
+	 GmQ6Cxy6zdrkTqpKDrV3SDAoMwaGyyDMnaaCtUuW/GkRPUMcSOATgMahXUlyBhrMtS9op
+	 0W5NlRLeZM82ohbr8DYTCzu3hoIAWSMvmZJ+cziLmtELW/+GCWwGcw4Wydb9UUfrgR1Sn
+	 q7ur2nUvSYH2z3EGEBQVUOcddp1GzyGfcgZi5LRdcz+pNV56MuJeP6NKxU1wJNnVVDhJq
+	 yJKisP+WJPiq19CbvaVgVbUsg2dNtacEeR/ssWTZfHzd6WWh0cTD7kVn0ZNh0xFacEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797855225;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KnYVpbWVtRSCuVWXb2QfU/pWQbggSFp67u3aDRYalNo=;
+	b=RUe6K3XjfUx7DKZl4jSyvvfeu3Jo5GMP/KgrTCGUI6U/f8gwafe+NyjC1yFVZGvFQdY+
+	 IZF/rk704qLJt8DeRhhP+kB2XGiNSjhvYgQGEUbaroXXh/gUmvRis84EzI9UDBPHrRCDb
+	 Xg9jh6jt2yOPzioFADoyyKW84kgWeomVGkBpq7ehqU0R3plTNMN4tuIS4gMx+IUkEHCy/
+	 DHIEO1Av/+BMxTL3X4QyvhyZfe3JNJxs3iSHF89MpUSVGYCwk68c0af1lfl5D93NeOk2Z
+	 IqcOMbEeKyeuL2gY9yqONvCCXIp13JnvOrtfvga79C+rwxyU1wzqgdmKX365C9TD+Iw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9293606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:12:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9293606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It7DZgxP
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51871c5c4so431997b3.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:12:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797855142; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RhT3OD7aaFu13NdSgRs4szffn9A5XDH79bzQVgz9yHwBcNOTRDoW5PzKDY69/DysSJ
-         eH8cJxy9MWD4wUKVACJMC/pbnPkCeeVtWBwUUHVrwas7uO7y6uAWErmv/8K8tYyYHVJl
-         93Tq8vPKKr2C/CBHNCF4l8cMznlkQ8+B5DHwhrfBn98iBm7vJr+4rz+2Im8F0GwlkHx5
-         K4IenmYPt8p+QLDtDknO3zgdJMklG5wAhGeSb97SGop4a5M0uqBIWY1t3edkfyORuH3l
-         aaxiDr1mFmcRQHOA+sw+eelZj69PxflXRK4hZv6lNb5i1kihmae3Sy3aj8qABVn0liTi
-         NW+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-        fh=dB6S0HiZk4rV8RiMSzup5Z+XJXbfuzWEdwGhoY7Dx5M=;
-        b=EBYcRntji6ghHDB1r/U7OOC7O96ffcyTPLt1dqnqKwJ0FKUXhU6rZcvcRifs/qurj7
-         JIWltwGBhM5h9hsBdv6JusbqkQjkT2bwoNAo8+sI+Hqw9WCBsm5xGGIw22Cs1z30NEJi
-         2sJZv6UQNfu1vj3WODReIQZq3F+2YVEJBuqd7k3JjEmMvBEaqpIVy3WvRZwlroU9LNs4
-         Cq0ZvkKZSkBPLyttGnjFe+2CVfK3g3k/FH+ae1ODR9tCm4gbDRI8JYblSg6lx0XLLg/K
-         R9/jdMjD7TLj5SugiBq+fuARbJuJlaurb8L1Yv9Jyvu16J503V87U6xWPL8mDC9bJBcM
-         7AUg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797855142; x=1798459942; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-        b=It7DZgxPcoOfpPQ/pN7OJYC1Qnv5QXWKWHy0FI5r03WFWIhMtqHd1kojZMWjTrONBw
-         7s8uCIZcRbQwuvkAirHFEuOe/X5gpMMcxDOjDHt6H6HoO9PdbvnhRQLobaXg21WgePdu
-         gUh2RJushW5UqxwBxA3uuJLk7poCAcmX1ttMDm6CYftEjdwVkXvcnCF18EXjIiLzHp9o
-         EWLv1rVF/okUWvloGiH6L0VuJZx8qFds8TXnPTQIwzCtPEjQZBEudKNhBEV97cruVBe9
-         2551r+lIxHnx8y/jkNAs8IRCUu/gdwA8D1T7LwxQk9B+NY0bpznTMOcx8rqT1UhCZtXP
-         QFhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797855142; x=1798459942;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-        b=QXIiX+DsavdtIE77kSr31rsfMorNE9l6HeKrw9OvklWMQE8tTA+p4IaVEIHxC1yb8U
-         LEaB69wotM+mw+aCImhpapKeJHBzPJTo2kRkSbn01lOjXd5Sg17ZikkoPLTPo9BIPXjE
-         zW8C6xFZJZiyu+6tT8hn4OP79KkwCgC076JmokWTZSnny7MEzp3oNS3K855w5XXFeeb0
-         5udlTx4qYxEbgraUNFtq/+Mxu2nCTV8lNEqEi36CUMU76n9E2AfCUITCgxv3kIWzAR0Z
-         5jFuHuwlc0tWFlO+GJP7wrO5y2Ef8ToLHksP6NRiMXc4KJyNZPa+m974RGCc+RR2vsKS
-         Ux0A==
-X-Forwarded-Encrypted: i=1; AL+hErHMn6/CqHg9zFO2MYrSBXUe7RdSCsXK4s/9DaMf3UG7t+c8RkqOHQ+EvmB1Bvu8yXOtyDZ5LXAfjdZpi/k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyfHhoRXL0EwwW8kTW0eVD5752EHasJnTA9SeQXsUKik8/fkLe
-	1+RZaC/G5jZaK3PruLa2HmCXHf9m2mv81T/IDB3fYzluXwnakcSl6g2zGQ31nHc07pqLVrjGnDR
-	TfNJ7de6w+L+yrBfwN9iHAyKEGeJhjco=
-X-Gm-Gg: AZFdTZemDRXyi0au4eouS6GwDKcRRe0NElJWaBJr4xsN8Vle9SKe1lrM87drFIIqWlM
-	T4KHSvnd00Fdabzo1nP9gX6zPbcbvL+DfKVTFEyqQS8pNBM3nJ3/UswKDKlxXIw1cEBtm4rnUN3
-	7KpqMBrUY3fDcKeVXQb4UesAA1n72FRAwQdr1NQnEPnHtncf2LMZJwy84VEy0Tx7+dlfBL2aaF8
-	sdG13wn+YRbU4wXYH0tkGVgGJwWJX/Kelh4Wm0GsJZXY6q/lMJ/8sIwIPhIOdUt1TK0IlPCseHg
-	Xg9ZfxSXlK6errC8dBPmIsAFBGddUggnDar7k2hn7PngJ9LeDPWB8YKx9WXZBkL7RPvDbAukS80
-	JvvaNnecC5umqYvUAIc5pNnXjZzJl+O191DaEt3V2fsuS7XugW5Rd51OnjJo1dQ+X9a/My54fOx
-	JmyvuRRGgzQ2HSrmuk9zwiwfgMlUKvVjJmqC+/wTCliUfpOOQ8gnFlvasdJyzkdGszjHEaZ805V
-	NJVnven1AaQtJF0oj+kQA==
-X-Received: by 2002:a05:690c:6983:b0:8b8:ec8d:67b8 with SMTP id
- 00721157ae682-8b8ec8d6922mr20109247b3.6.1797855141866; Mon, 21 Dec 2026
- 04:12:21 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF9751F000D9;
+	Mon, 21 Dec 2026 12:13:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797855225;
+	bh=KnYVpbWVtRSCuVWXb2QfU/pWQbggSFp67u3aDRYalNo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=erNid5rqjZv6TXWX/J3qIKewfnX5/GwUNT/ysn0JRdBrOoboHgohfY/ScaVS1IK4L
+	 qsJ8NO6EP4KjOnOBFH6V31Wz6N0rYcuzBwGIhXaN9PkEAIaSQ4tM/hqshkbQQLA554
+	 nzRhDfZ2Bw+rgNn80uor99MW/LNd7MvDLlql5jTU2leLRasL+OXLVaaZbw5gjoQaLH
+	 l4LyHgrPzxFhZIJiVsO5/IJQgJfkT/NTRjyoHI6X4JC2HYpUsZ+NmRcMJK3pzDUiU6
+	 kWgp1TNbTAUQK00lJdpsgv17TO8WZlTisXqS4MYpOkiOEbja+7XaBim149KYO4d3Mr
+	 mxA06AgPBk7qA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3CA7956226;
+	Mon, 21 Dec 2026 12:13:44 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Subject: [PATCH v2 0/5] thermal/drivers/mediatek: Sampling mode, mobile
+ calibration & MT6797 support
+Date: Mon, 21 Dec 2026 12:13:33 +0000
+Message-Id: <20261221-mt6797-thermal-support-v2-0-3ba853f2f264@protonmail.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,60 +84,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-3-robimarko@gmail.com>
- <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
-In-Reply-To: <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
-From: Robert Marko <robimarko@gmail.com>
-Date: Mon, 21 Dec 2026 13:12:10 +0100
-X-Gm-Features: Aa3M54od2th2m2ZroZGurv6d4Eqa7Y4QfkxvztROfwCShR81viE7GSn1-5-HmKc
-Message-ID: <CAOX2RU7FViZPh-W1-_+jWKCE7x9Xk_6ii9800JSWPSrOseRL0w@mail.gmail.com>
-Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
-	ilia.lin@kernel.org, rafael@kernel.org, viresh.kumar@linaro.org, 
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, 
-	angelogioacchino.delregno@somainline.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Konrad Dybcio <konrad.dybcio@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6tqatQsGV9zAsCgx2DLTNtBAN4
+ e4CHsDlS95/f2ERCCGyW7YwghkjereBOmWstcY9gWO3MVNCFVKJCx9ToSvNkwUazcDjFIKnxJu
+ 860CXwui+ZNs4EPT4PsKP+sdxal7Qpr22GxZj8vQ5nme5e39PZskFl1Ve5T1IWcrrPZBP3o0Gh
+ 3NrWb2u6xejW59G0gAAAA==
+X-Change-ID: 20261203-mt6797-thermal-support-b5dde780a7f8
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Henry Yen <henry.yen@mediatek.com>
+Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797855223; l=3689;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=+U42rWRN1cBv2saHQ7tTbFd2aRD6fmAml97z+2+ZSFA=;
+ b=TiTLftqE1Lsl+SbUOMa2W8D+rBGkg9c3gkuCiaKhsh9OCKwWS5UmtJtwRnjllYgAgN3yyI0mh
+ ysZWm8ICwKyDLd1Zy/YYShJx2JErQPqkBtkB4q5E1DRCUpC6PbplDhW
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
 
-On Mon, 21 Dec 2026 at 13:09, Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 12/1/26 10:34 PM, Robert Marko wrote:
-> > From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-> >
-> > Add a power domain driver for Qualcomm CPRv4 controllers. Read
-> > calibration fuses, map OPPs to voltage corners, and handle CPR
-> > interrupts to adjust the supply voltage. Expose the corners as power
-> > domain performance states for CPU frequency scaling.
-> >
-> > Keep controller and SoC parameters in descriptors, including callbacks
-> > for SoC-specific OPP selection and array power mux control.
-> >
-> > Based on the CPR3+ driver by AngeloGioacchino Del Regno and Konrad
-> > Dybcio.
-> >
-> > [Konrad: rebase, a whole lot of cleanup/fixes]
-> > [Robert: retain CPRv4, remove CPRh support, and adapt for IPQ APSS.]
-> >
-> > Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@linaro.org
-> > Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-> > Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> > Signed-off-by: Robert Marko <robimarko@gmail.com>
-> > ---
->
-> Dmitry picked this up in parallel - can you rebase IPQ support atop
-> that?
+This patch series adds support to the MediaTek auxadc thermal driver
+for adjusting the sampling mode of sensors, mobile (MT67xx) efuse
+calibration support and support for the auxadc thermal sensors
+of the MT6797 SoC.
 
-Hi, I saw the series, it should be possible to use that as a base
-instead, but it's going to need to wait until after Christmas.
-I am worried that it's going to stall again as it's quite a huge patch series.
+Currently, the auxadc thermal driver classifies "versions" of
+thermal sensors as V1 - V3. For MT67xx, a new "V1.5" version is
+added with the mobile specific efuse calibration handling. Aside
+from the differences in efuse layout, the hardware seems closer
+to V1 than V2 / V3.
 
-Regards,
-Robert
->
-> https://lore.kernel.org/linux-arm-msm/20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com/
->
-> Konrad
+Though, I myself am not at all sure if "V1.5" is a real version
+that is formally defined by MediaTek. I only named it V1.5
+since it is mostly V1 with a close to V2 efuse layout.
+
+In the future it may be worth getting rid of the whole "versions"
+classification altogether. Instead, move each existing version's
+behaviour into an explicit field in platform data, i.e.
+
+        if (mt->conf->version != MTK_THERMAL_V1 &&
+            mt->conf->version != MTK_THERMAL_V1_5)
+                mtk_thermal_release_periodic_ts(mt, auxadc_base);
+
+Would become
+
+        if (mt->conf->release_periodic_ts)
+                mtk_thermal_release_periodic_ts(mt, auxadc_base);
+
+And the same would be done for efuse value extraction / raw_to_mcelsius,
+that way, there would be no debate over which versions actually exist
+and the driver would be able to support an arbitrary combination of
+thermal characteristics for any platforms which are outliers from the
+rest.
+
+The associated device tree updates (adding the thermal controller
+node) will be submitted in a later series that includes many fixups
+for the existing MT6797 device tree.
+
+This series has been tested on a 96boards Helio X20 development board.
+
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+Changes in v2:
+- New patch: return THERMAL_TEMP_INVALID for raw == 0 in
+  raw_to_mcelsius_v2() (identified by Shasiko) and then do
+  the same for raw_to_mcelsius_v1_5().
+- Avoid left-shift of negative value when negating the result in
+  raw_to_mcelsius_v1_5()
+- Share the first half of the V1 efuse parsing code with V1.5
+  instead of duplicating it.
+- Link to v1: https://patch.msgid.link/20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch
+
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>
+To: Zhang Rui <rui.zhang@intel.com>
+To: Lukasz Luba <lukasz.luba@arm.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Sascha Hauer <s.hauer@pengutronix.de>
+To: Henry Yen <henry.yen@mediatek.com>
+Cc: linux-pm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+
+---
+Ben Grisdale (3):
+      thermal/drivers/mediatek: Return invalid temperature for raw == 0
+      thermal/drivers/mediatek: Add efuse calibration support for mobile SoCs
+      thermal/drivers/mediatek: Add support for setting sampling mode per SoC
+
+Roman Vivchar (2):
+      dt-bindings: thermal: mediatek,thermal: Add MT6797
+      thermal/drivers/mediatek: Add MT6797 support
+
+ .../bindings/thermal/mediatek,thermal.yaml         |   1 +
+ drivers/thermal/mediatek/auxadc_thermal.c          | 192 ++++++++++++++++++++-
+ 2 files changed, 187 insertions(+), 6 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20261203-mt6797-thermal-support-b5dde780a7f8
+
+Best regards,
+--  
+Ben Grisdale <bengris32@protonmail.ch>
+
+
