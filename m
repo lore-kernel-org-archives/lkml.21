@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797813304;
-	b=Gay+mERbZe0nX1UY1VnDr0hMREZhryvnn2FbwnKJ+vlzbqOQE9RdSjF4x1oAkEhtwYbp
-	 m7q/ENDuUOZT5JaweeNrLmR69v3cqTIod5b7Syv93uH3q7Wtypu7sl0DllDZY9I3FvPSt
-	 9xet0WNwfhqMb9hf9xYfVpNS/sOPUVs4C9gZFPkJe/jMA8y/NsQwADJ7kMHQbbZiRDDJ5
-	 7HCccyJqNuBp6RS6zuL2mhxZoxtL4xynW8s+vyyRvOJPGLhuv0rAfJcOyB4W5XKR/+DZx
-	 EnEsNUoDNVyDGG0StjWfTaWGfuO/z4UwFl7On8BVDEkbSF0xbC6eo5/y/wfaMuYo15w==
+	t=1797813310;
+	b=vjW/rlmdnGOGL5cEERoW/1/w6LsYaPwAfQdE4Q/ruhRtooBLpkgo34X45iAQYvfXlkSj
+	 G8wuUJoKBBwI3XVO/DsuX/YxCGPllae7Ehzc4UWH4iNkm7UueDqW7Hf8KrS8CfDhmPUUi
+	 OlVTo+hFZT229Loirten9PVaK37K6+Du/NJEocZCAgqWxw+bIU/V0F+8oW7yamIDMDiz+
+	 U5KfyhIBWRBMgDyhd86nFokq+b/5bMFdrOEKfSABHoTUGw2pYt7dcD4fnoOxn19YPaM2g
+	 uriDiAG4QUYmE//PQE15zAYEAic3rD+4X9TmIQmsGHTbuioDLO6orTZHvXdAD+lZlTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813310;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
-	b=2RlTG7hwTePPtyNK96+tYBp1XaurtrZlZx3C+J8iPec2IrpLAJ8CvC0Azb59Z5tsDdLY
-	 cGfblqj3BW078UIgopIlIl+grBLmtk97H1IZTG0wHLi5Lu5EUvsl0jY00HSmnHebqjVIL
-	 qArsZRsWJn9drLufZn1p6kqVjuazlPnBUTfFPKkpEmpMMMZgN8PN6eTDZtqXL5Hn1BY/B
-	 QiIcpW7k/WVV97jNGk/T+TsNLQQ8mZt1G/ttEEAZGCUORRraaR1yAMpr/EdUE7EzlDsXQ
-	 j/poQmrIkvavwGe5i2mUoKY9cSdJzLJ8IVWYb9HkeOALHJ3+mPfUSkAKUdfZYTNXJIw==
+	bh=AHOpU13d/r3pcm2gMmxHNHWHepoT9bAMZkEEFz1COFg=;
+	b=Wwpp9Oe3IU6gWj1WSvzfwBpZX5ea2m0fyHCFcZHCl4GdyinX7OATo4vuMO/9krlEk9AC
+	 TRlBzgcCKFwj6mb0dFaBBN3mF2ZLAoaE1AsdWQC9QXoh10QdUDuN0q8pO7VFF4TGKzOCP
+	 4nAGtizeRLEt7kbotq0iYOb25MzqJANruFfGQDv8paeIF6racKCLEFvZ9vpMowgFNB/Z7
+	 aXN/SQ4Kz7FrM44m/qmTGjLjp2p/Z+krfV3CtzjcPoOj0UjpIsrxwBfeJxHbdIjt9fIUS
+	 xQ/MMhkZgeMPa7Oi1jyXRu3ibCkOlPt9S7GRtzZOl5U0ZrGEcU+6WEMyyU0dIy2IN2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b8qj3nS/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhAXWTgx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DEC606A6A8;
-	Mon, 21 Dec 2026 00:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F29B9606A685;
+	Mon, 21 Dec 2026 00:35:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8qj3nS/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhAXWTgx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797813304;
-	b=RCgxURqk25DQmQ1dcUlzJhHwc2yQ8Rj9hiMJDOzkLIy+2r+aZqme4qgWiCBxTrAUeuax
-	 JtoJV8WKRi/nP2snS+idpvOXxgua5XUe+gIpQQ0t7UZXLnQQK99zaQaWOS0y9VSDYuqlo
-	 C+RSsL/4YQvaIkDSrorqlGUhm3htwifpVHE64oTTJTCbCvdQNf8F5NfSI2YlH+CkvQMbd
-	 f9eiQ5i9BFWfA/7kOjNspXuPNx9b3IlJbVa7S25WO8nUC87Tr5SNF9nOI/lhRCZXZe/Y8
-	 ojHaZaVIFfRJ4aBf0h+tIVXj1aiFhkDEmghwNNVds1uv35ByMjQoU/zrSC+l2JdR/Bg==
+	t=1797813309;
+	b=L0m+UaNWlGVOkuX4vlwAD5Oh+fIbCjfDlufkbAvTrlDmDTLdhp+5R57OjyUGuAddyRJr
+	 XgwEwQrs5jWCCeLa7Gc1tTWNw3TRM9DVWbbFlEL+5rqJWWd5jSICrmy3rSH/+cDShHKog
+	 2ybrI8J5xoCahmL2njcyjzRaxHSv1QoITp69yrp+KDpcwvfr/tnRYUB6y8xWwhOfEJRqf
+	 l+ZKQ0voDYikfFxbw09RQwEjvCtIlrPjRhm4QA4tmpFqPlUEgGTsPPKga0oWVJ6Sbe0Ng
+	 C/2mASHWK4eURPbODYjRKpfsvazp1stOTEAjnRDXXnpLC+RTZfYn8a9mfRSJPQPYo6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797813304;
+	c=relaxed/relaxed; t=1797813309;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
-	b=SpqZStSg/vKp2dFgkI0yJHjRNtu2EGCO6vocHOs58x951ccUEEm/RJuDUcMtjLOl/odV
-	 L3jbJNotYWfjmPE6gCVQjFQraooLdErvZ+FOkAXhtNWTu0oyW2dfeqvZA88eJcfIMGZHJ
-	 ve9InGXhY6U5BEZeDZASy0oEeipXoiNSi5VNm1A8/cYOjzvT0A7t3eW3xwcvq05mLcVa/
-	 NskMzWbX49N8imnDHl+LL9qG21vM4hkdW15ZEpoVUGzTURT6dizv4mwLSvezmbkroF2n1
-	 cR7JxoU47aRAWPhpeDTusUPnDH0f07fL5QEzW0p3oedsanLgbmZ0CCqvSnvfhj+3x4A==
+	bh=AHOpU13d/r3pcm2gMmxHNHWHepoT9bAMZkEEFz1COFg=;
+	b=uJtnIVDKt2DnQVHXdu2tTG45o4gxMSBObtP87dWv653RehJUuHHkZoGH8TBe1fvtN74o
+	 gX5wvTpx2BYCJt/ZU9G6R1M80ijkyj3a5tWFXpzPsKsTQDj0TCx7WY2uo0ijJRS9/pT4V
+	 IMw1YZxAl3mTE8Dw28FkFQoroxJ/LahOkE4Xf67TvODziiE34KPxaX7p7CjfTL78jdtyH
+	 yeGPvCLAkJd77DRFkt85arYbXrfHg5A5gvjiTXvEKaZD5RcYQHvXl0djBNiItjQWaS4w+
+	 No0Tybf9idLAGqGkTvsV6xuZ5E9hKaJ5caAthw+2U9hxkpF6vpONQBUFfxC1s7DDUvw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41EA91F00AE8;
-	Mon, 21 Dec 2026 00:35:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 802471F02838;
+	Mon, 21 Dec 2026 00:35:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813304;
-	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
+	s=k20260515; t=1797813309;
+	bh=AHOpU13d/r3pcm2gMmxHNHWHepoT9bAMZkEEFz1COFg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b8qj3nS/SWuzc4GlIpEpBV26HhXKnoeA35lpKa8LmgZ7s9nK5fJPBCr5p7bqgJszI
-	 ltWvLA/tegLvqCzAogqmagdYTt16wM+OAOw3vukXnL5drJ/Adx3ZhIxR0c1CD5+V2f
-	 4Yn9JeeinF6X3iSr8Rj0uATTv+UfPET0BOmOQ/68SHF2klhSeYaGbpreeC5RHm4mhj
-	 rWRoe3qY3tpF62jLOuoVye/PVbc5YKp0MdMYX9TdjPDDx16onhFJQ+NhgDUteDh+Jq
-	 pZ1xl6/YY6oLUmNjqSVGOndhOMCNz5YkzS016Pui6TrWUV4FRxARWVqQdnFc1iuwQg
-	 RllxxUhtggYwA==
+	b=JhAXWTgxWT/DUcSuZ02TQirX+3uLjPxq+vH/tBxC+MaQ9ARXhmLwz70lzfsbxD0vB
+	 J/41q3jC+MMURTHM7OFnS6X/lcZ4L3vcyHwHAqkz0nMVTyiDazIMl/eKMSUG8HsPcW
+	 Nk8nzPBPe++jiJ/FZyw92rerewkQnd4xDzwAVyRIdb5ZwPAREJJfQ/Ci8xvKSFhWnl
+	 Dfp7eQA6l4Y82b8R33jjvd3iC6jJnTVLG5rOpVSaq8SQkR9XHhVjZwhVPKO9i3QY/l
+	 OFIVWDQpwFEFmIB7SP/rm89XjONh25BYDB3HXSpshYms4w5X9ZnhVoO9os52KcCMo3
+	 8P6AnVMS4aTtQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C215A55E65;
-	Mon, 21 Dec 2026 00:35:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3735055E78;
+	Mon, 21 Dec 2026 00:35:07 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 00:35:03 +0000
-Subject: [PATCH v3 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
+Date: Mon, 21 Dec 2026 00:35:08 +0000
+Subject: [PATCH v3 3/4] dt-bindings: clock: exynos7: Add FSYS0 USB host and
+ HSIC IDs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,20 +84,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-regulator-s2mpb02-v3-2-98160fd7eabf@gmail.com>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-In-Reply-To: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-To: krzk+dt@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
- lee@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
- linux-samsung-soc@vger.kernel.org
+Message-Id: <20261221-clk-exynos7-fsys0-hsic-v3-3-6e9545fa24b4@gmail.com>
+References: <20261221-clk-exynos7-fsys0-hsic-v3-0-6e9545fa24b4@gmail.com>
+In-Reply-To: <20261221-clk-exynos7-fsys0-hsic-v3-0-6e9545fa24b4@gmail.com>
+To: krzk@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ cw00.choi@samsung.com, robh@kernel.org, s.nawrocki@samsung.com, 
+ sboyd@kernel.org, conor+dt@kernel.org, peter.griffin@linaro.org
+Cc: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com, linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813301; l=3515;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813305; l=1191;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=GxZDMNw7jx/R+JbxwiJTv4j+4ef4d/WBCJguNIEh2hs=;
- b=zuwP1VyJU5mCdIKd2kTB3sWGbllh1/bLOOPzY5dCatk54eVMzaOsfFmmxqT9OEGRTka46opT0
- Zy1LpW1cMxXC3a4wO160kfUq0pFHwJUbJrDX/jgOPidS6rLBXWbhO3n
+ bh=QrdX4SRkI1NIl4dFER7O895KRczkK9uH1ShxhUOWhoc=;
+ b=OTw209mIlm6GJ0KP7dS99J2PuT6f4ifEWvI+lJnlJsnfl/Ue9YWg32N9NsaHtnHdiJmq/q/Gk
+ faUOX2ctAk5BBANf9z/ZZNnugeCcz8RX19kH1dXX6ZBvl/ZTqQAuahu
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -107,134 +109,38 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Describe the PMIC at its shared I2C address, including its interrupt,
-two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
-flash LED outputs. Boards can describe the functions they use.
+Append the HSIC PLL, USB host and bridge gates, both PHY user clocks and
+the 48 MHz, 480 MHz and reference outputs. Keep the existing USB3 and
+MMC clock indices stable.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 113 +++++++++++++++++++++
- 1 file changed, 113 insertions(+)
+ include/dt-bindings/clock/exynos7-clk.h | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
-new file mode 100644
-index 0000000..34472e0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
-@@ -0,0 +1,113 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mfd/samsung,s2mpb02.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Samsung S2MPB02 Power Management IC
-+
-+maintainers:
-+  - Jiang Tianyou <jiangtianyou189@gmail.com>
-+
-+description:
-+  The S2MPB02 is an I2C-controlled companion PMIC with two buck
-+  converters, a buck-boost converter (BB1), eighteen LDOs and a flash
-+  LED controller. All functions share one I2C address.
-+
-+properties:
-+  compatible:
-+    const: samsung,s2mpb02
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  leds:
-+    type: object
-+    additionalProperties: false
-+
-+    properties:
-+      "#address-cells":
-+        const: 1
-+      "#size-cells":
-+        const: 0
-+
-+    patternProperties:
-+      "^led@[01]$":
-+        type: object
-+        $ref: /schemas/leds/common.yaml#
-+        unevaluatedProperties: false
-+        properties:
-+          reg:
-+            description: Flash LED output index, starting at zero.
-+            enum: [0, 1]
-+        required:
-+          - reg
-+
-+    required:
-+      - "#address-cells"
-+      - "#size-cells"
-+
-+  regulators:
-+    type: object
-+    additionalProperties: false
-+
-+    properties:
-+      bb1:
-+        type: object
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+        description: Buck-boost regulator.
-+
-+    patternProperties:
-+      "^buck[12]$":
-+        type: object
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+        description:
-+          Properties for a single buck regulator.
-+
-+      "^ldo([1-9]|1[0-8])$":
-+        type: object
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+        description:
-+          Properties for a single LDO regulator.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        pmic@59 {
-+            compatible = "samsung,s2mpb02";
-+            reg = <0x59>;
-+
-+            regulators {
-+                bb1 {
-+                    regulator-name = "s2mpb02-bb1";
-+                };
-+
-+                buck2 {
-+                    regulator-name = "s2mpb02-buck2";
-+                    regulator-min-microvolt = <1000000>;
-+                    regulator-max-microvolt = <1200000>;
-+                };
-+
-+                ldo1 {
-+                    regulator-name = "s2mpb02-ldo1";
-+                    regulator-min-microvolt = <1800000>;
-+                    regulator-max-microvolt = <1800000>;
-+                };
-+            };
-+        };
-+    };
+diff --git a/include/dt-bindings/clock/exynos7-clk.h b/include/dt-bindings/clock/exynos7-clk.h
+index fce33c7..1e61088 100644
+--- a/include/dt-bindings/clock/exynos7-clk.h
++++ b/include/dt-bindings/clock/exynos7-clk.h
+@@ -138,6 +138,18 @@
+ #define OSCCLK_PHY_CLKOUT_USB30_PHY		8
+ #define ACLK_PDMA0			9
+ #define ACLK_PDMA1			10
++/* USB 2.0 host and HSIC */
++#define FOUT_HSIC_PLL			11
++#define ACLK_AHB_USBHS			12
++#define ACLK_AHB2AXI_USBHS		13
++#define ACLK_AXIUS_USBHS_FSYS0X		14
++#define ACLK_USBHOST20			15
++#define PHYCLK_USBHOST20_FREECLK_HSIC1_USER	16
++#define PHYCLK_USBHOST20_PHYCLOCK_HSIC1_USER	17
++#define SCLK_USBHOST20_48M		18
++#define SCLK_USBHOST20_HSIC_480M	19
++#define OSCCLK_PHY_CLKOUT_USB20_HSIC_PHY	20
++/* Legacy count retained for source compatibility. */
+ #define FSYS0_NR_CLK			11
+ 
+ /* FSYS1 */
 
 -- 
 2.56.1
