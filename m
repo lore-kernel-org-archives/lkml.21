@@ -1,117 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839414;
-	b=u/nQx9nF+4IjA1VR9XxEoIyY1QovfCx7SE5JkNeMgHglh3S5jGqlH9Um9T+XBv/aBKsy
-	 pVo94Q1FalJaxmv2IWACJPHAe0St5X2s9LZUe3tck1Z2wKUYueelV34XE4bV9hjKjLDfp
-	 DR/YOOlKLVSHBj8h03/Xbo8KmPs6JAqenegNkZ6UTmYhtIzU0W1rBJc/jjqr9Ylb5l7lj
-	 M2YiYF0ZLrrf07CJaZwNA1/yzL8UDIcONKQ8z4lnm9pQ/zxfF30V7v0iL0auHXPdBgzb7
-	 4j8UlsNWBEwrKyB2a+/2Hfi5nKweYtVerKq912+vuPYX+VqaAJqVTr3dIU+jpt6Hr6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=9zokuMWq+vIpbQQcv3ezXRxE0VL0vZJbdShQ7vmsL3g=;
-	b=D2ilPMDCgBD9qdU5OYcAJS2uVDVdb2v+WaCIwTejF7rEPk6MBGlMo7PM0ipl3YB0mfmB
-	 su3XYsLFrBARHg2fe9WWGKFET8Sl9BkuRkhNIbqtJAYA7EWSEdEAcqLb5Qd9/sKrF7sLR
-	 OhkjBMP/JjSr9ity1EOZV4UYJlkOxYcx3MjvXJ0lCEs74w5lRUusdEyJCmbOBoIQL2jj9
-	 v+io9AKGhNy2JrCUFi2u534hjhF9sT9Lgrm5s3hpFuZtUvZDHJebjgD8wHJX56I7LkW2c
-	 jSZuB2C8vGW3bGaAlj9hMPNnpa4CQJsUddeAMFdo3QsDacza7b+44woJB5ChAvgJh6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcaLTJ+3;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797839400;
+	b=akNTRNcNJe+K9/AWX+wRJDFYKhsB9Xwo06UhkVJygRGjit3uRIgomcpH2fQ7ww9ookxh
+	 p+62B6OP+uM39ABsBVwiak0sGW56EVCYdD3PtMiqhYiwEyULgOunuAwGGIBxEn3/36q2o
+	 5jvnLbQuFxmqgPKdxO05oHi9QctrHqGFFI9cDjgRAqjbi5ijgDj3h+hgmkowMudEXw7/Y
+	 pYW/VEGKupd9AVq/9FovJ73wBl9pD8qMgjgkVlBZc/kO7qB1Otph4MZwdSIpSdlnfrXEr
+	 mQec5VWm/XsLrqnHhErwJ53z5QukOJZciuTCtmslS64K/d4NBLX6QUsY2WFVLSC+fMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839400;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v5ja9nHE/76FKzaHIhoaNwZHWgtQoS7MxlHsQH+0mbo=;
+	b=D2ZtJKrFM1mlRpZmUXjnq6MuILwI0FeiGKP0xtl8LVxgTflURBU17Iboou0rS347Jjo3
+	 1fhk6Tno3/AUrrn+t7Vm1FB4GUtFRqXeMshNhTuDZ5TBi8BvLsVVAS7KCO0ubdFCMBuuL
+	 3Pmr/B0bDPvQO9uScTnygzu68gAnzYBpA7ns4CKouM8oICGtIDoUTJbvxl1Tp6B86+PKO
+	 shK5MiknpXodT+J/gy2FN+Dt/M1XYBOIv5NFLaZf8eD30uXWoZkudt4tGWOKiky/+HvUO
+	 OcqYCBNW3sLjLcsgNycwkfaJGQ15MPdOQdCu2o1Y1mugFEw98CbBJWjQ46O25fwooQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPK5f+wG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBD9606A334;
+	Mon, 21 Dec 2026 07:49:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPK5f+wG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797839399;
+	b=NfMf0yW3mv5ET9z0jpa+tV9i488zwqm+LyUiyGfavDGU3PAtkr6QCSWISVgtWWxCzTcB
+	 r0m8hix2Ve/dG8dRZutBhjeu6Hx7DUrhDPK1lxLL1g2z+sTiMKJRhjouVXXZ60RreesCe
+	 WzS68pZgjdemVKl4gbgbeZbcP8Ixl2ad740or0hbH8VDZIOMPq5OCVKrKa5vptqKyMrdr
+	 c/qTzIx/Adey9gFBxabVDfvmxF2c7fYVQf59tSmmxI1pxnRX96qFwdoYdbK3w4aq/hoSF
+	 0njaijMXBcuQOPk04H+oJL9vBxKELd4voqUaldWCALqwf0w8f9ZZHNCWYetAkLsPgKw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797839399;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v5ja9nHE/76FKzaHIhoaNwZHWgtQoS7MxlHsQH+0mbo=;
+	b=ihP/TyA2n3buX7GzdOFfbkCCGKUipeowOIY3WKXKOrlkzGOXKIDZYRosxD6BhGDPw881
+	 MDHXm/M5yoLbNlSGOnJODg6uM6dIYVlRx94u4+wplGN9GutZNllo9ne36ULLKM5Oe/kum
+	 waPUDBPpV7ILYKjd8XwO23gqe0KhanY9D5QE/5vJbNt5LQ9/5qL6BL28MfQjRcySB+K1T
+	 7/WVvw70wtrWf57yz+1/pOXV6JpKg1wg4xrJowwyFP3iPxo1+cC6qz04pwA7FW1vv0x6B
+	 C/GUHSFyO8Z13Qmp0zlLYeNrug70PViFXpzJyl5+EwiD31+O3jZuAMJZ0UuSVhGRroQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE334606A681
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:50:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE334606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UcaLTJ+3
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f242854902so1471018b3a.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:50:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797839413; x=1798444213; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9zokuMWq+vIpbQQcv3ezXRxE0VL0vZJbdShQ7vmsL3g=;
-        b=UcaLTJ+3gUpdtpxiF7yy5XqHmlA4YBV0ZGN3oqx5WDHbxWYUC0jDcuRR9JBFy2fiW5
-         rJgzlnz2F0XzVL5Rqq7Qs58sfDRoovu9keOA641sO3gsPjNTWR9C1gWfBAhbBaBElcCV
-         PTikbm8MWdO/mG+zicdForcBE/DpeelYDT2BWen9CydQw4CNqDc6RxYFdxOSxMEp0+Hf
-         JSiiRCZspn8Kmom/Z9Pnbzal9O7L6RWJU72T9hE+L7o9sLbwa0TZHuFpoPhRstTIende
-         Ayi0r0ICzIrBn24O72mxWgMvpYTPUJBURdScu+EHDLOgSl4IdT0++vB2o2XGAAkbJKve
-         pvFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839413; x=1798444213;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9zokuMWq+vIpbQQcv3ezXRxE0VL0vZJbdShQ7vmsL3g=;
-        b=WqRevdufp1ClrGRUPm5PLRcf/dRAQqszHu+8ObFwpSA669NzBy0lNryzg/CJlt2WRS
-         x8nV8bk84Wnk1wOXXgHDaIPS1kaA6vK2KGV2W+vcCfNzBLGsxtmT85sb0tcMbWqfTkQt
-         c2wtyTTrdHKg/cEQIs3vQmyQyfkb5xGLwCfxNlGUwZkWBf3i18rMKjy/hvBz8dA4x9N9
-         tDNoksA2B1D335zxiWmOER2QBA6kKMzmpP7URSqxl86WY1CwS9xcXj1De3UgLJOYvAE8
-         1NXKlcRIQRVqP/8But59VfxEYTLnL8iruwE970T8xojqX5c2bsM/LfONqgNgzPdeB5kV
-         LGaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmaJdeqX+hJgcT1Xc33Bsnm+7rI58rto9YliheL+xAsUViIxy2cYOmYHIOEy52zYn9qIeoQpOVICuHLS8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF97WT1Y5+dflPSqqWlCE0tgR/oMXgGOQkXZZ/HLsjXN0NZx4dQ
-	/JtV0BcPkSrZLTZAxdBRp71rTjamdojpaVMXgh/kqBOBPW007dQWx2AN
-X-Gm-Gg: AZFdTZdNKPYrvDXOpgTGau+pAl0n+AnFfY+C4M0vwczTCkIgLfLLslY/Z3B8ZMLf6M5
-	6/HlnISpzIecNrqMvLuq46muRNycQRlnn+gsqT7QWFEgQjPVew8El3Se7hXXVgdBb9q2Kqt7gJB
-	pXDepbgOsLIBiQvjOdaca3vgysGyU8/K9NnU08d+po8hJevZNsSUULP/NNh75zChEE43Zkwdt23
-	joFlCdEizyN7h3AwFqvUEfagiTLkr1gySVnUjNGiuYGdFVrIsGLybcl9p0g49gnq/Z6k/iGIHvv
-	w5QiG1oUke2ppGh/ZyaeNtHpr2OFQc+OVQFWJG/7shRQv9WKrfUdMaE7TgWgd5hVCwrPDDMpL3L
-	6ZshJBtTaj5dxKiR2+w9NMMl4pW1O+dzpXXSwvGkP6+8ebbvdGIqwuaQ0/QNlfySUO39oaRrX5U
-	CqI4exMIFxLQLwP2UZj8csJEM1qs3n3XVmJowoH9n2FrRGOhHvF7R/5m+6K1kPJ3+AQs1jpUQ8S
-	A+fb4dIP7uw6xUZif4fnTGWZ6hM6jWxWLzTGNmsRZdHMgc8XXjWrACn9BGo0wOlTnVeLtdgO1/x
-	welwXjHg/YvMLJutc/9hsRDiuehN/LYHn9rNjFCBscTHGWheAktvOwdEl9z6JjGXHzpRbC++tmd
-	BMZ2jmryH5ceIZ8NLpBoWcTj0WlieCkcsMKS2ylFOW7Uc1ws=
-X-Received: by 2002:a05:6a00:2e09:b0:8f2:448e:22d5 with SMTP id d2e1a72fcca58-8f2468b2e60mr4327209b3a.0.1797839413156;
-        Sun, 20 Dec 2026 23:50:13 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm4834615b3a.44.2026.12.20.23.49.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:50:12 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
-	Asahi Lina <lina+kernel@asahilina.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Zhi Wang <zhiw@nvidia.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Carlos Llamas <cmllamas@google.com>,
-	Yingjie Wang <x-professor@outlook.com>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] rnull: reject device size overflow
-Date: Mon, 21 Dec 2026 15:47:57 +0800
-Message-ID: <20261219-rnull-overflow-v4-v4-2-da6a7fdf7897@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
-References: <20261219-rnull-overflow-v4-v4-0-da6a7fdf7897@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CA5191F000DA;
+	Mon, 21 Dec 2026 07:49:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797839399;
+	bh=v5ja9nHE/76FKzaHIhoaNwZHWgtQoS7MxlHsQH+0mbo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WPK5f+wGKLr0joAys6b2vnQqtUVK/9I30nuT+vOULXobBTMvab2A22rBvY64IHnkI
+	 o8NesZmWUSBWW425KTF3g/xApkcCcHE4G8vzk1xgUpMGQf+W8Rne2ZmPgVd9jeU0yE
+	 ak8AN6KGyE7ujaNGuKgBWvjDYjDtHClwZpI8iWkXnN8FVCXbJKKH2ReK9C+YsNCmxS
+	 uUtmT7OfqhHmuBaEe+P/eM2OsaCoWUZWxqj10HUvibFdwJSxXxYQXhs/aOPehNmNPz
+	 +R41OBtPZa0HiL/9gXRlrtm8kbMnpug9KzzMQKsKD72BtxQz/6qYw6NIVEm7+b1X9t
+	 GDzIkjhcy3Cug==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5E1C356017;
+	Mon, 21 Dec 2026 07:49:58 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 07:49:38 +0000
+Subject: [PATCH v2] arm64: dts: qcom: sdm845-oneplus-fajita: Add the
+ battery's design energy
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,155 +84,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261221-b4-fajita-battery-energy-v2-1-1bc32074e754@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQQ6CMBBFr2K6dpQ2UIMr72FYtOUDZVFMWwmEc
+ Hdb9AAu3+TPmz8bC/AWgd1PG/OYbbCTSyDOJ2YG5XqQbRMzUQjJuRCkS+rUaKMirWKEXwkOvl+
+ pNEKirVBXRcXS+sujs8uhfjZfDm89wsTsywmtAkh75cyQRxmvDkuk37EihwYb4uTXo+DMs+yPL
+ jMnTgayK1pZ1+UND7j06MVOrNn3/QMnYWqq9gAAAA==
+X-Change-ID: 20261122-b4-fajita-battery-energy-4c26ed5e9505
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Rinat Muhamedgaliev <rinat.muhamedgaliev@gmail.com>, 
+ Hex Lindqvist <hex@freenixos.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839397; l=2015;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=nDR0SQ7ze0TbKouQjy2jAkWuOGgN76N+MUhttyurTFc=;
+ b=lrKpbiTK8UZhfMC4f7dpCjqUCyNht58JL5K+9ZJj7eykpWnS96NGe7cLAsSyJxaUx2+2wC8Wl
+ Q3MmlIacvPoCQtDyUhmKkP7sCAOegcCY4K1RAUfFRdn1GhduXQGeVP9
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-The configfs size attribute accepts any u64 value in MiB.
-NullBlkDevice::new() converts it to a count of sectors with
-capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
-silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
-becomes 2048 sectors. Smaller values can also exceed
-BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
+From: Erik Peterson <emcp@enser.io>
 
-Expose BLK_DEV_MAX_SECTORS as block::DEV_MAX_SECTORS through the Rust
-bindings. Name it after the device-capacity limit to distinguish it from
-per-request queue limits. Also define the sectors-per-MiB conversion in
-the block abstraction.
+The fajita battery node has charge-full-design-microamp-hours but no
+energy-full-design-microwatt-hours. bq27xxx programs the design
+capacity and design energy into the bq27411 data memory only when both
+are given, so it programs neither and warns at every probe:
 
-Reject sizes above DEV_MAX_SECTORS / SECTORS_PER_MIB in the configfs
-store before updating the saved size. Keep a checked conversion and
-capacity check in NullBlkDevice::new() as a defensive boundary for
-future callers that may bypass configfs validation. Validate before
-allocating the tag set or queue data.
+  bq27xxx-battery 10-0055: missing battery:energy-full-design-microwatt-hours
 
-Apply the same overflow and device-capacity bounds proposed for C
-null_blk in the linked patch by Yingjie Wang.
+Add the design energy: the node's 3700 mAh at the BLP685 pack's rated
+3.85 V is 14245 mWh (the pack label gives 14.24 Wh typical).
 
-Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
-Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@outlook.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+Tested on a OnePlus 6T with a bq27411 gauge (DeviceType 0x0421): the
+first boot with this change, on a 6.18-based kernel, logs "update
+design-energy to 14245" and no warning; later boots, including
+v7.4-rc3, log "design-energy has 14245", and energy_full_design reads
+14245000.
+
+The code and this changelog were prepared with the help of an AI coding
+assistant. The submitter has reviewed both and takes responsibility for
+them.
+
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Backporting requires patch 1 to expose BLK_DEV_MAX_SECTORS to the Rust
-bindings.
+Changes in v2:
+- Shorter changelog; the test kernels named
+- Sent under my real name; v1 went out as EMCP333
+- Link to v1: https://lore.kernel.org/r/20261122-b4-fajita-battery-energy-v1-1-ce6f0d69947e@enser.io
+---
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/block/rnull/configfs.rs | 21 ++++++++++++++++++---
- drivers/block/rnull/rnull.rs    | 10 +++++++++-
- rust/bindings/bindings_helper.h |  1 +
- rust/kernel/block.rs            |  8 ++++++++
- 4 files changed, 36 insertions(+), 4 deletions(-)
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+index e9d1a1c6ac59..dc3a7a8f97ba 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+@@ -16,6 +16,7 @@ battery: battery {
+ 		compatible = "simple-battery";
+ 
+ 		charge-full-design-microamp-hours = <3700000>;
++		energy-full-design-microwatt-hours = <14245000>;
+ 		voltage-min-design-microvolt = <3400000>;
+ 		voltage-max-design-microvolt = <4400000>;
+ 
 
-diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs.rs
-index 34ef96fa125f..e8ae16085333 100644
---- a/drivers/block/rnull/configfs.rs
-+++ b/drivers/block/rnull/configfs.rs
-@@ -2,9 +2,12 @@
- 
- use super::NullBlkDevice;
- use kernel::{
--    block::mq::gen_disk::{
--        GenDisk,
--        GenDiskBuilder, //
-+    block::{
-+        self,
-+        mq::gen_disk::{
-+            GenDisk,
-+            GenDiskBuilder, //
-+        }, //
-     },
-     configfs::{
-         self,
-@@ -25,6 +28,9 @@
-     sync::Mutex, //
- };
- 
-+/// Maximum capacity in MiB that does not exceed [`block::DEV_MAX_SECTORS`].
-+const MAX_CAPACITY_MIB: u64 = block::DEV_MAX_SECTORS / block::SECTORS_PER_MIB;
-+
- pub(crate) fn subsystem() -> impl PinInit<kernel::configfs::Subsystem<Config>, Error> {
-     let item_type = configfs_attrs! {
-         container: configfs::Subsystem<Config>,
-@@ -247,6 +253,15 @@ fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-         let text = core::str::from_utf8(page)?.trim();
-         let value = text.parse::<u64>().map_err(|_| EINVAL)?;
- 
-+        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
-+        // multiplying by `SECTORS_PER_MIB`. Reject values that would overflow
-+        // that conversion, or that exceed the maximum block device capacity,
-+        // instead of letting the device be created with a silently truncated
-+        // or clamped capacity.
-+        if value > MAX_CAPACITY_MIB {
-+            return Err(EINVAL);
-+        }
-+
-         guard.capacity_mib = value;
-         Ok(())
-     }
-diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-index 13048cea8bb0..b4d2265402b3 100644
---- a/drivers/block/rnull/rnull.rs
-+++ b/drivers/block/rnull/rnull.rs
-@@ -59,12 +59,20 @@ fn new(
-         capacity_mib: u64,
-         irq_mode: IRQMode,
-     ) -> Result<GenDisk<Self>> {
-+        // The configfs store already enforces the device-capacity limit.
-+        // Keep this checked conversion for future callers that bypass the store,
-+        // before allocating resources for the device.
-+        let capacity_sectors = capacity_mib
-+            .checked_mul(block::SECTORS_PER_MIB)
-+            .filter(|sectors| *sectors <= block::DEV_MAX_SECTORS)
-+            .ok_or(EINVAL)?;
-+
-         let tagset = Arc::pin_init(TagSet::new(1, 256, 1), GFP_KERNEL)?;
- 
-         let queue_data = Box::new(QueueData { irq_mode }, GFP_KERNEL)?;
- 
-         gen_disk::GenDiskBuilder::new()
--            .capacity_sectors(capacity_mib << (20 - block::SECTOR_SHIFT))
-+            .capacity_sectors(capacity_sectors)
-             .logical_block_size(block_size)?
-             .physical_block_size(block_size)?
-             .rotational(rotational)
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc7..d9ff2be53e17 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -123,6 +123,7 @@ const gfp_t RUST_CONST_HELPER_GFP_NOWAIT = GFP_NOWAIT;
- const gfp_t RUST_CONST_HELPER___GFP_ZERO = __GFP_ZERO;
- const gfp_t RUST_CONST_HELPER___GFP_HIGHMEM = ___GFP_HIGHMEM;
- const gfp_t RUST_CONST_HELPER___GFP_NOWARN = ___GFP_NOWARN;
-+const u64 RUST_CONST_HELPER_BLK_DEV_MAX_SECTORS = BLK_DEV_MAX_SECTORS;
- const blk_features_t RUST_CONST_HELPER_BLK_FEAT_ROTATIONAL = BLK_FEAT_ROTATIONAL;
- const fop_flags_t RUST_CONST_HELPER_FOP_UNSIGNED_OFFSET = FOP_UNSIGNED_OFFSET;
- 
-diff --git a/rust/kernel/block.rs b/rust/kernel/block.rs
-index 32c8d865afb6..c7519b81efa9 100644
---- a/rust/kernel/block.rs
-+++ b/rust/kernel/block.rs
-@@ -4,6 +4,11 @@
- 
- pub mod mq;
- 
-+/// Maximum capacity of a block device, in sectors.
-+///
-+/// `set_capacity()` clamps larger values to this limit.
-+pub const DEV_MAX_SECTORS: u64 = bindings::BLK_DEV_MAX_SECTORS;
-+
- /// Bit mask for masking out [`SECTOR_SIZE`].
- pub const SECTOR_MASK: u32 = bindings::SECTOR_MASK;
- 
-@@ -13,6 +18,9 @@
- /// Size of a sector.
- pub const SECTOR_SIZE: u32 = bindings::SECTOR_SIZE;
- 
-+/// Number of sectors of size [`SECTOR_SIZE`] in one MiB.
-+pub const SECTORS_PER_MIB: u64 = 1 << (20 - SECTOR_SHIFT);
-+
- /// The difference between the size of a page and the size of a sector,
- /// expressed as a power of two.
- pub const PAGE_SECTORS_SHIFT: u32 = bindings::PAGE_SECTORS_SHIFT;
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20261122-b4-fajita-battery-energy-4c26ed5e9505
 
--- 
-2.43.0
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
 
