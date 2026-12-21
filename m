@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839121;
-	b=PQ1f75HMHexPy0mRurY1LYxCznRrrlSQf6jQQGfr1Au18K71LhXACeW/bXZ7CRY8ou0C
-	 aWTQHn50QBXoLLH9v50U4rP3lMGdF1HaRxRmpz/wmggzVIR8gpzczW0+LvhHbJbFt7lQ/
-	 20hTyM21Hq4go7OZOkfehreSb96W/y8VlJ+eS2TUu86KiQeRtLusN2tdJd9CgAIi1ZajE
-	 k9hXB+1lAlec+vGF8s3VnCu/25SP8UNQ23fw1Uv2ofsETWf0k9/QMdmtemUHBeXkjbRhT
-	 R0cJO+977Vp3JA+gOeP20Y6EsOze/QDSlXBUO9KKGvdmeL6MJhpShdzUo6L/mOh0slA==
+	t=1797839116;
+	b=qJ4N71SgjL/iuRLfVbwhITASRNiI8vZVQvsD7lVi7ivj45kavY7CR2gsvVEPlt7FBCV0
+	 m/WVs1ODBb45SkMrUwZn1MZbxTZ+wPgPQGbNH8NCJ0bd1naxuxM6I54Jylc+yWSIQ3qgW
+	 ntsJbkBtA+pJJGkt0fRAHQ4ocJe2oSCcTIaSR+zTJLBImCb6LBdj2tOmWS6LNYGmRi383
+	 NZxMd3dUf2P3PFQtELXnO4t8OEMGtJJpB57hWKHE7cJxDEhx9l+QzjQv1pdkUuED22XGb
+	 CmrZPjLGZnv7bo5oEUzsNKJfV3K7P/yFIEvWohXZGZYTLKN1c4TiD+qqq99PJGGaHXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wkg9FIxKurWze1HQPutp6mMwmu3lLsoc1etyfVsTk/k=;
-	b=JambXvcyfLc7xNiNS23T89pW4VsKZoZlQsqG87/8dZexsxjVDQnhI3KfhdyiC5KTQ1rH
-	 B1tDE2Ks4MJkCbVTnN+O1hnkEwXsYi9hisCpQHHdwJu+FZJ/nX1r8wqIzN/JOhq3Slr+8
-	 tqRbofId01qWtJNvRrWaWWiOzhm6SfNDSh9qmt+ALOPNqac/W+uRnxsY4t7TkoHJ9jQuG
-	 UuvWtQMYQdBxcDWlDxZtHlGgzrSwso/kRG5PrPVAyFUK9Gs4A3QXG9vMxx3fflrmyrbCp
-	 KEiUR5FPXzjyFgmJemgbnoKiQSV2XfbtEqu3li2J9n124DlMRWDthUyAzKAoJrwhyeA==
+	bh=IrdPl2mqYEa0AYBTJS5nArMKOh7kw+nYrUxwfX67rC8=;
+	b=LKYGaFfjmbOc5otcrA0eYXOsCnRRhmEyFw11U2EOAKmGk8vLD2hLVQs4daPr3CoqJ+ys
+	 dZDU4z6nU/AlIb07Lq8PMWIOc4S1TJ5aWZwFsonfZEbWio7u7g6otCs5mqnEO8FyB1Hz8
+	 KHMiZA7WoKfMCQRXmZxg0w0h1XWsko3KDs2RXnqwL5JX8G5okmqYcBIMSleGcZFmkCNYc
+	 KyokU7/zYYSXO5gVF88KS29JDP1GFN5FMCy+ZX6ih27ep8xAF7eDj0pYEDg3qpTUP2eNV
+	 5ZYGYIx8eW+tSiJLhdaogh43K3GKk/Ltx6CNsMV0fYSWuAu0H5mpBVz5G4ZGRq5jAOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihoJb+ie;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDBqrLS3;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FACF60A2608
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FACF60A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FBE606A68F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72FBE606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihoJb+ie
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso3405285e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:45:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDBqrLS3
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ec07a5ecf1so427412f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:45:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797839119; x=1798443919; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797839115; x=1798443915; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wkg9FIxKurWze1HQPutp6mMwmu3lLsoc1etyfVsTk/k=;
-        b=ihoJb+ieQx1Oc+lvermQVFF6PEm1ffGck9iUc/+IkFuPC8ywVBYD3osvBTjslhMojE
-         4yBeLk+SwAt8oVwp1WNTKE9uQXq9kYVHmJYRff1r2wXezaGihCrE2b1KpLMQPqDn5XJB
-         YrgbNkFfJQDQoCnUAzL7MJyk5wJ3HvyvHJh5LJoqjpR7ZHF87THqIL7LiCgU/GhWamps
-         cvPbpIFHTPeRCIJ9yPS0UxDrL+4HvqUkUGAEtZN1cW0724ceVk+jAeC5t00lG17sZzMr
-         T9ZIBlnM3ymI5m/N7cwDJd/Dgfkwf2dCTL96spqytqYLK/z1fwTicNMiAZRwSdgK13oX
-         3rVQ==
+        bh=IrdPl2mqYEa0AYBTJS5nArMKOh7kw+nYrUxwfX67rC8=;
+        b=CDBqrLS3QtJdgdoXpejmBkpWUhZdTuJXuCbJREJghm6/EDIgCe1l9vb8wx508GRY2w
+         MGB1regh8bDgR6M+wpht74wMY5q2+lw4XAk27vFFutZKChWQRbSJ4PgOm5duIkrLFA1C
+         9dAIjd/D19qoSLYn+neLfZQTcXxzaEyJJfpCL/PFBKa85FfFpqODiaD+PrqQhw4wQWNL
+         XehZqJiJM8ZuOBju5AZW8blBvnyFLWvKAa/jexEhNGLHXi80HW+BmCHP4LrSIQ7EF2zR
+         puFSnO7AEBZcoSURSWtBIR2qlzBj2ZasqYZ/9U1+jrt9FxfZLkXQiZzdLHBnjgnPWkcb
+         tZQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839119; x=1798443919;
+        d=1e100.net; s=20260707; t=1797839115; x=1798443915;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wkg9FIxKurWze1HQPutp6mMwmu3lLsoc1etyfVsTk/k=;
-        b=Rw4eVAumc+Qg9kTHDcS1uSGJyzIdRG4nUQvr2fmdnGctGnu4MLbM6/WZYYEHGon+/3
-         gQamUBhx3xmCtudRnmELatgDMPttehPT5EyZapYI47Zm9P12e11eQkKHZBRTcCD3RsoR
-         jl9pkb2ubdfQ/sC9ggC2PHpHXjyKqCYhtm3QxtG3MpQc4vPIU4eM+27cT7yJOdID+ZiR
-         iw3voNEYjAJGISvMN5DRLonD6nUbBSjLxdtolO5zpMLQskJPj0AYFCo2VGTnoSuRAMyW
-         72VUe8ANJrcQJJrcxDujf4oczKJ44Mvfx+P3TJPB+ISiKg5VjZRw0RehwY7XvEGHUIa1
-         8lWw==
-X-Forwarded-Encrypted: i=1; AL+hErHTN/PQJaiBwux6SkOLJY4Wt3l2Q2suXrAzFszCendUO0KK8pmWH7hFAWLpCYxO0+cW2KsATIWzBzJtoMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb8LT9Ta+em+JdSwHJwXBZ3L9jwiTNM0yVHSGKUbcRBfrmICPw
-	jYKMyVzH7uwI3jJLLZ91SilC7rLbh6rOOOHDaw79UxzXludsWB2mt/a5
-X-Gm-Gg: AZFdTZflsi9+gN36h25HoxsT8xz+3DEDPKyC4/SxQ2rAbB4tdqS7PaPmXu4e7jK1E0M
-	OzlDtx9vje/c3221zBoXG6UW6wUXtuK5SFUrl9ZPSsrI/Dsng/bOoIo/g1V9g2zEHNm51bDmwac
-	pmJe9/xara0HRd1SWyGRixnxRBBGHjQchsn5OvCKxqSvVr8y3L/GIEUMLZhTtae4jIMZz6sjcd/
-	Mq9nHpdkopGUPRFwqOS+/MPj/6izSj6nr07czphZWsIzekksjR6nwMEQlVgfbWAC2nHtGwoYa04
-	uyykgqfWiy3d6IMP9H8p3xoJNEUM1OSf6rtp97mH2AOWv9duuL8/KtQSdFI5PgokckZFMwggwDH
-	fdRj6LpulGXpfEAUz2x+uz9PP0zIOxWJRuWQgvkjCxP1CvX3IvyW1GdicFl0sMf8BrX9YLWRJIg
-	SvOijax6TeoYxeEuQoGxXWX74s2jmi6XJD9HtQ1jZg8F/TYM4tj/mhqYRr2Q9PdCzTyjXdtSVGQ
-	sdcERA2gRa/PQ1uElD4KWKMXbiBT7/0S/WfontjwD2Kw51D7T/YNo4YxcGAZZSKOQZzh6WuNM5X
-	Cis7R538qeS93haTSt8p16UuKoCWCG4rjF2IDJFa3m+gV4z3JVyae7EuBqGeZyxxrU/IUumv5KE
-	lgVoMLkwdh9yrX1ZZoPvEiuCUcxdeUSBq6fvwrQPM5PFKfsZhOTK+iXMD6sQThf/77jeJF92CTa
-	OPbkRrRvCTGbVHa0i1GQs113/EG5lVzeqBHslU3DDrC7/zOgeYBwm1ga6vYIyv6fBbEl39GIjr+
-	0bqELrJ0od7tFdeu6WS
-X-Received: by 2002:a05:600c:21d1:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdb2540cd5mr67992575e9.2.1797839118998;
-        Sun, 20 Dec 2026 23:45:18 -0800 (PST)
+        bh=IrdPl2mqYEa0AYBTJS5nArMKOh7kw+nYrUxwfX67rC8=;
+        b=e+J0IBbAn8lMaZ0G/auH4iqsWRDEkT5X3X2+Ab8QsmWRuGTJZQtgUEgSt+vC+dpcYH
+         HCn/3NYfrmqfaCi7xzGRLk/T3LOegO2u63WfMprCpz7nkbUMfGU5+/SzY0lAut7slQbZ
+         CwLjjfUF3XUcvYzoCsCsGeltr82/x5LiOU+MXGh0bYUaKdAIUo3mN9CkrJja65uh1k5Q
+         L1+q+y/6N40vHnhAtVujnrliq/IcdgTsuLwS4Y95Cze7LILZkArAVjTFuJBiSu4yyfjh
+         UWBF9MrU/NzODbJjR3XGkKR921q2su3sqlizmuVmV9E6nTgcDjZj+HMtzC9/ajOAl/OR
+         Mb+A==
+X-Forwarded-Encrypted: i=1; AL+hErE9CaV4h7afpX+ClqnCvjGFCaD9R4p+4ikdUum0ooGqMG6UjkFrS6VyBNvW3F9ipUJaTaDfSv/RVwU6FhU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiKf0gCpEPJTfwgiPqF5aN7YGk2ve9iPK93oZ28Cib5qG2OkmA
+	IoRnGi+ejfnjr61n4vMEE/cYvUHuNWvpYCfyfle/LzND5gx6od7k//1N
+X-Gm-Gg: AZFdTZfGJjV95yrfyGi27iAZsSVqnMWB/HO1Bw2nZvydBFiiQWuWHhWUbIpvz3UiZDS
+	rQ+2nYnLkS8DMVJkJmXi7TtgpTNhWUzeYq3SD2qp+mbcAPnuRrAnKxcL2c6d4n0NotojWumUwp9
+	hJMROmpbIda2DlO72B/fzoEhWbrPWcdz+9qJj3yklhOmRO9BqT9CyAL6aDnt7dyrn4jj18DncS0
+	UGbIWqdGmpo2kaDpuHSr4NXsY715S5IN+FlDF+iDGzs/Obq10kk42t7lPEDgtAMR+oSmkBDuHXp
+	m1Ksjr8Q14EbO2SHHyVOBejV7hiAYXHsqiIipCfoL2H88xiKDongOzrR4MoZN8nGm2Mq1JL8o40
+	t7xMo+PA0e2QDFx9nfVySah3O9dxsL+28ZXpayEYgrM3yVUCSgy/mMycsxTYT2pY1+aSRoSSYd5
+	p3cNMzIGh6oHUbjxIqm69BO7JsXbmgwxxblhfdsLlYtkYMkII8uGRIMY/FHxt2rW/wHyFF5bqBF
+	fqYpp9Vh09FAwGx2Pt6hF8YeS5/xApksBNjTjZJkpmT9q5pzwRFjqxr+htzHxmTs7NkfF3I9STB
+	nn6fzetJqrH89qsh+/KNp0+wVDzXKe8fAVj4oXPHHzuCBOyWCkXyQhYwbxMqnKke+48w46Nu1hN
+	/H6Mv33o9TeHW4qKbRB3pR8k9//2VJpLCHKUWmrPEzJh1T4y9H99i6lpg05acP6o4iRCCNE+bhh
+	XFRQgzwld38W2h18kC+Th+o77/Qv3mq23d67tbJYuFhJ61Th8fhux092l0CH7PK8Lv4LUw5pPRK
+	aoQWo4S7FBY0aDD2VY0
+X-Received: by 2002:a05:600c:3e16:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdb2539ea0mr105345235e9.1.1797839114876;
+        Sun, 20 Dec 2026 23:45:14 -0800 (PST)
 Received: from esteban.home ([2a01:e0a:acb:e8a0:85ee:7fb6:d37:aa58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm146264315e9.12.2026.12.20.23.45.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm146264315e9.12.2026.12.20.23.45.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:45:18 -0800 (PST)
+        Sun, 20 Dec 2026 23:45:14 -0800 (PST)
 From: Antoine Pichot <antoine.pichot@gmail.com>
 To: Brian Norris <briannorris@chromium.org>,
 	Francesco Dolcini <francesco@dolcini.it>
@@ -90,9 +90,9 @@ Cc: Antoine Pichot <antoine.pichot@gmail.com>,
 	Sebastian LUCAS <sebastian.lucas@actia.fr>,
 	David Lin <yu-hao.lin@nxp.com>,
 	Sascha Hauer <s.hauer@pengutronix.de>
-Subject: [PATCH wireless-next 5/6] wifi: mwifiex: finish the disconnect when the firmware does not answer
-Date: Mon, 21 Dec 2026 16:45:08 +0900
-Message-ID: <20261221074510.27297-6-antoine.pichot@gmail.com>
+Subject: [PATCH wireless-next 2/6] wifi: mwifiex: leave the current AP before authenticating with a new one
+Date: Mon, 21 Dec 2026 16:45:05 +0900
+Message-ID: <20261221074510.27297-3-antoine.pichot@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221074510.27297-1-antoine.pichot@gmail.com>
 References: <20261221074510.27297-1-antoine.pichot@gmail.com>
@@ -107,25 +107,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the wifi chip stops answering while the laptop is connected, the
-driver resets it and the connection comes back, but the kernel prints a
-warning with a call trace.
+When a laptop moves from one access point of a network to another, the
+switch sometimes fails or leaves it offline for several seconds.
 
-The driver starts the reset by disconnecting. With host MLME,
-mwifiex_deauthenticate() first tells the firmware to stop forwarding
-management frames, and returns if that command cannot be sent. By then
-the driver has marked the firmware as failed or as being reset and
-sends it no command. cfg80211 is thus never told of the disconnect, and
-warns in _cfg80211_unregister_wdev() when the interface is removed with
-a connection still open. This patch removes that early return, so the
-function reaches the disconnect itself, which already reports to
-cfg80211 when it fails.
+With host MLME, userspace can authenticate with a new AP while the
+station is still connected to the old one, and mwifiex keeps the old
+connection's state: its RX reorder tables drop the new AP's first EAPOL
+frames as already received, and the port stays open before the new keys
+are set. This patch disconnects from the old AP first, as mac80211 does
+in ieee80211_mgd_auth().
 
-Tested on a Surface Book 2 (PCIe 88W8897) by forcing firmware dumps
-while connected: 8 of 12 made the driver reset the chip. Each of the 4
-resets without this patch gave the warning, and none of the 4 with it.
-Without this patch, the warning also appeared once in normal use, after
-"Firmware wakeup failed".
+Tested on a PCIe 88W8897, 80 switches with traffic: 4 failed and 18 with
+dropped EAPOL frames before, none after.
 
 Found, written and tested with an AI coding assistant (Claude Code with
 Claude Opus 5.5 and Claude Fable 5.2) under my direction; I reviewed the
@@ -134,21 +127,27 @@ patch and the test results.
 Fixes: 36995892c271 ("wifi: mwifiex: add host mlme for client mode")
 Signed-off-by: Antoine Pichot <antoine.pichot@gmail.com>
 ---
- drivers/net/wireless/marvell/mwifiex/join.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/net/wireless/marvell/mwifiex/cfg80211.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/join.c b/drivers/net/wireless/marvell/mwifiex/join.c
-index fb844e24f45e..5d49e275cd8d 100644
---- a/drivers/net/wireless/marvell/mwifiex/join.c
-+++ b/drivers/net/wireless/marvell/mwifiex/join.c
-@@ -1553,7 +1553,6 @@ int mwifiex_deauthenticate(struct mwifiex_private *priv, u8 *mac)
- 				     &priv->mgmt_frame_mask, false)) {
- 			mwifiex_dbg(priv->adapter, ERROR,
- 				    "could not unregister mgmt frame rx\n");
--			return -1;
- 		}
+diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+index 8004401d6086..61ef682a3fd0 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
++++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+@@ -4317,6 +4317,13 @@ mwifiex_cfg80211_authenticate(struct wiphy *wiphy,
+ 		return -EBUSY;
  	}
  
++	/* Leave the current AP first, as mac80211 does. Otherwise its receive
++	 * reorder state drops the first EAPOL frames of the new AP, and data
++	 * is sent to the new AP before the keys are set.
++	 */
++	if (priv->media_connected && mwifiex_deauthenticate(priv, NULL))
++		return -EFAULT;
++
+ 	if (!priv->host_mlme_reg) {
+ 		priv->host_mlme_reg = true;
+ 		priv->mgmt_frame_mask |= HOST_MLME_MGMT_MASK;
 -- 
 2.56.1
 
