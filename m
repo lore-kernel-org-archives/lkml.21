@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797879792;
-	b=N299bu0dFZj3y5OAcN90P5qk2XO5WLMd4S438yCgWTUep3cXceFQ8zxL1qdTfe1EvSq2
-	 /KrzXPwsKUI57KKYX8FT6B38IWTIP8YOajzz/qUGDjI9y83LLrQC8jeUSqxeUwEfb7YUK
-	 AKDi/KpSdDj+R9aqTe3VDteU3ecJopk4aMr9fAVp3LjEiZjX0T2OPMd35LeW4xgZj0R3D
-	 PzJoSmMHgoTGPo95qK4E9aZIO/V6cvE9kf08Cjw8R2vgTqBLyE5hvIKOecRr26T/G3cT3
-	 HILvIQTwGW5wJSotzHwi3pCW2xK992pks15OAWP5mN/sxzMee31pLG8c8e2wGzcu26A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879792;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
-	b=rYEFopiBlfeQgysP1WZ1k5xA2zT7t6hNoK74DnPneWHMW2EYmRJj38NqFE/Wbk8V1qw1
-	 pluckIdWQevfpT3ftscB1C7sdWZPQy8omsjhZQsvfrvyNE7v7zLDtKcX5x4vky4B9hf4J
-	 CWNpY7orkS5SX4G9JO3YrqN5zbaVHfit1wdEc30TwEL3r5unBVTmvJ88ITIEeVHZyVzGJ
-	 tHKRQ8l5AFcojyuUTs+olZYWYN6vXEQSBaLo/UNeE8RiSAPqgJ8F6OnZwyVpAzLqVvHde
-	 b8m8SrfSgowLPPNYK6WfcCJXNbRZdxn8pITVK7uCI4Y4ib9ycW/RoLjGuZegGj6oWJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWgzJawa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104D7607541E
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104D7607541E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797879877;
+	b=Xvy+1Ew9/Yx5qjUzeKvFDLVVVU0STFJ8N1Q2EaeCxy/iMupliLM31iRw8nAvPzSPOgZz
+	 XceUBPZ2plbPqDKttYJbkOcJEb3xJYVIKFEOO6NEsvzUgM+k7jWUtEB56MqA7u0E4gbtb
+	 aLbMM1s/+bNVq5MZZlA3DXYyG/8HEGTid0SWcS3QW2c0e/T+7uLLgr3LDqoaY5z4wsFJl
+	 8tz5nAsoPJN1R/p3Hrgm+r24pkgoUvCwoeEV3SohDrmg43ylSXvaOHOAgUYTN2KhejeqT
+	 YZEgDOn+RAE4Odb6AbNeZ4RiNhwLkfHTaiSQLk0UHpWFtgQf9GjSyXdLufUjRbalqqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879877;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HtthD29znsgd5T2aSKgQ693LKl1P8zXOvtD1/gMMsGs=;
+	b=BZrUbQFqeqAzEcNAn7s98hQszdAmqAugFqyfeV7nW3PqvKzZyeCRCBTNaLf/ab6mk8+D
+	 nzFVL1loJzc91k65ZolGUpJGEDzVgMeZoavUkjxGhZOvv3Tg9Ai31crupFiTzwt5VNW8t
+	 kJ0vv537uaYP2dtp15bf0DFhkCG6F3Qsk7LQoBSKH+8ELPm+fz3dQaPz9L/OhqKUZfJbG
+	 7cA2sfSra6HiEbjnuUBqT6gbpswjkGloYoT6mc1a4GugQmhvbCVUJjoH9XksOCRarVJHY
+	 fOROOJP0oIi1AkfrxSgHieOsQfHz4zPIPP+iSWWRLx5c0tUahLqVm2Txg8TvOifSjUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OK20s6N4;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C959606AB39;
+	Mon, 21 Dec 2026 19:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C959606AB39
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWgzJawa
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f53bb01f69so612485ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:03:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797879791; cv=none;
-        d=google.com; s=arc-20260327;
-        b=T+Y3YUUtFMEjiDe6y+IkRJz51ONIPvs6yBpRa+KM/PMUzR+lwfmMGA77YUxmAolmDN
-         coKO4sz5YqJDgmM0CXpG9eP0KlOrTccJketnGcdBWr7ZE9VCUEnu8sqEOsMlxBPH2O3I
-         +n4D1ceIY6lHZ9MKXB1U+bgtQZCI2YrfqI68c/vv+ZoH1HmaZkytlY78RMIL9T0FIxsa
-         rJ2j6zoywDfeLuI4ALwaaJCkfDmUiWS27z/B2C1VexO8qrn3LklIBUK3qv5Y0ZGrcGht
-         1dMlR7SheyZqL59ek0ozNIQLyRorvJg8+hiRUAgeg/8yoeohD+/XS62FyvNAvtuwMeno
-         ZaVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
-        fh=Z7pZIvwGB1bTGm30j/BORyqOVqIkcYF34QAMIbvHpBQ=;
-        b=JuWW7YXkIQROyRIPvwkBbXkrrK2uj0eJRdbrNvBz8fAJvESHpKlGuXeAwxCbJmtv3t
-         yEZy1ulEaLxnm6NPMxZm7imONHWG78oylQqyOkefdT/kk/aQSfQ6TjltRlG8znVKzoxQ
-         31jWt9KrS+QRvwxujn8c+1hL6XYWh5o1x8Ajui3ybg4SYL83UalPUTpryZWBv9ASiVkT
-         FuIEuEVJv6hBmPlRm9eJknXpqdoXXkMHiiCBCHUM0zYMs2z/SqCMsWTpQgqamqrfwmC4
-         KtOL1D3L/J1Z6s7fYx2KxijyshPb5mxRHIt4NMWFGyrIfPqqc/rMAwecdku8puyQISIr
-         1nXw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OK20s6N4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797879791; x=1798484591; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
-        b=pWgzJawam1YVT5UophhbRRacVDffpGz5apHePGMmQIoI+7ieMJkNUKfCSHlf9fcvbF
-         utwwp9kIGWPf8op4cfzMnrU0Y0T2SsXxYaFvRuodN8kGysHA+3kF5n/WbRPgO48mepsQ
-         6pi9XEyD/43KZP5m5d8njWGk+ZrtAsdRjTrj1BIhPj09zPweiOoCqzBN+gwuKqeI/MZe
-         xMqyZcxWWNvIl7QpNykm3YdZOuA46z+HIyXY9Uvk3FSKgt6Bq8ei6QK3eED1ggOc5CNY
-         +QKyqeMp88IyTn/sY8vFBiaRRmmp/+6I4H4CpkuB6+NyWCgXB5gyn/blsHq2hpkxPh3v
-         kvUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797879791; x=1798484591;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jbU9910YhHyXqDDb7D5Jza3pGPP0+4ZeKjyB/2aJLdI=;
-        b=nfGU1EXwsGbHjChL8YJXKWVN2ZV8dUPG3RTycpCZ17Q0gw/4j7gJ2zu/xmti20cNb9
-         VErqT+kus3K/oUcc+OSjr0XfTimIhvCOIprzghWpcJHizD3XMvxSXGNdeTnjXB/sEuxe
-         szP7XXiZ1LqZzRG9fZVkS3S/4CoRibnVnJf3qG1MGStMqkupgkqarhK5ooQHjj83Dopc
-         h415LY5EDM/uqeXF9wgrSCVs8/Z6QYUAFdhNM3yfYU9+WToJBjHExixi1Tmu/KmMmJWi
-         PEB+ZaSksn32Q54YPf6YtBt92EKIugitN/yqPQllg9+BZ7gGnW8FREHT++naPTGDdx1q
-         B0+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGVnoUW7IYAS3ooLpdHVGyYpeSSchOWAVHxXlv3jqKrL7PQk0DWk2gu4D0KE7I1Cf+yOFdx6qqrXu8NH1U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkp5Wfh1n6aEkPemNtd1WrCJDOFtyIWlbaxcntG/LQEbEMHTcZ
-	3dcV9SWMfwgbKz+r4ne8Uknpd20FXuRJj+Zt4tjR93eyP4ACZEku3ks0pI/9A4YeCE9fL80ftC1
-	nisCI97bsclhVQdISBJu0QY5uN4PHZA8=
-X-Gm-Gg: AZFdTZe2ivDL3qVY93rh6HYLc1oSxviF7OSujx2rA06bTS91pqZuQWQQWrVciz5aaPe
-	0y2CnMsii4k8DBPkaGsv5FGsUmDQAmpPIQQtgikOosMnXoJYC84oGJwf9S6SlEXBdJe7NQZ5SGK
-	dCzulzhKdSlokdwDjCRCGDBLhNNve+m4QZAp8QPw4AO5JrHUK2nu862ldO/fek1xMpEBOpT2hOv
-	y46MngtGxzJc0limC52YCkC9n8YHEBqWfiaObyu40gJGgNkfgUSG5aYBTnMBSeMIwmec/Vgoun+
-	CxF/COn97ioVSfQjxyBjp9uzd+JiswQHPyniF0AzFqSsWhv9GzJ5i5qF6kCvAJnCcxlPot4K5ka
-	1bdTDSwWfdE+jGbQGUchXpcbEirjYaykr/QcAqf91Y9nY7XP49uJQRl2ToopM9bHUVswwwbBw53
-	DAWs5LAaCzU9RcMe4=
-X-Received: by 2002:a17:902:e812:b0:2df:35f1:8771 with SMTP id
- d9443c01a7336-2f59104bdddmr75866075ad.54.1797879791121; Mon, 21 Dec 2026
- 11:03:11 -0800 (PST)
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=HtthD29znsgd5T2aSKgQ693LKl1P8zXOvtD1/gMMsGs=;
+	b=OK20s6N4GlhVdSF+eUq/dQAprTm+AYy1dc8A/aak6TIY+8mV1b8syINtzdOTJ/
+	4aIkgkmK52ukk/f1CeLYBXw/jegOwSDQi6G5S/9Xk6Ww3+5EQ53gC4Y5Q2ZlGJUD
+	I2jWCq9IHnNkrG4wPaLoze0FSKAaadKIzvORqGC3nF2Cw=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgBHPRg6eClrOaiLAA--.36537S2;
+	Tue, 22 Dec 2026 03:04:26 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wD3_1s3eClriq8yAQ--.47680S2;
+	Tue, 22 Dec 2026 03:04:24 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Neill Kapron <nkapron@google.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] usb: gadget: max3420_udc: do not hold udc->lock across kthread_stop()
+Date: Tue, 22 Dec 2026 03:04:23 +0800
+Message-ID: <179787986387.243262.892579999336965583@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,143 +62,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <61e7928eb0fd6d946528fd3d067e6a0446fd2b78.1796148059.git.cyyzero16@gmail.com>
- <ayW51e97LOUj2bL2@pavilion.home>
-In-Reply-To: <ayW51e97LOUj2bL2@pavilion.home>
-From: Yiyang Chen <cyyzero16@gmail.com>
-Date: Tue, 22 Dec 2026 03:03:01 +0800
-X-Gm-Features: Aa3M54ofHAgtQtTtxLGnG7c3_UXLLT4etn6tWZNZ0dt3cGJkpEmlmhWcHvND6Wg
-Message-ID: <CAD_b050L0MX-3P2OBOFo14nJLdptLLBVtDsk_E0A+90n1GiBHA@mail.gmail.com>
-Subject: Re: [PATCH] sched/cputime: Account for softirq preemption on PREEMPT_RT
-To: Frederic Weisbecker <frederic@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:Bw4BCgBHPRg6eClrOaiLAA--.36537S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7WrWkWFyfKr4xtF1UKw4xtFb_yoW8Zw4kpF
+	WxG3yrJr48Zryv9a1xGw4DZr48G397WryDGFy3KayI9w15uay3JryxAF9avF40kFW3ArsF
+	qF1aqrWrAr4vkFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUEbAAAsc
 
-Hi Frederic, Sebastian,
+max3420_remove() acquires udc->lock with spin_lock_irqsave() and calls
+kthread_stop(udc->thread_task) while holding that spinlock.  Calling
+kthread_stop() in atomic context is invalid because it sleeps waiting for
+the kthread to exit, and it deadlocks whenever max3420_thread() attempts
+to acquire udc->lock (in max3420_start(), spi_max3420_rwkup(), or when
+re-enabling IRQs).
 
-On Sat, Dec 19, 2026 at 6:55=E2=80=AFAM Frederic Weisbecker <frederic@kerne=
-l.org> wrote:
->
-> Le Wed, Dec 02, 2026 at 02:06:42AM +0800, Yiyang Chen a =C3=A9crit :
-> > IRQ time accounting uses a per-CPU timestamp and assumes that a task
-> > serving a softirq cannot be scheduled out. On PREEMPT_RT, softirq
-> > execution is preemptible, so another task can run on the CPU without
-> > an intervening irqtime update.
-> >
-> > If the softirq task resumes without an intervening hardirq or softirq,
-> > time spent in the other task is charged to CPUTIME_SOFTIRQ. Conversely,
-> > if a hardirq arrives while the other task runs, IRQ entry sees that the
-> > interrupted task is not serving a softirq and advances the timestamp
-> > without charging CPUTIME_SOFTIRQ, losing the prior softirq time.
-> >
-> > Account the elapsed softirq time on entry to __schedule(), before
-> > update_rq_clock() reads the IRQ time total. Advance the timestamp
-> > before local interrupts are re-enabled when resuming a task serving a
-> > softirq. Do this also when the scheduler picks the same task, so that
-> > time spent selecting it is excluded from softirq time.
-> >
-> > Fixes: 8b1c04acad08 ("softirq: Make softirq control and processing RT a=
-ware")
-> > Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
-> > ---
-> >  include/linux/vtime.h | 17 +++++++++++++++++
-> >  kernel/sched/core.c   |  3 +++
-> >  2 files changed, 20 insertions(+)
-> >
-> > diff --git a/include/linux/vtime.h b/include/linux/vtime.h
-> > index 82825e775499..d8fe56bc9af6 100644
-> > --- a/include/linux/vtime.h
-> > +++ b/include/linux/vtime.h
-> > @@ -176,4 +176,21 @@ static inline void account_hardirq_exit(struct tas=
-k_struct *tsk)
-> >       irqtime_account_irq(tsk, 0);
-> >  }
-> >
-> > +#ifdef CONFIG_PREEMPT_RT
-> > +static inline void account_softirq_sched_out(void)
-> > +{
-> > +     if (unlikely(in_serving_softirq()))
-> > +             account_softirq_exit(current);
-> > +}
->
-> Right, but then irqtime_account_irq() discards that time
-> if current is ksoftirqd.
->
-> Does that mean softirq time is never accounted on RT?
->
+Remove the spin_lock_irqsave(&udc->lock, flags) and
+spin_unlock_irqrestore(&udc->lock, flags) around kthread_stop().
+usb_del_gadget_udc() has already unregistered the gadget before
+kthread_stop() is called, and udc->thread_task is set once during probe
+and never modified afterward.
 
-It is accounted on RT. In the tick-based accounting path with IRQ
-time accounting enabled, irqtime_account_process_tick() charges all
-the CPU time it attributes to ksoftirqd to both CPUTIME_SOFTIRQ
-and ksoftirqd's stime via account_system_index_time(), even if the
-tick hits outside handle_softirqs().
+Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-What seems odd to me is that the accuracy of CPUTIME_SOFTIRQ depends
-on which thread runs the softirq. If ksoftirqd wakes up, handles a
-batch of softirqs and goes back to sleep between two ticks, the tick
-path misses the whole batch, whereas in ktimerd or a forced IRQ
-thread we measure the elapsed time directly.
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-> The comment states that:
->
->         /*
->          * We do not account for softirq time from ksoftirqd here.
->          * We want to continue accounting softirq time to ksoftirqd threa=
-d
->          * in that case, so as not to confuse scheduler with a special ta=
-sk
->          * that do not consume any time, but still wants to run.
->          */
->
-> Not sure that makes sense, but assuming it does, then what about softirqs
-> executing at the end of threaded hardirqs through
-> irq_forced_thread_fn() -> local_bh_enable() ?
->
-> And what about timerds ?
+Thank you very much for your time and review.
 
-Both cases bypass the ksoftirqd exception in irqtime_account_irq()
-and are affected by the preemption issue addressed by this patch.
+Best regards,
+Keqin Zhang
 
-That also raises an interesting question about whether ktimerd
-should get scheduler runtime for the softirqs it handles, just
-like ksoftirqd does.
+ drivers/usb/gadget/udc/max3420_udc.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
->
-> I think this patch fixes the problem outlined in the comment above and th=
-en
-> the current =3D=3D ksoftirqd condition should be removed from irqtime_acc=
-ount_irq()
+diff --git a/drivers/usb/gadget/udc/max3420_udc.c b/drivers/usb/gadget/udc/max3420_udc.c
+index 6dbea43022a7..4779d9c74d55 100644
+--- a/drivers/usb/gadget/udc/max3420_udc.c
++++ b/drivers/usb/gadget/udc/max3420_udc.c
+@@ -1296,15 +1296,10 @@ static int max3420_probe(struct spi_device *spi)
+ static void max3420_remove(struct spi_device *spi)
+ {
+ 	struct max3420_udc *udc = spi_get_drvdata(spi);
+-	unsigned long flags;
+ 
+ 	usb_del_gadget_udc(&udc->gadget);
+ 
+-	spin_lock_irqsave(&udc->lock, flags);
+-
+ 	kthread_stop(udc->thread_task);
+-
+-	spin_unlock_irqrestore(&udc->lock, flags);
+ }
+ 
+ static const struct of_device_id max3420_udc_of_match[] = {
 
-I was wondering if we could account for ksoftirqd's softirq time
-directly in irqtime_account_irq() as well, charging it to both
-CPUTIME_SOFTIRQ and the thread's stime, while avoiding double
-accounting in the tick path.
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
-I think the time ksoftirqd spends handling softirqs should continue
-to count towards its sum_exec_runtime. Simply dropping the check
-would exclude that time from its runtime even if ksoftirqd is never
-preempted. See commit 25e2d8c1b9e3 ("sched/cputime: Fix ksoftirqd
-cputime accounting regression").
-
->
-> It's a bit of a semantic change to irqtime though, but probably for the b=
-est
-> given that it was broken?
->
-> Sebastian, what do you think?
->
-> Thanks.
->
-> --
-> Frederic Weisbecker
-> SUSE Labs
-
-Thanks,
-Yiyang
