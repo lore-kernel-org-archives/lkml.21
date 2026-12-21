@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852967;
-	b=0XT/3O4fEx+5l4HmlwHML/s0YDWN9I//QeOlF15aUEfqSp3qHDbNn/zwVIVOSfFU74QN
-	 QafKF1BczguDCTvrfRmG77i01ucPcPY87OQ3d7sdmxYhwRaTeCeJFElboWb+FZzB+g1ur
-	 aeCE06yAaX6wyOFW8JCN4YW7Txerqd8OQmNLWv4DHPAOOUxe48kkUfGxXnWQR48jj3etz
-	 +YvEsFEKGSWVS+QLgatOheiCxvehA4jbam22leHFQtOA9oW8OFhCRuifZa1SBBIGanlmL
-	 3JGsM3wRJV+zU30C+lyYFbBy9MSuoRJqQhH+2+Lfx/x+cLDhw6qLMD/zLxLKDQ85c7w==
+	t=1797852989;
+	b=lu0qGnmHx26BffOhzvIjsrjzYiV/dHwbWP3QMdejcGJC9Z1sSdWYuUfNBl+O+YXtxlcV
+	 MsvZU8Pl/gX/iSdcwF00B41MuIGuWvGYdwDn1EoOqV74NG5BP9vmbt4Tw2i5jSOgpWfe9
+	 Rp3/UOEyhrnwoRg+ZJNBjZHbSWSR1n099s4QprXeRZuthlIErDjOZobA/ZrqIOhq7LdRl
+	 GIy8jvhIv80spSYrbYwIveC5/J/Fpru7/5MuhDtrmQ0Qlm768zp3wNzdBupBFKon4YPlU
+	 bKHMl8EBCKsryHeHyaJQt/u5/VVJiESQl3XEKV7sjwfVDP6RWEhZjjFu+S/kYEF734w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852967;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Gb2Ff5ym7RXt3MDi/UjpPrTvDdTCIDsvQ3Uj+iJ+UPw=;
-	b=RVB4aJiMWE+9ijp2du2a8LvD5BJ+te/9aTnXtNraawpBiuu7+umo1avcfhH7lLPZsomf
-	 GJI1qba7OukKDznNGQ2fxxpoYQJIURdNS127RHhbt5FM7IubImwfeaR6w2rV3quNXLkwz
-	 qJB1JHWAoeqKz9uiQD3ao5otoXiybj2EMqtBBDofG94rY6ZL43GlEsMINF0iCWR5qoKpX
-	 Wswb0QZAQ6ywCCumzfQHoRTnW8uHDziPGKHtnV+i1LS/TcNUrgZYAm2Z2Gt3zCeMojhP7
-	 wHVSOONowjzldnZwNX/+FZ2GSJdN/IEqASt+DZFjCmEQzqyqaoPkA1XHw7Ckz4sIMng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852989;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ptJTshiu29sqnbRCOub4S3kN0H/5XuqBsPYbMPM33Ic=;
+	b=ZUuDZ4nN7vrwyukTKPHziGV2/GtDtdcZ88JGRqFmjcw7eZMOowCuIZ45o9SCK7zLjBcK
+	 dUT9mK++od0yI1aJI0JDJGwdZTw60WY/3A/bDcY7XD3gh5H26sVOnBkF0asP7Xg/YOQuU
+	 h+IXtC2izPzhUS4VrCkJzIBPnatYSaW512Q1qfJf/qZOSslsbnNHgttoZj6qKWiYKHUVX
+	 FY4GpMF49Y5tHiyX3YJuhm/y7X8wGhBmqnw2s1HZcZhQxVj8MdeUPsw95mudFRvMRmYCp
+	 EgGqGBUNvAYy3jA1iv63KBs6XAYIAR274cUxcEsrnFMMDSsmA5jzucBAYp6N5NovYYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KelLZAZd;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33802606A686;
-	Mon, 21 Dec 2026 11:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33802606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KelLZAZd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797852963;
-	bh=CvT4RD8HHLYoFUelRlNBm6RLKrwvoASdGTgBOeVMLGU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=KelLZAZdpClK407m5W5Ovx6zC5V+c6ftcGrQl+0HkNa0iaW0I5pMOXbXBxTXN0kK8
-	 /sFm9kWg5wAlRu7QhYxlnUDwv8iPkuVCR0/JcvEvnwMGVbLcdf6CPGKAdxh5RtmsgZ
-	 mRft4cNfoGOxahIVlCDtftJn0jkVmzFlREbEU25O9CtTcZTtaL7/+OYHedPtAFvt/5
-	 QiDM+yxqbuD5x9JLqZN89wqZw0YykvKO6JsZGNqO9iCNyRpej2pz4GHyjeT4vkCEcd
-	 H/VCM09kY2o2SZXGwW0SzdZLtrDO+7izO2osqMzvE/q3jc1OHwgbnPrn+ZrrTe/COI
-	 dE6wFh6SHs0Vg==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEDKz3bA;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A95C017E0311;
-	Mon, 21 Dec 2026 12:36:02 +0100 (CET)
-Message-ID: <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
-Date: Mon, 21 Dec 2026 12:36:02 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEC2606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEC2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEDKz3bA
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so1203850f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:36:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797852987; x=1798457787; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ptJTshiu29sqnbRCOub4S3kN0H/5XuqBsPYbMPM33Ic=;
+        b=IEDKz3bAayr8KtNmpMcbmk4jq8eju3uPOffT/u3zXSLk475Qn1gzmYXYxrk9lXR454
+         NymJT7J0T64gjqajmrJ14zIZmQ3wnxJVuZ+HmLuVyC9dolm0ba3YJMF9ixVbgegNuWYN
+         y/Sv3im+NDzvKvep956Q8YLQVq9lIuHyCKbcxWof/Wyv7cBqa8E1jlcV74DDauTSJOrG
+         2MSsrZAze3MPSPyAhr1luOPfS3HNwPg/FtuukcI6iXppQD28yebQKotOJKbeMOkczuTN
+         UC9qFstfA2BoHrzDoqVOW2CrUx0YnkU0znZaPjNW6LJSTCxsvjuZeAcS3I/21KBBtv3j
+         oEIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797852987; x=1798457787;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ptJTshiu29sqnbRCOub4S3kN0H/5XuqBsPYbMPM33Ic=;
+        b=w7TWEhVYakUi99Sf/nv/kiW6viuBxAmCAiVmpwsdczo5BnPaIToMneALRJi64mp4/S
+         62ez0ud67jN7uH4xZgmae6Bae8bMNgTQq5LxFiaBz1VzSPZKodBl4Q+kaxDSlVizk2lT
+         tCYN23zn1f9gailJC9G6EYmb+e4MyIjwz4SQ93BopuyEUeq+WdDTh/AtyILIj7oTIctF
+         Q0AOAvupQEeMRPpp/rfAAWSwwMzQ892Rd9qK3ktcHXrh35W/SlzhYI75/1tTovSZ7d5v
+         Lag5fQjJx7d/RDjwfXCCyBU3+kF9NZU2EJAkxrZqknV9H1mqPmWuwa997TBKOxyOwO+P
+         BblQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTDJMEjtcWSk8VwY0vWYn5I6dSOVGsuMRSxRmsL/q+IDitkhJEc8pRFNYaZKCa/tYt5O+7D54KcuUMLcM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0T9xrKGvrVRmQE3puVrtZhXFGAsLolzEWll95b/XE4xpDgmVM
+	g+2is1KOyz4gJBbXzw/a2gXig5MEsUqxe/FxayaLrMs2+uAVQ/fso1+R
+X-Gm-Gg: AZFdTZdj70Eo/9YjM+uCSK1QMF8a3DuffSUNFVEeWyr80W6iHhwPAsUqn7QYPbW1CEO
+	btBiQKXtS24vgZmH3TuLdOKQTQqjbBqEuzLwx1oC+pqBfQnEyoLZnVBjKIWzYso36o6giw/4uSB
+	/f9KzP3uDVtynFYwzgrD71bXR3FksZ8ZcgAkIYbNoD7dCI8Dcc46FA5zi8ZPnLmquNMEssAaKaK
+	5r55WhmN+7fpgdgFhYkkwrZzUZ+amIiuBB/ngDo6uR+WjKfr0LDGVHVNX3xCfxeCmNLARtLWjL1
+	wRCLJKZj9rMEzLeMcX7VI3itj7NKUsJhjz6xlPCI3QZtm5rQ7DXQ4el858VZPeBFRJQ3booswzC
+	bWshvZQ+F4d0CiZCDG1pgiVak2dDeQ3ucRLbfBmG/aM20SKK0nI36eXhW1eT5+yX26FimOKDIea
+	MIobUddvuAhbRY31MK/yOnSJDNiWJAKUFXpd/0Elstd3g2q7FNdsfzlrS5yFmstCHAgWSRZeNYd
+	ajjzESEQv0E45sNDMQ5g/Awz8+Mwb3jZdpIZTCF7X6ljiVNbiAVKvNsHO/0GqCmk8gGOGZ10brk
+	N6+C5T+XvOMWQ12/Tgu0w8aCpa9NBchwCSF2htViGWm/aS09DE62Kpq9YoJVITcqdpYY0QB0Wlh
+	L1l9dAuoh5G2a0uwG
+X-Received: by 2002:a05:6000:220c:b0:4ef:d9c8:f7b5 with SMTP id ffacd0b85a97d-4efd9c8f8c5mr4447771f8f.44.1797852986549;
+        Mon, 21 Dec 2026 03:36:26 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm10839888f8f.12.2026.12.21.03.36.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:36:26 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Wadim Mueller <wafgo01@gmail.com>,
+	Masahiro Yamada <masahiroy@kernel.org>
+Subject: [PATCH] checkstack: Parse RISC-V stack adjustments from llvm-objdump
+Date: Mon, 21 Dec 2026 11:35:49 +0000
+Message-ID: <20261221113605.3092575-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,353 +107,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] pmdomain: mediatek: add mt6768 support
-To: rva333@protonmail.com, Lee Jones <lee@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>,
- linux-pm@vger.kernel.org
-References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
- <20261216-6768-pd-v1-3-290fc3556bfb@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261216-6768-pd-v1-3-290fc3556bfb@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 21:31, Roman Vivchar via B4 Relay wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
-> 
-> Add support for mt6768 SoC power domains. IFR (INFRA) and DPY (DDRPHY)
-> domains are not included since Linux must never touch them.
-> 
+With ARCH=riscv LLVM=1, make checkstack can silently miss every stack
+frame. For the same instruction, GNU objdump prints "addi sp,sp,-992"
+and llvm-objdump 23 prints "addi sp, sp, -0x3e0". The RISC-V pattern
+only accepts decimal sizes with no spaces after the commas.
 
-Is INFRA just a power domain with MTK_SCPD_ALWAYS_ON cap?
+Allow whitespace after each comma and capture the full immediate,
+including the 0x prefix, so the existing hex conversion handles it.
 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> ---
->   drivers/pmdomain/mediatek/mt6768-pm-domains.h | 265 ++++++++++++++++++++++++++
->   drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
->   2 files changed, 270 insertions(+)
-> 
-> diff --git a/drivers/pmdomain/mediatek/mt6768-pm-domains.h b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
-> new file mode 100644
-> index 000000000000..f147fc33d418
-> --- /dev/null
-> +++ b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
-> @@ -0,0 +1,265 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +
-> +#ifndef __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
-> +#define __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
-> +
-> +#include <dt-bindings/power/mediatek,mt6768-power-controller.h>
-> +#include <linux/soc/mediatek/infracfg.h>
-> +#include "mtk-pm-domains.h"
-> +
-> +/* Bus protection masks */
-> +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP1	BIT(7)
-> +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP2	(BIT(3) | BIT(4))
-> +#define MT6768_TOP_AXI_PROT_EN_1_MD1_STEP2	BIT(6)
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP1	BIT(13)
-> +#define MT6768_TOP_AXI_PROT_EN_1_CONN_STEP1	BIT(18)
-> +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP2	(BIT(14) | BIT(16))
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP1	(BIT(19) | BIT(20) | BIT(30) | BIT(31))
-> +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP2	(BIT(16) | BIT(17))
-> +#define MT6768_TOP_AXI_PROT_EN_MM_STEP3		(BIT(10) | BIT(11))
-> +#define MT6768_TOP_AXI_PROT_EN_MM_STEP4		(BIT(1) | BIT(2))
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP1	BIT(25)
-> +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP2	(BIT(21) | BIT(22))
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_1_ISP_STEP1	BIT(20)
-> +#define MT6768_SMI_COMMON_CLAMP_ISP		BIT(2)
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_1_CAM_STEP1	(BIT(19) | BIT(21))
-> +#define MT6768_TOP_AXI_PROT_EN_CAM_STEP2	BIT(20)
-> +#define MT6768_SMI_COMMON_CLAMP_CAM		BIT(3)
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_1_VENC_STEP1	BIT(31)
-> +#define MT6768_SMI_COMMON_CLAMP_VENC		BIT(4)
-> +
-> +#define MT6768_TOP_AXI_PROT_EN_1_VDEC_STEP1	BIT(30)
-> +#define MT6768_SMI_COMMON_CLAMP_VDEC		BIT(1)
-> +
-> +static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6768[] = {
-> +	BUS_PROT_BLOCK_INFRA, BUS_PROT_BLOCK_SMI
-> +};
-> +
-> +static const struct scpsys_domain_data scpsys_domain_data_mt6768[] = {
-> +	[MT6768_POWER_DOMAIN_MD1] = {
-> +		.name = "md1",
-> +		.sta_mask = PWR_STATUS_MD1,
-> +		.ctl_offs = 0x320,
-> +		.ext_buck_iso_offs = 0x398,
-> +		.ext_buck_iso_mask = BIT(0),
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = 0,
-> +		.sram_pdn_ack_bits = 0,
+For init/main.o and kernel/{exit,panic,reboot,sys}.o built for
+RV64, checkstack with llvm-objdump reported zero frames over 100
+bytes before the change and 19 afterwards. The output matched GNU
+objdump byte for byte and all 19 sizes matched GCC's -fstack-usage
+output.
 
-Those zero values can be simply omitted (so just remove both sram_pdn_bits,
-sram_pdn_ack_bits).
+Codex identified the mismatch, drafted the fix and commit message,
+and tested the change.
 
-Now, if there is no SRAM power setting, are you sure that the MD1 and CONN domains
-should really use the generic power sequence?
+Fixes: 1fd49a0b5c43 ("checkstack: add riscv support for scripts/checkstack.pl")
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+On the same RV64 vmlinux built with GCC 14.3 (tinyconfig with KALLSYMS
+and compressed instructions enabled), make ARCH=riscv LLVM=1 checkstack
+reported 0 entries before this change and 524 afterwards. With
+MINSTACKSIZE=512 the count went from 0 to 16. At both thresholds the
+patched output matched GNU objdump 2.43.1 byte for byte with both the
+default llvm-objdump 23.1.7 output and --no-print-imm-hex.
 
-That's a bit strange... and also, this SoC is modern enough that *may* actually
-enable the modem power domain through a secure call - are you sure that there's
-no SMC for that?
+ scripts/checkstack.pl | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-If there is one, please just use that - your device(s) may not be crashing with
-using the registers directly, but nobody knows if there's a firmware around that
-enables DEVAPC protection around those (again, *IF* there's a secure call, eh).
+diff --git a/scripts/checkstack.pl b/scripts/checkstack.pl
+index f8011e789..8373bfa14 100755
+--- a/scripts/checkstack.pl
++++ b/scripts/checkstack.pl
+@@ -102,7 +102,9 @@ my (@stack, $re, $dre, $sub, $x, $xs, $funcre, $min_stack);
+ 		$re = qr/.*save.*%sp, -([0-9]{1,8}), %sp/o;
+ 	} elsif ($arch =~ /^riscv(64)?$/) {
+ 		#ffffffff8036e868:	c2010113          	addi	sp,sp,-992
+-		$re = qr/.*addi.*sp,sp,-([0-9]{1,8})/o;
++		# or
++		#       0: c2010113	addi	sp, sp, -0x3e0
++		$re = qr/\baddi\s+sp,\s*sp,\s*-(0x$x+|[0-9]+)/o;
+ 	} elsif ($arch =~ /^loongarch(32|64)?$/) {
+ 		#9000000000224708:	02ff4063		addi.d  $sp, $sp, -48(0xfd0)
+ 		$re = qr/.*addi\..*sp, .*sp, -([0-9]{1,8}).*/o;
 
-Please just recheck this part and confirm that it really works as expected.
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.53.0
 
-Everything else looks good, though!
-
-Cheers,
-Angelo
-
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_MD1_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_MD1_STEP2,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_MD1_STEP2,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +		},
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_EXT_BUCK_ISO,
-> +	},
-> +	[MT6768_POWER_DOMAIN_CONN] = {
-> +		.name = "conn",
-> +		.sta_mask = PWR_STATUS_CONN,
-> +		.ctl_offs = 0x32c,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = 0,
-> +		.sram_pdn_ack_bits = 0,
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_CONN_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_CONN_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_CONN_STEP2,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +		},
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_MM] = {
-> +		.name = "mm",
-> +		.sta_mask = BIT(5),
-> +		.ctl_offs = 0x30c,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_MM_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_MM_STEP2,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_MM_STEP3,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_MM_STEP4,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +		},
-> +	},
-> +	[MT6768_POWER_DOMAIN_ISP] = {
-> +		.name = "isp",
-> +		.sta_mask = BIT(6),
-> +		.ctl_offs = 0x308,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_ISP_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR(SMI, MT6768_SMI_COMMON_CLAMP_ISP,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_SET,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
-> +				    MT8183_SMI_COMMON_CLAMP_EN),
-> +		},
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_CAM] = {
-> +		.name = "cam",
-> +		.sta_mask = BIT(7),
-> +		.ctl_offs = 0x344,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = GENMASK(9, 8),
-> +		.sram_pdn_ack_bits = GENMASK(13, 12),
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_CAM_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_CAM_STEP2,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +			BUS_PROT_WR(SMI, MT6768_SMI_COMMON_CLAMP_CAM,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_SET,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
-> +				    MT8183_SMI_COMMON_CLAMP_EN),
-> +		},
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_VDEC] = {
-> +		.name = "vdec",
-> +		.sta_mask = BIT(8),
-> +		.ctl_offs = 0x370,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_VDEC_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR(SMI, MT6768_SMI_COMMON_CLAMP_VDEC,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_SET,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
-> +				    MT8183_SMI_COMMON_CLAMP_EN),
-> +		},
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_VENC] = {
-> +		.name = "venc",
-> +		.sta_mask = BIT(9),
-> +		.ctl_offs = 0x304,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_1_VENC_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_1_SET,
-> +					MT8183_TOP_AXI_PROT_EN_1_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1_1),
-> +			BUS_PROT_WR(SMI, MT6768_SMI_COMMON_CLAMP_VENC,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_SET,
-> +				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
-> +				    MT8183_SMI_COMMON_CLAMP_EN),
-> +		},
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_MFG] = {
-> +		.name = "mfg",
-> +		.sta_mask = BIT(11),
-> +		.ctl_offs = 0x338,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.bp_cfg = {
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_MFG_STEP1,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +			BUS_PROT_WR_IGN(INFRA, MT6768_TOP_AXI_PROT_EN_MFG_STEP2,
-> +					MT8183_TOP_AXI_PROT_EN_SET,
-> +					MT8183_TOP_AXI_PROT_EN_CLR,
-> +					MT8183_TOP_AXI_PROT_EN_STA1),
-> +		},
-> +		.caps = MTK_SCPD_DOMAIN_SUPPLY | MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_MFG_CORE0] = {
-> +		.name = "mfg_core0",
-> +		.sta_mask = BIT(12),
-> +		.ctl_offs = 0x34c,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_MFG_CORE1] = {
-> +		.name = "mfg_core1",
-> +		.sta_mask = BIT(13),
-> +		.ctl_offs = 0x310,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = BIT(8),
-> +		.sram_pdn_ack_bits = BIT(12),
-> +		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +	[MT6768_POWER_DOMAIN_MFG_ASYNC] = {
-> +		.name = "mfg_async",
-> +		.sta_mask = BIT(14),
-> +		.ctl_offs = 0x334,
-> +		.pwr_sta_offs = 0x180,
-> +		.pwr_sta2nd_offs = 0x184,
-> +		.sram_pdn_bits = 0,
-> +		.sram_pdn_ack_bits = 0,
-> +		.caps = MTK_SCPD_DOMAIN_SUPPLY | MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-> +};
-> +
-> +static const struct scpsys_soc_data mt6768_scpsys_data = {
-> +	.domains_data = scpsys_domain_data_mt6768,
-> +	.num_domains = ARRAY_SIZE(scpsys_domain_data_mt6768),
-> +	.bus_prot_blocks = scpsys_bus_prot_blocks_mt6768,
-> +	.num_bus_prot_blocks = ARRAY_SIZE(scpsys_bus_prot_blocks_mt6768),
-> +};
-> +
-> +#endif /* __SOC_MEDIATEK_MT6768_PM_DOMAINS_H */
-> diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-> index 6ec77ed0dd66..8a544f583f89 100644
-> --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-> +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-> @@ -19,6 +19,7 @@
->   #include <linux/soc/mediatek/mtk_sip_svc.h>
->   
->   #include "mt6735-pm-domains.h"
-> +#include "mt6768-pm-domains.h"
->   #include "mt6795-pm-domains.h"
->   #include "mt6858-pm-domains.h"
->   #include "mt6893-pm-domains.h"
-> @@ -1285,6 +1286,10 @@ static const struct of_device_id scpsys_of_match[] = {
->   		.compatible = "mediatek,mt6735-power-controller",
->   		.data = &mt6735_scpsys_data,
->   	},
-> +	{
-> +		.compatible = "mediatek,mt6768-power-controller",
-> +		.data = &mt6768_scpsys_data,
-> +	},
->   	{
->   		.compatible = "mediatek,mt6795-power-controller",
->   		.data = &mt6795_scpsys_data,
-> 
