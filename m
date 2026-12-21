@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874024;
-	b=h94kSXKdZFDrYi2+4t0pEFEysJbGd0WrxiM31VD31VG5Sa4SRgv51kLgYlijYgVCJ0lB
-	 MpiQe6XsYJhVJI5SKbQA/qARF6wB+Kzf6IwltzNsFiNAd+m4jmVHHyTmbR3mV6371YtAh
-	 PZaIRLRynHUHgWtM/5FC9w/mNeFPiuGY0Y4soh9aSdLwQ9qEDnknI9/odcvrYApo8IRJP
-	 SO6+gWZArdx0L4+O96Y2/pFZCsZPTfyRsOFlsG0OS+/VyIYx2JYiTrUY/g2ilPCptyDSv
-	 S+mICHeM0+ITRECU/Z4xaH/ceDm2oGH/GPMrl+onIaF+rgRW2spFjINMptOHRo3lXDA==
+	t=1797874035;
+	b=XxsDqiN/4DjJY21nhkXY6IkZMgU7nMX/3+WUEn5Iw+voA1R4dO/QxRs6zUOLpzNEVSty
+	 LHoZF1s/r0spSLEin8QLQ7K2Aw/HQ7M0g19rj7qCaLJ1TI4IsP2golkDH6iYgAyhnK//8
+	 xJbnYDIC7MM5wc3rMyxwFc/1oZONSF+p7hfl3+LGKD9OL4PZ/JJ1I6IIKAAH4AhouSG0K
+	 gZDrRCtadqsz/p8PPy8EfeYJY78V7mwSpTY+dCp1j0sL+RwF0+dysiiNXVqI5PS/zRJ6y
+	 KX3rRioxC9vE7BZ3gkEaeMP+bN0YLLY5PFseIejAhpp+mIKmGwxoP/R+X1KUr8Llb1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=e429i266faAAh0oEUOas4HUr9DZpK1WdPT2s3vAg7+o=;
-	b=QDstjaO5gcMfiXch/lJbWowWMd6h9Bgp/iSogkDF3/HwnnkG4HmqYKF+QmxLmBz9+mU4
-	 NLP5j8NmhV+/N8dGYKl7IiY0n528EGW09UHNs5efNU2OME2+O4FQdCm8WGhqd8l3D9nbO
-	 MDu7IXVMJLLR1pCKZnn/Huvm5waScpsRQQP1bs6JauakA1CN/7WkaicMWplwCy3zU5fOj
-	 0eTlguGqoNRkSvR+FDpCkTet3fIeK4xvokUNA1wbeucjxOKIxBD7RJIxdwRLqnAKr/ylq
-	 NSo5fDe4sZONkaKExYybfytP4wOJ+bqVz/8Qplp/W/meN4w3yOMpXWBcri3NIpwAsVQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
+	b=Pxg8PnTf14o1+VADBaeKWbEYEL2XYtuG5YRWMm1wxytUuO2U+ADDsE6gLw/T9gfzXRqK
+	 h2Wf/58xWsCweuPcZe8uSH31pxYH3kBEwBAHJRCWJRlvLuPS+apcJKkp36yUXFZJOim9n
+	 ldx7J0RUuqNIos8CV6Q74gmMFPYvP+NSjd2w4fx2ac23O+rZcopuPFbrki4b4siDCAFGy
+	 P073c4yhQk3rxE+tOpF430KLusV11/DT//a3B8KqOtfPbn95D0aIG7xW60gAry7MfEHLY
+	 hNWQ9ncW6lPy2CgClJ5FVCkxrlK9l0x57G3zgkOZPZUXnJfqZA3Rj+pJUeDRgrO1RhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpVqoBX7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VBXZZED/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE5360D8AD3;
-	Mon, 21 Dec 2026 17:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6795B608ECB5;
+	Mon, 21 Dec 2026 17:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpVqoBX7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B831F000DD;
-	Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBXZZED/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5219A1F000DE;
+	Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874023;
-	bh=e429i266faAAh0oEUOas4HUr9DZpK1WdPT2s3vAg7+o=;
+	s=k20260515; t=1797874035;
+	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JpVqoBX7bzvqQCE6TCEUiTNq62/EUJlkM6494hPuqCOdCHx7rv1GialRRZk1RaoM0
-	 wOjeKsSUxOt/DNMNdyZv7TDkSl7Tb/SLblH9pJMrWP90Gd3HAYcLMTKdKiaSLhtVSQ
-	 7uhj9m0+pc0cdvG14nW/K5jE5OGCC3Eu1P2xXvL9/NXGYvf8gq3PAwLZa3msv7gJT6
-	 NquTE8ghWwXcD51HF7vV997TVZ7uMZbP+L9LwcUAFqMUxxGn/JNcG8Wg+qjFW0+jh9
-	 eKVOL/3YWe1WzAfv9zyv/cwBgcMgMUA+HzuOMzhPK/I9V7U6ODNadzWZjMz4xduxrc
-	 tUFeV33YV6xVw==
+	b=VBXZZED/SheYy50fhp3D1HZCxRGYID+5Z4AI606uRzvYWQ/kL4dzzAyXAL47FfCi1
+	 phSQ8zGBilCSN5ElD3DS2NrSaFtYjnZDSuebtVFSjoScXWMcTwzXoKrg05f0gqXbPQ
+	 d1MeZ2LJpPI4en0WTzT8P0aE+pCqEq3cnttzxGgbrVr0plal75oeMfRIfc5C3wrWBb
+	 zu8sLDArJI4iHcA9a7gdbJ6L1nCPSovTIVYhz0dYU0I5Pm5llS+OpuwZkRgMQUi/XY
+	 LjrCCnZYN7JkXHJgP8HY8wcuJZ41dvOyqVRLTiqcUSdfevWkzGYL1jD/GUsgDohN3Y
+	 zz5GVyi+LcXxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jianjun Lang <jianjun.lang@ntu.edu.sg>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: steelseries: Add MSI Raider A18 HX A7VHG to RGB DMI table
-Date: Mon, 21 Dec 2026 11:55:52 -0500
-Message-ID: <20261221171316.1184659-437-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for FA608PM
+Date: Mon, 21 Dec 2026 11:55:58 -0500
+Message-ID: <20261221171316.1184659-443-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,293 +65,237 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jianjun Lang <jianjun.lang@ntu.edu.sg>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit c77a6be2ec23afe969046cbee63fa5a4945b58c1 ]
+[ Upstream commit 43e909d10d5d5704efcd51d2b5c4659655efe8ab ]
 
-The MSI Raider A18 HX A7VHG (board MS-182K) uses the same internal
-SteelSeries KLC (1038:1122) and ALC (1038:1161) RGB controllers as the
-A9WJG, with the same 524-byte feature report layout and the same ALC
-LED IDs (0x00-0x02 lightbar segments, 0x03 lid logo).
+Add a power limits quirk entry for the ASUS FA608PM laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-Add it to the DMI allow-list so the keyboard backlight and lightbar
-LED class devices are registered on this model as well.
-
-Tested on MSI Raider A18 HX A7VHG (BIOS E182KAMS.10D). Both devices
-bind on interface 0 and create steelseries::kbd_backlight and
-steelseries::lightbar. Writing multi_intensity and brightness changes
-the keyboard, lightbar and logo colors and brightness as expected.
-
-Signed-off-by: Jianjun Lang <jianjun.lang@ntu.edu.sg>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-3-scardracs@disroot.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c77a6be2ec23` to the checked-out v7.3.6 tree.** This tree
-already supports both SteelSeries RGB controllers in the MSI Raider A18
-HX A7VHG. The missing DMI entry causes probe to skip registration of the
-keyboard-backlight and lightbar controls. The seven-line patch applies
-cleanly, and the author verified both controls on the named laptop.
-[Local probe path](/home/sasha/linux-cve/drivers/hid/hid-
-steelseries.c:588) · [Hardware test
-report](https://lore.kernel.org/linux-input/20261103-b4-a7vhg-
-dmi-v1-1-f57c90da16a9@ntu.edu.sg/)
+# Should "asus-armoury: add power limits quirk for FA608PM" go to 7.3.y?
 
-### Phase 1 — Commit message
+**Recommendation: YES.** The commit is upstream 43e909d10d5d5. It adds
+one DMI table entry so that the power-limit controls work on the ASUS
+FA608PM laptop. It is data only, touches only that one model, and
+applies cleanly here. That puts it in the same class as a device-ID or
+quirk addition, which stable accepts.
 
-| Step | Record: findings |
+## Phase 1: Commit message
+- **1.1 Subject.** Subsystem `platform/x86: asus-armoury`. Verb "add".
+  Claimed intent: add a power-limits table entry for the ASUS FA608PM.
+- **1.2 Tags.** Signed-off-by Marco Scardovi (author). Link to the v4
+  series, patch 2/7. Reviewed-by and Signed-off-by Ilpo Järvinen, who
+  maintains platform/x86. There is no Reported-by, Tested-by, Fixes: or
+  Cc: stable.
+- **1.3 Body.** The limits are taken from the laptop's ThrottleGear XML
+  (the vendor's own power configuration). The cover letter says each
+  model in the series was requested by users in asusctl issue #124.
+- **1.4 Hidden fix?** It is not a code fix. It is a hardware-enablement
+  table entry, comparable to a device-ID or DMI quirk addition.
+
+## Phase 2: The diff
+- **2.1 Scope.** One file, `drivers/platform/x86/asus-armoury.h`,
+  +31/-0. It adds one entry to the `power_limits[]` dmi_system_id table
+  and changes no code.
+- **2.2 Behaviour on an FA608PM.**
+  - **Before:** `dmi_first_match()` finds nothing and the driver logs
+    "No matching power limits found for this system".
+    - `ac_rog_tunables` stays NULL, so `asus_fw_attr_add()` still
+      creates the PPT and NV sysfs groups (`should_create` stays true).
+    - Every read or write of those groups then returns `-ENODEV` (asus-
+      armoury.h:228, 242, 261, 278).
+  - **After:** AC and DC limits are populated, so the PPT and NV
+    tunables work, with input checked against the vendor's min/max.
+- **2.3 Category.** DMI quirk or hardware-table entry.
+- **2.4 Quality.** It follows the same pattern as the roughly 80
+  existing entries and uses only fields that already exist in `struct
+  power_limits` / `struct power_data`.
+  - No `_def` values are given, so the default shown to userspace is the
+    max, as in other entries.
+  - Nothing is sent to firmware at init. `armoury_set_devstate()` is
+    reached only from sysfs store handlers (line 310 and others).
+
+## Phase 3: Git history
+- **3.1 Origin.** The driver was added in v6.19 (f99eb098090e4) and is
+  in this tree. The neighbouring entries FA607P, FA608UM, FA608WI and
+  FA608WV are all present.
+- **3.2 Fixes: tag.** None, so there is nothing to follow.
+- **3.3 Series.** v4 patches 1–7 each add an independent table entry
+  (G713QR, FA608PM, FA608UH, FA608UP, GA402NV, G533QS, GU605CM). None
+  depends on another.
+- **3.4 Author.** A regular contributor adding models in batches; the
+  maintainer applied them.
+- **3.5 Dependencies.** None. `adf0e74e7cf19` ("let attribute groups
+  decide their own visibility") is upstream but not needed by a data-
+  only entry.
+
+## Phase 4: Mailing list
+- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-09-19), then v3 and v4
+  (2026-10-21). The changes were adding the nv_tgp min/max values (v3)
+  and fixing indentation (v4). The applied version is the latest.
+- **4.2 Review.** Ilpo applied the whole series (b4-ty reply
+  2026-10-21). Hans de Goede, Corentin Chary, Luke Jones, Denis Benato
+  and platform-driver-x86 were on Cc. There were no objections.
+- **4.3 User request.** The cover letter points to asusctl issue #124. I
+  did not open that issue.
+- **4.5 Stable history.** No armoury table entries appear in any 7.x
+  stable release in `~/stable-queue/releases`. The only armoury patches
+  there are bug fixes (mini-LED in 7.0.11, dGPU in 7.3.6), so there is
+  no precedent either way.
+
+## Phase 5: Code semantics
+- `power_limits[]` is read only by `init_rog_tunables()`, called from
+  `asus_fw_init()` at module init (line 1161).
+- That function feeds `get_current_tunables()`, which the PPT/NV sysfs
+  show and store handlers use. Those files are root-writable.
+- The match is a DMI substring match. I checked every existing board
+  name: none is a substring of "FA608PM", and "FA608PM" matches no other
+  model.
+
+## Phase 6: This tree
+- The tree is v7.3.6. The driver, the table and the neighbouring entries
+  are all present.
+- `git apply --check` of the upstream commit succeeds, offset 74 lines,
+  no conflicts.
+- No earlier FA608PM entry exists in this tree.
+
+## Phase 7: Subsystem
+- PERIPHERAL: a laptop platform driver that only affects ASUS laptops
+  matching this DMI board name.
+- The driver is very active, with a steady stream of per-model entries.
+
+## Phase 8: Impact and risk
+- **Who benefits:** FA608PM owners only.
+- **Problem it fixes:** on 7.3.y the CPU and NVIDIA power-tuning
+  interface (used by asusctl, for example) is visible but every read or
+  write fails with `-ENODEV`.
+- **Severity:** a functional gap on real hardware. It is not a crash or
+  data corruption.
+- **Risk:** close to zero. It is static data and only DMI-matched
+  machines are affected. Values are bounded by vendor data and are only
+  written when root asks for them.
+
+## Phase 9: Synthesis
+**For:**
+- Same class as a device-ID or quirk addition.
+- 31 lines of data with no code change.
+- Reviewed and applied by the subsystem maintainer.
+- Applies cleanly with no dependencies.
+- No effect on any other machine.
+- The model was requested by users.
+
+**Against:**
+- It enables a feature for a model rather than fixing broken behaviour.
+- There is no precedent: no table entry from this driver has gone to 7.x
+  stable.
+
+**Stable-rules checklist:**
+
+| Criterion | Result |
 |---|---|
-| 1.1 | Subsystem `HID: steelseries`. Action `Add`. The patch identifies
-the Raider A18 HX A7VHG, board `MS-182K`, as compatible with the
-existing RGB driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Jianjun Lang
-<jianjun.lang@ntu.edu.sg>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. The hardware test is described in the body. |
-| 1.3 | The author reports that the A7VHG uses the same keyboard
-controller (`1038:1122`), lightbar/logo controller (`1038:1161`),
-524-byte report, and four lighting-zone IDs as the supported A9WJG. On
-BIOS `E182KAMS.10D`, both controllers bound on interface 0. Writes to
-`multi_intensity` and `brightness` changed the keyboard, lightbar, and
-logo as expected. The message specifies no affected kernel version. |
-| 1.4 | The subject describes the change directly. Its user-visible
-purpose is to expose two existing LED class devices on compatible
-hardware. |
+| Obviously correct | PASS |
+| Fixes a real user-visible problem | PASS (interface fails with
+`-ENODEV` on this hardware) |
+| Important issue | FAIL in the strict sense; covered by the
+quirk/device-ID exception |
+| Small | PASS (+31) |
+| No new API | PASS (no new code or attributes) |
+| Applies to this tree | PASS |
 
-### Phase 2 — Diff and behavior
+**Exception category:** hardware quirk / DMI table entry for an existing
+driver.
 
-| Step | Record: findings |
-|---|---|
-| 2.1 | One file, `drivers/hid/hid-steelseries.c`, **+7/−0**. The sole
-hunk adds one initializer to `steelseries_msi_rgb_dmi_table`. It
-modifies no function. |
-| 2.2 | Before the patch, the table contains only A9WJG/MS-182L. On
-A7VHG, `steelseries_probe()` clears `STEELSERIES_MSI_RGB`, continues
-generic HID setup, and skips LED registration. With the new entry, a
-matching controller on interface 0 keeps the flag and reaches RGB
-registration after successful HID setup. |
-| 2.3 | The mechanism is a missing hardware identifier. The new entry
-requires the MSI vendor, A7VHG product, and MS-182K board strings
-together. |
-| 2.4 | Regression risk is low. `DMI_MATCH` uses substring matching, so
-the scope is bounded by the conjunction of three DMI fields, the
-existing USB IDs, and the interface-0 check. The tested report encoder
-and USB transfer code are reused verbatim. |
-
-### Phase 3 — Git history
-
-| Step | Record: findings |
-|---|---|
-| 3.1 | `git blame` attributes the original single-model table to
-`2346d6997b70`, David Glushkov’s A9WJG RGB support. Ancestry checks
-place its first mainline release at v7.3, present by v7.3-rc1. The A7VHG
-omission dates to that table’s introduction. |
-| 3.2 | There is no `Fixes:` target. Independently inspecting
-`2346d6997b70` confirmed the original author deliberately gated support
-by model because the keyboard controller ID is shared across laptops
-with different key layouts. That commit is an ancestor of local `HEAD`.
-|
-| 3.3 | The two subsequent local file commits concern an Arctis device
-label (`44300576b5bc`) and the headset-driver split (`3d569aafe310`).
-The local driver file and the candidate’s parent have the identical Git
-blob `7292da0313e1`. |
-| 3.4 | The scoped author search found this candidate as Jianjun Lang’s
-only `drivers/hid` commit through the candidate revision. The submission
-establishes the author as the A7VHG hardware tester. `MAINTAINERS`
-identifies signatory Jiri Kosina as a HID maintainer. |
-| 3.5 | The existing A9WJG implementation supplies the table, USB IDs,
-interface check, registration, and report encoder. All are present
-locally. The candidate needs no companion patch. |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: findings |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. `-a` found
-one revision, v1, submitted November 3. The retrieved thread contains
-the patch and Kosina’s November 19 acceptance, with no objection, change
-request, or stable nomination. [Original
-submission](https://lore.kernel.org/linux-input/20261103-b4-a7vhg-
-dmi-v1-1-f57c90da16a9@ntu.edu.sg/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-input/81n25q38-45oq-3q6q-prq3-244qo78n15o9@xreary.bet/) |
-| 4.2 | `b4 dig -w` identified both HID maintainers, Jiri Kosina and
-Benjamin Tissoires, original RGB-support author David Glushkov, and the
-`linux-input` and `linux-kernel` lists. Kosina replied. |
-| 4.3 | The submission contains a first-hand test on one named machine.
-The model and board searches found no separate bug report or
-independently tested second machine. |
-| 4.4 | The archive identifies a standalone `[PATCH]`. The submission
-describes its dependency on the existing A9WJG implementation. |
-| 4.5 | Stable-list searches for `A7VHG` and `MS-182K` returned no
-matches. A control query returned messages from the same archive. I
-found no stable-specific technical objection or nomination. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: findings |
-|---|---|
-| 5.1 | The only changed symbol is the static DMI table. |
-| 5.2 | Its only driver reference is in `steelseries_probe()`, the
-registered HID probe callback. HID core invokes that callback during
-device binding. |
-| 5.3 | Probe calls `dmi_check_system()` and
-`steelseries_msi_rgb_is_interface0()`. With the quirk active,
-`steelseries_msi_rgb_register()` selects `steelseries::kbd_backlight` or
-`steelseries::lightbar` by controller and calls
-`devm_led_classdev_multicolor_register()`. |
-| 5.4 | The missing controls are observable from userspace after probe.
-Once registered, the two sysfs store handlers call
-`led_set_brightness()`. The LED core can dispatch the driver’s blocking
-callback, which encodes the color values and sends the 524-byte USB
-feature report. |
-| 5.5 | The adjacent A9WJG entry uses the same three-field DMI pattern.
-Both models use the same existing controller IDs and report
-implementation. |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: findings |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`** at `1a0388846138`. Its
-checked-in table ends immediately after A9WJG/MS-182L. [Local DMI
-table](/home/sasha/linux-cve/drivers/hid/hid-steelseries.c:351) |
-| 6.2 | `git apply --check --index` succeeded against this checkout. The
-preimage is byte-identical. No backport adjustment is needed. |
-| 6.3 | Local HID source and path-limited history searches found neither
-an A7VHG/MS-182K entry nor an alternative fix for this omission. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: findings |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. It affects model identification
-in the SteelSeries USB HID lighting driver. [Driver ID
-table](/home/sasha/linux-cve/drivers/hid/hid-steelseries.c:655) |
-| 7.2 | HID is actively maintained. The 20 most recent local
-`drivers/hid` commits include device support and fixes across several
-drivers. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: findings |
-|---|---|
-| 8.1 | The affected population is A7VHG owners using the SteelSeries
-USB HID driver with reachable multicolor LED class support and DMI
-matching. |
-| 8.2 | The omission occurs deterministically at normal device probe on
-that configuration. No user action or race is required. Subsequent
-userspace control requires write access to the LED attributes, whose
-default mode is `0644`. |
-| 8.3 | **LOW system severity.** The concrete failure is loss of both
-driver-provided RGB controls. Generic HID setup continues. The patch and
-report identify no crash, corruption, or security consequence. |
-| 8.4 | The benefit is concrete for affected owners: working keyboard,
-lightbar, and logo control. Regression risk is low because the candidate
-adds only a tested identification entry behind the existing device and
-interface checks. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: findings |
-|---|---|
-| 9.1 | **For backporting:** demonstrated hardware benefit, author
-testing on the exact model, existing local implementation, narrow
-matching, and a clean apply. **Against:** limited affected population
-and low failure severity. **Unverified:** behavior on other BIOS
-revisions and independent hardware testing. Neither is needed to
-establish the benefit on the reported configuration. |
-| 9.2 | The requested criteria are scored below against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). |
-| 9.3 | The existing-driver hardware-ID exception applies. This is a DMI
-identification entry for controllers the driver already supports. |
-| 9.4 | Backport the patch unchanged to v7.3.6. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | One model entry and
-successful on-device tests of both controllers. |
-| 2. Real user-visible problem | PASS | Probe skips both LED class
-devices without the match. |
-| 3. Serious failure | FAIL | Loss of lighting control has low system
-severity. The hardware-ID exception independently qualifies it. |
-| 4. Small and contained | PASS | Seven added lines in one static table.
-|
-| 5. No new feature or API | PASS | Reuses the local multicolor LED
-interface and report implementation. |
-| 6. Applies to this tree | PASS | Identical driver preimage and
-successful indexed apply check. |
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the exact non-merge subject in `origin/master` and read
-the full Git message. Confirmed commit identity, both trailers, hardware
-identifiers, BIOS, and the author’s reported test. |
-| 2 | Inspected the full diff and `--numstat`, the local probe and
-registration bodies, and the DMI matching implementation. Confirmed one
-table hunk, three conjunctive substring checks, and generic HID
-fallback. [DMI matcher](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847) |
-| 3 | Ran line-limited blame, inspected the introducing commit, checked
-release and `HEAD` ancestry, searched file and author history, compared
-blob IDs, and consulted `MAINTAINERS`. These established provenance, the
-local prerequisite, and maintainer roles. [HID maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:11598) |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
-read both messages. Direct HTML access failed. The mbox and public-inbox
-searches succeeded, including a positive control for the stable archive.
-|
-| 5 | Traced the table reference, HID callback, registration, both sysfs
-stores, LED work dispatch, and USB transfer. Compared the existing A9WJG
-match. [HID callback](/home/sasha/linux-cve/drivers/hid/hid-core.c:2838)
-· [RGB registration](/home/sasha/linux-cve/drivers/hid/hid-
-steelseries.c:540) · [USB transfer](/home/sasha/linux-
-cve/drivers/hid/hid-steelseries.c:481) |
-| 6 | Checked `git describe HEAD`, the Makefile version, driver source,
-path-limited history, and model-string searches. The indexed apply check
-exited successfully. |
-| 7 | Read the HID maintainer entry and the latest 20 local HID commits
-to establish scope and activity. |
-| 8 | Checked Kconfig, driver build guards, USB IDs, interface
-selection, LED attribute modes, and the author’s hardware report.
-Severity and risk are assessments of those verified effects. |
-| 9 | Compared the evidence with the checked-in stable rules and
-verified upstream ancestry. I did not independently build the patch or
-repeat the physical hardware test. |
+## Verification
+- [Phase 1] Read the commit message and tags of 43e909d10d5d5 with `git
+  show`. The body matches the candidate.
+- [Phase 2] The diff only adds one dmi_system_id entry and uses existing
+  `power_limits` fields (struct at asus-armoury.h:310 and 338).
+- [Phase 2] Without a match, `init_rog_tunables()` returns 0 and
+  `asus_fw_attr_add()` still creates the PPT groups. The show and store
+  handlers return `-ENODEV` when tunables are NULL.
+- [Phase 2] `asus_wmi_set_devstate` is called only from
+  `armoury_set_devstate()`, which is reached only from sysfs store
+  handlers, so nothing is written to firmware at init.
+- [Phase 3] `git log --diff-filter=A` shows the driver was added in
+  v6.19 (f99eb098090e4).
+- [Phase 3] `git log origin/master`: the series is commits 1d1efe6391263
+  through 61be8edd585af, each an independent table entry.
+- [Phase 4] `b4 dig -a`: v1, v3 and v4 found. The v4 thread mbox shows
+  the cover letter (changes per version, asusctl #124) and Ilpo's
+  applied message for all 7 patches, with no objections.
+- [Phase 4] `~/stable-queue/releases`: no armoury table entries in any
+  7.x stable release.
+- [Phase 5] Caller chain is `asus_fw_init()` → `init_rog_tunables()` →
+  `dmi_first_match(power_limits)`.
+- [Phase 5] Checked all board names in the table: no DMI substring
+  collision with FA608PM.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
+  offset -74.
+- UNVERIFIED: the contents of asusctl issue #124, and whether the vendor
+  limits are accurate. Neither affects the decision.
 
 **YES**
 
- drivers/hid/hid-steelseries.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/platform/x86/asus-armoury.h | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/drivers/hid/hid-steelseries.c b/drivers/hid/hid-steelseries.c
-index 7292da0313e11..116d5a01e6194 100644
---- a/drivers/hid/hid-steelseries.c
-+++ b/drivers/hid/hid-steelseries.c
-@@ -356,6 +356,13 @@ static const struct dmi_system_id steelseries_msi_rgb_dmi_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "MS-182L"),
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 8b4ff0a931386..08081e25ef308 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -713,6 +713,37 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
  		},
  	},
 +	{
 +		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Raider A18 HX A7VHG"),
-+			DMI_MATCH(DMI_BOARD_NAME, "MS-182K"),
++			DMI_MATCH(DMI_BOARD_NAME, "FA608PM"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.nv_dynamic_boost_max = 15,
++				.nv_dynamic_boost_min = 10,
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.nv_tgp_max = 100,
++				.nv_tgp_min = 55,
++				.ppt_pl1_spl_max = 100,
++				.ppt_pl1_spl_min = 45,
++				.ppt_pl2_sppt_max = 115,
++				.ppt_pl2_sppt_min = 60,
++				.ppt_pl3_fppt_max = 135,
++				.ppt_pl3_fppt_min = 80,
++			},
++			.dc_data = &(struct power_limits) {
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.ppt_pl1_spl_max = 68,
++				.ppt_pl1_spl_min = 35,
++				.ppt_pl2_sppt_max = 71,
++				.ppt_pl2_sppt_min = 36,
++				.ppt_pl3_fppt_max = 74,
++				.ppt_pl3_fppt_min = 70,
++			},
 +		},
 +	},
- 	{ }
- };
- 
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "FA608UM"),
 -- 
 2.53.0
 
