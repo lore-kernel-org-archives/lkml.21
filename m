@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874264;
-	b=rYaHOGjoXNlI25cRxeL0cTMbZRtRTfXE0wLwXmDQLN8erz9zo+XvEqZkTfM2GuA1mvmt
-	 /ZIaRb//DmWBq/WwNismypSKG61ce3kQANEPV6LgWRNSQTeR1Xj0ZZAYoHOWcgw1GW3dh
-	 JC4jpHHIGvfzZzytw2125X00AqHi1leXW0L78HFIrzc+WxwmqS4Bv07tNVZT0WsWqsksT
-	 FE6qQx2UBSOfSjYuTp56rBvOzD1wbyMYsbJjLlAmhq1hbyoAnVcv6DuCBrC8H+6x8LoTl
-	 3Qe/XqorCQrbWsz48TS2QF0aIy+c8TNheeRnlYLtwNWjoqIzhP+/6BvuQN2OgVfY1FQ==
+	t=1797874259;
+	b=CAo4x4jnW+dkxVFKj3Mel404C7vIYHNVAmRf0Pi5KDCTEdNMQ2kjLjVzpls0fkv55SBB
+	 JHrRSHPfqdinlYHP0htdJ5wQQ8qUut/tT6Z1LOmUwnp7x2fqvYwRWBufKLo4iLaJDTEGG
+	 Snlhra7QvA2ugxhVZ8yeC9/leIN91qFeW+MZQgQyBQgWz0RRewSYLDeu7I1JdY5etvhka
+	 LCW+nOIyWcV5XwItBTJfYbwHJORe8QJxZe2okS9GLlWLAH3JXyYzrYcCjkszkJWuq8wtv
+	 mkc/Oe2OFbEkwjC8XnTz4oS9SWxqBfQE49/PAWOsdQP8/ekfo08XdIo9lGEvfIYty2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8uqZEh2v98pxqgR24sbd4JCtzA0jYdp7kJPWIFr6F8w=;
-	b=3n6aoNdQd5dC/+P++7MPdQfn+RAQJUzGAwIi1eHG0lbMHFw8ewtWhBRDZ5sdChRgVz3f
-	 UtSyMv1m3E4nF7M4VCQmlzviHIJ3YQkl9cL56tQi9q87X3glrHgyZcIKBSbNEdzU/xIPj
-	 sxoO94g8imRsGtxSS+r4AG2JDntsfUzleYaz1g8VY+IVB6wA5zo2bYlYljgjzP+3snMYV
-	 WDyl4llZR4BUioPRRGO4+w7+NKXncdnYcciZcfjjUtUQlakig5BErTsYox9LxAGPP9Apt
-	 INezw4Qq9c76AEtLZuu5/kXP1YZlMwe+kXFA9j/JGR3Lj+6VAMokT8yEfZByoqN2UYA==
+	bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
+	b=JxRAqmuRBYj/OBs0cLCUP5A6pV1u3JWDao1upcSHwbYEcsgQBVO1JGiMNM+y7GEKCk6j
+	 wzO7nOih/+DELPSvzDkgVvp6LQFsz4PHzkqCeNMOkXz9jq4IJfrnHaaFrWaBqAuSdvPtP
+	 kdKa/BQWAlCVrPbIF2c6w8LhKY0rfBrZRJbvtkPwQvjTKAWNO2Pi3laCSbwlgOMJkmX7+
+	 sAaNGVQ9z/RqhMUYc36Hl5HTkXPdWopUn8UfbHT/ZmGUt5EL2HbfNRqXO09laJV0VoHey
+	 STm2YJu6/BaRJuWXlcZz4iZ83qc0KT/gRf9E+1p2ENB4vKHP3GgZEQAR+q9/VPpHDSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/iRGC1G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1323760FF26F;
-	Mon, 21 Dec 2026 17:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620396098AFE;
+	Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/iRGC1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067CB1F000D9;
-	Mon, 21 Dec 2026 17:31:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1121F000DD;
+	Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874263;
-	bh=8uqZEh2v98pxqgR24sbd4JCtzA0jYdp7kJPWIFr6F8w=;
+	s=k20260515; t=1797874258;
+	bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/iRGC1Gg7mnnpueyzaycfPXCM8A3mLnMtNr9QSQSynTf89GCxoEf/GeZBn+cYld6
-	 8XLlE7Ido8Lwi1vxyT+ASfzCYBWz8n4zRh9Y6ikZeQGnaU+V1OtzNA6bHPx3cFfB9g
-	 6yjuXhDRggMtZnfa+m6sf7cSp0+Sc0fp7m8dLzN+8GMeRNeN+cfQiQnpdncmhzt85b
-	 mAIoC9jEEKRhNUzi44LS0k40udYtQSEaNwuxeLuqmm15Zl7hUnr7Rs2mhFpHO4Elq6
-	 VR9Ypaq15V2/UOAkAzWdEhT9xUhLuIiGQ+ajWieA4AAoyy1R32s95Vvo9Y4rUTbWZN
-	 VMU8WO8+kLGlA==
+	b=ZJpoQWmt7K+DEL1aQ2G3JnCVKRS7zmqYefSFFwkBO1q1OmC6XUWeJ+6SddJcjxw78
+	 48YCqVarRZt2/nGUbNJ4w8NMdK+206tnpmrIw9EYKdZ3DIyWRljkoqDxO+IA18CuzT
+	 UZEWgTHqbARJcpMrSlS3BLNzW4/MA4oPsOnuCJdxzglk4Pw8qM+rmiJBeSSc423dYy
+	 cr4YHCDh7uY+VC3XpJTqJK7TH3D2EQERWl1uTEuIoDjdlXgB7EHuv3kT4ftWWSs6y/
+	 +1zaaX6VRu+Tw9diQ4ifp9/Qu9DFw6O483JgdP5nTB6SryS5AnHr9tHEYDWGRNlXzt
+	 kYJwZrhZV34lA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>,
+	Michael Chen <michael.chen@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sathya.prakash@broadcom.com,
-	kashyap.desai@broadcom.com,
-	sumit.saxena@broadcom.com,
-	sreekanth.reddy@broadcom.com,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	mpi3mr-linuxdrv.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: mpi3mr: Fix SAS PHY cleanup in host addition error paths
-Date: Mon, 21 Dec 2026 11:58:04 -0500
-Message-ID: <20261221171316.1184659-569-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Unmap KIQ during driver unload on GFX 12.1
+Date: Mon, 21 Dec 2026 11:58:02 -0500
+Message-ID: <20261221171316.1184659-567-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,441 +75,397 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ranjan Kumar <ranjan.kumar@broadcom.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit c90693e02d10e9318f2f7cc480e9b05430628738 ]
+[ Upstream commit 61c1787f2291666c1addc4e3991e25d29699eaea ]
 
-When adding a SAS host, the driver allocates a PHY array and subsequently
-creates individual SAS PHYs. If a later step fails, the error path exits
-without cleaning up previously allocated resources, resulting in leaks of
-both the PHY array and any registered SAS PHYs.
+Unmap the KIQ pipe during driver unload so stale pointers do
+not carry over to the next driver load.
 
-Additionally, the return value of mpi3mr_add_host_phy() was being ignored.
-If it failed, mr_sas_phy->phy would be left as NULL, which could later lead
-to a NULL pointer dereference in mpi3mr_sas_port_add() when the attached
-device triggers a device addition event.
-
-Add a dedicated cleanup path that deletes any successfully created SAS PHYs
-and frees the PHY array before returning from initialization failure
-paths. Also, check the return value of mpi3mr_add_host_phy() and jump to
-the cleanup path on failure.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=9
-Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
-Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
-Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
-Link: https://patch.msgid.link/20260916082705.44712-10-ranjan.kumar@broadcom.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Michael Chen <michael.chen@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c90693e02d10` to the checked-out **v7.3.6** tree. A failed PHY
-registration can leave the driver with a matching SAS address and a NULL
-PHY pointer. Device discovery can then pass that pointer to
-`sas_port_add_phy()`, which dereferences it. The patch applies cleanly,
-the patched transport object compiles, and the cleanup passed isolated
-tests at 19 failure positions. [Local host-add code](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1203) · [SAS transport
-dereference](/home/sasha/linux-
-cve/drivers/scsi/scsi_transport_sas.c:1131)
+The GFX 12.1 MES teardown in this 7.3.6 tree leaves the KIQ hardware
+queue mapped across unbind. The patch dequeues that queue on a real
+unload so the next bind does not inherit stale ring pointers. It is a
+small, self-contained fix and should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `scsi: mpi3mr`. Action `Fix`. The stated intent is to
-unwind partially initialized SAS host PHYs. |
-| 1.2 | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`. `Co-developed-
-by` Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`. `Signed-off-
-by` Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`, Ranjan Kumar
-`<ranjan.kumar@broadcom.com>`, and Martin K. Petersen (Oracle)
-`<mkp@kernel.org>`. The remaining trailers are the [Closes report](https
-://sashiko.dev/#/patchset/20260626114109.43685-1-
-ranjan.kumar@broadcom.com?part=9) and [Link submission](https://patch.ms
-gid.link/20260916082705.44712-10-ranjan.kumar@broadcom.com). No `Fixes`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` appears. |
-| 1.3 | The author describes two failures. Initialization errors retain
-the array and previously registered PHYs. Ignoring an individual
-registration failure also allows discovery to consume an incomplete
-entry. The message supplies no affected version, crash trace, or
-observed incident count. |
-| 1.4 | This is an explicit bug fix. The cleanup also restores retry
-behavior because both host-add callers use `num_phys == 0` to decide
-whether initialization is needed. |
+**Step 1.1.** Subject is `drm/amdgpu:` / action "Unmap" / one-line
+intent: unmap the KIQ pipe on GFX 12.1 driver unload.
+Record: [drm/amdgpu] [Unmap] [clear the GFX 12.1 KIQ hardware queue
+during unload so the next load does not see stale pointers]
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags present:
+- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
+- Reviewed-by: Michael Chen <michael.chen@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review and is not a negative signal. No
+  Sasha Levin sign-off on the patch itself.
+Record: Author plus AMD reviewer plus maintainer sign-off. No syzbot, no
+user bug report, no stable tag.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/scsi/mpi3mr/mpi3mr_transport.c`. One
-function, `mpi3mr_sas_host_add()`. The Git diff has five hunks, with 23
-insertions and 10 deletions. |
-| 2.2 | **Hunk 1** clears the temporary page pointer after its first
-free, so PHY-array allocation failure can safely use the common exit.
-**Hunk 2** unwinds the array if allocating or reading the full I/O-unit
-page fails. **Hunk 3** also unwinds on a PHY-page read error or
-unsuccessful firmware status. **Hunk 4** covers HBA-port allocation
-failure, checks the previously ignored PHY-add result, and unwinds on
-either device-page failure. **Hunk 5** sends success past the rollback
-and gives failure one path to delete registered PHYs, free the array,
-clear its pointer, and zero the count. |
-| 2.3 | The bug combines incomplete initialization rollback with an
-unchecked return value. `mpi3mr_add_host_phy()` can populate the remote
-identity before `sas_phy_add()` fails. It stores `mr_sas_phy->phy` only
-after registration succeeds. [PHY registration
-helper](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:881) |
-| 2.4 | The cleanup respects ownership. The array is zero-initialized,
-so skipped or failed entries have no PHY to delete. The helper frees its
-own unregistered PHY on error. The new loop uses `sas_phy_delete()` only
-for successfully registered PHYs, before this discovery path attaches
-them to a port. [SAS PHY ownership functions](/home/sasha/linux-
-cve/drivers/scsi/scsi_transport_sas.c:776) |
+**Step 1.3.** Body: on unload the KIQ pipe stays mapped, so its ring
+read/write pointers survive into the next driver load.
+Record: [KIQ HQD left live across unbind] [next load inherits stale
+rptr/wptr] [no version range named] [root cause is missing KIQ dequeue
+in `mes_v12_1_kiq_hw_fini`]
 
-### Phase 3 — Git history
+**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
+new comment says "dequeue KIQ HQD on unbind to clear stale rptr/wptr on
+rebind".
+Record: Not a hidden fix. The bug and the path are stated directly.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the introducing diff identify `42fc9fee116f`, “scsi:
-mpi3mr: Add helper functions to manage device's port.” It introduced
-both the unchecked call and the incomplete exit. Ancestry places it
-after v6.0 and in v6.1-rc1, v6.1, and local `HEAD`. Its first mainline
-release was v6.1. |
-| 3.2 | There is no `Fixes` trailer to follow. I verified the blame-
-derived origin directly with `git show` and ancestry checks. |
-| 3.3 | The preceding series commit, `29e3f0856e85`, changes port
-allocation and registration in `mpi3mr_sas_port_add()`. It does not
-change host addition. Recent local fixes cover port allocation, target
-references, and link-update bounds. |
-| 3.4 | Ranjan Kumar is a recurring contributor. The ten path-limited
-author entries include `31693fbbfa21` on invalid I/O completion and
-`c273c14b0294` on SAS link rate. The driver’s `MAINTAINERS` entry lists
-other maintainers. SCSI maintainer Martin K. Petersen signed and
-committed this change. [Driver maintainers](/home/sasha/linux-
-cve/MAINTAINERS:5515) · [SCSI maintainers](/home/sasha/linux-
-cve/MAINTAINERS:24586) |
-| 3.5 | No prerequisite backport was identified. The complete local
-host-add function matches the candidate parent’s function byte for byte,
-and the required SAS transport helpers exist locally. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and reporter
+**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. About
++32 lines. New static helper `mes_v12_1_kiq_dequeue()`, called from
+`mes_v12_1_kiq_hw_fini()`. Single-file surgical change.
+Record: [mes_v12_1.c, ~+32/−0] [`mes_v12_1_kiq_dequeue` added,
+`mes_v12_1_kiq_hw_fini` modified] [single-file surgical fix]
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the upstream diff to v5 patch 09/10. The
-archive contains v1 through v5. In v1, Sashiko flagged the ignored
-helper return. V2 added the check. V2 through v5 have the same patch ID.
-V5 was the latest matching submission found. I found no patch-specific
-NAK or stable nomination in the retrieved discussion. [Review
-reply](https://lore.kernel.org/linux-
-scsi/20260626121614.319A51F000E9@smtp.kernel.org/) · [V5 submission](htt
-ps://patch.msgid.link/20260916082705.44712-10-ranjan.kumar@broadcom.com)
-|
-| 4.2 | `b4 dig -w` lists `linux-scsi`, Martin Petersen, driver
-maintainer Sathya Prakash, Chandrakanth Patil, Ranjan Kumar, two Google
-recipients, and Sashiko. Petersen’s sign-off is verified. The commit
-contains no formal review or testing trailer. |
-| 4.3 | Sashiko rated the unchecked return **High** and explained how a
-matching address survives failed registration. This was an automated
-code review. No hardware crash trace or affected-user count was
-verified. [Reporter’s analysis](https://sashiko.dev/#/patchset/202606261
-14109.43685-1-ranjan.kumar@broadcom.com?part=9) |
-| 4.4 | The v5 cover letter records the PHY return check as a change
-since v1. Patch 08 concerns port registration, and patch 10 updates the
-driver version. Neither is needed to apply or compile patch 09 here.
-[Series cover letter](https://lore.kernel.org/linux-
-scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/) |
-| 4.5 | Stable-list archive searches for the subject and
-`mpi3mr_add_host_phy` returned no matching discussion. No stable-
-specific objection or endorsement was verified. |
+**Step 2.2.** Before, `mes_v12_1_kiq_hw_fini()` dequeues only the
+scheduler pipe (`AMDGPU_MES_SCHED_PIPE`, pipe 0) when that ring is
+ready, then disables MES. The KIQ pipe (pipe 1) is never touched. After,
+on a path that is neither GPU reset nor suspend, the fini function
+selects the KIQ pipe through GRBM, requests dequeue if `CP_HQD_ACTIVE`
+is set, waits up to `adev->usec_timeout`, then zeroes doorbell, wptr,
+and rptr and restores GRBM. Suspend and reset skip that step. The
+scheduler-pipe teardown above it is unchanged.
+Record: [fini cleared only the scheduler HQD → fini also clears the KIQ
+HQD on unbind]
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Hardware-queue teardown bug. `mes_v12_1_queue_init()` maps
+the KIQ by `mes_v12_1_queue_init_register()`, which programs the packet-
+queue base and then sets `CP_HQD_ACTIVE`. That register writer does not
+write `CP_HQD_PQ_RPTR`, `CP_HQD_PQ_WPTR_LO`, or `CP_HQD_PQ_WPTR_HI`.
+`mes_v12_1_mqd_init()` stores zeroes in the MQD struct, but those fields
+are not copied into the live HQD registers. Without a dequeue, the queue
+can stay active and the live pointers stay at the old ring. `sw_fini`
+later frees that ring.
+Record: [missing teardown / stale hardware pointers] [KIQ HQD stays
+active with old rptr/wptr across unbind; next bind reprograms the base
+and sets ACTIVE without clearing those pointers]
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified function is `mpi3mr_sas_host_add()`. |
-| 5.2 | It has two direct callers. `mpi3mr_fwevt_bh()` calls it during
-SAS device-added event handling.
-`mpi3mr_report_tgtdev_to_sas_transport()` calls it while exposing a
-SAS/SATA target. Both choose host addition when the PHY count is zero.
-[Firmware event caller](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:2181) · [Target-reporting
-caller](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:2373) |
-| 5.3 | Host addition reads firmware configuration pages, looks up or
-allocates HBA ports, and calls `mpi3mr_add_host_phy()`. The latter
-allocates, identifies, and registers each transport PHY. HBA-port
-entries have a separate adapter-owned list and teardown, so rolling back
-the PHY array preserves that ownership. [HBA-port
-allocation](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1021) · [Adapter
-teardown](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5804) |
-| 5.4 | The verified path runs from the firmware event worker through
-target reporting to `mpi3mr_sas_port_add()`. That function selects a PHY
-by remote SAS address and HBA port, then passes its stored pointer to
-`sas_port_add_phy()`. The transport reads `phy->port_siblings`. A failed
-registration can therefore cause a kernel NULL dereference during
-ordinary device discovery. Direct unprivileged syscall reachability was
-not established. [Port matching](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1391) · [Pointer passed to
-transport](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1458) |
-| 5.5 | The sibling expander-add path already checks
-`mpi3mr_add_expander_phy()` and aborts on failure. It provides a local
-precedent for treating an individual PHY-add failure as initialization
-failure. [Expander path](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:2175) |
+**Step 2.4.** The helper is the same sequence already used by
+`mes_v12_1_kiq_dequeue_sched()` in this file, aimed at
+`AMDGPU_MES_KIQ_PIPE` instead of the scheduler pipe. It takes
+`adev->srbm_mutex`, which that function already uses. It does not run
+when `amdgpu_in_reset()` or `adev->in_suspend` is set, so suspend and
+reset keep today's behavior. If dequeue does not finish, the wait is
+bounded by `AMDGPU_MAX_USEC_TIMEOUT` (100 ms, or 1 s in SR-IOV) and the
+function still clears the pointers. No new API, no change to the normal
+submit path.
+Record: [obvious and contained] [regression risk is low: extra MMIO on
+unbind only, same lock and timeout as the existing scheduler dequeue]
 
-### Phase 6 — Applicability to this checkout
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
-unchecked registration and incomplete cleanup are present. The old code
-leaves `num_phys` nonzero after several failure exits, so subsequent
-discovery chooses refresh even though initialization failed. [Local
-failure paths](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1230) |
-| 6.2 | `git apply --check --verbose` passed. I applied the exact diff
-to a temporary copy of the local file and compiled `mpi3mr_transport.o`
-against this checkout’s prepared headers. No adjustment was required. |
-| 6.3 | `dba9e2181ca5` checks the **port** allocation result,
-`419d129f970a` balances a target reference, and `8547adf82802` bounds-
-checks the PHY index on link updates. All three address distinct
-conditions. None checks host PHY registration or rolls back host
-initialization. |
+**Step 3.1.** `git blame` on `mes_v12_1_kiq_hw_fini()` is entirely
+`e220edf2d6fd6d` ("drm/amdgpu/mes_v12_1: initial support for mes_v12_1",
+Jack Xiao, committed 2025-12-08). `git merge-base --is-ancestor
+e220edf2d6fd6d HEAD` succeeds, so that introduction is in this tree. The
+KIQ-fini gap has been there since GFX 12.1 MES support landed.
+Record: [buggy fini introduced by e220edf2d6fd6d, Dec 2025] [present in
+this tree from the first mes_v12_1 support]
 
-### Phase 7 — Subsystem context
+**Step 3.2.** No Fixes: tag. Not applicable. The introducing commit is
+the initial driver, not a later regression.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT, driver-specific.** The code serves Broadcom MPI3
-storage controllers. `CONFIG_SCSI_MPI3MR` depends on PCI and SCSI and
-selects SAS transport attributes. The checked-out `.config` disables the
-driver. The source-tree fix applies to configurations that enable it.
-[Driver Kconfig](/home/sasha/linux-cve/drivers/scsi/mpi3mr/Kconfig:3) |
-| 7.2 | The last 20 local driver history entries show active
-maintenance, including firmware-event lifetime, PCI recovery, target-
-reference, and PHY bounds fixes. Blame establishes that this particular
-defect predates that recent work. |
+**Step 3.3.** Recent history of `mes_v12_1.c` is other GFX 12.1 MES work
+(self-test removal, doorbell offset, legacy-queue pipe selection). None
+of it adds a KIQ dequeue. `git log --grep='stale rptr' --
+drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` is empty. An older tree commit,
+`9eb28ac1a25a2` ("drm/amdgpu: Add MES KIQ dequeue in MES hw fini",
+2023), did the same class of fix for MES 11 under SR-IOV. The "14/15"
+numbering on the mailing list is a batch of unrelated GFX 12.1 patches
+(hub cleanup, firmware, clockgating, harvest), not a dependent series.
+Record: [standalone] [no prerequisite in this file] [same idea already
+used for MES 11]
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Mukul Joshi already has GFX 12.1 MES commits in this tree
+(`aa0f09f93dfb3`, `3235a5b72317b`) and Reviewed-by on the original
+mes_v12_1 import. Alex Deucher is the maintainer who sent the patch.
+Record: [AMD MES/KFD developer, maintainer-submitted] [related GFX 12.1
+work already in tree; this fix is not]
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run `mpi3mr` with SAS transport enabled and
-encounter SAS host discovery. |
-| 8.2 | The trigger is a failed allocation, firmware query, firmware
-status, or PHY registration during host initialization. The NULL-
-dereference path additionally requires discovery to match the incomplete
-entry. Trigger frequency and direct unprivileged control are unverified.
-|
-| 8.3 | **CRITICAL potential failure** under the requested scale: a
-kernel oops during storage discovery. The lesser failure is retained
-resources and an incomplete host treated as initialized. Normal adapter
-removal has cleanup for both SAS children and the array, so the evidence
-supports retention after failed initialization without requiring a
-permanent leak across unload. [Host teardown](/home/sasha/linux-
-cve/drivers/scsi/scsi_transport_sas.c:344) · [Array
-teardown](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5813) |
-| 8.4 | **High benefit for affected systems, low backport risk.** The
-patch prevents discovery from using a failed PHY and permits a later
-initialization attempt. The change is confined to host setup. An
-isolated test of the exact patched function verified rollback and
-successful retry at all 19 tested failure positions, as well as normal
-success and both optional enclosure-query failures. |
+**Step 3.5.** The new function uses only symbols that already exist
+here: `soc_v1_0_grbm_select`, `RREG32_SOC15`/`WREG32_SOC15`,
+`regCP_HQD_ACTIVE`, `regCP_HQD_DEQUEUE_REQUEST`,
+`regCP_HQD_PQ_DOORBELL_CONTROL`, `regCP_HQD_PQ_WPTR_LO`/`HI`,
+`regCP_HQD_PQ_RPTR` (`gc_12_1_0_offset.h`), `AMDGPU_MES_KIQ_PIPE`,
+`amdgpu_in_reset()`, `adev->in_suspend`, `adev->usec_timeout`,
+`adev->srbm_mutex`. A later mainline patch ("retire the legacy MES
+design for GFX 12.1", Sept 2026) keeps `mes_v12_1_kiq_dequeue` and is
+not in this tree. This fix does not need it.
+Record: [no dependencies] [applies on top of the code in this checkout]
 
-### Phase 9 — Synthesis and stable rules
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** verified local defect, concrete NULL
-dereference, correct ownership pairing, restored retry behavior, clean
-application, successful compilation, and passing cleanup tests.
-**Limitations:** hardware-specific error path, with field incidence and
-physical-controller testing unverified. |
-| 9.2 | The six requested criteria are assessed below against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). |
-| 9.3 | No exception category is needed. This qualifies as an ordinary
-driver correctness and crash fix. |
-| 9.4 | The verified discovery failure and the tested, self-contained
-rollback support backporting the candidate as written to v7.3.6. |
+**Step 4.1.** The commit is not in this checkout, so `b4 dig -c <sha>`
+cannot be run, and the upstream SHA was not retrieved (GitLab API
+returned 401). The original posting is on amd-gfx, 21 Aug 2026, as
+`[PATCH 14/15]`, sent by Alex Deucher from Mukul Joshi:
+https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg149461.html. The diff matches the
+candidate. It was included in the amd-drm-next-7.4-2026-09-10 pull. No
+replies, no NAK, no v2 of this patch. Sibling subjects in the 15-patch
+batch do not touch this function.
+Record: [amd-gfx msg149461, 2026-08-21] [single revision, part of an
+unrelated batch] [no review discussion beyond the pre-applied Reviewed-
+by] [no stable nomination] [no NAKs]
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Ownership verified in both
-driver and transport. Patched object compiled. Exact function passed
-isolated cleanup and retry tests with mocked firmware and PHY
-operations. |
-| 2. Fixes a real bug affecting users | PASS | Failed registration can
-leave a discoverable entry with a NULL transport PHY. |
-| 3. Important issue | PASS | The storage discovery path can dereference
-NULL in kernel context. |
-| 4. Small and contained | PASS | One function, +23/−10, 92 source lines
-including normal diff context. |
-| 5. No new feature or API | PASS | The function signature and
-interfaces are unchanged. The change handles initialization failures. |
-| 6. Applies to the local tree | PASS | Clean dry-run and successful
-build of the patched local source. |
+**Step 4.2.** Recipients were the amd-gfx list via Alex Deucher's
+submission. Reviewed-by is Michael Chen; maintainer Signed-off-by is
+Alex Deucher. `b4 dig -w` was not run because there is no local SHA.
+Record: [maintainer sent it; AMD reviewer already on the patch]
 
-### Verification
+**Step 4.3.** No Reported-by and no bug-tracker link. Severity comes
+from the code and the author's description, not from a public report.
+Record: [no external bug report] [impact is driver unload/rebind on GFX
+12.1]
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
-and the Makefile version fields. The matching project directory had no
-`memory/` index. Read the upstream commit with `git show
---format=fuller` and checked all trailers against the supplied message.
-|
-| 2 | Inspected the five Git hunks and `--numstat`. Read the local host-
-add function, registration helper, zero-allocation macro, and SAS
-add/free/delete implementations. Counted 92 changed and context lines. |
-| 3 | Blamed lines 1215–1318, inspected `42fc9fee116f`, and tested its
-release and local ancestry with `git merge-base --is-ancestor`. Reviewed
-path-limited file and author histories, `MAINTAINERS`, the preceding
-series diff, and the subsequent merge correction. The candidate is in
-the local upstream `origin/master` history. |
-| 4 | Ran `b4 dig -c`, `-w`, `-a`, and `-m`. The broad `-a` lookup timed
-out amid duplicate-series matches. Recovered all five revisions with an
-exact-subject archive query and compared their patch IDs. Read the
-11-message v5 mailbox, cover letter, v1 review reply, and Sashiko’s
-report data. Direct lore web requests failed; b4 supplied the mail.
-Supplementary Sashiko requests were rate-limited. Both stable-list
-archive queries returned no matches. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source reads
-to trace both callers, the ordered firmware-event worker, registration,
-port matching, the transport dereference, adapter removal, and the
-expander analogue. |
-| 6 | Compared the whole local host-add function with the upstream
-parent, dry-ran the exact diff, and inspected all three similarly named
-local fixes. Compiled the patched local transport object and verified
-that it defines `mpi3mr_sas_host_add`. The sandbox and first temporary
-patch attempt encountered exhausted `/tmp` inodes; the isolated
-workspace build succeeded. |
-| 7 | Read driver Kconfig, the local `.config`, driver and SCSI
-maintainer entries, and 20 path-limited driver history entries. |
-| 8 | Ran the exact fixed function in an
-AddressSanitizer/UndefinedBehaviorSanitizer harness. It checked resource
-counts, deletion of registered PHYs, skipped host/virtual entries,
-cleared pointer and count after failure, and a subsequent successful
-retry. All 19 mandatory failure positions, normal success, and both
-optional enclosure errors passed. |
-| 9 | Compared those results with the checkout’s stable rules and
-confirmed the temporary test artifacts were removed. **Unverified:**
-physical-controller behavior, field crash frequency, and direct
-unprivileged reachability. The verdict relies on the local code path,
-build, and isolated tests. |
+**Step 4.4.** The 14/15 index is a batch, not a functional series. A
+later refactor assumes `mes_v12_1_kiq_dequeue` already exists and is not
+required to apply this patch.
+Record: [standalone relative to the other 14 patches]
+
+**Step 4.5.** `https://lore.kernel.org/stable/?q=mes_v12_1_kiq_dequeue`
+returned HTTP 404. No stable-list discussion was found.
+Record: [no stable-list thread retrieved]
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Functions: new `mes_v12_1_kiq_dequeue()`, modified
+`mes_v12_1_kiq_hw_fini()`.
+Record: [those two]
+
+**Step 5.2.** `adev->mes.kiq_hw_fini` is set to `mes_v12_1_kiq_hw_fini`
+during MES init. The only caller of the function pointer for this
+hardware is `gfx_v12_1_xcc_fini()` via `amdgpu_mes_kiq_hw_fini()`, and
+only when `!adev->no_hw_access`. That runs from `gfx_v12_1_hw_fini()`.
+Unload reaches it through `amdgpu_device_ip_fini_early()` →
+`amdgpu_ip_block_hw_fini()`. Suspend reaches it through
+`amdgpu_device_suspend()` → `amdgpu_device_ip_suspend_phase2()` →
+`gfx_v12_1_suspend()` → `gfx_v12_1_hw_fini()`, but `adev->in_suspend` is
+set first, so the new call is skipped. Reset reaches suspend only after
+`amdgpu_device_lock_reset_domain()` sets `in_gpu_reset`, so
+`amdgpu_in_reset()` is true and the new call is skipped.
+Record: [unload runs the new dequeue; suspend and reset do not]
+
+**Step 5.3.** Callees are GRBM select, HQD register read/write,
+`udelay`, and `srbm_mutex`. No allocation, no userspace ABI.
+Record: [MMIO teardown under the existing SRBM lock]
+
+**Step 5.4.** Reachable from module remove, PCI unbind, and the driver
+fini path. Not from a normal ioctl or a page fault. An unprivileged user
+cannot trigger it unless they can unbind the device.
+Record: [driver-unbind path, not a syscall hot path]
+
+**Step 5.5.** `mes_v11_0_kiq_hw_fini()` already dequeues the KIQ on SR-
+IOV unload. `mes_v12_0_kiq_hw_fini()` still does not. This patch only
+covers GFX 12.1. The same omission remains on GFX 12.0 and is out of
+scope for this commit.
+Record: [established MES 11 pattern; GFX 12.0 still lacks it; not part
+of this patch]
+
+## Phase 6: This tree
+
+**Step 6.1.** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `mes_v12_1.c` is present.
+`mes_v12_1_kiq_hw_fini()` matches the pre-patch body exactly: scheduler
+dequeue, then `mes_v12_1_enable(adev, false, xcc_id)`, with no KIQ
+dequeue. `IP_VERSION(12, 1, 0)` selects `mes_v12_1_ip_block` and sets
+`enable_mes_kiq`. The bug is in this tree. The fix is not
+(`mes_v12_1_kiq_dequeue` does not exist).
+Record: [bug present in v7.3.6 since mes_v12_1 was added] [fix absent]
+
+**Step 6.2.** The hunk context (`mes_v12_1_kiq_dequeue_sched` ending,
+`mes_v12_1_kiq_setting` following, and the fini body) matches this file.
+No conflicting local edit.
+Record: [expected to apply cleanly]
+
+**Step 6.3.** No other commit in this file clears KIQ rptr/wptr on fini.
+Record: [no existing fix for this bug]
+
+## Phase 7: Subsystem
+
+**Step 7.1.** DRM amdgpu, GFX 12.1 MES. Important for users of that GPU,
+peripheral relative to the whole kernel.
+Record: [amdgpu driver] [IMPORTANT for GFX 12.1 systems, not core
+kernel]
+
+**Step 7.2.** `mes_v12_1.c` is actively changing in this tree (many
+commits after the initial import). The missing dequeue is original code,
+not a brand-new regression from last week.
+Record: [active driver, bug present since the IP block was added]
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Only GPUs whose GC IP is 12.1.0. Other AMD GPUs use
+`mes_v11_0` or `mes_v12_0` and are unchanged.
+Record: [driver-specific, GFX 12.1 only]
+
+**Step 8.2.** Trigger is driver unload or PCI unbind while not in
+suspend and not in GPU reset: `rmmod`, rebind, driver reload. Ordinary
+drawing, suspend, and reset do not take the new path. Not triggerable by
+an unprivileged process that cannot unbind the device.
+Record: [unbind/reload] [uncommon compared with normal use, but a real
+operational path] [not an unprivileged syscall trigger]
+
+**Step 8.3.** The KIQ stays `CP_HQD_ACTIVE` with pointers into a ring
+that `sw_fini` then frees. The next load programs a new queue base and
+sets ACTIVE again without writing rptr/wptr. That is a GPU-side stale
+pointer across rebind: failed reload, GPU hang, or the command processor
+touching freed ring memory. Not a host oops on the steady-state desktop
+path.
+Record: [stale GPU queue / possible hang or bad DMA on reload] [HIGH for
+the reload path, none for steady state]
+
+**Step 8.4.** Benefit is real for anyone who reloads amdgpu on GFX 12.1,
+which 7.3.y already supports. Risk is a bounded MMIO sequence copied
+from the function next to it, skipped for suspend and reset. Benefit
+outweighs risk.
+Record: [benefit: high on the broken path, none otherwise] [risk: low]
+[favorable]
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the bug is visible in this tree; init never clears
+the live KIQ pointers; fini never deactivates that queue; the ring is
+freed afterward; the fix matches existing MES dequeue code; maintainer
+submitted it; it applies as-is; suspend and reset are explicitly
+excluded. Against: no public reproducer or Tested-by; only one GPU
+generation; only the unbind path; GFX 12.0 has the same hole and this
+patch does not fix it. Unresolved: upstream SHA not retrieved; no
+stable-list thread; no independent test report.
+
+**Step 9.2.** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Same register sequence as the in-
+   file scheduler dequeue, maintainer sign-off. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Reload on GFX 12.1 leaves
+   the KIQ mapped. That hardware is supported in 7.3.6.
+3. Important issue? PASS. Stale active queue and ring pointers across
+   unbind, with the ring freed afterward. Hang or bad GPU DMA on reload,
+   not a cosmetic warning.
+4. Small and contained? PASS. One function, one call site, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Context matches; required symbols
+   exist.
+
+**Step 9.3.** Not a device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport it to this tree. The 7.3.6 MES 12.1 fini path
+never unmaps the KIQ, and this patch adds only that missing teardown.
+
+Verification:
+- [Phase 1] Parsed subject and body. Tags are Mukul Joshi SOB, Michael
+  Chen Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Tested-by,
+  Link, or Cc: stable.
+- [Phase 2] Read `mes_v12_1_kiq_hw_fini()` at lines 1825–1843 and
+  `mes_v12_1_kiq_dequeue_sched()` at 1702–1738. Confirmed no KIQ
+  dequeue. Read `mes_v12_1_queue_init_register()` at 1371–1431: writes
+  PQ base and `CP_HQD_ACTIVE`, does not write `CP_HQD_PQ_RPTR` or WPTR.
+  MQD zeroes those fields at lines 1289–1291 but they are not programmed
+  into the live registers.
+- [Phase 3] `git blame -L 1825,1843` is `e220edf2d6fd6d`. `git merge-
+  base --is-ancestor` of that commit against HEAD succeeded. `git show
+  -s e220edf2d6fd6d` is the initial mes_v12_1 import (2025-12-08). `git
+  log --grep='stale rptr' -- mes_v12_1.c` empty. `9eb28ac1a25a2` is the
+  MES 11 SR-IOV KIQ dequeue precedent and is in this tree.
+- [Phase 3] Registers `regCP_HQD_DEQUEUE_REQUEST` and friends exist in
+  `gc_12_1_0_offset.h`. `AMDGPU_MES_KIQ_PIPE` is pipe 1 in
+  `amdgpu_mes.h`. `amdgpu_in_reset()` and `adev->in_suspend` exist.
+  `soc_v1_0_grbm_select()` exists.
+- [Phase 4] Commit is not in this tree, so `b4 dig` was not run.
+  Upstream SHA not retrieved (GitLab search returned 401). Original
+  email fetched from mail-archive msg149461 (2026-08-21); diff matches
+  the candidate. Listed in the drm-next-7.4 pull of 2026-09-10.
+  lore.kernel.org/stable query returned 404.
+- [Phase 5] Call chain: `gfx_v12_1_xcc_fini()` line 3170 calls
+  `amdgpu_mes_kiq_hw_fini` only if `!adev->no_hw_access`.
+  `amdgpu_device_suspend()` sets `in_suspend` at line 4547 before
+  `ip_suspend_phase2`. `amdgpu_device_lock_reset_domain()` sets
+  `in_gpu_reset` before `amdgpu_device_pre_asic_reset()` calls
+  `amdgpu_device_ip_suspend()`. Unload calls `amdgpu_ip_block_hw_fini()`
+  from `amdgpu_device_ip_fini_early()` with neither flag set.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6. Grep shows
+  `mes_v12_1_kiq_dequeue` does not exist; only
+  `mes_v12_1_kiq_dequeue_sched`. Discovery selects this IP block for
+  `IP_VERSION(12, 1, 0)`.
+- [Phase 8] `AMDGPU_MAX_USEC_TIMEOUT` is 100 ms (`amdgpu.h`). Failure
+  mode is stale active KIQ across unbind, inferred from the fini/init
+  code and the commit text. No public crash report was found.
+- UNVERIFIED: exact upstream commit SHA; whether anyone on the stable
+  list discussed it; a named product string for GC 12.1.0; an
+  independent runtime test of the patch. None of those change the code-
+  level conclusion.
 
 **YES**
 
- drivers/scsi/mpi3mr/mpi3mr_transport.c | 33 ++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/scsi/mpi3mr/mpi3mr_transport.c b/drivers/scsi/mpi3mr/mpi3mr_transport.c
-index e8d4fcb458bf9..b52eac84c69f6 100644
---- a/drivers/scsi/mpi3mr/mpi3mr_transport.c
-+++ b/drivers/scsi/mpi3mr/mpi3mr_transport.c
-@@ -1223,13 +1223,14 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
- 	}
- 	num_phys = sas_io_unit_pg0->num_phys;
- 	kfree(sas_io_unit_pg0);
-+	sas_io_unit_pg0 = NULL;
- 
- 	mrioc->sas_hba.host_node = 1;
- 	INIT_LIST_HEAD(&mrioc->sas_hba.sas_port_list);
- 	mrioc->sas_hba.parent_dev = &mrioc->shost->shost_gendev;
- 	mrioc->sas_hba.phy = kzalloc_objs(struct mpi3mr_sas_phy, num_phys);
- 	if (!mrioc->sas_hba.phy)
--		return;
-+		goto out;
- 
- 	mrioc->sas_hba.num_phys = num_phys;
- 
-@@ -1237,12 +1238,12 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
- 	    (num_phys * sizeof(struct mpi3_sas_io_unit0_phy_data));
- 	sas_io_unit_pg0 = kzalloc(sz, GFP_KERNEL);
- 	if (!sas_io_unit_pg0)
--		return;
-+		goto out_free_phy;
- 
- 	if (mpi3mr_cfg_get_sas_io_unit_pg0(mrioc, sas_io_unit_pg0, sz)) {
- 		ioc_err(mrioc, "failure at %s:%d/%s()!\n",
- 		    __FILE__, __LINE__, __func__);
--		goto out;
-+		goto out_free_phy;
- 	}
- 
- 	mrioc->sas_hba.handle = 0;
-@@ -1256,12 +1257,12 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
- 		    MPI3_SAS_PHY_PGAD_FORM_PHY_NUMBER, i)) {
- 			ioc_err(mrioc, "failure at %s:%d/%s()!\n",
- 			    __FILE__, __LINE__, __func__);
--			goto out;
-+			goto out_free_phy;
- 		}
- 		if (ioc_status != MPI3_IOCSTATUS_SUCCESS) {
- 			ioc_err(mrioc, "failure at %s:%d/%s()!\n",
- 			    __FILE__, __LINE__, __func__);
--			goto out;
-+			goto out_free_phy;
- 		}
- 
- 		if (!mrioc->sas_hba.handle)
-@@ -1271,26 +1272,27 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
- 
- 		if (!(mpi3mr_get_hba_port_by_id(mrioc, port_id)))
- 			if (!mpi3mr_alloc_hba_port(mrioc, port_id))
--				goto out;
-+				goto out_free_phy;
- 
- 		mrioc->sas_hba.phy[i].handle = mrioc->sas_hba.handle;
- 		mrioc->sas_hba.phy[i].phy_id = i;
- 		mrioc->sas_hba.phy[i].hba_port =
- 		    mpi3mr_get_hba_port_by_id(mrioc, port_id);
--		mpi3mr_add_host_phy(mrioc, &mrioc->sas_hba.phy[i],
--		    phy_pg0, mrioc->sas_hba.parent_dev);
-+		if (mpi3mr_add_host_phy(mrioc, &mrioc->sas_hba.phy[i],
-+		    phy_pg0, mrioc->sas_hba.parent_dev))
-+			goto out_free_phy;
- 	}
- 	if ((mpi3mr_cfg_get_dev_pg0(mrioc, &ioc_status, &dev_pg0,
- 	    sizeof(dev_pg0), MPI3_DEVICE_PGAD_FORM_HANDLE,
- 	    mrioc->sas_hba.handle))) {
- 		ioc_err(mrioc, "%s: device page0 read failed\n", __func__);
--		goto out;
-+		goto out_free_phy;
- 	}
- 	if (ioc_status != MPI3_IOCSTATUS_SUCCESS) {
- 		ioc_err(mrioc, "device page read failed for handle(0x%04x), with ioc_status(0x%04x) failure at %s:%d/%s()!\n",
- 		    mrioc->sas_hba.handle, ioc_status, __FILE__, __LINE__,
- 		    __func__);
--		goto out;
-+		goto out_free_phy;
- 	}
- 	mrioc->sas_hba.enclosure_handle =
- 	    le16_to_cpu(dev_pg0.enclosure_handle);
-@@ -1313,6 +1315,17 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
- 				le64_to_cpu(encl_pg0.enclosure_logical_id);
- 	}
- 
-+	goto out;
-+
-+out_free_phy:
-+	for (i = 0; i < mrioc->sas_hba.num_phys; i++) {
-+		if (mrioc->sas_hba.phy[i].phy)
-+			sas_phy_delete(mrioc->sas_hba.phy[i].phy);
-+	}
-+	kfree(mrioc->sas_hba.phy);
-+	mrioc->sas_hba.phy = NULL;
-+	mrioc->sas_hba.num_phys = 0;
-+
- out:
- 	kfree(sas_io_unit_pg0);
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index 86faa64a7c6a1..fc1ca084e4f93 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -1732,6 +1732,34 @@ static void mes_v12_1_kiq_dequeue_sched(struct amdgpu_device *adev,
+ 	adev->mes.ring[MES_PIPE_INST(xcc_id, 0)].sched.ready = false;
  }
+ 
++static void mes_v12_1_kiq_dequeue(struct amdgpu_device *adev, int xcc_id)
++{
++	int i;
++
++	mutex_lock(&adev->srbm_mutex);
++	soc_v1_0_grbm_select(adev, 3, AMDGPU_MES_KIQ_PIPE, 0, 0,
++			     GET_INST(GC, xcc_id));
++
++	/* disable the queue if it's active */
++	if (RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1) {
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 1);
++		for (i = 0; i < adev->usec_timeout; i++) {
++			if (!(RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1))
++				break;
++			udelay(1);
++		}
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 0);
++	}
++
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_DOORBELL_CONTROL, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_LO, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_HI, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_RPTR, 0);
++
++	soc_v1_0_grbm_select(adev, 0, 0, 0, 0, GET_INST(GC, xcc_id));
++	mutex_unlock(&adev->srbm_mutex);
++}
++
+ static void mes_v12_1_kiq_setting(struct amdgpu_ring *ring, int xcc_id)
+ {
+ 	uint32_t tmp;
+@@ -1832,6 +1860,10 @@ static int mes_v12_1_kiq_hw_fini(struct amdgpu_device *adev, uint32_t xcc_id)
+ 		adev->mes.ring[inst].sched.ready = false;
+ 	}
+ 
++	/* dequeue KIQ HQD on unbind to clear stale rptr/wptr on rebind */
++	if (!amdgpu_in_reset(adev) && !adev->in_suspend)
++		mes_v12_1_kiq_dequeue(adev, xcc_id);
++
+ 	mes_v12_1_enable(adev, false, xcc_id);
+ 
+ 	return 0;
 -- 
 2.53.0
 
