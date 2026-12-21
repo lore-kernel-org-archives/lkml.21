@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873427;
-	b=KRDOLfdiVEvJSOSTanfePYmYkpi5abfrjwNlY0lg34MkaK0+4Hnyw4pV3001Bpxh1U2F
-	 UhG4zoD6FCo86nrDBO4hfEavIelgKYlJWflKaTCxzOTTCtXkMPMSC8+xAX5YwN8i2CV3E
-	 l8XC0VuUQudbNq82OdeZvUM06/IyXu/oPbKVBCMG8eQboVdUan9qsDcQ4jao71SL7awZI
-	 U3+95u4n+RXWApArIg+/AXiUZYvouH9Y14qiqZIqQEHF4taB4xT7/E0lXNpzoH8YL7U8L
-	 5SBCxgShvd38pQXf6ZW5/2smakQ1nXnZyZ3WxyC1Oi8XVkFkpDgnqb3vTYysCzd3v/Q==
+	t=1797873433;
+	b=uZPsn+9eSeouteinTa6IovGebgB14iu4W7mchiIRR4t1fvXKd/R9d9LGRG24qt3M4N+C
+	 f865MV2DumDfkkdHTH+vBjiwifWEHOCYVFHXYrWwZ01cDUdxA6p0WfZnTqeaj0gA36ERV
+	 xadZDjbqdo/n7DW3dkYzcFYrCQFr2kGf4Uq2SsyoTKIUmMs8EdI/VfENgg20lo+FD5np+
+	 ltkLw+2TvxYEv7rAtd5DCTe5b9YV9bNcyqnHHKL4ixhrKBv/ZeT794wqPHAQqIsAWsW63
+	 trk5ntoJPnqPSip6Cre6YNjUdo3Rr/LnzlGaunhW0q+3wW/Z91DnRCY0L9DllGdKovg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uAE+KGgpmwFk1mvrrUkuE1V9e0m8Kz88RR0EiJYsfYY=;
-	b=XDNM3tO4/PTLp9F2aMDK8HKAFbWSPkOus7LGTlhNXB9U8IgaGq77WNa7vxkdHtvfavv3
-	 4/p5IzQ/GvsqiJpuKIUDyRiMdffkJ/IfHXqqAynulMIcU3mZ5wRbB25gd6Z+tOS11hrTt
-	 jFRWklzHOBO5c30jEN7RWxIKKOrupeKHKROTqPlOrip/5Sd4I5NhPiFBOlNVVXkqQXX/o
-	 FeKqdi2q6M8b6ThrafllxHKDyxJgAa0sQ6Qz8K/5mHzWn+cWxHi2AQymSY4dTPnJ9tBkR
-	 c9wgyiSxSZDYCiTdDmWAbl7gERK+O+HyG2yBbbdgihIfjieHk6sbvfNknww+ZagnUbA==
+	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
+	b=ROHpT5YQOw0FonLd8nRDrTaI5fBw+Uxpfie5xmX7/nhUqIMObo+bda3A0S6hnGmDGacM
+	 ey3+9v0kBcl1rIiblfp9f7I5uNBWsGpH96xutnwtTOsf3RgFCgHek/ZJPYl9Oxn+dz+Ng
+	 7Z9qA1RNJjYx+i1bT3ivv7AIM4r8H3N5CH8oNvKYcVC7kGJiPb+um16rY8MA6WaF5UHfN
+	 LbubzBrl0KxCh49zMbl0lJUtoLEmt0tkPzXI+VnlAvsAHZH0KVtxHpEj1V5sq2RgZ/XHr
+	 DTmO9Un4F/ZVtrEPxRiyGuAs/uYekcg0nsMdYD0SWrO+tnhm4JbINGEqMM9xlwD8H3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAKn55ep;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3938F606F399;
-	Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22512607EB0B;
+	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAKn55ep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3B31F00AC4;
-	Mon, 21 Dec 2026 17:17:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013971F000DE;
+	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873427;
-	bh=uAE+KGgpmwFk1mvrrUkuE1V9e0m8Kz88RR0EiJYsfYY=;
+	s=k20260515; t=1797873433;
+	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lAKn55epoe7S0YqjNsA6L/9ByeKXcpaollXjF/b9hNi4/g9N8kFwWao7+0/m+bToL
-	 lY/uqLpHxP4XG703FWXvAu7ZkbWPhSs/poIUycvu/MXioyrzHQOQ9r5AraF5/o3L9x
-	 yLLNZaRoSyQWMPxLnj84+c41D5c/oA3bjuzFW/wtRtXeLgQuP/+EiW9kzQCyz6bdro
-	 x3/1rYPwY9Gj2I9KGKOZ6NGhGjP4k2dSoD/MwnhkPJw/KdIaFL/ZZDVMpZ3lWX4Ol3
-	 0g0f7t3V+tgsgoj4j2BMTF6VHIC4AbQqsLXxdplpcfDoDp8a1eR0QCro3jzjFmugX9
-	 qCO1wjQdaC+xA==
+	b=OJt3KwfduoG0QzsOzlbmatxPgLyN0KLEgoAUXFFuYbHAVeXBQ/N8ZTYvdWVo0mw4L
+	 qZ+bhkdxSt2vnTAbClIXfpnmwJNs/nOctvFkxUM6Ldd3ZxgKmXD37z3sjiMTyPz6sN
+	 KbQ7jYJQOB3yQ7xDxvX7aC3k6cZ5v/egS7voKeWuW/MQ9fyu6BlAZ4I8VFsVA5kEPp
+	 AqL5709Bvcd0ADyIgsXS3zVz/YGA7EtVFcgb45GiTnvYtsugMPyugXBQGiikztMF6D
+	 5aHYhiZgMbvnzvDzGkWig0MxW2oB3sv7hBjCFyGy+r/7+eetu5z/LZI0Apy6GKZC2B
+	 EZ+JlNO9scMWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prike Liang <Prike.Liang@amd.com>,
-	Leo Liu <leo.liu@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	mathias.nyman@intel.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu/vce: don't allocate a scheduler fence in the direct IB test
-Date: Mon, 21 Dec 2026 11:50:37 -0500
-Message-ID: <20261221171316.1184659-122-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: fix 'num_active_eps' accounting on allocation failure
+Date: Mon, 21 Dec 2026 11:50:40 -0500
+Message-ID: <20261221171316.1184659-125-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,350 +71,356 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Prike Liang <Prike.Liang@amd.com>
+From: Niklas Neronin <niklas.neronin@linux.intel.com>
 
-[ Upstream commit e23621a91bb59d22c2e7a0a1b680f3d4acbbdce1 ]
+[ Upstream commit 3149e8b3237f58d4dd440fc64c45c93404c4b064 ]
 
-The IB tests run inside GPU recovery, which must not allocate memory with
-reclaim. The direct IB pool and the job allocation use GFP_ATOMIC for
-this reason.
+For controllers affected by XHCI_EP_LIMIT_QUIRK, endpoint resources for
+the default control endpoint are accounted before the virtual device is
+allocated.
 
-amdgpu_vce_get_create_msg() and amdgpu_vce_get_destroy_msg() still pass
-the VCE scheduler entity for direct submissions, so drm_sched_job_init()
-allocates a scheduler fence with GFP_KERNEL that the direct submission
-never uses.
+If xhci_alloc_virt_device() fails, the slot is disabled and cleanup is
+handled through the Disable Slot completion path. However, because no
+virtual device is installed in 'xhci->devs', the endpoint accounting
+is never released and 'num_active_eps' remains incremented.
 
-The create message is always submitted directly, so don't pass the entity
-there. The destroy message also goes through the scheduler when the
-handles of a closed file are freed, so only pass the entity for those
-scheduled submissions.
+As a result, each allocation failure leaks one endpoint from the
+driver's accounting.
 
-Signed-off-by: Prike Liang <Prike.Liang@amd.com>
-Cc: Leo Liu <leo.liu@amd.com>
-Reviewed-by: Leo Liu <leo.liu@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 995905389d93b19e9b77cf11cae16454458bf8dd)
+Fix this by undoing the endpoint reservation when virtual device
+allocation fails.
+
+Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261105175106.241182-6-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `995905389d93` to the checked-out Linux v7.3.6 tree.** Its
-VCE ring test makes two unnecessary `GFP_KERNEL` scheduler-fence
-allocations during GPU recovery, before the driver restarts the
-scheduler workqueues. Either allocation can enter direct reclaim or fail
-the ring test. The patch removes both allocations and preserves
-scheduled destruction of handles left open at file close. It applies
-cleanly, the patched VCE object builds, and all three submission cases
-passed a focused routing test.
+I recommend backporting `3149e8b3237f` to the checked-out **v7.3.6**
+tree. A failed virtual-device allocation leaves one endpoint charged
+against the controller’s limit of 64. That can make the driver reject a
+later USB device even when hardware capacity is available. The five-line
+fix applies cleanly, the patched driver object builds, and all 260
+isolated accounting checks passed. [Reservation and failure
+path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4204) · [Controller
+limit](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:351)
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amdgpu/vce`. Action “don't allocate.” The
-stated intent is to avoid allocating a scheduler fence for a directly
-submitted indirect buffer (IB). |
-| 1.2 Tags | `Signed-off-by: Prike Liang <Prike.Liang@amd.com>` · `Cc:
-Leo Liu <leo.liu@amd.com>` · `Reviewed-by: Leo Liu <leo.liu@amd.com>` ·
-`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. There is no
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable Cc
-trailer. The supplied provenance identifies `995905389d93`. |
-| 1.3 Body | The author identifies a mismatch between allocation and
-submission. Passing the VCE entity initializes a scheduler job even
-though the test submits directly to hardware. The body explains the
-reclaim hazard and the separate file-close case. It gives no affected
-version, crash trace, reproducer, or observed hang. |
-| 1.4 Hidden fix | This is an explicit recovery-correctness fix. The
-significant change is removing a reclaim-capable allocation from work
-that must complete for GPU recovery to progress. |
-
-### Phase 2 — Diff and correctness
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c`,
-with 3 insertions and 2 deletions across two static helpers. |
-| 2.2 Both hunks | `amdgpu_vce_get_create_msg()` changes its allocation
-argument from the VCE entity to `NULL`. It always submits directly.
-`amdgpu_vce_get_destroy_msg()` changes the same argument to `direct ?
-NULL : &ring->adev->vce.entity`, matching its existing submission
-branch. |
-| 2.3 Mechanism | `amdgpu_job_alloc()` returns before
-`drm_sched_job_init()` when the entity is `NULL`. With an entity,
-scheduler initialization calls `drm_sched_fence_alloc()`, whose slab
-allocation explicitly uses `GFP_KERNEL`. This bypasses the `GFP_ATOMIC`
-choice already used for the direct pool and job. |
-| 2.4 Quality and risk | Direct submission emits and returns a hardware
-fence. The IB code handles an absent scheduler fence, and job cleanup
-checks whether one exists. Scheduled destruction still arms the
-scheduler job and uses its finished fence. The patch changes two
-allocator arguments without changing fence waits, command contents,
-locking, or APIs. Regression risk is low. |
+| 1.1 Subject | Subsystem `usb: xhci`. Action `fix`. The stated intent
+is to balance `num_active_eps` when virtual-device allocation fails. |
+| 1.2 Tags | `Signed-off-by: Niklas Neronin
+<niklas.neronin@linux.intel.com>` · `Signed-off-by: Mathias Nyman
+<mathias.nyman@linux.intel.com>` · `Link:` to the November 5 submission
+· `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`.
+These are all four trailers. [Linked submission](https://patch.msgid.lin
+k/20261105175106.241182-6-mathias.nyman@linux.intel.com) |
+| 1.3 Body | The driver reserves the default control endpoint, EP0,
+before allocating its virtual device. If allocation fails, there is no
+new virtual device for Disable Slot completion to use when releasing
+that reservation. The message identifies one leaked accounting unit per
+failure. It gives no version, crash trace, or field report. |
+| 1.4 Hidden fix | The subject and body explicitly describe a resource-
+accounting bug. The consequence for users is that the incorrect count
+feeds a real admission check. |
 
-The distinction between the two fences matters here. The ring test waits
-for the hardware fence returned by direct destruction. Removing the
-scheduler-fence allocation preserves that completion check. [VCE ring
-test](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c:1187) · [Direct and
-scheduled submission](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c:358) · [Hardware fence
-returned to the caller](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c:326)
-
-### Phase 3 — Git history
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both unconditional entity arguments trace to
-`f7d66fb2ea43`, “drm/amdgpu: cleanup scheduler job initialization v2.”
-Its diff moved scheduler initialization from scheduled submission into
-job allocation and supplied the entity at both VCE call sites. Its first
-mainline release was v6.2. It is an ancestor of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. Inspecting the
-blame-identified commit independently established the origin. |
-| 3.3 File history | `cb9038aa8a4e` had already moved the extra VCE test
-message into the direct IB pool. Later changes include allocator
-argument reordering in `ba4af3ca26b1` and failed-probe entity teardown
-in `4a7b3618f6b9`. Neither removes the two fence allocations. |
-| 3.4 Author | Prike Liang is a recurring AMDGPU contributor. Local
-history includes `eb0953398da6` and `d89288af0fd3` on stopping and
-restarting schedulers around GPU reset. `MAINTAINERS` lists Alex Deucher
-and Christian König for AMDGPU. |
-| 3.5 Prerequisites | The local allocator already supports a `NULL`
-entity. The direct pool flags and their propagation into job allocation
-are present through `fa99528ce50c` and `60bbdfb959ca`. The VCE change
-stands alone. |
+| 2.1 Inventory | One hunk, one function, one file.
+`drivers/usb/host/xhci.c` gains five lines and loses zero, all in
+`xhci_alloc_dev()`. |
+| 2.2 Before and after | On `xhci_alloc_virt_device()` failure, the old
+code warns and jumps to `disable_slot`. The patch first subtracts one
+under `xhci->lock` when `XHCI_EP_LIMIT_QUIRK` is set, then takes that
+same exit. |
+| 2.3 Mechanism | `xhci_reserve_host_control_ep_resources()` increments
+by exactly one on success. A rejected reservation jumps directly to
+`disable_slot` and bypasses the new decrement. A successful device
+allocation retains its charge. [Reservation and
+branches](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4263) |
+| 2.4 Quality | The guard, amount and lock match the reservation. The
+allocator publishes `xhci->devs[slot_id]` only after its allocations
+succeed. For an empty slot, Disable Slot completion returns before
+releasing endpoints, so it cannot release this reservation a second
+time. Regression risk is low. [Allocator](/home/sasha/linux-
+cve/drivers/usb/host/xhci-mem.c:969) · [Completion
+handler](/home/sasha/linux-cve/drivers/usb/host/xhci-ring.c:1607) |
 
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | The October 19 submission combined UVD
-and VCE. Christian König identified it as a longstanding issue and
-requested separate patches. The standalone VCE submissions on October 22
-(5/9), October 23 (4/8), and October 30 (2/3) all have the candidate’s
-exact patch ID, `2a86aea0c2c68cf22d85afa10ef7f50eaf626e54`. The October
-30 version is the latest VCE diff I found. [Split
-request](https://lists.freedesktop.org/archives/amd-
-gfx/2026-October/155258.html) · [Final
-submission](https://lists.freedesktop.org/archives/amd-
-gfx/2026-October/156214.html) |
-| 4.2 Review | The final mail went to `amd-gfx`, with Alex Deucher,
-Christian König, Lijo Lazar, Vitaly Prosyak, Prike Liang, and Leo Liu
-copied. Leo replied with his `Reviewed-by` on November 2. I found no
-outstanding objection to the VCE change. [Thread and
-recipients](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261030024747.3083509-2-Prike.Liang@amd.com/T/) · [Leo Liu’s
-review](https://lists.freedesktop.org/archives/amd-
-gfx/2026-November/156356.html) |
-| 4.3 Bug report | Neither the commit nor the VCE discussion provided a
-separate incident report, affected-user count, or hardware reproduction.
-Christian’s reply corroborates the underlying issue. |
-| 4.4 Series | The final series also addressed VKMS state and JPEG/VCN
-idle work. Neither supplies code used by these VCE hunks. The separate
-UVD fix, `1473ee6ae24d`, changes `amdgpu_uvd.c`. [Series
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261030024747.3083509-2-Prike.Liang@amd.com/T/) |
-| 4.5 Stable discussion | Searches of two stable-list mirrors returned
-no matching discussion. I found neither a reviewer nomination nor a
-technical objection specific to stable. |
-
-### Phase 5 — Call paths
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified functions | `amdgpu_vce_get_create_msg()` and
-`amdgpu_vce_get_destroy_msg()`. |
-| 5.2 Callers | `amdgpu_vce_ring_test_ib()` calls create and then
-destroy with `direct=true`. It skips VCE rings other than ring 0. The
-only other destroy caller is `amdgpu_vce_free_handles()`, which passes
-`false` for handles owned by the closing DRM file. |
-| 5.3 Callees | Both helpers allocate a job and IB. Create also obtains
-a direct-pool message buffer. Direct submission calls
-`amdgpu_ib_schedule()` and returns the emitted hardware fence. Scheduled
-submission calls `drm_sched_job_arm()` and
-`drm_sched_entity_push_job()`. |
-| 5.4 Reachability | A scheduler timeout can enter
-`amdgpu_job_timedout()` and `amdgpu_device_gpu_recover()`. The generic
-ASIC reset path calls `amdgpu_device_reinit_after_reset()`, then
-`amdgpu_ib_ring_tests()`, which dispatches to the VCE callback. Delayed
-initialization and the owner-readable `amdgpu_test_ib` debugfs file also
-reach the ring tests. DRM post-close reaches scheduled destruction. An
-unprivileged procedure for forcing the recovery failure is unverified. |
-| 5.5 Similar code | Local JPEG and VCN direct tests already allocate
-jobs with `NULL` entities. Local UVD has the analogous unconditional
-entity argument and was addressed separately upstream. |
+| 3.1 Blame | Sarah Sharp’s `2cf95c18d506`, *Intel xhci: Limit number of
+active endpoints to 64*, introduced both the reservation and the failure
+jump in 2011. Its first mainline release was v3.0. It is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
+Inspection of `2cf95c18d506` independently confirms the origin. Anfernee
+Cao’s separate submission identified the same commit. [Independent submi
+ssion](https://lore.kernel.org/stable/20261017111114.1135-1-
+anferneemelokc5@gmail.com/) |
+| 3.3 Related changes | Two nearby upstream changes matter.
+`2f2fe3201029` corrects the slot ID passed on allocation failure.
+`d1ec1859f3b8` clears stale accounting after hibernation. Neither
+supplies the per-allocation rollback. |
+| 3.4 Author | Local history shows Niklas Neronin is a regular xHCI
+contributor, including changes to device-context allocation and endpoint
+structures. The local maintainers file names Mathias Nyman for xHCI and
+Greg Kroah-Hartman for USB. Both signed the candidate. [xHCI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:28480) · [USB
+maintainers](/home/sasha/linux-cve/MAINTAINERS:28390) |
+| 3.5 Prerequisites | The accounting fix stands alone. In v7.3.6, the
+error label still passes `udev->slot_id`, which is assigned only after
+successful allocation. The candidate returns this invocation’s EP0
+charge **before** reaching that label. The sibling fix independently
+corrects which hardware slot is disabled. [Local error
+label](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4302) · [Slot-ID
+patch](https://lore.kernel.org/linux-
+usb/20261105175106.241182-3-mathias.nyman@linux.intel.com/) |
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, at
-`1a0388846138`. Both unconditional entity arguments are present at local
-lines 474 and 565. [Create allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c:474) · [Destroy
-allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c:565) |
-| 6.2 Backport difficulty | Clean application. The entire local VCE
-source file has the same Git blob as the candidate’s parent,
-`3952af9ae115`. `git apply --check` passed. Applying the patch to an
-isolated copy produced the exact candidate postimage, `dec3c6d9b6ba`. |
-| 6.3 Equivalent local fix | File history and direct inspection found no
-equivalent fix. The local `drm_sched_fence_alloc()` still uses
-`GFP_KERNEL`. [Scheduler-fence allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/scheduler/sched_fence.c:208) |
-
-### Phase 7 — Subsystem context
+## Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** by affected population. This is
-AMDGPU’s Video Codec Engine path. The local VCE 1.0, 2.0, 3.0, and 4.0
-ring tables register the affected test callback. |
-| 7.2 Activity | AMDGPU is active. The last 20 local driver commits
-include scheduler, fence, reset, and hardware-specific changes. Blame
-establishes that these two call sites predate that recent activity. |
+| 4.1 Discussion and revisions | `b4 dig` found the October 6 original,
+November 2 v2, and November 5 maintainer submission. All three produce
+the same patch ID. Michal Pecio initially questioned the leak, then
+confirmed it was reproducible. He suggested allocating the virtual
+device first and identified the separate slot-ID bug. Neronin discussed
+deferring the change, then resubmitted the five-line fix with a clearer
+explanation. The November 5 submission was the latest matching version
+found. [Pecio’s follow-up](https://lore.kernel.org/linux-
+usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Author’s
+reply](https://lore.kernel.org/linux-usb/36ec399c-46ad-46db-
+aeaa-c12354261dc1@linux.intel.com/) ·
+[v2](https://lore.kernel.org/linux-
+usb/20261102134228.584032-3-niklas.neronin@linux.intel.com/) |
+| 4.2 Recipients and review | `b4 dig -w` identified Nyman, Kroah-
+Hartman, Neronin and `linux-usb`. The final thread contains an automated
+Sashiko review reporting no issues. The commit carries no formal
+`Reviewed-by:` or `Tested-by:`. [Final
+thread](https://lore.kernel.org/linux-
+usb/20261105175106.241182-6-mathias.nyman@linux.intel.com/) |
+| 4.3 Bug report | Pecio’s confirmation is independent evidence that the
+bug is reproducible. Cao also independently described the leak and the
+resulting enumeration failure. Neither discussion establishes field
+frequency or an affected-user count. [Reproduction
+confirmation](https://lore.kernel.org/linux-
+usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Independent anal
+ysis](https://lore.kernel.org/stable/20261017111114.1135-1-
+anferneemelokc5@gmail.com/) |
+| 4.4 Series | The candidate was patch 5/5 in Nyman’s final series.
+Patch 2/5 corrects the slot ID. The other patches address port-state
+flags, PCI ownership and hibernation accounting. The local source and
+standalone apply check establish that none is required for this counter
+change. [Series cover](https://lore.kernel.org/linux-
+usb/20261105175106.241182-1-mathias.nyman@linux.intel.com/) |
+| 4.5 Stable discussion | Cao explicitly copied `stable@vger.kernel.org`
+on his equivalent proposal. He withdrew it after learning that Neronin
+had submitted the same fix. The discussion identifies duplication as the
+reason for withdrawal. [Stable-list proposal](https://lore.kernel.org/st
+able/20261017111114.1135-1-anferneemelokc5@gmail.com/) ·
+[Withdrawal](https://lore.kernel.org/linux-
+usb/179251153301.11928.2472677014573396901@gmail.com/) |
 
-### Phase 8 — Impact and risk
+## Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Systems built with `CONFIG_DRM_AMDGPU` that have
-a ready VCE ring 0. The vulnerable allocation occurs during the IB test.
-Ordinary file-close cleanup needs its scheduler entity. |
-| 8.2 Trigger | Each completed VCE ring-0 test reaches the allocation
-twice. The reclaim risk arises if allocation enters direct reclaim
-during recovery. The source establishes reachability, but the field
-frequency is unknown. |
-| 8.3 Severity | **HIGH** for the potential recovery stall. Fence-
-signalling rules allow shrinkers to wait for fences, so recovery
-entering reclaim can wait on work that needs recovery to finish. There
-is also a concrete error path: a failed fence allocation returns
-`-ENOMEM`, the failed IB test marks the ring unready, and generic post-
-reset reinitialization requests a retry. An observed deadlock is
-unverified. [DMA-fence reclaim rule](/home/sasha/linux-cve/drivers/dma-
-buf/dma-fence.c:98) · [Ring-test failure handling](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c:515) · [Reset
-retry](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:5247) |
-| 8.4 Trade-off | High benefit on affected recovery paths and low
-regression risk. The change eliminates an avoidable reclaim and
-allocation-failure point while retaining both the hardware completion
-fence and scheduled file-close behavior. |
+| 5.1 Function | `xhci_alloc_dev()` is the sole modified function. |
+| 5.2 Callers | It implements the xHCI `.alloc_dev` callback used by
+`usb_alloc_dev()` for non-root devices. Direct callers are
+`xhci_discover_or_reset_device()` during reallocation and
+`xhci_setup_device()` during transaction-error recovery. The ordinary
+enumeration path runs in hub workqueue context. [USB core
+callback](/home/sasha/linux-cve/drivers/usb/core/usb.c:659) · [Reset
+path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:3944) · [Setup
+recovery](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4440) |
+| 5.3 Callees | `xhci_alloc_dev()` enables a slot, reserves EP0, then
+calls `xhci_alloc_virt_device()`. Allocation of the virtual device, its
+contexts, or its EP0 ring can fail before publication. Normal endpoint
+release counts rings belonging to an installed virtual device.
+[Allocation sequence](/home/sasha/linux-cve/drivers/usb/host/xhci-
+mem.c:979) · [Release helper](/home/sasha/linux-
+cve/drivers/usb/host/xhci.c:3881) |
+| 5.4 Reachability | A port connection goes through `hub_port_connect()`
+→ `usb_alloc_dev()` → the xHCI callback. If the callback rejects the
+device, USB core returns `NULL` and the hub reports `couldn't allocate
+usb_device`. A permitted userspace USB reset can also enter reset
+handling. An unprivileged user’s ability to force the allocation failure
+is unverified. [Hub failure path](/home/sasha/linux-
+cve/drivers/usb/core/hub.c:5488) · [USB reset access
+checks](/home/sasha/linux-cve/drivers/usb/core/devio.c:1502) |
+| 5.5 Sibling pattern | The Configure Endpoint path already returns
+reserved endpoints under the same lock when bandwidth reservation,
+command queuing, or command completion fails. That provides a local
+precedent for the proposed rollback. [Configure Endpoint
+rollback](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2997) |
 
-### Phase 9 — Stable decision
+## Phase 6 — Local applicability
 
-**9.1 Record:** Evidence for backporting includes the verified recovery
-path, the documented fence/reclaim constraint, a clean application,
-maintainer and reviewer feedback, a successful object build, and a
-passing routing test. The limits are hardware-specific scope, unknown
-incident frequency, and no VCE hardware recovery test. The verified
-allocation and error paths support the decision independently of a
-reported hang.
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile independently reports 7.3.6. The
+allocation-failure branch goes directly from the warning to `goto
+disable_slot`. [Local branch](/home/sasha/linux-
+cve/drivers/usb/host/xhci.c:4279) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a two-line offset. The unchanged upstream diff also applied to a
+temporary copy of the local source, and Kbuild compiled the resulting
+`xhci.o`. No edit to the backport was needed. |
+| 6.3 Equivalent fixes | Local history and inspection of the counter’s
+writes found no equivalent per-failure rollback. `xhci_mem_cleanup()`
+resets the counter during controller teardown, which does not restore
+capacity while that controller continues serving devices. [Controller
+cleanup](/home/sasha/linux-cve/drivers/usb/host/xhci-mem.c:1995) |
 
-**9.2 Record:**
+## Phase 7 — Subsystem
 
-| Stable criterion | Result | Evidence |
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — the USB xHCI host-controller driver
+controls device enumeration. The affected accounting branch is hardware-
+specific. |
+| 7.2 Activity | The latest 20 local USB host commits include November
+fixes for xHCI registration, sideband cleanup and bounce buffers. The
+driver is actively maintained. Blame separately establishes the age of
+this particular defect. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of controllers with `XHCI_EP_LIMIT_QUIRK`.
+The local PCI driver explicitly sets it for Intel Panther Point
+`8086:1e31`, with a 64-endpoint limit. The local configuration enables
+both xHCI and its PCI driver. [Quirk assignment](/home/sasha/linux-
+cve/drivers/usb/host/xhci-pci.c:351) · [Device ID](/home/sasha/linux-
+cve/include/linux/pci_ids.h:2784) |
+| 8.2 Trigger | Slot enable and EP0 reservation must succeed, then
+virtual-device allocation must fail. Each such failure costs one unit of
+usable capacity. Timing between concurrent operations is unnecessary for
+the imbalance. Its frequency in production is unknown. |
+| 8.3 Severity | **MEDIUM** — a functional loss on the affected
+controller. Once the inflated count reaches the cap, a later device can
+fail enumeration. Endpoint configuration checks the same counter and can
+also reject otherwise valid requests. [EP0 admission
+check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4206) · [Endpoint
+configuration check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2271)
+|
+| 8.4 Risk versus benefit | The benefit is concrete for affected users
+because a transient allocation failure can impair later devices.
+Regression risk is low because the patch reverses exactly one successful
+charge, under its existing lock, on one failure branch. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is the independently
+confirmed defect, the verified enumeration impact, the longstanding
+local code, the clean application, and the build and accounting-test
+results. The limiting factors are the hardware-specific trigger, unknown
+field incidence, and lack of a physical-controller test of the patched
+kernel. The separate slot-ID bug does not prevent this rollback from
+working.
+
+**9.2 Record:** Applying the requested criteria to the local tree gives
+the following results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | The patched x86-64 VCE object
-compiled with AMDGPU enabled. A host test using the two actual helper
-bodies and stubbed allocation and submission checked all three routes.
-Hardware recovery remains untested. |
-| 2. Fixes a real bug affecting users | PASS | Local recovery reaches
-the reclaim-capable allocation. Its failure propagates to ring-test
-failure. |
-| 3. Important issue | PASS | Forward progress during GPU recovery
-depends on avoiding reclaim that can wait for fences. |
-| 4. Small and contained | PASS | One file, two functions, 3 insertions
-and 2 deletions. |
-| 5. No new features or APIs | PASS | Only the existing entity argument
-changes. |
-| 6. Applies to this tree | PASS | Exact preimage and postimage
-verified, with a clean dry run and successful patched-object build. |
+| Obviously correct and tested | **PASS** | Exact inverse of the
+reservation. The patched object built and an isolated test of the actual
+patched accounting code passed all 260 cases. |
+| Fixes a real user-affecting bug | **PASS** | Independent reproduction
+confirmation and a verified path from a false limit check to failed
+enumeration. |
+| Important issue | **PASS** | Loss of usable controller capacity can
+prevent later devices from functioning. |
+| Small and contained | **PASS** | Five added lines in one existing
+error branch. |
+| No new feature or API | **PASS** | Only an internal counter update
+under the existing controller lock. |
+| Applies to the local tree | **PASS** | Clean application and
+successful compilation against v7.3.6. |
 
-**9.3 Record:** No exception is needed. This is a driver correctness
-fix.
+**9.3 Record:** No exception is needed. This fixes accounting in an
+existing hardware-quirk path.
 
-**9.4 Record:** The checked-out tree contains the bug and supports the
-fix without adaptation or companion patches.
+**9.4 Record:** Backport the five-line change to v7.3.6 as supplied.
 
-### Verification
+## Verification
 
-- **Phase 1.** Read the commit object with `git show` and compared its
-  subject, body, author, trailers, and provenance with the supplied
-  candidate.
-- **Phase 2.** Checked `git show --numstat`, both complete hunks, and
-  `git diff --check`. Read the local job allocator, scheduler
-  initializer, fence allocator, direct and scheduled submission, and
-  cleanup paths.
-- **Phase 3.** Used line-limited `git blame`, inspected `f7d66fb2ea43`,
-  and checked ancestry against local `HEAD` and release tags. The origin
-  is absent from v6.1 and present by v6.2-rc1. File-limited history,
-  function-name searches, author history, and `MAINTAINERS` established
-  the related changes and contributor roles.
-- **Phase 4.** `b4 dig -c`, `-a`, and `-w` could not retrieve results
-  from Lore. Direct Lore access returned HTTP 403. I recovered the
-  messages through the freedesktop archive and a Lore mirror, read the
-  thread and recipient headers, and compared the three standalone diffs
-  with `git patch-id --stable`. A broader mirror query timed out once. A
-  narrower query returned the postings and reviews. Both stable-list
-  mirror searches returned no results.
-- **Phase 5.** Used scoped `git grep` and source reads to trace both
-  helpers, all their direct callers, the VCE callback registrations,
-  timeout recovery, debugfs, and DRM post-close. Checked the JPEG, VCN,
-  and UVD allocation sites.
-- **Phase 6.** Verified the release with `git describe HEAD` and the
-  Makefile. Compared source blobs, checked the patch without modifying
-  the checkout, and applied it in a temporary build tree. After
-  supplying the build inputs omitted from the initial temporary export,
-  Kbuild produced `amdgpu_vce.o` with `CONFIG_DRM_AMDGPU=y`.
-- **Phase 7.** Checked the AMDGPU Kconfig and Makefile, VCE ring-
-  operation tables, maintainer entries, and the last 20 path-limited
-  AMDGPU commits.
-- **Phase 8.** Checked the `GFP_KERNEL` and `GFP_ATOMIC` definitions,
-  direct-pool flags, DMA-fence reclaim documentation, scheduler
-  stop/restart ordering, allocation-error propagation, ring disablement,
-  and reset retry.
-- **Phase 9.** Read the checkout’s stable rules and verified that the
-  equivalent mainline commit `e23621a91bb5` has the same patch ID. The
-  routing test detected both incorrect direct entity arguments before
-  the patch. After the patch, direct create and direct destroy used
-  `NULL` and returned the stubbed hardware fence. Scheduled destroy
-  retained the VCE entity and returned the stubbed scheduler fence.
-- **Unverified.** No hardware recovery run, observed reclaim deadlock,
-  affected-user count, or unprivileged failure trigger was established.
-  The verdict rests on the local code paths, patch applicability, and
-  targeted tests.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` and trailer extraction verified the author, message, link and
+three sign-offs. |
+| 2 | Compared the supplied blob IDs and inspected the upstream hunk and
+`--numstat`. Confirmed `+5/−0`, the quirk guard, lock pair, decrement
+and placement before the error jump. |
+| 3 | Blamed the reservation, increment and failure jump in `HEAD` and
+the candidate parent. Inspected `2cf95c18d506` and checked ancestry
+against the release boundary and `HEAD`. Read the latest 20 file
+commits, the author’s subsystem history, `MAINTAINERS`, and the slot-ID
+and hibernation commits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Matched the three mailed
+diffs with `git patch-id --stable`. Direct web opens failed, and some
+auxiliary `b4` lookups returned HTTP 503. The saved final thread,
+downloaded original and v2 mailboxes, and `lei` searches provided the
+cited messages. A stable-list body search found Cao’s differently titled
+proposal. |
+| 5 | Traced callers using `git grep` and direct source reads across USB
+core, xHCI allocation, slot completion and resource release. Checked the
+virtual-device publication point, the empty-slot return, USB reset
+access checks and sibling rollback paths. |
+| 6 | Verified the tag, commit and Makefile version. Compared the local
+file with the candidate parent, searched local related-fix history,
+checked ancestry, and ran the clean-apply check. Compiled a patched
+temporary copy and confirmed the resulting object contains
+`xhci_alloc_dev`. The tracked checkout remained clean. |
+| 7 | Read the USB and xHCI maintainer entries, driver Kconfig and the
+latest 20 path-limited USB host commits. |
+| 8 | Checked the PCI quirk, numeric ID, local configuration, both
+admission checks, hub failure handling and teardown reset. These
+establish the hardware scope and user-visible consequence. |
+| 9 | Read the local stable rules. Ran the extracted patched reservation
+helper and allocation branch over initial counts 0–64, with the quirk on
+and off and allocation set to succeed or fail. All 260 cases passed
+checks on the final count, allocation attempt, return value and balanced
+mock lock. **Unverified:** patched-kernel behavior on physical Panther
+Point hardware, field incidence, and deliberate triggering by an
+unprivileged process. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/usb/host/xhci.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-index b3161ad574c5c..11f8fe98aac46 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-@@ -471,7 +471,7 @@ static int amdgpu_vce_get_create_msg(struct amdgpu_ring *ring, uint32_t handle,
- 	uint64_t addr;
- 	int i, r;
- 
--	r = amdgpu_job_alloc_with_ib(ring->adev, &ring->adev->vce.entity,
-+	r = amdgpu_job_alloc_with_ib(ring->adev, NULL,
- 				     AMDGPU_FENCE_OWNER_UNDEFINED,
- 				     ib_size_dw * 4, AMDGPU_IB_POOL_DIRECT,
- 				     AMDGPU_KERNEL_JOB_ID_VCN_RING_TEST,
-@@ -562,7 +562,8 @@ static int amdgpu_vce_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
- 	struct dma_fence *f = NULL;
- 	int i, r;
- 
--	r = amdgpu_job_alloc_with_ib(ring->adev, &ring->adev->vce.entity,
-+	r = amdgpu_job_alloc_with_ib(ring->adev,
-+				     direct ? NULL : &ring->adev->vce.entity,
- 				     AMDGPU_FENCE_OWNER_UNDEFINED,
- 				     ib_size_dw * 4,
- 				     direct ? AMDGPU_IB_POOL_DIRECT :
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index e1d13f800c3c0..e2d173eba5e4b 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -4245,6 +4245,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ 	 */
+ 	if (!xhci_alloc_virt_device(xhci, slot_id, udev, GFP_NOIO)) {
+ 		xhci_warn(xhci, "Could not allocate xHCI USB device data structures\n");
++		if (xhci->quirks & XHCI_EP_LIMIT_QUIRK) {
++			spin_lock_irqsave(&xhci->lock, flags);
++			xhci->num_active_eps -= 1;
++			spin_unlock_irqrestore(&xhci->lock, flags);
++		}
+ 		goto disable_slot;
+ 	}
+ 	vdev = xhci->devs[slot_id];
 -- 
 2.53.0
 
