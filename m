@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797814035;
-	b=qb+2s40pfcbJ2lIPZyUtaONlx/XcaN5OIWNF+ePOda6wDn0br/GNVsJlPESqabAlxmsr
-	 J53FEjZE3245oO92fG9iu46UZr/MGZSjw1uGzUmDRFbRdZqHNxtbRer9LfCblv4T5m641
-	 wQ9LHUPhVvfwxeVk5RSOFrlPkXon/bDY7IE/KIF2TlI47gGldPl/fC+3eNEfAFAmTwyDT
-	 MklxqDXwMdwOafGHaT2s/4c51QZVVKbPVpAwD0yGTyoZUqk6eKS9cCQqQyueYLl85CqcY
-	 ajKpCEt7hlSgLLURSil3fzzAsTQIPr97Me0JqPBZOE2EfaLDmFNsW7QuU9F7U0T2vzw==
+	t=1797814359;
+	b=JRQWfS4qFENxoMxDBpS24GAXY4qAaivrbxf3eZGtpen4zV/OkVrA6tNGWQ0ncXBThoLf
+	 ghRm2K1yTA0+6v+p+vpatYl46hEEe36S8fA1eJRc+eDUZVhMTycqk5LjXM21DqQjKLcHJ
+	 DhNibKzDK8GYLRRM2DZjHDKes1Np2ynTiFJ/2pJcZSL8hV6ui06bL7d3b422scK9QfELW
+	 vTrxsjU5X0Lu4ynWNy5f6oWZ4s6S0O2yqwGstrTCJiCF7VUiznJ4szP+m6WfiOznZoZ2b
+	 XQCdofY82Pkoskeuu/ZX5wXkQunP+7X025p9weAQd9Fa/9wRAvYtyRtv/jekJjHmReA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797814035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
-	b=lRm53dqe61zuf4x1rChLzQ/41sEk61J8raSyn9fcPOHP+S4xaDyVToSUH6EssvMvrSPN
-	 zAciJvrI/fzFzfYS1uoXiH1UrgWdlc9v9377ZWbvPuiLmGDN8VCffuuoHq30xH6wXD0IO
-	 lPAxpu4jRMN1TiwWVIDjMPQ+v1WkY1tOrPovaGPUxA8wS7o6eWJhvmTC6QH7nyBQOhe0z
-	 IO1iP47yesVU+RpnyElrH9Hd8+0URFHljXeRU9hz/QYsg4GJVEgDlGo5HafH168CdlxAz
-	 myhwEBeD3D79iSenIBCpKBUAdQmQK/z4NP39KQP9O0zKrVsoXc93JlnTAyzkkyvf1yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797814359;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=c2sbW8RyQ9ZvxjwdQNOf+JJwqnYnwxtP1pk954RkuTY=;
+	b=N8V4ePao5U/Cv2A8T/LMP+XhnjrFYHcP8BkG28uWLZeRVg2ES4DcV+tz+oMdhtVbPh0k
+	 VG/SSpha0d0JOcNVbkbxMNNyAJCnl7f/OvYq4FDhJeBMyj9Ob0iIEMrT+3sBLMSt0Bd+z
+	 E5s1oPo0u7tgkoNmSpLZpKY89/skGxSdSTLSUeDf+K4b36rp57Dk3XeyGWX6nkpi/3NdS
+	 a5FMIAmeX0+CP1jepz3A4qv5qRs9LImAyb+R/n9jN91nvDyt5wUUlLCF457a3CSKfklEd
+	 AhOKI3OtkFe3114JWuVuciCVNYvvJX8Yj5NQCR27cMYe7C0kkPgCAzVOL4QnZ1of4XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H204e+d8;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaKMx5pJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D25606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83D25606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77ACE606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H204e+d8
-Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3bb8e6d04f8so49384a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:47:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797814035; x=1798418835; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
-        b=H204e+d8Q5DVR0LqefXmzThc96O13+ULCr3yCBFvFJirTlmLu4ncKCp2yaScHNLBTT
-         TXIk0YDTFbRGAkCsnEO6kUr50jmptfqDGYj1WfH2A+/1xgKlIGfXdVazMR0vfuqCtE2s
-         CJS5Du4+FUQvMqsvk8wBf+jno9jgOV0V6C4TPeaYJMj0QQi/49QyDw6B7KY2ug6ut7x0
-         lr9EPhJAsLxSI7EybpWAOo4Vq4xTgvhrMHiWGCx3nfarOLp2K0u6Z1kUjBeHC1v2Gbdd
-         Wj4uOO7ivOuEZGVWFx4aINPMAvxIOzvOSCPHaBdgEM2rDkYgtaNhB5XtMKV9n6MapPMj
-         W4nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797814035; x=1798418835;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
-        b=pAgANwS4K+/ugv9KYZFCV4Cui+6/9HtvlH8R4jqR/1HNGNS9UHgTDrM+MOT3W9VM7W
-         xelsuvgpw+8U76LtpECiVDeVXePplF5UMHmHs+vEBnxRq++a8+leKRTO5lhf4x7QQ1xm
-         5DBHzhXMthfovlfTdQ7WnA1a0eZNk5tIZOzsJI6mKSAq12IgK0uq0iMU75x59imvC3Wy
-         bn0/+wktVd9n22/Jo+JEVejd4qpXzQh0iUxHjngVAWdBx52R4/1/fhyqsOfmsOI8K267
-         FiqSvo7K0TjsuPb1BRldyT7Y+Dw4+6HGIwyx2WpqjRNuXdSWRRPeK9iaPAt8h99svlyd
-         2mRg==
-X-Forwarded-Encrypted: i=1; AL+hErGjBduV7z1s8sDM4XZSfx1roLJ0woOi0BrUpZAs9QZ8GpG1K8DxywKKW1LrS+LqQTMXkUM47x4dYQXS9qw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvxI7YSlFYG7yHvY0l7IGsaS4vy4fNaJckkiXibTyn3hgYWy5Y
-	fiFVhXA2W2sYx/jmOUuxYWj+33TxEys/snDxjznx1fNOtnJSVTjSvDSB
-X-Gm-Gg: AZFdTZd7LP6jcDOu8bztSvnK/7mJDKRVvvSowzGDPgx7aclJ/MqskdXIhF3xqfekbtu
-	RzAivsUxx9XVaWDtaH+DyaGusC23JfCP71CHQO22BhUhRffEor9FDyD7TzzaqNFPg+8xiS9lycN
-	eLQ6SIYaw5VRNyYt5Ce5uXn6e9HZiIHdC/Lqw0I2ZSU3Plce81pGdo9EXbZWp4bmi0/lApmfrAo
-	05cdXtGGJuXWsHQ9jxbnY3XLIca+3KaW+ofRNpP9U5CC8YHlhMqO+C+WlcVjZBM0a43iejaG/C0
-	rXhP05f8Dqz3OCWOM7gkes2H0EOMS9k0aLJan6/Blwj3H3h5uIjcTnfn2XK2deziLx0RqeTPIyW
-	fcvU7UTKDlnm1afWwAYUaq282JS1cKp58OpcB90w46ZtpjofyqGAwLD3G824yhf6a+WMaTcRT1x
-	MdDjyrr1Qzw6FVLPoTx0uo5CtszHJ1Z4vUpxEfeGbZnSgMCqDsz94XsCRHd8iQqOwSXws0KYEk0
-	G4P//KyzAbykm4CS8UMYqoKsKb9gAFEuu5kMMD0OmjWvtOkAgkYn6X4JSaNR7bMDHtDcsz3uota
-	6CLGVeTjjafsXJ+9Vf20fm7Hxu/zydrpgBy0vilLCx9ydiZKDZWH0+h7LiKvcFZZ1pJAn6lCMRV
-	MPNDhg7k3ch3Bxy9cKsB/1OPHrG2xSRIiAfLUFrOWUzf8Cg0KdbqmnKiqUadUFfazkl7ZuMEFRs
-	EqP9n2BvJF
-X-Received: by 2002:a17:90b:4c4d:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bb66938bfdmr2502772a91.61.1797814034753;
-        Sun, 20 Dec 2026 16:47:14 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm3897343b3a.0.2026.12.20.16.46.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:47:14 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 21 Dec 2026 10:58:05 +1100
-Subject: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaKMx5pJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BA61F000DC
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:52:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797814359;
+	bh=c2sbW8RyQ9ZvxjwdQNOf+JJwqnYnwxtP1pk954RkuTY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KaKMx5pJuDQT0dxZW6Sx1Pmo0eFvQB5JUr8iKxlmoGQLY8OLODqCGNG4xfeNazF8e
+	 +loaFNENELaMSuDp6812dKPqgCho8Bz7kE+cKKzQ7P8+YhGajL7BAuOhryvirBlCEt
+	 ahw9riHRHxKBp121tUlJsrN4H708Sd1h6YFS+ekEvk4pai9upKAYFCO+vi599Q+0TA
+	 gYNy8nM8lv5xve04nObT37YKQob32a3go/x+WeTK1YFa7eBQLq9Cn0talNUJ46+sHr
+	 6tysLLQJHb1UscQbW9FKt0Ucquncym6d8EuzaY1uy/bKKpfsjk8/nk+ZCSNPuWHxkX
+	 aAi1BJkomRwHw==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c525b413cceso663991466b.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:52:39 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFo2U5f+mDixddRfaoqKshaQf/C6Ooztq7/io8L+3rvtUi5hkaB5PDpHyuzM2rxF5Euj/FGAfNJBe1tOFo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkQwiMv99CnbwX2FCCarRRu99x70t7oK0aU6bmTC0oUlc7D4QA
+	wD8pJswEdNWkb652JC7aZqYgdqTz06nvZXmnxHNxc2MwNRdRgbcdnDFvui1AtO9mpCWa5KAllBj
+	N2O8KS6ebhXD+mNDNmMd6HxuOY9MGZI0=
+X-Received: by 2002:a17:907:a0c9:b0:c55:7bd0:6418 with SMTP id
+ a640c23a62f3a-c599c6566cfmr307299166b.22.1797814358003; Sun, 20 Dec 2026
+ 16:52:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,162 +59,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBBFf4V07ShT5OXK/zAs2jJADQXTAtEQ/
- t0W40qXd+bck7syR1aTY5doZZYW7fQ4+JAcIqY6MbQEuvaZ8ZhnyDEGY8C0vZ1B9SSs//YEHM+
- NLFCUaV4z33xYavRzt96qT3azvJOagioQUjgCacWgunAy5vQjDUhAO+2m0b72hQsG5XcM/h2zI
- CCUSVrwtE5EmeXX1gjdH9VoWLVt2xupbruT8wAAAA==
-X-Change-ID: 20261210-mm-mglru-clear-idle-214fb81a957d
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>, 
- Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
- damon@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
- Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, 
- Michal Hocko <mhocko@suse.com>, 
- Oleksandr Natalenko <oleksandr@natalenko.name>, 
- Qi Zheng <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>, 
- Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>, 
- sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
- Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
- Steven Barrett <steven@liquorix.net>, 
- Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yu Zhao <yuzhao@google.com>
-X-Mailer: b4 0.16.0
+References: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
+In-Reply-To: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 21 Dec 2026 09:52:25 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-+iezgU0NBcGmxwKZV6tmKiwa3B_VL4UtFyqnrgKxHsQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qsbV9KLEnlFzZ0AU8eOG3TXjnLGCKFpQUXPlcQnlVDLC3hUO9uV2WICIU
+Message-ID: <CAKYAXd-+iezgU0NBcGmxwKZV6tmKiwa3B_VL4UtFyqnrgKxHsQ@mail.gmail.com>
+Subject: Re: [PATCH v7] ksmbd: build a response when the connection state
+ stops a request
+To: andreas@aclaesson.com
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, linux-cifs@vger.kernel.org, 
+	Tom Talpey <tom@talpey.com>, Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-With MGLRU, folio_mark_accessed() returns right after updating the LRU
-refs and never clears the idle flag. A buffered read of an unmapped
-file folio leaves no young PTE either, so page idle tracking and DAMON
-paddr monitoring miss the access.
-
-The page table walker and look-around also clear the young bit in PTEs
-without clearing the idle flag. Clear it in folio_inc_lru_refs() and
-folio_inc_lru_refs_walk() to cover them all, and in
-folio_mark_accessed() for unevictable folios, which skip the refs update.
-
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Fixes: 018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap")
-Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-Suggested-by: Lian Wang <lianux.mm@gmail.com>
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-Based on mm-stable, which has MGLRU-FG now.
-
-Tests passed in x86_64 and i386 QEMU.
-
-Changes in v3:
-- Clear the 32-bit page_ext idle flag outside the cmpxchg loops, as
-  pointed out by Sashiko.
-- Add Fixes tags for the look-around and the page table walker, as
-  suggested by Ridong.
-
-Changes in v2:
-- Use folio_inc_lru_refs*() instead to also cover the page table
-  walker and look-around, as suggested by Kairui and Lian.
-- Update the subject and description to match.
-
-v2:
-https://lore.kernel.org/linux-mm/20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com/
-
-v1:
-https://lore.kernel.org/linux-mm/20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com/
----
- mm/folio.c  |  2 ++
- mm/vmscan.c | 23 ++++++++++++++++++++++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/mm/folio.c b/mm/folio.c
-index 367627e85b31..38f66f67b2ed 100644
---- a/mm/folio.c
-+++ b/mm/folio.c
-@@ -396,6 +396,8 @@ void folio_mark_accessed(struct folio *folio)
- 	if (lru_gen_enabled()) {
- 		if (!folio_test_unevictable(folio))
- 			folio_inc_lru_refs(folio, 0);
-+		else if (folio_test_idle(folio))
-+			folio_clear_idle(folio);
- 		return;
- 	}
- 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 6dd70ee19225..62e7f9cdc070 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -856,6 +856,22 @@ enum folio_references {
-  * LRU_REFS_WORKINGSET independently to make full use of tiering.
-  */
- 
-+static inline void lru_clear_idle_flags(unsigned long *flags)
-+{
-+#if defined(CONFIG_PAGE_IDLE_FLAG) && defined(CONFIG_64BIT)
-+	*flags &= ~BIT(PG_idle);
-+#endif
-+}
-+
-+/* On 32-bit, the idle bit is stored in page_ext, so clear it separately. */
-+static inline void lru_clear_idle_page_ext(struct folio *folio)
-+{
-+#if defined(CONFIG_PAGE_IDLE_FLAG) && !defined(CONFIG_64BIT)
-+	if (folio_test_idle(folio))
-+		folio_clear_idle(folio);
-+#endif
-+}
-+
- /**
-  * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote it.
-  * @folio: The folio being accessed.
-@@ -882,6 +898,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 	BUILD_BUG_ON(LRU_REFS_ACTIVATED < LRU_REFS_WORKINGSET);
- 	BUILD_BUG_ON(LRU_REFS_WORKINGSET <= LRU_REFS_REFERENCED);
- 
-+	lru_clear_idle_page_ext(folio);
- retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
-@@ -929,6 +946,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 		lru_set_refs_flags(&new_flags, refs);
- 		if (gen != old_gen)
- 			lru_set_gen_flags(&new_flags, gen);
-+		lru_clear_idle_flags(&new_flags);
- 		if (new_flags == old_flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-@@ -1041,11 +1059,13 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
- 				   const vma_flags_t *vma_flags, int *new_gen,
- 				   int *old_refs, int *new_refs, int *type)
- {
--	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-+	unsigned long new_flags, old_flags;
- 	unsigned int refs;
- 	int old_gen, max_gen;
- 	unsigned long max_seq;
- 
-+	lru_clear_idle_page_ext(folio);
-+	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		max_seq = READ_ONCE(lruvec->lrugen.max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
-@@ -1071,6 +1091,7 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
- 			*new_refs = min(refs, LRU_REFS_MAX);
- 			lru_set_refs_flags(&new_flags, *new_refs);
- 		}
-+		lru_clear_idle_flags(&new_flags);
- 		if (new_flags == old_flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-
----
-base-commit: 68d9de88d78d51fdc175aef5cb7b8be61336bc86
-change-id: 20261210-mm-mglru-clear-idle-214fb81a957d
-
--- 
-Aveline Noir <jm5905938@gmail.com>
-
+> +/*
+> + * The connection state stops this request before it is validated. Answer
+> + * it with STATUS_CONNECTION_DISCONNECTED.
+> + *
+> + * A request that is signed or encrypted is validated, and a signed one has
+> + * its signature checked, against its session, which must be valid and the
+> + * one named in the request. Then the request has used its MessageId, so it
+> + * is charged and granted credits like any other request, and the response
+> + * is signed, or encrypted by the caller.
+> + *
+> + * Any other request is not validated and not charged, and its response is
+> + * not signed. The response ends the work, so it carries the credits that
+> + * the earlier commands of a compound were granted.
+> + *
+> + * A single request that is signed or encrypted, or whose session requires
+> + * signing or encryption, gets no response if it could not be verified. This includes a
+> + * SESSION_SETUP, which has no session here. A later command of a compound
+> + * is still answered: the previous response already points to a next one,
+> + * and dropping the message would also drop the responses to the commands
+> + * before it.
+> + */
+> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
+> +{
+> +       struct ksmbd_conn *conn = work->conn;
+> +       struct ksmbd_session *sess = work->sess;
+> +       bool signed_req = false, charged = false, verified = false;
+> +       struct smb2_hdr *hdr;
+> +
+> +       if (conn->ops->is_sign_req)
+> +               signed_req = conn->ops->is_sign_req(work,
+> +                                                   conn->ops->get_cmd_val(work));
+> +
+> +       /*
+> +        * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
+> +        * set before the session becomes valid.
+> +        */
+> +       if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
+> +           (work->encrypted ? sess->enc : signed_req)) {
+> +               u64 sess_id;
+> +
+> +               hdr = ksmbd_req_buf_next(work);
+> +               sess_id = le64_to_cpu(hdr->SessionId);
+> +               if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
+> +                   !ksmbd_verify_smb_message(work)) {
+> +                       charged = true;
+> +                       verified = work->encrypted ||
+> +                                  conn->ops->check_sign_req(work);
+> +               }
+> +       }
+> +
+> +       if (!verified && !work->next_smb2_rcv_hdr_off &&
+> +           (signed_req || work->encrypted ||
+> +            (sess && smb2_sess_needs_protection(sess))))
+> +               work->send_no_response = 1;
+> +       else
+> +               conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
+SMB2 CANCEL must not be answered. This path bypasses smb2_cancel() and
+pins a reply. Please suppress the response for a standalone CANCEL
+here.
+> +
+> +       if (verified && !work->send_no_response) {
+> +               if (!ksmbd_set_failed_rsp_credits(work)) {
+> +                       charged = false;
+> +               } else {
+> +                       verified = false;
+> +                       if (!work->next_smb2_rcv_hdr_off)
+> +                               work->send_no_response = 1;
+> +               }
+> +       }
+> +       if (charged)
+> +               ksmbd_charge_req_credits(work);
+> +
+> +       if (work->send_no_response || !conn->ops->set_rsp_credits)
+> +               return;
+> +
+> +       smb2_end_compound_rsp(work);
+> +       hdr = ksmbd_resp_buf_curr(work);
+> +       hdr->CreditRequest = cpu_to_le16(work->credits_granted);
+> +       if (verified && !work->encrypted)
+> +               conn->ops->set_sign_rsp(work);
+> +}
+> +
