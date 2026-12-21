@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874767;
-	b=5Mjf9EbWRSjJPXvrxJAgwYTEgI6nzh56qNVFQjZG6jJ6JaujEV6PxSdWxh/d5AGPz5kL
-	 iOZX/qm9rGEycgeURD6s4EMjwU2GK7Xf36w6leVSXbu9aeJcKY4qVOLHEVKu8J21BwWIu
-	 8tGmll0A5FFtb1kUtHpC0hfAkBnT3UJiNHU2vh06Y1DiobP3TBVOnRB2qbTkfb3Fyc8u7
-	 7k0t2Hvsu0nk92LeRxsJbYpQxucmHjlvOLkwNWZbv2Iv7uuwqxJnXOXQidm+DAuIR6K33
-	 hXEk9Asukqrv1+dOYd8Al0v3uFnrTSLKwk5MCClwTN9EmbvaC/aXxZdFgixa8UFXUCQ==
+	t=1797874774;
+	b=QxFT0rz/9cSuT693T8fLYfDEE2bqIlLinFfNmPWC6D55c/34ff0nh3Jj96VqyC6nM97A
+	 PrLZYQEye/kYECleO6rVZZjCpQF8W0m6XIqlfHTsJ8o0qbwqjZv6toVBuFDE/ttH2cBtQ
+	 B8KvqK4yz4swzzTc0I3cKz3ne/f8NuInzMSHyqd8MqmOOTaYvYDvsGj/PgdQhVoibq9xA
+	 SyuaVTIU2hRWrwXYyPuRvGUfwUbtjcs4a36lETDKuD/spUh2yzS0DMpOMxl7s0gXVmJgN
+	 7NbMKc7evNPF/s7d2nVnovNOrDj82+bJX1o4g8svtsSb7+207BFG9QXgHJ1YsmwhsKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874774;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=TsUj6QETJMx/S+lCEGeTQGeNbdQEH8w1ax+X7SML7HY=;
-	b=PUqiI4M6WXgc7Pm2rjB7t6ZzRRfZFfGwo9F9x4ibiPWSfjEEJbNOplJ+sDhVkjl4EdUk
-	 j39yHKSAMDxM8Jv5WF81ouCVAglI1rvu/Gw0Ky3PC3R1ZlJTv3VAEVrM8trm2a6/8gQ1H
-	 4V4d8H7kvNJujC77sV2BlSY2TKMI6N8COGukHwRzeDzZbzA7A+pQC4H+Rvev1WuHbtHDD
-	 E9uQCCCaNb2Sb4YLix4ItFkckIOXNiZHFV5q6ngziZ9PH0MekrY8nAAOTQ/f3izo3AtW9
-	 Ov0JvXbm8osS03ocWVHYng3AW6tmloFby8GQIcZkgdzCS7hyDGennUNzey2htE7XZrA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
+	b=xpmYV3Yo1Soujp9JDmqwtbsURK6e3KTnBGsdwbBUc63Qb6OIin0gFLrZMuAem/ncQkVh
+	 ufXxaqv6irXSkaDmHskFNOOfrWDcE6ARKEfbhTGyUMWHgdHySzzRDzw3GaTZalnEe8t+I
+	 SC/IjLX5vmuqQ26A0rSuSeNdT5eDiIdmdRpd9VeWytN31c12O8AawScI3L3l7q64+065D
+	 u0z1/ZnLd886dD3CQen/bcCkbo3Crr/kBsBE/GwsdoIlxOvkUiHvDo5Y8Qak24ge2sJIp
+	 aFYJ0D0+3UeeOVMkswrbFhtDYW2s9YOUguuq4eio54OR18E0am6EUGROK1oTjn95nuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLhR0W3Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F3A61464AA;
-	Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40A56148050;
+	Mon, 21 Dec 2026 17:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLhR0W3Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C7C1F000DA;
-	Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685D61F000DA;
+	Mon, 21 Dec 2026 17:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874767;
-	bh=TsUj6QETJMx/S+lCEGeTQGeNbdQEH8w1ax+X7SML7HY=;
+	s=k20260515; t=1797874774;
+	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SLhR0W3Z+mNctsKbvZB2p611vKeiHY9ok5i7gVdL/7tKOvQJba7IIt3EdliRiR5JZ
-	 j9XT1k3no7TvbvCkS7QQiaHPCHg2Z1C3xKlVDWQCVEpwoGkANy14qQT92ayS2/5sl+
-	 zIcG/eEH5EK34yNTE1F4vluiTCqUu+/SOQwTwdg0TbzEWUHwkAwG8KTWJaP5e+riCY
-	 fWnQ6JOHPj6Cu0X9j5+Zm5EPu8tIHVbhKDDzdwRU2BW0hsJ/IzqbTzGua/brESVFZ4
-	 vMCMGj14aCoBCFOeyvpu9BAEGgmx6OohTRFTNDbT6c4JpcblyE2LwXeZPfzgvNNaPt
-	 QTm7FHshf8pOA==
+	b=hkSn9tp5VqtxzPPUT6RpOmtLZo1yAJVQyklTblFnBMDL9S+X5gT60LbPo4r2dYM8+
+	 Mbnt+zvpslcA+Vbeg0RCezRJi42CsATR3z+j4Qhk1Whs351Vu4p583ko12g3RF7ln4
+	 fYVgaEAoC13+WwgG+I6gZdr5hKOPO1aK2Sl6MJBg6rJ4HuT0lFhopmohklSGQO3bQq
+	 w5S9P5IV9opYUuCgZm8BaOgEsPIO3ictHjPxiPLk8BDTgL0C3EpbUR7E1uQiuZ9BvO
+	 UJqjX8qr4t82gglvcYUpNvhQI3YS5QaMP7vmLtjMv5RwtwzyXP/2/UmZoZ/uEW9I4r
+	 8ZEp9YVWojZ4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Bob Song <songxiebing@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	platform-driver-x86@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] tools/power/x86/intel-speed-select: Increase wait time after SST PP level switch
-Date: Mon, 21 Dec 2026 12:02:45 -0500
-Message-ID: <20261221171316.1184659-850-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda: Reset response counter when a verb times out
+Date: Mon, 21 Dec 2026 12:02:49 -0500
+Message-ID: <20261221171316.1184659-854-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,266 +65,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Bob Song <songxiebing@kylinos.cn>
 
-[ Upstream commit 8f91d453a541026ff7d00d9daa634228c8a2bf45 ]
+[ Upstream commit 51ee6ce2418cb41698f1bfb9fc2f08d0e274c68e ]
 
-After an Intel Speed Select Performance Profile (SST PP) level switch, hardware
-takes time to update the HWP CAPABILITIES register. The current 2 ms wait time
-is insufficient on some platforms, leading to stale capability readings.
+On some controllers the HDA link reports a verb timeout and the driver
+falls back to polling mode.  After that, every subsequent verb sent to
+that codec address keeps timing out (roughly one second per verb), while
+the hardware itself looks perfectly healthy: the RIRB write pointer keeps
+advancing, interrupts are still delivered, and verbs that carry no reply
+payload -- notably writes -- still take effect on the codec.
 
-Increase the wait time to 10 ms. Because level switching is an infrequent operation
-done only during configuration and not in a fast path, the slight delay has
-negligible impact.
+The reason is that bus->rirb.cmds[addr] is incremented for every verb and
+only decremented in snd_hdac_bus_update_rirb() when a matching RIRB
+response is read, without any rollback for a response that never arrives.
+A controller that cannot fall back to the single-command mode
+(chip->fallback_to_single_cmd == 0, e.g. the ACPI platform, Tegra and CIX
+controllers) returns an error right away and never performs the bus reset
+that would reinitialize CORB/RIRB and clear the counter, so a single lost
+response leaves bus->rirb.cmds[addr] non-zero forever.  Each following
+verb then still gets one response that only brings the count back to the
+stale baseline of 1, and snd_hdac_bus_get_response() keeps timing out even
+though the codec answers normally.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Handle it in the core helper snd_hdac_bus_exec_verb_unlocked(): whenever
+get_response() reports an error, reset the pending counter for the codec
+address, so a late response is simply treated as a spurious response and
+the following verbs recover.  Doing it here covers all HD-audio
+controllers instead of relying on each controller's fallback setting.
+
+Add a small helper snd_hdac_bus_reset_response_counter() for this.
+
+Signed-off-by: Bob Song <songxiebing@kylinos.cn>
+Link: https://patch.msgid.link/20261010082724.1653199-1-songxiebing@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: tools/power/x86/intel-speed-select: Increase wait
-time after SST PP level switch (v7.3.6 tree)
+## Verdict: backport ALSA: hda: Reset response counter when a verb times
+out (mainline 51ee6ce2418cb) to v7.3.6
 
-This is a borderline YES. The patch changes one line in a userspace tool
-(a 2 ms wait becomes 10 ms) to work around a hardware timing problem. It
-cannot affect the kernel and applies cleanly to this tree. The benefit
-is limited: it only shows up with the `-o` option, and no user report
-backs it.
+**Bug and impact.** Every verb sent through CORB/RIRB increments
+`bus->rirb.cmds[addr]`. The counter only goes down when a matching RIRB
+response arrives, and nothing rolls it back when a response is lost.
+Only the Intel controller sets `fallback_to_single_cmd`, so on every
+other HDA controller (Tegra, ACPI, CIX and the rest) a timeout returns
+`-EIO` with no bus reset. One lost response then leaves the counter
+stuck at 1 or more for good. Every later verb to that codec waits out
+the full 1 second in `snd_hdac_bus_get_response_rirb()`, even though the
+codec answers normally. Audio on that codec stays degraded or unusable
+until reboot. This is a lasting, user-visible failure on real platforms,
+including NVIDIA Tegra.
 
-## Phase 1: Commit message
+**The fix.** It adds a 3-line helper that zeroes `bus->rirb.cmds[addr]`
+under `reg_lock`, and calls it in the two error paths of
+`snd_hdac_bus_exec_verb_unlocked()`. A response that arrives late is
+then logged as "spurious" by the existing rate-limited message and
+dropped.
 
-- **1.1 Subject:** Subsystem is `tools/power/x86/intel-speed-select`.
-  The action verb is "Increase". The claimed intent: give the hardware
-  enough time to update HWP CAPABILITIES after an SST-PP level switch.
-- **1.2 Tags:**
-  - Signed-off-by: Srinivas Pandruvada, the tool's author and
-    maintainer.
-  - Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-  - There is no Fixes:, Reported-by:, Tested-by:, Link: or Cc: stable
-    tag.
-- **1.3 Body:** After an SST-PP level switch, the hardware takes time to
-  update the HWP CAPABILITIES register. The current 2 ms is too short on
-  some platforms (not named), so the tool reads stale capabilities. The
-  wait becomes 10 ms. The commit argues this is harmless because level
-  switching is rare and not a fast path.
-- **1.4 Hidden fix?** Yes. This is a hardware timing workaround: reads
-  that happen too early return stale data.
+**Stable rules check:**
+1. Obviously correct and tested: PASS. Small and easy to read; Takashi
+   Iwai applied it after v1→v3 review, and v3 is the version that went
+   in.
+2. Real bug: PASS. A permanent per-codec timeout after one lost
+   response.
+3. Important: PASS. HDA audio stops working properly, with about 1 s of
+   stall per verb.
+4. Small and contained: PASS. About 25 lines across 3 files in
+   `sound/hda/core`.
+5. No new features or APIs: PASS. The helper is internal (declared in
+   `local.h`, not exported).
+6. Applies to this tree: PASS. It applies cleanly.
 
-Record: the commit fixes stale hardware capability reads by lengthening
-a delay. It names no platform and has no reporter.
+**Risks:**
+- If a response comes back late, right after the next verb is issued,
+  that next verb could read the stale value. This is minor compared with
+  the current state, where the codec is broken until reboot.
+- On Intel, the timeout path already resets the bus or switches to
+  single_cmd mode. Zeroing the counter there just repeats work the reset
+  already does, so it changes nothing.
 
-## Phase 2: Diff analysis
+### Phase notes
+- **Phase 1:** Subject "ALSA: hda: Reset response counter…" is an
+  implicit fix. Tags: author SoB, Link (v3), maintainer SoB from Takashi
+  Iwai. No Reported-by or Fixes tag. The body explains the mechanism
+  (counter increments with no rollback, no bus reset when fallback is
+  off) and the symptom (about 1 s timeout per verb, permanently). It is
+  a real bug fix.
+- **Phase 2:** In `bus.c`, the error branches of both `get_response()`
+  calls now reset the counter. In `controller.c`, the new helper
+  `snd_hdac_bus_reset_response_counter()` bounds-checks `addr` and takes
+  `reg_lock` with irqs disabled, the same locking that
+  `get_response_rirb` uses. Bug class: state/accounting logic leading to
+  a lasting hang-like failure. Fix quality is good; it is minimal.
+- **Phase 3:** The counter logic dates back to the original hdac core
+  and is present in 7.3.6. No prerequisites: `guard()` locking is
+  already in this tree (39f374ce54ca2). Mainline has no follow-up or
+  revert after 51ee6ce2418cb. The fix is standalone. The author is an
+  occasional contributor; the maintainer applied it.
+- **Phase 4:** `b4 dig -a` shows v1 (2026-10-09), v2 and v3
+  (2026-10-10); the applied commit is v3, the latest. I did not read the
+  full review thread or check the stable list.
+- **Phase 5:** Caller is `codec_exec_verb()` in
+  `sound/hda/common/codec.c:51`, which every HDA codec access goes
+  through. It runs on the normal path (probe, mixer, jack, PM),
+  reachable through ordinary audio use. `rirb.cmds[addr]` is decremented
+  only in `snd_hdac_bus_update_rirb()` and zeroed only in
+  `snd_hdac_bus_init_cmd_io()`, which confirms the commit message's
+  analysis.
+- **Phase 6:** The tree is v7.3.6 and the buggy code is present
+  unchanged (`bus.c:104-133`, `controller.c:243`, `:290-293`). `git
+  apply --check` of the mainline patch: CLEAN. No equivalent fix is
+  already in the tree.
+- **Phase 7:** `sound/hda` is an IMPORTANT subsystem, since HDA audio is
+  on most x86 and many ARM platforms. It is actively maintained.
+- **Phase 8:** Affected: all non-Intel HDA controllers, plus Intel
+  during transient conditions. Trigger: any single lost RIRB response.
+  Severity: HIGH, because audio on that codec stays broken. Benefit is
+  high and risk is low.
 
-- **2.1 Inventory:** One file, `isst-config.c`, one line changed
-  (+1/-1), in `set_tdp_level_for_cpu()`. It is a single-line surgical
-  change.
-- **2.2 Code flow:** The wait only runs when `force_online_offline &&
-  id->cpu >= 0`, which means `perf-profile set-config-level -l N -o`.
-  - After the wait, the tool calls `isst_adjust_uncore_freq()`. The TPMI
-    version reads uncore frequencies through an ioctl and does not touch
-    HWP CAPABILITIES.
-  - It then reads the core mask.
-  - If cgroup v2 isolation is not used, it onlines or offlines CPUs and
-    calls `adjust_scaling_max_from_base_freq()`. That function reads
-    `cpufreq/base_frequency`.
-  - In `intel_pstate`, `show_base_frequency()`
-    (`drivers/cpufreq/intel_pstate.c:832`) takes the CPPC guaranteed
-    value or `HWP_GUARANTEED_PERF(MSR_HWP_CAPABILITIES)`. So a stale MSR
-    gives a stale `base_frequency`.
-- **2.3 Mechanism:** Category h, a hardware timing adjustment. The tool
-  reads a hardware register before firmware has updated it after the
-  level change.
-- **2.4 Quality:** Obviously correct. The only cost is 8 ms more sleep
-  in a rarely used configuration command. Kernel regression risk is
-  zero.
-
-Record: a delay workaround; regression risk is essentially nil.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** The `usleep(2000)` line traces to 14f0cf6cfa53a (2023,
-  code moved). `git log -S` shows it was first added in f981dc171c04c,
-  "Set scaling_max_freq to base_frequency" (December 2020, about v5.12).
-  The short wait has been in place since then.
-- **3.2 Fixes: tag:** None, so there is nothing to follow.
-- **3.3 Related changes:** Upstream it sits in a small batch:
-  e31e445b6ca10 (macro name), cd0342cbad708 (BIT() UB), 346629565a356
-  (clean target), 8f91d453a5410 (this patch) and 0e264bd2743cd (v1.27
-  release). None of them is a prerequisite. The patch stands alone.
-- **3.4 Author:** Srinivas Pandruvada maintains the tool and writes all
-  its version-bump commits.
-- **3.5 Dependencies:** None. The pre-image blob `2faff1aead526` is
-  exactly the file in v7.3.6.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -c 8f91d453a5410` found nothing; lore searches failed
-  with "Server returned an error". A `lei` search of Srinivas's intel-
-  speed-select mail since September 2026 found no standalone posting of
-  this patch. It reached mainline through his GIT PULL "for-
-  sst-v7.4.rc1" (28 Sep 2026, Message-ID 645699e90b0c…@intel.com). Ilpo
-  replied "Pulled into review-ilpo-next. Thanks." on 2 Oct 2026.
-- **4.2** There was no review discussion. It went in through the
-  maintainer's own pull.
-- **4.3** There is no bug report or Reported-by:.
-- **4.4** The batch is independent cleanups and fixes plus a version
-  bump.
-- **4.5** I found no discussion of this patch on the stable list.
-
-## Phase 5: Semantic analysis
-
-- **5.1** Only `set_tdp_level_for_cpu()` changes.
-- **5.2** Its callers are `set_tdp_level()`, which iterates over target
-  CPUs or power domains. That handles the `perf-profile set-config-
-  level` command.
-- **5.3** The functions that depend on the wait are
-  `adjust_scaling_max_from_base_freq()` (which reads `base_frequency`,
-  derived from HWP CAPABILITIES) and CPU online through
-  `set_cpu_online_offline()`.
-- **5.4** The path is a root or privileged admin command
-  (`check_privilege()`). It is not reachable by unprivileged users and
-  has no security angle.
-- **5.5** This is the only post-switch wait in the tool.
-
-Note on the impact: `adjust_scaling_max_from_base_freq()` only acts if
-`scaling_max_freq < base_freq || no_turbo()`. When turbo is off, it
-raises the limit regardless of the value read. So the stale read mainly
-matters with turbo on and a lowered `scaling_max_freq`. The fact that
-`intel_pstate` reads HWP capabilities when a CPU comes online, right
-after this wait, is plausible but I have not verified it.
-
-## Phase 6: This tree
-
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). `usleep(2000)` is at
-  `tools/power/x86/intel-speed-select/isst-config.c:1548`, and the bug
-  is present.
-- **6.2** `git apply --check` passes, so the patch applies cleanly.
-- **6.3** There are no intel-speed-select commits in v7.3..v7.3.6, and
-  the upstream commit is not in this tree.
-
-## Phase 7: Subsystem
-
-- **7.1** This is a userspace tool for Intel Xeon SST, shipped by
-  distros in their kernel-tools / linux-tools packages. It is peripheral
-  and only matters on server platforms.
-- **7.2** It gets moderate activity, with one release every few months.
-- **Precedent:** Stable has taken fixes for this tool before. "Fix file
-  descriptor leak in isolate_cpus()" went to 6.12.y and 6.18.y, and
-  "Harden daemon pidfile open" went to 6.12.y, 6.18.y and 7.1.y.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** Users of SST-PP level switching with `-o` on
-  Intel server platforms that update HWP CAPABILITIES slowly.
-- **8.2 Trigger:** An admin-run configuration command. It happens every
-  time on an affected platform.
-- **8.3 Failure mode:** The tool reads stale frequency capabilities, so
-  frequency limits can be wrong after a profile switch. That is a
-  performance or configuration error, not a crash or corruption.
-  Severity is low to medium.
-- **8.4 Risk and benefit:** The benefit is modest. The risk is
-  essentially zero: one constant in a userspace sleep, with no kernel
-  code involved.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a hardware timing workaround by the vendor maintainer.
-- It changes one line, has no dependencies and applies cleanly.
-- The bug has been present since v5.12.
-- Stable has taken fixes for this tool before.
-- It cannot introduce a kernel regression.
-
-**Against:**
-- No user report, and the affected platforms are not named.
-- The effect is narrow (the `-o` path only) and limited to performance
-  or configuration.
-- There was no public review, because it came in through a pull.
-
-**Unresolved:** I could not identify which platforms need the 10 ms wait
-or confirm how the stale CPU-online read shows up for users.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. It is trivially correct and the
-   maintainer shipped it in v1.27.
-2. Fixes a real bug: PASS. The vendor says some platforms read stale
-   values.
-3. Important issue: FAIL. It is a performance or configuration problem,
-   not a crash or corruption, though it is offset by the hardware-
-   workaround exception below.
-4. Small and contained: PASS, one line.
-5. No new features: PASS.
-6. Applies to this tree: PASS (clean apply verified).
-
-**Exception category:** A hardware timing workaround (a delay adjustment
-for hardware behaviour).
-
-**Decision:** The benefit is modest, but the risk is zero, the fix is a
-vendor-provided hardware timing workaround, and stable already takes
-fixes for this tool. On balance that favours backporting.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 8f91d453a5410 with `git show`. Tags
-  are only the two SoBs; there is no Reported-by:, Link: or Fixes:.
-- [Phase 2] Read `set_tdp_level_for_cpu()` (lines 1544-1594). The wait
-  runs only on the `force_online_offline` path; next come the uncore
-  adjust, the core mask read, then cgroup v2 isolation or online/offline
-  plus `adjust_scaling_max_from_base_freq()`.
-- [Phase 2] `drivers/cpufreq/intel_pstate.c:832`:
-  `show_base_frequency()` takes the CPPC guaranteed value or
-  `MSR_HWP_CAPABILITIES`, which confirms where the stale value comes
-  from.
-- [Phase 2] `isst-core-tpmi.c:641`: `tpmi_adjust_uncore_freq()` uses the
-  `ISST_IF_GET_PERF_LEVEL_INFO` ioctl and does not read HWP caps.
-- [Phase 3] `git blame` gives 14f0cf6cfa53a. `git log -S"usleep(2000)"`
-  gives f981dc171c04c (December 2020).
-- [Phase 3] `git log master -- tools/power/x86/intel-speed-select/`
-  shows the batch (e31e445b6ca10, cd0342cbad708, 346629565a356,
-  8f91d453a5410, 0e264bd2743cd), with no prerequisites.
-- [Phase 4] `b4 dig -c 8f91d453a5410 -a`: the lore server returned
-  errors and nothing matched.
-- [Phase 4] A `lei q` search for Srinivas's intel-speed-select mail
-  since 2026-09-01 found the GIT PULL "for-sst-v7.4.rc1" listing this
-  patch, and Ilpo's "Pulled into review-ilpo-next" reply. No standalone
-  posting or review was found.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
-  ancestor 8f91d453a5410 HEAD` says it is not in the tree.
-- [Phase 6] `HEAD:isst-config.c` is blob 2faff1aead526, matching the
-  patch's pre-image. `git apply --check` succeeds.
-- [Phase 7] `git log v<ver>..stable-push/linux-<ver>.y` shows intel-
-  speed-select fixes in 6.12.y, 6.18.y and 7.1.y (fd leak, pidfile
-  hardening).
-- UNVERIFIED: which platforms need more than 2 ms; how much stale HWP
-  caps affect `intel_pstate` init when CPUs are onlined right after the
-  wait.
+### Verification
+- [Phase 6] `git describe HEAD` gave v7.3.6. Read `bus.c:100-133` and
+  `controller.c:225-360`; the code is unchanged from the patch's
+  preimage.
+- [Phase 2/5] `grep fallback_to_single_cmd` finds it set only in
+  `sound/hda/controllers/intel.c:1826`. `azx_rirb_get_response()`
+  returns `-EIO` with no reset when it is 0 (`common/controller.c:805`).
+- [Phase 5] Caller confirmed: `sound/hda/common/codec.c:51`.
+- [Phase 3] `git log origin/master` in `~/linux`: commit 51ee6ce2418cb
+  is upstream, with no later fix or revert touching these files.
+- [Phase 4] `b4 dig -a`: v1, v2 and v3 exist; the applied version is v3.
+- [Phase 6] `git apply --check` of the upstream patch on 7.3.6: clean.
+- UNVERIFIED: I did not read the reviewer comments on v1/v2, how often
+  responses are lost on non-Intel hardware in practice, or the stable
+  list history.
 
 **YES**
 
- tools/power/x86/intel-speed-select/isst-config.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/hda/core/bus.c        |  6 +++++-
+ sound/hda/core/controller.c | 19 +++++++++++++++++++
+ sound/hda/core/local.h      |  2 ++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/tools/power/x86/intel-speed-select/isst-config.c b/tools/power/x86/intel-speed-select/isst-config.c
-index 2faff1aead526..e1aa4c2853b3f 100644
---- a/tools/power/x86/intel-speed-select/isst-config.c
-+++ b/tools/power/x86/intel-speed-select/isst-config.c
-@@ -1545,7 +1545,7 @@ static void set_tdp_level_for_cpu(struct isst_id *id, void *arg1, void *arg2, vo
- 		struct isst_pkg_ctdp_level_info ctdp_level;
+diff --git a/sound/hda/core/bus.c b/sound/hda/core/bus.c
+index 5ccfa0b6c7ca9..1c570b4c1588e 100644
+--- a/sound/hda/core/bus.c
++++ b/sound/hda/core/bus.c
+@@ -121,11 +121,15 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
+ 			break;
+ 		/* process pending verbs */
+ 		err = bus->ops->get_response(bus, addr, &tmp);
+-		if (err)
++		if (err) {
++			snd_hdac_bus_reset_response_counter(bus, addr);
+ 			break;
++		}
+ 	}
+ 	if (!err && res) {
+ 		err = bus->ops->get_response(bus, addr, res);
++		if (err)
++			snd_hdac_bus_reset_response_counter(bus, addr);
+ 		trace_hda_get_response(bus, addr, *res);
+ 	}
+ 	return err;
+diff --git a/sound/hda/core/controller.c b/sound/hda/core/controller.c
+index b37ae60621581..cd236a54d8591 100644
+--- a/sound/hda/core/controller.c
++++ b/sound/hda/core/controller.c
+@@ -396,6 +396,25 @@ int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
+ }
+ EXPORT_SYMBOL_GPL(snd_hdac_bus_get_response);
  
- 		/* Wait for updated base frequencies */
--		usleep(2000);
-+		usleep(10000);
++/**
++ * snd_hdac_bus_reset_response_counter - reset the pending response count
++ * @bus: HD-audio core bus
++ * @addr: codec address
++ *
++ * Drop the number of commands that are still waiting for a response from
++ * the given codec address.  This is called when a verb is known to be dead,
++ * e.g. after a response timeout, so that a lost response won't leave the
++ * counter non-zero forever and block all later verbs to the same codec.
++ */
++void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus, unsigned int addr)
++{
++	if (addr >= HDA_MAX_CODECS)
++		return;
++
++	guard(spinlock_irq)(&bus->reg_lock);
++	bus->rirb.cmds[addr] = 0;
++}
++
+ #define HDAC_MAX_CAPS 10
+ /**
+  * snd_hdac_bus_parse_capabilities - parse capability structure
+diff --git a/sound/hda/core/local.h b/sound/hda/core/local.h
+index 5f03b203c4163..b9e58395decb0 100644
+--- a/sound/hda/core/local.h
++++ b/sound/hda/core/local.h
+@@ -16,6 +16,8 @@ int snd_hdac_bus_add_device(struct hdac_bus *bus, struct hdac_device *codec);
+ void snd_hdac_bus_remove_device(struct hdac_bus *bus,
+ 				struct hdac_device *codec);
+ void snd_hdac_bus_queue_event(struct hdac_bus *bus, u32 res, u32 res_ex);
++void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus,
++					 unsigned int addr);
+ int snd_hdac_bus_exec_verb(struct hdac_bus *bus, unsigned int addr,
+ 			   unsigned int cmd, unsigned int *res);
  
- 		/* Adjusting uncore freq */
- 		if (!is_dmr_plus_platform())
 -- 
 2.53.0
 
