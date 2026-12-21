@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874759;
-	b=N1W31OcoGCAp01fhNoCl6s6vy2RtCBuwL0A7+cbkv4oFV3+AdOoYJ4QHgCOnZp9hDBiM
-	 6AwCT9taJBlBc3y/8JWyTvJtc7/OlZka3KMqpucz6xjbN9g7M2PZ+xOd4jyzjTv18Keye
-	 BR0lR8u6H4P8irGoX+i6+Dr3w7gWBGWc32zBjB07iKOiGoltTJweILRqntbWHZqpdFmaF
-	 47AGyJ7QXSBZ5eZvUvisMVQB/EeX/QWXzp5joOBoySydUofTXBVWY/1cvtazuB1f+ECMH
-	 Z6+9+DFbrxRNgWt+wSdcVd5Kf3awB6gWTtK2j2EJOMiapygilsy5ihwYs7KtoXDRPCQ==
+	t=1797874766;
+	b=XBUscLt/SQDqzPhsoNW8dFVaDYLRgGW990MNh14q4CcUtu8STPsXbLG3BAwZQbDf7LMs
+	 HBsQpliQZ3JAxXNTIMMWJYiYF6RTYME/eWuqstIEAoeqsozha3pM629014b83kI0XYvWs
+	 Rbm8ODzEJ5LV1DAxyR0O4B2QHxxm/TcbdT0Mvjr+zzxsZmWmyilY1Ysu1KebYyzNq6udR
+	 SIip9Xe6oPCVRYveKkyMyOeerB+WueM/KdlfRIhftdSELzu5NL6Ty6aelvJ6k3DYtFkTF
+	 A4HSBGmsA0+80EGcaFsFHVFNdGkz5Qt3bCjjfPkorPUDN5n/ox2+8yCDruWvkcnNErA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zoQxXB/pi4KHON7VwN3Ie0ohX2d/rERLJH8jg451TtE=;
-	b=Wa+yB+ds23k2M8C1NWMt2rKSlQJ6wstI061uKFJM4sq2W7aFepa20Q8/0H/fQEgGfEtG
-	 9kyEyp+BW97GouarkYlW/765qdWQ5e074hB6ZQqD7Mqbuw32GwnJmcX7Nm8Mm2FkwBcfU
-	 Q3lisgFdPPJF2rdnG2KebXtTnH9+4O3derfSVVh4KcXGHSFaQE+wZ93uxMB36zuxjh11g
-	 rPymFXbalNhmDmZzgyd+rvG1sVhX5st2FBf9XS/9+fyydgjpj1olA1Rn1V0gNk78IrANL
-	 LgZM/005+CUZ+LdnNCy04DK9Ay88j4P16tHuhjsZdM1NDyEH8vMd1AkucqCQmhsCwoA==
+	bh=z9wv10QYmOPPV6jsV3tBkulaFOhwdN1qyMBCZ/hNFdI=;
+	b=NuGCEhhIREGUx89FHTIm7+a7PiwXJQJ+EeIkOvXsntqk6N2lDbURMMIcm6I0eMs29GS+
+	 dBtB4NtPWw5yjii4chfm8pg4nqpTutHedNgfG4oU8nlbCgH4OlZn+vFgeeq8VVL8KFOS9
+	 knfyplRwMFJTn8ZuRAIlQ+gqJ8pM+qMsRduZ/wzK+/MFWL8NKTtc7pp2d6A0mjsxoPntr
+	 9cl8Pq7GnlCvlAovTacN6YaYscH6Rl4qpZq9Wj/uX5c699oQrLkPM5qDuEK5/hxPen7B6
+	 2fXZAU/AxPglPzHxcxDWAuAqvWAXRHasZaqqxkgzSYbTm8pE8wa7BtSVIqND5zDUMiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6wr8bEz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1lbMKz3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D94360B90B6;
-	Mon, 21 Dec 2026 17:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94A3606B9BD;
+	Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6wr8bEz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADEE81F000DC;
-	Mon, 21 Dec 2026 17:39:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1lbMKz3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 364F51F000D9;
+	Mon, 21 Dec 2026 17:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874758;
-	bh=zoQxXB/pi4KHON7VwN3Ie0ohX2d/rERLJH8jg451TtE=;
+	s=k20260515; t=1797874766;
+	bh=z9wv10QYmOPPV6jsV3tBkulaFOhwdN1qyMBCZ/hNFdI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j6wr8bEzIvowjA2uwa2w+UHqV/QROt31wYoO59bJT3MUMAJtmnmdgb9QOGDd1YX/x
-	 ehPPM543ftOlcoBmvCVqwBrjX1xJdThrSTOjHRvVnIpoL2TKb/ITfPiX+DW9zfkQwK
-	 D0bRlkd1vuGY+w3DipMT0Q+5drpjQjAUpb9giVgWCoISNwncBmID/M2yxi99iVgtH0
-	 ehLU+I6+8a2pfrEDveUmMc0gQnLmTmebbqasZlUceQhogTZpdB0ehuTTef94ZoTJsq
-	 iMXyR2Tb/Uzpeeq9wkoPo6DTokYNiRYvswf2yKIndKHk4an0t/DWJ1WbhPDi/B8Efv
-	 AODZweMoEGX1g==
+	b=f1lbMKz3HG27x4/30T57Fv9C6CteI60bGbV6HdmIEvLyHaHHlmtU1Zqm+ysxvy2V8
+	 +f7QoAPEvPcimKG8msiP0ubKo6d9GZY0gweE+j9UX1GctX6rHf6dxFEWB+Ebo9dn63
+	 5i86Ty2VoyGLMycRBU6pRIoQ9p9Y0EUl1nedtID2ocYawZn0yFQCiBoBEsWmpqyAct
+	 cCwzjCepDYOaYC/YLa7NTHaMQTLtWXERrQ87lDti/n32FPrrd964PX1XB54XtG5Ihi
+	 y0Rrh6PbJrRRc9+SLyMAWFQUMbBb88xkuMw/49FQ3z7W7uNulOM3h7SfCFA1ripXbr
+	 NokEUomjhILCg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiri Kosina <jkosina@suse.com>,
-	synonym <20000l@pm.me>,
+Cc: Andrew Udvare <audvare@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: asus: add keyboard dock of the ASUS Transformer Book T302CHI device ID
-Date: Mon, 21 Dec 2026 12:02:39 -0500
-Message-ID: <20261221171316.1184659-844-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix speaker dropouts on MSI GE66 Raider 11UE
+Date: Mon, 21 Dec 2026 12:02:44 -0500
+Message-ID: <20261221171316.1184659-849-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,288 +71,422 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiri Kosina <jkosina@suse.com>
+From: Andrew Udvare <audvare@gmail.com>
 
-[ Upstream commit 428c3c7d838a5f55cca4bbd46119457549cad6d8 ]
+[ Upstream commit e6e5b688f2aa5c899fe6d9d89eaffb4bd8d82e51 ]
 
-synonym reports: "The dock (USB 0b05:182f) reports brightness on the ASUS
-vendor usage page 0xff31, usages 0x10 and 0x20, which hid-asus already maps to
-KEY_BRIGHTNESSDOWN / KEY_BRIGHTNESSUP. Because the device is not in
-asus_devices[], it is claimed by hid-generic, which ignores the vendor page
-entirely, so Fn+F5 and Fn+F6 produce no input events at all - not even a
-scancode. Keys on the standard consumer page (volume) on the same device work
-fine, which makes this look like a backlight or ACPI problem rather than a HID
-one."
+The speakers on this laptop are driven by a Realtek ALC1316 smart amplifier
+sitting behind the ALC298 processing-coefficient tunnel. Nothing configures
+it, so it runs on its power-up defaults with silence detection enabled: the
+speaker path is muted after roughly 0.2 s of quiet and takes roughly 0.4 s
+to reopen. Anything arriving in that window is lost, so the beginning of
+every sound that follows a pause is cut off. It is most obvious with speech
+synthesis, where the first syllable of each utterance disappears, but it
+affects music equally. Headphones do not pass through the amplifier and are
+never affected.
 
-Add the device ID.
+Measured on the affected machine with generated tones: isolated 150 ms
+bursts spaced one second apart are inaudible, the same bursts spaced 100 ms
+apart are heard, and a continuous tone loses only its first 0.4 s.
 
-Reported-by: synonym <20000l@pm.me>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Add a fixup that programs the amplifier's initialisation sequence at codec
+init, which turns silence detection off. Writes go through the tunnel with
+coefficient 0x22 selecting the amplifier, 0x23 carrying the 16-bit
+register, 0x24 and 0x25 the value's high and low halves, and 0x26
+committing.
+
+Link: https://github.com/thesofproject/sof/issues/5842
+Signed-off-by: Andrew Udvare <audvare@gmail.com>
+Link: https://patch.msgid.link/20260909193104.26508-1-audvare@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# HID: asus: T302CHI keyboard dock device ID, for the local tree
-(v7.3.6)
+**Backport `e6e5b688f2aa5` to the checked-out Linux v7.3.6 tree.** A
+GE66 Raider owner measured complete loss of short sounds on the built-in
+speakers and later confirmed that this patch fixed the problem on that
+laptop. The local driver supports the ALC298 but lacks the MSI amplifier
+setup. All five hunks apply unchanged, and the patched driver object
+compiles against this checkout. [Original submission](https://patch.msgi
+d.link/20260909193104.26508-1-audvare@gmail.com) · [Owner’s post-fix con
+firmation](https://github.com/thesofproject/sof/issues/10475#issuecommen
+t-5612401024)
 
-**Verdict: backport.** This adds a device ID to a driver this tree
-already has, which is an allowed stable exception. Without it, the
-brightness keys on this dock produce no input events at all. The patch
-applies cleanly here.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Fix`. The claimed
+intent is to restore speaker audio lost after quiet intervals on the MSI
+GE66 Raider 11UE. |
+| 1.2 Tags | In order, `Link:` [SOF issue
+5842](https://github.com/thesofproject/sof/issues/5842), `Signed-off-by:
+Andrew Udvare <audvare@gmail.com>`, `Link:` [original submission](https:
+//patch.msgid.link/20260909193104.26508-1-audvare@gmail.com), `Signed-
+off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
+by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
+trailers. |
+| 1.3 Body | The author attributes the dropout to the ALC1316
+amplifier’s default silence detection. After about 0.2 seconds of quiet,
+reopening the speaker path takes about 0.4 seconds. A 150 ms tone was
+inaudible when repeated one second apart and audible when repeated 100
+ms apart. Continuous audio lost its beginning. Headphones played
+normally. The message gives no affected kernel version or crash trace.
+[Original submission](https://patch.msgid.link/20260909193104.26508-1-
+audvare@gmail.com) |
+| 1.4 Hidden fix | The fix is explicit. The timing measurements explain
+why the user loses whole short sounds as well as the first syllable of
+speech. |
 
-**1.1 Subject.** Record: subsystem `HID: asus`; verb "add"; it adds the
-USB ID of the ASUS Transformer Book T302CHI keyboard dock (0b05:182f) to
-`asus_devices[]`.
+### Phase 2 — Diff
 
-**1.2 Tags.** Record:
-- Reported-by: synonym <20000l@pm.me>. One real user hit this on real
-  hardware.
-- Signed-off-by: Jiri Kosina (HID maintainer and author).
-- On the list, Benjamin Tissoires (HID co-maintainer) gave an `Acked-
-  by:`, but the commit doesn't carry it.
-- No Fixes:, Cc: stable, Link:, Tested-by: or syzbot tags.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc269.c`, **50
+insertions, 0 deletions**, five hunks. The patch adds one function,
+`alc298_fixup_alc1316_amp()`, and four entries that register or select
+it. |
+| 2.2 Before and after | **Hunk 1** adds the missing amplifier setup,
+guarded by `HDA_FIXUP_ACT_INIT`. **Hunk 2** allocates its internal fixup
+ID. **Hunk 3** maps that ID to the callback. **Hunk 4** adds automatic
+selection for subsystem ID `1462:12fb`. **Hunk 5** adds
+`alc298-alc1316-amp` to the existing manual `model=` choices. |
+| 2.3 Mechanism | Hardware initialization quirk. The callback selects
+amplifier `0x10` with coefficient `0x22`. For each of 39 register/value
+pairs, it writes the register through `0x23`, zero through `0x24`, the
+low value through `0x25`, and commit word `0xb031` through `0x26`. |
+| 2.4 Quality and risk | The loop is bounded by `ARRAY_SIZE(init_seq)`.
+The driver already uses the same coefficient-write helper for model-
+specific amplifier initialization. The material risk is the hardware-
+specific register sequence. The author says it came from the Windows
+driver and confirms the result on the target machine. Automatic
+selection uses one exact subsystem ID. [Hardware-test confirmation](http
+s://github.com/thesofproject/sof/issues/10475#issuecomment-5612401024) |
 
-**1.3 Body.** Record: the dock sends brightness on ASUS vendor usage
-page 0xff31, usages 0x10 and 0x20. hid-asus already maps those to
-KEY_BRIGHTNESSDOWN and KEY_BRIGHTNESSUP. Because the ID is missing, hid-
-generic claims the device and drops the vendor page, so Fn+F5 and Fn+F6
-send no events, not even a scancode. Volume keys on the consumer page
-still work, which makes it look like an ACPI or backlight problem. No
-kernel version is mentioned.
+### Phase 3 — Git history
 
-**1.4 Hidden fix?** Record: it is a hardware-enablement fix, not a
-disguised one. Two hotkeys on shipping hardware are dead.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame attributes the adjacent Samsung fixup and
+MSI table entries to `aeeb85f26c3bb`, the Realtek driver split. History
+traces ALC298 support to `506b62c33a744`, present in v3.19 and in this
+checkout. Neither identifies when the GE66 first needed its missing
+setup. The earliest verified symptom is the user’s report on 5.17.7.
+[Original bug report](https://github.com/thesofproject/sof/issues/5842)
+|
+| 3.2 `Fixes:` target | No `Fixes:` trailer to follow. The evidence
+establishes an omitted board configuration. An exact regression commit
+is unknown. |
+| 3.3 Related history | The last 20 local changes to the file include
+speaker fixes for other laptops. A later upstream change,
+`c5acc61d8e486`, extends this quirk to the GE76 by adding another ID.
+The GE66 fix stands alone. |
+| 3.4 Author | Scoped HDA history through the upstream candidate
+returned this patch as Andrew Udvare’s only hit. He is the reporter and
+hardware tester. `MAINTAINERS` lists Takashi Iwai and Jaroslav Kysela
+for sound. Iwai committed the patch. [Local maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The candidate names no prerequisite. The local
+tree has the fixup dispatcher, coefficient-write helper, model table,
+and ALC298 binding it uses. Clean application and compilation confirm
+source compatibility. |
 
-## Phase 2: Diff
+### Phase 4 — Mailing lists and bug reports
 
-**2.1 Inventory.** Record:
-- `drivers/hid/hid-ids.h`: +1 line, a new `#define` for 0x182f.
-- `drivers/hid/hid-asus.c`: +2 lines, a new entry in the
-  `asus_devices[]` ID table.
-- No functions change. Single-driver, surgical.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`b4 dig -a` found one standalone v1. Iwai called the change non-trivial
+and took it through `for-next`. The seven-message thread contains no
+objection to the GE66 fix or explicit stable nomination. [Original
+thread](https://lore.kernel.org/linux-
+sound/20260909193104.26508-1-audvare@gmail.com/T/) · [Maintainer’s
+reply](https://lore.kernel.org/linux-sound/87y0d9je36.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` listed Udvare, Iwai, Kysela, `linux-
+sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Both sound
+maintainers received the submission. Iwai replied. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/09/09/2590) |
+| 4.3 User evidence | One GE66 owner reported repeatable clipped speech
+in 2022, confirmed normal headphone playback, and reported persistence
+in 2025. In September 2026 the same owner explicitly confirmed that the
+submitted patch fixed the laptop. This provides evidence of both the
+fault and the repair. [Bug
+report](https://github.com/thesofproject/sof/issues/5842) · [Post-fix re
+sult](https://github.com/thesofproject/sof/issues/10475#issuecomment-
+5612401024) |
+| 4.4 Related work | Benjamin Pryor independently built and tested the
+same callback on a GE76 after substituting that machine’s ID,
+`1462:1305`. Iwai’s later questions in the thread concerned submission
+of that extra ID. It is outside this candidate and provides
+corroboration on related hardware. [GE76 test](https://github.com/thesof
+project/sof/issues/10475#issuecomment-6381547704) |
+| 4.5 Stable discussion | Stable-archive searches for `GE66` and
+`ALC1316` returned no matches. I found no stable-specific technical
+objection or nomination in the sources checked. |
 
-**2.2 Flow.** Record: before, the dock's keyboard interface binds to
-hid-generic and usage page 0xff31 is ignored. After, it binds to hid-
-asus with no quirk flags, and `asus_input_mapping()` maps 0x10 and 0x20
-to the brightness keys.
+### Phase 5 — Code semantics
 
-**2.3 Mechanism.** Record: category (h), a hardware ID addition. The
-entry uses `HID_DEVICE(BUS_USB, HID_GROUP_GENERIC, ...)`, the same form
-as the existing T101HA entry. Only the generic-group keyboard interface
-binds, and any multitouch-group interface stays with hid-multitouch.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `alc298_fixup_alc1316_amp()` is the sole new function.
+All four remaining hunks are registration data. |
+| 5.2 Callers | `alc269_probe()` selects the fixup through
+`snd_hda_pick_fixup()`. `alc_init()` requests `HDA_FIXUP_ACT_INIT`.
+`snd_hda_apply_fixup()` reaches `__snd_hda_apply_fixup()`, whose
+`HDA_FIXUP_FUNC` case invokes the callback. [Probe and
+selection](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
+· [Codec init](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:782) ·
+[Dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:783) |
+| 5.3 Callees | `alc_write_coef_idx()` targets codec node `0x20`. Its
+implementation takes the existing coefficient mutex for each index/value
+write and issues the HDA set-index and set-processing-coefficient verbs.
+[Helper definition](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.h:144) · [Write
+implementation](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:28) |
+| 5.4 Reachability | Codec setup calls `snd_hda_codec_build_controls()`
+→ `snd_hda_codec_init()` → `alc_init()`. `alc269_resume()` also calls
+`snd_hda_codec_init()`, so the selected sequence is reapplied on that
+path. Ordinary user playback exposes the audible fault. The new loop
+executes at codec initialization. [Initial setup](/home/sasha/linux-
+cve/sound/hda/common/codec.c:3097) · [Resume](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1001) |
+| 5.5 Similar patterns | The adjacent `alc298_fixup_samsung_amp()` also
+selects an amplifier and writes a model-specific sequence at
+`HDA_FIXUP_ACT_INIT`. Its addresses and commit word differ. It
+establishes the driver pattern and cannot supply the missing GE66 setup.
+[Samsung fixup](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1838) |
 
-**2.4 Quality.** Record: obviously correct. It is the same as the
-existing T101HA entry (added in 0e1f37d120ec3, v5.0-rc1), which has run
-since 2018. No other HID driver uses 0x182f (`git grep 182f
-drivers/hid/` returns nothing), so it cannot steal a device from another
-driver. The only regression risk is on this one device.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138e`. The driver binds codec ID `0x10ec0298`. Its local MSI
+table entries cover `b120` and `b171`; a search of `HEAD:sound` found no
+GE66, `1462:12fb`, or ALC1316 setup. [Codec binding](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9558) · [Local MSI
+entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8170) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted all five hunks with both standard context and the
+supplied 20-line context. I applied the patch to a temporary copy of the
+v7.3.6 file, compiled `alc269.o` against this checkout, and verified the
+new callback in the object. |
+| 6.3 Equivalent fixes | Searches of local sound code and path-limited
+history found no alternate GE66 fix. Recent changes to the same tables
+did not conflict. |
 
-**3.1 Blame.** Record: there is no buggy line; the ID is simply missing.
-The table and vendor-page mapping it relies on have been in this tree
-for years. The T101HA template entry came in with 0e1f37d120ec3
-(v5.0-rc1).
+### Phase 7 — Subsystem
 
-**3.2 Fixes: tag.** Record: none, so nothing to follow.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects built-in
+speaker playback for one automatically matched laptop in the ALSA
+Realtek HDA codec driver. |
+| 7.2 Activity | The Realtek directory is active. Its 20 most recent
+local commits include speaker, microphone, and mute-LED corrections,
+with multiple changes dated November 23, 2026. |
 
-**3.3 File history.** Record: recent hid-asus commits in this tree
-include the worker teardown hardening, "do not send keyboard init
-reports to touchpads" and "always fully initialize devices". The table
-end (`... T101HA_KEYBOARD) }, { }`) matches upstream exactly. The patch
-is standalone, not part of a series.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** Record: Jiri Kosina is the HID subsystem maintainer.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the GE66 Raider 11UE with matching subsystem
+ID and the ALC269-family codec driver enabled. The checkout’s current
+build configuration disables the Realtek driver, but v7.3.6 supports it
+through `CONFIG_SND_HDA_CODEC_ALC269`. [Local
+Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) |
+| 8.2 Trigger | Ordinary playback through the built-in speakers after a
+quiet interval. A user with playback access can encounter it through
+browser speech synthesis or music. The reporter reproduced it
+consistently. [Playback
+report](https://github.com/thesofproject/sof/issues/5842) |
+| 8.3 Severity | **MEDIUM** functional failure. Entire short sounds can
+disappear, making spoken output unintelligible. The report establishes
+an audible failure without a kernel crash or data-corruption symptom. |
+| 8.4 Trade-off | **High benefit on the affected hardware, low overall
+regression risk.** The exact match limits automatic exposure. The
+owner’s successful test addresses the main uncertainty about the
+register values. A runtime test on v7.3.6 covering suspend/resume
+remains unverified. |
 
-**3.5 Dependencies.** Record: none. It uses only `HID_DEVICE`,
-`HID_GROUP_GENERIC` and `USB_VENDOR_ID_ASUSTEK`, all present here.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is a longstanding user-
+visible failure, measured loss of whole sounds, a successful on-device
+test, exact hardware matching, and a clean local apply and compile. The
+evidence for caution is the length and hardware-specific nature of the
+register sequence, which the maintainer also treated as non-trivial. The
+exact first affected kernel and the result of a hardware resume test on
+v7.3.6 remain unknown.
 
-**4.1 Submission.** Record:
-- `b4 dig` matched by patch-id to
-  `<o1392s9p-6rrq-3179-289p-447n1703pp1p@xreary.bet>`, which I fetched
-  with lei. Jiri posted the patch as a reply to synonym's report thread
-  "ASUS T302CHI keyboard dock (0b05:182f) missing from hid-asus,
-  brightness keys dead" (2026-10-16).
-- There was one revision only, and the posted diff is identical to the
-  commit.
+**9.2 Record:** The checkout’s stable rules explicitly recognize
+hardware quirks that fix real user problems. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**4.2 Reviewers.** Record: the patch went to linux-input, Luke Jones
-(hid-asus contributor) and Benjamin Tissoires. Benjamin replied
-(`<atIq520WDeOgyAJD@beelink>`): "feel free to push it to for-7.4/hid-
-asus with my: Acked-by". His only comment was about the missing title
-and b4 formatting. There were no NAKs and no technical concerns.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | The match, lifecycle, and
+write sequence are verifiable in code. The owner confirmed the repair on
+the target laptop. |
+| 2. Real user-affecting bug | PASS | The reporter documented clipped
+speech and measured missing short tones. |
+| 3. Important issue | PASS | Repeated loss of audible content is a
+functional hardware defect covered by the quirk criterion. |
+| 4. Small and contained | PASS | One driver file, 50 insertions, 80
+hunk-body lines with standard context. |
+| 5. No new feature or API | PASS | The new name selects a quirk through
+the existing `model=` mechanism. The patch adds no module parameter or
+userspace API. |
+| 6. Applies to the local tree | PASS | All five hunks apply unchanged
+and the patched object compiles. |
 
-**4.3 Bug report.** Record: the original report from synonym is not
-indexed on lore (the lei search found only the pull request). Its
-content is quoted in the commit message.
+**9.3 Record:** The applicable exception is a board-specific audio
+amplifier initialization quirk for an existing driver.
 
-**4.4 Series.** Record: standalone. It was merged via "[GIT PULL] HID
-for 7.4 merge window" (2026-10-21), and `git describe --contains` gives
-`hid-for-linus-2026102101~12`.
+**9.4 Record:** The exact-model hardware result and local compatibility
+checks justify backporting the commit unchanged to v7.3.6.
 
-**4.5 Stable list.** Record: a lei search for T302CHI on stable found no
-prior discussion.
+### Verification
 
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: none modified; this is an ID table entry
-only.
-
-**5.2–5.4 Reachability.** Record:
-- The entry takes effect at USB enumeration of the dock. `asus_probe()`
-  runs with `quirks = 0`.
-- None of the T100, T100CHI or Medion branches apply, and `drvdata->tp`
-  stays NULL.
-- `asus_kbd_init()` only runs if the descriptor has the specific report
-  IDs; this is the same path T101HA has used for years.
-- `asus_input_mapping()` (hid-asus.c:1259-1262) maps vendor usages 0x10
-  and 0x20 to the brightness keys. Other vendor usages return -1, and
-  standard pages fall through to the default mapping, so volume keys
-  keep working.
-
-**5.5 Similar patterns.** Record: T101HA (0x183d) is the precedent,
-added for the same reason ("brightness up and down are not working with
-hid-generic").
-
-## Phase 6: Local tree (v7.3.6)
-
-**6.1 Code present?** Record: yes. The `asus_devices[]` table, the
-T101HA entry and the 0xff31 brightness mapping are all present.
-
-**6.2 Apply.** Record: `git apply --check` on the upstream patch
-succeeds. hid-asus.c applies at a 26-line offset and hid-ids.h applies
-cleanly.
-
-**6.3 Related fixes.** Record: none. 0x182f appears nowhere in
-drivers/hid in this tree. Nothing in linux-next refers to the commit
-with a Fixes: tag or a revert.
-
-## Phase 7: Subsystem
-
-**7.1 Criticality.** Record: `drivers/hid/hid-asus.c`, peripheral,
-affecting T302CHI owners only.
-
-**7.2 Activity.** Record: hid-asus is actively developed, but this entry
-is unaffected by that churn.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: only owners of the T302CHI dock (USB
-0b05:182f).
-
-**8.2 Trigger.** Record: every use of the dock. Fn+F5 and Fn+F6 never
-work, on every boot.
-
-**8.3 Severity.** Record: MEDIUM. Hardware functionality is lost (no
-keyboard brightness control), but nothing crashes.
-
-**8.4 Risk vs benefit.** Record:
-- Benefit: real hardware gets working brightness keys.
-- Risk: very low. It is 3 added lines in a table, limited to one VID:PID
-  and the generic HID group, using a driver path T101HA has exercised
-  for 7 years.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For:
-  - It is a pure device ID addition to an existing driver.
-  - A real user reported it.
-  - It was written by the HID maintainer and acked by the co-maintainer.
-  - It is the same shape as a long-standing entry.
-  - It applies cleanly.
-- Against: none of substance.
-- Unresolved: I could not see the original report on lore, and I did not
-  do a compile test. The change is a table entry using macros already
-  used in the same table.
-
-**9.2 Stable rules.**
-1. Obviously correct: PASS. It is the same as the T101HA entry, and a
-   maintainer acked it.
-2. Fixes a real bug: PASS. The brightness keys emit nothing, as reported
-   by a user.
-3. Important issue: PASS under the device-ID/quirk exception. It is a
-   hardware enablement fix, not a crash.
-4. Small and contained: PASS, +3 lines in 2 files.
-5. No new features or APIs: PASS. A device ID for an existing driver is
-   allowed.
-6. Applies to the local tree: PASS. `git apply --check` succeeds.
-
-**9.3 Exception category.** Record: device ID added to an existing
-driver.
-
-**9.4 Decision.** Backport. This is a standard device-ID addition that
-makes the brightness hotkeys work on the T302CHI dock. It reuses an
-existing, proven binding pattern and is tiny.
-
-## Verification
-- [Phase 1] Parsed tags: Reported-by: synonym and the Kosina SoB only;
-  no Fixes:, Link: or syzbot.
-- [Phase 2] Diff: +1 `#define` (0x182f) and +2 table lines using
-  `HID_DEVICE(BUS_USB, HID_GROUP_GENERIC, ...)`.
-- [Phase 3] `git describe HEAD` / Makefile: tree is v7.3.6.
-- [Phase 3] `git show 0e1f37d120ec3`: T101HA entry added in v5.0-rc1 for
-  the same vendor-page brightness reason.
-- [Phase 3] `git log -- drivers/hid/hid-asus.c`: no prerequisite found.
-  `git diff HEAD 428c3c7d838a5~1` shows only unrelated differences
-  (kzalloc_obj, worker teardown, touchpad init guard).
-- [Phase 3] Found the upstream commit 428c3c7d838a5 in linux-next/master
-  and linus-next/master (`merge-base --is-ancestor` passes); `describe
-  --contains` gives `hid-for-linus-2026102101~12`.
-- [Phase 4] `b4 dig -c 428c3c7d838a5 -w` found the message-ids; I
-  fetched both with `lei q --no-save`. Benjamin Tissoires acked the
-  patch with no technical objection.
-- [Phase 4] lei search: it appears in "[GIT PULL] HID for 7.4 merge
-  window"; there is no stable-list discussion and the original report
-  isn't indexed.
-- [Phase 5] Read `asus_probe()` (hid-asus.c:1412+): with quirks 0, no
-  quirk branches apply and tp is NULL, the same as T101HA.
-- [Phase 5] Read `asus_input_mapping()` (hid-asus.c:1259-1262): 0xff31
-  usages 0x10 and 0x20 map to KEY_BRIGHTNESSDOWN and KEY_BRIGHTNESSUP.
-- [Phase 6] `git grep 182f drivers/hid/`: no existing user of this ID.
-- [Phase 6] `git apply --check` of the upstream patch: succeeds (hid-
-  asus.c at +26 offset).
-- [Phase 6] No later linux-next commit references 428c3c7d838a (no
-  follow-up fix or revert).
-- UNVERIFIED: the original user report text on lore; no compile test was
-  run.
+- **Phase 1.** Matched the subject in path-limited Git history. `git
+  show -s` verified the upstream hash, author, committer, complete body,
+  and four trailers.
+- **Phase 2.** `git show --numstat` and the five-hunk diff verified the
+  file, line count, callback, tables, and selector. Counting the
+  register pairs returned 39.
+- **Phase 3.** Bounded `git blame`, path-limited `git log`, `git show`,
+  and `git merge-base --is-ancestor` verified the driver split, ALC298
+  support history, local ancestry, author history, and upstream
+  presence. Inspection of `c5acc61d8e486` verified that the GE76 change
+  only extends the ID table.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read all seven archived messages and the two SOF issue discussions.
+  Direct Lore HTML access failed, but the thread mbox succeeded. The
+  stable archive’s mbox searches returned no results. The original
+  `alsa-info` attachments timed out or returned HTTP 504, so I did not
+  independently extract the subsystem ID from those attachments.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced probe, model and subsystem-ID matching, init,
+  resume, fixup dispatch, coefficient writes, and the neighboring
+  Samsung implementation.
+- **Phase 6.** `git describe HEAD`, the Makefile, and the release commit
+  independently identified v7.3.6. `git grep` and scoped history checked
+  for an equivalent fix. Both patch-context checks passed. The temporary
+  Kbuild object compiled and `nm` found `alc298_fixup_alc1316_amp`. The
+  tracked driver file matched `HEAD`.
+- **Phase 7.** Read `MAINTAINERS`, the codec Kconfig and Makefile, and
+  the last 20 Realtek directory commits to verify ownership,
+  configuration, and activity.
+- **Phase 8.** Cross-checked the reported speaker/headphone difference,
+  tone timings, exact-target result, and separate GE76 result against
+  the submission and issue comments. Severity and risk are judgments
+  based on those observations and the match scope.
+- **Phase 9.** Checked the six requested criteria against the local
+  stable rules. Local testing covered the patched object. Full-kernel
+  boot, playback, and suspend/resume on physical GE66 hardware were not
+  independently tested in this review.
 
 **YES**
 
- drivers/hid/hid-asus.c | 2 ++
- drivers/hid/hid-ids.h  | 1 +
- 2 files changed, 3 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 50 +++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index e6218abdac49c..844f6e4b839a6 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -1776,6 +1776,8 @@ static const struct hid_device_id asus_devices[] = {
- 	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
- 	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,
- 		USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_T101HA_KEYBOARD) },
-+	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,
-+		USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_T302CHI_KEYBOARD) },
- 	{ }
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 6cf053bd99383..e3e6f1ec3cd15 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -1848,6 +1848,48 @@ struct alc298_samsung_amp_desc {
+ 	unsigned short init_seq[2][2];
  };
- MODULE_DEVICE_TABLE(hid, asus_devices);
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 8d3ae72466dca..b2a95fa5a06df 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -218,6 +218,7 @@
- #define USB_DEVICE_ID_ASUSTEK_T100TAF_KEYBOARD	0x1807
- #define USB_DEVICE_ID_ASUSTEK_T100CHI_KEYBOARD	0x8502
- #define USB_DEVICE_ID_ASUSTEK_T101HA_KEYBOARD	0x183d
-+#define USB_DEVICE_ID_ASUSTEK_T302CHI_KEYBOARD	0x182f
- #define USB_DEVICE_ID_ASUSTEK_T304_KEYBOARD	0x184a
- #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
- #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
+ 
++/*
++ * The MSI GE66 Raider 11UE drives its speakers through a Realtek ALC1316 smart
++ * amplifier, reached over the ALC298 coefficient tunnel. Left unconfigured the
++ * amplifier's silence detection mutes the speaker path after about 0.2 s of
++ * quiet and takes about 0.4 s to reopen, so the start of every sound that
++ * follows a pause is lost. Headphones do not pass through the amplifier and are
++ * unaffected.
++ *
++ * Tunnel layout for ALC286/ALC298: coefficient 0x22 selects the amplifier, 0x23
++ * carries the 16-bit register, 0x24 and 0x25 the value's high and low halves,
++ * and 0x26 commits. Bit 4 of the commit word is a self-clearing go bit.
++ */
++static void alc298_fixup_alc1316_amp(struct hda_codec *codec,
++				     const struct hda_fixup *fix, int action)
++{
++	static const unsigned short init_seq[][2] = {
++		{ 0x0000, 0x01 }, { 0xc001, 0x14 }, { 0xc003, 0x00 }, { 0xc004, 0x11 },
++		{ 0xc005, 0x00 }, { 0xc006, 0x00 }, { 0xc007, 0x11 }, { 0xc008, 0x11 },
++		{ 0xc009, 0x00 }, { 0xc730, 0x06 }, { 0xc612, 0x16 }, { 0xc00f, 0xf7 },
++		{ 0xc00a, 0xd8 }, { 0xc00b, 0xb7 }, { 0xc60b, 0xff }, { 0xc60c, 0x37 },
++		{ 0xc605, 0xf0 }, { 0xc020, 0x00 }, { 0xc022, 0xd6 }, { 0xc023, 0x00 },
++		{ 0xc025, 0xd6 }, { 0xc602, 0x07 }, { 0xc603, 0x07 }, { 0xd101, 0x00 },
++		{ 0xc093, 0x80 }, { 0xc090, 0x87 }, { 0xc091, 0x11 }, { 0xc614, 0x20 },
++		{ 0xc615, 0x0a }, { 0xc616, 0x02 }, { 0xc617, 0x00 }, { 0xc050, 0x80 },
++		{ 0xc051, 0x7f }, { 0xc052, 0x00 }, { 0xc053, 0x70 }, { 0xc054, 0x00 },
++		{ 0xc0a2, 0x01 }, { 0xc09d, 0x80 }, { 0xc09c, 0x71 }
++	};
++	int i;
++
++	if (action != HDA_FIXUP_ACT_INIT)
++		return;
++
++	alc_write_coef_idx(codec, 0x22, 0x0010);
++
++	for (i = 0; i < ARRAY_SIZE(init_seq); i++) {
++		alc_write_coef_idx(codec, 0x23, init_seq[i][0]);
++		alc_write_coef_idx(codec, 0x24, 0x0000);
++		alc_write_coef_idx(codec, 0x25, init_seq[i][1]);
++		alc_write_coef_idx(codec, 0x26, 0xb031);
++	}
++}
++
+ static void alc298_fixup_samsung_amp(struct hda_codec *codec,
+ 				     const struct hda_fixup *fix, int action)
+ {
+@@ -4298,6 +4340,7 @@ enum {
+ 	ALC236_FIXUP_HP_15_FD0XXX,
+ 	ALC236_FIXUP_LENOVO_INV_DMIC,
+ 	ALC298_FIXUP_SAMSUNG_AMP,
++	ALC298_FIXUP_MSI_GE66_ALC1316_AMP,
+ 	ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS,
+ 	ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS,
+ 	ALC298_FIXUP_LG_GRAM_STYLE_14,
+@@ -6177,6 +6220,10 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc295_fixup_hp_pavilion_mute_led_1b,
+ 	},
++	[ALC298_FIXUP_MSI_GE66_ALC1316_AMP] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc298_fixup_alc1316_amp,
++	},
+ 	[ALC298_FIXUP_SAMSUNG_AMP] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_samsung_amp,
+@@ -8170,6 +8217,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x144d, 0xc1cc, "Samsung Galaxy Book3 Ultra (NT960XFH)", ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS),
+ 	SND_PCI_QUIRK(0x1458, 0x900e, "Gigabyte G5 KF5 (2023)", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1458, 0xfa53, "Gigabyte BXBT-2807", ALC283_FIXUP_HEADSET_MIC),
++	SND_PCI_QUIRK(0x1462, 0x12fb, "MSI GE66 Raider 11UE",
++		      ALC298_FIXUP_MSI_GE66_ALC1316_AMP),
+ 	SND_PCI_QUIRK(0x1462, 0xb120, "MSI Cubi MS-B120", ALC283_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1462, 0xb171, "Cubi N 8GL (MS-B171)", ALC283_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x152d, 0x1082, "Quanta NL3", ALC269_FIXUP_LIFEBOOK),
+@@ -8765,6 +8814,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 	{.id = ALC298_FIXUP_HUAWEI_MBX_STEREO, .name = "huawei-mbx-stereo"},
+ 	{.id = ALC256_FIXUP_MEDION_HEADSET_NO_PRESENCE, .name = "alc256-medion-headset"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP, .name = "alc298-samsung-amp"},
++	{.id = ALC298_FIXUP_MSI_GE66_ALC1316_AMP, .name = "alc298-alc1316-amp"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS, .name = "alc298-samsung-amp-v2-2-amps"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS, .name = "alc298-samsung-amp-v2-4-amps"},
+ 	{.id = ALC256_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET, .name = "alc256-samsung-headphone"},
 -- 
 2.53.0
 
