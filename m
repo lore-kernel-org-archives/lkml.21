@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875370;
-	b=st3rY2awUvMnu/OYHepP1ORkaA/qMr/mc2uVNRWm7ZwUKsjf/+ZF8NJU+BRzkfsQXcLS
-	 o4QQPEzj3906X4Ms0S8Zq7MMqdK6fHewnunM/B+rDMhhrGmQpQImydur0bimSRyre7Bpr
-	 J3CltMEJavWKjTOt6stjPnMcqBzpv+TvN9dSzkvOUf5y/kDrU1eQVLgDAHig6NRhDWaP2
-	 3DjOZM3RIm+9RQubJQYFgyvwB8XYn2lFrCK25DukA8xdLL787TMWxdsYgmkoJIQLEsi4F
-	 OtjFe1UOF50wiTYhHsRfZQYRsJRrCaSologu2fBLF+DgZ3rq2OxIpoT22RRup0DdZyQ==
+	t=1797875365;
+	b=aqCIHI6eq/rvB6Gb3+aVsXtEPpsz4DqKPqJ3EuUq5RmP99m1T9OzMaHzAWv4ZcfZbIys
+	 VlpDLhnufycTn+K33XU+DJD6u+yja2aDdVchbcMmvuJrAyiQO4xhR/mQqPltcOjb0Vz9p
+	 mKJ4riOH6ePzgfIHh0p3jQP68O1P/75MaBEj5Sl8tsaRa9aZs9W9WK4y4qUmIn+3AWq59
+	 qWr73BJab3Xgr/QlRzkFX1qqhO97PwyK0PvFls0VvnW229l5UUuWQNm6WH0qO9nnTMllO
+	 ejk8JZTE7zztKBbK+kZWS2870jOGIfPNZkm0CN/XFmMu/LejDRlN+AmFN5mDCi5bICg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=CiKFzpbWN76RVn0gu1IxOLY6FpH18TRH71zwioy7yO0=;
-	b=A72yUlwNFCKJ+L1TVVHtXULFivXQQtG76VH62mIQDf0gfO1s3NL6XewSAoz3CxqZQ6+i
-	 Wkneb/M5ZeM2E/1JiiX16eNHeQXfdehCDBFKuY8CAbEi8zfEy2ZTpoJ7WnnWP/xtqyxXH
-	 HdGSLMCsh2W7EM2RDpuTH8SYtVjg6PcjSkPB6rktKoF+0dmS/65XmX0emu31Y6o2hN9CJ
-	 2tbqJsPReK18OWyGMYx4WcrF9+3mFWESOjEOcZfapEoKoTH5sjaqBKz/ks2j63U8RWETJ
-	 2UE8iumvdSnopGGS8mz9KFkDzRKp3gDAcmvkX9iYzXw5c1QyBfMAFXbWqT7teOotIYg==
+	bh=FtskRIWTBTH8pq6RKZnF9ESAu39M1lIg7rwq0nnYA1Y=;
+	b=v4TBchYqJvtXwx/crtc3fg4ndCnxgSJ55CReRsfj8PuB8cRL02H70+QdYKxqTuQDwBRr
+	 wK4UgKRMg2wd2rl4i3wRmTC7arrQ6Z8Yp72hLxagJiKg8gOnJVBfxT0hQXfEne/dpO4KE
+	 vAzIDzqrPdxQzEWf52uPzf1U5L1HaTGCu8MmG/q2QCn3x2V/Oxr79EMNUtj73RRaRheDW
+	 9VjenED1jxekxl5/G6T3kAyhkMGZoKe0ZkfqytRfeBuBKBsUck2vOTnfUNke8cW59MDqs
+	 ZAwLdc/w7L0DzDlBihcMrLnp2XBBtgcw0WLJNwkmjiwxicwLWgryv03rqkSR1BrvrDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c33s7YHR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow2H6FzU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB710608DA9E;
-	Mon, 21 Dec 2026 17:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921856075AE6;
+	Mon, 21 Dec 2026 17:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c33s7YHR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58FF31F000DA;
-	Mon, 21 Dec 2026 17:49:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow2H6FzU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6911F000DB;
+	Mon, 21 Dec 2026 17:49:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875370;
-	bh=CiKFzpbWN76RVn0gu1IxOLY6FpH18TRH71zwioy7yO0=;
+	s=k20260515; t=1797875365;
+	bh=FtskRIWTBTH8pq6RKZnF9ESAu39M1lIg7rwq0nnYA1Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c33s7YHRCAf+c9SMnESJR/1UWQ3fWHoOMuPKRzs6aN5q2ZoGyv2/UWFzlBEzdLAKx
-	 Ew01f017v3bnCpyIKJCQFI79+wqPgQjiWMda0efsjTmoY+KUN1y6SLpgkx2AHpd29I
-	 fpGHjgMrsQnP1NhEeHzrT+YflrZm4NDbb7Il996SC4EaLhiLe4TvbWE/upPEYZqgE1
-	 FxvgwZzS1urJNsJX+F/k9osf00ELIwN+3KB8ki94EE/6k67wlX7K1VzcFpVE5yNPGP
-	 EXGAieZ8nzYEDu8wLAOFl6fheVMH5JiKxDpPr9dqJV0TwUXcxhWw+KE5QBMQ5OWCHp
-	 k3iGdqZ1wtAuQ==
+	b=Ow2H6FzUTj5g5iIzYCDfemy+nxKnNAV3yPkUvCHoIUzCMu2qtlBWLbBRWSHOlBckJ
+	 FW8B1T/FZ1BM3boUGuAsT3DdtWbsjf6bV/1VfIypbDul5uNhwd+o+ZYpqDOAUvnpqL
+	 xodbwrfxN4hL7Ty2yBScMkegH9E2NkeK7MqdJEsG3ZQDet4J9dfxcXJCpcw6+r/9rj
+	 9tQ44z6pGd0S/RK3K8OvCTi9szWKZ9vru2X0CeqgEKa6XfVSIUmfP1XAKCxKnJ7xZd
+	 Rp5mMyGgMcggbB8GbD/gf9AbKzABbOzbeUVTeRxLFHyyz/+bhnSiNDgv9RgmnhlZca
+	 ehRAsOL1/o8PQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linkui Xiao <xiaolinkui@kylinos.cn>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Wei Deng <wei.deng@oss.qualcomm.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ipmr, ip6mr: annotate data-races in vif_seq_show()
-Date: Mon, 21 Dec 2026 12:08:19 -0500
-Message-ID: <20261221171316.1184659-1184-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] power: sequencing: pwrseq-pcie-m2: Support PCIe switch topologies
+Date: Mon, 21 Dec 2026 12:08:16 -0500
+Message-ID: <20261221171316.1184659-1181-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,335 +69,362 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+From: Wei Deng <wei.deng@oss.qualcomm.com>
 
-[ Upstream commit 0019aa65bbc6223b3c29f519c0c8e040b26ef97e ]
+[ Upstream commit 935ecc5c86c5ae2693b2fbff83fc1bd086a9c915 ]
 
-ipmr_vif_seq_show() and ip6mr_vif_seq_show() read vif->bytes_in,
-vif->pkt_in, vif->bytes_out and vif->pkt_out with only rcu_read_lock()
-held: since commit b96ef16d2f83 ("ipmr: convert /proc handlers to
-rcu_read_lock()") both seq_start helpers are annotated __acquires(RCU)
-and no longer take mrt_lock.
+The PCI parent OF node check in pwrseq_pcie_m2_notify() and
+pwrseq_pcie_m2_create_serdev() only looks at the immediate parent of the
+PCI endpoint device. This fails when a PCIe switch inserts one or more
+intermediate bridges between the root port and the endpoint.
 
-Those counters are updated from softirq context and the writers already
-use WRITE_ONCE(): ipmr_prepare_xmit() and ip_mr_forward() on the IPv4
-side, ip6mr_prepare_xmit() and ip6_mr_forward() on the IPv6 side. The
-other lockless readers use READ_ONCE() as well - ipmr_ioctl(),
-ipmr_compat_ioctl(), ipmr_fill_vif(), ip6mr_ioctl() and
-ip6mr_compat_ioctl().
+For example, on lemans-evk with IFP Mezzanine board, the Toshiba TC9562
+PCIe switch creates two bridge devices (upstream and downstream ports)
+without OF nodes, so the WCN6855 BT device appears at depth 3 and its
+immediate parent has of_node=NULL.
 
-The two vif_seq_show() helpers are the only remaining bare readers, so
-KCSAN flags them and the compiler is free to tear or reload the values
-while the /proc/net/ip_mr_vif and /proc/net/ip6_mr_vif lines are being
-formatted. Annotate them like the other readers; these are plain
-statistics, no locking is needed.
+Add a helper pwrseq_pcie_m2_pci_parent_matches() that walks the PCI
+parent chain upward until it finds a device whose OF node matches the
+expected connector port node, or reaches a non-PCI device. Replace both
+single-level checks with this helper to handle arbitrary PCIe switch
+depths.
 
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-Link: https://patch.msgid.link/20260910093452.2070079-1-xiaolinkui@126.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Wei Deng <wei.deng@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260907122129.1577279-1-wei.deng@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0019aa65bbc6` to the checked-out Linux 7.3.6 tree.** Both
-multicast-routing proc files read four live counters while forwarding
-can update them. The patch applies cleanly. In a strict-KCSAN build, I
-verified that it changes exactly four plain loads to marked loads in
-each formatter. The benefit is reliable sampling of individual
-statistics. I found no evidence of a forwarding failure, crash, or
-security impact.
+**Backport `935ecc5c86c5` to the checked-out Linux v7.3.6 tree.** The
+driver already supports WCN6855 Bluetooth, and the local Lemans EVK
+device tree already connects the M.2 slot to a PCIe root port and a
+UART. With a switch between the root port and the card, both discovery
+paths skip the card before creating its Bluetooth serial device. The
+patch applies cleanly, the patched arm64 driver compiles, and the exact
+matching helper passed eight topology tests. Physical-board operation
+remains unverified.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is IPv4 and IPv6 multicast routing
-  (`ipmr, ip6mr`). The action is *annotate*. The stated intent is to
-  mark concurrent reads in the two virtual-interface statistics
-  formatters.
-- **1.2 Record:** The committed trailers are `Signed-off-by: Linkui Xiao
-  <xiaolinkui@kylinos.cn>`, the `Link` to the original submission, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailer. [Original submission](https://patch.msgid.link/20
-  260910093452.2070079-1-xiaolinkui@126.com)
-- **1.3 Record:** The author reports that KCSAN flags bare reads of
-  `bytes_in`, `pkt_in`, `bytes_out`, and `pkt_out`. The explanation is
-  that the proc iterator holds RCU while forwarding updates the counters
-  with `WRITE_ONCE()`. The message identifies `b96ef16d2f83` as the RCU
-  conversion. It supplies no kernel version, trace, observed bad counter
-  value, or reproduction procedure.
-- **1.4 Record:** This is a correctness fix despite the verb *annotate*.
-  `READ_ONCE()` constrains the compiler’s access to each counter and
-  changes how KCSAN instruments that access. Both effects are verifiable
-  independently of the author’s report.
+- **1.1 Record:** The subsystem is `power: sequencing: pwrseq-pcie-m2`.
+  The verb is “Support.” The stated intent is to recognize an M.2 card
+  behind intermediate PCIe bridges.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Wei Deng
+  <wei.deng@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, the original submission
+  link, and `Signed-off-by: Bartosz Golaszewski
+  <bartosz.golaszewski@oss.qualcomm.com>`. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+  [Original submission](https://patch.msgid.link/20260907122129.1577279-
+  1-wei.deng@oss.qualcomm.com)
+- **1.3 Record:** Wei Deng describes a Lemans EVK with an IFP Mezzanine
+  and WCN6855. Two switch ports intervene between the card and root
+  port. The reported immediate parent has no OF node, so it cannot match
+  the connector’s root-port node. The message gives no affected kernel
+  version or crash trace. [Author’s hardware report](https://lkml.indian
+  a.edu/hypermail/linux/kernel/2609.0/15736.html)
+- **1.4 Record:** Despite the subject’s wording, this fixes an existing
+  function. v7.3.6 already identifies WCN6855 UART variants by PCI
+  subsystem ID and maps them to `qcom,wcn6855-bt`. The faulty topology
+  check prevents the driver from reaching that table. [Local device
+  table](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
+  pcie-m2.c:187)
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** `net/ipv4/ipmr.c` and `net/ipv6/ip6mr.c` each change
-  by +3/−2 lines, for +6/−4 total. The only modified functions are
-  `ipmr_vif_seq_show()` and `ip6mr_vif_seq_show()`.
-- **2.2 Record:** In each hunk, the normal per-interface row passes four
-  plain counter expressions to `seq_printf()` before the patch and four
-  `READ_ONCE()` expressions afterward. The header branch, format string,
-  field order, and function return are identical. [IPv4
-  formatter](/home/sasha/linux-cve/net/ipv4/ipmr.c:3184) · [IPv6
-  formatter](/home/sasha/linux-cve/net/ipv6/ip6mr.c:469)
-- **2.3 Record:** This is a reader/writer data race. The fields are
-  naturally aligned `unsigned long` members. RCU permits the reader and
-  forwarder to run concurrently. `READ_ONCE()` gives each field one
-  marked, native-word load and prevents compiler-introduced tearing or
-  refetching. Each column is still sampled independently. [Counter
-  definitions](/home/sasha/linux-cve/include/linux/mroute_base.h:28) ·
-  [Kernel memory-barrier documentation](/home/sasha/linux-
-  cve/Documentation/memory-barriers.txt:1773)
-- **2.4 Record:** The fix is surgical and matches the existing ioctl
-  readers. It introduces no lock ordering, allocation, error path, or
-  change to packet accounting. Both modified objects compiled
-  successfully.
+- **2.1 Record:** One file changes, `drivers/power/sequencing/pwrseq-
+  pcie-m2.c`, with **17 insertions and 2 deletions**. The patch adds
+  `pwrseq_pcie_m2_pci_parent_matches()` and changes one condition each
+  in `pwrseq_pcie_m2_notify()` and `pwrseq_pcie_m2_create_serdev()`.
+  [Upstream commit](https://kernel.googlesource.com/pub/scm/linux/kernel
+  /git/next/linux-next/+/935ecc5c86c5ae2693b2fbff83fc1bd086a9c915)
+- **2.2 Record:** The helper starts at the immediate parent, compares
+  its OF node, and advances while the current device is PCI. It checks
+  the first non-PCI ancestor once and goes no farther. The notifier uses
+  this predicate before add/remove handling. The probe-time scan uses it
+  before the PCI ID check for already-enumerated devices. Both callers
+  guard against a missing target node.
+- **2.3 Record:** This is a device-association logic bug. The old test
+  requires the connector’s root port to be the *immediate* parent. An
+  intervening bridge defeats that test whether its OF node is absent or
+  simply different. Walking the parent chain finds the root port in
+  either case.
+- **2.4 Record:** The fix is surgical. Direct attachment still matches
+  on the first comparison. The principal regression consideration is
+  that every qualifying card beneath the same graph-linked root port can
+  pass the topology check. The existing PCI ID filter and occupied-UART-
+  controller check still constrain creation. I found no reported
+  misassociation in the review thread. [Controller
+  check](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
+  pcie-m2.c:275)
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** IPv4 already had the bare reads in `1da177e4c3f4`, the
-  v2.6.12-rc2 Git baseline. IPv6 gained them with `7bc570c8b4f7` in
-  v2.6.26. In both historical implementations, the proc iterator and the
-  forwarding path held `mrt_lock` in **read** mode, which allowed them
-  to overlap. `b96ef16d2f83` established the current RCU form in v6.0.
-  The underlying concurrency predates that conversion.
-- **3.2 Record:** The committed message has no `Fixes` trailer. The
-  original email did name `b96ef16d2f83` in one. Its diff replaces
-  `read_lock(&mrt_lock)` with `rcu_read_lock()` in both VIF iterators,
-  and ancestry testing confirms it is in local `HEAD`. Later table-
-  lookup RCU fixes `fc9c273d6daa` and `f1553c9894b4` left the counter
-  reads bare. [Submitted email](https://lists.openwall.net/linux-
-  kernel/2026/09/10/1095)
-- **3.3 Record:** `559260fd9d9a` and `638cf4a24a09` established the IPv4
-  and IPv6 ioctl and writer annotations. Both are ancestors of `HEAD`.
-  Another related-looking fix, `3440fa34ad99`, covers multicast
-  forwarding-cache counters in `struct mr_mfc`. The VIF counters
-  reviewed here belong to `struct vif_device`.
-- **3.4 Record:** Linkui Xiao also authored `46bc52d13594`, an IPv4 FIB
-  data-race fix in local history. `MAINTAINERS` lists Jakub Kicinski,
-  the final signatory, as a networking maintainer. It does not list Xiao
-  as an IPv4/IPv6 maintainer. [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **3.5 Record:** The candidate uses an existing macro on existing
-  fields. The scoped history, single-patch submission, clean
-  application, and successful build support taking it standalone.
+- **3.1 Record:** Blame identifies `3f736aecbdc8` as the origin of the
+  notifier comparison, first present in v7.1-rc1, and `c4be520907a4` as
+  the origin of the probe-scan comparison, first present in v7.2-rc1.
+  Both commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  both blame-identified commits confirms that the first introduced
+  Bluetooth serdev creation after PCI enumeration and the second added
+  the scan for devices present before probe.
+- **3.3 Record:** Local file history includes `2abcfdd91e6a`, which
+  added WCN6855 support, and `a39ac4651e3b`, which narrowed matching to
+  UART variants. Subsequent ID and regulator changes leave both
+  immediate-parent comparisons intact.
+- **3.4 Record:** Wei Deng authored both WCN6855 changes and the Lemans
+  connector description, `a6d4bb0a6ace`. The local `MAINTAINERS` file
+  names reviewer Manivannan Sadhasivam as the M.2 driver maintainer and
+  Bartosz Golaszewski as the power-sequencing maintainer. [Maintainer
+  entries](/home/sasha/linux-cve/MAINTAINERS:21748)
+- **3.5 Record:** No prerequisite backport was identified. Both callers,
+  the graph lookup, the PCI ID filter, and `dev_is_pci()` exist locally.
+  The patch introduces only a file-local helper.
 
-## Phase 4 — Mailing lists
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  `-a` found one revision, v1, dated September 10, 2026. The retrieved
-  thread contains the submission and a patchwork-bot reply. It contains
-  no human review objection, requested revision, or stable nomination.
-  The email also carried `Assisted-by: Qwen:Qwen3.8-max` and the `Fixes`
-  trailer described above. [Patch thread](https://lore.kernel.org/netdev
-  /20260910093452.2070079-1-xiaolinkui@126.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients David Ahern, Ido
-  Schimmel, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
-  Simon Horman, netdev, and linux-kernel. The thread establishes
-  notification of the appropriate maintainers. It contains no
-  independent review or test attestation.
-- **4.3 Record:** The commit link leads to the patch submission itself.
-  I found the author’s KCSAN statement, but no independent report, stack
-  trace, affected-user count, or observed incorrect output.
-- **4.4 Record:** The submission is a single `[PATCH net]` covering both
-  protocol families. `b4` found no companion patch or later revision.
-- **4.5 Record:** The recovered thread contains no stable-specific
-  discussion. Direct stable-archive searches returned HTTP 403/503, and
-  an indexed search found no separate discussion. Stable-list history
-  beyond the recovered thread remains unverified.
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1, submitted September 7, 2026. The four-message thread
+  contains the submission, an automated review, Manivannan’s review, and
+  Bartosz’s upstream acceptance. Manivannan mentioned a possible generic
+  iterator but endorsed the patch as written. The thread contains no NAK
+  or stable nomination. [Review](https://lists.openwall.net/linux-
+  kernel/2026/09/09/1191) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/09/09/1510)
+- **4.2 Record:** `b4 dig -w` confirmed both maintainers received the
+  submission, along with `linux-pci`, `linux-pm`, and `linux-kernel`.
+  [Original thread](https://lore.kernel.org/all/20260907122129.1577279-
+  1-wei.deng@oss.qualcomm.com/)
+- **4.3 Record:** The submission itself is the hardware report. A
+  targeted archive search returned that report. It documents one board
+  configuration. An independent affected-user count and a post-fix
+  hardware test are unverified.
+- **4.4 Record:** `b4 dig -a` returned a standalone submission, and the
+  upstream maintainer identified it as `[1/1]`. There is no companion
+  patch in the series.
+- **4.5 Record:** Stable-archive searches by subject and by `TC9562
+  WCN6855 serdev` returned no matches. I found no stable-specific
+  objection or nomination in those searches.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The two `.show` callbacks are the entire functional
-  scope. Neither function is added or removed.
-- **5.2 Record:** Each callback is registered in its protocol’s VIF
-  `seq_operations`. `proc_create_net()` exposes those operations through
-  `ip_mr_vif` or `ip6_mr_vif`. A process reading the file reaches
-  `.show` through `seq_read()` and `seq_read_iter()`. [IPv4
-  registration](/home/sasha/linux-cve/net/ipv4/ipmr.c:3340) · [IPv6
-  registration](/home/sasha/linux-cve/net/ipv6/ip6mr.c:1381) · [Seq-file
-  dispatch](/home/sasha/linux-cve/fs/seq_file.c:231)
-- **5.3 Record:** The `.start` and `.stop` callbacks bracket iteration
-  with RCU. `.show` calls `seq_puts()` for the header or
-  `vif_dev_read()` and `seq_printf()` for an interface row. The shared
-  iterator selects existing VIF entries from the table. [VIF
-  iterator](/home/sasha/linux-cve/net/ipv4/ipmr_base.c:126)
-- **5.4 Record:** On IPv4, multicast route input reaches `ip_mr_input()`
-  → `ip_mr_forward()` for input accounting and `ipmr_queue_fwd_xmit()` →
-  `ipmr_prepare_xmit()` for output accounting. On IPv6, `ip6_mc_input()`
-  reaches `ip6_mr_input()` → `ip6_mr_forward()`, with `ip6mr_forward2()`
-  → `ip6mr_prepare_xmit()` on output. These receive paths can run in
-  softirq context while a process reads procfs. Both cache-resolution
-  paths can also call the forwarders for queued packets. [IPv4 input
-  accounting](/home/sasha/linux-cve/net/ipv4/ipmr.c:2126) · [IPv6 input
-  accounting](/home/sasha/linux-cve/net/ipv6/ip6mr.c:2252)
-- **5.5 Record:** The native and compat VIF-count ioctls for both
-  protocols already use `READ_ONCE()` on all four fields. IPv4’s
-  `ipmr_fill_vif()` does likewise for netlink. The proc formatters are
-  the outliers among these statistics-export paths. [IPv4
-  ioctl](/home/sasha/linux-cve/net/ipv4/ipmr.c:1723) · [IPv6
-  ioctl](/home/sasha/linux-cve/net/ipv6/ip6mr.c:1972) · [Netlink
-  export](/home/sasha/linux-cve/net/ipv4/ipmr.c:3027)
+- **5.1 Record:** The affected functions are the new parent matcher, the
+  PCI bus notifier, and the existing-device serdev scan.
+- **5.2 Record:** `pwrseq_pcie_m2_probe()` calls the scan and then
+  registers the PCI notifier. The driver core delivers device-add and
+  device-removed events through a blocking notifier chain. Both entry
+  points therefore handle device lifecycle events.
+  [Probe](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
+  pcie-m2.c:552) · [Bus notifier](/home/sasha/linux-
+  cve/drivers/base/bus.c:1093)
+- **5.3 Record:** On a matching addition,
+  `pwrseq_pcie_m2_create_serdev_one()` finds the UART controller,
+  creates a Bluetooth OF node, and calls `serdev_device_add()`. On
+  removal the notifier calls `pwrseq_pcie_m2_remove_serdev()`. The
+  Qualcomm Bluetooth driver has a matching `qcom,wcn6855-bt` entry.
+  [Serdev creation](/home/sasha/linux-
+  cve/drivers/power/sequencing/pwrseq-pcie-m2.c:267) · [Bluetooth
+  driver](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2792)
+- **5.4 Record:** PCI setup assigns the endpoint’s device parent to its
+  bus bridge. Thus ordinary enumeration on the switched topology reaches
+  the faulty comparison without a userspace action. A user sees the
+  consequence when the expected Bluetooth device fails to appear. [PCI
+  parent assignment](/home/sasha/linux-cve/drivers/pci/probe.c:2036)
+- **5.5 Record:** Searching `drivers/power/sequencing/` found exactly
+  the two immediate-parent OF comparisons addressed by the patch. The
+  separate `pwrseq_pcie_m2_match()` compares a power-sequencing consumer
+  with a graph peer and serves a different purpose. [Consumer
+  matching](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
+  pcie-m2.c:167)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. Both bare-read sites are present in this checkout.
-  [IPv4 site](/home/sasha/linux-cve/net/ipv4/ipmr.c:3202) · [IPv6
-  site](/home/sasha/linux-cve/net/ipv6/ip6mr.c:488)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The IPv4 hunk
-  moved by 21 lines and the IPv6 hunk matched directly. No backport
-  edits were needed.
-- **6.3 Record:** Inspection of the actual callbacks and a path-limited
-  search for related fixes found no equivalent correction. The two
-  checked-out source files matched `HEAD` before and after verification.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. Both faulty predicates are present. The compiled local
+  Lemans IFP device tree links connector port 0 to the root port and
+  port 3 to UART17, with the switch bridges below that root port.
+  [Notifier predicate](/home/sasha/linux-
+  cve/drivers/power/sequencing/pwrseq-pcie-m2.c:397) · [Probe
+  predicate](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
+  pcie-m2.c:471) · [Connector graph](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/lemans-evk.dts:123)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  standard diff hunks with a four-line offset. No backport edits were
+  required. The patched driver compiled as an arm64 object with PCI, OF,
+  dynamic OF, serdev, and the M.2 sequencing driver enabled.
+- **6.3 Record:** The target file’s history and current contents show no
+  equivalent ancestry fix. There is one hardware-description discrepancy
+  worth preserving. The submission names a TC9562 with node-less
+  bridges. Local board commit `b64abb26a291` names a TC9563, and the
+  shipped overlay explicitly describes the bridges. The local immediate-
+  parent comparison fails in either representation because the connector
+  graph names the root port. [Local switch hierarchy](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/lemans-evk-ifp-mezzanine.dtso:218)
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with configuration-specific reach.
-  These are IPv4 and IPv6 multicast-router statistics exposed through
-  procfs.
-- **7.2 Record:** The last 20 commits touching the IPv4/IPv6 directories
-  and the separate affected-file history show active maintenance,
-  including `e81f8fd56caf` and `3b5b353968ba` in these two multicast-
-  routing files. The blame results establish the age of the readers
-  independently of that recent activity.
+- **7.1 Record:** **PERIPHERAL** in scope. This is the PCIe M.2
+  connector power-sequencing driver’s Bluetooth enumeration path. PCI
+  core and the Bluetooth subsystem have no changed files.
+- **7.2 Record:** The subsystem is active. The latest 20 local power-
+  sequencing commits include M.2 device IDs, regulator cleanup,
+  sequencing-core fixes, and a build fix. File history places the faulty
+  comparisons at the introduction of their respective paths.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are readers of multicast virtual-
-  interface statistics on kernels with `CONFIG_PROC_FS` and the
-  corresponding `CONFIG_IP_MROUTE` or `CONFIG_IPV6_MROUTE`. The
-  checkout’s `.config` enables the IPv4 path. I enabled both protocols
-  in the isolated test configuration.
-- **8.2 Record:** The relevant overlap is a process reading an existing
-  VIF row while traffic updates a counter for that VIF. Both proc
-  entries request mode zero, which `proc_create_reg()` expands to world-
-  readable permissions. An ordinary process with access to that proc
-  mount can perform the read. The frequency of real-world overlap is
-  unmeasured. [Proc permission handling](/home/sasha/linux-
-  cve/fs/proc/generic.c:572)
-- **8.3 Record:** **MEDIUM** for a reachable statistics race. The
-  observable surface is a KCSAN diagnostic or a potentially unreliable
-  displayed counter. The counter value is passed to `seq_printf()`. I
-  found no evidence of a crash, packet loss, security exposure, or a
-  field observation of a torn value.
-- **8.4 Record:** The benefit is modest and specific. The regression
-  risk is very low because only eight loads in proc formatting change,
-  with no additional synchronization in packet forwarding. That trade-
-  off favors backporting.
+- **8.1 Record:** The affected population is hardware- and
+  configuration-specific. It requires the M.2 sequencing driver, a
+  connector exposing PCIe and UART, and a supported card behind an
+  intervening bridge. [Kconfig](/home/sasha/linux-
+  cve/drivers/power/sequencing/Kconfig:40)
+- **8.2 Record:** On that topology the mismatch is deterministic. It
+  occurs during the scan at probe or on later PCI addition. Ordinary
+  boot enumeration suffices. I found no direct unprivileged software
+  trigger in the traced paths. The PCI bus rescan attribute is owner-
+  write-only. [PCI rescan](/home/sasha/linux-cve/drivers/pci/pci-
+  sysfs.c:463)
+- **8.3 Record:** **HIGH for the affected peripheral.** The guard
+  silently skips creation of the UART Bluetooth device, losing the
+  entire Bluetooth function through this driver. The evidence
+  establishes a functional failure. It supplies no crash, corruption, or
+  security impact.
+- **8.4 Record:** **High benefit on affected hardware, low regression
+  risk.** The change restores both enumeration orders with one
+  predicate. The remaining scope concern is a topology with multiple
+  supported cards below one graph-linked root port, where ancestry alone
+  cannot distinguish the slots. That follows from the matching rule.
+  Such a failure was neither reported nor observed in this review.
 
-## Phase 9 — Stable criteria and decision
+### Phase 9 — Decision
 
-**9.1 Record:** The evidence for backporting is the verified overlap,
-existing writer annotations, matching sibling readers, clean
-application, and successful before-and-after builds. The limiting
-evidence is the statistics-only impact and lack of an independent
-runtime report. The number of affected users and any separate stable-
-list discussion remain unknown.
+- **9.1 Record:** Evidence for backporting includes an existing
+  supported card, a matching topology in the local board description,
+  two verified paths that skip Bluetooth creation, maintainer review,
+  clean application, a successful arm64 build, and focused behavioral
+  tests. The limitations are the broader subtree match and lack of a
+  physical-board retest.
+- **9.2 Record:** The six requested criteria give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Both objects built before and
-after with strict KCSAN. Disassembly confirmed all eight intended access
-changes. |
-| Fixes a real user-reachable bug | PASS | A world-readable proc
-callback uses plain loads on live counters updated by forwarding. |
-| Important enough for stable | PASS | A concrete concurrency defect
-affects exported kernel statistics. Severity is medium and the fix has
-very low risk. |
-| Small and contained | PASS | Two functions, +6/−4 lines. |
-| No new feature or API | PASS | Same proc files, columns, format
-strings, and counter types. |
-| Applies to the local tree | PASS | Both hunks applied as written and
-both objects compiled. |
+| Obviously correct and tested | PASS | Eight matched or rejected
+topologies behaved as expected with the exact helper. The patched driver
+compiled for arm64. |
+| Fixes a real user-visible bug | PASS | A supported card loses its
+Bluetooth serial device behind a switch. |
+| Important issue | PASS | Complete loss of Bluetooth on the affected
+configuration. |
+| Small and contained | PASS | One driver, 17 insertions, 2 deletions. |
+| No new feature or public API | PASS | Corrects connector association
+for IDs and interfaces the driver already handles. |
+| Applies to this checkout | PASS | Unmodified upstream diff applied and
+compiled against v7.3.6. |
 
-- **9.3 Record:** No special exception is needed. This qualifies as a
-  targeted concurrency fix.
-- **9.4 Record:** The technical evidence supports taking the candidate
-  for this checkout.
+- **9.3 Record:** This qualifies under the ordinary real-bug rule. It
+  needs no device-ID, DT, or hardware-quirk exception.
+- **9.4 Record:** The verified loss of an existing hardware function and
+  the small, tested correction justify backporting to this checkout.
 
-## Verification
+### Verification
 
-- **Phase 1:** Read the candidate with `git log` and `git show` and
-  compared its subject, body, and trailers with the submitted email.
-- **Phase 2:** Checked both full hunks and `--numstat`, the `struct
-  vif_device` layout, `READ_ONCE()` implementation, and kernel
-  documentation on compiler-introduced loads and tearing.
-- **Phase 3:** Ran line-limited `git blame` on both formatters and
-  iterator starts. Inspected the historical forwarding code, RCU
-  conversion, writer-annotation commits, and related cache-counter fix.
-  Used `git merge-base --is-ancestor` for ancestry and release
-  boundaries. File, author, and subject history searches were path-
-  limited.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Parsed the two-
-  message mailbox and checked the archived submission. An initial
-  recipient lookup returned 503 and succeeded on retry. Direct web and
-  stable-list queries were incomplete due to archive errors.
-- **Phase 5:** Used source searches and function-body inspection to
-  trace proc registration, open/read dispatch, VIF iteration, input and
-  output accounting, cache replay, and sibling exports. Semcode was
-  unavailable.
-- **Phase 6:** Verified the tag, Makefile version, source contents, and
-  clean patch application. Built baseline and patched `ipmr.o` and
-  `ip6mr.o` for x86-64 with both routing options, procfs, and strict
-  KCSAN. An initial temporary build setup exhausted available `/tmp`
-  inodes. I removed it, used a smaller isolated setup, and completed
-  both builds.
-- **Phase 7:** Checked `MAINTAINERS`, both routing Kconfig and Makefile
-  entries, and the last 20 path-limited subsystem changes.
-- **Phase 8:** Traced proc permissions and inspected both compiled
-  callbacks with `objdump`. In **each** callback, `__tsan_read8` calls
-  fell from 6 to 2 and `__tsan_volatile_read8` calls rose from 1 to 5.
-  This verifies exactly four newly marked reads per protocol. I did not
-  run a live KCSAN workload or observe a torn counter.
-- **Phase 9:** Compared those results with the checkout’s stable rules.
-  The verdict rests on the local code, application check, and compiled
-  behavior. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
+describe`. Read the upstream commit object and compared its subject,
+body, author, and complete trailers with the submission. |
+| 2 | Read `git show --numstat` and every diff hunk. Inspected both
+local predicates, the PCI ID table, and controller and duplicate-device
+checks. Confirmed the helper compares the first non-PCI ancestor before
+stopping. |
+| 3 | Blamed both predicates, read both introducing diffs, and checked
+ancestry against release tags and `HEAD`. Examined path-limited file,
+author, and function history, `MAINTAINERS`, and the diff between the
+candidate’s parent and local driver. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four archived
+messages. Some direct web and archive fetches returned errors, including
+HTTP 403 and 503. The `b4` mbox recovered the discussion. Separate `lei`
+searches found the original hardware report and no stable-list matches
+for the tested queries. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace platform probe, PCI parent assignment, bus notifications, serdev
+creation/removal, and the Bluetooth compatible match. Searched sibling
+sequencing code for the same predicate. |
+| 6 | Checked local ancestry, file history, and all patch hunks. Applied
+the patch to a temporary copy. Two initial build attempts exposed
+omitted inputs in that temporary source copy. Restoring those v7.3.6
+build inputs produced a successful arm64 object. Built the combined
+Lemans IFP DTB and verified reciprocal PCIe/UART graph links and the
+switch nodes beneath the root port. The reviewed checkout’s driver was
+left untouched. |
+| 7 | Read the driver Kconfig and both maintainer entries. Inspected the
+latest 20 local commits under `drivers/power/sequencing/`. |
+| 8 | Compiled and ran the exact new helper against the old scan
+expression using modeled device structures. All eight cases passed. They
+covered direct PCI attachment, two node-less bridges, two bridges with
+nonmatching nodes, an unrelated root, a missing parent, a direct non-PCI
+match, a non-PCI match after a PCI hop, and a target beyond the non-PCI
+boundary. Checked the PCI rescan implementation and sysfs mode. |
+| 9 | Read the checkout’s stable rules and weighed the verified
+functional loss against the expanded subtree match. **Unverified:**
+physical-board operation after patching, the precise switch variant on
+the reporter’s board, and behavior with multiple qualifying cards under
+one shared root. |
 
 **YES**
 
- net/ipv4/ipmr.c  | 5 +++--
- net/ipv6/ip6mr.c | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ drivers/power/sequencing/pwrseq-pcie-m2.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
-index 365cf1cf39f38..f7b4e03b1b5bc 100644
---- a/net/ipv4/ipmr.c
-+++ b/net/ipv4/ipmr.c
-@@ -3203,8 +3203,9 @@ static int ipmr_vif_seq_show(struct seq_file *seq, void *v)
- 		seq_printf(seq,
- 			   "%2td %-10s %8ld %7ld  %8ld %7ld %05X %08X %08X\n",
- 			   vif - mrt->vif_table,
--			   name, vif->bytes_in, vif->pkt_in,
--			   vif->bytes_out, vif->pkt_out,
-+			   name,
-+			   READ_ONCE(vif->bytes_in), READ_ONCE(vif->pkt_in),
-+			   READ_ONCE(vif->bytes_out), READ_ONCE(vif->pkt_out),
- 			   vif->flags, vif->local, vif->remote);
- 	}
- 	return 0;
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index da21022d1bb71..b7ae220d6b21d 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -485,8 +485,9 @@ static int ip6mr_vif_seq_show(struct seq_file *seq, void *v)
- 		seq_printf(seq,
- 			   "%2td %-10s %8ld %7ld  %8ld %7ld %05X\n",
- 			   vif - mrt->vif_table,
--			   name, vif->bytes_in, vif->pkt_in,
--			   vif->bytes_out, vif->pkt_out,
-+			   name,
-+			   READ_ONCE(vif->bytes_in), READ_ONCE(vif->pkt_in),
-+			   READ_ONCE(vif->bytes_out), READ_ONCE(vif->pkt_out),
- 			   vif->flags);
- 	}
- 	return 0;
+diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/sequencing/pwrseq-pcie-m2.c
+index 5fe11e9540d14..211e9050352c1 100644
+--- a/drivers/power/sequencing/pwrseq-pcie-m2.c
++++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
+@@ -378,6 +378,21 @@ static void pwrseq_pcie_m2_remove_serdev(struct pwrseq_pcie_m2_ctx *ctx,
+ 	mutex_unlock(&ctx->list_lock);
+ }
+ 
++static bool pwrseq_pcie_m2_pci_parent_matches(struct pci_dev *pdev,
++					       struct device_node *pci_parent)
++{
++	struct device *dev = pdev->dev.parent;
++
++	while (dev) {
++		if (dev->of_node == pci_parent)
++			return true;
++		if (!dev_is_pci(dev))
++			break;
++		dev = dev->parent;
++	}
++	return false;
++}
++
+ static int pwrseq_pcie_m2_notify(struct notifier_block *nb, unsigned long action,
+ 			      void *data)
+ {
+@@ -392,7 +407,7 @@ static int pwrseq_pcie_m2_notify(struct notifier_block *nb, unsigned long action
+ 	 */
+ 	struct device_node *pci_parent __free(device_node) =
+ 			of_graph_get_remote_node(dev_of_node(ctx->dev), 0, 0);
+-	if (!pci_parent || (pci_parent != pdev->dev.parent->of_node))
++	if (!pci_parent || !pwrseq_pcie_m2_pci_parent_matches(pdev, pci_parent))
+ 		return NOTIFY_DONE;
+ 
+ 	switch (action) {
+@@ -466,7 +481,7 @@ static int pwrseq_pcie_m2_create_serdev(struct pwrseq_pcie_m2_ctx *ctx)
+ 
+ 	/* Create serdev for existing PCI devices if required */
+ 	for_each_pci_dev(pdev) {
+-		if (!pdev->dev.parent || pci_parent != pdev->dev.parent->of_node)
++		if (!pwrseq_pcie_m2_pci_parent_matches(pdev, pci_parent))
+ 			continue;
+ 
+ 		if (!pci_match_id(pwrseq_m2_pci_ids, pdev))
 -- 
 2.53.0
 
