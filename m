@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797893905;
-	b=wKiyW/jXeKOqOmEJXdmxGMjFKlZLroWp0K3JxovvvffxPDt3Zu6l3ISAl1MeI4VOL0VL
-	 V0xVxyueKRHYwB8eYJMoIVoS7rlI+km/cm5chUjPfQNOv+KjRpEDOeFZ83IHEMlxlEdvg
-	 NqEx9mN7MFVieJy1WERJb6MzZRkwANIOsiWmChaud09HOluQUyEd6/Sb9ExPmuaKhovlc
-	 3F/jkeR7bq8aXxEoIH7k0J12P3Uv3m2WWNkCQ8yrBk6ig9K/asSAQkNnesSPatsGRbW8S
-	 38JvAQcLce2ZQpjsGGNQlvjZhwtOqdTvC3rxMLabXD8idb+WXwIAh8KvbtaPG7+7zUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797893905;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-	b=hbEmVkTZ3MTOgSz0WWkhqJXrD5p4aRdDP31SXfkbYTLpuJt05cxCZ4/03FUhZXsvVSWE
-	 hNLGH+RwXBDNWDjeLSKwwARhNiFRHsRGLcBMf3uQOZMZ829fMd5cOjjOShjtQIIxzAPCi
-	 ohIK48NWhcgbA2/rvX3uDtZdXgk09hXswloF6OsgHKmvN0bAHcyXHYhHM58d6CSQvhfiZ
-	 IU0rRuFKhxXmE9V8xF70Ro3Y6mMINiv9pBY9qD483pu+d6KeaUhz6mmfY3BrsnnsCvtvc
-	 mbps6RxU9kjq5uEp7XLKnLNUBPTZQ9xLcaHoobkzDgRtQ5vFENbRbQmMlLWtMgwZesg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="E/rkevDx";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797894006;
+	b=bcjERD+kgAA+4m6bxCoO533uagcPhmTDtyq6GktZwNezyHTzhRSG5rVqe8oe2to0m5h0
+	 M0vJpbzgCszby6I/u0B7Ulf4DS95ppU7WyDBlJ9bEQV7stHlpGf8q1A+3gPz8iSI50ZlY
+	 LsUOMmqfODwHQGDNnYmiRqbkY5WA9/vkooPCVlef5JBqyEG61OgETmjWFlmG4e2IZvdWw
+	 8lkXidtd/+hxtjkVx39z21t9mo3MsYdvqQWQbCriH92/jJdblRqyZPlJDteeWTTz61dje
+	 sRp3I2J7nGRKkjvg6PGUffhCivdDXQmspfmmYewJ4FBX9eI1YumGnbu3vPFQ8AvO88g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894006;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=X4cgfI7tNHx08FWNTEelmK0R+6u+Wqw9xtklf/Ud5rI=;
+	b=SsZBSMujzcM27pthKm7yK7EmIwl06SKSOG6eV+Qn4+YuQUF9TH/Lg/l94DAQ/kuYcX9S
+	 RbSq38VDPIvT12wmvGahkyCwpyVFf2QAu1SnqqNaM6UTyBF7aMI9T3lAzPmv27MQWOnlB
+	 x3S2WSUHXyWIY1XSnErmm1TfN1QCZskHwaaSVNdvrp1MwzDXMiD1Zizra9/g0nEsZxs50
+	 R2CPyjIv7puBgK9Pef6xFJjSB9UM1JFm4HqPT7LCyJ9s8n6S7EHgGKdlpOEZjN74JOI+Q
+	 1M6dVB1oPzNHXe8Oov+8ciazXKSJHPsa5jLZnca70VFzpHPgtmVIWgdEokx3PPdpBvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfUUwXLX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88454606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88454606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160B9606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E/rkevDx
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b546061d58so443816c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:58:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797893904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZIsMQd1APpcGSWTst7QnDfGooZVGH3sDb49cZTNNVrwngstcWLYytYSGJuZlcXIOfp
-         QJlG+1dtvQPNu1VEYKvlv8THnDSouz2eIlnOq4b6WZFTRXfnnOUVGhtzSQtn1xfUrNRA
-         FLyPgT1dRiLgVdDTN3GEnkgIbNMuJeKie1ytBVoU/22lQC37PaQFu6lBu+I5tLFMwVkb
-         XYoC1EeR9+WqtYTIegd37OeHDU07IShShgYloa/njcMwY9OrJV+7OtXV/0C1JBpPqtVa
-         z7DpRHdmPccsgkE8qGlMkcFUOwAcWcPjMOvVXgop9rNfpTXaqvwyOVWGFXWFKBfLGnxa
-         aPXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        fh=ghN3cALPd3DW+aZslMiVr7MSEeoMes5A8cYoZss0WCI=;
-        b=SWT4ku31cU1Dba140AZTOROoSgFSfY1XbhXOtdRWoLIOdtPP5gTmhzc21ggtrAEDm6
-         k5smvqiuovtVH1LeQqhW2foYYL4uSUB6CYBBA4ZwYafSMzHfNxTXN9inizzoY47vzgNK
-         f8SBlLEldMIaMs6Rc9fkgaVar4o6Bgq6wgnlalmmYNhVYiC7MrpFABuaJ4ZXlEU9cOEA
-         rXL+GSOcrtk2ifRvzZb+hNTFUUQj3B7OhwKOhMY/D7he7KbwPjqDoRYbkOTtpXmpG34X
-         B3PjuCoh6l++t2kY/QoE5ytGEalKbLK1O9rJL2VP+aef48cYGuicqz6S/ka4W8rjLhFu
-         7q/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797893904; x=1798498704; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        b=E/rkevDxE8MikJMu0Hc3VB76hTQNS7cdUjemHvYw1GurNx7xyzGq0UoG1ZV4W/IF91
-         aUr5o+fU1VLoTredGGfaY4mCCK68Hwle3bc9bJjuIvESpl4RONbhEZ1/tzOB1KhG8my/
-         22H97aDpWp+y1LfxPKkLgj4cXFajk08lA0ZAOV7GwguBZJrVtuXRWmlo/D6T9yLp0DU9
-         RmNs9Tl/rmmDGFHWTVACOB/7zT4WJTQLw1qondzjnsK6iOum6VHXooqiNlOeL+oFC6xP
-         gdHLHZsg3DX2AzmrND27qldblLPpmnkshI940VXgZfZbHfmX3Ix36FVF6sqeusnC3YVX
-         8JAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797893904; x=1798498704;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        b=AkxVo/xzbFllxsFw3G/ay0H+N9D65CYWoGOUx6lKMu3Pn8UYV92SknlH+mMpKA6Ofl
-         YOsqvNKWT4T1gIHIKlOM99O/hm73iLpCGOZZIiRpjIC6tK1Hph4ivcGsl29ziS/VwTmI
-         qJMjGjobk7XvC3nC/K0/Jpov41x+V0NtVD73gDSgzdKrKp7Nn5ru8raGT6aC6L+jxmwA
-         qQ+MTdZAmzVTSG2nKPGF2DOHObGFLLSEQZd7Ty78aKRsy1UI1t5i66OGDOjeXEno1/Q4
-         97549e9XFzWt1NYZe5UtxsRhnI94wbFbvcC1LQhozTdbaBLqd+m57+qNTw5ZtsrIpj0c
-         gMbg==
-X-Forwarded-Encrypted: i=1; AL+hErF5r+sIBDxsgBwoUScqt93W1gaw1uGASZCNyj6yRblqBje0KcKQspetohHrgrIJ0wOldk+CxsTeL00cSzU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0ayuPmAswGe5tOgsh77L6j61sgdqGsruGF8fBUf/8rkQ/6pgS
-	gKcUK3qkQoAw180W9lGL1S5euCY/bdeRg3oznFmecG5Nv7XIDLigGbvqVt9knIMMsmYzgxvfPdW
-	VMqwRC8m1xMbYvV5UbUqd1L2qClLn9GnmBiz/B2DT
-X-Gm-Gg: AZFdTZfcR+V8RRnViKLJrn5u/Or8HZVgfvEk4fSk2q5YA+P8u7YUe3eLKMDQFPd5gIa
-	+53bevNRH8kv9cztSWrHDX2wnUgerXJFjAAC/J+qC8/F0lw0czjTmBjV8iY6KdXHin8rpSZRzUP
-	lEoSCQrL9e6zhju6cbPmv42ECBkpTQfsCv69O9OWa2mllElCEY+01qgVVQ/0s5llf5G46INUdS8
-	Ak37tF4yycPOng9YrnD8BP3GuBHIBog6fkVG8PxKruZlpuDwOofSbpdI3HBT0keiqsdsjc7IsKp
-	VGU0SPs+GRSrl5PmM8m/n/9P9BQyhPkRJF8HQ40BUX3G2S7fxMd7Yz/J+NM1gkiXmsNRlPv8Vv0
-	AhkbKAvpXoqx4EzA7nD+2GHsTMxETMyRFv4OWL01lfH81apE4MJnsjpmKH3CaEfraDCsDDXTmCL
-	S1A/JTeG2+rL/x
-X-Received: by 2002:a05:701a:8147:20b0:1b5:a9e0:7f with SMTP id
- a92af1059eb24-1c9b741404amr74694c88.6.1797893902756; Mon, 21 Dec 2026
- 14:58:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfUUwXLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D6F1F000D9;
+	Mon, 21 Dec 2026 23:00:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797894005;
+	bh=X4cgfI7tNHx08FWNTEelmK0R+6u+Wqw9xtklf/Ud5rI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WfUUwXLXydTRn4f6P9QX4W9rYgi9seQYIjfFFpu6NUJbOyJB80Povt7gVr79AlMUg
+	 BovfC75w6C9grsZAGELXe1taSodgc5KvBpJdttgJj5aIpZVoUTFyqGSbMX2y+M402N
+	 WLAPDEQHBn4Jcl+REduTy19u2z4pxp7oMMWRzP4f1hs3uGHbAljm1oZfAhZcmvKDjN
+	 SMocb1CNopJAgS0Svg6tAQuDvl/yzrT76xtx5lFJbewZh6vSnkxtfZ1hC2d9gTxwbL
+	 eLf7EU7uxSo2A+7MYG4OdY+mXPysgOqqged6vQfsYB08DpZ84Hsh1RJ+InhtXctkt6
+	 7S6AML8S25TjQ==
+Date: Mon, 21 Dec 2026 23:00:01 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, guoren@kernel.org, qingfang.deng@linux.dev,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the
+ C908
+Message-ID: <20261221-imprint-pasty-8ac577d2c6a0@spud>
+References: <20261221121140.36526-1-matjss3346@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,326 +58,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219013417.3965790-1-kees@kernel.org>
-In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
-From: Marco Elver <elver@google.com>
-Date: Mon, 21 Dec 2026 23:57:43 +0100
-X-Gm-Features: Aa3M54q-IuphTQfJbnkMqhu8UH0ik8ueq7FXpPGvxoMowp8-WY6J9SWNnvvqeGQ
-Message-ID: <CANpmjNOcS=omd6WqhFJBMyWQ9qLP-EEGY5NogQmPwFw9RgVoaw@mail.gmail.com>
-Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
-To: Kees Cook <kees@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Nicolas Schier <nsc@kernel.org>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, 
-	linux-hardening@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, 
-	linux-kbuild@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="LKxiSziWpmImVm/j"
+Content-Disposition: inline
+In-Reply-To: <20261221121140.36526-1-matjss3346@gmail.com>
 
-On Sat, 19 Dec 2026 at 05:56, Kees Cook <kees@kernel.org> wrote:
->
-> Enabling sanitizers for a given workload tends to be a progressive
-> effort across each kind of misbehavior, and have different coverage
-> properties. In particular, I'd like to have bounds checks trap without
-> losing the warnings about shifts, but the only choices are to trap on
-> shifts too, or not to enforce neither.
->
-> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
-> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
-> while the others keep warning:
->
->         # CONFIG_UBSAN_TRAP is not set
->         CONFIG_UBSAN_BOUNDS=y
->         CONFIG_UBSAN_BOUNDS_TRAP=y
->         CONFIG_UBSAN_SHIFT=y
->
-> UBSAN_TRAP=y still means that everything traps, and hides the new
-> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
-> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
-> need -fsanitize-trap=, which means Clang, or GCC 13 or later.
->
-> The other sanitizers get no such option: UBSAN_UNREACHABLE already
-> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
-> UBSAN_INTEGER_WRAP is still marked BROKEN.
->
-> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
-> which enables the decoding of Clang's traps on x86 and arm64. Enable the
-> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
-> about that option, and keep debug.config from trapping.
->
-> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
-> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
-> a module that trips one sanitizer at a time. Each option makes only its
-> own sanitizer trap. (Only Clang emitted an enum check, and
-> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
-> from LKDTM.
->
-> Written with an LLM's help.
->
-> Suggested-by: Nathan Chancellor <nathan@kernel.org>
-> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
-> Signed-off-by: Kees Cook <kees@kernel.org>
+--LKxiSziWpmImVm/j
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, Dec 21, 2026 at 01:11:40PM +0100, Mateusz Trzesi=C5=84ski wrote:
+> The C908 implements Zicbom, so the kernel uses cbo.clean and friends for
+> devices that do not snoop the caches. But on this core the data of a
+> clean can still be on its way to the memory after a fence, and even
+> after the write to a device register that follows it. The device then
+> reads what was in the memory before.
+>=20
+> On a Siflower SF21H8898 about one of 140,000 packets sent by the CPU
+> left the Ethernet port with 16 to 200 bytes of old memory contents.
+>=20
+> In floods of 200-byte packets, with this between dma_map_single() and
+> the write of the descriptor:
+>=20
+>   nothing     23 bad packets of 3.4 million
+>   dma_wmb()   13 of 1.4 million
+>   mb()         8 of 1.4 million
+>   th.sync.s    0 of 2.0 million
+>=20
+> The cache operations for the older T-Head cores end with th.sync.s. The
+> C908 has the same instructions, so use these operations there too. They
+> take precedence over the Zicbom ones. With this patch there was no bad
+> packet in 3.5 million.
+>=20
+> An AI assistant (Claude) helped to find the bug, write the patch and
+> test it.
+
+No adverts in commit messages.
+
+
+>=20
+> Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
+> Signed-off-by: Mateusz Trzesi=C5=84ski <matjss3346@gmail.com>
 > ---
+> v3:
+> - write the id of the C908 so that it fits into unsigned long on 32-bit
+>   kernels too, no other change (warning from the kernel test robot).
+> - v2: https://lore.kernel.org/linux-riscv/20261219133601.1600094-1-matjss=
+3346@gmail.com/
+>=20
 > v2:
-> - Give each sanitizer an option to trap, instead of one to warn despite
->   UBSAN_TRAP (Nathan Chancellor)
-> - Say who wants this (me), and why :)
-> v1: https://lore.kernel.org/all/20261217110524.2799846-1-kees@kernel.org/
->
->  arch/arm64/kernel/debug-monitors.c |  2 +-
->  arch/arm64/kernel/traps.c          |  2 +-
->  arch/x86/kernel/traps.c            |  2 +-
->  drivers/misc/lkdtm/bugs.c          | 24 ++++++-----
->  include/linux/ubsan.h              |  2 +-
->  kernel/configs/debug.config        |  4 ++
->  lib/Kconfig.ubsan                  | 67 +++++++++++++++++++++++++++++-
->  lib/ubsan.c                        |  2 +-
->  scripts/Makefile.ubsan             |  7 ++++
->  9 files changed, 95 insertions(+), 17 deletions(-)
->
-> diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
-> index e271fbac5f827..e6fe7ee6645ed 100644
-> --- a/arch/arm64/kernel/debug-monitors.c
-> +++ b/arch/arm64/kernel/debug-monitors.c
-> @@ -219,7 +219,7 @@ static int call_el1_break_hook(struct pt_regs *regs, unsigned long esr)
->                 (esr_brk_comment(esr) & ~KASAN_BRK_MASK) == KASAN_BRK_IMM)
->                 return kasan_brk_handler(regs, esr);
->
-> -       if (IS_ENABLED(CONFIG_UBSAN_TRAP) && esr_is_ubsan_brk(esr))
-> +       if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP) && esr_is_ubsan_brk(esr))
->                 return ubsan_brk_handler(regs, esr);
->
->         if (IS_ENABLED(CONFIG_KGDB)) {
-> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> index d6391ab20db38..05519f75606ee 100644
-> --- a/arch/arm64/kernel/traps.c
-> +++ b/arch/arm64/kernel/traps.c
-> @@ -1096,7 +1096,7 @@ int kasan_brk_handler(struct pt_regs *regs, unsigned long esr)
->  }
->  #endif
->
-> -#ifdef CONFIG_UBSAN_TRAP
-> +#ifdef CONFIG_UBSAN_ANY_TRAP
->  int ubsan_brk_handler(struct pt_regs *regs, unsigned long esr)
+> - use the existing T-Head cache operations instead of a new erratum that
+>   adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
+> - v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss=
+3346@gmail.com/
+>=20
+> I found this with IPsec: the bad packets failed the integrity check, and
+> a capture showed old plaintext, or parts of older packets, where the
+> ciphertext should be.
+>=20
+> Tested on 6.18.68 on a Banana Pi BPI-RV2, with CONFIG_RISCV_ISA_ZICBOM
+> enabled too. The speed of NAT and IPsec did not change. On for-next I
+> only built it, because the SoC is not supported in mainline. I have no
+> other board with a C908 (such as the K230) and no errata document from
+> T-Head, so the description is based on the tests.
+>=20
+>  arch/riscv/errata/thead/errata.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/e=
+rrata.c
+> index 6f1c683f0ec0..5e5984b8225b 100644
+> --- a/arch/riscv/errata/thead/errata.c
+> +++ b/arch/riscv/errata/thead/errata.c
+> @@ -24,6 +24,8 @@
+>  #define CSR_TH_SXSTATUS		0x5c0
+>  #define SXSTATUS_MAEE		_AC(0x200000, UL)
+> =20
+> +#define THEAD_C908_ARCH_ID	(BIT(BITS_PER_LONG - 1) | 0x09140d00)
+> +
+>  static bool errata_probe_mae(unsigned int stage,
+>  			     unsigned long arch_id, unsigned long impid)
 >  {
->         die(report_ubsan_failure(esr & UBSAN_BRK_MASK), regs, esr);
-> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-> index 30aa8369957e9..c25e04b71bcba 100644
-> --- a/arch/x86/kernel/traps.c
-> +++ b/arch/x86/kernel/traps.c
-> @@ -448,7 +448,7 @@ noinstr bool handle_bug(struct pt_regs *regs)
->                 break;
->
->         case BUG_UD1_UBSAN:
-> -               if (IS_ENABLED(CONFIG_UBSAN_TRAP)) {
-> +               if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP)) {
->                         pr_crit("%s at %pS\n",
->                                 report_ubsan_failure(ud_imm),
->                                 (void *)regs->ip);
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..fc0d162dda1f8 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
-> @@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
->         ignored = value;
->  }
->
-> +static void pr_expected_bounds_config(void)
-> +{
-> +       if (!IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       else if (IS_ENABLED(CONFIG_UBSAN_TRAP) ||
-> +                !IS_ENABLED(CONFIG_CC_HAS_SANITIZE_TRAP))
-> +               pr_expected_config(CONFIG_UBSAN_TRAP);
-> +       else
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS_TRAP);
-> +}
-> +
->  /* Intentionally using unannotated flex array definition. */
->  struct array_bounds_flex_array {
->         int one;
-> @@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
->         kfree(not_checked);
->         kfree(checked);
->         pr_err("FAIL: survived array bounds overflow!\n");
-> -       if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
-> -       else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       pr_expected_bounds_config();
->  }
->
->  struct lkdtm_cb_fam {
-> @@ -502,10 +510,8 @@ static void lkdtm_FAM_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
->                 pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  struct lkdtm_extra {
-> @@ -577,10 +583,8 @@ static void lkdtm_PTR_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
->                 pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by_ptr\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  static void lkdtm_CORRUPT_LIST_ADD(void)
-> diff --git a/include/linux/ubsan.h b/include/linux/ubsan.h
-> index 3ab8d38aedb8d..e0c787b226930 100644
-> --- a/include/linux/ubsan.h
-> +++ b/include/linux/ubsan.h
-> @@ -2,7 +2,7 @@
->  #ifndef _LINUX_UBSAN_H
->  #define _LINUX_UBSAN_H
->
-> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
-> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
->  const char *report_ubsan_failure(u32 check_type);
->  #else
->  static inline const char *report_ubsan_failure(u32 check_type)
-> diff --git a/kernel/configs/debug.config b/kernel/configs/debug.config
-> index ac878669c1936..7ec68d2cfefed 100644
-> --- a/kernel/configs/debug.config
-> +++ b/kernel/configs/debug.config
-> @@ -27,7 +27,11 @@ CONFIG_SECTION_MISMATCH_WARN_ONLY=y
->  # Generic Kernel Debugging Instruments
->  #
->  # CONFIG_UBSAN_ALIGNMENT is not set
-> +# CONFIG_UBSAN_BOOL_TRAP is not set
-> +# CONFIG_UBSAN_BOUNDS_TRAP is not set
->  # CONFIG_UBSAN_DIV_ZERO is not set
-> +# CONFIG_UBSAN_ENUM_TRAP is not set
-> +# CONFIG_UBSAN_SHIFT_TRAP is not set
->  # CONFIG_UBSAN_TRAP is not set
->  CONFIG_DEBUG_FS=y
->  CONFIG_DEBUG_FS_ALLOW_ALL=y
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..d20084927943e 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -13,9 +13,16 @@ menuconfig UBSAN
->
->  if UBSAN
->
-> +config UBSAN_ANY_TRAP
-> +       bool
-> +       help
-> +         Selected by UBSAN_TRAP and by the options that make a single
-> +         Sanitizer trap, to build the code that reports which one failed.
-> +
->  config UBSAN_TRAP
->         bool "Abort on Sanitizer warnings (smaller kernel but less verbose)"
->         depends on !COMPILE_TEST
-> +       select UBSAN_ANY_TRAP
->         help
->           Building kernels with Sanitizer features enabled tends to grow
->           the kernel size by around 5%, due to adding all the debugging
-> @@ -35,6 +42,16 @@ config UBSAN_TRAP
->           out the details of a UBSAN violation. It makes the kernel log
->           output less useful for bug reports.
->
-> +         This option makes every enabled Sanitizer trap. To have only some
-> +         of them trap, say N here and enable their own options, such as
-> +         UBSAN_BOUNDS_TRAP. Those need Clang, or GCC 13 or later.
-> +
-> +config CC_HAS_SANITIZE_TRAP
-> +       def_bool $(cc-option,-fsanitize-trap=undefined)
-> +       help
-> +         The -fsanitize-trap= option chooses which Sanitizers trap. GCC
-> +         before version 13 can only make all of them trap, or none.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->         def_bool $(cc-option,-fsanitize=bounds-strict)
->         help
-> @@ -78,13 +95,14 @@ config UBSAN_ARRAY_BOUNDS
->           the correct options in Makefile.ubsan.
->
->  config UBSAN_LOCAL_BOUNDS
-> -       def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
-> +       def_bool UBSAN_ARRAY_BOUNDS && (UBSAN_TRAP || UBSAN_BOUNDS_TRAP)
->         help
->           This option enables Clang's -fsanitize=local-bounds which traps
->           when an access through a pointer that is derived from an object
->           of a statically-known size, where an added offset (which may not
->           be known statically) is out-of-bounds. Since this option is
-> -         trap-only, it depends on CONFIG_UBSAN_TRAP.
-> +         trap-only, it depends on CONFIG_UBSAN_TRAP or
-> +         CONFIG_UBSAN_BOUNDS_TRAP.
->
->  config UBSAN_SHIFT
->         bool "Perform checking for bit-shift overflows"
-> @@ -160,6 +178,51 @@ config UBSAN_ALIGNMENT
->           Enabling this option on architectures that support unaligned
->           accesses may produce a lot of false positives.
->
-> +if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
-> +
-> +config UBSAN_BOUNDS_TRAP
-> +       bool "Abort on out of bounds array indexes"
-> +       depends on UBSAN_BOUNDS
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an out of bounds array index, instead of warning and then
-> +         performing the access. With Clang, this also enables
-> +         UBSAN_LOCAL_BOUNDS. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_SHIFT_TRAP
-> +       bool "Abort on bit-shift overflows"
-> +       depends on UBSAN_SHIFT
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on a bit-shift overflow, instead of warning. See UBSAN_TRAP
-> +         for the trade-offs.
-> +
-> +config UBSAN_DIV_ZERO_TRAP
-> +       bool "Abort on integer divide-by-zero"
-> +       depends on UBSAN_DIV_ZERO
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an integer division by zero, instead of warning. See
-> +         UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_BOOL_TRAP
-> +       bool "Abort on non-boolean values used as boolean"
-> +       depends on UBSAN_BOOL
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a boolean that is neither 0 nor 1, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_ENUM_TRAP
-> +       bool "Abort on out of bounds enum values"
-> +       depends on UBSAN_ENUM
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a value outside the range of its enum, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
+> @@ -112,7 +114,11 @@ static bool errata_probe_cmo(unsigned int stage,
+>  	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
+>  		return false;
+> =20
+> -	if (arch_id !=3D 0 || impid !=3D 0)
+> +	/*
+> +	 * The C908 also has Zicbom, but a fence does not wait until the data
+> +	 * of a cache clean has reached the memory. th.sync.s does.
 
-Is selecting all of these equivalent to UBSAN_TRAP? It should be.
+If Zicbom isn't usable here, do we need to force disable it so that
+checks for it return false?
 
-But now that means we have 2 ways of getting there: selecting all
-these options, or selecting UBSAN_TRAP. If it wasn't for
-CC_HAS_SANITIZE_TRAP, a more natural way would have been to make
-UBSAN_TRAP select UBSAN_*_TRAP. But on the other hand having the
-single compiler option is better if just UBSAN_TRAP is selected,
-rather than several of them.
+> +	 */
+> +	if (arch_id !=3D THEAD_C908_ARCH_ID && (arch_id !=3D 0 || impid !=3D 0))
+>  		return false;
+> =20
+>  	if (stage =3D=3D RISCV_ALTERNATIVES_EARLY_BOOT)
+>=20
+> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+> --=20
+> 2.47.3
+>=20
 
-The current approach is reasonable if we can live with the above
-redundancy for users:
+--LKxiSziWpmImVm/j
+Content-Type: application/pgp-signature; name=signature.asc
 
-Reviewed-by: Marco Elver <elver@google.com>
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymvcQAKCRB4tDGHoIJi
+0hbrAQCSQdBst5PsujiY2GhOBRwJzPEYMSqTf1RKgrmIoP2y4gD9EeTlavaIv+MM
+Cqq2c+dEMx4oZDz6LZTxwaw2lJM9iQA=
+=IkPa
+-----END PGP SIGNATURE-----
+
+--LKxiSziWpmImVm/j--
