@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853064;
-	b=kGYRs0Ft8uspZO3O693Nt16Al+Dp8gKwpkHrnOiZcIHUFYLQeKeiE0ta593knFvEMUXY
-	 b9w9jDQ57SkkZSEX+TU85aJ2J9TIAyq+gkY9TWDmhd29rzuud66naRb6r+lL0GJsBXYT3
-	 8+EASvGP9n86sXE1kq6e51f11q+QeFDILO3uwjZXc3LXPRS0Mtlo0NYp7X73ueNhI4M7I
-	 tv5M1QShPSsKjWg6hoNQmptwM3spQZH0N9wnJTSbrV92zUxaJ5nkTQ6ZABFiL+bvT1DXx
-	 NVt/cm15qmI9LYwlil3KTYY0iANItuK2C92ElA4XBpMEt4CQz8VcUb/NfGcwdG4SQpA==
+	t=1797853080;
+	b=IArGccS+oUAx/mJ7W2aRdQvpq0Dj3oLUW9yPNhMFYGyOXUwdW92YRw9wJd/aRHf/2yhc
+	 i5upsIvaODhqWlHDhKG3r0WcVj5plVWeAO2gPqoH2AUTpvGs7dsLjy7/H4Ql0GJf4eBaB
+	 4mJGIspps1OxeQRZPqEep+mmcFaJId4CoZjCzJWPx5E23fSuOLvki05vJtbdG0bO5V+s9
+	 eBEHxXvVt7kBM6cNVEkZ6PhFIx1MDmvvuJYclZniHtAYebg63SSDLyhOij5LSzg2IY1Yk
+	 1v5NGub1cFXJEF7ofi4Vyb0lH32pdyJxPuhxvyD3WX6Wq/ooNPLHGM3WxHbNLd62esg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853064;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=r3+6KJvUFJcTdnSPU8R7e+TnDDvOWFHWu+cM8zcHM6s=;
-	b=Ny1PQCPXFsceNfaLcphCARCrADs6ljMbXemiW1WVliPkF2oWqJLT3Iq5XE07w4EWLxY+
-	 Yq/oAKcRyv5VqGa/Sn+wd7QUzZnTD6c4MDUwwIZvTuzgWZ1dxC31XvCUMAybjc2ogwAlO
-	 vdOm9yw/4d0PXhprOa3I98taF5t6+ZPUzt0DdDpEiUYxuZlnc58dEimIUo9862zRy+cUB
-	 DXdCCCxzlWODJC2+qltjuR/pyGesm1xpMHvjKgzQ3ArD2gHQ6xe9WMn11HclsZA82WW15
-	 9KYZ/Xn4MJ2WsBALeOGqxBdhddiYamhjviruQkhbCYMtdO2JFCSRnO6Us7k0ki0rr3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853080;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1sJ9A5+/ONVv36G2/ViywGwtngi48vpve4My8wDmftY=;
+	b=NHvQCqXo1C20impm0l497A3w5Jgr8gYvd9p4PSXvAO9ZI/vLb0LAtQbf0M/6zvXBsyTY
+	 PUUVjr071Jibni+2Os6D7XQSiLNnqDKHt/V7FmyJdo5STE4QvDQlfY/s5gm4njs8QRLPP
+	 wd8GGGLAEUGnTBwgsLPqiCs8DhVwK2/ytCCKypUCT4FsA9IDw34tXqJDg3k0nU85gQ/sh
+	 /SsLVOjR1iJV28Z42+37NUnzs9JLrKxUdjRdXeARepE2jYRLJ4RHnp/HCiInbKqmydP8C
+	 Bfj3C8QV/7p5s9EhobHlV2yTlfF3SydZppx+Qjua01svOwf9MGAOTjrIGU9YlVElH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oAFSq8CE;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF638606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF638606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nUbfkUee;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E69606A31A;
+	Mon, 21 Dec 2026 11:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oAFSq8CE
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ED1271576;
-	Mon, 21 Dec 2026 03:37:39 -0800 (PST)
-Received: from raptor (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8946A3F85F;
-	Mon, 21 Dec 2026 03:37:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797853062; bh=MHYdLsI1c1VzxFYTAK+5HZ0DNavkGH3RgveeSWVclhM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=oAFSq8CEDQg86u4ymP5KMvHzdbHM/LvRWTfjeKDp9mqHIxgihgb+b2y3uvEqlADSp
-	 Ip85zIRwrhOz5CwA9J041yMa25IwH+NyKtfqL2R+4ZWS8anQCzsx/cMLhodulvmwY1
-	 Q3vZa90ODJF0e/++hfl6LvZIV3swBkB8wgp37aDk=
-Date: Mon, 21 Dec 2026 11:37:37 +0000
-From: Alexandru Elisei <alexandru.elisei@arm.com>
-To: pavee.zheng@gmail.com
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
- and src is not
-Message-ID: <aykPgdxMDR4lCsHL@raptor>
-References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nUbfkUee
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797853071; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=1sJ9A5+/ONVv36G2/ViywGwtngi48vpve4My8wDmftY=;
+	b=nUbfkUeeFo4+uYDM/eixiwSaGZwMZkyaS+eyKwJwy7IA2j5mu4bC1samPmssJ61QwmcFjc5I/g5C3AjlNjgG35a+iwrJ5j7PzD9xuSohtMliuETkr/LkWvEm8pyv5BtwqokwlicWU3A/OxDIOtMeLclgOGg52M71fUl5PTfdMn8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHrqj3L_1797853056;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHrqj3L_1797853056 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 19:37:50 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
+Cc: iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] iommu/amd: Flush the full domain ID space in amd_iommu_flush_tlb_all()
+Date: Mon, 21 Dec 2026 19:37:08 +0800
+Message-ID: <20261221113708.2727944-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,89 +65,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+last_bdf is the largest DeviceID (BDF) of a PCI segment, but DomainIDs
+are software-assigned tags from a global IDA. Commit a3cf6ab35751
+("iommu/amd: Flush upto last_bdf only") applied this DeviceID bound to
+the DomainID loop in amd_iommu_flush_tlb_all(); the DTE and IRT loops
+are indexed by DeviceID and remain correct. iommufd can allocate
+paging domains attached to no device, so DomainIDs can exceed last_bdf.
 
-On Thu, Dec 17, 2026 at 10:32:28PM +0800, Pavee Zheng via B4 Relay wrote:
-> From: Pavee Zheng <pavee.zheng@gmail.com>
-> 
-> When __migrate_device_pages() sees a destination entry with
-> MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
-> MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
-> jump to the next label.
-> 
-> Execution therefore falls through to folio_migrate_mapping() and
-> folio_migrate_flags() with an order-0 source folio and a compound
-> destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
-> mem_cgroup_migrate() triggers
-> VM_BUG_ON_FOLIO(folio_nr_pages(old) != folio_nr_pages(new), new).
+On IOMMUs without IASup, amd_iommu_flush_all_caches() falls back to
+per-domain invalidation. A kdump kernel reusing the old device table
+never disables the IOMMU, so its TLB may hold entries for DomainIDs
+above last_bdf that no DTE references (e.g. a crash in detach_device()
+between clearing the DTE and flushing the domain). The loop misses
+them, and reusing those IDs lets DMA hit stale translations.
 
-That looks to be the case to me.
+Restore the full ID space scan, as before the offending commit. The
+sweep runs only on hardware without IASup, once per IOMMU init or
+resume; IASup-capable hardware uses a single INVALIDATE_IOMMU_ALL,
+and IVRS tables with DEV_ALL entries already set last_bdf to 0xffff.
+The DTE and IRT flushes keep the last_bdf bound. Also fix the stale
+comment: the function is called during IOMMU initialization and resume.
 
-> Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
-> compound destination without accounting MTHP_STAT_NR_ANON and
-> mem_cgroup_migrate() moves the single-page charge onto the compound
-> destination while clearing the source folio's memcg_data. Because
-> MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
-> the destination folio (uncharging a full compound folio and decrementing
-> MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
-> cleared.
-> 
-> This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
-> caches order = folio_order(sfolio) before calling migrate_vma_setup().
-> If a concurrent partial madvise(MADV_DONTNEED) splits the device-private
-> PMD after do_huge_pmd_device_private() drops the PMD lock,
-> migrate_vma_setup() splits the source folio and populates an order-0
-> src entry without MIGRATE_PFN_COMPOUND, while
-> nouveau_dmem_migrate_to_ram() still allocates a compound destination
-> folio and sets MIGRATE_PFN_COMPOUND on dst[0].
-> 
-> Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
-> is skipped (with nr already 1) and __migrate_device_finalize() cleanly
-> unlocks and puts the untouched destination folio while restoring the
-> source folio.
-> 
-> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-> ---
-> This analysis and patch draft were prepared with the assistance of an AI
-> coding assistant.
-> 
-> Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
-> CONFIG_ZONE_DEVICE=y, CONFIG_DEVICE_PRIVATE=y,
-> CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_MEMCG=y, and CONFIG_DEBUG_VM=y)
-> via "make W=1 mm/migrate_device.o" (0 errors, 0 warnings), and checked
-> with scripts/checkpatch.pl --strict. A full kernel build and
-> runtime/GPU/HMM testing were not performed.
-> ---
->  mm/migrate_device.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index b4660eeb975a..8b6396b666ec 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
->  				(dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
->  				!(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
->  				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
-> +				goto next;
+Fixes: a3cf6ab35751 ("iommu/amd: Flush upto last_bdf only")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+ drivers/iommu/amd/iommu.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-This is definitely a logic error, because a source pfn without
-MIGRATE_PFN_MIGRATE communicates to the caller that the pfn wasn't
-migrated, yet the code migrates the mapping and the folio flags to the
-destination.
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 0f04013f590d..303e056b7bfe 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1536,14 +1536,19 @@ static void amd_iommu_flush_dte_all(struct amd_iommu *iommu)
+ 
+ /*
+  * This function uses heavy locking and may disable irqs for some time. But
+- * this is no issue because it is only called during resume.
++ * this is no issue because it is only called during IOMMU initialization and
++ * resume.
+  */
+ static void amd_iommu_flush_tlb_all(struct amd_iommu *iommu)
+ {
+ 	u32 dom_id;
+-	u16 last_bdf = iommu->pci_seg->last_bdf;
+ 
+-	for (dom_id = 0; dom_id <= last_bdf; ++dom_id) {
++	/*
++	 * DomainIDs are allocated independently of DeviceIDs, and a kdump
++	 * kernel may inherit stale TLB entries for any DomainID, so the
++	 * entire ID space must be invalidated.
++	 */
++	for (dom_id = 0; dom_id < MAX_DOMAIN_ID; ++dom_id) {
+ 		struct iommu_cmd cmd;
+ 		build_inv_iommu_pages(&cmd, 0, U64_MAX,
+ 				      dom_id, IOMMU_NO_PASID,
+-- 
+2.43.7
 
-I think we should skip nr = folio_nr_pages(newfolio) instead though, and
-mark all the source pfns up to i+nr as not migrated. Can't put my finger on
-exactly what will blow up, but it feels wrong to migrate __to__ the tail
-pages of a compound page, but skip the head page.
-
-Any thoughts here?
-
-Thanks,
-Alex
