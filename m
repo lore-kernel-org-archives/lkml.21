@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884293;
-	b=HPwx5cutlQsny30DTTcL56b5zeElj5E91rVwobitWea7wnbZAVayvPER1Yf6C+wRPeCU
-	 8v1nPRvRCxi5MZNPxxS307mrK5lPg3S+vkEEGETulGi0Z/nSx+9U6CHtlHd9jSf2lmQpj
-	 XGkxCpHqm1T5faOu7k1vTmHv33QImD3fuumbxoKzLZMQ4RLc02/cbGTtVrPtd9eVkwxqJ
-	 YLPco0MpovZO1HpF3gVCsIIlIIw3jYlWIx3CjNmZeDE6LE4itF7KQGUEiGvUStZroZAzN
-	 r6+tSw1Ai/ucKerSoQN/NR/vQ7v0SsRGUXPju4yVAq5ggChjJ8De3gj2hgsohbKmKzA==
+	t=1797884351;
+	b=ZtTFzJdChZzcP60kFamTaFhjU1BJ2ss9Ewa3HQFWQJLm8oftKdrqMN3tk9mIkKuHxXiA
+	 nWa9PZ+X8B4cYB+jPKmuDFyYdrk06zO0jfzAfTqTD+cx9D7fYuLZG8ykWPnwV3Hfvl1zI
+	 cN9otbliFnOVzVlbYgedmm8uzsgPKrIIhcsUZLZW2cK3L4s0WV0dfx8l0sKaY80+s/41d
+	 6cy6unTl/RRGUJZAXYNA3yk8Zu2xklevCtA3cgEHEwQeVASAaAGpP8tr0mSgUGNJfFt+4
+	 ZuNvTNAFdSEYwsAjLWhdra5pH2Z/bCe35oDFusJRlHqLdaxT13FVbpTF64m4vXs32+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884293;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	b=fgW/tKGFo2A7+VGXolIqyWF1ljhghPfggKkQNq2UtmDf7wPINdR/AtCR6bGlnwiMbaFk
-	 84Wd43Frnq3ZN7a0zWMJ0+x+Se7lBGqCX+Ox1Dx93boQcvvV6RrlKnIIITICwN9+Ek4cB
-	 J/hxL83X9v2YYcEDMZwLPq0oFI60GwfOGo51vw7VQOI5akowVR1z4x0EtUKR2gL1VPVbs
-	 nBZ8K1TlG6IMoiUiezYVYaxhSfMLzse5XtFoN7rnBXcFJYZCXuEB63TNJ3Ve4g3XjfPbE
-	 1rvY8K1JxFxNjIespgXwupkd8CdgqbO+/wg6vGLXMqZ/McOQfpc12Wqg9mQstbl8Hhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884351;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=CkaGO/kBE6DI2skNndIwkiRc0nZDtSYEAVoApvCkSxw=;
+	b=GgzMmQw4Yh4FOZ/ZzCeAeXP3T6v0aiC3x7rIbxlOtVv3MxyCtuAb90ams1t1VjqOsZ4p
+	 F6BcaZIju8v/rwH8SLK+gGcwd3AFJInY2SlaSggAxt1EF9SofuxmH+vOyXV9QRwmvLtgz
+	 u132jJICSguCjL3p4YGNQUl9DxsuID6IJRIfHWdu/6oQRt1cveoFKkbaMCp3Q4WnHzLFU
+	 EnTobl18vev4mFtIaPWEHXE00FrIgNUp5W4sMvilPd2Rfl/Y7T7/6P/cVTB6BwH+GZTyk
+	 KI9koRFBMB0MnJoz4TakEhiv/hHrhhT8f0R4e/78mXTYmM22I42tw4vEL6hmnUfwFBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444EF606A31A;
-	Mon, 21 Dec 2026 20:18:13 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qClqqfFT;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06DEC606A31A;
+	Mon, 21 Dec 2026 20:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06DEC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED2D1F000D9;
-	Mon, 21 Dec 2026 20:18:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884293;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LCzqW5Hpu4r994x2GBmej3lj2qeGWs2xPp42QU6Zp1bqnKdZeQ8zU3wHTq2AvlRf6
-	 syiwM4KO2w6A8PpMkCH282cRWZnzV/M5IHRWO4wPxgsPTL4pqN3xnW30vkI5iPVryc
-	 jzjyJbjT6ocBtWqPuPHlFNYXgWbKGdbjb2K3EX7WAjRvnGbGgkX9ZCX9qcGilD6ofb
-	 /vBRi5ybYNNv93CtbYLOcwGRdBrR63z+qchZtVOBz9wzn5gsXPPjy0twQqzSHjMLO8
-	 kiP3UolmapseIE19F0VQ+8OLqacSEV8KxspdLLc1OY9alDnwoMS73G7QiE+cpU9tcE
-	 ZAf9wDL45XPMw==
-Date: Mon, 21 Dec 2026 20:18:07 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS
- bridge
-Message-ID: <20261221-scope-bonelike-d1d294aa0874@spud>
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-3-alastair@d-silva.org>
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qClqqfFT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=CkaGO/kBE6DI2skNndIwkiRc0nZDtSYEAVoApvCkSxw=;
+	b=qClqqfFTg5EovZJUp7q0UzSP56pQyqQjdB3OalvkmzVFE1HmVzvv/6tMwwKeCI
+	SSm+O43xkCQFtJcYkLhnjQvKphwquhiRR1gJRABAZ7cXCq/4XAaZ//eefsPmj5bv
+	UuMGNrVymTWBjxEIOWCyz4KeC7ZvwY4yy1U5Jxtds8H80=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgCXjRi6iSlrWrqLAA--.36663S2;
+	Tue, 22 Dec 2026 04:19:06 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAHpaG4iSlr_eEyAQ--.17475S2;
+	Tue, 22 Dec 2026 04:19:06 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] usb: host: max3421-hcd: do not hold hcd lock across kthread_stop()
+Date: Tue, 22 Dec 2026 04:19:05 +0800
+Message-ID: <179788434501.243262.15742925596320888846@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,135 +61,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OGn4XgXusgRYG193"
-Content-Disposition: inline
-In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
+X-CM-TRANSID:Bw4BCgCXjRi6iSlrWrqLAA--.36663S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7uw47Gr4fKw47Aw4DtFyfXrb_yoW8uF43pa
+	9rW34rGr18Cry09r18Wa18XFW8K34kWryUWFyfG34xZw43ua15XryxAasavF45GFnxX3WY
+	yF17XrWrCrsFkF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUFbQAAsc
 
---OGn4XgXusgRYG193
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+max3421_remove() acquires max3421_hcd->lock with spin_lock_irqsave()
+and calls kthread_stop(max3421_hcd->spi_thread) while holding that
+spinlock.  Calling kthread_stop() in atomic context is invalid because
+it sleeps waiting for the kthread to exit, and it deadlocks whenever
+max3421_spi_thread() attempts to acquire max3421_hcd->lock (such as in
+max3421_handle_irqs(), max3421_detect_conn(), or max3421_urb_done()).
 
-On Mon, Dec 21, 2026 at 09:29:35AM +1100, Alastair D'Silva wrote:
-> Add the devicetree binding for the Allwinner A733 MSI-Lite MBUS bridge
-> power domain controllers. Peripheral nodes reference these domains so
-> shared MBUS bridge clocks stay enabled during DMA.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../power/allwinner,sun60i-a733-msi-lite.yaml | 75 +++++++++++++++++++
->  1 file changed, 75 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/allwinner,sun=
-60i-a733-msi-lite.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
-3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
-a733-msi-lite.yaml
-> new file mode 100644
-> index 000000000000..e65b3ff4e404
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
-ite.yaml
-> @@ -0,0 +1,75 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/allwinner,sun60i-a733-msi-lite.=
-yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 MSI-Lite MBUS bridge power domain controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +
-> +description:
-> +  The Allwinner A733 SoC routes DMA traffic from peripheral subsystems t=
-o DRAM
-> +  through three MSI-Lite MBUS bridges (MSI-Lite0 for GMAC0/DMAC0/CE, MSI=
--Lite1
-> +  for storage controllers, and MSI-Lite2 for USB 2.0). Each bridge expos=
-es a
-> +  4 KiB MMIO register region and has dedicated AHB and MBUS clocks and r=
-eset
-> +  lines.
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-msi-lite
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: AHB register interface clock
-> +      - description: MBUS master gate clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  resets:
-> +    items:
-> +      - description: AHB register interface reset
-> +      - description: MBUS bridge reset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  '#power-domain-cells':
-> +    const: 0
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - resets
-> +  - reset-names
-> +  - '#power-domain-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    msi_lite0: power-controller@4600000 {
+Remove the spin_lock_irqsave(&max3421_hcd->lock, flags) and
+spin_unlock_irqrestore(&max3421_hcd->lock, flags) around kthread_stop().
+usb_remove_hcd() has already torn down the host controller before
+kthread_stop() is called, and max3421_hcd->spi_thread is set once during
+probe and never modified afterward.
 
-Drop the label if there's a respin.
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Fixes: 2d53139f3162 ("Add support for using a MAX3421E chip as a host driver.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-> +        compatible =3D "allwinner,sun60i-a733-msi-lite";
-> +        reg =3D <0x04600000 0x1000>;
-> +        clocks =3D <&ccu CLK_BUS_MSI_LITE0>,
-> +                 <&ccu CLK_MBUS_MSI_LITE0>;
-> +        clock-names =3D "ahb", "mbus";
-> +        resets =3D <&ccu RST_BUS_MSI_LITE0_AHB>,
-> +                 <&ccu RST_BUS_MSI_LITE0_MBUS>;
-> +        reset-names =3D "ahb", "mbus";
-> +        #power-domain-cells =3D <0>;
-> +    };
-> --=20
-> 2.53.0
->=20
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
---OGn4XgXusgRYG193
-Content-Type: application/pgp-signature; name=signature.asc
+Thank you very much for your time and review.
 
------BEGIN PGP SIGNATURE-----
+Best regards,
+Keqin Zhang
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymJfwAKCRB4tDGHoIJi
-0mL3AQCYKBA68MbtqHi7TVzj0rdu6Tlgp/WL5BiIKTUibV0QDgEAgKLPtE9B2u8O
-m0kmhBCE4UvN9SPCoy4MnuQKQezrzwQ=
-=pHzQ
------END PGP SIGNATURE-----
+ drivers/usb/host/max3421-hcd.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
---OGn4XgXusgRYG193--
+diff --git a/drivers/usb/host/max3421-hcd.c b/drivers/usb/host/max3421-hcd.c
+index 11c0d0e1f48d..dd9109dee289 100644
+--- a/drivers/usb/host/max3421-hcd.c
++++ b/drivers/usb/host/max3421-hcd.c
+@@ -1936,19 +1936,14 @@ max3421_remove(struct spi_device *spi)
+ {
+ 	struct max3421_hcd *max3421_hcd;
+ 	struct usb_hcd *hcd;
+-	unsigned long flags;
+ 
+ 	max3421_hcd = spi_get_drvdata(spi);
+ 	hcd = max3421_to_hcd(max3421_hcd);
+ 
+ 	usb_remove_hcd(hcd);
+ 
+-	spin_lock_irqsave(&max3421_hcd->lock, flags);
+-
+ 	kthread_stop(max3421_hcd->spi_thread);
+ 
+-	spin_unlock_irqrestore(&max3421_hcd->lock, flags);
+-
+ 	free_irq(spi->irq, hcd);
+ 
+ 	usb_put_hcd(hcd);
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
