@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833932;
-	b=ktfSux0GWp0EtbF6hPIKufWUtB7anh9HSfv3KafRCHIBi9fYnlcF1OG/QsUmwmhkeBi7
-	 +8eeraG+vvBI4T55imDvfGVdO/jxCMSaiqwljcPly7UUhpRKaygrpWAOj4Wcc1tY9yF/8
-	 s01SJeQjE1dvKOYDdoSTAekWIjsCkOW77uMZ48LvkRka9D47jRnvgQvXzNuWgTln8t+BB
-	 4tbCZcgYiBST5kcr4E5bP1hQGn4ia+JOeRoCnmvsnriydYW5S1RDrU9mopLvAqDDtZtwb
-	 UyopSnIdaUDYpZqTp0L02JIrd9bXPnZnH2iDe9PmSz0fqbjkEYaBc9sUqZvMc+SIpVQ==
+	t=1797833989;
+	b=2edzeXwGuKFyfhDxS0ABbANlJ7aLp8d+Cbz7g3asmoaM3hT0YxeCe45lJhe1Wn4Oeb/u
+	 TkWlOEvgOYcLAN1C+88I5sP338+jp+pLTVmr7ChDurEFQItg31dmGBNnuWXKfyUAdDqh+
+	 CZN3OzkjcOmG+wD6vnd9OYVJfqgOpAB/GnhuHJG18DkThV8j3OxB42aC03wIzAe46tBQA
+	 TCE2axL9n3dmqn/9jYWzS7tqsIBTTAl5mGMyzbaNKY2K7qw3m/jqfn+6vxz9VedNRAv/r
+	 S3Vbluw6FZnsZ+Dg7TOkzW1rqcRteBA5lqUHPBT2PcMcUhKtmx1j8XzxlFRxpjAC9iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MoYdLBwpUGTtf5+4ArnS9/rAADzuywnJo0J3lPU7Lcg=;
-	b=CATEzvlX3YjPtyjd0Cu7Lpm4OCLJN5UzHzknQdvuQXOnQv1np1NsqTLo2rlKGzQ5oKOy
-	 l4mv6lo2VMPh9Q1m+if5VDkvEyqMvy5UPp453KoZyn3ZcUHALylkDIXqE95GIIu9vQB50
-	 4uRAf9IkqBPeMLBrROg8tI/L5ikEe4Ci+nlthPcrBR3FfXAVzD42KobgI32N/9SoSQvtg
-	 MJNym9JBl2YeehlFE1tcduf/3qgnZNBYw1hj2gtpylsHx7oeKUNP6cMTe30BaDXawreDJ
-	 4pH8prwyGbGySCP7y0x7eDrcoCMnRE4kzHlEF1d2/6tAOIMJlMSt18j7N5+LRA8tSKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833989;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=YhCm9xgOzFjOjplfB+kGj5befM5TH/G+kqjQO7+xfh4=;
+	b=25sjkwAlk78HxRThO3+tJnYEyTINUAEIPS6mBwI/ccQnXsUN/HoF2Zb8yz6LbIuE1oe3
+	 DSyZqzqRuupEJ4ZYZX1zW8CHgcaJw1+Cm1nGEsh5n92OlDmEJUHobSXu5mUgSH0or2gUH
+	 keiiWda5I8osYGwCOWmkceDnft3YI8uBz6mBKOoiI3OWLhSJzWnh+VXV+JGnegj1H20oo
+	 xl5/PFJ5KLPTjTQOz3MiGT6/xeWBtGIWrlzBsOUomJ/8yt3Ep6rsI8XgcVt7uNqBBMVLD
+	 wWcAi7xvxK5nl19HDBZIgCSLUdavzY+C+oB97YGy6y0AbhQwaD3VMu9GvdkjAMz8eog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vECC/5vf";
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=tYdNxUq1;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F1A606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F1A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B92606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vECC/5vf
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso3543468c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:18:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797833931; x=1798438731; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MoYdLBwpUGTtf5+4ArnS9/rAADzuywnJo0J3lPU7Lcg=;
-        b=vECC/5vfwI5gs3JoS2vZdag8Lpl2EU+8/z4Z5IAXg5LZzlZAC5iKWaQo/7g1JMmqp8
-         VWNhb0HWkylUGuWLu/WfhtuUAOigVHTp5HtPy0MzfVbHoJSQZSKL1kwGy5l+MCLRKxnz
-         cPRhP+LF6fiv3vPmVEZqwfUa0DOgSWSJj9ITJT1zRISO2N9D2IGmPJSEAdhWs9UG/cCl
-         xbHSF/1Kf74tHcEfJl7clEYUA+s2dXvaSBi1OuaIJ1rU7G042RPv9iMpy76Srsan97Yw
-         xA8p63h0NCB8haMTGEa8LMjbrAbC0GvIgFp24i+GxR//61yV5zsUluN+CUcafUXIo4bA
-         mR6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797833931; x=1798438731;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MoYdLBwpUGTtf5+4ArnS9/rAADzuywnJo0J3lPU7Lcg=;
-        b=jSz89fxqpGrNNMYjfOPCKzafTQA7uqD+AvR9O7Qji03xaz7awyXIh7XP2/JPZKKbx5
-         rcnWBKOFu6X/zrT6O6nZ9p7jZ4pM0dqFnwEmBS5EdG/SJmr6K0oVJC9UVn25bTN+dN9N
-         6Hzf8OW0zHBtT86292VouXyjqQIlhyyCuHxjvo/jFcNr8rLJUzl/kozgw1J2pMxVweC/
-         2+7AOhmRPYkuJhgxvFUsWG8qUf3eAatC+SyfVV1wlBG5TJL2boZO0T6wIT7p1OSpFoKg
-         p4MnJVPiaFrEXF9HfI+F6Pzy0OZOXxgr2OeaA2FHtUbujD5IsuwCBPtXHF9+9jduX7tz
-         AyIw==
-X-Forwarded-Encrypted: i=1; AL+hErGhbhparxMQDOmYQHn7e1yUjKgrr0+vsCWRQFGDh3AzZ0ezH2pb4AasfU8mH49j6BZClOFCcCPim6QmK/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY09sOV6Onb+bZHdh8kXb3gQlZAWc8PuLbtQqmGrrbeLwO4Fzr
-	Ll2pbABIfjVLX0hVsMOmxU3ZRKz75+dKq2fnKimONCsjixRJ8n9p1VB7
-X-Gm-Gg: AZFdTZc7XbjX0NnSCFi7wfNK9L+Yi/QXlFUsiSd6BQ4Y8OMgKLGWmiVtfWn4Eayyq3Y
-	JGv4CTwqkGIqArcWE7AULyX7mNPvTBcdIQ4TVFJvNmAiiifqHwslvWAljlmU1Ee1e5yo4S1RXrv
-	6e1ruestFswbENmo1WlvE9WOgd91hOkx3iaf/RgnJ/sCYyZLz8Ibl5QMYsGG7AP4oEb56MydvMj
-	rXmI5tGT+kj7zEVy93SCa6GP4HXZmcQXwE73hBiLw5I9qMDNoWCZZ+B2T8g/lel+sFriyPG0CTO
-	iwEvWz/Y/YfKmdPf97Gf6fKQheF8Lxo4SebAwue/4y11BQZuLCRYXETsAw/ZDU18k3An32kAYt9
-	gz7FUE7deF4BuyKD0wOTjwxut49cgK7wzWz1kRvlkf7kQylL4Wv8Xr1E0q3ovgvzfnK0beCNTkI
-	G5kXBEcixQTT72dF6RQ12T49AaPeUWNKvsKv88NcddkpHgJbp+CT9IjaECReENtMsZmMCGbsmyC
-	9Mfk6GNb75WVbDjM7JY3gS1Q423K5Jd/KQ9QjOiovtZcaq+5eH0tKBi+g8Z0VHaGqs8aphizWZQ
-	dukTM0cvxLSLdoGwtxAM+C7NTKu4kwJifzPewRSKWjZAd5Ncps+qSoMkAVxrW7vfs42jCl+jS+F
-	Crg==
-X-Received: by 2002:a05:7300:6920:b0:386:ebc5:3dfe with SMTP id 5a478bee46e88-38a9a087eccmr9770151eec.22.1797833930746;
-        Sun, 20 Dec 2026 22:18:50 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm22848017eec.9.2026.12.20.22.18.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:18:50 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Hanxiang Xu <xuhx@hust.edu.cn>,
-	linux-btrfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] btrfs: fix data races on the compression folio pool count
-Date: Mon, 21 Dec 2026 06:18:39 +0000
-Message-ID: <20261221061840.880495-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=tYdNxUq1
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=YhCm9xgOzFjOjplfB+kGj5befM5TH/G+kqjQO7+xfh4=;
+	b=tYdNxUq1vepCsLO7hZgHCBCj+MHHT8CCRCL8OAYqmBx6tInArQp2Zp7Vz4ap7/nAY5KNd4R1M
+	jU/dVUYDdfdIAAvg3g3Cr3xB6Pd6/HUsqkjaDkqp+JTSoi1GrPFFFQ4QPmo7suibbZW5Mg5kCpV
+	CJIyFNfgcKiYLceYy2Va7vo=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jt7NV2cbGz1cyQl;
+	Mon, 21 Dec 2026 14:18:02 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2821740588;
+	Mon, 21 Dec 2026 14:19:44 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
+ 2026 14:19:43 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<kevin.brodsky@arm.com>, <linusw@kernel.org>, <james.morse@arm.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v15] arm64: Use generic TIF bits for common thread flags
+Date: Mon, 21 Dec 2026 14:20:01 +0800
+Message-ID: <20261221062001.1790731-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,103 +70,168 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-btrfs_compr_pool_scan() checks compr_pool.count for zero without taking
-compr_pool.lock, while btrfs_alloc_compr_folio() and
-btrfs_free_compr_folio() update the count under that lock. KCSAN
-reports the race:
+Use the generic TIF bits defined in <asm-generic/thread_info_tif.h> for
+standard thread flags (TIF_SIGPENDING, TIF_NEED_RESCHED, TIF_NOTIFY_RESUME,
+TIF_RESTORE_SIGMASK, etc.) instead of defining them locally.
 
-  BUG: KCSAN: data-race in btrfs_alloc_compr_folio / btrfs_compr_pool_scan
-  read to 0xffffffff89c243d8 of 4 bytes by task 1 on cpu 2:
-   btrfs_compr_pool_scan+0x4e/0x210 fs/btrfs/compression.c:160
-   do_shrink_slab+0x32a/0x6e0 mm/shrinker.c:452
-   shrink_slab+0x21c/0x9c0 mm/shrinker.c:683
-   drop_slab+0x107/0x1f0 mm/vmscan.c:506
-   drop_caches_sysctl_handler+0xdf/0x1b0 fs/drop_caches.c:68
-  read-write to 0xffffffff89c243d8 of 4 bytes by task 3090 on cpu 3:
-   btrfs_alloc_compr_folio+0x12f/0x160 fs/btrfs/compression.c:195
+Arm64-specific bits (TIF_FOREIGN_FPSTATE, TIF_MTE_ASYNC_FAULT, TIF_SVE,
+TIF_SSBD, etc.) are renumbered to start at bit 16 to avoid conflicts.
 
-btrfs_compr_pool_count() also reads the count without the lock. It uses
-READ_ONCE(), but the updates under the lock are plain accesses, so
-KCSAN reports that pair as well.
+This enables RSEQ optimizations which require CONFIG_HAVE_GENERIC_TIF_BITS
+combined with the generic entry infrastructure (already used by arm64).
 
-The races do not corrupt the pool. A stale value at worst makes one
-scan call return early, or take the lock and find the list empty.
+By the way, remove TIF_FREEZE because this flag became unused since
+commit d88e4cb67197 ("freezer: remove now unused TIF_FREEZE").
 
-Do the zero check under the lock. Reclaim calls btrfs_compr_pool_scan()
-only after btrfs_compr_pool_count() returned a non-zero value, so taking
-the lock for an empty pool is rare. Update the count with WRITE_ONCE()
-so that the writes pair with the lockless READ_ONCE() in
-btrfs_compr_pool_count().
+With CONFIG_RSEQ_SLICE_EXTENSION=y, the rseq slice extension selftest
+passes in a Firecracker microVM (KVM, pinned vCPUs) with 2, 4 and 8
+vCPUs (3 runs each):
 
-Hanxiang Xu reported the race with KCSAN and a trigger module. It
-reproduces on v7.4-rc6 with the same setup.
+        # ./run_timeslice_test.sh
+        TAP version 13
+        1..3
+        # Starting 3 tests from 3 test cases.
+        #  RUN           slice_ext.n2_2_50.slice_test ...
+        # Total          1870468
+        # Success        1839771
+        # Yielded          30603
+        # Aborted              0
+        # Scheduled           94
+        # Raced                1
+        #            OK  slice_ext.n2_2_50.slice_test
+        ok 1 slice_ext.n2_2_50.slice_test
+        #  RUN           slice_ext.n50_2_50.slice_test ...
+        # Total            78696
+        # Success          46447
+        # Yielded          31022
+        # Aborted              0
+        # Scheduled         1227
+        # Raced                4
+        #            OK  slice_ext.n50_2_50.slice_test
+        ok 2 slice_ext.n50_2_50.slice_test
+        #  RUN           slice_ext.n2_2_50_no_yield.slice_test ...
+        # Total          1845725
+        # Success        1812030
+        # Yielded              0
+        # Aborted          33612
+        # Scheduled           83
+        # Raced                0
+        #            OK  slice_ext.n2_2_50_no_yield.slice_test
+        ok 3 slice_ext.n2_2_50_no_yield.slice_test
+        # PASSED: 3 / 3 tests passed.
+        # Totals: pass:3 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-Fixes: 4cea422a7765 ("btrfs: use shrinker for compression page pool")
-Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
-Closes: https://lore.kernel.org/all/4cbd7a1f.28fd9.1a1e983f1b1.Coremail.xuhx@hust.edu.cn/
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Acked-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
-Tested on mainline 292ac9b693fa in QEMU with KCSAN, 8 vCPUs and a
-btrfs filesystem mounted with compress-force=zlib. The reporter's module
-calls btrfs_alloc_compr_folio() and btrfs_free_compr_folio() from four
-threads while drop_caches runs every 20 ms. In 900 seconds the unpatched
-kernel gave 75 KCSAN reports on compr_pool.count: 74 against
-btrfs_compr_pool_count() and 1 against btrfs_compr_pool_scan(). The
-patched kernel gave none, with 1.34 million allocations and frees.
-A further 300 seconds on the patched kernel with lockdep gave no
-lockdep reports. Built with GCC 8.5 and W=1 without new warnings.
+Changes in v15:
+- Drop "s390: Rename TIF_SINGLE_STEP to TIF_SINGLESTEP" and
+  "asm-generic: Move TIF_SINGLESTEP to generic TIF bits"; keep
+  TIF_SINGLESTEP arm64-specific (Mark Rutland).
+- Drop "selftests: sud_test: Support aarch64"; it is posted with the
+  Syscall User Dispatch series.
+- Rebased on arm64 for-next/entry.
+- Add rseq slice extension selftest results in a Firecracker microVM
+  at 2, 4 and 8 vCPUs.
+- Link to v14: https://lore.kernel.org/all/20260320104222.1381274-1-ruanjinjie@huawei.com/
+---
+ arch/arm64/Kconfig                   |  1 +
+ arch/arm64/include/asm/thread_info.h | 61 ++++++++++++----------------
+ 2 files changed, 27 insertions(+), 35 deletions(-)
 
-AI tools assisted with the analysis, the code and the changelog.
-
- fs/btrfs/compression.c |   14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
-index ad90e14..ec61b01 100644
---- a/fs/btrfs/compression.c
-+++ b/fs/btrfs/compression.c
-@@ -157,14 +157,16 @@ static unsigned long btrfs_compr_pool_scan(struct shrinker *sh, struct shrink_co
- 	struct list_head *tmp, *next;
- 	int freed;
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 860d8ae035de..e09a97715ad5 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -200,6 +200,7 @@ config ARM64
+ 	select HAVE_BUILDTIME_MCOUNT_SORT
+ 	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+ 	select HAVE_EXIT_THREAD
++	select HAVE_GENERIC_TIF_BITS
+ 	select HAVE_GUP_FAST
+ 	select HAVE_FTRACE_GRAPH_FUNC
+ 	select HAVE_FUNCTION_TRACER
+diff --git a/arch/arm64/include/asm/thread_info.h b/arch/arm64/include/asm/thread_info.h
+index 855c8fd13f81..e406a0fd606a 100644
+--- a/arch/arm64/include/asm/thread_info.h
++++ b/arch/arm64/include/asm/thread_info.h
+@@ -57,42 +57,33 @@ void arch_setup_new_exec(void);
  
--	if (compr_pool.count == 0)
-+	spin_lock(&compr_pool.lock);
-+	freed = compr_pool.count;
-+	if (freed == 0) {
-+		spin_unlock(&compr_pool.lock);
- 		return SHRINK_STOP;
-+	}
+ #endif
  
- 	/* For now, just simply drain the whole list. */
--	spin_lock(&compr_pool.lock);
- 	list_splice_init(&compr_pool.list, &remove);
--	freed = compr_pool.count;
--	compr_pool.count = 0;
-+	WRITE_ONCE(compr_pool.count, 0);
- 	spin_unlock(&compr_pool.lock);
+-#define TIF_SIGPENDING		0	/* signal pending */
+-#define TIF_NEED_RESCHED	1	/* rescheduling necessary */
+-#define TIF_NEED_RESCHED_LAZY	2	/* Lazy rescheduling needed */
+-#define TIF_NOTIFY_RESUME	3	/* callback before returning to user */
+-#define TIF_FOREIGN_FPSTATE	4	/* CPU's FP state is not current's */
+-#define TIF_UPROBE		5	/* uprobe breakpoint or singlestep */
+-#define TIF_MTE_ASYNC_FAULT	6	/* MTE Asynchronous Tag Check Fault */
+-#define TIF_NOTIFY_SIGNAL	7	/* signal notifications exist */
+-#define TIF_PATCH_PENDING	13	/* pending live patching update */
+-#define TIF_MEMDIE		18	/* is terminating due to OOM killer */
+-#define TIF_FREEZE		19
+-#define TIF_RESTORE_SIGMASK	20
+-#define TIF_SINGLESTEP		21
+-#define TIF_32BIT		22	/* 32bit process */
+-#define TIF_SVE			23	/* Scalable Vector Extension in use */
+-#define TIF_SVE_VL_INHERIT	24	/* Inherit SVE vl_onexec across exec */
+-#define TIF_SSBD		25	/* Wants SSB mitigation */
+-#define TIF_TAGGED_ADDR		26	/* Allow tagged user addresses */
+-#define TIF_SME			27	/* SME in use */
+-#define TIF_SME_VL_INHERIT	28	/* Inherit SME vl_onexec across exec */
+-#define TIF_KERNEL_FPSTATE	29	/* Task is in a kernel mode FPSIMD section */
+-#define TIF_TSC_SIGSEGV		30	/* SIGSEGV on counter-timer access */
+-#define TIF_LAZY_MMU_PENDING	31	/* Ops pending for lazy mmu mode exit */
++/*
++ * Tell the generic TIF infrastructure which bits arm64 supports
++ */
++#define HAVE_TIF_NEED_RESCHED_LAZY
++#define HAVE_TIF_RESTORE_SIGMASK
++
++#include <asm-generic/thread_info_tif.h>
++
++#define TIF_FOREIGN_FPSTATE	16	/* CPU's FP state is not current's */
++#define TIF_MTE_ASYNC_FAULT	17	/* MTE Asynchronous Tag Check Fault */
++#define TIF_SINGLESTEP		18	/* Single stepping active */
++#define TIF_32BIT		19	/* 32bit process */
++#define TIF_SVE			20	/* Scalable Vector Extension in use */
++#define TIF_SVE_VL_INHERIT	21	/* Inherit SVE vl_onexec across exec */
++#define TIF_SSBD		22	/* Wants SSB mitigation */
++#define TIF_TAGGED_ADDR		23	/* Allow tagged user addresses */
++#define TIF_SME			24	/* SME in use */
++#define TIF_SME_VL_INHERIT	25	/* Inherit SME vl_onexec across exec */
++#define TIF_KERNEL_FPSTATE	26	/* Task is in a kernel mode FPSIMD section */
++#define TIF_TSC_SIGSEGV		27	/* SIGSEGV on counter-timer access */
++#define TIF_LAZY_MMU_PENDING	28	/* Ops pending for lazy mmu mode exit */
  
- 	list_for_each_safe(tmp, next, &remove) {
-@@ -192,7 +194,7 @@ struct folio *btrfs_alloc_compr_folio(struct btrfs_fs_info *fs_info, gfp_t gfp)
- 	if (compr_pool.count > 0) {
- 		folio = list_first_entry(&compr_pool.list, struct folio, lru);
- 		list_del_init(&folio->lru);
--		compr_pool.count--;
-+		WRITE_ONCE(compr_pool.count, compr_pool.count - 1);
- 	}
- 	spin_unlock(&compr_pool.lock);
+-#define _TIF_SIGPENDING		(1 << TIF_SIGPENDING)
+-#define _TIF_NEED_RESCHED	(1 << TIF_NEED_RESCHED)
+-#define _TIF_NEED_RESCHED_LAZY	(1 << TIF_NEED_RESCHED_LAZY)
+-#define _TIF_NOTIFY_RESUME	(1 << TIF_NOTIFY_RESUME)
+-#define _TIF_FOREIGN_FPSTATE	(1 << TIF_FOREIGN_FPSTATE)
+-#define _TIF_PATCH_PENDING	(1 << TIF_PATCH_PENDING)
+-#define _TIF_UPROBE		(1 << TIF_UPROBE)
+-#define _TIF_32BIT		(1 << TIF_32BIT)
+-#define _TIF_SVE		(1 << TIF_SVE)
+-#define _TIF_MTE_ASYNC_FAULT	(1 << TIF_MTE_ASYNC_FAULT)
+-#define _TIF_NOTIFY_SIGNAL	(1 << TIF_NOTIFY_SIGNAL)
+-#define _TIF_TSC_SIGSEGV	(1 << TIF_TSC_SIGSEGV)
++#define _TIF_FOREIGN_FPSTATE	BIT(TIF_FOREIGN_FPSTATE)
++#define _TIF_32BIT		BIT(TIF_32BIT)
++#define _TIF_SVE		BIT(TIF_SVE)
++#define _TIF_MTE_ASYNC_FAULT	BIT(TIF_MTE_ASYNC_FAULT)
++#define _TIF_TSC_SIGSEGV	BIT(TIF_TSC_SIGSEGV)
  
-@@ -216,7 +218,7 @@ void btrfs_free_compr_folio(struct folio *folio)
- 		do_free = true;
- 	} else {
- 		list_add(&folio->lru, &compr_pool.list);
--		compr_pool.count++;
-+		WRITE_ONCE(compr_pool.count, compr_pool.count + 1);
- 	}
- 	spin_unlock(&compr_pool.lock);
- 
+ #ifdef CONFIG_SHADOW_CALL_STACK
+ #define INIT_SCS							\
 -- 
-2.53.0
+2.34.1
 
