@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874656;
-	b=0zQqfsu7J1GaZVNlB9feWchidBnxB6KLGsIs7Fp0FntxtFg9MLf3k2fnsKAl1adm1Zp2
-	 g/hJdHyVmyRDm9aEmGvntN1Wg4nwk04kX+b00LFzErJS2qUEchzMwNB4MrX3hZGy8tESu
-	 CsikH4Yj/8K6wRecwECLhRJNkOQD9VQQrAsD9ba/EIYBwHQvPU4HOZBd0TY8+cl73KhMQ
-	 i2dg9rcYN5M4Pp+/jVt2C6dGdsi8Toml6ijp75Ehe4XglYtInYOpgArPE7nOYDHhI5G5K
-	 fD43Z8rOM5M/dJ0dlMs9iZt/Sh1c6WIK/Bv0guo+IyjrMcwWgeIiRO0iqxE58EWyeQw==
+	t=1797874662;
+	b=jnlQ7I3vuMgfYSsKTuePDz9c4rYKzR0c+rNkb8s1EuZObjO3tbOq2t70w426joE8y9uY
+	 0qtncJBECbTmDyMW1sI5UQc8ctNuaA7YIMLqhEaq0FLK1xSkqU8XgrQCaG6kgdXjhfBRj
+	 0RuSUUQ8zEBg5YczuSgRARElKJmKlngc9LjkcCqbp3ffaK1wvC+1yUxfuOhX911P9yHnU
+	 DWNvHDkgnJ0C+cFVXHVCMQ80ia6BsyLVGt2AXSG6mB78tXqhnZi7M8LffNyEhEzO/RICR
+	 LVTDg2KYmJHet08pflALrrRa8JWlKwk/7EC2myh0BZcMc8NjL24ZJXhe3yfy/weaaSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tb/1tiqareXkrTh2rq+h7gHui3JWSeWwHMKKt4747B0=;
-	b=0QQTqcenJ4glAgRFwNIJDGsqS3+F08SLJBUS8FiYle3VWFnGrF7iYyq19Dbt2R4yz6TW
-	 K4BbpqkuF+zRj83S+w8ChYrAyXw0p4PPQ5ip57/KxuGbAigwHHaBGX/zpIy3aifJZlPfR
-	 YOqLr78djqYIicD8/dOCrnafK5SMCmZZ07J4S8joajEqj/a/TJep6Wlqr4+WqRidrYhpV
-	 n5btW0RrFY3PLLw+9QqSJ6lDpXX1V4bEliEQswx/yAUIax0WvEOWhmBPB3l8E9L6qknUR
-	 m91S50OJrQxySU0N0y/RTvjeTilc11h6U8Uz2M3bySExbaTKvfpCeAc6Cpe+vJI9GpQ==
+	bh=Qf4JO5ss8SV4MtTwsfeYO1Wc0592NoVXONR+kLsTcps=;
+	b=oYTSshBBR6UuKILVm21u1rnGgvfIXsAveID1AvACTtIbUnz3gFjCXSY0+H/Nf/2BsYQb
+	 orJPDiNbeSh3Dt41OL70Vcw64i8y8bNWg+MZtQQxITQzkzOcX8ELiOZaE7lWjYDKqtIdQ
+	 SoSDRILxy5Fo09X5YH3+0dPhN1otLgJURDixbshGtQkCan684atnPytQJMrtYzNZp3usn
+	 D7ytNobN8hawM1W1GsW7NbLEYMh2jrjoUJizJ/BEEjwG2ghYcjjZHXcirSbGtdUWiBy8r
+	 0k+Wy3POL50j7yyC6LHxUMRR35GDBqt6h5uW9o/UifN8mhEYG3IGzL1Vk5JvGuwSMXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcH9K7u9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld1uTt1b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84DE60B376A;
-	Mon, 21 Dec 2026 17:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3BC6081453;
+	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcH9K7u9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9D11F000D9;
-	Mon, 21 Dec 2026 17:37:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld1uTt1b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2A231F008B3;
+	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874656;
-	bh=tb/1tiqareXkrTh2rq+h7gHui3JWSeWwHMKKt4747B0=;
+	s=k20260515; t=1797874662;
+	bh=Qf4JO5ss8SV4MtTwsfeYO1Wc0592NoVXONR+kLsTcps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RcH9K7u9+5dAeFfr7224LFCn787mqLEIqvLKnRVzL3FyZKAnDx6q9yeOKxGXVoDVi
-	 Z1AcMaNyivI6tMAVkHW8909b+9jcfof1Vn2cgmJJWl3hk1xG8KIwkkBHBBSsjIX+yn
-	 pzmVIDfEgPoZMutbzSuv0OuJZf5tbmnCncinvBckU6IIVinZm63+lEszDi/vzvtin9
-	 l5Rou8czSzBUxZnpBTvuoWw9LNxkNSmLvYhtUw2Pvkbh9A5srwrkv2PuiVvELOBL+M
-	 9CGScMdA+ot9G4Mz4KNjCkmI9+XYCdCTOXz2EVJCFrHtyabg3rj2ERLxYhf1ExbC1o
-	 U+TI5eNauMsgw==
+	b=ld1uTt1btu2CxxNt2SAwEKLx1WukQrk6Z5MSZp9DMiBgXQPzPrWTKPe8wyRysI3j9
+	 TN2ajPFo/X8pytpeVR2IJqaeQfVfFoUXCkgwq04KJVzbYw0aiadLBLvtH0SSLXRDOT
+	 9CAkflRt7UdIa+iLv7f+ikCQqxy3golRKS7M9VL9mByrz2pb9k0y2j6qvNJOq1MGuE
+	 IC8Oj9Exhzo2fviKkQafgfQs3G9sTdmLZIb5CEdmxgqBCcWV0gSbRmDTXDo8DGvMGd
+	 faRvIrKSqZ3iSPBa4AVfvtDzHcAr1i80an4R5qRQiDM0EMiHmOZEaXnAKe2s+/LfZA
+	 7YhzbCpFOapAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Michael Bommarito <michael.bommarito@gmail.com>,
+	Richard Weinberger <richard@nod.at>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A17 HX D8WFKG
-Date: Mon, 21 Dec 2026 12:01:44 -0500
-Message-ID: <20261221171316.1184659-789-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: ubd: validate COW header fields before use
+Date: Mon, 21 Dec 2026 12:01:47 -0500
+Message-ID: <20261221171316.1184659-792-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,199 +72,394 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Michael Bommarito <michael.bommarito@gmail.com>
 
-[ Upstream commit 5195b34346115843961b20fbf39297a0ae4f5a48 ]
+[ Upstream commit 3d1b041d41ebbd7a1e93ec7c2966c1499554c0c5 ]
 
-The DMIC (digital microphone) does not work on the MSI Crosshair A17
-HX D8WFKG because the ACP6x machine driver lacks a matching DMI
-quirk. Add the DMI entry so the driver binds correctly and the DMIC
-is functional.
+read_cow_header() copies the backing-file path and computes geometry
+from header fields without validating them, and the historical
+"XXX Need to sanity-check the values read from the header" comment was
+never addressed. Three image-controlled fields are unsafe:
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221928
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261015074149.426882-1-zhangheng@kylinos.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
+  - backing_file[]: not guaranteed NUL-terminated. cow_strdup() and the
+    later strlen()/printf() walk off the end of the header buffer when a
+    crafted image leaves the array unterminated (heap over-read).
+
+  - sectorsize: used as a divisor in cow_sizes()
+    (bitmap_len = (size + sectorsize - 1) / (8 * sectorsize)); a zero or
+    negative sectorsize causes a divide-by-zero / bogus geometry.
+
+  - For the V3/V3_b layouts the existing "align == 0" check printed a
+    warning but fell through and then computed
+    ROUND_UP(sizeof(header), 0), another divide-by-zero.
+
+Reject an unterminated backing_file for each header version, turn the
+align == 0 warnings into hard errors (goto out), and reject a
+non-positive sectorsize before the geometry math runs.
+
+A COW image is parsed from a file the guest opens (ubdN=cow,backing on
+the command line, or a cow file an unprivileged user can point ubd at),
+so a crafted header is attacker-reachable.
+
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
+Reviewed-by: Richard Weinberger <richard@nod.at>
+Link: https://patch.msgid.link/20260622124823.1695944-1-michael.bommarito@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should go into 7.3.6. It's a 7-line DMI quirk for a laptop's
-internal mic, the driver and quirk table already exist in this tree, and
-the patch applies cleanly.
+Backport `3d1b041d41eb` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its UBD parser matches the candidate’s preimage byte
+for byte. The original submission reports a KASAN heap over-read and two
+divide errors on UML, successful rejection of the same images after the
+fix, and successful opening of a valid image before and after. `git
+apply --check` passes without adjustment. [Original submission and test
+report](https://lore.kernel.org/linux-
+um/20260622124823.1695944-1-michael.bommarito@gmail.com/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `ASoC: amd: yc:`, verb "Add". It adds a DMI quirk so
-  the built-in digital mic (DMIC) works on the MSI Crosshair A17 HX
-  D8WFKG.
-- **1.2 Tags:**
-  - `Closes:` bugzilla.kernel.org #221928 (a user bug report).
-  - Author's SoB: Zhang Heng (kylinos.cn). Maintainer SoB: Mark Brown
-    (ASoC).
-  - `Link:` to the patch on lore.
-  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by: tags.
-- **1.3 Body:** the internal mic doesn't work because the ACP6x machine
-  driver has no matching DMI entry. The driver never binds, so no
-  capture device is created.
-- **1.4 Hidden bug fix?** No. It is plainly a hardware quirk, which is
-  an accepted stable exception.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `um: ubd:` is the subsystem prefix. The verb is
+`validate`. The patch checks copy-on-write (COW) image fields before
+using them as a string or in disk geometry calculations. |
+| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-8` · `Signed-off-by:
+Michael Bommarito <michael.bommarito@gmail.com>` · `Reviewed-by: Richard
+Weinberger <richard@nod.at>` · `Link: https://patch.msgid.link/202606221
+24823.1695944-1-michael.bommarito@gmail.com` · `Signed-off-by: Johannes
+Berg <johannes.berg@intel.com>`. The commit has no `Fixes`, `Reported-
+by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The original
+submission contains additional provenance and test evidence, recorded
+below. |
+| 1.3 Failure described | The parser trusts a fixed-width pathname to
+contain a NUL, accepts a non-positive sector size, and continues after
+warning about zero V3 alignment. The described consequences are an out-
+of-bounds read, division by zero, and invalid geometry. The commit body
+gives no affected kernel release or stack trace. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The longstanding
+sanity-check comment identifies the omission, and the new checks prevent
+concrete failures. |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Inventory:** one file, `sound/soc/amd/yc/acp6x-mach.c`, 7 lines
-  added, 0 removed. It adds one entry to `yc_acp_quirk_table[]`.
-- **2.2 Before/after:**
-  - Before: on this laptop, `dmi_first_match()` in `acp6x_probe()` finds
-    nothing. The firmware doesn't give a usable
-    `AcpDmicConnected`/`_WOV`, so `platform_get_drvdata()` is NULL and
-    probe returns `-ENODEV`. There is no DMIC.
-  - After: the DMI entry matches, the drvdata is set to `&acp6x_card`,
-    and the card registers.
-- **2.3 Category:** hardware workaround (h), a DMI quirk table entry.
-- **2.4 Quality:** obviously correct and identical in shape to dozens of
-  neighbouring entries. The match needs both vendor "Micro-Star
-  International Co., Ltd." and the product-name substring "Crosshair A17
-  HX D8WFKG". No other machine is affected. It doesn't overlap the
-  existing "Crosshair A16 HX D7WFKG" entry. Regression risk is
-  essentially zero.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `arch/um/drivers/cow_user.c`, **+33/−1**.
+Only `read_cow_header()` changes behavior. The other edit replaces its
+preceding comment. |
+| 2.2 Before and after | **V1 and V2:** each formerly accepted its path
+unconditionally. Each now searches its own array for a NUL. **V3 and
+legacy V3:** each now exits on zero alignment before `ROUND_UP()` and
+checks its own path array. **Common tail:** a non-positive decoded
+sector size now exits before pathname duplication or successful return
+to the geometry caller. |
+| 2.3 Mechanism | `cow_strdup()` reaches `kstrdup()`, which calls
+`strlen()` without a field bound. `ROUND_UP()` divides by alignment, and
+`cow_sizes()` divides using sector size. The patch bounds each pathname
+scan with `sizeof` of the selected field and returns `-EINVAL` for the
+invalid values it detects. |
+| 2.4 Quality and risk | Each new rejection uses the existing exit that
+frees the header. Valid inputs retain their original path through the
+parser. The diff changes no format, API, locking, or I/O path. One
+caller behavior matters operationally: automatic detection may still
+open a rejected image as a raw disk. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** the quirk table and the `acp6x_probe()` DMI fallback
-  are long-standing code (the yc ACP6x machine driver dates from the
-  ~v5.16 era). The neighbouring MSI entries are already in this tree
-  (lines 514, 521).
-- **3.2 Fixes: tag:** none. This is a quirk addition, so there's nothing
-  to follow.
-- **3.3 File history:** the file gets a steady stream of quirk additions
-  (HP OmniBook 3, Acer Aspire Go 15, Lenovo V15 G6, ThinkPad E16 Gen 2,
-  Acer Nitro AN17-41, HP 255R G10, Alienware m18 R1). Many of these are
-  already in this 7.3.y tree. The sibling `f7074624bafc4` ("Add MSI
-  Crosshair A16 HX D7WFKG to quirk table") is the same kind of change
-  and is present here.
-- **3.4 Author:** an occasional contributor of quirks; it was applied by
-  the ASoC maintainer, Mark Brown.
-- **3.5 Dependencies:** none. It uses only `acp6x_card` and `DMI_MATCH`,
-  both already present.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The unchecked V1–V3 paths, sector-size arithmetic, and V3
+alignment calculation are visible in the initial Git import,
+`1da177e4c3f4` (`v2.6.12-rc2`). That establishes a lower bound on their
+age. `f2ea394082c5` added legacy V3 recovery and the warning-only
+alignment checks. It first appears between `v2.6.17-rc1` and
+`v2.6.17-rc2` and is an ancestor of this checkout. |
+| 3.2 Originating change | The original email names `1da177e4c3f4` in a
+`Fixes:` trailer. Inspection confirms the original unsafe operations,
+and ancestry confirms the import is in `HEAD`. The later legacy-layout
+change accounts for the fourth parser branch. |
+| 3.3 File history | Intervening edits include byte-order conversion
+(`d824d0632890`), time handling (`853bc0ab341b`), and the
+`kernel_strrchr()` build fix (`91e901c65b4d`). The current file still
+contains the unchecked operations. |
+| 3.4 Author | Michael Bommarito has prior UML contributions, including
+`91e901c65b4d` in this file and `af421e9aed39` in the vector driver.
+`MAINTAINERS` lists reviewer Richard Weinberger and final signatory
+Johannes Berg as UML maintainers. |
+| 3.5 Prerequisites | No prerequisite surfaced in the scoped history or
+diff. The parser already includes `<string.h>`, and its existing error
+path and callers support the change. The exact preimage match and clean
+applicability check confirm it stands alone here. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and external evidence
 
-- **4.1** I found the thread on lore with `lei q` by message-id
-  20261015074149.426882-1-zhangheng@kylinos.cn. It holds the v1 patch,
-  dated 2026-10-15, and Mark Brown's "Applied to broonie/sound for-7.4"
-  reply (upstream `5195b3434611`). There was only one revision, with no
-  objections or NAKs.
-- **4.2** The patch was applied by the subsystem maintainer.
-- **4.3** I did not fetch bugzilla #221928. Its contents are unverified,
-  but the `Closes:` tag itself confirms a user-filed report.
-- **4.4** It's a standalone single patch, not part of a series.
-- **4.5** There's no stable-specific discussion in the thread.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID. Its revision
+search found one standalone v1, dated June 22, 2026. The matched thread
+contains the submission and Weinberger’s July 22 review. His reply
+supplies `Reviewed-by`; it raises no objection or revision request.
+[Review reply](https://lore.kernel.org/linux-
+um/CAFLxGvz+e5cq6n0_juZWyU4iUpWqMkh1Dk9cu_0eSxAfRneEvw@mail.gmail.com/)
+|
+| 4.2 Recipients | `b4 dig -w` lists Michael Bommarito, UML maintainers
+Richard Weinberger, Anton Ivanov, and Johannes Berg, and the `linux-um`
+and `linux-kernel` lists. |
+| 4.3 Bug and testing | The author reports a KASAN slab out-of-bounds
+read in the V2 pathname-copy path and divide errors in both geometry
+cases. The patched parser rejected all three test images, UML continued,
+and a valid control image opened on both builds. The email offers logs
+on request. I did not inspect those logs or independently run UML. The
+thread establishes one author’s test report; the number of affected
+deployments is unknown. [Test report below the sign-
+off](https://lore.kernel.org/linux-
+um/20260622124823.1695944-1-michael.bommarito@gmail.com/) |
+| 4.4 Series | Both `b4` and the UML archive search identify a single
+patch. No companion patch was found. |
+| 4.5 Stable discussion | The original email carries an author-supplied
+`Cc: stable@vger.kernel.org`. The reviewer supplied no separate stable
+nomination. Targeted stable-archive searches found no separate
+discussion of this validation fix. A broader query found an older UBD
+disk-size fix, `8535639810e5`, which obtains the size from the backing
+file and leaves header validation unresolved. |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Functions:** no function changes; only the static
-  `yc_acp_quirk_table[]` data.
-- **5.2–5.4 Reach:** the table is read only by `acp6x_probe()` through
-  `dmi_first_match()`, when the `acp_yc_mach` platform device probes at
-  boot or module load. Only machines whose DMI matches are affected.
-- **5.5 Similar patterns:** many identical MSI, ASUS, Lenovo and HP
-  entries in the same table.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `read_cow_header()` is the sole modified
+function. [Parser](</home/sasha/linux-
+cve/arch/um/drivers/cow_user.c:284>) |
+| 5.2 Callers | `ubd_file_size()` calls it during automatic size
+detection. `open_ubd_file()` calls it when opening a possible COW image.
+These paths run during device setup. [Size
+detection](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:487>) ·
+[Image open](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:636>) |
+| 5.3 Callees | `file_reader()` uses `pread()`. The pathname copy goes
+through `cow_strdup()` → `uml_strdup()` → `kstrdup()` → `strlen()`. A
+successful COW open proceeds to `cow_sizes()`. The new errors exit
+before those unsafe uses. [String duplication](</home/sasha/linux-
+cve/mm/util.c:82>) · [Geometry](</home/sasha/linux-
+cve/arch/um/drivers/cow_user.c:128>) |
+| 5.4 Call chain | Boot configuration reaches `ubd_init()` →
+`ubd_add()`. Runtime management reaches `ubd_config()` → `ubd_add()` in
+process context. `ubd_add()` calls `ubd_file_size()` and
+`ubd_open_dev()`; the latter calls `open_ubd_file()`. An unprivileged
+**host** user can launch a UML instance. I did not establish that an
+arbitrary unprivileged **guest** process can select a new host image.
+[Device setup](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:829>) ·
+[UML execution model](</home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:35>) |
+| 5.5 Similar code | All four read layouts share the same eventual
+pathname copy and receive a field-specific bound. On the creation side,
+the existing V3 writer checks path length and `ubd_open_dev()` supplies
+`SECTOR_SIZE` and `PAGE_SIZE`. [Writer](</home/sasha/linux-
+cve/arch/um/drivers/cow_user.c:203>) · [Creation
+caller](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:734>) |
 
-## Phase 6: Local tree
+### Phase 6 — Local-tree applicability
 
-- **6.1 Code present:** yes. The local tree is v7.3.6 (`git describe`
-  and the Makefile both say 7.3.6), and the context entries ("Bravo 15
-  B7ED" at line 514 and "Bravo 15 C7VE" at line 521) are there. The
-  upstream commit `5195b34346115` is on origin/master (`git describe
-  --contains`: next-20261016).
-- **6.2 Apply:** `git apply --check` of the hunk succeeds on this tree,
-  so it applies cleanly.
-- **6.3 Already fixed?** No. Grepping `sound/` for "Crosshair A17" /
-  "D8WFKG" finds nothing.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` and the top-level Makefile
+identify **v7.3.6**. Direct inspection confirms the unchecked pathname
+copies, non-positive sector-size acceptance, and both warning-only
+alignment branches. |
+| 6.2 Backport difficulty | **Clean apply.**
+`HEAD:arch/um/drivers/cow_user.c` and the candidate parent’s file are
+the same blob, `dc1d1bcd85ec2`. `git apply --check --verbose` exited 0.
+|
+| 6.3 Equivalent fix | Scoped history and current caller inspection
+found no equivalent guard. With an explicit backing file, a parser error
+fails the COW open. With automatic detection, `-EINVAL` can lead to raw-
+image handling. Both paths avoid using the rejected fields as COW
+metadata. [Caller error handling](</home/sasha/linux-
+cve/arch/um/drivers/ubd_kern.c:640>) |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-- **7.1** ASoC AMD ACP6x (Yellow Carp/Rembrandt) machine driver.
-  PERIPHERAL, limited to users of this laptop model.
-- **7.2** Actively maintained, with frequent quirk additions that
-  routinely go to stable.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by population. UBD is specific to
+User-Mode Linux, but it handles block-device setup for those instances.
+`CONFIG_BLK_DEV_UBD` depends on UML, and `BLK_DEV_COW_COMMON` defaults
+to that driver setting. [Kconfig](</home/sasha/linux-
+cve/drivers/block/Kconfig:111>) |
+| 7.2 Activity | The latest 20 changes under `arch/um/drivers` include
+recent UBD and vector-driver work. The COW parser itself changes
+infrequently; its file history shows the 2026 build fix preceded by 2019
+edits. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected:** owners of the MSI Crosshair A17 HX D8WFKG.
-- **8.2 Trigger:** every boot on that laptop.
-- **8.3 Failure:** the built-in microphone doesn't work at all. That's a
-  functional hardware failure, MEDIUM severity, but total loss of a
-  device feature.
-- **8.4 Benefit vs risk:** high benefit for affected users, near-zero
-  risk (data-only, DMI-gated). Strongly favourable.
+| Step | Record: |
+|---|---|
+| 8.1 Population | UML users who attach host files through UBD and enter
+the COW parser. |
+| 8.2 Trigger | Parsing an affected image during boot-time or
+management-console device setup. The failure depends on image contents.
+The submission documents reproduction; deployment frequency is unknown.
+|
+| 8.3 Severity | **HIGH** for the affected UML instance. The author
+observed a heap over-read and divide errors during disk setup. Host-
+kernel compromise, privilege escalation, and disclosure to another user
+are unverified and do not factor into the verdict. |
+| 8.4 Trade-off | High benefit for affected instances and low regression
+risk. The guards prevent observed failures, the author’s valid-image
+control passed, and the patch applies exactly. Raw fallback is the main
+operational qualification when interpreting “rejected.” |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-**For:**
-- It's in the explicit hardware-quirk exception category.
-- There's a user bug report.
-- 7 data-only lines, applied by the maintainer.
-- Applies cleanly to 7.3.6.
-- The sibling Crosshair A16 entry is already present.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the vulnerable code is present, the original
+submission documents before/after tests and a valid control, a UML
+maintainer reviewed it, and the patch applies cleanly. **Against or
+limiting:** the affected population is narrow, and the existing raw
+fallback qualifies the effect of a parse error. **Unresolved:** raw test
+logs, deployment incidence, and arbitrary guest-user reachability. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**, from control-flow
+inspection and the author’s UML tests. **2. Real user-facing bug —
+PASS**, reproduced during UBD setup. **3. Important issue — PASS**, heap
+over-read and divide errors. **4. Small and contained — PASS**, one
+function, +33/−1, 83 diff lines with standard context. **5. No new
+feature or API — PASS**, existing parser and error contract. **6.
+Applies locally — PASS**, identical preimage and successful dry run.
+[Local stable rules](</home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8>) |
+| 9.3 Exceptions | None needed. This qualifies as a tested memory-safety
+and correctness fix. |
+| 9.4 Decision | The verified failures and the clean, contained fix
+justify backporting this commit to v7.3.6. |
 
-**Against:** nothing.
+### Verification
 
-**Unresolved:** I didn't read the bugzilla entry itself.
-
-**Stable rules checklist:**
-1. Obviously correct: PASS. It's a trivial table entry.
-2. Fixes a real bug: PASS. The mic doesn't work and there's a bugzilla
-   report.
-3. Important issue: PASS under the quirk exception (hardware non-
-   functional).
-4. Small: PASS, +7 lines.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (verified with `git apply --check`).
-
-**Exception category:** hardware quirk (DMI quirk table entry).
-
-## Verification
-- [Phase 1] Parsed tags: `Closes:` bugzilla #221928, `Link:` msgid, SoBs
-  from Zhang Heng and Mark Brown.
-- [Phase 2] Diff: one 7-line struct added to `yc_acp_quirk_table[]`.
-  Read `acp6x_probe()` (lines 940–995) and confirmed that with no DMI
-  match and no ACPI DMIC property, probe returns `-ENODEV`.
-- [Phase 3] `git log -- sound/soc/amd/yc/acp6x-mach.c`: steady quirk
-  additions. Sibling `f7074624bafc4` (Crosshair A16) is present.
-- [Phase 4] `lei q` by message-id: two messages (the v1 patch and Mark
-  Brown's "Applied … for-7.4", upstream `5195b3434611`). No objections.
-- [Phase 6] `git describe HEAD`: v7.3.6. Context lines exist at lines
-  514/521. `git apply --check` passes. No existing A17/D8WFKG entry.
-- [Phase 6] Upstream commit `5195b34346115` is on origin/master; `git
-  describe --contains`: next-20261016.
-- UNVERIFIED: the contents of bugzilla #221928 (not fetched).
+- **Phase 1.** Read the supplied message and the local upstream commit
+  object. Compared their subject, body, author, trailers, and message
+  ID.
+- **Phase 2.** Compared the old and new blobs, inspected every changed
+  branch, and checked the diff statistics and whitespace. Confirmed
+  +33/−1 in one file and the shared `-EINVAL` cleanup.
+- **Phase 3.** Ran line-limited blame, inspected the initial import and
+  legacy-layout commit, checked ancestry against named releases and
+  `HEAD`, and reviewed path-limited file, function, and author history.
+  Cross-checked reviewer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  messages in the matched thread. The web viewer could not open lore
+  directly. Direct archive queries recovered the UML and stable search
+  results; retrying the broader stable query returned seven older
+  results. The author’s runtime results are verified as reported,
+  without an independent replay.
+- **Phase 5.** Semcode was unavailable. Source searches and direct reads
+  identified the two callers, the boot and management-console paths,
+  `pread()`, the duplication chain, geometry helpers, and the writer’s
+  conventions.
+- **Phase 6.** Checked `HEAD`, `git describe`, Makefile version fields,
+  parser blob IDs, caller error handling, scoped history, and `git apply
+  --check`. The initial sandbox launch failed because `/tmp` had
+  exhausted its inodes. The read-only checks succeeded on retry. The
+  reviewed source files were unchanged.
+- **Phases 7–8.** Read the UBD Kconfig, Makefile, UML documentation, and
+  recent driver history. Assessed severity using the local call paths
+  and the author’s reported KASAN and arithmetic failures.
+- **Phase 9.** Read the local stable rules, verified upstream ancestry,
+  counted the standard-context diff, and checked the six criteria
+  against the preceding evidence. No local UML boot or runtime test was
+  performed.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/um/drivers/cow_user.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index d60d7cd09ce06..81124d0a0e5aa 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -514,6 +514,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Bravo 15 B7ED"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "Micro-Star International Co., Ltd."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A17 HX D8WFKG"),
+diff --git a/arch/um/drivers/cow_user.c b/arch/um/drivers/cow_user.c
+index dc1d1bcd85ec2..bb9f05ac70cf4 100644
+--- a/arch/um/drivers/cow_user.c
++++ b/arch/um/drivers/cow_user.c
+@@ -279,7 +279,7 @@ int file_reader(__u64 offset, char *buf, int len, void *arg)
+ 	return pread(fd, buf, len, offset);
+ }
+ 
+-/* XXX Need to sanity-check the values read from the header */
++/* Sanity checks are performed after reading each header version below. */
+ 
+ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		    __u32 *version_out, char **backing_file_out,
+@@ -325,6 +325,12 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		*sectorsize_out = header->v1.sectorsize;
+ 		*bitmap_offset_out = sizeof(header->v1);
+ 		*align_out = *sectorsize_out;
++		if (!memchr(header->v1.backing_file, '\0',
++			    sizeof(header->v1.backing_file))) {
++			cow_printf("%s - V1 backing_file not terminated\n",
++				   __func__);
++			goto out;
 +		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+ 		file = header->v1.backing_file;
+ 	}
+ 	else if (version == 2) {
+@@ -338,6 +344,12 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		*sectorsize_out = be32toh(header->v2.sectorsize);
+ 		*bitmap_offset_out = sizeof(header->v2);
+ 		*align_out = *sectorsize_out;
++		if (!memchr(header->v2.backing_file, '\0',
++			    sizeof(header->v2.backing_file))) {
++			cow_printf("%s - V2 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v2.backing_file;
+ 	}
+ 	/* This is very subtle - see above at union cow_header definition */
+@@ -354,8 +366,15 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		if (*align_out == 0) {
+ 			cow_printf("read_cow_header - invalid COW header, "
+ 				   "align == 0\n");
++			goto out;
+ 		}
+ 		*bitmap_offset_out = ROUND_UP(sizeof(header->v3), *align_out);
++		if (!memchr(header->v3.backing_file, '\0',
++			    sizeof(header->v3.backing_file))) {
++			cow_printf("%s - V3 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v3.backing_file;
+ 	}
+ 	else if (version == 3) {
+@@ -385,14 +404,27 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		if (*align_out == 0) {
+ 			cow_printf("read_cow_header - invalid COW header, "
+ 				   "align == 0\n");
++			goto out;
+ 		}
+ 		*bitmap_offset_out = ROUND_UP(sizeof(header->v3_b), *align_out);
++		if (!memchr(header->v3_b.backing_file, '\0',
++			    sizeof(header->v3_b.backing_file))) {
++			cow_printf("%s - V3 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v3_b.backing_file;
+ 	}
+ 	else {
+ 		cow_printf("read_cow_header - invalid COW version\n");
+ 		goto out;
+ 	}
++
++	if (*sectorsize_out <= 0) {
++		cow_printf("%s - invalid sectorsize %d\n", __func__,
++			   *sectorsize_out);
++		goto out;
++	}
+ 	err = -ENOMEM;
+ 	*backing_file_out = cow_strdup(file);
+ 	if (*backing_file_out == NULL) {
 -- 
 2.53.0
 
