@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840585;
-	b=oif/ps5tkNisdCWVgjeRHm16BDfBetajBrofkggVomVdL8heRhSwQfQJwlm8Shf9gGL3
-	 BZ7+Z6piiUtlWVIk0Ec8YM6NwtdKLdxqVT05jZQFOIwAWwM7+Xae4uPEOZpZ3k3Tstfqs
-	 fQynwBtSt96C7RHSoYMbIiGp4TRSLVpayN8PEcHu4/CDiAmA6fvzCD3n3SomC5qcQAGTE
-	 m1Eu3CZ8861A/h0lGnTg8oP5rETuUhlUD+qovWtkYONWdmPrHPXwaywVhEv3Yn2LJiHxv
-	 L7uzMzPZfFDoNbHfU4px3ZGqgLdRwZP/OgvxqPpx1abjjlL0zQqAMlGfQaRfQAB256Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840585;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797840634;
+	b=UG0H9aBkK4VlKHEzMy70QLuuMyQ7bIyCFQMr4pVh42nfmtqPAhanrrxz3a5TVTR+pnz8
+	 FotZQqfwkUx1+EHpGgf8qPgmUDCLzcRVy+aNW77HAooF6pZdA/ZT+KkBfz3UXfZgFNzwq
+	 LVs1/U3d5K+2EZBBSge61zS5YO3mPKS6CZa5s5GcBbVQB9vFxkhll6DUabA8ACGCJUwwq
+	 koMjT20YIhvu64TYYYCwFVh9N6gK9h85c23PPefyafB8QnnyLN7smuOEhdEBVWV0n/aBk
+	 GGhquxx2d7zswtlgYmUu6JKKBPU8+Krp5FvCFIpmQ5dlF+ZxOKKKWVzyzHSkbjjwmpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840634;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=irUNxJjUvg3/U+6ZrEOYaYmtlpkF3rd6C4AElq5v8pE=;
-	b=MQwkEdUdwhZvZV2xmEp0eBXzfnwYKWqnsXhioQ6yuMiwasEdxyc6gQW+vkS32PchDWNT
-	 Mj8XiLH3Y4DZ458v4iBx006vXqy9sy46u9H5FvvVUJdGHxOuN2uaRsJnDWltI9KtmhhQz
-	 +XaprGHWD9MStywQMtNalo+9emDhb6zmr5AcKI4kT205RSwwZC77+3h5LM4SsFuMRatFD
-	 Ks7fBtIyNV5X0ooJ6ITh3KO9x0ZIiZOvTK6zj/lFyyS+sb8HEugiSmfGR3opntPDLvYsA
-	 Di2mhdrtnVpbqFOpBejQMHFcBRLD5RqMut7zN5FxbKZPhid5Tu2AsLILQKB0vt+V/yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lkeSPrUO;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LO5Q2Fxgy8jF8Ffh58i9HJcP5Del3uY8MKhSrpWKNtg=;
+	b=hHDU4odGNl5jFC7AwI4RNvCEqkkuprkCAVnIW0HqMAmyzFZSlZctytOeGKznwENfl+mI
+	 roA6VaFsG/guLNZYzGlWm2M3Sl+MWqq6Q/VS7XIp3FibNk9GFRVayWW0EHW7apIfsZibZ
+	 cNeOK1VjANAro8N9l3kThKNWXDJbXaZuewFk7hNxWUu+ADAV0YSxw/fTsYCg18W5k4hMU
+	 GGgSCdZ2pE7GvAM7fiIOboeteKY33sClR30VbtJzdjupAAN7zqLlej3EMsDQu6J2UR/iH
+	 fVUm76Ud4bG7cg2Ga893+GZpSNvVoshvGfcbaM/52Umf1FJRiOxWAoPsYhhOzk8eD3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sr1riWdi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35458606A33C
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35458606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70655606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70655606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lkeSPrUO
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ee4098b973so1240096f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:09:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sr1riWdi
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b8dd58ed59so17208687b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:10:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797840632; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L86mBA73uNM+NezzRjSsIUnntkxFomGeu9zyZiPuB+8sas4aNf13lsBeH1MDtWTNCt
+         sPQ78n0bLFVvJ3uEs5lksME4xciF0TkpaU6sSrN5N1q3bogwpzNBFKy5XF5QF3p2umHR
+         8buAqIRJ+aFSQyWX/mWjx7YZjm1vfK4fyiL3Ek76mGdFf8yTS3ulfKuOH66/ZSPcxVnv
+         ehZJCv/T+xhZQM/7DQa5TGy7kx/HA8kh/P6dNFW5PuzHnAWS/7BrHNmUfkDnK3Ebq76r
+         mVWczIIFqRMxnOatn8oq5ZuRPQtiEDMRq5kLExSyH1pzTq2RsMgfQzl144+AI5HpSQaK
+         PTyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LO5Q2Fxgy8jF8Ffh58i9HJcP5Del3uY8MKhSrpWKNtg=;
+        fh=KScfFZb6O2CoNTUkfgwEAdZ/7hpOLWJfn7XOirpRRuc=;
+        b=iU87Hg0ZL4d/ceKlRHFHLdJXJ6Uz68GoY1Ixer/iTa0sdms0rlw9TwLRWcNla8vmMn
+         7RgO4YWHU01tPg0E0c9F6RE00IrI1UDriA9CTgl6RlHLc+odzqL8Bxjq/C0aP5SHX555
+         d/gD79dV+jONWKTE4/RBO7aZeaKkSXCRHV1yVc4EEgC0dEojNt5x24rlJdBfHRuaWsm1
+         tAgJK2EdBASE9CbqsOt2FMYdHnKefe1zBCTB2BsEPJIOe9/JWTI3qydHiCec9AFWQyGr
+         yHw2RvVpH6NFVraIY73INe8WIF4YWBt9VCnuwrFqBIKknS/g8irRnGaWYzVNKB9Kbcyq
+         QZRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797840583; x=1798445383; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797840632; x=1798445432; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=irUNxJjUvg3/U+6ZrEOYaYmtlpkF3rd6C4AElq5v8pE=;
-        b=lkeSPrUONcqhzYVyy4hXYhgzYZ5tMEsf/xSkNZVqwDRhP4cdsbRnEA5o46MfKscTcR
-         T8JWphv86R1eNPm4PaUX+22+mBDCLUUXHduNZzEqmQitSQzr80DJ129RwzjpEyv3TiST
-         vL1XIpT6vGEmT5+0LTdz7BOVeqzlgD/gRzyE62836mp4KMgAsedgGrR66lgaZtLpafVn
-         vzkDr5WhN/JzICIDAEhHQGeENanzBUcnNrfK2OGvnIw+WQZsw4r93aTUQiKLHyG8DoSA
-         OOhuWt3M8VLmbFx4xn0ta34U8533bZnyTP5ryg2iz/vQvLFDIC4ya0psrDXaiX6xp364
-         5t6g==
+        bh=LO5Q2Fxgy8jF8Ffh58i9HJcP5Del3uY8MKhSrpWKNtg=;
+        b=sr1riWdizldAoDLFaruX+tbDoWf2DQ6YjW9JHkP80yB3rQjMGT3uh8J0AQclLuUik2
+         EhiQmq4O1lZJzp2SKjxxrbE7+Ag8RrSpf64Px0DqCwmDebaPdN6vZYvFkGzrZqAZgW4b
+         rsahuz9XtJ22gRNdXnAIEH0FoaeXuqgwhXRUvxU6iSJYpQiBHw+kUQY1e0OOdqrlfOpX
+         ABicyiOPWwEOf3paoEOO2jS4sgKXnuO7GF4ZbvXtWUAiqOdeZMoB8Hhnx8/Z/1xlA5iq
+         OuCOXX2hysVr/QMatRa2CSrAhzIsGEnaxHbvYMaHPPv7ie0CvwdK6hrrPlCatG2OGVUT
+         K0Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840583; x=1798445383;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797840632; x=1798445432;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=irUNxJjUvg3/U+6ZrEOYaYmtlpkF3rd6C4AElq5v8pE=;
-        b=X1sCfRZUgWtP+1CHHDP0JufS6ABKihaznSFGiafxUuh19guLIA+YjfB+VOmzgs207I
-         a5zcqjG8UaHwd3EhRcQn17Tj/j4QHiYPO1KxBChTfrvYTJ9RiG8R5JLCv2/Wc8DvJnFk
-         4Lx8rRSYZSbj60nKLlrHW1NI2dqS0RFpWP2Q4BXTBFvGRCgohPdfDoTbTUqlLsRJ1axQ
-         ub6IHMSVCToKxHKnP0gYa5T4jLNItm0TqQAXLZlMPWEXof4+gBswIqENKtm12R5QJPQ7
-         IGaYIFh5yxCmh9lkK+jl1WhyoCa4NvB4JOSMF26lQclbTJJ+lZJZNTJa6zLtNqOiE5H8
-         md/A==
-X-Forwarded-Encrypted: i=1; AL+hErG4muEKckOGQXImNq04fouWFWKZq3Yp6BAHDGpVWmb5t3rUJmhj1CLZkR0eTZUuQYElSEXHVSNfSO5zWAw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIrHtXQ8wAJhEOBQQmQDuARyOnSUixZosZkcLh0zxkQypD9GHP
-	j/6/vdgrsVDB7LkPKq9w7dRHce/eTtKIE7KvJlUE6hmSyP5f+IHctpGRX7xrwFXCCes=
-X-Gm-Gg: AZFdTZdHjGKUk5CSNZxIT+X2IP4A/h0iO5AXBs/xV1YdlynElHr068A/i+r8rIfIMh3
-	2lirnWNEIEec4h1AChrNuyZ//uucQ9q7R7ShCABzjFD/o9NBX101DHYpb+KIElopnnJaEUfFnzl
-	LdWHNoMIdm9CKzHAWcMrdxVYrqyNfJDId87AHQH6Ynyz5ZEAEd43IDj/XztWh4JHm51lmqw4Ed8
-	EY7pcIV6HEE0GNhRmJIQU7RPDJbzVGu8WRme4GpqHt8UuTDBd0h6UjwvWWhJtl7rWNW0JnRWXKR
-	r/hr9GQxRZToylLFcl8W9Cyt8RemZKKrnb22A82lqOmsQU+CQ3M5/hMWnE04tmN6lSOfjaZ4132
-	C9rE8gtl8XqJO7lcgL7fGl6HQVVx6NBY+nsTtchXAgd4SpWRxryGYys/6SFHJ1oVX2doqf+a543
-	T4EIoGzErBQo/xsrfftYBQhz1S20H8/bfcnsVI76Y9wWunF8N4hiF0ussqmBmDD7cIxaRJYbZJT
-	2L3waXS0LZQYzR+zhBNKg0ZDcSyegx9TII8/8275ZWA9MLkQ2X4ujiVkrqG8t5s13Mzx9NrNQJk
-	xI3wUR4LXHyXTDxPjNbQ38WOEcnz/wuUl278iDqqVAKHG95S5R2xfhdiTFsP0Uho2I5bFcWEMTw
-	fmirVJMVzrv+yujtIHeWg9ksQiQQU3A1tx8ZqrA==
-X-Received: by 2002:a5d:5f01:0:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4eef5a465cfmr9110453f8f.25.1797840583629;
-        Mon, 21 Dec 2026 00:09:43 -0800 (PST)
-Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e03e7sm15477990f8f.33.2026.12.21.00.09.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:09:42 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:09:41 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: jiangtianyou189@gmail.com
-Cc: cw00.choi@samsung.com, sre@kernel.org, krzk@kernel.org, lee@kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] power: supply: max77843: Report wired charger
- state
-Message-ID: <ayjeb1LdtSLx_-5I@monoceros>
-References: <20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com>
- <20261220-power-supply-max77843-charger-v2-2-d84ae3806cad@gmail.com>
+        bh=LO5Q2Fxgy8jF8Ffh58i9HJcP5Del3uY8MKhSrpWKNtg=;
+        b=sd9Zj2EOC6meTst2J4PGP/y0+CvzK7JasO06d1xo7ZwB+ZPZEoWSB4Pv/3v6tlfR03
+         DuPa1Mtb+AHdychjOtXcir7gNYyOYs+5e/Xk/z7+dP7prhyGaCeXlushrGUrmd8O7Chr
+         DTyMFFmxXa6PIhl2yTbijmWAPlnlGU/8Mgk55QdVVi8yRMBeYEbS7r9UKvAcF9MeX16V
+         S4VGBN1VqI37nDS6iYQsVIIAAXOCkpNn89DZejQkzJnLekFt9iAWfAtisqFuXql43x28
+         8cFiAEcdEvjs6r6jfrhqfelJeMlIWPhmcwaOXtUiVj+VOZj4cJmuOwfaFWZi4m+MD9Bb
+         yynw==
+X-Forwarded-Encrypted: i=1; AL+hErEafeeiLW7LGvvOcaXpnaeq8A3sjpUDUVrZwjT5sv9ThqMc+rGafHOQfTUxe3xXltBmjUNR6sTqqb8OY7U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvSuUU2D1R+2TQ3YxjNhoqhQ6ZBiY77HkxWNklQ0jX01o1Bpj/
+	Ym8Ku8LJK/9kmtDSONmniwB7eaEYqoCRQRdH5a3FLHTs3+yw/iFgf9N1i7Q3BAxS2ZuAmj25Ayk
+	onYJJhTW+qWqT//jyqMEV5/Y0A5EagGiZw9jU+NsBDr5pM04=
+X-Gm-Gg: AZFdTZeiydVqNJ8lNR3q8apJGPArinpI3zOmnodxdVE22JyWhKJIcwNyX11tX7mAUmo
+	JvFT6pe/ydFsX0iN2qWEaKXSyVBToRpJ6y3VOEoYl8QpDZAA2TbYJbGRNnnOvykoar8zrpHR3D3
+	mM2ihZ93knLp2QucpYNkK118a4pO56JQRSULS/0Odeyq7vdZArdKzYBiB6r0VWbOKR7ERZhc2Gn
+	truuVc73PKI6zZXGpmGHpj9C08wwakTk+ihFsdxNgNQ6j/4slvqHD2qyoVdaI9Tp6huPf0wetbj
+	Jva+oBPy0jM1qJmLEuX8qVYrZbpbkmpoLRtBBl7fRAO17zyx7adkRGT6RZtXsGobigZVT17EX3C
+	oeWPFYu37qVUbp/NQ4dSXstK5rsZv9hRdOD/wzPWiONG6PvYeBenRjL1tCDemaVxe3e4Tads2+v
+	5LDoC3Fw==
+X-Received: by 2002:a05:690c:e20e:10b0:8b9:48a:c1e3 with SMTP id
+ 00721157ae682-8b9048ac511mr2606457b3.25.1797840632388; Mon, 21 Dec 2026
+ 00:10:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,45 +105,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="du2je3b3p2ehabv6"
-Content-Disposition: inline
-In-Reply-To: <20261220-power-supply-max77843-charger-v2-2-d84ae3806cad@gmail.com>
+References: <179782863722.34224.13529767765107963232@gmail.com> <ayi8r496HaRYyYbG@fedora>
+In-Reply-To: <ayi8r496HaRYyYbG@fedora>
+From: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Date: Mon, 21 Dec 2026 16:10:15 +0800
+X-Gm-Features: Aa3M54qI3KEM8EmWh9DTdJ7g9JiRgKuI0DGd7R28EcvdOVa7xShYlODd1qzw3eo
+Message-ID: <CAOhL8pZf94s8QL_5CZKWSZTGPYJCiqce9B5eM+2dpu5cQ2rNQw@mail.gmail.com>
+Subject: Re: [PATCH] selftests/run_kselftest.sh: Report failures for missing collections
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	Brendan Jackman <brendan.jackman@linux.dev>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Hangbin,
+
+Thanks for the review.
+
+> Why are you removing the test directly? Are you trying to simulate a
+> scenario where the test directory gets removed? I'm not sure why this
+> is happening. A test install failure should abort the installation proces=
+s.
+
+Moving the directory was only a minimal way to reproduce a failed cd.
+I also reproduced it without removing any files or changing
+kselftest-list.txt:
+
+In a temporary installation, I ran `./run_kselftest.sh -c size` as an
+unprivileged user. With the root-owned `size` directory at mode 0755,
+`get_size` passed. At mode 0700, `cd` printed a permission error on
+stderr, yet the runner still printed a plan of 1..1, reported zero
+failures and exited with status 0 (observed with both dash and bash).
+
+Also, runner.sh already reports a warning and a KTAP failure when an
+individual test file is missing, whereas run_kselftest.sh silently
+skips an entire collection when `cd "$collection"` fails.
+
+> I think this issue exists before this commit, no?
+
+You're right. I re-tested the earlier revisions with a single
+unavailable collection: the parent of d9e6269e3303 exited with status
+1, while d9e6269e3303 ("selftests/run_kselftest.sh: exit with error if
+tests fail") exited with status 0. Commit 2964f6b816c2 later added the
+global KTAP plan, making the missing results more visible.
+
+I'll update the Fixes tag in v2 to point to d9e6269e3303.
+
+> Reporting only that the test failed does not provide the reason.
+> A report stating that the collection directory is missing would be more
+> accurate.
+
+Agreed. In v2 I'll add a KTAP diagnostic explaining why the collection
+could not be entered (distinguishing a missing directory from an
+inaccessible one), while keeping one failure result per selected test,
+and I'll document the permissions reproducer in the commit message.
+
+Thanks,
+Taiqi
 
 
---du2je3b3p2ehabv6
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v2 2/2] power: supply: max77843: Report wired charger
- state
-MIME-Version: 1.0
-
-On Sun, Dec 20, 2026 at 02:54:23PM +0000, Jiang Tianyou via B4 Relay wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
-
-<linux/platform_device.h> is good enough to give you of_device_id
-without all the build dependencies that <linux/mod_devicetable.h> gives
-you. So please drop the latter.
-
-Best regards
-Uwe
-
---du2je3b3p2ehabv6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso3sEACgkQj4D7WH0S
-/k6JUgf9GeaHqwChZEE8Owo8X1ecLFBqbxajS8sTbEOyPv+qSO0l5LpjpL6+RqtI
-IUKqb4ajgpHcu6v1rtdG2I2RLO4zl4RrUFsFrqJ340+uxsf5sBwxC6ndCLnAosBm
-GI8avrQOf3Ja4B0mEc9mzEoJ5vCzPxyS2iFbUZRS8kYd2gbFtz9imrnAPpy20KaP
-/Jj2nS7ogbZyS/8pK0EoZa9Ax6eWHjXR7dQz1EMgyVpBZSwMBSXcrwkdTe2rX7MQ
-vdtRln2oWku8GPxO5SzNIx89+QxxGjidcmjD9uhWKtXsg6GihmZ4OvYOPkXC0w85
-+COdBw+iezveTTyID85w6TWL8BOWIA==
-=uDV6
------END PGP SIGNATURE-----
-
---du2je3b3p2ehabv6--
+On Mon, Dec 21, 2026 at 1:44=E2=80=AFPM Hangbin Liu <hangbin.liu@linux.dev>=
+ wrote:
+>
+> Hi Taiqi,
+> On Mon, Dec 21, 2026 at 12:50:37PM +0800, Taiqi Ding wrote:
+> > The KTAP plan counts every selected test in kselftest-list.txt. If the
+> > runner cannot enter a collection directory, it skips run_many() without
+> > reporting any results for that collection. The failure count stays at
+> > zero, so a job can succeed without running a single test.
+> >
+> > For example, in a temporary kselftest installation, move the
+> > kselftest_harness directory aside and run:
+>
+> Why are you removing the test directly? Are you trying to simulate a
+> scenario where the test directory gets removed? I=E2=80=99m not sure why =
+this
+> is happening. A test install failure should abort the installation proces=
+s.
+>
+> >
+> >   ./run_kselftest.sh -c kselftest_harness
+> >
+> > The runner prints a plan of 1..1, reports zero passes and zero failures
+> > and exits with status 0.
+> >
+> > Report a failure for each selected test in the inaccessible collection
+> > and continue with the next one. This keeps the results in sync with the
+> > plan and lets the usual exit status handling honor --no-error-on-fail.
+> >
+> > Tested with dash and bash using installed kselftest_harness and size
+> > tests, including partial installations, filtering and dry runs.
+> >
+> > OpenAI Codex helped find and reproduce this runner bug, write the fix
+> > and changelog, and test it in response to a request to check selftest
+> > coverage and report a reproducible failure.
+> >
+> > Fixes: 2964f6b816c2 ("selftests: Use ktap helpers for runner.sh")
+>
+> I think this issue exists before this commit, no?
+>
+> > Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+> > ---
+> >  tools/testing/selftests/run_kselftest.sh | 8 +++++++-
+> >  1 file changed, 7 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/tools/testing/selftests/run_kselftest.sh b/tools/testing/s=
+elftests/run_kselftest.sh
+> > index e11b0e93b..c5ec09d05 100755
+> > --- a/tools/testing/selftests/run_kselftest.sh
+> > +++ b/tools/testing/selftests/run_kselftest.sh
+> > @@ -151,7 +151,13 @@ ktap_set_plan "$total"
+> >  for collection in $collections ; do
+> >       [ -w /dev/kmsg ] && echo "kselftest: Running tests in $collection=
+" >> /dev/kmsg
+> >       tests=3D$(echo "$available" | grep "^$collection:" | cut -d: -f2)
+> > -     $dryrun cd "$collection" && $dryrun run_many $tests
+> > +     if ! $dryrun cd "$collection" ; then
+> > +             for test in $tests ; do
+> > +                     ktap_test_fail "selftests: $collection: $test"
+> > +             done
+>
+> Reporting only that the test failed does not provide the reason.
+> A report stating that the collection directory is missing would be more
+> accurate.
+>
+> Thanks
+> Hangbin
+> > +             continue
+> > +     fi
+> > +     $dryrun run_many $tests
+> >       $dryrun cd "$curdir"
+> >  done
+> >
+> >
+> > base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+> > --
+> > 2.47.3
+> >
