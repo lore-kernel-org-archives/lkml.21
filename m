@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873399;
-	b=YvDs/CYz9sh4t1PYMTFL/15pAwaxqJokkHfXb9Y3y3VuPicynzFKFtjGEDdXqb0A7nIv
-	 uam7wP7RjtPS+fwrHM9fA4rCitzF81/IoFLXywIaOjVYk7isFkvf4v0nIvKQOpxMZyBw8
-	 ju8pLPIDG/wssHFM1GDNnRAOmUBjL3jlKx0CAsv9kj9xaEAKWe0n6Ji87vcccX56z3/Ct
-	 XueDty8n2lXc4RtQvlaem47A/yrCYU6SfD4+72VQ/Yecx5JzbXPYLZlaz2pby+z7ABHuQ
-	 JcFqrEg/hrnBBPmlWoBwX7VpV+Tf7q2sxesSFvQQrc9vpCRWsV04TwRjV5iltKUDceQ==
+	t=1797873395;
+	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
+	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
+	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
+	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
+	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
-	b=WzXx+zOEEB6Syk+hYOVLct/dOFAYW2BTvHNgueFIrviMQo4MwdAWQHFn4/g3SLpWRmkS
-	 9L/iHbjTsx054Cq4QWMXpsn7GBurahqJlvfjfWtVc81GiNqSFk4phXVVq81LzMnjLWjNW
-	 Aok17aixSOhlgQwQYuJROKCXy2CDjNocUXeRRLvSknbvVGzs9Eqgxzxg7v0NJFQ03QDWM
-	 UbfEmdfd/9L3eBoNLqsUOxi6/Fk5kWSziyIvnxgu16bTgqf5WI00FRvjFRIVZlZIB9p8j
-	 E31lhnuHayiDe0/efYtM3PVazDcxHQ9J00GdRFHIySZdaXmGwQ2ZUp3QORJBRwQ6hBQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
+	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
+	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
+	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
+	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7147B606A66B;
-	Mon, 21 Dec 2026 17:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
+	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEF71F000DB;
-	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
+	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873399;
-	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
+	s=k20260515; t=1797873394;
+	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=baTCAthyeNJMB8m07Pq6186E9QfyYdvo/a2RV2dD3pH0XRMWUmJq228mNWyN2yGi7
-	 WinLOCNn7xOS0woaCWxIgNJAQsPgBvhuYkK1LqLLxR1cNwSHwUQz33e9DQhxH13u+Y
-	 5SEbjLcZcJSH2GrzrxBXXpP2klHx7/kFO5oKqMGS3BeMDgYU9ETCYJ8HkipAZAInzA
-	 lkrOwBbCJKDiao7BQlaw4EC5tez6J3RXyy5K4MX58FYHXCiUdnrLV1RknxzdnfDNze
-	 MfDSI6vOiSIvd2OcQRZ6vC5/Nnqwk1uThcmPLqHO6keGp2Ir6iCdnOqJuR/KLBbSSH
-	 dBPivFT9oYobA==
+	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
+	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
+	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
+	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
+	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
+	 FA1Jg1OMM0HMA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	Sasha Levin <sashal@kernel.org>,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	ast@kernel.org,
+	andrii@kernel.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: defconfig: Enable PMIC5 Gen3 ADC thermal monitor
-Date: Mon, 21 Dec 2026 11:50:24 -0500
-Message-ID: <20261221171316.1184659-109-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
+Date: Mon, 21 Dec 2026 11:50:22 -0500
+Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,314 +70,248 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-[ Upstream commit 897cf6d54f366885e190e75b3a221e7b3ae35065 ]
+[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
 
-All Qualcomm Hamoa-based devices uses PMIC5 Gen3 ADC connected to
-thermistors for measuring temperature across the system.
+A sleepable kfunc call can be rejected because the program itself is
+not sleepable or because a sleepable program is inside an active
+critical section.
 
-Enable the Qualcomm PMIC Gen3 ADC, and it's associated ADC_TM auxiliary,
-drivers to enable these use cases.
+Exercise the two causes separately. Call a sleepable kfunc directly
+from a non-sleepable tracing program, then call it from a sleepable
+tracing program inside an RCU read-side critical section. Assert both
+the legacy verifier messages and the structured reasons.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260905-hamoa-sys-therm-v2-3-1cb8c958c981@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
+Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
+Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `897cf6d54f36` to the checked-out v7.3.6 tree.** Its arm64
-defconfig builds the Qualcomm PMIC temperature-alarm driver but omits
-the Gen3 ADC that eight Hamoa alarm nodes now reference. When that
-provider is missing, the alarm probe returns `-EPROBE_DEFER` before
-registering its thermal zone or requesting its alarm interrupt. Enabling
-the ADC as a module corrects that regression. The companion thermal-
-monitor module also has consumers in this tree. [Hamoa alarm
-node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/hamoa-
-pmics.dtsi:419) · [IIO provider lookup](/home/sasha/linux-
-cve/drivers/iio/inkern.c:158) · [Alarm probe](/home/sasha/linux-
-cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:788)
+# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
+8295510622f3) be backported to 7.3.y?
 
-### Phase 1 — Commit message
+**Recommendation: yes.** This commit fixes no bug on its own; it is a
+test. But it is the test for a verifier change that 7.3.6 already
+carries, it applies cleanly, and it touches no kernel code. The only way
+it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
+matches mainline, so it should pass here too. I did not build or run the
+BPF selftests.
 
-- **1.1 Record:** `arm64: defconfig` · `Enable` · Build the Qualcomm
-  PMIC5 Gen3 ADC and its auxiliary thermal monitor as modules.
-- **1.2 Record:** `Reviewed-by` Abel Vesa
-  `<abel.vesa@oss.qualcomm.com>`, `Acked-by` Krzysztof Kozlowski
-  `<krzysztof.kozlowski@oss.qualcomm.com>`, `Tested-by` Shawn Guo
-  `<shengchao.guo@oss.qualcomm.com>`, and two `Signed-off-by` entries
-  from Bjorn Andersson, `<bjorn.andersson@oss.qualcomm.com>` and
-  `<andersson@kernel.org>`. The `Link` identifies the v2 submission.
-  There are no `Fixes`, `Reported-by`, or stable `Cc` trailers.
-  [Original patch](https://lore.kernel.org/r/20260905-hamoa-sys-
-  therm-v2-3-1cb8c958c981@oss.qualcomm.com)
-- **1.3 Record:** The author describes system thermistors wired to the
-  ADC on Hamoa devices. The message gives no affected release, crash
-  trace, or report of overheating.
-- **1.4 Record:** There is a fix behind the enablement wording. Local
-  commit `f969097d49663` added named ADC references to *existing* PMIC
-  alarms. Before that change the alarm driver could proceed without an
-  ADC. With a named but unregistered provider, it must defer.
+## Phase 1: Commit message
+- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
+  failure tests for calling a sleepable kfunc where sleeping isn't
+  allowed.
+- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
+  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
+  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
+  Cc: stable.
+- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
+  Either the program is not sleepable, or a sleepable program is inside
+  a critical section. The commit tests each reason on its own and checks
+  both the old verifier message and the new structured diagnostic text.
+- **1.4 Hidden fix?** No. It is purely a test.
 
-### Phase 2 — Diff
+## Phase 2: Diff
+- **2.1 Scope:** one file,
+  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
+  two `extern` kfunc declarations and two programs,
+  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
+- **2.2 What changes:** both programs are expected to fail loading.
+  - `non_sleepable_kfunc` (plain fentry) must log "program must be
+    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
+    "cannot be used in non-sleepable program".
+  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
+    rcu_read_lock region" and "cannot be used in RCU read lock region".
+- **2.3 Category:** test coverage. No bug mechanism.
+- **2.4 Quality and risk:** both programs are marked "?" (not auto-
+  loaded). Nothing outside the selftest changes, so there is no kernel
+  runtime risk.
 
-- **2.1 Record:** One file, `arch/arm64/configs/defconfig`, two
-  additions, zero removals. No function changes.
-- **2.2 Record:** The first hunk selects
-  `CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m`. The second selects its provider,
-  `CONFIG_QCOM_SPMI_ADC5_GEN3=m`. Generating the defconfig before and
-  after the patch confirmed both modules become enabled.
-- **2.3 Record:** The defect is a configuration mismatch between a
-  device-tree consumer and its provider. The older `QCOM_SPMI_ADC5`
-  driver already selected by defconfig has a different OF match table
-  and cannot bind `qcom,spmi-adc5-gen3`. [Older
-  driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-adc5.c:805) ·
-  [Gen3 driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-
-  adc5-gen3.c:542)
-- **2.4 Record:** Both additions select existing drivers. The change
-  introduces no interface or thermal thresholds. Its runtime risk comes
-  from activating those drivers on matching hardware. One known multi-
-  instance limitation is recorded in Phase 8.
+## Phase 3: Git history
+- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
+  "bpf: Report non-sleepable kfunc programs accurately". That is v3
+  patch 5/7 of the same series, and this test was 6/7.
+- **3.2 Fixes: tag:** none. The relevant link is the companion fix
+  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
+  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
+  hash map for_each callbacks").
+- **3.3 File history:** the test file in 7.3.6 already has the
+  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
+  contexts). The commit applies standalone.
+- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
+  and a long-time BPF verifier contributor.
+- **3.5 Dependencies:** the only dependency is the companion fix, which
+  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
+  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
+  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
+  applied.
+- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
+  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
+  not needed here) and the patchwork-bot "applied" reply.
+- **4.3 Bug report:** none, since this is a test.
+- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
+  present.
+- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
 
-- **3.1 Record:** Blame attributes the adjacent older-generation
-  defconfig entries to `57d6ca98ba38` and `2dcb404529f4`. The relevant
-  regression dates to `f969097d49663`, which added `io-channels` to
-  alarm nodes that already existed. Ancestry places it in v7.3 starting
-  with v7.3-rc1.
-- **3.2 Record:** There is no `Fixes` target to follow. Comparing
-  `f969097d49663` with its parent independently identified the change in
-  probe behavior.
-- **3.3 Record:** The ADC implementation (`baff45179e902`), shared-
-  interrupt support (`b39f9b4b21df8`), thermal-monitor support
-  (`948ee3a74f356`), and its missing-source-file correction
-  (`cebe359188013`) are all ancestors of local `HEAD`.
-- **3.4 Record:** `MAINTAINERS` lists Bjorn Andersson as an ARM/Qualcomm
-  maintainer. His path-limited history includes other Qualcomm defconfig
-  work, including `3871b51a6842`, and both Hamoa device-tree companions
-  in this series. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:3432)
-- **3.5 Record:** The two config selections stand alone for the existing
-  PMIC alarms. The series’ Hamoa CRD board-level throttling policy
-  separately needs `aac6b2ca472ee` and `4d80ac275534f`. Neither is in
-  this checkout, so that policy earns no credit in this verdict.
+## Phase 5: Code semantics
+- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
+  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
+- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
+  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
+- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
+  only by an unrelated new `bpf_diag_arg_type_plain()` and a
+  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
+  `diag_context_name()` and the line-wrapping code are the same. So the
+  structured text comes out the same as upstream, including "non-
+  sleepable program" and "RCU read lock region".
+- **5.4 Context description:** 7.3.6 has one extra fallback string,
+  "callback running under rcu_read_lock". Neither test reaches it: the
+  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
+  `in_sleepable()`, which returns "non-sleepable prog".
+- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
+  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
+  up automatically.
 
-### Phase 4 — Mailing-list evidence
+## Phase 6: Local tree
+- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
+  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
+  present.
+- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3 Already here?** No other test checks these strings. Neither new
+  test function exists in the tree yet.
 
-- **4.1 Record:** `b4 dig` matched patch 3/3 by patch ID. It found v1 on
-  August 30 and v2 on September 5. Both contained the same two config
-  additions. Krzysztof suggested wording changes and acknowledged the
-  patch. Review concerns about fan behavior and trip points concerned
-  the companion device-tree policy, which changed in v2. I found no
-  objection to the config selections in either retrieved thread. [v1 rev
-  iew](https://lore.kernel.org/r/06e15a0c-d87c-4e0d-8f04-
-  9e25dfc5021a@kernel.org) · [v2 thread](https://lore-
-  kernel.gnuweeb.org/all/20260905-hamoa-sys-
-  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Qualcomm maintainers Bjorn
-  Andersson and Konrad Dybcio, DT maintainers Rob Herring, Krzysztof
-  Kozlowski and Conor Dooley, and the `linux-arm-msm`, `devicetree`, and
-  `linux-kernel` lists. Abel Vesa reviewed the config patch. Shawn Guo
-  explicitly reported testing it on **Nord**. [Tester’s
-  reply](https://lore.kernel.org/r/apjg5Ta-PatEeqC3@QCOM-aGQu4IUr3Y)
-- **4.3 Record:** The commit links to the submission. The retrieved
-  discussion supplies a platform test, but no incident report or
-  affected-user count for the Hamoa probe regression.
-- **4.4 Record:** Patch 1 declares the Hamoa ADC a thermal-sensor
-  provider. Patch 2 supplies seven CRD thermistor zones and board
-  cooling policy. Patch 3 selects the drivers. The first two patches are
-  unnecessary for the existing alarms’ IIO channel lookup. [Series and
-  diffs](https://lore-kernel.gnuweeb.org/all/20260905-hamoa-sys-
-  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
-- **4.5 Record:** Neither retrieved thread contained a stable nomination
-  or objection. Direct stable-archive queries returned errors, and an
-  indexed search yielded no stable-specific discussion. The wider
-  stable-list history remains **unverified**.
+## Phase 7: Subsystem
+- **7.1** BPF selftests: only built and run by people who run BPF
+  selftests (peripheral).
+- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
+  so regression coverage is useful.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1 Who benefits:** stable testers and CI running BPF selftests.
+- **8.2 Trigger:** only by running the selftests.
+- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
+  is a test failure, and that is unlikely since the exercised code
+  matches upstream.
+- **8.4 Risk vs benefit:**
 
-- **5.1 Record:** The diff changes no functions. The relevant existing
-  entry points are `adc5_gen3_probe()`, `qpnp_tm_probe()`, and
-  `adc_tm5_probe()`.
-- **5.2 Record:** The SPMI PMIC driver populates its DT children as
-  platform devices. The ADC and PMIC alarm bind through platform-driver
-  match tables. The Gen3 thermal monitor binds through the auxiliary
-  bus. [PMIC child enumeration](/home/sasha/linux-cve/drivers/mfd/qcom-
-  spmi-pmic.c:284)
-- **5.3 Record:** `adc5_gen3_probe()` registers the IIO provider. It
-  creates the auxiliary device when it finds channels marked `qcom,adc-
-  tm`. `adc_tm5_probe()` registers the corresponding thermal zones and
-  requests interrupts. [ADC probe](/home/sasha/linux-
-  cve/drivers/iio/adc/qcom-spmi-adc5-gen3.c:801) · [Thermal monitor
-  probe](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-adc-
-  tm5-gen3.c:342)
-- **5.4 Record:** The decisive path is `qpnp_tm_probe()` →
-  `devm_iio_channel_get("thermal")` → firmware-node lookup →
-  `-EPROBE_DEFER` when the IIO provider is absent. The probe returns
-  before zone registration and IRQ setup. Device probing triggers the
-  failure. Userspace observes the missing temperature zone. [Probe
-  return](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-temp-
-  alarm.c:793) · [Zone and IRQ registration](/home/sasha/linux-
-  cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:867)
-- **5.5 Record:** The compiled local SM8650 QRD device tree contains one
-  Gen3 ADC and seven `qcom,adc-tm` channels. Its skin, camera-flash, and
-  other thermal zones give the auxiliary module a concrete use
-  independent of the missing Hamoa CRD policy. [SM8650 QRD
-  zones](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm8650-qrd.dts:162)
+| | Level | Why |
+|---|---|---|
+| Benefit | low to medium | Regression coverage for a verifier change
+already shipped in 7.3.6, which the tree currently doesn't test. |
+| Risk | essentially zero | Selftest-only change. |
 
-### Phase 6 — Applicability to the checkout
+## Phase 9: Synthesis
+- **9.1 For:** the companion verifier change is already in 7.3.6, from
+  the same series. The test applies cleanly, touches no kernel code, and
+  the exercised verifier and diagnostics code matches upstream, so it
+  should pass.
+- **9.1 Against:** it fixes no bug, and the verifier change it covers is
+  about diagnostic accuracy rather than a crash or security issue.
+- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
+  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
+  from reading the code only.
+- **9.2 Stable rules checklist:**
+  1. Obviously correct: PASS (merged upstream; strings checked against
+     this tree).
+  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
+     backported here.
+  3. Important issue: FAIL (test only).
+  4. Small and contained: PASS (+26 lines, one test file).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS (clean).
+- **9.3 Exception category:** a selftest that goes with a fix already in
+  this tree, which stable usually accepts.
+- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
+  ships, at no runtime risk.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. Its generated arm64 defconfig has
-  `QCOM_SPMI_TEMP_ALARM=m` and the Gen3 ADC disabled. The compiled
-  X1E80100 CRD device tree contains eight references to that ADC and
-  zero `qcom,adc-tm` flags. The provider alone resolves the missing
-  dependency for those alarms.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
-  second applied with a three-line offset. With the exact patch applied
-  to an isolated copy, both driver objects cross-compiled for AArch64.
-- **6.3 Record:** The generated baseline configuration, current match
-  tables, and path-limited defconfig history show no equivalent local
-  fix. The later `e5f18210c8e8c` corrects temperature-map indexing in
-  the alarm driver and leaves the missing provider untouched.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT, platform-specific.** The affected
-  functions are Qualcomm PMIC temperature measurement and Linux thermal-
-  alarm handling. The changed file is the arm64 default build
-  configuration.
-- **7.2 Record:** The local history shows active development in both the
-  defconfig and Qualcomm thermal drivers, including the Gen3
-  implementation, shared-IRQ support, and subsequent alarm-driver fixes.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is arm64 defconfig users
-  booting a DT with these Qualcomm devices. A kernel configuration that
-  already builds the provider avoids this omission.
-- **8.2 Record:** Normal device enumeration is sufficient. A declared
-  ADC channel and an absent provider produce the deferral without a
-  race, an unprivileged action, or a thermal trip.
-- **8.3 Record:** **High functional impact on affected hardware.** Linux
-  loses monitoring and alarm IRQ handling for the affected PMIC zones.
-  For example, `pm8550-thermal` already declares a 95°C passive trip and
-  a 115°C hot trip. Actual overheating, a shutdown failure, or a crash
-  was not verified. [Local trip definitions](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/hamoa-pmics.dtsi:15)
-- **8.4 Record:** **High benefit on affected boards, low backport
-  risk.** One limitation is real: the local driver gives auxiliary
-  devices the same instance ID. Later commit `25d15b4192b9a` fixes a
-  collision when two ADC instances both have monitored channels. Each of
-  the two compiled board DTs examined here has only one Gen3 ADC. That
-  later fix is independent of restoring the Hamoa alarm provider. [Local
-  auxiliary-device creation](/home/sasha/linux-cve/drivers/iio/adc/qcom-
-  spmi-adc5-gen3.c:613)
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The evidence for backporting is the existing alarm
-  regression, an independent in-tree consumer of the auxiliary module, a
-  clean apply, successful object builds, and a reported platform test.
-  The limits are the absent CRD board policy and the multi-instance
-  issue. Runtime behavior on local v7.3.6 hardware and the number of
-  affected users remain unverified.
-- **9.2 Record:**
-
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Kconfig resolves both symbols,
-  both objects compile, and Shawn Guo tested the change on Nord. |
-  | Fixes a real user-visible bug | PASS | A missing named provider
-  prevents registration of existing PMIC thermal zones. |
-  | Important issue | PASS | The affected alarm drivers cannot provide
-  temperature monitoring or handle their IRQs. |
-  | Small and contained | PASS | Two additions in one defconfig. |
-  | No new feature or API implementation | PASS | Both drivers and their
-  interfaces exist in v7.3.6. |
-  | Applies to this tree | PASS | Both hunks apply without modification.
-  |
-
-- **9.3 Record:** No special exception is needed. This qualifies under
-  the ordinary real-bug criterion. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
-- **9.4 Record:** The existing Hamoa alarm dependency justifies taking
-  the candidate on its own. The SM8650 QRD device tree provides a
-  separate reason to retain the second module selection.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the exact non-merge subject on `origin/master`. `git show`
-verified commit `897cf6d54f36`, its body, author, and trailers. |
-| 2 | Inspected `git show --numstat`, both diff hunks, both Kconfig
-definitions, the Kbuild object mappings, and the legacy and Gen3 OF
-match tables. |
-| 3 | Blamed both defconfig insertion points and the Hamoa alarm
-properties. Compared `f969097d49663` with its parent. Used path-limited
-file and author histories, release-tag ancestry, and `git merge-base
---is-ancestor` for the driver and DT commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
-and read both revisions and replies. A thread mirror confirmed v2.
-Direct lore requests and stable searches returned access or server
-errors. |
-| 5 | Semcode was unavailable. Traced the PMIC enumeration, IIO lookup,
-probe returns, thermal registration, IRQ requests, and sysfs temperature
-read in local source. Compiled and decompiled both board DTs to check
-their resolved references. |
-| 6 | Verified the tag and Makefile version, checked patch application,
-generated baseline and patched arm64 defconfigs, and compared them with
-`scripts/diffconfig`. The initial out-of-tree build encountered existing
-generated files in the checkout. An isolated source export, completed
-with the required build inputs, produced both AArch64 driver objects.
-The tracked checkout remained clean. |
-| 7 | Checked `MAINTAINERS` and recent path-limited histories for arm64
-defconfig and Qualcomm thermal drivers. |
-| 8 | Checked the eight Hamoa ADC references, the PM8550 trip
-definitions, and the seven SM8650 QRD monitor flags. Compared local
-auxiliary-ID handling with `25d15b4192b9a`. No local hardware boot or
-thermal test was performed. |
-| 9 | Compared the verified failure, scope, test evidence, and
-applicability with this checkout’s `Documentation/process/stable-kernel-
-rules.rst`. |
+## Verification
+- [Phase 1] Read the commit message and tags: author SoB, Daniel
+  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
+  kfunc externs.
+- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
+  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
+  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
+- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
+  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
+- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
+  gave a five-message thread with no stable mentions and no objections.
+- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
+  (lines 14119 and 14123).
+- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
+  "non-sleepable program".
+- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
+  upstream. The diagnostics.c differences are unrelated.
+  `non_sleepable_context_description()` has one extra fallback that
+  these tests don't reach.
+- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
+  KF_PERFMON, and `bpf_rcu_read_lock` is present.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
+  upstream patch is clean.
+- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
+  The expected pass is inferred from the code comparison only.
 
 **YES**
 
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+ .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 6ec8d3a69c98e..08ff68643e216 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -800,6 +800,7 @@ CONFIG_TEGRA_BPMP_THERMAL=m
- CONFIG_GENERIC_ADC_THERMAL=m
- CONFIG_QCOM_TSENS=y
- CONFIG_QCOM_SPMI_ADC_TM5=m
-+CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m
- CONFIG_QCOM_SPMI_TEMP_ALARM=m
- CONFIG_QCOM_LMH=m
- CONFIG_UNIPHIER_THERMAL=y
-@@ -1699,6 +1700,7 @@ CONFIG_MEDIATEK_MT6359_AUXADC=m
- CONFIG_MEDIATEK_MT6577_AUXADC=m
- CONFIG_QCOM_SPMI_VADC=m
- CONFIG_QCOM_SPMI_ADC5=m
-+CONFIG_QCOM_SPMI_ADC5_GEN3=m
- CONFIG_ROCKCHIP_SARADC=m
- CONFIG_RZG2L_ADC=m
- CONFIG_RZT2H_ADC=m
+diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
+index 81c459435680d..955391da326ab 100644
+--- a/tools/testing/selftests/bpf/progs/preempt_lock.c
++++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
+@@ -6,6 +6,8 @@
+ #include "bpf_experimental.h"
+ 
+ extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
++extern void bpf_rcu_read_lock(void) __ksym;
++extern void bpf_rcu_read_unlock(void) __ksym;
+ 
+ SEC("?tc")
+ __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
+@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
+ 	return 0;
+ }
+ 
++SEC("?fentry/" SYS_PREFIX "sys_getpgid")
++__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
++__msg("cannot be used in non-sleepable program")
++int non_sleepable_kfunc(void *ctx)
++{
++	u32 data;
++
++	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
++	return 0;
++}
++
++SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
++__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
++__msg("cannot be used in RCU read lock region")
++int sleepable_kfunc_in_rcu(void *ctx)
++{
++	u32 data;
++
++	bpf_rcu_read_lock();
++	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
++	bpf_rcu_read_unlock();
++	return 0;
++}
++
+ int __noinline preempt_global_subprog(void)
+ {
+ 	preempt_balance_subprog();
 -- 
 2.53.0
 
