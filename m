@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875408;
-	b=TPH4AyY7lshp4kCAFmlDAVq9jOiQ13jY6n7EIMNzxnt4SOgi96R97s0tzQoe0GEQMaWJ
-	 PVPoBQ+IQZS0Gh8HFca4QBQTSGi4MhGoW8aROgOMuezj15XITSXF6i9H1Gbe2tcxa9C3o
-	 shOVmVm431SXY8lyFltPOW7EKBCOh2dcxGgEz0/pXknU53M+rDLDFaXq6TPRNCmPBNMP2
-	 BFXhXlcYY8aovasieopjDqufDeHVUO/mDH7wHDe+H4/+ZMeB9WuvxvTazd5TDlTtjixAL
-	 NnXXXO1dEq5g+PWT4ZuazYyJIqzZsMZr0kpbVBc95qvNUtfnsYB2Qh0UKed7nK9MzRg==
+	t=1797875416;
+	b=dE8VXY9xGqpd5R/KQGOjWINf1UtNgz9PKFyj9/4f2iu0+fAc5rDdfUTAUZtQmi2WNdsW
+	 oj9NaJ+q6FKJINqOtczMQ5ivvGTV5+vvUC4JqeIzmv5SSKcUk/cD/ig3yfv6EA7zODJGj
+	 6ingbGYKRBlLAdZesML16XbZI3+1QgdHo2LJYAHIQzRHUUNkfj795wu2FIvEB8mBZPF36
+	 H2qkbImYrggrqxczR+Xj451w234qKyYqlay/pRbvvq1tsGVgHWcLdR/40aGlmAR+MD/Wb
+	 JjTXWPurcf7ZgcQbIf7A/lqKXpJq3mTIkh1mqTbKmo7nOsAl9oE7u8JKN5h5OmWFaSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=36HoBbmbJQ54RwSwcaf/99tiO18ZsCoPmnk5fgGW6DY=;
-	b=agCrrKUEuvw0bKRrhHxGN6D1bUUvtGVYpQ1gJESUh/1K3aA2XXLMnd+Hm2Tm4jQW5V+v
-	 iLf9n/JjX0FQEnVjv/dSmZdvUu0aJ+TH2TZtzrO08DwlVvm5ukeiBvaxJYWUPVOfozH0L
-	 p5UdC4MLfX84kAksKSrdAnIJedGq76SKJbxBUCmnonNosZHt4Cz52mE/ZW54rWek9v/kc
-	 y2mUx0F0jokBd7i2DgQHQ4C8pkdF26yPavE8Be8IPvkL3g0SQCFhAx+SjrSaAQXpvGh3s
-	 VS1prqVhAXpn0CxIGKgbeL+YjKwtRESnu+E90a8tfzefYNjZBijBUHlZlqiYlKiiAww==
+	bh=p8X8lgWgYG+TSeXjfeIN2fDLMwTMK8b3DT499NLYzJk=;
+	b=Z7OGPRjdffGe/wQvODaMBVSh3cOLdPpYDHPb3hIHNaRVfa6JP9Wxb22/B4oKuVpul7RJ
+	 W3YQJ8A2WSrJxVBzaLYmIaF+j9o8m8ETwoPUkx+73ZlK7kIo3M+W1hGcnBGeuJFTwFCzb
+	 Heys6pOV8oRC7Di9DPBmFngoDga02qOKjBAp52DobQexu5UTXef9sfcus6mqPm0itTvaD
+	 6Z06ChAEhMf9MYYml8AHyn93POKD1uONzrG8h09XHKEk6qRFHLw32JcU8kowuWxGJd8Ka
+	 mTF6+eyJizX1cBjS/bkXmmmIL/71K8aYfwGiJICOiiTuDXK3S8o6gXRnF4QszAhEglw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwGRGSI1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAv88paO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39AD6075434;
-	Mon, 21 Dec 2026 17:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC81608ECA0;
+	Mon, 21 Dec 2026 17:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwGRGSI1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68DB1F000D9;
-	Mon, 21 Dec 2026 17:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAv88paO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40731F000D9;
+	Mon, 21 Dec 2026 17:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875408;
-	bh=36HoBbmbJQ54RwSwcaf/99tiO18ZsCoPmnk5fgGW6DY=;
+	s=k20260515; t=1797875415;
+	bh=p8X8lgWgYG+TSeXjfeIN2fDLMwTMK8b3DT499NLYzJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IwGRGSI1c52LZFIoXcuLF3hY7ep+sGvCATz2B8x4AZSm1qOHutly+L3mdBS0Rt3FQ
-	 eO2fU54Mf854muZRDaQdiUXyPQtNU0QUgLm/S4USgx3SwQt4IiVYuzKoh6ZQPWNsd/
-	 u2UWZ1NxFpORAAW2iWwIRwNuSrG4ohFVJnWoapyTQcQv27q2UmXDrrPs2lBm8p3xGO
-	 Y+9BbNpso3sqHSCYBFFX8XOcH2N+bTf3ff5TIo9ki7Qwwx9O1xFeG4Eg7lXSE8kI+I
-	 ReWE80pQFPN2baRK8rOnFecnipUFW0L664aB8YnUZEdSkL4E5+JW8VWqh8p38SGxJW
-	 MO8r8FiCHI/Uw==
+	b=eAv88paOrvdTQtFbt+d11NqIhmY4+Jng9K1fhNVmqeEYZpSoLc64Hg1LU5zyIeLjY
+	 ZIJ/mTLhlG5DR2DVo4fwoxH6rohvhAMMSUw44EJ7G/WfUBSajDXzDGNRcK3wLLJk9M
+	 LmVxtOKujW5vqucLr+mk6uEaJ/T39Q5RLtVd58BbudIBIYVZf2RTzsARiSFtHPhgui
+	 3LAG9imJIc6wGuwr3yMsfJn4LFQV/gNW7GBjCl25dilyg/mreNxvPHZX9r9tihM8GO
+	 M8bJ1hs6ai8/AtJVHDXMxVKifc/42e3bqccBB+Be6r6djB6trBt5muR3jIE0/JxXqs
+	 uzoYZmPZuvPgQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	a.zummo@towertech.it,
-	linux-rtc@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] rtc: pcf85063: preserve the alarm flag in clkout register updates
-Date: Mon, 21 Dec 2026 12:08:39 -0500
-Message-ID: <20261221171316.1184659-1204-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: describe CTA_HELP_INFO
+Date: Mon, 21 Dec 2026 12:08:43 -0500
+Message-ID: <20261221171316.1184659-1208-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,331 +70,290 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 09f5d9b8caafdfed36fb8115348e2cf1f1c31793 ]
+[ Upstream commit 6c98fd455ed507f82047816e07d5856db987cacd ]
 
-The clkout rate and enable/disable helpers update CTRL2 with
-regmap_update_bits() but leave the alarm flag (AF) out of the mask. AF is
-write-0-to-clear, so an AF that gets asserted between the read and the
-write of the read-modify-write is written back as 0 and the pending alarm
-interrupt is lost.
+nfnl_cthelper_to_nlattr() seems to output CTA_HELP_INFO but the spec
+doesn't have a definition for it, add one.
 
-Add AF to the mask and write it back as 1 (write-1-to-preserve) so a
-concurrently asserted alarm flag survives a clkout reconfiguration.
-
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Link: https://patch.msgid.link/20260828164445.3907839-4-alexander.sverdlin@siemens.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-6-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `09f5d9b8caaf` to the checked-out **Linux v7.3.6** tree. Both
-clock-output helpers can erase a newly asserted alarm before the IRQ
-handler sees it. The patch applies cleanly, and a register-model test of
-the actual helper code showed alarm loss on rate changes, enable, and
-disable before the patch. All three paths preserved the alarm after the
-patch.
+**Backport `6c98fd455ed5` to the checked-out v7.3.6 tree.** Its
+conntrack code emits `CTA_HELP_INFO`, but its Netlink specification
+defines only `CTA_HELP_NAME`. I tested the practical consequence with
+this checkout’s YNL decoder. In strict mode, it rejected a valid helper
+attribute. With the six-line patch applied to a copy of the local spec,
+it decoded the same payload as `help-info` and preserved every byte. The
+patch applies cleanly on its own.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `rtc: pcf85063`. Action `preserve`. The
-  intent is to keep a pending hardware alarm intact while changing the
-  clock output.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Alexander
-  Sverdlin <alexander.sverdlin@siemens.com>`, `Link:` to the original
-  submission, and `Signed-off-by: Alexandre Belloni
-  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original su
-  bmission](https://patch.msgid.link/20260828164445.3907839-4-
-  alexander.sverdlin@siemens.com)
-- **1.3 Record:** The author describes a hardware alarm arriving between
-  regmap’s read and write of `CTRL2`. The read sampled the alarm flag,
-  AF, as zero. Writing that stale zero clears the newly asserted flag
-  and loses the pending interrupt. The message gives no affected
-  version, crash trace, or field report.
-- **1.4 Record:** This is an explicit correctness fix. Although the
-  series cover letter calls it preparatory, the two affected writes
-  already exist in v7.3.6 and can lose an alarm independently of the
-  series’ new feature. [Series cover
-  letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+- **1.1 Record:** Subsystem `netlink: specs: conntrack`. The verb is
+  *describe*. The intent is to document an existing conntrack helper
+  attribute.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
+  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
+  <kuba@kernel.org>`, and `Link:` pointing to the [original submission](
+  https://patch.msgid.link/20260910003852.2184031-6-kuba@kernel.org).
+- **1.3 Record:** The author identifies a mismatch between
+  `nfnl_cthelper_to_nlattr()` and the spec. The message gives no
+  affected version, user report, test result, or crash trace.
+- **1.4 Record:** The omission is explicit. The less obvious consequence
+  is that the spec drives userspace decoding, so an omitted field can
+  cause an operation to fail.
 
-## Phase 2 — Diff and register semantics
+### Phase 2 — Diff
 
-| Step | Record |
-|---|---|
-| 2.1 | **Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with four
-insertions and two deletions across two existing functions. |
-| 2.2 | **Record:** `pcf85063_clkout_set_rate()` adds AF to the update
-mask and to the value containing the rate index.
-`pcf85063_clkout_control()` makes the same change when switching the
-output on or off. Its initial state check and early returns are intact.
-Both hunks affect normal clock operations. |
-| 2.3 | **Record:** This is a race between software and hardware. Regmap
-constructs the write from a register snapshot. The chip clears AF on a
-write of zero and preserves its current state on a write of one.
-Including AF in **both** mask and value protects an alarm that arrives
-after the snapshot. Writing one also leaves an inactive alarm inactive.
-[Regmap implementation](/home/sasha/linux-
-cve/drivers/base/regmap/regmap.c:3252) · [NXP PCF85063A datasheet,
-§7.2.2](https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf#page=11) |
-| 2.4 | **Record:** The fix is surgical. AF is bit 6 and the clock
-selector occupies bits 2–0. One observable cost is that a same-rate
-callback can issue an extra register write when AF reads zero, because
-the computed write byte now differs from the snapshot. The
-enable/disable helper still returns early when the output is already in
-the requested state. |
+- **2.1 Record:** One file, one hunk, six insertions, zero deletions,
+  zero functions modified. The hunk appends one entry to `help-attrs`.
+  [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:289)
+- **2.2 Record:** Before the change, the set describes only `help-name`,
+  attribute 1. Appending `help-info` gives it attribute 2 and type
+  `binary`. That matches the UAPI enum and the producer’s use of
+  `nla_put()` with an explicit byte length. [UAPI
+  enum](/home/sasha/linux-
+  cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:231) ·
+  [Producer](/home/sasha/linux-
+  cve/net/netfilter/nfnetlink_cthelper.c:119)
+- **2.3 Record:** This fixes a schema correctness bug on the normal
+  reply path. Strict YNL raises `Space 'help-attrs' has no attribute
+  with value '2'`. Permissive YNL returns the bytes under
+  `UnknownAttr(2)`. [Decoder](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
+- **2.4 Record:** The field’s position, type, and nonzero-length
+  condition match the code. The name-only control decoded identically
+  before and after. The one observed compatibility consideration is that
+  permissive consumers now see the documented key `help-info` in place
+  of `UnknownAttr(2)`.
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both faulty writes to `8c229ab6048b`,
-  which introduced common-clock support. Ancestry checks place it after
-  v5.6 and in v5.7-rc1, v5.7, and local `HEAD`. Hardware alarm support,
-  `05cb3a56ee8c`, already existed when those writes were introduced.
-- **3.2 Record:** There is no `Fixes:` target to follow. The
-  introduction point above comes from blame, the introducing diff, and
-  ancestry checks.
-- **3.3 Record:** Local commit `c2d12e85336f` corrected which register
-  the control helper initially reads. `186ae1869880` corrected maximum-
-  rate handling. Both clock-output writes still omit AF after those
-  changes.
-- **3.4 Record:** Sverdlin authored this patch and the adjacent clock-
-  provider and IRQ-handler changes. The local `MAINTAINERS` file names
-  Belloni, the committer and final signatory, as RTC maintainer. [RTC
-  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22957)
-- **3.5 Record:** Comparing local `HEAD` with the candidate’s parent
-  found differences in clock-provider registration and IRQ
-  acknowledgement. Neither changes the two helpers, the AF constant, or
-  the regmap operation needed here. The fix stands alone.
+- **3.1 Record:** Blame traces `help-attrs` to `23fc9311a526`, which
+  introduced the conntrack spec with only `help-name`. Ancestry checks
+  place its first release in v6.15. The emitter predates the spec:
+  `12f7a505331e` already emitted `CTA_HELP_INFO` for nonzero private-
+  data length in 2012.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
+  the original spec and its ancestry independently establishes that
+  v7.3.6 inherited the omission.
+- **3.3 Record:** Recent local conntrack-spec fixes cover filter type
+  (`2a004bfb62bd`) and dump masks (`8b348496cbec`). The candidate was
+  submitted in a series, but its helper-attribute change stands alone.
+- **3.4 Record:** Jakub Kicinski is listed as a YNL and general
+  networking maintainer. His scoped history includes comparable devlink
+  attribute descriptions, and he authored the adjacent conntrack-spec
+  corrections. [YNL maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:30079)
+- **3.5 Record:** No prerequisite was identified. The four preceding
+  series patches modify other parts of the spec. Applying and testing
+  patch 5 alone on the local file verified its independence.
 
-## Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v3 3/4**. The
-  feature proposal had v1 and v2 revisions. The clkout fix first
-  appeared as a separate patch in v3, the latest revision found. The
-  retrieved thread contains no NAK or stable nomination for this patch.
-  [Original patch and changelog](https://lists.openwall.net/linux-
-  kernel/2026/08/28/1636)
-- **4.2 Record:** `b4 dig -w` identified Sverdlin, Belloni, `linux-rtc`,
-  and `linux-kernel` as original recipients. Belloni subsequently
-  confirmed upstream application. The thread supplies no independent
-  hardware test result for this fix. [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/10/29/1156)
-- **4.3 Record:** The commit link leads to the patch. A targeted archive
-  search found no separate missed-alarm report. The number of affected
-  users and the field frequency are unverified.
-- **4.4 Record:** Patch 1 addresses clock-provider teardown, patch 2
-  changes IRQ acknowledgement, and patch 4 adds hardware-backed 1 Hz
-  update interrupts. An automated review of patch 3 also flagged
-  `pcf85063_rtc_alarm_irq_enable()`. Sverdlin replied that he believed
-  clearing a pending flag on enable was intended. That discussion
-  concerns a separate operation. Clock reconfiguration has no alarm-
-  acknowledgement purpose. [Series discussion and author
-  reply](https://lore-kernel.gnuweeb.org/linux-
-  rtc/1c69cb2bd8cff32853428fedf3773d430c8287b5.camel%40siemens.com/T/)
-- **4.5 Record:** Targeted searches of the stable list and stable-
-  addressed mail found no matching nomination, objection, or technical
-  reason to exclude this fix.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search returned v1 only. Hangbin Liu reviewed the series and confirmed
+  that the changes matched the conntrack code. The retrieved thread
+  contained no objection to patch 5 or request to send it to stable.
+  [Series
+  review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
+- **4.2 Record:** Original recipients included YNL maintainer Donald
+  Hunter, Netfilter maintainers Pablo Neira Ayuso and Florian Westphal,
+  and the `netdev` and `netfilter-devel` lists. Hangbin supplied the
+  review recorded on the commit. [Original submission](https://patch.msg
+  id.link/20260910003852.2184031-6-kuba@kernel.org)
+- **4.3 Record:** The `Link:` leads to the patch. The cover letter
+  attributes the series to findings during review. I found no separate
+  field report for this omission, so production incidence is unverified.
+  [Cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-
+  1-kuba@kernel.org/)
+- **4.4 Record:** This was patch 5/7. Its siblings address timestamps,
+  reply attribute lists, SCTP names, NAT IDs, per-CPU statistics, and
+  obsolete attributes. None supplies a definition used by patch 5.
+  [Series contents](https://lore.kernel.org/netdev/20260910003852.218403
+  1-1-kuba@kernel.org/)
+- **4.5 Record:** A stable-list subject search from submission through
+  November 27 found no match. A broader `CTA_HELP_INFO` search found
+  unrelated NULL-check patches that quoted the emitter as context. I
+  found no stable-specific technical objection.
 
-## Phase 5 — Call paths and user impact
+### Phase 5 — Code semantics
 
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** The changed functions are
-`pcf85063_clkout_set_rate()` and `pcf85063_clkout_control()`. [Local
-helper definitions](/home/sasha/linux-cve/drivers/rtc/rtc-
-pcf85063.c:425) |
-| 5.2 | **Record:** The common clock framework invokes the first through
-`.set_rate`. The driver’s `.prepare` and `.unprepare` callbacks call the
-second. Clock consumers reach these through `clk_set_rate()`,
-`clk_prepare()`, and `clk_unprepare()`. The framework can also unprepare
-an unused, running clock during late initialization. [Driver
-callbacks](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:467) ·
-[Clock core](/home/sasha/linux-cve/drivers/clk/clk.c:1515) |
-| 5.3 | **Record:** Both helpers call `regmap_update_bits()`. The
-control helper first calls `regmap_read()` to decide whether a
-transition is needed. The I²C and SPI regmap backends used here take the
-generic read/modify/write path. Its software lock cannot prevent the
-chip from asserting AF. |
-| 5.4 | **Record:** A process with RTC device access can arm an alarm
-through `RTC_WKALM_SET`, which reaches the driver’s `.set_alarm` through
-the RTC timer queue. The threaded hardware IRQ handler calls
-`rtc_update_irq()` only if it reads AF set. If the clock write clears AF
-first, the handler returns `IRQ_NONE` and the expected alarm
-notification can be missed. [RTC ioctl](/home/sasha/linux-
-cve/drivers/rtc/dev.c:379) · [Hardware IRQ handler](/home/sasha/linux-
-cve/drivers/rtc/rtc-pcf85063.c:228) |
-| 5.5 | **Record:** The final write in `pcf85063_rtc_set_alarm()`
-already uses the same AF-preservation convention. The IRQ handler
-deliberately clears AF after observing it. The separate alarm-enable
-callback updates only AIE, as the reviewer observed. [Local alarm
-operations](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:203) |
+- **5.1 Record:** No function is added or modified. The relevant
+  existing functions are the kernel producer `nfnl_cthelper_to_nlattr()`
+  and the userspace consumer `YnlFamily._decode()`.
+- **5.2 Record:** `nfnl_cthelper_create()` installs the producer as
+  `helper->to_nlattr`. `ctnetlink_dump_helpinfo()` invokes it inside the
+  `CTA_HELP` nest. That dump helper is used by extended conntrack
+  replies, the event path, and the Netfilter Netlink glue path.
+  [Callback registration](/home/sasha/linux-
+  cve/net/netfilter/nfnetlink_cthelper.c:251) · [Callback
+  invocation](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:222)
+- **5.3 Record:** The producer obtains the connection’s helper, checks
+  `helper->data_len`, and passes exactly that many bytes from
+  `help->data` to `nla_put()`. YNL’s plain `binary` decoder returns the
+  raw payload. [Kernel producer](/home/sasha/linux-
+  cve/net/netfilter/nfnetlink_cthelper.c:119) · [Binary
+  decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:942)
+- **5.4 Record:** A userspace conntrack GET reaches
+  `ctnetlink_get_conntrack()`. Both single GET and table dump call
+  `ctnetlink_fill_info()` with extended information enabled, which
+  reaches `ctnetlink_dump_helpinfo()`. YNL decodes the nested attribute
+  before appending the reply. [GET and dump dispatch](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:1668) · [YNL reply
+  handling](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
+- **5.5 Record:** A scoped search found one kernel emitter of
+  `CTA_HELP_INFO` and an existing input-side parser. The same spec
+  already uses plain `binary` for opaque fields such as `labels`. [Input
+  parser](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:1554) · [Comparable
+  declaration](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:468)
 
-## Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
-  `1a0388846138`, consistent with the Makefile. Both original masks are
-  present in the checkout. [Rate write](/home/sasha/linux-
-  cve/drivers/rtc/rtc-pcf85063.c:433) · [Enable/disable
-  write](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:463)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a one-line offset. I also applied the exact diff to a temporary copy
-  of the local driver and compiled the patched object with
-  `CONFIG_COMMON_CLK` enabled. No backport adjustment was necessary.
-- **6.3 Record:** File history, a targeted alarm/clkout history search,
-  and the current helper bodies show no equivalent local fix. The
-  checkout’s `.config` disables both the driver and common-clock
-  support. Exposure depends on the configuration built from this tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both the emitting code and the incomplete spec are
+  present.
+- **6.2 Record:** `git apply --check --verbose` succeeded. The upstream
+  hunk also applied to a temporary copy with zero fuzz and passed local
+  schema validation.
+- **6.3 Record:** Local file history and direct inspection found no
+  equivalent correction. The unpatched decoder test independently
+  confirmed the omission.
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** by reach. The change is confined to one
-  RTC driver and its optional clock-output provider.
-- **7.2 Record:** The latest 20 local `drivers/rtc/` commits show active
-  maintenance, including alarm, wakeup, IRQ, and register-access fixes.
-  Blame establishes that these particular writes date back to the
-  original clock-provider implementation.
+- **7.1 Record:** **IMPORTANT**, scoped to the Netlink specification and
+  tooling for Netfilter connection tracking. The change touches no
+  kernel C code.
+- **7.2 Record:** The subsystem is active. The last 20 local commits
+  touching Netlink specs include both conntrack corrections and
+  comparable devlink attribute descriptions.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure requires an alarm-capable supported part, a
-  working alarm IRQ, and the driver’s clock provider. The driver enables
-  alarms after successful IRQ registration. It skips clock-provider
-  registration when firmware supplies a fixed `clock` child. The alarm-
-  capable configurations cover PCF85063A, PCA85073A, RV-8263, and
-  RV-8063. [Probe and device configurations](/home/sasha/linux-
-  cve/drivers/rtc/rtc-pcf85063.c:596)
-- **8.2 Record:** The trigger is a hardware alarm match during a clock-
-  output read/modify/write that writes the old zero back. A permitted
-  RTC client can arm the alarm. Direct unprivileged control of the
-  coincident clock operation and the frequency of that overlap on
-  deployed boards are unverified.
-- **8.3 Record:** **MEDIUM severity.** The verified consequence is loss
-  of a requested device event. The driver also supports using this IRQ
-  for wakeup, but I found no confirmed suspend-wakeup failure. The
-  missed alarm notification is sufficient user impact.
-- **8.4 Record:** **Meaningful benefit for affected systems, low
-  regression risk.** I tested the actual before-and-after helper bodies
-  with the local regmap update logic and a model of the documented
-  register semantics. Across 5,120 cases per version, the original code
-  lost AF in 896 rate, 16 enable, and 112 disable cases. The patched
-  code had zero mismatches. These counts describe the model coverage,
-  not field incidence. The alarm-less PCF85063TP documents bit 6 as
-  unimplemented. [PCF85063TP register
-  map](https://www.nxp.com/docs/en/data-sheet/PCF85063TP.pdf#page=5)
+- **8.1 Record:** The affected population is users of spec-driven
+  conntrack tools inspecting connections with a userspace helper. Kernel
+  support for that helper is controlled by
+  `CONFIG_NF_CT_NETLINK_HELPER`, which depends on
+  `CONFIG_NF_CT_NETLINK`. [Kconfig](/home/sasha/linux-
+  cve/net/netfilter/Kconfig:385)
+- **8.2 Record:** The helper must be attached and have a nonzero
+  registered private-data length. A direct GET or dump request requires
+  `CAP_NET_ADMIN` in the relevant network namespace. The decoder failure
+  is deterministic for the tested input. Its frequency in deployments is
+  unknown. [Registration](/home/sasha/linux-
+  cve/net/netfilter/nfnetlink_cthelper.c:251) · [Permission
+  check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659)
+- **8.3 Record:** **MEDIUM** for affected tools. A valid attribute
+  causes strict decoding to raise an exception during reply processing.
+  The demonstrated failure is in userspace.
+- **8.4 Record:** The benefit is a working decoder for affected replies
+  and an accurate field name for permissive consumers. Regression risk
+  is very low. The test preserved the existing name field, its ID, and
+  the helper payload bytes.
 
-## Phase 9 — Synthesis
+### Phase 9 — Decision
 
-**9.1 Record:** The case for backporting rests on a documented hardware
-rule, two demonstrably faulty local writes, an observable loss of alarm
-delivery, a clean application, and a passing build and register-model
-test. The counterweights are limited hardware exposure, a narrow timing
-window, and the possibility of an extra bus write. Physical-board
-testing, deployment frequency, and an actual failed system wakeup remain
-unverified.
+- **9.1 Record:** Evidence for backporting includes the verified local
+  ABI mismatch, demonstrated decoder failure and correction, maintainer
+  authorship, independent review, and clean standalone application.
+  Weighing against it are narrow exposure and the observable key change
+  for permissive clients. Production prevalence and end-to-end behavior
+  with a live registered helper were not measured.
+- **9.2 Record:** The stable criteria were assessed against the local
+  rules, which require a concrete user benefit and exclude trivial edits
+  without one. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Record:** Applying the requested criteria and the checked-out
-stable rules gives the following results. [Local stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | UAPI and producer agree. Both
+  schemas validated, and the before/after decoder test passed. |
+  | Fixes a real user-visible bug | PASS | Strict YNL rejected the valid
+  field before the patch and decoded it afterward. |
+  | Important issue | PASS | The omission can abort a supported
+  userspace GET or dump. Its impact is a functional failure of medium
+  severity. |
+  | Small and contained | PASS | Six added lines in one YAML attribute
+  set. |
+  | No new feature or API | PASS | The UAPI value and kernel producer
+  already exist in v7.3.6. |
+  | Applies to this checkout | PASS | Clean apply, zero fuzz, tested
+  without sibling patches. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Vendor-defined write semantics,
-patched object build, and before/after register-model test. |
-| Fixes a real user-visible bug | PASS | Clearing AF suppresses the
-driver’s alarm-reporting path. |
-| Important issue | PASS | A requested alarm can be lost entirely. |
-| Small and contained | PASS | Four additions and two deletions in two
-helpers in one driver. |
-| No new feature or API | PASS | Only the mask and outgoing value of
-existing writes change. |
-| Applies to the local tree | PASS | Both hunks apply to v7.3.6 and the
-patched driver object compiles. |
+- **9.3 Record:** The documentation-fix exception applies. The corrected
+  document is also the machine-readable specification used by the tested
+  decoder.
+- **9.4 Record:** Include this commit as a standalone backport to
+  v7.3.6.
 
-**9.3 Record:** No exception is needed. This qualifies as a functional
-hardware-driver fix.
-
-**9.4 Record:** The two clkout changes merit backporting on their own.
-The other patches in the submission are unnecessary for this fix.
-
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, `git describe`, and Makefile.
-Found the upstream object by path-limited subject lookup and inspected
-its full message and trailers. The checkout-specific project directory
-had no memory index. |
-| 2 | Inspected the upstream diff and `--numstat`, local mask
-definitions, clock helpers, regmap wrapper, generic update
-implementation, and I²C/SPI backends. Cross-checked AF semantics in the
-vendor documentation. [NXP PCF85063A](https://www.nxp.com/docs/en/data-
-sheet/PCF85063A.pdf#page=11) · [NXP
-PCA85073A](https://www.nxp.com/docs/en/data-sheet/PCA85073A.pdf) ·
-[RV-8263 manual](https://www.microcrystal.com/fileadmin/Media/Products/R
-TC/App.Manual/RV-8263-C7_App-Manual.pdf) · [RV-8063 manual](https://www.
-microcrystal.com/fileadmin/Media/Products/RTC/App.Manual/RV-8063-C7_App-
-Manual.pdf) |
-| 3 | Ran bounded blame on both writes and the IRQ handler, inspected
-the introducing and related commits, checked release and `HEAD` ancestry
-with `merge-base --is-ancestor`, read the file and author histories, and
-compared the candidate parent with local `HEAD`. These establish v5.7 as
-the first release and show no missing prerequisite. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread,
-earlier revision history, reviewer concern, author response, and
-maintainer reply. Direct lore web fetches were blocked. The b4 archive
-interface and mailing-list mirrors supplied the thread, and targeted
-archive searches found no separate field report or stable-specific
-discussion. |
-| 5 | No semcode tool was available. Traced the driver, clock core, RTC
-ioctl, timer queue, IRQ work, and device read queue in source. Corrected
-an initial filename lookup to `drivers/rtc/dev.c`. A supplemental scan
-of 25 matching device-tree source files found no same-file labelled
-clock consumer, so no particular deployed board is claimed. |
-| 6 | Checked driver history and current content, dry-applied the diff,
-applied it to a temporary copy, built the object with the clock code
-enabled, and confirmed the callback symbols with `nm`. The working-tree
-driver remained clean. |
-| 7–8 | Checked `MAINTAINERS`, subsystem history, Kconfig, `.config`,
-probe conditions, and device match tables. Compiled and exercised both
-versions of the helper code against the register model. Only the
-original version lost AF. No physical RTC test was performed. |
-| 9 | Compared scope, user impact, testing, and applicability against
-`Documentation/process/stable-kernel-rules.rst`. The decision relies on
-the local code and verified register behavior. |
+| 1 | Identified the checkout from `git describe HEAD`, the HEAD
+subject, and the Makefile. Matched the supplied subject in path-limited
+upstream history and read the complete commit message and trailers. |
+| 2 | Inspected `git show --numstat` and the full hunk. Compared the
+attribute order and type with the local UAPI enum and `nla_put()` call.
+|
+| 3 | Blamed the local spec and producer, inspected both introducing
+commits, and checked release and HEAD ancestry with `git merge-base
+--is-ancestor`. Read path-limited local, upstream, and author histories
+and compared the preceding series hunks. |
+| 4 | Used `b4 dig -c`, `-a`, `-w`, and `-m` and read the 11-message
+thread. The installed `b4` required separate `-w` and `-m` calls. Direct
+web access failed and direct HTTP returned 403. `b4` retrieved the
+discussion, and `lei` completed the subject and stable-list searches. |
+| 5 | Semcode was unavailable. Scoped source searches and function-body
+inspection traced registration, callers, output, input parsing, request
+dispatch, and YNL decoding. |
+| 6 | Dry-ran the upstream patch against the checkout, applied it to a
+temporary copy with zero fuzz, and validated both files against
+`netlink-raw.yaml`. The tracked spec was unchanged after testing. |
+| 7 | Checked `MAINTAINERS`, reviewer and author history, and the last
+20 local commits under `Documentation/netlink/specs/`. |
+| 8 | Checked Kconfig, object selection, helper registration, and the
+capability gate. With the socket mocked, fed identical nested attribute
+bytes to the local YNL decoder in strict and permissive modes. Both
+patched modes returned `help-info` with bytes `00 81 ff`. The name-only
+control passed before and after. |
+| 9 | Compared the results with the checked-out stable rules. The
+decision rests on local source, a clean apply, and the offline decoder
+test. Live-helper testing and production frequency remain unverified. |
 
 **YES**
 
- drivers/rtc/rtc-pcf85063.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ Documentation/netlink/specs/conntrack.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
-index af900fe8ae15e..a3af86456ccfc 100644
---- a/drivers/rtc/rtc-pcf85063.c
-+++ b/drivers/rtc/rtc-pcf85063.c
-@@ -431,7 +431,8 @@ static int pcf85063_clkout_set_rate(struct clk_hw *hw, unsigned long rate,
- 		if (clkout_rates[i] == rate)
- 			return regmap_update_bits(pcf85063->regmap,
- 				PCF85063_REG_CTRL2,
--				PCF85063_REG_CLKO_F_MASK, i);
-+				PCF85063_REG_CLKO_F_MASK | PCF85063_CTRL2_AF,
-+				i | PCF85063_CTRL2_AF);
- 
- 	return -EINVAL;
- }
-@@ -460,7 +461,8 @@ static int pcf85063_clkout_control(struct clk_hw *hw, bool enable)
- 	}
- 
- 	return regmap_update_bits(pcf85063->regmap, PCF85063_REG_CTRL2,
--					PCF85063_REG_CLKO_F_MASK, buf);
-+				  PCF85063_REG_CLKO_F_MASK | PCF85063_CTRL2_AF,
-+				  buf | PCF85063_CTRL2_AF);
- }
- 
- static int pcf85063_clkout_prepare(struct clk_hw *hw)
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index 2b7f16cc4133b..df19026243852 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -292,6 +292,12 @@ attribute-sets:
+         name: help-name
+         type: string
+         doc: helper name
++      -
++        name: help-info
++        type: binary
++        doc: >-
++          Private data of a user space helper, only present for helpers
++          registered via nfnetlink_cthelper with a non-zero data length.
+   -
+     name: nat-proto-attrs
+     attributes:
 -- 
 2.53.0
 
