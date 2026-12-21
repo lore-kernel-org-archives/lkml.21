@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875181;
-	b=yrmDh7ip8ohTbX68FFYtt6adH7PALmHz804iqdLosO6Z4Q2KZMMzW3F11rKUbls1NQ2h
-	 oMJZN/IH5SJHLegd9EAt7lwbN4PyW8Gs+iaftVRcESyfLY1PCeuzwPni5OGdDlt+IdWR0
-	 dFNEEFjlU7k9LsUxV/EMRr60qx0HasehtFrtETc06pjvbWAyAl+CeCd1in4bHI4qjTMM5
-	 5Ic/TGrM8buoxgF3yGJOJGW+V4hl1DZHv1hD1AuOrxBC6gZsB2fUv1+sNTHhrmbogXKsi
-	 dSUSlu8gTwUndshiBGtfKp4J0+usjyt7AV8awmC4TR0ekkjnoODE3DtnIn5Y16kevEA==
+	t=1797875177;
+	b=g2woxA9mCOVAEXGSHEcCjQ92HAmi5tWBOyXH6FiAjtMC15m2IzhniT5B9mXu5lspNwK4
+	 qZzY/qltlpjF7OAdckruI+Qd7lDd2RlmcaD3NmZ1uqwlWodjS0MWCkZ6NxNAKY7IIxYiy
+	 9EVONESM56VBE01X7dDDd8i5W86KWPboXfPvZ2aDBmcpPRH5TX7m9V7wb3fPW+b3HwoG4
+	 inf6F3T2SgdqTkonaXQFQwmDBR//VHKAAs3rToNglUCDhaxIYmfeT53fcHIfBRjvIPjqc
+	 VFWZPl0867CunhMU0axxvOA/x1a6ZMT2Qm497llsf2cxIenwvnMfKRydK89oHmZY8Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875177;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=oZJyNrDM9BX+QzGYTEEe8KqrAv/hyo/VZcrkclv1svI=;
-	b=etJUitTEAgxIZw+TWoqRySGmT1zqDwvSdzvJcYgkyZi81hc/FQjdctC5ROuJq1raC+gd
-	 3utFUn3aSCZ+Q74bMCFQdMb42HEM9aPBSeoe836DT9sG46icPIkYR79XapB5zPL9Dk3RQ
-	 GoBdymmWJNnNH4GqiHpJyNZ1qcPh8S+wBbQY1tgYpiz6QObDukOLZiP0wryvKVuHA64Nl
-	 QyE89S4yH2cAWuHQFwix6uIErYEax9MuQP00tIgZj5IpA577vfIhZZnq1mlqgXj8s2y+6
-	 P5pm20iBXx67bX9V5qePuidsqFAGhWvRCibIsd2KsMiqMXtvYo7IHQ5XQUu53n/FdKw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=OdC1nGXVh9Bfd7hRL6+BQxLJ/26FlSMfEkd9z5h6JRw=;
+	b=mG2y60srCBB9VoJYpF43scf/dHTVLRtdS3Mjc1R/hQ1Cy3dELivWF0RHr0wz3rYmyPVp
+	 GGnw/Mw7ajtUUexqJlJBnbR+9F2zp3UsVSEcLSTWN9zkXh36AhgVmz+hdoG4SQRQP+7ew
+	 dAyJCnTYCrY6BJcM87tpMQEWfYMaukhPcK/iXTnvrDSBsMxKZf3FPIwxCcb0IRZlo41qp
+	 vnBhPLN+exXUJoPW5MzHYowCnhrvnXgE6+OmIXQ7BFT0/zC0Bow2xc4PwlbXcP7/MEv/q
+	 rJ/jZd70xa5nZrvZYKojgYkxuoRUVqBOueolk4CjLCH+cCj8t5+uND8gR1IunfAzsRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkfZ8WI6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6U+QTG2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE926188337;
-	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D005860CF2EF;
+	Mon, 21 Dec 2026 17:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkfZ8WI6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17DAD1F000DB;
-	Mon, 21 Dec 2026 17:46:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6U+QTG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DE01F000D9;
+	Mon, 21 Dec 2026 17:46:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875181;
-	bh=oZJyNrDM9BX+QzGYTEEe8KqrAv/hyo/VZcrkclv1svI=;
+	s=k20260515; t=1797875177;
+	bh=OdC1nGXVh9Bfd7hRL6+BQxLJ/26FlSMfEkd9z5h6JRw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkfZ8WI6/0clZhFmAqdeflNDpaxoY7AcovUWC9elOCpLcuA2dwtTgXMmQU9eDbyK/
-	 BkJ3lzrKQ0UgtrJMrh49D97kKKjSe+GpKlgvDih2STyv26bNmTjiLMnWZO/K1rpcDn
-	 dGBWLzJWisFa4Mj2uAzDMh2BQH2U8eR26y6FdyQGHZJHKxq5pfrm62mN3FSpRfvI+a
-	 47dtaZ0Kjq5mxPaeAUhjc9y3YPxJhZufRMVYd6SPfob8ma9PSITslBJVcCVL8RMoBu
-	 Al6gkISuhLyE2wn00wY8idwf5mRjrC6mEmRE/WcFM4B9+54/xTkWh0oY82bCznuFwg
-	 Ola2d1j0gHEbA==
+	b=J6U+QTG24pIg3fCs0Lha0NXcLQRmZcF04fQR7CJWF5+j00FGPKnqQ/0Zka4lKxy/l
+	 a3yy7rb0/SZwHRT6yDqA44X0RMDbeTYVVylNMPUsun0cmLhMJWJvwVRgZ3M/qunXNQ
+	 Ix58+ZeOl0XMAoj+TNbSVIMqC4jkAfMSNVLZilqqDWqyLePO1GRUaEUk1BKbib7JG2
+	 j4I8iC7mZRNOhdvAAzYOLxBAyfinrwLef5i9HwmpGbh4zkuZ0xzOKigwNcSFqDJNyY
+	 VP3Ih28BHpWEPdXI8ezgIHR4cPvz51FYoGvLQ/9USqVHQkdmieieRiVKPzF4cWjTUw
+	 G68ls04tP05NQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>,
+	kernel test robot <lkp@intel.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	clabbe@baylibre.com,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: seq: oss: Prevent duplicate MIDI device teardown
-Date: Mon, 21 Dec 2026 12:06:41 -0500
-Message-ID: <20261221171316.1184659-1086-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] crypto: amlogic - Use devm APIs for clock management
+Date: Mon, 21 Dec 2026 12:06:39 -0500
+Message-ID: <20261221171316.1184659-1084-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,481 +70,386 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
 
-[ Upstream commit ab669ac2bc418a3ef1a1541ea6e1ef5dc8c87a3f ]
+[ Upstream commit e273759a0e29395a6e35e5f17ce03b2690476b2c ]
 
-Each OSS MIDI alias and its coder must have one final-release owner.
-find_slot() pins the alias under register_lock, but
-snd_seq_oss_midi_check_exit_port() clears its slot in a separate critical
-section without checking whether another callback already removed it.
-The use counter protects active users, but draining it does not elect a
-single remover.
+The driver currently gets the core clock and manually enables it using
+clk_prepare_enable(). This requires matching calls to
+clk_disable_unprepare() in the error paths and remove function.
 
-This requires overlapping raw kernel-client port controls for the same
-client. snd_seq_kernel_client_ctl() does not take ioctl_mutex, and
-snd_seq_delete_port() releases ports_mutex before returning to the
-DELETE_PORT handler's PORT_EXIT broadcast. If the old deletion is delayed
-before that broadcast, a new port can reuse the vacant address. Its
-PORT_START finds and keeps the old alias. Deleting the replacement then
-produces a second PORT_EXIT for the same address. Non-atomic subscriber
-delivery holds a read rwsem, so the two receive_announce() callbacks can
-run concurrently:
+Switch to devm_clk_get_enabled() instead. This lets the kernel handle
+enabling and disabling the clock automatically, which allow us to drop
+the manual cleanup code and keeps the probe function simple.
 
-  Old-port deletion                 Replacement-port controls
-  -----------------                 -------------------------
-  Unlink and drain old port
-  Delay before PORT_EXIT            Create port at the same address
-                                    PORT_START keeps existing alias
-                                    Delete port; PORT_EXIT pins mdev
-  PORT_EXIT pins the same mdev
-  Clear slot; drop pin              Clear slot; drop pin
-  Wait for users to drain           Wait for users to drain
-                                    Free coder; pause before kfree(mdev)
-  Free coder again: read
-  freed coder->buf
-
-Both callbacks can select the same alias before either clears its slot.
-After both drop their pins, both waits can return. The second call to
-snd_midi_event_free() can then read the freed coder's buffer pointer,
-as in the report below, and attempt to release the same objects twice.
-
-Check that the pinned alias still occupies its slot under register_lock
-before clearing it. A callback that finds it already removed drops its
-pin and returns. Only the callback that removes the alias drains users
-and frees the coder and record. The pin keeps the record alive through
-this check, and the wait remains outside the spinlock.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in snd_midi_event_free+0x53/0x60
-    Read of size 8 at addr ffff888107074518 by task alsa-seq-fixtur/492
-
-    CPU: 3 UID: 0 PID: 492 Comm: alsa-seq-fixtur Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? snd_midi_event_free+0x53/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? snd_midi_event_free+0x53/0x60
-     kasan_report+0xe0/0x110
-     ? snd_midi_event_free+0x53/0x60
-     snd_midi_event_free+0x53/0x60
-     snd_seq_oss_midi_check_exit_port+0x1d8/0x370
-     receive_announce+0x1b8/0x370
-     ? __pfx_receive_announce+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __lock_acquire+0x466/0x2260
-     ? snd_seq_port_use_ptr+0x40/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? snd_seq_port_use_ptr+0x10c/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_receive_announce+0x10/0x10
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     ? snd_seq_port_use_ptr+0x111/0x170
-     snd_seq_deliver_single_event+0x2fc/0x770
-     ? __pfx_snd_seq_deliver_single_event+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_down_read_nested+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? do_raw_read_unlock+0x49/0xe0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_read_unlock+0x23/0x40
-     snd_seq_deliver_event+0x351/0x760
-     ? __pfx_snd_seq_deliver_event+0x10/0x10
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     ? __pfx_snd_seq_system_broadcast+0x10/0x10
-     ? mark_held_locks+0x40/0x70
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     snd_seq_ioctl_delete_port+0x179/0x4b0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_delete_port+0xa6/0xf0
-     ? __pfx_pmbd_case_delete_port+0x10/0x10
-     ? __might_fault+0xdd/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __might_fault+0x14e/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? strim+0x19c/0x200
-     pmbd_case_control_write+0x2c5/0x470
-     ? __pfx_pmbd_case_control_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __debugfs_file_get+0x1bd/0x7f0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? ksys_write+0x111/0x200
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ? __pfx_full_proxy_write+0x10/0x10
-     ? __pfx___mutex_lock+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? __pfx_vfs_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __fget_files+0x1e1/0x370
-     ksys_write+0x111/0x200
-     ? __pfx_ksys_write+0x10/0x10
-     ? rseq_register.isra.0+0x1f3/0x2e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? exit_to_user_mode_loop+0x3a5/0x570
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7f3532e4e9ee
-    Code: 08 0f 85 f5 4b ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 80 00 00 00 00 48 83 ec 08
-    RSP: 002b:00007f3532dafe08 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-    RAX: ffffffffffffffda RBX: 00007f3532db06c0 RCX: 00007f3532e4e9ee
-    RDX: 000000000000000a RSI: 000055efbd747156 RDI: 0000000000000003
-    RBP: 000055efbd747156 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000246 R12: 000000000000000a
-    R13: 0000000000000000 R14: 00007ffe7894e7f0 R15: 00007f35325b0000
-     </TASK>
-
-    Allocated by task 490:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     snd_midi_event_new+0x74/0x210
-     snd_seq_oss_midi_check_new_port+0x329/0x610
-     receive_announce+0x277/0x370
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     snd_seq_deliver_single_event+0x2fc/0x770
-     snd_seq_deliver_event+0x351/0x760
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     snd_seq_ioctl_create_port+0x39a/0x9d0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_create_port+0xcc/0x160
-     pmbd_case_control_write+0x21d/0x470
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ksys_write+0x111/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 493:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     snd_midi_event_free+0x48/0x60
-     snd_seq_oss_midi_check_exit_port+0x1d8/0x370
-     receive_announce+0x1b8/0x370
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     snd_seq_deliver_single_event+0x2fc/0x770
-     snd_seq_deliver_event+0x351/0x760
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     snd_seq_ioctl_delete_port+0x179/0x4b0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_delete_port+0xa6/0xf0
-     pmbd_case_control_write+0x398/0x470
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ksys_write+0x111/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff888107074500
-     which belongs to the cache kmalloc-96 of size 96
-    The buggy address is located 24 bytes inside of
-     freed 96-byte region [ffff888107074500, ffff888107074560)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x107074
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff888100042280 dead000000000122 0000000000000000
-    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff888107074400: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-     ffff888107074480: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-    >ffff888107074500: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-                                ^
-     ffff888107074580: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-     ffff888107074600: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-    ==================================================================
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-7c5128efe2110a87b872-v2-c718183fd693e73d8e95@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202608310329.QgxCCMs1-lkp@intel.com/
+Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport this to 7.3.y. It fixes a use-after-free and
-double free in OSS sequencer MIDI teardown, and the 5-line patch applies
-cleanly here.
+Backport `e273759a0e29` to the checked-out **v7.3.6** tree. Its main
+benefit is the IRQ ordering change. The local driver registers an
+interrupt handler before initializing the channel completions that the
+handler uses. During teardown, it can free those completions while the
+handler is still registered. The patch closes both windows, applies
+cleanly, and cross-builds for arm64. I found no report of a crash on
+hardware, and the recommendation rests on the verified resource
+lifetimes.
 
-I could not delete my scratch directory `/tmp/abl-seqoss` (lore search
-results and the thread mbox). The safety check blocked it because it had
-become the working directory. Remove it whenever you like.
+### Phase 1 · Commit message
 
-## Phase 1: Commit message
-
-**1.1 Subject.** Subsystem is `ALSA: seq: oss:`. The verb is "Prevent",
-which marks a bug fix. It stops the same OSS MIDI alias from being torn
-down twice.
-
-**1.2 Tags.**
-- `Signed-off-by: Cen Zhang` (author) and `Signed-off-by: Takashi Iwai`
-  (ALSA maintainer).
-- `Link:` to patch.msgid.link.
-- `Assisted-by: LLM`.
-- No Reported-by, Tested-by, Fixes: or Cc: stable.
-- The message embeds a full KASAN report.
-
-**1.3 Body.** `snd_seq_oss_midi_check_exit_port()` pins the alias with
-`find_slot()`, then clears the slot in a separate critical section. It
-never checks whether another callback already removed the alias.
-- Two concurrent PORT_EXIT callbacks for the same address can both pin
-  the same `mdev`.
-- Both then clear the slot and wait for users to drain.
-- Both call `snd_midi_event_free()` and `kfree()`.
-- KASAN reports a slab-use-after-free in `snd_midi_event_free`
-  (kmalloc-96), freed by the other task.
-- The author says the race needs overlapping raw kernel-client port
-  controls on the same client.
-
-**1.4 Hidden fix?** No. It is an openly stated UAF and double-free fix.
-
-## Phase 2: Diff
-
-**2.1** One file, `sound/core/seq/oss/seq_oss_midi.c`, +5/-0, in
-`snd_seq_oss_midi_check_exit_port()` only. Surgical.
-
-**2.2** Before: every caller that pinned `mdev` set its slot to NULL,
-dropped its pin, synced, and freed the coder and `mdev`. After: under
-`register_lock` the caller checks `midi_devs[mdev->seq_device] == mdev`.
-A caller that lost the race drops its pin and returns. Only the caller
-that actually removes the alias drains users and frees.
-
-**2.3** Category: race leading to double free and use-after-free. The
-fix elects a single owner under the existing spinlock.
-
-**2.4** Quality is obviously correct. The loser still holds its use-lock
-pin while it checks, so the winner's `snd_use_lock_sync()` cannot free
-`mdev` under it. No new locks, no lock-order change. Regression risk is
-very low.
-
-## Phase 3: Git history
-
-**3.1 Blame (v7.3.6).**
-- The free sequence (`snd_use_lock_free/sync`, `kfree`) dates from
-  `^1da177e4c3f41` (2.6.12).
-- `find_slot` usage is from f9a6bb841f737 (2021).
-- The clear inside `scoped_guard` is from 895a46e034f9a (2025, guard
-  conversion).
-- The race itself predates that conversion: the slot clear and the free
-  were always separate steps.
-
-**3.2** No Fixes: tag to follow.
-
-**3.3 Related commits.**
-- Upstream commit is ab669ac2bc418, merged for v7.4-rc1.
-- Same-period siblings: 5618f6837ef33 ("Ignore sync echoes without a
-  write queue") and 68d4a6ea6cc60 ("Skip events until fully
-  initialized"). They touch other files and fix other bugs. The second
-  is already in 7.3.y as fe221b7537a7b. This patch is standalone.
-
-**3.4 Author.** Cen Zhang, an outside contributor submitting
-fuzzing/LLM-assisted fixes. The ALSA maintainer applied it.
-
-**3.5 Dependencies.** None. `git diff v7.3.6 ab669ac2bc418~1` on this
-file is empty, so the patch applies as-is.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -c ab669ac2bc418` found a single revision. The subject
-  says v1 but the msgid says v2. Takashi replied "Applied to for-next
-  branch now. Thanks." There were no objections or NAKs, and no stable
-  request.
-- **4.2** Sent to perex, tiwai and kees, Cc linux-sound and LKML.
-  Applied by the subsystem maintainer.
-- **4.3** No external bug report. The KASAN trace comes from the
-  author's harness, the `pmbd_case_*` debugfs module that calls
-  `snd_seq_kernel_client_ctl()` directly.
-- **4.4** No series dependencies.
-- **4.5** `lei` search: no stable-list discussion of this patch. It is
-  not in the 7.3.7 release diff.
-
-## Phase 5: Code semantics and reachability
-
-**5.1** Function: `snd_seq_oss_midi_check_exit_port()`.
-
-**5.2 Caller.** Only `receive_announce()` in `seq_oss_init.c`, on
-SNDRV_SEQ_EVENT_PORT_EXIT.
-
-**5.3 Callees.** `find_slot`, `snd_use_lock_*`, `snd_midi_event_free`,
-`kfree`.
-
-**5.4 Reachability.** This is where I went past the commit message.
-- **Userspace ioctls:** all serialized per client. `snd_seq_ioctl` and
-  the compat path both take `client->ioctl_mutex`. A user client cannot
-  overlap its own create and delete.
-- **In-tree kernel clients:**
-  - `seq_midi` probe and remove both hold `register_mutex`.
-  - emux and OPL3 OSS ports are created and deleted under the OSS
-    `register_mutex`.
-  - ump, virmidi and dummy only delete ports via client deletion.
-  - So the author's exact scenario needs an out-of-tree caller.
-- **Direct user writes (my own analysis, verified by reading the code; I
-  did not build a reproducer):**
-  - The OSS announce receiver port (client 15, port 0) is created with
-    `SNDRV_SEQ_PORT_CAP_WRITE`.
-  - `snd_seq_ev_is_reserved()` only rejects event types >= 150.
-    PORT_EXIT is 64, so a user write is accepted.
-  - A direct-queue user write reaches `snd_seq_deliver_event()` with
-    atomic=0, through `deliver_single_event`. That passes
-    `check_port_perm(..., CAP_WRITE)` and calls `receive_announce()`.
-  - `receive_announce()` has no check on the event's source.
-  - So two userspace seq clients can write forged PORT_EXIT events for
-    the same alias at the same time. They hold different
-    `ioctl_mutex`es, so the writes run concurrently, and each runs
-    `check_exit_port` on the same `mdev`. That is the same double-free
-    path.
-  - Preconditions: access to `/dev/snd/seq` and the snd-seq-oss module
-    loaded. The race window is narrow but can be retried.
-
-**5.5** `snd_seq_oss_midi_clear_all()` frees without pinning, but it
-only runs at module exit, after client deletion. Not relevant here.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** The buggy code is present, identical to the upstream parent.
-- **6.2** Clean apply.
-- **6.3** No earlier fix for this race exists in v7.3..v7.3.6. Other seq
-  fixes are there (95ab3754b3f1f, c2c2489fb5dc4, fe221b7537a7b), but
-  none touch this function.
-
-## Phase 7: Subsystem
-
-- **7.1** ALSA sequencer OSS emulation. Peripheral to important: it is
-  deprecated upstream (a5af82f2077dd) but still built as a module by
-  distros.
-- **7.2** Actively receiving hardening fixes right now.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** systems with snd-seq-oss loaded.
-- **8.2 Trigger:** concurrent PORT_EXIT handling for one alias, via
-  concurrent kernel-client port control or forged announce events from
-  local users with seq access.
-- **8.3 Failure mode:** slab double free and use-after-free. Severity
-  HIGH (memory corruption).
-- **8.4 Benefit vs risk:** medium-high benefit against very low risk (5
-  lines, single function, existing lock).
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- KASAN-confirmed double free and UAF.
-- Tiny and obviously correct.
-- Applied by the maintainer.
-- Bug dates back to 2.6.12.
-- Clean apply here.
-- My code reading finds a path from unprivileged userspace (seq-device
-  access) through forged announce events.
-
-**Against:**
-- The author's stated trigger needs a non-in-tree kernel caller.
-- Merged via for-next rather than as an urgent fix.
-- No real-world report.
-
-**Unresolved:** I have not proved the forged-event path with a running
-reproducer.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (KASAN repro, trivially
-verifiable) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS (double free / UAF) |
-| 4. Small and contained | PASS (+5 lines) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 Subject | Subsystem `crypto: amlogic`. The verb is “Use.” The
+stated intent is to move clock management to `devm_clk_get_enabled()`. |
+| 1.2 Tags | `Reported-by: kernel test robot <lkp@intel.com>`, `Signed-
+off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>`, and `Signed-
+off-by: Herbert Xu <herbert@gondor.apana.org.au>`. The fourth trailer is
+the [Closes report](https://lore.kernel.org/oe-kbuild-
+all/202608310329.QgxCCMs1-lkp@intel.com/). There are no `Fixes`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc` trailers.
+|
+| 1.3 Body | The author describes the need to pair clock enable and
+disable calls. The body gives no missing disable, runtime symptom, crash
+trace, or affected version. |
+| 1.4 Hidden fix | The diff also moves channel initialization ahead of
+IRQ registration. The author explicitly identifies the NULL-dereference
+and use-after-free risks in the [v3
+submission](https://lore.kernel.org/linux-
+crypto/20260916154941.7254-1-raizudeen.kerneldev@gmail.com/). |
 
-**Exception category:** none applies.
+### Phase 2 · Diff analysis
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/crypto/amlogic/amlogic-gxl-core.c`,
+with 12 insertions and 19 deletions across `meson_crypto_probe()` and
+`meson_crypto_remove()`. |
+| 2.2 Hunk behavior | **Probe:** Previously the driver obtained the
+clock, requested both IRQs, enabled the clock, then allocated channels.
+The patch enables the clock and initializes both channels before
+requesting either IRQ. **Probe unwind:** IRQ lookup and request failures
+now preserve the error and release the channel engines and DMA buffers.
+Algorithm registration failure still unregisters algorithms first.
+**Remove:** The explicit clock disable moves to managed teardown. |
+| 2.3 Mechanism | On a matching IRQ with nonzero device status, the
+handler writes `chanlist[flow].status` and calls `complete()` on that
+entry. In v7.3.6 the handler can run before allocation. On detach or
+failed probe after allocation, reverse-order managed cleanup can free
+the array before releasing the IRQs. The patch makes the initialized
+array and enabled clock outlive both handlers. [IRQ
+handler](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-gxl-
+core.c:25) · [Managed release order](/home/sasha/linux-
+cve/drivers/base/devres.c:540) |
+| 2.4 Quality | The original clock enable and disable calls were
+balanced. The ordering change has independent value.
+`meson_free_chanlist()` releases engines and DMA buffers, while the
+array containing the completions is device-managed. The handler uses
+neither the engines nor the buffers. Under the new order, `free_irq()`
+waits for executing handlers before managed cleanup frees the array.
+[Channel cleanup](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-
+gxl-core.c:140) · [IRQ synchronization](/home/sasha/linux-
+cve/kernel/irq/manage.c:1949) |
 
-- [Phase 1] Parsed tags: author SoB, maintainer SoB, Link, Assisted-by.
-  No Reported-by or Fixes.
-- [Phase 2] Diff: +5 lines in `snd_seq_oss_midi_check_exit_port()`,
-  adding an ownership check under `register_lock`.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Upstream commit is
-  ab669ac2bc418, merged for v7.4-rc1. `git diff v7.3.6 ab669ac2bc418~1`
-  on the file is empty.
-- [Phase 3] Blame: the free sequence is from 2.6.12; the `scoped_guard`
-  is from 895a46e034f9a.
-- [Phase 3] No follow-up commit references ab669ac2bc41. The sibling
-  fe221b7537a7b is already in 7.3.y.
-- [Phase 4] `b4 dig`: single revision. Takashi applied it to for-next
-  with no objections.
-- [Phase 4] `lei` search: no stable discussion. The fix is not in the
-  7.3.7 diff.
-- [Phase 5] `snd_seq_ioctl` and compat both take `ioctl_mutex`.
-  `snd_seq_kernel_client_ctl` does not.
-- [Phase 5] In-tree port create/delete users (seq_midi, emux_oss,
-  opl3_oss) are serialized by their own mutexes.
-- [Phase 5] OSS announce port has CAP_WRITE. `snd_seq_ev_is_reserved` is
-  `type >= 150`. PORT_EXIT is 64. `receive_announce` has no source
-  check. Direct user writes deliver with atomic=0.
-- [Phase 6] Buggy code is present in this tree; clean apply.
-- UNVERIFIED: no runtime reproduction of the forged-event path. The
-  verdict rests mainly on the KASAN-confirmed race, the fix's minimal
-  risk, and the code-level reachability analysis.
+### Phase 3 · Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `48fe583fe541` introduced the driver, the handler’s
+channel access, and the IRQ-before-allocation order. Ancestry checks
+place its first mainline release in v5.5. It is an ancestor of this
+checkout. |
+| 3.2 Fixes target | The candidate has no `Fixes` trailer. I verified
+the introducing commit directly from blame and its original source. |
+| 3.3 File history | `24775ac2fe68` corrected the channel cleanup index.
+`6d827ade51a2` fixed double cleanup on allocation failure.
+`66a509b34f4f` corrected IRQ return values and logging. All three are in
+the local history and leave the lifetime ordering intact. |
+| 3.4 Author | Mohamad Raizudeen also authored the local IRQ-return and
+cipher DMA-leak fixes. `MAINTAINERS` lists Corentin Labbe for the driver
+and Herbert Xu as a Crypto API maintainer. [Driver
+entry](/home/sasha/linux-cve/MAINTAINERS:2562) · [Crypto API
+entry](/home/sasha/linux-cve/MAINTAINERS:6961) |
+| 3.5 Prerequisites | `7ef9651e9792` supplied the managed clock helper
+and is an ancestor of HEAD. The final patch works standalone with this
+tree’s channel helpers and IRQ handler. [Clock
+helper](/home/sasha/linux-cve/drivers/clk/clk-devres.c:75) |
+
+### Phase 4 · Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched v4 by patch ID. Its
+revision search found v2–v4, and v2 linked to v1. In v2 review, Sashiko
+flagged the IRQ lifetime and Herbert Xu asked the author to examine it.
+V3 moved IRQ registration. V4 corrected a misspelled helper and added
+cleanup on IRQ failure. Xu confirmed upstream application. I found no
+later candidate revision, formal NAK, or stable nomination in those
+threads. [V2 discussion](https://lore.kernel.org/linux-
+crypto/20260901024302.5407-1-raizudeen.kerneldev@gmail.com/) · [V3
+discussion](https://lore.kernel.org/linux-
+crypto/20260916154941.7254-1-raizudeen.kerneldev@gmail.com/) · [V4
+discussion](https://lore.kernel.org/linux-
+crypto/20260916174227.5581-1-raizudeen.kerneldev@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Corentin Labbe, Herbert
+Xu, David Miller, linux-crypto, linux-amlogic, and LKML received the
+patch. Xu signed off. |
+| 4.3 Robot report | The robot found an undeclared
+`devm_crypto_engine_alloc_init()` in an m68k build of v1. V2 dropped
+that change. The report documents a draft build failure and supplies no
+runtime evidence or affected-user count. [Original
+report](https://lore.kernel.org/oe-kbuild-
+all/202608310329.QgxCCMs1-lkp@intel.com/) |
+| 4.4 Series | V1 was patch 2/2. Its companion addressed IRQ return
+values. V4 was submitted individually, and the local return-value fix is
+compatible with it. [Original submission](https://lore.kernel.org/linux-
+crypto/20260821151303.8150-1-raizudeen.kerneldev@gmail.com/) · [Separate
+IRQ patch](https://lore.kernel.org/linux-
+crypto/20260908160120.4805-1-raizudeen.kerneldev@gmail.com/) |
+| 4.5 Stable discussion | The exact-subject archive search found nine
+messages, none addressed to stable. The separate IRQ-return patch
+carried its own stable nomination. Direct archive access failed and
+broader searches timed out, so wider stable-list discussion remains
+unverified. |
+
+### Phase 5 · Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch modifies only `meson_crypto_probe()` and
+`meson_crypto_remove()`. The unchanged `meson_irq_handler()` establishes
+the lifetime requirement. |
+| 5.2 Callers | The platform driver registers probe and remove as
+callbacks. The platform bus invokes them on bind and detach. The IRQ
+core dispatches the handler registered by probe. [Driver
+callbacks](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-gxl-
+core.c:320) · [Platform dispatch](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Channel allocation initializes each completion, starts
+its crypto engine, and allocates DMA descriptors. IRQ registration
+enables handler dispatch. On failure or detach, the driver core releases
+managed resources, and managed IRQ release calls `free_irq()`. [Channel
+allocation](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-gxl-
+core.c:155) · [IRQ registration contract](/home/sasha/linux-
+cve/kernel/irq/manage.c:2111) · [Managed IRQ release](/home/sasha/linux-
+cve/kernel/irq/devres.c:19) |
+| 5.4 Reachability | A matching platform device reaches probe during
+binding. A device interrupt can invoke the handler from IRQ registration
+onward. Driver unbind also reaches removal through an owner-write-only
+sysfs attribute. I did not verify a direct unprivileged trigger. [Bind
+and unbind attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Similar pattern | The Allwinner sun8i-ce crypto driver initializes
+channel completions and allocates its channels before registering its
+IRQ. [Sibling driver](/home/sasha/linux-
+cve/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c:969) |
+
+### Phase 6 · Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Code present | `git describe HEAD` returned `v7.3.6`, matching the
+Makefile. Its probe requests IRQs at line 259 and allocates channels at
+line 271. [Local probe](/home/sasha/linux-
+cve/drivers/crypto/amlogic/amlogic-gxl-core.c:254) |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks with a one-line offset. I applied the patch to an isolated copy
+and cross-built the driver object for arm64 with `W=1`, both before and
+after the change. |
+| 6.3 Equivalent fix | Comparing the candidate’s parent file with HEAD
+showed only the IRQ return-value and logging changes. The patched copy
+preserved the local handler verbatim. |
+
+### Phase 7 · Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral.** The change is confined to the
+Amlogic GXL hardware AES offloader, which implements CBC and ECB.
+[Driver Kconfig](/home/sasha/linux-cve/drivers/crypto/amlogic/Kconfig:1)
+|
+| 7.2 Activity | The last 20 local commits under
+`drivers/crypto/amlogic/` span 2020–2026 and include recent IRQ, DMA,
+and probe fixes. The ordering under review dates to the original driver.
+|
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems binding `CONFIG_CRYPTO_DEV_AMLOGIC_GXL` to
+compatible hardware. The local GXL device tree enables the device and
+describes two IRQs and the `blkmv` clock. [GXL device
+tree](/home/sasha/linux-cve/arch/arm64/boot/dts/amlogic/meson-
+gxl.dtsi:68) |
+| 8.2 Trigger | A matching interrupt with nonzero device status must
+coincide with probe or teardown while the channel state is unavailable.
+The code establishes the timing window. Field frequency is unknown. |
+| 8.3 Severity | **High.** The conditional failures are a kernel NULL
+dereference before initialization and a write or completion through
+freed channel storage during teardown. I found no hardware crash trace
+or demonstrated security impact. |
+| 8.4 Trade-off | **High benefit for affected systems, low backport
+risk.** The patch fixes the handler lifetime without changing the cipher
+request path or any public interface. It does start engines and allocate
+buffers earlier, so an IRQ setup failure now requires explicit cleanup.
+Both IRQ failure branches reach that cleanup. |
+
+### Phase 9 · Stable decision
+
+**9.1 Record:** The local code, IRQ API contract, managed release order,
+and revision history agree on the defect. The patch applies and builds.
+The limitations are timing-dependent exposure, unknown field incidence,
+and no hardware runtime test.
+
+**9.2 Record:** Assessment against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Verified acquisition and
+release order, checked both IRQ error branches, and cross-built with
+`W=1`. Testing was limited to build and structural checks. |
+| Fixes a real bug | **PASS** | The registered handler can outlive or
+precede the channel storage it accesses. |
+| Important issue | **PASS** | Conditional kernel NULL dereference and
+use-after-free. |
+| Small and contained | **PASS** | One driver file, two callbacks, 12
+additions and 19 deletions. |
+| No new features or APIs | **PASS** | Uses an existing clock helper and
+preserves the registered algorithms. |
+| Applies to this tree | **PASS** | Clean application and successful
+arm64 driver-object build on v7.3.6. |
+
+**9.3 Record:** No exception category is needed. The stable
+justification is the IRQ lifetime fix. The robot’s earlier-draft build
+failure does not qualify this as a build fix for v7.3.6.
+
+**9.4 Record:** Backport the complete candidate. Taking only the
+managed-clock substitution would omit the channel ordering that protects
+the handler.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `git describe`, Makefile version fields, and the full
+commit message. A path-limited `origin/master` search identified
+`e273759a0e29` and confirmed the supplied trailers. |
+| 2 | Compared the candidate diff, parent source, and local file. `git
+show --numstat` confirmed the line counts. Read the clock helper,
+channel allocator, cleanup helper, and IRQ handler. |
+| 3 | Ran range-limited blame, inspected the introducing and intervening
+commits, checked ancestry against v5.4, v5.5-rc1 and HEAD, and searched
+path-limited file and author histories. Checked maintainer roles against
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+archived v1–v4 messages, robot report, and companion IRQ thread. Direct
+web fetches failed, including an HTTP 403 on retry. `b4` recovered the
+primary messages. Its configured archive search recovered the exact-
+subject results after an initial configuration error. Broader stable
+searches remained inconclusive. |
+| 5 | Semcode was unavailable. Local source searches and function reads
+traced platform dispatch, IRQ registration and synchronization, reverse
+devres release, sysfs permissions, and the sibling driver’s ordering. |
+| 6 | Compared HEAD with the candidate parent, ran `git apply --check`,
+and built both arm64 driver objects. Initial isolated-build attempts
+lacked build-support files. After restoring them from the checkout, both
+builds passed. `nm` confirmed the patched object references
+`devm_clk_get_enabled`. The working tree’s driver file remained
+unchanged. |
+| 7 | Read driver Kconfig, Makefile, maintainer entries, and the last 20
+path-limited subsystem commits. |
+| 8 | Checked the device-tree IRQs, handler’s nonzero-status branch,
+completion storage, and `free_irq()` synchronization. **Unverified:**
+hardware reproduction, field frequency, affected-user count, and direct
+unprivileged reachability. |
+| 9 | Checked the local stable rules and asserted the patched
+acquisition order, both IRQ-failure branches, shared cleanup, and
+preservation of the local IRQ handler. All structural checks passed. |
 
 **YES**
 
- sound/core/seq/oss/seq_oss_midi.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/crypto/amlogic/amlogic-gxl-core.c | 31 +++++++++--------------
+ 1 file changed, 12 insertions(+), 19 deletions(-)
 
-diff --git a/sound/core/seq/oss/seq_oss_midi.c b/sound/core/seq/oss/seq_oss_midi.c
-index 70f94df651446..b456bd37d87bc 100644
---- a/sound/core/seq/oss/seq_oss_midi.c
-+++ b/sound/core/seq/oss/seq_oss_midi.c
-@@ -211,6 +211,11 @@ snd_seq_oss_midi_check_exit_port(int client, int port)
- 	mdev = find_slot(client, port);
- 	if (mdev) {
- 		scoped_guard(spinlock_irqsave, &register_lock) {
-+			/* Only one callback may release the device. */
-+			if (midi_devs[mdev->seq_device] != mdev) {
-+				snd_use_lock_free(&mdev->use_lock);
-+				return 0;
-+			}
- 			midi_devs[mdev->seq_device] = NULL;
- 		}
- 		snd_use_lock_free(&mdev->use_lock);
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index 09d3ccd92b80d..d5d84524c1104 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -244,34 +244,30 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	if (IS_ERR(mc->base))
+ 		return PTR_ERR(mc->base);
+ 
+-	mc->busclk = devm_clk_get(&pdev->dev, "blkmv");
++	mc->busclk = devm_clk_get_enabled(&pdev->dev, "blkmv");
+ 	if (IS_ERR(mc->busclk)) {
+ 		err = PTR_ERR(mc->busclk);
+-		dev_err(&pdev->dev, "Cannot get core clock err=%d\n", err);
++		dev_err(&pdev->dev, "Cannot get/enable core clock err=%d\n", err);
+ 		return err;
+ 	}
+ 
++	err = meson_allocate_chanlist(mc);
++	if (err)
++		return err;
++
+ 	for (i = 0; i < MAXFLOW; i++) {
+ 		mc->irqs[i] = platform_get_irq(pdev, i);
+-		if (mc->irqs[i] < 0)
+-			return mc->irqs[i];
++		if (mc->irqs[i] < 0) {
++			err = mc->irqs[i];
++			goto error_chanlist;
++		}
+ 
+ 		err = devm_request_irq(&pdev->dev, mc->irqs[i], meson_irq_handler, 0,
+ 				       "gxl-crypto", mc);
+ 		if (err < 0)
+-			return err;
+-	}
+-
+-	err = clk_prepare_enable(mc->busclk);
+-	if (err != 0) {
+-		dev_err(&pdev->dev, "Cannot prepare_enable busclk\n");
+-		return err;
++			goto error_chanlist;
+ 	}
+ 
+-	err = meson_allocate_chanlist(mc);
+-	if (err)
+-		goto error_flow;
+-
+ 	err = meson_register_algs(mc);
+ 	if (err)
+ 		goto error_alg;
+@@ -290,9 +286,8 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	return 0;
+ error_alg:
+ 	meson_unregister_algs(mc);
++error_chanlist:
+ 	meson_free_chanlist(mc, MAXFLOW - 1);
+-error_flow:
+-	clk_disable_unprepare(mc->busclk);
+ 	return err;
+ }
+ 
+@@ -307,8 +302,6 @@ static void meson_crypto_remove(struct platform_device *pdev)
+ 	meson_unregister_algs(mc);
+ 
+ 	meson_free_chanlist(mc, MAXFLOW - 1);
+-
+-	clk_disable_unprepare(mc->busclk);
+ }
+ 
+ static const struct of_device_id meson_crypto_of_match_table[] = {
 -- 
 2.53.0
 
