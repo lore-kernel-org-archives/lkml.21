@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873724;
-	b=rqHp/CijojePKYa7h4EAa+1Vx+bNkOV7ekUdChpFn6nkG7bM/6XW+6gRkxbJAreJWjVK
-	 7S911LvwJ/ZGTfgC/mlvNP59fvT/ysybvylgaUvTP1qtvxsRssSHAdcUgIes4VMlUwm2H
-	 ZJ3gbu08vLQeNsN+9ieY5+8ojer8pzxmdi4oeWoV76VihvhYEgll3jHp4lEkKkyokVk+t
-	 cED+PfM8oVW+9hGsPYGAHnR/YPC9cGjePH7Z5FKLJyrVl/yUFVe/zg6OWa0zaOUFU3Fb5
-	 JAJvpNOMlotnZ0pLCy9LDCq/VU0OEhwUDG+WCShIJIUY70lmIf1BHAD7BqqgSbQqTGA==
+	t=1797873731;
+	b=nz7bmROzUqteo8G2rBCTYW/2S8FkTWruPiQ7gkzVClC23YCVvagAVEm7p8wDGQidzpHx
+	 UraRaRZQc6j/zHufET9FsFah3UpJx7TkPFP0oTj2gegZcXVHfzzvHNgnEVvw2h/nJFskX
+	 Sw2ShhU6Ifz169ORqZ2K3iLY0I2KMl3UAyfYKCvqfkMN9BcaXHdOw+Ss50w94fB1Kw6jf
+	 avpIhUuaLgRqP1SQRwAA/Yn3fhMACdP+GfA5T6xlEAAMN8Q39W/6wAM8i8ZsRpiFdbzM0
+	 YzpHZalyvfzZu4Wb8MCDWLWDDuUsZsQqCz/poAmxty2VPKPqjEtJu7CqkM+DeHjJb2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873731;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TkaEqCEl49eCKN+NtNU6Cf2vs3cKfCfRfGRa9a8WmZs=;
-	b=w8D4E4G4HjWriMbyXVpqYyHv7Nbtt5YpmEFi01K8eLcy1mpQ99bPyO2ybFZ3YYQWIKti
-	 XwrMerQ7HmxHCieDmeLqGkG7c9vtIQpo2NuKUph2udXktYUC3IJCryCg8O0jFoBoXNgZx
-	 /2nu6iD3RhyCJntSMcqn/h9s7aug7+eJ6+hJN9ynTaVKHBshfFNtbFU+pWR0+jDLdTob/
-	 J2HR1FFMF9K2tCfXWHrx1ulPE+kdqRQmbprP6b0nVlEgLwkvnXyCdrMj/HVVZvN2pZ+As
-	 ju7QoS8E5qGX6+r+WfU7Fdby5Xg4TFSFHJ+WQODrshhMRx/Vz7khGaqE/4avVQKe/iA==
+	bh=GpIr426w27/HZ2KtsLx7ilzPFNlaaUEmXvYlCoUC+4Y=;
+	b=3vwqD+ad2EgtwTSKuT8BDWlQ1q4K0c8yZeB8JvZlBvoaNGfdCRSiZvkU7h55SUdPKxSS
+	 c9bf5vP2k70ZHz8L9Sr/o/Ka2lHuQhMOZ1UG/85oovybSfKysrnbiEzFNo0QutVtlqKLy
+	 MP1zXTJ4boAoem/So6y6qqRIM5zKmuxjfBzy8iT+mQGzy2GPgR9s5ryCa7/OJQOPpE2oL
+	 Reks4dJDhnleCZ6p8SATR2Csu+KC4ghcwREJfrYdwSyNVBQzrqw+4cXz3ZjkLK9jFUB8e
+	 C366UGl8WJSE2JgfZXSoBuOc9PSP3NiiWiKTMyRYkSqI0wP7sV3iDFQKAAyJQiIVV4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwHQKoXS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WckUVmuC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB7A606A636;
-	Mon, 21 Dec 2026 17:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 279C660AE6DD;
+	Mon, 21 Dec 2026 17:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwHQKoXS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA6EE1F000D9;
-	Mon, 21 Dec 2026 17:22:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WckUVmuC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE161F000E7;
+	Mon, 21 Dec 2026 17:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873724;
-	bh=TkaEqCEl49eCKN+NtNU6Cf2vs3cKfCfRfGRa9a8WmZs=;
+	s=k20260515; t=1797873731;
+	bh=GpIr426w27/HZ2KtsLx7ilzPFNlaaUEmXvYlCoUC+4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dwHQKoXS4qUqtHbCdHpbUAX2sa05gsjK0vQCsLdKFpZWtISFLuUqNNJ5woXDKBQYA
-	 DDia0R2Zv9WRp0gq7Jg9OUYfKLD1VRgZsgfKtCdJJxC/Moi1MY0iej0hgwAtOM4ijV
-	 2cPfO7PiD9NP8IuCy+By12Ry5JII/jJZ+92ame7aq5Q/qtBex0Kt1oXsftDiBpKlyP
-	 GreEr+gyWuO0Os9T71b/X5nf3ICGzC3ikAVnL9af8gw8Bw1owz9xE4IioNCDchUv6A
-	 eHXIfflUwC2Lkqz79Q6hNV+j9LaVUWMPN6W0DOrN5Ec4PVNm9PIB0raHDsWpi0Mht6
-	 2sHnxj1bJuVtQ==
+	b=WckUVmuCaSHXUcf+6kdbunAKGWW7JzgY5O9B5HUpC/b8d2lFcZLs6I/zW1saYQaSF
+	 TIU9RYO6P4UikIJaqH62cfFRsB+hpHKWiZOrFR/ZwJXst0Qjo3vPxqVCKa60WO+fWx
+	 CeEaQG5EIOImaQ98LIVgXHYkNyCt05bRCF6BSe8K3q4LRJ9SK6XDlQzAAxHQKy3XzK
+	 5aD1ZkIwMJKW/XMMnfh/d0WjoeZsEXwDZKuACnLJB/W8SHgPCsqa9b/AY3ztVUX/M8
+	 me9/gru0TraqZZPQPrKaxd359aTT8srMxE2Hf/3mbTjY2sYmn3sx9cDZvvwvqogp5E
+	 5YRfWDficAs9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Felipe Pesce <coding@fpesce.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Sunil Khatri <sunil.khatri@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	Felix.Kuehling@amd.com,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: hda/cirrus: Control SPDIF out pin on MacBookPro 11,1
-Date: Mon, 21 Dec 2026 11:53:22 -0500
-Message-ID: <20261221171316.1184659-287-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: make amdgpu_vm_bo_lookup_mapping() take a raw address
+Date: Mon, 21 Dec 2026 11:53:26 -0500
+Message-ID: <20261221171316.1184659-291-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,339 +75,459 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Felipe Pesce <coding@fpesce.com>
+From: Sunil Khatri <sunil.khatri@amd.com>
 
-[ Upstream commit 94d2c57e3997b94fd3fc9a755fdc6b914c1f2cae ]
+[ Upstream commit 770fe0ab82f67d1ce9ae050f94082b3f43c6bdd8 ]
 
-The MacBookPro 11,1 (CS4208, codec SSID 0x106b5d00) has the same
-combo headphone / mini-TOSLINK jack as the MacBookPro 11,2, but is
-missing from cs4208_mac_fixup_tbl, so it only gets the default GPIO0
-fixup. As a result the "IEC958 Playback Switch" does not touch the
-SPDIF pin (0x21), whose pin control stays at PIN_OUT, and the red
-optical light in the jack turns on whenever the codec is powered up,
-even with no optical cable plugged in.
+amdgpu_vm_bo_lookup_mapping() expected callers to pre-shift the
+address to a page frame number before calling in, unlike its sibling
+functions amdgpu_vm_bo_map() and amdgpu_vm_bo_replace_map(), which
+accept a raw address and shift internally. This inconsistency meant
+every caller had to duplicate the same shift to make it pfn and many
+place the shift is not AMDGPU_GPU_PAGE_SHIFT but normal PAGE_SHIFT too.
 
-Apply the CS4208_MBP11 fixup to this model as well. Tested with
-model=mbp11 on a MacBookPro11,1: turning off the IEC958 switch now
-clears the pin control and the light stays off across runtime
-suspend/resume, while analog headphone, speaker and mic are
-unaffected.
+Move the shift inside amdgpu_vm_bo_lookup_mapping() and update all
+callers to stop pre-shifting, so the function's calling convention
+matches its siblings.
 
-Signed-off-by: Felipe Pesce <coding@fpesce.com>
-Link: https://patch.msgid.link/20261126-macbookpro11-1-spdif-v1-1-8316370457f8@fpesce.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Sunil Khatri <sunil.khatri@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a one-line hardware quirk for the MacBookPro 11,1 CS4208 codec.
-The 7.3.6 tree already has the SPDIF pin-control fixup and simply never
-matches this machine, so the optical jack stays forced on.
+The local tree is v7.3.6. This commit should be backported here: two
+user-queue lookups shift a GPU virtual address by `PAGE_SHIFT` instead
+of the 4K GPU page size, so user queues fail on 16K/64K page kernels,
+and the patch applies cleanly.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [ALSA hda/cirrus] [Control] [Add the existing
-CS4208 MacBookPro 11 SPDIF fixup for MacBookPro 11,1, codec SSID
-0x106b5d00.]
+**Step 1.1.** Record: [drm/amdgpu] [make]
+`amdgpu_vm_bo_lookup_mapping()` take a raw byte address, matching
+`amdgpu_vm_bo_map()` and `amdgpu_vm_bo_replace_map()`.
 
-**Step 1.2:** Record:
-- Author: Felipe Pesce <coding@fpesce.com>
-- Signed-off-by: Felipe Pesce; Takashi Iwai <tiwai@suse.de> (HDA
-  maintainer, applied the patch)
-- Link: https://patch.msgid.link/20261126-macbookpro11-1-spdif-v1-1-
-  8316370457f8@fpesce.com
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-  stable tag. Absence of those tags is expected for this review.
-- The lore copy of the submission (below the `---` cut) says the SSID
-  was read from `/sys/class/sound/hwC1D0/subsystem_id` on a
-  MacBookPro11,1 running Debian 6.12. That note is not in the committed
-  message.
+**Step 1.2.** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`, `Cc:
+stable`, or `Link:`. `Signed-off-by: Sunil Khatri
+<sunil.khatri@amd.com>`. `Reviewed-by:` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. Upstream commit
+`770fe0ab82f67d1ce9ae050f94082b3f43c6bdd8` (linux-next and mainline).
+Sasha Levin's sign-off is absent from that commit.
 
-**Step 1.3:** Record: MacBookPro 11,1 has the same combo headphone /
-mini-TOSLINK jack as MacBookPro 11,2 but is missing from
-`cs4208_mac_fixup_tbl`, so it only gets the default GPIO0 fixup. Pin
-0x21 stays at `PIN_OUT`. The IEC958 Playback Switch does not touch that
-pin, and the red optical light turns on whenever the codec is powered,
-with no optical cable plugged in. The author tested `model=mbp11` on a
-MacBookPro11,1: the switch clears the pin, the light stays off across
-runtime suspend/resume, and analog headphone, speaker, and mic still
-work. No kernel version range is claimed in the committed text.
+**Step 1.3.** Record: Callers had to convert a byte address to a GPU
+page number before lookup, while the map helpers do that internally.
+Some callers shift by `PAGE_SHIFT` rather than `AMDGPU_GPU_PAGE_SHIFT`
+(12). The message does not include a crash, version range, or
+reproducer. Root cause as stated: inconsistent calling convention,
+including the wrong shift at some sites.
 
-**Step 1.4:** Record: This is a direct bug fix, not a hidden cleanup. It
-assigns an existing fixup to a model the table skipped.
+**Step 1.4.** Record: Hidden bug fix, yes. The wording is an API
+cleanup, but `PAGE_SHIFT` versus a fixed 4K GPU page is a real wrong-
+index bug wherever `PAGE_SIZE != 4096`.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `sound/hda/codecs/cirrus/cs420x.c`, +1/−0. One new
-`SND_PCI_QUIRK` line in `cs4208_mac_fixup_tbl`. No function body
-changes. Single-file, surgical.
+**Step 2.1.** Record: 8 files, +15/−21. Functions:
+`amdgpu_cs_find_mapping`, `amdgpu_devcoredump_print_ibs`,
+`amdgpu_userq_input_va_validate`, `amdgpu_userq_fence_read_wptr`,
+`amdgpu_vm_bo_lookup_mapping`, `mes_userq_create_wptr_mapping`,
+`vcn_v1_0_validate_bo`, `kfd_queue_buffer_get`.
+`amdgpu_userq_buffer_va_mapped` is unchanged at the call. Scope: one
+internal helper and every caller in this tree.
 
-**Step 2.2:** Record: Before, Apple CS4208 codecs whose codec SSID is
-0x106b5d00 miss every entry in `cs4208_mac_fixup_tbl`.
-`cs4208_fixup_mac()` then falls through to `CS4208_GPIO0`. After, that
-SSID selects `CS4208_MBP11`, which runs `cs4208_fixup_spdif_switch()`
-and then chains to the same `CS4208_GPIO0` fixup. The new path is codec
-probe / control build on that one machine.
+**Step 2.2.** Record:
+- `amdgpu_vm.c`: lookup divides `addr` by `AMDGPU_GPU_PAGE_SIZE` (4096)
+  before the interval-tree search.
+- `amdgpu_cs.c`, coredump, VCN: drop a pre-divide by
+  `AMDGPU_GPU_PAGE_SIZE`. Same key as before.
+- `amdgpu_userq.c`: pass the masked byte address into lookup. `*va_out`
+  changes from the GPU page number to that byte address. The only
+  reader, `amdgpu_userq_buffer_va_mapped`, passes that value straight
+  back into lookup, which now shifts, so the round trip stays the same.
+- `kfd_queue.c`: lookup gets the byte address; the size check still uses
+  `AMDGPU_GPU_PAGE_SHIFT`. Same comparison as before.
+- `amdgpu_userq_fence.c` and `mes_userqueue.c`: stop shifting by
+  `PAGE_SHIFT` and pass the byte address. This is the behavior change.
 
-**Step 2.3:** Record: [Hardware quirk] `CS4208_MBP11` replaces the
-IEC958 Playback Switch put callback with `cs4208_spdif_sw_put()`, which
-sets digital-out pin 0 (`spec->gen.autocfg.dig_out_pins[0]`, pin 0x21 on
-this codec) to `PIN_OUT` or 0. Without the hook the pin control stays
-`PIN_OUT`, so the optical transmitter stays enabled. The same hook has
-been used for MacBookPro 11,2 since 2013 (`0c52db8cca7b0`, "ALSA: hda -
-Control SPDIF out pin on MacBookPro 11,2").
+**Step 2.3.** Record: Logic bug. `mapping->start` is stored in 4K GPU
+pages (`amdgpu_vm_bo_map()` does `saddr /= AMDGPU_GPU_PAGE_SIZE`).
+`AMDGPU_GPU_PAGE_SHIFT` is 12 in `amdgpu_gart.h`. `addr >> PAGE_SHIFT`
+equals that only when `PAGE_SHIFT == 12`. On `ARM64_64K_PAGES` /
+`PPC_64K_PAGES` (`PAGE_SHIFT` 16) and 16K pages (`PAGE_SHIFT` 14), a
+real GPU VA produces a different key. The interval tree then misses the
+mapping or returns a different one.
 
-**Step 2.4:** Record: The change is obviously correct.
-`SND_PCI_QUIRK(0x106b, 0x5d00, ...)` matches subvendor/subdevice with
-mask `0xffff` (`include/sound/core.h`). It is consulted only from
-`cs4208_fixup_mac()` after the Apple vendor match. Other machines keep
-their current entries. `CS4208_MBP11` chains to `CS4208_GPIO0`, which is
-the fallback this model already uses, so GPIO EAPD setup does not
-change. `cs4208_fixup_spdif_switch()` returns without touching the mixer
-if there is no digital-out pin or no IEC958 control. Regression risk is
-low and confined to this SSID.
+**Step 2.4.** Record: The 4K-page paths are the same division moved
+inside the helper. The two `PAGE_SHIFT` sites become correct. `*va_out`
+stays consistent with its only consumer. Regression risk is low: every
+caller in this tree is updated, and `git apply --check` of
+`770fe0ab82f6` succeeds. No new API, ioctl, or module parameter.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: The SPDIF switch hook and the MacBookPro 11,2
-entry were introduced by `0c52db8cca7b0` (Takashi Iwai, 2013-11-11) in
-`sound/pci/hda/patch_cirrus.c`. That behavior is in this tree. The
-missing 11,1 row is the original gap, not a recent regression.
+**Step 3.1.** Record: `amdgpu_vm_bo_lookup_mapping()` dates to
+`aebc5e6f50f77` (Christian König, 2017) and still searches the tree with
+the caller-supplied value. The bad fence shift is blamed to
+`3aab50410653fe` (Sunil Khatri, 2026-05-08); the wptr address itself
+comes from `a292fdecd72834` (2024-10-30). The MES wptr shift is blamed
+to `1fc6c8ab45dbee` (2026-05-04), continuing `5fb2f7fc21a366` (Shashank
+Sharma, 2024-04-22). Both bad sites are in this tree.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The mechanism being
-reused is the 2013 MacBookPro 11,2 fix, which cites bugzilla 64401 for
-that model.
+**Step 3.2.** Record: No `Fixes:` tag. Not applicable.
 
-**Step 3.3:** Record: Recent commits on this file are other machine
-quirks (MacBookAir 7,2, iMac 16,1, MacPro 6,1), a GPIO helper cleanup,
-and the cs420x/cs421x split. None of them add 0x5d00. This patch is
-standalone, not "patch X/Y". `git log v7.3.6..HEAD --
-sound/hda/codecs/cirrus/cs420x.c` shows this change as the only delta to
-the file since Linux 7.3.6.
+**Step 3.3.** Record: Submitted as `[PATCH v1 1/4]`. 2/4 only adjusts a
+kernel-doc sentence. 3/4 is already here as `d6e16df7df4d2`
+(`PAGE_SHIFT` to `AMDGPU_GPU_PAGE_SHIFT` in
+`amdgpu_vm_bo_clear_mappings()`, cherry-picked with `Cc: stable`). 4/4
+is already here as `90ce19bd11b28` (debugfs idle-BO list). This commit
+does not depend on those. It is not in this tree (`git log --grep` on
+the subject is empty).
 
-**Step 3.4:** Record: Felipe Pesce has this one ALSA change. Takashi
-Iwai, the HDA maintainer, committed the upstream patch the day after it
-was posted.
+**Step 3.4.** Record: Sunil Khatri is an active amdgpu/userq author.
+Alex Deucher, the amdgpu maintainer, reviewed and committed it.
+Christian König (VM maintainer) replied on the series: the `va_out` unit
+change needed an explanation, and otherwise it looked good. No NAK.
 
-**Step 3.5:** Record: No prerequisite commit.
-`v7.3.6:sound/hda/codecs/cirrus/cs420x.c` already contains
-`CS4208_MBP11`, `cs4208_fixup_spdif_switch()`, `cs4208_spdif_sw_put()`,
-and `cs4208_mac_fixup_tbl`. The new line inserts directly above the
-existing 0x5e00 MacBookPro 11,2 entry. It applies standalone.
+**Step 3.5.** Record: No prerequisite commit. linux-next still has `addr
+/= AMDGPU_GPU_PAGE_SIZE` inside the helper. `amdgpu_trap.c` is not in
+v7.3.6, so the later out-of-tree L2-trap lookup patch does not apply
+here.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig -c 94d2c57e3997` matched a single
-revision: https://patch.msgid.link/20261126-macbookpro11-1-spdif-v1-1-
-8316370457f8@fpesce.com (2026-11-26, v1 only). Takashi Iwai replied on
-2026-11-27: "Applied now. Thanks." (https://lore.kernel.org/linux-
-sound/87cxrqmb5z.wl-tiwai@suse.de/). No NAK, no requested changes, no
-stable nomination in the thread.
+**Step 4.1.** Record: https://lore.kernel.org/amd-
+gfx/20260827154849.1021013-1-sunil.khatri@amd.com/ (v1 1/4, 2026-08-27).
+Several same-day standalone v1 posts, then this 4-patch series.
+Christian König, 2026-08-28: https://lore.kernel.org/amd-
+gfx/40134b08-2e8d-4020-9984-b6a9950135fc@amd.com/ — "What is va_out used
+for? Cause that is now an address instead of a pfn. Apart from that it
+looks good to me." No stable nomination, no NAK. The merged text matches
+that v1 diff.
 
-**Step 4.2:** Record: Recipients were Takashi Iwai, Jaroslav Kysela,
-linux-sound, and linux-kernel. The HDA maintainer applied it.
+**Step 4.2.** Record: To Alex Deucher; Cc amd-gfx. Christian König
+replied on the thread.
 
-**Step 4.3:** Record: There is no separate bugzilla or syzbot report for
-11,1. The report is the patch itself, with a hardware test on a
-MacBookPro11,1. Severity is a stuck SPDIF pin and a red optical LED that
-turns on with the codec, including across runtime suspend/resume until
-the switch is hooked.
+**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by`. The wrong
+shift is visible in the code, not from a filed report.
 
-**Step 4.4:** Record: One patch, not a series. No dependent patches.
+**Step 4.4.** Record: Series context above. 3/4 and 4/4 are already in
+v7.3.6. 1/4 stands alone. A November 2026 trap-handler patch discusses
+lookup units, but `amdgpu_trap.c` is absent here and absent from current
+linux-next.
 
-**Step 4.5:** Record: A stable-lore search for this 11,1 patch returned
-no thread. The same class of fix was backported before: "ALSA: hda -
-Apply SPDIF pin ctl to MacBookPro 12,1" was added to the 3.14, 4.1, and
-4.2 stable trees in 2015. That is the same `CS4208_MBP11` table entry
-for another model that had been left out.
+**Step 4.5.** Record: No stable-list thread for this commit. The sibling
+`PAGE_SHIFT` fix was given `Cc: stable` when it was cherry-picked into
+this tree. That is a separate commit.
 
-## Phase 5: Code semantic analysis
+## Phase 5: Call chain
 
-**Step 5.1:** Record: No function is modified. The data change is
-`cs4208_mac_fixup_tbl`. The behavior it selects is `cs4208_fixup_mac()`
-→ `cs4208_fixup_spdif_switch()` → `cs4208_spdif_sw_put()`, chained to
-`cs4208_fixup_gpio0()`.
+**Step 5.1.** Record: Functions listed in step 2.1.
 
-**Step 5.2:** Record: `cs4208_probe()` calls `snd_hda_pick_fixup()` with
-`cs4208_fixup_tbl`. Apple vendor 0x106b selects `CS4208_MAC_AUTO`, whose
-function is `cs4208_fixup_mac()`, which matches `cs4208_mac_fixup_tbl`.
-`cs4208_probe()` is called from `cs_codec_probe()` when the vendor nid
-is `CS4208_VENDOR_NID` (codec id 0x10134208). The driver is bound with
-`module_hda_codec_driver()`. This runs at HDA codec probe, which is the
-normal path when this laptop's audio device is present.
+**Step 5.2.** Record:
+- `amdgpu_userq_fence_read_wptr` is called from
+  `amdgpu_userq_signal_ioctl` (userspace user-queue signal ioctl).
+- `mes_userq_create_wptr_mapping` runs from MES user-queue creation
+  (`mes_userqueue.c` around the `wptr_gpu_addr` setup).
+- `kfd_queue_buffer_get` is used for KFD ring, rptr, wptr, EOP, and
+  context-save buffers. Its shift was already `AMDGPU_GPU_PAGE_SHIFT`,
+  so behavior there does not change.
+- `amdgpu_cs_find_mapping` and `vcn_v1_0_validate_bo` are command-
+  submission paths. They already divided by `AMDGPU_GPU_PAGE_SIZE`.
 
-**Step 5.3:** Record: The selected put callback calls
-`snd_hda_set_pin_ctl_cache()` on the first digital-out pin, then the
-original IEC958 put. The build-time hook uses
-`snd_hda_find_mixer_ctl(codec, "IEC958 Playback Switch")` and bails out
-if the control or the pin is missing.
+**Step 5.3.** Record: Lookup calls `amdgpu_vm_it_iter_first(&vm->va,
+addr, addr)`. Map insertion stores `mapping->start` after dividing by
+`AMDGPU_GPU_PAGE_SIZE`. The fence path then does `offset = addr -
+(mapping->start << AMDGPU_GPU_PAGE_SHIFT)` and indexes the kmap with no
+size check.
 
-**Step 5.4:** Record: Reachable when a CS4208 with codec SSID
-0x106b:0x5d00 is probed, and again when userspace toggles IEC958
-Playback Switch. Not a universal syscall path. It is the normal audio
-path on that laptop.
+**Step 5.4.** Record: Reachable from the user-queue signal ioctl and
+from user-queue creation, for a process that can open the render node.
+On 4K pages the key does not change. On 16K/64K pages every non-trivial
+GPU VA gets the wrong key, so the lookup misses (`-EINVAL`) or hits
+another mapping.
 
-**Step 5.5:** Record: The same `CS4208_MBP11` value is already used for
-MacBookPro 11,2 (0x5e00), MacBookPro 12,1 (0x7b00), and iMac 16,1
-(0x7f00). This adds the missing sibling. No second copy of this SSID
-exists elsewhere under `sound/`.
+**Step 5.5.** Record: The same class of bug in
+`amdgpu_vm_bo_clear_mappings()` is already fixed in this tree by
+`d6e16df7df4d2`. These two lookup sites are the remaining `PAGE_SHIFT`
+conversions into `amdgpu_vm_bo_lookup_mapping()`.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: This checkout is Linux 7.3.6 (`Makefile`
-VERSION/PATCHLEVEL/SUBLEVEL; `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`). In
-`v7.3.6:sound/hda/codecs/cirrus/cs420x.c`, `cs4208_mac_fixup_tbl` has
-MacBookPro 11,2 and does not have 0x5d00. `git grep 0x5d00 v7.3.6 --
-sound/hda/codecs/cirrus/cs420x.c` finds nothing. The bug is present. The
-fixup it depends on has been in-tree since 2013. Upstream `94d2c57e3997`
-is not an ancestor of `v7.3.6` or of `HEAD`.
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The helper and both `PAGE_SHIFT` callers
+are present. The bug was introduced with user-queue wptr lookup (2024,
+refreshed May 2026), which is in this tree.
 
-**Step 6.2:** Record: Clean apply. The 7.3.6 table has the same
-surrounding entries (0x5e00 immediately below the insertion point). One
-line, no context drift in the functions the entry calls.
+**Step 6.2.** Record: `git apply --check` of the upstream patch
+succeeds. Clean apply.
 
-**Step 6.3:** Record: No other fix for SSID 0x106b5d00 is in v7.3.6. The
-file's only change after the 7.3.6 tag is this quirk line.
+**Step 6.3.** Record: No earlier version of this calling-convention
+change. The separate clear-mappings `PAGE_SHIFT` fix is present and does
+not touch these callers.
 
-## Phase 7: Subsystem context
+## Phase 7: Subsystem
 
-**Step 7.1:** Record: [ALSA HDA, Cirrus CS420x codec driver] [PERIPHERAL
-to IMPORTANT]. It is a specific codec driver, but it is the built-in
-audio device on these Macs, and stable has historically taken this exact
-quirk class.
+**Step 7.1.** Record: `drivers/gpu/drm/amd/amdgpu` and `amdkfd`.
+Criticality: IMPORTANT (AMD GPU driver; user queues are the GFX11+
+submit path). Not core mm/vfs, and not a one-off staging driver.
 
-**Step 7.2:** Record: The Cirrus HDA directory is still receiving
-machine-specific fixes (jack detect, Mac quirks). The CS4208 Mac table
-is mature; the 11,1 gap has sat next to the 11,2 entry since the fixup
-was added.
+**Step 7.2.** Record: The userq and VM files are under active fixes
+through 2026 (hang detection, wptr offset, eviction fences, the
+`PAGE_SHIFT` fix already backported).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Platform-specific. Users of MacBookPro 11,1 with
-the CS4208 codec SSID 0x106b5d00. Every other machine's quirk id is
-unchanged.
+**Step 8.1.** Record: Driver-specific and config-specific. amdgpu has no
+`PAGE_SIZE` restriction (`depends on DRM && PCI`). `ARM64_64K_PAGES` and
+`PPC_64K_PAGES` exist in this tree. x86 4K users see no behavior change.
 
-**Step 8.2:** Record: Triggers whenever that codec is powered up
-(optical transmitter left enabled) and whenever the user toggles IEC958
-Playback Switch (control has no effect on pin 0x21). Ordinary laptop
-use, not a race and not limited to an error path. An unprivileged user
-with access to the sound device can toggle the control; they cannot
-currently turn the pin off.
+**Step 8.2.** Record: Trigger is user-queue create or the user-queue
+signal ioctl while `PAGE_SHIFT != 12`. Deterministic for any real GPU
+VA, because `addr >> 16` (or `>> 14`) is not `addr >> 12` once the
+address is at least one GPU page. A local user who can use the DRM node
+can hit it. On 4K kernels it cannot trigger.
 
-**Step 8.3:** Record: Failure mode is wrong audio-jack behavior: SPDIF
-pin stuck at `PIN_OUT`, red optical light on with no cable, IEC958
-switch ineffective, including across runtime suspend/resume. Not a
-panic, data corruption, or privilege escalation. Severity is MEDIUM as a
-functional hardware bug. Local `Documentation/process/stable-kernel-
-rules.rst` lists a hardware quirk alongside oops, hang, corruption, and
-security issues as a stable-worthy bug.
+**Step 8.3.** Record: Missed lookup returns `-EINVAL`, so user queues do
+not signal or do not get a wptr mapping. If another mapping covers the
+wrong page number, `amdgpu_userq_fence_read_wptr` kmaps that BO and
+indexes it with an offset computed from the real byte VA. There is no
+bounds check on that index. Severity HIGH on 16K/64K kernels (broken
+user queues, and a possible out-of-bounds kernel read on the signal
+ioctl). Severity none on 4K.
 
-**Step 8.4:** Record: Benefit is real for owners of this machine and
-matches prior stable backports of the same fixup. Risk is very low: one
-table line, existing callback, same GPIO chain the machine already uses,
-maintainer-applied, tested on the hardware. Benefit outweighs risk.
+**Step 8.4.** Record: Benefit is high for non-4K amdgpu kernels and zero
+for the common 4K case, which stays equivalent. Risk is low: 15 lines,
+maintainer review, clean apply, every local caller updated.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: real, hardware-tested jack bug; one line; reuses a
-fixup that has been in stable trees for the sibling models; HDA
-maintainer applied v1 with no comments; 7.3.6 has the infrastructure and
-lacks the SSID; historical stable backports of "apply SPDIF pin ctl" to
-another Mac. Against: narrow user population, no crash or security
-impact, no separate multi-user bug tracker entry. Unresolved: no second
-independent source in-tree for the 0x106b5d00 ↔ MacBookPro11,1 mapping
-beyond the author's sysfs/DMI reading and on-device test. That report is
-specific and was enough for the maintainer to apply it.
+**Step 9.1.** For: wrong page index on a userspace ioctl and on queue
+create; sibling `PAGE_SHIFT` fix already accepted into this tree; Alex
+Deucher reviewed it; Christian König had no objection beyond the
+`va_out` question, which the only consumer answers; patch applies with
+`git apply --check`. Against: no user report; 4K users are unaffected;
+most of the diff is a calling-convention move. Unresolved: no filed
+reproducer for the 64K failure. The wrong key follows from the code that
+is in this tree.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. One existing quirk id; author
-   tested on the laptop; Takashi Iwai applied it.
-2. Fixes a real bug that affects users? PASS. SPDIF pin and optical LED
-   are wrong on this model.
-3. Important issue? PASS as a hardware quirk (the stable rules name that
-   category explicitly). Severity of the symptom itself is MEDIUM, not a
-   crash.
-4. Small and contained? PASS. +1 line in one table.
-5. No new features or APIs? PASS. No new control, model name, or ioctl.
-   It selects an existing fixup.
-6. Can apply to this tree? PASS. v7.3.6 has `cs4208_mac_fixup_tbl` and
-   `CS4208_MBP11` and does not have 0x5d00.
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Mechanical, maintainer-reviewed,
+   applies cleanly. No separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. User-queue lookup uses CPU
+   page size where the VM tree is indexed by 4K GPU pages.
+3. Important? PASS. Deterministic ioctl failure on supported 16K/64K
+   configs, with a possible out-of-bounds read if the wrong mapping is
+   found.
+4. Small and contained? PASS. +15/−21, under the 100-line limit.
+5. No new features or APIs? PASS. Internal helper only.
+6. Applies to this tree? PASS. `git apply --check` succeeded.
 
-**Step 9.3:** Record: Audio codec hardware quirk. Same category as the
-existing `SND_PCI_QUIRK` rows in this table.
+**Step 9.3.** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a bug fix.
 
-**Step 9.4:** The MacBookPro 11,1 gap is still in this 7.3.6 tree, the
-fix is the same one-line table entry stable has taken for the other
-CS4208 Macs, and it does not depend on anything this tree lacks.
+**Step 9.4.** Backport it to v7.3.6. The 4K paths keep the same GPU page
+index. The 16K/64K user-queue paths stop searching the VM with the wrong
+index.
 
 Verification:
-- [Phase 1] Parsed the commit body: missing `cs4208_mac_fixup_tbl`
-  entry, pin 0x21 stuck at `PIN_OUT`, red optical light, IEC958 switch
-  ineffective; tested with `model=mbp11`.
-- [Phase 1] Tags: SOB Felipe Pesce and Takashi Iwai; Link to msgid
-  `20261126-macbookpro11-1-spdif-v1-1-8316370457f8@fpesce.com`. No
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is one added `SND_PCI_QUIRK(0x106b, 0x5d00, "MacBookPro
-  11,1", CS4208_MBP11)` in `cs4208_mac_fixup_tbl`.
-- [Phase 2] Read `cs4208_fixup_mac()`, `cs4208_fixups[CS4208_MBP11]`,
-  `cs4208_fixup_spdif_switch()`, and `cs4208_spdif_sw_put()` in
-  `sound/hda/codecs/cirrus/cs420x.c`. MBP11 chains to GPIO0 and hooks
-  the IEC958 put to `snd_hda_set_pin_ctl_cache()`.
-- [Phase 2] `SND_PCI_QUIRK` in `include/sound/core.h` matches
-  subvendor/subdevice with mask `0xffff`.
-- [Phase 3] `0c52db8cca7b0` (2013-11-11) introduced the SPDIF pin
-  control for MacBookPro 11,2 and cites bugzilla 64401.
-- [Phase 3] `git log v7.3.6..HEAD -- sound/hda/codecs/cirrus/cs420x.c`
-  lists only this quirk change.
-- [Phase 3] `git log --author='Felipe Pesce' -- sound/hda` shows only
-  this commit.
-- [Phase 4] `b4 dig -c 94d2c57e3997` found v1 only at the msgid above.
-  `b4 dig -a` shows no v2. `b4 dig -w` lists Iwai, Kysela, linux-sound,
-  linux-kernel.
-- [Phase 4] Fetched Takashi's reply: "Applied now. Thanks." No NAK.
-- [Phase 4] Lore patch trailer: SSID read on a MacBookPro11,1 on Debian
-  6.12.
-- [Phase 4] Stable lore search found the 2015 stable picks of the
-  MacBookPro 12,1 SPDIF pin-control quirk, not a thread for this 11,1
-  patch.
-- [Phase 5] `cs_codec_probe()` calls `cs4208_probe()` for CS4208; probe
-  picks `cs4208_fixup_tbl`; Apple ids go through `cs4208_fixup_mac()`
-  into `cs4208_mac_fixup_tbl`.
-- [Phase 5] `git grep` under `sound/` found 0x5d00 for this codec only
-  on the new quirk line.
-- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
-  `v7.3.6-9106-gd1461b6bd0c5b`. `git show
-  v7.3.6:sound/hda/codecs/cirrus/cs420x.c` has `CS4208_MBP11` and the
-  0x5e00 row and no 0x5d00 row. `git merge-base --is-ancestor
-  94d2c57e3997 v7.3.6` is false.
-- [Phase 7] `git log --oneline -15 -- sound/hda/codecs/cirrus/` shows
-  ongoing machine-quirk work in this driver.
-- [Phase 8] Failure mode taken from the commit message and from
-  `cs4208_spdif_sw_put()`: pin control stuck at `PIN_OUT`. Not a crash
-  path.
-- UNVERIFIED: Did not open bugzilla 64401; only the 2013 commit
-  message's citation was checked. Did not independently confirm Apple's
-  SSID assignment outside the author's on-device report.
+- [Phase 1] Upstream patch header matches the message under review,
+  including Alex Deucher's Reviewed-by. No `Fixes:` or `Reported-by`.
+- [Phase 2] Diffstat +15/−21 across the eight files. Local
+  `AMDGPU_GPU_PAGE_SHIFT` is 12. `amdgpu_vm_bo_map()` stores `saddr /=
+  AMDGPU_GPU_PAGE_SIZE`. Fence and MES callers use `>> PAGE_SHIFT`.
+  Other callers already use `AMDGPU_GPU_PAGE_SIZE` or
+  `AMDGPU_GPU_PAGE_SHIFT`.
+- [Phase 2] `*va_out` is consumed only by
+  `amdgpu_userq_buffer_va_mapped()`, which passes it back to lookup.
+- [Phase 2] Fence path computes `offset = addr - (mapping->start <<
+  AMDGPU_GPU_PAGE_SHIFT)` and indexes the kmap with no size check.
+- [Phase 3] `git describe HEAD` = `v7.3.6`. Blame: lookup from 2017; bad
+  shifts from the 2024–2026 userq commits named above. Subject is not in
+  this tree's history.
+- [Phase 3] `d6e16df7df4d2` and `90ce19bd11b28` are the other series
+  patches and are already in this tree.
+- [Phase 4] Lore thread `20260827154849.1021013-1-sunil.khatri@amd.com`;
+  Christian König's reply asks about `va_out` and says the rest looks
+  good. No NAK and no stable nomination.
+- [Phase 5] `amdgpu_userq_signal_ioctl` calls
+  `amdgpu_userq_fence_read_wptr`. KFD queue setup calls
+  `kfd_queue_buffer_get` with an already-correct GPU page shift.
+- [Phase 6] `git apply --check` of
+  `770fe0ab82f67d1ce9ae050f94082b3f43c6bdd8` printed `APPLY_CHECK_OK`.
+  `amdgpu_trap.c` is not in this tree.
+- [Phase 6] linux-next `amdgpu_vm.c` still contains `addr /=
+  AMDGPU_GPU_PAGE_SIZE` in the helper.
+- [Phase 8] `ARM64_64K_PAGES` and `PPC_64K_PAGES` are present. amdgpu
+  Kconfig does not force 4K pages.
+- UNVERIFIED: No user report or syzbot crash was found for the 64K
+  failure. The wrong lookup key and the `-EINVAL` / wrong-mapping
+  outcomes are from reading this tree, not from a reproduced run.
 
 **YES**
 
- sound/hda/codecs/cirrus/cs420x.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c           |  2 --
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c |  8 +++-----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c        |  9 +++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c  |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  1 +
+ drivers/gpu/drm/amd/amdgpu/mes_userqueue.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_queue.c           | 10 +++++-----
+ 8 files changed, 15 insertions(+), 21 deletions(-)
 
-diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/cs420x.c
-index 85c2ecf46d383..160c4e10714e8 100644
---- a/sound/hda/codecs/cirrus/cs420x.c
-+++ b/sound/hda/codecs/cirrus/cs420x.c
-@@ -576,6 +576,7 @@ static const struct hda_quirk cs4208_fixup_tbl[] = {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+index a03a15cfca961..3670a9ba5b1d4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+@@ -1824,8 +1824,6 @@ int amdgpu_cs_find_mapping(struct amdgpu_cs_parser *parser,
+ 	struct amdgpu_bo_va_mapping *mapping;
+ 	int i, r;
  
- /* codec SSID matching */
- static const struct hda_quirk cs4208_mac_fixup_tbl[] = {
-+	SND_PCI_QUIRK(0x106b, 0x5d00, "MacBookPro 11,1", CS4208_MBP11),
- 	SND_PCI_QUIRK(0x106b, 0x5e00, "MacBookPro 11,2", CS4208_MBP11),
- 	SND_PCI_QUIRK(0x106b, 0x6c00, "MacMini 7,1", CS4208_MACMINI),
- 	SND_PCI_QUIRK(0x106b, 0x7100, "MacBookAir 6,1", CS4208_MBA6),
+-	addr /= AMDGPU_GPU_PAGE_SIZE;
+-
+ 	mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+ 	if (!mapping || !mapping->bo_va || !mapping->bo_va->base.bo)
+ 		return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index 7fd2a8bc7d087..30a8b4c5591dd 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -256,10 +256,9 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			goto unlock;
+ 
+ 		for (int i = 0; i < coredump->num_ibs; i++) {
+-			u64 pfn = (coredump->ibs[i].gpu_addr &
+-				   AMDGPU_GMC_HOLE_MASK) / AMDGPU_GPU_PAGE_SIZE;
++			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ 
+-			mapping = amdgpu_vm_bo_lookup_mapping(vm, pfn);
++			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+ 			if (!mapping)
+ 				continue;
+ 
+@@ -280,8 +279,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			continue;
+ 
+ 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+-		mapping = amdgpu_vm_bo_lookup_mapping(vm,
+-						      va_start / AMDGPU_GPU_PAGE_SIZE);
++		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
+ 		if (!mapping)
+ 			goto output_ib_content;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+index 6f461608c1e29..d4f5eaf78f418 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -241,7 +241,6 @@ int amdgpu_userq_input_va_validate(struct amdgpu_device *adev,
+ 	struct amdgpu_vm *vm = queue->vm;
+ 	u64 start_addr;
+ 	u64 end_addr;
+-	u64 start_page;
+ 
+ 	/* Caller must hold vm->root.bo reservation */
+ 	dma_resv_assert_held(queue->vm->root.bo->tbo.base.resv);
+@@ -253,16 +252,14 @@ int amdgpu_userq_input_va_validate(struct amdgpu_device *adev,
+ 	if (check_add_overflow(start_addr, expected_size - 1, &end_addr))
+ 		return -EINVAL;
+ 
+-	start_page = start_addr >> AMDGPU_GPU_PAGE_SHIFT;
+-
+-	va_map = amdgpu_vm_bo_lookup_mapping(vm, start_page);
++	va_map = amdgpu_vm_bo_lookup_mapping(vm, start_addr);
+ 	if (!va_map)
+ 		return -EINVAL;
+ 
+-	/* Lookup guarantees start_page is mapped; ensure full span is covered. */
++	/* Lookup guarantees start_addr is mapped; ensure full span is covered. */
+ 	if ((end_addr >> AMDGPU_GPU_PAGE_SHIFT) <= va_map->last) {
+ 		va_map->bo_va->userq_va_mapped = true;
+-		*va_out = start_page;
++		*va_out = start_addr;
+ 		return 0;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+index d29581f84535e..d080b695fed6f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+@@ -383,7 +383,7 @@ static int amdgpu_userq_fence_read_wptr(struct amdgpu_device *adev,
+ 		if (unlikely(ret))
+ 			goto lock_error;
+ 
+-		mapping = amdgpu_vm_bo_lookup_mapping(queue->vm, addr >> PAGE_SHIFT);
++		mapping = amdgpu_vm_bo_lookup_mapping(queue->vm, addr);
+ 		if (!mapping) {
+ 			ret = -EINVAL;
+ 			goto lock_error;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index ce3fe16d4224d..622038e8b593c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -2189,6 +2189,7 @@ int amdgpu_vm_bo_clear_mappings(struct amdgpu_device *adev,
+ struct amdgpu_bo_va_mapping *amdgpu_vm_bo_lookup_mapping(struct amdgpu_vm *vm,
+ 							 uint64_t addr)
+ {
++	addr /= AMDGPU_GPU_PAGE_SIZE;
+ 	return amdgpu_vm_it_iter_first(&vm->va, addr, addr);
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+index 374819aaad584..2be6db7242877 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+@@ -53,7 +53,7 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
+ 		if (unlikely(ret))
+ 			goto fail_lock;
+ 
+-		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr >> PAGE_SHIFT);
++		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr);
+ 		if (!wptr_mapping) {
+ 			ret = -EINVAL;
+ 			goto fail_lock;
+diff --git a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
+index 70ad27daeb511..1fd8624f1f62a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
+@@ -2072,7 +2072,7 @@ static int vcn_v1_0_validate_bo(struct amdgpu_cs_parser *parser,
+ 		return -EINVAL;
+ 	}
+ 
+-	mapping = amdgpu_vm_bo_lookup_mapping(vm, addr/AMDGPU_GPU_PAGE_SIZE);
++	mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+ 	if (!mapping || !mapping->bo_va || !mapping->bo_va->base.bo)
+ 		return -EINVAL;
+ 
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+index b6fad8e1129a0..cd41b10e08731 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+@@ -197,18 +197,18 @@ int kfd_queue_buffer_get(struct amdgpu_vm *vm, void __user *addr, struct amdgpu_
+ 			 u64 expected_size)
+ {
+ 	struct amdgpu_bo_va_mapping *mapping;
+-	u64 user_addr;
++	u64 user_pfn;
+ 	u64 size;
+ 
+-	user_addr = (u64)addr >> AMDGPU_GPU_PAGE_SHIFT;
+ 	size = expected_size >> AMDGPU_GPU_PAGE_SHIFT;
+ 
+-	mapping = amdgpu_vm_bo_lookup_mapping(vm, user_addr);
++	mapping = amdgpu_vm_bo_lookup_mapping(vm, (u64)(uintptr_t)addr);
+ 	if (!mapping)
+ 		goto out_err;
+ 
+-	if (user_addr != mapping->start ||
+-	    (size != 0 && user_addr + size - 1 != mapping->last)) {
++	user_pfn = (u64)(uintptr_t)addr >> AMDGPU_GPU_PAGE_SHIFT;
++	if (user_pfn != mapping->start ||
++	    (size != 0 && user_pfn + size - 1 != mapping->last)) {
+ 		pr_debug("expected size 0x%llx not equal to mapping addr 0x%llx size 0x%llx\n",
+ 			expected_size, mapping->start << AMDGPU_GPU_PAGE_SHIFT,
+ 			(mapping->last - mapping->start + 1) << AMDGPU_GPU_PAGE_SHIFT);
 -- 
 2.53.0
 
