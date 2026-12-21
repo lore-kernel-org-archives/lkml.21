@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873270;
-	b=2pekz2DKIPod7Xleh7sLKLDC3QJY2YiPGU2fmx2SZZpYUL7aZnlyZ9BwMU29ivCJMFbz
-	 nSL7ME/V+sqtMWUVuS9wviynOSE1fxOBJZyRxQRvPSI/a8EVxl8WrYAaCLY9j1OmIM/tN
-	 x8k9JTTV0XOVen3jLKyAJtqqXtha2cW7TOSAAyF0d0Zu2wGEpJeV7ctUTOuHHTk+V0WBq
-	 idxTxfiIVV+hZ23CmUzdZVhcwG28QD3DcF5Rlv05cM44Zin33mxFvkwk5v+Rj/3eFPd6C
-	 87m8tXf/bb1YNbViENbiGwKxNSl/cyaWBJ662M3MUuhYK7MUKmSyYydVWa5HfSj1IuA==
+	t=1797873276;
+	b=Evj1FYOzYzxUH7SYKHpRe87Q3rGCTH73eClg8T2GuYh3do/jozMBFJHP/5cOP1wAQsmh
+	 p2eZ8Ab12AmTNet4A6llVv9/FPxYZLEzyvRNKOu3rOI5FbeO4C7tt0nZPR94HiXrHLMx+
+	 gEGxTaNznC0BKag38uq6vanITQSbjta5DIYmUZ9zWYPSGo+Kdnudbu/kNxaHxP2O2ZQ2h
+	 H7VUzPnCOuWkjngvgtXLy7nooBNWjmdZmh14RqJiqJABwmXckVx/wHUthY7QKaloTd6XC
+	 q4ohFJ4AZIxdi7ont6TQudbwH6SECNYfB+na7NDOd+zNOM/jrWpHWmdL4K6zyx0jImw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
-	b=bddPhP1E38Q4Ko6nm5mNleQDwU1bHduXECJOO7SBu7usUYE3e4cQtBSDGoPvs+8eJric
-	 Ecft0lGjoZiGpw9BJ8onvpXuCWWsgk2drrlX4n/Iy6vJVFPXDdkn7GPgqVKyBv6SeiZBJ
-	 ZtoRrtKEg/+7zcCoD0avzAzTISAYHMDh9FXTBpNsdZeg9ViglfApWEcOGI5vu3fKU20Cn
-	 HUahb194uOieIZslOKokpnA/XeQJwHleJ94NLxlfaeIofvdRxaRUzvlYUHe4s9Dyfw8OT
-	 J2IJMnp9gt3BB9ANUFCDLuc4lTW1ZyVdEIWzjYjz6t52B3EabZWn2bS3sGi6o2XXhnw==
+	bh=sO22s4bN5D3jEvpTtuzPd2kNXIjZxxWAc2F7I+CFJu4=;
+	b=XpShWstRV2YOJ4rY/UfTfyYsQIsVp/Tx7iphbzRidyQFj6gGaBTwPAaDS34PnLgk2JMP
+	 0pVKX/GUDHQMs31EUqHXjcwHTC1TBqtlKLUt3lGeJQdG3C3ro2dbkgXE3mJBPlkILCxjF
+	 iCDp+Qvgwp4kMo3ZPF10pW7Nv8P0bg1UDhcQlEkGNSUU7t4gsWjVS7RhuqXRsom6dU6HP
+	 27DnAl3/4rs4g5WQBctV9VqOeZBhKU3ml8Ci1H96JSXEM0vrbKOFYzcixhGU1xtLiPlR9
+	 DySd/bMEN0Ekm2HZ+HMZRaiWxpZNaS771CBHRqP6Z4BytKLDH7Ahe1SiuR72JHjzkOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k4/GWGOD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFEA60A3803;
-	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFAE606A68F;
+	Mon, 21 Dec 2026 17:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308DD1F00AC4;
-	Mon, 21 Dec 2026 17:14:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4/GWGOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5931F000DA;
+	Mon, 21 Dec 2026 17:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873270;
-	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
+	s=k20260515; t=1797873276;
+	bh=sO22s4bN5D3jEvpTtuzPd2kNXIjZxxWAc2F7I+CFJu4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fM6jv1h2204qmZ9vyDZ8Jd4JsedDr/V1aQsBWkHp38dJM5zla+x2zVU7qw0eBghVJ
-	 2M+/NzcuJFs9DC4PZeEN7y5Rs52h7+l/B+Q+5Ui0KUaFF/K95+EyiksXwC//NgL4Ck
-	 QGG+f3VktNLDrV5WZEzypdKhoFhUXcb7t10hig/5TVWDXiq7pCX6X/G2CJOD5w3dsF
-	 DQC5ZV3Meu+yUrhTBZLNPnylhLZoSkm0Z+mchTsikBV3UINIg6UBWoLdfDHb15JvU1
-	 iUo8EyJhrSDtJ1SzuiyBHikVE5oip8YrwfMN5bjqetgC4cueKk09JGTrW22hdd3SGS
-	 x6/slXZRQtmEQ==
+	b=k4/GWGOD5eI1PEs9C/BhbPkQuhXe2lP1UansWWGmBDjdzBNbDlxkyFA67fEnXx+bK
+	 CMkrU6xcXuFcdCQHtbtyq0nDVjym2g6UxoO1p3offJpkWvx8w+hGvkT1Lh+RlifbaZ
+	 gTHpHOLGKbXjAjfoYgpz3eJ4mI+IyXhJS0sqzLaftkev4zF6rt4hC5UN0noPsSlu7I
+	 y7lavlf82f0hDBbhQOQTi5qERqXY3eZ16HuqEO7HX9dk47nIH34cadQn4BhrQt5h7V
+	 80cw2qi73rltDh4OhnWk0YagWA/tEECYky/d0pUdlrAV5bgROHRt2gyqeigohlYRd8
+	 4kZOVekDvsM/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Bommarito <michael.bommarito@gmail.com>,
-	Richard Weinberger <richard@nod.at>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: virtio_uml: fix heap overflow in vhost_user_get_config()
-Date: Mon, 21 Dec 2026 11:49:14 -0500
-Message-ID: <20261221171316.1184659-39-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: opl3: Initialize the timer before publishing a sequencer port
+Date: Mon, 21 Dec 2026 11:49:17 -0500
+Message-ID: <20261221171316.1184659-42-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,288 +71,290 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Bommarito <michael.bommarito@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit e6d11b42861a469a66b1576f7dade053343cfd03 ]
+[ Upstream commit a71cef6f641152c7c7bbc17d86f33a3b45cd10a9 ]
 
-vhost_user_get_config() sizes its reply buffer from header + payload:
+snd_opl3_seq_probe() initializes the delayed-note timer and its lock
+after snd_opl3_synth_create_port() has made the native port reachable.
+A direct NOTEON does not require a subscription, and a fixed-duration
+instrument makes it enter snd_opl3_start_timer().
 
-	size_t payload_size = sizeof(msg->payload.config) + cfg_size;
-	size_t msg_size = sizeof(msg->header) + payload_size;
-	...
-	msg = kzalloc(msg_size, GFP_KERNEL);
+On sequencer-driver rebind, the card-owned instrument bank remains
+available. An event delivered as soon as the port appears can race the
+late initialization:
 
-but then receives the response with msg_size as the payload cap:
+  Sequencer driver probe             Direct NOTEON
+  ----------------------             -------------
+  snd_opl3_synth_create_port()
+    snd_seq_event_port_attach()
+      publish port
+                                     snd_opl3_synth_event_input()
+                                       snd_opl3_note_on()
+                                         snd_opl3_start_timer()
+                                           use tlist and sys_timer_lock
+  timer_setup(tlist)
+  spin_lock_init(sys_timer_lock)
+  sys_timer_status = 0
 
-	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
+Initialize the timer, its lock and its status before creating the client
+and attaching either port. No event can then reach partially initialized
+timer state or have its newly armed timer reinitialized by the probe.
 
-vhost_user_recv() reads the header, then full_read()s header.size bytes
-into &msg->payload after checking only "size > max_payload_size". The
-payload area is msg_size - sizeof(msg->header) == payload_size bytes, so
-passing msg_size as the cap lets a peer set header.size up to msg_size
-and write sizeof(struct vhost_user_msg_header) (12) bytes past the end
-of the kzalloc(msg_size) buffer -- a slab out-of-bounds write of
-peer-controlled content.
-
-Pass payload_size, which is the size the payload area was allocated for.
-
-A malicious or compromised vhost-user backend triggers this during
-device probe (vu_get -> vhost_user_get_config) with no guest action,
-which matters in the confidential-computing model where the guest does
-not trust the device backend.
-
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
-Reviewed-by: Richard Weinberger <richard@nod.at>
-Link: https://patch.msgid.link/20260622124750.1694957-1-michael.bommarito@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-1@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e6d11b42861a` to the checked-out Linux v7.3.6 tree.** Its
-UML virtio driver allows a backend reply to write up to 12 bytes past
-the requested heap allocation. The patch corrects one receive limit,
-applies cleanly, and preserves valid configuration reads. I tested the
-fixed functions with mocked transport I/O. [Local receive
-check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:156) ·
-[Affected call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571)
+I recommend backporting this commit to the local 7.3.6 tree.
+
+## Phase 1: Commit message
+
+- **1.1 Subject:** Subsystem `ALSA: opl3`. The verb is "Initialize ...
+  before publishing", which describes an init-ordering fix. The stated
+  intent is to set up the delayed-note timer before the sequencer port
+  can receive events.
+- **1.2 Tags:**
+  - `Assisted-by: LLM`.
+  - `Signed-off-by: Cen Zhang` (author) and `Signed-off-by: Takashi
+    Iwai` (the ALSA maintainer).
+  - `Link:` to the v4 1/3 posting.
+  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
+- **1.3 Body:** `snd_opl3_seq_probe()` runs `timer_setup(tlist)`,
+  `spin_lock_init(sys_timer_lock)` and `sys_timer_status = 0` only after
+  `snd_opl3_synth_create_port()` has made the port reachable.
+  - A direct NOTEON needs no subscription. With a fixed-duration
+    instrument it reaches `snd_opl3_start_timer()`.
+  - On a sequencer-driver rebind the card-owned instrument bank is still
+    loaded. An event that arrives during the probe window can therefore
+    arm `tlist` and take `sys_timer_lock`, which the probe then re-
+    initializes.
+  - The commit names no crash or reporter. The bug was found by code
+    analysis.
+- **1.4 Hidden fix?** This is a plain race fix: an object is made
+  visible before it is initialized.
+
+## Phase 2: Diff
+
+- **2.1 Scope:** One file, `sound/drivers/opl3/opl3_seq.c`, +5/−5, all
+  in `snd_opl3_seq_probe()`. It is a surgical code move.
+- **2.2 Flow:** The three init statements move from after port creation
+  to before `snd_seq_create_kernel_client()`. Nothing else changes.
+- **2.3 Mechanism:** This is a race between publishing the port and
+  initializing the timer. On rebind, `tlist->function` is still set from
+  the previous bind, so a NOTEON in the window really arms the timer
+  (`mod_timer`). The probe then runs `timer_setup()` on a timer that is
+  pending, or being enqueued under the base lock. That rewrites the
+  hlist linkage while the timer is in the wheel, which corrupts the
+  timer wheel. `spin_lock_init()` can also hit a lock that
+  `start_timer()` is holding at that moment.
+- **2.4 Quality:** The fix is obviously correct. The init statements
+  depend only on `opl3`, which is valid at that point. On the error
+  paths an initialized but unarmed timer is harmless. Regression risk is
+  close to zero.
+
+## Phase 3: Git history
+
+- **3.1 Blame:** The ordering dates back to `^1da177e4c3f41`
+  (2.6.12-rc2). `timer_setup` comes from Kees Cook's `bc47ba90b01afe`
+  (2017). The bug is in every stable tree.
+- **3.2 Fixes target:** None is given. The bug predates git history.
+- **3.3 Related commits:** This is 1/3 of the series "ALSA: opl3: Fix
+  sequencer timer and channel lifetimes".
+  - In mainline it is `a71cef6f64115`.
+  - The siblings are `02b1d5127f376` ("Clear voice channels before
+    freeing their sets") and `9194d8dd4196f` ("Shut down the timer after
+    draining sequencer ports", which adds `timer_shutdown_sync()` in
+    `remove`).
+  - This patch is a standalone code move and needs neither sibling. The
+    siblings fix separate UAF windows and should be evaluated on their
+    own.
+- **3.4 Author:** An external contributor. The maintainer applied the
+  patch.
+- **3.5 Prerequisites:** None. The pre-image blob `b77d8e8f12fb9` is
+  identical in v7.3.6 and in `a71cef6f64115~1`.
+
+## Phase 4: Mailing list
+
+- **4.1** `b4 dig -a` shows revisions v2, v3 and v4. v1 was a different
+  single patch about stopping the timer before freeing chset. In its v1
+  reply Takashi only asked the author to address the Sashiko findings.
+- The v4 cover letter says "Keep the code in patches 1 and 3 unchanged",
+  so the patch 1 code was the same from v2 to v4.
+- On v4 Takashi replied "Applied all three patches now." The sashiko-bot
+  comments on v2 and v3 were about patch 2 only.
+- **4.2 Reviewers:** The thread was on linux-sound and the maintainer
+  applied it. There is no separate Reviewed-by.
+- **4.3** There is no bug report. The bug is analysis-found.
+- **4.4** The series context is covered above, and this patch is self-
+  contained.
+- **4.5** I found no stable-specific discussion and no stable
+  nomination.
+
+## Phase 5: Code semantics
+
+- **5.1 Functions:** `snd_opl3_seq_probe()`.
+- **5.2 Caller:** The snd_seq bus probe (`opl3_seq_driver.probe`). It
+  runs on bind and on rebind, meaning a sysfs unbind/bind or a reload of
+  the snd-opl3-synth module.
+- **5.3 Racing path:**
+  - Event path: `snd_opl3_synth_event_input()` →
+    `snd_midi_process_event()` → `snd_opl3_note_on()` →
+    `snd_opl3_start_timer()` → `mod_timer(&opl3->tlist)` under
+    `sys_timer_lock` when `fm->fix_dur` is set.
+  - Timer callback: `snd_opl3_timer_func()` walks the voices.
+- **5.4 Reachability:**
+  - Events come from any `/dev/snd/seq` client through direct delivery.
+    The port has `CAP_WRITE` and no subscription is needed.
+  - Instruments survive a rebind because `patch_table` is cleared only
+    in `snd_opl3_free()` (opl3_lib.c:303) or by an explicit hwdep reset.
+  - The rebind itself needs root.
+- **5.5 Similar patterns:** The two sibling commits fix related lifetime
+  problems in the same driver.
+
+## Phase 6: Local tree
+
+- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6). The buggy
+  ordering is at `opl3_seq.c:235-238`.
+- **6.2** `git apply --check` succeeds cleanly.
+- **6.3** No other fix for this bug is in the tree.
+
+## Phase 7: Subsystem
+
+- ALSA OPL3 FM synth. It is used by 27 sound drivers, including the PCI
+  drivers cmipci, ymfpci, als4000, es1938, fm801, azt3328, cs4281,
+  riptide and sonicvibes, plus ISA. I rate it PERIPHERAL to IMPORTANT.
+- The driver is mature with little recent churn, so the bug has been
+  latent for a long time.
+
+## Phase 8: Impact and risk
+
+- **8.1 Affected users:** Systems with OPL3 hardware using the sequencer
+  synth.
+- **8.2 Trigger:**
+  - Requires a privileged rebind, a loaded fixed-duration patch, and a
+    NOTEON landing in a microsecond-scale window.
+  - That is rare, but a sender that keeps posting to the expected client
+    and port can hit it deterministically.
+  - On a first bind the struct comes from `kzalloc`, so `function ==
+    NULL` and `mod_timer` is a no-op. I checked the `!timer->function`
+    check at `timer.c:1058`. The only first-bind effect is a possible
+    lockdep warning about an uninitialized lock.
+- **8.3 Failure mode:** Re-initializing a pending timer corrupts the
+  timer wheel, which can crash later in timer softirq context. It can
+  also corrupt the state of a held spinlock. Severity is HIGH if hit;
+  probability is low.
+- **8.4 Benefit vs risk:** The benefit is low to moderate. The risk is
+  essentially zero (a 5-line move of init statements to before
+  publication). The ratio favours backporting.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a real publish-before-init race with a severe consequence (timer
+  wheel corruption).
+- The code is 2.6.12-era, so the bug is present here.
+- The change is a trivially correct 5-line move that the maintainer
+  applied.
+- It applies cleanly and has no dependencies.
+
+**Against:**
+- The trigger needs root to rebind, plus a narrow window.
+- It was LLM-found with no reported incident, and nobody nominated it
+  for stable.
+
+**Unresolved:** No reproducer or crash log exists.
+
+**Stable rules checklist:**
+
+| Criterion | Result |
+|---|---|
+| Obviously correct | PASS |
+| Real bug | PASS: a concrete race reachable via unbind/bind plus seq
+events |
+| Important | PASS (borderline): a timer-wheel corruption crash, but
+rare |
+| Small | PASS: 10 lines |
+| No new features | PASS |
+| Applies | PASS: clean |
+
+**Exception category:** None applies.
+
+**Decision:** The fix carries no meaningful regression risk and closes a
+real corruption window that has existed since 2.6.12. On balance it
+qualifies for stable.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git log` on the named upstream ref identified
-`e6d11b42861a`. Subsystem `um: virtio_uml`, verb `fix`, intent to
-correct a heap overflow in `vhost_user_get_config()`. |
-| 1.2 Tags | The Git message contains `Assisted-by: Claude:claude-
-opus-4-8`, `Signed-off-by: Michael Bommarito
-<michael.bommarito@gmail.com>`, `Reviewed-by: Richard Weinberger
-<richard@nod.at>`, the `Link` below, and `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. It contains no `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission linked by
-the commit](https://patch.msgid.link/20260622124750.1694957-1-
-michael.bommarito@gmail.com) |
-| 1.3 Body | The author describes a backend-controlled out-of-bounds
-write during a configuration read and identifies device probe as a
-reachable path. The body gives the size arithmetic. It names no affected
-release and includes no crash trace or observed deployment incident. |
-| 1.4 Hidden fix | The subject explicitly identifies the bug. The
-implementation confirms a memory-safety correction. |
-
-### Phase 2 — Diff and correctness
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the full diff show one file,
-`arch/um/drivers/virtio_uml.c`, one function, one hunk, **+1/−1**. |
-| 2.2 Before and after | On the normal `GET_CONFIG` reply path, the
-caller changes the receive cap from `msg_size` to `payload_size`. The
-allocation includes the header and payload. The receiver consumes the
-header separately, checks the advertised length, then reads into
-`&msg->payload`. [Allocation and call](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:548) · [Receiver](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:151) |
-| 2.3 Mechanism | The packed header has three `u32` fields and occupies
-12 bytes. The old limit therefore exceeds the destination capacity by 12
-bytes. The caller’s subsequent exact-size check runs **after** the
-payload read, too late to protect the allocation. [Wire
-layout](/home/sasha/linux-cve/arch/um/drivers/vhost_user.h:71) · [Post-
-read check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:579) |
-| 2.4 Fix quality | The new cap equals the allocated space starting at
-the payload. I compiled the candidate’s getter and receive functions
-against the local wire header with mock I/O. Across three offsets and
-four widths, all **12 exact-size replies** returned the expected data.
-All **12 oversized header-only cases** took the `-EPROTO` path before a
-body read and left the caller’s output untouched. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `git blame` attributes the current call
-spelling to `2cd097ba8c05`, which introduced the response wrapper.
-Reading that diff and its predecessor shows that **`5d38f324993f`
-introduced the bug** with the original driver: it passed `msg_size` to
-the earlier receiver, which also read into the payload. Ancestry checks
-place the introduction after v5.3 and in v5.4-rc1 and v5.4. Both commits
-are ancestors of local `HEAD`. |
-| 3.2 `Fixes` target | There is no `Fixes` trailer to follow. The
-original driver diff independently establishes the introduction. |
-| 3.3 File history | The latest 20 local file commits include mconsole
-device addition, probe lifetime handling, locking changes, and a
-`SET_MEM_TABLE` send-size fix. Inspection of the current getter confirms
-the incorrect receive cap survived them. |
-| 3.4 Author | The path-limited author log shows other UML contributions
-by Michael Bommarito, including `af421e9aed392` and `91e901c65b4da`. The
-local UML maintainer entry lists Richard Weinberger, Anton Ivanov, and
-Johannes Berg. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 3.5 Prerequisites | The patch references no prerequisite commit. The
-local function already computes `payload_size` and the receiver already
-accepts a payload cap. The candidate is an ancestor of the named
-mainline ref `origin/master`. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig -c e6d11b42861a` matched the
-submission by patch ID. `-a` found one revision, v1, dated June 22,
-2026. The `-m` thread contained the submission and Weinberger’s July 22
-`Reviewed-by` reply. That reply raised no objection, requested no
-change, and made no stable nomination. [Review thread](https://lore.kern
-el.org/all/20260622124750.1694957-1-michael.bommarito@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` listed all three UML maintainers, Kees
-Cook, Tiwei Bie, Michael Bommarito, `linux-um`, and `linux-kernel`.
-Weinberger is the reviewer evidenced by the thread. |
-| 4.3 Bug report | The commit link resolves through `b4` to the patch
-submission. The retrieved thread contains no separate user report,
-sanitizer result, or affected-user count. |
-| 4.4 Series | `b4 -a` and the author/subject archive searches found a
-standalone `[PATCH]` and its review. No companion patch or later
-revision surfaced. |
-| 4.5 Stable discussion | **Unverified beyond the original thread.**
-Direct lore requests returned HTTP 403, the web search returned no
-result, and the stable-list-specific `b4` query returned a server error
-after retrying with the client initialized. The broader subject query
-returned the submission and review. The verdict does not rely on stable-
-list history. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The diff changes only
-`vhost_user_get_config()`. Semcode was unavailable, so I traced
-references with `git grep`, `rg`, and direct source inspection. |
-| 5.2 Caller | `vu_get()` is the sole direct caller. It is registered as
-the UML transport’s `virtio_config_ops.get` callback.
-[Caller](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:835) ·
-[Callback table](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:1116) |
-| 5.3 Callees | The getter allocates with `kzalloc()`, sends the
-request, receives through `vhost_user_recv_resp()` and
-`vhost_user_recv()`, then validates and copies the configuration.
-Receive errors go to `kfree(msg)`. [Getter](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:543) |
-| 5.4 Probe path | `virtio_uml_probe()` connects the backend socket and
-registers the virtio device. One concrete consumer is virtio-blk:
-`virtio_dev_probe()` dispatches to `virtblk_probe()`, which calls
-`virtblk_update_capacity()`. Its `virtio_cread()` reaches the
-transport’s `.get`. This configuration read can therefore occur during
-probe without a guest application issuing I/O. [UML
-registration](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:1227) ·
-[Virtio probe dispatch](/home/sasha/linux-
-cve/drivers/virtio/virtio.c:349) · [Block probe](/home/sasha/linux-
-cve/drivers/block/virtio_blk.c:1530) · [Capacity
-read](/home/sasha/linux-cve/drivers/block/virtio_blk.c:925) ·
-[Accessor](/home/sasha/linux-cve/include/linux/virtio_config.h:574) |
-| 5.5 Sibling paths | The other direct response-helper caller,
-`vhost_user_recv_u64()`, already passes the integer payload size. The
-separate request receiver counts its payload storage plus its explicit
-extension. Both corroborate the helper’s payload-only contract. [Integer
-reply](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:199) ·
-[Request buffer](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:386)
-|
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile reports `7.3.6`. The incorrect argument is
-present at line 571. Initial sandbox startup failed because `/tmp` had
-exhausted its inodes. The read-only checkout checks succeeded on retry.
-The matching project directory had no `memory` subdirectory. [Local
-call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571) |
-| 6.2 Clean application | `git apply --check --verbose` succeeded. Local
-`HEAD`, the working file, and the candidate’s parent all have the same
-driver blob, `7425a8548141a`. **No adjustment is needed.** |
-| 6.3 Equivalent fix | The candidate is outside local `HEAD`’s ancestry.
-A file-scoped history search found no matching corrective change. More
-decisively, the local source still performs the payload read with the
-excessive cap. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL by reach**: this is the architecture-
-specific User-Mode Linux virtio transport. Its Kconfig entry identifies
-it as the driver for virtio devices over vhost-user sockets.
-[Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:142) |
-| 7.2 Activity | The 20-entry `arch/um` history shows active
-maintenance, including time-travel scheduling and host compatibility
-fixes. Driver-specific blame dates this particular defect to the
-original implementation. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | UML instances using `CONFIG_VIRTIO_UML`, a
-configured vhost-user backend, and negotiated
-`VHOST_USER_PROTOCOL_F_CONFIG`. The getter returns early when that
-protocol feature is absent. [Feature negotiation](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:510) · [Getter
-guard](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:552) |
-| 8.2 Trigger | A configuration read must receive a malformed backend
-reply. Probe supplies an ordinary opportunity for the read. The failure
-depends on reply length and requires no timing race. A standalone
-trigger by an unprivileged guest process and real-world occurrence rates
-are unverified. |
-| 8.3 Severity | **HIGH** for the affected instance: backend-controlled
-data can be written beyond a kernel heap allocation. The code
-establishes the overwrite. A resulting panic, privilege escalation, or
-deployment incident was not demonstrated. |
-| 8.4 Risk–benefit | **High benefit for affected users, low regression
-risk.** The one-argument change rejects oversized replies before
-copying. Valid replies retain their expected size and passed the focused
-test. Live UML/backend integration remains untested here. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | In favor: a demonstrable heap bound violation,
-a verified probe caller, maintainer review, focused test coverage, and
-an exact local preimage. The exposure is limited to the configured UML
-transport. Remaining uncertainties are live integration, observed
-incidents, and wider stable-list discussion. |
-| 9.2 Stable rules | **1. Correct and tested — PASS**, from the size
-invariant and 24 mock-I/O cases. **2. Real bug — PASS**, the local
-receiver accepts more bytes than its destination holds. **3. Important —
-PASS**, kernel heap overwrite. **4. Contained — PASS**, one argument in
-one function. **5. No new feature or API — PASS**, the existing helper
-receives its intended bound. **6. Applies locally — PASS**, verified by
-blob identity and dry-run. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | None needed. The patch qualifies directly as a memory-
-safety fix. |
-| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
-|
+- [Phase 1] Read the full commit message of `a71cef6f64115` with `git
+  show`. No Fixes:, Reported-by: or Cc: stable tag; maintainer SoB
+  present.
+- [Phase 2] Read `snd_opl3_seq_probe`, `snd_opl3_synth_event_input`,
+  `snd_opl3_note_on` (`fix_dur` → `start_timer`), `snd_opl3_start_timer`
+  and `snd_opl3_timer_func` in the local tree.
+- [Phase 2] Checked `kernel/time/timer.c:1058`: `mod_timer` on a timer
+  with `function == NULL` is a no-op. So the first bind is benign and
+  the rebind is the dangerous case.
+- [Phase 3] `git blame`: the ordering dates from `^1da177e4c3f41`;
+  `timer_setup` from `bc47ba90b01afe`.
+- [Phase 3] `git log origin/master -- sound/drivers/opl3/`: the siblings
+  are `02b1d5127f376` and `9194d8dd4196f`. Read the `9194d8dd4196f`
+  diff: it adds `timer_shutdown_sync` in `remove` and is independent of
+  this patch.
+- [Phase 4] `b4 dig -a`: v2, v3 and v4 exist. `b4 dig -m`: Takashi
+  "Applied all three patches now". The v1 thread (via lei) has only the
+  request to address Sashiko findings. The cover letter states the patch
+  1 code was unchanged in v4. The sashiko-bot replies concern patch 2
+  only.
+- [Phase 5] `patch_table` is cleared only in
+  `snd_opl3_free`/`snd_opl3_clear_patches` (opl3_lib.c:303,
+  opl3_synth.c:157), so patches persist across a seq-driver rebind.
+- [Phase 5] `git grep snd_opl3_hwdep_new`: 27 drivers use it.
+- [Phase 6] `git describe HEAD` = v7.3.6. The pre-image blob
+  `b77d8e8f12fb9` matches HEAD, and `git apply --check` passes.
+- UNVERIFIED: Whether an unprivileged user can trigger the first-time
+  seq driver probe after loading patches through hwdep (module autoload
+  path). This does not affect the verdict.
+- UNVERIFIED: Whether the timer-wheel corruption was ever observed in
+  practice. No report exists.
 
 **YES**
 
- arch/um/drivers/virtio_uml.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/drivers/opl3/opl3_seq.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/arch/um/drivers/virtio_uml.c b/arch/um/drivers/virtio_uml.c
-index 7425a8548141a..38e960bec9e65 100644
---- a/arch/um/drivers/virtio_uml.c
-+++ b/arch/um/drivers/virtio_uml.c
-@@ -568,7 +568,7 @@ static void vhost_user_get_config(struct virtio_uml_device *vu_dev,
- 		goto free;
+diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
+index d981c9067c217..99d53dd1a36ea 100644
+--- a/sound/drivers/opl3/opl3_seq.c
++++ b/sound/drivers/opl3/opl3_seq.c
+@@ -214,6 +214,11 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
+ 
+ 	spin_lock_init(&opl3->voice_lock);
+ 
++	/* Initialize the timer before an attached port can receive events. */
++	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
++	spin_lock_init(&opl3->sys_timer_lock);
++	opl3->sys_timer_status = 0;
++
+ 	opl3->seq_client = -1;
+ 
+ 	/* allocate new client */
+@@ -232,11 +237,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
+ 		return err;
  	}
  
--	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
-+	rc = vhost_user_recv_resp(vu_dev, msg, payload_size);
- 	if (rc) {
- 		vu_err(vu_dev,
- 		       "receiving VHOST_USER_GET_CONFIG response failed: %d\n",
+-	/* setup system timer */
+-	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
+-	spin_lock_init(&opl3->sys_timer_lock);
+-	opl3->sys_timer_status = 0;
+-
+ #if IS_ENABLED(CONFIG_SND_SEQUENCER_OSS)
+ 	snd_opl3_init_seq_oss(opl3, name);
+ #endif
 -- 
 2.53.0
 
