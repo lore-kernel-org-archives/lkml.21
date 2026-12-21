@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854241;
-	b=HNn/FNUroNprfWL650S/I+p298FWAh5s+evczeDsXfvHVeMYigvT0q30Rb7cLzz6LjSR
-	 FGtJqbDqY390Xu/HI0hHup3/a6KeIKex2ivaXz2K29thv64fTknH5tyW8WnQhLApm5GEe
-	 WK3jaD8OSkPjKS7m8/CUmyHVNcIOG13tdtezKJF+RPygW7uDwnpivxHa4Eu+kjiKJllxg
-	 rzc00YQg14wFlQaODZVOdVqw2hTcBY69lrwGLozzIjJlqrcCpO+a3tXV9zHPjC0nRdtcG
-	 gPvr+/D3KfKG5uV1fSGohKgrXCxr8YK+DkhQh7w9PWuHZKtnRZL+RqL6nIMV70L7L3g==
+	t=1797854242;
+	b=TpZB4Vo0kgXg7J4KuJsMwJ5m2WMkxzItYRglCxV6wbIy4WnXyez3vBO4LpBoDR0zBzil
+	 eME8fU8zkSjFj6vxCCvLp14qtYyf3CorONN5HybcYtz2P6yLYyYQ1ax+hU7e3oLq/UDBo
+	 UY+uBmNoJM5C0u/+gYLzsdEC494v+HGKHkS50cvF33Brf/zCg4cdSo1St9x1v4Zr3NU96
+	 +TuUqA4eaDIV+tzvIYeY7w4cvOqqRuUOEMUZUGg8HUwauceKpk7TYRXNIOKD9ZZyNVh3l
+	 bX377Z69PGjossIlKejTB39B7QKFY6fnVCWcifU1pDgvaqYt7QG+i8Ufh8Pc9oxhLQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854241;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qlLaOM3RO+JeGToxgc0bxFSWnlkE8EIWtYa7d7nxPkI=;
-	b=HpsyBs5a+v2eZls5dFMJvPEpc+uRepwkj5ZAv7VTcAHslAHMd29Z3ypaMmcssNY/u03b
-	 tVeMSI4kaWKbKsIvHNAlxWr7DLABK2UxqtplSgSaYMV9+bi4qrqC2ihsJUOc9FkvGIJ3G
-	 cYluTvZPTMQKIM/x6G+LkOdld2Uhkz30mqB5VKSoc9ZnV6x6Dt5M4Pu7WeSa4WEA0+tTW
-	 VANX5TBVjnIjv5W7CAjEyCDEZXFEQFHpIaakY/ejw461It9BDKcQOIY1TUWt19+sUUjXi
-	 fR+FL3N4LP6sVeLNhOcCniP2D2v8/J2T2l4H+PN0Ez3hVSdAfpRftOMZUYpD8DHsvRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854242;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=58/3NXaR6GdKGSMUMkU0C4uFEYelQZhQLZp8ZXWhXks=;
+	b=aLCkx+cV+MbZtb4QF8qQjiPknmlREOBZGdEZaIiyiEKAzk5LFysPoz7hn1hOnsbTS/qu
+	 4Orag9uM3V2VZw0HrgCG2UMJbcADjRYHkG/7xRWpEarAd05FleJtYiA9umannVbkJvFp2
+	 24MqCUho8KzPHi+63gcUcrNoiE2v9UW16tZsg9vjau60Ox0XH8n1hVSGIivvfa06fD07x
+	 1nyUvHqhi3wFewNbC4nRZb2n4nYUmAN9OF1w51W21gVVjVCtGdPCupX8D6ciEOTPj8PlY
+	 oBVrzWXsIkA7kxbj7eJ9sDhwMjLfJgY8RzD1/oTdoVb1PBzzfIiBgVTLAKPcI+UI0YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vV/Xg2EL";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jSpUUaOs;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D83860A260E
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D83860A260E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7FE606A6B5;
+	Mon, 21 Dec 2026 11:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A7FE606A6B5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vV/Xg2EL
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so30575045e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:57:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854240; x=1798459040; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qlLaOM3RO+JeGToxgc0bxFSWnlkE8EIWtYa7d7nxPkI=;
-        b=vV/Xg2ELi707lpk3V2eqxZrq+KSs74AOfkAjPZ92Eq/4gV6GBkHBSXbG+8Co85SKZl
-         Gyra2DiFWKIlr8/t2UzSS93Cz1rgpZntQ6UtSWU2dJIThYAq5hOf1KbAfzRlKM0om70c
-         oV24plp1ohyyUl8PSziNGdBBKYZEGNHXYh2p8bbhwVBK0Um2V0U3iOm+CyTeKhcJAVgJ
-         7znTuwR0dgVakVpONzVoY/LT3LiX2shNWr7jGI6+3ut4UZOeeob3piPvRHN9c4wOFP4k
-         OEwzvPQnS+lXAiRrKlZVsASqanUee7z4Zcym7cE7U3lTg43AQC0B5hLEnWt0pBcD58Ri
-         SaqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854240; x=1798459040;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qlLaOM3RO+JeGToxgc0bxFSWnlkE8EIWtYa7d7nxPkI=;
-        b=xlVlrfcWmaZEZbDGG3QAaGjsH3nxvwrzNx3+sMXtHu+kk+9Dh0vaP9sDbqfAq5KjIU
-         eNJTtxHl0M5Vna9B87LH/Pr76lbMShc7s5XToQe6caCgO0pcV+DWXeumhd5YLrkp3b7e
-         8U2unGAHfO8iRBbVoyFQDvMchRDD5At30Bcb3ckSRNJI7wBAgB81BCQYpbZXGdG7l7x2
-         eXa+0aMNn1NcUomFQFtQLTCI6/h7oi47dpBnsfVVnKopvuYEiGpg5vj9H0R6H9+W67FP
-         Chh4qe4iLDnfBgec/u8DBGRL/YsszV6A+qoU1szkb5GeO5IVCD8coWEjc+3ElAqjBFau
-         4Bjw==
-X-Gm-Message-State: AB4q+uGbuzfffPq/sjwmXfSz/pOzuvLBs7w357GX6l+YdcmIthp3HZQH
-	wPwv6xMLYM2hkyMFhdYMOoA+fQkjc2ZCmXhtZZjrJ0q+wOKAfZB2JrJp2mvI2SNv
-X-Gm-Gg: AZFdTZedYa9qUeyLUhyOZuFIV+TUTkk5K0riY2yZIA6XRZZKVMarecTJ98YdeIRkwrt
-	/4ap4jtdwGbtQjdD8WT/p9pN6el5O9NC9SofpfosP+565yL8pi1DaA7clpBYGs6Igg0FsqjbMwQ
-	vOpq97bGItAhpk0HCKOyoeWadz2HgH1dwAPnRNEEee8y+BjUpjoIxm+pwp6AuW69ERgGKFFQU1M
-	y9o5KQjhnKGvxsIpeWZ1E+nUcT7/N+kjaEY5hizSS1Fz7wATVu+qlQKqoklJmexk8k3C6gBwIYp
-	SleL4NGFInSixxJ0OxzqvwQQaBWmdwLYC/HO97VRPGwNOtNtjCp6a7kWrV0rmk5SqWT6t2/tmJD
-	xGKCnThsMzoi0NER4PFzQq120BKrUqKuJmB60Qkbt4kTDxsoXlFSsjz815NuhAR3RxQTFy21rl9
-	SJoxXgry7OAgdljGO7/fTVMQGADFfDUABG6L7ZAx+D/34sul4IMDFDxGLoVL+e+9RlUiiaFFR+w
-	Oc2+gAvBJTdB8taUMrMnVadCPzSBGi4XseIfl+sgf+X5YmPP7qGEoYIhPCGzEf6p9m+jYDSMt21
-	OYX9QsXi0OnUlMGq4c72JZUVVgkAo52eFi0PtJJgqx8doqYmTiVxvDt25KntZJjSSEiLaRMmDRe
-	wCrKDlvMIn9111drEqPjsL5j0F2GfTwdLrPXHoqlX5Q==
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdb2567e7dmr115503145e9.31.1797854239970;
-        Mon, 21 Dec 2026 03:57:19 -0800 (PST)
-Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm210194635e9.11.2026.12.21.03.57.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:57:19 -0800 (PST)
-From: Midgy BALON <midgy971@gmail.com>
-To: linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v11 05/05] arm64: dts: rockchip: rk3568: Use the NPU-specific IOMMU compatible for the NPU MMU
-Date: Mon, 21 Dec 2026 12:57:14 +0100
-Message-Id: <20261221115714.99826-6-midgy971@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261221115714.99826-1-midgy971@gmail.com>
-References: <20261221115714.99826-1-midgy971@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jSpUUaOs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797854240;
+	bh=P/j7C+E1KMfHXUPllwWNrf+LGCs0V4PYLvJMaRqSXC4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=jSpUUaOsySsQmqgf7SiJizTcQHAIMec80wb9oNqgtPKYw4AEFJr4noF6Z8qP4DnvW
+	 v8gQyXZtNyTizQXp61u1B7k8W6mw0de1cnVouHfBvnZ19vIKxTh+45gew+ONUrfp+I
+	 pDSG9MVPqB4QGoU5zhCD0x3wY3bZzLHcLbUoRKXk8xBVc1SaUFeB00pPMSstEVnnKm
+	 rTauqoi9O2vzNaykdqWUpm0ek8gakEz8Y7TW+X7+7mbEDATt+8Mfpo19Qzx3NvdA79
+	 HyHNOZT37TguQiqv4A4+akGBJ+d8TkyN6oULtM1zAzRDMA7u0weIS5UgwEDC2GgYXH
+	 Km17+8v8ToOcA==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3563C17E034F;
+	Mon, 21 Dec 2026 12:57:20 +0100 (CET)
+Message-ID: <54d000a0-8d5b-4b79-8c67-3310b59767bc@collabora.com>
+Date: Mon, 21 Dec 2026 12:57:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,39 +61,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dt-bindings: mmc: mtk-sd: add mt6572
+To: rva333@protonmail.com, Chaotian Jing <chaotian.jing@mediatek.com>,
+ Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ Wenbin Mei <wenbin.mei@mediatek.com>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
+References: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The NPU's MMU is not the same revision as the other RK356x MMUs: per
-Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
-an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
-a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
-rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
-work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
+On 12/15/26 20:54, Roman Vivchar via B4 Relay wrote:
+> From: Roman Vivchar <rva333@protonmail.com>
+> 
+> Add compatible string for the mt6572 MMC that is compatible with the
+> mt8135 IP, but doesn't have a source_cg clock input.
 
-So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu
-(binding added in the previous patch), so the rockchip IOMMU driver
-maps it to the constrained (GFP_DMA32 page tables, 32-bit DMA mask)
-ops.  Leave rockchip,rk3568-iommu untouched: RK3576/RK3588 DT nodes
-list it as a fallback compatible and must keep the plain v2 behavior.
+I bet (and I'm 95% sure) that it does have one and that you did not find it yet :-)
 
-Signed-off-by: Midgy BALON <midgy971@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3568.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please add it along with the other ones that have it as optional - you can thank
+me later for that :-P
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-index 7d16dbb27..2117ce4b7 100644
---- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-@@ -29,7 +29,7 @@ rknn_core_0: npu@fde40000 {
- 	};
- 
- 	rknn_mmu_0: iommu@fde4b000 {
--		compatible = "rockchip,iommu";
-+		compatible = "rockchip,rk3568-npu-iommu";
- 		reg = <0x0 0xfde4b000 0x0 0x40>;
- 		interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
- 		clock-names = "aclk", "iface";
--- 
-2.39.5
+Cheers,
+Angelo
+
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> ---
+> This change was tested on Lenovo A369i and a few other devices. eMMC
+> successfully reached HS200 mode, while microSD also correctly
+> initialized in SDR104.
+> ---
+>   Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 19 +++++++++++++++++++
+>   1 file changed, 19 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+> index f2687a1f4812..129a332c93b4 100644
+> --- a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+> +++ b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+> @@ -30,6 +30,9 @@ properties:
+>             - mediatek,mt8189-mmc
+>             - mediatek,mt8196-mmc
+>             - mediatek,mt8516-mmc
+> +      - items:
+> +          - const: mediatek,mt6572-mmc
+> +          - const: mediatek,mt8135-mmc
+>         - items:
+>             - const: mediatek,mt7623-mmc
+>             - const: mediatek,mt2701-mmc
+> @@ -257,6 +260,22 @@ allOf:
+>           reg:
+>             maxItems: 1
+>   
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: mediatek,mt6572-mmc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: source clock
+> +            - description: HCLK which used for host
+> +        clock-names:
+> +          items:
+> +            - const: source
+> +            - const: hclk
+> +
+>     - if:
+>         properties:
+>           compatible:
+> 
+> ---
+> base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
+> change-id: 20261215-6572-mmc-a81a3629c145
+> 
+> Best regards,
+> --
+> Roman Vivchar <rva333@protonmail.com>
 
