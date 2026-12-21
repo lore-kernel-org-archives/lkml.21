@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797894006;
-	b=bcjERD+kgAA+4m6bxCoO533uagcPhmTDtyq6GktZwNezyHTzhRSG5rVqe8oe2to0m5h0
-	 M0vJpbzgCszby6I/u0B7Ulf4DS95ppU7WyDBlJ9bEQV7stHlpGf8q1A+3gPz8iSI50ZlY
-	 LsUOMmqfODwHQGDNnYmiRqbkY5WA9/vkooPCVlef5JBqyEG61OgETmjWFlmG4e2IZvdWw
-	 8lkXidtd/+hxtjkVx39z21t9mo3MsYdvqQWQbCriH92/jJdblRqyZPlJDteeWTTz61dje
-	 sRp3I2J7nGRKkjvg6PGUffhCivdDXQmspfmmYewJ4FBX9eI1YumGnbu3vPFQ8AvO88g==
+	t=1797894040;
+	b=uft10jgUzKA/mBF+SPJpYatnT/d2Y4+fK/uWWRdiDOqd3ysQKWkL44u/TihGCKwN7+ur
+	 FB3Uly2oq3M8AFP34a75hMFJ8FP9RE/WmigPT/Pytc6Cak7F0fDpRKjqqMNHj78Gen1/2
+	 LK3X5+1TIMeDBNUfGDMuqEJkI22q6PLvfZjd0gpnplSDIb5NIuB3pgFHMlXfJ3X09RKWG
+	 KEL23UogAPCgNRgN2yb6xecqrTLdJyWwXxv37AWG4zqJrVYO+vJc1CRJpjghzAGmyJHnZ
+	 LwyC1+FZQ31ZvO0aaET/WDanDe7oX9EL1D2wx0BHLEK7e83GQaXrjka0v6mXy/Md3Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797894006;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=X4cgfI7tNHx08FWNTEelmK0R+6u+Wqw9xtklf/Ud5rI=;
-	b=SsZBSMujzcM27pthKm7yK7EmIwl06SKSOG6eV+Qn4+YuQUF9TH/Lg/l94DAQ/kuYcX9S
-	 RbSq38VDPIvT12wmvGahkyCwpyVFf2QAu1SnqqNaM6UTyBF7aMI9T3lAzPmv27MQWOnlB
-	 x3S2WSUHXyWIY1XSnErmm1TfN1QCZskHwaaSVNdvrp1MwzDXMiD1Zizra9/g0nEsZxs50
-	 R2CPyjIv7puBgK9Pef6xFJjSB9UM1JFm4HqPT7LCyJ9s8n6S7EHgGKdlpOEZjN74JOI+Q
-	 1M6dVB1oPzNHXe8Oov+8ciazXKSJHPsa5jLZnca70VFzpHPgtmVIWgdEokx3PPdpBvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=igIZwyNoJGRJjGxdv4SEbA1WL6rB1+E2LHQ8Z91D5rY=;
+	b=YvGFWAY0e/D3JOvyfuxqTW2/zueIlll7ofYqKxW394xZqoEEppxxupIZGNuBqkFMcemI
+	 8HY+EPesluGyQxls+iiht0ZGV4t5MZeDuYYuwirsrm2WmMNRsY1cHWJR0t0d07I9mZQPy
+	 eq18VAWKnGGZyIokneOuMZGYDp/aMNICTrp5IQN5KMvw6FnFTSF0YzzoPG2DJ0MXWjh2S
+	 6cL0cu1Xh9ImxuhPsNgCk50u6IRskua03cmRXl95Q+JJa9V5Nnz86C6giUESyLACsB+iC
+	 jCLcptbXmRW9NyaR67EJUSTq84Snpf8fHIxgPR+2ksH8rNxp6LTt90Dh6CEJHvs/8zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfUUwXLX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oAfO/oDg";
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160B9606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1A3606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfUUwXLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D6F1F000D9;
-	Mon, 21 Dec 2026 23:00:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797894005;
-	bh=X4cgfI7tNHx08FWNTEelmK0R+6u+Wqw9xtklf/Ud5rI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WfUUwXLXydTRn4f6P9QX4W9rYgi9seQYIjfFFpu6NUJbOyJB80Povt7gVr79AlMUg
-	 BovfC75w6C9grsZAGELXe1taSodgc5KvBpJdttgJj5aIpZVoUTFyqGSbMX2y+M402N
-	 WLAPDEQHBn4Jcl+REduTy19u2z4pxp7oMMWRzP4f1hs3uGHbAljm1oZfAhZcmvKDjN
-	 SMocb1CNopJAgS0Svg6tAQuDvl/yzrT76xtx5lFJbewZh6vSnkxtfZ1hC2d9gTxwbL
-	 eLf7EU7uxSo2A+7MYG4OdY+mXPysgOqqged6vQfsYB08DpZ84Hsh1RJ+InhtXctkt6
-	 7S6AML8S25TjQ==
-Date: Mon, 21 Dec 2026 23:00:01 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
-	alex@ghiti.fr, guoren@kernel.org, qingfang.deng@linux.dev,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the
- C908
-Message-ID: <20261221-imprint-pasty-8ac577d2c6a0@spud>
-References: <20261221121140.36526-1-matjss3346@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oAfO/oDg
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f743644693so1579505ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:00:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797894040; x=1798498840; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=igIZwyNoJGRJjGxdv4SEbA1WL6rB1+E2LHQ8Z91D5rY=;
+        b=oAfO/oDgCNksb3rFVwl6IGrrEmB8S0dQ/Kl63dHUs8qgTF28aZgGioyqc6xogU53s5
+         gJi1HO3Ri+ooTTcSiIBnmnHysVZst7QhDh/UJKntNl4FHoTtRcVFcU8XN9jd6WbhihBP
+         DLuxo1heb8OJhgf3LK/GzYhJjeOa06DS6dBSZpGOBoiklhs6OjgiguvSwMYdWOiQULxc
+         fcyTvYIYXiDKWYvotwU8UfJ+lV++dkRyiqt89KLej5yDqzK676BU4s8qbEfFkmir4hSr
+         2Rb6y4zQgb256lzjdpwDwB589qw3JMtiij8++rdl+dRl2u6Do8qktNUIyAKbKDVW/cDc
+         V57g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797894040; x=1798498840;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=igIZwyNoJGRJjGxdv4SEbA1WL6rB1+E2LHQ8Z91D5rY=;
+        b=Gk6+ZkXzhLYTSaRa2ubOWoz8jxR6r55n99QX0uXfXmPV8628LlAc46l+WBulmWMbPs
+         0KhYh4iBcL1sfkrZ/d0q8ATfto7j9nx1friVsplMwmFAumieGUd2WagIdsH+M1V8o+sS
+         z6BmF6I+n/pDgY4ikvHeqLyxH0mizpnie9bj0LhFVf1ISEmJDTqAwCi9asf2QZtHvOBg
+         BbUbsQsIROE3RuOg+JU2e96tJD+b4RjoEOmsE3nGt0mqNlqDxzNaM2pB0YA7UnfjMC5B
+         zUvOxr1TpsiPIRjA4i9pA/T3XkGRSCMhYZt8xZIhSziwx47hAlLWNmJx/yz2ZVOCQBqA
+         EnFg==
+X-Forwarded-Encrypted: i=1; AL+hErEo1ZlYM2+CgVRyER49z4Dum5h8WmYl2EZbrO6kH+aDozGtK4Mj6eldifNUgCTlKoZ4STZoYTu1AKC/S2I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgVXy7gB+hTUcYGK5lwx+X1iJgZYrcvgfpPR8Wv0eumbhkI2DI
+	4S0Oaj8l6pnVRUGlRXDuEEdM9pcCKn92OXUzi+23OzGtMinQxQspRX7w
+X-Gm-Gg: AZFdTZeckYgJ1oBZ0DAMaIWMyny96LvTD2N92zhnNxAErOTXKWpU5L45zpar7btzq15
+	pN/PF+RWYJxKA/JBqy73SjwXMRjCWexLtkHVWlCcT/JRwAC/CFuAccj3bwBUowKnA8MUZAiL7af
+	RHC2EjGNKBsPsBPitrXKMCMBjnoq1oXmYRxH0sHyKQA8AQ2Oyt9/ZsHP9wZFcY+6ZtnYeMZKVft
+	xhMBjGeWLUwiAsRa24YId0tWRpaXIHGpCl3ornz9HEKis/hRfIn7PrMCvvdTEOoUmD3qUaavLhM
+	FE2MWEwj8++sIq+AAqp+2mnElbGDdktS+XfRgln4leagv6zo6yhWz/IKEVbeazJ1O4LbxyCDtp9
+	9M/JxsU7EIPGXZnBO6EPC9SEqVPvUOqVoZkbDHg0Pk2F5Ofgf+YmOOgZQy+0/PGnKqf8C1fFNF0
+	xr0ENcnscO1UV0dsiE1TaOCkFBpJLrFbrxcF1zFJXfxIpttd1O7NLcuP1pin7aVleA53O6wIJLw
+	eSPSyRmrQoSyxxruoEtL+D2aNLzVPH4NnI+mZdExloIXWDdZ9ife29opgEExn5TRFLES2vasZi6
+	mRMEh2wiaE7ZLZD5MpPJmWXyGfG6zaeWIgjGYbvO9WA5wdkMpSblHI+aJJOf40GawzePqyn/z0L
+	IIWTE31gaFHMHOPLxUx4jZkyJX8sSvn+5Vbi6EYg5JLMrI6NpgZaJBAiSgDX4xTSo5rSEEP9MpK
+	FrtNFdNNpaH0fvaFVsOp/5TB4G+RERxPHvwl/LowWEofuUIDGX7m3+8zhkMA7i3pawrQnbTMnoF
+	m8UsU/A6btjareazhCpFIhiEvoS
+X-Received: by 2002:a17:903:2391:b0:2f7:6c4b:e07b with SMTP id d9443c01a7336-2f77237335dmr325955ad.52.1797894038211;
+        Mon, 21 Dec 2026 15:00:38 -0800 (PST)
+Received: from dev-linux (aipl-202-179-69-146.static.ankhnet.net. [202.179.69.146])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19d09asm54927945ad.7.2026.12.21.15.00.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:00:37 -0800 (PST)
+From: Aarav Maloo <aaravmaloo06@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Douglas Anderson <dianders@chromium.org>,
+	Thierry Reding <treding@nvidia.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Aarav Maloo <aaravmaloo06@gmail.com>
+Subject: [PATCH] drm/panel: sharp-lq101r1sx01: Transition to mipi_dsi_*_multi() functions
+Date: Tue, 22 Dec 2026 04:30:22 +0530
+Message-ID: <20261221230022.561-1-aaravmaloo06@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,120 +106,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LKxiSziWpmImVm/j"
-Content-Disposition: inline
-In-Reply-To: <20261221121140.36526-1-matjss3346@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---LKxiSziWpmImVm/j
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Convert the Sharp LQ101R1SX01 panel driver from deprecated MIPI DSI
+helpers to the mipi_dsi_*_multi() variants as described in
+Documentation/gpu/todo.rst. Errors are now logged by the core MIPI DSI
+helpers, simplifying error handling across the write, split-setup,
+prepare, and unprepare paths.
 
-On Mon, Dec 21, 2026 at 01:11:40PM +0100, Mateusz Trzesi=C5=84ski wrote:
-> The C908 implements Zicbom, so the kernel uses cbo.clean and friends for
-> devices that do not snoop the caches. But on this core the data of a
-> clean can still be on its way to the memory after a fence, and even
-> after the write to a device register that follows it. The device then
-> reads what was in the memory before.
->=20
-> On a Siflower SF21H8898 about one of 140,000 packets sent by the CPU
-> left the Ethernet port with 16 to 200 bytes of old memory contents.
->=20
-> In floods of 200-byte packets, with this between dma_map_single() and
-> the write of the descriptor:
->=20
->   nothing     23 bad packets of 3.4 million
->   dma_wmb()   13 of 1.4 million
->   mb()         8 of 1.4 million
->   th.sync.s    0 of 2.0 million
->=20
-> The cache operations for the older T-Head cores end with th.sync.s. The
-> C908 has the same instructions, so use these operations there too. They
-> take precedence over the Zicbom ones. With this patch there was no bad
-> packet in 3.5 million.
->=20
-> An AI assistant (Claude) helped to find the bug, write the patch and
-> test it.
+In sharp_panel_unprepare(), reset dsi_ctx.accum_err before entering
+sleep mode and keep the unconditional msleep(120) so power-down
+continues even if display-off fails, matching previous behavior.
 
-No adverts in commit messages.
+Compile-tested only (arm64, W=1).
 
+Signed-off-by: Aarav Maloo <aaravmaloo06@gmail.com>
+---
+ .../gpu/drm/panel/panel-sharp-lq101r1sx01.c   | 120 +++++-------------
+ 1 file changed, 33 insertions(+), 87 deletions(-)
 
->=20
-> Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
-> Signed-off-by: Mateusz Trzesi=C5=84ski <matjss3346@gmail.com>
-> ---
-> v3:
-> - write the id of the C908 so that it fits into unsigned long on 32-bit
->   kernels too, no other change (warning from the kernel test robot).
-> - v2: https://lore.kernel.org/linux-riscv/20261219133601.1600094-1-matjss=
-3346@gmail.com/
->=20
-> v2:
-> - use the existing T-Head cache operations instead of a new erratum that
->   adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
-> - v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss=
-3346@gmail.com/
->=20
-> I found this with IPsec: the bad packets failed the integrity check, and
-> a capture showed old plaintext, or parts of older packets, where the
-> ciphertext should be.
->=20
-> Tested on 6.18.68 on a Banana Pi BPI-RV2, with CONFIG_RISCV_ISA_ZICBOM
-> enabled too. The speed of NAT and IPsec did not change. On for-next I
-> only built it, because the SoC is not supported in mainline. I have no
-> other board with a C908 (such as the K230) and no errata document from
-> T-Head, so the description is based on the tests.
->=20
->  arch/riscv/errata/thead/errata.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->=20
-> diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/e=
-rrata.c
-> index 6f1c683f0ec0..5e5984b8225b 100644
-> --- a/arch/riscv/errata/thead/errata.c
-> +++ b/arch/riscv/errata/thead/errata.c
-> @@ -24,6 +24,8 @@
->  #define CSR_TH_SXSTATUS		0x5c0
->  #define SXSTATUS_MAEE		_AC(0x200000, UL)
-> =20
-> +#define THEAD_C908_ARCH_ID	(BIT(BITS_PER_LONG - 1) | 0x09140d00)
-> +
->  static bool errata_probe_mae(unsigned int stage,
->  			     unsigned long arch_id, unsigned long impid)
->  {
-> @@ -112,7 +114,11 @@ static bool errata_probe_cmo(unsigned int stage,
->  	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
->  		return false;
-> =20
-> -	if (arch_id !=3D 0 || impid !=3D 0)
-> +	/*
-> +	 * The C908 also has Zicbom, but a fence does not wait until the data
-> +	 * of a cache clean has reached the memory. th.sync.s does.
+diff --git a/drivers/gpu/drm/panel/panel-sharp-lq101r1sx01.c b/drivers/gpu/drm/panel/panel-sharp-lq101r1sx01.c
+index d159b0e4f..9b4f56104 100644
+--- a/drivers/gpu/drm/panel/panel-sharp-lq101r1sx01.c
++++ b/drivers/gpu/drm/panel/panel-sharp-lq101r1sx01.c
+@@ -42,28 +42,14 @@ static void sharp_wait_frames(struct sharp_panel *sharp, unsigned int frames)
+ 	msleep(1000 / (refresh / frames));
+ }
+ 
+-static int sharp_panel_write(struct sharp_panel *sharp, u16 offset, u8 value)
++static void sharp_panel_write(struct mipi_dsi_multi_context *dsi_ctx,
++			      u16 offset, u8 value)
+ {
+ 	u8 payload[3] = { offset >> 8, offset & 0xff, value };
+-	struct mipi_dsi_device *dsi = sharp->link1;
+-	ssize_t err;
+-
+-	err = mipi_dsi_generic_write(dsi, payload, sizeof(payload));
+-	if (err < 0) {
+-		dev_err(&dsi->dev, "failed to write %02x to %04x: %zd\n",
+-			value, offset, err);
+-		return err;
+-	}
+-
+-	err = mipi_dsi_dcs_nop(dsi);
+-	if (err < 0) {
+-		dev_err(&dsi->dev, "failed to send DCS nop: %zd\n", err);
+-		return err;
+-	}
+ 
+-	usleep_range(10, 20);
+-
+-	return 0;
++	mipi_dsi_generic_write_multi(dsi_ctx, payload, sizeof(payload));
++	mipi_dsi_dcs_nop_multi(dsi_ctx);
++	mipi_dsi_usleep_range(dsi_ctx, 10, 20);
+ }
+ 
+ static __maybe_unused int sharp_panel_read(struct sharp_panel *sharp,
+@@ -85,17 +71,15 @@ static __maybe_unused int sharp_panel_read(struct sharp_panel *sharp,
+ static int sharp_panel_unprepare(struct drm_panel *panel)
+ {
+ 	struct sharp_panel *sharp = to_sharp_panel(panel);
+-	int err;
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = sharp->link1 };
+ 
+ 	sharp_wait_frames(sharp, 4);
+ 
+-	err = mipi_dsi_dcs_set_display_off(sharp->link1);
+-	if (err < 0)
+-		dev_err(panel->dev, "failed to set display off: %d\n", err);
++	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
+ 
+-	err = mipi_dsi_dcs_enter_sleep_mode(sharp->link1);
+-	if (err < 0)
+-		dev_err(panel->dev, "failed to enter sleep mode: %d\n", err);
++	/* Reset error to continue power-down even if display off failed */
++	dsi_ctx.accum_err = 0;
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
+ 
+ 	msleep(120);
+ 
+@@ -104,43 +88,30 @@ static int sharp_panel_unprepare(struct drm_panel *panel)
+ 	return 0;
+ }
+ 
+-static int sharp_setup_symmetrical_split(struct mipi_dsi_device *left,
+-					 struct mipi_dsi_device *right,
+-					 const struct drm_display_mode *mode)
++static void sharp_setup_symmetrical_split(struct mipi_dsi_multi_context *dsi_ctx,
++					  struct mipi_dsi_device *right,
++					  const struct drm_display_mode *mode)
+ {
+-	int err;
++	struct mipi_dsi_multi_context right_ctx = { .dsi = right };
+ 
+-	err = mipi_dsi_dcs_set_column_address(left, 0, mode->hdisplay / 2 - 1);
+-	if (err < 0) {
+-		dev_err(&left->dev, "failed to set column address: %d\n", err);
+-		return err;
+-	}
++	mipi_dsi_dcs_set_column_address_multi(dsi_ctx, 0,
++					      mode->hdisplay / 2 - 1);
++	mipi_dsi_dcs_set_page_address_multi(dsi_ctx, 0, mode->vdisplay - 1);
+ 
+-	err = mipi_dsi_dcs_set_page_address(left, 0, mode->vdisplay - 1);
+-	if (err < 0) {
+-		dev_err(&left->dev, "failed to set page address: %d\n", err);
+-		return err;
+-	}
++	if (dsi_ctx->accum_err)
++		return;
+ 
+-	err = mipi_dsi_dcs_set_column_address(right, mode->hdisplay / 2,
++	mipi_dsi_dcs_set_column_address_multi(&right_ctx, mode->hdisplay / 2,
+ 					      mode->hdisplay - 1);
+-	if (err < 0) {
+-		dev_err(&right->dev, "failed to set column address: %d\n", err);
+-		return err;
+-	}
+-
+-	err = mipi_dsi_dcs_set_page_address(right, 0, mode->vdisplay - 1);
+-	if (err < 0) {
+-		dev_err(&right->dev, "failed to set page address: %d\n", err);
+-		return err;
+-	}
++	mipi_dsi_dcs_set_page_address_multi(&right_ctx, 0, mode->vdisplay - 1);
+ 
+-	return 0;
++	dsi_ctx->accum_err = right_ctx.accum_err;
+ }
+ 
+ static int sharp_panel_prepare(struct drm_panel *panel)
+ {
+ 	struct sharp_panel *sharp = to_sharp_panel(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = sharp->link1 };
+ 	u8 format = MIPI_DCS_PIXEL_FMT_24BIT;
+ 	int err;
+ 
+@@ -156,11 +127,7 @@ static int sharp_panel_prepare(struct drm_panel *panel)
+ 	 */
+ 	msleep(150);
+ 
+-	err = mipi_dsi_dcs_exit_sleep_mode(sharp->link1);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to exit sleep mode: %d\n", err);
+-		goto poweroff;
+-	}
++	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
+ 
+ 	/*
+ 	 * The MIPI DCS specification mandates this delay only between the
+@@ -172,24 +139,12 @@ static int sharp_panel_prepare(struct drm_panel *panel)
+ 	*/
+ 
+ 	/* set left-right mode */
+-	err = sharp_panel_write(sharp, 0x1000, 0x2a);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to set left-right mode: %d\n", err);
+-		goto poweroff;
+-	}
++	sharp_panel_write(&dsi_ctx, 0x1000, 0x2a);
+ 
+ 	/* enable command mode */
+-	err = sharp_panel_write(sharp, 0x1001, 0x01);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to enable command mode: %d\n", err);
+-		goto poweroff;
+-	}
++	sharp_panel_write(&dsi_ctx, 0x1001, 0x01);
+ 
+-	err = mipi_dsi_dcs_set_pixel_format(sharp->link1, format);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to set pixel format: %d\n", err);
+-		goto poweroff;
+-	}
++	mipi_dsi_dcs_set_pixel_format_multi(&dsi_ctx, format);
+ 
+ 	/*
+ 	 * TODO: The device supports both left-right and even-odd split
+@@ -198,28 +153,19 @@ static int sharp_panel_prepare(struct drm_panel *panel)
+ 	 * put in place to communicate the configuration back to the DSI host
+ 	 * controller.
+ 	 */
+-	err = sharp_setup_symmetrical_split(sharp->link1, sharp->link2,
+-					    sharp->mode);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to set up symmetrical split: %d\n",
+-			err);
+-		goto poweroff;
+-	}
++	sharp_setup_symmetrical_split(&dsi_ctx, sharp->link2, sharp->mode);
+ 
+-	err = mipi_dsi_dcs_set_display_on(sharp->link1);
+-	if (err < 0) {
+-		dev_err(panel->dev, "failed to set display on: %d\n", err);
+-		goto poweroff;
++	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
++
++	if (dsi_ctx.accum_err) {
++		regulator_disable(sharp->supply);
++		return dsi_ctx.accum_err;
+ 	}
+ 
+ 	/* wait for 6 frames before continuing */
+ 	sharp_wait_frames(sharp, 6);
+ 
+ 	return 0;
+-
+-poweroff:
+-	regulator_disable(sharp->supply);
+-	return err;
+ }
+ 
+ static const struct drm_display_mode default_mode = {
+-- 
+2.56.1
 
-If Zicbom isn't usable here, do we need to force disable it so that
-checks for it return false?
-
-> +	 */
-> +	if (arch_id !=3D THEAD_C908_ARCH_ID && (arch_id !=3D 0 || impid !=3D 0))
->  		return false;
-> =20
->  	if (stage =3D=3D RISCV_ALTERNATIVES_EARLY_BOOT)
->=20
-> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
-> --=20
-> 2.47.3
->=20
-
---LKxiSziWpmImVm/j
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymvcQAKCRB4tDGHoIJi
-0hbrAQCSQdBst5PsujiY2GhOBRwJzPEYMSqTf1RKgrmIoP2y4gD9EeTlavaIv+MM
-Cqq2c+dEMx4oZDz6LZTxwaw2lJM9iQA=
-=IkPa
------END PGP SIGNATURE-----
-
---LKxiSziWpmImVm/j--
