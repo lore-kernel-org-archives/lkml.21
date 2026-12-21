@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886624;
-	b=JOwk6QY5PJv8bf7DvJ9TwrZsvSjo1UgBGG68Fmeu3tBpdMLifGvs1QAAraB6pqP/NeKn
-	 BYOkHUg/VWj6rU745u3jcc3c+ssdH2HQxzQK2qV6TZ5GYB0PapIdlYnHWnisueF4i+uRQ
-	 19JDGC1mFYPzUsxKkS9znTILhkYoXqkcRMB5BB6FFsoMYdmJ59Qkh3Q8RCLkwX1mdtKqy
-	 3c/gcdc7ZNUhZbV95xJRFgeEEt7THfPwCBZeaUHcuUm+W6Ibo1sbEjkHCq/dPUywPaSvm
-	 yHGhib8VFG8olvkB/gMkI9EOOe6AOj0qd7q7ruEVpD25swGQRIG0w8MKAyBOV20chzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886624;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
-	b=bcWekr4JBVlw1CrWnJj5gj6xbzCtNgQh9nqFS6F/6f+5iktDFNsHQyaemG1qY2sJlgja
-	 ebLz6RztTVnINX7P5XPrcGXqlBbdb2/sTcYX6Apy5a/IoewqmStnpeiwqstCyZRoKlSvn
-	 jzQey9k1FCiIPLnHXq4O3bazzvRE45pKBPyYgrQgfgASbiLR8v/q669Z8kr2JSFdMFD94
-	 gxmkO4lMEeFxGfn0vpHfk5HSm4NWuITPCgvYTFZzL6I+J+YhAECo/EkyAE4rUs8eWhn+h
-	 t58F1CJRCUBhEvrattv2N0o5mNdO4PRd+HpkyuTWf1AteTVa2cQAzYJdn4eQAb6VzJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9529A606A31A;
-	Mon, 21 Dec 2026 20:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9529A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797886734;
+	b=2/uM7XqTdZYFcOaa0vx6kl61671YJmWVCZcFESFU+MniooAJKlHhlErRHV3vmMIMcQkW
+	 1ipSrE9/sNBxf46G61ojIWX+IhUUEG4/e47+QpKDQ8z/5Qr8x7cSsIonhC6Rvki0IQzh/
+	 E8mgkj4oLSqxBRWikOGKUPv8RdrS+pZXyQuCLMUFKG2WzV2eZzkuMW5kaVtIxkjCtazs/
+	 R6DK/4r7x/1xkdhi9EMQec5pubqVTCh0bb7BbidKpNNBVdkEgXc4fhnCPYqVZA41BF1AA
+	 Oz7psLRXjBXpxxWkdQkz48dwIIUjundiYj/xQYtfvqRYujM8Sm8l6V4RS7MOqJwlRfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886734;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+	b=2QzD6NQirLuQcH4N+I5JF74dfkfip63X0Ug63+xyOh0QppOpJ/iU0W1lTKxzwagbdYDS
+	 jwcBCNNAxkqV/hS1peMFsNDj5dKIjpxYIGcyKW6Kq7WmOKRmz6KruMcIP6f2f5uu5YeGq
+	 dmrHu9E57Pfo5kEnIb9HD62YgvQbVBCstDUuN+13gkNNWdZCC2Xl8XAlF/d1zCJ7knrhk
+	 jSO5DmKL1Fg91gY4ToW+wYDhCJiDYiBjJXX9OXfEHsGeJoRJ4H8qI08tkFEwOCnnfepU/
+	 12Kbjfxrv247jGwqFF0O7maeOjbUSM8JKKiPZ1EDk99pyDz559YLPr3JkClyXVltO2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6105A606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 20:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6105A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86649c36fa0so143442a34.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:58:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797886733; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eq90vAqAvHJkXVpIQsHPYiAPWJoLhvR1sIMEuFQSUOdVQS7YiwNPXH4sbFSHyZbV1L
+         aLkdntBetgCaKwUwun9FusbYogTDNQz9vOfWHz5uVX4Hr95GP9nWofyhA+caMuUSJKH0
+         T7PnB06IgnTM4UGbb9H6WAK0Hc25v9T7YeFkBr5cMicsmh6UIvswPZ2TtgEfTHhpVyiQ
+         k2W+W5MLxb3qJOP6ZkqCcf0LJ9dXgJvV7aPqIlnXfkSbcGYmDJIvd792KfqRGCnhAFLq
+         1XPkkqCzHNaAMBxL92ICvGWvUoDeXkXVUn+t7H4OfIvUDNJlEfqZphI/18EGX4I12VsW
+         WlVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+        fh=kSHhNwXhHMb0iORT9v1RpvxGrPIbSjcCNJJFcffZ784=;
+        b=ILFUOtuIRII5kT/27v0LoreffR08ymQGaR1OjqVd5uwqU3Ni75/1x17DJUaU2+1uS4
+         BJwjMTRnlXRNM1O1l0S5TKzWsJZBKro3k426IWpRmtJwU0MoT/+E3PZNzaWvooaIHP9O
+         /Mj1gagHfSqXSjd0ItoTTW3dEx0esT5SgOnkgq8qnizhpwHpgKw1HS9aLk/rlFkG7Nab
+         B3KjiVIzOpf3u0mS1jv/V5NUjFByWVNL/nUUa2CSCVpSSFrtOpPPD9il0l+DIxIu4/8Y
+         WXPtlYF4XagREjSpcoHrMIensYZUGGukB2pjMZV1UF/5cNkgthb3D4QMWqJ+C9pgPiSS
+         BloQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
-	b=mQ7b1DfhumVjOpP2nLWaj/5LtGlPikYJnIQ6eDe500QE+lvqx0mPjjUh8yu/Hy
-	aO1n8wvFv0ZK1anG07TcwH/WftEi+8AxDmh5MsirBhWDgCqv51eeFZGBy6LvVifQ
-	bGbOI8K6DqBKm7RVzsrTGWfEJaRpXSy7T2sl199HUSUSM=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgA35BuZkilrRki_AA--.13056S2;
-	Tue, 22 Dec 2026 04:56:57 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wA3IVuVkilr2_kyAQ--.47490S2;
-	Tue, 22 Dec 2026 04:56:55 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: mwifiex: convert dfs_chan_sw_work to wiphy_delayed_work
-Date: Tue, 22 Dec 2026 04:56:54 +0800
-Message-ID: <179788661457.243262.17590930452956896664@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=google.com; s=20260707; t=1797886733; x=1798491533; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+        b=CFdjcV5oU3RsODfpzOY87B6sB5BXBmvb0Y2xCOzknsKao2aGQS3iD02Jo2E8XP9z/V
+         bNYFvm1XvQb/BMHmT5LBcbB8ss1KwmRh/8dWmgfdTBrFCZ4EmiCq7gcPE1By5eN//QxP
+         NGfbI0gPYbYULudc2oqjueEyl0kOGKS2N/t5mHzfxRB9o4+//y+sUSVfOfS9FQtxLsHT
+         Ye38lSV/JeSNA4Fp8z4tUng8mfV66WKO+fjoaGiI9nwM+y8MuZAYQucUsVAZPdRqC0A4
+         K65vaxKEFo2dUUWnnj4KWTjC/QVU9yAig9EYN1MwZxm1Um5AqoLA6ImUiP/IMMntMOvc
+         j0wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797886733; x=1798491533;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+        b=UF7BGd09qAnNN8sDldlckvT5c/eixOrPrF6jhJGAlhXvmEQIwuLizGBagVQpJECh+H
+         1FEaNM+1a2bIcndOxqKmkTDUATViqhxQGpCS+6Q+s/2bOzWGZZo7o7EgRryhQHmXR3Uy
+         a+AmJyDrfRsbVai2BCzr8l3RJ2t1sPGVKueK9/TryEC+/NYKPPW5YZMnFX/6cM5OTuo/
+         JustWs5e89ObrRhWqLWqNSWFjDRO6fELRYVqGVl+J1NI2FsuEsWbXXvZhhyrGNcxzcon
+         2XMBMUwdObd/cIscx7dlS/nYJakOIrinbIJRVMoNajlQxMs7Xrs1ZledlGjzf0a/sMZj
+         9C6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHPKUnY15pEQgCsgxbHoLhLYUHa9ti1fwTjri+eyA+DwpKz/2OPdT6cgUVHDsTXHLINeoYmsJaKCCxPePo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP/2FqTxa7tGMMqIp91eJIWT/Xz0NsT78ZeI/aE3H1SaXprQTQ
+	d/QQ0PufM30+riET7S/MPg+6ANoMy2rOyqD8sLdPpaBHCNld9edm4jkpEjTvUtejl1OmHZLRUrW
+	N58N9FBaelw3B0Om0+7ZATEzXClpExmoB11EZZoiJ
+X-Gm-Gg: AZFdTZeJnoLbJmfUri8gGQyowHBVVqZpeujKKMrw6kanZ7Kyz/HABCiqSOZCNloJ40k
+	9pPoKXDvj7hXclw9w+TiKT7xYxv6fBDoRMYHQ0b0f+kuVRZ3yMuv7UTNkMq3v5+ssP0A9swmuXV
+	zlvqF6YNvtVkuqLrUV4e8mSlmuAILMOjSUnCPugbk7cpHpjD7Kk0rkZQaD1sT2OrvxS75JDd04c
+	oVMiWW9pgNkEUOnVxAssHrwtudhelwlTjYDNg+8izykbEWOkqWAleDNJwr5I3a+ZyXp9YD2NmkD
+	eBwERX9BOJZeMc5U1GRmHWAABEWwPZrzKhXbO3geFzqvd+wy+SPP/FYorQc4zzjE6N1htj4Fu0G
+	zfmfX+IqS4uDq7d0o58uTRG++V8pNpCA3kfYX0NRILW9P5pV0+rPniGfVyRz7clcHmfCKopD8YL
+	pR3xEm8ShgkmbYFgEq1IZ1y9X3votF+KcXKJtl
+X-Received: by 2002:a05:6830:84a2:b0:864:4cf7:f4f2 with SMTP id
+ 46e09a7af769-8667b50c24cmr886014a34.25.1797886732873; Mon, 21 Dec 2026
+ 12:58:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,179 +105,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgA35BuZkilrRki_AA--.13056S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw4fAw1ktF1Duw1UZFy8uFg_yoWxCFy3p3
-	98Ary8Gw48Jr4UK3yDJ3W8ZFyagw15K3W2kr4Iyw1F9w1fAwn8Ww10ga4F9FW5JrWvgr1Y
-	yFWvqFZrJF1vvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07U83ktUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGspRzUF1AAAsk
+References: <20261216182337.2106581-1-mrungta@google.com> <20261216182337.2106581-2-mrungta@google.com>
+ <86zeu4tfge.wl-maz@kernel.org>
+In-Reply-To: <86zeu4tfge.wl-maz@kernel.org>
+From: Mayank Rungta <mrungta@google.com>
+Date: Mon, 21 Dec 2026 12:58:40 -0800
+X-Gm-Features: Aa3M54q7tikr8BFNok73_uBYuRYjMXHcb09w59Vw64FuFltGcvSqtscFMUyoROw
+Message-ID: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
+Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against
+ concurrent affinity updates
+To: Marc Zyngier <maz@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Douglas Anderson <dianders@chromium.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mwifiex_del_virtual_intf() is called with wiphy_lock(wiphy) held (both
-from cfg80211 and mwifiex_uninit_sw()) and calls
-destroy_workqueue(priv->dfs_chan_sw_workqueue), which flushes any
-pending or running mwifiex_dfs_chan_sw_work_queue().  Meanwhile,
-mwifiex_dfs_chan_sw_work_queue() acquires wiphy_lock(priv->wdev.wiphy)
-around cfg80211_ch_switch_notify(), causing a deadlock on wiphy->mtx
-during interface teardown or driver removal.
+On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wrote=
+:
+> [...]
+> > @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(stru=
+ct irq_data *d)
+> >       range =3D get_intid_range(d);
+> >
+> >       /*
+> > -      * The workaround is needed if the IRQ is an SPI and
+> > -      * the target cpu is different from the one we are
+> > -      * executing on.
+> > +      * The workaround is needed if the IRQ is an SPI and the target C=
+PU is
+> > +      * different from the one we are executing on. Because handle_fas=
+teoi_nmi()
+> > +      * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI=
+ NMI can
+> > +      * race with gic_set_affinity(); always apply the workaround in t=
+hat case
+> > +      * to avoid reading effective_affinity locklessly (IRQD_PER_CPU i=
+s
+> > +      * immutable while active).
+> >        */
+> >       return (range =3D=3D SPI_RANGE || range =3D=3D ESPI_RANGE) &&
+> > -             !cpumask_test_cpu(raw_smp_processor_id(),
+> > -                               irq_data_get_effective_affinity_mask(d)=
+);
+> > +             ((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
+> > +              !cpumask_test_cpu(raw_smp_processor_id(),
+> > +                                irq_data_get_effective_affinity_mask(d=
+)));
+>
+> I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
+> rare and few, SPI NMIs are almost non-existent, and those that would
+> eventually be global are a count of exactly *one*.
+>
+> Please keep things simple.
+>
 
-Convert priv->dfs_chan_sw_work from a dedicated workqueue and
-delayed_work to wiphy_delayed_work, which runs with wiphy_lock() held
-and can be cancelled safely under wiphy_lock() via
-wiphy_delayed_work_cancel() before unregistering the netdevice.
+Makes sense. I will drop the irqd_is_per_cpu() check and simplify this
+to just in_nmi() in v6.
 
-Fixes: 076fc8775daf ("wifi: cfg80211: remove wdev mutex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+> >  }
+> >
+> >  static void gic_eoi_irq(struct irq_data *d)
+> > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
+> >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
+> >  {
+> >       /*
+> > -      * No need to deactivate an LPI, or an interrupt that
+> > -      * is getting forwarded to a vcpu.
+> > +      * No need to deactivate an LPI, or an interrupt that is getting
+> > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_nm=
+i()
+> > +      * runs EOI without desc->lock while sibling state bits may updat=
+e
+> > +      * concurrently (e.g. during affinity migration).
+> >        */
+> > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
+> > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_to_=
+vcpu(d)))
+> >               return;
+>
+> As I said above, I don't think this belongs here. Either the helpers
+> are always safe and the annotation belongs to the helper, or this
+> isn't safe at all.
+>
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+Understood. I will drop the data_race() annotations from irq-gic-v3.c
+and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
+whether the helper in include/linux/irq.h should be annotated.
 
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/net/wireless/marvell/mwifiex/11h.c    |  8 +++---
- .../net/wireless/marvell/mwifiex/cfg80211.c   | 27 +++++--------------
- drivers/net/wireless/marvell/mwifiex/main.h   |  6 ++---
- 3 files changed, 13 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/11h.c b/drivers/net/wireless/marvell/mwifiex/11h.c
-index 032b93a41d99..1c55dbbda8fa 100644
---- a/drivers/net/wireless/marvell/mwifiex/11h.c
-+++ b/drivers/net/wireless/marvell/mwifiex/11h.c
-@@ -263,10 +263,12 @@ int mwifiex_11h_handle_radar_detected(struct mwifiex_private *priv,
-  * bss config structure, restart AP and indicate channel switch success
-  * to cfg80211.
-  */
--void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
-+void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
-+				    struct wiphy_work *work)
- {
- 	struct mwifiex_uap_bss_param *bss_cfg;
--	struct delayed_work *delayed_work = to_delayed_work(work);
-+	struct wiphy_delayed_work *delayed_work =
-+		container_of(work, struct wiphy_delayed_work, work);
- 	struct mwifiex_private *priv =
- 			container_of(delayed_work, struct mwifiex_private,
- 				     dfs_chan_sw_work);
-@@ -288,7 +290,5 @@ void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
- 
- 	mwifiex_dbg(priv->adapter, MSG,
- 		    "indicating channel switch completion to kernel\n");
--	wiphy_lock(priv->wdev.wiphy);
- 	cfg80211_ch_switch_notify(priv->netdev, &priv->dfs_chandef, 0);
--	wiphy_unlock(priv->wdev.wiphy);
- }
-diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index a30fd0c936e1..c2b924dacc74 100644
---- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -3167,17 +3167,8 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
- 
- 	INIT_DELAYED_WORK(&priv->dfs_cac_work, mwifiex_dfs_cac_work_queue);
- 
--	priv->dfs_chan_sw_workqueue = alloc_workqueue("MWIFIEX_DFS_CHSW-%s",
--						      WQ_HIGHPRI | WQ_UNBOUND |
--						      WQ_MEM_RECLAIM, 0, dev->name);
--	if (!priv->dfs_chan_sw_workqueue) {
--		mwifiex_dbg(adapter, ERROR, "cannot alloc DFS channel sw queue\n");
--		ret = -ENOMEM;
--		goto err_alloc_chsw;
--	}
--
--	INIT_DELAYED_WORK(&priv->dfs_chan_sw_work,
--			  mwifiex_dfs_chan_sw_work_queue);
-+	wiphy_delayed_work_init(&priv->dfs_chan_sw_work,
-+				mwifiex_dfs_chan_sw_work_queue);
- 
- 	mutex_init(&priv->async_mutex);
- 
-@@ -3200,9 +3191,6 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
- 	return &priv->wdev;
- 
- err_reg_netdev:
--	destroy_workqueue(priv->dfs_chan_sw_workqueue);
--	priv->dfs_chan_sw_workqueue = NULL;
--err_alloc_chsw:
- 	destroy_workqueue(priv->dfs_cac_workqueue);
- 	priv->dfs_cac_workqueue = NULL;
- err_alloc_cac:
-@@ -3245,6 +3233,8 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
- 	if (netif_carrier_ok(priv->netdev))
- 		netif_carrier_off(priv->netdev);
- 
-+	wiphy_delayed_work_cancel(wiphy, &priv->dfs_chan_sw_work);
-+
- 	if (wdev->netdev->reg_state == NETREG_REGISTERED)
- 		cfg80211_unregister_netdevice(wdev->netdev);
- 
-@@ -3252,11 +3242,6 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
- 		destroy_workqueue(priv->dfs_cac_workqueue);
- 		priv->dfs_cac_workqueue = NULL;
- 	}
--
--	if (priv->dfs_chan_sw_workqueue) {
--		destroy_workqueue(priv->dfs_chan_sw_workqueue);
--		priv->dfs_chan_sw_workqueue = NULL;
--	}
- 	/* Clear the priv in adapter */
- 	priv->netdev = NULL;
- 
-@@ -4086,8 +4071,8 @@ mwifiex_cfg80211_channel_switch(struct wiphy *wiphy, struct net_device *dev,
- 	       sizeof(priv->beacon_after));
- 
- 	chsw_msec = max(channel_sw->count * priv->bss_cfg.beacon_period, 100);
--	queue_delayed_work(priv->dfs_chan_sw_workqueue, &priv->dfs_chan_sw_work,
--			   msecs_to_jiffies(chsw_msec));
-+	wiphy_delayed_work_queue(wiphy, &priv->dfs_chan_sw_work,
-+				 msecs_to_jiffies(chsw_msec));
- 	return 0;
- }
- 
-diff --git a/drivers/net/wireless/marvell/mwifiex/main.h b/drivers/net/wireless/marvell/mwifiex/main.h
-index 5dd01bacc7cb..5564abb093b9 100644
---- a/drivers/net/wireless/marvell/mwifiex/main.h
-+++ b/drivers/net/wireless/marvell/mwifiex/main.h
-@@ -673,8 +673,7 @@ struct mwifiex_private {
- 	struct cfg80211_chan_def dfs_chandef;
- 	struct workqueue_struct *dfs_cac_workqueue;
- 	struct delayed_work dfs_cac_work;
--	struct workqueue_struct *dfs_chan_sw_workqueue;
--	struct delayed_work dfs_chan_sw_work;
-+	struct wiphy_delayed_work dfs_chan_sw_work;
- 	struct cfg80211_beacon_data beacon_after;
- 	struct mwifiex_11h_intf_state state_11h;
- 	struct mwifiex_ds_mem_rw mem_rw;
-@@ -1647,7 +1646,8 @@ struct sk_buff *
- mwifiex_clone_skb_for_tx_status(struct mwifiex_private *priv,
- 				struct sk_buff *skb, u8 flag, u64 *cookie);
- void mwifiex_dfs_cac_work_queue(struct work_struct *work);
--void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work);
-+void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
-+				    struct wiphy_work *work);
- void mwifiex_abort_cac(struct mwifiex_private *priv);
- int mwifiex_stop_radar_detection(struct mwifiex_private *priv,
- 				 struct cfg80211_chan_def *chandef);
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Thanks,
+Mayank
