@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873458;
-	b=sFhBkNZuHKOdUFXkrB/AK1uS3hS6Uz90ZeY9oFpIYWlmFtHblvAfhKHv0Fl8iJyyviq8
-	 N+Kuw6+OVWzgrU4FkuEvXg5iWUlibd44PZcPYXTUVqyVO39DwGc3prC+ZmLgA9YW4PF/m
-	 EsWChJJ7hukZUool2Of49AWRbjPFbPnI7OB0XKcf2gaJvqylB8LQLZ0A9h0TXTjeaxJ7j
-	 fq19PDgNdbKLYyoXJS/iR/9KVCtJevri7EPZTU4qA6mhVxri/eAodr5iYEsV5f5Ti+HKk
-	 zQPWIC4jBKF/XMAyAgEJfD4mX2HlDDHOBIUl9yZlqZ6yb7ajD9TMmIcW6JJ80J/gzqQ==
+	t=1797873474;
+	b=Q19xcquBbY/Un5ZtYxrz+O4vy6lTw6+xuMiUiLKlV5f77Xf+lCMBZ1xRT0tdcUS/zxzY
+	 mSepg9tMQsbEJh//MX6s67bKcs33P4GqMiSZM8zPNa3XntDVRoevFEctVY8k8/JbAo+UD
+	 NbI5v/Xjl99AN3YrAJhj6Qam9ApKXZ2SD5HpZWHMzGCG7C+Hk0vfj1z/0npRZhvO19tdq
+	 55kpObLXFykPjweB0ajc8O3C79qxWyx9zY66UWDr4tHS+prLRpiNHN3/Y1cEvmCrA29iW
+	 Q08LWkYyX8Y4+TW/KcaDgNZiT9ECKQj/4BnB4bBj8LXLV5yHo9IYafgnX1IBxMLn+CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873474;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
-	b=iCxJ6s87MvpHM080c/bywzG6RSar70GcOSx6dTZvsC7sX3OPnVGVB+LdsykaAxEhFdO+
-	 yXu7AFLCalTAsB3rjt0DjjODJu/VBtJd7j/kBgljASoXhppVbOq7AHbD2+MuiPoKI/mB5
-	 KCuE4T7Mq55gjkcKFCajtLDXiux7t49e0z2M/ku11BwBwVZZMcYtl+4h881Ed16K/mFER
-	 hbCKgP7rsTyetq1oW5e9vVwo4ViS9HpOPEVpNQe7rXe6lY50lzfydyK9iXss/gEPJRHt3
-	 LptcxCfjkuVPG97cvWZBJHf4uGZRuXf3Evx3vRK66E2Sy/CRZRIUbHt46Pvxe0zgePw==
+	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
+	b=JZfhvaiNH8fduOl0j5W5/iRuYGGCAtGFIpSIrA4o63ssWMZxh8JJmzyvVkqkJrmig/wR
+	 VtDYwLtv2NLw5znUp8jqDlen+khLfb5ruhW9zv4hIOxKZpAFGDN+BXblv8pO9UU8REmxn
+	 c6+t/Ap/hE1VVsYo9l8kWiJcyxccKc2UjTfZz77gRnUykwW/TuhbmqMqtpvR5WeexX4gu
+	 U0cxJkfcWJ0ETbyx7i3SGldyV9AIQig7LGw2ERr/i8ZP1cJYDnbDKU9eXAsd78yNpZy9+
+	 0VZi/+9ujZYDTj3LaG7R1TLxgW8sYgprjuxX/BpctVu4XeLQrmCdfDIZa/jpKoULkxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFBB6081B87;
-	Mon, 21 Dec 2026 17:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0402B6081B87;
+	Mon, 21 Dec 2026 17:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FAAF1F000DA;
-	Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69801F000D9;
+	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873457;
-	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
+	s=k20260515; t=1797873473;
+	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+BLXEnN/QZRf5gcLVmL5omDNgCNhiWRyMnG6B8nQWpuVw+ppIHOcrYAcuXU4gFwU
-	 aHjsuBQrBbmroJga3g11UP6dAnzE7ibJUesvrgyz1TlrzBcISr5M43Q2Tgsyc8aKPj
-	 fPFgWla3+YEe64XoVxLZ561cILJvypEipaHBabiaqgX88/BtaJ2N2WQA/OaoHYVW5i
-	 cwZkWCHYPX8jbORuwbwk7bIpKyTRlLeyA1WcT6EXhuIgN6oBzDpa1p7aeN5TkoWbvf
-	 0s1ozYKBnea9uW5Xq0hywZ8yv3tZa8+wqmH/Hka72R69cTD8WdLMBqDXtNka0lRkqG
-	 NNqPpbXnxUyrg==
+	b=CR23m3RQQHdkbgHcVkFu1kQDf2YfgJNm7vX+FrByg8Lfml0EVBeTJo3BI0LpRRHxs
+	 Gp3WUM3o0hYlqcUfAl2AukA2CechuXezt70xO+2JKxlAXqCjdFgy6mchOZFMCRIWem
+	 aT7tMBIXVjNKJwDM92bFalPGSIe2JOegfYfdWnm3xyCBDCH5jfZGygyVDURnooKd+I
+	 NLmqXXd9dxqbkYS1eMo05ydx940CMj2CKUm62VAdpBQmuuAiX0/PkTSW2tc/aiufNM
+	 cA/d7s+Rq7C+eFXf5hdItk3ZmMdF42XkVXHoY1sPYGEJWw3V4+/5O6iWk+fTYo2eOI
+	 l969cUBrJRilw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: JJ Gault <jgault87@gmail.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Pedro Fonseca <pedro@fonseca.com.pt>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	mathias.nyman@intel.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: Intel: soc-acpi-intel-arl-match: Add RT713 + dual RT1320 support
-Date: Mon, 21 Dec 2026 11:50:54 -0500
-Message-ID: <20261221171316.1184659-139-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: Unlock for command abort polling
+Date: Mon, 21 Dec 2026 11:51:03 -0500
+Message-ID: <20261221171316.1184659-148-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,312 +72,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: JJ Gault <jgault87@gmail.com>
+From: Michal Pecio <michal.pecio@gmail.com>
 
-[ Upstream commit 51dc835b59caca983ed27065233be4b81cd8ac14 ]
+[ Upstream commit bbb013bc73bd32d95d2aa3f130db323336759c2a ]
 
-Add a SoundWire machine-driver match entry for boards with an RT713
-(SDCA "VB" jack/dmic variant) on link 0 and two RT1320 speaker amps
-sharing link 2 (distinguished by unique_id 0/1, left/right).
+xhci_abort_cmd_ring() requests abort, waits for the CRR bit to clear,
+drops xhci->lock and waits for the Command Ring Stopped event.
 
-This exact codec pairing is already supported on Panther Lake
-(ptl_sdw_rt713_vb_l2_rt1320_l13) and Lunar Lake
-(lnl_sdw_rt713_vb_l2_rt1320_l13); Arrow Lake was missing the
-corresponding entry, so affected boards fell back to the generic
-skl_hda_dsp_generic driver and only exposed HDMI outputs.
+The CRR wait timeout is 5 seconds as suggested by xHCI 4.6.1.2, which
+means that if the xHC fails to complete the operation at all, we poll
+with the lock held and IRQs disabled for several seconds. If any other
+CPU tries to acquire the lock, it will spin likewise. IRQs get delays,
+drivers log errors, tasks freeze, it's a mess.
 
-Confirmed on an MSI Raider 16 Max HX B2WI (MS-2651): the kernel now
-correctly identifies the hardware and no longer falls back to the
-generic HDA driver.
+So drop the lock earlier, before waiting for the CRR bit. It should be
+safe - the sole caller sets cmd_ring_state to CMD_RING_STATE_ABORTED
+before calling us, which will prevent others from ringing the command
+doorbell and interfering with the abort. Queuing new commands during
+this time poses no danger, and if the command we try to abort actually
+completes concurrently, existing code already needs to deal with this.
+And in my testing it does - it's trivial to trigger this on ASM1042,
+where Address Device can't be aborted, but it completes as soon as the
+offending device is unplugged, including during abort attempt.
 
-No dedicated topology has been built for this link0/link2 layout yet,
-so sof_tplg_filename is set to a placeholder ("sof-arl-dummy.tplg")
-rather than pointing at an existing but unrelated topology, per review
-feedback.
+Note that the lock still covers reinit_completion(), so it won't race
+with complete() being called by the event handler. And works are not
+reentrant, so another timeout can't expire while the lock is dropped.
+We will configure timeout anew when restarting the ring.
 
-Signed-off-by: JJ Gault <jgault87@gmail.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20261002011532.3468261-3-yung-chuan.liao@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+One other difference is that now we also drop the lock if abort fails.
+This too should be harmless. Commands queued during this time will be
+released like any other pending commands. If the aborted command does
+complete before we regain the lock, it's a waste, but not regression.
+
+Reported-by: Pedro Fonseca <pedro@fonseca.com.pt>
+Link: https://lore.kernel.org/linux-usb/16f65081-5a3c-4c30-9811-9017796a3373@fonseca.com.pt/
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261009151624.618967-3-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit to 7.3.6 (**YES**). It adds one ACPI
-match-table entry for an existing driver, so it falls under the device-
-ID/quirk exception. Without it, the MSI Raider 16 Max HX B2WI has no
-speakers, headphone jack or mic on this tree. Every symbol and helper
-the entry uses already exists here, and the patch applies cleanly on its
-own.
+# usb: xhci: Unlock for command abort polling (mainline bbb013bc73bd3),
+checked against v7.3.6
+
+**Verdict: backport to this tree.** It fixes a hard lockup that a user
+hit twice, caused by a 5-second busy-wait with a spinlock held and IRQs
+off. The change is 12 lines added and 10 removed in one function, it
+applies cleanly, and every function involved is byte-identical to the
+upstream pre-image.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Record: subsystem is `ASoC: Intel: soc-acpi-intel-
-  arl-match`; the verb is "Add"; it adds a SoundWire machine match for
-  RT713 (VB) on link 0 plus two RT1320 amps on link 2 for Arrow Lake.
-- **1.2 Tags.** Record: SoB from JJ Gault (author), Bard Liao (Intel
-  SoundWire/SOF developer) and Mark Brown (ASoC maintainer); `Link:` to
-  patch.msgid.link `20261002011532.3468261-3`. There are no Reported-by,
-  Tested-by, Fixes or Cc: stable tags.
-- **1.3 Body.** Record: ARL boards with this codec pairing fall back to
-  `skl_hda_dsp_generic` and expose only HDMI outputs. The same pairing
-  is already supported on PTL and LNL. The author confirmed the fix on
-  an MSI Raider 16 Max HX B2WI (MS-2651). The topology name is a "dummy"
-  placeholder, per review feedback.
-- **1.4 Hidden fix?** Record: yes, in effect. It is phrased as "add
-  support", but it is the same kind of change as a device-ID or quirk
-  addition: audio is missing on a shipping laptop.
+- **1.1 Subject.** Record: subsystem is `usb: xhci:`. Action verb is
+  "Unlock". It claims to drop `xhci->lock` before the command-abort CRR
+  polling, so the driver no longer spins for up to 5 s with IRQs
+  disabled.
+- **1.2 Tags.** Record:
+  - Reported-by: Pedro Fonseca (a real user).
+  - Link: to the lore bug report.
+  - Signed-off-by: Michal Pecio (author), Mathias Nyman (xHCI
+    maintainer), Greg Kroah-Hartman.
+  - Link: to the patch.msgid of v2 02/11 in Mathias's usb-next series.
+  - No Fixes:, no Cc: stable, no Tested-by: or Reviewed-by:.
+- **1.3 Body.** Record:
+  - Bug: if the xHC never clears CRR after an abort request,
+    `xhci_handshake()` polls for 5 s while holding `xhci->lock` with
+    IRQs disabled. Other CPUs spin on the lock, including from hard IRQ.
+  - Symptom, in the author's words: "IRQs get delays, drivers log
+    errors, tasks freeze, it's a mess".
+  - The author argues the change is safe: `cmd_ring_state` is ABORTED,
+    so nobody else can ring the doorbell; `reinit_completion()` stays
+    under the lock; the delayed work cannot re-enter.
+- **1.4 Hidden fix?** Record: this is plainly a fix. The reporter got
+  NMI watchdog hard-LOCKUP splats.
 
 ## Phase 2: Diff analysis
 
-- **2.1 Inventory.** Record: one file, about 70 lines added, nothing
-  removed. It adds data only: the `jack_dmic_endpoints[]`,
-  `rt713_vb_0_adr[]`, `rt1320_2_lr_adr[]` and
-  `arl_rt713_vb_l0_rt1320_l2[]` tables and one `snd_soc_acpi_mach`
-  entry. No functions change.
-- **2.2 Before and after.** Record: before, SOF's machine select finds
-  no match and the board falls back to HDA generic (HDMI only). After,
-  the board matches the `sof_sdw` entry, but only if a device in the
-  RT712-VB family is present (`machine_check`).
-- **2.3 Category.** Record: (h) hardware enablement through a match-
-  table entry.
-- **2.4 Quality.** Record: it mirrors the existing LNL
-  `lnl_sdw_rt713_vb_l2_rt1320_l13` and PTL entries. Two things limit
-  mis-matching on other boards:
-  - Matching needs all four conditions: link 0 and link 2 present, RT713
-    at 0x713 on link 0, RT1320 with uid 0 and uid 1 on link 2, and the
-    VB `machine_check`.
-  - The new entry sits before `arl_rt722_l0_rt1320_l2`, but RT722 boards
-    cannot match it because their part ID differs.
+- **2.1 Scope.** Record: one file (`drivers/usb/host/xhci-ring.c`), one
+  function (`xhci_abort_cmd_ring()`), +12/-10. A surgical single-
+  function fix.
+- **2.2 Behaviour.** Record:
+  - Before: write CMD_RING_ABORT, then `xhci_handshake()` up to 5 s with
+    the lock held and IRQs off. On failure, halt and `hc_died` under the
+    lock. On success, unlock, wait up to 2 s for completion, relock.
+  - After: the unlock moves to just before `xhci_handshake()`. The
+    completion wait runs only if the handshake succeeded. The lock is
+    re-taken once, and then the failure path (halt + `hc_died`) or the
+    success path (cleanup or restart the ring) runs under it.
+- **2.3 Bug class.** Record: synchronization. The lock was held across a
+  long atomic busy-wait, which produces hard lockups on other CPUs
+  spinning in `xhci_irq`.
+- **2.4 Quality.** Record:
+  - The result is correct by inspection. `completed` is only read on the
+    `ret >= 0` path, where it is always set.
+  - The new unlocked window is the same kind of window that already
+    existed for the 2 s `wait_for_completion_timeout()` since
+    1c111b6c3844a (v4.10).
+  - The doorbell is gated by `xhci_ring_cmd_db()` checking
+    `CMD_RING_STATE_RUNNING`.
+  - `xhci_hc_died()` returns early if DYING is already set, so a
+    concurrent death is harmless.
+  - Risk is low.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: not applicable, nothing is modified. The file
-  has existed since ARL support was added and has had many similar entry
-  additions (`f193fb888d1da`, `242200c297030`, `25b905940832c`).
-- **3.2 Fixes: tag.** Record: none, so there is no target to follow.
-- **3.3 Related commits.** Record: this is patch 2/2. Patch 1/2 ("add
-  rt712 on link 0 config", `d25ac9e30cab5`) is an independent entry. The
-  upstream commit is `51dc835b59cac`, found in linux-next/master.
-- **3.4 Author.** Record: an external contributor, submitted through
-  Bard Liao (Intel) and applied by Mark Brown.
-- **3.5 Dependencies.** Record: every symbol the patch uses exists in
-  this tree:
-  - `spk_l_endpoint`, `spk_r_endpoint`, `sof_sdw_get_tplg_files`
-  - `snd_soc_acpi_intel_sdca_is_device_rt712_vb`
-  - the SDCA VB quirk, which covers part ID 0x713
-  - `sof_sdw` codec info for rt713
-  - SOF "dummy" topology handling, from `99c159279c6df` (already here)
+- **3.1 Blame.** Record: the handshake-with-lock-held lines come from
+  b92cc66c047ff7 (2012), d9f11ba9f107aa (2017) and 7aed15379db9c
+  (v6.16-rc5, a revert that restored `xhci_handshake`). The lock drop
+  around the completion wait comes from 1c111b6c3844a (v4.10-rc3). The
+  bug has existed for many years and is present in 7.3.6.
+- **3.2 Fixes: tag.** Record: none. Not applicable.
+- **3.3 Related changes.** Record:
+  - The commit is patch 02/11 of Mathias's "xhci features and fixes for
+    usb-next" v2. Siblings include 24d2a690fb83c and 535faefca4029.
+  - None of the siblings touches `xhci_abort_cmd_ring()`, so the patch
+    stands alone.
+  - `git apply --check` on v7.3.6 succeeds.
+- **3.4 Author.** Record: Michal Pecio has 46 commits under
+  `drivers/usb/host` in mainline and is a regular xHCI contributor. The
+  maintainer, Mathias Nyman, applied the patch.
+- **3.5 Dependencies.** Record: none. `xhci_abort_cmd_ring`,
+  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
+  `handle_cmd_completion`, `queue_command` and `xhci_handshake` are all
+  byte-identical between HEAD and bbb013bc73bd3~1.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** Record: `b4 dig -a` finds a single revision (v1,
-  2026-10-02). Mark Brown's b4-ty reply says it was applied to
-  `broonie/sound for-7.4`. The thread has no objections.
-- **4.2 Reviewers.** Record: the patch went through the Intel SoundWire
-  developer (Bard Liao) and the ASoC maintainer (Mark Brown).
-- **4.3 Bug report.** Record: no separate report; the hardware
-  confirmation is in the commit message. The author has no posts on
-  lore, so the earlier review the message mentions is unverified.
-- **4.4 Series.** Record: 2/2 does not depend on 1/2.
-- **4.5 Stable list.** Record: `lei` finds no prior discussion of this
-  patch on the stable list.
+- **4.1 Discussion.** Record:
+  - `b4 dig` traced v1 (2026-08-24, standalone patch) to v2 02/11
+    (2026-10-09, in Mathias's pull).
+  - Michal pinged on 2026-10-02 ("worked for me… solves an annoying
+    bug"). Mathias replied that he had added it to for-usb-next.
+  - The sashiko-bot review raised one Medium point: the 5 s wait is
+    still an atomic busy-wait (`readl_poll_timeout_atomic`). Michal
+    answered that it is still an improvement and that converting it is
+    out of scope. This is not a regression, because the same spin
+    happened before with IRQs off.
+  - No NAKs.
+- **4.2 Reviewers.** Record: Mathias Nyman, Greg KH and linux-usb were
+  on the thread.
+- **4.3 Bug report.** Record:
+  - Pedro Fonseca's report, "xhci: hard lockup on ASM2142 when Address
+    Device command times out", on Fedora 7.1.8.
+  - Two occurrences in three days. Both times the NMI watchdog reported
+    "Watchdog detected hard LOCKUP".
+  - One trace caught the lock holder (kworker in `xhci_handshake` ←
+    `xhci_abort_cmd_ring` ← `xhci_handle_command_timeout`). The other
+    caught a CPU spinning in `native_queued_spin_lock_slowpath` from
+    `xhci_irq` in hard IRQ context.
+  - USB input was lost and the machine was power-cycled.
+  - Michal called it "a known bug when command abort fails", and said in
+    the cover note it "has been annoying me and various others for
+    years".
+- **4.4 Series.** Record: the other patches in the series are unrelated
+  and not required.
+- **4.5 Stable discussion.** Record: none found. The commit is not in
+  `~/stable-queue`. The `lei` search timed out after 90 s, but the
+  partial results it returned had no stable-specific discussion of this
+  patch.
 
-## Phase 5: Code semantics
+## Phase 5: Semantic analysis
 
-- **5.1–5.3 Functions and callees.** Record: no functions change. The
-  table is `alt_machines` for both `arl_desc` and `arl_s_desc`
-  (`sound/soc/sof/intel/pci-mtl.c:64,94`) and is walked in
-  `sound/soc/sof/intel/hda.c:1348-1380`.
-- **5.4 Reachability.** Record: the table is read at boot during SOF
-  probe on ARL. ARL uses `mtl_chip_info` with `SOF_INTEL_ACE_1_0`. The
-  generic SoundWire machine fallback only runs on `ACE_2_0` and later
-  (`hda.c:1400-1401`), so on ARL this table entry is the only way the
-  board gets SoundWire audio.
-- **5.5 Similar patterns.** Record: the same pairing already exists for
-  LNL (`soc-acpi-intel-lnl-match.c:654,803`) and PTL (`ptl-
-  match.c:346,469`).
+- **5.1 Functions.** Record: only `xhci_abort_cmd_ring()` changes.
+- **5.2 Callers.** Record: the only caller is
+  `xhci_handle_command_timeout()`, the `cmd_timer` delayed work. It sets
+  `CMD_RING_STATE_ABORTED` before the call.
+- **5.3 Callees.** Record: `xhci_handshake()`
+  (`readl_poll_timeout_atomic`, 1 µs step, 5 s timeout),
+  `wait_for_completion_timeout()`, `xhci_halt()`, `xhci_hc_died()`,
+  `xhci_cleanup_command_queue()` and `xhci_handle_stopped_cmd_ring()`.
+- **5.4 Reachability.** Record:
+  - Any xHCI command timeout on a running ring triggers the path. The
+    reported case is an Address Device during fast plug/unplug behind a
+    hub.
+  - A user with physical access can trigger it, and so can flaky devices
+    or firmware.
+  - Code that may run concurrently in the now-unlocked window is the
+    event handler (`complete_all`, normal completion), `queue_command`
+    (which only appends, because the doorbell is blocked) and `hc_died`
+    (idempotent). All of these could already run during the existing 2 s
+    window.
+- **5.5 Similar patterns.** Record: other `xhci_handshake()` callers are
+  still atomic. Michal noted this and it is out of scope.
 
 ## Phase 6: Local tree
 
-- **6.1 Code present?** Record: yes, the tree is v7.3.6 and the file and
-  all prerequisites exist.
-- **6.2 Apply.** Record: `git apply --check` succeeds; hunk 4 lands with
-  a -9 line offset because the absent 1/2 and SN624x entries shift it.
-- **6.3 Already fixed?** Record: no; this entry is not in the tree.
+- **6.1 Buggy code present?** Record: yes. Tree is v7.3.6, and lines
+  516–548 hold the handshake with the lock held.
+- **6.2 Applies?** Record: `git apply --check` passes cleanly.
+- **6.3 Related fixes already here?** Record: none. There are no commits
+  in v7.3..HEAD that touch this function.
 
 ## Phase 7: Subsystem
 
-- **7.1–7.2** Record: ASoC Intel SOF match tables, a peripheral area
-  that is actively developed and regularly gains board entries.
+- **7.1 Criticality.** Record: USB host (xHCI) is IMPORTANT. Almost
+  every x86 and arm64 machine uses it.
+- **7.2 Activity.** Record: the subsystem is very active. This code has
+  been mature since 2017.
 
 ## Phase 8: Impact and risk
 
-- **8.1–8.3 Who is affected and how badly.** Record: owners of this ARL
-  laptop. Built-in speakers, headphone jack and mic do not work; only
-  HDMI audio does. Severity is medium-high for those users, since it is
-  a functional hardware failure rather than a crash.
-- **8.4 Risk.** Record: very low. It is data only, and the strict match
-  conditions keep it off other boards.
-  - One edge case: if the installed sof-firmware is so old that it has
-    no function topologies at all, the "dummy" name gives "Function
-    topology is required, please upgrade sof-firmware". That is the same
-    behaviour as mainline, and the SOF code for it is already in this
-    tree.
+- **8.1 Who is affected.** Record: every xHCI user whose controller
+  fails a command abort. ASMedia (ASM1042, ASM2142) is named, and the
+  author says others hit it too.
+- **8.2 Trigger.** Record: a command timeout followed by a failed abort.
+  It is intermittent, but there is a concrete real-world trigger:
+  plugging and unplugging a device behind a hub.
+- **8.3 Severity.** Record: CRITICAL. Hard lockups with IRQs off for 5 s
+  on several CPUs, which panics with `hardlockup_panic`. USB input is
+  lost and the user may need to power-cycle.
+- **8.4 Benefit vs risk.** Record:
+  - Benefit is high: it removes multi-second IRQs-off spins and hard
+    lockups.
+  - Risk is low: about 20 lines in one function, and the concurrency
+    window it widens already existed in the same function.
+  - The commit has been in mainline since next-20261014 and 7.4-rc1, now
+    at 7.4-rc5. No follow-up fix references it.
 
 ## Phase 9: Synthesis
 
-- **Evidence for:** it fixes non-working internal audio on real hardware
-  and is confirmed on the device; it is an exception-category table
-  entry; the infrastructure is present; it applies cleanly; the
-  maintainer applied it.
-- **Evidence against:** it is not a crash fix; it relies on users having
-  a reasonably current sof-firmware; it was queued for 7.4 rather than
-  the fixes branch.
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS (mirrors LNL/PTL, confirmed on
-     hardware).
-  2. Fixes a real bug: PASS (audio missing on a shipping laptop).
-  3. Important: PASS, as a hardware-enablement exception.
-  4. Small and contained: PASS (about 70 lines of data, one file).
-  5. No new features or APIs: PASS (table entry only).
-  6. Applies to this tree: PASS.
-- **Exception category:** hardware match/quirk entry for an existing
-  driver.
+- **9.1 Evidence.**
+  - For: a real user report with two hard-LOCKUP traces; a long-standing
+    bug present in 7.3.6; a small single-function fix; maintainer-
+    applied; about 6 weeks in mainline with no fixups; clean apply with
+    byte-identical context.
+  - Against: it went through usb-next rather than usb-linus and carries
+    no Cc: stable. It is also an incomplete improvement, since the 5 s
+    busy-wait still burns a CPU, just with IRQs enabled and no lock
+    held.
+  - Unresolved: I did not compile-test locally.
+- **9.2 Stable rules.**
+  1. Obviously correct and tested: PASS. The author tested on ASM1042
+     and it has been in mainline since rc1.
+  2. Fixes a real bug: PASS. User-reported hard lockups.
+  3. Important issue: PASS. Hard lockup or hang.
+  4. Small and contained: PASS. +12/-10, one function.
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS. Clean `git apply --check`.
+- **9.3 Exception category.** Record: none applies. This is a regular
+  bug fix.
+- **9.4 Decision.** Record: YES.
 
 ## Verification
 
-- [Phase 1] Read the commit message from `git show 51dc835b59cac`. No
-  Reported-by, Tested-by, Fixes or Cc: stable tags.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Listed the file's history;
-  `3f17f5a1e2b2b` (function topology by default) is in the tree.
-- [Phase 3] Grepped the file: `spk_l_endpoint`, `spk_r_endpoint`,
-  `rt1320_2_single_adr` and the `rt712_vb` `machine_check` all exist.
-- [Phase 3] Located the upstream commit on linux-next/master, together
-  with sibling `d25ac9e30cab5`.
-- [Phase 4] `b4 dig -a`: one revision. Mbox reviewed: cover letter plus
-  Mark Brown's "Applied … for-7.4"; no objections.
-- [Phase 4] `lei` searches for the author's address and on the stable
-  list both returned 0 matches.
-- [Phase 5] `sdca_device.c:65-68`: the RT712_VB quirk accepts part ID
-  0x713. `soc_sdw_utils.c:385` has the rt713 codec info.
-- [Phase 5] `hda.c:1348-1401` (machine select): every listed device must
-  be present, and the generic fallback is limited to `ACE_2_0` and
-  later. `pci-mtl.c` and `mtl.c` show ARL is `ACE_1_0`.
-- [Phase 5] `topology.c:2528-2560` and `fw-file-profile.c:72` handle
-  "dummy" topology names; `99c159279c6df` is an ancestor of HEAD.
-- [Phase 6] `git apply --check` of the upstream diff succeeds (offset -9
-  on hunk 4).
-- UNVERIFIED: the earlier review feedback the commit message refers to,
-  and which sof-firmware version ships the needed function topologies
-  for this exact layout.
+- [Phase 1] Read the full upstream message via `git show bbb013bc73bd3`.
+  Tags: one Reported-by, two Link:, three SoBs; no Fixes: or Cc: stable.
+- [Phase 2] Read the diff. `completed` is used only when `ret >= 0`. The
+  lock is dropped before `xhci_handshake()` and re-taken before the
+  halt, `hc_died` and restart paths.
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on lines
+  518–548 shows the code dates from 2012/2017 and 2025 (7aed15379db9c,
+  v6.16-rc5). `git describe --contains 1c111b6c3844a` gives v4.10-rc3.
+- [Phase 3] The upstream commit is in origin/master (7.4-rc5). `git
+  describe --contains` gives next-20261014.
+- [Phase 3] `git log --grep=bbb013bc73bd` on origin/master under
+  `drivers/usb` finds no follow-up fixes.
+- [Phase 3] Series siblings were identified from the patch.msgid grep.
+  None touches `xhci_abort_cmd_ring`.
+- [Phase 3] `sha1sum` of `xhci_abort_cmd_ring`,
+  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
+  `handle_cmd_completion`, `queue_command` and `xhci_handshake` matches
+  between HEAD and bbb013bc73bd3~1.
+- [Phase 4] `b4 dig -a` shows v1 at 20260824095944.1c8335fa and v2 02/11
+  at 20261009151624.618967-3.
+- [Phase 4] Read the original thread: Michal's ping, and Mathias's
+  "added … for-usb-next".
+- [Phase 4] Read the bug report thread: two hard-LOCKUP traces, one on
+  the holder side (`xhci_handshake` in kworker) and one on the waiter
+  side (`xhci_irq` spinning in hard IRQ).
+- [Phase 4] Read the sashiko-bot review and Michal's reply: the
+  remaining atomic busy-wait is acknowledged and is not a regression.
+- [Phase 4] `~/stable-queue` grep: the commit is not queued anywhere.
+- [Phase 5] Checked `xhci_ring_cmd_db()`: it refuses unless
+  `CMD_RING_STATE_RUNNING`.
+- [Phase 5] Checked `queue_command()`: it only appends while `cmd_list`
+  is non-empty.
+- [Phase 5] Checked `xhci_hc_died()`: it returns early if DYING.
+- [Phase 5] Checked `handle_cmd_completion()`: it calls `complete_all`
+  on RING_STOPPED.
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
+  succeeds.
+- UNVERIFIED: no local compile test. The context is byte-identical to
+  upstream, so the result should match mainline builds.
+- UNVERIFIED: the `lei` lore search timed out, so stable-list coverage
+  is incomplete. The partial results showed no prior stable request or
+  rejection.
 
 **YES**
 
- .../intel/common/soc-acpi-intel-arl-match.c   | 68 +++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ drivers/usb/host/xhci-ring.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-index 5a088005b2219..7cb5100cef7f3 100644
---- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-@@ -70,6 +70,23 @@ static const struct snd_soc_acpi_endpoint jack_amp_g1_dmic_endpoints[] = {
- 	},
- };
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 43afaf0eaef9c..8f390984b1f49 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -495,7 +495,7 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
+ 	struct xhci_segment *new_seg	= xhci->cmd_ring->deq_seg;
+ 	union xhci_trb *new_deq		= xhci->cmd_ring->dequeue;
+ 	u64 crcr;
+-	int ret;
++	int ret, completed;
  
-+static const struct snd_soc_acpi_endpoint jack_dmic_endpoints[] = {
-+	/* Jack Endpoint */
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	/* DMIC Endpoint */
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
+ 	xhci_dbg(xhci, "Abort command ring\n");
+ 
+@@ -522,25 +522,27 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
+ 	 * In the future we should distinguish between -ENODEV and -ETIMEDOUT
+ 	 * and try to recover a -ETIMEDOUT with a host controller reset.
+ 	 */
++	spin_unlock_irqrestore(&xhci->lock, flags);
+ 	ret = xhci_handshake(&xhci->op_regs->cmd_ring,
+ 			CMD_RING_RUNNING, 0, 5 * 1000 * 1000);
+-	if (ret < 0) {
+-		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
+-		xhci_halt(xhci);
+-		xhci_hc_died(xhci);
+-		return ret;
+-	}
+ 	/*
+ 	 * Writing the CMD_RING_ABORT bit should cause a cmd completion event,
+ 	 * however on some host hw the CMD_RING_RUNNING bit is correctly cleared
+ 	 * but the completion event in never sent. Wait 2 secs (arbitrary
+ 	 * number) to handle those cases after negation of CMD_RING_RUNNING.
+ 	 */
+-	spin_unlock_irqrestore(&xhci->lock, flags);
+-	ret = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
++	if (ret >= 0)
++		completed = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
+ 					  msecs_to_jiffies(2000));
+ 	spin_lock_irqsave(&xhci->lock, flags);
+-	if (!ret) {
 +
- static const struct snd_soc_acpi_adr_device cs35l56_2_lr_adr[] = {
- 	{
- 		.adr = 0x00023001FA355601ull,
-@@ -301,6 +318,35 @@ static const struct snd_soc_acpi_adr_device rt1320_2_single_adr[] = {
- 	}
- };
- 
-+/*
-+ * MSI Raider 16 Max HX B2WI (MS-2651): RT713 (jack/dmic, "VB" SDCA variant)
-+ * on link 0, two RT1320 speaker amps sharing link 2 (unique_id 0 = left,
-+ * unique_id 1 = right).
-+ */
-+static const struct snd_soc_acpi_adr_device rt713_vb_0_adr[] = {
-+	{
-+		.adr = 0x000030025D071301ull,
-+		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
-+		.endpoints = jack_dmic_endpoints,
-+		.name_prefix = "rt713"
++	if (ret < 0) {
++		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
++		xhci_halt(xhci);
++		xhci_hc_died(xhci);
++		return ret;
 +	}
-+};
-+
-+static const struct snd_soc_acpi_adr_device rt1320_2_lr_adr[] = {
-+	{
-+		.adr = 0x000230025D132001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_l_endpoint,
-+		.name_prefix = "rt1320-1"
-+	},
-+	{
-+		.adr = 0x000231025D132001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_r_endpoint,
-+		.name_prefix = "rt1320-2"
-+	}
-+};
-+
- static const struct snd_soc_acpi_link_adr arl_n_mrd_es9356_link1[] = {
- 	{
- 		.mask = BIT(1),
-@@ -454,6 +500,20 @@ static const struct snd_soc_acpi_link_adr arl_rt711_l0_rt1316_l3[] = {
- 	{}
- };
- 
-+static const struct snd_soc_acpi_link_adr arl_rt713_vb_l0_rt1320_l2[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt713_vb_0_adr),
-+		.adr_d = rt713_vb_0_adr,
-+	},
-+	{
-+		.mask = BIT(2),
-+		.num_adr = ARRAY_SIZE(rt1320_2_lr_adr),
-+		.adr_d = rt1320_2_lr_adr,
-+	},
-+	{}
-+};
-+
- static const struct snd_soc_acpi_link_adr arl_rt722_l0_rt1320_l2[] = {
- 	{
- 		.mask = BIT(0),
-@@ -569,6 +629,14 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-arl-cs42l43-l0-cs35l56-l2.tplg",
- 		.get_function_tplg_files = sof_sdw_get_tplg_files,
- 	},
-+	{
-+		.link_mask = BIT(0) | BIT(2),
-+		.links = arl_rt713_vb_l0_rt1320_l2,
-+		.drv_name = "sof_sdw",
-+		.machine_check = snd_soc_acpi_intel_sdca_is_device_rt712_vb,
-+		.sof_tplg_filename = "sof-arl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(0) | BIT(2),
- 		.links = arl_rt722_l0_rt1320_l2,
++	if (!completed) {
+ 		xhci_dbg(xhci, "No stop event for abort, ring start fail?\n");
+ 		xhci_cleanup_command_queue(xhci);
+ 	} else {
 -- 
 2.53.0
 
