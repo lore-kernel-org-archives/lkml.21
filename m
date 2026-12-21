@@ -1,117 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861087;
-	b=Wxo4YazEuJCFnHihDHPaQXr6tT/JgHPAFNU3U4I4jx0lfhyQXoNizxO9VXwePwhNNNXe
-	 hkbFSXRHo4w8LPmvqfEsnNdDbKdaymCFzC6m2RpqYfCMNFXe/L9DM3t9gNMYBteCVEEBs
-	 ak8sgvKQxJhIsCYls4dJSjszHFq7e/xMcCwq8N0lUwggh7Vc8B5T2oyP7sFa+HZHBx/St
-	 HMdbjlgKyOtE8LzVyytr9Iko3R8+z09ja93Z26SuoHUSQcwxCdknDIPCfzF9faWZt+q37
-	 LQB2HTkf4Yb+aA3SPVU+9iP5zYt27i00dLbPUGPlJnHuIvrEq/hoEHKR/4aP3aU4flQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861087;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=B6gb4LTHKuBPkG2fiIWx1sQqOO59i5FDE1hnP+kUwdY=;
-	b=tWVhRX8xA23vYEsY7+NqnQ/MZwALeRG13FTEZSAjTaf7Iqoi0XY3oi6R/GxRBVVXaGZM
-	 W120wyiBqAImpWcrR3Suj/pXNhZWHRjY1l6Qwp4y0xZQ8MyzzbPGfdYyQRw9bDGtM7Zq6
-	 GQqd6iBNO9O/DL7wY4bqddWjom3tEb/RrraaNRi4smSo743fklRt6ima8ZNyCk6TVgDA6
-	 ws/9XZQ5+Dn7CcKh4pM6RwpeZfMxu0St/f6jfHxgdarZ/PsOQLkDGu3gjNI9MGYej7Kml
-	 hJZiYo15PKUJQBrT2rYenO1a3vCFlWc0kY7i5Sy0l2VmNYOxM3BIRnL9ctCSW0nXdnQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jb4SOeKV;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797861089;
+	b=tLiweouFvcx5b9vKIsi0hvgW8kgvA8qHzmn6vp+PrU7BbMFCT+RhT66X6EeE/O2/uLlw
+	 peOIOfmCK7GkAL5XC/EjSLZFm/s+VaIHKn+S2m7nfPN+41t2fuMnJNdiMwFWGwJbBK2Rp
+	 BFhcPW0AqdJGRph/2ixjADdEGpNJplXnO2Wms0bOQbWsP7IuSHmbGUd1YU4mMqWaMKAJy
+	 PeJYw88joxQLqCiSTzXWqeqYQc5DID5pLXrQO0hc8xszCy7iMbJtuXpdeCZUwNl1Z7aI+
+	 fM8lQKzQ1GaA5TDFRKPdsNQBl6Am3Q6RixbbahSSprKMFnrRd5l/XHXj84hIfo4hWcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861089;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TsAOVBastLpKx9CuHWXC74cm0Ypt2UPFPRt8cQGcFL8=;
+	b=nmKLJRBBup3D1f/ddWeLPTHQnKB67wVUo+hDwjpBYssSLpygMt9rYhcpWmLHIj/RSRiy
+	 mRxouJeFsHY89QgwObWqCGcpY9W8rSoPwKTjmbdcIDoAAYhDUqVW/JBDAQXC4g5fUi737
+	 81Q6x/WjE+LgEK/jSpKCPqNl7PQk1+E2vSrkx3p2XP+h+H4QVtH48ZMYKyUiQVqcVrVn4
+	 dZqJxWtop/d0NRcXT/ivL17mQfNc4Gfzi8oPopKPBz2QTmn1FfmMsBOCPv/mk7Hgmtdk1
+	 Cu3qGnPyGBX1EQmVpX9TYbQV58hD9FsH0MSZ+oxSTVu7Xqn8aeu+FxPF5rGAffYLtJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Yoi29Akj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.15
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010015.outbound.protection.outlook.com [52.101.228.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9449F606A338
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9449F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D4F606A685;
+	Mon, 21 Dec 2026 13:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D4F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jb4SOeKV
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f5a03b2257so10971975ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:51:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797861086; x=1798465886; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B6gb4LTHKuBPkG2fiIWx1sQqOO59i5FDE1hnP+kUwdY=;
-        b=Jb4SOeKVs9zcZPVpALPN7ivgg8incqKq31rYFVKMtuC+U3T4DH102QH1Qrq7qp0bw+
-         Zr5iyju0Xmzfhma1GMhPyxzYIuRwl/Hjb/hEBdYxEfPPoJixUylb25Ag8+pvd+kQaD2+
-         GfGPK/SBLbE7MfsxgyPKaJArxKt2HJ6iVCHMlbaxdTKWSg8CazN4XuETr5JobN4ggdtP
-         FtXjnRhJxf41pt4OkW33/BcrsYna/RL46Ux49eYnHAjc5yBVAOgNk4wiVZnLjqXVw78K
-         Ndiv+hL2JzFTOLSbhfomRNC8x7W8zGmMJteB27aehDTLlxhcopIJrRlu6AJ7rXLrVKZa
-         fHyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861086; x=1798465886;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B6gb4LTHKuBPkG2fiIWx1sQqOO59i5FDE1hnP+kUwdY=;
-        b=ZvqtJ/Qjjl7HJs26FPccxtQy8MNKBYGNKeRwmSw1kWMpYylEd+r9UBMAZIOQwAt+LT
-         I7USe6qgY5Q44laaCDOKA54sF3Vm5ali5CQAX7MBWPVy+GUbkXHk3NVaDivMG0nSagKY
-         Lbny+LF0vg4JbLRzecKw+GGa3Br9MJlrd4WyLWSch+v28baxvk4UDy3Si3oXP45g3Wms
-         wqX1gwLOUQ/Z+jvRXkjvR/IFYrVhWXf+0bVlH8QWil4PSwvBXAWBqOKKWdqNEpyjGatf
-         ljUs6c5V9uOhvx3Vy8/9j4AaGy4E/jHBWmshNhRLyq1T+vBFlnMZofuZv3ZQ+mywa9PJ
-         gQSA==
-X-Forwarded-Encrypted: i=1; AL+hErFRR8uWNGh2+JMsJlPp0VIqrgdZS2K+xD8XbYK6o2mmGkoPuuEHp3xhxY5KVrI5OD72m8Qw/MKFd5v37hI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIGtpqhd9HLJEZprcG753UCbwMS3f7wdtXWYXHPIIcjHIQNcQi
-	8a03eIZv5DJVJB1U2d9cYGyGdkj22yRhXaE1Z/7EbHAp1gNTqYot7BUP
-X-Gm-Gg: AZFdTZeQa9ThLh63HY9107fqaEdDakzZoZ3V5nDRMgmYUWVLG8R5DO0hFF1rMIEWhRL
-	YY2jBnoVQgp7kMemshe1lu8As+0czas9ndWM1zD4FGL7gaJgN2eBp4zts3EqNbYLoZWba8mGZBQ
-	PTqw5aVfHrfSGPzWogOflBXTMR9fl/Yu18jEbtvw+vssAY4p10DINvkiGe3GUcBDcPpz9RvruhG
-	gPzu3wN/D909s8X438xQsSUDC7OJNAuonJMsI4IUHQpFmb7wjuq8xjcBIU1eW3WC7hpOn1+lvnF
-	tnh4CAg1KuoYh5doleyW7MaH6VYikKZSeiyjXJuhNqRa5Sj3TBV54w1nn3mZUvVXfoqn0ukHF/2
-	6F1n0O3EBVmxkHoee1eKV4LTas0CW583coPwDOwfugnIi9qlDD3SJ7wNEd8+9475VtxTM10Wj/i
-	aL1mMohluqOwY/R62PLkIEeN9/2aCn3pMGXZLFrR/+TEnULbYgU4+YJhlW9My3ctb99FgmLM0AC
-	r2CJ7A5tJQh8PSbydTds/VQS2KshG6jznwrwdhs2IPyUzDqhzV123SS/hQ+dQ5hDNC3HzdNU6M9
-	Xnvv0XQCaglG35hsf/TW9brbf5KjAWFLz9x4bAYyq10IqKd2rIOosxj2j2yMROC5ozRzZWw72Dg
-	ShTbgJ8GiJsoB9jh8nmzHAUfrQ03GyeiggQ0ioxz/IJHmDRo2awkeqC7AT0kebvvXTLlhTOUd1x
-	cq+sh4T5AVl+S0270stx7Dt31XO45qPlSO8Q==
-X-Received: by 2002:a17:903:3c4f:b0:2ed:118e:7faa with SMTP id d9443c01a7336-2f58cff7f64mr57961785ad.37.1797861085850;
-        Mon, 21 Dec 2026 05:51:25 -0800 (PST)
-Received: from MSI ([182.253.151.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm46403945ad.25.2026.12.21.05.51.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:51:25 -0800 (PST)
-From: Elvand Lie <elvandlie@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Paul Moore <paul@paul-moore.com>
-Cc: Jann Horn <jannh@google.com>,
-	Marco Elver <elver@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Elvand Lie <elvandlie@gmail.com>
-Subject: [RFC PATCH 2/2] selftests/perf_events: Add ptrace access test for stack/regs sampling
-Date: Mon, 21 Dec 2026 20:51:01 +0700
-Message-ID: <20261221135102.1770-3-elvandlie@gmail.com>
-X-Mailer: git-send-email 2.50.0.windows.1
-In-Reply-To: <20261221135102.1770-1-elvandlie@gmail.com>
-References: <20261221135102.1770-1-elvandlie@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=Yoi29Akj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YJMdcB6p9aHKY7+nV++8Lr4hFgJgZT18oqFlZIgnajJJ2Jk0jJE6FZY1Q1prj8c957wYxy8n6xFho8eaCN1AWYmMm55Q5149iS4f0z7MWZcBFtUeptnnVWZSd0U7LJvWLKTMjhvNLnQpgtk5C74Pb2wPfjeU7FlCQdEvSAhEuvnZNgxzOiIBftLUEhmQuzLd3uEq7XjJKaL8dL3kZ8NI3LHZjwTX4QgZXIJKMilRm68uH4qxxych5WJenFWUPm4EEeJEPLPWyZZrc9R/CgvhsRGScX7zXX+zeLByxLfkn5e0ufC7F8++fIxA3EwvZQ4Bz6i05e2Ds9yuIg5D8DO1yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TsAOVBastLpKx9CuHWXC74cm0Ypt2UPFPRt8cQGcFL8=;
+ b=BNNIGgXe3eY8vbJN+TQU5z8WtjzjYJgLiTjGKDpXOHmgK9jfctjz0lq6UbnE2l33RCpeAw7rj5i/6GZLnKOpHaLOQwaD909pV7tpKJqUs6NtQmZjPU6o6XOppMm4sjJETqZDZQXjhQZE/YQyFUuMJwKUrD1Qz85RU9yoQOGaTYgZnz1GO1xwioF6ozgHj/vigBoABkzwu0oyhO1ZwkxnJWAvTAy6Q4nxQZ6bDquFLsGtTuhbXLFqYJh9ds0ZYRBfiKvhniqWEZvg/dZdnoD4MtDsjzOc8L8tzX7seQq/Jblwtx24Hjy/lf31UDU885gScoh5WeXE1aD4mGrsvxDyKw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TsAOVBastLpKx9CuHWXC74cm0Ypt2UPFPRt8cQGcFL8=;
+ b=Yoi29Akj/XNEhkVHFmJL1PeqlyyUPccSJQLA6Z0nw41JrQzTMHk2knAB5PKEkOISCtzFFJ+4bfDuhcovaWUEdtRFiClj+GS9m2ICKI7ZtZLDD6jrfTx2nuErrnfKmy+lJWQybPtE8msSK5dB/0wCFcSVcKWefuYvnhAom1rA3YA=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYWPR01MB11272.jpnprd01.prod.outlook.com (2603:1096:400:3f6::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 13:51:25 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 13:51:21 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
+	<tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
+	<magnus.damm@gmail.com>, Laurent Pinchart
+	<laurent.pinchart+renesas@ideasonboard.com>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v11 01/13] drm: renesas: rz-du: Count all registered
+ encoders for the possible clones
+Thread-Topic: [PATCH v11 01/13] drm: renesas: rz-du: Count all registered
+ encoders for the possible clones
+Thread-Index: AQHdjuNXTpuDIcJls0qRbcoxOzMzT7dnhlmg
+Date: Mon, 21 Dec 2026 13:51:21 +0000
+Message-ID:
+ <TYYPR01MB66039F5829F3A89663DCBAEF86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <ca0bdf17f0a92b10e1a1bf5dabeacfd630c7f56e.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To:
+ <ca0bdf17f0a92b10e1a1bf5dabeacfd630c7f56e.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYWPR01MB11272:EE_
+x-ms-office365-filtering-correlation-id: 4d94df8b-098f-41dd-a1ef-08df5f697eeb
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|38070700021|261102123227099003|10067099003|261022105027099003|261028144727099003|261022075727099003|261021121427099003|261026140227099003|261009223027099003|11063799006|56012099006|4143699003|5023799004|3023799007;
+x-microsoft-antispam-message-info:
+ xf7OZyY6C/xjwZcSxPoUjVuLGsh/JWz73WE6D84rOat/aafSeLuSYRlaWgNahFuMEMj5aj7nBf1wa0KQCqM61jAYWRzwQwMIjep7ZI4eoQ1+O70zN0ZdGektw4Evw8Inj+pLQ4eCOrHxxsNDV0fprX/MYSSlmIfsDkjvPMLbQLFxgMyogmmpIDY4axBSPjjuM7hB7nnPVS0SVEiHNFkWd4Atn2HatRAFa/xriTz0Hy3fdhcNhgoPhgbx4HQ2b85umi9G3g1QwPItB1V5otuj5tFUJzL4hfxWZ6CKOPjlrUbhXX5Afmrb1t8K8ZuXojLnwucD46tAmYY1ANZwTZGg4yFDJ8IUV4YUEgKjPvsoJMkkUkTzMVQBLHKbbs/PdnYdJeKG8i7/8wBItwszHbZAOdRYZKZ3L0i2FIdbY/i4IWu9qSD4ggEUG3OzZ2a0eKRA2SxGSqv979OxjrYSykNI3bqI6FSHkNz1L4F6QDcW2IJlC6MRUhV+QQBHaUZrVhP4EXseCt+ohVTRiSqVJXLM3HLcdLyYu15LwVzWtJXbCxarv1pbbszwTag6uTmMs1o5RbqT2/hqQKvxJdV1iS+HZhVy/CdYGW3BpyJPdyHGUu+ZlFF4abdTG9QO7/lZwqs7z1xu8ZZC73SDtLINXeTKtNwYsTYpqhGFOWwn/qvDsBAcyQMNuG8CkbXg8DeYXHzsizSxSbFiAljyB8CwlNW1okGM1alIQKNDBmN+NiogoKQ=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(261102123227099003)(10067099003)(261022105027099003)(261028144727099003)(261022075727099003)(261021121427099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006)(4143699003)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?BneLeAKJ96do/A2rwYUKBMO0tAZ5LmH52yLl4Hs731q+IvXm5YfJ89M+CJ3Y?=
+ =?us-ascii?Q?HevvO51mKKMouxDfBDmbpwHH0NjdHsBrGVfeOCWxma9GA+Iii0BmmB8x+Hvi?=
+ =?us-ascii?Q?FV8I8+m1KIc8C+pPfHre2YxWsjTOjeAunxZDLuCaPryBTl3T5b8b88oh0C4t?=
+ =?us-ascii?Q?1mb12QJLFjZ4mlIUKMi8xF3xdYVzy20ACYlbl7CPJ+inmL8kA0KaMnyIfzXX?=
+ =?us-ascii?Q?ioIx+LrQToNtsyvtJBnnAW+ny1nX90GDM9EVvyQj/3ktfP3UALhRfRXG0jX5?=
+ =?us-ascii?Q?TQdVowt8PWly9VhohErsePX1n5PIDC5lMDqod/a1Bcu+HZmx5eJJn2R7Jclb?=
+ =?us-ascii?Q?saZsePHElbf7WrM1PtRa2wTDPvEJtEGItepFm0qYDE+ZtXm1ChMOyEWgmCTc?=
+ =?us-ascii?Q?n1Lc1JRxw+1QX9VAtvR0kXUL3HSRQj3vBKzeh2zh9lT++44Q0Bh2/+KCNdHm?=
+ =?us-ascii?Q?sfusoTzDKDQF1WZKKiMY58Vu4bWQ0t3j45IaoKRTFeveSyUE5YtAowIriKnh?=
+ =?us-ascii?Q?bsJEhjYVdErV6aI+5pSclbLLjO3BRhLkpupdZpcHcxc39+2SNLGJCSBR4JJM?=
+ =?us-ascii?Q?HZlJ3bSbbEekHLl28+GZ9W7jrVDD7owWOofYCVUzsw81VhjdpaU1YM2sYSAc?=
+ =?us-ascii?Q?19T1d4B7laa0aTjIkiUK5VUtzCRHuWtMaAyndfgvh0/jGkxMt9MU+r0irmPW?=
+ =?us-ascii?Q?xWE0ENptg031q0DdxZdW7q41zI/Vy+ABicSyZW2tNXDh1KZv6oeOmOVobozX?=
+ =?us-ascii?Q?lha4kp7IEN0UaCmcopYeNtAM85nqLXI0v/GU3VOUWpwqRXgdNQlmq6ijpI7B?=
+ =?us-ascii?Q?FYTYPtA+LmdzvuV3S/Yf3NvvtMI/Dq9UxJ7MOny/gIoEP0NQn8sTc5ZnnTso?=
+ =?us-ascii?Q?QmjrB44SJmThNXtdRSiiHSFglkr2mrZFN8SVs5pTHRwsvXBG29ghu2WNjt2L?=
+ =?us-ascii?Q?kSoSyVU11exRn+aiQIBOL8xDVGG9SDz43BlxJEOsDs4rNM7caRhZ1CeUmQ9X?=
+ =?us-ascii?Q?/bz5Onp3XKfebypvRhYBMqFEuH3flUqLj+ZIqcrk5p/xVLpUmCOvthJbcvMj?=
+ =?us-ascii?Q?bs5NpcrQXUdISEgxcV7dHYESCiV1O7p2YyJcDVWb7c6OIo5DMspWil0J06w4?=
+ =?us-ascii?Q?STbRR0oifgLBCtvhcxYNeO8itYl0tNyr5oqhePnXMgY194NanvbunT7I07w4?=
+ =?us-ascii?Q?8Mozg+pvHcqyUohmM1ejnYq+hBSWoHVsuqk3cRM/NMQ5brD1lK4yURBYe47f?=
+ =?us-ascii?Q?FGVUw8LSFFJP6L2wuYFZhLAPiR8qz3IWQFICquMShHLBqirGPTcdAuk9ODCJ?=
+ =?us-ascii?Q?dXuikMXAPhFNzlV9ViYjT0eCn0tZ1uMYaqPYBGvs5jZd8kynzWNP162H/yr0?=
+ =?us-ascii?Q?kz05SK/lUjW42QR4EUSg7isu4x1AjQjZbS8sc40nc/H//0XoLSzb1WmxU4ju?=
+ =?us-ascii?Q?IGaxQvPpGvTFNfBZy+sr5hk4oNoeWbvcBTiUf759UFugkaYUEVRnFLakQzsq?=
+ =?us-ascii?Q?aXmtoOf+v0Lr2wmXjk31qyYz8SfkmyySPvIchv/9iloBZJXzJ4+7DzRLaViS?=
+ =?us-ascii?Q?vX9Rd70Vi12oGYo0agp/ZLoW8nVPxjAIKrHOIQ3PgDBLFhpPYcXudltMYzDJ?=
+ =?us-ascii?Q?5l7V7Q+jCU4Wh6r9lkjymCF6yIzb48kbtFa0r6BGv0avKBQb4PoC2ruiwlpY?=
+ =?us-ascii?Q?I68TaUbNwjYH3cowWO7jXKPeFpjFYvM4k7f4MNWXeRIDupRwueG7fhi0iF6K?=
+ =?us-ascii?Q?ezWdMdjl+A=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,566 +160,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d94df8b-098f-41dd-a1ef-08df5f697eeb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 13:51:21.5267
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: fRJ2ZhrvRgUfWMSk72jd/tXBsYDO2OlRm/14RzR3oEKB6yLQ0dXVTGf9ZODBeuDLu3PK3Xs3I9BAYbj8J6A3T5SU420zTtbAUiSFOj9/bQY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB11272
 
-Add a kselftest verifying that perf_event_open() enforces
-PTRACE_MODE_ATTACH when sampling user stack memory or registers
-(PERF_SAMPLE_STACK_USER, PERF_SAMPLE_REGS_USER, PERF_SAMPLE_REGS_INTR)
-on another task.
+> -----Original Message-----
+> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> Sent: 18 December 2026 11:30
+> Subject: [PATCH v11 01/13] drm: renesas: rz-du: Count all registered enco=
+ders for the possible
+> clones
+>=20
+> rzg2l_du_modeset_init() sets the possible clones of every encoder registe=
+red with the DRM device,
+> but builds the mask from the number of outputs that rzg2l_du_encoders_ini=
+t() initialized
+> successfully. An output whose bridge fails to attach after its encoder ha=
+s been allocated is
+> skipped and not counted, while its encoder stays registered. The mask the=
+n misses the bit of the
+> last encoders, and
+> drm_mode_config_validate() warns about bogus possible clones.
+>=20
+> Build the mask from the number of registered encoders instead.
+>=20
+> Fixes: 768e9e61b3b9 ("drm: renesas: Add RZ/G2L DU Support")
+> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-The test covers Yama ptrace_scope=1 (sibling stack/register sampling
-denied with -EACCES while IP|TID, frame-pointer callchains,
-PR_SET_PTRACER, and descendant profiling remain allowed), scope=0
-(sibling allowed), and scope=2 (self-profiling and CAP_PERFMON-only
-callers without CAP_SYS_PTRACE remain allowed while unprivileged
-parent-to-child stack/register sampling is denied).
+Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-AI coding assistants (Antigravity, with Claude Opus review) assisted
-with drafting this selftest.
-
-Signed-off-by: Elvand Lie <elvandlie@gmail.com>
----
- .../testing/selftests/perf_events/.gitignore  |   1 +
- tools/testing/selftests/perf_events/Makefile  |   2 +-
- .../selftests/perf_events/ptrace_access.c     | 509 ++++++++++++++++++
- 3 files changed, 511 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/perf_events/ptrace_access.c
-
-diff --git a/tools/testing/selftests/perf_events/.gitignore b/tools/testing/selftests/perf_events/.gitignore
-index 4931b3b6b..65bf96555 100644
---- a/tools/testing/selftests/perf_events/.gitignore
-+++ b/tools/testing/selftests/perf_events/.gitignore
-@@ -3,3 +3,4 @@ sigtrap_threads
- remove_on_exec
- watermark_signal
- mmap
-+ptrace_access
-diff --git a/tools/testing/selftests/perf_events/Makefile b/tools/testing/selftests/perf_events/Makefile
-index 2e5d85770..e6fc5e740 100644
---- a/tools/testing/selftests/perf_events/Makefile
-+++ b/tools/testing/selftests/perf_events/Makefile
-@@ -2,5 +2,5 @@
- CFLAGS += -Wl,-no-as-needed -Wall $(KHDR_INCLUDES)
- LDFLAGS += -lpthread
- 
--TEST_GEN_PROGS := sigtrap_threads remove_on_exec watermark_signal mmap
-+TEST_GEN_PROGS := sigtrap_threads remove_on_exec watermark_signal mmap ptrace_access
- include ../lib.mk
-diff --git a/tools/testing/selftests/perf_events/ptrace_access.c b/tools/testing/selftests/perf_events/ptrace_access.c
-new file mode 100644
-index 000000000..118d376ec
---- /dev/null
-+++ b/tools/testing/selftests/perf_events/ptrace_access.c
-@@ -0,0 +1,509 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test that perf_event_open() enforces PTRACE_MODE_ATTACH for sample types
-+ * that expose user stack memory or registers (PERF_SAMPLE_STACK_USER,
-+ * PERF_SAMPLE_REGS_USER, PERF_SAMPLE_REGS_INTR), while preserving
-+ * PTRACE_MODE_READ for basic profiling / frame-pointer callchains and
-+ * preserving CAP_PERFMON access.
-+ */
-+
-+#define _GNU_SOURCE
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <grp.h>
-+#include <linux/capability.h>
-+#include <linux/perf_event.h>
-+#include <linux/prctl.h>
-+#include <signal.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/prctl.h>
-+#include <sys/ptrace.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+
-+#include "kselftest_harness.h"
-+
-+#define YAMA_SCOPE_PATH		"/proc/sys/kernel/yama/ptrace_scope"
-+#define PERF_PARANOID_PATH	"/proc/sys/kernel/perf_event_paranoid"
-+#define UNPRIV_UID		65534
-+
-+enum {
-+	FAIL_STACK_USER		= 1 << 0,
-+	FAIL_REGS_USER		= 1 << 1,
-+	FAIL_REGS_INTR		= 1 << 2,
-+	FAIL_IP_TID_CTRL	= 1 << 3,
-+	FAIL_CALLCHAIN_CTRL	= 1 << 4,
-+	FAIL_SELF_SAMPLE	= 1 << 5,
-+	FAIL_PTRACE_SANITY	= 1 << 6,
-+};
-+
-+struct sample_caps {
-+	bool stack_user;
-+	bool regs_user;
-+	bool regs_intr;
-+};
-+
-+static int sys_perf_event_open(struct perf_event_attr *attr, pid_t pid,
-+			       int cpu, int group_fd, unsigned long flags)
-+{
-+	return syscall(__NR_perf_event_open, attr, pid, cpu, group_fd, flags);
-+}
-+
-+static int read_sysctl_int(const char *path, int *val)
-+{
-+	char buf[32];
-+	ssize_t n;
-+	int fd;
-+
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0)
-+		return -errno;
-+
-+	n = read(fd, buf, sizeof(buf) - 1);
-+	close(fd);
-+	if (n <= 0)
-+		return -EIO;
-+
-+	buf[n] = '\0';
-+	*val = atoi(buf);
-+	return 0;
-+}
-+
-+static int write_sysctl_int(const char *path, int val)
-+{
-+	char buf[32];
-+	ssize_t n;
-+	int fd, len;
-+
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+
-+	len = snprintf(buf, sizeof(buf), "%d\n", val);
-+	n = write(fd, buf, len);
-+	close(fd);
-+	return n == len ? 0 : -EIO;
-+}
-+
-+static bool current_has_cap(int cap)
-+{
-+	struct __user_cap_header_struct hdr = {
-+		.version = _LINUX_CAPABILITY_VERSION_3,
-+		.pid = 0,
-+	};
-+	struct __user_cap_data_struct data[2] = {};
-+
-+	if (syscall(__NR_capget, &hdr, data) < 0)
-+		return false;
-+
-+	return (data[CAP_TO_INDEX(cap)].permitted & CAP_TO_MASK(cap)) != 0;
-+}
-+
-+static int open_sample_event(pid_t pid, __u64 sample_type)
-+{
-+	struct perf_event_attr attr = {
-+		.type			= PERF_TYPE_SOFTWARE,
-+		.size			= sizeof(attr),
-+		.config			= PERF_COUNT_SW_TASK_CLOCK,
-+		.sample_period		= 100000,
-+		.sample_type		= sample_type,
-+		.exclude_kernel		= 1,
-+		.exclude_hv		= 1,
-+		.exclude_callchain_kernel = 1,
-+		.disabled		= 1,
-+	};
-+
-+	if (sample_type & PERF_SAMPLE_STACK_USER)
-+		attr.sample_stack_user = 64;
-+	if (sample_type & PERF_SAMPLE_REGS_USER)
-+		attr.sample_regs_user = 1ULL;
-+	if (sample_type & PERF_SAMPLE_REGS_INTR)
-+		attr.sample_regs_intr = 1ULL;
-+
-+	return sys_perf_event_open(&attr, pid, -1, -1, 0);
-+}
-+
-+static bool probe_self_sample(__u64 sample_type)
-+{
-+	int fd = open_sample_event(0, sample_type);
-+
-+	if (fd >= 0) {
-+		close(fd);
-+		return true;
-+	}
-+	return false;
-+}
-+
-+static int drop_privileges(bool keep_perfmon)
-+{
-+	if (keep_perfmon && prctl(PR_SET_KEEPCAPS, 1, 0, 0, 0) < 0)
-+		return -1;
-+
-+	if (setgroups(0, NULL) < 0)
-+		return -1;
-+	if (setresgid(UNPRIV_UID, UNPRIV_UID, UNPRIV_UID) < 0)
-+		return -1;
-+	if (setresuid(UNPRIV_UID, UNPRIV_UID, UNPRIV_UID) < 0)
-+		return -1;
-+
-+	if (keep_perfmon) {
-+		struct __user_cap_header_struct hdr = {
-+			.version = _LINUX_CAPABILITY_VERSION_3,
-+			.pid = 0,
-+		};
-+		struct __user_cap_data_struct data[2] = {};
-+
-+		data[CAP_TO_INDEX(CAP_PERFMON)].effective =
-+			CAP_TO_MASK(CAP_PERFMON);
-+		data[CAP_TO_INDEX(CAP_PERFMON)].permitted =
-+			CAP_TO_MASK(CAP_PERFMON);
-+		if (syscall(__NR_capset, &hdr, data) < 0)
-+			return -1;
-+	}
-+
-+	if (prctl(PR_SET_DUMPABLE, 1, 0, 0, 0) < 0)
-+		return -1;
-+
-+	return 0;
-+}
-+
-+static bool check_event(pid_t target, __u64 sample_type, bool expect_ok,
-+			const char *label)
-+{
-+	int fd;
-+
-+	errno = 0;
-+	fd = open_sample_event(target, sample_type);
-+	if (expect_ok) {
-+		if (fd < 0) {
-+			fprintf(stderr, "# %s: expected success, got errno=%d\n",
-+				label, errno);
-+			return false;
-+		}
-+		close(fd);
-+		return true;
-+	}
-+
-+	if (fd >= 0) {
-+		close(fd);
-+		fprintf(stderr, "# %s: expected -EACCES, got fd=%d\n",
-+			label, fd);
-+		return false;
-+	}
-+	if (errno != EACCES) {
-+		fprintf(stderr, "# %s: expected EACCES, got errno=%d\n",
-+			label, errno);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+static int check_target_events(pid_t target, const struct sample_caps *caps,
-+			       bool expect_sensitive_ok)
-+{
-+	int failures = 0;
-+
-+	if (caps->stack_user &&
-+	    !check_event(target, PERF_SAMPLE_STACK_USER, expect_sensitive_ok,
-+			 "PERF_SAMPLE_STACK_USER"))
-+		failures |= FAIL_STACK_USER;
-+
-+	if (caps->regs_user &&
-+	    !check_event(target, PERF_SAMPLE_REGS_USER, expect_sensitive_ok,
-+			 "PERF_SAMPLE_REGS_USER"))
-+		failures |= FAIL_REGS_USER;
-+
-+	if (caps->regs_intr &&
-+	    !check_event(target, PERF_SAMPLE_REGS_INTR, expect_sensitive_ok,
-+			 "PERF_SAMPLE_REGS_INTR"))
-+		failures |= FAIL_REGS_INTR;
-+
-+	/* Basic profiling and frame-pointer callchains remain allowed. */
-+	if (!check_event(target, PERF_SAMPLE_IP | PERF_SAMPLE_TID, true,
-+			 "PERF_SAMPLE_IP|TID"))
-+		failures |= FAIL_IP_TID_CTRL;
-+
-+	if (!check_event(target, PERF_SAMPLE_CALLCHAIN, true,
-+			 "PERF_SAMPLE_CALLCHAIN"))
-+		failures |= FAIL_CALLCHAIN_CTRL;
-+
-+	return failures;
-+}
-+
-+FIXTURE(perf_yama) {
-+	int orig_scope;
-+	bool scope_saved;
-+	bool has_cap_perfmon;
-+	struct sample_caps caps;
-+};
-+
-+FIXTURE_SETUP(perf_yama)
-+{
-+	int paranoid = 0;
-+
-+	self->scope_saved = false;
-+	signal(SIGPIPE, SIG_IGN);
-+
-+	if (read_sysctl_int(YAMA_SCOPE_PATH, &self->orig_scope) < 0)
-+		SKIP(return, "Yama LSM not enabled");
-+
-+	if (self->orig_scope >= 3)
-+		SKIP(return, "yama.ptrace_scope is locked at %d",
-+		     self->orig_scope);
-+
-+	if (read_sysctl_int(PERF_PARANOID_PATH, &paranoid) == 0 && paranoid > 2)
-+		SKIP(return, "perf_event_paranoid=%d disallows unprivileged perf",
-+		     paranoid);
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "requires root to configure yama.ptrace_scope");
-+
-+	self->scope_saved = true;
-+	self->has_cap_perfmon = current_has_cap(CAP_PERFMON);
-+	self->caps.stack_user = probe_self_sample(PERF_SAMPLE_STACK_USER);
-+	self->caps.regs_user = probe_self_sample(PERF_SAMPLE_REGS_USER);
-+	self->caps.regs_intr = probe_self_sample(PERF_SAMPLE_REGS_INTR);
-+
-+	if (!self->caps.stack_user && !self->caps.regs_user &&
-+	    !self->caps.regs_intr)
-+		SKIP(return, "no stack/register perf sampling supported");
-+}
-+
-+FIXTURE_TEARDOWN(perf_yama)
-+{
-+	if (self->scope_saved)
-+		write_sysctl_int(YAMA_SCOPE_PATH, self->orig_scope);
-+}
-+
-+static int run_sibling_test(const struct sample_caps *caps,
-+			    bool set_ptracer, bool keep_perfmon,
-+			    bool expect_sensitive_ok)
-+{
-+	int v2p[2] = { -1, -1 }, p2v[2] = { -1, -1 };
-+	int status = 0, ret = 0;
-+	pid_t victim = -1, reader = -1;
-+	char c = 'R';
-+
-+	if (pipe(v2p) < 0)
-+		return 100;
-+	if (pipe(p2v) < 0) {
-+		ret = 101;
-+		goto out_pipes;
-+	}
-+
-+	victim = fork();
-+	if (victim < 0) {
-+		ret = 102;
-+		goto out_pipes;
-+	}
-+
-+	if (victim == 0) {
-+		pid_t allowed_pid = 0;
-+
-+		close(v2p[0]);
-+		close(p2v[1]);
-+		if (drop_privileges(false) < 0)
-+			_exit(110);
-+		if (set_ptracer) {
-+			if (read(p2v[0], &allowed_pid, sizeof(allowed_pid)) !=
-+			    sizeof(allowed_pid))
-+				_exit(111);
-+			if (prctl(PR_SET_PTRACER, allowed_pid, 0, 0, 0) < 0)
-+				_exit(112);
-+		}
-+		if (write(v2p[1], &c, 1) != 1)
-+			_exit(113);
-+		pause();
-+		_exit(0);
-+	}
-+
-+	close(v2p[1]);
-+	v2p[1] = -1;
-+	close(p2v[0]);
-+	p2v[0] = -1;
-+
-+	if (!set_ptracer) {
-+		if (read(v2p[0], &c, 1) != 1) {
-+			ret = 103;
-+			goto out_kill_victim;
-+		}
-+	}
-+
-+	reader = fork();
-+	if (reader < 0) {
-+		ret = 104;
-+		goto out_kill_victim;
-+	}
-+
-+	if (reader == 0) {
-+		int failures = 0;
-+
-+		close(p2v[1]);
-+		if (set_ptracer) {
-+			if (read(v2p[0], &c, 1) != 1)
-+				_exit(120);
-+		}
-+		close(v2p[0]);
-+
-+		if (drop_privileges(keep_perfmon) < 0)
-+			_exit(121);
-+
-+		/* Verify CAP_PERFMON-only reader genuinely lacks ptrace. */
-+		if (keep_perfmon) {
-+			errno = 0;
-+			if (ptrace(PTRACE_ATTACH, victim, NULL, NULL) == 0) {
-+				waitpid(victim, NULL, 0);
-+				ptrace(PTRACE_DETACH, victim, NULL, NULL);
-+				failures |= FAIL_PTRACE_SANITY;
-+			} else if (errno != EPERM) {
-+				fprintf(stderr,
-+					"# ptrace sanity: expected EPERM, got errno=%d\n",
-+					errno);
-+				failures |= FAIL_PTRACE_SANITY;
-+			}
-+		}
-+
-+		failures |= check_target_events(victim, caps,
-+						expect_sensitive_ok);
-+		_exit(failures);
-+	}
-+
-+	if (set_ptracer) {
-+		if (write(p2v[1], &reader, sizeof(reader)) != sizeof(reader)) {
-+			kill(reader, SIGKILL);
-+			waitpid(reader, NULL, 0);
-+			ret = 105;
-+			goto out_kill_victim;
-+		}
-+	}
-+
-+	close(p2v[1]);
-+	p2v[1] = -1;
-+	close(v2p[0]);
-+	v2p[0] = -1;
-+
-+	waitpid(reader, &status, 0);
-+	ret = WIFEXITED(status) ? WEXITSTATUS(status) : 106;
-+
-+out_kill_victim:
-+	kill(victim, SIGKILL);
-+	waitpid(victim, NULL, 0);
-+out_pipes:
-+	if (v2p[0] >= 0)
-+		close(v2p[0]);
-+	if (v2p[1] >= 0)
-+		close(v2p[1]);
-+	if (p2v[0] >= 0)
-+		close(p2v[0]);
-+	if (p2v[1] >= 0)
-+		close(p2v[1]);
-+	return ret;
-+}
-+
-+TEST_F(perf_yama, sibling_scope_1_denied)
-+{
-+	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 1));
-+	EXPECT_EQ(0, run_sibling_test(&self->caps, false, false, false));
-+}
-+
-+TEST_F(perf_yama, sibling_scope_1_pr_set_ptracer)
-+{
-+	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 1));
-+	EXPECT_EQ(0, run_sibling_test(&self->caps, true, false, true));
-+}
-+
-+TEST_F(perf_yama, sibling_scope_0_allowed)
-+{
-+	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 0));
-+	EXPECT_EQ(0, run_sibling_test(&self->caps, false, false, true));
-+}
-+
-+TEST_F(perf_yama, cap_perfmon_scope_2_allowed)
-+{
-+	if (!self->has_cap_perfmon)
-+		SKIP(return, "CAP_PERFMON not available in permitted set");
-+
-+	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 2));
-+	EXPECT_EQ(0, run_sibling_test(&self->caps, false, true, true));
-+}
-+
-+static int run_descendant_test(const struct sample_caps *caps,
-+			       bool expect_child_ok)
-+{
-+	int status = 0;
-+	pid_t parent;
-+
-+	parent = fork();
-+	if (parent < 0)
-+		return 100;
-+
-+	if (parent == 0) {
-+		int pfd[2], failures = 0;
-+		pid_t child;
-+		char c = 'R';
-+
-+		if (drop_privileges(false) < 0)
-+			_exit(110);
-+
-+		if (pipe(pfd) < 0)
-+			_exit(111);
-+
-+		child = fork();
-+		if (child < 0) {
-+			close(pfd[0]);
-+			close(pfd[1]);
-+			_exit(112);
-+		}
-+
-+		if (child == 0) {
-+			close(pfd[0]);
-+			if (write(pfd[1], &c, 1) != 1)
-+				_exit(113);
-+			pause();
-+			_exit(0);
-+		}
-+
-+		close(pfd[1]);
-+		if (read(pfd[0], &c, 1) != 1) {
-+			close(pfd[0]);
-+			kill(child, SIGKILL);
-+			waitpid(child, NULL, 0);
-+			_exit(114);
-+		}
-+		close(pfd[0]);
-+
-+		/* Self-profiling must always be allowed. */
-+		if (check_target_events(0, caps, true) != 0)
-+			failures |= FAIL_SELF_SAMPLE;
-+
-+		/* Descendant checks. */
-+		failures |= check_target_events(child, caps, expect_child_ok);
-+
-+		kill(child, SIGKILL);
-+		waitpid(child, NULL, 0);
-+		_exit(failures);
-+	}
-+
-+	waitpid(parent, &status, 0);
-+	return WIFEXITED(status) ? WEXITSTATUS(status) : 106;
-+}
-+
-+TEST_F(perf_yama, descendant_scope_1_allowed)
-+{
-+	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 1));
-+	EXPECT_EQ(0, run_descendant_test(&self->caps, true));
-+}
-+
-+TEST_F(perf_yama, scope_2_self_allowed_descendant_denied)
-+{
-+	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 2));
-+	EXPECT_EQ(0, run_descendant_test(&self->caps, false));
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.43.0
-
+Cheers,
+Biju
