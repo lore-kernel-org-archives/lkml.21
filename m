@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841092;
-	b=Max/z27a6U8X/FqyKfNYwblbJwuR7greRHAzB4S43Ek0Wtzvl2CSbmpyu8ShxQ5bg/6W
-	 +Ije4gsJXACkqnZGleNbE1z6TnrWbx3HO1fP4YKh8c9qMGDi1hnslHoiZLJWieh8vbKq3
-	 YQO2TmQCAIguko4M6v1NmeZkfCwJF8Ti5gP2mte7bHZqwKJ6pGAi0FN0N21C0jk5RjMhU
-	 JzcoSdF7gXKzrgfT0TXFnemN0o84sYmVT8BhNksbuOXJ6JRD7oN4gT/k81PMyPrT7Eyef
-	 b5pUpIU2JuJDaP1LyUvx1ndTWPaaZz+Q5pTe2xj/ZJ/F5uSt9bcTKHfutE/6QKlGn8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841092;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=J600rJ0ZeKJtmY/kJn8iC12zEbyi8XlmEL0sBncdd84=;
-	b=o3UjyPJX4XqEytY5zbWvpfBKnWu8iDgrIcctHqGubTyp6UfsiqcEfmcyHw24ObHVPniC
-	 U7Q103FDvR7JLZdKrNlKBaV62tPM6NjKjvSekpMF5wq1JQJKCHECRRmWNhSU8mdVURf+C
-	 Y8jTpHlpYOtdHVjhiqbQo5qKJOAmCqydMaXNp4d2dVu8JjrzdwpkUZ7cWTZXhwxeamxSl
-	 AvzhW8Q/69MJbAgasnS6eopVujn/yp5sOMD2lHstDrH2V/lIi8fya2s/te1/5S1QhcYgA
-	 jmEJE0057+5+P8ROtnHOQEr2/Uc4ZZEc+I+SaMiqSPyQ09VHHLKvQkxQexS0VhFtNLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lp2VPRPB;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797841121;
+	b=ysxxH4IgdFy7+rbfBvSlJ6nQCwZ0DyNKqjWcSO3pfTl2ukkZXxHH5ALhO1J4trunYRZ0
+	 goEpqWDCsuM1dFdK7PdNQvp9ScQYymTGiEgPr+hNkP98XRAnhVHhqAxgqWDWABnTA3MVo
+	 iveupoS/gN6uIln6d9dteh7JbFGzLwseoSh6VE+AQt0BCwTBzor/sYhytTv8FewYbiBLY
+	 +Pp6VvY/7DYtPFzCL/pPstfyiW0X0UCOCoEjUiej7XKG63TAbj+fMKAXc/Nxnhuqwj9uz
+	 WCd2L9txc/nLBILxPEULUM/i312HiCBV99Qi7RGAw8wj0xuSjLHi16OkfG4p6OUgbCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841121;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YZIjFGc4smlq0QWwOMaNBvdmm1AELqg7ddyMw51iIzI=;
+	b=zefFaiTNZwyVkTSxjBTai4CNUzPujARs1cganT7XcD0tIAnezMlZFcw+z31rSxE5foyd
+	 GDnyvN8GVDUdSCwWHb9vuAkBRpFCaGSinSiBr7oDQpVawp3tj1IT/CtRTw46Kk4b/W4WX
+	 mr3bor8RrPXMDxkqj5E3Umv5KLDtkhYFhx2sQ9HRzXUYGD9n0+3xgoubR3SJCjVNtiC0S
+	 3xIMNjMp0ndA1Q9ECluNJMC+LLKccou9yuc3GCU2TABNFnKV1GOYc59UUToI1+Tgi1auz
+	 cD9GkeVj3KO1JzrscHvqXwR6HOrKXO0uaBH9L5RPnZDKdBvOSECnrumq9Ldpv8dVKRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9rZzPLp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1EA606A334;
-	Mon, 21 Dec 2026 08:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1EA606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23556606A31A;
+	Mon, 21 Dec 2026 08:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lp2VPRPB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797841093; x=1829377093;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dmQ39ftHoPXaueX3fH1tleTUZE//Yg/7sxZ+tW24Fkw=;
-  b=lp2VPRPBf0WSVXgf9t0BLSxFsp3kg3d3MySqn68ke4CIk/Ik/jiE3N8t
-   iXYij4Znkh6DwYECh4e2N830mfWe51IfiXKtWosO5W85K2vNUjf0j4TNJ
-   aJrrio6xwVbj/yUGP9CNoGjfPn5gPE1QeQz49+CbOuUtCgnSncl6/rF1h
-   qqHz3y9y1BgRA04t5616aNQ0O/TO+vNcS/UCAVqIkyItsJt3+LV+2KZAc
-   nGrVtWFmkJouDP5mPvy6Zj5s46kDO6/lUM3IgwivoF58XaGUlDNp2aNkY
-   4YCDogHqzbUOmaFlofLOIo5Uh/tk7bEqDW0xrFGqPWP2CS5eLiNecCF0e
-   g==;
-X-CSE-ConnectionGUID: 4k9hCDOXR3mheoZHGbPdgQ==
-X-CSE-MsgGUID: E9j6xxP6RCmmwFgD0sZz1g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="944842"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="944842"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 00:18:12 -0800
-X-CSE-ConnectionGUID: BNbUJDzbSnKjZz1uuugiFA==
-X-CSE-MsgGUID: EaZ5W76XTE2JmjOuyEnrIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20318682"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 00:18:07 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfYaq-000000000MJ-3fJS;
-	Mon, 21 Dec 2026 08:18:04 +0000
-Date: Mon, 21 Dec 2026 09:17:53 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sasha Levin <sashal@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Sasha Levin <sashal@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig
- as part of "make all"
-Message-ID: <20261221091128.mQKBQFea-lkp@intel.com>
-References: <20261220024640.1480089-10-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9rZzPLp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797841121;
+	b=byssm0+4t+Gk4kFjyM487OaE3rUGpUQzqNe7lOrFVbGqRrjub4uYciP23W2Ta7i1sATn
+	 DtqLEwmlOHvuHCADv0rN2Xz22PHQK0kK0j65JAPXQawjNiWjqG/6Q4pGBWLty8LVsXviT
+	 WOD+T36H/3RX/unBfaowD1WKjlHpBgbnOIEEX7BcxhnADlnw3R0Z2MuWxWB9BCYX3vKvc
+	 NFNBXVrJTC1e6Leys7QXNHyOAx1wacgxb4J8qm2kWkcAyyF1YfxlAA2q7uetqvJDM1NqM
+	 G2NOQxtlrBx3cA5W2fDQUJmz1Zoqzl6/G4VCQMOl5+iEOktk+xB3Wa5D6XCSf+W3i6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797841121;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YZIjFGc4smlq0QWwOMaNBvdmm1AELqg7ddyMw51iIzI=;
+	b=O+OvU+DvMtTGyiq/C+AcQfhRRsdbgWbbiLdliAo9pS7RpcpDG+PWtwZxkI2g89sI/NPL
+	 Y99i2z4vCyg3fT0s5PL1n+KV9SlW9vN3hR7h9LLcFMZVgThtDySgEcHdSxsOmAqAwKpZr
+	 bHW7TKW65bYEJZ0ChTSo9f+uVjkVtVo8vfXQO/EStmQ5Gg+QfxS9coURzEna9D/yPBnlv
+	 GWdQv0EKQWcAbnUmGPgZPtRY76iTCjCgXdhFiVu/4QRG8e/rH4hWeIt2jZKDPd3mrnB4C
+	 nwpM84EriFtHZsf+IaTf65p63UR/tY90S/0Id4P2A2UpOl0iEBY3UUzFMSnQphQ5ZTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 506D71F000DA;
+	Mon, 21 Dec 2026 08:18:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797841120;
+	bh=YZIjFGc4smlq0QWwOMaNBvdmm1AELqg7ddyMw51iIzI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=S9rZzPLpuTjNcjKMj/g2avtmFveHbkIGasT412z7U3LyP4BC6AImFeegCTRlNk8xn
+	 6qffRv7WZlNF2jMK4mz0klBI4h4Nn88M28+tV+o1dvv3GZZaF33OYY8VYQlB0tLjZk
+	 MjwnZiETB+PtxnKv09Vy374NCGwARfRwVYXwGmo3iJ1INn603AsFjCfgLpAl6bePof
+	 0gm7npqoVSdpQkkHIbaQh1Scrf2UkJScWF2XPwRTtkfl4pN0hpHyqsggSKqT8ur4CV
+	 lN0cx09Kj/dxCP4pT43snlMDAF14TyT+6WBbPuVvg0Lg5nrzUzvwywLxElVYCCMfBC
+	 g3tk2fVWbGZiQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D15495609E;
+	Mon, 21 Dec 2026 08:18:39 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Mon, 21 Dec 2026 09:16:19 +0100
+Subject: [PATCH v4 1/5] ceph: don't let an older cap message lower 'wanted'
+ after a newer one
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,37 +83,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220024640.1480089-10-sashal@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-ceph-drop-stale-wanted-v4-1-da53084d958a@clyso.com>
+References: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
+In-Reply-To: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841116; l=6679;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=/SyezEIctwN/sYEvq/CzH2bEzz59K1WE9jAteyL3HAE=;
+ b=H1VYxxnTpjtG+p1HTgod1Gre7TWRbQCEFXIg7wvO9LWiMZyi23z+cHXly1MMRYoAw1vm93O67
+ wtk6zdR6lHfBodPvlefHdhTEs+gvdALcacoW8/voOx2pmyC+sEWlH3Q
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Hi Sasha,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-kernel test robot noticed the following build warnings:
+__prep_cap() records the 'wanted' of a cap message in cap->mds_wanted
+under i_ceph_lock, but __send_cap() queues the message after dropping
+the lock, and since commit 6a92b08fdad2 ("ceph: don't take s_mutex or
+snap_rwsem in ceph_check_caps") nothing keeps the messages of a cap in
+order.  Grants and revokes do not change the issue_seq the MDS matches,
+so an older message can override the 'wanted' of a newer one.
 
-[auto build test WARNING on 0c2bc7e77f8a46125d6da37a048612fe7dd4be24]
+For example, the delayed check of a closed file prepares the message
+that drops Fw from 'wanted', and a reopen for write queues its message
+first.  The MDS then stops issuing Fw while we think it knows we want
+it, and the write waits for a later revoke.  With a delay injected
+before the older message is queued, the MDS log shows
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sasha-Levin/selftests-lib-mk-define-LINK-c-COMPILE-S-and-LINK-S-when-make-has-none/20261219-214632
-base:   0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-patch link:    https://lore.kernel.org/r/20261220024640.1480089-10-sashal%40kernel.org
-patch subject: [PATCH v5 9/9] kbuild: build the tools selected in tools/Kconfig as part of "make all"
-config: um-randconfig-r2302-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221091128.mQKBQFea-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221091128.mQKBQFea-lkp@intel.com/reproduce)
+  wanted pFscr -> pAsxXsxFxwb     (reopen for write)
+  wanted pAsxXsxFxwb -> -         (older close update)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221091128.mQKBQFea-lkp@intel.com/
+Queue the cap messages of an inode in the order they were prepared:
+__prep_cap() hands out a ticket under i_ceph_lock, and __send_cap()
+waits, after allocating the message, until the one prepared before it
+has been queued or has failed.  Callers call __send_cap() right after
+dropping i_ceph_lock and must not wait for a cap message in between.
 
-All warnings (new ones prefixed by >>):
+As __send_cap() can now wait, __prep_cap() takes a reference to the
+session (refcount_inc(): a session with caps is registered) and
+__send_cap() drops it.  Waiters on i_cap_wq are also woken when the
+message could not be allocated.
 
-   ffs-test.c: In function 'descs_to_legacy':
->> ffs-test.c:235:40: warning: taking address of packed member of 'struct <anonymous>' may result in an unaligned pointer value [-Waddress-of-packed-member]
-     235 |                 const __le32 *counts = in->counts;
-         |                                        ^~
+Reported-by: Alex Markuze <amarkuze@redhat.com>
+Closes: https://lore.kernel.org/ceph-devel/20261207134752.1539059-1-amarkuze@redhat.com/
+Fixes: 6a92b08fdad2 ("ceph: don't take s_mutex or snap_rwsem in ceph_check_caps")
+Cc: stable@vger.kernel.org # 6.13.x
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/caps.c  | 46 +++++++++++++++++++++++++++++++++++++++-------
+ fs/ceph/inode.c |  2 ++
+ fs/ceph/super.h |  9 +++++++++
+ 3 files changed, 50 insertions(+), 7 deletions(-)
+
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 83d98c6d27d5..4849af5682d5 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -1395,6 +1395,7 @@ struct cap_msg_args {
+ 	bool			inline_data;
+ 	bool			wake;
+ 	bool			encrypted;
++	u32			send_seq;	/* see __send_cap() */
+ 	u32			fscrypt_auth_len;
+ 	u8			fscrypt_auth[sizeof(struct ceph_fscrypt_auth)]; // for context
+ };
+@@ -1597,6 +1598,16 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
+ 	if ((ci->i_ceph_flags & CEPH_I_FLUSH_FORCE) != 0 && !__ceph_is_any_revoking(ci))
+ 		clear_bit(CEPH_I_FLUSH_FORCE_BIT, &ci->i_ceph_flags);
+ 
++	/*
++	 * __send_cap() queues the messages of the inode in this order, so
++	 * the caller must call it next, before it prepares another one.
++	 */
++	arg->send_seq = ++ci->i_cap_send_next;
++	/*
++	 * __send_cap() may wait for another sender; put in __send_cap().
++	 * A session that has caps is registered, so it holds a reference.
++	 */
++	refcount_inc(&cap->session->s_ref);
+ 	arg->session = cap->session;
+ 	arg->ino = ceph_vino(inode).ino;
+ 	arg->cid = cap->cap_id;
+@@ -1690,9 +1701,10 @@ static inline int cap_msg_size(struct cap_msg_args *arg)
+ #endif /* CONFIG_FS_ENCRYPTION */
+ 
+ /*
+- * Send a cap msg on the given inode.
++ * Send a cap msg on the given inode, prepared by __prep_cap().
+  *
+- * Caller should hold snap_rwsem (read), s_mutex.
++ * Called right after dropping i_ceph_lock; waits until the cap
++ * messages of the inode prepared before this one are queued.
+  */
+ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ {
+@@ -1702,6 +1714,24 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ 
+ 	msg = ceph_msg_new(CEPH_MSG_CLIENT_CAPS, cap_msg_size(arg), GFP_NOFS,
+ 			   false);
++
++	/*
++	 * Queue the cap messages of an inode in the order __prep_cap()
++	 * prepared them, and only after the older ones are queued or have
++	 * failed.  __prep_cap() records the 'wanted' it sends in
++	 * mds_wanted, and the MDS takes the 'wanted' of the last message
++	 * whose issue_seq matches: an older message lowering 'wanted' must
++	 * not be queued after a newer one that raised it, e.g. a reopen
++	 * asking for Fw or the response to a revoke, as the MDS would stop
++	 * issuing the caps we wait for while we think it knows we want
++	 * them.  Hence the order holds from the preparing, under
++	 * i_ceph_lock, and not only from the allocation of the message,
++	 * which can take long.  Nothing that waits for a cap message may
++	 * be done between __prep_cap() and here.
++	 */
++	wait_var_event(&ci->i_cap_send_done,
++		       READ_ONCE(ci->i_cap_send_done) == arg->send_seq - 1);
++
+ 	if (!msg) {
+ 		pr_err_client(cl,
+ 			      "error allocating cap msg: ino (%llx.%llx)"
+@@ -1711,15 +1741,17 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ 		spin_lock(&ci->i_ceph_lock);
+ 		__cap_delay_requeue(arg->session->s_mdsc, ci);
+ 		spin_unlock(&ci->i_ceph_lock);
+-		ceph_buffer_put(arg->old_xattr_buf);
+-		ceph_buffer_put(arg->xattr_buf);
+-		return;
++	} else {
++		encode_cap_msg(msg, arg);
++		ceph_con_send(&arg->session->s_con, msg);
+ 	}
++	/* the next message of the inode may go now */
++	store_release_wake_up(&ci->i_cap_send_done, arg->send_seq);
+ 
+-	encode_cap_msg(msg, arg);
+-	ceph_con_send(&arg->session->s_con, msg);
++	ceph_put_mds_session(arg->session);
+ 	ceph_buffer_put(arg->old_xattr_buf);
+ 	ceph_buffer_put(arg->xattr_buf);
++	/* __prep_cap() has changed the caps, sent or not */
+ 	if (arg->wake)
+ 		wake_up_all(&ci->i_cap_wq);
+ }
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index ab5d556dc3f8..d5e495be223c 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -687,6 +687,8 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
+ 	ci->i_head_snapc = NULL;
+ 	ci->i_snap_caps = 0;
+ 	ci->i_last_cap_flush_ack = 0;
++	ci->i_cap_send_next = 0;
++	ci->i_cap_send_done = 0;
+ 
+ 	ci->i_last_rd = ci->i_last_wr = jiffies - 3600 * HZ;
+ 	for (i = 0; i < CEPH_FILE_MODE_BITS; i++)
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index ea6f0af6c86b..411939ae6ad2 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -488,6 +488,15 @@ struct ceph_inode_info {
+ 	 */
+ 	u64 i_last_cap_flush_ack;
+ 
++	/*
++	 * Cap messages of the inode are queued in the order __prep_cap()
++	 * prepared them (see __send_cap()): the ticket of the last one
++	 * prepared, under i_ceph_lock, and of the last one queued or
++	 * given up.
++	 */
++	u32 i_cap_send_next;
++	u32 i_cap_send_done;
++
+ 	unsigned long i_last_rd;
+ 	unsigned long i_last_wr;
+ 	int i_nr_by_mode[CEPH_FILE_MODE_BITS];  /* open file counts */
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
+
