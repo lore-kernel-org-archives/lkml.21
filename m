@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874141;
-	b=g6PCUJzMyI8bBqiqoyg1mehWLP9ZEdSR9siCR+ulwVZxF3JKvEq/ggJ6ykwMLtY8KVMG
-	 z0Kb4lQnRXssmD1fk9QGHKsly+7kVKyr6bDatIr6bSp09ALIC/JRiwT2FtfXELLzEyB1q
-	 p7txU2Cv5OedLFIqwjEgcbsm1grGYLJVv1LCw5yAu9SsupVY7P7AZh8yMgWaCzNKS1mYw
-	 X9Khnv5/6rXw3YV+PHH6YrwIuWu/aLESBlMsHrSJQAbyCdvDjAJ/5y0jDJdLAHOqP08kp
-	 VZFClAvPBTtsZ7gD0S1IGmsGL7ais0abYnUfPM2cghX+Fumzmi47Yv4i0NHTBVnTLtA==
+	t=1797874138;
+	b=sk1ZmP392DrLkKrsgCtPncWkL9+5w2icZMAhTyYo3EiH01AbXo5k4bDI3290tn7UaW+Q
+	 airsJvYUTGm40IiCGrxZjwVUlr0mAvG/k22UtmFAj8mESQKet3mlwUksE5IZqhU4XUKVz
+	 xHHLujtjEm9GjmgAKwfdN/w654Zslpy7EhYFAyB3Byn/5J5T8U+zH1/etqO5UZqSXkUzn
+	 fKEFF8Qq6oe/OF/IHjBVHm/VGtYgUVsyUUVznNU77HtoUIxD53H0k00HNeMpG+2+46C/Q
+	 2rtItP0DUfSatkbrJZ4jrRWdRXbkHJFGGvik7GCgURLYxHzGeyhQh0rzRjLaPdKOVew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XJcw8BiWhy8uitmMxsqtxws5y7Tl+9HlHeq4Tbtxhdg=;
-	b=MoxchqIN4GQ9NWqaNiD0A9++0gY5Y8ctqspPFEQbE1FnP+sjrqK7h9sbcPb6Rr2lAt9h
-	 tJQLqC+YMw+uyibZh/gTWN45a0hYvnFR8eNBan9kblg6TM6pD9PrMYXGTLdakiLEuFq2b
-	 LXEuN36lq9c3IxAuHtIuGwkY09zcdpr+o/mEFgjyXYMselAYl26N6raKddFj4ZwjM2UmE
-	 um9ZLc0tYd/7nzoStR4DHCGtGiYEcBzYnWvN3PHXEb3mROBnlghxT9yiW1vflhpwk4dgw
-	 AGhHAQT9nRo4S5JjjgW8Ug8uHk+Ydo8vG8UF1DRfKATaCuTiUsixqPIpAynPyfRnQeQ==
+	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
+	b=TF7uvSmoEsjYsBY24TPt+fcXjdnf8iPIgpcY8oQi+UwTHuYqsXEwUkYKH9J+SRw8hlix
+	 jth9BlAZDM5a2v+ylnscmjQkj8bIUZXy8FgLT4vOF1Ezi1ttvd0gj5W1kRY4InP/ofto0
+	 P8Jj4z8wrkjWAuf8PP2mF1WwDR7FITS8kf8US3c0htmM2cmk9UBn4oUVc8DfPu4V2dWWD
+	 ZSYW4Bm4u8nl5R3WU+tldLLhGQ1HDlj3p+sCwjzMAZfDtQSlvcw/09cBRxv+j1q6Sryf4
+	 J5X69w8fqKadlpOIv/xrlo5kPwTWBc1d2TgTdu7zpJDTg6Gi5f78Ad2xQQXwsuwKJJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYGJVQpK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359346093143;
-	Mon, 21 Dec 2026 17:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211FD60777A2;
+	Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYGJVQpK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03061F000DB;
-	Mon, 21 Dec 2026 17:28:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685C1F000DB;
+	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874140;
-	bh=XJcw8BiWhy8uitmMxsqtxws5y7Tl+9HlHeq4Tbtxhdg=;
+	s=k20260515; t=1797874137;
+	bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DYGJVQpKN80inKoYKHWBFFwd76qyBW2xV0Mj5RKi2OJh6nr8D1Bf49AGI9+TMh4Du
-	 N1WGkewWtpK2Ui7kf5039A+oNpNRAyGySHp4HlqgYJM11AtFI+7C+Na6mfw5xgNP8R
-	 2iNb/JwUCb05xElF6J7ohMh9xsVRlTHCzTL0MCNdiI90DJzQJfml6yK5g8Xcot3aLR
-	 q1FhY8YgJ9m8pYhsVJ97kl2tms8Jg0DDA9TS+i5C/MMul0zuaFVOr6MaTL3sFv3JCM
-	 wljAeI2Tnf+NqSrUngZjelvxv9/gRHAKrKQsLGbBglLwe687X31wmWHFpJK+yuVQMm
-	 sue0FJ1eYjfCw==
+	b=JAHoUMDAal4o3kM0pqn3J+wSWGasmaS8kYYOnscMWy5hr/idWmTssiQm/elMDRiAf
+	 nOVhPbgDJ7+yjCk8CykWAYtnA5Zdg/q2iiAuPUKPtTrvr2q7kw4LTCxNEOED9wl5p6
+	 7UI5Du9gN/t3TgjDfkZ0+jotSK64tIjsIE6psOHGvPqihWs/VildGgjdICz7LzFa7g
+	 d7eBujG4dagkM6meI/BeSVMDPWU22YInxpxZA6LOPkPw2DfOU1/naMx8IIAb2xJv5A
+	 S6KYrp/fzDQ6wVqqTboWHX3AKPqpV4tgejLahv37Dff8ZIOC7Pzk5+Nw7WRntnmYxl
+	 hIiWsidVUdW8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Johan den Hollander <johan.den.hollander@finalist.nl>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+	Alvin Lee <alvin.lee2@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add GPIO2 low quirk for ASUS E5402WHA
-Date: Mon, 21 Dec 2026 11:56:55 -0500
-Message-ID: <20261221171316.1184659-500-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix missing APG regs for DCN60 HDMI
+Date: Mon, 21 Dec 2026 11:56:53 -0500
+Message-ID: <20261221171316.1184659-498-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,250 +80,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit a83a0a662313f85411f6c01d5d117df924817a0c ]
+[ Upstream commit 1bb5d7034166c5324ba8f045f6dc110d6c727583 ]
 
-The internal speaker amplifier on the ASUS ExpertCenter AIO E5402WHA
-(ALC256, SSID 1043:3500) is enabled via GPIO2 and is active-low.
-Driving GPIO2 high, as ALC256_FIXUP_ASUS_AIO_GPIO2 does on the ZN270IE,
-keeps the speakers muted. Add a dedicated fixup that drives GPIO2 low
-so the internal speakers work.
+[Why & How]
+Add missing APG instance for HDMI stream encoder.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221938
-Tested-by: Johan den Hollander <johan.den.hollander@finalist.nl>
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261013071255.270131-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ALSA: hda/realtek: Add GPIO2 low quirk for ASUS E5402WHA: backport to
-7.3.6?
+**Backport `1bb5d7034166c` to the checked-out `v7.3.6` tree.** Its DCN60
+HDMI Fixed Rate Link (FRL) encoder requests audio packet generator (APG)
+instance 4, but the driver allocates register descriptors only for
+instances 0–3. HDMI audio setup then reads past the table to obtain
+register addresses. The patch adds and initializes the missing
+descriptor. Both hunks apply cleanly, and the patched source file
+compiled against this checkout. [Local table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:289)
+· [HDMI instance selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1455)
+· [APG register access](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:88)
 
-**Recommendation: YES.** This is a hardware quirk that makes the
-internal speakers work on one ASUS all-in-one PC. It touches only one
-subsystem ID, the reporter tested it on stable kernels, and it applies
-cleanly to this tree.
+### Phase 1 — Commit message
 
-**Local tree:** `git describe HEAD` reports v7.3.6 (VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6). The upstream commit is a83a0a662313f; it
-first appeared in v7.4-rc1 (via next-20261013).
+- **1.1 Record:** Subsystem `drm/amd/display`, action `Fix`. The subject
+  identifies missing APG registers for DCN60 HDMI.
+- **1.2 Record:** The five trailers, in commit order, are `Reviewed-by:
+  Alvin Lee <alvin.lee2@amd.com>`, `Signed-off-by: Ilya Bakoulin
+  <Ilya.Bakoulin@amd.com>`, `Signed-off-by: Ray Wu <ray.wu@amd.com>`,
+  `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`, and `Signed-off-by:
+  Alex Deucher <alexander.deucher@amd.com>`. There is no `Fixes`,
+  `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body identifies a missing HDMI encoder APG
+  instance. It gives no affected kernel version, observed audio symptom,
+  crash trace, or reproducer.
+- **1.4 Record:** This is an explicit bug fix. The detail established by
+  the code is that the missing instance leads to an out-of-bounds
+  descriptor read.
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **1.1 Subject:** subsystem `ALSA: hda/realtek`, verb "Add". It adds a
-  hardware quirk so the internal speakers on the ASUS E5402WHA (ALC256,
-  SSID 1043:3500) produce sound.
-- **1.2 Tags:**
-  - `Closes:` bugzilla 221938
-  - `Tested-by:` Johan den Hollander (the reporter)
-  - Author's SoB: Zhang Heng
-  - Maintainer's SoB: Takashi Iwai (ALSA maintainer)
-  - `Link:` patch.msgid
-  - No `Fixes:` or `Cc: stable`, which is expected for this review.
-- **1.3 Body:** The speaker amp is enabled through GPIO2 and is active-
-  low. The existing `ALC256_FIXUP_ASUS_AIO_GPIO2` (used for the ZN270IE)
-  drives GPIO2 high, which keeps the speakers muted. The symptom is no
-  sound from the internal speakers.
-- **1.4 Hidden fix?** It is not hidden. This is a plain hardware quirk
-  that fixes broken speakers.
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, with
+  **3 insertions and 2 deletions**. The two hunks change a static array
+  declaration and `dcn60_apg_create()`.
+- **2.2 Record:** The first hunk grows `apg_regs` from four entries to
+  five. The second initializes index 4 alongside indices 0–3 before
+  passing `&apg_regs[inst]` to `apg31_construct()`. Both changes concern
+  normal resource initialization.
+- **2.3 Record:** The constructor stores the pointer. For instance 4,
+  forming that one-past-the-end pointer is legal. The invalid access
+  occurs later, when an audio callback reads a register offset through
+  it. The patch supplies both the storage and the values that those
+  callbacks require. [Constructor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:105) · [HDMI
+  audio setup](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/
+  dcn60/dcn60_hpo_frl_stream_encoder.c:291)
+- **2.4 Record:** Regression risk is low. The existing initialization
+  macro fills all four fields of the descriptor, and the local DCN60
+  hardware header defines each APG4 offset and base index. The change is
+  confined to private driver data. [Initializer](/home/sasha/linux-cve/d
+  rivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.h:259) ·
+  [APG4 register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_offset.h:13614)
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-- **2.1 Scope:** one file, `sound/hda/codecs/realtek/alc269.c`, +19/−0.
-  It adds:
-  - a new function, `alc256_fixup_asus_aio_gpio2_low()`
-  - one enum value
-  - one `alc269_fixups[]` entry
-  - one `SND_PCI_QUIRK` line
-- **2.2 Behaviour:**
-  - Before: SSID 1043:3500 matched no quirk, so no fixup was picked
-    (confirmed by the bugzilla dmesg).
-  - After: in PRE_PROBE, GPIO2 (mask 0x04) is set as an output and its
-    data bit is cleared.
-  - `alc_write_gpio()` (realtek.c:118) then programs mask, dir and data
-    at init. Only that SSID takes this path.
-- **2.3 Category:** (h) hardware workaround, in the quirk table.
-- **2.4 Quality:** It is the same pattern as the existing
-  `alc275_fixup_gpio4_off()` next to it, plus an explicit clear of the
-  data bit. The regression risk is close to zero, because only a machine
-  with PCI SSID 1043:3500 can reach the new code.
+- **3.1 Record:** `git blame` attributes both the four-entry table and
+  the HDMI assignment `apg_inst = 4` to `7f7d7ea1fa515`,
+  *drm/amd/display: Add new sources for DCN6*. Ancestry checks place its
+  first mainline release in **v7.3**. It is an ancestor of `v7.3-rc1`
+  and local `HEAD`, and is absent from `v7.2`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  introducing commit and its surviving lines independently established
+  the origin.
+- **3.3 Record:** The local file history has four commits. Subsequent
+  changes cover FFE defaults, color management, and allocation helpers.
+  Upstream `41eca7350d8a2`, *Fix audio test errors*, changes DisplayPort
+  encoder shift and mask tables. It supplies no dependency for APG4.
+- **3.4 Record:** Ilya Bakoulin is a recurring AMD display contributor.
+  His path-limited history includes DP link-training and display power-
+  management fixes. The local `MAINTAINERS` lists Harry Wentland and Leo
+  Li for AMD Display Core and final signer Alex Deucher for AMDGPU.
+  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
+  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The candidate references no prerequisite. The local
+  initializer, constructor, register definitions, and HDMI caller are
+  all present. The isolated object build confirmed that the patch stands
+  alone here.
 
-## Phase 3: Git history
+### Phase 4 — Mailing list
 
-- **3.1:** The neighbouring GPIO2 quirk for the ZN270IE comes from
-  eeed4cd15ae0a ("Fix speaker support for Asus AiO ZN270IE", 2018). The
-  file was split into `sound/hda/codecs/realtek/` by aeeb85f26c3bb,
-  which this tree already has. The new device was simply never covered;
-  this is not a regression.
-- **3.2:** No `Fixes:` tag; not applicable.
-- **3.3:** Recent churn in the file is all other quirks (8eb707581c179,
-  a2c365819b99d, 99ccb7bc18e87 and others). The patch is standalone, not
-  part of a series.
-- **3.4:** Zhang Heng is a regular contributor of Realtek HDA quirks.
-  Takashi Iwai, the maintainer, applied it.
-- **3.5:** No dependencies. It uses only `struct alc_spec` `gpio_*`
-  fields and `HDA_FIXUP_FUNC`, both present here. `git apply --check`
-  succeeds with offsets only (−34 to −39 lines).
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  AMD-GFX archive mirror yielded Ray Wu’s September 2 submission,
+  **patch 19/40**. Its Git patch ID matches the candidate exactly. The
+  exact-subject search found one revision, and the thread showed no
+  patch-specific objection or stable nomination. [Original submission
+  and thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/)
+- **4.2 Record:** The original message went to `amd-gfx`, with both
+  Display Core maintainers, reviewer Alvin Lee, and tester Dan Wheeler
+  copied. Wheeler reported testing the series on two APUs and two
+  discrete GPUs, including audio/video playback. His report does not
+  identify a direct DCN60 FRL audio test. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/) · [Test
+  report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** The commit and submission link no bug report. The
+  archive search established neither a field failure nor an affected-
+  user count.
+- **4.4 Record:** The submission was part of a 40-patch display series.
+  A later, separate patch assigns DisplayPort HPO to APG instances 5–8.
+  Its diff starts with the five-entry table produced by this HDMI fix.
+  It is downstream of this correction, with no prerequisite role here.
+  [Series cover letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150486.html) · [Later DisplayPort
+  patch](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155459.html)
+- **4.5 Record:** Exact-subject and `DCN60 APG HDMI` searches of the
+  stable-list mirror returned no results. I found no stable-specific
+  technical objection.
 
-## Phase 4: Mailing list and bug report
+### Phase 5 — Code semantics
 
-- **4.1:** `b4 dig -a` shows v1 and v2, both posted on 2026-10-13; the
-  applied version is v2. Takashi's only reply was "Applied to for-next
-  branch. Thanks." There were no objections or NAKs.
-- **4.2:** `b4 dig -w`: the patch went to tiwai@suse.com, linux-sound,
-  LKML and the reporter.
-- **4.3:** Bugzilla 221938, "no sound from internal speakers on ASUS
-  ExpertCenter AIO E5402WHA (ALC256, 1043:3500)":
-  - The reporter's kernel was **7.1.9-arch1**; they had been using a
-    `patch=` firmware workaround.
-  - They tested the fixup on **7.2.3** with the module rebuilt and the
-    workaround removed. It "works", and the codec shows GPIO2 enable=1,
-    dir=1, data=0.
-  - So the bug affects real users on stable-series kernels.
-- **4.4:** It is a single patch with no series.
-- **4.5:** I did not search the stable mailing list. Given the evidence
-  above, it would not change the verdict.
+- **5.1 Record:** `dcn60_apg_create()` is the only modified function.
+- **5.2 Record:** It has three direct callers, all encoder constructors.
+  The local resource pool creates four DIO encoders and four HPO
+  DisplayPort encoders, whose current mappings use indices 0–3. Its one
+  HPO FRL encoder passes **4** for `ENGINE_ID_HPO_0`. [Resource
+  counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/
+  dcn60/dcn60_resource.c:571) · [Constructor
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:519)
+- **5.3 Record:** `dcn60_apg_create()` allocates the APG object, fills
+  the register table, and calls `apg31_construct()`. The resulting APG
+  operations read the stored descriptor for audio setup, enable, and
+  disable. [APG operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:52)
+- **5.4 Record:** An AMDGPU atomic modeset can reach
+  `dc_commit_streams()` and DCN60 hardware programming. With an audio
+  resource on an FRL stream, `dcn60_apply_single_controller_ctx_to_hw()`
+  calls the FRL audio setup callback. That reaches
+  `hpo_enc60_hdmi_audio_setup()` and `apg31_se_audio_setup()`, which
+  reads the descriptor for register updates. [Atomic
+  commit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5056) · [DCN60
+  audio dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:194) ·
+  [FRL callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:67)
+- **5.5 Record:** The sibling DCN42 and DCN42B constructors also
+  explicitly initialize APG table entry 4. [DCN42](/home/sasha/linux-cve
+  /drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1243)
+  · [DCN42B](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resour
+  ce/dcn42b/dcn42b_resource.c:1312)
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1:** One new function, `alc256_fixup_asus_aio_gpio2_low`.
-- **5.2:** It is reached only through `alc269_fixups[]`, which runs at
-  codec probe when the SSID matches 1043:3500.
-- **5.3:** It only modifies `spec->gpio_mask/dir/data`.
-  `alc_write_gpio()` then calls `snd_hda_codec_set_gpio()`.
-- **5.4:** It runs on every boot of this one machine. It cannot be
-  reached on any other device.
-- **5.5:** Similar active-low GPIO handling already exists in
-  `alc275_fixup_gpio4_off`.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The checked-in source contains the four-entry table,
+  initializers 0–3, and the HDMI caller selecting 4.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  line offsets of −3 and −7. No backport edits were needed. A temporary
+  copy of the patched translation unit compiled with AMD display support
+  enabled. `nm -S` showed `apg_regs` occupies `0x50` bytes, exactly five
+  16-byte descriptors.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`.
+  Inspection of the table and its consumer confirms there is no
+  equivalent local correction.
 
-## Phase 6: Local tree
+### Phase 7 — Subsystem
 
-- **6.1:** `ALC256_FIXUP_ASUS_AIO_GPIO2` (line 4218), the fixup entry
-  (5546), the ZN270IE quirk (8078), and the 0x3391/0x3501 neighbours
-  (8087–8088) are all present. Nothing currently matches 0x1043:0x3500,
-  and there is no vendor-wide 0x1043 entry.
-- **6.2:** It applies cleanly.
-- **6.3:** No earlier fix for this device exists in this tree.
+- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The
+  affected code is AMD Display Core’s DCN60 HDMI resource and audio
+  programming. Its resource-pool dispatch is gated by
+  `CONFIG_DRM_AMD_DC_FP`. [DCN60 dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:394)
+- **7.2 Record:** AMD display is active. The 20 most recent local
+  display commits include DCN6, HDMI, clock, and trace fixes. The
+  affected resource file itself has only four commits in local history.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-HDA Realtek codec driver. It is important (widely used) but this change
-is peripheral to it. The file is very active, with routine quirk
-additions that regularly go to stable.
+- **8.1 Record:** The affected population is users of DCN60 hardware
+  running the AMD display driver and using HDMI FRL audio. The
+  workspace’s saved `.config` disables AMDGPU. The verdict concerns
+  builds supported by this source tree.
+- **8.2 Record:** Resource construction deterministically selects index
+  4. The out-of-bounds read occurs when the FRL audio callbacks use that
+  descriptor. A display client with modesetting authority can reach this
+  path. The atomic modeset ioctl requires `DRM_MASTER`. Field frequency
+  is unknown. [Ioctl authorization](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_ioctl.c:623) · [Atomic ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **8.3 Record:** **HIGH for the affected path.** The driver reads
+  outside a kernel array and uses the resulting values as register
+  addresses during audio programming. The precise hardware symptom is
+  unverified. The decision requires no assumption of a panic,
+  corruption, or security exploit.
+- **8.4 Record:** Benefit is high for the affected configuration.
+  Regression risk is low because the change supplies one verified
+  hardware mapping using the existing initializer.
 
-## Phase 8: Impact and risk
+### Phase 9 — Stable decision
 
-- **Affected:** owners of the ASUS E5402WHA.
-- **Trigger:** every boot.
-- **Failure without the fix:** internal speakers are silent. That is a
-  total loss of a hardware function: MEDIUM-HIGH for those users.
-- **Risk:** very low; 19 lines, all behind an SSID match.
+- **9.1 Record:** Evidence for backporting includes a reachable bounds
+  error in this tree, matching hardware definitions, independent review,
+  series testing, a clean apply, and a successful object build. The
+  limits are the hardware-specific scope and lack of a direct DCN60
+  runtime result. No dependency or conflicting local fix was found.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-## Phase 9: Synthesis
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact caller-to-table mismatch,
+APG4 definitions, tester sign-off, series testing, local object build |
+| Fixes a real bug affecting users | PASS | FRL audio setup consumes a
+descriptor past the end of the local table |
+| Important issue | PASS | Out-of-bounds read supplies hardware register
+addresses |
+| Small and contained | PASS | One private driver file, +3/−2 |
+| No new feature or API | PASS | Corrects the mapping for an encoder the
+driver already constructs |
+| Applies to the local tree | PASS | Both hunks apply cleanly and the
+patched file compiles |
 
-**For backporting:**
-- It is a hardware quirk, which stable rules explicitly allow.
-- It was reported on and tested against stable-series kernels.
-- The maintainer applied it.
-- It applies cleanly and only affects one SSID.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary driver correctness criteria.
+- **9.4 Record:** Backport the candidate on its own to `v7.3.6`.
 
-**Against:** nothing substantive. Takashi queued it for for-next rather
-than for-linus, but that is routine for quirks.
+### Verification
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (Tested-by from the reporter)
-2. Fixes a real bug: PASS (bugzilla 221938)
-3. Important issue: PASS (a hardware quirk that makes speakers work,
-   which is the exception category)
-4. Small and contained: PASS (+19 lines)
-5. No new features or APIs: PASS
-6. Applies to the local tree: PASS
-
-**Exception category:** hardware quirk (audio codec quirk).
-
-## Verification
-- [Phase 1] Read the commit message of a83a0a662313f with `git show`;
-  the tags are as listed above.
-- [Phase 2] Read `alc_setup_gpio`, `alc_write_gpio` and
-  `alc_fixup_gpio4` in realtek.c (lines 91–163). Confirmed the existing
-  GPIO2 fixup drives the line high and the new one leaves it low.
-- [Phase 3] `git log -S"ASUS ZN270IE"` gives eeed4cd15ae0a as the origin
-  of the existing quirk. `git blame` shows the gpio4_off helper dates
-  from 2018.
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1.
-- [Phase 4] `b4 dig -a` found v1 and v2; `-w` gave the recipients; `-m`
-  saved the thread, where the maintainer's only reply is "Applied to
-  for-next".
-- [Phase 4] Bugzilla REST API: the report is from 7.1.9, and the
-  reporter tested on 7.2.3 with GPIO2 data=0 and working speakers.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `grep` found all the
-  context present and no existing 1043:3500 entry. `git apply --check`
-  applies cleanly with offsets.
-- UNVERIFIED: whether any other ASUS model shares SSID 1043:3500.
-  Upstream maps that SSID to this model only.
-- UNVERIFIED: I did not search lore/stable for prior requests to
-  backport this.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`. Read the Git commit
+object and checked its body, identities, and all five trailers against
+the supplied message. |
+| 2 | Inspected `git show --stat --patch`, the descriptor type,
+initializer expansion, and all four APG4 offsets and base indices.
+Confirmed two hunks in one file. |
+| 3 | Ran range-limited blame, path-limited file and author histories,
+`git show` on the introducing and nearby audio commits, and ancestry
+checks against `HEAD` and release tags. Checked roles in `MAINTAINERS`.
+|
+| 4 | Tried the three `b4 dig` modes and retried the lookup. Canonical
+Lore returned access errors. Retrieved the original headers, diff,
+thread, test reply, and later DP patch from mirrors. Both the archived
+patch and commit produced patch ID
+`19505038e2da10e39ac74c0ab0e1cb14a74d063a`. Checked AMD-GFX revisions
+and stable-list results. |
+| 5 | Semcode was unavailable. Searched the local source for every APG
+constructor caller, traced modeset and audio callbacks, checked the
+Makefile selects the FRL implementation under `link/hwss/`, and compared
+sibling drivers. Searches that included nonexistent optional paths were
+resolved against the actual files. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and clean target-file status. Dry-applied the patch. The first isolated
+build lacked a DML include path. Repeating it with the driver’s DML
+include flags compiled the object successfully. Verified the symbol size
+with `nm -S`. |
+| 7 | Read display Kconfig, resource-pool dispatch, `MAINTAINERS`, and
+the 20-entry display history. |
+| 8 | Checked FRL resource assignment, audio callback guards, register
+accesses, DRM ioctl permissions, and the saved `.config`. Direct
+hardware behavior and incidence remain unverified. |
+| 9 | Compared the verified findings with the local stable rules. The
+conclusion rests on the bounds error, hardware mapping, and clean
+applicability. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c   | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2c03c9eeee4bb..99d7c514281cc 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -2828,6 +2828,19 @@ static void alc275_fixup_gpio4_off(struct hda_codec *codec,
- 	}
- }
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+index e22a6b638a9da..0a34f5d9d9e07 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+@@ -286,7 +286,7 @@ static const struct dcn31_vpg_mask vpg_mask = {
+ #define apg_regs_init(id)\
+ 	APG_DCN31_REG_LIST_RI(id)
  
-+static void alc256_fixup_asus_aio_gpio2_low(struct hda_codec *codec,
-+					    const struct hda_fixup *fix,
-+					    int action)
-+{
-+	struct alc_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
-+		spec->gpio_mask |= 0x04;
-+		spec->gpio_dir |= 0x04;
-+		spec->gpio_data &= ~0x04;
-+	}
-+}
-+
- /* Quirk for Thinkpad X1 7th and 8th Gen
-  * The following fixed routing needed
-  * DAC1 (NID 0x02) -> Speaker (NID 0x14); some eq applied secretly
-@@ -4274,6 +4287,7 @@ enum {
- 	ALC256_FIXUP_ASUS_HEADSET_MODE,
- 	ALC256_FIXUP_ASUS_MIC,
- 	ALC256_FIXUP_ASUS_AIO_GPIO2,
-+	ALC256_FIXUP_ASUS_AIO_GPIO2_LOW,
- 	ALC233_FIXUP_ASUS_MIC_NO_PRESENCE,
- 	ALC233_FIXUP_EAPD_COEF_AND_MIC_NO_PRESENCE,
- 	ALC233_FIXUP_LENOVO_MULTI_CODECS,
-@@ -5608,6 +5622,10 @@ static const struct hda_fixup alc269_fixups[] = {
- 		/* Set up GPIO2 for the speaker amp */
- 		.v.func = alc_fixup_gpio4,
- 	},
-+	[ALC256_FIXUP_ASUS_AIO_GPIO2_LOW] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc256_fixup_asus_aio_gpio2_low,
-+	},
- 	[ALC233_FIXUP_ASUS_MIC_NO_PRESENCE] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -8162,6 +8180,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x31e1, "ASUS B5605CCA", ALC294_FIXUP_ASUS_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x31f1, "ASUS B3605CCA", ALC294_FIXUP_ASUS_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x3391, "ASUS PM3606CKA", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x1043, 0x3500, "ASUS E5402WHA", ALC256_FIXUP_ASUS_AIO_GPIO2_LOW),
- 	SND_PCI_QUIRK(0x1043, 0x3501, "ASUS PM3606CHA", ALC256_FIXUP_ASUS_SPEAKER_COEFS),
- 	SND_PCI_QUIRK(0x1043, 0x3601, "ASUS PM5406CGA", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x1043, 0x3611, "ASUS PM5606CGA", ALC287_FIXUP_CS35L41_I2C_2),
+-static struct dcn31_apg_registers apg_regs[4];
++static struct dcn31_apg_registers apg_regs[5];
+ 
+ static const struct dcn31_apg_shift apg_shift = {
+ 	DCN31_APG_MASK_SH_LIST(__SHIFT)
+@@ -1386,7 +1386,8 @@ static struct apg *dcn60_apg_create(
+ 	apg_regs_init(0),
+ 	apg_regs_init(1),
+ 	apg_regs_init(2),
+-	apg_regs_init(3);
++	apg_regs_init(3),
++	apg_regs_init(4);
+ 
+ 	apg31_construct(apg60, ctx, inst,
+ 			&apg_regs[inst],
 -- 
 2.53.0
 
