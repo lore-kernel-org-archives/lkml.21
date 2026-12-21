@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874918;
-	b=zrtlAQb63ZkGZ0E3847yaEbOoJMC1wyWqk7b0b0tj9lKa49P0YZ2hc7zqc2NshKE4Ew2
-	 ABM4It1Iq4JRIBrpjZmw7v48mXB1BX+B1/6r3EPrNZr/g2veF5Vip0/cJDuXwVlJZUUw2
-	 KUBegZ6GfG+15RM4ye330zgmP3fsLQ64NE/UV3BHAXByHGIuTMT3Ok5UsdtlCjAbEG7qc
-	 a/BbSGn/JOpP5ThcXjobZVvq7LwUe8tpkOP0ws/vRKSToXZ79SsmTAwxSohbF1t4eVwUa
-	 53priUXvJtdLWZcG6qeuzuKZz/W0yOa3fNAJMbMmrvHz2AMtbIOmTTZOI2kL2o0voaA==
+	t=1797874921;
+	b=VQ/pB30W2V7LksLZ7rN5RkeDYCLBxMczMK6QB5Wh1t2jEwWxYpsZj2KZ9lp60EmY1waj
+	 XJcmlgIKhe+c8FJzbaPYuxsVTsFwsVmGfmjfc7DS6E42b/5E3AC3dWyZlpJJqXNcSDQod
+	 rA2W+gYgK4fo9SQ8YcP4E87GOsiyRHhoFQ132Hs5+sc8WTWRgMiobePSWQFPbXBWwLa4r
+	 5tl7NpXc6TFzAK/me3PRA5zwtDYfmXTwU9+UFwM9hADkLx4xn66xoCtdyVdh7BS4iT2Jl
+	 9Q30Mmw6nJYycalfyxegn/G46miiuOhrpFpokvERZao9jrGv7b9x47komYuYGyarffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874921;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ovCfvCgelCq3HC1qTGcky+ZkmC8Q85iOGtlnxi21FtE=;
-	b=aztC1aT8CNjvu+988lxrAGLgTEQjv0QzoT01j9MGHma3VuocNczTDoz0z8bdmJD+r7wj
-	 3pBx9gZmxRobV+0hJ8RQyX0RSHalO/ZonPTZhnub748C1cQUhpb58JcVcJlSlYFhCtOgC
-	 NR/7pQUqk3sIRs8RuvV5FdjvrY4Z7eszDAiW+tqq33JMs/wwVkMFNud/dalq8cf8yS4H9
-	 MNOilsIfMhbz81i/oOUjuTt9QeBo9QnSezsvhHJEir93zV8eUg37AMwWKv1cHAH4OcofQ
-	 3txUhdLqezM5cbETJOnxsfgIAOj0OdcO6MbhzQv6s5aIB1sBY0UXhFoSBPhF1yqwWLw==
+	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
+	b=diITUFFs6Xvb9tQd2javNWEpYwFD4x+/Np9KgscgHIpGN1lCz5Sxjdc8xoLkr8CFxk2I
+	 CzowA4bfUwomO9yZa5eTyClzkGywZn/xTBsFIHz34Z+B7+oJmQ23omXQ/eRrQM9KQagUx
+	 5u710Le3+4J+dN2k1HgGyfg++Rg02t1PEifB+yGSSYTaw5BEUv7SUpGgY2dj0Vq1v26xQ
+	 9S45DiWepUqFREjCCxjox4zUVrdhTUNvZtu8xbdhJNRL5CzkO2ervB67EBkZdBMLiQr0c
+	 en3jCZZBYr3OXZUAm0P+JkYYuzHI8GloXU/YTPmDxDMN9rO8Cjxsqi7AZLDbTdUTkug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuEFoDYH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gyxB/xLr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2BF6161B81;
-	Mon, 21 Dec 2026 17:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D006161BAC;
+	Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuEFoDYH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D961F000DD;
-	Mon, 21 Dec 2026 17:41:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyxB/xLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1798B1F000D9;
+	Mon, 21 Dec 2026 17:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874918;
-	bh=ovCfvCgelCq3HC1qTGcky+ZkmC8Q85iOGtlnxi21FtE=;
+	s=k20260515; t=1797874921;
+	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fuEFoDYHQBWPRuXuEUm25PTtkqXeJ0HwC0UrTDGamupscX5trnkvxIvNhaW+reWOi
-	 CglE4zV8S+9g8yXVlh0U65TH5ANPhZg9n0NJu1cFn9YXnEXI573ymO+ryis6JMKZxz
-	 hbB3BfRnWL2fwu6t6i4msqjnyy1A+KHYlRh/zF4gJBP9Vnr5rSguw3scadwDKuHvBU
-	 jh0/m/1uEJ9wSLxjBQAXz7NIZuH4Ameaw/2ahLzvYInfOqAPIYKBOpNzdtgDxu1dj7
-	 40CxKZsw6HoTeFi60/YjaYm7xXCcbNVQwOaqt90EQHdNkJlCWbXQxb9+mmZI1oWHcw
-	 862bssmXVNP2A==
+	b=gyxB/xLrQQ1Un3AF/Fug/z+ZRapQgq6KpGUyvspb4xeMhZRwYf0trgeNbgP4sIrlY
+	 hxfg4eGrYMJrMsvPU36dkCbX21stHEea3ryLF79tJ9s6VoWHJvq5U59kVPEsTf90TE
+	 qJPo3J8owxp1SmTQGGxxJFgSsJjLt0yLHpOj+VDkGUSJ+j02POH4U+BA3vFFiiEZEN
+	 VgOI4bcPStaXqHqX4YsedWLT2IDGvEj2uWr5BroglawuNxuAHlZ9+I1wL91Kx7tJ+k
+	 Fp4hbW0PrtmglIycIjqxf5a2XSRRPqdYBRChXS2KF2YqR5Y+dWUQRKtffdsPuSzxkE
+	 mlhXwn2bNkfmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Jiri Olsa <jolsa@kernel.org>,
+Cc: Sophiel Zhou <sophiel@zzy040330.moe>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Resolve bpftool through bpftool_helpers in core_reloc
-Date: Mon, 21 Dec 2026 12:04:12 -0500
-Message-ID: <20261221171316.1184659-937-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Enable native DSD for iBasso Macaron
+Date: Mon, 21 Dec 2026 12:04:14 -0500
+Message-ID: <20261221171316.1184659-939-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,366 +71,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Sophiel Zhou <sophiel@zzy040330.moe>
 
-[ Upstream commit ce36e38beb6863664994f5676122359c8d323203 ]
+[ Upstream commit 326e2cc4a65886d22f9de49a8e484db3d5cf1d29 ]
 
-run_btfgen() shells out to a hardcoded "./bpftool". That path only
-exists in the build tree, where DEFINE_TEST_RUNNER_RULES symlinks
-bpftool next to each runner binary. After "make install" it is not
-there: commit 0b236ac75d04 ("selftests/bpf: Fix make install target")
-dropped bpftool from TEST_GEN_PROGS_EXTENDED, which used to flatten it
-into $(INSTALL_PATH), and installs it under $(INSTALL_PATH)/tools/sbin/
-instead, matching detect_bpftool_path().
+The iBasso Macaron (USB ID 262a:1a0b) exposes a UAC2 RAW_DATA
+playback altsetting (altset 4, bmFormats 0x80000000, 32-bit
+subslot), but ALSA reports it as SPECIAL without the DSD_RAW
+quirk, preventing native DSD playback.
 
-Running test_progs from the install tree therefore fails all 64
-core_reloc_btfgen subtests:
+Add the device to the quirk flags table with QUIRK_FLAG_DSD_RAW.
+This makes the altsetting available as DSD_U32_BE.
 
-  run_core_reloc_tests:FAIL:run_btfgen unexpected error: 32512 (errno 95)
-  sh: line 1: ./bpftool: No such file or directory
+Tested with quirk_flags=262a:1a0b:dsd_raw and with the quirk
+enabled through the device table entry. DSD256 playback works.
 
-32512 is 127 << 8, i.e. the shell could not find the binary.
-
-Use run_bpftool_command() from bpftool_helpers.h, which locates bpftool
-via $BPFTOOL, ./tools/sbin/bpftool or ../tools/sbin/bpftool, the last of
-which also covers the test_progs flavors. bpftool_helpers.c is already
-in TRUNNER_EXTRA_SOURCES, so no build change is needed.
-
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://lore.kernel.org/bpf/20260824195746.3070450-1-memxor@gmail.com
+Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>
+Link: https://patch.msgid.link/20261124090051.37375-1-sophiel@zzy040330.moe
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree. It is Linux
-7.3.6 (`v7.3.6`), and the bug it fixes is already present here.
+**Backport `326e2cc4a658` to the checked-out Linux `v7.3.6` tree.** Its
+USB-audio driver reports the iBasso Macaron’s raw playback setting as
+`SPECIAL`, so applications cannot select native DSD. The patch enables
+an existing format quirk for exactly `262a:1a0b`. The author verified
+DSD256 playback on the device, and the backported source compiled
+locally.
 
-## Phase 1: Commit message forensics
+There is one application detail. The committed diff fails a plain `git
+apply --check` because a neighboring Fosi Audio entry is absent from
+`v7.3.6`. A three-way application succeeds cleanly and produces a byte-
+for-byte match with the author’s original submission, which applies
+directly. The Fosi patch is unnecessary.
 
-**Step 1.1.** Record: [selftests/bpf] [Resolve] `run_btfgen()` stops
-calling a hardcoded `./bpftool` and uses `run_bpftool_command()` so
-`core_reloc` finds bpftool after `make install`.
+### Phase 1 — Commit message
 
-**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:`. `Acked-by: Jiri Olsa <jolsa@kernel.org>`. `Link:
-https://lore.kernel.org/bpf/20260824195746.3070450-1-memxor@gmail.com`.
-`Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>`. No `Cc:
-stable`. The author is a BPF maintainer; the ack is from a BPF reviewer.
-No syzbot report.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Enable`. The intent
+is to expose native DSD playback on the iBasso Macaron. |
+| 1.2 Tags | `Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>`, the
+`Link:` to the original patch, and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>` are the complete trailers. The hardware test is
+described in the body. [Original patch](https://patch.msgid.link/2026112
+4090051.37375-1-sophiel@zzy040330.moe) |
+| 1.3 Body | The author reports that playback alternate setting 4
+advertises UAC2 `bmFormats=0x80000000` with a 32-bit subslot. ALSA
+exposes it as `SPECIAL` by default. The author verified DSD256 playback
+both with `quirk_flags=262a:1a0b:dsd_raw` and with the table entry. The
+message gives no affected kernel version. [Upstream commit](https://linu
+x.googlesource.com/linux/kernel/git/tiwai/sound/%2B/326e2cc4a65886d22f9d
+e49a8e484db3d5cf1d29) |
+| 1.4 Hidden fix | “Enable” describes a hardware compatibility fix. The
+DAC already accepts the stream, and the driver already supports the
+format. The missing device match prevents applications from selecting
+it. |
 
-**Step 1.3.** Record: `run_btfgen()` runs `./bpftool`. That symlink
-exists only in the build tree (`DEFINE_TEST_RUNNER_RULES`). Commit
-`0b236ac75d04` ("selftests/bpf: Fix make install target") removed
-bpftool from `TEST_GEN_PROGS_EXTENDED` and installs it at
-`$(INSTALL_PATH)/tools/sbin/bpftool`. Running `test_progs` from the
-install tree then fails every `core_reloc_btfgen` subtest with
-`unexpected error: 32512` and `./bpftool: No such file or directory`.
-32512 is `127 << 8` (shell command-not-found). The fix calls
-`run_bpftool_command()`, which searches `$BPFTOOL`,
-`./tools/sbin/bpftool`, and `../tools/sbin/bpftool`. `bpftool_helpers.c`
-is already in `TRUNNER_EXTRA_SOURCES`.
+### Phase 2 — Diff
 
-**Step 1.4.** Record: Not a hidden bug fix. The subject and body
-describe a concrete test failure and the path that causes it.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `sound/usb/quirks.c`, **2 insertions, 0
+deletions**. It adds one initializer to `quirk_flags_table[]`. No
+function changes. |
+| 2.2 Before and after | During normal probe, the table lookup
+previously found no Macaron entry. With the new entry, it sets
+`QUIRK_FLAG_DSD_RAW`. When the parser examines the raw alternate
+setting, it exposes `DSD_U32_BE` in place of `SPECIAL`. |
+| 2.3 Mechanism | The driver requires both the device quirk and the
+alternate setting’s `fp->dsd_raw` marker. The Macaron’s descriptor
+supplies the latter. The patch supplies the former. [UAC2
+parser](/home/sasha/linux-cve/sound/usb/format.c:60) · [DSD format
+selection](/home/sasha/linux-cve/sound/usb/quirks.c:2113) |
+| 2.4 Quality | The entry matches one vendor/product pair. The raw-
+setting check limits its effect within that device. The patch changes no
+transfer code, locking, allocation, or public interface. |
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1.** Record: One file,
-`tools/testing/selftests/bpf/prog_tests/core_reloc.c`. About +5/−5 in
-the submitted patch (one include, `run_btfgen()` rewritten). Functions
-touched: `run_btfgen()` only. Scope: single-file, surgical, userspace
-selftest.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `3a572d94bcff` introduced the raw-capable alternate-
+setting marker in the v4.18 development cycle. `68e851ee4cfd` moved
+generic raw DSD detection into quirk flags in the v5.15 cycle. Both are
+ancestors of local HEAD. Blame identifies the mechanism’s history. It
+cannot date when the missing Macaron entry first affected a user. |
+| 3.2 Fixes target | No `Fixes:` trailer identifies a regression-
+introducing commit. |
+| 3.3 Related changes | Local history includes equivalent DSD quirks for
+the ddHiFi TC44C (`c84bd6c810d1`), Cambridge Audio streamers
+(`4e1462e7cd6a`), and HiBy FC4 (`d24b03248ac6`). The upstream Fosi
+change (`e3abb0377619`) adds a separate product ID. |
+| 3.4 Author | The author-filtered `sound/usb/` history through the
+candidate returned only this commit for Sophiel Zhou. `MAINTAINERS`
+lists signatory Takashi Iwai as a sound maintainer. [SOUND
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The table macro, flag, UAC2 parser, and
+`DSD_U32_BE` format all exist locally. The Fosi entry affects patch
+context only. The isolated application and compilation confirmed the
+Macaron change stands alone. |
 
-**Step 2.2.** Record:
-- Include hunk: add `#include "bpftool_helpers.h"`.
-- `run_btfgen()` before: `snprintf` of `"./bpftool gen min_core_btf %s
-  %s %s"` into a 4096-byte buffer, then `system()`.
-- After: same arguments without the `./bpftool` prefix, then
-  `run_bpftool_command(args)`.
-- Path affected: `test_core_reloc_btfgen()` →
-  `run_core_reloc_tests(true)` → `run_btfgen()`, for every case that has
-  a BTF source and is not marked `run_btfgen_fails`. In-tree
-  `./test_progs` is unaffected in outcome; the install-tree path starts
-  working.
+### Phase 4 — Mailing list
 
-**Step 2.3.** Record: Logic/correctness fix in test infrastructure. The
-binary lookup was wrong after the install layout change. Not a kernel
-memory-safety, locking, or refcount bug. `run_bpftool_command()` already
-implements the layout `0b236ac75d04` installed (`tools/sbin/bpftool`),
-including the flavor subdirectory via `../tools/sbin/bpftool` after
-`cd_flavor_subdir()`.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found one standalone v1 dated
+November 24, 2026. The retrieved thread contains the submission and
+Iwai’s acceptance. It contains no objection, revision request, or stable
+nomination. [Submission](https://patch.msgid.link/20261124090051.37375-
+1-sophiel@zzy040330.moe) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87zeuy9z40.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | Zhou sent the patch to `linux-sound@vger.kernel.org`
+and copied Jaroslav Kysela, Takashi Iwai, and herself. Both listed sound
+maintainers received it. Iwai replied and signed the commit. |
+| 4.3 Bug report | The submission itself documents the failure and the
+two successful hardware tests. The search found no separate reporter.
+The number of affected users is unknown. |
+| 4.4 Series | The original mail and `b4 dig -a` show a single patch.
+Its two added lines match the committed change. |
+| 4.5 Stable discussion | Stable-archive searches by device name and USB
+ID returned no matches. A control query against the same archive
+returned the `Linux 7.3.6` thread. The verdict rests on the code and
+hardware evidence. |
 
-**Step 2.4.** Record: Obviously correct and minimal. `ASSERT_OK` only
-requires a zero status; both `system()` and `pclose()` return 0 on
-success. Failure still fails the assertion. Stdout/stderr are discarded
-by the helper; this test does not parse them. No new API, no kernel
-code, no lock. Regression risk to the running kernel is none. Risk to
-the in-tree build workflow is low: native builds install bpftool at
-`$(OUTPUT)/tools/sbin/bpftool` (`DEFAULT_BPFTOOL`), which
-`detect_bpftool_path()` checks before giving up.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The relevant consumers are
+`snd_usb_init_quirk_flags_table()` and
+`snd_usb_interface_dsd_format_quirks()`. |
+| 5.2 Callers | `usb_audio_probe()` creates the card through
+`snd_usb_audio_create()`, which calls `snd_usb_init_quirk_flags()` to
+load the table. During stream enumeration, `parse_audio_format_i_type()`
+calls the DSD helper. [Probe and initialization](/home/sasha/linux-
+cve/sound/usb/card.c:792) · [Format parser](/home/sasha/linux-
+cve/sound/usb/format.c:158) |
+| 5.3 Callees and effects | The lookup ORs the matched flags into
+`chip->quirk_flags`. For this device, the DSD helper returns
+`SNDRV_PCM_FMTBIT_DSD_U32_BE` when `fp->dsd_raw` is set. The parser uses
+that result as the alternate setting’s format mask. [Table
+lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) |
+| 5.4 Userspace reachability | The UAC2 stream parser reads `bmFormats`
+and registers the resulting stream format. On PCM open,
+`setup_hw_info()` exposes the substream’s format mask. A playback
+application with PCM-device access can then request the format through
+`SNDRV_PCM_IOCTL_HW_PARAMS`. [Descriptor parsing](/home/sasha/linux-
+cve/sound/usb/stream.c:782) · [PCM format exposure](/home/sasha/linux-
+cve/sound/usb/pcm.c:1119) · [PCM ioctl](/home/sasha/linux-
+cve/sound/core/pcm_native.c:3444) |
+| 5.5 Similar patterns | The adjacent ddHiFi TC44C uses the same flag
+under the same vendor ID, `262a`, with a different product ID, `9302`.
+[Local table](/home/sasha/linux-cve/sound/usb/quirks.c:2530) |
 
-**Step 3.1.** Record: `git blame` of `run_btfgen()`: the function is
-from `704c91e59fe04` (Mauricio Vásquez, 2022-02-15, "selftests/bpf: Test
-bpftool gen min_core_btf"); the `./bpftool` string is from
-`b03e19465b972` (Andrii Nakryiko, 2022-02-19, "selftests/bpf: Fix btfgen
-tests"). The install-tree breakage is newer.
+### Phase 6 — Local applicability
 
-**Step 3.2.** Record: No `Fixes:` tag. The body names `0b236ac75d04`.
-That commit is an ancestor of `HEAD` and of `v7.3` (committed
-2026-07-21, before v7.3 on 2026-10-18). It is the change that moved the
-installed bpftool off `./bpftool` and onto `tools/sbin/`. The helper it
-matches, `detect_bpftool_path()`, came from `f21fae577446` (2026-01-26),
-also in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | HEAD is exactly `v7.3.6`, commit `1a0388846138e`.
+The stock driver contains the `SPECIAL` fallback and the DSD quirk path.
+A search of `sound/usb/` found neither a Macaron match nor a vendor-wide
+`262a` match. |
+| 6.2 Backport difficulty | Context-only difference. Plain application
+of the committed hunk fails. `git apply --cached --3way` against the
+exact HEAD file succeeds, as does direct application of the mailed v1.
+Both produce identical source with exactly two added lines. The
+resulting `quirks.o` compiled against the local kernel headers. |
+| 6.3 Equivalent fixes | The local device table, DSD helper, and path-
+limited history search found no equivalent Macaron fix. A user can set
+the existing module parameter manually, as the author did in the first
+test. |
 
-**Step 3.3.** Record: Recent `core_reloc.c` history is new CO-RE cases
-and compile fixes, not another bpftool-path fix. `bpftool_helpers.c` in
-this tree already has path detection, `$BPFTOOL`, `strscpy`, larger
-buffers (`7e2f40ef0a75f`), and NUL-terminated output (`7f738b9380334`).
-Standalone; not "patch X/Y".
+### Phase 7 — Subsystem
 
-**Step 3.4.** Record: Kumar Kartikeya Dwivedi is a regular BPF author
-and the committer of the install-target fix. Recent commits under
-`tools/testing/selftests/bpf` are BPF selftests, not one-off drive-by
-edits.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
+in ALSA’s USB-audio driver, and the new match is specific to one DAC. |
+| 7.2 Activity | The latest 20 local `sound/usb/` commits show active
+maintenance, including changes to stream quirks, mixer parsing, and
+device controls. The file history includes comparable native-DSD
+entries. |
 
-**Step 3.5.** Record: Depends on `run_bpftool_command()` and on bpftool
-being installed at `tools/sbin/`. Both are in this tree
-(`bpftool_helpers.c`, `Makefile` `INSTALL_RULE` and
-`TRUNNER_EXTRA_SOURCES`). No later helper change is required. Can apply
-on its own.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 8.1 Population | Macaron users on kernels built with
+`CONFIG_SND_USB_AUDIO=y` or `m`. The workspace’s current `.config`
+disables this driver. The source-tree decision covers builds that enable
+it. [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Connect the DAC with the default quirks and attempt
+native DSD playback. The wrong format follows from descriptor parsing at
+probe and is visible to a playback user with ordinary PCM-device access.
+No race or fault injection is involved. |
+| 8.3 Severity | **MEDIUM**, a functional loss for this device. The user
+cannot select its native DSD playback format. The reported successful
+DSD256 test demonstrates the practical impact of correcting it. |
+| 8.4 Trade-off | **High benefit for affected users, very low regression
+risk.** The entry removes the need for a manual override. Exact device
+matching and the per-setting raw-data check constrain the behavior
+change. |
 
-**Step 4.1.** Record: Lore web UI returned 403 (Anubis). `b4 mbox`
-retrieved the thread: one patch, sent 2026-08-24 to
-`bpf@vger.kernel.org` as `[PATCH bpf-next]`, and one reply. Jiri Olsa
-acked it the next day. No v2. The committed diff matches that
-submission. No NAK, no stable nomination in the thread.
+### Phase 9 — Decision
 
-**Step 4.2.** Record: To `bpf@vger.kernel.org`. Cc: Alexei Starovoitov,
-Andrii Nakryiko, Daniel Borkmann, Eduard Zingerman, Emil Tsalapatis,
-Ihor Solodrai, `kkd@meta.com`, `kernel-team@meta.com`. Ack from Jiri
-Olsa.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | The local failure path, author’s hardware tests,
+maintainer acceptance, equivalent device entries, and compiled backport
+support inclusion. The only application issue is neighboring context,
+resolved and verified. Independent playback on local hardware and the
+first affected release remain unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**: code trace,
+author’s two hardware tests, local object build. **2. Real user bug —
+PASS**: native DSD is unavailable by default. **3. Important issue —
+PASS**: loss of a working hardware mode fits the explicit hardware-quirk
+criterion. **4. Small and contained — PASS**: two added lines in one
+table. **5. No new feature or API — PASS**: reuses an existing flag and
+PCM format. **6. Applies locally — PASS**: verified three-way
+application and directly applicable mailed patch. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | Exact device-ID addition enabling an existing hardware
+quirk. |
+| 9.4 Decision | Include the two-line Macaron entry in this tree. |
 
-**Step 4.3.** Record: No separate bug tracker or syzbot report. The
-failure is reproduced in the patch: `run_btfgen unexpected error: 32512`
-and `sh: ./bpftool: No such file or directory`.
+### Verification
 
-**Step 4.4.** Record: Single patch, not a series. No companion patch is
-required.
-
-**Step 4.5.** Record: The thread does not mention stable. A web search
-of `lore.kernel.org/stable` was blocked by the same bot check, so a
-separate stable-list discussion was not retrieved. Nothing in the
-retrieved thread says the patch was rejected for stable.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: `run_btfgen()` modified. It calls
-`run_bpftool_command()` (already defined).
-
-**Step 5.2.** Record: `run_btfgen()` is static. Its only caller is
-`run_core_reloc_tests()` when `use_btfgen` is true. That is
-`test_core_reloc_btfgen()`, which `prog_tests/tests.h` generation picks
-up with `sed` on `void test_*` (`Makefile` around the `TEST-HDR` rule)
-and `test_progs.c` runs through `DEFINE_TEST`. Userspace test harness
-only. Not interrupt, syscall, or kernel context.
-
-**Step 5.3.** Record: After the change, `snprintf` plus
-`run_bpftool_command()` → `detect_bpftool_path()` → `popen()` of
-`bpftool gen min_core_btf`. `gen min_core_btf` is implemented in
-`tools/bpf/bpftool/gen.c` (`do_min_core_btf`) and is part of the bpftool
-that `install-bin` places in `tools/sbin`.
-
-**Step 5.4.** Record: Reachable by running installed `test_progs` (or
-`test_progs-<flavor>`, which `cd_flavor_subdir()` chdirs into `no_alu32`
-/ `cpuv4` / `bpf_gcc`). Unprivileged in the sense that it is a userspace
-test binary; it does not run inside the kernel. Default in-tree runs
-keep working because `./tools/sbin/bpftool` exists under
-`$(OUTPUT)/tools`.
-
-**Step 5.5.** Record: `./bpftool` remains only in `core_reloc.c`. Other
-bpftool tests already use `run_bpftool_command()`. This is the leftover
-caller.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The buggy `system("./bpftool ...")` is
-still in `run_btfgen()` at lines 986–998. The install layout from
-`0b236ac75d04` is in `v7.3` and in `HEAD`. The bug was introduced in
-this series by that July 2026 commit, not after the branch point.
-
-**Step 6.2.** Record: Clean apply. The include block and `run_btfgen()`
-body match the patch context. `bpftool_helpers.h` declares
-`run_bpftool_command()`. No conflict expected.
-
-**Step 6.3.** Record: `git log --grep=core_reloc --
-prog_tests/core_reloc.c` shows older CO-RE fixes (`b03e19465b972`,
-`b75dacaac4650`) and no later replacement for this path lookup. The
-candidate itself is not in `HEAD`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: BPF kselftests (`tools/testing/selftests/bpf`).
-Criticality for production kernels: peripheral. Criticality for
-validating BPF CO-RE on this stable tree: important, because
-`core_reloc_btfgen` is the installed-tree check that `bpftool gen
-min_core_btf` still works.
-
-**Step 7.2.** Record: Active. `v7.3..HEAD` already contains many
-`selftests/bpf` updates, including fixes to `bpftool_helpers.c` itself.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Not universal kernel users. Affected: anyone who
-installs BPF selftests and runs `test_progs` from the install directory.
-In-tree runs from the build directory still find the `./bpftool` symlink
-and pass.
-
-**Step 8.2.** Record: Trigger is deterministic, not a race: `make
-install` then `test_progs` / `test_core_reloc_btfgen`. Every non-skipped
-btfgen subtest hits `run_btfgen()` and fails before the CO-RE program
-runs. The patch states that is all 64 subtests; that count was not re-
-expanded from the case macros here. A normal user of the kernel does not
-trigger it. A kselftest install run does, every time.
-
-**Step 8.3.** Record: Failure mode is a false test failure (`ENOENT` on
-`./bpftool`), not an oops, hang, corruption, or privilege bug. Severity
-for the running kernel: none. Severity for stable validation of BPF CO-
-RE: high, because the whole btfgen group reports failure and never
-checks relocation.
-
-**Step 8.4.** Record: Benefit is restoring an existing test group broken
-by a commit already in 7.3.y. Risk is very low: five-line userspace
-change, helper already linked, same success code (`0`) that `ASSERT_OK`
-checks. Benefit outweighs risk for this tree.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real, deterministic failure; reproducing error in the
-changelog; bug introduced by `0b236ac75d04`, which is in v7.3; helper
-and install path already here; patch matches the file; ack from Jiri
-Olsa; BPF maintainers were on the submission; no kernel behavior change.
-
-Against: no production crash, leak, or security bug; in-tree
-`./test_progs` still works; no `Cc: stable` in the thread (expected, and
-not treated as a reason to reject).
-
-Unresolved: the literal "64" was not recounted by expanding every case
-macro. The stable mailing list search did not get past the lore bot
-check. Neither changes the verdict: the failing call is unconditional
-for non-skipped btfgen cases, and the patch thread itself has no
-objection.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The lookup helper is the one the
-   install rule already uses, and the ack is on this exact diff. Success
-   still returns 0.
-2. Fixes a real bug that affects users? PASS for kselftest users of this
-   tree. The installed `test_progs` cannot run this group.
-3. Important issue? PASS as an "oh, that's not good" test regression of
-   a fix already shipped in v7.3, not as a kernel oops. The stable rules
-   in this tree allow a real bug that bothers people, not only crashes.
-4. Small and contained? PASS. One function, well under 100 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Context matches; prerequisites are
-   present.
-
-**Step 9.3.** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport it. v7.3 changed where `make install` puts
-bpftool and left `core_reloc` looking at the old `./bpftool` path, so
-the installed CO-RE btfgen tests fail before they test anything. The
-replacement helper is already built into `test_progs` on this tree, and
-the patch does not touch the kernel.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message; only
-  Acked-by, Link, and the author's Signed-off-by.
-- [Phase 1] Body describes exit status 32512 and `./bpftool: No such
-  file or directory` after `0b236ac75d04`.
-- [Phase 2] Read `run_btfgen()` at `core_reloc.c:986-998`: still
-  `system("./bpftool gen min_core_btf ...")`.
-- [Phase 2] Read `bpftool_helpers.c`: search order is `$BPFTOOL`,
-  `./tools/sbin/bpftool`, `../tools/sbin/bpftool`;
-  `run_bpftool_command()` returns `pclose()` status.
-- [Phase 2] `ASSERT_OK` in `test_progs.h` requires the result `== 0`.
-- [Phase 3] `git blame -L 986,998`: `704c91e59fe04` and `b03e19465b972`.
-- [Phase 3] `git merge-base --is-ancestor 0b236ac75d04 HEAD` and `v7.3`:
-  both ancestors. Commit date 2026-07-21. `f21fae577446` is also an
-  ancestor (2026-01-26).
-- [Phase 3] `Makefile`: bpftool removed from `TEST_GEN_PROGS_EXTENDED`;
-  `INSTALL_RULE` copies `$(TRUNNER_BPFTOOL)` to
-  `$(INSTALL_PATH)/tools/sbin/`; `bpftool_helpers.c` is in
-  `TRUNNER_EXTRA_SOURCES`; symlink is still `$(OUTPUT)/.../bpftool` for
-  the build tree. `DEFAULT_BPFTOOL` is `$(OUTPUT)/tools/sbin/bpftool`
-  for native builds.
-- [Phase 3] `cd_flavor_subdir()` in `test_progs.c` chdirs into the
-  flavor name, so `../tools/sbin/bpftool` matches flavor runs.
-- [Phase 4] `b4 mbox` of `20260824195746.3070450-1-memxor@gmail.com`: 2
-  messages, single revision, Acked-by Jiri Olsa, Cc list is the BPF
-  maintainers, no NAK, no stable tag.
-- [Phase 4] WebFetch and curl of lore returned the Anubis challenge, not
-  the thread. UNVERIFIED: a separate stable-list thread, if any.
-- [Phase 5] Only caller of `run_btfgen()` is `run_core_reloc_tests()`;
-  entry point `test_core_reloc_btfgen()`; harness regex in the Makefile
-  emits `DEFINE_TEST`.
-- [Phase 5] `do_min_core_btf` is in `tools/bpf/bpftool/gen.c`.
-  `./bpftool` appears nowhere else under `tools/testing/selftests/bpf`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Candidate subject is absent
-  from `git log --grep` on this path.
-- [Phase 6] File context at the include and at `run_btfgen()` matches
-  the patch.
-- [Phase 8] Failure is a missed test binary, confirmed by the `system()`
-  command string and the install rule, not a kernel fault.
-- UNVERIFIED: exact subtest count of 64 was not recomputed by expanding
-  every case macro.
+- **Phase 1.** Used path-limited subject history to locate the commit,
+  read its full message and trailers with `git show`, and confirmed its
+  ancestry in `origin/master`. The local `Makefile` and exact release
+  tag independently identify the target as `v7.3.6`.
+- **Phase 2.** Checked the patch, `--stat`, and `--numstat`. Read the
+  UAC2 raw-data definition, format parser, DSD helper, device-match
+  macro, and table lookup to verify the before-and-after behavior.
+- **Phase 3.** Ran bounded `git blame` on the parser, DSD gate, and
+  surrounding table entries. Checked release ancestry with `git merge-
+  base --is-ancestor`. Inspected the file history, author history, Fosi
+  diff, comparable quirks, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. The
+  initial patch-ID lookup returned a server error. Author/subject
+  matching recovered the thread, and I read both messages. Direct
+  archive web requests failed, including an HTTP 403 on the stable
+  search. Searches through `liblore` recovered the sound-list results
+  and returned no device-specific stable match. The stable control query
+  succeeded.
+- **Phase 5.** Traced local definitions and call sites from USB probe
+  through UAC2 parsing, stream registration, PCM open, and hardware-
+  parameter selection. Confirmed the existing `DSD_U32_BE` userspace
+  format definition and sibling device entries.
+- **Phase 6.** Searched local code and history by product name and ID.
+  Tested the committed diff with ordinary and extended context, tested
+  three-way application in an isolated index, and applied the mailed
+  patch to a temporary copy. Compared the results byte-for-byte. Built
+  the patched `quirks.o` and verified its symbols. The inspected
+  checkout files had no diff against HEAD.
+- **Phases 7–8.** Inspected the latest 20 subsystem commits, Kconfig,
+  the driver Makefile, `.config`, PCM format checks, and attached USB
+  IDs. No Macaron was attached. Playback verification comes from the
+  author’s report.
+- **Phase 9.** Compared the verified scope, test evidence, user impact,
+  and application results with the checked-out stable rules. Neither the
+  unknown first affected release nor the unknown user count is needed to
+  establish applicability to `v7.3.6`.
 
 **YES**
 
- tools/testing/selftests/bpf/prog_tests/core_reloc.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/core_reloc.c b/tools/testing/selftests/bpf/prog_tests/core_reloc.c
-index 08963c82f30ba..80432c4656b50 100644
---- a/tools/testing/selftests/bpf/prog_tests/core_reloc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/core_reloc.c
-@@ -7,6 +7,7 @@
- #include <sys/mman.h>
- #include <sys/syscall.h>
- #include <bpf/btf.h>
-+#include "bpftool_helpers.h"
- 
- static int duration = 0;
- 
-@@ -985,16 +986,15 @@ static size_t roundup_page(size_t sz)
- 
- static int run_btfgen(const char *src_btf, const char *dst_btf, const char *objpath)
- {
--	char command[4096];
-+	char args[4096];
- 	int n;
- 
--	n = snprintf(command, sizeof(command),
--		     "./bpftool gen min_core_btf %s %s %s",
-+	n = snprintf(args, sizeof(args), "gen min_core_btf %s %s %s",
- 		     src_btf, dst_btf, objpath);
--	if (n < 0 || n >= sizeof(command))
-+	if (n < 0 || n >= sizeof(args))
- 		return -1;
- 
--	return system(command);
-+	return run_bpftool_command(args);
- }
- 
- static void run_core_reloc_tests(bool use_btfgen)
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 55842484c706e..735e114962676 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2722,6 +2722,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x262a, 0x9302, /* ddHiFi TC44C */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x262a, 0x1a0b, /* iBasso Macaron */
++		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x2772, 0x0502, /* Musical Fidelity M6s DAC */
+ 		   0), /* for avoiding QUIRK_FLAG_DSD_RAW with vendor match */
+ 	DEVICE_FLG(0x2912, 0x30c8, /* Audioengine D1 */
 -- 
 2.53.0
 
