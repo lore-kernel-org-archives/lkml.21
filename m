@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815830;
-	b=eiAk2q/fZ28PYmsh85u8uOYM9j1Q0eqZCYjeyT+XZFcXFwnERoYAXB47Fee8xRl7c0+5
-	 phhCjxnfhojeJXomMNfd68e43Onf2s65tyiDCA9pZT02Q0VO2rGHaymrk4oSTuoFvMdcY
-	 BfKcdYjX2YwAVYPIMaDxQdxfn4LOykvbTs7KBh3FYVJayIs/dfrlf59JMZXdfd+U61EIE
-	 pZNsLUoGmqvJUZaGQSUvIpZ3OnBlG4B9AFzsP6gPMcqheYkNJa3tACXKUsZvb3NcfNdMF
-	 TNo+adX3MkuU/xfRkAf10t3LBK7TMqqTTtPv46vm+o0UyMshhDlG5oJP2L/LGpXLXPQ==
+	t=1797816041;
+	b=TjJQ9QN6AZuaCMWbOj6U7xzcno31sdMXpjzTcBiheKuYEkEP2YDdcBYz5cCfQrN57/kt
+	 hphFvpTKl6oPoTFfdCIyA88tP2Nlf88v+eJWPf7oGm95xKd62sv9sAwkSUmz5DYONY2DN
+	 rmGrz83VKqOH0BpZ096zcUU4p1jeP2SY5SnmYRe0wO8vAoOjmNXoq4+pZJfcos/PcBkZk
+	 ZIMNZNFeqBeYLRFg3OZ8N62AaFZsFw/gNMe9QsPuTWZorA/I04sxNV++IiyRVUjpFwRPU
+	 0Zmm6j797BNO2FvRGs3gnxPFmpqmthS+D0symRucvVvdZBZcW+s8VkknxnytHpYMeFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Yz7votqOK298KZyztYXU/QJoY6XCO8kVAl2wd37ziOo=;
-	b=euuMh/N/8to8xj6QfUB8Nmxdo/Siz77OYMc3vc182s5Urs7M4ggC8AuXWK3mWJ2Ybu+M
-	 36mRG/hRTeLniOGOB6D0xZ/iJtaCyYIcd7/E84I6SN5q6MugUbc7w6d3auXaoky1r7Iv3
-	 lN395wJZXsWuPhyshOXK3VefL5+J5oCI75OQriPx+jpCT0lAmIDGiDSltOtkX/S+eG2oA
-	 Lqt4FWpU/ysmuzgnMuYKbna9g94xWque7y4835URGJxX5SZfdw8aol/KrgPdCcYOm1bTk
-	 OxltPEQ74tPJpxAlC7gc1ABLhw2o3r/hKp886AQdmiqxul7EgXx0lgJDfmCZTkrpUGA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8oCJQwFlO2Cgt4EcwYooM+BmgX+rsGCZBjApq398cNM=;
+	b=tc5H6fOWPiHaYPhq5I7WJM/bQpB43aZm1nZkYFXb+ZEDy+GvNgkh4YkOPgtDMxm4TzLK
+	 UZx95GSMZxInu2/SrNxwxcNzIIwNaXC2bgrCqG8pPN4qXyvvFmc9TeHRPWW2hqeqm+cqd
+	 2YSmy8gNMnEf9e49OPRXOlWxTgfdJJW9YKsy/W12ywX9uyLcKnHUSNsdEiPE7k8KM4BS4
+	 nvuaX8ThHTTAGVyfkafay2kCabv+835TPJTlcYpUpbSwtuf/lkTBxUTWdbOvbccNyF+b6
+	 iqWC2QQv1lgQAJXtJrjZAwokqauDOxAyqvy5csGBJq5E7Rel9wgihz0MF8uhkIHVgPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWWXUTKX;
-	arc=none smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dog9WURw;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2B4606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2B4606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F441606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F441606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWWXUTKX
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f1c795bc47so1913195e0c.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:17:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dog9WURw
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9247e9ce88cso9121436d6.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:20:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797815829; x=1798420629; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797816039; x=1798420839; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yz7votqOK298KZyztYXU/QJoY6XCO8kVAl2wd37ziOo=;
-        b=ZWWXUTKXA8XA9jpYjKeHEqcGxdTPIkQP7FcWmPXFU2H+joN0nrFwFuUDt74A1g+YFW
-         fftMUkdsgIbc0vTt6dQ6QKoVwdPW9gUi24LUfrrip2SYJBzkZFreGxVux9uTcjMqqR12
-         9uG2E5m5VgNoC58FUYfzhAc7Gji3rGE0LHwtJj5JuaeXKKlG0tGAEQviUA8/vZae9xSC
-         M9aYsnBGaOiMGVbozTCkFO9b4/FkErR0gxef/dg83J8vV7auAe7nrHOrX9jcnGrANs8z
-         9W+Ho4MD1EilI4QIMBPBE3zp1gMXuBXeK3rwikmH5Lxb6uN0hPCzOKkeTtwRAq/HLbCW
-         +7Lg==
+        bh=8oCJQwFlO2Cgt4EcwYooM+BmgX+rsGCZBjApq398cNM=;
+        b=Dog9WURwaKHT+xvzbb/WenGy9Zo1GWAirxDYUQrc+ze14toAIWDnzb2UyJRV3mars4
+         frb6xPwpLUt/i0ufu55i1piKPsy490Fd3eBq7lJlxCw8E4N5QU4MmABSzJWoGOzHn4aq
+         q3JnPC31NbB9LZLfP+hBwjvgZn918piPa82ocLABzSQ1SHiUu3WDCS7Ceg33oTYPXPK3
+         vmm9so/X4KE3qTeVbeKWXRRsLmv/o2Mt77mHbVVbqzFgPmpM5LDUhKC/3tPuP+PGRuGR
+         ho/OIt4M9BpoHiVws9PKx7Ie96nwBklUUU3IR/oR6LjI8VsFdex/PWb+NQ/77uS52kq3
+         jc1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797815829; x=1798420629;
+        d=1e100.net; s=20260707; t=1797816039; x=1798420839;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yz7votqOK298KZyztYXU/QJoY6XCO8kVAl2wd37ziOo=;
-        b=iLTfb/YryYxqAe6z36oCiBzwxR/xeQrHD/AAA3MY7hIcOYnKyF8JG8KX9Dzd3/TAt8
-         ZMMrJp/QQNmge1+AzwW3iJVS/qMADdRGk8LBwmxYc6DDIW/6VEelrkb4JE8cfG3vKECj
-         UHS1DAaQnc671M8MWEbPa4099YRSikgSVHZ8r1qwhjstR05RXwCJi1fCn9HVVmg/2Jf9
-         cMa6kOWIaC3QH0RyYQzS7/FEkm2qrmZk7eQxrqT/nJl7ytpcqxjXTGx5rB0KH090dnPM
-         297FGFvyhY0W4C1q2WoIS+baZj+Y8o/zyF3Cza1A6qcarhy8BDU2kp/qEnMgdIV/A2Fj
-         ziVg==
-X-Forwarded-Encrypted: i=1; AL+hErGSiaOJP236cFAOg9OZYkiH+r4rxM1z8+jWKhj9nJk4CcmkU67qOd5Y/rHfPYhygpRHFoT+2S5Ayt2C7rI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1mdyL2tFiSag/cYOPmSs9dOBRogkbNxjE+0tGCdrj51v7xLkA
-	oI8qveyNdLzuE4cmPeeAT1uIC565dorbVb4fiCtG17W6Prz5w9ZdkcmH
-X-Gm-Gg: AZFdTZdS3zadrOoa8O/awD8SwimkzOrNmvIzSv5M6jZVXAs2Hf75P2NYIW+pZrd4w0/
-	dp3sXvCosrO4S6+bg9g+kk9m7DG2dKS7NfQ8BUL0ke9pnwGLa3voOZnjcKiqQ8rPBxz3UBnLhgp
-	UDQSPjnDQjGW0D5Vtb6a/Dbpoc/Yqb4PyXjcNWPMI4KZ1/JnSYssJeOuBcfEscCzXTskMjwpfM9
-	TFG5KurxTxt1PHUyS0eHgmcBq2fq3Sd+wUkvdrBYGmL+FBGHFxBGBJK3qFZkgQBVtA5LF9kqQ1Q
-	D5IS18MbKK4GteUuJLBFLmsY7UQTwuda/Jxx+VJcoUzDcVQvk36p/gZYQzEKJzwkEceULMWNp1q
-	ESF1NFK5aNNxXLgi1Tw8zgy8NDpVtqW3gE7I73gOvdkfdvDimZNPeuxOmyYHq6AFu66Hz7yNpJm
-	ZpsymEInu1wdgStQnfn82AGG7BQt+7iDVl7rO2xc8Yc7EhCsFAU21PNGjv4+xcfoSU5OiL3ouGV
-	Pb0uHEt7LMn5WljLSbtg/Nx0kJTKVhGBIxk1j0zhCJFT/wDntA3z3e6mF/2UwLF+QMFeusx0EJ1
-	6ymPCxPBGXXY5VbHw/tqUkjVobuZAe1Aqyn/crcyk4MF9ZQ9/LRxm34dKQswV/LkaWdLslvlRXc
-	P49j7Ob/PBz9ywyaq1YgkgMokinhbL2Q24nvUD9+A5Co2KHaOpPlTc4iprg0WBxiCVMIMiNhjm+
-	J4KFSZ9F9m4pYbP+99ey9Hlg==
-X-Received: by 2002:a05:6122:4907:b0:5f0:31b5:2d9e with SMTP id 71dfb90a1353d-5f1d8950625mr1641004e0c.12.1797815828840;
-        Sun, 20 Dec 2026 17:17:08 -0800 (PST)
-Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d902913esm1466200e0c.10.2026.12.20.17.17.08
+        bh=8oCJQwFlO2Cgt4EcwYooM+BmgX+rsGCZBjApq398cNM=;
+        b=ZaZeZE4IPmJFYR9Ra6F/YsJz9YvLER71gpffoDIraeRBefG6bqWinMulMhmkOK5S50
+         h4mx6Od/mf8Afzni7VufRZiSJugC+pHqqwiQ1uJ1ArcHNzWF73Wz2egZNaaXC/IvN0CN
+         PUIia7LF/e5IU8wCijlvHPV7bM9SHRBwCnhQb9PcjHG7Wjq5ChympCPlL1hr+goC+XZX
+         2wFaT5oBzaxE8RU3HEDNYqn/EqXZk7/jweFdIJksBdhvcnWsPKHtegTCwdSCqKIuDcmY
+         ZIwNkIQFxnP5qwqvBNtc6iszsh0H1XZ2pQdA639ZD7WW6UiK19GP9acMFoHhGQZmA729
+         cKig==
+X-Gm-Message-State: AB4q+uGbHJzd4Hy7e971juFsvdASaSMzAIloJY4qioamSsr9edmXmpvn
+	LsbxItXcnb0pDrXsu/QlQubT5FxxR7gfPzm/A6Voj6jx5baFn+roKGo/fgBWvg==
+X-Gm-Gg: AZFdTZcmVeVFp2X2PCKhezEPt0X5HuJSFcfFddj4+/knNbKz8txdMnfbb9EXwAp46Vt
+	nKCiGpMcOQoyV0hcq7jc733sYEcfvnBIqL5rGOiD+G6SH5PvFvyqaOqVisZRnjGFgpNqAnJYeLj
+	tEHhumHwAGAv5I5P0dvDIuAu8AQ90KfQ6BB/0EDb1l0RBRvfJ/RNajtqoYnJFKErpa8CSR74+d6
+	OHYOHDDqe12k9I/3x1AgXbT+wW2rH73tWdXtGqPP464kB2ykZh4BqL+ISV4UunvnXJkug/2u2YM
+	VN1oTt4Sbi09kPAkUiQy6DOcFtLTh8f1vxxrOuC6iWUvAOBg7YNgNbGbyIAOeawU/UW5gCd7ty1
+	3QBUlKRARdA1rAFm3KyhU36I6UJSaeBKmtBlL7XnsUZdveNpnqqOWhLtLFnSCvTkjI28Q9ID9ol
+	jw1QowCZ1UdPFhygnobRApoHAu3/TCMk4co19PSP2FCLqdPvESjFvkvmKCmG6EIoZm0Lbw+qsHJ
+	LX//M69G64w4O/q7CZ/TdxQWYJ5pN4tFZqhifVCtUfP4UFqq908XEp5qxwMV0T3haMwVBl+SQut
+	X7Ar41JRSHhfIs0w+XCMDlg4GG7JPPn9R1Te681R64xirYVrjOC6S3Q0YUQsMA2Y2kualAJiuDH
+	d/H8tRqNJB6ARjIi45sjwjOWO0KQnRg==
+X-Received: by 2002:a05:6214:19c3:b0:924:4b32:c4d9 with SMTP id 6a1803df08f44-92471df9707mr120711246d6.52.1797816039571;
+        Sun, 20 Dec 2026 17:20:39 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef40781sm42457836d6.38.2026.12.20.17.20.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:17:08 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: idryomov@gmail.com,
-	amarkuze@redhat.com,
-	xiubo.li@clyso.com
-Cc: slava@dubeyko.com,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v2] libceph: allocate osd_primary_affinity before updating osdmap
-Date: Mon, 21 Dec 2026 01:16:45 +0000
-Message-ID: <20261221011645.62913-1-davemadmaxxx@gmail.com>
+        Sun, 20 Dec 2026 17:20:39 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Yifei Gao <gyf161023@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] HSI: omap_ssi_core: disable runtime PM before removing the controller
+Date: Mon, 21 Dec 2026 01:20:31 +0000
+Message-ID: <20261221012032.21172-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,99 +96,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In osdmap_set_max_osd(), if map->osd_primary_affinity is non-NULL and the
-kvmalloc() for the resized affinity array fails, the function returns
--ENOMEM after having already freed and replaced map->osd_state,
-map->osd_weight, and map->osd_addr with arrays of size max, without
-updating map->max_osd.
+Removing a port queues an asynchronous idle request for the SSI
+controller, from the port's final runtime suspend or from
+pm_runtime_reinit(). ssi_remove() and the ssi_probe() error path call
+pm_runtime_disable() only after ssi_remove_controller() (and, in
+ssi_remove(), after clearing drvdata), so omap_ssi_runtime_suspend()
+can run on NULL drvdata or a controller that is being freed.
 
-When called from osdmap_apply_incremental(), this leaves the live
-ceph_osdmap in an inconsistent state where those arrays do not match
-map->max_osd (and are smaller than map->max_osd if max < map->max_osd).
+Call pm_runtime_disable() before ssi_remove_controller() in both
+paths. It cancels the pending request and waits for a running callback.
 
-Allocate the new affinity array up front alongside state, weight, and
-addr before mutating or freeing any fields of map.
+Found by static analysis.
 
-Fixes: cf73d882cc51 ("libceph: use ceph_kvmalloc() for osdmap arrays")
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Fixes: f704e1103e05 ("HSI: omap_ssi: fix module unloading")
+Fixes: b209e047bc74 ("HSI: Introduce OMAP SSI driver")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
-Changes in v2:
-- Add Fixes tag suggested by Xiubo Li.
-- Add Reviewed-by and Tested-by tags from Xiubo Li.
+Should be applied together with patch 2/3: once 2/3 is in, every port
+unbind reaches this race.
+Compile-tested only.
 
- fs/hfs/brec.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ drivers/hsi/controllers/omap_ssi_core.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
-index b8d68209f..8ef270fa3 100644
---- a/fs/hfs/brec.c
-+++ b/fs/hfs/brec.c
-@@ -150,6 +150,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 	}
+diff --git a/drivers/hsi/controllers/omap_ssi_core.c b/drivers/hsi/controllers/omap_ssi_core.c
+index d0269793d..ceaa71e68 100644
+--- a/drivers/hsi/controllers/omap_ssi_core.c
++++ b/drivers/hsi/controllers/omap_ssi_core.c
+@@ -536,8 +536,8 @@ static int ssi_probe(struct platform_device *pd)
+ 	ssi_debug_remove_ctrl(ssi);
+ #endif
+ out2:
+-	ssi_remove_controller(ssi);
+ 	pm_runtime_disable(&pd->dev);
++	ssi_remove_controller(ssi);
+ out1:
+ 	platform_set_drvdata(pd, NULL);
  
- 	if (new_node) {
-+		struct hfs_bnode *parent;
+@@ -551,13 +551,18 @@ static void ssi_remove(struct platform_device *pd)
+ 	/* cleanup of of_platform_populate() call */
+ 	device_for_each_child(&pd->dev, NULL, ssi_remove_ports);
+ 
++	/*
++	 * Removing the ports may have queued an idle request for the
++	 * controller; make sure no runtime PM callback can run once the
++	 * controller is torn down.
++	 */
++	pm_runtime_disable(&pd->dev);
 +
- 		/* get index key */
- 		res = hfs_bnode_read_key(new_node, fd->search_key,
- 					 HFS_BNODE_FIRST_REC_OFF,
-@@ -159,19 +161,28 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 			return res;
- 		}
+ #ifdef CONFIG_DEBUG_FS
+ 	ssi_debug_remove_ctrl(ssi);
+ #endif
+ 	ssi_remove_controller(ssi);
+ 	platform_set_drvdata(pd, NULL);
+-
+-	pm_runtime_disable(&pd->dev);
+ }
  
--		hfs_bnode_put(fd->bnode);
- 		if (!new_node->parent) {
- 			hfs_btree_inc_height(tree);
- 			new_node->parent = tree->root;
- 		}
--		fd->bnode = hfs_bnode_find(tree, new_node->parent);
-+		parent = hfs_bnode_find(tree, new_node->parent);
-+		if (IS_ERR(parent)) {
-+			hfs_bnode_put(new_node);
-+			return PTR_ERR(parent);
-+		}
-+		hfs_bnode_put(fd->bnode);
-+		fd->bnode = parent;
- 
- 		/* create index data entry */
- 		cnid = cpu_to_be32(new_node->this);
- 		entry = &cnid;
- 		entry_len = sizeof(cnid);
- 
--		__hfs_brec_find(fd->bnode, fd);
-+		res = __hfs_brec_find(fd->bnode, fd);
-+		if (res && res != -ENOENT) {
-+			hfs_bnode_put(new_node);
-+			return res;
-+		}
- 
- 		hfs_bnode_put(new_node);
- 		new_node = NULL;
-@@ -482,9 +493,21 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- 			new_node->parent = tree->root;
- 		}
- 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
-+		if (IS_ERR(fd->bnode)) {
-+			res = PTR_ERR(fd->bnode);
-+			hfs_bnode_put(new_node);
-+			fd->bnode = node;
-+			return res;
-+		}
- 		cnid = cpu_to_be32(new_node->this);
- 
--		__hfs_brec_find(fd->bnode, fd);
-+		res = __hfs_brec_find(fd->bnode, fd);
-+		if (res && res != -ENOENT) {
-+			hfs_bnode_put(fd->bnode);
-+			hfs_bnode_put(new_node);
-+			fd->bnode = node;
-+			return res;
-+		}
- 		hfs_brec_insert(fd, &cnid, sizeof(cnid));
- 		hfs_bnode_put(fd->bnode);
- 		hfs_bnode_put(new_node);
+ #ifdef CONFIG_PM
 -- 
-2.43.0
+2.34.1
 
