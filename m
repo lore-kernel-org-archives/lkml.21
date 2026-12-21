@@ -1,95 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897375;
-	b=2MZdpbz0svIcn8juZKaA1KvwreDtSKlhY3DLAVzf+ZNYnhixCMAMkXTxyHp1MfvsMhCj
-	 DWesFz7dEnEd4KjZDj1gNo0rq4TIyTG4Yf9SxPehDnpLcjQQrlc1LYVwqOJPht/KxUVP+
-	 g1lTZb0HcNl88F1YwR3CoEADF7Rs8uD8SrQiikraJJzbRBs+3yC4AQ6oem7zGWWCfkre/
-	 F84wNu41tF5DGPQtJg6RlXFkbNv7ZtiWm+ALWZUyuyu1Cmvjj/87urNZ350e7mLmTdOZX
-	 sKGcdJaaj2FXUGPun1e3Y7BmmVga2mbu4w1moCnyHyG2XDlGqq4t1TR1UiSfEqhSFcQ==
+	t=1797897379;
+	b=aC02dkQ5lC5aX3a+A5YpALzE+wsmtDOw83YfN6amQvBcCse3aMblUesBPqObyjCpb/RP
+	 snrAKXaCr396tK0Tjy8QhGRTNaYkdrwbzAo1pl9fnDC4X7CxsVRrrZM7roWMHl/phypBH
+	 IgMN7aXtIZo9bwTuwTeHDjHWUqcP1p6og/ANbE57dPQgfdKJFHZEnpwE+WwD4WbJ/u7sv
+	 5hRkBtDCL/eoyEM5IJck0Q7O/jz8aJN0ydfrxhgz/nZkjzdozxYqdlq2EGxLhTH/+p16n
+	 CPKxKTH4Niv7dth2zmflyxIkZppHd6aSE3xn/oRwe1SihxWcJEb18pI2E/cugJyVHJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L9FrXWsCW02HA92XoR8FVt4CDoxlKLHKQxRUrrcfdbk=;
-	b=fJBgBrn5GaaqPezs5lkMvFnIiuGGAzmdq+jXd+fDH15df88KaO6BJbzgISHCe5A2oR03
-	 HdcyV+ZN5x+Hf+LHX5f3wfmk3vZzyPnZ5ciCoXABOvXlAUiIaqabVbl20sF8LkmjhxJBL
-	 NGC1hG5jPtK1V9dgfvma6Pml7GGtI4lQ3GTVQiZQN+URzmjag8BKRsmTtm4aOI0lv+OY9
-	 XJ0XNkmnHgvl4tlTCp1MXmb9HLTVF/KgPHqWwxL4v4bl3hOkiUFNJ5o6um+T1ixwYDnY3
-	 lHFrmA2UE1v4NOapjFWLUA6wDJnUL7AT2a5lJ9/EyEd3LgB5xhfXJdhviDw3c3yqYRg==
+	bh=cen7euwG7DNQYtzRCQNBtweUDBIn/yEeca4pkqSxsuY=;
+	b=FXWMoqSu6CQ+h+4bR9+1s5v7Eh4el1yxW5MVnoT7IRJ6TLktVYItZP8fjAh0KU5vhnJK
+	 ScECTnv2hCDQ4ecMS8nPQ20dnOoETFukrXQKAUJB2z2LKTdg8psp3C2te5sDu2AXqQlI6
+	 46GlAMjn6v1Mbw7eJIf/8mGkIEmB2UvrBzIE9EE72KrFcx5gtOXdDBIsNzP6zPNI2iZxe
+	 UqH1kbRs6FjLLxsJXukzrFD7EtCs3kmg0QSMM/ciWL+jA5IfXNsxTFYX+J7uxhUG645rF
+	 euwAymcZImX9xwYXlOJQNNIGldB2vlFAnqIwbvwnAN5vPQx/RTCK4xTPyBDPvyfO6fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=F+9z9hhQ;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvRJAPDT;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88B4606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88B4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4679D606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 23:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4679D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=F+9z9hhQ
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3282db206d3so519840eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvRJAPDT
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-85a5455bd3cso137600a34.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:56:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797897373; x=1798502173; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797897378; x=1798502178; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L9FrXWsCW02HA92XoR8FVt4CDoxlKLHKQxRUrrcfdbk=;
-        b=F+9z9hhQqtj4dEm4qpXiVXYqr8RxBbAcbbYXs66KlUi/9qqWREYnuLzIJy2CtkJ0pP
-         naEUGhUBSLCV1eZn8D5PCsgCN9KdScepLbHtHol2kkj7s4cJUfRDjIBecDY2+RBfIDG4
-         9pBL/bH2eJwnz7T5mtT2lm8fmLGu07jd8E1XWdhjKkqtQJxjW8GztioRUUKmE8PCHmj1
-         NVgDmmqy5yVXs6uHQtkozDXlF+z1hmYNE2Pb3K161mdfZmkTsnkiOEJMTO9917Kv/Nzt
-         922eB4U9d8cSLBOCEhg/bdrbcow0Rz6jIzZi0d0wcMfNd6MC0RXnz9Lh+so5lFetx7sz
-         dBDg==
+        bh=cen7euwG7DNQYtzRCQNBtweUDBIn/yEeca4pkqSxsuY=;
+        b=pvRJAPDT6o5fNiFnRH491fMK5XdEwtvMws+IJeKga/gAq9puKwO1BitpUdjHzEFRJR
+         qNSbs8Fql9MTqBsctpbG6ZxN/XsDQY3c1YYMzsHlJuXpIjogc8vZP7/WZUufK2bbv2ds
+         iegasxAo3/oNb+09oRnhdS7R+OiHq9AXKBshoQwa0hQ9a4P/n0kv1lrNnU3TWNPjw2e4
+         txza/1cIwEXRH996Sfq5lS1RhID90JdeU1spSzQOm7K9dQIA836caU9B9EATz6CROevd
+         2bQOnirh1nvYXFRqTGA7Vyk2f/qCIW119aIo28VMPNmokn1HTLtLF2/fgaqERbsa05vs
+         imow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897373; x=1798502173;
+        d=1e100.net; s=20260707; t=1797897378; x=1798502178;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L9FrXWsCW02HA92XoR8FVt4CDoxlKLHKQxRUrrcfdbk=;
-        b=FsQvQpnJmJzOuDRhai+AnwDD5Bns7RxPfy2CumVpT6fQVALOQIhr4whO3Ul3TdtLiz
-         cngzeD/J/Td7n1usYMWP2duUFbiJINC+lSfh+a/NmXttqZx5Uk7f6dj54TD1eIEjG8EI
-         dqokJzVeGnrMBbpbCAYaqHeyNHptXcnjdHmuo4L1USV0Se7hRVSkj4Udc0Bl0TmMGtQd
-         SD2GEsAli4hzTQndlZDvYRU4/PkEiKEi+UTyhQDqDJ9MHe8SEETvCr5abt8dvA9irjWp
-         81zWjaZCcONA4jgpqTl/Mm4TVPETI5QCvm45s0oMsblTNESMhAs/ZEiJbIPVpKF4GMAw
-         3uiw==
-X-Forwarded-Encrypted: i=1; AL+hErH4BVwEvtudaEgGyPcnpHj8N5aPNkO+9GPFkxr9W30CkZM29vqQ75Tm9I5xlcB56h+USu7zEDmeY5m3+3k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaHx9omOfUSGL6X5dL3OB2+LD6QFjSHYjIu4xpmq/P/kvCRJeo
-	i538odJDrVmnBl74F5AN1eXL4glRO5nhLd51olGKxgVkAHe4CiCNE+A+SBwiEysFFQ==
-X-Gm-Gg: AZFdTZeP9fxckK0cRdlVTpt7i2MajWQT+iDV+H+uI3uVR+f9zkv7olykBxF0g9ZJ7LN
-	hR46wrj81UCucg26aK6G9DzvV0GmhGqzoqZSzCqNwtx04u7Q5dGV4sB5J3GFjNiE/nYeFmlLL1A
-	LWnFBWKFzFn0wYYHPhTWCov86f+FRGW4EfotiWsTjCRlLKD6YyfGzyzyHpWIwdkKhh9i4+uYVr5
-	3FWvV3gzWe32hT2jmNvQRZ9vb7Ek37CbOQJsG8Ov6pQ4aE1W/ayhKiaMepaxk4N4Pf3/l/PHf44
-	RHUEAaen7FopFVoYA10hCjrkMeLdFjQ/RldTIJmiloLjW7gn1PNP/yKSE1IaIQuoWA4amqQ9sod
-	681bVpTynjQrktmQYM/MaKMaYZ9hIJCKcxvfrPDDKNUFfYBHatdc4Nz+JYELeu4TTZFvFMiqE0e
-	yZgH4P1tjdEh3rqndsdxle3/1M1TMFbnq6FzurgCKr8N3gLpUdBExRHVwuvq46yPw1fYhhUEECz
-	R3v/McdHNSA6VTeH0ZXpEr0fDj9yYQOb+11ZWVyCyWuQe5XCwsn5muyjr5bc2VeuzTWew7/uj8j
-	sGjgEXA8ZjEVShLZPLP+pHzIj+35pbHtmUHE9HOukv+3ZDaJG2JjNsmt1cMbqIevax0FdizWJvm
-	kNvJY5gFiZvI=
-X-Received: by 2002:a05:7300:2302:b0:38a:c804:4572 with SMTP id 5a478bee46e88-38b278d06ddmr204875eec.10.1797897372439;
-        Mon, 21 Dec 2026 15:56:12 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm27757927eec.16.2026.12.21.15.56.11
+        bh=cen7euwG7DNQYtzRCQNBtweUDBIn/yEeca4pkqSxsuY=;
+        b=GUmaLIgyUsvCdGZotIxiYC5nhTUn1YAxwD7Yi2kQmogGkeTLllPHr+CN1eb077W0ul
+         OkEC82FFJihEldBLjknDoJpIPnIXBAZdJjsxzKjSb1320taVzDaFvTUrBP8Wm6ZeUrCb
+         MuOv6KLOf1/wHPEOJr6dsW3glyjCrEjOSyOYZmekIGPTWg75NyQjxPPC6WIWVOaiY2LJ
+         8FwydQkMsO7ShJ2GI6e7I1n2wHX+CI/n26EfHFUZIjTbzh7sfqzqnI2gaNMNVAt9OJjh
+         oPFkHxK/WsfbqQ5qhwCg66F/Pb6B6/cCRQ/fQQGzTdjytaeLV3AtxmRtk2yQifWccN5m
+         kbGQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGtXDN9ZT2e8UQu6TwkBvoZliGDxIhAH312xVM4V2JAwY6w0TfY/TpWjaN+lsHNNqwYKQMruLz/K4pDYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTB2FQaek/14EA2ExjWt9ikczvMELOQggh54fpnTTTDvTHs/ef
+	7E2RNv1uRIBYTp+4kg3sANORAh9Sr+L/fveeWTXE2hG86ZF56TBYn8cj
+X-Gm-Gg: AZFdTZc0YnL9W3OBAqEFq42n5wfrLwFqlbU7AD2ejYRN3kSR/LmM3mHKVPkM9OGhayv
+	wISwb5q+ukwDVe/W354zzDW8UqeLXKKeJwcoHfJxyZHzCDoEbUzgGevNwxAyZOcXIQmq78R9AEM
+	F4jaBUL+DSzWIzhn6AG9voadSgc3Qx58eURV6nYpLssGPMw6tyw8lBwN/kMnw4k4S8DJn63bv7T
+	1Ny6uwFWtnJetRg79jyBYVA2ox/3Dxn0+aXsOVE5GAKLbT2yVuKHsU9VHkQyV6Ab6WLYqjnBtlu
+	NCCIHDSNCxXOwgTIFQJiqanUFnxCfj+xtq+Z4NRBZ6VeytPeCxi+isLFNnkx821H3DSxnUYOLUc
+	N3P5F3f5DnZbRsyxGE7JSP9zDbKZIVNcSV2nsCGB1RkPerCROXrKlEkwyxZNYbMMkmWegrAkxKM
+	S4L4pu9MyrgstaCX1ubl6wfUc5Vh6ZMCmjmteBe1Azhfqq3gV45HtW5d5KYpgNLap3VdZqurICZ
+	+coG3LRAzuUAAqqZYARRf1HcP0NGI2ShmaxMw4LObhUbChDgATfyQru5p1PAuXqGELY+elvp61l
+	9NHEcq1ddpS7n0tMFilwtloZ+tzwH60OCEjFauvmy+bPekGXaYWcG4qUckZ3GMxdKgQKsF86tx3
+	FWvCkO+CPOg6CikIZX23M1gGAgG66HJMu4x6octY=
+X-Received: by 2002:a05:6820:607:b0:6f7:c0ec:1a66 with SMTP id 006d021491bc7-73ac45c5cf5mr291322eaf.29.1797897378162;
+        Mon, 21 Dec 2026 15:56:18 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm6565976eaf.2.2026.12.21.15.56.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:56:12 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
-	Christian Gromm <christian.gromm@microchip.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	co+d22c55f897d9ba35@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH] staging: most: net: drop MEP frames shorter than an Ethernet header
-Date: Mon, 21 Dec 2026 16:56:07 -0700
-Message-ID: <20261221235607.2065251-1-xmei5@asu.edu>
+        Mon, 21 Dec 2026 15:56:17 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tpm: tpm_i2c_infineon: Fix locality leak on registration failure
+Date: Mon, 21 Dec 2026 23:56:09 +0000
+Message-ID: <20261221235609.1020626-1-bailuyao1997@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,55 +99,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MEP arm of comp_rx_data() (aim_rx_data() when the driver was added)
-assumes the received frame already carries an Ethernet header, but its only
-guard, PMS_IS_MEP(), merely requires len > MEP_HDR_LEN. A peripheral
-delivering a 9..21 byte frame makes the driver put 1..13 bytes into the skb
-and then call eth_type_trans(), which reads a whole struct ethhdr
-regardless of skb->len.
+tpm_tis_i2c_init() claims locality 0 with request_locality() and gives
+it up again on the out_release path when a later step fails. The result
+of tpm_chip_register() is returned directly, though. If the
+registration fails, for example because the TPM does not accept the
+first command, the probe fails with locality 0 still active in the TPM.
+It stays active until some later probe of the device: the driver has
+no relinquish_locality callback that the TPM core could call, and
+remove() does not run after a failed probe.
 
-The reads stay inside the skbuff_small_head allocation, so KASAN does not
-flag them, but they reach userspace: eth_header_parse() copies
-eth->h_source into sockaddr_ll.sll_addr. Observed with an AF_PACKET
-SOCK_DGRAM reader on an emulated MOST USB bridge - with a spray of fdtable
-struct file * arrays, those bytes are a live kernel pointer in 232 of 640
-triggers, against 1 of 240 with no spray:
+Go to out_release when tpm_chip_register() fails.
 
-  [poc] *** KERNEL POINTER BYTES  ff ff cc 31 f1 8b   sll_protocol=0xffff
-  [poc]     obj+72..75  : low 32 bits of the kernel VA = 0x8bf131cc
-  [poc]     =>  0xffffffff8bf131cc  [kernel image (.text/.data)]
+This was found with an experimental script that looks for probe
+functions that return the result of their last registration call
+directly although an earlier failure path in the same function releases
+a resource. We wrote it for a research project that turns review
+feedback on earlier kernel patches into search rules. The hit was then
+checked by an AI code review agent, and I confirmed it by reading the
+code.
 
-With the check in place the same reproducer observes none, in all 940
-triggers of a boot.
+I have no Infineon I2C TPM. I tested in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c with a test module that registers an I2C
+adapter without hardware. The device on it answers TPM_ACCESS and
+TPM_DID_VID like an SLB 9645 but never reports commandReady in TPM_STS,
+so the unmodified driver claims the locality, recognises the chip, and
+tpm_chip_register() fails ("A TPM error (-62) occurred attempting to
+determine the timeouts"). Without this patch the driver does not write
+activeLocality to TPM_ACCESS, and locality 0 is still active after the
+failed probe. With this patch it is given up before the probe returns.
+Not tested on real hardware.
 
-Require ETH_HLEN of payload, the minimum the MAMAC arm already guarantees
-by construction and the transmit side enforces in skb_to_mamac().
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
 
-Cc: stable@vger.kernel.org
-Fixes: d4a8ce7f57fc ("Staging: most: add MOST driver's aim-network module")
-Reported-by: co+d22c55f897d9ba35@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- drivers/staging/most/net/net.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/char/tpm/tpm_i2c_infineon.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/staging/most/net/net.c b/drivers/staging/most/net/net.c
-index e6e4498d33ab..057eac97bde0 100644
---- a/drivers/staging/most/net/net.c
-+++ b/drivers/staging/most/net/net.c
-@@ -449,6 +449,12 @@ static int comp_rx_data(struct mbo *mbo)
- 			goto put_nd;
- 		}
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/drivers/char/tpm/tpm_i2c_infineon.c b/drivers/char/tpm/tpm_i2c_infineon.c
+index fffa235068df..55b9e52059d5 100644
+--- a/drivers/char/tpm/tpm_i2c_infineon.c
++++ b/drivers/char/tpm/tpm_i2c_infineon.c
+@@ -655,7 +655,11 @@ static int tpm_tis_i2c_init(struct device *dev)
  
-+		if (len - MEP_HDR_LEN < ETH_HLEN) {
-+			dev->stats.rx_length_errors++;
-+			ret = -EIO;
-+			goto put_nd;
-+		}
+ 	tpm_dev.chip = chip;
+ 
+-	return tpm_chip_register(chip);
++	rc = tpm_chip_register(chip);
++	if (rc)
++		goto out_release;
 +
- 		skb = dev_alloc_skb(len - MEP_HDR_LEN);
- 	}
- 
++	return 0;
+ out_release:
+ 	release_locality(chip, tpm_dev.locality, 1);
+ 	tpm_dev.client = NULL;
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
 2.43.0
 
