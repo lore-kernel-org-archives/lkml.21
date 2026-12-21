@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.114
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797880264;
-	b=ESZhRoZFB//AZq1d4LNCu1flHo5ELQrO5gDaxWXPsS8Yt4IK6yIR5krPbigLIprtZ+3y
-	 OtY9EZ12F4Xa4XnlItVTBqpJ92B31YmVktBWd0zOkRKeHMMopbMLAPpms2JzGJreiwr8j
-	 TuVisySGcO4EoLFyIclImFf9s2l2KNbBwz5miBXC0ZQk6dhMbnES88kDyRlA+Z8gwZ/Ex
-	 +NFu4o9YArjGIruw1v7VcBMw37ovgrnQgxdnIfqZrcsao9tu+GRV7StocIKSFoS7M4FfM
-	 TVxL+NLx7Je1IECbgrUjDwQBqX9AkPC9fONHfmt1l9etlpkDKmufdYVd/C/tLGdlfsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880264;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UlvMxf4pR4FGQgJq5FHeilPjojYV8M9uofrcQW6SX4s=;
-	b=sme/ck3i2Yc2cFZyZ7VhRexS5rVG81gRrDrCmMiwjDYNkrZFmRQAXryZTmksbMWWD/ZD
-	 IFIkrtFxUXuVW+3m5u1SVkq/9pgT9Gnb0dEkYHwSOFnWZUH2QNdCDYC4fNJFALKPcXQQr
-	 OJacMqYrZTSIVwwkgdr+8ReE1ajs6YheywrSY4qlbRZCnXL0gknhGOzLppGVcAdE8+Xem
-	 QhMddrvnKZXSlpIUybjr6sIWnNPnT1TgwtHnLPAgjbQWNrB5DueJFQRp0jLqldkvdJPWT
-	 zRvYyUIhIib9t0Uoq94dXL/EenqdvVwngCHRVD5w7Tx9Q8q3Fnyg1u3jPulXknLNi2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b="ct7x/Ze7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.114
-Received: from sender-pp-f114.zoho.eu (sender-pp-f114.zoho.eu [136.143.169.114])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797880369;
+	b=dLR07X3NhZmRKrg0njRoaLcXbu+NoIvMUnwrvQAisoJnUI4r+J3pctSdKqcO0evZyh0U
+	 ibsZmrwwcqk7THVxdNdarkPS0p0pfP5iN8CHk+puQEpr/sltXpENvuGxC1kla8WmOmRUe
+	 362ZHPZFIw0Iq5370P1+DPE3Dw0XfGaI2nDE3Bg7UnobAv3gy1WOPqQdJI6IeCAvJgnay
+	 ttipqeNYQVTU2J7aAMCy9U3OZdsNP+uER5RwLAytbI3jeqNtwGnlj2MbsvyuNhyOiZZeb
+	 d1o49AnMD6e8iWbE1E8f7tGXWX0jcMLivsl1MAhMGg6MRDjVzdMaNC101rbMqcU1XkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880369;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ilo5ImKs1gotzob9A+NU/dcdDQS9p8SEwGsPhgM1Cy0=;
+	b=hSui0GBOwxhQ5AX3qHaRfzhn/fNU3ipY/p7fGyn9l7yQwn39/T2NUHCWBtAX/+MiFSQQ
+	 0g6MiC3mKBtvGazrKjSwZ5W9lDyg7HcTQv6RYfIg8NpZbtYeW3lenimD5TIDSUoemg5aO
+	 uG6NVg7JIwXgz28SPDN8nDvTR9p39m7R/wXLWsEn3E2/2wwGw798pnd8gYJm9A6Vi9trm
+	 h6bugTIPI7TrU2+CQx5qTXk29Pw0bzNlwcx0eiE8j5NIK3kQa4yScEm7G+ppFr5Q6zQD+
+	 L8yRUVl5/WcNYqwR5AisLKfcfWbHVHGMhmyC2tczEArmhWkPQkUMCiP9RxsXwPAoHhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ieno9/ma";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA9F606A330;
-	Mon, 21 Dec 2026 19:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA9F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B29606A333;
+	Mon, 21 Dec 2026 19:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=ct7x/Ze7
-ARC-Seal: i=1; a=rsa-sha256; t=1797880232; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=gJA/RkJYpUf0VfguP4XXBgHKOLkDCpj1pNIs9sjs0USRLfHAF9EPf06pYb2CqKuArcvELVvjsEYumzAowET6WEiS2vyrh+YMBQ9wV66rmqEN4JzraQqxBAvKJf9aN9l8E4sMb5JtRvF3PxMUI3conbbfaAPW6CcwTHwAznGtMWA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797880232; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=UlvMxf4pR4FGQgJq5FHeilPjojYV8M9uofrcQW6SX4s=; 
-	b=Ve/1Mta2HJFcRC+tjKrx2iU0revGZWE+Mp6d7ZU3dN/bmOeZI43L+VCdjIcv9WsiyO1XvExiG+JIMWJ5IA46gXho6ecaosVYCOIslptpyjW+ML3e6D1GHGVMf6dAff8YtxRcGrxcN//EkZCJCTNiopll8JkOE3G4LK9z+088JWE=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=ct7x/Ze7dvopnELR1CTaNvPECS5OV9t9ct9xuZl4csJcse7XMc+eaacs3EsIA9Dj0nb1oyxvzIbCQWdmwYC4M0GzsrAKXOAHQ+jIBnz7Z9FM7SRLRm7gJ4hxWkr1rPuDEI7J8tN1L0SdwOd6Adhd8lp2K+otBjHHD7MQKKF9vLc=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=UlvMxf4pR4FGQgJq5FHeilPjojYV8M9uofrcQW6SX4s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797880230393190.34676116913874;
-	Mon, 21 Dec 2026 20:10:30 +0100 (CET)
-Date: Mon, 21 Dec 2026 21:10:28 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Igor Velkov <iav@iav.lv>, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] PCI: meson: Add system suspend/resume support
-Message-ID: <20261221-210425-re-10be943b@iav.lv>
-In-Reply-To: <20261221182105.634263-1-tanure@linux.com>
-References: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv> <20261221182105.634263-1-tanure@linux.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ieno9/ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD9B1F000DC;
+	Mon, 21 Dec 2026 19:12:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797880368;
+	bh=Ilo5ImKs1gotzob9A+NU/dcdDQS9p8SEwGsPhgM1Cy0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ieno9/maYafCAKsOHKhU8qYC0Yl4bW9yMKBcptohtwRQZllN1LS0eqvtvy3bQirva
+	 68hyw55Nyj9fhZfBfNC0xARrDHP/HFtjk5hTsllLY+3vQIO03NMNDQ0zogaoo59acr
+	 KNsHQQrEXy481OQDt9f33pi9dajG4B5rAjKg2AmgTWkBcMxX6Xjiqlj88pwyigumVb
+	 DQ9/M0g/JBOY6tpS1fEXjujb0ZrtyElY5tO53pW35YPedYDksk5q29bJMrtyoleiKC
+	 qeLFP5ix+DagTWohpfJoeJAfn1OQBU+BP+a1R8+NtRaQOCnN2uJWFPNw33JJAUoCMk
+	 S0Zput0qdPsHA==
+Date: Mon, 21 Dec 2026 19:12:43 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yu-Chien Peter Lin <peter.lin@sifive.com>, devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com,
+	zong.li@sifive.com, greentime.hu@sifive.com,
+	robin.randhawa@sifive.com, raymond.mao@riscstar.com,
+	anup@brainfault.org
+Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
+ Checker
+Message-ID: <20261221-surreal-rewash-154b2d5272ba@spud>
+References: <20261209104031.190581-1-peter.lin@sifive.com>
+ <20261221-inescapable-bipedal-boar-af7c92@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,18 +64,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QGzXyjQWMV36ChbD"
+Content-Disposition: inline
+In-Reply-To: <20261221-inescapable-bipedal-boar-af7c92@quoll>
 
-On Mon, Dec 21, 2026 at 18:21 +0000, Lucas Tanure wrote:
-> Could v4 keep the bit set until the LTSSM reads L2 idle, with a timeout?
-> These numbers are from one board and one drive, so I would not use a fixed
-> 2 ms. I can test v4 here.
+--QGzXyjQWMV36ChbD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Yes, v4 will hold it until L2 idle, for at most the 10 ms that
-dw_pcie_suspend_noirq() already allows. Patch 2 changes again, so I
-will carry your Tested-by on patch 1 only; a test of v4 would help.
+On Mon, Dec 21, 2026 at 11:37:23AM +0100, Krzysztof Kozlowski wrote:
+> On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
+> > Add binding for the SiFive wgChecker, a programmable access controller
+> > integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+> >=20
+> > At this initial stage, the binding is designed for M-mode firmware
+> > to configure wgChecker partitions during platform initialization.
+> > Linux typically runs as an untrusted World and does not require a
+> > wgChecker driver; instead, it operates within the constraints enforced
+> > by firmware-configured partitions.
+> >=20
+> > wgChecker acts as an access-controllers provider, with consumers
+> > (protected devices) referencing it via the standard access-controllers
+> > phandle to declare their access requirements.
+> >=20
+> > Link: https://github.com/riscvarchive/security/blob/main/papers/worldgu=
+ard%20proposal.pdf
+> > Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> > ---
+> > Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard =
+DT
+> > bindings series v3 [1]. It is submitted separately so that the pending
+> > RV-Worlds ISA DT bindings do not block the review and integration of th=
+is
+> > SiFive wgChecker binding.
+>=20
+> Also, you did not respond to existing feedback, so anyway dropping from
+> DT patchwork.
 
-Thanks for the hold-time numbers.
+Some of my feedback from the original iteration about duplication of the
+reg property has not been implemented. Dunno if that's specifically what
+you're talking about, but figured it was worth calling out.
 
-Igor
+Cheers,
+COnor.
+
+--QGzXyjQWMV36ChbD
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl6KgAKCRB4tDGHoIJi
+0jjyAQCYecyhaBYuDhbqrz4j1yx0ULwE/atDKEC3h35DofoAKQD/XpJSS2Mag13K
+bvNrNJxoSf3ZgC0b62SE4Bwe8KAGqgk=
+=qRk8
+-----END PGP SIGNATURE-----
+
+--QGzXyjQWMV36ChbD--
