@@ -1,82 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830913;
-	b=0onQiAPDJXAuRMc0L9gltu6qAe273m1G0ksMZmYWKVwlraJf+XwbT2exKIXE0XyE0CZ5
-	 EQc75PCeo6GzupO2dNDr0vcL/8iz4q4PnpfZZ7PZt7oUvReCV9mIO/BcfXuvh9gba7Z2X
-	 aTA4ykuEpHNBkTrithPxOPHjrugCBFDNzs2NwQ3K7ySyQfSIgrZj0T4kz/87FRQyZPFfY
-	 8pI7kUod8KqFH1KGPCew4s0X1tJtU5zGqtq7+E921N9fDkU8iA+CeKfH9L5WYk6tnWPlM
-	 yQEibRzjydVGHbO7y8Ynk9IqXrP2/HGYjcJD3dupfpjuBtL1VGhCXDgdk2apkTZ0MVw==
+	t=1797830923;
+	b=IfnQRcdEM+CwMyXynNkVECfO7teM8M3RoEbdSnHa4NfccLR68196YXhPknAPvzeaPLZL
+	 XSEPDSKjzmOy0vZ1ZaZZKwVwBN7TKSJsxG8cL29GQ9i9RqF4xsO1Aq4Y3ear5ONaDSsmu
+	 SLlekPOHnYBfY9rD38uXOyEq68TfBoZGTVwUJFCROT/0O8zDAJhbR4+jUAdCZhS7ryavA
+	 lYWklUdDxwBo9ACogUj3xLOGCBGdWZ+BooHpNbAtEMjEnJpPE7UjfilLkmG1oZKJdI9JM
+	 5HF8KRX/fqRIjEGpXQbBbxCQ1MSuf1cXzvLwpUnaFyleKk3xJIuWlnx0F4ibipwYglw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830913;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EH04PgY/QMwFhIWJWJts6RyWpFwB1VJqSli/T8tYH+Q=;
-	b=unMUqzZPlsO5lbB1yRdC3kraIJx4glcdVhDz7/Is5WNkmYeX2S08j1BIgYPEkGBQx3fl
-	 OSSdbCzA9D6aWB2dCnTVNr7o0Z8JTnwvtrOuMLkfdjraqvPfBVxudndR3p0Lbef8dRbA8
-	 x1iS7peb+n9mlZ4YP2YNOyuNaVYF8yKPtJYb7catRpbP832tembmtRg7W7o5ypjFc5lgF
-	 v1z/0bQF4oxYiyLQD/XeDiGzBn9ToI3tg7VbBpmzbbN8zdeUNU+HyaNAmtRhb/frynCbt
-	 2Qp1RglSq6roVoMv22X7q3iBzMdd7hiCZl0TbvLDOfItZHBPoYnobcnBjlihtUtlNsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830923;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=em3aWObZfKDhesJknNKz3XU7xO2uaqWScAjHvHN389U=;
+	b=vtdkT30rEziToVgY4Qc+uThgE8tJzLAMLTKUsegm0A/KqFz+uRJcKW3LzWVjqjc9OVk1
+	 KWq0H4Rry8onD/mzxQu0zeJPLRAvRjp0wj6V0iWqK+spesW0oiZYH04/Yu52O83b56w+H
+	 xIa+JpZ0HkB4b67T7XG0RVXXi1voc+sVe+dLtkBg+XuovkAw+bX5fP9b0oFfB5YlDo65E
+	 yJDeeGoVx4k2p7UYt8RWnS4al6k0GYFdNILxIhyqe7kknyP7ZhqZ1ZTQ9MlfqjMqJ84kS
+	 0asx8pisg/DVy+SXJdV3IRfTDaayfya3fKeyZMkNxUX6Ec5SzO65WvfI88Pb5MjPVpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lbGaU18b;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SUhvBOXt;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432E5606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09159606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 05:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09159606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lbGaU18b
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50Ec13096302;
-	Mon, 21 Dec 2026 05:27:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=EH04Pg
-	Y/QMwFhIWJWJts6RyWpFwB1VJqSli/T8tYH+Q=; b=lbGaU18baZpyVIBDf5lLa9
-	f+kSx3wSgCUi4rb6bulNkuoyWbd41/MGDugNF4YaoW7QsWhs/yub/a9SgbusaGHp
-	umkLYMWl2EU+O2XzpBIk3Cf0L/ysFV3NxMDDqF/eeSjnJUrPz4WJ2uSKQyUiVMWW
-	T0QErTN1KwAFA4ouWxMM015JUJHgafqnsNNnqPTmtY/QzX6zM3PskYneNcNjj0rC
-	nzrOm82be4fs6wjL5piom1iFUzs1lY1SuRL0cAJSDbi/TJnw1aPW98DOpSw+uERi
-	nhsjK19TeNKBbTiiIZ6fQsPiPn7YJnanZ8EnBfjjnW2taRwOyagrDNMkzj+pPOrw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpky894-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 05:27:30 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4agfC2769179;
-	Mon, 21 Dec 2026 05:27:29 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pupc9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 05:27:29 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL5RPXl38928730
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 05:27:25 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8FD5420043;
-	Mon, 21 Dec 2026 05:27:25 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 331E420040;
-	Mon, 21 Dec 2026 05:27:09 +0000 (GMT)
-Received: from [9.124.211.236] (unknown [9.124.211.236])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 05:27:08 +0000 (GMT)
-Message-ID: <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
-Date: Mon, 21 Dec 2026 10:57:08 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SUhvBOXt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=em3aWObZfKDhesJknNKz3XU7xO2uaqWScAjHvHN389U=;
+	t=1797830921; x=2113190921; b=SUhvBOXtl9De6ov+BP81LPlRj4yXYBmKhXGvi7Xm+V4+g8K
+	UbaKycZt8QFG1zk45QCYPFgJdDdDUIozPHs+gzD+5IX/5HR8HCtyDDDmS5TUlUlR8IB8nHBgvZ1GB
+	148pabtnltsqxahRHjFPanlscK3XBQlyIQrtzfzueVtaukI00m437zbTkDpVMx7t6I+zlZkp7ur3l
+	gpGb4rJEKthuftVcLrxqyJyBMlZDnysMlyfHO6d6vbXEOKJWjQnSFVDzlRNSzvZwEFAl03Z/RYgiX
+	Vber1I2Ix3hV238DfVe9TLNHceEdxK55SB6htCk5rahZlIJ/Ipjvst2Ep4WEdOxQ==;
+Received: from [58.29.145.179] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xfVws-00000008Zr3-0qdx;
+	Mon, 21 Dec 2026 06:28:38 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com
+Cc: david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 1/7] sched_ext: Add scx_bpf_sched_id() and scx_task_sched_id()
+Date: Mon, 21 Dec 2026 14:28:18 +0900
+Message-ID: <20261221052824.545151-2-changwoo@igalia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221052824.545151-1-changwoo@igalia.com>
+References: <20261221052824.545151-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,199 +72,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Erhard Furtner <erhard_f@mailbox.org>, Matt Turner <mattst88@gmail.com>,
-        Christian Zigotzky <chzigotzky@xenosoft.de>,
-        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
-        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
-        chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
-        kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
-        samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
- <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
- <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
-Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMyBTYWx0ZWRfXxhGxqBLUGYUf
- Hop73zpOJeOkol7xS2gRyYaXrEHw5pjelZX7Di7r3OxBDyQS/iY7QxdhW6rTno3KT34wO6c65AL
- 35KEuILq/iZZ3nvl9Mfeb6h8lzQxXK8cQjuCe+pzA8Umn3H8I0iPPPONtWl2zjqN51WKggMbPVz
- SVSi6WV9AB1nBfez1WtQZBAHlyrfos6VIxpil1lU7KlhJGJLI6GlM5iNdY7LpShviuLGBT9gskt
- RVdmjqEsa3JtCnjIqCeDIFPEHYBJYTMDs5ixs4iGXkMNxJ5I0EMf4WsHkUvbF515RGYKkhHYjKF
- mfm+lHs5FCURXe6NJIknzvDZ8gT13JDA6loXeajwX94HeuTNOGkuEABNg62ijxTFnoJ4gMJ4Qdl
- tTUuV70cox+VjcLLnnDIS4XEfKhRSqht3MAZG2lPJ5/34V8cEsMduaFj5zoieZx/KzZwAySRbgL
- SUj4DnY+7BBntGe7zww==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMyBTYWx0ZWRfX8xU5eRNBPdq9
- 67jJyWiDHkY6WapJqB/V6gmCCktkwx8ghmAiQeJX3WbZTnfUQkwBmOgwIh+ZVdR18dQd2VgO5tf
- LRWv8BbwgsOf2dmRZN+D8pr6ZtmrVwg=
-X-Proofpoint-GUID: BbUi9YzaCy80BTCJUJnLZ8bfFqcva7_Z
-X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b28b8c3 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=dWhxD-HpUao1Cyyjin4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: GzDlbM3L4BVE2w8hjznKMy-xSxVqgqs2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210013
 
-Hi Erhard. Thanks for testing.
+A BPF scheduler can't tell which scheduler instance it is or which one
+owns a task. With sub-schedulers, a task it reaches as a waker, from a
+tracing program or by iteration may belong to another scheduler, and a
+value that scheduler stored in the task means nothing to it.
 
-On 12/21/26 4:21 AM, Erhard Furtner wrote:
-> On 12/17/26 07:03, Shrikanth Hegde wrote:
->> Hi Matt, Thanks for trying it. Appreciated!
->>
->> On 12/15/26 1:00 AM, Matt Turner wrote:
->>> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde <sshegde@linux.ibm.com> wrote:
->>>> Please test this series on other PowerPC platforms, particularly those
->>>> with different device-tree cache descriptions.
-> 
-> I tested the v4 series on top of v7.4 on my PowerMac G4 DP:
-> 
->   # lscpu
-> Architecture:          ppc
->    CPU op-mode(s):      32-bit
->    Byte Order:          Big Endian
-> CPU(s):                2
->    On-line CPU(s) list: 0,1
-> Model name:            7455, altivec supported
->    Model:               3.3 (pvr 8001 0303)
->    Thread(s) per core:  1
->    Core(s) per socket:  1
->    Socket(s):           2
->    BogoMIPS:            83.78
-> Caches (sum of all):
->    L1d:                 64 KiB (2 instances)
->    L1i:                 64 KiB (2 instances)
->    L2:                  512 KiB (2 instances)
->    L3:                  4 MiB (2 instances)
-> 
-> The script shows FAILED with following output:
+Every scx_sched already has an id that starts at 1, increases
+monotonically and is never reused. Add the scx_bpf_sched_id() kfunc,
+the calling scheduler's id, 0 for none. Only the kernel knows which
+scheduler a program belongs to, so it has to be a kfunc.
 
-Script was written for powerVM. It may need more modification for
-PowerNV. As jirka mentioned ways_of_associativity might be populated
-as 0 in addition.
+Add scx_task_sched_id() to compat.bpf.h, the id of the scheduler that
+owns a task, 0 for none. It reads p->scx.sched with CO-RE, a single
+load under RCU. The kernel sets the pointer after ops.init_task() and
+clears it when the task leaves the scheduler.
 
-> 
->   # ./validate-cacheinfo.sh compare before after
-> 
-> Comparing cache sysfs values excluding id and uevent...
-> cache sysfs values excluding id and uevent: PASS
+p->scx.sched was maintained only with CONFIG_EXT_SUB_SCHED. Maintain it
+always, so that the helper reads the owner the same way without
+sub-schedulers.
 
-This is a good indicator that values are same.
+Suggested-by: Andrea Righi <arighi@nvidia.com>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+---
+ include/linux/sched/ext.h                |  2 --
+ kernel/sched/ext/ext.c                   | 17 +++++++++
+ kernel/sched/ext/sub.c                   |  5 ---
+ kernel/sched/ext/sub.h                   |  8 +++--
+ tools/sched_ext/include/scx/compat.bpf.h | 44 ++++++++++++++++++++++++
+ 5 files changed, 67 insertions(+), 9 deletions(-)
 
-> 
-> Comparing CPU online mask...
-> CPU online mask: PASS
-> 
-> Comparing CPU offline mask...
-> CPU offline mask: PASS
-> 
-> Comparing CPU possible mask...
-> CPU possible mask: PASS
-> 
-> Comparing CPU present mask...
-> CPU present mask: PASS
-> 
-> Comparing lscpu topology without cache IDs...
-> lscpu topology without cache IDs: PASS
-> 
-> Expected generic-cacheinfo additions:
->    Before IDs:     0
->    After IDs:      4
->    Before uevents: 0
->    After uevents:  8
-> 
-> Cache IDs exposed by generic cacheinfo:
-> CPU  INDEX   ID
-> 0    index2  0
-> 0    index3  0
-> 1    index2  1
-> 1    index3  1
-> 
-> Validating generic cache IDs...
-> ERROR: cpu0/index0 has no shared_cpu_list
-> ERROR: cpu0/index1 has no shared_cpu_list
-> ERROR: cpu1/index0 has no shared_cpu_list
-> ERROR: cpu1/index1 has no shared_cpu_list
-> Cache ID validation: FAILED
-
-> Informational files for manual inspection:
->    before/lscpu-cache.txt
->    after/lscpu-cache.txt
->    before/lscpu-extended.txt
->    after/lscpu-extended.txt
-> 
-> The lscpu CACHE column may legitimately change from contiguous
-> userspace-generated values to sparse kernel-provided cache IDs.
-> 
-> The new id and uevent files are treated as expected ABI additions
-> and are excluded from the compatibility diff.
-> 
-> Overall result: FAILED
->   # cat before/lscpu-cache.txt
-> NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
-> L1d       32K      64K    8 Data            1  128                      32
-> L1i       32K      64K    8 Instruction     1  128                      32
-> L2       256K     512K    8 Unified         2  512                      64
-> L3         2M       4M    8 Unified         3 2048                     128
->   # cat after/lscpu-cache.txt
-> NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
-> L1d       32K      64K    8 Data            1  128                      32
-> L1i       32K      64K    8 Instruction     1  128                      32
-> L2       256K     512K    8 Unified         2  512                      64
-> L3         2M       4M    8 Unified         3 2048                     128
-> # cat before/lscpu-extended.txt
-> CPU CORE SOCKET NODE L1d:L1i:L2:L3
->    0    0      0    - 0:0:0:0
->    1    1      1    - 1:1:1:1
->   # cat after/lscpu-extended.txt
-> CPU CORE SOCKET NODE L1d:L1i:L2:L3
->    0    0      0    - 0:0:0:0
->    1    1      1    - 1:1:1:1
->
-
-This is also a good indicator that values are same.
-
-  
->> So far, we haven't seen split L2 caches, Which sashiko was quite
->> confident of.
->>
->> Let me cc few mores folks in MAINTAINERS file and ones i see may have
->> a different platform. Apologies in case i have missed anyone.
->>
->> Feel free to shout at me if it breaks your system.
->>
->> If i don't hear from anyone about split L2/L3 cache, i  plan to drop
->> PATCH 4 "cacheinfo: Support higher level split caches"
-> 
-> Also tested the series with patch 4 reverted and the G4 still boots.
-> 
-
-Good to know. So far, no split L2/L3 caches in field. Will wait until next year.
-
-> Regards,
-> Erhard
-
-Happy holidays!!
+diff --git a/include/linux/sched/ext.h b/include/linux/sched/ext.h
+index f3564581c317..0605313d268c 100644
+--- a/include/linux/sched/ext.h
++++ b/include/linux/sched/ext.h
+@@ -201,13 +201,11 @@ struct scx_sched;
+  * for a task to be scheduled by SCX.
+  */
+ struct sched_ext_entity {
+-#ifdef CONFIG_CGROUPS
+ 	/*
+ 	 * Associated scx_sched. Updated either during fork or while holding
+ 	 * both p->pi_lock and rq lock.
+ 	 */
+ 	struct scx_sched __rcu	*sched;
+-#endif
+ 	struct scx_dispatch_q	*dsq;
+ 	atomic_long_t		ops_state;
+ 	u64			ddsp_dsq_id;
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index f58fbd086ac2..1af75ea1e12d 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -11963,6 +11963,22 @@ __bpf_kfunc s32 scx_bpf_task_cpu(const struct task_struct *p)
+ 	return task_cpu(p);
+ }
+ 
++/**
++ * scx_bpf_sched_id - Id of the calling scheduler
++ * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
++ *
++ * Return the calling scheduler's instance id, 0 if there is none. Ids start at
++ * 1, increase monotonically and are never reused.
++ */
++__bpf_kfunc u64 scx_bpf_sched_id(const struct bpf_prog_aux *aux)
++{
++	struct scx_sched *sch;
++
++	guard(rcu)();
++	sch = scx_prog_sched(aux);
++	return sch ? sch->id : 0;
++}
++
+ /**
+  * scx_bpf_task_cid - cid a task is currently associated with
+  * @p: task of interest
+@@ -12285,6 +12301,7 @@ BTF_ID_FLAGS(func, scx_bpf_get_online_cpumask, KF_ACQUIRE)
+ BTF_ID_FLAGS(func, scx_bpf_put_cpumask, KF_RELEASE)
+ BTF_ID_FLAGS(func, scx_bpf_task_running, KF_RCU)
+ BTF_ID_FLAGS(func, scx_bpf_task_cpu, KF_RCU)
++BTF_ID_FLAGS(func, scx_bpf_sched_id, KF_IMPLICIT_ARGS)
+ BTF_ID_FLAGS(func, scx_bpf_task_cid, KF_RCU)
+ BTF_ID_FLAGS(func, scx_bpf_locked_rq, KF_IMPLICIT_ARGS | KF_RET_NULL)
+ BTF_ID_FLAGS(func, scx_bpf_cpu_curr, KF_IMPLICIT_ARGS | KF_RET_NULL | KF_RCU_PROTECTED)
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 8850894ce9b2..47a75ef4f653 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -287,11 +287,6 @@ static struct scx_sched *scx_find_sub_sched(u64 cgroup_id)
+ 				 scx_sched_hash_params);
+ }
+ 
+-void scx_set_task_sched(struct task_struct *p, struct scx_sched *sch)
+-{
+-	rcu_assign_pointer(p->scx.sched, sch);
+-}
+-
+ struct cgroup *sch_cgroup(struct scx_sched *sch)
+ {
+ 	return sch->cgrp;
+diff --git a/kernel/sched/ext/sub.h b/kernel/sched/ext/sub.h
+index 9d8e0624c54c..db95df9226a6 100644
+--- a/kernel/sched/ext/sub.h
++++ b/kernel/sched/ext/sub.h
+@@ -12,6 +12,12 @@
+ 
+ #include "internal.h"
+ 
++/* Also without sub-scheds, as BPF's scx_task_sched_id() reads it */
++static inline void scx_set_task_sched(struct task_struct *p, struct scx_sched *sch)
++{
++	rcu_assign_pointer(p->scx.sched, sch);
++}
++
+ #ifdef CONFIG_EXT_SUB_SCHED
+ 
+ extern s32 scx_rescue_bw_1024;
+@@ -21,7 +27,6 @@ struct scx_sched *scx_next_descendant_pre(struct scx_sched *pos, struct scx_sche
+ void scx_cid_sched_update(struct rq *rq, struct scx_sched *sch);
+ void scx_ops_cid_sched_updated_enable(struct scx_sched *sch);
+ void scx_ops_cid_sched_updated_disable(struct scx_sched *sch);
+-void scx_set_task_sched(struct task_struct *p, struct scx_sched *sch);
+ struct cgroup *sch_cgroup(struct scx_sched *sch);
+ void set_cgroup_sched(struct cgroup *cgrp, struct scx_sched *sch);
+ void scx_pstack_recursion_on_dispatch(struct bpf_prog *prog);
+@@ -111,7 +116,6 @@ static inline struct scx_sched *scx_skip_subtree_pre(struct scx_sched *pos, stru
+ static inline void scx_cid_sched_update(struct rq *rq, struct scx_sched *sch) {}
+ static inline void scx_ops_cid_sched_updated_enable(struct scx_sched *sch) {}
+ static inline void scx_ops_cid_sched_updated_disable(struct scx_sched *sch) {}
+-static inline void scx_set_task_sched(struct task_struct *p, struct scx_sched *sch) {}
+ static inline struct cgroup *sch_cgroup(struct scx_sched *sch) { return NULL; }
+ static inline const char *sch_cgrp_path(struct scx_sched *sch) { return "/"; }
+ static inline void set_cgroup_sched(struct cgroup *cgrp, struct scx_sched *sch) {}
+diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
+index 3520a749f8ce..0ed9727abc27 100644
+--- a/tools/sched_ext/include/scx/compat.bpf.h
++++ b/tools/sched_ext/include/scx/compat.bpf.h
+@@ -487,6 +487,50 @@ static inline void scx_bpf_task_set_lazy_resched(struct task_struct *p, bool laz
+ 		scx_bpf_task_set_lazy_resched___new(p, lazy);
+ }
+ 
++/*
++ * v7.5: Add scx_bpf_sched_id(). Ids start at 1, increase monotonically and are
++ * never reused. 0 means no scheduler, including on kernels without the kfunc.
++ */
++u64 scx_bpf_sched_id___new(void) __ksym __weak;
++
++static inline u64 scx_bpf_sched_id(void)
++{
++	if (bpf_ksym_exists(scx_bpf_sched_id___new))
++		return scx_bpf_sched_id___new();
++	return 0;
++}
++
++struct scx_sched___task_id {
++	u64 id;
++} __attribute__((preserve_access_index));
++
++struct sched_ext_entity___task_id {
++	struct scx_sched___task_id *sched;
++} __attribute__((preserve_access_index));
++
++/*
++ * Id of the scheduler that owns @p, see scx_bpf_sched_id(), 0 if none. A
++ * scheduler owns @p from after its ops.init_task() until @p leaves it, whether
++ * or not @p is in the ext class. Unless @p's rq lock or pi_lock is held, @p may
++ * move to another scheduler right after.
++ */
++static __always_inline u64 scx_task_sched_id(const struct task_struct *p)
++{
++	struct sched_ext_entity___task_id *scx = (void *)&p->scx;
++	struct scx_sched___task_id *sch;
++	u64 id;
++
++	if (!bpf_ksym_exists(scx_bpf_sched_id___new))
++		return 0;
++
++	/* Sleepable programs aren't in an RCU read section */
++	bpf_rcu_read_lock();
++	sch = READ_ONCE(scx->sched);
++	id = sch ? sch->id : 0;
++	bpf_rcu_read_unlock();
++	return id;
++}
++
+ /*
+  * v7.1: New scx_bpf_dsq_reenq() that allows re-enqueues on more DSQs. This
+  * will eventually deprecate scx_bpf_reenqueue_local().
+-- 
+2.56.1
 
