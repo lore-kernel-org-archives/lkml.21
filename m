@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797821453;
-	b=lXIgRIV14AyDWG7qrUm6AmzL7Er1Xjabcj0HmucN2z7j3mTX4zra4jIIFDSGHRj5FzZx
-	 mJF6E88xhFnEk1PkbyAeV8BBFehPnlKdCJp9HABxeWoFXbpn0GRDPwzPbeA+UGoFV0e/H
-	 C6g5IGFo8ipEvnIeaynqfVbdoejP1Bds84AHvZlAY16BLoNYPewbtHwBxErau2vQ+8TfZ
-	 w6RKOYa1szf17UihxwsxQnmA7CbP0N4gHVoJsxLFsKMYjveXBIqrWhx/0Ph7k8LAEFpBP
-	 S3Fk833RyWoCOstXx/xclxVcU1FLEu/B67y4ezC7RbsoGLLtvzAKzET7uD7JDmk3CWA==
+	t=1797821727;
+	b=2u7QTWcZhc0IqoGSTqkmGFxO2cwgOBaUBei4tRzJLm7SRdd/9rM5fGVPUVZzj3UfT3PM
+	 GvYjQCz5PK9eLCf1vJgofQsvw6ntouvcXzALHmDdBYnVXjo71gXAJAjshxHUEl5XYgamb
+	 pjPI8MOVs3TdZJJbz3Ha94BchpQA8Pc67xek5Irg9feJUOvwrDcwiW0xXBqyeCO1t3yK2
+	 ofJ2hhyYnVUKJSOCxQQc0NIu+bvcESKPUHXAw/5JcpMByYPJAI0jN9mZAYvfnlZaiiZxR
+	 5vm6xtaZ2wyiAjQDbQQIUAbLloT5L9NLeH4Mj6Nmhd4dqrJT/bwrceZq96/ewJG8/2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821453;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=R8J/MRo75C81RT+2KKL9pMvJ4mLBj++gHS/Qi3hyC/c=;
-	b=iL3E6DEKV5H1wzm+HGTSZ/BJ80F9kDhKYq8RBNXF9B+43ekCR0gtTxTKMQqsDQRYLS83
-	 dbcNHpjlQjSP0v92hmN1Brq7/SQUvDP7PTZW/j9ZliNhOpB+SPomNH3FFBSCdHHHCWmhH
-	 4GKz6Qel/xg4mVhn4rwxPMPMdUGsdHXYHZ09X2/8YjHQWT6BM3NxRbhsTq43MEPTcZ3nW
-	 UOPXJF9gMMaGQlQDnJQKR2sYhpKjK253zBWBuTMtKfMt5Lc12LS2dXOfGsdhCl9bTHa+z
-	 bBpoN6X7buGWoBso8b17j8AJO2gr3HMmqzSyHUeZTE+u3P2RSb8S8spA1G4nTHVeuOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821727;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iYcLniAcnE=;
+	b=meLfkuTqwmoa+r6SJ9uJbBGyBLi4jEZDZFIQGv7K2nPAUFUWywVl/vgvQTdK/v7O1YX7
+	 kJFSnJ+MNFIbmJxFRHa3UgoNXnjPBAgA8OkLXjPdx6HNmjFDFb9mFiHFutW2vnPFV2pkG
+	 b8jSa12X1yOTtT+CT2Rpe8gT+7cYsaLuqiYyQHKtFZo7WZEXfLImE6Ezm35asL32n0KhA
+	 D5vA3k7/VXf2FWg+Mpnnau4rSME94akR30DMIprZz13VDX9yIXnDnz0PPp1j3+cKCcZAN
+	 hEx6KQ0H2KZ192O1LLtqJeuYiGG5HdflI1arfcCxlpUVGNkuDktx71db1qUm3qdawLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocWj3RJs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hzaCfXvW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G5SfM+tl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFF5606A31A;
-	Mon, 21 Dec 2026 02:50:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA45606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA45606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocWj3RJs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9781F000D9;
-	Mon, 21 Dec 2026 02:50:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797821453;
-	bh=R8J/MRo75C81RT+2KKL9pMvJ4mLBj++gHS/Qi3hyC/c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ocWj3RJsBYySOmdPvis5LMr37JzFzye5TfOH7D1TFHmMdYihBu8SpzOdMox9KMrN8
-	 XOmtRUWegKdt/yDl+EA10mHMcVCn6rY+SHvsSw4tBfu6jp3KMqnEZonlcNP6E/3TYG
-	 bqmcH3GnpAyn9AAK/W/1ZFFB+xoG7rtqarvCfohko1hf5lpaWH1acRc2b9lDgy91vw
-	 avQ91fTzFZPoQsZsqAPrSW6KsyLMRxFAsdvkPzYlcgzvdsYKcQ+Bg6i87I+VgN+f0E
-	 2eSMcHzhRZpeHNz1yVuQxKkjyNYsOOEe/qadH3ACQ8oE9MF/lcg26USIyRml9IH1YE
-	 DahnU/qU6aslQ==
-Subject: Re: [PATCH net] cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
-From: netdev-bot+sashiko@kernel.org
-To: justiceupholdyqm@gmail.com
-Cc: netdev@vger.kernel.org, bharat@chelsio.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Mon, 21 Dec 2026 02:50:52 +0000
-Message-ID: <179782145232.3147.10034497678588632532@kernel.org>
-In-Reply-To: <CA+TLk-7Ep8k1zeOocsPA_Xn3i+qmx62-nBj5wYQY6TxRMF0-ww@mail.gmail.com>
-References: <CA+TLk-7Ep8k1zeOocsPA_Xn3i+qmx62-nBj5wYQY6TxRMF0-ww@mail.gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hzaCfXvW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G5SfM+tl
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0wKaS1883134
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:55:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iY
+	cLniAcnE=; b=hzaCfXvWpw3CErbuQcVkoh1J+dvA+eEHlEaQIdXjtqArzzBUORw
+	ViW0XnSwd6rrzrMTNo382nl0fpHKf5tY2rIsDsidIR4lOJoxstSwxN/czEZfetx7
+	uyOjQHA0eG9Nmf4XVexeybHK9siHcktRxAWoWEIaa3UJ000LamtQjYnJSUtwtFD+
+	0lHi/SMiY8f4hvl8puu/qDFmH74yhkZLTJBWpGU0CVjyPnlgXurc41ikjKA8NiDl
+	RUfQhn9rcSbfbbF6WaWs63S4H3RueqHJ6CMaFpTgMf9Qcz+gxwg1ozOCILsji9HE
+	WCpK4/bQ08eswxW42IS5Bkw9MgOaKYVedlA==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6mh3u-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:55:25 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1c68ac7feddso1093072c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 18:55:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797821725; x=1798426525; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iYcLniAcnE=;
+        b=G5SfM+tllM6RBe4IPPZ25y7mo6bB3O/Aez16Ea4l6aJfGfXLQlLF3N0O1sTwb0V5z3
+         H5oChEK1pbtEpAlvEiCpysIiA0cJGiUzaetc3K9ALc2WstuzatcQn2OKEqHdgaWBN9t7
+         lK0NHcQeoIZA/UvTl+gRecxncvyms0y0G5/HbkB+VGxi7cfjbHLedz/XUU9Uwa1BrprD
+         mW1Occ0QbgcAQcqmk4vU6Pdp19AAB4YBEt07a4+hHKSduNsKckJG+yfMwJ1pghaLqJH/
+         avr9Kyg9TAfzTz72odHe4AIZa2H7+/tMyZn2WHVI2f2+od6u66jC04cg0MCvowC4l8I8
+         eFRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797821725; x=1798426525;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iYcLniAcnE=;
+        b=hxn53hukBpLo9FdNMfoVN+0aLB73T9MdeooGARmenu5CZwr9IDwFc8kvaqb/7HkzCz
+         p0ijJcUFF+wHm768bduI2nIqV/WaH5WwvY8cap61bZJr8zCVCynFWbHcA7pFCMWMbuGl
+         aatD3NHVO1divfUPC86FbGxff2ZMLIUv0D6ha9W6Es4s6ibVLjDtle2a/ercyaadc+ZC
+         HeT+GJ7avW/1GLM9PNS5u++7Z4ogVTMh74Wo3WMthzmSkVrOihEigrJeiYO+OmiBm8yg
+         CplFl9IQ9bRldmEbRZHgj6GKDdk/4CeBrQX2424UQQAVP1DD52nE/Dli2PGY1eqxvlH+
+         B1OQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwVpMpZ32xXNfU9dI1bP2Mj3cEoFBrV6mXvX4HxTrdvGD+FW6BSRuLNb4MPD1lZ5aHYsvT+r3CvOxb2OQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTqwzoOA/23bafE2ZjI9K1NnxNj0weT3TqOZXu+DXZopq+Db4Z
+	7OXYasVFnJPp0McbY3qau5r1suLlQJpq0Ur/YyXbM1eTClKubcC+l6NSb6cwi8lCDHZ/AKLqqsZ
+	o8t+DMLs4tRqZ0zUeua6mQT9jj4V8MpX0dobiEHNeJhedWDRopnzPsQZtI3WbTVzTnco=
+X-Gm-Gg: AZFdTZeZGXJ0rjknEiUuTB+8HdBDSrJPVGgw6Qs6PtbPSC3X/Lr3XqSJ5onSovJXWLZ
+	7JP9j1lG1zJvogZOokaj96t/HaWwrWgPEvg7qNrpRKKd1QMhafQeHB4OfTVXZZ70IGrOl8LHbzI
+	N+HCDVxhVo4jbyAC8LWJjBlX/v+ps3z8RakOOJDkw3PKo1B2sawaHP6brQVe3o16HdmZBqOpYDc
+	k8I+I4wL6hawBHv5m6LHuuZawCpoS+loW7WF4S2NDOwBlD/7xP82IU6T8BNRph38mVookQVUExu
+	tKf18cZ+VpP6AKcD7dOci67o89Kaha9PPZelQ7ZzE2E20oaDLJThR2M1JU9nbjS8GR/FEI2C559
+	ibqwl5ZPY81bLwM+05CrcBolSUGnZS+/afRNPoRUsWeqID5Tmq7cbGbMzKNxr6osz5dXlQ4VWLi
+	Ht4aYtrID248bg8F3lIpc1gHae5JnYP7wwBAcHyCfBuPU=
+X-Received: by 2002:a05:701a:cc48:20b0:1ba:87f8:1975 with SMTP id a92af1059eb24-1c1506b3e49mr5532119c88.30.1797821724584;
+        Sun, 20 Dec 2026 18:55:24 -0800 (PST)
+X-Received: by 2002:a05:701a:cc48:20b0:1ba:87f8:1975 with SMTP id a92af1059eb24-1c1506b3e49mr5532081c88.30.1797821723958;
+        Sun, 20 Dec 2026 18:55:23 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm19938800c88.6.2026.12.20.18.55.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 18:55:23 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH RFC v2] arm64: dts: qcom: nord: Add DTs for "AD" SKUs
+Date: Mon, 21 Dec 2026 10:55:09 +0800
+Message-ID: <20261221025509.555162-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,219 +122,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwNyBTYWx0ZWRfX0JSaYlpIlih0
+ HShBK8tTeEuN8TYcGu3H0kPzQY2wsp8sV7AsGOjtltyl/cMwAKKuXq6j9f9us9clh43NAu5anld
+ vOED3UK89pKfEUdcX7WTangUFuxxAwUu4kbVAVWIFuFFddReKQus1LA5hcvUhgPPEhr2BwTILSf
+ xiMSf9PuScVVxCWnNOuls2tM9O/dS9+/qX9+dD/rarS6rigTWsKMgqG0oWXO7l+TnFgI2KEDj2s
+ w+jrnq8qJIu/lNxHOjoaZCCAx3bKyrOC2SVaV1vQw67Zf4DI6OkeihXEzJzl93J5GlVywtqtUqL
+ eHK/FnIrgY7YaWxyAPpCB458k1HTt4Kh925CvptQz8ylowN0w1aVTAx5oQKgOtJYLHSylRupdhg
+ 4P9frOHZFVhdbgnfZOMEJu8ArWXPAnr821GoKEdkemRNCM01LkSmD0iicjlZHCeij78BnvQwbuC
+ MXrRqMhAxeGn1WU8AFg==
+X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b28951d cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Vx965ILQehnTELMknTMA:9 a=vr4QvYf-bLy2KjpDp97w:22
+X-Proofpoint-GUID: vfWmKXYivzE9er9B_E3z3JK0YeEy1U9c
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwNyBTYWx0ZWRfX2as5uQOLEkUr
+ 6/vCbrkM9GBR9B2J92nF476E9nbPtAF1zJGh34GyufZyZBMcCA0dxRskDJ5FqV26oDJd1xEdd9u
+ +8oSvFou7RC8El5pLE/SOhSAqNf/WVk=
+X-Proofpoint-ORIG-GUID: vfWmKXYivzE9er9B_E3z3JK0YeEy1U9c
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210007
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Nord "AD" SKUs, such as QAM8797P-AD and IQ10800MD-AD, have NSP2/3 fused
+off. Booting them with the full feature DTB results in crashes when the
+kernel tries to bring up the fused-off remoteprocs and the NSP2/3
+CoreSight nodes. Both RRD and Ride boards are shipped with AD parts.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3 (1)
+Add nord-sku-ad.dtsi, which disables the nodes describing the fused-off
+hardware: the CDSP2/3 remoteprocs and their SMP2P nodes, and the NSP2/3
+TPDA, funnel and static TPDM nodes. Add nord-sku-ad-<board>.dts for
+nord-ride, nord-ride-embedded and nord-rrd, which includes the board
+DTS and nord-sku-ad.dtsi. Add labels for the CDSP2/3 SMP2P nodes in
+nord.dtsi, so that they can be disabled by reference.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+---
+Dependencies:
+- [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
+  https://lore.kernel.org/all/20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com/
+- [PATCH v8 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
+  https://lore.kernel.org/all/20261218082531.536405-1-shengchao.guo@oss.qualcomm.com
 
-- [Medium] The new bounded GRXCLSRLALL loop in get_rxnfc() swallows every
-  non-zero return from cxgb4_ntuple_get_filter(), including the global…
-- [Low] The authorship and the DCO sign-off do not match.
-- [Low] The stated testing does not cover the code that was submitted.
-- [Low] The commit message understates part of what the patch fixes.
+Changes in v2:
+- Rename "lite" to "sku-ad" (Krzysztof)
+- Disable the nodes for fused-off hardware instead of deleting them (Bjorn)
+- Add labels for CDSP2/3 SMP2P nodes to disable them by reference
+- Add AD DTs for nord-ride and nord-ride-embedded, as Ride boards are
+  shipped with AD parts too
+- Link to v1: https://lore.kernel.org/all/20261211074334.988348-1-shengchao.guo@oss.qualcomm.com
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the filter-
-  table walk that the patch rewrites reaches an unguarded and…
-- [Low] This problem wasn't introduced by this patch, but
-  ETHTOOL_GRXCLSRLALL in get_rxnfc() still reports a truncated list as…
+ arch/arm64/boot/dts/qcom/Makefile             | 11 ++++
+ .../dts/qcom/nord-sku-ad-ride-embedded.dts    |  7 +++
+ arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts |  7 +++
+ arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts  |  7 +++
+ arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi     | 52 +++++++++++++++++++
+ arch/arm64/boot/dts/qcom/nord.dtsi            |  4 +-
+ 6 files changed, 86 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
 
---
-
-cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
-
-This patch bounds the ETHTOOL_GRXCLSRLALL loop in get_rxnfc() by the
-filter table size (nentries), so the loop can no longer spin with RTNL
-held. It also returns the number of locations found in rule_cnt. It adds
-NULL checks for adap->ethtool_filters in the GRXCLSRLCNT and GRXCLSRLALL
-paths.
-
-> Walk the filter table once, bounded by nentries, and stop when the
-> caller's buffer is full.  Return the number of locations found, and
-> do not dereference a filter table that failed to initialize.
-
-[Severity: Low]
-The new adap->ethtool_filters NULL checks fix a different bug from the
-unbounded walk. adap->ethtool_filters stays NULL in three cases:
-
-  - init_one() takes the goto fw_attach_fail path
-  - tid_init() fails
-  - cxgb4_init_ethtool_filters() fails
-
-In all three cases the port netdevs are still registered with
-cxgb_ethtool_ops.
-
-__dev_ethtool() lets any user issue ETHTOOL_GRXCLSRLCNT and
-ETHTOOL_GRXCLSRLALL. Before this patch, a plain "ethtool -n ethX" from
-an unprivileged user could therefore oops the kernel.
-
-Could the commit message describe this unprivileged NULL pointer
-dereference explicitly, or could the fix go in its own patch? As written,
-the subject only mentions the loop bound.
-
-> Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
-
-[Severity: Low]
-The Author: line is "Uphold Justice <justiceupholdyqm@gmail.com>". The
-only sign-off is from "Hanyang Zhou <JusticeUphold@gmail.com>", and there
-is no From: line in the body.
-
-Could the author identity and the Signed-off-by be made to match?
-checkpatch will report a missing sign-off from the patch author.
-
-> Compile-tested cxgb4_ethtool.o with GCC 11.4 on a v5.15 source tree.
-
-[Severity: Low]
-Is this the diff that was actually built? In get_rxnfc(), the hunk
-context has switch (info->cmd) { followed directly by
-case ETHTOOL_GRXCLSRLCNT:. That layout only exists after the ETHTOOL_GRXFH
-case moved to cxgb4_get_rxfh_fields() (8d90593fd539) and the
-ETHTOOL_GRXRINGS case moved to get_rx_ring_count() (ceec168d03db).
-
-In v5.15 and in 27ee29936443, this comes right before GRXCLSRLCNT:
-
-	case ETHTOOL_GRXRINGS:
-		info->data = pi->nqsets;
-		return 0;
-	case ETHTOOL_GRXCLSRLCNT:
-
-So the patch as posted can't apply to v5.15, and older stable trees will
-need a separate backport. Could the testing note describe what was
-actually built?
-
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> index c72c0bcd45c80..def63d0d117c5 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> @@ -1801,19 +1801,24 @@ static int get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *info,
->  
->  	switch (info->cmd) {
->  	case ETHTOOL_GRXCLSRLCNT:
-> +		if (!adap->ethtool_filters)
-> +			return -EOPNOTSUPP;
->  		info->rule_cnt =
->  		       adap->ethtool_filters->port[pi->port_id].in_use;
->  		return 0;
->  	case ETHTOOL_GRXCLSRULE:
->  		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
->  	case ETHTOOL_GRXCLSRLALL:
-> +		if (!adap->ethtool_filters)
-> +			return -EOPNOTSUPP;
->  		info->data = adap->ethtool_filters->nentries;
-> -		while (count < info->rule_cnt) {
-> +		for (index = 0; index < adap->ethtool_filters->nentries &&
-> +		     count < info->rule_cnt; index++) {
->  			ret = cxgb4_ntuple_get_filter(dev, info, index);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-walk being rewritten here calls into an unguarded, unsynchronized
-dereference in cxgb4_ntuple_get_filter():
-
-	ftid = adap->ethtool_filters->port[pi->port_id].loc_array[loc];
-
-	/* Fetch filter_entry */
-	f = cxgb4_get_filter_entry(adap, ftid);
-
-	cxgb4_fill_filter_rule(&cmd->fs, &f->fs);
-
-For hash filters, cxgb4_get_filter_entry() returns lookup_tid(), which
-is t->tid_tab[tid]. f is never checked for NULL.
-
-remove_one() calls clear_all_filters() without RTNL. It does this before
-it sets CXGB4_SHUTTING_DOWN, and before cxgb_down() and
-unregister_netdev():
-
-remove_one()
-  clear_all_filters()
-    cxgb4_del_filter()
-      ... firmware reply, softirq ...
-      hash_del_filter_rpl()
-        cxgb4_remove_tid()   /* tid_tab[tid] = NULL */
-        kfree(f)
-
-Nothing clears ethtool_filters->port[].bmap, loc_array or in_use, and
-CXGB4_FULL_INIT_DONE is still set at this point.
-
-Can a concurrent unprivileged GRXCLSRULE or GRXCLSRLALL, which holds only
-RTNL, pass every check in cxgb4_ntuple_get_filter()? If so, it would
-either oops on a NULL f inside cxgb4_fill_filter_rule(), or copy a
-kfree()d filter_entry back to userspace.
-
-TCAM and hpftid entries live in arrays and are not freed, so this looks
-limited to hash filters on is_hashfilter() adapters. remove_one() is the
-only caller of clear_all_filters(), so plain ifdown/ifup does not leave
-stale bits behind.
-
->  			if (!ret)
->  				rules[count++] = index;
-> -			index++;
->  		}
-> +		info->rule_cnt = count;
->  		return 0;
-
-[Severity: Medium]
-While CXGB4_FULL_INIT_DONE is clear, cxgb4_ntuple_get_filter() returns
--EAGAIN for every location before it looks at the bitmap:
-
-	if (!(adap->flags & CXGB4_FULL_INIT_DONE))
-		return -EAGAIN;
-
-Is that error lost in the new loop? Every lookup fails, count stays 0,
-and GRXCLSRLALL returns success with rule_cnt = 0.
-
-cxgb_down() clears CXGB4_FULL_INIT_DONE but leaves the ethtool bmap,
-loc_array and in_use in place. It is called from eeh_err_detected(),
-eeh_reset_prepare() and remove_one(). cxgb_close() doesn't call it.
-
-In that state:
-
-  - GRXCLSRLCNT still reports in_use > 0
-  - GRXCLSRULE returns -EAGAIN
-  - GRXCLSRLALL now reports success with zero locations
-
-Some callers loop over the count from GRXCLSRLCNT rather than the
-rule_cnt returned here: ethtool_get_max_rxnfc_channel() and
-ethtool_check_rss_ctx_busy() in net/ethtool/common.c, and the userspace
-rxclass_rule_getall(). They end up reading zero-filled rule_locs[]
-slots.
-
-Before this patch, this state made the loop spin with RTNL held. The
-patch turns that into a misleading success instead of an error.
-
-Would it make sense to check CXGB4_FULL_INIT_DONE up front and return
--EAGAIN, as GRXCLSRULE, SRXCLSRLINS and SRXCLSRLDEL already do?
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but a truncated list is still
-reported as complete. If the caller's buffer is smaller than the number
-of installed filters, the loop stops on count < info->rule_cnt and
-returns 0 with rule_cnt equal to the buffer capacity.
-
-The uapi kernel-doc for struct ethtool_rxnfc says:
-
- * On return, @data is the size
- * of the rule table, @rule_cnt is the number of defined rules, and
- * @rule_locs contains the locations of the defined rules.
-
-Other drivers return -EMSGSIZE in this case, for example
-ixgbe_get_ethtool_fdir_all():
-
-		if (cnt == cmd->rule_cnt)
-			return -EMSGSIZE;
-
-Should cxgb4 do the same? A caller that races with a rule insert between
-GRXCLSRLCNT and GRXCLSRLALL would then get an error it can retry on,
-instead of a silently incomplete list.
-
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 238f75831f78..29d43dcbcc72 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -218,6 +218,17 @@ dtb-$(CONFIG_ARCH_QCOM)	+= nord-rrd.dtb
+ nord-rrd-el2-dtbs	:= nord-rrd.dtb nord-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= nord-rrd-el2.dtb
+ 
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride-embedded.dtb
++
++nord-sku-ad-ride-embedded-el2-dtbs	:= nord-sku-ad-ride-embedded.dtb nord-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride-embedded-el2.dtb
++
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-rrd.dtb
++
++nord-sku-ad-rrd-el2-dtbs	:= nord-sku-ad-rrd.dtb nord-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-rrd-el2.dtb
++
+ dtb-$(CONFIG_ARCH_QCOM)	+= purwa-iot-evk.dtb
+ 
+ purwa-iot-evk-edp-dtbs	:= purwa-iot-evk.dtb purwa-iot-evk-edp.dtbo
+diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
+new file mode 100644
+index 000000000000..a107eb771d48
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include "nord-ride-embedded.dts"
++#include "nord-sku-ad.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
+new file mode 100644
+index 000000000000..a13ea5b9bd18
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include "nord-ride.dts"
++#include "nord-sku-ad.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
+new file mode 100644
+index 000000000000..ca2accfec016
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include "nord-rrd.dts"
++#include "nord-sku-ad.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi b/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
+new file mode 100644
+index 000000000000..7c3e976bc14e
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
+@@ -0,0 +1,52 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++&nsp2_funnel {
++	status = "disabled";
++};
++
++&nsp2_tpda {
++	status = "disabled";
++};
++
++&nsp2_tpdm0 {
++	status = "disabled";
++};
++
++&nsp2_tpdm1 {
++	status = "disabled";
++};
++
++&nsp3_funnel {
++	status = "disabled";
++};
++
++&nsp3_tpda {
++	status = "disabled";
++};
++
++&nsp3_tpdm0 {
++	status = "disabled";
++};
++
++&nsp3_tpdm1 {
++	status = "disabled";
++};
++
++&remoteproc_cdsp2 {
++	status = "disabled";
++};
++
++&remoteproc_cdsp3 {
++	status = "disabled";
++};
++
++&smp2p_cdsp2 {
++	status = "disabled";
++};
++
++&smp2p_cdsp3 {
++	status = "disabled";
++};
+diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+index 3d40ba850956..27a1cea55356 100644
+--- a/arch/arm64/boot/dts/qcom/nord.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+@@ -1013,7 +1013,7 @@ smp2p_cdsp1_in: slave-kernel {
+ 		};
+ 	};
+ 
+-	smp2p-cdsp2 {
++	smp2p_cdsp2: smp2p-cdsp2 {
+ 		compatible = "qcom,smp2p";
+ 		interrupts-extended = <&ipcc0 IPCC_MPROC_NSP2
+ 					      IPCC_MPROC_SIGNAL_SMP2P
+@@ -1035,7 +1035,7 @@ smp2p_cdsp2_in: slave-kernel {
+ 		};
+ 	};
+ 
+-	smp2p-cdsp3 {
++	smp2p_cdsp3: smp2p-cdsp3 {
+ 		compatible = "qcom,smp2p";
+ 		interrupts-extended = <&ipcc0 IPCC_MPROC_NSP3
+ 					      IPCC_MPROC_SIGNAL_SMP2P
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CA%2BTLk-7Ep8k1zeOocsPA_Xn3i%2Bqmx62-nBj5wYQY6TxRMF0-ww%40mail.gmail.com
+2.43.0
+
