@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873423;
-	b=zI5CGRbb4+SejzPR2WdRrz10wdkjYeKHEKpwuGSI/iPtH4/4bJG5YLtYYR03vmxRtzjH
-	 HO6ep7nVlspa1YynJ2Si9KQY6q6rZuGsaea05zyGGayXtuUZE5NOeqGm0RdTtYIr4kZWM
-	 E2z8Em0sQa97R4x2NIZ1YFTxaqx5c3XE8tl+aEq/+rjqnv70UGFRDYer5t57J8FOVMsT6
-	 LAxS6haIt7JYDVECVVEi5qDTCRPpE9f8PCCGb6OmUm2+sLMe4mYvGX13+kEKOSZvRP3Jk
-	 4g0AxYBmMQLuMdWWExzW48mlF/fzad94zN1Wj2zRInbEbPsd2e4gIoLxGyYXlBfN8Fw==
+	t=1797873419;
+	b=BkQGbv1C73S1dws2ZCThuX2fFd9qKA14PTevZobqwaOtKcWrtomDmpM6yMylaIS1WvdG
+	 5gJSsJ9cM8tgUwkC+XQn98WtlMH1gGVHbO5t9QtP+pdp0EeF75mwxjoAW5u9VlOzigqeF
+	 UV3pTHVBZzKDhMlRo47OnlX10/Wkxv6UieXYiQcEp5Hz6ojqkgvAE82CXUfSdLM+0HLdE
+	 0kIAcqwW9bwCvNw4BwmuI7K2qBaGePX7oJcBk/AFYrk6LkhovvL3OY+wUkJKBZ2YaJfzW
+	 ObBS/HglGJbWSq+ogamBW6Ehaz6cWSdlJcStv7ZAxLlV3ZG7ijK/UlXROEiv00enAHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=9iJtPmuIy0tgaCQweXmYWQpwuts6GRmhb2jcifufbss=;
-	b=RiPCeED7dS+yuEGK/QX0807P1Utx81ULOhXJKuCNKkppjsjm8wRVlBPTVFmnfMcdkLgp
-	 62/JYD/IpSgnACOJrdTNmi6Ndtpq+7H/PLXyJT8pCs0hd1ExQLE6zbogI1AJ8pgH7oTpT
-	 OV8Ex4vJl53EPwTpc4jyyH1Bxz3VU/qspy+dFaFyMhMZaNrjZJnYVdgNfdronPjNU6+nD
-	 3a8P9R6fJO5g6zBS5bmmB7uH69YhXfsiNG9Z8GMulb7j4+wUQaw3ng/IkXB+5uvSg0axw
-	 eG1sCcG1C8m5vwlzZQbs1VoVidf/Zq3PerQpCO+e/e4p5BNWwTKBeA5aR3mxhSWojHA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=K9zaZyLEK5VdDIpKH/iEQ3sAw3dDECVfjAFCmY584Bc=;
+	b=l2hvCpUZiIzMa4XxsQPxOFhj26axMCzRIh7+wHjli3oC6h4difxYK770u4XCSomeTy7B
+	 dN/ikCRYQMLjSMcnbEV2qaDmRpnnJ9y/xpelrHRCS/MbMRHq71l3xnYz7DEi1oVTN0GB/
+	 aMdbVjRMJJYvC7aCPRiHq41NaH9U/mmzBSneXNVPKXefk7Y11HtfKh8YKOq6D0Zv+4zXq
+	 9W/jgZHH4npRGrOYKq5/lUR/OGcDf1/XnyEv1qmr3X/moMpIsS8rDkzw/UNRSsBGS4bwX
+	 /qa79tEz1G3mQEX5lLLU+ju53EBtaoTjK3X9g4Pzf5BGcR48Ks190Sj1midDn3SZM8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUa8v8MU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rf7IEhDB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CC8606EB10;
-	Mon, 21 Dec 2026 17:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68ACA60A6F4F;
+	Mon, 21 Dec 2026 17:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUa8v8MU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0182E1F00ACA;
-	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rf7IEhDB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484B91F000D9;
+	Mon, 21 Dec 2026 17:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873422;
-	bh=9iJtPmuIy0tgaCQweXmYWQpwuts6GRmhb2jcifufbss=;
+	s=k20260515; t=1797873419;
+	bh=K9zaZyLEK5VdDIpKH/iEQ3sAw3dDECVfjAFCmY584Bc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gUa8v8MUzNy3hLf9GZ4KXoviKZQYcajzM7K5f+T7QhMLpow0vh5Bo/F2EWdbOtIz6
-	 blu4rLIv1V7B9XUDsLZYeWJXUuiXFSQtl+PN2npGbqHFE3DZ3VPnnMogjjueIuiQ5p
-	 8NjFudJIHADKaKMYkVIiwMz05uufdVDFDWgeEUj8eXZusPw+uUeylxUmPjhrAnKHMq
-	 JYGwmIoBt9F8EHL0OotLTl4XuGGPL4I5K08bqspH67BnD9m5JqszsPfcvoX2a2KhA/
-	 zHqx8qKWAILqAO8x87aQ4hpqeWPjKlGNEzZ3V0GOzroEZgG3WiGqpfjeHVWDLBykC6
-	 3pzwJjMxzqIwQ==
+	b=Rf7IEhDBWnymDQ9Zw6K4yZNlYHGi4BNLpbWXmQ1+Gn3mgSs1t9VSiTpOO1Avfdagl
+	 PLK8RzPO5759RUURZ/DQ53PYI2OUxiX4agQVGGqkczVHzfLWN/UROGkENPkDmOkJvW
+	 uo18/44P/2rzi496DFtl2MiMNdiJ9u9hH6iNiFuYNjIM+EUWcdsbpbSxKPpsQW4V1B
+	 NtcV87ZKyiDnPQAkrJ2s4wiCSIvK/dviIKnAzAqzsoX5cDOI/7lzBXfgcwmLz0vHLj
+	 UWVqOph5rZ7J+wwx3tVlXNSAuuC6f7bKq0uIEzDVAlmOIZ32CMcpQGCQWsU8IBhyCd
+	 5aEUnW0wSqi7w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baolin Liu <liubaolin@kylinos.cn>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Lukasz Leczkowski <lukileczo@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ntfs: propagate EA write and truncate errors
-Date: Mon, 21 Dec 2026 11:50:35 -0500
-Message-ID: <20261221171316.1184659-120-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] HID: quirks: add ALWAYS_POLL for ASUS ProArt MD301 mouse
+Date: Mon, 21 Dec 2026 11:50:33 -0500
+Message-ID: <20261221171316.1184659-118-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,225 +68,328 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+From: Lukasz Leczkowski <lukileczo@gmail.com>
 
-[ Upstream commit 2c0f29069e4ac43c0e1bcff877c8a2a7745c2f17 ]
+[ Upstream commit 21eeb98663bd36ace9c646771484be3f049c9f02 ]
 
-ntfs_write_ea() replaces negative write errors with EIO and ignores
-errors when shrinking the attribute after writing a shorter list. This
-can report success even though the final resize failed.
+In mouse firmware version 0.00.31 and receiver 0.00.20, the receiver
+of the ASUS ProArt MD301 mouse (0b05:1cd3) delays button events
+by up to ~500 ms.
 
-Preserve negative write errors, use EIO for short writes, and return
-truncate failures to the caller.
+The receiver exposes five HID interfaces. Besides the keyboard and mouse
+interfaces, interface 4 (vendor usage page 0xffc1) carries a copy of
+every button and wheel event as a 64-byte vendor report. As this
+interface has no input handlers, usbhid does not poll its interrupt-IN
+endpoint unless userspace opens the hidraw node. The firmware appears to
+hold back the mouse report on interface 1 until the vendor report has
+been read or some timeout expires.
 
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Add HID_QUIRK_ALWAYS_POLL for the receiver so that all of its endpoints
+are polled continuously.
+
+The issue was analysed with the help of Claude Code (Claude Opus 5.5),
+which captured the raw HID reports, identified the unpolled vendor
+interface and drafted this patch.
+
+Tested on 7.3.0 with this patch applied;
+clicks are delivered immediately and double-clicks work again.
+
+Signed-off-by: Lukasz Leczkowski <lukileczo@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished the checks and am writing up the verdict. In short, this
-is a one-line, zero-risk fix that only corrects which errno is reported.
-Its truncate half is already in 7.3.6.
+**Backport `21eeb98663bd` to the checked-out v7.3.6 tree.** The author
+measured button delays of up to roughly 500 ms and confirmed that the
+patch restored immediate clicks and working double-clicks on the
+affected receiver. The two-line change enables polling support already
+present in v7.3.6. I verified that the upstream commit applies cleanly
+and that the patched HID quirks table compiles with the intended USB ID
+and flag. [Original hardware
+report](https://lore.kernel.org/all/20261113-hid-
+next-v1-1-864859cc8fb4@gmail.com/)
 
-## Analysis: "ntfs: propagate EA write and truncate errors" (upstream
-2c0f29069e4ac) for v7.3.6
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem `ntfs:` (the new read-write NTFS driver). Verb
-  "propagate". It claims to return the real errors from EA writes and
-  truncates instead of hiding them.
-- **1.2** Tags: Author Baolin Liu (Kylin), Reviewed-by Hyunchul Lee
-  (ntfs co-maintainer), committed by Namjae Jeon (ntfs maintainer).
-  There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3** The message describes two defects:
-  - `ntfs_write_ea()` turns every negative write error into `-EIO`.
-  - It ignores errors from the shrinking truncate.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `HID: quirks:` is the subsystem prefix. The verb is
+`add`. The intent is to enable `HID_QUIRK_ALWAYS_POLL` for the ASUS
+ProArt MD301 receiver. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Lukasz
+Leczkowski <lukileczo@gmail.com>` and `Signed-off-by: Jiri Kosina
+<jkosina@suse.com>`. The hardware test appears in the body. There are no
+other trailers. |
+| 1.3 Bug and evidence | With mouse firmware `0.00.31` and receiver
+firmware `0.00.20`, the author reports five HID interfaces. Interface 4
+carries a 64-byte vendor copy of button and wheel events on usage page
+`0xffc1`. It has no input handler. The author observed delayed button
+events and inferred that the receiver holds the interface 1 mouse report
+until the vendor report is read or a timeout expires. The author credits
+Claude Code with capture analysis and drafting, and reports successful
+hardware testing on patched 7.3.0. |
+| 1.4 Hidden fix | The word `add` describes the table edit. The commit
+explicitly documents the functional defect and the before-and-after
+result for mouse clicks. |
 
-  The symptom is a wrong errno, or false success when the truncate
-fails.
-- **1.4** This is an explicit error-handling fix, not hidden.
+### Phase 2 — Diff analysis
 
-Record: an errno-accuracy fix. The committed diff only covers the first
-defect (see 3.2).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
+`drivers/hid/hid-quirks.c` gains one line. Total **+2/−0**, with no
+function changes. |
+| 2.2 Hunk behavior | The header names product `0x1cd3`. The table adds
+an exact USB match for ASUS `0x0b05` and that product. On the normal
+device-start path, each matching HID interface can now start its
+interrupt-IN transfer before an input or hidraw client opens it. |
+| 2.3 Mechanism | This is a firmware workaround. Polling drains the
+vendor report even when nobody consumes it in userspace. The existing
+completion handler resubmits the transfer after a successful read even
+on an unopened interface. |
+| 2.4 Quality and risk | The ID matches the tested receiver, and the
+existing flag implements the required behavior. The match covers every
+firmware revision sharing that USB ID. The concrete trade-off is
+continued interrupt-IN polling on the receiver’s active interfaces. Its
+power cost was not measured. |
 
-### Phase 2: Diff
-- **2.1** One file, `fs/ntfs/ea.c`, +1/-1, in `ntfs_write_ea()`.
-  Surgical.
-- **2.2** Before, any `written != ea_size` gave `-EIO`. After, a
-  negative `written` is passed up as-is, and a short positive write
-  still gives `-EIO`.
-- **2.3** Category (g), logic/error propagation.
-  `ntfs_inode_attr_pwrite()` (`fs/ntfs/inode.c:3919`) returns these real
-  errnos:
-  - `-ENOMEM` (search ctx)
-  - the error from `ntfs_attr_lookup()`
-  - `ntfs_enlarge_attribute()` errors: `-EACCES`, `-EOPNOTSUPP`, and
-    `ntfs_attr_truncate()` failures such as `-ENOSPC`
+### Phase 3 — Git history
 
-  All of these were reported as `-EIO`.
-- **2.4** Obviously correct. It only changes the value returned on a
-  path that already fails, and rollback in `ntfs_set_ea()` runs the same
-  either way. Converting s64 to int is safe for errno values. Regression
-  risk is essentially nil.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame traces the polling path to
+`0b750b3baa2d`, first released in v3.18. The neighboring Apple quirk and
+ASUS header definitions belong to other products. No kernel commit
+introducing the MD301 firmware behavior, or first affected kernel
+release, was established. The author tested the issue on 7.3.0. |
+| 3.2 Fixes target | No `Fixes:` trailer supplies an introducing commit
+to follow. |
+| 3.3 File history | Local history includes comparable additions for the
+Anne Pro 2 (`eea6b9207e9a`) and ADATA XPG wireless mouse and receiver
+(`fa9fdeea1b7d`). The candidate is self-contained. |
+| 3.4 Author | Author-filtered HID history found this patch at the
+candidate revision and no earlier HID commit by Lukasz Leczkowski in the
+histories checked. Local `MAINTAINERS` lists signatory Jiri Kosina as a
+HID maintainer. |
+| 3.5 Prerequisites | The USB match macro, ASUS vendor ID, static quirk
+lookup, polling flag, and USB transport implementation are present
+locally. The one new product constant is defined in the patch itself. |
 
-### Phase 3: Git history
-- **3.1** `git blame` puts lines 33-36 in fc053f05ca28 ("ntfs: add
-  reparse and ea operations"), merged for v7.1 (`describe --contains`
-  lands in the 2026-04 merge window). The bug is present in this tree.
-- **3.2** No Fixes: tag. The truncate half was already split out
-  upstream as 27110888543c ("ntfs: propagate EA truncate errors", Fixes:
-  fc053f05ca28). It is in this tree as a84122d8770b2 and shipped in
-  `releases/7.3.6`. That is why the upstream diff of this commit is a
-  single line, even though the subject mentions truncate.
-- **3.3** It is patch 03/10 of the v4 series "ntfs: persist Linux file
-  attributes in an EA":
-  - Patches 01-06 are EA fixes.
-  - Patches 07-10 are features: fileattr query, and persisting
-    immutable, append-only and nodump.
-  - None of 01, 02, 04, 05 or 06 is in this tree. This patch does not
-    depend on them.
-- **3.4** The author is a regular contributor. Review and merge were by
-  the maintainers.
-- **3.5** No prerequisites. `git apply --check` succeeds cleanly on
-  v7.3.6.
+### Phase 4 — Mailing list and report
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found v2 (2026-09-20) and v4 (2026-09-23, the applied
-  version). The thread has 15 messages.
-  - The only replies are a ping from the author and Hyunchul's reply.
-  - Namjae answered "Sorry for missing this patches. I will apply them."
-  - No objections, NAKs or concerns were raised.
-- **4.2** The maintainers (Namjae, Hyunchul) and `ntfs@lists.linux.dev`
-  were on Cc.
-- **4.3** No bug report. It was found by code inspection.
-- **4.4** Series context is as in 3.3. The patch stands alone.
-- **4.5** Nobody nominated it for stable in the thread. `stable-queue`
-  only has the sibling truncate patch, in releases/7.3.6.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
+It found one revision, v1, submitted November 13. The recovered thread
+contains the patch and Kosina’s November 19 acceptance. Neither message
+raises an objection, requests a revision, or nominates it for stable.
+[Submission](https://lore.kernel.org/all/20261113-hid-
+next-v1-1-864859cc8fb4@gmail.com/) · [Maintainer reply](https://lore.ker
+nel.org/all/000rp3s0-5s4r-84o1-918s-6r4rns491q2p@xreary.bet/) |
+| 4.2 Recipients | `b4 dig -w` identified both HID maintainers, Jiri
+Kosina and Benjamin Tissoires, plus `linux-input` and `linux-kernel`.
+Kosina replied. The thread contains no independent `Reviewed-by` or
+`Tested-by`. |
+| 4.3 Bug report | The submission itself contains the hardware report
+and test. I found one first-hand account. The number of other affected
+users is unknown. |
+| 4.4 Series | `b4 dig -a`, the saved thread, and the author/subject
+search identify one standalone patch. No companion change surfaced. |
+| 4.5 Stable discussion | Searches for the product name and ID found no
+stable-specific discussion. The direct archive page was inaccessible, so
+this finding is limited to the searchable archive results and recovered
+thread. |
 
-### Phase 5: Code semantics
-- **5.1** Function changed: `ntfs_write_ea()`.
-- **5.2** Its callers are all in `ntfs_set_ea()`. That in turn is
-  reached from:
-  - `ntfs_setxattr` (setxattr(2))
-  - `ntfs_set_acl`
-  - `ntfs_ea_set_wsl_inode`, called from `ntfs_setattr` (chmod/chown,
-    `file.c:378`) and from mknod/create (`namei.c:624`)
-- **5.3** The callee is `ntfs_inode_attr_pwrite()`, with the errno
-  sources listed in 2.3.
-- **5.4** Unprivileged users can reach it through setxattr/chmod on an
-  NTFS mount. Every caller just passes the error up.
-  - The one errno-specific branch is `err == -ENODATA` in `ntfs_set_acl`
-    (`ea.c:1110`).
-  - `-ENODATA` never appears in `attrib.c` or `inode.c`, so the new
-    pass-through cannot reach that branch. The `ntfs_attr_lookup()` miss
-    is `-ENOENT`.
-- **5.5** The sibling patch 04 ("preserve EA attribute lookup errors")
-  fixes the same kind of problem elsewhere. It is independent.
+### Phase 5 — Code semantics
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The buggy line is at `fs/ntfs/ea.c:35` and
-  has existed since v7.1.
-- **6.2** Applies cleanly. Context matches, including the already-
-  backported `err = ntfs_attr_truncate(...)`.
-- **6.3** The truncate half is already here (a84122d8770b2). This patch
-  is the remaining half.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The behavioral change comes from the new
+`hid_quirks[]` entry. |
+| 5.2 Callers | `hid_gets_squirk()` matches the static table through
+`hid_match_id()`. `hid_lookup_quirk()` uses that result in the absence
+of a dynamic override. HID device registration, HID driver probe, and
+USB HID descriptor parsing call the lookup. |
+| 5.3 Callees | `usbhid_start()` sets `HID_IN_POLLING` and calls
+`hid_start_in()`, which submits the input URB. On successful completion,
+`hid_irq_in()` skips report delivery for an unopened interface and still
+resubmits the URB. `usbhid_close()` preserves polling for a quirked
+interface, and `usbhid_stop()` tears it down. |
+| 5.4 Reachability | `usbhid_probe()` creates a HID device per bound USB
+interface using the receiver’s vendor and product IDs. HID probe reaches
+`hid_hw_start()` and the USB transport’s `usbhid_start()`. Separately,
+the first `hidraw_open()` reaches `hid_hw_open()` and `usbhid_open()`,
+explaining why opening the vendor node affected the original symptom.
+Ordinary physical mouse use reaches the affected behavior without a
+privileged operation. |
+| 5.5 Similar patterns | The local table uses this flag for both the
+ADATA XPG wireless mouse and its receiver. Its introducing commit also
+documents incorrect input-event delivery. [Local quirk
+table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:31) |
 
-### Phase 7: Subsystem
-- **7.1** `fs/ntfs` is a specific filesystem: IMPORTANT, but limited to
-  NTFS users.
-- **7.2** Very active. The new driver is getting a steady stream of
-  fixes, and 7.3.y is taking many of them.
+### Phase 6 — Applicability to this checkout
 
-### Phase 8: Impact and risk
-- **8.1** Affects NTFS (new driver) users who set xattrs or ACLs, or use
-  WSL-mode metadata.
-- **8.2** Triggered when an EA write fails, for example on a full volume
-  (`-ENOSPC` from enlarging the attribute) or under memory pressure.
-  Unprivileged users can trigger it.
-- **8.3** The failure mode is a wrong errno: setxattr, setfacl, chmod or
-  mknod report "Input/output error" instead of "No space left on device"
-  or ENOMEM. EIO usually signals media failure or corruption, so it is
-  misleading. There is no crash, corruption or security impact. Severity
-  LOW-MEDIUM.
-- **8.4** Benefit is low but real and visible to users. Risk is
-  effectively zero: one line, only changing an errno on an already-
-  failing path, and no caller branches on the replaced values. The ratio
-  favours backporting.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The default polling path is
+present, and searches of HID, USB core, and mouse drivers found no MD301
+name or product ID. [Local polling path](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1194) |
+| 6.2 Application | The upstream commit’s normal diff passed `git apply
+--check --index` on both files. The supplied 20-line-context rendering
+fails a strict check because unrelated T302CHI and ATK definitions are
+absent from the header. The same rendering passes with `-C3`. **No code
+adjustment or prerequisite backport is needed.** I also compiled the
+patched `hid-quirks.o` against the configured v7.3.6 tree. |
+| 6.3 Related fixes | Local commit `5226d19421d2` changes open-time
+behavior for interfaces with an empty input-report list. It leaves the
+start-time quirk path intact and does not address the reported vendor
+interface, which carries input reports. The local source and path-
+limited history searches found no equivalent MD301 fix. |
 
-### Phase 9: Synthesis
-- **For:**
-  - Real, user-visible error-reporting bug in code present since v7.1.
-  - One line, obviously correct, reviewed by an ntfs maintainer.
-  - Applies cleanly with no dependencies.
-  - Completes a fix whose other half already shipped in 7.3.6.
-- **Against:**
-  - No crash, corruption or security impact; the errno is just wrong.
-  - Not reported by any user.
-  - Comes from a feature series, but this patch is self-contained.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS
-  2. Real bug: PASS (wrong errno to userspace)
-  3. Important: weak PASS (misleading EIO on ENOSPC/ENOMEM, low
-     severity)
-  4. Small: PASS (1 line)
-  5. No new features: PASS
-  6. Applies: PASS (verified)
-- **Exception category:** none.
-- **Decision:** a low-priority but correct, zero-risk error-propagation
-  fix. It finishes the job of an already-backported sibling, so
-  backporting is reasonable.
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The table lives in
+HID core, but the new entry selects one USB vendor/product pair. |
+| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
+November driver fixes, teardown changes, and device additions. The
+polling mechanism itself dates to 2014. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of receiver `0b05:1cd3` with the USB HID
+transport. The hardware evidence covers the firmware pair in the
+submission. |
+| 8.2 Trigger | An ordinary button press while the vendor interface is
+unopened. The author observed delays up to about half a second. The
+proportion of clicks affected was not reported. |
+| 8.3 Severity | **MEDIUM.** Button latency interferes with an ordinary
+input operation and breaks double-clicking. The author verified recovery
+of both behaviors. |
+| 8.4 Risk versus benefit | **High benefit for affected users, low
+regression risk.** The patch restores a basic mouse function through an
+exact device match and an established polling path. Remaining
+uncertainty concerns power consumption and untested firmware sharing the
+ID. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting rests on the hardware test, the
+matching local driver behavior, the exact device match, the clean
+application, and the successful object build. The cost is extra polling
+for the matching receiver. Firmware internals, power use, other firmware
+revisions, and runtime behavior on this exact checkout were not
+independently verified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact ID and flag verified in
+the compiled table. The author tested the affected hardware. |
+| Fixes a real user-visible bug | PASS | Delayed clicks and broken
+double-clicks, with recovery reported after patching. |
+| Important issue | PASS | Ordinary mouse input is impaired. The local
+stable rules explicitly recognize hardware quirks. |
+| Small and contained | PASS | Two insertions across a private ID header
+and one table. |
+| No new feature or API | PASS | Reuses an existing USB HID quirk. |
+| Applies to the local tree | PASS | Upstream diff passed the index
+check, and the patched object compiled. |
+
+**9.3 Record:** This qualifies as a device-specific hardware workaround
+in an existing driver. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+**9.4 Record:** The hardware test establishes the user benefit, and the
+local code and build checks establish that v7.3.6 can take the fix as
+written.
 
 ### Verification
-- [Phase 1] Read upstream 2c0f29069e4ac in `linux-next/master`. Tags
-  confirmed: Reviewed-by Hyunchul Lee, SoB Namjae Jeon, no
-  Fixes/Reported-by.
-- [Phase 2] Diff is +1/-1 in `ntfs_write_ea()`. Read
-  `ntfs_inode_attr_pwrite()` (`inode.c:3919`) and
-  `ntfs_enlarge_attribute()` (`inode.c:3690`), which return negative
-  errnos (`-ENOMEM`, `-EACCES`, `-EOPNOTSUPP`, truncate/lookup errors).
-- [Phase 3] `git blame` shows the lines come from fc053f05ca28 (v7.1
-  merge window). `git merge-base --is-ancestor 2c0f29069e4ac HEAD` says
-  not in tree. a84122d8770b2 is in the tree and is upstream 27110888543c
-  (the truncate half).
-- [Phase 3] Sibling series commits b3dd259d83801, 7973cd834dbd0,
-  fe80c8c80dc1b, 6fba59ab89a7b and 1cbfb3c2d57f1 are not in this tree.
-  None is needed for this patch.
-- [Phase 4] `b4 dig -a` found v2 and v4 (applied). The saved mbox has
-  replies only from the author, Hyunchul and Namjae (applying), with no
-  concerns and no stable mention.
-- [Phase 5] Grepped the callers: `ntfs_set_ea` callers in `ea.c`,
-  `file.c:378`, `namei.c:624`. All just pass the error up. The only
-  errno comparisons are `-ENODATA`, and `-ENODATA` appears nowhere in
-  `attrib.c`/`inode.c`.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds.
-  `stable-queue/releases/7.3.6` has `ntfs-propagate-ea-truncate-
-  errors.patch` and no other patch from this series.
-- UNVERIFIED: whether any user actually hit the wrong errno. No report
-  was found, and the patch came from code inspection.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited Git history. Read the
+commit object, author, committer, full message, and parsed trailers.
+Confirmed the two sign-offs, firmware versions, symptom, and author-
+reported test. |
+| 2 | Inspected `git show --numstat --patch`, both hunks, the USB ID
+macro, and the flag definition. Confirmed +1/+1 across the two files.
+`git diff --check` passed. |
+| 3 | Blamed the header, quirk table, and transport code. A pattern-
+based blame missed the line and was repeated successfully with numeric
+ranges. Inspected `0b750b3baa2d` and verified its ancestry against
+v3.17, v3.18, and `HEAD`. Checked path-limited file, subject, and author
+histories and the local HID maintainer entry. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
+both archived messages. Direct web access failed, but `b4` recovered the
+full original thread. After initializing the `b4` search configuration,
+product and author searches succeeded. Stable-specific archive queries
+returned no matches through the available index. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace ID matching, probe, startup, open, completion, close, and stop.
+Checked the sibling mouse entry and its commit message. [HID
+lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1349) · [USB
+completion handler](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+core.c:274) |
+| 6 | Verified `HEAD`, version, relevant file status, and local history.
+Compared the transport code with the author’s test baseline. Checked
+normal and extended-context diffs. Applied the patch to temporary copies
+of the exact `HEAD` files and built the object. `readelf` and a direct
+table decode confirmed one matching entry with bus `0x3`, vendor
+`0x0b05`, product `0x1cd3`, and quirk `0x400`. The direct decode
+succeeded after the optional Python ELF library proved unavailable. |
+| 7 | Read the HID `MAINTAINERS` entry, USB HID Kconfig and Makefile,
+and the latest 20 local HID commits. Confirmed the subsystem ownership,
+configuration, and recent activity. |
+| 8 | Cross-checked the reported trigger and outcome against the local
+open and polling paths. No matching receiver appeared in the available
+USB inventory, so I could not repeat the hardware test on v7.3.6. Power
+draw and the firmware’s internal timeout remain unverified. |
+| 9 | Read the checkout’s stable rules and confirmed the candidate is an
+ancestor of `origin/master`. Applied the six criteria to the checked-out
+v7.3.6 tree. |
 
 **YES**
 
- fs/ntfs/ea.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hid/hid-ids.h    | 1 +
+ drivers/hid/hid-quirks.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 685d5bd516721..a1147725d9596 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -32,7 +32,7 @@ static int ntfs_write_ea(struct ntfs_inode *ni, __le32 type, char *value, s64 ea
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 988a0e8e5dcad..97b972accac18 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -236,6 +236,7 @@
+ #define USB_DEVICE_ID_ASUSTEK_FX503VD_KEYBOARD	0x1869
+ #define USB_DEVICE_ID_ASUSTEK_XGM_2022	0x1970
+ #define USB_DEVICE_ID_ASUSTEK_XGM_2023	0x1a9a
++#define USB_DEVICE_ID_ASUSTEK_MD301_DONGLE	0x1cd3
  
- 	written = ntfs_inode_attr_pwrite(ea_vi, ea_off, ea_size, value, false);
- 	if (written != ea_size)
--		err = -EIO;
-+		err = written < 0 ? written : -EIO;
- 	else {
- 		struct ntfs_inode *ea_ni = NTFS_I(ea_vi);
- 
+ #define USB_VENDOR_ID_ATEN		0x0557
+ #define USB_DEVICE_ID_ATEN_UC100KM	0x2004
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index 793db001a62b7..952e1aec1ab69 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -37,6 +37,7 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ALPS, USB_DEVICE_ID_IBM_GAMEPAD), HID_QUIRK_BADPAD },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_AMI, USB_DEVICE_ID_AMI_VIRT_KEYBOARD_AND_MOUSE), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_ALU_REVB_ANSI), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_MD301_DONGLE), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_2PORTKVM), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_4PORTKVMC), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_4PORTKVM), HID_QUIRK_NOGET },
 -- 
 2.53.0
 
