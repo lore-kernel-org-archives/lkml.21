@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873682;
-	b=v1g2GyOZ3iIXuLspgeOyq7BaT3j0XM0TDDwUmF9bawkrXR88EWNcS0ghLvH10HiSPGja
-	 Czse8HNZei9Fnz4iWPqaA+tducDxJJj9OEJan4lXH4RdpAFap4zeHlilTQrEw+njPeN6F
-	 EmJvx48Ab6Ys5fFbE3iLftnBGen32FzE9wyEjVmaBTN+ts3pchsPG5yYNLeFlpi+eC1Hc
-	 nasse8UGDy49UGFCJDJRxLT3/rH6AFLHCma3ycqnrJycuN0qVEYM+Xtvoi79tfoivw3Qp
-	 erdDBIGNLHkYaQeINVmisNma6ROebLjd/f1RV7x5H/IzZ8U2Ft/tvn6uyGtWXW+63Gw==
+	t=1797873704;
+	b=2MvSUg4HOXkwFeuDDhIukisEg2gyR8n6/r4ADRkyX8aOjhfRCEh+8/zldPRNnB0OqNA0
+	 xJXEE3VKd4RbyWS0vXpF6YZnD/jaY5bHM2EdKrXw3R35SJsfZg6xJEc4mHNdyLt6N1six
+	 aHpIiOIOe9A9OPuRv/RenL/1AZP7uHSqIekoqmXMsmE8nOjiTYLM8mGle3WpS2T/CznTd
+	 tYC38wVJQ5g+Q0bxE74GaVCzDFOiu0E7x0ArE7TNGBC9dvLuG8TKij6GJ2aDTAp7eIP/j
+	 Nc/JRNI64ZfnEwttbKFqaqpWqOEYsaZmlBkHzvnlhpMf93bOSJEU8SBvSwTXxzTp5rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=y0SoyA1Q6ANZP3BxCJXWBlFqL5R4eP0IsR1i2Pn+1Vg=;
-	b=KVw5LYOJsBcJ+LwzRQdYNosU9VpuqM9qiAppUtM+Ean/EUBscFRKm9T4CO1bSiASNfcv
-	 wHOfTTezLzW+IEn7Lf1ePUXqg99+pJMzAK8nttiYNha3gjgljwFJJBZHLxQ8iulAyFHxt
-	 MIPKUXhPfozjI/VHktSx0UIUjmQjpZ9b1pJDXZzbg8FVFVKZLkTWCwbL3nJ+8jprEPhhe
-	 pD0CdH23HFOQIoyuFKRimhXPlOOQsr9o3tGoTBOteoRdkckN/c8kT8pyEcht6eCkQ8m2W
-	 /5Dtq1FFJYESStoBL0wYUPfxtuLKzrLuCAYDiz05Pwo9jeDdM7fkXDDPSqFHGLaWAKw==
+	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
+	b=Q3Apb3fOgUBudsRh5PtXYZ4ZDiMIpVDmeFAqmZ55PqRWKFXwJgdrs7FREDblmu3IeG2h
+	 C1OOFLKpYQlxFB8H3nwXXWtyLluEuQQIgXCl4Sdp4Vt+lHYqhnpMTdkB3QbKBzSRPV5wy
+	 HS2KPKT7fOjvU/xM0VduaZfOPCL9I5By/QPydzu1GF/tAXOixRIM2ajTe2Z8rRrJHqw4v
+	 cGrGklwIzwXSZSFsvvP145ZJQ+vPrfMqtnxmiN5HNGr8+MawtQT105jVrVmHFe4ql5Fdf
+	 4o920Unm6Enmq9f52e6dzH3VloTH/tIk2dKTrA4KNyn60HBlzZfeGoYNru5VkmwSeqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5PmLgIi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEFF60A2BFA;
-	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9299606EB3F;
+	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5PmLgIi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED3C11F008B3;
-	Mon, 21 Dec 2026 17:21:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBB81F00ACA;
+	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873682;
-	bh=y0SoyA1Q6ANZP3BxCJXWBlFqL5R4eP0IsR1i2Pn+1Vg=;
+	s=k20260515; t=1797873704;
+	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F5PmLgIiCf82MEan/zMh6WHw7I8iR1RDVO4JPkAAS3ZsTcOHSOe9IY6BHEDtqtnX4
-	 VB0f9Irm7Ek3Xhxvfl6DMRRWMcjWS2AshMVEfuQvWZW8mVjc0r2dJSVKEs6lzCk1+6
-	 iEOa+VmkiszeLz/FF/UZAyuOb6huJk8xmlM9UO8mL1VymYPk59v2+AbtLWwgQi6evq
-	 kEgS/b7/o7MqmUScaLCY7XFB4a77BWBRzKacRwNDF2QdWoHOLpcqiVaPyy0mabzAk0
-	 fnpVlbNMYDkkoxA1YrC1UoRQfqL/hZKrWtWmufGL+BWQ+WUZOqdyVW5KddLCQpTAlt
-	 4HRQBUYtRRNFg==
+	b=XSLKqu8NDoFK1esooaVg4VAHHUuc1lHo8kpnZo2NnuVz22UUoQbVww1RLMo21IhSO
+	 DM5rUeTxkVVaSZzERG9iAw1kYD2fnUgxI712KW+7uHmXBKsub9Evqylgk7OVl80E+o
+	 E1+J7wfeUBjO+1JEvFzg2a19vhvmREH66UcYihKMePVPOavirRQ3tEf+e4/v7UWE43
+	 4/v9aP6NReXJB/Umys4/5boRHTZoy7XicOV/gcsoyTAz4GduVnitBnnQG4YeNcF5UC
+	 J2h6wwee10D84J2T+N06P1ZVoFXX+ER4ysZFGqD+fEkjFEmJsC4m+Kl7DRhM1D4Gas
+	 WlKFcu4e+fLZg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Haseeb Malik <haseebulhaq55@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Dirga Yuza <dirgayuza123@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] macsec: check the resolved SCI for duplicates
-Date: Mon, 21 Dec 2026 11:52:58 -0500
-Message-ID: <20261221171316.1184659-263-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ACPI: video: add backlight=native DMI quirk on Acer Nitro AN515-58
+Date: Mon, 21 Dec 2026 11:53:10 -0500
+Message-ID: <20261221171316.1184659-275-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,317 +70,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haseeb Malik <haseebulhaq55@gmail.com>
+From: Dirga Yuza <dirgayuza123@gmail.com>
 
-[ Upstream commit 2554c08e16aaeeaa7284bce64e16618f4b8cb0b7 ]
+[ Upstream commit efed63bc78ede446f8bdc3b7b1730882016d332d ]
 
-An all-ones IFLA_MACSEC_SCI selects the default SCI derived from the
-MACsec device's MAC address and port 1. macsec_init_secy() resolves this
-value and stores the result in secy.sci, but macsec_newlink() checks for
-duplicates using the unchanged local sci argument.
+The Acer Nitro AN515-58 requires the same quirk entry as AN515-46, since
+its firmware also advertises the NVIDIA WMI EC backlight GUID. However,
+on this hybrid graphics setup, the internal display is wired to the
+Integrated GPU (Intel Iris Xe Graphics).
 
-Consequently, an all-ones request can create a second MACsec device with
-the same transmit SCI on the same lower device, while requesting that
-SCI explicitly returns -EBUSY.
+As a result, the nvidia_wmi_ec_backlight driver fails to probe, leaving
+no backlight device registered and rendering the brightness keys and
+desktop brightness slider non-functional.
 
-Resolve an undefined SCI in macsec_newlink() before initializing the
-SecY, so initialization and duplicate detection use the same value.
-Preserve the all-ones fallback when the resulting SCI is available.
+Setting acpi_backlight=native allows intel_backlight to register its
+backlight interface and restoring brightness control. Add a DMI
+quirk entry so this model uses the native backlight by default.
 
-The duplicate acceptance was flagged by Sashiko, an LLM review bot,
-during review of an earlier MACsec initialization fix. Source and history
-inspection, followed by raw-netlink checks and selftests on the unfixed
-kernel, confirmed the issue.
-
-Link: https://lists.openwall.net/netdev/2026/09/16/11
-Signed-off-by: Haseeb Malik <haseebulhaq55@gmail.com>
-Link: https://patch.msgid.link/20261001-fix-macsec-duplicate-sci-v3-1-0f179fbe1f2d@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>
+Link: https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2554c08e16aa` to the checked-out v7.3.6 tree.** This kernel
-can accept two MACsec devices with the same transmit Secure Channel
-Identifier (SCI) on one lower device. The patch makes initialization and
-duplicate detection use the same resolved SCI, while preserving the
-default when it is available. All three hunks apply cleanly, and the
-patched driver object compiled against this checkout.
+**Backport `efed63bc78ede` to the checked-out v7.3.6 tree.** On the
+reported Acer Nitro AN515-58, the default backlight selection leaves the
+user unable to adjust panel brightness. The author reports that
+`acpi_backlight=native` restores it. This eight-line quirk selects that
+same setting automatically for the matching laptop. The patch applies
+cleanly, and the patched source compiles against the local kernel
+configuration. [Original hardware report](https://lore-
+kernel.gnuweeb.org/linux-
+acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/)
 
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `macsec`, action `check`. The intent is to
-check uniqueness using the SCI the device will actually transmit. |
-| 1.2 Tags | The commit has four trailers, in order. `Link` to the
-[original report](https://lists.openwall.net/netdev/2026/09/16/11),
-`Signed-off-by` Haseeb Malik `<haseebulhaq55@gmail.com>`, `Link` to the
-[v3 submission](https://patch.msgid.link/20261001-fix-macsec-duplicate-
-sci-v3-1-0f179fbe1f2d@gmail.com), and `Signed-off-by` Jakub Kicinski
-`<kuba@kernel.org>`. The committed message has no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | An all-ones SCI requests the default derived from the
-MACsec device’s MAC address and port 1. The initializer resolves its
-private copy. The caller still checks all ones. Consequently, creation
-can succeed where explicitly requesting the same effective SCI returns
-`-EBUSY`. The author reports raw-netlink and selftest confirmation. The
-message names no affected release and describes no crash. |
-| 1.4 Hidden fix | This is a direct correctness fix. The observable
-difference is whether the kernel accepts a duplicate link. |
-
-## Phase 2 — Diff
+### Phase 1 — Commit message forensics
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/macsec.c`, with 3 insertions
-and 5 deletions across `macsec_init_secy()` and `macsec_newlink()`. |
-| 2.2 Hunk behavior | Hunk 1 removes the private fallback from
-`macsec_init_secy()`. Hunk 2 initializes the caller’s `sci` to
-`MACSEC_UNDEF_SCI`. Hunk 3 resolves that sentinel after reading the SCI
-or port attribute and after MAC-address inheritance. The resolved value
-then reaches both consumers. |
-| 2.3 Mechanism | A value passed by copy was normalized for storage but
-compared in its original form. `sci_exists()` compares its argument
-directly with the SCIs stored on the lower device. [Local duplicate
-comparison](/home/sasha/linux-cve/drivers/net/macsec.c:4128) |
-| 2.4 Quality | The fix preserves explicit SCIs, port-derived SCIs, and
-an available default. Collisions take the existing `-EBUSY` cleanup
-path. The diff changes no locking, allocation, packet-processing code,
-or public interface. |
+| 1.1 Subject | Subsystem `ACPI: video`. Action `add`. The stated intent
+is to select native backlight control by default on the Acer Nitro
+AN515-58. |
+| 1.2 Tags | `Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com`
+· `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`. These
+are the complete commit trailers. |
+| 1.3 Body | The author reports an Intel Iris Xe–wired internal panel,
+an unsuccessful NVIDIA WMI EC backlight probe, and no registered
+backlight device. Both the brightness keys and desktop slider stop
+working. Forcing native control restores `intel_backlight` and
+brightness adjustment. The message gives no affected kernel version,
+probe error code, or firmware trace. |
+| 1.4 Hidden fix | The subject says “add,” but the body documents a
+failure and a working override on existing hardware. The addition makes
+that workaround the default. |
 
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `c09440f7dcb3`, which introduced the MACsec driver,
-contained both the raw duplicate check and the helper-local fallback. It
-first appeared in v4.6. The original source and release-tag ancestry
-confirm this independently of the submitted description. |
-| 3.2 Introducing commit | The emailed v3 patch names `c09440f7dcb3` in
-a `Fixes` trailer. That commit is an ancestor of local `HEAD`. The later
-`c2de369c5c5b8` moved initialization before registration and retained
-the mismatch. [Submitted
-patch](https://lore.kernel.org/netdev/20261001-fix-macsec-duplicate-
-sci-v3-1-0f179fbe1f2d@gmail.com/) |
-| 3.3 Related changes | The local tree contains the initialization
-change. A separate follow-up, `de3ef6921c00`, moves duplicate rejection
-before registration to avoid link notifications for a rejected device.
-It builds on this candidate. |
-| 3.4 Author | Haseeb Malik also authored the earlier initialization fix
-and the later registration-order change. `MAINTAINERS` names Sabrina
-Dubroca as MACsec maintainer and Jakub Kicinski as a networking
-maintainer. |
-| 3.5 Dependencies | All required helpers and the expected
-initialization order exist locally. The driver fix stands alone. The
-companion selftest and later notification fix are independent of its
-ability to reject duplicates. |
-
-## Phase 4 — Mailing-list research
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID and found v1, v2,
-and v3. Sabrina suggested resolving the fallback in the caller. V2
-adopted that design. Jakub requested a separate test patch, and v3 split
-the series without changing the v2 driver code. I found no NAK or stable
-nomination in those threads. [Maintainer
-review](https://lore.kernel.org/netdev/ar2KmwhtCMbOKLsG@krikkit/) · [V3
-submission](https://lore.kernel.org/netdev/20261001-fix-macsec-
-duplicate-sci-v3-1-0f179fbe1f2d@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed Sabrina Dubroca, Jakub
-Kicinski, other networking maintainers, Shuah Khan, and the netdev,
-linux-kselftest, and linux-kernel lists received the patch. Sabrina’s
-design feedback is documented in her reply. |
-| 4.3 Report | Sashiko flagged duplicate acceptance as a pre-existing,
-medium-severity issue during review of the earlier fix. The author
-subsequently confirmed it. Production incidence and the number of
-affected users are unknown. [Original
-report](https://lists.openwall.net/netdev/2026/09/16/11) |
-| 4.4 Series and tests | Patch 2, `2dcf7c1af689`, covers duplicate
-rejection, valid fallback, and SCI reuse after deletion. The author
-reported **5 pass / 2 fail before and 7 pass / 0 fail after**, plus
-**15/15** for the full MACsec selftest on arm64/virtme with KASAN and
-lockdep. These are author-reported runtime results. [Test
-submission](https://lore.kernel.org/netdev/20261001-fix-macsec-
-duplicate-sci-v3-2-0f179fbe1f2d@gmail.com/) |
-| 4.5 Stable discussion | A stable-list search from September 1 through
-November 29 found discussion of the earlier initialization change. I
-found no nomination, objection, or exclusion rationale specific to this
-duplicate-SCI fix in the results. |
+| 2.1 Inventory | One file, `drivers/acpi/video_detect.c`, with 8
+additions and 0 deletions. One hunk adds an initializer to
+`video_detect_dmi_table[]`. No function body changes. |
+| 2.2 Before and after | Previously the AN515-58 had no entry in this
+table and proceeded to autodetection by default. The new entry invokes
+`video_detect_force_native()` when both vendor and product match. During
+normal initialization, the selector then returns `acpi_backlight_native`
+ahead of the NVIDIA EC choice. An explicit command-line choice still has
+higher priority. |
+| 2.3 Mechanism | This is a firmware-selection quirk. The local detector
+queries the NVIDIA WMI brightness **source** and recognizes EC ownership
+only when the query succeeds and returns `WMI_BRIGHTNESS_SOURCE_EC`. The
+report establishes the failed probe and working override. It does not
+provide the raw source-query result from the laptop. |
+| 2.4 Quality | The callback sets the same backlight type as the working
+boot option. The entry follows the neighboring Acer quirk and changes no
+shared algorithm. The scope caveat is that `DMI_MATCH` uses substrings,
+so product-name suffix variants also match. [Selection
+order](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1037) · [DMI
+matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
 
-## Phase 5 — Code semantics
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `macsec_newlink()` chooses the transmit SCI.
-`macsec_init_secy()` stores it in the MACsec security entity. |
-| 5.2 Callers | `macsec_link_ops.newlink` points to `macsec_newlink()`,
-the sole caller of `macsec_init_secy()`. The change runs during link
-creation. [Driver link operations](/home/sasha/linux-
-cve/drivers/net/macsec.c:4445) |
-| 5.3 Callees | `dev_to_sci()` combines the device address and port.
-`sci_exists()` scans the lower device’s registered security entities. On
-successful creation, `register_macsec_dev()` adds the new entity to that
-list. [Driver implementation](/home/sasha/linux-
-cve/drivers/net/macsec.c:4101) |
-| 5.4 Reachability | Userspace `RTM_NEWLINK` reaches `rtnl_newlink()`,
-`__rtnl_newlink()`, `rtnl_newlink_create()`, and the driver callback.
-Rtnetlink requires `CAP_NET_ADMIN` in the applicable namespace context.
-[Callback dispatch](/home/sasha/linux-cve/net/core/rtnetlink.c:3977) ·
-[Capability check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) |
-| 5.5 Similar patterns | The receive-side `create_rx_sc()` also enforces
-SCI uniqueness on the lower device, comparing the SCI it subsequently
-stores. [Receive-side check](/home/sasha/linux-
-cve/drivers/net/macsec.c:1465) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local initializer resolves its copy at line 4151.
-The caller later checks its original value at line 4262.
-[Fallback](/home/sasha/linux-cve/drivers/net/macsec.c:4151) · [Duplicate
-check](/home/sasha/linux-cve/drivers/net/macsec.c:4262) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted all three hunks with a 27-line offset. I applied the
-patch to a temporary copy and compiled `macsec.o` against the checkout’s
-prepared x86-64 headers with MACsec enabled for the object build. |
-| 6.3 Equivalent fixes | File history and direct inspection found no
-equivalent fix in `HEAD`. The recent local packet-number-wrap fix,
-`504eaccdb56f2`, changes `tx_sa_update_pn()` and leaves SCI selection
-untouched. |
-
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** MACsec implements IEEE 802.1AE
-Ethernet protection. The defect is specific to configuring this driver.
-[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:318) |
-| 7.2 Activity | The last 20 path-limited commits show active
-maintenance, including fixes for SecY initialization, promiscuity
-accounting, replay protection, and packet-number wrap. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Administrators configuring MACsec links with
-`CONFIG_MACSEC` built in or loaded as a module. |
-| 8.2 Trigger | An all-ones SCI request resolves to an SCI already used
-on the same lower device. This is a deterministic configuration error
-requiring network-administration capability. Field frequency is unknown.
-|
-| 8.3 Severity | **MEDIUM.** The kernel silently accepts two transmit
-channels with the same identifier. That identity has a packet-level
-purpose: the transmit path copies it into the MACsec tag when the SCI is
-included. The evidence establishes duplicate identity; traffic loss,
-compromise, and crashes were not demonstrated. [Transmit tag
-construction](/home/sasha/linux-cve/drivers/net/macsec.c:306) |
-| 8.4 Benefit and risk | **Moderate benefit, low regression risk.** The
-patch restores an existing uniqueness rule for a confirmed failure.
-Tests cover the important compatibility case where the default SCI is
-free, as well as reuse after deletion. |
-
-## Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the local bug is present, the author
-demonstrated it, the maintainer proposed the implemented design,
-regression tests passed upstream, and the patch applies and compiles
-locally. **Limits:** the trigger is narrow and privileged. Rejection
-still occurs after registration, which the later follow-up addresses.
-Production incidence and a runtime test on this exact checkout remain
+| 3.1 Blame | `fe7aebb40d42b` introduced NVIDIA EC detection. Ancestry
+places it after v6.0 and in v6.1-rc1. `3bd6bce36975f` introduced the
+native callback, and `525ba51157ac6` added the neighboring AN515-46
+entry. All three are ancestors of local `HEAD`. This dates the selection
+mechanism. The first release affected on the AN515-58 itself is
 unverified. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** (source trace and
-upstream before/after tests). **2. Real user-visible bug — PASS**
-(duplicate creation succeeds). **3. Important issue — PASS** (two
-transmit channels can acquire the same identity, a medium-severity
-configuration failure). **4. Small and contained — PASS** (+3/−5, one
-driver). **5. No new feature or API — PASS. 6. Applies locally — PASS**
-(clean application and object build). [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | None needed. This qualifies as a functional bug fix.
+| 3.2 Fixes target | No `Fixes:` trailer to follow. |
+| 3.3 File history | The local history includes analogous Acer, HP and
+Dell native-backlight quirks. The more recent `3d7ed9b8ef47b` fixes PCI
+reference handling in the same file. The candidate changes only the
+table entry. |
+| 3.4 Author | A path-limited author search through the candidate found
+only this commit by Dirga Yuza under `drivers/acpi`. Local `MAINTAINERS`
+lists Rafael J. Wysocki as ACPI maintainer and Len Brown as reviewer.
+Wysocki signed off the commit. [ACPI maintainers](/home/sasha/linux-
+cve/MAINTAINERS:278) |
+| 3.5 Prerequisites | The DMI table, callback, native enum value,
+selection logic, and neighboring context all exist locally. No
+prerequisite patch or adaptation is needed. |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the patch ID. Its revision
+search found one v1 dated September 11, 2026. The retrieved mailbox and
+archive mirror contain the submission with zero replies. There was no
+NAK, requested revision, or reviewer stable nomination in that thread.
+[Original thread](https://lore-kernel.gnuweeb.org/linux-
+acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` and the mail headers identify Rafael J.
+Wysocki and Len Brown as direct recipients. The author copied `linux-
+acpi` and `linux-kernel`. The commit has the maintainer’s sign-off and
+no independent `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The submission itself records the symptoms and
+successful boot-option workaround. It links no separate bug tracker or
+sanitizer report. The number of affected users is unknown. |
+| 4.4 Series | The archive and `b4` identify a standalone `[PATCH]`. An
+author-and-subject search found one matching ACPI submission. |
+| 4.5 Stable discussion | A stable-list message about the AN515-46
+mentions the AN515-58 as a sibling with the same failure mode. The
+search found no separate nomination or objection specific to this
+candidate. [Stable-list message](https://lore-
+kernel.gnuweeb.org/stable/20261019135441.1420968-190-sashal@kernel.org/)
 |
-| 9.4 Decision | Backport the driver change to v7.3.6 as submitted. |
 
-## Verification
+### Phase 5 — Code semantics and reachability
 
-- **Phase 1:** Located the upstream object by path-limited subject
-  search and read its full message and trailers with `git show`.
-- **Phase 2:** Compared the supplied blob IDs and inspected the upstream
-  diff, hunk by hunk. The commit statistics confirmed one file, +3/−5.
-- **Phase 3:** Ran line-limited `git blame`, inspected the original
-  driver and initialization-order diffs, and checked ancestry against
-  v4.5, v4.6, and local `HEAD`. Searched path-limited file, function,
-  and author history and checked maintainer assignments.
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and saved-
-  thread modes. Read the v1–v3 correspondence, original report, and
-  companion test. Some browser and archive requests failed. Direct
-  archive downloads recovered the review and report, and a successful
-  stable-list query returned 160 messages for the bounded MACsec search.
-- **Phase 5:** Used `git grep`, `rg`, and direct source reads to verify
-  link dispatch, privilege checks, helper callers, SCI construction,
-  duplicate lookup, registration, transmit-tag use, and the receive-side
-  comparison.
-- **Phase 6:** Checked the release tag, Makefile, unchanged driver
-  source, related commit ancestry, and equivalent-fix history. Dry-ran
-  the actual patch, compiled the patched temporary source, and verified
-  the resulting x86-64 object.
-- **Phase 7:** Checked the driver Kconfig and Makefile entries,
-  `MAINTAINERS`, and the last 20 commits touching the MACsec subsystem
-  paths.
-- **Phase 8:** Cross-checked the trigger and severity against local
-  control flow, transmit-tag construction, and the published test
-  results. **Unverified:** production frequency, downstream traffic
-  loss, and any security compromise.
-- **Phase 9:** Compared those findings with the checked-out stable
-  rules. Local validation covered patch application and compilation. The
-  runtime test results came from the upstream submission.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The existing functions that give the new
+table entry its effect are `video_detect_force_native()` and
+`__acpi_video_get_backlight_type()`. |
+| 5.2 Callers | On the first backlight-type query, the selector calls
+`dmi_check_system(video_detect_dmi_table)`. The DMI walker invokes the
+callback on a match. Both Intel backlight registration and NVIDIA WMI
+probe consult this selector. [Detector
+initialization](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1013)
+|
+| 5.3 Callees | The quirk callback assigns `acpi_backlight_native` and
+returns zero. The Intel driver checks
+`acpi_video_backlight_use_native()` before calling
+`backlight_device_register()`. The NVIDIA probe checks the selected type
+and can return on a brightness-level query error before registering its
+device. [Intel registration](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_backlight.c:946) · [NVIDIA
+probe](/home/sasha/linux-cve/drivers/platform/x86/nvidia-wmi-ec-
+backlight.c:90) |
+| 5.4 Reachability | Intel connector registration calls
+`intel_panel_register()`, which calls
+`intel_backlight_device_register()`. Provider selection happens during
+device registration. An ordinary desktop user encounters the consequence
+afterward when trying to adjust brightness. [Connector
+registration](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_connector.c:154) · [Panel
+registration](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_panel.c:607) |
+| 5.5 Similar patterns | The local table already groups native overrides
+for machines with unsuitable NVIDIA EC backlight selection, including
+the Dell G15 5515, HP OMEN 16-n0xxx, and Acer Nitro AN515-46. [Existing
+quirk group](/home/sasha/linux-cve/drivers/acpi/video_detect.c:887) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138e`. Its ACPI video detector contains the relevant selection
+path and has no AN515-58 entry. |
+| 6.2 Application | The local file and the candidate’s parent have the
+identical Git blob `e3b69f876d247`. `git apply --check --index` passed.
+A temporary copy of the patched file compiled to an x86-64
+`video_detect.o` against the local configuration, and the object
+contains the new model string. |
+| 6.3 Equivalent fix | The model-specific ACPI video history search
+found none. There is an AN515-58 entry in `acer-wmi.c`, but its data
+sets `predator_v4` and `pwm`. It does not select the ACPI backlight
+provider. [Existing Acer platform quirk](/home/sasha/linux-
+cve/drivers/platform/x86/acer-wmi.c:458) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** ACPI video selects the system’s
+backlight provider. This change affects that decision only for matching
+DMI strings. |
+| 7.2 Activity | The latest 20 local `drivers/acpi` commits include
+active fixes to video, platform profiles, PCI, and ACPICA. The video
+detector’s own history shows repeated use of this model-specific quirk
+mechanism. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of matching Acer Nitro AN515-58 systems with
+the reported Intel-driven panel and ACPI video/backlight support. |
+| 8.2 Trigger | Normal device initialization with default provider
+selection is sufficient on the reported configuration. No privileged
+user action or timing race is required. Frequency across firmware and
+hardware variants is unverified. |
+| 8.3 Severity | **MEDIUM.** The reported failure removes both ordinary
+ways to adjust internal panel brightness. The author demonstrated the
+functional impact and recovery with the native override. |
+| 8.4 Benefit and risk | **High benefit for affected users, low
+regression risk.** The quirk restores a routine laptop function without
+a boot parameter. The main residual uncertainty is coverage of variants
+sharing the product-name substring. An explicit boot override remains
+available. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a concrete hardware failure, a reported
+working override, matching local code, an established callback, a clean
+application, and a successful object build. **Residual risk:** hardware
+coverage beyond the reported configuration is unknown. I did not boot
+the patched kernel on an AN515-58. |
+| 9.2 Stable checklist | **1. Correct and tested — PASS.** The quirk
+selects the author-tested setting, and the patched object builds. **2.
+Real user bug — PASS.** Keys and slider lose brightness control. **3.
+Important issue — PASS.** Complete loss of panel brightness adjustment
+qualifies as a hardware quirk under the local rules. **4. Small and
+contained — PASS.** Eight added lines in one table. **5. No new feature
+or API — PASS.** The existing provider and callback are reused. **6.
+Applies locally — PASS.** Identical preimage and successful apply check.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 Exception | Model-specific hardware workaround for an existing
+driver. The local stable rules explicitly include hardware quirks. |
+| 9.4 Decision | Include the commit unchanged in the checked-out v7.3.6
+tree. |
+
+### Verification
+
+- **Phase 1:** Established the checkout from `git describe`, `HEAD`, and
+  the Makefile. Located the candidate by its exact subject in
+  `drivers/acpi/video_detect.c` and read its full commit message and
+  trailers.
+- **Phase 2:** Inspected the complete diff, `--numstat`, the parent’s
+  table and callback, the selector precedence, and the DMI matcher.
+  Confirmed one initializer, two substring matches, and no function
+  changes.
+- **Phase 3:** Ran line-limited blame, inspected the originating and
+  neighboring commits, checked ancestry with `git merge-base --is-
+  ancestor`, and searched path-limited file, function, and author
+  history. Checked the ACPI maintainer listing.
+- **Phase 4:** The initial `b4 dig` request returned HTTP 503. The retry
+  and `-a`, `-w`, and mailbox retrieval succeeded. Direct lore web
+  requests were blocked; the archive mirror independently confirmed the
+  message, recipient list, zero replies, and stable-list cross-
+  reference.
+- **Phase 5:** Semcode was unavailable. Used source searches and
+  function bodies to trace DMI dispatch, Intel connector-to-backlight
+  registration, NVIDIA probe exits, and the existing userspace
+  brightness attribute.
+- **Phase 6:** Compared Git blob IDs, checked the patch against the
+  index, searched for an equivalent model fix, compiled the candidate
+  source with local Kbuild, and inspected the resulting object.
+- **Phase 7:** Read `MAINTAINERS` and the latest 20 path-limited
+  subsystem and file commits to verify ownership, activity, and
+  comparable quirks.
+- **Phase 8:** Cross-checked the author’s hardware report against
+  Kconfig, the registration paths, and DMI matching semantics. The
+  laptop’s raw WMI response, exact probe error, and behavior across all
+  matching variants remain unverified.
+- **Phase 9:** Read the checkout’s stable rules and confirmed the
+  candidate is in mainline history. Hardware validation rests on the
+  author’s reported native-override result. Local validation covered
+  application and compilation.
 
 **YES**
 
- drivers/net/macsec.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ drivers/acpi/video_detect.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-index 34eaea102d353..4751f37869b65 100644
---- a/drivers/net/macsec.c
-+++ b/drivers/net/macsec.c
-@@ -4153,9 +4153,6 @@ static void macsec_init_secy(struct net_device *dev, sci_t sci, u8 icv_len)
- 	struct macsec_dev *macsec = macsec_priv(dev);
- 	struct macsec_secy *secy = &macsec->secy;
+diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
+index e3b69f876d247..3037fd18d4206 100644
+--- a/drivers/acpi/video_detect.c
++++ b/drivers/acpi/video_detect.c
+@@ -929,6 +929,14 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
+ 		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
+ 		},
+ 	},
++	{
++	 .callback = video_detect_force_native,
++	 /* Acer Nitro AN515-58 */
++	 .matches = {
++		DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-58"),
++		},
++	},
  
--	if (sci == MACSEC_UNDEF_SCI)
--		sci = dev_to_sci(dev, MACSEC_PORT_ES);
--
- 	secy->netdev = dev;
- 	secy->operational = true;
- 	secy->key_len = DEFAULT_SAK_LEN;
-@@ -4188,7 +4185,7 @@ static int macsec_newlink(struct net_device *dev,
- 	u8 icv_len = MACSEC_DEFAULT_ICV_LEN;
- 	struct net_device *real_dev;
- 	int err, mtu;
--	sci_t sci;
-+	sci_t sci = MACSEC_UNDEF_SCI;
- 
- 	if (!tb[IFLA_LINK])
- 		return -EINVAL;
-@@ -4241,7 +4238,8 @@ static int macsec_newlink(struct net_device *dev,
- 		sci = nla_get_sci(data[IFLA_MACSEC_SCI]);
- 	else if (data && data[IFLA_MACSEC_PORT])
- 		sci = dev_to_sci(dev, nla_get_be16(data[IFLA_MACSEC_PORT]));
--	else
-+
-+	if (sci == MACSEC_UNDEF_SCI)
- 		sci = dev_to_sci(dev, MACSEC_PORT_ES);
- 
- 	/* Registration can notify listeners before returning. */
+ 	/*
+ 	 * x86 android tablets which directly control the backlight through
 -- 
 2.53.0
 
