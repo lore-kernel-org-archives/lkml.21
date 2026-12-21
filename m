@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873713;
-	b=EjafmlcdtAZVklweDR3ao75upLBl4WJvGIqqOeQdyD6zGJ1OyEtb3fI2IKQuzm+8IEh4
-	 idlsNCW16ocfhQA2gqOTYqbuyr3OglAgjxNuix+JqvHd9batwrBpC1uGnE42tQiYh8Nyx
-	 lTqPFYBFMVo/lCm4USUmBnYjR559RA+poABeIj8Uyb3JMU4FTQVp/hO+WlhAo7AoZtYiQ
-	 IvUEaWznSCpLF7C6COIafUMNuPayU8TXre/Jq3vHfRcxm5MxI4wKHlSqPlw4kFH6OPOqx
-	 HFhjDtTRAlAsiT7ltmvBT40NXTiqPPwb1J88AUrxy8NgJkhXsXcRD5uCI44qSgBJlzA==
+	t=1797873726;
+	b=t/JLu8lO+MId4H+BoP6Hx9x6tn/t84Ug947/JDn/VBuY+r9luRGLq5BeOpdt+dPAs8T6
+	 CQVaLGC02NFWPSv7yWUinnhqBi00p8aSCJ4guoiTnopjmCRVw3K8Bi0rY60aro1Nfqetf
+	 lDmEHT/OkQPsDYM2l+ZpRRNHz4pWrprSIV3uusqy+fwPzlGpd7gBfoEPObhlxOqgWVXl1
+	 b9nf+XuaaHyBi2+j5QZB+PGh3k1lgvshypmXcF2RFdhZAfDbAMnP6sxWFqqUslFVHAv2H
+	 b8P6szCOh9TQo/5q5PLMJJmpe7EAimjvmreaV5P6EhHbWaMTRlkCGPmrBQ5eMy5tQgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873726;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IcNJCV2UMkd8+pVGTrqsS6v7m5TCBSsOBracK+3kH2E=;
-	b=eChb8oMIw2JI3tz2sYNpawPjEjdkml/RiORFM3Ztm/VVxPK9z7p3/2n8++u9OkhGEa3J
-	 tddhCx9UZX61/XP+bVZ4ZwqfxHhL7XcmP74BYi6NI3Hh8IkY9lVgnUQh1YxU9biD3HL+O
-	 6s+HLIrcIUfQH2CwD9U3PKlm+tOhl6luOcGo72YpmmkY47llGlIZwlJVZr/3AMqLUcSST
-	 QuFDA0/W+8r4xo6xWQz+VYT8O2b/VpXU9mBZrnDFy1fjyVT1zJt1SEB0qkN0idbqCQl3d
-	 Uw3kwg++3OqSOv4k6FdQGliEcxgGx45yBaM0eKAArkSwKelBtWN40oTEYYh3ia9fhTw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=qOWNp0S64Vl3GWiCKV6NzOVIijwPaNP0xnVltYOlH3A=;
+	b=2IJNMtLteyeBPtwd6ld5uEaE4ksknGCLNwQH9JspzWnf3lDSyNIUKKGfjTL1sjrF0+Ly
+	 ja9hGFR8VQDizVe+F51a7VUVd39EoAM/+m1nL4CB5zsn0RoqVsoo8KZh0qNhhideOBX1+
+	 yFW+ctk1H9OvhVPiPUFSxAcPu3ZI8U318FSG+f+zRfIhkbFOdPdkv5+NG+r68Q98BvS6y
+	 dX5KjiOvc4nUnGoJ9BnZE/5ei2adTzsyBA15ZEauyjmlP36fIHKecs/oOfElMwYzrMw4U
+	 3rrlMIs7ZSqy13I1IEgp9MRxaTrS776GnGwApm8++yd19ua17uQklpoU1/ttyfnG12A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaVl42QL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXDY01c9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AA560AB5C5;
-	Mon, 21 Dec 2026 17:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC23606F651;
+	Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaVl42QL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC68C1F000DB;
-	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXDY01c9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F56C1F000DC;
+	Mon, 21 Dec 2026 17:22:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873712;
-	bh=IcNJCV2UMkd8+pVGTrqsS6v7m5TCBSsOBracK+3kH2E=;
+	s=k20260515; t=1797873726;
+	bh=qOWNp0S64Vl3GWiCKV6NzOVIijwPaNP0xnVltYOlH3A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jaVl42QLrJh5l2HCpoIDOV+1I8mt7GPv6ZfePbF7Lqf9XksjSx8RwK3ul13pyzA4e
-	 bMPpB10EHDEpYpMEIkZZq+jikET+So0XrTjl/vVcuzQaDMSH3MXrUacCZsD15uH0X2
-	 YSJ/ZySqXZlxECgXFJANEbI1PDZ+FJjtWnATvLFInFDpsDvgp/1uity6GaBxqn0DmD
-	 3X5g1IPGRbTkbaqFikE1Iew6L2I2tbbK5mVc7oeZ8GmMBVcnzm2jSquXr8wvyEpWkS
-	 ySfWF4ZtpzvKIBA0joW3scIRVcLcierASoPrXkSgqqGZyGIUuILTwH43ZBrAUsnIW7
-	 k/r98RC6+Fw4g==
+	b=FXDY01c9S70Jxc3muihhwn11/xzgqXCrudvr4jHqzZ0wVD+lC8Xlca51noOYQV+Ky
+	 mdzjZsGR4QgdLqWQtaJkTEjnzkLPxSM025fO0dtktvFSQRsdqGrRytLmLCIiX95qO7
+	 UkmMpT0WxT+O+GAN3Oy+vn0E9n/VhdWyig/i8HHsr4Hx9t+YUXm9FLRWgYspoKuB0n
+	 G+HUgDmJLxVLk2XEUuHS9izECsVavpyoNkcoEsIkqYqTMtKcbqkSbUlVW+WcSpdFmS
+	 8tAlSlypNH/dVa+TSjGYN5eVfQJapEV3Y26mpuH/N0RURMJSvKAnhv04u5zhxS4Fiu
+	 8/xzWIoza7/nQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	David Howells <dhowells@redhat.com>,
+Cc: Vidhu Sarwal <vidhu.linux@gmail.com>,
+	syzbot+57f9327d593d301ce2a2@syzkaller.appspotmail.com,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] assoc_array: correct the documentation of get_key_chunk()'s level argument
-Date: Mon, 21 Dec 2026 11:53:15 -0500
-Message-ID: <20261221171316.1184659-280-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: prevent positive E_NTFS_NONRESIDENT from reaching writeback error handling
+Date: Mon, 21 Dec 2026 11:53:23 -0500
+Message-ID: <20261221171316.1184659-288-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,224 +67,249 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Vidhu Sarwal <vidhu.linux@gmail.com>
 
-[ Upstream commit d36e0b560483991bc63b7b766f82396e1bf7ec33 ]
+[ Upstream commit 2727ac2ba87af3d5469a17648207fcfd72f6be7f ]
 
-assoc_array.rst says the level passed to get_key_chunk() will be a
-multiple of ASSOC_ARRAY_KEY_CHUNK_SIZE, and asks for the chunk starting
-at that bit.  assoc_array_walk() after a shortcut, and both insertion
-paths, pass the level of a node, which is any multiple of
-ASSOC_ARRAY_LEVEL_STEP.  Each then shifts the chunk it gets back right
-by level & ASSOC_ARRAY_KEY_CHUNK_MASK, so what it wants is the chunk
-that contains that bit.
+attr_data_write_resident() returns the internal positive status code
+E_NTFS_NONRESIDENT when the DATA attribute becomes non-resident.
+ntfs_writepages() propagates this value into generic writeback error
+handling, which expects a standard negative errno and triggers
+WARN_ON_ONCE(err > 0).
 
-The keyring code copes, because keyring_get_key_chunk() divides the
-level by ASSOC_ARRAY_KEY_CHUNK_SIZE before using it.  An implementation
-written to the documentation does not: one that returns a one-word key
-for level 0 and nothing for any other level files leaves under the
-wrong slot the first time a node is split, and a later insertion hits
-the BUG_ON() after found_slot_for_multiple_occupancy in
-assoc_array_insert_into_terminal_node().
+Translate positive E_NTFS_* status codes to -EIO before recording
+the writeback error. This prevents positive internal status codes from
+reaching generic writeback code while preserving the existing behaviour
+of treating this path as a writeback error.
 
-Say what the code expects.  get_object_key_chunk() is documented as
-"the previous function", so this covers it too.
-
-Assisted-by: LLM
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
-Tested-by: David Howells <dhowells@redhat.com>
-Reviewed-by: David Howells <dhowells@redhat.com>
+Reported-by: syzbot+57f9327d593d301ce2a2@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=57f9327d593d301ce2a2
+Signed-off-by: Vidhu Sarwal <vidhu.linux@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Lore search came back empty, so I'm finishing the analysis from the tree
-evidence alone.
+The answer is YES for this tree (v7.3.6). It is a two-line fix for a
+WARNING that syzbot can reproduce with a plain `write()` on ntfs3, the
+bug is in this tree, and the patch applies cleanly.
 
-# Backport analysis: "assoc_array: correct the documentation of
-get_key_chunk()'s level argument" (local tree v7.3.6)
+**Upstream commit:** 2727ac2ba87af ("fs/ntfs3: prevent positive
+E_NTFS_NONRESIDENT from reaching writeback error handling"), first in
+v7.4-rc1.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** The subsystem is `assoc_array` (Documentation/core-
-  api) and the verb is "correct". It fixes a wrong description of what
-  `get_key_chunk()` receives in its `level` argument.
-- **1.2 Tags:**
-  - Signed-off-by: Linus Torvalds.
-  - Tested-by and Reviewed-by: David Howells, who wrote assoc_array and
-    the keyring code.
-  - Assisted-by: LLM.
-  - There is no Fixes:, Reported-by:, Link: or Cc: stable tag.
-- **1.3 Body:** The doc says `level` is a multiple of
-  `ASSOC_ARRAY_KEY_CHUNK_SIZE` and asks for the chunk that starts at
-  that bit. In practice the callers pass node levels, which are
-  multiples of `ASSOC_ARRAY_LEVEL_STEP`, and they want the chunk that
-  contains that bit. An ops implementation written to the documented
-  contract files leaves under the wrong slot the first time a node
-  splits. A later insert then hits the `BUG_ON()` after
-  `found_slot_for_multiple_occupancy` in
-  `assoc_array_insert_into_terminal_node()`. The only in-tree
-  implementer, the keyring code, avoids this because it divides `level`
-  by `ASSOC_ARRAY_KEY_CHUNK_SIZE`.
-- **1.4 Hidden fix?** No. It is openly a documentation fix with no
-  runtime change.
+- **1.1** Record: subsystem `fs/ntfs3`. The verb is "prevent", so it is
+  a bug fix: stop an internal positive status code from reaching the
+  generic writeback error handling.
+- **1.2** Record: Reported-by syzbot+57f9327d593d301ce2a2, Closes: link
+  to the syzkaller report. Author Vidhu Sarwal, committed by Konstantin
+  Komarov (ntfs3 maintainer). No Fixes:, Cc: stable, Tested-by or
+  Reviewed-by.
+- **1.3** Record: `attr_data_write_resident()` returns
+  `E_NTFS_NONRESIDENT` (556, positive) when the DATA attribute has
+  become non-resident. `ntfs_writepages()` passes it to
+  `mapping_set_error()` and `writeback_iter()`, which only expect 0 or a
+  negative errno. The visible symptom is a kernel WARNING. No kernel
+  versions are named.
+- **1.4** Record: not disguised; it says plainly that it fixes a WARN on
+  a bad error value.
 
 ## Phase 2: Diff
 
-- **2.1:** One file, `Documentation/core-api/assoc_array.rst`, changes
-  by +6/−4 inside the description of operation 1 (`get_key_chunk`).
-- **2.2:** The text changes from "chunk starting at bit `level`, level
-  is a multiple of CHUNK_SIZE" to "chunk containing bit `level`,
-  starting at `round_down(level, CHUNK_SIZE)`; level is often a multiple
-  of LEVEL_STEP, so the implementation must round".
-- **2.3:** Category: documentation correctness. It describes an API
-  contract that, if followed as written, gives a kernel BUG.
-- **2.4:** The new text matches the code (verified in Phase 5). No code
-  changes, so the regression risk is zero.
+- **2.1** Record: one file, `fs/ntfs3/inode.c`, +9/-0 (two lines of
+  code, the rest is a comment), all inside `ntfs_writepages()`. Single-
+  file surgical change.
+- **2.2** Record: the only change is in the resident-writeback error
+  branch.
+  - Before: `err2 = 556` went to `mapping_set_error()` and into `err`.
+    From there it reached `writeback_iter()` and was returned to the
+    caller.
+  - After: any positive value becomes `-EIO` first.
+- **2.3** Record: logic bug (wrong sign of error code). The failure
+  chain:
+  - `mapping_set_error(556)` calls `errseq_set()`. There, `WARN(err == 0
+    || (unsigned)-err > MAX_ERRNO)` fires on every occurrence (it is a
+    plain WARN, not WARN_ONCE).
+  - The next `writeback_iter()` call fires `WARN_ON_ONCE(*error > 0)`.
+  - The positive value is returned through `do_writepages()`.
+    `filemap_write_and_wait_range()` returns a non-zero `err` unchanged,
+    and `ntfs_file_fsync()` passes that back. So the positive value can
+    reach userspace from fsync / O_SYNC writes. That last step is my own
+    reading of the code; I did not observe it.
+- **2.4** Record: obviously correct. All 556 did was trigger WARNs and
+  record nothing in errseq, so treating it as `-EIO` is the safe choice.
+  Regression risk is minimal: only this error path changes, and it
+  already counted as a failure. One limitation: this does not fix the
+  underlying race (the folio loses its dirty bit without being written).
+  That data loss happens with or without the patch.
 
 ## Phase 3: Git history
 
-- **3.1:** The wrong text is long-standing and present in this tree
-  verbatim. Lines 126–129 of the local rst match the patch's pre-image
-  exactly. The last changes to the file are formatting-only
-  (`22605d257bcfc`, `54ff675c2b957`, `806654a9667c6`).
-- **3.2:** There is no Fixes: tag. The doc goes back to the original
-  assoc_array introduction.
-- **3.3:** A standalone single patch. The only related grep hit is
-  `8d4a2ec1e0b41` ("don't call compare_object() on a node"), which is
-  unrelated.
-- **3.4:** The author is Linus, and the patch is reviewed and tested by
-  the subsystem author, David Howells.
-- **3.5:** No dependencies. The context lines are identical in this
-  tree, so it applies cleanly.
+- **3.1** Record: blame puts the current loop in 65bd5da999eff
+  ("fs/ntfs3: fold resident writeback into writepages loop"), first in
+  v7.2-rc1. The `ntfs_resident_writepage()` it replaced also called
+  `mapping_set_error(mapping, ret)` with the same positive value, so the
+  bug is older than that commit.
+- **3.2** Record: no Fixes: tag. The effective origin, 65bd5da999eff, is
+  an ancestor of HEAD.
+- **3.3** Record: the fix stands alone and is not part of a series. The
+  v7.3..HEAD ntfs3 history in this tree has no related fix.
+- **3.4** Record: the author is a mentee-program contributor; the
+  subsystem maintainer applied the patch.
+- **3.5** Record: no prerequisites. Applied with `git apply --check` to
+  v7.3.6, it applies cleanly.
 
 ## Phase 4: Mailing list
 
-- `lei q` on lore for the subject and for `get_key_chunk` returned no
-  results. The thread may not be indexed yet. UNVERIFIED: the review
-  discussion and any stable nomination.
+- **4.1** Record: `b4 dig` found one revision, "[RFC PATCH]" at
+  20260713084140.249515-1-vidhu.linux@gmail.com.
+  - Jori Koolstra asked whether `-EFSCORRUPTED` would fit better.
+  - The author replied that the cause is a race between `is_resident()`
+    and `attr_make_nonresident()`, not corruption, so `-EIO` is right.
+  - Konstantin Komarov replied "Your patch was applied". There were no
+    NAKs.
+- **4.2** Record: the ntfs3 maintainer, the ntfs3 list, linux-fsdevel
+  and LKML were all on Cc.
+- **4.3** Record: the syzbot report is "WARNING in errseq_set (2)",
+  prio:high, with C and syz reproducers.
+  - 68 crashes, all on upstream; the last was 2026/09/25.
+  - The trace is `errseq_set` (err = 556), `ntfs_writepages`,
+    `do_writepages`, `write_inode_now`, `ntfs_file_fsync`,
+    `generic_write_sync`, `vfs_write`, `ksys_write`.
+  - A predecessor bug, "WARNING in errseq_set", had 33 crashes and was
+    auto-obsoleted in 2024.
+- **4.4** Record: single patch, no series.
+- **4.5** Record: a lore search for `E_NTFS_NONRESIDENT` since 2026-07
+  found only the RFC thread, with nothing on the stable list.
 
-## Phase 5: Code semantics, checked in this tree
+## Phase 5: Code semantics
 
-- **Callers:**
-  - `lib/assoc_array.c:199`: `get_key_chunk(index_key, level)` inside
-    the `jumped:` walk, where `level` is a node level.
-  - `lib/assoc_array.c:557-559`: `get_object_key_chunk(leaf, level)`
-    followed by `base_seg >>= level & ASSOC_ARRAY_KEY_CHUNK_MASK`.
-  - `lib/assoc_array.c:766-767`: the same pattern on the insertion path.
-- This confirms the commit's claim: callers pass non-chunk-aligned
-  levels and shift by the low bits. The shortcut path at :253 only calls
-  when the level is chunk-aligned, and :754 passes `i * CHUNK_SIZE`.
-- **Implementers:** `git grep assoc_array_ops` finds only
-  `security/keys/keyring.c`. Its `keyring_get_key_chunk()` does `level
-  /= ASSOC_ARRAY_KEY_CHUNK_SIZE` at line 288, so the in-tree user is
-  correct.
+- **5.1** Record: only `ntfs_writepages()` changes.
+- **5.2** Record: its caller is the `->writepages` hook: background
+  writeback, `write_inode_now`, fsync and O_SYNC writes.
+- **5.3** Record: the relevant callees are `attr_data_write_resident()`,
+  `mapping_set_error()` and `writeback_iter()`.
+- **5.4** Record: the race is reachable from userspace.
+  - `is_resident()` reads `NI_FLAG_RESIDENT` without `ni_lock`.
+  - `attr_make_nonresident()` clears that flag under the lock when a
+    file grows past the MFT record.
+  - So writeback that starts on a resident file and loses the race hits
+    the error path. syzbot reaches it through `write(2)`.
+- **5.5** Record: `E_NTFS_NONRESIDENT` is returned in exactly one place
+  (`attrib.c:1438`), and this is its only caller.
 
-## Phase 6: Local tree
+## Phase 6: This tree
 
-- `git describe` = v7.3.6.
-- The wrong documentation is present and the patch applies cleanly.
-- No earlier fix for this is in the tree.
+- **6.1** Record: the tree is v7.3.6 and contains the exact buggy code.
+  The syzbot trace line `inode.c:1231` matches this tree's layout. The
+  fix is not in the tree.
+- **6.2** Record: applies cleanly.
+- **6.3** Record: no other fix for this bug is present.
 
 ## Phase 7: Subsystem
 
-Core-api documentation for a library used by keyrings. Low churn.
+- **7.1** Record: fs/ntfs3, a filesystem driver: IMPORTANT, widely used
+  for Windows interoperability.
+- **7.2** Record: very active; many fixes since v7.3.
 
 ## Phase 8: Impact and risk
 
-- **Affected:** Developers writing new or out-of-tree `assoc_array_ops`
-  implementations against this tree. No runtime user is affected,
-  because the only in-tree implementer is correct.
-- **Failure mode if the wrong doc is followed:** a kernel `BUG_ON()` on
-  node split or insertion. The doc is not just vague; following it
-  produces a crash.
-- **Risk:** None. Documentation only.
-- **Benefit:** Small but real.
+- **8.1** Record: affects ntfs3 users.
+- **8.2** Record: triggered by writeback racing a resident-to-non-
+  resident conversion, for example O_SYNC writes or fsync while the file
+  grows. An unprivileged user with write access to a mounted ntfs3 file
+  can trigger it. There is a C reproducer.
+- **8.3** Record: a WARNING splat, which is a panic on `panic_on_warn`
+  systems; the writeback error is not recorded properly; and a positive
+  return can leak to callers. Severity: MEDIUM-HIGH.
+- **8.4** Record: benefit is medium (a reproducible WARN reachable by
+  syscall). Risk is very low (two lines on an error path). The trade-off
+  clearly favours backporting.
 
 ## Phase 9: Synthesis
 
-**For:**
-- It corrects documentation that is demonstrably wrong (verified against
-  the callers in this tree).
-- Following the wrong contract produces a kernel BUG.
-- Zero regression risk, applies cleanly, and was reviewed and tested by
-  the subsystem author.
-- Documentation fixes are an explicit stable exception category.
-
-**Against:**
-- No runtime behaviour changes, and the in-tree implementer is already
-  correct, so no stable user hits a bug today.
-
-**Stable rules:**
-1. Obviously correct: PASS (matches the code at
-   assoc_array.c:199/557/766).
-2. Real bug: PASS for the documentation (factually wrong API contract).
-3. Important: FAIL on runtime severity, but it falls under the doc-fix
-   exception.
-4. Small: PASS (+6/−4).
-5. No new features: PASS.
-6. Applies: PASS (pre-image is byte-identical).
-
-**Exception category:** documentation fix.
-
-**Decision:** This is a zero-risk correction of an API contract that, as
-written, leads implementers into a `BUG_ON()`. It fits the
-documentation-fix exception. Its value is low, since there is no runtime
-impact on existing users, but there is no cost either.
+- **9.1** For backporting: syzbot report with a C reproducer and 68
+  crashes, the maintainer applied it, the buggy code is in this tree,
+  the fix is two lines, it applies cleanly and has no follow-up fixes.
+  Against: it suppresses the symptom, not the underlying race, but the
+  patch does not make that race worse.
+- **9.2** Stable rules checklist:
+  1. Obviously correct and tested: PASS (trivial errno translation; the
+     syzbot instances running it show the bug as patched).
+  2. Fixes a real bug: PASS (syzbot, 68 crashes).
+  3. Important issue: PASS (a WARN reachable by syscall, a panic under
+     `panic_on_warn`, and a bad error value reaching callers).
+  4. Small and contained: PASS (+9 lines, one function).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS (`git apply --check` succeeds on
+     v7.3.6).
+- **9.3** Record: no exception category applies; it qualifies on its own
+  as a fix.
+- **9.4** Decision: YES.
 
 ## Verification
-- [Phase 1] Parsed tags: Tested-by and Reviewed-by from David Howells;
-  no Fixes:, Reported-by: or Link:.
-- [Phase 2] Diff: one rst file, +6/−4, text only.
-- [Phase 3] `git log -- Documentation/core-api/assoc_array.rst`: only
-  formatting commits; the wrong paragraph is present verbatim in v7.3.6
-  (`sed -n 120,140p`).
-- [Phase 5] `lib/assoc_array.c:199,253,557-559,754,766-767`: callers
-  pass node levels and shift by `level & ASSOC_ARRAY_KEY_CHUNK_MASK`, as
-  the commit says.
-- [Phase 5] `include/linux/assoc_array_priv.h:19`:
-  `ASSOC_ARRAY_LEVEL_STEP = ilog2(FAN_OUT)`.
-- [Phase 5] `git grep assoc_array_ops`: the only implementer is
-  `security/keys/keyring.c`, and `keyring_get_key_chunk()` divides
-  `level` by `CHUNK_SIZE` (line 288).
-- [Phase 6] `git describe HEAD` = v7.3.6; the patch pre-image matches,
-  so it applies cleanly.
-- [Phase 4] `lei q` on lore returned nothing. UNVERIFIED: review thread
-  and stable discussion.
-- UNVERIFIED: that following the old documentation actually triggers the
-  `BUG_ON()`. That claim comes from the commit message (tested by
-  Howells) and I did not reproduce it.
+
+- [Phase 1] Read the upstream commit 2727ac2ba87af with `git show`: tags
+  as listed in 1.2; contained in v7.4-rc1.
+- [Phase 2] Read `attr_data_write_resident()` (`attrib.c:1424`; returns
+  `E_NTFS_NONRESIDENT` = 556), `errseq_set()` (`lib/errseq.c`, WARN on a
+  positive err), `writeback_iter()` (`mm/page-writeback.c:2498`,
+  WARN_ON_ONCE on `*error > 0`) and `filemap_write_and_wait_range()` (a
+  positive err propagates).
+- [Phase 3] `git blame`: the loop comes from 65bd5da999eff (v7.2-rc1).
+  `git show 65bd5da999eff`: the replaced helper also passed 556 to
+  `mapping_set_error`. `merge-base --is-ancestor`: 65bd5da999eff is in
+  HEAD and 2727ac2ba87af is not.
+- [Phase 3] `git log --grep=2727ac2ba87a` on origin/master and linux-
+  next/master over fs/ntfs3: no follow-up fixes.
+- [Phase 4] `b4 dig -a`: one RFC revision. `b4 dig -w`: maintainer and
+  lists on Cc. `b4 dig -m`: read the four-message thread (Jori's errno
+  question, the author's race explanation, Konstantin's "applied").
+- [Phase 4] syzkaller page fetched: title, crash count, C repro, trace
+  through `ntfs_writepages`, `ntfs_file_fsync` and `ksys_write`, fix
+  commit 2727ac2ba87a.
+- [Phase 4] `lei q` on lore: only the RFC thread, nothing on stable.
+- [Phase 5] `is_resident()` reads the flag without a lock.
+  `attr_make_nonresident()` clears `NI_FLAG_RESIDENT` (`attrib.c:358`).
+  `E_NTFS_NONRESIDENT` has one producer and one consumer.
+- [Phase 6] `git describe` / Makefile: v7.3.6. `git apply --check` of
+  the upstream diff: applies cleanly.
+- NOT VERIFIED: I did not build the patched `fs/ntfs3/inode.o` or run
+  the syzbot reproducer on this tree.
+- NOT VERIFIED: that the positive value actually reaches userspace as an
+  fsync return. This comes from reading the code only and does not drive
+  the decision.
 
 **YES**
 
- Documentation/core-api/assoc_array.rst | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/ntfs3/inode.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/Documentation/core-api/assoc_array.rst b/Documentation/core-api/assoc_array.rst
-index 19d89f92bf8da..c5ada1bff06fa 100644
---- a/Documentation/core-api/assoc_array.rst
-+++ b/Documentation/core-api/assoc_array.rst
-@@ -123,10 +123,12 @@ This points to a number of methods, all of which need to be provided:
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 70dc0a63c870c..6a1db7d57cc8b 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -1232,6 +1232,15 @@ static int ntfs_writepages(struct address_space *mapping,
  
-     unsigned long (*get_key_chunk)(const void *index_key, int level);
- 
--   This should return a chunk of caller-supplied index key starting at the
--   *bit* position given by the level argument.  The level argument will be a
--   multiple of ``ASSOC_ARRAY_KEY_CHUNK_SIZE`` and the function should return
--   ``ASSOC_ARRAY_KEY_CHUNK_SIZE bits``.  No error is possible.
-+   This should return the ``ASSOC_ARRAY_KEY_CHUNK_SIZE`` bits of
-+   caller-supplied index key that contain the *bit* position given by the
-+   level argument, starting at level rounded down to a multiple of
-+   ``ASSOC_ARRAY_KEY_CHUNK_SIZE``.  The level is often that of a node, which
-+   is a multiple of ``ASSOC_ARRAY_LEVEL_STEP``, so the function has to do the
-+   rounding.  No error is possible.
- 
- 
- 2. Get a chunk of an object's index key::
+ 			folio_unlock(folio);
+ 			if (err2) {
++				/*
++				 * attr_data_write_resident() can return the
++				 * positive internal code E_NTFS_NONRESIDENT;
++				 * both mapping_set_error() and writeback_iter()
++				 * need a negative errno and warn on a positive
++				 * value.
++				 */
++				if (err2 > 0)
++					err2 = -EIO;
+ 				mapping_set_error(mapping, err2);
+ 				if (!err)
+ 					err = err2;
 -- 
 2.53.0
 
