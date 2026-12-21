@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865464;
-	b=IKvOh/YLbEmrQ060qm7b8EBJCcJ0U9JUUPx8BHK8MJIMDuuoyfAqPyleJP23nNqic2qJ
-	 ybTuVyrK6CrBbcT/HelCk0OZUfEJf6CR9JqwQPy6IW6k0WqvtR4mEv95kBHGOTc4WON88
-	 1+oT0KJPppaCH/XSbUwIEDh8ajUzqyNyRafIfO1c2i6WEBp1fTWTSvt6IDZwSjOMtwN24
-	 lGOSmznn/zv0TZDkJKxSHvb6HH7euaVqoXM+zLES+22PuuiII3RfwzuDbTK4EyjkN96yB
-	 be74l8jZskDr2XVDwpt4mcseMVCIrkfjDAhZ4oNer9+G9sxTMbyXNs3I+c3VYlEIJ/g==
+	t=1797865467;
+	b=XXRCfq/IMCVw7rc9vr6aZadPZ1BERRdKxEzxgfZ3Jt4hLXljstURpg/eH+ytgwlAP3Ez
+	 jr9AJ0IATQnuPeq++SbI5UvPWmvewvthaAx3h7VimdvNwFmFW+rMJIOEfx1BpmDg7mvIP
+	 b5B/5EnwbXTHhwCy4wJB+mzoQjFpBj14Hrgoj5cATOG8Y0pR+Rk37gyXYTCAuPyZKH0sB
+	 6UFl4SecvzcDrBn2hxgzUi1M7kzd5nCzonosbjsXmP1Lcxtk8HcTh4Sk1Ujj2aybi+JYz
+	 YdSu5xbqZWHWS7Vcx1Wek6gJebKb7DgPj439HvNsCpuc4AVFGSh9CS2jsj0xp0cwNsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kfrUvrjxXaD0u/mnASbq4TVMFHJsBWUFzp7qhI8OS/c=;
-	b=fZGGnZmQumGfhKoy+X3QVa4s6V1RYzorCV5leRTt5BD1ScJ5i1sG1YTWhlqJjH9Wi6sw
-	 +hNk31DXBGKJph8T2r4aJf/a+47Q+DnmrBt0RZ4yJ1n+06h/MamhVwpnL6+5UluryOF81
-	 k6nRxssb5/vpctKGCPKVR89so64Yo7xX3Ai3b0hVjY5IFFQXMgO99tKMgA20voJOs9G1d
-	 vVpyBPgBGeBh5DtYHS9Tfnf/Osfwmuc41XNzUE4P9f7CZV1cOW3t+a++OoYyDVm1xC1PZ
-	 rMS7QTpjnSP3JGgYHywwHZtk4ve5PVbqacAXAioXSknHyMUC3w7pKEjrFwyGv4Qmyhg==
+	bh=Pox5IiaKaVMKHZw1lh1ekpyMjynDpru9bW0hoT1hywE=;
+	b=uPKMrDB4ouV2DBmG8LnBsCYsiw1ItmsbRRuNAhvNTqKSFEXyqWfCD4drHv5OAQmShS9i
+	 zo0nuEqgoUu8V9+SGEFfVVmdMOjvD0db4+HpP6QZuI4/yxX3P0idvqlNGRsSHcvSkBDkj
+	 16UeLihre5nLKOi1BpOMgl91x4M6rsO6XgG22PDOgjGVto7Itj1P2ijLcvzgrA/GoTnae
+	 zlMmnOhj20ekL8F6tENeeuw1A0BVF4nXU0KoSIJDr5GzF2174r8BuUhtX/LqlfZqxTw1s
+	 aa/JCGOCHusd/+2z+Piw0tZqIsLNjS4q8cx7PKnQaIt2p11tOsz2tSZ7xauXPqzacOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aFu86pIl;
-	arc=none smtp.remote-ip=209.85.217.43
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DOi2kJCA;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A11606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A11606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6FB606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B6FB606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aFu86pIl
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-74ab99038afso2778125137.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:04:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DOi2kJCA
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7dbbe2c9569so1314800137.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:04:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797865463; x=1798470263; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1797865466; x=1798470266; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kfrUvrjxXaD0u/mnASbq4TVMFHJsBWUFzp7qhI8OS/c=;
-        b=aFu86pIlzOoN39KvFZMkOQln4ATOLgnA4ch+qs3pS8mBs45UC7Ml++P1HU0Gbm0UaL
-         kjt7smms9o4IPHXy+LnJYtvmE3XhasoT05O+eNO581zPF6y6E4J+X+5A7ux4W0uZogxP
-         eMGyQMKR1JAZUng6ayhSZDchV94wpcArphq8U=
+        bh=Pox5IiaKaVMKHZw1lh1ekpyMjynDpru9bW0hoT1hywE=;
+        b=DOi2kJCA/q9tYYfwXnM6NKmuasEbRE9FGlSI12iEAK+ROhpnB8C2yyHHGlUtd4MTz0
+         vwdFeF7nEvj8kDMM354hYB3yTJS5sKhT8YCcV9URvNfA2j0JCadX5TuJ6z5seyZkYEgA
+         ghuJjwfNERYtW+IsolYtSI0VEhfm9OTS3jVSc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865463; x=1798470263;
+        d=1e100.net; s=20260707; t=1797865466; x=1798470266;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kfrUvrjxXaD0u/mnASbq4TVMFHJsBWUFzp7qhI8OS/c=;
-        b=bu9Es4C9eKB+HZYz8v6LrTZokr0hs+BvFT2xdPrvfFwgd5XfCywswne9Fx2I1yTnBd
-         2sedxYQQGLBXYBrYW2lQfZdYZIlujrY2JvxA2C5jH1P7vrEDJ+6Be6JHpo48mt5Befhm
-         4f6wGJyY46Rv9FS5TeIF3BxJS7UTJjGGFCdx/y3hGn+zX/jzMD08/u8BjpxWZo/H7dZW
-         WBYjDMT0fOiKptDX3vR4tuS3GMJUzYzIFWqidHiwrIve61q/pnlWPSBgptNutF5qr+Fx
-         Vc04k5x2+KR6doEGGzOLZlXN34NzYcQ4NeAIagsVMLos/x1sLfQhTvCRzx5LF38B1n4J
-         Batw==
-X-Forwarded-Encrypted: i=1; AL+hErH6HK4uWsdYrEf7amcwg9oIxNyUqgdRdux4H1o5o3pfam59Fslt7yNefM3mcN7mX0mvxEvwKzQXAByWqZA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUqleV5I1jODwh1V5ryqBVUH+1IkoCdJuhhTGahshDTTv3L07K
-	UeOSlXWzJvfRmuDRvbVV4zk6TE5CNWK2WrtmpQuPxSda7btpQXazp4vrGzhDt03fzg==
-X-Gm-Gg: AZFdTZc4VGrLlOp3SJDvq9/q1UFfQSxkfyGjiuI7Hu88ISTIuOEsRNzNp9YqQ6qas7e
-	nD8VjTl0VOGZNz9SXbOI2tI9PLmGJo/ghqnkzyjc4xpn6lJoLv+5oSVIpj6IMpN7hl+nqaYzyW6
-	FInbNPo0De4IkPKoNkRb4RFFgwEsK9YMj0gbcyYnqKgbIEgHu5GDNfUaTNeW5Ldc2F23zeu5ucP
-	7NunljRTVQFsXbHybG6uTXkD5lJzGLfnQ+sKoz/uD7P431TI3EFA82bhMuD/JZ2X5ZXvtxRGU/A
-	Oo9oHkbM0npct+Q8sp228vNQAKCS7QEhmbtJ8aeV2l25J6ZOyaKjy7V4m/C55W9gN91g+BYQSkS
-	+2V0e6Nn1qdN4tmPRsQggdO7SL6AXFgfrCM6sCnvncHtxBifPMbE4LkQjA8vbnz8ggsggIhwyTJ
-	ORYf45UsUGTPcEro8TSfBXVZv0FZmpV7Iea6/Mejel1PvNe9hVcavDuMiqevMUUITnryrGdm3T3
-	5hbNfJShMJRU38zdXaJQxBDJhgbww4ODk4p1lMLloG2JjnOK6t5e+uqwQWyP1msVSAuSrm8vsUy
-	aplw7VQ6Rlds99pDGput/29CQIqEvomy1P8IMsKYYijVf4yhJWtcpK1GtdL5+ZmYNpK2RoVS4+C
-	d7MSuTLuMduaGXJIbASG9OFIAP9Q22r5H1DDjgA==
-X-Received: by 2002:a05:6102:cca:b0:7db:1611:4871 with SMTP id ada2fe7eead31-7dd9091d04cmr2485862137.31.1797865463161;
-        Mon, 21 Dec 2026 07:04:23 -0800 (PST)
+        bh=Pox5IiaKaVMKHZw1lh1ekpyMjynDpru9bW0hoT1hywE=;
+        b=d9FJMRwCM8yllvgKG4LRtJNVnPykunFLv94uFnMkEpu89OdKtsaHCoXp54GauzLFxK
+         OjqMR7t+c+JiCZVncnKbKBBtFn7Dnr7ZLooAu+dWTfx/UZUW1GjYupxIi4ma1dDfnShn
+         Iiuod2i6HCd4SQpC70z8hzKl+Fnz1wa+VihFzPjvoowNiM42Zmh3y6wBXCPexhL9hMOR
+         9NF83FYIToUy6ZZSYqr074etvwovJVYS/d9avnpNoF7BZsEerTWcJonnb04SCd1nHw8c
+         39nW5AnNeHhQuYpazhmRjoN/kOTcayE51SZIgeKa6WsCDR5CfZU8Il37H7uCrk9kIJWH
+         b4Sw==
+X-Forwarded-Encrypted: i=1; AL+hErHt8rAfkwd77Ymkwj50rOeDkstNq1X7StYR4aUCWQzxgtSe/jwusnBvBIcKrG8i7dnrFWfIyW0L5vyy0YE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnaIUyumgT8aGBw3CRKfEH/AOmvZZjyDyyrymwNA0Ksi53qVq4
+	6MmmdZT3BFmYcy73wAaLN6WRN1aq4IDecuTL0LpsJ7kSJJUSV2ps8YnqmAEUhaH/M6GFQVqNE0f
+	ZbUBBx/m2
+X-Gm-Gg: AZFdTZf6dRXcbeBT4ZibufcyZsGNOgC/GZKWrwr1No0Ww+PKylJrRnpFuy3s2boc5Wg
+	htBkV8WwWPaxCCry/VA6o003z5VlE6hrPGlUnHndFYu0UlbVw5pCIKHrm5A0hQuToKjAHw8GgpK
+	AlJfF5sRxNJ/pd47169hbQqHXUT8/GQgLHm0OTJ9J5cSgHsi2sIS+ECjaARR2N0AShcRt1MeAPg
+	OlMEqvSoY4MqsYI1vsIzPG2FIYqLRtuemvAWXUsGm/NAEipcgeqmqMIQp4Z7DD5I9hBog9os+cf
+	MinYGWaQsqotJfiMReIvTK2Ts1M+eVutRD8muwSMmyyIqot1yQn0Cgqe7CAb/3qhnnzreDjZMlO
+	sljLc2WNpPCt9GfSf2S8KeCySUqD8kRh3d2M/rVjNSBGbsGRK2EyzZg3Rl45SUSfv8aRp1MEOSp
+	3B5AwjpJrJ9goyFA2YIC1ntodyFCNc8uLewCnNnnKzWchG0V2bxcsA+S1tmmPvt53oNLOJ+njOM
+	QyqLf4Z5vx56mtEjE6IZ3wwNEXp2fEXg61+T1X/gxDSdaqu7Cw7PGz0i86fQkl99V+QADnSgQcN
+	FwwjwGH4pWckNwsIUwnfxF4kIuoR0f08EKazC1iiYUGMnANHB68cafKsnC0//DoVq++1rBkPORn
+	8Zgs59Zrm/wZnOkIKU8pcGg1SmG7XSnS/vENe
+X-Received: by 2002:a05:6102:161f:b0:7db:58dd:b9cc with SMTP id ada2fe7eead31-7dd908c4c18mr2142396137.31.1797865465941;
+        Mon, 21 Dec 2026 07:04:25 -0800 (PST)
 Received: from seobrien.c.googlers.com.com (217.179.85.34.bc.googleusercontent.com. [34.85.179.217])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm2324730137.9.2026.12.21.07.04.22
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm2324730137.9.2026.12.21.07.04.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:04:22 -0800 (PST)
+        Mon, 21 Dec 2026 07:04:25 -0800 (PST)
 From: "Sean O'Brien" <seobrien@chromium.org>
 X-Google-Original-From: Sean O'Brien <seobrien@google.com>
 To: Jiri Kosina <jikos@kernel.org>,
@@ -85,9 +86,9 @@ Cc: Angela Czubak <aczubak@google.com>,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Sean O'Brien <seobrien@google.com>
-Subject: [PATCH v2 1/2] HID: haptic: fix switching back to autonomous mode on effect erase
-Date: Mon, 21 Dec 2026 15:04:03 +0000
-Message-ID: <20261221150404.2791769-2-seobrien@google.com>
+Subject: [PATCH v2 2/2] HID: haptic: restore autonomous mode on init
+Date: Mon, 21 Dec 2026 15:04:04 +0000
+Message-ID: <20261221150404.2791769-3-seobrien@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261221150404.2791769-1-seobrien@google.com>
 References: <20261221150404.2791769-1-seobrien@google.com>
@@ -102,145 +103,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hid_haptic_erase() calls effect_set_default(), which sets
-effect.u.haptic.hid_usage to WAVEFORM_NONE, and then compares that same
-local variable against WAVEFORM_RELEASE and WAVEFORM_PRESS. Both
-branches are dead code, and even inside them switch_mode() was gated on
-!ordinal, which is false whenever press/release waveforms exist. As a
-result, erasing or flushing FF_HAPTIC effects never switches the
-touchpad back from HID_HAPTIC_MODE_HOST to HID_HAPTIC_MODE_DEVICE.
+Some haptic touchpads persist host-controlled mode across reboots. If
+such a device was previously put into host-controlled mode (Auto Trigger
+set to WAVEFORM_STOP), hid_haptic_feature_mapping() caches
+HID_HAPTIC_ORDINAL_WAVEFORMSTOP as default_auto_trigger at probe time,
+preventing switch_mode(..., HID_HAPTIC_MODE_DEVICE) from restoring
+autonomous click haptics. Even without a userspace FF_HAPTIC session,
+the touchpad remains stuck in host-controlled mode until Auto Trigger is
+explicitly written back.
 
-Reset the erased effect's report buffer to WAVEFORM_NONE and check
-whether any other active effect still uses WAVEFORM_PRESS or
-WAVEFORM_RELEASE before switching back to HID_HAPTIC_MODE_DEVICE. Also
-handle updating an existing press/release effect in-place to another
-waveform in hid_haptic_upload_effect(), and wait for SET_REPORT
-completion under auto_trigger_mutex in switch_mode() so back-to-back
-mode transitions cannot race on the shared report field values.
+When default_auto_trigger is initialized to WAVEFORM_STOP and the device
+advertises a WAVEFORM_PRESS ordinal in its Waveform List, fall back to
+press_ordinal and call switch_mode(..., HID_HAPTIC_MODE_DEVICE) in
+hid_haptic_init() so the hardware starts in autonomous mode matching the
+driver's initial mode. Keep switch_mode() inside the fallback branch so
+we do not overwrite the Auto Trigger feature report if the initial
+HID_REQ_GET_REPORT failed or was skipped (e.g. HID_QUIRK_NOGET).
 
 Fixes: ff66b8eebbab ("HID: haptic: add hid_haptic_switch_mode")
 Signed-off-by: Sean O'Brien <seobrien@google.com>
 ---
- drivers/hid/hid-haptic.c | 78 +++++++++++++++++++++-------------------
- 1 file changed, 42 insertions(+), 36 deletions(-)
+Changes in v2:
+- Move switch_mode() inside the WAVEFORM_STOP fallback branch so a
+  failed or skipped initial HID_REQ_GET_REPORT (e.g. HID_QUIRK_NOGET)
+  cannot overwrite the Auto Trigger feature report with zeros (reported
+  by Sashiko AI review).
+
+ drivers/hid/hid-haptic.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index 9e50276c2dc56..9497ecc8361af 100644
+index 9497ecc8361af..fd6bafe93e039 100644
 --- a/drivers/hid/hid-haptic.c
 +++ b/drivers/hid/hid-haptic.c
-@@ -234,8 +234,30 @@ static void switch_mode(struct hid_device *hdev, struct hid_haptic_device *hapti
+@@ -456,6 +456,15 @@ int hid_haptic_init(struct hid_device *hdev,
+ 	for (r = 0; r < haptic->auto_trigger_report->maxfield; r++)
+ 		parse_auto_trigger_field(haptic, haptic->auto_trigger_report->field[r]);
  
- 	/* send the report */
- 	hid_hw_request(hdev, rep, HID_REQ_SET_REPORT);
--	mutex_unlock(&haptic->auto_trigger_mutex);
-+	hid_hw_wait(hdev);
- 	haptic->mode = mode;
-+	mutex_unlock(&haptic->auto_trigger_mutex);
-+}
-+
-+static bool is_host_mode_usage(u16 hid_usage)
-+{
-+	return hid_usage == (HID_HP_WAVEFORMPRESS & HID_USAGE) ||
-+	       hid_usage == (HID_HP_WAVEFORMRELEASE & HID_USAGE);
-+}
-+
-+static bool has_host_mode_effect(struct ff_device *ff, int skip_id)
-+{
-+	int i;
-+
-+	for (i = 0; i < ff->max_effects; i++) {
-+		if (i == skip_id || !ff->effect_owners[i])
-+			continue;
-+		if (ff->effects[i].type == FF_HAPTIC &&
-+		    is_host_mode_usage(ff->effects[i].u.haptic.hid_usage))
-+			return true;
-+	}
-+
-+	return false;
- }
- 
- static int hid_haptic_upload_effect(struct input_dev *dev, struct ff_effect *effect,
-@@ -245,7 +267,6 @@ static int hid_haptic_upload_effect(struct input_dev *dev, struct ff_effect *eff
- 	struct ff_device *ff = dev->ff;
- 	struct hid_haptic_device *haptic = ff->private;
- 	int i, ordinal = 0;
--	bool switch_modes = false;
- 
- 	/* If vendor range, check vendor id and page */
- 	if (effect->u.haptic.hid_usage >= (HID_HP_VENDORWAVEFORMMIN & HID_USAGE) &&
-@@ -268,15 +289,19 @@ static int hid_haptic_upload_effect(struct input_dev *dev, struct ff_effect *eff
- 	fill_effect_buf(haptic, &effect->u.haptic, &haptic->effect[effect->id],
- 			ordinal);
- 
--	if (effect->u.haptic.hid_usage == (HID_HP_WAVEFORMPRESS & HID_USAGE) ||
--			effect->u.haptic.hid_usage == (HID_HP_WAVEFORMRELEASE & HID_USAGE))
--		switch_modes = true;
--
--	/* If device is in autonomous mode, and the uploaded effect signals userspace
--	 * wants control of the device, change modes
-+	/*
-+	 * Switch to host-controlled mode when userspace uploads a press or
-+	 * release waveform, and switch back to autonomous mode if updating an
-+	 * effect removes the last press or release waveform.
- 	 */
--	if (switch_modes && haptic->mode == HID_HAPTIC_MODE_DEVICE)
--		switch_mode(hdev, haptic, HID_HAPTIC_MODE_HOST);
-+	if (is_host_mode_usage(effect->u.haptic.hid_usage)) {
-+		if (haptic->mode == HID_HAPTIC_MODE_DEVICE)
-+			switch_mode(hdev, haptic, HID_HAPTIC_MODE_HOST);
-+	} else if (old && is_host_mode_usage(old->u.haptic.hid_usage) &&
-+		   haptic->mode == HID_HAPTIC_MODE_HOST &&
-+		   !has_host_mode_effect(ff, effect->id)) {
++	if (haptic->default_auto_trigger == HID_HAPTIC_ORDINAL_WAVEFORMSTOP &&
++	    haptic->press_ordinal) {
++		dev_warn(&hdev->dev,
++			 "Auto trigger initialized to WAVEFORM_STOP, falling back to WAVEFORM_PRESS (%u)\n",
++			 haptic->press_ordinal);
++		haptic->default_auto_trigger = haptic->press_ordinal;
 +		switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
 +	}
- 
- 	return 0;
- }
-@@ -342,37 +367,18 @@ static void effect_set_default(struct ff_effect *effect)
- 
- static int hid_haptic_erase(struct input_dev *dev, int effect_id)
- {
--	struct hid_haptic_device *haptic = dev->ff->private;
-+	struct ff_device *ff = dev->ff;
-+	struct hid_haptic_device *haptic = ff->private;
- 	struct hid_device *hdev = input_get_drvdata(dev);
- 	struct ff_effect effect;
--	int ordinal;
- 
- 	effect_set_default(&effect);
-+	fill_effect_buf(haptic, &effect.u.haptic, &haptic->effect[effect_id],
-+			HID_HAPTIC_ORDINAL_WAVEFORMNONE);
- 
--	if (effect.u.haptic.hid_usage == (HID_HP_WAVEFORMRELEASE & HID_USAGE)) {
--		ordinal = haptic->release_ordinal;
--		if (!ordinal) {
--			ordinal = HID_HAPTIC_ORDINAL_WAVEFORMNONE;
--			if (haptic->mode == HID_HAPTIC_MODE_HOST)
--				switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
--		} else
--			effect.u.haptic.hid_usage = HID_HP_WAVEFORMRELEASE & HID_USAGE;
--
--		fill_effect_buf(haptic, &effect.u.haptic, &haptic->effect[effect_id],
--				ordinal);
--	} else if (effect.u.haptic.hid_usage == (HID_HP_WAVEFORMPRESS & HID_USAGE)) {
--		ordinal = haptic->press_ordinal;
--		if (!ordinal) {
--			ordinal = HID_HAPTIC_ORDINAL_WAVEFORMNONE;
--			if (haptic->mode == HID_HAPTIC_MODE_HOST)
--				switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
--		}
--		else
--			effect.u.haptic.hid_usage = HID_HP_WAVEFORMPRESS & HID_USAGE;
--
--		fill_effect_buf(haptic, &effect.u.haptic, &haptic->effect[effect_id],
--				ordinal);
--	}
-+	if (haptic->mode == HID_HAPTIC_MODE_HOST &&
-+	    !has_host_mode_effect(ff, effect_id))
-+		switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
- 
- 	return 0;
- }
++
+ 	haptic->input_dev = dev;
+ 	haptic->manual_trigger_report_len =
+ 		hid_report_len(haptic->manual_trigger_report);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
