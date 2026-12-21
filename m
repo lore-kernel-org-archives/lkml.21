@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881301;
-	b=Io80xPUNbWAbG5OQMkqxPQP/BFh2KIudOWPslv3793ng4AQ20WmwWHRyagPBwQRmj8kB
-	 5DFqaFAodXs5/4FT6+gVBtHQGbU7FDeCltMG3UIG5y9eLy+r8fFtBiwxfjggR7Rv6w/gO
-	 asQRJYJyTcz3ZCnFDLzSAwlIOD7gWQFaaX6e/OJ9v1rwtk4WEIQlVBUs9oAjsbexPHmjo
-	 YfmAR0mnFoV0eRGOZ6S7EMmYQJr/anysdzN9IjhRgWYKf1cP6IHJ4UOYu2u0oQPX2WtFG
-	 y6MoT7Gl9KzNNWnu12zLx+LXVSNugLfroWSEfXUDA/bXkVlzgj7X/26gCb4CwGLuvJw==
+	t=1797881375;
+	b=OMzklxw9ckiV0rctJeP55jciByfqrTS55OoyMppG6lHInvHfYTfmRvFWu/Sez7Pz/7KB
+	 yNh5hwoX0pMdoImyoijx/Pg0P5+uUdg5/FzyVcGH/mY0qzKo04NT7hw6ePUult11NejlT
+	 nnCyx2ISpOBZ/e0IUTh32DmpvGawylvsVffDeHZLL7MJIZdT6gByHOhoMHZl4GFpehFpT
+	 drq1wgbkV2h2lUEmpbJazWDCbFl7q5dhGEBc0jShNT1mxaT6lm3Cn4eGmqhVJ8QO6wCT/
+	 6mZTssOwJefY5+rOzVjr5HQToEGPJXwUzj65HEeLC+w/ceJFmU2CMWpC0b7VHxvATsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881301;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ugZ/bk1zh4L5aFJQeDv4Iu3HvV53+Cm7EvKy2zi0p2Y=;
-	b=3KzCaXnPDEhL6jFcNtvVIDvvls4n7iQpdBHu6CwZZZtgC2IilwB0ES7JbpJPpATRDfCm
-	 gGVflsgEVhDPkeLR95mEL4w15UPmJunr2GvmrAUFy+haW23IvE1jlkf27NPrPkwEsf27s
-	 6kOX/heGSqr7Kynx6QZu8Cfo7OAXbgqrK40031fYutH+O+VNo/AR2H1FJvsRyZTdzTFcw
-	 UwrQYw/0UHbNZ6dtsNwQaj1ZIwL6o/1uYAYyo9XZlVl5SwZIUPtp6BU/mrLA0PxURZn06
-	 VLGJl8QgGr4/Tl3joo0GjSXVNfHvzKUMIcruGAg8iNW148Opg29FRQYRKgi3Cf32ssw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881375;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
+	b=W3NSgwZgQGVHhjSL4GeZLrk4vi4DSRtnvisZZk2adG2LIObNWWTCh+DbaHx+5qG8a3Uz
+	 CTjSmPvf95jpKqx3hK3EI1Rjx6uISNwfmXXIPgOhcxmFErlItIoyDx0QHYpNPNNjANhey
+	 fKvyHru3TOPixxuN/LRYpEHo53URayVBBwm6CC66pyBzu7YSA6/NO2ZnsMjh6JTBj8JKh
+	 XnCNSfH+803p9QN+bxFtc/Qh9RiC2tSpFXmGX9OoHAk9Nflj8Xq4/5wYespWUb8SRak4e
+	 yLtIkzy+DROciCKAUhk0g4eKT5691flUZ1szCz7cXKEzXT0DkdOxp/oiu4jtDDSzFzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1YGendT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OD9uyFL7;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1BF606A31A;
-	Mon, 21 Dec 2026 19:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3162606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3162606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1YGendT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57D041F000D9;
-	Mon, 21 Dec 2026 19:28:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881301;
-	bh=ugZ/bk1zh4L5aFJQeDv4Iu3HvV53+Cm7EvKy2zi0p2Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=e1YGendTGeiPxcg43uUVTkjgOz+3+696rzrBGZL0gOOdA2sMl7Ibe/C9awYfZ9cyV
-	 fFatxPqxAr5tEOIbPvmp7Bt1rCGJ41AOGcyn+f3wsb9CqufVNVQGkvhOOM37CtTV/Z
-	 7y6zD0/i25HIuxVWK/rZK30tLxDHirZmlgYeIXz4VH4VGGfinjuofVEv2YJSA75XKj
-	 uRvDj4ePMzlny0CwmmDf3iYdx2ReqJTDpHOmoK9AwHHAKuM0+wiueHoRL/ZXdaiiBH
-	 0ICgPhucgj/qI6fmMFFJEuwMPDhK9p0xZQkrF5jR5C/r4Wy/2jGBO9z2Oz14Bp4Xtn
-	 upyW4lcsllsnQ==
-Date: Mon, 21 Dec 2026 19:28:08 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Philip <dieselnutjob@tuxtab.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>,
- Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>, Jessica
- Zhang <jesszhan0024@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
- and MXC6655
-Message-ID: <20261221192808.0eafbe56@jic23-hlaptop>
-In-Reply-To: <20261220223720.483103-6-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
-	<20261220223720.483103-6-dieselnutjob@tuxtab.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OD9uyFL7
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38acbc73b74so535390eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:29:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797881373; x=1798486173; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
+        b=OD9uyFL7uXqE/Bebsb1iT6GPW6td0zT3C6ieH/9BIb6Bl9VC1twnFxQvgCm6fQy4WM
+         EKha9+FN+yCNBxUFVmIrK1uEa94AticjQTqx+J7+C4ZSQ7+tkQclXHseGd1C21pAq66U
+         +1sL1PVuBE6KFdtCa2rnDqeG9r9oGsSM0uKHGjpaySTiKmkUhtvgSloW57yuBLqV1sT4
+         6beZyeJ4AMhd18oZ4QzrS6xLIK9hFIFT0EzGPLaWkqpJeIQKcTbuQX6zZlln+VfoFKai
+         Z/buvP/YFUrkub0+w/I8GEKHa6c9aBX4B+471xxk3s6ybNs+JYYbTQBVNZNG+GdDXvNR
+         dGHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797881373; x=1798486173;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
+        b=FlvS2CYxm9yUlUtgDTYGZWKLKirzeiWNS2Abw2d5TSS0j7ZP0himLu/9cnBbNkw80Q
+         2k0c+E5Tk4d3+MyJC/r/uBvVM2irrEVVq2j8mwHwMUn09h0t+z+YSnEbX9s+V/40TaGD
+         43mSKzs/jDPob2ZT+GaDQ5HYmklUpdAmpgss/I8VIwsu17G1iKQGH3LNjW1cIihLVHU6
+         KXk/rfqX6BKtHHoW5GGCRZavkPGEzFc6JKMqsK84D5RmZxE+RpUw6EaZVBQQ1cMkO0VW
+         iGFbOjHEopR8hVdzv6BevQO+XRS2DhUV3Cu+7rELedfL2P/I0EiF8E70LYKx8PcAftho
+         O6kg==
+X-Gm-Message-State: AB4q+uFBdr3rNxczVk1iuXZEZYEIwnIu9Vuejg3NxjjlJNBjA5oy3o9i
+	KA1klDE7bTVSBKbzun2WDmC1H6S+kTf0Ofl+s4FgeQ3O6ic3lUCsO/ZYl2hI89+PFyhKZL0spKT
+	U9v+g09k=
+X-Gm-Gg: AZFdTZdeunDGIlZ3eqdMwnjTSBRLmlEV+yB4H/LIoXUtCjgkVaCJz73tIzzwV9k0kcL
+	3DqAOekC5qLLJbNq5vXSWUpdyJlaTf/PbUfwt1cYJGWdXMCjikYRLDWzAypCjdTlvI7D5mVUoOG
+	pqpXBehgP4biybA077s/eZhbh77RWvySdfMPnK870IQCpCUlN31yMl/AcRazWA9SJo4xtTV+oUc
+	vTX79jMVQXmd+WqKeuq0AzBipt3c+i+xUIVxtNq10Z9nWJ4DGsGwGZOhpxuvteBmrZn7Z1vRAkP
+	kFTuksQpXyaMk89gbKYMIrsSqlbSPCa5IQiaOsNNbznzcvBKSM0l4Or6e1u58cOLTBSybfbSzUK
+	Fl6GvpY8BZOTbvVkPe59Kp0HmM7IK3c9IWJQHeUs2s2m5XzM/s/KKusOpcA5+ehlrVgmey61GwJ
+	Wl7I/5gtrTYmP/cwCYQMInTvo0zH0yu9AjlEsuYszTD/OHid4EF/wG7B4rBKQ/9b8IFrKjtdUni
+	R5tHP3IPhmyGSsx55Onv2fT0iO948mcKRBufdCp5EeKcltmCHSydnoYmdKIA5+BiLWOXtd55Ufw
+	oAwIIdQ6aXfvuQH/B8W/DP6kvIx66wjupp8ngS8cOim9RHkaM6X4zYLU68OFUDVT4vyA1Ld7Y//
+	o8xSg26MCSY56LWrZgCVzYf1CpTBYFHlLh38xjdjBUKkzHtazVwDetuQ5NLUpw06dZpEANGuMlD
+	bw5SOgdblM2flkTIY=
+X-Received: by 2002:a05:7301:712:b0:38a:b8a7:832 with SMTP id 5a478bee46e88-38ad4a4957cmr884657eec.3.1797881373242;
+        Mon, 21 Dec 2026 11:29:33 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm26343723eec.21.2026.12.21.11.29.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 11:29:32 -0800 (PST)
+Message-ID: <12a57439-6ba1-441b-99ed-4724b43f56dd@kernel.dk>
+Date: Mon, 21 Dec 2026 12:29:32 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,126 +93,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the block tree
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+References: <ayPvap44K7SVmgDO@sirena.org.uk>
+ <459f02ef-cecb-461e-9ef8-1fd0cbb1cbda@sirena.org.uk>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <459f02ef-cecb-461e-9ef8-1fd0cbb1cbda@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Sun, 20 Dec 2026 22:37:18 +0000
-Philip <dieselnutjob@tuxtab.com> wrote:
-
-> The MXC4005 and MXC6655 are listed as trivial devices, which rules out
-> the mount-matrix property that the mxc4005 driver already reads and that
-> boards need to describe how the sensor is mounted. Move them to a
-> binding of their own that allows it, together with the optional
-> data-ready interrupt and the supply.
+On 12/21/26 10:57 AM, Mark Brown wrote:
+> On Thu, Dec 17, 2026 at 02:19:22PM +0000, Mark Brown wrote:
+>> Commit
+>>
+>>   a8a5057be6f46 ("md/raid5: grow stripe hash table with the size of stripe cache")
+>>
+>> is missing a Signed-off-by from its committer
 > 
-> Both parts have a single supply pin, VDD; the I2C bus level (VIO) is
-> set externally by the pull-ups. The supply is optional so that existing
-> device trees without it stay valid.
-> 
-> Written with the help of an AI assistant (Claude); reviewed and tested
-> on the hardware by the submitter.
-This AI tool use section now belongs under the --- 
-> 
-> Signed-off-by: Philip <dieselnutjob@tuxtab.com>
+> This is still present today.
 
-Sign off needs be a recognisable name. Whilst it doesn't have to be a ful
-legal name, there are a lot of Philip's in the world. 
-It does seem that with your email adddress / dieselnutjob is easy to
-associate with you. So maybe that's enough.
+Yes, I did not rebase for this, wasn't planning on doing that.
 
-> ---
->  .../bindings/iio/accel/memsic,mxc4005.yaml    | 56 +++++++++++++++++++
->  .../devicetree/bindings/trivial-devices.yaml  |  4 --
->  2 files changed, 56 insertions(+), 4 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-> new file mode 100644
-> index 000000000..d652fa534
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-> @@ -0,0 +1,56 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/accel/memsic,mxc4005.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: MEMSIC MXC4005 and MXC6655 3-axis accelerometers
-> +
-> +maintainers:
-> +  - Philip <dieselnutjob@tuxtab.com>
-> +
-> +description:
-> +  3-axis I2C accelerometers with selectable +-2G, +-4G and +-8G ranges and
-> +  an optional data-ready interrupt.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - memsic,mxc4005
-> +      - memsic,mxc6655
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  vdd-supply: true
-> +
-> +  mount-matrix:
-> +    description: an optional 3x3 mounting rotation matrix.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-
-We'd normally require vdd-supply whether or not the driver
-actually turns it on, or fallbacks can be used.
-
-Otherwise this looks fine to me.
-
-Jonathan
-
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        accelerometer@15 {
-> +            compatible = "memsic,mxc6655";
-> +            reg = <0x15>;
-> +            interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
-> +            mount-matrix = "-1", "0", "0",
-> +                           "0", "1", "0",
-> +                           "0", "0", "1";
-> +        };
-> +    };
-> +...
-> diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
-> index a8b2b9dea..49de805f5 100644
-> --- a/Documentation/devicetree/bindings/trivial-devices.yaml
-> +++ b/Documentation/devicetree/bindings/trivial-devices.yaml
-> @@ -265,14 +265,10 @@ properties:
->            - memsic,mmc5603
->              # MEMSIC 3-axis magnetometer (Support I3C HDR)
->            - memsic,mmc5633
-> -            # MEMSIC 3-axis accelerometer
-> -          - memsic,mxc4005
->              # MEMSIC 2-axis 8-bit digital accelerometer
->            - memsic,mxc6225
->              # MEMSIC 2-axis 8-bit digital accelerometer
->            - memsic,mxc6255
-> -            # MEMSIC 3-axis accelerometer
-> -          - memsic,mxc6655
->              # Menlo on-board CPLD trivial SPI device
->            - menlo,m53cpld
->              # Microchip differential I2C ADC, 1 Channel, 18 bit
+-- 
+Jens Axboe
 
