@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867763;
-	b=NTF7eSeSClg8rlljefPMvGLa0BVg7nHy7dvl6w5NK6FLkpDgiSNUaRJE2veIGlD8ZDyN
-	 1DmhiHhL5U3SSuphZXRS2wHXzgUwYjV9EQD5T3we26nIM1uGmbtfE5+ViKeGgUpcr7hnT
-	 m6kJobgEY1oAQO3oxWmByBSAdaWknb+wf6YU79MpvdnzaQjsICXgcscWH8i/PdiCUK17r
-	 YJx/1/UvBlXO0Wk2HXF6HZ25KrV65r/H2zEFhEaChyXmXxBu85uH+6+dv3PSQGPsn81EH
-	 BEBysMPNE7Ev/48Ca8+AWuJttSFDDG22r6KltBkUoZwtqDdGWd3KYhrPuWl5hN3lT5A==
+	t=1797867806;
+	b=kqjDhGRnXard5WVV3TFlMsmu9HWyn2boPPsm7Er840H+XRaS3W+YwHfs28TV3Ju9/8iy
+	 SGOwsyvGMJib7kfHyJ3BIJGqhpErkBz1knKD7ECUsc0kpTwCG3GA+a6AAf+6R3gvhIDEc
+	 lEY4wTsopUIlqKFCBZ9os1IUOQvKd44TmFSI4T166kLc1E34wHNEY9ixBkSMM52DF4Aqw
+	 JOIFZe+ytGKyULbG9ZFkb9UiCUtqkE3z1cuDd1HQXlwc0j8PagTzYbzyWJG59PP1dGID6
+	 lkLnCgssZv5wTzgSGQUVj9w4IyE8tUXRIsES+Zez56HPnXEMZQJew8uwQ+sxEkx6XUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867763;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jj1BpH/zYxqIL2IL3K7kainRYi1dboeGs9WeNNRGMRQ=;
-	b=HECQjlhmbGT8uRemkgJQ+fV2fqLLq/e3ur6YacG16wG1aMgXSdnL1CBsauWza6jAegNS
-	 xc6ZkSIMIh739xKa2k3DjIYBs3FilWyhKInWWblCbwJzFxY6/gunrFmPdEcLreOIB/CZw
-	 oa+ewAcwlnjh5lYDroJfx+8wgDHsvb3SKnDiGqMl1Nof2r4vK0D1mqujkdwp+12jJCyM0
-	 RRUeDS7SakuzRm5m1QzrWKwGRzj2jkgeD9QLfas4prXKdbYhnqbohbwUK3zhvP9lcJq9I
-	 87hFDsZ+aiksi3Ho3jT+aI09HcretVIE3d1DqAsjn8nUOc4LCsYWAc3EZ6+uRArU3IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867806;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Kl6XUiRceZSLYEdYpKLK3qjQW/wkuVNwdZaefTgwYtk=;
+	b=IbCs5LqrwwhdOyasJIRjvzfvuPlbwEmHR7og1pgBK550SHtcMQIiZxyERyf+BExxDD5F
+	 BFs1oMo68hZULDo9/OjOPh5EK1azk/qWpmhCoBDaekvCWBPuof1LKqr17RHUPs/W1Ff4F
+	 Ixj48wePPRVRed51XdeN1yRmgUrrnNOWaSvd4Yh336GBfP24p0gDAsqFVkGd8OztENLNx
+	 wga7/7Wvyqinn/t4AWGZA1PkebuhqUg/elzAbR1KXGCApTbDP6bRF0QEAFFS8W2eN86Gp
+	 s4EpgALoigXfXbuPT5nH25LSAzM/2xxuV5J8BAqelf0lIt8gzVO0YbaplQPES6xQQ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NrgkF/CX";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A88606A31A;
-	Mon, 21 Dec 2026 15:42:43 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LtmzqUrQ;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8E24606A31A;
+	Mon, 21 Dec 2026 15:43:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E24606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrgkF/CX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 114C61F000D9;
-	Mon, 21 Dec 2026 15:42:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797867762;
-	bh=jj1BpH/zYxqIL2IL3K7kainRYi1dboeGs9WeNNRGMRQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NrgkF/CXGAGCBaqQzmDDlyuvi/EFv+e68XqGbnATbftKgycdF1+OtoCybWgl78rRr
-	 olClc6JfY4d/Lkb3gXu8oyWsmfK2mlIYxZwwZYbU187mbeNc9l0BApKw6Jv9gRTqyv
-	 XsjIC3HK00+7AGVD7UekAoTCguV5fvqBetX7VgMcYLHCTZshHX/T+GCoeJJKAWvTw0
-	 9GC2BRJeXJAtGjBOe64Pu0LCqwsjOrcbECxvbHv4HKwJ0GHyYmIsLJ5yhtFmtbHUcQ
-	 ma7vJK6hK/k+hmo7N5DVduePZc0pmzfD9+eeG0LmjtqqQZA1TEWhitYVuRz/NgIN2J
-	 plEFo55vPTUdw==
-Date: Mon, 21 Dec 2026 17:42:35 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Paul Moore <paul@paul-moore.com>, audit@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, Chris Mason <mason@kernel.org>,
-	Willy Tarreau <w@1wt.eu>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
-Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
-Message-ID: <aylI6-6RnJRIuQbD@kernel.org>
-References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LtmzqUrQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=Kl6XUiRceZSLYEdYpKLK3qjQW/wkuVNwdZaefTgwYtk=;
+	b=LtmzqUrQQHTL+BYISdiqQQdphiHkIWqc7aMsK0hOhL6OglO7KZs5G3s3or5Ngu
+	JqfUbEoxs7Q1/TEQMAd5dyfDqb3eqLLMhEkoivOFIxJ3O9rQOYg6uzKCmoZWerby
+	MrCapIWSMIYWf4Z1xq3aSnK8DKPObTatkMOJwC+UKqn5Q=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgAH_BYZSSlrzXOLAA--.52730S2;
+	Mon, 21 Dec 2026 23:43:21 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wBH9FkWSSlrFwwyAQ--.47154S2;
+	Mon, 21 Dec 2026 23:43:20 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To:
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing/hwlat: fix lock order between cpus_read_lock and
+ hwlat_data.lock
+Date: Mon, 21 Dec 2026 23:43:18 +0800
+Message-ID: <179786779898.243262.12154394729774985341@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,52 +63,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+X-CM-TRANSID:Bw4BCgAH_BYZSSlrzXOLAA--.52730S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWxKF4UGF4xKFW3ZF1xGrg_yoW8ur45pr
+	ZxKr9xKrs8GF40va48uayxu348G3yUWayUGFWkX3Z3ZF1jqr42vFZ7tF98X3WYvFyfZrZx
+	WF45Z3sYv3yDXF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBIb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
+	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
+	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
+	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUjjNt3UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OU-2AABs9
 
-On Sun, Dec 20, 2026 at 09:26:08AM -0800, Chris Down wrote:
-> get_cmdline() and /proc/pid/cmdline each have their own code with its
-> own nuances, despite largely doing the same job.
-> 
-> Unfortunately this has caused some divergences over the years. For
-> example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
-> in 2018, but get_cmdline() didn't catch up to that until recently. The
-> two have also come to disagree about tasks that overwrite their
-> arguments, as setproctitle() does.
-> 
-> In terms of archaeology, commit 21a6457a79a0 ("proc: Update get
-> proc_pid_cmdline() to use mm.h helpers") made /proc call get_cmdline(),
-> but get_cmdline() can only fill one buffer from the start of the
-> arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE limit of
-> /proc/$PID/cmdline") gave /proc a reader of its own.
-> 
-> Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
-> iov_iter instead of a user buffer. /proc/pid/cmdline itself doesn't
-> change.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+hwlat_hotplug_workfn() acquires hwlat_data.lock before cpus_read_lock().
+However, stop_single_kthread() and stop_per_cpu_kthreads() hold
+cpus_read_lock() while calling kthread_stop(), and hwlat_cpu_die() calls
+stop_cpu_kthread() -> kthread_stop() under the CPU hotplug write lock,
+waiting for kthread_fn() which acquires hwlat_data.lock.  This creates an
+AB-BA lock inversion between cpu_hotplug_lock and hwlat_data.lock.
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Acquire cpus_read_lock() before hwlat_data.lock in
+hwlat_hotplug_workfn() so the lock order matches CPU hotplug teardown
+and the stop_*_kthread() paths.
 
-> ---
-> v2 at https://lore.kernel.org/r/4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name
-> 
-> v3:
-> 
-> - Send independently since the other two were merged
-> - More comprehensively list the changes (David)
-> 
-> This is based on mm/core's for-next, since it needs "mm/util: don't let
-> get_cmdline() stall on file-backed arguments" and "mm/util: drop
-> FOLL_FORCE from get_cmdline()" from core-7.5.misc, which mainline doesn't
-> have yet.
-> 
->  fs/proc/base.c     | 133 ++--------------------------------
->  include/linux/mm.h |   3 +
->  mm/util.c          | 173 ++++++++++++++++++++++++++++++++++++---------
->  3 files changed, 145 insertions(+), 164 deletions(-)
+Fixes: ba998f7d9531 ("trace/hwlat: Support hotplug operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ kernel/trace/trace_hwlat.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
+index 5be9031f1ffe..07b7c39d7a9f 100644
+--- a/kernel/trace/trace_hwlat.c
++++ b/kernel/trace/trace_hwlat.c
+@@ -508,8 +508,8 @@ static void hwlat_hotplug_workfn(struct work_struct *dummy)
+ 	unsigned int cpu = smp_processor_id();
+ 
+ 	mutex_lock(&trace_types_lock);
+-	mutex_lock(&hwlat_data.lock);
+ 	cpus_read_lock();
++	mutex_lock(&hwlat_data.lock);
+ 
+ 	if (!hwlat_busy || hwlat_data.thread_mode != MODE_PER_CPU)
+ 		goto out_unlock;
+@@ -522,8 +522,8 @@ static void hwlat_hotplug_workfn(struct work_struct *dummy)
+ 	start_cpu_kthread(cpu);
+ 
+ out_unlock:
+-	cpus_read_unlock();
+ 	mutex_unlock(&hwlat_data.lock);
++	cpus_read_unlock();
+ 	mutex_unlock(&trace_types_lock);
+ }
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-Sincerely yours,
-Mike.
+2.43.0
+
