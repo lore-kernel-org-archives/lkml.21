@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873244;
-	b=4odIpGev0BN+9YWyDiTb1KGSkObr6676Vn1q66b8eUeJmGUNBiYNZ+h+5iGXbTYftTXw
-	 1fSMMeOOWTK0vEaOd7X4tWb2IgQQHbMJPcQqwoNLrQ9Zvk5TDNfGIoO+HEfydR1h3bDac
-	 /x2oG4F68pMd+6YD8f8n6f032frTL7CZZ4u3ItYEAKTOietwFuoN2ucd5ACqVV1CsowQP
-	 drfZhaH5QyHdnR1NzG7uM7PiaTwQu9HxWVzyBmr3ngER7sQkI5GoEXCPjFnSqRWgevqSn
-	 0Pgfgjuv8qu4CFFh0dnHSo2obxzUuEi49iAZrw59Pu1CVKESuct11uomoBcGOYWyVmw==
+	t=1797873250;
+	b=pO1yv7CvvGnrjxgQnAY6rxVEj0wmI25ZLbXllBiUnGQkgP3gxNgKcMIcRXQW/6sxrbuE
+	 itO16I9nv2r7ECGbjgCVUFDTrn/rZ8zyKR0F7pUny0jm87+d0WDni56UWzDKrc1XMM5cx
+	 UkLi1DVjSfLu5dg8exnW1TknRMvt+S+ej2Vp0jIrxaH1oMJduCeF+kFRba6k62GGpNeT+
+	 8u+f2Hv2QPjhLRhD/G93aGuGLKRUkBl7BPaogLT3mZqhW3tWddWhawvW/gjKQpUE8K1C4
+	 2l0DSGdMBRFhK0/lurso5UvM+sFpqv6XG90dw5JrumVJAGY1T2LAeqkLAUmvTf4i8rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873250;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=MM7HLfpsBnUxeSz2hdkfAPkJaKEWqLRWc38CfG/SeDs=;
-	b=Bl1uyTTiyz4GcezDDFFGTyqkgKT8gwR1wymSPOIPZ0Y2ZuGCdfrScSXjkMhRXVLyXeab
-	 TueYN2AcUmeewg7ZE5SVKfxrzrT/aqctZQMHbtSeZhWAng6KCI0DIZSWK2lsWiC1/Wee1
-	 oEByvgqDd73Ikex41L3YCLR9+NZf4/ZCSB+4Ou0SW5/GQaJL04NScm4jCLhfXaACwPXtn
-	 WcBFxQngdh2KPoiMcS9B7HoWdG+eLKCuNe8kMVg+zv8qwylIaY+u9qnyg3hHJ6dPz22jY
-	 T/FUxqYkeRZO4zJUSuQdh+SSUmo/HzCTmaAzw3FfcNEMgXWOpEObp0xFmaoWXY6Zl+w==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
+	b=Mg02rcqxTB+BADwqHShO+73LD7+kQ4n7GJmjmSzwEy5/YTH0mrnMXM8ZDNQvL7SUan+3
+	 IzbdmnF4HY2MH6jDyme/mDM3UwiWSvhasthn5gOVqNUGGfaZCsSWeEENKdG7679w4n3Rh
+	 rhoJELoxNjzKworBqqUFeEx58D+UFcfJ8k3wQWbVCfQdkraOtufXdCKIELVLVGlhumsTq
+	 dwliltr5xfElFOV+LV4v6fCYVYq7Dh/QbYTx7arwBaYOaVehHfSkNbEtpSq4hTUPlhjxa
+	 E0qUAkGZOTR0DYPaUORATkio++9Hpurhb5hPi261giryazqcH+jGTfcOk2TWOdJLNZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGFNcjK2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0519606A33E;
-	Mon, 21 Dec 2026 17:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537CB60A2615;
+	Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGFNcjK2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A791F000D9;
-	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AB11F000E4;
+	Mon, 21 Dec 2026 17:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873243;
-	bh=MM7HLfpsBnUxeSz2hdkfAPkJaKEWqLRWc38CfG/SeDs=;
+	s=k20260515; t=1797873249;
+	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WGFNcjK23oUM2iBEFATP5RFnW6XdF1fvpRNt+gvSBEBmzUE3UcM4A0YUojOayRR69
-	 U50gsXE61gFmiPB8ooi81A3Hqvz+rtQ071dN5haxuIMoe5dJJTj02OTgpAichpUUi+
-	 AFhMcsNHrqn9HvF28mZgauB1vLSvNx23Pqja4YFfmp2+B+R5wkwRIe35FlOiBSUYxR
-	 Eqkeks62rVSWKpiFd3H46/Nb6G8gxwz4Me+8Le4nWP+DRP4AuMlO3C4HHGFLcJ9kty
-	 U6mn0yU/IJeE5OUi2j/mP+pKXiigLo91zJyTKqbrYKEgYykv/+7htar3AaJuZttQJW
-	 Ln4ZLMjabB+rw==
+	b=EDRG5mpTUsdZTeAS0got5xoCwn5VOW9Qbmtjyg/RlxxTB7KZ8r5eayurP4aVQ1vTD
+	 YzcKxtkdeaB7ekr0KjXLrwW0TW9J8bIRdRYqeFaHWZrbHjTfCwOujeHgDzRZ8bPKrS
+	 dMsN3BKIBL7RvMIr+CyY5dTjIo0mK0PcgWOFK/FJLmXUQ48VWMRUD+4G62gXSLJNpC
+	 8AbNvVVxsB4c6YJEXObIiONghTlYEpW4pHhf7NbLly1b0Eyql5pBJNIMC1+E1YWr2I
+	 S7PxAwK7rSOfHRIU4QtfEQPzkHh9b6uNdYNxK7TpZCwNqmBC69BgnGZcERh6NVXCUm
+	 pC+5tx7Yd0/Ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Igor Velkov <iav@iav.lv>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: intel-uncore-freq: Add support for rugged Panther Lake
-Date: Mon, 21 Dec 2026 11:49:01 -0500
-Message-ID: <20261221171316.1184659-26-sashal@kernel.org>
+	tglx@linutronix.de,
+	maz@kernel.org,
+	khilman@baylibre.com,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: [PATCH AUTOSEL 7.3-6.1] irqchip/meson-gpio: Allow the GPIO interrupts to wake the system
+Date: Mon, 21 Dec 2026 11:49:04 -0500
+Message-ID: <20261221171316.1184659-29-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,301 +68,341 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Igor Velkov <iav@iav.lv>
 
-[ Upstream commit aa36a3f35df8475c8e3a3a104a789cfdbc9cad71 ]
+[ Upstream commit 5b6e2a46b80ddbc93e72eb4f01519b0c8c3e0ef0 ]
 
-Add uncore frequency support for rugged Panther Lake.
+meson_gpio_irq_chip has neither .irq_set_wake nor IRQCHIP_SKIP_SET_WAKE,
+so enable_irq_wake() fails with -ENXIO for every interrupt routed through
+it, and such an interrupt never gets IRQD_WAKEUP_STATE.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Link: https://patch.msgid.link/20260819173933.1184291-1-sathyanarayanan.kuppuswamy@linux.intel.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+That matters for suspend-to-idle. suspend_device_irqs() keeps only the
+wakeup interrupts enabled; the rest are suspended and masked by the flow
+handler when they first fire. A GPIO interrupt that fires during s2idle
+therefore brings a CPU out of idle once, gets masked, and the system
+sleeps on. For mem the firmware chooses the wakeup sources, and this
+flag changes nothing there.
+
+Set IRQCHIP_SKIP_SET_WAKE, like the other hierarchical irqchips with a
+GIC parent. The GIC sets the same flag, so irq_chip_set_wake_parent()
+would end there anyway.
+
+Tested on ODROID-HC4 with the PCF8563 alarm interrupt routed through this
+controller: with the flag the alarm wakes the board from s2idle 4/4, and
+/sys/power/pm_wakeup_irq names it; without the flag the board stayed in
+s2idle past the alarm until a power cycle (0/5).
+
+Signed-off-by: Igor Velkov <iav@iav.lv>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Assisted-by: LLM
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `aa36a3f35df8` to **v7.3.6** (`1a0388846138`). This tree
-defines rugged Panther Lake as Intel family 6, model `0xe5`, but its
-uncore frequency driver omits that model and returns `-ENODEV`. The
-patch applies cleanly. I compiled the driver before and after the change
-and verified that the new CPU ID is the only difference in the compiled
-match table. This qualifies under the stable rule for adding a device ID
-to an existing driver. [CPU model definitions](/home/sasha/linux-
-cve/arch/x86/include/asm/intel-family.h:154) · [Driver match and
-initialization](/home/sasha/linux-cve/drivers/platform/x86/intel/uncore-
-frequency/uncore-frequency.c:259) · [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+I recommend backporting this to 7.3.6. It's a one-line flag change that
+lets Amlogic GPIO interrupts wake the board from suspend-to-idle, and it
+applies cleanly. I couldn't delete my scratch directory `/tmp/meson-
+wake-lei` (two small lore mbox files); a safety check blocked the `rm
+-r`, so you can remove it yourself.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `platform/x86: intel-uncore-freq`. Action
-`Add`. The stated intent is to support uncore frequency control on
-rugged Panther Lake. |
-| 1.2 Tags | `Signed-off-by: Srinivas Pandruvada
-<srinivas.pandruvada@linux.intel.com>` · `Link:` to the original
-submission · `Reviewed-by: Ilpo Järvinen
-<ilpo.jarvinen@linux.intel.com>` · `Signed-off-by: Ilpo Järvinen
-<ilpo.jarvinen@linux.intel.com>`. These are all four trailers. [Original
-submission](https://patch.msgid.link/20260819173933.1184291-1-
-sathyanarayanan.kuppuswamy@linux.intel.com) |
-| 1.3 Body | The author describes hardware enablement. The message gives
-no affected version, error trace, reproducer, or test result. The
-`-ENODEV` consequence is established by the local code. |
-| 1.4 Hidden fix | The subject is literal. The entire change adds the
-missing model to the driver’s supported-CPU table. |
+**Step 1.1:** Subsystem `irqchip/meson-gpio`. Verb: "Allow". It reads
+like a feature, but the body describes a broken behaviour: wakeup does
+not work.
+Record: [irqchip/meson-gpio] [allow] [let interrupts behind the Amlogic
+GPIO interrupt controller work as wakeup sources]
 
-### Phase 2 — Diff
+**Step 1.2:** Tags:
+- Signed-off-by: Igor Velkov (author), Thomas Gleixner (irqchip
+  maintainer, through tip `irq/drivers`)
+- Reviewed-by: Neil Armstrong (Amlogic platform maintainer)
+- Assisted-by: LLM
+- Link: the v2 posting on patch.msgid.link
+- No Fixes:, Cc: stable, Reported-by: or Tested-by: in the commit itself
+  (expected for this review).
+- On lore there is also a Tested-by from Shigeaki Asai on a second
+  board, posted after the commit was applied.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/platform/x86/intel/uncore-
-frequency/uncore-frequency.c`, **+1/−0**. One hunk changes the
-`intel_uncore_cpu_ids[]` initializer. No function body changes. |
-| 2.2 Before and after | Before the patch, model `0xe5` has no matching
-entry and `intel_uncore_init()` exits before registering the frequency
-controls. Afterward, it passes the CPU-model check and proceeds through
-the existing initialization path. |
-| 2.3 Mechanism | The adjacent `INTEL_PANTHERLAKE_L` entry matches model
-`0xcc`. `x86_match_cpu()` compares the model number, so that entry
-cannot match `0xe5`. The new entry supplies the distinct model with the
-same match options and `NULL` driver data. [CPU
-matcher](/home/sasha/linux-cve/arch/x86/kernel/cpu/match.c:36) |
-| 2.4 Quality and risk | The compiled table grew from 32 to 33 valid
-entries. Removing the new entry from the comparison produced a byte-for-
-byte match with the original table, including its terminator. The
-remaining uncertainty is how the existing register accesses behave on
-physical rugged Panther Lake hardware. |
+Record: maintainer sign-off plus platform-maintainer review. A second
+tester exists on the list.
 
-### Phase 3 — Git history
+**Step 1.3:** The chip has neither `.irq_set_wake` nor
+`IRQCHIP_SKIP_SET_WAKE`. So `enable_irq_wake()` returns -ENXIO for every
+interrupt routed through it, and `IRQD_WAKEUP_STATE` is never set.
+- During s2idle, `suspend_device_irqs()` therefore suspends these
+  interrupts.
+- When one fires, the flow handler masks it and the system stays asleep.
+- Test result: without the patch the board stayed in s2idle until a
+  power cycle (0/5). With it, the board woke 4/4.
+- The commit states mem suspend is unaffected, because the firmware
+  picks the wakeup sources there.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and provenance | `a229809c18926` added the adjacent Panther
-Lake-L entry, first present in v6.18. `dedcf8e104414` defined rugged
-Panther Lake’s `0xe5` ID, first present in v7.2. Both are ancestors of
-this checkout. There is no removal or regression to attribute to the
-earlier Panther Lake-L addition. |
-| 3.2 Introducing commit | No `Fixes:` trailer. The relevant
-prerequisite is the rugged model definition, verified directly in the
-header and its introducing commit. |
-| 3.3 File history | The local file’s most recent change,
-`27171859d5c57`, changes how `uncore_pm_notify()` continues restoring
-limits on resume. Its hunk is separate from the match table. Earlier
-commits also added client processors through this table. |
-| 3.4 Author | `MAINTAINERS` lists Srinivas Pandruvada as the Intel
-Uncore Frequency Control maintainer. His path-limited history includes
-frequency-status handling and domain reporting. Ilpo Järvinen is a
-listed x86 platform-driver maintainer. [Uncore
-maintainership](/home/sasha/linux-cve/MAINTAINERS:13523) · [Platform
-maintainership](/home/sasha/linux-cve/MAINTAINERS:29629) |
-| 3.5 Prerequisites | `INTEL_PANTHERLAKE_R`, `X86_MATCH_VFM`, the table,
-and its consumer are all present locally. The candidate builds
-standalone against this checkout. |
+Record: the bug is that wakeup-enabled interrupts cannot wake the system
+from s2idle, so the device needs a power cycle. The root cause is a
+missing flag on the irq_chip, present since the driver was added.
 
-### Phase 4 — Mailing-list evidence
+**Step 1.4:** This is a bug fix dressed as "Allow". `enable_irq_wake()`
+always failing, and drivers' wakeup-source setup silently doing nothing,
+is broken behaviour, not a missing feature.
+Record: a hidden bug fix (broken wakeup / missing chip capability flag).
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1, submitted August 19, 2026. The retrieved thread
-contains the patch and Ilpo Järvinen’s September 17 acknowledgment.
-Neither message raises a technical objection, requests a revision, or
-nominates the patch for stable. [Original
-thread](https://lore.kernel.org/platform-driver-
-x86/20260819173933.1184291-1-
-sathyanarayanan.kuppuswamy@linux.intel.com/) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/17/1946) |
-| 4.2 Recipients | `b4 dig -w` identified submitter Kuppuswamy
-Sathyanarayanan, Hans de Goede, Ilpo Järvinen, Srinivas Pandruvada,
-`platform-driver-x86`, and `linux-kernel`. Ilpo supplied the recorded
-review. |
-| 4.3 Bug report | The `Link:` identifies the patch submission. The
-thread and targeted archive search yielded no separate user report,
-affected-user count, crash, or hardware test result. |
-| 4.4 Series | The maintainer identified it as patch 1/1. A
-contemporaneous rugged Panther Lake PMC patch modifies a different
-driver. The uncore change compiles independently of it. |
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-accessible results. Direct stable-archive searches returned HTTP 403 or
-404, so the broader stable-list history is **unverified**. It carries no
-weight in the verdict. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1:** One file, `drivers/irqchip/irq-meson-gpio.c`, +1/-1. Only
+the `meson_gpio_irq_chip` static initializer changes.
+Record: a one-line, single-file surgical change.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed symbols | Only `intel_uncore_cpu_ids[]` changes. |
-| 5.2 Consumers | `intel_uncore_init()` passes the table to
-`x86_match_cpu()`. `MODULE_DEVICE_TABLE(x86cpu, ...)` also exposes it
-for module alias generation. The runtime lookup occurs during driver
-initialization. |
-| 5.3 Callees | After a successful match, initialization allocates per-
-die state, calls `uncore_freq_common_init()`, installs CPU-hotplug
-callbacks, and registers a power-management notifier. The existing read
-and write callbacks access the uncore frequency registers. |
-| 5.4 Reachability | Built-in initialization or module load reaches the
-CPU check. On success, the CPU-online callback calls
-`uncore_freq_add_entry()`, which creates the per-die sysfs group. Users
-can then read the frequency limits, and authorized writers can set them.
-[CPU-online callback](/home/sasha/linux-
-cve/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c:149)
-· [Sysfs entry creation](/home/sasha/linux-
-cve/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-
-common.c:265) |
-| 5.5 Similar patterns | Panther Lake-L, Wildcat Lake, and Nova Lake
-already use `X86_MATCH_VFM(..., NULL)` in the same table. The compiled
-rugged entry matches the Panther Lake-L entry in every field except
-model. |
+**Step 2.2:** Before the change, `.flags = IRQCHIP_SET_TYPE_MASKED`.
+After it, `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`. The only
+effect is in `set_irq_wake_real()` (`kernel/irq/manage.c:838-850`): it
+now returns 0 early instead of -ENXIO.
+Record: `enable_irq_wake()`/`disable_irq_wake()` on these interrupts now
+succeed and set or clear `IRQD_WAKEUP_STATE`.
 
-### Phase 6 — Local applicability
+**Step 2.3:** This is a hardware-support/logic fix: a missing irqchip
+capability flag.
+- I checked `suspend_device_irq()` in `kernel/irq/pm.c`. When
+  `irqd_is_wakeup_set()` it sets `IRQD_WAKEUP_ARMED` and leaves the
+  interrupt enabled.
+- Otherwise it marks it `IRQS_SUSPENDED` and calls `__disable_irq()`.
+- So without the flag, no meson GPIO interrupt can ever be armed for
+  wakeup.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. The header defines `INTEL_PANTHERLAKE_R`; the
-unpatched driver’s compiled table has no entry for it. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted the upstream diff against the checkout. Temporary
-builds of the original and patched driver and common code both succeeded
-with `CONFIG_INTEL_UNCORE_FREQ_CONTROL=m`. No source adjustment was
-needed. |
-| 6.3 Equivalent fix | The local table, its compiled contents, and a
-path-limited history search show no equivalent rugged entry. The local
-resume fix addresses a different path. |
+A related symptom: `irq_set_irq_wake(..., 0)` WARNs ("Unbalanced IRQ %d
+wake disable") when `wake_depth == 0`. Any driver that ignores the
+failed enable and then calls disable on resume would hit that WARN. I
+inferred this from the code and did not see it reported.
+Record: [missing chip flag] [wakeup arming impossible, so s2idle wake
+fails]
 
-### Phase 7 — Subsystem context
+**Step 2.4:** The fix is obviously correct.
+- About 40 irqchips in this tree set `IRQCHIP_SKIP_SET_WAKE`. That
+  includes hierarchical GIC children such as `irq-ls-extirq.c`, with
+  exactly `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`, and `irq-
+  mtk-sysirq.c`.
+- The GIC parent sets the same flag (`irq-gic.c:892/909`, `irq-
+  gic-v3.c:1521/1540`).
+- Regression risk is very low. The only behaviour change is that
+  interrupts the drivers or DT deliberately marked as wakeup now
+  actually stay armed, which is the documented intent.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** This is the Intel x86 platform
-driver for uncore frequency limits. The added match concerns one CPU
-model. |
-| 7.2 Activity | The last 20 commits under `uncore-frequency/` include
-CPU-hotplug fixes, resume handling, sysfs changes, and CPU ID additions.
-The directory has active maintenance. |
+Record: minimal and matches the established pattern. Very low regression
+risk.
 
-### Phase 8 — Impact and risk
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of rugged Panther Lake with the x86-64
-uncore frequency driver built in or enabled as a module. The checkout’s
-current `.config` disables the driver, so I enabled it explicitly for
-the isolated build. |
-| 8.2 Trigger | The omission takes effect every time the driver
-initializes on this model and reaches the CPU check. Timing and user
-input play no role. Direct module loading requires `CAP_SYS_MODULE`. The
-driver also returns early when it detects a hypervisor. |
-| 8.3 Severity | **MEDIUM for affected users.** The driver cannot
-provide its existing `min_freq_khz` and `max_freq_khz` controls on this
-model. The investigated evidence establishes loss of that interface,
-with no reported crash, corruption, or security impact. [Documented
-controls](/home/sasha/linux-cve/Documentation/admin-
-guide/pm/intel_uncore_frequency_scaling.rst:32) |
-| 8.4 Trade-off | **High benefit on the target hardware, low regression
-risk.** One exact model match enables the existing driver path. The
-binary comparison verifies preservation of every older match. Runtime
-operation on the target silicon remains unverified. |
+**Step 3.1:** `git blame` shows the whole `meson_gpio_irq_chip`
+initializer comes from 215f4cc0fb2086 (Jerome Brunet, 2017-09, the
+original driver, around v4.15). The missing flag has been there since
+the driver was added.
+Record: the bug dates from the driver's introduction (around v4.15) and
+is present in this tree.
 
-### Phase 9 — Stable-rule decision
+**Step 3.2:** No Fixes: tag. The effective origin is 215f4cc0fb2086,
+which is in this tree.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | In favor are the demonstrable model mismatch,
-the existing driver and prerequisite, maintainer review, clean
-application, successful builds, and isolated binary change. The limits
-are the narrow hardware population and lack of an on-silicon test. |
-| 9.2 Rules | The six criteria are recorded below. |
-| 9.3 Exception | **Device ID addition to an existing driver.** The
-local stable rules expressly accept an ID-only change. [Applicable
-rule](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 Decision | Backport the one-line upstream change to this checkout.
-No prerequisite backport or adaptation is needed. |
+**Step 3.3:** Recent file history is SoC additions (A9, S6/S7, A4/A5,
+C3, T7), one register fix (e8d3dcdf9f576) and treewide conversions. None
+of them touch the flags line.
+Record: standalone, no prerequisites.
 
-| Criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** for the ID change. The
-target objects compiled and the compiled-table comparison verified the
-intended match. Physical frequency reads and writes were not tested. |
-| 2. Real user issue or device ID | **PASS** under the explicit device-
-ID clause. The missing match also explains the unavailable driver
-interface. |
-| 3. Serious crash, security, or integrity issue | **FAIL** as a
-serious-bug claim. The device-ID exception independently qualifies the
-patch. |
-| 4. Small and contained | **PASS** — one initializer added in one
-driver file. |
-| 5. No new feature implementation or API | **PASS** — the model uses
-the driver’s existing operations and sysfs attributes. |
-| 6. Applies to the local tree | **PASS** — clean applicability check
-and successful targeted builds. |
+**Step 3.4:** The author has no other commits in this area in the local
+tree. The patch was reviewed by the Amlogic maintainer (Neil Armstrong)
+and applied by the irqchip maintainer (Thomas Gleixner).
 
-### Verification
+**Step 3.5:** No dependencies. `IRQCHIP_SKIP_SET_WAKE` has existed for
+many years.
 
-- **Phase 1.** Located the exact subject on `origin/master`. `git show`
-  verified the SHA, author, body, and four trailers.
-- **Phase 2.** `git show --numstat --patch` verified the single
-  insertion. Read the match macro, both model constants, the matcher,
-  and the initialization return path.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, and `git show` on the model-definition and
-  neighboring-ID commits. `git merge-base --is-ancestor` established
-  their presence in `HEAD` and bounded their first releases. Checked
-  both maintainership entries.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read both messages from the saved mbox and checked archive searches
-  for reports, related patches, and stable discussion. The mbox supplied
-  the original thread when direct web retrieval failed.
-- **Phase 5.** Semcode was unavailable. `git grep` and direct source
-  inspection traced the table through module initialization, CPU
-  matching, hotplug setup, per-die registration, sysfs creation, and
-  register access.
-- **Phase 6.** Checked `HEAD`, the Makefile, `.config`, the local table,
-  and related file history. Ran `git apply --check`, then built original
-  and patched objects from temporary copies of `HEAD`. Used `objdump`
-  and `objcopy` to compare the table records. The checkout’s driver
-  files remained clean.
-- **Phase 7.** Read `MAINTAINERS`, driver Kconfig, and the last 20 path-
-  limited subsystem commits to verify scope and activity.
-- **Phase 8.** Checked the hypervisor guard, module-loading capability
-  check, sysfs attribute modes, and frequency-control documentation.
-  `/proc/cpuinfo` identified the test host as AMD. **Unverified:**
-  runtime behavior on rugged Panther Lake and the number of affected
-  installations.
-- **Phase 9.** Checked the six criteria against the local stable rules
-  and the preceding evidence. The deciding facts are the exact missing
-  CPU ID, successful local application and build, and the device-ID
-  exception.
+## Phase 4: Mailing list
+
+**Step 4.1:** `b4 dig -a` found v1 (2026-10-08) and v2 (2026-10-10, the
+applied version, picked up by tip-bot2 into `irq/drivers` on
+2026-10-15). I read both threads through lei.
+- **v1 review:** Neil Armstrong said the code "sound[s] valid". He
+  questioned the test claim, because BL301 firmware picks the wake GPIOs
+  for mem suspend.
+- **Author's reply:** the test was s2idle, not mem. He explained the
+  genirq mechanism (interrupt suspended, then masked by the flow handler
+  on first fire, `pm_system_irq_wakeup()` never called). v2 reworded the
+  message accordingly and repeated the negative test 0/5.
+- **v2:** Neil gave Reviewed-by.
+- **Shigeaki Asai, 2026-10-19:** Tested-by on an ODROID-GO Ultra
+  (S922X). The RK818 RTC alarm woke the board from s2idle 4/4 and the
+  RK817 power key 3/3; neither woke it without the patch.
+- **sashiko-bot on v1:** suggested also adding
+  `IRQCHIP_MASK_ON_SUSPEND`. That concerns the existing handling of non-
+  wakeup interrupts, which this patch does not change. Nobody NAKed the
+  patch.
+
+Record: two revisions, the applied one is the latest. Maintainer review,
+two independent hardware tests on different boards, no objections.
+
+**Step 4.2:** Neil Armstrong (Amlogic) reviewed it and tglx applied it,
+so the right maintainers were involved.
+
+**Step 4.3:** No separate bug report. The reproduction is in the commit
+(HC4 0/5 vs 4/4) and in the GO Ultra test.
+
+**Step 4.4:** A single patch, not part of a series.
+
+**Step 4.5:** A lei search of the stable list by subject only returned
+unrelated release and review mails. There is no stable-specific
+discussion.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** No function bodies change, only the `meson_gpio_irq_chip`
+flags.
+
+**Step 5.2:** The chip is used for every interrupt whose DT `interrupt-
+parent` is `&gpio_intc`. 36 Amlogic DT files do this (PHYs, PMICs, RTCs,
+keys, Wi-Fi and so on). Callers of `enable_irq_wake()` include
+`device_init_wakeup()`/`dev_pm_set_wake_irq()` users, gpio-keys, RTC
+drivers and PMIC drivers.
+
+**Step 5.3:** `set_irq_wake_real()` is the only consumer of the flag on
+this path.
+
+**Step 5.4:** The path is reachable from userspace: `echo freeze >
+/sys/power/state` (s2idle) with a device wakeup-enabled through sysfs or
+DT. The bug triggers on any s2idle attempt with such a device.
+
+**Step 5.5:** The same flag is used by many sibling GIC-child irqchips;
+meson-gpio was an outlier.
+
+## Phase 6: Local tree (v7.3.6)
+
+**Step 6.1:** `git describe` gives v7.3.6. The local file blob is
+`91a9c337fe6d9`, exactly the patch's pre-image index, and the buggy
+initializer is there unchanged.
+
+**Step 6.2:** `git apply --check` passes. It applies cleanly.
+
+**Step 6.3:** The flag is not set locally and no alternative fix exists.
+Upstream there are no follow-ups or reverts between 5b6e2a46b80dd and
+v7.4-rc5.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** `drivers/irqchip`, the Amlogic GPIO interrupt controller.
+It is platform-specific but used by many Amlogic SBCs, TV boxes and
+handhelds (ODROID C4/HC4/N2/GO Ultra, Khadas, and others).
+
+**Step 7.2:** The driver is moderately active (new SoC IDs). The
+irq_chip definition itself has not changed since 2017.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Users of Amlogic arm64/arm boards that use s2idle with a
+GPIO-routed wakeup source.
+
+**Step 8.2:** Triggered by entering s2idle with a wakeup-enabled device
+behind gpio_intc. It is deterministic, not a race. Root is needed to
+start the suspend.
+
+**Step 8.3:** The board does not wake from s2idle (RTC alarm, power key
+and the like are ignored) and needs a power cycle, according to the
+commit and the tester. That is effectively a hang, so HIGH severity for
+affected users. A possible "Unbalanced IRQ wake disable" WARN is a
+secondary, unverified effect.
+
+**Step 8.4:**
+- **Benefit:** medium to high for affected boards. Wake from s2idle
+  works only with this patch.
+- **Risk:** very low. One flag, the same as the GIC parent and dozens of
+  sibling chips. It only affects interrupts that are explicitly wakeup-
+  enabled, and it changes nothing for mem suspend.
+
+## Phase 9: Synthesis
+
+**Step 9.1:**
+- **For:** a real, reproducible bug (a board stuck in s2idle until power
+  cycle), verified on two different boards by two people. One line,
+  obviously correct, follows the established pattern, reviewed by the
+  platform maintainer and applied by the irqchip maintainer. The bug has
+  existed since about v4.15 and is present here, and the patch applies
+  cleanly.
+- **Against:** it can be read as enabling a capability, and it is
+  limited to one platform.
+- **Unresolved:** whether any in-tree driver hits the unbalanced wake-
+  disable WARN today. This does not affect the decision.
+
+**Step 9.2:**
+1. Obviously correct and tested: PASS (one flag; tested 4/4 vs 0/5 on
+   HC4, plus GO Ultra Tested-by)
+2. Fixes a real bug: PASS (s2idle wakeup silently broken)
+3. Important issue: PASS (system does not wake, needs power cycle; a
+   hang-equivalent for the user)
+4. Small and contained: PASS (+1/-1)
+5. No new features or APIs: PASS (no new API; it makes the existing
+   wakeup API work on this chip)
+6. Applies to the local tree: PASS (pre-image blob identical, `git apply
+   --check` clean)
+
+**Step 9.3:** Close to the hardware workaround/quirk category: a missing
+irqchip capability flag for existing hardware.
+
+**Step 9.4:** Backport it to 7.3.y.
+
+## Verification
+- [Phase 1] Read the commit through `git show 5b6e2a46b80dd` (upstream,
+  `git describe --contains` gives pm-7.4-rc1-2~10^2~15, so in 7.4-rc1).
+  Tags as listed above.
+- [Phase 2] Diff: one-line `.flags` change in `meson_gpio_irq_chip`.
+  `kernel/irq/manage.c:838-850` confirms the -ENXIO without the flag.
+  `irq_set_irq_wake()` read: WARN on unbalanced disable.
+- [Phase 2] `kernel/irq/pm.c` `suspend_device_irq()` read: only
+  `irqd_is_wakeup_set()` interrupts stay armed.
+- [Phase 2] grep: GIC (`irq-gic.c`, `irq-gic-v3.c`) and about 40
+  irqchips set `IRQCHIP_SKIP_SET_WAKE`; `irq-ls-extirq.c` uses the
+  identical flag combination.
+- [Phase 3] `git blame`: the initializer comes from 215f4cc0fb2086
+  (2017-09, original driver).
+- [Phase 3] `git log -- drivers/irqchip/irq-meson-gpio.c`: no
+  prerequisites, no conflicting changes. `git log
+  5b6e2a46b80dd..origin/master` on the file: no follow-ups or reverts up
+  to v7.4-rc5.
+- [Phase 4] `b4 dig -c 5b6e2a46b80dd -a`: v1 (2026-10-08), v2 applied
+  via tip `irq/drivers`.
+- [Phase 4] lei fetch of both threads: Neil's v1 concern answered, Neil
+  R-b on v2, Shigeaki Asai Tested-by on S922X, sashiko-bot's
+  MASK_ON_SUSPEND suggestion (concerns existing behaviour), no NAKs.
+- [Phase 4] lei search of the stable list by subject: only unrelated
+  release and review mails, no discussion of this patch.
+- [Phase 5] 36 Amlogic DT files use `interrupt-parent = <&gpio_intc>`.
+  The HC4 DT has the pcf8563 with `wakeup-source`.
+- [Phase 6] `git describe HEAD` = v7.3.6. Local blob `91a9c337fe6d9`
+  matches the patch pre-image. `git apply --check` is clean.
+- UNVERIFIED: whether a current in-tree driver on meson hits the
+  "Unbalanced IRQ wake disable" WARN; not used for the decision.
 
 **YES**
 
- drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/irqchip/irq-meson-gpio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c
-index c44e7e38cae25..3602b370177ed 100644
---- a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c
-+++ b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c
-@@ -257,6 +257,7 @@ static const struct x86_cpu_id intel_uncore_cpu_ids[] = {
- 	X86_MATCH_VFM(INTEL_ARROWLAKE_H, NULL),
- 	X86_MATCH_VFM(INTEL_LUNARLAKE_M, NULL),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L, NULL),
-+	X86_MATCH_VFM(INTEL_PANTHERLAKE_R, NULL),
- 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L, NULL),
- 	X86_MATCH_VFM(INTEL_NOVALAKE, NULL),
- 	X86_MATCH_VFM(INTEL_NOVALAKE_L, NULL),
+diff --git a/drivers/irqchip/irq-meson-gpio.c b/drivers/irqchip/irq-meson-gpio.c
+index 91a9c337fe6d9..e0329ef5e4a21 100644
+--- a/drivers/irqchip/irq-meson-gpio.c
++++ b/drivers/irqchip/irq-meson-gpio.c
+@@ -538,7 +538,7 @@ static struct irq_chip meson_gpio_irq_chip = {
+ #ifdef CONFIG_SMP
+ 	.irq_set_affinity	= irq_chip_set_affinity_parent,
+ #endif
+-	.flags			= IRQCHIP_SET_TYPE_MASKED,
++	.flags			= IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE,
+ };
+ 
+ static int meson_gpio_irq_domain_translate(struct irq_domain *domain,
 -- 
 2.53.0
 
