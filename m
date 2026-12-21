@@ -1,67 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875075;
-	b=f8eWSDi+NQkZ7Qj84NxgHQ63d0d3z76F0PqFZ/y1eHU+Bfgl+0f2FyN7B6ymeOnPRVRN
-	 oIoaGaSuHuhu63CaS76PjiCzNv3O0igm6xaB5BurBAY0As2jFyGzLTxRANyBio65whiL4
-	 8SpRHLDNAzIQrMB30c5H17rR2kWS3xuqjiH2xcLEFknlKLiQZHJ8WWBDKoLTMMslRg++j
-	 HGOt98hHu/Zi5c6CtX9lnwcs/Gr6m3xYlNIrWZ/uXNOtefx7fapv5elz4/hHM48A6LPWU
-	 vLwWwDQowUpzQV7T+d3YJ/0zESHaIiYlcCo9I82160Vco3h6TPDOe1CfLJuULggmJzQ==
+	t=1797875077;
+	b=dVl2pF8RQkwNjntPgqLbNevKFa9Y7aG+I4erckixoHMGrKXh7d9j6kqIxdPiQmuqwLkz
+	 i4pka7gBCz0YEdaSPmbR3leebJd8pvqXGfbfD4FJez+FLxegx97ETpgYayv1UBApyQ1g3
+	 6p+ERa5f5QAjke/iZ6q1ZY+6UtizC5mMzJO8YOfF9Zh5pI2MZP1pHaqQTAzvJO26EUnAf
+	 Ccwib2VXW6zwZWtJeWomcGY/lvxdph9XE/jLaGCi3v08BzGGn4Xx5UXWoNxr3qndbmRZF
+	 uH1/IyMIbSOP5aan4sl3kudt89IPeD6Yan8MiRNMbCXZGXXgP2Oy8wh5D2kjgO6BbmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RBzEK93/bzv9Wq1CgouZiGCXMtJZFDn3ZjMzae6OK34=;
-	b=gt3UlEWII6BXTXQ2sZorsWy/CtcXZkKveUyJeKL+0b9bptdLj/QHiSKwfH0urlS8YHjJ
-	 quGnIBFwevBefvJbaE4Mi1WkHZvyBSBJvZmuvSlbwhnhQ3uaxyUBoTZHB3plBXAPn+aRS
-	 asb+Pj6ZQnNddNLOCYgb9XvyhksruYI0rBJzuQovTpPD2+ujcQW7g1B6804MB3XMugumV
-	 9fxE+ybqGQMPQ//5rCInPI8qXVCsU6a+Qixt84Po2NHbQNuaqWzJIAhpIt4elXWShxVDs
-	 YiG9m8HPInmuMTeYI6jXvK6siQjiZc8m2LCw4caDFDEdsyR740Q5LAdWNBj/V9XClLQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=2/KZdA19RgalqjoDdx8jTpM59s6K3MRm8vnuT4wNPnI=;
+	b=lmarZRBl8oXImKj+tMVgdw8dEj4ODADA0MbTlrb1Mr3FTMkkQIxNjdAVxFEL2wUlwl1+
+	 ipWe4IFSMQUNPmIaR5RtHzkelJRwnUl+9VW3HmX0httj1/z7Hv888P2BDdj+tgYI7sKit
+	 Kotqt6dM8P6HHMH2vEBbLRsibYNBZuaGhL9JhUIoAXl1BU76qUgHsTXcLTT6FC6cvAKbg
+	 Z49g0ylGQsRLJXXxyoAFV3mSfV3iwAByk9gWv4AN+yfkMazNu+fXDUZKdGqH7G9bv/PSo
+	 /cEZhuVbPQCEHw02roZ0iz4w8DRGynjVDp8CMfrscaNQko04UIRUCqAEPLG+v0OwU/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4D+CoHk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ov4/3BvT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5956073D1F;
-	Mon, 21 Dec 2026 17:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00686178E6A;
+	Mon, 21 Dec 2026 17:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4D+CoHk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB1F61F00AEB;
-	Mon, 21 Dec 2026 17:44:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ov4/3BvT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C517D1F000DB;
+	Mon, 21 Dec 2026 17:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875074;
-	bh=RBzEK93/bzv9Wq1CgouZiGCXMtJZFDn3ZjMzae6OK34=;
+	s=k20260515; t=1797875077;
+	bh=2/KZdA19RgalqjoDdx8jTpM59s6K3MRm8vnuT4wNPnI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e4D+CoHkFeR2sUM067nPK4H91fuuBhpx93zyxVQw1h+6UB4qZ0gIU3Gm3UE4mYo59
-	 9ReIOkxStFSO9M0F8hB6l6PJeIgvhrca6yv9N4RZ+440Fmsx2vu3Fu22BrwwD/+Wqs
-	 S369yggQIVQLBbQa5y9rwGjh4XcSln1dYosi6Qr2j1g7BRc/FghHKIz2LpMs+FU6rt
-	 7pm6B5QzJo1aNG8chxGw11Dy+TqDdlAbXRlL2oNbVnDoUmelMvbJ/WCCP+bLSbhLQv
-	 /5rfAocAYZSyVQiWnoLIXPXAZWBv4Oou+W0llpBIA9bX+lQ7oDkXP3mRH0SnIebSwL
-	 g5g+mpD/7LZeg==
+	b=Ov4/3BvTifw+hQzgabm9XR0jQ2H1w/YKqM701lGcAs3rQE4y30nJxCXSBHHtTVjIu
+	 M9t7fxvS/7nom2AhoXM5Q0S3H+IP2snPk1c3VQUVu+dz4q9Vn6kvEyR1g4WvE6dyHV
+	 bxxJWJ0LKmHTtaom8rNppx5yfVXDiw4xTuu7Lgk9Nyt2VnNzBCGo7OfFw0qplhIqmi
+	 tDD3OG5BMuRrv1CUH5owV8JDN6nt3UtJ9DD3KhHRgy27EzsUNH7jaB1rj8ZILyRZAz
+	 vAKjTt5EngL73qZEcVICOqRTrpg1gtNtG8SMV5Fcok4whxy33VaZ3RQIMfqq1TkcTM
+	 DNttrROp+gQQQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alvin Lee <Alvin.Lee2@amd.com>,
-	Ilya Bakoulin <ilya.bakoulin@amd.com>,
-	George Zhang <george.zhang@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	lgirdwood@gmail.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Enable double buffering for DSCCLK updates
-Date: Mon, 21 Dec 2026 12:05:41 -0500
-Message-ID: <20261221171316.1184659-1026-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] regulator: rpi-panel-attiny: Fix probe failure after a host cold boot
+Date: Mon, 21 Dec 2026 12:05:43 -0500
+Message-ID: <20261221171316.1184659-1028-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,381 +66,220 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alvin Lee <Alvin.Lee2@amd.com>
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 
-[ Upstream commit f670603d372a6205a5ab26a678cf7792a14697b3 ]
+[ Upstream commit ba83dd4a47bb47da3d2791b2ad6cd816a851b5d0 ]
 
-[Description]
-Double buffering needs to be enabled for DSCCLK updates otherwise
-a frame of underflow could occur when updating the DSC pipe config
-or DSC clock.
+attiny_i2c_probe() reads REG_ID with attiny_i2c_read(), a function added
+in commit e4a7e3f741f7 ("regulator/rpi-panel-attiny: Use two
+transactions for I2C read") specifically for fixing REG_ID read failures
+at probe.
 
-Reviewed-by: Ilya Bakoulin <ilya.bakoulin@amd.com>
-Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
-Signed-off-by: George Zhang <george.zhang@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+On TI's BeagleY-AI (but also on other TI boards tested) with the
+Raspberry Pi 7-inch touchscreen, the first I2C transfer to the attiny
+after a cold boot of the board usually fails, so the probe fails.
+Retrying the transfer once fixes the problem.
+
+It is unclear why this happens, but as the earlier commit adding
+attiny_i2c_read() shows, attiny seems to have i2c issues. It is not out
+of the question that the issue could be on the TI i2c side, but as the
+other i2c peripherals (like sensors) work fine, adding this workaround
+to attiny driver feels sensible.
+
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Link: https://patch.msgid.link/20261016-attiny-probe-fix-v1-1-96337ba58dfa@ideasonboard.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f670603d372a6` to the checked-out Linux v7.3.6 tree.** Its
-DCN6 driver programs all four Display Stream Compression (DSC) clock
-instances without first enabling double buffering. AMD identifies a
-concrete consequence: a pipe or clock update can underflow for one
-frame. The patch adds one masked register write per instance. It applies
-cleanly, and both the patched clock implementation and its register-
-table consumer compiled against this checkout. [Original
-patch](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151485.html) · [Local clock
-implementation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c:72)
+## Analysis: regulator: rpi-panel-attiny: Fix probe failure after a host
+cold boot
 
-### Phase 1 — Commit message
+Upstream commit: ba83dd4a47bb4 (first in v7.4-rc1). Tree checked here:
+**v7.3.6**.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display` is the subsystem. “Enable” is the
-action. The stated intent is to double-buffer DSCCLK updates. |
-| 1.2 Tags | `Reviewed-by: Ilya Bakoulin <ilya.bakoulin@amd.com>` ·
-`Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>` · `Signed-off-by: George
-Zhang <george.zhang@amd.com>` · `Tested-by: Dan Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all five trailers. |
-| 1.3 Body | Alvin Lee attributes a possible single frame of underflow
-to updating the DSC pipe configuration or clock without double
-buffering. The message gives no affected version, trace, occurrence
-rate, or reproduction procedure. |
-| 1.4 Hidden fix | “Enable” describes using a hardware control to
-correct existing display behavior. The body explicitly identifies the
-failure it prevents. |
+### Phase 1: Commit message
+- **1.1** Subsystem `regulator: rpi-panel-attiny:`. Verb "Fix". Claimed
+  intent: make probe stop failing after a cold boot of the host.
+- **1.2** Tags: author's SoB (Tomi Valkeinen), `Link:` to the
+  patch.msgid thread, SoB from Mark Brown (regulator maintainer). There
+  is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3** On TI BeagleY-AI and other TI boards with the Raspberry Pi 7"
+  touchscreen, the first I2C transfer to the ATtiny after a cold boot
+  usually fails. `attiny_i2c_probe()` then fails and the panel's
+  power/backlight regulator never comes up, so the display does not
+  work. Retrying the transfer once fixes it. The author does not know
+  the root cause; it may be in the ATtiny or in the TI I2C controller.
+  The commit refers to e4a7e3f741f7, an earlier workaround for flaky
+  REG_ID reads in the same function.
+- **1.4** This is not a hidden fix. It is an openly stated hardware
+  workaround.
 
-### Phase 2 — Diff
+### Phase 2: Diff
+- **2.1** One file, +6 lines (4 of them a comment, 2 of code), no
+  removals. Only `attiny_i2c_read()` changes. It is a single-file
+  surgical change.
+- **2.2** Before: if the address-write `i2c_transfer()` fails, the
+  function returns -EIO at once. After: a failed write is retried once,
+  and -EIO is returned only if the retry also fails. The read phase is
+  unchanged.
+- **2.3** Category (h), a hardware workaround (retry quirk). Without it,
+  probe returns -EIO (`drivers/regulator/rpi-panel-attiny-
+  regulator.c:304-307`). That is not -EPROBE_DEFER, so the driver core
+  never retries and the device stays dead until a manual rebind.
+- **2.4** The change is obviously correct. `i2c_transfer()` returns the
+  number of messages sent or a negative errno, and the retry uses the
+  same check as the original. The only cost is one extra failed transfer
+  when the device is truly absent. It adds no locking and no state.
+  Regression risk is close to zero.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `dcn20/dcn20_dccg.h` **+4/−0**, `dcn60/dcn60_dccg.c`
-**+4/−0**, `dcn60/dcn60_dccg.h` **+4/−0**. All three are under
-`drivers/gpu/drm/amd/display/dc/dccg/`. Only `dccg60_set_dto_dscclk()`
-changes executable behavior. |
-| 2.2 Hunk behavior | The shared header adds four fields to the internal
-shift and mask structures. The DCN6 header maps each field to
-`DSCCLK_DTO_CTRL`. In the four C hunks, cases 0, 1, 2, and 3 each set
-their own `DSCCLKn_DTO_DB_EN` before programming phase and modulo,
-enabling the clock, and selecting its source. These are normal display-
-programming paths. |
-| 2.3 Mechanism | Hardware clock-update sequencing. The local ASIC
-header defines separate double-buffer enables at bits 8, 9, 10, and 11.
-`REG_UPDATE` performs a masked read-modify-write, so each call sets only
-the selected instance’s bit. [Register definitions](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_sh_mask.h:3439) ·
-[Register helper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:83) |
-| 2.4 Quality | The field, instance, value, and write order agree across
-all four cases. There is one extra register operation per invocation,
-with no new allocation, lock, or public interface. The material
-regression risk is the timing of a hardware clock transition. |
+### Phase 3: Git history
+- **3.1** `attiny_i2c_read()` came from e4a7e3f741f79 (v5.18-rc1, 2022).
+  It is present in this tree unchanged.
+- **3.2** There is no Fixes: tag. The commit it refers to
+  (e4a7e3f741f79) is in this tree.
+- **3.3** Recent changes to the file are GPIO callback renames, lock
+  guards and devres conversions. None touch `attiny_i2c_read()`. The
+  patch is standalone, a v1 single patch with no series.
+- **3.4** Tomi Valkeinen is an established display/panel developer
+  (prior panel-dsi-cm work). He is not the regulator maintainer, but
+  Mark Brown applied the patch.
+- **3.5** There are no prerequisites. `HEAD:drivers/regulator/rpi-panel-
+  attiny-regulator.c` is blob 3020839b9ef10, exactly the pre-image in
+  the upstream diff (`index 3020839b9ef10..`).
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1 (2026-10-16), and the applied
+  version is that v1. The saved thread holds just the patch and Mark
+  Brown's "Applied to" reply. There were no objections and no stable
+  nomination.
+- **4.2** Recipients: Liam Girdwood and Mark Brown (regulator
+  maintainers), Cc Devarsh Thakkar (TI) and LKML.
+- **4.3** There is no separate bug report. The issue was found by the
+  author on TI hardware.
+- **4.4** No related patches.
+- **4.5** A lei search of lore for "attiny" since 2026-09-01 finds only
+  this thread. There has been no stable discussion.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `7f7d7ea1fa515` (“Add new sources for DCN6”) introduced
-all four clock sequences. Ancestry checks place their first mainline
-release in the v7.3 cycle, present by v7.3-rc1. The older shared field
-list traces to `9fc64eade85db`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Independent inspection confirmed that `7f7d7ea1fa515` and
-`992694ad28584` (“Enable DCN6 sources compilation”) are both ancestors
-of this checkout. |
-| 3.3 File history | The later local DCN6 DCCG change, `3a2c4d55e32ad`,
-updated allocation in the constructor. It left the clock sequence
-intact. |
-| 3.4 Author | Alvin Lee is a recurring AMD Display Core contributor.
-Local history includes `d434acd1ca8d8`, another DCN6 change.
-`MAINTAINERS` lists Harry Wentland and Leo Li for Display Core and Alex
-Deucher, the candidate’s final signatory, for AMDGPU. [Display Core
-maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
-maintainers](/home/sasha/linux-cve/MAINTAINERS:22684) |
-| 3.5 Prerequisites | The upstream file also had `5d26de23eff92`, which
-assigned `base->inst` in the constructor. The candidate uses the
-setter’s existing `inst` argument. The independent application and build
-confirm that the constructor change is unnecessary here. |
+### Phase 5: Code semantics
+- **5.1** Modified function: `attiny_i2c_read()`.
+- **5.2** It has one caller, `attiny_i2c_probe()`, which reads REG_ID at
+  line 304.
+- **5.3** Callees: `i2c_transfer()` and `usleep_range()`.
+- **5.4** The path runs at device probe (boot or module load) on any
+  board whose DT has `raspberrypi,7inch-touchscreen-panel-regulator`. It
+  is not reachable by unprivileged users and has no security angle.
+- **5.5** The in-tree DT users are stm32mp15 DHSOM and i.MX8MM/8MP
+  Venice overlays. BeagleY-AI and other TI boards use it through
+  overlays.
 
-### Phase 4 — Mailing-list evidence
+### Phase 6: This tree
+- **6.1** The code being changed exists in 7.3.6 exactly as in mainline
+  before the patch.
+- **6.2** `git apply --check` succeeds, so it applies cleanly.
+- **6.3** No other fix for this is present.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | Direct `b4 dig`, `-a`, and `-w`
-searches returned server errors. I recovered George Zhang’s September
-16, 2026 posting from the archive mirror and verified that its Git patch
-ID matches the commit. The amd-gfx subject search returned one revision.
-The archived thread shows zero direct replies to patch 05. [Original
-posting and thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-6-george.zhang@amd.com/) |
-| 4.2 Review and testing | The original email went to `amd-gfx`, with
-both Display Core maintainers, reviewer Ilya Bakoulin, and tester Dan
-Wheeler copied. Wheeler reported testing the series on four systems,
-including single-stream and multi-stream DSC configurations. The report
-does not identify a DCN6-specific before-and-after test. [Original
-recipients](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-6-george.zhang@amd.com/) · [Wheeler’s test
-report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151754.html) |
-| 4.3 Bug report | The commit contains neither a `Reported-by:` nor a
-`Link:` trailer. Searching the described failure found the author’s
-posting. I could not establish an independent incident report or
-affected-user count. |
-| 4.4 Series | This was patch **05/64** in a mixed AMD display series.
-Its diff, local register definitions, and standalone build establish
-that the surrounding patches are unnecessary for this backport. [Series
-cover letter](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151503.html) |
-| 4.5 Stable discussion | The stable archive mirror returned no exact-
-subject match. A broader DSCCLK/underflow search returned unrelated
-threads. I found no stable-specific nomination or objection in those
-results. |
+### Phase 7: Subsystem
+- **7.1** It is a regulator driver for a specific display panel, so
+  impact is peripheral.
+- **7.2** The driver is mature and changes rarely, apart from treewide
+  conversions.
 
-### Phase 5 — Code semantics and reachability
+### Phase 8: Impact and risk
+- **8.1** Affected users are those with the Raspberry Pi 7" DSI
+  touchscreen on non-RPi hosts (TI boards confirmed by the author).
+- **8.2** The trigger is a cold boot of the host, which the author says
+  "usually" fails. Users cannot trigger it themselves.
+- **8.3** The failure is that the panel regulator does not probe, so the
+  display is non-functional after a cold boot. Severity is MEDIUM:
+  hardware does not work, but there is no crash or corruption.
+- **8.4** Benefit is moderate: it makes existing hardware work reliably.
+  Risk is very low: two lines on a failure path in probe only.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `dccg60_set_dto_dscclk()` is installed as
-`.set_dto_dscclk` by the DCN6 DCCG function table. The DCN6 resource
-pool constructs this DCCG and advertises four DSC units.
-[Callback](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c:147) ·
-[Resource count](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:585)
-|
-| 5.2 Callers | `link_set_dsc_on_stream()` and
-`dcn32_update_dsc_on_stream()` call the callback for a main pipe and
-additional output-merge pipes. `hwss_dccg_set_dto_dscclk()` dispatches
-queued clock updates built by the stream-update and output-merge
-sequences. DCN6 installs the relevant `dcn401` output-merge operations.
-[Link path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:744) · [Queued
-dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c:3222) · [DCN6
-operations](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c:156) |
-| 5.3 Callees | `REG_UPDATE` and `REG_UPDATE_2` resolve to
-`generic_reg_update_ex()`, which reads the register, merges the
-requested fields, and writes it back. The candidate uses the same helper
-as the existing clock-enable write. |
-| 5.4 Reachability | A DRM atomic modeset can reach the AMD commit tail,
-`dc_commit_streams()`, DCN6 controller programming, link power-on, DSC
-enable, and finally the setter. The traced link path requires DSC and a
-pixel clock **strictly above 48 MHz**. The atomic ioctl requires DRM
-master access. [Atomic ioctl](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_ioctl.c:714) · [AMD commit
-tail](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5033) · [DCN6 link
-power-on](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:295) |
-| 5.5 Similar code | `3c9154310af71` removed double buffering on
-**DCN401** because that generation could switch its mux before a valid
-divider had latched and hang the bus. DCN401 and DCN42 use a different
-setter from DCN6. This history is a concrete reason to preserve the
-candidate’s DCN6-only scope. [DCN401 setter](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/dcn401/dcn401_dccg.c:796) |
+### Phase 9: Synthesis
+**For backporting:**
+- It is a real, user-visible hardware failure (the display does not come
+  up), reproduced on several TI boards by the author.
+- It is a tiny, obviously correct retry quirk of the same kind as the
+  earlier e4a7e3f741f7 workaround in this function.
+- It applies cleanly to this tree, and the buggy code has been here
+  since v5.18.
+- The regulator maintainer applied it without objection.
 
-### Phase 6 — Applicability to this checkout
+**Against backporting:**
+- There is no Tested-by from other users, and the root cause is unknown.
+- It is not a crash or security fix, and it affects a narrow user base.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. Inspection of `HEAD` found the original programming
-sequence in all four cases and all four hardware bit definitions. |
-| 6.2 Application and build | The upstream diff passed both working-tree
-and index `git apply --check`. In an isolated x86-64 build with AMDGPU
-and Display Core enabled, the patched `dcn60_dccg.o` and
-`dcn60_resource.o` compiled. I verified that both objects used the
-patched headers. No backport adjustment was needed. |
-| 6.3 Equivalent fix | A path-limited history search and inspection of
-the current code found no equivalent DCN6 double-buffer enable. The
-DCN401 sequencing fix applies to its separate callback. |
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. The retry is trivially correct,
+   and the author tested it on TI boards.
+2. Fixes a real bug: PASS. The panel fails to probe after a cold boot.
+3. Important issue: PASS, as a hardware quirk that makes a device work.
+   Severity is medium.
+4. Small and contained: PASS, +2 lines of code.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. The blob is identical and `git apply
+   --check` succeeds.
 
-### Phase 7 — Subsystem context
+**Exception category:** hardware quirk or workaround for a misbehaving
+device.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The affected code controls AMD DCN6 display hardware. Its direct impact
-is on DSC scanout. |
-| 7.2 Activity | AMD Display Core is actively maintained. The latest 20
-local display commits include DCN6 work such as `2c1b4d2e2aeb4`. History
-of the specific clock setter shows that its original sequence persisted.
-|
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | DCN6 display users with AMD Display Core built and a
-DSC stream using the DTO clock. The DCCG object is gated by
-`CONFIG_DRM_AMD_DC_FP`. [Build rule](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dccg/Makefile:113) |
-| 8.2 Trigger | A qualifying DSC pipe or clock reconfiguration. Ordinary
-authorized display configuration can reach it. The frequency of
-underflow on such transitions is unknown. |
-| 8.3 Severity | **MEDIUM.** The author identifies one frame of display
-underflow. The available evidence establishes neither the exact visible
-artifact nor a crash, persistent corruption, or security impact. |
-| 8.4 Trade-off | **Moderate benefit for affected users, low backport
-risk.** A real scanout failure can be avoided with one instance-specific
-write on an existing path. Hardware timing remains the main uncertainty,
-and the series-level DSC testing provides some coverage. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for inclusion is the documented failure,
-reachable local path, correct register mappings, maintainer sign-off,
-independent series testing, clean application, and successful targeted
-build. The limiting evidence is the transient symptom and lack of an
-isolated DCN6 hardware measurement. There is no demonstrated missing
-dependency.
-
-**9.2 Record:** Applying the requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10):
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Four matching hardware bits,
-reviewed code, series-level DSC tests, and local compilation. |
-| Real user-affecting bug | **PASS** | AMD identifies a one-frame
-underflow on a reachable display-update path. |
-| Important issue | **PASS** | Loss of correct scanout for a frame is a
-functional hardware issue of medium severity. |
-| Small and contained | **PASS** | 12 additions across three DCCG files.
-The standard-context diff is 66 lines including headers. |
-| No new feature or API | **PASS** | Internal field descriptions and
-register programming only. |
-| Applies to this tree | **PASS** | Applies verbatim to v7.3.6 and
-builds with the affected driver enabled. |
-
-**9.3 Record:** This is a hardware-specific programming correction in an
-existing driver. It qualifies under the ordinary functional bug-fix
-rule.
-
-**9.4 Record:** Include the upstream patch as written for this checkout.
+**Decision:** This is a minimal workaround that makes existing hardware
+probe reliably. It carries essentially no regression risk, and it falls
+under the quirk/workaround class the stable rules accept.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by path-limited subject search. `git show
---format=fuller` verified the author, body, and five trailers. |
-| 2 | Read every hunk and checked `--numstat`, both field-table
-definitions, the ASIC shifts and masks, and the register helper.
-Confirmed 12 additions and the order of all four writes. |
-| 3 | Blamed the changed areas in all three files. Inspected the
-introduction, build enablement, constructor change, and sibling
-sequencing fix. Used ancestry checks, path-limited file and author
-histories, and `MAINTAINERS` to verify provenance and roles. |
-| 4 | Direct lore access and `b4` lookups failed. Retrieved the original
-raw email from the mirror and matched patch ID
-`0ccd5bc859b72c9c3e34e01a6c88fdf3001940e4`. Checked recipients, revision
-search, thread replies, series testing, and stable archive results. |
-| 5 | Semcode was unavailable. Source searches and function-body
-inspection verified callback registration, direct and queued callers,
-DCN6 hardware dispatch, the clock threshold, DRM access control, and the
-separate DCN401 setter. The AMDGPU Makefile and link-service
-registration were located after two initial path lookups missed them. |
-| 6 | Checked the tag, Makefile version, exact `HEAD` source, local
-history, and both apply checks. The checkout’s `.config` disables
-AMDGPU, so I enabled it in an isolated build. After a temporary-
-filesystem space failure, I moved the build and verified the compiler
-resolved the patched files before rebuilding both objects successfully.
-The reviewed checkout files remained untouched. |
-| 7 | Checked subsystem ownership, Kbuild rules, and the 20 most recent
-local display commits. |
-| 8 | Cross-checked the author’s failure description against local
-trigger conditions and Wheeler’s series report. **Unverified:** incident
-frequency, exact visual symptom, and DCN6-specific before-and-after
-hardware results. |
-| 9 | Read `Documentation/process/stable-kernel-rules.rst`, checked
-mainline ancestry, counted the standard-context diff, and evaluated the
-six criteria against the local evidence above. |
+- [Phase 1] Read the commit message of ba83dd4a47bb4 in origin/master.
+  Tags are only SoB (author), Link and SoB (Mark Brown).
+- [Phase 2] Read `attiny_i2c_read()` and the probe error path (lines
+  239-307). On failure, probe returns -EIO, not -EPROBE_DEFER.
+- [Phase 3] `git describe --contains e4a7e3f741f79` gives a
+  v5.18-rc1-era merge, and the commit is in this tree. `git log` on the
+  file shows no intervening change to `attiny_i2c_read()`.
+- [Phase 3] `git describe --contains ba83dd4a47bb4` gives
+  v7.4-rc1~173^2, so the commit is not in 7.3.
+- [Phase 4] `b4 dig -a`: only v1. The saved mbox holds 2 messages (the
+  patch and Mark Brown's "Applied"), with no stable mention and no NAK.
+- [Phase 4] `lei q` on lore for "attiny" since 2026-09-01: only this
+  thread.
+- [Phase 5] grep: the only caller is `attiny_i2c_probe()`. The DT
+  compatible is used in stm32mp15 and i.MX8M Venice dts files.
+- [Phase 6] `git describe HEAD` is v7.3.6. The HEAD blob is
+  3020839b9ef10, matching the upstream pre-image, and `git apply
+  --check` succeeds.
+- Not found: e4a7e3f741f7 does not appear in ~/stable-queue/releases, so
+  the earlier attiny workaround was apparently never taken into stable.
+  That is informational only.
+- Unverified: whether the failure also happens on non-TI hosts, and the
+  root cause (ATtiny or TI I2C controller).
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h | 4 ++++
- drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c | 4 ++++
- drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h | 4 ++++
- 3 files changed, 12 insertions(+)
+ drivers/regulator/rpi-panel-attiny-regulator.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h
-index cecfb0a680309..f47733db96f78 100644
---- a/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h
-+++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h
-@@ -256,6 +256,10 @@
- 	type DSCCLK1_EN;\
- 	type DSCCLK2_EN;\
- 	type DSCCLK3_EN;\
-+	type DSCCLK0_DTO_DB_EN;\
-+	type DSCCLK1_DTO_DB_EN;\
-+	type DSCCLK2_DTO_DB_EN;\
-+	type DSCCLK3_DTO_DB_EN;\
- 	type DISPCLK_DCCG_GATE_DISABLE;\
- 	type DCCG_GLOBAL_FGCG_REP_DIS; \
- 	type PHYASYMCLK_EN;\
-diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c
-index 1d6d193b23c71..772bd83f0fac3 100644
---- a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c
-+++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c
-@@ -76,6 +76,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
+diff --git a/drivers/regulator/rpi-panel-attiny-regulator.c b/drivers/regulator/rpi-panel-attiny-regulator.c
+index 3020839b9ef10..77da916852e1b 100644
+--- a/drivers/regulator/rpi-panel-attiny-regulator.c
++++ b/drivers/regulator/rpi-panel-attiny-regulator.c
+@@ -249,7 +249,13 @@ static int attiny_i2c_read(struct i2c_client *client, u8 reg, unsigned int *buf)
+ 	msgs[0].len = ARRAY_SIZE(addr_buf);
+ 	msgs[0].buf = addr_buf;
  
- 	switch (inst) {
- 	case 0:
-+		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK0_DTO_DB_EN, 1);
- 		REG_UPDATE_2(DSCCLK0_DTO_PARAM, DSCCLK0_DTO_PHASE, 1,
- 				DSCCLK0_DTO_MODULO, 1);
- 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK0_EN, 1);
-@@ -92,6 +93,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
++	/*
++	 * The first transfer after a power-up of the host usually fails on
++	 * (at least) some TI boards, so retry the transfer on failure.
++	 */
+ 	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret != ARRAY_SIZE(msgs))
++		ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+ 	if (ret != ARRAY_SIZE(msgs))
+ 		return -EIO;
  
- 		break;
- 	case 1:
-+		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK1_DTO_DB_EN, 1);
- 		REG_UPDATE_2(DSCCLK1_DTO_PARAM, DSCCLK1_DTO_PHASE, 1,
- 				DSCCLK1_DTO_MODULO, 1);
- 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK1_EN, 1);
-@@ -103,6 +105,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
- 
- 		break;
- 	case 2:
-+		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK2_DTO_DB_EN, 1);
- 		REG_UPDATE_2(DSCCLK2_DTO_PARAM, DSCCLK2_DTO_PHASE, 1,
- 				DSCCLK2_DTO_MODULO, 1);
- 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK2_EN, 1);
-@@ -114,6 +117,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
- 
- 		break;
- 	case 3:
-+		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK3_DTO_DB_EN, 1);
- 		REG_UPDATE_2(DSCCLK3_DTO_PARAM, DSCCLK3_DTO_PHASE, 1,
- 				DSCCLK3_DTO_MODULO, 1);
- 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK3_EN, 1);
-diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h
-index 3f068ccfcdd54..3a6b65dee154c 100644
---- a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h
-+++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h
-@@ -96,6 +96,10 @@
- 	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK1_EN, mask_sh),\
- 	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK2_EN, mask_sh),\
- 	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK3_EN, mask_sh),\
-+	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK0_DTO_DB_EN, mask_sh),\
-+	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK1_DTO_DB_EN, mask_sh),\
-+	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK2_DTO_DB_EN, mask_sh),\
-+	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK3_DTO_DB_EN, mask_sh),\
- 	DCCG_SF(DSCCLK0_DTO_PARAM, DSCCLK0_DTO_PHASE, mask_sh),\
- 	DCCG_SF(DSCCLK0_DTO_PARAM, DSCCLK0_DTO_MODULO, mask_sh),\
- 	DCCG_SF(DSCCLK1_DTO_PARAM, DSCCLK1_DTO_PHASE, mask_sh),\
 -- 
 2.53.0
 
