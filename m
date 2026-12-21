@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874987;
-	b=huj/k92HgTwB2fHzGK4FwPXR1srVq9UleWVGZIVdVGoKUaid1F+SBTN7VasFJpovlcwx
-	 O9FHn5Ramhwxtv4djJqs9zSqbx+yg60YhxZiedzmjtX17DL1HpAXF2OotdA2VvpQqrxWu
-	 BskkE8HfDTvWNETMpj7AEuVvIMkzMdYjqj2Z0rA5Bu7iNF6rAciFzjFJPAKlSj7d+aNxc
-	 tR7v6rHQm61PX669tSx0E2fNfDCBXCxIQfSXNpLT1TGTzCC0l9N5YBK/m9NYiIG60FLuh
-	 h5xmyaHAxkziliFcduah1JBO1+ZA0oeiJlCdtIjmr12eBH3h0paptRrvGWR63b6tnzA==
+	t=1797874991;
+	b=Mj4VVBBoPYkt4SPsKfKNTg/z2eTR1iVn/3XfweJtfqZoS5j1EjeheTO0vaR9mqhMCUhr
+	 9wtkfCv4WNksRtmN1fV6q3oJqSUoUgw7KRnJ/g8hp3+TsxE7ZpcSKE/Qx33g8dFHeDjZX
+	 BwTrolNcOOPkcSkr4AyakKVuIfMTdHb7YrSuypinyMrF+3QDs/kQw7nBSIuI0wDXfOJwJ
+	 h/xbobHEEKAhzxsYOF0WaCiy7K++cU7cyFpjWPeuDGnJ+KX2zfppEkJA4uAfiV/mSBIeT
+	 GI/1VkOyUbd9Gn5FPgThsp0pkzCjcESb3GZM6fmbFR2sfGISiFtbq15I114eAEksSCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=KEsUJ8DPbnpDBXAclrpgjz09ZDSLWrmXUVEQQ65HjIA=;
-	b=Zbo4MtAUfiGDGIVlo+17o1xr8TocWuLqE6Au1YAebIuxoFaeenaSHsNCfopLynp/uFyn
-	 mM1sx2kuf4e9+AcNM2M1FN5NmnKJY97LinHuwVqVqGCBFGQ2u2iod6Tt4iXSSgg3+WIba
-	 v+PbEQ7YvKEADFXFtICMa2Oh6Ngty0MGHkau02IpW+yRFgReW33QAuvD916ALbqCFc6pV
-	 HgGaskNMuOikeIQoF31a0rBkJqHA2uU/NPf+t0NBVrksD5kSxxPXRFvghje5HnaZguKoR
-	 5egUqIsq9lkUP6uacw2nO/fqNqDDPjbWinKiKxiVDQTzSJ2HOi/J08Z2s/+0P0+Hxrg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
+	b=B3lXNEwDoWwL0ZbS8hXnK+205JnfIKm5BuklreWlT5hXyHdYPfedElDpvNzhaEfd17h4
+	 UxBensoJCB4V+Pmr7ci8amQYr5VPOQhkTLa+wVSAIRp2BXI5tcbSiWbhJth8mgljGhVN7
+	 tozr+LnXPu0WpR80GH5oc+bNyHWDL4Vq/6LUrMyYfxrwJXTed4q0ry/91UlZ3jbueIb+X
+	 CWMVO3uWkEhTqXoSi/+PZFl8KdStzTpDSY5wrPBmviLv1LMGABgmoZDqLftk8J5LcKFGm
+	 sNN0Hm7zaT3hGzPtnDLb/ys7aj+byV6msPloT3FSZAG7+9dtpXXFeAfd4VP9efESGvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipy+hAP7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3FC60C62B8;
-	Mon, 21 Dec 2026 17:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910D460C6555;
+	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipy+hAP7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08EDD1F000DA;
-	Mon, 21 Dec 2026 17:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B20E1F000E8;
+	Mon, 21 Dec 2026 17:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874987;
-	bh=KEsUJ8DPbnpDBXAclrpgjz09ZDSLWrmXUVEQQ65HjIA=;
+	s=k20260515; t=1797874991;
+	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ipy+hAP7C/igz6qTHqRulcGcAjKGGg+DbQC0F0ZPvS2jtDgPFIshna9OtMncynBGS
-	 CCIVzWxEbZf9aMetWvaL4IEwX4J6okMy/tMEeZITrA7XT4jS1T693rd2vsQHy1yB6+
-	 Hg0OQ1w55D/7Nkst1IIn9TaqX5FSzDZ5ZWBDF5hrnrMS3wh+MuVPfp99XagZmd5iPu
-	 YJEmuQFAlOB8XAzS/05yxEErKKfhOU6K8jFQfOgSMdRhWV0hisa/XxIonJ4EipX7SR
-	 /XIYE8NHTDaQpwRsKxXYs1watzMxuYIN0TL22Go24tOTOmGvpD0yH7BQKFQNItsTSa
-	 vqutF6BXBa/ig==
+	b=WBB7hCLZwug0SWVKPGsXZTaeg9bNU420hE5LduTvXNUiEiSF4RfP3zC/lfNjpAXhU
+	 3xLiSUAQSOAi+W4IMtaYzZXYBreH2Bc9PPhgn8FKq5jIQ56hLA/akyyYNwBPx37DZL
+	 p8SOVhso7SngukhZGlNFkSNXzivvhOzCptS6Mjx+mlK05nhJmm1D9LjyvLHQZkB6EL
+	 fceMfnc5s190eUm/5GPT3CVqmUza/pXwXiQGhdJFhLaAAywYC0zThubJ4eH99bkgCb
+	 rnk2AcP9k5tbLNu+8sl2COX2DybQc0qhbLB7BK6bz4ZBJ5QF4NIzlG5iwlroADTZ3F
+	 VYpdiXkbBNfUw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
+Cc: Sanan Hasanov <sanan.hasanov@ucf.edu>,
+	syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] sorttable: parse nm output correctly
-Date: Mon, 21 Dec 2026 12:04:53 -0500
-Message-ID: <20261221171316.1184659-978-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] minix: restore uptodate on bitmap buffers before redirtying them
+Date: Mon, 21 Dec 2026 12:04:55 -0500
+Message-ID: <20261221171316.1184659-980-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,337 +63,355 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+From: Sanan Hasanov <sanan.hasanov@ucf.edu>
 
-[ Upstream commit 4719513c0fa2a39a2410448120a83cb1a416b194 ]
+[ Upstream commit 60e23b13980bbc950655ba3f0e819180aa82a8aa ]
 
-sorttable reads a list of functions from vmlinux, provided by the output of
-nm, with the -S flag specified providing function sizes.
+The inode and zone bitmap buffers are read once at mount time and stay
+pinned in sbi->s_imap[] and sbi->s_zmap[] until unmount. Their in-memory
+contents are the authoritative copy of the allocation state.
 
-It does so using fscanf(fp, "%16s %16s %c %*s\n", ...) reading address,
-size, type (a single character) and name.
+If writeback of one of these buffers fails, the buffer write completion
+handler marks a write I/O error and clears BH_Uptodate. The next bitmap
+update then calls mark_buffer_dirty() on a buffer that is no longer
+uptodate and trips:
 
-However, nm outputs no size for a symbol which has none, meaning that it
-misinterprets these entries - interpreting the type character as the size,
-and, if the name is a single character, ignores the newline and swallows
-the address of the next entry.
+  WARNING: fs/buffer.c:991 at mark_buffer_dirty+0x299/0x410
+  ...
+   minix_free_block fs/minix/bitmap.c
+   free_data fs/minix/itree_common.c:272 [inline]
+   truncate fs/minix/itree_common.c:321 [inline]
+   V1_minix_truncate+0x310/0x10c0 fs/minix/itree_v1.c:61
+   minix_evict_inode+0x1c9/0x260 fs/minix/inode.c:52
+   evict+0x624/0xb50 fs/inode.c:822
+   minix_mkdir+0xdc/0x120 fs/minix/namei.c:136
 
-Size-less single character names exist (e.g. the assemblers' loop counters
-left over as local absolute symbols):
+syzbot hits this by shrinking the loop device under a mounted minix
+filesystem so that bitmap writeback fails, then letting a failed mkdir
+evict the new inode and free its blocks.
 
-      0000000000000001 a i
-      000000000000000f a i
-      0000000000000050 a j
-      0000000000000052 a t
-      000000000000009f a i
-      0000000000000200 a i
+Since the buffer data is still valid, do what ext2 and ext4 do for their
+long-lived superblock buffers: clear the write I/O error and set the
+buffer uptodate again before dirtying it, so the bitmap is written out
+again on the next writeback. Do this under the buffer lock so it cannot
+interleave with a write that is still in flight and about to fail. The
+original failure has already been logged and recorded in the block
+device mapping by mark_buffer_write_io_error(), so clearing the per-buffer
+flag does not hide it.
 
-sorttable is looking for functions and these are not that, and with nm's
-output sorted, it just so happens to be that what's swallowed is never a
-function.
-
-However the next commit in this series stops sorting nm's output, so this
-bug can results in function names being lost.
-
-Fix the issue by using '%*[^\n]' in fscanf() rather than '%*s' such that
-the scan cannot move past the newline.
-
-Then, compare the address and size fields (which are always padded to the
-same width if output by nm) - if they differ, then this is a misread, so
-simply discard the entry.
-
-It's fine to discard these, as sorttable's raison d'être is to discover
-whether a call site is contained within a function and an empty function
-can't contain anything.
-
-Assisted-by: LLM
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Link: https://patch.msgid.link/20260923-build-speedup-v4-4-73128809a4a4@kernel.org
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reported-by: syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e353ad4408c4f9fac965
+Signed-off-by: Sanan Hasanov <sanan.hasanov@ucf.edu>
+Link: https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4719513c0fa2` to the checked-out v7.3.6 tree.** I reproduced
-a lost ftrace site using the tree’s normal, name-sorted GNU `nm -S`
-output. In an x86-64 build, the size-less symbol `j` immediately
-preceded `jbd2__journal_restart`. The original `sorttable` zeroed that
-function’s tracing entry. The patched tool preserved it. Disassembly
-confirmed that the address contains a call to `__fentry__`. The later
-`nm -p` optimization is unnecessary to trigger the bug. [Build
-comparison](/tmp/sorttable-review.NrrQUiBU/ftrace-comparison.txt) ·
-[Actual symbol rows](/tmp/sorttable-review.NrrQUiBU/out/.tmp_vmlinux.nm-
-sort:17818)
+I recommend backporting this commit (upstream 60e23b13980bb) to v7.3.6:
+a syzbot-reported warning, a 26-line fix in one file, and it applies
+cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+**Step 1.1.** Record: [minix] [restore] [mark the pinned inode/zone
+bitmap buffers uptodate again before redirtying them after a failed
+writeback]. "Restore" here means fixing a broken state, so this is a bug
+fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `sorttable`. Action `parse`. The stated intent
-is to read symbol records correctly when `nm` omits the size. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Lorenzo Stoakes (ARM)
-<ljs@kernel.org>` · `Link: https://patch.msgid.link/20260923-build-
-speedup-v4-4-73128809a4a4@kernel.org` · `Signed-off-by: Nathan
-Chancellor <nathan@kernel.org>`. No other trailers appear. |
-| 1.3 Body | The author explains how a one-character name lets
-`fscanf()` consume the next row’s address. The message gives actual
-symbol examples and anticipates lost functions with unsorted input. It
-names no affected release and reports no crash. The local build
-establishes that sorted input can also lose a function. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/23/2508) |
-| 1.4 Hidden fix | The parser defect is explicit. The additional finding
-is its standalone effect on ftrace in this checkout. |
+**Step 1.2.** Record: tags present:
+- `Reported-by: syzbot+e353ad4408c4f9fac965`
+- `Closes:` link to the syzkaller report
+- the author's `Signed-off-by:` (Sanan Hasanov)
+- `Link:` to the patch.msgid submission
+- `Signed-off-by:` Christian Brauner (VFS maintainer)
 
-### Phase 2 — Diff and behavior
+There are no Fixes:, Cc: stable, Tested-by or Reviewed-by tags. That is
+expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `parse_symbols()` in
-`scripts/sorttable.c`, **14 insertions and one deletion**, including the
-explanatory comment. |
-| 2.2 Before and after | Previously, on `0000000000000050 a j`, the
-scanner assigned `a` to the size and `j` to the type. The whitespace
-before `%*s` let it consume the following function’s address. The new
-scanset stops at the newline, and the width check discards the misread
-row before type filtering. |
-| 2.3 Mechanism | Record-boundary and field-validation error on the
-normal build path. A missing function range can make `sort_mcount_loc()`
-zero a valid call site. |
-| 2.4 Quality | The change is confined to input parsing. On the affected
-image, the patched parser recovered every sized `t`, `T`, and `W` range
-in the input, with zero extra ranges. GNU and LLVM `nm` fixtures also
-exercised both 32-bit and 64-bit field widths. [Parser and type
-filter](/home/sasha/linux-cve/scripts/sorttable.c:312) |
+**Step 1.3.** Record: the inode and zone bitmap buffers are read at
+mount and stay pinned in `s_imap[]`/`s_zmap[]`. A failed writeback calls
+`mark_buffer_write_io_error()` and `clear_buffer_uptodate()`. The next
+bitmap update then calls `mark_buffer_dirty()` on a buffer that is not
+uptodate, which fires `WARN_ON_ONCE(!buffer_uptodate(bh))`
+(fs/buffer.c:991). The message includes a full stack trace through
+evict, truncate and `minix_free_block`.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: this is an explicit fix, not a disguised one.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `ef378c3b8233`, “scripts/sorttable: Zero out weak
-functions in mcount_loc table,” introduced the scanner. It first
-appeared in the v6.15 release cycle and is an ancestor of local `HEAD`.
-|
-| 3.2 Introducing commit | There is no `Fixes:` trailer. I inspected the
-blame-identified commit directly. It introduced the function-range
-lookup to remove tracing entries left behind by overridden weak
-functions. |
-| 3.3 File history | Subsequent changes covered pre-entry
-instrumentation, endianness, ELF parsing, and RISC-V. The original scan
-remained in place. The candidate was posted as patch 4 of 22. |
-| 3.4 Author | Lorenzo Stoakes had prior contributions to the local
-build scripts, including `59351365ac27` and `281b61d408d4` in
-`mksysmap`. The local Kbuild maintainer entry lists Nathan Chancellor
-and Nicolas Schier. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:14124) |
-| 3.5 Dependencies | The next commit, `c2970d8b52d1`, adds `-p` to this
-`nm` invocation. Its parent is the parser fix. The local build
-reproduced the defect with the original invocation and the fix applied
-alone. |
+## Phase 2: Diff analysis
+**Step 2.1.** Record: one file, fs/minix/bitmap.c, +22/-4. It adds a
+static helper `minix_mark_bitmap_dirty()` and changes four call sites:
+`minix_free_block`, `minix_new_block`, `minix_free_inode` and
+`minix_new_inode`. Scope: a surgical fix in a single file.
 
-### Phase 4 — Mailing-list research
+**Step 2.2.** Record:
+- **Before:** a plain `mark_buffer_dirty(bh)` on a buffer that may have
+  lost BH_Uptodate.
+- **After:** under `lock_buffer`, if the buffer is not uptodate, clear
+  BH_Write_EIO and set BH_Uptodate, then dirty it and unlock.
+- The memory copy is authoritative, so setting uptodate again is
+  correct.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched v4 patch 04/22 by
-patch ID. `b4 dig -a` found series v1–v4. The v4 changelog identifies
-the parser fix as newly added after Sashiko questioned `sorttable`. The
-v5 and v6 cover letters list it as already upstream. I found no patch-
-specific objection or stable nomination in the retrieved v4 thread. [v4
-thread](https://lore.landau.one/lkml/20260923-build-
-speedup-v4-0-73128809a4a4%40kernel.org/T/) · [v5 cover
-letter](https://lists.openwall.net/linux-kernel/2026/11/04/2855) · [v6
-cover letter](https://lore-kernel.gnuweeb.org/rust-for-
-linux/20261124-build-speedup-v6-0-141a4f861c67%40kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed Chancellor, Schier, `linux-
-kbuild`, `linux-kernel`, and the LLVM list were included. Chancellor
-signed off. The commit records no `Reviewed-by`, `Acked-by`, or `Tested-
-by` trailer. |
-| 4.3 Bug report | The `Link:` points to the submission. I found no
-separate affected-user report or affected-user count. The cover letter
-reports multi-architecture testing of the series. [Author’s test report]
-(https://lkml.indiana.edu/hypermail/linux/kernel/2609.2/21120.html) |
-| 4.4 Series | Patch 4 corrects parsing. Patch 5 changes symbol ordering
-for build speed. Only patch 4 was used in the successful comparison. |
-| 4.5 Stable discussion | Stable-archive searches for the exact subject
-and for `sorttable` with `swallows` returned no matches on the
-accessible mirror. Broader archive coverage remains unverified. |
+**Step 2.3.** Record: category is (g) logic / error-recovery handling.
+- It stops the WARN on every later bitmap update after a write error.
+- It brings the buffer state back in line, so the next writeback writes
+  the bitmap again.
 
-### Phase 5 — Code semantics
+**Step 2.4.** Record: the fix is obviously correct and follows the
+existing ext2 pattern. In fs/ext2/super.c:1239-1252,
+`ext2_clear_super_error` does the same `clear_buffer_write_io_error`
+plus `set_buffer_uptodate` on its long-lived superblock buffer.
+- The regression risk is `lock_buffer()`, which can sleep.
+- I checked all four call sites. Each one runs after
+  `spin_unlock(&bitmap_lock)`, and the itree callers run outside
+  `pointers_lock`: `splice_branch` calls free after `write_unlock`, and
+  `truncate`/`free_data`/`free_branches` hold no lock.
+- The error is not lost: `mark_buffer_write_io_error()` has already
+  recorded it in the mapping with `mapping_set_error`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `parse_symbols()` is the sole modified function. |
-| 5.2 Caller | `main()` calls it for `sorttable -s`. The final kernel
-link invokes the host tool when `CONFIG_BUILDTIME_TABLE_SORT=y`.
-`CONFIG_BUILDTIME_MCOUNT_SORT` enables the real parser. [Link
-invocation](/home/sasha/linux-cve/scripts/link-vmlinux.sh:162) · [Build
-guard](/home/sasha/linux-cve/scripts/Makefile:52) |
-| 5.3 Callees | The parser reads the symbol file, filters `t`, `T`, and
-`W`, converts address and size with `strtoull()`, appends ranges with
-`add_field()`, then sorts them for lookup. |
-| 5.4 Reachability | `sort_mcount_loc()` uses `find_func()` and writes
-zero for an unmatched site. At boot, `ftrace_init()` passes this table
-to `ftrace_process_locs()`, which skips zero entries. The build
-therefore determines which sites ftrace can register. [Build-time
-filtering](/home/sasha/linux-cve/scripts/sorttable.c:523) · [Boot-time
-consumer](/home/sasha/linux-cve/kernel/trace/ftrace.c:7688) |
-| 5.5 Similar patterns | A search under `scripts/` found this scan
-format only in `sorttable.c`. The nearby `kallsyms` reader already takes
-one line at a time with `getline()`. [kallsyms
-reader](/home/sasha/linux-cve/scripts/kallsyms.c:116) |
+## Phase 3: Git history
+**Step 3.1.** Record: the `mark_buffer_dirty(bh)` lines in bitmap.c date
+back to `^1da177e4c3f41` (2.6.12-rc2). The WARN in `mark_buffer_dirty`
+came in with 787d2214c19bcc (2007). The bug is old and present in this
+tree.
 
-### Phase 6 — Local applicability
+**Step 3.2.** Record: there is no Fixes: tag. The bug is a long-standing
+interaction between old code and the buffer layer.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local scanner is the original one. The checkout’s
-existing `.config` disables the function tracer, so I used a separate
-tracing-enabled build configuration from the same source. [Test
-configuration](/tmp/sorttable-review.NrrQUiBU/out/.config:1986) |
-| 6.2 Backport difficulty | **Clean apply.** Local `scripts/sorttable.c`
-and the candidate’s parent have the identical Git blob `d7b50581c732`.
-`git apply --check` succeeded. |
-| 6.3 Equivalent fix | Local source inspection, path-limited history,
-and the baseline build confirm the defect persists. The local link
-script uses `${NM} -S`; neither the candidate nor the later `-p` commit
-is an ancestor of `HEAD`. |
+**Step 3.3.** Record: upstream has a few later minix commits:
+- ff4e824eba982
+- ccb8bbf93985d
+- 1037134824e9d
+- fc9577079df8a
 
-### Phase 7 — Subsystem
+None of them is a prerequisite. The fix stands alone; `b4 dig -a` shows
+a single v1 patch.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is a Kbuild host tool that
-generates metadata consumed by dynamic ftrace. The demonstrated effect
-is on function-tracing coverage. |
-| 7.2 Activity | The last 20 commits under `scripts/` show ongoing
-Kbuild fixes. `sorttable.c` also received recent RISC-V and compiler-
-warning changes. Blame dates the affected scan itself to February 2025.
-|
+**Step 3.4.** Record: this is the author's only commit under fs/ in
+origin/master. The maintainer applying it (Brauner) carries the weight.
 
-### Phase 8 — Impact and risk
+**Step 3.5.** Record: the fix uses only `lock_buffer`, `unlock_buffer`,
+`buffer_uptodate`, `clear_buffer_write_io_error`, `set_buffer_uptodate`
+and `mark_buffer_dirty`, all long-standing. There are no dependencies.
+`git apply --check` succeeds on v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of kernels built with build-time mcount sorting
-and a symbol layout that loses an instrumented function. The reproduced
-configuration used x86-64, dynamic ftrace, built-in ext4/JBD2, and SHA-1
-assembly. |
-| 8.2 Trigger | During an ordinary link, GNU `nm -S` emitted `a j`
-immediately before `T jbd2__journal_restart`. The local SHA-1 assembly
-object itself contains the absolute symbol `j`. This is deterministic
-for the tested image and requires no runtime syscall or timing race. |
-| 8.3 Severity | **MEDIUM.** A legitimate function silently loses
-tracing coverage. Of 13,422 entries, the original tool produced 67 zeros
-and the patched tool produced 66. The sole restored value was
-`0xffffffff811bf930`, the verified `__fentry__` call in
-`jbd2__journal_restart`. [Measured table difference](/tmp/sorttable-
-review.NrrQUiBU/ftrace-comparison.txt) |
-| 8.4 Risk and benefit | **Low backport risk, concrete benefit.** One
-parser change restores an actual site. Two smaller test configurations
-had identical final tracing entries before and after the fix,
-demonstrating that the effect depends on which adjacent symbols are
-instrumented. |
+## Phase 4: Mailing list
+**Step 4.1.** Record: `b4 dig` found
+https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com,
+v1 only. Brauner replied "Applied to the vfs.fixes branch", so the
+maintainer treats it as a fix. There were no NAKs or objections.
 
-### Phase 9 — Stable decision
+**Step 4.2.** Record: Brauner, Jan Kara, Al Viro, linux-fsdevel and LKML
+were all on the recipient list.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a reproduced loss of tracing coverage, a clean
-standalone patch, and an exact before-and-after comparison. **Against:**
-the effect is configuration-dependent and limited to tracing.
-**Unresolved:** prevalence across production configurations and direct
-observation through tracefs on a booted test image. |
-| 9.2 Stable criteria | **1 PASS** — verified with parser fixtures and a
-real linked image. **2 PASS** — a valid tracing site was discarded. **3
-PASS** — silent loss of supported ftrace coverage is a demonstrated
-functional defect of medium severity. **4 PASS** — one function, +14/−1.
-**5 PASS** — no feature or API addition. **6 PASS** — identical parent
-file and clean application. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | The build completed successfully with both tools. This
-qualifies on incorrect generated output under the ordinary bug-fix rule.
-|
-| 9.4 Decision | Backport the parser fix alone to v7.3.6. |
+**Step 4.3.** Record: the syzbot report "[syzbot] [fs?] WARNING in
+V1_minix_truncate (2)" is against v7.3-rc6 (b88c841d1164). syzbot later
+found a C reproducer on 58161ead29e5. The console shows "IO error
+syncing minix inode" followed by `!buffer_uptodate(bh)` at
+fs/buffer.c:991.
 
-### Verification
+**Step 4.4.** Record: no series; standalone.
 
-- **Phase 1.** Read the full upstream commit and compared its subject,
-  body, and four trailers with the supplied candidate.
-- **Phase 2.** Inspected the hunk and `--numstat`. Compiled both parser
-  versions. On 32-bit and 64-bit GNU `nm` fixtures, only the patched
-  parser retained the function following a size-less `i`. LLVM `nm`
-  printed an explicit zero size in these fixtures, and both parsers
-  retained the function.
-- **Phase 3.** Ran line-limited blame, inspected `ef378c3b8233` and
-  `c2970d8b52d1`, checked release ancestry, and searched file- and
-  author-scoped history. These checks identified the introduction,
-  subsequent changes, and dependency direction.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Direct lore
-  requests returned HTTP 403/503, including the mbox export. Two mirrors
-  supplied the 30-message v4 thread. I checked the original submission,
-  cover letters, replies, and stable-archive results. Some broader
-  searches timed out or encountered a bot challenge.
-- **Phase 5.** Semcode was unavailable. `git grep` and direct source
-  reads traced the command-line caller, Kconfig guards, range lookup,
-  table write, boot-time consumer, and sibling parser.
-- **Phase 6.** Checked the tree identity, Makefile version, source
-  cleanliness, blob identity, ancestry, and `git apply --check`. The
-  separate build reported kernel release `7.3.6`.
-- **Phase 7.** Read the local `MAINTAINERS` entry and the 20 most recent
-  path-scoped commits for both `scripts/` and `scripts/sorttable.c`.
-- **Phase 8.** Built three tracing-enabled configurations. For the
-  affected build, I captured the ELF immediately before sorting,
-  verified the saved symbol file against fresh `nm -S` output, and ran
-  both tools on identical copies. The baseline matched Kbuild’s output.
-  I compared every `__mcount_loc` value and disassembled the one
-  restored address. [Comparison results](/tmp/sorttable-
-  review.NrrQUiBU/ftrace-comparison.txt)
-- **Phase 9.** Checked the result against the local stable rules. The
-  verdict rests on the observed build artifact. Runtime tracefs output
-  and deployment frequency remain unverified.
+**Step 4.5.** Record: a lei search of the stable list found no specific
+discussion; the only hits were unrelated release announcements.
+
+## Phase 5: Code semantics
+**Step 5.1.** Record: `minix_free_block`, `minix_new_block`,
+`minix_free_inode`, `minix_new_inode`, plus the new helper.
+
+**Step 5.2.** Record: callers:
+- **Block bitmap functions:** `alloc_branch`, `splice_branch`,
+  `free_data` and `free_branches` in itree_common.c, reached from
+  get_block (write path) and truncate.
+- **`minix_new_inode`:** create, mknod, symlink and mkdir in namei.c.
+- **`minix_free_inode`:** `minix_evict_inode`.
+
+**Step 5.3.** Record: the callees are plain buffer-head flag helpers. No
+allocation is involved.
+
+**Step 5.4.** Record: the path is `mkdirat` → `vfs_mkdir` →
+`minix_mkdir` → `iput` → `evict` → `minix_evict_inode` →
+`V1_minix_truncate` → `free_data` → `minix_free_block`. It is reachable
+from syscalls on a mounted minix fs after any bitmap write failure.
+Mounting minix needs CAP_SYS_ADMIN.
+
+**Step 5.5.** Record: ext2 already uses the same pattern for its
+superblock buffer.
+
+## Phase 6: Local tree
+**Step 6.1.** Record: the tree is v7.3.6 (Makefile 7.3.6). All four call
+sites exist exactly as in the diff context. The trace line numbers match
+this tree: buffer.c:991 is the WARN, and namei.c:136 is the `iput` on
+`minix_mkdir`'s error path.
+
+**Step 6.2.** Record: applies cleanly (`git apply --check` → APPLY_OK).
+
+**Step 6.3.** Record: no earlier or alternative fix is in this tree.
+
+## Phase 7: Subsystem
+**Step 7.1.** Record: fs/minix is a peripheral filesystem, but it gets a
+steady stream of syzbot fixes.
+
+**Step 7.2.** Record: the subsystem is mature with low activity, so the
+bug is long-standing.
+
+## Phase 8: Impact and risk
+**Step 8.1.** Record: users who mount minix filesystems.
+
+**Step 8.2.** Record: any bitmap writeback I/O error, such as a shrunk
+loop device, a pulled USB stick or a transient media error, followed by
+a bitmap update. syzbot reproduces it reliably with a C reproducer. It
+needs privileges to mount.
+
+**Step 8.3.** Record:
+- A WARN on every boot-lifetime where this happens; it is a panic when
+  `panic_on_warn` is set, which syzbot and some hardened setups use.
+- Without the fix, the bitmap buffer also stays not-uptodate with
+  BH_Write_EIO set, so its later state is inconsistent.
+
+Severity: MEDIUM.
+
+**Step 8.4.** Record: benefit is moderate: it fixes a syzbot-
+reproducible WARN and restores correct buffer state. Risk is very low:
+22 lines in one file with a known-good pattern, and the call contexts
+allow sleeping. The ratio is favorable.
+
+## Phase 9: Synthesis
+**Step 9.1.** Record:
+- **For:** syzbot report with a C reproducer; small, obviously correct
+  fix; applied to vfs.fixes by the maintainer; mirrors ext2; clean
+  apply; the bug has existed since 2.6.12.
+- **Against:** minix is niche; the failure is a WARN rather than an
+  oops; triggering it needs mount privileges plus an I/O error.
+- **Unresolved:** I did not trace whether bdev writeback writes a not-
+  uptodate dirty buffer, or whether a later read could overwrite the in-
+  memory bitmap. This does not drive the decision.
+
+**Step 9.2.** Record:
+1. **Obviously correct and tested:** PASS. Maintainer-applied, ext2
+   precedent, syzbot reproducer.
+2. **Real bug:** PASS. syzbot report on v7.3-rc6.
+3. **Important:** PASS (borderline). It is a WARN, which becomes a panic
+   with `panic_on_warn`, plus inconsistent bitmap buffer state after an
+   I/O error.
+4. **Small and contained:** PASS. +22/-4 in one file.
+5. **No new features or APIs:** PASS. Only a static helper is added.
+6. **Applies to this tree:** PASS. Clean apply.
+
+**Step 9.3.** Record: none of the exception categories applies; this is
+a plain bug fix.
+
+**Step 9.4.** The fix is a small, surgical correction for a syzbot-
+reproducible warning, accepted on the maintainer's fixes branch. It
+applies cleanly to this tree, has no prerequisites and carries minimal
+risk.
+
+## Verification
+- [Phase 1] Read the upstream commit 60e23b13980bb (origin/master): its
+  tags are syzbot Reported-by, Closes, Link, and Brauner's SoB.
+- [Phase 2] Diff: +22/-4 in fs/minix/bitmap.c across the four call
+  sites. The ext2 equivalent is at fs/ext2/super.c:1239-1252.
+- [Phase 2] fs/buffer.c in this tree: line 991 is
+  `WARN_ON_ONCE(!buffer_uptodate(bh))`. `bh_end_write` (lines 209-210)
+  and the async write end (lines 414-415) call
+  `mark_buffer_write_io_error` and then `clear_buffer_uptodate`.
+- [Phase 2] Locking: `bitmap_lock` is released before each dirty call.
+  In itree_common.c, `splice_branch` frees after `write_unlock`, and
+  `truncate`/`free_data`/`free_branches` hold no lock. `lock_buffer` is
+  safe at every site.
+- [Phase 3] git blame: the `mark_buffer_dirty` calls date to
+  `^1da177e4c3f41` and the WARN to 787d2214c19bcc (2007).
+- [Phase 3] `git log v7.3..origin/master -- fs/minix/` shows no
+  prerequisites.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: Brauner, Kara,
+  Viro and fsdevel were included. The saved mbox shows Brauner's
+  "Applied to the vfs.fixes branch".
+- [Phase 4] lei: the syzbot report against v7.3-rc6 includes the trace
+  and a C reproducer on 58161ead29e5.
+- [Phase 4] lei on the stable list: no specific discussion found.
+- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
+  succeeds. The trace line numbers (namei.c:136 `iput`, buffer.c:991)
+  match this tree.
+- UNVERIFIED: the effect of a dirty, not-uptodate bitmap buffer on later
+  bdev writeback or reads. It is not used in the decision.
 
 **YES**
 
- scripts/sorttable.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ fs/minix/bitmap.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/scripts/sorttable.c b/scripts/sorttable.c
-index d7b50581c7329..88e49a5c42512 100644
---- a/scripts/sorttable.c
-+++ b/scripts/sorttable.c
-@@ -322,10 +322,23 @@ static int parse_symbols(const char *fname)
- 		return -1;
- 	}
+diff --git a/fs/minix/bitmap.c b/fs/minix/bitmap.c
+index deac05472befc..3d5691111183d 100644
+--- a/fs/minix/bitmap.c
++++ b/fs/minix/bitmap.c
+@@ -39,6 +39,24 @@ static __u32 count_free(struct buffer_head *map[], unsigned blocksize, __u32 num
+ 	return sum;
+ }
  
--	while (fscanf(fp, "%16s %16s %c %*s\n", addr_str, size_str, &type) == 3) {
-+	while (fscanf(fp, "%16s %16s %c%*[^\n]", addr_str, size_str, &type) == 3) {
- 		uint64_t addr;
- 		uint64_t size;
- 
-+		/*
-+		 * nm outputs size-less entries with a missing 2nd value, which
-+		 * means fscanf() just misread its fields.
-+		 *
-+		 * These don't matter as a call site cannot be in an empty
-+		 * function, so just skip them.
-+		 *
-+		 * nm pads address and size to the same width, so if their
-+		 * widths differ, this is a misread.
-+		 */
-+		if (strlen(size_str) != strlen(addr_str))
-+			continue;
++/*
++ * The bitmap buffers stay pinned for the lifetime of the mount and their
++ * in-memory contents are authoritative.  A failed writeback clears
++ * BH_Uptodate on them, so restore it before redirtying the buffer instead
++ * of tripping the warning in mark_buffer_dirty().  The buffer lock keeps
++ * this from racing with a write that is still in flight.
++ */
++static void minix_mark_bitmap_dirty(struct buffer_head *bh)
++{
++	lock_buffer(bh);
++	if (!buffer_uptodate(bh)) {
++		clear_buffer_write_io_error(bh);
++		set_buffer_uptodate(bh);
++	}
++	mark_buffer_dirty(bh);
++	unlock_buffer(bh);
++}
 +
- 		/* Only care about functions */
- 		if (type != 't' && type != 'T' && type != 'W')
- 			continue;
+ void minix_free_block(struct inode *inode, unsigned long block)
+ {
+ 	struct super_block *sb = inode->i_sb;
+@@ -64,7 +82,7 @@ void minix_free_block(struct inode *inode, unsigned long block)
+ 		printk("minix_free_block (%s:%lu): bit already cleared\n",
+ 		       sb->s_id, block);
+ 	spin_unlock(&bitmap_lock);
+-	mark_buffer_dirty(bh);
++	minix_mark_bitmap_dirty(bh);
+ 	return;
+ }
+ 
+@@ -83,7 +101,7 @@ int minix_new_block(struct inode * inode)
+ 		if (j < bits_per_zone) {
+ 			minix_set_bit(j, bh->b_data);
+ 			spin_unlock(&bitmap_lock);
+-			mark_buffer_dirty(bh);
++			minix_mark_bitmap_dirty(bh);
+ 			j += i * bits_per_zone + sbi->s_firstdatazone-1;
+ 			if (j < sbi->s_firstdatazone || j >= sbi->s_nzones)
+ 				break;
+@@ -216,7 +234,7 @@ void minix_free_inode(struct inode * inode)
+ 	if (!minix_test_and_clear_bit(bit, bh->b_data))
+ 		printk("minix_free_inode: bit %lu already cleared\n", bit);
+ 	spin_unlock(&bitmap_lock);
+-	mark_buffer_dirty(bh);
++	minix_mark_bitmap_dirty(bh);
+ }
+ 
+ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
+@@ -252,7 +270,7 @@ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
+ 		return ERR_PTR(-ENOSPC);
+ 	}
+ 	spin_unlock(&bitmap_lock);
+-	mark_buffer_dirty(bh);
++	minix_mark_bitmap_dirty(bh);
+ 	j += i * bits_per_zone;
+ 	if (!j || j > sbi->s_ninodes) {
+ 		iput(inode);
 -- 
 2.53.0
 
