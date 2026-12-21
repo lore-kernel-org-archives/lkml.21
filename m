@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797887014;
-	b=0YP1nRF0uJSPkW85j4xyQUlFnn6hxngHxmRE1WnfQFv5KIrgGjg8p4/VBVYdu/WxDVHV
-	 cALbreRByiORe/ssURo5Fg9zBVAVCsc/NywGWwOmL+P+WvPIzc3ZbwBDBoCgZ00sUYUUe
-	 BH2LmL8ydaZr2OCa5HbDc2dZOEItHBdLEt24ZnFQBE07rNgaOMUXeTbc8VryJX+86qwJB
-	 7TyRwGPzJSPRAghtlfP6O2nJapp+Uh26pFTKjn6VoEV4i4eWFFQo2aW7BXU4B5hLyoB55
-	 Za2lfFLyT549XizyBIKKsobm9Zjk1sGSdG/k7I1qbqDvKjjZdp16R3onhYu8fI8EdMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887014;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
-	b=qIknG4+71z/WoFQA2q51ssTgaqMJXV6FDtLG+4hdZjJb/qDAF3cILdvSicQvIi8n5IAj
-	 45K/TpW/bo8wncW653UVz78nwmyTQQplPzQrnl6aG8z73XkNIhEDnYuk+kHerrRMsHgSG
-	 JQ65TQ7TB8AheLxuLJ8UrlKqw+1a7A6ytrVRoaa4uRi2UimcAKTj/xvFDuLXgvRnrXoQd
-	 q/sl+oH3gZOTpK98XbUHxoONXzNZPCTYje+880dMBKgqgp6/esFWbnOSNFcDw4htPT8Ln
-	 4OcbhazMkPsBvhePBOICMCS4lQQH+AY8Oo2ec72DbPnyhmVZazgT3Iy48xHtYMTIsqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J65xc5X+;
-	arc=fail smtp.remote-ip=209.85.222.54
-Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797887136;
+	b=ti5JMeHdODaGcYAO+QNdJExSwfK1Zd5KCjezg4ycRgJaNq4c0UsfFTl8lVtwaSu30vLQ
+	 1J4GqGrdvL0FwYDpQN3th4S8Dcl2ryqzQPTxGwJN04Ic8TWNgc5ObA0fwRlRzkpsZu/Yu
+	 Acx9x3yCzjAnJy5HgBbpiyfNZgNtucRuF+SBkSlSWmdhvB9ORYC1JnQE8XY8Uw2k98LSv
+	 Px4GjBekxEt0VRMRo7Z7Yg4npG88Dwt8H9sK2NTGz3kM816YAEaZAOVnh8z5/QM2W99he
+	 zwa3w4O/EIdNc9CDVJtQOUdG2G+JgeVnPAaYgnHmHBAWcIXYeCGiR/IdE9FA4JGLSUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887136;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
+	b=ksJ6SOWr4dFsWo+QIAGXo8QYGbgHGHY42Ox4fmL0+1VscRGskCqmgHRHYjLIg1Czm+YT
+	 GXNuztad8UpBcbM5zCEcZtlRKJ4zmr3P9k6dJWfYgejLu7WPbhoUh/6VXu8nFEEpNwqzZ
+	 Q1EPY+rPEN+fTdfR+fvKBa+4kJaHJVJLKeGaC28gOuvkNMMlfOXVqDDW+NJv68RiolFsp
+	 f37I5CJLUE2YIDOZfq/BFhIcsPnzXo5wujr+ZT1wioHNXnLzsPBFjX4OqMBxy+bCy+UZe
+	 6H1z6LzJ71pBcKJzIAURE/k+iS6UJVhUHzwScCKMVT3Q+NOHqIRIgKctRn1mzBlxeyA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vl4MH+pl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5853606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5853606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C39F606A31A;
+	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J65xc5X+
-Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9a390d301abso8658241.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:03:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797887013; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pPUBDswmBRTulRGxO7sxo1XEyJ4L34NNy/KLyN7Rfv4JfntXtYmzBnaRfVP30803Gk
-         JW4HSAZfb2OHY34ajc6q9U5ogda0eKcT2hHT+hOiTvEWi0egz9KFRKHCsuu33QEpZg5Y
-         Q909MigKAsFiq5G0mejBPIZchSIGJI7rFmHO4vDdpXIylMein+ZCs+0KTggPJyqqsMCY
-         ZkqhvWA+aBI0lbWpNers02WqdkPMHd3z52ySyO/EurD6dvmgnoo6ygISxOSFUai0tqEq
-         R37Ik4fxzEufD4qZcwnbJmQbJLzvptsi8lGjMn0KEl6O/5Njn3UG5wuUXR54/IyEDrOf
-         sxKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
-        fh=lyL533G/1nV4jxfbe9T+FV2a9ALaRzh4oa/c7hc6yX0=;
-        b=Z6dENjYuiIQ97Wy9UlWt5FMoJcvCx4CJlyjxtp6nnX3Sw2pjc5y7yDlmdf55ydu+LB
-         79UsdkwH4egZk0FAzv8hL2A3+NJqJKHb1ob6IkonzovZvO8BtjLl69F3qYxdFZS4PjCb
-         plspSVHJOms/fPyPHjsS3sWF1CZKsuYAlLXWmq+uPqisUHRrouXxFukoddA5q/k+eeEG
-         1znvQCMo90GbGdUXxA0csu3gCD4cNFShi2KR7EVO9xhM/ScgRIHI6GFVBfh7cWFofmnL
-         3l39gAmvhik5yttcTn34Viv7rsqH5HvGba4UYJLqILp31WO/iFMSGITy8WXpVp2VcCfF
-         DySw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vl4MH+pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB741F000D9;
+	Mon, 21 Dec 2026 21:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797887013; x=1798491813; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
-        b=J65xc5X+N3sqkqkxpFBikNC8KJ11/0FnvLnMmAEpbrIyOtqYAH/q7wn+kcArFGdjwg
-         8vQnUtxEbn/HAFUEuLbwR6wjLMsnPxpL18oGKhWJ3/tUdPpNBUVR3QelQJuAYqm15kVj
-         DXAs2Lz0VNzG8Zj5rJh6feAq1up/LasZ/lPMMca2aIvMUmpDdtlAL7kQdYEHHkmiRwFd
-         lpZMbqXTurasEeA6DSu8Zz144U+QxLUDjPgpQY6yjVHNHSWss+R39vznyI1gC0j+anKK
-         Z1LQCWcTV4+qJ4kLIzBe5N2TObjyxfQy5HFICStR9vHyf2s0HAkBdimG1K7pEip7wnWr
-         qNVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797887013; x=1798491813;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
-        b=A+5QRU26MuTDQopLuiSYauY//VM8tEYWPMFz8VdosZBd/etPlgtOH25DuTg2P9sU2l
-         o1sx9OchLF1Hi6udf2U7IzDj4x7p6iuXo2Dmb8DLeqY48jcjogCB6CKrCIAe4m+Nvbrj
-         zqBSJqOs357Pw6hj1smCh0q1qJ2c7PRawzos1A67FS6jhzFoIBHWnhbYbqZ+PUnct9rv
-         /ubRNaQpfEaVKKm5Oh3TYJwtGBUgEB2XepoNgpfw4WsMGo5YfUulhO7xhKC4Tss0ThVm
-         YIB50NJTiyBhvPb4iEfVQHs0Uas5b8fum9AvK6d2ZXcpjFqYtsLG9q7isXWyuBwHvn8+
-         REPw==
-X-Forwarded-Encrypted: i=1; AL+hErEZYiPYjJgg5qaWbHLaJJG6wHVmfa/r+wXUaBDZl26xsEpVPxsAxGOwF16xhkvfPOtUelV6UaicmUqrG7g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE6NQ54SHj5vGsFOH8GAy/FCzSXvtCz2q7ve3RThO0G4gid/lG
-	ZHF4kozcU/NbN4dJHZBTrQvY7DNQgnk2Y6cW0dOaX1GvUdMWK2eX1RM2wLuqsMLPPpevvCQ/Zc8
-	4XUUQ14VkhMXGQtE3+MQBrZPiSF0LcUJjm4iFJTDy
-X-Gm-Gg: AZFdTZejuRVHq5y+nbVev0vv8DVgLQuBGFpyhOCei/NDHzwvs4R4Bt2lKpicS9jk8sU
-	0HD6Iv4r4aCUoZVNddMFrYKi9ewtRAyZyJZUlhZ6npxft6HKDNBCvY+owgWC3zjKizIA9ygI8Mi
-	bV4foSjLHpAgSPlVtSoY5E3YwzHy6w48jUJ8VRrNxeD67/yxmXL0KXxMMH7sg1Lo5SkX125bEQQ
-	CYI9BYoUqmq9rXtr/cyvAHy87QWrKmxRJWjVDpPdaccQpdQR5BcKN5czfz7nWeoYO+BB3Odw/2Q
-	CdGdd8g9bkXy87+xCRDitzjVzGhwjVINRN9B60ZqDAgNrDwbT/StmA4W8JSnfdXss2Hvpd1AhfM
-	2D0TVkbzEgHINZObGi1hsiOiSCDSN6xLA+ux0I0x/CPsWNG0HBhygA9kXxjyFlKgAUHhLOntaad
-	B1D3GBf/QcsLDwBboFpJHLFRyRVx/2HpOFLmvv
-X-Received: by 2002:a05:6122:3d04:b0:5f1:9e8e:f117 with SMTP id
- 71dfb90a1353d-5f1d89440c8mr2918676e0c.9.1797887011735; Mon, 21 Dec 2026
- 13:03:31 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1797887135;
+	bh=WAFCV7ow6siyNDlSlg4y+g1sHCPCM8NIoD6pGCw6kH8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=vl4MH+plqYUeCxbMsOdCKAFwfOrc/olzi1IwEoYp2sMfEuQltei/ci4APBYVJCLKj
+	 AN6Ov5nCE0/Gzy/j+o0NlBZcZ1CegeN6yj9wfArSvcWue5Z6z9NQb8omrFbyygEDZP
+	 RDVace5KaF2k4Jy8YwAZWf3YzoRAsq1vbnQwnuoY=
+Date: Mon, 21 Dec 2026 13:05:34 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: David Hildenbrand <david@kernel.org>, Tejun Heo <tj@kernel.org>, Jan
+ Kara <jack@suse.cz>, Jens Axboe <axboe@kernel.dk>, Johannes Weiner
+ <hannes@cmpxchg.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] backing-dev: convert cgwb_release_mutex to
+ rw_semaphore
+Message-Id: <20261221130534.5d259c40dee0122287bbc72f@linux-foundation.org>
+In-Reply-To: <e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
+References: <20261220114842.3175722-1-sunjunchao@bytedance.com>
+	<20261220214435.0564bd1652dcc1aeb64eb2c8@linux-foundation.org>
+	<e413d2fe-61e9-4a97-a215-03104b05f3c9@bytedance.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,382 +63,383 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261219013417.3965790-1-kees@kernel.org>
-In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
-From: Justin Stitt <justinstitt@google.com>
-Date: Mon, 21 Dec 2026 13:03:20 -0800
-X-Gm-Features: Aa3M54pPM5XiDXUrfAor8tTPhMYJrdI0b4LhOUSOBU2WiLVjcELhp-ymtREwMog
-Message-ID: <CAFhGd8pxc0-T1_g52x+wY+B5tUkCCpEkyJ2o4kubimGJtb=fOA@mail.gmail.com>
-Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
-To: Kees Cook <kees@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Nicolas Schier <nsc@kernel.org>, 
-	Marco Elver <elver@google.com>, llvm@lists.linux.dev, linux-hardening@vger.kernel.org, 
-	Mark Rutland <mark.rutland@arm.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	kasan-dev@googlegroups.com, linux-kbuild@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Mon, 21 Dec 2026 14:12:27 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
 
-On Fri, Dec 18, 2026 at 8:56=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
->
-> Enabling sanitizers for a given workload tends to be a progressive
-> effort across each kind of misbehavior, and have different coverage
-> properties. In particular, I'd like to have bounds checks trap without
-> losing the warnings about shifts, but the only choices are to trap on
-> shifts too, or not to enforce neither.
->
-> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
-> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
-> while the others keep warning:
->
->         # CONFIG_UBSAN_TRAP is not set
->         CONFIG_UBSAN_BOUNDS=3Dy
->         CONFIG_UBSAN_BOUNDS_TRAP=3Dy
->         CONFIG_UBSAN_SHIFT=3Dy
->
-> UBSAN_TRAP=3Dy still means that everything traps, and hides the new
-> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
-> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
-> need -fsanitize-trap=3D, which means Clang, or GCC 13 or later.
->
-> The other sanitizers get no such option: UBSAN_UNREACHABLE already
-> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
-> UBSAN_INTEGER_WRAP is still marked BROKEN.
->
-> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
-> which enables the decoding of Clang's traps on x86 and arm64. Enable the
-> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
-> about that option, and keep debug.config from trapping.
->
-> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
-> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
-> a module that trips one sanitizer at a time. Each option makes only its
-> own sanitizer trap. (Only Clang emitted an enum check, and
-> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=3Dy, vmlinux is unchanged apar=
-t
-> from LKDTM.
->
-> Written with an LLM's help.
->
-> Suggested-by: Nathan Chancellor <nathan@kernel.org>
-> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
-> Signed-off-by: Kees Cook <kees@kernel.org>
+> On 12/21/26 1:44 PM, Andrew Morton wrote:
+> > On Sun, 20 Dec 2026 19:48:42 +0800 Julian Sun <sunjunchao@bytedance.com> wrote:
+> > 
+> >> Commit 3ee7e8697d58 ("bdi: Fix another oops in wb_workfn()") introduced
+> >> bdi->cgwb_release_mutex to synchronize cgwb_bdi_unregister() with
+> >> concurrent cgwb_release_workfn() executions.
+> >>
+> >> Because cgwb_release_wq is a WQ_PERCPU workqueue (max_active = 1 per
+> >> CPU), multiple cgwb_release_workfn() workers for distinct dying cgroup
+> >> writeback structures on the same bdi can execute concurrently across
+> >> CPUs.  Using a mutex serializes all of them: if one worker stalls in
+> >> wb_shutdown() -> flush_delayed_work(&wb->dwork), all other
+> >> cgwb_release_workfn() workers on that bdi block behind it, delaying
+> >> memcg/blkcg teardown across the host.  We have observed this in
+> >> production, with multiple cgwb_release_workfn() workers blocked in
+> >> D state waiting on cgwb_release_mutex behind a stalled wb_shutdown().
+> >>
+> >> All operations performed by cgwb_release_workfn() under the lock act on
+> >> per-wb state or are already synchronized internally (wb->work_lock is
+> >> per-wb, cgwb_remove_from_bdi_list() acquires cgwb_lock, and css_put()
+> >> and blkcg_unpin_online() are atomic).  Only cgwb_bdi_unregister() needs
+> >> exclusive synchronization against in-flight cgwb_release_workfn()
+> >> workers.
+> > 
+> > Looks like a decent change just for more-concurrency reasons, but what
+> > is causing workers to get stuck like this?
+> 
+> Inside cgwb_release_workfn(), wb_shutdown(wb) calls 
+> flush_delayed_work(&wb->dwork), waiting for any in-flight wb_workfn()
+> on that dying cgroup to finish.  On multi-tenant hosts, a single dying
+> cgroup can stall in wb_workfn() for minutes (e.g. draining a large dirty
+> backlog under tight blk-throttle/iocost limits or slow/degraded storage).
+> 
 
-Reviewed-by: Justin Stitt <justinstitt@google.com>
+I have a reliable repro for this stall.
 
-> ---
-> v2:
-> - Give each sanitizer an option to trap, instead of one to warn despite
->   UBSAN_TRAP (Nathan Chancellor)
-> - Say who wants this (me), and why :)
-> v1: https://lore.kernel.org/all/20261217110524.2799846-1-kees@kernel.org/
->
->  arch/arm64/kernel/debug-monitors.c |  2 +-
->  arch/arm64/kernel/traps.c          |  2 +-
->  arch/x86/kernel/traps.c            |  2 +-
->  drivers/misc/lkdtm/bugs.c          | 24 ++++++-----
->  include/linux/ubsan.h              |  2 +-
->  kernel/configs/debug.config        |  4 ++
->  lib/Kconfig.ubsan                  | 67 +++++++++++++++++++++++++++++-
->  lib/ubsan.c                        |  2 +-
->  scripts/Makefile.ubsan             |  7 ++++
->  9 files changed, 95 insertions(+), 17 deletions(-)
->
-> diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug=
--monitors.c
-> index e271fbac5f827..e6fe7ee6645ed 100644
-> --- a/arch/arm64/kernel/debug-monitors.c
-> +++ b/arch/arm64/kernel/debug-monitors.c
-> @@ -219,7 +219,7 @@ static int call_el1_break_hook(struct pt_regs *regs, =
-unsigned long esr)
->                 (esr_brk_comment(esr) & ~KASAN_BRK_MASK) =3D=3D KASAN_BRK=
-_IMM)
->                 return kasan_brk_handler(regs, esr);
->
-> -       if (IS_ENABLED(CONFIG_UBSAN_TRAP) && esr_is_ubsan_brk(esr))
-> +       if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP) && esr_is_ubsan_brk(esr))
->                 return ubsan_brk_handler(regs, esr);
->
->         if (IS_ENABLED(CONFIG_KGDB)) {
-> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> index d6391ab20db38..05519f75606ee 100644
-> --- a/arch/arm64/kernel/traps.c
-> +++ b/arch/arm64/kernel/traps.c
-> @@ -1096,7 +1096,7 @@ int kasan_brk_handler(struct pt_regs *regs, unsigne=
-d long esr)
->  }
->  #endif
->
-> -#ifdef CONFIG_UBSAN_TRAP
-> +#ifdef CONFIG_UBSAN_ANY_TRAP
->  int ubsan_brk_handler(struct pt_regs *regs, unsigned long esr)
->  {
->         die(report_ubsan_failure(esr & UBSAN_BRK_MASK), regs, esr);
-> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-> index 30aa8369957e9..c25e04b71bcba 100644
-> --- a/arch/x86/kernel/traps.c
-> +++ b/arch/x86/kernel/traps.c
-> @@ -448,7 +448,7 @@ noinstr bool handle_bug(struct pt_regs *regs)
->                 break;
->
->         case BUG_UD1_UBSAN:
-> -               if (IS_ENABLED(CONFIG_UBSAN_TRAP)) {
-> +               if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP)) {
->                         pr_crit("%s at %pS\n",
->                                 report_ubsan_failure(ud_imm),
->                                 (void *)regs->ip);
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..fc0d162dda1f8 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
-> @@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
->         ignored =3D value;
->  }
->
-> +static void pr_expected_bounds_config(void)
-> +{
-> +       if (!IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       else if (IS_ENABLED(CONFIG_UBSAN_TRAP) ||
-> +                !IS_ENABLED(CONFIG_CC_HAS_SANITIZE_TRAP))
-> +               pr_expected_config(CONFIG_UBSAN_TRAP);
-> +       else
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS_TRAP);
-> +}
-> +
->  /* Intentionally using unannotated flex array definition. */
->  struct array_bounds_flex_array {
->         int one;
-> @@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
->         kfree(not_checked);
->         kfree(checked);
->         pr_err("FAIL: survived array bounds overflow!\n");
-> -       if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
-> -       else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       pr_expected_bounds_config();
->  }
->
->  struct lkdtm_cb_fam {
-> @@ -502,10 +510,8 @@ static void lkdtm_FAM_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
->                 pr_warn("This is expected since this %s was built with a =
-compiler that does not support __counted_by\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  struct lkdtm_extra {
-> @@ -577,10 +583,8 @@ static void lkdtm_PTR_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
->                 pr_warn("This is expected since this %s was built with a =
-compiler that does not support __counted_by_ptr\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  static void lkdtm_CORRUPT_LIST_ADD(void)
-> diff --git a/include/linux/ubsan.h b/include/linux/ubsan.h
-> index 3ab8d38aedb8d..e0c787b226930 100644
-> --- a/include/linux/ubsan.h
-> +++ b/include/linux/ubsan.h
-> @@ -2,7 +2,7 @@
->  #ifndef _LINUX_UBSAN_H
->  #define _LINUX_UBSAN_H
->
-> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
-> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
->  const char *report_ubsan_failure(u32 check_type);
->  #else
->  static inline const char *report_ubsan_failure(u32 check_type)
-> diff --git a/kernel/configs/debug.config b/kernel/configs/debug.config
-> index ac878669c1936..7ec68d2cfefed 100644
-> --- a/kernel/configs/debug.config
-> +++ b/kernel/configs/debug.config
-> @@ -27,7 +27,11 @@ CONFIG_SECTION_MISMATCH_WARN_ONLY=3Dy
->  # Generic Kernel Debugging Instruments
->  #
->  # CONFIG_UBSAN_ALIGNMENT is not set
-> +# CONFIG_UBSAN_BOOL_TRAP is not set
-> +# CONFIG_UBSAN_BOUNDS_TRAP is not set
->  # CONFIG_UBSAN_DIV_ZERO is not set
-> +# CONFIG_UBSAN_ENUM_TRAP is not set
-> +# CONFIG_UBSAN_SHIFT_TRAP is not set
->  # CONFIG_UBSAN_TRAP is not set
->  CONFIG_DEBUG_FS=3Dy
->  CONFIG_DEBUG_FS_ALLOW_ALL=3Dy
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..d20084927943e 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -13,9 +13,16 @@ menuconfig UBSAN
->
->  if UBSAN
->
-> +config UBSAN_ANY_TRAP
-> +       bool
-> +       help
-> +         Selected by UBSAN_TRAP and by the options that make a single
-> +         Sanitizer trap, to build the code that reports which one failed=
-.
-> +
->  config UBSAN_TRAP
->         bool "Abort on Sanitizer warnings (smaller kernel but less verbos=
-e)"
->         depends on !COMPILE_TEST
-> +       select UBSAN_ANY_TRAP
->         help
->           Building kernels with Sanitizer features enabled tends to grow
->           the kernel size by around 5%, due to adding all the debugging
-> @@ -35,6 +42,16 @@ config UBSAN_TRAP
->           out the details of a UBSAN violation. It makes the kernel log
->           output less useful for bug reports.
->
-> +         This option makes every enabled Sanitizer trap. To have only so=
-me
-> +         of them trap, say N here and enable their own options, such as
-> +         UBSAN_BOUNDS_TRAP. Those need Clang, or GCC 13 or later.
-> +
-> +config CC_HAS_SANITIZE_TRAP
-> +       def_bool $(cc-option,-fsanitize-trap=3Dundefined)
-> +       help
-> +         The -fsanitize-trap=3D option chooses which Sanitizers trap. GC=
-C
-> +         before version 13 can only make all of them trap, or none.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->         def_bool $(cc-option,-fsanitize=3Dbounds-strict)
->         help
-> @@ -78,13 +95,14 @@ config UBSAN_ARRAY_BOUNDS
->           the correct options in Makefile.ubsan.
->
->  config UBSAN_LOCAL_BOUNDS
-> -       def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
-> +       def_bool UBSAN_ARRAY_BOUNDS && (UBSAN_TRAP || UBSAN_BOUNDS_TRAP)
->         help
->           This option enables Clang's -fsanitize=3Dlocal-bounds which tra=
-ps
->           when an access through a pointer that is derived from an object
->           of a statically-known size, where an added offset (which may no=
-t
->           be known statically) is out-of-bounds. Since this option is
-> -         trap-only, it depends on CONFIG_UBSAN_TRAP.
-> +         trap-only, it depends on CONFIG_UBSAN_TRAP or
-> +         CONFIG_UBSAN_BOUNDS_TRAP.
->
->  config UBSAN_SHIFT
->         bool "Perform checking for bit-shift overflows"
-> @@ -160,6 +178,51 @@ config UBSAN_ALIGNMENT
->           Enabling this option on architectures that support unaligned
->           accesses may produce a lot of false positives.
->
-> +if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
-> +
-> +config UBSAN_BOUNDS_TRAP
-> +       bool "Abort on out of bounds array indexes"
-> +       depends on UBSAN_BOUNDS
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an out of bounds array index, instead of warning and th=
-en
-> +         performing the access. With Clang, this also enables
-> +         UBSAN_LOCAL_BOUNDS. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_SHIFT_TRAP
-> +       bool "Abort on bit-shift overflows"
-> +       depends on UBSAN_SHIFT
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on a bit-shift overflow, instead of warning. See UBSAN_TRA=
-P
-> +         for the trade-offs.
-> +
-> +config UBSAN_DIV_ZERO_TRAP
-> +       bool "Abort on integer divide-by-zero"
-> +       depends on UBSAN_DIV_ZERO
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an integer division by zero, instead of warning. See
-> +         UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_BOOL_TRAP
-> +       bool "Abort on non-boolean values used as boolean"
-> +       depends on UBSAN_BOOL
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a boolean that is neither 0 nor 1, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_ENUM_TRAP
-> +       bool "Abort on out of bounds enum values"
-> +       depends on UBSAN_ENUM
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a value outside the range of its enum, instead =
-of
-> +         warning. See UBSAN_TRAP for the trade-offs.
-> +
-> +endif  # if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
-> +
->  config TEST_UBSAN
->         tristate "Module for testing for undefined behavior detection"
->         depends on m
-> diff --git a/lib/ubsan.c b/lib/ubsan.c
-> index 456e3dd8f4ea8..05bbc0ad795dc 100644
-> --- a/lib/ubsan.c
-> +++ b/lib/ubsan.c
-> @@ -19,7 +19,7 @@
->
->  #include "ubsan.h"
->
-> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
-> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
->  /*
->   * Only include matches for UBSAN checks that are actually compiled in.
->   * The mappings of struct SanitizerKind (the -fsanitize=3Dxxx args) to
-> diff --git a/scripts/Makefile.ubsan b/scripts/Makefile.ubsan
-> index 734a102e6b561..de8cdd69920ac 100644
-> --- a/scripts/Makefile.ubsan
-> +++ b/scripts/Makefile.ubsan
-> @@ -15,6 +15,13 @@ ubsan-cflags-$(CONFIG_UBSAN_BOOL)            +=3D -fsa=
-nitize=3Dbool
->  ubsan-cflags-$(CONFIG_UBSAN_ENUM)              +=3D -fsanitize=3Denum
->  ubsan-cflags-$(CONFIG_UBSAN_TRAP)              +=3D $(CFLAGS_UBSAN_TRAP)
->
-> +# Without UBSAN_TRAP, each sanitizer can be made to trap on its own.
-> +ubsan-cflags-$(CONFIG_UBSAN_BOUNDS_TRAP)       +=3D -fsanitize-trap=3Dbo=
-unds
-> +ubsan-cflags-$(CONFIG_UBSAN_SHIFT_TRAP)                +=3D -fsanitize-t=
-rap=3Dshift
-> +ubsan-cflags-$(CONFIG_UBSAN_DIV_ZERO_TRAP)     +=3D -fsanitize-trap=3Din=
-teger-divide-by-zero
-> +ubsan-cflags-$(CONFIG_UBSAN_BOOL_TRAP)         +=3D -fsanitize-trap=3Dbo=
-ol
-> +ubsan-cflags-$(CONFIG_UBSAN_ENUM_TRAP)         +=3D -fsanitize-trap=3Den=
-um
-> +
->  export CFLAGS_UBSAN :=3D $(ubsan-cflags-y)
->
->  ubsan-integer-wrap-cflags-$(CONFIG_UBSAN_INTEGER_WRAP)     +=3D  \
->
-> base-commit: f9a8dc781b306222ea9e46d9128d067befdded7b
+tl;dr: your diagnosis is close but not fully accurate.  This patch
+doesn't help.  This problem and your colleague Jia's
+(https://lore.kernel.org/20261221144045.20429-1-zhujia.zj@bytedance.com)
+have almost the same root cause.  A workaround is to increase
+/sys/devices/virtual/workqueue/writeback/max_active.
 
-Thanks
-Justin
+- The stall is not a cgroup draining a large dirty backlog:
+  cgwb_release_workfn() runs only after the last reference to the
+  struct bdi_writeback is dropped, every attached inode holds one, so
+  there is nothing left to write.  The release waits because its final
+  wb_workfn() run, requested by wb_shutdown(), cannot start: all
+  max_active work items of the workqueue bdi_wq are other cgroups'
+  wb_workfn() instances asleep in blk_mq_get_tag().
+
+- The stall lasts until IO completion lets one of the sleeping
+  wb_workfn() callers free up a bdi_wq slot.
+
+- This rw_semaphore patch does not shorten the stall.  It moves the
+  wait from bdi->cgwb_release_mutex into wb_shutdown().
+
+- Your stall and Jia's have the same root cause: code waits for a
+  wb_workfn() run and the device makes it slow.  They differ in where
+  the waiter is queued.
+
+
+A way to attack this might be to prevent exiting cgroups from getting
+stuck waiting for a bdi_wq slot when possible.  The common case is for
+this path to finally obtain that slot then to do nothing useful with it
+- there's no dirty memory, no writeback is in flight, wb->work_list is
+empty.
+
+This won't help Jia's stall - there a waiter sits on one wb's
+work_list, not on a bdi_wq slot.  Fixing this looks...  more involved.
+
+
+
+So I dunno.  Maintainers call, but my vote is "do nothing".  I don't
+many people are hitting this and you can work around it by increasing
+max_active.  Mainline defaults max_active to 1024 and your 5.15 kernel
+defaults to 256 so maybe the mainline default is enough.
+
+
+How to reproduce the cgwb_release_workfn() stall:
+
+- Kernel with CONFIG_CGROUP_WRITEBACK and CONFIG_BLK_CGROUP.  ext4 on
+  a device-mapper device whose I/O can be stopped with "dmsetup
+  suspend" and restarted with "dmsetup resume".
+
+- Lower /sys/devices/virtual/workqueue/writeback/max_active to 16, so
+  that few cgroups are needed.
+
+- Create max_active + 8 cgroups, with one dirty writer in each, then
+  run "dmsetup suspend".  The writers' wb_workfn() instances now sleep
+  in blk_mq_get_tag() and fill every slot of bdi_wq.
+
+- rmdir more cgroups that have an inode attached, so that each has a
+  struct bdi_writeback to release.  Time their cgwb_release_workfn()
+  calls.
+
+- The releases stall until "dmsetup resume", then all finish within
+  4 to 8 milliseconds.  With two fewer sleeping writers than
+  max_active, they finish at once.
+
+- /proc/PID/stack of the release workers: the first is in
+  __flush_work() called from wb_shutdown(), the others are in
+  __mutex_lock().  show_all_workqueues() shows the "writeback"
+  workqueue with "inactive: wb_workfn".
+
+
+A script which does this:
+
+#!/bin/bash
+# cgwb-release-stall-repro.sh - cgroup writeback release stall
+#
+# Removing a cgroup that wrote to a block device makes the kernel run
+# cgwb_release_workfn(), which calls wb_shutdown() and waits for one last
+# wb_workfn() run on the "writeback" workqueue (bdi_wq).  If all max_active
+# slots of that workqueue hold wb_workfn() instances asleep in
+# blk_mq_get_tag() (the device does not complete I/O), the release waits
+# until the device moves; later releases of the bdi wait on
+# bdi->cgwb_release_mutex.  The script stops a dm-delay device, fills the
+# workqueue, removes cgroups and times the releases; a control pass keeps
+# two slots free.  Needs root, cgroup v2 (io, memory), tracefs,
+# CONFIG_CGROUP_WRITEBACK, dm-delay, loop, mkfs.ext4.  Use a throwaway VM.
+# Usage: cgwb-release-stall-repro.sh [-m SLOTS] [-k EXTRA] [-t SECONDS]
+#   [-r RELEASES] [-n]  defaults 16, 8, 20, 8; -n never stops the device
+# Runtime about two minutes.  max_active is restored on exit.
+
+M=16 K=8 T=20 R=8 NOSTOP=0
+while getopts "m:k:t:r:nh" o; do
+	case $o in
+	m) M=$OPTARG ;; k) K=$OPTARG ;; t) T=$OPTARG ;; r) R=$OPTARG ;;
+	n) NOSTOP=1 ;; *) sed -n '2,16p' "$0"; exit 2 ;;
+	esac
+done
+D=4	# requests the stopped device holds; those writers return at once
+WQ=/sys/devices/virtual/workqueue/writeback
+CG=/sys/fs/cgroup/repro
+MNT=/mnt/repro
+say() { echo "[$(date +%T)] $*"; }
+die() { echo "ERROR: $*" >&2; exit 1; }
+now() { date +%s.%N; }
+sec() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%.3f", b-a}'; }
+
+# ---- 1. checks
+say "1. checking requirements"
+[ "$(id -u)" = 0 ] || die "run as root"
+[ "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs ] || die "cgroup v2 is not mounted on /sys/fs/cgroup"
+for c in memory io; do
+	grep -qw $c /sys/fs/cgroup/cgroup.controllers || die "cgroup controller $c missing"
+done
+for c in dmsetup mkfs.ext4 losetup taskset; do
+	command -v $c >/dev/null || die "$c not found"
+done
+[ -d $WQ ] || die "$WQ missing: kernel too old for the writeback workqueue sysfs"
+modprobe loop 2>/dev/null; modprobe dm-delay 2>/dev/null
+dmsetup targets | grep -qw delay || die "dm-delay target not available"
+[ -d /sys/kernel/tracing/events ] ||
+	mount -t tracefs none /sys/kernel/tracing 2>/dev/null
+TR=/sys/kernel/tracing
+[ -w $TR/trace_marker ] || die "tracefs not available"
+cfg=unknown
+if [ -r /proc/config.gz ]; then
+	cfg=$(zcat /proc/config.gz | grep '^CONFIG_CGROUP_WRITEBACK=' || echo "not set")
+fi
+say "   CONFIG_CGROUP_WRITEBACK: $cfg"
+case "$cfg" in "not set") die "CONFIG_CGROUP_WRITEBACK is not enabled" ;; esac
+nodes=$(ls -d /sys/devices/system/node/node[0-9]* 2>/dev/null | wc -l)
+[ "$nodes" -le 1 ] || say "   note: $nodes NUMA nodes; max_active may be split per node"
+BACK=/var/tmp
+[ "$(stat -fc %T /dev/shm 2>/dev/null)" = tmpfs ] && BACK=/dev/shm
+say "   backing file directory: $BACK"
+say "   kernel: $(uname -r)"
+
+# ---- saved state, restored by cleanup
+old_max=$(cat $WQ/max_active)
+old_scope=$(cat $WQ/affinity_scope 2>/dev/null)
+old_wb=$(cat /proc/sys/vm/dirty_writeback_centisecs)
+old_db=$(cat /proc/sys/vm/dirty_bytes)
+old_bb=$(cat /proc/sys/vm/dirty_background_bytes)
+old_dr=$(cat /proc/sys/vm/dirty_ratio)
+old_br=$(cat /proc/sys/vm/dirty_background_ratio)
+GATE=0 LOOP1= LOOP0= SYNCPID= MADE_FS=0 NF=0
+cleanup() {
+	trap - EXIT INT TERM
+	say "8. cleanup"
+	[ $GATE = 1 ] && dmsetup resume repro_gate 2>/dev/null
+	[ -n "$SYNCPID" ] && kill $SYNCPID 2>/dev/null
+	for i in $(seq 1 20); do
+		[ -z "$(grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null)" ] && break
+		sleep 1
+	done
+	for d in $CG/*/; do rmdir "$d" 2>/dev/null; done
+	[ $MADE_FS = 1 ] && umount $MNT 2>/dev/null
+	rmdir $MNT 2>/dev/null
+	[ -n "$LOOP0" ] && losetup -d $LOOP0 2>/dev/null
+	dmsetup remove --retry repro_gate 2>/dev/null
+	[ -n "$LOOP1" ] && losetup -d $LOOP1 2>/dev/null
+	rm -f $BACK/repro-gate.img
+	rmdir $CG 2>/dev/null
+	echo $old_wb > /proc/sys/vm/dirty_writeback_centisecs
+	if [ "$old_db" != 0 ]; then echo $old_db > /proc/sys/vm/dirty_bytes
+	else echo $old_dr > /proc/sys/vm/dirty_ratio; fi
+	if [ "$old_bb" != 0 ]; then
+		echo $old_bb > /proc/sys/vm/dirty_background_bytes
+	else echo $old_br > /proc/sys/vm/dirty_background_ratio; fi
+	[ -n "$TR" ] && echo 0 > $TR/events/workqueue/workqueue_execute_end/enable
+	[ -n "$old_scope" ] && echo "$old_scope" | sed 's/ .*//' > $WQ/affinity_scope 2>/dev/null
+	echo $old_max > $WQ/max_active
+	say "   restored max_active=$old_max"
+}
+trap cleanup EXIT INT TERM
+
+# ---- 2. workqueue
+say "2. writeback workqueue max_active $old_max -> $M, affinity_scope -> system"
+[ -w $WQ/affinity_scope ] && echo system > $WQ/affinity_scope
+echo $M > $WQ/max_active || die "cannot set max_active"
+echo 1073741824 > /proc/sys/vm/dirty_background_bytes
+echo 2147483648 > /proc/sys/vm/dirty_bytes
+
+# ---- 3. device, filesystem, cgroups
+say "3. building the stoppable device: file in $BACK -> loop -> dm-delay -> loop (direct I/O) -> ext4"
+truncate -s 512M $BACK/repro-gate.img
+LOOP1=$(losetup -f --show $BACK/repro-gate.img) || die "losetup"
+echo "0 1048576 delay $LOOP1 0 0" | dmsetup create repro_gate || die "dmsetup create"
+LOOP0=$(losetup -f --show --direct-io=on /dev/mapper/repro_gate) || die "losetup direct-io"
+b=${LOOP0#/dev/}
+echo none > /sys/block/$b/queue/scheduler 2>/dev/null
+echo $D > /sys/block/$b/queue/nr_requests
+echo 0 > /sys/block/$b/queue/wbt_lat_usec 2>/dev/null
+echo 4 > /sys/block/$b/queue/max_sectors_kb
+mkfs.ext4 -q -F -O ^has_journal -E lazy_itable_init=0,lazy_journal_init=0,nodiscard $LOOP0 || die mkfs
+mkdir -p $MNT; mount -o lazytime,noatime $LOOP0 $MNT || die mount; MADE_FS=1
+say "   $LOOP0 nr_requests=$(cat /sys/block/$b/queue/nr_requests) scheduler=$(cat /sys/block/$b/queue/scheduler)"
+echo "+io +memory" > /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
+mkdir -p $CG; echo "+io +memory" > $CG/cgroup.subtree_control || die "cgroup controllers"
+NF=$((M + D + K))
+say "   creating $NF writer cgroups, one preallocated 4 KiB file each"
+for i in $(seq 1 $NF); do
+	mkdir $CG/w$i
+	( echo $BASHPID > $CG/w$i/cgroup.procs
+	  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=fsync status=none ) &
+	[ $((i % 32)) = 0 ] && wait
+done; wait; sync
+
+# Finished releases are counted from the workqueue_execute_end trace event
+# of cgwb_release_workfn; markers share its monotonic clock.
+mark() { echo "$1" > $TR/trace_marker; }
+blocked() { grep -ls blk_mq_get_tag /proc/[0-9]*/stack 2>/dev/null | wc -l; }
+relstacks() { grep -ls cgwb_release_workfn /proc/[0-9]*/stack 2>/dev/null; }
+# prints: releases done since "rmdir", of those done before "resume",
+# seconds rmdir -> last release, seconds resume -> last release
+relinfo() {
+	awk '$5=="tracing_mark_write:" {m[$6]=$4+0}
+	$5=="workqueue_execute_end:" && $NF=="cgwb_release_workfn" {e[++n]=$4+0}
+	END {r=m["rmdir"]; s=m["resume"]; c=0; b=0; l=0
+	for (i=1; i<=n; i++) if (e[i]>=r) {c++; l=e[i]; if (s && e[i]<s) b++}
+	printf "%d %d %.3f %.3f\n", c, b, (c ? l-r : 0), (s && l ? l-s : 0)}' \
+	$TR/trace
+}
+
+# pass NAME NWRITERS STOP(1|0) HOLD_SECONDS EXPECT_ASLEEP
+# sets P_BLOCKED P_DURING (releases done while stopped) P_TOTAL P_AFTER
+pass() {
+	local name=$1 nw=$2 stop=$3 hold=$4 expect=$5 i p t0 info tick
+	say "   [$name] staging $R release cgroups (write 4 KiB, fsync, unlink, sync)"
+	for i in $(seq 1 $R); do
+		mkdir $CG/$name-r$i
+		( echo $BASHPID > $CG/$name-r$i/cgroup.procs
+		  dd if=/dev/zero of=$MNT/$name-r$i bs=4k count=1 conv=fsync status=none
+		  rm -f $MNT/$name-r$i ) &
+	done; wait; sync
+	say "   [$name] dirtying one page in each of $nw writer cgroups"
+	for i in $(seq 1 $nw); do
+		( echo $BASHPID > $CG/w$i/cgroup.procs
+		  dd if=/dev/zero of=$MNT/w$i bs=4k count=1 conv=notrunc status=none ) &
+		[ $((i % 32)) = 0 ] && wait
+	done; wait
+	echo mono > $TR/trace_clock; echo 16384 > $TR/buffer_size_kb
+	echo 1 > $TR/events/workqueue/workqueue_execute_end/enable
+	echo 1 > $TR/tracing_on; echo > $TR/trace
+	if [ $stop = 1 ]; then
+		say "   [$name] stopping the device (dmsetup suspend --noflush)"
+		dmsetup suspend --noflush repro_gate; GATE=1
+	fi
+	say "   [$name] starting writeback in all writer cgroups"
+	taskset -c 0 sh -c 'echo 360001 > /proc/sys/vm/dirty_writeback_centisecs; echo 360000 > /proc/sys/vm/dirty_writeback_centisecs'
+	if [ $stop = 1 ]; then
+		for tick in $(seq 1 120); do
+			[ "$(blocked)" -ge "$expect" ] && break
+			sleep 0.5
+		done
+		sleep 1
+		P_BLOCKED=$(blocked)
+		say "   [$name] $P_BLOCKED flush workers asleep in blk_mq_get_tag() (wanted $expect; max_active $M)"
+		[ "$P_BLOCKED" -ge "$expect" ] || return 1
+	else
+		sleep 3; P_BLOCKED=$(blocked)
+	fi
+	say "   [$name] removing $R cgroups that each own a struct bdi_writeback"
+	mark rmdir; t0=$(now)
+	for i in $(seq 1 $R); do rmdir $CG/$name-r$i || return 1; done
+	while :; do
+		set -- $(relinfo); info=$1
+		[ "$info" -ge $R ] && break
+		[ $(awk -v a=$t0 -v b=$(now) -v h=$hold 'BEGIN{print (b-a>=h)}') = 1 ] && break
+		sleep 0.05
+	done
+	if [ "$info" -lt $R ]; then
+		say "   [$name] after $(sec $t0 $(now)) s: $info of $R releases finished"
+		for p in $(relstacks | head -12); do
+			p=${p#/proc/}; p=${p%/stack}
+			if grep -q __flush_work /proc/$p/stack; then
+				say "   [$name] release worker $p ($(cat /proc/$p/comm)), holds the mutex, waits for wb_workfn:"
+				sed 's/^/        /' /proc/$p/stack | head -8
+				break
+			fi
+		done
+		for p in $(relstacks | head -12); do
+			p=${p#/proc/}; p=${p%/stack}
+			grep -q __flush_work /proc/$p/stack && continue
+			say "   [$name] release worker $p ($(cat /proc/$p/comm)), waiting for the mutex (the mutex_lock call, offset 0x51):"
+			sed 's/^/        /' /proc/$p/stack | head -3
+			break
+		done
+		say "   [$name] tasks inside cgwb_release_workfn(): $(relstacks | wc -l), of which in __flush_work(): $(grep -ls __flush_work $(relstacks) 2>/dev/null | wc -l)"
+	fi
+	if [ $stop = 1 ]; then
+		say "   [$name] resuming the device"
+		mark resume; dmsetup resume repro_gate; GATE=0
+	else
+		mark resume
+	fi
+	for tick in $(seq 1 2400); do
+		set -- $(relinfo); [ "$1" -ge $R ] && break
+		sleep 0.01
+	done
+	set -- $(relinfo)
+	P_DURING=$2; P_TOTAL=$3; P_AFTER=$4
+	[ "$1" -ge $R ] || { P_TOTAL=never; P_AFTER=never; }
+	for tick in $(seq 1 120); do
+		[ "$(blocked)" = 0 ] && [ "$(awk '{print $1+$2}' /sys/block/$b/inflight)" = 0 ] && break
+		sleep 1
+	done
+	sleep 1
+	return 0
+}
+
+REPRO=0
+if [ $NOSTOP = 1 ]; then
+	say "4-6. never-stopped run (option -n)"
+	pass nostop $NF 0 $T 0
+	say "RESULT never-stopped: release took $P_TOTAL s (no stall expected)"
+	exit 0
+fi
+
+say "4-6. stalled run: $((NF)) writers, device stopped for $T s"
+pass stall $NF 1 $T $M || { say "   the writeback workqueue did not fill"; echo "NOT REPRODUCED: workqueue never filled ($P_BLOCKED asleep, wanted $M)"; exit 1; }
+S_BLOCKED=$P_BLOCKED S_DURING=$P_DURING S_TOTAL=$P_TOTAL S_AFTER=$P_AFTER
+say "7. control run: only $((M - 2)) slots held, two stay free"
+pass ctrl $((M + D - 2)) 1 $T $((M - 2)) || { echo "NOT REPRODUCED: control did not set up"; exit 1; }
+C_BLOCKED=$P_BLOCKED C_DURING=$P_DURING C_TOTAL=$P_TOTAL C_AFTER=$P_AFTER
+
+echo
+printf '%-9s %-8s %-18s %-22s %s\n' run "asleep" "done-while-stopped" "rmdir-to-all-done(s)" "after-resume(s)"
+[ "$S_DURING" -ge $R ] && S_AFTER=n/a
+printf '%-9s %-8s %-18s %-22s %s\n' stalled $S_BLOCKED $S_DURING $S_TOTAL $S_AFTER
+[ "$C_DURING" -ge $R ] && C_AFTER=n/a
+printf '%-9s %-8s %-18s %-22s %s\n' control $C_BLOCKED $C_DURING $C_TOTAL $C_AFTER
+echo "(done-while-stopped: releases finished before the device was resumed, of $R)"
+if [ "$S_DURING" = 0 ] && [ "$C_DURING" -ge $R ] &&
+   [ $(awk -v s=$S_TOTAL -v t=$T 'BEGIN{print (s>=t)}') = 1 ] &&
+   [ $(awk -v c=$C_TOTAL 'BEGIN{print (c<2)}') = 1 ]; then
+	echo "REPRODUCED: release stalled $S_TOTAL s while the device was stopped $T s; control released in $C_TOTAL s"
+else
+	echo "NOT REPRODUCED: stalled run $S_TOTAL s (released while stopped: $S_DURING of $R), control $C_DURING of $R while stopped, $C_TOTAL s"
+fi
+
