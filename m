@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891178;
-	b=RpX++ef7L2hsV6DJR7W5AHG5CfT/ra5xACYwC2OfWA2JFBZY1SNp44VSBtJ+YIWt67zf
-	 wy59dHLfhbwF3pQ+iRpq++qsbIhAnV/NJmNehmDQrmDBcR3C+PsWludgGyybz+Cg9qr+g
-	 n2S1XtdlCX9ou/dcmDNoEGDP5ESI+3CPSm3MDu1Xrs6qSgvjDvzMXSD5E4KQcYQHxjh3E
-	 gnAhDHNO0oSFN7s99z23fHl9Nq/6DE6IrTYZIjp5YPsGubamrMRLoZDduH3lKKcjDDobZ
-	 cPVDh/xhmisxp07nfNu/yVwZUJ/zMcyg0j8M24ogaBi9m5/Ekkq3IXKeXquORnpbztA==
+	t=1797891317;
+	b=3JFf9fBOz3TU6tUOFxoP8C2piPbmYqvPqk5l9YnAeana70/lCcxq9IirhEyQaGG+MBWL
+	 gRy8RGw7Nwoh6Q4UXabVIBUwHJLLhwgJwcElU0ebE+bXRBH8wHeGD4atW7QAGmS4WAjVY
+	 EUz3kSwvD+bmeWhkDPAVd6q0BCp5uGIdN2o3KJeK1PpeiHPTxGfrlYgA8fNlFIoJGsWzP
+	 43zxvsDTKsHXeVnFxOShNgAAKgqunjpz3QfHt33MQ85OBlL7Y+gEx7iz1lIpcIcboPl9v
+	 5OG8ALE3OL1uAATXlBXqvD6CL9e5MRZYCe7KL6UoDZJV/f6w38+hRu1fDCZGve90Oew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4qfhF5QIknqt6wr8lnYAc1xQRLtHf3PRGQBzaGogPtY=;
-	b=gNohcwUmmtjB0OkiNiwIye9MY8AN/TtlaeqpfAbK4XkAAN7n0K5kx12DkaWhHyuVP/Ek
-	 pmaiZFd0XQtzsa6RRPmnmy3S2DprvUsXetJ+UmGd7CqIL6obo2kopDFrhWHMpsGoUPWtI
-	 jVTjo/JnHRGxM6Ut5VpelYODsYIDm/AAnPUwmNIJ1QvjVdeSKEoM/Wwv5eV7b7/bF4Y5q
-	 8vREI+fWdqNnDPN8STmClWnpVpILlqucUvo8TbZ3qVkDp+Np7xE9HfhtcHfIJAJ5DBjEA
-	 Q4Le/6rQY3XUJquHL1tbPM+xjqAYkACKC+unKio+mEuB34Al7sVzdIJWQx372uu9u4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891317;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/qT5LtvwMp2PpGqJXECdQnK6JqeKnr6cxCRN1m+1Rj4=;
+	b=I0TF69yKsSmaAF3Uo50bczcnTh/7LSz1O0t2zFz/Lx8cWLD6USAh8uiC4nR5SpXAtDqp
+	 oD4YnebTbb0UAg1YrcGGSTA5NlgpzPy+7B1oAVP0oVEOLZXN3zoQCNoQKHoUvZYUw2PeG
+	 9yZbVyCMeVjcPVobp8ld4/g3JbPyqfr9DLRPGOKVaJbo+IQmPk9/CzLLhl6e0VxeRtBWv
+	 vT79t3g7/9dtvHbIFSLM16YDDBm4jeWnm6szHkMd72xGp3FoLX1vIi9cSncAIMmKybrsi
+	 XPK7jaqCWJ519Fk+l5IQWFTW8FigPIo/9TEwly2W8Af3XAOEQetP+hOY41bnsG1ryHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnCm+0LI;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD03D606A33D
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:12:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD03D606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Or3jQGyt;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D887606A337;
+	Mon, 21 Dec 2026 22:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D887606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnCm+0LI
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso361967eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:12:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Or3jQGyt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891177; x=1798495977; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4qfhF5QIknqt6wr8lnYAc1xQRLtHf3PRGQBzaGogPtY=;
-        b=TnCm+0LIUxbi1dvePSREhZB4RaHUWAr/FOCcujPTisPJJgbRB/hOFyamMQhA0t+Lbf
-         MUHXC08WXNB2kpRNtqu5JSJYg8oIIOI8iZRboa//CG7wYJuR2l18KkwAxMeOAA8+4mxY
-         Rdaljyv4hUmJnAuAR9ksU3bn4L9D81s6cRh99cTxW6J2yBSALIDzVQKRN3TPCSFWKTlT
-         HOHG+5Csq4bJZcxSFR6CJDrRtR953vHLRr5MdNue/e/cOwzmJH9PemUAdBwMpRErZNFm
-         UiW0Jm4KjEVrD/7Bc0IJPM6UhwQl1NVsYoPG6MudQeh3L7QQ/s6ZfmhW6vqf5wOObVoD
-         t/Tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891177; x=1798495977;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4qfhF5QIknqt6wr8lnYAc1xQRLtHf3PRGQBzaGogPtY=;
-        b=YkiM72iwthTiBZRIHaHAYm0uiFibBGACUpuM+oBE1/vHuyDKl6LlYj742X6RMgqRz/
-         1yXM2Y+fBDDKI3JPVLE6bf/Mi/UG1hDsxt6K6om6wOjzp6DDl/NyJcUZNhXIL5SUwfry
-         dc4Sw1zw6qc5pJ0X0xCaCmjNqf4QfUA0l9HYAmFmhoaqAk8ow/JET5K+Hu7oDpZUn1/T
-         iT0SPiQsjbOBHo65TbBpyRZWovbMXI9mH20hQqIOqkMkNrBpwoLy9otoG3TdySoIulnY
-         Lr2+Yw3XOfOSWB8Lhs/1HkPKC9svXfw3JUhMVT1MuGpUvrUs5T4pLJ/wV5APt0zDa+3L
-         2kcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHR3cwV069pM8DyhbYDAmHziZ+kA2HAGMCI8+MtQoJOmarrcT7dvXW1wTsZnmuNYqUPfiB10BiWUMy1tpk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkUrR7zQBtRaC2IufwlJmpRAo8jx+ibX9rUq4TdO9pRDY4Tie/
-	6DvNvjN/FhUDT4bn91ji27dSrZ/Xvsd25RY3rRk4UXz/t9meNSD6D5By
-X-Gm-Gg: AZFdTZflPY3J03+qP2Qt5MYGhnHFbLVjVicNFmRU6EkhTUGWItVb133X90Cx2zff9hT
-	0573h9AbmMHorG0QR/oI7CrmPEOfEgTPwlcy+2klN6uso/29kSmNt1WYYRFoO0oLDWqWSVVMc3D
-	eZtzRtiSWKKinDy72w3z9emFmj8RQy6CwFXnR20eT84Xjudgi8G7YE5EArKE7yTN4lEh1LcDqzA
-	UP94LAgktprRe3y2GunHx7/jVtRsofjd3+uPpesJL7mlSJN9o6RV8tYkq4goqRZ6ql2O27iiBBM
-	qHFzC5odrOW6kKX3FpPlDYoHBlqk/HKzpowoVU1R48Pcsf0bhmbHYYWnHDE47OwfgovlFXyVBvs
-	atNlvGifJf4+y3B/THs5KeuhR4YGZnYG20ZVZ1tf+75RsyO0HYiL0JUtKebSRBtrHsm9RS6tVhE
-	eSXqpQx9LKGuGOonbm0n+4FXT7OGq1kwpemkFOynKeMVIVtE4QyOgIO7QP3wecNgGEduh4LlKuD
-	PFEsBQ8DdYILw9z0BrvllyA6FRcBvm5vsnSBQWFNir3dhc/3gTYNmEWv1rdM6UVA+UVV9MDlfrP
-	VLV5TMqef5uoRA3IruFZDtiQ5487gXC8NCAAOvegpPGElOCbsIGPAW16tPbAQNoL7LOfY2lWx2w
-	j6BE=
-X-Received: by 2002:a05:7300:6da0:b0:38a:5f34:8cf0 with SMTP id 5a478bee46e88-38a9d0396bemr11077450eec.18.1797891176576;
-        Mon, 21 Dec 2026 14:12:56 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337b35sm29587686eec.12.2026.12.21.14.12.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 14:12:56 -0800 (PST)
-Message-ID: <beeb6230-44cf-483a-b6d9-2bc1be484802@gmail.com>
-Date: Mon, 21 Dec 2026 14:12:54 -0800
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=/qT5LtvwMp2PpGqJXECdQnK6JqeKnr6cxCRN1m+1Rj4=;
+	b=Or3jQGytsqb+1yC+Z1jHqiTfTeu8e2loJPUmcA2YBeI0FmpAOWJZmpxLP0Ab+w
+	Ro5xyY3k5v8ulEKV1aEaufr4oFTQDX1lCAhA8TpIDUBpOyXvhFO/e4dWjMEyhpub
+	YWId+/cdEL9U7EOZjU28e60GR8EbGOBNhCGezL2THcaFo=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgBH9RzwpClr72G_AA--.13061S2;
+	Tue, 22 Dec 2026 06:15:12 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wDHyPzupClr6ywzAQ--.20098S2;
+	Tue, 22 Dec 2026 06:15:11 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Kees Cook <kees@kernel.org>, Roopni Devanathan <quic_rdevanat@quicinc.com>,
+ Ingo Molnar <mingo@kernel.org>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] wifi: ar5523: avoid cancel_work_sync(&ar->tx_wd_work) under ar->mutex
+Date: Tue, 22 Dec 2026 06:15:11 +0800
+Message-ID: <179789131110.243262.11810146083055414410@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,139 +62,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v7 08/10] net: phy: smsc: wait for LAN83C183
- power-down recovery
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
- shaojijie@huawei.com, runyu.xiao@seu.edu.cn, mmyangfl@gmail.com,
- hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
- sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
- manuel.lauss@gmail.com
-References: <20261215040455.33732-9-f.fainelli@gmail.com>
- <179753432831.3147.13834309926149047275@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <179753432831.3147.13834309926149047275@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:Bg4BCgBH9RzwpClr72G_AA--.13061S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxWr1xKFy3tF4fGr4xZr4fXwb_yoW5Cry8pF
+	WFqrZFqw48Xry0q398WFs5Za95Gw1qkFyUur4YqayruFs7Jr1YqF10kFWIgF1DJFnrAa1a
+	vr4UZrW3Aa1j9rJanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY
+	02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4
+	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
+	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
+	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
+	6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IUjn2-UUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUG6gAAsY
 
-On 12/17/26 11:05, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in case
-> you want to address the nit picks below when you respin.
-> 
-> Low priority / nit picks for your consideration:
-> 
-> - [Low] In the configuration this series targets, the LAN83C183 recovery
->    delay can be skipped without any warning.
-> - [Low] The new smsc_phy_driver[] entry (drivers/net/phy/smsc.c:705-708)
->    and smsc_tbl entry (line 916) match PHY ID 0x0016f840/0xfffffff0.
-> 
-> --
-> 
-> net: phy: smsc: wait for LAN83C183 power-down recovery
-> 
-> This adds a LAN83C183 entry to the smsc PHY driver. Its resume callback
-> waits 500 ms after clearing BMCR_PDOWN, but only when the bit was
-> actually set. The ID match also covers the LSI L80227, which uses the
-> same OUI and model number.
-> 
-> Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
-> Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
-> 
->> diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
->> index 30e9d22c8d1a3..10466b2574eb4 100644
->> --- a/drivers/net/phy/Kconfig
->> +++ b/drivers/net/phy/Kconfig
->> @@ -421,7 +421,7 @@ config SMSC_PHY
->>   	tristate "SMSC PHYs"
->>   	select CRC16
->>   	help
->> -	  Currently supports the LAN83C185, LAN8187 and LAN8700 PHYs
->> +	  Currently supports the LAN83C183, LAN83C185, LAN8187 and LAN8700 PHYs
-> 
-> [Severity: Low]
-> This isn't a bug, but should this help text also mention the LSI L80227?
+ar5523_stop() acquires ar->mutex and calls
+cancel_work_sync(&ar->tx_wd_work).  Meanwhile, ar5523_tx_wd_work()
+unconditionally acquires ar->mutex to reset the target, deadlocking
+whenever the TX watchdog work is running or queued while ar5523_stop()
+holds ar->mutex.
 
-We covered that before, because I don't have access to a LSI L80227, I 
-did not feel like mentioning it would be helpful as it would give a 
-false sense that it is supported, which it might be, but without actual 
-hardware to test, I would rather not.
+Clear AR5523_HW_UP and stop tx_wd_timer under ar->mutex as before,
+prevent tx_wd_timer re-arming once AR5523_HW_UP is cleared, and move
+cancel_work_sync(&ar->tx_wd_work) after mutex_unlock(&ar->mutex) in
+ar5523_stop().  Have ar5523_tx_wd_work() bail out if AR5523_HW_UP is
+cleared so a racing worker exits without resetting the stopped device.
 
-> 
-> The new smsc_phy_driver[] entry and the new smsc_tbl entry match
-> 0x0016f840/0xfffffff0. The comment on that entry says the ID is shared
-> with the L80227, so smsc.ko will now bind L80227 PHYs as well.
-> 
-> Someone with an L80227 board who reads this help text would not learn
-> that the "SMSC PHYs" option is needed to get the delay. In phylib, sysfs
-> and dmesg, an L80227 would also appear under the name "SMSC LAN83C183".
-> 
-> The help text was already incomplete before this patch. LAN911x,
-> LAN8710/8720, LAN8740 and LAN8741/8742 are in smsc_tbl but are not
-> listed here. Since this line is being edited anyway, could it be made
-> complete?
-> 
-> [ ... ]
-> 
->> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
->>   }
->>   EXPORT_SYMBOL_GPL(smsc_phy_probe);
->>   
->> +static int lan83c183_resume(struct phy_device *phydev)
->> +{
->> +	int ret;
->> +
->> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
->> +	if (ret < 0)
->> +		return ret;
->> +
->> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
->> +	if (ret)
->> +		msleep(500);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Low]
-> Can lan83c183_resume() be skipped without any warning in a plausible
-> MTX-1 configuration?
-> 
-> The au1000 MAC attaches the PHY at platform probe time:
-> 
-> au1000_probe()
->    au1000_mii_probe()
->      phy_connect()
-> 
-> With CONFIG_MIPS_AU1X00_ENET=y and CONFIG_SMSC_PHY=m, smsc.ko cannot be
-> loaded that early, so the generic PHY driver binds. Loading smsc.ko
-> later does not rebind the device. phy_resume() would then call
-> genphy_resume() with no 500 ms wait.
-> 
-> arch/mips/configs/mtx1_defconfig sets CONFIG_SMSC_PHY=m and does not
-> enable CONFIG_MIPS_AU1X00_ENET. A user who enables the built-in MAC on
-> top of that defconfig would still see the reopen hang, even with both
-> this patch and "net: au1000: keep the MAC stopped until the PHY link is
-> ready" applied.
-> 
-> The commit message documents the CONFIG_SMSC_PHY=y requirement. However,
-> the MIPS_AU1X00_ENET entry in drivers/net/ethernet/amd/Kconfig only
-> selects PHYLIB and CRC32, so nothing in the tree enforces that
-> requirement:
-> 
-> config MIPS_AU1X00_ENET
-> 	tristate "MIPS AU1000 Ethernet support"
-> 	depends on MIPS_ALCHEMY
-> 	select PHYLIB
-> 	select CRC32
-> 
-> Would adding "imply SMSC_PHY" there, or updating mtx1_defconfig, be
-> worth doing? No later patch in the series changes either file.
+Fixes: b7d572e1871d ("ar5523: Add new driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-Updated mtx1_defconfig will happen in a separate patch series since that 
-file is grossly outdated.
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/wireless/ath/ar5523/ar5523.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ar5523/ar5523.c b/drivers/net/wireless/ath/ar5523/ar5523.c
+index 66ac396858a5..84fd1e30d5b0 100644
+--- a/drivers/net/wireless/ath/ar5523/ar5523.c
++++ b/drivers/net/wireless/ath/ar5523/ar5523.c
+@@ -870,7 +870,9 @@ static void ar5523_tx_work_locked(struct ar5523 *ar)
+ 		spin_lock_irqsave(&ar->tx_data_list_lock, flags);
+ 		list_add_tail(&data->list, &ar->tx_queue_submitted);
+ 		spin_unlock_irqrestore(&ar->tx_data_list_lock, flags);
+-		mod_timer(&ar->tx_wd_timer, jiffies + AR5523_TX_WD_TIMEOUT);
++		if (test_bit(AR5523_HW_UP, &ar->flags))
++			mod_timer(&ar->tx_wd_timer,
++				  jiffies + AR5523_TX_WD_TIMEOUT);
+ 		atomic_inc(&ar->tx_nr_pending);
+ 
+ 		ar5523_dbg(ar, "TX Frame (%d pending)\n",
+@@ -917,12 +919,16 @@ static void ar5523_tx_wd_work(struct work_struct *work)
+ 	 */
+ 
+ 	mutex_lock(&ar->mutex);
++	if (!test_bit(AR5523_HW_UP, &ar->flags))
++		goto out_unlock;
++
+ 	ar5523_err(ar, "TX queue stuck (tot %d pend %d)\n",
+ 		   atomic_read(&ar->tx_nr_total),
+ 		   atomic_read(&ar->tx_nr_pending));
+ 
+ 	ar5523_err(ar, "Will restart dongle.\n");
+ 	ar5523_cmd_write(ar, WDCMSG_TARGET_RESET, NULL, 0, 0);
++out_unlock:
+ 	mutex_unlock(&ar->mutex);
+ }
+ 
+@@ -1077,10 +1083,11 @@ static void ar5523_stop(struct ieee80211_hw *hw, bool suspend)
+ 	ar5523_cmd_write(ar, WDCMSG_TARGET_STOP, NULL, 0, 0);
+ 
+ 	timer_delete_sync(&ar->tx_wd_timer);
+-	cancel_work_sync(&ar->tx_wd_work);
+ 	cancel_work_sync(&ar->rx_refill_work);
+ 	ar5523_cancel_rx_bufs(ar);
+ 	mutex_unlock(&ar->mutex);
++
++	cancel_work_sync(&ar->tx_wd_work);
+ }
+ 
+ static int ar5523_set_rts_threshold(struct ieee80211_hw *hw, int radio_idx,
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-Florian
+2.43.0
+
