@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874367;
-	b=BKmMCI24JGbc0SpJRwKppzRidMdmOGMyai7fxC4hWM2RR9G7ozZENF10tNeTFKls0lAR
-	 Vvep2z9jgQzBiohdArCp6dMgOv2/BNRtm082locTmfwg7IVF/PwJEvOHX3TRslG3V5T1K
-	 PZJbj4ojK6jGGLeLDQ/niDvNL/pIr3IXEqvV5nKsi+61HdO9Ki+ELWuqZACdCcNm+xOWs
-	 YJUthrLcNrTQx4gmreDXVxORuPh+ivI6tmUGr/FqPCy5UEZAaQI7aZYB5kPyHL3lmlpMV
-	 sWPS47Lsd1ISDZNx7d6wYS3iq4tetPTtieBWOHbBAXprYV6RRkcv/FmJcmC5CqaAA9Q==
+	t=1797874372;
+	b=FUCOBJekb/p+zlfZ0jD/vCx3BRH8VbtvZ9/Btibcrm8+QGzRvE/H9r91/jmdSWLrj3lb
+	 FP1bdYk9KH+U8XIADrhw+HBqqoadiP8LZ6XNK/KFl5w+j14vjROTVPHalWYuYqyCJR4Pf
+	 ka3aP1YhVbRSgIdNwqILfwWx8J5j14y6E+WrT5G9DcHkKcxoLFP29dbUMAUO9YPjCvZc/
+	 f2r/yBTlJcmWSs7jDmm5tcZuGvYJi/eoU8LnmOPWiNZC7r1c0aw/MurIgelVU18dpyXSB
+	 HxmStpSRO+R0Q55UlSuKmaja91YjWJyFbyZpD928l6xZXD1M9JC//Ep0Z+39NlL5wPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
-	b=ow/dA8I800JdgxyIfqGF3kLXldtn45T42aOdb+8dMLREBWJ9b2gs21+CjR6TXWp0/k/R
-	 RrBjZjv7SwVwLkoh7Ku8D4lywLl12Yk/IMrXncYAAgrKHV7WPUR7cGUXZ/pSiCPOnu82H
-	 9Hv2pxzZcsfACJlDgv0WyDNL4RPQwYeQXWoeQg1EPYcVCzsquf0FV0ZNjwJx2nSzcTwfP
-	 663+YaLET46a4tIhVkTkRt/QdF4LEtuJk+oBbSuXNJbJx0cpSmmFzSeVxe7UEPyXJZAYp
-	 SLlLzSPnh1aKxcni0SVH8ghDBN8bIlsoLx20CHjHWDllr4aHtF8JerlJ4CZavyupBOQ==
+	bh=9yVyykNG8vS9+8mvZVzi9W8qjYYdDVN6Y4ZAWRD4BsI=;
+	b=eGG1zriv+bV5aby7ezYq4WaQAOk5UcsJfK1nCIlV5+ld8JNjDVZmVcemSlp4ugTPov1B
+	 5zD1kLEjbMRw7qjsBgmEddiSPzk7Bhsy1xCB+ivYuW63yD73Xsnyf322/JpvFmdNg07LA
+	 Ze4zYULyA4KtO/SbD2CcF1CvFI9kXShrp8ldaNktNiFkBDRYYjC4tT0Iy0Dji2gDFmglu
+	 sRo2Tbvl6F58eoUnkPvY2qqZotZzpmn3ngy7Ay0tSwZ/anJZccYanzA1+VlKb5mTdmzSr
+	 pBE+TzI+OWHJdSLa10BE4s2DE4xR6zl3+4jk6u5YTfh6dTSjw5EEY5iAFVU+96bOfzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSfUa9+R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F061607BAB4;
-	Mon, 21 Dec 2026 17:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49769607BABF;
+	Mon, 21 Dec 2026 17:32:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ECD31F000DD;
-	Mon, 21 Dec 2026 17:32:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSfUa9+R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145681F000DC;
+	Mon, 21 Dec 2026 17:32:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874366;
-	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
+	s=k20260515; t=1797874372;
+	bh=9yVyykNG8vS9+8mvZVzi9W8qjYYdDVN6Y4ZAWRD4BsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GGmRgpVVXIYK9LbeFkSIwruRf07ttYn+PUTzDGd1Tb7H9O2+a66tRUNBUEgSbn95Z
-	 r3e6Ro7Pa2AVrPUwAYyUKJxIU1+ga3otbxE/YeubQTQeMarVLv+R4tF9F+9ITfTpGy
-	 AaDUXMg9wS0NL6A8/iGrpsMv3T3VMQVqV9/SWpv9ivBRSrk0D3lkldKTf8e3UzyDTq
-	 UOiioCFkEfYfsOsxe3DyASQ/f0kQcFVgzWViEhn+MQMjqWEHV8w+PLPnHCsJF2jSdw
-	 E7TnGFfVjDWQJdj7CTv4xV9MV4SAPv5tKV0GfpHwc3IrYdhjvrR4Qc+uuZWrAmLtko
-	 mdz3YLJDxotlA==
+	b=bSfUa9+RpRh52LIPForzpRyTC8kbnRWb6BlFnUuDv7cyfKJwMrhuvd6LKK7OcC1I7
+	 AmSwatC2DZn5elaRHbWKGgwdAEFjgo4pvxQ68d9q+LZcjN61S5lJ08t/MFsfn3F/U6
+	 P1soRhvboW4u5MsdRoWKDO30TxT3Ie7yXDXv2N7X08OVYzQL46G97tT69fnaqCWzM+
+	 ORetJX9tvNqIcLC3DdJ4vql6I1wYimEZamw/XKhEs5UytYhmJSvX8mJZLH2HjEB1fE
+	 gJdkmklsMFBBZQ5a9HRgVsgsUnnDsU92KZG+mFjmGG0prHl2wEsevvLvMng+QjHYql
+	 jMf8S7IAwnwEg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aniket Randive <aniket.randive@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Praveen Talari <praveen.talari@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: sun wenhan <sun.wenhan@zte.com.cn>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	jirislaby@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-serial@vger.kernel.org,
+	paul.walmsley@sifive.com,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] serial: qcom-geni: Avoid double-free of PM domain list
-Date: Mon, 21 Dec 2026 11:58:58 -0500
-Message-ID: <20261221171316.1184659-623-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] riscv: align pcie bus assign logic with ARM64
+Date: Mon, 21 Dec 2026 11:59:01 -0500
+Message-ID: <20261221171316.1184659-626-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,349 +72,361 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aniket Randive <aniket.randive@oss.qualcomm.com>
+From: sun wenhan <sun.wenhan@zte.com.cn>
 
-[ Upstream commit 4a86249c87ec07c0fa89671c39f7b3c1075394fc ]
+[ Upstream commit 5e15d0342d3cfb15d5527d8eefa58c2f72d5d541 ]
 
-The SA8255P UART variants attach PM domains through
-devm_pm_domain_attach_list(), which registers a devres cleanup action
-to detach and free the PM domain list automatically on probe failure
-or device removal.
+RISC-V currently relies on the asm-generic default of
+pcibios_assign_all_busses() returning 1, so the kernel always
+re-assigns all PCI bus numbers and ignores the bus numbers already
+set up by the firmware. This has two downsides.
 
-Remove the manual dev_pm_domain_detach_list() calls from the probe
-error path and remove callback. These calls can operate on memory
-that has already been freed by the devres-managed cleanup, resulting
-in a potential double-free. Also remove the unused pm_domain.h header.
+As UEFI 2.8 has brought mature firmware support to RISC-V servers,
+the OS can trust and inherit the PCI bus enumeration done by the
+BIOS, skipping a redundant re-enumeration at boot and improving the
+boot time.
 
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Aniket Randive <aniket.randive@oss.qualcomm.com>
-Reviewed-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The unconditional re-assignment also causes bus numbering conflicts
+during PCI rescan. When a root port that is not the last one in the
+hierarchy is removed and the bus is rescanned, the kernel fails
+with:
+
+    pci_bus 0000:01: busn_res: can not insert [bus 01-ff] under
+    [bus 00-ff] (conflicts with (null) [bus 02])
+
+Define pcibios_assign_all_busses() the same way as ARM64, so that
+RISC-V also preserves the bus numbers assigned by the firmware by
+default instead of always re-assigning them. This keeps RISC-V
+consistent with the other major architectures.
+
+Signed-off-by: sun wenhan <sun.wenhan@zte.com.cn>
+Link: https://patch.msgid.link/20260929173053186td0a5D4tn7cNBN-R8JyEp@zte.com.cn
+[pjw@kernel.org: fixed submitter name to align with the S-o-b]
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4a86249c87ec` to the checked-out v7.3.6 tree.** On SA8255P
-UART probe failure and device removal, the driver frees a PM-domain list
-that the driver core still owns. The core subsequently passes the freed
-pointer to the same detach routine. The patch removes both manual calls,
-applies cleanly, and builds for ARM64 with the UART and console enabled.
+Backport `5e15d0342d3c` to the checked-out **Linux v7.3.6** tree. In a
+focused test using this tree’s PCI scanner, removing and rediscovering
+the middle of three root ports caused two ports to exchange bus numbers
+and left their child-bus links incorrect. With the candidate applied and
+`PCI_REASSIGN_ALL_BUS` clear, all three ports retained the correct
+buses. The patch applies cleanly, and both affected PCI objects cross-
+compile for RV64.
+
+The benefit depends on the host. A driver that explicitly requests
+reassignment still takes the old path. That includes the normal `pci-
+host-generic` configuration used in an independent QEMU report. The
+reason to backport is the verified fix for hosts that leave the flag
+clear. [Local host-controller policy](/home/sasha/linux-
+cve/drivers/pci/controller/pci-host-common.c:227) · [Independent RISC-V
+report](https://lkml.rescloud.iu.edu/2609.3/00117.html)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `serial: qcom-geni`. The action is **avoid**. The stated
-intent is to prevent duplicate release of the PM-domain list. |
-| 1.2 Tags | `Suggested-by` Konrad Dybcio
-`<konrad.dybcio@oss.qualcomm.com>`. `Signed-off-by` Aniket Randive
-`<aniket.randive@oss.qualcomm.com>` and Greg Kroah-Hartman
-`<gregkh@linuxfoundation.org>`. `Reviewed-by` Praveen Talari
-`<praveen.talari@oss.qualcomm.com>`, Konrad Dybcio
-`<konrad.dybcio@oss.qualcomm.com>`, and Abel Vesa
-`<abel.vesa@oss.qualcomm.com>`. One `Link` points to the [original submi
-ssion](https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-
-0bc2b00c970e@oss.qualcomm.com). No `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer appears. |
-| 1.3 Body | The author identifies duplicate cleanup after managed
-attachment. The message supplies no affected release, crash trace, or
-reproducer. The ordinary ordering verified in this checkout is **manual
-detach first, devres detach second**. |
-| 1.4 Hidden fix | The double-free is the explicit purpose of the
-commit. Removing the unused header follows from deleting its two call
-sites. |
+- **1.1 Record:** Subsystem `riscv`, action `align`. The stated intent
+  is to make PCI bus reassignment follow the existing ARM64 policy.
+- **1.2 Record:** The trailers are `Signed-off-by: sun wenhan
+  <sun.wenhan@zte.com.cn>`, the September 29 `Link:`, and `Signed-off-
+  by: Paul Walmsley <pjw@kernel.org>`. Paul also recorded that he
+  corrected the submitter name. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
+  [Linked submission](https://patch.msgid.link/20260929173053186td0a5D4t
+  n7cNBN-R8JyEp@zte.com.cn)
+- **1.3 Record:** The author describes a rescan after removal of a non-
+  last root port. The attempted reservation of buses `01–ff` overlaps
+  the surviving reservation for bus `02`. The message also claims a
+  boot-time benefit and mentions UEFI 2.8. It gives neither a timing
+  measurement nor an affected kernel release. [Original thread](https://
+  lore.kernel.org/all/20260929173053186td0a5D4tn7cNBN-
+  R8JyEp@zte.com.cn/)
+- **1.4 Record:** The neutral subject understates a correctness fix. The
+  local scanner can select a surviving sibling’s bus by number after
+  rediscovery changes bridge iteration order. Phase 8 gives the before-
+  and-after result.
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/tty/serial/qcom_geni_serial.c`,
-with **0 additions and 4 deletions** across three hunks. The affected
-functions are `qcom_geni_serial_probe()` and
-`qcom_geni_serial_remove()`. |
-| 2.2 Hunk behavior | The first hunk drops `<linux/pm_domain.h>`. The
-second drops the manual detach at the probe `error` label. The third
-drops the manual detach and an adjacent blank line at the end of remove.
-The probe still returns its original error. |
-| 2.3 Mechanism | After successful attachment,
-`devm_pm_domain_attach_list()` registers the **list pointer itself** as
-the cleanup action’s argument. Each manual detach frees `list->pd_devs`
-and `list`. The registered action still holds that pointer. Its next
-detach reads `list->num_pds` from freed memory and can reach a second
-free. [Managed attachment](/home/sasha/linux-
-cve/drivers/base/power/common.c:329) · [Detach
-implementation](/home/sasha/linux-cve/drivers/base/power/common.c:377) |
-| 2.4 Quality | The patch leaves one owner responsible for release
-throughout both lifecycles. Successful SA8255P resource initialization
-requires successful managed attachment. The generic UART variants use a
-different initializer that does not allocate this list. The deletions
-therefore introduce no missing detach in the paths examined. [GENI
-initialization](/home/sasha/linux-cve/drivers/soc/qcom/qcom-geni-
-se.c:1166) |
+- **2.1 Record:** One file, `arch/riscv/include/asm/pci.h`, **+5/−0**.
+  One hunk adds a comment, one macro definition, and a blank line. No
+  function body changes.
+- **2.2 Record:** Previously, RISC-V inherited a constant `1`. The new
+  macro tests `PCI_REASSIGN_ALL_BUS`. With the flag clear, the scanner
+  processes a valid configured bridge using its existing secondary and
+  subordinate numbers in pass zero. An unconfigured or detectably
+  invalid bridge still goes through reassignment. Device discovery still
+  runs. [Generic default](/home/sasha/linux-cve/include/asm-
+  generic/pci.h:14) · [Bridge scan](/home/sasha/linux-
+  cve/drivers/pci/probe.c:1452)
+- **2.3 Record:** This is a bus-number allocation and lookup bug. Forced
+  reassignment clears bridge numbers in pass zero. In pass one, absent
+  fixed Enhanced Allocation bus numbers, the scanner selects `max + 1`
+  and looks up any existing bus with that number. A rediscovered bridge
+  is appended to the device list, so scan order can differ from the
+  order that produced the existing numbers. [Reassignment
+  path](/home/sasha/linux-cve/drivers/pci/probe.c:1492) · [Device-list
+  insertion](/home/sasha/linux-cve/drivers/pci/probe.c:2764)
+- **2.4 Record:** The expression matches ARM64 and reuses the PCI core’s
+  two existing scan paths. The material regression risk is at boot.
+  Firmware and Linux can choose different valid bus numbers, so a stable
+  update can change a device address used in configuration. [ARM64
+  definition](/home/sasha/linux-cve/arch/arm64/include/asm/pci.h:14) ·
+  [Documented address-based PCI options](/home/sasha/linux-
+  cve/Documentation/admin-guide/kernel-parameters.txt:5040)
 
-### Phase 3 — Git history
+### Phase 3 — History and prerequisites
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both local detach lines blame to `5a425dcd533b4`, “Use
-common GENI resource initialisation helpers.” Its parent used unmanaged
-`dev_pm_domain_attach_list()`, for which manual detach was appropriate.
-The commit switched both SA8255P variants to the managed helper and
-retained both detaches. Ancestry places the regression in the v7.3
-development cycle, by v7.3-rc1. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
-Inspection independently identified `5a425dcd533b4` as the ownership
-change and `f1a325d281279` as the introduction of the managed GENI
-helper. Both are ancestors of local `HEAD`. |
-| 3.3 File history | Intervening local changes include runtime-PM, baud-
-rate, and console fixes. Both detach calls survive at `HEAD`. The
-upstream parent also has `37d7703dbd6ab`, a separate port-ID cleanup
-touching nearby code. |
-| 3.4 Author | Path-limited author history identifies Aniket Randive as
-a repeat GENI UART contributor, including fixes for port-ID handling,
-close timeout, and debug-console probing. `MAINTAINERS` lists Greg
-Kroah-Hartman and Jiri Slaby for TTY/serial, and Konrad Dybcio among the
-Qualcomm maintainers. |
-| 3.5 Prerequisites | The managed helper and the UART conversion are
-present. `37d7703dbd6ab` is absent from local ancestry, and the
-candidate applies and compiles without it. No additional prerequisite
-was found. |
+- **3.1 Record:** `6d60b6ee0c97` introduced the explicit RISC-V constant
+  `1`. It first appeared in v4.15, with ancestry verified against v4.14
+  and v4.15-rc1. `a2912b45b082` moved the same policy into `asm-
+  generic/pci.h` for v6.0. Both commits are ancestors of this checkout.
+- **3.2 Record:** The candidate has no `Fixes:` target. Blame and the
+  original diffs establish the history above.
+- **3.3 Record:** The target header’s local history contains the
+  generic-header conversion, NUMA support, and minimum I/O and memory
+  address changes. A relevant PCI change elsewhere is `fda8749ba736`,
+  which explicitly requests reassignment in `pci_host_common_init()`
+  outside probe-only mode. It is present in v7.3.6. [Local
+  implementation](/home/sasha/linux-cve/drivers/pci/controller/pci-host-
+  common.c:213)
+- **3.4 Record:** An author-email search under `arch/riscv` found only
+  this candidate in the inspected upstream history. Paul Walmsley is a
+  listed RISC-V maintainer. The author is not listed in that entry.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23495)
+- **3.5 Record:** The candidate is standalone. `PCI_REASSIGN_ALL_BUS`,
+  `pci_has_flag()`, and the configured-bridge scan path all exist
+  locally. No prerequisite patch or adaptation is needed. [Flag
+  definition](/home/sasha/linux-cve/include/linux/pci.h:1167) · [Flag
+  accessor](/home/sasha/linux-cve/include/linux/pci.h:1192)
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
-patch ID. It found one revision, a standalone v1 dated September 1,
-2026. The five-message thread contains three human review endorsements.
-An automated reply raised pre-existing runtime-PM, port-ID, and wake-IRQ
-concerns. No reviewer objected to removing the two detaches or requested
-stable inclusion in that thread. [Patch and
-replies](https://lore.kernel.org/linux-serial/20260901-
-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Greg Kroah-Hartman, Jiri
-Slaby, Konrad Dybcio, Praveen Talari, Naresh Maramaina, and the `linux-
-serial`, `linux-arm-msm`, and `linux-kernel` lists. Praveen also
-authored the commit that introduced the ownership mismatch. |
-| 4.3 Bug report | The issue surfaced during review of the port-ID
-patch. Konrad identified the duplicate detach and suggested removing the
-manual calls. This was a code-review finding. I found no field crash,
-sanitizer report, hardware test, or affected-user count in the examined
-threads. [Konrad’s review](https://lore.kernel.org/linux-
-serial/5bb31efb-3855-41e7-b011-1a5a94fee59f@oss.qualcomm.com/) |
-| 4.4 Related patches | Aniket explained that the PM-domain bug already
-existed independently of the port-ID changes. Praveen and Konrad agreed
-to handle it in a separate patch. This agrees with the clean local
-application without the port-ID commit. [Author’s
-explanation](https://lore.kernel.org/linux-
-serial/5be318fd-5413-4d6e-a8c0-f1b1eb35393a@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Subject- and helper-specific stable archive
-searches returned no matching discussion. I found no independent stable
-nomination or technical objection in those searches. |
+- **4.1 Record:** `b4 dig` found September 22 and September 29
+  submissions, both labeled `[PATCH]`. Paul reported that the first did
+  not apply and that its cited commit `bd8cbe66c01d` could not be found
+  in mainline. The resend removed that reference. His final feedback
+  concerned revision labeling and sender identity. The September 29 diff
+  produces the exact committed header. I found no later revision,
+  technical objection to the resend, or stable nomination in the thread.
+  [First review](https://lists.openwall.net/linux-
+  kernel/2026/09/25/2379) · [Final review](https://lore.kernel.org/all/f
+  d6c0052-5592-45b0-809c-83ea2cf8af64@kernel.org/)
+- **4.2 Record:** `b4 dig -w` showed Paul Walmsley, Palmer Dabbelt,
+  Albert Ou, Alexandre Ghiti, `linux-riscv`, `linux-kernel`, and Jianjun
+  Wang among the recipients. Paul replied. Neither PCI maintainer Bjorn
+  Helgaas nor `linux-pci` appeared on the candidate’s recipient list.
+  [Submission and
+  replies](https://patchew.org/linux/202609220934.68M9Y2eC015972%40mse-
+  db.zte.com.cn/)
+- **4.3 Record:** The first submission attributed the diagnostic to
+  earlier work. It does not establish an independent hardware test by
+  the submitter. A separate report from Jianjun Wang documents swapped
+  subtrees and an NVMe probe failure on a RISC-V QEMU guest. Wang tested
+  a different PCI-core patch on a `pci-host-generic` guest. The number
+  of affected users is unknown. [First
+  submission](https://lists.openwall.net/linux-kernel/2026/09/22/1240) ·
+  [Wang’s report and test
+  results](https://lkml.rescloud.iu.edu/2609.3/00117.html)
+- **4.4 Record:** Both submissions were single patches. Wang’s proposal
+  changes the forced-reassignment path in `drivers/pci/probe.c`. This
+  candidate independently fixes the flag-clear case by selecting the
+  configured-bridge path. [Related PCI-core proposal](https://lore.kerne
+  l.org/all/20260924054115.75574-1-jianjun.wang@linux.alibaba.com/)
+- **4.5 Record:** The stable archive returned no matches for the exact
+  subject or the recent RISC-V/function query. A broader symptom search
+  returned unrelated release mail. I found no stable-specific nomination
+  or objection.
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch changes the probe and remove callbacks. Both
-are registered on `qcom_geni_serial_platform_driver`. [Driver
-registration](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2220) |
-| 5.2 Callers | The platform bus invokes the callbacks through
-`platform_probe()` and `platform_remove()`. They run during device
-binding and removal. [Platform callbacks](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | Probe selects `geni_se_domain_attach()` for the SA8255P
-entries. The helper attaches the `power` and `perf` domains. After a
-later failure, such as `uart_add_one_port()` returning an error, probe
-enters the affected cleanup. Remove calls `uart_remove_one_port()`,
-handles RX DMA cleanup, then reaches the other manual detach.
-[Probe](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:1921) ·
-[Remove](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2038) |
-| 5.4 Reachability | A failed driver probe returns to `really_probe()`,
-whose failure path calls `device_unbind_cleanup()` and
-`devres_release_all()`. On ordinary unbind, `__device_release_driver()`
-calls `device_remove()` before `device_unbind_cleanup()`. In both cases
-devres invokes the saved detach action after the driver’s manual
-release. Administrative device unbind is a verified userspace route.
-[Probe failure](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Removal
-order](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Managed
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.5 Siblings | The local GENI I²C and SPI drivers also select
-`geni_se_domain_attach()`. Neither driver contains a manual
-`dev_pm_domain_detach_list()` call. [I²C](/home/sasha/linux-
-cve/drivers/i2c/busses/i2c-qcom-geni.c:1334) · [SPI](/home/sasha/linux-
-cve/drivers/spi/spi-geni-qcom.c:1232) |
+- **5.1 Record:** The only modified interface is the architecture macro
+  `pcibios_assign_all_busses()`.
+- **5.2 Record:** The local PCI core has two uses in
+  `pci_scan_bridge_extend()` and one in
+  `pci_cardbus_scan_bridge_extend()`. The former controls bridge
+  scanning. The latter affects reserved CardBus numbers when walking
+  ancestor ranges. [PCI bridge](/home/sasha/linux-
+  cve/drivers/pci/probe.c:1452) · [CardBus](/home/sasha/linux-
+  cve/drivers/pci/setup-cardbus.c:272)
+- **5.3 Record:** The macro reads the global `pci_flags`. The relevant
+  scanner operations are config-space reads and writes,
+  `pci_find_bus()`, `pci_add_new_bus()`, and
+  `pci_bus_insert_busn_res()`. The last function logs the reported
+  conflict. Its caller continues and later attempts to shrink and
+  reinsert the range, so the log alone cannot establish device loss.
+  [Bus lookup](/home/sasha/linux-cve/drivers/pci/search.c:143) ·
+  [Resource insertion and retry](/home/sasha/linux-
+  cve/drivers/pci/probe.c:3313)
+- **5.4 Record:** The global sysfs path is `rescan_store()` →
+  `pci_rescan_bus()` → `pci_scan_child_bus()` →
+  `pci_scan_child_bus_extend()` → `pci_scan_bridge_extend()`. Root-bus
+  enumeration also reaches the scanner at boot, including through the
+  RISC-V ACPI path. [Sysfs entry](/home/sasha/linux-cve/drivers/pci/pci-
+  sysfs.c:463) · [Rescan](/home/sasha/linux-
+  cve/drivers/pci/probe.c:3501) · [ACPI root scan](/home/sasha/linux-
+  cve/drivers/acpi/pci_root.c:1097)
+- **5.5 Record:** ARM64, ARM, and PowerPC use the same reassignment
+  flag. The generic host driver provides the important local
+  qualification. Outside probe-only mode it explicitly sets that flag
+  before invoking `pci_host_probe()`. [Host-driver flag
+  setting](/home/sasha/linux-cve/drivers/pci/controller/pci-host-
+  common.c:227)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. The checked-out source contains the managed attachment
-and both manual releases. [Probe-error detach](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2034) · [Remove
-detach](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2059) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
-two function hunks moved by 31 and 30 lines. Applying the patch to an
-isolated copy with zero fuzz produced exactly the four expected
-deletions. The patched ARM64 driver object compiled with GENI UART and
-console support enabled. |
-| 6.3 Equivalent fix | The local file history and current ownership
-paths show no equivalent fix. Both manual calls still coexist with the
-registered cleanup action. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138e`. The Makefile agrees. The checked-out RISC-V header
+  includes the generic header without overriding the constant-true
+  policy. [Makefile](/home/sasha/linux-cve/Makefile:2) · [RISC-V
+  header](/home/sasha/linux-cve/arch/riscv/include/asm/pci.h:30)
+- **6.2 Record:** The entire target header matches the candidate
+  parent’s blob. `git apply --check --index` passed. Both
+  `drivers/pci/probe.o` and `drivers/pci/setup-cardbus.o` built for RV64
+  with the patch.
+- **6.3 Record:** The checked-out scanner still uses `max + 1` in the
+  affected branch. The local host-common change controls when
+  reassignment is required, but the constant-true RISC-V macro also
+  forces it when the flag is clear. No equivalent fix was found in this
+  tree. [Local scanner](/home/sasha/linux-cve/drivers/pci/probe.c:1514)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
-defect is in a platform-specific Qualcomm serial driver. The patch
-changes neither serial core nor PM core. |
-| 7.2 Activity | The most recent 20 local serial-subsystem commits
-include active fixes across multiple drivers. The GENI file history also
-shows recent console and runtime-PM changes. Blame identifies the
-specific regression despite that surrounding activity. |
+- **7.1 Record:** **IMPORTANT, platform-specific.** This is RISC-V PCI
+  enumeration policy. The change is confined to the RISC-V header and is
+  consumed by the shared PCI scanner.
+- **7.2 Record:** The last 20 `arch/riscv` commits show active
+  architecture maintenance, including KVM, MM, BPF, and device-tree
+  fixes. The target header itself had last changed in 2022.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Devices matching the SA8255P-compatible GENI UART or
-debug UART, with `CONFIG_SERIAL_QCOM_GENI` enabled. The debug-console
-match additionally requires `CONFIG_SERIAL_QCOM_GENI_CONSOLE`.
-[Kconfig](/home/sasha/linux-cve/drivers/tty/serial/Kconfig:916) ·
-[Device matches](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2197) |
-| 8.2 Trigger | Successful PM-domain attachment followed by a probe
-error reaching the cleanup label, or removal of a successfully bound
-port. The duplicate release requires no timing race. The sysfs unbind
-attribute is owner-write-only (`0200`). I found no ordinary unprivileged
-TTY I/O path to these callbacks. Field frequency is unknown. [Unbind
-permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH.** The second invocation dereferences freed
-kernel memory and can free it again. A particular crash outcome on
-hardware remains unverified. |
-| 8.4 Trade-off | **High benefit for affected devices, low regression
-risk.** Four deletions restore single ownership on two reachable
-teardown paths. The managed action retains everything required to detach
-the domains and free the list. |
+- **8.1 Record:** The benefiting population is RISC-V PCI systems where
+  `PCI_REASSIGN_ALL_BUS` is clear. The flag is global. The ACPI root-
+  scanning path can leave it clear, and the generic host driver skips
+  setting it in probe-only mode. [Global flag](/home/sasha/linux-
+  cve/drivers/pci/setup-bus.c:38) · [ACPI host path](/home/sasha/linux-
+  cve/drivers/pci/pci-acpi.c:1656)
+- **8.2 Record:** The verified trigger is software removal and
+  rediscovery of a non-last root port while sibling buses remain
+  registered. The global sysfs rescan attribute has mode `0200`. This is
+  an administrative operation under default permissions. It does not
+  require a timing race. [Sysfs handlers](/home/sasha/linux-
+  cve/drivers/pci/pci-sysfs.c:463) · [Write-only attribute
+  mode](/home/sasha/linux-cve/include/linux/sysfs.h:266)
+- **8.3 Record:** **High functional impact when a device fails to
+  probe.** The focused test used the local scan functions, three modeled
+  root ports, and simulated PCI configuration and resource operations.
+  With the flag clear, the old header produced bus order `1/3/2`, one
+  range conflict, and incorrect bridge-to-child links. The patched
+  header produced `1/2/3`, zero conflicts, and correct links. With
+  reassignment explicitly set, both headers produced the old result.
+  Wang’s separate guest test establishes the NVMe consequence of the
+  underlying bug. [Independent NVMe
+  result](https://lkml.rescloud.iu.edu/2609.3/00117.html)
+- **8.4 Record:** **Favorable benefit-to-risk ratio.** The benefit is
+  correct device topology after rescan on eligible hosts. The principal
+  risk is visible at boot. In the focused test, firmware numbering
+  starting at `8` became `1` under the old policy and stayed `8` after
+  the patch. Initially unnumbered bridges still received numbers.
+  Address-dependent configurations deserve weight in the decision. [PCI
+  device naming](/home/sasha/linux-cve/drivers/pci/probe.c:2063)
 
 ### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** Evidence for backporting includes a verified local
-ownership regression, two reachable cleanup paths, three human reviews,
-clean application, and a successful ARM64 build. The limitation is
-runtime evidence. Neither a hardware teardown test nor failure frequency
-was established. The recommendation rests on the local release sequence.
-
-**9.2 Record:** Applying the requested checklist against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) gives the following results.
+- **9.1 Record:** Evidence for backporting includes the verified
+  topology error and correction, longstanding local exposure, clean
+  application, and successful RV64 compilation. Evidence against
+  includes the change to boot-time PCI addresses and incomplete coverage
+  of forced-reassignment hosts. Physical-board behavior, deployment
+  prevalence, and boot-time improvement remain unverified. The verdict
+  relies on the rescan result.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the local rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership and cleanup order
-verified in source. Patched ARM64 object compile-tested, including
-console support. Hardware execution remains unverified. |
-| Fixes a real user-affecting bug | PASS | Removal of a bound affected
-UART reaches duplicate cleanup. A post-attachment probe failure can
-reach it as well. |
-| Important issue | PASS | Kernel use-after-free and potential double-
-free. |
-| Small and contained | PASS | One driver file, four deletions, two
-callbacks. |
-| No new feature or API | PASS | The patch only removes code. |
-| Applies to this checkout | PASS | Direct applicability check, zero-
-fuzz application, and ARM64 compilation succeeded. |
+| Obviously correct and tested | PASS | Existing ARM64 policy, focused
+before-and-after test, RV64 cross-build |
+| Fixes a real user-affecting bug | PASS | Incorrect bridge-to-child
+links after an administrative rescan |
+| Important issue | PASS | Incorrect device topology can prevent an
+endpoint from probing |
+| Small and contained | PASS | Five added lines in one architecture
+header |
+| No new feature or API | PASS | Uses the existing PCI flag and scan
+paths |
+| Applies to this tree | PASS | Identical parent header, clean apply
+check, successful compilation |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver memory-safety fix.
-
-**9.4 Record:** Backport the upstream patch as written to the checked-
-out tree. It removes both duplicate releases without requiring the
-neighboring port-ID change.
+- **9.3 Record:** No exception category is needed. This is a runtime
+  enumeration fix.
+- **9.4 Record:** For v7.3.6, preventing incorrect bridge ownership on
+  flag-clear hosts justifies the change in boot numbering policy.
 
 ### Verification
 
-- **Phases 1–2.** Located the exact upstream commit by a path-limited
-  subject search. `git show`, `--numstat`, the pre- and post-image
-  blobs, and `git diff --check` confirmed the message, trailers, three
-  hunks, and four deletions. Read the local attach, action-registration,
-  and detach implementations to establish pointer identity and both
-  frees.
-- **Phase 3.** Ran line-limited blame on both detaches, the header, and
-  the common helper. Inspected the introducing diffs, release-boundary
-  ancestry, local and upstream file histories, path-limited author and
-  helper searches, and `MAINTAINERS`. The helper conversion is in local
-  ancestry. The neighboring port-ID fix is outside it.
-- **Phase 4.** Ran `b4 dig -c 4a86249c87ec` and its `-a`, `-w`, and `-m`
-  modes. Read the complete five-message thread and the earlier port-ID
-  discussion. Direct web and HTTP archive requests failed, including
-  HTTP 403 responses. The `b4` and `liblore` archive paths recovered the
-  original correspondence. Targeted stable queries returned no match.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body reads to trace driver registration, platform dispatch,
-  managed attachment, both cleanup paths, devres action execution, and
-  administrative unbind. Compared the GENI I²C and SPI call sites.
-- **Phase 6.** Verified the tag, HEAD SHA, Makefile version, working
-  driver against `HEAD`, recent file history, and patch applicability. A
-  temporary build initially hit a filesystem space error. The retry
-  completed in an isolated build directory. `file` identified the result
-  as an AArch64 relocatable object. `nm` found both callbacks and the
-  managed GENI helper reference, with no reference to
-  `dev_pm_domain_detach_list`. A direct line diff confirmed the exact
-  four deletions.
-- **Phases 7–8.** Checked the path-limited serial history, Kconfig,
-  Makefile, device-tree binding, match table, error branches, and unbind
-  permissions. These establish the affected configuration and reachable
-  lifecycle events. Hardware crash behavior, field frequency, and an
-  unprivileged trigger remain unverified.
-- **Phase 9.** Compared those results with the checked-out
-  `Documentation/process/stable-kernel-rules.rst`. The worktree driver
-  remained identical to `HEAD` throughout verification.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by path and subject on `origin/master`. Read
+its full message and trailers with `git log` and `git show`. |
+| 2 | Inspected the complete diff, `--numstat`, and local scan branches.
+Confirmed one hunk, +5/−0, and the exact ARM64 flag expression. |
+| 3 | Blamed both headers, inspected both historical commits, and
+checked release and `HEAD` ancestry with `git merge-base --is-ancestor`.
+Searched path-limited file, author, and function history and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. The exact
+patch-ID lookup failed. Author/subject matching recovered the thread,
+and applying the archived resend produced the exact committed blob. Read
+both revisions and maintainer replies. Direct web and some archive GET
+requests failed, so I retrieved the lore thread mbox and used archive
+POST searches for related and stable mail. The reference `bd8cbe66c01d`
+did not resolve locally. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace PCI and CardBus callers, boot and sysfs entry
+points, device-list order, bus lookup, conflict handling, and retry.
+Confirmed the RISC-V ACPI path in shared PCI/ACPI code. |
+| 6 | Checked `git describe`, the Makefile, header blob identity, path
+history, and clean application. Built both RV64 objects against the
+patched header and checked their dependencies and `pci_flags`
+references. An initial explicit CardBus-object build used a
+configuration with CardBus disabled. Enabling `PCCARD` and `CARDBUS` in
+the temporary build configuration resolved it. |
+| 7 | Read the RISC-V and PCI maintainer entries and compared the latest
+20 architecture commits with the header history. |
+| 8 | Ran eight focused cases across the original and patched headers,
+covering a clear or set flag, firmware numbering starting at `1` or `8`,
+and initially unnumbered bridges. Checked the resulting bus numbers,
+range conflicts, and child links. This was a host-side scanner test. I
+did not boot the patched kernel on a RISC-V guest or physical board. |
+| 9 | Compared the verified scope, functional result, boot-address risk,
+and local applicability with `Documentation/process/stable-kernel-
+rules.rst`. |
 
 **YES**
 
- drivers/tty/serial/qcom_geni_serial.c | 4 ----
- 1 file changed, 4 deletions(-)
+ arch/riscv/include/asm/pci.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
-index dbb1bb7160cc1..81a250538df13 100644
---- a/drivers/tty/serial/qcom_geni_serial.c
-+++ b/drivers/tty/serial/qcom_geni_serial.c
-@@ -20,7 +20,6 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/panic_notifier.h>
--#include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-@@ -2031,7 +2030,6 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
- 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
- 		port->rx_dma_addr = 0;
- 	}
--	dev_pm_domain_detach_list(port->se.pd_list);
- 	return ret;
- }
+diff --git a/arch/riscv/include/asm/pci.h b/arch/riscv/include/asm/pci.h
+index cc2a184cfc2e1..b2f91abebd612 100644
+--- a/arch/riscv/include/asm/pci.h
++++ b/arch/riscv/include/asm/pci.h
+@@ -15,6 +15,11 @@
+ #define PCIBIOS_MIN_IO		4
+ #define PCIBIOS_MIN_MEM		16
  
-@@ -2055,8 +2053,6 @@ static void qcom_geni_serial_remove(struct platform_device *pdev)
- 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
- 		port->rx_dma_addr = 0;
- 	}
--
--	dev_pm_domain_detach_list(port->se.pd_list);
- }
- 
- static int __maybe_unused qcom_geni_serial_runtime_suspend(struct device *dev)
++/*
++ * Set to 1 if the kernel should re-assign all PCI bus numbers
++ */
++#define pcibios_assign_all_busses() (pci_has_flag(PCI_REASSIGN_ALL_BUS))
++
+ #if defined(CONFIG_PCI) && defined(CONFIG_NUMA)
+ static inline int pcibus_to_node(struct pci_bus *bus)
+ {
 -- 
 2.53.0
 
