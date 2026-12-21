@@ -1,80 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861230;
-	b=w2olKR9c+5xV0uuS0wRbbsrKjPh/Tde+bRktR8d/Sa95fRZBoQGP3MJ7rnyFWkhgW2G8
-	 004bPPPZBq6BVZ71M235+8bykmRrxZjEfD190JPh8JUMeLlrdxZ/5x5gSXgLtxrOLKriy
-	 I8LmUsintfGxQAt2wWlRCUliwkPwmRzNEe4jA3EAPGbnxECqTy2Mh3W5x6EdrCOld4bev
-	 9M9+bKusBAoRAbp+Q00eINKLSklOxals00pkrqsjU7cFH8pASJ6ifq/vDAJzyDKk1dE1W
-	 5m8Mr8sr9Ow0RDkGtYSoNU9XNvi0kzbhzGViciWzJN+lkDDHyWy6LJ2sIq4nKA0wPvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
-	b=o2W87tVP1WNV/6l47ixrrLlmXhse4/KuzXrJBHXPzYRCe52jyKwTakD7ru93yWjvMvIb
-	 /e89siBr7WfzB1rS70iQPhVmaONFuhGKru0jxiFPhbe3IfD/UA+noT7qOkQLmrGFROvHT
-	 KIN4UyEO3d2eqjD/A7j3c2oCMCsqyhyXkNoJ2OLv6eWlQyTgrbMAapMKgfPcntUqacTeJ
-	 ggCMSNn4FDzyh0VUH3liTmvFcWL9qBM46Pot7J8HuHZSti4T3G+gyUYV5JYyzzpbYoQsV
-	 AmVaFK4I06R5vGzULRrwXPGnynYr3Q867gOSdvIn7l4hdOTNfPB5qb5Wgws8gGsnXPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797861257;
+	b=TJQWTNbpCfZYr7E5lm9e2k1qu4AqqXqiZm/9EwNBYKJguCz1LQgKD+s4qbb4WNRyfICN
+	 YfwqeARrAJv4YtXnsmCkapNwVIr/hYVSOkUseot5srhRAyrDm2Gdjv/HDUhc3vn0EVMMD
+	 l3eHLFgLVVPsziEotExyUXbZOYP8P9re2PjcknBp9G804vXiBwnVb0sLnl3CLlgrb85vE
+	 EPo8yylyGAf87YvTvWyZLtMlG9tzI73pxJ2+AmUaYHE/54EwRH46J3jmj2k0FLoF/UEDk
+	 5WoHXdD21sYmu3WKQYmrisP6Inq0rQGEmn/S4YxmaQBbnP+qbCw+2vEbHed7TTeII7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861257;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=L18MgWZTblhHARQFudIdeKOj7FHWCCEAdQ2Z5KzqU8o=;
+	b=o+uAEOt3YZwc60ig1zL4gSYYhu/+lfGc4XTbk0v7R+8pc2WpxMzje+m/Y1muDKlLFoD/
+	 W01lytY6KZFWIXb6zGeds+p1MMUBJYS4L+iR+KDVQcbLMmAp6fvNiEIjgFV4JU6YHblrv
+	 TPyXUzWcntwm+1MRUsJQVKmCQQHYeOZu3PIYmzUDiXw7W8RyZ7jcu4Dpsa1VYqRxnfU91
+	 H9no+VvE4a1FUkOf/jB1yxKGjg6mUEhNIRtCxDjfIwG4O1PpQaatgfr6UADHUNoKwyd9F
+	 Eu++4/CMcKyvEKteA24SwrIhQp9poQvsKtH158mzv6KDMx9c7DWEWeOoj84KPEH6FQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=D55vEqBl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.26
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010026.outbound.protection.outlook.com [52.101.229.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBD606A31A;
-	Mon, 21 Dec 2026 13:53:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DA0606A31A;
+	Mon, 21 Dec 2026 13:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DA0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797861230; x=1829397230;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
-  b=DDMpEOQzq05WocA+U9O+LYjEXkRAlDgOXdTnYgWRlrvqLNMm0nCN9tgm
-   xw4/qlSasp63+y22xn1qYiwZ/sEsPLDVEbRfNn9Pu//CleGsMSUuilm4U
-   5LMOwXnd1b08PkS7P+QL3tr8t3cUaCnOPRfB+//+T4lR4AXKI/1OTzEhq
-   HT6/FjDpbYg0eMiSjlyK/TJnLYKtzMQf5x29N73/bWjXUg9Tl1c/pk865
-   +fos+e711827USLD5rGp/k5rXglIAtC99OdEaIRrW0KIw+jBSwmtYKmtN
-   zoRCs/4fxmIixrUemHNAVt7NAo4eVnpp1LpGEkJx1jQbB5MZ4jBfUbSyS
-   A==;
-X-CSE-ConnectionGUID: 0Xe4C+ctQx+jMcNCxNnUzg==
-X-CSE-MsgGUID: ja9v/a0hRci9GjxwP9WBSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6812498"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6812498"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:53:49 -0800
-X-CSE-ConnectionGUID: AK+Na+ygSta9BKelPDPanw==
-X-CSE-MsgGUID: zX+7UkokQO+XQrdJH1Fh6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18519386"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 05:53:47 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id A2A1B99; Mon, 21 Dec 2026 14:53:45 +0100 (CET)
-Date: Mon, 21 Dec 2026 14:53:45 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Madhavadas Pottekkat <madhavadas@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Benson Leung <bleung@chromium.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a
- bitmask
-Message-ID: <aykvaZN48Yx_Ywg7@black.igk.intel.com>
-References: <20261217185756.3837321-1-madhavadas@google.com>
- <20261217185756.3837321-2-madhavadas@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=D55vEqBl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aL2X7Ied0RhIQztE5+wzSzN9Mn1j1uI07dk4HHSjIYCzptMSI/nYR33JYlADpSa1I9s8y4NLc+YcldrF0M4ftLj9MYdudWy758Mkr+Fhvb5kyctLgEWWZAN3Eux9vQg49q+in+cdwNqKxX1cUKUEigR054QmNTis0W2lsk/lhDWwQzs0Bqip0KLXlmcqIuYvO8DtYjJxqAQ4tzgsNpfcOXpwlC+RO0prlXMuU2i+SSEyRfwoo1UZl5DU55ZyXmzXdB0YaAASMOMh0zw+fPC2yEZ4I/hHlddaEMP9BxeLm1TaeUQveAHUr7vzPMmZFo9B+TF74oPaE/Sk7fA/d3TlrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L18MgWZTblhHARQFudIdeKOj7FHWCCEAdQ2Z5KzqU8o=;
+ b=g0oHDKqLjVfc7pyethtOzJjf3cLgIC0PJk0uLwsNcZcyOeWGxYvPRYnT6vkzZb1upq4lwrSg9ZyPFExtpYscA34kYtnfref6BsdtQCVRyuNoDEgOecKrl2gUgnmUIsewgStRcnsFizUBp3TtUyOJZpqaeBjYoR1FntqDSkVHIXcVRYcjWGdN2BWgzdSySY6OSKEQ0Fo+X6x4tqYyFMUj1LGPqTaSAuAPJwlt8WQP1L2ZIavwLQl/r36ZLonlKf+PGPGBMjHn41Zcpa4WEydHnv4ovI4c2dRyQX8DZxnv+J6XGDW/7aLqur9MLjJtF1HjtfV/4T0z3hN5y3fMu+/mWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L18MgWZTblhHARQFudIdeKOj7FHWCCEAdQ2Z5KzqU8o=;
+ b=D55vEqBlxvGt1NIlL+weJsjvrKXq0gUDcMeHNceIE2KQ+Hkh3tq4yNHBmi2oMfFZHdNGaZauW58qChqRiT3Wdr7oKM3W3N/wpwb9V/xAGO9YIMOgzwFqanWG8vf9SbKvxgUeS2FlTN0O1PkXnaf8ClrcPi0M4Z0K8Al777uBaZk=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYWPR01MB11272.jpnprd01.prod.outlook.com (2603:1096:400:3f6::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 13:54:15 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 13:54:15 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
+	<tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
+	<magnus.damm@gmail.com>, Laurent Pinchart
+	<laurent.pinchart+renesas@ideasonboard.com>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v11 06/13] drm: renesas: rz-du: Split the mode setting
+ initialization
+Thread-Topic: [PATCH v11 06/13] drm: renesas: rz-du: Split the mode setting
+ initialization
+Thread-Index: AQHdjuNrvyFxJj0K006vpB4oGSskfLdnh6jQ
+Date: Mon, 21 Dec 2026 13:54:14 +0000
+Message-ID:
+ <TYYPR01MB66032753575A7857E5A6C66D86592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <08740d8ae23c81880dba726fde478dcc16253a8f.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To:
+ <08740d8ae23c81880dba726fde478dcc16253a8f.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYWPR01MB11272:EE_
+x-ms-office365-filtering-correlation-id: cf93135c-b44c-4900-ced7-08df5f69e65b
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|38070700021|261102123227099003|10067099003|261022105027099003|261028144727099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ h6D5xNhahpdylu5N5DZh+F/7d2tGESjjNYUBUGQGijyfcH2lPc3TfkeEqecQAHZJr/daHSCWwo492KRupvFph4ds0gpoL/DkiqzX1K+LnqM+IfbwLFJjh83k8wwqsP9oxleiBGr9w18NsOKUqN5Fd2NVDR1dUmCYgc6uGgnbF+I9pt7DRF+bpFesmWhIq/1KAL74Pfz6POzOeFSX1Gp0qBta57BvwOOo7yULqk+ILY3537ICgYd1QEEJTuBShuim6aOOCM/uMTSq9ILxtK6o2LvbjElzx1HLt0e0VLFYMd5fs12N+2Q4fLb1CzHah7RzzHxlYlG5/xj38uyPTkkTgOQkqm0VdK7gCCvKq7DeCTqOYdossF97CajvrY89VT9aGV2C4CVG/rw0570fZIt1fbOcaAO65JFA5jRZaxfxxOZyt8P2reRqvV4jG/UOz5odOo/ADLfRgnq+OnG2wPawckIT3HW5I5/d81L7fqT8ej6gC33MEWnYuD/gFW/kpyYBDDfkaVjxVt/6Y7rvGGgtWRqzsf4ELBnG36pmgkg2Abvp+YvZqXHB65VMY7Ywkoc672vPRGXsUFW7sRw3OQR/oFM0Ukopeap6R4H8qIjbzVGBDaKjhSPxiSB5Xj95ndURk6LSpJo0xQHuDcjzfs4R7mRBBqX+WHiKaZpVuoto/Zb8baGBuxsRwbcyjmdtQgsfzkJxMs8SYB1hyb5ORS6da0SIjgk98bayqeDvDGcCLU4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(261102123227099003)(10067099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?vDUD0vxONileuBqoueiX0H/gITrGwXAMAP86dxPKMQ1B6f0H/MVZtfFlymPs?=
+ =?us-ascii?Q?9sbA/7Wqo5BZcavUlrQueRj9r7aor1zK/QP1HmTcewDt/jM4j7NmyEgwzYVA?=
+ =?us-ascii?Q?xQYCadvCh4ubC2JAUEzXAGLMo/eW+VAsuSqmTfY6PyR1tvDN1LSSNMI2AHxo?=
+ =?us-ascii?Q?+XTqLLEwhH5KJC7JUOk7zURDVSOCODf7mgxz95X9X7GhxFxsZfKtUVa7NhA5?=
+ =?us-ascii?Q?mn5AX82cp9sEQ1hslZygtbjfdKWP0cT1vDyocP3JLbNUbkk48C/KBNZaXlAY?=
+ =?us-ascii?Q?ZGqA1MOb/2Osy/Q7NdbyQaPFdWJ5AC/WLNIeQZlkNMWh2b0W5Vv4pjL8icgU?=
+ =?us-ascii?Q?NlFLG2nscdJ06+hxDwZLQg7pprQtIyHei/tbRmZX9aQOdQwGi6st3dfldd1G?=
+ =?us-ascii?Q?WVfKJO+dY37EwCnJsJJzTUCwg9PhJn1dqvPI4FPwe9I52A46TFFJQYLqo7g9?=
+ =?us-ascii?Q?cS9zX3UxFbMKU9MEe+aI0zKTP3bCl9lKxKsdUjVBKglM96eiO+hqiHk2LhDx?=
+ =?us-ascii?Q?aSaf3FUbmpi+NPp2AqhXOawBvoW5u4zNklR34LfTd++2fsZw6l9nZ9yUJfet?=
+ =?us-ascii?Q?o5VHXrJJv6iUjB7xXhO2GDp3OmaSvih7Iux4PcFwXZ/Gk3oOan0YEF33qoqp?=
+ =?us-ascii?Q?PHrifp7SvgLlFTe0XfqU/BxwDRKmEjOIUgx1hjzVhKNOGMnUHLrl3ntzrb+x?=
+ =?us-ascii?Q?1eE4lBVgM1BiFnUzoe/NZVL8Pkfs7nk3Guztoa9yTXaz24uGvx8O7Cbj8dac?=
+ =?us-ascii?Q?ZUQxzCoN3rGf3rI+UiiQ721SdGj4AdIu8XW5gSfnaXD17qOToYEPasojuCgx?=
+ =?us-ascii?Q?bruTCknzDW4wjxSijluxho6qboi392ojqcnKdtyT7f/+nbI7E9oiOrvCvpci?=
+ =?us-ascii?Q?VITipqriHAgH08Q6dkJpxSVQPRkaKF3gQMZJecqe4EI61YmRAnPN0p0havhk?=
+ =?us-ascii?Q?qtbM0ZRu/ToI01pp///jmXUZcYiyuIjaepBT11w5rpzYsCiTnpBMWhqKl72X?=
+ =?us-ascii?Q?no1LGax3NBSDsMihThA2DCZPCKWDR5C/M+FEQJemO+Tw8kbX5gf0zGjS6Kj3?=
+ =?us-ascii?Q?mT7Ek3+3l9ncfhKWZQZELISX1RxNSvjrB045gAxZo2fqtLy092QKdtujXZvz?=
+ =?us-ascii?Q?wNHpFaWsaW+QcO57xmEXzSpUhYrtEYg/64gjMOVTSCe08V+qIz/rn+Cs+Oos?=
+ =?us-ascii?Q?qpcKQwU9oOVLqzE/Tszf+pidzvUKOYaCjmKCX/SHRrIf4XEXkv/nwX9yLCy6?=
+ =?us-ascii?Q?D77SLB35GofU7yi9+5KqaCk5hljiydAP5CLgOLHM1jxdvr+ynYIaUj3wQHcz?=
+ =?us-ascii?Q?6MoEZzk32T/J5Zc16Zq4eWiWgdMnepOofF5ozXSaq6nQy38mahoxEz8RiqCF?=
+ =?us-ascii?Q?mVK4Fla3G/RBDlPdjA0zlWpRvo/HW6+KyR+2DmwCJa8aYcp/XkUdhy5bcGdZ?=
+ =?us-ascii?Q?hrMenHmG17vhbC/x0a4i3MOelebGXFC17U3tfVMXV9ukOJ+3YX1PAQ2qud8b?=
+ =?us-ascii?Q?tyT4laxKSVllqc2jjpwuIbI0l7SKUVLLnNniJo+KTtlL0NOdd46VxAPVJUIC?=
+ =?us-ascii?Q?2eVVEHWsJYE9mKNHMU5FDI9ZSuahmreH2Xv++XXDdvfvjnxie1QnO78kGCTU?=
+ =?us-ascii?Q?kGt7eUOL3Uu0HH6RZZZLsXEUcf/uAeljEors3iy63z4/KGE9SyPdy04wRjkH?=
+ =?us-ascii?Q?k6UUpQs92LYDAWgTyuT0Qw0v5OGvBmzGjVs0eqaBx8YmXaydKeuL7K01cgfT?=
+ =?us-ascii?Q?4m/1tf8MpQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,144 +160,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217185756.3837321-2-madhavadas@google.com>
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cf93135c-b44c-4900-ced7-08df5f69e65b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 13:54:15.0049
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: W11Rm8oeH2lB9WXvVxDVwpS4rznQBhpDm+6ZVAJ7xgz3Q2Az7tm9bOybA0GhZ8T3BFTODRVbbYzARSUu1CB5Hi8PmwgMDlnjWhf2q0DM0P8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB11272
 
-On Thu, Dec 17, 2026 at 06:57:55PM +0000, Madhavadas Pottekkat wrote:
-> Per the UCSI specification, the Error Information field returned by
-> GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
-> and a PPM may set multiple error bits simultaneously (for example,
-> UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
-> 
-> ucsi_read_error() currently evaluates the returned value with a scalar
-> switch statement. When multiple error bits are set, execution falls
-> through to the default branch, logging "unknown error" and returning
-> -EIO instead of reporting each set condition and returning an
-> appropriate error code such as -ECOMM.
-> 
-> Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
-> active condition is logged, specific errno mappings (-EINVAL, -EPERM,
-> -EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
-> composite error masks, and zero or unknown error bits are logged at the
-> end before returning.
-> 
-> Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Google Gemini
-> Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
->  1 file changed, 41 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 9e453d216c16..dbf3a80c9561 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
->  
->  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
->  {
-> +	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
-> +				      UCSI_ERROR_UNREGONIZED_CMD |
-> +				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
-> +	const u16 known_errors = driver_bug_errors |
-> +				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
-> +				 UCSI_ERROR_CC_COMMUNICATION_ERR |
-> +				 UCSI_ERROR_DEAD_BATTERY |
-> +				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
-> +				 UCSI_ERROR_OVERCURRENT |
-> +				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
-> +				 UCSI_ERROR_HARD_RESET |
-> +				 UCSI_ERROR_PPM_POLICY_CONFLICT |
-> +				 UCSI_ERROR_SWAP_REJECTED |
-> +				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
-> +				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
->  	u64 command;
->  	u16 error;
->  	u32 cci;
-> @@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
->  	if (ret < 0)
->  		return ret;
->  
-> -	switch (error) {
-> -	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
-> -		return -EOPNOTSUPP;
-> -	case UCSI_ERROR_CC_COMMUNICATION_ERR:
-> -		return -ECOMM;
-> -	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
-> -		return -EPROTO;
-> -	case UCSI_ERROR_DEAD_BATTERY:
-> -		dev_warn(ucsi->dev, "Dead battery condition!\n");
-> -		return -EPERM;
-> -	case UCSI_ERROR_INVALID_CON_NUM:
-> -	case UCSI_ERROR_UNREGONIZED_CMD:
-> -	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
-> +	if (error & driver_bug_errors)
->  		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
-> -		return -EINVAL;
-> -	case UCSI_ERROR_OVERCURRENT:
-> +	if (error & UCSI_ERROR_DEAD_BATTERY)
-> +		dev_warn(ucsi->dev, "Dead battery condition!\n");
-> +	if (error & UCSI_ERROR_OVERCURRENT)
->  		dev_warn(ucsi->dev, "Overcurrent condition\n");
-> -		break;
-> -	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
-> +	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
->  		dev_warn(ucsi->dev, "Partner rejected swap\n");
-> -		break;
-> -	case UCSI_ERROR_HARD_RESET:
-> +	if (error & UCSI_ERROR_HARD_RESET)
->  		dev_warn(ucsi->dev, "Hard reset occurred\n");
-> -		break;
-> -	case UCSI_ERROR_PPM_POLICY_CONFLICT:
-> +	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
->  		dev_warn(ucsi->dev, "PPM Policy conflict\n");
-> -		break;
-> -	case UCSI_ERROR_SWAP_REJECTED:
-> +	if (error & UCSI_ERROR_SWAP_REJECTED)
->  		dev_warn(ucsi->dev, "Swap rejected\n");
-> -		break;
-> -	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
-> +	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
->  		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
-> -		break;
-> -	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
-> +	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
->  		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
-> -		break;
-> -	case UCSI_ERROR_UNDEFINED:
-> -	default:
-> +
-> +	if (error & driver_bug_errors)
-> +		ret = -EINVAL;
-> +	else if (error & UCSI_ERROR_DEAD_BATTERY)
-> +		ret = -EPERM;
-> +	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
-> +		ret = -EOPNOTSUPP;
-> +	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
-> +		ret = -ECOMM;
-> +	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
-> +		ret = -EPROTO;
-> +	else
-> +		ret = -EIO;
-> +
-> +	if (!error || (error & ~known_errors))
->  		dev_err(ucsi->dev, "unknown error %u\n", error);
-> -		break;
-> -	}
->  
-> -	return -EIO;
-> +	return ret;
->  }
->  
->  static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+> -----Original Message-----
+> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> Sent: 18 December 2026 11:30
+> Subject: [PATCH v11 06/13] drm: renesas: rz-du: Split the mode setting in=
+itialization
+>=20
+> rzg2l_du_modeset_init() initializes the mode configuration of the DRM dev=
+ice and creates the KMS
+> objects of the DU instance. On RZ/G3E two instances share a DRM device, s=
+o the mode configuration
+> is initialized once while each instance creates its own KMS objects.
+>=20
+> In preparation for supporting RZ/G3E SoC, split them into rzg2l_du_modese=
+t_init_drm(),
+> rzg2l_du_modeset_init_du() and rzg2l_du_modeset_init_finish(), the latter=
+ completing the DRM
+> device once all instances have created their KMS objects, and call them f=
+rom the probe function.
+> As it is no longer tied to an instance, take from the DRM device and the =
+encoders what used to be
+> taken from the instance.
+>=20
+> drm_vblank_init() is sized from the number of CRTCs of the DRM device, wh=
+ich is only known once
+> all instances have created their KMS objects.
+> Move it to rzg2l_du_modeset_init_finish(), so it is now called after the =
+CRTCs have been created
+> rather than before. This is safe, as the CRTC initialization does not tou=
+ch vblank, which is only
+> used once the DRM device is registered.
+>=20
+> No other functional change intended.
+>=20
+> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
--- 
-heikki
+Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
