@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873534;
-	b=cSuBJ+j6eya6Yc56jByqkI+ai9yWqJzYq3hlGMNa0+/gAca4WH1aywy4ruXbSoyYat8R
-	 gYkpKEHWO13FYDJigclFFUP+OOdaXz9KdF3ZbO4d7QtQlmSyCtYyf+a1oNItvKZLUQi7I
-	 XnK/2yRwmgJfUoRzTco765DjPUfr1zGXi2G9bS/zHeprgFZSR06DpUWBXpql3kG8fQX7k
-	 Q9wdGjNjjxQrHgKO+95vzPPhLnPTMDP5JD5wPTsAQfEz5GKrBvfFldQy1tQyaiJnVFu5+
-	 3CwhlfMoiVF2GQbn16Y1EUzZAkc8xLFItpH/kP1nnDvYyAklk46TH2rJEg0DnmiLxUQ==
+	t=1797873538;
+	b=fnsmmVtnFUEolpGi8HIFBNaCHqtigaORync/uwkBX1PHTjPJzLvuDGp0waLnsLV7hbC0
+	 PnFJLXi+z2WbiJQ0+2/tu+avo6UxkMCPT1gvAn7gqYl5zIJJvK3BxNoeMKlMVmoiJ2+ms
+	 wQy2xKPRgtrp0H7+hY7C4BNQ+oiJDOLBpBAfP/SiTacKmYxHJtrIEs7kQtx8ITpgdGEjG
+	 CE7yEnlGU0dy/iBRHxJV0Gnl1bLWXsmzBnPaVqhlbo52+QVbQwtd53Yb0CUsk52KuLM01
+	 yCZ6KeRRylfE7Dqx2yK/o/J20j6LL0lk5JofEYEkSlxBJRLmI7Wqb7VJUz4Lv79szYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5dGn+G2O3+Ax+fWj5GXrGO4R69w0S0kXUdZ0FQKZRYE=;
-	b=yrcrwZ2JWDaOsLVt7tJ4UetAOqKU9GbKB9nfIAlzbTaWsSMkVhRoDJwG4lFk/5Ygr6tZ
-	 q5fugMWd0chLGH4WomBy1GqrE5WH76ngS/A0Q4tE2p2LIbag4qiNhTc9nQzSi9bBSZnPf
-	 lGJamhNBnbs1ogwG99Rc2jDSebcMuhVnlsLI0m0QVbxWkg0PGStvQiakOpCQD0Y6LDNGy
-	 BoipFUnUyUin9+kotJd0sEae4TVvwkWqFis7itR+bDOlOMuQuTW9BHs67VK1RVyAQ/pUj
-	 7PLn9E7iuVLdpj/9Ir4UccCskJGdQ3KVEupPu8MHNrnsHuV9gGcJ4oMP4tVAb1ZZqrQ==
+	bh=hGwpq6+M8pSDJGNWu3L9ZSvAyDYgCUZ4n7YWpmEcdIM=;
+	b=l+iWzVYvA/Y1zftacZzhNeB5Qd8XBSUlPv53Itd8gWFpv7N83YUrs+t8B6R/AJlhvEPF
+	 DgeDcerudG9sU9dkedtEP+pkobJkHkS6ZJBi2uM5BxbmsuGJMrfxWs3+jKAGhF4c0QxFa
+	 +VdVqJ20wgJbwJRH2ztc+XzJxjbPbI94grzhaO8pulR9b0ymnJzZra/a+nSPd+WNpGyLo
+	 QdAVjFZ+b9jvdaGezPdp+5decIJi4HYMB91CRmp/og1zMiiNlOW6l1z3LllsBXeZNNZaI
+	 HDYzr7iRPva2B9nt2h+FuJ45PImecojwHvye79fKLJsfpfLl/Wla3zC4bIm6saRg9UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFPbJkY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXEhyW+t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB46606BA52;
-	Mon, 21 Dec 2026 17:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A9C608EA91;
+	Mon, 21 Dec 2026 17:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFPbJkY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885131F000DE;
-	Mon, 21 Dec 2026 17:18:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXEhyW+t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324691F000DC;
+	Mon, 21 Dec 2026 17:18:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873534;
-	bh=5dGn+G2O3+Ax+fWj5GXrGO4R69w0S0kXUdZ0FQKZRYE=;
+	s=k20260515; t=1797873537;
+	bh=hGwpq6+M8pSDJGNWu3L9ZSvAyDYgCUZ4n7YWpmEcdIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MdFPbJkY7Q2Fdmsf0158ytNzWjD0t6+gU7W0UuqjQuyRyBkTrrKUrfyc6cuFOQpVr
-	 vCdLC5H+ke2/LpbGkAvFU00FVJWlBphdyjVZhSB3LhBfgiBRejT4vfdwGXjS0O4HjZ
-	 Nl5BYtdm5tXC7SEnKDjnCy0ijc0bMCwhCczMv0E5GJ0QgQv4FC8ZF0vq6c6T3vB9yw
-	 m+/NAgsQTQ2nUlW7R4rKyMukD9gWQrE33CxF6idOL/KvBfMDkregR2GM8sFta939gR
-	 Ek3OYRxyf66/z+TInDGbGmhRSRLC0doiLuXrR3ZFP8P6+ZaM3i6tkI22magiXd1ADp
-	 69PIdQaDZICMw==
+	b=iXEhyW+tz7/Fz54sdZdOUTwwPOhLNA6DQpzkDyMLSZbqVoN9N+LagOp9SWypAaBBA
+	 1KzarMtwy/uuRrBf8EG0dd1yRZzn9IxSptacOfOmGoQEC/JmXpcVYMG21BjXfWsNqb
+	 oAGZLbgSzFgkad9mE9+cP5Gmij/69GegCXUXd+yraoptNe2MCFVdMXHLF/KK2ywbUp
+	 qw24xM4C/2NAShjtiwnJFkwfvXdyHNBWlSuL9wn4OpuqaZMBom+Zj/p3sMhZ9+1Hhb
+	 11MMuZChR8q+uKtJ72TjPFVpfUjHOCnXxkNpVqeQvoQO0vwTEVwzpaPXOIWtPdW3HE
+	 n20Nr4+2hoT4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jonas Rebmann <jre@pengutronix.de>,
-	Mark Brown <broonie@kernel.org>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: spidev_test: allow zero-length transfers
-Date: Mon, 21 Dec 2026 11:51:37 -0500
-Message-ID: <20261221171316.1184659-182-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86: apple-gmux: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:51:39 -0500
+Message-ID: <20261221171316.1184659-184-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,320 +68,290 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jonas Rebmann <jre@pengutronix.de>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit bd511c42d290807a04a325d584d65b98fd6721d7 ]
+[ Upstream commit 7a4c8ddba1dcf7c63b329d81de1d494188e5d2b0 ]
 
-SPI drivers may in fact handle zero-length transfers. The behavior so
-far was that such transfers would be executed but then result in the
-"can't send spi message" error message because the spi_sync() call
-returning 0 would be treated as an error while really it simply
-indicates that zero bytes were successfully transferred in a message.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Don't treat a return value of zero as indication of an error.
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Update hex_dump() to work with empty buffers now printing e.g.
-
-  TX | __ ||
-
-Now including a trailing newline.
-
-Signed-off-by: Jonas Rebmann <jre@pengutronix.de>
-Link: https://patch.msgid.link/20260924-spi-sun4i-spidev_test-v7-4-126e31a07fdc@pengutronix.de
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/2287208.Mh6RI2rZIc@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bd511c42d290` to the checked-out `v7.3.6` tree.** Its
-`spidev_test` calls `abort()` after a successful zero-byte SPI message.
-I reproduced that failure with both an empty `-p` argument and an empty
-input file using a simulated ioctl. With the candidate applied, both
-cases exited successfully, and an injected `EIO` still produced the
-expected failure. The patch applies cleanly on its own.
+**Backport `7a4c8ddba1dc` to the checked-out v7.3.6 tree.** Its GMUX
+detection code takes a device reference after the ACPI lookup has
+released the lock protecting that device. The replacement helper already
+exists in v7.3.6 and takes the reference while holding the lock. The
+one-line patch applies cleanly, and a real caller compiled with GMUX
+enabled. [GMUX lookup](/home/sasha/linux-cve/include/linux/apple-
+gmux.h:112) · [ACPI helper](/home/sasha/linux-
+cve/drivers/acpi/bus.c:801)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `spi: spidev_test`, action **allow**. The stated intent
-is to let the SPI test utility complete a successful zero-length
-transfer. |
-| 1.2 Tags | `Signed-off-by: Jonas Rebmann <jre@pengutronix.de>`,
-`Link:` to the v7 submission, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. [Original
-patch](https://patch.msgid.link/20260924-spi-
-sun4i-spidev_test-v7-4-126e31a07fdc@pengutronix.de) |
-| 1.3 Body | The author describes an executed transfer followed by
-`can't send spi message`. The tool mistakes a zero return for failure.
-The body also describes the missing newline in an empty hex dump. It
-gives no affected release or crash trace. |
-| 1.4 Hidden fix | The verb *allow* understates the bug. Existing input
-options already submit a zero-length message. The change corrects the
-result the utility reports afterward. |
+- **1.1 Record:** The subject prefix is `platform/x86: apple-gmux`, the
+  action is “Switch,” and the stated intent is to use
+  `acpi_bus_get_primary_device()` for GMUX detection. A path-limited
+  history search identified upstream commit
+  `7a4c8ddba1dcf7c63b329d81de1d494188e5d2b0`. [Original
+  submission](https://lkml.iu.edu/2609.2/14874.html)
+- **1.2 Record:** `git show` found three trailers: `Signed-off-by:
+  Rafael J. Wysocki <rafael.j.wysocki@intel.com>`, `Reviewed-by: Hans de
+  Goede <johannes.goede@oss.qualcomm.com>`, and `Link:
+  https://patch.msgid.link/2287208.Mh6RI2rZIc@rafael.j.wysocki`. There
+  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer.
+- **1.3 Record:** The author describes a potential use-after-free if the
+  physical device is removed after the old helper releases
+  `physical_node_lock`. The message gives no affected version, observed
+  crash, stack trace, or reproducer. [Original
+  submission](https://lkml.iu.edu/2609.2/14874.html)
+- **1.4 Record:** The API migration fixes a lifetime bug explicitly
+  described in the body. The important change is when the caller
+  acquires ownership of the returned device.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `tools/spi/spidev_test.c`, **+5/−1** across
-`hex_dump()` and `transfer()`. |
-| 2.2 Hunk behavior | `hex_dump()` previously printed only the prefix
-for an empty buffer. It now completes the line with `__ \|\|` and a
-newline. In `transfer()`, the post-ioctl error check changes from `ret <
-1` to `ret < 0`. |
-| 2.3 Mechanism | This is a return-value interpretation bug. In the
-local driver, `spi_sync()` returns a status. After successful
-processing, `spidev_message()` returns the sum of the requested transfer
-lengths to userspace. For one zero-length transfer, that sum is zero.
-[Driver return path](/home/sasha/linux-cve/drivers/spi/spidev.c:301) |
-| 2.4 Quality | The new comparison agrees with the driver. The
-formatting branch reads no buffer data at length zero. Both hunks are
-confined to the userspace utility. [Local error
-check](/home/sasha/linux-cve/tools/spi/spidev_test.c:152) · [Local dump
-loop](/home/sasha/linux-cve/tools/spi/spidev_test.c:63) |
+- **2.1 Record:** `git show --numstat` and the full diff show one
+  insertion and one deletion, both in `apple_gmux_detect()` in
+  `include/linux/apple-gmux.h`.
+- **2.2 Record:** The sole hunk affects detection when the caller
+  supplies `pnp_dev == NULL`. Previously, GMUX obtained a physical-
+  device pointer and then called `get_device()`. The replacement helper
+  performs both operations under the ACPI mutex. A missing device still
+  returns `false`, and the common exit still calls `put_device(dev)`.
+  [Detection and cleanup](/home/sasha/linux-cve/include/linux/apple-
+  gmux.h:98) · [Both ACPI lookup implementations](/home/sasha/linux-
+  cve/drivers/acpi/bus.c:778)
+- **2.3 Record:** This is a reference-acquisition race.
+  `acpi_bind_one()` takes a reference when it adds the physical node.
+  `acpi_unbind_one()` removes the node under the same mutex, unlocks,
+  and drops that reference. The old GMUX caller therefore had no
+  reference of its own between lookup and acquisition. Holding a
+  reference to the ACPI companion does not close that gap. [ACPI
+  binding](/home/sasha/linux-cve/drivers/acpi/glue.c:294) · [ACPI
+  unbinding](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
+- **2.4 Record:** Both lookup helpers select the same first physical
+  node. The new helper acquires exactly the reference the existing GMUX
+  exit releases. The patch changes neither the hardware probe nor its
+  return conditions. Regression risk is low. [Helper
+  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:801)
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `95b1ed2ac7ff`, first released in v2.6.34, introduced `ret
-< 1` while correcting a false error on **one-byte** transfers. The tool
-then used a fixed payload. `30061915be6e` added variable command-line
-input, and `b78ce7ed5409` introduced the dump loop. Both first appeared
-in v4.1. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I checked
-the commits identified by blame directly. Both the return-value check
-and dump loop are present in this checkout. |
-| 3.3 Related history | This was patch 4 of 13. The preceding changes
-cover tool headers, usage text, and `--size` handling. The local file
-history also contains `35386dfd13b7`, which improved nonempty dump
-output. |
-| 3.4 Author | Jonas Rebmann previously contributed the utility’s word-
-delay support and i.MX SPI changes. The local `MAINTAINERS` entry names
-committer Mark Brown as SPI maintainer and explicitly covers
-`tools/spi/`. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:25838) |
-| 3.5 Dependencies | Predecessor `df79e49bd7d7` makes explicit `-S 0`
-enter the size-controlled path upstream. That commit matters for that
-particular invocation. The local empty-string and empty-file paths reach
-`transfer()` independently, and the candidate passed both tests without
-its predecessors. |
+- **3.1 Record:** `git blame -L 107,117` and `git show` identify
+  `d143908f80f3`, “platform/x86: apple-gmux: Add apple_gmux_detect()
+  helper,” as introducing this exact expression. Ancestry checks place
+  it after `v6.2-rc5`, in `v6.2-rc6`, and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  diff independently verifies the origin.
+- **3.3 Record:** Path-limited header history shows subsequent GMUX type
+  refactoring, MMIO support, documentation, and an I/O annotation fix.
+  The local header still contains the original lookup. The candidate
+  belongs to a series converting callers of the old ACPI helper.
+- **3.4 Record:** Author-filtered history shows Rafael J. Wysocki made
+  related conversions in Yoga Book, serdev helpers, and x86 Android
+  tablets. Local `MAINTAINERS` lists him as ACPI maintainer and reviewer
+  Hans de Goede as an x86 platform maintainer. Hans also authored the
+  original GMUX helper. [ACPI maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:278) · [x86 platform maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:29629)
+- **3.5 Record:** `git merge-base --is-ancestor` confirms
+  `72530e1f72b05`, which introduced and exported
+  `acpi_bus_get_primary_device()`, is in `HEAD`. The series-wide header
+  change `e7280ab196ba4` is absent, but GMUX requires `CONFIG_ACPI`,
+  under which the declaration is already visible. The enabled-caller
+  build in Phase 6 confirms this patch stands alone here. [GMUX
+  Kconfig](/home/sasha/linux-cve/drivers/platform/x86/Kconfig:205) ·
+  [ACPI header inclusion](/home/sasha/linux-cve/include/linux/acpi.h:38)
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v7 patch 04/13 by
-patch ID and found series revisions v1–v7. Patch 4 in v5 proposed
-rejecting empty input. In v6 the author changed it to honor successful
-transfers, and v7 retained that behavior. I found no objection or stable
-nomination specific to patch 4 in the retrieved v7 thread. [v5
-proposal](https://patch.msgid.link/20260923-spi-
-sun4i-spidev_test-v5-4-25861c17426d@pengutronix.de) · [v7 change
-history](https://patch.msgid.link/20260924-spi-
-sun4i-spidev_test-v7-0-126e31a07fdc@pengutronix.de) |
-| 4.2 Review | Original recipients included Jonas Rebmann, Mark Brown,
-Marc Kleine-Budde, the SPI and kernel mailing lists, and the Pengutronix
-kernel list. Brown acknowledged applying the series upstream. The commit
-carries no individual `Reviewed-by:` or `Tested-by:` trailer.
-[Maintainer reply](https://patch.msgid.link/179028361909.149798.47224437
-28698354015.b4-ty@b4) |
-| 4.3 Bug report | The linked message is the patch submission. The v5
-author explicitly identified empty files and empty strings. The archive
-searches did not establish an independent reporter or a count of
-affected users. |
-| 4.4 Series context | The series also added comparison, buffer-
-selection, and multi-transfer options. Patch 4 introduces none of those
-options. Brown’s discussion of reversed rate labels concerned patch 8.
-[Series cover letter](https://patch.msgid.link/20260924-spi-
-sun4i-spidev_test-v7-0-126e31a07fdc@pengutronix.de) |
-| 4.5 Stable discussion | The stable-list subject search returned no
-match for `spidev_test` and `zero-length`. A broader diagnostic search
-found a Qualcomm controller timeout with the same error prefix, a
-distinct failure. I found no stable-specific technical objection or
-nomination for this bug. |
+- **4.1 Record:** `b4 dig -c 7a4c8ddba1dc` matched v1 patch **07/17** by
+  patch ID. `b4 dig -a` found v1 for this patch. The later v2 was a
+  partial resend and omitted GMUX. Direct lore requests returned HTTP
+  403 or 503, and `b4 dig -m` could not save the thread. I retrieved the
+  38-message v1 thread from an archive mirror and verified the GMUX
+  submission and reply there. [Original
+  patch](https://lkml.iu.edu/2609.2/14874.html) · [v2 cover
+  letter](https://lkml.iu.edu/2609.3/16399.html)
+- **4.2 Record:** `b4 dig -w` listed Hans de Goede, Ilpo Järvinen,
+  `platform-driver-x86`, `linux-acpi`, and LKML among the recipients.
+  Hans explicitly reviewed the GMUX patch. His reply raised no objection
+  or testing claim. [Reviewer’s
+  reply](https://lkml.iu.edu/2609.2/17909.html)
+- **4.3 Record:** The commit link leads to the patch submission. An ACPI
+  archive search for `apple-gmux` and `use-after-free` returned the
+  patch and its review. I found no independent incident report,
+  sanitizer result, or affected-user count.
+- **4.4 Record:** The v1 cover letter identifies patch 01 as preparation
+  for configurations without ACPI. That dependency matters to the wider
+  conversion. The GMUX configuration and local build establish why this
+  individual change can be taken independently. [Series cover
+  letter](https://lkml.iu.edu/2609.2/14901.html)
+- **4.5 Record:** The stable archive mirror returned no matches for the
+  combined GMUX and replacement-helper terms. I found no stable-specific
+  nomination, objection, or technical reason to withhold this patch in
+  the reviewed discussion. Direct stable archive access was unavailable,
+  so this search was not exhaustive.
 
-### Phase 5 — Code semantics
+### Phase 5 — Callers, callees, and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The modified functions are `transfer()` and
-`hex_dump()`, both local to the userspace executable. |
-| 5.2 Callers | `transfer()` is called by `transfer_escaped_string()`,
-`transfer_file()`, `transfer_buf()`, and directly by `main()` for the
-default payload. `hex_dump()` is called by `transfer()` for verbose
-output and by `transfer_buf()` on a loopback comparison failure. |
-| 5.3 Callees | `transfer()` issues `SPI_IOC_MESSAGE(1)`, calls
-`pabort()` on failure, and handles optional dumping and file output.
-`pabort()` calls `abort()`. `hex_dump()` formats output with `printf()`.
-[Transfer function](/home/sasha/linux-cve/tools/spi/spidev_test.c:119) ·
-[Abort helper](/home/sasha/linux-cve/tools/spi/spidev_test.c:28) |
-| 5.4 Reachability | `main()` dispatches `-p ''` to
-`transfer_escaped_string()` and an empty `-i` file to `transfer_file()`.
-Both can submit one descriptor with `len == 0`. Both paths check
-`malloc(0)` and reach the ioctl when it returns a non-null pointer, as
-it did on the test host. [Input dispatch](/home/sasha/linux-
-cve/tools/spi/spidev_test.c:506) |
-| 5.5 Similar patterns | The sibling `spidev_fdx` utility already checks
-its message ioctl with `status < 0`. The kernel SPI loopback test also
-explicitly includes zero in its transfer-length list. [Sibling
-utility](/home/sasha/linux-cve/tools/spi/spidev_fdx.c:68) · [Loopback
-test lengths](/home/sasha/linux-cve/drivers/spi/spi-test.h:120) |
+- **5.1 Record:** `apple_gmux_detect()` is the only modified function.
+  Semcode was unavailable, so I used source searches, `git grep`, and
+  direct inspection.
+- **5.2 Record:** Four direct callers exist. ACPI backlight selection,
+  AMDGPU switcheroo detection, and HDA’s `get_bound_vga()` pass `NULL`
+  and can take the changed branch. The GMUX driver’s own `gmux_probe()`
+  supplies its PnP device and bypasses the lookup. [ACPI
+  video](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1022) ·
+  [AMDGPU](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:3752) ·
+  [HDA](/home/sasha/linux-cve/sound/hda/controllers/intel.c:1480) ·
+  [GMUX probe](/home/sasha/linux-cve/drivers/platform/x86/apple-
+  gmux.c:797)
+- **5.3 Record:** The changed branch looks up ACPI ID `APP000B`,
+  acquires the physical device, releases the companion, and uses PnP
+  resources to detect the GMUX type. The acquired physical reference
+  remains held until detection finishes. [Detection
+  implementation](/home/sasha/linux-cve/include/linux/apple-gmux.h:98)
+- **5.4 Record:** I traced the lookup from first-time backlight
+  selection, AMDGPU initialization and teardown, and HDA
+  probe/switcheroo handling. On the release side, device-core removal
+  and registration-error cleanup call the ACPI removal notifier. PnP
+  ACPI drops its device reference on registration failure, and the PnP
+  release callback frees the containing object. These paths establish
+  the lifetime issue in code. A concurrent occurrence on GMUX hardware
+  and a direct unprivileged trigger remain unverified. [Device-core
+  cleanup](/home/sasha/linux-cve/drivers/base/core.c:3824) · [PnP
+  registration error](/home/sasha/linux-
+  cve/drivers/pnp/pnpacpi/core.c:271) · [PnP release](/home/sasha/linux-
+  cve/drivers/pnp/core.c:109)
+- **5.5 Record:** Local searches found the same old nested lookup in
+  Yoga Book and serdev code. ACPI scan already uses the reference-taking
+  helper with a matching release. [Yoga Book](/home/sasha/linux-
+  cve/drivers/platform/x86/lenovo/yogabook.c:356) ·
+  [serdev](/home/sasha/linux-
+  cve/drivers/platform/x86/serdev_helpers.h:78) · [ACPI
+  scan](/home/sasha/linux-cve/drivers/acpi/scan.c:2213)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local applicability and testing
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The checkout contains both the `ret < 1` check and the
-prefix-only empty dump. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
-hunks with a one-line offset. The exact patch also applied with zero
-fuzz to a temporary copy of the local source, which compiled and passed
-the behavioral checks. |
-| 6.3 Equivalent fix | The local source still exhibits the bug, and a
-path-limited history search found no zero-length fix. The before-patch
-run independently confirmed the false abort. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The Makefile agrees. The affected header at `HEAD` is
+  byte-for-byte identical to the upstream patch’s preimage, blob
+  `206d97ffda79`. [Kernel version](/home/sasha/linux-cve/Makefile:2) ·
+  [Affected line](/home/sasha/linux-cve/include/linux/apple-gmux.h:112)
+- **6.2 Record:** `git apply --check --verbose` passed. The checkout’s
+  `.config` has GMUX disabled, so I compiled the real `video_detect.c`
+  caller in isolation with GMUX enabled against each header. Both builds
+  passed. `nm -u` showed the original object referenced
+  `acpi_get_first_physical_node` and `get_device`. The patched object
+  referenced `acpi_bus_get_primary_device` and retained `put_device`.
+- **6.3 Record:** Header history, the current source, and the preimage
+  match exclude an equivalent local fix. Both headers also passed five
+  mocked detection cases covering missing companion, missing physical
+  node, missing resources, successful PIO detection, and a caller-
+  supplied PnP device. Return values and reference balances matched.
+  These were compile and control-flow tests. Hardware behavior and
+  concurrent removal were not runtime-tested.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The affected
-executable is an SPI diagnostic utility. The patch touches no kernel
-execution path. |
-| 7.2 Activity | SPI driver development is active in this tree. The last
-20 SPI changes include controller fixes for DMA, chip select, and
-interrupts. The latest local change to `spidev_test.c` was word-delay
-support in November 2024. |
+- **7.1 Record:** The change is **PERIPHERAL** in scope: Apple GMUX
+  platform detection, shared by backlight, graphics, and audio code. It
+  changes no ACPI core implementation. [GMUX header](/home/sasha/linux-
+  cve/include/linux/apple-gmux.h:1)
+- **7.2 Record:** A path-limited 20-commit log shows ongoing fixes in
+  `drivers/platform/x86`. The narrower header log shows its last local
+  change was the April 2023 I/O annotation fix `fb131c472df92`.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of `spidev_test` with a bound spidev device and
-permission to open its node read/write. The driver is controlled by
-`CONFIG_SPI_SPIDEV`. [Driver configuration](/home/sasha/linux-
-cve/drivers/spi/Kconfig:1368) |
-| 8.2 Trigger | A successful zero-byte message reaches the faulty check
-deterministically. A user with device access can trigger it through the
-existing CLI. On this checkout, `-S 0` selects the default **32-byte**
-payload, so the verified zero-length inputs are an empty string and an
-empty file. Deployment frequency is unknown. |
-| 8.3 Severity | **MEDIUM**, scoped to the utility. It reports a
-successful device operation as failed and terminates with `SIGABRT`.
-This prevents an otherwise valid diagnostic run from completing. |
-| 8.4 Trade-off | The benefit is narrow and demonstrated. Regression
-risk is very low. A one-byte transfer produced identical output before
-and after, and an injected ioctl error still aborted. |
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  active helper requires GMUX support, a matching `APP000B` ACPI device,
+  and a physical node for the affected reference acquisition.
+  [Configuration](/home/sasha/linux-
+  cve/drivers/platform/x86/Kconfig:205) · [Lookup
+  conditions](/home/sasha/linux-cve/include/linux/apple-gmux.h:107)
+- **8.2 Record:** The trigger requires a lookup to overlap removal and
+  final reference release. Ordinary detection exercises the lookup.
+  Trigger frequency and unprivileged control are unverified.
+- **8.3 Record:** **HIGH potential severity.** `get_device()` accesses
+  the embedded kobject, so acquiring the reference after the containing
+  PnP object has been freed is a kernel use-after-free. No crash or
+  privilege escalation was verified. [Device reference
+  acquisition](/home/sasha/linux-cve/drivers/base/core.c:3872) · [Object
+  release](/home/sasha/linux-cve/drivers/pnp/core.c:109)
+- **8.4 Record:** The benefit is preventing a serious lifetime error on
+  a limited hardware population. Regression risk is low because the
+  helper already exists, selects the same node, preserves the caller’s
+  reference balance, and passes the local build and control-flow checks.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The evidence for backporting is the reproducible false
-abort, the local driver’s unambiguous return contract, the independent
-empty-input paths, and the clean standalone application. The limiting
-factors are the narrow diagnostic use case and unknown prevalence.
-Physical-controller behavior and the number of affected users remain
-unverified.
+- **9.1 Record:** Evidence for backporting includes the verified
+  reference gap, three callers that use the affected branch, maintainer
+  review, a clean application, and local tests. The limiting evidence is
+  the lack of a reported GMUX failure, hardware concurrency test, or
+  measured incidence. The decision rests on the verified ownership error
+  and the narrow correction.
+- **9.2 Record:** I checked the six requested criteria against the local
+  source and stable rules. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Driver return semantics,
-before-and-after CLI runs, and an injected error control. |
-| Fixes a real user-visible bug | **PASS** | Both existing empty-input
-forms caused a false failure and `SIGABRT`. |
-| Important enough for stable | **PASS** | A shipped diagnostic aborts
-after a successful operation. This is a functional failure under the
-local rules’ real-user-bug criterion. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| Small and contained | **PASS** | Five insertions and one deletion in
-one userspace source file. |
-| No new feature or API | **PASS** | Existing inputs, ioctl, and driver
-contract are sufficient. |
-| Applies to this tree | **PASS** | Clean apply, successful compile, and
-passing isolated tests against `v7.3.6` source. |
+| Obviously correct and tested | PASS | The reference is acquired under
+the removal mutex. The enabled caller compiled and five mocked control-
+flow cases passed. |
+| Fixes a real bug | PASS | The current caller uses a physical-device
+pointer after its lookup protection ends and before acquiring its own
+reference. |
+| Important issue | PASS | Final release in that interval permits a
+kernel use-after-free. |
+| Small and contained | PASS | One line replaced in one inline helper. |
+| No new feature or API | PASS | Uses an existing exported helper. |
+| Applies to this tree | PASS | Exact preimage match, clean apply check,
+and successful enabled-caller build on v7.3.6. |
 
-**9.3 Record:** No exception category applies. This qualifies as an
-ordinary correctness fix.
-
-**9.4 Record:** The demonstrated process abort and the low risk of
-correcting the return check justify taking this commit by itself.
-
-### Verification
-
-- **Phase 1.** Located the upstream commit with a file-scoped subject
-  search and checked its author, committer, body, and trailers using
-  `git show`.
-- **Phase 2.** Checked `--numstat`, read both diff hunks, and traced
-  `spi_sync()` through `spidev_sync_unlocked()` to `spidev_message()`’s
-  final `status = total`.
-- **Phase 3.** Ran line-limited blame, inspected the blamed commits,
-  checked release boundaries with `git merge-base --is-ancestor`, and
-  reviewed path-limited file, author, and function history. Compared the
-  preceding `--size` change with local `main()`.
-- **Phase 4.** Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read
-  the matched thread and queried the public SPI and stable archives with
-  `lei`. Direct web retrieval failed, and direct HTTP returned 403. The
-  mail tools retrieved the submissions and replies. Initial `lei`
-  attempts hit an unsupported option and a full `/tmp` inode table.
-  Corrected queries completed using workspace temporary storage.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source reads
-  to enumerate callers, inspect CLI dispatch and allocation checks, and
-  compare the sibling utility, SPI core, and loopback test. The loopback
-  length definitions are in `drivers/spi/spi-test.h`.
-- **Phase 6.** Verified the tag, Makefile version, source state,
-  ancestry, file history, and clean patch application. Initial sandbox
-  startup failed because `/tmp` had exhausted its inodes. The local
-  checks completed outside that sandbox. No tracked source was modified.
-- **Phase 7.** Checked the SPI `MAINTAINERS` entry and compared the
-  latest file changes with the last 20 path-limited SPI subsystem
-  commits.
-- **Phase 8.** Compiled original and patched copies with the checkout’s
-  SPI UAPI headers and a link-time ioctl stub. Both empty-input tests
-  changed from `SIGABRT` to exit 0 with newline-terminated TX and RX
-  dumps. One-byte success and injected `EIO` behaved consistently. An
-  initial control expected the wrong default length. The observed
-  32-byte value matched the source, and the corrected suite passed.
-  **Unverified:** physical SPI execution, because the host exposed no
-  `/dev/spidev*` node.
-- **Phase 9.** Read the checkout’s stable rules and weighed the verified
-  utility failure, patch scope, test results, and applicability. The
-  decision does not depend on hardware coverage, deployment frequency,
-  or stable-list nomination.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  memory-lifetime fix.
+- **9.4 Record:** Take the GMUX commit on its own for v7.3.6. It closes
+  the reference gap without requiring another patch from the conversion
+  series.
 
 **YES**
 
- tools/spi/spidev_test.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ include/linux/apple-gmux.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/spi/spidev_test.c b/tools/spi/spidev_test.c
-index f2135d619a0bb..b16fb381a4c8d 100644
---- a/tools/spi/spidev_test.c
-+++ b/tools/spi/spidev_test.c
-@@ -69,6 +69,10 @@ static void hex_dump(const void *src, size_t length, size_t line_size,
- 	unsigned char c;
+diff --git a/include/linux/apple-gmux.h b/include/linux/apple-gmux.h
+index 206d97ffda79a..d7939c3a08fdc 100644
+--- a/include/linux/apple-gmux.h
++++ b/include/linux/apple-gmux.h
+@@ -109,7 +109,7 @@ static inline bool apple_gmux_detect(struct pnp_dev *pnp_dev, enum apple_gmux_ty
+ 		if (!adev)
+ 			return false;
  
- 	printf("%s | ", prefix);
-+
-+	if (length == 0)
-+		printf("__ ||\n");
-+
- 	while (length-- > 0) {
- 		printf("%02X ", *address++);
- 		if (!(++i % line_size) || (length == 0 && i % line_size)) {
-@@ -150,7 +154,7 @@ static void transfer(int fd, uint8_t const *tx, uint8_t const *rx, size_t len)
- 	}
- 
- 	ret = ioctl(fd, SPI_IOC_MESSAGE(1), &tr);
--	if (ret < 1)
-+	if (ret < 0)
- 		pabort("can't send spi message");
- 
- 	if (verbose)
+-		dev = get_device(acpi_get_first_physical_node(adev));
++		dev = acpi_bus_get_primary_device(adev);
+ 		acpi_dev_put(adev);
+ 		if (!dev)
+ 			return false;
 -- 
 2.53.0
 
