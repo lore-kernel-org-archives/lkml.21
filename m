@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873785;
-	b=vfT2subdSNT6aE5FXomq3MKQO7lCeku/mVdQp9altj+TBGnQ+aErSsKCKBSsIbXHA+c+
-	 DFZqkYrcj3nAVRyXBTpvj5putXCJKwzchJT4lI/lpomU0BQogD6wzEFVXe+sCJVl6wYk6
-	 6+WEuD7yrI7mycIXNVt7DCzbY9H7ujOeGhjvJWJspVGfXwYuOM4WEkJWCdfv16OBI0ov7
-	 ezrl+hzQu06G+q1uqqnCG0KJOCvBoG+OAmkehSnO+8jwG4ZpBSxMjP8UFvExX+iRmD+RA
-	 aqBbl0V5ZCmSbcau3Q7Jn/TnY+lzWmieKlQdrePZ3/aKq/OoorotsjgzLPPTp+ty4jQ==
+	t=1797873780;
+	b=fodubaYF/rWXgOg4t7NvmGi6jqLh+6zb42Jvcv4fn8epUUTBEnOCmVNRBecg++LpdqUG
+	 z+KNV+GpNdvDA0B1XQJc/0fxvqO9Qg4UusJW5F6oJHexffv6w9oKs8adwkuj13gK0ajX6
+	 jlW1HasK4OSjLMa8PmG5RRKoeEdAu+OA4EdLCJsCEwq/kkm3wS3eyCGXwEflbO6D93jWn
+	 zlWasmV6QrGBblqVhVFkGmEnYdL1WTIfLpUBvXQRKL0boWGVoJiS5eeKBrEaK3H2cBtAq
+	 SVYdyclYXyW5ynUSBHl92ISK3MqeK/G33C5ShqLi5Jb8V7qAXWgFQN78FXd32B3hLsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873780;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=UTcvV+AtM/9iDlkxPtbaERuH8UXQ+DCCikf/eKMSNEw=;
-	b=ZsIQe8xVc6KzS0Rnl0TEgtKiPKGEfJQf5bYDedD8m8dTtmpQM16G+Z3ISyc2wlo5/XjX
-	 oITI3SfZF//Gy4L75q6GVoiThtWn6v2ApBHfTD8WP0V2Bud5MeQGoSWNR024Yb+cbBD5S
-	 nSuczUchRCEWoQ19te2C9OejZZ8YLwKLDgxAdkz6ujCg9l8xc9wJ8q2vXFaQwl2+wyIro
-	 OyCnT3DJ9P/PbZqODk0A1awJQaVPi9+AUqpSRn90aOq3NTqQsVYHBHv7Foyfv3QUsVqlR
-	 otebTs9TMIkE3BWzSH4Ws0u6+4TFMgVoRYhFzg4XrqGYy74jzLFRnXli2rCqOd4xwBw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=TwVWFSyW3Mmo1BayfekEXZSdHp9JGSzZdir0k+nRAkQ=;
+	b=ASaiug6bn7McAZ85JkgnRgF5yTbcINopXtjx8Rp+NFocQhiU8uB9Ut2FYo6a4RNZlLFj
+	 TmkVgv+Bfee6bYktFAzZLbVUOCP/aFrGFvXktMiqGtQGfUCSh+g6DZ0C8Qu6kReCkhgSQ
+	 Qurh3gWMs9Bh79muD/SjmJI/5EsCnBVQDJSA5aCZ0Fv9My5+WCzLZ8mtqKsR1HGdbUDsc
+	 sPO/K+FMiGUxUmf3TbOR208nNhrQoPn+fPiq2jGPjAftuPD/wEPtbClOpMrDHzpSEBlIr
+	 Q1Gn5Tg+uSBWAoPn7w1IWSZtZn9sxa7o3TQWmDlEIvKJaZ9071Vk/SOIHx1KnWrRdDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ9PQuBs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed5L8oVh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813CF60B7145;
-	Mon, 21 Dec 2026 17:23:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA337606B998;
+	Mon, 21 Dec 2026 17:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ9PQuBs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624111F000D9;
-	Mon, 21 Dec 2026 17:23:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed5L8oVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E281F000DA;
+	Mon, 21 Dec 2026 17:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873785;
-	bh=UTcvV+AtM/9iDlkxPtbaERuH8UXQ+DCCikf/eKMSNEw=;
+	s=k20260515; t=1797873780;
+	bh=TwVWFSyW3Mmo1BayfekEXZSdHp9JGSzZdir0k+nRAkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQ9PQuBsdsuwA7SSsvPQN2MSVJSKW2uU9qfRjAPIULObV7YkE/pLNXXb9GDBkupBd
-	 2YJVK78HocnP8fiPXft3FcnG2J9lF91ZJP6AfBJk5wof0nUJl2pkUvXMOj2TbwEJPE
-	 nnKAFogdsZK1r8xdAWLblHUK7zM381VTd9U5vvdfePV84SFsPTM8D0W3991EeD8hYV
-	 hcqwa5G2eX9V7S72aN2xg1Fu/iyJLQFSblxkJY28Ddl9Ltmn+mF3Z1PHE1nEcVVLp4
-	 GCE+yHQiR0mJscIoedKeIyh4I/sBQ0oRqAfoMm3xGdop+Xf55qeXl7NCMYG5UUvRex
-	 T2sXhsGsD9AMQ==
+	b=Ed5L8oVh89tEUygsTTijRzC3fFKp8SgTN54gmYVUtRHik0xBKcA76ZDxSIseuVt7I
+	 Qbcwya9cx2YHHlvirYwApupyw08O94YAPJ2d54MkR8PahxXGmhVlcY4D6ycIs0waj2
+	 /tc4a+dHxMCW7PYfkOSIIazlewcZ2upbzu5jLjuEDm50W9yKwhnKlo+iL/xvJ9TZXb
+	 Ns6B/IhZi5v6VVCQ1YvQL0f9HMNeKCYUhTOoNLBe2S60jMnrIy3HqncIniysSGX6bc
+	 n8urrLjwnJ4GyIrHekMKWYWfqIkehnoT9awixdxFFlrcDQX+i8whCvUROkKcZgEQ6H
+	 uAW1XWVOlVZcQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shixiong Ou <oushixiong@kylinos.cn>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	frederic@kernel.org,
+	quic_neeraju@quicinc.com,
+	josh@joshtriplett.org,
+	rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/sysfb: Clear entire framebuffer in atomic_disable
-Date: Mon, 21 Dec 2026 11:53:56 -0500
-Message-ID: <20261221171316.1184659-321-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rcu: Don't panic on already-ended RCU CPU stalls
+Date: Mon, 21 Dec 2026 11:53:53 -0500
+Message-ID: <20261221171316.1184659-318-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,417 +68,362 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shixiong Ou <oushixiong@kylinos.cn>
+From: "Paul E. McKenney" <paulmck@kernel.org>
 
-[ Upstream commit bd4f73ca0e1892f8ff37d561a2d04207d3a4a380 ]
+[ Upstream commit e71035eb6e2d8af8bfde78938671695571e6d063 ]
 
-drm_sysfb_plane_helper_atomic_disable() previously used
-plane_state->src_* coordinates to construct the clear rectangle,
-which depends on user-controlled input. Instead, clear the entire
-visible framebuffer region using fb_mode dimensions, and use
-drm_format_info_min_pitch() to compute the safe per-line clear size
-without touching non-visible bytes at the end of each line.
+The current RCU CPU stall-warning code can say "INFO: Stall ended before
+state dump start" but then panic the system anyway.  This commit therefore
+avoids panicking the system if the stall has already ended.
 
-Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Link: https://patch.msgid.link/20260826075613.483617-1-oushixiong1025@163.com
+However, the sched_ext scheduler will still be ejected, as it might have
+been the cause of the almost stall.  This can easily be changed if needed.
+
+Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The disable helper in this 7.3.6 tree still sizes a `memset_io()` from
-the plane's raw source rectangle. That rectangle is not checked when the
-plane is turned off, so a DRM master can drive the clear outside the
-firmware framebuffer. The patch replaces it with the firmware mode size
-and the line stride, and it should be backported here.
+**Backport `e71035eb6e2d` to the checked-out Linux v7.3.6 tree.** Its
+normal RCU stall reporter can determine that the reported grace period
+has ended, print that fact, and still panic the machine. The patch
+rechecks the grace-period sequence before counting the warning toward a
+panic. It applies without adjustment, the patched Tree RCU object
+builds, and all seven isolated checks of the panic decision passed.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/sysfb] [Clear] [entire framebuffer in
-`atomic_disable`, instead of the plane source rectangle].
+- **1.1 Record:** The subsystem is `rcu`. The action is “Don't panic.”
+  The stated intent is to prevent a panic after the reported RCU CPU
+  stall has ended.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Paul E. McKenney
+  <paulmck@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author identifies a specific symptom: the kernel
+  can print `INFO: Stall ended before state dump start` and then panic
+  anyway. He explicitly preserves the opportunity for `sched_ext` to
+  eject a BPF scheduler implicated in the delay. The message gives no
+  affected version, stack trace, or reproduction procedure.
+- **1.4 Record:** This is an explicit correctness fix. The faulty action
+  is the system panic after RCU has already observed recovery.
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Shixiong Ou \<oushixiong@kylinos.cn\> (author)
-- Reviewed-by: Thomas Zimmermann \<tzimmermann@suse.de\> (sysfb
-  maintainer; he also applied the patch)
-- Signed-off-by: Thomas Zimmermann \<tzimmermann@suse.de\> (committer)
-- Link: https://patch.msgid.link/20260826075613.483617-1-
-  oushixiong1025@163.com
+## Phase 2 — Diff analysis
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
-of Fixes/Cc stable is expected for this review and is not a negative
-signal. Sasha Levin's sign-off is pipeline metadata and is ignored.
+- **2.1 Record:** `kernel/rcu/tree_exp.h` changes by +1/−1 and
+  `kernel/rcu/tree_stall.h` by +9/−3. The patch changes one private
+  helper and its three callers, all within Tree RCU.
+- **2.2 Record:** Each changed function has a distinct role:
 
-**Step 1.3:** Record: The helper built the clear rectangle from
-`plane_state->src_*`, which the message calls user-controlled. The
-replacement clears `fb_mode.hdisplay` by `fb_mode.vdisplay` and limits
-each line to `min(drm_format_info_min_pitch(), fb_pitch)` so the write
-stays inside the visible line. No stack trace, reproducer, or version
-range is in the message. The failure mode implied by the message is an
-unbounded clear of the scanout buffer.
+  | Function | Behavior change |
+  |---|---|
+  | `panic_on_rcu_stall()` | After the existing `sched_ext` check,
+  compare the current sequence with the reported sequence when a pointer
+  is supplied. A mismatch logs the recovery and returns before
+  `++cpu_stall` and the panic policy. |
+  | `print_other_cpu_stall()` | Pass the sequence captured at detection
+  and the address of the live normal grace-period sequence. This covers
+  the path that can already print the ended-stall message. |
+  | `print_cpu_stall()` | Pass the same pair for a self-detected normal
+  stall, after diagnostics. |
+  | `synchronize_rcu_expedited_wait()` | Pass `NULL, 0`. The expedited
+  path skips the new comparison and retains its existing panic behavior.
+  |
 
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. The subject is a behavior change of an existing disable path,
-and the body names the bad input.
+- **2.3 Record:** This is a timing-dependent decision based on stale
+  state. The normal grace period can finish between stall detection and
+  the panic decision. The existing diagnostic comparison could recognize
+  completion, but its result did not govern the panic helper. [Local
+  stall reporter](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:685)
+- **2.4 Record:** The guard uses the existing `rcu_seq_current()`
+  accessor, which performs a `READ_ONCE()`. It adds no lock or
+  allocation. An unchanged sequence still reaches the existing threshold
+  and panic checks. One limit remains: a grace period can finish after
+  the final read. [Sequence accessor](/home/sasha/linux-
+  cve/kernel/rcu/rcu.h:145)
 
-## Phase 2: Diff analysis
+## Phase 3 — Git history
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/sysfb/drm_sysfb_modeset.c`, one function,
-`drm_sysfb_plane_helper_atomic_disable()`. The submitted patch is 7
-insertions and 7 deletions. Single-file surgical change.
-`drm_sysfb_plane_helper_get_scanout_buffer()` appears only as unchanged
-context.
+- **3.1 Record:** Blame on the current lines leads through code moves
+  and the later CPU-mask conversion. Following the logic back identifies
+  `088e9d253d3a` as the introduction of the unchecked panic in both
+  normal reporters. Its own source already contains the ended-stall
+  diagnostic before the panic call. Release ancestry places the
+  introduction in **v4.8**, and the introducing commit is an ancestor of
+  this checkout.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  commit above was established from the code history independently.
+- **3.3 Record:** Relevant changes include `dfe564045c65` for the panic
+  threshold, `cb444006a625` for `sched_ext` ejection, and `252891d03dfb`
+  for reporting stalled CPU masks. `255019537cfd` addressed an
+  **expedited diagnostic**. None supplies the missing normal-path panic
+  guard.
+- **3.4 Record:** Paul E. McKenney is a listed RCU maintainer. His path-
+  limited history includes the expedited stall-end diagnostic and RCU
+  stall-testing work. [RCU maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:22933)
+- **3.5 Record:** The sequence accessor, captured sequence, CPU masks,
+  and `sched_ext` hook all exist locally. Both affected files are byte-
+  identical to the candidate’s upstream parent. The fix can be taken on
+  its own.
 
-**Step 2.2:** Before, the function took the new plane state and did:
+## Phase 4 — Mailing-list investigation
 
-```387:402:drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-        drm_rect_init(&dst_clip,
-                      plane_state->src_x >> 16, plane_state->src_y >>
-16,
-                      plane_state->src_w >> 16, plane_state->src_h >>
-16);
+- **4.1 Record:** `b4 dig` could not retrieve the thread from lore. LKML
+  mirrors yielded the September 18 submission, patch 3/9, and the
+  October 7 revision, patch 03/10. Both mailed diffs have the same
+  stable patch ID as the commit. I found no patch-specific objection or
+  requested change in the accessible records. [Original lore message](ht
+  tps://lore.kernel.org/rcu/20260919002900.3134117-3-
+  paulmck@kernel.org/) · [Original submission
+  mirror](https://lists.openwall.net/linux-kernel/2026/09/19/112) ·
+  [Second revision](https://mail-archive.com/linux-
+  kernel%40vger.kernel.org/msg2661965.html)
+- **4.2 Record:** The original headers show the RCU list as the
+  recipient, with LKML, `kernel-team`, Steven Rostedt, and McKenney
+  copied. Rostedt is a listed RCU reviewer. I found no independent
+  review endorsement on this patch. [Submission
+  headers](https://lists.openwall.net/linux-kernel/2026/09/19/112) ·
+  [Reviewer listing](/home/sasha/linux-cve/MAINTAINERS:22941)
+- **4.3 Record:** There is no linked incident report or named reporter.
+  The local RCU documentation independently describes this precise
+  timing window as rare and observed in practice. It establishes that
+  the warning can be stale. The subsequent panic follows from the local
+  code when the policy is enabled. A count of affected users is
+  unavailable. [RCU stall documentation](/home/sasha/linux-
+  cve/Documentation/RCU/stallwarn.rst:291)
+- **4.4 Record:** The series groups miscellaneous RCU updates. The
+  neighboring changes cover a lazy-shrinker underflow and extra task-
+  dump information. The candidate applies and compiles independently of
+  them. [Series cover letter](https://www.mail-archive.com/linux-
+  kernel%40vger.kernel.org/msg2661970.html)
+- **4.5 Record:** Stable-list mirror searches for the subject phrase and
+  new diagnostic each returned zero matches. I found no stable-specific
+  nomination or objection. Direct lore access failed, so the archive
+  search is incomplete.
 
-        lines = drm_rect_height(&dst_clip);
-        linepixels = drm_rect_width(&dst_clip);
-        // ...
-        dst_vmap += drm_fb_clip_offset(dst_pitch, dst_format,
-&dst_clip);
-        for (i = 0; i < lines; ++i) {
-                memset_io(dst_vmap, 0, linepixels * dst_format->cpp[0]);
-                dst_vmap += dst_pitch;
-        }
-```
+## Phase 5 — Code semantics and reachability
 
-`src_*` are `uint32_t` 16.16 values (`include/drm/drm_plane.h`). After
-`>> 16` they still reach 65535. That becomes the origin, the line count,
-and the per-line byte count (`width * cpp[0]`), then
-`drm_fb_clip_offset()` adds `y * pitch + x * cpp` to the mapped base.
+- **5.1 Record:** The four modified functions are the panic helper, the
+  self- and other-CPU normal stall reporters, and the expedited wait
+  function listed in Phase 2.
+- **5.2 Record:** `check_cpu_stall()` calls both normal reporters with
+  its validated snapshot `gs2`. Both run with local interrupts disabled.
+  The expedited wait is called by `rcu_exp_wait_wake()`. These three
+  paths account for every call to the private panic helper. [Normal
+  dispatch](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:829) ·
+  [Expedited caller](/home/sasha/linux-cve/kernel/rcu/tree_exp.h:691)
+- **5.3 Record:** The normal reporters perform diagnostics before
+  invoking the helper. Separately, the grace-period kthread runs
+  `rcu_gp_cleanup()`, which advances `rcu_state.gp_seq` at completion.
+  The `sched_ext` hook can queue scheduler disablement and return true,
+  which bypasses the remaining panic decision. [Grace-period
+  completion](/home/sasha/linux-cve/kernel/rcu/tree.c:2253) · [Scheduler
+  hook](/home/sasha/linux-cve/kernel/sched/ext/ext.c:5898)
+- **5.4 Record:** The normal call chain is scheduler tick →
+  `update_process_times()` → `rcu_sched_clock_irq()` → `rcu_pending()` →
+  `check_cpu_stall()` → normal reporter → panic helper. This is an
+  operational kernel path. I found no evidence that an unprivileged user
+  can deliberately produce the timing. [Timer entry](/home/sasha/linux-
+  cve/kernel/time/timer.c:2469) · [RCU tick handler](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:2729) · [Stall check](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:3744)
+- **5.5 Record:** `rcu_dump_cpu_stacks()` already stops backtracing when
+  the sequence changes. The other-CPU reporter uses the same evidence to
+  identify an ended stall. The candidate extends that established
+  decision to the panic boundary. [Existing backtrace
+  check](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:405)
 
-After the change, the rectangle is `(0, 0, fb_mode.hdisplay,
-fb_mode.vdisplay)`, the per-line length is `min(min_pitch, fb_pitch)`,
-and the offset add is removed. The loop still steps by `fb_pitch` for
-`vdisplay` lines. This is the plane-disable commit path, not probe and
-not the update path.
+## Phase 6 — Applicability to this checkout
 
-**Step 2.3:** Record: Memory-safety / bounds bug. On disable, the core
-does not validate source coordinates (Phase 5). The old clear can start
-past the mapped framebuffer and can write a per-line length larger than
-the stride, for far more lines than the mode has. The fix clears only
-the firmware-described visible region and never more than one stride per
-line. It is not a lock, refcount, leak, or quirk change.
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged **v7.3.6**. The local
+  other-CPU reporter prints the recovery diagnostic at line 686 and
+  reaches the unchecked helper at line 706.
+  [Diagnostic](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:686) ·
+  [Panic call](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:706)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to temporary copies produced both upstream postimage blob IDs exactly.
+  The patched `kernel/rcu/tree.o` built with x86-64 SMP and
+  `CONFIG_TREE_RCU=y`.
+- **6.3 Record:** Inspection of all helper calls, the helper body, and
+  path-limited history found no equivalent local fix. The existing
+  expedited diagnostic and stack-dump check do not prevent this normal-
+  path panic.
 
-**Step 2.4:** Record: The fix matches the pre-merge simpledrm behavior,
-which cleared `fb_pitch * vdisplay` from the start of the buffer (commit
-`177dfbdb7e67d`'s parent). Probe already rejects a visible size larger
-than the mapped resource (`height * stride` versus `resource_size()` in
-simpledrm, and the same pattern in efidrm/vesadrm/ofdrm), so the new
-loop stays inside that mapping. `drm_format_info_min_pitch()` is already
-used by these drivers. The callback signature is unchanged. Regression
-risk is low: disable still paints black, but only inside the visible
-mode.
+## Phase 7 — Subsystem context
 
-## Phase 3: Git history
+- **7.1 Record:** **CORE** — Tree RCU. The changed decision runs during
+  stall reporting on kernels built with `CONFIG_TREE_RCU`. [RCU build
+  rule](/home/sasha/linux-cve/kernel/rcu/Makefile:16)
+- **7.2 Record:** The last 20 local `kernel/rcu/` commits show active
+  maintenance, including grace-period, SRCU, and torture-test changes.
+  The history in Phase 3 establishes that this particular defect is
+  longstanding.
 
-**Step 3.1:** Record: `git blame -L 373,406` attributes the rectangle
-and the `memset_io` loop to `177dfbdb7e67db` ("drm/sysfb: Merge primary-
-plane functions", Thomas Zimmermann, 2025-04-01). That commit copied
-ofdrm's per-line clear and dropped simpledrm's full-buffer clear. The
-format pointer in this function was later switched to `sysfb->fb_format`
-by `27a7e8b6c5814`; the source-rectangle logic was left as introduced.
-The bug has been in-tree since that merge, which is contained in this
-checkout.
+## Phase 8 — Impact and risk
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-commit is `177dfbdb7e67db`, and it is an ancestor of HEAD (blame and
-`git log -- drivers/gpu/drm/sysfb/drm_sysfb_modeset.c` both show it).
+- **8.1 Record:** The false panic affects Tree RCU systems with
+  `kernel.panic_on_rcu_stall` enabled. The local default is off. With
+  the policy off, the patch can still log a stale warning and avoid
+  adding it to the helper’s panic counter. [Local
+  sysctls](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:19) · [Sysctl
+  documentation](/home/sasha/linux-cve/Documentation/admin-
+  guide/sysctl/kernel.rst:945)
+- **8.2 Record:** A normal grace period crosses the warning deadline and
+  ends before the final check. For the old code to panic, the scheduler
+  hook must return false, the configured stall threshold must be
+  reached, and panic-on-stall must be enabled. RCU documents this
+  completion timing as rare.
+- **8.3 Record:** **CRITICAL when triggered** — the kernel explicitly
+  calls `panic("RCU Stall\n")` after the reported grace period has
+  recovered. The verified impact is loss of availability. [Local panic
+  decision](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:162)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch prevents a machine-wide failure with one sequence
+  read on the normal warning path. A persistent stall still counts
+  toward panic, scheduler ejection retains priority, and expedited
+  callers retain their prior behavior.
 
-**Step 3.3:** Record: Recent history of this file is the sysfb
-extraction and later fixes (`27a7e8b6c5814` NULL-deref of CRTC state in
-this same function, blit-function lookup, atomic-state rename). None of
-them replace the source-rectangle clear. The lore thread is a single
-patch, not "patch X/Y". Standalone.
+## Phase 9 — Synthesis
 
-**Step 3.4:** Record: Shixiong Ou already has sysfb fixes in this tree:
-`c6f48e59ece01` (ofdrm fb_size overflow) and `958f35cbb8955` (ofdrm
-`is_avivo()` comparison). Thomas Zimmermann, maintainer and author of
-the buggy helper, reviewed and committed this change.
+- **9.1 Record:** Evidence for backporting comprises the documented
+  timing window, the local fall-through to `panic()`, a clean
+  application, a successful object build, and passing branch tests. The
+  limits are the rare timing, the opt-in panic policy, the residual
+  interval after the final read, and the expedited path being outside
+  the fix. An end-to-end runtime observation of this panic and
+  independent patch-specific testing remain unverified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**Step 3.5:** Record: No prerequisite commit.
-`drm_format_info_min_pitch()`, `sysfb->fb_mode`, `fb_pitch`, and
-`fb_format` are all present. The patch does not depend on another change
-in the series.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Sequence semantics verified,
+  patched object compiled, seven isolated helper decisions passed. |
+  | Fixes a real user-affecting bug | PASS | RCU documents the timing,
+  and the local code can panic after detecting recovery. |
+  | Important issue | PASS | Avoids an unnecessary system panic. |
+  | Small and contained | PASS | +10/−4 across two Tree RCU headers. |
+  | No new feature or API | PASS | Changes a private helper and its
+  callers. |
+  | Applies to the local tree | PASS | Clean index check, exact
+  postimages, successful build. |
 
-## Phase 4: Mailing list
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  runtime correctness fix.
+- **9.4 Record:** The technical evidence supports taking the upstream
+  commit as written for v7.3.6.
 
-**Step 4.1:** Record: The commit is not in HEAD, so `b4 dig -c <sha>`
-cannot be used. The Link message-id was fetched directly. Thread:
-https://lore.kernel.org/dri-
-devel/20260826075613.483617-1-oushixiong1025@163.com/ (posted
-2026-08-26, one revision). Thomas Zimmermann replied the same day:
-"Thank you for implementing the idea. This looks good AFAICT" and gave
-Reviewed-by. No NAK, no requested rewrite, no Cc: stable suggestion in
-the thread.
+## Verification
 
-**Step 4.2:** Record: Original recipients were Thomas Zimmermann, Javier
-Martinez Canillas, Maarten Lankhorst, Maxime Ripard, David Airlie,
-Simona Vetter, dri-devel, and linux-kernel. The sysfb maintainer
-reviewed it.
-
-**Step 4.3:** Record: No Reported-by and no bugzilla/syzbot link. The
-trigger is visible from the code: `drm_atomic_plane_check()` returns
-success as soon as the plane has no CRTC, before the source-coordinate
-checks.
-
-**Step 4.4:** Record: Single patch. The maintained version matches the
-posted diff.
-
-**Step 4.5:** Record: No stable-list discussion showed up on this
-message-id. A keyword search of the dri-devel archive did not return a
-parseable earlier thread; Zimmermann's "implementing the idea" refers to
-some prior discussion that was not retrieved. That missing mail is not
-needed for the verdict.
-
-## Phase 5: Call chain
-
-**Step 5.1:** Record: Only `drm_sysfb_plane_helper_atomic_disable()` is
-modified.
-
-**Step 5.2:** Record: It is the `.atomic_disable` hook in
-`DRM_SYSFB_PLANE_HELPER_FUNCS` (`drm_sysfb_helper.h`), used by
-simpledrm, ofdrm, efidrm, and corebootdrm. vesadrm assigns the same
-function directly. The atomic helper calls it from
-`drm_atomic_helper_commit_planes()` when `drm_atomic_plane_disabling()`
-is true (`drivers/gpu/drm/drm_atomic_helper.c` around line 3042).
-
-**Step 5.3:** Record: Callees that matter are `drm_rect_init`,
-`drm_fb_clip_offset`, `memset_io`, and `drm_dev_enter`/`drm_dev_exit`.
-The patch adds `drm_format_info_min_pitch()` and drops the plane-state
-lookup and the clip offset.
-
-**Step 5.4:** Record: Reachable from `DRM_IOCTL_MODE_ATOMIC`, which is
-`DRM_MASTER` (`drivers/gpu/drm/drm_ioctl.c`). In
-`drm_atomic_plane_check()`:
-
-```805:807:drivers/gpu/drm/drm_atomic.c
-        /* if disabled, we don't care about the rest of the state: */
-        if (!crtc)
-                return 0;
-```
-
-The source-in-framebuffer checks at lines 843-861 run only when a CRTC
-and framebuffer are both set. `drm_sysfb_plane_helper_atomic_check()`
-also returns immediately when the plane is not visible, after
-`drm_atomic_helper_check_plane_state()` has already returned on `!fb`. A
-master can therefore commit `CRTC_ID=0`, `FB_ID=0`, and arbitrary
-`SRC_*` in one atomic request, and this helper `memset_io()`s that
-rectangle into the firmware scanout mapping.
-
-Legacy `SETPLANE` with a NULL framebuffer does not pass `SRC_*` through;
-it calls `drm_atomic_helper_disable_plane()`, which zeros `src_*`. That
-path writes zero lines today, so the screen is left unchanged. The out-
-of-bounds path is the atomic ioctl.
-
-**Step 5.5:** Record: The same pattern is not copied in the other sysfb
-files. The update path uses the plane destination clip intersected with
-damage, and it runs only while the plane is visible, after the scaling
-and coverage checks. The unchecked rectangle is specific to disable.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`.
-`drm_sysfb_plane_helper_atomic_disable()` in this checkout is the pre-
-patch code, byte for byte, at lines 373-406. The bug is present. It
-dates from `177dfbdb7e67db` (April 2025), which is in this history.
-
-**Step 6.2:** Record: Clean apply. The local function matches the
-patch's removed lines, including the `sysfb->fb_format` assignment from
-`27a7e8b6c5814`. No rebase needed.
-
-**Step 6.3:** Record: `27a7e8b6c5814` fixed a NULL CRTC-state
-dereference in this function and deliberately kept clearing via the
-source rectangle. No later commit in this file replaces that clear. `git
-log --grep` on the sysfb directory shows no other "clear entire
-framebuffer" change.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: DRM firmware-framebuffer drivers
-(`drivers/gpu/drm/sysfb/`). Criticality: IMPORTANT. simpledrm and efidrm
-are the usual firmware scanout drivers on current EFI and simple-
-framebuffer systems; vesadrm covers x86 VESA; ofdrm and corebootdrm
-cover Open Firmware and coreboot. Not core mm/vfs, and not a staging
-driver.
-
-**Step 7.2:** Record: The directory is active (helper split, format
-blit, and the earlier disable oops fix all landed in this history). The
-buggy clear itself has been stable since the helper merge.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific, but the drivers are standard
-firmware display drivers, selected by `CONFIG_DRM_SIMPLEDRM`,
-`CONFIG_DRM_EFIDRM`, `CONFIG_DRM_VESADRM`, `CONFIG_DRM_OFDRM`, and
-`CONFIG_DRM_COREBOOTDRM`.
-
-**Step 8.2:** Record: Trigger is a DRM-master atomic disable with
-crafted `SRC_*`. Master is the local modeset client, not an unprivileged
-remote user. One concrete case is `SRC_W = 65535 << 16`, `SRC_H = 1 <<
-16`, origin 0: the first `memset_io` is `65535 * cpp` bytes, which is
-larger than a typical firmware framebuffer. `src_y` nonzero moves the
-start by `y * pitch` before that write. Timing is not involved.
-
-**Step 8.3:** Record: Out-of-bounds `memset_io` on the firmware mapping
-(`ioremap_wc` / `memremap` of `resource_size()`, which probe checks only
-against `height * stride`). Past that mapping this is a kernel oops.
-Inside a larger reservation it corrupts non-visible framebuffer memory.
-Severity: HIGH. The zero-source legacy disable is a separate, milder
-bug: the scanout is not cleared at all. The patch fixes both.
-
-**Step 8.4:** Record: Benefit is high (stops a master-triggered overflow
-in a common display driver). Risk is low (one function, same callback,
-clear length bounded by values probe already compares to the mapping).
-The maintainer of the original code reviewed it.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: user-controlled `src_*` are documented as raw
-userspace values and are explicitly not checked on disable; the
-resulting `memset_io` is not bounded by the mapped framebuffer; the
-replacement uses the mode and the stride; the change is tiny; it
-restores the older simpledrm full-buffer clear; the maintainer reviewed
-it; the code and the helper it calls exist in this tree and the patch
-matches the local function.
-
-Against: no syzbot report, no Tested-by, no Cc: stable, and the ioctl
-requires DRM master. None of those outweigh a bounds error on a modeset
-path.
-
-Unresolved: the earlier mail Zimmermann called "the idea" was not
-retrieved. It does not change the code-level result.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. The new bounds are the mode and
-   the pitch the drivers already program; maintainer review is the
-   testing evidence on record.
-2. Fixes a real bug that affects users? PASS. Atomic disable feeds
-   unchecked `src_*` into `memset_io` of the scanout mapping.
-3. Important? PASS. Out-of-bounds write / oops, severity HIGH. Local DRM
-   master, not an unprivileged remote trigger.
-4. Small and contained? PASS. One function, +7/-7.
-5. No new features or APIs? PASS. Same callback, no new uAPI.
-6. Applies to this tree? PASS. v7.3.6 still has the exact pre-patch
-   function.
-
-**Step 9.3:** Record: Not a device-id, quirk, DT, build, or
-documentation exception. It qualifies as a normal memory-safety fix.
-
-**Step 9.4:** Backport it to this tree. The overflow is real, the fix is
-the bounded clear these drivers already assumed at probe, and it drops
-in without dependencies.
-
-Verification:
-- [Phase 1] Parsed the supplied message: author SOB, Reviewed-by and
-  committer SOB from Thomas Zimmermann, Link message-id
-  `20260826075613.483617-1-oushixiong1025@163.com`. No Fixes, Reported-
-  by, Tested-by, or Cc: stable.
-- [Phase 2] Read `drm_sysfb_plane_helper_atomic_disable()` at lines
-  373-406. It builds `dst_clip` from `src_* >> 16`, offsets with
-  `drm_fb_clip_offset()`, and `memset_io()`s `linepixels * cpp[0]` for
-  `lines` rows.
-- [Phase 2] `include/drm/drm_plane.h`: `src_x`, `src_y`, `src_w`,
-  `src_h` are `uint32_t` 16.16 raw userspace coordinates.
-  `drm_rect_init()` takes `int`; `>> 16` max is 65535, so the rectangle
-  math itself does not wrap. The overflow is relative to the
-  framebuffer, not a signed wrap.
-- [Phase 3] `git blame -L 373,406`: rectangle and loop from
-  `177dfbdb7e67db`. Format line from `27a7e8b6c5814`.
-- [Phase 3] `git show 177dfbdb7e67db^:drivers/gpu/drm/sysfb/ofdrm.c`:
-  ofdrm used the same `src_*` clear. simpledrm cleared `fb_pitch *
-  vdisplay` from offset 0.
-- [Phase 3] `git log -1 --format=%B 27a7e8b6c5814`: prior fix stopped a
-  CRTC-state NULL deref in this function and left the `src_*` clear in
-  place. KASAN trace was from `atomic_remove_fb`, not from this bounds
-  bug.
-- [Phase 3] Author commits in-tree: `c6f48e59ece01`, `958f35cbb8955`.
-- [Phase 4] `b4 dig` not run: the commit object is not in this checkout.
-  Fetched the lore thread by message-id instead. Zimmermann Reviewed-by
-  on 2026-08-26, no NAK, single revision. Stable-list search not found
-  for this message-id.
-- [Phase 5] `DRM_IOCTL_MODE_ATOMIC` is `DRM_MASTER` in `drm_ioctl.c`.
-  `drm_atomic_plane_check()` returns 0 when `!crtc` before the `src_*`
-  range check. Helper `atomic_check` returns 0 when `!visible`.
-- [Phase 5] Callers: `DRM_SYSFB_PLANE_HELPER_FUNCS` and vesadrm's
-  `.atomic_disable`. Invoked from `drm_atomic_helper_commit_planes()` on
-  `drm_atomic_plane_disabling()`.
-- [Phase 5] Legacy `SETPLANE` with NULL fb calls `disable_plane()`,
-  which zeros `src_*` via `__drm_atomic_helper_disable_plane()`. That
-  path does not carry the ioctl's `SRC_*` into the helper.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. Local
-  function matches the patch's deleted lines.
-  `drm_format_info_min_pitch()` is defined in
-  `drivers/gpu/drm/drm_fourcc.c` and already called from simpledrm/ofdrm
-  probe.
-- [Phase 6] simpledrm probe computes `size = height * stride` and
-  rejects `size > resource_size(mem)` before `ioremap_wc`/`memremap`.
-  The new loop writes at most `fb_pitch * vdisplay` bytes from the base
-  of that mapping.
-- [Phase 8] Failure mode verified from the clear loop plus the skipped
-  atomic check: OOB `memset_io` on the firmware mapping, severity HIGH,
-  DRM-master trigger. No separate crash report was found.
-- UNVERIFIED: The prior discussion Zimmermann called "the idea" was not
-  retrieved. No claim in the verdict depends on it.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream commit by subject in path-limited history.
+Read `git show --format=fuller` and verified the body, author, and sole
+trailer. |
+| 2 | Inspected the complete diff, `--numstat`, raw blob IDs, and `git
+diff --check`. Confirmed all four function changes and the +10/−4 scope.
+|
+| 3 | Ran line-limited `git blame`, path-limited message and pickaxe
+searches, and `git show` on the introducing and related changes. `git
+merge-base --is-ancestor` placed `088e9d253d3a` outside v4.7, inside
+v4.8-rc1 and v4.8, and in local `HEAD`. Checked the author’s RCU history
+and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Lore returned server errors,
+including HTTP 503 on retry and HTTP 403 for direct message and mbox
+requests. Two alternate lore hosts timed out. Retrieved the LKML mirror
+messages, inspected recipients, thread navigation and cover letters, and
+independently computed the same patch ID `d6578b1f796d` for both
+postings and the commit. Searched the stable-list mirror by subject and
+diagnostic. |
+| 5 | Used source search and function-body inspection for all callers,
+the timer path, grace-period sequence writers, the `READ_ONCE()`
+accessor, scheduler ejection, and the existing diagnostic guards. |
+| 6 | Verified `git describe HEAD`, Makefile version fields, file
+history, matching preimages, clean index application, and exact
+postimages. Built the isolated patched object and confirmed that it
+contains the new diagnostic. The temporary source copy produced a Git
+attributes warning during application. Both resulting blob hashes
+matched upstream. The tracked checkout remained clean. |
+| 7 | Checked the RCU Kbuild rule, maintainer entry, and last 20 path-
+limited subsystem commits. |
+| 8 | Read the local sysctl and stall-warning documentation. Ran the
+actual patched helper in an isolated harness with scheduler, logging,
+and panic effects stubbed. Seven calls verified scheduler deferral,
+stale-warning exclusion from the threshold, live-stall counting and
+panic, disabled panic policy, and the expedited `NULL` argument. |
+| 9 | Checked the six criteria against the local stable rules and the
+results above. Full-kernel runtime behavior under this timing, an
+incident count, an unprivileged trigger, and exhaustive lore review
+history remain unverified. |
 
 **YES**
 
- drivers/gpu/drm/sysfb/drm_sysfb_modeset.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ kernel/rcu/tree_exp.h   |  2 +-
+ kernel/rcu/tree_stall.h | 12 +++++++++---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c b/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-index d2de29caf89eb..5f47e37d27e43 100644
---- a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-+++ b/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c
-@@ -376,28 +376,28 @@ void drm_sysfb_plane_helper_atomic_disable(struct drm_plane *plane,
- 	struct drm_device *dev = plane->dev;
- 	struct drm_sysfb_device *sysfb = to_drm_sysfb_device(dev);
- 	struct iosys_map dst = sysfb->fb_addr;
--	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
- 	void __iomem *dst_vmap = dst.vaddr_iomem; /* TODO: Use mapping abstraction */
- 	unsigned int dst_pitch = sysfb->fb_pitch;
- 	const struct drm_format_info *dst_format = sysfb->fb_format;
- 	struct drm_rect dst_clip;
--	unsigned long lines, linepixels, i;
-+	unsigned long lines, linepixels, dst_size, i;
- 	int idx;
+diff --git a/kernel/rcu/tree_exp.h b/kernel/rcu/tree_exp.h
+index 81d42b6e2e312..01bdbd7e28cca 100644
+--- a/kernel/rcu/tree_exp.h
++++ b/kernel/rcu/tree_exp.h
+@@ -678,7 +678,7 @@ static void synchronize_rcu_expedited_wait(void)
  
--	drm_rect_init(&dst_clip,
--		      plane_state->src_x >> 16, plane_state->src_y >> 16,
--		      plane_state->src_w >> 16, plane_state->src_h >> 16);
-+	drm_rect_init(&dst_clip, 0, 0,
-+		      sysfb->fb_mode.hdisplay, sysfb->fb_mode.vdisplay);
+ 		nbcon_cpu_emergency_exit();
  
- 	lines = drm_rect_height(&dst_clip);
- 	linepixels = drm_rect_width(&dst_clip);
-+	dst_size = min_t(unsigned long,
-+			 drm_format_info_min_pitch(dst_format, 0, linepixels),
-+			 dst_pitch);
+-		panic_on_rcu_stall(&rcu_exp_stall_cpumask);
++		panic_on_rcu_stall(&rcu_exp_stall_cpumask, NULL, 0);
+ 	}
+ }
  
- 	if (!drm_dev_enter(dev, &idx))
+diff --git a/kernel/rcu/tree_stall.h b/kernel/rcu/tree_stall.h
+index 091e7850ab6ec..93ba31a619b67 100644
+--- a/kernel/rcu/tree_stall.h
++++ b/kernel/rcu/tree_stall.h
+@@ -159,7 +159,8 @@ static int __init check_cpu_stall_init(void)
+ early_initcall(check_cpu_stall_init);
+ 
+ /* If so specified via sysctl, panic, yielding cleaner stall-warning output. */
+-static void panic_on_rcu_stall(const struct cpumask *stalled_mask)
++static void panic_on_rcu_stall(const struct cpumask *stalled_mask,
++			       unsigned long *gsp, unsigned long gp_seq)
+ {
+ 	static int cpu_stall;
+ 
+@@ -170,6 +171,11 @@ static void panic_on_rcu_stall(const struct cpumask *stalled_mask)
+ 	if (scx_rcu_cpu_stall(stalled_mask))
  		return;
  
- 	/* Clear buffer to black if disabled */
--	dst_vmap += drm_fb_clip_offset(dst_pitch, dst_format, &dst_clip);
- 	for (i = 0; i < lines; ++i) {
--		memset_io(dst_vmap, 0, linepixels * dst_format->cpp[0]);
-+		memset_io(dst_vmap, 0, dst_size);
- 		dst_vmap += dst_pitch;
- 	}
++	if (gsp && rcu_seq_current(gsp) != gp_seq) {
++		pr_err("INFO: Stall ended before panic check.\n");
++		return;
++	}
++
+ 	if (++cpu_stall < sysctl_max_rcu_stall_to_panic)
+ 		return;
  
+@@ -703,7 +709,7 @@ static void print_other_cpu_stall(unsigned long gp_seq, unsigned long gps)
+ 
+ 	nbcon_cpu_emergency_exit();
+ 
+-	panic_on_rcu_stall(&rcu_stall_cpumask);
++	panic_on_rcu_stall(&rcu_stall_cpumask, &rcu_state.gp_seq, gp_seq);
+ 
+ 	rcu_force_quiescent_state();  /* Kick them all. */
+ }
+@@ -758,7 +764,7 @@ static void print_cpu_stall(unsigned long gp_seq, unsigned long gps)
+ 
+ 	cpumask_clear(&rcu_stall_cpumask);
+ 	cpumask_set_cpu(smp_processor_id(), &rcu_stall_cpumask);
+-	panic_on_rcu_stall(&rcu_stall_cpumask);
++	panic_on_rcu_stall(&rcu_stall_cpumask, &rcu_state.gp_seq, gp_seq);
+ 
+ 	/*
+ 	 * Attempt to revive the RCU machinery by forcing a context switch.
 -- 
 2.53.0
 
