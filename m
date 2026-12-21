@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835367;
-	b=qTcan4/Ix/tkVEmJ7lDVdB7rb0VWTuveruNsXcnNXdGpg7imzRWhaNTycTz2JvAeZOmj
-	 4DpB/c4LUf/vMWcPdbhnlwG3qT0yfJACaFCly1owOroYKUSdgNz4NxFiQRdO1rQR1opkZ
-	 uzqBEEiCtpEOeRJ+Q4KWSOT8MC/cxxqIQDDcvDjSo1vTEViGv9EoC/Rb7xCF3VPa5RbY1
-	 b9QQcyAJ24C5PK7lzJvk9IwDtuqUfhwceb/DTThTEJUosI4QlY549biZpoA6mDBVUmHH7
-	 EL9IoK4d61u5jBiYERDOssXUEz9SNNNRT8vjSd0S76LpDcW/cV8HUUHvge0LAEKqjmg==
+	t=1797835369;
+	b=aL09ZBUz8STVbX+VyVH8g0t6jdB+mIIK1iAsDMRRpcrfR2jy3qxmN7GgeZJxkRZJ+9Vd
+	 1C8D4s5HNRYun/HK9kMMnJPbhFDToDL5FoY+NTpHbtWjg0tfQeoYiJwF7xu/AjBNpI8QE
+	 4ZjkMZI8PDVs2yjk32EEVo2V6yt0BHjAKI3bxNxj8NSU5oMc1CBkO6jjLaJAJiXKLfSU1
+	 ZuW4B7XEAFXjmD2RtjiAMP5kv9yf49sGxGVmTpaXdITHWcGOxd1jIk9sSoG8+rzU0Sryv
+	 kpALNM7cipUoJXsefThr3318Ci0b2AbE0ETCv53V5DOj3CTwUfYkfC8AiYNNd2z4rAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835369;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IPMikSrO54mUqEseiMEyJvr30hgvz/VSdxGii7hP2Eg=;
-	b=5l3ajywvWhqcf1uvdgjnNCLLuKK+NEBr3CBPMK8EW11QVd6wOkvwtvQhjj3w5mvPLSE1
-	 b0u9FW4l6+NYM8/xzW74+jBMJhOoLzWb/4nMrAywbE7C75AyGSSBmHkicG/jXMmb0f0fG
-	 LcIicnwTMmafCQAHS1iBMotwQQ73BClparareVx3Wul90mYr6ooeftV6cIXdOySy7vtxm
-	 GJ/Oqe8lwLryRqUKKDXaIIiF8MO1qvLKvEycKI31HSjUBUjVbhldroWBcFTVw71Euxx3M
-	 SBrTMz+GpMLRrCCK4yafOUENQ6723kpG3+PCV3buSzhOmFqd+TtYFm9hnkOVv/9k7fw==
+	bh=MptsbFif4hfcOcSmlsX9YgCSNkVQEoJcPyvegxA/UZ4=;
+	b=JBnnLvIq2rIs939fUB4V6VRz7tHsWs0+NBHVKSUI+qdnA0Lzi3dmNX64aFvcJLcaKEXR
+	 t8gXx9GzMRsIcmW9g8EwM7CcGkboIYy5H23//ps/BdySQrFJJznGq+yP76awZ3wr2gb4M
+	 KtZCH9IuMWuwtM1hUj1DVPClH/lHKQJ5/3VJbR3grJEfG1IhdB8p10lqRVyi7B13WvOiz
+	 cU0jYzfkpmJ0UmHjirJrDcKVnCe/9W0F8caKpXTYaKTmKWhhqVP9qIKsinI0VDp3hfnK8
+	 PRywOUd5s8pmTO38lABdK+WsVRbgPfP60EzNCKHIae7wQLnRZezyyZadWib/wBDd5nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UUpk41gE;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRyn8sMS;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53091606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:42:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53091606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF28F606A686
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:42:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF28F606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UUpk41gE
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab58f2d41so1988776eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:42:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRyn8sMS
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso9633952eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:42:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797835366; x=1798440166; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797835368; x=1798440168; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IPMikSrO54mUqEseiMEyJvr30hgvz/VSdxGii7hP2Eg=;
-        b=UUpk41gE3aBD7IwUIU6ocs0urhL0FKcURGHOva4Pz+DqJD9ffyHylyJ8mtFGxjt6ga
-         eDHGyJUrrn0w/66+j83Qw2jsYqPBjveI3Z+Pi7NSKO7i/n+Bfzkp0oJQDzjdgXXglXGv
-         hSUJ/b+wEnUJoCvzkHN2VqLUBn0mEq6sHgNGyjGNJOltSVPHC5aI+z//gdCDGrB40uDF
-         m6WQQcLDELJjsQWBdgBLW/Ff42QKokSbBv++58qV9kEhxxqwOT/L0OPk+ZlqrfCQfiGD
-         CgXB4I40F1YoZ9lZyaxbre4pTCdaQzudrRNCxQ5pG60h5FDdSlnd2A5ePm+sRCnjT0tb
-         mA6g==
+        bh=MptsbFif4hfcOcSmlsX9YgCSNkVQEoJcPyvegxA/UZ4=;
+        b=uRyn8sMStWcZTheecwf6RZj2qkJXcRJ1ynG/labgMY9FQ4019Ab6G8KnfFgGTVR+Rw
+         BZHtCFRrbtaa7BLoqi9uhyPfzzDaMj/35oC0hQbwkLWctZTRqKZDvYYFs8JjZFtviJgP
+         z9pVxzCMfa7cuCw4NY2mcXxIcAFaqgSS8C0J+u0tB8j+C4PZuy4G0O1Tje4TeK5CUezf
+         YvY1nAp0osvofipzXLOOTWWxvk+qlremg/bIQgWUUCFlJ3xoNxzcCkBmeQOnOE5SuTZu
+         rNAP9/0qGrdVfzTXCUhgSgc7RdUtJsCViaXbXGA5VzHnHYagxr9FyeHjljBPkq4+1xro
+         NO3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797835366; x=1798440166;
+        d=1e100.net; s=20260707; t=1797835368; x=1798440168;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IPMikSrO54mUqEseiMEyJvr30hgvz/VSdxGii7hP2Eg=;
-        b=1JWFpDHMZqVvdOM5ot8G03agXidrSDitjz4xTnfDcQUycCqSKtzMDXIci49CnYH6QR
-         l6kCxZd7+f0mRETx9G+OOuvzrgLDApLfjB3rsTiGZC2f41uLXnSWfAcNhgnU0i6vPDRZ
-         pisFW+K9HTFEqRyKx4AVYQECLAegfzQBaQD6/KwCwp+MNQlo9W0Iqy87fgG5JOuokjKC
-         FvZ32KfD+84RYwqmdxw4p2n8cv03TDp+1zCH+kFWhfbmabz28YcDkt/MTfkeviyAdk2q
-         5yiiOx8T0sUL5ueVSlDM0wsG72L6Vu6mCGwhUoxZhSYenCigkThtFkeXS5q4vw2yV6GF
-         a3mA==
-X-Forwarded-Encrypted: i=1; AL+hErFO6+CzlWWRnCb6N7/Ev4ALOYPA6VYT+QkUYoU8J4TfzCJwizPRq1sPZ+NqvPWQnlinlJhK8btJ8Q+VzEE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUxtCOna7ujGEjmYAwzIiSPmF4eaOvx0/16yibRd0p4uIcPtVY
-	gk90t4zEPZdDPrh4fYQAnVoYf2jO1rHj0KW6El3WPyXNk3/XnmkW52c+
-X-Gm-Gg: AZFdTZftp4DKjsP5a5jWL2BFs202jraY/PaPihW4DJad5567dPEf8xEvhr0Vus3/ZRN
-	3xkYZK6OwT+jbc0e8MR7/OrBpqS4IwKC0Fqm2r8MuQ6xFyI9wvBojfsVdoXpeUMuC9hp9c6wLEP
-	yJ6sPJPJc9YJFymhDP/9rh1N+bAi4AZyKsdqiZEMjm8VYSr2TUIo2HvH6jfqIxCsFMb2PiQshfX
-	msiSD5d0wKMdSN7FYS6EHFhpU/clS4Vz3+Z9wcR/UM/eRQcs4zOMOIbaRslguQQZO25uisMMQd6
-	xfR4L/W9K/DjaGTix8HC9Z0vbVTw0x5bQmrauXax6JfLUMwOWEgNzPXkZRLfpkSg4IIXI34Q8we
-	oKax7VlqpG2nTgB0Y8eeFKxIh9WO7RM2Yud4fQ0N0zNNOinY3HznJUjfTfKu4MbSVncCO9Fvfvj
-	p6OimXZjf2OqZBxrusg4cMtx4ibEwDMwM5xPhNqnqTh2PgQ+lX3Duz+e9+w6O1LXXsuMJKdgetb
-	cEANWUHS/qXGv+gv285GOQf2VkuLdoHPkWmd2ydMrlzFRWGoy2+/c4KldSBvTjCvg0dFL7LdlIf
-	Ic1v8YCwPgwDUZ1vSEhZ+qz3wPldkqyAdBlKdMmZ2IUtWQENG0YEPA06tAt1xF0=
-X-Received: by 2002:a05:7301:19ad:b0:386:636f:c25e with SMTP id 5a478bee46e88-38a9a384bd8mr8584071eec.12.1797835366391;
-        Sun, 20 Dec 2026 22:42:46 -0800 (PST)
+        bh=MptsbFif4hfcOcSmlsX9YgCSNkVQEoJcPyvegxA/UZ4=;
+        b=J3FDlf7CehrsbAAGaVmq8oifafg3Zk0/r9ul65QzMTqVWTYpXt03ymZzydtLVOmn3D
+         uxqlUccCqxbOGlQ5d290o89Bq7bhnILcwxnJ+T/MtyoxRkFVdx7Q6Pa6oeZrM9vr2RO5
+         aONHhQBx3j63tGN2Xm8S5DzMfkHJR3Rv8mJRKfb9fsMPqt3O6DSUNpYmpK/CR/brbxT6
+         V51dGoDzPLtQ+/5AMi/nZxa0qfTlfgdgEgOw4a9P9LoiewGSuWeG0wWyr8nyDEaRr2+O
+         zbaeUwdpBr0tXjU39L0Tv2gogDo1oHsa3McUrE/4Hhm9cuBE9LqLN/pI/u6Z3y+T63k3
+         kzDA==
+X-Forwarded-Encrypted: i=1; AL+hErE45QJyN2tNSEoon6esWVAsEDOTGbyCMq+e1bwWryRVdiTATt0kyonYQjjlIUyfRSbmHq9IYPgihK4mPx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAp58yQxz0HEu7iJku5M3fkeWf+Rj+6VC15AN2HK6Gu7L/jTn0
+	LGRiI9gYrYZMfH4f4LM8ef5Bqa0bah96TWVwvUbu1Kp+UTn1VHit0UL6
+X-Gm-Gg: AZFdTZd15cH97Dlvogk5Xt6CnSDZdeinK6b7GvO+mTppdIZFxfHhD+Zb5ywDI/3Vift
+	9J95GUXo/OAzeuGU5C3+VggFmWKy+AcNUhp1yx4wxdxw12CVrHakJBegpMOQFlb53ilMlVuIs39
+	Mz0n9VF1YJzuo89DQB2LvVc3FB3/GoZ4JErPDYrdyz5UK8FqnbguVDSAoVRGwzkrAGBc/Rz28oO
+	0iZN0zGjfyW5PID2p/z/Ww+4ZQSMsJ71p4NVccfBB5ju14LYPucTMbEseea5+dCL+oWjkmpE+GU
+	EL3od2BHV0bZqtRjDEniKrmb5oCPrNR/o0JObxgcDZgIsUscohmDoZXlwUeLUNopTN8NcpzRydV
+	TClWAPTCtJ6WxPcS87zCSsMN/q7YTkMRlMd+tbNvA7b+ObtYvXmvLr6g8/+mmoAknlBdeCKc428
+	A666bpsTIqgWpP3ZCn+b1X41khtZ0V0OYDMbwXeVi+Yo7EocNZWr45LzHPGlQ8fM6woFqbWfDo1
+	BEDMI79DZomQGdH+AZKDrgL3b2J+4y6MbLZIfLs4LH5t5D73jNyp15sx/x4cqMDOWW8En/BBm0h
+	53iOq1AfJNmVeuA7loUWxpoUcunGsj58W5Q9A8Qb2b/C0fNBMTdH03Wd0aLD+GNU1PNc5crNJOR
+	gUGGScHFc
+X-Received: by 2002:a05:693c:2341:20b0:38a:9f3c:3daf with SMTP id 5a478bee46e88-38a9f3c510emr5450902eec.16.1797835367887;
+        Sun, 20 Dec 2026 22:42:47 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm23283106eec.6.2026.12.20.22.42.45
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm23283106eec.6.2026.12.20.22.42.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:42:45 -0800 (PST)
+        Sun, 20 Dec 2026 22:42:47 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -94,9 +95,9 @@ Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org,
 	baohua@kernel.org
-Subject: [PATCH v8 01/10] mm: zswap: Iterate over all NUMA nodes in shrink_memcg()
-Date: Sun, 20 Dec 2026 22:42:29 -0800
-Message-Id: <20261221064238.7333-2-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v8 02/10] mm: zswap: Store the folio's node id in the zswap_entry
+Date: Sun, 20 Dec 2026 22:42:30 -0800
+Message-Id: <20261221064238.7333-3-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
 References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
@@ -111,35 +112,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-As noted by Sashiko in [1], shrink_memcg() currently scans only
-N_NORMAL_MEMORY nodes. This can cause the zswap_list_lru elements
-belonging to other nodes (e.g. ZONE_MOVABLE-only or offlined nodes) to
-be skipped. This diminishes the effectiveness of the zswap shrinker from
-alleviating memory pressure on the memcg.
+When storing a folio in zswap, save the folio's node id in the zswap
+entry instead of relying on the zswap_entry being allocated on the same
+node. Accordingly, replace the SLUB allocation in
+zswap_entry_cache_alloc() to be node-agnostic.
 
-Implementing the fix Sashiko suggests in [1], by iterating over all NUMA
-nodes in shrink_memcg().
+As per Sashiko's suggestion, the nid is stored in an "s16 nid". This
+works because CONFIG_NODES_SHIFT is capped at 10 (MAX_NUMNODES <= 1024)
+across all Linux architectures, and s16 also accommodates NUMA_NO_NODE
+(-1). This removes the need to do bitfield packing, keeps "referenced"
+as a normal bool in its own byte, and packs cleanly with zero holes on
+both 64-bit (48 bytes) and 32-bit (28 bytes). The size of the
+zswap_entry remains unchanged. This also fixes the data race flagged by
+Sashiko when using bitfields to pack the entry's "length" with 1 bit for
+"referenced".
 
-[1]: https://sashiko.dev/#/patchset/20261208063714.20814-1-kanchanapsridhar2026@gmail.com?part=5
-
+Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- mm/zswap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/zswap.c | 39 +++++++++++++++++++--------------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
 diff --git a/mm/zswap.c b/mm/zswap.c
-index cbaf928f869a..43146c997299 100644
+index 43146c997299..b3d83b932caa 100644
 --- a/mm/zswap.c
 +++ b/mm/zswap.c
-@@ -1424,7 +1424,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
- 		return -ENOENT;
+@@ -202,25 +202,29 @@ static struct shrinker *zswap_shrinker;
+  * swpentry - associated swap entry, the offset indexes into the xarray
+  * length - the length in bytes of the compressed page data.  Needed during
+  *          decompression.
++ * nid - NUMA node id of the original page of this zswap entry.
++ * pool_idx - id of the zswap_pool that the entry's data is in.
+  * referenced - true if the entry recently entered the zswap pool. Unset by the
+  *              writeback logic. The entry is only reclaimed by the writeback
+  *              logic if referenced is unset. See comments in the shrinker
+  *              section for context.
+- * pool_idx - id of the zswap_pool that the entry's data is in.
+  * handle - zsmalloc allocation handle that stores the compressed page data
+  * objcg - the obj_cgroup that the compressed memory is charged to
+  * lru - handle to the pool's lru used to evict pages.
+  */
+ struct zswap_entry {
+-	swp_entry_t swpentry;
+-	unsigned int length;
+-	bool referenced;
+-	u8 pool_idx;
+-	struct zs_handle handle;
+-	struct obj_cgroup *objcg;
+-	struct list_head lru;
++	swp_entry_t swpentry;		/* 8 bytes:  0..7  */
++	unsigned int length;		/* 4 bytes:  8..11 */
++	s16 nid;			/* 2 bytes: 12..13 */
++	u8 pool_idx;			/* 1 byte:  14	   */
++	bool referenced;		/* 1 byte:  15	   */
++	struct zs_handle handle;	/* 8 bytes: 16..23 */
++	struct obj_cgroup *objcg;	/* 8 bytes: 24..31 */
++	struct list_head lru;		/* 16 bytes: 32..47 */
+ };
  
- 	blk_start_plug(&plug);
--	for_each_node_state(nid, N_NORMAL_MEMORY) {
-+	for_each_node(nid) {
- 		unsigned long nr_to_walk = SWAP_CLUSTER_MAX;
++static_assert(MAX_NUMNODES <= S16_MAX);
++
+ /*
+  * No RCU section is needed around the returned pointer: a stored entry pins
+  * its pool via percpu_ref (taken in zswap_store_page()), so the id cannot be
+@@ -680,14 +684,8 @@ static int zswap_enabled_param_set(const char *val,
+ * lru functions
+ **********************************/
  
- 		shrunk += list_lru_walk_one(&zswap_list_lru, nid, memcg,
+-static inline int entry_to_nid(struct zswap_entry *entry)
+-{
+-	return page_to_nid(virt_to_page(entry));
+-}
+-
+ static void zswap_lru_add(struct zswap_entry *entry)
+ {
+-	int nid = entry_to_nid(entry);
+ 	struct mem_cgroup *memcg;
+ 
+ 	/*
+@@ -704,19 +702,18 @@ static void zswap_lru_add(struct zswap_entry *entry)
+ 	rcu_read_lock();
+ 	memcg = obj_cgroup_memcg(entry->objcg);
+ 	/* will always succeed */
+-	list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
++	list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+ 	rcu_read_unlock();
+ }
+ 
+ static void zswap_lru_del(struct zswap_entry *entry)
+ {
+-	int nid = entry_to_nid(entry);
+ 	struct mem_cgroup *memcg;
+ 
+ 	rcu_read_lock();
+ 	memcg = obj_cgroup_memcg(entry->objcg);
+ 	/* will always succeed */
+-	list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
++	list_lru_del(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+ 	rcu_read_unlock();
+ }
+ 
+@@ -764,10 +761,11 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg)
+ **********************************/
+ static struct kmem_cache *zswap_entry_cache;
+ 
+-static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp, int nid)
++static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp)
+ {
+ 	struct zswap_entry *entry;
+-	entry = kmem_cache_alloc_node(zswap_entry_cache, gfp, nid);
++
++	entry = kmem_cache_alloc(zswap_entry_cache, gfp);
+ 	if (!entry)
+ 		return NULL;
+ 	zs_handle_init(&entry->handle);
+@@ -1541,7 +1539,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+ 	struct zswap_entry *entry, *old;
+ 
+ 	/* allocate entry */
+-	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
++	entry = zswap_entry_cache_alloc(GFP_KERNEL);
+ 	if (!entry) {
+ 		zswap_reject_kmemcache_fail++;
+ 		return false;
+@@ -1556,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+ 	 * to an unrelated live pool.
+ 	 */
+ 	entry->pool_idx = pool->idx;
++	entry->nid = folio_nid(folio);
+ 
+ 	old = xa_store(swap_zswap_tree(page_swpentry),
+ 		       swp_offset(page_swpentry),
 -- 
 2.39.5
 
