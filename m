@@ -1,109 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864408;
-	b=LmSHDaecBQqwM6nkYqFf/p0NjVmjf1KTtTeh+pgAEiuT+jfyr5xXaNqycJoORoFjnvwo
-	 EoDmE86lAHgStf9gVPMGn64M3th58xu+ugsmwjh1ojtV8ME7sHibMOjtM/hF14Kg+A05v
-	 z+5VVkq9wph6ltkuSpKW+Ub9n/VsEWW3N8u5cuvxA0PJS2Y6CqYCPNlCx5h4mYOwCdcdt
-	 1XX8AyU/9tP992NMn21khCnHKG1Bzc5ezak4lPkci2qGoI4kEAhjKRtzs1rFY0G35JHXm
-	 NmeRorc+TAP5boqPcF2cgkm9sLSEH7I5aU4nIQB9goQbz/jxu2Vcw10KJ35/VwJcf4g==
+	t=1797864513;
+	b=Jp6SvN2NY+lmaTEwpz//1q0wIMs55AIOk2tJCAp5sodl10nbtIBaU01WiC0KOwW4Onrr
+	 MubiSNbfUPDmscMtAMqJFGz/LD6j/lbyUp2p95icDzDk534y18B/i+KhADjqXU5IJJ+8k
+	 wX5l9XTV2xnCZgijdPWDh/HCcyvVrvIif5NPIO0CH4vw0pVSrzNtnU+INYPNky/lTWaoN
+	 5hlgMQaba+/oEOx79WIgKP+vs8NAWZoms25EJoUTKKgZhj6/LQ8YcVs2Oy2kwAvWCE2rz
+	 uoi22KJt6+N5HJ0UgfjMBoAFyB+OuTSH8wyQ9Q/k3K80hLmVdkd7jIfQRqHFrcjPnpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864408;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
-	b=Bx5aq6dVq5O+FZSr6oyLSozI1PTnfr3W5xSX75J8Ev26ZmVNBZWKZwCovgTK0H5T6umU
-	 dmq4oTGf05IabHlPwE25xFApGj5y26evxngB/YnT2i5JNNvpcRn+9AKU/9e+TTlYHjlb0
-	 FAVsGtkVGbCT8Kp0EpU+887FzWR5xJ1eixtffGdczcTtk96v5hz2JG8dpqypdWN1KdcES
-	 4bq4iBKUF8mX9tCuYNvQ3r266pwzCFcx6GbFDL2YUJJJpsLhincvsUoAPxumTz53GHXAe
-	 KN7JwMRQsa0kFpdpTBnL6BqwEzlCpvcQWxDDpa09Jp3uoaq540WK8TnMV1UKHTwWaew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864513;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TS2+YnoSAIGrVw0OgIXGui8Gy08zib9TxQ3hJ5Yqi9A=;
+	b=pKKvbJvXlQ9M55KL4jDuo1f7I7L7WrwBuXml3Qkc4hWshiQgOPs6yXiaPT7fDa+hRexh
+	 dXjafT/Z60ComX/vtJsW3yaTdkcCM0RQWbf6/4L3BkqlvmHhd+esM9CVuOOpgRZnvOo2Y
+	 CgIA7RbBri381x+GDHbDYE4UhmG+GzqyZGJND41Fj1un2H0lO+g5+EN9vxWZ3/LwawrpC
+	 7N/VPweJ+JypzyxuGDu5guPqko6EO1WJTlhPuet0A0c6eHFJMxeezMPRgSqaALLDIJFvp
+	 +2+tw+Vecy0/DvqeqicctMeqWtu1iRmjJwsfmhKRv3+s4VAWG4g7W2UcaHOI1Lg46rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw+q7tC+;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85008606A333;
-	Mon, 21 Dec 2026 14:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85008606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F23606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K
-Date: Mon, 21 Dec 2026 15:46:43 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797864405;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
-	b=0XqMBCKLwScLYSh13CTZi7wLpRIr0+DUudC7FOdWJbDKadScSMqyo6qKiIVrzPXfP00DEm
-	mq54Lkj66BZ26aDadlQZI4oFGyKb5vshPZTYegeu6NAxvLQpMp0xisyeMCjH8fFHClVroz
-	PLuxaDIq5vg5v3gfle36iguSRsdqANTFrUe+j96gblUIb6r1dtXEXrBqtOagAaVteWa2TY
-	ot/5u+hzgHg6g/JxcgvD35UPoJX/jrlLyto6GUaVMKQSIBxl0ZU2XAzW0UUbUf14M8IDp+
-	e2jKPbHWqnqgF2bYJFlcS+nMACGUR72FpzBqZNX5w2MrRciSYtPML8wVpyP7Yg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797864405;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
-	b=eI1REd6KcW8B4lFnAiSq/SYlUcH9oBRkLu03sMN6BPx1TpMRS1DMnWlpvUrUokpodtxrPd
-	TZh2oGo5uWjBqzBA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	stable+noautosel@kernel.org
-Subject: Re: [PATCH 12/21] MIPS: SGI-IP28: drop the uninitialised spinlock in
- prom_cleanup()
-Message-ID: <20261221144643.khk_HvdF@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw+q7tC+
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUUYk174328;
+	Mon, 21 Dec 2026 14:47:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=TS2+Yn
+	oSAIGrVw0OgIXGui8Gy08zib9TxQ3hJ5Yqi9A=; b=mw+q7tC+id+xpjl3p/lqOE
+	PrPcuemOBka3fJ+edsproAOincILXWMIpOzhX2brJGlz83I3Nxg4iLENMd+xGak/
+	E4UFQF7FTh/IiOPFQQz6AyaQgJ4dQ8q0AyjPF2a78gZufrPGitYm0e25bO8SQ4wJ
+	cd1p/pOE11uSHkHRUIm/XrxkaTzAc8WRz8GNwAU3LinesdY/yphxltthPALjIJs1
+	m4Ge08U9Yce3jfYDwY2dvJD4G5S5gIHlaqB/3uCvKYeHMQZlu2ZrbhUftAZCxGUK
+	/AmHLY9OLZc0wSnTBd+9/uo2FuxyBZipJriE20CDZ419D52SIZkNOA8DqYae+Krw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpche-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:47:42 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYNPe3214373;
+	Mon, 21 Dec 2026 14:47:41 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pwbdu-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:47:41 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLElct551249552
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:47:38 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2AFDE20043;
+	Mon, 21 Dec 2026 14:47:38 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9888720040;
+	Mon, 21 Dec 2026 14:47:19 +0000 (GMT)
+Received: from [9.39.19.157] (unknown [9.39.19.157])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:47:19 +0000 (GMT)
+Message-ID: <36f41eb1-c9c1-4189-b0bf-ef56b15d3eca@linux.ibm.com>
+Date: Mon, 21 Dec 2026 20:17:18 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,15 +86,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Erhard Furtner <erhard_f@mailbox.org>
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+        kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
+        samir@linux.ibm.com, Matt Turner <mattst88@gmail.com>,
+        Christian Zigotzky
+ <chzigotzky@xenosoft.de>,
+        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+        chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+ <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+ <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+ <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: iqq0Cinq2L_O5s4psQ3He2PrnymHbVd0
+X-Proofpoint-GUID: DfRiN-msVvgsd5tP44y_gjL2NPSAxBjg
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b293c0f cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=5N12bR9IeXOzZwhgTJsA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXyAWvK4ueLxji
+ yrIGDtnUrIySzaAq5JbiuHpErW8KFzIrMCNX6km36lkKsuUx04oiskcXkpv3SG5KyAPiUZ3tG+r
+ 6urRASwDozuytLXLD4AmTdBN6lnakhY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX20NoCyiPkUIg
+ 1N5Gha3CF26pUH4kakxISQD3M9DuGiLcbFftO2E4iwPeLRa7helvWwmRjzm0mIFmROb3FyTfsp7
+ Duav1aPWc32QQ4oCiTh8tmIL6q8Il22A2ecBMi9s9Lf4Ah50Z+W8sFuirQaXBuQC/yt/DMtkZwp
+ JOYkyCtEY3QdRXsJT6DMUGUQf/64cPRg/w3Px9dyYmJeN77zb1qKRAYeDgDTZiPCRcv3vrdj9Qk
+ CWsTvbTSMz3VPMz+KUT7SoeTX42f7xTB4AmNXOgMJWwCXfs+lBN71Di8RzN6+gSUweoVulvCM2t
+ YZv2hm2anOoYk71Q0gUSlguBZRnTCqqBMywV83Q+HTYHnudlpiFlrJStgFaEneWf3sLI7ONE03K
+ OKAQBjyHTCGjvrH36ST64rTNDc2RnvYQ90ZOreMY4/+3YX//Y1eM61NLW44YMOTXeVY+njofMYI
+ tdWloOTQgWcv7v+piOQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210035
 
-On 2026-12-21 14:03:37 [+0100], Th=C3=A9o Lebrun wrote:
-> Cc: <stable+noautosel@kernel.org> # did the code even work?
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Hi Erhard.
 
-It is a UP so unless lockdep was enabled, it will never complain.
+On 12/21/26 6:36 PM, Erhard Furtner wrote:
+> On 12/21/26 06:27, Shrikanth Hegde wrote:
+>> Hi Erhard. Thanks for testing.
+> 
+> Now tested also on my Talos II (Gentoo Linux, ppc64):
+> 
 
-Sebastian
+Thanks again!
+
+>   # lscpu
+> Architecture:                ppc64
+>    CPU op-mode(s):            32-bit, 64-bit
+>    Byte Order:                Big Endian
+> CPU(s):                      128
+>    On-line CPU(s) list:       0-127
+> Model name:                  POWER9, altivec supported
+>    Model:                     2.2 (pvr 004e 1202)
+>    Thread(s) per core:        4
+>    Core(s) per socket:        16
+>    Socket(s):                 2
+>    Frequency boost:           disabled
+>    CPU(s) scaling MHz:        87%
+>    CPU max MHz:               2503.0000
+>    CPU min MHz:               2154.0000
+> Caches (sum of all):
+>    L1d:                       1 MiB (32 instances)
+>    L1i:                       1 MiB (32 instances)
+>    L2:                        8 MiB (16 instances)
+>    L3:                        160 MiB (16 instances)
+> NUMA:
+>    NUMA node(s):              2
+>    NUMA node0 CPU(s):         0-63
+>    NUMA node8 CPU(s):         64-127
+> 
+> Most of the scripts tests were fine, but lscpu-extended.txt differed to a greater extent, so I thought better to report it.
+> 
+> Both lscpu-extended.txt attached.
+> 
+
+This is expected.
+
+cacheinfo_get_arch_id likely returned -ENOENT and hence the ID is
+derived from firmware hardware CPU numbering.
+
+Looking at those big numbers, hex version makes it quite clear.
+
+2048 = 0x800
+2064 = 0x810
+2072 = 0x818
+2088 = 0x828
+2096 = 0x830
+
+lscpu puts continous values if id value is absent. Since id values are
+present with generic cacheinfo, extended version will differ.
+
+>> Script was written for powerVM. It may need more modification for
+>> PowerNV. As jirka mentioned ways_of_associativity might be populated
+>> as 0 in addition.
+> 
+> As on this machine:
+> 
+> [...]
+> @@ -3576,9 +3830,11 @@
+>   127    index2    shared_cpu_map    ff000000,00000000,00000000,00000000
+>   127    index2    size    512K
+>   127    index2    type    Unified
+> +127    index2    ways_of_associativity    0
+>   127    index3    level    3
+>   127    index3    number_of_sets    8
+>   127    index3    shared_cpu_list    120-127
+>   127    index3    shared_cpu_map    ff000000,00000000,00000000,00000000
+>   127    index3    size    10240K
+>   127    index3    type    Unified
+> +127    index3    ways_of_associativity    0
+> cache sysfs values excluding id and uevent: FAILED
+> 
+
+Yes. I had observed this and jirka had pointed out it too. Will see
+to it post this series if it turns out be an concern.
+
+> 
+> Happy Holidays!
+> Erhard
+
