@@ -1,86 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892798;
-	b=BKsgMHD6tPx7aN0V2J/k5ioGVQMsbsl5rSlvND0q/XU21bhAfleEXe7Vy19x3EFIL0yG
-	 GPuwEcvzyN3OXyrgx6bNw6u9s7LgjNPNw78xa4PT9/eI1iWPfbN4D+CNR2e2cTcYQAjD9
-	 QDYNhUBS4hV3VRayYxwYeNFApZEdA/ypKjWqwpV8JleAnSACza+2G7ZCvbOzcNrGEkB5k
-	 IkXKSA9aPFW+5QmkqEKDNDVOFgJm8IIUS5N5P1zWqve9PLSnVy98Em2PetLKAjx0lhweM
-	 My5DSg4mEDN4uZoDv+FBe8haKrmuuw1QOUYTOG7EkVBr2DsYzxDemytg+nweYyHhKnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892798;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=G+MELZ5RhcMxdYEkxo+mDAhF7hJxbbySWiRctEXn2i8=;
-	b=3YKxgmTTJJFWbiswUFu8YFJ3wI8XbCZiGn1gfWqNLrfvWJ8TC1IBK2CNUHNNXQ3cJECb
-	 jvko/AQDcWxnkEK+Z/mydwTYB5LibGnxTzhU82S+y33bWKaY3T/5fbg2+6CXumUYT8D0t
-	 THPDU449yUKV+4364jjvDELjcPy0gg+pc31I1gj6abv62JK6f/rCjkRh6SDCoeQS1q9f9
-	 1zSkHcFoJOkUCnYo3zM/85nC5XtNFxaDwwBfG3I/CmRY/cmIqdGQD1wcniiSalwV6x3Nm
-	 U7cFtI+9GHzI5qbAdCtqFqSGAEHQdHSv6FR5htw79bxhqi1ULnB10XcyShde4eQn7vA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=T3ABMLoP;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797892948;
+	b=J0tj+Yedog3WE1KlKytZTBqZSIpQf4zcUbadAWbAc14Yxq76J2r7clogJOH0TS7ISBX+
+	 oGeIVlCxhE+zG+TlDeY3dFLiWl7krFKxz9TM9Bmc1mmErjCaw+eBO9ZRXZ6/sqkEE0a3S
+	 Jas+tEW/b2TqE/b0Y8VjgZjoF067PP8osYIKKI9eYULd678oeRAJE1qnj6uPcVcdBtKBY
+	 a7duS7/0UzYf0+eLgFqUXGpOZI3dlr4jbeB2adnVhBtgcwCBLAtK5O8etlIpouBoEY3P0
+	 GWI80Ph5B2aZfPkLv7jZKWfJ+HC0iT5iWNq+8UbuwKH1kjx51B9cQSrV9m+5WLFgJMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892948;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vnrFl7rg9bBi1ekY8nVTt5DojdClWTq4Zvyk/py2eIg=;
+	b=Px0FOtJoNMCGnCd1OCIvx5KrYaAuFaaauW4xU1844ru7rfVcl0Pi1I0X6L6rjUgrJ6XU
+	 O7MwVyHFle3klZALlGNqavrlgcV/GCaM+wAVNDOAAgcBDPkEQTI+QNPOGyKWzuU/BK0Z5
+	 3gvC1BBqhXijBHn+2BftiWNhlZvrpgwWiFdGf6HVuGxZR8VrUv/8IhdxApdw5YTCrD4IM
+	 JfmApu8tDX1nrm/nqKrNi2RjP4vI0TwyOqXI8CsoIkGnJ6LwWYyc4jLcrK9jV5Vcw7Zzs
+	 a80fRMGXvGXiOc1G19rrKjkzb/UG6N1XvUa9REZs0+EFx9BW+yZnzDHRw6GFuLdW2JA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7YZssoo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B85C606A31A;
+	Mon, 21 Dec 2026 22:42:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7YZssoo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797892947;
+	b=F4Oexi3s2eR2poBKxK/7jOkU7Of8XytpvVtuuyzAyopArznmXeemG9QmicNfiHgmCFQ3
+	 OiPhJ7oNTcefzsfN6wpl8YACHflMNiQHQ7K22W4gMOTLzY3xtwiJ4eMj1VB3NcMofj5gr
+	 rBqcsBTFTBmpZ18uR4M6rLb+5fYZnNPhChj/2EA1S/v5TAsIf2MEKs4k/GolhJ9AepeXa
+	 RcmOuzbXqD+hT3WYAh+5bxsnKuZQEXoqR5rdNmYS2hoTXo+lxO8A7Um4TfciyxTMb9o8m
+	 LtYpPde2bZ9YlGKA3hsfSV5nptwyrcPisq55abSIxNzN52MfsQuhcgfBWzigHMeEY3A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797892947;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vnrFl7rg9bBi1ekY8nVTt5DojdClWTq4Zvyk/py2eIg=;
+	b=gClRpczEMUmW+gMsL4FWY87QsQFTP0hsg6fewb45oxfsmPSuuzb7FjOyQ4WFbena+OhM
+	 6dw/6z2SEYuPHM4L1TOPvZBaSjw3qIsQaJIZq2HeiAGDNcrL8hp5+AYxWy3rUGI6v8keJ
+	 fWrx21mSqdGUQ6vflZSh3No9JoZFlYnJydVH5s1RpoaNsQtqY79cetSSFnuER46Fx130w
+	 QUQeFZ7hyCvE3g+Z4lKg22j2NnozLfQcgZa5iJZrNv0obbtdeIK2iwytnazsInc24NjFU
+	 y68v3aC0mlH8KaEhBQns8EliDyRmR/mXMVxAfqtJ0f3ptXpFch3y/pGAtaC+UFKZ0bQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF4B606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 22:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF4B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=T3ABMLoP
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5552e47aa3so34778566b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:39:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797892796; x=1798497596; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G+MELZ5RhcMxdYEkxo+mDAhF7hJxbbySWiRctEXn2i8=;
-        b=T3ABMLoPvUoZQswZXVqYPuGgjgMMJsHBUZ6NXkXqVj9OWk6BlNfsOX6+mwlcam8NDk
-         2qvudbENDWm/Jgdr6iq3wjrY4ngsa/cNgHoARZkjBEYststt4+o1m0IcHIkCd2icGuEi
-         AKYj5T88P12KbyqLpV0b+MH8cZnY8XZUUYDGWMPBjMWwQfTw3matHX6N0Av2B9gEpQM5
-         3z27BS5cTC8jw1+qTR/pxF2vhXKaVsIfhlGLX9MDZ+5Ze53KhL93re1hBG5bHaWDoUSU
-         Y6m4jomG4Fi3+ofC7rRqf+RJyiDSzUFRi+gwz9MTp2IT0Xzuyr1Z5nbNLjlORnvAUllh
-         xfnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797892796; x=1798497596;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G+MELZ5RhcMxdYEkxo+mDAhF7hJxbbySWiRctEXn2i8=;
-        b=unMff4jVsISaxm10O7hqBd0oXRXeGdbbI1fXc1vrOfZJ7ujr30JK5lnSxaB6Jlpf2+
-         QDDhnhqAMxwyZs3bO6JR2b7AW2svLKnbhdb94ZEu0F58+Tx3QaDKcgVyOm28TtNOrRXG
-         10GBE+mSB1ePAp7Ghe7CHpAXXNEplwuCwxYv6MhQKc6JUFx2BSQZDh2R6YAkiikegmma
-         RhFWh4CSKYoWFHs8xHxgpvUrxciZDpMi7e5rqDLz27Iban9llcD3JrmGhTO2OqsMYOkn
-         Ym/dRenFBR9QeJ64I1x55eknVVt5iFQ48uWgn80tsLCsMaiSjBCN9PTGHMtYo4ulvv+4
-         VSIg==
-X-Forwarded-Encrypted: i=1; AL+hErH+32IgRfIVygW05QVQ4sAJNHasjEsilF7NPuurxhh5ovjBs9Qlf1SYgfOgcYwIc+hRwwk1av1NYLdvbho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxfdzt5BVwpRkzc9VioJmyACAE4sWIOdA+529ON1GRCbWrn42A
-	nZzIUdVrbTFoH/Mdu6+85MtbbfbttMjNCS/AZbhK5eZCSKigpNa8RUMC6oiSE5R/byB/AZ0UN3Z
-	mrGp8Np5b
-X-Gm-Gg: AZFdTZcEHmJhH6GfZ5RAtw8SRff1Sdq1hui2nzKfwBA5SWN6ZGQzcmsF1n3pFYugxm/
-	kNgLnkmbqm5DIp/D1AWnqGAaG5rmKedosEP1eDgvqwpnOJQ2nEpCDbIokdCX9djkzXSoP7qT9Eq
-	oUcw2JJJxpuqup2pgJhFiHQRHkNtu7Nxb5dREg0SJdSvz2/GYAqTP/GY0QUswXkiZ67/4qBrsBt
-	xmbb9XA5zWaKQe/1K4vpBt1sqZA1sZS0DrhVeY4fBd0qUi+VmX+hC9VxU/Ty32AfOrXU1XpB4jY
-	X02RHIwKx1cDGlaSOAJt0JjGe50hrbL/44N4sA7kjL+R7Srstwuv29HPywUVWybyGngcm8YGWrq
-	b+wPmWttjnDH/f2m0KyoiVU6vH7GTNQETyau+Tkh83WiFiiqlEVnKDhInOXy/N6T5MjiwF3L+bF
-	25Ni3pUeB+qvf2NbGwCKirxqx1leCHUU/Tr4NM/6WOTwRug7v4Ze8Wbm+qQUUU1GJ15i1W939ZK
-	1LXWWr3fPlhs5riZXZVGeyzwevppX7CsMuslbL9t8G3a1zIeN9jAJpZyeGrp77XuSqvyHTotWLj
-	4VvPxEKR56Umk3r066dH3YIFJAJzqUNVGVHLzYWndP2f9y1FaI+vm0KRyvy2dPzWSnWLW0pRb89
-	BdoK2Gytyh/FHhpw=
-X-Received: by 2002:a17:907:d046:b0:c51:bcdc:15ba with SMTP id a640c23a62f3a-c599c771571mr490650966b.43.1797892796570;
-        Mon, 21 Dec 2026 14:39:56 -0800 (PST)
-Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f332asm197516566b.40.2026.12.21.14.39.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 14:39:55 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 72E821F000D9;
+	Mon, 21 Dec 2026 22:42:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797892947;
+	bh=vnrFl7rg9bBi1ekY8nVTt5DojdClWTq4Zvyk/py2eIg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=b7YZssookub5GgYGSTZuxnPBCGExyZk6+dRCmdq15vPSrFfdhkgRgC5lJo7a5aBYr
+	 MGS21LE8wbkLKyvB/0Z9+/VBHLSIbfFEkgAfdG2dUlf3noOiyCO1u2dC7Rj/DBj9BW
+	 okGvx0uyjG45s0aSHk55ihECnVJ2nu9mBeHTazFuSX5jw8pnO3L7geLU9UNkJ2AU7h
+	 w8wzO2BSBT4EyXrCT+yF3wT59VzUoechfsB2tYCkUUWeW9hPSiIgiZuVQ247o03A1a
+	 HtagNQn77nXiQZ6yH3FDXYbe5RyJsZqlC1R2BRuT5Ovnz5hKrjYq15P+7qBgGn/Pk2
+	 z2QoJJBh6S8iw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 00222564BD;
+	Mon, 21 Dec 2026 22:42:26 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Mon, 21 Dec 2026 16:42:27 -0600
+Subject: [PATCH v2] efi: pstore: Skip variable names that do not fit the
+ read buffer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,114 +82,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 23:39:54 +0100
-Message-Id: <DNQRSZMORJSC.1U2TH4G8996R1@9elements.com>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <ratbert@faraday-tech.com>, <marcello.bauer@9elements.com>,
- <linux@armlinux.org.uk>, <tan.siewert@9elements.com>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <netdev@vger.kernel.org>, <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next v4 1/6] dt-bindings: reset: add HPE GXP reset
- controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-X-Mailer: aerc 0.22.1
-References: <20261217-umac-v4-1-5b09ed224277@9elements.com>
- <179787964439.3147.12386142076949050350@kernel.org>
-In-Reply-To: <179787964439.3147.12386142076949050350@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-kbug-l2405-v2-1-cad4488f5af0@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAFKrKWsC/22NQQ6CMBBFr0JmbQ1ThRBX3sOwoNMpjBIgLSUaw
+ t0tuHX5kvffXyGwFw5wy1bwvEiQcUigTxlQ1wwtK7GJQee6RI0X9TKxVb2+5oVyVcF5RSUZQ5A
+ Gk2cn7yP2qH8conkyzXthNzoJ8+g/x9uCu/c3vKBC5UgjOmebhvgufS/DKOHMNkK9bdsXciW+A
+ rkAAAA=
+X-Change-ID: 20261213-kbug-l2405-f85e08c6cbbc
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, linux-efi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892946; l=2236;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=nY7PEeFXUCQkhh/aSrKGX3lCvivcmwH3iFxN/fD8m2Q=;
+ b=ueGdVP5wmYEsvjX7khkIr+qhiYbSvqkZF7ExRm8pEr2lELXI8B/Pr9TgQDxqXtGAG4+4pPaws
+ YEEWHOH1D25BoWHOmlwQ+/zkTwYSQIIWy+SXwRVm69rn0dZlxD8Hj2I
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-On Mon Dec 21, 2026 at 8:00 PM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
->   reset.yaml describes one 32-bit register (reg =3D <0xc00000c0 0x4>, one=
-=E2=80=A6
->
-> --
->
-> dt-bindings: reset: add HPE GXP reset controller
->
-> This commit adds a devicetree binding for the HPE GXP SoC reset
-> controller. The controller is a single register with one reset line
-> per bit, and the binding describes it as a standalone device on the
-> GXP AHB bus.
->
->> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml =
-b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
->> new file mode 100644
->> index 0000000000000..715e26f8fe41a
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
->
-> [ ... ]
->
->> +properties:
->> +  compatible:
->> +    const: hpe,gxp-reset
->> +
->> +  reg:
->> +    maxItems: 1
->
-> [ ... ]
->
->> +examples:
->> +  - |
->> +    reset-controller@c00000c0 {
->> +        compatible =3D "hpe,gxp-reset";
->> +        reg =3D <0xc00000c0 0x4>;
->> +        #reset-cells =3D <1>;
->> +    };
->
-> [Severity: Low]
-> Is this 4-byte register really a separate IP block? It could also be
-> one register inside a larger GXP system control region.
->
-> The commit message says:
->
->     The reset controller is a standalone device on AHB bus of the GXP SoC=
-.
->
-> No register map or block boundaries back this up.
->
-> The GXP SoC already has a shared system register block.
-> Documentation/devicetree/bindings/mfd/syscon.yaml lists
-> hpe,gxp-sysreg, and other GXP peripherals reach their control bits
-> through it with a phandle plus an offset. For example, in
-> drivers/mmc/host/sdhci-of-dwcmshc.c:
->
-> dwcmshc_hpe_gsc_init() {
->     ...
->     soc_ctrl =3D syscon_regmap_lookup_by_phandle_args(dev->of_node,
->                     "hpe,gxp-sysreg", 1, &reg_offset);
->     ...
-> }
->
-> drivers/i2c/busses/i2c-gxp.c uses the same block for the shared I2C
-> INTSTAT/INTEN registers.
->
-> In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 under ahb@c0000000
-> sits among small sub-blocks, between timer@80 (reg =3D <0x80 0x16>) and
-> serial@e0/e8/f0.
->
-> What happens if 0xc00000c0..0xc00000c3 falls inside the hpe,gxp-sysreg
-> block or another shared control window? This binding would then add a
-> second, overlapping node for the same hardware. The reset driver and
-> the syscon users would do uncoordinated read-modify-write on
-> neighbouring registers.
->
-> Moving the reset function into the sysreg syscon later, as a child
-> node or a provider, would change the DT ABI. Could you check the GXP
-> register map and confirm this register is not part of hpe,gxp-sysreg?
+From: Weidong Wang <weidongw@illinois.edu>
 
-Already cleared that remark in the previous revisions.
+efi_pstore_read_func() converts an EFI variable name into a 66 byte
+stack buffer with ucs2_as_utf8(). For names that fill the buffer the
+result has no NUL terminator, so the sscanf() calls read past the
+buffer for names with a long numeric tail, and record->priv is left
+unterminated. Ignore names that do not fit with their NUL, as names
+that do not parse are ignored. pstore never writes such names, so only
+variables created outside pstore are affected.
+
+Found by a static analysis tool.
+
+Fixes: 5ee9c198a420 ("efi: Add support for using efivars as a pstore backend")
+Fixes: 859748255b43 ("efi: pstore: Omit efivars caching EFI varstore access layer")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+Changes in v2:
+- Move the check into efi_pstore_read_func() (Ard)
+- Add Fixes: 859748255b43 (Priyank)
+- v1: https://lore.kernel.org/all/20261213-kbug-l2405-v1-1-fc211ffdaace@illinois.edu/
+
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/firmware/efi/efi-pstore.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/firmware/efi/efi-pstore.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/firmware/efi/efi-pstore.c b/drivers/firmware/efi/efi-pstore.c
+index a5db3534f0a6..140316f9e98d 100644
+--- a/drivers/firmware/efi/efi-pstore.c
++++ b/drivers/firmware/efi/efi-pstore.c
+@@ -90,6 +90,15 @@ static int efi_pstore_read_func(struct pstore_record *record,
+ 	unsigned int part;
+ 	u64 time;
+ 
++	/*
++	 * name[] is parsed as a C string, so ignore names that do not fit
++	 * with their NUL, like other names that do not parse.
++	 * efi_pstore_write() never creates such names.
++	 */
++	if (ucs2_strnlen(varname, DUMP_NAME_LEN) == DUMP_NAME_LEN ||
++	    ucs2_utf8size(varname) >= DUMP_NAME_LEN)
++		return 0;
++
+ 	ucs2_as_utf8(name, varname, DUMP_NAME_LEN);
+ 
+ 	if (sscanf(name, "dump-type%u-%u-%d-%llu-%c",
+
+---
+base-commit: 7c756181175d50200be487affa905e973f6cbaf5
+change-id: 20261213-kbug-l2405-f85e08c6cbbc
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
+
