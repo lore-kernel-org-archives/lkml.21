@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875076;
-	b=4cOm5P8dKQMup85Y7vsLMEXTUC3ikK8DFClMZjFHrSdnRn5c5WYhLakqsBDLX6phGcMp
-	 9pp0diNP6+aGLL9LYnl7e3ugwy9Nhg7KTl7cUMAUMWz5qr/jMQGl+fi9d3ydOX61AQ+hx
-	 xy9BmworksYcuMyO+kn4uBSwRiN1QlFygiE8vsJMpQZQecmUYKMwfbTt1b2OqREF9MKL/
-	 /D43omyOb+GqZGWiPmZ6PbrSsa+gx84rYW3D+Te3rdvTRLksVe7XVz8qEHdo7xOIWl06s
-	 pKwdabbOMoFOmlDfV+RSUz83/PZWSKtLNfzVexni/Pzvh/ugeFduo0ZlRlR0nz7z51Q==
+	t=1797875084;
+	b=ZIXjySHpY6xvGk7FCPixoTknx4VmWUxOV4ymmbqt31onQKC0H1Nd3Q/j3rH3vvbQNz5+
+	 NgzT6+GHwsNTJIHAv29Hl+K+O54sYXgkstDQwaBSRno6OZ5exAaGd2F4TIgEvJPeVOXTc
+	 7OdO1bHMMjiHRrrCQ/PhvuO+NkVInJr9XKjtSfIAAc/XyOGGo9wd1yBa/D3ieQNDRSSYv
+	 j3jCtXImi+AMWUNIL6obYcKMS8Yg8WfzPLHZzlEePUJL61nk4QVDMvhRZc+sVL18CaQ9R
+	 2Op/U1kbhvV2yjaewh6tDbvichVK7w00Fwz5oItPFS4bwJStOb23b71walDzYtKCmAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
-	b=mqRPx+Tff0fcy8qR4i6biupsAdpQav0+gC3S5wAxkzNHfRfGMdF2Jw+1Uo9qRJU6prWX
-	 nItKw+rb6re9cUHVqy/mztqCqSxbrhaPeZC4wboKidee6P7yeFBZHWKkSmWjtmpdUvc48
-	 wABuqCXXsS5QjTjzjR37fqYbL2tg0PGXxNLLq3v+ZAvnMIIj4rBPuPmtr7Lb9UYYCAU/R
-	 nkp6/evqwaT1mSaDT/920Xx5AC3inCC3jjLcl9GHj4SCSscfe3inO3A6T3r1yG8gS6jg8
-	 FRi4dk3XzS481z3Dq2v6BR99PmjZvOIrhDvwi8RfuLyArDVbFxmCBrLr2MNKhkWT1jg==
+	bh=tkKkwujFchx5WsmFURkccb5s1P9YBNblUZfnGzeDCak=;
+	b=jExLtF/zt0JZ7o2PwdnET7wWDR4nCkr2SlTdQ+Smk1eLDhLsXDMUAtIq/unxunCCwtLL
+	 mrbaIqd5uB2mSyFa6MUOG2VIS3Z8s9lhoedIUGunzxzrYwYRgUvyercvZpEmYo6/HEVpJ
+	 4yIHlVeBTvpaBpLIM4okg0mwUrIsYY2llzY2s+k6bB4EDemQTGj1neKnw8NTM+n56VEib
+	 AL+/qnKfecvCkGDe9lX6sehgbE4QcHkJfGHF1pu3wssoozV3uo0kXqM2ckYDCs0kMxxQ0
+	 nUKCSw2hhHTOFBJfKO4nGiFMjKNNlRM4Tf+j23W83akAhJ1eJiQj1KT5WJRvZrZqQMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ni+CB7iM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835466178E57;
-	Mon, 21 Dec 2026 17:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5146073D3D;
+	Mon, 21 Dec 2026 17:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9101F000DB;
-	Mon, 21 Dec 2026 17:44:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ni+CB7iM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 113421F000D9;
+	Mon, 21 Dec 2026 17:44:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875076;
-	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
+	s=k20260515; t=1797875084;
+	bh=tkKkwujFchx5WsmFURkccb5s1P9YBNblUZfnGzeDCak=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jYinEFMzRYvdK65EaK9zXLW9GV4TbBwycAiyrj0V36cAymX01prcvRxPqLXLum7BB
-	 jUCPlSUi9X8HXZ5JNOM8hv/EoOqwQ56gYjqbmhhvxLq2+w+3C+9hClmI7Wi7m48giy
-	 CVGa0TeYzXtk1ri63HeWZkj5YklWppAc7oGQ0tdDENyXahLVsZ5ZcmUtVCv9h3f4bz
-	 M8nSGEVC33LvBKzKeRGFPRj4oX4rQQycOqu4+KZVOu2bMQvXUbhPsjIcUxgCFerXyF
-	 HjLJT5ne7Gce6kT9HX1KXlqtr1GEsp7uE26tKEveS48Ugy5odd9hvS+/wQ2S9Tf4hU
-	 5yc91ijy8jYAg==
+	b=ni+CB7iMdGv85VdHGsb/8lRrwBQmi/XFDFgo19X8SDKf2cmOft+yYMlsROGPJX0rN
+	 vww8J3l2bugxeu0bj1WEy9XkKWWBIhWvEaSVxcc1Pz+v7n6XmB825PTZzfyFRW/mRV
+	 kRYB1rinzrySnCePMJEBhwoHqBiDGMTc1OQR4FU7bxrR7hnpd0urE6m6rYiFp+cUqV
+	 lI+Ybb3NP2PiG2uTw+Wg6kQrFB6akSJTJ7oinEydoli66QgnQbVR0WLdKRTD0vi8sN
+	 F7dji0BKLvWeWhVRqt10bqj7L5WC7lNyUjIPMWL/FOSH0QDDrRD9TAXtJq5kpToE5u
+	 UdFFWhOXNhgZQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Luczaj <mhal@rbox.co>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+Cc: Xiang Liu <xiang.liu@amd.com>,
+	Mukul Joshi <mukul.joshi@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf, sockmap: Restrict iter-context sockmap updates to iter/sockmap
-Date: Mon, 21 Dec 2026 12:05:42 -0500
-Message-ID: <20261221171316.1184659-1027-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: don't leak bo_va when gem_object_open fails
+Date: Mon, 21 Dec 2026 12:05:47 -0500
+Message-ID: <20261221171316.1184659-1032-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,377 +76,422 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Luczaj <mhal@rbox.co>
+From: Xiang Liu <xiang.liu@amd.com>
 
-[ Upstream commit 18f6c47d1097b703814e97c79239ce9dafb160f8 ]
+[ Upstream commit a113d4d659f07206a0fd53dd044d9fb2e5bd14f9 ]
 
-Among tracing progs, allow only iter/sockmap to update sockmaps and
-sockhashes. Previously, any BPF_TRACE_ITER program could perform these
-updates, which caused locking issues in specific scenarios [1][2][3]. This
-tightening is part of the broader effort to lock down the BPF API [4].
+drm_gem_handle_create_tail() skips the close() callback when open()
+returns an error, so a bo_va added before a failing step is never
+removed. It stays linked on bo->vm_bo and a later eviction of that BO
+dereferences the VM after it has been torn down.
 
-[1]: commit 4d328dd69538 ("bpf, sockmap: Fix af_unix iter deadlock")
-[2]: commit 64c2f93fc325 ("bpf, sockmap: Take state lock for af_unix iter")
-[3]: https://msgid.link/87echn2fhd.fsf@cloudflare.com
-[4]: https://msgid.link/akRZ_e7DJh2aP-2i@john-p8
+Validate and fence the BO before adding the bo_va, drop the bo_va when
+attaching the eviction fence fails, and propagate the allocation failure
+from amdgpu_vm_bo_add().
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Suggested-by: Jakub Sitnicki <jakub@cloudflare.com>
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-2-7c0bad1ad036@rbox.co
-Closes: https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `18f6c47d1097` to the checked-out v7.3.6 tree.** Its verifier
-still treats every tracing iterator as a safe context for sockmap
-mutation. The two earlier AF_UNIX fixes are present, but their locks
-protect the UNIX socket iterator. They do not supply socket ownership to
-`iter/task_file`, the specific gap the sockmap maintainers identified.
-The candidate closes that gap at program load time and applies cleanly.
+# Should a113d4d659f07 ("drm/amdgpu: don't leak bo_va when
+gem_object_open fails") go into this tree?
 
-Carry the selftest adjustment `271e7fdce958` with the fix. For
-regression coverage, also take `e16c83fa764f` and its GCC BPF test
-correction `7543d8d314b2`. I verified that all three test changes apply
-in sequence to this checkout.
+Yes. This tree is v7.3.6. Both bugs the commit fixes are in it, the
+patch applies cleanly, and a failed open can lead to a use-after-free of
+a freed VM.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `bpf, sockmap` · `Restrict` · Among tracing iterators,
-permit only `iter/sockmap` to mutate sockmaps and sockhashes. |
-| 1.2 Trailers | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`.
-`Suggested-by` Jakub Sitnicki `<jakub@cloudflare.com>`. `Signed-off-by`
-Michal Luczaj `<mhal@rbox.co>` and Alexei Starovoitov
-`<ast@kernel.org>`. `Reviewed-by` Jiayuan Chen
-`<jiayuan.chen@linux.dev>`. `Link` points to the [v3
-submission](https://patch.msgid.link/20261107-sockmap-update-limit-
-iter-v3-2-7c0bad1ad036@rbox.co). `Closes` points to the [Sashiko
-report](https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org).
-No `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` appears. |
-| 1.3 Body | The author identifies the blanket iterator permission as
-the root cause and cites two earlier AF_UNIX locking fixes, a discussion
-of socket ownership, and the broader BPF API restriction effort. The
-message gives no affected release or new crash trace. [Ownership
-discussion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [API
-discussion](https://msgid.link/akRZ_e7DJh2aP-2i@john-p8) |
-| 1.4 Hidden fix | The locking purpose is explicit. One detail is
-clearer in the code than in the subject: the restriction covers generic
-**delete** as well as **update**. |
+**1.1 Subject.**
+- Record: subsystem `drm/amdgpu`. The verb is "don't leak", which states
+  a fix. The claimed intent is to stop leaving a `bo_va` behind when
+  `amdgpu_gem_object_open()` fails.
 
-### Phase 2 — Diff
+**1.2 Tags.**
+- Signed-off-by: Xiang Liu (author), Mukul Joshi, Alex Deucher.
+- Reviewed-by: Felix Kuehling (KFD maintainer).
+- Acked-by: Alex Deucher (amdgpu maintainer).
+- There is no Fixes:, Reported-by:, Link: or Cc: stable tag.
+- Record: the maintainer ack and the KFD maintainer review are the
+  notable signals.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `kernel/bpf/verifier.c`, **+3/−1**. Only
-`may_update_sockmap()` changes. |
-| 2.2 Before and after | The first edit reads the attachment name from
-`prog->aux`. The second changes the tracing condition from accepting any
-`BPF_TRACE_ITER` to requiring the exact suffix `sockmap` after
-`bpf_iter_`. Other iterator targets reach the existing rejection
-diagnostic. This happens during normal program verification. |
-| 2.3 Mechanism | This corrects a permission check whose safety
-assumption depends on the iterator target. Both socket-map types use
-that check for generic mutation. Lookup, redirect, and the dedicated
-socket helpers have separate verifier cases. |
-| 2.4 Quality and risk | The local verifier validates the BTF target
-name and iterator prefix before it examines helper calls. The suffix
-comparison therefore has the precondition it needs. The material
-regression risk is compatibility: a previously accepted non-sockmap
-iterator using either mutation helper will fail to load. [Local
-verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:9088) · [Iterator
-target validation](/home/sasha/linux-cve/kernel/bpf/bpf_iter.c:346) |
+**1.3 Body.**
+- When `open()` returns an error, `drm_gem_handle_create_tail()` never
+  calls `close()`.
+- So a `bo_va` added before the failing step is never removed. It stays
+  linked on `bo->vm_bo`.
+- A later eviction of that BO then dereferences the VM after the VM has
+  been torn down.
+- Record: the failure mode is a use-after-free of the freed `amdgpu_vm`,
+  reached through the BO's `vm_bo` list.
 
-### Phase 3 — Git history
+**1.4 Hidden fix?**
+- Record: not hidden. The message describes a use-after-free directly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0126240f448d` introduced the broad iterator permission.
-`6550f2dddfab` enabled updates using the BTF socket pointers available
-to iterators. Both first appear in the v5.10 release cycle.
-`98e948fb60d4` later routed deletion through the same policy. All three
-are ancestors of local `HEAD`. |
-| 3.2 Introducing fix reference | The candidate has no `Fixes` trailer.
-I followed both body references. `4d328dd69538` records a recursive
-AF_UNIX socket lock. `64c2f93fc325` records a KASAN use-after-free
-involving the UNIX peer during a state transition. Both fixes are in
-v7.3.6, and its UNIX iterator takes `lock_sock()` and
-`unix_state_lock()` around the callback. [Local UNIX
-iterator](/home/sasha/linux-cve/net/unix/af_unix.c:3755) |
-| 3.3 Related history | `be39165224d0` already restricts mutation from
-several packet-processing program types. It leaves the tracing-iterator
-allowance intact. The candidate is patch 2 of an eight-patch series. Its
-immediate neighbors adjust the old positive selftest and add a negative
-one. |
-| 3.4 Author | Local history shows Michal Luczaj contributed multiple
-sockmap fixes, including `66efd3368ae1` for unhashed UDP sockets and
-`ed1fc5d76b81` for element replacement versus close. The local sockmap
-maintainer entry lists Jakub Sitnicki, Jiayuan Chen, and John Fastabend.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5005) |
-| 3.5 Prerequisites | The cover letter identifies two iterator-target
-validation changes that allowed v2 to drop an extra program-type check.
-Their local equivalents, `b741414a94a7` and `85ffb0a65f29`, are both
-present. The latter rejects iterator programs with a target program
-before their target name can be used here. No missing runtime
-prerequisite was found. [Series cover
-letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-iter-v3-0-7c0bad1ad036@rbox.co/) |
+## Phase 2: Diff
 
-### Phase 4 — Mailing list and external evidence
+**2.1 Inventory.**
+- Record: one file (`amdgpu_gem.c`, +45/−35), one function
+  (`amdgpu_gem_object_open`). Most of the change moves an existing
+  block, so it is a surgical fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found v1 on October 16, v2 on November 2, and v3 on November 7, 2026. V1
-discussion raised target-name validation and whether the retained
-`iter/sockmap` context guarantees the provenance of every socket
-argument. V3 is the matched revision. Jiayuan reviewed patch 2. I found
-no NAK or stable nomination for it in the retrieved v3 thread. [V1 discu
-ssion](https://lore.kernel.org/bpf/DM6O08VBRY20.1PFUYACCZ38JL@gmail.com/
-) · [V3 review](https://lore.kernel.org/bpf/47eae9bc-6d8b-4b73-8fe7-
-869753ef9600@linux.dev/) |
-| 4.2 Recipients | `b4 dig -w` identified all three local sockmap
-maintainers, BPF maintainer Alexei Starovoitov, iterator maintainer
-Yonghong Song, and the BPF, netdev, and kselftest lists among the
-recipients. Jiayuan’s review is independently present in the thread. |
-| 4.3 Report | Sashiko’s report concerned socket state and reference
-handling. In the replies, Michal identified `iter/task_file` as a
-context without exclusive socket access. Jakub agreed and proposed this
-restriction. John endorsed it. This establishes a concrete locking gap.
-The thread gives no production-user count or v7.3.6 crash attributable
-to that path. [Michal’s analysis](https://lore.kernel.org/bpf/26ecbce0-
-48ad-4b53-a0b7-34b59870e010@rbox.co/) · [Jakub’s
-conclusion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [John’s
-endorsement](https://lore.kernel.org/bpf/akWbSP5aMxLYSmM8@john-p8/) |
-| 4.4 Series and tests | Patch 1 removes a now-invalid update from the
-UNIX iterator selftest. Patch 3 adds rejection coverage. Later patches
-cover iterator documentation, `bpf_sock_destroy()`, trusted pointers,
-and a build issue. The standard `test_progs` jobs passed on x86-64,
-arm64, and s390x. Two GCC BPF jobs failed specifically on the new
-negative test. `7543d8d314b2` identifies the CO-RE relocation error that
-prevented that test from reaching the verifier check. Both GCC BPF jobs
-passed in the correction’s CI run. [Original
-CI](https://github.com/kernel-patches/bpf/actions/runs/42401258507) ·
-[Test correction](https://patch.msgid.link/20261117122417.340562-1-
-jiayuan.chen@linux.dev) · [Corrected CI](https://github.com/kernel-
-patches/bpf/actions/runs/44083943280) |
-| 4.5 Stable history | The archive search located historical stable
-postings of the earlier AF_UNIX deadlock fix. Searches for an
-independent stable nomination or objection to **this** restriction were
-inconclusive. Neither result determines the verdict. |
+**2.2 Hunks.** Three changes:
+- **KFD block moved first.** The "validate and fence dynamic DMABuf
+  imports in compute VMs" block now runs before the drm_exec section.
+  Previously it ran after the `bo_va` was added or ref'd, and an error
+  returned with the `bo_va` still in place.
+- **NULL from `amdgpu_vm_bo_add()` handled.** It now returns `-ENOMEM`.
+  Before, a NULL result went on into `amdgpu_evf_mgr_attach_fence()` and
+  the open returned success with no `bo_va`.
+- **Fence-attach failure unwound.** If `amdgpu_evf_mgr_attach_fence()`
+  fails, `amdgpu_vm_bo_del()` now runs while both reservations are still
+  held. Before, the code jumped to `out_unlock` with the new `bo_va`
+  still linked.
+- Record: each change turns a failure that left state behind into one
+  that leaves nothing behind.
 
-### Phase 5 — Code semantics
+**2.3 Mechanism.**
+- Record: error-path unwind, of type resource leak leading to use-after-
+  free.
+- The old code also had a refcount leak: if the `bo_va` already existed,
+  the KFD failure left `++bo_va->ref_count` in place.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `may_update_sockmap()` is the sole modified
-function. |
-| 5.2 Callers | Its two call sites are the `BPF_MAP_TYPE_SOCKMAP` and
-`BPF_MAP_TYPE_SOCKHASH` branches of `check_map_func_compatibility()`,
-reached from `check_helper_call()`. [Verifier call
-sites](/home/sasha/linux-cve/kernel/bpf/verifier.c:9256) |
-| 5.3 Callees | The predicate resolves the effective program type,
-checks the helper and attachment, and issues the existing `verbose()`
-diagnostic on rejection. Its new operation is a string comparison. It
-acquires no socket or map lock. |
-| 5.4 Reachability | `BPF_PROG_LOAD` reaches `bpf_prog_load()` and
-`bpf_check()`. At execution time, a read of an iterator FD dispatches
-its `show` callback. The task-file callback runs the program with a file
-reference and takes no socket ownership. The local socket-map update
-operation takes `bh_lock_sock()` and checks socket state. That spinlock
-does not establish exclusive process-context ownership. This agrees with
-the maintainer discussion. [Program load](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2940) · [Task-file callback](/home/sasha/linux-
-cve/kernel/bpf/task_iter.c:345) · [Map update](/home/sasha/linux-
-cve/net/core/sock_map.c:600) |
-| 5.5 Similar patterns | The local TCP and UDP iterators explicitly take
-the socket lock for full TCP sockets and UDP sockets respectively. The
-UNIX iterator also takes its state lock. These callbacks demonstrate why
-`BPF_TRACE_ITER` alone cannot establish a common locking guarantee. The
-local positive `iter/sockmap` selftest exercises the retained
-permission. [TCP](/home/sasha/linux-cve/net/ipv4/tcp_ipv4.c:3233) ·
-[UDP](/home/sasha/linux-cve/net/ipv4/udp.c:3558) · [Positive verifier
-test](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/verifier_sockmap_mutate.c:108) |
+**2.4 Quality.**
+- `amdgpu_vm_bo_del()` asserts that the VM root resv and the BO resv are
+  held. Both are held at the new call site, inside the exec section
+  before `drm_exec_fini()`.
+- `amdgpu_amdkfd_bo_validate_and_fence()` reserves the BO itself
+  (`amdgpu_gem_object_open` is the caller; the helper is at
+  `amdgpu_amdkfd_gpuvm.c:454`). It was already called with no BO lock
+  held, after `drm_exec_fini()`, and that is still true.
+- Moving validation before the `bo_va` exists is safe.
+  `amdgpu_vm_bo_base_init()` places a new non-always-valid base on the
+  idle list, and a fresh `bo_va` has no mappings that could go stale.
+- Record: high quality and low risk.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. The Makefile agrees. The broad condition is present at
-[verifier.c:9102](/home/sasha/linux-cve/kernel/bpf/verifier.c:9102). |
-| 6.2 Application | `git apply --check --verbose` accepted both
-candidate hunks with a line-number offset and no conflict. The current
-UNIX selftest calls the newly forbidden helper and expects program load
-to succeed. I applied the three companion test changes to temporary
-copies of the local files in sequence. All applied cleanly. [UNIX
-selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/bpf_iter_unix.c:87) · [Load
-expectation](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/bpf_iter.c:593) |
-| 6.3 Equivalent fixes | The AF_UNIX locking fixes, UDP state check, and
-restrictions on other program types are present. Inspection of the
-actual predicate confirms that none implements this iterator-target
-restriction. |
+**3.1 Blame.**
+- KFD validate-after-add: 50661eb1a2c88, "drm/amdgpu: Auto-validate
+  DMABuf imports in compute VMs" (v6.9-rc1).
+- Eviction-fence attach-after-add: 2c192b06f1e6b, "drm/amdgpu: fix
+  adding eviction fence" (v7.1-rc1).
+- Exec-section structure: fd1fa48b935f2 (v7.0-rc1). Fence lifetime:
+  3c44cbcec5eb3 (v7.3).
+- Record: all four are in v7.3.6.
 
-### Phase 7 — Subsystem
+**3.2 Fixes: tag.**
+- Record: none. The commits that introduced the two buggy paths are
+  identified in 3.1.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** The changed file is the BPF verifier.
-The behavior change is confined to socket-map operations from tracing
-iterators. |
-| 7.2 Activity | The last 20 path-limited commits show active verifier
-maintenance, including stack validation, callback restrictions, and
-iterator-target checks. Blame establishes that this particular
-permission substantially predates that recent work. |
+**3.3 File history.**
+- Later mainline commits to this file (1893e8261de74, 70ea88787150c,
+  11f1080ba1bd3, 566ed98e48be7) are unrelated.
+- e0a1404b34e00 fixes a different path in `amdgpu_amdkfd_gpuvm.c`.
+- Record: standalone single patch with no prerequisites.
 
-### Phase 8 — Impact and risk
+**3.4 Author.**
+- Record: Xiang Liu, an AMD engineer with 91 commits under
+  `drivers/gpu/drm/amd`, mostly RAS. Not the maintainer, but reviewed by
+  the KFD maintainer and acked by the amdgpu maintainer.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Config- and workload-specific: kernels supporting the
-BPF syscall and networking, running tracing iterators that mutate
-sockmaps or sockhashes. The workspace `.config` has `CONFIG_BPF_SYSCALL`
-disabled. The v7.3.6 source supports affected configurations. |
-| 8.2 Trigger | A suitably authorized user loads a tracing iterator
-using a generic socket-map mutation helper, and the iterator executes on
-read. Tracing-program load checks BPF and performance-monitoring
-capability, with the kernel’s capability fallback and token rules.
-Ordinary unprivileged load is rejected. Deployment frequency is
-unverified. [Capability checks](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) · [Token rules](/home/sasha/linux-
-cve/kernel/bpf/token.c:11) |
-| 8.3 Severity | **High for locking correctness.** The remaining
-ownership gap is verified in local source and confirmed in review. The
-cited deadlock and KASAN use-after-free demonstrate the seriousness of
-incorrect socket-lock assumptions. Both historical failures have their
-own fixes in this tree. A fresh crash or leak through `iter/task_file`
-on v7.3.6 is unverified. |
-| 8.4 Balance | **Benefit outweighs the compatibility risk.** The
-verifier can exclude the identified context before execution, with four
-changed lines and no change to runtime locking. The cost is concrete:
-programs relying on mutation from another iterator will fail
-verification, including the existing UNIX selftest until updated. |
+**3.5 Dependencies.**
+- Record: none. Every symbol the patch uses already exists here:
+  `drm_gem_is_imported`, `dma_buf_is_dynamic`, `amdgpu_vm_bo_del`,
+  `amdgpu_evf_mgr_attach_fence`.
 
-### Phase 9 — Synthesis and stable rules
+## Phase 4: Mailing list
 
-**9.1 Record:** The case for backporting rests on the local ownership
-gap, agreement from the sockmap maintainers, validated attachment names,
-retained `iter/sockmap` coverage, and clean application. The evidence
-against is the deliberate narrowing of accepted programs and the need to
-carry the test adjustment. Production prevalence, a new local crash, and
-independent stable-list nomination remain unverified. The candidate
-restricts iterator targets; it does not establish the provenance of
-every pointer a permitted program can obtain.
+**4.1 Discussion.**
+- `b4 dig` found a single v1, 2026-09-24:
+  https://patch.msgid.link/20260924142129.745010-1-xiang.liu@amd.com
+- The thread has 3 messages: the patch, Alex Deucher's Acked-by, and
+  Felix Kuehling's Reviewed-by.
+- Record: no objections, and no stable discussion.
 
-**9.2 Record:**
+**4.2 Reviewers.**
+- Record: sent to amd-gfx. The amdgpu maintainer and the KFD maintainer
+  both signed off.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Target validation precedes
-the comparison. Local predicate checks and upstream standard BPF test
-jobs passed. The GCC negative-test failure was identified and corrected.
-|
-| Fixes a real bug | **PASS** | The verifier admits a context that lacks
-the required socket ownership. Local code and the maintainer exchange
-agree. |
-| Important issue | **PASS** | The faulty permission concerns socket-
-state synchronization during map mutation, with documented serious
-failures in this class. |
-| Small and contained | **PASS** | One verifier function, +3/−1. |
-| No new features or APIs | **PASS** | Narrows an existing helper
-permission. |
-| Applies to this tree | **PASS** | Clean application to v7.3.6. Both
-attachment-validation prerequisites are present. |
+**4.3 Bug report.**
+- Record: none linked. The commit message's own analysis is the only
+  report.
 
-**9.3 Record:** No exception category is needed. This is a verifier
-correctness fix.
+**4.4 Series.**
+- Record: standalone, not part of a series.
 
-**9.4 Record:** Include the runtime fix and align the selftests as
-described above.
+**4.5 Stable list.**
+- `lei` search finds only the drm 7.4-rc1 pull mentioning it.
+- Record: no stable request and no rejection.
 
-### Verification
+## Phase 5: Code semantics
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the checkout root and project memory location. No matching
-`memory/` directory existed. A bounded search on local `master` returned
-no match. A path-limited search including `origin/master` identified
-`18f6c47d1097b703814e97c79239ce9dafb160f8`. `git show` verified its
-author, subject, references, and trailers. |
-| 2 | `git show --numstat` and the full diff verified +3/−1. Read the
-local predicate, both callers, the BTF name assignment, the prefix
-check, and the order of attachment and instruction validation. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-targeted message searches, `git show` on the introducing and related
-commits, and `merge-base --is-ancestor` against `HEAD` and release tags.
-These established the v5.10 origin, later delete policy, earlier fixes,
-and local prerequisite equivalents. Cross-checked reviewer roles in
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web fetches failed
-and an initial mbox request returned HTTP 503. A retry retrieved v3, and
-`b4 mbox` retrieved v1, v2, the report, and both linked discussions.
-Stable-index queries encountered HTTP 403/404; a configured archive
-query recovered postings of the historical fix. Cross-checked Patchwork,
-GitHub job results, failure annotations, the test correction, and its
-successful CI jobs. Raw GitHub job logs required repository-admin
-access. |
-| 5 | No semcode tool was available. Traced callers, helper dispatch,
-target registration, iterator reads, callback locking, socket lookup,
-and map operations directly in local source. Compared UNIX, TCP, UDP,
-and task-file iterator callbacks and the positive sockmap test. |
-| 6 | Verified `HEAD` and Makefile version. Dry-ran the runtime patch
-and applied the companion diffs to temporary copies. Compiled the exact
-baseline and patched predicate bodies in an isolated harness with
-program-type resolution and logging stubbed: **33 assertions passed
-before and 33 after**. This tested the decision logic. No patched v7.3.6
-kernel was booted. |
-| 7 | Read the BPF, iterator, and sockmap maintainer entries and
-inspected the last 20 path-limited commits for the verifier and
-subsystem. |
-| 8 | Checked Kbuild, `.config`, load authorization, iterator execution,
-socket locking, the earlier lockdep and KASAN reports, and the local
-selftest’s load expectation. No production incident count or new v7.3.6
-runtime failure was verified. |
-| 9 | Checked the conclusion against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7), confirmed upstream ancestry, and verified that the tracked
-checkout remained clean. |
+**5.1 Functions.**
+- Record: `amdgpu_gem_object_open` (the `.open` callback).
+
+**5.2 Callers.**
+- `drm_gem_handle_create()` from the GEM_CREATE and USERPTR ioctls and
+  the GEM_OP path.
+- PRIME import (fd to handle) and flink open.
+- KFD dmabuf export (`amdgpu_amdkfd_gpuvm.c:1860`).
+- Record: reachable from userspace ioctls with render-node access.
+
+**5.3 Callees.**
+- Record: `amdgpu_vm_bo_add()` returns NULL on allocation failure.
+  `amdgpu_evf_mgr_attach_fence()` can fail through `ttm_bo_validate()`.
+  `amdgpu_amdkfd_bo_validate_and_fence()` uses an interruptible
+  `amdgpu_bo_reserve(bo, false)`, so a pending signal alone can make it
+  fail with `-ERESTARTSYS`.
+
+**5.4 Reachability.**
+- The leaked base keeps `base->vm` pointing into `fpriv`.
+- `amdgpu_vm_fini()` (`amdgpu_vm.c:2776`) never unlinks entries from
+  `bo->vm_bo`.
+- After the file closes, a still-live shared BO (an imported dmabuf
+  whose exporter is alive) can be moved. `amdgpu_vm_bo_move()`
+  (`amdgpu_vm.c:2341`) then does `spin_lock(&vm->stats_lock)` on the
+  freed VM, and `amdgpu_vm_bo_invalidate()` writes into it.
+- Record: reachable from userspace, through a failed handle creation
+  followed by close.
+
+**5.5 Similar patterns.**
+- Record: not checked separately. This function was the only place the
+  bug pattern was traced.
+
+## Phase 6: Local tree
+
+**6.1 Code present?**
+- Record: yes. Lines 262–308 of `amdgpu_gem.c` hold exactly the pre-fix
+  code.
+
+**6.2 Apply.**
+- Record: `git apply --check` succeeds, all three hunks at offset −1.
+
+**6.3 Already fixed here?**
+- Record: no. Nothing in this tree addresses it.
+
+## Phase 7: Subsystem
+
+**7.1 Subsystem.**
+- Record: amdgpu DRM driver, IMPORTANT criticality (widely deployed
+  GPUs).
+- The KFD part affects ROCm compute users; the eviction-fence part
+  affects user-queue users.
+
+**7.2 Activity.**
+- Record: very active. The buggy eviction-fence code is recent (v7.1 to
+  v7.3).
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.**
+- Record: amdgpu users. Specifically, KFD compute VMs importing dynamic
+  dma-bufs, and processes whose eviction fence is unsignaled (user
+  queues).
+
+**8.2 Trigger.**
+- Record: any failure in open after the `bo_va` is added, such as a
+  signal during the KFD reserve, validation `-ENOMEM`/`-ENOSPC`, or
+  allocation failure.
+- An unprivileged process with render-node access can trigger it.
+- The exact trigger is timing- or pressure-dependent, but it is not
+  theoretical.
+
+**8.3 Severity.**
+- Record: use-after-free of a freed `amdgpu_vm`, plus a memory leak.
+  Severity HIGH.
+
+**8.4 Risk/benefit.**
+- Record: high benefit, low risk. The change is about 80 lines, mostly
+  moved code, in one function, and only error paths change behavior.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For:
+  - A real use-after-free, confirmed by reading the local code.
+  - Both buggy orderings are present in v7.3.6.
+  - Reviewed and acked by the KFD and amdgpu maintainers.
+  - Self-contained and applies cleanly.
+- Against:
+  - No reporter or reproducer.
+  - The diff looks large, but most of it is code motion.
+- Unresolved: I did not compile-test it on this tree.
+
+**9.2 Stable rules checklist.**
+1. Obviously correct and tested: PASS. The logic is easy to verify, it
+   was reviewed, and it has been in mainline since v7.4-rc1.
+2. Fixes a real bug: PASS. The leaked `bo_va` leads to a use-after-free
+   of a freed VM.
+3. Important issue: PASS. A use-after-free reachable from userspace.
+4. Small and contained: PASS. One function, mostly code motion.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. Clean apply with offset −1.
+
+**9.3 Exception category.**
+- Record: none applies. It is a plain bug fix.
+
+**9.4 Decision.** YES. It fixes a use-after-free on error paths that
+ordinary amdgpu ioctls can reach, and it applies cleanly with no
+prerequisites.
+
+## Verification
+- [Phase 1] Read the full upstream commit message for a113d4d659f07.
+  Tags: Reviewed-by Kuehling, Acked-by Deucher. No Fixes:, Reported-by:,
+  Link: or Cc: stable.
+- [Phase 2] Read the local `amdgpu_gem_object_open()`. It matches the
+  pre-image: the NULL `bo_va` is unchecked, the attach-fence failure
+  leaves the `bo_va` linked, and the KFD validate runs after the add.
+- [Phase 2] Read `amdgpu_vm_bo_add()`, `amdgpu_vm_bo_del()`,
+  `amdgpu_vm_bo_base_init()`, `amdgpu_evf_mgr_attach_fence()` and
+  `amdgpu_amdkfd_bo_validate_and_fence()`. The new `bo_del` call has
+  both resvs held, and the moved validate takes its own reservation.
+- [Phase 3] git blame and describe:
+  - 50661eb1a2c88 (v6.9-rc1), 2c192b06f1e6b (v7.1-rc1), fd1fa48b935f2
+    (v7.0-rc1), 3c44cbcec5eb3 (v7.3); all in HEAD.
+  - The fix is in v7.4-rc1.
+- [Phase 3] Later mainline commits to the file are unrelated.
+  e0a1404b34e00 is a separate file and fix.
+- [Phase 3] `git log --author`: 91 amdgpu commits by the author, mostly
+  RAS.
+- [Phase 4] `b4 dig -a`: only v1, at the msgid above. The mbox has 3
+  messages (patch, ack, R-b) and no concerns.
+- [Phase 4] `lei` subject search: only the drm 7.4-rc1 pull, no stable
+  thread.
+- [Phase 5] `drm_gem_handle_create_tail()` (`drm_gem.c:513`) calls
+  `->open` and on error unwinds through err_revoke without calling
+  `->close`. Confirmed.
+- [Phase 5] `amdgpu_vm_fini()` does not unlink `bo->vm_bo` entries.
+  `amdgpu_vm_bo_move()` and `amdgpu_vm_bo_invalidate()` dereference
+  `bo_base->vm`. Confirmed.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` is clean,
+  all hunks at offset −1.
+- UNVERIFIED: no compile test on this tree (the symbols it uses are all
+  present). No runtime reproduction.
 
 **YES**
 
- kernel/bpf/verifier.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 80 ++++++++++++++-----------
+ 1 file changed, 45 insertions(+), 35 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 8af8d02332a41..57424172f8548 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -9114,6 +9114,7 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
- {
- 	enum bpf_attach_type eatype = env->prog->expected_attach_type;
- 	enum bpf_prog_type type = resolve_prog_type(env->prog);
-+	const char *afname = env->prog->aux->attach_func_name;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+index 569ca4ed8e37e..cffc2bf81f2fc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -237,7 +237,7 @@ static int amdgpu_gem_object_open(struct drm_gem_object *obj,
+ 	struct amdgpu_bo_va *bo_va;
+ 	struct mm_struct *mm;
+ 	struct drm_exec exec;
+-	int r;
++	int r = 0;
  
- 	if (func_id != BPF_FUNC_map_update_elem &&
- 	    func_id != BPF_FUNC_map_delete_elem)
-@@ -9124,7 +9125,8 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
- 	 */
- 	switch (type) {
- 	case BPF_PROG_TYPE_TRACING:
--		if (eatype == BPF_TRACE_ITER)
-+		if (eatype == BPF_TRACE_ITER &&
-+		    !strcmp(afname + strlen(BPF_ITER_FUNC_PREFIX), "sockmap"))
- 			return true;
- 		break;
- 	case BPF_PROG_TYPE_SOCK_OPS:
+ 	mm = amdgpu_ttm_tt_get_usermm(abo->tbo.ttm);
+ 	if (mm && mm != current->mm)
+@@ -247,6 +247,42 @@ static int amdgpu_gem_object_open(struct drm_gem_object *obj,
+ 	    !amdgpu_vm_is_bo_always_valid(vm, abo))
+ 		return -EPERM;
+ 
++	/* Validate and add eviction fence to DMABuf imports with dynamic
++	 * attachment in compute VMs. Re-validation will be done by
++	 * amdgpu_vm_validate. Fences are on the reservation shared with the
++	 * export, which is currently required to be validated and fenced
++	 * already by amdgpu_amdkfd_gpuvm_restore_process_bos.
++	 *
++	 * This runs before the BO is added to the VM: drm_gem_handle_create_tail()
++	 * does not call the close() callback when open() fails, so nothing that
++	 * would need unwinding may exist yet.
++	 *
++	 * Nested locking below for the case that a GEM object is opened in
++	 * kfd_mem_export_dmabuf. Since the lock below is only taken for imports,
++	 * but not for export, this is a different lock class that cannot lead to
++	 * circular lock dependencies.
++	 */
++	if (vm->is_compute_context && vm->process_info &&
++	    drm_gem_is_imported(obj) &&
++	    dma_buf_is_dynamic(obj->import_attach->dmabuf)) {
++		mutex_lock_nested(&vm->process_info->lock, 1);
++		if (!WARN_ON(!vm->process_info->eviction_fence))
++			r = amdgpu_amdkfd_bo_validate_and_fence(abo,
++					AMDGPU_GEM_DOMAIN_GTT,
++					&vm->process_info->eviction_fence->base);
++		mutex_unlock(&vm->process_info->lock);
++		if (r) {
++			struct amdgpu_task_info *ti = amdgpu_vm_get_task_info_vm(vm);
++
++			dev_warn(adev->dev, "validate_and_fence failed: %d\n", r);
++			if (ti) {
++				dev_warn(adev->dev, "pid %d\n", ti->task.pid);
++				amdgpu_vm_put_task_info(ti);
++			}
++			return r;
++		}
++	}
++
+ 	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 0);
+ 	drm_exec_until_all_locked(&exec) {
+ 		r = drm_exec_prepare_obj(&exec, &abo->tbo.base, TTM_NUM_MOVE_FENCES + 1);
+@@ -264,47 +300,21 @@ static int amdgpu_gem_object_open(struct drm_gem_object *obj,
+ 	bo_va = amdgpu_vm_bo_find(vm, abo);
+ 	if (!bo_va) {
+ 		bo_va = amdgpu_vm_bo_add(adev, vm, abo);
++		if (!bo_va) {
++			r = -ENOMEM;
++			goto out_unlock;
++		}
+ 		r = amdgpu_evf_mgr_attach_fence(&fpriv->evf_mgr, abo);
+-		if (r)
++		if (r) {
++			amdgpu_vm_bo_del(adev, bo_va);
+ 			goto out_unlock;
++		}
+ 	} else {
+ 		++bo_va->ref_count;
+ 	}
+ 
+ 	drm_exec_fini(&exec);
+-
+-	/* Validate and add eviction fence to DMABuf imports with dynamic
+-	 * attachment in compute VMs. Re-validation will be done by
+-	 * amdgpu_vm_validate. Fences are on the reservation shared with the
+-	 * export, which is currently required to be validated and fenced
+-	 * already by amdgpu_amdkfd_gpuvm_restore_process_bos.
+-	 *
+-	 * Nested locking below for the case that a GEM object is opened in
+-	 * kfd_mem_export_dmabuf. Since the lock below is only taken for imports,
+-	 * but not for export, this is a different lock class that cannot lead to
+-	 * circular lock dependencies.
+-	 */
+-	if (!vm->is_compute_context || !vm->process_info)
+-		return 0;
+-	if (!drm_gem_is_imported(obj) ||
+-	    !dma_buf_is_dynamic(obj->import_attach->dmabuf))
+-		return 0;
+-	mutex_lock_nested(&vm->process_info->lock, 1);
+-	if (!WARN_ON(!vm->process_info->eviction_fence)) {
+-		r = amdgpu_amdkfd_bo_validate_and_fence(abo, AMDGPU_GEM_DOMAIN_GTT,
+-							&vm->process_info->eviction_fence->base);
+-		if (r) {
+-			struct amdgpu_task_info *ti = amdgpu_vm_get_task_info_vm(vm);
+-
+-			dev_warn(adev->dev, "validate_and_fence failed: %d\n", r);
+-			if (ti) {
+-				dev_warn(adev->dev, "pid %d\n", ti->task.pid);
+-				amdgpu_vm_put_task_info(ti);
+-			}
+-		}
+-	}
+-	mutex_unlock(&vm->process_info->lock);
+-	return r;
++	return 0;
+ 
+ out_unlock:
+ 	drm_exec_fini(&exec);
 -- 
 2.53.0
 
