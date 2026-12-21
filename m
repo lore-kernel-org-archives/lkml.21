@@ -1,76 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878224;
-	b=xEauLYsl8r5dZphXjKDrf6w4XQuUe0LyKJ8q06QsOFOuN0BtqaU9Ct9DlgC/RugHHo10
-	 9k+LNJ+NMJ5AEaj5Hy0+t3oPgF/3ZcEWn3ug2YHUoXy/qYxmq5BtSIPoc52L1MtWLw6Ud
-	 EjGra7DBt40V2gk566SmXvVS3v9JXf9Ln3jzY/B0Q8PGG41xq+Mh5sIalXyrYHtsYvprh
-	 j6Y3R63oMBpC7iZBo9iN6eE/d8ro30I1bbyVFMMUnhhI9IOCZ/qHK8V8CVVplxvkckt4E
-	 NsxeBI0CFWTHk8mFQkYjo8xeKB2i4Y9VeQkVGFXc2F2kqMALIaCoXDk87ECMDzL6MAA==
+	t=1797878320;
+	b=1Xk4pyuun1UXh8tC3CEhr34CyqYrhGRS19NNVa8Ie6wwP/7TykqsjA7tc9rPBtfrA8Su
+	 YphBYJvXLgdlb12bqI35xdHb3eWRoC5iP9tUdztffbIofQm6HNFEMQLH/xTrAERpBh0d/
+	 R60XJgGjjid7+ZT9mJ/3m/aiaG/Q+Qinob2cwwKGFwOczo+lKk/76YJh9PaiKX8Icqznk
+	 cprjs2eSxCeBDKfqi8pJQMcwLuLjIx8TUyyW8Zv005Vp12K8nnLI3C2vF7+5+Y0ZGG/G8
+	 HA4Ar7XQjpEe8YK/L+yGeQP0YxrnWNelQTDx71SW3VapBZAVMkKjlS/JHugkhydU1xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878224;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=zRtax3kEooNjc58hgMgwh9XgS9nypoQt9UvXPtfrD10=;
-	b=qo4cgPGMY+pfnCfJqwZtD5aoBUEhezhZjMGkRDMSk3ZwFf8/ZPUE/lLyJNI5uADVGhuH
-	 atL/lXjhOQiSL6x36y3smUwPRRlkx+N7AdDh/kUuwSdIyQsAlNdxGUsOrLHBNiOumq92b
-	 Uo4yytxWUL5QTAr+HxcF8/+MIs32oYsa4Sdzx5Dr5U58Eq+Unn5Y5k+3yuo3NMpyD+sET
-	 bBFWSNDqWfOkp0W6EiCKefPuxBSQMisufZaTx2O6GVgJ9VbPam0rYUlimJAtL/oe2Pddv
-	 fqzsB+gleS71O71umS/4XGlL4o0qjvbBY/wzwNed18QhBd8x7sEBaO8Kk49AlBkILmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878320;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=1M6ECug9YO239+XFUnEJy7BZo0ePcskwkuSwX3XBqb4=;
+	b=e1iDCtHQl/VP31+/CZiFeB9eCpc5eNBvCpdb2xCzUIv7BOtqAGo3jIBC3n4vh/y2+IeQ
+	 gb75syWP1XJkkvTQ9V7aiJLJqYk+vTrniYQjxNuWEOIUkilVNG7FzvtmJd3GvKANYTuL5
+	 A+l09K05FvWxbn+erqUWCzkU8YfsMv2D52E/HDP4tkahae+pFpmNqMqtK/WDIcn0dfdOa
+	 V8/aCsX28utF3UUrrxHhQb4kITD7Mgp255QjSIuSdvSFNF022oc/5/UxQrW64DRPpbfFH
+	 nQVeu4zpHXdg8jrtPaCgdkq6fXAi5TGlL8jgoUgcXN4Wfakhq7MFoUzP9ttbOKDSeLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hhJdyZIG;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFlkjvVa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910B7606A337
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910B7606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC8260726D8
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 18:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hhJdyZIG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797878222;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zRtax3kEooNjc58hgMgwh9XgS9nypoQt9UvXPtfrD10=;
-	b=hhJdyZIG9VXqH5HTR825iy2Hjo5y9Fq2B2LHJoVYeeAYQK4QIP/Zbca3fQXGpXAP3Fa3Gw
-	gVQCOR34gAkpX+2laiBhtfTmbEO7vrJqCPf+AusS9k2CeC593NuWX8VWIdgFrLkKy0UfR7
-	/V/M6JRTEQ2QK+jCMdb6M9vlaXoqCZI=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-269-wlMoIKtrO4ODLiABd2irqA-1; Mon,
- 21 Dec 2026 18:36:58 +0000
-X-MC-Unique: wlMoIKtrO4ODLiABd2irqA-1
-X-Mimecast-MFC-AGG-ID: wlMoIKtrO4ODLiABd2irqA_1797878216
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BB0FE19560A0;
-	Mon, 21 Dec 2026 18:36:56 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 14C131801A62;
-	Mon, 21 Dec 2026 18:36:54 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Cc: seanjc@google.com,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	amirmohammadeftekhar@gmail.com
-Subject: Re: [PATCH 0/2] KVM: nVMX: Missing VM-Entry checks for the HLT activity state
-Date: Mon, 21 Dec 2026 19:36:53 +0100
-Message-ID: <20261221183653.204507-1-pbonzini@redhat.com>
-In-Reply-To: <20261221160439.2262126-1-amirmohammad.eftekhar@cispa.de>
-References: <20261220151450.601605-1-pbonzini@redhat.com> <20261221160439.2262126-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFlkjvVa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B461F000D9;
+	Mon, 21 Dec 2026 18:38:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878320;
+	bh=1M6ECug9YO239+XFUnEJy7BZo0ePcskwkuSwX3XBqb4=;
+	h=From:To:Cc:Subject:Date;
+	b=AFlkjvVa1wI2vCtOZmIkXcRJIJbwNLzDmWbTtGtOeQLFQLmZTdqiecdxgXNBI7DkO
+	 6PrFkpFAB2qHz8KGscj7rFXKtZDgTCxrUXou11JAZboEJUH+eBZ2B2WiUWvjVdA71M
+	 eSLVen20KNh/8tXoYljK6bOTwW26EMbKetsUGYnDyqDOxIp+Gr7uhoZXsyZov7dqlg
+	 U7l8qXedctceumBWpqRooCY+ePhJXNgWfL6Ie3H0TddMgCdLKuvP3ZnMmvyeiueJHt
+	 IP81GTw9PM3ZydVa5FLlXkXlnYZHzYJkKCIaszuD9J5d+GfRBBk8OTWuc3/scldz5u
+	 qB7kxdrYhgHFg==
+From: Mark Brown <broonie@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [GIT PULL] regmap: Updates for v7.5
+Message-Id: <179787762766.823803.16920833390627176564.b4-pr@b4>
+Date: Mon, 21 Dec 2026 18:27:07 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,22 +55,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4300; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=InAqSAewqf9iMXh2JSuGEDSMUdWjiYhBOwVIEi+PlqM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLI1i/TWbTsgvf7Gi9Z0m7nem/cV2hbLXFinrPuuQ9iv+
+ GHuxHNlHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZgIPw8jw46wroc3dm2e9rb+
+ Wm3Cw7yLH916ju2bb34tL9yzzufWk22MDNP/LTyvvWFl1L5Kv8aTjA9emcs+2JfmF9Ogm1y+3Mz
+ tGTsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 21 Dec 2026 17:04:39 +0100, Amirmohammad Eftekhar wrote:
-> Hi Paolo,
->
-> Thanks.  A single patch makes sense, and so does moving the tests to
-> kvm-unit-tests.  Please go ahead with yours; I'll drop v2.
->
-> It overlaps with my v3 "KVM: nVMX: Add the activity-state cross-checks
-> VM-entry requires" (the STI/MOV-SS and wait-for-SIPI checks).  Should
-> yours replace v3, or should v3 go first with yours on top?  I'm happy to
-> rebase or drop v3, whichever is easier for you.
+The following changes since commit aebb7274476403040d582c61478df8f4a7bf9cd3:
 
-I think I'll do a single patch, it's not large and it's a single section
-of the manual.
+  Linux 7.4-rc3 (2026-11-15 14:30:11 -0800)
 
-Paolo
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git tags/regmap-v7.5
+
+for you to fetch changes up to 91c93871bc4f958ad8b2d930d70d08c2fcc5c920:
+
+  Merge regmap/for-7.5 into regmap-next (2026-12-09 11:53:23 +0000)
+
+----------------------------------------------------------------
+regmap: Updates for v7.5
+
+This has been a busy release for regmap, as it has been for many
+subsystems.  The bulk of this is random cleanups and minor fixes but we
+do also add support for skipping locking during shutdown operations to
+enable the use of I2C and SPI regmap devices for powering systems off
+and some regmap_field APIs that are more ergonomic for some applications.
+
+There is one ASoC patch in here, we needed to fix up some missing
+configuration in the nau8360 driver to enable better checking of
+val_bits settings.
+
+----------------------------------------------------------------
+Andrew Davis (2):
+      regmap: Users of REGMAP should imply the needed support
+      regmap: Remove no longer needed help text
+
+Andy Shevchenko (4):
+      regmap: Add REG_FIELD_GENMASK() helper macro
+      regmap: Switch to use kmemdup_array()
+      regmap: Defer assignments to the later in some cases
+      regmap: Drop duplicate ret assignment
+
+Arun Iyengar (3):
+      regmap: mmio: Don't attach the clock if clk_prepare() fails
+      regmap: Don't free the bus context when devm init fails
+      regmap: mmio: Free the context if regmap init fails
+
+Elkin Cruz (1):
+      regmap: guard DEFINE_FREE(regmap_field) against ERR_PTR values
+
+Mark Brown (11):
+      regcache: Validate bounds of regcache drop requests
+      regcache: Add test for bounds checking of regcache drop requests
+      regcache: Validate bounds of regcache drop requests
+      regcache: rbtree: Restore async flag when exiting on error
+      regcache: maple: Don't overflow the register number when inserting
+      regmap: add APIs to bypass regmap_field and work with reg_field directly
+      regmap: 2nd clean up and improve __regmap_init()
+      regmap: Fix bus context frees on init failure
+      regmap: handle values wider than val_bits consistently
+      Merge regmap-linus into regmap-next
+      Merge regmap/for-7.5 into regmap-next
+
+Nathan Chancellor (1):
+      regmap: Make reg_field's definition always visible
+
+Peng Fan (10):
+      regmap: fix reinit cache failure handling
+      regmap-i2c: keep bus raw write limit when applying read quirk
+      regmap-i2c: fix write limit clamping for adapter quirks
+      regmap: deduplicate fast_io checks
+      regmap: factor out regmap_set_lock()
+      regmap: factor out regmap_init_ranges()
+      regmap: factor out format initialisation into helpers
+      regmap: drop regmap_bus::free_on_exit
+      regmap: use cleanup API in __regmap_init()
+      regmap: kunit: add test for regmap_bus::init_limits
+
+Raffaele Tranfaglia (3):
+      ASoC: codecs: nau8360: set val_bits to the widest register size
+      regmap: mask values to val_bits on write
+      regmap: kunit: add tests for values wider than val_bits
+
+Sebastian Reichel (1):
+      regmap: Support mutex-locked maps during atomic shutdown
+
+Thorsten Blum (1):
+      regmap: Annotate regmap_access_table members with __counted_by_ptr()
+
+Victor Chernyakin (1):
+      regmap: add regmap_reg_field_* APIs
+
+ drivers/base/regmap/Kconfig           |  24 +-
+ drivers/base/regmap/internal.h        |   1 +
+ drivers/base/regmap/regcache-maple.c  |  25 +-
+ drivers/base/regmap/regcache-rbtree.c |   4 +-
+ drivers/base/regmap/regcache.c        |  13 +-
+ drivers/base/regmap/regmap-i2c.c      |  70 +--
+ drivers/base/regmap/regmap-kunit.c    | 172 ++++++++
+ drivers/base/regmap/regmap-mmio.c     |  25 +-
+ drivers/base/regmap/regmap-spi.c      |  66 ++-
+ drivers/base/regmap/regmap.c          | 786 +++++++++++++++++++---------------
+ include/linux/regmap.h                | 115 +++--
+ sound/soc/codecs/nau8360.c            |   3 +-
+ sound/soc/codecs/nau8360.h            |   3 +-
+ 13 files changed, 828 insertions(+), 479 deletions(-)
+
+-- 
+Mark Brown <broonie@kernel.org>
 
