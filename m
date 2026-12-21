@@ -1,89 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816041;
-	b=TjJQ9QN6AZuaCMWbOj6U7xzcno31sdMXpjzTcBiheKuYEkEP2YDdcBYz5cCfQrN57/kt
-	 hphFvpTKl6oPoTFfdCIyA88tP2Nlf88v+eJWPf7oGm95xKd62sv9sAwkSUmz5DYONY2DN
-	 rmGrz83VKqOH0BpZ096zcUU4p1jeP2SY5SnmYRe0wO8vAoOjmNXoq4+pZJfcos/PcBkZk
-	 ZIMNZNFeqBeYLRFg3OZ8N62AaFZsFw/gNMe9QsPuTWZorA/I04sxNV++IiyRVUjpFwRPU
-	 0Zmm6j797BNO2FvRGs3gnxPFmpqmthS+D0symRucvVvdZBZcW+s8VkknxnytHpYMeFA==
+	t=1797816203;
+	b=lguDYUNst7Rj5UAzbO4AOuV4gT4WSA8gAQjWV9lqejDFaTn8wX7O4gxr7czlybfjvb4R
+	 HqTLmqzOn5TxVY+GUghVRddoWx4DUe0ry624ARh2vnqlvBTjvtbRJR7cVyqbSETb7F90s
+	 GvLLt44raTDZgzI+nMXaD3SXzz+OLj7JgReSyfL8QCpJqAmTCa2FVhlZz2dp4haDHOYRM
+	 4/hI021U3XxA9uW7+PDhISrAVZ2fQRKj+Y3GqMXik5lVJxj7JvkVA7BOZytshYGFoWfqC
+	 S9qOLyJ4P6ETBpDYS1059mIUSaffLJtBGNOFdxINxjgJUTcDYwncHuYxMJ1QO1Pg5jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816203;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8oCJQwFlO2Cgt4EcwYooM+BmgX+rsGCZBjApq398cNM=;
-	b=tc5H6fOWPiHaYPhq5I7WJM/bQpB43aZm1nZkYFXb+ZEDy+GvNgkh4YkOPgtDMxm4TzLK
-	 UZx95GSMZxInu2/SrNxwxcNzIIwNaXC2bgrCqG8pPN4qXyvvFmc9TeHRPWW2hqeqm+cqd
-	 2YSmy8gNMnEf9e49OPRXOlWxTgfdJJW9YKsy/W12ywX9uyLcKnHUSNsdEiPE7k8KM4BS4
-	 nvuaX8ThHTTAGVyfkafay2kCabv+835TPJTlcYpUpbSwtuf/lkTBxUTWdbOvbccNyF+b6
-	 iqWC2QQv1lgQAJXtJrjZAwokqauDOxAyqvy5csGBJq5E7Rel9wgihz0MF8uhkIHVgPg==
+	bh=wkWa8bih/Lavz5nXNa+VKOmRQSCB+PNYOTOhczGxHDE=;
+	b=o+DBLYCJZm2Yo42W+FQtgj2YGiiDGQKJpH/XD9cKUfv7cvv4pliBl7kREf/tB1hsI++7
+	 Qy7ycysfA0+EVV/hr7HMeYp7B95ZoNuu5ZBJfj6K3HloG+8zTbPYD4yvjc0LPJR3jeYhW
+	 3HIdRjizFdOnvkNQvtp+Lwb44T39iILSxwR7AJxXltTSMkxhzapBm59X545MyFSLdX9Iq
+	 ebUw1UxeKfAatYn8ZIwDEzFJ9oHTdl504mafadQnEuBPQQhrJ5tzhO7vEvXQ1ig0Sj85n
+	 gQsk1obqgrUnm20CHerk0VsviGVJPqNg0/m7VsllDd2NZZ7QGrgqEMQZ4Ao+jMUHA/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dog9WURw;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufE5JNrn;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F441606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:20:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F441606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCF4606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 01:23:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCF4606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dog9WURw
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9247e9ce88cso9121436d6.1
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:20:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufE5JNrn
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-923e49b8d97so26028616d6.3
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 17:23:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816039; x=1798420839; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797816201; x=1798421001; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8oCJQwFlO2Cgt4EcwYooM+BmgX+rsGCZBjApq398cNM=;
-        b=Dog9WURwaKHT+xvzbb/WenGy9Zo1GWAirxDYUQrc+ze14toAIWDnzb2UyJRV3mars4
-         frb6xPwpLUt/i0ufu55i1piKPsy490Fd3eBq7lJlxCw8E4N5QU4MmABSzJWoGOzHn4aq
-         q3JnPC31NbB9LZLfP+hBwjvgZn918piPa82ocLABzSQ1SHiUu3WDCS7Ceg33oTYPXPK3
-         vmm9so/X4KE3qTeVbeKWXRRsLmv/o2Mt77mHbVVbqzFgPmpM5LDUhKC/3tPuP+PGRuGR
-         ho/OIt4M9BpoHiVws9PKx7Ie96nwBklUUU3IR/oR6LjI8VsFdex/PWb+NQ/77uS52kq3
-         jc1w==
+        bh=wkWa8bih/Lavz5nXNa+VKOmRQSCB+PNYOTOhczGxHDE=;
+        b=ufE5JNrnescOWw/YfB5Rk0dX4dzBIzSkReJWMlbsB+4mhRGduAKiMsLUi3ZBNDnNZh
+         yDJlRjsH8zyNgOX1mrGKCHcuNlH2jkZF0SvIMT16pYxdIVXubbv7OFWPQBzVZ9SLA2rv
+         95A3MxVHWe6LeAMBpT1nW3T1ByS90/SjDBB2idryrvlfknnEbMf/7GUq8SqT6wD5XY7f
+         97xsV07ay8BBf5C+SkcMXGvU2m2oWqvxA+Puafh3cP2oYfFrokDoaXldNdNQnPRp0PYM
+         0HnkdXXYEeLRj8zAPXi6rP7tN7f3TsS27lK6ioTcGjJktXZRwdsnAJvn8vEItG8W19VW
+         NuNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816039; x=1798420839;
+        d=1e100.net; s=20260707; t=1797816201; x=1798421001;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8oCJQwFlO2Cgt4EcwYooM+BmgX+rsGCZBjApq398cNM=;
-        b=ZaZeZE4IPmJFYR9Ra6F/YsJz9YvLER71gpffoDIraeRBefG6bqWinMulMhmkOK5S50
-         h4mx6Od/mf8Afzni7VufRZiSJugC+pHqqwiQ1uJ1ArcHNzWF73Wz2egZNaaXC/IvN0CN
-         PUIia7LF/e5IU8wCijlvHPV7bM9SHRBwCnhQb9PcjHG7Wjq5ChympCPlL1hr+goC+XZX
-         2wFaT5oBzaxE8RU3HEDNYqn/EqXZk7/jweFdIJksBdhvcnWsPKHtegTCwdSCqKIuDcmY
-         ZIwNkIQFxnP5qwqvBNtc6iszsh0H1XZ2pQdA639ZD7WW6UiK19GP9acMFoHhGQZmA729
-         cKig==
-X-Gm-Message-State: AB4q+uGbHJzd4Hy7e971juFsvdASaSMzAIloJY4qioamSsr9edmXmpvn
-	LsbxItXcnb0pDrXsu/QlQubT5FxxR7gfPzm/A6Voj6jx5baFn+roKGo/fgBWvg==
-X-Gm-Gg: AZFdTZcmVeVFp2X2PCKhezEPt0X5HuJSFcfFddj4+/knNbKz8txdMnfbb9EXwAp46Vt
-	nKCiGpMcOQoyV0hcq7jc733sYEcfvnBIqL5rGOiD+G6SH5PvFvyqaOqVisZRnjGFgpNqAnJYeLj
-	tEHhumHwAGAv5I5P0dvDIuAu8AQ90KfQ6BB/0EDb1l0RBRvfJ/RNajtqoYnJFKErpa8CSR74+d6
-	OHYOHDDqe12k9I/3x1AgXbT+wW2rH73tWdXtGqPP464kB2ykZh4BqL+ISV4UunvnXJkug/2u2YM
-	VN1oTt4Sbi09kPAkUiQy6DOcFtLTh8f1vxxrOuC6iWUvAOBg7YNgNbGbyIAOeawU/UW5gCd7ty1
-	3QBUlKRARdA1rAFm3KyhU36I6UJSaeBKmtBlL7XnsUZdveNpnqqOWhLtLFnSCvTkjI28Q9ID9ol
-	jw1QowCZ1UdPFhygnobRApoHAu3/TCMk4co19PSP2FCLqdPvESjFvkvmKCmG6EIoZm0Lbw+qsHJ
-	LX//M69G64w4O/q7CZ/TdxQWYJ5pN4tFZqhifVCtUfP4UFqq908XEp5qxwMV0T3haMwVBl+SQut
-	X7Ar41JRSHhfIs0w+XCMDlg4GG7JPPn9R1Te681R64xirYVrjOC6S3Q0YUQsMA2Y2kualAJiuDH
-	d/H8tRqNJB6ARjIi45sjwjOWO0KQnRg==
-X-Received: by 2002:a05:6214:19c3:b0:924:4b32:c4d9 with SMTP id 6a1803df08f44-92471df9707mr120711246d6.52.1797816039571;
-        Sun, 20 Dec 2026 17:20:39 -0800 (PST)
+        bh=wkWa8bih/Lavz5nXNa+VKOmRQSCB+PNYOTOhczGxHDE=;
+        b=rP+7klSKLNutzrtB8beo/p6VAsg3522bB/K86w6JbJ3L6jBrWskvzp1xNI35xl/35q
+         yuEyGu4oO3ZlFtIESCRWSI0OsdcUgJkXKWh3ttYdg+AXDWDL/keYiq/mAAaZUWX9sjHu
+         6mSH+D9LTEB/HPKRnv1T9A3CMNFQmf9pvcYBumLdEH7rI8wSnyrD4IfCXJM8I42Ls0eM
+         QOh5fnK0vWBdq0nei9wtkp1xhnJaLLuKv4fRb0DHLU6/20CyFe8n0fopyeMvg9QdyRLi
+         4o4Ai3yUHYgddl+Ga933Dg85CURUwFEB+5pqIvMDeYyFL/Ahy18I4V+3G/LJpaLXPggd
+         190Q==
+X-Gm-Message-State: AB4q+uGPvcKS05U86Up+hp8OCShe9xD7eVTeJskV34q8TTcqr+NczhAv
+	Ro7PyKD6XPE8JYjcCdHnYFF60M0nfyZloNNKazLMvXDlk6qZSYrdIHVn
+X-Gm-Gg: AZFdTZd0twx1YsHMclWgGzEYNaZlzvxAxUuDUwHqimmZozGi7NSzk09WUNLyhUpNO2a
+	FkUinqpG+w94a24hP+1lFAFYOFjuJ6oEtpDUdarhCKpZo0NX63bqkj1QCZSnFx3D5FAA9OaYZ1H
+	7KkKPMjSBnu4VEohyF0TV9LoYayp0et5VkBZwtbfqFgxsCvHAZAf+laM2i7fHLkfWlF3/QiJtxR
+	DruPBXPhVqS8wXu9WAY1VDAbnzGGyJWVUsaPabyZUTQjAoZ0iJkX1txq1XKYoai9qbLwD4EH0QE
+	zy/oXDO7m/3eRmIX4XcOvATP9v4eSiJOaN4SfCN+wcclDsJBlE3ZyAzHWnEooN2XfFfaQhTDx6c
+	9nEYo82QzZyhij1aMl3BdzwmTVGAWynCDTlSFJKMMR8w1wtgReFROt4qOPIlB8hMQgOoMBZsjW9
+	a7Twz/8WuT0EAtWS9qc9V5/p+4PkrY+NoWDrmzo+zxTCMSSv3bt91Ie6tENc/3KOjEuk6Z+C5Q4
+	ubJWTPYE/BpJu/3haXrug8QokGKsr4WFfrUGU9t7RqUFgu0ohK2s4QW2ghpV76GYaClR0WkPSrZ
+	8ZgaXI94TDX2Gjn8wi2PVrCPvuXtXDZSUanWu4rotG/NHRycSwhmIIHwISee+/JsV2//7HLHjlF
+	17qRV7bMkaDqN3dL0u3KCyFg2Ds3j05XDFnpo58V4RdRJ0+V4SvY=
+X-Received: by 2002:a05:6214:3d08:b0:924:8fab:cb9d with SMTP id 6a1803df08f44-9248fabd07cmr27126426d6.48.1797816201536;
+        Sun, 20 Dec 2026 17:23:21 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef40781sm42457836d6.38.2026.12.20.17.20.39
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm37273506d6.9.2026.12.20.17.23.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:20:39 -0800 (PST)
+        Sun, 20 Dec 2026 17:23:21 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>
+To: Brad Warrum <bwarrum@linux.ibm.com>,
+	Ritu Agarwal <rituagar@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-kernel@vger.kernel.org,
 	Yifei Gao <gyf161023@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] HSI: omap_ssi_core: disable runtime PM before removing the controller
-Date: Mon, 21 Dec 2026 01:20:31 +0000
-Message-ID: <20261221012032.21172-1-gyf161023@gmail.com>
+Subject: [PATCH] misc: ibmvmc: serialize VMC_IOCTL_SETHMCID
+Date: Mon, 21 Dec 2026 01:23:13 +0000
+Message-ID: <20261221012315.23719-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -96,66 +99,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Removing a port queues an asynchronous idle request for the SSI
-controller, from the port's final runtime suspend or from
-pm_runtime_reinit(). ssi_remove() and the ssi_probe() error path call
-pm_runtime_disable() only after ssi_remove_controller() (and, in
-ssi_remove(), after clearing drvdata), so omap_ssi_runtime_suspend()
-can run on NULL drvdata or a controller that is being freed.
+ibmvmc_ioctl_sethmcid() reserves an HMC and sends the open message
+without any locking. Two concurrent calls on the same file can both
+see session->hmc == NULL and reserve one HMC each. The first HMC is
+then unreachable from the session, so ibmvmc_close() neither closes
+it nor clears its file_session: the HMC is leaked, and a later CRQ
+reset writes through the stale file_session.
+Both calls can also pass the ibmhmc_state_initial check and send two
+open messages for one HMC.
 
-Call pm_runtime_disable() before ssi_remove_controller() in both
-paths. It cancels the pending request and waits for a running callback.
+Serialize the ioctl with a mutex.
 
 Found by static analysis.
 
-Fixes: f704e1103e05 ("HSI: omap_ssi: fix module unloading")
-Fixes: b209e047bc74 ("HSI: Introduce OMAP SSI driver")
+Fixes: 0eca353e7ae7 ("misc: IBM Virtual Management Channel Driver (VMC)")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
-Should be applied together with patch 2/3: once 2/3 is in, every port
-unbind reaches this race.
-Compile-tested only.
+Not compiled: no powerpc cross compiler available.
 
- drivers/hsi/controllers/omap_ssi_core.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/misc/ibmvmc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/hsi/controllers/omap_ssi_core.c b/drivers/hsi/controllers/omap_ssi_core.c
-index d0269793d..ceaa71e68 100644
---- a/drivers/hsi/controllers/omap_ssi_core.c
-+++ b/drivers/hsi/controllers/omap_ssi_core.c
-@@ -536,8 +536,8 @@ static int ssi_probe(struct platform_device *pd)
- 	ssi_debug_remove_ctrl(ssi);
- #endif
- out2:
--	ssi_remove_controller(ssi);
- 	pm_runtime_disable(&pd->dev);
-+	ssi_remove_controller(ssi);
- out1:
- 	platform_set_drvdata(pd, NULL);
+diff --git a/drivers/misc/ibmvmc.c b/drivers/misc/ibmvmc.c
+index b31efa87e..7c9a8c0c4 100644
+--- a/drivers/misc/ibmvmc.c
++++ b/drivers/misc/ibmvmc.c
+@@ -26,6 +26,7 @@
+ #include <linux/uaccess.h>
+ #include <linux/io.h>
+ #include <linux/miscdevice.h>
++#include <linux/mutex.h>
+ #include <linux/sched/signal.h>
  
-@@ -551,13 +551,18 @@ static void ssi_remove(struct platform_device *pd)
- 	/* cleanup of of_platform_populate() call */
- 	device_for_each_child(&pd->dev, NULL, ssi_remove_ports);
+ #include <asm/byteorder.h>
+@@ -40,6 +41,8 @@
+  * Static global variables
+  */
+ static DECLARE_WAIT_QUEUE_HEAD(ibmvmc_read_wait);
++/* Serializes HMC reservation and the open sequence in VMC_IOCTL_SETHMCID */
++static DEFINE_MUTEX(ibmvmc_sethmcid_mutex);
  
-+	/*
-+	 * Removing the ports may have queued an idle request for the
-+	 * controller; make sure no runtime PM callback can run once the
-+	 * controller is torn down.
-+	 */
-+	pm_runtime_disable(&pd->dev);
+ static const char ibmvmc_driver_name[] = "ibmvmc";
+ 
+@@ -1222,6 +1225,8 @@ static long ibmvmc_ioctl_sethmcid(struct ibmvmc_file_session *session,
+ 	unsigned long flags;
+ 	long rc = 0;
+ 
++	guard(mutex)(&ibmvmc_sethmcid_mutex);
 +
- #ifdef CONFIG_DEBUG_FS
- 	ssi_debug_remove_ctrl(ssi);
- #endif
- 	ssi_remove_controller(ssi);
- 	platform_set_drvdata(pd, NULL);
--
--	pm_runtime_disable(&pd->dev);
- }
- 
- #ifdef CONFIG_PM
+ 	/* Reserve HMC session */
+ 	hmc = session->hmc;
+ 	if (!hmc) {
 -- 
 2.34.1
 
