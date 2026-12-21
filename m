@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875108;
-	b=nzhXhvNae4UcVL61IiAgQZzo6Vc5957f4hQknWbzRfVMGtYsi92vhU23gGRSeuPW5DcV
-	 3HWD/Zk06g3rzffTYYU+1N+aZMxJvkpl5sbDbd8GFndlH3JQCubE10NxaPIRuGwXRaf3f
-	 vHoPxvcyCWh6JqWEv46jRH16C/x+7P+O5v7ZKBpXH5Z9TlbkJ8u2XKLT6pDKxEDfmlIAo
-	 eQ02wDE98ykahiYEDIRA48WGOGeSlIBzYRTyO5fvKpDOzbxWIasZoAOIZIldJCnjJ+6Jb
-	 Tjp+dfgkTdVSRDf8z+SWHRZT/+ZskgbgsD+KuI8zdIIcS7Rl/P5AX2Ocy2Q9FfHshLg==
+	t=1797875104;
+	b=gP4dMCIQdR0cDYIkLjHl6YvsQS3nPTEwMIvCV26/lmCic43qC8oAmy3x3sux5p05LZ70
+	 1A54jgLBGFWHc50OVs5LuFLq9zeTjnuGGok5nECOsUvRMOCqSF0iPWQOj22iEBsSiAeiQ
+	 SGGPX+KEpCkAdYda3u3a946DM0fIDUv7xbF36v1WNTzdrexQLHcv3xe9XoSLUikWw7rnr
+	 HlxxKy7opAQ1j8LsMmtewuEfygk8ds6TNssdhoYbgyKAo/6c2/aEc3snUuq4aTfDY68Oz
+	 c9EviutYcXBA20nD0NE8+FUaZg0nFoAmLoSZqM2amW9J3+6tM+f0d3IVb/4nWizt+Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
-	b=NaZPIHy1Hpm0qeazQZz01mac26w5DFhARAPO8HHC/ce8jnkq2OWdBRWfB4kPuU3UwkBB
-	 7jXDyCHKpZwRuKzdJM38uWBIxJo2OMFWVp+edhNuT+mjgtGT0upwWTdP8iMpCvWonRe+J
-	 CUvRaybVRzhxFzBfl1zKdFAXiczgw/0tOPIVMGUF6nOwnU+cQMwlaPay3EXn3EgkOyjKe
-	 NgJcEJxa4rNvgmhNKoF8VDUj0ExI0peoUoypRlUSTd+GcQFjJ2goOe0EwRxUg4FaommfB
-	 s4HyTErqu4MVKRGnAIna0XFGfpOGEXqcw6IW/nTOS2u/ULMTMuPjoiMvMvG6Kjyvtug==
+	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
+	b=M5VEVMIUJU2dF2C+T9cWeQofwAejMRhqE5GJceeSSu4M0HfDHx0mbcnhfRkwSTrjRN1h
+	 wtvoxNlMHjmIDxdvw2GQtVM2ATf3oW8yMlS7kH5FGbHlqRC9Jjwe1fpQ8YMtnV8zQuSGY
+	 n80S0XwOOluj6lLApj9sL5ACr+tFIiGjhPZ4jG5LlC1cc3a4RgL8wNsE+13A48wA8iKNm
+	 OVWeoxx5Y6DSD8BdrMsGuD8zezvhLQMHqDA6rWTKWbBmrN10Agbcsq9DA78gYQnZ1JW0y
+	 smXbRnRuyMypJFDKnPg+HGt7vK8Hh8E6iE8kcc2BZJ1zDX6Ee8gLeaLT7vMk3nSfs/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WU1ftt/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A393760CC0AB;
-	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2860CC0B1;
+	Mon, 21 Dec 2026 17:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4276F1F008B5;
-	Mon, 21 Dec 2026 17:45:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1ftt/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334041F000E8;
+	Mon, 21 Dec 2026 17:45:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875108;
-	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
+	s=k20260515; t=1797875104;
+	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LRDhYq6LbOKRBmU39+6CK4wQ3dhqTG0Lo7aLFA1dDjtkO22bx0eGD7P0y2BfXUyns
-	 4l8LVFfxsCCicvyblRsmADBpNEilj7y7lFfw2jeBQ2WSNVeWC/TQEGcuBnjH7M06qN
-	 l31vv/DpTAwiiL7KggkErLa5CCv3hJVmducUkAIZ7R/jn9Y+YUDiZ44JnwUy/ViHnY
-	 Jrl8uAtn5tggJLFc/OdG8pggudkGcYJ/WcJzj1il76PTzbuj6dwGbIr0oc3xlEtysy
-	 y3O41yn4SFgOzhKp05ibDeM1N+r/t/Y06moIvCZ0GbBSy+9zi3fjg4LC1SiBn21e27
-	 PIABg+tB5qw5g==
+	b=WU1ftt/vM74Zu9oeoc/TXU2QrbAe/ANEX9CbdkseCU241MCEaZUqW1QO7zAmSFuOk
+	 ZtoCxfH39FH6Let09DwPSN77xU6KY0MGpk0um6F21XM1b2ng4Ln844jL6kcFrn5TZa
+	 D+JkpKc0UGBeXT+hackfRJrwtjMcI1QtZXvgDF4rvVbAJj2JiAcNlxeToDZNU/fKEI
+	 UxHzNVBkBMJwLMWSGppV5LzLAhIUAcBgM2GjpE+NHV04HOkNjnibO8lAzzZlEeoDbX
+	 //t9lpc7BO7nWFjvFnC+8OUrn9opveVzWsQTosE3yOilha4YnydL0Y0zoYzTLNG+uU
+	 UzshHAWNpGcgA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	sound-open-firmware@alsa-project.org,
-	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:06:00 -0500
-Message-ID: <20261221171316.1184659-1045-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: bestcomm: use devm_platform_get_and_ioremap_resource() to simplify code
+Date: Mon, 21 Dec 2026 12:05:58 -0500
+Message-ID: <20261221171316.1184659-1043-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,290 +70,398 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 3531143e9cecf9728bf93a94eef0622ad2fbce53 ]
+[ Upstream commit 0a8dda0a15d3926422d286567f945a05328a4ac6 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+Replace the open-coded resource lookup, request_mem_region, ioremap and
+the manual iounmap/release_mem_region cleanup in probe/remove with the
+managed devm_platform_get_and_ioremap_resource() helper. This removes the
+now-unused error-unmap/release paths and simplifies probing.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fix a resource size mismatch between allocating and freeing where
+request_mem_region() and release_mem_region() hopefully use the same size
+but is not guarenteed.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3531143e9cec` to the checked-out **Linux v7.3.6** tree. On
-MT8195 Cherry boards, the driver leaves the DSP’s coherent DMA pool
-attached after unbind. A later probe of the same device can fail with
-`-EBUSY`, leaving the SOF audio DSP unavailable. The one-line fix
-applies cleanly, its prerequisite is present, and the patched driver
-cross-compiles for ARM64. [MT8195 driver](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [DMA assignment
-check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
-
-## Verification
+**Backport `0a8dda0a15d3` to the checked-out Linux 7.3.6 tree.** Four
+in-tree MPC5200 hardware descriptions reserve `0x80` bytes for BestComm.
+The driver tries to release `0x84` bytes on removal and on two probe
+failure paths. The kernel requires an exact range match, so the
+reservation survives cleanup and a subsequent probe fails with `-EBUSY`.
+I verified the size on a PowerPC build, tested the release behavior with
+a synthetic resource, and compile-tested the backport. [Local
+driver](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:413) ·
+[Resource release implementation](/home/sasha/linux-
+cve/kernel/resource.c:1409)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `ASoC: SOF:
-  mediatek: mt8195`, the action verb as “Use,” and the intent as
-  releasing the device’s reserved-memory assignment on removal.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, the `Link:` below, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailers. [Commit’s Link trail
-  er](https://patch.msgid.link/20260902194712.2003414-12-
-  mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The author identifies a missing release on removal.
-  The message gives no affected version, observed failure, or
-  reproducer. The `-EBUSY` consequence comes from tracing the local
-  code.
-- **1.4 Record:** The neutral subject describes a real lifetime fix. The
-  old call creates a device assignment, and the MT8195 remove callback
-  never releases it. [Remove callback](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `dmaengine: bestcomm`. Action verb `use`. The
+stated intent is to simplify probe and removal with
+`devm_platform_get_and_ioremap_resource()`. |
+| 1.2 Tags | `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>`, `Link:
+https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com`,
+`Signed-off-by: Vinod Koul <vkoul@kernel.org>`. These are all the
+trailers. |
+| 1.3 Body | The author identifies different sources for the reservation
+and release lengths. The message gives no affected version, field
+report, stack trace, or reproduction. The local code establishes the
+failed-release and reprobe consequences. |
+| 1.4 Hidden fix | The simplification also repairs a resource leak. The
+mismatch described as possible in the message is present in the checked-
+out board descriptions. |
 
 ### Phase 2 — Diff and mechanism
 
-- **2.1 Record:** `git show --numstat` found one file,
-  `sound/soc/sof/mediatek/mt8195/mt8195.c`, with one insertion and one
-  deletion. The only changed function is `platform_parse_resource()`.
-- **2.2 Record:** The single hunk replaces
-  `of_reserved_mem_device_init(dev)` with
-  `devm_of_reserved_mem_device_init(dev)` during probe. Both initialize
-  `memory-region` index 0. The managed helper also registers a release
-  callback after successful initialization. The subsequent index-1 DRAM
-  lookup is a separate operation. [Driver hunk](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [Managed
-  helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** This is a resource leak. Successful OF initialization
-  adds an `rmem_assigned_device` record to a global list. Release
-  removes the record, invokes the provider’s release callback, and frees
-  the record. For the coherent pool used on Cherry, that callback clears
-  `dev->dma_mem`. The physical carveout stays reserved. [OF assignment
-  and release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
-  [Coherent-pool release](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:358)
-- **2.4 Record:** The fix leaves setup and error propagation intact for
-  the affected configuration. It adds one small devres allocation, which
-  can return `-ENOMEM` before the device acquires the pool. Later
-  managed resources unwind first. One minor difference outside that
-  configuration is that the disabled-OF stub returns `-EOPNOTSUPP` where
-  the old stub returned `-ENOSYS`. [OF header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:58) · [Devres release
-  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/dma/bestcomm/bestcomm.c`, with 10
+additions and 35 deletions. The modified functions are
+`mpc52xx_bcom_probe()` and `mpc52xx_bcom_remove()`. |
+| 2.2 Hunks | **1.** Drops the unused OF address header. **2.** Obtains,
+reserves, and maps memory resource 0 before taking the OF node reference
+or initializing SRAM. **3.** Stores the returned mapping and physical
+base, replacing the manual acquisition block, and redirects engine-init
+failure to the existing cleanup. **4.** Deletes the manual probe-error
+unmap and release. **5.** Deletes the manual remove-time unmap and
+release. |
+| 2.3 Mechanism | **MMIO reservation leak.** `__release_region()`
+compares both endpoints. Releasing 132 bytes cannot remove the 128-byte
+reservation. It emits `Trying to free nonexistent resource` and leaves
+the range busy. The managed helper reserves the DT length and records
+that same start and length for release. [Resource
+manager](/home/sasha/linux-cve/kernel/resource.c:1409) · [Managed
+reservation](/home/sasha/linux-cve/kernel/resource.c:1759) |
+| 2.4 Quality and risk | The substantive changes are earlier acquisition
+and a 128-byte mapping on the checked boards. BestComm’s register
+accesses fit that range. Lite5200 resume does access the final
+`PTDDebug` word at offset `0x80`, but obtains its own mapping of the
+larger register block. Engine shutdown still runs while the driver
+mapping is valid. [Register layout](/home/sasha/linux-
+cve/arch/powerpc/include/asm/mpc52xx.h:77) · [Suspend
+mapping](/home/sasha/linux-
+cve/arch/powerpc/platforms/52xx/lite5200_pm.c:71) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Line-range `git blame` traced the unmanaged call to
-  `32d7e03d26fd`, “ASoC: SOF: mediatek: Add mt8195 hardware support.”
-  `git merge-base --is-ancestor` confirmed it is in `HEAD` and first
-  appeared in the v5.17 release cycle: absent from v5.16 and present by
-  v5.17-rc1.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the
-  introducing commit independently confirmed that its remove path
-  omitted the release.
-- **3.3 Record:** Path-limited history showed that `fc6c62cf1cbf` fixed
-  device-tree node references and `bc163baef5700` changed region-to-
-  resource lookup. Neither releases the DMA assignment. The adjacent
-  upstream MT8186 conversion, `6b006d357f03`, changes a different driver
-  file.
-- **3.4 Record:** Path-limited author history found Mukesh Ojha’s paired
-  MT8186 and MT8195 SOF conversions upstream. Local `MAINTAINERS` lists
-  Mark Brown as an ASoC maintainer and identifies separate SOF
-  maintainers. [ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25662) · [SOF maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25691)
-- **3.5 Record:** Blame and ancestry checks identified the prerequisite
-  as `b71ace1a003e`, “of: reserved_mem: Introduce devres-managed
-  initialization function.” It is an ancestor of this checkout. The
-  local implementation exports the symbol GPL, and the driver declares a
-  GPL-compatible license. [Helper export](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837) · [Driver
-  license](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:523)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The original driver, `2f9ea1bde0d1`, used `sizeof` on both
+sides. **`b5961f86802a` introduced the mismatch** by changing only the
+request to `resource_size()`. Its message explains that the structure
+has an extra undocumented field. Ancestry places the change after v3.8,
+in v3.9-rc1, and in local `HEAD`. |
+| 3.2 Fixes tag | No `Fixes:` trailer. Blame and the introducing diff
+independently identify `b5961f86802a`. |
+| 3.3 File history | Local history includes allocator conversions and
+platform remove-callback changes. The one source difference between
+local `HEAD` and the candidate’s parent is an error-path `bcom_eng =
+NULL` added by `140ebb6d10559`. |
+| 3.4 Author | Path-limited history shows Rosen Penev is a repeat DMA
+contributor, including BestComm ATA and `gen_bd` changes. The local
+maintainer file lists Vinod Koul as DMA maintainer and Frank Li as
+reviewer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The platform helper and its devres implementation
+exist locally. The pointer reset is an independent fix. The MMIO change
+builds and applies through a three-way merge without importing it. |
 
 ### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** After an initial HTTP 503, `b4 dig` matched the patch
-  by patch ID. `b4 dig -a` found v1, patch 39/42, and v2, patch 11/12.
-  V2 is the latest match and the committed diff. The v2 cover letter
-  records a rebase. I found no MT8195-specific objection in the
-  retrieved thread. [Original
-  series](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109249.html) · [V2 submission](https://lore.kernel.
-  org/all/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Mark Brown,
-  Liam Girdwood, Peter Ujfalusi, and the sound, SOF, and MediaTek lists.
-  Mark Brown’s upstream reply identifies this exact commit. Liviu
-  Dudau’s retrieved review email explicitly scoped his review to the
-  hdlcd, komeda, and malidp DRM drivers. I therefore give the commit’s
-  `Reviewed-by` trailer no independent weight as MT8195 validation.
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/18/3129) · [Dudau’s
-  review](https://lists.openwall.net/linux-kernel/2026/07/07/1425)
-- **4.3 Record:** The linked message is the patch submission. Neither it
-  nor the retrieved v2 discussion supplied an MT8195 hardware test,
-  field report, or affected-user count.
-- **4.4 Record:** `b4 dig -m` retrieved the series discussion. The other
-  v2 patches convert separate drivers. Brown requested an error-message
-  update on the MT8186 sibling. The MT8195 patch likewise retains the
-  old helper name in its diagnostic, with no effect on the returned
-  error. [Series discussion](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct stable-archive searches failed, including an
-  HTTP 403 on retry. The retrieved discussion showed no stable-specific
-  nomination or objection. The wider stable-list history remains
-  **unverified** and carries no weight in the decision.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v5 by patch ID. `-a`
+found two postings under the final subject. Searching the earlier
+subject located v1–v3; the September 9 posting identifies itself as v4
+in its changelog. Vinod requested a rebase when that posting failed to
+apply. Frank reviewed v5, and the maintainer’s reply identifies the
+exact upstream commit. No outstanding objection appeared in the v5
+thread. [Earlier review]‌(https://lore.kernel.org/all/20260909232623.893
+21-1-rosenp@gmail.com/T/) · [v5 thread](https://lore.kernel.org/all/2026
+0915072853.58587-1-rosenp@gmail.com/T/) |
+| 4.2 Reviewers | `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
+Li, `dmaengine@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+Frank supplied the review trailer. |
+| 4.3 Bug report | The commit link leads to the patch. Earlier
+correspondence discussed the size mismatch. I found no independent
+hardware failure report, affected-user count, or hardware test result.
+[Early discussion](https://lore.kernel.org/all/20260823044900.11466-1-
+rosenp@gmail.com/T/) |
+| 4.4 Series | An earlier proposal bundled IRQ handling. Frank requested
+that it be split out. The final submission is one patch and changes no
+IRQ handling. [Original proposal and review](https://lore.kernel.org/all
+/20260817004500.59251-1-rosenp@gmail.com/T/) |
+| 4.5 Stable discussion | The stable-list search found discussions about
+BestComm engine-pointer publication and SRAM allocation. I found no
+nomination or objection specific to this MMIO mismatch in the results or
+review threads. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** Inspection of the diff identified one modified
-  function, `platform_parse_resource()`.
-- **5.2 Record:** A scoped caller search found one direct MT8195 caller,
-  `mt8195_dsp_probe()`, installed as the DSP `.probe` operation. This
-  runs during driver initialization. [Direct caller](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:193) · [Operations
-  table](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:406)
-- **5.3 Record:** The parser attaches the index-0 pool, reads and
-  validates index-1 DRAM, then looks up register resources. Several
-  checks can fail after attachment. Later, the DSP probe can return
-  `-EPROBE_DEFER` if the IPC child has no driver data.
-  [Parser](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:44) · [Deferred-probe
-  path](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:261)
-- **5.4 Record:** The verified chain is `sof_of_probe()` →
-  `snd_sof_device_probe()` → `sof_probe_continue()` →
-  `sof_init_environment()` → `snd_sof_probe()` → `mt8195_dsp_probe()` →
-  `platform_parse_resource()`. Driver-core unbind and failed synchronous
-  probe both run devres cleanup. With SOF workqueue probing enabled, a
-  worker error is logged and cleanup occurs at eventual unbind. [SOF
-  probe dispatch](/home/sasha/linux-cve/sound/soc/sof/core.c:710) ·
-  [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.5 Record:** The local MT8186 sibling uses the same unmanaged call.
-  Its separate upstream conversion confirms the parallel pattern and
-  introduces no dependency for MT8195. [MT8186 call
-  site](/home/sasha/linux-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff changes the platform probe and remove
+callbacks. `bcom_engine_cleanup()` appears as hunk context. |
+| 5.2 Callers | `mpc52xx_bcom_of_platform_driver` registers both
+callbacks. The platform bus invokes them through `platform_probe()` and
+`platform_remove()` during binding and detachment. [Driver
+registration](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:487)
+· [Platform dispatch](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Probe initializes SRAM and the engine. Engine SRAM
+allocation can return `-ENOMEM` after register reservation. Remove stops
+the tasks and cleans up SRAM. The driver core releases managed resources
+after remove and during failed-probe cleanup. [Engine
+initialization](/home/sasha/linux-
+cve/drivers/dma/bestcomm/bestcomm.c:274) · [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.4 Reachability | MPC52xx platform population creates the OF device
+and translates its `reg` property into a platform resource.
+Administrative sysfs unbind/rebind reaches the callbacks.
+`CONFIG_DEBUG_TEST_DRIVER_REMOVE` also performs probe/remove/probe
+automatically when enabled. [Platform population](/home/sasha/linux-
+cve/arch/powerpc/platforms/52xx/mpc52xx_common.c:99) · [OF
+resources](/home/sasha/linux-cve/drivers/of/platform.c:97) · [Driver-
+core reprobe](/home/sasha/linux-cve/drivers/base/dd.c:740) |
+| 5.5 Similar code | The sibling SRAM allocator already releases the
+requested DT length on both its error and normal cleanup paths. The two
+mismatched releases are in the BestComm register handling. [SRAM
+resource handling](/home/sasha/linux-cve/drivers/dma/bestcomm/sram.c:67)
+|
 
 ### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile independently reports 7.3.6. The affected
-  line is present in `HEAD`. [Kernel version](/home/sasha/linux-
-  cve/Makefile:2)
-- **6.2 Record:** The local driver blob is identical to the candidate’s
-  upstream preimage, `4d6e9300a9c03`. `git apply --check --verbose`
-  passed. In an isolated ARM64 `defconfig` build, the patched MT8195
-  driver, OF reserved-memory implementation, and coherent-DMA objects
-  compiled. `nm` confirmed the driver references the symbol defined by
-  the OF object. The build had `CONFIG_SND_SOC_SOF_MT8195=m` and
-  `CONFIG_OF_RESERVED_MEM=y`.
-- **6.3 Record:** Scoped history searches and inspection of the local
-  driver, SOF teardown, and platform-bus cleanup found no equivalent
-  release. The checked-out driver was left untouched. [MT8195
-  teardown](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288) · [Platform DMA
-  cleanup](/home/sasha/linux-cve/drivers/base/platform.c:1564)
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`; the Makefile agrees. The driver contains both faulty
+releases. `charon.dts`, `lite5200.dts`, `tqm5200.dts`, and
+`mpc5200b.dtsi` each specify `reg = <0x1200 0x80>`. PowerPC compile-time
+assertions confirmed `sizeof(struct mpc52xx_sdma) == 0x84` and
+`offsetof(…, PTDDebug) == 0x80`. [MPC5200B device
+tree](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc5200b.dtsi:168) |
+| 6.2 Backport difficulty | **Minor context difference.** Default `git
+apply --check` failed on the absent pointer-reset line. `git apply -C2`
+and an independent three-way file merge produced the same backport. I
+compared that result with upstream and compiled it using
+`mpc5200_defconfig`. |
+| 6.3 Existing fixes | The local driver still requests the DT length and
+releases the structure length at both sites. File history and direct
+inspection found no equivalent fix. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, specific to the MediaTek MT8195 SOF
-  audio DSP. The driver matches `mediatek,mt8195-dsp` and is controlled
-  by `CONFIG_SND_SOC_SOF_MT8195`. [Device match](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:504) ·
-  [Kconfig](/home/sasha/linux-cve/sound/soc/sof/mediatek/Kconfig:35)
-- **7.2 Record:** The latest 20 path-limited MediaTek SOF commits show
-  maintenance through January 2026. The latest local change to this
-  specific file was the July 2025 resource-lookup conversion. Blame
-  dates the missing cleanup to the original driver.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope, but important
+on MPC5200. Its on-chip FEC Ethernet driver depends on BestComm and
+acquires both RX and TX DMA tasks during probe. [BestComm
+Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6) · [FEC
+probe](/home/sasha/linux-
+cve/drivers/net/ethernet/freescale/fec_mpc52xx.c:872) |
+| 7.2 Activity | The latest 20 path-limited commits show active
+maintenance across DMA. Local BestComm history is comparatively sparse,
+and its register-release expressions survived the intervening changes. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The local Cherry board description enables the DSP and
-  supplies `adsp_device_mem`, a `no-map` shared DMA pool, at index 0.
-  This verifies an affected in-tree hardware configuration. [Cherry
-  reserved pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:188) · [DSP
-  assignment](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:276)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind, or a later synchronous probe failure and retry on the same
-  device. It requires no timing race. The manual sysfs unbind attribute
-  has mode `0200`. No ordinary unprivileged audio-operation trigger was
-  established. [Sysfs unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **8.3 Record:** **HIGH for DSP availability on the affected device.**
-  `dma_assign_coherent_memory()` returns `-EBUSY` if `dev->dma_mem`
-  remains set. That error propagates out of MT8195 probe. A focused host
-  test using the local helper and coherent-DMA function bodies, with
-  mocked OF dispatch and devres teardown, confirmed the old reassignment
-  fails, managed teardown permits reassignment, and devres allocation
-  failure leaves the pool unattached. Physical-board behavior and field
-  frequency remain unverified. [DMA assignment](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:87) · [Probe error
-  propagation](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52)
-- **8.4 Record:** **High benefit for affected reprobes, low regression
-  risk.** The change restores the ability to attach the DSP again and
-  frees the stale tracking record. Its scope is one probe-time call to
-  an existing helper.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Platform- and configuration-specific.
+`CONFIG_PPC_BESTCOMM` depends on `PPC_MPC52xx`, and the in-tree
+`mpc5200_defconfig` enables it. |
+| 8.2 Trigger | Driver removal, a failed register mapping after
+successful reservation, or engine initialization failure after mapping.
+On the verified DT sizes, the mismatch is deterministic once cleanup is
+reached. The sysfs bind/unbind attributes have mode `0200`. I verified
+no ordinary unprivileged trigger. [Sysfs handlers](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH for device availability.** A subsequent probe
+encounters its own stale reservation and returns `-EBUSY`, preventing
+BestComm from coming back. The evidence establishes loss of the DMA
+engine on reprobe. |
+| 8.4 Trade-off | **High benefit on affected systems, low regression
+risk.** The change restores recovery after a failed bind or detach. The
+earlier acquisition and shorter mapping are confined to this driver, and
+the only identified user of the trailing register has a separate
+mapping. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable criteria
 
-- **9.1 Record:** The concrete rebind failure, missing release,
-  available prerequisite, identical preimage, ARM64 compile, and focused
-  lifecycle test favor backporting. The limits are hardware-specific
-  reach, one additional allocation, and no board-level test or field-
-  frequency data.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:11)
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** concrete board sizes, exact-match release
+semantics, blocked reprobe, a reviewed single-file fix, a passing
+resource test, and a successful target build. **Against:** platform-
+limited impact, changed acquisition order and mapping length, and a
+minor patch-context difference. **Unresolved:** hardware runtime
+behavior and field incidence. |
+| 9.2 Stable checklist | **1. Correct and tested — PASS.** Target
+compile, layout assertions, and synthetic release test passed. **2. Real
+bug — PASS.** Shipped DT descriptions disagree with the release length.
+**3. Important issue — PASS.** A leaked reservation blocks driver
+recovery. **4. Small and contained — PASS.** One file, +10/−35. **5. No
+new feature or API — PASS.** Uses an existing helper. **6. Applicable
+locally — PASS.** Verified three-way result and compiled it. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This qualifies as a functional
+resource-management fix. |
+| 9.4 Decision basis | The deciding evidence is that Linux 7.3.6
+demonstrably retains the busy range and has all the code needed to
+release it correctly. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matching acquire/release paths,
-ARM64 compile, focused lifecycle test |
-| Fixes a real user-affecting bug | PASS | Stale coherent-pool
-attachment can block DSP reprobe |
-| Important issue | PASS | Loss of SOF DSP availability after an
-affected retry or rebind |
-| Small and contained | PASS | One line replaced in one driver |
-| No new feature or API | PASS | Uses a helper already exported by this
-tree |
-| Applies to the local tree | PASS | Identical preimage, clean apply
-check, successful object build |
+### Verification
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-lifetime fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out
-  v7.3.6 tree.
+- **Phase 1:** Read the upstream Git object, full message, author, and
+  trailers. Matched it to the supplied diff and confirmed upstream
+  ancestry.
+- **Phase 2:** Inspected all five hunks and `--numstat`. Traced request,
+  map, release, and busy-conflict handling through
+  `drivers/base/platform.c`, `lib/devres.c`, `include/linux/ioport.h`,
+  and `kernel/resource.c`.
+- **Phase 3:** Ran line-limited blame, inspected the original driver and
+  `b5961f86802a`, checked release-tag and `HEAD` ancestry, and compared
+  local and upstream file histories. Author searches and `MAINTAINERS`
+  established contributor and reviewer roles.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `b4 mbox`. Direct web
+  fetches were inaccessible or returned HTTP 403. b4 retrieved the
+  review threads. After correcting an archive-client initialization
+  error, the earlier-subject and stable-list searches succeeded. Two
+  narrower bug-report queries returned HTTP 404, so the absence of a
+  field report remains unverified.
+- **Phase 5:** No semcode tool was available. Traced callbacks, OF
+  resource creation, devres cleanup, debug reprobe, sysfs permissions,
+  sibling SRAM releases, and the independent Lite5200 suspend mapping
+  directly in source.
+- **Phase 6:** Checked the tag, Makefile, four DT declarations, both
+  release sites, and patch applicability. Compared the three-way merge
+  byte-for-byte with the tested backport. Two partial build snapshots
+  lacked build-system inputs. The completed snapshot produced a 32-bit
+  big-endian PowerPC object and passed both layout assertions. The
+  checkout’s driver file had no working-tree changes.
+- **Phase 7:** Checked the driver and FEC Kconfig entries, MPC5200
+  defconfig, FEC probe, and the latest 20 path-limited commits for DMA
+  and BestComm.
+- **Phase 8:** Ran the checkout’s `__release_region()` and
+  `devm_region_release()` in an isolated host test with a synthetic
+  128-byte busy resource. The 132-byte release warned and retained it.
+  The managed callback released it. The `-EBUSY` consequence was
+  verified separately in the kernel request path.
+- **Phase 9:** Checked the result against the local stable rules.
+  **Unverified:** execution on physical MPC5200 hardware, including
+  suspend/resume, and the number of affected installations.
 
 **YES**
 
- sound/soc/sof/mediatek/mt8195/mt8195.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/bestcomm/bestcomm.c | 45 ++++++++-------------------------
+ 1 file changed, 10 insertions(+), 35 deletions(-)
 
-diff --git a/sound/soc/sof/mediatek/mt8195/mt8195.c b/sound/soc/sof/mediatek/mt8195/mt8195.c
-index 4d6e9300a9c03..e4b6b6c18e025 100644
---- a/sound/soc/sof/mediatek/mt8195/mt8195.c
-+++ b/sound/soc/sof/mediatek/mt8195/mt8195.c
-@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
- 	struct mtk_adsp_chip_info *adsp = data;
- 	int ret;
+diff --git a/drivers/dma/bestcomm/bestcomm.c b/drivers/dma/bestcomm/bestcomm.c
+index 432b43520ddc9..44ff4a42376b1 100644
+--- a/drivers/dma/bestcomm/bestcomm.c
++++ b/drivers/dma/bestcomm/bestcomm.c
+@@ -13,7 +13,6 @@
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
+-#include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <asm/io.h>
+@@ -365,13 +364,19 @@ bcom_engine_cleanup(void)
+ static int mpc52xx_bcom_probe(struct platform_device *op)
+ {
+ 	struct device_node *ofn_sram;
+-	struct resource res_bcom;
++	struct resource *res_bcom;
++	void __iomem *regs;
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_err(dev, "of_reserved_mem_device_init failed\n");
- 		return ret;
+ 	int rv;
+ 
+ 	/* Inform user we're ok so far */
+ 	printk(KERN_INFO "DMA: MPC52xx BestComm driver\n");
+ 
++	/* Get, reserve & map io */
++	regs = devm_platform_get_and_ioremap_resource(op, 0, &res_bcom);
++	if (IS_ERR(regs))
++		return PTR_ERR(regs);
++
+ 	/* Get the bestcomm node */
+ 	of_node_get(op->dev.of_node);
+ 
+@@ -402,35 +407,13 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
+ 	/* Save the node */
+ 	bcom_eng->ofnode = op->dev.of_node;
+ 
+-	/* Get, reserve & map io */
+-	if (of_address_to_resource(op->dev.of_node, 0, &res_bcom)) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't get resource\n");
+-		rv = -EINVAL;
+-		goto error_sramclean;
+-	}
+-
+-	if (!request_mem_region(res_bcom.start, resource_size(&res_bcom),
+-				DRIVER_NAME)) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't request registers region\n");
+-		rv = -EBUSY;
+-		goto error_sramclean;
+-	}
+-
+-	bcom_eng->regs_base = res_bcom.start;
+-	bcom_eng->regs = ioremap(res_bcom.start, sizeof(struct mpc52xx_sdma));
+-	if (!bcom_eng->regs) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't map registers\n");
+-		rv = -ENOMEM;
+-		goto error_release;
+-	}
++	bcom_eng->regs = regs;
++	bcom_eng->regs_base = res_bcom->start;
+ 
+ 	/* Now, do the real init */
+ 	rv = bcom_engine_init();
+ 	if (rv)
+-		goto error_unmap;
++		goto error_sramclean;
+ 
+ 	/* Done ! */
+ 	printk(KERN_INFO "DMA: MPC52xx BestComm engine @%08lx ok !\n",
+@@ -439,10 +422,6 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
+ 	return 0;
+ 
+ 	/* Error path */
+-error_unmap:
+-	iounmap(bcom_eng->regs);
+-error_release:
+-	release_mem_region(res_bcom.start, sizeof(struct mpc52xx_sdma));
+ error_sramclean:
+ 	kfree(bcom_eng);
+ 	bcom_sram_cleanup();
+@@ -463,10 +442,6 @@ static void mpc52xx_bcom_remove(struct platform_device *op)
+ 	/* Cleanup SRAM */
+ 	bcom_sram_cleanup();
+ 
+-	/* Release regs */
+-	iounmap(bcom_eng->regs);
+-	release_mem_region(bcom_eng->regs_base, sizeof(struct mpc52xx_sdma));
+-
+ 	/* Release the node */
+ 	of_node_put(bcom_eng->ofnode);
+ 
 -- 
 2.53.0
 
