@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874483;
-	b=dr1ccU8pT31pPHbdS3zKi9JfDdNrPaEb1KFhOZeOBvTnjn/ovWbQGmz/TXUtLXDHxd3U
-	 F0lBTizPwPjMeglrf4ID8zoL4wzGUSIehBc7HvbHE1pGXCl3dP7PZVBz2Mnu3+UEtMuuq
-	 CFB9uvbmoOYndtumCtXkGGXNNB2GgR++04pBlW6+vj+CR7oMEdMNy68lBIAsPylllduOy
-	 1V59DnqhusZwbhGIbNBDkUteDN9H/FYxi2K1FS+EH4yBY51A30ZcLOOKmOeOzGsly+Ojj
-	 P/iV5So/4J0dLQMH0sCczYwY9hT/Nej6LwtJ8hAoSI9Jckt/kXuLyGIjPq+2EMSgdBQ==
+	t=1797874477;
+	b=1M2oKAwj5JGKsJ/KTLQLaELKpR/AKBt5fwqm/xbdp2UXXjObV9UkVkY95lh5NTb2+IsF
+	 Vsdp89ACq1LIqDOSAbN0IV87OcQIDxdeVwMBoNRjp1hSaXeKtimnLBzBjz3PpXJKzIMTG
+	 Hmnimd49ZG9Cl28iHGRIUxoxMFozzQVVsO4SeGhU97SFrad6oUIei3rSMVQPdACxWpR39
+	 GDqbkksiRswbYfZJFSa2SC5Zl849UvIQz90Xoeohn5GKzQ0tT1rxkrU6nR2YOMVQDmErE
+	 VEvtawFW+WjBj61NLnqQD0WsIkk2jdTFTwu0fFXbj4SZlX5B6WaPk4t7q57Y5R+L1NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m+0hQ6rL/f9hQPbQNXLyFpE7Mazt/gylO/4BIuAAA7w=;
-	b=xPipup7m7gH4HDCghmCjHa1K0IWW1o8wEUWNJKpqPJmS1kpnV9tr7sh7FJtYyn92qQOr
-	 YHZakDcsxj+sqKkA7FegwL1UzvUK26awL0e0LbFFhUfV5xUpkSRxSB7fTNgAQALEKTwXO
-	 uxonYOwVuRBumro1WAp35jsLSqThvzP5oBlBS/A0jFBnAKUWBkdKc7mAhSUe8ZyDp45Wg
-	 V96lymdWtfzxqPxwHw8y2fi1hFooBW2x70HRj0I+q27qMQJ8yhgrkYBftDc/5EKPlRbox
-	 P4WVcAceKO57IjdPqIqUzwY24+JA8kYWfMk9g3xFPomqhKsTz0gsO16YsAxOE279Irg==
+	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
+	b=VpTPPi1StXUA6wpBmza36uss81iYh+GJl3LgzTD8MiYcfZQsDhOYmXDEiVF2KN1H2k5W
+	 xUhOzXvlMCwjOe/YiVI2xlfolqyLshrA071u9sjizi49tys4SUjqQuBJANivI4cjC9gMG
+	 IGRFy4ClwPo0iq5j/u9UjzZB6NgLHEvXGkaDvpDdAJE7k3HwMhVjlN6xIHffW8A4Pk8uG
+	 DtsK8nxR9lMckC5J1z1Gooz7+Myw1cb5J4uwSJSTUuIOjcENhc3tANEAEowUO6huz/qTy
+	 y3sut5Jxdci8wv8CGfAsAo+s5u91fgSqmcWYOAcESD4AtnUlEcbzlnSguThajnDdMTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPmJS9Ah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70FD606F3B4;
-	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E93611D7E7;
+	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPmJS9Ah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C5311F000DE;
-	Mon, 21 Dec 2026 17:34:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF831F000DB;
+	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874483;
-	bh=m+0hQ6rL/f9hQPbQNXLyFpE7Mazt/gylO/4BIuAAA7w=;
+	s=k20260515; t=1797874477;
+	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CPmJS9AhyJw+48XdtBEJrafrbpjzvTuRNJVVAV76AnjpAfDaPWxT5GBzlaHLUxFrj
-	 AcAdfJIrrZuhhPortXQpWVTtqRyEkF+P7ZI/425iav0CPxXbDVgRZPoer2pfkp1nOD
-	 RmOIun3mBX2ylQzHUz/6rHoMIijzfIens+XRnpmfzPCHJXZ3CPheCd+MhWzx6d+92l
-	 l6EcyNiD40UOzqeFy0YUTWfap42S578YYJLlHbQDHTjHvg77T7XrPzXNJiFX9SnAoH
-	 lPv89TRHw86cJtK/1ZdY+V+oVcW5mvnQNkVQiW77ZwaxUM0sqIjGJXKiUotLr4I3Yi
-	 Q7MwNTN9cJ6Ug==
+	b=ZFPXSOidnmLDih+iVXIE9t1cwUXZ8C5ZtkVe62NS0YUyZsznr3A8YWcgllY+dGbtJ
+	 eNaXoYoLHdN4xGg8bWbtF5lokb8zGUpVrUKAu9DDkvRDsdwX5TNC81QILR9rJaCCUV
+	 JpNzf18p4YbjLY4Kg+Fqy1qQ9grCmax/Owq6rdf3jW469pjzH67u1a6S6M6aogKymP
+	 EIHgJ0HpnJYAIp/WM74kTaH1aM3CtjC2p17v1E2Pw385K4apQrgmVIC9DginYmWaUv
+	 71MsDuIaM88/4xkjzYEdez3spXCNhhqxFdctlHAvTtbKChqykGchQ8gYWx36Il4IfZ
+	 Rr/O7wU4sLMzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bradford Love <brad@nextdimension.cc>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Aaron Kling <webgeek1234@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: em28xx: Fix PAL analog TV colours
-Date: Mon, 21 Dec 2026 12:00:07 -0500
-Message-ID: <20261221171316.1184659-692-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] Bluetooth: btbcm: Add entry for BCM4356A3 UART bluetooth
+Date: Mon, 21 Dec 2026 12:00:03 -0500
+Message-ID: <20261221171316.1184659-688-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,379 +72,270 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bradford Love <brad@nextdimension.cc>
+From: Aaron Kling <webgeek1234@gmail.com>
 
-[ Upstream commit 53637d9250df031946e17894dea149cefc4f9b92 ]
+[ Upstream commit 371d16580886bafdb1203b0818cdeafd153bbf08 ]
 
-Red/Blue chroma are swapped on PAL analog TV due to register 0x7A07
-missing in the configuration block for PAL. Copying in the setting for
-composite fixes the issue and everything decodes properly.
+This patch adds the device ID for the bluetooth chip used in the
+Nvidia specific Broadcom BCM4356 PCI-E WiFi / UART BT chip.
 
-Signed-off-by: Bradford Love <brad@nextdimension.cc>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Startup log:
+
+  Bluetooth: hci0: BCM: chip id 122
+  Bluetooth: hci0: BCM: features 0x0f
+  Bluetooth: hci0: BCM4356A3
+  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0000
+  Bluetooth: hci0: BCM4356A3 'brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd' Patch
+  Bluetooth: hci0: BCM: features 0x0f
+  Bluetooth: hci0: BCM4356A3 37.4MHz Class 1.5 Nvidia mDarcy-0108
+  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0109
+
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The missing PAL television register write is a real, user-visible colour
-bug in this 7.3.6 tree, and the one-line mainline fix applies cleanly
-here.
+I've finished checking; here is the full analysis.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [media: em28xx] [Fix] [PAL analog TV red/blue chroma are swapped
-because decoder register 0x7A07 is never programmed on the television
-input.]
+**Step 1.1 (subject).** Record: [Bluetooth: btbcm] [Add] [adds the UART
+subversion-table entry for the BCM4356A3 chip so the driver can name it
+and load its firmware]
 
-**Step 1.2**
-Record: Tags on `53637d9250df` ("media: em28xx: Fix PAL analog TV
-colours"):
-- Signed-off-by: Bradford Love <brad@nextdimension.cc> (author)
-- Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org> (V4L
-  maintainer, committer)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, Link:,
-  or Cc: stable. That absence is expected for this review and is not a
-  negative signal.
+**Step 1.2 (tags).** Record: The only tags are Signed-off-by: Aaron
+Kling (author) and Signed-off-by: Luiz Augusto von Dentz (Bluetooth
+maintainer, who applied it). There are no Fixes:, Reported-by:, Tested-
+by:, Reviewed-by: or Link: tags, which is expected for this pipeline.
 
-**Step 1.3**
-Record: On PAL analog TV, red and blue chroma are swapped because
-register `0x7A07` is absent from the PAL television configuration block.
-The author copied the composite PAL value (`0x2f`) and reported that
-decoding then works. The cover letter (`[PATCH 0/1] em28xx: Fix em2828x
-PAL TV colours`) says the same thing: a register was missed in analog-TV
-PAL setup. No stack trace, no version range, no CVE. AuthorDate
-2026-08-25, CommitDate 2026-09-08. The fix went out in the media pull
-for v7.4, which is based on 7.3-rc1, so it missed the 7.3 release
-(2026-10-18).
+**Step 1.3 (body).** Record: The chip is the Nvidia-specific Broadcom
+BCM4356 combo part (PCIe Wi-Fi, UART Bluetooth). The startup log shows
+lmp_subver 001.004.009 (0x2409) and firmware
+`brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd` loading once the entry
+exists. The symptom without the entry is not stated in the message;
+Phase 2 works it out from the code.
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject verb is "Fix", and the body names the wrong colours and the
-missing register.
+**Step 1.4 (hidden fix?).** Record: This is a hardware-enablement table
+entry, the btbcm equivalent of a device ID. It is not a disguised bug
+fix, but it does fix "this controller never gets its firmware patch
+loaded under the standard name".
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: One file, `drivers/media/usb/em28xx/em28xx-video.c`, +1/−0.
-Function modified: `em2828X_decoder_set_std()`. Scope: single-file, one
-register write.
+**Step 2.1.** Record: One file, `drivers/bluetooth/btbcm.c`, with +1/−0.
+It changes only the `bcm_uart_subver_table[]` static data. Scope: a
+single-line table addition.
 
-**Step 2.2**
-Record: In the `V4L2_STD_625_50` (PAL) branch, the `EM2828X_TELEVISION`
-arm wrote `0x7A00`, `0x7A03`, `0x7A30`, `0x7A80`, `0x7A20`, `0x7A2e`,
-`0x7A53`, `0x7A5d`, `0x7A5e`, `0x7A60`, and `0x7A67`, and never wrote
-`0x7A07`. After the change it also writes `em28xx_write_reg(dev, 0x7A07,
-0x2f)` immediately after `0x7A03`. That path runs when userspace selects
-a 625-line standard and the current input's `vmux` is television.
-Composite PAL and S-Video PAL are unchanged. The NTSC
-(`V4L2_STD_525_60`) block already programs `0x7A07` once for every input
-(`0x60`) and is unchanged.
+**Step 2.2.** Record: `btbcm_initialize()` (btbcm.c:565) reads
+`lmp_subver` and looks it up in `bcm_uart_subver_table` for UART buses.
+- **Before:** 0x2409 is not in the table, so `hw_name` is NULL. The only
+  firmware names tried are `brcm/BCM.<board>.hcd` and `brcm/BCM.hcd`. If
+  neither exists, the driver logs "BCM: firmware Patch file not found"
+  and the controller keeps running its ROM firmware ("build 0000").
+- **After:** `hw_name = "BCM4356A3"`. It tries
+  `brcm/BCM4356A3.<board>.hcd` and `brcm/BCM4356A3.hcd` first, then
+  still falls back to the two generic names.
 
-**Step 2.3**
-Record: Hardware configuration bug. PAL composite already uses `0x7A07 =
-0x2f`. PAL S-Video uses `0x20`. NTSC sets `0x60` before the input split.
-Only PAL television left the register untouched, so it kept the chip
-default or a stale value from a previous standard or input. The original
-em2828X commit states analog TV is CVBS, the same signalling family as
-composite, which is why the composite value is the matching setting. The
-write corrects chroma channel order.
+**Step 2.3.** Record: Category (h), a hardware ID-table addition. It
+maps the chip's subversion to its name so the chip-specific firmware
+patch file gets found.
 
-**Step 2.4**
-Record: The change is one line, matches an existing value in the same
-function for the same standard, and does not touch locking, allocation,
-or userspace ABI. Regression surface is the PAL television path, which
-is the path that currently decodes with swapped chroma. `git apply
---check` of `53637d9250df` against this tree succeeds.
+**Step 2.4.** Record: The change is obviously correct. 0x2409 does not
+appear anywhere else in the file, so it cannot collide with an existing
+entry. The generic fallback names stay in the search list, so anyone who
+had renamed firmware to `BCM.hcd` keeps working. Regression risk is
+essentially zero.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `git blame -L 407,454` shows the whole PAL block, including the
-television arm that omits `0x7A07`, comes from `8e53399c63c31` ("media:
-em28xx: Add support for Empia em2828X bridge", Bradford Love, committed
-2026-03-25). That commit is an ancestor of HEAD. `git merge-base --is-
-ancestor 8e53399c63c31 v7.3` succeeds, so the bug shipped in 7.3 and is
-present in 7.3.6.
+**Step 3.1.** Record: The table and lookup logic have been in btbcm for
+many years. The most recent change to the table in this tree is
+04c217a7fc8f2 ("Add entry for BCM4343A2"), merged for v7.1 and present
+here. The diff inserts the new line right after it.
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit is `8e53399c63c31`,
-identified by blame rather than a tag. No intermediate commit in this
-tree touches `em2828X_decoder_set_std()`; `git log -L
-360,461:drivers/media/usb/em28xx/em28xx-video.c` lists only that one
-commit.
+**Step 3.2.** Record: There is no Fixes: tag. The "bug" is a missing
+table entry for hardware that predates this tree.
 
-**Step 3.3**
-Record: Recent history of `em28xx-video.c` is unrelated (vb2 lock, VBI
-capability check, unregister helpers). `git log --grep=PAL --
-drivers/media/usb/em28xx/` finds only the StarTech board addition. The
-colour fix is a standalone 1/1 patch, not part of a series that must be
-applied with it.
+**Step 3.3.** Record: In linux-next, btbcm.c has 371d16580886b (this
+commit) on top of c5b9532d041b0 ("Add Synaptics 4384 chip support").
+That commit added the BCM4384A0/B0 entries, which appear only as
+trailing context in the shown diff and are not needed. The patch is
+standalone.
 
-**Step 3.4**
-Record: Bradford Love added the em2828X bridge (`8e53399c63c31`), the
-Hauppauge 935/955/975 boards (`1de7981b2cd49`), USB Live2, and other
-em28xx board-id work. He is the driver author for this hardware, not the
-subsystem maintainer. Hans Verkuil committed the fix.
+**Step 3.4.** Record: The author is an external contributor
+(Tegra/Shield community). It was applied by the subsystem maintainer.
 
-**Step 3.5**
-Record: The patch uses `em28xx_write_reg()`, `EM2828X_TELEVISION`, and
-`INPUT()`, all present in this tree. No prerequisite commit. `git merge-
-base --is-ancestor 53637d9250df HEAD` fails (exit 1), so the fix itself
-is not in this checkout. The object is in the local database, and
-mainline `em28xx-video.c` contains the extra `0x7A07 = 0x2f` line in the
-television arm with the surrounding registers unchanged.
+**Step 3.5.** Record: There are no dependencies. `git apply --check` of
+371d16580886b on v7.3.6 succeeds ("Hunk #1 succeeded at 506 (offset -2
+lines)").
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: `b4 dig -c 53637d9250df` matches patch-id
-`22be61e9a26b2a264ce4e0fb88a41753f72ec4f4` to
-https://patch.msgid.link/20260825191639.755480-2-brad@nextdimension.cc
-(lore: https://lore.kernel.org/linux-
-media/20260825191639.755480-1-brad@nextdimension.cc/). `b4 dig -a` shows
-a single revision, v1, dated 2026-08-25. The public thread is the cover
-letter plus the patch. No replies, no NAK, no requested changes. The
-committed text matches the submitted text. Hans Verkuil applied that
-version on 2026-09-08.
+**Step 4.1.** Record: `b4 dig -a` finds v1 (2026-07-17, msgid
+20260717-bcm4356a3-bt-v1-1-…) and a RESEND (2026-09-14). On the RESEND,
+Luiz asked for a startup log. Aaron supplied one from an "Nvidia SHIELD
+TV 2019 Pro", and Luiz asked him to respin with that log in the message.
+The committed version carries it. There were no NAKs or technical
+objections.
 
-**Step 4.2**
-Record: `b4 dig -w` recipients: Bradford Love, linux-
-media@vger.kernel.org, hverkuil+cisco@kernel.org. The V4L maintainer was
-on the To: line and is the committer.
+**Step 4.2.** Record: linux-bluetooth and Luiz were on the thread, and
+Luiz applied it.
 
-**Step 4.3**
-Record: No separate bugzilla or syzbot report. The author is the
-reporter. Severity from the author: swapped red/blue on PAL analog TV,
-corrected after programming `0x7A07`. Affected devices are the boards
-that expose `vmux == EM2828X_TELEVISION` (value 2): Hauppauge WinTV-
-HVR-935, HVR-955, and HVR-975 (`em28xx-cards.c`). HVR-935 is DVB-C/T/T2
-(PAL regions); HVR-975 has both ATSC and DVB-T; HVR-955 is ATSC, so its
-analog TV use is usually NTSC and does not hit this branch.
+**Step 4.3.** Record: There is no separate bug report. The real-hardware
+evidence is the author's boot log.
 
-**Step 4.4**
-Record: Cover letter is `[PATCH 0/1]`. The fix does not depend on
-another patch in a series.
+**Step 4.4.** Record: It is a single patch, not part of a series.
 
-**Step 4.5**
-Record: A lore stable search for "em28xx PAL analog TV" does not show
-this patch being discussed or rejected. An older, different driver fix
-("media: cx25840: Fix NTSC-J, PAL-N, and SECAM standards") shows up as
-AUTOSEL material. That is a different commit and is not evidence about
-this patch.
+**Step 4.5.** Record: A lore search of stable-list mail found 95
+matches. The release announcements include an earlier btbcm table
+addition ("Add entry for BCM4335C0 UART bluetooth") shipped in several
+stable releases, so this kind of entry has gone to stable before. I
+found no stable discussion of this specific commit.
 
-## Phase 5: Code paths
+## Phase 5: Semantic analysis
 
-**Step 5.1**
-Record: Only `em2828X_decoder_set_std()` is modified. It is static in
-`em28xx-video.c`.
+**Step 5.1.** Record: No function changes; only the
+`bcm_uart_subver_table` data.
 
-**Step 5.2**
-Record: Callers in this tree:
-- `video_mux()` (`em28xx-video.c:1461`), only when `dev->board.decoder
-  == EM28XX_BUILTIN`. `video_mux()` is called from `vidioc_s_input()`
-  (`VIDIOC_S_INPUT`, line 1869) and once at init (`video_mux(dev, 0)`,
-  line 2900). Init selects input 0. On the 935/955/975 boards input 0 is
-  composite (`vmux` 0), so init does not take the television arm.
-- `vidioc_s_std()` (line 1756), `VIDIOC_S_STD`, under the same
-  `EM28XX_BUILTIN` check.
+**Step 5.2.** Record: The table is used only in `btbcm_initialize()`
+(btbcm.c:613–621), which runs during controller setup for UART Broadcom
+devices driven by hci_bcm.
 
-Both ioctls are the normal V4L2 capture path. Unprivileged users who can
-open `/dev/video*` can reach them. This is not a privilege boundary.
+**Step 5.3.** Record: The resulting `hw_name` feeds the log output and
+the firmware filename list passed to `firmware_request_nowarn()`.
 
-**Step 5.3**
-Record: The function calls `em28xx_write_reg()` for the decoder register
-block, plus `dev_dbg` / `dev_err`. No locks, no allocation.
+**Step 5.4.** Record: The path is reachable at device setup when hci_bcm
+attaches to a UART controller reporting subver 0x2409. It is not
+reachable by unprivileged users and has no security relevance.
 
-**Step 5.4**
-Record: Userspace `VIDIOC_S_STD` with a 625-line norm (PAL), then
-`VIDIOC_S_INPUT` for the television input (index 2, `vmux` 2), or the
-reverse order, calls `em2828X_decoder_set_std()` with `norm &
-V4L2_STD_625_50` and `vmux == EM2828X_TELEVISION`. That is the ordinary
-analog-TV capture setup on the HVR-935 and HVR-975. At probe,
-`v4l2->norm` is set to `-1` (line 2882), which takes the NTSC branch
-because `V4L2_STD_525_60` is tested first. PAL programming happens when
-userspace sets the standard.
+**Step 5.5.** Record: There is a long string of identical one-line
+additions in this file (BCM4343A2, BCM4373A0, BCM43430B0, BCM4335A0,
+BCM4334B0, BCM4359C0, BCM2076B1, …).
 
-**Step 5.5**
-Record: `0x7A07` is written in three places in this tree: NTSC common
-path `0x60`, PAL composite `0x2f`, PAL S-Video `0x20`. The PAL
-television arm is the only standard/input combination that skips it. No
-sibling driver in this diff.
+## Phase 6: Local tree (v7.3.6)
 
-## Phase 6: This tree
+**Step 6.1.** Record: `git describe` gives v7.3.6. The table and lookup
+are present, the 0x2409 entry is absent, and the BCM4356A2/BCM4343A2
+neighbours are present. The Shield TV base DT
+(`tegra210-p2894-0050-a08.dts`, "nvidia,darcy") exists here, but it has
+no Bluetooth node. The p2894-2551-b00 board in the log is not in
+mainline, so this hardware is reached through out-of-tree DTs or
+btattach.
 
-**Step 6.1**
-Record: This checkout is Linux 7.3.6 (`git describe HEAD` = `v7.3.6`,
-Makefile `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6, HEAD `1a0388846138`
-"Linux 7.3.6"). The buggy PAL television block is at `em28xx-
-video.c:431-442` and does not write `0x7A07`. The bug has been in the
-tree since the em2828X support landed in v7.3.
+**Step 6.2.** Record: Applies cleanly (offset −2).
 
-**Step 6.2**
-Record: The local function matches the patch context line for line. `git
-apply --check` exits 0. Clean apply, no rework.
-
-**Step 6.3**
-Record: No other commit in this tree's history of the file adds `0x7A07`
-on the PAL television path. `53637d9250df` is not an ancestor of HEAD.
+**Step 6.3.** Record: No other fix for this chip exists in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: `drivers/media/usb/em28xx/` — USB analog/digital TV capture.
-Criticality: IMPORTANT for owners of these tuners, peripheral relative
-to the core kernel. The broken path is three Hauppauge em2828X boards,
-and only their PAL television input.
+**Step 7.1.** Record: drivers/bluetooth (Broadcom UART firmware loader).
+PERIPHERAL: it is driver- and hardware-specific.
 
-**Step 7.2**
-Record: The file is still actively changed (vb2 and V4L core adaptations
-through November 2026). The decoder table itself has not been touched
-since it was added in March 2026, so the omission has been the behaviour
-for the whole life of the feature in this series.
+**Step 7.2.** Record: The file sees moderate activity, and table
+additions arrive regularly.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific and input-specific. Hauppauge WinTV-HVR-935 and
-HVR-975 users capturing PAL analog TV. Composite, S-Video, NTSC
-television, and every non-em2828X em28xx board stay on the existing
-register lists.
+**Step 8.1.** Record: Affects only owners of devices with a BCM4356A3
+UART Bluetooth controller, such as Nvidia Shield TV 2019 units running
+mainline-based kernels.
 
-**Step 8.2**
-Record: Trigger is deterministic, not a race: select the television
-input and a PAL/625 standard, then capture. That is the normal use of
-analog TV in PAL countries. Any process that can open the video device
-can do it. It does not require a special error path or memory pressure.
+**Step 8.2.** Record: Triggers on every boot or attach of such a
+controller.
 
-**Step 8.3**
-Record: Failure mode is swapped red and blue chroma on the captured
-picture. The device still streams; the picture is the wrong colours on
-every frame, including recordings. Severity is functional and persistent
-for that mode. It is not an oops, hang, or security bug. Stable rules
-list hardware quirks and other "oh, that's not good" issues alongside
-crashes, and this is that class: a missed decoder register that makes
-the advertised analog-TV input decode incorrectly.
+**Step 8.3.** Record: Without the entry, the chip-specific firmware
+patch is never found under its proper name. Bluetooth runs on unpatched
+ROM firmware or needs a non-standard `BCM.hcd` rename. Severity is
+MEDIUM as a hardware-enablement issue, not a crash.
 
-**Step 8.4**
-Record: Benefit is correct PAL colour for the people who use this input.
-Risk is one extra register write of a value already used for PAL
-composite on the same chip, on the path that is already wrong. The ratio
-favours backporting.
+**Step 8.4.** Record: Benefit is moderate for a small user population.
+Risk is extremely low: a one-line const-table entry with a unique key,
+and the old fallback names are still tried. Benefit clearly outweighs
+risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For backporting:
-- Real, deterministic, user-visible bug on hardware this tree already
-  supports.
-- One line, already in mainline, applied by the V4L maintainer, tested
-  by the driver author on the hardware.
-- Applies cleanly to 7.3.6. The introducing commit is in this tree. No
-  dependencies.
-- Fits the stable rule for a hardware quirk / "oh, that's not good" bug
-  that bothers users. Under 100 lines. No new API or feature.
+**For:**
+- It is a one-line hardware ID-table addition to an existing driver, the
+  standard "new device ID" exception.
+- It was tested on real hardware (boot log in the message) and applied
+  by the maintainer after review.
+- It applies cleanly and has no dependencies.
+- Identical btbcm entries have shipped in stable before.
 
-Against:
-- Narrow population (PAL television on two or three Hauppauge models).
-- No third-party Tested-by and no public review replies.
-- Not a crash, hang, corruption of stored data, or security issue.
-- The register's meaning is not documented in-tree; correctness rests on
-  the author's hardware test and on the matching composite value.
+**Against:**
+- The user base is niche, and the mainline DT lacks a Bluetooth node for
+  the Shield TV, so most users run out-of-tree DTs or btattach.
+- It does not fix a crash.
 
-Unresolved: no datasheet in-tree for `0x7A07`, so the chroma-swap
-mechanism is the author's measurement, not an independent register
-decode. That does not outweigh the tested one-line fix.
+**Unresolved:** I did not confirm whether the BCM4356A3 firmware file is
+shipped in linux-firmware.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. One register write copied from
-   the working PAL composite block; author states decoding is correct;
-   maintainer committed it; context matches this tree.
-2. Fixes a real bug that affects users? PASS. PAL analog TV on the
-   HVR-935/975 shows swapped red/blue until this write.
-3. Important issue? PASS as a hardware-configuration bug of the "oh,
-   that's not good" / hardware-quirk kind in
-   `Documentation/process/stable-kernel-rules.rst`. Severity is wrong
-   video, not a crash.
-4. Small and contained? PASS. +1 line in one function.
-5. No new features or APIs? PASS. Same ioctl behaviour, corrected
-   register programming.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded.
-   Buggy code is present; the fix commit is not.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (boot log on real hardware).
+2. Fixes a real issue: PASS (chip-specific firmware is not loaded
+   without the entry).
+3. Important issue: covered by the exception category rather than
+   severity.
+4. Small and contained: PASS (+1 line).
+5. No new features or APIs: PASS (ID entry for an existing driver).
+6. Applies to the local tree: PASS.
 
-**Step 9.3**
-Record: Hardware workaround for an existing driver and existing boards.
-Not a new device ID, not a new driver, not a DT or build or
-documentation change.
+**Exception category:** device ID / hardware enablement entry for an
+existing driver.
 
-**Step 9.4**
-This 7.3.6 tree contains the em2828X PAL television setup and is missing
-`0x7A07 = 0x2f`. Every PAL analog-TV capture on the affected Hauppauge
-boards decodes with red and blue swapped. The mainline fix is a single
-tested register write, it applies without edits, and it does not change
-any other input or standard.
+## Verification
+- [Phase 1] Read the commit message of 371d16580886b in linux-
+  next/master. Only two SoB tags; the boot log shows subver 001.004.009.
+- [Phase 2] Read `btbcm_initialize()` (btbcm.c:565–690). Confirmed the
+  lookup, the `hw_name`-based firmware names, the generic fallbacks, and
+  the "Patch file not found" error path.
+- [Phase 2] `grep 0x2409 drivers/bluetooth/btbcm.c` returned nothing, so
+  there is no key collision.
+- [Phase 3] `git log -- drivers/bluetooth/btbcm.c` on HEAD and linux-
+  next. The only linux-next commit beyond 04c217a7fc8f2, apart from this
+  one, is c5b9532d041b0, and it is not needed.
+- [Phase 3] `git merge-base --is-ancestor 04c217a7fc8f2 HEAD` succeeded,
+  so the BCM4343A2 neighbour line is present.
+- [Phase 3/6] `git apply --check` of the format-patch succeeded with
+  offset −2.
+- [Phase 4] `b4 dig -a`: v1 on 2026-07-17 and a RESEND on 2026-09-14.
+- [Phase 4] `b4 dig -m` thread: the maintainer asked for a log, the
+  author provided a Shield TV 2019 Pro log, and the maintainer asked for
+  a respin including it. No objections.
+- [Phase 4] `lei q` on stable-list mail: release announcements include
+  "btbcm: Add entry for BCM4335C0 UART bluetooth" as a precedent.
+- [Phase 5] Confirmed `bcm_uart_subver_table` has a single user, at
+  btbcm.c:613–621.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+  `tegra210-p2894-0050-a08.dts` exists with no Bluetooth node, and no
+  `p2894-2551` DT is in the tree.
+- UNVERIFIED: whether linux-firmware ships BCM4356A3 firmware (it does
+  not affect the verdict).
+
+A one-line ID-table entry for an existing driver, tested on real
+hardware, applies cleanly, and carries almost no regression risk. It
+fits the device-ID exception in the stable rules.
 
 **YES**
 
-Verification:
-- [Phase 1] `git show 53637d9250df`: subject, body, and both Signed-off-
-  by lines match the review commit; no Fixes/Reported-by/Cc: stable
-  tags.
-- [Phase 2] Diff is one added `em28xx_write_reg(dev, 0x7A07, 0x2f)` in
-  the PAL `EM2828X_TELEVISION` arm. Local file lines 419-454 confirm
-  composite has `0x2f`, television does not, S-Video has `0x20`, NTSC
-  sets `0x60` for all inputs.
-- [Phase 2] `git apply --check` of `53637d9250df` exited 0.
-- [Phase 3] `git blame -L 407,454 -- drivers/media/usb/em28xx/em28xx-
-  video.c`: block introduced by `8e53399c63c31`. `git merge-base --is-
-  ancestor 8e53399c63c31 HEAD` and `v7.3` both succeed.
-- [Phase 3] `git merge-base --is-ancestor 53637d9250df HEAD` exits 1.
-  `git log -L 360,461:...` shows no later edit of the function in this
-  tree.
-- [Phase 3] Author history: `git log --author='Bradford Love' --
-  drivers/media/usb/em28xx/` includes the bridge and the 935/955/975
-  board commits.
-- [Phase 4] `b4 dig -c 53637d9250df` → https://patch.msgid.link/20260825
-  191639.755480-2-brad@nextdimension.cc. `b4 dig -a`: v1 only. `b4 dig
-  -w`: linux-media and hverkuil+cisco@kernel.org.
-- [Phase 4] Fetched the lore thread: cover letter plus patch, no review
-  replies. GitHub commit message matches. Mainline file snapshot shows
-  `0x7A07, 0x2f` present in the television arm (lines matching the
-  patch).
-- [Phase 4] Stable lore search returned no discussion of this patch.
-- [Phase 5] Call sites: `video_mux` at 1461 (from `vidioc_s_input` and
-  init) and `vidioc_s_std` at 1756, both gated on `EM28XX_BUILTIN`.
-  Board tables at `em28xx-cards.c` 2724-2820 set television `vmux` to 2,
-  which is `EM2828X_TELEVISION`. `em28xx_analogtv_supported()` lists the
-  three Hauppauge models.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile 7.3.6; HEAD commit
-  "Linux 7.3.6" dated 2026-11-23. v7.3 tag is 2026-10-18. Fix CommitDate
-  is 2026-09-08 and was pulled for v7.4, so 7.3.y does not contain it.
-- [Phase 7] Path is `drivers/media/usb/em28xx/`. Stable rules read from
-  `Documentation/process/stable-kernel-rules.rst` (hardware quirk and
-  "oh, that's not good" are listed).
-- [Phase 8] Trigger is `VIDIOC_S_STD` (PAL) plus television input.
-  Failure is swapped chroma, every frame.
-- UNVERIFIED: No in-tree datasheet for register `0x7A07`; the chroma
-  effect is the author's hardware report. No third-party Tested-by on
-  the thread.
-
- drivers/media/usb/em28xx/em28xx-video.c | 1 +
+ drivers/bluetooth/btbcm.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
-index e708d483137e2..4231eba5be98a 100644
---- a/drivers/media/usb/em28xx/em28xx-video.c
-+++ b/drivers/media/usb/em28xx/em28xx-video.c
-@@ -431,6 +431,7 @@ static void em2828X_decoder_set_std(struct em28xx *dev, v4l2_std_id norm)
- 		} else if (INPUT(dev->ctl_input)->vmux == EM2828X_TELEVISION) {
- 			em28xx_write_reg(dev, 0x7A00, 0x32);
- 			em28xx_write_reg(dev, 0x7A03, 0x09);
-+			em28xx_write_reg(dev, 0x7A07, 0x2f);
- 			em28xx_write_reg(dev, 0x7A30, 0x2a);
- 			em28xx_write_reg(dev, 0x7A80, 0x03);
- 			em28xx_write_reg(dev, 0x7A20, 0x35);
+diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
+index 63c4c788d9c48..065536d4ec762 100644
+--- a/drivers/bluetooth/btbcm.c
++++ b/drivers/bluetooth/btbcm.c
+@@ -508,6 +508,7 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
+ 	{ 0x6606, "BCM4345C5"	},	/* 003.006.006 */
+ 	{ 0x230f, "BCM4356A2"	},	/* 001.003.015 */
+ 	{ 0x2310, "BCM4343A2"	},	/* 001.003.016 */
++	{ 0x2409, "BCM4356A3"	},	/* 001.004.009 */
+ 	{ 0x220e, "BCM20702A1"  },	/* 001.002.014 */
+ 	{ 0x420d, "BCM4349B1"	},	/* 002.002.013 */
+ 	{ 0x420e, "BCM4349B1"	},	/* 002.002.014 */
 -- 
 2.53.0
 
