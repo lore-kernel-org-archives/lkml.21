@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873259;
-	b=yrvBnh5krDqtZR7l1KB17Zz0htLVtwjw/qc0E0q7EmYgJF4C0S7vFDyl5amKzthZ/4VN
-	 DEXqUPbcKL8zYlAafLiqa5G4x9Gqu1ZUksLy+vFmOjHvYxvwH2swFspyFxPTuGhqOqmiY
-	 kF0M9HQhVneL40CUwMSDVX0/4PToyMGzOWKY/9Tb1qzNAkGat82TtSPFuBn+hA8UXwq3X
-	 5tvxmrJ6ACQZJRwAAIwC0y2ySgrqmUIURGAblcgRFGHJQ7L0Jmj9Muskr8SCq7XiknPvw
-	 XKR1bPfWWH0Eydb3cX0+jdXWkb14Zfq5fGe2WNceytZEWikAl0Rg8X6YfyEYhP402JA==
+	t=1797873265;
+	b=0HDvMX1uWMyUHmjK7L2F7kl41R88ANuaz3AA56YFQs8H7DOyTNgHc2LNcCCaX7Ftqv+1
+	 HFaP+N1gQyZ2MssNJaBOGX+EdNbI+/98vOdA+9MsCo/xRBYnTYnszVQvfK/oWmbUHC0kN
+	 HQzQPPaWDDpLC1NralI0CpBIUsUoX/rzAsJxphYIw8ulzIbbtGoJO8WCALT4BLXpZxxdq
+	 SNCqhI8i8og+PU3NSVxAsh8YmjaenHf9QSKZT9G8NFXEa8NihIgToMlgU95jGziudJP4m
+	 O46U9CDm4plXOupkD6CX2l5vBQ3IyOmmQ7WWyaDEo/t4QXCU/fWhGkr9dxsAf3H1B/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873265;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
-	b=WE7CHqE1KeyGDY09jv9wUa5U8Vrj1zWS1u5hqsxDbCZHqccGpg4gDpe8oj7WcIt7nmXI
-	 CtnzScBmUZJFStdxLhMHQp91RyHxJoItMX1eqIZZ0v4BtQ1NFOyc1YOPpnAx4iV3xMFUZ
-	 srMO7gSpqpvysbWSZNc6YIOJam3WHVxEhDc4nZQC28nMLgrFznJqvweN+FxGjN+RjuooF
-	 NysGJ5patqtUPnN7zfIoTlU2a69VONHs2H7oGQjeGrn6/D2/mE8BwbZ9wrlPPKkiqXeMq
-	 RYPxsiFRqT+1Uv/12SZ+VtiEkMxlOo0ISEdn9p8/2oCUDZgN15sJjOqwAm+l8uwtv+A==
+	bh=OsDe1BwyniaBTtwwTUaOYcSS42t6bxOtfZEj/KESMpQ=;
+	b=ZjSW0NPY+/IGIB0zNvp7kuikaOkui374gYa80XyFcnz9XVD8AS7UzpexLno/v38Psswy
+	 mdb86HQ/JjuuDa7zgkaoWwPV/H5/F93spSw4tSoPNcfyhkzwe0hKWkEVQLladfr5lJY6r
+	 YnnyfYBFrxelYSsNeXN7kPnOfsFm4H7Fj588/soF+4tfL0jSk002R618rYO7P26x9i4Xf
+	 ktTM3YYfHkMcQZ+eB3xwVqx0UdHrFgLIaLLIbFuIHAiz4r++c75Khkx2bVsuhPC/LgKKF
+	 hu5E/XasyUILwTOpiWqbDdRCTE6l24n75PsXEYRy92aSQS6H9zghG6tJxeUvY8bfHbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5s1QSM2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB0860A261A;
-	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238E6606A337;
+	Mon, 21 Dec 2026 17:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162B71F000D9;
-	Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5s1QSM2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3E891F000DB;
+	Mon, 21 Dec 2026 17:14:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873259;
-	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
+	s=k20260515; t=1797873265;
+	bh=OsDe1BwyniaBTtwwTUaOYcSS42t6bxOtfZEj/KESMpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dwkJouE9GZG0nKaiSTD0C4+AyLKqWn3eAybc0ibE88PrrrqVED8IOFiz0QU4tpJ0a
-	 6vUW0xLznZVewRjL+t9W/vFB5guz7nD8bQNjefEtz36CTXAFksFBBYkZXlyAvfI41V
-	 +FXBWl66rxqoyOIA6zy5DSdcXVFjRgIzcwfxsVxQxQbXWqrwllvWZddN0bXYyru4nA
-	 3b4qtiycg00y4t1ydaTLcjd/JtfVV51J8VXl4W3/Q6EwKIfwbR50TSFymIt0ihcksB
-	 qxvrlAD4I2K4TTmY2B06pIeOMKjaGCrobC0ZveImUtMX9A4RDwJ8cVVtQ71G1GSvxe
-	 Jp7iiZrJmcWWw==
+	b=R5s1QSM2vi7ZNINVHJPpV4g3jii9ml/n+BvTRCH2gFYpQ+mFhZ0tr5CS0NNpw+sny
+	 Cabb46MbRtJtZkLQclrOPpCNYpHzQmH+04QEjRbOwc1kbtjWzPpNdQbp3+MH+HkrFx
+	 d3lRBWOiMHc9BeoX65eArw5wsxW7hg5Btb8jHhumi19KPIcENR6BLewwypmZjAHHMV
+	 Yoh4M9sAmuvgkjuilwnR8/rzPh+fOZ9zyljPoAdwVuuZcOV9goj1wPJ72cpCInnmON
+	 erPJ1biAwwjEpH++m4/iSHnLdCihpli1NI1LU3s4x/t5ggQGIWY++BzpGpe2m5Rs3i
+	 ddErhNTD14Lew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] psp: notify about a disassociation once it has happened
-Date: Mon, 21 Dec 2026 11:49:08 -0500
-Message-ID: <20261221171316.1184659-33-sashal@kernel.org>
+	tglx@linutronix.de,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests: timers: Measure the CPU timers on the clock they count
+Date: Mon, 21 Dec 2026 11:49:11 -0500
+Message-ID: <20261221171316.1184659-36-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,451 +72,245 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit fb3ddbe2b5774f97a428bfb26711d68b966fcd0a ]
+[ Upstream commit b03638013add0609d35aaa8291548dea92cb9484 ]
 
-The dev-change-ntf generated by dev-disassoc was built before the
-association was unlinked, so the assoc-list it carried still contained
-the device which was going away, and nothing corrected it afterwards.
-We don't really expect associations to change during a lifetime of
-a netns but this is still wrong. Netlink listeners need to be able
-to tell the current "state of the world" based on notifications.
+Commit b00385b8d081 ("selftests/posix_timers: Use CLOCK_THREAD_CPUTIME_ID
+for ITIMER_PROF measurements") gave ITIMER_PROF the clock it counts, as
+measuring a CPU timer against the wall says nothing on a machine where
+the task does not have a CPU to itself. The other CPU timers are still
+measured against CLOCK_REALTIME and fail the same way. With four busy
+loops on the two CPUs of a test machine:
 
-The notification had to be sent early because psp_nl_multicast_per_ns()
-derives the set of namespaces to notify from the association list, so
-a namespace losing its last associated device becomes unreachable once
-the entry is gone. In that case - get the netns from the netdev itself,
-and send that namespace a dev-del-ntf. If the netns had multiple
-associated netdevs and only one disassoc'd we'll still send a change
-notification, just with a correct list.
+  not ok 2 ITIMER_VIRTUAL
+  not ok 5 timer_create() per CLOCK_THREAD_CPUTIME_ID
+  not ok 6 timer_create() per CLOCK_PROCESS_CPUTIME_ID
 
-Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
-Link: https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+ITIMER_VIRTUAL counts the time the task spends in userspace, so take
+CLOCK_THREAD_CPUTIME_ID for it as well; the loop it runs stays in
+userspace, so what that clock adds for system time is far inside the
+half a second the check allows. check_timer_create() arms its timer on
+the clock it is given, so measure on that one.
+
+The test then passes whole on that machine, 19 of 19, busy or idle.
+
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
+Link: https://patch.msgid.link/20260917015237.2462954-2-eva.kurchatova@virtuozzo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fb3ddbe2b577` to the checked-out Linux v7.3.6 tree.** Both
-disassociation paths in this tree tell Netlink listeners that a removed
-device is still associated. A listener that receives the event cannot
-reconstruct the new state from it. The patch corrects both paths,
-applies without source changes, and passed a focused before-and-after
-test. The impact is confined to PSP management notifications.
+# selftests: timers: Measure the CPU timers on the clock they count —
+backport review for v7.3.6
 
-### Phase 1 — Commit message
+**Verdict: YES.** This is a 4-line fix that only touches a selftest. The
+test code it fixes is in this tree byte-for-byte, the commit it builds
+on is already here, and the patch applies cleanly. It stops three false
+test failures on busy machines and cannot affect the running kernel.
 
-| Step | Record: |
-|---|---|
-| 1.1 | `psp` is the subsystem and `notify` is the action. The stated
-intent is to publish the result of disassociation after it happens. |
-| 1.2 | The complete trailers are `Reviewed-by: Daniel Zahka
-<daniel.zahka@gmail.com>`, `Link:
-https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org`, and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There is no reporter,
-tester, acknowledgement, `Fixes`, or stable trailer. [Original submissio
-n](https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
-| 1.3 | The author explains that the association list serves two
-purposes. It determines the notification payload and which namespaces
-receive it. Sending before removal preserves the recipient but describes
-the old state. Simply moving the send later would omit the namespace
-losing its last association. The message names no affected version or
-crash. |
-| 1.4 | This is an explicit correctness fix despite the neutral subject.
-The observable defect is a successfully delivered management event
-containing the wrong association list. |
+## Phase 1: Commit message forensics
+- **1.1** Record: [selftests/timers] ["Measure ... on the clock they
+  count", a fix to the measurement] [CPU-time timers were checked
+  against the wall clock, so the test fails when the task has to share
+  its CPU]
+- **1.2** Record: tags are SoB Eva Kurchatova (author), SoB Thomas
+  Gleixner (tip timers maintainer, who committed it), Acked-by John
+  Stultz (timekeeping maintainer), and Link to
+  patch.msgid.link/20260917015237.2462954-2. There is no Fixes:,
+  Reported-by: or Cc: stable. The message names b00385b8d081 as the
+  earlier fix of the same kind.
+- **1.3** Record: [ITIMER_VIRTUAL, timer_create(CLOCK_THREAD_CPUTIME_ID)
+  and timer_create(CLOCK_PROCESS_CPUTIME_ID) are timed with
+  CLOCK_REALTIME] [with 4 busy loops on 2 CPUs, tests 2, 5 and 6 report
+  "not ok"] [no kernel version given] [root cause: a CPU-time timer
+  fires after DELAY seconds of *CPU* time, but the test expects DELAY
+  seconds of wall time]
+- **1.4** Record: this is an open test-correctness fix, nothing hidden.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
+- **2.1** Record: one file,
+  `tools/testing/selftests/timers/posix_timers.c`, +3/-2. It changes
+  `check_itimer()` and `check_timer_create()`. Surgical, single file.
+- **2.2** Record:
+  - Hunk 1: ITIMER_VIRTUAL used to measure with CLOCK_REALTIME. It now
+    uses CLOCK_THREAD_CPUTIME_ID, the same clock b00385b8d081 already
+    gave ITIMER_PROF.
+  - Hunk 2: `check_timer_create(which)` used to measure with
+    CLOCK_REALTIME. It now measures with `which`, the clock the timer
+    was armed on.
+- **2.3** Record: [test logic fix] [the reference clock did not match
+  the clock the timer counts, so CPU contention showed up as timer
+  error]
+  - `timer_create` is only called with CLOCK_THREAD_CPUTIME_ID and
+    CLOCK_PROCESS_CPUTIME_ID (lines 696 and 707). Each case now measures
+    on exactly the clock its timer runs on.
+  - ITIMER_VIRTUAL runs `user_loop()` (`while (!done);`), so the system
+    time that CLOCK_THREAD_CPUTIME_ID adds is tiny compared with the 0.5
+    s tolerance.
+  - The ITIMER tests run before any helper thread is created, so thread
+    CPU time equals process CPU time there.
+- **2.4** Record: obviously correct and minimal. The only risk is to the
+  test itself; kernel code is not touched.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `net/psp/psp.h` changes by +1/−0, `psp_main.c` by +11/−5, and
-`psp_nl.c` by +37/−7. Total **+49/−12**, within one subsystem. The
-header declares one private helper. |
-| 2.2 | `psp_dev_disassoc_one()` now returns whether it removed an
-entry. `psp_netdev_event()` removes the entry first and reports a change
-only after a real removal from a registered PSP device. The new
-`psp_nl_notify_disassoc()` sends updated change events to namespaces
-retaining visibility and a delete event to a live namespace losing
-visibility. `psp_nl_dev_disassoc_doit()` keeps its namespace reference
-through removal and notification, then releases it before replying. |
-| 2.3 | The defect is notification ordering and recipient selection on
-normal control paths. The kernel removes the association correctly. The
-old event misrepresents that change to userspace. |
-| 2.4 | Both callers hold `psd->lock`. The helper uses the existing
-visibility check, so removing the last associated netdevice **in the
-main namespace** still produces a change there. The extra delete goes
-only to a namespace that lost visibility and for which `maybe_get_net()`
-succeeds. Its reference is balanced even if message construction fails.
-|
+## Phase 3: Git history
+- **3.1** Record: the CLOCK_REALTIME lines here came from b00385b8d081,
+  which first appeared in v7.2-rc1 via timers-core-2026-06-13. Before
+  that the test used gettimeofday(), so the wall-clock measurement goes
+  back to the original test. All of it is in this tree.
+- **3.2** Record: no Fixes: tag. The message references b00385b8d081,
+  which `git merge-base --is-ancestor` confirms is in HEAD.
+- **3.3** Record: the history in this tree is 54200b87489b3
+  (clock_name/clock-helpers, in v7.3) on top of f44ce7fdbdd00 and
+  b00385b8d081c. The upstream blob index `a92d4b957747e` matches
+  `HEAD:posix_timers.c` exactly. In linux-next the commit is
+  b03638013add0.
+- **3.4** Record: the author is not a regular in this subsystem. The
+  patch was acked by maintainer John Stultz and applied by Thomas
+  Gleixner.
+- **3.5** Record: this is patch 2/2. Patch 1/2 (a252cb93e1568) only
+  touches `raw_skew.c` and is independent. No other prerequisites; it
+  applies standalone.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** Record:
+  - `b4 dig -a` found only the tip-bot notifications. `lei` found the
+    original thread: one revision, `[PATCH 2/2]`, posted 2026-09-17.
+  - John Stultz replied "Looks reasonable to me. Acked-by". There were
+    no objections and nobody suggested Cc: stable.
+- **4.2** Record: the Cc list included Anna-Maria Behnsen, Frederic
+  Weisbecker, tglx, Stephen Boyd, Shuah Khan, linux-kselftest and lkml,
+  so the right maintainers saw it.
+- **4.3** Record: there is no separate bug report. The commit message
+  contains the reproduction itself. The test even prints its own
+  warning: "False negative may happen on CPU execution based timers if
+  other threads run on the CPU".
+- **4.4** Record: the series is 2 patches and both are independent.
+- **4.5** Record: the lore search for this subject timed out on noisy
+  full-text hits. A search for the earlier ITIMER_PROF fix found no
+  stable-list request. No stable discussion was found either way.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Line blame identifies two introductions by Wei Wang.
-`06c2dce2d0f69` added notify-before-unlink to the explicit command.
-`0ddb69e2406eb` added it to unregister. Both first appear in the v7.2
-release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes` target to follow. Inspection of the two
-blame-identified commits independently confirms the origins of both
-paths. |
-| 3.3 | Local history includes `fc9c7ca5fcbf7`, which protects
-notification handling during namespace teardown, and `97a1e65df7eef`,
-which changes the pointer handling in association setup. Both early
-sends remain in v7.3.6. The candidate was posted as patch 4 of 6. |
-| 3.4 | `MAINTAINERS` lists both author Jakub Kicinski and reviewer
-Daniel Zahka as PSP maintainers. Kicinski’s local PSP history includes
-device-unregister checks, receive-header validation, and notification
-work. [PSP maintainer entry](/home/sasha/linux-cve/MAINTAINERS:21932) |
-| 3.5 | The production fix stands alone. Earlier series commit
-`cf3302111b1a5` changes which namespaces receive the main device’s
-`ifindex`. It matters to one companion-test assertion, but neither event
-ordering nor the visibility decision depends on it. |
+## Phase 5: Semantic analysis
+- **5.1** Record: `check_itimer()`, `check_timer_create()`.
+- **5.2** Record: both are called only from the test's `main()` (lines
+  693–707). The fix has no effect outside the test.
+- **5.3** Record: they call `clock_gettime`, `setitimer`,
+  `timer_settime`, and the `user_loop`, `kernel_loop` and `idle_loop`
+  helpers.
+- **5.4** Record: the bug is only reached when someone runs the
+  selftest. It shows up on CI or overcommitted VMs where the test does
+  not have a CPU to itself.
+- **5.5** Record: ITIMER_PROF already got this exact fix in
+  b00385b8d081. This commit finishes the same treatment for the
+  remaining CPU-time timers.
 
-### Phase 4 — Mailing list and testing
+## Phase 6: This tree (v7.3.6)
+- **6.1** Record: confirmed with `git describe` → v7.3.6. The flawed
+  measurement code is present.
+- **6.2** Record: identical blob and `git apply --check` succeeds, so it
+  applies cleanly.
+- **6.3** Record: b03638013add0 is not in HEAD, and no other fix for
+  these three tests is present.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. It found one revision, v1.
-Zahka reviewed patch 4. An automated reviewer asked about sending an add
-event on first association and suggested origin tags. Kicinski explained
-the existing Netlink convention for new/change events. I found no NAK or
-explicit stable nomination in the thread. [Review](https://lore.kernel.o
-rg/netdev/DLF1QA7MC6T9.3ETM9IGKE51JA@gmail.com/) · [Author’s reply](http
-s://lore.kernel.org/netdev/20260915091811.4a0a15a6@kernel.org/) |
-| 4.2 | The original recipients included PSP maintainers Zahka and
-Willem de Bruijn, networking maintainers, `netdev`, and `linux-
-kselftest`. Zahka supplied the recorded review. [Submission](https://pat
-ch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
-| 4.3 | The cover letter attributes discovery to a review of the YAML
-specification and calls the issues minor. The linked discussion and
-targeted archive search yielded no independent field report or affected-
-user count. [Cover letter](https://lore.kernel.org/netdev/20260912200426
-.121025-1-kuba@kernel.org/) |
-| 4.4 | Patches 1 and 5 are test maintenance. Patches 2 and 3 address
-`ifindex`. Patch 6, `4d3c1d963c6fd`, checks explicit disassociation,
-automatic removal, and removal of one of two associations. Its guest-
-delete assertion also expects patch 2’s `ifindex` behavior. The
-available upstream TAP logs passed 28 PSP cases but did not list the new
-cross-namespace cases. [Companion selftest](https://patch.msgid.link/202
-60912200426.121025-7-kuba@kernel.org) · [CI test output](https://netdev-
-ctrl.bots.linux.dev/logs/vmksft/net-drv/results/820782/8-psp-py/stdout)
-|
-| 4.5 | Targeted stable-list searches for the subject and for `dev-
-disassoc` with `dev-del-ntf` returned no matches. I found no stable-
-specific objection. |
+## Phase 7: Subsystem
+- **7.1** Record: [kselftest timers] [PERIPHERAL for runtime, but this
+  test runs in stable CI (LKFT, KernelCI)]
+- **7.2** Record: the test is actively maintained, with 4 changes in the
+  last 2 cycles. This tree already carries 86 selftest commits since
+  v7.3, so stable takes selftest fixes routinely.
 
-### Phase 5 — Code semantics and reachability
+## Phase 8: Impact and risk
+- **8.1** Record: affects anyone running timers selftests on stable: CI
+  systems and distribution QA.
+- **8.2** Record: triggers whenever the test shares a CPU, which is
+  common on loaded CI hosts and small VMs.
+- **8.3** Record: false "not ok" results that hide real regressions and
+  waste triage time. Severity LOW-MEDIUM for test infrastructure, no
+  runtime impact.
+- **8.4** Record: [benefit: moderate, a reliable test result] [risk:
+  essentially zero, 4 test-only lines] [the balance clearly favours
+  backporting]
 
-| Step | Record: |
-|---|---|
-| 5.1 | Four functions carry the change: `psp_dev_disassoc_one()`,
-`psp_netdev_event()`, `psp_nl_notify_disassoc()`, and
-`psp_nl_dev_disassoc_doit()`. |
-| 5.2 | The Generic Netlink operations table calls
-`psp_nl_dev_disassoc_doit()`. The registered netdevice notifier calls
-`psp_netdev_event()`, which calls `psp_dev_disassoc_one()`. The two
-removal paths are the new helper’s callers. [Netlink
-dispatch](/home/sasha/linux-cve/net/psp/psp-nl-gen.c:146) · [Notifier
-registration](/home/sasha/linux-cve/net/psp/psp_main.c:450) |
-| 5.3 | `psp_nl_multicast_per_ns()` enumerates the main and associated
-namespaces. `psp_nl_dev_fill()` serializes the association list for each
-recipient. `psp_dev_check_access(psd, net, false)` tests whether the
-recipient is the main namespace or still has an association. This is why
-the post-removal list gives the correct payload and identifies when a
-separate delete is needed. [Multicast](/home/sasha/linux-
-cve/net/psp/psp_nl.c:54) · [Payload](/home/sasha/linux-
-cve/net/psp/psp_nl.c:285) · [Visibility](/home/sasha/linux-
-cve/net/psp/psp_main.c:38) |
-| 5.4 | Userspace can reach the defect through `PSP_CMD_DEV_DISASSOC`.
-Its `GENL_ADMIN_PERM` flag requires `CAP_NET_ADMIN` in the initial user
-namespace. Netdevice removal independently reaches it through
-`NETDEV_UNREGISTER`. A subscriber observes the result through the PSP
-`mgmt` group. [Capability check](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1182) · [Unregister
-dispatch](/home/sasha/linux-cve/net/core/dev.c:12605) |
-| 5.5 | The sibling association path already inserts the entry before
-sending its change event. Whole-PSP-device unregister sends a delete
-while its recipients are still enumerable. The candidate corrects the
-distinct case where one association disappears. |
+## Phase 9: Synthesis
+**9.1 Evidence**
+- *For:* fixes a reproducible false failure in 3 subtests; tiny;
+  maintainer-acked; finishes a fix already in this tree; applies
+  cleanly; zero runtime risk.
+- *Against:* only affects test results, not the kernel.
+- *Unresolved:* whether stable reviewers explicitly asked for
+  b00385b8d081 is unknown.
 
-### Phase 6 — Applicability to this checkout
+**9.2 Stable rules checklist**
+1. Obviously correct and tested: PASS. The author ran 19/19 busy and
+   idle, and John Stultz acked it.
+2. Fixes a real bug: PASS. The selftest reports false failures.
+3. Important issue: FAIL for kernel severity, but selftest fixes are an
+   accepted stable category.
+4. Small and contained: PASS, 3 lines in, 2 out.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS, the blob is identical.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
-old sends are present immediately before removal. [Explicit
-command](/home/sasha/linux-cve/net/psp/psp_nl.c:625) · [Unregister
-path](/home/sasha/linux-cve/net/psp/psp_main.c:439) |
-| 6.2 | `git apply --check --verbose` passed for all three files using
-the supplied 20-line context. The C hunks had only three-line offsets.
-Both patched C files compiled to objects against the checkout’s
-generated headers with PSP and its required options enabled for the
-isolated compile. |
-| 6.3 | The local source and path-limited history show no equivalent
-fix. Local `psp_nl_dev_fill()` still emits the main `ifindex` to guests.
-Consequently, the full upstream selftest’s `ifindex` assertion would
-require the separate patch even though the notification fix itself
-applies cleanly. |
+**9.3 Exception category:** test-only fix. Stable routinely takes
+kselftest fixes and has no rule against them.
 
-### Phase 7 — Subsystem
+**9.4 Decision:** this makes the stable tree's own timers test reliable
+on contended CI machines, at no cost to the kernel.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, scoped to the PSP networking control plane. The
-affected interface is the Generic Netlink management group for
-`CONFIG_INET_PSP`. [Kconfig](/home/sasha/linux-cve/net/psp/Kconfig:5) ·
-[Notification specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/psp.yaml:220) |
-| 7.2 | The latest 20 local `net/psp` history entries show active
-maintenance, including namespace lifetime, device association, and
-socket handling. The two faulty call sites remain traceable to the
-original association support. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are PSP management listeners tracking devices
-with associated netdevices. A listener in the main namespace can retain
-a stale list entry. A guest losing its last association can retain a PSP
-device that is no longer visible to a fresh query. |
-| 8.2 | The trigger is successful explicit disassociation or unregister
-of an associated netdevice. The wrong payload follows from execution
-order and requires no timing race. The explicit request is privileged.
-Deployment frequency is unverified. |
-| 8.3 | **MEDIUM.** The event stream gives userspace incorrect device
-state, and neither removal path sends a subsequent correction for that
-operation. The evidence establishes a management-interface defect. It
-provides no basis for claiming a crash, security failure, or packet
-corruption. |
-| 8.4 | **Moderate benefit, low regression risk.** An event-driven
-listener can now discard exactly the association or device it lost. The
-implementation uses existing commands, the existing visibility rule, and
-the existing mutex. The principal compatibility consideration is that
-the last guest removal now delivers the documented delete event. |
-
-### Phase 9 — Synthesis and stable rules
-
-**9.1 Record:** The evidence for backporting is the deterministic
-failure in both local paths, the documented delete semantics, maintainer
-review, clean application, successful object builds, and focused
-behavioral checks. The limiting factors are the narrow user population,
-unknown field frequency, and lack of an end-to-end run of the patched
-v7.3.6 kernel. The separate `ifindex` issue affects how the upstream
-test can be reused here.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** Source tracing and five
-before-and-after cases verified the changed decisions. The local
-behavioral test used simulated Netlink transport and kernel primitives.
-|
-| Fixes a real user-visible bug | **PASS.** The delivered list includes
-an association that the successful operation removes. |
-| Important issue | **PASS.** A consumer relying on management
-notifications cannot determine that the association or its last visible
-PSP device disappeared. Severity is medium. |
-| Small and contained | **PASS** on technical scope. There are 61
-added/deleted lines in three PSP-private files. The local rules specify
-100 lines with context. The standard three-line-context rendering has
-105 hunk lines. The identical change with two lines of context has 91
-and also applies cleanly. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| No new feature or public API | **PASS.** Both notification commands
-and the multicast group already exist in this checkout. |
-| Applies to the local tree | **PASS.** Clean dry run and successful
-isolated compilation of both changed translation units. |
-
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** The ordinary bug-fix criteria support backporting this
-commit on its own. The deciding fact is that even a listener receiving
-every event gets the wrong answer after a successful removal.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject in path-limited upstream history,
-read the commit body and all trailers, and confirmed `fb3ddbe2b577` is
-an ancestor of `origin/master`. |
-| 2 | Used `git show --numstat` and the full diff. Read both local
-removal paths, the message builder, namespace selection, access checks,
-and reference handling. |
-| 3 | Blamed all three changed regions, inspected the introducing
-commits, checked ancestry against release tags and `HEAD`, and searched
-file, author, and function history. Both introductions are absent from
-v7.1 and present in v7.2-rc1 and `HEAD`. Checked author and reviewer
-roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the cover, review, author responses, and companion test. Direct web
-requests failed and one `lei` search timed out. The public-inbox mbox
-endpoint subsequently returned the original discussion and explicit “No
-results found” responses for both stable queries. Checked Patchwork
-build results and upstream TAP output. One listed CI log returned HTTP
-404. [Patchwork
-checks](https://patchwork.kernel.org/api/1.2/patches/14810854/checks/) |
-| 5 | Used `git grep`, `rg`, and source reads for callers, callees,
-Generic Netlink and rtnetlink privileges, notifier dispatch, namespace
-references, and sibling operations. No semcode tool was available. |
-| 6 | Verified the tree by tag, SHA, and Makefile. Compared `HEAD` with
-the candidate parent, checked the `ifindex` and teardown commits, dry-
-ran the patch, and compiled temporary patched copies of `psp_main.c` and
-`psp_nl.c`. The initial sandbox and temporary-file attempts hit an
-exhausted `/tmp` inode pool. Retrying with project-local temporary space
-succeeded. |
-| 7 | Read PSP Kconfig, the Netlink YAML specification, the maintainer
-entry, and 20 path-limited subsystem history entries. |
-| 8 | Ran five cases against the original and patched function bodies:
-last guest association, one of two guest associations, unregister of the
-last guest device, an association in the main namespace, and unregister
-with no matching list entry. All five reproduced the expected baseline
-behavior and all five passed the patched expectations. Netlink
-transport, locking, and references were simulated. **Unverified:** end-
-to-end execution on patched v7.3.6 and production incidence. The running
-host kernel has PSP disabled. |
-| 9 | Checked the local stable rules, counted the patch with two and
-three context lines, and verified both renderings apply. The tests used
-temporary copies. The checkout’s PSP source files remained unchanged. |
+## Verification
+- [Phase 1] Read the commit body and tags with `git show b03638013add0`.
+- [Phase 2] Read `posix_timers.c:48-170` and `685-712` in HEAD.
+  Confirmed that `user_loop` is pure userspace, that
+  `check_timer_create` is only called with the two CPU-time clocks, and
+  that the ITIMER tests run before any threads are created.
+- [Phase 3] `git describe HEAD` gave v7.3.6. b00385b8d081 is in HEAD
+  (since timers-core-2026-06-13, v7.2). b03638013add0 is not in HEAD.
+  The HEAD blob is `a92d4b957747e`, matching the patch index. `git apply
+  --check` was clean. Patch 1/2, a252cb93e1568, only touches
+  `raw_skew.c`.
+- [Phase 4] `b4 dig -a` found the tip-bot thread. `lei` got the
+  6-message original thread, which contains John Stultz's ack and no
+  objections. The lore stable search for the candidate's subject timed
+  out with noisy results, so whether stable already discussed this
+  commit is UNVERIFIED. Searching b00385b8d081 found no stable request.
+- [Phase 6] `git log v7.3..HEAD -- tools/testing/selftests/` shows 86
+  selftest backports already in this tree.
+- UNVERIFIED: I did not run the test myself. The 19/19 result is the
+  author's claim.
 
 **YES**
 
- net/psp/psp.h      |  1 +
- net/psp/psp_main.c | 16 +++++++++++-----
- net/psp/psp_nl.c   | 44 +++++++++++++++++++++++++++++++++++++-------
- 3 files changed, 49 insertions(+), 12 deletions(-)
+ tools/testing/selftests/timers/posix_timers.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/net/psp/psp.h b/net/psp/psp.h
-index 86eeba823ced1..bc98da6504f8d 100644
---- a/net/psp/psp.h
-+++ b/net/psp/psp.h
-@@ -19,6 +19,7 @@ bool psp_has_assoc_dev_in_ns(struct psp_dev *psd, struct net *net);
- int psp_attach_netdev_notifier(void);
+diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
+index a92d4b957747e..52b7289e1450c 100644
+--- a/tools/testing/selftests/timers/posix_timers.c
++++ b/tools/testing/selftests/timers/posix_timers.c
+@@ -113,9 +113,10 @@ static void check_itimer(int which, const char *name)
  
- void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd);
-+void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net);
+ 	done = 0;
  
- struct psp_assoc *psp_assoc_create(struct psp_dev *psd);
- struct psp_dev *psp_dev_get_for_sock(struct sock *sk);
-diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
-index 419ad20c2c00b..3b425452ab296 100644
---- a/net/psp/psp_main.c
-+++ b/net/psp/psp_main.c
-@@ -422,7 +422,7 @@ int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv)
- }
- EXPORT_SYMBOL(psp_dev_rcv);
- 
--static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
-+static bool psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
- {
- 	struct psp_assoc_dev *entry;
- 
-@@ -433,9 +433,11 @@ static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
- 			rcu_assign_pointer(entry->assoc_dev->psp_dev, NULL);
- 			netdev_put(entry->assoc_dev, &entry->dev_tracker);
- 			kfree(entry);
--			return;
-+			return true;
- 		}
+-	if (which == ITIMER_VIRTUAL)
++	if (which == ITIMER_VIRTUAL) {
++		clock_id = CLOCK_THREAD_CPUTIME_ID;
+ 		signal(SIGVTALRM, sig_handler);
+-	else if (which == ITIMER_PROF) {
++	} else if (which == ITIMER_PROF) {
+ 		clock_id = CLOCK_THREAD_CPUTIME_ID;
+ 		signal(SIGPROF, sig_handler);
  	}
-+
-+	return false;
- }
+@@ -148,7 +149,7 @@ static void check_timer_create(int which)
+ 	struct itimerspec val = {
+ 		.it_value.tv_sec = DELAY,
+ 	};
+-	int clock_id = CLOCK_REALTIME;
++	int clock_id = which;
+ 	timer_t id;
  
- static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
-@@ -452,9 +454,13 @@ static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
- 	if (psd && psp_dev_tryget(psd)) {
- 		rcu_read_unlock();
- 		mutex_lock(&psd->lock);
--		if (psp_dev_is_registered(psd))
--			psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
--		psp_dev_disassoc_one(psd, dev);
-+		/* Nothing to report if the device was never on the list,
-+		 * dev-assoc may have failed after publishing dev->psp_dev,
-+		 * and this is also the main netdevice's path.
-+		 */
-+		if (psp_dev_disassoc_one(psd, dev) &&
-+		    psp_dev_is_registered(psd))
-+			psp_nl_notify_disassoc(psd, dev_net(dev));
- 		mutex_unlock(&psd->lock);
- 		psp_dev_put(psd);
- 	} else {
-diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
-index f91665748dde0..98a8981365eda 100644
---- a/net/psp/psp_nl.c
-+++ b/net/psp/psp_nl.c
-@@ -353,6 +353,40 @@ void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd)
- 				psp_nl_build_dev_ntf, &cmd);
- }
- 
-+/**
-+ * psp_nl_notify_disassoc() - notify about a device losing an association
-+ * @psd: PSP device (must be locked)
-+ * @net: netns of the netdevice which got disassociated
-+ *
-+ * Must be called once @psd no longer has the association, so that the
-+ * notifications carry the state after the change.
-+ */
-+void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net)
-+{
-+	struct sk_buff *ntf;
-+	bool still_visible;
-+	u32 cmd;
-+
-+	lockdep_assert_held(&psd->lock);
-+
-+	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
-+
-+	/* psp_nl_notify_dev() reaches the main netdevice's netns and every
-+	 * netns which still has an associated device. If @net is neither,
-+	 * the device is gone from @net and we should send a delete ntf.
-+	 */
-+	still_visible = !psp_dev_check_access(psd, net, false);
-+	if (still_visible || !maybe_get_net(net))
-+		return;
-+
-+	cmd = PSP_CMD_DEV_DEL_NTF;
-+	ntf = psp_nl_build_dev_ntf(psd, net, &cmd);
-+	if (ntf)
-+		genlmsg_multicast_netns(&psp_nl_family, net, ntf, 0,
-+					PSP_NLGRP_MGMT, GFP_KERNEL);
-+	put_net(net);
-+}
-+
- int psp_nl_dev_get_doit(struct sk_buff *req, struct genl_info *info)
- {
- 	struct psp_dev *psd = info->user_ptr[0];
-@@ -617,13 +651,6 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
- 		return -ENOMEM;
- 	}
- 
--	put_net(net);
--
--	/* Notify before removal so listeners in the disassociated namespace
--	 * still receive the notification.
--	 */
--	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
--
- 	/* Remove from the association list */
- 	list_del(&found->dev_list);
- 	psd->assoc_dev_cnt--;
-@@ -631,6 +658,9 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
- 	netdev_put(found->assoc_dev, &found->dev_tracker);
- 	kfree(found);
- 
-+	psp_nl_notify_disassoc(psd, net);
-+	put_net(net);
-+
- 	return psp_nl_reply_send(rsp, info);
- }
- 
+ 	done = 0;
 -- 
 2.53.0
 
