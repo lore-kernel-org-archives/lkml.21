@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873552;
-	b=G8rNqSEhz9p2CinyDaB9hiEMokWAMkVpB+6rV1/KFC/fOnxRDZM38+T6mZXNOoKTNZLm
-	 D9bHjmAqtdptsCi/nko2UxHz/AlCC0EVW0hZUw9hQKf2lbe3dE5/3iYKASBQ8gZ3JsSUi
-	 ua93kvjGND5PdxOh3/J+BSfo/jKc7rDjjsZ208LG6cZ9aFu65S3dwTbA7ITUGpcBjtcut
-	 7SyAYuyHykSDv/DdiMxkduEayb6HN6hDhze3egnF+Z0DTi9BU3uDzOf/Hh5Vg58FP0r7G
-	 wFFWaMGV0mVJPXARFDmAWJ25PPj4aJCskOY1NYYE6wDUa63G9lUEHQLvqSN0xP/oeyQ==
+	t=1797873564;
+	b=mbmk9wdAAqly8zKwYbGAvkqOXsHw0xqeuCQRsKQJnjFgjfeFo1s8KGAtENCOPZ7stTS5
+	 M8AxtXvOYnhKB48RpwDzzgp+RZWDcCuSvV9WQgyfiEiS+XpaL803xFaKDgL7FJbWxCBKb
+	 BzcD6z1fApDNvsimcoy33+Onptyyd0nhG1ja2acHycNaclKerioEWmGrCEFeD4m4gb4gW
+	 jZdW28WxG15+iCLOa+3RjWrCCuGnG9jMfkWPUo5wv2d3aHSOyGlOQhQbStcLhr/MnQjRj
+	 UlgHiBRsFxNMW6mLeX779fWucVb3f4kYe7cv464i2kA0Uqpft6ro8Sv8bYNVl4pRbNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=o4lktDaGomXGR+wVOJIf30N9pgXtRCp6DhHF1hX4Y3U=;
-	b=NAg7ifi0QFZu9FxCXnOeB7BgdJi9+It1dfl126NsEMjNIHsW21e9asmnLvav14Ywqcaj
-	 E/owM0ewg14+92zmSHCuFVfAZImn+Mf4JdEeZEdB3AMVRodpeNDxS2rZFSQjdFV4SxoSG
-	 kMpuWvhjk6+HMCntTMMiwfSwChkq5QON6IgOoRrJiO7fXfViB1u3imVNwYFgrd18sBSEW
-	 awQjcmP0hKuOhtCuSHk1Muu57ZDtCC8hye7mjAdzeYcsHCkkeCWrsYNhd35Zx2SeVEd4k
-	 x7MS/JdGv2I3zzxLg7v10K01dZxrkojByYfPOHlA2az+H+POUsurLI517UlMDL0i4/A==
+	bh=EAIeuC2XkJpABrPg4dcW7NV7J4aJOv1GsQMtYtThkiQ=;
+	b=bBbnERzeqwp0wvliePfKOKdVnIZYSCKSlJ5+/8sCoeJpVfwTVGXksZ9aosvut5ZRWe/0
+	 x45K7WddQcpJmDNZt8eAz6xrywTTKQ7J8jIjrRetZmJ15bntiSGpIvS2T4PE0FYcL2pjb
+	 7EGre3BswqMCer+lg62JisrKJazXSqfGlgcUoSvLjxbLZzsSl3hSyF/V2JwlTgAdQeJ7Y
+	 Y6uM2n/1RDtcib2Gdb7IYPoxzXWqORQkW32Eg/PSRkfItVC7+PBskhsB6TP6sCRzr/iPB
+	 dEUfvhyKJf4Mp+cEFNWmanjSFFFoXBUQwHnBfo3QYq7DKygjs7rMWv+ZBuz9/qiPxbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTgH/91U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE0fxsXs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038DD606C8B5;
-	Mon, 21 Dec 2026 17:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE440606CC4E;
+	Mon, 21 Dec 2026 17:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTgH/91U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705F41F000DA;
-	Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE0fxsXs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD89C1F000DD;
+	Mon, 21 Dec 2026 17:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873551;
-	bh=o4lktDaGomXGR+wVOJIf30N9pgXtRCp6DhHF1hX4Y3U=;
+	s=k20260515; t=1797873563;
+	bh=EAIeuC2XkJpABrPg4dcW7NV7J4aJOv1GsQMtYtThkiQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RTgH/91UOTiNQEY9iskcokV/oyLyPHmtS2WFfiKnGxxC82MxNRRJXBdNmKldmT4+L
-	 qsii+zPXpdl0WUYCF4KaZEonD/GkKhexDMQr1D6sa6fpe3S8XmeIslOgZq8RdIww0Q
-	 VaQn1an4/lQmsVw09o9BOrtM+A6X2XhlpfIaYrEoYKcMsK0dXiqSCA4CZaCVeoflE6
-	 d0taeZgS04zQnQVneounorOd9G9ZIrwpboHXvWiXoNppnGlXWutMmrq6nbVBuf6Iv9
-	 XPFKvkOAt3d2wxFcx7vaJpCOA0T30fV8tIrLzYkRJG61I297DUfxO0asA3Vbe7A0o8
-	 AHpIIwQPQpscQ==
+	b=LE0fxsXsRqvDnVvDjn6C+UQRHkb7U8Hpaxh5SlTtTBcktBgh2oe+D1zYpovAmXagO
+	 5EIAaUWK6VdVsllxk99wyW8GplfvoTsWrpBpn7fJNhJJk/gEkd6pkOSBLoobq9JEWW
+	 hcEkZ+yK8zkH92NeTe2e5HWor0wZphDJ7Jfm+1G8Qepv1nu4SV/7nCYPY+MSogr3R7
+	 3rnQw5HESttnUDY7Pe9QvI7OpeY/z957hANs3KNgCdrlmz3RGvILvLIjBAYGxClYI1
+	 wv5bXVR9W9WdvBAAjqqrfxr6rlJgU7PPOS1t6TUzHBBen2rFxGNNqrTXn/dXqsXecR
+	 vNNs1D3s9dPwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Victor Nogueira <victor@mojatatu.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: fw: harden UEFI reduced-power TLV parsing
-Date: Mon, 21 Dec 2026 11:51:46 -0500
-Message-ID: <20261221171316.1184659-191-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net/sched: add get_fill_size() to the five actions that lack one
+Date: Mon, 21 Dec 2026 11:51:51 -0500
+Message-ID: <20261221171316.1184659-196-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,297 +77,471 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Victor Nogueira <victor@mojatatu.com>
 
-[ Upstream commit c9e7a64a7376700f712642cf8b4a122faad47069 ]
+[ Upstream commit 4ba61bfd4998074322cf2f34e6338151a1456ef6 ]
 
-UEFI reduced-power parsing advanced by ALIGN(tlv_len, 4) but
-validated only tlv_len. When remaining bytes were between these
-values, len could underflow and parsing could continue past the
-buffer boundary.
+act_simple, act_mpls, act_nat, act_skbmod and act_connmark each have a
+tcf_*_dump but no .get_fill_size callback, so tcf_action_fill_size
+budgets only the shared attributes and omits the per-action
+TCA_*_PARMS and option bytes the dump emits.
 
-Validate remaining bytes against the aligned length before
-advancing in both TLV walkers.
+Add a callback to each, sized from the attributes its dump emits. Size
+every optional attribute unconditionally: reading the current flags to
+size it conditionally would race a concurrent replace, which can flip
+the attributes between sizing and dumping.
 
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Assisted-by: GitHubCopilot:GPT-5.3-Codex
-Link: https://patch.msgid.link/20260926201527.2552432e98e8.I570750f27d9530d4c76922d2699a272d9c60a0ab@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260824153903.4143642-1-victor@mojatatu.com
+Co-developed-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Victor Nogueira <victor@mojatatu.com>
+Link: https://patch.msgid.link/QDISC-RYTB.v1.20260918093205@mojatatu.com.2
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Phase 1: Commit message**
-- 1.1 Record: subsystem `wifi: iwlwifi: fw:`. The verb is "harden": it
-  adds bounds validation to the UEFI reduced-power TLV parser.
-- 1.2 Record: tags are the author's SoB (Pagadala Yesu Anjaneyulu,
-  Intel), `Assisted-by: GitHubCopilot:GPT-5.3-Codex`, a Link to
-  patch.msgid.link, and the SoB of iwlwifi maintainer Miri Korenblit.
-  There are no Reported-by, Tested-by, Fixes: or Cc: stable tags.
-- 1.3 Record: both walkers check `len < tlv_len` but then subtract
-  `ALIGN(tlv_len, 4)`. When 1–3 bytes are missing, `len` (a size_t)
-  wraps to a huge value and the walk continues past the end of the
-  buffer.
-- 1.4 Record: this is a real bounds bug fix (size_t underflow leading to
-  an out-of-bounds read), even though the subject says "harden".
+I recommend backporting `4ba61bfd4998` to the checked-out **Linux
+v7.3.6** tree. A valid `RTM_GETACTION` reply can exceed the allocated
+buffer even after accounting for `NLMSG_GOODSIZE` and allocator
+rounding. In an offline calculation using this checkout’s x86-64
+layouts, a 3,800-byte MPLS reply has only 3,776 usable bytes. The patch
+raises the size request to 4,824 bytes. I verified the error path in
+source and compiled all five patched action objects. I did not run the
+transaction on a live kernel.
 
-**Phase 2: Diff**
-- 2.1 Record: one file, `fw/uefi.c`, about +27/−8. It touches
-  `iwl_uefi_reduce_power_section()` and `iwl_uefi_reduce_power_parse()`.
-  Surgical, single file.
-- 2.2 Record: both walkers now compute `tlv_len_aligned` once. They
-  reject a u32 ALIGN wrap and require `len >= tlv_len_aligned` before
-  advancing. The SKU debug print moves after the existing length check,
-  and two `%d` formats become `%u`. Nothing else changes.
-- 2.3 Record: bounds / integer-underflow bug. Example: remaining len =
-  13 and tlv_len = 13. The old check passes, then `len -= 16` wraps.
-  `data` now points past the kmemdup'd buffer, and the loop keeps
-  reading TLV headers from adjacent heap memory.
-- 2.4 Record: obviously correct. The only behaviour change is that an
-  image whose last TLV is unpadded is now rejected. With the old code
-  such an image already underflowed and walked into garbage, so a
-  working image cannot rely on that. Regression risk is very low.
+## Phase 1 — Commit message
 
-**Phase 3: Git history**
-- 3.1 Record: blame shows every changed line comes from 9dad325f9d575
-  ("iwlwifi: support loading the reduced power table from UEFI"), which
-  landed in v5.14. The bug has been present in every tree since then.
-- 3.2 Record: there is no Fixes: tag. The implied origin is
-  9dad325f9d575, which is in this tree.
-- 3.3 Record: sibling fix f051995c53958 ("validate UEFI reduced-power
-  SKU TLV length") is in v7.3 and in HEAD. The diff's context includes
-  its check, so that prerequisite is present. There were no follow-up
-  fixes upstream after c9e7a64a73767.
-- 3.4 Record: the author is an Intel iwlwifi developer who sent several
-  validation fixes in the same cycle, for example "reject empty UEFI DSM
-  query bitmap".
-- 3.5 Record: no other dependencies. `git apply --check` applies cleanly
-  to 7.3.6; all hunks land at offset −78.
+- **1.1 Record:** Subsystem `net/sched`, verb `add`. The commit supplies
+  missing size callbacks for five existing traffic-control actions.
+- **1.2 Record:** The trailers, in order, are `Reported-by: Sashiko
+  <sashiko-bot@kernel.org>`, `Link:` to the Sashiko report, `Co-
+  developed-by: Jamal Hadi Salim <jhs@mojatatu.com>`, `Signed-off-by:
+  Jamal Hadi Salim <jhs@mojatatu.com>`, `Signed-off-by: Victor Nogueira
+  <victor@mojatatu.com>`, `Link:` to the patch submission, `Reviewed-by:
+  Simon Horman <horms@kernel.org>`, and `Signed-off-by: Paolo Abeni
+  <pabeni@redhat.com>`. There is no `Fixes`, `Tested-by`, `Acked-by`, or
+  stable Cc trailer. Sashiko reported the issue through automated code
+  review. [Sashiko report](https://netdev-ai.bots.linux.dev/sashiko/#/pa
+  tchset/20260824153903.4143642-1-victor@mojatatu.com) · [Patch
+  submission](https://patch.msgid.link/QDISC-
+  RYTB.v1.20260918093205@mojatatu.com.2)
+- **1.3 Record:** The body identifies the omitted bytes: each action
+  dumps parameters and, in some cases, options, while the core budgets
+  only shared attributes. It gives no affected release, crash trace, or
+  observed failure for these five actions. The author budgets optional
+  fields unconditionally so the estimate remains valid if the installed
+  options change.
+- **1.4 Record:** The callback additions correct an existing size
+  calculation. All the attributes they account for are already emitted
+  by v7.3.6.
 
-**Phase 4: Mailing list**
-- 4.1 Record: `b4 dig` matched patch 06/15 of "[PATCH v2 iwlwifi-next
-  00/15] wifi: iwlwifi: updates - 2026-09-24".
-  - Dan Carpenter's smatch run reported a duplicate `tlv_len < 12` check
-    in the linux-next version.
-  - Miri replied she would fix it. The committed version c9e7a64a73767
-    contains only one SKU length check, at line 344.
-  - Nobody NAKed the patch.
-- 4.2 Record: the patch went to linux-wireless and was applied by the
-  iwlwifi maintainer.
-- 4.3 Record: there is no bug report; the issue was found by AI-assisted
-  code review.
-- 4.4 Record: the patch stands alone. The other 14 patches in the series
-  are unrelated.
-- 4.5 Record: lei found that sibling f051995c was taken into 6.18.61 as
-  46403a03d416e. This commit itself appears only in the "Networking for
-  7.4" pull request.
+## Phase 2 — Diff
 
-**Phase 5: Semantics**
-- Record: the call chain is mvm/mld firmware start → `iwl_pnvm_load()` →
-  `iwl_pnvm_load_reduce_power_to_trans()` →
-  `iwl_uefi_reduce_power_parse()`.
-- Record: parsed MEM_DESC chunks are later copied into DMA memory by
-  `memcpy(dram->block, …)` in `pcie/ctxt-info-v2.c`. So an out-of-bounds
-  walk can either oops on an unmapped page or copy adjacent heap memory
-  to the device.
-- Record: the input is the UEFI variable `UefiCnvWlanReducedPower`. It
-  is supplied by the OEM BIOS or written by root through efivarfs;
-  unprivileged users cannot set it.
-- Record: `pnvm.c` has the same ALIGN pattern for the firmware-file
-  parser. Upstream has not fixed that one yet, and this commit does not
-  depend on it.
+**2.1–2.2 Record:** The patch adds 39 lines and removes none across five
+files. Each action previously contributed zero private bytes. Each now
+registers the callback below. `act_simple.c` has separate hunks for the
+function and its registration. The other four files place both in one
+hunk.
 
-**Phase 6: Local tree**
-- Record: the tree is v7.3.6. The buggy code is present unchanged, and
-  the sibling prerequisite is already in.
-- Record: no earlier version of this fix is in the tree, and the patch
-  applies cleanly.
+| File | Lines | New callback | Attributes budgeted | x86-64 bytes |
+|---|---:|---|---|---:|
+| `act_connmark.c` | +6 | `tcf_connmark_get_fill_size` | `tc_connmark`
+parameters | 28 |
+| `act_mpls.c` | +11 | `tcf_mpls_get_fill_size` | `tc_mpls` parameters,
+label, TC, TTL, BOS, protocol | 68 |
+| `act_nat.c` | +6 | `tcf_nat_get_fill_size` | `tc_nat` parameters | 40
+|
+| `act_simple.c` | +7 | `tcf_simp_get_fill_size` | `tc_defact`
+parameters and up to `SIMP_MAX_DATA` bytes including the string
+terminator | 60 |
+| `act_skbmod.c` | +9 | `tcf_skbmod_get_fill_size` | `tc_skbmod`
+parameters, both MAC addresses, EtherType | 68 |
 
-**Phase 7: Subsystem**
-- Record: iwlwifi, an IMPORTANT driver. Intel Wi-Fi is very common on
-  laptops, and the UEFI PNVM/reduced-power path applies to AX210 and
-  later.
+- **2.3 Record:** This is a netlink message-size accounting bug.
+  `tcf_action_fill_size()` returns only the shared size when the
+  callback is absent. The table accounts for each private attribute’s
+  header and alignment. The common code already budgets the timestamp
+  and its possible alignment padding. [Shared and per-action
+  sizing](/home/sasha/linux-cve/net/sched/act_api.c:429)
+- **2.4 Record:** I matched the five callbacks against the local dump
+  functions. MPLS always emits the protocol and conditionally emits
+  label, TC, TTL, and BOS. `skbmod` conditionally emits its address and
+  EtherType attributes. `simple` stores its string in a 32-byte buffer.
+  The callbacks return constants without taking locks or reading mutable
+  action state. The regression risk is a bounded increase in control-
+  message allocation, including occasional movement to a larger
+  allocator bucket. [MPLS dump](/home/sasha/linux-
+  cve/net/sched/act_mpls.c:328) · [skbmod dump](/home/sasha/linux-
+  cve/net/sched/act_skbmod.c:241) · [simple string
+  storage](/home/sasha/linux-cve/net/sched/act_simple.c:52)
 
-**Phase 8: Impact**
-- Record: affects users of Intel AX210+ cards whose platform provides
-  the UEFI variable.
-- Record: the trigger is a malformed UEFI variable, from a buggy BIOS or
-  a root user.
-- Record: the failure is a heap out-of-bounds read during Wi-Fi bring-
-  up: an oops, or adjacent heap contents copied to the device. Severity
-  is MEDIUM-HIGH, with low likelihood.
-- Record: benefit is moderate and risk is very low. The same class of
-  fix, the SKU-length check, was already accepted into stable.
+## Phase 3 — Git history
 
-**Phase 9: Synthesis**
-- For backporting:
-  - It fixes a real size_t underflow that leads to an out-of-bounds
-    read.
-  - The code has existed since v5.14.
-  - The fix is small, obviously correct, maintainer-applied, applies
-    cleanly, and has no follow-up fixes.
-  - A sibling fix to the same parser was already taken into stable.
-- Against: there is no real-world report, the trigger needs malformed
-  firmware data or root, and the patch includes some debug-format churn.
-- Stable rules:
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS (out-of-bounds read).
-  3. Important issue: PASS (memory safety).
-  4. Small and contained: PASS (about 35 lines, one file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- No exception category applies.
+- **3.1 Record:** Blame attributes the shared-only fallback to
+  `4e76e75d6aba`, first released in v4.17. The dump registrations for
+  connmark (`22a5dc0e5e3e`), NAT (`b4219952356b`), simple
+  (`e9ce1cd3cf6c`), and skbmod (`86da71b57383`) predate it. MPLS arrived
+  with the same omission in `2a2ea50870ba`, first released in v5.3.
+  Release-boundary ancestry checks confirmed both dates.
+- **3.2 Record:** There is no `Fixes` target. I inspected the blame-
+  identified commit directly. It introduced action-size accumulation for
+  add/delete messages and is an ancestor of local `HEAD`.
+- **3.3 Record:** `8e2efb3f45a5` supplied callbacks for eight other
+  actions. Its author documented reproduced failures for other actions
+  and reserved the remaining callbacks for a follow-up. `13eb543cebef`
+  corrected shared accounting, `e9ca46ebc326` made targeted GET use the
+  estimate, and `251367a0a331` corrected reoffload-delete sizing. All
+  three core changes are present locally.
+- **3.4 Record:** Victor Nogueira authored those related sizing changes.
+  Local `MAINTAINERS` lists co-developer Jamal Hadi Salim as a TC
+  maintainer, Simon Horman as a networking reviewer, and Paolo Abeni as
+  a networking maintainer. [TC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:26672) · [Networking maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:19014)
+- **3.5 Record:** The callback interface from `a03b91b17684` and its
+  caller are present. Neither adjacent patch in the submission supplies
+  a symbol or data structure used here. This patch applies
+  independently.
 
-**Verification**
-- [Phase 1] Read the commit message of upstream c9e7a64a73767; its tags
-  are as listed above.
-- [Phase 2] Read the local walkers at `fw/uefi.c:169-283` and confirmed
-  the `len < tlv_len` / `len -= ALIGN()` mismatch.
-- [Phase 3] `git blame` traced the lines to 9dad325f9d575, first in the
-  5.14 merge window.
-- [Phase 3] `git merge-base --is-ancestor` showed f051995c53958 is in
-  v7.3 and HEAD, and c9e7a64a73767 is in v7.4-rc1 but not in HEAD.
-- [Phase 3] No commits touch `uefi.c` after c9e7a64a73767 other than an
-  unrelated io-helper move.
-- [Phase 4] `b4 dig -a` found v2 patch 06/15. `b4 dig -m` produced the
-  thread; I decoded Dan Carpenter's smatch report and Miri's reply.
-- [Phase 4] Confirmed the committed file contains a single
-  `sizeof(*tlv_sku_id)` check.
-- [Phase 4] `lei q` found the sibling in 6.18.61-rc1 as 0158/1005, and
-  this commit only in the 7.4 networking pull.
-- [Phase 5] `git grep` found the `iwl_pnvm_load` callers in mvm/fw.c and
-  mld/fw.c, and the chunk memcpy in `ctxt-info-v2.c:381`.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
-  with all hunks at offset −78.
-- UNVERIFIED: whether any shipping BIOS actually carries a malformed or
-  unpadded reduced-power variable. I did not build-test the patched
-  file.
+## Phase 4 — Mailing list and external evidence
 
-This is a small, correct bounds-check fix for an out-of-bounds read in
-firmware-data parsing. It has been present since 5.14, applies cleanly
-to this tree, and has a sibling fix already in stable.
+- **4.1 Record:** `b4 dig` found an exact patch-ID match for `[PATCH
+  net-next 2/3]`, posted September 19. `b4 dig -a` also associated an
+  August series. Its cover letter explicitly deferred these five
+  callbacks, so it was earlier related work. The retrieved September
+  thread contains a series-wide review from Simon Horman. I found no
+  later revision, objection, or stable nomination in that thread.
+  [September cover
+  letter](https://lists.openwall.net/netdev/2026/09/19/280) · [Horman’s
+  review](https://lists.openwall.net/netdev/2026/09/21/417) · [August
+  cover letter](https://lists.openwall.net/netdev/2026/08/24/263)
+- **4.2 Record:** `b4 dig -w` confirmed that TC maintainers Jamal Hadi
+  Salim and Jiri Pirko, the networking maintainers, Simon Horman, and
+  `netdev@vger.kernel.org` received the patch. Horman supplied the
+  recorded review.
+- **4.3 Record:** Sashiko identified all five missing callbacks, rated
+  its finding **low**, and supplied an MPLS size calculation. I found no
+  field report or affected-user count. Separately, Syzbot CI passed the
+  patched series’ KASAN build, boot, and fuzz jobs with all five actions
+  enabled. Those results establish general test coverage. They do not
+  establish that CI exercised this particular reply-size boundary.
+  [Sashiko report](https://netdev-ai.bots.linux.dev/sashiko/#/patchset/2
+  0260824153903.4143642-1-victor@mojatatu.com) · [Series
+  CI](https://ci.syzbot.org/series/6ce83ae5-fe1f-4ff0-9264-842aadb9e819)
+- **4.4 Record:** Patch 1 budgets a mirred block ID. Patch 3 budgets a
+  top-level extended warning string. Both address independent omissions.
+  The targeted GET case below passes `NULL` for the extended
+  acknowledgment and uses neither change. [Series cover
+  letter](https://lists.openwall.net/netdev/2026/09/19/280)
+- **4.5 Record:** The retrieved netdev thread contains no stable-
+  specific discussion. Direct stable-archive searches returned HTTP
+  errors, and an indexed search found no matching discussion. Wider
+  stable-list history remains unverified.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** The five functions in the diff table are the only new
+  functions. The existing packet-processing and dump functions have no
+  edits.
+- **5.2 Record:** All five callbacks have one indirect caller,
+  `tcf_action_fill_size()`. Its three direct callers are
+  `tcf_action_init()` during initialization, `tca_action_gd()` for
+  targeted GET/delete, and `tcf_reoffload_del_notify_msg()` for a
+  reoffload-delete notification. [Core size
+  dispatcher](/home/sasha/linux-cve/net/sched/act_api.c:477)
+- **5.3 Record:** Each callback uses only `nla_total_size()`. During
+  serialization, `tca_get_fill()` calls `tcf_action_dump()`, which
+  reaches the action’s `.dump` through `tcf_action_dump_1()` and
+  `tcf_action_dump_old()`. `nla_put()` checks available tailroom before
+  writing. A shortage causes the message to be trimmed and the targeted
+  GET wrapper to return `-EINVAL`. [Reply
+  construction](/home/sasha/linux-cve/net/sched/act_api.c:1660) ·
+  [Tailroom check](/home/sasha/linux-cve/lib/nlattr.c:1094)
+- **5.4 Record:** The registered `RTM_GETACTION` handler reaches
+  `tc_ctl_action()` → `tca_action_gd()` → `tcf_get_notify()`. Targeted
+  GET can read existing actions without `CAP_NET_ADMIN`. NEW and DELETE
+  require that capability. Multipart enumeration uses a separate
+  `.dumpit` handler. Standalone action commands take RTNL, so a race
+  between two such requests is unnecessary to establish this bug.
+  [Action handlers](/home/sasha/linux-cve/net/sched/act_api.c:2330) ·
+  [Capability check](/home/sasha/linux-cve/net/sched/act_api.c:2168) ·
+  [RTNL dispatch](/home/sasha/linux-cve/net/core/rtnetlink.c:7137)
+- **5.5 Record:** Local sibling actions including `csum`, `skbedit`, and
+  `vlan` already register size callbacks. The earlier eight-action fix
+  provides another direct precedent. [Local skbedit
+  registration](/home/sasha/linux-cve/net/sched/act_skbedit.c:426)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. All five operations tables lack the callback, and all
+  five dumps emit the private attributes listed above.
+- **6.2 Record:** All five files are byte-for-byte identical to the
+  candidate’s parent. `git apply --check --verbose` passed for every
+  file. No backport adjustment is required.
+- **6.3 Record:** The earlier shared-size and targeted-GET fixes are
+  present. Neither supplies these five private sizes. File history and
+  direct inspection found no equivalent local correction.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, traffic-control action management under
+  `net/sched`. The affected interface serves administrators and
+  monitoring tools querying or managing these actions. [TC subsystem
+  scope](/home/sasha/linux-cve/MAINTAINERS:26672)
+- **7.2 Record:** The latest 20 local `net/sched` commits include
+  action-management, classifier, and qdisc fixes. The subsystem is
+  active. Blame establishes that this particular accounting omission is
+  longstanding.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is configuration-specific. It requires
+  `CONFIG_NET_CLS_ACT` and at least one affected action enabled or
+  loaded. [Action build rules](/home/sasha/linux-
+  cve/net/sched/Makefile:11)
+- **8.2 Record:** I checked a valid targeted GET for 16 filter-created
+  MPLS actions with full MPLS options, a rate estimator, an explicit
+  hardware-statistics preference, and a user action flag. The local
+  classifier passes the estimator through to action creation. The dump
+  emits 168 shared bytes and 68 private bytes per action. The old
+  estimate reserves 232 bytes per action. Including the 24-byte message
+  envelope, the estimate is **3,736 bytes**, the allocation provides
+  **3,776 usable bytes**, and the reply requires **3,800 bytes**. The
+  patched estimate is **4,824 bytes**. This is a source-based sizing
+  check using local x86-64 constants. It requires neither concurrent
+  replacement nor a hardware statistics update. Field frequency is
+  unknown. [Classifier estimator input](/home/sasha/linux-
+  cve/net/sched/cls_matchall.c:210) · [Statistics
+  serialization](/home/sasha/linux-cve/net/sched/act_api.c:1610) · [skb
+  allocation and rounding](/home/sasha/linux-cve/net/core/skbuff.c:606)
+- **8.3 Record:** **MEDIUM** functional severity. A valid targeted query
+  can fail with `-EINVAL`. On NEW, the kernel inserts newly created
+  actions before building a requested echo or notification, so a fill
+  error can be returned after installation. On DELETE, a required
+  notification is built before deletion, so a fill error can prevent
+  deletion. The verified consequence is failed control-plane reporting
+  or operation. The attribute writer bounds-checks the write. [Insertion
+  order](/home/sasha/linux-cve/net/sched/act_api.c:1573) · [Add
+  notification](/home/sasha/linux-cve/net/sched/act_api.c:2098) ·
+  [Delete ordering](/home/sasha/linux-cve/net/sched/act_api.c:2003)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The change
+  fixes a concrete reply-size boundary. On this ABI it adds at most 68
+  estimated bytes per affected action, with a local request limit of 32
+  actions. Allocator rounding can increase the actual allocation by
+  more. [Request limit](/home/sasha/linux-
+  cve/include/uapi/linux/pkt_cls.h:55)
+
+## Phase 9 — Decision
+
+- **9.1 Record:** The evidence for backporting is the verified size
+  shortfall, reachable error path, exact source match, bounded change,
+  maintainer involvement, and passing series CI. The counterweights are
+  the absence of a field report for these five actions and the extra
+  allocation for options that may be absent. The live failure rate and
+  wider stable-list discussion remain unverified.
+- **9.2 Record:** The requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Attribute-by-attribute
+comparison, five compiled objects, offline size check, passing series CI
+|
+| Fixes a real user-facing bug | PASS | A valid targeted reply can
+exceed actual skb tailroom |
+| Important enough for stable | PASS | A control request can report
+failure after installation, and an existing configuration can fail to
+read back |
+| Small and contained | PASS | 39 additions, 99 lines with standard diff
+context, five action implementations |
+| No new feature or API | PASS | Uses the existing callback and existing
+netlink attributes |
+| Applies to this tree | PASS | Identical preimages and clean
+application check |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  control-plane correctness fix.
+- **9.4 Record:** Backport `4ba61bfd4998` directly to the checked-out
+  tree. Neither series neighbor is required.
+
+## Verification
+
+| Phase | Checks performed and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`. `git show` confirmed
+the body, author, and all trailers. |
+| 2 | Inspected every hunk, counted additions and context, compared all
+five dumps with their callbacks, and checked string bounds, netlink
+alignment, and common timestamp sizing. Disassembly of the compiled
+callbacks confirmed the five byte counts in the table. |
+| 3 | Ran line-limited blame for all five tables and the core
+dispatcher, path-limited file and author histories, `git show` on the
+introducing and related changes, and `merge-base --is-ancestor` for
+local prerequisites and release boundaries. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and saved-thread
+modes. Read the September thread, the August thread, Sashiko’s detailed
+finding, and the series CI results and configuration. Direct lore
+browsing failed. `b4` recovered the original discussions. The broader
+stable-list search remained inconclusive after HTTP 403, 404, and 503
+responses. |
+| 5 | Used source search and direct reads to trace all three sizing
+callers, action replacement, serialization, capability checks, RTNL
+dispatch, notification gating, and insufficient-tailroom returns. |
+| 6 | Checked `HEAD`, the Makefile version, target-file status, all five
+parent blobs, local history, and clean patch application. Compiled
+patched copies in a temporary directory. The first connmark compile
+exposed a disabled local `NF_CONNTRACK_MARK` prerequisite. Repeating
+that object check with its declared prerequisite enabled passed. The
+checkout’s tracked sources were untouched. |
+| 7 | Checked TC ownership in `MAINTAINERS`, action selection in Kconfig
+and the Makefile, and the latest 20 path-limited subsystem commits. |
+| 8 | Compiled the checkout’s x86-64 layout constants and checked the
+MPLS attribute count against the statistics serializer and skb
+allocation code. The offline calculation confirmed the 24-byte shortage.
+A live transaction and population-wide frequency remain unverified. |
+| 9 | Compared the evidence with the checked-out stable rules and the
+six requested criteria. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/fw/uefi.c | 47 ++++++++++++++------
- 1 file changed, 33 insertions(+), 14 deletions(-)
+ net/sched/act_connmark.c |  6 ++++++
+ net/sched/act_mpls.c     | 11 +++++++++++
+ net/sched/act_nat.c      |  6 ++++++
+ net/sched/act_simple.c   |  7 +++++++
+ net/sched/act_skbmod.c   |  9 +++++++++
+ 5 files changed, 39 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-index 7c290b526383d..519524cd66842 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-@@ -173,15 +173,24 @@ static int iwl_uefi_reduce_power_section(struct iwl_trans *trans,
- 	memset(pnvm_data, 0, sizeof(*pnvm_data));
+diff --git a/net/sched/act_connmark.c b/net/sched/act_connmark.c
+index c634af5edfcdc..0b6ac6be60d24 100644
+--- a/net/sched/act_connmark.c
++++ b/net/sched/act_connmark.c
+@@ -236,12 +236,18 @@ static void tcf_connmark_cleanup(struct tc_action *a)
+ 		kfree_rcu(parms, rcu);
+ }
  
- 	while (len >= sizeof(*tlv)) {
--		u32 tlv_len, tlv_type;
-+		u32 tlv_len, tlv_type, tlv_len_aligned;
- 
- 		len -= sizeof(*tlv);
- 		tlv = (const void *)data;
- 
- 		tlv_len = le32_to_cpu(tlv->length);
- 		tlv_type = le32_to_cpu(tlv->type);
-+		tlv_len_aligned = ALIGN(tlv_len, 4);
- 
--		if (len < tlv_len) {
-+		/* Make sure ALIGN() did not overflow for a malformed TLV length. */
-+		if (tlv_len_aligned < tlv_len) {
-+			IWL_ERR(trans,
-+				"TLV len overflows on alignment: %u\n",
-+				tlv_len);
-+			return -EINVAL;
-+		}
++static size_t tcf_connmark_get_fill_size(const struct tc_action *act)
++{
++	return nla_total_size(sizeof(struct tc_connmark)); /* TCA_CONNMARK_PARMS */
++}
 +
-+		if (len < tlv_len_aligned) {
- 			IWL_ERR(trans, "invalid TLV len: %zd/%u\n",
- 				len, tlv_len);
- 			return -EINVAL;
-@@ -200,13 +209,13 @@ static int iwl_uefi_reduce_power_section(struct iwl_trans *trans,
- 				     "New REDUCE_POWER section started, stop parsing.\n");
- 			goto done;
- 		default:
--			IWL_DEBUG_FW(trans, "Found TLV 0x%0x, len %d\n",
-+			IWL_DEBUG_FW(trans, "Found TLV 0x%0x, len %u\n",
- 				     tlv_type, tlv_len);
- 			break;
- 		}
+ static struct tc_action_ops act_connmark_ops = {
+ 	.kind		=	"connmark",
+ 	.id		=	TCA_ID_CONNMARK,
+ 	.owner		=	THIS_MODULE,
+ 	.act		=	tcf_connmark_act,
+ 	.dump		=	tcf_connmark_dump,
++	.get_fill_size	=	tcf_connmark_get_fill_size,
+ 	.init		=	tcf_connmark_init,
+ 	.cleanup	=	tcf_connmark_cleanup,
+ 	.size		=	sizeof(struct tcf_connmark_info),
+diff --git a/net/sched/act_mpls.c b/net/sched/act_mpls.c
+index 4ea8b2e08c3a4..aa56521b71798 100644
+--- a/net/sched/act_mpls.c
++++ b/net/sched/act_mpls.c
+@@ -438,12 +438,23 @@ static int tcf_mpls_offload_act_setup(struct tc_action *act, void *entry_data,
+ 	return 0;
+ }
  
--		len -= ALIGN(tlv_len, 4);
--		data += ALIGN(tlv_len, 4);
-+		len -= tlv_len_aligned;
-+		data += tlv_len_aligned;
- 	}
- 
- done:
-@@ -227,15 +236,24 @@ int iwl_uefi_reduce_power_parse(struct iwl_trans *trans,
- 	IWL_DEBUG_FW(trans, "Parsing REDUCE_POWER data\n");
- 
- 	while (len >= sizeof(*tlv)) {
--		u32 tlv_len, tlv_type;
-+		u32 tlv_len, tlv_type, tlv_len_aligned;
- 
- 		len -= sizeof(*tlv);
- 		tlv = (const void *)data;
- 
- 		tlv_len = le32_to_cpu(tlv->length);
- 		tlv_type = le32_to_cpu(tlv->type);
-+		tlv_len_aligned = ALIGN(tlv_len, 4);
++static size_t tcf_mpls_get_fill_size(const struct tc_action *act)
++{
++	return nla_total_size(sizeof(struct tc_mpls)) /* TCA_MPLS_PARMS */
++		+ nla_total_size(sizeof(u32)) /* TCA_MPLS_LABEL */
++		+ nla_total_size(sizeof(u8)) /* TCA_MPLS_TC */
++		+ nla_total_size(sizeof(u8)) /* TCA_MPLS_TTL */
++		+ nla_total_size(sizeof(u8)) /* TCA_MPLS_BOS */
++		+ nla_total_size(sizeof(u16)); /* TCA_MPLS_PROTO */
++}
 +
-+		/* Make sure ALIGN() did not overflow for a malformed TLV length. */
-+		if (tlv_len_aligned < tlv_len) {
-+			IWL_ERR(trans,
-+				"TLV len overflows on alignment: %u\n",
-+				tlv_len);
-+			return -EINVAL;
-+		}
+ static struct tc_action_ops act_mpls_ops = {
+ 	.kind		=	"mpls",
+ 	.id		=	TCA_ID_MPLS,
+ 	.owner		=	THIS_MODULE,
+ 	.act		=	tcf_mpls_act,
+ 	.dump		=	tcf_mpls_dump,
++	.get_fill_size	=	tcf_mpls_get_fill_size,
+ 	.init		=	tcf_mpls_init,
+ 	.cleanup	=	tcf_mpls_cleanup,
+ 	.offload_act_setup =	tcf_mpls_offload_act_setup,
+diff --git a/net/sched/act_nat.c b/net/sched/act_nat.c
+index abb332dee836d..a201979ac7cf7 100644
+--- a/net/sched/act_nat.c
++++ b/net/sched/act_nat.c
+@@ -313,12 +313,18 @@ static void tcf_nat_cleanup(struct tc_action *a)
+ 		kfree_rcu(parms, rcu);
+ }
  
--		if (len < tlv_len) {
-+		if (len < tlv_len_aligned) {
- 			IWL_ERR(trans, "invalid TLV len: %zd/%u\n",
- 				len, tlv_len);
- 			return -EINVAL;
-@@ -245,22 +263,23 @@ int iwl_uefi_reduce_power_parse(struct iwl_trans *trans,
- 			const struct iwl_sku_id *tlv_sku_id =
- 				(const void *)(data + sizeof(*tlv));
- 
--			IWL_DEBUG_FW(trans,
--				     "Got IWL_UCODE_TLV_PNVM_SKU len %d\n",
--				     tlv_len);
- 			if (tlv_len < sizeof(*tlv_sku_id)) {
- 				IWL_ERR(trans, "invalid PNVM SKU TLV len: %u\n",
- 					tlv_len);
- 				return -EINVAL;
- 			}
- 
-+			IWL_DEBUG_FW(trans,
-+				     "Got IWL_UCODE_TLV_PNVM_SKU len %u\n",
-+				     tlv_len);
++static size_t tcf_nat_get_fill_size(const struct tc_action *act)
++{
++	return nla_total_size(sizeof(struct tc_nat)); /* TCA_NAT_PARMS */
++}
 +
- 			IWL_DEBUG_FW(trans, "sku_id 0x%0x 0x%0x 0x%0x\n",
- 				     le32_to_cpu(tlv_sku_id->data[0]),
- 				     le32_to_cpu(tlv_sku_id->data[1]),
- 				     le32_to_cpu(tlv_sku_id->data[2]));
+ static struct tc_action_ops act_nat_ops = {
+ 	.kind		=	"nat",
+ 	.id		=	TCA_ID_NAT,
+ 	.owner		=	THIS_MODULE,
+ 	.act		=	tcf_nat_act,
+ 	.dump		=	tcf_nat_dump,
++	.get_fill_size	=	tcf_nat_get_fill_size,
+ 	.init		=	tcf_nat_init,
+ 	.cleanup	=	tcf_nat_cleanup,
+ 	.size		=	sizeof(struct tcf_nat),
+diff --git a/net/sched/act_simple.c b/net/sched/act_simple.c
+index 8e69a919b4fee..80e5084b4dbd7 100644
+--- a/net/sched/act_simple.c
++++ b/net/sched/act_simple.c
+@@ -79,6 +79,12 @@ static int reset_policy(struct tc_action *a, const struct nlattr *defdata,
+ 	return 0;
+ }
  
--			data += sizeof(*tlv) + ALIGN(tlv_len, 4);
--			len -= ALIGN(tlv_len, 4);
-+			data += sizeof(*tlv) + tlv_len_aligned;
-+			len -= tlv_len_aligned;
++static size_t tcf_simp_get_fill_size(const struct tc_action *act)
++{
++	return nla_total_size(sizeof(struct tc_defact)) /* TCA_DEF_PARMS */
++		+ nla_total_size(SIMP_MAX_DATA); /* TCA_DEF_DATA */
++}
++
+ static const struct nla_policy simple_policy[TCA_DEF_MAX + 1] = {
+ 	[TCA_DEF_PARMS]	= { .len = sizeof(struct tc_defact) },
+ 	[TCA_DEF_DATA]	= { .type = NLA_STRING, .len = SIMP_MAX_DATA },
+@@ -204,6 +210,7 @@ static struct tc_action_ops act_simp_ops = {
+ 	.owner		=	THIS_MODULE,
+ 	.act		=	tcf_simp_act,
+ 	.dump		=	tcf_simp_dump,
++	.get_fill_size	=	tcf_simp_get_fill_size,
+ 	.cleanup	=	tcf_simp_release,
+ 	.init		=	tcf_simp_init,
+ 	.size		=	sizeof(struct tcf_defact),
+diff --git a/net/sched/act_skbmod.c b/net/sched/act_skbmod.c
+index 7579cf1e0ff37..09e9dcf582531 100644
+--- a/net/sched/act_skbmod.c
++++ b/net/sched/act_skbmod.c
+@@ -279,12 +279,21 @@ static int tcf_skbmod_dump(struct sk_buff *skb, struct tc_action *a,
+ 	return -1;
+ }
  
- 			if (sku_id[0] == tlv_sku_id->data[0] &&
- 			    sku_id[1] == tlv_sku_id->data[1] &&
-@@ -274,8 +293,8 @@ int iwl_uefi_reduce_power_parse(struct iwl_trans *trans,
- 				IWL_DEBUG_FW(trans, "SKU ID didn't match!\n");
- 			}
- 		} else {
--			data += sizeof(*tlv) + ALIGN(tlv_len, 4);
--			len -= ALIGN(tlv_len, 4);
-+			data += sizeof(*tlv) + tlv_len_aligned;
-+			len -= tlv_len_aligned;
- 		}
- 	}
- 
++static size_t tcf_skbmod_get_fill_size(const struct tc_action *act)
++{
++	return nla_total_size(sizeof(struct tc_skbmod)) /* TCA_SKBMOD_PARMS */
++		+ nla_total_size(ETH_ALEN) /* TCA_SKBMOD_DMAC */
++		+ nla_total_size(ETH_ALEN) /* TCA_SKBMOD_SMAC */
++		+ nla_total_size(sizeof(u16)); /* TCA_SKBMOD_ETYPE */
++}
++
+ static struct tc_action_ops act_skbmod_ops = {
+ 	.kind		=	"skbmod",
+ 	.id		=	TCA_ACT_SKBMOD,
+ 	.owner		=	THIS_MODULE,
+ 	.act		=	tcf_skbmod_act,
+ 	.dump		=	tcf_skbmod_dump,
++	.get_fill_size	=	tcf_skbmod_get_fill_size,
+ 	.init		=	tcf_skbmod_init,
+ 	.cleanup	=	tcf_skbmod_cleanup,
+ 	.size		=	sizeof(struct tcf_skbmod),
 -- 
 2.53.0
 
