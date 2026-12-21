@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865980;
-	b=Fyic3VwYLEDgjB9baTUgwn9myw7ax2VljATjaPJQLnNmQvk6b9Mfi6pRmlIB6bp3ruuW
-	 mcFhdEpwfWm7QKzligrqStGCZcv7UDlPR8TbZ6eK60NDHmDwz633Gotxp508TOVkNga1Z
-	 ZVBZPSZXpwcUQRvrUtL/8ShDsEpW7lO3J+XYQ+hnaApnidGsVB2UmfIStcHFSOclVYEwN
-	 xpFIjivvWHstrvkkyg4XR6/1FiOpq9j9gIhq1BGWieBt/uZfJcmnDp0YOnm2IZgB/Y7PJ
-	 A0Eln6Npue5H7Dy3Dv6gjPzFki6w/VBImzzdZqu5VbvD4tgrscvgCOfeeqm8FlibLRQ==
+	t=1797865989;
+	b=AN0rk/mE2DkpzbJOphHLtzwUjX64PpWWiDIxkg8ZBwuaSLg0ua2KOwrSAQVe7P5pxLv1
+	 rK/0IzRoK5SQ+vzhDgUjiWDy7Qoc9DGiKzhZ79LgrpreqPwDQjGIoPfuSxQ7/Tg7+7V8g
+	 6D5UsqS1YFn6GgL/cW3QWPokBhrAbCEPq0OKvW9/OaU3CGhzLPBA4en7/mbf9Q5jW4f5C
+	 PjbgCkgzRcq+zdWNwmSIhey82gvuNP9iz0SYbcrWScvLStxX0Yucdk0Rtx4sVPBKRC1H5
+	 cwAsf0d/cxUw38Y4bXejODbjFEdlV0nzgBejRCmAEOFRifcSOXi+fK0ImXzSLu0Md3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J0y4tYNs6qSmb54hIVwq3Vyo/fDFqx5WoKlNzxrSGg4=;
-	b=0RnxhABtUUyW4OrnVg544Sjk5ezx7YLIkfNi4/pJIwUSDKrugbfc6XiT7pS7/VFCNOMQ
-	 MRyAvKHevCVYohFbKVS6sz14YE4TNzXQfaY8SRDGZbPDyd31fy95TIM7wVz7mNCBbFiqt
-	 6JR0uHel2YfKLZcKn2/v8shWJhs4/6Dpin5C8WHzSyiwDJlqkSfneMd0lROjwrwQTjw23
-	 u0NmMKHq6owWxzaSwnINqqra9Zht8xEAzktAKOdzFE3nEMvaPDy2Jt5+MXPJdHyvFrYAX
-	 JNK84a5KA6iVS0iRPnF2uAQ3oTPRzY/ho2YK+1bU3XpW+b6/cOc6vnUbxofnWdB6otA==
+	bh=o61Lv11GgK1uV/tsvQAQaM/OnV790LsztHQ3Kit1EZM=;
+	b=QSlETIUp4nJHdeWq0f+QdR2RNJKoDqDWnyGSYht6jvQ7PfcpekIDwaVXQiBx7dqoGtyx
+	 QHDoHFZ0GirQUcIPUv92jrmF0IjzSLZbrJlhsPiZoPHrJo1pn3lxBHPGMKH/7OAKJb6JE
+	 oRMJYtqZn2UtiPi2+UVfOjGjEnEgrLYO8O3gE4omsL4UnXf9ZKMiibvKIbBR1EeXWKh3l
+	 3HtE3bBKlYzWQt7TcezKFKVmyDYNaXxoOJs5uBE70lk/TL5cVf+Iy4k+QyvDUv4AaJY7T
+	 SKcJ30xQsCeYhJPJthrXJdJWRLyemmvjiMH1PTlRv13RoMua9H3W6ByNo0xNs/c1BUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fyaTOQqd;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hs7W+uk5;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A0E606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A0E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6DD606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6DD606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fyaTOQqd
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so132753a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:12:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hs7W+uk5
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so2075574b3a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:13:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797865979; x=1798470779; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797865988; x=1798470788; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J0y4tYNs6qSmb54hIVwq3Vyo/fDFqx5WoKlNzxrSGg4=;
-        b=fyaTOQqdgOxxYYEk4r+WbHw9M4i5JrO/xDKi2Dy0EIa1pzyPriueHw8WqfdG+mamhB
-         wXsI16ipa75m/FY4LM3hntvmv5jztdZOagwmcrYfyx6lBZtX6ufbeGvScbt3mtLbtnsC
-         mTB0Su5rEQ7muRtvZGINmXAkvyfwX0uvv6BEJVOFtpQKKopRqVSDHuyTyxCvwWp07TTq
-         ut8nnIz/LPlATArQh5lIoEmBkn4lTR3teX+pLFdmpw+ia3CLZu+ohMCADp/SpdfQgGp2
-         mx3v7NByX68j04qk95WBlnGTB0BJE6UTv6WEi1z0krlEAxFMVolFjV8DnD+/wlmO5bm+
-         8Frw==
+        bh=o61Lv11GgK1uV/tsvQAQaM/OnV790LsztHQ3Kit1EZM=;
+        b=Hs7W+uk5uIGyVLFWHMum2NvD/HzFK49KJnjMn7KutRC/TMCdgfvk9g9zuM1GJlROtp
+         onmYCR/A4xBu+FFRethkKYQ5eT6Uexvcm1TKqHzCHvYRYhDxFxsm378vSEUIGo78TdVa
+         vHX+Eubj9SbMw6ISLD4T0qOQ5e2mYqm5+GbQtpUW3X3WHd25SdJIznjEz3jhnX1Ko6aE
+         OdanKLraHp9Y/LJvi11dd4Lf9hQvLOJCXxiP2s6JiwAfXpuIojfE6cYb2hzEFMl/mATR
+         Qj0ULMFOzcE2n+UtB8coYq3MKa0JPosczRkG7NDT2Cv1WxXWBj6uLut1vs53zPb3/L4i
+         zljw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865979; x=1798470779;
+        d=1e100.net; s=20260707; t=1797865988; x=1798470788;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J0y4tYNs6qSmb54hIVwq3Vyo/fDFqx5WoKlNzxrSGg4=;
-        b=y2BQZLFziveav4SLFg0cggZuCk2lacXa3bCtlexRtV0c+fFXqfwRXAvJOakT33bOD/
-         yRuM518DUzUUVti3vjRqfGiagBMuBX7jPcKuU1ZeupTIopkqF5j2t1WmYFi4HMq7I9Jt
-         ZHrt1/JdKyK0bpC2tR7G5zlnjVhQwzt/nMYW8eQxiKwafJM6pSkP5i3LqBDS3H8M76N2
-         MYXY1VCDZQKnvoKfXtA9BKNCyArBdFa9RuOL0M2ca9E9S85ZutHxf4NudtJAa34b95qw
-         0m81Ty8xoTvMYLC6IJXmLtJzqhVe55rcQw6S5jMancQGDwsZ+E332R3LiEix42Ct4SQ5
-         Xmxg==
-X-Forwarded-Encrypted: i=1; AL+hErGnuPKKFbupUurzFra6gDxs9plh9wSgG20/odkkdCJGLXz7knZZeLAEeHy0SZWfMRhvLvBajJQbxm1i9zo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoTeWl0eY8/vdyHsmkSQ6nWBT4ZFHcHZ0xaRRmcmrIDoScmYfc
-	0Y6ruHaK5aO4R+RYJ236c3cFOtTxvo5rTCXkF/Mmg6DTTpk9jvUTOeot
-X-Gm-Gg: AZFdTZe6EZJu1MrgNHyFBiAybgW2tASwnCG3uG4Zh3Xa9WdyhIGqIYHm2/0w/ae32UZ
-	Ca9Hm+AN8XT5iwnXiDzm3C/hDBny71um/fjWHN4gV5IB8FGldh9kER0jtGrFCCBJgn8aAfUf41P
-	2ucoASc2qjz4O1zYYZIW4Wg3KF1c2lckRnboqqur4iRekzWFFaQgfISpYPezDKKrEPtHlgPR8vO
-	Y74eba3hVkNztaj+AUg27mwkCA4djH9+K86WhUzaoaDjepEbl5AV1PIqEiBt/1iy46j4iLimpin
-	K8Bh4QmogZo0qCqu2YxhDiyO4CnUU0pUHZyEtbCqaWAAGRRKDpH+dUk7cS8+ZhWwUEnR7obPRGX
-	abG90ixHfQus7PaU03FeeLMVo3J7OQvCHLLtAECDmXtEmWgFFMfVG3FDUCPZPTSSky2Y/IT9VxW
-	k2Nz8Oq1XOSvRr7Jvp37I11rnj/6KfmLCH4Kk4f8cgzyJnQcE43l4Ow6YNq7vHUDw8s4xHp5dew
-	q0Zzhgp9y2oDWvX2/nEExHzM4xrRVWiVo9nv0GfxEw41Ci28I+fD0sd8myXT1WIGIJn0rwhUKAg
-	0rN6EKngmYlom/Oj8a1FuNlt1BF1ATnA1hP5dCigjL4DeWaN/a6zGZWmoRJCGp31ZEnCDhGvsdC
-	BdG+Yf5ReTMQOHegR8born0GZ49XNzl37zMu73qbJgWBWH7WR6d+YbzJ8szE6v5mn2XMz8NGccv
-	ZxFJo=
-X-Received: by 2002:a17:90a:1057:b0:3b8:70b2:456f with SMTP id 98e67ed59e1d1-3bbada0457emr122532a91.29.1797865979399;
-        Mon, 21 Dec 2026 07:12:59 -0800 (PST)
+        bh=o61Lv11GgK1uV/tsvQAQaM/OnV790LsztHQ3Kit1EZM=;
+        b=hStcgRtRurVFlpkVaed/JKGxKO3l90mGDBQWgl+i3zjEHtCA4kC+CRuVmrfO/xh8kJ
+         vy1/NuezsxHEXqipM5hpZbDET1OjlSVQG+2wRGqcDt3TQDGc/4VDvKlvdvSTPBmrKV1+
+         0l1GBcHwN1vgrJMVrMlrO8VL+Xth0HTV5e/pDjFWJcJ+u/kCnfeODVvQUHKOXUxqCRAZ
+         KxAbVpMp5fcniMy46BpsAvOCV2KSGgHUy5F7lvmO3E4XetrJaV1KhZ1WX9OXb55qXYPC
+         y34JVK+qo+bu1akTLUSkLZpS2ee6Q/O50qqeiTctkIeyObKAR0yszCDDcn1if0kSuLz4
+         5H7w==
+X-Forwarded-Encrypted: i=1; AL+hErEOW65qkQn6FC6Us0FlcfvEOxv6pPUopOQLaAIEci+0atmM8rCd8aNf8wbeYOUuEPvuqhILtZO0tDzqcIw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyd0HYUyEzAvtDqAGRAOiwWWYbNNTz5CFfB1E6r6in2o2rl8bs
+	0aS5M6RfTG20waTk7U7q/AjiA/h1HVV0cH1xv/3hqvTch+yJ5Ru8vi0N
+X-Gm-Gg: AZFdTZeLfwr4WwPWAPAICgVKQk+5TzMx27xsiBEAYlJVPqUhPzhsTtvTG9bY530oQ8m
+	Sda9I+9rzP8ZfgqLvkfXHGc1nx2TxW9Q3GpLplUHy/39mTySMiemulgJ55alPfpJA2+wlFj4vhG
+	vzqKdIn9zOxZr1pI7121f4hxIf5PQbCXMQfM46pczcX353AQMc5GLKPXUTDd3ljsBG9vtEMAhW6
+	2pxWuHp5d1bAYCbyYJJZ3xomEMMwkCvjK174IIwJSUfCPZHrVEo779LtDy1XgNAVILczScheXcw
+	XUK0HjM6FFzzVConeLhhJrZ1XTh+knZ8euhoP7bSMM7Jcw5yFYYA9x6yg9dgo+RmPS+laqysM+l
+	FJAOM82yWVCMA+i36gqN37fDftMp1RNGiRCMTVJ8u4E+vYkf7EdxqjrFErN6/htjEototPMmbCq
+	XB+YGobBFjQItHcaYFVMjp6kUPJ9zggyl8KVhc+huw/h8pEX7BzUNfPI1OmR03XVNaAKdK1YJQ3
+	91QJqZHEAVRQcCS/y3/oI79Nx3Hi97GTKuRjw8KagVtWl5YBQR95Ws0xcjlwRH35+sKdudaCpNM
+	KYgvMlSx7snHYcba8tuojeratDf0OuALw2/isT2T59b4B3raBip6ca8NMXyUBH15WTMiawV25rF
+	JGIGBdsnhkRGzp5slXIhSnPElgXy6OggMz8fl8ZXqdQRndyiBY0rpqboloL2ZKVB8IyfyyhcU3k
+	XS9Ks=
+X-Received: by 2002:a17:90a:a88:b0:3bb:9f9d:e6af with SMTP id 98e67ed59e1d1-3bb9f9de87amr986246a91.19.1797865987811;
+        Mon, 21 Dec 2026 07:13:07 -0800 (PST)
 Received: from arch.localdomain (ec2-43-198-225-241.ap-east-1.compute.amazonaws.com. [43.198.225.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm7749447a91.1.2026.12.21.07.12.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm7749447a91.1.2026.12.21.07.13.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:12:58 -0800 (PST)
+        Mon, 21 Dec 2026 07:13:07 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -89,11 +89,10 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v6 1/3] dt-bindings: vendor-prefixes: Add Meibeike
-Date: Mon, 21 Dec 2026 23:12:45 +0800
-Message-ID: <20261221151247.245950-2-jerrysteve1101@gmail.com>
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v6 3/3] arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
+Date: Mon, 21 Dec 2026 23:12:47 +0800
+Message-ID: <20261221151247.245950-4-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221151247.245950-1-jerrysteve1101@gmail.com>
 References: <20261221151247.245950-1-jerrysteve1101@gmail.com>
@@ -108,26 +107,302 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the "meibeike" vendor prefix for Shenzhen Meibeike Technology
-Co., Ltd., a company that develops and trades electronic, smart home
-and cloud computing hardware and software.
+Add a device tree for the BeikeYun P1, an RK3328 based set-top box from
+Meibeike.
+
+The device tree is based on unifreq's out-of-tree Linux v6.18 device
+tree:
+
+https://github.com/unifreq/linux-6.18.y/blob/main/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-1296mhz.dts
+
+It has been reworked to follow the mainline bindings and conventions.
+
+Hardware description:
+
+- SoC: RK3328 (no PMIC)
+- RAM: 1G DDR3L
+- Storage: 8G eMMC
+- Gigabit Ethernet port
+- HDMI port
+- USB 3.0 via a GL3520 4-port USB hub
+- USB 2.0 OTG
+- Two GPIO LEDs
 
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/boot/dts/rockchip/Makefile         |   1 +
+ .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 253 ++++++++++++++++++
+ 2 files changed, 254 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 20a3b24319c4..c27ebf581947 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1069,6 +1069,8 @@ patternProperties:
-     description: Medion AG
-   "^megachips,.*":
-     description: MegaChips
-+  "^meibeike,.*":
-+    description: Shenzhen Meibeike Technology Co., Ltd.
-   "^mele,.*":
-     description: Shenzhen MeLE Digital Technology Ltd.
-   "^melexis,.*":
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 175c788e698a..e8d698a46b3e 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -28,6 +28,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2-v11.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go3.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-a1.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-beikeyun-p1.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-evb.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c-plus.dtb
+diff --git a/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
+new file mode 100644
+index 000000000000..12eb7b98c2ac
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
+@@ -0,0 +1,253 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++// Copyright (C) 2026 unifreq
++// Copyright (C) 2026 Jun Yan <jerrysteve1101@gmail.com>
++
++/dts-v1/;
++
++#include <dt-bindings/leds/common.h>
++#include "rk3328.dtsi"
++
++/ {
++	model = "BeikeYun P1";
++	compatible = "meibeike,beikeyun-p1", "rockchip,rk3328";
++
++	aliases {
++		ethernet0 = &gmac2io;
++		mmc0 = &emmc;
++	};
++
++	chosen {
++		stdout-path = "serial2:1500000n8";
++	};
++
++	gmac_clkin: clock-125m {
++		compatible = "fixed-clock";
++		clock-frequency = <125000000>;
++		clock-output-names = "gmac_clkin";
++		#clock-cells = <0>;
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led-0 {
++			color = <LED_COLOR_ID_RED>;
++			function = LED_FUNCTION_DISK_ACTIVITY;
++			gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "mmc0";
++		};
++
++		led-1 {
++			color = <LED_COLOR_ID_WHITE>;
++			function = LED_FUNCTION_STATUS;
++			gpios = <&gpio2 RK_PC7 GPIO_ACTIVE_HIGH>;
++			default-state = "on";
++		};
++	};
++
++	vcc_sys_12v: regulator-12v {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc_sys_12v";
++		regulator-min-microvolt = <12000000>;
++		regulator-max-microvolt = <12000000>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vcc_sys_5v: regulator-5v {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc_sys_5v";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc_sys_12v>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vccio_1v8: regulator-1v8 {
++		compatible = "regulator-fixed";
++		regulator-name = "vccio_1v8";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		vin-supply = <&vcc_sys_5v>;
++		regulator-always-on;
++	};
++
++	vccio_3v3: regulator-3v3 {
++		compatible = "regulator-fixed";
++		regulator-name = "vccio_3v3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&vcc_sys_5v>;
++		regulator-always-on;
++	};
++
++	vdd_arm: regulator-vdd-arm {
++		compatible = "pwm-regulator";
++		pwms = <&pwm0 0 5000 1>;
++		regulator-name = "vcc_arm";
++		regulator-min-microvolt = <950000>;
++		regulator-max-microvolt = <1400000>;
++		regulator-settling-time-up-us = <250>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vdd_logic: regulator-vdd-logic {
++		compatible = "pwm-regulator";
++		pwms = <&pwm1 0 5000 1>;
++		regulator-name = "vcc_log";
++		regulator-min-microvolt = <900000>;
++		regulator-max-microvolt = <1300000>;
++		regulator-settling-time-up-us = <250>;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&cpu0 {
++	cpu-supply = <&vdd_arm>;
++};
++
++&cpu1 {
++	cpu-supply = <&vdd_arm>;
++};
++
++&cpu2 {
++	cpu-supply = <&vdd_arm>;
++};
++
++&cpu3 {
++	cpu-supply = <&vdd_arm>;
++};
++
++&emmc {
++	bus-width = <8>;
++	max-frequency = <150000000>;
++	cap-mmc-highspeed;
++	mmc-hs200-1_8v;
++	non-removable;
++	pinctrl-names = "default";
++	pinctrl-0 = <&emmc_clk>, <&emmc_cmd>, <&emmc_bus8>;
++	vmmc-supply = <&vccio_3v3>;
++	vqmmc-supply = <&vccio_1v8>;
++	status = "okay";
++};
++
++&gmac2io {
++	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
++	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
++	clock_in_out = "input";
++	phy-handle = <&rtl8211f>;
++	phy-supply = <&vccio_3v3>;
++	phy-mode = "rgmii-id";
++	pinctrl-names = "default";
++	pinctrl-0 = <&rgmiim1_pins>;
++	status = "okay";
++
++	mdio {
++		compatible = "snps,dwmac-mdio";
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		rtl8211f: ethernet-phy@0 {
++			compatible = "ethernet-phy-id001c.c916";
++			reg = <0>;
++			reset-assert-us = <30000>;
++			reset-deassert-us = <50000>;
++			reset-gpios = <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
++		};
++	};
++};
++
++&gpu {
++	mali-supply = <&vdd_logic>;
++};
++
++&hdmi {
++	status = "okay";
++};
++
++&hdmi_sound {
++	status = "okay";
++};
++
++&hdmiphy {
++	status = "okay";
++};
++
++&i2s0 {
++	status = "okay";
++};
++
++&io_domains {
++	vccio1-supply = <&vccio_3v3>;
++	vccio2-supply = <&vccio_1v8>;
++	vccio3-supply = <&vccio_3v3>;
++	vccio4-supply = <&vccio_1v8>;
++	vccio5-supply = <&vccio_3v3>;
++	vccio6-supply = <&vccio_3v3>;
++	pmuio-supply = <&vccio_3v3>;
++	status = "okay";
++};
++
++&pwm0 {
++	status = "okay";
++};
++
++&pwm1 {
++	status = "okay";
++};
++
++&tsadc {
++	rockchip,hw-tshut-mode = <0>;
++	rockchip,hw-tshut-polarity = <0>;
++	status = "okay";
++};
++
++&uart2 {
++	status = "okay";
++};
++
++&u2phy {
++	status = "okay";
++};
++
++&u2phy_host {
++	status = "okay";
++};
++
++&u2phy_otg {
++	status = "okay";
++};
++
++/*
++ * The OTG port is routed to through-holes on the board and is used
++ * for factory firmware download, so keep it in peripheral mode.
++ */
++&usb20_otg {
++	dr_mode = "peripheral";
++	status = "okay";
++};
++
++&usb_host0_ehci {
++	status = "okay";
++};
++
++&usb_host0_ohci {
++	status = "okay";
++};
++
++/* A Genesys Logic GL3520 4-port USB 3.0 hub is connected to this port. */
++&usbdrd3 {
++	dr_mode = "host";
++	status = "okay";
++};
++
++&vop {
++	status = "okay";
++};
++
++&vop_mmu {
++	status = "okay";
++};
