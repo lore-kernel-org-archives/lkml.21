@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862617;
-	b=Pd9rWmxTAEcE4+sHVh+xAQwNJyDZNpVQfPfF8oKjhKpxRI9xKffVfgf3kygWOaWKsZK9
-	 T+iuHMNfMUNCKiZFNx6ybOeyk7YZw3Rluz3IKOaKtBWlh+T63Gb18nSFa8DtJtndSFHKs
-	 VSDPrC91wkWpN/Zzv9wQZsxV8LQVmoAV70nJ72jjQFR9ywynd36Jm9KO4uNsXh4jcPMDv
-	 D62WcMblcBcHiP1scYEK5zrsj52M4D14Xi2RrYIBFSc+YllMPRKol8Ba5ocqA4ysN0ISx
-	 Sm51S3bXNacaHkuWTWL0MIZmrzUAqVhMMUAohnL3C0aPekKEc0u9Q8SBGnS9mjzYVJw==
+	t=1797862619;
+	b=qoYXdCc9mOdOozym0ZTpZcsvqoQ77g6OJMPrbJk+p69iOTwgKGRNzhQtXWWTvT3EnUpK
+	 3Ctl25g/w3vw/sxSdyVZlXJ+Vq30V7Tra0fipAUmhhhW7a71QWy+qAxeV0zVT/j6/EP9b
+	 8AO2871JFduLEetIRofN8iDfG2RtNqW9ssVxYsHqbHP3blm0QQmayxhivOdn3OKvgTLQU
+	 /uVipC1rM7vhCCfAfn6ICFrhfmtRI4BLsvzxh+lKLgo92Fc/kPeyzC52cklWM0uae5v6u
+	 Jj0SUUG8ayMwPQIBPwquYw+0oM+ZzyRFB38HUIrSpu59EXtWLF6lyAuqpKLQgPYl/Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HWH/oz+9FO1yc6KFeKNdGVEF2Gcf7P2P0fjTYsF0UTE=;
-	b=HZOz7WdZQnhT7ZRYOjvzdLgN/edbsSrqwnyu/lI/vJH5tRMVeSx1nAotPoxh2YjVgm4X
-	 82+ILNiXgwtEO9b+TrXVlbDsG6rN/GEgjCvjhghFmi8RL+OFfZrio0T2wMNGjliDnmtpB
-	 /xRqIeg2Sm/yBN0KuvIIufCMVt6NC81A1eQBAjpvVgeB+b15Zl50yg0eC6lC0I5qbx4V+
-	 UUVPYgRcy9BnDRMEXvf+beknTO9+7rg4NwyRI397PxZvd0qMw15nHyYHO9iEmDkrG1BkQ
-	 x+CaHXP7dsE8QkmogHboX3E9mGnT89YgPiKhbzF4p50PBuCYzVBSERrB+eBHuGCYbsw==
+	bh=SvrU13rsmE2oQDoes4l3M1JtyM56QsPDFM3tvuT5J7E=;
+	b=I65NDRlOUMpoRy7k8iqn3o37S/MEueSf0XJCQ+czQaU89S+cVXjzWwLEzwsKM0DGFk5Y
+	 4CtJ2FSk3r+HQWcMnBpuClotgqI68t2no+ReEe06aQ+9mErDFeh4Ue31grzA5C1W7jxkF
+	 YwJiNW0Bezq9PNUvfw9FgD0jPkghgNhaj6sfkQre1epKJKUP/qgNRthN2++Od7vvllhjk
+	 Ly9EPQKrpiaN8es8BcKXetkV4d2zHIxjuDqLXVG6U9kp7d8GRpsAZzBmE1wSfoD2PvluU
+	 LcX+YDNGCKk1CCgd050b1b+CaKYxgdK5vnFt2WBZoDae3sZaNGT8lVMAtz0UA/uvQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2eytePT;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwPVNoym;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D71606A685
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D71606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC59606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:16:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC59606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2eytePT
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f59c999af7so11374285ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:16:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwPVNoym
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso4414275ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:16:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797862616; x=1798467416; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797862619; x=1798467419; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HWH/oz+9FO1yc6KFeKNdGVEF2Gcf7P2P0fjTYsF0UTE=;
-        b=e2eytePTLUJ/+VJrgMw/DQMkAQ7/O3tCY/oOqVJ7cQhLsDmKHWmRO6vCzhSjHhBQo1
-         uplpWBlsDLaqB7zDW2epRGHuPZonNH9eQXC5Cs+ecciPOMdMnq077CbdqZ2gqF/ZPoJ1
-         r9TS+UsNyJJIja9Gh3NdAIXhoY9YWSDXAaV/aYyNF/C3ox23kKrDzxZ/NROs4zh8RR7Z
-         b9cNyXFX9aby3TJwAlga0qoGN8C1+L51BghZTiNpXA7erKL5/OclCqS2rez2414McjbI
-         8gj8OVryzvWUYIj/UlRKizgzIKrCAwbcjT6ws+q4R60rkPsfejX4P104fOT0/v3n6SAI
-         NAew==
+        bh=SvrU13rsmE2oQDoes4l3M1JtyM56QsPDFM3tvuT5J7E=;
+        b=BwPVNoymh4FRCqgQDToz22z4xGzJ1fPHHrTLCdCpw+mrrmYNWkB6T6ixYeHOBynmDK
+         +Y4qhGp1Ekh5KMfbR3IU20bwsSWpN3AxH99+xy8Pu8wUiin6jIwQUz4MOUkXOQHJuprD
+         98sMx80Q7hsCVJqHGtHeAMKujAip1D5dOlMXhdynoqAcWo09WiT8OUV40vuSEsYQalAp
+         S091BowcofmznwpylwyrmaCGzjwDVxKwpCHH20Bzcbuvrj6sXl1z4NR76TXb5/4b/lv6
+         OQiMpvIfWlNBlF/RFeFq74KlyS0Sy1beR0XodEY4e4cFLuwEJSykiS/IqnSE2C0cIlv5
+         HnHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797862616; x=1798467416;
+        d=1e100.net; s=20260707; t=1797862619; x=1798467419;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HWH/oz+9FO1yc6KFeKNdGVEF2Gcf7P2P0fjTYsF0UTE=;
-        b=YXl0my2ZBI0UcKy3Yr4U97IK8fJ0jqygNCkS/+Ia4x6BpYazxH7FOB2ffNRfWyfj4O
-         FIx38IsWjNgERLqCbLK8I76u0FE6uMsiw/8bs7OsdzGWyAofbAMiar6hI2sUn73kxFxI
-         yRZCPK+6kejK88kHTGcGigUnzLc47dgxKCwMjucApH/3Tg4mhNy8KZipe3sCbtB8gQ+H
-         fQhPwZRm+ot4kVkDwHsaofST5PU3TZt9YcQp86fvRt6aarXnRx3s/EuH5jqxnlClNRBQ
-         NhUNxQ4sdey/iKqJ68aN0qK/OFJ9xaTogRImC+rWlY1OcsWBEnCvGxG28adAiUlQ0bh3
-         ZbdQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/NoSYegmEWOI7+8qiEt1VY6hoIU93OcIdI7GiihuQTKxL90hT5mDShOfNVgLBCjJed0rfyQmDx0q3kTQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi7UihXLGbyXqjhcI0Nv+q7U9CRbTRWgYz//xiHhVefwM3lhWx
-	aGko7iuB+TnUTnffvawVsMH8D0M168pGDjL24yxHfGbrQPN7ePgcSuKNN4Cf
-X-Gm-Gg: AZFdTZduejYPId04N4K47hL5UwsZb2iH7zCJZdTtJSs9dBeRypv428OHvTIb2A1BH1+
-	HZM12DadJRCg1Jhb2niTpiSFG4p6bs+VSfXbpEyWoANpKKSeoO1GnN8tQETBb/7jJcoypJAgjZ/
-	HrXU+q50IJ08PGzhIqgftJ6NyKAeMntS45PhOyi30kJRGzOG9DX2UJi4F1eUI+PjDA2XAnXHbSG
-	CoxZ0zgsk6nEpES7xhmRL5rgeaTL+kPR++8jPONeVcKvnSZbfkMMJgTgEiF6HJG37mgNySCpaH4
-	WDxYoE9Eow1Ddx+eG2ajMfzz7P/na9neJ0XUedaa0iQ0GRE8wspb2uBTg29doyojF2j8DPHguDa
-	LE33XUniWSnujQ8z3VT/iY/fuO2fucNXTIWZRoSL7AWgLRDJiP3MCXpl4IwcW274XRhZlULE33c
-	AMHVtxXF4Ix61KaM5lvwYjbIoqtpQl+1Es0qUtzzxpfbYxAcuG6QiERYn029cA4dWmcjxExNKFs
-	QCu+xC2yZXPyZ6gP+io/FFkHYbDQYU/miv918soIg5nMgze4DU6OTABdEneic49YmbdkrOUggRo
-	PoKRVfFqOtBbXWjecNwwApp452vb/xst9enxZleT87PdVAS5oBwtAAOMLf2H2o8P5QteXb3n5T3
-	rr11Gk133xhYu7A==
-X-Received: by 2002:a17:903:41c8:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f58ccada71mr62485955ad.28.1797862616062;
-        Mon, 21 Dec 2026 06:16:56 -0800 (PST)
+        bh=SvrU13rsmE2oQDoes4l3M1JtyM56QsPDFM3tvuT5J7E=;
+        b=SLJ0XqdnDgth3m3PmLWKLaVjesP7cWhQjmCY5SuNcDjgY9rv7+VWftQXL7zgMNn1wO
+         DcoL5DZtSEol8DOF+kl8Joto7ECfwCgk/B4oRBqnqOzogrUKppW8yAkuR7tePitH9JSy
+         hyTUVDapWCcnz497C7m98hc2Gwrtj91yK9osQR2qC2oHbXiSndusarLjLI22J3trzUsd
+         B3ZYuCAl9bltOm4eqMJEEVRmvB0+9eNh95cLhg1USi/qHnGzckS/u3q8TKfUTtDmiof/
+         wK00DusasiwHXdpCbC4osWg8XUIys87k0kHD77WO19NFxvOP4t7RrztUOgPSQoXhOGbJ
+         ijkw==
+X-Forwarded-Encrypted: i=1; AL+hErGpZotnr7iKz6N0ST8r3tn9tyAnTvn5q+d5NIOBX6VJPWREOFKJva8hREu4ScyVlF+C9eflPuhSiGyDeJ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR39x+HmY4Bp9DAKgCTKedl7Xh41c1kgVs8Yn74eI768OZKfKj
+	+jNzz8T9oB6Q3finBupli6jALed6avX5AqhXsQ4+V1MBM88DpRMD8IsFMjyQ
+X-Gm-Gg: AZFdTZf60wE+MpHaQcknQdLkJ36PKzo/mACezXUmGWYgx3AjmcM0pF0+3gyl+FTWY+Q
+	RILZbAX/v39MMxX6WlPDXHAQvXPiMyt8yfHC6WZmdzB/xNoPHUPHmrVbwQSbd8GHXddTw3bBlK2
+	i8BC7waiqn/yXx2W2sFJAmp1csuzXGqV55esBbQtGLhyUudkR+3wujJGrDMqXx4V1zQ1rbCmomA
+	9CQLJIEt6AWFdFIgVpCA2eRdMglXEVY4SxrTSHgXDTGjk/HHZNjwIYZNzXLUIrAxL3+wlU9C9DV
+	2IMgvaLUf/Xw6hEldE6EY2esEUSOD3v0iN4XzuPLr8YzeLc6iAmtT3ci7j8Aq2lQ0K7l9vMn57i
+	HIn443dZNA49c50UU+hu+IFeRijFq1jLhCCTLrRzAedRGb/GRGBHG+Ts39kt18pVfKUKJ5BnlSi
+	zUK3OjAxBqhxxQq8DcSiSDmLR0ADcXCTdSPkUqabCLB5bUGAW0lMXdLr8oUG2hvhEhtgvX9hLvt
+	Qt2qExamRvskjfLc6x+2/fvulwI2B2Miim0OxQOD6w/pU63YpfXbXP6DX0F2TqwDz1KmsAjU/5f
+	BMKb+SrWIqHvoA+VzXYIHn6IVTctAWQiVxu/wGXV3sQJgzKdw3c0JxangUOC5WKSMT3HoI04zND
+	3FLrAywkxWq36NQ==
+X-Received: by 2002:a17:903:252:b0:2f7:649d:2aab with SMTP id d9443c01a7336-2f7649d494emr2826735ad.12.1797862618441;
+        Mon, 21 Dec 2026 06:16:58 -0800 (PST)
 Received: from localhost.localdomain ([2406:3003:2002:639c:896f:a0a7:24c0:52b7])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm46897415ad.21.2026.12.21.06.16.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm46897415ad.21.2026.12.21.06.16.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:16:55 -0800 (PST)
+        Mon, 21 Dec 2026 06:16:58 -0800 (PST)
 From: Yige Jiang <yigejiang86@gmail.com>
 To: Eugen Hristev <ehristev@kernel.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
@@ -86,9 +86,9 @@ Cc: Yige Jiang <yigejiang86@gmail.com>,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/3] media: microchip-isc: unregister the media device on remove
-Date: Mon, 21 Dec 2026 22:16:50 +0800
-Message-ID: <20261215-vc-418-f9d2712d804225-1@gmail.com>
+Subject: [PATCH 2/3] media: microchip-isc: register the media device only once
+Date: Mon, 21 Dec 2026 22:16:51 +0800
+Message-ID: <20261215-vc-418-f9d2712d804225-2@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261215-vc-418-f9d2712d804225-0@gmail.com>
 References: <20261215-vc-418-f9d2712d804225-0@gmail.com>
@@ -103,31 +103,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-isc_async_complete() registers the media device, but neither
-microchip_isc_remove() nor microchip_xisc_remove() ever calls
-media_device_unregister(). After root unbinds the ISC platform device
-or unloads its driver, /dev/mediaN and its sysfs entry stay registered
-while devres frees the isc_device that embeds the media_device. Any
-process that then opens /dev/mediaN and issues an ioctl, or reads its
-sysfs model attribute, accesses freed memory. The devnode, its minor
-and its reference on the ISC device are leaked.
+isc_async_unbind() removes the video node but leaves the media device
+registered. When the sensor binds again, v4l2-async calls
+isc_async_complete() for the same notifier, and media_device_register()
+allocates a second devnode and overwrites mdev->devnode. The first
+/dev/mediaN stays registered with nothing left to unregister it, so
+after the ISC is removed it still points to the freed isc_device.
 
-Unregister the media device in both remove functions after
-microchip_isc_subdev_cleanup(). A notifier stays on the v4l2-async
-list until v4l2_async_nf_unregister() removes it, and until then a
-sensor that registers can still run .complete() and register the media
-device again. If the sensor is still bound, unregistering the notifier
-also calls .unbind(), which removes the video node before the media
-device goes away.
+Keep the media device registered across sensor unbinds and register it
+only if it is not registered yet. ISC remove unregisters it.
 
-isc_mc_cleanup() destroys the graph mutex and the entity ID allocator
-that media_device_unregister() and every entity removal use, so move it
-to the end, after v4l2_device_unregister() has also removed the scaler
-entity. remove used to call it first, so the entity removals that
-followed locked a destroyed mutex and freed IDs in a destroyed IDA.
+Unregistering it in .unbind() instead would break the rebind:
+media_device_unregister() also removes the scaler entity and its
+subdev interface, which are created only in probe and in the first
+.complete(). isc_scaler_link() would then link the sensor to a scaler
+entity whose graph_obj.mdev is NULL, and media_gobj_create() BUG()s on
+that.
 
-media_device_unregister() does nothing if the notifier never completed.
-remove only runs after probe succeeded, so media_device_init() has run.
+With the media device kept, the graph is complete again after the
+rebind. v4l2-async re-adds the sensor entity when it registers the
+subdev, video_register_device() re-adds the video entity and its
+interface, the scaler entity and its interface were never removed, and
+isc_scaler_link() recreates both data links.
+
+The rebind itself is still not safe: isc_async_complete() registers
+isc->video_dev again after .unbind has unregistered and released it, so
+the embedded struct device is reused with a freed name and a freed
+device_private. That is a separate problem and is not addressed here.
+
+All .complete() calls run under the v4l2-async list_lock, and the media
+device is unregistered only after the notifiers, so the check does not
+race with registration or unregistration.
 
 Found by our LLM-integrated static analysis tool under development.
 
@@ -137,53 +143,33 @@ Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
 Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_MEDIA_CONTROLLER=y, CONFIG_VIDEO_MICROCHIP_ISC=m, CONFIG_VIDEO_MICROCHIP_XISC=m (objects only, no new warnings).
 Tested in QEMU with a fake sensor under KASAN and lock debugging, as described in the cover letter; not tested on SAMA5D2 or SAMA7G5 hardware.
-Trigger: root unbinds the ISC platform device or unloads its driver after the sensor has bound; any process that can open /dev/mediaN or read its sysfs model attribute then reaches freed memory.
+Trigger: root unbinds and rebinds the subdev bound to the ISC notifier (the parallel sensor on sama5d2, the CSI2DC on sama7g5), then unbinds the ISC; the first /dev/mediaN is left behind and reaches freed memory. The rebind step also hits the video_device reuse described above, with or without this patch.
 
- drivers/media/platform/microchip/microchip-sama5d2-isc.c | 6 ++++--
- drivers/media/platform/microchip/microchip-sama7g5-isc.c | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ .../media/platform/microchip/microchip-isc-base.c    | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/microchip/microchip-sama5d2-isc.c b/drivers/media/platform/microchip/microchip-sama5d2-isc.c
-index 1d029b2dbe06..65ec6d5f1bd9 100644
---- a/drivers/media/platform/microchip/microchip-sama5d2-isc.c
-+++ b/drivers/media/platform/microchip/microchip-sama5d2-isc.c
-@@ -623,12 +623,14 @@ static void microchip_isc_remove(struct platform_device *pdev)
+diff --git a/drivers/media/platform/microchip/microchip-isc-base.c b/drivers/media/platform/microchip/microchip-isc-base.c
+index 963d5fd53b58..335b364f652e 100644
+--- a/drivers/media/platform/microchip/microchip-isc-base.c
++++ b/drivers/media/platform/microchip/microchip-isc-base.c
+@@ -1851,9 +1851,15 @@ static int isc_async_complete(struct v4l2_async_notifier *notifier)
+ 	if (ret < 0)
+ 		goto isc_async_complete_unregister_device;
  
- 	pm_runtime_disable(&pdev->dev);
+-	ret = media_device_register(&isc->mdev);
+-	if (ret < 0)
+-		goto isc_async_complete_unregister_device;
++	/*
++	 * The media device stays registered when the sensor unbinds, and
++	 * .complete() runs again when it binds back.
++	 */
++	if (!media_devnode_is_registered(isc->mdev.devnode)) {
++		ret = media_device_register(&isc->mdev);
++		if (ret < 0)
++			goto isc_async_complete_unregister_device;
++	}
  
--	isc_mc_cleanup(isc);
--
- 	microchip_isc_subdev_cleanup(isc);
+ 	return 0;
  
-+	media_device_unregister(&isc->mdev);
-+
- 	v4l2_device_unregister(&isc->v4l2_dev);
- 
-+	isc_mc_cleanup(isc);
-+
- 	clk_disable_unprepare(isc->ispck);
- 	clk_disable_unprepare(isc->hclock);
- 
-diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-index 43f718303a68..b8ec24e658d7 100644
---- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-+++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-@@ -592,12 +592,14 @@ static void microchip_xisc_remove(struct platform_device *pdev)
- 
- 	pm_runtime_disable(&pdev->dev);
- 
--	isc_mc_cleanup(isc);
--
- 	microchip_isc_subdev_cleanup(isc);
- 
-+	media_device_unregister(&isc->mdev);
-+
- 	v4l2_device_unregister(&isc->v4l2_dev);
- 
-+	isc_mc_cleanup(isc);
-+
- 	clk_disable_unprepare(isc->hclock);
- 
- 	microchip_isc_clk_cleanup(isc);
 
 base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
