@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873639;
-	b=UmKEaZJPE3zT83phHx/+PKLJ7vju4KeVXB3bQQPzXsqG/tjM5zurjS6/Tr26W+jFmnH/
-	 PfgBNaFWHsUU2vkmMNU9u8yb+MyyvT7o3/D47jLQBK9MQp4+RzZxvQmQDmXlu4uVdBy6F
-	 PU2Db4sVcs8XEcJQZ7/2mVgblLwMfpsaWIPQ7Zt4PbDD8+Y8UaAhxd5Pf45dUO3Jrn4XL
-	 UME21Qbfpd1wuwvwXTBNt57v7jvH1JQnhtJbdy0peWH1JnZsXmlVGJ2hNW+Z4+1ZTMeBu
-	 GuqWWkLE1QxSQQlxPikoMe8mb33I7AWhurYprnl4jzIsWUYH5DXyHhvgxnYpXI+onzQ==
+	t=1797873634;
+	b=Iup3QwDrIs0SZAiWN7pvBJ0iWCSna2zdBSRdR0E0q7QQMgWIBAUd0Jf7ItwnYQMxSjg3
+	 +zy1Uxm6BrOzF4HB/KtoStW7N0+hOPJmkZAwI1HGmqDnYCW8aTjFJvm2oiTNjRoyDjb8M
+	 8l3PUcyznRw5LpFqs813kvuR2bPi/Ba3h8wSSRUAvVhlRcbRoxc7Lfhx+agwUSeDceBMB
+	 aYekO1/fFkZ7rSTaqfREBGCwkdfOk9NgYKJQKRDshSu6CmbQUwHpUMYDwOfWO8B2QTRgA
+	 vPLo7rD8maiTHZUSFO30RNYq4YtTNWsfO42bP1qFs4ZQJlxj6B2qoBD5DnHEkhaKEwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873634;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PfF5kcghcNUqcKKNNaZYcX+REvy2OaYE9PSCj81RkZQ=;
-	b=MY8Sd6DGmd8o/DvdEW9y2wHkElGWCaqhgIgKuu5HwasOpbuvg/zo97wC1GiP/AcEsvHs
-	 zYRJLzima0E9TpJGq8dR8nQq84VmjgqIbUcXPP2oQIvGk1cx8dHRx7Hs7ZK4q2+Pi9jIA
-	 YCMWnxmH3D8jbc7jYjUmt79nE3Vejt9bG4T3euQaLL8PZsqM43WB7qooYNCvw2FJrB2Fs
-	 rvTWowRDiSH2EVE9Vqth5rmnALIdkClYR4ymrFyW+6c5HnPjW7II37hQ/fCl1CL3rNgj+
-	 tKlJ/2y0McJiFgG/OsJnrlllJjLFAN8sf6xok9kZ8tkiqB5Bx7NO3hXaN9+HeA+wuaQ==
+	bh=zKSUgPMDqbw8pbhsp8Nvy+iexg/jiFM9Abk1E1HH4uY=;
+	b=ogyIm+LSX8vQXlNTizRUPgq6hw/Fw6CK94u1BHB6obqu/YwVWp8+mwhws9B2VzpUt1Vw
+	 gfvvcVib55iqjeGh0/YkhYFuP1zfKlGdjVktckwLe1W+YluY/Ha+7CWud56BTwvnGrLCW
+	 Q9zdYu63ZuYHwPbrAWgTG9owxXhK+/4I4wam793g4082xOPGT2wTzOaUHZl7tN2ec5TV7
+	 QPCkjGKzAhX+REIigqiQCeuRAY8TCeCBrEET4hxQhufyA2Dg3dPBiSDt75va3Zh5wiB1f
+	 UGchpOxBurdGacwUg26rovvbyDEoURy1TZrFiwI3YbdQkyq/xICIef0QLlgBgmFjaaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9vPt69K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h9/Xd7Mq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAB5609BFDB;
-	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2346F606E12A;
+	Mon, 21 Dec 2026 17:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9vPt69K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3961F000DE;
-	Mon, 21 Dec 2026 17:20:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9/Xd7Mq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF0D1F008B3;
+	Mon, 21 Dec 2026 17:20:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873639;
-	bh=PfF5kcghcNUqcKKNNaZYcX+REvy2OaYE9PSCj81RkZQ=;
+	s=k20260515; t=1797873634;
+	bh=zKSUgPMDqbw8pbhsp8Nvy+iexg/jiFM9Abk1E1HH4uY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z9vPt69Kq2pjJ2UNhfoENvpEtZxmGP5ySZv6XRee8rnKZGj0hQKdh5XTojoQG5z3o
-	 j0P4fSL70H6UpglkMtgZ4IY5XqpW+7mRrRDS/I2xkNB3cLHvCTpxJsFjhiQQZn6VK5
-	 +ftYhxf8nfiTIZBIJ0uYyWkSS62OwbA8Msa5yNgv9Hf+C6UGy8EezVhl0bJ1wMVGo3
-	 8bdSjEMjocvq2uxfxH6UPv/2hnxB0vKOtjW7dx8BA3VAnxpnO+G1oBTPyRQdp/zFzq
-	 LlGHDq0jRft+3khsla6bMPgtFKjtKMPQBv8H4Q0+3xcUlAlMUJcmie6CjyqImbLOdb
-	 mDbZwwAI0tvPg==
+	b=h9/Xd7MqEb5oSLXLo0utlwNgFl8EhWghnW11vSSUFjUP3onhoUOSEZYZspjPrcjUm
+	 fhHxxF9WsD2kLZOnFp9zyAjNFXddbAoGTSVPliI7kxZFTh2fTFACQ4ZJuTG4lpQExS
+	 rM00peSZsJE2go24FycXICK5RUJNc8c6xh8UEea5whTF2ojX2CP6aA+G5X6cT83rBj
+	 gnxa5s3ytNnSivdpgdXXFVArX7YvAAiCY8inVnyXMLNJujOdVUBMOsQrk3KmAH4ZHT
+	 d9Z4lu6rCDw4kdeRmz05UxBXAd0eeO6tvEUdBmPclI221NvELk9gXjHF5sZDnU9QpZ
+	 7xbFbTna2WqpA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: zynqmp_dma: Use of_dma_is_coherent for dma-coherent
-Date: Mon, 21 Dec 2026 11:52:35 -0500
-Message-ID: <20261221171316.1184659-240-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mm81x: release buffered broadcast frames after DTIM
+Date: Mon, 21 Dec 2026 11:52:32 -0500
+Message-ID: <20261221171316.1184659-237-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,342 +74,427 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
 
-[ Upstream commit bff5f96e79333f129b9ce1e177eb89e9a738a7fc ]
+[ Upstream commit ceebe279826fd781c4e90cc9a9c15c94c8b88765 ]
 
-Use of_dma_is_coherent() instead of parsing the common dma-coherent
-device-tree property directly.
+Since we set the HOST_BROADCAST_PS_BUFFERING, mac80211 handles the
+buffering of broadcast frames. Make sure after each beacon we call
+ieee80211_get_buffered_bc() to release buffered broadcast frames
+after each DTIM beacon.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-7-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Link: https://patch.msgid.link/20260827054917.255584-3-lachlan.hodges@morsemicro.com
+Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bff5f96e7933` to the checked-out v7.3.6 tree.** When a DMA
-controller inherits `dma-coherent` from a parent, the platform DMA layer
-treats the device as coherent, but the local ZynqMP driver leaves the
-coherent-transfer bits clear in its descriptors. The patch makes both
-decisions use the same device-tree lookup. I verified the discrepancy
-against a compiled board device tree, checked that the patch applies
-independently, and cross-compiled the patched driver for arm64. [Driver
-lookup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:951) ·
-[Platform DMA setup](/home/sasha/linux-cve/drivers/of/device.c:147) ·
-[Descriptor programming](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:327)
+The mm81x driver in this 7.3.6 tree tells mac80211 to buffer group-
+addressed frames, then never releases them after a DTIM beacon. That
+black-holes ARP, DHCP, and other broadcast/multicast traffic for the
+whole BSS whenever any station is in power save. The fix belongs in this
+tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `dmaengine: zynqmp_dma`. Action verb `Use`.
-  The stated intent is to use `of_dma_is_coherent()` for the common
-  device-tree property.
-- **1.2 Record:** The four trailers are `Signed-off-by: Golla Nagendra
-  <nagendra.golla@amd.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
-  `Link` to the submission below, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Commit’s Link trailer](https://pa
-  tch.msgid.link/20260814045616.1661199-7-nagendra.golla@amd.com)
-- **1.3 Record:** The body describes the helper substitution. It gives
-  no affected version, failing board, observed symptom, reproducer, or
-  test result. [Original submission](https://patch.msgid.link/2026081404
-  5616.1661199-7-nagendra.golla@amd.com)
-- **1.4 Record:** This is a correctness fix behind a cleanup-style
-  subject. The two expressions can return different values for the same
-  node, and the result controls hardware programming. [OF
-  lookup](/home/sasha/linux-cve/drivers/of/address.c:1017) · [Channel
-  initialization](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:345)
+**Step 1.1**
+Record: [wifi: mm81x] [release] [buffered broadcast frames after DTIM].
+The verb is “release”; the subject does not say “fix”, but the body
+describes a missing driver obligation.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags on upstream `ceebe279826fd`:
+- Link: `https://patch.msgid.link/20260827054917.255584-3-
+  lachlan.hodges@morsemicro.com` (patch 2/8 of the wireless-next series;
+  msgid `-3` because `-1` is the cover letter)
+- Signed-off-by: Lachlan Hodges `<lachlan.hodges@morsemicro.com>`
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of those tags is expected for a candidate and is not a
+  reason to reject it.
 
-- **2.1 Record:** One file, `drivers/dma/xilinx/zynqmp_dma.c`, with two
-  additions and one deletion. The only modified function is
-  `zynqmp_dma_chan_probe()`.
-- **2.2 Record:** The first hunk adds `<linux/of_address.h>`, which
-  declares the helper. The second replaces the node-only boolean read
-  during normal channel probe. The helper checks the node, walks its DMA
-  parents, honors the first explicit coherent or noncoherent setting,
-  and falls back to `dma_default_coherent`.
-  [Declaration](/home/sasha/linux-cve/include/linux/of_address.h:92) ·
-  [Implementation](/home/sasha/linux-cve/drivers/of/address.c:1017)
-- **2.3 Record:** The bug is a mismatch between software’s DMA coherency
-  decision and the controller’s transaction attributes. With inherited
-  coherency, the old driver skips programming the coherent descriptor-
-  read and data-cache attributes. It also builds source and destination
-  descriptors with `ZYNQMP_DMA_DESC_CTRL_COHRNT` clear. [Register
-  writes](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:353) ·
-  [Descriptor construction](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:315)
-- **2.4 Record:** The fix is surgical. It reuses the same helper the
-  platform DMA layer calls for this device. The main regression
-  consideration is firmware accuracy: an inherited coherent declaration
-  now affects controller programming. A closer `dma-noncoherent`
-  declaration takes precedence, which I also checked in the lookup test.
-  [Platform configuration](/home/sasha/linux-
-  cve/drivers/base/platform.c:1540) · [OF helper](/home/sasha/linux-
-  cve/drivers/of/address.c:1021)
+**Step 1.3**
+Record: The driver sets `IEEE80211_HW_HOST_BROADCAST_PS_BUFFERING`, so
+mac80211 queues broadcast/multicast while any peer is in power save and
+only returns those frames from `ieee80211_get_buffered_bc()` after a
+DTIM beacon. The beacon worker never calls that helper, so the queue is
+never drained. No stack trace, no version range, no reporter. Root cause
+as stated by the author: host buffering was enabled and the DTIM release
+step was never implemented.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is a real bug fix described as part of a “multicast
+improvements” series. It adds the call the mac80211 API contract
+requires. It is not a rename or a style cleanup.
 
-- **3.1 Record:** Blame identifies `b0cc417c1637`, *dmaengine: Add
-  Xilinx zynqmp dma engine driver support*. The original driver
-  introduced both the direct property read and the flag-controlled
-  hardware programming. Ancestry checks place it after v4.7, in v4.8-rc1
-  and v4.8, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  introducing commit from blame and its original diff.
-- **3.3 Record:** Recent local driver changes include PM rollback
-  (`1af5e66d6bb2`), descriptor allocation cleanup (`dd0d85dfcf77`),
-  channel probe/remove error handling (`c91df62a47c8`), and redundant-
-  label removal (`3ccd8b91a214`). The candidate was submitted in the
-  same series as the first three. Its lookup change applies
-  independently.
-- **3.4 Record:** Golla Nagendra is a repeat contributor to this driver,
-  including its runtime-PM and probe fixes. The local `MAINTAINERS`
-  entry lists Vinod Koul as DMAengine maintainer and Frank Li as
-  reviewer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** There is no missing prerequisite. The declaration and
-  GPL-exported implementation exist locally, the driver is GPL-licensed,
-  and the patched arm64 object compiled with a reference to
-  `of_dma_is_coherent`. [Helper export](/home/sasha/linux-
-  cve/drivers/of/address.c:1032) · [Driver license](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1212)
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: One file, `drivers/net/wireless/morsemicro/mm81x/mac.c`, about
++20 lines. New helper `mm81x_mac_send_buffered_bc()`. Call site added at
+the end of `mm81x_mac_beacon_work()`. New cap
+`MM81X_MAX_MC_FRAMES_AFTER_DTIM` (4). Scope: single-file, surgical.
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to v2 patch
-  6/8. In the August 6 v1 review, Frank Li spotted the direct property
-  read in a whitespace patch and asked for the common helper. Golla made
-  it a dedicated patch on August 14, and Frank reviewed it. V2 was the
-  latest revision found. An automated reply raised pre-existing resume
-  and endianness concerns. I found no objection to the lookup change or
-  stable nomination in the retrieved thread. [V1
-  review](https://lore.kernel.org/r/anSt9mL_Ttla4Wnn@SMW015318) · [V2
-  review](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/13146.html)
-- **4.2 Record:** `b4 dig -w` identified Vinod Koul, Frank Li, Michal
-  Simek, the DMAengine, Linux ARM, and Linux kernel lists, the author,
-  and AMD’s Git address. Frank supplied the review. [Submission
-  thread](https://lore-kernel.gnuweeb.org/linux-arm-kernel/178845509608.
-  1711546.18424966399852946639.b4-ty%40kernel.org/T/)
-- **4.3 Record:** The `Link` identifies a patch submission. Neither the
-  author nor the reviewer reports a failing transfer attributable to
-  this lookup. There is no verified affected-user count. [Patch and
-  review](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/13146.html)
-- **4.4 Record:** The cover letter separates this change from allocation
-  and probe error handling, kernel-doc, whitespace, zero-length memcpy
-  handling, and interrupt-mask cleanup. None is required for the tested
-  backport. [Series cover
-  letter](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/11874.html)
-- **4.5 Record:** I found no stable-specific rationale or objection in
-  the material retrieved. Direct stable-archive searches returned HTTP
-  403 or 404, so the wider stable-list history is **unverified**.
+**Step 2.2**
+Record:
+- Before: after `ieee80211_beacon_get()` and beacon enqueue, the worker
+  returns.
+- After: if `MM81X_STATE_DATA_QS_STOPPED` is clear, dequeue up to four
+  buffered BC/MC skbs, set `IEEE80211_SKB_CB(skb)->control.vif`, and
+  hand each to the existing `mm81x_mac_ops_tx()`.
+- Path: AP beacon work, which runs on `system_bh_wq` from the beacon
+  IRQ. Non-DTIM beacons are a no-op because
+  `ieee80211_get_buffered_bc()` returns NULL unless the beacon just
+  generated was a DTIM (`include/net/mac80211.h`).
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3**
+Record: Logic/correctness bug. Category is a missing mac80211 callback,
+not a leak, race, or refcount bug in the usual sense. Mechanism:
+`ieee80211_tx_h_multicast_ps_buf()` in `net/mac80211/tx.c` queues the
+skb on `ps->bc_buf` and returns `TX_QUEUED` when the HW flag is set and
+`ps->num_sta_ps` is non-zero. `AP_MAX_BC_BUFFER` is 128; past that the
+oldest frame is freed. Nothing in mm81x dequeues that queue. The DTIM
+TIM still advertises multicast traffic (`dtim_count == 0 &&
+!skb_queue_empty(&ps->bc_buf)`), so stations wake and the frames never
+go out.
 
-- **5.1 Record:** `zynqmp_dma_chan_probe()` is the sole modified
-  function. `zynqmp_dma_init()` and `zynqmp_dma_config_sg_ll_desc()` are
-  the two functions that consume the flag. [Driver](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:315)
-- **5.2 Record:** The sole direct caller is `zynqmp_dma_probe()`, the
-  platform driver’s `.probe` callback. The lookup runs when a matching
-  device binds. [Caller](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1140) · [Platform
-  registration](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1199)
-- **5.3 Record:** Channel probe reads the firmware configuration, sets
-  the flag, initializes the channel registers, and obtains and requests
-  the IRQ. On the transfer path, `zynqmp_dma_prep_memcpy()` calls the
-  linked-list descriptor builder. [Probe](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:913) · [Memcpy
-  preparation](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:872)
-- **5.4 Record:** The driver core configures DMA before invoking driver
-  probe. On arm64, that setup records the effective coherency on the
-  device. The direct DMA synchronization path gates architecture cache
-  maintenance on that device flag. DMAengine clients subsequently reach
-  the driver’s registered memcpy callback. This establishes an ordinary
-  kernel DMA path. A direct unprivileged userspace trigger was not
-  established. [Probe ordering](/home/sasha/linux-
-  cve/drivers/base/dd.c:689) · [arm64 DMA setup](/home/sasha/linux-
-  cve/arch/arm64/mm/dma-mapping.c:41) · [Cache
-  synchronization](/home/sasha/linux-cve/kernel/dma/direct.h:60) ·
-  [Memcpy registration](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1105)
-- **5.5 Record:** The nearby AXI DMAC driver also uses
-  `of_dma_is_coherent()` in probe when checking hardware coherency
-  support. [AXI DMAC](/home/sasha/linux-cve/drivers/dma/dma-axi-
-  dmac.c:1286)
+**Step 2.4**
+Record: The change matches every other host-buffered driver (ath9k,
+hwsim, mt7603, libertas, zd1211). `control.sta` is NULL, so
+`mm81x_tx_h_ps_filtered_for_sta()` returns false and does not swallow
+the skb. `mm81x_skbq_skb_tx()` either queues the skb or frees it on
+error. The data-queue-stopped bit is the same gate used around restart.
+The cap of 4 is what upstream merged and has not revised. Regression
+risk is low: same TX path and lock (`spin_lock_bh` in the skbq) the
+beacon worker already uses for the beacon itself.
 
-### Phase 6 — Local-tree applicability
+`git apply --check` does not apply cleanly. Hunk 2 (the helper) lands at
+offset 4. Hunk 3 fails because stable later renamed
+`mm81x_mac_beacon_init` to `mm81x_mac_beacon_start` and moved
+`INIT_WORK` into `add_interface` (`856fc19b2b06f`). The lines that
+actually change, the three lines after the beacon enqueue, still match
+`mm81x_mac_beacon_work()` in this tree. That is a context fixup, not a
+logic conflict.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The old lookup is present at line 951. The tree
-  includes a concrete inheritance example: the Versal NET VNX revA board
-  declares `dma-coherent` at its root, and its eight matching ADMA
-  children have no local coherency declaration. **All eight are disabled
-  in the stock DTB.** [Board root](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:17) ·
-  [ADMA nodes](/home/sasha/linux-cve/arch/arm64/boot/dts/xilinx/versal-
-  net.dtsi:745)
-- **6.2 Record:** `git apply --check --index --verbose` passed. The
-  second hunk matched with a one-line offset. The unmodified patch then
-  applied with zero fuzz to a temporary copy of the local driver and
-  compiled under arm64 `defconfig`.
-- **6.3 Record:** The local driver still has the original read and no
-  equivalent correction. The earlier `e9f92b999905`, *Sync DMA and
-  coherent masks*, sets the DMA address width to 44 bits. It does not
-  resolve transaction coherency. [Address-mask setup](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1098)
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1**
+Record: `HOST_BROADCAST_PS_BUFFERING` was set in `b1906cea00b02` (“wifi:
+mm81x: add mm81x Wi-Fi HaLow driver”, author date 2026-07-08). `git
+blame` of `mm81x_mac_beacon_work()` is `bd4f561733996` (move below the
+TX op, no functional change). Both are ancestors of HEAD. The missing
+release has been there since the driver was added.
 
-- **7.1 Record:** **PERIPHERAL**, specifically the Xilinx/AMD platform
-  DMAengine driver. The changed code is confined to devices matched by
-  this driver. [Match table](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1192)
-- **7.2 Record:** The subsystem is active. The last 20 local changes
-  under `drivers/dma/xilinx/` include descriptor handling, channel
-  teardown, runtime PM, and timeout fixes. Blame establishes that this
-  particular lookup predates that recent activity.
+**Step 3.2**
+Record: No Fixes: tag. The buggy behavior is the original driver, not a
+later commit.
 
-### Phase 8 — Impact and risk
+**Step 3.3**
+Record: On this tree, recent history of `mac.c` is the driver add, timer
+teardown, the beacon-work move, beacon start/stop on
+`BSS_CHANGED_BEACON_ENABLED`, and a disabled-channel check. Upstream
+`wireless-next` has the fix as `ceebe279826fd`, immediately after the
+beacon-work move `483e1ebc81328` (already backported here as
+`bd4f561733996`). Later commits on `wireless-next` do not modify
+`mm81x_mac_send_buffered_bc()` (`git blame` on that helper is still only
+`ceebe279826fd`). `git merge-base --is-ancestor ceebe279826fd HEAD` is
+false: the fix is not in 7.3.6.
 
-- **8.1 Record:** Exposure is driver- and firmware-specific. It requires
-  an enabled matching controller with `CONFIG_XILINX_ZYNQMP_DMA`. The
-  arm64 defconfig builds the driver as a module.
-  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [arm64
-  defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1395)
-- **8.2 Record:** The mismatch occurs deterministically when the direct
-  read returns false and the effective DMA policy is coherent. In a
-  temporary copy of the compiled VNX DTB, enabling one ADMA node
-  produced exactly that result. Deployment frequency and unprivileged
-  reachability are unverified.
-- **8.3 Record:** **HIGH data-integrity risk on affected
-  configurations.** Software can omit cache maintenance while the
-  controller issues transactions without the required coherency
-  attributes. A DMA read can then see stale descriptors or source data,
-  or the CPU can see stale destination data. This is a conditional
-  consequence of the verified mismatch. I did not observe corruption on
-  hardware. AMD documents the descriptor-read bit and distinguishes
-  coherent-capable ZynqMP low-power-domain DMA from full-power-domain
-  DMA. [AMD register reference](https://docs.amd.com/r/en-
-  US/ug1087-zynq-ultrascale-registers/ZDMA_CH_DSCR_ATTR-ZDMA-Register) ·
-  [AMD cache-coherency demonstration](https://xilinx-
-  wiki.atlassian.net/wiki/spaces/A/pages/18842098/Zynq)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The fix aligns hardware programming with the coherency policy
-  Linux already uses. The lookup runs at probe, the existing transfer
-  code consumes its result, and the local build and lookup checks
-  passed.
+**Step 3.4**
+Record: Lachlan Hodges is the mm81x author. On this tree his commits are
+the driver addition and the beacon-work move. Johannes Berg merged the
+series for 7.4 as tag `mm81x-next-2026-09-24` (`2dd1382b300e2`),
+described as “buffered multicast improvements”.
 
-### Phase 9 — Stable decision
+**Step 3.5**
+Record: The helper calls `mm81x_mac_ops_tx()`, which is why patch 1/8
+moved the beacon worker below that function. That move is already in
+this tree, and `mm81x_mac_ops_tx()` sits directly above
+`mm81x_mac_beacon_work()`. Patches 3/8 through 8/8 are not required. The
+AP PS-filter drop (`mm81x_tx_h_is_ps_filtered()` frees AP frames the
+firmware marks filtered) runs on TX status for a known station, not on
+this submit path where `sta` is NULL. Sending group frames at primary
+width (8/8) is a separate bandwidth bug that also affects multicast when
+nobody is asleep. Standalone: yes, on this tree.
 
-- **9.1 Record:** Evidence for backporting is the demonstrated old/new
-  discrepancy, its effect on both descriptors and transaction
-  attributes, independent subsystem review, clean application, and
-  successful arm64 compilation. The limits are the disabled channels in
-  the stock example, lack of a field report or hardware transfer test,
-  and incomplete stable-list search.
-- **9.2 Record:** The six requested criteria against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7) are:
+## Phase 4: Mailing list
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches the platform’s helper.
-  Patched arm64 object built and five host-side lookup cases passed.
-  Hardware validation remains open. |
-  | Fixes a real bug affecting users | PASS | An enabled controller
-  inheriting coherency gets hardware programming inconsistent with the
-  DMA layer. The configuration mismatch was demonstrated. |
-  | Important issue | PASS | Coherency controls whether DMA and the CPU
-  see one another’s writes. Incorrect settings put transfer integrity at
-  risk. |
-  | Small and contained | PASS | One driver file, two additions, one
-  deletion, one modified function. |
-  | No new feature or API | PASS | Reuses an existing exported helper
-  and the driver’s existing coherent-transfer support. |
-  | Applies to this tree | PASS | Clean apply to v7.3.6 and successful
-  arm64 object build. |
+**Step 4.1**
+Record: `b4 dig -c 483e1ebc81328` found the series. Cover letter:
+`[PATCH wireless-next 0/8] wifi: mm81x: mcast and tx bw improvements`, `
+https://patch.msgid.link/20260827054917.255584-1-
+lachlan.hodges@morsemicro.com`. This commit is 2/8. `b4 dig -a` shows
+only v1. The saved thread has the eight patches and no replies, NAKs, or
+stable nominations.
 
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** The verified difference in controller programming and
-  the low risk of the isolated change justify backporting it to this
-  checkout.
+**Step 4.2**
+Record: To/Cc on the series: Lachlan Hodges, Dan Callaghan, Arien Judge
+(mm81x co-developers), linux-wireless. No maintainer Reviewed-by on the
+commit. Johannes Berg merged it later.
 
-### Verification
+**Step 4.3**
+Record: No bug-report Link, no syzbot, no Bugzilla. The failure mode is
+from the code and the mac80211 contract, not from a filed report.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to `bff5f96e7933`. Read
-the full Git message and all four trailers. |
-| 2 | Inspected `git show --numstat -p`, both hunks, the OF declaration
-and implementation, and every driver reference to `is_dmacoherent`.
-Confirmed the count and both hardware consumers. |
-| 3 | Ran targeted blame, inspected `b0cc417c1637`, checked ancestry
-against v4.7, v4.8-rc1, v4.8 and `HEAD`, and searched file- and author-
-scoped history. Checked reviewer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
-b4 version makes those options mutually exclusive. The initial thread
-download hit HTTP 503. A retry recovered the 20-message v2 thread. `b4
-mbox -c` recovered v1 and the newer revision, including Frank’s original
-request. Checked public archive copies. Stable-scoped searches remained
-inconclusive. |
-| 5 | Semcode was unavailable. Used source searches to trace the
-platform bus, OF setup, arm64 DMA setup, driver probe, IRQ setup,
-descriptor allocation and construction, memcpy registration, DMA
-synchronization, and the sibling AXI DMAC lookup. |
-| 6 | Checked `git describe`, `HEAD`, the Makefile version, the actual
-source line, file history, the earlier address-mask fix, and clean
-application. Cross-compiled the patched driver object under arm64
-`defconfig`. `file` confirmed AArch64 and `nm` confirmed the reference
-to `of_dma_is_coherent`. The checkout’s driver file was unchanged after
-testing. |
-| 7 | Read the driver match table, Kconfig, Makefile and arm64
-defconfig, and inspected the last 20 local Xilinx DMA changes. |
-| 8 | Compiled and inspected the stock VNX DTB. A host harness used the
-actual old and patched lookup expressions and the local helper body,
-with libfdt supplying properties and ordinary parent links. Results, old
-→ patched: inherited coherent **0→1**, explicit noncoherent child
-**0→0**, explicit coherent child **1→1**, unmarked with noncoherent
-default **0→0**, unmarked with coherent default **0→1**. Checked AMD’s
-hardware documentation against the driver’s register writes. |
-| 9 | Read the local stable rules and weighed the demonstrated
-programming mismatch against the patch scope and test coverage.
-**Unverified:** physical DMA transfers, field incidence, direct
-unprivileged reachability, and complete stable-list history. |
+**Step 4.4**
+Record: Series list:
+1. move beacon work (already in 7.3.6)
+2. this commit
+3. do not drop PS-filtered frames in AP mode (different path, `skbq.c`)
+4. `.tx_frames_pending()`
+5–7. TX width factoring / EAPOL / per-STA clamp
+8. multicast at primary width
+
+Only patch 1 is a prerequisite, and it is already present.
+
+**Step 4.5**
+Record: No stable-list discussion in the thread. Direct lore fetches
+returned 403, so a separate stable@ search was not completed. Nothing in
+the thread says the patch was rejected for stable.
+
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: Functions touched: new `mm81x_mac_send_buffered_bc()`, modified
+`mm81x_mac_beacon_work()`.
+
+**Step 5.2**
+Record: `mm81x_mac_beacon_irq_handle()` (`mac.c`) queues `beacon_work`
+on `system_bh_wq`. That handler is called from the chip IRQ in `hw.c`.
+`mm81x_mac_ops_tx()` is the mac80211 `.tx` op and would also be called
+by the new helper. Reachable for every beacon while an AP vif is
+beaconing.
+
+**Step 5.3**
+Record: The helper calls `ieee80211_get_buffered_bc()` then
+`mm81x_mac_ops_tx()` → `mm81x_tx_h_fill_info()` / `mm81x_skbq_skb_tx()`.
+The skbq takes `mq->lock` with `spin_lock_bh` and either queues or
+`dev_kfree_skb_any()`.
+
+**Step 5.4**
+Record: Trigger is an AP with at least one power-save station and any
+group-addressed frame (ARP, DHCP, IPv6 ND, mDNS). That is the normal
+HaLow deployment, not an obscure debug path. Creating the AP needs
+privileges; the victims are stations on the BSS, not an unprivileged
+local attacker. Not a privilege-escalation bug.
+
+**Step 5.5**
+Record: `git grep` of `drivers/net/wireless/morsemicro` shows
+`HOST_BROADCAST_PS_BUFFERING` set in `mm81x_mac_config_hw()` and zero
+calls to `ieee80211_get_buffered_bc()`. Sibling drivers that set the
+same flag do call it after `ieee80211_beacon_get()`.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`. The driver, the HW flag, and
+`mm81x_mac_beacon_work()` without a buffered-BC release are all in this
+checkout. `b1906cea00b02` and `bd4f561733996` are ancestors of HEAD.
+`ceebe279826fd` is not.
+
+**Step 6.2**
+Record: Backport difficulty is a minor context conflict. The helper hunk
+applies. The call-site hunk fails only because `mm81x_mac_beacon_init`
+became `mm81x_mac_beacon_start` and lost its `INIT_WORK` line. The
+insertion point, immediately after the beacon `mm81x_skbq_skb_tx()`, is
+unchanged. `MM81X_STATE_DATA_QS_STOPPED`, `mm81x_mac_ops_tx()`, and
+`ieee80211_get_buffered_bc()` all exist here.
+
+**Step 6.3**
+Record: `git log --grep='buffered broadcast' --
+drivers/net/wireless/morsemicro/` on this history is empty. No other fix
+for this bug is in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: Wi-Fi driver, Morse Micro mm81x HaLow (802.11ah), USB and SDIO,
+station and AP only. Criticality: PERIPHERAL relative to the whole
+kernel, IMPORTANT for users of this hardware. Not staging. Kconfig:
+`MM81X_USB` / `MM81X_SDIO`.
+
+**Step 7.2**
+Record: The driver landed in this series (July 2026) and is still being
+fixed (beacon enable, channel-list validation). The bug is original, not
+a regression from a recent stable patch.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. Anyone running an mm81x AP.
+
+**Step 8.2**
+Record: Any associated station in PS mode causes mac80211 to buffer
+every subsequent broadcast and multicast frame for the BSS, not only
+frames for that station. Trigger is ordinary power save, which is the
+point of HaLow. Not an unprivileged local exploit.
+
+**Step 8.3**
+Record: Failure mode is silent loss of group-addressed traffic. The DTIM
+tells stations to wake for multicast, then nothing is sent. After 128
+buffered frames, mac80211 frees the oldest. Severity HIGH for this
+device (BSS-wide ARP/DHCP/multicast failure). Not a panic, deadlock, or
+memory corruption.
+
+**Step 8.4**
+Record: Benefit is high for mm81x AP users: restores the behavior the HW
+flag claims. Risk is low: about 20 lines, existing TX path, upstream
+since 2026-09-02 and unchanged through later mm81x work. Ratio favors
+backport. The 4-frame cap can leave a backlog until the next DTIM; that
+is the upstream behavior and is still strictly better than releasing
+zero frames.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For:
+- Real, user-visible protocol bug present since the driver was added in
+  this tree.
+- mac80211 documents that drivers setting `HOST_BROADCAST_PS_BUFFERING`
+  must call `ieee80211_get_buffered_bc()` after
+  `ieee80211_beacon_get()`.
+- Small, and the prerequisite move of the beacon worker is already in
+  7.3.6.
+- Merged by the wireless maintainer and not subsequently modified or
+  reverted.
+- Same pattern as the other host-buffering drivers.
+
+Against:
+- No crash, CVE, or data corruption. Impact is confined to mm81x AP
+  mode.
+- No Tested-by and no stable nomination. The cover letter called the
+  series “improvements”.
+- The literal patch does not apply until the `beacon_init` context is
+  updated to `beacon_start`.
+- At most four group frames per DTIM, so a burst can still sit until the
+  next DTIM.
+
+Unresolved: no separate stable@ thread could be fetched (lore HTTP 403).
+The patch thread itself has no discussion. That does not change the
+code-level conclusion.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. It is the documented API use; it
+   has lived on wireless-next unchanged. There is no explicit Tested-by.
+2. Fixes a real bug that affects users? PASS. Buffered BC/MC is never
+   transmitted and is eventually dropped.
+3. Important? PASS. BSS-wide loss of broadcast/multicast while any
+   station sleeps, including ARP and DHCP. Severity HIGH, not a crash.
+4. Small and contained? PASS. One function, one call site, one driver
+   file.
+5. No new features or APIs? PASS. It implements a callback the driver
+   already advertised.
+6. Can apply to this tree? PASS with a trivial context edit. The
+   functional lines match; only the following function’s name and
+   `INIT_WORK` line differ.
+
+**Step 9.3**
+Record: Not a device-ID, quirk, DT, build, or documentation exception.
+It qualifies as a normal bug fix.
+
+**Step 9.4**
+This tree has the bug and the prerequisite. The fix is small, matches
+the mac80211 contract, and stops group-addressed frames from being stuck
+and dropped on mm81x APs. The apply conflict is context from a later
+rename, not a missing dependency.
+
+## Verification
+
+- [Phase 1] Parsed upstream `ceebe279826fd`: Link to msgid
+  `20260827054917.255584-3`, SOB Lachlan Hodges only. No Fixes/Reported-
+  by/Cc: stable.
+- [Phase 2] Diff is +20 in `mac.c`: helper dequeues up to 4 skbs via
+  `ieee80211_get_buffered_bc()` and submits them through
+  `mm81x_mac_ops_tx()`.
+- [Phase 2] `net/mac80211/tx.c` `ieee80211_tx_h_multicast_ps_buf()`
+  queues and returns `TX_QUEUED` when `HOST_BROADCAST_PS_BUFFERING` is
+  set. `AP_MAX_BC_BUFFER` is 128 (`ieee80211_i.h`).
+  `ieee80211_get_buffered_bc()` returns frames only when `dtim_count ==
+  0` and `dtim_bc_mc` is set.
+- [Phase 2] `mm81x_tx_h_ps_filtered_for_sta()` returns false when `sta`
+  is NULL. `mm81x_skbq_skb_tx()` frees the skb on failure.
+- [Phase 2] `git apply --check` of `ceebe279826fd`: hunk 2 applies at
+  offset 4; hunk 3 fails searching for `mm81x_mac_beacon_init`.
+- [Phase 3] `git blame`: HW flag from `b1906cea00b02`; beacon worker
+  body from `bd4f561733996`. Both `git merge-base --is-ancestor` of
+  those SHAs against HEAD succeed. `ceebe279826fd` is not an ancestor of
+  HEAD.
+- [Phase 3] `wireless-next` blame of `mm81x_mac_send_buffered_bc()` is
+  only `ceebe279826fd`. No later edit.
+- [Phase 3] Patch 1/8 upstream `483e1ebc81328` is in this tree as
+  `bd4f561733996`, and `mm81x_mac_ops_tx()` is already above the beacon
+  worker.
+- [Phase 4] `b4 dig -c 483e1ebc81328 -m /tmp/mm81x-thread.mbox`: series
+  “mcast and tx bw improvements”, this patch is 2/8, v1 only. Thread has
+  no review replies. Recipients: Hodges, Callaghan, Judge, linux-
+  wireless.
+- [Phase 4] Merge `2dd1382b300e2` by Johannes Berg, 2026-09-28,
+  “buffered multicast improvements”.
+- [Phase 5] Beacon work is queued from `mm81x_mac_beacon_irq_handle()`
+  on `system_bh_wq`. `git grep` shows no `ieee80211_get_buffered_bc`
+  under `drivers/net/wireless/morsemicro`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Local
+  `mm81x_mac_beacon_work()` ends at the beacon enqueue with no buffered-
+  BC release. `HOST_BROADCAST_PS_BUFFERING` is set at `mac.c:2312`.
+- [Phase 6] `856fc19b2b06f` renamed `mm81x_mac_beacon_init` to
+  `mm81x_mac_beacon_start` and moved `INIT_WORK` to `add_interface`.
+  That is why the patch context fails.
+- [Phase 8] Failure mode: group frames buffered, advertised in the DTIM,
+  never transmitted, then dropped at 128. Not a crash.
+- UNVERIFIED: No stable@ archive page could be fetched (lore returned
+  403). No evidence in the patch thread of a NAK or a stable objection.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index c703b83f945d5..ccc40730a74c9 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -12,6 +12,7 @@
- #include <linux/io.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_address.h>
- #include <linux/of_dma.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
-@@ -951,7 +952,7 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 	if (match_data)
- 		chan->irq_offset = match_data->offset;
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index 5cd55db33ca2b..9818cb2c59e6b 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -66,6 +66,9 @@
+ /* HW restart delay time before terminating hardware IF work items */
+ #define MM81X_HW_RESTART_DELAY_MS 20
  
--	chan->is_dmacoherent =  of_property_read_bool(node, "dma-coherent");
-+	chan->is_dmacoherent = of_dma_is_coherent(node);
- 	zdev->chan = chan;
- 	tasklet_setup(&chan->tasklet, zynqmp_dma_do_tasklet);
- 	spin_lock_init(&chan->lock);
++/* Maximum number of multicast frames to release after a DTIM beacon */
++#define MM81X_MAX_MC_FRAMES_AFTER_DTIM 4
++
+ /* clang-format off */
+ 
+ /* mm81x chips do not support 16MHz */
+@@ -1291,6 +1294,20 @@ static void mm81x_mac_ops_tx(struct ieee80211_hw *hw,
+ 				      MM81X_SKB_CHAN_DATA);
+ }
+ 
++static void mm81x_mac_send_buffered_bc(struct mm81x *mors,
++				       struct ieee80211_vif *vif)
++{
++	int count = MM81X_MAX_MC_FRAMES_AFTER_DTIM;
++	struct ieee80211_tx_control control = { 0 };
++	struct sk_buff *bc_frame;
++
++	while (count-- &&
++	       (bc_frame = ieee80211_get_buffered_bc(mors->hw, vif))) {
++		IEEE80211_SKB_CB(bc_frame)->control.vif = vif;
++		mm81x_mac_ops_tx(mors->hw, &control, bc_frame);
++	}
++}
++
+ static void mm81x_mac_beacon_work(struct work_struct *work)
+ {
+ 	struct mm81x_vif *mors_vif =
+@@ -1322,6 +1339,9 @@ static void mm81x_mac_beacon_work(struct work_struct *work)
+ 	mm81x_beacon_h_fill_tx_info(mors, &tx_info, mors_vif,
+ 				    cfg80211_chandef_s1g_pri_width(&mors->chandef));
+ 	mm81x_skbq_skb_tx(mq, &beacon, &tx_info, MM81X_SKB_CHAN_BEACON);
++
++	if (!test_bit(MM81X_STATE_DATA_QS_STOPPED, &mors->state_flags))
++		mm81x_mac_send_buffered_bc(mors, vif);
+ }
+ 
+ static void mm81x_mac_beacon_start(struct mm81x_vif *mors_vif)
 -- 
 2.53.0
 
