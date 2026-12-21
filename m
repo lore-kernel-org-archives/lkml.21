@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874414;
-	b=LxFEnKaMS3rmxwvHXhk/DreYGjdYg7zs5JtlAGIiZkLUKEJweNzjEGG/BXsQ9k3BvbSf
-	 7ZPisQDVibW33dhzodypACtCpT1hmMm3dCahd/DH7X+8KqH+ZV5hMgYOVXphysNH8yyj9
-	 043MliOCEHwLxf1ugEt2aZMWKFtrNaFvNhEEXSUZ5RESTZHwDdwaz3ikDfc4zwWKnOrNB
-	 tOfOrz0mSPHWLkv9nzXKANjvCQ14UgoG6r2C52RyxE2IJ1Y6MIgik2B0t+5JjjwrUSAZM
-	 +xTwySXJLhAgu7+H8UMaOIar34r/pIJCzoFrKAHdpYw44qIrw8a0/i/CCvCZgoTi1JQ==
+	t=1797874421;
+	b=ukZ03U5ove/4f3iUfP1wBmwLbCAuoz6CRoVbNmhFwywH4pjxdx1cDxjd6cS6l45codPZ
+	 9NX7n0vrQLPzhXKrWOiRBisGuvo58mhxggah+FUlogWcgRWfVOQrRlnNl7hX4ZYerFvyC
+	 T9BzKnj7rF/Wb+dYfgSOBHAxwIrKyRYtBkhPNWPvy9RXMbaxtPDHIlqiIz1cKlzknEy2K
+	 67i0u38qHji0YtQbEU5sOeoDJL5vLLOzi14wbqXFOQBDqjcC0HuAAdcJ7LavJOtStf9ay
+	 G1+UVnyUMIfvqajYkaokcaoXBHCRYFXW2EWcLsN7IMtKhBkOUWP2kArJ7+2BPUM0bbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lDJyJOybP5s4jz2HvGAz1BojjLAZyMoRE24Cj6Ra/+s=;
-	b=jfyszo1+A1FdjkYrSYvRhFxAcns9BR7d8Y956IRsQdQ2+qWQ6IG1n42to0F5aHuPHY8g
-	 Qfz8K94vbX+C/q1n3/I2cNijbKDhFGeq2L6eH/Kws0saMRAYcY8rKB5QsKT+POfuWp+oE
-	 ZxCQ1X7JmvrAu03Whj8dsVqQ7hpT/GxtayXl8r3dRksJScUZMGO36zy4mk2OEqah5MXt5
-	 svkTid4QjphON8TmREPlgF2/rmkT2wo+aKJ4iBAGBkTa886wynmHPAW/URNMzhadOX6sh
-	 ph+STqNX0M8iZLyo2S3G8/eBVAcS39bQSgC8Xmm6rQI2nA+UfnQxDn//5/Iykptq5SQ==
+	bh=mf7em6ZJejQtzfIv0Aan8uTVwJ8T/iMKmKpYAMfxRCk=;
+	b=p87sq+TcNoWMDgWDX1M08nBWhhW1W6u0OgzG02LkrBt0XrtIzW+F35JOVemfJn9HgiPd
+	 4rHvhiGhi9kRfQUfdkJ06BeHTsxlaiZ2DIiTWmKsMk9qehp8JzkOjC0PPmTc09d/43zkt
+	 JhaQGFL/wMYGFOPNoDz/2PPgjm+c7VquJA3L7OZ2esygnqvte6ke5STp+mCHc6KPyn0XS
+	 9pL7PVKF+0bLxgE9bV1aObvI5dif4zmO566pSUdxHC3t3EXhaix0THARp0lPGoFF6DZfd
+	 9sK1bttUkZ7uExX1fSPsj/VOoftPjIBL01wrzBFCXKbigRA1NofXD8X5pKrkM9Qu07g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxrBydTh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLO5Vhac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115A611574C;
-	Mon, 21 Dec 2026 17:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887F5607C8B8;
+	Mon, 21 Dec 2026 17:33:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxrBydTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BABD21F000D9;
-	Mon, 21 Dec 2026 17:33:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLO5Vhac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7C31F000DA;
+	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874413;
-	bh=lDJyJOybP5s4jz2HvGAz1BojjLAZyMoRE24Cj6Ra/+s=;
+	s=k20260515; t=1797874421;
+	bh=mf7em6ZJejQtzfIv0Aan8uTVwJ8T/iMKmKpYAMfxRCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WxrBydThrEPOuhTJrz0PnwvFRFMxq7lljhSI/dTHF3iCYfc3TB9UDXqjiPdBOoEdI
-	 91k4FRQCdCyPCrDdvCzl3pynzK8iXQp9/VdaLSUE/a48BisI0LCCS6mZnGdO9HBnSO
-	 5jKJRB2ky38m4N4vHzZnRCLf332lddH+/8DR8o7gSiMTZRN/LfOm4kxUuEbVicrOpK
-	 UwRiWfAoSP3FnIwo8IDhLI6JhvmuqKq5iuntjow6Vv+P4q5v2dBxMWQO3LqSjrU02j
-	 E9nJ7I+lUsGPaDXmBJ5O9ymxlUpoymckx27SYRbiitZoDk14vFZvNnIxyqt6QBxKfa
-	 /5zzijtfUoawA==
+	b=JLO5VhacVLAVBX5BtPKiTXD9ZYoCwyBnsBpaX0EwfsUfGOwCTtBkB8ps4ri13uAxU
+	 3jL5FEyspRjM8nTrjTmI8xWtN70FGrQHYQf7hPdOvV/EfH96OFrwZbw4hkcoS4LzNe
+	 rFa9xkq3mwnCjTNGG7S3qvScrlfQWF/VKL+ycUmYvCdiF9Kpe8LqSBoLG0dnNciDKy
+	 iI10SKsWtdfTFzWCI3KUINgcfGooqfm6VYtjLJXsqFJLVmVaiOl1IPAp3Aypy31aRf
+	 MUfcPZL2C6lgDJjRMgCmh5JqFUoFFh3CMBPOC+8bpfftMPeuxhywj578T7qk7nlSgS
+	 1sYQheNgz6SVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gourav Kumar <gouravk@qti.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	patches@opensource.cirrus.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soc: qcom: ubwcg: Add Nord UBWC config
-Date: Mon, 21 Dec 2026 11:59:23 -0500
-Message-ID: <20261221171316.1184659-648-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: wm8995: Register regulator notifiers from the bus probe
+Date: Mon, 21 Dec 2026 11:59:27 -0500
+Message-ID: <20261221171316.1184659-652-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,284 +73,408 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gourav Kumar <gouravk@qti.qualcomm.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit f9f690d2559df2b33f039e4de3bcd87952fb4a43 ]
+[ Upstream commit 644914663c9f9820310d0384f61c42a836d3ed3a ]
 
-Map qcom,nord to glymur_data in qcom_ubwc_configs[], since Nord shares
-Glymur's UBWC capabilities.
+wm8995 requests its regulator supplies and registers the regulator
+disable notifiers from the ASoC component probe, but the associated
+devres cleanup is tied to the underlying I2C/SPI device.
 
-Signed-off-by: Gourav Kumar <gouravk@qti.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260903014309.314962-1-shengchao.guo@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+These resources are only mishandled when the sound card is unregistered
+and re-registered while the bus device stays bound. On that path the
+component probe runs again and re-registers the same notifier_block on
+the still-registered regulator notifier chain and corrupts the chain.
+
+Move the supply request and notifier registration into a helper,
+wm8995_hw_init(), and call it from wm8995_i2c_probe() and
+wm8995_spi_probe() so they run once per bus device bind. The regulator
+enable and the register accesses that need the component stay in
+wm8995_probe().
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-3-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3ae4bd9cdcd2` to the checked-out **Linux
-v7.3.6** tree under the stable rule for adding a device ID. I cross-
-compiled the driver before and after the patch. The patched object maps
-`qcom,nord` to `glymur_data` and preserves the configuration of all 60
-existing IDs. The limitation is platform coverage. This checkout ships
-no Nord board device tree, and I could not verify a running v7.3.6
-system affected by the omission. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+Backport `644914663c9f` to the checked-out **v7.3.6** tree. Rebinding a
+sound card while its WM8995 bus device stays bound makes the current
+driver acquire eight regulator consumers again and attempt to register
+the same eight notifier blocks. The local notifier core detects each
+duplicate and returns `-EEXIST` before modifying the chain. The warning
+and the leaked regulator consumers are sufficient grounds for
+backporting. [WM8995 probe](/home/sasha/linux-
+cve/sound/soc/codecs/wm8995.c:1996) · [Notifier duplicate
+check](/home/sasha/linux-cve/kernel/notifier.c:17) · [Regulator bulk
+acquisition](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem prefix is `soc: qcom: ubwcg:` and the
-  verb is `Add`. The stated intent is to recognize Qualcomm Nord in the
-  Universal Bandwidth Compression (UBWC) configuration table.
-- **1.2 Record:** The trailers, in order, are `Signed-off-by: Gourav
-  Kumar <gouravk@qti.qualcomm.com>`, `Signed-off-by: Shawn Guo
-  <shengchao.guo@oss.qualcomm.com>`, `Reviewed-by: Abel Vesa
-  <abel.vesa@oss.qualcomm.com>`, `Reviewed-by: Konrad Dybcio
-  <konrad.dybcio@oss.qualcomm.com>`, the `Link` below, and `Signed-off-
-  by: Bjorn Andersson <andersson@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
-  bmission](https://lore.kernel.org/r/20260903014309.314962-1-
-  shengchao.guo@oss.qualcomm.com)
-- **1.3 Record:** The author states that Nord shares Glymur’s UBWC
-  capabilities. The message identifies the missing mapping and gives no
-  affected version, crash, reproducer, or observed user symptom.
-- **1.4 Record:** The subject describes the change directly. Its
-  functional consequence is visible in the getter, which returns
-  `-EINVAL` when it cannot match the machine. [UBWC
-  lookup](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:192)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: wm8995`. Action verb `Register`. The
+intent is to register regulator notifiers once per bus-device bind. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260913101531.2787654-3-
+chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete commit trailers. |
+| 1.3 Body | The author identifies a lifetime mismatch between the
+repeatable component probe and bus-device cleanup. The message claims
+notifier-chain corruption on card rebind. It gives no affected version
+or WM8995 crash trace. The local duplicate check establishes a warning
+and rejected registration. |
+| 1.4 Hidden fix | The subject describes moving registration. The
+functional fix is to give regulator acquisition, notifier registration,
+and their cleanup the same lifetime. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/soc/qcom/ubwc_config.c` gains one line and
-  loses zero. The sole hunk changes the static `qcom_ubwc_configs[]`
-  table. It modifies no function.
-- **2.2 Record:** Before the patch, a root compatible list containing
-  `qcom,nord` and no other recognized ID misses the table. Afterward,
-  Nord selects the Glymur record and continues through the existing
-  highest-bank-bit handling. [Getter and error paths](/home/sasha/linux-
-  cve/drivers/soc/qcom/ubwc_config.c:180)
-- **2.3 Record:** This is a missing hardware ID. The reused record
-  specifies UBWC 5.0, disables level-2 and level-3 swizzling, and
-  supplies a default highest bank bit of 16. [Glymur
-  configuration](/home/sasha/linux-
-  cve/drivers/soc/qcom/ubwc_config.c:92)
-- **2.4 Record:** The change is surgical. Comparison of the compiled
-  tables confirmed that Nord points to the intended record and every
-  previous ID retains the same target and configuration bytes. Physical
-  Nord testing remains unverified.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/wm8995.c`, **27 additions
+and 14 deletions**. The patch adds the private helper `wm8995_hw_init()`
+and changes `wm8995_probe()`, `wm8995_spi_probe()`, and
+`wm8995_i2c_probe()`. |
+| 2.2 Hunk behavior | The first hunk moves supply naming and acquisition
+into the helper. The second moves notifier registration there, returns
+the first registration error, and leaves supply enable, ID read, reset,
+and register programming in component probe. The third and fourth call
+the helper from SPI and I²C respectively, after regmap creation and
+before component registration. |
+| 2.3 Mechanism | On a second probe, `_regulator_bulk_get()` overwrites
+the reusable consumer array with fresh handles. Each managed bulk-
+cleanup record points to that **same array**. At teardown,
+`regulator_bulk_free()` releases and clears the current entries, so the
+earlier handles escape bulk cleanup. Separately, the notifier core warns
+on the duplicate blocks, and the old driver logs the errors and
+continues. [Managed bulk cleanup](/home/sasha/linux-
+cve/drivers/regulator/devres.c:241) · [Bulk release](/home/sasha/linux-
+cve/drivers/regulator/core.c:5530) |
+| 2.4 Quality and risk | The move is safe for callbacks that arrive
+before component probe. Each disable callback uses the already-created
+regmap. Managed cleanup runs in reverse acquisition order. The material
+behavior change is that a notifier registration error now fails bus
+probe, preventing the codec from binding with incomplete notification
+coverage. [Callback](/home/sasha/linux-
+cve/sound/soc/codecs/wm8995.c:394) · [Devres release
+order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces `glymur_data` to `9b21c3bd24803`, present
-  by v6.19-rc1 and ancestral to this checkout. `d39d5ff3e5503` accounts
-  for the neighboring table lines. Neither commit establishes a Nord
-  regression or a first affected release.
-- **3.2 Record:** There is no `Fixes` target to investigate.
-- **3.3 Record:** `85adc680c60bc` added Mahua using the same Glymur
-  record. The candidate parent also has Hawi and Maili entries absent
-  locally. Those entries reference a separate configuration and are
-  independent of Nord.
-- **3.4 Record:** Gourav Kumar authored the change and Shawn Guo
-  submitted it. The path-limited author search through the candidate
-  found this one commit under `drivers/soc/qcom`. The local Qualcomm
-  maintainer entry names Bjorn Andersson and reviewer Konrad Dybcio.
-  Reviewer Abel Vesa authored the original Glymur configuration.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:3432)
-- **3.5 Record:** The table, data object, and lookup function all exist
-  locally. The message identifies no prerequisite, and both the clean
-  application and arm64 build confirm the entry can be backported on its
-  own.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `0bb423f2eaaf` introduced this lifetime mismatch. It
+converted WM8995 to managed supply and notifier APIs and removed the
+matching component-remove cleanup. It is an ancestor of local `HEAD` and
+first appeared in the v5.1 release cycle. |
+| 3.2 Fixes target | No `Fixes:` trailer. Inspection of the blame-
+identified commit confirmed both sides of the change. The earlier
+`5992c58781a3` had explicitly added notifier unregister and bulk free to
+WM8995 removal. |
+| 3.3 Related history | The subsequent local file history includes
+regcache, DAPM, and bus-API changes. The acquisition and registration
+identified by blame are still in component probe. The candidate was
+submitted as patch 2 of 6. |
+| 3.4 Author | Chancel Liu has multiple earlier ASoC commits, including
+FSL card and SAI fixes, and authored the sibling WM8962 fix. Local
+`MAINTAINERS` lists Liam Girdwood and Mark Brown for ASoC. Brown signed
+off this commit. [ASoC maintainers](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | The helper is private, both bus probes exist
+locally, and all called APIs are present. The sibling patches change
+other codec drivers. The WM8995 patch applies and compiles
+independently. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  It found one revision, v1. The four-message thread contains the patch,
-  two positive reviews, and Bjorn Andersson’s acknowledgment of
-  application. It contains no objection, requested revision, test
-  result, or stable nomination. [Review thread](https://lore.kernel.org/
-  r/20260903014309.314962-1-shengchao.guo@oss.qualcomm.com)
-- **4.2 Record:** The original recipients included Andersson, Dybcio,
-  Kumar, Guo, `linux-arm-msm`, and `linux-kernel`. Dybcio and Vesa
-  supplied the two reviews.
-- **4.3 Record:** The commit link leads to the patch submission. Neither
-  the thread nor the targeted archive search identified a Nord UBWC
-  failure report or an affected-user count.
-- **4.4 Record:** The submission was a single patch. A separate Nord
-  display series documents the additional device-tree and driver work
-  needed for display output. Those are relevant to full board bring-up,
-  while the UBWC table change builds independently. [Nord display series
-  ](https://lore.kernel.org/r/20260920091930.2215803-1-
-  shengchao.guo@oss.qualcomm.com)
-- **4.5 Record:** Targeted stable-list searches found no matching
-  request or objection in the accessible archive. Direct lore web
-  requests failed, including an HTTP 403 on the stable search. I used
-  `b4` and its archive backend to recover the original thread and search
-  list history. Archive-wide absence remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search found v1 only. Charles Keepax replied directly to
+patch 2 with `Reviewed-by`. The retrieved thread contains no objection
+or requested revision for WM8995. [Original submission](https://patch.ms
+gid.link/20260913101531.2787654-3-chancel.liu@oss.nxp.com) · [Keepax
+review](https://lore.kernel.org/linux-
+sound/aqftXSqnbrdM2lFE@opensource.cirrus.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed Girdwood, Brown, Keepax, the
+Cirrus patches list, `linux-sound`, and `linux-kernel` among the
+recipients. Brown acknowledged application of the series. [Maintainer
+reply](https://lore.kernel.org/linux-
+sound/178939428864.1239410.292115422550832572.b4-ty@b4/) |
+| 4.3 Bug report | The author verified the rebind problem on **WM8962**
+and identified WM8995 by the same code pattern. The thread documents a
+duplicate-notifier warning. It gives no WM8995 hardware test, crash
+report, or affected-user count. [Series cover letter](https://patch.msgi
+d.link/20260913101531.2787654-1-chancel.liu@oss.nxp.com) |
+| 4.4 Series | The five siblings address WM8962, TLV320AIC31xx,
+TLV320AIC3x, CS42L52, and CS42L56. None supplies code needed by WM8995.
+[Series cover letter](https://patch.msgid.link/20260913101531.2787654-1-
+chancel.liu@oss.nxp.com) |
+| 4.5 Stable discussion | The retrieved 12-message thread contains no
+stable nomination or stable-specific objection. Targeted stable-list
+searches yielded no matching discussion. Direct archive access returned
+HTTP 403, so a broader absence is unverified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function changes. `qcom_ubwc_config_get_data()` is
-  the sole reader of the modified table.
-- **5.2 Record:** Five callers use the getter during probe or
-  initialization. They are `msm_mdss_init()`, `dpu_kms_hw_init()`,
-  `a5xx_gpu_init()`, `a6xx_gpu_init()`, and `iris_probe()`. All five
-  check for an error and stop that initialization path.
-- **5.3 Record:** The getter checks Qualcomm shared memory availability,
-  matches the device-tree root, and retrieves the DRAM highest bank bit.
-  It returns the matched record if firmware supplies no bank-bit data,
-  or copies the record and overrides that field when firmware supplies
-  it. [Getter](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:185)
-  · [Root matching](/home/sasha/linux-cve/drivers/of/base.c:488)
-- **5.4 Record:** One verified path is `mdss_probe()` →
-  `msm_mdss_init()` → `qcom_ubwc_config_get_data()`. A lookup error
-  propagates back from probe. The relevant input is the boot device
-  tree. I found no direct unprivileged trigger.
-  [Probe](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_mdss.c:469) ·
-  [Error propagation](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_mdss.c:380)
-- **5.5 Record:** The existing Glymur and Mahua entries both point to
-  `glymur_data`. Nord follows that verified pattern. [Match
-  table](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:108)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `wm8995_hw_init()`, `wm8995_probe()`,
+`wm8995_i2c_probe()`, and `wm8995_spi_probe()`. |
+| 5.2 Callers | The I²C and SPI cores invoke the respective bus-driver
+probe callbacks. In the patched driver, each calls `wm8995_hw_init()`.
+ASoC invokes `wm8995_probe()` through `soc_component_dev_wm8995.probe`
+during card binding. [Driver callbacks](/home/sasha/linux-
+cve/sound/soc/codecs/wm8995.c:2175) · [ASoC probe
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees | The helper calls `devm_regulator_bulk_get()` and
+`devm_regulator_register_notifier()`. Component probe still calls
+`regulator_bulk_enable()` and performs codec register I/O. Failed bus
+probe invokes driver-core managed cleanup for resources already
+acquired. [Notifier ownership](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:765) |
+| 5.4 Reachability | Card unregistration reaches
+`soc_remove_component()`, which clears `component->card`. A later card
+bind reaches `soc_probe_link_components()` → `soc_probe_component()` →
+`snd_soc_component_probe()` → `wm8995_probe()`. This path can run while
+the codec bus device remains bound. [Component removal and
+probe](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Card
+bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) |
+| 5.5 Similar patterns | Local WM8962 and both TLV320 drivers also
+register managed regulator notifiers from component probe. WM8996
+provides a local example of acquiring supplies and registering notifiers
+in I²C probe. [WM8962](/home/sasha/linux-
+cve/sound/soc/codecs/wm8962.c:3546) · [WM8996](/home/sasha/linux-
+cve/sound/soc/codecs/wm8996.c:2786) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
-  `1a0388846138`. This tree contains the UBWC implementation, the Glymur
-  record, and Nord-specific display and GPU clock drivers. Its UBWC
-  table lacks the Nord ID, and its arm64 Qualcomm device trees contain
-  no Nord board root. The separate Nord SoC and Ride DTS commits are
-  outside this checkout’s ancestry. [Nord display clock
-  driver](/home/sasha/linux-cve/drivers/clk/qcom/dispcc0-nord.c:1983) ·
-  [Nord GPU clock driver](/home/sasha/linux-cve/drivers/clk/qcom/gpucc-
-  nord.c:572)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a nine-
-  line offset. No edit was needed. The patched object compiled with
-  arm64 `defconfig` and `CONFIG_QCOM_UBWC_CONFIG=m`.
-- **6.3 Record:** The local file and its scoped history show no
-  equivalent Nord mapping. The compiled baseline independently confirms
-  its absence.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile independently reports `7.3.6`. The affected
+calls are present in local `wm8995_probe()`. [Kernel
+version](/home/sasha/linux-cve/Makefile:2) · [Affected
+calls](/home/sasha/linux-cve/sound/soc/codecs/wm8995.c:2008) |
+| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
+candidate parent have the identical WM8995 file blob, `799989a5bf0f2`.
+`git apply --check --verbose` passed. No adjustment is needed. |
+| 6.3 Equivalent fix | File history and direct inspection found no
+equivalent local repair. Both local bus probes still go directly from
+regmap setup to component registration. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, platform-specific.** The Qualcomm SoC
-  driver supplies configuration shared by display, GPU, and video
-  drivers. Kconfig makes it dependent on `QCOM_SMEM`.
-  [Kconfig](/home/sasha/linux-cve/drivers/soc/qcom/Kconfig:322)
-- **7.2 Record:** The last 20 local Qualcomm SoC changes show active
-  maintenance, including SMEM fixes and `f24cfafd1e11f`, a UBWC link fix
-  for `QCOM_SMEM=n`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, confined to the WM8995 ASoC codec.
+The patch changes one codec driver and exposes no new interface. |
+| 7.2 Activity | The last 20 local codec-subsystem commits include
+active probe, power-management, clock, and control fixes. The last local
+WM8995 change was a May 2026 I²C ID initializer update. The affected
+regulator code dates to the 2019 conversion. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct beneficiaries are Nord systems supplying a
-  matching device tree and initializing a UBWC consumer. Arm64 accepts a
-  bootloader-supplied DTB, so the absence of a bundled Nord DTS limits
-  demonstrated coverage without preventing the entry from being used.
-  [Arm64 boot protocol](/home/sasha/linux-
-  cve/Documentation/arch/arm64/booting.rst:165)
-- **8.2 Record:** On an uncached lookup with SMEM available, the missing
-  match is deterministic. There is no timing window. The frequency of
-  this configuration in deployed v7.3.6 systems is unknown.
-- **8.3 Record:** **MEDIUM, conditional.** The verified failure is
-  `-EINVAL` and loss of the affected consumer’s initialization. The
-  reviewed evidence establishes no Nord crash, corruption, or security
-  issue.
-- **8.4 Record:** The benefit is narrow and specific. Regression risk is
-  very low because the sole new ID reuses reviewed data and the compiled
-  comparison confirms that every existing mapping is preserved.
+| Step | Record: |
+|---|---|
+| 8.1 Population | WM8995 systems using I²C or SPI and the regulator
+framework. With `CONFIG_REGULATOR` disabled, the relevant acquisition
+and registration APIs are stubs. The checkout’s current `.config`
+disables ASoC and regulators. The verdict covers supported
+configurations of this source tree. [Codec
+configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2723) ·
+[Regulator stubs](/home/sasha/linux-
+cve/include/linux/regulator/consumer.h:446) |
+| 8.2 Trigger | The card is removed and bound again while the codec bus
+driver stays attached. Timing or concurrent execution is unnecessary.
+Driver bind/unbind attributes are owner-write-only (`0200`). An
+unprivileged trigger and the frequency in deployed systems are
+unverified. [Driver bind attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **MEDIUM** for a repeatable kernel warning and leaked
+regulator consumers on an affected rebind. On systems configured with
+`panic_on_warn=1`, the warning can panic the kernel. The ordinary same-
+chain duplicate returns before the list insertion. [Duplicate
+handling](/home/sasha/linux-cve/kernel/notifier.c:21) · [Warning-to-
+panic policy](/home/sasha/linux-cve/kernel/panic.c:528) |
+| 8.4 Trade-off | **Meaningful benefit, low regression risk.** The patch
+prevents both repeated acquisitions and duplicate registrations. The
+risk is concentrated at bus probe, where supply availability is checked
+earlier and notifier failure now stops binding. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the device-ID
-  exception, existing local prerequisites, two relevant reviews, clean
-  application, and compiled verification. The strongest counterweight is
-  the absence of a shipped Nord board tree. Hardware validation and the
-  number of affected stable users remain unknown.
-- **9.2 Record:** The six requested checks are below.
+**9.1 Record:** The case for backporting rests on the local warning, the
+independently traced handle leak, correct resource ownership after the
+change, a direct reviewer endorsement, and an exact preimage match. The
+limitations are the narrow trigger, stricter probe failure behavior, and
+lack of a WM8995 hardware run. Neither chain corruption nor a field
+crash is needed to justify the fix.
+
+**9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Two reviews, successful arm64
-compilation, and before/after verification of every compiled mapping.
-Hardware testing is unverified. |
-| Fixes a real user bug | FAIL | A conditional lookup failure is
-demonstrated. An affected v7.3.6 user is unverified. The rule separately
-admits device IDs. |
-| Fixes an important incident | FAIL | No verified crash, corruption,
-deadlock, or security incident. |
-| Small and contained | PASS | One added initializer in one file. |
-| No new feature or API beyond the permitted ID | PASS | Uses the
-existing table, getter, and configuration record. |
-| Applies to this tree | PASS | Clean application and successful build
-against v7.3.6. |
+| Obviously correct and tested | **PASS** | Callback and cleanup
+ordering verified. The patched object compiled with both transports.
+Mocked tests exercised repeated component probes and setup failures on
+both buses. WM8995 hardware testing remains unverified. |
+| Fixes a real user-affecting bug | **PASS** | A supported card
+lifecycle repeats regulator acquisition and provokes a kernel warning. |
+| Important issue | **PASS** | Leaked consumers persist beyond their
+intended lifetime, and the warning is fatal under `panic_on_warn=1`. |
+| Small and contained | **PASS** | One driver, 27 additions and 14
+deletions. |
+| No new feature or API | **PASS** | One private helper reorganizes
+existing calls. |
+| Applies to this tree | **PASS** | Identical preimage, successful apply
+check, and successful object build. |
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. The local stable rules explicitly allow that as an
-  independent basis for inclusion. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:15)
-- **9.4 Record:** Backport the one-line match to v7.3.6. Its standalone
-  value is making the existing lookup return the reviewed configuration
-  for a Nord root.
+**9.3 Record:** No exception is required. This is a driver resource-
+lifetime fix.
+
+**9.4 Record:** Take the upstream change as written for v7.3.6.
 
 ### Verification
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history and
-read `git show -s --format=fuller`. The author, subject, body, and
-trailers match the supplied candidate. |
-| 2 | Inspected the committed patch, its blob IDs, `--numstat`, and `git
-diff --check`. Confirmed one initializer, `+1/−0`, and no whitespace
-error. |
-| 3 | Ran line-limited blame, scoped file and author logs, prerequisite
-searches, release ancestry checks, and a candidate-parent-to-HEAD file
-diff. Confirmed Glymur provenance, the Mahua precedent, and unrelated
-Hawi/Maili differences. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four messages.
-Direct web retrieval failed. After initializing the `b4` archive client,
-exact-subject, stable-recipient, and failure-report searches returned no
-relevant additional discussion. Read the separate Nord display cover
-letter. |
-| 5 | No semcode tool was available. Used scoped `git grep` and source
-inspection to trace all five callers, their error branches, the SMEM
-handling, and the OF root matcher. |
-| 6 | Checked `HEAD`, the Makefile version, local DTS roots, Nord clock
-drivers, DTS commit ancestry, and scoped Nord history. Ran `git apply
---check`. Built original and patched arm64 objects in temporary storage
-and compared IDs, relocation targets, and data bytes. The sole addition
-was `qcom,nord → glymur_data`. |
-| 7 | Read `MAINTAINERS`, the SoC and consumer Kconfig entries, and the
-last 20 local `drivers/soc/qcom` commits. Confirmed ownership,
-configuration scope, and active maintenance. |
-| 8 | Checked the arm64 DTB handoff, root-match failure, and propagation
-through consumer initialization. Physical Nord behavior, deployment
-prevalence, and an affected-user count remain **unverified**. |
-| 9 | Checked the local stable rules and confirmed candidate ancestry in
-`origin/master`. The recommendation rests on the device-ID exception and
-verified local applicability. |
+- **Phase 1.** Matched the supplied subject against path-limited
+  upstream history. `git show` confirmed the full message, author,
+  committer, and three trailers for `644914663c9f`.
+- **Phase 2.** Compared the preimage and postimage, checked `--numstat`,
+  and read each hunk. Traced regulator allocation, bulk devres storage,
+  notifier registration, duplicate detection, and bulk release to
+  establish the local warning and leak.
+- **Phase 3.** Ran line-bounded `git blame`, inspected `0bb423f2eaaf`
+  and `5992c58781a3`, and checked ancestry. The managed conversion is
+  absent from v5.0, present in v5.1-rc1, and present in local `HEAD`.
+  File- and subsystem-limited logs established subsequent changes,
+  author history, and sibling scope.
+- **Phase 4.** Ran `b4 dig` with the commit, revision, recipient, and
+  mbox options. Read all 12 messages, including Keepax’s WM8995 review
+  and Liu’s WM8962 testing statement. Web retrieval failed and direct
+  archive requests returned 403. The b4 archive search recovered the
+  original discussion. An initial archive API query lacked b4
+  configuration and was retried after initialization. Stable-list
+  queries returned no match.
+- **Phase 5.** Semcode was unavailable. Source searches and function
+  reads verified both bus dispatch paths, card teardown and re-probe,
+  callback dependencies, devres release order, and sibling
+  implementations.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  file blob IDs, local file history, and `git apply --check`. Built the
+  patched `wm8995.o` against the checkout’s generated headers with both
+  bus paths and regulator support enabled for the compile. `nm`
+  confirmed both probe functions and references to the real regulator
+  APIs.
+- **Phases 7–8.** Checked `MAINTAINERS`, the last 20 codec changes,
+  Kconfig, the local `.config`, bind-attribute permissions, notifier
+  code, and the warning-to-panic path.
+- **Phase 9.** Checked the local stable rules. A temporary harness ran
+  the four patched function bodies with mocked kernel and hardware
+  calls. On each bus, two component probes produced one bulk acquisition
+  and eight total registrations. A failed bulk acquisition and failures
+  at each of the eight notifier positions propagated without registering
+  the component. This tests driver control flow. Physical WM8995
+  behavior, deployment frequency, and a WM8995 field crash remain
+  unverified. [Stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 **YES**
 
- drivers/soc/qcom/ubwc_config.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/wm8995.c | 41 ++++++++++++++++++++++++++-------------
+ 1 file changed, 27 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/soc/qcom/ubwc_config.c b/drivers/soc/qcom/ubwc_config.c
-index 23901a4c51f73..0090ce2d4a7f4 100644
---- a/drivers/soc/qcom/ubwc_config.c
-+++ b/drivers/soc/qcom/ubwc_config.c
-@@ -127,6 +127,7 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
- 	{ .compatible = "qcom,msm8976", .data = &no_ubwc_data },
- 	{ .compatible = "qcom,msm8996", .data = &ubwc_1_0_hbb15 },
- 	{ .compatible = "qcom,msm8998", .data = &ubwc_1_0_hbb15 },
-+	{ .compatible = "qcom,nord", .data = &glymur_data },
- 	{ .compatible = "qcom,qcm2290", .data = &ubwc_0_0_hbb15, },
- 	{ .compatible = "qcom,qcm6490", .data = &ubwc_3_1_hbb14, },
- 	{ .compatible = "qcom,qcs8300", .data = &ubwc_4_0_hbb16, },
+diff --git a/sound/soc/codecs/wm8995.c b/sound/soc/codecs/wm8995.c
+index 799989a5bf0f2..35cbd0fb7f1a5 100644
+--- a/sound/soc/codecs/wm8995.c
++++ b/sound/soc/codecs/wm8995.c
+@@ -1993,23 +1993,17 @@ static int wm8995_set_bias_level(struct snd_soc_component *component,
+ 	return 0;
+ }
+ 
+-static int wm8995_probe(struct snd_soc_component *component)
++static int wm8995_hw_init(struct device *dev, struct wm8995_priv *wm8995)
+ {
+-	struct wm8995_priv *wm8995;
+-	int i;
+-	int ret;
+-
+-	wm8995 = snd_soc_component_get_drvdata(component);
+-	wm8995->component = component;
++	int i, ret;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(wm8995->supplies); i++)
+ 		wm8995->supplies[i].supply = wm8995_supply_names[i];
+ 
+-	ret = devm_regulator_bulk_get(component->dev,
+-				      ARRAY_SIZE(wm8995->supplies),
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8995->supplies),
+ 				      wm8995->supplies);
+ 	if (ret) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
++		dev_err(dev, "Failed to request supplies: %d\n", ret);
+ 		return ret;
+ 	}
+ 
+@@ -2024,16 +2018,27 @@ static int wm8995_probe(struct snd_soc_component *component)
+ 
+ 	/* This should really be moved into the regulator core */
+ 	for (i = 0; i < ARRAY_SIZE(wm8995->supplies); i++) {
+-		ret = devm_regulator_register_notifier(
+-						wm8995->supplies[i].consumer,
+-						&wm8995->disable_nb[i]);
++		ret = devm_regulator_register_notifier(wm8995->supplies[i].consumer,
++						       &wm8995->disable_nb[i]);
+ 		if (ret) {
+-			dev_err(component->dev,
++			dev_err(dev,
+ 				"Failed to register regulator notifier: %d\n",
+ 				ret);
++			return ret;
+ 		}
+ 	}
+ 
++	return 0;
++}
++
++static int wm8995_probe(struct snd_soc_component *component)
++{
++	struct wm8995_priv *wm8995;
++	int ret;
++
++	wm8995 = snd_soc_component_get_drvdata(component);
++	wm8995->component = component;
++
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8995->supplies),
+ 				    wm8995->supplies);
+ 	if (ret) {
+@@ -2216,6 +2221,10 @@ static int wm8995_spi_probe(struct spi_device *spi)
+ 		return ret;
+ 	}
+ 
++	ret = wm8995_hw_init(&spi->dev, wm8995);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&spi->dev,
+ 				     &soc_component_dev_wm8995, wm8995_dai,
+ 				     ARRAY_SIZE(wm8995_dai));
+@@ -2249,6 +2258,10 @@ static int wm8995_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	ret = wm8995_hw_init(&i2c->dev, wm8995);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 				     &soc_component_dev_wm8995, wm8995_dai,
+ 				     ARRAY_SIZE(wm8995_dai));
 -- 
 2.53.0
 
