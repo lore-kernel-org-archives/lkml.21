@@ -1,68 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811683;
-	b=xrh+s6YfU45kpt9YNTQPphV76pVDV0grEdszJKnTvM94YV+7wQCwC8Jbwl1abSnyAQG0
-	 RCdUmwbhEh2TN21ccuBePrV/rmx8CJF2sl+X3vz7LWEy4snS8mr4tldWeTtvJQ3TAd1BS
-	 7UHmltZn07thMC9IAgpcpeuDlNBv1JcfmGV/QWCVKMyMlfLO15BK956TWTePacrkexvBY
-	 0FbXBrC5k0aMX1W15+0tD7c1Y9vP6ZjGRRm4wWjeF1KenbKcAZ7Ox9x0yITH2s5wjojCh
-	 /4FqZqxX4EE41U3mfRvd/SgBcvvaazvK/RT/H85oSgaBz0hBf7XfEv9kCdc4bld+8Tg==
+	t=1797811687;
+	b=oX1JOsWwotYn7pQkGB7TsnmXWnpPWNHsGlxcfJK//A4a8p09P5hWL1ct2vUf8PLuz5SH
+	 fl0y5qe5W4/4ECb+zKFu6eVyuJgccTHva5eb5dFfb1MUfPtHTlot8Dql58tXYNWGYupnw
+	 sJZw08Z4Lqz89w9fr+aEzESBOlqS7E6EWXqc02u9jhgBYGColuBYTZdA/aql6VLax3BmE
+	 gq81NCjdYeY/Jz9ILFYHQrkugjyQZ13MescXG6dI0wEDXdT1cMAD6WwhyYCvGXbj6zqXJ
+	 oh22nSq1KxMQuM+T0eCjZWbJ0u+GzsZf2IBxiltKqmmT/2THnMfYj59lkpNjsHqDtZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811683;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=D/D0Ui5w/NDbiYFoCQSBdQC9e54ckKMjigluaHyxVss=;
-	b=zwMIYJAGMAA18elhQzUZMQRHyoRK//cdyYel249waOTmvirmwygWviLTNZGvOZZvfFb+
-	 4iM1DjW98puxaPpYgefcVdyfNJZlBC2JRfM68BjX385yjw72xaCY9dhLclQeFuQWVeIXi
-	 cjqWgMSu77z9ldSfv6WgzFLpO04OdSR/sgsOvRTdRbpxR8nlowwllvPXbOyvf9UhRpvvL
-	 87N5T6T9V72e9qGwgwd6RslkzuelP8FKxflGv0j4o10OrDDXmc58vKTNQAEnU0pYuemjl
-	 hOrvWFypc4xnaMIfwuY+RcUhdSoLDW2En0J7p58RWVQY1ri96GjgAVXv1Ptoahb91cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811687;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+	b=Oo2ljRB4SYpw6rjzprT97aBu/SqZzRZqRN5w1Ed4aSwY7lz0QwnUlLGzldi1uhqU6gZP
+	 4qZ8keAnQj6x/2Pjj9odW3ANT4ju7yx5Zjq4yxED0gWcmjSJFm8Tq08/ZSmtw3+L6jalX
+	 /T1NX5Xsw3evVmbE5fDIpdLknwfwQ2kxyFG8ah7768fsiVoL6IYWu61j6sm/Z8G4rnY3z
+	 Fbe26iu8GOUln5SI7Ov7fLwV4WD7yLdLRQzrLWduKDAoWY8oROh8rDd5VpXSHOJuH3pjA
+	 GXWotAyYQJM4ZRNa7GbO5s7CG4NK4rxsdTjOCQy6lBTsjaO1FfqXbUwrWqbxs1Is2lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OIkS6DY6;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HpA4D+JE;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GXBIqfLz;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCD9606A33A;
-	Mon, 21 Dec 2026 00:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCD9606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBEC606A6B8
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CBEC606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OIkS6DY6
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HpA4D+JE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GXBIqfLz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797811682;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+	b=HpA4D+JELETYbNL2eZ8gNCgvH0NqUFvwySmkgq9//yQLwCV+q1uf2pTgTL0Azr/rDuiuOq
+	xBBhkMAx5MCrUOvTpLjdi5MJQrjhLBTBZ5cUfqPrHYTPgXAo7IiqZJ704qyAk3kawHNFJl
+	4IF7the0HXNAhi0i1rmg7f7iQzy597U=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-632-QQteo0_rMp22zgdtKWNZ-g-1; Mon, 21 Dec 2026 00:07:55 +0000
+X-MC-Unique: QQteo0_rMp22zgdtKWNZ-g-1
+X-Mimecast-MFC-AGG-ID: QQteo0_rMp22zgdtKWNZ-g_1797811670
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-49953abe51fso27017995e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 16:07:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797811682; x=1829347682;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=D/D0Ui5w/NDbiYFoCQSBdQC9e54ckKMjigluaHyxVss=;
-  b=OIkS6DY6c1Z0lLev+nD/ZpCLzUQ+0WwuQTIGVvvD1lrUKbpNDk/jzydI
-   XpjAX8ue73p/dDbVW41POGSadta1X1uRvQ7srrYPSVzpcNAw4rjEH/va5
-   rGBB7F9Q4IwHthpx7JZVi2UwuSRenyaWwteNx90nEaQRNc3FdZmkN8Olw
-   /f41olsqdSizKjH0ZYcIWWkmWZ+55xs2NWFOPWxercn5EuTYfZc+kcmZV
-   XxnF5WsYniRvM3O/M9Uh9j0Gk0DOUSI6tu8isDqMrMpdd2BG/0zjRxAp3
-   ziVVzIBFaU5y22PKpvyzn+I2de3KTd+9uLbEAFEY+bYQ1xoIvlJWj0Zbd
-   g==;
-X-CSE-ConnectionGUID: OoIQwgGSQ1mAsSu0B8sbhg==
-X-CSE-MsgGUID: CPHGDE5fT4OG9Wwpr9lw5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6868397"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6868397"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 16:08:01 -0800
-X-CSE-ConnectionGUID: Fy64KcNnRNalwmAfPbvBQQ==
-X-CSE-MsgGUID: xbQg5dXcQhuVdc1sSyaEzw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="20536039"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 16:07:59 -0800
-Message-ID: <0aab12e2-c50f-4b5d-9726-f52b7c0d6c18@linux.intel.com>
-Date: Mon, 21 Dec 2026 08:07:56 +0800
+        d=redhat.com; s=google; t=1797811670; x=1798416470; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+        b=GXBIqfLzG7ZNnVolM9yR1ybCjvA7I78iijUl3LWI+/A2dYNIiKhemcWGNLo6sKcmnF
+         Ik6jbJsHo+N5jsZlbVJcJnGpUQHSmY0FXhbRR96d65iBYDTi3UUJOUmqhaKtJKhhxMFY
+         EngqV6fEcPrvuZ51rt9QJhlYvxZKMJWlymwtK8YlQALRLRoE+V6N94Ik9UsG9LBCwMRr
+         abUO4XZ3KdKfC+DLDXttbyLUTqWPGICfrdvNwHc16UsD9JMAG170idHEWpkTpVDjUgI5
+         qB3ExP2xT1lMiFaBEqEm8yvaYHQgVUYLkYzDb6sT6uNRm1nm5SM4StxI9HADwXzaJBQ/
+         9uHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797811670; x=1798416470;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=irxmBmUwxcuNM464gWvB3+PuSIYjuYIyjFBhXTBNpkQ=;
+        b=J+E2dHWCV3ihqJ/Tb3fPDR1k0W2t9a1QSkdNSRgTL0yR9mbrV2iDOR0z6icJC02prM
+         pWXtFgX43EjgaIbfnO0e/5w/HUMi8j7zQbPplTAKTtS0DXQ0pBl+Mn2r7bqIG2NqEsx0
+         Y3VdGLC3pGqmG0wiXoMMEJSZnbdsvgRxy3AQoI+qUinwiKCQ9QPuVvU5k1f3TiVE75xZ
+         +97oMryNG64ysx+33vuFjmjnpsRJ3Vt8ccBRPL4D8yVvLYl9NpXq0Rz+WQwow2tOXrYw
+         FQO5jyksuvOujUprPQLenhjRnwXoDxmBnV0K5fI2Ha/heWVQ4gJkOx17iCeerrf3uDp/
+         2icA==
+X-Forwarded-Encrypted: i=1; AL+hErEY8oxiAg8qX6PFapyek4I6qRDXEWbGxz9e90RVaC+G6+b60Nc2l5SWNZHN8iTI5V/1uIp+hU1yS9TWpqs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAkg8I1xGdosDC7Zh6UCA8RxdAFtqCrtX4iVDsJijp9+KM9B+V
+	NnHOeyzpPYlrXUyjeXPIFPv4TdamAw3fGIxyxuXI8pwKokcSXEQ5awHuO+adguYEauO7tJ+X+B9
+	ZVxZ3EA9K9NvXtDQGS1wb3fSIeu1Kvpz3jAi1Gg+6slibbaASlmVHj+0En69GvuUY0Q==
+X-Gm-Gg: AZFdTZfsLBPyaBUvuORTRgoofvR3bDiByJj3RQXr76orCGDlHhQ3B/+xA1GQVxa+7W+
+	M3/LWLzqPTbruGMGfmteHz6avF1v7MJ8fhEIJ06PYheXIQKjUFDzRADd8XteXaJSncLigPJjzfi
+	6ttUqfEiB+LfMQ1zP5iPzUY3il6VUroHSuXpUEl7HbCzUtmrxvpyMoMp6FkoobFrhKdOQnKoOVz
+	TMXKtNTWOdpYlSrQkEfCfnPoJwvOdRhW/wvKsq7C+sm69iBiIiKCiRzQyyZlll7buD7ya0OlcXk
+	OhMMxtVJTDAeDJvetjsT7Eawgm7jjWDfXQcWzrxj5N/3fc4Y3v7THvhPp/4sC6ZV142sX9jSDX9
+	XBQHGh9vqNEyVUFrS++ItAeBcJybOCRpUfgBDe+HhF8/zkPhn4TFb+w==
+X-Received: by 2002:a05:600d:c:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdb28dec53mr75662385e9.6.1797811670335;
+        Sun, 20 Dec 2026 16:07:50 -0800 (PST)
+X-Received: by 2002:a05:600d:c:b0:4bd:b28d:ec1b with SMTP id 5b1f17b1804b1-4bdb28dec53mr75661815e9.6.1797811669748;
+        Sun, 20 Dec 2026 16:07:49 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e03e7sm13427788f8f.33.2026.12.20.16.07.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 16:07:47 -0800 (PST)
+Date: Sun, 20 Dec 2026 19:07:42 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
+	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
+	alison.schofield@intel.com, iweiny@kernel.org, jasowangio@gmail.com,
+	eperezma@redhat.com, xuanzhuo@linux.alibaba.com, jgross@suse.com,
+	sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
+	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 06/10] vdpa: Allow untainted use of driver_override
+Message-ID: <20261220190653-mutt-send-email-mst@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <20261220231616.2142382-7-dakr@kernel.org>
+ <20261220182928-mutt-send-email-mst@kernel.org>
+ <DNPYXSZP6Z28.3CQOZB188BAJB@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,153 +130,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] perf/core: Keep the file filter count in sync with the
- list
-To: Yue Sun <samsun1006219@gmail.com>, peterz@infradead.org,
- mingo@redhat.com, acme@kernel.org, namhyung@kernel.org
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org,
- irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org
-References: <20261218121121.59708-1-samsun1006219@gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218121121.59708-1-samsun1006219@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNPYXSZP6Z28.3CQOZB188BAJB@kernel.org>
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+On Mon, Dec 21, 2026 at 01:02:39AM +0100, Danilo Krummrich wrote:
+> On Mon Dec 21, 2026 at 12:30 AM CET, Michael S. Tsirkin wrote:
+> > On Mon, Dec 21, 2026 at 12:15:50AM +0100, Danilo Krummrich wrote:
+> >> Commit 539fec78edb4 ("vdpa: add driver_override support") added
+> >> driver_override so userspace can choose which vDPA driver binds to a
+> >> device. Without an override, vdpa_dev_match() matches all vDPA drivers
+> >> and the first one to probe successfully binds.
+> >> 
+> >> Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
+> >> rejects matches via driver_override for both drivers by default.
+> >> 
+> >> Set .support_driver_override for both drivers to restore explicit driver
+> >> selection.
+> >> 
+> >> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+> >> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+> >
+> > But can actually limit what is the override?
+> 
+> Only virtio_vdpa and vhost_vdpa opt in to driver_override, both of which already
+> match all vDPA devices unconditionally in the absence of an override.
+> 
+> > Because the reason we have these is just so people
+> > can bind virtio-vdpa as an option.
+> 
+> Commit 539fec78edb4 ("vdpa: add driver_override support") suggests that vDPA
+> treats driver_override as a regular uAPI rather than a pure debug mechanism, is
+> that correct?
+
+Yes.
+
+> If so, without this patch setting driver_override would either fail, or with
+> allow_driver_override in the kernel command line taint the kernel.
+> 
+> If that is fine, that'd be even better, as I'd like to reduce the use of
+> driver_override, and I'm happy to drop the patch. :)
+
+It's not fine.
+
+> > It is not an arbitrary driver.
+> 
+> The comment in vdpa_dev_match() says
+> 
+>         /* Currently devices must be supported by all vDPA bus drivers */
+> 
+> and vdpa_dev_match() indeed returns 1 unconditionally in the absence of an
+> override.
+> 
+> Hence, driver_override only restricts which of the otherwise matching drivers
+> can bind to a vDPA device.
 
 
-On 12/18/2026 8:11 PM, Yue Sun wrote:
-> A failed address filter replacement leaves the old list in place but
-> resets nr_file_filters to zero. Successful replacements can also
-> accumulate counts from earlier lists. The count determines whether
-> applying a filter needs to acquire the task's mm.
->
-> Count file filters in a local variable. Publish the count together
-> with the new list after parsing and PMU validation succeed. Clear
-> the count when freeing the active list.
->
-> AI-assisted review identified the mismatch. A host-side test of the
-> extracted parser and list operations confirmed the old behavior.
-> All 19 cases passed with the fix under both Clang 18 and GCC 11.
-> Hardware PMU integration was not tested.
->
-> Fixes: 6ce77bfd6ced ("perf/core: Allow kernel filters on CPU events")
-> Signed-off-by: Yue Sun <samsun1006219@gmail.com>
-> ---
-> Changes in v2:
-> - Rebase onto tip/perf/core (d3d51ef346fb) as Dapeng suggested.
->   No change to the fix.
-> - Send with git send-email. Five hunk headers were split across lines
->   in the archived v1, which made git am fail before applying the diff.
->
-> v1: https://lore.kernel.org/r/CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com
->
-> AI tools helped review filter replacement and draft the change and
-> commit message. Codex also reran the host tests and rebuilt
-> kernel/events/core.o with Clang 18 and W=1.
->
->  kernel/events/core.c | 35 +++++++++++++++++------------------
->  1 file changed, 17 insertions(+), 18 deletions(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4408a62074f3..6ed9929d96cf 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -12060,7 +12060,8 @@ static void free_filters_list(struct list_head *filters)
->   * Free existing address filters and optionally install new ones
->   */
->  static void perf_addr_filters_splice(struct perf_event *event,
-> -				     struct list_head *head)
-> +				     struct list_head *head,
-> +				     unsigned int nr_file_filters)
->  {
->  	unsigned long flags;
->  	LIST_HEAD(list);
-> @@ -12077,6 +12078,7 @@ static void perf_addr_filters_splice(struct perf_event *event,
->  	list_splice_init(&event->addr_filters.list, &list);
->  	if (head)
->  		list_splice(head, &event->addr_filters.list);
-> +	event->addr_filters.nr_file_filters = nr_file_filters;
->  
->  	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
->  
-> @@ -12091,7 +12093,7 @@ static void perf_free_addr_filters(struct perf_event *event)
->  	if (list_empty(&event->addr_filters.list))
->  		return;
->  
-> -	perf_addr_filters_splice(event, NULL);
-> +	perf_addr_filters_splice(event, NULL, 0);
->  }
->  
->  /*
-> @@ -12227,7 +12229,8 @@ static const match_table_t if_tokens = {
->   */
->  static int
->  perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
-> -			     struct list_head *filters)
-> +			     struct list_head *filters,
-> +			     unsigned int *nr_file_filters)
->  {
->  	struct perf_addr_filter *filter = NULL;
->  	char *start, *orig, *filename = NULL;
-> @@ -12354,7 +12357,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
->  					     ->i_mode))
->  					goto fail;
->  
-> -				event->addr_filters.nr_file_filters++;
-> +				(*nr_file_filters)++;
->  			}
->  
->  			/* ready to consume more filters */
-> @@ -12385,6 +12388,7 @@ perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
->  static int
->  perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
->  {
-> +	unsigned int nr_file_filters = 0;
->  	LIST_HEAD(filters);
->  	int ret;
->  
-> @@ -12397,29 +12401,24 @@ perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
->  	if (WARN_ON_ONCE(event->parent))
->  		return -EINVAL;
->  
-> -	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
-> +	ret = perf_event_parse_addr_filter(event, filter_str, &filters,
-> +					   &nr_file_filters);
->  	if (ret)
-> -		goto fail_clear_files;
-> +		return ret;
->  
->  	ret = event->pmu->addr_filters_validate(&filters);
-> -	if (ret)
-> -		goto fail_free_filters;
-> +	if (ret) {
-> +		free_filters_list(&filters);
-> +		return ret;
-> +	}
->  
->  	/* remove existing filters, if any */
-> -	perf_addr_filters_splice(event, &filters);
-> +	perf_addr_filters_splice(event, &filters, nr_file_filters);
->  
->  	/* install new filters */
->  	perf_event_for_each_child(event, perf_event_addr_filters_apply);
->  
-> -	return ret;
-> -
-> -fail_free_filters:
-> -	free_filters_list(&filters);
-> -
-> -fail_clear_files:
-> -	event->addr_filters.nr_file_filters = 0;
-> -
-> -	return ret;
-> +	return 0;
->  }
->  
->  static int perf_event_set_filter(struct perf_event *event, void __user *arg)
->
-> base-commit: d3d51ef346fbc48a34b08a2e551a1fcb0bff7a52
+OK.
+
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+
