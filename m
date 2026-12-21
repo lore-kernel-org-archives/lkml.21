@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797890001;
-	b=svrCioE2z6d0/ffw/39BYTCu9udF+eRXukpFnFcybBkvyhqcSglXhTIkIbwOpzYY6hN8
-	 8hPpmVCBUFsDs69MO0lvROo72SvKu6utnBQyVP6LG2okRflPHI1+oTyTAzJGeqhidlB3Z
-	 leaKKt9w9v+odf0bojxtdJ7EC2Zul3NEAKJn/ZXIxPj2BvRUcOI9ucXWToM2Hiiv7J9Gp
-	 Rfa3Ic483hSmuOSNah7a5uz6wx3bHIUmc5B5g6KXqnl/SZnbvIRomVuBmE4iXhnekUaT6
-	 ZWMscBO+YutIcC/aDyrkWxyRsHemEkmnXbirpdwHeagM67w9Euz3gX+eU5F7D8CC/Bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890001;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pRxWdPdSTWm5akdS0qhi3tT92sTFK65yNL6TdNrwSZ4=;
-	b=CagJDSiq++nxVNIqbXZXBbwkazydcsO74nqasy3nd1Ngpk4a5dj8omwoO5rHXNotUIGA
-	 UE2CUsY7RDKi3/fLyTUMjEK0tjovbxSEki10rSRl+gOFuytZEFuJwyfOi0ulW22jJry61
-	 VP+05enbmqTqk5TJJs0o/3vL8WpKgOHSLYboT31kGJhJLB0dEYnkyY2YyY4QNFCCBQJ/b
-	 w9ZIXcxTdzRue44EwxaIOsbz2SE/rK/z8F6/ZXYw7Vye+oGnXCTTeKkpLsx/73FjYqbDA
-	 +gocEWjLslR7a9CbWcfaKMEjIWuLszxEctUMNIHviyvjYpheqNwRqIHx54Fn8CveYuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP+tn4QZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.250.237.59
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797890016;
+	b=ewOvjAR3MDKbluHqp/PuAokM0iE9BUm865J110luZHW5PpzxyFzuHk4DMnYRQPaTWxEX
+	 EKkOhO8QcHR8gvIt/GmOkSOFOQlyYVredbryekKsZI1ITPyTiM7wN6tFyN8U7XbZqNIdd
+	 pObQyIuHwbD2gYTVOE8Tnxx66uuW3jcqaYtPCuESpiJdrxnWV4UUSXUsY4t9RzoWs7UJ6
+	 XQ3hA6fgNq9T+OCqx6prg4qg4FrehXKuE0izYOxbDT1+ul+1ewa4FDCHsr3MH7VNVoIei
+	 VDUkrq4ResBIf81WYXQxKLAXpFR1+Cp1fbRl7MkpY0SdbKjNuN736L6CAiQUuXc4NKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890016;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:MIME-Version:From:To:Subject:
+	 Date:List-Unsubscribe-Post:List-Unsubscribe:Cc:Feedback-Id:
+	 X-CSA-Complaints:X-MJ-Mid:X-MJ-SMTPGUID:X-REPORT-ABUSE-TO:
+	 Content-Transfer-Encoding;
+	bh=FSmWKibLZGlmccokR+vF58mI1KxbN4IhkH9jrtTO+fQ=;
+	b=Rf+bTXzhzTne+gFmd9i8TzRhOfSIYBYAnIIu4BBzaU7yxw4eRUcxY5fE76EFxzGzCVvy
+	 7NtRFn5a4FB5U/cAlCBYU1Aocue0uJGWHkWn+n/wiAFpQqlNXj4HDRH+DGEwSnhbqOBGl
+	 k2KmritH4v0j1L9M8wVbp8frpIajb1j/e6T0ewAF9gmgxHWwTGsUWyjLr3x0mrYmjeG6M
+	 TF+q7JvUhNed6BVAMNOAuNP7xEDbGw72vpWcNeZafk72QPz3pv2urxJ/SURcF1euoya6d
+	 mNv0G0ENyWaWig7O3knyGpmb7lCfE8tf0VoofF8cqvsCr1irU5YRBy00LNyHrPFDeQg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=retroduction.org;
+	spf=pass smtp.mailfrom=a3529079.bnc3.mailjet.com;
+	dkim=pass header.d=retroduction.org header.i=alex@retroduction.org header.a=rsa-sha256 header.s=mailjet header.b=Ig5zDI4y;
+	arc=none smtp.remote-ip=185.250.237.59
+Received: from o59.p38.mailjet.com (o59.p38.mailjet.com [185.250.237.59])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A826606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7433B606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:53:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7433B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retroduction.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a3529079.bnc3.mailjet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PP+tn4QZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797890000;
-	b=ptlM31ZLjshH5HGylJC9Yv3yavtgmMquGxd/Zqu8lU66a+K+qX/ZvYNpp5emumQwKIKe
-	 +q1bd4/BkzUOjuW85ZnaQXmQbM3+Tm2pghK/aSSNxqmr7Do8qOfjT5nep5RW4zS23Ca02
-	 arjJwFxjgHQgF3iXzXUa9TXVJLP51QgpeF6Sbb6Ivf8QyxbgkggNy2WHHo282z7LY94dm
-	 xBca7eztWNuyXnZZm4OQbjfKBkgcMBr0A+1GrRI03GhgC5bwss2QMZLdpTV/To8PZmH+v
-	 d4UwVagOtOz1LrYLMzc3YPKvVviahJOqPcXsdNwg5TxhryLEtYHYdTQYL2J+Wu6RSmw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797890000;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pRxWdPdSTWm5akdS0qhi3tT92sTFK65yNL6TdNrwSZ4=;
-	b=VSpLLrE+ojiz9XcHQzIOJ2XPPwe+7JDEIa9naAFdDvwOJIWmpI/W12WL9TRjRBQZchiw
-	 Cfbb2VKH6HvMdy8ckRb/lC2Fh3MHwyGEdx7G2EHf6b+XLafkY9M07MVTC7jEZEp4KW6XV
-	 swlNo6tWQteSR9v5qWh9vQUmWBxhtpHGwAHRsl/Cv8kOibh6v5cNTCK8xpQl9ebQ4Klu4
-	 +jpX8HdfAJT0PAbF7O81S6GV3txjlnzgBbZtq9MnAA1uY63Hi6gFuyzCwrseujN8BZXxq
-	 TRy9ch4y7I1uwly1F3M3TrnxC8GCcGzP4/8ut4X92WhDIdHo8Wvb3fZGe6fNQmMLUEw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1D2BB1F000DC;
-	Mon, 21 Dec 2026 21:53:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797890000;
-	bh=pRxWdPdSTWm5akdS0qhi3tT92sTFK65yNL6TdNrwSZ4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PP+tn4QZC7F43KYJl3uNGahrbblpcQVgCRzY5+KGrvXCImDDj4UNGonVlk3dg29rP
-	 mtc5oxlQpxYEwt1d0M6pnDcru4SokvMVpByx2uvVIPcOoH5NOt7Ao7OAuI3iGugIhv
-	 i9fSdTSDshVNpSFuDB02kJreOiJOs20MOWYinUmpIRQilK3jkiJkiMcSUE0nPtqxQf
-	 HmqZT4bGhMKl6JgAA1j9om9/fhYa4bUYzWoEjr6PQVN/JsASiz9IUYrCgrchbj12BJ
-	 unTNYtSlLkaQCR5oOYkSZ7RVDkS3NLCJg65YDzt9Ic5xRHhiEnariBHwz6CuNUSc1D
-	 nLNbs9BKJrLOw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A597C564AD;
-	Mon, 21 Dec 2026 21:53:19 +0000 (UTC)
-From: Sidharth Saha via B4 Relay <devnull+ssaha2000.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 14:53:20 -0700
-Subject: [PATCH v2 4/5] drm/vkms: Add KUnit tests for RGB332 and BGR233
- writeback conversion
+	dkim=pass (2048-bit key, unprotected) header.d=retroduction.org header.i=alex@retroduction.org header.a=rsa-sha256 header.s=mailjet header.b=Ig5zDI4y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
+  d=retroduction.org; i=alex@retroduction.org; s=mailjet; t=1797890012; x=1797897212;
+  h=Message-Id: MIME-Version: From: To: Subject: Date:
+   List-Unsubscribe-Post: List-Unsubscribe: Cc: Feedback-Id:
+   X-CSA-Complaints: X-MJ-Mid: X-MJ-SMTPGUID:
+   X-REPORT-ABUSE-TO: Content-Transfer-Encoding: To: From:
+   Sender: Subject: Date;
+  bh=FSmWKibLZGlmccokR+vF58mI1KxbN4IhkH9jrtTO+fQ=;
+  b=Ig5zDI4y+EK4uAVybGCbLq0x1H8pOKsYAloE/RYmM87r6fVj1MYC4Qwiy
+ seckrEAo0hQr0MbQz0RDVwG7sh8vWp/LCJ4+J9qr+oPgBFBeae/DaTvhaB3S
+ wnftgKTykRbxoMzNZ2GuaXaNm2yNjgcS7p8cEQlREWMK/IvC+YOuu6w9+zRX
+ mtRV70T95mSpgfNqV6xx64D/VrE4k2/l48j6kjxZ7g2kxrGy/7ByMU6srOvf
+ F725i4NyXm5CkZxzi706l3bco9GvcqUQhIERsc3QNB87szQJzgh0QEO2FOLA
+ 1NcbSM+d8QbptyOWAcXeK34yx2CtR2AQHXPJCVC48Nedg==
+Message-Id: <ca26a08c.AUgAAKrpMAUAAAAAAAAABIv2H-EAAYKK2DYAAAAAADXZdwBrKZ_c@mailjet.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,163 +57,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-rgb565-test-v2-4-f6826e52c6f8@gmail.com>
-References: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
-In-Reply-To: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Sidharth Saha <ssaha2000@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797889998; l=5593;
- i=ssaha2000@gmail.com; s=20261116; h=from:subject:message-id;
- bh=4U+IM6mC6os3j/pFOtVVRn/ibq8u4HJu06jin4qDRv8=;
- b=vNa8+bAlHvL+81RvfuEejl+M6qfrEzrJI5RTu7xqI6LUzbUxjoY+V3fME/x0zVbdVgJ9Xwn1q
- odX0o/Y5smsD7QxQCbDwnAlD5w/iMHySugzxDev4/3dgiC2YABE6ajJ
-X-Developer-Key: i=ssaha2000@gmail.com; a=ed25519;
- pk=wMWW9xOklVZkO7Yh4yIXvhVVRs/3ROsqgjTt8XBGybI=
-X-Endpoint-Received: by B4 Relay for ssaha2000@gmail.com/20261116 with
- auth_id=1541
-X-Original-From: Sidharth Saha <ssaha2000@gmail.com>
-Reply-To: ssaha2000@gmail.com
-Content-Transfer-Encoding: 7bit
+From: Alex Rau <alex@retroduction.org>
+To: andrew@lunn.ch, gregory.clement@bootlin.com,
+	sebastian.hesselbarth@gmail.com
+Subject: [PATCH] ARM: dts: marvell: armada-385-linksys-shelby: add wifi
+ radio reset GPIOs
+Date: Mon, 21 Dec 2026 22:51:54 +0100
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Alex Rau <alex@retroduction.org>
+Feedback-Id: 42:3529079.3193463:MJ
+X-CSA-Complaints: csa-complaints@eco.de
+X-MJ-Mid:
+	AUgAAKrpMAUAAAAAAAAABIv2H-EAAYKK2DYAAAAAADXZdwBrKZ_cS9OR-5lUTUOLmmd3osHxPgAwunc
+X-MJ-SMTPGUID: c1ea5b5c-9658-42ab-b627-22a8eee3802e
+X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
+	abuse@mailjet.com with a copy of the message
+Content-Transfer-Encoding: quoted-printable
 
-From: Sidharth Saha <ssaha2000@gmail.com>
+On the WRT1900ACS, mpp45 (gpio1 13) and mpp46 (gpio1 14) are the PERST#
+lines of the 2.4GHz and 5GHz 88W8864 radios, but the device tree does not
+describe them. The kernel cannot reset the radios, so reloading their
+firmware or recovering a hung radio takes a reboot of the whole board.
 
-Test argb_u16_to_RGB332() and argb_u16_to_BGR233(), which reduce 16-bit
-channels to 3/3/2 bits. Cases cover the 0x8000 midpoint, inputs on
-either side of the first rounding step for both 3- and 2-bit channels,
-and a round trip using values produced by the read conversion.
+Describe the lines as the reset GPIOs of the PCIe ports they belong to
+(pcie1: 5GHz radio, pcie2: 2.4GHz radio) and mux both pins to GPIO, since
+the boot loader leaves mpp46 in the PCIe reset output function. The
+WRT3200ACM uses the same two pins for the same purpose.
 
-Make both functions visible to KUnit so the tests can call them.
+Tested on a WRT1900ACS with OpenWrt and kernel 6.18.68: after unbinding
+and binding the PCIe controller, both radios load their firmware again
+and clients reconnect. Without this patch, neither radio responds until
+the board is rebooted. Both radios are also found after warm reboots; a
+cold boot was tested on 6.12 only.
 
-Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
+The test used a patched build of the out-of-tree mwlwifi driver, since the
+unmodified driver hangs in tasklet_kill() when the controller is unbound.
+
+An LLM (Claude) helped find the reset lines and draft this patch.
+
+Link: https://lore.kernel.org/r/20261023175302.2102555-1-mikysal78@gmail.co=
+m
+Signed-off-by: Alex Rau <alex@retroduction.org>
 ---
- drivers/gpu/drm/vkms/tests/vkms_format_test.c | 51 +++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_formats.c           |  6 ++--
- drivers/gpu/drm/vkms/vkms_formats.h           |  2 ++
- 3 files changed, 57 insertions(+), 2 deletions(-)
+ .../dts/marvell/armada-385-linksys-shelby.dts | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/drivers/gpu/drm/vkms/tests/vkms_format_test.c b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-index 6a61fb3c7c97..6dd264b1e50b 100644
---- a/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-+++ b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-@@ -362,12 +362,63 @@ static void vkms_format_test_argb_u16_from_BGR233(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, out.a, 0xffff);
- }
- 
-+struct u8_write_case {
-+	const char *name;
-+	struct pixel_argb_u16 in;
-+	u8 rgb332, bgr233;	/* expected output, packed both ways */
-+};
-+
-+static struct u8_write_case u8_write_cases[] = {
-+	{ "zero",       { .a = 0xffff, .r = 0,      .g = 0,      .b = 0      }, 0x00, 0x00 },
-+	{ "max",        { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xff, 0xff },
-+	{ "red-only",   { .a = 0xffff, .r = 0xffff, .g = 0,      .b = 0      }, 0xe0, 0x07 },
-+	{ "green-only", { .a = 0xffff, .r = 0,      .g = 0xffff, .b = 0      }, 0x1c, 0x38 },
-+	{ "blue-only",  { .a = 0xffff, .r = 0,      .g = 0,      .b = 0xffff }, 0x03, 0xc0 },
-+	/* r=4, g=4, b=2 */
-+	{ "midpoint",   { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x92, 0xa4 },
-+	/* r=1, g=0, b=0 */
-+	{ "steps-1",    { .a = 0xffff, .r = 4682,   .g = 4681,   .b = 10922  }, 0x20, 0x01 },
-+	/* r=0, g=1, b=1 */
-+	{ "steps-2",    { .a = 0xffff, .r = 4681,   .g = 4682,   .b = 10923  }, 0x05, 0x48 },
-+	/* r=4, g=5, b=2 */
-+	{ "round-trip", { .a = 0xffff, .r = 37449,  .g = 46811,  .b = 43690  }, 0x96, 0xac },
-+	/* r=7, g=4, b=0 */
-+	{ "distinct",   { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0      }, 0xf0, 0x27 },
-+};
-+
-+static void vkms_format_test_u8_write_case_desc(struct u8_write_case *t, char *desc)
-+{
-+	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", t->name);
-+}
-+
-+KUNIT_ARRAY_PARAM(u8_write, u8_write_cases, vkms_format_test_u8_write_case_desc);
-+
-+static void vkms_format_test_argb_u16_to_RGB332(struct kunit *test)
-+{
-+	const struct u8_write_case *c = test->param_value;
-+	u8 out;
-+
-+	argb_u16_to_RGB332(&out, &c->in);
-+	KUNIT_EXPECT_EQ(test, out, c->rgb332);
-+}
-+
-+static void vkms_format_test_argb_u16_to_BGR233(struct kunit *test)
-+{
-+	const struct u8_write_case *c = test->param_value;
-+	u8 out;
-+
-+	argb_u16_to_BGR233(&out, &c->in);
-+	KUNIT_EXPECT_EQ(test, out, c->bgr233);
-+}
-+
- static struct kunit_case vkms_format_test_cases[] = {
- 	KUNIT_CASE_PARAM(vkms_format_test_yuv_u16_to_argb_u16, yuv_u16_to_argb_u16_gen_params),
- 	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_RGB565, rgb565_gen_params),
- 	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_BGR565, rgb565_gen_params),
- 	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_from_RGB332, u8_read_gen_params),
- 	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_from_BGR233, u8_read_gen_params),
-+	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_RGB332, u8_write_gen_params),
-+	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_BGR233, u8_write_gen_params),
- 	{}
+diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts b/arch=
+/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
+index f1b1f2241..f4a636df3 100644
+--- a/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
++++ b/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
+@@ -142,3 +142,26 @@ partition@180000 {
+ 		};
+ 	};
  };
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
-index d37a0f15aa89..ed76d926bb88 100644
---- a/drivers/gpu/drm/vkms/vkms_formats.c
-+++ b/drivers/gpu/drm/vkms/vkms_formats.c
-@@ -717,7 +717,7 @@ VISIBLE_IF_KUNIT void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_
- }
- EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_BGR565);
- 
--static void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-+VISIBLE_IF_KUNIT void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
- {
- 	u16 r, g, b;
- 
-@@ -725,8 +725,9 @@ static void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
- 
- 	*out_pixel = r << 5 | g << 2 | b;
- }
-+EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_RGB332);
- 
--static void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-+VISIBLE_IF_KUNIT void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
- {
- 	u16 r, g, b;
- 
-@@ -734,6 +735,7 @@ static void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
- 
- 	*out_pixel = b << 6 | g << 3 | r;
- }
-+EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_BGR233);
- 
- /**
-  * vkms_writeback_row() - Generic loop for all supported writeback format. It is executed just
-diff --git a/drivers/gpu/drm/vkms/vkms_formats.h b/drivers/gpu/drm/vkms/vkms_formats.h
-index e23f4e810ed9..368b778592d4 100644
---- a/drivers/gpu/drm/vkms/vkms_formats.h
-+++ b/drivers/gpu/drm/vkms/vkms_formats.h
-@@ -20,6 +20,8 @@ void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
- void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
- struct pixel_argb_u16 argb_u16_from_RGB332(u8 pixel);
- struct pixel_argb_u16 argb_u16_from_BGR233(u8 pixel);
-+void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
-+void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
- #endif
- 
- #endif /* _VKMS_FORMATS_H_ */
++
++&pciec {
++	pinctrl-names =3D "default";
++	pinctrl-0 =3D <&pcie_reset_pins>;
++};
++
++&pcie1 {
++	/* 5GHz radio */
++	reset-gpios =3D <&gpio1 14 GPIO_ACTIVE_LOW>;
++};
++
++&pcie2 {
++	/* 2.4GHz radio */
++	reset-gpios =3D <&gpio1 13 GPIO_ACTIVE_LOW>;
++};
++
++&pinctrl {
++	pcie_reset_pins: pcie-reset-pins {
++		/* mpp45: 2.4GHz radio reset, mpp46: 5GHz radio reset */
++		marvell,pins =3D "mpp45", "mpp46";
++		marvell,function =3D "gpio";
++	};
++};
 
--- 
-2.53.0
+base-commit: d0fd217d21c00c6c6214b785a7fed441839130ce
+--=20
+2.47.3
 
-
+=
