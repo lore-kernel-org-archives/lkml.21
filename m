@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874495;
-	b=uXTa0gtx9CbbdvruBJu5HWxFDDh7xZIj8cxUThR4lV1RYdv8CEdpkS3HzqVX3YPAyhYM
-	 NVZGY+MKIn89cA5DLzUtvqruKPjtY1kETIdxlQyY1gfX7i1Ik8UrVohklSG2UhmXQ1s6e
-	 3dJ5eODB54lA4M5ZykNPbfJxblBko6AEg5qDu/NR18owOm2i125icZUs7PXUxH8vTpAJP
-	 tz/hHeVlTAR2fptROOyBF5N4E/piUAK3X/iWTNeOkDD7HIV1UD8ob+OSvRYvWZtP+OA4J
-	 py30OOykA2gzII5vUyKheP0qYD43iH/tlmkRiJTrsFQjaRzBIX1KStanwgzlW8OkKew==
+	t=1797874487;
+	b=YSsH17GQ9YB/ayz21bgM1YfqD4eUHEmwUDdihOwYJy2DnSpvUxVh5eYTq8/zEm6u3SsZ
+	 AtxK8bRojJ5Mixgckyx7lPKjO2XYNkNs25ei7UfzMj9zpPZbZViE8pre7sR9hu1cBmhyO
+	 XKyuP2Chf3tuQ7OKmGh1XFZOt8DS5xcsJgu3OdXZj5VWhdek0u1jbzsauXLPzm4nbyzlT
+	 Z+F+gGGaSBupCkfFOxnUloBu09s1ucgiMn4dotRblYQf1nGxKH81IGSJYTUMIpEsVu+h1
+	 vdjDpzgO6WBX8CRMg24be4NK+reGojYX1rUV+GWbw2Ow0Q8ScY5x/jMMUCfQTd1xbcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ioNwNa0DqwBIBS10rhZGkT5Tza2zaxHX6AgRhmgvq9w=;
-	b=CtwMGh1EqrjjAjhC6omjqb25dRIX67NgB0gjrtMKIFlHqhbnhTv1Dv+/BjbsX/sT3Rsh
-	 o+crlayiYUWqRyl7HLbOdUnOZpx79vCbcNenVlPpe67QuC6bj3mFksY/OeTbygeGMfYGb
-	 ByVExhu7CGKk9Gfe5OfHra27BdehwJO1wPRkOL42yB+tGg3Cc/8jtdDMdLpgPsNU/xomM
-	 F1g4EdMia1sW57z2CZC4Kxr7vY22fcIGR45HBSfsz6k6BsEPVLZNDmEHAVp4STSGYkosZ
-	 l/QUNMM8s9r1lGfG0Hluo/py91Ml63OV6P40EOb2CNGT84jFM+5XersCUbUt1Qxn22Q==
+	bh=kg/q0ebwENGT8Q5mHeZoHt+wMP6cGW1pPx321ZOWXjU=;
+	b=Zq4QcqNB1hYHVVmqw4sbpiz5P2IeeukmxccWXhsdcmUxTnh+1ry3U3xhHqQ/vI40T9Gu
+	 TvY6zuESg02OSTa49uWJrRfRU6zcxm1Qhse2T1P2/cISpiFJ6jICPGEZeRVntL+FfizVg
+	 nXbg1/xpkjsrEjeZP/LtyFa1uPGNMlA44mtjsTctDenZl9N97lmS4Ib5N9xgtJXAjPJz+
+	 ACt8/JX7k3cCN7fQxrFKLqkjQwDtuDzv38vIbtordvL9F9yMKRslpSosh1nN01aCBzkL1
+	 Uc0gK4R97fvTVDrnhBD+Mk9XNgK1/0U59Br8rHKtFOgnf3dyn2C9K/gI/iBXGyfOFcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VRR3dQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIwnJAV2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C11611FDC8;
-	Mon, 21 Dec 2026 17:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1344D606F3B4;
+	Mon, 21 Dec 2026 17:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VRR3dQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519701F000D9;
-	Mon, 21 Dec 2026 17:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIwnJAV2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9A21F000DA;
+	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874495;
-	bh=ioNwNa0DqwBIBS10rhZGkT5Tza2zaxHX6AgRhmgvq9w=;
+	s=k20260515; t=1797874486;
+	bh=kg/q0ebwENGT8Q5mHeZoHt+wMP6cGW1pPx321ZOWXjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y0VRR3dQc44IbZpMZlZFhy6yqGHmUoLGDJGGz/Mz6Ee7Q15BFbRlH4156iDwjMrGJ
-	 NB0qvE3tu259Xp41ULyF4qxk69HCbw9Bc1/8beZPaz8iSAOyOBarQ8B+NgdMpHwDGQ
-	 nhYmQdhBjdh7IEi7krJi8JDq//19cKuGabiDaGjFOBA4U+hGeegHd6rD6Sz130eHZR
-	 RQxE291Gu4LmFy0ywdDxkZEB6ejoSMLT+2jp1Fm0q3Xg7a/zaHdKUH/qiLsOdrMngv
-	 uKGCLVtExn6P8Z0/SjIs21YjeKvbv55/FcrZVKKy2hzkRPhwcNa1Z9a3+TrCsZ4Dje
-	 NIyDO1cmQ/DsA==
+	b=eIwnJAV2gLRq4mdZYg+OPTW6/xNHY6erQaLA6QA8ZHp2G2N91M7RNji78Cu/kPEEa
+	 OIWikshu1l/vVnKmL/N6ab+d0VQI9RT1ZLZvm1uq+HUP+KoZvndY0vRwCU+3j3soR8
+	 xqMrFOAmNRpAXze7P5s4Mr9hVeU2db87yV9uS3x563culu0pXCbTdIvpGMw6vLHtZY
+	 VCZ/5NiC6PrutYvPbW++kKDtd2TizMFVllQHj3iP6d3L2Jp9dpzy2RWR5p46cYBDUs
+	 vJge+IZAsK8FmLI/ft2//ImrxdwjyJmVBeASXZJUgS8j7k8zhdXdhxoO9P0D/cb5k5
+	 KojaXjku8cbRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuXin Xiao <xiaoyueyoqwq@gmail.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	wsa@kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] i2c: acpi: Add DELL0A86 to i2c_acpi_force_100khz_device_ids
-Date: Mon, 21 Dec 2026 12:00:15 -0500
-Message-ID: <20261221171316.1184659-700-sashal@kernel.org>
+	corbet@lwn.net,
+	viro@zeniv.linux.org.uk,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] fs: Remove references to mark_buffer_dirty_inode()
+Date: Mon, 21 Dec 2026 12:00:09 -0500
+Message-ID: <20261221171316.1184659-694-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,358 +73,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: YuXin Xiao <xiaoyueyoqwq@gmail.com>
+From: "Matthew Wilcox (Oracle)" <willy@infradead.org>
 
-[ Upstream commit 6bbac64095dfa606fac5fe87e9161913cae92294 ]
+[ Upstream commit 3732e5a9875f04aba06fd735eb5dcffea4de7947 ]
 
-The ELAN 04F3:3185 touchpad exposed as DELL0A86 on the Dell Inspiron
-13 5310 intermittently exhibits excessive smoothing when the I2C bus
-runs at 400 kHz. During an affected period pointer movement becomes
-severely sluggish and sticky for tens of seconds.
+Complete the removal of mark_buffer_dirty_inode() by changing all
+references to it in the documentation to refer to mmb_mark_buffer_dirty()
+instead.
 
-The ACPI firmware configures the touchpad bus for 400 kHz. Add DELL0A86
-to i2c_acpi_force_100khz_device_ids so that the bus runs at 100 kHz, as
-is already done for other touchpads exhibiting the same excessive
-smoothing problem.
-
-With the quirk applied, the kernel reports that the firmware requested
-400 kHz and that the bus is forced to 100 kHz. The problem did not recur
-during extended heavy use, including an S4 hibernate/resume cycle.
-
-An independent 2021 report from another Dell Inspiron 13 5310 user
-describes the same intermittent sticky behavior and identifies the same
-DELL0A86 / 04F3:3185 touchpad.
-
-Link: https://www.reddit.com/r/linuxquestions/comments/nsso5b/help_needed_with_sticky_touchpad_spoiling_brand/
-
-Signed-off-by: YuXin Xiao <xiaoyueyoqwq@gmail.com>
-Assisted-by: Codex:ChatGPT-5.6-Sol
-Assisted-by: OpenCode:Ox Alpha (x-preview-f-free)
-Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20260824181559.146133-1-xiaoyueyoqwq@gmail.com
+Signed-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>
+Link: https://patch.msgid.link/20260828205429.3678204-3-willy@infradead.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Dell Inspiron 13 5310 touchpad quirk should be backported to this
-tree. Linux 7.3.6 already has the 100 kHz ACPI quirk table and the one-
-line `DELL0A86` entry is missing from it.
+Backport `3732e5a9875f` to the checked-out **Linux v7.3.6** tree under
+the documentation-fix exception. The porting guide and three comments
+still direct readers to a removed helper. Its replacement exists in this
+tree and performs the operation the comments describe. The upstream
+commit applies with standard Git context, and the patched `fs/buffer.c`
+produces byte-identical comment-stripped preprocessor output.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1.** Subject is `i2c: acpi:` / **Add** / put ACPI HID
-`DELL0A86` on `i2c_acpi_force_100khz_device_ids`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `fs` is the subsystem. The verb is **Remove**. The
+intent is to replace references to `mark_buffer_dirty_inode()` with
+`mmb_mark_buffer_dirty()`. |
+| 1.2 Tags | `Signed-off-by: Matthew Wilcox (Oracle)
+<willy@infradead.org>` · `Reviewed-by: Jan Kara <jack@suse.cz>` ·
+`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. The
+`Link:` points to the [original submission](https://patch.msgid.link/202
+60828205429.3678204-3-willy@infradead.org). There are no other trailers.
+|
+| 1.3 Body | The author identifies obsolete documentation left behind
+after the helper’s removal. The symptom is a reader finding a function
+name that the kernel no longer provides. The message gives no affected
+version, runtime failure, or reproducer. |
+| 1.4 Hidden fix | The stated purpose accounts for every edit. The two
+comments that mention a race already accompany memory barriers. The
+patch corrects the name in those comments. |
 
-**Step 1.2.** Tags:
-- No `Fixes:` tag. Expected for a hardware quirk; the bad behavior is
-  the firmware bus speed, not a single kernel commit.
-- No `Reported-by:` and no syzbot.
-- No `Tested-by:` tag. The body describes the author’s own testing.
-- `Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
-- `Signed-off-by: YuXin Xiao <xiaoyueyoqwq@gmail.com>`
-- `Signed-off-by: Andi Shyti <andi.shyti@kernel.org>` (I2C maintainer)
-- `Link:` reddit report of the same laptop symptom
-- `Link:` `https://patch.msgid.link/20260824181559.146133-1-
-  xiaoyueyoqwq@gmail.com` (v4 submission)
-- `Assisted-by:` Codex and OpenCode. Process tags only; the diff did not
-  change across revisions.
-- No `Cc: stable`. Absence is expected for this review and is not a
-  reason to reject.
+## Phase 2 — Diff analysis
 
-**Step 1.3.** On the Dell Inspiron 13 5310, the ELAN touchpad
-`04F3:3185` is exposed as ACPI HID `DELL0A86`. ACPI programs that I2C
-bus for 400 kHz. At that speed the pad intermittently applies excessive
-smoothing: the pointer is severely sluggish and sticky for tens of
-seconds. Forcing the bus to 100 kHz, the same workaround already used
-for other ELAN pads, stopped the recurrence through heavy use and an S4
-cycle. The kernel log the author cites is the existing `FW_BUG` warning:
-firmware asked for 400000, bus forced to 100000.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/filesystems/porting.rst` changes +1/−1.
+`fs/buffer.c` changes +4/−4. All five replacement lines are prose.
+`mmb_sync()` is the only function whose documentation or body comments
+are edited. |
+| 2.2 Hunks | The porting guide names the current dirtying helper. The
+`mmb_sync()` kernel-doc names the same helper and changes “not NULL” to
+“set.” The two loop comments, one in each stage of `mmb_sync()`, name
+the helper whose lockless check explains the adjacent `smp_mb()`. |
+| 2.3 Mechanism | The defect is an obsolete API reference. The current
+helper calls `mark_buffer_dirty(bh)` and enters its list-update block
+under `if (!bh->b_mmb)`, which supports the revised wording. [Helper
+implementation](/home/sasha/linux-cve/fs/buffer.c:621) |
+| 2.4 Quality | The edit is narrow and mechanically verifiable. In a
+patched copy, `kernel-doc -Werror` rendered the corrected `mmb_sync()`
+description, and the comment-stripped C output matched the original byte
+for byte. |
 
-**Step 1.4.** This is not a hidden bug fix. It is an explicit device-ID
-workaround for broken touchpad behavior.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the guide line to the ReST
+conversion `25b532cec59e` and the three old helper mentions in
+`fs/buffer.c` to `8fed8176312b`. The references became obsolete when
+`cb6d109b9ccc` removed the compatibility wrapper. That removal first
+appears in the v7.1 release cycle and is an ancestor of local `HEAD`. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer is present. Inspection of
+the removal commit independently established when the text became stale.
+|
+| 3.3 Related history | `a8c8122a3dac` introduced the new helper and
+kept the old name as a wrapper. `cb6d109b9ccc` subsequently deleted that
+wrapper. The candidate follows `c7ea7fb6095b`, a separate comment edit
+about `unmap_buffer()`. |
+| 3.4 Author | Matthew Wilcox is a listed page-cache maintainer and a
+regular contributor to `fs/buffer.c`. Jan Kara, who reviewed this patch,
+authored both the replacement-helper and wrapper-removal commits. |
+| 3.5 Prerequisites | Both API commits are ancestors of local `HEAD`.
+The candidate applies independently of the other patches in its
+submission. |
 
-**Step 2.1.** One file, `drivers/i2c/i2c-core-acpi.c`, **+1**. No
-function body changes. The only edit is a new entry in
-`i2c_acpi_force_100khz_device_ids`. Scope: single-line quirk addition.
+## Phase 4 — Mailing-list research
 
-**Step 2.2.** Before, a `DELL0A86` device keeps the ACPI speed (400 kHz
-on this machine). After, `i2c_acpi_lookup_speed()` matches the new ID
-and sets `lookup->force_speed` to `I2C_MAX_STANDARD_MODE_FREQ` (100000).
-`i2c_acpi_find_bus_speed()` then returns that speed and warns when it
-differs from the ACPI minimum. Normal enumeration of every other HID is
-unchanged.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+patch **2/6**. Its revision search returned v1. Jan Kara confirmed that
+he had missed the references and supplied his review. The retrieved
+discussion contains no objection or stable nomination for this patch.
+[Review reply](https://lore.kernel.org/linux-fsdevel/t3egtfesi7rqgdpzbd5
+kgxqoyigf7fied7hwa2nkysuqcso35r@s6bqasavpnrg/) |
+| 4.2 Recipients | `b4 dig -w` identified Wilcox, Kara, Christian
+Brauner, and `linux-fsdevel`. The local `MAINTAINERS` lists Brauner as a
+VFS maintainer and Kara as a VFS reviewer. |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither the submission nor its review identifies a separate bug report
+or an affected-user count. |
+| 4.4 Series | The cover letter describes buffer-head documentation
+updates. Patch 1 removes an `unmap_buffer()` reference, and patch 4 adds
+kernel-doc for `mmb_mark_buffer_dirty()` itself. Neither is needed for
+patch 2. [Series cover letter](https://lore.kernel.org/linux-
+fsdevel/20260828205429.3678204-1-willy@infradead.org/) |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject
+and for both helper names in the review period returned no matches. A
+control query for the local release returned messages from the same
+archive. |
 
-**Step 2.3.** Category: hardware workaround. Mechanism: the existing 100
-kHz force list already contains `DLL0945`, `ELAN0678`, `ELAN06FA`, and
-`ELAN1300` for the same excessive-smoothing failure.
-`acpi_match_device_ids()` returns 0 on a match (`drivers/acpi/bus.c`).
-The new ID uses that path.
+## Phase 5 — Code semantics
 
-**Step 2.4.** The change is the same one-line pattern as the IDs already
-in this file, inserted in sorted order ahead of `DLL0945`. It does not
-change locking, APIs, or data structures. Machines without this HID
-never hit the new entry. On a machine that has it, the whole adapter
-that the device sits on is clocked at 100 kHz, which is the established
-behavior of this table. The author exercised that path, including resume
-from hibernation.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `mmb_sync()` contains the edited comments.
+`mmb_mark_buffer_dirty()` is the helper they describe. No function
+definition or executable statement changes. |
+| 5.2 Callers | BFS, ext2, ext4, FAT, Minix, and UDF call `mmb_sync()`
+from inode metadata sync and eviction paths. FAT also calls it from
+`fat_file_fsync()` and `fat_cont_expand()`. |
+| 5.3 Callees | `mmb_sync()` manipulates the metadata-buffer list under
+`mmb->lock`, issues writes with `write_dirty_buffer()`, and waits with
+`wait_on_buffer()`. The corrected comments identify the dirtying helper
+that checks `bh->b_mmb`. [Sync implementation](/home/sasha/linux-
+cve/fs/buffer.c:528) |
+| 5.4 Reachability | A verified path is `fsync()` → `do_fsync()` →
+`vfs_fsync()` → `vfs_fsync_range()` → FAT’s `fat_file_fsync()` →
+`mmb_sync()`. The documentation defect has no runtime trigger on this
+path. [VFS dispatch](/home/sasha/linux-cve/fs/sync.c:178) · [FAT
+callback](/home/sasha/linux-cve/fs/fat/file.c:187) |
+| 5.5 Similar references | The overview in `fs/buffer.c` already uses
+the current name. `fs/affs/Changes` mentions the old name in a
+historical entry. One separate defect remains in the porting paragraph:
+it also names the removed `invalidate_inode_buffers()` wrapper. The
+local ext2 eviction path uses `mmb_invalidate()`. [Porting
+paragraph](/home/sasha/linux-
+cve/Documentation/filesystems/porting.rst:351) · [ext2
+eviction](/home/sasha/linux-cve/fs/ext2/inode.c:97) |
 
-## Phase 3: Git history
+## Phase 6 — Local applicability
 
-**Step 3.1.** `git blame` on the table:
-- `i2c_acpi_force_100khz_device_ids` and the match in
-  `i2c_acpi_lookup_speed()` came from `bfd74cd1fbc02` (Randolph Ha,
-  2025-01-14), `ELAN06FA`.
-- `DLL0945`: `0b7c9528facdb` (2025-08-03).
-- `ELAN0678`: `9998e388be993` (2026-05-04).
-- `ELAN1300`: `9e9762e578db7` (2026-07-01).
-All four are ancestors of `HEAD`. `DELL0A86` is not in the file.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All four targeted references are present. The local
+header declares `mmb_mark_buffer_dirty()`, and the compatibility wrapper
+has been removed. [Local declaration](/home/sasha/linux-
+cve/include/linux/buffer_head.h:212) |
+| 6.2 Application | The upstream commit’s standard diff passes `git
+apply --check` with a two-line offset in `fs/buffer.c`. The **20-line-
+context diff in the question** fails verbatim because it includes an
+unrelated I/O-error check that differs locally. Applying the standard
+diff to copies of the two `HEAD` files succeeded without rework. |
+| 6.3 Equivalent fix | A path-limited subject search found no equivalent
+correction in local history. Direct inspection confirms that each of the
+four old references still needs the edit. |
 
-**Step 3.2.** No `Fixes:` tag. Nothing to follow. The touchpad problem
-is a firmware speed interaction, reported on this model in 2021, not a
-regression from a later kernel commit.
+## Phase 7 — Subsystem
 
-**Step 3.3.** Recent history of `drivers/i2c/i2c-core-acpi.c` is
-unrelated leak, resource, and helper fixes plus the earlier 100 kHz IDs.
-No prerequisite refactor is required for this line. The v7.4 conversion
-of these tables to C99 initializers (`{ .id = "..." }`) is not in 7.3.6;
-this patch still uses the positional form this tree has.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE** filesystem infrastructure. The edited
+material serves filesystem developers reading porting guidance or
+maintaining buffer-head synchronization. |
+| 7.2 Activity | The most recent 20 `fs/` commits show active work.
+File-specific history includes buffer I/O and sync changes, which
+explains why broad surrounding context can differ even though the edited
+lines match. |
 
-**Step 3.4.** YuXin Xiao has no other commits under `drivers/i2c/` in
-this tree. Andi Shyti is the I2C maintainer (`MAINTAINERS`, `I2C
-SUBSYSTEM`). Mika Westerberg maintains the Intel ACPI/GPIO side and
-acked the patch. Andy Shevchenko reviewed it on the list.
+## Phase 8 — Impact and risk
 
-**Step 3.5.** No dependency. The entry is standalone. `git apply
---check` of the one-line hunk against this tree succeeded.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Filesystem developers and maintainers using the guide
+or comments to locate the metadata-buffer helper. |
+| 8.2 Trigger | A reader follows the obsolete name. No privilege, timing
+condition, or filesystem operation is required to encounter the
+documentation error. Its frequency is unverified. |
+| 8.3 Severity | **LOW.** The documented identifier is wrong. The diff
+and thread establish no crash, corruption, deadlock, or other
+operational failure. |
+| 8.4 Trade-off | The benefit is modest and concrete: readers can find
+the implementation, including the check described beside both memory
+barriers. Runtime regression risk is negligible given the identical
+comment-stripped C output. |
 
-## Phase 4: Mailing list
+## Phase 9 — Synthesis
 
-`b4 dig -c <sha>` could not be run: the commit object is not in this
-checkout. It was merged into the I2C tree for **v7.4**, after 7.3
-closed. The v4 thread was retrieved from the public archives instead.
+**9.1 Record:** The local mismatch, the reviewer’s confirmation, the
+clean standard-context application, and the focused documentation test
+support backporting. The limiting factors are low severity and the
+separately obsolete invalidation reference in the same paragraph. The
+number of readers affected is unknown.
 
-Thread: https://lore.landau.one/lkml/20260824102221.GE893316@black.igk.i
-ntel.com/T/ (msgid `20260824181559.146133-1-xiaoyueyoqwq@gmail.com`).
+**9.2 Record:**
 
-Revisions: v1 (2026-08-23) through v4 (2026-08-24). Code was identical
-in every version. v2 fixed mail whitespace, v3 used the author’s full
-name after Mika asked, v4 added the reddit link after Andy asked for a
-public report. v4 is what Andi merged.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local declaration and
+implementation match the new text. A patched copy passed kernel-doc
+extraction and source comparison. |
+| Fixes a real defect affecting users | PASS | The developer-facing
+porting guide names a removed API. |
+| Fixes an important operational issue | FAIL | The verified impact is
+documentation accuracy, with low severity. |
+| Small and contained | PASS | Five lines replaced across two files,
+entirely in prose. |
+| No new feature or API | PASS | The replacement helper already exists
+in v7.3.6. |
+| Applies to the local tree | PASS | The upstream commit applies with
+standard context. |
 
-Review:
-- Mika Westerberg, 2026-08-24: “looks good to me”, `Acked-by`.
-- Andy Shevchenko, 2026-08-24: agreed with Mika. Asked whether a public
-  bug report existed, and noted that C99 initializers can land before or
-  after this change. He did not NAK the ID.
-- Andy, 2026-08-27: asked for the DSDT excerpt, explicitly not for the
-  commit message.
-- Author, 2026-08-27: posted `_SB.PC00.I2C1.TPD0` with `_HID`
-  `DELL0A86`, `I2cSerialBusV2` speed `0x00061A80` (400000), and the
-  kernel line `DSDT uses known not-working I2C bus speed 400000, forcing
-  it to 100000`.
-- Andi Shyti, 2026-08-26: process nits only, then “I merged your patch
-  in i2c/i2c.”
+**9.3 Record:** This qualifies under the documentation-and-comment
+correction exception specified for this review. The local stable rules
+exclude trivial edits without user benefit. Correcting the identifier in
+mandatory porting guidance gives readers a concrete benefit. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-The I2C pull for v7.4 (2026-10-21, msgid
-`atfu5GAnLLhoGn9N@zenone.zhora.eu`) lists this commit under “acpi: run
-ASUS and Dell touchpads at 100 kHz to avoid lag”. That pull is based on
-`Linux 7.3-rc1` (`cee9395acd80`, 2026-08-30). v7.3 itself was released
-2026-10-18, so the quirk missed this series.
-
-Recipients on v4: Andi Shyti, Mika Westerberg, `linux-i2c`, `linux-
-acpi`, `linux-kernel`.
-
-Reddit post `nsso5b` (created 2021-06-05, author since deleted) is a
-Dell Inspiron 13 5310 report: the cursor becomes “glued” / “super
-sticky” for “a few tens of seconds”, then returns, across several
-distros and both X11 and Wayland. The post does **not** name `DELL0A86`
-or `04F3:3185`. Those IDs come from the author’s DSDT and from linux-
-hardware.org probes of `DELL0A86:00 04F3:Touchpad` on Dell Inspiron 13
-notebooks. The commit message overstates what the reddit text itself
-identifies. The symptom and the laptop model do match.
-
-No stable-list discussion of `DELL0A86` turned up. A later, separate
-patch (2026-11-19) proposes narrowing the older `DLL0945` entry because
-Dell reuses that HID across ELAN and Synaptics pads and 100 kHz drops
-frames on an XPS 13 9310 Synaptics pad. That patch is not in 7.3.6 and
-does not touch `DELL0A86`. The hardware database entries found for
-`DELL0A86` are this ELAN touchpad on Inspiron 13 machines, not a second
-controller.
-
-## Phase 5: Call chain
-
-No semcode tools are available. Callers were traced with search.
-
-Modified object: the static table, consumed only by
-`i2c_acpi_lookup_speed()`.
-
-`i2c_acpi_find_bus_speed()` walks ACPI and is called while adapters are
-configured, not from a syscall hot path:
-- `i2c_dw_acpi_round_bus_speed()` → `i2c_dw_adjust_bus_speed()` →
-  `i2c_dw_fw_parse_and_configure()`, used by DesignWare platform, PCI,
-  and AMD ISP probe. On this laptop the DSDT node is `\_SB.PC00.I2C1`,
-  the Intel PCH controller. `i2c_dw_adjust_bus_speed()` takes
-  `min(acpi_speed, clock-frequency)` when both are set, so a forced 100
-  kHz wins over a 400 kHz firmware clock.
-- Also called from `i2c-amd-mp2-plat.c`, `i2c-synquacer.c`,
-  `i2c-ls2x.c`, `i2c-viai2c-zhaoxin.c`, `i2c-usbio.c`, and
-  `drivers/crypto/atmel-i2c.c`.
-
-The match runs only when `CONFIG_ACPI` is on and a slave with that HID
-is on the adapter. An unprivileged user does not invoke it directly; it
-runs at controller probe on the affected laptop. The same pattern is not
-duplicated elsewhere; this is the single speed-quirk table.
-
-## Phase 6: This tree
-
-`git describe HEAD` is `v7.3.6`. `Makefile` is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag `v7.3` is 2026-10-18; `v7.3.6` is
-2026-11-23.
-
-The buggy configuration exists here: the 100 kHz table and
-`i2c_acpi_lookup_speed()` are present, and `DELL0A86` is absent (`git
-grep`). Context around `DLL0945` / `ELAN0678` / `ELAN06FA` matches the
-patch. `git apply --check` returned clean. No other fix for this HID is
-in the file. The v7.4 C99 rewrite and the separate `ASUE140D` entry are
-not prerequisites.
-
-## Phase 7: Subsystem
-
-I2C core ACPI helper, `drivers/i2c/i2c-core-acpi.c`. Criticality is
-**IMPORTANT** for laptop input, not core mm/vfs. The file is actively
-maintained (several fixes already in 7.3), and the quirk table is the
-stable place new bad touchpad IDs go.
-
-## Phase 8: Impact and risk
-
-Affected users: owners of machines whose ACPI namespace contains
-`DELL0A86`. Public probes tie that HID to the ELAN `04F3` touchpad on
-Dell Inspiron 13 systems, including the 5310. Everyone else is
-unaffected.
-
-Trigger: every boot that probes the I2C adapter behind that device, when
-ACPI asked for 400 kHz. The failure is intermittent and lasts tens of
-seconds, so it is easy to hit during normal use and hard to catch in a
-short test. Not a privilege boundary.
-
-Failure mode: the pointing device becomes severely sluggish. Not a
-panic, deadlock, or data corruption. Severity for those users is
-**HIGH** as a broken primary input device, **MEDIUM** against the
-crash/corruption bar.
-
-Benefit: restores usable pointer movement on hardware that already ships
-and already has an independent user report. Risk: one line on an
-existing match, no-op without the HID, same clock-down already accepted
-for four other IDs in this file. The shared-bus slowdown is real and is
-what the author tested. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-For backporting:
-- Real, reproduced input failure on shipping hardware, with a 2021
-  report of the same model and symptom.
-- Maintainer ack (Mika), reviewer agreement (Andy), merged by the I2C
-  maintainer for v7.4.
-- Author posted the DSDT and the 400000→100000 kernel log, and retested
-  through S4.
-- One line, applies cleanly, infrastructure already in 7.3.6.
-- Explicit stable exception: a hardware quirk for an existing driver.
-
-Against:
-- Not a crash, leak, or security bug.
-- Root cause of the smoothing is still unknown; this only clocks the bus
-  down.
-- The reddit post does not itself name the ACPI or USB IDs.
-- A different HID in this same table (`DLL0945`) later turned out to be
-  reused and to hurt a touchpad that did not need 100 kHz. Nothing found
-  shows that reuse for `DELL0A86`.
-
-Unresolved: no commit SHA in this tree, so `b4 dig` was not run; the
-thread was read from archives. No proof was found that `DELL0A86`
-appears on a non-ELAN device.
-
-Stable rules:
-1. Obviously correct and tested: **PASS**. Same table entry as the
-   existing IDs; author tested it; maintainers acked and merged it.
-2. Fixes a real bug that affects users: **PASS**. Intermittent unusable
-   touchpad on the Inspiron 13 5310.
-3. Important issue: **PASS** under the hardware-quirk exception. The
-   device is intermittently unusable. It is not a system crash.
-4. Small and contained: **PASS**. One line, one file.
-5. No new features or APIs: **PASS**.
-6. Applies to this tree: **PASS**. `git apply --check` succeeded on
-   v7.3.6.
-
-Exception category: hardware quirk / ACPI device-ID workaround for an
-existing I2C core helper.
+**9.4 Record:** Backport the upstream commit to v7.3.6. Its
+documentation benefit is verified, and it requires no accompanying code
+change.
 
 ## Verification
 
-- [Phase 1] Parsed the supplied message: no `Fixes:`, no `Cc: stable`,
-  `Acked-by` Mika Westerberg, `Signed-off-by` YuXin Xiao and Andi Shyti,
-  reddit `Link`, msgid `20260824181559.146133-1-xiaoyueyoqwq@gmail.com`.
-- [Phase 2] Diff is one added initializer, `{ "DELL0A86", 0 }`, in
-  `i2c_acpi_force_100khz_device_ids`. Local table at
-  `drivers/i2c/i2c-core-acpi.c:359-378` has `DLL0945`, `ELAN0678`,
-  `ELAN06FA`, `ELAN1300` and not `DELL0A86`. Match at lines 399-400 sets
-  `I2C_MAX_STANDARD_MODE_FREQ`. That macro is 100000 in
-  `include/linux/i2c.h`.
-- [Phase 2] `acpi_match_device_ids()` returns 0 on match
-  (`drivers/acpi/bus.c:1099-1102`).
-- [Phase 3] `git blame -L 346,400`: table introduced by `bfd74cd1fbc02`;
-  later IDs `0b7c9528facdb`, `9998e388be993`, `9e9762e578db7`. `git
-  merge-base --is-ancestor` confirms `bfd74cd1fbc02` and `9e9762e578db7`
-  are in `HEAD`.
-- [Phase 3] `git log --author="YuXin Xiao" -- drivers/i2c/` is empty in
-  this tree. `MAINTAINERS` lists Andi Shyti as I2C maintainer.
-- [Phase 4] Lore via `lore.kernel.org` was blocked by Anubis. Full v1–v4
-  thread read from lore.landau.one. Mika acked; Andy agreed and
-  requested the DSDT; author posted `_HID` `DELL0A86` and speed
-  `0x00061A80`; Andi merged it. v7.4 pull `atfu5GAnLLhoGn9N` includes
-  the commit and is based on v7.3-rc1.
-- [Phase 4] Reddit JSON: Inspiron 13 5310, sticky cursor for tens of
-  seconds, created `1622888301` (2021-06-05). Body does not contain
-  `DELL0A86`, `04F3`, or `3185`.
-- [Phase 4] linux-hardware.org lists `DELL0A86:00 04F3:Touchpad` on four
-  Dell Inspiron 13 probes. No stable-list hit for this HID. The Nov 2026
-  `DLL0945` narrowing patch is a different ID and is not in this file.
-- [Phase 5] Callers of `i2c_acpi_find_bus_speed`: DesignWare
-  (`i2c_dw_adjust_bus_speed` from platform, PCI, and AMD ISP probe),
-  plus amd-mp2, synquacer, ls2x, zhaoxin, usbio, and atmel-i2c.
-  DesignWare takes the minimum of ACPI speed and `clock-frequency`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. `v7.3` is 2026-10-18,
-  `v7.3.6` is 2026-11-23, `v7.3-rc1` is 2026-08-30. `git grep DELL0A86`
-  on this file: absent. `git apply --check` of the hunk:
-  `APPLY_CHECK_OK`.
-- [Phase 8] Failure is intermittent severe pointer lag on this HID, not
-  an oops. Quirk is a no-op unless the HID is present.
-- UNVERIFIED: upstream commit SHA inside this git checkout (`b4 dig` not
-  run). UNVERIFIED: that no unlisted product reuses `DELL0A86` for a
-  touchpad that is fine at 400 kHz. Neither gap changes the verdict: the
-  line matches the quirk mechanism already shipped in 7.3.6, and the
-  tested machine is the one the ID is documented on.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, Makefile version
+fields, and commit metadata. A path-limited search on `origin/master`
+found `3732e5a9875f`; the older local `master` search returned no match.
+The matching project directory had no memory index. |
+| 2 | Inspected `git show --numstat` and every diff hunk. Counted one
+guide reference and three C-comment references. |
+| 3 | Ran line-limited blame, file- and author-limited logs, helper-name
+history searches, `git show` on the API changes, and ancestry checks.
+The wrapper removal is absent from v7.0, present at v7.1-rc1, and
+present at local `HEAD`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes and
+read the retrieved thread. Direct web retrieval failed, and an initial
+archive-client configuration lookup failed. Subsequent archive POST
+queries returned no stable matches and passed positive controls for both
+the release and the original submission. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct
+inspection of the helper bodies, filesystem callers, VFS dispatch, and
+FAT operation table. Also checked the AFFS history entry and the
+adjacent invalidation guidance. |
+| 6 | Checked touched-file history, local symbols, standard and
+extended-context application, and actual application to temporary
+copies. All four targeted old names disappeared from the copies. The two
+repository files remained clean. |
+| 7 | Read the VFS and page-cache `MAINTAINERS` entries and the latest
+path-limited `fs/` and touched-file histories. |
+| 8 | Compared preprocessor output before and after application. All
+47,764 bytes matched. `scripts/kernel-doc -Werror` emitted the corrected
+helper name. A full kernel build and runtime test were not run. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the requested documentation exception. Reader frequency and affected-
+user counts were excluded from the decision. |
 
 **YES**
 
- drivers/i2c/i2c-core-acpi.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/filesystems/porting.rst | 2 +-
+ fs/buffer.c                           | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
-index 37d1309e93b59..55830f629785b 100644
---- a/drivers/i2c/i2c-core-acpi.c
-+++ b/drivers/i2c/i2c-core-acpi.c
-@@ -371,6 +371,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
- 	 * the device works without issues on Windows at what is expected to be
- 	 * a 400KHz frequency. The root cause of the issue is not known.
- 	 */
-+	{ "DELL0A86", 0 },
- 	{ "DLL0945", 0 },
- 	{ "ELAN0678", 0 },
- 	{ "ELAN06FA", 0 },
+diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
+index 60880eb0c49d1..de96b6745600b 100644
+--- a/Documentation/filesystems/porting.rst
++++ b/Documentation/filesystems/porting.rst
+@@ -348,7 +348,7 @@ simply of return 1.  Note that all actual eviction work is done by caller after
+ As before, clear_inode() must be called exactly once on each call of
+ ->evict_inode() (as it used to be for each call of ->delete_inode()).  Unlike
+ before, if you are using inode-associated metadata buffers (i.e.
+-mark_buffer_dirty_inode()), it's your responsibility to call
++mmb_mark_buffer_dirty()), it's your responsibility to call
+ invalidate_inode_buffers() before clear_inode().
+ 
+ NOTE: checking i_nlink in the beginning of ->write_inode() and bailing out
+diff --git a/fs/buffer.c b/fs/buffer.c
+index 3f430fb824500..71ef203efc92e 100644
+--- a/fs/buffer.c
++++ b/fs/buffer.c
+@@ -520,8 +520,8 @@ EXPORT_SYMBOL_GPL(mmb_has_buffers);
+  *
+  * Do this in two main stages: first we copy dirty buffers to a
+  * temporary inode list, queueing the writes as we go. Then we clean
+- * up, waiting for those writes to complete. mark_buffer_dirty_inode()
+- * doesn't touch b_assoc_buffers list if b_mmb is not NULL so we are sure the
++ * up, waiting for those writes to complete. mmb_mark_buffer_dirty()
++ * doesn't touch b_assoc_buffers list if b_mmb is set so we are sure the
+  * buffer stays on our list until IO completes (at which point it can be
+  * reaped).
+  */
+@@ -542,7 +542,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
+ 		bh = BH_ENTRY(mmb->list.next);
+ 		WARN_ON_ONCE(bh->b_mmb != mmb);
+ 		__remove_assoc_queue(mmb, bh);
+-		/* Avoid race with mark_buffer_dirty_inode() which does
++		/* Avoid race with mmb_mark_buffer_dirty() which does
+ 		 * a lockless check and we rely on seeing the dirty bit */
+ 		smp_mb();
+ 		if (buffer_dirty(bh) || buffer_locked(bh)) {
+@@ -580,7 +580,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
+ 		bh = BH_ENTRY(tmp.prev);
+ 		get_bh(bh);
+ 		__remove_assoc_queue(mmb, bh);
+-		/* Avoid race with mark_buffer_dirty_inode() which does
++		/* Avoid race with mmb_mark_buffer_dirty() which does
+ 		 * a lockless check and we rely on seeing the dirty bit */
+ 		smp_mb();
+ 		if (buffer_dirty(bh)) {
 -- 
 2.53.0
 
