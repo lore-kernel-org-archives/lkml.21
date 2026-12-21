@@ -1,84 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887959;
-	b=EsCn38Zu3wdAcYcp9xvwhUrn3Ifqzhw9hdTwxbPbxPuPOJlKUYBb96JvZFcy1s6eBYWt
-	 MGpWD3BxHtPDpixS8JSDVqb8kClLs6DbWdpUCfjU0V6Xa5vAzD/AqR+Komg0YjYN+55Ud
-	 s6S9IeiwJsnt6atwAaNgu5fEAg/m60AnDZq+1ekgK0rUdsF1lu3jhJdenMg52xmtypy5G
-	 3fpsTHw4wle1xdJObs7vUu/35WuIQKE7houW/Q288ffeNnQ8JBKpVSPnmRkmOmGnwQYlr
-	 Qm2og7gkQxYA+pp0J/tZcYscI+TgoWllPvspxJDQOd9gTHp7N1Db7iPS6PpXn6c6K5w==
+	t=1797888219;
+	b=ma5Z77mkazrfdNiM2ueY9MIVC/iqjlYAwHD5jP/qW9P/xxk2Ms1kQTRl7/aJfOB5mOzQ
+	 EKEXmU3C6HB1/yVk+2kzpRmgh5+x8jTafaCOSurwAuHIuCUcPn6XREeXk6rB5HrhC7mFp
+	 RpmNzdrZHz1+jG7JYxnEYo3hFGucaFJx/bg2CmBuEaHuJqFlZGlgAHRc05qWirVF6/OFc
+	 mQu/qoom6kMX0E3dmUwLy4p6mO3SJr7i+uX1QvS2O2jKeQzsSQ6mlRJeBGabSXlrwFJcn
+	 XRsd2UiqQBrBsDjmmgur/9UXLdvewN2LaqlVueWlM0EUVxN64z21MrTgGrrhjAp+iqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887959;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=Lrg2V5KWU7W0q+qKfw96Hytgsu90ya9lZ0yDodc1vPo=;
-	b=djTyOQ78/vsvWYnu9OIORG+8jGwdF8IDnxA2LVc27GplCGUFIZbTzwX9tQ5xgodxnBax
-	 xoU3bFOmuonW5+/3kxG/EsrRPdJF+ceg8Tit7O6WDaXbsAkJZ7TedKP9SQFAeUXfIo9Xx
-	 IfVxjtCjAP1yL8XDAOpera1VBCdkxiDKADkhMOScpC6C2Q3dYWbBeCPQssEmMNZ7Cedj2
-	 yIfPZiDE5ELjO+iHLDbwansuEzWAY994FNRIjr6kzgFtY7oZmLB2mafHit8OwhW5gVZjg
-	 sjS3JtbU+1uSrdVtTbBhcctrwXFIZneLYHyIli1Yi1HdH0oeFFh1ZYoorYmJr/NcoZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888219;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=knrT4VZER+4aOt5YWI/FKC7+QP/4AH/KtFrSDOOT/ds=;
+	b=v80NG+33QuLoemGTsiMV2l51nWi5AwujZjjeqET/ZkJjWkgD/DJOBBwVeZIXckQ300B8
+	 I2NYn2LQVEb4CKLmwZ8tRV+Fs8+6bBYA3B1xBrYW9XtmfwD0JV0qcwegQD6r+JrCJao0w
+	 FMK7EyecYct3h5H6EFe3Q6vjiBiiX1dQnjvYK2zvfdrxAPUuS1Mpgqp0RX7q55y26Tq0I
+	 n+ca5629VA7GWOfgfFhUFma1BPsgzV/g3xsl3MOgfgNx9OaUF+DKo6Q7TyejgXvnkAfYt
+	 O7vazGqQqU0Xv7ZVlk+fDrKaEpFaB0iqDm+TgarlPrD6HrZO2BugByG6xZMx05GNS/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCms+DIX;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B663D606A31A;
-	Mon, 21 Dec 2026 21:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B663D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=FMeKgZVT;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58B8D606A31A;
+	Mon, 21 Dec 2026 21:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B8D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCms+DIX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797887959; x=1829423959;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Lrg2V5KWU7W0q+qKfw96Hytgsu90ya9lZ0yDodc1vPo=;
-  b=ZCms+DIXeY8cZb992lC4r0Q0ar3yVXABVUXF+7QKme+gJXFeDk2aokvG
-   LSdPwDiYZO9nrvIcdW3KhIKJycwxVUhvGb9WTcQPj/Q+XhxSVzmCzHwLW
-   aNgptzx2Gf6lK9rQ6RUhPp62Ykq1n5/4elwBpLEkXs/5J3/q8Y5wq+9cI
-   yQ0ULOjoa5JIB2oHDsXdNjk8NKSARs7jlMZ0am62VrqUL9nosoRuLtd4c
-   Vj1Mc74R32ESk8789nyq3pZYlQMlNgj0MeAJzOR7c874VhJq663J76/mq
-   s4ucLC35BbGX/vwC0+Obsz8IQR4QqHabY5cQo77w+S6+mLUnnmOP1T3F4
-   Q==;
-X-CSE-ConnectionGUID: HkL/m2m6RySxe/OkimejBA==
-X-CSE-MsgGUID: EDVyo6ksQCadImwrNTOpLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6982458"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6982458"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:19:18 -0800
-X-CSE-ConnectionGUID: sJ/AS4BhQRCBl1U0jk7bVg==
-X-CSE-MsgGUID: wZo+bJSdTeuohvtCHSA2Eg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20808686"
-Received: from gklab-103a-129.igk.intel.com ([10.91.103.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:19:16 -0800
-From: Dawid Glazik <dawid.glazik@linux.intel.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	maciej.lawniczak@intel.com,
-	Dawid Glazik <dawid.glazik@linux.intel.com>
-Subject: [PATCH 3/3] ARM: dts: aspeed: jncrp: Add host BIOS SPI flash
-Date: Mon, 21 Dec 2026 23:09:28 +0100
-Message-ID: <ecd44fd4b62a07bb0d34b5c580cb1820fd4f50b8.1797890769.git.dawid.glazik@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797890769.git.dawid.glazik@linux.intel.com>
-References: <cover.1797890769.git.dawid.glazik@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=FMeKgZVT
+Received: from [192.168.166.159] (unknown [4.194.122.170])
+	by linux.microsoft.com (Postfix) with ESMTPSA id BF01020B7166;
+	Mon, 21 Dec 2026 13:23:26 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BF01020B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797888210;
+	bh=knrT4VZER+4aOt5YWI/FKC7+QP/4AH/KtFrSDOOT/ds=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To:From;
+	b=FMeKgZVToVdQdhMV9/Hax9/pr/ZIHy0nmLMNEJmfOkp/3bMPzr+P6UphF7E742Kfo
+	 fDVNf35FeAfstv1LZh9JSIqJG02quKgQl4sW2JWWR5lkTlJ5VwsXlKg5Wn4Ld8rPgE
+	 kbryHjdZ0SyXj/9hnIWapx/mFwd/1fPLf6AbjkAg=
+Message-ID: <d3422512-cd8d-4897-8b35-b1be07a74404@linux.microsoft.com>
+Date: Mon, 21 Dec 2026 13:23:26 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,47 +53,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173, 80-298 Gdansk - KRS 101882 - NIP 957-07-52-316
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: Kameron Carr <kameroncarr@linux.microsoft.com>,
+ easwar.hariharan@linux.microsoft.com,
+ "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Mukesh R <mrathor@linux.microsoft.com>,
+ "haiyangz@microsoft.com" <haiyangz@microsoft.com>,
+ "wei.liu@kernel.org" <wei.liu@kernel.org>,
+ "decui@microsoft.com" <decui@microsoft.com>
+Subject: Re: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
+To: Michael Kelley <mhklinux@outlook.com>
+References: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
+ <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
+ <a700976e-22db-4b98-a4d6-0cd62cd50d61@linux.microsoft.com>
+ <MN2PR02MB6863F52D2EA4CACA4B5951C9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
+From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+Content-Language: en-US
+In-Reply-To: <MN2PR02MB6863F52D2EA4CACA4B5951C9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Describe the host BIOS SPI flash connected to the SPI1 controller, so
-the BMC can update the host firmware.
+On 12/19/2026 10:01, Michael Kelley wrote:
+> From: Kameron Carr <kameroncarr@linux.microsoft.com> Sent: Wednesday, December 16, 2026 3:28 PM
+>>
+>> On 12/16/2026 2:53 PM, Easwar Hariharan wrote:
+>>> On 12/16/2026 14:40, Mukesh R wrote:
+>>>> While a rep hypercall on HW confidential VMs (aka CVMs) returns back when
+>>>> timeouts occur, on regular VMs it returns only on success or failure. Upon
+>>>> success, the rep comp is guaranteed to be same as the rep count.
+>>>> So remove the unnecessary loop. Since, historically a loop has always
+>>>> existed for the repeat hypercalls, add a WARN() to catch any issues.
+>>>>
+>>>> Also, nmi intervals are rather large, in seconds. Any hypercall that
+>>>> is stuck for that long is unacceptable. Remove touch_nmi_watchdog()
+>>>> to catch such bugs.
+>>>
+>>> What bugs are we trying to catch here? That exist in the hypervisor? If so,
+>>> I'm not sure we should upstream that change and worsen the guest experience
+>>> with WARNs to help improve the hypervisor. That part of the change, at least,
+>>> should remain in a testing patch out-of-tree in some sort of CI branch to catch
+>>> hypervisor perf regressions, IMHO.
+>>>
+>>
+>> I believe this patch is a result of conversations with Michael
+>> Kelley[1].
+>>
+>> The primary motivation is to remove the duplicated loop logic from the
+>> handling of hypercall timeouts on CVMs[2], not to catch bugs.
+>>
+>> We are essentially moving the loop logic, so this code is already being
+>> touched. I think Mukesh provides a good reason why
+>> `touch_nmi_watchdog()` is not worth keeping.
+>>
+>> As for the WARN(), your question of what bugs we are trying to catch is
+>> worth considering.
+>>
+> 
+> I'd advocate for having the WARN(). The reason is that the retry loop
+> being removed by this patch has been present since very early on. The
+> Hypercall Continuation mechanism (described in the TLFS) should ensure
+> that the hypercall doesn't return success unless reps completed is equal
+> to the originally requested rep count. But for some reason, the looping
+> was implemented when rep hypercalls were first supported, and we
+> haven't been able to determine why. Was there a bug in Hyper-V
+> that the looping transparently covered? The WARN provides
+> an alert in such a case so that the situation can be cleanly diagnosed.
+> Callers aren't prepared to have the rep hypercall return success when
+> all reps have not been completed, so an explicit warning is appropriate.
+> 
+> Michael
 
-Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
----
- .../dts/aspeed/aspeed-bmc-intel-jncrp.dts     | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Wouldn't the usual approach here be to then fix the callers to handle when
+all requested reps have not been completed? I'll lay out my concern plainly,
+panic_on_warn sysctl combined with customer VMs on Azure that watch journals
+for changes will make this added WARN, without having fixed the callers,
+result in unnecessary crashes and livesite cases. Yes, I understand I'm
+advocating for essentially the same kind of papering over the hypothetical
+Hyper-V bug that the loop did, except 1 level up, but I don't see how we can
+avoid the avalanche of livesite cases if we just add the WARN as-is in this patch.
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
-index 8eae2b91feac..3cdb90ff999a 100644
---- a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
-@@ -300,6 +300,25 @@ &sgpiom0 {
- 	status = "okay";
- };
- 
-+&spi1 {
-+	pinctrl-0 = <&pinctrl_spi1_default>, <&pinctrl_spi1cs1_default>,
-+		    <&pinctrl_qspi1_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		label = "bios";
-+		spi-max-frequency = <25000000>;
-+		spi-rx-bus-width = <2>;
-+		spi-tx-bus-width = <2>;
-+
-+		status = "okay";
-+	};
-+};
-+
- &uart1 {
- 	status = "okay";
- };
--- 
-2.43.0
-
+Thanks,
+Easwar (he/him)
