@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850139;
-	b=fhO+rWgPvqmlxsVBFh2zkyxBAlqmVE67NnHBMBNpkWpATVHE55uAK1IpRRvLEA5izErI
-	 FR6csrn1CIorNN7awUYPfWmFmx1Qu4iVgjWgLyn6zSwRU4vBOM3RgTXjbRIC+2jRH0zJU
-	 VJHgbSAMOqNt2x46O4ND7vkbRq8drCVq/PnMv6f/gtmJPzNgcMmWDtnFE6Tc/iFENwtDV
-	 xeE/WHdZJMfVziNCkNiDljYTIXepglxdpd1yDdAnjVuQgehjyXRr0qsfo1CecO+Zrp24c
-	 LnBj0YaeSeX9DPt3p93JWeZDP4VWBRxjf8ynJ4OyQgkL7ypuOFsMS3pShraYm7THt1A==
+	t=1797850151;
+	b=ZQNfj9LvcT3RMgyoJOxwUwaqyK4bfKeFfS5G0n1302Ct7AsF9YhmE0TEubGsF3QyN8ST
+	 BXGUsSMf+LsIO13B4utiGxpZ2TXQkZ8lisM3yzTDQd39Q6qO2RIIB9NHKc5aB8fwysvpm
+	 BuFQTwV+7W8G41jU+HT1ct54Iq31F4XOqVK21x4pcfqTPRRCmtP8AFstqKJOn3I4fheJj
+	 Gu8JWVopPYynxy9kWe2RAFSnv+QfszNvBOedddVIk9UvEGtTRAng4w5ELM5hcBrj2vc1h
+	 /QClbQ6KbtmvA8Y2Ny6mRj6WDVK8DCJad7D8dWNbKeWe9IxpKXqMRmaE1vzgQvPcigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850139;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8ymzTYYQpMCR8+xpVGv1IWOsyPrhszgnd+gXso1i4xY=;
-	b=XqJ6rITvUYhrbnOt1XeWtjJOTYI1mfUUbb2QtrJ2TtNYtHxlrOHXZEXtDPGVHe4TbHqu
-	 MJ+uRQ5YVAAhkzwJN9YivZ1j6eBE21pDm6ATebTs/kw2FDLazrSQ3xwnJfFLyj3SEt2UV
-	 AAVDaRWSqDoJyKj8SOea19nfewzrfM8iRuNt+XQgY9RHiiiS2wP6ruFeERAkPery7yWKA
-	 jBXOY32aed0d/zko0wyc0XZ2s4W7CKEaFYC/i0W3GlMvCfi86rxFg4Mq+b3CouHfynUft
-	 YsZV4s8unrGobhK4lnEV5jMWpKPcVWT5FsQyG6wTqGmtXNWx70wvAMFim6HHWQfZadg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850151;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=taaax4TvrnkU+8on39LyUt30nojaIBFaZlvqES1Z0hY=;
+	b=LqsKEmdzibwhC3lGostP7vKn2F296mx/eNiOp6vsWxn73z3ljnCesMdlcqc5/SgWkIWJ
+	 nutnMkCiF9vKCQVxwXSJHYQerdtwjZynwcJr/MZoL/9Up8tOhlZMflScYJqAK/ZEvh3MP
+	 t28lkwq+EVgCOJpI+kyCOmFS9kwrn5GmAe7lhvFAc5tB09JMVuSAoPTk5ni+LPKPJXPgj
+	 BoU/PFixRYRFffN439aXtpPaHhWwb7wx8Q0x9nQHGrbbJu9piXiqpt+3cgEbRENvL7cZf
+	 lPQMg7UPyWwbQ4AyGNtkGX5D3qEq259sRo1s+TCSij2zKZIa76RplHnlnQwYhHy61OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kz+rgFVJ;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=53dcg6eC;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A80606A31A;
-	Mon, 21 Dec 2026 10:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A80606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E171B606A31A;
+	Mon, 21 Dec 2026 10:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E171B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Kz+rgFVJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850138; x=1829386138;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8ymzTYYQpMCR8+xpVGv1IWOsyPrhszgnd+gXso1i4xY=;
-  b=Kz+rgFVJt9OMyn8uH0jG1oWPpLu9E1GjEd4NOsGYNiqQ/SOLhFlxhs/K
-   8iftBIjnXlJtrTdmPd63fhqE/1yiY3WJdNforKriKU+ibuirGgVmReuN/
-   HWwq5I15JDGtA4sv2iVH9NbWqyKe5yaNIVX9XCxFttq8lhhfL1NN1imVf
-   VbjjqBsg6H7DU19liRvX9IOq3F3Z2X7CMRE9Ea3cgQ5dcsO+SAVd2pWTT
-   8+I7S2OrCQ3Oo1KFC5ThqRAo9iK2fNMQCxceYuGMuMSAZSQqdQLKPjDfF
-   qf2l+66zadlG9zBmEoyxfXtWi9I/rSb2vyRZRsaxqawKW33f3vLiLmkLm
-   g==;
-X-CSE-ConnectionGUID: 5ybEg2Y/T1mgox4xQG1Z4w==
-X-CSE-MsgGUID: X+4Bj4psS2aUwXeYNfVLWg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6848308"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6848308"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:48:45 -0800
-X-CSE-ConnectionGUID: 8HfzrPhcQ3q4Sy0N4YDEfA==
-X-CSE-MsgGUID: yvPjZpwHQVG0vFc/IkjofQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20347741"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:48:42 -0800
-Date: Mon, 21 Dec 2026 12:48:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Aniket Limaye <a-limaye@ti.com>, Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	gehariprasath@ti.com, u-kumar1@ti.com, s-jain1@ti.com,
-	lianfeng.ouyang@starfivetech.com
-Subject: Re: [PATCH v6 5/5] i2c: dwc-adv: Support the controller on Arm AGI
- CPUs
-Message-ID: <aykEB11_4Hrc1rxX@ashevche-desk.local>
-References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
- <20261218-tda54-upstream-i2c-v6-5-3d9453e0ba9c@ti.com>
- <ayWtDAXddKT5lJRx@ashevche-desk.local>
- <945c5d7b-9295-40d0-8405-f3953a6dc2c1@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=53dcg6eC
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=taaax4TvrnkU+8on39LyUt30nojaIBFaZlvqES1Z0hY=; t=1797850150; x=1799059750; 
+	b=53dcg6eC7lT3OY2poY6MHpzm0KjnsHRsioJdqvpsY4Sp/wKkKefBCYpI3v2ahj+gsffYbHF0oPi
+	QDiZSZXw0tHlnN1oGbMliQMukaqtrOerFVx2doilIXpwA6fQTsTSpgZk1/P1x5sFAdUfK2J3tS3Ni
+	xiazLUu8Bo68JORnGNmHOUReKXQy5TCu69EsF7CGq0OFyqnxf0r/pDqrGwhohqoO7rjY3fwcR8ShS
+	1XgpCwzTWj3789WQd8pFCG1DvmsKo7JqYMcvy6xTmCT9E9zy1XzWpGxTBm65JaJLh5elsNt37Knbq
+	utvDyxykGZ52K3nv39w1dY1P0n09Oyj0onEA==;
+Date: Mon, 21 Dec 2026 11:48:58 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>, Jes Sorensen
+ <Jes.Sorensen@gmail.com>, "linux-wireless@vger.kernel.org"
+ <linux-wireless@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "hns@goldelico.com" <hns@goldelico.com>
+Subject: Re: [PATCH RFC 0/7] wifi: rtl8xxxu: add SDIO support
+Message-ID: <20261221114858.615b981b@kemnade.info>
+In-Reply-To: <ce3f126c631347ac8d9e2e29c4b5fea5@realtek.com>
+References: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
+	<86fef26c-dc51-4f2a-907d-142e7a7d9754@gmail.com>
+	<20261214223048.73385bef@kemnade.info>
+	<8248c901-0e3e-42be-a0b1-937673f849d2@gmail.com>
+	<20261215094438.5e24f6f9@kemnade.info>
+	<ce3f126c631347ac8d9e2e29c4b5fea5@realtek.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,35 +68,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <945c5d7b-9295-40d0-8405-f3953a6dc2c1@sirena.org.uk>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 01:07:40PM +0000, Mark Brown wrote:
-> On Sat, Dec 19, 2026 at 12:00:44AM +0200, Andy Shevchenko wrote:
-> > On Fri, Dec 18, 2026 at 06:22:48PM +0530, Aniket Limaye wrote:
+On Wed, 16 Dec 2026 01:24:37 +0000
+Ping-Ke Shih <pkshih@realtek.com> wrote:
+
+> Andreas Kemnade <andreas@kemnade.info> wrote:
+> > On Tue, 15 Dec 2026 00:43:39 +0200
+> > Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
+> >   
+> > > On 14/12/2026 23:30, Andreas Kemnade wrote:  
+> > > > On Mon, 14 Dec 2026 20:06:51 +0200
+> > > > Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
+> > > >  
+> > > >> On 14/12/2026 18:04, Andreas Kemnade wrote:  
+> > > >>> Most of the code can be reused to support SDIO cards with the same
+> > > >>> chip but having s in the end to indicate SDIO instead of u for USB.
+> > > >>> There are several SDIO chips which are only supported by out-of-tree
+> > > >>> drivers. This driver seems to be the most promising place to add them.
+> > > >>>
+> > > >>> As an information source was
+> > > >>> https://github.com/jwrdegoede/rtl8189ES_linux.git
+> > > >>> used. Testing was done with the Kobo Clara HD. containing
+> > > >>> a 8189F. In the the above-mentioned driver it is treated as equal
+> > > >>> to the 8188F. Tested was association with a WPA3 accesspoint and an
+> > > >>> unencrypted access point, iperf in both directions, system upgrade,
+> > > >>> pings with differnt payloads.
+> > > >>>
+> > > >>> A RTL8188EU stick was used for regression testing, Performance
+> > > >>> was comparable.
+> > > >>>
+> > > >>> Regarding firmware: On the Kobo Clara HD the linux-firmware file
+> > > >>> rtlwifi/rtl8188fufw.bin was used. No hint about using different firmware
+> > > >>> on USB vs SDIO variants was found in the above-mentioned source.
+> > > >>>
+> > > >>> Development process:
+> > > >>> Initial implementation was done using ChatGPT under the author's
+> > > >>> supervision, pointing it to the above-mentioned driver, the commits
+> > > >>> reviewed, After that some manual bugfixing and rework was done. Final
+> > > >>> commit messages were written without such assistance.
+> > > >>>
+> > > >>> This is RFC, before any further cleanup I would like to know whether I
+> > > >>> am on the right track and SDIO is generally accepted in this driver.  
+> > > >>
+> > > >> rtw88 is a better driver and RTL8188F is pretty similar to other chips
+> > > >> it already supports (RTL8703B, RTL8723B).
+> > > >>  
+> > > > I had my head into 8188f.c, so I am practically producing derived work
+> > > > of it. rtw88 files have BSD/GPL dual licensing. Is there any policy
+> > > > requiring that for new files there?  
+> > >
+> > > I don't remember, but all the files contributed by community members
+> > > have the same dual license as the other files.
+> > >  
+> > The point is, BSD allows binary-only redistribution, so if I take GPL
+> > code from the rtl8xxxu driver and put it under Dual BSD/GPL and then
+> > someone to reuse it under BSD-only License and then only binaries get
+> > redistributed.
+> > So then we have the a GPL violation.
+> > The only clean way out would be to have permission from all major
+> > copyright holders in that rtl8xxxu driver.
+> > Even the above-mentioned driver which is a deriviate of the vendor
+> > driver, is GPL v2.  
 > 
-> > > +static const struct dwc_adv_i2c_match_data arm_agi_i2c_match_data = {
-> > > +	.tx_fifo_depth = 256,
-> > > +	.rx_fifo_depth = 256,
-> > > +	.clk_khz       = 250000,
+> I think we can mark new files to rtw88 as BSD/GPL dual license. This is
+> the policy Realtek wants. 
 > 
-> > HZ_PER_KHZ ?
-> 
-> I fail to see how that is going to do anything to help legibility.  Note
-> that the clock here is 250MHz, specified in units of kHz since that's
-> what's tracked internally by the driver.  The define would be the wrong
-> units.
+You do not address my legal concerns. 
 
-So, then KHZ_PER_MHZ, and having this multiplier will help to understand the
-number. Also, whenever there are more than 3 zeroes in a sequence it's prone
-to loose one or add one more. That's why it's a benefit in having multipliers.
+I for myself do not object against BSD/GPL dual license. But I cannot say
+so regarding the rights of others involved. In my understanding everyone
+whose code ends into the final patch must agree or have compatible licenses.
 
+In this case it might be just code from Realtek involved, so it might be
+a simple issue. 
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Regards,
+Andreas
