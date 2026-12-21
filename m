@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797822639;
-	b=4Rt9+N/uh48LFdPE6d5gClMocW9f/YsLSIAJTItZOZTXF91/tRclIvtYKSA80F1bAWIP
-	 gbA/d71cDlvYQrV9KKDCz3Koh5b1t6kQylCwpuR7QwV+uva/L5mF8IAQCRHgvm4tIuDAB
-	 X99oi5HOyVHBS1C7+HUsdPB1jd1G7ZVYWhD5mmqtcaMAX8F97n023I8N73xUKvJ0orXa7
-	 Baosn1Z0LEo74PL+r1EYJrAbFyhWz9jiQxh3WXczSs1dFV1MwmPCqlLDJPLUXfCVIJEMT
-	 6CueJIeMbwL9D6Jm2A8YPmcaS0tUW0TgJOO9jEQ1fraz+tPthchSA4xCDaPp/xPn8YQ==
+	t=1797822800;
+	b=xpFLJOWMefzO/Ik3AUyob7t+67BVP22FlsKbcXqV08vaE9dEgeHhqZq35Szpte4Gr9PN
+	 JMYvi/5sWoXaPAaiAka/0PjLuKzFt1nZSOEY8tC5m+j0rlSHYdC9q9GH9EQfIGRZ4dQ/u
+	 KgaF05OkBoHIyUaD0I5/2H120VuxXSGsKETEQNXkZbe+tZ3+k8TFwJIYm+iYKdsdSmjWf
+	 FCP8eu4avL5NNvpCKlvaSJ9TP/DNqs/6iUfIokpTDttNI4ORLc65GaaAzV6zY/xv2lBXh
+	 EIUuYkEOhKdP1x1zgzsACZXWMRwZGUdd8zBX7Ln9vHj1KtwQuxKqsqYClvHdijGwGyA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822639;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=AHZK9W/1RZDTcrMExMoBcCrM4Mf/8U56dy9WU2zkWq4=;
-	b=XEiMqWsnyoskmU++IUOXr3aGhW+VztBqaxcnl7iMJ5nvx3r0JtxfehorMPrIawhRwpBx
-	 nP0SVlE8fLZ4dZubLnZ0AGKlDa2TEV2JiQZxWhMYacY+qJEtp518g/piayQIJ7hUVDoTE
-	 GFc66K0W7tlboPVifaXOO8GIGQf84v5M/EaaK8lvKqKCN79iZkKclImfz9nzNBjrnpZmD
-	 W1zjgXL/zX7XVAtj7NRTgpAd431SGL/Ts9cG/KCIFSmD56hkJAYg1PXcvrGE8Cr5nyFNS
-	 mJIwCxrh5QBzM04leqyM3sMq2Y4QDykbcSPa0U3rTh7dhWwwwTkyPa4Ej6BG/CPnYMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qVVIVQjH5XLZ6t7qFIxFWboO5fE/jO8FMNZIFO+CP48=;
+	b=AM+aMq1LJvZtziCQ8lylY4snu9qmCURnbFQo6JP8RcNIIXkMKpHb5xJ3jTW2mKZmzGnz
+	 YBExjOysQuh4X07KJUeTbSRWi7eTXdcfUpYzel39rAC0wGhxLoZ7pDDYizDpqycf+78JH
+	 4y8SRCm9Zzou8V1LFrtbiGnAtAGqp2Te95VNzeWR3WbpHuuIj6JU1H2EZg3nZq6uoGsFg
+	 bjwHGM/NildX/EbXaMu/BWdNC0gQwOvUJaQHjzifEHgngBZzTBCCaHbsZmGTf0CAhkbuc
+	 M7Y4ClzxOtarTv4XllQssVZlQ1kJOL4LETmX6vbBYfbho17vkKpN8+YY71xLZeOXibg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Jsf0eoqw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.46
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011046.outbound.protection.outlook.com [40.107.130.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LzPn9lCB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC77606A31A;
-	Mon, 21 Dec 2026 03:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A302E606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 03:13:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A302E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Jsf0eoqw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xW1UAs1R/hGyY2bW1EVC8Ty/ixfZQbAqbougzKeM4siN8x2O0+QFZK9mNXoPEoMHi7j6nfs3VWZmxQ63tLA1FPRUAQiY3FDmYbs8F/RacHeUgcprjjmLIbqeBbivu26VRa4gTqYlhs7m5wNlPhRF5fCk7mJyT0uJ/yDl+T98KejncEulJqD9V+qJW+Y4rZvi6oslbKiUweEPJVMp+1wAwagWFrIrRIrpbx0wSIFOYNeUcrtGru3haDt/mfTXUgru9I47GZmzv12b8tf6t1e28tK8ahRpZQhKOjNAyGQLGZ1wrQUkiAQeXagc4chnVtJb33/EFhZ92XtuDWC8aOoP6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=AHZK9W/1RZDTcrMExMoBcCrM4Mf/8U56dy9WU2zkWq4=;
- b=cv9jpR4HJT/6HP5T7k7Q6dRRMG0PTyMeZ1LKx1cOo01W78rggz+2Gwp0lEGbEKKwLiaoPbgDfRX0slGvrXgBGvO+EO94ffTfH4LIF5mBjpt44xu/8yrFwVApgEtnIB5d+OLVMJLmiuqc9dCi4sIzGEYMhi/Y9wcluOF0xwtz5nYKlOmrbSgHwW70tDC2Q5voDX8mwvKekbmPTILlKLxy/ifeVqnbJbz2rBbmsahNCe9ytv357HVF3P3H76s2ng9PAF3cijUP5kMC2HAjaOhxdD5V9fiA2b4WiNDuvvkTBaMMfzDiSb3jIcp9U3cvNkjcXLhM+MXEhJ0H2Ro8nePVgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=AHZK9W/1RZDTcrMExMoBcCrM4Mf/8U56dy9WU2zkWq4=;
- b=Jsf0eoqw1V8jmnJmFsekhCTL6rSgaJJ7LO7JeWmmofh9FtYqMRcgYxMZtXoEZRUoE6lgUr58995kt7wJxNrZoG2YRDgpVpJbYoK5AyYK+zmVhVuGeNWFDQAsLLZcry1HJtI/FwjKTSu0S3QsQm9TYKo9i/pmvRUE760W+uNMgEIPub/Z0jxS8P/vyoiILmcdRdNF3ZhoZI+HZkM9CkwSQ5xwCe8BBIT3XdrzY9CF4PQt1AB0Z+TmKDHBTstJ/UDEsrfib/W09UjFEnGQvvmTcmT6bMLs7pwqoYExBvQIPEXIH8nNMMocrUSzmLmIuxu2ZAvYnbNBI2WBywEmtiytMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com (2603:10a6:10:1c::21)
- by PAXPR04MB9076.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 03:10:35 +0000
-Received: from DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c]) by DB7PR04MB4698.eurprd04.prod.outlook.com
- ([fe80::c571:bdf2:afe7:c03c%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 03:10:35 +0000
-Date: Mon, 21 Dec 2026 12:10:25 +0900
-From: "Ming Qian(OSS)" <ming.qian@oss.nxp.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
-	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>, linux-imx@nxp.com, 
-	imx@lists.linux.dev, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/6] media: amphion: Try hung cores only as a fallback
-Message-ID: <ayiYMexPPsWEeyWg@lsvm11u0000189.swis.ap-northeast-2.aws.nxp.com>
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-3-280413ab07de@oss.nxp.com>
- <ayUxJ70WyyJ__I8w@SMW015318>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayUxJ70WyyJ__I8w@SMW015318>
-X-ClientProxiedBy: SI2P153CA0036.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:190::11) To DB7PR04MB4698.eurprd04.prod.outlook.com
- (2603:10a6:10:1c::21)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LzPn9lCB
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8643d4fae53so1426392a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 19:13:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797822798; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pY8xX46Q2CBWBrWHhVPazXHSEYZOw1LmO8ws0xHeModnG/4IWm5Zs1hZfQKfIc24NU
+         PcMSywIYDuCOy7eCp2B66KFeewpKjkonPWlmgNvhd7bVEjBJ7cuwnqwO78s1N8eumf3b
+         cQZ/FmwmD91h7A8Ja2khsIQUfu8RBFQZ0g5H9pnE7uTQX3S/7ooiphLLp9rlzJNUbqWC
+         hBKmSQ1MAen7xOkgqWe6iCqfDBvH1ePHw5XoAuN8t/DKDbHKD1iTNTNf2oTFPoo32YYF
+         HrI11NUAz1+9vhH9WvVuK98C1SxHvB3p5irj6IQFn/oOC2fbkOcfo1A/kaTF1eWJIMzk
+         ZpCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qVVIVQjH5XLZ6t7qFIxFWboO5fE/jO8FMNZIFO+CP48=;
+        fh=P85LCqLQ5vQoBwpp0WKacY3EyvKY+r5Xg077aoO7fIc=;
+        b=LWQKxYfIXUXCgoG0JinH3UpX5ZwLiAIiI78zcL9CUZbjSAmOB3Pht3rdoA/k7VLNTs
+         Ky26JGD1Mlh85llbhjP064Jf/55odfG1PcULT/WVQhc/MGsGfGJ2T0Fu1kwA8U3KuNoM
+         2ABU/4JhRLdMymi4fynDq5/5Ql/FQ07JffAt2O3qi5SRxZwLqsSwWHhXRW/gBsf5IRvF
+         pkje1O3Ym0oWbH9qF5yYr0DROJHpoMcd3fvJwOKFMItoktFemHGEb+dksFNaAAAnyQFx
+         GdLjiWqiphvu+7U1QVy1H0XWhvFnh7NkcSLU01B4viIW42sdCK2LanRymo768jR/0UWC
+         0KFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797822798; x=1798427598; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qVVIVQjH5XLZ6t7qFIxFWboO5fE/jO8FMNZIFO+CP48=;
+        b=LzPn9lCBYC/jIY0ttVESfsrYo1+2jOtoFIVVuo6RHewalsQPv5vKcHPknctiHY3rsF
+         WoluCZ7HETFuX2mawjtUrPEZjlObWNRRoUhBRr2/EArp9CtT/NSNHvNpHRMnhYpo0KS6
+         U68dl7fm+j9IS+SNPfWqYzi1w+1tVh8+s5TfU4BgfRg/DgaYEFptxdijJ0o3EcXRAp1E
+         zPCzMuN8hqXyct7DyuDJzN0EVEwdmErcKj6u/1ez7/FkdQaM+TQOD3n38QryXAC+tf9b
+         nLfYW6SAznY4go2cpbyo8z/XGnnXXABmGqj6YuWrX/wj/IlL4admwZOr8rkAA3bknpSQ
+         B8PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797822798; x=1798427598;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qVVIVQjH5XLZ6t7qFIxFWboO5fE/jO8FMNZIFO+CP48=;
+        b=hZXasVn7EwM/GNOqpkMx+PAVTcjjXBmXqiWbI09k/xXtPcl2ineeAiGz2793hYhki/
+         MJ5wBGsXZlJZX1PTvlxvvQOlkumLppq6XoJfYq2Ush65cpw2Bnwe/h5QC5Oeo/abZfDI
+         briIDfsNhEzynu34cVqrCMMx5JEKnl9b5gNjLvRajwus+RgI1DvKbvrhhBj5V4faf+X9
+         cfWp4oRBXbfe8qZYhnoW56vSOnArOiPeIh4s1wPvV7nfAa0mKCzu64hV3e37PWb+HvzL
+         X9EmLI+wITF7bEZ5LkDOWUlS33t4KzLLxvtzdV5udlkp85BOm4JqY49k3wDRjzRCQF++
+         YVKA==
+X-Forwarded-Encrypted: i=1; AL+hErECB/EX8UAbHto3b+9INbmEVvyxVO8m3sd61jskTRduRT998ojBwt40alCRUkH3O9EMMOtkST9sQzuk9kA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG047x6ZARYzlZGHRM37sjvyxwBFZABk8OGOerua1IBBPUzmXuH
+	y+GWoIrzSXIkLSO65eUVIhyqHfpm9eHCs6xfLQ1bNHNNW86jlGox0tcrLiggvbYWPCDEgDwelE/
+	yvfQ383voEkIFwB2UMFrhXh70mIT2CUA=
+X-Gm-Gg: AZFdTZdmWed+PkLyul6lyEErbNB7N9D000p//NVYAxMOjgrvJqQ9EGPh0uysA0XPDeX
+	iO8LI9trW2k3AyoIozg4fq/oDyuZuCY5TIKLDj5seClJZ99zC37XWteDseWQA9ZKdA1b3wTXG/P
+	g9m3FUM2zVpkqVum7uiBywovsShkEjswq/We1JaeZ5b1AaLQIEBPZr2A28WuXtWei8FR3JFWm1C
+	j7WF1FacBOsKDAZOLoWAh/R+LqJr67Ozzb/4IT4V5ATck+n2EpeygHWqWnngy7LNfhIbzEHDOMi
+	+K8Gl/e5ewadBlaQ3zN98gBLxIoSPP3kpkoZ4Bh3VMyaRXB/SGXXEkrRKy5xOUg5Cp9ZBcZ/yKc
+	ZbnyKQCxkO1Oactq1gHReZwZbrSnWEetM9WiYalNIrINp9ObWkr0rz3jGDuzMjsGGiq/pywxlKD
+	9zeIm038/YUumWRgVVSIom33fEQz+GcC3Uoukz+OCjfbDyDpdOKA==
+X-Received: by 2002:a05:6830:60ce:20b0:866:5cf7:d32a with SMTP id
+ 46e09a7af769-8665cf7d42dmr2043465a34.19.1797822798305; Sun, 20 Dec 2026
+ 19:13:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,191 +105,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB4698:EE_|PAXPR04MB9076:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 83dbe3ad-46db-4629-be56-61232f5c5e1e
-request-id: 58bc0deb-eb8f-41ab-0c66-08df5f0ffaed
-X-MS-Office365-Filtering-Correlation-Id: 58bc0deb-eb8f-41ab-0c66-08df5f0ffaed
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|56012099006|4143699003|11063799006|18002099003|22082099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	nS+6w1ecVdYTg+79A5xYRvE37k/OXBakEB8yfnKNEeUcfpqsy83Uj4PZFUGCT59OuJiNMlpE5f2O5N0EdNn1M1fqTcrJz3U0y9OfCaaVAILdXkgPHgd1HB5GkYspkQRCyoC9CaYaDrx5naMitQGuL+LTc0HKVWJY5qO2EbnjVWcXTAJyssYIeX5kKry0+HRuG1zx0dm7/oWfTaxXt57mIxbjRNku5RdKD5k/ofgkg2xfOViavB5ZHV1rn5lzCpBQpvjpoTRvTxN43AISmmq7307jreXYUVgSxabApRz4pjMDkctWM59qgI8Pt3q0h2ZBrpl52NwPpXk/3Y24WwpQIlogEqeXMdUNF0B/OpHOTOHJvsVyaHeeKOBOJovb/dkzL7XrPyITX4i+PFtK7ki6rv1QygKMMDkebgnpuqkAuZOTKE5ZY+R+ieVShCrMzg6LJyzZwXlaRbHyH6qNeoqDJ5as/p1/ebtf0WvuDDmnM0D0momp3SR443YdTfGpPvK+AvMURMUAVIBAjEEAbJAyI82FqcQDjFpd6GrDEds3t2TOh522MfC5Pf/2JObnXKQFibSWnHZNjXHm2vJXRJjrh63YGD4O5hII0aBMgS7yTEQo8I00CNaJe3GNgSFC8y6zJKQp9h9lGXUmBCphtPASsMWpYZlmMASEvZywLYEeURM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?pAEkF4avq5XsLPer8sKmv7wFtN/RVRulb8le+tEG2RBd4nWvHhgk8hSHHlRO?=
- =?us-ascii?Q?8yS0SwHW/N5Seqz05En2+b0fq8jXGe8GFzn1f0KI6lrmh886F+1smR0dgu6t?=
- =?us-ascii?Q?LM+QaXJHTV2mpDH2c6C55E0UdUfrPehR/rqTtXSeJLvGypJOAW1bDH5CgDKa?=
- =?us-ascii?Q?Vy+NTvQur3IoOESFtwf0LwVvA3RM6r+5GuLZtADT8Z0XZsdR2+aZkI1vrItA?=
- =?us-ascii?Q?Nt8zoIu0D9bVC5SeR53CXfsY8d3tCd6yG934K/X7eq28h9zyJOGAD79yRQBe?=
- =?us-ascii?Q?dvNM6uINL2FR85rdWfCtyMQbvVA7hfVN5rO0BFTo0ORL1VBgbWltF2fGXApf?=
- =?us-ascii?Q?7K5q6nIRZ4p5b4SMstzFRO57/8ThpvOy66qWD+1MviESlRyt9dx5gW8nEwgF?=
- =?us-ascii?Q?LZ8MR9ZfjQFwbWrQucquhLmE1/W/EBmm0/60WYljMGUZEO9C773nvxg9n413?=
- =?us-ascii?Q?Za9+M7QITY8PhPi+WBF1/OWAX8Vn4co3B/0EUoWf1DIiWAPgpks9TW0SlrIU?=
- =?us-ascii?Q?QoORMbnnFrrP8TqjBN5ItHkFTeN/ktF5EA8pUOBZu3mLvIYQxc3RX8RC1WVT?=
- =?us-ascii?Q?b0QirSyX3TYXBDgaDwspB3BbEzamTxBYkzJJUzhlL9Cosk9vn0u879HAfEBx?=
- =?us-ascii?Q?TKWV3qq75yjeGdu9zXIt/3Bj7svT4BkSp449Y0wkrXLK2J6arrDLO6C0IuV8?=
- =?us-ascii?Q?dWXo8m6ySMQ4ZTw7YMSrRONtOi0d2+0Z9rSY29h+nSjM+Y3G/9PM1hD+OK7J?=
- =?us-ascii?Q?7UhFBhejDdyby/d7yfYbhe1cDebynw5tIKgegy5DlILT0Nx1wABVzc5aX9f8?=
- =?us-ascii?Q?dQ7m0nS4bXGhQ80A5tjlInmNYmBDaoI6Nqf+Nyzwi97RLZ/gHhj5Bng3/Y9p?=
- =?us-ascii?Q?YshPLIOJFMBxV0e4WV8X++oJjV8Xtu0pM9yy4AQPGAIgxzHR4532a2UPCXvu?=
- =?us-ascii?Q?EYsXR9VXwyIjxMJveS28qtPvcf3rkprbAPsmAb3QPzao+1VvdU6nqoX3MQeU?=
- =?us-ascii?Q?98WSyoyV/FHfWmUjgBNIbL3Mm2LtmFdvnNbOWz1JMYWGhYYNYuzJ69mgYlUw?=
- =?us-ascii?Q?B8+CAZqOK07hPi3MBOgW9Qb78OaatKC0g5aLKEQyEXGuX+DDVYlum3/M51MZ?=
- =?us-ascii?Q?5TfdnBxZua5eWf9ID09WyHLj8k2Dyv5Q9MAkKXgEE+s0160RJ9Pi6rfDqNgc?=
- =?us-ascii?Q?4bFKK/dpXleIWY4rFXBDptu9aD63DMwblrfICDungz8ykowMzn/+v8PtOr1U?=
- =?us-ascii?Q?kqZCsrAykFzeM6AiXXM/uFEcOitquRDFllHULTPsTAZqokBigQzA71+sBxyw?=
- =?us-ascii?Q?kMaxj0jaKzO4XQBpEoei3gteuaDkXc5sru3oJwmCpMiv24v+WAwA/REw6AfR?=
- =?us-ascii?Q?+Cof7JF3xv/JKIkkYK1Yo6fAZBxACaSrbpmP1VI4K4VNcNaeS8ag9y7GFJ5L?=
- =?us-ascii?Q?KzrmVGZlrTSDbU+byYGpG+gkuVCHfzGDcOqVqb3D3ugmTOC2G0W7qGPp2yCd?=
- =?us-ascii?Q?BRuviubJqM/vvyfRWQF3fELoTc9HvgftjEJV2Tiyj9hTel1G/HDCYcme7ZML?=
- =?us-ascii?Q?dUZ3KOUWGHAIFq/Vf1baN5INwviIrCgF64phKVjYraxc37+GvfmQOBr+R2Hf?=
- =?us-ascii?Q?h8eAM2SOUmxL2c8UbJvLmGVXGNmyNmtKvQMp3L9SJ/Qo/1mV53Jfw/ztgGKJ?=
- =?us-ascii?Q?i7wztAaEKBS6OYzfCDsiQFVSs0R3ZbHF0fbOPFM9VmCeorIUGwauRCOti119?=
- =?us-ascii?Q?QasljTjD5oOmwJgATxuAaB7Ma53etjg=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 58bc0deb-eb8f-41ab-0c66-08df5f0ffaed
-X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4698.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:10:35.0996
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: REvODRGqZPeBa4HToCpRElN/Jd8ykFEcIx4scqgrT0EYHXlHqhUcwCqKPQs4o78uyo+/pNaXvXHzLsFp95GjWd/n3EYjhEUwPqErm4OPlIIUVwSpyLYGxjHj9bkO/iHL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9076
+References: <20261220102128.1492541-1-wirsbf@gmail.com> <20261220102128.1492541-2-wirsbf@gmail.com>
+In-Reply-To: <20261220102128.1492541-2-wirsbf@gmail.com>
+From: Qiang Yu <yuq825@gmail.com>
+Date: Mon, 21 Dec 2026 11:13:06 +0800
+X-Gm-Features: Aa3M54ofFLGjva5699vCvMqLYdBLYqHxwXDO0rFlggL_U4wSBOIsNJpimq5h5Tw
+Message-ID: <CAKGbVbt0uNgbYsJ-ovCt1Z_ZKcy9M9p73DV6+95ttFA7hTE4vw@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] drm/lima: fix NULL entity dereference in error
+ task dump
+To: Li Sheng <wirsbf@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Frank,
+On Sun, Dec 20, 2026 at 6:21=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
+>
+> lima_sched_build_error_task_list() derives the lima_ctx from
+> task->base.entity, but since commit 96c7c2f4d5bd ("drm/scheduler: set
+> entity to NULL in drm_sched_entity_pop_job()") the entity is cleared
+> before the job runs, so a timed-out job oopses when error task dumping
+> is enabled. Before that commit the ctx could already be freed, as
+> lima_ioctl_gem_submit() drops its reference right after queuing.
+>
+> Record pname and pid in lima_sched_task at submit time and use them
+> instead.
+>
+> Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
+> ---
+>  drivers/gpu/drm/lima/lima_drv.c   |  3 +++
+>  drivers/gpu/drm/lima/lima_sched.c | 17 ++++++-----------
+>  drivers/gpu/drm/lima/lima_sched.h |  5 +++++
+>  3 files changed, 14 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/lima/lima_drv.c b/drivers/gpu/drm/lima/lima_=
+drv.c
+> index 9a0eb1092..ad6536707 100644
+> --- a/drivers/gpu/drm/lima/lima_drv.c
+> +++ b/drivers/gpu/drm/lima/lima_drv.c
+> @@ -154,6 +154,9 @@ static int lima_ioctl_gem_submit(struct drm_device *d=
+ev, void *data, struct drm_
+>                 goto out1;
+>         }
+>
+> +       strscpy(task->pname, ctx->pname, sizeof(task->pname));
+> +       task->pid =3D ctx->pid;
+> +
+>         submit.pipe =3D args->pipe;
+>         submit.bos =3D bos;
+>         submit.lbos =3D (void *)bos + size;
+> diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lim=
+a_sched.c
+> index 9a1e6b9ec..5e418ed39 100644
+> --- a/drivers/gpu/drm/lima/lima_sched.c
+> +++ b/drivers/gpu/drm/lima/lima_sched.c
+> @@ -277,11 +277,6 @@ static void lima_sched_build_error_task_list(struct =
+lima_sched_task *task)
+>         struct lima_ip *ip =3D pipe->processor[0];
+>         int pipe_id =3D ip->id =3D=3D lima_ip_gp ? lima_pipe_gp : lima_pi=
+pe_pp;
+>         struct lima_device *dev =3D ip->dev;
+> -       struct lima_sched_context *sched_ctx =3D
+> -               container_of(task->base.entity,
+> -                            struct lima_sched_context, base);
+> -       struct lima_ctx *ctx =3D
+> -               container_of(sched_ctx, struct lima_ctx, context[pipe_id]=
+);
+>         struct lima_dump_task *dt;
+>         struct lima_dump_chunk *chunk;
+>         struct lima_dump_chunk_pid *pid_chunk;
+> @@ -294,15 +289,15 @@ static void lima_sched_build_error_task_list(struct=
+ lima_sched_task *task)
+>         mutex_lock(&dev->error_task_list_lock);
+>
+>         if (dev->dump.num_tasks >=3D lima_max_error_tasks) {
+> -               dev_info(dev->dev, "fail to save task state from %s pid %=
+d: "
+> -                        "error task list is full\n", ctx->pname, ctx->pi=
+d);
+> +               dev_info(dev->dev, "fail to save task state from %s pid %=
+d: error task list is full\n",
+> +                        task->pname, task->pid);
+>                 goto out;
+>         }
+>
+>         /* frame chunk */
+>         size =3D sizeof(struct lima_dump_chunk) + pipe->frame_size;
+>         /* process name chunk */
+> -       size +=3D sizeof(struct lima_dump_chunk) + sizeof(ctx->pname);
+> +       size +=3D sizeof(struct lima_dump_chunk) + sizeof(task->pname);
+>         /* pid chunk */
+>         size +=3D sizeof(struct lima_dump_chunk);
+>         /* buffer chunks */
+> @@ -340,14 +335,14 @@ static void lima_sched_build_error_task_list(struct=
+ lima_sched_task *task)
+>         chunk =3D (void *)(chunk + 1) + chunk->size;
+>         memset(chunk, 0, sizeof(*chunk));
+>         chunk->id =3D LIMA_DUMP_CHUNK_PROCESS_NAME;
+> -       chunk->size =3D sizeof(ctx->pname);
+> -       memcpy(chunk + 1, ctx->pname, sizeof(ctx->pname));
+> +       chunk->size =3D sizeof(task->pname);
+> +       memcpy(chunk + 1, task->pname, sizeof(task->pname));
+>         dt->num_chunks++;
+>
+>         pid_chunk =3D (void *)(chunk + 1) + chunk->size;
+>         memset(pid_chunk, 0, sizeof(*pid_chunk));
+>         pid_chunk->id =3D LIMA_DUMP_CHUNK_PROCESS_ID;
+> -       pid_chunk->pid =3D ctx->pid;
+> +       pid_chunk->pid =3D task->pid;
+>         dt->num_chunks++;
+>
+>         buffer_chunk =3D (void *)(pid_chunk + 1) + pid_chunk->size;
+> diff --git a/drivers/gpu/drm/lima/lima_sched.h b/drivers/gpu/drm/lima/lim=
+a_sched.h
+> index 1a08faf8a..b6ee5294f 100644
+> --- a/drivers/gpu/drm/lima/lima_sched.h
+> +++ b/drivers/gpu/drm/lima/lima_sched.h
+> @@ -6,6 +6,7 @@
+>
+>  #include <drm/gpu_scheduler.h>
+>  #include <linux/list.h>
+> +#include <linux/sched.h>
+>  #include <linux/xarray.h>
+>
+>  struct lima_device;
+> @@ -31,6 +32,10 @@ struct lima_sched_task {
+>
+>         /* pipe fence */
+>         struct dma_fence *fence;
+> +
+> +       /* debug info */
+> +       char pname[TASK_COMM_LEN];
+> +       pid_t pid;
+>  };
+Save process name and pid per task will cost normal usage performance.
+Better moving the debug info in lima_ctx to lima_vm as lima_vm is still
+kept per task.
 
-On Fri, Dec 18, 2026 at 07:12:07AM -0600, Frank Li wrote:
-> On Fri, Dec 18, 2026 at 04:27:08PM +0900, Ming Qian wrote:
-> > A failed reset can leave an idle core marked HANG. If low-power mode
-> > preserves the hung firmware, core selection can resume that core
-> > only to reject it and suspend it again. This requests and frees
-> > mailbox channels under the selection lock even if another core is
-> > usable.
-> >
-> > Try cores that are not marked HANG first. If no core can be acquired,
-> > including when the selected core fails to boot or restore, make one
-> > fallback pass over idle hung cores. A power cycle can stop the hung
-> > firmware, allowing the driver to boot it again.
-> >
-> > Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
-> > ---
-> >  drivers/media/platform/amphion/vpu_core.c | 39 +++++++++++++++++++++++--------
-> >  1 file changed, 29 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
-> > index 8bd546174705..bf090fdc753f 100644
-> > --- a/drivers/media/platform/amphion/vpu_core.c
-> > +++ b/drivers/media/platform/amphion/vpu_core.c
-> > @@ -195,7 +195,8 @@ static void vpu_core_update_state(struct vpu_core *core)
-> >  	}
-> >  }
-> >
-> > -static struct vpu_core *vpu_core_find_proper_by_type(struct vpu_dev *vpu, u32 type)
-> > +static struct vpu_core *vpu_core_find_proper_by_type(struct vpu_dev *vpu, u32 type,
-> > +						    bool recover_hung)
-> >  {
-> >  	struct vpu_core *core = NULL;
-> >  	int request_count = INT_MAX;
-> > @@ -209,6 +210,11 @@ static struct vpu_core *vpu_core_find_proper_by_type(struct vpu_dev *vpu, u32 ty
-> >  		if (c->type != type)
-> >  			continue;
-> >  		mutex_lock(&c->lock);
-> > +		if ((c->state == VPU_CORE_HANG) != recover_hung ||
-> > +		    (recover_hung && c->request_count)) {
-> > +			mutex_unlock(&c->lock);
-> 
-> If have time, change to use guard or scoped_guard() for mutex
-> 
-
-Agreed, I'll use scoped_guard() for c->lock in v2.
-
-> > +			continue;
-> > +		}
-> >  		if (pm_runtime_resume_and_get(c->dev)) {
-> >  			mutex_unlock(&c->lock);
-> >  			continue;
-> > @@ -370,16 +376,16 @@ void vpu_inst_put(struct vpu_inst *inst)
-> >  	}
-> >  }
-> >
-> > -struct vpu_core *vpu_request_core(struct vpu_dev *vpu, enum vpu_core_type type)
-> > +static struct vpu_core *vpu_request_core_by_type(struct vpu_dev *vpu,
-> > +						enum vpu_core_type type,
-> > +						bool recover_hung)
-> 
-> use below method to reduce line long
-> 
-> static struct vpu_core *
-> vpu_request_core_by_type(...);
-> 
-
-Agreed.
-
-> >  {
-> > -	struct vpu_core *core = NULL;
-> > +	struct vpu_core *core;
-> >  	int ret;
-> >
-> > -	mutex_lock(&vpu->lock);
-> > -
-> 
-> Remove lock?
-> 
-
-I moved vpu->lock to the outer vpu_request_core(). It stays held
-across the initial selection and the fallback, if needed.
-
-Regards,
-Ming
-
-> > -	core = vpu_core_find_proper_by_type(vpu, type);
-> > +	core = vpu_core_find_proper_by_type(vpu, type, recover_hung);
-> >  	if (!core)
-> > -		goto exit;
-> > +		return NULL;
-> >
-> >  	mutex_lock(&core->lock);
-> >
-> > @@ -391,15 +397,28 @@ struct vpu_core *vpu_request_core(struct vpu_dev *vpu, enum vpu_core_type type)
-> >  		if (ret) {
-> >  			pm_runtime_put_sync(core->dev);
-> >  			mutex_unlock(&core->lock);
-> > -			core = NULL;
-> > -			goto exit;
-> > +			return NULL;
-> >  		}
-> >  	}
-> >
-> >  	core->request_count++;
-> >
-> >  	mutex_unlock(&core->lock);
-> > -exit:
-> > +
-> > +	return core;
-> > +}
-> > +
-> > +struct vpu_core *vpu_request_core(struct vpu_dev *vpu, enum vpu_core_type type)
-> > +{
-> > +	struct vpu_core *core;
-> > +
-> > +	mutex_lock(&vpu->lock);
-> > +
-> > +	core = vpu_request_core_by_type(vpu, type, false);
-> > +	/* An idle hung core may be usable again after power loss. */
-> > +	if (!core)
-> > +		core = vpu_request_core_by_type(vpu, type, true);
-> > +
-> >  	mutex_unlock(&vpu->lock);
-> >
-> >  	return core;
-> >
-> > --
-> > 2.54.0
-> >
-> >
+>
+>  struct lima_sched_context {
+> --
+> 2.56.1
+>
