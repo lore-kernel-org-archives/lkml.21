@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874525;
-	b=X0TbO3+hu6azWCxmeqEBMeN/8zwdxMXMa+eI16EgX6Eq6+zKP99ykNwgzbIJSPdiUT36
-	 8vvsNstM2rnDhYyVKSno4DPlZ05ZBI620YfeuTgN4sK4RdCNzz93K+r/6KjHkhIT1VLwf
-	 ikCMMoDxZhyTn59r0xE3G5t4ETCB2pTmLmR0s6dX8ofCLOqyjANY407QQtsLOKIdRIYUK
-	 wcZpXDBk5QsHlOezUOIgZsBkc6r9qvCqDRjLel7Bf8a9OWQLim0UNQZEeDzLmlOJF3vt2
-	 P4DqPJFUXMGVb2hX86UNqQyN7ZYUl0Yckxe8e4Z4z098zVVKZYkUIIOyM3JUO+HZiRw==
+	t=1797874521;
+	b=Oz89F4WXRkbGJbrl5P7csl9q7kWN2V4ClD8rHr4e0p3LrRlJho0m3vatwsVfcq66CEhm
+	 y/s1z+dicrhL3zCUSS4j/9T9YZi38mfayWMhJOsk5be3WF/EgBi9LUNjDGuOsst1eGn1a
+	 zk1VTVJJhuqJzQLfT0KuulRv+dYoAb6XPuAniCD4dcpVw1rfSpRFZ8M6ISQ9VBMf4Qrtk
+	 E592OtV4AdHXWgZYN1WbEsC/6nbNR2nnSGZDT9Xzbl62UMo8pFnB4RyIa8ebWkj67xBUs
+	 4NcXq7uZYjrfRfVeLO6Gr5kMhX2scUcBo0EWwD4Oez4L9AVGpejHN3aWV4xzJCk+bEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZmBn8gBFLsfBCh9wIo/MJLw1rFEmDugCmgbKMQE7hvQ=;
-	b=AsffNMKovlS9XK7egsXVOCbw7rbcXrH+ueig+lM5BijRWqoP6QXUcfIkUhn+DS9ua16F
-	 0SXKpX0uEYPZ2aFaVylHT9CKenwjuzEVPtr7IE7WUkL/qEOvOE7gaQgtJoeGFp9NFGMox
-	 Kg99/zNeRLdiYwchlxb8z/5XmF9gOJ/r0neoBcd08tjkisx7cJckjuTfnJXI7w4+sznOX
-	 kIkh5CQQhhFiGSpsi5yL4WXsVe3ZtSNBBmRArzHmxp4bVjZZNgdkM8aMa2Y21u5qGA0EE
-	 AxNkwm59ExNYDlOadkoKOc2FjwKtYRc3K1K7FNiDlHoDDsxcLfS9uA6Nt3oNnQUOlfQ==
+	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
+	b=vYK3XFCabczZDxv6DGzLS/IrDfZhs9LKxVEqvldJ9PdkLvHkd/lWTHFyLSaW2nlvbOpq
+	 7csVdGqhf0/WGXXGHeSKPTxTeTWKQVgOCqdMrbeR2VBcfQy85UFg7vbaqFAN9K6oaUuNu
+	 +7K7UJBGHFf/OpEq4YWbJn7Qc6drcbmkCACtzQRn9Mt8jKs3vZ+KPmMct+seRUhhwZGEF
+	 P277lj11akKYLPUcRsDLeX8woX9aQQq5uonBLjLEBmJtbGo7qL/rvfU1QfTbZHA4hGZFz
+	 tmQTvr5JrO6OoQsfHsJM+QasV7vzRVKDuOrRCEABAd9Tniy+Hn96ihvf/opuLH7T+AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBUJUFNv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A96F61244AD;
-	Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88D8606F3AB;
+	Mon, 21 Dec 2026 17:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBUJUFNv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1767C1F000DE;
-	Mon, 21 Dec 2026 17:35:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5C11F000DA;
+	Mon, 21 Dec 2026 17:35:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874524;
-	bh=ZmBn8gBFLsfBCh9wIo/MJLw1rFEmDugCmgbKMQE7hvQ=;
+	s=k20260515; t=1797874521;
+	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FBUJUFNvooeZrNzoIfCuouU4el5r36A3Gim6hMvaixG96zmR2fbg4MKWagXxwiVjo
-	 YJb8tQkh8Flc9lxKW8LsrlNX5g5Xopw7B5mnAnoCWwO/iRMtmoKEfpZ3leYAItByCD
-	 1+GYoupudX25OueBrYS1wASqHlxcjjLwW1evtEM8oMf7xS9/Um/P4BfAAo7jiXxIGJ
-	 oN8wTobFuGow3O5DxDnCI2jUyz3TWynXnGZXi7lI0sDAjSSoIq/aULYGmIrNKeBo1x
-	 ymciWI6VMz5BwvHsUUX1q/zkivDDYCdejOnKhVXAAPV8eun9SnluvE+ndUsfDl2KaC
-	 sk8on4fN1wzLg==
+	b=Lu23gJc4XbglNR34zOOqtMn4VE3g72qn4Qp9AmSG3BPDVrNB68N/UQrkZYazW2n1C
+	 CMQC62NCZOetlIGB0DQqlz98n1AVcyRMw/MWG/Wq8fiyGOgUqCPKWQYRVhHFmRStal
+	 0Cl0hUt+eCGZdyQsS9/Py2fgwMwfZ8vtWcRq2uAsA0BeD61RmZLDoiOelEuGnfO2k5
+	 iJNQ4PzpP2Eo/yCaldgdpo0BiGhQ8RGQJxhWamD739qNqvUm6+hq8kv4aQy9ns+TN9
+	 JF4p0RYSsMaQffIcuR1jX1g83qa82DI8T5PGuNmTv2sQBfPXm83p8bTmGkyrh/tKY6
+	 8RO6StDNfeaJw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Cristian Deluxe <me@cristiandeluxe.dev>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	tony0620emma@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: netdev: update doc for xsk tx-checksum and zc-max-segs
-Date: Mon, 21 Dec 2026 12:00:32 -0500
-Message-ID: <20261221171316.1184659-717-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw88: 8703b: complete the card-disable to card-emulation transition
+Date: Mon, 21 Dec 2026 12:00:30 -0500
+Message-ID: <20261221171316.1184659-715-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,322 +76,396 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Cristian Deluxe <me@cristiandeluxe.dev>
 
-[ Upstream commit 8050e0efd4cf6276605bc3cfa60ebd543896fecf ]
+[ Upstream commit 43f6347e8bbe947d664f2ec3667c6cb6fb5e447e ]
 
-Minor touch ups to the XSK-related doc strings in the netdev spec.
+On an RTL8723CS the driver cannot power the MAC on after a warm reboot:
+the power-on sequence waits forever for power ready and probe fails.
 
-Tx checksum is (obviously?) Layer 4 (TCP/UDP), not Layer 3 (IP).
+  rtw88_8723cs mmc2:0001:1: failed to poll offset=0x6 mask=0x2 value=0x2
+  rtw88_8723cs mmc2:0001:1: mac power on failed
 
-The xdp_zc_max_segs change is more subtle, I guess, but to kernel devs
-saying "frags" may sound like the number of skb frags. The value includes
-the head in this case. The default of 1 means single buffer, XDP_USE_SG
-sockets are refused when it is 1. Let's use the word "buffer" instead
-of "frag".
+trans_carddis_to_cardemu_8703b has a single entry, clearing the hardware
+power-down bit. Its sibling trans_carddis_to_cardemu_8723d has six more,
+and 8822b and 8822c carry the same SDIO pair: withdraw the SDIO suspend
+request on local register 0x86 and wait for the interface to leave the
+suspended state, clear the WL suspend bit alongside the power-down bit,
+and take the 12H LDO out of sleep mode. The transition is the reverse of
+trans_cardemu_to_carddis_8703b, which sets 0x23[4] and asks the
+interface to suspend, so with those operations missing neither is ever
+undone.
 
-Link: https://patch.msgid.link/20260916021608.1702731-1-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+The chip then comes back with the WLAN MAC unpowered while the SDIO
+function still enumerates and CMD52 still works, and nothing in the
+sequence wakes it. rtw_mac_pre_system_cfg() does not cover it either: it
+returns early for 8051 wcpu chips, of which this is one.
+
+It survives a reboot on any board where WL_REG_ON is the only reset the
+host has and the chip's rail is not switchable. On the Denver TAQ-102
+the pwrseq reset line, the BT enable line, the 32.768 kHz clock and
+every switchable PMIC rail were each toggled against a wedged chip and
+none of them cleared it, while the vendor driver recovered it every
+time.
+
+Take the operations 8723d has and this table lacks. That table's USB-only
+and PCI-only entries are left out: this chip has no such variant.
+
+Tested on an RTL8723CS over SDIO: recovers a chip left wedged by a
+previous boot, and survives repeated warm reboots and loader-mode flash
+cycles.
+
+Signed-off-by: Cristian Deluxe <me@cristiandeluxe.dev>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/178914109042.64584.1377616159988360897@cristiandeluxe.dev
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8050e0efd4cf6` to the checked-out **v7.3.6** tree. Its netdev
-specification misidentifies AF_XDP transmit checksum offload as an L3
-operation and leaves the zero-copy buffer limit ambiguous. Both
-corrections match the local implementation. The patch applies cleanly,
-regenerates the expected headers, and leaves the generated kernel code
-byte-for-byte identical.
+**Backport `43f6347e8bbe` to the checked-out Linux `v7.3.6` tree.** Its
+RTL8723CS driver has the exact one-command power transition that left
+Wi-Fi unavailable after a warm reboot on the Denver TAQ-102. The fix
+restores the SDIO wake sequence, was tested on that hardware, and
+applies cleanly without the companion patch.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `netlink: specs: netdev`. The action
-  is `update`, specifically to correct two AF_XDP capability
-  descriptions.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>` and the `Link` to the [original submission
-  ](https://patch.msgid.link/20260916021608.1702731-1-kuba@kernel.org).
-- **1.3 Record:** The author identifies the checksum as transport-layer
-  TCP/UDP and explains that the segment limit includes the head buffer.
-  The message gives one concrete example: a limit of `1` means single-
-  buffer operation. It names no affected release and reports no crash or
-  failed application.
-- **1.4 Record:** “Minor touch ups” understates a factual documentation
-  fix. The checksum layer determines which packet field an application
-  expects the device to fill. Whether the head counts determines how to
-  interpret the advertised limit.
+- **1.1 Record:** The subsystem is `wifi: rtw88: 8703b`. The verb is
+  “complete.” The stated intent is to bring the chip out of card-disable
+  before the driver tries to activate the MAC.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Cristian
+  Deluxe <me@cristiandeluxe.dev>`, `Acked-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link` below. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. The
+  author describes the hardware test in the body. [Original submission](
+  https://patch.msgid.link/178914109042.64584.1377616159988360897@cristi
+  andeluxe.dev)
+- **1.3 Record:** The author reports that SDIO still enumerated and
+  CMD52 worked after warm reboot, but MAC register `0x06` never asserted
+  power-ready bit 1. Probe failed. The vendor driver could recover the
+  same device. The commit body gives no kernel version. The cover letter
+  identifies the test kernel as `7.3.0-rc2` and the board as a Denver
+  TAQ-102. [Hardware report and test
+  conditions](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **1.4 Record:** This is a functional fix. The failed poll, failed
+  probe, and recovery of a previously wedged device give a concrete
+  before-and-after result.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** `Documentation/netlink/specs/netdev.yaml` changes by
-  +3/−2. `include/uapi/linux/netdev.h` and
-  `tools/include/uapi/linux/netdev.h` each change by +1/−1. Total
-  **+5/−4**, across four hunks. No function changes.
-- **2.2 Record:** The first YAML hunk changes `L3` to `L4`. The second
-  defines `xdp-zc-max-segs` as the maximum buffers **per packet,
-  including the head**. Each header hunk makes the matching checksum
-  comment correction. The attribute remains `u32` with minimum `1`, and
-  the checksum flag retains value `2`.
-- **2.3 Record:** The defect is in the description of an existing
-  userspace interface. The patch corrects how readers interpret two
-  values the kernel already reports.
-- **2.4 Record:** The changes are surgical. Comparing parsed YAML found
-  exactly two changed `doc` values. Both headers produced identical
-  preprocessor output before and after the patch.
+- **2.1 Record:** One hunk changes one static command table,
+  `trans_carddis_to_cardemu_8703b[]`, in
+  `drivers/net/wireless/realtek/rtw88/rtw8703b.c`. The diff is **29
+  insertions and one deletion**. No function changes.
+- **2.2 Record:** Previously the transition only cleared MAC `0x05[7]`.
+  The replacement executes five operations in order: clear MAC
+  `0x05[3,7]`, clear the suspend request at SDIO-local `0x86[0]`, poll
+  until `0x86[1]` signals resume-ready, clear MAC `0x05[3,4]`, and clear
+  MAC `0x23[4]` to wake the 12H LDO. These run on the normal power-on
+  path before the power-ready poll. [Local transition and activation
+  sequence](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:189)
+- **2.3 Record:** The bug is an incomplete hardware power-state
+  transition. Two details qualify the commit message. The local disable
+  table explicitly sets the LDO sleep bit, but contains no explicit
+  write to SDIO `0x86`. Also, “waits forever” describes the hardware’s
+  failure to become ready. The driver’s poll is bounded and returns
+  `-EBUSY`, which explains the failed probe. [Disable
+  table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:198) · [Poll
+  implementation](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:140)
+- **2.4 Record:** All five operations match the local 8723D table’s
+  SDIO-applicable entries, field for field and in the same order. The
+  interpreter preserves register bits outside each write mask. The
+  concrete regression risk is the added resume-ready check on every
+  8703B power-on. A device that never asserts that bit will fail at the
+  new bounded poll. The sibling sequences and the hardware results
+  support taking that risk. [8723D table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8723d.c:1583) · [Command
+  interpreter](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:185)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the checksum wording in all three files
-  to `48eb03dd26304`, first released in v6.8. The fragment wording comes
-  from `13ce2daa259a3`, first released in v6.6. Both introducing commits
-  are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer. Inspection of the two
-  blame commits independently confirmed that they introduced TX checksum
-  metadata and the zero-copy segment attribute, respectively.
-- **3.3 Record:** The related commit `e5c157f081abf` exposed `xdp-zc-
-  max-segs` in the YNL device reply and retained the fragment wording.
-  Recent changes to these files include page-pool and device-memory
-  work. None supplies a missing prerequisite.
-- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski under `NETWORKING
-  [GENERAL]`, covering `Documentation/netlink/`. His path-limited
-  history includes other netlink specification corrections, including
-  `496a3e469fe0f` and `d9a8d1dc40a65`.
-- **3.5 Record:** The candidate introduces no symbol or dependency. The
-  fields it describes and the header generator are present locally. The
-  patch works standalone.
+- **3.1 Record:** `git blame` attributes the entire one-command
+  transition to Fiona Klute’s `61a486bcd782`, “wifi: rtw88: Add
+  rtw8703b.c.” Release-tag ancestry places its first mainline release at
+  `v6.10`. The introducing commit is an ancestor of this checkout.
+- **3.2 Record:** There is no `Fixes` tag to follow. Blame independently
+  identifies the introducing commit. The RTL8723CS SDIO binding was
+  added by `64be03575f9e`.
+- **3.3 Record:** Local file history includes the power-control refactor
+  `fbb5e1b3637a` and RX/TX fix `a806a8160a0f`. The affected table still
+  has its original contents. Upstream, the candidate was patch 1 of 2.
+- **3.4 Record:** Path-limited author history identifies Cristian Deluxe
+  as the author of both 8703B changes in this series. `MAINTAINERS`
+  lists Ping-Ke Shih as the rtw88 maintainer. He acknowledged this
+  patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23037)
+- **3.5 Record:** The second commit, `73e3b1c94c7d`, restricts a PCIe
+  DMA register write in `trans_act_to_lps_8703b[]`. It changes a
+  different table and follows the candidate. This fix uses commands and
+  register addressing already implemented in `v7.3.6` and applies
+  independently.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and external evidence
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. `-a` found one
-  revision, v1. The recovered thread contains the submission and a
-  Patchwork bot reply. It contains no human review comments, objection,
-  change request, or stable nomination. [Original thread](https://lore.k
-  ernel.org/netdev/20260916021608.1702731-1-kuba@kernel.org/T/)
-- **4.2 Record:** `b4 dig -w` confirmed that recipients included the
-  netdev and BPF lists, David Miller, Eric Dumazet, Paolo Abeni, Simon
-  Horman, and AF_XDP contributor Stanislav Fomichev. The thread records
-  no independent review or test endorsement.
-- **4.3 Record:** The commit link resolves through `b4` to the patch
-  submission. It supplies no separate bug report, reproducer, or
-  affected-user count.
-- **4.4 Record:** The archive shows a single unnumbered `[PATCH net-
-  next]` submission. There are no companion patches in the thread.
-- **4.5 Record:** Stable-list searches by subject and by the two
-  documentation issues found no matching discussion. Direct archive web
-  access failed, so a differently worded stable discussion remains
-  unverified.
+- **4.1 Record:** `b4 dig` found the September 11 submission by author
+  and subject after its patch-ID lookup returned a server error. `b4 dig
+  -a` returned v1 only. Comparing the mailed and committed hunks
+  confirmed identical register operations. Ping-Ke Shih suggested
+  describing the vendor-driver origin more directly, confirmed the
+  settings matched, and acknowledged the patch. The retrieved thread
+  contains no NAK or stable nomination.
+  [Submission](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1377616159988360897@cristiandeluxe.dev/) ·
+  [Maintainer review](https://lore.kernel.org/linux-
+  wireless/e78eb1e6ce404a04a3001b13a1f87002@realtek.com/)
+- **4.2 Record:** `b4 dig -w` listed Cristian Deluxe, Ping-Ke Shih,
+  `linux-wireless@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+  The maintainer replied on the thread.
+- **4.3 Record:** The author reports recovery of a previously wedged
+  RTL8723CS and successful repeated warm reboots and loader-mode flash
+  cycles. One board is documented. The cover letter’s 35 hours of
+  continuous association was a test of **both patches together**. The
+  archive search found no separate reporter. [Test
+  report](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **4.4 Record:** The cover letter and patch 2 confirm that the
+  companion change addresses a PCIe-only write during entry to low
+  power. It supplies no part of the wake sequence evaluated here.
+  [Companion patch](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.11316164845616306056@cristiandeluxe.dev/)
+- **4.5 Record:** Direct lore web queries were inaccessible. The b4
+  archive backend returned the six-message wireless thread for the
+  symptom and series searches. Stable-list searches by subject and by
+  `RTL8723CS` plus “warm reboot” returned no match. I found no stable-
+  specific nomination or objection in the material retrieved.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function is added or modified. I traced the
-  existing reporting, checksum, and bind paths to verify the prose.
-- **5.2 Record:** The netdev `dev-get` single-device and dump handlers
-  both call `netdev_nl_dev_fill()`. Device notifications use the same
-  helper. It sets the checksum capability when the driver provides
-  `tmo_request_checksum` and reports `xdp_zc_max_segs` for zero-copy-
-  capable devices. [Netdev reporting code](/home/sasha/linux-
-  cve/net/core/netdev-genl.c:35)
-- **5.3 Record:** `xsk_tx_metadata_request()` passes `csum_start` and
-  `csum_offset` to the driver. The in-tree hardware metadata selftest
-  sets the start after the IP header and the destination to `struct
-  udphdr.check`, a concrete L4 example. The TX descriptor loop counts
-  the first descriptor toward the segment limit. [Checksum
-  dispatch](/home/sasha/linux-cve/include/net/xdp_sock_drv.h:311) · [UDP
-  example](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/xdp_hw_metadata.c:415) · [Descriptor
-  counting](/home/sasha/linux-cve/net/xdp/xsk_queue.h:285)
-- **5.4 Record:** Userspace can query both capabilities through `dev-
-  get`. On bind, `xsk_bind()` reaches `xp_assign_dev()`. With
-  `XDP_USE_SG` and a limit of `1`, forced zero-copy fails with
-  `-EOPNOTSUPP`. A bind that permits copy mode can fall back
-  successfully. This qualifies the commit message’s shorthand about
-  sockets being refused. [Bind check](/home/sasha/linux-
-  cve/net/xdp/xsk_buff_pool.c:223) · [Copy fallback](/home/sasha/linux-
-  cve/net/xdp/xsk_buff_pool.c:268)
-- **5.5 Record:** The local TX metadata guide already specifies L4. The
-  AF_XDP guide already explains that `1` means single-buffer zero-copy
-  and `>=2` permits multi-buffer operation. The patch brings the netlink
-  reference into agreement with both. [TX metadata
-  guide](/home/sasha/linux-cve/Documentation/networking/xsk-tx-
-  metadata.rst:50) · [AF_XDP capability guide](/home/sasha/linux-
-  cve/Documentation/networking/af_xdp.rst:739)
+- **5.1 Record:** The changed object is
+  `trans_carddis_to_cardemu_8703b[]`. Its only direct consumer is
+  `card_enable_flow_8703b[]`, which runs it immediately before
+  `trans_cardemu_to_act_8703b[]`. [Power-on flow](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:481)
+- **5.2 Record:** The RTL8723CS SDIO ID selects `rtw8703b_hw_spec`,
+  whose `pwr_on_seq` selects that flow. Both device probe and the
+  mac80211 start callback reach MAC power-on. [SDIO
+  binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8723cs.c:11) · [Chip
+  specification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:1886) · [Start
+  callback](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac80211.c:53)
+- **5.3 Record:** `rtw_mac_power_switch()` selects `chip->pwr_on_seq`.
+  `rtw_pwr_seq_parser()` and `rtw_sub_pwr_seq_parser()` filter commands
+  by interface and chip cut, issue masked writes, and call
+  `rtw_pwr_cmd_polling()`. Both writes and polls honor
+  `SDIO_LOCAL_OFFSET`. The 8703B uses an 8051 WLAN CPU, so
+  `rtw_mac_pre_system_cfg()` returns before the generic SDIO resume
+  handshake. [Power sequencing](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:150) · [8051 early
+  return](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:62)
+- **5.4 Record:** The failing probe chain is `rtw_sdio_probe()` →
+  `rtw_chip_info_setup()` → `rtw_chip_efuse_info_setup()` →
+  `rtw_chip_efuse_enable()` → `rtw_mac_power_on()` →
+  `rtw_mac_power_switch()` → sequence parser. The error propagates back
+  to probe before `rtw_register_hw()`. Ordinary device enumeration
+  reaches the failure without a userspace request. [Probe and
+  registration order](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/sdio.c:1381) · [Efuse power-
+  on](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/main.c:1919)
+- **5.5 Record:** In addition to the full 8723D match, the local 8822B
+  and 8822C tables use the same two-command SDIO suspend-request/resume-
+  ready handshake. [8822B](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8822b.c:1603) ·
+  [8822C](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8822c.c:4575)
 
 ### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. Both original descriptions are present in the local
-  specification, and both header copies contain the L3 comment.
-  [Checksum entry](/home/sasha/linux-
-  cve/Documentation/netlink/specs/netdev.yaml:83) · [Buffer-limit
-  entry](/home/sasha/linux-
-  cve/Documentation/netlink/specs/netdev.yaml:120)
-- **6.2 Record:** `git apply --check --verbose` passed for all three
-  files. Applying the patch to temporary copies and running the local
-  YNL generator reproduced both patched UAPI headers exactly. The
-  generated kernel source and header matched the checkout byte-for-byte.
-  No backport adjustment is needed.
-- **6.3 Record:** The older YNL change and the separate networking
-  guides provide related information. The two incorrect or ambiguous
-  descriptions remain in the local netdev reference.
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`; the
+  Makefile also reports `7.3.6`. Both the committed driver file and its
+  working copy match `b5e7ae7ebd95a`, the candidate’s preimage.
+- **6.2 Record:** `git apply --check --verbose` succeeded on the
+  upstream diff with exit status 0. No context adjustment or
+  prerequisite backport is needed.
+- **6.3 Record:** The local table still contains only the `0x05[7]`
+  write. The 8051 preconfiguration path skips the generic handshake, and
+  the path-limited history search found no equivalent fix.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** — the affected interface is networking
-  capability discovery for AF_XDP applications and tools.
-- **7.2 Record:** The latest 20 commits under
-  `Documentation/netlink/specs` show active development, including
-  attribute validation and documentation changes. Blame establishes that
-  these particular descriptions date to 2023.
+- **7.1 Record:** **PERIPHERAL, hardware-specific.** This is the Realtek
+  rtw88 RTL8723CS SDIO driver. Its Kconfig option depends on MMC and
+  selects the 8703B chip support. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/Kconfig:148)
+- **7.2 Record:** The subsystem is active. The latest 20 local rtw88
+  commits include SDIO, USB, PCI, and shared-core fixes. Blame shows
+  that the specific transition under review has retained its original
+  contents.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected readers are AF_XDP developers and users
-  of netdev capability information. The in-tree YNL test displays both
-  `xsk-features` and `xdp-zc-max-segs`. [Userspace
-  consumer](/home/sasha/linux-cve/tools/net/ynl/tests/netdev.c:49)
-- **8.2 Record:** The issue arises when interpreting a capability query
-  or consulting the headers. The `dev-get` operations require no
-  `CAP_NET_ADMIN` flag. Creating an AF_XDP socket separately checks
-  `CAP_NET_RAW` in the relevant user namespace. Frequency of actual
-  misinterpretation is unknown. [Query registration](/home/sasha/linux-
-  cve/net/core/netdev-genl-gen.c:147) · [Socket
-  creation](/home/sasha/linux-cve/net/xdp/xsk.c:2201)
-- **8.3 Record:** **LOW severity.** The verified failure is incorrect
-  interface guidance. The submission and thread document no runtime
-  incident attributable to it.
-- **8.4 Record:** The benefit is concrete and limited to readers of this
-  interface. Regression risk is very low: the corrected spec validates,
-  the UAPI declarations preprocess identically, and kernel code
-  generation is identical.
+- **8.1 Record:** The affected population is users of the RTL8723CS SDIO
+  driver on hardware that retains the disabled state across reboot. The
+  Denver TAQ-102 is the verified example.
+- **8.2 Record:** The observed trigger is a warm reboot with the chip’s
+  power state retained. The author also tested loader-mode flash cycles.
+  Probe reaches the bug automatically. The available evidence
+  establishes neither prevalence across boards nor a direct unprivileged
+  trigger.
+- **8.3 Record:** **HIGH for affected users.** Probe aborts before
+  wireless hardware registration, leaving Wi-Fi unavailable. The cover
+  letter reports that disconnecting the battery cleared the wedged
+  hardware on the test board. [Hardware
+  report](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **8.4 Record:** **High benefit on affected hardware, low backport
+  risk.** Recovering a device that otherwise stays unusable across
+  reboot outweighs the risk of an additional bounded ready check. The
+  change is confined to one chip’s table, uses an established sequence,
+  and has direct hardware test evidence.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** In favor are two verifiable corrections to an existing
-  interface, a clean application, and successful generation checks. The
-  limiting evidence is low severity and the absence of a documented
-  application failure. Incident frequency and any differently worded
-  stable discussion remain unknown.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+- **9.1 Record:** Evidence for backporting includes a reproduced loss of
+  Wi-Fi, a matching local failure path, successful recovery on hardware,
+  the maintainer acknowledgment, matching sibling commands, and a clean
+  dry-run. The limitations are single-board test coverage and the new
+  ready check on every power-on. The exact origin of the retained SDIO
+  suspend state is unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Local implementation, UDP
-  selftest source, schema validation, and header regeneration support
-  the wording. |
-  | Fixes a real user-facing bug | PASS | The specification names the
-  wrong checksum layer and leaves the unit of a published limit
-  ambiguous. |
-  | Important runtime issue | FAIL | The demonstrated defect has low
-  severity. |
-  | Small and contained | PASS | +5/−4 across one specification and its
-  two header copies. |
-  | No new feature or API | PASS | Only two documentation values and
-  their generated comments differ. |
-  | Applies to this tree | PASS | Clean application and exact
-  regeneration on v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | All five commands match the
+8723D SDIO sequence. The author demonstrated recovery and repeated warm
+reboots. |
+| Fixes a real user-visible bug | PASS | The affected device fails probe
+before Wi-Fi registration. |
+| Fixes an important issue | PASS | The adapter can remain unusable
+across warm reboots. |
+| Small and contained | PASS | One file, one static table, 29 insertions
+and one deletion. |
+| No new feature or API | PASS | The patch uses existing commands to
+correct an existing power transition. |
+| Applies to this tree | PASS | Exact preimage match and successful `git
+apply --check` on `v7.3.6`. |
 
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The local stable rules exclude trivial edits *without user benefit*.
-  Correctly identifying a checksum field and defining a capability’s
-  unit provide that benefit. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The technical case supports inclusion in v7.3.6 on
-  documentation merit. It requires neither a runtime failure claim nor a
-  prerequisite patch.
+- **9.3 Record:** The applicable exception category is a hardware-
+  specific workaround. The reproduced probe failure also meets the local
+  stable rules’ ordinary real-bug criterion. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** Backport the candidate unchanged to this checkout. Its
+  technical merit stands independently of patch 2.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Path-limited subject searches located the upstream object through
-`v7.4-rc1`. `git show` and trailer extraction confirmed the subject,
-body, author, link, and sign-off. |
-| 2 | `git show --numstat --patch` verified every hunk and count.
-Parsed-YAML comparison isolated the two `doc` fields. `cc -E -P`
-comparisons verified identical declarations in both headers. |
-| 3 | Ran line-limited `git blame` on all three files, inspected the
-introducing commits and `e5c157f081abf`, and checked ancestry against
-`HEAD` and adjacent release tags. Path-limited file, subject, and author
-histories plus `MAINTAINERS` established the history and author role. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the two-message
-mbox. Direct web fetch failed and archive GETs returned HTTP 403,
-including a retry. A corrected `b4` archive query recovered the two
-subject matches. Stable-filtered queries returned the archive’s no-match
-HTTP 404. |
-| 5 | Semcode was unavailable. Source searches and direct reads traced
-netlink reporting, checksum dispatch, the UDP selftest, descriptor
-counting, and bind fallback. Stale sample and driver paths in initial
-searches were resolved against the checkout. |
-| 6 | Checked the Makefile, `git describe HEAD`, target lines, and path-
-limited history. Ran `git apply --check`, applied to temporary copies,
-regenerated the UAPI and kernel files, and compared outputs. The three
-checkout files remained clean. |
-| 7 | Checked subsystem ownership and the latest 20 path-limited
-specification commits. |
-| 8 | Inspected the YNL userspace consumer, Generic Netlink permission
-checks, AF_XDP socket creation, and the default segment limit of `1`.
-User incidence is **unverified**. |
-| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
-Validation covered documentation, code generation, and header
-preprocessing. No hardware test was run. |
+| 1 | Read the Makefile and exact HEAD tag. A path-limited mainline
+subject search located `43f6347e8bbe`. `git show` verified the subject,
+body, author, and four trailers. Initial sandbox startup failed because
+`/tmp` had exhausted its inodes. The repository reads succeeded on
+retry. The matching project had no memory directory. |
+| 2 | Compared the preimage and postimage blobs and checked `git show
+--stat`. Read the enable, disable, and activation tables and the masked-
+write and poll implementations. These verified the line count, five
+operations, LDO reversal, absence of an explicit disable-table `0x86`
+write, and bounded failure behavior. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and SDIO-
+binding commits, and tested ancestry against `HEAD` and release tags.
+`61a486bcd782` is absent from `v6.9` and present in `v6.10` and `HEAD`.
+Path-limited file and author logs, the companion diff, and `MAINTAINERS`
+verified history, authorship, review role, and dependency independence.
+|
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the six-message mbox and
+compared the mailed and committed hunks. Direct web access failed and
+web search returned no results. After initializing b4’s archive client,
+the report and series searches retrieved the thread. Both stable-
+specific searches returned 404/no match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads traced
+the ID binding, probe, interface start, efuse setup, 8051 branch, table
+interpreter, and error propagation. A field-by-field comparison verified
+the five-command 8723D match and the 8822B/8822C handshake matches. |
+| 6 | `git describe --exact-match HEAD`, `git rev-parse`, `git hash-
+object`, `git diff HEAD`, path-limited history, and `git apply --check
+--verbose` verified the target, identical preimage, and clean
+applicability. |
+| 7 | Read the rtw88 `MAINTAINERS` and Kconfig entries and the latest 20
+local subsystem commits to verify scope and activity. |
+| 8 | Cross-checked the author’s hardware results against the local
+power-ready poll and probe’s registration order. Severity and risk are
+assessments based on those findings. |
+| 9 | Read the checked-out stable rules, verified the candidate is
+reachable from the mainline ref, and checked the final diff for
+whitespace errors. The target source file remained unchanged. |
+
+**Unverified:** I did not build the kernel or independently repeat the
+hardware test. Other boards’ behavior, an unprivileged trigger, and the
+precise cause of the retained suspend state remain unverified. The
+decision rests on the documented hardware failure and recovery, the
+matching local code, and the verified patch applicability.
 
 **YES**
 
- Documentation/netlink/specs/netdev.yaml | 5 +++--
- include/uapi/linux/netdev.h             | 2 +-
- tools/include/uapi/linux/netdev.h       | 2 +-
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtw88/rtw8703b.c | 30 ++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/netdev.yaml b/Documentation/netlink/specs/netdev.yaml
-index 0562ba1f567aa..4303593e5003c 100644
---- a/Documentation/netlink/specs/netdev.yaml
-+++ b/Documentation/netlink/specs/netdev.yaml
-@@ -80,7 +80,7 @@ definitions:
-       -
-         name: tx-checksum
-         doc: >-
--          L3 checksum HW offload is supported by the driver.
-+          L4 checksum HW offload is supported by the driver.
-       -
-         name: tx-launch-time-fifo
-         doc: >-
-@@ -118,7 +118,8 @@ attribute-sets:
-         enum: xdp-act
-       -
-         name: xdp-zc-max-segs
--        doc: max fragment count supported by ZC driver
-+        doc: max buffer count per packet supported by ZC driver,
-+             including the head buffer
-         type: u32
-         checks:
-           min: 1
-diff --git a/include/uapi/linux/netdev.h b/include/uapi/linux/netdev.h
-index 35ff083221c71..9026e0414fbe0 100644
---- a/include/uapi/linux/netdev.h
-+++ b/include/uapi/linux/netdev.h
-@@ -58,7 +58,7 @@ enum netdev_xdp_rx_metadata {
-  * enum netdev_xsk_flags
-  * @NETDEV_XSK_FLAGS_TX_TIMESTAMP: HW timestamping egress packets is supported
-  *   by the driver.
-- * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L3 checksum HW offload is supported by the
-+ * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L4 checksum HW offload is supported by the
-  *   driver.
-  * @NETDEV_XSK_FLAGS_TX_LAUNCH_TIME_FIFO: Launch time HW offload is supported
-  *   by the driver.
-diff --git a/tools/include/uapi/linux/netdev.h b/tools/include/uapi/linux/netdev.h
-index 35ff083221c71..9026e0414fbe0 100644
---- a/tools/include/uapi/linux/netdev.h
-+++ b/tools/include/uapi/linux/netdev.h
-@@ -58,7 +58,7 @@ enum netdev_xdp_rx_metadata {
-  * enum netdev_xsk_flags
-  * @NETDEV_XSK_FLAGS_TX_TIMESTAMP: HW timestamping egress packets is supported
-  *   by the driver.
-- * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L3 checksum HW offload is supported by the
-+ * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L4 checksum HW offload is supported by the
-  *   driver.
-  * @NETDEV_XSK_FLAGS_TX_LAUNCH_TIME_FIFO: Launch time HW offload is supported
-  *   by the driver.
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8703b.c b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+index b5e7ae7ebd95a..956b5093b9af7 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8703b.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+@@ -187,11 +187,39 @@ static const struct rtw_pwr_seq_cmd trans_pre_enable_8703b[] = {
+ };
+ 
+ static const struct rtw_pwr_seq_cmd trans_carddis_to_cardemu_8703b[] = {
++	/* clear WL suspend enable and HW power down enable */
+ 	{0x0005,
+ 	 RTW_PWR_CUT_ALL_MSK,
+ 	 RTW_PWR_INTF_ALL_MSK,
+ 	 RTW_PWR_ADDR_MAC,
+-	 RTW_PWR_CMD_WRITE, BIT(7), 0},
++	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(7), 0},
++	/* withdraw the SDIO suspend request */
++	{0x0086,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_SDIO,
++	 RTW_PWR_CMD_WRITE, BIT(0), 0},
++	/* and wait for the interface to leave the suspended state */
++	{0x0086,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_SDIO,
++	 RTW_PWR_CMD_POLLING, BIT(1), BIT(1)},
++	/* disable WL suspend */
++	{0x0005,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_ALL_MSK,
++	 RTW_PWR_ADDR_MAC,
++	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(4), 0},
++	/*
++	 * take the 12H LDO back out of sleep mode, which the card-disable
++	 * transition put it into
++	 */
++	{0x0023,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_MAC,
++	 RTW_PWR_CMD_WRITE, BIT(4), 0},
+ 	{TRANS_SEQ_END},
+ };
+ 
 -- 
 2.53.0
 
