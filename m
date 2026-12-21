@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873892;
-	b=iD/0dT0YY3XcFmlrglSuwmc8oKlhuA6WdGvKMY5aMtp20VYC5FAUyU7YaH1EU9h16BFF
-	 XIpfTf320wWXMvKRokIrDiBPJQs7+fVJxZfpcvlOod5nOhp/25a8+zJ+BgrPmLbQDwCza
-	 ZCHJxEIzZPBAoCLG1TRRQgKJEzN/KPIJz6aPgjv4RHXq/OHfbVV+fL773aPHf8wP5Kbp2
-	 Y8+Wyc2PROh0ZWEvjuJPjeAgg/b9Aa9Q2jIPxWyk4Eb9kT3k6sVjwRY+DmMVsge4gefCp
-	 awCu05S8YxfI947648kNmP1BACERefGyCnUa97qQt3pqYcP1zizVMnCQQQTriZwfgBQ==
+	t=1797873888;
+	b=X5n4bLSoZLwiQXe6FHYcKm3X6q9wXOfYMqkBM9JjARP5bpHF85gWSbFHXGPonpbiCz+2
+	 1uzSIX1/7gRE8a/Gi9CqBNyZp5hn5FkjnFzHSEHNMnjzmK3txfu0t4UTI2RLfJ6WLrHSl
+	 GDoFKdvBNPUT5CpByrbOhr1l44leCAxLmeiOTkaFpj8vorgv8hjJK0UZel6NQbWgsH6dZ
+	 lEcNBIC0N+ELAb5w6tta+jcbyMyO1xeS/cIuglUEvRV8cfuio3h3UEKinFprU1GmDYken
+	 eg/dSO4FsXGK8ixEEnGhuPM0aM6zXwlHy56S1pjLaJ6a6bGB51PkpYs8N9Pj7PR2BpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
-	b=V0ocyTwEoYoQSYROsil+wl1SYa6njZb6wnw9w2LAdXE+NKL3cBsmQFsIzrmjJagTfpK5
-	 Iuq66eq+FmrMq02yQv3DeljUzTWUxwa/bfyX6gVIMYa8kl2WuEYAszpOXhSsxmO4YWkit
-	 6l5cmmtwdphW3CalYo3EyIRY1ZOA8lDDVZ+emVGrVUvQS+T84af84HeX+U8Eexwgeq9DO
-	 nq/HcdxCXABuiXgJi2akoq+YLmMJPEzZGUw+bn2x59kepU10SqLrZM25vipTYsP1NoYRa
-	 8JhIVn8qlgBNX154Kc0UIibX9eiTUtuimY237PzFoS9jAXfIvCuoK2d5GzPNoka9LtA==
+	bh=MizLeqPOX4MZCFU4q6Am1LssbYlq/k3rp4bEphF4fLM=;
+	b=BgFMAxbA0vL2M1tvk3RePLHZ3tK1+gqy9reVZ2BwivDKS36IGi00cjMAZyQeuBOj5sY9
+	 X15cysc1b4byxXhr5AZhzXzpjRDfCWfkRxkw9ct1ii7HtFxztQMNCU07TfHk//7hgpkLY
+	 oxfPjrqUjp5rVAk1+2S1B3IQuQoHvJpf1h81ELclajsMnIj5LiQJZeEWYGzS7AvC+uCU5
+	 fDCjFOWVLcriFrnbu8K9TtItJQilBPucbITg7qQHXwYbzQm2xmTR8lOLSQRLr9v3QZpiO
+	 POKjZlWYhj15n+YcRS/s217fPSUgm04ButXmET9IT2veTPKUMLgE9iPKZSJKxN0/8YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahIcMCtv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597B60C8560;
-	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70524608793C;
+	Mon, 21 Dec 2026 17:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1263E1F000DB;
-	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahIcMCtv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B55C1F00AE7;
+	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873891;
-	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
+	s=k20260515; t=1797873888;
+	bh=MizLeqPOX4MZCFU4q6Am1LssbYlq/k3rp4bEphF4fLM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KB0Oib1jbzrKUi9L3DC0cNVe5yTcPA8fXtX/9sUHXSI+5fhYl/jT8ODKxpwdxec7g
-	 DDkrU4L9+5J7xqvzoX7KcOEeU7n9rOUszvDcpkpMLv4x1ZhMf2O3BDvw8x0AWaUWKw
-	 ly7f5C4yHITcSz76glvUAbA8TjYy9m60GuUSWfRAbRIxjXPvjoXxc02gOE4BeVYZEL
-	 B3QnRZldKlcnl/1HgKJYT8SF6eyfbkGprCqmtT+VION2ShoU4vbHJoWbRtatdm9WmM
-	 gHCCMY0Q2YiPVKiPhojfLUBvMvauzdcuI945MMuqlG8U+5dLbEqfyI501V71W1K2nj
-	 D42bhTS22fp+g==
+	b=ahIcMCtvmOX6nia7g+/i/otLa/hKXRz7fZyt2P8iDoS+KlsI28zgQe6irRukcw8NQ
+	 qh5M95oNgKS13KU3GbKnVRKGiMFDOROsMU+Nv+MJit4sr4umhqEpHx2/4hMdyqVSG+
+	 0skhHIGu2h2y38unGBiq/6XY4DB6SWwtn7fWVDYNa2iXysRbvfT1HVjfw06pGCGtG0
+	 DSzs9rJaIOsNLZtO2pNM70O40f4QN32GvAXPqfWux0zp13w+TaapemYxtHuZYMnhyV
+	 VL0VWqU3FhvfPSMMWYwv69bHXhTXt5bayGQ0/bMgz568G17JTPZ8uUQZkpC8IxX71W
+	 N39IsiWzB9iLw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	stefanr@s5r6.in-berlin.de,
-	linux1394-devel@lists.sourceforge.net,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] firewire: core: consolidate lock scopes for event waiting in dequeue function
-Date: Mon, 21 Dec 2026 11:54:51 -0500
-Message-ID: <20261221171316.1184659-376-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: tests: fix stack variable bug
+Date: Mon, 21 Dec 2026 11:54:49 -0500
+Message-ID: <20261221171316.1184659-374-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,339 +74,245 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit e64f2d4de1f344b84c0fa0bebf3102a8fac48b33 ]
+[ Upstream commit a919316bbb700d44baf9cdbf78666bce24261bc8 ]
 
-Current implementation uses the spinlock in the card structure to
-serialize accesses to the event list. The dequeue_event() function yields
-the CPU while waiting for the condition to become true, but checks the
-list without acquiring the spinlock. It acquires the spinlock when
-operating the list, however it assumes that the list has at least one
-entry.
+The code in mac80211 assumes that BSS entries are
+allocated together with the struct ieee80211_bss
+internal data, but the test didn't do that, which
+with clang 23 resulted in a KASAN splat here. Fix
+the code to properly have both structs.
 
-This can cause problems when multiple threads execute read(2) system calls
-concurrently, since the list can become empty after rescheduling but before
-the list operation, depending on the scheduling order of the two threads.
+Fix the allocation while at it, should be the ies
+struct size, not the cbss.
 
-Use a wait_event variant that reacquires the lock after being
-rescheduled, before checking the condition.
-
-Link: https://lore.kernel.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Link: https://patch.msgid.link/20261013151329.b8135eb40430.I97a6cb689fbc19903c78e2f6dfe37bdc2117b605@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e64f2d4de1f34` to the checked-out v7.3.6 tree with one
-adjustment.** Take `client->lock` across the wait-condition check and
-event removal. After the wait succeeds, use `if
-(list_empty(&client->event_list))` for the `-ENODEV` branch. At that
-point the lock is held, so an empty queue means shutdown satisfied the
-wait. This closes the concurrent-read race and lets applications drain
-events queued before device removal.
+# wifi: mac80211: tests: fix stack variable bug — backport review for
+v7.3.6
 
-### Phase 1 — Commit message
+**Verdict: YES.** This fixes a stack out-of-bounds read in a mac80211
+KUnit test. With clang 23 and KASAN, the read produces a KASAN report,
+and that fails the test. The fix only touches test code, applies cleanly
+to this tree, and cannot change the behaviour of a running kernel. It
+does nothing for production wifi users. Its value is that the stable
+tree's own test suite passes again.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`firewire: core` · `consolidate`.** The stated intent is to
-check event availability and remove the event under the same lock. |
-| 1.2 | The complete trailers are `Signed-off-by: Takashi Sakamoto
-<o-takashi@sakamocchi.jp>` and the [submission link](https://lore.kernel
-.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp). There is no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-stable `Cc` trailer. |
-| 1.3 | The author describes concurrent reads observing an available
-event before either reader has secured it. The message gives no affected
-version, observed crash, or stack trace. It calls the lock a card lock.
-The code identifies it precisely as `client->lock`, which protects the
-per-open event queue. |
-| 1.4 | This is a synchronization fix behind a refactoring-style
-subject. The old critical section protects removal but leaves a gap
-between determining that an event exists and taking it. |
+## Phase 1: Commit message
+- **1.1 Record:** subsystem `wifi: mac80211: tests:`; verb "fix"; the
+  intent is to fix a stack-variable misuse in the `determine_chan_mode`
+  KUnit test.
+- **1.2 Record:** the only tags are `Link:
+  https://patch.msgid.link/20261013151329...@changeid` and `Signed-off-
+  by: Johannes Berg` (the mac80211 maintainer). There is no Reported-by,
+  Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Record:** mac80211 assumes a `cfg80211_bss` is allocated
+  together with its private `struct ieee80211_bss` (`cbss->priv`). The
+  test put a bare `cfg80211_bss` on the stack. Built with clang 23,
+  KASAN reports the resulting read. A second, harmless issue: the IEs
+  buffer was sized with `sizeof(cbss)` where `sizeof(*cbss.ies)` was
+  meant.
+- **1.4 Record:** the commit says openly that it is a fix, and it fixes
+  a real out-of-bounds read. It is not a hidden fix.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
+- **2.1 Record:** one file, `net/mac80211/tests/chan-mode.c`, +11/-8,
+  all inside `test_determine_chan_mode()`. It is a single-function test
+  fix.
+- **2.2 Record:**
+  - **Hunk 1:** the stack `struct cfg80211_bss cbss` becomes an
+    anonymous struct `{ cbss; internal; }`, so the memory at
+    `cbss->priv` is now real storage.
+  - **Hunk 2:** the IEs allocation is sized as `sizeof(*bss.cbss.ies)`,
+    and every reference is renamed to `bss.cbss`.
+- **2.3 Record:** this is a stack out-of-bounds read.
+  `ieee80211_determine_chan_mode()` (`net/mac80211/mlme.c:1183`) does
+  `bss = (void *)cbss->priv` and reads `bss->vht_cap_info`
+  (`mlme.c:1210`). `priv[]` is a flexible array at the end of
+  `cfg80211_bss` (`include/net/cfg80211.h:3284`), so the test read stack
+  memory past the variable. Without KASAN, `vht_cap_info` takes garbage
+  from the stack.
+- **2.4 Record:** the fix is obviously correct. It is the same layout
+  cfg80211 uses for real allocations. Regression risk is nil, because
+  the code is only built with `CONFIG_MAC80211_KUNIT_TEST`.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/firewire/core-cdev.c`, with **17 additions
-and 9 deletions**. Only `dequeue_event()` changes. |
-| 2.2 | The single hunk replaces the unlocked wait with
-`wait_event_interruptible_lock_irq()`. A reader holds the client lock
-while checking the condition, releases it to sleep, reacquires it on
-waking, and retains it through removal. Signal and shutdown exits
-unlock. The event copy and free occur after unlocking. |
-| 2.3 | The old code allows another reader to consume the last event
-before removal. `list_first_entry()` requires a nonempty list. Violating
-that precondition causes the dequeue path to treat the queue head as
-part of an event and operate on it. That is a concrete kernel-memory
-correctness bug. |
-| 2.4 | The locking change is correct. The submitted hunk also gives
-shutdown unconditional priority over queued events. On v7.3.6, those
-events remain readable, and `poll()` can report both readable and hung
-up. The one-line adjustment preserves that behavior. [Local dequeue
-implementation](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:352)
-· [Local poll implementation](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:1966) |
+## Phase 3: Git history
+- **3.1 Record:** the test was added by b46524b57afdd ("wifi: mac80211:
+  tests: add tests for ieee80211_determine_chan_mode", Feb 2025, v6.15
+  cycle). It is present in this tree, and the bug has been there since
+  then.
+- **3.2 Record:** there is no Fixes: tag. The logical culprit is
+  b46524b57afdd, which is in this tree.
+- **3.3 Record:** local history of the file is b46524b57afdd,
+  75575e2d252af, 0cfff13c94cb5 and d3ea22270d7c0. Mainline also has
+  8a673c89441d7 ("use assign_bit() where applicable"), which this tree
+  lacks. It only changes the far-away strict-bit lines, and the fix does
+  not need it.
+- **3.4 Record:** the author is Johannes Berg, the mac80211 maintainer.
+- **3.5 Record:** there are no dependencies, and the patch is
+  standalone.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` found a single v1 posting, "[PATCH wireless-
+  next] wifi: mac80211: tests: fix stack variable bug", on 2026-10-13.
+  The thread has no replies and no NAKs. It was routed to wireless-next,
+  not wireless.
+- **4.2 Record:** the maintainer posted it and applied it himself.
+- **4.3 Record:** there is no external bug report. The KASAN splat is
+  described only in the commit message.
+- **4.4 Record:** it is not part of a series.
+- **4.5 Record:** no stable discussion was searched for separately. The
+  thread has no stable nomination.
 
-| Step | Record: |
-|---|---|
-| 3.1 | `2603bf219e9be` introduced the race by replacing a counting
-semaphore with the unlocked queue predicate. It also introduced the rule
-allowing queued events to drain on shutdown. It is absent from v2.6.21,
-present by v2.6.22-rc1, and an ancestor of this checkout. The first
-final release containing it was **v2.6.22**. |
-| 3.2 | There is no `Fixes` trailer to follow. Inspection of the
-introducing diff established the origin independently. Later blame
-entries `2dbd7d7e2327b` and `4f1f91aeca50c` renamed a variable and
-converted the removal lock to a scoped guard, respectively. Both
-retained the race. |
-| 3.3 | The preceding upstream change, `ab2a823af3d4b`, tests the layout
-of the bus-reset event structure. It is independent of dequeue locking.
-The later client-mutex conversion, `930960ee371ed`, builds on the
-candidate and is unnecessary for this backport. |
-| 3.4 | Takashi Sakamoto is the listed FireWire subsystem maintainer.
-His nearby commits cover FireWire cdev locking, `GET_INFO`, and event-
-layout tests. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:10174) |
-| 3.5 | The candidate references no prerequisite commit. The client
-spinlock, wait queue, and lock-aware wait helper all exist locally. The
-fix can stand alone. |
+## Phase 5: Code semantics
+- **5.1 Record:** the only modified function is
+  `test_determine_chan_mode()`.
+- **5.2 Record:** it is called only by the KUnit framework, via
+  `KUNIT_CASE_PARAM`.
+- **5.3 Record:** it calls `ieee80211_determine_chan_mode()`, which is
+  exported under `EXPORT_SYMBOL_IF_MAC80211_KUNIT` (`mlme.c:1451`).
+- **5.4 Record:** userspace cannot reach this code. It runs only when
+  the mac80211 KUnit suite runs. `MAC80211_KUNIT_TEST` defaults to
+  `KUNIT_ALL_TESTS`, so kunit CI configurations build it.
+- **5.5 Record:** the production callers pass real BSS entries allocated
+  by cfg80211 with `priv` storage, so the bug exists only in the test.
 
-### Phase 4 — Mailing list
+## Phase 6: Local tree
+- **6.1 Record:** the tree is v7.3.6. The test file and the buggy stack
+  `cbss` are present (`chan-mode.c:156`).
+- **6.2 Record:** `git apply --check` of the upstream commit
+  (a919316bbb700) passes cleanly.
+- **6.3 Record:** no equivalent fix is present.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. It found one
-revision, **v1**, dated September 20, 2026. The archived thread contains
-the submission and the maintainer’s reply recording application to `for-
-next`. Neither message contains an objection, independent test result,
-or stable nomination. [Original submission](https://lore.kernel.org/r/20
-260920104745.212753-1-o-takashi@sakamocchi.jp) · [Maintainer’s
-reply](https://lists.openwall.net/linux-kernel/2026/09/21/160) |
-| 4.2 | `b4 dig -w` identified Sakamoto,
-`linux1394-devel@lists.sourceforge.net`, and `linux-
-kernel@vger.kernel.org`. The maintainer authored the patch. The thread
-contains no independent review. |
-| 4.3 | The `Link` leads to the patch submission. I found no separate
-incident report in the thread. The number of affected users and any
-crash observed in the field are unverified. |
-| 4.4 | `b4 dig -a` identified a standalone `[PATCH]`. The adjacent
-event-layout KUnit change came from a different submission. |
-| 4.5 | The stable archive returned “No results found” for the subject
-phrase. Broader archive queries encountered HTTP 403 or 503, so prior
-stable discussion under another subject remains unverified. |
+## Phase 7: Subsystem
+- **7.1 Record:** the file is mac80211's KUnit tests. Criticality is
+  PERIPHERAL, since this is test code.
+- **7.2 Record:** mac80211 is actively developed.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1 Record:** only people who run the mac80211 KUnit tests are
+  affected, mostly CI and distribution test pipelines.
+- **8.2 Record:** the trigger is running the suite on a KASAN build
+  compiled with clang 23, which has been released. Without KASAN, the
+  test still reads uninitialized stack memory.
+- **8.3 Record:** the KASAN report fails the running KUnit test
+  (`fail_non_kasan_kunit_test()`, `mm/kasan/report.c:186`), giving a
+  false test failure on stable. Severity is LOW to MEDIUM, and test-
+  only.
+- **8.4 Record:** the benefit is a stable tree whose KUnit suite passes
+  and has no undefined behaviour in its tests. Risk is essentially zero.
+  The ratio is favourable.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `dequeue_event()` is the only modified function. |
-| 5.2 | Its sole direct caller is `fw_device_op_read()`, the registered
-FireWire character-device `.read` operation. `open()` creates one client
-per open file description and stores it in `file->private_data`.
-Concurrent readers sharing that file reach the same queue. |
-| 5.3 | `queue_event()` appends under `client->lock` and wakes the wait
-queue. The new wait helper reacquires that same lock before rechecking.
-`fw_device_is_shutdown()` reads the atomic device state. The dequeue
-path removes an event under the lock, then calls `copy_to_user()` and
-`kfree()` outside it. [Queue producer](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:334) · [Wait helper](/home/sasha/linux-
-cve/include/linux/wait.h:1098) |
-| 5.4 | The verified path is `read(2)` → `ksys_read()` → `vfs_read()` →
-`fw_device_op_read()` → `dequeue_event()`. The VFS file-position lock
-does not serialize reads on this character device. [VFS read
-dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [File-position
-locking](/home/sasha/linux-cve/fs/file.c:1227) |
-| 5.5 | `fw_device_op_poll()` also checks queue availability, but only
-to report readiness. Device removal wakes readers without draining their
-queues. Together these paths establish why queued events can coexist
-with shutdown and remain visible to `poll()`. [Removal
-wakeup](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:460) ·
-[Device shutdown](/home/sasha/linux-cve/drivers/firewire/core-
-device.c:939) |
+## Phase 9: Synthesis
+- **For:**
+  - It fixes a real out-of-bounds read.
+  - A KASAN report with a released compiler fails a test that ships in
+    7.3.y.
+  - The maintainer wrote it.
+  - It is small, applies cleanly, and has no runtime risk.
+- **Against:**
+  - Production kernels are unaffected.
+  - The maintainer sent it to wireless-next without a stable tag.
+- **Unresolved:** I couldn't check whether non-clang-23 builds hit the
+  same splat.
 
-### Phase 6 — Local applicability
+**Stable rules (9.2):**
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the unlocked availability check and separately locked
-removal. [Affected lines](/home/sasha/linux-cve/drivers/firewire/core-
-cdev.c:359) |
-| 6.2 | `git apply --check --verbose` passed. I compiled both the
-submitted hunk and the adjusted backport as x86-64 `core-cdev.o` objects
-against the checkout’s prepared headers. The adjustment addresses
-behavior, with no textual conflict to resolve. |
-| 6.3 | Path-limited history and direct inspection found no equivalent
-dequeue fix in `HEAD`. The local config has FireWire disabled, but the
-affected code is present and selectable for builds of this tree. |
+| # | Criterion | Result | Evidence |
+|---|-----------|--------|----------|
+| 1 | Obviously correct | PASS | Same layout cfg80211 uses for real BSS
+entries |
+| 2 | Fixes a real bug | PASS | Stack out-of-bounds read; KASAN reports
+it and the KUnit test fails |
+| 3 | Important issue | PASS (low bar) | Test correctness only, no
+runtime crash |
+| 4 | Small and contained | PASS | +11/-8 lines, one test file |
+| 5 | No new features | PASS | None added |
+| 6 | Applies to this tree | PASS | `git apply --check` is clean |
 
-### Phase 7 — Subsystem
+**Exception category (9.3):** this is close to a build/test fix for a
+newer compiler.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** This is the FireWire character-device interface
-used by IEEE 1394 userspace drivers. [Stable ABI
-documentation](/home/sasha/linux-cve/Documentation/ABI/stable/firewire-
-cdev:6) |
-| 7.2 | The subsystem is actively maintained. Recent local history
-includes fixes for split-transaction locking, isochronous resource
-management, and big-endian source bus ID handling. The dequeue bug
-itself dates to the original release of this ABI. |
+## Verification
+- [Phase 1] Read the commit message of a919316bbb700: only Link: and SoB
+  tags.
+- [Phase 2] `mlme.c:1183` and `mlme.c:1210`: confirmed the `cbss->priv`
+  cast and the `bss->vht_cap_info` read. `cfg80211.h:3284`: confirmed
+  `priv[]` is a flexible array, so the stack variable has no storage
+  behind it.
+- [Phase 3] `git log -- chan-mode.c`: the test came from b46524b57afdd
+  (Feb 2025) and is in this tree. 8a673c89441d7 (`assign_bit`) is not in
+  this tree (`merge-base --is-ancestor` returned 1), and the fix does
+  not need it.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: one v1 posting to wireless-next,
+  a one-message thread, no replies, no stable nomination.
+- [Phase 5] Kconfig: `MAC80211_KUNIT_TEST` defaults to
+  `KUNIT_ALL_TESTS`. `mm/kasan/report.c:186`: a KASAN report fails the
+  current KUnit test.
+- [Phase 6] `git describe` reports v7.3.6. `git apply --check` (default
+  and `-C1`) is clean.
+- UNVERIFIED: whether the splat also shows up with gcc or older clang
+  (the commit names clang 23 only).
 
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are applications with a readable FireWire device
-file on kernels built with `CONFIG_FIREWIRE`. Independently opened files
-have separate client queues. |
-| 8.2 | The race requires overlapping reads on the same open file
-description while the available queue can be exhausted. The read handler
-has no capability check, so a caller with device-file access can reach
-it without an additional privilege. Its frequency in deployed systems is
-unverified. |
-| 8.3 | **CRITICAL potential severity.** An empty-list dequeue can
-corrupt kernel list state and pass an invalid event pointer into
-subsequent processing. The code establishes the invalid operation. An
-actual panic or security exploit was not verified. |
-| 8.4 | **High benefit for affected users, low backport risk with the
-adjustment.** The fix prevents invalid queue operations in a userspace-
-reachable path. The remaining critical section ends before the userspace
-copy. The submitted hunk’s main regression risk is concrete: it makes
-queued events unreadable at shutdown. |
-
-### Phase 9 — Synthesis
-
-**9.1 · Record:** The evidence for backporting is a long-standing
-reachable race, a violated list precondition, an existing lock designed
-to protect this queue, and a small change that applies and compiles
-locally. The evidence against a verbatim cherry-pick is the verified
-shutdown behavior change. Independent runtime testing on FireWire
-hardware, field incidence, and broader stable-list discussion remain
-unverified.
-
-**9.2 · Record:** The stable criteria apply as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
-
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL as submitted.** The shutdown
-regression is observable in a focused test. The adjusted form compiled
-and matched v7.3.6 in all four modeled queue/shutdown states. Hardware
-concurrency testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS.** Concurrent reads share
-the queue and can invalidate the old availability check. |
-| 3. Important issue | **PASS.** Removing from an empty queue can
-corrupt kernel memory. |
-| 4. Small and contained | **PASS.** One function, 17 additions, 9
-deletions. |
-| 5. No new feature or API | **PASS.** The adjusted backport uses the
-existing wait API and preserves the local read behavior. |
-| 6. Applies to this tree | **PASS.** Clean application and successful
-object builds against v7.3.6. |
-
-**9.3 · Record:** No exception category applies. This qualifies as a
-driver synchronization and memory-correctness fix.
-
-**9.4 · Record:** Backport the locking change to v7.3.6 with the locked
-`list_empty()` test. That gives stable users both guarantees: each
-dequeued event belongs to one reader, and queued events remain readable
-after shutdown.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master` and inspected the
-full commit message, author, and trailers. Checked its lock description
-against `struct client` and `queue_event()`. |
-| 2 | Read the complete diff, `--numstat`, wait macros, list helpers,
-and poll implementation. Verified the lock boundaries, empty-list
-precondition, and change in shutdown priority. |
-| 3 | Ran line-limited blame, inspected the introducing and intervening
-commits, and checked ancestry against v2.6.21, v2.6.22-rc1, v2.6.22, and
-`HEAD`. Read the v2.6.22 implementation directly. Checked path-limited
-file and author history, the neighboring KUnit change, the later mutex
-conversion, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages in
-the saved thread. Direct web access to lore failed, but the maintainer
-reply was also available through an archive mirror. The exact stable-
-subject query returned no results. Broader searches were inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace character-device registration, open, VFS dispatch, read, queue
-insertion, device shutdown, wakeup, poll, and release. Checked VFS file-
-position locking and searched neighboring FireWire list operations. |
-| 6 | Verified the tag, commit, Makefile version, local source, config,
-and path history. Ran the clean-apply check. Built both patch variants
-in temporary directories and verified both ELF objects. The checkout’s
-reviewed source files had no diff afterward. |
-| 7 | Read FireWire Kconfig, Kbuild, the stable ABI documentation, and
-the latest 20 local subsystem commits to verify build scope, userspace
-exposure, and maintenance activity. |
-| 8 | Compared the extracted dequeue function from v7.3.6, the submitted
-patch, and the adjusted patch in a userspace harness with stubbed kernel
-primitives. Tested empty and queued states with the device live and shut
-down, modeling interruption for the empty/live wait. Only the submitted
-form refused the queued shutdown event. The harness did not exercise
-scheduler concurrency. No FireWire device was available for a hardware
-test. |
-| 9 | Compared the code, application check, object builds, and
-behavioral test results with the local stable rules. The recommendation
-relies on the verified race and shutdown behavior. |
+This is a zero-risk fix confined to test code, for a real stack out-of-
+bounds read in a test that ships in this tree. It applies cleanly and
+keeps the mac80211 KUnit suite passing on KASAN builds with current
+compilers.
 
 **YES**
 
- drivers/firewire/core-cdev.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ net/mac80211/tests/chan-mode.c | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
-index 664952a67a11a..d00bb11706249 100644
---- a/drivers/firewire/core-cdev.c
-+++ b/drivers/firewire/core-cdev.c
-@@ -356,19 +356,27 @@ static int dequeue_event(struct client *client,
- 	size_t size, total;
- 	int i, ret;
+diff --git a/net/mac80211/tests/chan-mode.c b/net/mac80211/tests/chan-mode.c
+index ab7d38ef6a3a1..55bf4b528b639 100644
+--- a/net/mac80211/tests/chan-mode.c
++++ b/net/mac80211/tests/chan-mode.c
+@@ -153,8 +153,11 @@ static void test_determine_chan_mode(struct kunit *test)
+ 		.mode = params->conn_mode,
+ 		.bw_limit = params->conn_bw_limit,
+ 	};
+-	struct cfg80211_bss cbss = {
+-		.channel = &t_sdata->band_5ghz.channels[0],
++	struct {
++		struct cfg80211_bss cbss;
++		struct ieee80211_bss internal;
++	} bss = {
++		.cbss.channel = &t_sdata->band_5ghz.channels[0],
+ 	};
+ 	unsigned long userspace_selectors[BITS_TO_LONGS(128)] = {};
+ 	u8 bss_ies[] = {
+@@ -231,18 +234,18 @@ static void test_determine_chan_mode(struct kunit *test)
+ 	if (params->userspace_selector)
+ 		set_bit(params->userspace_selector, userspace_selectors);
  
--	ret = wait_event_interruptible(client->wait,
--			!list_empty(&client->event_list) ||
--			fw_device_is_shutdown(client->device));
--	if (ret < 0)
--		return ret;
-+	// After the following block, the event pointer above is guaranteed to have a correct value.
-+	{
-+		spin_lock_irq(&client->lock);
+-	rcu_assign_pointer(cbss.ies,
++	rcu_assign_pointer(bss.cbss.ies,
+ 			   kunit_kzalloc(test,
+-					 sizeof(cbss) + sizeof(bss_ies),
++					 sizeof(*bss.cbss.ies) + sizeof(bss_ies),
+ 					 GFP_KERNEL));
+-	KUNIT_ASSERT_NOT_NULL(test, rcu_access_pointer(cbss.ies));
+-	((struct cfg80211_bss_ies *)rcu_access_pointer(cbss.ies))->len = sizeof(bss_ies);
++	KUNIT_ASSERT_NOT_NULL(test, rcu_access_pointer(bss.cbss.ies));
++	((struct cfg80211_bss_ies *)rcu_access_pointer(bss.cbss.ies))->len = sizeof(bss_ies);
  
--	if (list_empty(&client->event_list) &&
--		       fw_device_is_shutdown(client->device))
--		return -ENODEV;
-+		int ret = wait_event_interruptible_lock_irq(client->wait,
-+			!list_empty(&client->event_list) || fw_device_is_shutdown(client->device),
-+			client->lock);
-+		if (ret < 0) {
-+			spin_unlock_irq(&client->lock);
-+			return ret;
-+		}
-+
-+		if (fw_device_is_shutdown(client->device)) {
-+			spin_unlock_irq(&client->lock);
-+			return -ENODEV;
-+		}
+-	memcpy((void *)rcu_access_pointer(cbss.ies)->data, bss_ies,
++	memcpy((void *)rcu_access_pointer(bss.cbss.ies)->data, bss_ies,
+ 	       sizeof(bss_ies));
  
--	scoped_guard(spinlock_irq, &client->lock) {
- 		event = list_first_entry(&client->event_list, struct event, link);
- 		list_del(&event->link);
-+
-+		spin_unlock_irq(&client->lock);
- 	}
- 
- 	total = 0;
+ 	rcu_read_lock();
+-	elems = ieee80211_determine_chan_mode(t_sdata->sdata, &conn, &cbss,
++	elems = ieee80211_determine_chan_mode(t_sdata->sdata, &conn, &bss.cbss,
+ 					      NULL, 0, &chanreq, &ap_chandef,
+ 					      userspace_selectors);
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
