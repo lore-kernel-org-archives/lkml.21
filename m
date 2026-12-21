@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888447;
-	b=5BkVQixXZ+Yp95Bbc77fXtKVMXWH4detZHbcdHDi4KpaUVvbbAdNHXS1Zbsd4pz4ibSf
-	 Ao2kFDXaZvC+5mbKLtBdlXmHOvywA3g2GbxuiyzLpgS2kXLP5sBqWCDwtN7LkuaWsdfh4
-	 edHhinvq4bdMZKaPxNBZXWD1DQ6BObU4ZZH1Q/kJAstb8atOSCY4ihrU9J0mK+caBnrd0
-	 ecxiL47aQgN+laB/KuvlfrKMxnYIsPaGXHJeZfmz2/vYjhHhZ6k+1wxhz7y7B99LxZMCj
-	 +ylG9cf3dvsEPQQWLkmulReCTI4Bntsg9DaybhQS29Ti8/NqRvx9n9M66aydzoVZDCA==
+	t=1797888511;
+	b=pO1kbp9+I9HyIj34eX9HVfTxCMpwu67bJYi+Zpmz6Glx0N8waeHJZ+DJqfZGQFhWcgrt
+	 4m6IjNtzJYsOkC7qgywp5BC/QpTaR6rBP9lBMeZXX4KqND/vJYaBIuY5aHQgKtVGYm5Dz
+	 1zKKG0ayCqGrQYxLmBMMotQgI9FBfwy8D52XeMZfUmNs3iwjUtn6wXicMER8K01RwoDFy
+	 jVP3GEL9rFxetbkE/M8NN1L2B/JOTb9vmAFJwHdprgZefxXUtxpBUGYtS1zJSxTH4wAfV
+	 k9RRhgCU2sPsT2BgwQnV/gO8zTujZwt7fS39k68HJnkhr4yV2vCYZsqK3hk+O0olc0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Zxv40AMBfS5OsWOYAenjX4vD+JmH7ZefN6JPDMwt0Cc=;
-	b=SxAB0WLpK1pGPdSUCbZkZCCLo+DedFr3pF9NHAA6pk0Dc3xCDVghdE27A8SndZGijI5y
-	 bhQUNasm14V4QO5y5sRlNFXuXuED9GNDQaisfL9eTzxryLBW13Jd63Sy6qZPKIsJuaGlS
-	 0jxDOaHiC574HwNHu8zuxzehrPlTn8ZORFtfR2s+jY72sBW6udSfMFuXoW4hq6oJAHX8y
-	 P9BJprH17nm3XD4/6F//FZ81VKRr9orbbQ+v43Es72QxEW6/l0v7zO3gSVbQHe3EiNx4t
-	 fUIhSNc0nmEn2esyBkUBUVEPBv6eDREscFUA7Rk+JrdM++p57ZGmhfsWtjHIb0dFBWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888511;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Rv+jAwc87thr2p1KJQcOd5a7PYiuCyvt0Rkuoe3gkdg=;
+	b=jBH2VQZmbEpnIcc9x/f7eNDjT4kxSEVMIMxdOQv/O51q12uGCnNysru5bSILAnnQG8kM
+	 GsUlqOlCyL9iNi/pksLcqzeMRqS7CblV+U/ba6/TYQp5k7P/Ig1LBqNaFKBnAWxyq4lUO
+	 zVpSVzsAxks3cA3wLllU71JN+acY0ybue9X2HKVTe7m/h6rDgV4cX+xzNrjhcPOl6+hjK
+	 0LCVyIwXu7SiYEc8pLKlFa9AYTfz52REPfZjRobW+cuMN7Mj5/G79+wa4o+erJ1F6so1W
+	 48rsviSF85b1X9Gr/2kjMtvGmedyi5rJUms3PibQ8rVTh3onKAehD1PwSEudJBvqf2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxfoundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=L2SIa5bD;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkf8Se6W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0C4606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0C4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B23606A31A;
+	Mon, 21 Dec 2026 21:28:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=L2SIa5bD
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8633b750a12so98541a34.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:27:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797888445; x=1798493245; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zxv40AMBfS5OsWOYAenjX4vD+JmH7ZefN6JPDMwt0Cc=;
-        b=L2SIa5bDjQLxu3ats6z67arsX2eQos+tQ0hXDl+nphi/9H2SktioMMMXJMgiudq0Us
-         lSyDFsbJGx5JPrDkctdWwFv90GdVo/I/6nPgCtmXiY5GICCUkkQK543XdzfKpbz92RSc
-         BGA0VVh6FeVDsbOsGyhZsh4fwYXU33pCRkPVE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797888445; x=1798493245;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zxv40AMBfS5OsWOYAenjX4vD+JmH7ZefN6JPDMwt0Cc=;
-        b=Gv72vlJPpbIepab1kmrNCgSOc9hb16bj7zGp2YfTGmybWqQhnbarE6+uj/JtrSFmia
-         Dtg9TiZd9mABpW9Y0Hxfs8ui1c2d51CbnbAtDtfEKxuAmDm2kB5tlcRED+83adeDVPyG
-         fhBy9m+98UBz1c7XI7m0Bra2Wm5+zb7QDmXin8M+gCG0AGw4ujSmGhmm0ytk1tw/N8eU
-         zpdYSQfzRWxTIEEsz3s40IhbETk9Opcj95StH0MqeJXg5DWPOUdMBn8d0g3s6A85b5pi
-         8Qg+LPpTJJgAXiPZsIGhVgj9zYpHiO9Xvx0LEzV3p+O6His/dpbMQ0moKkqz1Isud3wF
-         YVkg==
-X-Forwarded-Encrypted: i=1; AL+hErEXdf1uOq0IDcTnkspXIBJDnJw8Rvqq6X5+AfXFYgdcKm6mm672OFWHoiBZRxPnfbKocYcQwFz65RmBDdo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUXL5nk3F3rB9yymU2CR9Kvul716oAAE6YYbS1qlXXTe8b5pBL
-	6Rr3VITxQ9oCN9dH2W34XSm3qtnGim/VUBNfB7lN8dr3wcbNm5kjT2H6xYrjU3LRT5w=
-X-Gm-Gg: AZFdTZcZ9BwGIf0OOWyOKXZ+4EaCg4vrK+7ghyK+l/UfIlMm19dD8SPKOklIIbJBPXj
-	6EBT6UIff9qOV4U4p6aLYZeYtp7L5/4rdVPkWMDVpTOALscudXzV7Wqa+DhbISyGVrLkEsxc8ju
-	02OU6vAEYIz/r3P7CQzDv5jEY9FzptU3sn4KRxHc8/7hEfOMb6mvQ9TMb31FtKDy02fP2azD8ZZ
-	XJL0NGHkBUVrx9LphNV7s1DIhpcaG5cGVy28x99jLPQNS3eUNJcypZLvEUM2haB3NEGa6SVja9P
-	nRffEmQKQx80f2CjsP25zsS8H9bHaFT5YAse39OGhk/mFE+vA5B0NduAphxbrlz6/z/aBv9cMIU
-	IKwxhLU3gQZILHYyQnLYd0ywZ0ahigZsir9dETw5rQ7WW6Y5kgEpDcOM9CIVLP5zWlXn8199+RR
-	eqltP2P+h2WuTcMD7lwTE3fLZMjV+hzKPh7PRndObwB5k6/zPwuVJwfNJFYPjyjuu6z/wPutLjJ
-	mX2AKp3QzosTjML/ZB3wOB/RyvvcRJ5MuC6Cx9YW8RXKPIZrBX5xxy7X4QKVYZFGvleTR2SMJIS
-	QeUAk+9QKuuo15sZDCeC3Vq0dF67phkNFduVwBr3KQBLDAudvM/J0cZ4rqO2vw==
-X-Received: by 2002:a05:6830:a253:20b0:866:58b0:e6bb with SMTP id 46e09a7af769-86658b0e96cmr4403702a34.27.1797888445566;
-        Mon, 21 Dec 2026 13:27:25 -0800 (PST)
-Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866569193f6sm7759930a34.8.2026.12.21.13.27.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 13:27:25 -0800 (PST)
-Message-ID: <9351be14-97bc-461a-8dfe-2c435167477c@linuxfoundation.org>
-Date: Mon, 21 Dec 2026 14:27:21 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkf8Se6W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448CD1F000D9;
+	Mon, 21 Dec 2026 21:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797888510;
+	bh=Rv+jAwc87thr2p1KJQcOd5a7PYiuCyvt0Rkuoe3gkdg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=kkf8Se6WYKhlcE1bWAHcS6hi4elJki3v4DoqntBbCtj/8LayPsBbJlp7j3il7mTLF
+	 BXvH43mlPvRBI2ElwJT5BPLaJmvP7qPv0g3/ohVSqf5X5yBhtiGzq9sA5OPwFxMRf/
+	 956X+npo9n1TazFO2u8sjRmxlZxeDL8c/D9h4e7cKoaha+iamI/1mrywCzAfbT+uEp
+	 oMsajiKghzkHtzhB1C8hRjWSs4rSLD+s67r1B5lVbTYD1hPgArKnZ0T/xac550Uqyc
+	 sInQchpxeD/PBLybBga4LOfUyj/1V9Quesx4QZfvHJVHI9OVpG+MoIkLBU3tnjVReB
+	 i16cbrStKWMoA==
+Date: Mon, 21 Dec 2026 15:28:29 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	Jonathan Derrick <jonathan.derrick@linux.dev>,
+	konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v10 3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained
+ MSI without freeing domain
+Message-ID: <20261221212829.GA3235269@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,46 +63,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com,
- Shuah Khan <skhan@linuxfoundation.org>
-References: <20261221155103.306125005@linuxfoundation.org>
-Content-Language: en-US
-From: Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com>
 
-On 12/21/26 08:49, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.71 release.
-> There are 336 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Wed, 23 Dec 2026 15:50:31 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.71-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
-> 
-Compiled and booted on my test system. No dmesg regressions.
+[+cc Nirmal, Jonathan]
 
-Tested-by: Shuah Khan <skhan@linuxfoundation.org>
+On Thu, Nov 26, 2026 at 10:47:01AM +0530, Krishna Chaitanya Chundru wrote:
+> dw_pcie_free_msi() detaches the chained MSI handler(s) and then removes
+> the MSI IRQ domain via irq_domain_remove(). That is correct for the
+> dw_pcie_host_deinit() teardown path, where PCI devices have already been
+> removed and no MSI mappings remain.
+> 
+> It is not safe to call from the shutdown()/reboot path. device_shutdown()
+> does not remove PCI devices or tear down their per-device child MSI
+> domains, so endpoint drivers that do not free their MSI vectors in a
+> shutdown callback leave live MSI descriptors parented to the domain.
+> Removing the domain there orphans those descriptors and leaves dangling
+> references to freed memory: during a subsequent kexec CPU teardown, IRQ
+> migration walks irq_data->parent_data and can dereference the freed
+> msi_irq_domain.
 
-thanks,
--- Shuah
+This sounds like a fairly generic issue, not anything qcom- or even
+DWC-specific.  There are several other drivers that implement
+.shutdown(); did you audit them for similar issues?
+
+vmd_shutdown() does call irq_domain_remove().
+
+> Add dw_pcie_mask_msi(), which clears the chained handler on the MSI
+> parent interrupt line(s) via irq_set_chained_handler_and_data(). That
+> masks the line(s) at the irqchip under desc->lock while leaving the IRQ
+> domain and the downstream MSI mappings intact. disable_irq() is not used
+> here: the parent lines are chained handlers, so the standard flow-handler
+> disabled-check never runs, and on irqchips without .irq_disable (e.g.
+> GIC) a lazy disable would leave the line unmasked and a late MSI could
+> still reach dw_handle_msi_irq() and touch unclocked DBI registers.
+> 
+> dw_pcie_free_msi() now reuses the helper, so it is exactly the shutdown
+> masking plus irq_domain_remove().
+> 
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> ---
+>  drivers/pci/controller/dwc/pcie-designware-host.c | 17 ++++++++++++++++-
+>  drivers/pci/controller/dwc/pcie-designware.h      |  4 ++++
+>  2 files changed, 20 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+> index 0837bb9e67e0..c81424e2f95c 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+> @@ -227,7 +227,16 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp)
+>  }
+>  EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
+>  
+> -void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+> +/**
+> + * dw_pcie_mask_msi - Detach and mask the chained MSI parent interrupt(s)
+> + * @pp: DWC PCIe RP private data
+> + *
+> + * Detach the chained MSI handler(s), which masks the parent IRQ line(s),
+> + * while leaving the MSI domain and downstream mappings intact (unlike
+> + * dw_pcie_free_msi()). Safe for the shutdown() path, where PCI devices
+> + * and their MSI descriptors are not removed.
+> + */
+> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+>  {
+>  	u32 ctrl;
+>  
+> @@ -235,6 +244,12 @@ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>  		if (pp->msi_irq[ctrl] > 0)
+>  			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
+>  	}
+> +}
+> +EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
+> +
+> +void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+> +{
+> +	dw_pcie_mask_msi(pp);
+>  
+>  	irq_domain_remove(pp->msi_irq_domain);
+>  }
+> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+> index f774fc6d2a24..677e5423c5e4 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware.h
+> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+> @@ -908,6 +908,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp);
+>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+>  int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
+>  void dw_pcie_free_msi(struct dw_pcie_rp *pp);
+> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
+>  int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
+>  int dw_pcie_host_init(struct dw_pcie_rp *pp);
+>  void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
+> @@ -938,6 +939,9 @@ static inline int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
+>  static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>  { }
+>  
+> +static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+> +{ }
+> +
+>  static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+>  {
+>  	return 0;
+> 
+> -- 
+> 2.34.1
+> 
