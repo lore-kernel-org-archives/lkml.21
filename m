@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855150;
-	b=09yni+3J9cLORXab7HWnsaYVXJZehW60kYfeg7aLGQx843/+135+cqneU8M3+AmylRH8
-	 iy4oVRTPyidtLoCWuuzqcCvxML8pO/Bis+cWhIbu5Q6c4OaaKIea0aJ2Yxb7GBZrb6/5n
-	 Nvg3CR91bTZ4TXF5XWTARMdMNAaqlFh7QKOe4Onyw+e2INqfjHWZWEN578smo7OSPSMHb
-	 6RFxhy7NKeEmfD6neuG2T2zMZUIhNA9KVq5IYWzDpJU0FxhKxUMVsg+1BkxpwYCA1WJ9J
-	 l4N0xAX19IWD0AiHejPZZJuqbdmAKClm5233BF3BbW4YL0AQ/dKqngaG4hf010GiPMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855150;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797855143;
+	b=G8JF1h1MoqE6Rat2my4rYzHFCl1jPtkS527nc+FV4jwFB0R3em6Jz0FYuha6Fg+AOvJH
+	 R1YFaJvR3yi1GmWoib8n38NJuIutIOdCiZSmqjF8ZmtKOqbtvT0oxCOER3spvmW9Xne8k
+	 lqhQyfQk5Uj+NHr+0YKnn5U1f5g3Roqd64R6Cajp34RN+ncqeXTqD6GttxkSryQS5iB1e
+	 DfDNyuz0ysY91Z7Ez7LrrFbCITBOTK2u7G94tz+rvpE7gB6alMHGlhJYEOwUUsJebrAjj
+	 5CNl83yTJrrkeoq8UO3SJerszMRaYjHhsbAscYcGIRrjyKbqth6PKGmju56LCNLcV5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x4pAxWDHgxRp06Mje003jDCIy2nrz/hKAjcms9cH0VI=;
-	b=F8saghld4n0lAQhokWYr0SmHYaEEN6eB4hz1Uz3H96awv/nT3/7vkVNvAD+TpGSRsZI8
-	 pyA3qwP+MdXWt4zKnFXALQkX1fYPHJacJBzc1gfEbL4z6UGR4PswAwpbhDFzCqwOYzQGV
-	 BArALEwZZ3JJGjRgeyUC2r2/5pcT4bbhBPC32UFjuBLrSQnzLTb8xhRZ/4GPP83TjDUJb
-	 QeRbL6II7FtM+4f2wIFJ7un74KTL3S9f8Sja37sAMOwzJZpcYeJ7A0Taq16MLCAQgdQzI
-	 KtYttBIB+7axAd+DeM7aRxMfMvx14soaQlQaGdIYGVsR9070aT9zAFUeuWGIvysFqGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
+	b=Za8S1kVXtiLPJD2ZMiCtPCBNfkQhdxGUjD6mSvFJH85yz2QNDgI7LJZED0rf0UxaoHqt
+	 RfVIrlLI+TeRbMUhjAF7RAEAT9csjBo4CpPltQ1zK6d/uH8EUogMguj/VRsDoCdyHDFwy
+	 wE2PysCrtxA3wAy9yoWhtUqb94i/ITbnRrnhguoeudUMKd2FBAm8XjgH54a56/MagaCF+
+	 jAJbqwIADTAn8LppuvhMY4uHU26qK/K01v2PJ8f0Iz14HrKeiYmXoLR4MZSK7dcZEEXsr
+	 e92+FvM0cs8+/mHQJCbwZ82s/hXEwkFDAjmlIS/CKI9b2hX0ZpLxelRv4F6dKX0lT/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8Xc3NuC;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It7DZgxP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C954D606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C954D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9293606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9293606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8Xc3NuC
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso5620151a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:12:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It7DZgxP
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51871c5c4so431997b3.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:12:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797855142; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RhT3OD7aaFu13NdSgRs4szffn9A5XDH79bzQVgz9yHwBcNOTRDoW5PzKDY69/DysSJ
+         eH8cJxy9MWD4wUKVACJMC/pbnPkCeeVtWBwUUHVrwas7uO7y6uAWErmv/8K8tYyYHVJl
+         93Tq8vPKKr2C/CBHNCF4l8cMznlkQ8+B5DHwhrfBn98iBm7vJr+4rz+2Im8F0GwlkHx5
+         K4IenmYPt8p+QLDtDknO3zgdJMklG5wAhGeSb97SGop4a5M0uqBIWY1t3edkfyORuH3l
+         aaxiDr1mFmcRQHOA+sw+eelZj69PxflXRK4hZv6lNb5i1kihmae3Sy3aj8qABVn0liTi
+         NW+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
+        fh=dB6S0HiZk4rV8RiMSzup5Z+XJXbfuzWEdwGhoY7Dx5M=;
+        b=EBYcRntji6ghHDB1r/U7OOC7O96ffcyTPLt1dqnqKwJ0FKUXhU6rZcvcRifs/qurj7
+         JIWltwGBhM5h9hsBdv6JusbqkQjkT2bwoNAo8+sI+Hqw9WCBsm5xGGIw22Cs1z30NEJi
+         2sJZv6UQNfu1vj3WODReIQZq3F+2YVEJBuqd7k3JjEmMvBEaqpIVy3WvRZwlroU9LNs4
+         Cq0ZvkKZSkBPLyttGnjFe+2CVfK3g3k/FH+ae1ODR9tCm4gbDRI8JYblSg6lx0XLLg/K
+         R9/jdMjD7TLj5SugiBq+fuARbJuJlaurb8L1Yv9Jyvu16J503V87U6xWPL8mDC9bJBcM
+         7AUg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797855148; x=1798459948; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797855142; x=1798459942; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x4pAxWDHgxRp06Mje003jDCIy2nrz/hKAjcms9cH0VI=;
-        b=J8Xc3NuCAzzschFoz1hWd0REB5tAe53CZy70JZ2N95TsN7cHUCKcMtgNUVB+N5F0Lb
-         wLUXDhhvExgXAkavoDYHFoEPYuMSnKSPwRfYTemLGPmmjPsah50mvhekYT1x1aclKaqc
-         QikTlVMxhRT6OWd1O9olFn1QzQ3f2TICVlrUAhxea1N/WLov30l4YsW+d3bJXrf/rI8K
-         fgM3BgKq9kNj5fFeoPa5wDz6wPFqFNKhzAcDMIhOB9iPsLA20GomtA357KP96EDuY0Bt
-         5MOaU80BSUSsmN9hE0Qzoc4NhZ71Dbe4zj2mq9QnCWWY5RIV3rHIqMcIRBSuSNj1E05h
-         R0MQ==
+        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
+        b=It7DZgxPcoOfpPQ/pN7OJYC1Qnv5QXWKWHy0FI5r03WFWIhMtqHd1kojZMWjTrONBw
+         7s8uCIZcRbQwuvkAirHFEuOe/X5gpMMcxDOjDHt6H6HoO9PdbvnhRQLobaXg21WgePdu
+         gUh2RJushW5UqxwBxA3uuJLk7poCAcmX1ttMDm6CYftEjdwVkXvcnCF18EXjIiLzHp9o
+         EWLv1rVF/okUWvloGiH6L0VuJZx8qFds8TXnPTQIwzCtPEjQZBEudKNhBEV97cruVBe9
+         2551r+lIxHnx8y/jkNAs8IRCUu/gdwA8D1T7LwxQk9B+NY0bpznTMOcx8rqT1UhCZtXP
+         QFhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797855148; x=1798459948;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x4pAxWDHgxRp06Mje003jDCIy2nrz/hKAjcms9cH0VI=;
-        b=IKmN/ScqAJ7/Vkx9NHeBYoTccj+VvSq9IWSAoGg9OPe0HFb3jKNLBR6arPIMbb7luw
-         EkpmsIFRlPgWnIe0+01ujy5MHkgM2GJu8O7Il9PVOfIq79UgM8vuDu4ORKZQklDHuDb+
-         jL/V0CdfemKbIBgSwmQ4rHdRUTcODqOVqpz8/XIlBeBkEGZ9WImwp4g/0xblVtKpjWtb
-         BfvqEIrNO0tqI9x5NG8cUINmIPCDAB67eww0ruWCzs5ZkZKK4r/Pp8hruraN8+qCzu5L
-         k0mC8nZFzQJzFJJomsydzbmAnxtwmAGijVzi7wLyWXSacOz8sv2VFTRLHQI8k3wgkQC7
-         eG9g==
-X-Forwarded-Encrypted: i=1; AL+hErG5cXzGbNyvAksHLAg8wumWvkMQZl27TCgTvsiTcvqhcUUVymOwZPzj+Axly2iNvZhnbGBfQlwceIvSih4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6DsGuVZsRkHdzKlF9S5t4rhxmXGKHBBJwVqR2Ph0fmoKZQyX4
-	zJXPVdW+VRjOwPRZKoUDezZxyUprGc7WkUh26uLqgYY71ADvemBI6ytgwKSDFuZa
-X-Gm-Gg: AZFdTZcxXv0VsF3TtNHPprEZakdNcdhWWzdSnlHjsI3SypEm3j2u2tkVHkA6srIx6Ce
-	xn7L2AYCAh+nP3DT9RKxpdi6jdHsk+WvcLu+fBEZOUx2EtJUyuYjSw5oK9ArnCQtgZRMvKT73Sj
-	xDdQZ5O9KlhiNtf0gUzo4C2hnEWSKtp01gai7ReP7tf9zHzLQJzgS7Md83GII28hKVOzwmEcuYO
-	j/stTfECSWIj5gxuD+D3UJ1c1O6IpKprMKYUq9eHZE5eCl2gGNB1Wr3AAKWQ1mtiMfYxE5THALW
-	NjgyHtQqJS4T5NaCvLWRo399NyVBoy8WaZme1bpWhLpKhB5PMJ85zRDT6aEpA8COl9d36XOfVNf
-	7/qTwMW1thOxwFzldp6z2YtIpddX1j963CyLxmFbH53aaC6oIDtCy4Cgc3iXL8IXINFjjXZgA9t
-	PbYE+Lj5g5f+eNF87Mz6Cv+DYw4EmHLONNHD028UPt+/SNcBv2wYXTCVNd333uZ34lDo6OfDkRr
-	i1QwzjHaPwRUUGRT32sWa4ecpmFfJ0V74Uyrk5hugnrt8n8AnCuMU2vYkKbkxReG8a4RboJcS5C
-	H+IWOqenmAllRG667RfHMUP9FNKc7Ajov1IRkjIuiyJofhgpl9IC4GZi3oe9KvbJh/9LlwdtN0k
-	Mekk=
-X-Received: by 2002:a17:907:2d90:b0:c52:1ac1:9cbb with SMTP id a640c23a62f3a-c599c068358mr415236166b.0.1797855147882;
-        Mon, 21 Dec 2026 04:12:27 -0800 (PST)
-Received: from debian13.wyjok.lan ([185.12.23.156])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f789sm167187366b.12.2026.12.21.04.12.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:12:27 -0800 (PST)
-From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu
-Cc: alex@ghiti.fr,
-	guoren@kernel.org,
-	qingfang.deng@linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] riscv: errata: use the T-Head cache operations on the C908
-Date: Mon, 21 Dec 2026 13:11:40 +0100
-Message-ID: <20261221121140.36526-1-matjss3346@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        d=1e100.net; s=20260707; t=1797855142; x=1798459942;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
+        b=QXIiX+DsavdtIE77kSr31rsfMorNE9l6HeKrw9OvklWMQE8tTA+p4IaVEIHxC1yb8U
+         LEaB69wotM+mw+aCImhpapKeJHBzPJTo2kRkSbn01lOjXd5Sg17ZikkoPLTPo9BIPXjE
+         zW8C6xFZJZiyu+6tT8hn4OP79KkwCgC076JmokWTZSnny7MEzp3oNS3K855w5XXFeeb0
+         5udlTx4qYxEbgraUNFtq/+Mxu2nCTV8lNEqEi36CUMU76n9E2AfCUITCgxv3kIWzAR0Z
+         5jFuHuwlc0tWFlO+GJP7wrO5y2Ef8ToLHksP6NRiMXc4KJyNZPa+m974RGCc+RR2vsKS
+         Ux0A==
+X-Forwarded-Encrypted: i=1; AL+hErHMn6/CqHg9zFO2MYrSBXUe7RdSCsXK4s/9DaMf3UG7t+c8RkqOHQ+EvmB1Bvu8yXOtyDZ5LXAfjdZpi/k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyfHhoRXL0EwwW8kTW0eVD5752EHasJnTA9SeQXsUKik8/fkLe
+	1+RZaC/G5jZaK3PruLa2HmCXHf9m2mv81T/IDB3fYzluXwnakcSl6g2zGQ31nHc07pqLVrjGnDR
+	TfNJ7de6w+L+yrBfwN9iHAyKEGeJhjco=
+X-Gm-Gg: AZFdTZemDRXyi0au4eouS6GwDKcRRe0NElJWaBJr4xsN8Vle9SKe1lrM87drFIIqWlM
+	T4KHSvnd00Fdabzo1nP9gX6zPbcbvL+DfKVTFEyqQS8pNBM3nJ3/UswKDKlxXIw1cEBtm4rnUN3
+	7KpqMBrUY3fDcKeVXQb4UesAA1n72FRAwQdr1NQnEPnHtncf2LMZJwy84VEy0Tx7+dlfBL2aaF8
+	sdG13wn+YRbU4wXYH0tkGVgGJwWJX/Kelh4Wm0GsJZXY6q/lMJ/8sIwIPhIOdUt1TK0IlPCseHg
+	Xg9ZfxSXlK6errC8dBPmIsAFBGddUggnDar7k2hn7PngJ9LeDPWB8YKx9WXZBkL7RPvDbAukS80
+	JvvaNnecC5umqYvUAIc5pNnXjZzJl+O191DaEt3V2fsuS7XugW5Rd51OnjJo1dQ+X9a/My54fOx
+	JmyvuRRGgzQ2HSrmuk9zwiwfgMlUKvVjJmqC+/wTCliUfpOOQ8gnFlvasdJyzkdGszjHEaZ805V
+	NJVnven1AaQtJF0oj+kQA==
+X-Received: by 2002:a05:690c:6983:b0:8b8:ec8d:67b8 with SMTP id
+ 00721157ae682-8b8ec8d6922mr20109247b3.6.1797855141866; Mon, 21 Dec 2026
+ 04:12:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,88 +105,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-3-robimarko@gmail.com>
+ <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
+In-Reply-To: <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
+From: Robert Marko <robimarko@gmail.com>
+Date: Mon, 21 Dec 2026 13:12:10 +0100
+X-Gm-Features: Aa3M54od2th2m2ZroZGurv6d4Eqa7Y4QfkxvztROfwCShR81viE7GSn1-5-HmKc
+Message-ID: <CAOX2RU7FViZPh-W1-_+jWKCE7x9Xk_6ii9800JSWPSrOseRL0w@mail.gmail.com>
+Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
+	ilia.lin@kernel.org, rafael@kernel.org, viresh.kumar@linaro.org, 
+	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, 
+	angelogioacchino.delregno@somainline.org, devicetree@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Konrad Dybcio <konrad.dybcio@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
 
-The C908 implements Zicbom, so the kernel uses cbo.clean and friends for
-devices that do not snoop the caches. But on this core the data of a
-clean can still be on its way to the memory after a fence, and even
-after the write to a device register that follows it. The device then
-reads what was in the memory before.
+On Mon, 21 Dec 2026 at 13:09, Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+>
+> On 12/1/26 10:34 PM, Robert Marko wrote:
+> > From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+> >
+> > Add a power domain driver for Qualcomm CPRv4 controllers. Read
+> > calibration fuses, map OPPs to voltage corners, and handle CPR
+> > interrupts to adjust the supply voltage. Expose the corners as power
+> > domain performance states for CPU frequency scaling.
+> >
+> > Keep controller and SoC parameters in descriptors, including callbacks
+> > for SoC-specific OPP selection and array power mux control.
+> >
+> > Based on the CPR3+ driver by AngeloGioacchino Del Regno and Konrad
+> > Dybcio.
+> >
+> > [Konrad: rebase, a whole lot of cleanup/fixes]
+> > [Robert: retain CPRv4, remove CPRh support, and adapt for IPQ APSS.]
+> >
+> > Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@linaro.org
+> > Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+> > Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+> > Signed-off-by: Robert Marko <robimarko@gmail.com>
+> > ---
+>
+> Dmitry picked this up in parallel - can you rebase IPQ support atop
+> that?
 
-On a Siflower SF21H8898 about one of 140,000 packets sent by the CPU
-left the Ethernet port with 16 to 200 bytes of old memory contents.
+Hi, I saw the series, it should be possible to use that as a base
+instead, but it's going to need to wait until after Christmas.
+I am worried that it's going to stall again as it's quite a huge patch series.
 
-In floods of 200-byte packets, with this between dma_map_single() and
-the write of the descriptor:
-
-  nothing     23 bad packets of 3.4 million
-  dma_wmb()   13 of 1.4 million
-  mb()         8 of 1.4 million
-  th.sync.s    0 of 2.0 million
-
-The cache operations for the older T-Head cores end with th.sync.s. The
-C908 has the same instructions, so use these operations there too. They
-take precedence over the Zicbom ones. With this patch there was no bad
-packet in 3.5 million.
-
-An AI assistant (Claude) helped to find the bug, write the patch and
-test it.
-
-Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
-Signed-off-by: Mateusz Trzesiński <matjss3346@gmail.com>
----
-v3:
-- write the id of the C908 so that it fits into unsigned long on 32-bit
-  kernels too, no other change (warning from the kernel test robot).
-- v2: https://lore.kernel.org/linux-riscv/20261219133601.1600094-1-matjss3346@gmail.com/
-
-v2:
-- use the existing T-Head cache operations instead of a new erratum that
-  adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
-- v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss3346@gmail.com/
-
-I found this with IPsec: the bad packets failed the integrity check, and
-a capture showed old plaintext, or parts of older packets, where the
-ciphertext should be.
-
-Tested on 6.18.68 on a Banana Pi BPI-RV2, with CONFIG_RISCV_ISA_ZICBOM
-enabled too. The speed of NAT and IPsec did not change. On for-next I
-only built it, because the SoC is not supported in mainline. I have no
-other board with a C908 (such as the K230) and no errata document from
-T-Head, so the description is based on the tests.
-
- arch/riscv/errata/thead/errata.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/errata.c
-index 6f1c683f0ec0..5e5984b8225b 100644
---- a/arch/riscv/errata/thead/errata.c
-+++ b/arch/riscv/errata/thead/errata.c
-@@ -24,6 +24,8 @@
- #define CSR_TH_SXSTATUS		0x5c0
- #define SXSTATUS_MAEE		_AC(0x200000, UL)
- 
-+#define THEAD_C908_ARCH_ID	(BIT(BITS_PER_LONG - 1) | 0x09140d00)
-+
- static bool errata_probe_mae(unsigned int stage,
- 			     unsigned long arch_id, unsigned long impid)
- {
-@@ -112,7 +114,11 @@ static bool errata_probe_cmo(unsigned int stage,
- 	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
- 		return false;
- 
--	if (arch_id != 0 || impid != 0)
-+	/*
-+	 * The C908 also has Zicbom, but a fence does not wait until the data
-+	 * of a cache clean has reached the memory. th.sync.s does.
-+	 */
-+	if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
- 		return false;
- 
- 	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
-
-base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
--- 
-2.47.3
-
+Regards,
+Robert
+>
+> https://lore.kernel.org/linux-arm-msm/20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com/
+>
+> Konrad
