@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797813305;
-	b=mqRgal9xGAFYhRaC2/0SfEZ0vMvcCUHb52Osxdw35K4OfWblIJbr5wOLH3UpoZ0xwED9
-	 AQ0ftP2Ut5YD3ai6tJWmi/bwoe0ZF+TOA/BBunsA71/7Bg1pebTF/tV5gNLxMFhHfitbH
-	 1YenMTmzAJ5OEcOxtQa/jep4k/eSfiTa5auxED+RusBj/UEGIy7txdbAqzppEAwtThUlC
-	 4o7kfCv0IOd0p/+aqtp3+kM19sxwlKwfvjW2N+KOqX70dzHlbeitbFumhI7vHZdHmIN7t
-	 r2IweMSwwnmDP8To8wxY2NSF/lNf1zt8ogAydMfEWsyQW3aRN+TpjXL/cXcBpxLJctg==
+	t=1797813313;
+	b=dw4RykEmthOKNXBI+rVT42Bu4doUkd+ngZ9w74fIjuON2gUk9xuInE5lTvoTcddsbSX/
+	 La6Ui8fEa3mau+C0sYCx4aNuwzlbfhsob3L4J44MgILdmp45saErfQNVps9yaWD45sduD
+	 AtrWcrMX2SxeAB46iJKAgZtIlP1Fz44VxBUHg+5kEMEmYln+VGIQbTKKPLPEtQ6uf6Ap5
+	 Ui/RKypHSx1eUf0aKpgzMfUVdXBlatuQpyaOJKK4UH8b2kBC+m9MnIl9bAd44sAGrO4i+
+	 cuvBeloXrjo9xoLg4EigcbY9nt+IvqwrsyyS8oLH+Y/TYQHtJCpAupGZgBYdm9wZRgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813313;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lk+6odClu8+mDrcgzino6t6oG50a6QvCW+HlCpr0uqo=;
-	b=3PDtIdyCHTCUXIpz3EQZLnf7XJKtnUO7VIMIQdiptQWRtY6lqVpfU03fbf75/EgEKtTS
-	 28nRYrQwung00gFfdsmZGuBwG9sVUj4g4ZAk0CkEjFCsT+2Qu3SYUpbzXEBvrYxUWAuS9
-	 zIk3As+ou2ilitOusdC/71Hdm5dANrNEvKxpICU/usKPbwM5i82K0WnsSpzbS/rmB6Fty
-	 XlOt5pEX3j8G6X2NVF043lTUiv+fvYOrK0qCYwHp2GhgJw/5syXItOHWTKTBHWTOsWrTh
-	 OegVU+mMik9DCVKKBUwlOudYYBiH/eJ0lLzCbgkwkhAl/6QH4j7JRewThd4Ufej90VA==
+	bh=Q5kAKg1dGdIN/9ZbrazemQfZvim+teURvW6noxJcxPM=;
+	b=qG0OvZjuUbAAlUCPLl5EAKjdPjmY8+Wqx9TIJZOPjtK9fJP9BPA5bsvgKyBHrND8PUdh
+	 M9HFVZfjBfhK29LSbe9tVeuy1deONnOjhWjTUmjcY0fNEXngRhnTYzo/QSyHntQCmZrD2
+	 atFXmdR/KV8XpqsHxPkgSIHVSFvM73qPOTR3YZ3rTIpEHOIMjXZ4bW2jNrhrsWkXcbs4N
+	 lIY8u4EQu7oeqv6KNhcwIyY45RpfFbJnp3XDgRvwPBCg3NQ1t/TtCCMRDeBc4S6d1W+qj
+	 n77eX7REkJVtlb3lh7BAWQ7r1RfbDHeeTzRyB1o1ony5ng7qPKUXuRA6CigkKkrRoEA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQCOLGIc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN+BiH5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BC160A3812;
-	Mon, 21 Dec 2026 00:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1D360A2626;
+	Mon, 21 Dec 2026 00:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQCOLGIc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN+BiH5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797813305;
-	b=xerBb4EMWz/VS9rX2GOteYWHiSl7bTM8Nvbj8FLqOGKdyYdnnnP5hG3E86Op0EC3bnDw
-	 EnwxMLbu2BkMMQn4Hes6j8h3R31sC2P1NVaTlnK5/kAxd1xRXkp7rE22UtTUnp6it48ly
-	 oNQbPxM1qcV7oz0ALqEMmY/3GcYhpmp78k9cFYMc/BG44esBZOeBQEj4G2qk6KcJbjPTN
-	 fhaL73BpWlkpXx8n6YXF5wgdiO5+jD4pVhzU9RfLmvFmKVM+NGt9ZAlEZM3Q/crOEUtyx
-	 gOJ7/EKoXm5j5X6+VXvdBH3Ke4FBjDQSBibetFvdz6yJ9B+8Gy/6lJExTJDoW5rC9Cw==
+	t=1797813313;
+	b=rViSBVihmvSbXA2hIxYqIXk8fUwKER1az8ADYpDE4fzWJby89GXvNAskyHRiF7KZ/Mj0
+	 CGeihUTSjCqVBcDuGbHpR0KqEVWLnY9vxL3sx7EZjKHkclfExrUHAU+EzBENT+iqFx92J
+	 cnM5K4rTInJ1JFMeNHodAO0yds4QYo77AMkNZ9e4SVM/YFry1bLAsXy60Kk1tHRHSxZKc
+	 sbO3AO8cgLkYz5kwTX/FsFJDczY8e9moWID0uGE+XOLObFyP34LXD4YNDqcIgXeqiqbAe
+	 cGpShwPq1TEOVgHki/XzL48WMusF8ao3BTv6J3EISP4V3IVTQNDy7G0BTYYH7GsswkQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797813305;
+	c=relaxed/relaxed; t=1797813313;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lk+6odClu8+mDrcgzino6t6oG50a6QvCW+HlCpr0uqo=;
-	b=KVvwcZMXFNqbz2/hUKns+AwX32OqWlDp0CMw6bEl+ANsn1R0T75RTwlrKX0SEi2wRB9F
-	 vhXKZyoPyUlc/NBq+TFE0CAuhjyvoAyPNyxmX8JHeqkJ6Q3k+44mAwsxttMh2QMW5UrBm
-	 FS6rpdbSwSbFXFHlB/1POlYCHC4gzT89EaMwEtQcwem9v3Ds7QAwj6wM6q7cjLQPsqguC
-	 CiuW3JL+RL88w3ljWZkJlkmPvBrHf21QruvjO8jS3tbE/2Yvwm/G/Up+qK2Ke49L0pqir
-	 tGQ7Rr4ZPmDSYX2l4E+LjbrGkc/fvIpz9vKBZwINMV+UxFsAUACdT5OGH6TMRSHpjMg==
+	bh=Q5kAKg1dGdIN/9ZbrazemQfZvim+teURvW6noxJcxPM=;
+	b=o0o3AqJHpUvPYpQv8eN+Rsvy07vlHfKFhOxlkzCHnhmNzkfcTotKXotbyBXQlNbZmGwM
+	 VqeJFCaH2XLNPZ4SZe8fqZDvbsMDGm9srnOYv/dwNETi2OtfyvOh1nIDGkEpsSy8I0I+U
+	 txmFgo3DvPvq8DsRg4mCLdpceoKL1hWUBXxfpOSJJCEfCcz1ebUxQ6mxgoQXPa4pt+1E7
+	 uxlwgQvk7uWw1c069h0pklFHxLfoUU4vU2hI1JEejOdGUiSuxmLDuENn3/iBnWCi51YHM
+	 wzsSon/cInDsnLcjjNHW7jRHjCFaer3oHXRN+2mXYe+qs6y9cdoQYnxxkvgcPxxT7KQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7BDD31F00AEF;
-	Mon, 21 Dec 2026 00:35:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E36F81F00AE8;
+	Mon, 21 Dec 2026 00:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813305;
-	bh=lk+6odClu8+mDrcgzino6t6oG50a6QvCW+HlCpr0uqo=;
+	s=k20260515; t=1797813313;
+	bh=Q5kAKg1dGdIN/9ZbrazemQfZvim+teURvW6noxJcxPM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HQCOLGIcHpyQKJD2UMPHonNzcBY55XteBBI6kAV5HSxNe2Eia+ZtBC3/RTORU6++p
-	 kIh7Tzx5hgJqdS6m9m5cA8Qxk7RPysrDWijXQhFaB4IOJeKBfR1dnXXhlMtegSTEhE
-	 phZVRmP4yBuz4+PwyvUUl90strj8mOTVNNOhj2Vu/XaitEjXt8MpRmEwtEyj6AtLUM
-	 RDMZG8RTclcuFzo2Axne79Bpwfb/NKAPfh8yczJms1MtfIvFkL+hBMqH68kVBSE587
-	 J2AbIvZ0FZKMS+tBG0YHL1woxqJKn5qNtt44Lv/gUmVK9zgAZIwNzWOXzL3XVr14Pz
-	 y9C5eJWtZsxIA==
+	b=HpN+BiH5zsWC2T4WO5jtGr9tFnqTA1j/0bEApn74j5XFEDt5td4ZubSzN+AM2wm7q
+	 G6gezZ6f1bxq5k4h+FcrU88fQ8gw9HOs7h8deXhdgAeqP5UkVo1+1a1wZc4XvCZJyj
+	 X9PSzi3thTCRyc7eYo1lS8pciU21qOCY/mZ1rEFCleIEjF+R/GwmjPpks0gbGO8HGB
+	 RQjSiiKqWYkbO95NvSMn1T3ByapvO1qeGush25FNt6LAmTpKBFh/MvIusZu5Lk18mS
+	 rCMO8pk734P8iFIAsTfzCSk82fRdT7HPb/f7EdBRJ6bwzcP+CxkjJdqnN1f0zfrx+n
+	 PdWsU4PWVG0Fg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 070C555E69;
-	Mon, 21 Dec 2026 00:35:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7374F55E80;
+	Mon, 21 Dec 2026 00:35:12 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 00:35:04 +0000
-Subject: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
+Date: Mon, 21 Dec 2026 00:35:11 +0000
+Subject: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,20 +84,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-In-Reply-To: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-To: krzk+dt@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
- lee@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
- linux-samsung-soc@vger.kernel.org
+Message-Id: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+To: robh@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
+ conor+dt@kernel.org, krzk+dt@kernel.org, vkoul@kernel.org
+Cc: devicetree@vger.kernel.org, neil.armstrong@linaro.org, 
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
+ m.szyprowski@samsung.com, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com, mani@kernel.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813301; l=4097;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813310; l=3668;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=ucVyC5xOIALQox1Sb8h65vozCVMx0vv/tQn08HOF4fA=;
- b=NV3t0HnxTWpCzIDqTVN6OvjG/JLCbSiKav4/hvzy9CWafT9XfYjoyWn34Y2ht2U1b9r3+suIx
- 871mOO+L1WwBV318sLdv9omKM5ck9lv5lB3AnKwZFrPf3SC9D+goAy5
+ bh=3mtEgCfweWCQbwd8ljD25cguhtNibTgGKsvTlLOBjTM=;
+ b=2DcSC8j9hlc1j2+TIgZHW00tRISs30RW0rDFM+xaOTCdQzFV9OCpCzplrIK1fzNnHgm5fVZUo
+ jQYHWm31dwlA1G4rI5hZUVYpw81jM+PGZO7AQqSLM6nusx/yJTdJbYk
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -107,120 +109,111 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-The S2MPB02 companion PMIC shares its I2C address between the
-regulators and a flash controller. Match the PMIC in the Samsung
-I2C transport and provide a common regmap to the regulator cell.
-The regulators do not need an IRQ. Leave the flash controller and
-its interrupts for a future driver.
+Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+reference and bus clocks, three bridge clocks and four functional
+clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+two-clock interface on older SoCs. The internal HSIC link has no VBUS.
+
+The Samsung Exynos7420 device tree lists these bus clocks on both the
+host and PHY. Keep the bridge and 48 MHz host clocks available for the
+whole PHY power sequence, which also programs the host interface.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/Kconfig              |  2 +-
- drivers/mfd/sec-common.c         |  8 ++++++++
- drivers/mfd/sec-i2c.c            | 11 +++++++++++
- drivers/mfd/sec-irq.c            |  1 +
- include/linux/mfd/samsung/core.h |  1 +
- 5 files changed, 22 insertions(+), 1 deletion(-)
+ .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 53 +++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c..246c744 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1456,7 +1456,7 @@ config MFD_SEC_ACPM
- 	  called sec-acpm.
+diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+index 7db7605..0caf417 100644
+--- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+@@ -20,6 +20,7 @@ description: |
+     2 - HSIC0 ("hsic0"),
+     3 - HSIC1 ("hsic1"),
+   Exynos3250 has only USB device phy available as phy 0.
++  Exynos7420 has only the HSIC PHY available as phy 0.
  
- config MFD_SEC_I2C
--	tristate "Samsung Electronics S2MPA/S2MPS1X/S2MPU/S5M series PMICs"
-+	tristate "Samsung Electronics S2MPA/S2MPB/S2MPS1X/S2MPU/S5M series PMICs"
- 	depends on I2C=y
- 	depends on OF
- 	select MFD_SEC_CORE
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index 81d8ea8..96f6f49 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -93,6 +93,10 @@ static const struct mfd_cell s2mpa01_devs[] = {
- 	MFD_CELL_RES("s2mps14-rtc", s2mps14_rtc_resources),
- };
+   Exynos4210 and Exynos4212 use mode switching and require that mode switch
+   register is supplied.
+@@ -32,17 +33,34 @@ properties:
+       - samsung,exynos4x12-usb2-phy
+       - samsung,exynos5250-usb2-phy
+       - samsung,exynos5420-usb2-phy
++      - samsung,exynos7420-usb2-phy
+       - samsung,s5pv210-usb2-phy
  
-+static const struct mfd_cell s2mpb02_devs[] = {
-+	MFD_CELL_NAME("s2mpb02-regulator"),
-+};
+   clocks:
++    minItems: 2
+     items:
+-      - description: PHY module gate clock.
+-      - description: Reference rate clock of PHY module.
++      - description: PHY module gate clock
++      - description: PHY reference clock (12 MHz on Exynos7420)
++      - description: USB high speed AHB bus clock
++      - description: USB high speed AHB to AXI bridge clock
++      - description: USB high speed AXI upsizer clock
++      - description: HSIC PLL output gate at 480 MHz
++      - description: USB host clock at 48 MHz
++      - description: HSIC free-running clock at 60 MHz
++      - description: HSIC PHY clock at 60 MHz
+ 
+   clock-names:
++    minItems: 2
+     items:
+       - const: phy
+       - const: ref
++      - const: ahb
++      - const: ahb2axi
++      - const: axius
++      - const: hsic
++      - const: usbhost
++      - const: free
++      - const: hsic_phy
+ 
+   "#phy-cells":
+     const: 1
+@@ -73,6 +91,25 @@ required:
+   - samsung,pmureg-phandle
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          const: samsung,exynos7420-usb2-phy
++    then:
++      properties:
++        clocks:
++          minItems: 9
++        clock-names:
++          minItems: 9
++        samsung,sysreg-phandle: false
++        vbus-supply: false
++    else:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
 +
- static const struct mfd_cell s2mpu02_devs[] = {
- 	MFD_CELL_NAME("s2mpu02-regulator"),
- };
-@@ -241,6 +245,10 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 		sec_devs = s2mpa01_devs;
- 		num_sec_devs = ARRAY_SIZE(s2mpa01_devs);
- 		break;
-+	case S2MPB02:
-+		sec_devs = s2mpb02_devs;
-+		num_sec_devs = ARRAY_SIZE(s2mpb02_devs);
-+		break;
- 	case S2MPG10:
- 		sec_devs = s2mpg10_devs;
- 		num_sec_devs = ARRAY_SIZE(s2mpg10_devs);
-diff --git a/drivers/mfd/sec-i2c.c b/drivers/mfd/sec-i2c.c
-index 4eec8f7..b9589a1 100644
---- a/drivers/mfd/sec-i2c.c
-+++ b/drivers/mfd/sec-i2c.c
-@@ -93,6 +93,11 @@ static const struct regmap_config s2mpa01_regmap_config = {
- 	.cache_type = REGCACHE_FLAT,
- };
- 
-+static const struct regmap_config s2mpb02_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+};
+   - if:
+       properties:
+         compatible:
+@@ -100,3 +137,15 @@ examples:
+         samsung,sysreg-phandle = <&sysreg_system_controller>;
+         samsung,pmureg-phandle = <&pmu_system_controller>;
+     };
 +
- static const struct regmap_config s2mps11_regmap_config = {
- 	.reg_bits = 8,
- 	.val_bits = 8,
-@@ -195,6 +200,11 @@ static const struct sec_pmic_i2c_platform_data s2mpa01_data = {
- 	.device_type = S2MPA01,
- };
- 
-+static const struct sec_pmic_i2c_platform_data s2mpb02_data = {
-+	.regmap_cfg = &s2mpb02_regmap_config,
-+	.device_type = S2MPB02,
-+};
-+
- static const struct sec_pmic_i2c_platform_data s2mps11_data = {
- 	.regmap_cfg = &s2mps11_regmap_config,
- 	.device_type = S2MPS11X,
-@@ -238,6 +248,7 @@ static const struct sec_pmic_i2c_platform_data s5m8767_data = {
- static const struct of_device_id sec_pmic_i2c_of_match[] = {
- 	{ .compatible = "samsung,s2dos05", .data = &s2dos05_data, },
- 	{ .compatible = "samsung,s2mpa01-pmic", .data = &s2mpa01_data, },
-+	{ .compatible = "samsung,s2mpb02", .data = &s2mpb02_data, },
- 	{ .compatible = "samsung,s2mps11-pmic", .data = &s2mps11_data, },
- 	{ .compatible = "samsung,s2mps13-pmic", .data = &s2mps13_data, },
- 	{ .compatible = "samsung,s2mps14-pmic", .data = &s2mps14_data, },
-diff --git a/drivers/mfd/sec-irq.c b/drivers/mfd/sec-irq.c
-index 4286280..6f5d2ac 100644
---- a/drivers/mfd/sec-irq.c
-+++ b/drivers/mfd/sec-irq.c
-@@ -487,6 +487,7 @@ struct regmap_irq_chip_data *sec_irq_init(struct sec_pmic_dev *sec_pmic)
- 		sec_irq_chip = &s5m8767_irq_chip;
- 		break;
- 	case S2DOS05:
-+	case S2MPB02:
- 		return NULL;
- 	case S2MPA01:
- 		sec_irq_chip = &s2mps14_irq_chip;
-diff --git a/include/linux/mfd/samsung/core.h b/include/linux/mfd/samsung/core.h
-index e489ca0..8b571c6 100644
---- a/include/linux/mfd/samsung/core.h
-+++ b/include/linux/mfd/samsung/core.h
-@@ -39,6 +39,7 @@ enum sec_device_type {
- 	S5M8767X,
- 	S2DOS05,
- 	S2MPA01,
-+	S2MPB02,
- 	S2MPG10,
- 	S2MPG11,
- 	S2MPS11X,
++  - |
++    phy@15530000 {
++        compatible = "samsung,exynos7420-usb2-phy";
++        reg = <0x15530000 0x100>;
++        #phy-cells = <1>;
++        clocks = <&host_aclk>, <&hsic_ref>, <&ahb>, <&ahb2axi>, <&axius>,
++                 <&hsic_480m>, <&host_48m>, <&freeclk>, <&phyclk>;
++        clock-names = "phy", "ref", "ahb", "ahb2axi", "axius",
++                      "hsic", "usbhost", "free", "hsic_phy";
++        samsung,pmureg-phandle = <&pmu_system_controller>;
++    };
 
 -- 
 2.56.1
