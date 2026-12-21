@@ -1,83 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835982;
-	b=SANM/FFGJMOhdiOcoONJdePkMrV9s1i3jHXy7ySMa9r1T7fRjCih3hgdTC7e+bmCwR/Z
-	 CSljGHT0+dB6hLQcxf/KmyAopW0yHFN2Sv+9aj9B/l+0MPUEHNcYswPvPVR/awPgMWNlW
-	 s5FnsbD5R0ryBdyymQAEktaEkEknTEtUlw0PipkAYDxaKPDdNdtmwX9NNtbduYhkBlT2q
-	 Ee9OMlh82jHjsZJBf+p4WEzhyhzLCEcpy+O8pvAahRQE/SFXsKRYmFqG/BdUWkpCQozbn
-	 Eoh1HaRaIYyR13C8QL3TbFwuUNz5uY6ir7WVTwUnsGY4Da07EnqKvVOUSjaKZASMc/Q==
+	t=1797835999;
+	b=xf5hwFS9YCVyNiO7zWmQkdz2EYXn/Tgywu/7mpX3P+/x4x9d3bad2Py5SZ6lZO3/zypt
+	 7J9a4n54oCb5Rn9hxDIYu7CIe66GSqrQjpFjaxdA1ARvza45Rh/uW6Nc1FFTY8vdCGzBF
+	 uLK/7ZTA4lUGnT8hnvyi9vssl8rR0kVppbYUwWomgGW01bL/lexf39muEzlQp4xpgjM0e
+	 f06Rb0pEbKZqrpJPB0Jmx9EFoMcP4edA4jgdighGqDtfOW7oHWAXRx8QtqBhu0TvQL5Ey
+	 GHQdA4N+kAhPvyGmiYCvesG4yzk28uLKqbHWaG1IO1IWXalxh57812SGyM4QMRig+OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835982;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
-	b=Mh9iv0FjUeC7X08ZnK6OCsSwdrYxunylLyQq/80fzHgge+Jnww2g1Wm0suUOaeqzYbTh
-	 rdLBdov4Ng3zJgkyxaHFmpX8QOYItra4PUsHlabqd6vGmvUzzciTyg3s4ryUOSbxJZx/Q
-	 fGQCdpxkU9dJu0Cwkyi5SC9yLoNO5S83+FFNNl95T9suELI6D2nZBw2GGfjdfaiiijTh0
-	 fInk7hijohr76tTs0Af8+MeMoIxZ87cXSh7cTA7uG5JH3OrFLa3eOSsQ+Jp3o3dta2saX
-	 B2Xd6IHUXS4gdVG9R1ZImQmDbZTWe04XDek/2qLGHzISpODdkH3OdrbkyiZ9FnTSbdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835999;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=j3ojQbpPhUHRFeg3dCWNXCOGrpoRyUzOQroFpGpGoas=;
+	b=2FaMHFcm3vUaAhnCvNmj2PkPB2XyZOXi3Y2DbkdXo2gTcdRGzCFI27/r6lvtT+wKVIwl
+	 hRWOvOdCFIOI1ouZSQ8gGwOjDg0L3eHBhF9jaOEizRrlS+dIqz0pQvbOfrSaFnuQ/ZWE9
+	 cdmQWXg+KhfDNxwZ7B33wDEpqzMX7+kzyRt7Ub1uLzZ3zXTwYfv0C0+O9ao69HOTtuTM7
+	 KUeOxJ1DI21JYcZkE/A/8own3fokmK71PzlalbiSDN0xY3992uWa7cf+gFQt+YhoYU9Dx
+	 CVc8lE5oCaJ/brNVNPtW7dw0ovnGoXnSf1SJ67ImRdeHpUWrkN6IB5n5hdconjiqJ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVG1oyQc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdEtIUp2;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BE5A1606A31A;
-	Mon, 21 Dec 2026 06:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8186C606A335;
+	Mon, 21 Dec 2026 06:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8186C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVG1oyQc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B769F1F000DA;
-	Mon, 21 Dec 2026 06:53:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797835982;
-	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jVG1oyQcytlnbZkq87PMydHfROfNDGTKYw1iijVxm6FzeNLxgv2ATrBC3blG2udrv
-	 hUYMtU0hahEfDhD9g7ko2VbnRA2q84fgmjSM2pXLiiN8qRIUuEsfoQmRuVuR5jSP7U
-	 mXbtBEM6YuQa/XRuCluk8mcreXsbhAMAlNacgmctkKzbwnszG//VvxC9xEiZWWNlcM
-	 ZEs7soG9vxSoWrGZ7El5FczBhTa3kxa3qAjzC1ggkAO4x7XhAOiAwLLHo/dNmbcoVa
-	 nZmKOG9gSwPoour174KeiysxM+6vTBlzMXZIb59b2mcEMEeamD23rmuqK00Ucwavd4
-	 LpR5/fIExvExQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v3 15/15] MAINTAINERS: Add an entry for the TCG headers
-Date: Mon, 21 Dec 2026 08:51:49 +0200
-Message-ID: <20261221065150.3010904-16-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221065150.3010904-1-jarkko@kernel.org>
-References: <20261221065150.3010904-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdEtIUp2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797835999; x=1829371999;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=j3ojQbpPhUHRFeg3dCWNXCOGrpoRyUzOQroFpGpGoas=;
+  b=bdEtIUp2nWU4m0sI3JG7oeodLnSWLvSIh+/8cCVu5Y8Ql9kTRG6uYZBv
+   pOlmRVaC4UP4jpwNld5jqyVRlgAMAiaPVJXNbT2Jem1urs0WQYmfo43zA
+   F9BBGPkKRc9dWGAOtwmDrfMKfipb671Y3aC7Cd5x2zdWIbhzVgeH6kUqv
+   9Xymup040y7WVax+HtYm8u144G8SIOGU8Ag16G3+PDFdd2mflrkqOTZvF
+   u2MtMeJJo0IhXIs2Q49T34bIbJz4lt2uOLSYj0+TWWOL10eiue8VMx10E
+   ZlSXdBV84hQNJHejaZYS6emyGxAcRCZmtNMhXzW6+6Chcm876a0gI8LPV
+   g==;
+X-CSE-ConnectionGUID: qPJW0dw0RySPr2bhjhBXVw==
+X-CSE-MsgGUID: wCZ7w9ySRcmP22aDagYm+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6831197"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6831197"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 22:53:18 -0800
+X-CSE-ConnectionGUID: UvukJK5JRba9HFK9ygaBEQ==
+X-CSE-MsgGUID: GJjNZLmNSWa+mTw2cBAI1g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="20601047"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 22:53:13 -0800
+Message-ID: <5cbd0f95-480f-4a54-a9f2-e985d75b5e10@linux.intel.com>
+Date: Mon, 21 Dec 2026 14:53:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,49 +72,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
+ "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 4/6] x86/virt/tdx: Read global metadata for TDX Connect
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-5-baolu.lu@linux.intel.com>
+ <SA2PR11MB4844C0C6974F01E6947FAE298C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <SA2PR11MB4844C0C6974F01E6947FAE298C5C2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On 12/18/2026 4:02 PM, Tian, Kevin wrote:
+>> From: Lu Baolu <baolu.lu@linux.intel.com>
+>> Sent: Saturday, December 12, 2026 12:00 PM
+>>
+>> Add support for reading the global metadata of TDX Connect, which
+>> includes the information needed to put an Intel IOMMU into TDX mode.
+>>
+>> TDX Connect support is optionally enumerated via TDX_FEATURES0. Check
+>> this feature bit before reading the metadata to avoid causing the entire
+>> TDX initialization to fail on platforms that do not support it.
+> 
+> isn't it obvious?
 
-The TCG algorithm identifiers and hash helpers are shared by the TPM
-driver and trusted keys. List Jarkko Sakkinen, Jason Gunthorpe and James
-Bottomley as maintainers and keep the headers in the linux-tpmdd tree.
+I'll remove this paragraph.
 
-Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
----
- MAINTAINERS | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+>>
+>> The read value represents the number of pages required for the IOMMU
+>> metadata. The host will allocate this count of pages and provide them to
+>> the TDX module when it configures the IOMMU to operate in TDX mode
+>> via the TDH.IOMMU.SETUP SEAMCALL.
+> 
+> remove the last sentence "The host will..."
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index af83382edde8..8bcefd6b885f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27981,6 +27981,16 @@ L:	linux-media@vger.kernel.org
- S:	Odd Fixes
- F:	drivers/media/dvb-frontends/tc90522*
- 
-+TCG ALGORITHM IDENTIFIERS AND HASH HELPERS
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+M:	Jason Gunthorpe <jgg@ziepe.ca>
-+M:	James Bottomley <James.Bottomley@HansenPartnership.com>
-+L:	linux-integrity@vger.kernel.org
-+S:	Maintained
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
-+F:	include/linux/tcg.h
-+F:	include/linux/tcg_hash.h
-+
- TCP LOW PRIORITY MODULE
- M:	"Wong Hoi Sing, Edison" <hswong3i@gmail.com>
- M:	"Hung Hing Lun, Mike" <hlhung3i@gmail.com>
-@@ -29087,8 +29097,6 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
- F:	Documentation/devicetree/bindings/tpm/
- F:	drivers/char/tpm/
--F:	include/linux/tcg.h
--F:	include/linux/tcg_hash.h
- F:	include/linux/tpm*.h
- F:	include/uapi/linux/vtpm_proxy.h
- F:	tools/testing/selftests/tpm2/
--- 
-2.47.3
+Sure.
 
+Thanks,
+baolu
