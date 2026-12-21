@@ -1,63 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873854;
-	b=Z9Cp4feIhMd+DvXufI0ZWIMdqXUMRpgmTwypAtOdFpZukhOBDPBcIQ9Qo4wgwluWfcWC
-	 NDLE6XQz4j0kVw6/h1VdsZSJnFNW67QZB2aHdnCJAYl7WC0yLq5y9fTm3g9Ed7Lt9CN+g
-	 LeXirOYU8R47s9kvbDST/4qJVaFbrtZfXqU1nEALVG/NNUjZynAP9cwR43vmz7ZKBHuru
-	 F2rS1bONc7IXSmiwzpzuh/CcdD9ppDSVWEqh/LpwXmltd9XG1UID0TIMB7UfipW6IvrBu
-	 mgCEJCOXXNhtwOkjB4vVw4hnNOl1Bbr+ZZPvhndFvozo2ruMoGjcZbm+RwzDPB69U/Q==
+	t=1797873857;
+	b=rgk4ic9rOE6/I7XrSYWWQJUnI8+m2qcYs7CQYou5TnMxXUU2Bo5hc1XJ+3x2CuurOR+e
+	 5Fv8lbgmxnAUmsqpB+Zgw/Pdt6rrjuYAxPDl1dZnVBMEY4zd++CShG35W2JV3uf6NQBp9
+	 urFNSu3XlWHL4dpZ29J6KzizsMatGvk4cbtmcJemyO+ovpAJTPB/NaiYZr9Gw0OGjFdCH
+	 XJVz2gzxNA80NVVcEBshdsNbS4YTA1VW4TJ9J1Q3O2vNOaBYz6Dry3+d9z75IGGjq209t
+	 z+WtaNDwMwcZeCplevo7Til+l33H8snKI5uMz6XNcMZNz2j45z+4bZ+6i54JMkBmz7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873854;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
-	b=UsAPvDzjMSN5RGGvtv/NAMlvMqu+7DPiuK6WjItQf1Yq3FqeDFs8tNV2hTqQmKiLT4Mj
-	 qp1P8+wLAahhWmQ/7kiCuD6KdQH3YdCPYYTdXsGorVqXGPLhykO2VRM+j/hIZslJftrkv
-	 lys4ITBjqomHHQFDrENEJRXE8EmNzG+senSkbwiSNVblAELs+Rhm4jqYj4xRde73Kumqp
-	 CbGBBWJE1Zscp9+ThpFfB+QEaBjtyQ9B5NUHABYH4I/FN8oH/xASwYNI4AK3nBNi57TBQ
-	 zGPvwqo4jAMMgVRXvbsP7oMkcv2FiTjWcuYd4WmZXORKFEK0aMOYXyeyrr3snGDM7HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nIum37ZG7wvZGYpWij1a3Eui9aVCkHDTXqX4WakenH8=;
+	b=1Jv/MMt3hW85idpkc0EopYdQHl3kteLbsnbL6FPOBt8ffRElQO5vhCUA3YonaQFRtWI0
+	 NNhUfMPgYF2tXNbeKX5LSDb7rDKiCOK2nFJ33aS3i8HODFXoT0jIhw48uj9sUI67JkN0n
+	 wISSI8nqbZFT65AsRBnbOQaiPjyiKvBd8Omb9iJOKvgMeH2qtOan6KLtIGCSiIRXzbjPU
+	 4Gkrg9pinnVe6wcmFsNnAwHDzx+7rR8SGC8f6fhuHzmnFVhMMO1bqt7ALqrydh33Rv5p9
+	 EQLoOb5HecKotTMus/HIkN3rebcb3G/AzjjJKDJ0I8YbCpBiVlOw3PCb4EGEMWErjRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o73lj8oC;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1B760730C5;
-	Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477756085E15
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477756085E15
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BEA1F000DA;
-	Mon, 21 Dec 2026 17:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873854;
-	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LlmuFFyCaJt4RlMuM2Gyy69NNfDQw2eW/vF3jJEfewCAeA091JFD5N7sgrMwujWQh
-	 aBpPVD2tUM5q8vXT2n9FqpoBNWvOq5Wf2SkMh6TDNo1rPThELnBsfHXwMFXO9EyLzL
-	 KgdFj7tAjcYEqc0l3WnvtdB+epuirmtrkfjUfWjflQo1o0nTOyQcGwcM1Xq3RdbE4E
-	 zbo7GVgj7dYHbZaXxCq7eXrc1XjmbT3l6uZXgGal5/Xe2ftxgkKe6n91PCpsy8RoFm
-	 1A/O3IvrZz8D1CWuGZPVrqyYK0k0Ahhkyw6hGZEBB8vtndjDPJ0VggWAUuIvmd/g4o
-	 BIxpJ12qkMSNw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o73lj8oC
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce41378f809so2281381a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:24:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797873857; x=1798478657; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nIum37ZG7wvZGYpWij1a3Eui9aVCkHDTXqX4WakenH8=;
+        b=o73lj8oCtAK18ogDcvyr1R+k2PKhZpEanMrJGGieIpkAIjLRSSirwlJ6rAzA7tSuvG
+         vO0RODdAtCaIA894mozxA2cQ/5WrSDpdkPtipxww9hZkObS1IhiSvZ6RCOuM0MVBsQJW
+         22gXjpCZDYhwAbSUbRtgt6CqtYsV3SAY082LBlDM17G1Gkfe5vJay8mJ3v7XcOPFP2UM
+         eKNyHkW0VCECpmqSuTcxnk2XDwsAGU83yu+STPdQt/5At3YZpp61KCqzx59TPShrwVVi
+         bai99K3FHGQs81+5wrF+NcknhKjTu/vx6mPnWbv72Q5iqd1dEiqbTVZhFKyXPCcwSdxB
+         nIVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873857; x=1798478657;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nIum37ZG7wvZGYpWij1a3Eui9aVCkHDTXqX4WakenH8=;
+        b=fxigbfTi6CUW+NC4W86bp5ZhF+hDR2//vW0yHVuZCP2nGpwee80dYj8IFoU0rMPXtl
+         C+xVfq0pJyXhqWjpHqKXzzP02gS6AI3PlFIGOQGs9T3IHQmJrajMdGdjSbcFqTE1Ez1n
+         KFFd4rQaX/ZOMqb/JXamFk6kHF/nNvhV6mYs9GzZHKaas8WGRJEdd51NPfbSU64cTaZ4
+         AiQgNgu3/Zqip1XITCS42I8iYhAyv4K7kGwSeuRrPCvk7Yi0GDXKBpJazkAphpBAP9/5
+         wqhx+qjKhg5wIlvU6SIzswjHLnpe4jHohGJrCcv74HFkVLYE+LUNGqebU06sqnAN9dvy
+         77fg==
+X-Forwarded-Encrypted: i=1; AL+hErE/tq29bK7p8BeeynndCd4L9GSSMjkrO6T1DDHkq6B2vCGoITm2clkojxW/hExqLg39ppakGHTIcNuBvRA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrOlsmXybAF0idxWKJHmxOG0F8ZnHCKtRZ8qJfKrq4MlXqJpr8
+	emUzJXsr3c0L5KDBW9DziicnqKh2n/UsLgOIuxnkZDQqEyCw9vK4vGND
+X-Gm-Gg: AZFdTZf8Dbo6miBLwBDMr8QG0cb4Dyk1z/4t5XSnh7MzTxWMrqfB8gxo+wKgaWg4q0e
+	jkrLEHyy9LIV8ge9C8TNe0FPgokV6Y+bTSTTuEcMEPyQ1HtsYUnqp4b3mrk2JDgDaUYMIyMOjVo
+	S3mOSZqVuyQPiQDVe4czWMPbInpUbb726R5EctUfSHp2+sPd3T3ikKM4IlUbGsnNJbn/6++1Bn3
+	US62MdVg/CNSeY0rtn4fYgEYwfv3vSVh1b4DWdzI5GFuJpnhkXAnq7BN/hh8Psjk0qSWbwVXrgn
+	+TB83b7DYafLD/NAh4g2SUHJ1RfhEa7qsEpS7tCGt+5eRy62HERrLZqoPsfzIrRtn4S51NwZBfV
+	wjeQMkMjSaxGwbDvUhLAQuUiWKNv3p4lSM0DeiOqLBTmb2Ff/WxjhxXGUUPGJi861l1Enlw4LAR
+	ZF+O/M7uw655I95JezdtW7sXc+xDwCJfxcafEwmnkgb20K/5sg7CdZ3OrJyHAhKZryw/bFPuHYs
+	ya9Ty8+V1Nz5AdbDfe3mGmoi0yz0iIjCxiNbjWcKI6S1aeIPcdtu2Q35jpWEA5CjPCQrhGTfKiQ
+	mP1ysbT08cPW5sj0SQGKOG1om/pzkSGmGF9BtGHQ1jlsukU5+wahCAaA+OSSsTloi5pN0LTrK3u
+	zbmEqbbce28xSZpE=
+X-Received: by 2002:a05:6a21:ed0d:b0:3e2:b561:2b23 with SMTP id adf61e73a8af0-42cb61b1248mr6955131637.18.1797873856448;
+        Mon, 21 Dec 2026 09:24:16 -0800 (PST)
+Received: from localhost.localdomain ([182.8.41.239])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 09:24:16 -0800 (PST)
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Sasha Levin <sashal@kernel.org>,
-	dmitry.torokhov@gmail.com,
-	usbb2k-api-dev@nongnu.org,
-	linux-input@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	Markus Probst <markus.probst@posteo.de>,
+	Bruce Robertson <brucer42@gmail.com>,
+	Shuai Liu <847807867@qq.com>,
+	linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording, quotation and typo
-Date: Mon, 21 Dec 2026 11:54:34 -0500
-Message-ID: <20261221171316.1184659-359-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [RFC PATCH v9 2/4] i2c: rust: implement SMBus access via IoBackend
+Date: Tue, 22 Dec 2026 00:23:55 +0700
+Message-ID: <20261221172358.4635-3-muchamadcoirulanwar@gmail.com>
+X-Mailer: git-send-email 2.50.0
+In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,309 +116,304 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manuel Ebner <manuelebnerli@mailbox.org>
+Implement fallible SMBus byte and word access for bound I2C clients
+using the generic I/O backend infrastructure.
 
-[ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
+I2C transactions may fail due to NACK, arbitration loss, or timeout, so
+use FallibleIoCapable rather than the infallible IoCapable interface.
+Propagate errors returned by the I2C core to callers.
 
-Improve readability.
+Provide smbus_io() for byte-addressed register access and standalone
+word helpers for layouts not represented by the Region-based view.
+Also provide smbus_read_word_swapped() for devices that transmit the
+high byte of a multi-byte value first.
 
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Restrict these operations to I2cClient<Bound>, ensuring that bus I/O is
+only available while the client remains bound, and implement Sync for
+I2cClient<Bound> since its exposed SMBus operations serialize through the
+I2C core bus lock.
+
+Suggested-by: Shuai Liu <847807867@qq.com>
+Suggested-by: Markus Probst <markus.probst@posteo.de>
+Reviewed-by: Igor Korotin <igor.korotin@linux.dev>
+Tested-by: Markus Probst <markus.probst@posteo.de>
+Tested-by: Bruce Robertson <brucer42@gmail.com>
+Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 ---
+ rust/kernel/i2c.rs | 243 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 242 insertions(+), 1 deletion(-)
 
-LLM Generated explanations, may be completely bogus:
-
-I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
-v7.3.6** tree. Its rendered Yealink manual shows `‘t’and ‘n’` where it
-should identify the tab (`\t`) and newline (`\n`) characters. I
-reproduced the error in an HTML build and verified that the patch
-corrects it. The distinction matters because the driver preserves an LCD
-position for tab or newline, while ordinary `t` and `n` take the
-character-update path. The patch applies cleanly and changes one
-documentation file. [Yealink manual](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:125) · [Driver
-implementation](/home/sasha/linux-cve/drivers/input/misc/yealink.c:129)
-· [Reviewer’s HTML finding](https://lore.kernel.org/all/06cc9fc4-28ba-
-4076-917e-5ac30336806a@infradead.org/)
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `Input`, document `yealink.rst`, verb `Fix`.
-The stated intent is to improve wording, quotation, and a typo. |
-| 1.2 Tags | `Signed-off-by` Manuel Ebner `<manuelebnerli@mailbox.org>`
-and Jonathan Corbet `<corbet@lwn.net>`. `Reviewed-by` and `Tested-by`
-Randy Dunlap `<rdunlap@infradead.org>`. `Message-ID`
-`<20260908115551.1345764-2-manuelebnerli@mailbox.org>`. These are all
-the trailers. |
-| 1.3 Body | The entire description is “Improve readability.” It
-provides no affected version, failure mechanism, or crash report. |
-| 1.4 Hidden fix | The quotation change fixes a reader-visible error.
-Ordinary reStructuredText consumes the backslashes. Inline literals
-preserve them. Both the reviewer and the local HTML build confirmed the
-difference. |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `Documentation/input/devices/yealink.rst`, **4
-insertions, 3 deletions**, two hunks. No functions changed. |
-| 2.2 Before and after | The `lineX` hunk changes “less” to “fewer,”
-names newline explicitly, and renders both character escapes literally.
-The troubleshooting hunk closes the bracket after the HID device name. |
-| 2.3 Mechanism | The first hunk corrects how the manual represents
-sysfs input. The second makes the example agree with the HID log format
-`[%s]`. [HID log statement](/home/sasha/linux-cve/drivers/hid/hid-
-core.c:2395) |
-| 2.4 Quality | Both versions built successfully in an isolated Sphinx
-HTML build. Inspection of the output confirmed the correction. The
-grammar edit is incidental, and the patch has no kernel runtime
-regression surface. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Origins | `git blame` traced the LCD wording to `aca951a22a1d9`,
-first released in v2.6.14. The later ReST conversion, `1ad1473f65da8`,
-first appeared in v4.12. Blame attributed the current troubleshooting
-line to the 2017 documentation move, but its predecessor shows that
-`af64a5ebb8175` introduced the missing bracket, first released in
-v2.6.15. |
-| 3.2 `Fixes` target | No `Fixes` trailer. The origins above were
-verified from the historical files, diffs, and release-tag ancestry. |
-| 3.3 File history | Rename-following history shows the text-to-ReST
-conversion and subsequent documentation move. Local history at the
-current path contains only the move, `b08c118cde9df`. |
-| 3.4 Author | Upstream history shows other documentation corrections by
-Manuel Ebner, including `2bed2f6564752` in
-`Documentation/input/notifier.rst`. The local `MAINTAINERS` names Henk
-Vergonet for Yealink, Jonathan Corbet for documentation, and Randy
-Dunlap as a documentation reviewer. [Yealink entry](/home/sasha/linux-
-cve/MAINTAINERS:30087) · [Documentation entry](/home/sasha/linux-
-cve/MAINTAINERS:7793) |
-| 3.5 Prerequisites | The final patch needs no companion change. Its
-parent’s Yealink file and the local file are byte-identical, and the
-patch passes an application check. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched v4 by patch ID. Its `-a` output
-listed v4 alone, but the posting linked v1–v3 and all three threads were
-retrieved. Dunlap checked the HID bracket against source, questioned
-unrelated whitespace, then reported the missing backslashes in HTML and
-recommended inline literals. V4 incorporated that feedback. Corbet
-acknowledged applying it. The reviewed threads contained no outstanding
-objection or stable nomination. [V1 bracket review](https://lore.kernel.
-org/all/1969e90f-1286-4ad7-9bbc-8f3800a44353@infradead.org/) · [V3
-literal-markup review](https://lore.kernel.org/all/a488363b-d60e-4570-
-a4cd-e6df82252909@infradead.org/) · [V4 thread](https://lore.kernel.org/
-all/20260908115551.1345764-2-manuelebnerli@mailbox.org/) |
-| 4.2 Recipients | `b4 dig -w` identified Ebner, Vergonet, Dmitry
-Torokhov, Corbet, Shuah Khan, Dunlap, and the `linux-input`, `linux-
-doc`, and `linux-kernel` lists. Dunlap supplied the review and testing
-trailers. |
-| 4.3 Bug report | Dunlap directly observed the rendering error during
-review. The number of affected readers and any incident involving a
-physical phone are unverified. [Rendering report](https://lore.kernel.or
-g/all/06cc9fc4-28ba-4076-917e-5ac30336806a@infradead.org/) |
-| 4.4 Series | V1 was patch 20/32. V4 was posted individually. Its two
-hunks apply independently of the original series. [V1 posting](https://l
-ore.kernel.org/all/20260904121026.759218-3-manuelebnerli@mailbox.org/) |
-| 4.5 Stable history | I found no stable-specific discussion in the
-retrieved results. The narrow archive queries returned HTTP 404. A
-broader stable-list Yealink search succeeded, and screening its 1,195
-returned messages found no matching discussion. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is added or modified. `store_line()` and
-`setChar()` establish what the documentation should say. |
-| 5.2 Callers | The `line1`, `line2`, and `line3` sysfs attributes use
-`store_line1()`, `store_line2()`, and `store_line3()`. Each wrapper
-calls `store_line()`. [Attribute definitions](/home/sasha/linux-
-cve/drivers/input/misc/yealink.c:728) |
-| 5.3 Callees | `store_line()` limits the loop to the smaller of the
-write count and line length, then calls `setChar()` for each supplied
-position. `setChar()` returns before updating the LCD map for `'\t'` and
-`'\n'`. This verifies both statements in the revised `lineX` paragraph.
-[Write loop](/home/sasha/linux-cve/drivers/input/misc/yealink.c:615) ·
-[Character handling](/home/sasha/linux-
-cve/drivers/input/misc/yealink.c:122) |
-| 5.4 Reachability | A userspace write to one of those attributes
-reaches the documented behavior. Reading the rendered manual is
-sufficient to encounter the defect. |
-| 5.5 Similar patterns | A search of nearby input documentation found
-the malformed quotation on this page. The driver’s own `store_line()`
-comment also identifies tab and newline as placeholders. [Driver
-comment](/home/sasha/linux-cve/drivers/input/misc/yealink.c:608) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `HEAD` is `1a0388846138`, tagged `v7.3.6`, consistent
-with the Makefile. Both affected passages are present at lines 123–125
-and 208. [LCD instructions](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:123) · [Troubleshooting
-example](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:208) |
-| 6.2 Application | Local `HEAD` and the candidate parent both use blob
-`bb5a1aafeca2a` for the page. `git apply --check --verbose` succeeded.
-No backport adjustment is needed. |
-| 6.3 Equivalent fix | The local HTML build still exhibits the error.
-Path-limited history shows no intervening correction. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** — the user manual for the Yealink
-USB-P1K input driver. Its Kconfig help directs users to this page for
-the keyboard and LCD features. [Kconfig](/home/sasha/linux-
-cve/drivers/input/misc/Kconfig:472) |
-| 7.2 Activity | The latest 20 local `Documentation/input` commits
-include interface and documentation work. The Yealink page itself has
-had no local commit at its current path since the documentation move. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers using the Yealink USB-P1K manual,
-particularly those writing to the LCD through sysfs. |
-| 8.2 Trigger | Rendering the local page reproduced the error
-deterministically. Any reader can encounter it without device access or
-privileges. |
-| 8.3 Severity | **LOW.** The manual misidentifies the characters that
-preserve an LCD position. The evidence establishes a documentation
-defect only. |
-| 8.4 Trade-off | The benefit is narrow and verified. Regression risk is
-very low because both hunks affect prose, the corrected description
-matches the implementation, and the page builds cleanly. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The strongest evidence for backporting is the reproduced
-HTML error, confirmed independently in review and checked against the
-driver. Clean application and the absence of executable changes keep the
-cost low. The case against is limited severity and readership. How often
-readers acted on the erroneous text is unknown.
-
-**9.2 Record:** The six requested criteria give the following results.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reviewer testing, independent
-before-and-after HTML builds, and agreement with driver source. |
-| Fixes a real user-facing bug | PASS | The published form loses both
-backslashes and displays the wrong character notation. |
-| Important crash, security, corruption, or comparable issue | FAIL |
-Severity is low and confined to documentation. |
-| Small and contained | PASS | One `.rst` file, +4/−3. |
-| No new feature or API | PASS | The edit describes existing behavior. |
-| Applies to the local tree | PASS | Exact preimage and successful `git
-apply --check`. |
-
-**9.3 Record:** The supplied **documentation-fix exception** applies.
-The local stable rules exclude trivial edits without user benefit.
-Restoring the characters that identify sysfs input gives this change a
-demonstrable benefit beyond the grammar correction. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
-
-**9.4 Record:** The verified correction and clean application justify
-the backport to v7.3.6 under that exception.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | The initial sandbox failed before execution because `/tmp` had
-exhausted its inodes. Read-only checks were rerun successfully. Checked
-project-memory guidance, identified the checkout, located the candidate
-by a path-limited subject search on `origin/master`, and read its full
-message and trailers. |
-| 2 | `git show --numstat`, the full diff, and `git show --check`
-confirmed one file, two hunks, +4/−3, and no whitespace warning.
-Docutils parsed both pages without diagnostics. Isolated Sphinx HTML
-builds with warnings treated as errors succeeded and displayed the
-before-and-after text reported above. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-rename-following history, historical blob and diff inspection, and `git
-merge-base --is-ancestor` checks against release tags. These
-distinguished the original text, the added troubleshooting example, and
-the ReST conversion. Checked maintainer roles against local
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, raw HTTP
-returned 403, and `lei` could not create temporary files. An initial b4
-library call lacked configuration. After initialization, b4 retrieved
-the four revision threads. Archive title searches, a broader stable-list
-search, and screening of its results produced the findings above. |
-| 5 | Semcode was unavailable. Source searches and direct reads verified
-the sysfs registrations, all three write wrappers, the bounded loop, the
-early return for tab and newline, and the bracketed HID log format. |
-| 6 | Checked the exact HEAD tag and Makefile version, compared the
-local and parent blob IDs, inspected file history, and ran the patch
-application check. The documentation file’s working-copy status was
-clean. |
-| 7 | Read the Yealink Kconfig entry, Makefile entry, documentation
-index, maintainer entries, and the latest 20 commits under
-`Documentation/input`. |
-| 8 | Compared the actual rendered text with the driver’s handling of
-control characters. This verifies exposure and bounds severity. Reader
-counts and physical-device incidents remain unverified and carry no
-weight in the verdict. |
-| 9 | Compared the verified effect and patch scope with the checkout’s
-stable rules and the requested documentation exception. |
-
-**YES**
-
- Documentation/input/devices/yealink.rst | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/input/devices/yealink.rst b/Documentation/input/devices/yealink.rst
-index bb5a1aafeca2a..53191a3c83caf 100644
---- a/Documentation/input/devices/yealink.rst
-+++ b/Documentation/input/devices/yealink.rst
-@@ -120,9 +120,10 @@ Reading /sys/../lineX will return the format string with its current value.
- Writing to /sys/../lineX will set the corresponding LCD line.
+diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
+index b4ff25c830fc..25a8fa2f6329 100644
+--- a/rust/kernel/i2c.rs
++++ b/rust/kernel/i2c.rs
+@@ -13,8 +13,15 @@
+     devres::Devres,
+     driver,
+     error::*,
++    io::{
++        FallibleIoCapable,
++        IoBackend,
++        IoBase,
++        Region, //
++    },
+     of,
+     prelude::*,
++    ptr::KnownSize,
+     sync::aref::{
+         ARef,
+         AlwaysRefCounted, //
+@@ -520,9 +527,15 @@ fn as_ref(&self) -> &device::Device<Ctx> {
+ unsafe impl Send for I2cClient {}
  
-  - Excess characters are ignored.
-- - If less characters are written than allowed, the remaining digits are
-+ - If fewer characters than allowed are written, the remaining digits are
-    unchanged.
-- - The tab '\t'and '\n' char does not overwrite the original content.
-+ - The tab ``\t`` and newline ``\n`` characters do not overwrite the original
-+   content.
-  - Writing a space to an icon will always hide its content.
+ // SAFETY: `I2cClient` can be shared among threads because all methods of `I2cClient`
+-// (i.e. `I2cClient<Normal>) are thread safe.
++// (i.e. `I2cClient<Normal>`) are thread safe.
+ unsafe impl Sync for I2cClient {}
  
-   Example::
-@@ -205,7 +206,7 @@ Troubleshooting
- :Q: Module yealink compiled and installed without any problem but phone
-     is not initialized and does not react to any actions.
- :A: If you see something like:
--    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone
-+    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone]
-     in dmesg, it means that the hid driver has grabbed the device first. Try to
-     load module yealink before any other usb hid driver. Please see the
-     instructions provided by your distribution on module configuration.
++// SAFETY: `I2cClient<Bound>` exposes only thread-safe `&self` operations:
++// SMBus transfers serialize via the I2C core bus lock and read only immutable
++// client fields (`adapter`, `addr`, `flags`), and dereferencing to
++// `I2cClient<Normal>` or `AsRef<Device<Bound>>` inherits their `Sync` impls.
++unsafe impl Sync for I2cClient<device::Bound> {}
++
+ /// The registration of an i2c client device.
+ ///
+ /// This type represents the registration of a [`struct i2c_client`]. When an instance of this
+@@ -573,3 +586,231 @@ unsafe impl Send for Registration {}
+ // SAFETY: `Registration` offers no interior mutability (no mutation through &self
+ // and no mutable access is exposed)
+ unsafe impl Sync for Registration {}
++
++/// I/O backend for SMBus register access via I2C.
++///
++/// This backend implements only [`FallibleIoCapable`] and not
++/// [`crate::io::IoCapable`], because I2C/SMBus transactions can fail
++/// regardless of address validity. The infallible [`crate::io::Io::read`],
++/// [`crate::io::Io::write`], and [`crate::io::Io::update`] methods are
++/// therefore unavailable for this backend.
++pub struct I2cBackend;
++
++/// An SMBus view associated with a bound I2C client.
++///
++/// The pointer encodes a command offset and is never dereferenced as
++/// memory. Its type and, for dynamically sized targets, metadata describe
++/// the extent of the view.
++///
++/// # Invariants
++///
++/// The view is derived from the client's SMBus command region.
++/// Projections preserve the bounds of the source view.
++/// `client` remains valid and bound for the lifetime of the view.
++pub struct I2cView<'a, T: ?Sized> {
++    client: &'a I2cClient<device::Bound>,
++    ptr: *mut T,
++}
++
++impl<T: ?Sized> Copy for I2cView<'_, T> {}
++
++impl<T: ?Sized> Clone for I2cView<'_, T> {
++    #[inline]
++    fn clone(&self) -> Self {
++        *self
++    }
++}
++
++impl IoBackend for I2cBackend {
++    type View<'a, T: ?Sized + KnownSize> = I2cView<'a, T>;
++
++    #[inline]
++    fn as_ptr<'a, T: ?Sized + KnownSize>(view: Self::View<'a, T>) -> *mut T {
++        view.ptr
++    }
++
++    #[inline]
++    unsafe fn project_view<'a, T: ?Sized + KnownSize, U: ?Sized + KnownSize>(
++        view: Self::View<'a, T>,
++        ptr: *mut U,
++    ) -> Self::View<'a, U> {
++        // INVARIANT: Per safety requirement.
++        I2cView {
++            client: view.client,
++            ptr,
++        }
++    }
++}
++
++impl FallibleIoCapable<u8> for I2cBackend {
++    #[inline]
++    fn io_try_read<'a>(view: I2cView<'a, u8>) -> Result<u8> {
++        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
++        // 255 and the `as u8` cast is lossless.
++        let reg = Self::as_ptr(view).addr() as u8;
++        view.client.smbus_read_byte(reg)
++    }
++
++    #[inline]
++    fn io_try_write<'a>(view: I2cView<'a, u8>, value: u8) -> Result {
++        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
++        // 255 and the `as u8` cast is lossless.
++        let reg = Self::as_ptr(view).addr() as u8;
++        view.client.smbus_write_byte(reg, value)
++    }
++}
++
++/// The `Region<256>` view is byte-addressed. Consequently, its generic
++/// 16-bit operations reject odd command bytes and command byte `0xFF`.
++/// Devices whose command bytes each select an independent 16-bit register
++/// should use [`I2cClient::smbus_read_word`] or
++/// [`I2cClient::smbus_read_word_swapped`] directly.
++impl FallibleIoCapable<u16> for I2cBackend {
++    #[inline]
++    fn io_try_read<'a>(view: I2cView<'a, u16>) -> Result<u16> {
++        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
++        // 254 and the `as u8` cast is lossless.
++        let reg = Self::as_ptr(view).addr() as u8;
++        view.client.smbus_read_word(reg)
++    }
++
++    #[inline]
++    fn io_try_write<'a>(view: I2cView<'a, u16>, value: u16) -> Result {
++        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
++        // 254 and the `as u8` cast is lossless.
++        let reg = Self::as_ptr(view).addr() as u8;
++        view.client.smbus_write_word(reg, value)
++    }
++}
++
++impl<'a, T: ?Sized + KnownSize> IoBase<'a> for I2cView<'a, T> {
++    type Backend = I2cBackend;
++    type Target = T;
++
++    #[inline]
++    fn as_view(self) -> I2cView<'a, T> {
++        self
++    }
++}
++
++// SAFETY: The bound client borrow remains valid when the view is moved
++// between threads. The view exposes only SMBus transactions, which use
++// the I2C core's bus locking, and pointer projections that never
++// dereference the encoded address as memory. `T: Sync` preserves the
++// shared-view restriction.
++unsafe impl<T: ?Sized + Sync> Send for I2cView<'_, T> {}
++
++// SAFETY: Sharing a view permits concurrent SMBus transactions, which
++// use the I2C core's bus locking. The bound client remains valid for
++// the view's lifetime, and the encoded pointer is never dereferenced
++// as memory. `T: Sync` preserves the shared-view restriction.
++unsafe impl<T: ?Sized + Sync> Sync for I2cView<'_, T> {}
++
++impl I2cClient<device::Bound> {
++    /// Returns an I/O handle for SMBus register access on this I2C client.
++    ///
++    /// The returned handle provides fallible read and write methods for the
++    /// SMBus command byte range (`0x00..=0xFF`). A command byte is a data byte which
++    /// often selects a register on the device. The 7-bit device address is handled
++    /// separately by the I2C core.
++    ///
++    /// [`crate::io::Io::try_read16`] and
++    /// [`crate::io::Io::try_write16`] on the returned handle reject
++    /// odd offsets because the [`Region`]-based bounds check requires
++    /// `offset % 2 == 0`. This model does not cover every SMBus register layout,
++    /// including layouts where auto-increment or auto-decrement results in command
++    /// bytes that appear unaligned. Use [`Self::smbus_read_word`] or
++    /// [`Self::smbus_read_word_swapped`] for word access at an odd command byte.
++    #[inline]
++    pub fn smbus_io(&self) -> I2cView<'_, Region<256>> {
++        // INVARIANT: The view borrows this bound client and covers the 256-byte
++        // SMBus command region.
++        //
++        // The provenance-free pointer encodes a command offset rather than a
++        // memory address. Its initial address is zero, and the region metadata
++        // supplies the length used for bounds checks. Projections select command
++        // offsets; SMBus accessors extract those offsets without dereferencing
++        // the pointer.
++        I2cView {
++            client: self,
++            ptr: Region::<256>::ptr_from_raw_parts_mut(core::ptr::without_provenance_mut(0), 256),
++        }
++    }
++
++    #[inline]
++    fn smbus_read_byte(&self, reg: u8) -> Result<u8> {
++        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
++        // pointer as guaranteed by the type invariant of `I2cClient`.
++        // `i2c_smbus_read_byte_data` accepts any u8 command byte.
++        let ret = unsafe { bindings::i2c_smbus_read_byte_data(self.as_raw(), reg) };
++        to_result(ret)?;
++        Ok(ret as u8)
++    }
++
++    #[inline]
++    fn smbus_write_byte(&self, reg: u8, value: u8) -> Result {
++        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
++        // pointer as guaranteed by the type invariant of `I2cClient`.
++        // `i2c_smbus_write_byte_data` accepts any u8 command byte and value.
++        let ret = unsafe { bindings::i2c_smbus_write_byte_data(self.as_raw(), reg, value) };
++        to_result(ret)
++    }
++
++    /// Reads the 16-bit SMBus word value returned for a command.
++    ///
++    /// Wraps `i2c_smbus_read_word_data`. The `reg` parameter is the SMBus
++    /// command byte (`0x00..=0xFF`), a data byte which often selects a register on
++    /// the device. SMBus transmits the low byte first.
++    ///
++    /// Use [`Self::smbus_read_word_swapped`] for devices that transmit the
++    /// high byte of a multi-byte value first.
++    ///
++    /// Returns `Err` if the bus transaction fails, for example because of a
++    /// NACK, arbitration loss, or timeout.
++    #[inline]
++    pub fn smbus_read_word(&self, reg: u8) -> Result<u16> {
++        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
++        // pointer as guaranteed by the type invariant of `I2cClient`.
++        // `i2c_smbus_read_word_data` is safe to call with any valid client
++        // pointer and any u8 command byte.
++        let ret = unsafe { bindings::i2c_smbus_read_word_data(self.as_raw(), reg) };
++        to_result(ret)?;
++        Ok(ret as u16)
++    }
++
++    #[inline]
++    fn smbus_write_word(&self, reg: u8, value: u16) -> Result {
++        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
++        // pointer as guaranteed by the type invariant of `I2cClient`.
++        // `i2c_smbus_write_word_data` accepts any u8 command byte and u16 value.
++        let ret = unsafe { bindings::i2c_smbus_write_word_data(self.as_raw(), reg, value) };
++        to_result(ret)
++    }
++
++    /// Reads a 16-bit word from an SMBus command and swaps its two bytes.
++    ///
++    /// Wraps `i2c_smbus_read_word_data` and applies [`u16::swap_bytes`] to the
++    /// result. The `reg` parameter is the SMBus command byte (`0x00..=0xFF`), a data
++    /// byte which often selects a register on the device.
++    ///
++    /// SMBus transmits the low byte first. This method swaps the returned bytes
++    /// for devices that transmit the high byte of a multi-byte value first.
++    ///
++    /// Returns `Err` if the bus transaction fails, for example because of a
++    /// NACK, arbitration loss, or timeout.
++    ///
++    /// # Examples
++    ///
++    /// ```no_run
++    /// use kernel::{device::Bound, i2c::I2cClient, prelude::*};
++    ///
++    /// # fn test(client: &I2cClient<Bound>) -> Result<u16> {
++    /// // Read a word from a device that transmits its high byte first.
++    /// client.smbus_read_word_swapped(0x0c)
++    /// # }
++    /// ```
++    #[inline]
++    pub fn smbus_read_word_swapped(&self, reg: u8) -> Result<u16> {
++        self.smbus_read_word(reg).map(u16::swap_bytes)
++    }
++}
 -- 
-2.53.0
+2.50.0
 
