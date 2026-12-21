@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797861444;
-	b=QPpS3QtiTDqnGHLhnTvu18He3rtGa//9EJXIVjWnVL4V268xx08e7iALw9JKFYP8ryIW
-	 iGRgo1Y9Qeo2y0/zeqwT+TKl1x7kxSmyQttADwAt/eaWnvJSTfDMtuL2LOflqqm8POWSz
-	 lChyRgV8gynJbRLFBxH5zqYh/NixoZXHCWc5Cp7e70JHh0JVgLYzHfQCgsKLs/zkd/6O/
-	 4LVCnuxiIAtVOQVEuSEWuLReHl1Dl0uz/Lei+xBJENVLAF/d5D8JCZbNkAGbjutCdOUrG
-	 zm2YhcBqNGOi+BQb6Cotz8+C4VMSnAsr/xfxa4823pnGs3z5u2wMzXI/InRKP/1PzdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861444;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
-	b=5S/dLAAkzl6EqPVHdORscn4+2HPysZQQnO6kHGRb6a3Ka7sScUDoG67C/LL3t5XAcFG2
-	 58vh+/42dWgJBkn607kdiwYX92KtwwhhOfhDrvY9ipfgXCFugLuso2fRmudb2YggAG5T1
-	 2wXONryeU5EhO05auqLO23Z18N7yxjRbNF4Cyi1WfECXsBAK7SwapP2U665yDolKW9FaO
-	 sjCjDgxasb4uQs5L87tF2CUKTKGMx7ayG2JrM6R9GSc2QnzNKMQ0bNPEQapn9ntYmJdnG
-	 kqbHqJVohAr9cCzPkUu/RGVqCEwW+C0ieMoCZY2WcLXea7LInHspiCL3bgQc32H3R6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.176.110
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797861482;
+	b=ynZYFyxys44VLLjJOFB2naq6Ir6f8d2wIA5JGTMXVD78uyr5YMCCWXMDKRR3NFRcNBFR
+	 X+xS3R8kpOzeGpcSBNhwVq/ZWizezPtscFihGeylxT+j/1m+dJM+biPdrYMfpkusaO3z0
+	 A7VmbVZMZI92YhFxT9gpi4Hu4gJ/k5SZRZXtCXupu6F+wPYkNPwRVV0S8c48wDbqRI7en
+	 mSLSmHe0/cdlYBuj0BITwT+gtdti7zePuBFX0YsmGPmU54dHi+jPXrsLaWZaWrt12Fm/R
+	 9z74xXqBTk0QbF+HnnlHVuRhZ5pB8PR27KRbkDVcEp+Sol8HWzJLNQqHaqqppGDBMEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861482;
+	h=DMARC-Filter:Received:DKIM-Signature:From:In-Reply-To:Content-Type:
+	 References:Date:Cc:To:MIME-Version:Message-ID:Subject:User-Agent:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=+Xf1/30sFcai7oaCDifpab5tLJs/rTQRgXid5VhJl2Q=;
+	b=NRHl7t8HyAeTjaQaxkaMVEgsTSyof5zoMosRyBK2PSwYKoIBR4Lo7dbSWFLE9DE1d5Yl
+	 V+sX7gXkP1hVLWW8Wpr9xACCG8Yz5rFlMB/ZOfrYwBYkM4Si0Y6azY0wg+Y+Ow652Cege
+	 wrOHpV4u1vCSXpBLeuQdtnrVa1cxAgozFbdhtGfLEoNQUDsYF5laHNC4BxksrKAQLFUPE
+	 0W2fk5Pk+ytq4iIQQuQAmyeZRjh57WI7Hn/NMkieVBzGy1ce1VHxzZhxyMnOJtAJeSQw0
+	 1GDAYsi6wwOpCYnd6CCO6alHoFj0U5/wmcYKHQFOdxlPsUHAd84K4nNZcNw8m4swCiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=manjaro.org;
+	spf=pass smtp.mailfrom=manjaro.org;
+	dkim=pass header.d=manjaro.org header.i=@manjaro.org header.a=rsa-sha256 header.s=dkim header.b=Km4nkLwH;
+	arc=none smtp.remote-ip=142.132.176.110
+Received: from mail1.manjaro.org (mail1.manjaro.org [142.132.176.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B75A606A333;
-	Mon, 21 Dec 2026 13:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B75A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03731606A31A;
+	Mon, 21 Dec 2026 13:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03731606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manjaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manjaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9FF8F2010AE;
-	Mon, 21 Dec 2026 14:57:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861442;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
-	b=a7c66ranatSzFCZk7dKBU81kOSLzLlGrlTH/F+mzBFHC4PrO4893Lmyck12W3fED9O09xQ
-	FoxBW+7zyLgGpygmJ1XxA4Qv4lMlQcek8COTNgpciXDtURBtlAKaxdI93Fc3avt6mOkTld
-	jOeligFNIIXQTUaSSPFlLABANakAVnKkEPG0NaKwBCUjw7kmTzPMjFV6oMsxSxszvCQLfU
-	D1m8doxn5lPU4OhLDvoyOazvW4Y2zlEfmA9b889ioQL7ZANq4VDUZoP95xoDrIJCLAo6RA
-	A7nALegX1hHXnm60DCFAJwyzEvaFV6Nwj/UkDZr/JN9ZDHfHKKN7Lx7Tmf9mEA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861442; a=rsa-sha256;
-	cv=none;
-	b=QBnwu21IkyMk+4rxsje83ioHxkXkJ+DjvMLuhIMI+kczpK1FttCTZs1cLLRyHhjJhGMFsU
-	k6rC1YPkC1gYwyyMu4zBswgpSpX7VMX8RtuejCOO9ns1nz4+0FjygKJCkMQ0gzgdSCHWo0
-	oXuj1mAnAUk7FQ5ImNOzD0mbTOSxoEpxkocaYXBm+WDEc6WxQz//KazwVhDI9llMqw9gCC
-	clqMnOHM+RF6pJlkQ4a4M/FrGBgm8Bt+IkFzgl7/g3eyKYxpsAEKdkRCycMV0vFxy9CzFE
-	OXkVPYE5XgG/nRID/iNzELyYAtwDxi49Fg3iIxomjRXTZ6VCLPYvrRTbFj/X9A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861442;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
-	b=Rk0C15gBcHm9lqrNMGPVI1sPR3hjIXgsgoz52SxfRIAcuMsZDbJmmA079RoC4akaGJilta
-	LJnuaeM70IJIgQ53DLpVZH3xNAIsCZK1Gs66fAqQsrfrI4Nid9TUoBioTHTdrXg6x/4ZTg
-	9J3zOUYxzfU5ZdNrGsN5bGYsYrHnBVHgZ9P2sA8yZN4Zef0LuOC/UXMqlb7FWQ+g6pYCce
-	OZwpA7vHd06ne8+TXNqR+P0BmMdP2zAJp2JFQ6KrrrPMEI9RQFqfr1JtIPRdTvMmx73lpL
-	wDxzSqIwh8eBrarL/JpM4IsVqJu4lLlsrPWkMI/tDxMci6TZ2XoJnd9pQK+vkw==
-Date: Mon, 21 Dec 2026 14:57:21 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: shun peng <pengshun2007@gmail.com>
-Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
- CAN controllers
-Message-ID: <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
- <20261221105315-GKA342804@kernel.org>
- <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=manjaro.org header.i=@manjaro.org header.a=rsa-sha256 header.s=dkim header.b=Km4nkLwH
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id 783DE3F15E;
+	Mon, 21 Dec 2026 14:57:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=manjaro.org; s=dkim;
+	t=1797861473; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=+Xf1/30sFcai7oaCDifpab5tLJs/rTQRgXid5VhJl2Q=;
+	b=Km4nkLwH4oXoUpHKj4xsrsRJ66OHq4LwzLm8J8h7NyLTcM684k/Qm9Ou6D2NnoRyXOwrDo
+	LIYLeAxmzgTkt5HKnn54PPhq1g0pkfz2sZYdsNZdR3kVejkDJOxHoRG28jrZBWcBPOCQdW
+	+ZJ7sdayWoOlIu2EW88cyQL5W4ELO3Q7zYcibGA0Sg/8YeeW0YbcaYQGKDcPy5IOgybyDH
+	Kznmuq9mvjlbt5u+fgfz/vhSF0tYe4PlwKdSC5WPSM98yxzjjZ4bwTgTHhPGNvzXuSXudM
+	M4C0wq2xttj0vNVT3vv81oRu2t769Nv7RF4RCQJgcZ+wzDqMVbFiBMBiqC4tkw==
+From: "Dragan Simic" <dsimic@manjaro.org>
+In-Reply-To: <20261221115714.99826-3-midgy971@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+References: <20261221115714.99826-1-midgy971@gmail.com> <20261221115714.99826-3-midgy971@gmail.com>
+Date: Mon, 21 Dec 2026 14:57:51 +0100
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, "Heiko Stuebner" <heiko@sntech.de>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Chaoyi Chen" <chaoyi.chen@rock-chips.com>, "Jonas Karlman" <jonas@kwiboo.se>
+To: "Midgy BALON" <midgy971@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,68 +60,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jaitmiqjmkjg3bcl"
-Content-Disposition: inline
-In-Reply-To: <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
-
-
---jaitmiqjmkjg3bcl
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+Message-ID: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
+Subject: =?utf-8?q?Re=3A?= [PATCH v11 02/05] =?utf-8?q?arm64=3A?==?utf-8?q?_dts=3A?=
+ =?utf-8?q?_rockchip=3A?==?utf-8?q?_rk356x=3A?= Add the NPU and its IOMMU
+User-Agent: SOGoMail 5.12.12
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
- CAN controllers
-MIME-Version: 1.0
+X-Last-TLS-Session-Version: None
 
-On 21.12.2026 21:26:10, shun peng wrote:
-> Hi Yixun,
->
-> > Could you clarify the actual reason behind to choose clock source 0,
-> > or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
->
-> I did some experiments on CAN0 to check this:
->
-> I switched the functional clock between 20, 40 and 80 MHz and tested
-> both CLKSRC settings, keeping the same number of clock cycles per
-> nominal bit. I also verified the CLKSRC bit by reading back CTRL1.
->
-> The FlexCAN TIMER counted at approximately 250 kHz, 500 kHz and
-> 1 MHz respectively with either setting.
->
-> I also removed fsl,clk-source from the live DT and verified that
-> Classical CAN, CAN FD and CAN FD with BRS all passed internal
-> loopback with the driver's default clock source.
+Hello Midgy,
 
-Please discuss with Liu Changjie why they chose the fsl,clk-source
-setting.
+On Monday, December 21, 2026 12:57 CET, Midgy BALON <midgy971@gmail.com=
+> wrote:
+> The RK3568 has an NVDLA-derived NPU at fde40000 with its own IOMMU at
+> fde4b000. Add both nodes (disabled by default) and the NPU power-doma=
+in
+> child under the PMU power-controller, in its own VD=5FNPU group.
+>=20
+> The nodes live in rk3568.dtsi rather than rk356x-base.dtsi: the other
+> SoCs sharing that base (RK3562/RK3566/RK3566t) have no NPU, and would
+> otherwise inherit the (disabled) nodes.
 
-> I haven't confirmed how the two inputs are wired internally, but
-> I couldn't find a reason to override the default. I'll drop
-> fsl,clk-source in v3.
+The RK3566 also has an NPU, which is described in the RK3566 datasheet =
+and
+in the RK3566 hardware design guide, which can both be found online as =
+PDF
+files.  Thus, a different approach is needed while adding these nodes, =
+until
+this applies only to the NPU variant that's found in the RK3568.
 
-Note: with loopback only testing you'll not find most of the clocking
-problems, as you don't have an external reference to check if your clock
-is correct.
+The NPUs found in the RK3566 and in the RK3568 seem to differ, based on=
+ the
+information available in their datasheets.  If these additions really a=
+pply
+to the RK3568 NPU only, then it's fine until the RK3566's NPU also beco=
+mes
+supported, but I'd still suggest that a comment is added to describe th=
+e
+nodes a bit further.
 
-regards,
-Marc
+> pd=5Fnpu also gets PCLK=5FNPU=5FPRE: PD=5FNPU contains an APB NIU
+> (SRST=5FP=5FNPU=5FNIU) that needs this gateable non-critical clock.
+>=20
+> Besides the SCMI compute clock, assign the CRU CLK=5FNPU to 200 MHz s=
+o the
+> NPU AXI bus clock comes up at 200 MHz rather than the 12 MHz boot
+> default (ACLK=5FNPU=5FPRE/ACLK=5FNPU are pure gates fed by CLK=5FNPU)=
+.  CLK=5FNPU
+> is listed BEFORE SCMI=5FCLK=5FNPU on purpose: =5F=5Fset=5Fclk=5Frates=
+() applies
+> assigned-clock-rates in order, and CLK=5FNPU is a writable mux, so
+> writing it after the SCMI clock could reparent it away from its
+> PVTPLL parent and clobber the firmware's clock configuration.
+>=20
+> The power-domain deliberately carries no pm=5Fqos: qos=5Fnpu sits beh=
+ind
+> the NPU NoC, which is gated until the domain powers up.
+>=20
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/bo=
+ot/dts/rockchip/rk3568.dtsi
+> index 2f42bf26f..1801202f9 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+> @@ -8,6 +8,36 @@
+>  / {
+>  	compatible =3D "rockchip,rk3568";
+> =20
+> +	rknn=5Fcore=5F0: npu@fde40000 {
+> +		compatible =3D "rockchip,rk3568-rknn-core";
+> +		reg =3D <0x0 0xfde40000 0x0 0x1000>,
+> +		      <0x0 0xfde41000 0x0 0x1000>,
+> +		      <0x0 0xfde43000 0x0 0x1000>;
+> +		reg-names =3D "pc", "cna", "core";
+> +		interrupts =3D <GIC=5FSPI 151 IRQ=5FTYPE=5FLEVEL=5FHIGH>;
+> +		clocks =3D <&cru ACLK=5FNPU>, <&cru HCLK=5FNPU>,
+> +			 <&scmi=5Fclk SCMI=5FCLK=5FNPU>, <&cru PCLK=5FNPU=5FPRE>;
+> +		clock-names =3D "aclk", "hclk", "npu", "pclk";
+> +		assigned-clocks =3D <&cru CLK=5FNPU>, <&scmi=5Fclk SCMI=5FCLK=5FNP=
+U>;
+> +		assigned-clock-rates =3D <200000000>, <200000000>;
+> +		resets =3D <&cru SRST=5FA=5FNPU>, <&cru SRST=5FH=5FNPU>;
+> +		reset-names =3D "srst=5Fa", "srst=5Fh";
+> +		power-domains =3D <&power RK3568=5FPD=5FNPU>;
+> +		iommus =3D <&rknn=5Fmmu=5F0>;
+> +		status =3D "disabled";
+> +	};
+> +
+> +	rknn=5Fmmu=5F0: iommu@fde4b000 {
+> +		compatible =3D "rockchip,iommu";
+> +		reg =3D <0x0 0xfde4b000 0x0 0x40>;
+> +		interrupts =3D <GIC=5FSPI 151 IRQ=5FTYPE=5FLEVEL=5FHIGH>;
+> +		clock-names =3D "aclk", "iface";
+> +		clocks =3D <&cru ACLK=5FNPU>, <&cru HCLK=5FNPU>;
+> +		power-domains =3D <&power RK3568=5FPD=5FNPU>;
+> +		#iommu-cells =3D <0>;
+> +		status =3D "disabled";
+> +	};
+> +
+>  	cpu0=5Fopp=5Ftable: opp-table-0 {
+>  		compatible =3D "operating-points-v2";
+>  		opp-shared;
+> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm=
+64/boot/dts/rockchip/rk356x-base.dtsi
+> index 1a4562df2..76ffb110b 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+> @@ -512,6 +512,15 @@ power-domain@RK3568=5FPD=5FGPU {
+>  				#power-domain-cells =3D <0>;
+>  			};
+> =20
+> +			/* These power domains are grouped by VD=5FNPU */
+> +			pd=5Fnpu: power-domain@RK3568=5FPD=5FNPU {
+> +				reg =3D <RK3568=5FPD=5FNPU>;
+> +				clocks =3D <&cru ACLK=5FNPU=5FPRE>,
+> +					 <&cru HCLK=5FNPU=5FPRE>,
+> +					 <&cru PCLK=5FNPU=5FPRE>;
+> +				#power-domain-cells =3D <0>;
+> +			};
+> +
+>  			/* These power domains are grouped by VD=5FLOGIC */
+>  			power-domain@RK3568=5FPD=5FVI {
+>  				reg =3D <RK3568=5FPD=5FVI>;
 
---
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---jaitmiqjmkjg3bcl
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwPgAKCRDMOmT6rpmt
-0oM+AP91x3PM7EhTmJQWcmfwolMKsHG92YqJKjZUZ+jXsMNqIwD+OQaEy/9XGfwJ
-su5s4M8wRNiK+PYbnz9nmo0NLciregE=
-=jQPN
------END PGP SIGNATURE-----
-
---jaitmiqjmkjg3bcl--
