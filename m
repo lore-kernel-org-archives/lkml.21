@@ -1,61 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866457;
-	b=LFpXbsrOsi7lNwLaIceTDc2U2faJdO580cEa+g6qjXqBd+cvu5BWo2i4y6wikFAj7c9a
-	 varVEXMiUgz64j78aGihVBgAR3UP1WD9kX1oLnXZ2qbvVE5e9L9GOPrvZEWiZL5UjjrAQ
-	 JXY/rr1PXhF7E9pUDmQyasfYwVsBm1lBHsiriFU4DS1KDlGDEGIexc5GJeRbUrMvlqSmI
-	 Tiqe8HeW/CqnU/jGhLmoyiuMhCnnD97VgCwH3rwTNVpvtMScseqpL7oT0iGnHfg2+8whS
-	 H4+koScU4NZxt6j2S0EdffizZ1X2nZTeVM03JNozs/G1oDfhJKpzzck9A62nZaAt6lA==
+	t=1797866463;
+	b=Ztb/yPrm8p9XnrHOHeJKevg2ueF7cQkBvshhWXn2BIm0C76IeL83dt8n3lYApwnGwri5
+	 2343Y5vfR4HEatSPvzu27IUEmRv5qzM2x0HTl9pR5sXEtD0gB1Foox3QjGFowrHDUv2Up
+	 IcReHrfVOsu9p9SD1omQn6uPeB5kXrAGlH2jzv/mVOSMRGEaKpdoW/AuZAsUGj4yjkT/6
+	 lAqv1LLXbbQvRe6sTiiVVytQA+9DEIZgvjiADF4Yl+lgKfZytt8Z0+DmUvXdYiXFO1+N7
+	 bgcPmtnFAIzeNbMEs3Wpvq3Eq2jACg8iEIJnsOYgCeuqDyHEn1zzVQOWScQEndHS9rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866457;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/5KNXLShDdMjZyGdB2TAI7ZVMSxWWYWiimhI+8IQ/6k=;
-	b=oQ8q0ROr+U5MID797lmHCJhpE0HBiDuHqe67plAWXe9cxx7tZpmcvNQcnC+kc580BKOZ
-	 N2aczRwZ54zY0hqmiT4knwUqfwIO1iWpAn/zCfy3ABz3oEJJRN0IgCUMbvZuWnrN/CiCa
-	 8MCvaaij+evr0fC/ew+5hp23OabOOQro+6+9Ja57STAeinuwsMobRIlYw98cJhrKxBtuf
-	 m11h3HVoX53/uvSJq6NIj8DI47tdoJDEmRw1JLr3D0MZ126nHT30rDghi5QYA3pAAy0bG
-	 7SUJu6jL5SKRLHVaANYuBsF+/jfwlx8G1EC5fM896DLjif2HFU8gunhRLVIOcshiBNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866463;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5Xm8594ho5MbWezF/RhVw6zmcQlEsAZOoi/ugdovxmw=;
+	b=1as89U+P9TFx+oG/XK25BrJye04yJHcsAOUILxGJD8YgtGkhIqa6IZtFEEfmOWbmICA/
+	 uMMDEW5oHKr2xcEyc+HCcX9qMsLX1vRzR6apf/ikASOEdWXGoqpM3HCVdfO9zocdJrfwp
+	 0Zb5tGUC/yjjmshMTgJn4xVP/NNM+mbv+71jhE6/SrrokqmYECCy537Mxxd+VeruCrFVW
+	 hyo7dMFfz3+Py+RV6arOXSl4gCxh1J22eBMaFPEh5j9KjrpGw9rBkzNPFUIgQaNQd7rwY
+	 JglspVOlWyvIhhh5vYYb8aVGAINew3XikhKm+TCTl8jbelj5+ZMJd4+db3Pofppo89Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gquvO9Wj;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E0BE606A333;
-	Mon, 21 Dec 2026 15:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E0BE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lsueJlFs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bQcqAovV;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E241606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:21:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E241606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=gquvO9Wj
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lsueJlFs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bQcqAovV
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLEfsZ61718306
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:21:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	5Xm8594ho5MbWezF/RhVw6zmcQlEsAZOoi/ugdovxmw=; b=lsueJlFsLaAIJ9oH
+	bBFHK+Zzn76zXGEb6yphIe8vlsiuyYqiZws3LGDdnMxHWxbESFOhaoe8DhhlHRmj
+	8Q/yb84bDj33rXmpXvG6bMBPvRy6/XF/BlEt8iwK2j2iFPtqGj7JQc2d/Re0RbGo
+	hqHG3rwTN5NgH89j92SY7COAldiSXM/h9ElRPisYgJxO4KP2a4K5/8b488trYA9N
+	N2YvD0sqnzA0GWPscZuWJgBCBckk9Y+6RtHAUmGr9dwHyT4uZdB0G0HRjo5PWZdN
+	IjPRzDNm5XVyjKEmTMNJih32ulW2R2nY03pgSWrBEkTw3YbUSqEPSBx2Y4xrpIwK
+	wDVkmA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq63pg4fp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 15:21:02 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f72c98ec39so8656335ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:21:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=/5KNXLShDdMjZyGdB2TAI
-	7ZVMSxWWYWiimhI+8IQ/6k=; b=gquvO9WjWBcxICYjiRRQfVQNb6As8UB3Km22m
-	Wa10EsQqak2YWULba0Hh2kQ1wV1VTjshG+weDIn+/88qgUoixZSkRBmLSBYHjqHo
-	5KeZ3k5pS7jGKW4PK8vCsaRZm6Rcrq4GnLj/lAJLlK2UgtH3Y3yW+ywQYkIia4tu
-	KoQoqo=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXDxvWQylrym2LAA--.47406S2;
-	Mon, 21 Dec 2026 23:20:54 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wAXxFnHQylrcPYxAQ--.47360S4;
-	Mon, 21 Dec 2026 23:20:52 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG 2/2] media: uvcvideo: status_lock self-deadlock in uvc_status
-Date: Mon, 21 Dec 2026 23:20:39 +0800
-Message-ID: <179786643922.243262.11387946957289602640@whu.edu.cn>
-In-Reply-To: <179786643921.243262.16808429397441817259@whu.edu.cn>
-References: <179786643921.243262.16808429397441817259@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=oss.qualcomm.com; s=google; t=1797866462; x=1798471262; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5Xm8594ho5MbWezF/RhVw6zmcQlEsAZOoi/ugdovxmw=;
+        b=bQcqAovVLi4RyxSOebL1c2cxhnhq3QeZU/D4l9oPlfU3cqfplh8qNIa1dedu/mMuRT
+         +vif6I7XOmvWbtPD/2cBuQ/qoxFeCSw/K9Jm61cWd4h8Sv2vLBu+uZsPbHzcAEpNnZxf
+         02YWL8ppMMZfSNtGckMDvBvc5VzhsqVorw0BJ4e4MuiSbBwcHNTihfUmHuSSdS2cv77S
+         9jl9+rSi47jr5uHo+Ks/Ot7rxLov/HWt9Ro2M2+b0BxHdL83bVTW7n7ACc+NbV914Ciw
+         DKS4klJO0iNZksQi9cgPe+Kwn2uEwkcYyTSczHfsTMCbFayZoABNaJEMXx0zpULvksuS
+         HXbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797866462; x=1798471262;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Xm8594ho5MbWezF/RhVw6zmcQlEsAZOoi/ugdovxmw=;
+        b=I0Ki6zvBxmQv1KabyxzHd86wCW6A3KAJOyNrFz7aTTsa5aeO26cuUshQtQVTIrl+qH
+         bS/CAWmZ/G/zZVFuI1uKo9tlnC8q4zW+nkWQh8PY/Q0m7S1Tgre3i1Z5r8eaBFOOHXF7
+         WDTDWH/aV5clD1feWBAHKp/QC0V93hGqENx4IKMDz3vMEfYi67AimgjZjZat6x2Nif2j
+         vZWpGaZE+U8s89arpccA6uEOQd7ljmHV4NZMmfl8vjjFVZB9P08xFHR5MIaFiiSqrtna
+         8Q982H6PgtXW756U11LH26z2EUn1ppaoF/yEzNsYXjmWYEGwpYGSdAX87XyS29oXATJx
+         JShg==
+X-Forwarded-Encrypted: i=1; AL+hErHFRaiWTM7BumtzHa2kViN07FZ6VO/iEx0XWl+NBD4rgRKDstziRvn0+OIUi1w5JIdHLhli9lO8N77HPxs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdrS6mYXtl2eLPwGAEICIZGXspSSRlfYdI6gpF+zxGj8LKCmK6
+	llyeRKrsFIGR7dvR55Zo05YSDekblUTWDpLBRWlDy5b3gGi8bGj5So6vLixrT3zWidpOca6SJ+m
+	LNoDa7EFkAs5h1E9XAv4BrQzGGMnLTYBZj3T8A3imJiYjEz5gAS1mtYTvA7iBQjov3zY=
+X-Gm-Gg: AZFdTZcvwesVVfQKVa/maNRYFAbBM/yZ8LW3InQwMxBN7/WcxP/2EFyP7xQ2rM8n5aD
+	7JIlQtcLsD2tfta5OALTCsvUfCyr40Cpvy+8TK52HjngnbKknA9C9Zx+RH7SI2KDVwfzG0q66MX
+	jF/jZ7yidOHCMDALdKslcU1CoF27UuhEZhsKrYoCM3NAtV363oDZHNfxTNthicBRrFAeM7rF1qw
+	S8x0JJ9z+Q2NaP389tN34VQWmts9CjwWQyl+sgyYST7SrW46dauwc3in2TBY9v+oZRRvOd3l1q2
+	bljjLTZP0pVpE9BtMsWhWi+pWVokumJweaaoEwN8KlFk9izDeNsCsCa4ZbNS5W2wzOH4Eq9yBaw
+	YFVQyn6KEyIDq21SMw+tLAAPRsaaE1OYTFJUiyRd3rhVxEmMsCgwTkpiX/fLUCtJ3KF/X75tOtq
+	LKHH3z/GFAM8nXmUIn
+X-Received: by 2002:a17:903:983:b0:2f7:2a25:633a with SMTP id d9443c01a7336-2f72a256606mr29545545ad.60.1797866461681;
+        Mon, 21 Dec 2026 07:21:01 -0800 (PST)
+X-Received: by 2002:a17:903:983:b0:2f7:2a25:633a with SMTP id d9443c01a7336-2f72a256606mr29545345ad.60.1797866461187;
+        Mon, 21 Dec 2026 07:21:01 -0800 (PST)
+Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7323c9782sm22230175ad.57.2026.12.21.07.20.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:21:00 -0800 (PST)
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 20:50:35 +0530
+Subject: [PATCH v6 1/3] tee: qcomtee: Register qcom.tz.tpm service for
+ discovery
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,107 +116,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgDXDxvWQylrym2LAA--.47406S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxWF1kCw1UXFW3tr1ftr1UWrg_yoWrWw1rp3
-	43Gr43J34DJa18ZF1qyw1q9F1ruw10qr9xJr9rKrWfW3W5A3WYyFW8Gry09rWUXry7Ar1D
-	ZayFvrZ8ta1jkwUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUk2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
-	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
-	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
-	Y7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
-	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI
-	42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42
-	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUT5fHDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OU-2AAAs8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-tpm_qcom_driver-v6-1-56e85a9ce48c@oss.qualcomm.com>
+References: <20261221-tpm_qcom_driver-v6-0-56e85a9ce48c@oss.qualcomm.com>
+In-Reply-To: <20261221-tpm_qcom_driver-v6-0-56e85a9ce48c@oss.qualcomm.com>
+To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+        Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+        Peter Huewe <peterhuewe@gmx.de>, Jarkko Sakkinen <jarkko@kernel.org>,
+        Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
+        linux-kernel@vger.kernel.org, linux-integrity@vger.kernel.org,
+        Sumit Garg <sumit.garg@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=Su0Fe/O0 c=1 sm=1 tr=0 ts=6b2943de cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=JgD-YUzshqXqmXQyjHwA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNyBTYWx0ZWRfX/2b3Tne4vfMn
+ nnnhR+5of0jI2fvxZIS7b6ZobOgHxW37XNampP3fDmGq6qfqdiJOZRZYHrBGhyZlMjrMdokyt/T
+ JZKURcf3i9RksvKEn7fwcimKzO9Cbnw=
+X-Proofpoint-GUID: RL2uKha__XhMGGPPXL2NCWdivbttj1BV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNyBTYWx0ZWRfX5l+LZhV6uWMe
+ 5fu8ply6nYUlJ5IpdsJ0RIOxA277UIEk387Q+vQtYreoEvSJdBfPpsNOc3z5y+bVc9YPDc9yQy+
+ s+dxPMVZM/iVDbfo3PQlXRniRBilUpNWKVhm/xUP2e3iv5lx+feHH3H1NcgEcj8KrFqWD/wLMDc
+ lMnX0dv/Joayrld+WhoZ/3GiXlID9Zk2EoTphcvOnmCQgUyUx6Qx+bbYBVPxZ8EFwaaTomaUubJ
+ QFLkRsy52LXoi9x4ajIkAkdvh48gOKuTI76LBx/D6dHu/qheRzbIo8bWezFg3jXLneiwbm34QTR
+ hyqooda9CtKPl6l7XHQNybMDwlK2t3u/fmf06gIJC41mOF0ZriACVsR6Uy3eeMixVWIhAss3MYC
+ Pae5UJlhXsh+Bi5rdfZ69YFconmDgGUFGVKopTrlaq4jtEWshWBvXLP3KbgaioZY5jg9HMtjxQk
+ ZvUIB0OsA4Fl+MxaYMg==
+X-Proofpoint-ORIG-GUID: RL2uKha__XhMGGPPXL2NCWdivbttj1BV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 impostorscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210037
 
-Hi,
+Add "qcom.tz.tpm" (QCOMTEE_TPM_UID) to qtee_services[] so the TPM TA
+is enumerated as a TEE-bus device, allowing a client driver to bind to
+it via its generated UUID.
 
-In Linux v7.4-rc4 (7cd8495c0f16), in addition to the AB-BA inversion with
-chain->ctrl_mutex described in report 1/2, there is a direct self-deadlock
-on dev->status_lock between uvc_status_stop() / uvc_status_start() and
-uvc_ctrl_status_event_work() (as well as an inline recursive lock
-acquisition on the same thread when cancel_work_sync() cancels queued
-work).
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Reviewed-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+---
+ drivers/tee/qcomtee/call.c        | 4 +++-
+ drivers/tee/qcomtee/qcomtee_msg.h | 2 ++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-1. Two-thread self-deadlock on dev->status_lock
------------------------------------------------
-uvc_status_stop() checks `if (current_work() == &w->work) return;` at
-drivers/media/usb/uvc/uvc_status.c:355 to avoid deadlocking when
-uvc_ctrl_status_event_work() itself drops the last status user via
-uvc_ctrl_clear_handle() -> uvc_pm_put() -> uvc_status_put().
+diff --git a/drivers/tee/qcomtee/call.c b/drivers/tee/qcomtee/call.c
+index 96badaf98795..0c9fec95c9aa 100644
+--- a/drivers/tee/qcomtee/call.c
++++ b/drivers/tee/qcomtee/call.c
+@@ -747,7 +747,9 @@ static const uuid_t qtee_service_uuid_ns = UUID_INIT(0xe1b48857, 0x6154, 0x49f9,
+ 
+ static const struct qtee_service qtee_services[] = {
+ 	{ "qcom.tz.uefisecapp",
+-	   QCOMTEE_UEFI_SEC_UID }
++	   QCOMTEE_UEFI_SEC_UID },
++	{ "qcom.tz.tpm",
++	   QCOMTEE_TPM_UID }
+ };
+ 
+ static void qtee_release_service(struct device *dev)
+diff --git a/drivers/tee/qcomtee/qcomtee_msg.h b/drivers/tee/qcomtee/qcomtee_msg.h
+index 9278a361dc70..9fff9dc5fffb 100644
+--- a/drivers/tee/qcomtee/qcomtee_msg.h
++++ b/drivers/tee/qcomtee/qcomtee_msg.h
+@@ -106,6 +106,8 @@ union qcomtee_msg_arg {
+ #define QTEE_VERSION_GET_PATCH(x) ((x) >> 0 & 0xfffU)
+ 
+ #define QCOMTEE_UEFI_SEC_UID            413
++#define QCOMTEE_TPM_UID			81
++
+ /* Response types as returned from qcomtee_object_invoke_ctx_invoke(). */
+ 
+ /* The message contains a callback request. */
 
-However, this check does not protect against another thread calling
-uvc_status_stop() (or uvc_status_start()) while
-uvc_ctrl_status_event_work() is running or queued:
-
-  Thread 1 (e.g. uvc_status_suspend() or uvc_status_put()):
-  uvc_status_suspend() (uvc_status.c:388)
-      (or uvc_status_put() at uvc_status.c:413 when status_users == 1)
-  -> guard(mutex)(&dev->status_lock) (uvc_status.c:390 or :415)
-  -> uvc_status_stop(dev) (uvc_status.c:332, :393 or :418)
-    -> current_work() != &w->work
-    -> cancel_work_sync(&w->work) (uvc_status.c:362, :374)
-
-  Thread 2 (workqueue executing uvc_ctrl_status_event_work):
-  uvc_ctrl_status_event_work()
-      (drivers/media/usb/uvc/uvc_ctrl.c:2185)
-  -> uvc_ctrl_status_event() (uvc_ctrl.c:2142, :2192)
-    -> uvc_ctrl_clear_handle(ctrl) (uvc_ctrl.c:2127, :2156)
-      -> uvc_pm_put(ctrl->handle->chain->dev) (uvc_ctrl.c:2137)
-        -> uvc_status_put(dev) (drivers/media/usb/uvc/uvc_v4l2.c:46)
-          -> guard(mutex)(&dev->status_lock) (uvc_status.c:415)
-
-Thread 1 holds dev->status_lock and blocks in cancel_work_sync(&w->work)
-waiting for Thread 2, while Thread 2 blocks trying to acquire
-dev->status_lock inside uvc_status_put().
-
-The same two-thread deadlock can also happen in uvc_status_start()
-(uvc_status.c:324), which calls flush_work(&dev->async_ctrl.work) while
-uvc_status_get() (:400) or uvc_status_resume() (:380) holds
-dev->status_lock.
-
-2. Single-thread recursive self-deadlock on dev->status_lock
-------------------------------------------------------------
-Additionally, if cancel_work_sync(&w->work) at uvc_status.c:362 or :374
-cancels a queued (not yet running) work item and returns true,
-uvc_status_stop() immediately calls:
-
-  uvc_ctrl_status_event(w->chain, w->ctrl, w->data)
-      (uvc_status.c:363, :375)
-
-on the same thread while still holding dev->status_lock. If an async
-control handle is pending on ctrl (ctrl->handle != NULL),
-uvc_ctrl_status_event() calls uvc_ctrl_clear_handle() -> uvc_pm_put() ->
-uvc_status_put() (uvc_status.c:415), which attempts to acquire
-dev->status_lock recursively in the same task.
-
-3. Possible fix directions
---------------------------
-Because this interacts closely with the status_lock / ctrl_mutex
-ordering in 1/2 and with URB/work serialization in uvc_status_start() /
-uvc_status_stop(), maintainer feedback on the preferred architecture
-would be helpful:
-
-1) Do not hold dev->status_lock across flush_work(&dev->async_ctrl.work),
-   cancel_work_sync(&w->work), or synchronous uvc_ctrl_status_event()
-   calls. Instead, update status_users / flush_status state under
-   dev->status_lock, release dev->status_lock, and then synchronize with
-   the work item and URB (with appropriate serialization against
-   concurrent uvc_status_start() / uvc_status_stop()).
-2) Alternatively, avoid calling uvc_pm_put() -> uvc_status_put() from
-   inside uvc_ctrl_status_event() / uvc_ctrl_clear_handle() (or defer
-   the uvc_status_put() / handle cleanup so async_ctrl.work and
-   uvc_status_stop()'s inline fallback never re-acquire status_lock).
-
-I have not reproduced this on hardware; it was found by code
-inspection against v7.4-rc4.
-
-Thanks.
+-- 
+2.34.1
 
