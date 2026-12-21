@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882293;
-	b=jJj62iIwvmJj1XS7n2SwjcvrY5UsMpVWcytkJ7+iRbbceA9qFfupbP0qx42bB5VsfpAR
-	 MyNc1gxKNjLx6OeAAzVeT/tjOvEj+hRf9UM+DWqV0AcKSTVzk2WU4QzVjnyC4RiWvTXw0
-	 hANuAU8udLAsqpnscdVyo1HUCSI0SgBZFwHWazt/a6EHDAHe6ctUyyBMir+OMR1ywz4fZ
-	 BX7P3pjfDk9KjLnY/G6wQxuNI2E+QAh4oDS7Yj1m3rAN7TVEHfgl76CjX4B7Z+QrsIwXs
-	 3glcPMVRDg6kNHTufFhUTgD7fZwDy4Y4tJc4Awrun1LUTSBgIR7BUaPugjRrs1cURZw==
+	t=1797882329;
+	b=eS+ZHiLtEs2DRoUE63QrKVDUJd5qQl1W9ETudMgG9HK+Om9BALOC6uSG6YzlEzWhEG9F
+	 B8RCaRvjGeXO0qXQkwj8dtItNThGeJIS74ZscHCJ115LNR0pBIDqdkblF4lMO9xHnx+OT
+	 Ooi+pUOJCZvxvYl0eXDPfZ27RyynF70DR2omRd1lq5MZH3i2MgpSyeqc0UvTgui/JYO1B
+	 W87oJPkc9sHPfacnM39a+IEFxx0Spa9xXVAguFIIIi1kBwSiW7bMvpko+m22M2Cq7E59Z
+	 FtFgQzbtr0CjaMYF46wojvMLYqBkqPPb7mpJ4IAhiWhlI4ewKaC6rvwSAHSx/T2gamQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882293;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vpy8YZRx3Sy4JL9nL29ZsypnNAt1Ga2cioTmI96jPbQ=;
-	b=OJc9rKh9BGWAcrC4rDStNYPSaiLtvwVk4aTJ8Qj/kgT+Bf0kBWOj9UeiQJ4XI85n031K
-	 SANRumF+aPXl2oiqte1xytoSJ5C32K0Ar38kGDIPbv9JEuSWmWX7ygExpMe7gr5onI+Pi
-	 VpiTNHy/EpvvHFPriCZ1JpPsst41ExHSW0SqzoVKkQvqPFKDVYA1VH3LboN0yTPG/ki5x
-	 8L94n9FGhaBw+D3+ze7ZuRybq/3Y4gmbWNE2h3QrFGsN+9TTedomUgmFRb5Hf8xXvKtnu
-	 4vNaUw8HyCgMzMLGxhSyNPOZFaJlD3vrx8RbysSrgI0QGpoAhUd6gSCrOmGq3oIZoQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Tpi14TdzH4OdcQY+3qdIvKPLrSbkVoLqAWJqlfpMvKQ=;
+	b=5V+C66ftyBSE0OzC3eDu0FlQ7FmPW9ApgeRp0NyPUv7fI1M89jR4Zfj/xPRgQoeLDcBV
+	 an6H67f8d2dZCVysWwKoK27RREVmvlO+iX9f9X5ufODLl3ZBpf1r100Q20y8eDtvdEPRv
+	 E3aitZD3QH4S7B3X0t8cgJjXpEIGfgc8z88w9sAA6HG9vN/f9VHb+B0fueNj+IQ+RtN+j
+	 8F7wcz0pdsC1hkJQDCLgeYFIeBGnJRIYQR+JrWwvISu2AvuihvfUKb9HOXO/veuO8v62y
+	 +GnQUMlM/9i3mynhQ5mxEDpRpDLkCj5rJYr2KBovGerbDnGDrGvh4LBc7q+IplUMfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHsquEJI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--brianvv.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DTA20J1l;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E020606A31A;
-	Mon, 21 Dec 2026 19:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163DB606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163DB606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--brianvv.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHsquEJI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893891F000D9;
-	Mon, 21 Dec 2026 19:44:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797882292;
-	bh=vpy8YZRx3Sy4JL9nL29ZsypnNAt1Ga2cioTmI96jPbQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lHsquEJI1Ys5E3G9VcrQNaNzQJKlOGHYVkx3VhUWZvjoTPnaizDnx8KwxzdGBjacu
-	 YE1KHF+qtKW5P1EfyMrsxDp54IvAaPMGFGmOio4PSx4bHshczokt5/Qu3F1ar9E9P3
-	 U1MZ85uFT3Bz9VXe70NpwekV91PToywvAFQ0fOOlyb8anUjeY//k4cjO+UMgHyXzl7
-	 chbGlJEIV+0/SqrY9cSGqXPLaIl7r1Unrgok1v4eUGxXz+ftNs+qyNq91hM8zFYA1v
-	 dU+DwJdJ9s65ZH68CfEArLYq9mb5Gb7zEZUTi68g6U1ysqflR7c8/MP/XJ3NHsQV/V
-	 OvAWLJ0OD37+g==
-Date: Mon, 21 Dec 2026 19:44:47 +0000
-From: Conor Dooley <conor@kernel.org>
-To: msingh2127@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: iio: adc: amlogic,meson-saradc: Add Amlogic
- SC2
-Message-ID: <20261221-hangup-rectify-c4287cb3925d@spud>
-References: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DTA20J1l
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-49dd26d6f07so22058fac.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 11:45:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797882328; x=1798487128; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Tpi14TdzH4OdcQY+3qdIvKPLrSbkVoLqAWJqlfpMvKQ=;
+        b=DTA20J1l0NaAcC6lbpQkhEPJ6qTHcr34evcNNyyAbKZa/PokaZxNB0AhFAXF5hbqB2
+         nGcf//ob2Ofz+VWQKGoXU+aWhaeM73RmWPUntZjdlCWNZewdYwAVLbbDZpeQMWv/ZinC
+         l4nG2QAc5kYIjsdKTzOEfuOsTP0usHUYz1Bg9tZ6ZUceSRfhC5ewfEXKpZHpb7DsMn2Y
+         f+KDbFfhiD+GfVFozqkH3EjVKSg4xnqbbqqof4iSapvx9ZQblqHWwkpO98WMkC9+iYz/
+         O41PsONq/FmF0IfmbUv4PNqPjZx7nvvfhmx8pi6mSX+u5bGsZ59g4NRFCik1olfuVR0p
+         nsVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797882328; x=1798487128;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tpi14TdzH4OdcQY+3qdIvKPLrSbkVoLqAWJqlfpMvKQ=;
+        b=uO6cwWhXrKtyrL+Y/i5FYXBeLUNP3W3m2oSegk1hOa8m1aaW+MA/KVspdqDS2y20gB
+         5YWihqeh4KtFKvaDAn9hGYB49Y5rrDTyLXtkFMi6wsoHW1OIswa7kSFKfV4cCdVzraK8
+         uIWk4aF83lbgmmIzRGjOKVVXJm1n0Tno9FaLQ83kl1/9i7r1aR2ZipkhmMn+vf+Z5jdJ
+         FR2JO21NFCb1Tv1PALCr9en6zOYyUeKEa+Jboo202evo+S5YSIeWXE5jalXgZz0tsVZ/
+         gEN7q17k+27QCYbaxfsnuYEkd2jaErxHYJ5+yayIHE7Z9tIvRFDCfZxkA/PfDuAtBg8K
+         gc+g==
+X-Forwarded-Encrypted: i=1; AL+hErEi38zVXNs3CcFA6VXWXEzKHoFqFpwyPvBXVBahRNnItDYSJUJ0IUtl9tGOLQQnw0epQWF0iDIGL1jYKlo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzCbjExq36P2sSg5GJiW9K20siF0fyO84kvdR8/JmRcXoeRA9s
+	LswRdRDYAWbT6QSlb4JawNadfH2OfGVyu0snPrk+fGcNImLYF7SoZi+d5SAIjXxZm5BHYT6pznf
+	VU2LDw/XuGg==
+X-Received: from oatk28-n1.prod.google.com ([2002:a05:687c:439c:10b0:50f:d119:ebad])
+ (user=brianvv job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:e386:b0:494:a88e:3edd
+ with SMTP id 586e51a60fabf-5121cf2fa56mr7358879fac.49.1797882325250; Mon, 21
+ Dec 2026 11:45:25 -0800 (PST)
+Date: Mon, 21 Dec 2026 19:45:22 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,101 +75,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ZSyCLqfsfn83AsNX"
-Content-Disposition: inline
-In-Reply-To: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221194522.946791-1-brianvv@google.com>
+Subject: [PATCH net v2] idpf: add read memory barrier when checking Tx
+ completion descriptor
+From: Brian Vazquez <brianvv@google.com>
+To: Brian Vazquez <brianvv.kernel@gmail.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, intel-wired-lan@lists.osuosl.org, 
+	netdev@vger.kernel.org
+Cc: Madhu Chittim <madhu.chittim@intel.com>, Joshua Hay <joshua.a.hay@intel.com>, 
+	linux-kernel@vger.kernel.org, David Decotigny <decot@google.com>, Li Li <boolli@google.com>, 
+	Emil Tantilov <emil.s.tantilov@intel.com>, Brian Vazquez <brianvv@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
---ZSyCLqfsfn83AsNX
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In idpf_tx_clean_complq(), the driver checks the generation (GEN) bit in
+qid_comptype_gen to determine whether hardware has written back the Tx
+completion descriptor, and then reads the remaining fields (qid,
+compl_type, and q_head_compl_tag).
 
-On Mon, Dec 21, 2026 at 11:56:57AM +0000, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
->=20
-> Amlogic's SC2 (S905X4) device tree identifies the SAR ADC as a G12A
-> controller and supplies the same four clocks. Document amlogic,sc2-saradc
-> with amlogic,meson-g12a-saradc as the fallback, as on S4.
->=20
-> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3=
-826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-s=
-c2.dtsi#398
+Without a read memory barrier between the GEN bit check and the
+subsequent descriptor reads, weakly-ordered architectures can reorder
+loads such as q_head or compl_tag ahead of the GEN bit check and observe
+stale values from a previous ring wrap.
 
-Again, meaningless link that proves nothing here.
-It doesn't even match the setup you implement in the patch.
+Add dma_rmb() after the GEN bit check, matching the Rx completion paths.
 
+Found by manual code inspection while debugging an unrelated issue. It
+has not been observed in practice and is hard to reproduce, but it is
+possible on weakly-ordered platforms. Built and booted on Intel IPU
+E2100 (8086:1452).
 
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
-> ---
-> The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
-> same peripheral register map for most blocks. Mainline has no SC2
+Fixes: c2d548cad150 ("idpf: add TX splitq napi poll support")
+Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Signed-off-by: Brian Vazquez <brianvv@google.com>
+---
+v2: retarget to net (was iwl-net); add how it was found and test HW to the
+    commit message (netdev bot); collect Reviewed-by/Acked-by. No code change.
+v1: https://lore.kernel.org/intel-wired-lan/20261209164955.540174-1-brianvv@google.com/
 
-The info in this sentence has more value than your entire commit
-message.
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-What you should say, in your commit message, is that the programming
-model is the same for this block on sc2. Citing downstream dts files
-neither proves anything or is even a reliable source.
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index aaa3ed3b744b..5d43c68e866b 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -2247,6 +2247,9 @@ static bool idpf_tx_clean_complq(struct idpf_compl_queue *complq, int budget,
+ 		if (idpf_queue_has(GEN_CHK, complq) != gen)
+ 			break;
+ 
++		/* Ensure no other fields are read until GEN bit is checked */
++		dma_rmb();
++
+ 		/* Find necessary info of TX queue to clean buffers */
+ 		rel_tx_qid = le16_get_bits(tx_desc->common.qid_comptype_gen,
+ 					   IDPF_TXD_COMPLQ_QID_M);
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
-> support yet; this is part of a set of small series adding it, ending
-> with the SC2 SoC and Jio JMSC200A board device trees.
->=20
-> Testing: Built on next-20261217 with the combined SC2 series.
-> The revised device tree has not yet been booted on the board.
-> The Jio JMSC200A leaves the SAR ADC disabled. ADC conversions
-> were not tested.
->=20
-> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-> builds, hardware tests and drafting these notes.
-> ---
->  Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml | 4 =
-+++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-sara=
-dc.yaml b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.ya=
-ml
-> index 535213ba0c5e..863146a98155 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-> @@ -30,7 +30,9 @@ properties:
->            # Usage of this generic fallback is not allowed for new devices
->            - const: amlogic,meson-saradc
->        - items:
-> -          - const: amlogic,meson-s4-saradc
-> +          - enum:
-> +              - amlogic,meson-s4-saradc
-> +              - amlogic,sc2-saradc
->            - const: amlogic,meson-g12a-saradc
-> =20
->    reg:
->=20
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261221-sc2-saradc-fbe7e089c26f
->=20
-> Best regards,
-> -- =20
-> Mayank Raut <msingh2127@gmail.com>
->=20
->=20
-
---ZSyCLqfsfn83AsNX
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymBrwAKCRB4tDGHoIJi
-0mPZAQCN+CX00OHoVYKGFVdndpk6TXtjMI11t3q/93L+NsgGvwEAz71JFskLgUdx
-1M6yusEAwXH81/8mB+OqKDIDG71+tQ8=
-=DpoN
------END PGP SIGNATURE-----
-
---ZSyCLqfsfn83AsNX--
