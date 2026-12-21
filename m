@@ -1,90 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.74
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797858243;
-	b=QZvRA12ZnU4CX3mnbs0vNICrx9KhY0PGyHRF29LW/Ibyo31FOt8spiLHGtY0rsChhatR
-	 fXwBKt7NjBmzV6tglPcyXBHvaYqyz4yQKD0t8oRhPK1N1K4yQaYe7vis3fh5OE0nbhyxO
-	 4kDfaA+oaoLe84T1GeT+2oUp5pU/fW5jZv3DJAZevwvG4d8pTdsSCdjjw+G5fg/FQIIFs
-	 B6kcTnB/oj8iUiqzbHVFoYe+2fWUDbnQta75Bpqx2AcmskBYmTG+V55Cl8ZXNiiph0Tfs
-	 e6KeLOCh5Ae2f0E5N8w/sZXavabDo78aAq+2drvDTwOJvFEKqTmy6qOJ4tLevakB+Qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858243;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pPkZvAD1Z1N+8XyrTWdLHxXTmhs4AZ4/z2FCTXQ1p1Y=;
-	b=NErcT6VVJ4evuY4mtKTimFt6g6sxv9hl3T16rJbU5AiminfI4YIGwAMh7kL8pmPW2nvE
-	 8nVMrW9pJn+Vfm3SVMC/g6ULbjNLPpEXa9DUPT/VzDPDHhz+Zn7thb8Nk1xWZGz7buKMZ
-	 W4PE2B1O+iPhXiCPzPtse6Ypce31vHeOM28opFkML7co93QOdhpLO7MlFuU4sWka6FJJa
-	 Oa1et+t35AIr9FOKJtCl2bNzsWJC+ARcK7ZeMHQSn9uRKOQpgY6nRNH7fBhNleEYOPgIz
-	 GrHzqG/I1fYEyPtRnw/ERso2+FwZQgyCEB9oss/Kjn+Ebe69X3QYcPRXYxAVNfX1ihA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=vNJbhLm2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.74
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012074.outbound.protection.outlook.com [52.103.11.74])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797858258;
+	b=wH6T3bgn7VxUp0iIU58wqFZvjoFY2kImpOAE5Uf5ywEhlWrUxENQsJE9WGztX3NdtBm4
+	 WrDATJHBUoQ84b65bScWdqBeU3MyzyOj/NKw3YcXaApPEWkMZXQiUfWH/i8JKpnHLEcXk
+	 fTf1SUaxX72IHpwz/+q3WaZB/kDYJdCKBuhCqBm+FmQiU7J1zcQCofiXWF/N67rIgUdtp
+	 H4q9/CNKNhVdlNZ2WIBOilBzsDitTGHZWAFgXwGnLhKiN+j5ecqrzkDmCoC8wr6Qs3y36
+	 mH8xVkm3yyjac5lnPUGtbDToneSMU+GsmJKrRHFsQa7XV6OXKXrBLO7zn/nOFnojVEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858258;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Mailer:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=LGJBueT8u5bCcKFBfY+PmU9Vi2a0PJjyqEePBg0FbqM=;
+	b=dx8QSGkwnSSvndsqcE6qC1yhJT4vvymXHZQuBFDm0Gf1S8oMIi3WS+92nzUX5bOK/oup
+	 Efy/sz5qO//io2nmbgdhN/4eOJYMTLkb0pxT3LrigiOwhvVov1MTdfbJEvRwKZSzRWRJ6
+	 FPmzYimOZdNZx4eLfZd2j2yYwb39DvUFE5YuEuLNBOzpdqwXN5Wj4AUHrzQelfFzQFlzd
+	 K1V+nXkgKN4ZsehvZUnhQmKDGT4Grz0y2np1uJSZZdwMa+wH1AGwZocN7icQrmCW9s5rC
+	 /eemxkYYzui+F4D/2d42joeXaFQIE13hP385hsd5/S35o7PLG8wZEdRdfC3iDcymmNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IS1DyjWU;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7D3606A333;
-	Mon, 21 Dec 2026 13:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7D3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E13A606A33A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E13A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=vNJbhLm2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=me8NvuWzzGsI3hST1a9ISkb87XT1k4E1LmnwyCqUpIU9gduGq32l5ZKlRnymbCHiaziI5O1j7eSY4SJmJVYHlMqABUO6QgUHXXasNjtWZWxQuy/v2AHTRD1rFtFc4OCREvXoYgOjS44JDRuYHIfzz+blLmdvRSthUwNvYBroYHeBfrmWnGIka3jIgIntlrqhniWf2doEFPt7n2EBfZgqs/HLmJjC/l+MXEch9c0JNEeMJ+sbog59i64cGCMomG2CAkhV2X/ZOt+QREFML4jZP3oXw3Rl919ZHl3n+5YQ1vErWoFgrw0VzFfbWhFNFuLPOMd9br3ugRw1DoRwv1pdlA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pPkZvAD1Z1N+8XyrTWdLHxXTmhs4AZ4/z2FCTXQ1p1Y=;
- b=DnKZhDeUl1zpVo7anVJn1/9lEvqFSLtESBJOPGtLjXkehEJPgwR0Xp3GZMEh3V7Nec0fiws3wH74bdceShiLkAFKGPr5/PF/RFhhUg6Jfb9+dLcSdPgz5Ep2fqtBFkfcVKSxf+0ww5ZxLH4fFA775ClZ06yuu4GDhhn3jTxkSHZzQMfeIVk/yDYeNM3LmFm7H0A32yuoQP9m35P8TLJ+yG9Zg4LY38SgqJAlTpzdht53LNNZT1I9/cTRPOpFRg2NoRnpTh886AaPVp8FiDvGbEzO/tFvpXww5vAVIfG1tCulWcNEW+fNCedsw08TY9N0huXd7/LF21sFWKUPlea+VQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pPkZvAD1Z1N+8XyrTWdLHxXTmhs4AZ4/z2FCTXQ1p1Y=;
- b=vNJbhLm2ewtIQur6uSoFndP93hgZE+zlZk4H7XdaQ/6OsUa1/ar9EURxEkv3f6EE7LR+7GJYHqQpdftKR7oAs+cY+6rXZsGQBVC9Hn0dCUW7ydpxv9BZpLJqbm0jXSMMrrZflLulB+TLB7DO6XUOcTXwFCWcK7oK9zgAQ2s+N0ZoeD7gapD8n8K484sIw6LMvieSK++xKx1Uem6xDfyr19Vz4CMOx3lvkVWfCjZ1YQvGRRvi54xTqiFZ5yeHJwqSwSxyAGQkvI9iSZT5dgzhUxK2rJpOAhWScjK6trXepuL9Fb6KUrEYvD/k8oawVXFvFrdwcGxTtKjuu6htMLhIYQ==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by SA6PR12MB999200.namprd12.prod.outlook.com (2603:10b6:806:450::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
- 2026 13:04:01 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 13:04:01 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IS1DyjWU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4EC961A1B7F;
+	Mon, 21 Dec 2026 13:04:16 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 151B660360;
+	Mon, 21 Dec 2026 13:04:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE644103C10BC;
+	Mon, 21 Dec 2026 14:03:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797858252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=LGJBueT8u5bCcKFBfY+PmU9Vi2a0PJjyqEePBg0FbqM=;
+	b=IS1DyjWUMueT/PqqanMTJvSPEXzuFEsXaGxaahorFh5YlP953IDK05FioDNx7mSgFxLJK3
+	tIY0aWlAwCko/8KbL32TJSKZcP5oN74DU/tePmkVHTKx5HVHfzUTFM639akf3M8RS1ti2i
+	V7pI9ZAo1d2GpxS/dIt4qHvd+Fyn5xOzRY1NHgWwJGu/7dCP7ft9Td62DO2OI9lCykMLRS
+	7P1LeX5mMPcqG5WuycUIKic07oARjd0M7URDhUZ0F+FJzVUSCiKOXTXz6KQ5+eTpyFAnGm
+	yKsUpjL73rTT9pYZjkPeNsuoIajqUoUN08xJ8/PSWw+GcVZO1S26XWfCoHO4eQ==
+From: =?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	James Hogan <jhogan@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dengcheng Zhu <dzhu@wavecomp.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	John Crispin <john@phrozen.org>,
+	Petr Cvek <petrcvekcz@gmail.com>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Wu Zhangjin <wuzhangjin@gmail.com>,
+	David Daney <ddaney@caviumnetworks.com>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sanjay Lal <sanjayl@kymasys.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: [PATCH 0/2] hwmon: remove __maybe_unused from OF match tables
-Date: Mon, 21 Dec 2026 07:03:46 -0600
-Message-ID:
- <SN1PR12MB25281AFFF52F34DFB602BC02A5592@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0P221CA0029.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:610:11d::7) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261221130350.193029-1-chernyakin.victor.j@outlook.com>
+	linux-rt-devel@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	kvm@vger.kernel.org,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	=?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH 11/21] MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+Date: Mon, 21 Dec 2026 14:03:36 +0100
+Message-ID: <20261218-rt-mips-preempt-rt-v1-11-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,145 +112,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|SA6PR12MB999200:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34f649a9-76b9-4313-ed2d-08df5f62e131
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|260925184616899003|24021099003|24121999003|15080799012|22091999003|23021999003|5072599009|25010399006|19110799012|8060799015|8022599003|26121999007|440099028|3412199025|3071699003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?rzE4++tW6n171T0I1+Jy2x0zBWopBYpS6cCU+EaHGXZM8sxC4CVIJ2lBu/5s?=
- =?us-ascii?Q?HAoyE0Cz879677WygESIdRpm9wskNl9GoJZ6X4vwsw0gaJ5XNmPfsMLk9tHx?=
- =?us-ascii?Q?sAyoA8HeJyj7SUrTx+Z0dp/7FyB4ULPDqgAmZuoRphihQwMzpARI0Fr2Zcug?=
- =?us-ascii?Q?VKmiFJhLuMFM9QCfOFgGRSsprGRv700EpI7ZUbTuLbtphQIBlzel5lKWPwKP?=
- =?us-ascii?Q?2LcmZZm2Fq8T66oFhLRb0wqEr6fXO9t9JWkcQkdUvT3YG0Aot6WOz3oVcHnj?=
- =?us-ascii?Q?FasCTOU0QYvf8Z7wJydbfWsiNEWOTxj1WLb1kgyj0alYFuxvu4xRBz8cy138?=
- =?us-ascii?Q?Nu2djFbYtafC3kVbXBVAukPL4iVNx7T3Z4IUpxwpq+YLn155PEBKEbTQQxBb?=
- =?us-ascii?Q?0Ccyo2Go62LJh2mN8g8moVfWnPZmZlxD/G1oYxh38FJGT9pTf1eVMfamAfh0?=
- =?us-ascii?Q?qNBG/AXbGPLNG4XeXPygglklKYG2VXvu8nwdv6MxomjbYIHUHeZDs5D+KiiD?=
- =?us-ascii?Q?9zsJJwBnxLbNcCSWDpCdfraVMGFtbzLAHZFHOX0tosxRMTQh8OXWpp1iDTfZ?=
- =?us-ascii?Q?3jsS80GVF9Q2HyNsO+QRwY9hYGAi3jaA/vaKgHpko72BE6PYZL+QmD3/N9CC?=
- =?us-ascii?Q?ALDWobB1SReHjctEGNVUM9KIdqxcYn4tPSw+wZV3dpVTGPfKwmz/BKUTpwzP?=
- =?us-ascii?Q?oeSh1jAxisWmBXXi3B/urBPEboFhUk11CczoKpH/W3FIR3axaROWUmVc826C?=
- =?us-ascii?Q?AQuWK58lXVazIGRlFmxlB0o8Fk5auVy6Iyql0orfMQI67Aujzb+IDnFYPIKC?=
- =?us-ascii?Q?HiftEtoue/DDkZrPzjx/ic3VvzYrRx0Wv49GoA22cFt4k5qc7iRfw4shcxnn?=
- =?us-ascii?Q?Ad73muF7hCglOBzcsga9I3WP99a0jqub6WNb2GTOJ5ypfYPfqwruL36ZDoJI?=
- =?us-ascii?Q?OSqL2jgVoYKRtkMdopxNVS9PhkPWWcaPqaPLK8o57BzwMdzEE5f2IEHEAn+I?=
- =?us-ascii?Q?K0bdaS7z3HDO0cP8wdHxuAikH5czGqpVkld7c7rzuYHEoau+D7WE2cq2E0Zz?=
- =?us-ascii?Q?GqG5cOVw?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?AYHee06HFrXAK2ZC7E+/npTbjHh8/g9aVlVRURKwR0D4Q8qeqQwqHFa9UFxX?=
- =?us-ascii?Q?EF3KN/0AkHZA4ooHfKZe8OAQXoDm/gvK8ECECvJ7iMH30OOOZQNGJpiz9twt?=
- =?us-ascii?Q?z29t2g1Ol+W0uCxORFQRTZOqcrmr9ZS8oBstU97brdsQo3YBfF7DVIqlT0Aw?=
- =?us-ascii?Q?CteHYk9Z1JkVVWjT4HQXZdmnHfVOdfMwwg7p+zKW/5zIgEdJj7Iw5EePI1Nx?=
- =?us-ascii?Q?w1M7bK2295py/2PMuKTJjZ+KGbsVqgnagcSSfSNfvFuHx1l6eVnEOCmy5vl8?=
- =?us-ascii?Q?DeBfSmmcKeiuMfhuYSo7wFjs+fZiZ13ppwwKel2u5pMELqwHrmOhsmLozuEV?=
- =?us-ascii?Q?v5LKm6Qr5B/PXYuAuXY4YsaALUIqzZThds3XfsicZlzpLMz+M+976a2pRDtL?=
- =?us-ascii?Q?GEuAHV45km2+GIxHxfVDfCwFw2QaC/Isd/Yaz7M9B3e7ySqZFt4ZgejX0y80?=
- =?us-ascii?Q?InIOJvDdsJ/GnBlfwAXMZ6o57hrhX6BMDUUN5HBbwnHpEE5ChkQmoMFN/qWJ?=
- =?us-ascii?Q?M46Ey09PoQT0n/6bRE+dzsfCDSJOHwusMQxsyorrMshtsOJH/r8737zjdewh?=
- =?us-ascii?Q?qgH60lY9/JO/wy+IZ0SaNl6+2VEBfvBbGWX/Y39uioRkAYvGJOac1s5lmOoL?=
- =?us-ascii?Q?zlKtGl3+E0jgsdpK9A55RI+o14qRyP2vQN3Z58oyvaPux5k6l+SdXFx/yoy/?=
- =?us-ascii?Q?+J4CMfpaj1+D/+0gt8Q/DSsZmXUKLcNM5WrvH5LzhCSbL5rMM/3++O/KJXYX?=
- =?us-ascii?Q?CK6dDKtigOqGobdtL0p9q7jaVu8IAhMFmpEOdn+GhiXSD3KobI7VptFVJokP?=
- =?us-ascii?Q?tWkjiE1XyNq4rhjUAXMWKldh/87F2j/zM1lH9sx03qymgYRgbUKW6CfQ6Jqp?=
- =?us-ascii?Q?2niX0ZmN7cQNzE4Wo2rVyPXwurbRCtKCEdEHXuwW6I0gNi2eVPEbbtpW3pux?=
- =?us-ascii?Q?yCQXM9UAytVMgDGfGc2Vwl8wZndG5JoHbHxzSEfPDVrISLgtdxYeUr4YXYoG?=
- =?us-ascii?Q?qtt+lbNBNEkk4uoFAdUMttYJvNrJKR9GrdInBxO84jelmNhKZFlIFUzz2mzL?=
- =?us-ascii?Q?5mQzgBWuMSn08sCilMa3IZ1sHsJ1XVh+A94JiRSCqPE7/WDVMmfAqmxJhLFy?=
- =?us-ascii?Q?OO9H1jxIzDOT7knYtK7ykV8+xirsgfgE+5ncpCjpZGZTddSY9KVasJDeuNMa?=
- =?us-ascii?Q?rsB3JzdX8LVEK3GIz+rs5NXpa3GqfgIVV+oevMDY1p+VDYZHudeXHb5z+0DY?=
- =?us-ascii?Q?oibneu7InOSD/feeaZM/L/aav0ZpIc6jisYsa/Z/EE+/q+oN8vgLq+5Yyt3Q?=
- =?us-ascii?Q?Dpjm9Ph2jlLLoucsXxovuP8A5EC5oRvR4ECzDnnNBK6BjNXShbYmWyDrTqaB?=
- =?us-ascii?Q?G2K6xH8e9Cry/6d2Jc3bHAjQI+C4v+XDGlhckS8TzHFBplW44g=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34f649a9-76b9-4313-ed2d-08df5f62e131
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 13:04:01.2069
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PR12MB999200
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-This patch drops __maybe_unused on OF match tables, as
-simply passing the tables to MODULE_DEVICE_TABLE now always counts
-as a use and prevents the warning.
+On CPUs without EHINV, r4k_tlb_uniquify() allocates a buffer with
+kmalloc(GFP_ATOMIC) once the slab allocator is up. It runs once for the
+boot CPU then in two contexts with irqs off:
+- on secondary CPUs, from start_secondary() -> per_cpu_trap_init() ->
+  tlb_init();
+- on CPU PM exit, from the cpu_pm notifier.
 
-This of course only works when there actually is a MODULE_DEVICE_TABLE,
-and a few drivers are missing it, so patch 1 first goes and adds those.
+On PREEMPT_RT, the allocator uses sleeping locks meaning zero alloc is
+acceptable in this context. As the alloc is only a temporary buffer, it
+is pretty easy to fix: allocate with memblock_alloc_raw() on the first
+call and never free.
 
-Victor Chernyakin (2):
-  hwmon: add missing MODULE_DEVICE_TABLE(of, ...)
-  hwmon: remove __maybe_unused from OF match tables
+Use memblock_alloc_raw() rather than standard kmalloc() because SLAB
+isn't ready on the first call to r4k_tlb_uniquify().
 
- drivers/hwmon/ad7414.c                  | 2 +-
- drivers/hwmon/adc128d818.c              | 2 +-
- drivers/hwmon/ads7828.c                 | 2 +-
- drivers/hwmon/amc6821.c                 | 2 +-
- drivers/hwmon/hih6130.c                 | 2 +-
- drivers/hwmon/ina209.c                  | 2 +-
- drivers/hwmon/ina238.c                  | 2 +-
- drivers/hwmon/ina2xx.c                  | 2 +-
- drivers/hwmon/isl28022.c                | 2 +-
- drivers/hwmon/lm63.c                    | 2 +-
- drivers/hwmon/lm85.c                    | 2 +-
- drivers/hwmon/lm95245.c                 | 2 +-
- drivers/hwmon/ltc2945.c                 | 2 +-
- drivers/hwmon/ltc4151.c                 | 2 +-
- drivers/hwmon/max31730.c                | 2 +-
- drivers/hwmon/max6621.c                 | 2 +-
- drivers/hwmon/max6650.c                 | 2 +-
- drivers/hwmon/max6697.c                 | 2 +-
- drivers/hwmon/mc34vr500.c               | 2 +-
- drivers/hwmon/nct6775-i2c.c             | 2 +-
- drivers/hwmon/pmbus/aps-379.c           | 2 +-
- drivers/hwmon/pmbus/bpa-rs600.c         | 2 +-
- drivers/hwmon/pmbus/delta-ahe50dc-fan.c | 2 +-
- drivers/hwmon/pmbus/dps920ab.c          | 2 +-
- drivers/hwmon/pmbus/ina233.c            | 2 +-
- drivers/hwmon/pmbus/ir36021.c           | 2 +-
- drivers/hwmon/pmbus/ir38064.c           | 2 +-
- drivers/hwmon/pmbus/lm25066.c           | 2 +-
- drivers/hwmon/pmbus/lt3074.c            | 2 +-
- drivers/hwmon/pmbus/lt7182s.c           | 3 ++-
- drivers/hwmon/pmbus/mp2856.c            | 2 +-
- drivers/hwmon/pmbus/mp2888.c            | 2 +-
- drivers/hwmon/pmbus/mp2891.c            | 2 +-
- drivers/hwmon/pmbus/mp2925.c            | 2 +-
- drivers/hwmon/pmbus/mp29502.c           | 2 +-
- drivers/hwmon/pmbus/mp2985.c            | 2 +-
- drivers/hwmon/pmbus/mp2993.c            | 2 +-
- drivers/hwmon/pmbus/mp5023.c            | 2 +-
- drivers/hwmon/pmbus/mp9941.c            | 2 +-
- drivers/hwmon/pmbus/mp9945.c            | 2 +-
- drivers/hwmon/pmbus/mpq82d00.c          | 2 +-
- drivers/hwmon/pmbus/mpq8646.c           | 2 +-
- drivers/hwmon/pmbus/mpq8785.c           | 2 +-
- drivers/hwmon/pmbus/pm6764tr.c          | 3 ++-
- drivers/hwmon/pmbus/stef48h28.c         | 3 ++-
- drivers/hwmon/pmbus/tda38640.c          | 2 +-
- drivers/hwmon/pmbus/tps53679.c          | 2 +-
- drivers/hwmon/pmbus/tps546d24.c         | 2 +-
- drivers/hwmon/pmbus/ucd9000.c           | 2 +-
- drivers/hwmon/pmbus/ucd9200.c           | 2 +-
- drivers/hwmon/pmbus/xdpe12284.c         | 2 +-
- drivers/hwmon/pmbus/xdpe152c4.c         | 2 +-
- drivers/hwmon/pmbus/xdpe1a2g7b.c        | 2 +-
- drivers/hwmon/pt5161l.c                 | 2 +-
- drivers/hwmon/stts751.c                 | 2 +-
- drivers/hwmon/tmp103.c                  | 2 +-
- drivers/hwmon/tmp401.c                  | 2 +-
- drivers/hwmon/tmp421.c                  | 2 +-
- drivers/hwmon/tmp464.c                  | 2 +-
- drivers/hwmon/tps23861.c                | 2 +-
- drivers/hwmon/tsc1641.c                 | 2 +-
- drivers/hwmon/w83773g.c                 | 2 +-
- 62 files changed, 65 insertions(+), 62 deletions(-)
+Notice we introduce serialisation on secondary CPU boot or CPU PM exit.
+A different tradeoff could be to alloc one buffer per CPU to avoid the
+shared resource.
+
+If a later CPU has more TLB entries than the boot CPU, skip the
+uniquification with a warning. Can that occur?!
+
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+---
+ arch/mips/mm/tlb-r4k.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+index 288fcfb8990a..dd8d002aed78 100644
+--- a/arch/mips/mm/tlb-r4k.c
++++ b/arch/mips/mm/tlb-r4k.c
+@@ -751,6 +751,11 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ 	}
+ }
+ 
++/* Uniquification buffer, shared by all CPUs and protected by tlb_vpns_lock. */
++static struct tlbent *tlb_vpns_buf;
++static int tlb_vpns_buf_entries;
++static DEFINE_RAW_SPINLOCK(tlb_vpns_lock);
++
+ /*
+  * Initialise all TLB entries with unique values that do not clash with
+  * what we have been handed over and what we'll be using ourselves.
+@@ -758,17 +763,27 @@ static void __ref r4k_tlb_uniquify_write(struct tlbent *tlb_vpns, int tlbsize)
+ static void __ref r4k_tlb_uniquify(void)
+ {
+ 	int tlbsize = current_cpu_data.tlbsize;
+-	bool use_slab = slab_is_available();
+-	phys_addr_t tlb_vpn_size;
+ 	struct tlbent *tlb_vpns;
++	unsigned long flags;
+ 
+-	tlb_vpn_size = tlbsize * sizeof(*tlb_vpns);
+-	tlb_vpns = (use_slab ?
+-		    kmalloc(tlb_vpn_size, GFP_ATOMIC) :
+-		    memblock_alloc_raw(tlb_vpn_size, sizeof(*tlb_vpns)));
+-	if (WARN_ON(!tlb_vpns))
++	/*
++	 * The boot CPU gets here before the slab allocator is up, so the
++	 * buffer comes from memblock. It is kept for the secondary CPUs and
++	 * for CPU PM exit, which get here with interrupts disabled, where
++	 * memory cannot be allocated on PREEMPT_RT.
++	 */
++	if (!tlb_vpns_buf && !slab_is_available()) {
++		tlb_vpns_buf = memblock_alloc_raw(tlbsize * sizeof(*tlb_vpns),
++						  sizeof(*tlb_vpns));
++		if (tlb_vpns_buf)
++			tlb_vpns_buf_entries = tlbsize;
++	}
++	if (WARN_ON(tlbsize > tlb_vpns_buf_entries))
+ 		return; /* Pray local_flush_tlb_all() is good enough. */
+ 
++	raw_spin_lock_irqsave(&tlb_vpns_lock, flags);
++	tlb_vpns = tlb_vpns_buf;
++
+ 	htw_stop();
+ 
+ 	r4k_tlb_uniquify_read(tlb_vpns, tlbsize);
+@@ -782,10 +797,8 @@ static void __ref r4k_tlb_uniquify(void)
+ 	tlbw_use_hazard();
+ 	htw_start();
+ 	flush_micro_tlb();
+-	if (use_slab)
+-		kfree(tlb_vpns);
+-	else
+-		memblock_free(tlb_vpns, tlb_vpn_size);
++
++	raw_spin_unlock_irqrestore(&tlb_vpns_lock, flags);
+ }
+ 
+ /*
 
 -- 
-2.53.0
+2.56.1
 
