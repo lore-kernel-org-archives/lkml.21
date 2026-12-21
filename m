@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873906;
-	b=qICOJYatYCPXkTqqKzBVR2G+II4rxUojTum21mabRH8xXkOhsAzlfDI2Tgw2zhFXm61R
-	 JXuiL1T/R0zEJYha3s472kCcpsGmqrLd6rmkcY6O9dCu3JXtG5GdsexPP6XkHnJtwZSBs
-	 L8n81ZWRRhbe/pYQmlt2f9RmPyhhn9wPEWIAtbs/RAFyULFqZb3HXdTHJVGRr0jf4eOiO
-	 g6APqkMQqvN0Uwm3sPn9tErs23AG7iKPjpWvxHiMTEpQ9Hw1dJuMkpf++Fxt3So+O9NT3
-	 NGhS7SvOWyY3OZs45Un/r47Vf/lynoT+r1lvAcpFo59BLrE74Wni6CVkHtQFRHro/9Q==
+	t=1797873920;
+	b=Z55KQ6w+S463pNb229OApwH9KfboCgJL85EmocXIqDXZidbBELZOTFkrtXt3Crw5qLE7
+	 L0KXs/VVvAfH5evlHWphBXOi+OexEeORZYew6/QwUh+A7ywIvwJfAZBrvm0/7ibVGDcJp
+	 G/bpdQn68A0KAoYLsw6QHCHn33//Zd9Xjy6d4W4kaXYtXq7ieRSgarQ6olTJDmOrUBXGY
+	 N7vIPiNbnofaT/Q+U7uEJxluDlf+bOc3wSMuT5EH2myj2UzlntsNGWCutOHJAlXNdghn5
+	 trgBNk7+YxuCPfoyHwI+DM8kFYoMrK86T6d1rUm6W8DErbJMJO8TMFZcbpHSYZZMYxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873920;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IxGlMCBL/AKMwoWAw0TJDj8+ivV3VqeXovPaLzRjkTo=;
-	b=gt/iZ+XM1L3lyJNagDZzVEbNc8SUqRnlgQEKvB685rh30Nh2hrPODcBkb6vByTnq/jJu
-	 UsT9f4t01osTcVV4tyGMoNNphBBxTKdnfz7F2S8m6rQgA27Y/gZAVBEAzA143cFtiQKW3
-	 kThg0m7vhIG8ZU+pBoLD9EsJqauQy7pZ30IFs3u1lD9f4A71OI1TPPxweiwjDWC3lQJCQ
-	 2T8W3AxiYvGz5dPIOBwiflPZG7NpMeXe+PaOZ02V+cio5b/bCGXO29kd6KkJ1Fdd1tQ9C
-	 1Wy5spbFES579wiQi+EZ9zJMQ8wnENzwfbJHpcYdp/rGYl8pZblUTAUSmqmT3v69DcQ==
+	bh=vcgboroXOuLD3XoxYnJPzJhUD0ooid9Ihn6vylVQZbU=;
+	b=FhgVd/a16EYULnzAg7fPKsjHillwrSdbInnLbo7CQhaS3NR2g6yysF2stt9vjZezwgSA
+	 KXD876vI+p9rg+Xd05QbaZPY3yLu2EavWDE0BVgillM9/wbhQso3oZtALu96S34wW8zGC
+	 xtdGzh214QE3tNaJcYlW8yP275dZ/XFVlaZbk/WnUx6t61Qde3vIMl9SiSEXCTHFY7EjN
+	 u7mnL1Jpy3dgpcp/7M0/RhHok6IcITYy0qGS+jFP5rnZ9qxkTNsLoDOsS2eCbYH5JwF2B
+	 PO/UryhjP+cElfbEaIVRvm1TMZ3tAnUCst5gGKHFYUjj6kIpQZf+JI9diSofKgVryXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKPUzUbd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xx/YxG8A";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17AA6073532;
-	Mon, 21 Dec 2026 17:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8D260A2639;
+	Mon, 21 Dec 2026 17:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKPUzUbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DE51F000DA;
-	Mon, 21 Dec 2026 17:25:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx/YxG8A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6B931F000D9;
+	Mon, 21 Dec 2026 17:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873906;
-	bh=IxGlMCBL/AKMwoWAw0TJDj8+ivV3VqeXovPaLzRjkTo=;
+	s=k20260515; t=1797873920;
+	bh=vcgboroXOuLD3XoxYnJPzJhUD0ooid9Ihn6vylVQZbU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fKPUzUbdu0w9S8aegoGeLar72KL2sImGYuq8wWwuPSF5y7em6WXkEQLv/b75JBtjz
-	 vL69fqxz+a+W+qHGWWb4vz52RYPlwa2EYE/+1HU0aN9pr0HBmolxO6b4RCvMfIisCz
-	 Qr3VBIKgt4zUvy6hfQfHhiS02spZ97mlg97p6AAt2mtytGKBKNL3mQw2wn46ii0Ugd
-	 ARHfHeE4CyHpsSDzSPn+cRMK8i0CuFsJEhjYYsRlfSYT3wmgamQXxYk9cCqwuBlsL6
-	 m7/BBUGAD/yp18Kqosai+Z5EWe04nsYBkzzsHFlhKVm7Ufo1TU9Osu9KddRkULu9XI
-	 UQfCu2AU4gIsg==
+	b=Xx/YxG8AgakmsmxRkWeI36oFd323TkYS4EQ8kD6pdhvy67v+5CaMhubHagVxbwtCQ
+	 7ZnRum/00u7IvFkyDe+rIONzswe/XQ2IJcRAGmKnuf2KmWMKXhKvtqiI8QfK1DuRXm
+	 63+7VfkZUa8dEtf3x610U4czkQBJoHL1dRKxJvfCt8lTksxchiKyDL1LwQD9xHlfaP
+	 +uohvsd9vCNFPt0dnbsO1zngTxAVS2qJaVIsznDP28Jwm9ftYRE8TevNwt9g9Tpbcs
+	 qNi1oe46HLx2mvQIY3SotvBZPr87Wz8FLEn5H2juL7J6ckNnAGye1biwq1crQJI/h1
+	 VxqEwH9RpakGg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Lijo Lazar <lijo.lazar@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: fix kernel-doc %field -> @field cross-references
-Date: Mon, 21 Dec 2026 11:54:58 -0500
-Message-ID: <20261221171316.1184659-383-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Use partition switch shadow register
+Date: Mon, 21 Dec 2026 11:55:04 -0500
+Message-ID: <20261221171316.1184659-389-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,335 +75,389 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+From: Lijo Lazar <lijo.lazar@amd.com>
 
-[ Upstream commit 0fdd10cac4425bf5ee818aac1c1c0c8ced3ebf75 ]
+[ Upstream commit 6028808e373c2da6025c2a09403cb7f71bbf317c ]
 
-Struct field cross-references in kernel-doc use @field, not %field (which
-is for constants and #defines). Fix eight instances, while also correcting
-%elems -> @elem naming in cfg80211_mbssid_elems and cfg80211_rnr_elems.
+Control register is access restricted. Use the read-only copy to read
+the partition settings.
 
-Assisted-by: LLM
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261007-cfg80211-kdoc-v1-1-157b358b291f@oss.qualcomm.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `0fdd10cac442` to the checked-out **v7.3.6**
-tree under the documentation-fix exception. Both array descriptions tell
-readers to look for `elems`, while the structures declare `elem[]`. I
-verified that the original patch applies cleanly and corrects the
-generated documentation at all eight sites. The other six edits change
-formatting only. [Local cfg80211 header](/home/sasha/linux-
-cve/include/net/cfg80211.h:1413)
+The v7.3.6 tree still reads GC 12.1 partition state from an access-
+restricted control register. The fix switches that read to the host-
+visible shadow and should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: cfg80211`. Action `fix`. The stated
-intent is to correct kernel-doc references to structure members. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Jeff Johnson
-<jeff.johnson@oss.qualcomm.com>` · `Link:` [original submission](https:/
-/patch.msgid.link/20261007-cfg80211-kdoc-v1-1-
-157b358b291f@oss.qualcomm.com) · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. These are all the trailers. |
-| 1.3 Body | The author identifies eight instances of constant-style
-markup on member names. Two also use the wrong identifier. The message
-gives no affected version, diagnostic, or runtime symptom. |
-| 1.4 Hidden fix | The member-name correction is explicit and
-independently verifiable. The diff contains no hidden change to
-executable code. |
+**Step 1.1.** Record: [drm/amdgpu] [Use] [read the partition-switch
+shadow register instead of the control register]. The verb is not “fix”,
+but the body describes a hardware access restriction.
 
-### Phase 2 — Diff
+**Step 1.2.** Tags present:
+- Signed-off-by: Lijo Lazar \<lijo.lazar@amd.com\> (author)
+- Reviewed-by: Hawking Zhang \<Hawking.Zhang@amd.com\>
+- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
+  maintainer)
 
-**2.1 Record:** One file, `include/net/cfg80211.h`, with eight additions
-and eight deletions. All changed lines are inside six structure
-documentation blocks. No function or declaration changes.
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That absence
+is expected for this review and is not treated as a negative signal. No
+syzbot report.
 
-**2.2 Record:** The edits cover the following member descriptions.
+**Step 1.3.** Record: The GFX IMU partition-switch control register
+cannot be read by the host. The driver must read the read-only shadow to
+obtain partition settings (`TOTAL_XCCS_IN_XCP`). No stack trace, no
+version range, no reproducer. Root cause, as stated by the author: the
+control register is access-restricted.
 
-| Structure | Before → after |
-|---|---|
-| `cfg80211_mbssid_elems` | `cnt` refers to `%elems` → `@elem`, matching
-the declared array. |
-| `cfg80211_rnr_elems` | The same correction to its `cnt` description. |
-| `cfg80211_scan_info` | `tsf_bssid` refers to `%scan_start_tsf` →
-`@scan_start_tsf`. |
-| `cfg80211_inform_bss` | The `parent_tsf` and `parent_bssid`
-descriptions switch their reciprocal references from `%` to `@`. |
-| `cfg80211_nan_local_sched` | Both `schedule` and `n_channels` refer to
-`%nan_channels` → `@nan_channels`. |
-| `cfg80211_nan_non_evac_channels` | `n_channels` refers to `%chandefs`
-→ `@chandefs`. |
+**Step 1.4.** Record: This is a bug fix written as a register
+substitution, not a hidden cleanup. The driver is reading a register it
+is not allowed to read, so the value used for XCC-per-XCP is not the
+real partition setting.
 
-**2.3 Record:** This is a documentation correctness bug. The local
-generator emits inline literals for the old `%` forms and bold member
-names for the new `@` forms. Neither form generates a hyperlink here.
-The two `elem` corrections change what the reader sees as well as how it
-is formatted. [Kernel-doc markup guide](/home/sasha/linux-
-cve/Documentation/doc-guide/kernel-doc.rst:424)
+## Phase 2: Diff analysis
 
-**2.4 Record:** Every replacement matches its local declaration. A
-before-and-after kernel-doc run changed exactly the eight expected
-output lines. The patch has no runtime regression path.
+**Step 2.1.** Record:
+- `drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`: drop four local macros;
+  change one MMIO read and the `REG_GET_FIELD` name in
+  `gfx_v12_1_get_xccs_per_xcp`
+- `drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h`: add
+  `regGFX_IMU_PARTITION_SWITCH_SHADOW` (`0x40f8`) and its `BASE_IDX` (1)
+- `drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h`: add
+  `TOTAL_XCCS_IN_XCP` shift `0x2` and mask `0x0000003C`
 
-### Phase 3 — Git history
+Scope: single-subsystem, surgical. Net change is a handful of lines. The
+field shift and mask are identical to the macros being removed.
 
-**3.1 Record:** Line-specific blame identified five introducing commits.
-Release-tag ancestry established when each entered the history relevant
-to this checkout.
+**Step 2.2.** Record:
+- Before: `RREG32_SOC15(GC, GET_INST(GC, 0),
+  regGFX_IMU_PARTITION_SWITCH)` at locally defined offset `0x5f8c`, then
+  `REG_GET_FIELD(..., GFX_IMU_PARTITION_SWITCH, TOTAL_XCCS_IN_XCP)`.
+- After: the same read and field extract against
+  `regGFX_IMU_PARTITION_SWITCH_SHADOW` at `0x40f8`.
+- Path: device init / partition query, not an error path.
 
-| Affected text | Introducing commit | First release |
-|---|---|---|
-| Scan and parent timestamp references | `1d76250bd34a` | v4.8 |
-| MBSSID `elems` | `dc1e3cb8da8b` | v5.16 |
-| RNR `elems` | `dbbb27e183b1` | v6.4 |
-| Local NAN schedule references | `6e78b70c9a3d` | v7.1 |
-| Non-evacuable NAN channel reference | `ffc44913f1a7` | v7.3.6 in this
-tree. The structure is absent from v7.3.5. |
+`0x5f8c` sits in the PSP-decode block in `gc_12_1_0_offset.h`
+(`CHIP_XCD_..._gfx_imu_pspdec`, between `regGFX_IMU_RLC_BOOTLOADER_SIZE`
+at `0x5f83` and `regGFX_IMU_I_RAM_ADDR` at `0x5f90`). `0x40f8` sits in
+the host GFX IMU block, between `regGFX_IMU_FUSE_CTRL` (`0x40e0`) and
+`regGFX_IMU_D_RAM_ADDR` (`0x40fc`), the same block the driver already
+writes while loading IMU firmware.
 
-| Step | Record: |
-|---|---|
-| 3.2 Fixes target | No `Fixes:` trailer. Blame and ancestry provided
-the provenance above. |
-| 3.3 Related changes | The recent header history includes
-`ffc44913f1a7`, which supplies the structure used by the last hunk. It
-is present at `HEAD`. |
-| 3.4 Author | Jeff Johnson maintains wireless drivers including ath11k
-and ath12k and previously corrected cfg80211 kernel-doc in
-`62cc206cb18b`. Johannes Berg is the listed cfg80211 maintainer and
-signed off this commit. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:112) |
-| 3.5 Prerequisites | All referenced members exist. The candidate names
-no prerequisite, and applying the exact diff required no preparatory
-change. |
+**Step 2.3.** Record: Logic/correctness fix (wrong MMIO target).
+`RREG32_SOC15` expands to `reg_offset[GC_HWIP][inst][reg_BASE_IDX] +
+reg`. The patch supplies both the offset and `BASE_IDX`, so the accessor
+stays valid. `REG_GET_FIELD` only needs the matching `SHIFT`/`MASK`
+names, which are copied unchanged.
 
-### Phase 4 — Mailing list
+**Step 2.4.** Record: Obviously correct and minimal. No locking, no API,
+no behavior change beyond which address is read. Regression risk is low:
+a wrong shadow offset would leave partition detection broken in the same
+way the restricted read already does. The bitfield is unchanged. Header
+edits are hand-added macros, not a regenerated register dump. The mask
+comment is placed under the pspdec section while the offset is in the
+other block; that is comment placement only.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1, dated October 7, 2026. The retrieved thread
-contained only the submission, with no reviewer objection, requested
-change, or stable nomination. [Original
-thread](https://lore.kernel.org/linux-
-wireless/20261007-cfg80211-kdoc-v1-1-157b358b291f@oss.qualcomm.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Jeff Johnson, Johannes Berg,
-`linux-wireless`, and `linux-kernel`. Berg’s sign-off is recorded in
-Git. There is no `Reviewed-by:` trailer. |
-| 4.3 Bug report | The author says the issue surfaced during review of
-another feature. The link leads to the patch submission. It supplies no
-separate user report or affected-user count. |
-| 4.4 Series | `b4 dig -a`, the thread, and the author/subject archive
-search identified a standalone patch. |
-| 4.5 Stable discussion | The archive-wide subject search returned only
-the wireless submission. Stable-list-specific requests returned HTTP
-errors, so a separate stable discussion remains unverified. |
+## Phase 3: Git history
 
-### Phase 5 — Code semantics
+**Step 3.1.** Record: `git blame` on `gfx_v12_1.c` lines 839–851
+attributes the local macros and the read to `a0702a514f68f`
+(“drm/amdgpu: Switch to gfx_v12_1_get_xccs_per_xcp”, Hawking Zhang,
+author date 2025-08-19, commit date 2026-04-24). The function wrapper is
+`7ce7234189a84` (same author, 2025-12-08). `git merge-base --is-ancestor
+a0702a514f68f HEAD` succeeds, so the buggy read is in this tree.
+`gfx_v12_1.c` itself starts at `ad5f1ee0a9b03` (“Add initial support for
+gfx v12_1”).
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | None modified or added. The six affected structures
-are listed in Phase 2. |
-| 5.2 Callers | No changed function has callers to trace. The relevant
-consumer is kernel-doc. |
-| 5.3 Callees | No changed line invokes a function or performs I/O,
-allocation, or locking. |
-| 5.4 Reachability | The verified path is header comment → kernel-doc →
-generated reStructuredText. There is no affected syscall, driver
-operation, or interrupt path. |
-| 5.5 Similar patterns | Neighboring descriptions already use
-`@short_ssid`, `@chain_signal`, and `@nan_channels` for member
-references. [Local examples](/home/sasha/linux-
-cve/include/net/cfg80211.h:3170) |
+**Step 3.2.** Record: No Fixes: tag. Not applicable. The introducing
+commit is the one above, and it is in this checkout.
 
-### Phase 6 — Local applicability
+**Step 3.3.** Record: Recent history on `gfx_v12_1.c` is GC 12.1
+enablement and follow-up fixes (clockgating, IP dump, poison handling).
+`9987a6f34e4ed` (“Init partition_mode and xcc_mask for
+GFX_IMU_PARTITION_SWITCH”) is already here and programs partition mode
+through PSP (`psp_spatial_partition`), not through this MMIO read. `git
+log --grep="partition switch shadow"` on the touched files is empty: the
+fix is not in this tree. “Correct GFX_IMU_PARTITION_SWITCH value for gc
+12_1” (listed next to this change in the 7.4 pull) is also absent. This
+commit does not need that one; it only replaces the read site that
+already exists.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. All eight original references and all six declarations
-are present. |
-| 6.2 Application | `git apply --check --verbose` passed. Four hunks
-moved by line offsets only. The patch also applied to a copy of the
-`HEAD` header with fuzz disabled. |
-| 6.3 Equivalent fix | All eight old references remain in the checked-
-out header. The path-limited history search found no equivalent
-correction. |
+**Step 3.4.** Record: Lijo Lazar is an active amdgpu author on this tree
+(`bb6638ff33836`, `733c0e0b755f4`, both GC 12.1). Hawking Zhang, who
+reviewed this change, wrote the function being fixed. Alex Deucher
+committed it. Not a drive-by patch.
 
-### Phase 7 — Subsystem
+**Step 3.5.** Record: No prerequisite commit.
+`gfx_v12_1_get_xccs_per_xcp`, `RREG32_SOC15`, and `REG_GET_FIELD`
+already exist. The shadow macros are introduced by the patch itself. It
+applies on its own.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** subsystem, 802.11 wireless
-configuration. This particular change affects its driver API
-documentation. [cfg80211 documentation](/home/sasha/linux-
-cve/Documentation/driver-api/80211/cfg80211.rst:102) |
-| 7.2 Activity | The last 20 local `net/wireless` commits include
-cfg80211 and nl80211 changes to regulatory handling, scanning, and NAN.
-Direct inspection established which structures this checkout contains. |
+## Phase 4: Mailing list and external research
 
-### Phase 8 — Impact and risk
+**Step 4.1.** Record: The commit object is not in this repository, so
+`b4 dig -c <sha>` cannot be run. lore.kernel.org returned an Anubis
+challenge (403 / bot check), so the original thread was not fetched. The
+change is listed under Lijo Lazar in the amd-gfx pull “[pull] amdgpu,
+amdkfd, drm, UAPI drm-next-7.4” (Alex Deucher, 2026-09-10,
+https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html), tag `amd-drm-next-7.4-2026-09-10`. No
+v1/v2 revision list, no NAK, and no reviewer stable nomination were
+available beyond the committed Reviewed-by.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers reading the cfg80211 header or its
-generated API documentation. |
-| 8.2 Trigger | Reading or generating the affected descriptions exposes
-the error. Privilege, hardware, and timing are irrelevant. |
-| 8.3 Severity | **LOW.** Two descriptions give a nonexistent member
-name. Six others use inconsistent formatting. Kernel-doc completed
-without diagnostics both before and after. |
-| 8.4 Risk versus benefit | Modest, demonstrated benefit for
-documentation readers. Regression risk is very low because the patch
-changes only comments, and the generated output was checked. |
+**Step 4.2.** Record: From the commit tags, Hawking Zhang reviewed and
+Alex Deucher signed off. `b4 dig -w` was not possible without a SHA.
+UNVERIFIED: the original To/Cc list.
 
-### Phase 9 — Stable decision
+**Step 4.3.** Record: No Reported-by, bugzilla, or syzbot link. No
+separate bug report found.
 
-**9.1 Record:** The evidence for backporting is the two incorrect member
-names, exact local applicability, and verified documentation output. The
-limiting factor is severity: six edits are formatting-only, and no build
-or runtime failure was demonstrated. Separate stable-list discussion
-remains unverified and carries no weight in the decision.
+**Step 4.4.** Record: The 7.4 pull groups this with other Lijo GC 12.1 /
+PSP / ualink work. Neighbor “Add workaround to enable GCv12.1 MGCG” is
+already `733c0e0b755f4` in this tree. This patch does not depend on
+those. It is standalone.
 
-**9.2 Record:** The requested stable criteria give the following
-results. The local rules exclude trivial edits without user benefit. The
-corrected array name supplies a concrete benefit to readers. [Local
-stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:10)
+**Step 4.5.** Record: No stable-list discussion found.
+lore.kernel.org/stable was not reachable (same Anubis block).
+UNVERIFIED: whether anyone already asked for or rejected a stable
+backport.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matched each member to its
-declaration and compared kernel-doc output. |
-| Fixes a real bug affecting users | PASS | Two generated descriptions
-identify the array as `elems` instead of `elem`. |
-| Fixes an important operational issue | FAIL | The demonstrated impact
-is documentation accuracy, severity LOW. |
-| Small and contained | PASS | Eight comment lines replaced in one
-header. |
-| No new feature or API | PASS | Every C declaration is unchanged. |
-| Applies to the local tree | PASS | Clean application to v7.3.6 with
-zero fuzz. |
+## Phase 5: Code semantic analysis
 
-**9.3 Record:** The requested **documentation-fix exception** applies.
+**Step 5.1.** Record: Only `gfx_v12_1_get_xccs_per_xcp` is modified. It
+remains the `get_xccs_per_xcp` callback in `gfx_v12_1_gfx_funcs`,
+installed from `gfx_v12_1_early_init`.
 
-**9.4 Record:** Backport the commit to this checkout. The deciding
-evidence is the correction of a real identifier in both array
-descriptions.
+**Step 5.2.** Record: Callers of the callback:
+- `soc_v1_0.c` `__soc_v1_0_calc_xcp_mode`, used by
+  `soc_v1_0_query_partition_mode`. On an SR-IOV VF, or when `psp.funcs`
+  is absent, that derived mode is what the query returns. On bare metal
+  with PSP, NBIO’s mode is returned and a mismatch is only a `dev_warn`.
+- `gfx_v12_1_cp_resume`, which `gfx_v12_1_hw_init` calls. On a VF, after
+  the query, it calls `get_xccs_per_xcp` again and does `num_xcp =
+  num_xcc / num_xcc_per_xcp` with no zero check. `hw_init` is the IP
+  block callback (`amdgpu_ip_block_version.hw_init`), so this runs on
+  device init.
+- `mes_v12_1_setup_coop_mode`, called from `mes_v12_1_kiq_hw_init` when
+  `enable_uni_mes` is set and `NUM_XCC > 1`. DPX and QPX do `xcc_id /
+  num_xcc_per_xcp` with no zero check.
 
-### Verification
+**Step 5.3.** Record: The function only does `RREG32_SOC15` and
+`REG_GET_FIELD`. No allocation, no locks.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history.
-Read the commit body and all four trailers. Verified upstream ancestry
-with `git merge-base --is-ancestor`. |
-| 2 | Inspected `git show --numstat`, every hunk, the six local
-declarations, and the kernel-doc guide. Ran `scripts/kernel-doc -rst
--Werror` for all six structures before and after applying the patch to a
-temporary copy. Both runs exited zero with empty stderr. Their outputs
-differed on exactly eight lines. |
-| 3 | Blamed the affected lines, read the introducing commit subjects,
-checked each commit against adjacent release tags and `HEAD`, and
-inspected path-limited header and author histories. Checked maintainer
-entries and confirmed the last NAN structure is absent from v7.3.5. |
-| 4 | Ran `b4 dig` by commit, then with `-a`, `-w`, and `-m`. Read the
-saved thread. Direct web fetches failed, but b4 recovered the
-submission. An initial b4 archive query needed configuration
-initialization. The retried author and global subject queries found the
-submission. Stable-specific queries returned HTTP 403/404. |
-| 5 | Inspected the diff, searched the local header for sibling member
-references, checked the cfg80211 documentation directives, and exercised
-the documentation consumer directly. |
-| 6 | Cross-checked `git describe HEAD` against the Makefile version.
-Searched `HEAD` for the eight old references, checked recent file
-history, and ran `git apply --check --verbose`. A final `git diff
---exit-code HEAD -- include/net/cfg80211.h` confirmed the checkout’s
-header was unchanged. |
-| 7 | Read the 802.11 `MAINTAINERS` entry and the most recent 20 path-
-limited `net/wireless` commits. |
-| 8 | Used the comment-only diff and the generated-output comparison to
-establish the affected audience, reader-visible error, and low severity.
-|
-| 9 | Read the checkout’s stable rules and applied the documentation
-exception specified in the request. The initial sandbox and temporary-
-file checks encountered exhausted `/tmp` inodes. The local checks
-completed using approved read access and workspace scratch space. |
+**Step 5.4.** Record: Reachable from GC 12.1 device init
+(`IP_VERSION(12, 1, 0)` selects `gfx_v12_1_ip_block` and
+`soc_v1_0_common_ip_block` in `amdgpu_discovery.c`). Not a syscall hot
+path. Every driver load of that ASIC reads this register. A bad count
+feeds XCP mode, SR-IOV CP resume, and MES cooperative master-XCC
+selection. `__soc_v1_0_calc_xcp_mode` refuses a zero count before
+dividing; the VF resume path and the MES DPX/QPX paths do not.
+
+**Step 5.5.** Record: `gfx_v9_4_3_get_xccs_per_xcp` reads a host-visible
+`CP_HYP_XCP_CTL`, not a PSP-decode register. No second copy of the GC
+12.1 bug. The same author previously switched NBIO partition reads from
+a capability register to a status register for the same class of mistake
+(2023, not this tree’s bug).
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; Makefile is
+`VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`; `make kernelversion` is `7.3.6`.
+The buggy read is present at `gfx_v12_1.c:839-851`. The shadow macros
+are absent from both headers. The bug has been in this series since
+`a0702a514f68f` (April 2026).
+
+**Step 6.2.** Record: The pre-change text matches this checkout: the
+four local macros, the `RREG32_SOC15` line, the `FUSE_CTRL` /
+`FUSE_CTRL_BASE_IDX` / `D_RAM_ADDR` sequence in the offset header, and
+the `I_RAM_DATA` / blank / `GRBMH_CNTL` sequence in the mask header.
+Expected to apply cleanly.
+
+**Step 6.3.** Record: No later commit in this tree replaces this read.
+`git log --grep="partition switch shadow"` on the touched paths is
+empty.
+
+## Phase 7: Subsystem context
+
+**Step 7.1.** Record: DRM amdgpu, GC 12.1 / SOC v1.0 only. Criticality:
+IMPORTANT for that GPU, PERIPHERAL relative to the whole kernel. Multi-
+XCC partition setup is a core function of this ASIC (compute partitions,
+SR-IOV, MES coop mode), not a debug-only path.
+
+**Step 7.2.** Record: `gfx_v12_1.c` is actively changing (clockgating,
+IP dump, partition init). The bug is in code added for this generation,
+not in ancient shared code. It still matters: 7.3 already ships the
+driver.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific. Only GC 12.1.0 (`IP_VERSION(12,
+1, 0)`), and only meaningful when there is more than one XCC. Single-XCC
+MES setup returns before the read.
+
+**Step 8.2.** Record: Trigger is driver init and resume
+(`gfx_v12_1_hw_init` → `gfx_v12_1_cp_resume`, and MES KIQ init when
+unified MES is on). Not an unprivileged-user attack. It happens on every
+load of the affected GPU. VF partition mode is derived entirely from
+this read.
+
+**Step 8.3.** Record: Failure mode is wrong or unusable compute-
+partition state. On a VF, an unusable count becomes
+`AMDGPU_UNKNOWN_COMPUTE_PARTITION_MODE` and `gfx_v12_1_cp_resume`
+returns `-EINVAL`, so the GPU does not finish init. On bare metal with
+PSP, NBIO still supplies the mode and the bad GFX read is a mismatch
+warning, but MES DPX/QPX still divides by the GFX read. A zero result on
+those paths is an integer divide-by-zero in `mes_v12_1_setup_coop_mode`
+and, if the query ever returned a non-unknown mode, in
+`gfx_v12_1_cp_resume`. What a blocked MMIO read actually returns (0 vs
+all-ones vs a fault) is UNVERIFIED; the commit only states that the
+control register is access-restricted. Severity for users of this GPU:
+HIGH (init failure or wrong XCP/MES topology). Not a universal crash.
+
+**Step 8.4.** Record: Benefit is high for GC 12.1 multi-XCC systems on
+7.3.y, because partition discovery is wrong until this lands. Risk is
+very low: one register address changes, the bitfield is identical, no
+new API, reviewed by the author of the broken function and by the
+maintainer. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real init-path bug already in v7.3.6; host cannot
+read the register the code uses; shadow is the documented read-only copy
+with the same field; tiny; reviewed by Hawking Zhang and Alex Deucher;
+applies cleanly; no dependency on other 7.4 work. Against: narrow
+hardware, no public bug report or Tested-by, exact fault behavior of the
+restricted read is not spelled out. Unresolved: original lore thread and
+any stable-list discussion (lore blocked; commit not in this repo).
+Those gaps do not change the code-level conclusion.
+
+**Step 9.2.** Stable checklist:
+1. Obviously correct and tested? PASS. One-for-one register swap, same
+   shift and mask, maintainer sign-off. No separate Tested-by tag.
+2. Fixes a real bug that affects users? PASS. GC 12.1 init reads
+   partition state from a register in the PSP-decode block.
+3. Important? PASS. Wrong XCC-per-XCP breaks VF init and MES cooperative
+   XCC assignment. Severity HIGH on that hardware, not kernel-wide.
+4. Small and contained? PASS. One function plus four new register
+   macros.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Pre-image matches v7.3.6.
+
+**Step 9.3.** Record: Not a device-ID, quirk-table, DT, build, or
+documentation exception. It is an ordinary correctness fix in a driver
+this tree already has.
+
+**Step 9.4.** Backport it to this tree. v7.3.6 contains the bad read,
+the replacement is self-contained, and without it GC 12.1 cannot see the
+partition settings the rest of XCP and MES init consume.
+
+Verification:
+- [Phase 1] Parsed subject and body from the provided commit. Tags: SOB
+  Lijo Lazar, Reviewed-by Hawking Zhang, SOB Alex Deucher. No
+  Fixes/Reported-by/Link/Cc stable.
+- [Phase 2] Diff matches the three files. Old read is offset `0x5f8c`
+  with shift `0x2` and mask `0x3C`. New read is `0x40f8` with the same
+  field. Confirmed `0x5f8c` falls in the pspdec block and `0x40f8` in
+  the host IMU block in `gc_12_1_0_offset.h`.
+- [Phase 2] `RREG32_SOC15` in `soc15_common.h` uses `reg` and
+  `reg_BASE_IDX`. The patch defines both for the shadow register.
+- [Phase 3] `git blame -L 830,860
+  drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`: read introduced by
+  `a0702a514f68f`. `git merge-base --is-ancestor a0702a514f68f HEAD` is
+  true. `git show -s` confirms author Hawking Zhang.
+- [Phase 3] `git log --grep="partition switch shadow"` on the touched
+  paths: no match. `9987a6f34e4ed` is present and writes partition mode
+  via PSP, not this read.
+- [Phase 3] `git log -5 --format='%an %s' -- gfx_v12_1.c`: Lijo Lazar
+  authored the latest GC 12.1 commits in this tree.
+- [Phase 4] Web search found the change in the 2026-09-10 amd-drm-
+  next-7.4 pull. `b4 dig` not run: commit is not in this repo.
+  lore.kernel.org fetch blocked by Anubis.
+- [Phase 5] Grep of `get_xccs_per_xcp`: callers in `soc_v1_0.c`,
+  `gfx_v12_1_cp_resume`, `mes_v12_1_setup_coop_mode`.
+  `gfx_v12_1_hw_init` calls `gfx_v12_1_cp_resume` at line 3136. MES
+  divides by the result for DPX/QPX with no zero check.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `make kernelversion` =
+  `7.3.6`. Local `gfx_v12_1.c:839-851` is the pre-change code. Header
+  context around `FUSE_CTRL` and `GRBMH_CNTL` matches the diff.
+- [Phase 7] `amdgpu_discovery.c` binds `IP_VERSION(12, 1, 0)` to
+  `gfx_v12_1_ip_block` and `soc_v1_0_common_ip_block`.
+- [Phase 8] VF query returns the value derived from this read
+  (`soc_v1_0_query_partition_mode`). Unknown mode makes
+  `gfx_v12_1_cp_resume` return `-EINVAL`. Exact hardware result of a
+  blocked read is UNVERIFIED.
+- UNVERIFIED: original mailing-list thread, stable@ discussion, and
+  whether a restricted read returns 0, all-ones, or faults the GPU.
 
 **YES**
 
- include/net/cfg80211.h | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c                | 11 ++++-------
+ .../drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h    |  2 ++
+ .../drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h   |  4 +++-
+ 3 files changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 9aa818492c557..f72595af35ad2 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -1410,7 +1410,7 @@ struct cfg80211_mbssid_config {
- /**
-  * struct cfg80211_mbssid_elems - Multiple BSSID elements
-  *
-- * @cnt: Number of elements in array %elems.
-+ * @cnt: Number of elements in array @elem.
-  *
-  * @elem: Array of multiple BSSID element(s) to be added into Beacon frames.
-  * @elem.data: Data for multiple BSSID elements.
-@@ -1427,7 +1427,7 @@ struct cfg80211_mbssid_elems {
- /**
-  * struct cfg80211_rnr_elems - Reduced neighbor report (RNR) elements
-  *
-- * @cnt: Number of elements in array %elems.
-+ * @cnt: Number of elements in array @elem.
-  *
-  * @elem: Array of RNR element(s) to be added into Beacon frames.
-  * @elem.data: Data for RNR elements.
-@@ -2904,7 +2904,7 @@ struct cfg80211_ssid {
-  * @scan_start_tsf: scan start time in terms of the TSF of the BSS that the
-  *	wireless device that requested the scan is connected to. If this
-  *	information is not available, this field is left zero.
-- * @tsf_bssid: the BSSID according to which %scan_start_tsf is set.
-+ * @tsf_bssid: the BSSID according to which @scan_start_tsf is set.
-  * @aborted: set to true if the scan was aborted for any reason,
-  *	userspace will be notified of that
-  */
-@@ -3164,8 +3164,8 @@ enum cfg80211_signal_type {
-  *	ktime_get_boottime_ns() is likely appropriate.
-  * @parent_tsf: the time at the start of reception of the first octet of the
-  *	timestamp field of the frame. The time is the TSF of the BSS specified
-- *	by %parent_bssid.
-- * @parent_bssid: the BSS according to which %parent_tsf is set. This is set to
-+ *	by @parent_bssid.
-+ * @parent_bssid: the BSS according to which @parent_tsf is set. This is set to
-  *	the BSS that requested the scan in which the beacon/probe was received.
-  * @chains: bitmask for filled values in @chain_signal.
-  * @chain_signal: per-chain signal strength of last received BSS in dBm.
-@@ -4232,9 +4232,9 @@ struct cfg80211_nan_channel {
-  *
-  * This struct defines NAN local schedule parameters
-  *
-- * @schedule: a mapping of time slots to chandef indexes in %nan_channels.
-+ * @schedule: a mapping of time slots to chandef indexes in @nan_channels.
-  *	An unscheduled slot will be set to %NL80211_NAN_SCHED_NOT_AVAIL_SLOT.
-- * @n_channels: number of channel definitions in %nan_channels.
-+ * @n_channels: number of channel definitions in @nan_channels.
-  * @nan_avail_blob: pointer to NAN Availability attribute blob.
-  *	See %NL80211_ATTR_NAN_AVAIL_BLOB for more details.
-  * @nan_avail_blob_len: length of the @nan_avail_blob in bytes.
-@@ -4262,7 +4262,7 @@ struct cfg80211_nan_local_sched {
-  * This struct defines the set of NAN local schedule channels that must not
-  * be evacuated for concurrent operations.
-  *
-- * @n_channels: number of channel definitions in %chandefs.
-+ * @n_channels: number of channel definitions in @chandefs.
-  * @chandefs: array of channel definitions that must not be evacuated. Each
-  *	must match a channel of the current local schedule.
-  */
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index b26ba60ae00c0..1fd4db3116051 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -837,19 +837,16 @@ static void gfx_v12_1_select_me_pipe_q(struct amdgpu_device *adev,
+ 	soc_v1_0_grbm_select(adev, me, pipe, q, vm, GET_INST(GC, xcc_id));
+ }
+ 
+-#define regGFX_IMU_PARTITION_SWITCH		0x5f8c
+-#define regGFX_IMU_PARTITION_SWITCH_BASE_IDX	1
+-#define GFX_IMU_PARTITION_SWITCH__TOTAL_XCCS_IN_XCP__SHIFT	0x2
+-#define GFX_IMU_PARTITION_SWITCH__TOTAL_XCCS_IN_XCP_MASK		0x0000003CL
+-
+ static int gfx_v12_1_get_xccs_per_xcp(struct amdgpu_device *adev)
+ {
+ 	u32 reg_data;
+ 
+ 	/* the register data is expected to be the same on all instances */
+-	reg_data = RREG32_SOC15(GC, GET_INST(GC, 0), regGFX_IMU_PARTITION_SWITCH);
++	reg_data = RREG32_SOC15(GC, GET_INST(GC, 0),
++				regGFX_IMU_PARTITION_SWITCH_SHADOW);
+ 
+-	return REG_GET_FIELD(reg_data, GFX_IMU_PARTITION_SWITCH, TOTAL_XCCS_IN_XCP);
++	return REG_GET_FIELD(reg_data, GFX_IMU_PARTITION_SWITCH_SHADOW,
++			     TOTAL_XCCS_IN_XCP);
+ }
+ 
+ static int gfx_v12_1_ih_to_xcc_inst(struct amdgpu_device *adev, int ih_node)
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
+index 025e5490e6f12..dbd497d9fac15 100644
+--- a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
++++ b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
+@@ -7369,6 +7369,8 @@
+ #define regGFX_IMU_TIMER1_VALUE                                                                         0x40d1
+ #define regGFX_IMU_TIMER1_VALUE_BASE_IDX                                                                1
+ #define regGFX_IMU_FUSE_CTRL                                                                            0x40e0
++#define regGFX_IMU_PARTITION_SWITCH_SHADOW                                                              0x40f8
++#define regGFX_IMU_PARTITION_SWITCH_SHADOW_BASE_IDX                                                     1
+ #define regGFX_IMU_FUSE_CTRL_BASE_IDX                                                                   1
+ #define regGFX_IMU_D_RAM_ADDR                                                                           0x40fc
+ #define regGFX_IMU_D_RAM_ADDR_BASE_IDX                                                                  1
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
+index 1cf890de35cbd..68dfafd8d027f 100644
+--- a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
++++ b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
+@@ -23556,7 +23556,9 @@
+ //GFX_IMU_I_RAM_DATA
+ #define GFX_IMU_I_RAM_DATA__DATA__SHIFT                                                                       0x0
+ #define GFX_IMU_I_RAM_DATA__DATA_MASK                                                                         0xFFFFFFFFL
+-
++//GFX_IMU_PARTITION_SWITCH_SHADOW
++#define GFX_IMU_PARTITION_SWITCH_SHADOW__TOTAL_XCCS_IN_XCP__SHIFT                                             0x2
++#define GFX_IMU_PARTITION_SWITCH_SHADOW__TOTAL_XCCS_IN_XCP_MASK                                               0x0000003CL
+ 
+ // addressBlock: CHIP_XCD_gfxip_xcc_gfx_se_gfx_se_grbmhdec
+ //GRBMH_CNTL
 -- 
 2.53.0
 
