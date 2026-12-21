@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848243;
-	b=ks/J61xEnZX3cvkEQaB6DiwnNwJ71mgAzHTro7pXN5r7hjyK2GqmnPYpH5b+xEJ8cAgo
-	 h+hmW5OmnolD5FOMdkOn8VgWmzh2NdMWm6BIJ3xdmMDQw8jcN7YRHxqMMZ2rcneSLFfT9
-	 fET/9RZdu/JCB1XyY2qHAI4Foaklm+M3JpQyvBKxdCYHDVEI7/wJEO0r/fHCb5hOj+w/R
-	 grVPW4kzyMNK9ywufTPcY+c5R1B8Sv5selnIOSQQt90/3hajcdtPXJAFKeKvFZKNPX4ey
-	 tKLd7EpPXUEVJyyMJTNx4cU9c0TsM8SYIB7H47maH1FFeKWf9SGh9f20jj/qoaqFzpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848243;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=etj8v7sZaJdL4CauGa5L87myHyeSbToB3Xm1Nv8rsFE=;
-	b=iLyyhBzK6XXfYQ4qMUrVYFMlMzK2LTzDP6mAA/nLZRjLJb4blSpVN9mA2IIIy3XvaT8K
-	 +79Yj0pKIMIH1/EZUbQS7cUQnbsAlZFamelKcIhsl5BDY8+uQNe1roP4S9ofthvQ/gndi
-	 yGdo+MKM4WI9ygbPcanNSBoTDUhqrIXsuIMmb8qjKKaYmkJ3bg+8o3NQeuWkqhC0muR+i
-	 JhsMHscoeRwUY6wL5PcAui+V2R2B/QZv4qy82//DQ4JOHktSAhhqJVmlAKJC/0urlMlAk
-	 HoKn8z5QdlnqnpQJd7UEnJBcZOCp3dBNIOnkxbXMEJmpyHvao89Bdpb/3sisMH5foyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfMtUO6d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797848316;
+	b=xT3j1qLeLeePVmEEi4neIJNh5Uq6Ri6mzn9zAOVw5OjsWfMUo6U6v/QFuIA8e1FLUyp8
+	 6BfsSA8BOSTVfxbvFOajRm1Iv2wQZ9DHZlgx9GVuhgIpwNFt6PIwAGbpzaSP1K0OKgOJp
+	 3AIbtlsUI/eiBBjLru9SffsXRpKDd+1H7020gKFQOQUw1s67MzGfg0Ci3t6Hg4KeOt9+U
+	 1jOSfwylDLkskINWB4AEz9BX3hLiMGYXzzKkczdNa9Of/F3rpa1FEmVeSbAdUBf63kARv
+	 6ARTLgsx3TSOeNOG5qhx2AzgM4fdG179hYtCIqRuzkxEGOUpP+qy9f2QO7Lan2iSEmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848316;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=4T2VEZro4KuzH7UhVhNRwtY7tjiTx0oH5QaLEq8zZEc=;
+	b=rkwI2CHy6VDFDALd0sRV6I5cUc/Sc6drLUhqkYMbYEbjEzPzxjjFNrr9niewvTd/e/O/
+	 3TgMPsUiYO85rNE0MGwT5FQm+eymAiZFltw4IlYgOI5h9Qvn2Zih+oOukRfDMMe13BEb6
+	 slpZX5Ge3ahFfblnfFM/QeOeoR0l698TRHQFTsi3hQFVKHAAbr8LokH5sI6fVj7lvhleC
+	 elzAGslvzQTqatPedWBzh0Q1osutNYfWAWKZXck3jbnWzMsVqtHa0VfBTIE6kPdhdsrxG
+	 IoWcsuxmtF6pLfXVOHX8eFrCcG/0P3RwCC6XMxkcIV/21UmA2WstB49dWmAP6Re7/ww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE980606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE980606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfMtUO6d
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681fc99628bso394365d50.1
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:17:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797848242; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bPf14hKQGRYmd9XVH/cLPgRG3c+sk3Fyp90ZOxMkj1PrLUdvDDwv1sXS2myUZU5YSH
-         0RC33BStvtxU6e6+k6BrArmBGvXOyI2pcpCABF93kXH6CeEXIRyHY9ZUifvvLD1nH/pE
-         T+JOyU8EA+KzqWwbZpZJDHdACc4vG/0hIdLoYb0DwFzYQWUT4p8Nv36y67j0wXUG6wDR
-         UAKAiPBtbV0msWW7syVXkT3WGth7Xk3RMslOEcCp6R7wZSJStoaxEJXycKdogZXY3ZVA
-         ppL/8ci9Q4EhLN8hDUdbjRV8sbHn0XijYnUZvdIhndJGv1U5gMziimHJ70g9BA5omLka
-         Kmow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=etj8v7sZaJdL4CauGa5L87myHyeSbToB3Xm1Nv8rsFE=;
-        fh=+vDB4qaDVEa8Qnyok9VNQIWMRZOR9u8Bz/yUELfq1mA=;
-        b=MufT+HwE+jgvd7G21O8XgXCveiNwoXyIdCiGDKDqklhASsYMJobNIlguz4uetGfbTx
-         9TF1YddnKbgmHm1jbHpD6ImBDC5tl86g2fJL3dFNXZhTCQjGgdd+KvPYkfqBMHerM+cM
-         eB0hj76ieLOTMuVdrEU+I1CCSHfw1btmUc/8bY4yBFX/o8ZgpJg5bM2QB0c/t932/JZS
-         np0z8xeeNvw1v8QbnPuwCwiFOgMpje4DzkqPJkGHgyKZE53giiQhh3fLWmMIF8v0JUKF
-         VLJUlj8/kt0x2l8QeIBnelA1281KEazJ5g/JOFe5NOOQYTt4i//nf8Ehdmzm49OcmM5g
-         dmuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848242; x=1798453042; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=etj8v7sZaJdL4CauGa5L87myHyeSbToB3Xm1Nv8rsFE=;
-        b=wfMtUO6dYDVAnuyOobcjGfUOS0nBMNNiuGYIr/P/1q1oTSgVcEK9/XEyHRKKKZW7bi
-         +ckNIyv6DZgx8vnpAcd1kwqxWlr8yPJiwj5EjZcZIMZTbXNUi5plpTgMG+s8H2Zhfk9S
-         dQB5PUA5BrbQNm2O5gSmFc7Q1/tKe6VmQ0mMtp/KbuNLaYGkwphuqT8vJ0RYoqCN/XIX
-         hsGnWW3/oU/UjjwhGamYQ6QqomaJmJOnK0Sv1JhFb0AdA4NbHyJLlHL0aHdCgfp6QoJW
-         LRbteCVG3O2KyGmae8tNHBuiwprqtOuprUzXBhSQqaTd/uXzL3NjjSQT9gH8CGU4HrVC
-         7bnQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C178606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C178606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-4c3bb46aaf0so1364147b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:18:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848242; x=1798453042;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797848315; x=1798453115;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=etj8v7sZaJdL4CauGa5L87myHyeSbToB3Xm1Nv8rsFE=;
-        b=aUVDk/tRlBoShOGwt10IWnF2mfpAXym0ppzK1Q1RXgFYZGq4By6i33sVkJlTmXy5Gw
-         zQGua89OKhoquBsZjfFe1WwxluilUv3F9z1pshR6lFZTAw36zBPBRgtP2HoULsIyefiw
-         xmwFvoSmtsVt4unTCPBrXo3edJoiY0gD9hh3TQNPfBDVe0rTUvyWD59zMG/PkEaWRxa6
-         PZJpiOVn9kGjzDddaZ+N1Eh4w4Qe+HXyMrS76bC+28+k0/2aS+7eGBp7O5q4YQKNr0ua
-         XsGqcazc/ZGlPHpcNPq8DzJKGJl3ZQ0alK13eczysESmiC9Xbx+BEKxfaD3hw9+2+vSk
-         KZNg==
-X-Forwarded-Encrypted: i=1; AL+hErEP3uS3cwMRZd62Ac5rFQB7zVv0AyaZtmYVR2xhuycHgXnvBqZeJh3gVmFpToI1kDsU/uGlyQnvMU+up/E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3P2qjCOEgoHxgwPDvSY3mnBnEuYrkqHohW8TcQ32543whb2B7
-	y6tqf66rJhc+SlAgBpbLoAkqmA3JoRQ9LwFcbGylQATds5/aQMg9NFwuPBDmbst4ykPfjNJXa+Y
-	GFcgz8lL1YKwEMHaeehIP/PrXHA9SpENa8IMJzllBBA==
-X-Gm-Gg: AZFdTZddP40N0/TQY3UZRXs1zgv2vnxBvadXN91a1tRkfc2Uy94fQ9yEZzxBeApkfju
-	fkr/yG3Iqd00oCJtNXnDXCeX4AVwsRDXedfLsRnYvjSLSrpP1K6jutrnVwjxjHlJ7hwtUKH/6gN
-	GW6zs/+16t0qmcHSiQZLTldQ0EATG1sfhs9aSW+b/6d7hibCEJhwYLLSQV9LKJxJ9PpkXVSxbR5
-	dXHUwsbkUuYqZKozDk60JswPn7p37yxbRU4TzFK1x2eFiX+0InC4y9/rJBThyJrmn7F4jBCuom3
-	I4YzFoX8tzKRfJJocnWVTHb87SWrx7UQDjOQMwz4Pry7ax8dq9pLx02dsje4NWP6PAI3lL12XAX
-	F8DFpQAnYqGavmVghmXL8AlkZYKQcog+H3KJqYg+Wx/dZlfcXj/o6zoXQ
-X-Received: by 2002:a05:690e:108e:20b0:681:d869:da0 with SMTP id
- 956f58d0204a3-681d952331emr1476079d50.0.1797848241839; Mon, 21 Dec 2026
- 02:17:21 -0800 (PST)
+        bh=4T2VEZro4KuzH7UhVhNRwtY7tjiTx0oH5QaLEq8zZEc=;
+        b=d/XCXmST/cZc0ioT7PnURTKIVV2+chVTmnRaIxIeGCH79rLv2Zjjhx6qZc910Q5k2G
+         YpYVgMExhUaZyc6ACJ87XxtHdXXKahOsPQhUVFoIrzeOceBoNgm1NVwZw+W/FP2t35Ed
+         reoEJU5F6ydTN2MME/DATdoiWyXFHZHqUIMNPkf9Yl5bnvBPEGyXtrx6qbA6cE7XQfLn
+         1lbP3WBHJ0VnuVdq1mpCCWgXCkPOx5CCS4ak0i+9DuUzx0KbQ+I1wZfsEbbBQ63qg03g
+         g8uGSUy6LAANeRrxHgMvXxHn6I0n0QHDKM4FLFBDU8yHS5SbF/3WTeRGYxVE+ayLCHuu
+         gDog==
+X-Forwarded-Encrypted: i=1; AL+hErE6Rp8/D7ONoVbpVOGsE2HAMu12LZBi81uasug1bR6AB77gcF61VmNkUMQn8i3EMrtHBAJkwAFAZGwr2PM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjP17aEZZrhGjVWQP9owug+8XQXmmO1xq0LJVdI+L91ivicMEI
+	nJl8RwJd0fvR3zbkSblNYCbcuGIryUQXlVQGMKEjgMsPzHZmTOasFzIv2aq7ypPetMohF/SN53e
+	QZtiGqD22ElZkLEPdPAWZE6yQBh17ZkkjFVmiDmZHRrBN8bsyCXh7B+xSs+M=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,99 +58,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220122132.4030-1-davemadmaxxx@gmail.com> <20261220195507.GL21659@unreal>
- <0f950fcb-8b1c-416e-8e63-d50b3c066e39@linux.alibaba.com> <20261221074926.GC15982@unreal>
-In-Reply-To: <20261221074926.GC15982@unreal>
-From: dave mad maxXx <davemadmaxxx@gmail.com>
-Date: Mon, 21 Dec 2026 07:18:30 -0300
-X-Gm-Features: Aa3M54rTFa9ecvxWSPAuA7GbNjz6cI-VbEmgxPQyqkqAESQowVghMtoRbq837dU
-Message-ID: <CADy8qZiPqjAnUUPfCRU7ApV_rAf7Lmze_BEOtgBbvRHwdXk6bA@mail.gmail.com>
-Subject: Re: [PATCH v2] RDMA/erdma: fix PCI region leak on BAR mask mismatch
- in erdma_probe_dev()
-To: leonro@nvidia.com
-Cc: chengyou@linux.alibaba.com, kaishen@linux.alibaba.com, jgg@nvidia.com, 
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Received: by 2002:a05:6809:396:10b0:587:159b:ebfd with SMTP id
+ 5614622812f47-587159bef6bmr1910242b6e.68.1797848315353; Mon, 21 Dec 2026
+ 02:18:35 -0800 (PST)
+Date: Mon, 21 Dec 2026 02:18:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b28fcfb.649a30c8.2d8e6e.0236.GAE@google.com>
+Subject: [syzbot] [bpf?] WARNING in reg_bounds_sanity_check (3)
+From: syzbot <syzbot+2f71e62a78c78f5a4bf9@syzkaller.appspotmail.com>
+To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
+	linux-kernel@vger.kernel.org, martin.lau@linux.dev, memxor@gmail.com, 
+	song@kernel.org, syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-> The Linux kernel does not follow a defensive programming model. If a cond=
-ition
-> should never occur, add a WARN_ON() check or delete it.
+Hello,
 
-One concern about using WARN_ON() here is that, with panic_on_warn
-enabled, a potentially recoverable backend configuration error could
-trigger a kernel panic.
+syzbot found the following issue on:
 
-Would it be preferable to retain the existing validation and simply
-move it before the PCI resource reservation, as proposed in the patch?
+HEAD commit:    d36794e01533 nospec: hide the resulting array index mask f..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=123419e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
+dashboard link: https://syzkaller.appspot.com/bug?extid=2f71e62a78c78f5a4bf9
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=10f27e4b580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=136b08ed580000
 
-Thanks,
-David
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-d36794e0.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/641315b5f80a/vmlinux-d36794e0.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/680554903fa8/bzImage-d36794e0.xz
+
+The issue was bisected by AI to:
+
+commit 0892ef2a7ef31e8dcf16706f3163aa25694da88c
+Author: Eduard Zingerman <eddyz87@gmail.com>
+Date:   Fri Oct 9 10:47:37 2026 +0000
+
+    bpf: Representation for intervals with steps
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=7bc964f2-9227-4209-ab66-ad7e4f0d2544
+
+AI-generated root cause summary:
+During scalar evolution (SCEV) loop widening in bpf_widen_scev_regs(), register
+r8 is widened to a range with a non-power-of-two stride (step=426+513). When a
+subsequent conditional jump tests a 32-bit equality condition on r8 (w8 !=
+0x76), the verifier does not detect that no integer congruent to 426 mod 513 in
+the 64-bit range can have a 32-bit subregister equal to 0x76, allowing the dead
+branch to be explored. On the subsequent loop iteration's ALU instruction (r8 +=
+-513), 32-bit and 64-bit bounds deduction in reg_bounds_sync() narrows r64 to a
+span smaller than 2^32, causing cnum64_intersect_linear() and
+deduce_bounds_32_from_64() to empty r32 (cnum32_is_empty). The resulting empty
+bounds are caught by reg_bounds_sanity_check(), triggering a verifier_bug
+WARNING.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=2f71e62a78c78f5a4bf9
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+2f71e62a78c78f5a4bf9@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 0892ef2a7ef3 ("bpf: Representation for intervals with steps")
+
+------------[ cut here ]------------
+verifier bug: REG INVARIANTS VIOLATION (alu): range bounds violation r64={.base=0xffffffc9, .size=0xfffffe1f} r32={.base=0xffffffff, .size=0xffffffff} var_off=(0xfffffe75, 0x100000000) step=426+513
+WARNING: kernel/bpf/verifier.c:2451 at reg_bounds_sanity_check+0x1d5/0xf60 kernel/bpf/verifier.c:2451, CPU#2: syz.0.17/5999
+Modules linked in:
+CPU: 2 UID: 0 PID: 5999 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:reg_bounds_sanity_check+0x1ed/0xf60 kernel/bpf/verifier.c:2451
+Code: 03 80 3c 07 00 0f 85 cd 0b 00 00 48 8d 3d 6b c7 49 10 41 50 56 51 ff 75 88 52 4d 8b 46 30 48 8b 4d 90 48 8b 55 a8 48 8b 75 98 <67> 48 0f b9 3a 48 89 da 48 83 c4 28 48 b8 00 00 00 00 00 fc ff df
+RSP: 0018:ffffc900034b71f8 EFLAGS: 00010246
+RAX: dffffc0000000000 RBX: ffff88802ceed2c2 RCX: 00000000ffffffc9
+RDX: ffffffff8c1998c0 RSI: ffffffff8c19e7e0 RDI: ffffffff926f4700
+RBP: ffffc900034b72b8 R08: 00000000fffffe1f R09: 00000000ffffffff
+R10: ffffc900034b7354 R11: 0000000000000000 R12: ffff88802ceed2bc
+R13: ffff88802ceed298 R14: ffff88802ceed280 R15: ffff88802ceed2b0
+FS:  0000555590de6500(0000) GS:ffff8880d464d000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000001b30163fff CR3: 000000003e2c2000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ check_alu_op+0x6b6/0x4780 kernel/bpf/verifier.c:18102
+ do_check_insn kernel/bpf/verifier.c:20369 [inline]
+ do_check kernel/bpf/verifier.c:20815 [inline]
+ do_check_common+0x4418/0xbf70 kernel/bpf/verifier.c:22067
+ do_check_main kernel/bpf/verifier.c:22169 [inline]
+ bpf_check+0x7ee2/0xa1b0 kernel/bpf/verifier.c:24241
+ bpf_prog_load+0x1c69/0x2d80 kernel/bpf/syscall.c:3174
+ __sys_bpf+0x146f/0x4b60 kernel/bpf/syscall.c:6483
+ __do_sys_bpf kernel/bpf/syscall.c:6605 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6602 [inline]
+ __x64_sys_bpf+0xce/0x140 kernel/bpf/syscall.c:6602
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f0ad81a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd541a8158 EFLAGS: 00000246 ORIG_RAX: 0000000000000141
+RAX: ffffffffffffffda RBX: 00007f0ad8435fa0 RCX: 00007f0ad81a9c99
+RDX: 0000000000000094 RSI: 0000200000000280 RDI: 0000000000000005
+RBP: 00007f0ad823d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 00007f0ad8435fa0 R15: 00007f0ad8435fa0
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	03 80 3c 07 00 0f    	add    0xf00073c(%rax),%eax
+   6:	85 cd                	test   %ecx,%ebp
+   8:	0b 00                	or     (%rax),%eax
+   a:	00 48 8d             	add    %cl,-0x73(%rax)
+   d:	3d 6b c7 49 10       	cmp    $0x1049c76b,%eax
+  12:	41 50                	push   %r8
+  14:	56                   	push   %rsi
+  15:	51                   	push   %rcx
+  16:	ff 75 88             	push   -0x78(%rbp)
+  19:	52                   	push   %rdx
+  1a:	4d 8b 46 30          	mov    0x30(%r14),%r8
+  1e:	48 8b 4d 90          	mov    -0x70(%rbp),%rcx
+  22:	48 8b 55 a8          	mov    -0x58(%rbp),%rdx
+  26:	48 8b 75 98          	mov    -0x68(%rbp),%rsi
+* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2f:	48 89 da             	mov    %rbx,%rdx
+  32:	48 83 c4 28          	add    $0x28,%rsp
+  36:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+  3d:	fc ff df
 
 
-On Mon, 21 Dec 2026 09:49:26 +0200, Leon Romanovsky <leonro@nvidia.com> wro=
-te:
-> On Mon, Dec 21, 2026 at 10:37:16AM +0800, Cheng Xu wrote:
-> >
-> >
-> > =E5=9C=A8 12/21/26 3:55 AM, Leon Romanovsky =E5=86=99=E9=81=93:
-> > > On Sun, Dec 20, 2026 at 12:21:32PM +0000, David Maximiliano Hermitte =
-wrote:
-> > >> In erdma_probe_dev(), pci_request_selected_regions() is called befor=
-e
-> > >> validating that bars =3D=3D ERDMA_BAR_MASK. If pci_request_selected_=
-regions()
-> > >> succeeds (err =3D=3D 0) while bars !=3D ERDMA_BAR_MASK, the function=
- jumps to
-> > >> err_ib_device_release, bypassing pci_release_selected_regions() and
-> > >> leaking the requested PCI memory regions.
-> > >>
-> > >> Check bars !=3D ERDMA_BAR_MASK before calling pci_request_selected_r=
-egions().
-> > >>
-> > >> Fixes: d55e6fb4803c ("RDMA/erdma: Add the erdma module")
-> > >> Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-> > >> ---
-> > >> Changes in v2:
-> > >> - Add Fixes tag (suggested by Sashiko AI review).
-> > >>
-> > >> Found by static analysis; compile-tested only.
-> > >>
-> > >> drivers/infiniband/hw/erdma/erdma_main.c | 9 ++++++---
-> > >> 1 file changed, 6 insertions(+), 3 deletions(-)
-> > >>
-> > >> diff --git a/drivers/infiniband/hw/erdma/erdma_main.c b/drivers/infi=
-niband/hw/erdma/erdma_main.c
-> > >> --- a/drivers/infiniband/hw/erdma/erdma_main.c
-> > >> +++ b/drivers/infiniband/hw/erdma/erdma_main.c
-> > >> @@ -263,11 +263,14 @@
-> > >> dev->pdev =3D pdev;
-> > >>
-> > >> bars =3D pci_select_bars(pdev, IORESOURCE_MEM);
-> > >> + if (bars !=3D ERDMA_BAR_MASK) {
-> > >
-> > > I'm curious: what are we checking here? Is it possible to get a BAR t=
-hat
-> > > doesn't exist in the hardware? How can these BARs differ from
-> > > ERDMA_BAR_MASK?
-> > >
-> >
-> > Hi Leon,
-> >
-> > The erdma PCI function is implemented by software in our backend.
-> > The check is defensive: it verifies that the exposed memory BAR layout
-> > matches what the driver expects, in case the backend gets it wrong.
->
-> The Linux kernel does not follow a defensive programming model. If a cond=
-ition
-> should never occur, add a WARN_ON() check or delete it.
->
-> Thanks
->
-> >
-> > Thanks,
-> > Cheng Xu
-> >
-> > > Thanks
-> >
-> >
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
