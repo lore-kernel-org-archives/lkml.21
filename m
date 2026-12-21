@@ -1,72 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887483;
-	b=gqJYTCIiLMZfznR5Bqi3RioHhN1tu2DkqTQ6y1H+wb0cwjCxV1r0Ha+ODm95mC/CBjIN
-	 as/e8J6MsUWHQ4IazSOwDnw+9Pk/MFOKrWvRibKQeniRXwGJ6Y864JFztFVPlcf/9AlGy
-	 xocI04Tn7y8JXQa+dAg2nWcn0OOGT8wtHTZ/3Q49ZPS4Ev7tf9a4qF/hAU0ZfNCM8VHu/
-	 FmWtW3cuQLv+VZ+n+7xb3riCLDshdU3P4rFGC739GZbjKkCLZ11GOUZimQ/EC4LvkNGE3
-	 14qBxteUemYPEcpPQLNuy+xM19flZzDOZ2TUtl5tCV51jduKrRG1O0/dk0uHJoXBRxg==
+	t=1797887484;
+	b=RvmNtKcePrZIkeJ8d2mGDwxE+HLfMIAn4Dn7fPvyak0NH2prscH15bOSUiKv7nzqwXv9
+	 mi0VVLJaTlOydwHlAhUN619zVRl3a+AiaNFeHGPxXrw5MYhBfMqQqvINeQifrb0V3JiPM
+	 /Cv3EkmLvyTjuNNBdPvQxSfAFwmREjmEqVfcMcvWwQe55AZTrEA/fDwQmvvmFGUc5YhgO
+	 npxdYqfHddQ+wYYieL6Xlwuva0KjvwqHDej9V9iB28Vo0gU5Q+hq6wtA2HUh59kHdu1sz
+	 VhbsuZbFhXvtiNtuwx4kB3HoiSuLV3rhyoR70/6hdt9D7QCbKEkNHA/HHIpN/qXqRmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=bpHrCnissbnTt4TB0xcZ9TrmJORAi+heSaTwmpFvoSo=;
-	b=Lmjgc+QVUR5HGKA6TcEfAs5hxu4wB9C9KUqch+sJgUtvcE96E6g5C5V/Cml+tSTbM7wy
-	 g3yo6rCT3Kx+/08cZiPFRvPCGCm6DUJ8sF9AqRPS03TKehZf4eu41+7ab8a3N6aC94jFn
-	 kp0elef/NLQaoYBVpmc7YEkfEN1rMu+3cDRW2cgFE4Dqi3y7sQRbckiWIvKD8aJKvnnPj
-	 k7znTeErKKcNlahnmNEiA2nJejLr1fajPJHLsfDVgna5u7sW2lYHzb0fy6Z6LeNU8VG+A
-	 YfDNPLImr04bDlRdpE78K1SUmPZL6RixQiHhAiBvmIEYSuEq3D/j06Gb3tgwAF+dIaw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
+	b=s0/K4BBuv04TkRmPcWOmejXvv3cMWjgkclwluRIQWhvwvWzK5N9Q4ZcA6fUZt/qWN3RP
+	 UXpKS37wGZ2NNq4HU6Uy7qnVYVbwvUjL6mYLMPlKFJcsutcr3+Az7ry5gZcwZa6eUbTjR
+	 ALK92DW4UBn/UL/qhOo90lipKK//YyywesovojBR5h+KUAtRxo6n84zrZO/D3voI/WlhV
+	 /ghbpRsNOE/hgTdLhn19ReQv2zNUKhq1SYdEn/fnPL5MRKN+ek2xd2gWe0563+xp4cOLo
+	 gnqMFkkrf0SJtZYC6w/xhECRBHIoKyqpv5f+l8D6Q8hiRvi4ycDb7RRMIaZ/Hz8OiFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KvsF4Qh3;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aH4Lomnz;
 	arc=none smtp.remote-ip=74.125.82.200
 Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7206E606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7206E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574AB606A336
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 21:11:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574AB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KvsF4Qh3
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38ab915dc72so160528eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:11:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aH4Lomnz
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38abcd4209eso190522eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:11:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797887482; x=1798492282; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bpHrCnissbnTt4TB0xcZ9TrmJORAi+heSaTwmpFvoSo=;
-        b=KvsF4Qh3XivigKHFDXReK4nH3wgLnrEnCZm6hmqNQK4iYYBJ8AEMX7eIQvBYYezqSu
-         nqDj+dVHBylch7bfjns436Stfpy59cFAS53zmsWfoYNQSTol/ampzqjm0vg6PIvawKDW
-         gJPawiZEu2QnSKSHcchgbTGh3jfkhxoC7hzXhTl976a0On0QX9PpG7EqusV2dwIwYS4L
-         uQPNpjHj9MEY4DjaqtlVlD6cmbRdNUXsf5Bn7kypg2+p2zh1qMw/KP+WmrYHZ5elfAbR
-         g+eqn5n2Syl8LlySQ9vF4IReRuSJSj3RHo1gKbVmkSWMTi4ynXTZ4/6Dlayb0Tf8V1Ze
-         HHBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797887482; x=1798492282;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797887483; x=1798492283; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bpHrCnissbnTt4TB0xcZ9TrmJORAi+heSaTwmpFvoSo=;
-        b=b8Pox7ix1S5vZfYxd5A0LklMD474KT/hdkjsdTLzKIdQKiGSZxoVDegNbkjUgDCOzS
-         ujO/KETKdNde9ImdSu1Me8f6UuWXVM0UQAemS6GDpIFKWc8bosH3cdXL0Q33OIgMCyDb
-         S7PzoAuMuYK9YjI0ZicVuCq1KqmEbiS/2yxfY/MJvxXEVIPpjc4oqQOca/MDjzdr+Mmz
-         BDz1+cpcCEtsWi4qZdob9xl6OuJvlm4hHGPzpXeEKEz59iAF+6haDM2QNKhx9EXbs23k
-         ul/mU958S0cUZV4DF/mKUrpDl2200qQiounv/BmmU6DMhUzBLT4nrTripV/a2T7qb73+
-         sQug==
-X-Forwarded-Encrypted: i=1; AL+hErENgytStDZ6lqMSj3iCZmV79V/UagpzFsIRsWMPU1N0NR3HnL4BjzF9gK8Yalkb0VRyIqXia7wJO/IhzpI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGV1Sy4agCNbPXfev/bPGWve14/SN+u/r2cLJdZhfGh32tEWp1M
-	cJDqaqukbcbZy7nOLuE7vhHfkW51OaIRPoGz6Ti/6JgGwQDwjXqUTXwYvstso0v3wL194UYNw5n
-	k4+jyJkQyPbB5rST4QcR4C9iDGrdSpg==
-X-Received: from dybrt1.prod.google.com ([2002:a05:7301:4701:b0:38a:4753:749d])
+        bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
+        b=aH4Lomnz7G0g3yIsJCcT+mlbSp5Cu0FC3Xnu3gkjYx+uQ75Pkee20p7A9oAag86i1X
+         vEvCs4HMLTiRJRo18FNUqQgjCBvD56SJmHToe9IES0pxR3mV4Lla8f3u1+XSqxGR9EP2
+         rY3zOELHsMChyH8HumynAm2Xxp8pDAxgHrWUB1Xld5pPj/xekYQ+OdmYaY0fxwRUuy7v
+         oq1GHcbzuE8oVO8+7w6vLAUryT03h3BsMzO5p7TBXUBV9+9QaH8O/KV1Q4durmXlOpr9
+         HJCqEDdiQTFWqqgvmPs4H6IJ/+A3F5qqOJG/kULOTheCKroTIjax+YHK+wCfywnGy3mw
+         3XWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797887483; x=1798492283;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fVHHo5aFoV/R9u1GDIAYhVvwaAdNBqcee6jVWXUxvZg=;
+        b=hd+yjcesmo14fsjKnSLzsiGEoqgXS7ybM/fDb69MwiNKBo5bBsQ3WGMoUpEf3opvX6
+         S29WQlOLRyPQhOhK0OxonSW2Z0a0g49sY87I1JudFyTRzzGiNAaLQZH5YdWBJtcGO53t
+         l8LkubPNn1an8oedrRqxXtoKrz+K7Bkf1Z0abbJVDF/+4IO8M97LPgu2tInVAci+fvv1
+         oYsbD9z7Tx7JET9zlRoKIMXBMq9qzDgqBPojYY88t5Pyqb6/LA1CtoQBZLlL9IouBwzw
+         WOmMGmRUhaJxcoB/VP/Qy5iUq3WhbfQA2gLqF+dwLu2QgosmnCnr4TciQp82gr4PiQTD
+         7NbQ==
+X-Forwarded-Encrypted: i=1; AL+hErFh7AkohGJmyhK3thlxK74bNRofGIm6EjxPZ4oWdzUSJVFaNjlREYJ+hKv5hur+ksl2CJo2vJpwnidGrGQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtG7ZCPxE9ZLxjqMrqcVJR0IHp3htbtk/EXpTM+rhLdCjo4tUX
+	Senx3NlPD1yXKmwg5vG5NSnpr6ozYXEU1P0INoqUs9oMZF1z4KFj1rRL5yTViKPmqkyiYcBwRWU
+	LVucb++/+9pPvR+wdMR0gwAgPy0HcWw==
+X-Received: from dybtr3.prod.google.com ([2002:a05:7300:f543:b0:387:6d09:a4ae])
  (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:2f86:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38a9a36239emr10777387eec.16.1797887482055;
- Mon, 21 Dec 2026 13:11:22 -0800 (PST)
-Date: Mon, 21 Dec 2026 21:11:16 +0000
+ 2002:a05:7300:6145:b0:386:959c:11ac with SMTP id 5a478bee46e88-38a9cf5b122mr12404963eec.6.1797887483108;
+ Mon, 21 Dec 2026 13:11:23 -0800 (PST)
+Date: Mon, 21 Dec 2026 21:11:17 +0000
+In-Reply-To: <20261221211120.3778774-1-samagazaryan@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261221211120.3778774-1-samagazaryan@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261221211120.3778774-1-samagazaryan@google.com>
-Subject: [PATCH v3 0/4] i3c: master: Fix IBI teardown when DAA re-adds a device
+Message-ID: <20261221211120.3778774-2-samagazaryan@google.com>
+Subject: [PATCH v3 1/4] i3c: dw: Fix IBI slot leak on oversized payload
 From: Sam Agazaryan <samagazaryan@google.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
 Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
@@ -89,115 +93,62 @@ Cc: Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>,
 	Sam Agazaryan <samagazaryan@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When DAA re-adds a device that is already on the bus, as on a Hot-Join
-after a target reset, __i3c_master_add_i3c_dev_locked() frees the old
-descriptor's IBI resources with the bus maintenance lock held. On an
-AST2700 BMC with MCTP over I3C this caused two bugs.
+dw_i3c_master_handle_ibi_sir() takes a slot from the generic IBI pool
+before it checks the payload length. When the payload is longer than
+the device driver asked for, it drains the IBI and returns without
+giving the slot back. Each such IBI leaks a slot. Once the pool is
+empty, every later IBI from that device is dropped, and freeing the
+IBI makes i3c_generic_ibi_free_pool() warn about the missing slots.
 
-The controller frees its IBI slot pool while IBI work is still queued or
-running, and the handler then recycles its slot through the controller,
-which has already freed that device's IBI data. Patch 3 makes the pool
-safe to free while slots are in use. Patch 2 moves the pool structures
-it needs.
+Check the payload length before taking a slot, so this path never holds
+one. An oversized IBI is then also reported as such when the pool is
+empty, instead of as "No IBI slots available".
 
-destroy_workqueue() on the old IBI workqueue waits for a handler that is
-blocked on the bus lock DAA holds. Patch 4 moves the workqueue to the
-new descriptor instead of destroying it.
+Fixes: e389b1d72a62 ("i3c: dw: Add support for in-band interrupts")
+Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+---
 
-With patch 3, a pool is freed only once all its slots are back, so a
-slot that a controller never returns keeps the pool allocated, where
-i3c_generic_ibi_free_pool() used to warn and free it anyway.
-dw-i3c-master leaks a slot when an IBI payload is too long, and patch 1
-fixes that.
+Notes:
+    Changes in v3:
+    - Check the payload length before taking the slot instead of returning
+      the slot afterwards, as suggested by Sashiko and Frank.
+    
+    New in v2. Patch 3 frees a pool only once all its slots are back, so
+    without this fix the leaked slot would keep the pool allocated.
 
-Patch 3 also makes the core return IBI slots to their generic pool
-itself, so it no longer calls ->recycle_ibi_slot(). Every in-tree
-controller driver that supports IBIs uses the generic pool, and its
-->recycle_ibi_slot() just wraps i3c_generic_ibi_recycle_slot(). Removing
-->recycle_ibi_slot(), i3c_dev_recycle_ibi_slot_controller(), and the
-check_ops() requirement will follow in a separate cleanup series once
-this series lands.
+ drivers/i3c/master/dw-i3c-master.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Changes in v3:
-- Patch 1: check the payload length before taking the slot instead of
-  returning the slot afterwards, addressing feedback from Sashiko and
-  Frank.
-- Patches 2 and 3: collected Frank Li's Reviewed-by tags.
-- Patch 4: kept has_controller_resources as discussed on v2; happy to
-  switch to an owner pointer if preferred.
-- Rebased on i3c/next.
-- v2: https://lore.kernel.org/all/20261205065552.2594113-1-samagazaryan@google.com/
-
-Changes in v2:
-- Dropped RFC per Frank's review.
-- Added patch 1 to fix the oversized-payload IBI slot leak in
-  dw-i3c-master.
-- Split moving the generic IBI pool structures into patch 2.
-- Used guard() and scoped_guard() for the pool lock.
-- Patch 3: counted slots in use and freed the pool when the last one
-  returns, and updated the IBI slot API documentation.
-- Patch 4: kept the IBI info on the new descriptor when re-requesting
-  controller IBI resources fails, so driver teardown still waits for a
-  running handler.
-- v1: https://lore.kernel.org/all/20261202022502.3661797-1-samagazaryan@google.com/
-
-Both failures first showed up in host reset loops, in fewer than 1 in 10
-resets. I tested on a 6.18-based kernel with equivalent changes. That
-kernel has a sysfs attribute that runs RSTDAA and DAA on a bus, which
-userspace uses after a host reset. I looped it on the bus with the host
-CPU's MCTP endpoint, with 100 to 200 MCTP packets per second, each
-announced by an IBI, and a test-only sleep at the start of
-i3c_master_handle_ibi() so a handler is still running when DAA re-adds
-the device. Without the sleep, 30 rescans on the unpatched kernel did
-not hit the race.
-
-Without the series, the first or second rescan with a 5 ms sleep hit
-the WARN in i3c_generic_ibi_free_pool() and then the NULL dereference
-shown in patch 3. With only v1's pool change, the second rescan
-deadlocked as shown in patch 4.
-
-With v2, which has identical code in patches 2 through 4, 250 rescans on
-two buses with 0, 5 and 20 ms sleeps ran clean, and MCTP recovered after
-every one. Unbinding mctp-i3c with the host powered off, so that DISEC
-is NACKed, gave no warnings. To cover the error path in patch 4, a
-test-only switch made the controller IBI request after DAA fail: the
-device stopped receiving IBIs, and the next unbind, rebind and DAA all
-completed cleanly.
-
-On the unpatched kernel, lockdep also flags the problem on the first
-rescan, with no test sleep: a possible circular locking dependency at
-destroy_workqueue() in the DAA path, through the MCTP IBI handler and
-the bus lock.
-
-Sashiko also pointed out two older problems that this series does not
-change:
-- IBI handlers run on a per-device workqueue that is not freezable, so a
-  queued handler can run during system suspend after its controller has
-  suspended.
-- i3c_dev_free_ibi_locked() frees the IBI even when disabling it failed.
-  mipi-i3c-hci copes because its ->free_ibi() removes the device from
-  its IBI lookup table, but svc-i3c-master can still pass such a
-  target's IBI to its handler, which then uses the freed slot pool and
-  the NULL dev->ibi.
-I will follow up on both separately.
-
-v3 is build-tested per commit on this base for arm64 with all I3C
-drivers enabled, with W=1 and sparse. I have not tested patch 1 on
-hardware.
-
-Sam Agazaryan (4):
-  i3c: dw: Fix IBI slot leak on oversized payload
-  i3c: master: Move generic IBI pool definitions
-  i3c: master: Drain IBI slot pool before freeing
-  i3c: master: Preserve IBI workqueue across DAA
-
- drivers/i3c/master.c               | 258 ++++++++++++++++++++++-------
- drivers/i3c/master/dw-i3c-master.c |  14 +-
- include/linux/i3c/master.h         |  17 +-
- 3 files changed, 216 insertions(+), 73 deletions(-)
-
-
-base-commit: 4fdd9e7d00509d3916f005f1d465763627a60ec2
+diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+index 9e65268948af..835cd36422a2 100644
+--- a/drivers/i3c/master/dw-i3c-master.c
++++ b/drivers/i3c/master/dw-i3c-master.c
+@@ -1474,18 +1474,18 @@ static void dw_i3c_master_handle_ibi_sir(struct dw_i3c_master *master,
+ 		goto err_drain;
+ 	}
+ 
+-	data = i3c_dev_get_master_data(dev);
+-	slot = i3c_generic_ibi_get_free_slot(data->ibi_pool);
+-	if (!slot) {
++	if (dev->ibi->max_payload_len < len) {
+ 		dev_dbg_ratelimited(&master->base.dev,
+-				    "No IBI slots available\n");
++				    "IBI payload len %d greater than max %d\n",
++				    len, dev->ibi->max_payload_len);
+ 		goto err_drain;
+ 	}
+ 
+-	if (dev->ibi->max_payload_len < len) {
++	data = i3c_dev_get_master_data(dev);
++	slot = i3c_generic_ibi_get_free_slot(data->ibi_pool);
++	if (!slot) {
+ 		dev_dbg_ratelimited(&master->base.dev,
+-				    "IBI payload len %d greater than max %d\n",
+-				    len, dev->ibi->max_payload_len);
++				    "No IBI slots available\n");
+ 		goto err_drain;
+ 	}
+ 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
