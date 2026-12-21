@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875133;
-	b=L8xDRw15w3l7CNmDF0Hv90uwezSJzWM2+iTzZNr+1BYPnwSVvCV70LYA5L3Hdit7L/RF
-	 05nO3ItdY+CWY/0f90zmkHtaqBcNMFDCVbpwiG1LUanoBVQk7tuyOJKQ8fzVepp0GMs1u
-	 PYLFWGUEkr/cnduPmGJ0W8wsY5/NnC/F/8rjdw7DE2UYySItNmBE7pTsgb3hK2RwoHx/I
-	 LHx403H4UcGY3gLQFHaMgLyMwpLFiVY1MMP0CmQ3VugqzBktkWTrnKE08eGA2nFN1Fzs1
-	 9+1MQeEbUSDXbyZmAahZP0p8f/Edh2zyjSsdBm5D0UtBHH6a11vEmCJV50Y5I3EzYgg==
+	t=1797875141;
+	b=yf+hjsknR5jY7JHTG3Brh/J95WThW4ihIZhuBGwCVFYOAJ7pOPw10aUOxTEoqStZEA1J
+	 wH9iyxQQvSSmC9NS+mNVbyU7QIJfUyvzPr6JARKcupB/7gJqTjzVNb33gysObTwLZMY0f
+	 Fbr8g3+z/lTwYmn2099/s3TIz+angUBkxktEgPcNOyxvYw60CCrg78XeuntFLccjiNGiV
+	 G/adcJ1hZ/Wlv2h0b4flNPiA+hpVH/WFKv0ax8eAHZ6LnWesb48NH7MPHpAAdZHBnBwlz
+	 nhq6etPnSdzccpL8U1a1eCR/it4Nqf41b6TKcMZHSFVXavTXoCXRvPKuVq1KuHoa+bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
-	b=lN/dnCJWWbo0KFeh+jzdthUMKMvV+zyexInP4pwbZYAwre3SJMOXSMAsRa5JuLgLoYBf
-	 qrpcv98PzQYcZF9tYwANnwwIGx1K2p9WVQ7rlj79ZgA/U2xCq0F6HIzdfQxp5G2B0Fusm
-	 w9GwGeHtuzx5hFK2ahrXniqKvFnv1uACGtH9cLUTk1VNgRzFjQY26o48BBHT4Wae06AWx
-	 ikk+bLQ95fqo4oEf9wD797uzRyM7ocvR4zirUDVGiRvCYhytUF2SBvT0cu3/Kab/OrG2J
-	 GehE3xVT5+d5nmZbzsOgutasyWM9RsZ97761qdrid9YBcdjyjaM7203VT0/X+Nr6JnQ==
+	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
+	b=MdJqNqiYWOLcd4RJuEufclpIhndT7aGLI1RYcC72a9wJCclTl7X2S6wQx4OdD4dkzhZK
+	 49NCnuUWenzKntlvH7vca6m0xViUuyzYmAuytKtRxMDpULeu+2GTfw+K6XNAe1oyyAZgH
+	 DK+yl8uzbHrOTVlDzHTlHSleYvwdyVdP9hEybJoTSvfn6kGNMSD/RUQPEVq5msqmnQ5W3
+	 P4IuCWH/EGZtGWO8U6Q8G0qEWye7uhNHvglvW2M83AEQtUWEEoWax0m7WsyWeAhqISgSQ
+	 IQvTxS5t9AtW6J5s44AWGCmJOopbopwOVL4YkOVwgEOY7LQxwrx+4V/dc4BMJbUImHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361A160CD564;
-	Mon, 21 Dec 2026 17:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728E5608A243;
+	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0C91F008B4;
-	Mon, 21 Dec 2026 17:45:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175471F00AC4;
+	Mon, 21 Dec 2026 17:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875133;
-	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
+	s=k20260515; t=1797875141;
+	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OxGtXvHYV2kWfz7rO7GwQ4VIAC16i18IUZBQT46hjkk8zl2HIotrLrniVYbDRODyE
-	 z4csdWmtl1WhQIocSQDOBgFpNHIH2OWqOAq/n4JN5qRWfVV75lu7AycJ/9ua0vn0Mu
-	 kp8OQ+KT2h9Jlk5CWZzN++zDqiosT6dsw1P9cOeKouGINPRY9BsptBxzFeAOlF6ug2
-	 0DNK2VIDcQobk1F6tgq8EAqLnlhJFWgbTeGHz/cVnrN/l4j+sxryG+sEazgpapqx4F
-	 7WYAtLuhbCTLdqZS7sHjvcJbem49tFJgyz7Gylzl0Z+Dy6cCL9M/IxLd5e3Jgr2CmV
-	 OtuHiLgWOQ3LQ==
+	b=EErafI3YB9m8JepJ0baplD1JZk4f8GraMsnZAfaIBYvX6rRHw1Q7p33UIY7nYABdB
+	 H4Mg5bNhIa1NFNcxY5ln903ukmFD1lDrUQoknxibc19gKPHP2KwVxiptp/spAooleT
+	 Obi77/KaEt7FAxFa/5JBk1NMSj4f/429eKzeRTdQuaA6DPkaOweYD+HXxpnrpEK9+k
+	 LZ8plqs8ZAwybNBcbx7D2MfDQDcmx4EFtP4xVqz8V0fpE7MZWlgURTyw3QM1lpg8C4
+	 c4/q0Cg6ll8X36W9nELuS2GSJEXULY+0aiJw9OaYNpC8dQNULJmOVkIouBu+a4CuPg
+	 +a62yAsaVThHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Anisa Su <anisa.su@samsung.com>,
-	Li Ming <ming.li@zohomail.com>,
-	Dave Jiang <dave.jiang@intel.com>,
+Cc: Dmitry Antipov <dmantipov@yandex.ru>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	vishal.l.verma@intel.com,
-	ira.weiny@intel.com,
-	bwidawsk@kernel.org,
-	dan.j.williams@intel.com,
-	linux-cxl@vger.kernel.org,
+	erazor_de@users.sourceforge.net,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] cxl/events: Return IRQ_NONE when no event is pending
-Date: Mon, 21 Dec 2026 12:06:15 -0500
-Message-ID: <20261221171316.1184659-1060-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: roccat: fix device access in roccat_release()
+Date: Mon, 21 Dec 2026 12:06:19 -0500
+Message-ID: <20261221171316.1184659-1064-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,393 +73,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+From: Dmitry Antipov <dmantipov@yandex.ru>
 
-[ Upstream commit a8c458611a7daf67ffd9088088aeb28626135a92 ]
+[ Upstream commit b0a42af46363b65d6e5018d971189c4882d689c3 ]
 
-CXL event interrupts may share an MSI/MSI-X vector with other event
-logs or device features. Consequently, cxl_event_thread() is registered
-with IRQF_SHARED and must determine whether the event-log facility
-claimed the interrupt.
+In roccat_release(), access the device using file-specific
+reader data rather than global array, thus preventing the
+case when original device was disconnected and a new device
+has connected using the same slot indexed by minor number.
 
-The handler masks the Device Event Status register to the event logs
-supported by the driver. However, when no supported status bit is set,
-it exits the processing loop and still returns IRQ_HANDLED. This
-incorrectly reports that the interrupt was claimed and prevents the
-generic spurious-interrupt detector from accounting it as unhandled.
-
-Track whether the CXL event handler claimed the interrupt and return
-IRQ_NONE when no supported event is detected. If no handler sharing the
-vector claims a sustained interrupt storm, the generic spurious-
-interrupt detector can eventually identify and disable the affected
-IRQ.
-
-Signed-off-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Link: https://patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260902094551.200587-1-dmantipov@yandex.ru?part=2
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `a8c458611a7d` to the checked-out **Linux
-v7.3.6** tree. Its CXL event thread claims an interrupt even when it
-finds no supported event. I verified the consequence using the local
-IRQ-core code: at the spurious-interrupt threshold, the false claim
-suppresses the IRQ-disable decision. With the patch, an empty CXL wakeup
-allows that decision, while a genuine claim by another handler still
-counts. The patch applies cleanly and the patched driver object builds.
-[CXL event handler](/home/sasha/linux-cve/drivers/cxl/pci.c:513) ·
-[Threaded IRQ accounting](/home/sasha/linux-
-cve/kernel/irq/manage.c:1143) · [Spurious-interrupt
-detector](/home/sasha/linux-cve/kernel/irq/spurious.c:222)
+I found enough to decide: the fix applies cleanly here, the HID
+maintainer took it on its own, and the author has already sent it to
+stable for older trees. Writing up the analysis.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-1.1 **Record:** Subsystem `cxl/events`, action `Return`. The intended
-change is to return `IRQ_NONE` when the event thread sees no supported
-event-log status bit.
+**Step 1.1:** Subsystem is `HID: roccat:`. The verb is "fix". The
+claimed intent: `roccat_release()` should find the device through the
+file's reader rather than through the global `devices[]` array.
 
-1.2 **Record:** The committed trailers are:
+**Step 1.2:** Tags:
+- Reported-by: Sashiko (sashiko-bot, an AI review bot)
+- Link: the sashiko.dev review of the v1 series, part 2
+- Signed-off-by: Dmitry Antipov (author) and Benjamin Tissoires (HID
+  maintainer)
+- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
 
-| Trailer | Value |
-|---|---|
-| Signed-off-by | Shaikh Kamaluddin `<shaikhkamal2012@gmail.com>` |
-| Reviewed-by | Alison Schofield `<alison.schofield@intel.com>` |
-| Reviewed-by | Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>` |
-| Reviewed-by | Anisa Su `<anisa.su@samsung.com>` |
-| Reviewed-by | Li Ming `<ming.li@zohomail.com>` |
-| Link | [September 12 v2 submission](https://patch.msgid.link/202609120
-93815.14455-1-shaikhkamal2012@gmail.com) |
-| Signed-off-by | Dave Jiang `<dave.jiang@intel.com>` |
+**Step 1.3:** The bug: when a device is unplugged while its file is open
+and a new device takes the same minor slot, `release()` works on the new
+device. The commit text does not mention that, without slot reuse,
+`devices[minor]` is NULL after a disconnect. Release then takes the
+`-ENODEV` path, which leaks the reader and the whole `roccat_device` and
+prints a `pr_emerg`. I confirmed that from the code (Phase 2).
 
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc`
-trailers in the commit.
+**Step 1.4:** It is labelled as a fix. In practice it also fixes a
+memory leak that happens every time a device is unplugged while open.
 
-1.3 **Record:** The author describes a false interrupt claim on a shared
-MSI/MSI-X vector. A zero masked status ends the loop, but the handler
-still reports success. The stated consequence is incorrect spurious-
-interrupt accounting. The message supplies no affected kernel version,
-crash trace, reproducer, or field incident. [Original submission](https:
-//patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com)
+## Phase 2: Diff analysis
 
-1.4 **Record:** The correctness change is explicit. The part that needs
-tracing is why the return value matters: the IRQ core uses it to decide
-whether any threaded handler serviced the interrupt. [IRQ thread return
-handling](/home/sasha/linux-cve/kernel/irq/manage.c:1143)
+**Step 2.1:** One file, `drivers/hid/hid-roccat.c`, +4/−9, all in
+`roccat_release()`. A small, surgical change.
 
-### Phase 2 — Diff
+**Step 2.2:** Before the fix, release took `devices_lock` and looked up
+`devices[iminor]`:
+- If the slot was NULL: `pr_emerg`, return `-ENODEV`. The reader was not
+  removed or freed, and `open` was never decremented.
+- Otherwise it used whatever device was in the slot.
 
-2.1 **Record:** One file, `drivers/cxl/pci.c`, with **4 insertions and 1
-deletion**. Only `cxl_event_thread()` changes. The vector-allocation and
-registration functions in the supplied context are untouched.
+After the fix:
+- It uses `reader->device`, which `roccat_open()` always sets.
+- It does `list_del` under `readers_lock` and frees the reader.
+- It then takes `devices_lock` to decrement `open`, and either does
+  `hid_hw_close` or calls `roccat_free_device()`.
 
-2.2 **Record:** The first edit initializes `handled` to false. The
-second sets it after a nonzero masked status and uses it at return. An
-empty first read therefore returns `IRQ_NONE`. A supported status
-followed by a zero read returns `IRQ_HANDLED`. This distinction matters
-because a zero read is also how a successful drain normally ends.
-[Handler and drain loop](/home/sasha/linux-cve/drivers/cxl/pci.c:513)
+**Step 2.3:** This is a logic and lifetime bug, with a resource leak as
+a side effect. Since 2010, `roccat_disconnect()` has set `devices[minor]
+= NULL` (commit e6fa47af5542d only moved that line). So the `else
+roccat_free_device()` branch in release could never run, and every
+"unplug while open, then close" leaked the device and the reader. If the
+slot is reused, the closing file instead decrements the **new** device's
+`open` count, unlinks its reader while holding the new device's lock,
+and can call `hid_hw_close` on the new device while it is still open. A
+reachable sequence follows from the code:
 
-2.3 **Record:** This is an IRQ ownership and accounting bug. `handled`
-records whether the device advertised a supported event during this
-invocation. It makes no claim about whether every mailbox operation
-succeeded. [Event-record retrieval](/home/sasha/linux-
-cve/drivers/cxl/core/mbox.c:1063)
+1. A is open, then unplugged.
+2. B plugs in at the same minor, and B is opened (`open = 1`).
+3. A's file is closed, which drops B's `open` to 0.
+4. B is unplugged. Disconnect sees `open == 0` and frees B while B's
+   file is still open.
+5. Any read or poll on B's file is then a use-after-free.
 
-2.4 **Record:** Regression risk is low. The flag is local to one
-invocation. The diff preserves the status mask, mailbox calls,
-rescheduling, and loop termination. Scripted tests confirmed the same
-drain calls for supported events before and after the change.
+**Step 2.4:** The fix is obviously correct:
+- `reader->device` is always valid while the file is open, because
+  `open` is at least 1 for this reader, so neither disconnect nor
+  another release can free the device.
+- There is no new lock nesting: `readers_lock` is taken and dropped
+  before `devices_lock`.
+- `exist` and `open` are still read and changed under `devices_lock`,
+  the same lock `disconnect` uses.
+- The free path now runs only for a device that is no longer in
+  `devices[]`, so open, ioctl and report_event cannot reach it.
 
-### Phase 3 — Git history
+Regression risk is very low.
 
-3.1 **Record:** `git blame` attributes the zero-status break and
-unconditional return to `a49aa8141b65`, **“cxl/mem: Wire up event
-interrupts.”** Its original diff introduced both. Ancestry checks place
-it after v6.2, in v6.3-rc1 and v6.3, and in the checked-out `HEAD`.
+## Phase 3: Git history
 
-3.2 **Record:** The committed patch has no `Fixes` target. The v1
-submission named `a49aa8141b65`, independently matching blame.
-Subsequent changes added oneshot handling (`5a84711fd734`) and
-simplified threaded registration (`08b8a8c05423`). The unconditional
-return survived both. [v1 submission](https://patch.msgid.link/202609061
-55705.13252-1-shaikhkamal2012@gmail.com)
+**Step 3.1:** Blame shows the lookup in `roccat_release()` comes from
+206f5f2fcb5ff (2010, the original driver). The `devices[minor] = NULL`
+in disconnect came with e6fa47af5542d (v2.6.39). The bug is present in
+every tree.
 
-3.3 **Record:** Recent local file history includes `70986b02d57c`, which
-moved event setup before PMU setup, and `5224ef91eaf0`, which changed
-dport lookup. Comparing the candidate’s parent with local `HEAD` showed
-differences outside the event handler. Neither change is a prerequisite.
+**Step 3.2:** There is no Fixes: tag. In effect it fixes 206f5f2fcb5f,
+which is in this tree.
 
-3.4 **Record:** Shaikh Kamaluddin has other CXL contributions in local
-history, including `2850d37994f6` and `4ee75140669c`. The local
-`MAINTAINERS` entry lists reviewers Alison Schofield and Jonathan
-Cameron and committer Dave Jiang as CXL maintainers, and Li Ming as a
-designated reviewer. [CXL maintainers](/home/sasha/linux-
-cve/MAINTAINERS:6563)
+**Step 3.3:** Related commits:
+- d76994443eed0 (locking in connect/disconnect) and bbff0ccbff360 (free
+  buffered reports) are already in this tree.
+- Mainline later added 6569d814fa493 (atomic `exist`), be90794d15c6b
+  (kref) and 8343dd786b472 (poll locking). None of them has a Fixes: tag
+  pointing at this commit.
 
-3.5 **Record:** The patch adds no helper, field, or external dependency.
-The v2 submission is standalone, and the exact diff applies to the local
-file. [v2 submission](https://patch.msgid.link/20260912093815.14455-1-
-shaikhkamal2012@gmail.com)
+**Step 3.4:** Dmitry Antipov wrote the whole roccat hardening series.
+Benjamin Tissoires, the HID maintainer, applied this patch.
 
-### Phase 4 — Mailing-list evidence
+**Step 3.5:** No prerequisites. `git apply --check` on v7.3.6 succeeds,
+and the surrounding code is the same as in mainline.
 
-4.1 **Record:** I verified v1 on September 6 and v2 on September 12.
-Jonathan Cameron questioned the practical impact. The author confirmed
-that no interrupts were lost and explained the deferred accounting
-error. Li Ming pointed out why returning `IRQ_NONE` immediately at the
-zero read would mishandle a successful drain. The v2 changelog reports a
-rebase and revised explanation with no code change. Four reviewers
-endorsed v2. I found no NAK or stable nomination in either candidate
-thread. [v1 discussion](https://lore.kernel.org/linux-
-cxl/20260906155705.13252-1-shaikhkamal2012@gmail.com/T/) · [v2
-discussion](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
+## Phase 4: Mailing list
 
-4.2 **Record:** The recipient lists included the CXL maintainers,
-`linux-cxl`, and `linux-kernel`. The v2 headers also include Anisa Su
-and Ben Cheatham. The four review trailers correspond to replies in the
-v2 thread. [v2 thread and headers](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
+**Step 4.1:** `b4 dig -a` shows v1 to v6 of the series. The applied
+version is v5 2/3 (20260929065743.134635-3). Benjamin applied only 2/3
+("I took this one") and dropped 1/3 because of Sashiko concerns about
+that patch. Applying this one by itself shows the maintainer considers
+it standalone.
 
-4.3 **Record:** The commit link leads to patch review. I found no user
-or hardware report of a sustained **zero-status** interrupt storm there.
-Anisa Su did report a sample-device failure in a related thread, but
-that device kept a status bit **set**. This patch would continue down
-the existing drain path in that case. The reported CPU consumption and
-unbind hang therefore provide no evidence of a failure fixed by this
-candidate. [Anisa Su’s hardware report](https://lore.kernel.org/linux-
-cxl/apfd9eH0cVxMJJ5F@4470NRD-ASU.ssi.samsung.com/)
+**Step 4.2:** The Sashiko review of v1 2/2 flagged "[Critical] Pre-
+existing logic flaw: `roccat_release()` incorrectly looks up the device
+via the global `devices` array … can corrupt the readers list and
+incorrectly alter the open count of the new device". Jiri Kosina
+replied: "I believe the issues that Sashiko pointed out with 2/2 are
+real". Sashiko's review of this patch (v2 2/4) found only pre-existing
+issues and nothing new.
 
-4.4 **Record:** Su’s earlier four-patch series included a similar IRQ
-return change as patch 4. Cameron supported restoring spurious detection
-on shared vectors. Kamaluddin’s submission works with the existing drain
-loop and requires none of that series. Review also raised separate
-drain-loop and mailbox-validation concerns, outside this diff. [Earlier
-series discussion](https://lore.kernel.org/linux-
-cxl/20260908232626.064abcf2@jic23-huawei/) · [Candidate
-review](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
+**Step 4.3:** The syzbot reports (d632e93ffcd1452bc61e,
+c492a9e154f81127551f) are KASAN use-after-frees in `roccat_open` and
+`roccat_disconnect`. All their crashes were on kernels without
+d76994443eed0, and the linux-next retest on 2026-10-04 showed no crash.
+So they are not attributable to this commit, and this tree already has
+d769.
 
-4.5 **Record:** A separate stable-list request or objection remains
-**unverified**. Direct stable-archive queries returned HTTP 403, a
-mirror returned 503, and web search returned no result. I gave this no
-weight in the decision.
+**Step 4.4:** It is part of a series, but it stands alone. The later
+kref and atomic patches are separate hardening.
 
-### Phase 5 — Code semantics
+**Step 4.5:** The author posted "[PATCH 5.10/6.1/6.12 1/4] HID: roccat:
+fix device access in roccat_release()" to stable on 2026-11-24, as the
+first patch of their stable series.
 
-5.1 **Record:** `cxl_event_thread()` is the sole modified function.
+## Phase 5: Semantic analysis
 
-5.2 **Record:** `cxl_event_req_irq()` passes the callback to
-`cxl_request_irq()`, which requests a threaded IRQ with a default
-primary handler and `IRQF_SHARED | IRQF_ONESHOT`. Setup requests
-handlers for the informational, warning, failure, and fatal logs using
-the device’s interrupt policy. The IRQ thread invokes the callback.
-[Registration](/home/sasha/linux-cve/drivers/cxl/pci.c:99) · [Per-log
-setup](/home/sasha/linux-cve/drivers/cxl/pci.c:603)
+- `roccat_release()` is the `.release` file operation for
+  `/dev/roccat*`. It runs on every close.
+- Ten roccat sub-drivers use `roccat_connect()` and
+  `roccat_disconnect()`; disconnect runs from each driver's remove on
+  unplug.
+- Triggers: unplug while open (common for roccat-tools' event daemon, or
+  USB reset), or replug at the same minor. uhid can also create these
+  devices.
+- The same lookup-by-minor pattern is still in `roccat_ioctl`, but there
+  it is harmless because it does not change any state.
 
-5.3 **Record:** The handler calls `readl()`, masks to the four supported
-log bits, calls `cxl_mem_get_event_records()` for nonzero status, and
-calls `cond_resched()`. The retrieval path reads, traces, and clears
-records under the event-log lock. [Supported bits](/home/sasha/linux-
-cve/drivers/cxl/cxl.h:191) · [Mailbox processing](/home/sasha/linux-
-cve/drivers/cxl/core/mbox.c:1063)
+## Phase 6: Local tree
 
-5.4 **Record:** The setup chain is `cxl_pci_probe()` →
-`cxl_event_config()` → `cxl_event_irqsetup()` → `cxl_event_req_irq()`.
-At interrupt time, the default primary handler wakes the thread.
-`irq_thread_fn()` increments `threads_handled` on `IRQ_HANDLED`. When
-accounting is deferred, `note_interrupt()` checks on a subsequent
-interrupt whether that counter advanced. This is a device IRQ path. I
-verified no direct unprivileged userspace trigger.
-[Probe](/home/sasha/linux-cve/drivers/cxl/pci.c:896) · [Thread
-dispatch](/home/sasha/linux-cve/kernel/irq/manage.c:1143) · [Deferred
-accounting](/home/sasha/linux-cve/kernel/irq/spurious.c:271)
+- The tree is v7.3.6.
+- The buggy code is present, with exactly the pre-image of the patch.
+- The patch applies cleanly.
+- The fix is not in this tree. It first appears in mainline in v7.4-rc1,
+  so newer trees have it.
 
-5.5 **Record:** Two nearby handlers use the same ownership convention.
-`cxl_pci_mbox_irq()` returns `IRQ_NONE` when background completion is
-absent. `cxl_pmu_irq()` does so when no counter overflowed. Local commit
-`8ea9c33d48f2` introduced the mailbox-side correction. [Mailbox
-handler](/home/sasha/linux-cve/drivers/cxl/pci.c:123) · [PMU
-handler](/home/sasha/linux-cve/drivers/perf/cxl_pmu.c:910)
+## Phase 7: Subsystem
 
-### Phase 6 — Local-tree applicability
+HID driver for Roccat peripherals. Peripheral criticality, but the
+hardware is widely used consumer gear. The subsystem has been actively
+hardened recently.
 
-6.1 **Record:** `git describe HEAD` identified **v7.3.6**, commit
-`1a0388846138e`; the Makefile independently reports 7.3.6. The local
-event thread still breaks on zero status and unconditionally returns
-`IRQ_HANDLED`. [Local return statement](/home/sasha/linux-
-cve/drivers/cxl/pci.c:534)
+## Phase 8: Impact and risk
 
-6.2 **Record:** `git apply --check --verbose` passed. I then applied the
-exact diff to a temporary copy of the local source, enabled
-`CONFIG_CXL_BUS=y` and `CONFIG_CXL_PCI=y` in an isolated build
-configuration, and built `drivers/cxl/pci.o` for x86-64. `nm` confirmed
-that the built object contains `cxl_event_thread`. No backport
-adjustment was needed.
+**Who is affected:** users of Roccat devices.
 
-6.3 **Record:** The local mailbox fix and probe-order change address
-different behavior. The live event-handler body establishes that this
-checkout has no equivalent fix. [Local handler](/home/sasha/linux-
-cve/drivers/cxl/pci.c:513)
+**Trigger:** unplugging the device while its char device is open, a
+common action, with or without replug.
 
-### Phase 7 — Subsystem context
+**Failure modes:**
+- A memory leak of `roccat_device` (up to 16 buffered reports) plus a
+  KERN_EMERG console message on each such unplug.
+- When the slot is reused: corrupted open counts, unbalanced
+  `hid_hw_close`, and a possible use-after-free of the second device.
 
-7.1 **Record:** **IMPORTANT, driver-specific.** The affected component
-is PCI manageability for CXL memory devices. Its return value feeds the
-generic IRQ core, but the patch changes only the CXL callback. [Driver
-configuration](/home/sasha/linux-cve/drivers/cxl/Kconfig:22)
+Severity is medium to high.
 
-7.2 **Record:** The subsystem is actively maintained. The last 20 local
-`drivers/cxl/` commits include PCI, mailbox-adjacent, port, region, and
-locking fixes. Blame independently establishes the age of this
-particular handler.
+**Risk:** 11 changed lines and obviously correct. Very low risk with
+clear benefit.
 
-### Phase 8 — Impact and risk
+## Phase 9: Synthesis
 
-8.1 **Record:** The affected population is systems using the CXL PCI
-driver with OS-owned event reporting and available device interrupts.
-`cxl_event_config()` checks native error ownership and IRQ availability
-before registering the event handlers. [Configuration
-gates](/home/sasha/linux-cve/drivers/cxl/pci.c:647)
+**For backporting:**
+- Fixes a real lifetime bug that has existed since 2010: a leak, plus
+  wrong-device state changes that can lead to a use-after-free.
+- Tiny.
+- Applied by the maintainer as a standalone patch.
+- Another HID maintainer (Jiri Kosina) agreed the issue is real.
+- The author has already sent it to stable for older trees.
+- Applies cleanly here.
 
-8.2 **Record:** An empty masked status on invocation is sufficient for a
-false CXL claim. If another handler legitimately claims the vector,
-aggregate handling remains correct. Storm containment becomes relevant
-when repeated interrupts would otherwise go unclaimed. Field frequency
-and unprivileged triggerability are unverified.
+**Against:** the report came from an AI review rather than a user crash
+report, and there is no Tested-by.
 
-8.3 **Record:** The verified failure is incorrect accounting that can
-defeat storm containment. The local detector can disable an IRQ when its
-100,000-count window closes with more than 99,900 unhandled interrupts.
-In an isolated threshold test, the original handler’s empty claim
-suppressed that decision. With the patch, the core reached the disable
-branch only when neither simulated handler claimed the IRQ. I rate the
-accounting failure **medium severity**, with a more consequential loss
-of protection during a sustained storm. No production hang or event loss
-was established. [Threshold and disable action](/home/sasha/linux-
-cve/kernel/irq/spurious.c:334)
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (leak on a common path, potential use-after-free).
+4. Small: PASS (+4/−9).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-8.4 **Record:** **Positive benefit-to-risk balance.** The benefit is
-preserving an existing kernel recovery decision for otherwise unclaimed
-interrupts. The risk is low because the driver still claims every
-invocation that observes a supported bit, and the IRQ core continues to
-honor other handlers’ claims.
+**Exception categories:** none apply.
 
-### Phase 9 — Stable decision
+## Verification
+- [Phase 1] Read the commit message and tags with `git log -1
+  b0a42af46363b`. Reported-by is Sashiko; there is no Fixes: tag.
+- [Phase 2] Read `drivers/hid/hid-roccat.c` in v7.3.6. Disconnect sets
+  `devices[minor] = NULL`, so the release lookup returns NULL (leak and
+  `pr_emerg`) or a reused slot.
+- [Phase 3] `git blame`: the release code dates from 206f5f2fcb5ff
+  (2010) and the NULL assignment from e6fa47af5542d (v2.6.39).
+- [Phase 3] `git merge-base --is-ancestor`: d76994443eed0 and
+  bbff0ccbff360 are in this tree; b0a42af46363b is not. b0a42af46363b is
+  first in v7.4-rc1.
+- [Phase 3] There are no Fixes: references to b0a42af in `origin/master`
+  under `drivers/hid/`.
+- [Phase 4] `b4 dig -a`: series v1 to v6. The v5 thread shows Benjamin
+  applying only 2/3.
+- [Phase 4] v1 thread: Sashiko's "Critical pre-existing" finding and
+  Jiri Kosina's "issues … are real".
+- [Phase 4] syzbot pages: the crash kernels 93f51579e7df and
+  f6e7b42bf05b lack d769.
+- [Phase 4] lei: found the author's posting "[PATCH 5.10/6.1/6.12 1/4]"
+  of this fix to stable@ (2026-11-24).
+- [Phase 6] `git apply --check` on v7.3.6: applies cleanly.
+- UNVERIFIED: I did not compile or runtime-test the patch on this tree.
+  The change uses only existing symbols.
 
-9.1 **Record:** Evidence for backporting includes the exact local
-defect, a demonstrated effect on the detector, independent subsystem
-review, clean applicability, successful compilation, and return-path
-tests. The strongest counterweight is the limited field evidence.
-Reviewers described this as hardening, and no affected production device
-was identified. Field incidence, hardware validation, and separate
-stable-list discussion remain unverified.
-
-9.2 **Record:** I applied the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:11)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Patched object built. Scripted
-handler and IRQ-accounting tests passed. |
-| Fixes a real bug affecting users | PASS | An empty invocation falsely
-advances the handled counter used for this device IRQ. |
-| Important issue | PASS | A false claim can suppress the kernel’s
-decision to disable a persistently unclaimed IRQ. |
-| Small and contained | PASS | Four insertions and one deletion in one
-callback. |
-| No new feature or API | PASS | Uses the existing shared-IRQ return
-contract. |
-| Applies to the local tree | PASS | Exact diff applied and compiled
-against v7.3.6. |
-
-9.3 **Record:** No exception category applies. This qualifies on the
-IRQ-accounting correction itself.
-
-9.4 **Record:** The decisive evidence is the different IRQ-core outcome
-for the same empty CXL wakeup, together with preserved handling when CXL
-or a peer has real work. That supports inclusion in this checkout
-without relying on a claimed field crash.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in `origin/master` after local `master`
-returned no match. `git show` verified the commit identity, author,
-committer, body, and trailers. |
-| 2 | Inspected the unified diff and `--numstat`. Confirmed one
-callback, +4/−1, and a flag that survives the final zero read. |
-| 3 | Ran line-range blame, inspected the introducing and related
-commits, checked release and `HEAD` ancestry with `merge-base --is-
-ancestor`, and ran path-limited file, author, and subject histories.
-Cross-checked reviewer roles in `MAINTAINERS`. |
-| 4 | `b4 dig -c` matched v2 by patch ID. `-a` surfaced v1 and `-w`
-returned v1 recipients. Web fetch and b4’s mbox fetch encountered access
-errors. Direct lore mbox downloads recovered the 11-message v1 thread,
-9-message v2 thread, and 17-message related thread. I checked headers,
-revisions, reviews, objections, hardware reports, and stable mentions.
-The separate stable-archive search remained inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace registration, dispatch, status masks, mailbox operations,
-sibling handlers, and deferred accounting. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version fields, local
-source, candidate-parent differences, related-fix history, clean
-application, isolated object build, and object symbol. A final diff
-check confirmed the checkout’s `drivers/cxl/pci.c` was untouched. |
-| 7 | Read CXL Kconfig, Kbuild, and `MAINTAINERS`; inspected the latest
-20 path-limited subsystem commits. |
-| 8 | Compiled the original and patched handler bodies with mocked MMIO
-and mailbox calls. **62 status sequences per version** checked empty,
-reserved-only, supported, mixed, and repeated reads. **Four additional
-cases per version** used the local `irq_thread_fn()` and
-`note_interrupt()` bodies with mocked IRQ state at the disable
-threshold. An initial harness compile exposed a stub-signature mismatch;
-after correction, all cases passed. These were software tests. No
-physical IRQ was raised or disabled. |
-| 9 | Compared the verified behavior and scope with the checked-out
-stable rules. The decision does not depend on field prevalence, a
-production crash, or a stable nomination. |
+The fix is small and obviously correct. It closes a leak that has
+existed since 2010, plus wrong-device refcounting on slot reuse, in code
+present in this tree, and it applies cleanly.
 
 **YES**
 
- drivers/cxl/pci.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/hid/hid-roccat.c | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
-index d51f00d4a7a70..3d2cb0fc61b40 100644
---- a/drivers/cxl/pci.c
-+++ b/drivers/cxl/pci.c
-@@ -515,6 +515,7 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
- 	struct cxl_dev_id *dev_id = id;
- 	struct cxl_dev_state *cxlds = dev_id->cxlds;
- 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
-+	bool handled = false;
- 	u32 status;
+diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
+index 5deb6da8d4f74..b3e69c79c4b43 100644
+--- a/drivers/hid/hid-roccat.c
++++ b/drivers/hid/hid-roccat.c
+@@ -211,24 +211,19 @@ static int roccat_open(struct inode *inode, struct file *file)
  
- 	do {
-@@ -527,11 +528,13 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
- 		status &= CXLDEV_EVENT_STATUS_ALL;
- 		if (!status)
- 			break;
+ static int roccat_release(struct inode *inode, struct file *file)
+ {
+-	unsigned int minor = iminor(inode);
+ 	struct roccat_reader *reader = file->private_data;
+-	struct roccat_device *device;
+-
+-	mutex_lock(&devices_lock);
++	struct roccat_device *device = reader->device;
+ 
+-	device = devices[minor];
+-	if (!device) {
+-		mutex_unlock(&devices_lock);
+-		pr_emerg("roccat device with minor %d doesn't exist\n", minor);
++	if (WARN_ON(!device))
+ 		return -ENODEV;
+-	}
+ 
+ 	mutex_lock(&device->readers_lock);
+ 	list_del(&reader->node);
+ 	mutex_unlock(&device->readers_lock);
+ 	kfree(reader);
+ 
++	mutex_lock(&devices_lock);
 +
-+		handled = true;
- 		cxl_mem_get_event_records(mds, status);
- 		cond_resched();
- 	} while (status);
- 
--	return IRQ_HANDLED;
-+	return handled ? IRQ_HANDLED : IRQ_NONE;
- }
- 
- static int cxl_event_req_irq(struct cxl_dev_state *cxlds, u8 setting)
+ 	if (!--device->open) {
+ 		/* removing last reader */
+ 		if (device->exist) {
 -- 
 2.53.0
 
