@@ -1,71 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873868;
-	b=B/hURGpBWHfcr+t4ts1N9WoLs78DWAUrioYZ0Fh7pcDjBm3aYqXgMYZ8SLOarhdgbPjP
-	 mZWnwvKhdVcsi9Ek3hSf0RfGIp2fiPnOvuPDdbgyaJQ5Y/SybMr9dE/lShvmm0S2IQGIQ
-	 LH4/XTK28eNjQOHwSnKN5c3pK1rzwTgOtUtC58rmGnqFgL0GvprR1/Zoq2EsFHQeG5c3V
-	 OzmOUJMce5nhSQ81sYbmKhoqN2woO/7LtBIHoDxRGdCE1G9rSaLmNUh1ZZ6ewYoKSEN5g
-	 XpmKLYLeN7tOtJUnSUGUPm/zPGcvchBYaGl/NPhB+Ro28jQY5mqYbUxWW1tZ8v3fBpg==
+	t=1797873869;
+	b=o/M0qeDoVOX9aRilhgt0pToXI8bDZgOZO3ZjsxKGyAFrBlLwJhCpJgqKwyq1ats1Z48l
+	 ff91mgIE0wih7sVvSKwJtZOcjYf8Qef8IdLam3JxQPub8niTq6E8Y1PrHOZo5/AKyhpCd
+	 KR154VlhuAWdR8J2Mu23YxDcHyoA5G6cSLc+N3BWD+327pcLHPzbj5dIaWtSK7v6QW4JK
+	 OwnO32rEybeVKDJNJ1hnjEIS7hHusq8nP0KOwxEkRUBH1vaJbDTQqJHdtd4CWoElDQA85
+	 zmQFV17mi471UtZoDCTUb+mJU9QyAGTDZrhE//lyoqXXaVTUh1+lLQ8VgFc9hdp/BiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873868;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=eKTy54hGAXlOMwU4Zp2u6hXpESnXP0QXy9ibsMQ4lso=;
-	b=MqBzCqfMhCTJbkzbC8cb58zdyWNpdDO74wRSW0QHTX2cb6TYP+jXBowg6/cAS9dioBhh
-	 v4icUJxcZMjg4H+LG19MTjEj64aoFrybNvPHHuiP2Zo3IjdKaaPFSFnqNEBmLhdMhxWyr
-	 hIjMkBVoNPboede3LJIBmzi9Uhl0qPw7LDIyZZKGFW4j7zNhwMFs8OU0mKq6/x+l2BmIv
-	 mFEor4S7A3aDmL+D4DhIZA/tUfuBv72+N/cbbuF27p2u6iH+5Lgbf1Q9IS9JdTe+F876n
-	 k5uqZDSHlIXC3h7mk4blZQR7PRCqExEz6jcljnpb8qVSvg/LiGJUP+/2805MpJLieUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
+	b=ovUPPZxSS54rTReykyDbZ104qTQr4mR3XhCMBisr1C1sfxETU7OLWTHPWlk5izlPhWWX
+	 tdDy66lE5bX5E9Df/V9gMU7f3es30mIJJ2Pq8FiK7s7+X2FXH4e5vGngQVsmwSeP1eIzu
+	 O0A5Dh6qbAwmNAPIREMxAwbupZQSrp+jcAeo8XF8dy5y9jY7v0rdyaksC4FekPQ8W98q8
+	 GhZF0nhHO7q62DkiEFpNthbmoO22oHBRq1ZTHfn+vDOmbIj4PVIFnc/6g6BrNJy9nD83l
+	 jo1msjeEpqeBg6wabQMJlwur2H2p6mEPGTEi50L7sDfbOZEHmJkbdkk6bcAFxUMOs6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie8wdzR3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0n+yMAtF;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139736086810;
-	Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859AC6086821
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859AC6086821
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie8wdzR3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D401F000D9;
-	Mon, 21 Dec 2026 17:24:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873867;
-	bh=eKTy54hGAXlOMwU4Zp2u6hXpESnXP0QXy9ibsMQ4lso=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ie8wdzR3Fd/jQbohxCpkNVMnihYax+rvI1LLk6coMATvCcqs3w9CErokBfMtkK+9z
-	 wKVIBUv8wcs4P1TAXbaROxnvKuLPxbHF24A/kvVBdKpmdT3k28W9DDFEnJajVrZlVF
-	 ivbHdEqewUw1YU0voj58r+YNJB2OBSxpZS683OVjcxibbl28RnsOZ8eTPaDQmZ0egR
-	 9xzGv4EPtnVJ8MjsUMH7oGmgRMzXNEZEY9NnipTfsnTKg+RuSSbxHIqaH1mtNnziAM
-	 Qg5qb3lSKbJkM+Q2ubYDVYBLZK/rIslgbCC1I4WFTWKHlfQCk2uhE6NfRh7KqeCQv5
-	 HbxktSebgXWSA==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Fudongwang <Fudong.Wang@amd.com>,
-	Fangzhi Zuo <jerry.zuo@amd.com>,
-	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0n+yMAtF
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso3563926a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 09:24:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797873868; x=1798478668; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
+        b=0n+yMAtF6xB3KMhv3kAszEl3WDK0sFfuc6/MLPcKUoEjn5jqBLvBGAjqKuOIpX5Rw9
+         rQG5LFHIPCmeQQBuBOwS0syonuy1AG9IoD9V2IW+MXFi7cCVz5IpSbPXiG6nIYp99og0
+         vcsVgZOpjWJ+GYUYIkPqTFMhEgR2PxGIWBELW/B0UviiJYA+sp01UuB049xcDlVC7kYq
+         QIPDjAQTEiqbots9UFDgh+EbeqP+ZPQWZakZp7s3oePMQEbcC7P/NRZ1VNHsgi7DbBlc
+         W+662EvVB4RdRvYawYUN0a++gEOlQFMwByRwO95CoPwFuDmtMZluS7DBQXhIi6USONf+
+         9K7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873868; x=1798478668;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
+        b=MxHjb04YSNkO4Tjt0g8/JRHA6ByOYRWtFp2g3+luslZkCjpelDd6DfFIKTSJksJWW5
+         OvQAkrhlWarVKYEzEcMw58034HvwpzvP4VH/FrUCahGvHGj6/rY7hDhfhZo2weWnXD+F
+         tfloaJxYo1wwn5PZFhefAypBSj8AoLynFRlIilKQNS1CA8YPkEbLZXL5KXRCNeLjGVRo
+         O6kNFGxoo0LygWXGt98nEJpt5+ZX54FojSfvnG0JPEfQ7N4YfnQbQL786qRk2Sqf0l8F
+         x91SXQyNWkW/a5YtpAmO+HxP4IdYzOAkossHkpLOKxE22wgEJ3RpnZmg1s0uAmSyPacO
+         wKwA==
+X-Forwarded-Encrypted: i=1; AL+hErGZ0UsmEBkYjvU3wMNHIukobIkWV1DVP/++5A/jDNCXKQplHei5KeNWgols2NsR4Vamh/EyQ6Bp5MFl204=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGy95ru3VBazOIg1jBLoxt2xzis39PnTYKny/Olh1ZxE6zXKVF
+	Rh52i5e6HrWYz4Hmi/wRxd4cAFPWZwP0IUdsAztc8ce8SyH3bbYZj0Q1
+X-Gm-Gg: AZFdTZcqqs/NzcLrdnbgP+7zfxqdKFpISM4tI2UmlqeIHfK1/xjkz+6mlZUDg25DbHc
+	WYPLUX3aU2E9c5F+UAFO65Ib7BtU3i/zUsOlpjnbW1wMOXbVxtLQZV15EjOdOuEnVv/hSXLOUJo
+	pKnfYzL+IXUQjFzlXAeQ/8AqWkx/z6K22lhPFiKbI/iBUz0xDQPQS4SdIOYQCfsQZbRU4BDLQqR
+	6GY2FQ2h3vniEGo4pIFOCypYSg56cE3WUAVYGHIxGAnuA9USbRgpPPPoqM0n0P984ZkZhhAp9Jd
+	x8FkZLezhgQ2xx/y8+5eTjzV4eY6SqyPRHE7Xl63hNADrhzhDkL8Cfis7/idPvQdkk3EeIEnM2n
+	7pP84Owe/1mSFuHvRI8K6mvRfQ5WG5pKHBBKMr/9hz0hP2/SDy3qLcDCJdWBGIkjcOj93vKmqOh
+	ai4bDaZXgFW+EcURTedHhFc45YS4UBf62JgSlR64ML4ru546S4EKHAxvMjXQrRL3aqU90E3Mtdm
+	b8BpcFi+g+fggGgq3zNMAUid15mL45hh5F8iQAgtaww3U/IGePfgoY991F0QnVe1OK/0Hhfm2Bd
+	VPNfmcRsWWOUkrcPfWZGybEUKhSmgMzXyBuCsaySZW1bPXS7qqMFoYv6YF5EAsWJeZe5B+c8hDK
+	b/IGYlEf6fLZegdk=
+X-Received: by 2002:a05:6a21:8210:b0:42a:1a1e:7c98 with SMTP id adf61e73a8af0-42cb67a2b32mr6627805637.34.1797873867643;
+        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
+Received: from localhost.localdomain ([182.8.41.239])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Bruce Robertson <brucer42@gmail.com>,
+	Shuai Liu <847807867@qq.com>,
+	linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Change default SR z8 exit/enter value
-Date: Mon, 21 Dec 2026 11:54:40 -0500
-Message-ID: <20261221171316.1184659-365-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: [RFC PATCH v9 4/4] iio: position: add Rust driver for ams AS5600
+Date: Tue, 22 Dec 2026 00:23:57 +0700
+Message-ID: <20261221172358.4635-5-muchamadcoirulanwar@gmail.com>
+X-Mailer: git-send-email 2.50.0
+In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,243 +116,338 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fudongwang <Fudong.Wang@amd.com>
+Add a Rust driver for the ams AS5600 12-bit magnetic rotary position
+sensor and add its driver entry to MAINTAINERS.
 
-[ Upstream commit 72870daa7420dd5dc3368de9127aad037a27ff35 ]
+Expose the raw angle and scale through the IIO sysfs interface in direct
+mode, allowing modular IIO builds. Read the status register before each
+angle sample and return ENODATA when the magnet-detected bit is clear.
+Serialize the status and angle transaction sequence with a mutex and
+propagate I2C transport errors directly to userspace.
 
-[WHY+HOW]
-According to HW, change default z8 enter/exist for dcn314.
-SR Z8 exit = 268, change to 390.
-SR Z8 enter = 393, change to 601.
+Capture a bound I2C client reference during probe and store it in the
+IIO private data. The registered IIO device carries the same bound
+lifetime, keeping the client valid throughout read_raw callbacks.
 
-Signed-off-by: Fudongwang <Fudong.Wang@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The AS5600 stores the raw angle with the high byte at register 0x0c.
+Use the byte-swapped SMBus word helper, mask the result to 12 bits, and
+compute the nano-precision scale from PI shifted by the 12-bit scale
+factor.
+
+Add usize bit and mask helpers for constructing the IIO channel
+information mask.
+
+Suggested-by: Shuai Liu <847807867@qq.com>
+Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
+Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
+Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 ---
+ MAINTAINERS                    |   1 +
+ drivers/iio/position/Kconfig   |  11 ++
+ drivers/iio/position/Makefile  |   1 +
+ drivers/iio/position/as5600.rs | 201 +++++++++++++++++++++++++++++++++
+ rust/kernel/bits.rs            |  29 +++++
+ 5 files changed, 243 insertions(+)
+ create mode 100644 drivers/iio/position/as5600.rs
 
-LLM Generated explanations, may be completely bogus:
-
-I traced the full history and the review thread. My verdict is YES, but
-it's a borderline case.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** drm/amd/display, "Change", "default SR z8 exit/enter
-  value". The intent is to update the DCN 3.1.4 (dcn314) Z8 self-refresh
-  latencies to the hardware team's numbers.
-- **1.2 Tags:** SoB Fudongwang (author), SoB Fangzhi Zuo (series
-  submitter), Reviewed-by Nicholas Kazlauskas and Dillon Varone (AMD DC
-  developers), Tested-by Dan Wheeler (AMD's DC promotion tester), SoB
-  Alex Deucher (amdgpu maintainer). There is no Fixes:, Reported-by:,
-  Link: or Cc: stable, which is expected for this review.
-- **1.3 Body:** "According to HW": Z8 exit goes from 268 to 390 µs, and
-  Z8 enter+exit from 393 to 601 µs. No symptom, report or trace is
-  given.
-- **1.4 Hidden fix?** Probably. In the DML these fields become the Z8
-  stutter watermarks that the hubbub programs. If a watermark is below
-  the real exit latency, the display buffer can underflow while the chip
-  leaves Z8. On this same ASIC, this kind of error has caused visible
-  flicker before (see 3.3).
-
-## Phase 2: Diff
-
-- **2.1** One file, 2 lines changed, both data values in the static
-  `dcn3_14_soc` bounding box. No functions change.
-- **2.2** Before: DML uses SRExitZ8Time=268 and
-  SREnterPlusExitZ8Time=393. After: 390 and 601. They are copied in at
-  `display_mode_vba.c:341-342` and used at
-  `display_mode_vba_314.c:6074-6075` as `Z8StutterExitWatermark =
-  SRExitZ8Time + ExtraLatency + 10/DCFCLKDeepSleep`, plus the same
-  formula for enter+exit.
-- **2.3** Category: hardware timing correction (watermark and latency
-  parameters). The Z8 watermarks rise so the hardware allows enough time
-  to exit Z8 before data runs out.
-- **2.4** The change is obviously what it says. It moves in the
-  conservative direction: higher watermarks mean less underflow risk,
-  and the possible cost is somewhat less Z8 residency (power). For
-  enter+exit, `dcn31_calculate_wm_and_dlg` (`dcn31_fpu.c:513-516`) still
-  raises the value to minimum_z8_residency_time (2100 µs on dcn314) when
-  the stutter period is short, so that path does not change. Mode-
-  support validation does not use these values; they only feed the
-  watermarks and the efficiency report.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the current 268/393 values come from 9749a42db74c3,
-  "drm/amd/display: Change default Z8 watermark values" (v6.5,
-  2023-04-13).
-- **3.2** No Fixes: tag to follow.
-- **3.3** dcn314 Z8 value history:
-  - fa24e116f1ce3 (v6.2): first Z8 watermark update for DCN314.
-  - 9b0f51e8449f6 (v6.3): updated to the newly measured latencies at the
-    hardware team's request.
-  - 9749a42db74c3 (v6.5): carried **Cc: stable**, with the text
-    "Previous Z8 watermark values were causing flickering and OTC
-    underflow".
-
-  Wrong values for this parameter on this ASIC have already caused a
-user-visible bug that went to stable. This commit is the next hardware-
-measured correction of the same parameter.
-- **3.4** The author is an AMD DC engineer. The patch came through the
-  weekly DC promotion series and was reviewed by the DC leads.
-- **3.5** No prerequisites. Since v7.3 nothing else in dcn314 dml,
-  resource or clk_mgr has touched this area. c3abe2366e5e9 ("Decide
-  zstate_support based off Z8 global support") is DML2.1/DCN4 only and
-  doesn't affect dcn314.
-
-## Phase 4: Mailing list
-
-- `b4 dig` failed because lore returned server errors. A lei body search
-  found the submission: `[PATCH 08/34] drm/amd/display: Change default
-  SR z8 exit/enter value`, Message-ID
-  `<20260924184824.596894-9-jerry.zuo@amd.com>`, sent to amd-gfx on
-  2026-09-24.
-- The 00/34 cover letter is a routine DC promotion and mentions
-  "improved self-refresh timing".
-- Patch 08 got no replies (the only replies in the thread are on 09/34).
-  There was no NAK and no stable nomination.
-- Lore has no messages citing the SHA, so I found no regression reports.
-  There is also no revert in origin/master.
-- The patch stands alone; nothing else in the series touches dcn314 Z8.
-
-## Phase 5: Semantic analysis
-
-- Data flow: `dcn3_14_soc` → `display_mode_vba.c` (soc into vba) →
-  `CalculateWatermarksAndDRAMSpeedChangeSupport` in vba_314 →
-  `get_wm_z8_stutter_exit` / `get_wm_z8_stutter_enter_exit` in
-  `dcn31_calculate_wm_and_dlg` (wired into dcn314 at
-  `dcn314_resource.c:1928`) → `hubbub31_program_stutter_watermarks`
-  programs `cstate_exit_z8_ns` and `cstate_enter_plus_exit_z8_ns`.
-- This runs on every mode set or validation on DCN314 hardware and is
-  reached through normal display use (atomic commits).
-- Z8 is used when `decide_zstate_support` allows it, for example a
-  single eDP with a long stutter period. That is the normal laptop idle
-  desktop case.
-
-## Phase 6: Local tree
-
-- `git describe HEAD` gives v7.3.6. Lines 153-154 hold 268.0/393.0, the
-  exact pre-image.
-- `git apply --check` of 72870daa7420d passes cleanly.
-- Upstream it first appears in v7.4-rc1 (checked with `merge-base --is-
-  ancestor`). Mainline is at v7.4-rc4+ and there is no 7.4.y yet, so no
-  newer stable tree is missing it.
-
-## Phase 7: Subsystem
-
-The amdgpu display core is an important driver. DCN 3.1.4 is the display
-engine in AMD's mainstream mobile APUs, so many laptops use it (I didn't
-check exact SKUs in the tree). The area is under heavy active
-development.
-
-## Phase 8: Impact and risk
-
-- **Who is affected:** systems with DCN314 hardware.
-- **Trigger:** idle screen states where Z8 is allowed. That is frequent
-  on laptops, and no special privileges are needed.
-- **Failure mode if the old values are too low:** display underflow and
-  flicker on Z8 exit. That symptom is documented for this ASIC in
-  9749a42db74c3. Severity is MEDIUM; it's visible display corruption
-  with no crash or data loss.
-- **Risk:** very low. Two constants change, in the safe direction, and
-  only on DCN314. The worst case is slightly less time in Z8.
-
-## Phase 9: Synthesis
-
-**For:**
-- It's a hardware-measured correction of latencies that were too low.
-- The same parameter on this same ASIC caused flicker and underflow
-  before, and that fix went to stable.
-- It's 2 lines of data, reviewed by two DC leads, tested by AMD, applies
-  cleanly, and has no dependencies.
-- No regressions or reverts have been reported since it was merged.
-
-**Against:**
-- The commit names no user-visible symptom and no bug report.
-- It came from a large promotion series and nobody nominated it for
-  stable.
-
-**Unresolved:** whether any user has actually seen flicker that this
-fixes on 7.3.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (Tested-by, two reviews).
-2. Real bug: PASS, but weakly. Watermarks set below the real hardware
-   latency are a known underflow mechanism on this ASIC, but this commit
-   has no specific report.
-3. Important: PASS, at MEDIUM (display underflow/flicker).
-4. Small: PASS (2 lines).
-5. No new features: PASS.
-6. Applies: PASS (clean).
-
-**Exception category:** effectively a hardware timing fix, close to a
-quirk.
-
-The bug isn't proven, but the change is tiny, carries almost no risk,
-and corrects values the hardware team says are too low. Values that were
-too low here have already caused visible problems on this ASIC. The
-benefit outweighs the risk.
-
-## Verification
-
-- [Phase 1] Read the full message of upstream 72870daa7420d. The tags
-  are as listed above; there is no Reported-by, Link or Fixes.
-- [Phase 2] Diff: 2 constant changes in `dcn3_14_soc`. Use traced at
-  `display_mode_vba.c:341-342` and `display_mode_vba_314.c:6074-6075`.
-- [Phase 2] `dcn31_fpu.c:513-531`: the Z8 watermarks are computed from
-  DML and raised to the minimum residency when the stutter period is
-  short. `dcn31_hubbub.c:406-435` programs them.
-- [Phase 3] `git log -G` on dcn314 found fa24e116f1ce3, 9b0f51e8449f6
-  and 9749a42db74c3. 9749a42db74c3 has Cc: stable and cites "flickering
-  and OTC underflow".
-- [Phase 3] stable/linux-6.1.y has all three. The first two came in only
-  as Stable-dep-of the flicker fix (v6.1.29).
-- [Phase 3] `git log v7.3..origin/master` on the dcn314 paths shows no
-  related z8 prerequisite. c3abe2366e5e9 only touches DML2.1 files.
-- [Phase 4] `b4 dig` failed (lore server error). `lei q` on the body
-  found the [PATCH 08/34] submission dated 2026-09-24. The thread fetch
-  shows no replies to 08/34, and I read the cover letter.
-- [Phase 4] `lei q '"72870daa7420"'` returned 0 matches (no regression
-  reports or revert threads). No revert in origin/master.
-- [Phase 5] `dcn314_resource.c:1928` uses `dcn31_calculate_wm_and_dlg`.
-  `decide_zstate_support` (`dcn20_fpu.c:1060`) gates Z8 for single-eDP.
-- [Phase 6] `git describe HEAD` = v7.3.6. Pre-image present at lines
-  153-154. `git apply --check` is clean. `merge-base` shows the commit
-  is in v7.4-rc1 and not in HEAD.
-- UNVERIFIED: that real users of 7.3.y see flicker or underflow with the
-  268/393 values. The commit gives no symptom.
-- UNVERIFIED: the size of any power cost from the higher Z8 watermarks.
-
-**YES**
-
- drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
-index 2f9ae79da7311..1854137d5b9e8 100644
---- a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
-@@ -150,8 +150,8 @@ static struct _vcs_dpi_soc_bounding_box_st dcn3_14_soc = {
- 	.num_states = 5,
- 	.sr_exit_time_us = 16.5,
- 	.sr_enter_plus_exit_time_us = 18.5,
--	.sr_exit_z8_time_us = 268.0,
--	.sr_enter_plus_exit_z8_time_us = 393.0,
-+	.sr_exit_z8_time_us = 390.0,
-+	.sr_enter_plus_exit_z8_time_us = 601.0,
- 	.writeback_latency_us = 12.0,
- 	.dram_channel_width_bytes = 4,
- 	.round_trip_ping_latency_dcfclk_cycles = 106,
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3626179b7bb0..62c6188709e8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12975,6 +12975,7 @@ F:	drivers/iio/multiplexer/iio-mux.c
+ IIO RUST SUPPORT
+ M:	Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+ S:	Maintained
++F:	drivers/iio/*/*.rs
+ F:	rust/helpers/iio.c
+ F:	rust/kernel/iio.rs
+ 
+diff --git a/drivers/iio/position/Kconfig b/drivers/iio/position/Kconfig
+index 1576a6380b53..dedddb540448 100644
+--- a/drivers/iio/position/Kconfig
++++ b/drivers/iio/position/Kconfig
+@@ -6,6 +6,17 @@
+ 
+ menu "Linear and angular position sensors"
+ 
++config AS5600
++	tristate "ams AS5600 12-bit magnetic rotary position sensor"
++	depends on I2C=y && RUST
++	help
++	  Say Y here to build support for the ams AS5600 12-bit
++	  contactless magnetic rotary position sensor with I2C
++	  interface.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called as5600.
++
+ config IQS624_POS
+ 	tristate "Azoteq IQS624/625 angular position sensors"
+ 	depends on MFD_IQS62X || COMPILE_TEST
+diff --git a/drivers/iio/position/Makefile b/drivers/iio/position/Makefile
+index d70902f2979d..2d26f6d6ace3 100644
+--- a/drivers/iio/position/Makefile
++++ b/drivers/iio/position/Makefile
+@@ -4,5 +4,6 @@
+ 
+ # When adding new entries keep the list in alphabetical order
+ 
++obj-$(CONFIG_AS5600) += as5600.o
+ obj-$(CONFIG_HID_SENSOR_CUSTOM_INTEL_HINGE) += hid-sensor-custom-intel-hinge.o
+ obj-$(CONFIG_IQS624_POS)	+= iqs624-pos.o
+diff --git a/drivers/iio/position/as5600.rs b/drivers/iio/position/as5600.rs
+new file mode 100644
+index 000000000000..37767da85e06
+--- /dev/null
++++ b/drivers/iio/position/as5600.rs
+@@ -0,0 +1,201 @@
++// SPDX-License-Identifier: GPL-2.0-only
++// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
++//! ams AS5600 12-bit magnetic rotary position sensor driver.
++//!
++//! Exposes `in_angl_raw` and `in_angl_scale` through the IIO sysfs interface
++//! in `INDIO_DIRECT_MODE`.
++//!
++//! Datasheet: AS5600, document DS000365.
++
++use kernel::{
++    bindings::{
++        iio_chan_info_enum_IIO_CHAN_INFO_RAW,
++        iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
++        iio_chan_spec,
++        iio_chan_type_IIO_ANGL,
++        INDIO_DIRECT_MODE, //
++    },
++    bits::{
++        bit_u8,
++        bit_usize,
++        genmask_u16, //
++    },
++    device::{
++        Bound,
++        Core, //
++    },
++    i2c::{
++        DeviceId,
++        Driver,
++        I2cClient,
++        IdTable, //
++    },
++    i2c_device_table,
++    iio::{
++        Device,
++        IioChanInfo,
++        IioDriver,
++        IioVal,
++        Registered, //
++    },
++    io::Io,
++    module_i2c_driver,
++    of,
++    of_device_table,
++    prelude::*,
++    sync::{
++        new_mutex,
++        Mutex, //
++    }, //
++};
++
++const AS5600_REG_STATUS: u8 = 0x0B;
++const AS5600_REG_RAW_ANGLE_H: u8 = 0x0C;
++
++const AS5600_STATUS_MD: u8 = bit_u8(5);
++const AS5600_RAW_ANGLE_BITS: u32 = 12;
++const AS5600_RAW_ANGLE_MASK: u16 = genmask_u16(0..=(AS5600_RAW_ANGLE_BITS - 1));
++
++// Scale factor: radians per LSB = 2 * pi / 4096 = pi / 2048.
++// PI scaled by 10^9 (nano precision), shifted right
++// by log2(2048).
++const AS5600_PI_NANO: u32 = 3_141_592_654;
++const AS5600_SCALE_SHIFT: u32 = AS5600_RAW_ANGLE_BITS - 1; // log2(2048)
++const AS5600_SCALE_NANO: i32 =
++    ((AS5600_PI_NANO + (1 << (AS5600_SCALE_SHIFT - 1))) >> AS5600_SCALE_SHIFT) as i32;
++
++module_i2c_driver! {
++    type: As5600,
++    name: "as5600",
++    authors: ["Muchamad Coirul Anwar"],
++    description: "ams AS5600 12-bit magnetic rotary position sensor",
++    license: "GPL",
++}
++
++i2c_device_table!(
++    I2C_TABLE,
++    <As5600 as Driver>::IdInfo,
++    [(DeviceId::new(c"as5600"), ())]
++);
++
++of_device_table!(
++    OF_TABLE,
++    <As5600 as Driver>::IdInfo,
++    [(of::DeviceId::new(c"ams,as5600"), ())]
++);
++
++struct As5600Channels([iio_chan_spec; 1]);
++
++// SAFETY: `iio_chan_spec` is a plain C struct with no interior mutability.
++// All pointer fields (`event_spec`, `ext_info`, `extend_name`, etc.) are
++// NULL - set via `zeroed()` and never reassigned - so no shared mutable
++// state exists behind them. The static is a compile-time constant with no
++// `&mut` access path, making concurrent shared access safe.
++unsafe impl Sync for As5600Channels {}
++
++static AS5600_CHANNELS: As5600Channels = As5600Channels({
++    let mut chan: iio_chan_spec = pin_init::zeroed();
++    chan.type_ = iio_chan_type_IIO_ANGL;
++    chan.info_mask_separate = bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_RAW)
++        | bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_SCALE);
++    [chan]
++});
++
++#[pin_data]
++struct As5600Priv<'a> {
++    client: &'a I2cClient<Bound>,
++    #[pin]
++    io_lock: Mutex<()>,
++}
++
++// SAFETY: AS5600_CHANNELS contains one valid, immutable IIO_ANGL channel
++// exposing only RAW and SCALE. It has no event or extension callbacks,
++// and all optional pointer fields are null.
++unsafe impl IioDriver for As5600Priv<'_> {
++    fn read_raw(&self, _chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal> {
++        match info {
++            IioChanInfo::Raw => {
++                let _guard = self.io_lock.lock();
++                let client = self.client;
++
++                let io = client.smbus_io();
++                // Read status register to verify magnet presence before
++                // reading the angle.
++                let status = io.try_read8(usize::from(AS5600_REG_STATUS))?;
++
++                if (status & AS5600_STATUS_MD) == 0 {
++                    return Err(ENODATA);
++                }
++
++                // Word read at register 0x0C returns big-endian data.
++                // smbus_read_word_swapped() handles the byte swap.
++                let raw = client.smbus_read_word_swapped(AS5600_REG_RAW_ANGLE_H)?;
++                let angle = raw & AS5600_RAW_ANGLE_MASK;
++                Ok(IioVal::Int(i32::from(angle)))
++            }
++
++            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, AS5600_SCALE_NANO)),
++        }
++    }
++
++    fn channels(&self) -> &'static [iio_chan_spec] {
++        &AS5600_CHANNELS.0
++    }
++}
++
++struct As5600;
++
++#[pin_data]
++struct As5600Data<'bound> {
++    _iio_dev: Device<'bound, As5600Priv<'bound>, Registered>,
++}
++
++impl Driver for As5600 {
++    type IdInfo = ();
++    type Data<'bound> = As5600Data<'bound>;
++
++    const I2C_ID_TABLE: Option<IdTable<Self::IdInfo>> = Some(&I2C_TABLE);
++    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
++
++    // `try_pin_init!` returns a concrete anonymous type that may expose more
++    // bounds than the trait signature declares (e.g. auto-traits like `Send`).
++    // This refinement of the RPITIT return type is intentional.
++    #[allow(refining_impl_trait)]
++    fn probe<'bound>(
++        dev: &'bound I2cClient<Core<'_>>,
++        _id_info: Option<&'bound Self::IdInfo>,
++    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
++        try_pin_init!(As5600Data {
++            _iio_dev: {
++                // Deref coercion: I2cClient<Core<'_>> -> I2cClient<Bound>.
++                let client: &'bound I2cClient<Bound> = dev;
++
++                let priv_init = pin_init!(As5600Priv {
++                    client,
++                    io_lock <- new_mutex!(()),
++                });
++
++                let unregistered =
++                    Device::build_device(dev.as_ref(), c"as5600", INDIO_DIRECT_MODE, priv_init)?;
++
++                // SAFETY:
++                // - The returned `Device` is stored directly inside `As5600Data<'bound>`,
++                //   which `i2c::Adapter` owns via `set_drvdata()` and drops in
++                //   `post_unbind_rust` (both on unbind and on post-probe failure in
++                //   `really_probe()`); it is never leaked or exposed to safe callers.
++                // - Dropping `As5600Data<'bound>` runs `iio_device_unregister()` before
++                //   destroying `As5600Priv<'bound>` and before `'bound` ends (`dev->driver`
++                //   and `i2c_client` remain valid until after `post_unbind_rust`;
++                //   `As5600Priv` uses no bus-managed devres resources torn down by
++                //   `i2c_device_remove()`).
++                // - `LocalModule` is this module (`as5600`), which defines `As5600Priv`,
++                //   `AS5600_CHANNELS`, and `c"as5600"`; `module_i2c_driver!` unregisters
++                //   the I2C driver (unbinding all devices) before module unload.
++                // - Nothing else holds a raw pointer to unregister or free this `iio_dev`.
++                unsafe {
++                    unregistered.register(kernel::module::this_module::<crate::LocalModule>())?
++                }
++            }
++        })
++    }
++}
+diff --git a/rust/kernel/bits.rs b/rust/kernel/bits.rs
+index 2daead125626..a6537a668dd6 100644
+--- a/rust/kernel/bits.rs
++++ b/rust/kernel/bits.rs
+@@ -41,6 +41,7 @@ pub const fn [<bit_ $ty>](n: u32) -> $ty {
+ impl_bit_fn!(u32);
+ impl_bit_fn!(u16);
+ impl_bit_fn!(u8);
++impl_bit_fn!(usize);
+ 
+ macro_rules! impl_genmask_fn {
+     (
+@@ -203,3 +204,31 @@ pub const fn [<genmask_ $ty>](range: RangeInclusive<u32>) -> $ty {
+     /// assert_eq!(genmask_u8(0..=7), u8::MAX);
+     /// ```
+ );
++
++impl_genmask_fn!(
++    usize,
++    /// # Examples
++    ///
++    /// ```
++    /// # #![expect(clippy::reversed_empty_ranges)]
++    /// # use kernel::bits::genmask_checked_usize;
++    /// assert_eq!(genmask_checked_usize(0..=0), Some(0b1));
++    /// assert_eq!(genmask_checked_usize(0..=3), Some(0b1111));
++    /// assert_eq!(genmask_checked_usize(1..=3), Some(0b1110));
++    ///
++    /// // `200` is out of the supported bit range on all platforms.
++    /// assert_eq!(genmask_checked_usize(0..=200), None);
++    ///
++    /// // Invalid range where the start is bigger than the end.
++    /// assert_eq!(genmask_checked_usize(5..=2), None);
++    /// ```
++    ,
++    /// # Examples
++    ///
++    /// ```
++    /// # use kernel::bits::genmask_usize;
++    /// assert_eq!(genmask_usize(0..=0), 0b1);
++    /// assert_eq!(genmask_usize(0..=3), 0b1111);
++    /// assert_eq!(genmask_usize(1..=3), 0b1110);
++    /// ```
++);
 -- 
-2.53.0
+2.50.0
 
