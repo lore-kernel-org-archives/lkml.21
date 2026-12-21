@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873408;
-	b=FMLpWIeeOpeGLI/hyrmPs2NLXtYYYs1jc5rLIBtiakSkHHxrDQG2ngR+Ftl2+nGn4fuM
-	 uTO+Co1bzeNI07aYcAi1LHpiMS64FPlZ0wfBNqBwlWDyzj98Ayr15yteKeLK90dsIFyMv
-	 zy94C8WSa8284ct+vjD/e7Oltvtq/dNS+mm3C6i13txX3RMngy8WVYV4sOUxFHKI0UGp2
-	 MsQClkwnhLH7NKXYo0ssItJS0pHr7WFbK4zEOsAS/VcpKdPWwo9L4boTMsoPAKLsmzQbZ
-	 ew9hrqqDtnFUCmmlnevWNVy6uFzetLnQbRxSILUP4LHK+nG/mz8y3AqXAcTwtXm8LhQ==
+	t=1797873409;
+	b=pRPFAX52CaquQovrA3IBuY6UgJ79VvZDtC+z3Lus5bXcX59x1KlimlAL9qbIaxL6tHST
+	 NB+fcTvm4xq3i4MLNmuqyItcP2D4cxWpZjqVMFoeH+vSnadb8qhca5Y7BNh7RhdN4JQok
+	 Pd+cfKpnQkLsKw2pfJ9fytnjMYP7rQiYYg7mLC3P4b68nQSpBcg409GEit0kxImoFXx4r
+	 TFk4+R6vRjV3iuz0W1F1CJ9b4P8ZEhrlntcvjkac0NRwZPKKaZROHHhRwpo7TFVe11gva
+	 GqC9wkiM7mpORvxYmRzoLnHNEsCZajMf7HgfKLxVSYuUqL6LTB6b2fOvbM9pKorz5Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873408;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
-	b=QxoalnbsPie3GNeTPOOTtZRVoKAOZRu9OIOEB9f/godGsMkAkMrECtq3WSzQEdkJYtui
-	 3R2izJ5c/CI5AiPodmt60ShDXAJqEdZK/e5Qoxn6OQRqp7UKoX5Tl9YHX8+x/v3JVSGKv
-	 EaZL+r9B8i6uFsnFn/Kz+W5E5H/W01M8axh64g5s9GWdSAUxgeVHSGdTXbekuHY3amYNE
-	 KZ4cZZev5chf2TiScDwDOWY7+KOKDsLJMaZDO+HySEVajeTqrUrybNK+ezsbqIcJFuCn4
-	 /hpxi1x52peCLcipu/aWsUI8ARRMCu9/hFREj3Kwl0jSiRI9gpjWYG5N9lPLiprhBtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873409;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=o2CFIi1+6pWUnqcmYGeN+fq+FXLn88otafJPErX22FU=;
+	b=KAs/WVJz/9YUVdKTjOec/iF2a77u48wgaL1lQBfO6cidX8ADLBIbraMxFqZWHXJguDnQ
+	 yg3bWTUJMpKM3GC7+09139KRXaS8NJ+OW88/I0+8vQ6MWxERmnDoGRTRjW6peaBHgPEI1
+	 6Amr+39WVQ0fFxKEi/hO8virN3FfOA6GE6It3RrFzPyqc1VD2xrK0NmLyonFxM7a15gbm
+	 tL5X8Wri25rwKhKHY1KidlLX01/uabSAaNRqmnPrEk+bYPcEa06vP4vx5TsVsKIPG+tJX
+	 OAVCuJowJG563vbEtdOnhPv7yhPaHllX7UTYiF2SLwZQD80mGkviRLiw8Jy+GhNoi3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXtHswWi;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F9C607B8DA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4554607B8EF;
 	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4554607B8EF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF53B1F000DE;
-	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873407;
-	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fCQngtxnbYW5vfPi9PP8qINdAdYo556Hh3ARljP7mED7imS/K18rOuHKm+qv9mgjp
-	 McIGGe1tPz6Xika5L03ljyS3Mhox7jr0K68XjXR9WXHEl3w73k4OuDRgdFUWXAY2uE
-	 /3VlCQ7z/ChkV4u+0MOjRhMi7LxEyYMp/pzDHXlh7Evc5ONG37ONBr64WiETMhk/Mw
-	 A+nLv0JonlJWoQT3yzKydPwc27N1Vc5lU1RzU6muP+rfSHe+lFYYiitpg4JEE9T569
-	 FMB54Va5sa4bXlt1wfZTjd8T8jkKxfoyOrgzBlKvXkzvordMz9fpmthuwmeKUP4/q7
-	 lBnUIBWNjSUcA==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	jlee@suse.com,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: acer-wmi: Cycle platform profile on mode key 0x4
-Date: Mon, 21 Dec 2026 11:50:28 -0500
-Message-ID: <20261221171316.1184659-113-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXtHswWi
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUKs21952753;
+	Mon, 21 Dec 2026 17:16:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=o2CFIi
+	1+6pWUnqcmYGeN+fq+FXLn88otafJPErX22FU=; b=lXtHswWihfxXr/y6ybzDtH
+	qgmnPa4tCcN+I2CpNq2mFGXiE8dkfkRSmtqJYSyNkVaMdhf948hz708SUyXvIpHf
+	rUqMPyKRwucFSgWU8ezHzymv/Im10ZMOa8OOfNilnyioPCk6avsi61v3Q34FTIFB
+	OjVY69kLNN6lTNGGB+H+aLu6RssX//xlD3pVCkcoTqex83+QQYoMEF/MxVrqgrI9
+	TLmmrhSj0NRiYC2etw34nP/LgCaH0wSInrtg8ZI2BR3VpJl3fsRguql4omLo9UL9
+	3Y3vPlzddTyCA5EI9rpDowJyML2u3zYOTPvIXEtJQz7m1Z2+MBhsRAEaLAsUsY6g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkussvhg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 17:16:47 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYK87912261;
+	Mon, 21 Dec 2026 17:16:46 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jwqsk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 17:16:46 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHGjs030016148
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 17:16:45 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 26BBC58059;
+	Mon, 21 Dec 2026 17:16:45 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 28FAC5805D;
+	Mon, 21 Dec 2026 17:16:44 +0000 (GMT)
+Received: from [9.61.7.166] (unknown [9.61.7.166])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 17:16:44 +0000 (GMT)
+Message-ID: <b720a558-222a-4b10-9c3e-697825f8a614@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:16:43 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,243 +85,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/7] s390/vfio-ap: bound the wait for queue reset
+ verification
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261221141358.48320-1-jjherne@linux.ibm.com>
+ <20261221141358.48320-4-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261221141358.48320-4-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX1Gryw62dCcy3
+ rxZt0o2rHNr8eUPibRxFvAkuOODAcB74MqrpEEUxwsgQhy3cUamDo7tGrxaDELn9YEz8lT5UDa9
+ Bfy1CGzNTLRJiqUyKNWpOK+gWRaRQA+Jod/XuoZC0zVfGHSGRr3XCHxq+/ls7nbUslnIhyN/W1/
+ q10YeUavIT/PWGt22Vn89c0ImtjXw7dO7oMFr3NnVMaNwqj5s1LjrmmdxJkuJCDv6wTp4ToaN2Y
+ UESOdrDnjOBtIUfe1oeZCyEpE5rlvv8ogToMIkfZcxlX8nXtgjr+W7UyFmk/E3sQSAEzEsJ8JRF
+ tSd3J361qHz268Ude5YXr7nvCrOKiMNxzBLJHDfp0YfAyknPru16HBMHCEavgKFREGkerf0gt4B
+ qByXSv2j/zksKpl7VP4UKOMj9OWCDr+Dylil95F8dvpPxlHdecYftex/MER5/owEsV87ydoOJ+i
+ mrqpGabfVFFqxzohUeg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX8/4pXvsCL7di
+ +U4ZWva+UvE6+7B57VzGKEisvY5nw3LMMpSqMaNsiEJhWmcj/Ji8Yf43uvV9OEulKvrUG4+/g4g
+ gC2Dgw5abpNpG8rhEcG7/TXUH5EUN9E=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b295eff cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=jvpX7fTEboATWXrxduAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: adaszEpzaA97JmkKzAJtx6SRs9lijqza
+X-Proofpoint-GUID: adaszEpzaA97JmkKzAJtx6SRs9lijqza
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-From: Dennis Nilsson <kontakt@dennisnilsson.se>
 
-[ Upstream commit d92df6048d22799d04c98616cc42f0601c0edcab ]
 
-On some Nitro models using the Predator Sense v4 interface, such as the
-Nitro AN16-41, the mode key raises WMID_GAMING_TURBO_KEY_EVENT with
-key_num 0x4 instead of 0x5. The driver routes key_num 0x4 to
-acer_toggle_turbo(), which returns immediately on machines without
-ACER_CAP_TURBO_LED because WMID_gaming_get_u64() rejects the missing
-capability, so the key press is silently dropped.
+On 12/21/26 9:13 AM, Jason J. Herne wrote:
+> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+> reset to complete") removed the time limit, because the architecture
+> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
+> AQIC resources could let a still-active queue write to a reused NIB page.
+> 
+> That left the loop with no exit if the reset never completes. This can
+> happen when TAPQ keeps returning a busy/reset-in-progress response, or
+> when the ZAPQ is repeatedly rejected with reset-in-progress or
+> state-change-in-progress (or the queue keeps reporting an asynchronous
+> association failure) and is reissued on every pass. The work item then
+> spins forever, and anything that flushes it, such as
+> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+> forever with it.
+> 
+> Give up after 2 seconds. A timeout does not confirm the queue was
+> reset, so do not free the AQIC resources, which leaks the pinned NIB page
+> rather than risk a write to memory that has been reused.
+> Record the last TAPQ status in q->reset_status, substituting
+> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+> considered passable and the reset callers report -EIO.
+> 
+> This keeps the original safety property (never free resources for a queue
+> whose reset is unconfirmed) while removing the hang.
+> 
+> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-Only toggle turbo for key_num 0x4 when the turbo LED capability is
-present, and cycle the platform profile otherwise. Machines with the
-turbo quirk keep their current behaviour, and on every other machine
-key_num 0x4 was previously a no-op.
 
-Tested on an Acer Nitro AN16-41 (BIOS V1.03), where the mode key sends
-the event payload 07 04 01 00 and now cycles the platform profile.
+I noted a very minor nit below, but you can keep this r-b.
 
-Assisted-by: LLM
-Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
-Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-1-c2e7a0ee7303@dennisnilsson.se
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c | 101 ++++++++++++++++++++----------
+>   1 file changed, 68 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index dfb3928d4dc2..f4cd58be0368 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -31,6 +31,7 @@
+>   #define AP_QUEUE_IN_USE "in use"
+>   
+>   #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
+> +#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
+>   
+>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
+>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+> @@ -1971,6 +1972,38 @@ static int apq_status_check(int apqn, struct ap_queue_status *status)
+>   	}
+>   }
+>   
+> +/*
+> + * Record the status of a ZAPQ and act on it.
+> + *
+> + * Returns true if the ZAPQ was accepted (or is still pending) and the caller
+> + * must verify completion with TAPQ. Returns false if the outcome is final and
+> + * the AQIC resources have already been dealt with; q->reset_status holds the
+> + * ZAPQ status so the queue is not passable.
+> + */
+> +static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
+> +				      struct ap_queue_status status)
+> +{
+> +	memcpy(&q->reset_status, &status, sizeof(status));
+> +	switch (status.response_code) {
+> +	case AP_RESPONSE_NORMAL:
+> +	case AP_RESPONSE_RESET_IN_PROGRESS:
+> +	case AP_RESPONSE_BUSY:
+> +	case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
+> +		return true;
+> +	case AP_RESPONSE_DECONFIGURED:
+> +	case AP_RESPONSE_CHECKSTOPPED:
+> +	case AP_RESPONSE_Q_NOT_AVAIL:
+> +		vfio_ap_free_aqic_resources(q);
+> +		return false;
+> +	default:
+> +		WARN(true,
+> +		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+> +		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+> +		     status.response_code);
+> +		return false;
+> +	}
+> +}
+> +
+>   #define WAIT_MSG "Waited %dms for reset of queue %02x.%04x (%u, %u, %u)"
+>   
+>   static void apq_reset_check(struct work_struct *reset_work)
+> @@ -2002,6 +2035,28 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   			vfio_ap_free_aqic_resources(q);
+>   			return;
+>   		}
+> +		if (ret == 0 &&
+> +		    q->reset_status.response_code == AP_RESPONSE_NORMAL) {
+> +			/* Tapq rc is 0, and the last zapq was accepted. */
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> +				vfio_ap_free_aqic_resources(q);
+> +			return;
+> +		}
+> +		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+> +			/*
+> +			 * Reset timed out. The queue could still be active so
+> +			 * leak AQIC resources rather than risk wild DMA write.
+> +			 */
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+> +					    AP_QID_CARD(q->apqn),
+> +					    AP_QID_QUEUE(q->apqn));
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (!q->reset_status.response_code)
+> +				/* Record BUSY status so queue is not passable. */
+> +				q->reset_status.response_code = AP_RESPONSE_BUSY;
+> +			return;
+> +		}
+>   		if (ret == -EBUSY) {
+>   			pr_notice_ratelimited(WAIT_MSG, elapsed,
+>   					      AP_QID_CARD(q->apqn),
+> @@ -2009,19 +2064,18 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   					      status.response_code,
+>   					      status.queue_empty,
+>   					      status.irq_enabled);
+> -		} else {
+> -			if (q->reset_status.response_code == AP_RESPONSE_RESET_IN_PROGRESS ||
+> -			    q->reset_status.response_code == AP_RESPONSE_BUSY ||
+> -			    q->reset_status.response_code == AP_RESPONSE_STATE_CHANGE_IN_PROGRESS ||
+> -			    ret == -EAGAIN) {
+> -				status = ap_zapq(q->apqn, 0);
+> -				memcpy(&q->reset_status, &status, sizeof(status));
+> -				continue;
+> -			}
+> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> -				vfio_ap_free_aqic_resources(q);
+> -			break;
+> +			continue;
+>   		}
+> +
+> +		/*
+> +		 * ret == -EAGAIN, or ret == 0 and our previous ZAPQ was rejected.
 
-LLM Generated explanations, may be completely bogus:
+Nit, but the period ('.') should be a comma.
 
-The mode key on Nitro laptops like the AN16-41 does nothing in 7.3.6.
-This 7-line change fixes that and doesn't change any machine with the
-turbo button. It's a hardware workaround that stable takes regularly, so
-it should go in, along with its sibling DMI patch.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** `platform/x86: acer-wmi`, verb "Cycle". It makes the
-  mode key work when it reports key_num 0x4. **Record:** a hardware key-
-  handling fix.
-- **1.2 Tags:**
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
-  - Reviewed-by and Signed-off-by from Ilpo Järvinen, the platform/x86
-    maintainer.
-  - Link: patch.msgid.link `…-v1-1-…` (patch 1/2).
-  - "Assisted-by: LLM".
-  - **Record:** reviewed and merged by the maintainer; the author tested
-    it on the hardware.
-- **1.3 Body:** On the Nitro AN16-41 the mode key sends
-  `WMID_GAMING_TURBO_KEY_EVENT` with key_num 0x4. The driver sends 0x4
-  to `acer_toggle_turbo()`. That function returns at once without
-  `ACER_CAP_TURBO_LED`, so the key press is dropped. Tested on BIOS
-  V1.03 with payload `07 04 01 00`. **Record:** a hotkey that doesn't
-  work. No crash or corruption.
-- **1.4 Hidden fix?** **Record:** it's an open functional fix: the key
-  press is lost.
-
-## Phase 2: The diff
-
-- **2.1 Scope:** One file, +7/−2, one function (`acer_wmi_notify()`).
-  **Record:** a small fix in one file.
-- **2.2 Before → after:**
-  - Before: key 0x4 always called `acer_toggle_turbo()`, which does
-    nothing when there's no turbo LED capability.
-  - After: key 0x4 still calls `acer_toggle_turbo()` when
-    `ACER_CAP_TURBO_LED` is set. Otherwise it calls
-    `acer_thermal_profile_change()` if `ACER_CAP_PLATFORM_PROFILE` is
-    set.
-  - Key 0x5 is unchanged.
-- **2.3 Category:** **Record:** (h) hardware workaround, routing a
-  firmware key event correctly.
-- **2.4 Quality:** **Record:**
-  - Obviously correct. Machines with `TURBO_LED` take exactly the same
-    path as before.
-  - On every other machine the 0x4 path did nothing before. It now
-    reaches an existing function that is already guarded by the
-    capability check.
-  - The new call is the same one the 0x5 branch already makes.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** **Record:**
-  - Key 0x4 → turbo came from ca42c119fc6746 (v5.15 merge window).
-  - Key 0x5 → profile came from 6bb5153dfbaf8 (v6.8, PHN16-71).
-  - Both are in this tree.
-- **3.2 Fixes:** **Record:** none; ca42c119fc6746 effectively assumed
-  0x4 always means turbo.
-- **3.3 Related commits:** **Record:** this is patch 1/2. Patch 2/2 is
-  164de1f81266b, "Add support for Acer Nitro AN16-41", a DMI quirk that
-  reuses `quirk_acer_nitro_an515_58`. Patch 1 doesn't need patch 2 to
-  build or run.
-- **3.4 Author:** **Record:** an outside contributor; the maintainer
-  reviewed it.
-- **3.5 Dependencies:** **Record:** none.
-  - `acer_thermal_profile_change()` (line 2208), `has_cap()`,
-    `ACER_CAP_TURBO_LED` and `ACER_CAP_PLATFORM_PROFILE` all exist in
-    7.3.6.
-  - `acer_thermal_profile_change()` is defined before
-    `acer_wmi_notify()`.
-
-## Phase 4: Mailing list
-
-- **4.1 Thread:** b4 dig found the v1 series, the only revision. The
-  cover letter says both patches were tested together on the AN16-41
-  running 7.0. Ilpo's b4-ty applied both to for-next on 2026-10-21.
-  **Record:** no objections, no NAKs, no stable nomination.
-- **4.2 Review:** **Record:** sent to the maintainers (Lee Chun-Yi, Hans
-  de Goede, Ilpo) and platform-driver-x86; reviewed by Ilpo.
-- **4.3 Bug report:** **Record:** none beyond the author's own hardware.
-- **4.4 Series:** **Record:** see 3.3; 2/2 is the matching DMI-quirk
-  patch.
-- **4.5 Stable history:** **Record:** nothing in queue-7.3. Stable has
-  taken similar acer-wmi patches before, e.g. support for Nitro
-  AN515-58, PH16-71 and PH18-71, "ignore backlight event", "ignore AC
-  events" and "support for P key on TM8372".
-
-## Phase 5: Code analysis
-
-- **5.1 Function:** **Record:** `acer_wmi_notify()`.
-- **5.2 Caller:** **Record:** the WMI event notify handler, which runs
-  on every firmware hotkey event.
-- **5.3 Callee:** **Record:** `acer_thermal_profile_change()` either
-  calls `platform_profile_cycle()` (`cycle_gaming_thermal_profile`
-  defaults to true) or toggles turbo through the WMI misc setting.
-- **5.4 Reachability:** **Record:** a physical key press on an affected
-  machine.
-- **5.5 Others affected:** **Record:** machines that have the platform
-  profile but no turbo LED.
-  - Through DMI: AN515-58, PHN16-71, PH16-71 and PH18-71.
-  - Anyone loading the driver with `predator_v4=1`.
-  - On these, a 0x4 event used to do nothing and now cycles the profile.
-    Whether their firmware ever sends 0x4 is not verified.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1 Code present:** **Record:** yes, the same 0x4/0x5 code at lines
-  2532–2537.
-- **6.2 Applies:** **Record:** `git apply --check` succeeds (offset
-  −34). Patch 2/2 also applies cleanly.
-- **6.3 Already fixed:** **Record:** no other fix for this is in the
-  tree.
-
-## Phase 7: Subsystem
-
-- **7.1 Criticality:** **Record:** platform/x86 laptop driver,
-  PERIPHERAL.
-- **7.2 Activity:** **Record:** active; 7 acer-wmi commits went into
-  mainline after v7.3.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** **Record:** Acer Nitro/Predator v4 laptops
-  with no turbo LED whose mode key sends 0x4. In 7.3.6 the AN16-41 needs
-  `predator_v4=1` unless 164de1f81266b is also taken.
-- **8.2 Trigger:** **Record:** every press of the mode key.
-- **8.3 Severity:** **Record:** LOW-MEDIUM. A dead hardware key, no
-  crash.
-- **8.4 Risk vs benefit:** **Record:** low benefit and very low risk.
-  - Benefit: the key works on real hardware.
-  - Risk: turbo machines are untouched, and elsewhere only a do-nothing
-    path changes, using an existing function that is already guarded by
-    a capability check.
-
-## Phase 9: Decision
-
-- **9.1 Evidence:**
-  - For: tiny, reviewed by the maintainer, tested on hardware, in the
-    workaround category stable takes for this driver, applies cleanly.
-  - Against: not a crash or security fix. On its own it only helps
-    `predator_v4=1` users until the DMI quirk is also taken.
-  - Unresolved: whether other non-turbo v4 models ever send 0x4.
-- **9.2 Stable rules:**
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS (dead mode key).
-  3. Important issue: borderline; it's hardware enablement for a
-     specific machine.
-  4. Small and contained: PASS (+7/−2).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category:** hardware workaround for a specific
-  laptop's firmware key reporting.
-- **9.4 Verdict:** backport it, ideally together with 164de1f81266b so
-  the AN16-41 works without a module parameter.
-
-## Verification
-
-- [Phase 1] Read the commit message of d92df6048d227 in `origin/master`.
-  It is in tag `platform-drivers-x86-v7.4-1`.
-- [Phase 2] Read the diff against the local code.
-  `WMID_gaming_get_u64()` returns `AE_BAD_PARAMETER` without the
-  capability, so `acer_toggle_turbo()` returns −1 and does nothing.
-- [Phase 3] `git blame` lines 2532–2537: ca42c119fc6746 (v5.15) and
-  6bb5153dfbaf8 (v6.8). Listed v7.3..origin/master: the sibling patch is
-  164de1f81266b.
-- [Phase 4] `b4 dig -a`: only v1. Saved the thread mbox: cover letter
-  says tested on 7.0; Ilpo applied it; no NAKs and no stable mention.
-- [Phase 5] Read `acer_thermal_profile_change()`, `set_quirks()`,
-  `find_quirks()` and the DMI table to get the list of affected models.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` passes for
-  both patches. Grepped `~/stable-queue` and found nothing for this
-  commit.
-- [Phase 7/8] Looked at acer-wmi patches already in stable releases to
-  compare with past decisions.
-- UNVERIFIED: no compile test. Correctness was checked by reading: every
-  symbol used is in scope. Also unverified whether AN515-58, PHN16-71,
-  PH16-71 or PH18-71 firmware ever sends key_num 0x4.
-
-**YES**
-
- drivers/platform/x86/acer-wmi.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index 5b5fdc939d9cc..3b81675effdad 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -2539,8 +2539,13 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
- 		acer_kbd_dock_event(&return_value);
- 		break;
- 	case WMID_GAMING_TURBO_KEY_EVENT:
--		if (return_value.key_num == 0x4)
--			acer_toggle_turbo();
-+		if (return_value.key_num == 0x4) {
-+			/* Models without a turbo button report their mode key as 0x4 */
-+			if (has_cap(ACER_CAP_TURBO_LED))
-+				acer_toggle_turbo();
-+			else if (has_cap(ACER_CAP_PLATFORM_PROFILE))
-+				acer_thermal_profile_change();
-+		}
- 		if (return_value.key_num == 0x5 && has_cap(ACER_CAP_PLATFORM_PROFILE))
- 			acer_thermal_profile_change();
- 		break;
--- 
-2.53.0
+> +		 * because the queue was busy and is now available. That means
+> +		 * whatever condition was blocking our last zapq has cleared, and
+> +		 * we're free to try again.
+> +		 */
+> +		status = ap_zapq(q->apqn, 0);
+> +		if (!vfio_ap_zapq_status_check(q, status))
+> +			return;
+>   	}
+>   }
+>   
+> @@ -2032,28 +2086,9 @@ static void vfio_ap_mdev_reset_queue(struct vfio_ap_queue *q)
+>   	if (!q)
+>   		return;
+>   	status = ap_zapq(q->apqn, 0);
+> -	memcpy(&q->reset_status, &status, sizeof(status));
+> -	switch (status.response_code) {
+> -	case AP_RESPONSE_NORMAL:
+> -	case AP_RESPONSE_RESET_IN_PROGRESS:
+> -	case AP_RESPONSE_BUSY:
+> -	case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
+> -		/*
+> -		 * Let's verify whether the ZAPQ completed successfully on a work queue.
+> -		 */
+> +	if (vfio_ap_zapq_status_check(q, status))
+> +		/* Verify whether the ZAPQ completed successfully on a work queue. */
+>   		queue_work(system_long_wq, &q->reset_work);
+> -		break;
+> -	case AP_RESPONSE_DECONFIGURED:
+> -	case AP_RESPONSE_CHECKSTOPPED:
+> -	case AP_RESPONSE_Q_NOT_AVAIL:
+> -		vfio_ap_free_aqic_resources(q);
+> -		break;
+> -	default:
+> -		WARN(true,
+> -		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+> -		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+> -		     status.response_code);
+> -	}
+>   }
+>   
+>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev)
 
