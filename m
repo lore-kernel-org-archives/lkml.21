@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797860252;
-	b=x0Sclc0eZAdPf3xljJsK1YLA66XSp4FxWRHHGyRZ4+tj4YnHKx560e0SZ2doQWPMlKOC
-	 6AIZ6kEy7Mpnhhz8P5fqkoMFwH2RxBFh9a7KNiLL6p1d+7qcee7lz+5yIsPsWLW5vcZ1s
-	 K5KL+IB1smhuGOrCaQ0gN0Krddj+8GrFCKd08YiLvc06IksqKVRs7HF0csCyAfainu+cC
-	 wB0VyMxpkAbUdKHVy+MDg0AWTTo4XTIzdfDGxQCVxm1aX40uRQGJxigf8Cnd0x0+4YWOG
-	 wPd3p7yObOCSlQL0uGSbeGheASKJoNqUx/0c8ujOXjCmCRj+Ylvi3DtYFJfOpXXxNbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860252;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lhYZ1DR/Pac2JyZX3hVxLahnJJ7Rvx6my2pvPTJjGbw=;
-	b=y8MseybMwkolYKtwG3L3vavvXutV+ELQI7y7c3geNupwwLXYPIXVTKDy31TQ3ez3uUzM
-	 x3kz9LaxQEmJp9yPY+GJWl9CvetcyMI5Ytb4GlHU5Qnr2IfuBtVcgYW/mMtSrnB1vQQ8N
-	 f0PKiLTw6ZAkfLsc4Cao5Teo90FFiCtd4i/+LJ9XiKi9FN6agJdGMbB6prx01MNxqZASg
-	 LoHb7P1W/mmWdsLJphizEd72ynF9bFm71cSIifRB8eW4x2v1Rl/s9si+1N8GYkKftKqax
-	 uGIt8D8B8QFI8Lg4qiRjOvI44q+yos2zNT89vBdHMoS+qO9KLEsZJfqKT4mYuHysjOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCJhGBXJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14C2606A6A5
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:37:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCJhGBXJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797860252;
-	b=qWmgYi65o+GKZfZ7YIaElRYHnJCWOWk5NLnZDq5COi5dQ/QVXjKfSxM+Pu+fq7p2PA5Z
-	 pdsbfRU2j1HaBePwDxgS5Ckwe20CuOvbqIslMBe06hD2nk2PYlDqF/4AdzYunFkv3G0vI
-	 SoCjkN1EvyQTZfhupoF7ad8ZO7ux9R+1BEzRpSA9pLt2aQiW6kRkhTjhExaLz6Y9cheZx
-	 A9g5w8hTgN0vgLiZqTisDGTvopLkz6+Tdm5TCw+4HlyLSIf0bdKe2tbGvSAVCDwzzTy84
-	 HrU5LBsA08UfdBd6/Ch36F5VxZRRJaT4p07L+dcMoPwmT4ALzwKcYUIRUfgB7ZC7CQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797860252;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lhYZ1DR/Pac2JyZX3hVxLahnJJ7Rvx6my2pvPTJjGbw=;
-	b=HyENuluh6oWoSw8lAjjYFSazVQZB/yy9A6XkouYAhUfUoGZ5yN1POEMRo7pN4ILWmDP9
-	 9Vz219GFzgWwtjmQzoTqa7tbYOQtFI57uxxFIaMNLUk3CECRG8XKX6WxJU8bHRfddDej+
-	 2ok6thzU9FZENjTs1k/3Oxz+HEuCyK6gxWo19AE4HNzkUDXMEhDwGXBA0MBwn0Q8tihNI
-	 P8TsWWUknXjKXYR9BnFdlrKpD3agQX7Cs1gCAb0MMVy6TtJEv2Mi6CRAHRzOjvIYPSek+
-	 BAcy7HKQDCeV1yzV3bBoHDh+OMfXscQFj+UsmsmWBkdLIoFulS8EH2ad42z6zK7kyVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797860344;
+	b=28PTRrzKDJr5yO6Pk2fLa6bn0Kg1XWt40cTqPrCRajlr4nM52Ii6XHY650+z8fm0MZDy
+	 Iy7UagSzIW8Q4MWKbvokoxi90UtRQ/tNHa0BNnjZhDIyZSg47VQK+/UW4NcOr8/kHFFwN
+	 VwA8cVtJI6cb/7PJpV7EinD+WUzL3savmKJdmFHj8/WPmZJmvPMpCEKzNze+vw90SSetQ
+	 GOMZgdxoR8WQ9puygxw60I8ScmhZFgLm+vQ+gqFgKvEd7/82X2EZ6zYyEf0vAzjlN5Slv
+	 HTVxWLlcXF0JF4ARY5y8WlOafq/M0agoYBkEIdV9KA2eYQBNdhCPHkcKp/yQwq0+fkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860344;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yvfr6lZ4RkD0v1j+9f/+/V569ffz009ksSzRgWWukTY=;
+	b=igX18CIFO3TCKPpLo6UvWwE0Ns5f2gvrzwGEpmqoL+xWwjY2c/MPZ+7/n8Ol2DAnO/Nr
+	 K3hTOLmrLJ2r43MdIB6atMHK49h9TXQcJzPxupMoBWMdxGoVg4KsTJq369Cb/Vutov1CM
+	 B+bYXhs9hw/R03SLkg/1m72TiU5KAGl+ztmSE8J6EzaHrM2fhwMxr2xvH8uSp5aHAeHSv
+	 K5TFjXmK1f386pPXY/PB5lVvmk+/dYTUJ92AzbTUW6QTe5qqx48QsPiH4z87KJXhQLk5m
+	 yKFONvopfl4a7YBxpNVJjHN2J57SX6s4/tsqeOrsQZAwS/mueobEKX6eVr0Hv62hjkA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Eg0XS/uv";
+	arc=none smtp.remote-ip=95.215.58.37
+Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E551F1F000DA;
-	Mon, 21 Dec 2026 13:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860252;
-	bh=lhYZ1DR/Pac2JyZX3hVxLahnJJ7Rvx6my2pvPTJjGbw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lCJhGBXJLAauRLvzGxkr/suwXb6v41XIBSl/xACILNIA8GroToD09iF2845ObOj1H
-	 ixJi2g9J0dg4SNPUwW3qnX25muxorBkrJb3s9t6vHFE2SLAJrxAAf3zlC4fZMLkoqz
-	 2rG34JT/P5sdNJZAXFVuvETv57XWkg7mFB//fJHKlTBZ5V9zNow/+ORZXZoXbc9gQ6
-	 Gtq6VtyzMKgQSUogA30/eLEoeOi2ov0/kbPHhLmX6f0BunaEvAYSomj/r4iR+orFuv
-	 X0aExM8L0o1J6S3iXx56vP3RErvyBH9l70ySBrbQuzZhsGo3SUoMDQXb8Mpv3Y6S0V
-	 FunhcTOlMQYEg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 75CDC562C3;
-	Mon, 21 Dec 2026 13:37:31 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 19:07:30 +0530
-Subject: [PATCH 1/2] drm/xe: Re-arm TLB invalidation timeout on timeout_wq
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB87606A698
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 13:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB87606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eg0XS/uv
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JHge353ypqoXBD7ETK8J2liIwV6tng6vhVfI3OCWmNE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797860341; v=1; x=1798465141;
+ b=Eg0XS/uvmCADRk5KmZHaN2evch1Ye7hRSPWScB9AQM6ohhKmCMCCycuHXLHDDZVgZCTk3Wbi
+ cYRYwYDKkAQuSpldw2aQcxTFlTHCzVCwIG12cNXw921uhdFAWk9cPlhLxQQM5j0TIVHT7/dpa3o
+ Dz5cMz3nA5HwYgl/2WlOefLY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7ad6c37c4a466402;
+	Mon, 21 Dec 2026 13:39:00 +0000
+X-Mizu-Trace-ID: 7ad6c37c4a466402
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <68cee6bf-00c1-4d10-8f9f-020b16683be2@linux.dev>
+Date: Mon, 21 Dec 2026 14:37:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,77 +58,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-fix-tlb-inval-reset-order-v1-1-345ba3e9df51@gmail.com>
-References: <20261221-fix-tlb-inval-reset-order-v1-0-345ba3e9df51@gmail.com>
-In-Reply-To: <20261221-fix-tlb-inval-reset-order-v1-0-345ba3e9df51@gmail.com>
-To: intel-xe@lists.freedesktop.org
-Cc: Brian Nguyen <brian3.nguyen@intel.com>, linux-kernel@vger.kernel.org, 
- David Airlie <airlied@gmail.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797860249; l=2035;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=jP+GDRKAEvKdI8MkmAi23A82ZorVfCxxKQkez+v9bBI=;
- b=M7rlymmDHddOJGtmK1MuQr2vHSQSc2+TrfB/bBhhWZYxtqaRgNsjzHD+IGQq0gYrbfRGTse4V
- LafvbIG5u52BABlcV6tybGzaPm/prEY2a4wEIP3mCbaNku20kchyxo2
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-
-xe_gt_tlb_inval_init_early() sets tlb_inval->timeout_wq to gt->ordered_wq
-so that fence_tdr is serialized with gt_reset_worker() and
-gt_wedge_worker(), and every other caller in xe_tlb_inval.c queues or
-modifies fence_tdr on timeout_wq. xe_tlb_inval_reset_timeout(), called
-when a G2H ack arrives with TLB_INVALIDATION_SEQNO_INVALID, passes
-system_wq instead.
-
-After such an ack, fence_tdr runs on system_wq and can overlap
-gt_reset_worker(). That lets fence_tdr signal -ETIME fences before
-do_gt_reset() completes and capture a devcoredump mid-reset, violating
-the serialized gt_reset expectation documented on __xe_devcoredump().
-Re-arm on tlb_inval->timeout_wq to match xe_tlb_inval_done_handler() and
-keep fence_tdr serialized with GT resets.
-
-Note that xe_tlb_inval_reset() still uses cancel_delayed_work() rather
-than cancel_delayed_work_sync(); teardown draining in tlb_inval_fini()
-is left unchanged here.
-
-This bug was found by reading the code and has not been reproduced on
-hardware. xe_tlb_inval.o was built with W=1, CONFIG_DRM_XE=m, and
-CONFIG_DRM_XE_DEBUG=y on x86_64 with no warnings, and the change has not
-been run. This patch and message were drafted with help from an AI
-coding assistant.
-
-Fixes: 44ece2251859 ("drm/xe: Do not forward invalid TLB invalidation seqnos to upper layers")
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
----
- drivers/gpu/drm/xe/xe_tlb_inval.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_tlb_inval.c b/drivers/gpu/drm/xe/xe_tlb_inval.c
-index 1fd39434dc0e..72fc6b4dc92f 100644
---- a/drivers/gpu/drm/xe/xe_tlb_inval.c
-+++ b/drivers/gpu/drm/xe/xe_tlb_inval.c
-@@ -267,7 +267,7 @@ static void xe_tlb_inval_reset_timeout(struct xe_tlb_inval *tlb_inval)
- {
- 	lockdep_assert_held(&tlb_inval->pending_lock);
- 
--	mod_delayed_work(system_wq, &tlb_inval->fence_tdr,
-+	mod_delayed_work(tlb_inval->timeout_wq, &tlb_inval->fence_tdr,
- 			 tlb_inval->ops->timeout_delay(tlb_inval));
- }
- 
-
--- 
-2.53.0
+User-Agent: Mozilla Thunderbird
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
+ hwidth for skipped block offset
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+ "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>,
+ "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
+Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
+ "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
+ "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
+ "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ "Harsora, Deep" <deep.harsora@dell.com>,
+ "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
+ <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
+ <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
+ <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
+ <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
+ <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
+ <ae148527-7147-4849-92fe-0feecd1b019e@amd.com>
+ <SJ2PR11MB8424548C7D2FCBC20B152386FF592@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <4c4c6611-29b8-442f-8f45-54e7612ca830@amd.com>
+Content-Language: en-US
+In-Reply-To: <4c4c6611-29b8-442f-8f45-54e7612ca830@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 
+>>>>> In all three cases bits_per_col = payload_bw = 32 exactly, so the
+>>>>> old formula lands on an exact integer boundary: 1 column provides
+>>>>> slots 0..31, but the payload at BO=1..32 requires slot 32, which
+>>>>> falls outside the window.
+>>>> Humm, I don't quite get why the offset would be set to 1 by default. In
+>>>> all my simulations I only used a non-zero offset to deal with specific
+>>>> channel mappings or corner cases with streams having different
+>>>> bandwidths. An offset of one was only used for PDM, never for PCM.
+>>>>
+>>>> For 50 rows 24 bit data the assumption was that we'd use one column and
+>>>> have two unused row48 and row49. If we use an offset of 1, then we'd
+>>>> have an empty row0 and an empty row49, that doesn't sound right. Bard,
+>>>> can you check what the hstart/hstop/offset are for typical uses?
+>>>>
+>>>> Wondering if it's an off-by-one error we never detected?
+>>> On AMD ACP7B/7E/7F there is a hardware constraint: transitioning
+>>> block_offset from a non-zero value to zero on an active stream is not
+>>> supported. When this transition occurs — for example when multiple
+>>> streams are running and one stream is closed, causing block_offset to
+>>> be recomputed to zero for a remaining active stream — data loss is
+>>> observed on that stream until the next SSP frame is issued.
+
+Erm, really? That doesn't sound right, sorry.
+
+1. Bank switches with multiple streams are supposed to happen on an SSP
+boundary, which is the point where it's safe to do those register
+changes. This is very important when the streams don't share the same
+frequency, number of channels and word length.
+
+2. the block offset is in a banked register, and in theory it can take
+any value between 0 and 255. I don't quite get why the change to a
+non-zero value would cause any issue - unless you modify this register
+without the bank switch procedure, in which case the spec says 'you are
+on your own'.
+
+>>> Using port_bo = 1 as the floor prevents this non-zero-to-zero
+>>> transition from ever happening during stream management. This is an
+>>> intentional constraint, not an off-by-one error.
+
+with all due respect, I can't think the hardware folks actually looked
+at this algorithm which set port_bo = 1 - when all simulations shared in
+the WG and examples in the spec *never* use such an offset.
+
+>>> Given that BO=0 is excluded, the payload for a stream occupies
+>>> BO=1..payload_bw across the allocated columns. The original hwidth
+>>> formula ceil(sel_col * payload_bw / full_bw) provides exactly
+>>> payload_bw bit-slot positions (0..payload_bw-1) when sel_col *
+>>> payload_bw is divisible by full_bw, leaving position payload_bw
+>>> unreachable. The fix ceil(sel_col * (payload_bw + 1) / full_bw)
+>>> is correct for AMD hardware.
+>> Thanks for explaining the hardware constraint.
+>>
+>> However, port_bo = 1 has been in the generic allocation since it was
+>> added in commit 9026118f20e2, and it was written for Intel. If I
+>> understand it correctly, your existing platforms don't use the generic
+>> code but amd_sdw_compute_params() with your own port_offset_map. So
+>> the initial offset of 1 was not chosen for the ACP7B/7E/7F constraint.
+> This needs a correction. ACP63, ACP70, ACP71 and ACP72 all use
+> amd_acp63_sdw_compute_params() with a dedicated port_offset_map and
+> do not call sdw_compute_port_params(). ACP7B/7E/7F is a new platform
+> family introduced in this series. amd_acp7x_sdw_compute_params() calls
+> sdw_compute_port_params() directly, making the generic hwidth formula
+> and port_bo the active code path for ACP7B/7E/7F. It is the first AMD
+> platform to use the generic bandwidth allocation algorithm.
+> 
+> The +1 in sdw_compute_hwidth() is required for ACP7B/7E/7F. When
+> sel_col * payload_bw is exactly divisible by full_bw, the old formula
+> produces an hwidth that covers slots 0..payload_bw-1. Since ACP7B/7E/7F
+> starts payload at BO=1, the payload occupies slots 1..payload_bw and
+> slot payload_bw falls outside the hstart/hstop window, causing audio
+> corruption.
+> 
+> Your suggestion to make the initial block offset explicit is a good
+> improvement. We will add initial_block_offset to struct sdw_master_prop
+> (default 0). ACP7B/7E/7F will set it to 1 in amd_prop_read() to
+> enforce the hardware constraint that block_offset must never transition
+> from non-zero to zero on an active stream.
+> 
+> sdw_compute_hwidth() will use initial_block_offset instead of the
+> hardcoded 1:
+> 
+>     ceil(col * (payload_bw + initial_block_offset) / full_bw)
+> 
+> _sdw_compute_port_params() will replace port_bo = 1 with:
+> 
+>     port_bo = bus->prop.initial_block_offset;
+> 
+> For ACP7B/7E/7F (initial_block_offset = 1) the fix is preserved.
+> For Intel and other managers (initial_block_offset = 0) the original
+> formula is restored.
+> 
+> Bard, are you okay to go ahead with this approach? If so we will
+> post v4 with this restructuring.
+>> Since the constraint is specific to ACP7B/7E/7F, would it be possible
+>> to handle it on the AMD side? For example, the manager could provide
+>> the initial block offset (0 by default, 1 for ACP7B/7E/7F), and the
+>> hwidth calculation could take that offset into account instead of
+>> always adding 1. That way the generic code can start at offset 0 for
+>> the other managers, and AMD still avoids the non-zero to zero
+>> transition.
+
+I would respectfully ask that AMD confirm that all bank switches are
+done on an SSP frame boundary and double-check what happens if they use
+an offset of zero with a bank switch done on an SSP frame boundary.
