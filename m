@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873718;
-	b=1qfIqO5U22Arj1vSE1oxGzjYTqAbRKeLkx05rSRShMaDHRJt0oHtde+zl5gP5r8vUQOG
-	 gzradrBsj5AyIbphOsIs1HcWtw5+7RjTxBy1BU9XSlG7tNpzh1PqNsXnQujRIXXRD2HiZ
-	 F6mzgZ62tRDQXBhdwX/d8GLE+vao9mzWrjVx74jhhYgIDWkiuxhTKWnYOvubyN7tDFGoC
-	 95KSWmpt4zIF1Qq4JNs2ReVCjED9sjS7UuRCaoZbFmW5fa8fBrHFoWzY/kCPo67XLwvHK
-	 m++Mim+gwxfMikhSxieqeI9lZmusa5Eb5GkP1tMFizaqD9Lmbui4mfQ1aWg+SLyKOVQ==
+	t=1797873703;
+	b=U9dueec6RaNl27rL0QKdyyz+hjai6b1sLxLqzJwD/fSwRGit+IvSlSuFjfpdA4VaT8Kh
+	 EWqN16oB2TTTTqsRfnXwrZmR32F9UhCodzT7h/c3syRmk7ibjtI6TfGX2oJrpw/3c+fBf
+	 dcVgb08aKPgFCbvJtwt8Bl2L0h2y3YvubliWu+qowOZTwNui1r+kkEbWrHe3LKL/34cu9
+	 5zvkc3VIg84xlFLMmMUaSqz8b1R/RgHOH4MYjFrdvuTkeklWNPG9uPbki/p4NsU3hk9nc
+	 2BHgQSyR5FB9NrmZAfXhatJok7EyNnKkWyVGmoddKL4iis63Iv6quOiHKTqioWP3xjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=56UAkGQFNLVCuZiA4Q4/5Mnl+8sI/rOv2jxDZWvcnac=;
-	b=OsQIxFK65nVju+T+zYP5Hu8FCaF7F+yQ3QQCVtjP2fD1TLdnciYy//plwefCfe5ZqMkI
-	 sZLixoHLlGLysPEpZ0jP5bGF6vcR4OCelSXsuCtaUcFXAbStdWNNryxc/zMIZqQiq0R1L
-	 0H07Q6DHjKGjBq2OUBHWgcn7X76s4sqY9CM49EmC/t1U4/GO5dxAiUSV1/++C0ZCpgXe/
-	 nUP0z1guN+m4WbOVqhS9WLHlWxmJcKp/k3tOL7OL+eY7Fi3CTYy8QbVcRa1gNXO99lev5
-	 HxtRaclSiye9EJ4rVulxFkevX0vmT9BG0fDP5KSeP4CIWFb0nLrWlwjDJafX8wmDYqA==
+	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
+	b=dlMBrIi0GCx7UCfCMzzY21EgcngoAtHPKGEZdIjaQDaNdxPyqZAqttzFdtdbI++SGA1E
+	 ESxrx0FJgqOdnOLMF028mzGK/hd5WfrrQ7tYiU255zF2M5RqEkmSqvuLhb9F817zeMLo+
+	 tDUcxmZmgMpUboFJoxEyCuCpoIB0codEYJ+VFhdEM2p1pVcXu4ckO/6IqwCYEflysvMmJ
+	 VXRMZUZy0g6OH/9gdTVWn4WXd2+e+z/jXX0Dvw8LwFAyZPD7uEzL1ol0TLA0PTR++HRpo
+	 B18nP0NftoqgwFRyqZC9J6Az81a1oSoy/1lqV2SV8LeJu5nt9eEPy4cgvUAOc2Q/zwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZVa2EDH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B02160AC549;
-	Mon, 21 Dec 2026 17:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3449D60A92EA;
+	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZVa2EDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAB231F000E8;
-	Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9B41F000E7;
+	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873717;
-	bh=56UAkGQFNLVCuZiA4Q4/5Mnl+8sI/rOv2jxDZWvcnac=;
+	s=k20260515; t=1797873702;
+	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LZVa2EDH3A9z+ma8sH88lnSyVe4nrM6wXx0uqRm1Y+Ba1EPlxro/OPdRB67V8jTJU
-	 X2ys5zIbsq7DKrm9iAKu4Ko7BTrFAyZpE5oepArdgrvup8rW+xM+YDOkGijzcsCQji
-	 dIhLcWZ8XXoA5aRo8PqwoA4QSsXCWgg/o+pw4b/l170eRNO2fItjQBrLCDaLUavP6e
-	 YYqx4237fog/cqYpILV8+r0aysEYzQHVNpH2eVEDRiNsveYyb8ndveG2679bunNFRP
-	 nTpQNqJY++TuOv4jBXeBC5Js6Na0iZg/pvuXkPirZWcoSEg36zUw3g5dv2lWjnlkhq
-	 2v9dQzw7Trk/Q==
+	b=ButLtz7DifAHfT0Ejwqu9dmPUZHTETm4Cqtl4AA6gBCeJrXjkKKAE22JcISkLLTFg
+	 l1tqQ6z/++hXnsUyn0KURH8LqPJY5XKI8oIx+vlU9ORDyp5yoj5A3E4KY1jeBtFXZK
+	 +wop4knMpZ5V9POgCcr1kX9YVk+/mD3ej0vPei/kRCC7H956WhmGra8uSsX4jxkw42
+	 /vjdivewiEmYi7iUREAffeO4GAhse3PoK0h9DJt2b0cXunqK445DoPzMGdgu2nXpbH
+	 Sd7XTSaXckqbfyVoxoXNRqZt4pmF/ANS/nWm3KTm7opY019ucxT6jmVhzrmbqHha8x
+	 iE/DcYVWXRGPQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	yung-chuan.liao@linux.intel.com,
-	alsa-devel@alsa-project.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: bus_type: Use devres to free slave IDA
-Date: Mon, 21 Dec 2026 11:53:18 -0500
-Message-ID: <20261221171316.1184659-283-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a missing head_frag in skb_zerocopy()
+Date: Mon, 21 Dec 2026 11:53:09 -0500
+Message-ID: <20261221171316.1184659-274-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,373 +72,238 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit bb22b81339cb97d2eb7ec666bf03f985fe64d6cb ]
+[ Upstream commit 433380f5ab8f1b6bd6f10284c77c8a8031f68f6e ]
 
-Create a devres cleanup action to call ida_free(). This ensures that it
-is freed after anything that is cleaned up by devres and might have been
-using the allocated ID. It also avoids mixing devres and manual cleanup
-during sdw_bus_probe().
+skb_zerocopy() BUG()s if @from has no head_frag and the caller passed
+hlen == 0, meaning the caller didn't ask for the head to be copied and
+the head can't be referenced as a page either.  The check runs before
+anything is touched, and skb_zerocopy() already documents -EFAULT for
+bad skb geometry.  Return that, with a DEBUG_NET_WARN_ON_ONCE() for
+debug kernels.
 
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Link: https://patch.msgid.link/20260831112939.126708-1-rf@opensource.cirrus.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-7-b9a5f732895b@toxicpanda.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The slave ID is released while the SoundWire IRQ mapping that uses it as
-its hardware IRQ is still alive. On this v7.3.6 tree that ordering can
-hand the same virq to another slave and then dispose it. The patch
-closes that window and applies as written.
+# Should 433380f5ab8f ("net: skbuff: don't BUG() on a missing head_frag
+in skb_zerocopy()") go into v7.3.6?
 
-## Phase 1: Commit message forensics
+Yes. In v7.3.6 the `BUG_ON` this commit removes can be hit by any user
+from inside their own user namespace, through Open vSwitch, and it
+brings the kernel down. The fix is a 4-line change, the patch applies
+cleanly here, and it needs nothing else from its series. There is a
+better follow-up, but it is only in net-next so far. It should be picked
+up later through its `Fixes:` tag.
 
-**Step 1.1.** Record: [soundwire] [use] Move the per-slave IDA free onto
-a devres action so the ID outlives other devres cleanups that still need
-it.
+## Phase 1: Commit message
 
-**Step 1.2.** Record: The message as given has `Signed-off-by: Richard
-Fitzgerald`, `Reviewed-by: Charles Keepax`, `Link: https://patch.msgid.l
-ink/20260831112939.126708-1-rf@opensource.cirrus.com`, and `Signed-off-
-by: Vinod Koul`. No `Reported-by`, `Tested-by`, `Cc: stable`, or
-`Fixes:` line in that text. The original linux-sound submission (same
-Message-ID) does include `Fixes: aab12022b076f ("soundwire: bus: Add
-internal slave ID and use for IRQs")`. Charles Keepax replied with
-`Reviewed-by` the same day. Vinod Koul applied it as `bb22b81339cb`
-("Applied, thanks!"). No NAK.
+- **1.1 Subject:** `net: skbuff:`, verb "don't BUG()". It turns a
+  `BUG_ON` into an error return.
+- **1.2 Tags:** author Josef Bacik; SoB from Jakub Kicinski (net
+  maintainer); `Link:` to v2 7/8 of "net: skbuff: replace most BUG_ON()s
+  with error returns". There is no Reported-by, Fixes or Cc: stable.
+  Mina Almasry gave a Reviewed-by on v1; it was not carried into the
+  commit.
+- **1.3 Body:** says `skb_zerocopy()` BUG()s when `!from->head_frag &&
+  hlen == 0`, and that the check runs before anything is touched. The
+  fix returns the already documented `-EFAULT`, plus
+  `DEBUG_NET_WARN_ON_ONCE()`. The body treats the condition as a caller
+  bug and does not mention that userspace can reach it.
+- **1.4 Hidden fix?** Yes. It reads like hardening, but the review
+  thread shows the BUG is reachable from userspace (Phase 4).
 
-**Step 1.3.** Record: The ID is freed too early relative to devres.
-Anything registered with devres that still uses the allocated ID can run
-after `ida_free()`. The stated failure mode is use of a freed ID during
-probe-error and driver-remove cleanup, not a new feature. No stack
-trace, reproducer, or version range is in the message. The author
-attributes it to mixing a manual `ida_free()` with devres in
-`sdw_bus_probe()` and `sdw_bus_remove()`.
+## Phase 2: The diff
 
-**Step 1.4.** Record: This is a hidden lifetime bug, not cosmetic
-cleanup. "Ensures that it is freed after…" and the original `Fixes:` tag
-both describe a resource released while still in use.
+- **2.1** One file, `net/core/skbuff.c`, +4/−1, in `skb_zerocopy()`.
+- **2.2** Before: `BUG_ON()` crashes the kernel. After: return `-EFAULT`
+  early, before any state is touched. A WARN fires only with
+  `CONFIG_DEBUG_NET`; otherwise the macro compiles to
+  `BUILD_BUG_ON_INVALID`.
+- **2.3** Category: a user-reachable kernel crash (BUG/oops) becomes a
+  clean error return.
+- **2.4** Obviously correct. Both callers already handle errors:
+  - nfnetlink_queue does `goto nla_put_failure`.
+  - OVS does `goto out`, which drops the upcall and counts it in
+    `n_lost`.
 
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: One file, `drivers/soundwire/bus_type.c`, about
-+11/−5. New helper `sdw_slave_ida_free()`. `sdw_bus_probe()` and
-`sdw_bus_remove()` change. Single-file, surgical.
-
-**Step 2.2.** Record:
-- Probe, after `ida_alloc_max()` stores `slave->index`: a
-  `devm_add_action_or_reset()` action is registered before
-  `sdw_irq_create_mapping()`. On failure to register, the helper frees
-  the ID immediately and probe returns.
-- Probe failure after `drv->probe()`: the explicit `ida_free()` is
-  removed. The ID stays allocated until devres runs.
-- `sdw_bus_remove()`: the `ida_free()` after `drv->remove()` is removed.
-  Release moves to devres, which the driver core runs after
-  `bus->remove()`.
-
-**Step 2.3.** Record: Resource-lifetime / ID-reuse bug. `slave->index`
-is the hardware IRQ passed to `irq_create_mapping()`. Devres releases in
-LIFO order. Registering the IDA action before `sdw_irq_create_mapping()`
-means `irq_dispose_mapping()` runs first and `ida_free()` runs after.
-Today `ida_free()` runs inside probe-error and inside
-`sdw_bus_remove()`, both of which return before `devres_release_all()`.
-
-**Step 2.4.** Record: The change matches the existing devres pattern
-already used for the IRQ mapping. `devm_add_action_or_reset()` calls the
-action immediately if registration fails, so a failed registration does
-not leak the ID and does not create the mapping yet. Both manual frees
-are deleted, so there is no double-free. No API or behavior change for a
-successful bind beyond freeing the ID a few calls later, still inside
-the same unbind or failed-probe path. Regression risk is low.
+  For skbs with a `head_frag`, nothing changes.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` on the current `ida_free()` sites
-points at `aab12022b076f` (Charles Keepax, 2025-04-29, merged
-2025-05-14), "soundwire: bus: Add internal slave ID and use for IRQs".
-That commit added `slave->index`, the IDA allocation, and the manual
-frees, and switched IRQ mapping from `dev_num` to this ID because
-`dev_num` is not valid early enough. The probe-failure window got worse
-in `ee1811eacdbba` (Richard Fitzgerald, 2026-08-10, merged 2026-08-14),
-which calls `sdw_irq_create_mapping()` before `drv->probe()`. Before
-that, a failed probe freed the ID with no mapping created yet.
-
-**Step 3.2.** Record: No `Fixes:` tag in the commit text under review.
-The original submission names `aab12022b076f`, which is an ancestor of
-HEAD. The IRQ dispose was moved into devres earlier by `a5fef9baa87f8`
-(2024-12-23) for the same reason: remove-time cleanup ran before devres
-and could clear a mapping still in use. No intermediate commit in this
-file replaces the manual `ida_free()`.
-
-**Step 3.3.** Record: Recent history of `drivers/soundwire/bus_type.c`
-includes `ee1811eacdbba` (IRQ map before probe), `12d4fd9a65717` (off-
-by-one in ID allocation), and `866160a51f558` (bus probe/remove method
-types). This patch is a single standalone patch, not "patch X/Y". It
-depends on `slave->index`, `slave_ida`, and
-`devm_add_action_or_reset()`, all present here. It does not depend on a
-later refactor.
-
-**Step 3.4.** Record: Richard Fitzgerald is a regular SoundWire / Cirrus
-contributor (IRQ mapping, stream locking, pm_runtime). Charles Keepax,
-who added the ID and the IRQ devres conversion, reviewed it. Vinod Koul,
-the SoundWire maintainer, applied it.
-
-**Step 3.5.** Record: No prerequisite series.
-`devm_add_action_or_reset()` is in `include/linux/device/devres.h` in
-this tree. The patch context blob `d61a97c5b41ef` is exactly
-`HEAD:drivers/soundwire/bus_type.c`. It can be applied by itself.
+- **3.1 Blame:** the `BUG_ON` comes from af2806f8f90a (Thomas Graf,
+  2013-12, v3.14). The trigger path needs `pop_eth`, added in
+  91820da6ae85 (v4.12 era). Both are in this tree.
+- **3.2** No `Fixes:` tag to follow.
+- **3.3 Series:** this is 7/8 of Josef's BUG_ON-removal series. Sibling
+  5/8 (`skb_copy_and_csum_dev`) is already in this tree as
+  5fe6757584ab7. The other siblings are not, and this patch does not
+  need them.
+- **3.4 Author:** Josef Bacik is an established contributor, active in
+  net/bpf. It went in through the netdev maintainers.
+- **3.5 Dependencies:** none. `DEBUG_NET_WARN_ON_ONCE` already exists
+  (`include/net/net_debug.h`) and is used 15 times in `skbuff.c` here.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: https://lore.kernel.org/linux-
-sound/20260831112939.126708-1-rf@opensource.cirrus.com/ — one revision
-only. Review was a straight `Reviewed-by` from Charles Keepax
-(2026-08-31). Vinod Koul applied it on 2026-09-01 as `bb22b81339cb`. No
-NAK, no requested changes, no stable nomination in the thread.
+- **4.1** `b4 dig -a` finds v1 (2026-10-06, as 8/9) and v2 (2026-10-07,
+  as 7/8). The applied version is v2, whose change was WARN_ON_ONCE →
+  DEBUG_NET_WARN_ON_ONCE so that `panic_on_warn` systems don't panic.
+- **Key finding:** the Sashiko AI review of both v1 and v2 traced a
+  userspace-reachable path to the old BUG():
+  1. `OVS_PACKET_CMD_EXECUTE` only needs `GENL_UNS_ADMIN_PERM`, i.e.
+     CAP_NET_ADMIN in a user namespace.
+  2. It allocates the packet with `__dev_alloc_skb(..., GFP_KERNEL)`, so
+     the head is kmalloc'd and `head_frag` is 0.
+  3. A 14-byte Ethernet frame with action `POP_ETH` leaves the skb with
+     `len == 0`.
+  4. A following `USERSPACE` action reaches `queue_userspace_packet()`,
+     which calls `skb_zerocopy(user_skb, skb, 0, 0)` and hits the BUG().
+- **Author confirmation:** Josef's follow-up "net: skbuff: let
+  skb_zerocopy() copy a short skb without head_frag" (`Fixes:
+  433380f5ab8f`) states: "That used to BUG(), and now the upcall fails …
+  with the openvswitch module loaded any user can do this from their own
+  namespace."
+- **4.2 Reviewers:** Willem de Bruijn, Fernando Fernandez Mancera and
+  Mina Almasry reviewed the series. No NAKs.
+- **4.3** No external bug report. The bug was found by AI review, and
+  the author confirmed it.
+- **4.4 Follow-up:** 86cc1a8a942b1 moves the check below the small-
+  payload path, so a zero-length copy returns 0 instead of `-EFAULT`. It
+  is in net-next (applied 2026-11-11), not in mainline as of
+  origin/master 2026-11-29, so stable cannot take it yet. It builds on
+  this commit.
+- **4.5 Stable list:** a lore search turned up no stable discussion of
+  this patch.
 
-**Step 4.2.** Record: To: Vinod Koul. Cc: linux-sound, linux-kernel,
-patches@opensource.cirrus.com. The subsystem maintainer applied it; the
-author of the ID/IRQ code reviewed it.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: No separate bug report, syzbot, or Bugzilla link.
-The bug is described by the author and tied to `aab12022b076f`.
-
-**Step 4.4.** Record: Not a multi-patch series. The Message-ID suffix
-`-1` is the usual single-patch numbering.
-
-**Step 4.5.** Record:
-`https://lore.kernel.org/stable/?q=sdw_slave_ida_free` returned 404. No
-stable-list discussion was retrieved.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `sdw_slave_ida_free()` (new), `sdw_bus_probe()`,
-`sdw_bus_remove()`.
-
-**Step 5.2.** Record: Both bus callbacks are static and installed on
-`sdw_bus_type`. The driver core calls them from `call_driver_probe()` /
-`really_probe()` and from `device_remove()` inside
-`__device_release_driver()`. Slaves are registered in
-`drivers/soundwire/slave.c` (`slave->dev.bus = &sdw_bus_type`). Bind
-happens at enumeration and from driver attach; unbind happens on remove,
-module unload, and the probe-failure path. The device lock is per slave,
-not per bus, so two slaves on one bus can probe and unbind at the same
-time.
-
-**Step 5.3.** Record: Probe allocates with
-`ida_alloc_max(&slave->bus->slave_ida, SDW_FW_MAX_DEVICES - 1)`
-(`SDW_FW_MAX_DEVICES` is 16), then `sdw_irq_create_mapping()`, which
-does `irq_create_mapping(slave->bus->domain, slave->index)` and
-registers `sdw_irq_dispose_mapping()` via devres. That callback only
-calls `irq_dispose_mapping(slave->irq)`. The only reader of
-`slave->index` in the tree is that mapping call.
-
-**Step 5.4.** Record: Reachable from normal SoundWire slave probe and
-from unbind. `irq_create_mapping_affinity()` (`kernel/irq/irqdomain.c`)
-returns an existing virq when the hwirq is already mapped.
-`irq_dispose_mapping()` then disassociates that virq and frees the
-descriptor. If slave A frees index N while its mapping still exists,
-slave B can be given N, receive A's virq, and then lose it when A's
-devres disposes the mapping. That is a live IRQ descriptor freed while
-another slave still stores it in `slave->irq`.
-
-**Step 5.5.** Record: The same ordering bug was already fixed for the
-mapping itself in `a5fef9baa87f8`. This patch is the matching fix for
-the ID that mapping is keyed by. No other `ida_free()` of `slave_ida`
-exists.
+- **5.1** Function changed: `skb_zerocopy()`.
+- **5.2 Callers:**
+  - `nfqnl_build_packet_message()` cannot trigger it: it calls only when
+    `data_len != 0`, so `hlen > 0` for `!head_frag` skbs.
+  - `queue_userspace_packet()` (OVS) can trigger it.
+- **5.3** I checked every step of the path above in this tree:
+  - `__netdev_alloc_skb` with `__GFP_DIRECT_RECLAIM` or a small length
+    goes to `__alloc_skb`, so no head_frag.
+  - For an unknown ethertype, `key_extract()` resets the network header
+    at offset 14.
+  - `skb_eth_pop()` passes its checks and pulls to len 0.
+  - The POP_ETH validation only requires Ethernet with no VLAN.
+  - `output_userspace` → `ovs_dp_upcall` (portid comes from the action,
+    so it is nonzero).
+  - In `queue_userspace_packet`, `skb_len = 0`. `hlen = 0` on both the
+    aligned and unaligned branches, because `skb_zerocopy_headlen()`
+    returns `from->len`, which is 0.
+- **5.4** Reachable from an unprivileged user namespace whenever the
+  openvswitch module is available.
+- **5.5** Part of the systematic BUG_ON cleanup in this file.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: HEAD is `v7.3.6`
-(`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6, commit `1a0388846138e`). The
-buggy manual `ida_free()` calls are in `sdw_bus_probe()` and
-`sdw_bus_remove()`. Introducing commit `aab12022b076f` and the earlier-
-mapping commit `ee1811eacdbba` are both ancestors. The fix
-`bb22b81339cb` is not.
-
-**Step 6.2.** Record: Clean apply. The patch's preimage index
-`d61a97c5b41ef` is the blob of `drivers/soundwire/bus_type.c` at HEAD.
-No context drift.
-
-**Step 6.3.** Record: `git log` on this file shows no other fix that
-moves this `ida_free()` to devres. The off-by-one ID fix `12d4fd9a65717`
-is a different bug and is already present.
+- **6.1** `git describe` = v7.3.6. The `BUG_ON` is at
+  `net/core/skbuff.c:3892`.
+- **6.2** `git apply --check` succeeds (hunk offset −28).
+- **6.3** No other fix for this is present. 1a9c180cd8435 (shared-frag
+  marker in `skb_zerocopy`) is present and does not conflict.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: SoundWire bus core
-(`drivers/soundwire/bus_type.c`). Criticality: IMPORTANT. It is the
-bind/unbind path for every SoundWire peripheral (laptop audio codecs and
-amps such as CS42L43, CS35L56, SDCA), not a core kernel path and not a
-staging driver.
+- **7.1** net/core, which is core networking. Only OVS users are
+  exposed, but any user namespace can be.
+- **7.2** Very active area; there are many recent skbuff hardening and
+  fix commits.
 
-**Step 7.2.** Record: Actively maintained. IRQ and ID handling changed
-through 2025 and again in August 2026, all of which are in this tree.
-The bug is in that current code, not in code that was added after 7.3.
+## Phase 8: Impact
 
-## Phase 8: Impact and risk
+- **8.1 Who:** systems with openvswitch loaded (common on virtualization
+  and cloud hosts) and unprivileged user namespaces enabled.
+- **8.2 Trigger:** one crafted netlink request from a user namespace.
+  Deterministic, not a race.
+- **8.3 Severity:** CRITICAL. The kernel hits BUG() and oopses, so a
+  local user can crash the machine.
+- **8.4 Benefit vs risk:** high benefit and very low risk. The only
+  behavioural change is on the input that crashes today. That input now
+  returns `-EFAULT`; once the follow-up lands it will return 0.
 
-**Step 8.1.** Record: Users of SoundWire with `CONFIG_IRQ_DOMAIN` (the
-configuration that actually creates the domain; the stubs in `irq.h` are
-empty otherwise). A bus can have several slaves. Affected population is
-platform-specific but this is standard audio silicon on current laptops,
-not a one-off board file.
+## Phase 9: Decision
 
-**Step 8.2.** Record: Trigger is probe failure (including probe
-deferral, which is normal for these codecs) or driver remove/unbind,
-overlapping another slave's probe on the same bus. An unprivileged user
-can hit unbind only if they can write driver sysfs; boot-time probe and
-module unload are the common paths. The window is the gap between
-`ida_free()` and `devres_release_all()` in `really_probe()` /
-`__device_release_driver()`. It is short, but it does not hold the other
-slave's device lock, and `ida_alloc_max()` plus `irq_create_mapping()`
-do not need the departing device's lock.
+- **For:**
+  - A kernel crash that unprivileged users can reach, with the
+    reachability confirmed by the author.
+  - A 4-line, self-contained change that applies cleanly.
+  - Reviewed upstream; a sibling patch from the same series is already
+    in this tree.
+- **Against:** none of substance. A zero-length OVS upcall without a
+  head_frag still fails with `-EFAULT` until the net-next follow-up
+  reaches mainline.
+- **Stable rules:**
 
-**Step 8.3.** Record: Failure mode is an IRQ mapping aliased across
-slaves and then disposed. `irq_dispose_mapping()` frees that descriptor.
-Severity: HIGH (IRQ use-after-free or a disposed irq used by the
-surviving slave). Not a speculative leak; the domain lookup behavior is
-in this tree.
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS |
+| 2. Fixes a real bug | PASS |
+| 3. Important (crash/DoS) | PASS |
+| 4. Small and contained (+4/−1) | PASS |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS |
 
-**Step 8.4.** Record: Benefit is high for SoundWire systems: it prevents
-disposing another device's IRQ. Risk is low: one file, the usual devres
-action, release order matches the registration order, and the ID is
-still freed before unbind returns. Benefit outweighs risk.
+- **Exception category:** none needed.
+- **Later action:** when 86cc1a8a942b1 reaches mainline, its `Fixes:
+  433380f5ab8f` tag should bring it in after this commit.
 
-## Phase 9: Synthesis
+## Verification
 
-**Step 9.1.** Record:
-- For: real lifetime bug; ID is the hwirq; `irq_create_mapping()` reuses
-  a live mapping; dispose frees the descriptor; same class of bug as
-  `a5fef9baa87f8`; author marked `Fixes:`; reviewer wrote the ID and IRQ
-  code; maintainer applied it; tiny; preimage matches this tree exactly;
-  prerequisites are already here; the fix itself is not.
-- Against: no public crash report or syzbot; the dangerous window is a
-  race, not a single-threaded always-on failure; without
-  `CONFIG_IRQ_DOMAIN` the mapping is a no-op and the patch only changes
-  when the ID is freed. That configuration still behaves correctly.
-- Unresolved: the applied commit `bb22b81339cb` is not in this checkout,
-  so its final message body was not shown with `git show`. The
-  submission text and Vinod's apply reply were.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Standard
-   `devm_add_action_or_reset()` use, reviewed and applied. No runtime
-   test report beyond maintainer apply.
-2. Fixes a real bug that affects users? PASS. ID freed while the IRQ
-   domain entry keyed by that ID is still registered.
-3. Important issue? PASS. Wrong-IRQ / freed irq descriptor, severity
-   HIGH.
-4. Small and contained? PASS. One file, about 16 lines.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Blob hash matches the patch index.
-
-**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4.** This should be backported to 7.3.6. The manual free runs
-before devres, the IRQ mapping is still installed, and another slave can
-legally be given that same hwirq. The fix frees the ID only after that
-mapping is gone, and the patch drops onto the file that is checked out
-here.
-
-Verification:
-- [Phase 1] Parsed the given tags: Reviewed-by Charles Keepax, Link
-  msgid, SOB Fitzgerald and Vinod Koul. No syzbot, no Cc stable in that
-  text.
-- [Phase 1] Fetched `https://lore.kernel.org/linux-
-  sound/20260831112939.126708-1-rf@opensource.cirrus.com/t.mbox.gz`:
-  original mail has `Fixes: aab12022b076f`; Keepax Reviewed-by; Vinod
-  applied as `bb22b81339cb`.
-- [Phase 2] Diff compared to `drivers/soundwire/bus_type.c`: current
-  code still has both `ida_free()` calls (lines 113 and 174) and no
-  `sdw_slave_ida_free()`.
-- [Phase 2] `include/linux/device/devres.h`:
-  `__devm_add_action_or_reset()` invokes the action immediately when
-  registration fails.
-- [Phase 3] `git blame` on the free sites: `aab12022b076f`. IRQ-before-
-  probe move: `ee1811eacdbba`. Prior devres IRQ fix: `a5fef9baa87f8`.
-- [Phase 3] `git merge-base --is-ancestor`: `aab12022b076f`,
-  `ee1811eacdbba`, and `a5fef9baa87f8` are in HEAD; `bb22b81339cb` is
-  not.
-- [Phase 4] Thread has a single revision. No NAK. Stable-list URL
-  returned 404; no stable discussion read.
-- [Phase 5] `irq.c`: `irq_create_mapping(domain, slave->index)`; dispose
-  callback uses `slave->irq` only. `kernel/irq/irqdomain.c` lines
-  838–842 return an existing mapping; `irq_dispose_mapping()` frees the
-  descriptor.
-- [Phase 5] `drivers/base/dd.c`: `device_remove()` then
-  `device_unbind_cleanup()` → `devres_release_all()`. Probe failure
-  takes the same cleanup via `really_probe()`. Device lock is per
-  device.
-- [Phase 5] Tree-wide search: `slave->index` is only assigned in
-  `bus_type.c` and read in `irq.c`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `git rev-parse
-  HEAD:drivers/soundwire/bus_type.c` =
-  `d61a97c5b41ef713a0f40b9c4ae9fdbf656d5d82`, matching the patch index.
-- [Phase 8] `SDW_FW_MAX_DEVICES` is 16
-  (`include/linux/soundwire/sdw.h`). IRQ domain is created in
-  `sdw_bus_master_add()` only when `CONFIG_IRQ_DOMAIN` is built in.
-- UNVERIFIED: Could not `git show bb22b81339cb` in this checkout, so the
-  exact applied commit body (whether `Fixes:` survived) was not read
-  from git. The submission and the apply reply were.
+- [Phase 1] `git show 433380f5ab8f1`: tags as listed; it is in v7.4-rc1.
+- [Phase 2] Diff: one hunk in `skb_zerocopy()`, BUG_ON replaced by WARN
+  plus `-EFAULT`.
+- [Phase 3] `git blame`: the BUG_ON is from af2806f8f90a (2013).
+  `pop_eth` comes from 91820da6ae85.
+- [Phase 3] Sibling 5fe6757584ab7 is in v7.3..HEAD. Siblings 1–4, 6 and
+  8 are absent and not needed.
+- [Phase 4] `b4 dig -a`: v1 and v2 found. `b4 mbox` of both threads:
+  Sashiko traced the OVS path in each version; Mina gave a Reviewed-by
+  on v1; no NAKs.
+- [Phase 4] `lei` search: Josef's follow-up with `Fixes: 433380f5ab8f`
+  confirms the old behaviour was a user-triggerable BUG(). It is in
+  sasha-next/net-next as 86cc1a8a942b1, not in origin/master or linux-
+  next/master.
+- [Phase 5] Read `ovs_packet_cmd_execute`, `__netdev_alloc_skb`,
+  `key_extract`, `skb_eth_pop`, POP_ETH validation, `ovs_dp_upcall` and
+  `queue_userspace_packet` in this tree. The path is valid.
+- [Phase 5] nfnetlink_queue is guarded by `if (data_len)`.
+- [Phase 6] `git describe` = v7.3.6; `git apply --check` succeeds;
+  `DEBUG_NET_WARN_ON_ONCE` is in `include/net/net_debug.h`.
+- UNVERIFIED: I did not run the OVS reproducer or build the patched
+  file. The crash path is confirmed by reading the code and by the
+  author's statement.
 
 **YES**
 
- drivers/soundwire/bus_type.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ net/core/skbuff.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/soundwire/bus_type.c b/drivers/soundwire/bus_type.c
-index d61a97c5b41ef..fea15107cd9b9 100644
---- a/drivers/soundwire/bus_type.c
-+++ b/drivers/soundwire/bus_type.c
-@@ -71,6 +71,13 @@ int sdw_slave_uevent(const struct device *dev, struct kobj_uevent_env *env)
- 	return 0;
- }
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index aed6e71388ba8..27639af8f4d26 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -3919,7 +3919,10 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+ 	struct page *page;
+ 	unsigned int offset;
  
-+static void sdw_slave_ida_free(void *data)
-+{
-+	struct sdw_slave *slave = data;
-+
-+	ida_free(&slave->bus->slave_ida, slave->index);
-+}
-+
- static int sdw_bus_probe(struct device *dev)
- {
- 	struct sdw_slave *slave = dev_to_sdw_dev(dev);
-@@ -104,15 +111,16 @@ static int sdw_bus_probe(struct device *dev)
- 		return ret;
- 	}
- 	slave->index = ret;
-+	ret = devm_add_action_or_reset(dev, sdw_slave_ida_free, slave);
-+	if (ret)
-+		return ret;
+-	BUG_ON(!from->head_frag && !hlen);
++	if (unlikely(!from->head_frag && !hlen)) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		return -EFAULT;
++	}
  
- 	/* Create IRQ mapping now so the driver can get it in probe() */
- 	sdw_irq_create_mapping(slave);
- 
- 	ret = drv->probe(slave, id);
--	if (ret) {
--		ida_free(&slave->bus->slave_ida, slave->index);
-+	if (ret)
- 		return ret;
--	}
- 
- 	mutex_lock(&slave->sdw_dev_lock);
- 
-@@ -170,8 +178,6 @@ static void sdw_bus_remove(struct device *dev)
- 
- 	if (drv->remove)
- 		drv->remove(slave);
--
--	ida_free(&slave->bus->slave_ida, slave->index);
- }
- 
- static void sdw_bus_shutdown(struct device *dev)
+ 	/* dont bother with small payloads */
+ 	if (len <= skb_tailroom(to))
 -- 
 2.53.0
 
