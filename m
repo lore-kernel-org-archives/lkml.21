@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873734;
-	b=enhTTFe1ZipjgARAY9af222Vc3wjnzshBqNs2W1B9lIxP9pdRxMXaqmEznXDc9IRy7hR
-	 n7DqYwBGb7c95McZv4BYLfnCZVWPlMVJXJm9LdxVqnXft5Z6U6u69AXBSjXIjzapP8p4k
-	 bFm0X63STvhNtZ67xx7psbQbiG/uxVdNnml393KXrx9S2YMQg+qxsjzqhC0O1DV3lJN0x
-	 KWwHfZ6xtLwxijeGh2WrLpgVdSIVcBPez21pEV/AD8AQgApj7QNFHo6mA1n7jm5bUReng
-	 3ARHSSNfSv9QpeTozfVsSlZnFjo2fjBYTINeuUAKaDJXgbC/+NdqCL2EBDztfqryKtQ==
+	t=1797873747;
+	b=rV0NlFG/HX7atK1FNQRBQ8k6StXn6WZUP4A/fZzXyU7CoHz9b7CXKDENFi/mUPyqe84Y
+	 1HLhdGDHN07PZApG9josy/J7ff9+lyiAWYqyzNbv9ZMxhSzVclM9u9NWFka61DXfDmRgg
+	 t3zol2Mg9FH+U5DAjp6AgiNCA/D/tlxib8F8e6xO5ah1MsjJHZ5EqJ0nMADKjHirpi5QK
+	 t0gv9xViktHEIrED7IDXzCsoak/l9JwGU30iLyh+znUVybB0PC9GGRyhzqMQQlOb22BQV
+	 vFcozrOfk4vJBKE2pF3yONkKy0a9WHhFUvDv4XdqgRT1ckzxScGms6bui4nI0GrDSzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jWfVOJ3Xp7+Isku2elxHjIJugBDcBbvLgeGwWmF4iYg=;
-	b=hNPZWWgfiZpnrhzO5h+NRp9zUvwvt4iiPCSVr/eKX28dxzJ+JBdEiVhcExlVhnIED1+5
-	 uJfCbV7R1m4dSZaRnJ7+gYKsHXBJeHfQ5pjPawzztkz3dVw4hMWwycfdCLFmGu0ekx3Js
-	 DnkSIvJ4Y23B/cZkLDgxiJyI0z87T1fKuq7ytmxnqbUHyOiEiyTck+ito01hkydyuS/cn
-	 i9Xik1fnQ80o2hh1eY/XcZnX9IFUe94bFGSNmeNVOwwK6aSSmKppMsrphw8VkFzdI23VK
-	 33jcyaZRTIbgX6/2NdacA1WJQRzXrdXbtYKqMrgzgX8OFBJk9Jcbl+YIASza/hY8Y0g==
+	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
+	b=1B50xCGMdfUnSHKTtjZiaEA/UbB6h3JCU88bYz/j35vVFQtULCjXMxFgwmcV2xMT1WSx
+	 cOvPtpqtz+wIDQ27JzVxuGotBL/FmMAp1jlsJbBHCZz8Fcs7PGnBpUoRbHcZmhbVo3Jl1
+	 GSDRskGNrQumYtzewvatQ2duq9o2wfFrTjyRS1osBRAlXcplRzzKD+sDm6pX+xNZze3gw
+	 xZ2MagbWKrQY2gZfesTlkQbb5Qzm69OY/3+ayiBIztUIc4qjYKa6DpYv1dmu1qG/Xsfyt
+	 GM5Ao10KlEEQbWv2bVJWkuiTtlALR/+d2iQT0OHYM9NOzf2DCv2JdXFGuxElzH5V/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l52KIu+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xrjshbc/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D2260AE6FE;
-	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B3E606B845;
+	Mon, 21 Dec 2026 17:22:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l52KIu+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3EB1F00AE8;
-	Mon, 21 Dec 2026 17:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xrjshbc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CCD1F000D9;
+	Mon, 21 Dec 2026 17:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873733;
-	bh=jWfVOJ3Xp7+Isku2elxHjIJugBDcBbvLgeGwWmF4iYg=;
+	s=k20260515; t=1797873747;
+	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l52KIu+autW4PsC3ZObZJSLg3LV7QJkYz1wuYUOImPkpMsVBhlK7A+DboSXb+TR56
-	 ovHH4F79AR/TrGqWaRPfVu0sE9cF6YeyIm7xXY7rO6+r+usmnskZqGBexSpiRNge92
-	 mR1GhFi57/gpj5qUiGkffJT82v/27jzhmpnG1BqkSqN5Mp1TfwdP1t6iUaVlgA1w77
-	 e3zs9A0po84/v2NxpUwDdNK93Wf+slpo2OZ4qwHQzNR1m/aH/3L/tW34THd60JawBz
-	 mMUcxE1xMRMzVM1pmEjoMiz4P/7lWdxCAy01LT6VTcojNYqjBnchww7L2Yzx/TSZFg
-	 QMthx4+KXK0vQ==
+	b=Xrjshbc/AwO88aWHgYvmGtk8lrDNbFTpD0mmZdCoPrABoft3yUg8sqRzoGDK8dZSd
+	 JGpLe7fRzt2L+1Vr36H4+7fSRPaLyY4N5i57vIKqE6+4IUKhfYtMLc1nUQC54Nhf/L
+	 /4tYVFWa7px9WH/PpKdIh67IcZOU+BdijiT5j1t2QI2rBD3m8e5iESs/HOEP9TtPXI
+	 FOXYK3IC45VLD7P4Kue8ijBLgo2bUaaaHSKxBpv6clsqbFI5d/o5iywC3SwuYa3EqQ
+	 POSh7988GYnEhXpPK3AcAUkipgEC98mUUCpGWyvdLBeeX4qeNdmNMAvIlqx8j0uCml
+	 W9MpI/liQepgw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Beleswar Padhi <b-padhi@ti.com>,
-	Andrew Davis <afd@ti.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mailbox: ti-msgmgr: Do not report rx poll timeout as a send failure
-Date: Mon, 21 Dec 2026 11:53:28 -0500
-Message-ID: <20261221171316.1184659-293-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: es8316: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:53:35 -0500
+Message-ID: <20261221171316.1184659-300-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,335 +73,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Beleswar Padhi <b-padhi@ti.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit bbf7f0d6162fc68af1fc0c7ad1c5e35a3e64010a ]
+[ Upstream commit d009170e12addcaba9fb42b6be000ed4b901144e ]
 
-In polled rx mode, used from system suspend until resume,
-ti_msgmgr_send_data() writes the message to the tx queue and then
-waits for the response. If no response arrives in time it returns
-the poll error.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the mclk with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-The mailbox core treats a ->send_data() error as a send failure.
-So, it leaves the message queued without making it the active request,
-and mbox_send_message() still returns success. The message is then
-submitted again on the next tx_tick() or mbox_send_message(), after the
-client has probably timed out and moved on. So, the firmware receives
-the same message twice, and later requests are sent late and can have
-responses matched to the wrong request.
+Move the devm_clk_get_optional() to es8316_i2c_probe() so the clk
+reference is tied to the i2c device lifetime.
 
-The message has already been transmitted at this point, so return 0
-and only log the missing response. The client detects this case with
-its own response timeout anyways.
-
-Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
-Acked-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Link: https://patch.msgid.link/20260923061305.4041197-6-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "mailbox: ti-msgmgr: Do not report rx poll timeout
-as a send failure" for v7.3.6
+**Backport `d009170e12add` to the checked-out Linux v7.3.6 tree.** Each
+sound-card rebind can acquire another clock consumer while the ES8316
+I²C driver remains bound. The patch acquires the clock once in I²C probe
+and keeps clock enable and disable paired with card bind and unbind. It
+applies cleanly, builds, and passed focused callback tests. ES8316
+hardware testing remains unverified.
 
-The answer is YES. The fix is small and applies cleanly to v7.3.6, and
-it closes a real bug in the TI K3/Keystone mailbox that has been present
-since v5.18. Before the fix, a single missed firmware response during
-suspend could leave every later TI SCI request permanently one message
-behind.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | **ASoC / codecs / es8316.** The verb is *Move*. The stated
+intent is to acquire the optional master clock at I²C probe. |
+| 1.2 | The four trailers are `Signed-off-by: Chancel Liu
+<chancel.liu@nxp.com>`, `Reviewed-by: Cezary Rojewski
+<cezary.rojewski@intel.com>`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`, and the [Link trailer](https://patch.msgid.link/2
+0260923061305.4041197-6-chancel.liu@oss.nxp.com). |
+| 1.3 | The author describes a clock reference retained across card
+unbind because `component->dev` is the I²C device. The message
+identifies the triggering lifecycle and gives no affected version, crash
+trace, or user report. |
+| 1.4 | The subject sounds like code movement, but the body explicitly
+identifies a repeatable resource leak. |
 
-**Step 1.1.** The subsystem is `mailbox: ti-msgmgr:`. The action is "Do
-not report…", which means it stops wrong error reporting. The stated
-intent is that an rx poll timeout should no longer be reported as a send
-failure, because that causes the message to be sent again.
-Record: [mailbox/ti-msgmgr] [do not report] [poll timeout causes re-send
-and a desynced queue]
+### Phase 2 — Diff
 
-**Step 1.2.** Tags:
-- Signed-off-by: Beleswar Padhi (TI)
-- Acked-by: Andrew Davis (TI, a regular reviewer of TI K3 code)
-- Signed-off-by: Jassi Brar (mailbox maintainer)
-- There is no Fixes:, Reported-by:, Tested-by: or Link: tag.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/codecs/es8316.c`, with **6 insertions and 8
+deletions** across `es8316_probe()` and `es8316_i2c_probe()`. |
+| 2.2 | Hunk 1 removes the lookup, error check, and missing-clock
+warning from component probe. That probe still enables the clock before
+resetting the codec. Hunk 2 moves the lookup before regulator
+acquisition in I²C probe. A lookup error returns its original errno
+through `dev_err_probe()`. An absent optional clock still permits probe
+to continue. [Submitted diff](https://lkml.iu.edu/2609.2/19241.html) |
+| 2.3 | **Resource lifetime bug.** A successful managed lookup adds a
+devres entry. With a real clock, the common clock framework also
+allocates a consumer and takes a clock-core reference. Component removal
+calls `clk_disable_unprepare()`. The `clk_put()` that releases the
+consumer belongs to the I²C device’s devres cleanup. [Managed clock
+implementation](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12) ·
+[Clock consumer allocation](/home/sasha/linux-
+cve/drivers/clk/clk.c:4261) · [Codec removal](/home/sasha/linux-
+cve/sound/soc/codecs/es8316.c:801) |
+| 2.4 | The fix aligns acquisition with its existing release owner. Its
+material behavior change is timing: the codec now requests a handle even
+before a card binds, and provider errors can defer or fail I²C probe
+earlier. The clock is still enabled only when the component probes. |
 
-Record: maintainer-applied and acked by a TI reviewer; no reporter, so
-it was found by code inspection.
+### Phase 3 — Git history
 
-**Step 1.3.** The commit describes this sequence:
-1. In polled rx mode (from suspend until resume), `send_data()` returns
-   the poll error.
-2. The mailbox core treats that as a failed send. The message stays
-   queued, but `mbox_send_message()` still returns success.
-3. The message is sent again on the next `tx_tick()`.
-4. The firmware sees duplicates, later requests go out late, and
-   responses can be matched to the wrong request.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original diffs trace the lifetime mismatch to
+`6dd567dc9648`, which added `devm_clk_get()` in component probe.
+`0db0c62c88b8` converted it to `devm_clk_get_optional()` in the same
+location. The first change was absent from v5.3, both were present by
+v5.4-rc1, and both are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes:` trailer. I inspected both introducing
+changes directly. |
+| 3.3 | Recent local changes include regulator support and
+`2b2c908ef687`, which propagates resume cache-sync errors. Neither
+changes clock acquisition. The candidate is part of a multi-codec
+series. |
+| 3.4 | Chancel Liu is a recurring ASoC contributor. Path-limited
+history shows prior card-lifecycle and MCLK work, including
+`de27e0cadcce` and `4c51a83a4fe8`, as well as the companion codec fixes.
+|
+| 3.5 | The candidate uses helpers and fields already present locally.
+The differences between local ES8316 and the candidate’s parent concern
+DAI format selection and resume handling. Neither is a prerequisite. |
 
-Record: a duplicate transmit plus a queue that stays one message behind,
-leading to responses landing on the wrong request.
+### Phase 4 — Mailing-list evidence
 
-**Step 1.4.** This is an explicit bug fix, not hidden.
-Record: a real fix with a clear mechanism.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed diff to **v2, patch 5 of 21**,
+dated September 23, 2026. It also found v1 dated September 21. Both
+ES8316 diffs have the same patch ID. The subject gained the `codecs:`
+prefix. Cezary Rojewski supplied a review tag. I found no
+ES8316-specific objection or later revision.
+[V1](https://lists.openwall.net/linux-kernel/2026/09/21/1348) ·
+[V2](https://lkml.iu.edu/2609.2/19241.html) · [Review
+reply](https://lkml.iu.edu/2609.2/19594.html) |
+| 4.2 | `b4 dig -w` confirmed recipients included Mark Brown, Liam
+Girdwood, Cezary Rojewski, `linux-sound`, and `linux-kernel`. Local
+`MAINTAINERS` lists Brown and Girdwood for ASoC and Rojewski for Intel
+ASoC. Rojewski reviewed this patch and Brown signed it. [ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Intel ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) |
+| 4.3 | The author explicitly said the individual fixes came from code
+inspection. Hardware testing established the broader card-rebind leak
+pattern on **WM8962**. I found no independent ES8316 incident, affected-
+user count, or hardware test. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 | The series includes analogous clock moves for ES8323, ES8311,
+and ES8328. Those patches touch separate drivers. ES8316 applies and
+compiles independently. |
+| 4.5 | The exact-subject stable-list search returned no match. A
+broader archive search found no candidate-specific nomination,
+objection, or reason to withhold it. |
 
-## Phase 2: Diff analysis
+### Phase 5 — Code semantics and reachability
 
-**Step 2.1.** One file changes, `drivers/mailbox/ti-msgmgr.c`, with 15
-lines added and 3 removed. Most of the added lines are a comment. The
-only function touched is `ti_msgmgr_send_data()`.
-Record: single-file, surgical.
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are the codec’s I²C probe and ASoC
+component probe. The existing component remove callback supplies the
+other half of the clock-enable lifetime. |
+| 5.2 | The I²C core invokes `es8316_i2c_probe()` through
+`i2c_driver.probe`. On card bind, `snd_soc_bind_card()` reaches
+`soc_probe_link_components()`, `soc_probe_component()`, and
+`snd_soc_component_probe()`, which dispatches to `es8316_probe()`. These
+are driver and card lifecycle paths. [I²C dispatch](/home/sasha/linux-
+cve/drivers/i2c/i2c-core-base.c:593) · [ASoC card
+bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) · [Component
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 | The codec registers the component with `&i2c_client->dev`, and
+ASoC stores that device in `component->dev`. Card cleanup invokes
+component removal and clears `component->card`, permitting another
+probe. The I²C core releases its devres group on probe failure or driver
+detach. Physical unplug is unnecessary. [Component
+allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) · [Card
+removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [I²C
+cleanup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:599) |
+| 5.4 | The Pinebook Pro provides a concrete configuration. Its
+separately registered `simple-audio-card` references the ES8316, and the
+codec’s I²C node names an actual `mclk` from the Rockchip clock
+controller. Administrative card-driver rebind can therefore revisit
+component probe while the codec remains bound. [Card
+link](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:161) · [Codec
+clock](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:654) · [Card
+registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
+|
+| 5.5 | Local ES8311 and ES8323 also acquire optional MCLK in component
+probe. Their companion commits `5cc3c8f7264e` and `be9bc47e2569`
+independently make the same correction. |
 
-**Step 2.2.**
-- **Before:** in polled mode, the poll result (`-ETIMEDOUT`) was
-  returned from `send_data`.
-- **After:** a timeout is only logged with `dev_err`, and the function
-  returns 0. Only the polled-mode exit path changes. Earlier returns
-  (`-EINVAL`, the error-queue return) are untouched.
+### Phase 6 — Local applicability
 
-**Step 2.3.** This is a logic fix in how the driver talks to the mailbox
-core.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138`.
+The affected lookup is present at [es8316.c:765](/home/sasha/linux-
+cve/sound/soc/codecs/es8316.c:765). |
+| 6.2 | `git apply --check --verbose` accepted both hunks with line
+offsets only. I applied the unmodified diff to an isolated copy and
+built `sound/soc/codecs/es8316.o` with `CONFIG_SND_SOC_ES8316=m` and
+`CONFIG_COMMON_CLK=y`. |
+| 6.3 | The candidate is outside local `HEAD` ancestry. File history and
+the current probe/remove bodies show no alternative fix for this
+lifetime mismatch. |
 
-I verified the core behaviour in this tree:
-- In `msg_submit()` (`drivers/mailbox/mailbox.c:70-74`), only `!err`
-  sets `active_req` and decrements `msg_count`.
-- `mbox_send_message()` returns `t` (the queue index), not the
-  `send_data` error (`mailbox.c:281-307`).
-- TI SCI sets `cl->tx_block = false` and `knows_txdone = true`
-  (`ti_sci.c:4152-4154`). It waits on its own completion and then calls
-  `mbox_client_txdone()` (`ti_sci.c:458`).
+### Phase 7 — Subsystem context
 
-That `txdone` call runs `tx_tick()`, which calls `msg_submit()` again
-and re-sends the stale message A. A then becomes `active_req`, and
-because the `tx_tick` caller had captured `MBOX_NO_MSG`, nothing ever
-clears it.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, in the scope of this decision. The change
+affects the ES8316 I²C codec driver. |
+| 7.2 | The local ASoC codec subtree is active. Its latest 20 commits
+include power-management, clock, and audio-control fixes. Blame
+independently establishes that this particular acquisition pattern dates
+to 2019. |
 
-Each later request B is queued behind A and is only sent after B's own
-timeout. The pattern is permanent: every request after that sees the
-previous request's response.
+### Phase 8 — Impact and risk
 
-TI SCI reuses xfer slots through `find_first_zero_bit()`
-(`ti_sci.c:344`) and matches responses only by `hdr->seq`
-(`ti_sci.c:262-273`). So a late response can complete a different
-request that reused the same slot. That confirms the "wrong request"
-claim.
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is driver- and configuration-specific. A board with a
+provider-backed MCLK retains a real clock consumer. With the managed
+clock implementation, even an absent optional clock leaves a devres
+entry per successful lookup. The `!CONFIG_HAVE_CLK` stub simply returns
+`NULL`. [Managed lookup](/home/sasha/linux-cve/drivers/clk/clk-
+devres.c:22) · [Clock stub](/home/sasha/linux-
+cve/include/linux/clk.h:1034) |
+| 8.2 | Accumulation requires repeated component probes during one
+codec-driver binding. The verified userspace route is administrative:
+the driver bind and unbind attributes are mode `0200`. I found no
+ordinary playback or unprivileged trigger. Field frequency is unknown.
+[Driver attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 | **MEDIUM severity.** Each additional successful rebind can
+retain another allocation and clock reference until I²C driver detach. I
+found no evidence of a crash, data loss, or audio outage from this
+ES8316 bug. |
+| 8.4 | **Moderate benefit, low regression risk.** The fix stops
+cumulative retention with a single-driver change. Earlier lookup is the
+principal risk. Focused tests covered present and absent clocks, a
+deferred provider, a hard lookup failure, and an enable failure. |
 
-**Step 2.4.** The fix is obviously correct, because the message really
-was written to the hardware before the poll. TI SCI still detects the
-missing response through its own timeout (`ti_sci.c:432-450`). The only
-behaviour change is that the core now accepts the message as sent, which
-is the truth. Regression risk is very low.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** verified lifetime mismatch, a concrete in-
+tree board, subsystem review, clean application, successful build, and
+focused tests. **Against:** the trigger requires a card lifecycle event,
+lookup moves earlier, and ES8316 hardware coverage is unverified. |
+| 9.2 | The six stable criteria are assessed below against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). |
+| 9.3 | No exception category is needed. This is an ordinary resource-
+leak fix. |
+| 9.4 | Include the commit in this tree. The verified accumulation and
+small, independently applicable correction outweigh the probe-order
+risk. |
 
-**Step 3.1.** `git blame` shows the polled-mode return lines (`ti-
-msgmgr.c:454-459`) come from df227dc8a68d8, "Operate mailbox in polled
-mode during system suspend" (Dave Gerlach, 2022). That commit merged for
-v5.18.
-Record: the bug has been present since v5.18 and is in this tree.
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** Source inspection
+establishes ownership. The patched object built, and the patched
+callbacks passed a mocked lifecycle test. Hardware coverage remains
+open. |
+| 2. Fixes a real bug affecting users | **PASS.** A supported card
+configuration reaches a path that retains a consumer on each rebind. |
+| 3. Important issue | **PASS.** Repeatable kernel resource retention
+accumulates for the codec-driver binding’s lifetime. |
+| 4. Small and contained | **PASS.** One driver, two functions, +6/−8
+lines. |
+| 5. No new feature or API | **PASS.** The patch moves an existing clock
+request. |
+| 6. Applies to this tree | **PASS.** Both hunks applied without edits
+and the resulting object compiled. |
 
-**Step 3.2.** There is no Fixes: tag. The effective origin is
-df227dc8a68d8, which is present here.
+### Verification
 
-**Step 3.3.** This is patch 1/2 of the series "Fixes for polled rx and
-trailing bytes". Patch 2/2 (645ae2edd5597) is already in this tree as
-3a443fe1b9814, backported to 7.3.y. The cover letter says the two are
-independent.
-
-**Step 3.4.** The author is a TI engineer and found this while
-refactoring the TI SCI client. The patch went through the mailbox
-maintainer.
-
-**Step 3.5.** There are no dependencies. Every symbol it uses (`dev`,
-`qinst->name`, `ti_msgmgr_queue_rx_poll_timeout`) exists in this tree.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** `b4 dig -a` shows v1 (Sep 30) and v3 (Oct 1), message ID
-20260930200158.174118-2-b-padhi@ti.com. Patch 1/2 is identical in v1 and
-v3; the revisions only changed patch 2/2 (memcpy for endianness, then
-adding the Fixes: tag). The applied version is the latest.
-
-**Step 4.2.** Andrew Davis acked both patches. Jassi Brar applied them
-to mailbox/for-next on Oct 11. The patches were boot-tested on all TI K3
-SoCs and K2G EVMs.
-
-**Step 4.3.** There is no bug report; the problem was found by code
-inspection.
-
-**Step 4.4.** The companion patch is already backported, and the series
-is stated to be independent.
-
-**Step 4.5.** Two lei searches of lore for stable-list discussion found
-nothing. These searches look unreliable, since they also missed the
-known patch posting. Treat this as UNVERIFIED.
-
-## Phase 5: Semantics
-
-**Step 5.1.** The only function changed is `ti_msgmgr_send_data()`.
-
-**Step 5.2.** It is called as `->send_data` through `msg_submit()`, from
-both `mbox_send_message()` and `tx_tick()`. The only client of
-`ti_msgmgr_message` is `drivers/firmware/ti_sci.c`.
-
-**Step 5.3.** Callees are `ti_msgmgr_queue_rx_poll_timeout()` (a
-`readl_poll_timeout_atomic` on queue state, then rx dispatch) and
-`dev_err`.
-
-**Step 5.4.** The path runs: system suspend → `ti_msgmgr_suspend` sets
-polled mode → TI SCI calls from late suspend, noirq, genpd, or clock
-code → `ti_sci_do_xfer` → `mbox_send_message` → `send_data`. Every K3
-suspend/resume cycle goes through this. A timeout needs the firmware to
-stay silent for `max_rx_timeout_ms` (1 s on K2G, 10 s on AM654-class).
-
-**Step 5.5.** The idle-mode path already returns 0 after the write, so
-this change makes the polled path consistent with it.
-
-## Phase 6: Local tree
-
-**Step 6.1.** The tree is v7.3.6, and the buggy code is present at `ti-
-msgmgr.c:454-459`.
-
-**Step 6.2.** `git apply --check` succeeds with a 6-line offset. The
-offset comes from the trailing-bytes backport already in the tree.
-
-**Step 6.3.** Since v7.3, the only related change to `ti-msgmgr.c`,
-`mailbox.c` or `ti_sci.c` is 3a443fe1b9814 (patch 2/2). There is no
-earlier fix for this bug.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** The subsystem is a platform mailbox driver used by TI K3
-and Keystone SoCs (AM62x, AM64x, J7 family, K2G). TI SCI drives clocks,
-power domains and resources through it, so on those platforms it is
-critical to system function.
-Record: PERIPHERAL in user population, IMPORTANT on those platforms.
-
-**Step 7.2.** The driver itself is mature and sees little churn.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Affected users are those on TI K3/Keystone SoCs who use
-system suspend. These are embedded and industrial systems that commonly
-run stable kernels.
-
-**Step 8.2.** The trigger is a single firmware response timeout while in
-polled mode. It is uncommon, but once it happens the corruption lasts
-until reboot. It cannot be triggered by an unprivileged user.
-
-**Step 8.3.** The failure mode is that the firmware gets duplicate
-commands. After that, every later TI SCI request is delayed by one
-message and can be completed with the previous request's response data.
-The result is wrong clock and power state and failed device operations
-after resume.
-Record: severity HIGH. A transient timeout becomes permanent breakage of
-firmware communication.
-
-**Step 8.4.** Benefit is moderate to high for affected users. Risk is
-very low: a return-value change on one error path, with a log line
-added.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- The bug mechanism is real and I checked it against this tree's
-  `mailbox.c` and `ti_sci.c`.
-- A one-off error turns into a lasting request/response mismatch with
-  the firmware.
-- The fix is tiny, obviously correct, acked, applied by the maintainer,
-  and tested on K3 and K2G.
-- It applies cleanly, the bug is present since v5.18, and patch 2/2 of
-  the same series is already in this tree.
-
-**Against backporting:**
-- No user report; it was found by code inspection.
-- The trigger needs a firmware timeout during suspend, which is
-  uncommon.
-
-**Unresolved:** whether the stable list discussed it (the lore search
-was inconclusive).
-
-**Stable rules:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (code check, K3/K2G testing) |
-| 2 | Fixes a real bug | PASS (verified mechanism) |
-| 3 | Important issue | PASS (lasting firmware-communication corruption,
-wrong responses) |
-| 4 | Small and contained | PASS (3 functional lines plus a comment) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to the local tree | PASS (`git apply --check` succeeds,
-offset 6) |
-
-**Step 9.3.** No exception category applies; it qualifies as an ordinary
-bug fix.
-
-## Verification
-- [Phase 1] Parsed tags: Acked-by Andrew Davis, SoB Jassi Brar; no
-  Fixes:, Reported-by: or Link:.
-- [Phase 2] Read `ti_msgmgr_send_data()` in the tree; the poll result is
-  returned at line 459.
-- [Phase 2] `mailbox.c:70-74`: `send_data` error leaves the message
-  queued and `active_req` unset. `mbox_send_message` returns `t` (lines
-  281-307). `tx_tick` calls `msg_submit` (lines 84-104).
-- [Phase 2] `ti_sci.c:4152-4154` (`tx_block=false`, `knows_txdone`),
-  `426-458` (own timeout plus `mbox_client_txdone`), `262-273` (seq-only
-  matching), `344` (`find_first_zero_bit` slot reuse).
-- [Phase 3] `git blame`: lines from df227dc8a68d8 (2022); `git describe
-  --contains` gives core-urgent-2022-04-03, so v5.18.
-- [Phase 3] The upstream commit is bbf7f0d6162fc in `linux-next/stable`
-  (v7.4-rc2); 645ae2edd5597 is already in the tree as 3a443fe1b9814.
-- [Phase 3] `git log v7.3..HEAD` on the three files shows only
-  3a443fe1b9814. No follow-up that references bbf7f0d6162f is in linux-
-  next.
-- [Phase 4] `b4 dig -a`: v1 and v3, patch 1/2 unchanged. Thread read via
-  lei: Andrew Davis acked v3, Jassi applied it Oct 11, no objections, no
-  stable nomination.
-- [Phase 5] `git grep`: `ti_sci.c` is the only `ti_msgmgr_message` user.
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
-  (hunk at 451, offset 6).
-- UNVERIFIED: stable-list discussion (the lore searches returned no
-  matches, even for the known patch).
-- UNVERIFIED: how often firmware timeouts really happen during suspend
-  in the field.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the local Makefile, `git describe HEAD`, the upstream
+commit object, and its complete trailers. A path-limited search found
+the candidate on `origin/master`. |
+| 2 | Inspected `git show --stat --patch`, `--numstat`, both local
+callback bodies, and `dev_err_probe()`. Confirmed two initialization
+hunks, the +6/−8 count, and propagation of the lookup errno. |
+| 3 | Blamed both probe regions, inspected `6dd567dc9648` and
+`0db0c62c88b8`, checked release and `HEAD` ancestry, and searched path-
+limited file, author, and clock history. Compared the candidate’s parent
+against the checkout. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
+archive pages and some thread requests returned access or server errors.
+The downloadable v1/v2 mailboxes and mailing-list mirrors supplied the
+submissions, replies, and cover letters. Both posted diffs and the
+commit produced patch ID `f7c6152043105489e33a4d9a5413603b9fe23a86`.
+Archive searches found the submissions and review, with no independent
+ES8316 report or stable-specific discussion identified. |
+| 5 | Traced I²C dispatch, component registration, card bind/unbind,
+clock get/put, and devres release in source. Cross-checked the Pinebook
+Pro clock provider, the simple-card driver, Intel machine-driver
+registration, and the sibling codec diffs. |
+| 6 | Checked candidate ancestry, recent local file history, patch
+applicability, and an isolated x86-64 Kbuild. Object relocations placed
+`devm_clk_get_optional()` in I²C probe and the enable/disable operations
+in the component callbacks. |
+| 7 | Read codec Kconfig, the applicable `MAINTAINERS` entries, and the
+latest 20 local codec-subtree commits. |
+| 8 | Verified sysfs permissions, optional-clock and stub behavior,
+consumer allocation, and release. A userspace harness ran the three
+**patched callback bodies** with mocked kernel services. Two component
+cycles used one lookup and balanced their enables. Missing-clock,
+deferred-lookup, hard-error, and enable-error checks passed. |
+| 9 | Compared the findings with the local stable rules. **Unverified:**
+ES8316 hardware behavior after the patch, field incidence, and affected-
+user count. The verdict relies on the local ownership and call paths. |
 
 **YES**
 
- drivers/mailbox/ti-msgmgr.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ sound/soc/codecs/es8316.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
-index fb3f7e41ac36b..e04b7f721ac8e 100644
---- a/drivers/mailbox/ti-msgmgr.c
-+++ b/drivers/mailbox/ti-msgmgr.c
-@@ -451,12 +451,24 @@ static int ti_msgmgr_send_data(struct mbox_chan *chan, void *data)
- 		data_reg += sizeof(u32);
- 	}
+diff --git a/sound/soc/codecs/es8316.c b/sound/soc/codecs/es8316.c
+index 4c33a243c1e1c..ab8a90129e56a 100644
+--- a/sound/soc/codecs/es8316.c
++++ b/sound/soc/codecs/es8316.c
+@@ -762,14 +762,6 @@ static int es8316_probe(struct snd_soc_component *component)
  
--	/* If we are in polled mode, wait for a response before proceeding */
--	if (ti_msgmgr_chan_has_polled_queue_rx(message->chan_rx))
-+	/*
-+	 * If we are in polled mode, wait for a response before proceeding.
-+	 *
-+	 * The message has already been transmitted at this point, so do not
-+	 * report a missing response as a send failure. Doing so would make
-+	 * the mailbox core keep the message queued and submit it again later,
-+	 * after the client has possibly given up on it. The client detects the
-+	 * missing response by itself timing out.
-+	 */
-+	if (ti_msgmgr_chan_has_polled_queue_rx(message->chan_rx)) {
- 		ret = ti_msgmgr_queue_rx_poll_timeout(message->chan_rx,
- 						      message->timeout_rx_ms * 1000);
-+		if (ret)
-+			dev_err(dev, "Queue %s timed out waiting for response: %d\n",
-+				qinst->name, ret);
-+	}
+ 	es8316->component = component;
  
--	return ret;
-+	return 0;
- }
+-	es8316->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(es8316->mclk)) {
+-		dev_err(component->dev, "unable to get mclk\n");
+-		return PTR_ERR(es8316->mclk);
+-	}
+-	if (!es8316->mclk)
+-		dev_warn(component->dev, "assuming static mclk\n");
+-
+ 	ret = clk_prepare_enable(es8316->mclk);
+ 	if (ret) {
+ 		dev_err(component->dev, "unable to enable mclk\n");
+@@ -872,6 +864,12 @@ static int es8316_i2c_probe(struct i2c_client *i2c_client)
  
- /**
+ 	i2c_set_clientdata(i2c_client, es8316);
+ 
++	es8316->mclk = devm_clk_get_optional(dev, "mclk");
++	if (IS_ERR(es8316->mclk))
++		return dev_err_probe(dev, PTR_ERR(es8316->mclk), "unable to get mclk\n");
++	if (!es8316->mclk)
++		dev_warn(dev, "assuming static mclk\n");
++
+ 	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(es8316_supply_names),
+ 					     es8316_supply_names);
+ 	if (ret)
 -- 
 2.53.0
 
