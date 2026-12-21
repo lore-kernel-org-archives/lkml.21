@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875150;
-	b=GTMLrkF5DNPWvvinzD1z9gx7pMxpgK+c4TD9SswtCFAdaLJloEGSJNEe2WnPhsTjyb5h
-	 cF304O2EkihXn0Lpl4LE0EO7opWJSwSv5d8epDUdBv96LPQCNq3COufUu9ZPaBeFZQ/59
-	 WAwHvbdDjWyCHt2mTwtuTC3XP6EIrllOyvtHyn8PUHVYS1Q/JTBvpPU9+pUhkQaM/ZN46
-	 sF7jZA547+5hNFIjUIy5u4OB3L2obtnuXNfWDzJTK6MllqsSXRVmmVIpVlMhAKZPl1Fli
-	 JGsszJeOcwYRX+RrRhgBTw1jWId9BSN7PR6NhURkzGpeAqlry5xPKjZvMSRv3NNni1Q==
+	t=1797875156;
+	b=ui1Fq8OimwPfYSIaEJasYxFYggAbL8AzDA7MaugHW2hsehIXzn3sSXo1en+JkdK92Jbn
+	 /m9XvErhsMtvwdno47fKwN1qOLiSdb8D6btH8+Eb65ROsHe9aHNqDQyy7CLupdLFUjT5k
+	 +k1VVvH2sPROm1JONQLYMEAK3SdwkbbpVvARbKKg5TlOtclRr/VCAKE+i8Ul9BrMNpSUD
+	 EcSejNDwcmWceXAOmWdWw40viR5S905/mmRGliEYPDn5/3ucAs3Pi80Z49H2WGYg+FNOf
+	 9gsQ0jWujz7NTGqkdS0n0gZCTB5JDmLfeHKPVQniyo1oG673+9yeRTvy2PC78kXnl2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZWQpJd11cObMWnw8gzoMH0p7Wlrr3m7rj2WXSzSr3+M=;
-	b=wr56hwTfOucQq/QeoKioInJ2jxRFKTTPNTiXP+8Cj0k1YOaWMnncduDRCpltYONZbucm
-	 gjxk79Nqx7qtNu36tJwCUx82LZQT7l6+mUdeGiDygiKeTHsJMfMaXxMGZJffYJ4YIPhgk
-	 JS58zo9iLEtaKmvK1iaGLByXgNuHXW1R0vhSLnz3Ym7ElxmohOSQ9rJ7My8FltNqTwKDl
-	 MnRnEOb1Kh9nhMCDsDgZn5leTwYeDCJsuxHwPqS0OjodRRxOThxNRD4HRqCr2UZ/K+kEo
-	 YIE9V0MpV/iTm36G5I4n7+kI6PiZfRSuczDf8rvmkJnlfF5W4mAIafeqxo5yGB3Notw==
+	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
+	b=DTAXZ7Dn7T6LWGvGX4GiXqqw3y7KFbWx5hockfn6cD4YzWxvhYtBbGzlt25yXMtgh2wb
+	 WkJg2O1KP4/okaM9ulUbsr06MNNlB/2DVonvlNDIg7vzQrrpnjdFjfsgtkrCwyX5Rl/w1
+	 T9G44KaMpyIC1IlNnjyMgmO281EzWSTSRHdXvTbiiNm5M7UysJkIFbNRTX8/meunohYEU
+	 pAGL+QUhvLq1ElornC2g1Fi6KRqC1GRf9b+vuvGeCSboS2SQ9xQLxAlUaQ8g0Sq5byXGP
+	 NT3QaVdRo7XUVv/io3nP6uY8Q9zVdV+Eag9RRj7l6q0IkO5GEhmF+ez55ZGKrC+0v4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMK5XPp7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37E5608A21E;
-	Mon, 21 Dec 2026 17:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAEA608A231;
+	Mon, 21 Dec 2026 17:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMK5XPp7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8921F000E4;
-	Mon, 21 Dec 2026 17:45:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CA71F008B4;
+	Mon, 21 Dec 2026 17:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875150;
-	bh=ZWQpJd11cObMWnw8gzoMH0p7Wlrr3m7rj2WXSzSr3+M=;
+	s=k20260515; t=1797875156;
+	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PMK5XPp7hGWUTzLLWhtc2ppgFTKkGq2ttl2qYGdHpn9jCegdDujF8WvSXSAhSOgRj
-	 /0Wm+/3tG5BN9aerz9n8qRGz55czGl8qITxtst3OkMOg2/xy5bOAgofpiJnGJ4LCL1
-	 r5kvMQpfZ26LPsC6Z1FssLo6Ki+1cWnbFIPZ9nV4YevzdIxZsw8bMAi5H0IN7G7nVc
-	 c5pBYn2S8wor+Sj4yjGr2jsJUqEJSfQt/aMMrHzh56qe3/mcTHrY97y6ZVdxu9jLJC
-	 r9P/oxbeUu8+HQ+jGxRJiGxWrvA71ktmk9U2mki7B2tC/2RcEsTDQzFp+L7JxQpSNO
-	 b8LzakslRBHpg==
+	b=bynphaFpYkOLeS/FNELmzYK5BIWU+CUeudk6vDr3pb/BukKffDwTAM8HCUNwtDWPl
+	 tsqOAWrLmdYrZYIrYdCujox7lrmR2d41FEuF2HgYQRa5k9kujjvgGT0kw0QqaYFlv6
+	 0YlYXWCHXxYft7woR6FC7pgerJe9lH5OlThjLhRChbd7CuyeXPnXJ7PkhHAr3RVmf5
+	 rrxTDdyqGO6ODiBJDqjIYml2E6jjYrFTIUKc/8cHj8hOf8ivSCQ4LDi181pYgw5+G+
+	 TZTf4mk0QkKqRBd/KUNA4zUMb+PgZIBZIei0OSk4acHvWmoSDtu0mJ4nQ1d16dFdvU
+	 UNIFzZjaf/Ueg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xiang Liu <xiang.liu@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Jeff Roach <jeff.roach0@gmail.com>,
+	Christian Cortner <ccortner@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	agross@kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: tell KFD the reset came from an ECC error
-Date: Mon, 21 Dec 2026 12:06:24 -0500
-Message-ID: <20261221171316.1184659-1069-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
+Date: Mon, 21 Dec 2026 12:06:27 -0500
+Message-ID: <20261221171316.1184659-1072-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,377 +77,414 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiang Liu <xiang.liu@amd.com>
+From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-[ Upstream commit 61ed5cff46f4d6a3aa396f682b8284265e054a3c ]
+[ Upstream commit 39477c344da4ecc63229d9d7518857ff37f7fa96 ]
 
-kfd_signal_reset_event() picks between KFD_HW_EXCEPTION_ECC and
-KFD_HW_EXCEPTION_GPU_HANG from the SRAM ECC flag, and only delivers the
-memory exception event for the former. Nothing raises that flag on the
-RAS module paths, so a reset caused by an uncorrectable or a consumed
-poison error is reported to every process on the device as a plain hang
-and the runtime carries on instead of tearing the workload down.
+The USB GDSCs on Glymur are currently configured with PWRSTS_OFF_ON,
+which allows the GDSC framework to fully collapse these power domains
+during gdsc_disable(). When these GDSCs collapse, the corresponding USB
+configurations are not retained in USB host mode use-cases and this breaks
+the resume of USB controller from suspend.
 
-Raise it the way the per IP callbacks used to.
+To avoid this, configure the USB GDSC power states to PWRSTS_RET_ON. This
+prevents the GDSC from powering off during gdsc_disable(), and allows
+hardware to retain the USB configurations across USB host mode use-cases.
 
-Signed-off-by: Xiang Liu <xiang.liu@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Tested-by: Jeff Roach <jeff.roach0@gmail.com> # HP OmniBook X 16 (Mahua)
+Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261016-glymur-usb-ret-on-v1-1-1790a523fd9c@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The v7.3.6 tree still reports unified-RAS uncorrectable and poison
-resets to KFD as ordinary GPU hangs. This three-line fix restores the
-ECC classification the older per-IP callbacks already used, and it
-applies cleanly here.
+The USB GDSC flags in this 7.3.6 tree still fully power-collapse Glymur
+USB host domains, which drops controller state across s2idle. The change
+only switches those existing domains to retention and should be
+backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [drm/amd/ras] [tell] [raise KFD’s SRAM ECC flag on
-unified-RAS resets so the reset is reported as an ECC exception rather
-than a GPU hang].
+**Step 1.1.** Record: [clk: qcom / gcc-glymur] [Use] [switch USB GDSC
+power states from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` so host-mode USB
+survives suspend].
 
-**Step 1.2:** Record: No Fixes: tag (expected for this review). No
-Reported-by, Tested-by, Link, or Cc: stable. Reviewed-by: Hawking Zhang
-<Hawking.Zhang@amd.com>. Signed-off-by: Xiang Liu <xiang.liu@amd.com>
-and Alex Deucher <alexander.deucher@amd.com>. Sasha Levin’s sign-off is
-ignored as pipeline metadata. The mailing-list copy is `[PATCH 1/2]`.
+**Step 1.2.** Record:
+- No `Fixes:` tag (expected for this review).
+- `Tested-by: Jeff Roach` — HP OmniBook X 16 (Mahua).
+- `Tested-by: Christian Cortner` — Asus Zenbook A16 (UX3607OA).
+- `Reviewed-by: Dmitry Baryshkov`, `Reviewed-by: Abel Vesa`.
+- `Link: https://patch.msgid.link/20261016-glymur-usb-ret-
+  on-v1-1-1790a523fd9c@oss.qualcomm.com`
+- `Signed-off-by: Jagadeesh Kona`, `Signed-off-by: Bjorn Andersson`.
+- No `Cc: stable` (not a negative signal). No syzbot tag.
+- Two independent testers on shipping laptops is a strong real-world
+  signal.
 
-**Step 1.3:** Record: `kfd_signal_reset_event()` chooses
-`KFD_HW_EXCEPTION_ECC` or `KFD_HW_EXCEPTION_GPU_HANG` from
-`sram_ecc_flag` and delivers the memory-exception event only for ECC.
-Unified RAS never sets that flag, so an uncorrectable or consumed-poison
-reset is announced to every process on the device as a hang, and the
-runtime keeps the workload running. The fix sets the flag the way the
-per-IP callbacks already do. No stack trace and no version range in the
-message.
+**Step 1.3.** Record: With `PWRSTS_OFF_ON`, `gdsc_disable()` fully
+collapses the USB GDSCs. Host-mode USB register state is not kept, so
+the USB controller fails to resume from suspend. The fix keeps those
+domains in `PWRSTS_RET_ON` so software does not power them off. No stack
+trace in the message itself; the failure mode is USB resume breakage. No
+version range is named.
 
-**Step 1.4:** Record: This is an explicit correctness fix, not a
-disguised cleanup. The subject and body both describe a wrong userspace
-event and the missing flag that causes it.
+**Step 1.4.** Record: This is an explicit bug fix, not a hidden one.
+“Use” here changes a power-state flag to stop a suspend/resume failure.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record:
-`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c` (+1),
-`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c` (+2). Functions:
-`amdgpu_ras_process_handle_unexpected_interrupt()`,
-`amdgpu_ras_sys_poison_consumption_event()`. Scope: two-file, three-line
-surgical fix.
+**Step 2.1.** Record: `drivers/clk/qcom/gcc-glymur.c` only. Ten
+`.pwrsts` assignments change from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` (10
+insertions, 10 deletions). Structures touched: `gcc_usb20_prim_gdsc`,
+`gcc_usb30_mp_gdsc`, `gcc_usb30_prim_gdsc`, `gcc_usb30_sec_gdsc`,
+`gcc_usb30_tert_gdsc`, `gcc_usb3_mp_ss0_phy_gdsc`,
+`gcc_usb3_mp_ss1_phy_gdsc`, `gcc_usb_0_phy_gdsc`, `gcc_usb_1_phy_gdsc`,
+`gcc_usb_2_phy_gdsc`. `gcc_usb4_{0,1,2}_gdsc` stay `PWRSTS_OFF_ON`.
+Scope: single-file data change.
 
-**Step 2.2:** Record:
-- Unexpected-interrupt path: before, it marked the device fatal and
-  requested a mode-1 reset with the ECC flag still clear. After, it
-  increments the SRAM ECC flag first, then marks fatal and resets.
-- Poison-consumption notifier: before, it only invoked an optional PASID
-  callback. After, it sets the same flag before that callback, so a
-  following `RAS_EVENT_ID__RESET_GPU` is classified as ECC.
+**Step 2.2.** Record: Before, those GDSCs advertise OFF and ON.
+`gdsc_disable()` therefore calls `gdsc_toggle_logic(..., GDSC_OFF)` and
+collapses the domain. After, `pwrsts == PWRSTS_RET_ON` makes
+`gdsc_disable()` return 0 and leave the domain on, so hardware can
+retain state and enter retention only when the parent domain drops.
+Affected path: genpd power-off during USB runtime suspend and system
+suspend, not probe.
 
-**Step 2.3:** Record: [logic / userspace-event correctness] The reset-
-cause bit consumed by KFD was never raised on the unified RAS paths. The
-fix calls the existing `kgd2kfd_set_sram_ecc_flag()` helper, which is a
-NULL-checked `atomic_inc` of `nodes[0]->sram_ecc_flag`. No new API,
-lock, or data structure.
+**Step 2.3.** Record: Hardware workaround / power-domain correctness.
+`PWRSTS_OFF` is what allows collapse (`drivers/clk/qcom/gdsc.c` checks
+`sc->pwrsts & PWRSTS_OFF`, then powers off unless `sc->pwrsts ==
+PWRSTS_RET_ON`). `RETAIN_FF_ENABLE` was already set and is not enough:
+the init comment says turning the GDSC off destroys the register
+contents the retain bit was meant to save. USB4 domains are deliberately
+unchanged.
 
-**Step 2.4:** Record: The change matches the existing GFX, SDMA, and UMC
-callbacks (`amdgpu_gfx_process_ras_data_cb`,
-`amdgpu_sdma_process_ras_data_cb`, `amdgpu_umc_do_page_retirement`).
-`kgd2kfd_set_sram_ecc_flag()` is already declared in `amdgpu_amdkfd.h`,
-which `amdgpu.h` includes, and both files include `amdgpu.h`. A stub
-exists when `CONFIG_HSA_AMD` is off. Regression risk is low: the flag is
-the same sticky counter the old paths already set, and
-`kgd2kfd_post_reset()` clears it after reset.
+**Step 2.4.** Record: The fix is obviously correct against the existing
+GDSC state machine. It adds no lock, no API, and no new control flow.
+Regression risk is limited to Glymur USB power domains staying in
+retention instead of OFF, which is the same pattern already used for USB
+on SM8650, SC8180X, and QCS8300 in this tree. Slightly higher idle power
+on those domains is the intended tradeoff so resume works.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` attributes both functions to their
-introduction, with the ECC flag never added afterward.
-`amdgpu_ras_process_handle_unexpected_interrupt()` comes from
-`e221ac6f42716` (“drm/amd/ras: Amdgpu preprocesses ras interrupts”,
-committed 2025-10-13). `amdgpu_ras_sys_poison_consumption_event()` comes
-from `ffdab7f4e5707` (“drm/amd/ras: Add amdgpu ras system functions”,
-same day). Both are ancestors of HEAD. The ECC-vs-hang split in
-`kfd_signal_reset_event()` is the long-standing KFD contract
-(`KFD_HW_EXCEPTION_ECC` / `KFD_HW_EXCEPTION_GPU_HANG` in
-`include/uapi/linux/kfd_ioctl.h`).
+**Step 3.1.** Record: `git blame -L 7747,7756 v7.3.6 --
+drivers/clk/qcom/gcc-glymur.c` attributes `.pwrsts = PWRSTS_OFF_ON` to
+`efe504300a170` (“clk: qcom: gcc: Add support for Global Clock
+Controller”, Taniya Das, author date 2025-08-25, commit date
+2025-09-03). That commit is an ancestor of `v7.3.6`. The bug has been in
+this tree for the whole life of the Glymur GCC driver.
 
-**Step 3.2:** Record: No Fixes: tag. The missing flag is original to
-those two October 2025 commits, not a later regression.
+**Step 3.2.** Record: No `Fixes:` tag. The introducing commit is
+`efe504300a170`, and it is in this tree. No intermediate change of these
+USB `.pwrsts` lines before this fix.
 
-**Step 3.3:** Record: Recent history on these files is other RAS work
-(SR-IOV poison forwarding, suspend-before-reset, fatal-error handling).
-None of it sets `sram_ecc_flag`. Standalone relative to those commits.
-It was submitted as patch 1/2; patch 2 is a separate hive `-EBUSY`
-follow-up and is not required for this change to be correct.
+**Step 3.3.** Record: Recent history on this file is clock-flag and mux
+work (`halt check`, SDCC `shared_floor_ops`, runtime PM, UFS mux ops).
+None of those is a prerequisite for this flag change. Lore subject is
+`v1-1`: a single standalone patch, not `X/Y`.
 
-**Step 3.4:** Record: Xiang Liu already has a series of RAS fixes in
-this tree (CPER, EEPROM, UMC address-allocation leaks). Hawking Zhang
-reviewed the series. Alex Deucher’s sign-off is in the supplied commit
-message; that commit object is not in this checkout, so the maintainer
-apply is not re-verified from local git.
+**Step 3.4.** Record: Jagadeesh Kona is a regular Qualcomm clock
+contributor (GCC, CAMCC, videocc, GDSC), not the subsystem maintainer.
+The patch was reviewed by Dmitry Baryshkov and Abel Vesa and applied by
+Bjorn Andersson.
 
-**Step 3.5:** Record: No prerequisite commit.
-`kgd2kfd_set_sram_ecc_flag()`, `adev->kfd.dev`, and both call sites
-exist. The change can be applied by itself.
+**Step 3.5.** Record: `PWRSTS_RET_ON` and the early return in
+`gdsc_disable()` already exist at `v7.3.6`
+(`drivers/clk/qcom/gdsc.c:379`). `CONFIG_CLK_GLYMUR_GCC` selects
+`QCOM_GDSC`. The only `gcc-glymur.c` delta between `v7.3.6` and the
+parent of this change is the unrelated `subsys_platform_driver()`
+conversion at the driver registration site. The GDSC initializers match,
+so the patch stands alone.
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1:** Record: The commit is not in this tree, so `b4 dig -c
-<sha>` could not be run. `https://lore.kernel.org/amd-
-gfx/?q=tell+KFD+the+reset+came+from+an+ECC+error` returned 403. A web
-copy of the amd-gfx thread (24 Aug 2026) shows `[PATCH 1/2]` with this
-exact diff, then `[PATCH 2/2]` for the XGMI hive race, then Hawking
-Zhang: “Series is Reviewed-by: Hawking Zhang”. No NAK and no stable
-nomination in that thread. No newer revision of patch 1/2 is shown.
+**Step 4.1.** Record: `b4 dig` found one revision only: v1, 2026-10-16,
+https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
+on-v1-1-1790a523fd9c@oss.qualcomm.com/. No v2. No NAKs. Bjorn Andersson
+replied “Applied, thanks!” on 2026-11-08 (upstream commit
+`39477c344da4`). Testers:
+- Jeff Roach: usb_hs (webcam) died with an SMMU context fault after
+  s2idle resume on the HP OmniBook X 16; this patch fixes it.
+- Christian Cortner: without the patch, s2idle aborted with `-22` from
+  `xhci-hcd`; with it, 19 suspend/resume cycles and no USB errors.
+No reviewer asked for `Cc: stable`.
 
-**Step 4.2:** Record: Recipients on the submission were Hawking Zhang,
-Tao Zhou, Stanley Yang, and Thomas Chai (AMD RAS). Hawking reviewed the
-series.
+**Step 4.2.** Record: Original recipients include Bjorn Andersson, Abel
+Vesa, Stephen Boyd, `linux-arm-msm`, and `linux-clk`. The qcom
+maintainer applied it; two qcom clock reviewers gave `Reviewed-by`.
 
-**Step 4.3:** Record: No bugzilla or syzbot report. The failure mode is
-described by the author and matches the code: KFD reset events stay
-`KFD_HW_EXCEPTION_GPU_HANG`, and the memory-exception event is skipped.
+**Step 4.3.** Record: The bug report is the patch thread itself,
+confirmed by two laptop owners. Symptoms are s2idle abort and a post-
+resume SMMU fault that kills the USB host, not a theoretical warning.
 
-**Step 4.4:** Record: Patch 2/2 changes
-`amdgpu_ras_sys_detect_fatal_event()`. Today that function returns
-immediately when `amdgpu_ras_global_ras_isr()` returns non-zero.
-`amdgpu_ras_in_intr` is a single global atomic, so on an XGMI hive only
-the winner reaches `amdgpu_ras_process_handle_unexpected_interrupt()`.
-Patch 2 records the ECC flag on the losers. Patch 1 does not depend on
-it. Single-GPU fatal resets and poison-consumption resets are fixed by
-patch 1 alone; hive siblings stay mislabeled until patch 2.
+**Step 4.4.** Record: Not part of a multi-patch series. Same class of
+fix already exists in this tree for other SoCs (`8b75c2973997e` SM8650
+USB, `25bc96f26cd6c` SC8180X USB, `d8638610e0c9e` QCS8300 USB), each
+describing xHCI resume failure when USB GDSCs use `PWRSTS_OFF_ON`.
 
-**Step 4.5:** Record: No stable-list discussion found. Lore stable
-search was not useful; the amd-gfx thread does not say the patch was
-rejected for stable.
+**Step 4.5.** Record: A stable-list search for `gcc-glymur
+PWRSTS_RET_ON` did not find this USB patch. It only surfaced an older,
+separate PCIe GDSC series. Nothing there argues against this USB change.
 
 ## Phase 5: Code semantic analysis
 
-**Step 5.1:** Record: `amdgpu_ras_process_handle_unexpected_interrupt`,
-`amdgpu_ras_sys_poison_consumption_event`. Semcode tools are not
-available; callers were traced with search.
+**Step 5.1.** Record: No functions are edited. The change is the ten
+`struct gdsc` initializers listed in Phase 2. The behavior change is
+inside existing `gdsc_disable()`.
 
-**Step 5.2:** Record:
-- `amdgpu_ras_process_handle_unexpected_interrupt()` is called from
-  `amdgpu_ras_sys_detect_fatal_event()` (fatal ATHUB / uncorrectable)
-  and from `amdgpu_ras_mgr_handle_controller_interrupt()` for a non-UMC
-  block when poison is supported.
-- Fatal entry is `amdgpu_ras_interrupt_fatal_error_handler()` when
-  `amdgpu_uniras_enabled()` is true, then
-  `amdgpu_ras_mgr_handle_fatal_interrupt()` →
-  `ras_core_handle_fatal_error()` →
-  `RAS_EVENT_ID__FATAL_ERROR_DETECTED`.
-- Controller entry is `amdgpu_ras_interrupt_dispatch()` when uniras is
-  enabled.
-- Poison consumption is `RAS_EVENT_ID__POISON_CONSUMPTION` from
-  `ras_process_non_umc_event()`, which then notifies
-  `RAS_EVENT_ID__RESET_GPU` if `req.reset` is set. UMC IP ≥ 12 routes
-  `amdgpu_umc_pasid_poison_handler()` into
-  `amdgpu_ras_mgr_handle_consumer_interrupt()` and therefore this path.
+**Step 5.2.** Record: Those structs are installed in
+`gcc_glymur_gdscs[]` and registered through the GCC driver.
+`gdsc_init()` sets `sc->pd.power_off = gdsc_disable` unless already set.
+The PM core calls that on domain power-off. In DT, `usb_0`
+(`qcom,glymur-dwc3`) uses `power-domains = <&gcc GCC_USB30_PRIM_GDSC>`
+and `iommus = <&apps_smmu ...>`, which matches the reported xHCI and
+SMMU faults.
 
-**Step 5.3:** Record: The unexpected path calls `amdgpu_ras_set_fed()`
-and `amdgpu_ras_mgr_reset_gpu()` → `amdgpu_ras_reset_gpu()`. The poison
-path optionally calls the PASID notifier. Reset later reaches
-`amdgpu_amdkfd_pre_reset()` → `kgd2kfd_pre_reset()` →
-`kfd_signal_reset_event()`, which reads `sram_ecc_flag`. The flag is
-cleared in `kgd2kfd_post_reset()`.
+**Step 5.3.** Record: On `PWRSTS_OFF_ON`, `gdsc_disable()` clears
+memory-on bits and calls `gdsc_toggle_logic(sc, GDSC_OFF)`. On
+`PWRSTS_RET_ON` it returns 0. Retention itself is a hardware transition
+when the parent domain drops (`gdsc.h` and the comment at `gdsc.c:372`).
 
-**Step 5.4:** Record: Reachable from GPU RAS interrupts on uniras
-hardware, not from a generic syscall. KFD compute processes registered
-for `KFD_EVENT_TYPE_HW_EXCEPTION` and `KFD_EVENT_TYPE_MEMORY` are the
-consumers. The per-PASID poison path
-(`kfd_signal_poison_consumed_event()`) already notifies the consuming
-process; this bug is the device-wide reset event that every process on
-that GPU receives.
+**Step 5.4.** Record: Reachable from normal laptop s2idle and from USB
+runtime PM. A user who can suspend the machine hits it. Not a privilege-
+escalation bug.
 
-**Step 5.5:** Record: The same
-`kgd2kfd_set_sram_ecc_flag(adev->kfd.dev)` call already exists in
-`amdgpu_gfx.c`, `amdgpu_sdma.c`, and `amdgpu_umc.c`. Those callbacks are
-what the old non-uniras path uses. A search of `drivers/gpu/drm/amd/ras`
-shows the unified path never calls it.
+**Step 5.5.** Record: The same OFF-versus-retention mistake was already
+fixed for USB on SM8650, SC8180X, and QCS8300. USB4 GDSCs on Glymur are
+left at `PWRSTS_OFF_ON`; testers’ failures are on the USB host
+controller, whose GDSC this patch does change.
 
-## Phase 6: Local tree
+## Phase 6: This tree
 
-**Step 6.1:** Record: This checkout is v7.3.6 (`git describe HEAD`,
-Makefile `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`). Both functions exist and
-do not set the flag. The bug is present.
+**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`,
+Makefile `7.3.6`. `drivers/clk/qcom/gcc-glymur.c` exists at `v7.3.6`
+with these USB GDSCs still set to `PWRSTS_OFF_ON`. The bug is in this
+tree. `gdsc_disable()`’s `PWRSTS_RET_ON` early-return is also in
+`v7.3.6`.
 
-**Step 6.2:** Record: A normal-context form of the two hunks applies
-cleanly (`git apply --check` succeeded). The wide context pasted in the
-request also shows a `gfx_ip_version` / `ras_core_get_ip_version()`
-prologue in `amdgpu_ras_process_handle_consumption_interrupt()` that
-this tree does not have; this tree’s version of that function (from
-`a0b2afa4c3644`) has an SR-IOV early return instead. That function is
-context only. The lines that actually change match this tree.
+**Step 6.2.** Record: Clean apply. Between `v7.3.6` and the patch
+parent, `gcc-glymur.c` differs only in the platform-driver registration
+block (`git diff --stat`: 12 lines at the bottom of the file). The GDSC
+initializers are unchanged, so the hunks match this tree.
 
-**Step 6.3:** Record: `git log --grep=sram_ecc` under
-`drivers/gpu/drm/amd` and a tree-wide search for
-`kgd2kfd_set_sram_ecc_flag` show no equivalent fix on the RAS-manager
-paths.
+**Step 6.3.** Record: `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-
+glymur.c` shows no other fix for these USB power states. No alternate
+fix is in the 7.3.6 baseline.
 
 ## Phase 7: Subsystem context
 
-**Step 7.1:** Record: [DRM amdgpu RAS / amdkfd] [IMPORTANT]. It is the
-GPU reliability path for AMD compute devices, not core mm/vfs, and not a
-staging driver.
+**Step 7.1.** Record: Qualcomm clock / GDSC power domains
+(`drivers/clk/qcom`). Criticality: IMPORTANT for Glymur users (USB, and
+the GCC driver also feeds UART, UFS, SD), PERIPHERAL relative to all
+kernel users. The changed data is Glymur-only.
 
-**Step 7.2:** Record: The RAS manager is actively developed in this tree
-(several commits after the October 2025 introduction, including fatal-
-error handling and SR-IOV poison forwarding). The missing flag has been
-there since the unified path was added.
+**Step 7.2.** Record: The file is actively maintained (pipe-clock flags,
+SDCC ops, runtime PM, UFS muxes), but this particular bug dates from the
+original driver add in 2025, not from a follow-up refactor.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and config-specific. Affected
-users are processes using KFD on an AMD GPU with unified RAS enabled
-(`amdgpu_uniras_enabled()`), which is the path taken for newer RAS
-hardware, including UMC 12+ poison handling. `CONFIG_HSA_AMD` off
-compiles to an empty stub.
+**Step 8.1.** Record: Platform-specific. Glymur devices with
+`CONFIG_CLK_GLYMUR_GCC` (default `ARCH_QCOM`), including the in-tree
+Asus Zenbook A16 DTB and the tested HP OmniBook X 16.
 
-**Step 8.2:** Record: Trigger is an uncorrectable RAS error or consumed
-poison that leads to a GPU reset. It is not a boot or hot-path bug. It
-is not a generic unprivileged syscall trigger. It is the hardware-error
-path those GPUs exist to handle. On an XGMI hive, patch 1 covers the
-device that wins `amdgpu_ras_global_ras_isr()`; the other devices still
-return `-EBUSY` before the new call. That remainder is patch 2/2.
+**Step 8.2.** Record: Trigger is s2idle (and any genpd power-off of
+these USB domains). Both testers hit it on ordinary suspend. Not an
+unprivileged memory-safety exploit; it is a normal laptop suspend path.
 
-**Step 8.3:** Record: [wrong reset cause delivered to every KFD process
-on the device; memory-exception event omitted; userspace keeps running
-after ECC or poison] [HIGH]. This is not a kernel oops. It is a broken
-reliability contract: the runtime is told the device merely hung, so it
-does not tear the workload down after uncorrectable or consumed-poison
-memory failure.
+**Step 8.3.** Record: s2idle aborts with `-22` from `xhci-hcd`, or
+resume continues and the USB host (webcam on the HP) dies with an SMMU
+context fault. Severity HIGH for those machines: suspend is broken and
+USB does not come back. Not a universal panic.
 
-**Step 8.4:** Record: Benefit is high for the machines that enable RAS
-specifically so compute jobs stop on ECC. Risk is very low: three lines,
-an existing helper, no lock or API change, same pattern as the per-IP
-callbacks. The flag can stay set if poison is reported without a reset;
-UMC page retirement already does that, and the next `post_reset` clears
-it.
+**Step 8.4.** Record: Benefit is high for every Glymur laptop that
+suspends. Risk is very low: ten flag stores, existing GDSC behavior,
+reviewed and tested on two boards, no API or locking change. Benefit
+outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** Record:
-- For: real misreport of ECC/poison resets; workload continues; code is
-  in this tree; three lines; applies cleanly; same helper the old
-  callbacks use; reviewed by the AMD RAS reviewer; single-GPU and
-  poison-reset cases are fixed without patch 2.
-- Against: limited to uniras AMD GPUs with KFD; no crash; hive siblings
-  still need patch 2/2; no stable tag and no external bug report.
-- Unresolved: the upstream commit SHA is not in this repository, so `b4
-  dig` was not run against it. Alex Deucher’s sign-off was not re-
-  checked against a git object here.
+**For:** Real s2idle failure on two shipping laptops; mechanism matches
+`gdsc_disable()`; identical USB retention fixes already used on other
+Qualcomm GCCs; small; no new API; driver and bug both present in 7.3.6;
+`PWRSTS_RET_ON` support already in this tree’s GDSC core; maintainer-
+applied and reviewed.
 
-**Step 9.2:** Record:
-1. Obviously correct and tested? PASS. The flag is read only by
-   `kfd_signal_reset_event()`, set by the same helper elsewhere, and
-   reviewed by Hawking Zhang. No separate Tested-by tag.
-2. Fixes a real bug that affects users? PASS. Unified RAS resets are
-   reported as hangs, so KFD does not deliver the memory exception.
-3. Important? PASS. Continuing a compute workload after uncorrectable
-   ECC or consumed poison is a data-integrity failure for those jobs.
-   Severity HIGH, not a kernel panic.
-4. Small and contained? PASS. Three insertions, two functions.
-5. No new features or APIs? PASS. Reuses `kgd2kfd_set_sram_ecc_flag()`.
-6. Applies to this tree? PASS. `git apply --check` of the functional
-   hunks succeeded on v7.3.6.
+**Against:** Effect is limited to Glymur. Domains no longer fully
+collapse in software (accepted on the other SoCs so USB state survives).
+USB4 GDSCs are not changed; that does not block the reported host-mode
+bug. No stable-list nomination of this particular patch.
 
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a small correctness fix for an
-existing driver path.
+**Unresolved:** None that affect the decision. Stable-list search did
+not discuss this USB patch.
 
-**Step 9.4:** The bug is in this tree, the fix is the same signal the
-pre-uniras callbacks already raise, and leaving it out means KFD tells
-every process on the GPU that an ECC or poison reset was an ordinary
-hang. Patch 2/2 is additional hive coverage, not a dependency. This
-commit should be backported to v7.3.6.
+Stable rules:
+1. Obviously correct and tested? **PASS** — matches `gdsc_disable()`,
+   two `Tested-by`, two `Reviewed-by`, applied by the qcom maintainer.
+2. Fixes a real bug that affects users? **PASS** — s2idle abort and
+   post-resume USB/SMMU failure on two laptops.
+3. Important issue? **PASS** — suspend/resume failure and loss of the
+   USB host. Severity HIGH for Glymur users. This is a suspend quirk for
+   hardware that is already supported.
+4. Small and contained? **PASS** — one file, ten assignments.
+5. No new features or APIs? **PASS** — existing `PWRSTS_RET_ON` flag
+   only.
+6. Applies to this tree? **PASS** — buggy initializers are in `v7.3.6`;
+   GDSC core already implements the flag; surrounding context matches.
 
-Verification:
-- [Phase 1] Parsed the supplied message: no Fixes/Reported-by/Link/Cc
-  stable; Reviewed-by Hawking Zhang; SOB Xiang Liu and Alex Deucher.
-- [Phase 2] Diff is two calls to
-  `kgd2kfd_set_sram_ecc_flag(adev->kfd.dev)` in the unexpected-interrupt
-  and poison-consumption functions.
-- [Phase 2] Local copies of both functions lack those calls
-  (`amdgpu_ras_process.c:90-94`, `amdgpu_ras_sys.c:47-62`).
-- [Phase 2] `kfd_signal_reset_event()` (`kfd_events.c:1169-1234`)
-  selects ECC vs hang from `sram_ecc_flag` and sends the memory event
-  only for ECC.
-- [Phase 2] Helper at `kfd_device.c:1463-1471` NULL-checks `kfd` and
-  increments `nodes[0]->sram_ecc_flag`; cleared in
-  `kgd2kfd_post_reset()` at line 1048.
-- [Phase 2] Same call already present in `amdgpu_gfx.c:1177`,
-  `amdgpu_sdma.c:122`, `amdgpu_umc.c:216` and `:240`.
-- [Phase 2] Declaration and `CONFIG_HSA_AMD` stub are in
-  `amdgpu_amdkfd.h`; `amdgpu.h` includes that header; both edited files
-  include `amdgpu.h` directly or through `ras_sys.h`.
-- [Phase 3] `git blame` names `e221ac6f42716` and `ffdab7f4e5707`, both
-  dated 2025-10-13; `git merge-base --is-ancestor` confirms both are in
-  HEAD.
-- [Phase 3] `git log` on the two files shows no later ECC-flag fix. `git
-  log --author="Xiang Liu"` shows prior RAS fixes in this tree.
-- [Phase 3] No Fixes: tag to follow.
-- [Phase 4] `b4` is installed; `b4 dig` was not usable because this
-  commit object is not in the checkout. Lore amd-gfx search returned
-  HTTP 403.
-- [Phase 4] Web copy of the 2026-08-24 amd-gfx thread shows this change
-  as `[PATCH 1/2]`, a hive `-EBUSY` follow-up as `[PATCH 2/2]`, and
-  Hawking Zhang’s Reviewed-by on the series. No NAK.
-- [Phase 5] Call chain verified: uniras fatal handler →
-  `amdgpu_ras_sys_detect_fatal_event` → unexpected interrupt →
-  `amdgpu_ras_mgr_reset_gpu` → `amdgpu_amdkfd_pre_reset` →
-  `kfd_signal_reset_event`. Poison path: `ras_process_non_umc_event`
-  notifies consumption, then reset when `req.reset` is set. UMC ≥ 12
-  uses `amdgpu_ras_mgr_handle_consumer_interrupt`.
-- [Phase 5] `amdgpu_ras_global_ras_isr()` (`amdgpu_ras.c:4153-4174`)
-  returns 0 for the uniras winner and `-EBUSY` otherwise;
-  `amdgpu_ras_in_intr` is one global atomic. That matches the patch 2/2
-  description and is still unfixed here.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6.
-  Functional hunks: `git apply --check` printed APPLY_OK.
-- [Phase 6] `handle_consumption_interrupt` in this tree does not contain
-  the `gfx_ip_version` prologue shown in the wide context; that function
-  is not modified by the fix.
-- [Phase 8] Failure mode verified from `kfd_signal_reset_event`: hang
-  cause, no memory-exception event, so userspace is not told to tear the
-  workload down.
-- UNVERIFIED: upstream commit SHA and whether Alex Deucher’s sign-off
-  appears on a lore message. Neither was required to confirm the bug or
-  the patch text in this tree.
+Exception category: hardware suspend/resume workaround for an existing
+driver, same class as the other Qualcomm USB GDSC retention fixes.
+
+## Verification
+
+- [Phase 1] Parsed subject and body. Tags: two `Tested-by`, two
+  `Reviewed-by`, lore `Link`, author and maintainer `Signed-off-by`. No
+  `Fixes:`, no `Cc: stable`, no syzbot.
+- [Phase 2] Diff is ten `.pwrsts` flips in `drivers/clk/qcom/gcc-
+  glymur.c`. USB4 GDSCs stay `PWRSTS_OFF_ON`.
+- [Phase 2] `gdsc.c:369-380` at this tree: `PWRSTS_OFF` collapses the
+  domain; `PWRSTS_RET_ON` returns 0 from `gdsc_disable()`.
+  `gdsc.h:59-60` defines both flags.
+- [Phase 3] `git blame` at `v7.3.6`: USB20 `.pwrsts = PWRSTS_OFF_ON`
+  comes from `efe504300a170`. `git merge-base --is-ancestor
+  efe504300a170 v7.3.6` exit 0.
+- [Phase 3] `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-glymur.c`: no
+  other USB pwrsts fix. `git diff --stat v7.3.6 <fix-parent>` is only
+  the platform-driver block (12 lines).
+- [Phase 3] `v7.3.6:drivers/clk/qcom/gdsc.c:379` already has the
+  `PWRSTS_RET_ON` check. `8d4f342369d0d` (Glymur runtime PM) is an
+  ancestor of `v7.3.6`.
+- [Phase 3] Precedent messages read: `8b75c2973997e`, `25bc96f26cd6c`,
+  `d8638610e0c9e` (USB GDSC retention, xHCI resume errors).
+- [Phase 4] `b4 dig -c db9b0f6af26d2`: v1 only,
+  https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
+  on-v1-1-1790a523fd9c@oss.qualcomm.com/
+- [Phase 4] `b4 dig -w`: Bjorn Andersson, Abel Vesa, Stephen Boyd,
+  `linux-arm-msm`, `linux-clk`.
+- [Phase 4] mbox: Jeff Roach SMMU fault on HP OmniBook X 16; Christian
+  Cortner xhci `-22` / 19 clean cycles on Zenbook A16; Dmitry and Abel
+  `Reviewed-by`; Bjorn “Applied”.
+- [Phase 4] lore.kernel.org/stable search for this USB change: no
+  discussion of this patch (only an older PCIe GDSC series).
+- [Phase 5] `gcc_glymur_gdscs[]` registers the structs. `glymur.dtsi`
+  `usb_0` uses `GCC_USB30_PRIM_GDSC` and `apps_smmu`.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. `v7.3.6` file has
+  `PWRSTS_OFF_ON` on these USB GDSCs.
+- [Phase 6] `CONFIG_CLK_GLYMUR_GCC` exists, selects `QCOM_GDSC`, default
+  `ARCH_QCOM`.
+- [Phase 8] Failure mode taken from the testers’ mail, not inferred:
+  s2idle abort and SMMU context fault. Severity HIGH on Glymur, not
+  universal.
+
+This is a tested, one-file suspend fix for USB host domains that already
+exist in 7.3.6. The GDSC core in this tree already implements the
+retention behavior the patch selects.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c | 1 +
- drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c     | 2 ++
- 2 files changed, 3 insertions(+)
+ drivers/clk/qcom/gcc-glymur.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
-index 285d81a85a99d..dc38921abdbb4 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
-@@ -89,6 +89,7 @@ int amdgpu_ras_process_handle_umc_interrupt(struct amdgpu_device *adev, void *da
+diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
+index 7195d37bd7703..086c9d2081d0b 100644
+--- a/drivers/clk/qcom/gcc-glymur.c
++++ b/drivers/clk/qcom/gcc-glymur.c
+@@ -7778,7 +7778,7 @@ static struct gdsc gcc_usb20_prim_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb20_prim_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
  
- int amdgpu_ras_process_handle_unexpected_interrupt(struct amdgpu_device *adev, void *data)
- {
-+	kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
- 	amdgpu_ras_set_fed(adev, true);
- 	return amdgpu_ras_mgr_reset_gpu(adev, AMDGPU_RAS_GPU_RESET_MODE1_RESET);
- }
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
-index 0b36b689fcfc1..45d0cc8cda85e 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
-@@ -54,6 +54,8 @@ static int amdgpu_ras_sys_poison_consumption_event(struct ras_core_context *ras_
- 	if (!req)
- 		return -EINVAL;
+@@ -7790,7 +7790,7 @@ static struct gdsc gcc_usb30_mp_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_mp_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
  
-+	kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
-+
- 	if (req->pasid_fn) {
- 		pasid_fn = (pasid_notify)req->pasid_fn;
- 		pasid_fn(adev, req->pasid, req->data);
+@@ -7802,7 +7802,7 @@ static struct gdsc gcc_usb30_prim_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_prim_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7814,7 +7814,7 @@ static struct gdsc gcc_usb30_sec_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_sec_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7826,7 +7826,7 @@ static struct gdsc gcc_usb30_tert_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb30_tert_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7838,7 +7838,7 @@ static struct gdsc gcc_usb3_mp_ss0_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb3_mp_ss0_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7850,7 +7850,7 @@ static struct gdsc gcc_usb3_mp_ss1_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb3_mp_ss1_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7898,7 +7898,7 @@ static struct gdsc gcc_usb_0_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb_0_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7910,7 +7910,7 @@ static struct gdsc gcc_usb_1_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb_1_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7922,7 +7922,7 @@ static struct gdsc gcc_usb_2_phy_gdsc = {
+ 	.pd = {
+ 		.name = "gcc_usb_2_phy_gdsc",
+ 	},
+-	.pwrsts = PWRSTS_OFF_ON,
++	.pwrsts = PWRSTS_RET_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
 -- 
 2.53.0
 
