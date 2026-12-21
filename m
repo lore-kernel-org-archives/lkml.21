@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864519;
-	b=0xCG3I/235Gspt+GAYdqY0K4ucLjSL/Qbfns6nsJvqZ4ZQkaXRYb7hHjuuRWEcRKp2kP
-	 8N9BWlgMIZ5aCFs/eq9FLau6XXdHPSwgTzRvwWe9Ve7fW8rQcatvKV2dvn7zBWQ6ymIyy
-	 lOo8chYvRRAYiKNfa7WbOWJ6TbtEOJXFjjDIs/WmqV+c6efSMaA3sIf5WcK5bsfn9/A2h
-	 4SabZKGgmnGZ563Pjiyh41MQZjFCyay/nOvOrQ7/3dfCeDru5qeRUiRQTq0EOmn05/dLW
-	 l5orQmCAsre32MyJCmvopRyuk2IQQ1NJP98LQgxe0c96kXDcEMf0HJiThqcCeX5trhw==
+	t=1797864522;
+	b=FEiqXDn5k6z/G/1WIUurd4C6H4Sd2CKB6WlVhYOTMy7ah7pc7ma0R5Zy+vPgxbs2ebiL
+	 Nn995DsATbL2Vnu1+7ZOvgouDFpPl12pXfowuRoz2b17JiLAHsUMgxajlAEWuc/iGgSag
+	 Io+gkC11hjaJyqqNcSyW9Tcf9r0m4igceMK0osrCb3xPXXvNwC0ckbUqsP+M1AF+UlCVc
+	 rqoARqLPGIFe5fqhfBbedDn54hwgvkAeSSQ8z5tNk+5ZyMeRGH1SpNPBu1snu7Vm2A2XG
+	 9SRI3f0xK24uwn7IQ5cbjLdS8zvKWLK8sak/dpoozNRtiKN1a4uYuB7aYPNQozBjgxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
-	b=hVKJjWv8r5oVi/T1MpTeazXbfK4nhyReH/cSWXNgTeNPnxmzQIE/9WkT0ODVC8Il2AAn
-	 2AejVl7maBLPAje0fCC3H3J/ykEx9Fqfl2snmh6eBZgMel+oxwtk3A7uh8W7R6SODxZkS
-	 Mnwjt5fDSNGcRGGOKywu96191lgtyf4JUn4fqC2SlXPpbGGWzfp4jaZZ0/GVILoQg25S8
-	 kjuUsadut3YdXjBVFmbIZJa6vsdrk2gWdEwMrKSWZsjavYZfoMxmu79EsFQ//ZORXgYli
-	 m4TfpvhntBrd2KuMs0JnjByefAPsqP/uXPKaFLxrp9lTHsljEF3av1TuUzi8LZF7EyA==
+	bh=zQBrY0frJpL6aSLfxZoSftaREGWQ2ja4mjJjBE1Cw5I=;
+	b=pBb0uFSB8ZyjjxddHE4PpMRnK9UVPuuRWQGkB79iW85ZzUazYG3TSq6AXSVNbcjsRMcw
+	 7dh29cy4H4J5vDW551EZWXIC3DUbpJY6v/zDJTAZZLthf8bAeqZOeyzYVnrlrmGwC4Hmo
+	 3BXOhuFsdsDaf0APegk0U2sntQ1iHfwvlhmDX/5hXVRMKhH1XslWRRG9mQm5KBfJIiVhI
+	 WmV+rumST3T+gRDPsZDO3wF/QuEX5V/+cHHq6Vy8kB6rrB7kYEiPI62nNRNlUILSPMDbD
+	 dhWIMLoLqFRwkdb9cSe5fNrHh9KixqLycTIcl+XeDJwQLdnUu7LEJlyowJeiht23zQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="MRK/1aSI";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sZ3gU606;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863B3606A338
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:48:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 863B3606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43804606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 14:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43804606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MRK/1aSI
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so6121425e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:48:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sZ3gU606
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso40897775e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:48:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797864518; x=1798469318; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1797864521; x=1798469321; darn=vger.kernel.org;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
-        b=MRK/1aSIHAOLT+3hvFwIqdG1L0EHMNrhb8UpHg6R7qP0+utP3KBKlDkau58NfukvcF
-         wYYtdigZxX04r418JCorkWe/ggzKucAMYT738H9J8kBEvIWcovEwsaLiAfzwisY6Jqt8
-         z/2m/0psWm7p+LucLcvKByW5MGUP/FgbLomdU=
+        bh=zQBrY0frJpL6aSLfxZoSftaREGWQ2ja4mjJjBE1Cw5I=;
+        b=sZ3gU606AoSmw3mQ3uFga+t8dGa1oDwGRAlms0rhexP6tnOrR/ZHQiAFTvYtS0qwCc
+         OhQ40P3/37l/T75ZodCNic1AqlzOKOSa/KTrsCDdczzbeEtoQDZV87kfslQHppPxFCsK
+         OuF0ezZ5jcFAh1L2fkLUX5ogBgK1MBthVbjPY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864518; x=1798469318;
+        d=1e100.net; s=20260707; t=1797864521; x=1798469321;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/6BiWaNrevRMrYGJFtyiQK+U5gmvWkDt4NEJqmtZ9cs=;
-        b=S/Jv1RtITz8wPp6EGZYk1lkjakkouVfXkUhl8arCM8169qsOgn6ruUn43dBl2WVnKa
-         i7KxPBpS1NX4IDYMzf8CDGEtzKS10vjvoKWKmx/6137cVAzfjhVXnuNl9WGOztOcNENy
-         BdbN0C6n5KYRNJ89NlGCBcJ8IueBKn32OtmcA8jyXbEQ6JuagqIXlfFjbBYJIyCPZhO/
-         ajWUZhbXoS9KeOUO8dULoERfsXxNl3ShRp7j+YSAaYk+kpKXTXdFSVuGw8pNUEiV8GoX
-         dQGBqxzmWYDrRtVdF802eHC+ujE1Fuca4GD6wj7QA1ZdPG6mfCen+Od0DQQmmTs62dU2
-         lDkA==
-X-Forwarded-Encrypted: i=1; AL+hErGFSIRyh6DySWSch1ZWZQnJYFI2DvMya3uQoKR8Ea6TRz6vB+sdd8xMUs/+KwUiowb9r3ZPJlxSxDV8lyw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXz5HsWG/dmMUMQeFpBjReoPaqXw+HbmMPJRpFa9MyU3I8nHCu
-	vrI9FIW0hzhOUm2XCxct/tp5R7ii83pJWH6yZUps3f7Xh6gJEuKPo99QGuuyTWmu5LE=
-X-Gm-Gg: AZFdTZfwQyU2i1KNVQWvpMKZC3R3zXycspxhLsjU41Vj+quyVdyjdn0aT/0V3ecX/3Z
-	SPjUXHtsxagd7mmjr5429pC8/yorm7ZYU7h5EWU+Yol1Fcctcd5YazvdMKwpq+iQFBVXr+Elq8V
-	3YlRUWAJvbXR0cT8E94jRqWKs3O1bMphgU9nERfmzqGOepEfZagSWbobGus8h0bMBPyAGvfm6R2
-	TAFuYWCNdlLg1PCqoQjSU/68Gydp8HcCiWUFSUJHJndQw/gc3h1Ke5fpQXaTP98NjMM5Te/YXgZ
-	yPE/pYnakP7pEjsE0u17Y1PZ73lziOFo3LqMCiU9Mtl8NvlaaUuDpVs8QWI018z4GonOWvZBthT
-	nOMs5ZqYUzEQsTxVSrOLvdpHyRl/GRWcU6zfxNgVZ59BU1jgWD3/7zghERhcyUYJasuOYcrJdwk
-	uaTjE94ohiGW4WNy9uiLQcfq66ba28y/eYQA9tuu7Fz0UsCQhsWE4iiLh1BTA3v3Ugsyqut6ePa
-	iu4dG3cf9QrQp0bogczh/N0SVXw2KQLGhp5r+oi3Jlo3kvEtDDq7XnhYz6mblp7rvbjSj4eA2bt
-	jtZexribwe2AFrpmZLtnmXjUIRmDnHhkTfDRLn2CqOje6F0nvqGQizEPx00Uc/6TYEZZMEqKH+J
-	JnXmyGHVdMvAMQVtDknbdVDRy5Ddu86eD0L8T1noS100N1qK3UtIzCiAAnpFlaGBSZd1ifwaTFV
-	mjWNOsKnpLqEibO2zqJWw7HzP7ByK1E5+F5fru4WClwjdHW+7ikX3T/VW0Zx+zeQZHIe3othGUM
-	ZNc9xPYefZFCjh7okLFc6UYMcl0k7I=
-X-Received: by 2002:a05:600c:8716:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdb256b3b7mr115031125e9.28.1797864517875;
-        Mon, 21 Dec 2026 06:48:37 -0800 (PST)
+        bh=zQBrY0frJpL6aSLfxZoSftaREGWQ2ja4mjJjBE1Cw5I=;
+        b=mMmzF8qJ0fpJBYC4ofj8LCNSyAI1t5ktyGVGzILpal+fNQDL2oCmX7Aue7owE7CEqu
+         Mb6allmxKQNw26THuwf1uLmNndhY9l3BvZ0HAhUHMMbVxEgkMGVP9lsLg0sFmx07CYHq
+         3TBTKQBqTlvcpyb6dzt3zjd2AjFULyG/ykF9gCSAn4ftUHyh/p65ICqmL/TI3JGw9Wfe
+         SfcWdHSh4DY8vnQnUNa7FKPMG08h9DLyy6GXb9nTj0TAMhAJS2lr4XrmqT8IaBhz0ML7
+         5fTMYNz4AE38JvROwNN1wcMuhWh4TNZi5GVOXNHUIL6WwiDoZE3TGPnZ2HNV4kk2phrw
+         xzDQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhLhXAgzNqPhAemnZXv0rDU6lI/APATXsytY1kDaJG83J5s+eRzx/5ehcifSNNVVmVvRbYudWbjkt7M0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeJ/WMO5Xj9TUUydnI65+cTpxT3TmluAXH8vLVTeBNQ4T1ji/x
+	6CRI1ajviM0OxQBy/QYoH6bhsJPyXiDIpFKcjeR92n8HMnPLBUiYu9jwLOMwWHiRFbg=
+X-Gm-Gg: AZFdTZcmthbp9aMuBsWiLn/5FN/4+f18EB1JklEBfmOW7yw3c8Sj5eEeWJYq57/4idK
+	OphS7P/cW6PI6+V2vloGvNbLTmUhngNf4R9LWlNcqxGI8uy75e1+rsDf4XTLdNo/ZZjB0ype90a
+	dryM1H4qDhG/iXoIHyIXDsPFCeC15njcSnTF7QlX5mRRmzHM4Pzcf9sa8v1yglF4PJ/YN45lYL6
+	jaHn3Feg74U8AU3NZ9Jr0EXyHanMY0QacmrgaQtnkZonfpWnYKrLNRBRasOTNJ1BKWHRKshjPgp
+	SNgWQp733ubTiPnIxfgosVzrf5C33W/N6JLeYi4hiPO6lEE4g0ILVM5QJ7+AgxOtRaJ83/VAarP
+	xeQGCAxlA63PrClZ4EChyhHKz4bkU7nbKrBU1PD0AFZwm8tlUJJRdK2dPkjQQEahCZJtMzFEzNB
+	imQ1LtTCucyRvvNB6VqrEjeGDb1VsnjdXyukxYQy7lCo+mBWndRr6RwDW49RpUmaSKvWM0Hir6k
+	nZ+CCzyuZUG2ImW/FEO+KjPSExga51CsfzszXtD6nkt+MTdjbXcEka+AT2fxHmLsSdpLiL9nt4Q
+	lQkPPaf6OwPJVlAYJnMBIWZeqtZIGeEMKWMf1GhA1M8v8fGY0j+EkdK8AphoJ3bT2NTqwAhinN5
+	y4WPPVEaD1Fqbx6OycJK59W1LoOWs6BWCOfcLrIp0MKGMTrjSKrFuG9BMZVj/fBMIGfvySGxT3M
+	0OjxOi/gqMX3VyEaF06eX82pXVsTDrropuxJrxlsGy+MbOBMC3EJVymPPKweknnoDhsb3dKQgpA
+	2z3BfXX5KlnoX9RbfdAnvfcW9zGw6o=
+X-Received: by 2002:a05:600c:c171:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bdb258b2a6mr105881735e9.26.1797864520602;
+        Mon, 21 Dec 2026 06:48:40 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm173220215e9.0.2026.12.21.06.48.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm260144255e9.2.2026.12.21.06.48.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:48:35 -0800 (PST)
-Date: Mon, 21 Dec 2026 14:48:32 +0000
+        Mon, 21 Dec 2026 06:48:39 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:48:37 +0000
 From: Chris Down <chris@chrisdown.name>
-To: Li Wang <liwang@kylinos.cn>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	German Maglione <gmaglione@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: miklos@szeredi.hu, gmaglione@redhat.com, vgoyal@redhat.com,
+	stefanha@redhat.com, eperezma@redhat.com,
 	fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
 	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
+	liwang@kylinos.cn, kernel-team@meta.com
 Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
  sends a FORGET
-Message-ID: <ayk8QPrCeYOV1PZn@chrisdown.name>
+Message-ID: <ayk8RbuDZdUL012q@chrisdown.name>
 References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
- <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+ <OS3PR01MB10251C872AA0E03BEE6F52BD2E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <ayLhBzc-b5uZvNlj@chrisdown.name>
+ <OS3PR01MB10251BE5282C15DAB7DB74745E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,37 +105,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+In-Reply-To: <OS3PR01MB10251BE5282C15DAB7DB74745E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Hi Li,
+Hi Jiaming,
 
-Thanks for the review!
+Jiaming Fan writes:
+>How about splitting this into two patches?
+>
+>Keep the minimal fix for stable backports, and then unify the two paths in a follow-up patch.
 
-Li Wang writes:
->The worker allocates all virtio_fs_forget structures from deferred_forgets
->up front before sending them. For the test case mentioned in the patch, that
->could mean allocating up to 200,000 virtio_fs_forget entries at once.
->Under memory pressure, the worker could end up waiting for a long time.
->Instead, we could allocate and submit one at a time, since the existing
->logic already handles retrying when the vring is full via the completion
->callback.
-
-Agreed, that's better. I'll do that in v2.
-
->During unmount, virtio_fs_conn_destroy() sets connected to false on the
->hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits
->on in_flight requests, while the worker would still try to allocate all
->those FORGETs that are going to be dropped anyway. Under low memory,
->unmount could end up stalling unnecessarily while waiting for allocations.
-
-Yep, good point. I'll make the worker free the links without allocating
-anything once the queue is disconnected.
-
->Inserting new forgets at the head of the list reverses the order
->compared to eviction; preserving the eviction order might be better.
-
-Will do :-)
+Sure, that sounds good to me. I'll do it that way in v2.
 
 Thanks!
 
