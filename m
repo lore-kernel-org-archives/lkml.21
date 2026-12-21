@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863548;
-	b=eolTtNYWSSYi3mMczR83q3qyu2SvbJVsPE0UjmzU1ck14EjWqRPbhMkl1MN4BkOwE+2u
-	 NWXgM3mpRnw/7NpLcwaMYzufeSxdDC6DDDn5Oeln3jC/cRToCcf27CCSUnUvZdv6d9q19
-	 LXyGIHuOX81SiMpXfo67oQk+Yy8kk4fHJ9eQkg3XT6+U3k+ngpSztbnkzDwDaPnK2lYR6
-	 O/Mqgh85Hojdt9027aL58S8oXtfWA71ylxBqKM4JdaZe7XIhu7Lvo/lhfA9yLeNpjsuyk
-	 0pS5I3jd9kn84JNixDxP9S1FBGlU8dZBAeetCLmiKmI30kUY+I1+cRwlSHmf82n12sQ==
+	t=1797863547;
+	b=oRMXOan3S0waERqXiPpeJ7Gl4USKmbSSZFz1s6ip47qbRBdqb82INIrYsuqqWzGdsHpx
+	 Sk2CYl9/me2jbs7b7JVJW63J1JsT47/B3u7HT2WrO/PqV9I++6SEeyP72T/fOMRWWDtiG
+	 1BtH8l5kWM3z19PgSZtBZkn2+THkMeMtOz/4GSOeTTOYn7yPKF5UwBBjmPJDq4bJ2fmKx
+	 AZ7S/IP+2bHFpcWJ4qd/3srB6+vWtxdUPu+gEP7jBTzLqQA79nYk6xeLZpO+7BZUTTQv7
+	 yoCH3Gojx0IyYr+Wt8pWW00x0TkMoxWA+bJf9FZBBj5xeBLs6yxatwIE/DVh7/nzApQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863548;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LNCLEk2uelDgbSqdUNth7c4FNXzhCOJ8DiUzu+SLVww=;
-	b=D0+Svbutlv4RH+PnC+ndLfIjXCW1Vg4ewaSNu9B2Xy2smF0WQuLBbywsF8AXpE+SGhMz
-	 OesiGROM22J8dKROGE1BD6R3Qb+hlAZJvpRjhPOfYuqICCOk6DAjjD+yYx8QGNG+BCmr0
-	 6yxHbLQ1tC+AW6iUwudmlRdZMx4cOyg+JG2T75b7kET2X+e4v1zMZmr+D8/paRzTnWLqV
-	 UDP8uIkRYkP6Dt+dpSJkAuGt95vjFNxGeArOEjJMUfvIazwIfO8O9CrepytCMvhOh0fVV
-	 vj2R7rUoGiZ3QMTpNHlMFHpDPCn/XbHISnDEhKWgwZFNLY+R0gqqLIGW3jDaQiwJOZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863547;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=tL/boAtoeCO5SX5mP3EhSsb8o4kRmtkwi8PtZ18LWT4=;
+	b=xF3HF7ZcuDCUS6jAv0TQJmRhcVFFjyYmcIuA0PTjG50VGBKp/bOACQMepxVoDPHJ9Tl/
+	 KqyGXZxlyodiU3+FQAsiSPvcHlSxJMTyULyFeB3gLcwe8CgCWkOrPq3fKZVOzWmrYA9oe
+	 CEMnTxWMhwtNfDORzg7vn9Ojt6jek3H+XIr5CNB8H1XAggeiQ33IlKrQ4RASOezqQDvxk
+	 IPhZJiC/+ppGuglOzOLD6Jv0GSB5trQFRfqa9O0v3GByCGKIYeEu0WnAyuFnLL2apDevk
+	 6CBennEC8n/byxYkRJFrmN7O/u+QX+VM9HSgaDxPBMN7iyfZapy5R4wayREa5Zbd+Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TIE2luxy;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uNpZBAbt;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4383F606A682;
-	Mon, 21 Dec 2026 14:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4383F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206C4606A33B;
+	Mon, 21 Dec 2026 14:32:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206C4606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TIE2luxy
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUJee1488891;
-	Mon, 21 Dec 2026 14:32:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=LNCLEk2uelDgbSqdU
-	Nth7c4FNXzhCOJ8DiUzu+SLVww=; b=TIE2luxy3qlC6/IxzsDxP7mmqggBQM/nE
-	+PVFArOM0jdcLYqCVa7nyhsOBEMfKfX079RtPudNYw0tY03NI6Wm+kOIfaOUWNRB
-	YKjNDTXRsMj/GMX5E02usq6T0CQReVUtl+VL6b5V3iEZotWRbIqDxaCJaGjfpv/B
-	4zb+TFdoiX1RyBclpngCASauK0TyQlPWYGaoitUdy9BZSNxvGQ2suiZAXSupvxOC
-	MO0wBcBGtS/tkz3CwvLP/JuosiJ0HaanVUiOFBqJHGYlXZYGes6WZeV1gyfDSpDZ
-	g298evtyOL1BI28qcS2MVoTzhMknVKIgXf02zv9eHKFG/n+5xfShw==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uepaee-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:32:09 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYDT73214301;
-	Mon, 21 Dec 2026 14:32:08 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pw9t8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:32:08 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEW6gB66060720
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:32:06 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D769A58063;
-	Mon, 21 Dec 2026 14:32:05 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 63D105805E;
-	Mon, 21 Dec 2026 14:31:57 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:31:57 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Vipin Sharma <vipinsh@google.com>,
-        Raghavendra Rao Ananta <rananta@google.com>,
-        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
-        Josh Hilke <jrhilke@google.com>,
-        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
-        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
-        linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 02/15] vfio: selftests: Enable builds on 64-bit PowerPC
-Date: Mon, 21 Dec 2026 20:00:56 +0530
-Message-ID: <20261221143109.90438-3-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uNpZBAbt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 706401A1B86;
+	Mon, 21 Dec 2026 14:32:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 45B1160360;
+	Mon, 21 Dec 2026 14:32:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3D54E103C100D;
+	Mon, 21 Dec 2026 15:32:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797863540; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=tL/boAtoeCO5SX5mP3EhSsb8o4kRmtkwi8PtZ18LWT4=;
+	b=uNpZBAbtOMdwTMc48mTH7uXvPa9VEgMlf8qSnZpVOwEfoGj5kc7UYCDlL2R6xq6XVAFxs4
+	AaoX8TtMfgz8FYMA4ZcnrJGeG0teTtj0VdjGvcl7XEK5e7ULkE1njqLDh8vbLwFo0I+TvL
+	Eks0+4bCJzvbXH1yP1XR98J5szpUTzx+g1Hd+EjKY6WUt/WAWzdjKSuDwslRGXE/YpBcY8
+	DNqUbwP5SWSDZmV+e5D/MyVs4dsNECPmpQ6aQorpdy/KJCwYqzYAyC/pKerdbpIY9p1q7D
+	Kut++cwarjyiHTTzCOcEjVDnzHrSvh1CaQ4EQ4+2yLg5+fEZJj5fNAn7d2Ogng==
+Message-ID: <dd366a4d-1ed1-4afa-808e-e46da7da0a77@bootlin.com>
+Date: Mon, 21 Dec 2026 15:32:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,99 +62,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v4 9/9] net: pse-pd: tps23881: Add support for
+ Vdd and Vpwr power supply
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261218-feat_tps23861-v4-9-932bd38b723d@bootlin.com>
+ <179772819554.3147.14542256444955895857@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179772819554.3147.14542256444955895857@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX6LhXoAHUH3F8
- 545xxYWdUWliKlqp16nFkmkcDRge7PQttkU//kaxozAKh4Se0Uzy0QtATImrx4fenFxk2N0Q2EL
- s8vhpaOAAkCGO0DEqxnrUnYEQSIHRmkjFS/YQkLYgtlCJLqoxjbCgVJSC3zNuJgdfRA55oKC8y0
- KDgydHU29zlnYizWkEJ29VbA8WzCkAUPpKVZkZsJyVZl/vILAjmy6PLAnydsuJ71imbMrkxnbuF
- CkaGolPfWkM8jg6De3OFysLML3rj9SK01LM/3b4HA+w8zf1e5AZpu/hqkrYd65MPqhN0vZYuwe4
- ty8ylilvMklURCgTeHIGRo5ucWCJ6BKlB20+q8RRduAFjhxYZxztwEYPBDrNdWkE0TJZdRN6tJg
- xSXCFyTQCKWkwnfDjavNvlC4Ygq39UH9z09+RMCSxPfe5/gKEtXpY0I2sIk681227hyK7+a4qUK
- wtEnNKSBasYikkWdsRQ==
-X-Proofpoint-ORIG-GUID: GpYvoJ0hTeLoFauyl8ZGEPTaqpBEkY4P
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b293869 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=Vu1wAlFlbJJbBKdc7eAA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX57g/Cs4vrlfJ
- FrbK0pe3rP1fpm5chJwZLJ3/UZJddV70PxNB2rBEz5++rVo7j2XonCVYVQfdeB7vmsPgL9KIG/C
- Jyd/VfQhGdSxpJyvn4rHpI/+mpRhRnM=
-X-Proofpoint-GUID: -2TLaO3tR8GGoxkIFDRMPxFPu4E6NLgZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1011 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
+X-Last-TLS-Session-Version: TLSv1.3
 
-Add 64-bit PowerPC to the architectures supported by the VFIO
-selftests.
 
-Since ARCH=powerpc also covers 32-bit targets, probe the effective
-compiler for __powerpc64__. Account for GCC and LLVM target selection
-and report compiler invocation failures instead of silently skipping
-the build.
 
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- tools/testing/selftests/vfio/Makefile | 41 ++++++++++++++++++++++++++-
- 1 file changed, 40 insertions(+), 1 deletion(-)
+On 12/20/26 01:56, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] In tps23881_i2c_probe() (drivers/net/pse-pd/tps23881.c), VDD
+>    and VPWR are enabled unconditionally through…
+> - [Medium] net: pse-pd: tps23881: regulators enabled before reset GPIO
+>    acquisition
+> 
+> --
+> 
+> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+> 
+> This commit adds support for the Vdd and Vpwr supplies of the TPS23881.
+> Probe now enables both with devm_regulator_bulk_get_enable(). The 50ms
+> post-reset sleep also moves out of the reset GPIO block so it always runs,
+> now that probe can power up the chip itself.
+> 
+>> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+>> index 1b868e9aa3be3..de78cca508772 100644
+>> --- a/drivers/net/pse-pd/tps23881.c
+>> +++ b/drivers/net/pse-pd/tps23881.c
+> 
+> [ ... ]
+> 
+>> @@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>>   	if (!priv)
+>>   		return -ENOMEM;
+>>   
+>> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+>> +					     regulators);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "Failed to enable regulators\n");
+>> +
+>>   	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+>>   	if (IS_ERR(reset))
+>>   		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+> 
+> [Severity: Medium]
+> The supplies are enabled before the reset GPIO is requested. Is that
+> ordering intended?
 
-diff --git a/tools/testing/selftests/vfio/Makefile b/tools/testing/selftests/vfio/Makefile
-index 2c32c48db509..0dbaed5eaa91 100644
---- a/tools/testing/selftests/vfio/Makefile
-+++ b/tools/testing/selftests/vfio/Makefile
-@@ -1,6 +1,45 @@
- ARCH ?= $(shell uname -m)
- 
--ifeq (,$(filter $(ARCH),aarch64 arm64 x86 x86_64))
-+VFIO_ARCH_SUPPORTED := $(filter $(ARCH),aarch64 arm64 x86 x86_64)
-+
-+# The top-level selftests Makefile normalizes ppc64/ppc64le to ARCH=powerpc,
-+# which also covers 32-bit PowerPC. Only build for 64-bit targets, so ask the
-+# compiler that lib.mk is going to select what it targets. lib.mk has not been
-+# included yet, so mirror its logic: it assigns CC unconditionally, which only
-+# a command line CC (or an override) can beat, and otherwise uses clang with
-+# the target of CROSS_COMPILE or ARCH for LLVM=, and $(CROSS_COMPILE)gcc if not.
-+# lib.mk appends --target= to CLANG_FLAGS, so the generated target comes last.
-+# The flags are those of the compile rules below: a command line CFLAGS
-+# replaces the CFLAGS assignments of this Makefile and lib.mk.
-+ifneq (,$(filter $(ARCH),powerpc ppc64 ppc64le))
-+ifneq (,$(filter command% %override,$(origin CC)))
-+VFIO_PPC_CC := $(CC)
-+else ifneq ($(LLVM),)
-+ifeq ($(CROSS_COMPILE)$(filter powerpc,$(ARCH)),)
-+$(error Specify CROSS_COMPILE or ARCH=powerpc to select the clang target)
-+endif
-+VFIO_PPC_CC := $(if $(filter %/,$(LLVM)),$(LLVM))clang$(if $(filter -%,$(LLVM)),$(LLVM)) \
-+	       $(CLANG_FLAGS) \
-+	       $(if $(CROSS_COMPILE),--target=$(notdir $(CROSS_COMPILE:%-=%)),--target=powerpc64le-linux-gnu)
-+else
-+VFIO_PPC_CC := $(CROSS_COMPILE)gcc
-+endif
-+ifneq (,$(filter command% %override,$(origin CFLAGS)))
-+VFIO_PPC_CFLAGS := $(CFLAGS)
-+else
-+VFIO_PPC_CFLAGS := $(USERCFLAGS) $(EXTRA_CFLAGS)
-+endif
-+VFIO_PPC_PROBE := $(shell echo __powerpc64__ | $(VFIO_PPC_CC) $(VFIO_PPC_CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -x c -E -P - 2>/dev/null && echo ok)
-+# A compiler that cannot be run is an error, not a 32-bit target.
-+ifeq (,$(filter ok,$(VFIO_PPC_PROBE)))
-+$(error Cannot run '$(VFIO_PPC_CC)' to detect the PowerPC word size)
-+endif
-+ifneq (,$(filter 1,$(VFIO_PPC_PROBE)))
-+VFIO_ARCH_SUPPORTED := $(ARCH)
-+endif
-+endif
-+
-+ifeq (,$(VFIO_ARCH_SUPPORTED))
- # Do nothing on unsupported architectures
- include ../lib.mk
- else
+Ok I will respin and change the order.
+
 -- 
-2.54.0
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
