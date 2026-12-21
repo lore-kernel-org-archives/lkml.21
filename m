@@ -1,56 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873955;
-	b=5GtvDFpQWCtPgMEs9GoeYAo6tYQ5+d3EAEQmKN33A9awP6t10dd1mKyccmjw9RQGEc0P
-	 XgFmsTDQYu7rB/jwOxjzgko/B24mXG7ii6BkkNfqM7p7SOOTFgxzhQZdGfmzqjFBekvvn
-	 7hATXYMHnPTEbJvZ3RrmrKViZ0+vHDcXPiGRQB6sysvRKOtDvnVT0kWmIOIuVGHrthqed
-	 TA12cGN4YKwQOJ7gAyO4gb+/R0+z3yYz2UPPtKNaRVxbn9kYSaRF/aBbrC+7elo8XwvTK
-	 tE6MqlupltGGxRo8O3dazstSgglqbhs8d5sEwd/S40/yKYmv9gakUSOj9CmgMvfE4oA==
+	t=1797873961;
+	b=gAz7W1xgpONorQoprUHpnovRSN+NwtnSuHsK8GAI8vm0HsRIg+CXRi55wTpaBR5kthIe
+	 T6mpzgUrnKh08FO3B5Be30UQMBqmdcVYbxruC3SFysoO+pMQgjbC25ZmmQu8lVhDBLV10
+	 gv10z+YjMeKUdV6wmd1ZTEXnCYvx3vFS6S6jnm0vzlyw2UdJ76Rfcuua/k9UB2mMcyFjf
+	 h9hjFwQfzL7rlTSJLjo11z/RrvtaPcgduEyDC2tvVn0+4DP4so4oFAtGXbKZ91zxDBQ4r
+	 P07z/UCHyuBy9TtgdqaOHmgjLZzqgozop1V61W652yVKULcPL1UK+RlKIJ9RRMLj8mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6eRsjzALgtzMHmh2MJ5P9nS7Cuw3mdcIgheLUV8r2Wo=;
-	b=LOUzfXBrhkKZIq+v27XgAK490jN1gOlKkK+jxCjCBuyB6pcCHP5D/NV7Mei8b/pgWGU1
-	 DisrCSCG1VfxulWhxYqdzN6tvN3AGKGKl7PgtkFaZgPRiqN+pr9Vap+HN0Yf3EaY4YGhE
-	 gD8KwlgnpzjB3y4GyxPUEd97t9mHGuuUKzvv/TNEXrCBEPIA+Jw+0nuct164Bn1dWG6m+
-	 0JYBU3IOXYPRK/A2b5yNixYnYaqDWufNzY6u/NmfnK01b5bwVn9rJE3ovFH+WKs98CbB/
-	 Ln7u3iAGwt/TRqzQdGK0fCpUN2D8WJSjNYyNhM6/L9ami54e7Q+8X5+xHTAmWdwGFgQ==
+	bh=uG2WiN1qQPgI7FFLF1XeDER+TE5OhldUFKEoXhl6lVc=;
+	b=vX0S8Cx3lD1xWM+aT4CUO/elQWAmLqWx+qPanjILGzWodZMWLYD8nZlZE5UiUOrj8j03
+	 egqYvafr5pulzGB6uz64v3cX8/r3jI7JpCGpzUJWhX4hRkKvxUqHkKAIrF0+LXH99nWLt
+	 XctBjIt6QmgmhENGrt+lVmJtNnfzwuvDvITgfKLeuZSGPssrQ5x+2RPArwgzCe+/PQ5su
+	 ac+dpgeczSD/3NdZfDDSLk71Pjv/zPfAMUu4AasLl8DUQ85PntvdgLdKGE+t6D19iKYpY
+	 ym7llRfxPv8HRTvxG7/BO9NlfjXt8sWc4tqiyXz8vmwuLOAI8xle0OhTdE5+74M2PsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qn+ohnNK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH+rDSaS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06CF606AB0A;
-	Mon, 21 Dec 2026 17:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7684A606AB17;
+	Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qn+ohnNK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCEE41F008B3;
-	Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH+rDSaS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 342A11F000D9;
+	Mon, 21 Dec 2026 17:25:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873955;
-	bh=6eRsjzALgtzMHmh2MJ5P9nS7Cuw3mdcIgheLUV8r2Wo=;
+	s=k20260515; t=1797873961;
+	bh=uG2WiN1qQPgI7FFLF1XeDER+TE5OhldUFKEoXhl6lVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qn+ohnNKMXRX28B+7pYnXP9vl6pegZRKfuAS2EacrlvK7KQjfaBoo6RPCsJaCKkWU
-	 XcPN0OBC+moGl5B8dtipX91Zjhggj/NcFivwuv4sI+0p7Vgde+QTy/P8y9fuDWnJFL
-	 NuizkHUvtgkGBzjBEvowCMzDvrgS9ctnxHeHuS234013neaSxuhgWx6ERnGU/Dd/0M
-	 xac9cgIREwNaAiVLSN2HTraC7apr4qgDWpdv8AVx6zsC3/W6Yl16o/0jVZwjKBhvpW
-	 jv9mayc2oqj9Z81n1Qy5PiltQ8ebiB8QSnLJu3eIoC3xfD4sPXvCPvzwFu1m4OkGz6
-	 jqCdRxhARjCZQ==
+	b=NH+rDSaSegyN56XXa/VKx6hNqzohbwbSVBKYNpLMODptxvvmn7AYXuY5OyZ6FfWq+
+	 UFX91K38XyXZ3faq7MO0Ooi0WRINBFp/EKSB/kCib14QITYefxK1khHoFs9xyIldp2
+	 Py9VIVOg+AtKBr9QPhwl2naVBwhmVP6scbRyCpu7A7EL3ekT+lcqmXrAW3dCUt5nUi
+	 NMmIIHPf34OiBJQzOYXnlSXfzM41xMPfCt1JYdUZpHOVBQ9oDVF3eWm+wsyyG4yAZb
+	 DxPwJ5xWvDWI7FU/WxT1hDBXraN8BauK8jBqj3zE1113GpXxbNB0NDn7WcY2Spqobz
+	 3AxeBgu3+xTYQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: use the OCTEON II register model on all CN6XXX
-Date: Mon, 21 Dec 2026 11:55:21 -0500
-Message-ID: <20261221171316.1184659-406-sashal@kernel.org>
+	perex@perex.cz,
+	tiwai@suse.com,
+	james.schulman@cirrus.com,
+	david.rhodes@cirrus.com,
+	tanureal@opensource.cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org,
+	patches@opensource.cirrus.com
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add common wait_for_boot api and reset_and_boot api
+Date: Mon, 21 Dec 2026 11:55:23 -0500
+Message-ID: <20261221171316.1184659-408-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,446 +78,501 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Stefan Binding <sbinding@opensource.cirrus.com>
 
-[ Upstream commit 9a486d67423ea2f95d1f1b085a981f8c33c45452 ]
+[ Upstream commit 9bfbc1af07137f5d4792de282091d16ac36f6ea5 ]
 
-The L2 helpers pick between the OCTEON II and the CN3XXX/CN5XXX
-register model with OCTEON_IS_MODEL(OCTEON_CN63XX), which matches the
-CN63XX only. Every other OCTEON II part - CN66XX, CN68XX, CN61XX -
-takes the CN3XXX/CN5XXX branch and touches registers that do not exist
-on it: L2C_DBG, L2C_LCKBASE, L2C_LCKOFF and L2C_SPAR4 instead of the
-LCKL2 cache operation, the L2C_WPAR_{PPX,IOBX} way-partitioning
-registers and L2C_TADX_TAG.
+Both the ASoC CS35L41 and HDA CS35L41 drivers currently use
+regmap_read_poll_timeout() calls to wait for the chip to boot.
+However, this macro will exit immediately if one of the regmap_read()
+calls fail. This could be cause by the hardware not being ready yet
+after a reset, which then breaks the loop early and leads to probe
+and resume calls failing.
 
-On a CN6635 board cvmx_l2c_lock_line(), called from prom_init() under
-CONFIG_CAVIUM_OCTEON_LOCK_L2 to lock the TLB refill and exception
-vectors, therefore went through L2C_DBG/L2C_LCKBASE. Whatever those
-writes hit inside the L2 controller left it silently dropping stores to
-DRAM above 512 MB: a probe that wrote 0x20400000, 0x40000000,
-0x80000000 and 0xe0000000 in prom_init read its values back before the
-lock block and the old contents right after it, on CCA 0, 2 and 3
-alike, while writes below 256 MB and every u-boot "mw" stuck. Since the
-cvmx bootmem free list keeps its nodes inside the free blocks
-themselves, the kernel's first split above 0x20000000 was lost, the
-walk of the free list stopped there, and the board came up with 248 MB
-of its 8 GB.
+This patch replaces the existing code in the HDA driver with a
+function with a loop which does not break on regmap_read() failure.
+Since both drivers need to do this, make a common function in
+cs35l41-lib.c to be called from both drivers.
+This patch only updates the HDA driver, a separate patch will update
+the ASoC driver.
 
-Match the whole CN6XXX family, which is what these register accesses
-are keyed to. The CN63XX keeps exactly the same path.
+In addition, before the call to wait to boot, the HDA driver also
+does a software reset to ensure the device is in a known state before
+probe or resume (for example, if there is no reset gpio). Since this
+write could fail for the same reason, add a common api to do this
+with a retry mechanism.
 
-The geometry helpers in this file need the same treatment but not the
-same condition; they are handled in the next patch.
-
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261030171045.469944-2-sbinding@opensource.cirrus.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9a486d67423e` to the checked-out **v7.3.6** tree. On a CN6635,
-the author traced silent loss of high-memory writes to the L2-locking
-block in early boot. The board exposed **248 MB of its 8 GB**. The local
-kernel contains the exact affected code. In a test using the local
-`cvmx_l2c_lock_line()` body, the patch eliminated all five writes to the
-legacy debug and lock registers on CN66XX and issued `LCKL2` instead.
-The patched object also cross-compiled with the OCTEON defconfig.
-[Original hardware report](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/)
-
-There are two limits to that conclusion. The companion commit
-`2d1d4f443975` corrects CN66XX cache geometry, which the kernel needs to
-verify which way was locked. CN68XX also has a four-section cache for
-which the candidate’s index and tag lookup remain incorrect. Neither
-limitation requires the boot path to keep issuing the legacy register
-writes. [CN66XX geometry follow-up](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Cavium SDK index and
-section selection](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L957-L1045)
+**Backport the CS35L41 boot-retry fix to the checked-out v7.3.6 tree,
+with one polling adjustment.** A transient register-read error currently
+aborts amplifier probe or resume. An HP Spectre user reported that exact
+error and a right speaker that stayed silent until reboot. The upstream
+patch recovers from the error, but its polling loop can also time out
+using a stale register value. I reproduced both behaviors and verified a
+one-file HDA backport that preserves the final register read. [Hardware
+report and Cirrus maintainer reply](https://lore.kernel.org/r/4cab016c-
+bfec-40a5-9ed4-f80949e1dc8a@opensource.cirrus.com/) · [Verified v7.3.6
+backport](/tmp/cs35l41-review.EzZIFJXP/hda-stable.diff)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. Action `use`. Select the
-OCTEON II L2 register model across the CN6XXX family. |
-| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
-`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
-Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. There are no other
-trailers. Shaneh supplied the board observations in the body. |
-| 1.3 | On CN6635, high-memory probes read back the written values
-before the lock block and stale values afterward, across three cache
-attributes. Low-memory writes and U-Boot writes succeeded. The author
-attributed the lost bootmem free-list split to those dropped stores. The
-exact internal controller effect and the kernel version used on the
-board were unspecified. |
-| 1.4 | The subject describes a model-selection change. The body
-identifies a concrete boot failure and the operation that triggers it. |
+- **1.1 Record:** `ALSA: hda: cs35l41`, verb `Add`. Commit
+  `9bfbc1af07137` introduces common reset and boot-wait helpers and
+  switches HDA probe and system resume to them.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Stefan
+  Binding <sbinding@opensource.cirrus.com>`, `Signed-off-by: Takashi
+  Iwai <tiwai@suse.de>`, and `Link: https://patch.msgid.link/20261030171
+  045.469944-2-sbinding@opensource.cirrus.com`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers on this commit. [Original submission](https://patch.msgid.lin
+  k/20261030171045.469944-2-sbinding@opensource.cirrus.com)
+- **1.3 Record:** The author describes two operations that can fail
+  while the chip is coming out of reset. A failed status read ends the
+  boot wait immediately. A failed software-reset write is ignored. The
+  stated symptoms are probe and resume failure. The message gives no
+  affected version, stack trace, or reproduction procedure.
+- **1.4 Record:** The API-oriented subject understates the behavioral
+  fix. The local polling macro explicitly stops on `__ret || (cond)`, so
+  one bus error defeats the intended 100 ms wait. [Local regmap
+  macro](/home/sasha/linux-cve/include/linux/regmap.h:134)
 
 ### Phase 2 — Diff analysis
 
-**2.1 Record:** One file, `arch/mips/cavium-
-octeon/executive/cvmx-l2c.c`, with 11 lines added and 11 removed across
-nine functions. Every replacement changes `OCTEON_CN63XX` to
-`OCTEON_CN6XXX`. [Upstream diff](https://git.kernel.org/linus/9a486d6742
-3ea2f95d1f1b085a981f8c33c45452)
-
-**2.2 Record:** The changes below describe the newly matched processors.
-
-| Function or functions | Before → after |
-|---|---|
-| `cvmx_l2c_get_core_way_partition`, `cvmx_l2c_set_core_way_partition` |
-Packed `SPAR0`–`SPAR3` fields → per-core `WPAR_PPX`. The setter also
-permits an all-ways mask under the existing OCTEON II rule. |
-| `cvmx_l2c_get_hw_way_partition`, `cvmx_l2c_set_hw_way_partition` |
-`SPAR4` → `WPAR_IOBX(0)`. The setter makes the corresponding all-ways-
-mask change. |
-| `cvmx_l2c_lock_line` | Legacy debug-register writes and a fault-in
-load → physical-address `LCKL2`, followed by an indexed tag check. This
-is the change reached by the reported boot failure. |
-| `cvmx_l2c_unlock_line` | On a matching tag, indexed `flush_line` →
-physical-address `WBIL2`. |
-| `cvmx_l2c_get_tag` | Legacy debug-mode tag read → `LTGL2I`,
-synchronization, and a read of `TADX_TAG(0)`. |
-| `cvmx_l2c_address_to_index` | When index aliasing is enabled, the
-legacy index calculation → the calculation previously used for CN63XX. |
-| `cvmx_l2c_flush_line` | Debug-register flush → indexed `WBIL2I`. |
-
-**2.3 Record:** This is a hardware register-selection bug. The local
-model header distinguishes the CN63XX model from the CN6XXX family. A
-CN6635 consequently enters the branch that writes `L2C_DBG`,
-`L2C_LCKOFF`, and `L2C_LCKBASE`. [Local lock
-implementation](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-l2c.c:314) · [Model predicate](/home/sasha/linux-
-cve/arch/mips/include/asm/octeon/octeon-model.h:351)
-
-**2.4 Record:** The fix reuses existing cache instructions and register
-definitions. The main correctness caveat is CN68XX. With aliasing
-enabled at address `0x1000`, the local pre-patch expression gives index
-32, the candidate gives 33, and Cavium’s SDK gives **37 and tag section
-1**. The candidate reads section 0. This establishes a remaining lookup
-defect on a model whose old calculation was also wrong. [SDK
-implementation](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L957-L1045)
+- **2.1 Record:** `include/sound/cs35l41.h` changes by +2/−0,
+  `sound/hda/codecs/side-codecs/cs35l41_hda.c` by +2/−31, and
+  `sound/soc/codecs/cs35l41-lib.c` by +67/−0. Total **+71/−31**. The
+  change spans one amplifier driver and its shared library.
+- **2.2 Record:** The header adds two declarations. HDA drops its
+  private `cs35l41_wait_boot_done()` and replaces the open-coded reset
+  sequences in `cs35l41_hda_probe()` and `cs35l41_system_resume()`. The
+  library adds the timing constants and both helpers.
+  `cs35l41_wait_boot_done()` polls `IRQ1_STATUS4` with 1–2 ms sleeps
+  against a 100 ms deadline, then checks `IRQ1_STATUS3` for
+  `OTP_BOOT_ERR`. `cs35l41_reset_and_boot()` tries the reset write,
+  waits for boot and retries once if the write fails, then preserves the
+  existing 2–2.1 ms settling delay before checking boot completion.
+  [Upstream diff](https://git.kernel.org/linus/9bfbc1af07137f5d4792de282
+  091d16ac36f6ea5)
+- **2.3 Record:** This is a hardware-readiness and error-handling bug.
+  The affected I²C/SPI regmap read path updates the output value only
+  after a successful transfer, and the status registers are volatile.
+  The new loop can therefore tolerate a transient read error. Persistent
+  failure still times out, a failed second reset write returns its
+  error, and a chip-reported OTP error returns `-EIO`. [Regmap read
+  implementation](/home/sasha/linux-
+  cve/drivers/base/regmap/regmap.c:2807) · [CS35L41 volatile
+  registers](/home/sasha/linux-cve/sound/soc/codecs/cs35l41-lib.c:376)
+- **2.4 Record:** The upstream loop has a reproducible regression. If
+  the task is delayed **after a status sample and before its next
+  deadline check**, it can return `-ETIMEDOUT` without rereading the
+  chip. A delay during the sleep alone does not cause this, because a
+  read follows the sleep. Using the local `read_poll_timeout()` with
+  `!read_ret && (status & CS35L41_OTP_BOOT_DONE)` preserves both the
+  retry and the final sample. [Local polling
+  implementation](/home/sasha/linux-cve/include/linux/iopoll.h:35) ·
+  [Review that raised the issue](https://lore.kernel.org/r/sashiko-
+  outbox-191337@kernel.org/)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the introducing diff trace all 11 predicates to
-`b8db85b5b5c2`, David Daney’s CN63XX L2 update. One line last changed in
-whitespace cleanup `7034228792cc`. The predicates first shipped in
-v2.6.37. Named detection for CN61XX, CN66XX, and CN68XX followed in
-`751c9f684963`, first shipped in v3.3. These dates establish code
-history. The first failing board boot is unknown. |
-| 3.2 | No `Fixes:` trailer to follow. The blame-derived introducing
-commit is an ancestor of local `HEAD`. |
-| 3.3 | Local file history shows a warning fix, whitespace and bitfield
-changes, a static spinlock change, and documentation cleanup. The last
-local file change was in 2021. Upstream, the next change to this file is
-the CN66XX geometry correction. |
-| 3.4 | Shaneh has other OCTEON and MIPS fixes in the path-limited
-history. `MAINTAINERS` lists Bogendoerfer as MIPS maintainer. He
-committed the patch and replied to its submission. |
-| 3.5 | All symbols and both register-access implementations exist
-locally. The geometry follow-up is needed for correct CN66XX set counts,
-way counts, and lock verification. The physical-address `LCKL2`
-operation and the removal of legacy writes work independently of that
-follow-up. |
+- **3.1 Record:** Blame traces the probe poll to `7b2f3eb492da`, present
+  by v5.17-rc1. `881b7bce0c25` extended the boot check to system resume,
+  and `2ee06ff5d7cf` added the unconditional software reset. Both are
+  present by v6.7-rc1. All three are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `2ee06ff5d7cf` independently confirms why HDA performs the software
+  reset, including on systems without a dedicated reset GPIO.
+- **3.3 Record:** Recent local changes include an ACPI reference fix on
+  probe failure and register-default sorting. Neither changes boot
+  polling. The candidate is patch 1 of 2 and implements the complete HDA
+  change.
+- **3.4 Record:** Stefan Binding is a regular CS35L41 contributor and
+  authored both earlier reset/resume changes. `MAINTAINERS` lists David
+  Rhodes and Richard Fitzgerald for Cirrus audio codecs, and Takashi
+  Iwai and Jaroslav Kysela for sound. [Cirrus
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:6245) · [Sound
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** No missing prerequisite was found. The ASoC
+  conversion, `a04a1a820f373`, consumes the new helpers. HDA already
+  selects the shared library, and the candidate builds independently of
+  the ASoC conversion. [Local Kconfig](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/Kconfig:43)
 
-### Phase 4 — Mailing-list and external evidence
+### Phase 4 — Mailing lists and hardware reports
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the original by patch ID. `-a` found v1, patch
-1/5, dated September 15, 2026. The retrieved thread contained five
-patches and five maintainer replies. Bogendoerfer confirmed application
-to `mips-next` on September 26. The thread contained no objection,
-revision request, or stable nomination. [Original
-submission](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/26/532) |
-| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-
-mips@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. The
-maintainer’s reply establishes acceptance. It supplies no independent
-hardware-test result. |
-| 4.3 | The submission itself is the bug report. It documents one CN6635
-board, the before-and-after store probes, and the memory shortfall. The
-archive search returned the same thread. No separate reporter or
-affected-user count was verified. |
-| 4.4 | Patch 2 fixes CN66XX geometry. Patch 3 fixes the boot-time fuse
-check that decides whether to attempt locking. Patches 4 and 5 concern
-packet-I/O arbitration and a prefetch erratum. None supplies an API
-needed by patch 1. [Geometry patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Boot fuse
-patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-3-orgads@gmail.com/) |
-| 4.5 | Targeted stable-archive searches for the subject and for `CN6635
-bootmem` returned no matches. Broader archive requests encountered
-access errors, so an exhaustive absence of stable discussion is
-unverified. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found v1 only. Takashi Iwai replied that he applied both
+  patches. The automated review raised the final-read concern verified
+  above. The six-message thread contained no human NAK or stable
+  nomination. [Submission](https://patch.msgid.link/20261030171045.46994
+  4-2-sbinding@opensource.cirrus.com) · [Maintainer
+  reply](https://lore.kernel.org/r/87mrrtrgsy.wl-tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` identified Stefan Binding, Mark Brown,
+  Jaroslav Kysela, Takashi Iwai, `linux-sound`, `linux-kernel`, and the
+  Cirrus patches list. Mark Brown’s acknowledgment was specifically for
+  **patch 2**, the ASoC change. [Acknowledgment](https://lore.kernel.org
+  /r/a1813064-d449-4859-993d-6db89c452a34@sirena.org.uk/)
+- **4.3 Record:** The clearest matching report is from one HP Spectre
+  x360 owner. The second amplifier logged `-121` (`-EREMOTEIO`) during
+  three of 25 resumes on one boot. The user reported loss of the right
+  speaker until reboot. Cirrus maintainer David Rhodes agreed that a
+  read while shared reset was asserted could end the poll early and
+  proposed retrying it. A separate Lenovo report records probe error
+  `-11` and silent internal speakers, but recovery with this patch was
+  unverified. [HP report and maintainer diagnosis](https://lore.kernel.o
+  rg/r/4cab016c-bfec-40a5-9ed4-f80949e1dc8a@opensource.cirrus.com/) ·
+  [Lenovo probe report](https://lore.kernel.org/r/e93b780f-2989-4353-
+  9316-71df451f7da7@pm.me/)
+- **4.4 Record:** A later series addresses a distinct SPI problem: bus
+  activity during software reset can itself prevent boot. Its SPI patch
+  names this candidate in `Fixes`. An ASUS user confirmed recovery with
+  the candidate **plus six subsequent patches**. That verifies the
+  combination only. The local HDA driver already issues the SPI software
+  reset before this candidate. [SPI follow-up](https://lore.kernel.org/r
+  /20261125115124.9130-3-sbinding@opensource.cirrus.com/) · [Hardware
+  test, comment
+  30](https://bugzilla.kernel.org/show_bug.cgi?id=221161#c30)
+- **4.5 Record:** Stable-archive searches found an earlier proposal to
+  skip software reset when a hardware reset was available. Binding
+  objected because the software reset was intentional. The subject and
+  patch-ID searches found no stable-specific nomination or rejection of
+  this exact candidate. [Earlier proposal](https://lore.kernel.org/r/202
+  60302121106.66805-1-zhangheng@kylinos.cn/) · [Binding’s response](http
+  s://lore.kernel.org/r/fb78b03e-8b8d-41b2-999f-
+  3e7c327391d7@opensource.cirrus.com/)
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The nine modified functions are listed in Phase 2.2. |
-| 5.2 | `lock_mem_region` calls `lock_line`. `unlock_mem_region` calls
-`unlock_line`. Both line helpers call `address_to_index`. `unlock_line`
-and the deprecated `cvmx_get_l2c_tag` wrapper call `get_tag`. The legacy
-unlock and full-cache flush branches call `flush_line`. The source
-search found no in-tree caller of the four way-partition helpers. |
-| 5.3 | The important operations are CSR reads and writes, physical-
-address cache locking, indexed tag loads, synchronization, and
-writeback/invalidation. Set bits determine the index and tag shifts.
-Associativity bounds the tag search. `prom_init()` ignores the region-
-lock return value. |
-| 5.4 | The verified path is `start_kernel → setup_arch → prom_init →
-cvmx_l2c_lock_mem_region → cvmx_l2c_lock_line`. Later,
-`plat_mem_setup()` obtains memory from `cvmx_bootmem_phy_alloc()`. That
-allocator writes the next pointer and size into newly split free blocks.
-The reported path runs before userspace. [Boot-time lock
-calls](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) ·
-[Bootmem split](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-bootmem.c:364) |
-| 5.5 | The local full-cache flush already uses `CN6XXX` for `WBIL2I`.
-The local index helper already uses `CN6XXX` to select `L2C_CTL`. These
-sibling cases support the family-wide register distinction. The SDK
-documents the finer CN68XX distinction for index and tag lookup. |
+- **5.1 Record:** The affected functions are `cs35l41_hda_probe()`,
+  `cs35l41_system_resume()`, `cs35l41_wait_boot_done()`, and the new
+  `cs35l41_reset_and_boot()`.
+- **5.2 Record:** Both I²C and SPI probe callbacks call
+  `cs35l41_hda_probe()`. Both bus drivers register `cs35l41_hda_pm_ops`,
+  which selects `cs35l41_system_resume()` for system sleep. These are
+  sleepable device-management paths. [I²C driver](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c:31) · [SPI
+  driver](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_spi.c:27) · [PM registration](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:2112)
+- **5.3 Record:** The reset helper calls `regmap_write()`, the boot-wait
+  helper, and `usleep_range()`. The wait helper reads the boot-done and
+  boot-error registers. Its normal callers already sleep and perform bus
+  I/O.
+- **5.4 Record:** A probe error branches to cleanup before
+  `component_add()`, so the amplifier cannot register as an HDA
+  component. A resume error returns before `pm_runtime_force_resume()`.
+  Both chains account for user-visible amplifier failure. [Probe
+  path](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda.c:2011) · [Resume path](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1023)
+- **5.5 Record:** The local ASoC CS35L41 driver contains the same early-
+  exit boot poll. The sibling CS35L56 driver already uses the lower-
+  level `read_poll_timeout()` for firmware boot. [ASoC
+  CS35L41](/home/sasha/linux-cve/sound/soc/codecs/cs35l41.c:1254) ·
+  [CS35L56](/home/sasha/linux-cve/sound/soc/codecs/cs35l56-shared.c:438)
 
 ### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-Makefile agrees. The local file and the candidate’s parent have the
-identical blob `33b303691bc2`. All affected predicates are present. |
-| 6.2 | `git apply --check` passed without adjustment. Applying the
-candidate to a temporary copy produced the exact upstream result blob
-`535efed7b1a2`. The resulting L2 object built for MIPS64 with
-`cavium_octeon_defconfig`. The geometry follow-up also passed a dry run
-after the candidate. |
-| 6.3 | Local path history, ancestry checks, and direct source
-inspection found no equivalent register correction or CN66XX geometry
-correction in this tree. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both affected HDA call
+  sites contain the unchecked write and early-exit wait.
+- **6.2 Record:** All three local blobs exactly match the candidate’s
+  preimages. `git apply --check` passed, and both changed objects
+  compiled with the CS35L41 I²C and SPI configurations enabled. The
+  polling adjustment is for correctness. Source divergence requires no
+  adaptation.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent retry in this tree. The supplied one-file HDA backport also
+  applies cleanly and compiles against v7.3.6. It keeps the helpers
+  private, so a later patch written against the upstream shared-library
+  exports would need adjustment. The checkout was unchanged by testing.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL by reach:** MIPS Cavium OCTEON platform code. Its
-boot-time role is critical on the affected board because the subsequent
-memory-discovery path depends on reliable DRAM writes. |
-| 7.2 | The platform directory has 2026 changes, including USB and
-SWIOTLB fixes. The affected L2 helper file has seen little recent churn
-in this checkout. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  impact is specific to systems using the Cirrus CS35L41 HDA speaker
+  amplifier.
+- **7.2 Record:** The HDA side-codec directory is actively maintained.
+  Its recent history includes ACPI lifetime, firmware, and device-
+  specific fixes. Blame establishes that the affected polling behavior
+  predates those changes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Platform- and configuration-specific. The newly matched named
-models are CN61XX, CN66XX, and CN68XX. The demonstrated memory failure
-is on CN6635. |
-| 8.2 | The trigger is a normal boot that enters the L2-lock block with
-a region selected for locking. The OCTEON Kconfig defaults enable L2
-locking and the TLB and exception-vector options. The local fuse check
-can skip the block. The verified trigger requires neither a timing race
-nor an unprivileged syscall. [OCTEON Kconfig](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/Kconfig:30) |
-| 8.3 | **CRITICAL on the reported board.** Stores silently failed to
-persist in high DRAM, bootmem metadata was lost, and the kernel
-discovered only 248 MB. The report documents a degraded boot. |
-| 8.4 | **High benefit, low integration risk, residual hardware-
-correctness risk.** The patch removes the demonstrated bad writes,
-applies exactly, and builds. The geometry and CN68XX lookup limitations
-constrain what can be promised about lock verification. |
+- **8.1 Record:** Affected users have a supported CS35L41 HDA system
+  with the I²C or SPI side-codec driver enabled. The strongest direct
+  evidence for transient read failure is on I²C.
+- **8.2 Record:** The trigger is a register access while the amplifier
+  is still coming out of reset during device enumeration or system
+  resume. It is intermittent on the reported HP. No direct unprivileged
+  trigger was established, and no fleet-wide incidence is known.
+- **8.3 Record:** **MEDIUM** severity overall, with a substantial
+  functional impact on affected machines. A speaker channel can remain
+  unusable until reboot. The evidence establishes amplifier failure,
+  with no demonstrated kernel crash, corruption, or security impact.
+- **8.4 Record:** The benefit is high for affected users. The upstream
+  change introduces a verified polling-boundary regression; the adjusted
+  backport removes it. Remaining risks are extra wait time on a
+  genuinely failed bus and the separate SPI reset issue. A failed first
+  write can lead to two nominal 100 ms waits if the first boot completes
+  and the reset retry succeeds.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the board-level failure,
-the default-enabled boot path, exact local applicability, and the
-verified elimination of invalid register writes. The evidence against
-treating the candidate as a complete L2 correction is the missing CN66XX
-geometry and the concrete CN68XX index mismatch. An isolated post-patch
-boot showing all 8 GB and physical testing on CN61XX or CN68XX remain
-unverified.
+- **9.1 Record:** Evidence for backporting includes a matching hardware
+  report, a maintainer-confirmed mechanism, longstanding affected code,
+  an exact preimage match, successful compilation, and a demonstrated
+  recovery from transient errors. Evidence against taking the upstream
+  diff verbatim includes the reproducible false timeout, its size, and
+  the two exported helpers. Standalone hardware validation and the
+  incidence of the deadline edge remain unverified.
+- **9.2 Record:** The six criteria below distinguish the submitted
+  commit from the verified HDA-only backport. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-**9.2 Record:**
+| Criterion | Upstream candidate | Verified HDA backport |
+|---|---|---|
+| Obviously correct and tested | **FAIL** — mock testing exposed a false
+timeout | **PASS** for verified control flow — object build and mock
+tests pass, including the deadline case. Physical hardware testing
+remains unverified. |
+| Fixes a real user bug | **PASS** — transient read error aborts
+amplifier initialization | **PASS** — recovers from the same error |
+| Important issue | **PASS** — documented loss of speaker output |
+**PASS** — same user impact |
+| Small and contained | **FAIL** on the local rules’ literal 100-line
+limit — 139 diff-body lines with standard context | **PASS** — one HDA
+file, +34/−12, 76 lines with context |
+| No new features or APIs | **FAIL** under a literal API criterion — two
+new GPL-exported kernel helpers, no userspace interface | **PASS** —
+private helpers only |
+| Applies to v7.3.6 | **PASS** — exact preimages, clean apply,
+successful build | **PASS** — clean apply and successful build |
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS for the reported register-write
-fix.** The hardware report isolates the failing block, the routing test
-confirms the correction, and the target object builds. Family-wide tag
-lookup has the limitation documented above. |
-| Fixes a real user-visible bug | **PASS.** One board lost access to
-most of its installed RAM. |
-| Important issue | **PASS.** Silent loss of DRAM writes affected boot
-allocator metadata. |
-| Small and contained | **PASS.** Eleven predicate replacements in one
-architecture-specific file. |
-| No new features or APIs | **PASS.** Existing helpers, registers, and
-cache instructions are reused. |
-| Applies to the local tree | **PASS.** Exact preimage, clean
-application, matching result blob, and successful cross-build. |
-
-**9.3 Record:** Hardware-specific correctness fix for an existing
-platform. It qualifies on the demonstrated bug and its impact.
-
-**9.4 Record:** Include the register-model correction in v7.3.6.
-Carrying `2d1d4f443975` alongside it addresses the separate CN66XX
-geometry defect. The candidate has independent value because it stops
-the damaging writes even before the geometry correction.
+- **9.3 Record:** This is a hardware reset-timing workaround for an
+  existing amplifier. It also qualifies on the ordinary grounds of
+  restoring a user-visible function.
+- **9.4 Record:** Select the fix for v7.3.6 using the HDA backport that
+  retries transient reads and still samples hardware at expiry.
+  [Verified backport](/tmp/cs35l41-review.EzZIFJXP/hda-stable.diff)
 
 ### Verification
 
-- **Phase 1:** Matched the supplied subject and diff to `9a486d67423e`
-  on `origin/master`. Read the complete message with `git show` and
-  parsed its three trailers with `git interpret-trailers`.
-- **Phase 2:** Checked `--numstat`, each changed predicate, the
-  surrounding function bodies, model definitions, CSR definitions, and
-  cache-instruction macros. Compared the index and tag calculations with
-  Cavium’s SDK. An executable comparison reproduced candidate index 33
-  versus SDK index 37 and section 1.
-- **Phase 3:** Blamed all 11 lines, inspected the introducing and
-  whitespace commits, and checked release-tag ancestry. Read file,
-  function-name, and author history with path limits. Inspected the
-  companion commits and the MIPS maintainer entry.
-- **Phase 4:** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
-  the saved thread and the maintainer replies. Direct web retrieval and
-  some broader archive queries failed. The original thread was recovered
-  through `b4`, and the targeted stable-list queries returned no
-  matches.
-- **Phase 5:** Semcode was unavailable. Searched source and headers for
-  callers, including the deprecated wrapper. Traced boot ordering,
-  ignored lock returns, free-block metadata writes, and the memory-
-  registration loop.
-- **Phase 6:** Checked the version, ancestry, preimage and result blobs,
-  clean application, whitespace, and companion dry run. The first
-  temporary build lacked a syscall table, and Clang’s integrated
-  assembler rejected the defconfig’s erratum flag. Restoring the table
-  and using Clang 22 with GNU MIPS binutils produced the patched MIPS64
-  object with the original defconfig.
-- **Phase 7:** Checked platform Kbuild inclusion, `MAINTAINERS`, and the
-  latest 20 path-limited platform history entries. [MIPS maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18207)
-- **Phase 8:** Ran the original and patched lock routine against nine
-  representative processor IDs with mocked register and cache
-  operations. CN61XX, CN66XX, and CN68XX each changed from five legacy
-  writes to zero and issued one `LCKL2`. Both tested CN63XX revisions
-  retained their original routing. This test verifies dispatch. The DRAM
-  observations come from the author’s board.
-- **Phase 9:** Compared the results with the local stable rules. No
-  full-kernel boot, isolated post-patch RAM measurement, or independent
-  physical-board test was performed. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by subject in path-limited history. `git show`
+and trailer parsing confirmed the author, committer, message, and
+complete trailer list. |
+| 2 | Examined every hunk and `--numstat`. Read the local regmap poll,
+bus-read implementations, register configuration, and timeout macro.
+Confirmed the error handling and the difference in final-sample
+semantics. |
+| 3 | Ran line-range blame, inspected the introducing commits, and
+checked ancestry against `HEAD` and release boundaries. Reviewed path-
+limited file, author, and function history plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`, then read the saved thread. A
+combined `-w -m` invocation was rejected and both succeeded separately.
+Direct web views returned access errors; lore’s mbox endpoints and
+Bugzilla’s REST endpoint supplied the messages and test report. Searched
+the stable archive by subject, patch ID, and boot-error terms. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace both bus probes, PM registration, helper callees, error exits, and
+sibling polling implementations. |
+| 6 | Checked the tag, Makefile, ancestry, blob IDs, working diff, and
+clean applicability. Built both affected objects in isolation and
+confirmed the upstream HDA object references the reset helper exported
+by the library. Built the HDA-only variant separately. |
+| 7 | Inspected path-limited recent history for HDA side codecs and the
+shared CS35L41 library to establish maintenance activity and distinguish
+it from the origin of the bug. |
+| 8 | Cross-checked the reported errno and speaker symptoms against the
+local error paths. A compiled harness exercised successful boot,
+transient and persistent read errors, reset retry success and failure,
+OTP error, and status-read error. The candidate and adjusted backport
+passed all eight reset/boot scenarios. |
+| 9 | In a separate timing test, the simulated chip was ready at 50 ms
+and the task resumed after its first sample at 101 ms. Stock v7.3.6
+succeeded, the upstream candidate timed out, and the adjusted backport
+succeeded. Checked patch sizes with context and confirmed the working
+files still matched `HEAD`. |
+
+**Unverified:** No physical-hardware test of either patch in isolation
+was available. The ASUS hardware result covered a larger series. The
+verdict rests on the documented I²C failure, local code, and the tested
+retry behavior.
 
 **YES**
 
- arch/mips/cavium-octeon/executive/cvmx-l2c.c | 22 ++++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ include/sound/cs35l41.h                    |  2 +
+ sound/hda/codecs/side-codecs/cs35l41_hda.c | 33 +----------
+ sound/soc/codecs/cs35l41-lib.c             | 67 ++++++++++++++++++++++
+ 3 files changed, 71 insertions(+), 31 deletions(-)
 
-diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-index d7ce276e6fbc9..373907e1e6686 100644
---- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-+++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-@@ -54,7 +54,7 @@ int cvmx_l2c_get_core_way_partition(uint32_t core)
- 	if (core >= cvmx_octeon_num_cores())
- 		return -1;
+diff --git a/include/sound/cs35l41.h b/include/sound/cs35l41.h
+index 7542cabfa7266..b6b338c55ff0b 100644
+--- a/include/sound/cs35l41.h
++++ b/include/sound/cs35l41.h
+@@ -924,5 +924,7 @@ bool cs35l41_safe_reset(struct regmap *regmap, enum cs35l41_boost_type b_type);
+ int cs35l41_mdsync_up(struct regmap *regmap);
+ int cs35l41_global_enable(struct device *dev, struct regmap *regmap, enum cs35l41_boost_type b_type,
+ 			  int enable, struct cs_dsp *dsp);
++int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap);
++int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap);
  
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return cvmx_read_csr(CVMX_L2C_WPAR_PPX(core)) & 0xffff;
+ #endif /* __CS35L41_H */
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+index d50c3d8f5303c..6fbc194d33473 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+@@ -974,30 +974,6 @@ static int cs35l41_system_suspend(struct device *dev)
+ 	return ret;
+ }
  
- 	/*
-@@ -91,14 +91,14 @@ int cvmx_l2c_set_core_way_partition(uint32_t core, uint32_t mask)
- 	mask &= valid_mask;
- 
- 	/* A UMSK setting which blocks all L2C Ways is an error on some chips */
--	if (mask == valid_mask && !OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (mask == valid_mask && !OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return -1;
- 
- 	/* Validate the core number */
- 	if (core >= cvmx_octeon_num_cores())
- 		return -1;
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		cvmx_write_csr(CVMX_L2C_WPAR_PPX(core), mask);
- 		return 0;
- 	}
-@@ -147,10 +147,10 @@ int cvmx_l2c_set_hw_way_partition(uint32_t mask)
- 	mask &= valid_mask;
- 
- 	/* A UMSK setting which blocks all L2C Ways is an error on some chips */
--	if (mask == valid_mask	&& !OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (mask == valid_mask	&& !OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return -1;
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		cvmx_write_csr(CVMX_L2C_WPAR_IOBX(0), mask);
- 	else
- 		cvmx_write_csr(CVMX_L2C_SPAR4,
-@@ -160,7 +160,7 @@ int cvmx_l2c_set_hw_way_partition(uint32_t mask)
- 
- int cvmx_l2c_get_hw_way_partition(void)
+-static int cs35l41_wait_boot_done(struct cs35l41_hda *cs35l41)
+-{
+-	unsigned int int_status;
+-	int ret;
+-
+-	ret = regmap_read_poll_timeout(cs35l41->regmap, CS35L41_IRQ1_STATUS4, int_status,
+-				       int_status & CS35L41_OTP_BOOT_DONE, 1000, 100000);
+-	if (ret) {
+-		dev_err(cs35l41->dev, "Failed waiting for OTP_BOOT_DONE\n");
+-		return ret;
+-	}
+-
+-	ret = regmap_read(cs35l41->regmap, CS35L41_IRQ1_STATUS3, &int_status);
+-	if (ret || (int_status & CS35L41_OTP_BOOT_ERR)) {
+-		dev_err(cs35l41->dev, "OTP Boot status %x error\n",
+-			int_status & CS35L41_OTP_BOOT_ERR);
+-		if (!ret)
+-			ret = -EIO;
+-		return ret;
+-	}
+-
+-	return 0;
+-}
+-
+ static int cs35l41_system_resume(struct device *dev)
  {
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return cvmx_read_csr(CVMX_L2C_WPAR_IOBX(0)) & 0xffff;
- 	else
- 		return cvmx_read_csr(CVMX_L2C_SPAR4) & (0xFF);
-@@ -313,7 +313,7 @@ static void fault_in(uint64_t addr, int len)
+ 	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
+@@ -1020,10 +996,7 @@ static int cs35l41_system_resume(struct device *dev)
  
- int cvmx_l2c_lock_line(uint64_t addr)
- {
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		int shift = CVMX_L2C_TAG_ADDR_ALIAS_SHIFT;
- 		uint64_t assoc = cvmx_l2c_get_num_assoc();
- 		uint64_t tag = addr >> shift;
-@@ -460,7 +460,7 @@ void cvmx_l2c_flush(void)
- int cvmx_l2c_unlock_line(uint64_t address)
- {
+ 	regcache_cache_only(cs35l41->regmap, false);
  
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		int assoc;
- 		union cvmx_l2c_tag tag;
- 		uint32_t tag_addr;
-@@ -661,7 +661,7 @@ union cvmx_l2c_tag cvmx_l2c_get_tag(uint32_t association, uint32_t index)
- 			     (int)index, cvmx_l2c_get_num_sets());
- 		return tag;
- 	}
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		union cvmx_l2c_tadx_tag l2c_tadx_tag;
- 		uint64_t address = CVMX_ADD_SEG(CVMX_MIPS_SPACE_XKPHYS,
- 						(association << CVMX_L2C_TAG_ADDR_ALIAS_SHIFT) |
-@@ -745,7 +745,7 @@ uint32_t cvmx_l2c_address_to_index(uint64_t addr)
+-	regmap_write(cs35l41->regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
+-	usleep_range(2000, 2100);
+-
+-	ret = cs35l41_wait_boot_done(cs35l41);
++	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -2004,11 +1977,9 @@ int cs35l41_hda_probe(struct device *dev, const char *device_name, int id, int i
+ 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 1);
  	}
  
- 	if (indxalias) {
--		if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+		if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 			uint32_t a_14_12 = (idx / (CVMX_L2C_MEMBANK_SELECT_SIZE/(1<<CVMX_L2C_IDX_ADDR_SHIFT))) & 0x7;
+-	usleep_range(2000, 2100);
+-	regmap_write(cs35l41->regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
+ 	usleep_range(2000, 2100);
  
- 			idx ^= idx / cvmx_l2c_get_num_sets();
-@@ -881,7 +881,7 @@ void cvmx_l2c_flush_line(uint32_t assoc, uint32_t index)
- 		return;
- 	}
+-	ret = cs35l41_wait_boot_done(cs35l41);
++	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
+ 	if (ret)
+ 		goto err;
  
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		uint64_t address;
- 		/* Create the address based on index and association.
- 		 * Bits<20:17> select the way of the cache block involved in
+diff --git a/sound/soc/codecs/cs35l41-lib.c b/sound/soc/codecs/cs35l41-lib.c
+index b0fa80705be7d..973713626ebd4 100644
+--- a/sound/soc/codecs/cs35l41-lib.c
++++ b/sound/soc/codecs/cs35l41-lib.c
+@@ -17,6 +17,8 @@
+ #include <sound/cs35l41.h>
+ 
+ #define CS35L41_FIRMWARE_OLD_VERSION 0x001C00 /* v0.28.0 */
++#define CS35L41_GLOBAL_BOOT_DONE_TIMEOUT_US 100000
++#define CS35L41_GLOBAL_BOOT_DONE_SLEEP_US 2000
+ 
+ static const struct reg_default cs35l41_reg[] = {
+ 	{ CS35L41_PWR_CTRL1,			0x00000000 },
+@@ -1586,6 +1588,71 @@ int cs35l41_exit_hibernate(struct device *dev, struct regmap *regmap)
+ }
+ EXPORT_SYMBOL_GPL(cs35l41_exit_hibernate);
+ 
++int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap)
++{
++	ktime_t timeout;
++	unsigned int val = 0;
++	int ret = 0;
++
++	/*
++	 * The chip could NAK a read request while it is booting so ignore
++	 * errors from regmap_read.
++	 */
++	timeout = ktime_add_us(ktime_get(), CS35L41_GLOBAL_BOOT_DONE_TIMEOUT_US);
++	regmap_read(regmap, CS35L41_IRQ1_STATUS4, &val);
++	while (!(val & CS35L41_OTP_BOOT_DONE) && !ktime_after(ktime_get(), timeout)) {
++		usleep_range(CS35L41_GLOBAL_BOOT_DONE_SLEEP_US / 2,
++			     CS35L41_GLOBAL_BOOT_DONE_SLEEP_US);
++		regmap_read(regmap, CS35L41_IRQ1_STATUS4, &val);
++	}
++
++	if (!(val & CS35L41_OTP_BOOT_DONE)) {
++		dev_err(dev, "Timeout waiting for OTP_BOOT_DONE\n");
++		return -ETIMEDOUT;
++	}
++
++	ret = regmap_read(regmap, CS35L41_IRQ1_STATUS3, &val);
++	if (ret || (val & CS35L41_OTP_BOOT_ERR)) {
++		dev_err(dev, "OTP Boot status %x error\n",
++			val & CS35L41_OTP_BOOT_ERR);
++		if (!ret)
++			ret = -EIO;
++		return ret;
++	}
++	return 0;
++}
++EXPORT_SYMBOL_GPL(cs35l41_wait_boot_done);
++
++int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap)
++{
++	int ret;
++
++	ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
++	if (ret) {
++		dev_warn(dev, "Failed to write software reset: %d\n", ret);
++
++		/*
++		 * If the write failed, it is likely because the chip is still booting after a
++		 * reset. Wait for boot, then retry the software reset. If the initial write failed
++		 * for another reason, then either waiting for boot, or the second write will fail,
++		 * So we can return the error then.
++		 */
++		ret = cs35l41_wait_boot_done(dev, regmap);
++		if (ret)
++			return ret;
++
++		ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
++		if (ret) {
++			dev_err(dev, "Failed to write software reset on retry: %d\n", ret);
++			return ret;
++		}
++	}
++	usleep_range(2000, 2100);
++
++	return cs35l41_wait_boot_done(dev, regmap);
++}
++EXPORT_SYMBOL_GPL(cs35l41_reset_and_boot);
++
+ MODULE_DESCRIPTION("CS35L41 library");
+ MODULE_AUTHOR("David Rhodes, Cirrus Logic Inc, <david.rhodes@cirrus.com>");
+ MODULE_AUTHOR("Lucas Tanure, Cirrus Logic Inc, <tanureal@opensource.cirrus.com>");
 -- 
 2.53.0
 
