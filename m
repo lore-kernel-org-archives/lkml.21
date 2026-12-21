@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874577;
-	b=3nv/YY5oGlWtcdKssBjwIzLns7jtA0Pg1qbSGt2Lt+d3BroRPvZEi1uKkAPOibbthWiv
-	 f4fe5AYSlxEoTzGbAVk1xX4qdWrthMUWJpalVAuGYIGxE5hyPenMxe2+2kFVfzfEHd/V5
-	 G22+s3cm2b7hhdLoK232NEAa6/L9ko6wfx5nB24yD9hmpURqZmT5s6pRy65gO240OLyqy
-	 eUmj2X95Db0oC/H9p7phq80SIBeRPmDzNkoQZgl1oS2X1b3XQ0VGBfTrUt6D9BEUTPflh
-	 d2soNduWkRhfL978rag8DqR2xknXuYYqX3UzGkRzzDzppB5uF5rtvw3bhXJdH+cQ7DQ==
+	t=1797874580;
+	b=as74Ng/1L1EUC7+BW0FCuDeKyecQHzJIELoveJC//3qD3peKedu4gXMGWua/K1Nqqrhr
+	 o1wBrAHRGJ6RI8TVGf7t3HVDQP9SNva9jAwADO6AbbF6vPjBpyoyWo6ecLiqTx8Vnovao
+	 W8LtSHZtuzkIG+mEaj7HrdVWbQRbJ0gELXl3PRihsARljXl/s3R+QA66F3B0gyxETjxvW
+	 UsQ3XhqTH7StWA8K2C59xQOQ3f9JTRXCGLwFAnYUpofEcc+EGW7i62xZxEQlsrPGSq0Wh
+	 4BpNrm+ld7Yi+m5BHTp1CGONeNrSFt4aNjfVGDDnXh0Tkf+/dfrzjKC0vpt4UIRI0vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874580;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SRuJeKkRtyjKE1UHJOG4mcW9fUc6bEofyrg4vc7CpbY=;
-	b=ol0H5LPJWpBHgtadaw7x1m3ha1Y3vJTxfVejXnG8yPleS4nKuQhjZypNZYzX+6Jrge9+
-	 CL5sr1UOxe2pvIZHTREkrANEnZREdpwVcP/Cbhn+x3glNcEMC1tQ5BWEnW90x/jUdj/+8
-	 lI6clWkI8qjz/RxotCeQzHpEeMuGRUC+xo2tKxChsFJkal/h0XfoVFbtJ6Asvj3NP/tsS
-	 ZvjV7eDUexV0LQgVDFf7RuXcCT3OSoFd2RbRGple6Cg8gex0QtBOEpxS7K1+3kgCTWuTH
-	 8tvNzavKgol81s1n7TXOyHylH4SATIf8wYgFQtKALP4ypp6pK9HttluTrkJMtxabU0g==
+	bh=9zrRmwMAnRyZ8amXYUmmOS8oKmhR+kEyS9YfytOfKuQ=;
+	b=0TfpeiLTFp5fS1e7MaovdRhPK45igcJdqt4lytRyIMb27dElw1i8CNMXJQIA4yUmLSWc
+	 hPdxEkiC4Yny9QU25fAwRWAGNvG8Y2f6KGVDFQAWG9rNvCzoewT/fLlY327ve/iV4V7xy
+	 9One6sIQ7Zq9/+FU4u8VYkhktHj+zAZ389VVNXTCfxTolGRnTpIV7y7XZt5IWxJrcO8OE
+	 2eqWbq/kLWnNPawewPDnCsJoKz9L8sEM3zzrFFxWGruBKSBIWWMhpRJ1SMYDnavvj8/AK
+	 IBRyHlfbQArgB+MBap/kWvPorEnwR2l93qxAjd43kNqHP6L1Ba6b8HBSckb0zY8wpjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4E8W2NQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3YmufT5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F958612CC78;
-	Mon, 21 Dec 2026 17:36:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593B8606F9D3;
+	Mon, 21 Dec 2026 17:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4E8W2NQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F73A1F000DD;
-	Mon, 21 Dec 2026 17:36:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3YmufT5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F191F000E7;
+	Mon, 21 Dec 2026 17:36:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874576;
-	bh=SRuJeKkRtyjKE1UHJOG4mcW9fUc6bEofyrg4vc7CpbY=;
+	s=k20260515; t=1797874580;
+	bh=9zrRmwMAnRyZ8amXYUmmOS8oKmhR+kEyS9YfytOfKuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B4E8W2NQlo47PZaWW23Nfbo0wSMdWDmC2cbMKS6G3J5cCXmqyP4onp10b8RzNKaUG
-	 x6HMMfHbb3Jj+oLBMNONn1ny55yQgsQp7iM4DrLKFU84Hyx8H8VETXZ4zyQde6snU2
-	 zLABMe1ibEqDQBKf77PJk/d9NZq9L3Sddg39994uSre9/WUtTJ4R/0gsqKfiIt73Dg
-	 H5sNLgnirRyqOW/rGb5iSjjWX4bCD/YNJ5++QZNZsjBy67q9S+bPmOoYGhSoe8gHTd
-	 Wi8fSf/Ax6gAzTb2RazpdBK91DQ1tGRf7UsMmUuYXvXdKbvBsX28I1ezTB56kD4PIQ
-	 MOMLP7e37vgpg==
+	b=C3YmufT5olAvA84+8bCXM25ubmzWjsEKve6+RYt7y6yqeu/KZpBeJXEihqUMu+4VS
+	 HBpjeVbzJvEk6CBaklygjxSR3JRHCI5Jk0EIfQejKc3Xtyv9x3/SRZl1kShKg1CzpC
+	 LuVupRqM48gZHZ+ZhSfOa0WaCC/CrJREdsGA/1cxNVKldwUuePDC6BTTwNUeCcclrX
+	 W1m12WvnnkPSX0bIMiSvS5P/24fK3DYMxb1tqJtH5GMH/O8//3jcqSuKHAycXovEQb
+	 aQmtmoNZJjZmGeQz/Wbxk2NjnZC7Dze2dLQ3+MbLvD6Vd4/EQdFwDECVvqOlUoG2E6
+	 3vFDKCrCf0LXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ayala Beker <ayala.beker@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Dirk Su <dirk.su@canonical.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: remove NAN keys before removing internal stations
-Date: Mon, 21 Dec 2026 12:01:00 -0500
-Message-ID: <20261221171316.1184659-745-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Add LED fixup for HP ZBook Ultra G1a Laptops
+Date: Mon, 21 Dec 2026 12:01:02 -0500
+Message-ID: <20261221171316.1184659-747-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,296 +71,274 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ayala Beker <ayala.beker@intel.com>
+From: Dirk Su <dirk.su@canonical.com>
 
-[ Upstream commit 1fd7d929549476c6190b9a0d0a7057fd33a4277a ]
+[ Upstream commit 029266e696205a85ec0de3ed823ada03055d0f99 ]
 
-FW expects all keys to be removed before removing a station.
-On NAN teardown, iwl_mld_stop_nan() removed the NAN
-internal stations while their IGTK/BIGTK were still in FW.
-mac80211 frees NAN keys only after drv_stop_nan() returns, so
-they are available while NAN is still up.
+The HP ZBook Ultra G1a laptops requires specific LED control method
+ALC285_FIXUP_HP_GPIO_LED to work
 
-Remove the NAN group keys before deleting the NAN internal stations.
-
-Signed-off-by: Ayala Beker <ayala.beker@intel.com>
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260921233731.6d541e506ee4.Idaed08b15314b26abb4dc9f4a8a41e61a021597e@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Dirk Su <dirk.su@canonical.com>
+Link: https://patch.msgid.link/20261119060604.31205-1-dirk.su@canonical.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: iwlwifi: mld: remove NAN keys before removing internal stations
+I recommend backporting `029266e696205` to **Linux v7.3.6**. The HP
+ZBook Ultra G1a 14 needs a GPIO fixup for its mute indicators. This tree
+already implements that fixup but lacks the model’s subsystem ID,
+`103c:900c`. The one-line patch applies cleanly. A compiled before-and-
+after test confirmed that the new ID selects the intended fixup and that
+every existing table ID retains its previous result. Physical LED
+operation remains unverified. [Original
+submission](https://lore.kernel.org/linux-
+sound/20261119060604.31205-1-dirk.su@canonical.com/)
 
-I recommend backporting this to v7.3.6. In this tree, every NAN shutdown
-with group keys installed hits a kernel WARN and leaves the driver's
-IGTK count wrong. The fix is small, self-contained and applies cleanly.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `ALSA: hda/realtek`. **Verb** `Add`. The subject
+proposes an LED fixup for HP ZBook Ultra G1a laptops. |
+| 1.2 | The complete trailers are `Signed-off-by: Dirk Su
+<dirk.su@canonical.com>`, `Link:
+https://patch.msgid.link/20261119060604.31205-1-dirk.su@canonical.com`,
+and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
+trailers. |
+| 1.3 | Dirk Su reports that the laptop requires
+`ALC285_FIXUP_HP_GPIO_LED` for LED operation. The body gives no affected
+release, reproduction procedure, or hardware test result. The driver
+identifies the two indicators as playback mute and microphone mute. |
+| 1.4 | This is a hardware correction expressed as an addition. The
+missing piece is the board-to-fixup mapping. |
 
-- **1.1 Subject.** Record: `wifi: iwlwifi: mld:`; the verb is "remove …
-  before". It fixes the order of NAN teardown.
-- **1.2 Tags.** Record:
-  - Signed-off-by: Ayala Beker (Intel).
-  - Reviewed-by: Emmanuel Grumbach (senior iwlwifi developer).
-  - Signed-off-by: Miri Korenblit (iwlwifi maintainer).
-  - Link: the patch's msgid.
-  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
-- **1.3 Body.** Record:
-  - The firmware expects keys to be removed before their station.
-  - `iwl_mld_stop_nan()` removed the NAN internal stations while their
-    IGTK/BIGTK were still in firmware.
-  - mac80211 frees NAN keys only after `drv_stop_nan()` returns.
-  - The message does not say what the firmware does when the order is
-    wrong.
-- **1.4 Hidden fix?** Record: yes. It is a teardown-ordering bug. Phase
-  2 shows driver-side consequences the message does not mention.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 2.1 | `sound/hda/codecs/realtek/alc269.c` changes by **+1/−0**. The
+sole hunk adds a row to `alc269_fixup_tbl[]`. No function changes. |
+| 2.2 | Before the patch, `103c:900c` has no exact entry in this table.
+Probe can proceed to pin-based and vendor fallbacks. After the patch,
+normal subsystem-ID matching selects `ALC285_FIXUP_HP_GPIO_LED` before
+those fallbacks. |
+| 2.3 | The bug is missing hardware identification. The existing GPIO
+callback uses mask `0x04` for playback mute and `0x01` for microphone
+mute. |
+| 2.4 | The row appears between two ASUS entries. The driver scans
+linearly and checks the vendor and masked device ID, so that placement
+works. `SND_PCI_QUIRK` supplies the full `0xffff` device mask. The
+lookup test confirmed the new match and preserved existing results. |
 
-- **2.1 Scope.** Record: one file, +17/−0. It adds a `#include "key.h"`
-  and a new iterator `iwl_mld_remove_nan_keys_iter()`, plus one
-  `ieee80211_iter_keys()` call in `iwl_mld_stop_nan()`. It is a surgical
-  single-file fix.
-- **2.2 Before and after.** Record:
-  - **Before:** after the NAN_CFG_CMD remove, the driver flushes the
-    queues and removes the bcast and mgmt stations while vif-level keys
-    are still in firmware.
-  - **After:** every vif-level key (`sta == NULL`) that is still in
-    firmware is removed first. `iwl_mld_remove_key()` sends the firmware
-    removal, clears `nan.tx_igtk`, decrements `num_igtks` and sets
-    `hw_key_idx = STA_KEY_IDX_INVALID`.
-- **2.3 Mechanism.** Record: an ordering/state bug. I traced it in this
-  tree:
-  - `ieee80211_stop_nan()` (net/mac80211/cfg.c:338) calls
-    `drv_stop_nan()`, then `ieee80211_sdata_stop()`. That calls
-    `ieee80211_do_stop()`, whose NAN case calls `ieee80211_free_keys()`
-    (iface.c:664).
-  - Freeing a key calls `drv_set_key(DISABLE_KEY)`, which reaches
-    `iwl_mld_set_key_remove()`. `hw_key_idx` is still valid, so
-    `iwl_mld_remove_key()` runs.
-  - `iwl_mld_get_key_sta_mask()` (key.c:86-101) then hits
-    `WARN_ON(bcast_sta.sta_id == IWL_INVALID_STA || mgmt_sta.sta_id ==
-    IWL_INVALID_STA)`. The stations were already removed and reset to
-    `IWL_INVALID_STA` by `iwl_mld_init_internal_sta()`.
-  - The function returns 0, so `iwl_mld_remove_key()` returns early.
-    `mld->num_igtks` is never decremented and the firmware removal is
-    never sent.
-  - Result: one WARN per teardown with a NAN IGTK/BIGTK installed, plus
-    a leaked `num_igtks` count.
-  - `num_mcast_key_entries` defaults to 2 (iwl-drv.c:1668). Once the
-    count reaches that limit, `iwl_mld_add_key()` returns `-EOPNOTSUPP`
-    for every later IGTK, on any interface.
-  - `nan.tx_igtk` does not dangle: mac80211 zeroes `drv_priv` after
-    `drv_remove_interface` (iface.c:767). So I am not claiming a use-
-    after-free.
-- **2.4 Quality.** Record: obviously correct.
-  - `ieee80211_iter_keys()` requires the wiphy lock, and `stop_nan`
-    holds it (`lockdep_assert_wiphy`).
-  - Station keys are skipped.
-  - The later DISABLE_KEY sees `STA_KEY_IDX_INVALID` and stops at the
-    "We already removed it" check.
-  - BIGTK tracking (`iwl_mld_track_bigtk`) still runs on the DISABLE
-    path.
-  - Regression risk is very low and confined to NAN teardown.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the adjacent ASUS rows to `aeeb85f26c3bb`, the
+Realtek driver split. A missing board ID has no line to blame. The
+underlying HP callback dates to `f5a88b0accc24` in v5.7, and
+`3e0650ab26e20` added the microphone mask in v5.8. Both are ancestors of
+the target. The first release used on this ZBook is unknown. |
+| 3.2 | There is no `Fixes:` target to follow. Neither helper commit
+identifies a regression on this model. |
+| 3.3 | The target file’s recent history includes HP ENVY LED fixes
+`40ce3ee67f232` and `8eb707581c179`. They address other subsystem IDs.
+The candidate stands alone. |
+| 3.4 | Dirk Su has authored several HP Realtek LED fixes in this tree,
+including `6efb1897209ab` and `7ba81e4c3aa0c`. `MAINTAINERS` lists
+Takashi Iwai, the final signatory, as a sound maintainer. |
+| 3.5 | The enum value, callback, GPIO helper, LED registration
+functions, and quirk lookup all exist in v7.3.6. No prerequisite
+backport was identified. |
 
-- **3.1 Blame.** Record: the NAN key-to-station mapping in key.c:86-101
-  comes entirely from 927c7e8473897 ("set correct key mask for NAN").
-  The station-based teardown in nan.c:302 comes from 59a26553f1a03. Both
-  are in v7.2 and therefore in v7.3.
-- **3.2 Fixes: tag.** Record: none. The bug arises from combining the
-  two commits above, which are in this tree.
-- **3.3 Related commits.** Record: the patch is 15/15 of an iwlwifi-next
-  batch, but it only uses existing helpers (`iwl_mld_remove_key`,
-  `ieee80211_iter_keys`, `STA_KEY_IDX_INVALID`). It is standalone. There
-  are no later nan.c changes or follow-up "Fixes: 1fd7d9295494" commits
-  in an/linus-next.
-- **3.4 Author.** Record: Ayala Beker is a regular Intel iwlwifi
-  contributor. The patch was reviewed by Grumbach and applied by the
-  maintainer.
-- **3.5 Dependencies.** Record: none. All symbols exist in v7.3.6 with
-  matching signatures (key.c:260, mac80211.h:6922).
+### Phase 4 — Mailing list
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the original patch by patch ID. `-a` found one
+revision, v1, dated November 19, 2026. The retrieved thread contains the
+submission and Iwai’s reply, “Applied now. Thanks.” It contains no
+objection, change request, test report, or stable nomination.
+[Submission](https://lore.kernel.org/linux-
+sound/20261119060604.31205-1-dirk.su@canonical.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87wlq9uhtz.wl-tiwai@suse.de/)
+|
+| 4.2 | `b4 dig -w` confirmed that sound maintainers Jaroslav Kysela and
+Takashi Iwai, Realtek’s Kailang Yang, `linux-sound`, and `linux-kernel`
+were recipients. Iwai is the only respondent in the retrieved thread. |
+| 4.3 | The commit link leads to the submission. The archive search
+found no independent LED failure report or affected-user count for this
+ID. |
+| 4.4 | The original mail is a single, unnumbered patch. The author-and-
+model search found that submission alone. |
+| 4.5 | The stable archive returned no match for the patch subject or
+exact ID. Its model-name hit concerned a camera-driver deadlock.
+[Stable-list message](https://lore.kernel.org/stable/b32202c1-b377-40f0-
+8cfb-5b51ec461f38@gmx.de/) |
 
-- **4.1** Record: `b4 dig -a` shows a single v1, posted as [PATCH
-  iwlwifi-next 15/15] on 2026-09-21.
-- **4.2** Record: the posted thread has 16 messages, the cover letter
-  plus 15 patches, and no replies. So there was no NAK, no review
-  discussion and no stable nomination.
-- **4.3** Record: there is no bug report. The message describes a
-  firmware expectation.
-- **4.4** Record: the other patches in the series are unrelated. This
-  one does not depend on them.
-- **4.5** Record: my lei search of the stable list returned unrelated
-  results (query problem), so stable discussion is UNVERIFIED.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 | The changed object is `alc269_fixup_tbl[]`. Its consumer is
+`alc269_probe()`, and the selected callback is
+`alc285_fixup_hp_gpio_led()`. |
+| 5.2 | The HDA driver’s probe operation calls `alc269_probe()`. That
+function passes the table to `snd_hda_pick_fixup()` during codec
+initialization. |
+| 5.3 | At `HDA_FIXUP_ACT_PRE_PROBE`, `alc_fixup_hp_gpio_led()`
+configures the GPIO masks and registers both LED callbacks. When
+brightness changes, those callbacks update the codec GPIO data. |
+| 5.4 | The quirk selection happens at probe. A user with write access
+to the relevant ALSA mixer control can exercise the indicator through an
+ordinary mute change. The control-write and LED-notification paths are
+present in the target. |
+| 5.5 | The target already selects this same fixup for the HP ZBook
+Power 14 G12 (`103c:8d01`) and HP EliteBook 840 G6 (`103c:854d`), among
+others. |
 
-- **5.1** Record: functions involved are `iwl_mld_stop_nan()` and the
-  new `iwl_mld_remove_nan_keys_iter()`.
-- **5.2 Callers.** Record: `.stop_nan` is reached from
-  `nl80211_stop_nan` (a userspace NL80211_CMD_STOP_NAN) and from
-  cfg80211 teardown paths (core.c:435/1501/1612). It is also reached
-  from mac80211's own `start_nan` error path (cfg.c:444).
-- **5.3** Record: callees are `iwl_mld_remove_key()`, which leads to
-  `iwl_mld_remove_key_from_fw()`.
-- **5.4** Record: the path is reachable from userspace on any machine
-  whose firmware passes `iwl_mld_nan_supported()`. It needs a NAN
-  session with an IGTK/BIGTK installed (`keyidx` 4/5 maps to the mgmt
-  station, 6/7 to the bcast station) and newer firmware that uses NAN
-  stations.
-- **5.5** Record: AP mode already does the same thing in
-  `iwl_mld_remove_ap_keys()` (key.c:346-365), which removes group keys
-  before the broadcast/multicast stations.
+### Phase 6 — Local applicability
 
-## Phase 6: This tree (v7.3.6)
+| Step | Record: |
+|---|---|
+| 6.1 | At the start, `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile confirmed `7.3.6`. The shared checkout
+moved during review, so I pinned verification to that initial commit.
+Its sound tree contains the driver and helper and has no `0x900c` board
+entry. |
+| 6.2 | `git apply --check --verbose` succeeded against the pinned
+source at line 7945, with a −222-line offset. No patch adjustment is
+needed. |
+| 6.3 | The target has a generic HP fallback,
+`ALC269_FIXUP_HP_MUTE_LED`, which looks for a DMI string and configures
+a VREF mute LED. It is a different mechanism from the two-GPIO fixup
+requested for this board. I found no equivalent model-specific fix. |
 
-- **6.1** Record: the buggy code is present. `iwl_mld_stop_nan()` is
-  identical to the patch's pre-image (nan.c:282-314).
-- **6.2** Record: `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3** Record: no earlier or alternative fix is present.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this change. It affects board-specific
+behavior in the ALSA Realtek HDA codec driver. |
+| 7.2 | The last 20 changes to the target’s Realtek codec directory show
+active maintenance, including model-specific fixes for mute LEDs,
+microphones, and speakers. |
 
-- **7.1** Record: iwlwifi MLD driver, Wi-Fi Aware/NAN feature. IMPORTANT
-  driver, narrow feature.
-- **7.2** Record: very active area. NAN support has landed steadily from
-  v7.2 on.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is users of the matching HP board with
+`CONFIG_SND_HDA_CODEC_ALC269` enabled. Its selected Realtek library
+enables generic HDA LED support. |
+| 8.2 | The driver makes the selection on normal probe. Mute changes
+then exercise the indicators. This requires ordinary access to the
+relevant audio control and has no timing-dependent trigger. |
+| 8.3 | **LOW severity.** The reported failure concerns the physical
+mute-state indicators. The available evidence establishes no failure of
+audio muting itself. |
+| 8.4 | **Direct benefit for the affected model, very low regression
+risk.** The patch supplies the board’s missing mapping, reuses an
+established callback, and passed an exact-ID lookup test. The remaining
+uncertainty is whether both physical LEDs follow their mute states on
+this laptop. |
 
-- **8.1** Record: affects Intel MLD hardware with NAN-capable firmware
-  that uses NAN stations.
-- **8.2** Record: triggered on every NAN stop or NAN interface teardown
-  after group keys were installed. Starting and stopping NAN is a
-  userspace action.
-- **8.3** Record:
-  - A WARN splat on each teardown, which is a crash with
-    `panic_on_warn`.
-  - A permanently leaked `num_igtks` slot each time, which ends hardware
-    IGTK installs until the driver reloads.
-  - Station removal with keys still installed, against the firmware's
-    stated contract. The firmware's exact reaction is UNVERIFIED.
-  - Overall severity is MEDIUM.
-- **8.4** Record: benefit is moderate for NAN users. Risk is very low:
-  17 lines, the same pattern as the AP teardown, and only on the
-  teardown path.
+### Phase 9 — Stable criteria and decision
 
-## Phase 9: Synthesis
+**9.1 Record:** The author identifies a concrete hardware requirement,
+the maintainer accepted the patch, the required code exists locally, and
+the exact mapping passes a before-and-after test. The limitations are
+the narrow affected population and lack of independent on-device
+confirmation.
 
-**For backporting:**
-- Real, reachable bug in the tree's own v7.2/v7.3 NAN code.
-- Verified WARN and state leak on each affected teardown.
-- Violates the firmware's stated key/station ordering.
-- Tiny, obviously correct fix, reviewed and applied by the maintainer.
-- Applies cleanly with no dependencies.
+**9.2 Record:**
 
-**Against:**
-- NAN is a niche, recently added feature.
-- There is no user report.
-- The message does not describe the firmware's reaction.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** for the table change |
+Compiled lookup tests passed with verbose quirk names both enabled and
+disabled. On-device behavior is unverified. |
+| Fixes a real user-facing bug | **PASS** | The author identifies this
+board’s LED requirement, and v7.3.6 lacks its mapping. |
+| Important issue under the stable rules | **PASS** | The local rules
+explicitly include hardware quirks and device IDs. The operational
+severity is low. |
+| Small and contained | **PASS** | One initializer, one file, +1/−0. |
+| No new feature or API | **PASS** | The row selects an existing fixup
+through an existing driver interface. |
+| Applies to the local tree | **PASS** | The original patch applied
+cleanly to a copy of the pinned source. |
 
-**Unresolved:** what the firmware does when a station is removed with
-keys still attached.
+**9.3 Record:** This qualifies under the model-specific hardware quirk
+and device-ID exceptions. [Stable rules at v7.3.6](https://git.kernel.or
+g/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/process/s
+table-kernel-rules.rst?h=v7.3.6)
 
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug: PASS. WARN plus counter leak, verified by code trace.
-3. Important: PASS, borderline. WARN on a userspace-triggered path plus
-   loss of the IGTK-offload slot.
-4. Small: PASS (+17 lines, one file).
-5. No new features: PASS.
-6. Applies: PASS (clean).
+**9.4 Record:** Backport the original one-line change to the reviewed
+tree.
 
-**Exception category:** none.
+### Verification
 
-## Verification
-
-- [Phase 1] Tags parsed from upstream
-  1fd7d929549476c6190b9a0d0a7057fd33a4277a: Reviewed-by Grumbach and
-  maintainer SoB. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Read key.c:60-101, 215-283, 295-335 and
-  mac80211.c:2276-2319. Confirmed the WARN path, the skipped
-  `num_igtks--`, and the `STA_KEY_IDX_INVALID` early return.
-- [Phase 2] Read net/mac80211/cfg.c:338-352 and iface.c:640-686,
-  755-768. Confirmed the order: `drv_stop_nan`, then
-  `sdata_stop`/`do_stop`, `ieee80211_free_keys`, DISABLE_KEY, and
-  finally the `drv_priv` memset.
-- [Phase 2] sta.h:228-243 and sta.c:1228-1514: removing an internal
-  station resets `sta_id` to `IWL_INVALID_STA`.
-- [Phase 2] iwl-drv.c:1668: the default `num_mcast_key_entries` is 2.
-- [Phase 3] git blame: key.c NAN mask from 927c7e8473897, teardown line
-  from 59a26553f1a03. `merge-base --is-ancestor` shows both in v7.2 and
-  v7.3.
-- [Phase 3] No follow-up fixes or later nan.c changes after 1fd7d9295494
-  in an/linus-next.
-- [Phase 4] `b4 dig -a`: single v1, 15/15 of the iwlwifi-next 2026-09-21
-  batch. The `b4 mbox` of the thread had 16 messages and no review
-  replies.
-- [Phase 5] cfg80211 `stop_nan` callers found in nl80211.c:16764 and
-  core.c:435/1501/1612.
-- [Phase 6] `git describe HEAD` = v7.3.6. `stop_nan` matches the patch
-  context. `git apply --check` succeeds.
-- UNVERIFIED: the firmware's behaviour when a station is removed with
-  keys still attached (assert or silent).
-- UNVERIFIED: the real-world impact once `num_igtks` is exhausted (it is
-  likely a software BIP fallback, not a failure).
-- UNVERIFIED: stable-list discussion, because the lei search was
-  inconclusive.
+- **Phase 1:** Located the subject with a path-limited `git log`. `git
+  show` confirmed the author, body, complete trailers, and commit
+  `029266e696205`.
+- **Phase 2:** `git show --numstat --patch` confirmed the single
+  initializer. Read `_SND_PCI_QUIRK_ID`, `hda_quirk_match()`, and both
+  lookup loops to verify the exact mask and scan order.
+- **Phase 3:** Used line-limited `git blame`, path-limited file and
+  author logs, historical diffs, and `git merge-base --is-ancestor`. The
+  initial historical path lookup missed the intermediate filename. The
+  split diff identified `sound/hda/codecs/realtek.c`, and the older
+  `sound/pci/hda/patch_realtek.c` history confirmed the callback
+  lineage.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
+  messages. Direct web and HTML requests failed. The lore mailbox
+  interface returned the thread and the model, author, and stable
+  searches. A separate Launchpad search was blocked, so independent bug-
+  tracker coverage is unverified.
+- **Phase 5:** Semcode was unavailable. Used source searches and
+  function bodies to trace codec binding, fixup selection, GPIO setup,
+  mixer notifications, and LED writes. Corrected an initial generic-code
+  path lookup to `sound/hda/codecs/generic.c`. Checked existing HP
+  entries using the identical callback.
+- **Phase 6:** Checked the initial tag, SHA, and Makefile. Rechecked the
+  target by immutable SHA after the checkout moved. Searched its sound
+  tree and file history for the ID and model. Dry-ran and applied the
+  original diff to a temporary copy of that revision.
+- **Phase 7:** Read the `SOUND` entry in `MAINTAINERS`, the Realtek
+  Kconfig and Makefile, and the last 20 path-limited subsystem commits.
+- **Phase 8:** Compiled the target’s original and patched tables with
+  its quirk macros and lookup code. Both test configurations confirmed
+  that `103c:900c` gains the intended fixup, every existing table ID
+  keeps its previous lookup value, and `103c:900d` and `1043:900c` do
+  not match. Physical wiring, LED polarity on this unit, and affected-
+  user count remain unverified.
+- **Phase 9:** Checked the target’s `Documentation/process/stable-
+  kernel-rules.rst` and confirmed the candidate is reachable from the
+  local mainline ref. The recommendation rests on the identified
+  hardware requirement, existing implementation, and verified
+  applicability.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mld/nan.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-index 8853fcb2b4ecd..10df33a238d1a 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-@@ -5,6 +5,7 @@
- 
- #include "mld.h"
- #include "iface.h"
-+#include "key.h"
- #include "link.h"
- #include "mlo.h"
- #include "tlc.h"
-@@ -107,6 +108,20 @@ static void iwl_mld_nan_flush(struct iwl_mld *mld, struct ieee80211_vif *vif)
- 	iwl_mld_flush_link_sta_txqs(mld, sta->sta_id);
- }
- 
-+static void iwl_mld_remove_nan_keys_iter(struct ieee80211_hw *hw,
-+					 struct ieee80211_vif *vif,
-+					 struct ieee80211_sta *sta,
-+					 struct ieee80211_key_conf *key,
-+					 void *data)
-+{
-+	struct iwl_mld *mld = data;
-+
-+	if (sta || key->hw_key_idx == STA_KEY_IDX_INVALID)
-+		return;
-+
-+	iwl_mld_remove_key(mld, vif, NULL, key);
-+}
-+
- static void iwl_mld_nan_remove_stations(struct iwl_mld *mld,
- 					struct ieee80211_vif *vif)
- {
-@@ -296,6 +311,8 @@ int iwl_mld_stop_nan(struct ieee80211_hw *hw,
- 	if (ret)
- 		IWL_ERR(mld, "NAN: Failed to stop NAN. ret=%d\n", ret);
- 
-+	ieee80211_iter_keys(mld->hw, vif, iwl_mld_remove_nan_keys_iter, mld);
-+
- 	/* assume that higher layer guarantees that no additional frames are
- 	 * added before calling this callback
- 	 */
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2c92b235d609a..3d2238bf83f4e 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8160,6 +8160,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
++	SND_PCI_QUIRK(0x103c, 0x900c, "HP ZBook Ultra G1a 14", ALC285_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x1043, 0x103e, "ASUS X540SA", ALC256_FIXUP_ASUS_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x103f, "ASUS TX300", ALC282_FIXUP_ASUS_TX300),
+ 	SND_PCI_QUIRK(0x1043, 0x1044, "ASUS GA403UM", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
 -- 
 2.53.0
 
