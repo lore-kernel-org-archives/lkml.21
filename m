@@ -1,83 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850719;
-	b=NsRkkjl6y4Jxya5+54sUIHxcD0sTYnFXJXotKFgtb91TNQ4EQ9koVvYmqhyfEqzLjMz/
-	 I9K7MVc/zqjmh/LrtuPr+EeGXiiW6MsFVmXnJFaLkF+s6inhoyc+ppfB5itSwzcux5h4u
-	 FZVpl0YGVCKIawcy07/ExJQAN87SuRNWyU+4BFcKhhmppcyIvrFsMD2TpxOoma8i13OxZ
-	 0VlLyut5dK+fg42hepU3C68j5ht0VbguMB5n04JKunVqQGIiYIcDIf3YML/4tk7VuB2Vf
-	 en0yJ+U4ScojCidm4KAIvw9vuapRCCuUDupOYVyB3TKH+lsxX6xbd7tTNjGAjFc48EQ==
+	t=1797850764;
+	b=fgvMop6hfCyWVjP/6tY+Wqf1a5KsD0RQ7Bd5qZpASrHk6T1ud6MQPrQyz0FYj8nkbgAN
+	 6ywv3lvEHky6ZZ3J/Jb0T0airSvbwsOMOWQ2KSDdKQ9HXBvwitNb6N6hL2KYuV4AGej0b
+	 o0ee1K5UfZV66odrwYzsLzmaBphdj8eghkfOlHv53huemXF5KBuJRnaQ5Ys9IHotQXVhe
+	 wDXpQ49d8ARFKyErOIgWpvQeAzsMmRKCUWjhOxQFeK/CLCP5vDFHbKW+SXTGdw4nFrMeT
+	 j3Pd5cSLDZqc6JNXfIvORcFqR1uM/SZr038Vs1GZz8XaY2Xx6eCrxLlFv3JmPiqtSmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850719;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=FUGqBlPwuTEFgTfdyknzI35rsIVQAPd6EISzshEUFPg=;
-	b=tHBMpv12kcgaSSKAvVuDjKEQvhvWl6KSXMuqxzi0RqT6V5vBR054//SA/uEdRrNhGT9e
-	 1ZttVCpxpBSwxKhN1bo4dYdjHN6QBHCoHmuXPUkZPLZ8U2doJ+/dd5C8ZaQRB+WwMLaIG
-	 66xMGN3v2/aCHrDDN9+euWykbvS3DQX9UuaSabcdioMuASYnrHLyefVA6ovo4f4BFvvDb
-	 NfW7Llpxu7U55czcBCRTsVnemKsjpnQ9d+1AccIYoXKcjE/FBheApj3sDOYtvgBfGOm4o
-	 pPzBGB3dQQBzKQ/aH2xENqeXRHz5zigDe6wyR05fcziMshgIQNvCKioc5PR3YAZo8cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
+	b=44GpNYMKls66FPqO9H0QwAWh4V4Q1b2W+xDGY01Rvp6KPICLIwB+lEczsswOHhBFbvVX
+	 LF3zhOIe6BzsC68a1YUx01OQoWUJg6Tu7t1iNolaAxU2rhFTm3XnNxDMUYWuWHyUzHDPc
+	 0femC0qxEbYzSbqhNtZZpTDVFtInH2Glhp4GDXCzgL3tmcVKOSmjiv24HxE0lst3o6EAS
+	 DGVtjkxj6Y7SxUMrfEzyE0zpm6nliO0VYqBZDpVVDRTK3QVKHYhwcvdqN3OH25HWNFuSC
+	 PjsYqt35HPer3/9WBDQI/LSGjsdWe6mvGoEphrmKaUSFrhrns6vEQb9KgM8QAwAfnbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TnIgy7eU;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--glider.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZuOFktDW;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DEE606A31A;
-	Mon, 21 Dec 2026 10:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DEE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C356F606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 10:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C356F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--glider.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TnIgy7eU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850720; x=1829386720;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=AI75ayfVlwP8hzO0Yae4779gEtXW3SEkHlcrJRF58IY=;
-  b=TnIgy7eUyfYRSyj6j+DGt3Vs4LOaF7XU1FJu7dxCbFvLLel3nb1QxOVi
-   r7Ho2tk8q494DcabHtb3XtKuVjaEPuwBs6zbBTVjP4uu0voFwKalOq9Ju
-   ySeB3JY1VfghDBUDGDCMbZ4Jn2zpaUgNIixjnCGH3X9zq00spVl0WMOQd
-   SAwiqoRzLF6HiENjk4vRalFNYshmE9Vsr4GqU8cPxK/nRNon3iLbLSA0O
-   JpYYXo05Z9lk/Fo+je4AvPk3B9l4YWRTp7ggWRwqZhgFaxVnEi2xqyhtF
-   losc/oyLA53ZbX02b1PV+lw2w6JGIrRb90iQWujWjjtaoCDKHfkC4oq/o
-   Q==;
-X-CSE-ConnectionGUID: jZimVw2GRnqD3lNui0Hm/Q==
-X-CSE-MsgGUID: O0Ym1AUCQd+CfuBpCHNs3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="213163"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="213163"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:58:39 -0800
-X-CSE-ConnectionGUID: JW8BsgKrQ3+c02ueitbuIg==
-X-CSE-MsgGUID: nh4zXIGvQiSzYG74L+y60g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18791169"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:58:34 -0800
-Date: Mon, 21 Dec 2026 12:58:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <aykGWDlBXrHlcKRV@ashevche-desk.local>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
- <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
- <ayQMoO_tAeqsy_HG@ashevche-desk.local>
- <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZuOFktDW
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5991f6bd78so179550966b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 02:59:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797850762; x=1798455562; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
+        b=ZuOFktDW9eoRnTPSk7CwJ70QzQbDbD1pKEuFq4Xdou4THXU3o8Ai3+ZgQXpQhEcxwt
+         1xJI9wDNdtaYwXs1cgbkiccoiq2DDRcPG/E+0Aw02943yZmUTnKvE2vZLbBPej4p3blf
+         iPD6DaHJ2eOpcWZPY7mPIF0DotUzTDS8lGyphe55Rj1KvhmFB2aNIrBgRMm6DwOTlVw+
+         vvYro4VeKwkwuBrD3eg2qmKaEmFKGDXK8o19Fm+6KztT1HUSdqL9NIEQOLk/uEB9KNWy
+         /KP+2YSzx0gJcE1Jik/NGfdS3usX7dyKV7Cz9213DuI2gpU/GeEFwLNajKWcL8F9QX4+
+         yh9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797850762; x=1798455562;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
+        b=Tvct3Ec9py3mYAhOSX/m/+DcEkL1gGzUbrf7bgg5A1bWyp5fdoA1MQgK1lhw3WcE5w
+         hjYAr56I6swt98L1q6w6F5ElGcUBlFetXX/Pr/4RBgZDyaX63KJiv0cjLsCUv5scsDS0
+         MuAUqA7lSUoBUNbpIKDN1EmI4Roa9ebe8ZdHh8UWH2fPwCWfAf59DjxvBokSdtUXiwCN
+         pUBTRok+uH/GVkIKdtJkyJ+6cG6UcIzeAWX5U+uYxjJBj8bYaScdbcRPkfgx1hwbgqQg
+         T3BLqd96EBBhR6zRQM++PFlmlnDcO/2JSyUGZlU+OGqHvtwopQLNPJPRCWHbqrj3A+lw
+         UOwg==
+X-Forwarded-Encrypted: i=1; AL+hErE5yOu5UiZOh64y+q9h/NgmhMaWaQPGpI7hQv1vt1SlDe34l7YROeIY2lv3oOW2cJFkiS4NB0VxNnxl5V4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFikMZelfHwKSD+wyv55bhAiD42zreQBu0rEehmC/LFuaGj5iNu
+	2f4L8xme0He6mUBhaeMQd5Gpx7X0rOOgVJDKZn+pguHZXKfQzsTwELqIhssc4jfde8Egj7JErFc
+	PRLctNg==
+X-Received: from ejbuo24.prod.google.com ([2002:a17:906:c3f8:b0:c59:894b:ba8d])
+ (user=glider job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:2083:b0:c59:b28a:6240
+ with SMTP id a640c23a62f3a-c59b28ae422mr182591466b.24.1797850762086; Mon, 21
+ Dec 2026 02:59:22 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:59:17 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,43 +75,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221105919.2322182-1-glider@google.com>
+Subject: [PATCH 0/2] entry: Fix KMSAN false positives on interrupt exit
+From: Alexander Potapenko <glider@google.com>
+To: Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Andy Lutomirski <luto@kernel.org>
+Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, Sven Schnelle <svens@linux.ibm.com>, 
+	Jinjie Ruan <ruanjinjie@huawei.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, kasan-dev@googlegroups.com, 
+	Alexander Potapenko <glider@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 21, 2026 at 04:28:24AM +0000, Akhilesh Patil wrote:
-> On Thu, Dec 17, 2026 at 06:24:00PM +0200, Andy Shevchenko wrote:
-> > On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
+Upstream syzbot KMSAN fuzzing has been broken for over 3 months due to
+false positives on the interrupt exit path (KMSAN: kernel-infoleak in
+irqentry_exit and KMSAN: uninit-value in
+irqentry_exit_to_kernel_mode_preempt), caused by code crossing the
+noinstr / instrumented boundary.
 
-...
+An LLVM RFC for re-enabling sanitizer instrumentation inside
+instrumentation_begin()/instrumentation_end() regions is currently
+stalled:
+https://discourse.llvm.org/t/rfc-sanitizer-instrumentation-regions-re-enabling-instrumentation-inside-noinstr-functions/92623
 
-> > > +CONTEXT_ANALYSIS_acd10.o := y
-> > 
-> > Why?
-> 
-> Well, this comes from Jonathan's review comment on v1:
-> https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/
-> Where he had suggested to add __must_hold() markings.
-> 
-> Wihout this LLVM does not do context analysis on the driver at compile 
-> time.
+Rather than keeping KMSAN down indefinitely, this series fixes the two
+immediate entry-path bugs so KMSAN can boot and fuzz again:
 
-Okay, so somewhere in between this misses the fact that context analysis is
-enabled for the entire IIO subsystem. So, why do you need a specific entry
-for your driver? What does it give?
+1. Mark exit_to_user_mode_loop() noinline instead of __always_inline,
+   so irqentry_exit() calls it out of line like every other translation
+   unit instead of inlining the rseq unsafe_put_user() path into
+   .noinstr.text.
+2. Mark irqentry_exit_to_kernel_mode_preempt() static __always_inline
+   to match its siblings in include/linux/irq-entry-common.h, so Clang
+   does not emit an out-of-line instrumented copy that reads stale
+   param_tls shadow for the by-value irqentry_state_t argument.
 
-...
+Both changes are small annotation cleanups independent of KMSAN.
+Tested with Clang 21.1.8 on x86_64 under both PREEMPT(lazy) and
+preempt=full (0 KMSAN reports on boot, down from 96 on baseline).
 
-> I have posted v5 with these comments addressed.
+Longer term, rather than relying on compiler support for re-enabling
+instrumentation inside noinstr functions, we'll be looking into
+addressing this class of false positives on the kernel side: isolating
+KMSAN contexts across nested interrupts and exceptions, keeping
+instrumented slow paths out of .noinstr.text where practical, and
+clearing stale caller metadata at the noinstr boundary
+(instrumentation_begin()).
+Any follow-ups will be sent separately once KMSAN fuzzing is back up.
 
-You should wait for the response from me to settle down the above first.
-Do not rush!
+Alexander Potapenko (2):
+  entry: Do not force-inline exit_to_user_mode_loop()
+  entry: Always inline irqentry_exit_to_kernel_mode_preempt()
 
--- 
-With Best Regards,
-Andy Shevchenko
+ include/linux/irq-entry-common.h | 4 ++--
+ kernel/entry/common.c            | 6 ++++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
 
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
