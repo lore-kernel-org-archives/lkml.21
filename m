@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.180.27.60
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854527;
-	b=oZyxOZQNSGLAmbE7wySGGvLbvnvMIC26sk1v7/A/Q7MtbCz1NYrefzNDB3rf0gSlEJZ7
-	 RyqAxPYwaMRS9jdhsEHGFXq15cPEk901oEkFrSP4hlERbcS3Pr1Cw7vVOCdcAYkKb90sr
-	 doAthGw3TAd7YCF5+rJZlQ1LQkH1IfjcKRCjGIIBpBYNJwrghWDseThAl7kPXu6FgT1Vo
-	 cla0mMNkbGzEzXWR3pgMolTCNsH+MQ/Xq58f+dVUftxmljUYXT9ljfz8CGGTu0cJkYY+U
-	 Y474wMsYSpNbY+3E3CtrWo4CDDz53donWznBt6HEbzdf4RS1hd42UXWKDWwOJ+zVi8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854527;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gmxFo0ny3NWsIVCk8cyMi8daOJmmdGCvgpFXK/Xkj7w=;
-	b=u1n6OnBG0Hdrfx/wP+auNkiEjsHmUxxSzVyIcI2Jg+fAI1vnp3IzbYxzEmFuLMFeuJlT
-	 Hn9o+mxxCD6qPK6xbO5wN2gd3xNWg72VXU9UYuqbGVnHeGBcUkxqNnfQC+WDIIhQOZ64w
-	 8IsTx2DI83iCbUA1jOq2ndLLWCsCK5PXt3b/aP4mk9nlL+fZ5KhluxxxuF82Z7KGc5LHm
-	 2nTQR16+VJHI5IaGd4OFEW7ziD/W6GMgXpYsqOrFD2KKgTH96bLBSSqlXATEfV/j55uyH
-	 jp1JRbjFqdjsJWvZisP5ecwFqyG0ORPxqxNdTxRalFq1pR+zlG/Vh6XLrTjayS9BCYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sai.msu.ru;
-	spf=pass smtp.mailfrom=sai.msu.ru;
-	dkim=pass header.d=sai.msu.ru header.i=@sai.msu.ru header.a=rsa-sha256 header.s=mail header.b=mx0UCkEK;
-	dkim=pass header.d=sai.msu.ru header.i=@sai.msu.ru header.a=rsa-sha256 header.s=mail header.b="a70NXy/K";
-	arc=none smtp.remote-ip=93.180.27.60
-Received: from mail.sai.msu.ru (mail.sai.msu.ru [93.180.27.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797854538;
+	b=usa1d7KaZHAV7cdPxI/bX2KCDymQW34m+5TDuyOeChuSB30z72BPgAaRwWANVhimqi5F
+	 utUT0KdQuny+9Npvk7zdM6Lvq8MaCmRKg1wxMg5F+etvT9XPOFznbPmlECwx5U4qp6lFS
+	 6tFAENVXalyaBxMmN82MRJ13RgCHX1xEAEWUKN8J/zcK7c0JCyCxfPRpAYrPAkZ/fQUDD
+	 bLpemRw0QLfe+59UesDKP03d4Xgk8hX/q0q4uEaXV3K/EY5/dnxILYGjYvKvxFGjs0tLx
+	 rM9fMH32IBS4Nrb+bXAejnuQEoAi/ElgfFzasJ0sdlOe7oYlzHw4Jj0ofkmV3udk/ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=U8dYOvmvEHBjQcZTKUWeRNuSYwkFUcbjwKoib+qiDTs=;
+	b=YjfCrBIf3RMsDz06QENgN42fvCW54trcAbraQJpfO/Ox2xGwyDMAYczI6/gjSY/HW//y
+	 IFG9kTFTeK34U/Rfpwn9qoSrdwWaMyo9R0dgWBgSD5yeuAm+OrGxSNrxcIXoqfbpU+fUQ
+	 IITIV2wsd3m2N7kVVR0gsqMwAKoLjiN1UIOdkKKcY6jO9TZ05EGsSXiY3LPVKl72NlYZX
+	 03yYVNTMf7htCAhZb8JJy7Lf+EFzQwrx+LnYD5MQAqSoD3MoyCcC/EWaza1xffcMAFnUt
+	 71r0Aespjr/SyW1AiaZ9QDmtwlyCS3AJe/lVpxxOowfspNRUQ4+xX9Wyqd/JHhygMjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtsDBIZf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F05B606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F05B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sai.msu.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sai.msu.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6DC606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 12:02:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D6DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sai.msu.ru header.i=@sai.msu.ru header.a=rsa-sha256 header.s=mail header.b=mx0UCkEK;
-	dkim=pass (2048-bit key) header.d=sai.msu.ru header.i=@sai.msu.ru header.a=rsa-sha256 header.s=mail header.b=a70NXy/K
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=sai.msu.ru; s=mail;
-	t=1797854517; bh=9y4FyGa2lyRUaP6c4ajT+gjxcFCujbkQZtKx/LD2lTE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mx0UCkEKJCuxZgXkhtgVVai4t28li9/abuVJIjkmvQKfzsKR4LL+Cf02yiancdMvb
-	 LHQmrNHrBsV8k3t2HKWHN2cNliUvRl8wuBK06AENArxKyIVMl9n6brB33QQkM30Dvu
-	 lBfS5+tJVsbOegL1ik6nioYCnWmjurkHCxPfRf0JX5CJsMhzL243V1z1wePb3yFTcR
-	 fMoBj6FBPABSRbXfM90jmcsBWkXNIWLISYNgcTJelRe+qkqp6RXKV2ZtyepYtikUOe
-	 H3h0lkKtW7nBlZamWVOjhX0JdVA6GA4A9haRAs2yg2gy/Jto+0tj7X2iq3+TzDoGDX
-	 aYKoxRv/9Ljvw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sai.msu.ru; s=mail;
-	t=1797854517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gmxFo0ny3NWsIVCk8cyMi8daOJmmdGCvgpFXK/Xkj7w=;
-	b=a70NXy/KwXzvekIA79UcPksUz1Q2j5oHAkuhNK9Dog9JPH6GcpBF3nlvlDqvYibbrQlrEt
-	3Ww99r8/ZxYTDLXx7id2i2OJLT0SXSJFTN5/tZgUJbpseLVUpt9Sg+cvzwoE10ky0qi13T
-	pxQQ6YhHkO4Lntciz3VuO6x5Pbhm4ldj1kIlU9o/ksYnetdyzIvuSpErB9RVJZCfBJmvzA
-	pSKhojWJEnUlQ7+ozzwvg80EyzBeQ5BlGcD3yCnW5d7s45rN2KCNf9Tlp0UnibvY0ruLyA
-	jKWbzbFsZJJb+q7vR36LrUfOLW2thvIjCd7MPY5ClY00r94RBmGA1BILMs7LTQ==
-Received: from [192.168.1.69] (unknown [95.165.9.19])
-	by mail.sai.msu.ru (Postfix) with ESMTPSA id 2ECCE1602AA;
-	Mon, 21 Dec 2026 12:01:57 +0000 (UTC)
-Message-ID: <148c38b3-22aa-4218-863a-77861ae321c8@sai.msu.ru>
-Date: Mon, 21 Dec 2026 15:01:54 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QtsDBIZf
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c559e9bf774so582353566b.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 04:02:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797854536; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dmi3mXeSQu2x+JGhO5a5w5OS4kSA1gHEoPHbniECb1KEBRR2GwI9txfHdOpCceQX/D
+         CNkqGZ2ItSSb9gKaa9RTnRGXN+6MEaHgVmsOmbLbrTjv50NL1BG7TlSG7MPsEY5nyuFr
+         VZrYjqZuIOsyyCylPMUgZpbyqMjNYq4dzG2uCb3GTbVZ7V6B8g5KrUijtprG7hdCIhGS
+         7Rpi9AwxHfE8UHeIajEizGYLeujDSl+wxfELWyAm5AqLvDQy0bsolRA2GLEAU98DD7cH
+         gqvk7FXQaJkS7NTLGO2n3LXk5PgxuFAxZp4hq+hB9/1b1BvlVWVbvZ/sc7rh43vALxtb
+         QQxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=U8dYOvmvEHBjQcZTKUWeRNuSYwkFUcbjwKoib+qiDTs=;
+        fh=P8s3pdoUqY6yKIMdq1RGT8Gh0JKc03wEJLoZ/hjvOTI=;
+        b=n7ePABGaOTBgSgPsgKs2O6wVmObWV5O019V3rJtkf58K4Yp+MHY8RbqWP5QSp3XPuF
+         aJTdfYCXc/zo6HG+XF7sOmmaPCA8pHwx6EKFZzReMglzJDAzK4pWwQ/n7D76af9RZWlZ
+         DH22BKCwcMxUNPEbCJSsYQewFqqk7clotmXBNmWSqIx0ujbJuWEegAWus++Zj8sIXhiU
+         Rj5ddC58gnuiTfs85/53bZvT0CA+07BbHsmEJ13gficpI4tPcMjGiliG4CX+2/7CnD4b
+         r035zZSxXYW86Esoz37TRxxL+eoto2MW56l3zMzDj7j4hkt/9z0smqM4mCh7bqa+6jYm
+         kJSg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797854536; x=1798459336; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U8dYOvmvEHBjQcZTKUWeRNuSYwkFUcbjwKoib+qiDTs=;
+        b=QtsDBIZfJk5aJ82DVHB70xdctKKxipQnNysxKaixbYq1aeViXPFhVzYeBIaULVOk2R
+         IgGybOEu55SPtLbbHqehar3myzlyu99UnLZqW53kwxqOBH8mzPfwMb3RcuT22mVD+U7F
+         0eimRyoe73bgrj3zkJeYoCNmjinjHm7Svu0tHapydEsjVeSaJ0FQwBitLCxuiRPGbYI/
+         q1JSYcvyrRd7fzj0lxwdTSmz1xyZoa8SQE2YO6H3OjjM7dfs2sKsMZl9pZUiWIwWod5F
+         tScIXJ3G9avVaDLv+vMdpk0GeqAdYl1mQiEfmtf0AFfnSEqrlGMPsNmTxXsN6dwYAqOv
+         WhYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797854536; x=1798459336;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U8dYOvmvEHBjQcZTKUWeRNuSYwkFUcbjwKoib+qiDTs=;
+        b=CMOhaxnf0OujOgtRDMtwqse3NLayxXVT2h6T4cwtE2hrcaGBN9ZGvW9UVIoSJ6RCLN
+         yqx6mekVNNefwQ4cDNvaVb7J9oLfdJzexLR2YuS6ngh/kDRC4IJTrFzwBH0xF4Op87ni
+         xncM1CJvn57jtxulA3mKLyaA/KN44cL4hM1APdP9gmxpfmUVzhfLUIFngFfiaW0bfAIF
+         iO/I8Ilv1prdsATi5Kqu7/M4jZovnEz2qMXXl1pE3Juu8Sqq0tZrav1mY6IEDBcZjz2n
+         aM9H30WBob60tqj5237EX834F01JxHxE6dN7GAhTx7qSbD+FJN5Gn2Ei268H7Zolc06t
+         JGhg==
+X-Forwarded-Encrypted: i=1; AL+hErFgTguLECRbzn4KWyPK4Kd4r8hZsYIDyCoBDycNc2FUFvE1mkdZ962qw4iFoFD9en1Y8Cj5lApFqCmmp9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiMBdiht4gPpEhQA1cd/Jl1Yu04dvQ1aDHPtBRTHs/o68IqV9e
+	B7j06N4Njw0LIFi1Fw0vEwIVQnIRZcM+mv5AAA3PJQ66mR9mbGE6TVWo/ty6pFYXFCDCnhe69Pf
+	TVNmsiWRA/FvEceLtYVZQgL2EE6jbVbY=
+X-Gm-Gg: AZFdTZdnn1iszVU/bmmTus4ItmU1/zq2nD/t4kCLOefq6AQDV90S6BcJ82XiZyBovon
+	Z9FZn8KsAphoa0djbN8o1YjDrXPBbMAwX8zxZsdFBtS3AdmHYqvC6lhL/lTlBWKDOkpvkFEK2HZ
+	KtOjVITqZoQQz+MmscNf4dJWLAtlirhe+Mt68zcpSKDB+6yYqFexSzl+VY/m7IueTS5762QRrHt
+	CnT96J1kiqpb4tLFEo94TkKeZmFozkHsbtf9fUAWf6cpq7vr40c5Rw5YtEbXHjaqN/6vmQ7aXJD
+	V521D2z+SlkVmyLASgRB4TILcrz1U2YWF5RZF1dA3w1q8yeOeNC8lyIPeTjF+B8LFEpNgFXjg/s
+	OHJgf6W0h/hhHpQhpzi9kY/YjuYwH8csHfjFIVexEOMAC3H5RHDjdMLdoJwwO4KA1sfz7o3g2OO
+	MRBKjqjc/ibof+WYQ/bpo=
+X-Received: by 2002:a17:907:d405:b0:c50:f0fe:438a with SMTP id
+ a640c23a62f3a-c599c55b413mr437573366b.8.1797854535430; Mon, 21 Dec 2026
+ 04:02:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,111 +105,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: irqdomain API: how to set affinity of parent irq of chained irqs?
-To: Radu Rendec <rrendec@redhat.com>, Marc Zyngier <maz@kernel.org>
-Cc: =?UTF-8?Q?Marek_Beh=C3=BAn?= <kabel@kernel.org>,
- linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@linutronix.de>,
- pali@kernel.org, Brian Masney <bmasney@redhat.com>
-References: <20220502102137.764606ee@thinkpad> <87mtg0i8m8.wl-maz@kernel.org>
- <20220502174559.78f5cbc0@dellmb> <87fslr7ygl.wl-maz@kernel.org>
- <d1166229fdead30fcbf3c2bd88ca1bd4ebffbce9.camel@redhat.com>
- <86lej4uk2r.wl-maz@kernel.org>
- <5d033158358b441696c72ebb87548e0ff3beba4a.camel@redhat.com>
-Content-Language: en-US
-From: "Matwey V. Kornilov" <matwey@sai.msu.ru>
-In-Reply-To: <5d033158358b441696c72ebb87548e0ff3beba4a.camel@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261214143216.238361-1-puranjay@kernel.org> <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org> <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+ <20261215184917.GJ7232@e132581.arm.com> <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+ <20261218104648.GM7232@e132581.arm.com> <0d194756-8d9c-4e1c-9f3c-34c505431ec5@linaro.org>
+In-Reply-To: <0d194756-8d9c-4e1c-9f3c-34c505431ec5@linaro.org>
+From: Puranjay Mohan <puranjay12@gmail.com>
+Date: Mon, 21 Dec 2026 12:02:03 +0000
+X-Gm-Features: Aa3M54osWahDokCHW9D4pO89l6MiMLUWoFRJT5hqivW2xIipV2k7-c6-Rhrx0OI
+Message-ID: <CANk7y0gLKvQRy4BXiYSG-SsVk1JBbecmesXHYC4VqO+Qn39+yw@mail.gmail.com>
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Kunal Pathak <kupathak@meta.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 18, 2026 at 1:53=E2=80=AFPM James Clark <james.clark@linaro.org=
+> wrote:
+>
+>
+>
+> On 18/12/2026 10:46, Leo Yan wrote:
+> > On Wed, Dec 16, 2026 at 10:26:38AM +0000, James Clark wrote:
+> >
+> > [...]
+> >
+> >>>> For v2 I can add an opt-in format bit that leaves FZP clear. Asking =
+for
+> >>>> it together with kernel branches would fail at event init, since the
+> >>>> handler's own branches would then be recorded. An event with the bit
+> >>>> would not be scheduled together with branch events without it, the s=
+ame
+> >>>> way as differing LBR filters on Intel, and a group mixing the two
+> >>>> would be rejected at open. Without the bit nothing changes. Does tha=
+t
+> >>>> sound right?
+> >>>
+> >>> My take is this patch effectively reduces the rejected samples for us=
+er
+> >>
+> >> Only for this specific use case though.
+> >>
+> >>> only recording. When both user and kernel branches are recorded on th=
+e
+> >>> same CPU, this patch keeps FZP set as it is today. Would it be a
+> >>> reasonable trade-off to avoid adding a new ABI?
+> >>>
+> >>> Another reason is that CPUs with FEAT_EBEP could mitigate skid on CPU=
+s
+> >>> that support it, potentially reducing the mismatch cases.
+> >>>
+> >>
+> >> It's hard to tell. I'm 50/50 whether it makes sense to make this chang=
+e or
+> >> add a new flag.
+> >
+> > The PMU driver leaves PMCR_EL0.FZO clear, so counting can continue
+>
+> Yep clearing FZP makes BRBE consistent with the PMU counters, so I'm
+> also leaning towards V1 of the patch now.
+>
+> > after overflow. When BRBE records only userspace branches on a CPU,
+> > the kernel is a prohibited region for BRBE. With both FZO and FZP
+> > clear, user-only counting and branch recording can continue up to
+> > IRQ entry from EL0, consistent with the sampled IP and FP callchain.
+> >
+> > I'd also consider whether llvm-profgen could safely recover rejected
+> > samples by checking callers. We'd need similar support for kernel
+> > profiling anyway, and it might help us avoid adding a new ABI.
+> >
+> > I lean to this patch, but I'll leave the call to the maintainers.
 
-Hi all,
+Thanks James, Leo. I'll keep the v1 approach then, and send a v2 with
+the expanded comment and the Fixes tag.
 
-21.04.2023 01:22, Radu Rendec пишет:
-> Hi Marc,
-> 
-> On Fri, 2023-04-07 at 10:18 +0100, Marc Zyngier wrote:
->> On Fri, 07 Apr 2023 00:56:40 +0100, Radu Rendec <rrendec@redhat.com> wrote:
->>> Are you aware of any work being done (or having been done) in this
->>> area? Thanks in advance!
->>>
->>> My colleagues and I are looking into picking this up and implementing
->>> the new sysfs interface and the related irqbalance changes, and we are
->>> currently evaluating the level of effort. Obviously, we would like to
->>> avoid any effort duplication.
->>
->> I don't think anyone ever tried it (it's far easier to just moan about
->> it than to do anything useful). But if you want to start looking into
->> that, that'd be great.
-> 
-> Thanks for the feedback and sorry for the late reply. It looks like I
-> already started. I have been working on a "sandbox" driver that
-> implements hierarchical/muxed interrupts and would allow me to test in
-> a generic environment, without requiring mux hardware or to mess with
-> real interrupts.
-> 
-> But first, I would like to clarify something, just to make sure I'm on
-> the right track. It looks to me like with the hierarchical IRQ domain
-> API, there is always a 1:1 end-to-end mapping between virqs and the
-> hwirqs near the CPU. IOW, there is a 1:1 mapping between a given virq
-> and the corresponding hwirq in each IRQ domain along the chain, and
-> there is no other virq in-between. I looked at many of the irqchip
-> drivers that implement the hierarchical API, and couldn't find a single
-> one that does muxed IRQs. Furthermore, the revmap in struct irq_domain
-> is clearly a 1:1 map, so when an IRQ vector is entered, there is no way
-> to map multiple virqs (and run the associated handlers). I tried it in
-> my test driver, and if the .alloc domain op implementation allocates
-> the same hwirq in the parent domain for two different (v)irqs, the
-> revmap slot in the parent domain is overwritten.
-> 
-> If my understanding is correct, muxed IRQs are not possible with the
-> hierarchical IRQ domain API. That means in this particular case you can
-> never indirectly change the affinity of a different IRQ because hwirqs
-> are never shared. So, this is just a matter of exposing the affinity
-> through the new sysfs API for every irqchip driver that opts-in.
-> 
-> On the other hand, muxed IRQs *are* possible with the legacy API, and
-> drivers/irqchip/irq-imx-intmux.c is a clear example of that. However,
-> in this case one (or multiple) additional virq(s) exist at the mux
-> level, and it is the virq handler that implements the logic to invoke
-> the appropriate downstream (child) virq handler(s). Then the virq(s) at
-> the mux level and all the corresponding downstream virqs share the same
-> affinity setting, because they also share the same hwirq in the root
-> domain (which is where affinity is really implemented). And yes, in
-> this case the relationship between these virqs is not tracked anywhere
-> currently. Is this what you had in mind when you mentioned below a "new
-> infrastructure to track muxed interrupts"?
-> 
->> One of my concern is that allowing affinity changes for chained
->> interrupt may uncover issues in existing drivers, so it would have to
->> be an explicit buy-in for any chained irqchip. That's probably not too
->> hard to achieve anyway given that you'll need some new infrastructure
->> to track the muxed interrupts.
-> 
-> The first thing that comes to mind for the "explicit buy-in" is a new
-> function pointer in struct irq_chip to set the affinity in a mux-aware
-> manner. Something like irq_set_affinity_shared or _chained. I may not
-> see the whole picture yet but so far my thinking is that the existing
-> irq_set_affinity must remain unchanged in order to preserve
-> compatibility/behavior of the procfs interface.
-> 
->> Hopefully this will result in something actually happening! ;-)
-> 
-> I really hope so. I am also excited to have the opportunity to work on
-> this. I will likely need your guidance along the way but I think it's
-> better to talk in advance than submit a huge patch series that makes no
-> sense :)
-
-How did it all end? I am running 7.3 and still want to change the parent 
-IRQ affinity for chained interrupts. The reason is GPIO. I have a 
-platform (Allwinner) where I have one hardware interrupt per GPIO bank. 
-What I want to achieve is to pin GPIO H to CPU 1 and GPIO I to CPU 2. I 
-use only one GPIO line from each bank, but I need these two lines to 
-work simultaneously.
-
-> 
-> Thanks,
-> Radu
-> 
-> 
-
+Thanks,
+Puranjay
