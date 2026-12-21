@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874214;
-	b=eKn3kARwAEC/YfbsHMLEc0gSWrsWjEHzGA5+dY/XOCPN61i2OTaqMPr19gRQDBClESLz
-	 U0WtwNKpQ3JivXIYuPvxcgPSCLNd9EDiXs02WCJIMBeUMdTbrenkQbg5eqGvCad5Fe6hC
-	 9pF+YJ2sLfx45K+eTBhzca7yaYIZ14kZFTD5bpz8qNaD02YGqrHI4evePoJWH/RBBkPbF
-	 EY/qHFowPvntDSwu2jl9wAvz7D6paW3F133RS1tE0ZkKUWThpT8gzhEUWHkxmi2P5+NNU
-	 ujNacMU3zrtPA+Z42EVS+ISvmOiR0QBhu6eEfqo8Eimu9jh1w+C6a0BNXT18p/hmPlA==
+	t=1797874209;
+	b=SpLu5O5NJGV8s/hJ/NBB+ymdAmE9XjEeFtpK/fExda8Yw2sb1NfIbaVjdaHp6bm/HkSw
+	 Efs1c0zSvafwLtq3MBaEMheK66M/gbQX6TaWx7ruTKBhc6ANrVCY9JhAl1E/P73ocDPSq
+	 tTlpR9QCpj8j+yXztKbakoOAoRnh5FgUb2PEmAxNO6pcyj3R5Wf6li6lLZiN2ssjBhPDm
+	 prAfke62VPdsVotpRZlSTn+Ev/6MS+QR4i9W5KX0bQ89jiPaJzBnlLrGssttdlrZsEIdU
+	 WppT8vUqL4Q8JlIs36l5r+EpCXHWMTjBK+zq25nFEr8tFfslYxesdFH63+FL5PB7FVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EVsju+21E/m5B/QlFy690kanPdPjox45GLzePK6zaSw=;
-	b=qwIyoav0+Y1zcYlKeXbiihnbY1Mv+FFLTVQl+/Gtbalvp+XoholVjGOQhBll8fx9NStf
-	 JGNrqk4+LvjB0fjlAGRu9J+zesO4OAFxqxas4xR4GbgngDD/JDjsY/gqPh+U8YHo7sE4k
-	 99BeOLCGdM8k5S5j3qsHRGY1tbU5My+bpnUYXYESXIcukcXzpU6O7lyUp9JSddn/PtVqC
-	 PHf/m8TT9Nda6M3G2xMvPhnamG4H5/kVVuWXU4XztU3I7lwW92/805nCJpgkF2LSvcWFf
-	 beKICui6ZATJnOfCUgdA8D7+8rByQfbzZ8HhV06nhX3al/DbNNwjjITGylLePbqY8dw==
+	bh=S3t67pTvf7PnVo3RW6561PoIKgVx7MEHGNBTaQ/J4h8=;
+	b=kPERWxG/mEm64oKjYIHGUxtLWqhCIi5WnrDM5446Lgwu2adKVGcM5AKbj5jqEjEtmRVR
+	 ksCmdGyG8rk6ZAxQmm4GpQvGdug7JeWR8hjQLDqH6jSa4jQIm5D6/i0AW4X4ys7lhy+iT
+	 aY9rz6xUvSxfPuF+mDAh4GbWN69gKMftscBJe36gQuv6ZCGD30KA2B/8VclV6RlVoX4lK
+	 ZwiI55wB/Anrb+w4LvyBnTt+KhVBEg5pRc4Hvpqz6gmzabk2lPrMFBlVW4fUSMKtGpghS
+	 CZ/oJ6pZqJsNDmwQ9wDL3WxRXkc5VWmPx3yxBjrbQzPJC7NmDpkMAP5oQGt6Gg6XC2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqVPpXxH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FW5Fc/5o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2889660795B4;
-	Mon, 21 Dec 2026 17:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4336096479;
+	Mon, 21 Dec 2026 17:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqVPpXxH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983581F000DB;
-	Mon, 21 Dec 2026 17:30:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW5Fc/5o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2C61F000E7;
+	Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874214;
-	bh=EVsju+21E/m5B/QlFy690kanPdPjox45GLzePK6zaSw=;
+	s=k20260515; t=1797874209;
+	bh=S3t67pTvf7PnVo3RW6561PoIKgVx7MEHGNBTaQ/J4h8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CqVPpXxHQSIeyUh6yRzdAnLxBu+LFkYuLANKc3wGLtMt/CtLfpgG0gO4lC/lKrCBd
-	 ZTht0HOj6UVn8yYDyxzdgH5j2CLRpGkYpPh4iV+PGLLQzRF3Ll3vVyVckbGHrli+Sq
-	 VW4clk8Qu+Zp/pZ2Il7JdW9gLnL4zCE8tFqA6B5lM1HqbNG07xGqTxE7qITNrsaJ27
-	 5lO8c67w8kX51DbDI0tDGBYiwdBxMAFCYPm1WMqrSLTXsic8X6CM9tUpepuJxFNUMd
-	 xn+q4gzXVINJSDBUMoa90ufIG5Id+0CovVhXKTuBDoRbxuIrbBPMaJVMTD1wNZ22Xq
-	 DGtGAP8CAdOkg==
+	b=FW5Fc/5oCnsXQE0amcEIy8JuU6Fy8vYWXjdh2pfNlW5fwCXWpGipzvn84XpEZaGdk
+	 gtyLXnP14rJIv10SzB36pV5mzTHa7O9ELWXyfw+LOVj71+WK7CIACWOYHT27oIG5qU
+	 7ZUH8JB37K1X6O1PRjYiMMFcLzMe4acImbXkXIXLrq/VsqgVV5vg+fpNFIm4db4X3M
+	 GST5IA63hBYeIvdyhWqOMT/iZeEJuWWsYV5/l2koO0qT9yUHMO0+HYyVaPRKhPtzY9
+	 nxMV/MicNWeX3DGH3YdMUcZ9cqHqO3LtKPAvBJ7WIOYmt/qIPhJoaKHu6hTE1alCiB
+	 k5A+PP7Pvvwcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: fw: fix dbg dest TLV size check by version
-Date: Mon, 21 Dec 2026 11:57:37 -0500
-Message-ID: <20261221171316.1184659-542-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: kernel-parameters: don't mix cmdline options & build options
+Date: Mon, 21 Dec 2026 11:57:34 -0500
+Message-ID: <20261221171316.1184659-539-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,213 +69,214 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit b6b944fe45cbb30e4a9ddbd30b0f86290f3db5da ]
+[ Upstream commit b4f053ce51ee4b9490923dfffc80e9d5d124a01d ]
 
-Validate FW_DBG_DEST TLV size before using it:
-Validate the version byte first, then check the length of each version
-of the payload.
+Some kernel command line descriptions mix, mingle, or conflate an
+optional part of the command line with the build options that are
+applicable to those command line options.
 
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Link: https://patch.msgid.link/20260922144819.7eb8d71ff962.I81295f046c785da613331c6a619897ccf66007d6@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Specifically, a few command line options that use "KMG" to specify
+a memory size mix that string with build options like "X86,EARLY".
+These should be separate fields although they are both enclosed in
+square brackets, so separate the conflated fields.
+
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20261003213508.96424-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: iwlwifi: fw: fix dbg dest TLV size check by version
-(local tree: v7.3.6)
+I recommend YES, with low priority. This is a 4-line fix that corrects
+wrong documentation in v7.3.6, applies cleanly, and carries no runtime
+risk.
 
-### Phase 1: Commit message
-- **1.1** Subsystem `wifi: iwlwifi: fw:`. The verb is "fix": validate
-  the FW_DBG_DEST TLV length before using it.
-- **1.2** Tags: author SoB (Pagadala Yesu Anjaneyulu, Intel), Link:
-  patch.msgid.link, maintainer SoB (Miri Korenblit, iwlwifi maintainer).
-  There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3** The message says the version byte has to be checked first,
-  then the payload length for each version. It gives no symptom and no
-  trace.
-- **1.4** Record: this is an openly labelled bounds-check fix, not a
-  hidden one.
+## Phase 1: Commit message
 
-### Phase 2: Diff
-- **2.1** One file, `iwl-drv.c`, +7 lines in `iwl_parse_tlv_firmware()`,
-  case `IWL_UCODE_TLV_FW_DBG_DEST`. Surgical.
-- **2.2** Before the patch, the code read the version byte, then
-  `monitor_mode`, then computed `n_dest_reg = tlv_len - offsetof(...,
-  reg_ops)` without checking `tlv_len`. After the patch it rejects
-  (`goto invalid_tlv_len`, so the firmware load fails with -EINVAL) any
-  TLV shorter than 1 byte, any version-1 TLV shorter than `sizeof(struct
-  iwl_fw_dbg_dest_tlv)` (18 bytes), and any version-0 TLV shorter than
-  `sizeof(struct iwl_fw_dbg_dest_tlv_v1)` (22 bytes).
-- **2.3** Bug class: out-of-bounds read plus unsigned underflow.
-  - `n_dest_reg` is a `u8` (`fw/img.h:167`). With `tlv_len < 22`
-    (version 0), `tlv_len - 22` wraps. Truncated to u8 and divided by
-    12, it gives up to 21 register ops.
-  - Later, at `iwl-drv.c:1749-1780`, `kmalloc(22 + 12*n)` and `memcpy`
-    read that many bytes from the TLV start. That is up to about 250
-    bytes past a short TLV, and past the end of the firmware buffer if
-    the TLV sits at the end of the file.
-  - Those garbage `reg_ops` then reach `trans->dbg` (`mvm/ops.c:1440`)
-    and are written to device registers (`pcie/gen1_2/trans.c:881`).
-  - A zero-length TLV at the end of the file also reads the version byte
-    out of bounds.
-- **2.4** The fix is obviously correct: the struct mapping is right
-  (version 1 → `dest`, version 0 → `dest_v1`), and both structs are
-  `__packed`, so `sizeof` equals `offsetof(reg_ops)`. After the check,
-  `22 + 12*n <= tlv_len` holds. The only behaviour change is rejecting
-  malformed TLVs, which real Intel firmware never contains. Regression
-  risk is negligible.
+- **1.1 Subject.** Subsystem is `docs: kernel-parameters:`. The verb is
+  "don't mix", meaning correct a formatting/semantic mistake. Record:
+  docs, correct, separate the size-suffix field from the build-option
+  field for three boot parameters.
+- **1.2 Tags.** Signed-off-by Randy Dunlap (author) and Jonathan Corbet
+  (docs maintainer); Message-ID
+  `20261003213508.96424-1-rdunlap@infradead.org`. There are no Reported-
+  by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
+- **1.3 Body.** The problem: for three options, the build/arch tag list
+  (`X86,EARLY`) was placed inside the optional `[KMG]` size-suffix
+  bracket. Record: the docs give the wrong format for three options. A
+  reader can take `EARLY`/`X86` to be valid size suffixes. For
+  `memmap=nn[KMG]!ss`, the real flag field shows `[KNL,X86]` and is
+  missing `EARLY`. No version is mentioned.
+- **1.4 Hidden bug fix?** No hidden code fix. It is an honest correction
+  of wrong documentation.
 
-### Phase 3: Git history
-- **3.1** Blame: the block comes from 490fefebb6db4 (v3.19, the "debug
-  .ucode format"), fd527eb5d2293 (v4.16), 17b809c9b22e3 (v4.20) and
-  73c289bac0591 (v5.19). The missing check has existed for about 10
-  years.
-- **3.2** There is no Fixes: tag. The unchecked code goes back to
-  490fefebb6db4, which is in this tree.
-- **3.3** This is a standalone hardening change, the same type as
-  acad742714bdc ("bound aligned TLV advance in FW parser") and
-  d13d5d299c11b ("validate SEC_RT TLV minimum size"). Both are already
-  in v7.2 and in HEAD. The fix has no prerequisites.
-- **3.4** The author is an Intel iwlwifi developer and the commit went
-  through the iwlwifi maintainer's tree. Several other validation fixes
-  landed in the same period (NVM read length, empty UEFI DSM bitmap, TAS
-  response bounds).
-- **3.5** No dependencies; it only uses existing locals and the existing
-  label.
+## Phase 2: Diff
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` finds `[PATCH iwlwifi-next 14/15]` from 2026-09-22,
-  v1 only. The saved thread has 16 messages (cover letter plus 15
-  patches) and no replies: no review, no NAK, no stable nomination.
-- **4.2** It was posted by the iwlwifi maintainer as part of a routine
-  pull series.
-- **4.3** There is no bug report; the fix appears to come from code
-  audit.
-- **4.4** The other patches in the series are unrelated and this one
-  does not depend on them.
-- **4.5** A lore search hit a stable release shortlog that lists this
-  subject. Per instructions, I did not use that as a decision input. I
-  found no objections anywhere.
+- **2.1** One file, `Documentation/admin-guide/kernel-parameters.txt`,
+  +4/−4. It touches the entries `memmap=nn[KMG]!ss`, `mtrr_chunk_size=`
+  and `mtrr_gran_size=`. Scope: single file, documentation only.
+- **2.2**
+  - `memmap=nn[KMG]!ss[KMG,EARLY]` plus `[KNL,X86]` becomes
+    `memmap=nn[KMG]!ss[KMG]` plus `[KNL,X86,EARLY]`.
+  - `mtrr_chunk_size=nn[KMG,X86,EARLY]` becomes `mtrr_chunk_size=nn[KMG]
+    [X86,EARLY]`.
+  - `mtrr_gran_size` gets the same change.
+- **2.3** Category: incorrect documentation, so a docs fix. The
+  corrected flags are accurate. All three are real early params in this
+  tree: `early_param("memmap")` at `arch/x86/kernel/e820.c:1012`, and
+  `mtrr_chunk_size` / `mtrr_gran_size` at
+  `arch/x86/kernel/cpu/mtrr/cleanup.c:421,433`.
+- **2.4** Obviously correct, with zero runtime regression risk. Nothing
+  parses these bracket fields: `scripts/checkpatch.pl` only uses the
+  file to check that a parameter name is documented.
 
-### Phase 5: Code semantics
-- `iwl_parse_tlv_firmware()` runs from the async firmware-load callback
-  at device probe or reload, which is common for every iwlwifi user.
-- The bad path is reachable only with a malformed `.ucode` file in the
-  firmware path. Installing one needs root or a compromised firmware
-  supply, so unprivileged users cannot trigger it.
-- The sibling pattern (a TLV case consuming a fixed header without
-  checking its length) has already been fixed elsewhere in this parser,
-  e.g. SEC_RT and IWL_UCODE_TLV_FW_VERSION's exact-length check.
+## Phase 3: Git history
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The buggy code is present verbatim at
-  `iwl-drv.c:1101-1149`.
-- **6.2** `git apply --check` of the upstream commit (b6b944fe45cbb, in
-  v7.4-rc1) passes cleanly.
-- **6.3** No equivalent fix is present. The only iwlwifi changes between
-  v7.3 and v7.3.6 are two unrelated mld/mvm commits.
+- **3.1 Blame.** The broken lines come from 600716592a3a6 ("doc: Add
+  EARLY flag to early-parsed kernel boot parameters", Paul McKenney).
+  That commit is absent from v6.8 and present in v6.9. Its diff turned
+  `memmap=nn[KMG]!ss[KMG]` into `...[KMG,EARLY]`, and
+  `mtrr_chunk_size=nn[KMG] [X86]` into `nn[KMG,X86,EARLY]`. The mistake
+  has been in every tree since v6.9, including this one.
+- **3.2** There is no Fixes: tag. In effect it fixes 600716592a3a6,
+  which is in this tree.
+- **3.3** Recent churn in the file is unrelated (memblock, amd-pstate,
+  nvme-tcp doc updates). The commit is standalone, not part of a series.
+- **3.4** Randy Dunlap is a long-time kernel-parameters/docs contributor
+  (a41ac48a164a2, b4047e53adef9, eb38cc80b988a, …). The commit went in
+  through the docs maintainer, Corbet.
+- **3.5** No prerequisites.
 
-### Phase 7: Subsystem
-iwlwifi is IMPORTANT: it is the Intel Wi-Fi driver on a very large share
-of laptops. It is actively developed.
+## Phase 4: Mailing list
 
-### Phase 8: Impact and risk
-- **8.1** Affected: users of iwlwifi hardware.
-- **8.2** Trigger: a malformed or crafted firmware file. Root-only and
-  rare.
-- **8.3** Failure mode: out-of-bounds read of up to about 250 bytes,
-  which can oops if it crosses the end of the vmapped firmware buffer,
-  plus garbage values programmed into device debug registers. Severity
-  is MEDIUM given the trusted-input threat model.
-- **8.4** Benefit is low to medium and risk is very low: 7 lines that
-  only add rejection of impossible input. The ratio is favourable.
+- **4.1** `b4 dig -a` finds a single v1,
+  https://patch.msgid.link/20261003213508.96424-1-rdunlap@infradead.org.
+  The only reply is Jonathan Corbet's "Applied, thanks." (2026-10-14).
+  No objections.
+- **4.2** Cc list: Corbet, Shuah Khan, linux-doc, linux-mm, x86. The
+  right people saw it.
+- **4.3** There is no bug report.
+- **4.4** It is a standalone single patch.
+- **4.5** I did not find any stable-specific discussion, and nobody
+  nominated it for stable.
 
-### Phase 9: Synthesis
-- **For backporting:** a real OOB read and underflow with memory-safety
-  consequences; a trivially correct, self-contained 7-line fix; a clean
-  apply; code present for a decade; the maintainer-tree commit is in
-  v7.4-rc1 with no follow-up fixes. The sibling parser-hardening fix
-  acad742714bdc was taken into the 6.12.y, 6.18.y and 7.2.y stable
-  trees, which is precedent for this class.
-- **Against:** firmware is a trusted, root-controlled input; there is no
-  user report; nobody reviewed the patch on the list.
-- **Stable rules:**
-  1. Obviously correct: PASS. The bounds match the packed struct sizes.
-  2. Real bug: PASS. Underflow leads to OOB read and garbage register
-     writes on malformed input.
-  3. Important: PASS, at moderate strength (memory-safety OOB read,
-     trusted-input trigger).
-  4. Small: PASS (+7 lines).
-  5. No new features: PASS.
-  6. Applies: PASS (clean).
-- **Exception category:** none.
+## Phase 5: Semantic analysis
 
-The fix closes a real out-of-bounds read in the firmware TLV parser at
-essentially zero regression risk, and it matches parser-hardening fixes
-the stable trees already took.
+- **5.1–5.4** Not applicable, since no code changes. The documented
+  parameters are reachable on the x86 boot command line:
+  `parse_memmap_opt`, `parse_mtrr_chunk_size_opt` and
+  `parse_mtrr_gran_size_opt` exist here.
+- **5.5** The same mistake may exist in other entries, but this commit
+  only fixes these three.
 
-### Verification
-- [Phase 1] Read the full commit message: no Reported-by, Tested-by or
-  Fixes: tags; maintainer SoB from Miri Korenblit.
-- [Phase 2] Read `fw/file.h`: `iwl_fw_dbg_dest_tlv_v1` is 22 bytes
-  packed, `iwl_fw_dbg_dest_tlv` is 18 bytes packed, `iwl_fw_dbg_reg_op`
-  is 12 bytes. `fw/img.h:167`: `n_dest_reg` is a u8.
-- [Phase 2] Read `iwl-drv.c:1749-1793`: `kmalloc` and `memcpy` are sized
-  by `n_dest_reg`, so a short TLV causes an over-read.
-- [Phase 2] Read `iwl-drv.c:846-868`: the loop only checks `tlv_len`
-  against the remaining file, not against the per-type minimum.
-- [Phase 3] `git blame`: the lines come from 490fefebb6db4 (v3.19),
-  fd527eb5d2293, 17b809c9b22e3 and 73c289bac0591.
-- [Phase 3] Located the upstream commit b6b944fe45cbb in linux-
-  next/master. `git merge-base` shows it is in v7.4-rc1. No commits
-  reference it as Fixes:.
-- [Phase 4] `b4 dig -a`: the patch is 14/15 of the iwlwifi-next series
-  from 2026-09-22, v1 only. `b4 dig -m`: the thread has 16 messages and
-  no replies.
-- [Phase 4] `lei q`: found no discussion or objection.
-- [Phase 5] Grepped `n_dest_reg` consumers: `mvm/ops.c:1440` and
-  `pcie/gen1_2/trans.c:881`, where the register ops are written to
-  hardware.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
-  patch succeeds.
-- [Phase 6] Sibling acad742714bdc is present in stable/linux-6.12.y
-  (528fa9eb14c20), stable/linux-6.18.y (7aa9097623afb) and 7.2.y.
-  d13d5d299c11b is in neither 6.12.y nor 6.18.y.
-- UNVERIFIED: no build or runtime test, and no reproduction with a
-  crafted firmware file. Whether the over-read crosses a page boundary
-  depends on the file layout.
+## Phase 6: This tree
+
+- **6.1** The tree is v7.3.6. The three wrong lines are present at 3965,
+  4277 and 4281, and the upstream commit b4f053ce51ee is not an ancestor
+  of HEAD.
+- **6.2** `git apply --check` passes cleanly, with only line offsets
+  (+17 and +38).
+- **6.3** No other fix for this is already here.
+
+## Phase 7: Subsystem
+
+Documentation for the admin guide, which every admin who sets x86 boot
+parameters reads. Code criticality is not applicable. The file changes
+often.
+
+## Phase 8: Impact and risk
+
+- **8.1** Users who read the docs for `memmap=...!`, `mtrr_chunk_size`
+  or `mtrr_gran_size`.
+- **8.2** No runtime trigger. The impact is someone misreading the
+  documented parameter format.
+- **8.3** Severity LOW: the docs are wrong, but no system misbehaves.
+- **8.4** Small benefit (correct docs), essentially zero risk.
+
+## Phase 9: Synthesis
+
+- **For:** it fixes documentation that has been wrong in this tree since
+  v6.9; the change is trivial and obviously correct; it applies cleanly;
+  the docs maintainer applied it; it matches the "documentation fixes"
+  exception with zero runtime risk.
+- **Against:** the value is low and purely cosmetic for the reader. It
+  fixes no runtime bug.
+- **Stable rules checklist:**
+  1. Correct: PASS.
+  2. Real bug: PASS, but only as a documentation correctness bug.
+  3. Important: FAIL on its own merits. It is admitted under the
+     documentation exception.
+  4. Small: PASS (4 lines).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **Exception category:** documentation fix (correcting wrong
+  documentation).
+
+The commit fixes a real documentation error that exists in this v7.3.6
+tree, the change is trivial, and it falls under the documentation-fix
+exception.
+
+## Verification
+
+- [Phase 1] Read the commit message: only the two SoBs and a Message-ID;
+  no Fixes, Reported-by or Cc: stable.
+- [Phase 2] `git show b4f053ce51ee`: 1 file, +4/−4, doc-only.
+- [Phase 2] `git grep early_param`: memmap (`e820.c:1012`),
+  mtrr_chunk_size (`cleanup.c:421`) and mtrr_gran_size (`cleanup.c:433`)
+  are all early params here, so the EARLY flag is correct.
+- [Phase 2] `git grep kernel-parameters` in scripts/tools: checkpatch
+  only checks parameter names, so the bracket format has no tooling
+  effect.
+- [Phase 3] `git blame`: the broken lines come from 600716592a3a6. Its
+  diff shows it introduced the mix-up. It is absent from v6.8 and
+  present in v6.9.
+- [Phase 3] `git log --author="Randy Dunlap"`: regular contributor to
+  kernel-parameters.txt.
+- [Phase 4] `b4 dig -a`: single v1 submission. `lei q` on the thread:
+  Corbet's "Applied, thanks.", no other replies or objections.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git merge-base --is-ancestor`
+  shows the upstream commit is not in the tree. The wrong lines are
+  present. `git apply --check` succeeds with offsets.
+- Not verified: I did not search the stable list for earlier discussion
+  of this specific patch.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/iwl-drv.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ Documentation/admin-guide/kernel-parameters.txt | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-drv.c b/drivers/net/wireless/intel/iwlwifi/iwl-drv.c
-index 7f1515dfc5bf9..c4167eb677105 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-drv.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-drv.c
-@@ -1103,10 +1103,17 @@ static int iwl_parse_tlv_firmware(struct iwl_drv *drv,
- 			const struct iwl_fw_dbg_dest_tlv_v1 *dest_v1 = NULL;
- 			u8 mon_mode;
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 1205d617acd74..cae4e678bcff1 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3960,8 +3960,8 @@ Kernel parameters
+ 			like Grub2, otherwise '$' and the following number
+ 			will be eaten.
  
-+			if (tlv_len < sizeof(*pieces->dbg_dest_ver))
-+				goto invalid_tlv_len;
-+
- 			pieces->dbg_dest_ver = (const u8 *)tlv_data;
- 			if (*pieces->dbg_dest_ver == 1) {
-+				if (tlv_len < sizeof(*dest))
-+					goto invalid_tlv_len;
- 				dest = (const void *)tlv_data;
- 			} else if (*pieces->dbg_dest_ver == 0) {
-+				if (tlv_len < sizeof(*dest_v1))
-+					goto invalid_tlv_len;
- 				dest_v1 = (const void *)tlv_data;
- 			} else {
- 				IWL_ERR(drv,
+-	memmap=nn[KMG]!ss[KMG,EARLY]
+-			[KNL,X86] Mark specific memory as protected.
++	memmap=nn[KMG]!ss[KMG]
++			[KNL,X86,EARLY] Mark specific memory as protected.
+ 			Region of memory to be used, from ss to ss+nn.
+ 			The memory region may be marked as e820 type 12 (0xc)
+ 			and is NVDIMM or ADR memory.
+@@ -4272,11 +4272,11 @@ Kernel parameters
+ 			Enable printing debug information related to MTRR
+ 			registers at boot time.
+ 
+-	mtrr_chunk_size=nn[KMG,X86,EARLY]
++	mtrr_chunk_size=nn[KMG]		[X86,EARLY]
+ 			used for mtrr cleanup. It is largest continuous chunk
+ 			that could hold holes aka. UC entries.
+ 
+-	mtrr_gran_size=nn[KMG,X86,EARLY]
++	mtrr_gran_size=nn[KMG]		[X86,EARLY]
+ 			Used for mtrr cleanup. It is granularity of mtrr block.
+ 			Default is 1.
+ 			Large value could prevent small alignment from
 -- 
 2.53.0
 
