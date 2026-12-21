@@ -1,113 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839637;
-	b=3vA+Cyn0V6QkAfkuverdRvlD+715np89F2QOnMYYbe0D6mZwZReYTH1M5VM4W/PCqYPp
-	 Z/iEM4lCT9zvhT+9OGG4kfFVoDDg1jGQ8LaFDsituhrD3pNe1oF1jX7JlHlb7uSBsEsL1
-	 XVLCIk1Ahq/JnXB9VIwRp3ke8eSj4wiwOtkSMIYXUJEkj2fM65D6sR5cFM36ciPl6va5G
-	 CDkpuhbNGAyfbzxvkhExCmNKCXF1lXi4s28srj/cPrutEdlNnfyg5OjAdMaZN9HVWU3dy
-	 ZL6BCGMWlOvJq5cLhDDQs987UpjzNfZJVkJNUrFISOqBEXa0+RBEogZPc74ajO7TuQQ==
+	t=1797839694;
+	b=5oF0zMsz62IAZEG1bJ0Dfqb8MyRNd/MrTbDEW/ge27gqOrpH9qs7fazs8K4L59rwxqa2
+	 5LQI+Cmmg5PNwnlDJNHw4SJxi/wSrGhOr90hO/qUA6G7brSgMm23Nu4Vx1ENn8z6/P3Jd
+	 D1fskxw0iN30uIZReIPlK0KtwrT+F6zPnGIWB8SSSbRi6PT8wvM9K0U0K64jX33FRbtYb
+	 7DcyXOb5hdCodkPg7n9K81c0PIcrIyjhwFL2fuj6oY9+3CcOersBbNauqU4P5MQEnYDtJ
+	 +HjeEGecMIbzucFV2A4aWwKR1QaYHPj4BdQ9WXQ5MvIBq5UydrCNWrQQfCuKJ9+ijhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839637;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0xDYdAd7wcd2ARbZuTMsQfcIA0MurKbuzgWEpZibykg=;
-	b=OrxTAYjKXoVDQ3YnqhYuPtgIwRLvAzb/gRr+o0MGPQZ3Lo2UmgxTtqSxMINU+qzez7Li
-	 ICwtfozvvkiaZIe48nbg1Pv23FscPye6ZVF6gb7R3lqpBdCvUsZWK5rBtxr3gEZ1lXpWF
-	 WGGO7Z/Bs6/q7wg2JqL9xzHUBIoj435rglpMf7ao6s4DzVKW1ehnUv3TMVgDalRT35K9g
-	 d6bIccpFokPGsXyT6Jk5hVV5tQezthNusF/kCLC+Hu+FpzTnKpKZE5cffxaRFxXW3MTVm
-	 rS3ImuWInWLH/BoVy8vIZ6sJCNo5bQFwZnfWpd8ILrgdbH1xS+kL+XSZfbD4lgqoDKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839694;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=30BNK3JWxwGd/gshUk+qJA8AuWERMyD/fJo52giGVqI=;
+	b=SfQwmzyDMMMjdBPhgAqIHn3PFtXLX22dGRItmlPQ3UhbLZbnFsgFtk9TBa93h2jqXS7L
+	 BIPV6dV3mb8+LiTAFLmik5qvLKfo9jOeIEOoUyQkjP272q7WKi8YUdBm4Z8hwtdOH2esl
+	 y0cEQcLKPXEb5zaAVZnPY1cf8yOFJAgZXyCyBJsIrvxPluRnjKdkfKRExBemadLeNuyZ6
+	 pO57aKZpDWKoPZH99V4SPSQljr0M2MaUZ8yihASP1qciqJYYMNEsjxIHGm5nDH6lJcCtt
+	 jHRQoY5kmV7lj9VDpMvziSiIIEmJDR+5TWGU0o2+cSUC4kHZO75nRrGQzP2zmp/qAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tk6Drg1G;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SkoxrO9K;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=dilluti0n.com;
+	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
+	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=eCHNFoUw;
+	arc=none smtp.remote-ip=170.10.71.143
+Received: from a5i143.smtp2go.com (a5i143.smtp2go.com [170.10.71.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD94E606A68C
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD94E606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A34606BD7E
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A34606BD7E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tk6Drg1G;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SkoxrO9K
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pgG9530500
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:53:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0xDYdAd7wcd2ARbZuTMsQfcIA0MurKbuzgWEpZibykg=; b=Tk6Drg1GN1PxVczd
-	27dsMboQs4M0qWHc0ohQsY1M/pbBL44i3hbwor7pPKWdXbVP3EITUQRkwb4KB6wx
-	Qx3tsYNbS7btq5KyqHWfE9ezzWHU7QcMYBWd4E8om5ER0Ze3KDPSbFtqKgCljNsa
-	ocwby2KN9AVoko49xXFgHzjXCJUc9H65K9aLWcx7y9jeJWg7R/XyPM2xLiERvo/M
-	oSFrtgSw2RXW85RwGz4Xqs9KK9nhjXdb5NeHYRKJJc7HEzQ7147h8TJ148hyuPIR
-	dSM3xKRpoe3z7gyX9DHWlEKR4P9v0P3OFQwfMnRii89xXaAvQPKpQvONExj3PE/x
-	TxxWKA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rg76e-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 07:53:56 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b7f8421792so2981778a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 23:53:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797839635; x=1798444435; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0xDYdAd7wcd2ARbZuTMsQfcIA0MurKbuzgWEpZibykg=;
-        b=SkoxrO9K1lkf964IyIEG9HxG/Qps5ut05XfD+/Fo2Rj6mueMPYv3I6ta5QKyYi0doF
-         oIeh9yVFszc+wxarnwnCDHm4cPrvvuMaX4oNBPVLplzuwuiqeESZAIHeesvy68W8XWOD
-         blSHYUtrcSdWH4f1UZSFqJd13cl8xEzOPggeT+iPH9fpyACNn+31A80M9e7nHXLxpkyq
-         B8C+HzTL3apbH1fS1YyeZBOuwSBqXGf0yVhuLIPpGIViUnKOdsyKfuOrIRZvaJoQBgAL
-         UIpkEj5m0k9B2n82CNomO4ZtxNv+s/n5oqbXYu/kbkxaNSqrDq3Xrbqkw5tsCvybvTWn
-         HrpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839635; x=1798444435;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0xDYdAd7wcd2ARbZuTMsQfcIA0MurKbuzgWEpZibykg=;
-        b=yGGfsEcBKvrniQjY065gTjQORiZr19qpFvO+AXNmiFVd05EQiLacBFPA2kpKxC7d+7
-         afwriMsnuoRYFxi1nEg42Bi0EsAc9rtfriszIpiX4wJEWfKF6fv0Vl+E3baQvB6z9jDA
-         Jtvs76b2slufCE2C2CGfVkbfoEMgTsofJeYGYocOjDDNFdjVHBgi0cE/3+I1rTv9GjUZ
-         mA6aNV1IZQu+YKFnxOduUFmjsJbcZC/0fu8Q+Ha26orHcm3tRL47BmnEtyHXupfyCkvS
-         2WJkpj0/KukY56wOGbCGKfLalldbqksuRmMP+4Mk4SOTRwD0tw+KNA/9jfOp8LO4WuC1
-         lsjg==
-X-Forwarded-Encrypted: i=1; AL+hErGr+F9NLH2FZk+f3mwQTN+hCSqhKKeKvohSMF20TJ0MmIoS0nL1uNm+PvusL5CwyOz2Uw8rSqsmQQYvM1E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/h2Ze2dJjoiP9MKZrkmT9t2khcANc5tBqdBLMvBjwfCMXCFa9
-	8PGVkPeAR7zSANRvacBtFDk5tDOEyUXMYTLrFYDn5J0fGrO849Ath8qeDmXMBzXZVJylD730fPA
-	iqmhrGDZJi3btRhPQjpejeInY+pnBQtxW/RuRq5EEENR1H7xb8La7zbKgcBaq7NjCy/E1VOuffw
-	gx5Q==
-X-Gm-Gg: AZFdTZdUmuIzZAcWSUx5G8txFL92yqI2hCrwPnBeu4H1HBAlXRdRciizFGsJ9LA9y/5
-	0Pz1zPwTuoDNDpputSp1zApTUiQuPUAC7hz6Tj3+ohbFGS94WLaiW7Xqgr/UuHDXgzy/jX1P0Uh
-	Z12Gushy7LQa/zU6eeAevavqcEu3iVUIXuYKTc53BpRncv3sCXHrRRLH1a/tdpFuQHieOyCwqlu
-	xwWqQ8dgLXoj8LcNaqj+UaPBFbxwOaj/uF33PUbkFt4dRIAbBOWiDDFfBj8sg+7nMGJQi88gVH4
-	7RTV/q6B+YyX3VUb7P9lyGIEQ+e/b6Y7H6ZKQAT0yPycjID12Q4X/UiwfEfWJLhfkGhc5NnN/Oi
-	Tp8EhnXwBZoPBt/UIXmsN2kCrm3Qm/ZES2/mM35S+kyYA6lLd6S109+1AvG3NEuY2K5iX00yCmP
-	vj1DkldkAOSBQ7t2Sj
-X-Received: by 2002:a17:90a:e7c5:b0:3b0:9cc6:62c1 with SMTP id 98e67ed59e1d1-3b9b6a7afdemr5150917a91.63.1797839635290;
-        Sun, 20 Dec 2026 23:53:55 -0800 (PST)
-X-Received: by 2002:a17:90a:e7c5:b0:3b0:9cc6:62c1 with SMTP id 98e67ed59e1d1-3b9b6a7afdemr5150896a91.63.1797839634805;
-        Sun, 20 Dec 2026 23:53:54 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm10137486a91.16.2026.12.20.23.53.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:53:54 -0800 (PST)
-From: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 15:53:16 +0800
-Subject: [PATCH v2 3/3] phy: qcom: sgmii-eth-scmi: add SA8797P support
+	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=eCHNFoUw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
+ i=@dilluti0n.com; q=dns/txt; s=s840244; t=1797839687; h=from : subject
+ : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=30BNK3JWxwGd/gshUk+qJA8AuWERMyD/fJo52giGVqI=;
+ b=eCHNFoUwwmkbJ6YtqCIpjYdoC3SHcSFEwQFCFAtW5JGIEiuNM5U6WqZTQ3hImODiAeq+D
+ cyXTBJ3ZMeZ0Epg06svNsvGgqzDk6HX28GdP6MyID0BZ5eYhRi6PgeP90qnnEzFugwvolOm
+ e76DEBP2LsE5/DApi1IgLq3BVkTQbXR0NbP+BSCzOiCHWW7g0ln6cD6qKhsCr0F36XomF7G
+ UwNBQeJ5H2TKXnHVU51/r75vNEEL5SFjR2Xn4tfganSTxICMIGUYaDmYaOT20w4WezaaLN6
+ Zl/mX99fUnOfnG3cC3szMQLuTu9rOzZCwDMx3i/kCis7zU4zv2G0VCyPu7hg==
+Received: from [10.40.244.132] (helo=dilluti0n.com)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <hskim@dilluti0n.com>)
+	id 1xfYE7-AIkwcC8yTC7-8Gcy;
+	Mon, 21 Dec 2026 07:54:36 +0000
+Received: from localhost (<unknown> [10.42.0.2])
+	by dilluti0n.com (OpenSMTPD) with ESMTP id 4d22852a;
+	Mon, 21 Dec 2026 07:54:26 +0000 (UTC)
+From: Hee-Suk Kim <hskim@dilluti0n.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ maxime.chevallier@bootlin.com, daniel@makrotopia.org,
+ nic_swsd@realtek.com, andrew+netdev@lunn.ch, linux-kernel@vger.kernel.org,
+ javen_xu@realsil.com.cn, bjorn@kernel.org
+Subject: Re: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
+In-Reply-To: <179679322548.3148.11909285611172581520@kernel.org>
+References: <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
+ <179679322548.3148.11909285611172581520@kernel.org>
+Date: Mon, 21 Dec 2026 16:54:26 +0900
+Message-ID: <87jyl3oyq5.fsf@dilluti0n.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,206 +75,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-qcom-sgmii-scmi-sa8797p-v2-3-f018169fd1ae@oss.qualcomm.com>
-References: <20261221-qcom-sgmii-scmi-sa8797p-v2-0-f018169fd1ae@oss.qualcomm.com>
-In-Reply-To: <20261221-qcom-sgmii-scmi-sa8797p-v2-0-f018169fd1ae@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        bartosz.golaszewski@oss.qualcomm.com,
-        sagar.cheluvegowda@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        hongmei.xu@oss.qualcomm.com, Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839616; l=5356;
- i=jichao.zhu@oss.qualcomm.com; s=20261021; h=from:subject:message-id;
- bh=v+lEA6KgQCVoYbbLgJj1NXDIRzrvZIyoktOYnGgnumI=;
- b=a8jsgyCJNUozU821v0A+DaUSXBAcG55cdRhpobFBpevIhzGLzNzM9LI4t8gY+IU+R89yOcVUd
- KzVDUr3tN/aBTQU87E9LNIAo6YePUchxGg7pGoWSxQigUwkF/LO9ed8
-X-Developer-Key: i=jichao.zhu@oss.qualcomm.com; a=ed25519;
- pk=1s8jEyvQad1T6Qyynddcck8l8aRFphzV1wjxMOmG4NE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX0ddnnG3KYpER
- 2nf7KrKgIuQKVQ1fAvvuIt78S8dG8WWt6F7RDWV08Nt2gTRkuYxbdWxcYGsYcOfnVRLRxxTwLuP
- Wz4D3XMzttLC7nCLIAZaTqkeHU0yiLpwvnjurzB3PUZre7wR37EnxN+cNTvazn5uMWQNJX2H/mA
- czNZSGyh9de3QMRAvdWyH7B5EnDLxWTOiB7vNELHJNHpggZxvKf5oRLI7+V571aYzJ+2Sm7Uh2c
- iCl8uMIa7HZMQzFilLFAW85fVGp2d3EoUzT8jBOUY0AE8RjA5x5bT/Z2f20hogoj42KlhwlnC8m
- wTMJJqap/aFVK038wk0PZShQWQFF+QOf714vC8Gc3ae/ojX9B5mgBsc9SwbByYXPt0FT+YXKkxr
- X6NIlREbX1i0UHSP+Sf6x7H3vxGrEUBs+8L1hLRt3xD32AI4M2XHMU2ZboMR9knXs5Sh7m6i8Oo
- i5lBmQkSOIFRuAVK0+g==
-X-Proofpoint-GUID: bVThESCrALiug4wCvymaNbAPCsaZlYLc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX10J28lpbw5dh
- uUof1Cpb0UiXQrzZRlWCsJ+KpDtYmtHE4VprOG8UJYay2bMzvAe7Y9DLTfwUdu3G9KViFV7z8hJ
- 5SAHspvauPUoz0lOFRkV3XgfeadnI3Q=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b28db14 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=q3DNzBO8ZRoM_QPTYHkA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: bVThESCrALiug4wCvymaNbAPCsaZlYLc
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210022
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 840244m:840244atORciv:840244sa_QQ-eHhd
+X-smtpcorp-track: ncn8QDBg0Xhj.p6FWJcIMZP7w.GFB5WQQmL-B
 
-SA8797P supports only 5GBASE-R, USXGMII and 10GBASE-R. It has two
-SerDes performance domains: "serdes-5g" for 5GBASE-R and "serdes" for
-USXGMII and 10GBASE-R. Add an SA8797P config with the two domain names
-and its mode table.
+netdev-bot+sashiko@kernel.org writes:
 
-set_mode() takes the domain from the mode table. Switching domains
-while powered on is not supported and returns -EBUSY: on SA8797P the
-SerDes connects to a fixed-link switch port or to a PHY with a single
-host interface, so the mode does not cross domains at runtime.
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] This patch adds SPEED_500 as a new uAPI speed, but the bonding
+>   802.3ad speed mapping in drivers/net/bonding/bond_3ad.c was not=E2=80=A6
+> - [Medium] The link_mode_params entry for 500baseT2 is
+>   `__DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 2, Full, T)`, i.e.=E2=80=A6
+> - [Low] net: ethtool: changelog omits 500baseT2 UAPI rationale and GMII
+>   restriction
+>
+> --
+>
+> net: ethtool: add 500baseT2 link mode
+>
+> This commit adds ETHTOOL_LINK_MODE_500baseT2_Full_BIT and the SPEED_500
+> uAPI constant. It also adds the matching LINK_CAPA_500FD phylib
+> capability, which is advertised for GMII interfaces.
+>
+>> diff --git a/include/uapi/linux/ethtool.h b/include/uapi/linux/ethtool.h
+>> index 9e60c17b48c81..aa978de7390af 100644
+>> --- a/include/uapi/linux/ethtool.h
+>> +++ b/include/uapi/linux/ethtool.h
+>
+> [ ... ]
+>
+>> @@ -2204,6 +2205,7 @@ enum ethtool_link_mode_bit_indices {
+>>   */
+>>  #define SPEED_10		10
+>>  #define SPEED_100		100
+>> +#define SPEED_500		500
+>
+> [Severity: Low]
+> The changelog says what is added but not why. This adds a new link
+> mode bit and a new SPEED_ constant to include/uapi/linux/ethtool.h,
+> and both become permanent once merged. Could the commit message also
+> explain the reason for them?
 
-USXGMII carries 10M to 10G over the same interface. The lane rate does
-not change with the link speed, but the firmware scales its
-interconnect bandwidth vote with the level, so the level has to follow
-the link speed. set_mode() sets USXGMII to the highest level, 10000,
-and the new set_speed() op then sets the level from the link speed in
-Mbps. For other modes, set_speed() does nothing.
+Will add more context for v3.
 
-Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
----
- drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c | 72 +++++++++++++++++++++++++-
- 1 file changed, 71 insertions(+), 1 deletion(-)
+>
+> 500 Mbps over two pairs is not an IEEE 802.3 mode. From the rest of
+> the series, the motivation seems to be Realtek's proprietary Giga Lite
+> mode, which is used by "net: phy: realtek: add Giga Lite support" and
+> "r8169: enable Giga Lite on RTL8168H/EP/FP". Anyone who later runs git
+> blame on ETHTOOL_LINK_MODE_500baseT2_Full_BIT or SPEED_500 will find
+> only this commit. It would help to name Giga Lite here and say that it
+> is a vendor extension and not a standard mode. Earlier non-standard
+> additions, such as the BroadR-Reach link mode added for bcm54811,
+> described the motivating mode in the uAPI commit itself.
+>
+> The phy_caps_from_interface() change also needs a sentence in the
+> changelog. The new check grants LINK_CAPA_500FD only when interface is
+> PHY_INTERFACE_MODE_GMII. It sits outside the RGMII/SGMII/QSGMII/GMII
+> fallthrough that every other gigabit capability uses, so RGMII and
+> SGMII users never get the capability. The in-code comment says the
+> only PHYs known to support 500baseT2 are attached over GMII. The
+> changelog does not say which PHYs those are, or why GMII in particular
+> is the right gate. Could you spell that out? Could you also say what a
+> future driver using a different interface mode would need to change
+> to expose 500baseT2?
+>
+> [Severity: Medium]
+>
+> SPEED_500 is now a valid speed. Should the bonding 802.3ad speed mapping
+> in drivers/net/bonding/bond_3ad.c be updated to match?
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-index bd4ed0f896c6..d1263a2ad89e 100644
---- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-+++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-@@ -20,6 +20,7 @@
- 
- /* Index into pds->pd_devs[], in power-domain-names order */
- #define PD_IDX_SERDES		0
-+#define PD_IDX_5G_SERDES	1
- 
- struct qcom_dwmac_sgmii_phy_scmi_mode {
- 	phy_interface_t submode;
-@@ -39,6 +40,7 @@ struct qcom_dwmac_sgmii_phy_scmi {
- 	struct dev_pm_domain_list *pds;
- 	unsigned int active_pd_idx;
- 	unsigned int perf_state;
-+	int submode;
- };
- 
- static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8255p_modes[] = {
-@@ -53,6 +55,25 @@ static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8255p_cfg = {
- 	.num_modes	= ARRAY_SIZE(sa8255p_modes),
- };
- 
-+static const char * const sa8797p_pd_names[] = {
-+	"serdes",
-+	"serdes-5g",
-+};
-+
-+static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8797p_modes[] = {
-+	{ PHY_INTERFACE_MODE_5GBASER,	PD_IDX_5G_SERDES, SPEED_5000 },
-+	/* Initial level, then set by set_speed() */
-+	{ PHY_INTERFACE_MODE_USXGMII,	PD_IDX_SERDES,	  SPEED_10000 },
-+	{ PHY_INTERFACE_MODE_10GBASER,	PD_IDX_SERDES,	  SPEED_10000 },
-+};
-+
-+static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8797p_cfg = {
-+	.pd_names	= sa8797p_pd_names,
-+	.num_pds	= ARRAY_SIZE(sa8797p_pd_names),
-+	.modes		= sa8797p_modes,
-+	.num_modes	= ARRAY_SIZE(sa8797p_modes),
-+};
-+
- static int qcom_dwmac_sgmii_phy_scmi_power_on(struct phy *phy)
- {
- 	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
-@@ -157,6 +178,8 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mod
- {
- 	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
- 	const struct qcom_dwmac_sgmii_phy_scmi_mode *m;
-+	struct device *dev = phy->dev.parent;
-+	int ret;
- 
- 	if (mode != PHY_MODE_ETHERNET)
- 		return -EINVAL;
-@@ -165,15 +188,61 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mod
- 	if (!m)
- 		return -EINVAL;
- 
-+	/*
-+	 * The SerDes is connected to a fixed-link switch port or to a PHY
-+	 * using a single host interface, so the mode never has to move to
-+	 * the other domain while powered on. Changing the mode within the
-+	 * same domain is still allowed.
-+	 */
-+	if (m->pd_idx != priv->active_pd_idx && phy->power_count) {
-+		dev_err(dev, "cannot change performance domain while powered on\n");
-+		return -EBUSY;
-+	}
-+
- 	priv->active_pd_idx = m->pd_idx;
- 
--	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
-+	ret = qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
-+	if (ret)
-+		return ret;
-+
-+	priv->submode = submode;
-+
-+	return 0;
-+}
-+
-+static int qcom_dwmac_sgmii_phy_scmi_set_speed(struct phy *phy, int speed)
-+{
-+	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
-+
-+	/*
-+	 * The USXGMII lane rate is the same for every link speed, but the
-+	 * firmware scales its bandwidth vote with the level, so the level
-+	 * follows the link speed. Other submodes keep the fixed level set
-+	 * by set_mode().
-+	 */
-+	if (priv->submode != PHY_INTERFACE_MODE_USXGMII)
-+		return 0;
-+
-+	switch (speed) {
-+	case SPEED_10:
-+	case SPEED_100:
-+	case SPEED_1000:
-+	case SPEED_2500:
-+	case SPEED_5000:
-+	case SPEED_10000:
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, speed);
- }
- 
- static const struct phy_ops qcom_dwmac_sgmii_phy_scmi_ops = {
- 	.power_on	= qcom_dwmac_sgmii_phy_scmi_power_on,
- 	.power_off	= qcom_dwmac_sgmii_phy_scmi_power_off,
- 	.set_mode	= qcom_dwmac_sgmii_phy_scmi_set_mode,
-+	.set_speed	= qcom_dwmac_sgmii_phy_scmi_set_speed,
- 	.validate	= qcom_dwmac_sgmii_phy_scmi_validate,
- 	.owner		= THIS_MODULE,
- };
-@@ -257,6 +326,7 @@ static int qcom_dwmac_sgmii_phy_scmi_probe(struct platform_device *pdev)
- 
- static const struct of_device_id qcom_dwmac_sgmii_phy_scmi_of_match[] = {
- 	{ .compatible = "qcom,sa8255p-dwmac-sgmii-phy", .data = &sa8255p_cfg },
-+	{ .compatible = "qcom,sa8797p-dwmac-sgmii-phy", .data = &sa8797p_cfg },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, qcom_dwmac_sgmii_phy_scmi_of_match);
+Yeah, I think this should be updated along with since if user puts
+Giga-Lite NIC as bond slave this may occur.
 
--- 
-2.34.1
+    ip link add bond0 type bond mode 802.3ad miimon 100
+    ip link set enp1s0 master bond0
+    ip link set enp1s0 up
 
+Are there any other feature the kernel offers to handle internal PHYs
+like this?
+
+>
+> enum ad_link_speed_type has no AD_LINK_SPEED_500MBPS. __get_link_speed()
+> has no case for SPEED_500, so a slave that reports 500 Mbps takes the
+> default branch:
+>
+> drivers/net/bonding/bond_3ad.c:__get_link_speed() {
+>     ...
+> 		default:
+> 			/* unknown speed value from ethtool. shouldn't happen */
+> 			if (slave->speed !=3D SPEED_UNKNOWN)
+> 				pr_err_once("%s: (slave %s): unknown ethtool speed (%d) for port %d (=
+set it to 0)\n",
+> 				...
+> 			speed =3D 0;
+>     ...
+> }
+>
+> This seems to cause the following:
+>
+> - ad_update_actor_keys() builds the LACP actor key with speed 0 and logs
+>   "speed changed to 0 on port N".
+>
+> - Because speed is 0, it takes the !speed branch and skips setting
+>   AD_PORT_BEGIN. A real speed change, such as a downshift from 1000 to
+>   500, then does not restart the LACP state machine.
+>
+> - __get_agg_bandwidth() also has no 500 Mbps case and returns 0 for the
+>   aggregator, so ad_select=3Dbandwidth can pick the wrong aggregator.
+>
+> This case can happen later in the same series. "net: phy: realtek: add
+> Giga Lite support" makes the PHY report SPEED_500, and "r8169: enable
+> Giga Lite on RTL8168H/EP/FP" sets MAC_500FD. An RTL8168H/EP/FP bond slave
+> linked at Giga Lite would therefore reach this path. No patch in the
+> series touches bond_3ad.c.
+>
+> Earlier speed additions such as SPEED_800000 and SPEED_1600000 did update
+> these tables.
+>
+>> diff --git a/net/ethtool/common.c b/net/ethtool/common.c
+>> index ec67fbd6bb86a..f8fc67e1f3a2c 100644
+>> --- a/net/ethtool/common.c
+>> +++ b/net/ethtool/common.c
+>
+> [ ... ]
+>
+>> @@ -469,6 +471,7 @@ const struct link_mode_info link_mode_params[] =3D {
+>>  	__DEFINE_LINK_MODE_PARAMS(1600000, KR8, Full, K),
+>>  	__DEFINE_LINK_MODE_PARAMS(1600000, DR8, Full, D),
+>>  	__DEFINE_LINK_MODE_PARAMS(1600000, DR8_2, Full, D),
+>> +	__DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 2, Full, T),
+>
+> [Severity: Medium]
+>
+> Is (2, 2) the right pair encoding for this mode? It sets both min_pairs
+> and pairs to 2, which says 500baseT2 only works on a BASE-T port with
+> exactly 2 pairs.
+>
+> phy_caps_medium_get_supported() in drivers/net/phy/phy_caps.c keeps a
+> pair-aware mode only when:
+>
+> 		if (link_mode_params[i].mediums & BIT(medium) &&
+> 		    (!link_mode_params[i].min_pairs ||
+> 		      (link_mode_params[i].min_pairs <=3D pairs &&
+> 		      link_mode_params[i].pairs >=3D pairs)))
+> 			linkmode_set_bit(i, supported);
+>
+> On a 4-pair port the check "pairs >=3D 4" fails for this entry, so the mo=
+de
+> is dropped. Here is the path:
+>
+> phy_setup_ports()
+>   phy_default_setup_single_port()
+>     port->pairs =3D 4 (taken from 1000baseT)
+>   phy_add_port()
+>     phy_port_update_supported()
+>       phy_caps_medium_get_supported(.., BASET, 4)
+>
+> The same happens for a DT-described port with pairs =3D <4>.
+>
+> 500baseT2 is then missing from port->supported, which user space sees
+> through ETHTOOL_A_PORT_SUPPORTED_MODES. phy_setup_ports() then ANDs
+> phydev->supported with that mask, so the mode is removed from
+> phydev->supported as well.
+>
+> 10baseT and 100baseT also use 2 pairs of a 4-pair cable, and they are
+> encoded as (2, 4). Giga Lite also runs over ordinary 4-pair RJ45 cabling.
+>
+> Should this be __DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 4, Full, T)?
+>
+> The only user in this series, rtlgen_config_init() from "net: phy:
+> realtek: add Giga Lite support", avoids the filter only because it sets
+> the bit in config_init(), which runs after the probe-time
+> phy_setup_ports(). A PHY driver that declares 500baseT2 in get_features()
+> or probe would silently lose the mode.
+
+Good catch, I'll update it for whenever that happens. 2 and 4 are
+semantically correct anyway.
+
+Thanks,
+hsk
+
+>
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261205-giga-lite-v2-0-5b84410edb9f%40dilluti0n.com
