@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840561;
-	b=wKhbiz1sQntCCxVhPlodAyNLKwvNaNf4gBTznabp6MTxy8rNhWqe2jcgwZo+4KgT1Vob
-	 rnsP8+CW6bGLgDW/BPCkXLLJ87tHr6Wt85tRbWqVZr99tY6Hs/lChSyeJXSFm3fHZCShI
-	 S5q+uF32yXnT83jwFHBvngso+cJxzg8ETb/wai82NBCNj5P62eZTwoV+KAsesvzTH/NS7
-	 Vk7yBVg7UApuLJzBJnz3Vw/p0cBQtKRTSdZFAt1MaX/kvBaoEjsgnQdZd09yWgHZBV96m
-	 Ow915ijKwRUZRvRxDwJnKWuiBKCeP6ASO7P8etO6QrjdT0hopRbEZO5qh+p2PD6NgOQ==
+	t=1797840585;
+	b=oif/ps5tkNisdCWVgjeRHm16BDfBetajBrofkggVomVdL8heRhSwQfQJwlm8Shf9gGL3
+	 BZ7+Z6piiUtlWVIk0Ec8YM6NwtdKLdxqVT05jZQFOIwAWwM7+Xae4uPEOZpZ3k3Tstfqs
+	 fQynwBtSt96C7RHSoYMbIiGp4TRSLVpayN8PEcHu4/CDiAmA6fvzCD3n3SomC5qcQAGTE
+	 m1Eu3CZ8861A/h0lGnTg8oP5rETuUhlUD+qovWtkYONWdmPrHPXwaywVhEv3Yn2LJiHxv
+	 L7uzMzPZfFDoNbHfU4px3ZGqgLdRwZP/OgvxqPpx1abjjlL0zQqAMlGfQaRfQAB256Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840561;
-	h=DMARC-Filter:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:In-Reply-To:
-	 References:X-Mailer;
-	bh=OeNGUHgS64KFwqCLb58uFjhDIVyNC9EQgEDq86io9jY=;
-	b=DbjFZdZg90QKh/SZT1+E0KZVflpTCk1CjNyVecnIs/zwBUg4gmN1MKHSPh3eUVi6Q34Y
-	 EMC3eSqTQeSyYv8kyRhmG0f/2scvpRKLY78iUtlWE2ialW/ENO4Jrjb6FkUAObDXGMW6F
-	 f7C6FR8pRQbYfdoPPFIX9OqLYXpX6SxEVZe2P5YRK85bhvSJiiItm/MYH9SmHJte9FAIQ
-	 qiL1i4S+1VOHpUCpzLNYQkln7MqmjGC8jMVkmFs19tdjUGiTN8Lwbv44opB05No5F8HZ7
-	 jDRipUV8IS8rthL5So4UZVtmF2PaySEouhkHgxMygt0zLaZ8MyE2Tu/ceaH8ynjsUwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=irUNxJjUvg3/U+6ZrEOYaYmtlpkF3rd6C4AElq5v8pE=;
+	b=MQwkEdUdwhZvZV2xmEp0eBXzfnwYKWqnsXhioQ6yuMiwasEdxyc6gQW+vkS32PchDWNT
+	 Mj8XiLH3Y4DZ458v4iBx006vXqy9sy46u9H5FvvVUJdGHxOuN2uaRsJnDWltI9KtmhhQz
+	 +XaprGHWD9MStywQMtNalo+9emDhb6zmr5AcKI4kT205RSwwZC77+3h5LM4SsFuMRatFD
+	 Ks7fBtIyNV5X0ooJ6ITh3KO9x0ZIiZOvTK6zj/lFyyS+sb8HEugiSmfGR3opntPDLvYsA
+	 Di2mhdrtnVpbqFOpBejQMHFcBRLD5RqMut7zN5FxbKZPhid5Tu2AsLILQKB0vt+V/yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lkeSPrUO;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3290606A31A;
-	Mon, 21 Dec 2026 08:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3290606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
-Received: from fedora ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 2463EEBE; Mon, 21 Dec 2026 16:09:06 +0800
-X-QQ-mid: xmsmtpt1797840546td49cfv5d
-Message-ID: <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5fbCVxfMU9vhpTZhup6xMblzBoo/tPV+2rrBkdbhwE5xvLidEWX
-	 eS2zJCfPlrRLt3Dww3FEIjj2HPhPjly3Cn31nD5NL7y6BaSR65kVDHnD8teVpKDmlkFJbMeI1GK6
-	 opVzC8bFnkdE4ca7yJIWNtEOOvb7dJ3rviCK+thIP84yNaJwe8EsfA/V8t0R7swoZAWNMmSE7F7Y
-	 qS4PgGr3Z+avWP0twA9iFjggeVViJdzDgbFUfbNtm74ZyR5RCPmylsN0/fM7zMT5IVQuwQexFguP
-	 QtsF+krskJ/yMd1zTNqGJp099ZOpWTKZJM1i8gt+7XJk2zqnGjAHbeeAjf+lv25Y88E870eCjvTL
-	 KHWoPLyc/QaJzVn4WX6w/VjO+AgtmZwkVHQ1CjqHJEJ/ail5xEGJLjgUWkSoJB7pDHHB8QTIDxsv
-	 VVRbr3wDm1UEKXmf8SuC+nhRUPAFEwB+aizNfmCkrLoLz3jVVlcrkI8fxF1OUYNakBQDKAJX43Xo
-	 cTUUKrqPiOdG55uPv9H4vaTaPsmoDzctiJc+rpYkdbn68RDh1IrKlGdP79Xlcmpq+SKqRUkybmoq
-	 xkYK31ZVjVmkJtPKPRKofkL66vMEGxoLbPW7L9xjUKFFkA/2SecCLQ4YXylF3EtIEJcYP1w8kPPI
-	 6zCnSfHFaJnM2ttuPbcCs5FBgiD+HmBKD76xl5ycpifzqkPRbDuSRpXUNDpTj0jVA1u7ax7Riy+7
-	 JKmST60TdtthrR1fPvWMJ/Crc0CaeWqo7fMc5dRZmmEU9UpsHkpIs/5HJsmJgSU+6vf/3h9T3Axk
-	 Qcf5xrAIO/EX5uFKZQqCDy8CtA404wCb7SV5/n4BT/SSxCVue3Mn7EhdBSYGitq/dDW+Es+udUIh
-	 ksQ49MCcuOCx9GxomW83FVuqEXMbD4TldXqSvS3mvbe5DUrWk7aoYDdX1b5OGhL2dNgFGwP1bahm
-	 JtEqxdc3QJNjF+4d8RDw/RXKZoyZfRDk/65fZT+x9+rT7oa0XneOixJVS4kF1DSochsnxR9MCv5P
-	 QTbX/RsNVp5R6ixzR8/ue3zyyS8co/lNVVhRwJ/CYyXJKbs+DCX7k3pjXaHgBr1+ZUrv62SXV++y
-	 ciOiq8OCFDFpdvh6PDCZCNmDSkcA==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-Date: Mon, 21 Dec 2026 16:09:05 +0800
-From: NanamiKite <nanami@yosoro.hk>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, Uwe
- =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-X-OQ-MSGID: <20261221160905.3c2aa775@fedora>
-In-Reply-To: <20261221-arcane-termite-of-prestige-81caa6@quoll>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
-	<20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
-	<20261218-balcony-preachy-ce9fa28677f5@spud>
-	<tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
-	<20261221-arcane-termite-of-prestige-81caa6@quoll>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35458606A33C
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 08:09:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35458606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lkeSPrUO
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ee4098b973so1240096f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 00:09:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797840583; x=1798445383; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=irUNxJjUvg3/U+6ZrEOYaYmtlpkF3rd6C4AElq5v8pE=;
+        b=lkeSPrUONcqhzYVyy4hXYhgzYZ5tMEsf/xSkNZVqwDRhP4cdsbRnEA5o46MfKscTcR
+         T8JWphv86R1eNPm4PaUX+22+mBDCLUUXHduNZzEqmQitSQzr80DJ129RwzjpEyv3TiST
+         vL1XIpT6vGEmT5+0LTdz7BOVeqzlgD/gRzyE62836mp4KMgAsedgGrR66lgaZtLpafVn
+         vzkDr5WhN/JzICIDAEhHQGeENanzBUcnNrfK2OGvnIw+WQZsw4r93aTUQiKLHyG8DoSA
+         OOhuWt3M8VLmbFx4xn0ta34U8533bZnyTP5ryg2iz/vQvLFDIC4ya0psrDXaiX6xp364
+         5t6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797840583; x=1798445383;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=irUNxJjUvg3/U+6ZrEOYaYmtlpkF3rd6C4AElq5v8pE=;
+        b=X1sCfRZUgWtP+1CHHDP0JufS6ABKihaznSFGiafxUuh19guLIA+YjfB+VOmzgs207I
+         a5zcqjG8UaHwd3EhRcQn17Tj/j4QHiYPO1KxBChTfrvYTJ9RiG8R5JLCv2/Wc8DvJnFk
+         4Lx8rRSYZSbj60nKLlrHW1NI2dqS0RFpWP2Q4BXTBFvGRCgohPdfDoTbTUqlLsRJ1axQ
+         ub6IHMSVCToKxHKnP0gYa5T4jLNItm0TqQAXLZlMPWEXof4+gBswIqENKtm12R5QJPQ7
+         IGaYIFh5yxCmh9lkK+jl1WhyoCa4NvB4JOSMF26lQclbTJJ+lZJZNTJa6zLtNqOiE5H8
+         md/A==
+X-Forwarded-Encrypted: i=1; AL+hErG4muEKckOGQXImNq04fouWFWKZq3Yp6BAHDGpVWmb5t3rUJmhj1CLZkR0eTZUuQYElSEXHVSNfSO5zWAw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIrHtXQ8wAJhEOBQQmQDuARyOnSUixZosZkcLh0zxkQypD9GHP
+	j/6/vdgrsVDB7LkPKq9w7dRHce/eTtKIE7KvJlUE6hmSyP5f+IHctpGRX7xrwFXCCes=
+X-Gm-Gg: AZFdTZdHjGKUk5CSNZxIT+X2IP4A/h0iO5AXBs/xV1YdlynElHr068A/i+r8rIfIMh3
+	2lirnWNEIEec4h1AChrNuyZ//uucQ9q7R7ShCABzjFD/o9NBX101DHYpb+KIElopnnJaEUfFnzl
+	LdWHNoMIdm9CKzHAWcMrdxVYrqyNfJDId87AHQH6Ynyz5ZEAEd43IDj/XztWh4JHm51lmqw4Ed8
+	EY7pcIV6HEE0GNhRmJIQU7RPDJbzVGu8WRme4GpqHt8UuTDBd0h6UjwvWWhJtl7rWNW0JnRWXKR
+	r/hr9GQxRZToylLFcl8W9Cyt8RemZKKrnb22A82lqOmsQU+CQ3M5/hMWnE04tmN6lSOfjaZ4132
+	C9rE8gtl8XqJO7lcgL7fGl6HQVVx6NBY+nsTtchXAgd4SpWRxryGYys/6SFHJ1oVX2doqf+a543
+	T4EIoGzErBQo/xsrfftYBQhz1S20H8/bfcnsVI76Y9wWunF8N4hiF0ussqmBmDD7cIxaRJYbZJT
+	2L3waXS0LZQYzR+zhBNKg0ZDcSyegx9TII8/8275ZWA9MLkQ2X4ujiVkrqG8t5s13Mzx9NrNQJk
+	xI3wUR4LXHyXTDxPjNbQ38WOEcnz/wuUl278iDqqVAKHG95S5R2xfhdiTFsP0Uho2I5bFcWEMTw
+	fmirVJMVzrv+yujtIHeWg9ksQiQQU3A1tx8ZqrA==
+X-Received: by 2002:a5d:5f01:0:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4eef5a465cfmr9110453f8f.25.1797840583629;
+        Mon, 21 Dec 2026 00:09:43 -0800 (PST)
+Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e03e7sm15477990f8f.33.2026.12.21.00.09.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 00:09:42 -0800 (PST)
+Date: Mon, 21 Dec 2026 09:09:41 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: jiangtianyou189@gmail.com
+Cc: cw00.choi@samsung.com, sre@kernel.org, krzk@kernel.org, lee@kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] power: supply: max77843: Report wired charger
+ state
+Message-ID: <ayjeb1LdtSLx_-5I@monoceros>
+References: <20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com>
+ <20261220-power-supply-max77843-charger-v2-2-d84ae3806cad@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,47 +100,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-
-收件者：: Krzysztof Kozlowski <krzk@kernel.org>
-副本：: Conor Dooley <conor@kernel.org>
-副本：: Jonathan Cameron <jic23@kernel.org>
-副本：: David Lechner <dlechner@baylibre.com>
-副本：: Nuno Sá <nuno.sa@analog.com>
-副本：: Andy Shevchenko <andy@kernel.org>
-副本：: Rob Herring <robh@kernel.org>
-副本：: Krzysztof Kozlowski <krzk+dt@kernel.org>
-副本：: Conor Dooley <conor+dt@kernel.org>
-副本：: Siratul Islam <siratul.islam@linux.dev>
-副本：: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-副本：: linux-iio@vger.kernel.org
-副本：: devicetree@vger.kernel.org
-副本：: linux-kernel@vger.kernel.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="du2je3b3p2ehabv6"
+Content-Disposition: inline
+In-Reply-To: <20261220-power-supply-max77843-charger-v2-2-d84ae3806cad@gmail.com>
 
-Hi Krzysztof,
 
-On Mon, Dec 21, 2026 at 08:59:10AM +0100, Krzysztof Kozlowski wrote:
-> On Mon, Dec 21, 2026 at 12:46:44PM +0800, NanamiKite wrote:
-> > Hi Conor,
-> >
-> > On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
-> > > > Signed-off-by: NanamiKite <nanami@yosoro.hk>
-> > >
-> > > Is this your name?
-> > > The patch seems fine otherwise..
-> >
-> > Yes, that's the name I go by for my kernel contributions.
->
-> That was not the question. The question was about your name. We do not
-> take anonyomus contributions.
+--du2je3b3p2ehabv6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v2 2/2] power: supply: max77843: Report wired charger
+ state
+MIME-Version: 1.0
 
-I meant for that to be my name=E2=80=94why did you think I was submitting t=
-his
-anonymously? Please accept my sincere apologies for any
-misunderstanding.
+On Sun, Dec 20, 2026 at 02:54:23PM +0000, Jiang Tianyou via B4 Relay wrote:
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
 
-Best regards,
-NanamiKite
+<linux/platform_device.h> is good enough to give you of_device_id
+without all the build dependencies that <linux/mod_devicetable.h> gives
+you. So please drop the latter.
 
+Best regards
+Uwe
+
+--du2je3b3p2ehabv6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso3sEACgkQj4D7WH0S
+/k6JUgf9GeaHqwChZEE8Owo8X1ecLFBqbxajS8sTbEOyPv+qSO0l5LpjpL6+RqtI
+IUKqb4ajgpHcu6v1rtdG2I2RLO4zl4RrUFsFrqJ340+uxsf5sBwxC6ndCLnAosBm
+GI8avrQOf3Ja4B0mEc9mzEoJ5vCzPxyS2iFbUZRS8kYd2gbFtz9imrnAPpy20KaP
+/Jj2nS7ogbZyS/8pK0EoZa9Ax6eWHjXR7dQz1EMgyVpBZSwMBSXcrwkdTe2rX7MQ
+vdtRln2oWku8GPxO5SzNIx89+QxxGjidcmjD9uhWKtXsg6GihmZ4OvYOPkXC0w85
++COdBw+iezveTTyID85w6TWL8BOWIA==
+=uDV6
+-----END PGP SIGNATURE-----
+
+--du2je3b3p2ehabv6--
