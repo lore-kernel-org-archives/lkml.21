@@ -1,92 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797834165;
-	b=4+9KrFwZkMKigsmH8Zz3PzNiZ5K+AWh11no536xOHNUohV34Yy8coXrvCN1i0YEVVIOz
-	 WDND1X0Om9+flTp79rscdB6epWY8bLHk/dy7VvuEN9bI2GuYHSxig4lDjwT0pJmMn3qRM
-	 iiePz/fiaXxXLgNHcSWzzd1QcVfXk97JGG3XI/vojWQpQ0lQhTcraPYF79Ik4ifDexx7z
-	 MbHgo2uWOiiA2Hn9kCGuEco86cx87D/WbqX5N5bsKWaCtVw85coGTbRSanMOeTAEhW5VX
-	 oGet6hpnmsprIBqCnErosfJjJu1pq0QY0esFA3xWa3mNdMFWwJ0Pb+NOHYN7RGma4qg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797834165;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=buBkK5BsDubQHZ++fTq4xY+wjsZLdIZAFvfMP4h0DlI=;
-	b=rt2L6T8fKCGz9nCS70vUZ/AR9i6d9Hj/wEtx0zIPS3a7XKQocm7yUGgHcmpauSP6LAhC
-	 KE769eExzLls4UigiKQzYMOdvWOxW9mQfX92I6SvEKRpYWYbHoIT7CbqOlHjwW1u9BNEi
-	 4zVEPgC/YuHfy4xa8G0JI0qrptQCtY1Lp/l1NnlPI5pOppXGf8DweQtQAF6BeyxiV6sOQ
-	 l1K3PShaJZCMBrt6q97VE+L9CzZ4U3VGHv7h5OSp74aah2YyMIxFMrk7GxBJUnEU/a2Jj
-	 aWLVJrUm1dgNBygJ8ZjtOxdiCFTmnQRrwJAuevI3fAcBrn6YlE4Ce1hF40fB1FXyU7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RYLeD1g8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.21
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011021.outbound.protection.outlook.com [52.101.52.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797834168;
+	b=LH50aO1gcoYFKueEJFHHfu8VBMplkoZB1C3G9LbRAmr2YAlImK0IgFZW0HHC+Kd8pZw5
+	 sxcyW6lrQwTLwCZLMblQPAfyL87ZO5PDsPsRQLn9DWJ1IqWnlhPaXiZIM81+addforhK8
+	 QsOZIX4IjFSja4ed07QgvWJSWoLUSEzORmfaqBgPevcwVmNhUhAohxH99EE3/Tj/qMS5I
+	 Y7NNOPgwxG/2FnOBoVbiZF5tSbHaFKYFsS7EhSodMZQJ9XMTQsDy2TR4KJ2cIV54yXITR
+	 t52y0J26RH8PUSd8RRHztt49ZcY5dFfQF5iX0bbWyo9TJBZQ+wv8d3nFsTGCIWMasCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797834168;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Z6i2CFlzlToXJKTZpNYiEjQxMQ1IcW4++mX0eoYwGks=;
+	b=yvU25Vc8l6F0FyV9/89+wBMdkNVsS/hwPd8+lwgo27nkzQ4r7b0rqNS+jNBH60gvb0oJ
+	 1fn/5eESwwwfqv5Bg5l0uqh+el7Zzeq1xDYASmelIY2Qu6HABXpSPEFOUL9Yuuh3kiHtL
+	 iBVDLMdhk6U2rsp/eZh8J8ciEIlUZjvTClV+4zgQQHQKx/uikhYFObtN36l8Fm0I8aElX
+	 xoPaN5EJXUIk3jHYIc7yGDrO/EKYooDBxjWQUvJLxdkv5gV5TMqOumi0nN7vGedfxUElb
+	 EkRA5Ev1gZkFN1QdYtB0uMIEZjJswJfviAOyXSiT0VKUv2/kw4juLRYg1/SfEnCCFpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TfoJ9tDh;
+	arc=none smtp.remote-ip=74.125.227.199
+Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BE4606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BE4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40E2606A339
+	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 06:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40E2606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RYLeD1g8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Vc8ujcM7VDnIUZ9oZ1baJFx2OJSdi0jY7fIP2h9fvqaMIrkXhjoriQJVo4ndrzUw911Kyl/5OLDKqNd4FVGxxXg5cIlS2ZpIZ7iD5Zbk4KdGctC8/DhFxbtgrumqW1WIC7LTCRieDtl16THQG0npruPY1Nf6tbIGM7KDRqRE6aPhXia5/92UnV+mg8fdDKc9AACYcDmp98tyu+6Jzs0PPxBSzNGnfHAG5MH6FUCf4NM7feCwNCAINmgcHqyZAp0oqnE7gEw0RZi6pIkVXJS2or/kk+652ny9aSkGD7/YCC+Cq1rls0LLQvmsR1PEdTN78TLr8HqwVfCBUAD8oh23PQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=buBkK5BsDubQHZ++fTq4xY+wjsZLdIZAFvfMP4h0DlI=;
- b=EltGajrWcqWPzvr3RNYGpGVVnUqwqpc13CT4DRbR9h98Ht5XrYvKSl9sq/4eagBq6maV0Tpk//QqUg2MsNb88VvJF2SXqLJZrec/40qfb/fHgm8ICL9tG74KkWvjg5rG5Yd1+8LMOVRqAGpkncL/k8qSwGn/4voVMZaMDMUBxVfQNCrt3h8y2ovBnXWxWHWhvDeySKHPTnpWklk8+yueDAEOcOGxgINoe+DeCn1xb8ffUi55f4ePp274re9j47WHYdTjS4+lQislbDUHZ3e171whzMQd4+rjKmx+pq9HsOd6oWO4AwdOodtUgk9kOA1v9xCEBbeVICItmYP1E1SFTQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=buBkK5BsDubQHZ++fTq4xY+wjsZLdIZAFvfMP4h0DlI=;
- b=RYLeD1g82MkU+dE5j9rdmh3ZgkEpXC35e1C+UfxP3e0YwYATuQPa99ZLZaAceZaOpjNVhUhGuAzWLwzBQIk+HqPZKSDL6+LADV2kdV+4qwQrmjvpbb9Ra4FTQJwrONBM/c2b333BK55umZsald8fMyvv/bWvFCAMve6PisxFghH23OPuqBgPILZODRgsVB/mvzqqdqA0FDZFGEhQVz2qLh25l6xfXn9zfAGusEwpJUhytIScw5bfiDQVwgQubdPphwuuSgqms7OV3RIVdIIjkLCrVY57g9taium6kqtRu7s6zK0FqEu6RszMe3UabDK6+GUIULI1/mcxvGSzB/p1sA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CY8PR12MB7633.namprd12.prod.outlook.com (2603:10b6:930:9c::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Mon, 21 Dec
- 2026 06:22:41 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:22:40 +0000
-From: Andrea Righi <arighi@nvidia.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 sched_ext/for-7.4-fixes] sched_ext: Keep the PM bypass balanced across root replacement
-Date: Mon, 21 Dec 2026 07:22:29 +0100
-Message-ID: <20261221062229.4022841-1-arighi@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF000008D3.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::433) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TfoJ9tDh
+Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce1babedddaso1600465a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 20 Dec 2026 22:22:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797834167; x=1798438967; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z6i2CFlzlToXJKTZpNYiEjQxMQ1IcW4++mX0eoYwGks=;
+        b=TfoJ9tDhz4Mfa60rbPY/fPr4Y18ehVhOs5osDQqdpZP8BmMcDmRpAukKLGTB5fTbVg
+         k7l8qI72VrPNRRR8BWev5eNP7XW6gVlCVzAWp4DB+nlaZHY20w8+xjNleBXqfX6YKQUf
+         FkrTzhvYTzwPmfEKevZgrABseVUD7Rbsg1ySc7zlZbkhIIyctN2NCP2ZA2tZD4mCEGqq
+         DC4ZRsyGA+kSp/jyDttj/k12ngI89qIZOPZNPz0BthuUqZu/2e8RF4lftIQWvimHKMJH
+         0eDrENoHoxQRmN/nwMKtZoNDpfOYrbDY2PGD4PmComU5nGENi0h4aJKRdF/0AVghmcm8
+         VyOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797834167; x=1798438967;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z6i2CFlzlToXJKTZpNYiEjQxMQ1IcW4++mX0eoYwGks=;
+        b=o4eN0EO6E6f85rvHN+/pIuPDAY4E03UhvkdRiTvoRv2vUBvN2mNCZttMPjmYHcxnu4
+         ODbDVwoFlmfahfsGWE1Z4u8rREKpvdp7os3GVlYpWeTXGjOiu7oC9KqAUUoLefZ57CMo
+         IUiwqjKssKY0MB5hkh0zXJpEJ+IwjNzRysL09QBnOiAAucZPfnR2k60PaRUhDjS2UEBt
+         y/Mw1RiAYkOwEP/yshsqCA1/j2I5pGpFZpnLZHzQorzf56KWSD+LGWrdcTlPIyrp8xvg
+         v4vkgxGzgXaJkTlFB7XU34Sf+ZSzkY66SRmBzsmPSYpRD+qnesDzhn1Z3p4IUVj7+YCY
+         YIMg==
+X-Forwarded-Encrypted: i=1; AL+hErGTOATQ8pW2G23mz4Re+k4iprxCmEcVhXfV39OQhbJKetIk+4KxYuLctntJT8LH+RneSk8nyBBA+1T4mjY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1btuwPPiDrAJMncjFNjHqFnS5BtG2Cv3mAGhaTsH5zi3Z6gzi
+	i53aw+GDSmNWeKxN4Y6P97YvzY49F0cUuTLG0rwGTVftEdVaOo4+qKmU
+X-Gm-Gg: AZFdTZeCeNOfT+akwh2am+9eXPUcL7Nsgbq4MewLkgtVT480Wce8WILiNSCCFOM48m+
+	oxGP78Ls0dDwO6Gaz8zfkvwF0ObCONhwH9gYKj4n7/+QOf2OInaD9u2OnJF8AsO4JpUJJ9yr6hq
+	o0HTprbn8dpaqxFKRP7lUg36ta7jKpfw1LABuUzXiBYhN2RGlZFKNzP6n+Jn93YoMLD+XgxNhwU
+	ni8zaJrbxNGXoeu5hBsyd5JEecyD87IIB+luLZTSgc7n3BLU2qR/Ve3tiOTX7Kt+OhmNyBIxf7J
+	3Bu+7o75qP+8hEqdlaeH52vjR1k+JCF9cQzH9JNdgpe7SaHVFahQB6jrSQgi6Qf6Ypp65yNYWHM
+	6rbmMzVwZjNiJBc+wIHa9VZQTuHDlJ4qd+yTbjRRs3YPG5+uX65ovZ4U3GAln1V5n4Tw+0buuBX
+	8MxTpzu5R2/wzK/lgLb8oQ8Bkv+4G2pbcgSgGifArcWEzOCxU6IYkR/x0O12BzlpVpT1iebyqB/
+	vXbF8Ylz6gNpcALhCnI01h/p3K3hN0n3qL8Bo3kTvCg5itUO7acTZ1mxKoZAvpTLYnVIvuN5Jb8
+	caOJ4aSGltGfaz9uZio6128asA+nI0H/CelCaWltr2m9GWNypMkvCPreCucNQM/yPPLY3l5X+LK
+	oV4EJkiSf8OdWQn89ERIAJxrG7lAp3j6Rog==
+X-Received: by 2002:a05:6a00:1390:b0:89d:eb23:4e83 with SMTP id d2e1a72fcca58-8f246da4d47mr4718575b3a.30.1797834166891;
+        Sun, 20 Dec 2026 22:22:46 -0800 (PST)
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm4507346b3a.12.2026.12.20.22.22.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 22:22:46 -0800 (PST)
+From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+To: Jiahao Luo <luojiahao.fs@bytedance.com>
+Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] f2fs: reject fallocate() on compressed files with released blocks
+Date: Mon, 21 Dec 2026 14:22:27 +0800
+Message-ID: <20261221062230.3151139-1-nzzhao.sigma@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212163756.2906324-1-luojiahao.fs@bytedance.com>
+References: <20261212163756.2906324-1-luojiahao.fs@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,257 +102,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CY8PR12MB7633:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9e7b25f1-0662-4c48-6847-08df5f2ad07c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|6133799003|3023799007|18002099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	dUxG2r1NOshQ2h9R93vGerSR4H9fq5UCkFBRaXOnIG3g7l1dlx+UXQ6gmuV1QCk/LBH5lsCqn+0uwahV/eCMKuliTurFEt2QPbC4qlcn17bW5Tdo+yxkxRJ+88LTG/riFcJUxXge+yGy4sKXPo9PUGwALeAMsQg16KEDWRGldgjpI8/02bK4BJ6+8EIYgu+ZxzEQ0suQ2ieKMvSrvVAdeH1F8JWL79r8vlZFYMg/PXnWEgTNcR9wYggft4IDvQ0rqTUKuxn5WWSePmeq3vO+29z0FT6YhWqB/Lsk8qvDDU3XiNp2Slo3DvcecAHSFPXYNcxgBu+VAnT8B9anXVEYfuyn+eDVIyUtG0pRjrlVsznVpPyahpt6OjTEwj/ILQcJewYJAuMF9OflHnRBVau2bReUJ6FgRltOSHjRgPDd4UpBtjStsnx+/VDhxHjN+mycUyrrBW/cXEsvA1dO90Nqw2l3zbzY4lWdmbj2BkWfDUvLywUM2eCDHAHAtjF7jdg1195PJNxHOyWyad9OCdW17a0hPZrsn7Rez435u/xeBBillnpRoMltm7RUrl3+MdCY3IWbjchUYjz8eOZQcDLMwzJyxQrx5tJSJATa02AnWz+LFSDN6dddrpwNBfEAu8jKUdRxHTEZyxlkIbhRr3V/suSEdjWCFwIAmJIFfUGoSL0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xS8cRk7Uax4BkI6FJHvif/tcO9k0R49M36C6BzVOtYV0F/iQWtexap5yuL+p?=
- =?us-ascii?Q?6VOx2Mqpc1Zanxrfm6lCA9kTl3EaSf9RMMe16qAfhHuXCfVyfYCzHdVYlVcn?=
- =?us-ascii?Q?lu4TTSnrvidRRC+3VzVW5VBf3IxWmF2s1IZJ5ACr8M0oTrDKW8R217u+4XeA?=
- =?us-ascii?Q?OCAHqQ0B9pPLw9Ept+Ep/VsckMxR1JwVhiOGyOUiL33CNidvbz8Me8bPyAxf?=
- =?us-ascii?Q?WG3IncS19SCGzfSJ31Tgn9WIH5VkWKtYmRpoyUuX1QZFfFwc06Pc6aFlx0jU?=
- =?us-ascii?Q?L9UYBMEEkS9GBAIxc3ZnVVYOUPHctW4HoGNLTg+oJh9lPM9rOcZpMrGwOknC?=
- =?us-ascii?Q?Im8gSuHfbUPdQkbuGeZ6B0UZPWhmOBjprWOVX6X0QAySmDRiUhnmB2vAz0VC?=
- =?us-ascii?Q?1DUw69X2fEzRWl1DJnH2J/BACaw/WdfhJrW1RiQ70M1N+Zyt2LHiFOczl8g/?=
- =?us-ascii?Q?OQKmb1pnbMoq/G6442ZWq7XUO1W2eyjlm89ZswhLzN6St7IUjRe4VzY1Z+N1?=
- =?us-ascii?Q?jFcT16gpCGwfaUO5QGbMGgxQhnnakJyJDxrx9vlcfBtGhNFYFGZqZp4yjuhr?=
- =?us-ascii?Q?/q4/VqzTxVzLI4MldBAn3UsSI+7XhokYYVFtXvx6tyckZgsdRGY3fZlDjqOe?=
- =?us-ascii?Q?7dvfykYFDSdX8C5bVeU9fcxArRf/aSApNFbu0vqFuuaFdbvbdBc82+F27uD7?=
- =?us-ascii?Q?HAgFL7o5ehlB/ZugWQ1hQ7ERv6bFWD918azUCw7qrIR56cuDH/tTS4xov9di?=
- =?us-ascii?Q?gveT3PJnOMT7Z8/056fLVTbjlx2SVcIz8EJEgB0/NShhjEYdRDOsMZB+t2p+?=
- =?us-ascii?Q?weYjTOcAczFCUQ8RK0hGFjekPpt/zF9GmMpZngjaV6PBYYDEBjrY4aGMU87K?=
- =?us-ascii?Q?A1ISHnypfcIUQcQrnETUEvysQimuC2j8BiGNcIWTR/voARq9+cvY701CBebb?=
- =?us-ascii?Q?NTra/wIIsGMfmn4se8pO5iKAEVFcK1F0lEMrFrLbLtLKwQFAFkdmFRlJ2VQs?=
- =?us-ascii?Q?VMQt1/H5dLRxABIK+wrEkPDs0vCvE2EUWdkvbvHRsyPYxnbCynVcilL7+pSc?=
- =?us-ascii?Q?e7zNo8vpLCZB3zdvGZC1/reJVzShqeAd5Co7sI1wVBTOBM4HAKmDJBjThTVf?=
- =?us-ascii?Q?KtESxpHk3mF3vxQdVVPlADXGJFEXa6ktMMaoywoxyrBZYwODELO4S4fYj8Pt?=
- =?us-ascii?Q?DSoZBxg0kjJjsFxLJN/6IoYkeCKt/GtLVC0JaZ5LkTR8fuzy53I6Z6h8sd/X?=
- =?us-ascii?Q?VoMTGYGT9d2SDXb78fAoiWKl4a1WWNKcsW1iKxFuqvXLpIAaPlAP3FWPkmjC?=
- =?us-ascii?Q?IBmWrjG8+qNgMVGod+rcQf6dipmT0x5XpO5xQc2dS02RLfy/KAj5XJDjtaSI?=
- =?us-ascii?Q?4pWzvVzzSpW9tEF//esNYTJVyoHO6kP9QKJm/y7HcZEcREqGVNtTgklbIl/3?=
- =?us-ascii?Q?fvgjD2UgZ2An3530MfETH3FZmoBrVMktlH41ymsecw7evzGMQT7mOMZasV+6?=
- =?us-ascii?Q?f8raIdZ3/VCyzjA2mN68f0b2Qx9jhQYKoftJClMvZ9lKqGrjLMJ+QWm/a/EP?=
- =?us-ascii?Q?jRA4+59v/RBbtPVC3hxrEsG5M7J3f6M2rOzC6IJXByHCP5marsKMa+fYgIOX?=
- =?us-ascii?Q?jkF7cS6s3o8T4QoSQJpdSRT86nc6X7BQrfySP1HIFR/6HmflGFNq3LAC2yAT?=
- =?us-ascii?Q?ocXMBWM5Z6gE9qcQ3m4+UQ0RMx2xczoslVNLTsP05xJnAqJS8XWj5rmuSUvA?=
- =?us-ascii?Q?07HV/WkIxA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e7b25f1-0662-4c48-6847-08df5f2ad07c
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:22:40.6101
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gVmmc5tTH79dkEPytfc8XWquMbkp4xdZJqYSrnOZMGy69xglYm9/uKELFXfbDEHGvg2Mf+f/UQPeH8lPb+jmhg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7633
+Content-Transfer-Encoding: 8bit
 
-scx_pm_handler() bypasses scx_root on PM_*_PREPARE and unbypasses it on
-PM_POST_*, looking up scx_root each time. Since bypass_depth became
-per-scx_sched, the two calls are no longer guaranteed to hit the same
-instance: userspace runs between PREPARE and the freeze and between the
-thaw and POST, so a scheduler service can unload the root and load a new
-one in the middle of a PM cycle.
+From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
 
-The new root starts with bypass_depth == 0, so POST drives it to -1 and
-triggers the WARN in dec_bypass_depth():
+Hi Jiahao,
 
-  WARNING: kernel/sched/ext/ext.c:7123 at dec_bypass_depth+0x8b/0xa0, CPU#2: bash/113
-  CPU: 2 UID: 0 PID: 113 Comm: bash Not tainted 7.4.0-rc7-virtme #1 PREEMPT(full)
-  Sched_ext: cosmos_1.1.8_x86_64_unknown_linux_gnu (enabled+all), task: runnable_at=-8ms
-  RIP: 0010:dec_bypass_depth+0x8b/0xa0
-  Call Trace:
-   <TASK>
-   scx_bypass+0x4d/0x740
-   scx_pm_handler+0x114/0x180
-   notifier_call_chain+0x7a/0x130
-   blocking_notifier_call_chain+0x45/0x70
-   snapshot_release+0x74/0x90
-   __fput+0x10e/0x290
-   __x64_sys_close+0x3d/0x80
-   do_syscall_64+0x156/0x4e0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+Thanks for the patch.
 
-and the next PREPARE triggers the WARN in inc_bypass_depth():
+The new check only relies on FI_COMPRESS_RELEASED.
+However, this flag is not cleared when compression is disabled on a file.
+In f2fs_disable_compressed_file():
 
-  WARNING: kernel/sched/ext/ext.c:7108 at inc_bypass_depth+0x94/0xb0, CPU#0: bash/113
-  CPU: 0 UID: 0 PID: 113 Comm: bash Tainted: G        W           7.4.0-rc7-virtme #1 PREEMPT(full)
-  Sched_ext: cosmos_1.1.8_x86_64_unknown_linux_gnu (enabled+all), task: runnable_at=-10ms
-  RIP: 0010:inc_bypass_depth+0x94/0xb0
-  Call Trace:
-   <TASK>
-   scx_bypass+0x37/0x740
-   scx_pm_handler+0x114/0x180
-   notifier_call_chain+0x7a/0x130
-   blocking_notifier_call_chain_robust+0x66/0xc0
-   pm_notifier_call_chain_robust+0x20/0x40
-   snapshot_open+0x10e/0x160
-   misc_open+0x12f/0x160
-   chrdev_open+0xc3/0x250
-   do_dentry_open+0x13a/0x3f0
-   vfs_open_consume+0x3b/0xf0
-   path_openat+0x53e/0x680
-   do_file_open+0xd7/0x190
-   do_sys_openat2+0x7a/0xf0
-   __x64_sys_openat+0x80/0xa0
-   do_syscall_64+0x156/0x4e0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+	fi->i_flags &= ~F2FS_COMPR_FL;
+	stat_dec_compr_inode(inode);
+	clear_inode_flag(inode, FI_COMPRESSED_FILE);
+	f2fs_mark_inode_dirty_sync(inode, true);
 
-From then on the root is off by one. The next PREPARE only brings it
-back to 0, so that PM cycle runs without bypass, and when the root is
-eventually disabled, scx_root_disable() runs without the forward progress
-guarantee it relies on.
+FI_COMPRESS_RELEASED is left set even after FI_COMPRESSED_FILE has been
+cleared. Therefore, this patch will make fallocate() return -EOPNOTSUPP
+on what is now an uncompressed file.
 
-This was first hit on a laptop doing suspend/resume cycles with
-scx_cosmos run by a systemd service that restarted it during the
-suspend. It can be reproduced deterministically in virtme-ng with
-CONFIG_HIBERNATION_SNAPSHOT_DEV=y: opening /dev/snapshot read-only sends
-PM_HIBERNATION_PREPARE and closing it sends PM_POST_HIBERNATION, while
-userspace keeps running in between. Inside the guest, as root:
+Maybe we should also check f2fs_compressed_file(), for example:
 
-  scx_cosmos 3<&- &                    # root A
-  exec 3</dev/snapshot                 # PREPARE: bypass A
-  kill -INT %1; wait                   # unload A
-  scx_cosmos 3<&- &                    # root B, not bypassed
-  exec 3<&-                            # POST: unbypass B, WARN
-  exec 3</dev/snapshot                 # PREPARE: B -1 -> 0, WARN
-
-The scheduler must not inherit the snapshot fd, or closing it in the
-shell won't release the file and send POST.
-
-Count the open PM cycles with scx_pm_depth, protected by scx_pm_mutex. The
-cycles can nest, as a suspend can run while /dev/snapshot holds a
-hibernation cycle open, so scx_pm_handler() bypasses the root on the first
-PREPARE and unbypasses it on the last POST.
-
-Publish scx_root under scx_pm_mutex and take the PM bypass there if a cycle
-is open, so that the published root holds the PM bypass iff scx_pm_depth is
-non-zero. A root loaded mid-cycle thus stays bypassed until the last POST,
-as intended by PREPARE.
-
-A root disabled mid-cycle is no longer visible to POST and stays bypassed
-until it is freed. This is harmless and already happens when enable fails
-after turning on bypass.
-
-Fixes: 5c8d98a1b4de ("sched_ext: Move bypass state into scx_sched")
-Cc: stable@vger.kernel.org # v7.1+
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
----
-Changes in v3:
- - Take the PM bypass where scx_root is published, in the same scx_pm_mutex
-   section, and only act on the first PREPARE and the last POST in
-   scx_pm_handler(), dropping sch->pm_bypassed (Tejun Heo)
- - Don't release the PM bypass in scx_root_disable(), a disabled root staying
-   bypassed until it's freed is harmless (Tejun Heo)
- - Link to v2: https://lore.kernel.org/r/20261216232109.2625703-1-arighi@nvidia.com
-
-Changes in v2:
- - Count the open PM cycles with scx_pm_depth instead of a bool, so that a
-   suspend nested in a hibernation cycle held open by /dev/snapshot
-   doesn't drop the PM bypass early (Sashiko)
- - Release the PM bypass in scx_root_disable(), so that a root disabled
-   during a PM cycle doesn't stay bypassed with its bypass load balancing
-   timer running until it's freed
- - Link to v1: https://lore.kernel.org/r/20261216223259.2578255-1-arighi@nvidia.com
-
- kernel/sched/ext/ext.c | 43 +++++++++++++++++++++++++++++++++---------
- 1 file changed, 34 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 2fed78e6928ed..304fd11dd70f1 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -133,6 +133,17 @@ DEFINE_STATIC_KEY_FALSE(__scx_enabled);
- DEFINE_PERCPU_RWSEM(scx_fork_rwsem);
- static atomic_t scx_enable_state_var = ATOMIC_INIT(SCX_DISABLED);
- static DEFINE_RAW_SPINLOCK(scx_bypass_lock);
-+
-+/*
-+ * PM bypass state. scx_pm_depth counts the PM cycles in progress, from their
-+ * PREPARE to their POST notification. Use a counter because PM cycles can nest.
-+ * scx_root is published under scx_pm_mutex, so that the published root holds
-+ * the PM bypass iff scx_pm_depth is non-zero, even if the root is replaced
-+ * during a PM cycle.
-+ */
-+static DEFINE_MUTEX(scx_pm_mutex);
-+static int scx_pm_depth;
-+
- static bool scx_init_task_enabled;
- static bool scx_task_switch_enabled;
- static bool scx_switching_all;
-@@ -8834,8 +8845,16 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	/*
- 	 * Make the scheduler instance visible. Must be inside cpus_read_lock().
- 	 * See handle_hotplug().
-+	 *
-+	 * If a PM cycle is in progress, the PREPARE bypass was taken on the
-+	 * previous root, if any. Take it on @sch while publishing it under
-+	 * scx_pm_mutex, so that the last POST finds it held.
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -2373,7 +2373,8 @@ static long f2fs_fallocate(struct file *file, int mode,
+ 	 * without the accounting F2FS_IOC_RESERVE_COMPRESS_BLOCKS maintains,
+ 	 * leaving i_compr_blocks stale, so refuse it like a write.
  	 */
--	rcu_assign_pointer(scx_root, sch);
-+	scoped_guard (mutex, &scx_pm_mutex) {
-+		rcu_assign_pointer(scx_root, sch);
-+		if (scx_pm_depth)
-+			scx_bypass(sch, true);
-+	}
- 
- 	ret = scx_link_sched(sch);
- 	if (ret) {
-@@ -9956,28 +9975,34 @@ static int scx_pm_handler(struct notifier_block *nb, unsigned long event, void *
- 		break;
+-	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
++	if (f2fs_compressed_file(inode) &&
++	    is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
+ 		ret = -EOPNOTSUPP;
+ 		goto out;
  	}
- 
--	guard(rcu)();
--
--	sch = rcu_dereference(scx_root);
--	if (!sch)
--		return NOTIFY_OK;
--
- 	/*
- 	 * SCX schedulers often have userspace components which are sometimes
- 	 * involved in critial scheduling paths. PM operations involve freezing
- 	 * userspace which can lead to scheduling misbehaviors including stalls.
- 	 * Let's bypass while PM operations are in progress.
-+	 *
-+	 * PM cycles can nest, and the root can be replaced during a PM cycle. A
-+	 * root published while scx_pm_depth is non-zero takes the PM bypass in
-+	 * scx_root_enable_workfn(), so only the first PREPARE and the last POST
-+	 * need to act on the root.
- 	 */
-+	guard(mutex)(&scx_pm_mutex);
-+	guard(rcu)();
-+
-+	sch = rcu_dereference(scx_root);
-+
- 	switch (event) {
- 	case PM_HIBERNATION_PREPARE:
- 	case PM_SUSPEND_PREPARE:
- 	case PM_RESTORE_PREPARE:
--		scx_bypass(sch, true);
-+		if (!scx_pm_depth++ && sch)
-+			scx_bypass(sch, true);
- 		break;
- 	case PM_POST_HIBERNATION:
- 	case PM_POST_SUSPEND:
- 	case PM_POST_RESTORE:
--		scx_bypass(sch, false);
-+		if (!--scx_pm_depth && sch)
-+			scx_bypass(sch, false);
- 		break;
- 	}
- 
--- 
-2.56.1
 
+Thanks,
+Nanzhe
