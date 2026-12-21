@@ -1,61 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874765;
-	b=F4I4RL9+aGeQECTEqJPOQENx0/ohblXU2oVtMxxslH42j7Jgt5gzj8kPuwLRpaGA8i87
-	 FG2AqWfZjOoc91odWGofKXRlaPzaPM9krBn2QGicbNJlV+hwJz/Js13tJyHA2doGSC6Fm
-	 N0jcdafo69TsVN8EneXc0KG0rWu9OLamVx7VfoO5OIW1nn7zyPvaucVuNMT4/DK9hLD2L
-	 UUipR7cO/vc4oS2W+6X1t4T1BB3z/QRpbsG9cQ3YQt7J2QpzVNg7xEEAOuDSc7vBKiueI
-	 raxEL7b/S2lqO5JHnLQ8XVvcJh4bI2bdnnDG8tU18YBs5PRuf3HIeibZdI12+HPvuug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874765;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K2czS6yIRodvoaDaYit/Fa/pB0OIFgH2kqEdv/p6ovc=;
-	b=CsPC2pdNqqiy3nSUf50lcgcRv+DlObdEzNJLTx0OCrLRnObnz6746IQrA/ci7rOHnqVT
-	 SFxKYT34w3LeJRR9FcJmQBXn102J92H04diIvoA2KhCpCaUehiBoq+PJWQGOJE4mRZQ83
-	 SoKd3UE5BJbGsuUKVfXB3kzb1HcBwrqo6jq+MJV8hO4UcGzZ9f+29sd2T02Z73cGgli5+
-	 I28JdXmNgBg/QCDkCsJSXdwo5JknW8EKxAooGaO3Gz2IB6bs3fFHQZA0Z4LAXHSqxsCuQ
-	 hZlRW7KXuX9sqljncVqqd9EEK9N3UufXA6vfuGe/66gLxgSwmMpsPTu/Jr0/vEXtM6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXw7LjDq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797874770;
+	b=3qmWKeBwT1G2VgIGAaTRsnsl8kRlwh1eIR7H7sUOM6WYwQdjB0CnyxwSKOQyTqV3nMdA
+	 2zrtl/HlauaJwsHOIPNStb/qHqs/Kq7ynTl8Cv9OVNL2QRTI27aXijpswNf33HHQcSuuK
+	 aOua/tEkcqTe9dwEPWG7bMHO0FVPy/vQ0E/GmaO4IQ9CKdiZqNU3Dl+XYN+Ee2acvxZJh
+	 I1/wnmetOqJRsKb+HCuLVWd/WNEHy1SoJvZ+o5e1yFZi0+FekiEfAj9OAzTYfDsPsWTLn
+	 ZYbTzfpMZQk18DLva8nM/R0StQ8wD1UD4J1TxqjXJMlJj8+UA3BLlJ3jDMt/sP8MqKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874770;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eqYxJaUU8GB0GkuiYU0F01+A8hwhflFt0ZtAPeNgkfg=;
+	b=N2DdPXI+bguY0++xPSDk+ie/+2jw9cLKQvmEd/gjREzBlwBkIDq/qeo0mRzdCBt9cb9+
+	 gk4JRaxzVJrOwjQ+1o0Fl8gZ9JZJdJRvsTpqDKN6wJWxdCPuz1+iAbngqAc2N93mzIy/6
+	 wkOieHF0B+yz2qy/wBtCvnw7rUN0uBm64PSsR1YqCGH7JdFMyeKFT12LqJLhkC4FL8XQ7
+	 RylgoPuzap23il+6JZsgL7NardS748AtQ0w6VNuulkVlQ2QCLmahu4ra5SzD+AByg1Wjc
+	 /TYdwNadjKr+h1nxP1d7Z3D5EM0yZmB+gCfUXEARFH+8QbP4mxCDmeeewbqfMsT8Ryw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cSO2PxPh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.4
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010004.outbound.protection.outlook.com [52.101.61.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EE9606CB5E;
-	Mon, 21 Dec 2026 17:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B4861464BB;
+	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B4861464BB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXw7LjDq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9DA1F000DA;
-	Mon, 21 Dec 2026 17:39:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874764;
-	bh=K2czS6yIRodvoaDaYit/Fa/pB0OIFgH2kqEdv/p6ovc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bXw7LjDqfMIeeFrz2gadiQzO3HlyRUTqY91Tuis3CnPK+zXkXyH4vyi7S38c3cZav
-	 xmx23SwjjPSbm3wI70XFdOGATDc2Lt+c6+ygao4xpGSgWA1YxyLQ8NRBktxiVZUqwI
-	 1l+kQmz3SscyZyiCXtzDzp77Zz5EsGxKS7k2J4T0RBcxADgLAGfHg0A1sS4F4d3f/k
-	 5ENA0gmxJM1MdrlDOzk0ZuAjIusOa32lj+h+hhs2Sg253V2JNGxliYdzclChm4YinM
-	 zVBocZniUBVwxWUrE1OGznU1W0t/J8Ycns+Trfy2z1UpSKcF2JDGRDNprTPjJtordJ
-	 htRZor8iQm1oQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Hanh Kieu <hhkieu@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: usb-audio: add Pioneer DJ DDJ-SZ support
-Date: Mon, 21 Dec 2026 12:02:43 -0500
-Message-ID: <20261221171316.1184659-848-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cSO2PxPh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nAya0acEA1geGAnEWHinAsUh6gj5xk2Sy2tgg4JU7dadVS9x4V2wdwuMCpjDZLIuhrWCrUN4CPTyXQepjbahCdiYk8Ft5/SGy87xRA7ITfFxGUUa4c4ZsDcmmuJVkL3wzkQ0q47G/gWwcxFejzxBI+isD03vptjKoGX20CHE2x23sl1rawfjPMGXfboiTafKZaIZ5JpE5oN7YVYq4gn0A7QeVTLIVGSO8xpqZaVQMLtfLaNPzDEVnRQAczwBvGDwsZ0ELDbGw71BfwoJeuOfSNqskapkEqxCdqvyprEbBPsOyeq4+hZKZvYK7oFfZ3EdXDRmQ7Pu95LRdJsRM1hCIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eqYxJaUU8GB0GkuiYU0F01+A8hwhflFt0ZtAPeNgkfg=;
+ b=D3cPdHD8ocKYjTbNKSsCqYUF6H2Hj/3im/fZb43g4bfecOcBTxkXXakmC++FYpx4wQ8m7BkNPhITQNursbHw/4o5If2IJgn7HR+2yhkePbjInywNRk5Bjjvc1YjWlrDdAy/JJmoSF9RboW/ptB0/3iYE0HVHDM8P63Atri7M1lB/h6BOSqEnfx9KLiFHkCeytwl35qfsAIYblan1bsqEGEMTbsDAbXuMEi9nOFYZFKKV1QSecTcis/18LIdPhssDpKZGRcijiLfiVY27brBM6RMrdzjsTr+R/Pkvsp/BB8J+IndtXbg5m9V4+7rSKEA+bDgJQvw4nXSNQ0S6N6W2ug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eqYxJaUU8GB0GkuiYU0F01+A8hwhflFt0ZtAPeNgkfg=;
+ b=cSO2PxPhrO/jMjD0ipCe9fLbt3A20nXQsJsL+nGo7rRPVjO7jOp0Je1tF4QQ6zoCUHV4ERpxdNT4j0t9al0Rncj5ch4Dy846Yqba31YATCzvp3hhkqR65lKyES6/g6erU6Zv4hSNhMnNniRFQ0M+s0gK/Z8ULzW2ZaNlBAQVUvI=
+Received: from BN9PR12MB5259.namprd12.prod.outlook.com (2603:10b6:408:100::17)
+ by SJ0PR12MB6710.namprd12.prod.outlook.com (2603:10b6:a03:44c::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 17:39:24 +0000
+Received: from BN9PR12MB5259.namprd12.prod.outlook.com
+ ([fe80::122c:cca7:c2b3:90ed]) by BN9PR12MB5259.namprd12.prod.outlook.com
+ ([fe80::122c:cca7:c2b3:90ed%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 17:39:24 +0000
+From: "Garg, Shivank" <shivankg@amd.com>
+To: "pfalcato@suse.de" <pfalcato@suse.de>, "david@kernel.org"
+	<david@kernel.org>, "broonie@kernel.org" <broonie@kernel.org>,
+	"greg@kroah.com" <greg@kroah.com>, "graf@amazon.com" <graf@amazon.com>,
+	"ankur.a.arora@oracle.com" <ankur.a.arora@oracle.com>, "ljs@kernel.org"
+	<ljs@kernel.org>, "arnd@arndb.de" <arnd@arndb.de>
+CC: "sashal@kernel.org" <sashal@kernel.org>, "vbabka@kernel.org"
+	<vbabka@kernel.org>, "linux-next@vger.kernel.org"
+	<linux-next@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "rppt@kernel.org" <rppt@kernel.org>,
+	"akpm@linux-foundation.org" <akpm@linux-foundation.org>
+Subject: Re: linux-next: build failure after merge of the char-misc tree
+Thread-Topic: linux-next: build failure after merge of the char-misc tree
+Thread-Index: AQHdkWbZFEM52qidGUWGcUdb8/WMsLdnwZ8A
+Date: Mon, 21 Dec 2026 17:39:23 +0000
+Message-ID: <49a7382d95c06a96d1f537f80cfa27ec36686c00.camel@amd.com>
+References: <aylRLzGVXHE_k7th@sirena.org.uk>
+In-Reply-To: <aylRLzGVXHE_k7th@sirena.org.uk>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BN9PR12MB5259:EE_|SJ0PR12MB6710:EE_
+x-ms-office365-filtering-correlation-id: 3c7c46b7-ddf0-4cc4-6682-08df5f895a4c
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|7416014|10067099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261009223027099003|261021121427099003|261102124227099003|261102123227099003|56012099006|38070700021|11063799006|260925021911599003|260925022911599003|260925021311599003|22082099003|18002099003;
+x-microsoft-antispam-message-info:
+ 8EnowgvTsGb9Vduxfvx8OWQdWJHF102GjAr0eZjv3HwcoVL9bSmw2hhgSclBo7NdIGyFQAm/NYqGRo/z8HrQz3hrCr8Q9tEbvCbHGZnbBuXWBVcBr3tv49suhOCorlz2ACChx0PflDOUDUWrJSPGTs0DxOgJZSAKygLIMO/Wa2eb398F/HQzsHjFi3UDI+Uuvh+DHmNy/deyUMk7nd+aDiao4qXzlJ04bcb963nsC1dbfJyp8X23gbJeMEmbGCG7y9hcKjXoRaR3hy2zKFuO9Z/7ewwUH/SlYbMCt/xUgAXqCiWHuRUq/iG//2mVcF1/M9LruNbCSqaTBhspsdkx9CI6D4+/YEKdsT2zYiaFSw8rTZT27CY71YUPzIxPyoWnEiIBMv0F9brttrUcJ/adgj6WJNteVfhump4HulbhaTLTdTlWD96QdRN4IffVHw7Tq5NP9tCOchUC9tG3EKBh8loDPr8TDBEPpCDX4t06YSLCur0r4f35c9HbNyVK+f1wV6A5XJxf8mMYFHsl6QPdiYTCqWb4cDu/tjDwCP6o+fb86j4IoJOHAXBKzkJsmse2lVuhOjz2n7RVvvicCO2T38mGCUCuHsqH68cqJ05U4IQnUyfObndWAd5wV2fsR92qzeDauwfNKoyySk4GY3GKYtJDZ9Kl1xFWxQ7OSJ56yLw=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5259.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(7416014)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261009223027099003)(261021121427099003)(261102124227099003)(261102123227099003)(56012099006)(38070700021)(11063799006)(260925021911599003)(260925022911599003)(260925021311599003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?Z2xuSkk4MjB4M2p3SDRFTTBFZ015Qm9MbDQvcVJZMFA0NnU4MnlESXdES2ZR?=
+ =?utf-8?B?K1VWeVpSeXNvMjhvaENxOStGQW1OTG95blhXM1ZNWldyMHZuQVkvL0xaWUw0?=
+ =?utf-8?B?K1pmT3Fwc28wdXhtTGUydEZ6c3ZKS3lEdnpoNG00WEd4cG5hWFViTUJNQW5U?=
+ =?utf-8?B?Q2pNc29aOWtuZ3JwQ0pydk11LzNGUHE3WmdiY0JjMWVpMUNaTVJOUXppSGVr?=
+ =?utf-8?B?SVUrVTJCbTNQdzY3S2JQUElwVTluOGF2ZjNySGdOdU9Kb01VQ2VRQS9Ld3Fv?=
+ =?utf-8?B?WmdmZ2FINnlGRzJaZFRkTDNPQkZrVHNKVjhJZW5IcFQ1bVluYWJOK1QrTmxD?=
+ =?utf-8?B?V25sTlZQS3Z5WFdEVEdyOUt1MnBXRStFV1oxUU5VQzN2YldHN2R5eVRqS2N4?=
+ =?utf-8?B?WEU2Z0YzdHpMRzRrbTB3ckJsQ1FmNTFiTWVHZEd4SlBxdmtVWU8vSENZZmNh?=
+ =?utf-8?B?dDhCdHA2U3BUVkxwcCtUV3JodGZaWjN0ZVFDT3RWVGFqbklRejREQWNWUnph?=
+ =?utf-8?B?ODRQTFQ0SzkxWUxtWHNCNTEwN29EbjZVaU5FRFMrMHlhdzM0RDZQMlFiRXk1?=
+ =?utf-8?B?Mjg5RnJ0aFp4b3owaGMvRW9mVmN4RnN4b2xLUDdTQndUR09SbkZGSGlhZ1A1?=
+ =?utf-8?B?TnUrZU4rUTlSclhKVVgzMHc5TTZxc1k1c2UybUpOQXg3bkJUMWNDQXI0UG1u?=
+ =?utf-8?B?bFZqWnJGSG9LUncyZVBwM3VZNVZtR3paVzVPSm9FU21MU1JMYVprU0dtUU0w?=
+ =?utf-8?B?ZWRpWUFnSElLK09QMGF2SnBHeVREODVqMENqKzhMYk1qREVmUkx2eUVUcnJM?=
+ =?utf-8?B?SWRIbzVLb29IbzdHWmpHUU1weGlZcnZldnpac2tnUDZXY0taa1dUVWtrM0tj?=
+ =?utf-8?B?dHFPNzlTQk00MXlwWlk0NWYwcWg0WXBuMklmTHdLaDByMEo5ZEhMZ2w3L1Vh?=
+ =?utf-8?B?cE90SFcydlQxTzFPWE1JdE1YSXNaVG8yUSsrR0FudjZJSzVlKzhuY0ZSaUJp?=
+ =?utf-8?B?VEtWN3RwWmNVRGtNZktEY2hBUkVHRVBTSmw2YU4rRndidG55VmZQWVNRN1lH?=
+ =?utf-8?B?OTlIazlOWHk0MDhBSzZzYnFqTUpJZXArMHkxZm94dWZ4SWw5UmlaUWp6T2RE?=
+ =?utf-8?B?eUEwQ2p4RElXNWRBQkFSOHFCV3F3SzRWeHJmY3U1dTdhTHNRbXBXd09lSjMx?=
+ =?utf-8?B?UG1seXFXYjNmdTZDUUhmMFhJRnVjR1dPeFoxbW9TZFFaREJhQ3Q3RHEwZDZU?=
+ =?utf-8?B?NlRza3k3aHJ0TVFqT3hhYU1XSFFRbHJwMXFScmF0Uys3TzI1WlZ2ZjdFcTdD?=
+ =?utf-8?B?S3Q0TDF2MGtFQjNOUjNCL0JGek5Wd1JSL2h4L0hOeHRxbjVTN0JXazdCWjVU?=
+ =?utf-8?B?Ymg5MWhwcjB4cU9xK0Z0OTQ5RkRTcUZ5aEYwcURlRERRMzFjdGg2bzJPOC9V?=
+ =?utf-8?B?akJRRzFXTVJQM3Y3dkZxK0w3OTk0NTF3Y1BKeGcvTm9NTUVKQ3JaTmhMUHdj?=
+ =?utf-8?B?ZHNuN2xoaisybWJDZ2dESzE2eE9taDZ6MEc2N3k5QlY5S3hYMmVSSElHK2lO?=
+ =?utf-8?B?bUsrZUIwR0ZKVVVUcU0vYlRMWkdORWdZTngzVVBDVk9SeXZLVXRCOGNJQ0Jq?=
+ =?utf-8?B?Rnp4ZnNXaEF6dkp1UHpQZmdDSTZDTkVzQkc4ZThvK084cHI2MXNuRHhTWjJM?=
+ =?utf-8?B?NjFVeXE3bThheGR1VHRLbVp1ZEsxRlR6eTJHa3o1QTdoVzVySytRamJZeUV1?=
+ =?utf-8?B?amgrSE9xL0x6UmgvUUxMaWp1WUpNSllPa1pCYkI3eHI5OGJzc0Y1MDFQYkc4?=
+ =?utf-8?B?M09lK1lvKzVxWXRnUGpaRElNRG1QUjdUZVRLaEZYaFY4OFhWYXl4ZHZ2bHZ3?=
+ =?utf-8?B?YzIrcGV1V1haZnRlckN1UUM3Q2lKcXBqSkg0UmVGSW5ycUM4TXJXeXc0YXZK?=
+ =?utf-8?B?b1J4OTNhcG9Mb29Vd0kzVXR1c1J5WU5YcUQ4VVpINUd6L3VGZTNtODZvSmho?=
+ =?utf-8?B?bGEvcG84SU8zSkYvdjJwZCsweVVmd3llTnEwSmpUbE82L0o5ZW5ONTVDWVVu?=
+ =?utf-8?B?RnhFaUJSNWE5NzZ1V2pmYmdnNDQ0cDFTYkNpY2RnamtFeE1TQkpUUmw2SHVH?=
+ =?utf-8?B?aURiRWlVR3QzdzI4bk5uWE8welNnNUlKWjVWYVZRQjhLQkR1L0VsSFdDWWVr?=
+ =?utf-8?B?T2gyWTFpaHU0Ui9yYno4dkt1b1BmeU5uMmRvczhoQlhLenFPem84UloyYlFS?=
+ =?utf-8?B?TXd5SG0yNmxsMnduVzMzNXBzbmRVUERLemcxVTFxYmIrenNTdXJ5eFAyNTFC?=
+ =?utf-8?B?dm1IbXZxN0wyQ1RtTTBkQmhkQmNRanNIblYrM3A0emZPUXJZU1dpQT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <19DE20D49C2B9D409627F5F1D21F1D97@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,471 +158,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5259.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3c7c46b7-ddf0-4cc4-6682-08df5f895a4c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 17:39:23.9968
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: OgNotodNViCdsC2G22EyA7HK1g9ft09BFuQPkwBpXrz+pcj5I/2kArOjExRCEbX9dus0hUBiGt5Rt3lpQOTFlQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6710
 
-From: Hanh Kieu <hhkieu@gmail.com>
-
-[ Upstream commit eccc0dc233c83a5048136cdefe1fd1dd3a3c0600 ]
-
-The Pioneer DJ DDJ-SZ exposes its audio interface as USB vendor-specific
-class (0xFF) rather than USB Audio Class, so it needs a quirks-table
-entry like its sibling Pioneer devices (DJM-750, DJM-850, DJM-900NXS2,
-DJM-450, DJM-V10) already have.
-
-The device presents 10 channels of S24_3LE audio in both directions,
-fixed at 44.1kHz, on interface 0 altsetting 1: playback on endpoint
-0x01, capture on endpoint 0x82. The unit contains its own analog mixer,
-and each playback channel pair feeds one of its physical channel strips:
-0/1, 2/3, 4/5 and 6/7 feed strips 1-4 respectively, and 8/9 feed the
-booth output. The master output is produced in analog by that mixer and
-is not carried over USB at all. On the capture side, channels 8/9 are
-the mic input; capture channels 0-7 are not yet mapped to specific
-physical inputs.
-
-Implicit feedback needs no quirk flag here: is_pioneer_implicit_fb() in
-implicit.c already covers vendor 0x08e4 with a vendor-spec class
-interface and two endpoints, and the driver duly reports endpoint 0x82
-as the playback sync endpoint.
-
-Activation reuses the existing pioneer_djm_set_format_quirk() used by
-the DJM-750/850/900NXS2/450/V10 (SET_INTERFACE to altsetting 1, then a
-UAC-shaped SET_CUR sample-rate control transfer) with this device's own
-captured wIndex (0x0082). Unlike those devices, the DDJ-SZ additionally
-needs a vendor "arm" sequence before its capture path produces real
-audio -- without it, capture opens and runs with no USB/ALSA errors
-but delivers silence (a hard zero on every channel) rather than any
-error, so this is easy to miss. The arm sequence is six vendor control
-transfers (bmRequestType=0x40, bRequest=3, varying wValue/wIndex, each
-followed by a bmRequestType=0xc0, bRequest=0 status read), replicated
-byte-for-byte from a USB capture of the official Windows driver.
-
-All of the above -- endpoint numbers, format, channel mapping, and the
-arm sequence bytes -- were determined by capturing and decoding real USB
-traffic from the Windows driver (USBPcap + Wireshark) during
-enumeration, playback, and mic recording, then verifying the format
-hypothesis against actual de-interleaved payload data rather than
-packet-size arithmetic alone. Both playback and capture have been
-verified working with real audio, not just clean enumeration.
-
-Signed-off-by: Hanh Kieu <hhkieu@gmail.com>
-Link: https://patch.msgid.link/20260903231641.18536-1-hhkieu@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-**Backport `eccc0dc233c8` to the checked-out Linux 7.3.6 tree.** The
-existing USB-audio driver has the Pioneer format and feedback helpers
-the DDJ-SZ needs, but lacks the device match, PCM formats, and capture
-initialization for USB ID `08e4:0191`. The author verified playback and
-microphone capture on the hardware. All three hunks apply cleanly, and
-the patched driver compiled locally. The principal argument against
-inclusion is size: 107 added lines exceed the documented stable limit.
-The exact device match, hardware test, and absence of changes to shared
-behavior justify the hardware-quirk exception in this case.
-
-### Phase 1 — Commit message
-
-- **1.1 Record:** Subsystem `ALSA: usb-audio`. Action `add`. The stated
-  intent is to make the Pioneer DJ DDJ-SZ work with the existing driver.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Hanh Kieu
-  <hhkieu@gmail.com>`, `Link:
-  https://patch.msgid.link/20260903231641.18536-1-hhkieu@gmail.com`, and
-  `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. The hardware test is described in the body. [Original submis
-  sion](https://lore.kernel.org/all/20260903231641.18536-1-
-  hhkieu@gmail.com/)
-- **1.3 Record:** The author describes two distinct observations. The
-  vendor-specific audio interface needs an explicit driver entry. Once
-  its PCM streams are described, capture can run successfully while
-  returning zeros on every channel unless the device receives its vendor
-  initialization sequence. The author derived the sequence from a
-  Windows-driver USB trace and verified real playback and microphone
-  samples. The message identifies neither an affected kernel version nor
-  a regression commit.
-- **1.4 Record:** The subject accurately describes hardware enablement.
-  Its less obvious corrective element is the capture sequence. A device
-  entry and format descriptors alone would leave recording silently
-  broken.
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 | `sound/usb/quirks-table.h` gains 47 lines. `sound/usb/quirks.c`
-gains 60. Three hunks, 107 additions, zero deletions. The patch adds
-`ddj_sz_arm_quirk()` and extends `snd_usb_set_format_quirk()`. |
-| 2.2 | **Table hunk:** adds an exact vendor/product and interface-class
-match, with ten channels of packed `S24_3LE` at 44.1 kHz in each
-direction on interface 0, altsetting 1. Playback uses `0x01`, capture
-`0x82`. **Helper hunk:** adds six vendor writes, each followed by a
-status read. **Dispatch hunk:** on DDJ-SZ format setup, runs the new
-helper before the existing Pioneer sample-rate helper with `wIndex =
-0x0082`. |
-| 2.3 | Hardware initialization quirk. The table supplies the missing
-stream descriptions. The control sequence addresses the observed all-
-zero capture. Both operate on normal probe or PCM setup paths. |
-| 2.4 | The code follows the captured transaction order and confines the
-new dispatch to one USB ID. Its limitation is error handling. A negative
-transfer result stops the sequence and logs the failed step, but format
-setup continues. Short reads and returned status bytes are unchecked.
-The author reports successful operation with repeated arming. |
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame dates the shared Pioneer format helper to
-  `3b85f5fc75d5`, first present in v5.12, and the Pioneer feedback
-  predicate to `fd9db1058c6c`, first present in v5.13. Both are
-  ancestors of local `HEAD`. The neighboring DJM-750MK2 table entry
-  traces to `6d2778816036`. These date the infrastructure. There is no
-  identified release that broke previously working DDJ-SZ audio.
-- **3.2 Record:** No `Fixes` target to follow. A path-limited history
-  search also found no earlier addition or removal of the DDJ-SZ ID in
-  either changed file on this tree.
-- **3.3 Record:** The recent local file history contains MicroBook II,
-  Behringer, and PreSonus fixes, among others. Earlier Pioneer changes
-  cover sibling devices and sample-rate setup. No DDJ-SZ prerequisite
-  series appeared in that history.
-- **3.4 Record:** The author search under `sound/usb` found this one
-  commit on `origin/master` and none on local `HEAD`. `MAINTAINERS`
-  lists Jaroslav Kysela and Takashi Iwai for sound. Iwai signed the
-  commit and answered the technical review question. [Sound
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** The format helper, corrected control-transfer
-  direction, feedback predicate, and quirk-table macros are all present
-  locally. The patch uses their existing interfaces. No prerequisite
-  backport was identified.
-
-### Phase 4 — Mailing list
-
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID.
-  `-a` identified a single v1, and the saved thread contained nine
-  messages. Geraldo Nascimento questioned whether implicit feedback was
-  being selected correctly. Kieu checked the hardware descriptors and
-  dispatch path. Iwai confirmed that accepting an asynchronous secondary
-  input endpoint with `DATA` usage is intentional. The thread contains
-  no NAK or stable nomination. [Author’s descriptor check](https://lore.
-  kernel.org/all/20260904182023.4486-1-hhkieu@gmail.com/) ·
-  [Maintainer’s explanation](https://lore.kernel.org/all/87mrtsqmli.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` identified Kysela, Iwai, `linux-sound`,
-  and `linux-kernel` among the original recipients. Iwai participated
-  directly. [Review thread](https://lore.kernel.org/all/20260903231641.1
-  8536-1-hhkieu@gmail.com/)
-- **4.3 Record:** The `Link` leads to the hardware owner’s submission.
-  The archive search found the discussion and the sound pull request,
-  with no separate bug report or independent hardware tester identified.
-  The verified impact is loss of recording on the tested unit. The
-  number of affected owners is unknown.
-- **4.4 Record:** The submission is a standalone patch. The later dated
-  message from the author is a reply reporting descriptor checks. No
-  newer patch revision or companion fix surfaced.
-- **4.5 Record:** The stable-list archive queries found no matching
-  discussion of the DDJ-SZ or its USB ID. That search result carries no
-  weight against inclusion.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** The changed functions are `ddj_sz_arm_quirk()` and
-  `snd_usb_set_format_quirk()`. The other change is a static USB device-
-  table entry.
-- **5.2 Record:** The sole local call to `snd_usb_set_format_quirk()` is
-  in `snd_usb_pcm_prepare()`, when data-endpoint preparation returns a
-  positive result. Both playback and capture register that prepare
-  callback. The added helper has one caller, the DDJ-SZ switch case.
-  [PCM prepare call](/home/sasha/linux-cve/sound/usb/pcm.c:695)
-- **5.3 Record:** The new helper uses `snd_usb_ctl_msg()` for control
-  transfers on endpoint zero. The existing Pioneer helper selects
-  interface 0, altsetting 1, then sends the three-byte sample rate.
-  During probe, the fixed-format code registers the streams and resolves
-  playback feedback from the secondary input endpoint. The local
-  predicate accepts the reported asynchronous `DATA` descriptor.
-  [Pioneer format helper](/home/sasha/linux-cve/sound/usb/quirks.c:1801)
-  · [Feedback predicate](/home/sasha/linux-cve/sound/usb/implicit.c:206)
-- **5.4 Record:** USB probe dispatches the composite quirk to the fixed-
-  endpoint handler for each stream. A process with access to the PCM
-  device can then reach the new sequence through
-  `SNDRV_PCM_IOCTL_PREPARE`, the ALSA prepare callback, and endpoint
-  preparation. No administrator privilege check appears in this prepare
-  path. [USB probe](/home/sasha/linux-cve/sound/usb/card.c:1058) · [PCM
-  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460)
-- **5.5 Record:** Local DJM-750 and DJM-850 entries use the same fixed-
-  format mechanism. The DJM-450, DJM-900NXS2, and DJM-V10 already use
-  the same Pioneer rate helper with `0x0082`. The additional arming
-  sequence is specific to the DDJ-SZ. [Sibling dispatch
-  cases](/home/sasha/linux-cve/sound/usb/quirks.c:1904)
-
-### Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged `v7.3.6`, on the
-  `stable/linux-7.3.y` tip. The Makefile reports `7.3.6`. Its USB-audio
-  table has no DDJ-SZ entry. The generic match requires Audio
-  Class/AudioControl, which does not match the reported vendor-specific
-  interface. The support gap exists in this checkout. [Local USB match
-  table](/home/sasha/linux-cve/sound/usb/card.c:1326)
-- **6.2 Record:** `git apply --check --verbose` passed all three hunks
-  with line offsets only. I applied the patch to a temporary copy of
-  this tree’s USB-audio sources. Both changed translation units
-  compiled, and Kbuild linked `snd-usb-audio.o`. The checkout’s
-  `.config` disables USB audio, so I explicitly selected the module
-  target for this compile check. No source adjustment was needed.
-- **6.3 Record:** Local source and path-limited history searches found
-  no equivalent ID entry, capture sequence, or DDJ-SZ fix. The shared
-  feedback rule supplies only one part of the required behavior.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** ALSA USB audio is an important driver subsystem. This
-  change has peripheral scope because the new operations are gated by
-  one model’s USB ID.
-- **7.2 Record:** The latest 20 local commits under `sound/usb` show
-  active maintenance, including device quirks, mixer fixes, and PCM
-  fixes. The specific Pioneer helpers reused here date to 2021.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is DDJ-SZ owners using a
-  kernel with `CONFIG_SND_USB_AUDIO` built in or loaded as a module.
-  [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13)
-- **8.2 Record:** The trigger is ordinary device use: connect the unit
-  and prepare a playback or capture stream. The author observed silent
-  capture when the streams were configured without arming. No race or
-  exceptional system condition is needed.
-- **8.3 Record:** **High functional impact for the affected owner.** The
-  stock tree lacks PCM support for this interface, and incomplete
-  initialization makes an apparently successful recording contain only
-  zeros. The evidence establishes a device-function failure. No kernel
-  crash or security impact was reported.
-- **8.4 Record:** **High benefit to affected users, low regression risk
-  to other hardware.** The material risks are confined to this model:
-  twelve synchronous control transfers during format setup and possible
-  continued silence after a transfer error. Real-audio testing and clean
-  local compilation favor inclusion.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for inclusion is the verified device match,
-  demonstrated capture failure, real-audio test, maintainer confirmation
-  of feedback behavior, existing prerequisites, clean application, and
-  successful compilation. Evidence against is the patch size and limited
-  handling of transfer failures. Independent hardware testing, the
-  purpose of every status read, and the physical mapping of capture
-  channels 0–7 remain unverified.
-- **9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Hardware-derived sequence,
-author-tested playback and microphone capture, maintainer-confirmed
-feedback behavior, local compile check. |
-| Fixes a real user problem | PASS | The vendor-specific interface lacks
-PCM support, and omitting the arming sequence produces silent
-recordings. |
-| Important issue | PASS | Loss of audio functionality on the affected
-hardware qualifies as a hardware quirk under the local rules. |
-| Small and contained | FAIL | Scope is confined to one model, but the
-diff has 107 additions and 125 lines including standard context. The
-documented limit is 100 with context. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| No new feature or API | PASS | Adds device support within the existing
-driver and ALSA PCM API under the hardware-quirk exception. |
-| Applies to the local tree | PASS | All hunks apply cleanly, and the
-patched driver object builds. |
-
-- **9.3 Record:** The applicable exception is a hardware-specific
-  workaround in an existing driver. A USB ID alone would be insufficient
-  because the unit also needs fixed PCM descriptors and capture
-  initialization.
-- **9.4 Record:** The tested restoration of playback and capture for one
-  precisely matched device outweighs the size objection for Linux 7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, Makefile, exact tag, and `HEAD`. Located
-the original commit with a path-limited subject search and read its full
-body and trailers. |
-| 2 | Compared `git show --numstat` with the three diff hunks. Counted
-107 additions and 18 context lines in the standard diff. `git diff
---check` passed. |
-| 3 | Ran line-limited blame on the adjacent table entries, format
-helper, dispatch, and feedback predicate. Used `git merge-base --is-
-ancestor` for prerequisites and release boundaries. Reviewed path-
-limited file, author, function, and device history and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read all nine
-archived messages. Direct web access failed, including HTTP 403 from the
-archive HTML endpoint. The mbox interface supplied the thread and
-device-search results. An initial archive-client initialization error
-and a separate HTTP 503 were recovered through the configured client and
-an mbox query. Stable-specific searches returned no match. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace USB matching, composite dispatch, fixed stream creation, feedback
-selection, PCM ioctl and callback dispatch, endpoint preparation,
-control transfers, and sibling device cases. |
-| 6 | Checked exact-model and equivalent-fix history at `HEAD`. Dry-ran
-the original patch, applied it to temporary sources, compiled `card.o`
-and `quirks.o`, and linked `snd-usb-audio.o`. Verified the linked object
-contains the DDJ-SZ diagnostic. The checkout’s USB-audio sources
-remained clean. |
-| 7 | Read sound maintainership, USB-audio Kconfig and Kbuild entries,
-and the latest 20 commits under `sound/usb`. |
-| 8 | Cross-checked the hardware owner’s observations against the local
-call path and transfer-error handling. No DDJ-SZ was attached locally,
-so runtime audio behavior is verified by the author’s report only. |
-| 9 | Compared the measured diff and test evidence against the checked-
-out stable rules, including both the numerical size limit and explicit
-recognition of hardware quirks. |
-
-**YES**
-
- sound/usb/quirks-table.h | 47 +++++++++++++++++++++++++++++++
- sound/usb/quirks.c       | 60 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 107 insertions(+)
-
-diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 07c9e6098f805..6fa49f87ff39d 100644
---- a/sound/usb/quirks-table.h
-+++ b/sound/usb/quirks-table.h
-@@ -3541,6 +3541,53 @@ YAMAHA_DEVICE(0x7010, "UB99"),
- 		}
- 	}
- },
-+{
-+	/*
-+	 * Pioneer DJ DDJ-SZ
-+	 * 10 channels playback & 10 channels capture @ 44.1kHz S24LE
-+	 */
-+	USB_DEVICE_VENDOR_SPEC(0x08e4, 0x0191),
-+	QUIRK_DRIVER_INFO {
-+		QUIRK_DATA_COMPOSITE {
-+			{
-+				QUIRK_DATA_AUDIOFORMAT(0) {
-+					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
-+					.channels = 10,
-+					.iface = 0,
-+					.altsetting = 1,
-+					.altset_idx = 1,
-+					.endpoint = 0x01,
-+					.ep_attr = USB_ENDPOINT_XFER_ISOC|
-+						   USB_ENDPOINT_SYNC_ASYNC,
-+					.rates = SNDRV_PCM_RATE_44100,
-+					.rate_min = 44100,
-+					.rate_max = 44100,
-+					.nr_rates = 1,
-+					.rate_table = (unsigned int[]) { 44100 }
-+				}
-+			},
-+			{
-+				QUIRK_DATA_AUDIOFORMAT(0) {
-+					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
-+					.channels = 10,
-+					.iface = 0,
-+					.altsetting = 1,
-+					.altset_idx = 1,
-+					.endpoint = 0x82,
-+					.ep_idx = 1,
-+					.ep_attr = USB_ENDPOINT_XFER_ISOC|
-+						   USB_ENDPOINT_SYNC_ASYNC,
-+					.rates = SNDRV_PCM_RATE_44100,
-+					.rate_min = 44100,
-+					.rate_max = 44100,
-+					.nr_rates = 1,
-+					.rate_table = (unsigned int[]) { 44100 }
-+				}
-+			},
-+			QUIRK_COMPOSITE_END
-+		}
-+	}
-+},
- {
- 	/*
- 	 * Pioneer DJ DJM-750MK2
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 0bfcc9a8b0800..7efb642609b99 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -1799,6 +1799,62 @@ static void set_format_emu_quirk(struct snd_usb_substream *subs,
- 	subs->pkt_offset_adj = (emu_samplerate_id >= EMU_QUIRK_SR_176400HZ) ? 4 : 0;
- }
- 
-+/*
-+ * The DDJ-SZ needs a vendor "arm" sequence before its capture path
-+ * produces real audio; without it capture runs with no USB or ALSA error
-+ * but delivers a hard zero on every channel. The sequence is replicated
-+ * byte-for-byte from a USB capture of the Windows driver: each write is
-+ * followed by a status read whose content is a fixed value regardless of
-+ * what was written, but the read is replicated too, since it is unclear
-+ * whether the device requires it to process the preceding write.
-+ *
-+ * This runs from snd_usb_set_format_quirk(), i.e. on every format setup
-+ * rather than once per device. Re-arming is harmless in practice and
-+ * keeps the device armed if it is reset behind our back.
-+ */
-+static void ddj_sz_arm_quirk(struct usb_device *dev)
-+{
-+	static const struct {
-+		u16 value;
-+		u16 index;
-+		u8 read_len;
-+	} cmds[] = {
-+		{ 0x0100, 0x8002, 6 },
-+		{ 0x0200, 0x8002, 6 },
-+		{ 0x0303, 0x8002, 6 },
-+		{ 0x0403, 0x8002, 6 },
-+		{ 0x050a, 0x8002, 6 },
-+		{ 0x0000, 0x8003, 2 },
-+	};
-+	u8 buf[6];
-+	unsigned int i;
-+	int err;
-+
-+	for (i = 0; i < ARRAY_SIZE(cmds); i++) {
-+		err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0), 3,
-+				      USB_DIR_OUT | USB_TYPE_VENDOR |
-+				      USB_RECIP_DEVICE,
-+				      cmds[i].value, cmds[i].index, NULL, 0);
-+		if (err < 0)
-+			goto err_out;
-+
-+		err = snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0), 0,
-+				      USB_DIR_IN | USB_TYPE_VENDOR |
-+				      USB_RECIP_DEVICE,
-+				      0x0000, cmds[i].index, buf,
-+				      cmds[i].read_len);
-+		if (err < 0)
-+			goto err_out;
-+	}
-+
-+	return;
-+
-+err_out:
-+	dev_warn(&dev->dev,
-+		 "DDJ-SZ: arm sequence step %u failed (%d), capture may be silent\n",
-+		 i, err);
-+}
-+
- static int pioneer_djm_set_format_quirk(struct snd_usb_substream *subs,
- 					u16 windex)
- {
-@@ -1980,6 +2036,10 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
- 	case USB_ID(0x08e4, 0x0163): /* Pioneer DJM-850 */
- 		pioneer_djm_set_format_quirk(subs, 0x0086);
- 		break;
-+	case USB_ID(0x08e4, 0x0191): /* Pioneer DDJ-SZ */
-+		ddj_sz_arm_quirk(subs->dev);
-+		pioneer_djm_set_format_quirk(subs, 0x0082);
-+		break;
- 	case USB_ID(0x0dba, 0x5000):
- 		mbox3_set_format_quirk(subs, fmt); /* Digidesign Mbox 3 */
- 		break;
--- 
-2.53.0
-
+T24gTW9uLCAyMDI2LTEyLTIxIGF0IDE2OjE3ICswMDAwLCBNYXJrIEJyb3duIHdyb3RlOg0KPiBI
+aSBhbGwsDQo+IA0KPiBBZnRlciBtZXJnaW5nIHRoZSBjaGFyLW1pc2MgdHJlZSwgdG9kYXkncyBs
+aW51eC1uZXh0IGJ1aWxkICh4ODZfNjQNCj4gYWxsbW9kY29uZmlnKSBmYWlsZWQgbGlrZSB0aGlz
+Og0KPiANCj4gL3RtcC9uZXh0L2J1aWxkL2RyaXZlcnMvdmlydC9uaXRyb19lbmNsYXZlcy9uZV9t
+aXNjX2Rldi5jOjQ1MDA6ODogZXJyb3I6IHVzZSBvZiB1bmRlY2xhcmVkIGlkZW50aWZpZXIgJ1BS
+T0NFU1NfUEFHRVNfTk9OX1BSRUVNUFRfQkFUQ0gnDQo+ICA0NTAwIHwgICAgICAgICAgICAgICAg
+ICAgICAgUFJPQ0VTU19QQUdFU19OT05fUFJFRU1QVF9CQVRDSCk7DQo+ICAgICAgIHwgICAgICAg
+ICAgICAgICAgICAgICAgXg0KPiANCj4gQ2F1c2VkIGJ5IGNvbW1pdA0KPiANCj4gICAyZGJhOTcz
+NTljZDc4IChuaXRyb19lbmNsYXZlczogQWRkIE5FX0FMTE9DX01FTU9SWSBpb2N0bCkNCj4gDQo+
+IGludGVyYWN0aW5nIHdpdGggY29tbWl0DQo+IA0KPiAgIGJhOWVjMjEyZjU4MzkgKG1tL21lbW9y
+eTogZHJvcCBQUk9DRVNTX1BBR0VTX05PTl9QUkVFTVBUX0JBVENIKQ0KPiANCj4gZnJvbSB0aGUg
+bW0gdHJlZS4gIEkndmUgZml4ZWQgdGhpcyB1cCBpbiBhIHdheSB0aGF0IGJ1aWxkcyBiZWxvdyBi
+dXQgSSdtDQo+IG5vdCBzdXJlIHRoYXQncyBhIGdvb2QgaWRlYSwgYW5kIHRoZSBjb21tZW50IGFi
+b3ZlIHRoZSBmdW5jdGlvbg0KPiBkZWZpbml0ZWx5IG5lZWRzIGEgcmVmcmVzaCAtIHRoaXMgbmVl
+ZHMgc29tZSBhdHRlbnRpb24uDQoNCkhpIE1hcmssDQoNClRoYW5rcywgdGhlIGZpeHVwIGxvb2tz
+IHJpZ2h0IHRvIG1lIGFuZCBtYXRjaGVzIHdoYXQgSSBkaWQgaW4gYmE5ZWMyMTJmNTgzLg0KDQpT
+YXNoYSBwb3N0ZWQgYSBzbGlnaHRseSBkaWZmZXJlbnQgdmVyc2lvbiBbMV0gYW5kIHdpdGggdGhl
+IGNvbW1lbnRzIGZpeGVkDQppbiBbMV0uICBJJ2QgY29tYmluZSB5b3VyIElTX0VOQUJMRUQoQ09O
+RklHX1BSRUVNUFRJT04pIGNoZWNrIHdpdGggU2FzaGEncw0KY29tbWVudCBhbmQgZHJvcHBpbmcg
+dGhpcyBzZW50ZW5jZSBmcm9tIGNvbW1lbnQ6DQoNCiAgKiBQUkVFTVBUX0RZTkFNSUMgdGhlIG1v
+ZGVsIGNvbWVzIGZyb20gdGhlIGNvbW1hbmQgbGluZSwgc28gdGhpcyBhc2tzIGF0IHJ1bg0KICAq
+IHRpbWUgcmF0aGVyIHRoYW4gdGVzdGluZyBhIGNvbmZpZyBzeW1ib2wuDQoNCldlIGRvbid0IG5l
+ZWQgcHJlZW1wdF9tb2RlbF9wcmVlbXB0aWJsZSgpIGNoZWNrIGFuZCBDT05GSUdfUFJFRU1QVElP
+TiBjaGVjayBpcw0Kc3VmZmljaWVudCBiZWNhdXNlIFBSRUVNUFRfRFlOQU1JQyBrZXJuZWwgYWxz
+byBoYXZlIENPTkZJR19QUkVFTVBUSU9OIHNldC4NCg0KWzFdIGh0dHBzOi8vbG9yZS5rZXJuZWwu
+b3JnL2FsbC8yMDI2MTIyMDE0NDMzMy4yNjI1NjEyLTEtc2FzaGFsQGtlcm5lbC5vcmcNCg0KPiAN
+Cj4gRnJvbSBiYjc2MWNhNWYxNzQ1YTZiNzE5MzdiYjZlNzViMTc0MjA1MGI5NDU1IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQ0KPiBGcm9tOiBNYXJrIEJyb3duIDxicm9vbmllQGtlcm5lbC5vcmc+
+DQo+IERhdGU6IE1vbiwgMjEgRGVjIDIwMjYgMTY6MTI6MTkgKzAwMDANCj4gU3ViamVjdDogW1BB
+VENIXSBuaXRyb19lbmNsYXZlczogRml4IHVwIG1lcmdlIHdpdGggbW0NCj4gDQo+IC90bXAvbmV4
+dC9idWlsZC9kcml2ZXJzL3ZpcnQvbml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYzo0NTAwOjg6
+IGVycm9yOiB1c2Ugb2YgdW5kZWNsYXJlZCBpZGVudGlmaWVyICdQUk9DRVNTX1BBR0VTX05PTl9Q
+UkVFTVBUX0JBVENIJw0KPiAgNDUwMCB8ICAgICAgICAgICAgICAgICAgICAgIFBST0NFU1NfUEFH
+RVNfTk9OX1BSRUVNUFRfQkFUQ0gpOw0KPiAgICAgICB8ICAgICAgICAgICAgICAgICAgICAgIF4N
+Cj4gDQo+IFNpZ25lZC1vZmYtYnk6IE1hcmsgQnJvd24gPGJyb29uaWVAa2VybmVsLm9yZz4NCj4g
+LS0tDQo+ICBkcml2ZXJzL3ZpcnQvbml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYyB8IDYgKy0t
+LS0tDQo+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDUgZGVsZXRpb25zKC0pDQo+
+IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy92aXJ0L25pdHJvX2VuY2xhdmVzL25lX21pc2NfZGV2
+LmMgYi9kcml2ZXJzL3ZpcnQvbml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYw0KPiBpbmRleCBl
+MTMxNTAyNTYwNjgzLi41Yzg5MjExNjkzNDdkIDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL3ZpcnQv
+bml0cm9fZW5jbGF2ZXMvbmVfbWlzY19kZXYuYw0KPiArKysgYi9kcml2ZXJzL3ZpcnQvbml0cm9f
+ZW5jbGF2ZXMvbmVfbWlzY19kZXYuYw0KPiBAQCAtNDQ5MywxMSArNDQ5Myw3IEBAIHN0YXRpYyBp
+bnQgbmVfemVyb19zcGFuKHZvaWQgKmFyZywgc3RydWN0IHBhZ2UgKnBhZ2UsIHU2NCBvZmYsIHU2
+NCBsZW4pDQo+ICAgKi8NCj4gIHN0YXRpYyB1bnNpZ25lZCBsb25nIG5lX3plcm9fc3Bhbl9wYWdl
+cyh2b2lkKQ0KPiAgew0KPiAtCWlmIChwcmVlbXB0X21vZGVsX3ByZWVtcHRpYmxlKCkpDQo+IC0J
+CXJldHVybiBORV9aRVJPX1NQQU5fUEFHRVM7DQo+IC0NCj4gLQlyZXR1cm4gbWluX3QodW5zaWdu
+ZWQgbG9uZywgTkVfWkVST19TUEFOX1BBR0VTLA0KPiAtCQkgICAgIFBST0NFU1NfUEFHRVNfTk9O
+X1BSRUVNUFRfQkFUQ0gpOw0KPiArCXJldHVybiBJU19FTkFCTEVEKENPTkZJR19QUkVFTVBUSU9O
+KSA/IE5FX1pFUk9fU1BBTl9QQUdFUyA6IDE7DQo+ICB9DQo+ICANCj4gIC8qKg0KDQpXaXRoIGNv
+bW1lbnRzIGZpeGVkDQoNClJldmlld2VkLWJ5OiBTaGl2YW5rIEdhcmcgPHNoaXZhbmtnQGFtZC5j
+b20+DQoNCg0KVGhhbmtzLA0KU2hpdmFuaw0K
