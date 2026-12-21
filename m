@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880982;
-	b=N1V8QB4JrEEXmFolvrmMWEBTSqX7zTmVZL+v8fqb+9mAtF3hE8Ebscmb4z0Dhqfz4aC3
-	 rmaROaMx8z/2/E8A9GssiE5AaT/STW+9hettXVkf8VBJ9+W+QIfq4jdsE9FspKr3zS3Z3
-	 kN/ctTvyK4Ubd6Ost+gz6Ru5Voa280ritfBQLrwLejpt899apN/qNABihZLK4o3rNuUNa
-	 jEPxfG1JuUWifE7i96KnJw2DIXCehYZruRL0RvuEfXPs+4rW3yz4rWxPyB7aeoJTqKTqO
-	 CNrZg00YVZcFLUzDtRNEezGEVIe/gX+jWPeYmZDbszj57szXv+QMAD1JbgWyxWAAVYg==
+	t=1797881092;
+	b=Km7MEl9MfqXMrPjMjOSFGASrtw1NFlkNXESb4YVRyR7/a+zLgm1Y5/APF10tV1e3zZCZ
+	 +aVP8zun0kf7P6BdRAs+DaZ5QS8VECyIB9xzhLCDDRGDmLA2h5BsTSw2AS6LZBulk+09w
+	 91l1oSjtt4HxsurvZ4Fx7aRw6wsYbx7os7w0w39TIgpDqytKG5pOo44m/0zrqeFwjRWU6
+	 qEhaBqXvdy4OPtV94qsIwOOso8yy4AardbH5LZTeW4XhtgPk2LY97Sc8b0WqKrHYySpK3
+	 VZk8r7WoRMJM/dslTlSsDJAFzTSrDoQQxjGqXwUTFOTjLWN+sn8SANENrzkDd7tZTeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880982;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1OnPGetp5Ibd/EXwdWNVQQ6OcwUueF4LqxQFT/DYY1w=;
-	b=a1gFauIe29goG3VRtVCzf52uWZw+/28TV9m0tdhWy6aW3V2qtXJhmTEOoZkATSmd0Qze
-	 4iwnlD82jEiMvTOG+DGyg+I6XufCJU/yuWZtZr5tZNDODuSgZdKghVL1TXsDF6MT58NFt
-	 FQkRRWWkvAEMy4Xk6I0Wa1pg06DxElEUMhcLnCts04VPqDy1/fubcLKOuJHYiR6B3LhVP
-	 GfZd0GkNC+Fg5iu0Zh3Nnu8w4odA0m8V70N/sc9QYeFjxiPpZAyXE/1Dlc9N4P0ZcuhK7
-	 vTQJTFtn3w48o4Z4NsmPwJtLuLSNaOxtGFoFKUaZkNZg4GEUdLHbMypOVNbIR+4jbVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881092;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O6oyPV330yGSxg3F2sTA7jNzy82/rFbGIBdLIW1MxTE=;
+	b=TCkwAyfl2Psjv3GUsEwEkGH+6JwoK/Ets1KoZtZLHKJlwzy2TgvDhPOHpj/e/4xjRHOX
+	 nIeBUxyvH6IryMi+1ZuEjBKmSQLd9KYNmMXeTVpxdja/TrBqkMUJQjx6lShOQYJoYl1Tp
+	 CoXGxDlOVwXrbAZNKCFNyLuBSt4xDrNt1ZZz85tpRFclcD+sg03BzEJR3KoVoQJaW6nc7
+	 0zKLHb1mYAARgtmbE8ikx5uuAFIA/w7JW1VFKt14iTD9P+iqA3pZNM1AtZPg1twjpYh/1
+	 bUaC6GzZidfUqMlMYNFcuL95Ap7KiicpKl39FlWNoUwmPDIHBUjModeihoBSW2LBsCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ni0ng65p;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F525606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 21 Dec 2026 19:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F525606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MaMaCN/B";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223DE606A31A;
+	Mon, 21 Dec 2026 19:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ni0ng65p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=1OnPGetp5Ibd/EXwdWNVQQ6OcwUueF4LqxQFT/DYY1w=;
-	b=ni0ng65p1gquuJzOi8GhpkO9HXtaTykZnSHLwKANWpZD6a6hBZNlqGW5GeZzv5
-	kmXcqph2u78PPhx06YLFQgiQgndaqQcMkkJbcXDz9oG2OvmDwKaXs1/bKT0TCUUr
-	DGrG0b1IchMk2mV0kSRQSNWZN0aQGXSNVepGd6u4Oc06o=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgBH9x6PfClrFy2_AA--.45777S2;
-	Tue, 22 Dec 2026 03:22:55 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wD3_1uMfClr+rsyAQ--.47693S2;
-	Tue, 22 Dec 2026 03:22:53 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Rodolfo Giometti <giometti@enneenne.com>
-Cc: linux-kernel@vger.kernel.org
-Subject:
- [PATCH] pps: generators: tio: release tio->lock before hrtimer_cancel()
-Date: Tue, 22 Dec 2026 03:22:52 +0800
-Message-ID: <179788097201.243262.6654558425509082176@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaMaCN/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDB981F000D9;
+	Mon, 21 Dec 2026 19:24:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797881092;
+	bh=O6oyPV330yGSxg3F2sTA7jNzy82/rFbGIBdLIW1MxTE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=MaMaCN/BhMr6Wm7uKIVMz1KjFQvmxYPoWxoAQSxzCWr+iroub5l1FcGn8vCK6TBha
+	 GlT20XC+gjLOJiDQuLbZ/RlqFhbL1TGepS8eWVlwREsfStVbJI1PhH5lhuP0O1Brfv
+	 n1/F5Pa/2s9r0qAzjO9aF7j1fX6u4M98aIS+uZPDFE7C/4D7n5Lsjwv59TyLpjWIU6
+	 5q+zsDEau5EaRv55D1AVJ4667GqEaFgshIHCitgq8Sc0vtInyI7rl7d9AsEv+kaiWk
+	 MyUEixxqYL6ONd3XFyKoDyAaox1aoqi+OF5gTsvMH9XYgXg6x+qBU3VM23XERoOOCS
+	 HOOU8pbU689kg==
+Date: Mon, 21 Dec 2026 13:24:50 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v10 2/4] PCI: dwc: Force L2 link entry on shutdown/reboot
+ without D3cold check
+Message-ID: <20261221192450.GA3205223@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,134 +63,303 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgBH9x6PfClrFy2_AA--.45777S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAF4kAry5uw48KrWrJr1fWFg_yoWrXrWDpa
-	n2kFyftrZ8XrWvgF17JF4vqF13Cws3Wa47Cr4kG3y8ur13AFn3ta95uF1SvF4jqrWDuFsF
-	qFn7trn5Cr4rZrUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
-	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUE-AAAsd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <949d9185-78d3-4523-99f3-f488e5a9a72b@oss.qualcomm.com>
 
-pps_tio_gen_enable() acquires tio->lock via guard(spinlock_irqsave) and,
-when disabling the generator, calls hrtimer_cancel(&tio->timer) while
-holding tio->lock.  Meanwhile, hrtimer_callback() acquires tio->lock via
-guard(spinlock).  If the hrtimer callback is executing concurrently when
-pps_tio_gen_enable() cancels it, both paths deadlock on tio->lock.
+On Mon, Dec 21, 2026 at 09:09:25AM +0530, Krishna Chaitanya Chundru wrote:
+> On 12/19/2026 3:44 AM, Bjorn Helgaas wrote:
+> > On Thu, Nov 26, 2026 at 10:47:00AM +0530, Krishna Chaitanya Chundru wrote:
+> >> dw_pcie_suspend_noirq() normally calls pci_host_common_d3cold_possible()
+> >> to check whether every downstream endpoint can be put into D3cold before
+> >> bothering to move the link to L2. If no endpoint supports it, the
+> >> function returns early and leaves the link up.
+> >>
+> >> Querying D3cold support during shutdown is actively harmful, not just
+> >> slow: pci_host_common_d3cold_possible() requires every active endpoint
+> >> to already be in PCI_D3hot, and returns false otherwise. If any endpoint
+> >> is still in D0 -- which is common, since endpoint drivers aren't
+> >> guaranteed to have suspended by the time the host's shutdown path runs
+> >> the check fails and dw_pcie_suspend_noirq() returns early without ever
+> >> moving the link to L2, leaving it up right up to the point where the
+> >> system cuts power/clocks to the controller.
+> >>
+> >> Add a force parameter to dw_pcie_suspend_noirq() that callers set
+> >> explicitly to force this behavior, still call
+> >> pci_host_common_d3cold_possible() unconditionally, since it's also how
+> >> pme_capable gets set, but ignore its return value and force L2 entry
+> >> regardless when force is set.
+> >
+> > This is already queued up and barring disaster will be included in
+> > v7.5.
+> >
+> > But I am concerned about the direction this is going.  My
+> > understanding (possibly incorrect because I'm pretty naive about power
+> > management) is that on x86/ACPI, there are cases where PCI devices are
+> > left in D0 during system suspend.  But I think the link typically
+> > stays up in those cases.
+> >
+> > I think it makes good sense to want the link to be in L2 and host
+> > controller power turned off for system suspend, but I think this
+> > should be done by having the endpoint drivers suspend devices to
+> > D3hot first.
+> >
+> > I don't think drivers that think their devices are staying in D0 will
+> > be happy when the link goes down.
+> 
+> The patch is needed only in shutdown case, when the kernel comes
+> later it will be fresh kernel start.
+>
+> we are not going to use this in suspend resume case.
 
-Disable the hardware under tio->lock first, release tio->lock, and then
-call hrtimer_cancel(&tio->timer).  Check tio->pps_gen->enabled under
-tio->lock at the start of hrtimer_callback() so an already-started
-callback returns HRTIMER_NORESTART without re-arming the hardware or
-timer.  Serialize pps_tio_gen_enable() with a mutex (enable_mutex) so a
-concurrent enable cannot race across the unlocked hrtimer_cancel().
+If we only want this for shutdown/reboot, and not for suspend/resume,
+I think the problem is naming.  Using "dw_pcie_suspend_noirq()" with a
+"force" parameter doesn't convey any information about this being a
+shutdown path, and controller drivers might misuse it in the future.
 
-Fixes: c89755d1111f ("pps: generators: Add PPS Generator TIO Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+Maybe this should be done with a "shutdown" helper?  Something like
+this?
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+  static int dw_pcie_enter_l2(struct dw_pcie *pci, bool pme_capable)
+  {
+      if (pci->pp.ops->pme_turn_off) {
+          pci->pp.ops->pme_turn_off(&pci->pp);
+      } else {
+          ret = dw_pcie_pme_turn_off(pci);
+          if (ret)
+              return ret;
+      }
 
-Thank you very much for your time and review.
+      /* ... existing L2 wait / stop_link / PME handling ... */
 
-Best regards,
-Keqin Zhang
+      return ret;
+  }
 
- drivers/pps/generators/pps_gen_tio.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+  int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+  {
+      if (!dw_pcie_link_up(pci))
+          goto stop_link;
 
-diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
-index c6d41fb2105f..d5ca7635dddc 100644
---- a/drivers/pps/generators/pps_gen_tio.c
-+++ b/drivers/pps/generators/pps_gen_tio.c
-@@ -13,6 +13,7 @@
- #include <linux/hrtimer.h>
- #include <linux/io-64-nonatomic-hi-lo.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/pps_gen_kernel.h>
- #include <linux/timekeeping.h>
-@@ -45,6 +46,7 @@ struct pps_tio {
- 	void __iomem *base;
- 	u32 prev_count;
- 	spinlock_t lock;
-+	struct mutex enable_mutex;
- 	struct device *dev;
- };
- 
-@@ -135,6 +137,9 @@ static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
- 
- 	guard(spinlock)(&tio->lock);
- 
-+	if (!tio->pps_gen->enabled)
-+		return HRTIMER_NORESTART;
-+
- 	/*
- 	 * Check if any event is missed.
- 	 * If an event is missed, TIO will be disabled.
-@@ -167,21 +172,28 @@ static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
- static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
- {
- 	struct pps_tio *tio = container_of(pps_gen->info, struct pps_tio, gen_info);
-+	bool disable_timer = false;
- 
- 	if (!timekeeping_clocksource_has_base(CSID_X86_ART)) {
- 		dev_err_once(tio->dev, "PPS cannot be used as clock is not related to ART");
- 		return -ENODEV;
- 	}
- 
--	guard(spinlock_irqsave)(&tio->lock);
--	if (enable && !pps_gen->enabled) {
--		pps_tio_direction_output(tio);
--		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
--	} else if (!enable && pps_gen->enabled) {
--		hrtimer_cancel(&tio->timer);
--		pps_tio_disable(tio);
-+	guard(mutex)(&tio->enable_mutex);
-+
-+	scoped_guard(spinlock_irqsave, &tio->lock) {
-+		if (enable && !pps_gen->enabled) {
-+			pps_tio_direction_output(tio);
-+			hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
-+		} else if (!enable && pps_gen->enabled) {
-+			pps_tio_disable(tio);
-+			disable_timer = true;
-+		}
- 	}
- 
-+	if (disable_timer)
-+		hrtimer_cancel(&tio->timer);
-+
- 	return 0;
- }
- 
-@@ -225,6 +237,7 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
- 	hrtimer_setup(&tio->timer, hrtimer_callback, CLOCK_REALTIME,
- 		      HRTIMER_MODE_ABS);
- 	spin_lock_init(&tio->lock);
-+	mutex_init(&tio->enable_mutex);
- 	platform_set_drvdata(pdev, tio);
- 
- 	return 0;
+      d3cold_possible = pci_host_common_d3cold_possible(pci->pp.bridge,
+                                                        &pme_capable);
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+      /*
+       * Enter L2 if D3cold is possible, or if the platform loses RC power
+       * during suspend (regardless of D3cold support).
+       */
+      if (!d3cold_possible && !pci->pp.suspend_poweroff)
+          return 0;
 
+      return dw_pcie_enter_l2(pci, pme_capable);
+
+  stop_link:
+      dw_pcie_stop_link(pci);
+      return 0;
+  }
+
+  void dw_pcie_shutdown(struct dw_pcie *pci)
+  {
+      if (!dw_pcie_link_up(pci)) {
+          dw_pcie_stop_link(pci);
+          return;
+      }
+
+      /*
+       * During shutdown/reboot, all endpoint ->shutdown() callbacks have
+       * already run, so skip the pci_host_common_d3cold_possible() check
+       * and force L2 entry unconditionally.
+       */
+      dw_pcie_enter_l2(pci, false);
+  }
+
+> >> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> >> ---
+> >>  drivers/pci/controller/dwc/pci-imx6.c             | 2 +-
+> >>  drivers/pci/controller/dwc/pci-layerscape.c       | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-designware-host.c | 9 ++++-----
+> >>  drivers/pci/controller/dwc/pcie-designware.h      | 4 ++--
+> >>  drivers/pci/controller/dwc/pcie-dw-rockchip.c     | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-eswin.c           | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-nxp-s32g.c        | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-qcom.c            | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-rcar-gen4.c       | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-stm32.c           | 2 +-
+> >>  drivers/pci/controller/dwc/pcie-ultrarisc.c       | 2 +-
+> >>  11 files changed, 15 insertions(+), 16 deletions(-)
+> >>
+> >> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+> >> index 865438ffde87..5a410e89534f 100644
+> >> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> >> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+> >> @@ -1788,7 +1788,7 @@ static int imx_pcie_suspend_noirq(struct device *dev)
+> >>  		imx_pcie_assert_perst(imx_pcie, true);
+> >>  		imx_pcie->drvdata->enable_ref_clk(imx_pcie, false);
+> >>  	} else {
+> >> -		return dw_pcie_suspend_noirq(imx_pcie->pci);
+> >> +		return dw_pcie_suspend_noirq(imx_pcie->pci, false);
+> >>  	}
+> >>  
+> >>  	return 0;
+> >> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
+> >> index 7c9fb3bef682..8481fe5a0bf0 100644
+> >> --- a/drivers/pci/controller/dwc/pci-layerscape.c
+> >> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
+> >> @@ -370,7 +370,7 @@ static int ls_pcie_suspend_noirq(struct device *dev)
+> >>  	if (!pcie->drvdata->pm_support)
+> >>  		return 0;
+> >>  
+> >> -	return dw_pcie_suspend_noirq(pcie->pci);
+> >> +	return dw_pcie_suspend_noirq(pcie->pci, false);
+> >>  }
+> >>  
+> >>  static int ls_pcie_resume_noirq(struct device *dev)
+> >> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+> >> index ab343ed53ba5..0837bb9e67e0 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+> >> @@ -1229,23 +1229,22 @@ static int dw_pcie_pme_turn_off(struct dw_pcie *pci)
+> >>  	return 0;
+> >>  }
+> >>  
+> >> -int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+> >> +int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force)
+> >>  {
+> >> -	bool d3cold, pme_capable = false;
+> >> +	bool d3cold_possible, pme_capable = false;
+> >>  	int ret = 0;
+> >>  	u32 val;
+> >>  
+> >>  	if (!dw_pcie_link_up(pci))
+> >>  		goto stop_link;
+> >>  
+> >> -	d3cold = pci_host_common_d3cold_possible(pci->pp.bridge, &pme_capable);
+> >> -
+> >>  	/*
+> >>  	 * Enter L2 if D3cold is possible, or if the platform loses RC power
+> >>  	 * during suspend (in which case L2 entry is required to notify
+> >>  	 * endpoints before power loss, regardless of D3cold support).
+> >>  	 */
+> >> -	if (!d3cold && !pci->pp.suspend_poweroff)
+> >> +	d3cold_possible = pci_host_common_d3cold_possible(pci->pp.bridge, &pme_capable);
+> >> +	if (!d3cold_possible && !force && !pci->pp.suspend_poweroff)
+> >>  		return 0;
+> >>  
+> >>  	if (pci->pp.ops->pme_turn_off) {
+> >> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+> >> index 0ece9c433229..f774fc6d2a24 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-designware.h
+> >> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+> >> @@ -902,7 +902,7 @@ static inline enum dw_pcie_ltssm dw_pcie_get_ltssm(struct dw_pcie *pci)
+> >>  const char *dw_pcie_ltssm_status_string(enum dw_pcie_ltssm ltssm);
+> >>  
+> >>  #ifdef CONFIG_PCIE_DW_HOST
+> >> -int dw_pcie_suspend_noirq(struct dw_pcie *pci);
+> >> +int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force);
+> >>  int dw_pcie_resume_noirq(struct dw_pcie *pci);
+> >>  void dw_handle_msi_irq(struct dw_pcie_rp *pp);
+> >>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+> >> @@ -915,7 +915,7 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp);
+> >>  void __iomem *dw_pcie_own_conf_map_bus(struct pci_bus *bus, unsigned int devfn,
+> >>  				       int where);
+> >>  #else
+> >> -static inline int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+> >> +static inline int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force)
+> >>  {
+> >>  	return 0;
+> >>  }
+> >> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> >> index 1ce5f700b9cd..10c508f96ec5 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> >> @@ -1047,7 +1047,7 @@ static int rockchip_pcie_suspend(struct device *dev)
+> >>  	if (rockchip->data->mode == DW_PCIE_EP_TYPE)
+> >>  		return 0;
+> >>  
+> >> -	ret = dw_pcie_suspend_noirq(pci);
+> >> +	ret = dw_pcie_suspend_noirq(pci, false);
+> >>  	if (ret)
+> >>  		return ret;
+> >>  
+> >> diff --git a/drivers/pci/controller/dwc/pcie-eswin.c b/drivers/pci/controller/dwc/pcie-eswin.c
+> >> index d08277e8cc69..04fe45e137b9 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-eswin.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-eswin.c
+> >> @@ -367,7 +367,7 @@ static int eswin_pcie_suspend_noirq(struct device *dev)
+> >>  {
+> >>  	struct eswin_pcie *pcie = dev_get_drvdata(dev);
+> >>  
+> >> -	return dw_pcie_suspend_noirq(&pcie->pci);
+> >> +	return dw_pcie_suspend_noirq(&pcie->pci, false);
+> >>  }
+> >>  
+> >>  static int eswin_pcie_resume_noirq(struct device *dev)
+> >> diff --git a/drivers/pci/controller/dwc/pcie-nxp-s32g.c b/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+> >> index 386e44dd0477..cb9cc9327d85 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+> >> @@ -365,7 +365,7 @@ static int s32g_pcie_suspend_noirq(struct device *dev)
+> >>  	struct s32g_pcie *s32g_pp = dev_get_drvdata(dev);
+> >>  	struct dw_pcie *pci = &s32g_pp->pci;
+> >>  
+> >> -	return dw_pcie_suspend_noirq(pci);
+> >> +	return dw_pcie_suspend_noirq(pci, false);
+> >>  }
+> >>  
+> >>  static int s32g_pcie_resume_noirq(struct device *dev)
+> >> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+> >> index a6a0e3ecd921..532779295734 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-qcom.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
+> >> @@ -2480,7 +2480,7 @@ static int qcom_pcie_suspend_noirq(struct device *dev)
+> >>  	if (!pcie)
+> >>  		return 0;
+> >>  
+> >> -	ret = dw_pcie_suspend_noirq(pcie->pci);
+> >> +	ret = dw_pcie_suspend_noirq(pcie->pci, false);
+> >>  	if (ret)
+> >>  		return ret;
+> >>  
+> >> diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> >> index ba8e6b297674..e3807da316c8 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> >> @@ -1071,7 +1071,7 @@ static int rcar_gen4_pcie_suspend_noirq(struct device *dev)
+> >>  	if (rcar->drvdata->mode != DW_PCIE_RC_TYPE)
+> >>  		return 0;
+> >>  
+> >> -	return dw_pcie_suspend_noirq(&rcar->dw);
+> >> +	return dw_pcie_suspend_noirq(&rcar->dw, false);
+> >>  }
+> >>  
+> >>  static int rcar_gen4_pcie_resume_noirq(struct device *dev)
+> >> diff --git a/drivers/pci/controller/dwc/pcie-stm32.c b/drivers/pci/controller/dwc/pcie-stm32.c
+> >> index 349618ea5b9c..7b3a8c1b04a4 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-stm32.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-stm32.c
+> >> @@ -78,7 +78,7 @@ static int stm32_pcie_suspend_noirq(struct device *dev)
+> >>  	struct stm32_pcie *stm32_pcie = dev_get_drvdata(dev);
+> >>  	int ret;
+> >>  
+> >> -	ret = dw_pcie_suspend_noirq(&stm32_pcie->pci);
+> >> +	ret = dw_pcie_suspend_noirq(&stm32_pcie->pci, false);
+> >>  	if (ret)
+> >>  		return ret;
+> >>  
+> >> diff --git a/drivers/pci/controller/dwc/pcie-ultrarisc.c b/drivers/pci/controller/dwc/pcie-ultrarisc.c
+> >> index 514e08a12b5a..8cf8b81a0de1 100644
+> >> --- a/drivers/pci/controller/dwc/pcie-ultrarisc.c
+> >> +++ b/drivers/pci/controller/dwc/pcie-ultrarisc.c
+> >> @@ -187,7 +187,7 @@ static int ultrarisc_pcie_suspend_noirq(struct device *dev)
+> >>  	if (pci->suspended)
+> >>  		return 0;
+> >>  
+> >> -	ret = dw_pcie_suspend_noirq(pci);
+> >> +	ret = dw_pcie_suspend_noirq(pci, false);
+> >>  	if (ret)
+> >>  		return ret;
+> >>  
+> >>
+> >> -- 
+> >> 2.34.1
+> >>
+> 
