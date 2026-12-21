@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873446;
-	b=Cb+zqS3Oz7mUXZIG7d/FctXWfECKqFXk8vFyQlb1uzk8xGH1pLtVhazAaxBjUA5bGY7U
-	 QosfP3RyuZiWiHUPh03+eI3HkbRSrdTMRxwaxreMA0AkOq8sfE9ICc0uZdtyydGCGZolW
-	 MpHIZLKRHYV2xKSmrRgg4F5QmUGzJ/hCWsUa3ZW8kixoWzzKFxO9ENwPsbvaI9PEeOODK
-	 8ruoJqGuHW8qU/xDNova3r8qGM7w/ba+krXIDmHr4uwT57fpjRRgxYqdGwwAkuFoPTrTZ
-	 J/Z6Qgi2b4yg4CpbU7/34rHesZzqwgeC+kKuXPd3kPgXhTbAcSrUxFdD/I34M1e5YPg==
+	t=1797873459;
+	b=nW7tDQH1L6iJ+gzA5XDrp8p/JYG5LZ09RChp2WOW1a7ndkugIyjKIevlYiklcvxEjGEs
+	 S8yeMYE+X59jNXjcP4bUQ9OCRe1Cxqqh779XGYGdFDYY0fVrUCyTy7eyOF0R4waG4/eXz
+	 AxyHY7d/LbULAs1faf0jgqo0bvdwuM7MA4XdUmQfciqkYOMtxUeFBpCMjUe+bWq37ZWHy
+	 pWRvfaQvoohl/6FqwEshcbwL9lezUzxxpEmZJsiAkxi9r/iAGxFsOwzxXQvCLuu6t74hW
+	 XsV3BEOr+m3P65YLcBBRpwm5oEI7cfgLZ90N+kOKFX2OoGnGBfcjJbMBder+S3N87DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qiRwGeLjzA7v6aBu4eELU2boa9U1aEvAwri4dA6xZq4=;
-	b=14FH63/ypXjgcWocFMP3xadlK3Ycen+lRegqkGo5cIlQugCXI2ai00tOF/qAdywCIIt4
-	 u2dCtWv/KGyyXR2Fb1MOsNEN8dpILCHz5Gs4VL0tt5Qj/3WHUKZ17R/Ca4WMXrqJt0jxg
-	 G3V406pfQmC+RD+afLRnCAeY3tZ967y2jfcfJX7qJDRnChbd1h/o1EVivX5+r5KY3aek6
-	 b3WjC8wqIxumgSFlommD/F5T/rTeIqAdpx4vOySysSe8vxgrgN9ZqLsfq98VFuOT+Uvd0
-	 J0aGtstml9n/AMs0+OzoC5Kejpp0sDdLciskCIPHNtpfOqSVL3p2fWR44qcT6IEc6rA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
+	b=ITXEaoi+8n9CplQfePGq3ftA02PdBbbYQFgsxhyuIZA2Zdc8E6Xd18OccUNEkBMypLEI
+	 H3AAITLWIXWTtPmp7UZNb4cqPKQPwvMJsTqRxbp9d6vt5cBxdLSHGN1/fuBcbQ852vejl
+	 +J56fb/dxqP54rzKnufd3QqkqDK8I8bbRFphuYuc2Fl9KduEPD/Pt4uJwU7d+8kbYc5p7
+	 0lUXkE416F7kmMLHLOJCkR8JftSILDE2SHBLN+VIg1V+2cAnu+u5FiAk/ZubePwgtCQsC
+	 L/SHuhnFyrBgjCISR2g6XewLeRd28+B2GWqVdUBTzdGcVOyeaWJ031P2kXI3Iq9Ux8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbdrdOY7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01B6607EB2B;
-	Mon, 21 Dec 2026 17:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18E6606B98B;
+	Mon, 21 Dec 2026 17:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbdrdOY7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F161F000E8;
-	Mon, 21 Dec 2026 17:17:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247B91F000DB;
+	Mon, 21 Dec 2026 17:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873446;
-	bh=qiRwGeLjzA7v6aBu4eELU2boa9U1aEvAwri4dA6xZq4=;
+	s=k20260515; t=1797873459;
+	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AbdrdOY7vSKFEFT6EMQC7p76ScHI5NsW0ACoVDTUdYEaNiwWnPxTNVIKTZ/0gU8+V
-	 Vu/XLJCQj5j8srCOLvvkHp51eM5QpAif5/OC1NNx8MjCWqeSc5w6YaGEi3gtArUtas
-	 WD0u+GvWcT7j3AN1bjaEQEhMi5ixYd+qDPpjQk2lT4gRdoPJ11EdLekE2dw4CXBwpt
-	 AYQzS90AEcyiLe/IlQ221Zrvz9+zd+zAIdUZKSMCpC3RZzsuHxBsmrlBOrJG+KjtDs
-	 kxRH9HZLvKlJEgqO8CB3BQt7VGiUFAfVNhYA2esus4WN3ovaWRVwdVcHJ/sgOl633E
-	 YiiPBc1VnwgnQ==
+	b=AQRTWsS3rDTBoVGPcb8ibyrWudh5WSKj7t/4jksdunQCkSf/KbQp81RJWmbNfExo0
+	 T9D5NGUp1u7YIpSw2sDS/OtBxshSuXOuk58xeducDIr85klr0D7n9fqXxn6zE7kwbx
+	 F1hlVGgeS0dgKRMP1HeiehvTzcPJHI1I0ZhAN7gUAEhPNYVGWNPI5lZNxtggFfil/W
+	 liS0DDQZPylWfuUFSaUMRu6LUhVen7CObFo/aomuZpKub1Y1nKnY39+VMFK2UAAEuK
+	 0E6StUZGrWblgwlxnVKX4iSd0+fPf7+OD/rSmx1U6sk1fyOO3CBquj7VPUzyM5k4Kw
+	 Qg2uctWzSW6jg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baolin Liu <liubaolin@kylinos.cn>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ntfs: keep the EA presence flag after creating the first entry
-Date: Mon, 21 Dec 2026 11:50:48 -0500
-Message-ID: <20261221171316.1184659-133-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: natsemi: xtsonic: make probe function static
+Date: Mon, 21 Dec 2026 11:50:55 -0500
+Message-ID: <20261221171316.1184659-140-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,209 +67,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit b3dd259d838016b605418cbaace3af777499824a ]
+[ Upstream commit 26a8396802ea06c27c014f6d40eaa5ac4ef99a7a ]
 
-The successful EA update path tests ea_info_qsize when updating
-NInoHasEA, but this size excludes the appended entry. Creating the first
-EA, or replacing the only entry, can therefore clear the cached presence
-flag despite a successful update. Reads then return ENODATA until
-reload.
+Avoid a build warning by making the probe function static:
 
-Include the appended entry in the size used for the presence test.
+drivers/net/ethernet/natsemi/xtsonic.c:200:5: warning: no previous prototype for 'xtsonic_probe' [-Wmissing-prototypes]
+  200 | int xtsonic_probe(struct platform_device *pdev)
 
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict: YES for v7.3.6.** This is a one-line fix for a real bug that
-users can trigger from userspace. The patch applies cleanly here, and
-the buggy code has been in the driver since v7.1.
-
-**The bug.** Setting the first extended attribute on an NTFS file makes
-it unreadable until the inode is evicted from cache. So does replacing
-the value of a file's only attribute. For example, `setfattr -n user.foo
--v bar f` succeeds, then `getfattr -n user.foo f` returns ENODATA and
-`listxattr` comes back empty. Nothing is lost on disk; the attributes
-reappear after an unmount/mount or inode eviction. Nothing crashes.
+No xtensa cross-compiler is installed, so I couldn't reproduce the
+warning by building. Here is the analysis from the source and history
+checks.
 
 ## Phase 1: Commit message
-- **1.1 Record:** subsystem `ntfs:` (the newer ntfs driver in
-  `fs/ntfs/`); verb "keep", a fix for a wrongly cleared cached flag.
-- **1.2 Record:** Author Baolin Liu; Reviewed-by Hyunchul Lee (ntfs
-  reviewer); Signed-off-by Namjae Jeon (ntfs maintainer). No Fixes:,
-  Reported-by:, Link: or Cc: stable.
-- **1.3 Record:** The success path decides `NInoHasEA` from
-  `ea_info_qsize`, but that size does not include the entry that was
-  just appended. Creating the first EA, or replacing the only one,
-  therefore clears the flag. Reads then return ENODATA until the inode
-  is reloaded.
-- **1.4 Record:** This is an outright correctness fix, not a disguised
-  one.
+
+**Step 1.1.** Record: [net: natsemi: xtsonic] [make … static] Make
+`xtsonic_probe()` static to silence a `-Wmissing-prototypes` warning.
+
+**Step 1.2.** Record: tags are SoB Randy Dunlap (author), Reviewed-by
+Björn Töpel, Link to
+patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org, and SoB
+Paolo Abeni (netdev maintainer who applied it). There is no Fixes:,
+Reported-by:, Tested-by: or Cc: stable.
+
+**Step 1.3.** Record: the body quotes one compiler warning, `no previous
+prototype for 'xtsonic_probe' [-Wmissing-prototypes]` at xtsonic.c:200.
+It describes no runtime symptom and names no kernel version.
+
+**Step 1.4.** Record: this is not a hidden runtime fix. It is a build-
+warning fix, which is a listed exception category.
 
 ## Phase 2: Diff
-- **2.1 Record:** `fs/ntfs/ea.c`, +1 line, in `ntfs_set_ea()`. Single-
-  file, surgical.
-- **2.2 Record:** Before: when `ntfs_set_ea()` reaches `out:` with `err
-  == 0`, it tests the old queried size. That size is 0 when there were
-  no EAs before, or when the only entry was removed for replacement, so
-  `NInoClearHasEA()` runs. After: the size includes the appended entry,
-  so `NInoSetHasEA()` runs. The new line sits only on the fully
-  successful append path, after all writes succeed.
-- **2.3 Record:** Logic error, specifically a stale size used to update
-  cached state. Readers gate on the flag: `ntfs_get_ea()` returns
-  -ENODATA when `!NInoHasEA` (ea.c:120), and `ntfs_listxattr()` returns
-  0 (ea.c:527).
-- **2.4 Record:** Obviously correct. `ea_info_qsize` is not used after
-  that point except in the `out:` test. Regression risk is negligible.
+
+**Step 2.1.** Record: one file, +1/−1. Only the signature of
+`xtsonic_probe()` changes. It is a single-line, single-file change.
+
+**Step 2.2.** Record: before, `xtsonic_probe()` had external linkage and
+no prototype in any header. After, it has internal linkage. The
+generated code is unchanged; only the symbol visibility differs.
+
+**Step 2.3.** Record: build-warning fix. The function is only referenced
+as `.probe = xtsonic_probe` at xtsonic.c:266 in the same file, so
+`static` is correct.
+
+**Step 2.4.** Record: obviously correct. A tree-wide `grep` finds no
+other reference, so nothing can fail to link. Runtime regression risk is
+effectively zero.
 
 ## Phase 3: Git history
-- **3.1 Record:** `git blame` puts the post-success flag logic in
-  fc053f05ca28 ("ntfs: add reparse and ea operations"), first released
-  in v7.1 (`git describe --contains` gives v7.1-rc1~95^2~34). The `if
-  (!err)` wrapper came from ac727d86fb84, which is in v7.3. The test was
-  already `ea_info_qsize > 0` in fc053f05, so the bug has existed since
-  v7.1.
-- **3.2 Record:** There is no Fixes: tag. The effective origin is
-  fc053f05, which is in this tree.
-- **3.3 Record:** Upstream b3dd259d8380 is patch 1/10 of the "persist
-  Linux file attributes in an EA" series. Patches 7–10 are features;
-  patch 1 does not depend on any of them. No upstream commit carries
-  `Fixes: b3dd259d`.
-- **3.4 Record:** The author has several ntfs EA fixes, including
-  ac727d86, which is already in this tree. The maintainer applied this
-  one.
-- **3.5 Record:** No prerequisites. It applies standalone.
+
+**Step 3.1.** Record: `git blame` shows the non-static signature at line
+200 came from 6980cbe4a6dbb3 (Bill Pemberton, 2012, `__devinit` removal,
+v3.8 era). Before that the function dates to 74f2a5f0ef643b (2008). So
+it has been non-static for about 14 years.
+
+**Step 3.2.** Record: there is no Fixes: tag. The warning only shows up
+in default builds since 0fcb70851fbfe ("Makefile.extrawarn: turn on
+missing-prototypes globally", v6.8 merge window), which is in this tree.
+`scripts/Makefile.warn:22` has `KBUILD_CFLAGS += -Wmissing-prototypes`.
+
+**Step 3.3.** Record: recent changes to the file are platform remove-
+callback conversions and older sonic fixes. Nothing related is pending.
+The patch is standalone.
+
+**Step 3.4.** Record: Randy Dunlap regularly fixes build and Kconfig
+problems across drivers/net/ethernet; b0f38e15979fa ("natsemi: xtensa:
+fix section mismatch warnings") is also his. He is not the driver
+maintainer, but the patch went in through the netdev maintainers.
+
+**Step 3.5.** Record: there are no dependencies. Upstream it is
+26a8396802ea0 (in next-20261014). `git merge-base --is-ancestor` shows
+it is NOT in this tree.
 
 ## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` found the series as v2 (2026-09-20) and v4
-  01/10 (2026-09-23, `20260923060246.2499192-2-liubaolin12138@163.com`).
-  The committed patch is v4.
-- **4.2 Record:** The series went to Namjae Jeon, Hyunchul Lee,
-  ntfs@lists.linux.dev and LKML. It carries Hyunchul's Reviewed-by, and
-  Namjae replied on 2026-10-12: "I will appy them."
-- **4.3 Record:** There is no external bug report. The cover letter says
-  the author tested first-EA creation and removal and
-  XATTR_CREATE/REPLACE in QEMU.
-- **4.4 Record:** Only patch 1 is needed; the rest of the series is
-  hardening and features.
-- **4.5 Record:** The `lei` search of lore timed out, so I could not
-  check for stable-list discussion.
+
+**Step 4.1.** Record: `b4 dig -a` finds a single revision, v1 "[PATCH
+net-next] …", dated 2026-10-08. It was sent to net-next, not net, so the
+author did not treat it as urgent.
+
+**Step 4.2.** Record: the thread has three messages: the patch, Björn
+Töpel's Reviewed-by (no other comments), and the patchwork-bot "applied"
+notice. There were no NAKs and no stable request.
+
+**Step 4.3.** Record: there is no bug report; the warning comes from the
+author's own build.
+
+**Step 4.4.** Record: this is a standalone single patch, not part of a
+series.
+
+**Step 4.5.** Record: `lei q` for xtsonic on the stable list returned 0
+hits.
 
 ## Phase 5: Code semantics
-- **5.1 Record:** One function changed, `ntfs_set_ea()`.
-- **5.2 Record:** Callers are `ntfs_setxattr()` (the setxattr syscall,
-  through the `""`-prefix handler that covers every xattr name), the ACL
-  set path (ea.c:1105, 1131, 1136), and `ntfs_ea_set_wsl_inode()`
-  (`$LX*` on chmod/chown).
-- **5.3 Record:** It calls `ntfs_attr_add`, `ntfs_write_ea` and
-  `mark_mft_record_dirty`.
-- **5.4 Record:** An unprivileged user can trigger the bug on any file
-  they can set a user.* xattr on: setxattr followed by getxattr or
-  listxattr. Visible results:
-  - getxattr returns ENODATA.
-  - listxattr returns an empty list.
-  - The ACL get path (ea.c:1010) also misses the entry.
-- **5.5 Record:** The only other place that sets the flag is inode load
-  (inode.c:897), which is why a reload hides the bug.
+
+**Step 5.1.** Record: one function, `xtsonic_probe()`.
+
+**Step 5.2.** Record: its only caller is the platform driver core,
+through `.probe` in `xtsonic_driver`.
+
+**Step 5.3.** Record: the callees (`platform_get_resource`,
+`alloc_etherdev`, `sonic_probe1`, …) do not change.
+
+**Step 5.4.** Record: no runtime behaviour changes, so reachability does
+not apply. The effect is compile-time only.
+
+**Step 5.5.** Record: the sibling drivers already declare their probes
+static (`jazz_sonic_probe` at jazzsonic.c:178,
+`mac_sonic_platform_probe` at macsonic.c:493). xtsonic is the odd one
+out.
 
 ## Phase 6: Local tree
-- **6.1 Record:** Running `git describe HEAD` gives v7.3.6. The buggy
-  code is present (ea.c:402–412), with no `ea_info_qsize += new_ea_size`
-  line.
-- **6.2 Record:** `git apply --check` passes (one hunk, offset −1 line).
-- **6.3 Record:** No other fix for this bug is in the tree. ac727d86 is
-  in the tree, but it addresses the error path, not this one.
+
+**Step 6.1.** Record: the tree is v7.3.6. The non-static `xtsonic_probe`
+is at line 200, and `-Wmissing-prototypes` is on by default here, so the
+warning is present.
+
+**Step 6.2.** Record: `git apply --check` succeeds; the patch applies
+cleanly.
+
+**Step 6.3.** Record: no equivalent fix is in the tree.
 
 ## Phase 7: Subsystem
-- **7.1 Record:** `fs/ntfs` is a filesystem, so importance is high for
-  anyone mounting NTFS volumes.
-- **7.2 Record:** Very active: 68 ntfs commits in v7.3..v7.3.6, and many
-  EA fixes upstream.
+
+**Step 7.1.** Record: a network driver for the Tensilica XT2000 board
+onboard SONIC. PERIPHERAL.
+
+**Step 7.2.** Record: the driver sees very little activity, only tree-
+wide API conversions.
 
 ## Phase 8: Impact and risk
-- **8.1 Record:** Affects ntfs users who use xattrs, ACLs or WSL
-  metadata.
-- **8.2 Record:** Triggers deterministically on the first xattr set on
-  any file, and when replacing a file's only xattr. Unprivileged users
-  can trigger it.
-- **8.3 Record:** Xattrs that were just written can't be read back until
-  the inode is reloaded. Data on disk is intact. Severity: MEDIUM. It is
-  a functional failure of a basic syscall pair, not a crash.
-- **8.4 Record:** Benefit is moderate. Risk is very low (one line,
-  success path only). The trade-off favours backporting.
+
+**Step 8.1.** Record: only builds with `XTENSA_PLATFORM_XT2000=y` (a
+non-default choice; the default is ISS) and `XTENSA_XT2000_SONIC`
+enabled are affected. That is platform- and config-specific.
+
+**Step 8.2.** Record: the trigger is compiling the driver. The warning
+appears on every such build. It becomes a build failure when
+`CONFIG_WERROR=y`, which defaults on with `COMPILE_TEST`, for example in
+xtensa randconfig builds.
+
+**Step 8.3.** Record: the failure mode is a compiler warning, or a build
+error under WERROR. There is no runtime impact. Severity is LOW to
+MEDIUM.
+
+**Step 8.4.** Record: the benefit is small (a cleaner, `-Werror`-safe
+build for one niche configuration). The risk is essentially zero (one
+token, `static`, on a file-local function). Benefit clearly outweighs
+risk.
 
 ## Phase 9: Synthesis
-- **9.1:**
-  - For: the bug is deterministic and basic setxattr/getxattr is broken;
-    the fix is one line and obviously correct; reviewed, applied by the
-    maintainer, tested by the author; applies cleanly; the bug exists in
-    this tree.
-  - Against: no crash or corruption; it's patch 1 of a mostly-feature
-    series (but it stands alone).
-  - Unresolved: stable-list history.
-- **9.2:**
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important issue: PASS, at moderate severity. Freshly written
-     xattrs/ACLs can't be read back, which is close to a data-loss
-     symptom even though disk data is intact.
-  4. Small and contained: PASS (+1 line).
-  5. No new features or APIs: PASS.
-  6. Applies to the local tree: PASS.
-- **9.3:** No exception category applies.
-- **9.4:** YES.
+
+**Step 9.1.**
+- **For:**
+  - It fixes a warning that is on by default in this tree and turns into
+    a build error under `CONFIG_WERROR`.
+  - It is a one-line, obviously correct change, reviewed and applied by
+    the netdev maintainers.
+  - It applies cleanly.
+  - It matches the style of the sibling drivers.
+- **Against:**
+  - It is a niche config on one xtensa board.
+  - The warning is not a runtime bug.
+  - The author sent it to net-next.
+- **Unresolved:** I did not reproduce the warning or the WERROR failure
+  because there is no xtensa toolchain on this host.
+
+**Step 9.2.**
+1. Obviously correct: PASS. The only reference is in the same file.
+2. Real bug: PASS (narrowly). It is a build warning in this tree's
+   default warning set and a build error under WERROR.
+3. Important: FAIL on its own (it is not a crash or corruption), but it
+   falls under the build-fix exception.
+4. Small: PASS, +1/−1.
+5. No new features: PASS.
+6. Applies: PASS (clean apply).
+
+**Step 9.3.** Record: build fix (compiler warning, and a `-Werror` build
+break) exception.
+
+**Step 9.4.** This is a zero-risk build fix for a warning that
+`-Wmissing-prototypes` triggers by default in 7.3.y. Its only cost is
+one more patch in the queue, and stable routinely takes this class of
+fix once the warning is default-on in the tree.
 
 ## Verification
-- [Phase 1] Read the upstream commit b3dd259d8380 in origin/master: tags
-  as listed; no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Read `ntfs_set_ea()` in the local tree. When there are no
-  prior EAs, `ea_info_qsize` stays 0 through the `alloc_new_ea` path, so
-  `NInoClearHasEA` runs on success. Confirmed `ntfs_get_ea()` and
-  `ntfs_listxattr()` return early when `!NInoHasEA`.
-- [Phase 3] `git blame`: the flag logic came from fc053f05 (v7.1-rc1)
-  and ac727d86 (in v7.3). `git show fc053f05:fs/ntfs/ea.c` shows the
-  same `ea_info_qsize > 0` test.
-- [Phase 3] No upstream commit references b3dd259d. Other
-  v7.3..origin/master changes to ea.c are not needed.
-- [Phase 4] `b4 dig -a` returned v2 and v4 of the series. Read the
-  thread mbox: cover letter, Hyunchul's reply, and Namjae's "I will appy
-  them". No NAKs.
-- [Phase 5] grep: callers of `ntfs_set_ea` and `ntfs_get_ea` are the
-  xattr handler, the ACL paths and WSL; all flag setters are
-  ea.c:409/411 and inode.c:897.
-- [Phase 6] `git describe HEAD`: v7.3.6. `git show b3dd259d | git apply
-  --check`: hunk succeeds at offset −1.
-- UNVERIFIED: stable-list discussion (`lei` query timed out).
+- [Phase 1] Parsed the tags: Reviewed-by Björn Töpel; SoB Paolo Abeni;
+  no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] The diff changes only line 200. `grep -rn xtsonic_probe`
+  finds only the definition (line 200) and the `.probe` initializer
+  (line 266).
+- [Phase 3] `git blame`: line 200 is from 6980cbe4a6dbb3 (2012); the
+  function is from 74f2a5f0ef643b (2008).
+- [Phase 3] `git describe --contains 0fcb70851fbfe` shows missing-
+  prototypes went global for v6.8; `scripts/Makefile.warn:22` in this
+  tree enables it.
+- [Phase 3] Upstream commit 26a8396802ea0 (next-20261014~109^2~5) is not
+  an ancestor of HEAD.
+- [Phase 4] `b4 dig -a`: one revision, `[PATCH net-next]`. The thread
+  mbox has three messages, none mentioning stable.
+- [Phase 4] `lei q` on the stable list for xtsonic: 0 results.
+- [Phase 5] Sibling probes in jazzsonic.c and macsonic.c are already
+  static.
+- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` of the
+  upstream patch succeeds.
+- [Phase 7/8] Kconfig: `XTENSA_XT2000_SONIC` depends on
+  `XTENSA_PLATFORM_XT2000`, a non-default choice (the default is
+  `XTENSA_PLATFORM_ISS`). `init/Kconfig`: `WERROR` defaults to
+  `COMPILE_TEST`.
+- UNVERIFIED: I did not build to reproduce the warning or the WERROR
+  failure (no xtensa cross toolchain under ~/crosstool).
 
 **YES**
 
- fs/ntfs/ea.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/natsemi/xtsonic.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-index 082db077a4ede..685d5bd516721 100644
---- a/fs/ntfs/ea.c
-+++ b/fs/ntfs/ea.c
-@@ -402,6 +402,7 @@ static int ntfs_set_ea(struct inode *inode, const char *name, size_t name_len,
+diff --git a/drivers/net/ethernet/natsemi/xtsonic.c b/drivers/net/ethernet/natsemi/xtsonic.c
+index c01a4cb5dc0f6..ca229c688a711 100644
+--- a/drivers/net/ethernet/natsemi/xtsonic.c
++++ b/drivers/net/ethernet/natsemi/xtsonic.c
+@@ -197,7 +197,7 @@ static int sonic_probe1(struct net_device *dev)
+  * Actually probing is superfluous but we're paranoid.
+  */
  
- 	if (packed_ea_size)
- 		*packed_ea_size = p_ea_info->ea_length;
-+	ea_info_qsize += new_ea_size;
- 	mark_mft_record_dirty(ni);
- out:
- 	if (!err) {
+-int xtsonic_probe(struct platform_device *pdev)
++static int xtsonic_probe(struct platform_device *pdev)
+ {
+ 	struct net_device *dev;
+ 	struct sonic_local *lp;
 -- 
 2.53.0
 
