@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874446;
-	b=vhqDPRPIpRdL8CfI5SQ07Me9yCC6ZsKYGu1Hx5fIiOAHj9q0bKiDE3H1Wtp2iJL4cmKQ
-	 8SPaZt9PJmz84ALwC8zhO0BdPWZ6PZDGvngwah2WwRznGNuENlypW2kvc6cHpVeGufjBo
-	 702eLZYff3t7iLj1gijWnNThoS0p2oCxNCQyEnDtemZvx2xRDyAB6mIQRHO5zwC7LPvVO
-	 q73DP5gI6MACY10XuIDD3IdvZeelZCzN+ydUJB1Vdkl++kwJAO3ZE5avffMaBG+ersItk
-	 ymuFopAdS3GTv4oGcyWfeHM3I2c9tmJZ5p7dWHuL6GEnxPEH0BL4c5P2i5fy3h7xzHw==
+	t=1797874453;
+	b=Vm1y6f4OMQYAc5eJDC0yDIm/C95Iq7hkaG0Y9HZLWmG0lGjQSn5VaDIM1nJntJSOq0+1
+	 1hj0zWZXs6wvM1krY5UHcy8rRB6cmqyrIUEMMWtQbeSZRW9WVSVvxNoVrLftZRUp/bslF
+	 fgKJiZYkdY3dA9aQLKWLcb0f3jToS/HKxrCHm6dc+y2KYT2vc7tFauiOASS8RA4Cez68M
+	 LSytHhe13VnYUmmRSTNdZL7lE6s6aoNbDCZrykhOOEY8/24962bRpC735hfXQ0bgW5BEk
+	 UT2tUCkH8PrSofQL3Sfhf/4lP1XopbmI9ROp0jUO07IcrHF/G5bQPAAUp1V7A5njCNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gnDC04vDNG+APJVbXib1vVQFfLbZGw+NTmskrlA4e50=;
-	b=rVYwpvYztN+VPjoqt1vKoI0lyWmqPVC1+DxEvIkHVfrcpWwd2On+WFurfi6jyqD0epIb
-	 WfE9YHc3dDABtq02NbYv5XauYqh3G3qL/NBN4+2mFGND+2cAtWg13EBIalvevXTiOUa9G
-	 azJnjllECAdcxNWZPKPEhOnlkJCjXOX2dcqdMr/moKTThq7Asykue/mzrPjXHWw27g8lW
-	 yghRJrPAiClQBPfb433RiLeXRGJwiappFi8CxKT7IidYt8gFK5xiDg/x6Y6JZzrbp3pr+
-	 UJE07JcVx1r3okhjmYD/BRqJhFTjTMkkAag+c/ke43RZZRXRPgClZP0Jd58HcaJl/ow==
+	bh=3T2GT+RLTzTnZjhPXm2fSIseaQwcar8VkeF0xTex5c0=;
+	b=5CyvmZIeS/WZCtZney+0FYtoeSaES4CP132ow2IpNkBACAx92IK0clr6tB7lNok0gQXo
+	 nRXs2aB7Z4kkhfj1Dx9TipIMm68h44LotCrMBT1vqLsj362OJoYmP6xmO3QJgYe4+6rqF
+	 AuRCu6VdkQItdvTTkhIFLeulCU/cJEwryv0ly4Tpw73qKMsyYOpxJtj5BGk13h2EIf+8N
+	 ZIHpB3pJtrcAADHwZ7k0dW5Fv2tioATdbxzlm9h5BrPXcvLxCrhp6Z7U1MAFOsH0Gzr1c
+	 jVG+ssd8HzgtmF1cQ+EfBBtJV4EHDSSAL7PAYVBd6gk2FnhrTo6iWp7++pl/dguXrdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaAvyMa6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkDehAnK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FB56118497;
-	Mon, 21 Dec 2026 17:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AD96119399;
+	Mon, 21 Dec 2026 17:34:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaAvyMa6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85791F000DB;
-	Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkDehAnK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C8C1F000DE;
+	Mon, 21 Dec 2026 17:34:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874446;
-	bh=gnDC04vDNG+APJVbXib1vVQFfLbZGw+NTmskrlA4e50=;
+	s=k20260515; t=1797874453;
+	bh=3T2GT+RLTzTnZjhPXm2fSIseaQwcar8VkeF0xTex5c0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaAvyMa60sfnmq7Zq1TOZfGq52NhX0cQGprSQhFrgQBS1PrCy13k7sAOgc+ThHGvX
-	 XsyjrQQd6qNtesls8flEazIkzmKZNMvshKTDfXDfpPRaGtfdXdP1ppy4f21rYmP4pZ
-	 BwKgN4njm1bl8swXBfAcLVXADfgiUrc998mhIPfokuE+ID0dNfNtRIOjH6YFZ0Ub5G
-	 5MmbkK7NznTNGH/O8E4lTAVAmzJ8WB0kcuHrjHFprGdCRzC3B8ei3HN3G/zcGOX64d
-	 Kbc70KErkdTkRWXFnHpCumSWWzKP3VAXXQrjvB/NDzbfTfgHYbehDNpb+/i6Y3dfTX
-	 rQpsKgQreHyOA==
+	b=fkDehAnK10gwfFXtJ2aI3utlZR0spCJCuoNxjcGCqUHvpFPlVfT55eyk/Q5gpf5Az
+	 wgR7wKme3OWglw2b6AIYEwWJBOrDH52nfUQsMQSXEg7XcS0RcSfCa11/ZYpiKgOpDi
+	 QGAfNWO1EVhW+eiOuLX8DGcvniS3g3PkZibQLnhc88oTvKTaQwOQC+Bjn29BKJw+HT
+	 azx1qIOzL1Iz5wSIayki9L01KkuIiyxNX1+r0jtj01nmi4uEQycl67brc0U8Fyml0s
+	 Q6SNJfkWEWt5upNcEk/nkVZonIlFtzLKPoCOK49k5u7D9HyzVRpnMCRo4hGY1VUimM
+	 2VE1K4Gy5p8hw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: support TYPEC_DP_STATE_F
-Date: Mon, 21 Dec 2026 11:59:43 -0500
-Message-ID: <20261221171316.1184659-668-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: kernel-doc: include "define" as an identifier type
+Date: Mon, 21 Dec 2026 11:59:47 -0500
+Message-ID: <20261221171316.1184659-672-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,209 +69,251 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 42411ff1a7bbd1da609cdc18c0f2c43cd39d2b31 ]
+[ Upstream commit 213a1765719d462808cdf923f14f4982a1c68975 ]
 
-Several docks, including the Lenovo 40B0 and SSK SC220, still send the
-legacy TYPEC_DP_STATE_F mode request (deprecated since DisplayPort Alt
-Mode spec version 1.0b).
+Update the list of identifier types to include "define", which was
+added in 2014 in commit
+cbb4d3e6510b ("scripts/kernel-doc: handle object-like macros")
 
-Group it with TYPEC_DP_STATE_D.
-
-Assisted-by: Grok(xAI):4.6
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-1-02c0414978e6@oldschoolsolutions.biz
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260912055202.103573-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I have all the evidence I need; writing up the analysis.
+The checkout is **Linux v7.3.6** at `1a0388846138`. Its `:identifiers:`
+documentation omits `define`, even though the local tool accepts an
+object-like macro by name. I verified this by building a Sphinx page
+that selected `DRM_GEM_VRAM_DRIVER` from an in-tree header. The proposed
+two-line correction applies unchanged and qualifies under the
+documentation-fix exception.
 
-## Analysis: usb: typec: mux: ps883x: support TYPEC_DP_STATE_F (upstream
-42411ff1a7bbd, in v7.4-rc1)
+### Phase 1 — Commit message
 
-**Local tree:** v7.3.6 (`Makefile` 7.3.6).
+- **1.1 Record:** Subsystem `docs: kernel-doc`. Action `include`. Commit
+  `213a1765719d` adds `define` to the list of identifier types.
+- **1.2 Record:** The committed trailers are `Signed-off-by: Randy
+  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
+  <corbet@lwn.net>`, and `Message-ID:
+  <20260912055202.103573-1-rdunlap@infradead.org>`. The posted version
+  also carried a `Fixes:` trailer, examined below.
+- **1.3 Record:** The author describes an omission in the guide and
+  cites `cbb4d3e6510b`, which added object-like macro handling in 2014.
+  The message reports no crash, build failure, or affected release.
+- **1.4 Record:** The correction is explicit. A reader consulting the
+  list cannot tell that it includes object-like macros.
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem: `usb: typec: mux: ps883x` (Parade PS8830/PS8833
-  Type-C retimer). Verb: "support". The patch makes the retimer handle
-  the DP pin assignment F request that some docks still send.
-- **1.2** Tags: `Assisted-by: Grok(xAI):4.6`, `Acked-by: Heikki
-  Krogerus` (Type-C subsystem maintainer), author SoB Jens Glathe,
-  `Link:` to the v5 1/3 posting, SoB Greg Kroah-Hartman. The patch
-  itself has no Fixes:, Reported-by: or Tested-by:. The v5 cover letter
-  was Cc'd to `stable@vger.kernel.org`.
-- **1.3** Body: several docks (Lenovo 40B0, SSK SC220) still request the
-  legacy DP Alt Mode pin assignment F, which was deprecated after spec
-  v1.0b. The cover letter gives the symptom: on X1E80100/X1P42100
-  laptops with this retimer, these docks on a plain Type-C cable "often
-  results in working USB but no DisplayPort output".
-- **1.4** This is a hidden bug fix and a hardware-compatibility fix.
-  Real hardware sends a valid request that the driver ignores.
+### Phase 2 — Diff
 
-### Phase 2: Diff analysis
-- **2.1** One file, +1 line, in `ps883x_set()`. A surgical change.
-- **2.2** Before: `TYPEC_DP_STATE_F` fell into `default: /* MODE_E */`.
-  Only `DP_CONNECTED | HPD_LEVEL` got programmed: no
-  `DP_SINK_REQUESTED`, no `PIN_ASSIGNMENT_C_D`, no `USB_3_1_CONNECTED`.
-  After: F is handled like D (DP plus USB3), so it gets USB3 in cfg0 and
-  the DP sink and pin-assignment bits in cfg1.
-- **2.3** Category: hardware workaround / logic fix. In this tree
-  `drivers/phy/qualcomm/phy-qcom-qmp-combo.c:4827-4828` already groups
-  `TYPEC_DP_STATE_D` with `TYPEC_DP_STATE_F` (DP+USB). So for pin F the
-  PHY was set up for DP+USB while the retimer in front of it was not set
-  up for DP sink or USB3. That mismatch is why there is no display
-  output.
-- **2.4** The fix follows the same D+F grouping used by fsa4480,
-  nb7vpq904m, ptn36502 and wcd939x in this tree. It only changes
-  behaviour for `STATE_F`, which did not work before. The regression
-  risk is very low.
+- **2.1 Record:** One hunk in `Documentation/doc-guide/kernel-doc.rst`,
+  with two lines added and two removed. No function changes. [Local
+  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
+  doc.rst:562)
+- **2.2 Record:** The enumeration previously ended with `var`. The
+  replacement adds `define` and adjusts the punctuation and line break.
+- **2.3 Record:** The defect is an incomplete list of supported
+  identifier types. The directive already accepts the macro’s name.
+- **2.4 Record:** The hunk is confined to prose. A focused Sphinx build
+  rendered both the corrected paragraph and a selected macro
+  successfully with warnings treated as errors.
 
-### Phase 3: Git history
-- **3.1** The driver was added in 257a087c8b520 (v6.15 cycle). The
-  switch statement in its current form comes from 6bebd9b77726a ("Rework
-  ps883x_set()") and from b229b22b0a945 ("Fix DP+USB3 configuration",
-  v7.2-rc3, Cc stable). b229b22b0a945 is in this tree.
-- **3.2** No Fixes: tag. STATE_F has never been handled since the driver
-  was added.
-- **3.3** This is 1/3 of a series. 2/3 (d9eadbba6663a, settle delay) and
-  3/3 (647f31f34d401, reject USB4 on X1E) are separate changes. Patch 1
-  does not need them: it only adds a case label.
-- **3.4** The author is a regular contributor on X1E platforms and
-  tested the earlier b229b22b0a945.
-- **3.5** No dependencies. The pre-image blob in the patch
-  (`64e0a61b776a1`) is identical to
-  `HEAD:drivers/usb/typec/mux/ps883x.c`.
+### Phase 3 — Git history
 
-### Phase 4: Mailing list
-- **4.1** v5 thread `20260922-ps883x-disable-
-  usb4-v5-0-02c0414978e6@oldschoolsolutions.biz`; revisions v1 (5
-  patches) through v5.
-  - In v2, Konrad Dybcio objected to the broader version, which also
-    grouped E with C. He noted that E must not set `PIN_ASSIGNMENT_C_D`,
-    and was unsure whether F should ("possibly").
-  - The author cut the patch down to the F→D line only and said he
-    tested that on hardware.
-  - Heikki acked v3, v4 and v5. No NAKs.
-- **4.2** Recipients: Heikki, Greg, Abel Vesa, Bjorn Andersson, Konrad
-  Dybcio, Sebastian Reichel, linux-usb, linux-arm-msm and stable.
-- **4.3** User reports: the Lenovo 40B0 and SSK SC220 docks, plus David
-  Gilbert's testing on a Zenbook A14 (his Tested-by is on other patches
-  in the series).
-- **4.4** The series patches are independent of each other.
-- **4.5** The stable list has no discussion beyond the cover-letter Cc.
+- **3.1 Record:** Blame attributes the current two lines to
+  `b580fa304c85`, which added `var`. The omission dates to
+  `9e6c5870bb44`, which introduced the enumeration in the v6.13
+  development cycle. Both commits are ancestors of local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes:` trailer. The
+  original submission named `91a3d6be99e6`, which is in this tree and
+  added a guide section showing `define object_name`. The identifier
+  enumeration came later. The separate 2014 commit cited in the body
+  changed the parser. [Original
+  submission](https://lore.kernel.org/linux-
+  doc/20260912055202.103573-1-rdunlap@infradead.org/)
+- **3.3 Record:** Path-limited history shows the macro examples, the
+  initial enumeration, and the later addition of `var`. None completed
+  the list. The candidate is a standalone patch.
+- **3.4 Record:** `MAINTAINERS` lists Dunlap as a documentation reviewer
+  and Corbet as maintainer. Dunlap also authored the original
+  enumeration and the object-like macro documentation. [Documentation
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:7793)
+- **3.5 Record:** Macro parsing and ReST macro output are both present
+  locally. The wording needs no prerequisite backport.
 
-### Phase 5: Semantic analysis
-- `ps883x_set()` is called through `typec_retimer_set()`. On X1E,
-  `drivers/soc/qcom/pmic_glink_altmode.c:495` sets `mode =
-  pin_assignment - DPAM_HPD_A`. `DPAM_HPD_F` therefore becomes
-  `TYPEC_MODAL_STATE(5)` = `TYPEC_DP_STATE_F`, which is passed to the
-  retimer at line 204. Plugging in a dock that requests pin F reaches
-  this path directly.
-- Sibling mux drivers all treat F like D.
+### Phase 4 — Mailing-list evidence
 
-### Phase 6: Local tree
-- The buggy code is present, and 15 arm64 DTS files in this tree use
-  ps8830/ps8833.
-- The patch applies cleanly (`git apply --check` passed, and the blob
-  matches).
-- No other fix for STATE_F is in the tree.
+- **4.1 Record:** `b4 dig` found one revision, v1. Corbet replied
+  “Applied, thanks.” The retrieved thread contained no objection, change
+  request, or stable nomination. [Maintainer
+  reply](https://lore.kernel.org/linux-
+  doc/87eceu9w5b.fsf@trenco.lwn.net/)
+- **4.2 Record:** The submission went to `linux-kernel`, with `linux-
+  doc`, Corbet, Shuah Khan, Mauro Carvalho Chehab, and Dunlap copied.
+  Corbet’s reply confirms maintainer involvement. [Submission
+  headers](https://lore.kernel.org/linux-
+  doc/20260912055202.103573-1-rdunlap@infradead.org/)
+- **4.3 Record:** The submission and reply contain no separate bug
+  report, test report, or affected-user count.
+- **4.4 Record:** `b4 dig -a` identified a single-patch submission. The
+  author’s nearby patch about `@` field notation was a separate posting.
+- **4.5 Record:** Stable-list searches by subject and Message-ID
+  returned no matches. A broader search found discussion of the earlier
+  ReST macro-rendering change, a separate implementation fix. [Earlier
+  rendering patch](https://lore.kernel.org/stable/20241203144748.7739193
+  90@linuxfoundation.org/)
 
-### Phase 7: Subsystem
-- USB Type-C retimer on Snapdragon X Elite/X Plus laptops. Peripheral,
-  but these are widely sold consumer laptops. The driver is actively
-  maintained.
+### Phase 5 — Code semantics
 
-### Phase 8: Impact and risk
-- **Affected users:** X1E/X1P laptops with PS883x retimers that use
-  docks requesting pin F.
-- **Trigger:** plugging in such a dock. It is deterministic, not a race.
-- **Failure mode:** no external display, and USB3 lanes not configured
-  on the retimer. MEDIUM severity (functional hardware breakage, no
-  crash).
-- **Benefit:** medium, because it makes real docks work.
-- **Risk:** very low. One case label, only reached for a state that was
-  already broken, matching the PHY and sibling drivers.
+- **5.1 Record:** The diff modifies no functions. The relevant
+  implementation is the Sphinx `KernelDocDirective` and the kernel-doc
+  parser.
+- **5.2 Record:** Sphinx registers `KernelDocDirective` for `kernel-doc`
+  blocks. Its `run()` method calls `handle_args()`, which puts each name
+  supplied to `:identifiers:` into the symbol filter. [Directive
+  implementation](/home/sasha/linux-
+  cve/Documentation/sphinx/kerneldoc.py:154)
+- **5.3 Record:** `run_kdoc()` calls `KernelFiles.parse()` and
+  `KernelFiles.msg()`. The parser accepts the optional `define` prefix
+  in a documentation comment. [Sphinx call path](/home/sasha/linux-
+  cve/Documentation/sphinx/kerneldoc.py:223) ·
+  [Parser](/home/sasha/linux-
+  cve/tools/lib/python/kdoc/kdoc_parser.py:65)
+- **5.4 Record:** I exercised the documentation-build path with
+  `:identifiers: DRM_GEM_VRAM_DRIVER`. The resulting HTML contained the
+  macro’s C-domain anchor and description. The option takes the macro
+  name itself.
+- **5.5 Record:** The local guide already illustrates `define
+  object_name`, and the tested DRM header uses that spelling in a real
+  comment. [Guide example](/home/sasha/linux-cve/Documentation/doc-
+  guide/kernel-doc.rst:381) · [Tested header](/home/sasha/linux-
+  cve/include/drm/drm_gem_vram_helper.h:138)
 
-### Phase 9: Synthesis
-**For backporting:**
-- Fixes real hardware (named docks) on shipping laptops.
-- One line, matches how the QMP combo PHY and four sibling mux drivers
-  handle F.
-- Acked by the Type-C maintainer, and the series was Cc'd to stable.
-- Applies cleanly here; the code is in 7.3.y.
+### Phase 6 — Local applicability
 
-**Against:**
-- Not a crash or security issue.
-- Konrad was unsure whether `PIN_ASSIGNMENT_C_D` is right for F. The
-  author tested the final form on hardware, but the commit carries no
-  formal Tested-by.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The incomplete
+  list is present at [lines 566–567](/home/sasha/linux-
+  cve/Documentation/doc-guide/kernel-doc.rst:566).
+- **6.2 Record:** The local guide and the candidate’s parent have the
+  identical Git blob `1c148fe8e1f9c`. `git apply --check --verbose`
+  succeeded. No adjustment is needed.
+- **6.3 Record:** Inspection of the current paragraph and its file
+  history found no equivalent correction. The existing macro examples
+  explain the syntax elsewhere in the guide.
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (author tested; the change mirrors
-   existing drivers).
-2. Fixes a real bug: PASS (named docks give no DP output).
-3. Important issue: PASS (marginal; a hardware-enablement quirk class).
-4. Small and contained: PASS (+1 line).
-5. No new features or APIs: PASS (handles an existing enum value).
-6. Applies to this tree: PASS.
+### Phase 7 — Subsystem
 
-**Exception category:** hardware quirk/workaround for non-compliant
-(legacy) devices.
+- **7.1 Record:** Documentation tooling and its author guide. Runtime
+  criticality is **PERIPHERAL** because the patch changes only the
+  guide.
+- **7.2 Record:** The last 20 commits under `Documentation/doc-guide`
+  show ongoing maintenance, including parser guidance, examples, and the
+  kernel-doc tool relocation.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is documentation authors and
+  readers using `:identifiers:` to select material from source files.
+- **8.2 Record:** The omission is visible whenever someone consults this
+  list. Reading it requires no kernel privilege or special
+  configuration. The frequency of actual confusion is unverified.
+- **8.3 Record:** Severity is **LOW**. The guide understates a working
+  capability. The local rendering test succeeded.
+- **8.4 Record:** The benefit is modest and concrete: readers can
+  discover macro selection at the point where the option is documented.
+  Regression risk is very low given the prose-only diff, clean
+  application, and successful rendering test.
+
+### Phase 9 — Decision
+
+- **9.1 Record:** Evidence for backporting includes the demonstrably
+  incomplete local reference, working macro selection, maintainer
+  acceptance, and exact patch applicability. The limiting factor is low
+  severity. Actual reader impact is unquantified, and the decision does
+  not depend on an assumed user count.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local rules exclude trivial changes *without user benefit*; this edit
+  supplies missing technical information. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local parser and focused
+Sphinx build confirm the documented behavior. |
+| Fixes a real user-facing bug | PASS | The local option reference omits
+a supported identifier type. |
+| Fixes an important operational issue | FAIL | Low-severity
+documentation defect. |
+| Small and contained | PASS | One prose hunk, +2/−2. |
+| Introduces no feature or API | PASS | The existing directive already
+selects the macro. |
+| Applies to this checkout | PASS | Identical parent blob and successful
+dry run. |
+
+- **9.3 Record:** The applicable exception is **correction of inaccurate
+  documentation**.
+- **9.4 Record:** Backport the wording change to this checkout. It makes
+  the v7.3.6 guide accurately describe behavior verified in v7.3.6.
 
 ### Verification
-- [Phase 1] Read the commit message and tags in `/home/sasha/linux`
-  42411ff1a7bbd. The patch has only an Acked-by; the cover letter Cc'd
-  stable.
-- [Phase 2] Read `ps883x_set()` in the local tree: STATE_F hits
-  `default`, which sets only DP_CONNECTED|HPD_LEVEL.
-- [Phase 2] `phy-qcom-qmp-combo.c:4827-4828` treats D and F together.
-  fsa4480.c:106, nb7vpq904m.c:208, ptn36502.c:151 and
-  wcd939x-usbss.c:263 all group F with D.
-- [Phase 3] `git describe --contains`: driver 257a087c8b520 (2025, v6.15
-  cycle); b229b22b0a945 (v7.2-rc3) is in this tree; the upstream commit
-  is in v7.4-rc1.
-- [Phase 3] `git rev-parse HEAD:drivers/usb/typec/mux/ps883x.c` =
-  64e0a61b776a1, which matches the patch's pre-image.
-- [Phase 4] Read v1–v5 threads with `lei q`: Konrad's v2 review, the
-  author's reduced and tested v3, and Heikki's acks on v3/v4/v5. No
-  NAKs.
-- [Phase 4] Stable list search found no specific discussion of this
-  patch.
-- [Phase 5] `pmic_glink_altmode.c:495,198-204`: firmware pin assignment
-  F becomes TYPEC_DP_STATE_F, which is passed to `typec_retimer_set()`.
-- [Phase 6] `git apply --check` succeeded. 15 DTS files in this tree
-  reference ps8830/ps8833.
-- UNVERIFIED: whether `CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D` is the exact
-  register setting the PS883x datasheet wants for pin F. I relied on the
-  author's hardware testing and the maintainer's ack.
 
-This is a one-line fix for real docks that get no display output on X1E
-laptops. It matches how the PHY and the sibling mux drivers already
-handle pin F, it applies cleanly to this tree, and it can only change
-behaviour for a state that was already broken.
+| Phase | Actions and results |
+|---|---|
+| 1 | Confirmed the repository root, `HEAD`, Makefile version, and tag.
+Located the exact subject with path-limited Git history and read the
+full commit message. Initial sandbox startup failed because `/tmp` had
+exhausted its inodes. The retried checks succeeded. The matching project
+directory had no memory index. |
+| 2 | Inspected `git show`, `--numstat`, and the local paragraph.
+Confirmed one prose hunk, +2/−2. The patch whitespace check passed. |
+| 3 | Used bounded blame, path-limited file and author history,
+historical diffs, release-tag ancestry checks, and `MAINTAINERS`. These
+distinguished parser support, the macro examples, the first incomplete
+list, and the later `var` wording. |
+| 4 | Ran `b4 dig` with the default lookup, `-a`, `-w`, and `-m`. Its
+patch-ID endpoint errored, but author-and-subject matching recovered the
+two-message thread and exact Message-ID. Direct web opens failed. The
+mailbox, raw reply, and lore search results supplied the discussion
+evidence. A simpler stable search returned HTTP 403, while the subject
+and Message-ID queries explicitly returned “No results found.” |
+| 5 | Semcode was unavailable. Inspected the directive, parser, output
+filter, and DRM header directly. The local CLI emitted `.. c:macro::
+DRM_GEM_VRAM_DRIVER`. A temporary `sphinx-build -W` build exited 0 and
+produced the new literal, macro anchor, and description. |
+| 6 | Compared Git blob IDs, checked the guide for local edits, reviewed
+path-limited history, and ran `git apply --check`. The guide matched the
+candidate’s parent and the dry run succeeded. |
+| 7 | Checked the documentation ownership entry and the last 20 guide
+commits for subsystem scope and activity. |
+| 8–9 | Compared the observed impact and tested diff with the local
+stable rules and the requested documentation exception. **Unverified:**
+the number of affected readers. Testing covered the changed paragraph
+and a working directive in a focused build. |
 
 **YES**
 
- drivers/usb/typec/mux/ps883x.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/doc-guide/kernel-doc.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index 64e0a61b776a1..a5696aef054ee 100644
---- a/drivers/usb/typec/mux/ps883x.c
-+++ b/drivers/usb/typec/mux/ps883x.c
-@@ -207,6 +207,7 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
+index 1c148fe8e1f9c..8f4042be23104 100644
+--- a/Documentation/doc-guide/kernel-doc.rst
++++ b/Documentation/doc-guide/kernel-doc.rst
+@@ -563,8 +563,8 @@ identifiers: *[ function/type ...]*
+   Include documentation for each *function* and *type* in *source*.
+   If no *function* is specified, the documentation for all functions
+   and types in the *source* will be included.
+-  *type* can be a ``struct``, ``union``, ``enum``, ``typedef`` or ``var``
+-  identifier.
++  *type* can be a ``struct``, ``union``, ``enum``, ``typedef``, ``var``,
++  or ``define`` identifier.
  
- 			switch (state->mode)  {
- 			case TYPEC_DP_STATE_D:
-+			case TYPEC_DP_STATE_F:
- 				cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
- 				fallthrough;
- 			case TYPEC_DP_STATE_C:
+   Examples::
+ 
 -- 
 2.53.0
 
