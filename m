@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874881;
-	b=TDzC+lVTn9Rr0FahRZwksHVGqB0r4+c1E/cRFn59JyrmzCPS0NlBLw/bL8sU1iF8D77s
-	 pq5OrEk8ieqfUgEvbGnWfSSfKrovDxWbhzkn3iLtYcqxwonJ0CBDmHJbq/+e/Yv+TId/c
-	 y8kP53VKjcFhgJd4VH/khTQM5GwiDeK3LHFfsuNlCxRGSQy15q6rhH4xAnmArFwYP0y15
-	 uM6vw6dUrUnNtNClOhT3b9UEPxe5/oLezZmo/hxYs5wRyZCvbaLy6ylyjxc6FEju29xpw
-	 +r1MnmenxKAM45oS4+7+A2+RTd1vZK0PgWuvLefJTqHnhotZx6Khi082iXW8kfEeBag==
+	t=1797874891;
+	b=PxvUh/e+yxzV7DNvZeDd0eqskaw/RQVgQfTxCmn0uGbFi2id6xSYLg/PdIbyUgDZROrV
+	 3eWihiCXwcbwzZVL1Wug6QR0N2cHeV1ethiSi/lTLBq98raOdbEdXhtGSzsSjHiOwQoO9
+	 yiA4jwTBt590XlCM9PnucTCl2zeyxSbVrNBIR/NCCowhX2gqcOswswShnq15I2wb1cP+l
+	 RMdz/dqQ0MpDFi2o4BzaDkPR/Dr2gX4soPYhwWWJ/ZUjqwPadxamEDsG+foF9zDyykwal
+	 IrneOgUuYNJCYFLT4KwrHoLzqc4Afubxm7e2wXib2inl11kOub/3qH3RENv4gdzYcrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Op62oByYwHkiA5nhkmRDRSMv7zl7cn3aCZt8uyc6bkk=;
-	b=QOSgTpBjuXCPOSypWEp6dtX23U9iWcdRa3vy8fXM8Kgu8IgM/b0XIFfIn2ivQgpodk3A
-	 ImVlimMB+IWM57ghFYMPS/9XhOH/pthDCIFWl7Ifgv8PZi7KLfIyuwulGtg/d7rYh2eL7
-	 BDUwDWzKkHwlVFq2tLohOtdNDAoXt85nWKZqJxXS64YPQeuF+v9mMskrEadpZYF0wRly5
-	 IiG/+v+S6Zsc8YRv+9WXeNfSv1DTmrqtctyQluD1ytI51j/J1PtXUtidZSh2H0pLh+XXw
-	 eVCHUhAl40wmU15Ai0lkuHz4nBIqV/k/BZkfw3dJQFNzQx46idiqP+ftM7NSKy9AR4A==
+	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
+	b=QEAoIHyKf4YJ580ZIMmYchB7S0wGDxly9ghStYCGf/+2SIgiVvgy3EmDoTP2oNpfnEpQ
+	 VV8qY70zchwsco0T/rKhFMBLM53Raz+ugaBdXNRNkfaKmh+FPPqpKqX8HFXKT8qSfFd4t
+	 zuvc1pi7N6Wu5NMWVmZ5CzBGN7yNTuGu7zCVl3COfSL2zc53zljz4SnVDM1cwMXI9YlX+
+	 Dre8kwH600t6liQeYMxXOogDQc/swV3RVusv9Jeg76lE+mql6Vru3Bo1siFm9cMngk/xw
+	 HV0tUFPFTD+zRaN/G2Pg9OYVLuglefpJ/SGLIRZ27E8c/LD2iAkt7icnmUWKFt2gxwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvazaHzL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB9F615AE81;
-	Mon, 21 Dec 2026 17:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECD96072A2F;
+	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvazaHzL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5166F1F000DE;
-	Mon, 21 Dec 2026 17:41:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1159B1F000E8;
+	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874880;
-	bh=Op62oByYwHkiA5nhkmRDRSMv7zl7cn3aCZt8uyc6bkk=;
+	s=k20260515; t=1797874891;
+	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TvazaHzLibR17myYjhxS3cFwPIeKCu4MdfZeo57tVNo+qHSWv1kb15FxB0rZxaOWC
-	 0YJznIebR+T3xkZp+3100agjJRkI8kjVgiC+dAHbHL0qZeVAj7+Z02+yMfU+o6pk8J
-	 qZDam1fP6YZTEh5QpFu6ZEIq23w9stKHpnXpjsnxztYCEEjBEOmgqxwuiZrtEL3ATt
-	 0mZGw8zzrP4SNLpoohSLl4SloawOk0jgkcegQkPfNlJ4z06q/63uxXHxNV6ZGx2t4V
-	 FnmrEIGlOwRPs6wxhBtJ4bTtHDTmVif5Ro6xr9zf4eWcC5Bbu0hgW/BjUDqpG6uJcN
-	 xtSdodh8pzqzw==
+	b=neWRHF9JIZAkU7jI6V1NNkw2aJ2kJvwTtkm1WT9qEJZOdt6wf9R0K0ITZxKHXSL7G
+	 YZ9ftlR/4h26y7raRYCGPL1J+Qj8QLNAoWq4Is+ETndmseBjEsk6ygOsWww8RKJuIP
+	 qjaxMm73016D9bazgqsymgVlca9/Co538p0ixnLGXNjkpVKkvUal0vJjlZaYPx7wAJ
+	 WoWTzJhTYuDQvBw80Wxs4SFh36PZh98P7uUiZF2NfMBc4u9jElfVg5YMI1dA3Lyv1J
+	 pATUDc1Bw1yUfPVU9KKSNdOqt8uwqIHFPqyr2Hu3fHPHmBoNm2kR6NPLPPCEidAweT
+	 ZkJ1tXp/KSbVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Daniel Palmer <daniel@0x0f.com>,
+	Denis Ahrens <denis@h3q.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-bluetooth@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: L2CAP: Hold the listener while notifying child teardown
-Date: Mon, 21 Dec 2026 12:03:50 -0500
-Message-ID: <20261221171316.1184659-915-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: i825xx: 82596: use MMIO accessors for the MVME16x PORT/CA registers
+Date: Mon, 21 Dec 2026 12:03:56 -0500
+Message-ID: <20261221171316.1184659-921-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,382 +73,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Daniel Palmer <daniel@0x0f.com>
 
-[ Upstream commit 4020751fd0df45ce5029a5dd69e1bb68a25cb4dd ]
+[ Upstream commit 7cceaba6ffbc34be198ab0ee2a669ca657d6a681 ]
 
-A pending child's listener must remain alive until the child's teardown
-callback finishes notifying it. l2cap_sock_teardown_cb() saves the raw
-bt_sk(sk)->parent pointer, calls bt_accept_unlink(), then invokes
-parent->sk_data_ready(). The accept queue holds a reference to the
-child, but the callback takes no reference to the listener across
-unlink.
+On the MVME16x the two port registers need to be written in order to latch
+the correct 32bit value.
 
-When an incoming child has not been accepted, HCI disconnection can
-reach l2cap_conn_del() and the child's teardown callback while another
-task closes the listener. The listener channel has no connection, so the
-child's connection and channel locks do not serialize listener release.
-The following ordering is possible:
+The way the code is currently written means that modern GCC can decide to
+optimize the writes and break that latching.
 
-  HCI child teardown                 Listener release
-  lock the child socket
-  save parent
-  bt_accept_unlink(sk)
-                                     drain the empty accept queue
-                                     bt_sock_unlink()
-                                     shut down the listener channel
-                                     sock_orphan()
-                                     l2cap_sock_kill()
-  parent->sk_data_ready(parent)
+Convert the MVME16x specific register accesses to use the proper io
+accessors to restore the latching and make the driver functional again.
 
-If no other reference delays freeing the listener, the final
-notification reads sk_data_ready through freed socket storage. The child
-lock cannot stop listener release once the child is no longer on the
-accept queue.
+The Patch was tested by me on real Hardware (Motorola MVME177).
+On the Board is a Intel i82596CA 10Mb Ethernet Chip Stepping C.
 
-Take a listener socket reference before unlinking the child and release
-it after sk_data_ready() returns. While the child remains queued, its
-socket lock prevents listener cleanup from completing the dequeue, so
-the listener is still alive when the reference is acquired. The
-reference then protects the notification after unlink without changing
-lock order or the ordering of queue removal and wakeup.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in l2cap_sock_teardown_cb+0x467/0x490
-    Read of size 8 at addr ffff88810b99b188 by task kworker/u17:3/516
-
-    Workqueue: hci1 hci_rx_work
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     kasan_report+0xe0/0x110
-     ? l2cap_sock_teardown_cb+0x467/0x490
-     l2cap_sock_teardown_cb+0x467/0x490
-     l2cap_chan_del+0x123/0x8f0
-     l2cap_conn_del+0x31b/0x740
-     ? hci_cmd_sync_submit+0x264/0x320
-     ? __pfx_l2cap_disconn_cfm+0x10/0x10
-     l2cap_disconn_cfm+0x87/0xd0
-     hci_disconn_complete_evt+0x30f/0x990
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_event_packet+0x894/0xc70
-     ? __pfx_hci_disconn_complete_evt+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_hci_event_packet+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? free_zapped_rcu+0xd0/0x1e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? __pfx_hci_cmd_sync_complete+0x10/0x10
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_rx_work+0x367/0xf00
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-
-    Allocated by task 502:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_noprof+0x2d7/0x770
-     sk_prot_alloc+0x13e/0x260
-     sk_alloc+0x37/0xb40
-     bt_sock_alloc+0x40/0x3b0
-     l2cap_sock_create+0x116/0x310
-     bt_sock_create+0x171/0x330
-     __sock_create+0x2c4/0x730
-     __sys_socket+0x141/0x210
-     __x64_sys_socket+0x77/0xc0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 502:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     __sk_destruct+0x64f/0x790
-     sk_destruct+0xb3/0xd0
-     __sk_free+0xdd/0x370
-     sk_free+0x51/0x80
-     l2cap_sock_kill+0x17a/0x2a0
-     l2cap_sock_release+0x1d0/0x310
-     __sock_release+0xb8/0x270
-     sock_close+0x21/0x30
-     __fput+0x39f/0xa60
-     fput_close_sync+0xff/0x200
-     __x64_sys_close+0x8c/0xf0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff88810b99b000
-                                                                which
-                                belongs to the cache kmalloc-2k of size
-                                2048
-    The buggy address is located 392 bytes inside of
-                                                                freed
-                                2048-byte region [ffff88810b99b000,
-                                ffff88810b99b800)
-
-    The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-    pfn:0x10b998
-    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-    flags: 0x200000000000040(head|node=0|zone=2)
-    page_type: f5(slab)
-        raw: 0200000000000040 ffff888100042f00 dead000000000100
-    dead000000000122
-        raw: 0000000000000000 0000000000080008 00000000f5000000
-    0000000000000000
-        head: 0200000000000040 ffff888100042f00 dead000000000100
-    dead000000000122
-        head: 0000000000000000 0000000000080008 00000000f5000000
-    0000000000000000
-        head: 0200000000000003 fffffffffffffe01 00000000ffffffff
-    00000000ffffffff
-        head: 0000000000000000 0000000000000000 00000000ffffffff
-    0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff88810b99b080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88810b99b100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    >ffff88810b99b180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                          ^
-     ffff88810b99b200: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88810b99b280: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    ==================================================================
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Reported-by: Denis Ahrens <denis@h3q.com>
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+Tested-by: Denis Ahrens <denis@h3q.com>
+Link: https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should be backported to 7.3.6. It is a three-line fix for a use-
-after-free with a KASAN report, the buggy code is unchanged in this tree
-since 2012, and the upstream commit applies cleanly here.
-
-## Phase 1: Commit message
-
-- **1.1 Subject.** Subsystem "Bluetooth: L2CAP:". The verb is "Hold": it
-  takes a reference to keep the listener socket alive. This is a fix for
-  a use-after-free.
-- **1.2 Tags.**
-  - Assisted-by: LLM.
-  - Signed-off-by: Cen Zhang (author) and Luiz Augusto von Dentz
-    (Bluetooth maintainer, who applied it).
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-  - The body includes a full KASAN slab-use-after-free report.
-- **1.3 Body.**
-  - The child teardown path, `l2cap_sock_teardown_cb()`, saves the raw
-    `bt_sk(sk)->parent` pointer.
-  - It then calls `bt_accept_unlink(sk)` and
-    `parent->sk_data_ready(parent)`, holding no reference on the parent.
-  - Once the child is off the accept queue, a concurrent `close()` of
-    the listener can run `cleanup_listen`, unlink, shutdown,
-    `sock_orphan` and `l2cap_sock_kill`, and free the parent.
-  - The final `sk_data_ready` call then reads freed memory.
-  - The KASAN report confirms this: the read is in
-    `l2cap_sock_teardown_cb` from `hci_rx_work`, and the free is in
-    `l2cap_sock_kill` from `l2cap_sock_release` from `close()`.
-- **1.4 Hidden fix?** No. It is openly a use-after-free fix.
-
-## Phase 2: Diff
-
-- **2.1** One file, `net/bluetooth/l2cap_sock.c`, about 3 lines of code
-  plus a comment. Only `l2cap_sock_teardown_cb()`, default (connected or
-  pending) branch.
-- **2.2** Before: unlink the child, then notify the parent through a raw
-  pointer. After: `sock_hold(parent)`, unlink, notify,
-  `sock_put(parent)`.
-- **2.3** A missing reference causes a use-after-free.
-- **2.4** The fix is obviously correct, as long as the parent is still
-  alive when `sock_hold()` runs. I checked that it is:
-  - Teardown holds the child's socket lock (`lock_sock_nested`,
-    `l2cap_sock.c:1746`) and the child is still queued with `->parent`
-    set.
-  - Listener release must dequeue every child through
-    `bt_accept_dequeue()`, which calls `lock_sock(child)`
-    (`af_bluetooth.c:310`). That blocks until teardown drops the child
-    lock.
-  - The final `sock_put(parent)` may now free the listener in hci
-    workqueue (process) context. `l2cap_sock_destruct()` only calls
-    `l2cap_sock_put_chan` (already NULL after kill), frees the `rx_busy`
-    list and purges skb queues. No sleeping locks, so this is safe.
-  - Lock order is unchanged.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** The `bt_accept_unlink` / `parent->sk_data_ready` lines
-  come from c0df7f6e06e1ae (2012) and 676d23690fb62b (2014). The bug has
-  existed for a long time and is in this tree.
-- **3.2 Fixes:** none to follow.
-- **3.3 Related history.** Upstream is 4020751fd0df4 (first in
-  next-20261015, now in origin/master at v7.4-rc5).
-  - This tree already has much of the recent L2CAP accept-queue
-    hardening: `bt_accept_get` (4bd0b274054f2), e83f5e24da741,
-    ab1513597c6cf, 66d6ef18548ae, 6dbe2ac00eb33 and 878dd63b28288.
-  - The fix is standalone. No later upstream commit references it as
-    Fixes:.
-- **3.4 Author.** Cen Zhang is a regular contributor of Bluetooth race
-  fixes. The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies.** None. `sock_hold`/`sock_put` are core helpers.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig` found a single revision (v1) at patch.msgid.link/pm-
-  bluetooth-objects-candidate-0072-v4-c08f7303b91238d86930@gmail.com.
-  There were no review comments.
-- **4.2** Sent to Marcel Holtmann, Luiz von Dentz, linux-bluetooth and
-  LKML. The patchwork-bot says Luiz applied it to bluetooth-next.
-- **4.3** BlueZ CI: build, sparse, LLVM, 32-bit and l2cap-tester all
-  passed. The only failure was checkpatch's "Call Trace without Fixes:"
-  warning.
-- **4.4** Standalone patch, not part of a series.
-- **4.5** My lei search for stable-list discussion was unreliable: it
-  timed out and returned 32,688 unrelated messages, none with this
-  subject. I found no stable discussion, but that is unverified.
-
-## Phase 5: Code semantics
-
-- **5.1–5.4** `l2cap_sock_teardown_cb` is `.teardown` in
-  `l2cap_chan_ops`. It is reached from `hci_rx_work` →
-  `hci_disconn_complete_evt` → `l2cap_disconn_cfm` → `l2cap_conn_del` →
-  `l2cap_chan_del`, matching the KASAN trace.
-  - Trigger: a remote Bluetooth disconnect for a pending, not yet
-    accepted child, racing with a local `close()` of the listening L2CAP
-    socket.
-  - A remote peer can trigger the HCI side over the air. Locally, any
-    process with an L2CAP listening socket can do the close.
-- **5.5** The same raw-parent pattern exists elsewhere in Bluetooth
-  socket code. Not investigated further; only L2CAP is fixed here.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1** The buggy code is present unchanged at
-  `net/bluetooth/l2cap_sock.c:1767-1769`.
-- **6.2** `git apply --check` succeeds with only a 14-line offset.
-- **6.3** No other fix for this window is in the tree.
-
-## Phase 7: Subsystem
-
-Bluetooth L2CAP is an important protocol, widely used on laptops, phones
-and embedded systems. It is very actively developed, with many recent
-race fixes in the same accept-queue area.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** systems with Bluetooth that run L2CAP
-  listening sockets (bluetoothd profiles, for example).
-- **8.2 Trigger:** a remote disconnect racing with the listener being
-  closed. The window is narrow but real: KASAN hit it.
-- **8.3 Failure mode:** slab use-after-free on a function-pointer read
-  (`sk_data_ready`), so a crash or possible control-flow hijack.
-  Severity HIGH.
-- **8.4 Risk/benefit:** high benefit, very low risk (balanced hold/put,
-  no lock changes).
-
-## Phase 9: Synthesis
-
-**For:**
-- Real use-after-free with a KASAN trace.
-- Tiny, obviously balanced refcount fix.
-- Applied by the maintainer; l2cap-tester passed.
-- Applies cleanly; the buggy code has existed since 2012.
-
-**Against:** no reviews beyond CI and the maintainer's acceptance.
-
-**Unresolved:** whether the stable list discussed it (search failed).
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. Balanced hold/put; the hold
-   happens while the parent is pinned by the child lock; CI passed.
-2. Fixes a real bug: PASS (KASAN report).
-3. Important issue: PASS (use-after-free, crash or security).
-4. Small and contained: PASS (about 3 lines, one function).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean).
-
-**Exception categories:** none apply; this is an ordinary bug fix.
+**Backport `7cceaba6ffbc` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** I cross-compiled the local driver with m68k GCC 15.3
+and `mvme16x_defconfig`. On interface initialization, GCC combined the
+two PORT reset writes into one 32-bit instruction. With the patch, GCC
+emitted two 16-bit writes in the order Motorola specifies. The patch
+applies cleanly, and the commit records a successful test on an MVME177.
+[Motorola MVME177 manual, Table 3-2, note 8](https://www.bitsavers.org/p
+df/motorola/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Upstream
+commit](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
 
 ## Verification
 
-- [Phase 1] Read the commit message from the prompt and from upstream
-  4020751fd0df4. Tags: Assisted-by: LLM and two SoBs; no Fixes:,
-  Reported-by: or Link:.
-- [Phase 2] Read the local `l2cap_sock_teardown_cb()` (lines 1729-1781),
-  `bt_accept_unlink()` (`af_bluetooth.c:257`), `bt_accept_dequeue()`
-  (`lock_sock(child)` at line 310), `l2cap_sock_release()`,
-  `l2cap_sock_cleanup_listen()`, `l2cap_sock_kill()` and
-  `l2cap_sock_destruct()`. Confirmed the race ordering and that the
-  final `sock_put` is safe there.
-- [Phase 3] `git blame`: lines from c0df7f6e06e1ae (2012) and
-  676d23690fb62b (2014). `git describe --contains`: next-20261015. No
-  later commit references it as Fixes:.
-- [Phase 3] `git log` on `l2cap_sock.c` and `af_bluetooth.c`: the tree
-  already has 4bd0b274054f2, 66d6ef18548ae, 6dbe2ac00eb33 and
-  878dd63b28288.
-- [Phase 4] `b4 dig -a`: one revision only. `b4 dig -m`: thread holds
-  the BlueZ CI (all pass except a checkpatch warning) and the patchwork-
-  bot "applied to bluetooth-next by Luiz"; no review replies.
-- [Phase 4] UNVERIFIED: whether the stable list discussed it (lei search
-  failed).
-- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` of the
-  upstream patch: succeeds with offset 14.
-- [Phase 8] Failure mode taken from the KASAN trace: use-after-free on a
-  freed listener sock in the hci_rx_work path.
+### Phase 1 — Commit message
+
+- **1.1 — Record:** `git show` identified the subsystem as `net: i825xx:
+  82596` and the action as **use MMIO accessors**. The stated purpose is
+  to restore reliable PORT command latching on MVME16x.
+- **1.2 — Record:** The complete trailers, in order, are `Reported-by:
+  Denis Ahrens <denis@h3q.com>`, `Signed-off-by: Daniel Palmer
+  <daniel@0x0f.com>`, `Tested-by: Denis Ahrens <denis@h3q.com>`, the
+  `Link` below, and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`.
+  Ahrens is both reporter and tester. The commit has no `Fixes`,
+  `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link trai
+  ler](https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com)
+- **1.3 — Record:** The author reports that GCC can optimize ordinary
+  stores in a way that breaks the hardware latch and leaves Ethernet
+  unusable. The commit identifies the test hardware as a Motorola
+  MVME177 with an Intel i82596CA 10 Mb/s stepping C. It gives no
+  affected kernel range, GCC version, or crash trace. [Commit
+  message](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
+- **1.4 — Record:** This is an explicit functional fix despite the
+  neutral subject verb. The body describes a broken device, and the
+  local compilation below demonstrates the incorrect access width.
+
+### Phase 2 — Diff and generated instructions
+
+- **2.1 — Record:** `git show --numstat -p` reports **16 additions and 9
+  deletions** in `drivers/net/ethernet/i825xx/82596.c`. Three hunks
+  change the private register definitions and the MVME16x branches of
+  `CA()` and `MPU_PORT()`.
+  [Patch](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
+- **2.2 — Record:** The first hunk replaces the register struct with
+  offsets `0x00`, `0x02`, and `0x04`. The second changes the channel-
+  attention store to `__raw_writel(1, base + 4)`. The third preserves
+  the existing data mapping: the low 16 bits of the command go to
+  `PORT_HI` at `+0`, then the high 16 bits go to the latching `PORT_LO`
+  at `+2`. Each PORT write now uses `__raw_writew()`.
+- **2.3 — Record:** This is an MMIO access-width and ordering bug. The
+  original struct members are ordinary C objects. The local m68k
+  accessors expand to volatile `u16` and `u32` stores. I built both
+  driver objects with GCC 15.3 at the board configuration’s `-Os`
+  setting and disassembled `init_i596_mem()`. The first `PORT_RESET`
+  compiled as follows. [m68k accessor definitions](/home/sasha/linux-
+  cve/arch/m68k/include/asm/raw_io.h:30)
+
+  | v7.3.6 driver | Patched driver |
+  |---|---|
+  | `clr.l (%a0)` | `clr.w (%a0)` followed by `clr.w 2(%a0)` |
+
+- **2.4 — Record:** Motorola specifies two 16-bit PORT writes, upper
+  register first. The patched object satisfies that requirement and
+  preserves the existing halfword mapping and channel-attention value.
+  The change adds no locks, delays, allocation, or public interface. The
+  separate BVME6000 protocol is outside all three functional edits.
+  [MVME177 hardware specification](https://www.bitsavers.org/pdf/motorol
+  a/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Patched assembly](
+  /tmp/i82596-
+  review.XLFMgkmZ/build/drivers/net/ethernet/i825xx/82596.s:1343)
+
+### Phase 3 — Git history
+
+- **3.1 — Record:** Local `git blame` traces the struct and stores to
+  `1da177e4c3f41`, the Linux 2.6.12-rc2 initial Git import. The
+  historical release archive goes further: `b5a22d4d57e3`, the **Linux
+  2.1.110 import**, added `drivers/net/82596.c` with these stores. I
+  checked the preceding 2.1.109 directory and its `apricot.c`
+  predecessor. This dates the source defect; the first compiler release
+  to expose it remains unverified. [Historical driver source](https://ke
+  rnel.googlesource.com/pub/scm/linux/kernel/git/history/history/+/refs/
+  tags/2.1.110/drivers/net/82596.c)
+- **3.2 — Record:** There is no `Fixes` target to follow. `git merge-
+  base --is-ancestor` confirmed the 2.6.12-rc2 import is in local
+  `HEAD`. I verified the defective lines directly.
+- **3.3 — Record:** The path-limited 20-entry history shows the last
+  local file change was `9ac40d080befb`, an SPDX update in 2023. Earlier
+  changes include Ethernet address handling and probe maintenance. The
+  candidate’s parent and local `HEAD` have identical driver contents.
+- **3.4 — Record:** A path-limited author search found only this commit
+  by Daniel Palmer in the candidate’s `i825xx` history. Local
+  `MAINTAINERS` lists him for the neighboring MVME147 platform. Jakub
+  Kicinski, who signed the commit, is listed under Networking Drivers.
+  [MVME147 entry](/home/sasha/linux-cve/MAINTAINERS:15632) · [Networking
+  Drivers entry](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 — Record:** File-scoped history searches for `MPU_PORT`, port
+  registers, channel attention, and MVME16x found no prerequisite. The
+  driver already includes `<asm/io.h>`, the required m68k accessors
+  exist, and the patched object built with the single candidate diff.
+
+### Phase 4 — Mailing list and external evidence
+
+- **4.1 — Record:** `b4 dig -c 7cceaba6ffbc` matched the original
+  submission by patch ID. `b4 dig -a` found one unnumbered v1 dated
+  October 25, 2026. I read the four-message thread using `b4 dig -m` and
+  the archive mirror. A netdev bot requested hardware test details.
+  Palmer identified an earlier MVME177 test and asked Ahrens to test the
+  submitted version. The final commit carries Ahrens’s `Tested-by`. The
+  public thread contains no NAK, technical objection, or reviewer stable
+  nomination. [Original thread](https://80x24.org/lore/netdev/2026102502
+  4514.802862-1-daniel@0x0f.com/T/)
+- **4.2 — Record:** `b4 dig -w` lists Andrew Lunn, David Miller, Eric
+  Dumazet, Jakub Kicinski, Paolo Abeni, Denis Ahrens, and the netdev,
+  linux-kernel, and linux-m68k lists. This verifies who received the
+  patch. The formal endorsements are the trailers in step 1.2.
+  [Patchwork record](https://patchwork.kernel.org/project/netdevbpf/patc
+  h/20261025024514.802862-1-daniel@0x0f.com/)
+- **4.3 — Record:** Palmer says Ahrens emailed him the report and a
+  working approach using volatile struct members. I found one identified
+  reporter and one tested board. The private report and a separate
+  public final-test email were unavailable. The committed test credit
+  identifies who tested the fix. [Submission and replies](https://80x24.
+  org/lore/netdev/20261025024514.802862-1-daniel@0x0f.com/T/)
+- **4.4 — Record:** Both b4 and Patchwork identify a single-patch v1.
+  Palmer explicitly deferred a platform-driver conversion until after
+  Ethernet worked again. That conversion is independent of this fix.
+  [Original submission](https://80x24.org/lore/all/20261025024514.802862
+  -1-daniel@0x0f.com/)
+- **4.5 — Record:** Direct lore web requests returned HTTP 403. The
+  stable archive mirror returned no results for the patch subject or for
+  `MVME177` during the submission and review period. I found no stable-
+  specific technical objection or rationale in those searches. [Stable
+  archive subject search](https://80x24.org/lore/stable/?q=s%3A%22use+MM
+  IO+accessors+for+the+MVME16x%22)
+
+### Phase 5 — Call paths and reachability
+
+- **5.1 — Record:** Semcode was unavailable. Diff headers, `git grep`,
+  and manual source inspection identify two modified functions,
+  `MPU_PORT()` and `CA()`. [Local driver](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:374)
+- **5.2 — Record:** `init_i596_mem()` is the only direct caller of
+  `MPU_PORT()`. It issues the initial reset, sets the alternate system
+  configuration pointer, and resets again on initialization failure.
+  `CA()` has six direct callers: `init_i596_mem()`, `i596_reset()`,
+  `i596_add_cmd()`, `i596_tx_timeout()`, `i596_interrupt()`, and
+  `i596_close()`. They cover initialization, recovery, command
+  submission, interrupt handling, and shutdown.
+- **5.3 — Record:** On MVME16x, the modified helpers perform register
+  stores. `MPU_PORT()` emits the command halves and `CA()` signals
+  channel attention. `init_i596_mem()` subsequently waits for controller
+  initialization; its failure path logs `Failed to initialise 82596` and
+  resets the chip. [Initialization and error
+  handling](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:614)
+- **5.4 — Record:** I traced administrative interface bring-up through
+  `SIOCSIFFLAGS`, the flag-change path, `__dev_open()`, `ndo_open =
+  i596_open`, and `init_i596_mem()`. An initialization failure
+  propagates as `-EAGAIN` from `i596_open()`. The verified ioctl path
+  requires `CAP_NET_ADMIN` in the relevant user namespace. [Ioctl
+  permission check](/home/sasha/linux-cve/net/core/dev_ioctl.c:788) ·
+  [Driver open and error propagation](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:977)
+- **5.5 — Record:** The sibling SNI 82596 driver also uses two explicit
+  word writes in its 16-bit PORT mode. The BVME6000 branch of the
+  reviewed driver implements its own protocol with two volatile 32-bit
+  writes and a delay. The candidate preserves that board-specific
+  behavior. [SNI implementation](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/sni_82596.c:52) · [BVME6000
+  branch](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:400)
+
+### Phase 6 — Local applicability
+
+- **6.1 — Record:** `git describe HEAD` returned `v7.3.6`, consistent
+  with the top-level Makefile. The checked-out driver, the `HEAD` blob,
+  and the candidate’s parent all hash to `773d7aa29ef5…`. The local file
+  therefore contains the exact defective source. [Local PORT
+  stores](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:391)
+- **6.2 — Record:** `git apply --check --verbose` passed. I applied the
+  diff to a temporary export of local `HEAD` and built `82596.o` before
+  and after with `mvme16x_defconfig`. Both builds succeeded. The patched
+  source hash matched the upstream result, `bb8798b0d3ae…`. The initial
+  out-of-tree build encountered the checkout’s existing configuration;
+  using the temporary export preserved it. No backport adjustment was
+  required.
+- **6.3 — Record:** The candidate is not an ancestor of `HEAD`. The
+  identical preimage, matching file history, and incorrect reset
+  instruction in the local object independently establish that this
+  checkout still needs the fix. [Original
+  assembly](/tmp/i82596-review.XLFMgkmZ/original.s:1343)
+
+### Phase 7 — Subsystem context
+
+- **7.1 — Record:** **PERIPHERAL**, a platform-specific Ethernet driver.
+  `CONFIG_MVME16x_NET` depends on `MVME16x`, selects `82596.o`, and is
+  enabled in the board defconfig. The driver checks `MACH_IS_MVME16x`
+  and skips boards marked as lacking Ethernet. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/Kconfig:43)
+  · [Hardware probe](/home/sasha/linux-
+  cve/drivers/net/ethernet/i825xx/82596.c:1139)
+- **7.2 — Record:** `git log -20 -- drivers/net/ethernet/i825xx/` shows
+  occasional maintenance, including sibling-driver fixes in 2024. The
+  affected file’s local history ends with the 2023 license update.
+  Recent churn poses little integration risk here.
+
+### Phase 8 — Impact and risk
+
+- **8.1 — Record:** The affected population is users of MVME16x systems
+  with onboard 82596 Ethernet and this driver enabled. The specifically
+  documented hardware is the MVME177 with i82596CA stepping C.
+- **8.2 — Record:** Every call to `init_i596_mem()` issues `PORT_RESET`,
+  including normal interface bring-up and driver reset recovery. The GCC
+  15.3 board build emits the invalid width on that ordinary path.
+  Triggering it requires neither a timing race nor an unusual error
+  condition. I verified privileged administrative bring-up; an
+  independent unprivileged trigger remains unverified.
+- **8.3 — Record:** **HIGH for affected users.** The reported
+  consequence is loss of onboard Ethernet functionality. The code shows
+  how failed initialization prevents the interface from opening. The
+  exact diagnostic seen on Ahrens’s board was not published.
+- **8.4 — Record:** **High benefit on affected hardware, low backport
+  risk.** The change restores the documented device protocol, has a
+  named hardware tester, and corrects the generated machine
+  instructions. Its scope is two private helpers and their register
+  definitions. Local verification covered compilation and disassembly;
+  runtime verification comes from Ahrens’s hardware test.
+
+### Phase 9 — Stable rules and synthesis
+
+- **9.1 — Record:** Evidence for backporting includes the hardware
+  specification, a user-reported loss of functionality, a hardware test
+  credit, a reproduced compiler transformation, corrected machine code,
+  and an exact clean application. The limitations are the narrow
+  hardware population and the absence of a local board test. The
+  reporter’s GCC version and the number of other affected users remain
+  unverified.
+- **9.2 — Record:** I checked the requested criteria against the local
+  stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The fixed instruction sequence
+  matches the board manual; Ahrens supplied `Tested-by`. |
+  | Fixes a real user bug | PASS | Ahrens reported broken Ethernet; the
+  local object demonstrates the invalid PORT access. |
+  | Important issue | PASS | The affected board can lose use of its
+  onboard Ethernet interface. |
+  | Small and contained | PASS | One file, three hunks, 16 additions and
+  9 deletions. |
+  | No new feature or API | PASS | The change corrects access to
+  existing registers in an existing driver. |
+  | Applies to the local tree | PASS | Exact preimage, successful apply
+  check, and successful patched m68k build. |
+
+- **9.3 — Record:** The hardware-specific fix category applies. The
+  driver already supports this controller, and the patch restores the
+  register protocol required by the board.
+- **9.4 — Record:** The technical evidence supports taking the candidate
+  unchanged for the checked-out v7.3.6 tree.
 
 **YES**
 
- net/bluetooth/l2cap_sock.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/ethernet/i825xx/82596.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index cb35370310300..c7aa1b4cf9efc 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1760,8 +1760,14 @@ static void l2cap_sock_teardown_cb(struct l2cap_chan *chan, int err)
- 		sk->sk_err = err;
+diff --git a/drivers/net/ethernet/i825xx/82596.c b/drivers/net/ethernet/i825xx/82596.c
+index 773d7aa29ef5f..bb8798b0d3ae0 100644
+--- a/drivers/net/ethernet/i825xx/82596.c
++++ b/drivers/net/ethernet/i825xx/82596.c
+@@ -196,11 +196,10 @@ enum commands {
+ #define TX_TIMEOUT	(HZ/20)
  
- 		if (parent) {
-+			/*
-+			 * Keep the listener alive after unlinking the
-+			 * child.
-+			 */
-+			sock_hold(parent);
- 			bt_accept_unlink(sk);
- 			parent->sk_data_ready(parent);
-+			sock_put(parent);
- 		} else {
- 			sk->sk_state_change(sk);
- 		}
+ 
+-struct i596_reg {
+-	unsigned short porthi;
+-	unsigned short portlo;
+-	unsigned long ca;
+-};
++/* MVME16x: the 82596 PORT and CA registers */
++#define MVME_I596_PORT_HI	0x00
++#define MVME_I596_PORT_LO	0x02
++#define MVME_I596_CA		0x04
+ 
+ #define EOF		0x8000
+ #define SIZE_MASK	0x3fff
+@@ -375,7 +374,9 @@ static inline void CA(struct net_device *dev)
+ {
+ #ifdef ENABLE_MVME16x_NET
+ 	if (MACH_IS_MVME16x) {
+-		((struct i596_reg *) dev->base_addr)->ca = 1;
++		void __iomem *regs = (void __iomem *)dev->base_addr;
++
++		__raw_writel(1, regs + MVME_I596_CA);
+ 	}
+ #endif
+ #ifdef ENABLE_BVME6000_NET
+@@ -392,9 +393,15 @@ static inline void MPU_PORT(struct net_device *dev, int c, volatile void *x)
+ {
+ #ifdef ENABLE_MVME16x_NET
+ 	if (MACH_IS_MVME16x) {
+-		struct i596_reg *p = (struct i596_reg *) (dev->base_addr);
+-		p->porthi = ((c) | (u32) (x)) & 0xffff;
+-		p->portlo = ((c) | (u32) (x)) >> 16;
++		void __iomem *regs = (void __iomem *)dev->base_addr;
++		u32 v = (u32)c | (u32)x;
++
++		/*
++		 * The 32bit value is latched on the write of the lo register,
++		 * so the 16bit writes must happen in this order.
++		 */
++		__raw_writew(v & 0xffff, regs + MVME_I596_PORT_HI);
++		__raw_writew(v >> 16, regs + MVME_I596_PORT_LO);
+ 	}
+ #endif
+ #ifdef ENABLE_BVME6000_NET
 -- 
 2.53.0
 
