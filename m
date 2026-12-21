@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875149;
-	b=UD33llErL2CN+B4FzdkDL9qJZ4ocaoaSb3EYvLUzMeXzrNHP63uFt3DifvXcNRoDVsKN
-	 kLIwUc4I7Vwnr6musOwGqkkkLgMbnl2tubQ/pNECbJzyDUk1SLDxYArVtJ+tkI1zYTD3V
-	 LsvbKRyasWdDJObOVb8KDCMvomIcg9A70AH0ODhfQ28EaCR2QS7hePArnGNJGfQm7telc
-	 hpZfZsJM4FKaypgnqLrzJqdE0hB80scPkOHJ3oACYSP7/wLm+vLGh22N9JVTIzNa/vZSq
-	 LjjNjQO33EdiSug6HblPfvWR1rGFck5qIrVm6j5b9gQR3gG3iS+hUp+FiCLwg020umA==
+	t=1797875152;
+	b=cfuMzxslhdgVbjQ9gS63TmtAvJWAGKUmiLyKejERC4nmW37AtcxJBc0TaXGq/l/x9a21
+	 jwzHr7v3Q129ynI/MHUPRefFmcAk4PvUlluzZozvBD0FiHP0eT/6jXaR5UlD3ZYocgJZL
+	 dzBBe9SxezLjoy8p3eNsrdoyr8fbNbm1f3ST7Qxjpm8+AszG2oYm7OR7KCWod61V8X0ku
+	 AuOIe7wyelvkpGPOCWR6gbfa3xDhKWkch1UEieSGv4D1HxhzOxNLwPYpn8maRba6kcx7E
+	 ZMgBDCn3TKJplrdJ5bPnECwhwAVhXX0LDUBEyjP4FvIp2nR/+vrRcb6OyW0E4M0yh/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
-	b=aXeFIpIwdcOTcTumf/sFDhvzcbV/kun/qix6u4INor4mAIjTaIoff4Qu9+YLPG1uuEXT
-	 kpCJueNu+wXcqZSbuS7hmLYOQ5uzUT7wLIxIqNuT70868l8tB3/DV/HXQJbKLFdi3XJTp
-	 jNp8coPjH7GahnyvGlbjLZS5Bl+t+nx2kr5GAVGSaNyBgc3YcdyFqfPZBDvqsIApGojkI
-	 QpjOdC/MHcg2gD0ozuIZSu+zG9v1AXd6OQOrR9IYZEayxV0Km54Cnf9DvMNaJwX5yRVEL
-	 QV3Z1xp2tRkfx1kcoLfrbkKfOxbyG69wMemcCGOKToQDG63k4S8W5AgQn9XRrRzYYaA==
+	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
+	b=0e9IYah5bhMO5a3/xzdzWqdZv2qEu+fT3g64hjXq73Eh6v0PC5i4vrBongUmBa5nWSDh
+	 3wJMG9zZsIpbrPGw267D1qEs/hOXCPgFs1LNnVQcUf79ond4TbiPu+bFgmz54OApsu+Z5
+	 zqxT6WMx8JQDqRYhD4dtivCG8ceZgebf4zhkvC8H2QrDtNf0Jh7A4wZ1I3mIgkKXPuVGx
+	 iR/zcwHqeFXV+xHb2Gakl1lJWxX8zIH3EFkxVUjBn9lc0bTpqa4fhYn8LOb6uee/Z4N4W
+	 Zq87XmXGwhI7PHCuLQC05ZkoBRsTzCkYsb2ohQ5n470lX4akYSubq5j3/QRJb33cBQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E545C608A217;
-	Mon, 21 Dec 2026 17:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8576C608A220;
+	Mon, 21 Dec 2026 17:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2E81F000DA;
-	Mon, 21 Dec 2026 17:45:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660A21F000DD;
+	Mon, 21 Dec 2026 17:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875148;
-	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
+	s=k20260515; t=1797875152;
+	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kRL9CAEybc/tDkjOkljh8GqCHpUtCoi8lTHixw5EmeohoIktgAij3+xHcAnHNudBW
-	 vC9FMrUoE8DJ5Z4vF/zSDfTlut21chvZOPlzxX5NYv92GS0QIFH0j+T16fcd3OSmrc
-	 YWdfm/O68O5bsP3ffJkSN1qJvfPV5h7kEBcnewYlWSqxuy7ZxKgjWpdjuKonZ9skJH
-	 JdUJnySFSUdx/c9SD28kZ5gLZwCunzvnlpqprYD0BlUZl7fvKBWs9HBAXriHe0ONPe
-	 1NGIPI+Q5P1Wd9fgnZN8bGmuR1ReRQchovpZwe7zA/lxaC7HK8G3YJL/K2qxgpos15
-	 E6XRJQUVNT4Jg==
+	b=E5I1GfsDw20K1SVl8gTO3GiOzTvAIhAnjzkc2XgGoFXrENaYTkuJQE+o8/LS6UCet
+	 NRCB94M1gGAwruEb6wfW/kpkTZ5TMA2kK7x9YgWkVbIPSIaGcrMz6Uos7BKs0os2Hh
+	 BywFLziuoV3iQVH64xXjwpC6LgzRbnMQfD6WnIajUpFeTqFlNPK5hZLT0xeXUwlwdP
+	 hT2Gh+ZlY05K8d0jYa+WnhvLMjB3R5I28PGWCG65vWAPKgTRoUWf6+OKx4stBLQMCJ
+	 nwDhjB2lAX2psgw1TvKZBTE5thAC/fg48d7ExA1b0G4mFjkBIcYSm9FA4vqYbEWYDQ
+	 hmwrsOF/M+NBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li RongQing <lirongqing@baidu.com>,
-	Joerg Roedel <joerg.roedel@amd.com>,
+Cc: Slavin Liu <bolin.liu@seu.edu.cn>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	joro@8bytes.org,
-	will@kernel.org,
-	iommu@lists.linux.dev,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] iommu/amd: Fix leak of data->entry in irq_remapping_alloc() error path
-Date: Mon, 21 Dec 2026 12:06:23 -0500
-Message-ID: <20261221171316.1184659-1068-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: fsl-edma: check channel acquisition before use
+Date: Mon, 21 Dec 2026 12:06:25 -0500
+Message-ID: <20261221171316.1184659-1070-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,304 +70,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li RongQing <lirongqing@baidu.com>
+From: Slavin Liu <bolin.liu@seu.edu.cn>
 
-[ Upstream commit 108657f24706d2209c5ecc5bae933fab3975481e ]
+[ Upstream commit bfd958664fccd794377a8adb74b492498c824643 ]
 
-In irq_remapping_alloc() each per-IRQ iteration allocates two objects:
-the amd_ir_data (chip_data) and its data->entry (union irte / struct
-irte_ga). The out_free_data error path only freed chip_data via
-kfree(irq_data->chip_data), leaking data->entry for every already
-initialized IRQ.
+dma_get_slave_channel() can return NULL when acquiring a channel fails,
+for example if fsl_edma_alloc_chan_resources() cannot request an IRQ.
+fsl_edma3_xlate() dereferences that return value to update privatecnt.
 
-Free data->entry alongside data on the error path.
+Acquire and check the channel before publishing its source ID and
+request parameters. A NULL-only check after the existing source-ID
+assignment would leave the failed request marked as in use, causing
+fsl_edma_srcid_in_use() to reject a subsequent request for that source.
+The channel resource-allocation callback does not consume these request
+parameters, so set them only after acquisition succeeds. The existing
+scoped mutex release and successful-channel return are preserved.
 
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+Detected by static analysis and reviewed with AI-assisted source auditing.
+
+Assisted-by: LLM
+Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `108657f24706d` to the checked-out v7.3.6 tree.** If a multi-
-vector PCI MSI allocation fails after the AMD IOMMU driver has
-initialized one or more vectors, v7.3.6 leaks one heap allocation per
-completed vector. The patch restores the same freeing order the driver
-already uses on normal teardown. It applies cleanly, and the patched
-cleanup loop passed 64 mock cases. [Local allocation and error
-path](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) · [Normal
-teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914)
+**Backport `bfd958664fcc` to the checked-out v7.3.6 tree.** A failed IRQ
+request can make `dma_get_slave_channel()` return NULL, which this
+tree’s eDMA driver immediately dereferences. The patch handles that
+failure before recording the channel as in use, so a later request for
+the same source can succeed. It applies cleanly, compiles for ARM64, and
+passed a focused failure-and-retry test.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `iommu/amd` · `Fix` · release `data->entry` when
-`irq_remapping_alloc()` unwinds a partial allocation. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Li RongQing
-<lirongqing@baidu.com>` and `Signed-off-by: Joerg Roedel
-<joerg.roedel@amd.com>`. |
-| 1.3 Body | The author identifies two allocations per vector and only
-one free during unwind. The stated symptom is leaked kernel memory. The
-message gives no affected version, field report, stack trace, or test
-result. |
-| 1.4 Hidden fix | The subject and body explicitly identify the
-ownership bug. |
+- **1.1 Record:** Subsystem `dmaengine: fsl-edma`. Action `check`. The
+  stated intent is to verify channel acquisition before using the
+  result.
+- **1.2 Record:** The committed trailers are `Assisted-by: LLM`,
+  `Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>`, `Reviewed-by:
+  Frank Li <Frank.Li@nxp.com>`, `Link:
+  https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn`,
+  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. The original submission does identify the introducing commit.
+  [Original submission](https://patch.msgid.link/20260911060902.94153-1-
+  bolin.liu@seu.edu.cn)
+- **1.3 Record:** The author identifies an IRQ allocation failure as a
+  concrete path to a NULL dereference at `chan->device->privatecnt++`.
+  The message also explains why the acquisition must precede the source-
+  ID assignment. Static analysis found the defect. The message supplies
+  no crash trace, affected-version range, or hardware test result.
+- **1.4 Record:** This is an explicit correctness fix. The less obvious
+  part is preserving retry behavior after the immediate crash is fixed.
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/iommu/amd/iommu.c`, one hunk in
-`irq_remapping_alloc()`, five lines added and two removed. |
-| 2.2 Before and after | The old loop frees only `irq_data->chip_data`.
-The patch checks that `irq_data` and `chip_data` exist, retrieves the
-wrapper, frees `data->entry`, then frees the wrapper. |
-| 2.3 Mechanism | `data->entry` is separately allocated for both
-supported entry formats. `free_irte()` clears the hardware-table slot
-and flushes the change. It does not release the heap object. [Entry
-allocations](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3870) ·
-[Table-slot release](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:3550) |
-| 2.4 Correctness | The loop starts at `i - 1`, so it visits only
-completed iterations. If the current entry allocation fails, the
-existing branch has already freed its wrapper. The patch therefore
-releases each completed pair once, in the order used by
-`irq_remapping_free()`. [Failure branch and unwind](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:3879) |
+- **2.1 Record:** One file, `drivers/dma/fsl-edma-main.c`, with four
+  lines added and one removed. The single hunk changes only
+  `fsl_edma3_xlate()`.
+- **2.2 Record:** Previously, the translator selected a channel, wrote
+  five request fields, acquired the channel, and dereferenced the result
+  unconditionally. The patch first acquires the selected channel and
+  returns NULL on failure. On success it writes the same five fields,
+  increments `privatecnt`, and returns the acquired channel. [Local
+  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:294)
+- **2.3 Record:** The primary bug is a NULL pointer dereference. The
+  ordering also matters because `fsl_edma_srcid_in_use()` checks every
+  channel for a matching **nonzero** source ID. A NULL check placed
+  after the assignment would allow a failed request to block its own
+  retry. [Source-ID check](/home/sasha/linux-cve/drivers/dma/fsl-edma-
+  main.c:235)
+- **2.4 Record:** The allocation callback uses the channel clock,
+  descriptor pool, and IRQ information. It consumes none of the five
+  deferred fields. The existing scoped mutex covers the new return. The
+  principal limitation is that a failed acquisition ends this
+  translation attempt, even on hardware that could offer another
+  channel. [Allocation callback](/home/sasha/linux-cve/drivers/dma/fsl-
+  edma-common.c:842)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame dates the wrapper-only cleanup to `7c71d306c97b`.
-The **leak** began with `77bdab46f04f`, “iommu/amd: Add support for
-multiple IRTE formats.” Its diff introduced the separate allocation and
-added the matching free only to normal teardown. Ancestry checks place
-its first mainline release at v4.9 and confirm it is in this checkout. |
-| 3.2 Fixes tag | There is no `Fixes:` trailer to follow. The origin
-above was verified independently from blame and the introducing diff. |
-| 3.3 Related history | The last 20 local file changes include
-`3ba149029a43`, concerning IRQ-domain selection, and `80a4e3ad8dab`,
-concerning interrupt-handler checks. Neither supplies part of this
-cleanup. The original submission was a single patch. |
-| 3.4 Author | Li RongQing previously contributed `843e14998966` and
-`1e0c8d6b6952` to this driver. The local maintainer entry lists Joerg
-Roedel as AMD IOMMU maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:1182) |
-| 3.5 Prerequisites | The function-name history found `9873ae6e944d`, an
-IOMMU lookup change. The candidate needs only the local `data` variable,
-its existing `entry` field, and `kfree()`. The exact patch passes the
-local application check. |
+- **3.1 Record:** Blame assigns the current dereference to
+  `2e7b5cf72e51`, but its parent already contained the same unchecked
+  operation. Inspecting `72f5801a4e2b` showed that it introduced
+  `fsl_edma3_xlate()` with the dereference. Ancestry checks place its
+  first mainline release at v6.6 and confirm it is in local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` trailer. The
+  original RFC names `72f5801a4e2b` (“dmaengine: fsl-edma: integrate v3
+  support”), consistent with the introducing diff. Later local changes
+  added duplicate-source detection (`9542961494bf`) and moved the
+  source-ID write ahead of acquisition (`2e7b5cf72e51`). Both are
+  ancestors of this checkout.
+- **3.3 Record:** The file history also contains `3fa53518ad41`, an
+  earlier channel-selection fix, and `90d21f6e57a8`, the scoped-mutex
+  conversion. Both are present. The candidate is a standalone change.
+- **3.4 Record:** The path-limited author search found no earlier Slavin
+  Liu commit under `drivers/dma/` in local `HEAD`. The relevant driver
+  maintainer is Frank Li, who reviewed this patch and authored the
+  original translator. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:10394)
+- **3.5 Record:** No prerequisite backport is needed. The helper,
+  source-ID check, selection logic, and mutex guard are present. The
+  local driver blob matches the candidate’s parent blob exactly.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, posted September 22, 2026. Roedel replied “Applied, thanks.”
-The two-message thread contains no objection, requested revision, test
-report, or stable nomination. [Original patch](https://lore.kernel.org/r
-/20260922090035.1724-1-lirongqing@baidu.com/) · [Maintainer
-reply](https://lore.kernel.org/r/arURoy4S2KIfvEhg@8bytes.org/) |
-| 4.2 Recipients | `b4 dig -w` listed Li RongQing, Joerg Roedel, Suravee
-Suthikulpanit, Vasant Hegde, Will Deacon, Robin Murphy,
-`iommu@lists.linux.dev`, and `linux-kernel@vger.kernel.org`. Roedel’s
-reply establishes maintainer acceptance. |
-| 4.3 Bug report | The commit and submission contain no `Reported-by:`
-or bug-report link. Field incidence and affected-user count are
-unverified. |
-| 4.4 Series | `b4 dig -a` returned only the standalone v1. No companion
-patch was identified. |
-| 4.5 Stable discussion | The stable inbox returned no results for the
-allocator name and `leak` in the subject. A broader query failed, so the
-search establishes no further stable-specific discussion. [Stable inbox
-query](https://lore.kernel.org/stable/?q=s%3Airq_remapping_alloc+AND+s%3
-Aleak&x=A) |
+- **4.1 Record:** `b4 dig` matched the RFC by patch ID. It found one
+  revision, v1. Frank Li suggested removing the RFC label and including
+  Joy Zou, who had changed this logic. He then gave `Reviewed-by`. The
+  five-message thread contains no human NAK or stable nomination.
+  [Initial
+  review](https://lore.kernel.org/r/aqQWpnGmv1NxUGcr@SMW015318/) ·
+  [Final review](https://lore.kernel.org/r/aqgZmtQwpZoxuTzd@lizhi-
+  Precision-Tower-5810/)
+- **4.2 Record:** Original recipients included Frank Li, DMAengine
+  maintainer Vinod Koul, and the `imx`, `dmaengine`, and `linux-kernel`
+  lists. Vinod confirmed mainline application. [Maintainer reply](https:
+  //lore.kernel.org/r/178949379263.248239.2249782721178774310.b4-
+  ty@kernel.org/)
+- **4.3 Record:** The targeted bug-report search returned this patch
+  thread. It yielded no independent crash report, hardware reproduction,
+  or affected-user count. An automated reviewer asked whether
+  multiplexed allocation should try another channel and flagged pre-
+  existing concerns about `privatecnt`, legacy-translator cleanup, free-
+  time state updates, and pool allocation. The thread did not establish
+  those other concerns as consequences of this patch. [Automated review]
+  (https://lore.kernel.org/r/20260911062609.D49AE1F00893@smtp.kernel.org
+  /)
+- **4.4 Record:** `b4 dig -a`, the author/subject archive search, and
+  the maintainer’s `[1/1]` reply identified a single patch. No companion
+  change was found.
+- **4.5 Record:** Stable-list searches by exact subject and by the
+  specific dereference found no matching discussion. A broader search
+  found discussion of the earlier fixed-channel parameter change. No
+  stable-specific technical objection to this candidate surfaced.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `irq_remapping_alloc()` is the only modified
-function. |
-| 5.2 Callers | `amd_ir_domain_ops.alloc` points to it. AMD
-initialization registers those operations when interrupt remapping is
-enabled. The IRQ-domain core invokes the callback through
-`domain->ops->alloc`. [AMD domain registration](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:4216) · [IRQ-domain
-dispatch](/home/sasha/linux-cve/kernel/irq/irqdomain.c:1619) |
-| 5.3 Callees | The allocator reserves parent IRQs and table slots,
-allocates the two per-vector objects, and prepares the entry. On
-failure, `irq_domain_free_irqs_common()` resets the IRQ data and frees
-parent IRQs. That reset clears `chip_data`, so it cannot recover the
-lost entry. [Common teardown](/home/sasha/linux-
-cve/kernel/irq/irqdomain.c:1570) · [IRQ-data reset](/home/sasha/linux-
-cve/kernel/irq/irqdomain.c:1312) |
-| 5.4 Reachability | A PCI driver can request multiple MSI vectors
-through `pci_alloc_irq_vectors_affinity()`. The MSI core passes
-`desc->nvec_used` into IRQ-domain allocation and forwards the count to
-the AMD parent, which advertises multi-vector PCI MSI support. This
-verifies device-setup reachability. Direct unprivileged reachability is
-unverified. [PCI entry point](/home/sasha/linux-
-cve/drivers/pci/msi/api.c:252) · [Vector-count
-handoff](/home/sasha/linux-cve/kernel/irq/msi.c:1336) · [Parent
-allocation](/home/sasha/linux-cve/kernel/irq/msi.c:713) · [AMD domain
-flags](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:4208) |
-| 5.5 Similar pattern | The sibling `irq_remapping_free()` checks both
-pointers and explicitly frees the entry before its wrapper. It provides
-a direct ownership reference for the fix. [Normal
-teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914) |
+- **5.1 Record:** `fsl_edma3_xlate()` is the only modified function.
+- **5.2 Record:** `fsl_edma_probe()` registers it as the device-tree DMA
+  translation callback when `drvdata->dmamuxs` is zero. The OF DMA core
+  invokes that callback during channel requests and can also dispatch
+  through an OF DMA router. The direct request path runs under a mutex.
+  [Driver registration](/home/sasha/linux-cve/drivers/dma/fsl-edma-
+  main.c:885) · [OF request dispatch](/home/sasha/linux-
+  cve/drivers/dma/of-dma.c:292)
+- **5.3 Record:** The translator checks source ownership and calls
+  `dma_get_slave_channel()`. That helper calls `dma_chan_get()`, which
+  invokes the driver’s resource allocator. A negative allocator result
+  propagates back to the helper, which unwinds its private count and
+  returns NULL. Both per-channel IRQ request error paths in the driver
+  can return such an error. [DMA core acquisition](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:455) · [NULL return](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:710)
+- **5.4 Record:** An in-tree example is i.MX93 LPUART. Its device tree
+  specifies eDMA channels for RX and TX. Serial-port startup calls
+  `lpuart_request_dma()`, then `dma_request_chan()`, OF DMA, and the
+  translator. A user with device access can reach startup through
+  ordinary TTY use. The ability of an unprivileged user to *cause
+  acquisition to fail* was not established. [i.MX93 DMA
+  wiring](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx91_93_common.dtsi:299) · [UART
+  channel request](/home/sasha/linux-
+  cve/drivers/tty/serial/fsl_lpuart.c:1728)
+- **5.5 Record:** The sibling `fsl_edma_xlate()` already checks the
+  acquired pointer before dereferencing it. Both translators contain a
+  driver-side `privatecnt` increment on success, in addition to the core
+  increment. The candidate preserves that existing behavior. [Sibling
+  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:273)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The checked-out unwind still
-contains only `kfree(irq_data->chip_data)`.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-unwind](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3893) |
-| 6.2 Application | `git apply --check --verbose` accepted the exact
-upstream diff at line 3893, with a 32-line offset. No backport edits are
-required. |
-| 6.3 Equivalent fix | Inspection of the allocator, `free_irte()`, and
-common IRQ teardown confirms the entry has no later free on this path.
-The scoped local history search found no equivalent repair. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. Lines 335–336 contain the
+  unchecked acquisition and dereference. [Affected
+  lines](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:335)
+- **6.2 Record:** `git apply --check` passed. Applying the patch to an
+  isolated copy with zero fuzz produced blob `6934ac8826976`, exactly
+  matching the upstream result. No adjustment is required.
+- **6.3 Record:** The local history includes related selection and
+  parameter fixes. Direct inspection confirms the failure remains in
+  `HEAD`.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** AMD-Vi interrupt remapping is a
-platform-specific part of PCI interrupt setup. Its scope is narrower
-than the generic IRQ core. |
-| 7.2 Activity | The latest 20 local `drivers/iommu/amd/` commits
-include interrupt handling, ACPI parsing, and device-table fixes. Blame
-and the introducing diff independently establish the age of this
-particular bug. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the Freescale/NXP eDMA platform driver. The patch changes one
+  translator and leaves the generic DMA core untouched.
+- **7.2 Record:** `drivers/dma/` is active. Its latest 20 local commits
+  include multiple driver fixes. The narrower eDMA history distinguishes
+  the long-standing dereference from the later parameter-ordering
+  change.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | x86-64 systems using the AMD IOMMU driver with
-`CONFIG_IRQ_REMAP` and AMD interrupt remapping active. [AMD
-Kconfig](/home/sasha/linux-cve/drivers/iommu/amd/Kconfig:3) · [IRQ
-remapping Kconfig](/home/sasha/linux-cve/drivers/iommu/Kconfig:201) ·
-[Runtime gate](/home/sasha/linux-cve/drivers/iommu/amd/init.c:2012) |
-| 8.2 Trigger | At least one iteration must succeed before a later
-iteration fails its IRQ-configuration check or either allocation. The
-local guard accepts `nr_irqs > 1` only for `X86_IRQ_ALLOC_TYPE_PCI_MSI`.
-A single-vector failure therefore leaks zero earlier entries. Production
-frequency is unverified. [Request guard](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:3803) · [Loop failure
-branches](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) |
-| 8.3 Severity | **LOW per failed request.** The loss is one small
-kernel allocation per completed vector and accumulates across qualifying
-failures. There is no verified crash, system OOM, corruption, or
-security impact. |
-| 8.4 Trade-off | **Modest benefit, very low regression risk.** The
-patch eliminates definite resource loss on partial failure. Its only new
-free matches the allocation and the established teardown order. |
+- **8.1 Record:** Exposure is platform- and configuration-specific. It
+  requires `CONFIG_FSL_EDMA`, an OF DMA consumer, and a controller using
+  this translator. The local match table includes affected i.MX8QM,
+  i.MX8ULP, i.MX93, and i.MX95 configurations. [Driver
+  configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:218) ·
+  [Platform data](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:562)
+- **8.2 Record:** An eligible channel must fail acquisition. IRQ
+  allocation is a verified error path. The defect requires no timing
+  race. Its field frequency is unknown.
+- **8.3 Record:** **CRITICAL under the supplied oops rubric.** The
+  unchecked access can turn a recoverable resource failure into a kernel
+  NULL dereference. No actual system-wide panic or security exploit was
+  verified.
+- **8.4 Record:** **High benefit, low regression risk.** The patch
+  removes a crash path and keeps the source available for retry. A
+  multiplexed request can still fail on its first eligible channel, as
+  the reviewer observed. The new failure return is understood by the OF
+  caller, and the successful path passed the focused test.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the demonstrated leak in
-the target, verified device-setup path, matching normal teardown, clean
-application, and passing cleanup-loop test. The limits are its narrow
-trigger, small loss per vector, and lack of hardware or field
-measurements.
+- **9.1 Record:** Evidence for backporting includes the concrete error
+  propagation, local presence, exact patch fit, driver-maintainer
+  review, ARM64 compilation, and successful retry test. The remaining
+  limitations are the first-channel failure behavior, unknown field
+  incidence, and lack of a hardware run.
+- **9.2 Record:** The six requested stable checks yield the following
+  results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:** The six criteria evaluate as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified allocator contract,
+  ARM64 compile, and mocked failure/retry test of the patched functions
+  |
+  | Fixes a real user-affecting bug | PASS | A normal driver request
+  reaches an unchecked nullable return |
+  | Important failure | PASS | Kernel NULL dereference on resource
+  failure |
+  | Small and contained | PASS | One function, one hunk, +4/−1 |
+  | No new feature or API | PASS | Existing helper, fields, lock, and
+  callback contract |
+  | Applies to this tree | PASS | Clean application and exact upstream
+  result blob |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Ownership matches normal
-teardown. The exact patched loop passed 64 mock cases covering zero
-through seven completed vectors and the null guards. |
-| Real bug affecting users | PASS | Failed multi-vector device setup
-loses allocated kernel memory in this tree. |
-| Important enough for stable | PASS | Repeated partial failures
-accumulate unrecoverable kernel allocations. The verified impact is
-resource loss. |
-| Small and contained | PASS | One error-path hunk, +5/−2, in one
-function. |
-| No new feature or API | PASS | The diff changes only cleanup of
-existing driver-private allocations. |
-| Applies to this tree | PASS | The unmodified upstream diff passes `git
-apply --check` on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary resource-leak fix.
-
-**9.4 Record:** The local ownership bug and low-risk correction justify
-backporting to v7.3.6.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver crash fix.
+- **9.4 Record:** The local tree contains the defect and accepts the
+  reviewed fix without adaptation. The remaining test limitation does
+  not outweigh the verified failure path.
 
 ### Verification
 
-- **Phase 1:** Matched the supplied subject, body, and trailers against
-  `git show` for `108657f24706d`. Confirmed the commit is an ancestor of
-  the Torvalds `origin/master` ref.
-- **Phase 2:** Inspected the upstream patch and numstat, then read the
-  local allocation loop, error exits, table-slot release, and normal
-  destructor. This established the allocation count, ownership, free
-  order, and scope.
-- **Phase 3:** Ran line-limited `git blame`, inspected the introducing
-  diff, and checked ancestry against v4.8, v4.9-rc1, v4.9, and local
-  `HEAD`. Ran path-limited file, function-name, and author history
-  searches and checked `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read both
-  archived messages. Direct web fetches failed, but b4 recovered the
-  thread. An initial b4 library search failed to initialize and was
-  retried. The direct stable-inbox subject query succeeded with zero
-  matches. A broader stable query returned HTTP 404.
-- **Phase 5:** Semcode was unavailable. Source searches and function-
-  body inspection traced PCI MSI setup, vector-count propagation, IRQ-
-  domain dispatch, AMD registration, and IRQ-data reset. Compared the
-  adjacent AMD teardown.
-- **Phase 6:** Checked the repository root, `HEAD`, release tag,
-  Makefile, local file status, scoped history, and verbose patch dry
-  run. Initial sandbox launches failed because `/tmp` had exhausted its
-  inodes. The checkout checks succeeded on retry. The reviewed driver
-  file had no local diff.
-- **Phase 7:** Read the AMD IOMMU maintainer entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8:** Checked both Kconfig definitions, the runtime
-  registration guard, the multi-vector type restriction, both IRTE
-  formats, and each loop failure branch. Production frequency,
-  unprivileged triggering, and downstream failures remain unverified.
-- **Phase 9:** Read the checkout’s stable rules. Confirmed the local
-  preimage of the cleanup loop matched upstream, then compiled and
-  exercised the exact replacement loop with mock IRQ records and tracked
-  frees. All 64 cases passed. This was an isolated cleanup test. A full
-  kernel build and hardware fault-injection test were not performed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the supplied message and the path-matched upstream Git
+commit. Compared the committed trailers with the original RFC. |
+| 2 | Checked the blob diff and `--numstat`. Read the translator,
+duplicate-ID lookup, complete allocator, and mutex-guard definitions. |
+| 3 | Ran targeted blame, inspected the introducing and reworking diffs,
+searched file and author history, and checked ancestry against `HEAD`
+and release tags. This distinguished the original defect from the later
+line attribution. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all five
+messages. Direct web/HTML fetches failed. Lore’s mailbox search
+interface succeeded for the author, bug-report, and stable-list queries.
+|
+| 5 | Semcode was unavailable. Source searches traced the OF dispatch
+sites, DMA core, IRQ allocation callback, sibling translator, TTY
+startup, and device-tree consumer. |
+| 6 | Checked `git describe`, the Makefile, driver blob IDs, local
+history, and `git apply --check`. A zero-fuzz application in an isolated
+copy reproduced the expected result. |
+| 7 | Read the DMAengine and Freescale entries in `MAINTAINERS`, driver
+Kconfig and platform data, and the latest 20 subsystem commits. |
+| 8 | Cross-compiled `fsl-edma-main.o` and `fsl-edma-common.o` with
+ARM64 defconfig and `CONFIG_FSL_EDMA=y`. Initial sandbox and isolated-
+build attempts hit exhausted `/tmp` inodes, missing build inputs, and an
+unavailable aggregate object target. Both individual ARM64 objects
+subsequently compiled. |
+| 9 | Ran the patched translator and source-ID helper with mocked
+acquisition in fixed and multiplexed modes. Failed acquisition preserved
+request state, same-source retry succeeded, and a duplicate request was
+rejected. Checked the six criteria against the local rules and removed
+the temporary test files. |
+
+**Unverified:** On-hardware behavior, real-world failure frequency,
+affected-user count, and whether an unprivileged user can induce the
+underlying resource failure. The verdict relies on the local code path
+and the verified patch behavior.
 
 **YES**
 
- drivers/iommu/amd/iommu.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/dma/fsl-edma-main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index b19496f8c1b0f..e0fe635bf7c3b 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -3893,8 +3893,11 @@ static int irq_remapping_alloc(struct irq_domain *domain, unsigned int virq,
- out_free_data:
- 	for (i--; i >= 0; i--) {
- 		irq_data = irq_domain_get_irq_data(domain, virq + i);
--		if (irq_data)
--			kfree(irq_data->chip_data);
-+		if (irq_data && irq_data->chip_data) {
-+			data = irq_data->chip_data;
-+			kfree(data->entry);
-+			kfree(data);
-+		}
+diff --git a/drivers/dma/fsl-edma-main.c b/drivers/dma/fsl-edma-main.c
+index d9fb717b5b53c..6934ac8826976 100644
+--- a/drivers/dma/fsl-edma-main.c
++++ b/drivers/dma/fsl-edma-main.c
+@@ -326,13 +326,16 @@ static struct dma_chan *fsl_edma3_xlate(struct of_phandle_args *dma_spec,
+ 		if ((dma_spec->args[2] & FSL_EDMA_ODD_CH) && !(i & 0x1))
+ 			continue;
+ 
++		chan = dma_get_slave_channel(chan);
++		if (!chan)
++			return NULL;
++
+ 		fsl_chan->srcid = dma_spec->args[0];
+ 		fsl_chan->priority = dma_spec->args[1];
+ 		fsl_chan->is_rxchan = dma_spec->args[2] & FSL_EDMA_RX;
+ 		fsl_chan->is_remote = dma_spec->args[2] & FSL_EDMA_REMOTE;
+ 		fsl_chan->is_multi_fifo = dma_spec->args[2] & FSL_EDMA_MULTI_FIFO;
+ 
+-		chan = dma_get_slave_channel(chan);
+ 		chan->device->privatecnt++;
+ 		return chan;
  	}
- 	for (i = 0; i < nr_irqs; i++)
- 		free_irte(iommu, devid, index + i);
 -- 
 2.53.0
 
