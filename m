@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873507;
-	b=X+1Qj7ynqCJ7AG8hfbYnYUtoidgCDd516ojjLHpKfC4VFRWdcunFUWhDOIFUkeOcBZze
-	 58IEvUgK9laNUn7j6zPxGZX20YS5/EQfexK9JIUTGBPZEMMiZXUxsGV6vtaswToJSkKmz
-	 XhJnS8jWwruDktflT5U5CusUUIXcFBV5x5eZdcCoB0auIMvkrvGzRB/iGvrWvxXmJyA5A
-	 8cYkBm0w3diyGbROSxWjeRGms8+TVOQ3sybReof6DGSeK/N8LVELalXC8slv7LMVeqFke
-	 n832VYmK36i2ZjSEnn621qA+ZsBdPX4H2KedGgmlJwHwMCMqwowP9BZt8IqHlgO5RUg==
+	t=1797873513;
+	b=TwYV+UCZ7SXe0T9TRpMij15J+2aCItfqPbD1h5oLLTzN4qNdcCG6Tmgxq6rcZBf+yag8
+	 8Lc4W3yjHrxaHZm1eEBDqyH4GpicnhvAm/GsgbtFXFQToKQ1SmxjAfyR+cpySbtjGgmkH
+	 6QRvMFX3EVaZbeZRFV89ObcBMN23oyWIkNdcW2HzYb9Imuty9/9y5Vk0kL0XY0485CSqm
+	 tgE9d3pcoTnBly6VQ4zUILO1P1h2ET+/2Eim6pohRs1gi9BN0RO0JFi78EOeVPnwrjViH
+	 03+1VvE5izKQjZ0LVG/g5vUQRTQe1yVXIDVt/AH04y8JCMnHM70pYxfoLOk1rjZWHRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873513;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7VDxDY4yBgF0pHYY4kaeQ5otFCOWucDmAqADdtDnUag=;
-	b=EYEErZTfdQyK362W+1GjaOz8kKdfxPsK7bz5K7l6l7plh+iYyx9GH2Yu0t2tyNJoZILu
-	 +iCFvJpgeVUS4rSAe2hHraSyqa/wu8FaRmz7ljta7Y+JGS5Hh/AVDjnHMdI3iOe84oA9C
-	 g8l8TXxTWswAc/o1JMLBkjtMdzuBOOtKetHpZy1QVQ5vSajZgTAFoZozwOu3vfl2I3UlD
-	 Y13xpvFIcvj9qx+EQoQK0bxjcNMjs5pLo+GJz0oYGu4ZWn8SOMEuxu1adt8boo8iJoLAr
-	 jKKPQCnUEmclfosJDdRnTXHkY2Vm1aBXM91cBNkVCmAbzJCEp2iORDZYXZNR6Yk+hDg==
+	bh=SZ2TVaR9xLcg/+D4yPtwyE9D9zkpZvuqVbCFovz/ndg=;
+	b=G0sqDDT2ZUitilpKMr87NLhHgOkXD9zGTgrwziL5ZkQEsyfeOUFUcHOS5eEBdkD884np
+	 Ks4wpjSx1wfmbJ5YPX79vraTam2Nk/fGsOdafxKTzC1gmM8CVwMEp1SAaZcta0zKC5tlo
+	 Cir1J1Em71kaxEr101Pp7KJcW6NsptKelnISSYKA4E/lsiAZjBA9XG1RAn4G0yq0vTmoM
+	 jXmqYgJg3GUVFJq+AXdJY21Dn9vtkU2rgX/zO25Bajvd72+GEpnY0h28dAZx5EMdshmeB
+	 kvvkOMdLx+uXUt/ZnAFihXTa4mOtaV7yhcCYu2CmsQ6L+Ebh7dv7DJrtVMuvw8371jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QmFo/yDh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gueb524h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC4C606AB09;
-	Mon, 21 Dec 2026 17:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B097E608BA45;
+	Mon, 21 Dec 2026 17:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmFo/yDh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31ED1F000D9;
-	Mon, 21 Dec 2026 17:18:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gueb524h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9791F008B4;
+	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873507;
-	bh=7VDxDY4yBgF0pHYY4kaeQ5otFCOWucDmAqADdtDnUag=;
+	s=k20260515; t=1797873513;
+	bh=SZ2TVaR9xLcg/+D4yPtwyE9D9zkpZvuqVbCFovz/ndg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QmFo/yDhves6tMzxU1D4LQnDUIuGmeuFiIB3drcF8mk6gnsibT0tgK33+5P0dNF/6
-	 s2kedbhqEDpWGwvg2r0FoeA8EY19tRxmdia0tkMN9zItw7aBNszeydEfMJtsdQkxnX
-	 nVMNdTA2/hNtbzfxt1x8uhJeuBwpy0m3VDSUGkWzmngkFDY5gBAffwbyDAr0KX9cmH
-	 PhQu+R21j9ja2zlEH6GKdJ0+wud313eEEQhY1nzup4OJgBZ9YuTmAPzmCgg+2gwmW+
-	 awxi2So+CSzUpVx/LR2IcCyk2SE8PY2KJHDMeeD4IKh+MLfPae6MlNI7GgzTuCL4GW
-	 8DbTXUZ8K21Hw==
+	b=Gueb524hNH+R7bp6v8VxNna8dNYqze9hEdGyxNQly0teCQcca6HptQTxrNV+bI4YN
+	 0NNtXb9YNg5HNR1Rd6Z/zW9JbsUKKBdxn355LcuBrTO5MVxM43RPEzIhXVDB8kEpMp
+	 dJjn6fiw2qDDguN0dGaoaHLQsSNA857wi95CtnlTPZne5TXERmeX/yU73PImxPpDdS
+	 h8S7eRLSNUCAUu0vU1mUQRLUeV7WhTUnFGLQk6UgbGdAXd1GWrle2tokZSqn2YJG/3
+	 pF53L9zUbxrNeQuSjWUKHEbGuI4Y5NUAe1V7kbGWrmTlTWQYKwq+OX1yMxJGzSkmqZ
+	 40PAhxzo1z25g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bui Viet Dung <dungvn2345@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Andrea Di Pietro <andreadipietro084@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: Pin module for debugfs file operations
-Date: Mon, 21 Dec 2026 11:51:22 -0500
-Message-ID: <20261221171316.1184659-167-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable mute LEDs for HP OmniBook 7 14-hg0xxx
+Date: Mon, 21 Dec 2026 11:51:26 -0500
+Message-ID: <20261221171316.1184659-171-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,348 +71,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bui Viet Dung <dungvn2345@gmail.com>
+From: Andrea Di Pietro <andreadipietro084@gmail.com>
 
-[ Upstream commit ad0726b61b85b0e75834581dcf9d00031dc5ec42 ]
+[ Upstream commit 463f7353676179a0535dcc2aa21516a4595b4601 ]
 
-An open debugfs file retains its file_operations pointer in the
-debugfs proxy state. However, the file_operations defined by the
-DEBUGFS_READONLY_FILE and DEBUGFS_RADIO_READONLY_FILE macros, as well
-as ht40allow_map_ops in net/wireless/debugfs.c, have no .owner set to
-THIS_MODULE.
+Use ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS for PCI SSID 103c:8f07
+(HP OmniBook 7 Laptop 14-hg0xxx) so both mute and mic-mute LEDs
+work alongside the dual CS35L41 I2C amplifiers.
 
-As a result, full_proxy_open_regular() calls fops_get() which succeeds
-without taking a reference to the cfg80211 module. When CONFIG_CFG80211=m
-and wireless debugfs is enabled, a userspace process can open any of these
-debugfs files (e.g. /sys/kernel/debug/ieee80211/phy0/rts_threshold or
-ht40allow_map) and keep the file descriptor open while the module is
-unloaded (rmmod cfg80211).
-
-When the userspace process subsequently closes the descriptor,
-full_proxy_release() accesses the already unmapped file_operations
-structure, triggering a kernel oops in full_proxy_release():
-
-  BUG: unable to handle page fault for address: fffffbfff8056f03
-  #PF: supervisor read access in kernel mode
-  Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:full_proxy_release+0x8e/0x140
-  Call Trace:
-   <TASK>
-   __fput+0x39f/0xa60
-   fput_close_sync+0xff/0x200
-   __x64_sys_close+0x8c/0xf0
-   do_syscall_64+0x115/0x6a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-
-The issue was discovered via manual code audit of
-net/wireless/debugfs.c.
-
-Set .owner = THIS_MODULE on all debugfs file_operations tables in
-net/wireless/debugfs.c so that debugfs pins the module until all open
-file descriptors have been closed.
-
-Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
-Link: https://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Andrea Di Pietro <andreadipietro084@gmail.com>
+Link: https://patch.msgid.link/20261121174326.16369-1-andreadipietro084@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ad0726b61b85b` to the checked-out Linux v7.3.6 tree.** Its
-cfg80211 debugfs code matches the patch’s preimage exactly. The local
-debugfs release path dereferences a cfg80211 operations table after the
-module can be unloaded. Three initializers supply the missing module
-reference. I verified clean application and compiled both versions: the
-patched object has an owner reference in all six affected tables, and
-the original has none. The kernel oops was reported by the author. I did
-not run a post-fix runtime test.
+**Backport commit `463f735367617` to the checked-out v7.3.6 tree.** Its
+entry for HP subsystem ID `103c:8f07` already configures the two CS35L41
+amplifiers but omits the speaker-mute and microphone-mute LEDs. The one-
+line change selects an existing fixup that keeps the same amplifier
+callback and registers both LEDs. The author confirmed both indicators
+work on this exact laptop. [Local quirk entry](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:7926) · [Author’s hardware report]
+(https://patch.msgid.link/20261121174326.16369-1-
+andreadipietro084@gmail.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 | **`wifi: cfg80211:` · `Pin`.** Keep the module resident while an
-open debugfs file retains its operations table. |
-| 1.2 | The commit has three trailers. `Signed-off-by: Bui Viet Dung
-<dungvn2345@gmail.com>`, `Link:
-https://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com`,
-and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
-stable `Cc:` appears in the commit. The submitted email differs as
-recorded in Phase 4. |
-| 1.3 | The author found the missing owner by manual audit and supplied
-a kernel-mode page-fault trace in `full_proxy_release()` during final
-close. The message identifies modular cfg80211 with wireless debugfs
-enabled. It gives no affected release number. [Original submission](http
-s://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com) |
-| 1.4 | The subject describes the repair. The body explicitly identifies
-the lifetime bug and its observed outcome. |
+| 1.1 | **Record:** Subsystem `ALSA: hda/realtek`. Verb `Enable`. The
+stated intent is to make both mute indicators work on the HP OmniBook 7
+Laptop 14-hg0xxx. |
+| 1.2 | **Record:** The complete trailers are `Signed-off-by: Andrea Di
+Pietro <andreadipietro084@gmail.com>`, `Link:` to the original
+submission, and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are
+no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+stable `Cc` trailers. [Submission](https://patch.msgid.link/202611211743
+26.16369-1-andreadipietro084@gmail.com) |
+| 1.3 | **Record:** The body identifies the exact SSID, both affected
+LEDs, and the dual I²C amplifiers. It gives no affected kernel version
+or crash trace. The submission explains the mechanism: the old entry
+selected amplifier setup alone. |
+| 1.4 | **Record:** “Enable” describes a hardware bug fix. The laptop
+has physical mute indicators, and the author reports that selecting the
+combined quirk makes them follow the mute controls. |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 | One file, `net/wireless/debugfs.c`, **+3/−0**. Three static
-operations-table initializers change. No function body changes. |
-| 2.2 | Hunk 1 sets the owner for the four per-PHY threshold and retry
-tables. Hunk 2 sets it for the per-radio RTS threshold table. Hunk 3
-sets it for `ht40allow_map_ops`. Each previously had an implicitly null
-owner. [Local table definitions]( /home/sasha/linux-
-cve/net/wireless/debugfs.c:26) |
-| 2.3 | **Missing module reference, leading to use after unload.**
-`fops_get()` calls `try_module_get(owner)`. A null owner succeeds
-without incrementing a refcount. On final close, the proxy reads
-`real_fops->release` even when the table has no release callback.
-Reading the callback field itself requires the table to remain mapped.
-[VFS reference helpers](/home/sasha/linux-cve/include/linux/fs.h:2353) ·
-[Proxy release](/home/sasha/linux-cve/fs/debugfs/file.c:415) |
-| 2.4 | The existing proxy pairs a successful open with `fops_put()` on
-release and handles open errors. Supplying the owner completes that
-pairing. The intended operational effect is that ordinary unload reports
-the module is busy while an affected file holds a reference. [Proxy
-open](/home/sasha/linux-cve/fs/debugfs/file.c:434) · [Unload reference
-check](/home/sasha/linux-cve/kernel/module/main.c:772) |
+| 2.1 | **Record:** One file, `sound/hda/codecs/realtek/alc269.c`, with
+one insertion and one deletion. The only hunk replaces one initializer
+in `alc269_fixup_tbl[]`. No function changes. |
+| 2.2 | **Record:** On normal codec probe, `103c:8f07` currently selects
+`ALC287_FIXUP_CS35L41_I2C_2`. The replacement selects
+`ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS` and updates the diagnostic
+name from “HP Agusta G7KX” to the retail model. The numeric match stays
+identical. |
+| 2.3 | **Record:** This is an incomplete hardware quirk. Both fixups
+call `cs35l41_fixup_i2c_two`; the replacement then chains to
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`, which configures the speaker LED
+through a codec coefficient and the microphone LED through GPIO.
+[Amplifier fixups](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:6726) · [LED
+chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:6966) |
+| 2.4 | **Record:** The change is surgical. The exact SSID match bounds
+the regression risk. The hardware question is whether another variant
+sharing that SSID has different LED wiring. The author raised that
+question during review. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 | Blame and release-tag ancestry place the per-PHY tables in
-`1ac61302dcd18` and the HT40 table in `80a3511d70e8f`, both first
-released in v2.6.31. The per-radio table arrived in `88de08348af8c`,
-first released in v6.19. The full proxy’s close-time table access is
-visible in `49d200deaa680`, first released in v4.7. All four commits are
-ancestors of local `HEAD`. |
-| 3.2 | The committed message has no `Fixes:` target. The **email**
-names `1da177e4c3f4` (`Linux-2.6.12-rc2`). I checked that commit: it is
-an ancestor, but it contains no `net/wireless/debugfs.c`. It cannot date
-the introduction of these tables. |
-| 3.3 | The latest local change to the file is the per-radio addition.
-Earlier nearby changes include locked debugfs wrappers (`b590b9ae1efc3`)
-and an HT40 reader return-type correction (`d776763f48084`). The
-candidate changes only the table initializers and stands alone. |
-| 3.4 | The path-limited author search found this candidate under
-`net/wireless` and a sibling mac80211 owner fix, `507b014f7f744`.
-`MAINTAINERS` lists Johannes Berg, the second signatory, as the cfg80211
-maintainer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
-| 3.5 | No prerequisite backport was identified. Local `HEAD` already
-has both macros, the HT40 table, the owner-aware proxy, and the module
-get/put helpers. The exact patch passes `git apply --check`. |
+| 3.1 | **Record:** `git blame` identifies `8dbbd39d0605b` as the commit
+that added the amplifier-only `8f07` entry. Ancestry checks place its
+first mainline release at v7.1: it is absent from v7.0 and present in
+v7.1-rc1. It is an ancestor of local `HEAD`. |
+| 3.2 | **Record:** There is no `Fixes:` target. Inspection of the
+blamed commit confirms its purpose was to add dual-amplifier support for
+HP laptops, including Agusta G7KX. |
+| 3.3 | **Record:** Recent local file history includes similar LED
+corrections for the HP ENVY 17 and OmniBook X Flip. The relevant
+prerequisite is `1c4f6202876a7`, which introduced the combined fixup for
+another HP OmniBook and records hardware testing on that model. It is an
+ancestor of local `HEAD`. |
+| 3.4 | **Record:** The path-limited author search found this submission
+in upstream HDA history and no earlier matching local HDA commit by
+Andrea Di Pietro. The author supplied firsthand hardware evidence.
+`MAINTAINERS` lists Takashi Iwai and Jaroslav Kysela for sound.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 | **Record:** The combined fixup and both LED callbacks already
+exist locally. The candidate is standalone for the LED defect. The
+separate amplifier-property change found during research is addressed
+below. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and hardware evidence
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
-one standalone v1, dated October 8, 2026. The exported thread contained
-one message. It showed no reviewer objection, requested change, or
-independent test result. [Matched thread](https://lore.kernel.org/all/20
-261008052936.555554-1-dungvn2345@gmail.com/) |
-| 4.2 | The author sent the patch to Johannes Berg and copied `linux-
-wireless`, `linux-kernel`, `stable`, and himself. Berg’s sign-off is in
-the commit. The thread contains no separate review reply. |
-| 4.3 | The submission itself contains the oops. A focused archive
-search for `ht40allow_map` and `full_proxy_release` found that same
-report. The number of affected installations is unverified. |
-| 4.4 | The author also submitted separate owner fixes for mac80211 and
-mac80211_hwsim. They concern different modules. Neither supplies code
-used by this patch. [mac80211 submission](https://patch.msgid.link/20261
-008052412.541780-1-dungvn2345@gmail.com) · [hwsim submission](https://pa
-tch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com) |
-| 4.5 | The original email explicitly includes `Cc:
-stable@vger.kernel.org` in its body. The stable-list searches found the
-author’s submission and no exact-subject discussion reply. The technical
-basis for inclusion is the verified lifetime defect. |
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID and found one
+revision, v1, submitted November 21, 2026. The author connected the
+retail model to “Agusta” using DMI and the amplifier firmware path. On
+November 22, Iwai agreed that Agusta was the platform codename and
+accepted the change. The two-message thread contains no objection,
+revision request, or stable nomination. [Original submission](https://pa
+tch.msgid.link/20261121174326.16369-1-andreadipietro084@gmail.com) ·
+[Maintainer reply](https://lore.kernel.org/linux-sound/878q2l6zz3.wl-
+tiwai@suse.de/) |
+| 4.2 | **Record:** `b4 dig -w` and the message headers identify Iwai
+and Kysela as direct recipients, with `linux-sound@vger.kernel.org`
+copied. Iwai replied. |
+| 4.3 | **Record:** The author reports that the replacement exposes and
+drives both `hda::mute` and `hda::micmute` on their own `8F07` machine.
+That verifies one affected machine. I found no independent LED test on
+this SSID. |
+| 4.4 | **Record:** The LED patch was a single submission. A separate
+commit, `85ef6509bfc1e`, supplies CS35L41 properties for a reported
+silent right speaker on the same SSID. Those property entries are absent
+locally. The LED callbacks operate on the Realtek codec, and the fixup
+dispatcher follows the LED chain independently of amplifier probe
+success. The speaker defect therefore does not block this LED backport.
+[Amplifier report](https://bugzilla.kernel.org/show_bug.cgi?id=222124) ·
+[Fixup dispatcher](/home/sasha/linux-
+cve/sound/hda/common/auto_parser.c:784) |
+| 4.5 | **Record:** Searches of the stable list by model and subsystem
+ID found no relevant stable-specific discussion, nomination, or
+objection. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 | The changed definitions are the `file_operations` initializers
-in `DEBUGFS_READONLY_FILE`, `DEBUGFS_RADIO_READONLY_FILE`, and
-`ht40allow_map_ops`. They produce six distinct tables. |
-| 5.2 | `wiphy_register()` calls `cfg80211_debugfs_rdev_add()`, which
-registers five files per PHY and one RTS file per configured radio.
-Their full `struct file_operations` type selects
-`debugfs_create_file_full()`, which installs the full proxy.
-[Registration](/home/sasha/linux-cve/net/wireless/core.c:1245) · [File
-creation](/home/sasha/linux-cve/net/wireless/debugfs.c:129) · [Proxy
-selection](/home/sasha/linux-cve/fs/debugfs/inode.c:459) |
-| 5.3 | `full_proxy_open_regular()` gets the real operations and calls
-`simple_open()`. That callback sets private data and leaves the proxy
-installed. On release, `fops_put()` drops the owner reference after the
-last access to the table. [Simple open](/home/sasha/linux-
-cve/fs/libfs.c:745) · [Proxy open and release](/home/sasha/linux-
-cve/fs/debugfs/file.c:415) |
-| 5.4 | The affected path is reachable from ordinary file operations. On
-final close, `fput_close_sync()` reaches `__fput()`, which invokes the
-proxy release callback. `wiphy_unregister()` removes the debugfs
-directory, but the release callback still consults the retained table.
-[Final close](/home/sasha/linux-cve/fs/file_table.c:615) · [VFS release
-dispatch](/home/sasha/linux-cve/fs/file_table.c:512) · [PHY
-teardown](/home/sasha/linux-cve/net/wireless/core.c:1375) |
-| 5.5 | ath10k has comparable debugfs tables pairing `simple_open` with
-`.owner = THIS_MODULE`. The candidate uses an established wireless-
-driver pattern. [ath10k example](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath10k/debug.c:201) |
+| 5.1 | **Record:** No functions are added or modified. The affected
+object is the quirk table consumed by `alc269_probe()`. |
+| 5.2 | **Record:** The HDA driver binds the codec and invokes its
+`.probe` callback. `alc269_probe()` passes `alc269_fixup_tbl` to
+`snd_hda_pick_fixup()` during device initialization. [HDA
+binding](/home/sasha/linux-cve/sound/hda/common/bind.c:124) · [Table
+lookup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458) |
+| 5.3 | **Record:** `cs35l41_fixup_i2c_two()` requests two I²C amplifier
+components. The chained speaker callback programs coefficient `0x0b`,
+bits 2–3. The microphone callback selects GPIO mask `0x04`. The generic
+HDA helpers register the two LED class devices. [Speaker
+callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:1629)
+· [Microphone callback](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1446) · [LED
+registration](/home/sasha/linux-cve/sound/hda/codecs/generic.c:3903) |
+| 5.4 | **Record:** Quirk selection happens at probe. During use, a
+successful userspace ALSA mixer write that changes a mute control
+produces a value notification. The ALSA LED layer updates the
+corresponding trigger. A user with mixer write access can exercise this
+path. [Mixer write](/home/sasha/linux-cve/sound/core/control.c:1394) ·
+[LED notification](/home/sasha/linux-cve/sound/core/control_led.c:216) |
+| 5.5 | **Record:** Five other HP SSIDs in the local table already
+select the same combined fixup: `8a2e`, `8a31`, `8be8`, `8d9c`, and
+`8d9f`. |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile independently reports 7.3.6. The local file’s blob is
-`f9e7fff1ef257`, the exact candidate preimage. [Kernel
-version](/home/sasha/linux-cve/Makefile:2) |
-| 6.2 | **Clean apply.** The full commit diff passed `git apply --check
---verbose`. Applying it to an isolated copy produced `63503dbd89385`,
-the exact upstream postimage. No adjustment is needed. |
-| 6.3 | The local source contains all three omissions, and the original
-module-mode object has zero `__this_module` relocations. File history
-and the current proxy code showed no equivalent local repair. |
+| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
+`1a0388846138e`. The target file matches `HEAD`, and line 7926 contains
+the original amplifier-only entry. [Local source](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:7926) |
+| 6.2 | **Record:** The upstream commit’s standard diff passes `git
+apply --check --verbose` with a 222-line offset. The supplied 20-line-
+context rendering fails with strict context because neighboring entries
+differ. It passes with `-C3`, retaining ten matching lines on each side.
+No source adjustment is needed. |
+| 6.3 | **Record:** A path-limited history search for the SSID found the
+original introduction. The live table still selects the old fixup, and
+the related local HP LED changes target other SSIDs. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 | **IMPORTANT** — cfg80211 is the wireless configuration
-subsystem. This particular defect is confined to its optional debugfs
-interface. [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:169) ·
-[Object selection](/home/sasha/linux-cve/net/wireless/Makefile:13) |
-| 7.2 | The latest 20 local `net/wireless` history entries include
-active regulatory, lifetime, and bounds fixes. The affected file has
-seen comparatively little churn since its per-radio addition. |
+| 7.1 | **Record:** ALSA HDA, Realtek ALC269-family codec driver.
+**PERIPHERAL** for this decision because the changed entry is specific
+to one hardware identifier. |
+| 7.2 | **Record:** The subsystem is active. The latest 20 local
+Realtek-driver commits include laptop LED, speaker, and microphone
+corrections, with multiple fixes dated November 10–23, 2026. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 | Affected builds have modular cfg80211, cfg80211 debugfs enabled,
-and module unloading enabled. The checkout’s existing `.config` has
-built-in cfg80211 and disables `CONFIG_CFG80211_DEBUGFS`. The source
-tree supports the affected configuration, which I used for the isolated
-object check. |
-| 8.2 | The file must remain open across an otherwise permitted module
-unload. A reader needs debugfs access, and ordinary unload requires
-`CAP_SYS_MODULE` and no dependent modules. An unprivileged reader cannot
-independently perform the unload. Trigger frequency is unverified.
-[Debugfs default permissions](/home/sasha/linux-
-cve/fs/debugfs/inode.c:33) · [Module removal checks](/home/sasha/linux-
-cve/kernel/module/main.c:812) |
-| 8.3 | **CRITICAL under the supplied oops criterion.** The documented
-outcome is a kernel-mode page fault during close. The source confirms
-the stale dereference. The report establishes an oops; it provides no
-evidence of privilege escalation or data corruption. |
-| 8.4 | **High benefit for affected builds, very low regression risk.**
-The fix prevents a reported kernel fault through an existing reference-
-counting contract. It adds three fields to initializers, introduces no
-locking, and changes no read or seek implementation. In built-in code,
-`THIS_MODULE` evaluates to null. [Definition of
-`THIS_MODULE`](/home/sasha/linux-cve/include/linux/init.h:174) |
+| 8.1 | **Record:** The affected population is users of the matching HP
+laptop with the ALC269-family driver enabled. Its Kconfig selects the
+Realtek library and generic HDA LED support. [Driver
+configuration](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/Kconfig:45) |
+| 8.2 | **Record:** The omission takes effect at normal codec probe and
+becomes visible during ordinary speaker or microphone mute changes.
+There is no timing or error-recovery condition. |
+| 8.3 | **Record:** **LOW** system severity, with a concrete functional
+consequence: users lose the hardware indication of speaker and
+microphone mute state. The documented LED defect concerns visual
+feedback. |
+| 8.4 | **Record:** The benefit is direct for affected owners, and
+regression risk is low. One exact-match entry gains already-used LED
+handling while retaining its amplifier setup. Testing of other possible
+variants sharing the SSID remains unverified. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for inclusion is the author’s fault trace, the
-matching local release path, exact source applicability, and the
-verified owner reference in every patched table. The limiting factors
-are configuration-specific exposure and privileged unload. Post-fix
-runtime behavior and incident frequency were not independently measured.
+**9.1 Record:** The evidence for backporting is the author’s exact-model
+hardware result, the verified local defect, an existing fixup with five
+local users, maintainer acceptance, and a successful apply check. The
+limits are the narrow hardware population, the lack of independent
+testing across possible SSID variants, and the absence of a local
+hardware rerun.
 
-**9.2 Record:** The six requested criteria, checked against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6).
+**9.2 Record:** The checked-out stable rules explicitly include hardware
+quirks among eligible user-visible fixes. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The get/put pairing is
-visible in source. Both objects compiled, and ELF inspection verified
-the intended change in all six tables. Testing was at object level. |
-| Fixes a real user-visible bug | **PASS** | The submission contains an
-oops on final close, consistent with the local source. |
-| Important issue | **PASS** | Kernel-mode page fault from use after
-module unload. |
-| Small and contained | **PASS** | One file, three insertions, zero
-deletions. |
-| No new features or APIs | **PASS** | Sets an existing owner field on
-existing operations. |
-| Applies to the local tree | **PASS** | Exact preimage, successful
-application check, exact postimage. |
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — both fixup chains were
+traced, and the author verified both LEDs on the exact model. |
+| Fixes a real user bug | **PASS** — the existing entry omits control of
+two physical indicators. |
+| Important enough for stable | **PASS** — a verified hardware quirk
+affecting routine mute-state feedback qualifies under the local rules. |
+| Small and contained | **PASS** — one table entry, `+1/−1`, in one
+driver. |
+| No new feature or API | **PASS** — reuses the existing fixup, ALSA
+triggers, and LED interfaces. |
+| Applies to this tree | **PASS** — the standard upstream diff passes
+the local apply check. |
 
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary crash fix.
+**9.3 Record:** The applicable exception is a hardware-specific audio
+codec quirk for an existing ID and driver.
 
-**9.4 Record:** Include the upstream change unchanged in the checked-out
-v7.3.6 tree.
+**9.4 Record:** Backport the one-line quirk correction to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the commit by subject in path-limited history and
-  read its full message and trailers with `git log` and `git show`.
-- **Phase 2.** Compared the Git blobs, numstat, three hunks, macro
-  expansions, and existing proxy error handling.
-- **Phase 3.** Ran line-limited blame, inspected the introducing
-  commits, checked ancestry against adjacent release tags and `HEAD`,
-  and searched bounded file, function, and author history. Checked the
-  email’s proposed `Fixes:` target with `git ls-tree`.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
-  the exported mbox and searched the wireless and stable archives.
-  Direct web fetches failed, including HTTP 403 responses. The b4
-  archive transport succeeded after its Python client was initialized
-  with the installed version’s configuration.
-- **Phase 5.** Semcode was unavailable. Traced registration, proxy
-  selection, get/put, teardown, close, and sibling implementations with
-  local source searches and direct reads.
-- **Phase 6.** Verified `HEAD`, Makefile version, preimage, clean
-  application, and postimage. The sandbox launcher initially failed
-  because `/tmp` had exhausted its inodes. The checks completed using an
-  isolated workspace directory, which was removed afterward. The
-  reviewed source still matched `HEAD`.
-- **Phase 7.** Read `MAINTAINERS`, Kconfig, Kbuild, and the latest 20
-  path-limited subsystem history entries.
-- **Phase 8.** Checked the local `.config`, unload capability and
-  reference checks, and built-in `THIS_MODULE` definition. Compiled
-  original and patched `debugfs.o` in isolated module mode. `readelf`
-  showed zero owner relocations before the patch and six afterward, one
-  at the owner field of each affected table.
-- **Phase 9.** Compared those results with the local stable rules.
-  **Unverified:** post-fix runtime testing, the number of affected
-  users, and trigger frequency.
+- **Phase 1.** Located the commit with a date- and path-limited subject
+  search on `origin/master`. Read its full message and trailers with
+  `git show` and verified upstream ancestry.
+- **Phase 2.** Checked the diff, `--numstat`, and `git diff --check`.
+  Read the old and new fixup descriptors and the exact-match
+  `SND_PCI_QUIRK` macro.
+- **Phase 3.** Blamed the SSID entry and combined descriptor, inspected
+  both originating commits, checked release and `HEAD` ancestry with
+  `git merge-base --is-ancestor`, and searched path-limited file and
+  author history. Cross-checked the maintainers against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
+  archived messages. Direct web access to lore failed, so stable-list
+  and related-patch searches used `lei`. Bugzilla’s HTML was access-
+  controlled, but its REST record and comments confirmed the separate
+  speaker report. Inspection of `85ef6509bfc1e` and its later boost-
+  value correction showed that both concern amplifier properties.
+- **Phase 5.** Semcode was unavailable. Traced binding, SSID selection,
+  fixup dispatch, the two LED callbacks, mixer writes, and LED
+  notifications in the local source. Enumerated all other uses of the
+  combined fixup in the quirk table.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version,
+  target-file equality with `HEAD`, SSID history, and standard and
+  extended-context patch application. All apply checks were read-only.
+- **Phase 7.** Read the driver Kconfig and Makefile and the latest 20
+  path-limited Realtek subsystem commits.
+- **Phase 8.** Cross-checked trigger, affected hardware, and severity
+  against the author’s report and the local probe and mixer paths. The
+  hardware result is the author’s; I did not build or run the patch
+  locally. Other variants sharing this SSID remain unverified.
+- **Phase 9.** Compared the verified scope, user impact, test evidence,
+  and apply result with the checked-out stable rules.
 
 **YES**
 
- net/wireless/debugfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/wireless/debugfs.c b/net/wireless/debugfs.c
-index f9e7fff1ef257..63503dbd89385 100644
---- a/net/wireless/debugfs.c
-+++ b/net/wireless/debugfs.c
-@@ -24,6 +24,7 @@ static ssize_t name## _read(struct file *file, char __user *userbuf,	\
- }									\
- 									\
- static const struct file_operations name## _ops = {			\
-+	.owner = THIS_MODULE,						\
- 	.read = name## _read,						\
- 	.open = simple_open,						\
- 	.llseek = generic_file_llseek,					\
-@@ -42,6 +43,7 @@ static ssize_t name## _read(struct file *file, char __user *userbuf,	\
- }									\
- 									\
- static const struct file_operations name## _ops = {			\
-+	.owner = THIS_MODULE,						\
- 	.read = name## _read,						\
- 	.open = simple_open,						\
- 	.llseek = generic_file_llseek,					\
-@@ -113,6 +115,7 @@ static ssize_t ht40allow_map_read(struct file *file,
- }
- 
- static const struct file_operations ht40allow_map_ops = {
-+	.owner = THIS_MODULE,
- 	.read = ht40allow_map_read,
- 	.open = simple_open,
- 	.llseek = default_llseek,
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 3d2238bf83f4e..3e66dbf960a64 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8138,7 +8138,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8ee4, "HP Bantie A6U", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+ 	SND_PCI_QUIRK(0x103c, 0x8ee5, "HP Bantie A6U", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+ 	SND_PCI_QUIRK(0x103c, 0x8ee7, "HP Abe A6U", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+-	SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX", ALC287_FIXUP_CS35L41_I2C_2),
++	SND_PCI_QUIRK(0x103c, 0x8f07, "HP OmniBook 7 Laptop 14-hg0xxx", ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8f0c, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8f0e, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8f2d, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_2),
 -- 
 2.53.0
 
