@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873870;
-	b=Wv/Gmet+mTRaPbUPP1AJOjTjpNfaMFikPeiLMnfK80BrNNtj3svEv40ezLOoziQgSnJw
-	 OgKJNgWBPZRXQwewB4iUh+fOYOfwi8fqi6CNQvXqUpRghrvvu7sLOfoDqdI4kyk/ip2vO
-	 rpnFPsG0zE5303br4lHDLOr19s8cgW2G0Yd4+wtjkD8b09fz7OoM8lD5/pAzKZ3yyMoWF
-	 b+/dlJkqITFkPTC5ICIzLVHqvEHHHJyxEJE/ocT5L8PgZVFip2qp/2mjpndRAAp8DWPZP
-	 C61ctjk5To1zGDdp6IepXIdbqb9rzSnnVj+onAAiIWH5dVKHlKiy7l++ghUSpK/okRw==
+	t=1797873863;
+	b=iQ4ET1cwuREmm8tCGDTHgWhuKDmlrsmhppDSMZdzHE1A28NfiGnZri6ZDxOH4Q5+3D+v
+	 JhWml1U632diXrEQngVdn3p8ZVXbgnhTBpYroBEa1CAvOXvyx9U9jlDS4T5D37JgAkS7s
+	 IUtEXqiplijX9zO2cUMXyag4o8rsBbptQBRRZjPCUkRnT+NnmIHtZnSvMhPyBmqA5FRWp
+	 0IZg+t/0tsB8V/frx2T72L1mHBcHq4DOY8FUFu+IM1Bb5SfxiUNHrVY+GNejvE7NaUYNT
+	 5egkWr5AXx+QeROiPZ0aDqKYHpwVkzwBYlEiPRy1k6dz39m0CW/god1Gx/TnwK1r5ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873863;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+Jvh8MMHzW4Pp1JCFS2w7wgQL/S1W89XiPYa6WexDw8=;
-	b=bil/teazHVn4M4LqV1pnFoO9vJtF5o++Q2YrYasU15/Zrf8flRCgy1FO664r/YSg7J6/
-	 1JxpOzY1RyIGq10W9x/+olQHDFAXuGX+dDN8YPP32GTyLwLPoXfvQJ4AL6QM3NQCFTtnc
-	 Wjtr/FFMqSh6OEcc/tWs2luJZYc4v0Gl0srVq1pZjIljjJXe+B+KnNYH6cpM+6ru+OhEg
-	 samR5ttz0IvkLajx0P9MZ3/q1OoqUNQ6gEa403eZoSbBKqaarYqtVAEs3N2oTHJTFxv1M
-	 kS4AsSbzys1M5LT0u+a+tFbCKZkHygyVD2s/hOmk3eRyX2yDoQyYca5/D/V0AxfBILw==
+	bh=YYaImqa9sLk7V5zeUsPdoBzTU9SLMwOKzyMBQHgrhKk=;
+	b=dNBGe1/2yG7JdlRCJ5QsshmYXwGkPG1UuZLGUy47VaPjI77U7FJO8s6K85+B2wEPKULC
+	 RYEYpwcFP3/3FXyJ2GcML3GUo9kgn8uKdTGe8T2c9V9ZdVvuPMq/jK7U2wjng3NvfLAdd
+	 2uwuLWwNmI329JZRidcKQujvtnuH90CtKrqHJPUjanWiOdiHFtb5WhOYXkPqjxd+AXDc5
+	 w7BhnfoFIbkPeSrBn5efMAArNSTP80Yla6Jx3NnjfXFIpz2PosUqvd7gOlT+EtB17VgIi
+	 Od7otoo9sHUBk1yKLysOrR3W14bX035wgV7S1D0eeHTRBGaSwVzyKOj4/T0XAKdojYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djPpnXWx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR5z3IZ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C1608683D;
-	Mon, 21 Dec 2026 17:24:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66E760730E6;
+	Mon, 21 Dec 2026 17:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djPpnXWx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135D71F000E8;
-	Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR5z3IZ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6491F000DC;
+	Mon, 21 Dec 2026 17:24:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873870;
-	bh=+Jvh8MMHzW4Pp1JCFS2w7wgQL/S1W89XiPYa6WexDw8=;
+	s=k20260515; t=1797873863;
+	bh=YYaImqa9sLk7V5zeUsPdoBzTU9SLMwOKzyMBQHgrhKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=djPpnXWxWvnuHRDqk/9YE6WRqSFYc1RUW5+X4T9sf15Lm1IXADwtoHBFNam989wD4
-	 owoPwQfgMemI4NN1MIoTAA7QQXRZPW0egdsxfFr905hn64tdvgSltcT6kTPiOIswCi
-	 r4ikoWDaQfFwtJuUb+8d/kVu/kcTFUwGlNv1HM52zCi8hvZgKE12Hr//UYWN+d2F15
-	 ONbXNMEOtrEIGJN0E6UlvS+Y0sQtUce3DyjstQhxPzm+sCtTW3WhIhRBuRuBo/W3ax
-	 Ww4sHneyyAG1/RQnXd8vFAItEK9n/1BpPV5XeSGCwcfEa0IeLtRqKSDAcydr5w1MX9
-	 HLOGJ6R2doDZg==
+	b=RR5z3IZ4Ao14128XZaskvbSxOIyGn1XFaFIHuvMZ8VZPAaXU1HvAOXAFxBxY286hm
+	 mQIbOgLUcI7QaTvx4PCa52VFVIKG205CqV75VOE/fuV/Z3aVEiMcU3MQ4V4PhBxMae
+	 XeFIrMJl9O2daNV/3sb0WHOTXx0wj3lI7rAmaubR/dAI51XmoPwwRFIpQ8BFDiz9jD
+	 oeVNrVCV4lVhTUKbaRjtEFxRK3uyV32Rsix6z0E2kjlmS+S+zNIkdgQIvRqvcZH/mz
+	 CNXDM4CA35TfLr/RtT4QJ7xnOCirj6E1Vo/kVUlxtH2kiE2bGLRi+EL+l0pUA4Weem
+	 ZfVGfcIOlaoSw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Zqiang <qiang.zhang@linux.dev>,
+	Alexander Aring <aahringo@redhat.com>,
+	David Teigland <teigland@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ccaulfie@redhat.com,
+	cluster-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: rt5682s: Move mclk acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:54:41 -0500
-Message-ID: <20261221171316.1184659-366-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dlm: wait for outstanding SRCU callbacks to complete in exit paths
+Date: Mon, 21 Dec 2026 11:54:38 -0500
+Message-ID: <20261221171316.1184659-363-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,303 +71,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Zqiang <qiang.zhang@linux.dev>
 
-[ Upstream commit c580cd416b684a4411a842010ce88bd114b75340 ]
+[ Upstream commit ed9b6a1296f10e4881d93dfe6d76013fbbaeee87 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind.  Getting
-the codec clock with devm_clk_get_optional(component->dev, ...) in the
-component probe chain therefore leaks a clk reference on every card
-bind/unbind cycle.
+The dlm_lowcomms_exit() and dlm_midcomms_exit() iterate over the
+srcu protected connection and node hash tables and hand each
+element to call_srcu() for deferred freeing (connection_release()
+and midcomms_node_release()). call_srcu() is asynchronous: the
+callbacks are invoked only after an SRCU grace period, which may
+happen after the exit function has already returned.
 
-Move the devm_clk_get_optional() to rt5682s_i2c_probe() so the clk
-reference is tied to the physical device lifetime.
+These exit functions are reached from exit_dlm() on module unload.
+Once they return, module teardown continues and the module text
+may be unloaded while call_srcu() callbacks are still pending. When
+such a callback finally runs, it executes freed module code and
+touches the static SRCU domains that are being torn down, resulting
+in a use-after-free.
 
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-13-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Add an srcu_barrier() after the call_srcu() loop in each exit function
+to wait for all outstanding callbacks of the respective SRCU domain to
+complete before returning. In dlm_midcomms_exit() the barrier is issued
+before dlm_lowcomms_exit() so that node callbacks are drained prior to
+tearing down the lower layer.
+
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+Acked-by: Alexander Aring <aahringo@redhat.com>
+Signed-off-by: Alexander Aring <aahringo@redhat.com>
+Signed-off-by: David Teigland <teigland@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c580cd416b684` to the checked-out Linux `v7.3.6` tree.**
-Each card bind that reaches the RT5682S clock lookup acquires another
-MCLK reference when the clock exists. Card unbind leaves that reference
-on the still-bound I²C device. The patch acquires MCLK once per codec
-probe, applies cleanly, and compiles with `CONFIG_COMMON_CLK` both
-enabled and disabled. RT5682S hardware testing remains unverified.
+The DLM module-unload path in this tree queues `call_srcu()` callbacks
+and returns without waiting. That is a use-after-free of module text and
+of the SRCU per-CPU callback lists, and it can also free DLM slab caches
+before callbacks posted from those SRCU handlers have run. The two-line
+`srcu_barrier()` fix belongs in v7.3.6.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: codecs: rt5682s`. The verb is **Move**. The
-stated intent is to acquire the codec master clock during I²C probe. |
-| 1.2 Tags | `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`
-· `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link: https://pa
-tch.msgid.link/20260923061305.4041197-13-chancel.liu@oss.nxp.com` ·
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are all four
-trailers. |
-| 1.3 Body | The author describes references accumulating across card
-bind/unbind cycles because `component->dev` belongs to the I²C codec.
-The message gives no affected version, crash trace, or measured user
-symptom. |
-| 1.4 Hidden fix | The subject sounds like code movement, but the body
-explicitly identifies a resource leak. Changing which probe performs the
-lookup changes how often the driver acquires the resource. |
+**Step 1.1.** Subsystem `dlm`, action "wait". The patch waits for
+outstanding SRCU callbacks in `dlm_lowcomms_exit()` and
+`dlm_midcomms_exit()` before those functions return.
 
-### Phase 2 — Diff
+**Step 1.2.** Tags present:
+- `Signed-off-by: Zqiang <qiang.zhang@linux.dev>` (author)
+- `Acked-by: Alexander Aring <aahringo@redhat.com>` (DLM maintainer)
+- `Signed-off-by: Alexander Aring <aahringo@redhat.com>`
+- `Signed-off-by: David Teigland <teigland@redhat.com>` (DLM maintainer)
+- No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Link:`. Absence
+  of those tags is expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/rt5682s.c`, with **7
-insertions and 5 deletions** across two functions. |
-| 2.2 Hunks | `rt5682s_dai_probe_clks()` drops the optional MCLK lookup
-and its error check. It still registers the DAI clocks and initializes
-LRCK. `rt5682s_i2c_probe()` gains the same lookup and error check after
-regmap setup and before regulator acquisition, under
-`CONFIG_COMMON_CLK`. Both changes affect initialization. |
-| 2.3 Mechanism | The managed clock helper adds a devres record to the
-codec device on every successful lookup. A real clock also gains a
-consumer handle and a clock-core reference. The old component-probe path
-can repeat while those resources remain live. |
-| 2.4 Quality | The device, clock name, optional-clock semantics, and
-error propagation are preserved. The meaningful timing change is that a
-lookup error, including `-EPROBE_DEFER`, now stops I²C probe before
-regulator setup. The patch changes no locking, clock rates, or public
-interfaces. |
+**Step 1.3.** `dlm_lowcomms_exit()` and `dlm_midcomms_exit()` walk the
+SRCU-protected connection and node hashes and pass each object to
+`call_srcu()` (`connection_release()`, `midcomms_node_release()`).
+`call_srcu()` is asynchronous. Both exits are reached from `exit_dlm()`
+on `rmmod`. After they return, module teardown continues and the module
+text can be unmapped while the callbacks are still pending. A late
+callback then executes freed module code and touches SRCU state that is
+being torn down. The fix adds `srcu_barrier()` after each `call_srcu()`
+loop. The node barrier runs before `dlm_lowcomms_exit()` so node
+callbacks finish before the lower layer is torn down.
 
-### Phase 3 — Git history
+**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
+failure mode is use-after-free on module unload.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `bdd229ab26be9` introduced the driver and its component-
-probe `devm_clk_get()` in the v5.16 development cycle. `17cf9faeba463`
-later converted it to `devm_clk_get_optional()` in place. Both commits
-are ancestors of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes:` trailer. Inspection of the original
-driver and the helper conversion establishes that the lifetime mismatch
-predates the conversion. |
-| 3.3 File history | Local changes include jack-work shutdown
-(`4771f7d61e069`) and clock-provider error propagation
-(`3ff810b9bebe5`). Neither moves or releases MCLK. The candidate belongs
-to a codec-wide series. |
-| 3.4 Author | Chancel Liu is a recurring ASoC contributor. Local
-history includes `fsl-asoc-card` clock management and `fsl_sai` resume
-fixes. `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown
-among the ASoC maintainers. |
-| 3.5 Prerequisites | The local driver already has the clock field,
-helper, configuration guard, and I²C callback. The patch applies and
-compiles independently of the other series members. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list review
+**Step 2.1.** Two files, two insertions, no deletions.
+- `fs/dlm/lowcomms.c`: `srcu_barrier(&connections_srcu)` at the end of
+  `dlm_lowcomms_exit()`
+- `fs/dlm/midcomms.c`: `srcu_barrier(&nodes_srcu)` in
+  `dlm_midcomms_exit()`, after the read-side unlock and before
+  `dlm_lowcomms_exit()`
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched patch **12/21**. It found v1 on
-September 21 and v2 on September 23, 2026. Both revisions and the commit
-have identical patch IDs. Cezary Rojewski requested the `codecs:`
-subject prefix and gave his review. No technical objection or stable
-nomination appeared in the patch-specific replies found.
-[Review](https://lists.openwall.net/linux-kernel/2026/09/21/2686) · [v2
-submission](https://patch.msgid.link/20260923061305.4041197-13-
-chancel.liu@oss.nxp.com) |
-| 4.2 Reviewers | `b4 dig -w` confirmed recipients included Realtek
-maintainer Oder Chiou, ASoC maintainers Mark Brown and Liam Girdwood,
-Intel ASoC maintainer Cezary Rojewski, `linux-sound`, and `linux-
-kernel`. Rojewski supplied the review trailer. |
-| 4.3 Bug report and testing | The author explicitly says the individual
-codec fixes came from code analysis. Repeated bind/unbind testing
-confirmed the pattern on **WM8962**. The author had no RT5682S hardware
-for this test. No independent RT5682S report or affected-user count was
-found. [Series cover letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The series applies lifetime fixes to multiple codec
-drivers. The RT5682S patch touches only its own driver and uses existing
-local APIs. |
-| 4.5 Stable discussion | Scoped `lei` searches of the stable archive
-returned no matching RT5682S MCLK or card-unbind discussion. |
+Single-subsystem, surgical change.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.2.** Before: each exit drops its `srcu_read_lock` and returns
+while `call_srcu()` callbacks are still queued. After: each exit waits
+until every callback already queued on that `srcu_struct` has finished.
+The node domain is drained first, then the connection domain. Normal I/O
+paths are unchanged. The affected paths are module exit and the
+`init_dlm()` error path, both process context.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two modified functions are
-`rt5682s_dai_probe_clks()` and `rt5682s_i2c_probe()`. |
-| 5.2 Callers | `rt5682s_probe()` calls the DAI clock helper as the ASoC
-component’s `.probe` callback. The I²C core independently invokes
-`rt5682s_i2c_probe()` through the codec’s `i2c_driver.probe`. |
-| 5.3 Callees and ownership | The codec registers its component with
-`&i2c->dev`, which ASoC stores in `component->dev`. Card removal invokes
-`rt5682s_remove()`, which resets the codec. The I²C core releases the
-codec’s devres group on driver removal or failed I²C probe. [Component
-allocation](file:///home/sasha/linux-cve/sound/soc/soc-component.c) |
-| 5.4 Reachability | The Intel SOF RT5682 machine driver supports
-RT5682S and registers its card on a separate platform device. Card bind
-reaches `soc_probe_link_components()` → `soc_probe_component()` →
-`snd_soc_component_probe()` → `rt5682s_probe()`. The machine driver's
-owner-writable sysfs bind/unbind attributes provide an administrative
-path to this lifecycle. |
-| 5.5 Similar code | The sibling RT5682 I²C driver already acquires MCLK
-in bus probe. Local RT5640, RT5616, and RT5514 drivers show the
-component-probe pattern addressed by separate patches in the series.
-[RT5682 sibling](/home/sasha/linux-
-cve/sound/soc/codecs/rt5682-i2c.c:280) |
+**Step 2.3.** Memory safety / module-unload UAF, plus a slab-lifetime
+bug. `midcomms_node_release()` calls `dlm_send_queue_flush()`, which
+posts `call_rcu()` for `dlm_mhandle` objects. `exit_dlm()` then calls
+`dlm_memory_exit()`, whose `rcu_barrier()` runs only after
+`dlm_midcomms_exit()` returns. Without the SRCU barrier, those
+`call_rcu()` callbacks may not exist yet when `rcu_barrier()` runs, so
+`kmem_cache_destroy()` of `mhandle_cache` and `msg_cache` can race with
+`dlm_free_mhandle()` / `dlm_free_msg()`.
 
-### Phase 6 — Applicability to this checkout
+**Step 2.4.** The fix matches `Documentation/RCU/rcubarrier.rst`: after
+the last `call_srcu()`, call `srcu_barrier()` on that same `srcu_struct`
+before the module exits. The read-side lock is dropped first, so the
+barrier cannot wait on a grace period this thread is holding.
+`connection_release()` only `kfree`s. `midcomms_node_release()` flushes
+the send queue and `kfree`s; it does not wait for the exit path.
+`srcu_barrier()` sleeps (`mutex` + `wait_for_completion`), which is
+legal in `module_exit` and in the init error path. No new API, no data-
+structure change. Regression risk is low.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, commit
-`1a0388846138e`. The lookup is still in component probe. [Local
-lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5682s.c:2850) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-second hunk matched with a 22-line offset. Applying the original patch
-to a temporary copy required no edits. |
-| 6.3 Equivalent fix | File history and direct inspection of component
-removal, card cleanup, and I²C teardown found no equivalent MCLK
-lifetime fix in this checkout. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1.** `git blame` on this tree:
+- `call_srcu()` in `dlm_lowcomms_exit()` comes from `6f0b0b5d7ae704`
+  ("fs: dlm: remove dlm_node_addrs lookup list", Alexander Aring,
+  2022-11-21).
+- `call_srcu()` in `dlm_midcomms_exit()` and `midcomms_node_release()`
+  come from `63e711b0816097` ("fs: dlm: create midcomms nodes when
+  configure", 2023-08-10).
+- The surrounding `hlist_for_each_entry_srcu()` calls are from
+  `a1ed04430f8053` (2026-05-08), which is already in this tree. The
+  patch context matches that code.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The affected code
-belongs to one Realtek ASoC codec driver. |
-| 7.2 Activity | The latest 20 local `sound/soc/codecs/` commits include
-active work on power-down handling, runtime PM during unbind, and MCLK
-gating. The RT5682S lookup itself dates to the original driver. |
+**Step 3.2.** No `Fixes:` tag. The introducing commits above are in this
+checkout (they show up in `git blame` of `HEAD`).
 
-### Phase 8 — Impact and risk
+**Step 3.3.** Recent history of these files is ordinary DLM maintenance
+(send-queue ordering, debugfs init, SRCU iterator lockdep). Nothing in
+this tree adds `srcu_barrier()` on these domains. The patch is
+standalone, not "patch X/Y".
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the RT5682S I²C driver with
-`CONFIG_COMMON_CLK=y`. The codec’s DT binding explicitly supports an
-input named `mclk`. |
-| 8.2 Trigger | Another card bind reaches clock setup while the codec
-I²C driver remains attached. This is a card-lifecycle operation. The
-verified manual path requires owner-write access to driver sysfs
-attributes. No unprivileged trigger or field frequency was established.
-|
-| 8.3 Severity | **MEDIUM.** Each successful lookup of a supplied MCLK
-retains another reference until codec-driver teardown. Even when the
-optional clock is absent, this tree’s helper adds a devres record for
-the successful `NULL` result. No crash, OOM, or audio outage was
-verified. |
-| 8.4 Trade-off | **Moderate benefit, low risk.** The patch prevents
-cumulative retention at a verified call site with a small, independently
-buildable change. The principal uncertainty is hardware behavior with
-the earlier lookup. DAI clock-provider registration still runs at
-component probe, so this finding is specific to MCLK acquisition. |
+**Step 3.4.** Zqiang is an RCU developer. Both DLM maintainers in
+`MAINTAINERS` (Alexander Aring and David Teigland) signed off.
 
-### Phase 9 — Stable decision
+**Step 3.5.** `srcu_barrier()` is already declared in
+`include/linux/srcutree.h` and `EXPORT_SYMBOL_GPL` from
+`kernel/rcu/srcutree.c`. `DEFINE_STATIC_SRCU(connections_srcu)` and
+`DEFINE_STATIC_SRCU(nodes_srcu)` already exist. No prerequisite commit
+is required. Paul McKenney's later comment on `DEFINE_SRCU()`
+(`2a20fcf8bd8f`, mentioned on the list) is documentation only and is not
+in this tree; the DLM fix does not depend on it.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the local ownership and call paths demonstrate
-repeated retention, the original diff applies, both clock configurations
-compile, and the patch received subsystem review. **Against:** the
-affected path is limited to card binding, and the lookup moves earlier.
-**Unresolved:** RT5682S runtime validation and field incidence. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for source
-verification and local compile testing, with the hardware limit above.
-**2. Real bug — PASS** for demonstrated resource retention. **3.
-Important issue — PASS** for a repeatable kernel resource leak of
-moderate severity. **4. Small and contained — PASS** for one file,
-+7/−5. **5. No new feature or API — PASS. 6. Applies locally — PASS** by
-direct application and compilation. |
-| 9.3 Exceptions | No exception is needed. This qualifies as a resource-
-lifetime fix. |
-| 9.4 Decision basis | The local tree contains the bug, and the
-candidate removes the repeated acquisition without needing companion
-patches. |
+## Phase 4: Mailing list
 
-### Verification
+The original posting is [lore/patchew `20260901091836.16906-1-
+qiang.zhang@linux.dev`](https://patchew.org/linux/20260901091836.16906-
+1-qiang.zhang@linux.dev/) (1 Sep 2026). One revision; the committed diff
+is that patch.
 
-- **Phase 1.** Matched the subject to `c580cd416b684` and read the full
-  Git commit object. Its body and four trailers match the supplied
-  candidate.
-- **Phase 2.** `git show --numstat --patch` established the line count
-  and both hunks. Read the complete clock helper, registration path, I²C
-  probe, and guarded `mclk` field.
-- **Phase 3.** Ran line-scoped `git blame`, inspected both historical
-  implementations, and used `git merge-base --is-ancestor` against
-  `HEAD` and release boundaries. Path-limited file, subject, and author
-  histories established the related changes. Checked maintainer roles in
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches
-  failed and some `b4` thread requests returned HTTP 503. `lei`
-  retrieved the individual submissions, review, and cover letter. `git
-  patch-id --stable` returned `b2c489b8e447` for both submissions and
-  the commit. Separate stable-archive queries returned no matches.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced the SOF machine driver, card bind/unbind, codec
-  callbacks, sysfs permissions, and I²C devres cleanup. Checked sibling
-  codec acquisition sites. [Card bind](/home/sasha/linux-
-  cve/sound/soc/soc-core.c:2063) · [Codec removal](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5682s.c:2880) · [I²C
-  teardown](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:623)
-- **Phase 6.** Checked the release tag and Makefile version, compared
-  the local file with the upstream parent, and dry-applied the patch.
-  Built the patched `rt5682s.o` in two isolated x86-64 configurations
-  with `CONFIG_SND_SOC_RT5682S=m`. Both builds exited successfully.
-  `objdump` located the sole `devm_clk_get_optional` call in
-  `rt5682s_i2c_probe()` with common clocks enabled. `nm` confirmed the
-  reference was absent with common clocks disabled. The checkout’s codec
-  source still matched `HEAD` afterward.
-- **Phase 7.** Inspected codec Kconfig, Makefile, maintainer coverage,
-  and the 20 most recent path-limited codec commits.
-- **Phase 8.** Checked `clk_get_optional()`, `__devm_clk_get()`,
-  `clk_hw_create_clk()`, and the release callback. These establish the
-  `NULL` case, devres allocation, real-clock reference increment, and
-  eventual `clk_put()`. [Managed clock acquisition](/home/sasha/linux-
-  cve/drivers/clk/clk-devres.c:22) · [Clock reference
-  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261)
-- **Phase 9.** Checked the local stable rules against the diff,
-  applicability check, and build results. RT5682S hardware behavior,
-  field frequency, and system-level failure remain **unverified**.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+Review:
+- Alexander Aring first argued that `DEFINE_STATIC_SRCU()` plus
+  `srcu_module_going()` already waits, and asked for a revert.
+- Zqiang pointed at `cleanup_srcu_struct()` in this tree, which warns
+  and leaks if callbacks are still queued ("Forgot srcu_barrier()"), and
+  at `dlm_memory_exit()`'s `rcu_barrier()` needing the SRCU callback to
+  have already posted its `call_rcu()`s.
+- Paul McKenney confirmed that `cleanup_srcu_struct()` does not itself
+  drain `call_srcu()` callbacks, and that a module `DEFINE_SRCU()`
+  passed to `call_srcu()` must call `srcu_barrier()` before exit.
+- Alexander then agreed on both the slab ordering for `nodes_srcu` and
+  the API requirement for `connections_srcu`, and sent `Acked-by`.
+
+No NAK remains. No stable nomination appears in the thread. Recipients
+included the DLM maintainers, `gfs2@lists.linux.dev`, and
+`rcu@vger.kernel.org`.
+
+## Phase 5: Call graph
+
+Modified functions: `dlm_lowcomms_exit()`, `dlm_midcomms_exit()`.
+
+Callers, from this tree:
+- `dlm_lowcomms_exit()` is called only from `dlm_midcomms_exit()`.
+- `dlm_midcomms_exit()` is called from `exit_dlm()` (`module_exit`) and
+  from the `init_dlm()` failure path (`fs/dlm/main.c`).
+
+`exit_dlm()` order is `dlm_midcomms_exit()` then `dlm_memory_exit()`.
+`dlm_memory_exit()` does `rcu_barrier()` and then `kmem_cache_destroy()`
+of `mhandle_cache` and `msg_cache`. `dlm_free_mhandle()` /
+`dlm_free_msg()` are `kmem_cache_free()` into those caches.
+`dlm_mhandle_release()` (the `call_rcu` callback) calls
+`dlm_lowcomms_put_msg()` and `dlm_free_mhandle()`. `dlm_msg_release()`
+only drops a page kref and calls `dlm_free_msg()`; it does not touch the
+connection object.
+
+Module core (`kernel/module/main.c`) runs `mod->exit()` and only then
+`MODULE_STATE_GOING`. `srcu_module_going()` then calls
+`cleanup_srcu_struct()` and `free_percpu()` on the module's SRCU per-CPU
+data. That notifier runs after `exit_dlm()` returns, so a barrier inside
+the exit is what makes the callbacks finish before that teardown.
+
+The path is reached by `rmmod dlm` (`CAP_SYS_MODULE`) and by a failed
+module init. It is not a syscall hot path.
+
+The same `call_srcu()` pattern also exists in `dlm_lowcomms_close()` and
+`dlm_midcomms_close()`. `srcu_barrier()` waits for every callback
+already queued on that domain, including those, not only the ones queued
+in the exit loop.
+
+## Phase 6: This tree
+
+`git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`,
+`SUBLEVEL = 6`).
+
+The buggy code is present. `dlm_lowcomms_exit()` ends at
+`srcu_read_unlock(&connections_srcu, idx)` with no barrier.
+`dlm_midcomms_exit()` does the same for `nodes_srcu` and then calls
+`dlm_lowcomms_exit()`. `git log --grep` on `fs/dlm` found no commit with
+this subject. There is no `srcu_barrier` anywhere under `fs/dlm`.
+
+The hunks match the current functions, including
+`hlist_for_each_entry_srcu()`. They should apply with a line-offset
+only. No earlier fix for this bug is in the tree. The bug dates from the
+2022/2023 commits above, long before 7.3.
+
+## Phase 7: Subsystem
+
+`fs/dlm/` is the Distributed Lock Manager used by clustered storage
+(GFS2 and userspace DLM). Criticality is important for cluster nodes,
+not universal. The subsystem is actively maintained; this particular bug
+has been present since 2022/2023.
+
+## Phase 8: Impact and risk
+
+Affected users are systems that load `CONFIG_DLM` (depends on `INET`,
+`SYSFS`, `CONFIGFS_FS`) and unload the module, which is normal when
+stopping a cluster. An unprivileged user cannot `rmmod`.
+
+Trigger: unload while a connection or midcomms node is still hashed, or
+while a `call_srcu()` from `dlm_*_close()` has not finished. Cluster
+shutdown does both. It is not a one-instruction race window;
+`call_srcu()` is defined to return before the callback runs.
+
+Failure mode when it hits:
+- `cleanup_srcu_struct()` hits the "Forgot srcu_barrier()" `WARN_ON` and
+  returns early, then `srcu_module_going()` still `free_percpu()`s the
+  per-CPU `srcu_data` that holds those callbacks.
+- The callback later runs in unmapped module text (`connection_release`
+  / `midcomms_node_release`).
+- `dlm_memory_exit()` can destroy `mhandle_cache` and `msg_cache` before
+  the `call_rcu()` work posted from `midcomms_node_release()` has run,
+  so the RCU callback `kmem_cache_free()`s into a destroyed cache.
+
+Severity is high: kernel warning plus use-after-free and slab use-after-
+destroy on module unload. Privileged trigger, but a deterministic crash
+on a real cluster shutdown path.
+
+Benefit is high for DLM users. Risk is very low: two lines, existing
+exported helper, process context, lock dropped first, maintainer ack
+after RCU review.
+
+## Phase 9: Synthesis
+
+For backporting: real unload UAF and slab lifetime bug; two lines;
+matches the documented `srcu_barrier()` contract; both DLM maintainers
+accepted it; Paul McKenney confirmed the API requirement; the buggy code
+and `srcu_barrier()` both exist in v7.3.6; the patch context matches
+this tree.
+
+Against: trigger requires `CAP_SYS_MODULE`; the first review mail
+doubted it. That doubt was withdrawn, and the ack is on the patch that
+was applied. No dependency is missing here.
+
+Stable-rules checklist:
+1. Obviously correct and tested: PASS. Standard barrier placement;
+   maintainer ack after review by the RCU maintainer.
+2. Fixes a real bug: PASS. Pending `call_srcu()` across `module_exit`,
+   confirmed in this tree's exit and module-notifier order.
+3. Important: PASS. Use-after-free and slab use-after-destroy, severity
+   high.
+4. Small and contained: PASS. Two insertions, two functions, one
+   subsystem.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Same functions, same call sequence,
+   `srcu_barrier()` already exported.
+
+Not a device-ID, quirk, DT, build, or documentation exception. It
+qualifies as a normal bug fix.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message. No
+  `Fixes:`, `Reported-by`, `Cc: stable`, or `Link:`.
+- [Phase 2] Compared the diff with `fs/dlm/lowcomms.c`
+  `dlm_lowcomms_exit()` and `fs/dlm/midcomms.c` `dlm_midcomms_exit()`.
+  Current code matches the pre-change side. Read `connection_release()`,
+  `midcomms_node_release()`, `dlm_send_queue_flush()`,
+  `dlm_mhandle_release()`, `dlm_msg_release()`.
+- [Phase 2] `srcu_barrier()` sleeps via `mutex_lock` and
+  `wait_for_completion` (`kernel/rcu/srcutree.c`). Callers are
+  `module_exit` and init error path.
+- [Phase 3] `git blame -L 1965,1985 -- fs/dlm/lowcomms.c` and `-L
+  1153,1183 -- fs/dlm/midcomms.c`: `call_srcu()` from `6f0b0b5d7ae704`
+  and `63e711b0816097`. `git show -s` of those commits.
+- [Phase 3] `srcu_barrier` is `EXPORT_SYMBOL_GPL` and declared in
+  `include/linux/srcutree.h`. The McKenney comment text is not in this
+  header.
+- [Phase 4] Web search and the patchew thread
+  `20260901091836.16906-1-qiang.zhang@linux.dev`. Read the full thread:
+  initial objection, Paul McKenney's reply, Zqiang's `rcu_barrier`
+  argument, Alexander Aring's ack. `b4 dig` was not used because this
+  checkout has no SHA for the commit.
+- [Phase 5] `git grep` of `dlm_midcomms_exit` / `dlm_lowcomms_exit`:
+  only `fs/dlm/main.c` and `dlm_midcomms_exit()` itself. Read
+  `exit_dlm()`, `dlm_memory_exit()`, `delete_module` path at
+  `kernel/module/main.c` lines 862–865, `srcu_module_going()`, and
+  `cleanup_srcu_struct()` (the "Forgot srcu_barrier()" return).
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Source has the
+  `call_srcu()` loops and no `srcu_barrier` under `fs/dlm`. `git log
+  --grep="wait for outstanding SRCU" -- fs/dlm` returned nothing.
+- [Phase 7] `MAINTAINERS` lists Alexander Aring and David Teigland for
+  `fs/dlm/`. `fs/dlm/Kconfig` is `tristate` "Distributed Lock Manager
+  (DLM)".
+- [Phase 8] `Documentation/RCU/rcubarrier.rst` requires `srcu_barrier()`
+  before unload when the module uses `call_srcu()`.
+- UNVERIFIED: no local SHA, so `git merge-base --is-ancestor` was not
+  run. Absence was checked by source and path-limited log instead. No
+  syzbot report or crash log was attached to the thread; severity is
+  from the code path, not from a captured oops.
 
 **YES**
 
- sound/soc/codecs/rt5682s.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ fs/dlm/lowcomms.c | 1 +
+ fs/dlm/midcomms.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
-index 7a196fab623a9..034ca93a012ba 100644
---- a/sound/soc/codecs/rt5682s.c
-+++ b/sound/soc/codecs/rt5682s.c
-@@ -2846,11 +2846,6 @@ static int rt5682s_dai_probe_clks(struct snd_soc_component *component)
- 	struct rt5682s_priv *rt5682s = snd_soc_component_get_drvdata(component);
- 	int ret;
- 
--	/* Check if MCLK provided */
--	rt5682s->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5682s->mclk))
--		return PTR_ERR(rt5682s->mclk);
--
- 	/* Register CCF DAI clock control */
- 	ret = rt5682s_register_dai_clks(component);
- 	if (ret)
-@@ -3130,6 +3125,13 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
- 		return ret;
+diff --git a/fs/dlm/lowcomms.c b/fs/dlm/lowcomms.c
+index abe9ae4c643fa..277aefd3c3d85 100644
+--- a/fs/dlm/lowcomms.c
++++ b/fs/dlm/lowcomms.c
+@@ -1982,4 +1982,5 @@ void dlm_lowcomms_exit(void)
+ 		}
  	}
+ 	srcu_read_unlock(&connections_srcu, idx);
++	srcu_barrier(&connections_srcu);
+ }
+diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
+index 8964164600d2d..0454315244945 100644
+--- a/fs/dlm/midcomms.c
++++ b/fs/dlm/midcomms.c
+@@ -1178,6 +1178,7 @@ void dlm_midcomms_exit(void)
+ 		}
+ 	}
+ 	srcu_read_unlock(&nodes_srcu, idx);
++	srcu_barrier(&nodes_srcu);
  
-+#ifdef CONFIG_COMMON_CLK
-+	/* Check if MCLK provided */
-+	rt5682s->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5682s->mclk))
-+		return PTR_ERR(rt5682s->mclk);
-+#endif
-+
- 	for (i = 0; i < ARRAY_SIZE(rt5682s->supplies); i++)
- 		rt5682s->supplies[i].supply = rt5682s_supply_names[i];
- 
+ 	dlm_lowcomms_exit();
+ }
 -- 
 2.53.0
 
