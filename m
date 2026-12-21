@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876066;
-	b=jc5FG0unSO/ugTj823JO8xiwypvNn/USn5rsdQ6RCbzDhN30MKG9wAA9g5/MNTcZ2OMI
-	 ieOVGPVRhkuvqFQXJJP7gHfqv1AG3dffu/p81uXWD9vTgeKI8ciGGWIvW4JHuVCxWPz+P
-	 lzB1hoHXLWxIncr1H8YhUSZmc677VVx11jlJSmWwLoAiLwBQSi3OYBYZgweAQjveGjdXU
-	 uTlRNu4ne/lEyCpgsr6kIkuACjz5tsia/vDPLicXFc2feD3H2HklrMxgRxjuVRwseWeq5
-	 Nu+Uv9CBm36DiiqCYiC4cSHo1bskUzoxPz6XhrLLW/Pn+KeTtLyPhPmZAOGga8/3aeA==
+	t=1797876075;
+	b=p4U0zTXRFYA0Wiovq2oITMRr0/FcTGFXBe6mddnc6MsY1GySshAfIo5mJbNdoRyIDiqn
+	 hIZK5+74C5tFGLDIQcZsq9gbRWAq1PrklYpNgIp9aqTlJq+SiDCACJulnsMvK0r7AbX8/
+	 UuUm9m1ZvRdUEP81q1HpRhSxmyR7gd1RpnKkS5LIymWRBT0JaQ2vzMxb81w9V0rxjDY9B
+	 X3l3mVjr8Yl/W0aJu+w+X4HpkjtbRVVjzN+oISChzWI6EsNHxh3AlmCsXes4hjgHFrgbo
+	 1acEt6SW+msx3jNFOivkTfSc6VvHweHT0PVRJrCfEoK5Bm9fUp05XZzN+RjT7oJG+Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876075;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Debian-User;
-	bh=4a4+eP6uADg7HwSMTQB/8cx3Q8GmCD4zrMPzn0OMins=;
-	b=2g4zTApSMuGMs/GKoiRHyBfx7Tnq525X7r5n8Hi98OXFb9tAvUWe/+xUat6VqsY6o0XI
-	 xDReJ2pX9E9g1wEmpfvQ8+LoAKWIsnnmEUJTqa7LAAvb7VFOHRIbmQXZwpu4xuu5ScEb2
-	 37Kk2pNDmED8TUIt2QxMuaG2ul4lb7gglbdKtTOAkE7Tn05lDNLSAYKhb+eDDH8vNi3xU
-	 pHUu8dUjhwgKVQ5m5wHvG4vlPzhaY1sAe99K4gx33ZVweBu4YgNZKVrCze+3PBcCJrt/6
-	 nOJWDOoo3BYtp+wdOhjaLMvM7+jTG9u9ZN18AuvXPuhOoH/vX2vcRSJGnbcHswjr5Ew==
+	bh=avjVvrPSVGjFL+itLKc8TJmWBXa9Vux/jDoI3837Tw8=;
+	b=cgm5HjKWS8adZYsYJnPwbitJFAX78qhx3AKFnnXfHcqjr+gr3xBlDIBsScnB3eQbvdz1
+	 OKMhTMJAVDk5QzkLv5EW72A/BAed5bP7WXXtC5GJ6vQgrpjsVY9Tk2iCinNYR3zAl86Wr
+	 KjERHBuavZ9L/VqgR09K/OhPWEGoBu+QP6iD4L539ImiJsYA/SoS1S4OUvY4mZb41QU+O
+	 Tj8s0HvctZha/5xWOS6FxQangNUua1pyjSVlC45QvogLChC/OQN6hdTWQ25ZlJiJfKQ5Z
+	 ISmxuq2WiTO0ufs7xSUsXDS7hVEnt5mxIftWvl1Amly1zlUZ/keoGnzkWPtrc2Mwuog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
 	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=g0D8S8cs;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=jDDr6BeN;
 	arc=none smtp.remote-ip=82.195.75.108
 Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C0B606A687;
-	Mon, 21 Dec 2026 18:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C0B606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D14606A687;
+	Mon, 21 Dec 2026 18:01:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52D14606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=g0D8S8cs
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=jDDr6BeN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
 	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=4a4+eP6uADg7HwSMTQB/8cx3Q8GmCD4zrMPzn0OMins=; b=g0D8S8csSci7ZjkPzLEfbyGsqV
-	HrB5ZrQ8JJNSSHHnGDIyoiTq0vbauoes7jNmk96PRr6v+jlyJpWJEknU7Q4aIb0HhKPCyWgKGlLwq
-	cPnLWXaNxHkoEq10Q62tht09rsW+Zuw+evq9LQ4aTgbierMETQgkVM2ZcYjwCYaTsgZdho0bK2ezP
-	QOFh6EkMSTPb/4ENXmCZMZkMcqBxIJMFDinL+4nzixSMe2/D/SiZWl5HD/VeolULhQAr1kpaFigeN
-	KRYUbDVjRvSpaJ901uGfgzlb3QNWxVR6gCHhjwZhrJhz7OAu0Do1RWwf6Mkv17GREsOkYig8VpZ5n
-	FL4UL1MA==;
+	bh=avjVvrPSVGjFL+itLKc8TJmWBXa9Vux/jDoI3837Tw8=; b=jDDr6BeNvKGW29G5IyZpzstKp6
+	iF1+gdlCzP+O/O8NfTe7A+64UQchm0QliCNBVWrRq4t4kYSry4j41KcOj2v+C/3P4S6HAU0b1QZGT
+	gKCg3LMN/6ZfZWuNjo/0s4EKwpNL/vz6ySsCyHewyuT97ENvvxZsDMZPkESlwpNowPAaTTGwunTaO
+	PtTTEy2H6PNnNp7eB7p1kZRptzOvba1EZUEhXwtPtrELz87oEg+02XYl8gormElORnI9ZV82kxJEO
+	Y5n+Xap2brneTD7yqNHOV4pKgLtda37HriL8OzPSvai04oGbZgfBT3EdYPcGea+CcBJAI8r2SuQnM
+	sWTxmd4Q==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <emfox@debian.org>)
-	id 1xfhh0-000uWl-1n;
-	Mon, 21 Dec 2026 18:01:02 +0000
+	id 1xfhh9-000uXA-0s;
+	Mon, 21 Dec 2026 18:01:11 +0000
 From: Emfox Zhou <emfox@debian.org>
 To: Daniel Palmer <daniel@thingy.jp>
 Cc: Romain Perier <romain.perier@gmail.com>,
@@ -61,9 +61,9 @@ Cc: Romain Perier <romain.perier@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/4] arm64: dts: mstar: add the M7642 SoC
-Date: Tue, 22 Dec 2026 01:59:41 +0800
-Message-ID: <20261221175942.4-4-emfox@debian.org>
+Subject: [PATCH v3 4/4] arm64: dts: mstar: add the FFALCON 65S535D Pro
+Date: Tue, 22 Dec 2026 01:59:42 +0800
+Message-ID: <20261221175942.4-5-emfox@debian.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261221175942.4-1-emfox@debian.org>
 References: <20261221175942.4-1-emfox@debian.org>
@@ -79,178 +79,75 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: emfox
 
-The MStar M7642 is a TV SoC that MediaTek markets as the MT9652: four
-Cortex-A73 cores, a GIC-400, the ARMv8 architected timer and an 8250
-UART with an eight-byte register stride, plus the 12 MHz crystal and
-the watchdog, which uses the existing mstar,msc313e-wdt compatible.
+A 65 inch 4K television from FFALCON, the TCL FFALCON brand, sold in
+2022. The retail box names it TCL FFALCON He6.
+
+The bootloader does not pass a memory description, and the three memory
+windows are discontiguous, so they are listed here.
 
 Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
- MAINTAINERS                          |  6 ++
- arch/arm64/Kconfig.platforms         | 12 ++++
- arch/arm64/boot/dts/Makefile         |  1 +
- arch/arm64/boot/dts/mstar/Makefile   |  1 +
- arch/arm64/boot/dts/mstar/m7642.dtsi | 94 ++++++++++++++++++++++++++++
- 5 files changed, 114 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mstar/Makefile
- create mode 100644 arch/arm64/boot/dts/mstar/m7642.dtsi
+ arch/arm64/boot/dts/mstar/Makefile            |  1 +
+ .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 46 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 108f16c465a4..76a069bc5e2d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3340,6 +3340,12 @@ F:	drivers/watchdog/msc313e_wdt.c
- F:	include/dt-bindings/clock/mstar-*
- F:	include/dt-bindings/gpio/msc313-gpio.h
- 
-+ARM/MSTAR ARM64 TV SoC SUPPORT
-+M:	Emfox Zhou <emfox@debian.org>
-+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-+S:	Maintained
-+F:	arch/arm64/boot/dts/mstar/
-+
- ARM/NOMADIK/Ux500 ARCHITECTURES
- M:	Linus Walleij <linusw@kernel.org>
- L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
-index c52dc955df5f..31a7e6ae5c98 100644
---- a/arch/arm64/Kconfig.platforms
-+++ b/arch/arm64/Kconfig.platforms
-@@ -309,6 +309,18 @@ config ARCH_MA35
- 	help
- 	  This enables support for the ARMv8 based Nuvoton MA35 series SoCs.
- 
-+config ARCH_MSTAR
-+	bool "MStar TV SoCs"
-+	help
-+	  This enables support for MStar TV SoCs, now part of MediaTek.
-+
-+	  These are arm64 television SoCs with Cortex-A73 cores and the usual
-+	  ARM peripherals: a GIC-400, the architected timer and 8250 UARTs
-+	  behind a register window with an eight-byte stride.
-+
-+	  Currently covers the m7642, which MediaTek markets as the MT9652,
-+	  and the boards built on it.
-+
- config ARCH_NPCM
- 	bool "Nuvoton NPCM Architecture"
- 	select PINCTRL
-diff --git a/arch/arm64/boot/dts/Makefile b/arch/arm64/boot/dts/Makefile
-index f2d7cd6eb569..249fa47789f1 100644
---- a/arch/arm64/boot/dts/Makefile
-+++ b/arch/arm64/boot/dts/Makefile
-@@ -26,6 +26,7 @@ subdir-y += lg
- subdir-y += marvell
- subdir-y += mediatek
- subdir-y += microchip
-+subdir-y += mstar
- subdir-y += nuvoton
- subdir-y += nvidia
- subdir-y += qcom
 diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mstar/Makefile
-new file mode 100644
-index 000000000000..f66554cd5c45
---- /dev/null
+index f66554cd5c45..ecf49c66a45c 100644
+--- a/arch/arm64/boot/dts/mstar/Makefile
 +++ b/arch/arm64/boot/dts/mstar/Makefile
-@@ -0,0 +1 @@
-+# SPDX-License-Identifier: GPL-2.0
-diff --git a/arch/arm64/boot/dts/mstar/m7642.dtsi b/arch/arm64/boot/dts/mstar/m7642.dtsi
+@@ -1 +1,2 @@
+ # SPDX-License-Identifier: GPL-2.0
++dtb-$(CONFIG_ARCH_MSTAR) += m7642-ffalcon-65s535d-pro.dtb
+diff --git a/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
 new file mode 100644
-index 000000000000..7e9c623d3273
+index 000000000000..89299d504250
 --- /dev/null
-+++ b/arch/arm64/boot/dts/mstar/m7642.dtsi
-@@ -0,0 +1,94 @@
++++ b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
+@@ -0,0 +1,46 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +/*
-+ * MStar m7642, marketed by MediaTek as the MT9652.
++ * FFALCON 65S535D Pro, a 4K television built on the MStar m7642.
 + *
-+ * UART0 on this SoC has an eight-byte register stride, which reg-shift
-+ * describes below.
++ * The bootloader does not pass a memory description, and the three windows are
++ * discontiguous, so they are spelled out here.  The first window starts at
++ * 0x20200000 and is 0x21600000 bytes; the vendor command line gives that size
++ * as LX_MEM=0x21600000 (not a base), while LX_MEM2=0x54400000,0x49600000 and
++ * LX_MEM3=0x180000000,0x40000000 are the other two (base, size) windows.
 + */
 +
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
++/dts-v1/;
++
++#include "m7642.dtsi"
 +
 +/ {
-+	compatible = "mstar,m7642";
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+	interrupt-parent = <&gic>;
++	model = "FFALCON 65S535D Pro";
++	compatible = "ffalcon,65s535d-pro", "mstar,m7642";
 +
-+	psci {
-+		compatible = "arm,psci-0.2";
-+		method = "smc";
++	aliases {
++		serial0 = &uart0;
 +	};
 +
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a73";
-+			reg = <0x0>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu1: cpu@1 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a73";
-+			reg = <0x1>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu2: cpu@2 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a73";
-+			reg = <0x2>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu3: cpu@3 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a73";
-+			reg = <0x3>;
-+			enable-method = "psci";
-+		};
++	chosen {
++		stdout-path = "serial0:115200n8";
 +	};
 +
-+	gic: interrupt-controller@16001000 {
-+		compatible = "arm,gic-400";
-+		reg = <0x0 0x16001000 0x0 0x1000>,	/* GICD */
-+		      <0x0 0x16002000 0x0 0x2000>;	/* GICC */
-+		interrupt-controller;
-+		#interrupt-cells = <3>;
++	memory@20200000 {
++		device_type = "memory";
++		reg = <0x0 0x20200000 0x0 0x21600000>;
 +	};
 +
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
-+			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
-+			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
-+			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
++	memory@54400000 {
++		device_type = "memory";
++		reg = <0x0 0x54400000 0x0 0x49600000>;
 +	};
 +
-+	/* The 12 MHz crystal. */
-+	xtal: clock-12m {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <12000000>;
-+		clock-output-names = "xtal";
++	memory@180000000 {
++		device_type = "memory";
++		reg = <0x1 0x80000000 0x0 0x40000000>;
 +	};
++};
 +
-+	watchdog: watchdog@1f006000 {
-+		compatible = "mstar,msc313e-wdt";
-+		reg = <0x0 0x1f006000 0x0 0x40>;
-+		clocks = <&xtal>;
-+	};
-+
-+	uart0: serial@1f201300 {
-+		compatible = "ns16550a";
-+		reg = <0x0 0x1f201300 0x0 0x100>;
-+		clock-frequency = <123000000>;
-+		reg-shift = <3>;
-+		reg-io-width = <4>;
-+		interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+	};
++&uart0 {
++	status = "okay";
 +};
